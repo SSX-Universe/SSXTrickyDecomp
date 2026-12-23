@@ -7,6 +7,11 @@
 #include "input/input.h"
 #include "ai/computer.h"
 #include "ai/player.h"
+#ifdef SKIP_ASM
+#include "ai/boarder.h"
+#include "main/gamedata.h"
+#include "ssort.h"
+#endif
 #include "realmem.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
@@ -341,6 +346,242 @@ void cAI::func_001117F0()
 #endif
 
 INCLUDE_ASM("ai/ai", func_00111820__3cAIi);
+#ifdef SKIP_ASM
+// Partial, 82.2% (doc/problematic_functions.md).
+// Ranks the riders at the end of a race: gives each a time or a score, keeps what each did for the results screen,
+// sorts them and records the places. arg is the place the player took, or below zero to work the places out.
+void cAI::func_00111820(int arg)
+{
+    tAIUnknown3264* results = D_0032B390.getResults();
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    int order[6];
+    int keys[6];
+    int humans[4]; // the riders the players steer
+    humans[1] = humans[0] = -1;
+    int humanCount = 0;
+
+    if (roster->Unknown320 == kGameMode4 || roster->Unknown320 == kGameMode2) {
+        for (int i = 0; i < Unknown88; i++) {
+            for (int j = 0; j < Unknown88; j++) {
+                if (i != j) {
+                    Boarders[i]->func_0011F050(Boarders[j]);
+                }
+            }
+        }
+        for (int i = 0; i < Unknown88; i++) {
+            if (Boarders[i]->Unknown41C == tUnknown41C_1) {
+                humans[humanCount++] = i;
+            }
+        }
+        if (humanCount == 2 && D_0032B390.func_00166598(0) != humans[0]) {
+            int first = humans[0];
+            humans[0] = humans[1];
+            humans[1] = first;
+        }
+    } else if (roster->Unknown320 == kGameMode1 || roster->Unknown320 == kGameMode3 ||
+               roster->Unknown320 == kGameMode7) {
+        for (int i = 0; i < D_0032B390.func_00164288(); i++) {
+            humans[i] = D_0032B390.func_00166598(i);
+        }
+    }
+
+    int next = 0; // the next of the times to give out
+    for (int i = 0; i < Unknown88; i++) {
+        int score = 50000;
+        cBoarder* boarder = Boarders[i];
+        tAIUnknown5894& counts = boarder->Unknown5820.Unknown74;
+        if (arg >= 0) {
+            int times[6] = {30000, 32000, 34000, 36000, 38000, 40000};
+            tAIUnknownRoster* roster = D_0032B390.getRoster();
+            if (roster->Unknown320 == kGameMode5 || roster->Unknown320 == kGameMode3) {
+                if (roster->Unknown320 == kGameMode3 && roster->Unknown31C == kVenuePipedream) {
+                    if (arg == 0) {
+                        counts.Unknown7C = 800000;
+                    } else if (arg == 1) {
+                        counts.Unknown7C = 500000;
+                    } else if (arg == 2) {
+                        counts.Unknown7C = 250000;
+                    } else {
+                        counts.Unknown7C = 0;
+                    }
+                } else {
+                    if (D_0032B390.Roster.Unknown31C == kVenueGaribaldi) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 55000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 40000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 25000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueSnowdream) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 95000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 65000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 35000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueElysiumAlps) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 225000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 150000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 75000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueMesablanca) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 225000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 150000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 75000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueMerquryCity) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 275000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 175000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 125000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueTokyoMegaplex) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 350000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 225000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 100000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueAlohaIceJam) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 175000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 115000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 75000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                    if (D_0032B390.Roster.Unknown31C == kVenueAlaska) {
+                        if (arg == 0) {
+                            counts.Unknown7C = 500000;
+                        } else if (arg == 1) {
+                            counts.Unknown7C = 300000;
+                        } else if (arg == 2) {
+                            counts.Unknown7C = 150000;
+                        } else {
+                            counts.Unknown7C = 0;
+                        }
+                    }
+                }
+            } else if (boarder->Unknown464->Unknown65 < 0) {
+                if (arg == next) {
+                    next++;
+                }
+                score = times[next++];
+            } else if (roster->Unknown320 == kGameMode7) {
+                score = boarder->func_0011EA28();
+            } else {
+                score = times[arg];
+            }
+        } else {
+            if (boarder->Unknown418 >= 0 || boarder->Unknown464->Unknown65 < 0) {
+                score = boarder->func_0011F2A0();
+            } else {
+                boarder->Unknown418 = 0;
+            }
+        }
+
+        int index = boarder->Unknown464->Index;
+        results->Unknown18[index] = score;
+        results->Unknown30[index] = reinterpret_cast<const tAIUnknown3294&>(counts); // the same record, by two names
+
+        if (humanCount == 1 && i == humans[0]) {
+            results->Unknown30[index].Unknown9C[0] = 3;
+            results->Unknown30[index].Unknown9C[1] = 3;
+        } else if (i == humans[0]) {
+            results->Unknown30[index].Unknown9C[0] = 3;
+            results->Unknown30[index].Unknown9C[1] = Boarders[i]->Slots[humans[1]].Unknown15;
+            results->Unknown30[index].UnknownA4[1] = Boarders[i]->Slots[humans[1]].Unknown14;
+            results->Unknown30[index].UnknownAC[1] = Boarders[i]->Slots[humans[1]].Unknown10;
+            results->Unknown30[index].UnknownB4[1] = Boarders[i]->Slots[humans[1]].Unknown1C;
+        } else if (i == humans[1]) {
+            results->Unknown30[index].Unknown9C[0] = Boarders[i]->Slots[humans[0]].Unknown15;
+            results->Unknown30[index].UnknownA4[0] = Boarders[i]->Slots[humans[0]].Unknown14;
+            results->Unknown30[index].Unknown9C[1] = 3;
+            results->Unknown30[index].UnknownAC[0] = Boarders[i]->Slots[humans[0]].Unknown10;
+            results->Unknown30[index].UnknownB4[0] = Boarders[i]->Slots[humans[0]].Unknown1C;
+        } else {
+            results->Unknown30[index].Unknown9C[0] = Boarders[i]->Slots[humans[0]].Unknown15;
+            results->Unknown30[index].UnknownA4[0] = Boarders[i]->Slots[humans[0]].Unknown14;
+            results->Unknown30[index].UnknownAC[0] = Boarders[i]->Slots[humans[0]].Unknown10;
+            results->Unknown30[index].UnknownB4[0] = Boarders[i]->Slots[humans[0]].Unknown1C;
+            results->Unknown30[index].Unknown9C[1] = Boarders[i]->Slots[humans[1]].Unknown15;
+            results->Unknown30[index].UnknownA4[1] = Boarders[i]->Slots[humans[1]].Unknown14;
+            results->Unknown30[index].UnknownAC[1] = Boarders[i]->Slots[humans[1]].Unknown10;
+            results->Unknown30[index].UnknownB4[1] = Boarders[i]->Slots[humans[1]].Unknown1C;
+        }
+
+        if (D_0032B390.Roster.Unknown320 != kGameMode1) {
+            if (i == humans[0]) {
+                D_0032B390.func_00166CB0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)),
+                                         reinterpret_cast<const tAIUnknown3294&>(counts),
+                                         D_0032B390.Roster.Unknown31C);
+            }
+            if (D_0032B390.func_00164288() == 2 && i == humans[1]) {
+                D_0032B390.func_00166CB0(D_0032B390.func_00164330(D_0032B390.func_00166580(1)),
+                                         reinterpret_cast<const tAIUnknown3294&>(counts),
+                                         D_0032B390.Roster.Unknown31C);
+            }
+        }
+
+        order[i] = i;
+        switch (D_0032B390.getRoster()->Unknown320) {
+        case kGameMode3:
+        case kGameMode5:
+            keys[i] = counts.Unknown7C;
+            break;
+        case kGameMode6:
+            keys[i] = i;
+            break;
+        default:
+            keys[i] = -score;
+            break;
+        }
+    }
+
+    if (D_0032B390.getRoster()->Unknown320 == kGameMode4) {
+        D_0032B390.func_00114F70();
+    }
+    SORT_shell(Unknown88, keys, order);
+    for (int i = 0; i < Unknown88; i++) {
+        results->Unknown00[i] = order[Boarders[i]->Unknown464->Index];
+        if (arg >= 0) {
+            Boarders[results->Unknown00[i]]->Unknown110 = i;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00112550__3cAI);
 #ifdef SKIP_ASM

@@ -425,7 +425,7 @@ struct tAIUnknown3294 {
     /* 0x7C */ int Unknown7C; // the score
     /* 0x80 */ char Unknown80[4];
     /* 0x84 */ int Unknown84[6];
-    /* 0x9C */ char Unknown9C[8];
+    /* 0x9C */ int Unknown9C[2]; // one per player
     /* 0xA4 */ int UnknownA4[2]; // per player
     /* 0xAC */ int UnknownAC[2];
     /* 0xB4 */ int UnknownB4[2]; // one per player
