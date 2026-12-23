@@ -20,6 +20,20 @@
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+cFE3DStateCharacterSelect::cFE3DStateCharacterSelect()
+{
+    for (int i = 0; i < 4; i++) {
+        UnknownC8[i] = 0;
+        UnknownD8[i] = 0;
+    }
+    UnknownB4[0] = 0x25;
+    UnknownB4[1] = 0x27;
+    UnknownB4[2] = 0x28;
+    UnknownB4[3] = 0x29;
+    Unknown120 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
@@ -2547,7 +2561,7 @@ void cFE3DStateCustomBody::func_0028DE90(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", _GLOBAL_$I$func_00274F18__25cFE3DStateCharacterSelect);
+INCLUDE_ASM("fe/fe3dstates_character", _GLOBAL_$I$__25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E000);
 

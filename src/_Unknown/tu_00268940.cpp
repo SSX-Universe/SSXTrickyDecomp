@@ -1,22 +1,135 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_00268940.h"
 #include "_Unknown/tu_00268940.h"
 #include "fe/fe3dstate.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
+#include "render/bxps2tex.h"
+#include "render/unknown337fe8.h"
+#include "ui/overlayrecord.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "realmem.h"
+void* func_002AC4B0(void* object, int index); // the overlay record of an icon
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", __11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
+#ifdef SKIP_ASM
+cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(state, parent)
+{
+    for (int i = 0; i < 5; i++) {
+        Unknown140[i] = -1;
+    }
+    func_002AD7E8(100.0f, 30.0f, 0.0f, 0.0f);
+    Unknown0AC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    Unknown0BC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    Unknown0CC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    Unknown0DC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+    Unknown140[4] = 0x11;
+    Unknown140[3] = 0x12;
+    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+    Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    Unknown60 = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268308__11cFE3DDialog);
+#ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
+// Draws the box: its middle and the inner strips along the edges in the dialog's colour, then the edges over them.
+void cFE3DDialog::func_00268308()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+    float half = Unknown154 * 0.5f;
+    float overlap = Unknown154 * 0.16667f;
+    float inset = Unknown100.Vector.X * 0.5f * 0.35938f;
+    float x = Unknown80.Vector.X;
+    float y = Unknown80.Vector.Y;
+    float width = Unknown100.Vector.X;
+    float height = Unknown100.Vector.Y;
+    if (func_00268DB0()) {
+        y += Unknown154 - overlap;
+        height -= Unknown154 - overlap;
+    }
+    if (func_00268D90()) {
+        height -= Unknown154 - overlap;
+    }
+    func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+    if (Unknown154 != 0.0f) {
+        x = Unknown80.Vector.X + inset;
+        y = Unknown80.Vector.Y + Unknown154 - half;
+        width = Unknown100.Vector.X - (inset + inset);
+        height = half - overlap;
+        if (func_00268DB0()) {
+            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+        }
+        if (func_00268D90()) {
+            y = Unknown80.Vector.Y + Unknown100.Vector.Y - Unknown154 + overlap;
+            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+        }
+        graphics->func_001E9458(saved + 1);
+        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown158));
+        width = Unknown100.Vector.X * 0.5f;
+        height = Unknown154;
+        if (func_00268DB0()) {
+            x = Unknown80.Vector.X;
+            y = Unknown80.Vector.Y;
+            func_001FC178(func_002AC4B0(this, Unknown140[1]), x, y, 0, width, height);
+            x = Unknown80.Vector.X + Unknown100.Vector.X;
+            y = Unknown80.Vector.Y;
+            func_001FC178(func_002AC4B0(this, Unknown140[2]), x, y, 8, width, height);
+        }
+        if (func_00268D90()) {
+            x = Unknown80.Vector.X + Unknown100.Vector.X;
+            y = Unknown80.Vector.Y + Unknown100.Vector.Y;
+            func_001FC178(func_002AC4B0(this, Unknown140[3]), x, y, 0xC, width, height);
+            x = Unknown80.Vector.X;
+            y = Unknown80.Vector.Y + Unknown100.Vector.Y;
+            func_001FC178(func_002AC4B0(this, Unknown140[4]), x, y, 4, width, height);
+        }
+        graphics->func_001E9458(saved);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_002686C0__11cFE3DDialogf);
+#ifdef SKIP_ASM
+// A box across the screen in the middle, y high, with edges above and below.
+void cFE3DDialog::func_002686C0(float y)
+{
+    Unknown140[1] = 0x17;
+    Unknown140[2] = 0x18;
+    Unknown140[4] = 0x15;
+    Unknown140[3] = 0x16;
+    unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
+    func_002ACB20(t4Vector(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f));
+    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, Unknown140[4]))->ScaleY;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268808__11cFE3DDialogf);
+#ifdef SKIP_ASM
+// A box across the screen from the top, y high, with an edge below only.
+void cFE3DDialog::func_00268808(float y)
+{
+    Unknown140[1] = -1;
+    Unknown140[2] = -1;
+    Unknown140[4] = 0x11;
+    Unknown140[3] = 0x12;
+    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+    unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
+    func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DDialogi);
 #ifdef SKIP_ASM
@@ -60,7 +173,7 @@ void cFE3DDialog::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$unknownSlot10__11cFE3DDialogi);
+INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$_$_11cFE3DDialog);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
@@ -71,99 +184,28 @@ void cUnknown337FE8::func_00268CE0(const tARGB& colour)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot16__11cFE3DDialog);
-#ifdef SKIP_ASM
-int cFE3DDialog::unknownSlot16()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D00__11cFE3DDialogf);
-#ifdef SKIP_ASM
-void cFE3DDialog::func_00268D00(float value)
-{
-    Unknown154 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D08__11cFE3DDialog);
-#ifdef SKIP_ASM
-float cFE3DDialog::func_00268D08()
-{
-    return Unknown154;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D10__11cFE3DDialogRC11tDialogData);
-#ifdef SKIP_ASM
-void cFE3DDialog::func_00268D10(const tDialogData& value)
-{
-    Unknown158 = value;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D10__11cFE3DDialogRC6tVec4F);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D38__11cFE3DDialog);
-#ifdef SKIP_ASM
-tDialogData cFE3DDialog::func_00268D38()
-{
-    return Unknown158;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D60__11cFE3DDialogii);
-#ifdef SKIP_ASM
-void cFE3DDialog::func_00268D60(int index, int value)
-{
-    Unknown140[index] = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D70__11cFE3DDialogi);
-#ifdef SKIP_ASM
-int cFE3DDialog::func_00268D70(int index)
-{
-    return Unknown140[index];
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D80__11cFE3DDialogi);
-#ifdef SKIP_ASM
-void cFE3DDialog::func_00268D80(int value)
-{
-    Unknown140[0] = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D88__11cFE3DDialog);
-#ifdef SKIP_ASM
-int cFE3DDialog::func_00268D88()
-{
-    return Unknown140[0];
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268D90__11cFE3DDialog);
-#ifdef SKIP_ASM
-bool cFE3DDialog::func_00268D90()
-{
-    return Unknown140[4] >= 0 && Unknown140[3] >= 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268DB0__11cFE3DDialog);
-#ifdef SKIP_ASM
-bool cFE3DDialog::func_00268DB0()
-{
-    return Unknown140[1] >= 0 && Unknown140[2] >= 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_11cFE3DDialog);
-#ifdef SKIP_ASM
-cFE3DDialog::~cFE3DDialog()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DDialog);
 

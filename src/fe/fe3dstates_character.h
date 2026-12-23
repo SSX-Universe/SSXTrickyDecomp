@@ -71,7 +71,8 @@ public:
     void func_00278840(cListNode* cursor);
     void func_00276D78();
 
-    /* 0x54 */ char Unknown54[0x70]; // the screen's members, unknown (the object is 0x154 bytes)
+    /* 0x54 */ char Unknown54[0x60]; // the screen's members, unknown (the object is 0x154 bytes)
+    /* 0xB4 */ int UnknownB4[4];     // set by the constructor
     /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
     /* 0xC8 */ cFE3DProgressBar* UnknownC8[4]; // one bar for each stat
     /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text

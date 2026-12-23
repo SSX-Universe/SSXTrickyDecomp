@@ -14,6 +14,34 @@
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
+#ifdef SKIP_ASM
+cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
+    : cFE3DWidget(state, parent),
+      Unknown13C(0),
+      Unknown140(0),
+      Unknown144(0),
+      Unknown148(0),
+      Unknown14C(0),
+      Unknown150(unknown150),
+      Unknown154(unknown154),
+      Unknown158(unknown158),
+      Unknown15C(0.0f),
+      Unknown160(1),
+      Unknown170(0.0f, 0.0f, 0.0f, 1.0f),
+      Unknown180(0)
+{
+    for (int i = 0; i < 7; i++) {
+        Unknown110[i] = -1;
+    }
+    Unknown110[0] = 7;
+    Unknown110[1] = 4;
+    Unknown110[2] = 5;
+    Unknown110[3] = 6;
+    Unknown110[4] = 5;
+    Unknown110[5] = 5;
+    Unknown110[6] = 7;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
