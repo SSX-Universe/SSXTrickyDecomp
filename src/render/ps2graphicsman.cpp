@@ -2484,7 +2484,6 @@ inline void cLineBuilder::BeginStrip(const tBxVertex& vertex, const t4Vector& po
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
 // Draws a sphere as a circle facing the camera, 16 points round (fewer with distance, or every detail-th), as an
 // untextured line strip in view space. Nothing beyond 3000 units.
 void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail)

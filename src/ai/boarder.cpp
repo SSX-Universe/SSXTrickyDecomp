@@ -427,7 +427,6 @@ void cBoarder::func_00118298()
 
 INCLUDE_ASM("ai/boarder", func_00118610__8cBoarderi);
 #ifdef SKIP_ASM
-// 83.9%, see doc/problematic_functions.md
 // Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
 void cBoarder::func_00118610(int leave)
 {

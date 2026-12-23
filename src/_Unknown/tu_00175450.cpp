@@ -929,7 +929,7 @@ int func_001777D0(int which, t4Vector* position, float* angle)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 90.0%, see doc/problematic_functions.md
+// 92.6%, see doc/problematic_functions.md
 // The other way round: takes a position from the course's frame to the model's.
 int func_001779B8(int which, t4Vector* position, float* angle)
 {
