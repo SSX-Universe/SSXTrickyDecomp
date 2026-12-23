@@ -239,7 +239,7 @@ void cBxCamera::func_00175EB8(int arg)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00175F50__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// 97.2%, see doc/problematic_functions.md
 // Moves the camera's script on by a frame and does what its cues say. A script that has ended goes back to the one that
 // called it.
 void cBxCamera::func_00175F50()
@@ -491,7 +491,7 @@ void func_00176720(int* first, int* second, int* before, int* after)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
-// 86.0%, see doc/problematic_functions.md
+// 88.5%, see doc/problematic_functions.md
 // Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
 void cBxCamera::func_00176850(tCamDirectorCue* cue)
 {
