@@ -316,3 +316,13 @@ void cUnknown337FE8::func_00182040(float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+void func_00182060()
+{
+}
+
+void func_00182068()
+{
+}
+
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00182070);

@@ -283,3 +283,6 @@ void func_001CBAF8(void* block)
 
 INCLUDE_RODATA("object/keyframeanim", D_00391BA0);
 
+INCLUDE_ASM("object/keyframeanim", __tf15cAnimFrameState);
+
+INCLUDE_ASM("object/keyframeanim", func_001CBB88);
