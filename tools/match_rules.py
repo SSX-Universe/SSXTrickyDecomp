@@ -6,7 +6,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
   - the trailing nop that pads the retail function to an 8-byte boundary (part of the retail symbol's
     size but not of the compiled function's), or
   - the name of a data symbol: retail code still refers to unsplit data as D_XXXXXXXX (or jtbl_/lit_),
-    while the C++ defines that data itself (a static table, a string literal, a vtable), or
+    while the C++ defines that data itself (a static table, a string literal, a vtable). When both sides
+    name a symbol with a known address, the two addresses, addends included, must be equal, or
   - a $gp-relative operand: retail shows a raw offset such as -0x2e2c(gp) (a .lit4 float constant or a
     small global), the C++ a section reference such as [.lit4](gp). The values are not compared, so
     check them by hand (the retail address is 0x004A30F0 plus the offset). The same goes for a $gp-relative
@@ -189,6 +190,20 @@ def _same_address(a, b):
     return x & 0xFFFF == y & 0xFFFF
 
 
+DATA_OPERAND = re.compile(r"%(hi|lo|gp_rel)\(([A-Za-z_$][\w$:]*)([+-]0x[0-9a-fA-F]+)?\)")
+
+
+def _other_address(a, b):
+    """Whether both sides name a data symbol, addends included, with a known address and the two addresses differ: a
+    wrong global or a wrong field, not a different name for the same data. _same_address has accepted the halves that
+    are equal before this is asked."""
+    ma, mb = DATA_OPERAND.search(a), DATA_OPERAND.search(b)
+    if not ma or not mb:
+        return False
+    x, y = _resolve(ma.group(2), ma.group(3)), _resolve(mb.group(2), mb.group(3))
+    return x is not None and y is not None and x != y
+
+
 FILE_STATIC = re.compile(r"^_\d+[A-Za-z_]\w*\$")   # a file static's mangled name, e.g. _7cfm_sav$Render_...
 
 
@@ -342,6 +357,8 @@ def compare(left, right):
         if _same_linkonce_call(a, b):
             data_renames.add((CALL_OPERAND.match(a).group(2), CALL_OPERAND.match(b).group(2)))
             return True
+        if _other_address(a, b):
+            return False
         # retail names an object the C++ defines itself (or points inside a sized named object, splat's
         # name+0xNN) while the C++ refers to a section of its own object: a data rename like D_
         own_data = bool(OWN_SECTION_REF.search(b)) and bool(RETAIL_NAMED_DATA.search(a))

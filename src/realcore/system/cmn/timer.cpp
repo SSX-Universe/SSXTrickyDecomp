@@ -32,7 +32,7 @@ INCLUDE_ASM("realcore/system/cmn/timer", TIMER_reset);
 void TIMER_reset(void)
 {
     D_003BBA8C = 0;
-    D_003BBAC0 = D_003BBABC = D_003BBA8C;
+    D_003BBABC = D_003BBAC0 = D_003BBA8C;
 }
 #endif
 
