@@ -3783,10 +3783,9 @@ bool func_00149EF8(const tObjectUnknown149EF8* object, int value)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", multiplied__FRC5tquatT0);
+INCLUDE_ASM("object/railmannode", func_00149F08__FRC5tquatT0);
 #ifdef SKIP_ASM
-// Descriptive name: the product of two rotations.
-tquat multiplied(const tquat& a, const tquat& b)
+tquat func_00149F08(const tquat& a, const tquat& b)
 {
     tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
             a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
@@ -3899,11 +3898,10 @@ INCLUDE_ASM("object/railmannode", __tf16cCameraNodeState);
 
 INCLUDE_ASM("object/railmannode", __tf24cCollideEmitterNodeState);
 
-INCLUDE_ASM("object/railmannode", addTo__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("object/railmannode", func_0014A9F8__FR8t4VectorRC8t4Vector);
 #ifdef SKIP_ASM
 // vector.h's operator+= as a function of its own.
-// Descriptive name: adds a vector to another one.
-t4Vector& addTo(t4Vector& a, const t4Vector& b)
+t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
 {
     a += b;
     return a;

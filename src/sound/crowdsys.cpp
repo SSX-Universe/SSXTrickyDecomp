@@ -773,11 +773,10 @@ INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
 
 INCLUDE_ASM("sound/crowdsys", _$_15tCrowdLevelData);
 
-INCLUDE_ASM("sound/crowdsys", SetBankPitchBend__FP20cBankMonitorInstancei);
+INCLUDE_ASM("sound/crowdsys", func_002215A8__FP20cBankMonitorInstancei);
 #ifdef SKIP_ASM
 // The same code as cBankMonitorInstance::SetPitchBend again.
-// Descriptive name: Sets the pitch bend of a bank monitor's sound inside the sound library's critical section.
-void SetBankPitchBend(cBankMonitorInstance* instance, int bend)
+void func_002215A8(cBankMonitorInstance* instance, int bend)
 {
     SNDSYS_entercritical();
     SNDpitchbend(instance->mHandle, bend);
