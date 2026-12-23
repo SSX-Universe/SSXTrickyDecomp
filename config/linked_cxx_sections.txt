@@ -1,0 +1,23 @@
+# Stage B (doc/data_sections.md): sections and symbols of config/linked_cxx.txt units at fixed retail addresses.
+# `<unit> <input section> <address>`: an INFO output section at the address (.bss/.sbss, data in another unit's range).
+# `<unit> =<symbol> <address>`: the symbol is assigned outright (COMMON symbols such as the type info objects).
+# tools/unit_link_place.py --write <unit> finds them; only lines of linked units take effect.
+_Unknown/tu_00196990 .bss 0x003CDF78
+_Unknown/tu_00196990 =__ti10cEventPath 0x0040B788
+input/ps2pad =__ti10cPadDevice 0x003BBBC8
+intersect/aifwddiff =__ti15cAIFwdDiffCache 0x0040BD08
+intersect/aifwddiff =__ti8cBxCache 0x003BBC58
+intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+path/aipath .bss 0x003CDF38
+path/aipath =__ti7cAIPath 0x0040B778
+path/pathsys .bss 0x003CE238
+sound/bankmanager =__ti12cBankManager 0x0040BB68
+sound/bankmanager =__ti13cSoundManager 0x003BBB50
+sound/bankmonitor =__ti12cBankMonitor 0x0040BB78
+sound/bankmonitor =__ti13cSoundManager 0x003BBB50
+sound/monitor =__ti13cSoundManager 0x003BBB50
+sound/monitor =__ti8cMonitor 0x0040BBD8
+sound/ps2soundman =__ti13cSoundManager 0x003BBB50
+sound/ps2soundman =__ti16cPS2SoundManager 0x0040BBF8
+sound/soundsys =__ti13cSoundManager 0x003BBB50
+sound/soundsys =__ti9cSoundSys 0x003BBC48

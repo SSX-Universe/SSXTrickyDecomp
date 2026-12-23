@@ -106,7 +106,7 @@ Things the second round (2026-12-24) added to the steps:
 Not moved yet, and why:
 
 - `.sdata`: the matching build compiles with `-G0`, so a definition lands in `.data`.
-- **Built at startup.** `render/fogman` (the 100 sprites), `camera/camcontrol`, `bx/bxutil`, `intersect/worldline`
+- **Built at startup.** `render/fogman` (the 100 sprites), `camera/camcontrol`, `bx/bxutil` (linked in stage B), `intersect/worldline`
   hold objects with constructors, and `_Unknown/tu_00109858` a float computed from another. Retail's bytes are
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
@@ -141,12 +141,102 @@ functions that read it where possible so that GCC doesn't fold its values into t
 `_Unknown/tu_00168720` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
 `tu_00168720_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
 
+## Stage B: units linked from their compiled C++ (2026-12-24)
+
+A unit listed in `config/linked_cxx.txt` links its compiled object (the `-DSKIP_ASM` compile that `obj/current`
+holds and objdiff compares) instead of the INCLUDE_ASM object. Its strings, floats, jump tables, vtables, local
+array initialisers and startup-built data then come from the compiler, and the full link must still end with
+`out/SLUS_203.26: OK`. This is SSX 3's mechanism (`../ssx3/docs/notes/unit_link.md`); what Tricky needs of it is
+smaller, and listed here. With the list empty the build is the same as before.
+
+**What configure.py does** for a listed unit (`linked_cxx_units`, `place_linked_cxx_sections`, `pad_owned_data`):
+- the matching build compiles the unit with its obj/current rule (991111b under Wine for game code, SN's compiler for
+  EA's library groups, 990721 for lib/spch, with the static initialiser rename of `config/static_inits.txt`) and
+  links that object at splat's path. **The matching build of a listed unit needs that compiler**, as the per-function
+  build does: without Wine and 991111b/SN, `./configure.py && ninja` can't build the listed units any more;
+- an undotted `data`/`rodata`/`sdata` entry of the unit (a file splat extracts from retail) is replaced by the
+  object's own section, at the same place in the script;
+- `config/linked_cxx_sections.txt` places sections at fixed retail addresses as INFO output sections (`.bss`, which
+  holds no bytes in the binary, only addresses) and assigns symbols outright (`<unit> =<symbol> <address>`, for
+  COMMON symbols: the `__ti` type info objects). Only lines of listed units take effect;
+- `PROVIDE` for every name with a known address: the 3 symbol files, `rodata_labels.txt`,
+  `config/linked_cxx_symbols.txt` (C++ names only compiled code uses: `__pure_virtual`, `__ti` objects of classes
+  whose `__tf` is still asm), and the labels of the unit's asm files and the `D_`/`jtbl_` names in its source.
+  Compiled code keeps literals, jump tables and static functions local, while asm still linked elsewhere uses those
+  names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
+- the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
+  next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
+  of its entry without it).
+
+**What Tricky doesn't need of SSX 3's.** This compiler writes no `.gnu.linkonce` sections: inline copies (the
+operator delete copies of include/gamedelete.h, `__tf` type-info functions, header inlines) are weak symbols in the
+unit's own `.text`, at the place retail has them, vtables are in its `.data`/`.rodata`, and type info objects are
+COMMON. So there is no linkonce placement, load order or `fix_linkonce_rel.py` (the assembler bug it corrects is in
+linkonce sections only). There is no `.lit4` (the game is `-G0`) and no unity file. `_gp` was already set.
+abs_align.py, split_sdata.py and asm_keep.py aren't ported yet: no linked unit needed them.
+
+**Switching a unit:**
+1. Every function of the unit is Matching in MATCHING.md (Partials kept as asm, SSX 3's `asm_keep.py`, aren't
+   ported). Not fe/fe3dstates_*, which a decomp worker is editing.
+2. `./configure.py --objects && ninja` (delete `.splache` first, or use `-c`: a run that reuses splat's cache writes
+   incomplete `undefined_syms_auto.txt`), then `python3 tools/unit_link_check.py <unit>` (or `--matching` for every
+   fully matching unit): it compares the compiled sections with the unit's yaml ranges.
+3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
+   addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
+   `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
+   the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
+   an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`
+   (or use `-c`): stale extracted files break the link.
+4. Add the unit to `config/linked_cxx.txt`, `./configure.py && ninja` must end with `out/SLUS_203.26: OK`, and
+   `python3 tools/check_bytes.py <unit>` must be clean. If the SHA-1 differs, the first differing byte's object in
+   `out/SLUS_203.26.map` names the unit: take it out again and note why below.
+
+**Linked: 152 units** (116,332 bytes of code, 4,122 bytes of data from the compiler), every one verified by the link
+and check_bytes:
+- the pilot `_Unknown/tu_0022E550` (a jump table), then 35 game units whose sections fit, among them
+  `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928` (0x80) and
+  `bx/bxutil`, whose startup-built 0x30 bytes now come from its compiled C++;
+- `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte `.rodata` padding),
+  `path/pathsys` (its `.rodata` cut out of an unnamed piece, its `.bss`, the startup-built D_003CE238, placed);
+- 113 EA library units (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units) whose sections fit,
+  as their own commit: they need SN's compiler (Wine) or 990721 in the matching build.
+
+The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
+moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.
+
+**Blockers** of the other fully matching units (104 game units; `tools/unit_link_check.py --matching`):
+- **Type-name blocks of header classes.** A class with no key function (all virtuals inline, or only a virtual base,
+  as the ai control classes of ai/boarderhandler.h) makes GCC write its type name and base table into every unit
+  that parses it, used or not, at the end of the unit's `.rodata`. Retail's blocks show which classes had no key
+  function there: every unit including bx/appman.h has `7cAppMan`, `11cLoadModule`, `11cGameModule`,
+  `13cExecutionMan`, so their destructors were inline in retail, where ours are out of line (tu_0017B748 and
+  bx/ps2main define them). Making them inline changes where the destructors are emitted, so it needs a careful
+  pass over those units. The same goes for `13cBoarderCache`, `18SphereTreeBufCache`, `10cErrorMenu`,
+  `14cCourseResolve`. Most `.rodata` size differences are this, and the 0x554-byte block of the ai control classes
+  in ~40 ai units (retail has those blocks too, 86 copies, so the boundaries of those units are also off).
+- **Header literals at the end.** Retail writes a header inline's string literal after the unit's own data and type
+  names ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer constructor in sound/bankmanager, banksys, soundsys,
+  fileparser...), our compile at the point where the header is parsed (checked with a test file: in-class,
+  out-of-class and template inlines all come first). sound/bankmanager and bankmonitor stop at this.
+- **Function order.** Retail has some small members after the static initialiser or after the `__tf` functions
+  (path/aipath's getIsResetPath and getPathAttributes, intersect/aifwddiff's two 8-byte cBxCache members): our
+  compile writes them in source order, before. They're probably inline members retail emitted out of line.
+- `.text` size differences (main/courseresolve_common, object/counternode, ai/aistate, intersect/tree, ...): inline
+  copies retail has elsewhere or functions of a neighbour, not looked at.
+- Units with Partials (render/fogman, camera/camcontrol and the others the task named) need SSX 3's asm_keep.py
+  first; `D_003625C8` is in `_Unknown/tu_00108378`, blocked by the ai type-name block.
+
+**Next steps** (where the first stage B round stopped, merged with main 02cbeab):
+1. The header type-name pass above (inline destructors of cAppMan, cGameModule, cExecutionMan, cLoadModule; the ai
+   control classes), unit by unit with tools/check_func.py, then `tools/unit_link_check.py --matching` again.
+2. `tools/unit_link_carve.py` on the units whose compiled `.rodata` retail holds at a known place in a neighbour's or
+   an unnamed piece; move the boundary (dotted entry, INCLUDE_RODATA lines for labels splat doesn't migrate).
+3. Port asm_keep.py (Partials kept as asm) for render/fogman, camera/camcontrol and the other near-complete units.
+4. Port SSX 3's data_reloc_check.py or extend tools/check_bytes.py to the linked objects' data relocations.
+
 ## Next
 
 - **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
 - **More tables in unnamed `.rodata` pieces** (`D_0037ED20`-`D_0037ED28`, `D_0039E468`): find the owner first.
-- **Stage B**: a unit whose functions all match links its compiled object instead of the asm. This is SSX 3's
-  `config/linked_cxx.txt` and `place_linked_cxx_sections()`. It's where compiler-made strings, floats and jump
-  tables, the vtables and the type info are checked in the real link.
 - **Data bar.** `tools/matching_report.py` counts the bytes of owned `.data`/`.rodata`/`.sdata` entries.

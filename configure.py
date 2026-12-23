@@ -81,6 +81,28 @@ COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 # from asm, gets no second copy of them. EA's library groups have no type info.
 RTTI_CXXFLAGS = "-frtti"
 
+
+def linked_cxx_units() -> List[str]:
+    """The units (src paths without extension) listed in config/linked_cxx.txt (stage B, doc/data_sections.md): the
+    matching build links their compiled code (the -DSKIP_ASM compile that obj/current holds) instead of the
+    INCLUDE_ASM object, so their strings, floats, jump tables and vtables come from the compiler. SSX 3's mechanism."""
+    table = ROOT / "config" / "linked_cxx.txt"
+    if not table.exists():
+        return []
+    units = []
+    for line in table.read_text(encoding="utf-8").splitlines():
+        fields = line.split("#", 1)[0].split()
+        if fields:
+            units.append(fields[0])
+    return units
+
+
+LINKED_CXX_UNITS = linked_cxx_units()
+LINKED_CXX_SECTIONS = "config/linked_cxx_sections.txt"
+LINKED_CXX_SYMBOLS = "config/linked_cxx_symbols.txt"
+SYMBOL_FILES = ["config/us/symbol_addrs.txt", "config/us/sdk_symbol_addrs.txt", "config/us/eac_symbol_addrs.txt",
+                "config/us/rodata_labels.txt"]
+
 # How the decompiled code (the -DSKIP_ASM objects) of EA's libraries is built, by unit path: the first group with a
 # prefix of the unit's path wins. compiler "sn" is SN Systems' ee-gcc 2.95.3 (Wine), "ee990721" ee-gcc 2.9-ee-990721
 # with its own `as`, which needs no EE_AS_HAZARDS. The flags replace LIBRARY_CFLAGS. Everything else is built like the
@@ -194,6 +216,13 @@ compiler_type = "gcc"
 [decompme.compilers]
 "tools/cc/ee-991111/bin/ee-gcc" = "ee-gcc2.9-991111"
 """)
+
+def linked_unit(entry: LinkerEntry) -> Optional[str]:
+    """The unit name (src path without src/ and the extension) of a C/C++ segment."""
+    if not entry.src_paths:
+        return None
+    return str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
+
 
 def unit_cflags(entry: LinkerEntry, extra_flags: str = "") -> str:
     """The flags a C/C++ unit adds to the common ones."""
@@ -579,13 +608,18 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # CommonSegCpp subclasses CommonSegC, so it must be tested first or every
         # cpp segment is built with the `cc` rule and loses COMMON_CXXFLAGS.
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
-            if dual_objects:
+            if not dual_objects and linked_unit(entry) in LINKED_CXX_UNITS:
+                # stage B: the link takes the unit's compiled object (the obj/current compile) at splat's path
+                build(entry.object_path, entry.src_paths, **current_build(entry, "cpp"))
+            elif dual_objects:
                 build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cpp"))
             else:
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=unit_cflags(entry))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
-            if dual_objects:
+            if not dual_objects and linked_unit(entry) in LINKED_CXX_UNITS:
+                build(entry.object_path, entry.src_paths, **current_build(entry, "cc"))
+            elif dual_objects:
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cc"))
             else:
@@ -707,20 +741,151 @@ def pad_owned_data():
         m = re.match(r"\s*- (?:\[|\{.*?start: *)(0x[0-9A-Fa-f]+)", line)
         if m:
             entries.append((int(m.group(1), 16), line))
-    owned = set()       # (unit, section) of every `[0x..., .data|.sdata|.rodata, <unit>]` entry to pad
+    owned = {}          # (unit, section) -> alignment, of every `[0x..., .data|.sdata|.rodata, <unit>]` entry to pad
     for i, (start, line) in enumerate(entries):
+        if i + 1 >= len(entries) or entries[i + 1][0] % 8:
+            continue
         m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.(?:data|sdata|rodata)), ([^\]]+)\]", line)
-        if m and i + 1 < len(entries) and entries[i + 1][0] % 8 == 0:
-            owned.add((m.group(2).strip(), m.group(1)))
+        if m:
+            # A linked unit's .rodata goes to 16 when the next entry starts on 16: retail's jump tables are
+            # 16-aligned, and a unit's compiled object only carries that alignment within itself (SSX 3's rule).
+            linked16 = m.group(1) == ".rodata" and m.group(2).strip() in LINKED_CXX_UNITS and entries[i + 1][0] % 16 == 0
+            owned[(m.group(2).strip(), m.group(1))] = 16 if linked16 else 8
+            continue
+        # A config/linked_cxx.txt unit's compiled object replaces splat's file for its undotted entries too, and its
+        # code is padded to 8 as well (the INCLUDE_ASM object holds that padding as a nop).
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (s?data|rodata|cpp|c), ([^\]]+)\]", line)
+        if m and m.group(2).strip() in LINKED_CXX_UNITS:
+            align = 16 if m.group(1) == "rodata" and entries[i + 1][0] % 16 == 0 else 8
+            owned[(m.group(2).strip(), ".text" if m.group(1) in ("cpp", "c") else "." + m.group(1))] = align
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
     for line in lines:
         out.append(line)
-        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.data|\.sdata|\.rodata)\);", line)
+        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.text|\.data|\.sdata|\.rodata)\);", line)
         if m and (m.group(2), m.group(3)) in owned:
-            out.append(m.group(1) + ". = ALIGN(., 8);")
+            out.append(m.group(1) + f". = ALIGN(., {owned[(m.group(2), m.group(3))]});")
     if out != lines:
         path.write_text("\n".join(out), encoding="utf-8")
+
+
+def yaml_main_entries() -> List[Tuple[int, str, str]]:
+    """(rom start, type, unit) of every main subsegment of the yaml, both forms, in order."""
+    out = []
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+)(?:, *([.\w]+))?(?:, *([^\]]+))?\]", line)
+        if m:
+            out.append((int(m.group(1), 16), m.group(2) or "", (m.group(3) or "").strip()))
+            continue
+        m = re.match(r"\s*- \{(.*)\}", line)
+        if m:
+            f = dict(re.findall(r"(\w+): *([^,}]+)", m.group(1)))
+            if "start" in f:
+                out.append((int(f["start"].strip(), 16), f.get("type", "").strip(), f.get("name", "").strip()))
+    return out
+
+
+def place_linked_cxx_sections():
+    """Edits splat's linker script for the units of config/linked_cxx.txt, whose linked object is their compiled code
+    (stage B, doc/data_sections.md; SSX 3's place_linked_cxx_sections, docs/notes/unit_link.md there).
+
+    - An undotted yaml entry (`data`, `rodata`, `sdata` with the unit's name) is a file splat extracts from retail for
+      the INCLUDE_ASM build. Compiled code makes that data itself, so the object's own section takes the file's line
+      and the file isn't linked. Splat also lists every object's .data/.rodata/.sdata; for a section the unit has no
+      dotted entry of, that line holds nothing in the INCLUDE_ASM build and goes, so the undotted entry's place wins.
+    - Sections with a fixed retail address elsewhere (config/linked_cxx_sections.txt: unit, input section, address)
+      get INFO output sections: .bss/.sbss (the binary holds no bss, only the code that addresses it), data retail
+      has in another unit's range. A line `<unit> =<symbol> <address>` assigns the symbol outright (COMMON symbols:
+      the type info objects, uninitialised globals).
+    - PROVIDE(sym = addr) for the symbols the unit's INCLUDE_ASM build defined (its asm labels, the D_/jtbl_ names
+      of its source), the symbol files and config/linked_cxx_symbols.txt: compiled code keeps string literals, jump
+      tables and static functions local, and asm still linked elsewhere uses those names. PROVIDE only defines a
+      symbol no object defines; the SHA-1 proves the address.
+    This compiler writes no .gnu.linkonce sections (inline copies are weak symbols in .text), so SSX 3's linkonce
+    placement and load order have nothing to do here."""
+    if not LINKED_CXX_UNITS:
+        return
+    ld = ROOT / LD_PATH
+    text = ld.read_text(encoding="utf-8")
+    dotted: Dict[str, Set[str]] = {}
+    for _start, kind, unit in yaml_main_entries():
+        if kind.startswith(".") and unit:
+            dotted.setdefault(unit, set()).add(kind)
+    placed: Dict[str, Dict[str, int]] = {}
+    assigned: Dict[str, int] = {}
+    table = ROOT / LINKED_CXX_SECTIONS
+    if table.exists():
+        for line in table.read_text(encoding="utf-8").split("\n"):
+            f = line.split("#")[0].split()
+            if len(f) == 3 and f[0] in LINKED_CXX_UNITS:
+                if f[1].startswith("="):
+                    assigned[f[1][1:]] = int(f[2], 16)
+                else:
+                    placed.setdefault(f[0], {})[f[1]] = int(f[2], 16)
+    fixed = []
+    for unit in LINKED_CXX_UNITS:
+        u = re.escape(unit)
+        m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
+        if not m:
+            sys.exit(f"config/linked_cxx.txt: {unit} has no .text line in {LD_PATH}")
+        indent, obj = m.group(1), m.group(2)
+        undotted = re.compile(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", re.M)
+        for section in sorted(set(undotted.findall(text))):
+            if section in dotted.get(unit, ()):
+                sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted {section[1:]} one")
+            text = text.replace(f"{indent}{obj}({section});\n", "", 1)
+        text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
+        for section, addr in placed.get(unit, {}).items():
+            text = text.replace(f"{indent}{obj}({section});\n", "", 1)
+            fixed.append(f"    .lcxx.{len(fixed)} 0x{addr:08X} (INFO) : {{ {obj}({section}); }}\n")
+    anchor = "\n    main_ROM_START = __romPos;"
+    if anchor not in text:
+        sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
+    text = text.replace(anchor, "\n" + "".join(fixed) + anchor, 1)
+    provides = "".join(f'PROVIDE("{name}" = 0x{addr:08X});\n' for name, addr in sorted(linked_cxx_asm_symbols().items())
+                       if name not in assigned)
+    provides += "".join(f'"{name}" = 0x{addr:08X};\n' for name, addr in sorted(assigned.items()))
+    text = text.replace("SECTIONS\n{\n", provides + "SECTIONS\n{\n", 1)
+    ld.write_text(text, encoding="utf-8")
+
+
+def linked_cxx_asm_symbols() -> Dict[str, int]:
+    """Symbols with known retail addresses that the linker script PROVIDEs when config/linked_cxx.txt has units: the
+    symbol files, config/linked_cxx_symbols.txt (C++ names of retail labels that only compiled code uses), and for each
+    linked unit the labels of its asm files (functions, jump tables, INCLUDE_RODATA data, splat's extracted data)
+    and the D_/jtbl_ names in its source."""
+    label = re.compile(r"\s*(?:glabel|dlabel|jlabel|alabel)\s+(\S+)")
+    where = re.compile(r"\s*/\*\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s")
+    symbols: Dict[str, int] = {}
+    for path in SYMBOL_FILES + [LINKED_CXX_SYMBOLS]:
+        if not (ROOT / path).exists():
+            continue
+        for line in (ROOT / path).read_text(encoding="utf-8").split("\n"):
+            m = re.match(r"\s*([A-Za-z_.$][\w$.]*)\s*=\s*0x([0-9A-Fa-f]+);", line)
+            if m:
+                symbols.setdefault(m.group(1), int(m.group(2), 16))
+    for unit in LINKED_CXX_UNITS:
+        folder, stem = os.path.split(unit)
+        files = sorted((ROOT / "asm" / "nonmatchings" / unit).glob("*.s")) + \
+            sorted((ROOT / "asm" / "data" / folder).glob(stem + ".*.s"))
+        for path in files:
+            lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+            for i, line in enumerate(lines):
+                m = label.match(line)
+                # .L labels are local, except the case labels (jlabel) of a jump table in another unit's data
+                if not m or (m.group(1).startswith(".") and not line.lstrip().startswith("jlabel")):
+                    continue
+                for nxt in lines[i + 1:i + 6]:
+                    w = where.match(nxt)
+                    if w:
+                        symbols[m.group(1)] = int(w.group(1), 16)
+                        break
+        for ext in (".cpp", ".c"):
+            src = ROOT / "src" / (unit + ext)
+            if src.exists():
+                for name, addr in re.findall(r"\b((?:D|jtbl)_([0-9A-F]{8}))\b", src.read_text(encoding="utf-8", errors="replace")):
+                    symbols.setdefault(name, int(addr, 16))
+    return symbols
 
 
 def main():
@@ -765,6 +930,7 @@ def main():
 
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    place_linked_cxx_sections()
     pad_owned_data()
 
     linker_entries = split.linker_writer.entries
@@ -773,7 +939,11 @@ def main():
         build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True, sn_gcc=prepare_sn_compiler(),
                     game_cc1plus=prepare_game_compiler())
     else:
-        build_stuff(linker_entries, do_skip_checksum)
+        # A linked unit's compiled object needs the game's compiler (Wine), or SN's for an EA library unit.
+        needs_sn = any(next((g for g in LIBRARY_GROUPS if u.startswith(g["units"])), {}).get("compiler") == "sn"
+                       for u in LINKED_CXX_UNITS)
+        build_stuff(linker_entries, do_skip_checksum, sn_gcc=prepare_sn_compiler() if needs_sn else None,
+                    game_cc1plus=prepare_game_compiler() if LINKED_CXX_UNITS else None)
 
     write_permuter_settings()
 

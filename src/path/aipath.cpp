@@ -95,4 +95,6 @@ int cAIPath::getPathAttributes() const
 }
 #endif
 
+INCLUDE_RODATA("path/aipath", _vt$7cAIPath);
+
 INCLUDE_ASM("path/aipath", __tf7cAIPath);
