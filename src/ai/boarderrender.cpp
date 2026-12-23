@@ -371,22 +371,25 @@ INCLUDE_ASM("ai/boarderrender", func_00136370);
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 
-INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP8t4Matrix);
+INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix);
 
-INCLUDE_ASM("ai/boarderrender", func_00136E38__14cBoarderRenderP8t4Matrix);
+INCLUDE_ASM("ai/boarderrender", func_00136E38__14cBoarderRenderP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
 // 68.2%, see doc/problematic_functions.md
-void cBoarderRender::func_00136E38(t4Matrix* out)
+void cBoarderRender::func_00136E38(tBoarderRenderMatrix* out)
 {
-    *out = Unknown5760;
+    out->Row0.t4vect::operator=(Unknown5760.Rows[0]);
+    out->Row1.t4vect::operator=(Unknown5760.Rows[1]);
+    out->Row2.t4vect::operator=(Unknown5760.Rows[2]);
+    out->Row3.t4vect::operator=(Unknown5760.Rows[3]);
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00136E70__FP15cBoarderHandleriii);
+INCLUDE_ASM("ai/boarderrender", func_00136E70__15cBoarderHandleriii);
 #ifdef SKIP_ASM
-void func_00136E70(cBoarderHandler* object, int arg1, int arg2, int arg3)
+void cBoarderHandler::func_00136E70(int arg1, int arg2, int arg3)
 {
-    object->Unknown3E0->func_00135258(object, arg1, arg2, arg3);
+    Unknown3E0->func_00135258(this, arg1, arg2, arg3);
 }
 #endif
 

@@ -40,9 +40,9 @@ struct tBoarderValue : t3vect {
     void func_001230E0(float value);
     void clear()
     {
+        Vector.Z = 0.0f;
         Vector.X = 0.0f;
         Vector.Y = 0.0f;
-        Vector.Z = 0.0f;
     }
 };
 

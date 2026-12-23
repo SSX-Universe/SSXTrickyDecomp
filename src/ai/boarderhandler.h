@@ -160,20 +160,28 @@ struct tBoarderRenderVector {
     /* 0x00 */ float Values[4];
 };
 
-struct tBoarderRenderMatrix : t4Matrix {
-    tBoarderRenderMatrix() {}
+// A matrix kept as four vectors.
+struct tBoarderRenderMatrix {
+    /* 0x00 */ t4Vector Row0;
+    /* 0x10 */ t4Vector Row1;
+    /* 0x20 */ t4Vector Row2;
+    /* 0x30 */ t4Vector Row3;
 };
 
 // The rings of up to seven matrices at 0x20 and 0x200 of the rider's drawing side. Size 0x1E0.
 // descriptive name
 struct tBoarderRenderRecord {
-    tBoarderRenderRecord() { clear(); }
+    tBoarderRenderRecord()
+    {
+        Unknown1C4 = 0;
+        Unknown1C0 = 0;
+    }
     void clear()
     {
         Unknown1C4 = 0;
         Unknown1C0 = 0;
     }
-    t4Matrix* next() { return &Matrices[Unknown1C0]; }
+    tBoarderRenderMatrix* next() { return &Matrices[Unknown1C0]; }
     void add()
     {
         Unknown1C0 = (Unknown1C0 + 1) % 7;
@@ -202,8 +210,8 @@ public:
     virtual ~cBoarderRender();
     virtual void update();
     void func_00136148();
-    void func_00136C48(t4Matrix* out);
-    void func_00136E38(t4Matrix* out);
+    void func_00136C48(tBoarderRenderMatrix* out);
+    void func_00136E38(tBoarderRenderMatrix* out);
 
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int Unknown004;
@@ -241,10 +249,20 @@ class cRailSlideMotion : public cRailSlideMotionState, virtual public cBoarder {
 class cStaticMotion : virtual public cBoarder {
 };
 
+// The object at 0x70 of cWipeOutMotion (unnamed; its constructor is func_001537D0).
+class cAIUnknown560 {
+public:
+    cAIUnknown560();
+
+    /* 0x00 */ t4Vector Unknown00;
+    /* 0x10 */ char Unknown10[0x80];
+};
+
 // 0x4F0 (motion state 5). Size 0x100.
 class cWipeOutMotion : public cWipeoutMotionState, virtual public cBoarder {
 public:
-    /* 0x64 */ char Unknown64[0x9C];
+    /* 0x64 */ char Unknown64[0xC];
+    /* 0x70 */ cAIUnknown560 Unknown70;
 };
 
 // 0x5F0 (motion state 6). Size 0x10.
@@ -330,9 +348,8 @@ class cGetupFromSitControl : virtual public cBoarder {
 class cWipeOutControl : virtual public cBoarder {
 };
 
-// 0x7F0 (control state 20). Size 0x10. Its RTTI name is cWipeOutRecoverControl (type-info function 0x120998), which
-// ai/ai.h still uses for another class, the AI's object at 0x124.
-class cBoarderUnknown7F0 : virtual public cBoarder {
+// 0x7F0 (control state 20). Size 0x10.
+class cWipeOutRecoverControl : virtual public cBoarder {
 };
 
 // 0x800 (control state 21). Size 0x10.
@@ -372,7 +389,7 @@ class cBoarderHandler : public cBoarderRender,
                         public cSitAndWaitControl,
                         public cGetupFromSitControl,
                         public cWipeOutControl,
-                        public cBoarderUnknown7F0,
+                        public cWipeOutRecoverControl,
                         public cLessonWaitControl,
                         public cResetWaitControl,
                         public cBxSortObjNode {
@@ -393,6 +410,7 @@ public:
     void func_0011C770();
     void func_0011C9A0();
     void func_001364D0();
+    void func_00136E70(int arg1, int arg2, int arg3);
     void func_00136E90();
     tBoarderRenderVector* func_00136FF0(int index);
     tBoarderRenderVector* func_00137000(int index);

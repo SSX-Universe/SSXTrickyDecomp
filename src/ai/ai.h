@@ -338,8 +338,10 @@ public:
 class cAIUnknown700 {
 public:
     void func_00123098(t4vect* box);
+    void setOwner(cBxSortObjNode* node) { Unknown84 = node; }
 
-    /* 0x00 */ char Unknown00[0x88];
+    /* 0x00 */ char Unknown00[0x84];
+    /* 0x84 */ cBxSortObjNode* Unknown84; // the rider's handler (cBroadPhaseBox::Owner)
 };
 void func_001507E8(void* object, t4vect* first, t4vect* second);
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
@@ -504,7 +506,7 @@ public:
     /* 0x000 */ // vtable pointer (cBoarderCache's)
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;
-    /* 0x6E0 */ char Unknown6E0[0x20];
+    /* 0x6E0 */ t4vect Unknown6E0[2]; // the corners the box at 0x700 is set to
     /* 0x700 */ cAIUnknown700 Unknown700;
     /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
     /* 0x78C */ int Unknown78C; // the same
@@ -654,7 +656,6 @@ public:
 void func_0013BAD8(const char* name);
 void func_00180350(cAIUnknown730* game);
 void func_00181D50(cAIUnknown730* game);
-void func_00136E70(cBoarderHandler* object, int arg1, int arg2, int arg3);
 void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);

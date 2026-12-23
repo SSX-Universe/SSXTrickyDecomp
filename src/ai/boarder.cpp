@@ -365,7 +365,7 @@ INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiii);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A798(int arg1, int arg2, int arg3)
 {
-    func_00136E70(Unknown5AE0, arg1, arg2, arg3);
+    Unknown5AE0->func_00136E70(arg1, arg2, arg3);
 }
 #endif
 
@@ -483,6 +483,15 @@ void cBoarder::func_0011B1F8()
 #endif
 
 INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
+#ifdef SKIP_ASM
+cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, 0x3EF)
+{
+    Unknown5AE0 = this;
+    Unknown700.setOwner(this);
+    Unknown700.func_00123098(Unknown6E0);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(reinterpret_cast<cBroadPhaseBox*>(&Unknown700));
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011C648__15cBoarderHandleri);
 #ifdef SKIP_ASM
@@ -641,7 +650,7 @@ void cBoarderHandler::func_0011C840()
         func_00108190(static_cast<cWipeOutControl*>(this));
         break;
     case 20:
-        func_00108280(static_cast<cBoarderUnknown7F0*>(this));
+        func_00108280(static_cast<cWipeOutRecoverControl*>(this));
         break;
     case 22:
         func_00106A48(static_cast<cResetWaitControl*>(this));
@@ -775,7 +784,7 @@ void cBoarderHandler::func_0011C9A0()
         func_00108140(static_cast<cWipeOutControl*>(this));
         break;
     case 20:
-        func_00108198(static_cast<cBoarderUnknown7F0*>(this));
+        func_00108198(static_cast<cWipeOutRecoverControl*>(this));
         break;
     case 21:
         func_00106540(static_cast<cLessonWaitControl*>(this));
@@ -1474,10 +1483,15 @@ void cBoarderHandler::func_0017DF00()
 INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
+#ifdef SKIP_ASM
+cBoarderHandler::~cBoarderHandler()
+{
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", __tf22cWipeOutRecoverControl);
 
-INCLUDE_ASM("ai/boarder", _$_18cBoarderUnknown7F0);
+INCLUDE_ASM("ai/boarder", _$_22cWipeOutRecoverControl);
 
 INCLUDE_ASM("ai/boarder", __tf15cWipeOutControl);
 
