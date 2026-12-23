@@ -1,6 +1,9 @@
 #include "common.h"
+#include "bx/bxutil.h"
+#include "filesys_internal.h"
 #include "math/vector.h"
 #include "realmem.h"
+#include "snd_internal.h"
 #include "stdio.h"
 #include "string.h"
 #include "sound/fileparser.h"
@@ -8,18 +11,98 @@
 
 
 INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
+#ifdef SKIP_ASM
+tCrowdFileList::tCrowdFileList()
+{
+    mNumEventData = 0;
+    for (int i = 4; i >= 0; i--) {
+        mpData[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", _$_14tCrowdFileList);
+#ifdef SKIP_ASM
+tCrowdFileList::~tCrowdFileList()
+{
+    Purge();
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", Load__14tCrowdFileListPCci);
+#ifdef SKIP_ASM
+bool tCrowdFileList::Load(const char* name, int memFlags)
+{
+    if (mNumEventData < 5) {
+        char* data = static_cast<char*>(FILE_loadz(name, memFlags));
+        mpData[mNumEventData] = data;
+        if (data) {
+            mNumEventData++;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", GetRandom__14tCrowdFileList);
+#ifdef SKIP_ASM
+char* tCrowdFileList::GetRandom()
+{
+    if (mNumEventData == 0) {
+        return 0;
+    }
+    return mpData[BXrand() % mNumEventData];
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", Purge__14tCrowdFileList);
+#ifdef SKIP_ASM
+void tCrowdFileList::Purge()
+{
+    for (int i = 0; i < mNumEventData; i++) {
+        delete[] mpData[i];
+        mpData[i] = 0;
+    }
+    mNumEventData = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", __14tCrowdInstance);
+#ifdef SKIP_ASM
+tCrowdInstance::tCrowdInstance()
+    : mViewPort(-1), mPosition(0.0f, 0.0f, 0.0f, 0.0f), mNumCrowdObjects(0), mBank(-1)
+{
+    mHandle = -1;
+    mNumCrowdAmbience = 0;
+    mVolume = 0;
+    mVolControl = 0;
+    mState = 0;
+    mSwellTime = 0.0f;
+    mLevel = 0;
+    mAmbientCheerIntensity = 3;
+    for (int i = 0; i < 15; i++) {
+        mCrowdObjectsInfo[i].pCrowdObjectPos = 0;
+        mCrowdObjectsInfo[i].mVolume = 0;
+        mCrowdObjectsInfo[i].pInfo = 0;
+    }
+    for (int j = 0; j < 3; j++) {
+        mCrowdAmbientInfo[j].mIndex = j;
+        mCrowdAmbientInfo[j].sampleID = -1;
+        mCrowdAmbientInfo[j].handle = -1;
+        mCrowdAmbientInfo[j].numObjects = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", _$_14tCrowdInstance);
+#ifdef SKIP_ASM
+tCrowdInstance::~tCrowdInstance()
+{
+    func_00220720();
+    func_00220338(0.0f);
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
 #ifdef SKIP_ASM
@@ -699,14 +782,61 @@ void cCrowdSys::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002214D0);
+INCLUDE_ASM("sound/crowdsys", CROWD_GetData__9cCrowdSysi);
+#ifdef SKIP_ASM
+tCrowdLevelData* cCrowdSys::CROWD_GetData(int intensity)
+{
+    return &CrowdData[intensity];
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
 
 INCLUDE_ASM("sound/crowdsys", _$_15tCrowdLevelData);
 
-INCLUDE_ASM("sound/crowdsys", func_002215A8);
+INCLUDE_ASM("sound/crowdsys", func_002215A8__FP20cBankMonitorInstancei);
+#ifdef SKIP_ASM
+// The same code as cBankMonitorInstance::func_0021E7E0 again.
+void func_002215A8(cBankMonitorInstance* instance, int bend)
+{
+    func_002D0908();
+    SNDpitchbend(instance->mHandle, bend);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/crowdsys", func_002215E8);
+INCLUDE_ASM("sound/crowdsys", func_002215E8__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_002215E8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/crowdsys", func_00221628);
+INCLUDE_ASM("sound/crowdsys", func_00221628__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00221628(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

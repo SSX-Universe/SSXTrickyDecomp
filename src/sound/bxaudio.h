@@ -156,6 +156,7 @@ public:
     int func_0021E690();
     float func_0021E6B0();
     int func_0021E6B8();
+    void func_0021E6E0(int value);
     void func_00212270(int value);
     void func_00212278(int value);
     void func_00214E00();
@@ -252,7 +253,6 @@ public:
     void func_00213D60();
     void func_00213F88();
     void func_002141D0();
-    void func_00228D10(int value);
     void func_00211B58();
     void func_002116D8();
     void func_00214E60(int flag);
@@ -294,7 +294,6 @@ public:
     void func_002174F8(cBoarder* rider, int a2);
     void func_00233E78(cBoarder* rider);
 
-    /* 0x382C */ char Unknown382C[0x4];
     /* 0x3830 */ int Unknown3830;
     /* 0x3834 */ int mPreset; // SSX 3's name
     /* 0x3838 */ int Unknown3838;

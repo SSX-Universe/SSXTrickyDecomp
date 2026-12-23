@@ -46,7 +46,7 @@ public:
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1
     /* 0x314 */ char Unknown314[0x4];
     /* 0x318 */ int mFreedHead; // freed blocks above mMainMemHighAddr, by address, or -1
-    /* 0x31C */ int mLoadLimited;
+    /* 0x31C */ bool mLoadLimited;
 };
 
 #endif /* SOUND_PS2SOUNDMAN_H */

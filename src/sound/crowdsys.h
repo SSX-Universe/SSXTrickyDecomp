@@ -111,6 +111,7 @@ public:
     void func_00221330();
     void func_002213F0(cBankMonitorInstance* monitor, float delta);
     int func_002213F8(int instance);
+    tCrowdLevelData* CROWD_GetData(int intensity); // SSX 3's name (inline there)
 
     /* 0x3728 */ int mNumInstances;
     /* 0x372C */ tCrowdInstance* mpCrowdInstances;

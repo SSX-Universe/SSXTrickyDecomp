@@ -7,6 +7,17 @@
 INCLUDE_ASM("sound/ps2soundman", func_00225FA0);
 
 INCLUDE_ASM("sound/ps2soundman", __16cPS2SoundManager);
+#ifdef SKIP_ASM
+cPS2SoundManager::cPS2SoundManager()
+{
+    mSoundHeap = 0;
+    mMode = 0;
+    mMainMemHighAddr = -1;
+    mUnusedHead = -1;
+    mFreedHead = -1;
+    mLoadLimited = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ps2soundman", _$_16cPS2SoundManager);
 #ifdef SKIP_ASM
@@ -263,13 +274,72 @@ void cPS2SoundManager::RestoreSoundMemLoadLimits()
 #endif
 
 INCLUDE_ASM("sound/ps2soundman", AllocBlock__16cPS2SoundManager);
+#ifdef SKIP_ASM
+tSoundBlock* cPS2SoundManager::AllocBlock()
+{
+    if (mUnusedHead < 0) {
+        return 0;
+    }
+    tSoundBlock* block = &mBlocks[mUnusedHead];
+    mUnusedHead = block->mNext;
+    block->mNext = -1;
+    return block;
+}
+#endif
 
 INCLUDE_ASM("sound/ps2soundman", FreeBlock__16cPS2SoundManagerP11tSoundBlock);
+#ifdef SKIP_ASM
+void cPS2SoundManager::FreeBlock(tSoundBlock* block)
+{
+    mMainMemHighAddr = block->highAddr;
+    block->lowAddr = -1;
+    block->highAddr = -1;
+    block->size = 0;
+    block->mNext = mUnusedHead;
+    block->state = 0;
+    mUnusedHead = block->mId;
+    if (!mLoadLimited) {
+        func_002D0A80(-1, mMainMemHighAddr);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/ps2soundman", __tf16cPS2SoundManager);
 
 INCLUDE_ASM("sound/ps2soundman", __tf13cSoundManager);
 
-INCLUDE_ASM("sound/ps2soundman", func_002267C8);
+INCLUDE_ASM("sound/ps2soundman", func_002267C8__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_002267C8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_00226808);
+INCLUDE_ASM("sound/ps2soundman", func_00226808__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00226808(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

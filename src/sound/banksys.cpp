@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "banksys.h"
+#endif
 #include "math/vector.h"
 #include "realmem.h"
 #include "sound/banksys.h"
@@ -133,16 +136,33 @@ int cBankSys::SFX_Play2D(int Bank, int Patch)
 }
 #endif
 
-INCLUDE_ASM("sound/banksys", func_0020D2D8);
+// The copies of the header's inline functions.
+INCLUDE_ASM("sound/banksys", SFX_Begin__8cBankSysii);
 
-INCLUDE_ASM("sound/banksys", func_0020D4D0);
+INCLUDE_ASM("sound/banksys", SFX_Begin__8cBankSysi);
 
-INCLUDE_ASM("sound/banksys", func_0020D6B0);
+INCLUDE_ASM("sound/banksys", SFX_Begin__8cBankSys);
 
-INCLUDE_ASM("sound/banksys", func_0020D868);
+INCLUDE_ASM("sound/banksys", SFX_Patch__8cBankSysi);
 
-INCLUDE_ASM("sound/banksys", func_0020D880);
+INCLUDE_ASM("sound/banksys", SFX_Bank__8cBankSysi);
 
 INCLUDE_ASM("sound/banksys", __tf8cBankSys);
 
-INCLUDE_ASM("sound/banksys", func_0020D8E8);
+INCLUDE_ASM("sound/banksys", func_0020D8E8__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_0020D8E8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

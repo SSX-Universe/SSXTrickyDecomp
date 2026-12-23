@@ -11,21 +11,6 @@
 #include "sound/controller.h"
 #include "sound/soundsys.h"
 
-// The PATH player table (unnamed): one slot per player, 24 in all. Size 0x3C.
-struct tPathSlot {
-    /* 0x00 */ int Handle;          // the SND stream, or -1
-    /* 0x04 */ int Stream;          // the bank player's stream
-    /* 0x08 */ int Request;         // the stream's current request
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Pending;
-    /* 0x14 */ unsigned short SavedPitch; // the pitch to restore after a pause
-    /* 0x16 */ signed char IsBank;  // set when the slot plays a bank sound rather than a stream
-    /* 0x17 */ char Name[9];        // the file's name, without its extension
-    /* 0x20 */ void* Buffer;        // freed with REAL__MEM_free
-    /* 0x24 */ SNDPLAYOPTS Opts;
-};
-extern tPathSlot D_00343158[24];
-int func_00222FB0(); // a free slot, or a negative number
 void* func_00223098(const char* file); // reads a file into a new block
 int func_00223128(); // the library timer callback
 extern int (*D_0034313C)();

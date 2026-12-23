@@ -1240,4 +1240,20 @@ void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", _GLOBAL_$I$WORLDTRIGGERMANAGER_Init__Fv);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E4A0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E4A0__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_0022E4A0(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

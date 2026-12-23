@@ -63,6 +63,14 @@ struct tInstanceAudio {
     /* 0x4 */ tInstanceAudioData* Data;
 };
 
+// The file's start. In the file an instance is its key and its data an offset (descriptive name).
+struct tWorldAudioFile {
+    /* 0x0 */ char Unknown00; // must be 0
+    /* 0x4 */ float Version; // must be 1.0f
+    /* 0x8 */ int NumInstances;
+    /* 0xC */ tInstanceAudio Instances[1];
+};
+
 // A link of a grid cell's list. Size 8 (descriptive name; "GRID NODES" is the allocation tag).
 struct tAudioGridNode {
     /* 0x0 */ tInstanceAudio* Audio;
@@ -79,6 +87,12 @@ struct tAudioGridCell {
 // The world's audio emitters, SSX 3's cWorldSound with a grid over the course instead of an octree. Size 0x34.
 class cWorldSound {
 public:
+    cWorldSound();
+    ~cWorldSound();
+    // SSX 3's names.
+    int InitWorldAudioFile(const char* name);
+    void PurgeWorldAudioFile();
+    int ResolveAudioFile();
     int CreateAudioGrid();
     void CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min, t3Vector& max);
     void CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max);
@@ -87,7 +101,7 @@ public:
     float CalculateVolume(float type, float distance);
 
     /* 0x00 */ char* File;
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Unknown04; // the file's size
     /* 0x08 */ int NumInstances;
     /* 0x0C */ tInstanceAudio* Instances;
     /* 0x10 */ int Width; // in cells

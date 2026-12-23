@@ -3,6 +3,13 @@
 #include "sound/controller.h"
 
 INCLUDE_ASM("sound/controller", __11cControllerii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cController::cController(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
+    : cCrowdSys(MaxBanks, numStreams, audioMode)
+{
+    Unknown382C = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/controller", _$_11cController);
 #ifdef SKIP_ASM
@@ -73,8 +80,38 @@ void cController::MONITOR_Update()
 }
 #endif
 
-INCLUDE_ASM("sound/controller", func_0021EB70__11cControllerf);
+INCLUDE_ASM("sound/controller", Update__11cControllerf);
+#ifdef SKIP_ASM
+void cController::Update(float time)
+{
+    ASYNCSYS_Update();
+    CROWD_Update();
+    BANKMONITOR_Update(time);
+    func_002256A0();
+    func_00228998();
+    STREAM_Update();
+}
+#endif
 
-INCLUDE_ASM("sound/controller", func_0021EBD8);
+INCLUDE_ASM("sound/controller", func_0021EBD8__Fv);
+#ifdef SKIP_ASM
+// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
+extern t3Vector D_003D2A08;
+extern t3Vector D_003D2A18;
+extern t3Vector D_003D2A28;
+
+void func_0021EBD8()
+{
+    D_003D2A28.Vector.X = 1.0f;
+    D_003D2A28.Vector.Y = 0.0758f;
+    D_003D2A28.Vector.Z = 0.002f;
+    D_003D2A18.Vector.X = 1.0f;
+    D_003D2A18.Vector.Y = 0.4746f;
+    D_003D2A18.Vector.Z = 0.0f;
+    D_003D2A08.Vector.X = 1.0f;
+    D_003D2A08.Vector.Y = 0.9645f;
+    D_003D2A08.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("sound/controller", __tf11cController);

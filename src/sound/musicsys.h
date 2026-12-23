@@ -116,6 +116,24 @@ public:
     void MUSIC_StopBeatMonitor(int force);
     void MUSIC_Stop();
     void func_00225E40(); // unnamed
+    // SSX 3's names.
+    int MUSIC_GetNumSongs();
+    int MUSIC_GetCurrentSongNum();
+    char* MUSIC_SongName();
+    int MUSIC_GetStreamHandle(); // -1 without a song
+    cMusicStream* MUSIC_Current();
+    // Unnamed.
+    char* func_00225D20(int index); // a played song's loop bank file
+    char* func_00225E58(); // the current song's
+    int func_00225E00();
+    int func_00225E08();
+    void func_00225E10(int value);
+    int func_00225E18();
+    void func_00225E20();
+    int func_00225E28();
+    cBoarder* func_00225E30();
+    int func_00225E38();
+    int func_00225E88();
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
     void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played
@@ -135,9 +153,25 @@ public:
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ int Unknown3704;
     /* 0x3708 */ int Unknown3708;
-    /* 0x370C */ int Unknown370C;
+    /* 0x370C */ cBoarder* Unknown370C; // the rider func_00225C40 was called for
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ int Unknown3714;
 };
+
+// The PATH player table (unnamed): one slot per player, 24 in all. Size 0x3C.
+struct tPathSlot {
+    /* 0x00 */ int Handle;          // the SND stream, or -1
+    /* 0x04 */ int Stream;          // the bank player's stream
+    /* 0x08 */ int Request;         // the stream's current request
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Pending;
+    /* 0x14 */ unsigned short SavedPitch; // the pitch to restore after a pause
+    /* 0x16 */ signed char IsBank;  // set when the slot plays a bank sound rather than a stream
+    /* 0x17 */ char Name[9];        // the file's name, without its extension
+    /* 0x20 */ void* Buffer;        // freed with REAL__MEM_free
+    /* 0x24 */ SNDPLAYOPTS Opts;
+};
+extern tPathSlot D_00343158[24];
+int func_00222FB0(); // the first free slot, or 24
 
 #endif /* SOUND_MUSICSYS_H */

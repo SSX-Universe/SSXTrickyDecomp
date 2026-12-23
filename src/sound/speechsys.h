@@ -43,7 +43,14 @@ public:
     void SPEECH_Init(); // starts the speech library and gives it its bank memory
     void func_002288D8();
     void func_00228AC0(int index, const char* section); // loads another section into the channel's instance
+    int func_00228AE8(tSpeechSample* sample);
     void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
+    void func_00228BB0(int index, int value); // calls func_002286E0 of it
+    void func_00228BD8(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
+    void func_00228C80(int index);
+    void func_00228D10(int index);
+    int func_00228DD0(int index); // whether the channel is playing
+    int func_00228E10(int index); // the channel's stream, or -1
     int func_00228958(int index);
     void func_00228998();
     void func_00228A00(int index, int stream, const char* section, float* volControl, int a5);
@@ -58,6 +65,8 @@ public:
 extern cSpeechSys* D_00343700;
 // The number of banks loaded by all channels.
 extern int D_00343704;
+// Set while func_00228C80 and func_00228D10 play out a channel.
+extern int D_00343708;
 
 // One speaking channel ("SpeechInstance" is its allocation tag). Tricky's layout, not SSX 3's. Only what
 // decompiled code uses is declared.

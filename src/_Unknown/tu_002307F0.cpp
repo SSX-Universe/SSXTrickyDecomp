@@ -255,7 +255,7 @@ void func_00230DD0(cBXAudio* audio, int line)
         } else if (line < 7000) {
             func_00230660(line - 6000, language);
         }
-        func_00228BD8(audio, 0, 0, func_00230998, 1, 0.0f);
+        audio->func_00228BD8(0, 0, func_00230998, 1, 0.0f);
     }
 }
 #endif
@@ -333,7 +333,7 @@ void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind)
             break;
         }
         func_0022FF28(track, others, speaker, language);
-        func_00228BD8(audio, 0, 0, 0, 1, 0.0f);
+        audio->func_00228BD8(0, 0, 0, 1, 0.0f);
     }
 }
 #endif
@@ -342,7 +342,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002312B0__FP8cBXAudio);
 #ifdef SKIP_ASM
 int func_002312B0(cBXAudio* audio)
 {
-    int handle = audio->STREAM_GetCurrActiveSampleHandle(func_00228E10(audio, 0));
+    int handle = audio->STREAM_GetCurrActiveSampleHandle(audio->func_00228E10(0));
     if (handle < 0) {
         return 0;
     }
@@ -358,7 +358,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00231318__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00231318()
 {
-    int handle = STREAM_GetCurrActiveSampleHandle(func_00228E10(this, 0));
+    int handle = STREAM_GetCurrActiveSampleHandle(func_00228E10(0));
     if (handle >= 0) {
         cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
         if (instance && reinterpret_cast<int>(instance->mPtr) == 1) {
@@ -414,7 +414,7 @@ void cBXAudio::func_00231398(int value)
         }
         int which = 1;
         func_00230388(event, func_002309A8(this), which);
-        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(0, 0, 0, 0, 0.0f);
     }
 }
 #endif
@@ -425,7 +425,7 @@ void cBXAudio::func_002314E0(int index)
 {
     int which = D_003A2750[index];
     func_00230400(which, func_002309A8(this));
-    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(0, 0, 0, 0, 0.0f);
 }
 #endif
 
@@ -638,7 +638,7 @@ int func_00231800(cBXAudio* audio)
         }
         func_002300C8(medal, 2, language, record, 1);
     }
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+    audio->func_00228BD8(0, 0, 0, 0, 0.0f);
     audio->Unknown7DCC |= 1;
     return 1;
 }
@@ -680,7 +680,7 @@ int func_00231AF8(cBXAudio* audio)
     int record = func_002315E0(audio, id) & 0x3C0;
     audio->func_00228D10(0);
     func_00230500(medal, 3, language, record, 0x11, 1);
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+    audio->func_00228BD8(0, 0, 0, 0, 0.0f);
     audio->Unknown7DCC |= 1;
     return 1;
 }
@@ -698,7 +698,7 @@ void cBXAudio::func_00231C50()
     Unknown7DCC |= 0x10;
     if (func_00231548(this)) {
         func_00230610(2);
-        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(0, 0, 0, 0, 0.0f);
     }
     tAIUnknownTable* table = &D_0032B390;
     const int language = func_002309A8(this);
@@ -735,7 +735,7 @@ void cBXAudio::func_00231C50()
                 break;
             }
             func_00230240(0xB, next, language, kind);
-            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(0, 0, 0, 0, 0.0f);
             int best = 0;
             int player = 0;
             for (int i = 0; i < D_0032B390.Roster.Count; i++) {
@@ -760,19 +760,19 @@ void cBXAudio::func_00231C50()
             if (best) {
                 if (!func_00228958(0)) {
                     func_00230610(2);
-                    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+                    func_00228BD8(0, 0, 0, 0, 0.0f);
                 }
                 func_00230168(best, language);
-                func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+                func_00228BD8(0, 0, 0, 0, 0.0f);
             }
         }
     } else if (roster->Unknown320 == 5) {
         if (func_0016BAA8(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3) {
             func_00230240(0x11, 4, language, kind);
-            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(0, 0, 0, 0, 0.0f);
         }
     }
-    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(0, 0, 0, 0, 0.0f);
 }
 #endif
 
@@ -782,12 +782,12 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00231FF8__8cBXAudio);
 // 97.3%, see doc/problematic_functions.md
 void cBXAudio::func_00231FF8()
 {
-    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(0, 0, 0, 0, 0.0f);
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if ((roster->Unknown320 == 4 || roster->Unknown320 == 2) && D_0032B390.func_00164288() < 2) {
         if (!func_00228958(0)) {
             func_00230610(2);
-            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(0, 0, 0, 0, 0.0f);
         }
         const int language = func_002309A8(this);
         int id = static_cast<signed char>(*D_0032B390.func_00164318(0));
@@ -826,7 +826,7 @@ void cBXAudio::func_00231FF8()
             mood |= 8;
         }
         func_002306C0(mood, language);
-        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(0, 0, 0, 0, 0.0f);
     }
 }
 #endif
@@ -860,7 +860,7 @@ void cBXAudio::func_00232240(int seconds)
             break;
         }
         func_002301C8(event, which, language);
-        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(0, 0, 0, 0, 0.0f);
     }
 }
 #endif
@@ -871,7 +871,7 @@ void cBXAudio::func_00232330()
 {
     if (func_00231548(this)) {
         func_00230610(2);
-        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(0, 0, 0, 0, 0.0f);
     }
     const int language = func_002309A8(this);
     int count = D_003353F8;
@@ -917,7 +917,7 @@ void cBXAudio::func_00232330()
             func_002302C8(track, language);
         }
     }
-    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(0, 0, 0, 0, 0.0f);
 }
 #endif
 
@@ -2705,7 +2705,7 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F3F0(speaker, listener);
                         }
-                        func_00228BD8(this, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+                        func_00228BD8(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
                     } else {
                         int close = func_00234C38(this, opponent, rider);
                         int speaker = func_00234698(opponent);
@@ -2715,7 +2715,7 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F4B0(speaker, listener);
                         }
-                        func_00228BD8(this, 1, &opponent->Unknown140, 0, opponent->Unknown464->Unknown64, 0.0f);
+                        func_00228BD8(1, &opponent->Unknown140, 0, opponent->Unknown464->Unknown64, 0.0f);
                     }
                 }
             }
@@ -2729,7 +2729,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234BB8__FP8cBXAudioi);
 // Stops the riders' channel if `speaker` is the one speaking; whether the channel is free.
 int func_00234BB8(cBXAudio* audio, int speaker)
 {
-    int handle = audio->STREAM_GetCurrActiveSampleHandle(func_00228E10(audio, 1));
+    int handle = audio->STREAM_GetCurrActiveSampleHandle(audio->func_00228E10(1));
     if (handle < 0) {
         return 1;
     }
@@ -2802,7 +2802,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
     }
     int speaker;
     int line = 0x40;
-    const t4vect* position;
+    t4vect* position;
     int channel;
     if (!opponentTalks) {
         int close = func_00234C38(audio, rider, opponent);
@@ -2835,7 +2835,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
         }
     }
     func_0022FA30(speaker, line);
-    func_00228BD8(audio, 1, position, 0, channel, 0.0f);
+    audio->func_00228BD8(1, position, 0, channel, 0.0f);
 }
 #endif
 
@@ -2850,7 +2850,7 @@ void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
             int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998);
             if (view >= 0 && view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), D_00343998)) {
                 func_0022F330(func_00234698(rider), func_00234730(opponent));
-                func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+                audio->func_00228BD8(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
             }
         }
     }
@@ -2872,7 +2872,7 @@ void cBXAudio::func_00235090(cBoarder* rider)
             } else {
                 func_0022F680(speaker, which);
             }
-            func_00228BD8(this, 1, &rider->Unknown140, 0, 13, 0.0f);
+            func_00228BD8(1, &rider->Unknown140, 0, 13, 0.0f);
         }
     }
 }
@@ -2894,7 +2894,7 @@ void cBXAudio::func_00235170(cBoarder* rider, int which)
                 func_0022F6E0(speaker);
                 break;
             }
-            func_00228BD8(this, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            func_00228BD8(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -2912,7 +2912,7 @@ void func_00235298(cBXAudio* audio, cBoarder* rider, float amount)
             } else {
                 func_0022F780(speaker);
             }
-            func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            audio->func_00228BD8(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -2927,7 +2927,7 @@ void func_00235398(cBXAudio* audio, cBoarder* rider, int which)
         if (audio->func_00228958(1) && audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998) >= 0) {
             if (which) {
                 func_0022F5D0(func_00234698(rider));
-                func_00228BD8(audio, 1, &rider->Unknown140, 0, 13, 0.0f);
+                audio->func_00228BD8(1, &rider->Unknown140, 0, 13, 0.0f);
             } else {
                 audio->func_00235090(rider);
             }
@@ -2944,7 +2944,7 @@ void func_00235468(cBXAudio* audio, cBoarder* rider)
         int speaker = func_00234698(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998) >= 0) {
             func_0022F820(speaker);
-            func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            audio->func_00228BD8(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -2960,7 +2960,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235530__Fi);
 void func_00235530(int handle)
 {
     Push(D_00343050->Unknown7DD4, handle);
-    func_00228BB0(D_00343050, 1, 0);
+    D_00343050->func_00228BB0(1, 0);
     D_00343050->Unknown7DD8 = 1;
 }
 #endif

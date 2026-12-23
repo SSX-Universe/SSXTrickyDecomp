@@ -425,27 +425,189 @@ void cSpeechSys::func_00228A00(int index, int stream, const char* section, float
 #endif
 
 INCLUDE_ASM("sound/speechsys", func_00228AC0__10cSpeechSysiPCc);
+#ifdef SKIP_ASM
+void cSpeechSys::func_00228AC0(int index, const char* section)
+{
+    if (mSpeechInstance[index]) {
+        mSpeechInstance[index]->LoadConfig(index, section);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228AE8);
+INCLUDE_ASM("sound/speechsys", func_00228AE8__10cSpeechSysP13tSpeechSample);
+#ifdef SKIP_ASM
+// Offers the sample to each channel until one takes it; returns what that channel did.
+int cSpeechSys::func_00228AE8(tSpeechSample* sample)
+{
+    for (int i = 0; i < 2; i++) {
+        if (mSpeechInstance[i]) {
+            int result = mSpeechInstance[i]->func_00228400(sample);
+            if (result >= 0) {
+                if (mCallbackIndex == i) {
+                    mQueueSpeechCallback(result);
+                }
+                return result;
+            }
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_00228B88__10cSpeechSysii);
+#ifdef SKIP_ASM
+void cSpeechSys::func_00228B88(int index, int value)
+{
+    if (mSpeechInstance[index]) {
+        mSpeechInstance[index]->func_002286D8(value);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228BB0);
+INCLUDE_ASM("sound/speechsys", func_00228BB0__10cSpeechSysii);
+#ifdef SKIP_ASM
+void cSpeechSys::func_00228BB0(int index, int value)
+{
+    if (mSpeechInstance[index]) {
+        mSpeechInstance[index]->func_002286E0(value);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228BD8);
+INCLUDE_ASM("sound/speechsys", func_00228BD8__10cSpeechSysiP6t4vectPFi_vif);
+#ifdef SKIP_ASM
+// Plays what the speech library has chosen on a channel, at a position.
+// 98.4%, see doc/problematic_functions.md
+void cSpeechSys::func_00228BD8(int index, t4vect* position, void (*callback)(int), int speaker, float radius)
+{
+    if (mSpeechInstance[index]) {
+        mSpeechInstance[index]->mPosition = position;
+        if (radius > 0.0f) {
+            mSpeechInstance[index]->mRadius = radius;
+        }
+        mSpeechInstance[index]->mPtr = reinterpret_cast<void*>(speaker);
+        if (callback) {
+            mQueueSpeechCallback = callback;
+            mCallbackIndex = index;
+        }
+        SPCH_Play(index);
+        mCallbackIndex = -1;
+        mQueueSpeechCallback = 0;
+        mSpeechInstance[index]->mRadius = 0.0f;
+        mSpeechInstance[index]->mPosition = 0;
+        mSpeechInstance[index]->mPtr = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228C80);
+INCLUDE_ASM("sound/speechsys", func_00228C80__10cSpeechSysi);
+#ifdef SKIP_ASM
+// Plays out what is queued for a channel, with D_00343708 set.
+void cSpeechSys::func_00228C80(int index)
+{
+    if (mSpeechInstance[index]) {
+        D_00343708 = 1;
+        for (int i = 0; i < 4; i++) {
+            func_00228BD8(index, 0, 0, 0, 0.0f);
+        }
+        D_00343708 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228D10__8cBXAudioi);
+INCLUDE_ASM("sound/speechsys", func_00228D10__10cSpeechSysi);
+#ifdef SKIP_ASM
+// The same, and stops the channel.
+void cSpeechSys::func_00228D10(int index)
+{
+    if (mSpeechInstance[index]) {
+        D_00343708 = 1;
+        for (int i = 0; i < 4; i++) {
+            func_00228BD8(index, 0, 0, 0, 0.0f);
+        }
+        D_00343708 = 0;
+        mSpeechInstance[index]->Purge();
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228DD0);
+INCLUDE_ASM("sound/speechsys", func_00228DD0__10cSpeechSysi);
+#ifdef SKIP_ASM
+int cSpeechSys::func_00228DD0(int index)
+{
+    if (mSpeechInstance[index]) {
+        return mSpeechInstance[index]->IsPlaying();
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228E10);
+INCLUDE_ASM("sound/speechsys", func_00228E10__10cSpeechSysi);
+#ifdef SKIP_ASM
+int cSpeechSys::func_00228E10(int index)
+{
+    if (mSpeechInstance[index]) {
+        return mSpeechInstance[index]->mStream;
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228E38);
+INCLUDE_ASM("sound/speechsys", func_00228E38__Fv);
+#ifdef SKIP_ASM
+// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
+extern t3Vector D_003D2AC8;
+extern t3Vector D_003D2AD8;
+extern t3Vector D_003D2AE8;
+
+void func_00228E38()
+{
+    D_003D2AE8.Vector.X = 1.0f;
+    D_003D2AE8.Vector.Y = 0.0758f;
+    D_003D2AE8.Vector.Z = 0.002f;
+    D_003D2AD8.Vector.X = 1.0f;
+    D_003D2AD8.Vector.Y = 0.4746f;
+    D_003D2AD8.Vector.Z = 0.0f;
+    D_003D2AC8.Vector.X = 1.0f;
+    D_003D2AC8.Vector.Y = 0.9645f;
+    D_003D2AC8.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", __tf10cSpeechSys);
 
-INCLUDE_ASM("sound/speechsys", func_00228F08);
+INCLUDE_ASM("sound/speechsys", func_00228F08__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00228F08(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228F48);
+INCLUDE_ASM("sound/speechsys", func_00228F48__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00228F48(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

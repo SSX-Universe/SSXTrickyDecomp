@@ -5,6 +5,7 @@
 #include "bx/bxutil.h"
 #include "math/eamath.h"
 #include "realmem.h"
+#include "snd_internal.h"
 #include "realthread.h"
 #include "realtimer.h"
 #include "synctask.h"
@@ -307,7 +308,7 @@ INCLUDE_ASM("sound/bxaudio", func_0020EE58__8cBXAudioif);
 // The audio system's update: the ducking for a playing stream, the tunnel and wind sounds, then the state's own work.
 void cBXAudio::func_0020EE58(int a, float b)
 {
-    func_0021EB70(b);
+    Update(b);
     if (a == 0) {
         return;
     }
@@ -3915,16 +3916,68 @@ unsigned int cBXAudio::SndRand()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E6E0);
+INCLUDE_ASM("sound/bxaudio", func_0021E6E0__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021E6E0(int value)
+{
+    Unknown7DD0 = value;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", __tf8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", _$_15tAudioUnknown50);
+#ifdef SKIP_ASM
+tAudioUnknown50::~tAudioUnknown50()
+{
+    delete Unknown00;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E788);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E7E0__20cBankMonitorInstancei);
+#ifdef SKIP_ASM
+void cBankMonitorInstance::func_0021E7E0(int bend)
+{
+    func_002D0908();
+    SNDpitchbend(mHandle, bend);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E820);
+INCLUDE_ASM("sound/bxaudio", func_0021E820__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_0021E820(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E860);
+INCLUDE_ASM("sound/bxaudio", func_0021E860__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_0021E860(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
