@@ -2062,7 +2062,7 @@ void cPauseMenuOverlay::func_001AD628()
 
 INCLUDE_ASM("ui/overlayman", func_001ADD28__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 // The options page: moves between its lines and changes the value of the chosen one.
 void cPauseMenuOverlay::func_001ADD28()
 {
@@ -3314,13 +3314,11 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
         if (align != 1) {
             left = x;
             titleLeft = x + width - func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), title, 0, 0.66f);
-            text.Unknown24 = 1;
-            text.Unknown20 = 0;
+            text.setAlign(2);
         }
     } else {
         left = x;
-        text.Unknown20 = 0;
-        text.Unknown24 = 0;
+        text.setAlign(0);
         titleLeft = left;
     }
     float top = y + reinterpret_cast<tOverlayTarget*>(cScreenOverlay::Unknown08)->Unknown0C * 0.66f + 6.0f;
@@ -4386,7 +4384,7 @@ cHiScoreRecordOverlay::cHiScoreRecordOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
+// 91.4%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
@@ -4498,7 +4496,7 @@ void cHiScoreRecordOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0058()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -4535,10 +4533,9 @@ void cHiScoreRecordOverlay::func_001C0058()
         title.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08));
         title.func_00195EE8();
         title.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
-        title.Unknown38 = Unknown70;
         title.Unknown6C = 1;
-        title.Unknown24 = 0;
-        title.Unknown20 = 1;
+        title.setAlign(1);
+        title.Unknown38 = Unknown70;
         title.func_001961F0(0.7f, 0.7f);
         title.func_00196070(132.0f, 135.0f, 370.0f, 100.0f);
         unsigned short message[0x100];
@@ -4785,7 +4782,7 @@ void cSaveOverlay::func_001B8658(const tARGB& colour, float x, float y, float wi
 
 INCLUDE_ASM("ui/overlayman", func_001D22C8__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 83.2%, see doc/problematic_functions.md
+// 85.6%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D22C8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -4849,8 +4846,7 @@ void cSaveOverlay::func_001D22C8()
     text.func_00196028(font);
     text.func_00196070(left, 144.0f, boxWidth, reinterpret_cast<tOverlayTarget*>(font)->Unknown0C);
     text.func_00196088(message);
-    text.Unknown24 = 0;
-    text.Unknown20 = 1;
+    text.setAlign(1);
     text.func_001957D8(-1, 0);
     func_001D3A88();
 }
@@ -4870,8 +4866,7 @@ void cSaveOverlay::func_001D3A88()
     D_00337C58->Unknown724->func_001E9458(0x13);
     cUnknown195FF0 text;
     text.func_00196028(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
-    text.Unknown20 = 1;
-    text.Unknown24 = 0;
+    text.setAlign(1);
     text.func_00196070(128.0f, 312.0f, 384.0f, 96.0f);
     text.func_00196088(message);
     text.Unknown3C = tVec4F(mFlash, 1.0f, 1.0f, 1.0f);
@@ -4881,7 +4876,7 @@ void cSaveOverlay::func_001D3A88()
 
 INCLUDE_ASM("ui/overlayman", func_001D3AA0__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
+// 92.0%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D3AA0()
 {
     func_001A9BB8(420.0f, 5);
@@ -4916,8 +4911,7 @@ void cSaveOverlay::func_001D3AA0()
     y = height + y;
     text.func_00196070(320.0f - width * 0.5f, y + 7.0f, width, height * 3.0f);
     text.func_00196088(line);
-    text.Unknown24 = 0;
-    text.Unknown20 = 1;
+    text.setAlign(1);
     text.func_001957D8(-1, 0);
     graphics->func_001E9458(0xE);
     y = 168.0f;
@@ -5002,8 +4996,7 @@ void cSaveOverlay::func_001D3AB0(const unsigned short* title, const unsigned sho
         text.func_00196088(title);
         text.func_001961E8(text.Unknown14 + 4.0f);
     }
-    text.Unknown20 = 1;
-    text.Unknown24 = 0;
+    text.setAlign(1);
     text.func_001964A0();
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
@@ -5085,8 +5078,7 @@ void cSaveOverlay::func_001D3AA8(const unsigned short* message)
     cUnknown195FF0 text;
     text.func_00196028(font);
     text.func_00196070(left, top, boxWidth, height);
-    text.Unknown20 = 1;
-    text.Unknown24 = 0;
+    text.setAlign(1);
     if (message) {
         text.func_00196088(message);
         text.func_001961E8(text.Unknown14 + 4.0f);
@@ -5391,7 +5383,7 @@ void cPointDistributionOverlay::func_001D3AF8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
-// 88.7%, see doc/problematic_functions.md
+// 89.4%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);

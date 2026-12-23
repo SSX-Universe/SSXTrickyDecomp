@@ -404,6 +404,18 @@ public:
         Unknown24 = second;
     }
     ~cUnknown195FF0() {}
+    // Descriptive name. func_001957D8 centres each line if Unknown20 is set and aligns it right if Unknown24 is.
+    // Retail stores 0 and then 1 to Unknown20 (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
+    void setAlign(int align)
+    {
+        Unknown20 = 0;
+        Unknown24 = 0;
+        if (align == 1) {
+            Unknown20 = 1;
+        } else if (align == 2) {
+            Unknown24 = 1;
+        }
+    }
     void func_00195EE8(); // sets every member to its default
     int func_001964A0(); // how many lines the text has
     void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
