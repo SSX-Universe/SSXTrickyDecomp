@@ -1565,6 +1565,7 @@ func_001393E0__9cComputerPfPi = 0x001393E0; //type:func
 func_001394E0__9cComputerPi = 0x001394E0; //type:func
 func_00139928__9cComputeri = 0x00139928; //type:func
 func_00139AB8__9cComputer = 0x00139AB8; //type:func
+func_00139D58__9cComputerii = 0x00139D58; //type:func
 func_0013A0F0__9cComputer = 0x0013A0F0; //type:func
 func_0013A220__9cComputer = 0x0013A220; //type:func
 func_0013A2B0__9cComputer = 0x0013A2B0; //type:func

@@ -4,6 +4,19 @@
 #include "string.h"
 #include "replay/frame.h"
 
+unsigned int func_0023D4D8(); // a random number
+
+// Whether a roll of 0 to 99, less 16, comes out below a rider's skill (descriptive name).
+static inline bool rollSkill(int skill)
+{
+    return static_cast<int>(func_0023D4D8() % 100 - 16) < skill;
+}
+
+static inline float clamp(float value, float low, float high)
+{
+    return value < low ? low : (value > high ? high : value);
+}
+
 // The input word a computer rider makes each frame, in place of the pad's. Each handler fills it in its own way.
 union tComputerInput {
     struct {
@@ -15,7 +28,11 @@ union tComputerInput {
         unsigned int Unknown25 : 7;
     } Ground;
     struct {
-        unsigned int Unknown0 : 5;
+        unsigned int Unknown0 : 1;
+        unsigned int Unknown1 : 1;
+        unsigned int Unknown2 : 1;
+        unsigned int Unknown3 : 1;
+        unsigned int Unknown4 : 1;
         int Unknown5 : 6;
         int Unknown11 : 6;
         int Unknown17 : 6;
@@ -37,7 +54,7 @@ class cComputerState {
 public:
     /* 0x00 */ int StateSize;
     /* 0x04 */ int StateMarker;
-    /* 0x08 */ int Unknown868;
+    /* 0x08 */ float Unknown868;
     /* 0x0C */ float Unknown86C;
     /* 0x10 */ float Unknown870;
     /* 0x14 */ float Unknown874;
@@ -45,8 +62,8 @@ public:
     /* 0x1C */ int Unknown87C;
     /* 0x20 */ int Unknown880;
     /* 0x24 */ int Unknown884;
-    /* 0x28 */ int Unknown888;
-    /* 0x2C */ int Unknown88C;
+    /* 0x28 */ float Unknown888;
+    /* 0x2C */ float Unknown88C;
     /* 0x30 */ int Unknown890;
     /* 0x34 */ int Unknown894;
     /* 0x38 */ int Unknown898;
@@ -77,6 +94,7 @@ public:
     bool func_001393E0(float* angle, int* passed);
     int func_001394E0(int* value);
     bool func_00139928(int index);
+    void func_00139D58(int left, int right);
     int func_00139AB8();
     float func_0013A0F0();
     void func_0013A220();
@@ -112,18 +130,17 @@ cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 void cComputer::func_001383B0()
 {
     Unknown87C = 0;
     Unknown880 = 0;
     Unknown884 = 0;
-    Unknown888 = 0;
-    Unknown88C = 0;
-    Unknown868 = 0;
-    Unknown894 = 0;
     Unknown41C = 0;
+    Unknown888 = 0.0f;
+    Unknown88C = 0.0f;
     Unknown878 = 26;
+    Unknown868 = 0.0f;
+    Unknown894 = 0;
     Unknown898 = 0;
     func_0013A2B0();
     Unknown890 = -1;
@@ -215,6 +232,29 @@ void cComputer::func_001384B8(tComputerInput* input)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138628__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+// Leans one way before the start, the other for the second half of the countdown, then away from the last side.
+void cComputer::func_00138628(tComputerInput* input)
+{
+    float left = -D_00337C58->Unknown730->Unknown1C->Unknown08;
+    if (left < (Unknown86C == 1.0f ? 30.0f : Unknown86C / 3.2585914f * 30.0f)) {
+        input->Rail.Unknown0 = 31;
+        return;
+    }
+    if (left < (Unknown86C == 1.0f ? 60.0f : Unknown86C / 3.2585914f * 60.0f)) {
+        input->Rail.Unknown0 = -31;
+        return;
+    }
+    if (Unknown238.Vector.X == Unknown238.Vector.Z || Unknown868 == 0.0f) {
+        if (Unknown238.Vector.X > 0.0f) {
+            Unknown868 = -1.0f;
+        } else {
+            Unknown868 = 1.0f;
+        }
+    }
+    input->Rail.Unknown0 = static_cast<int>(Unknown868 * 31.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001387E8__9cComputerP14tComputerInput);
 
@@ -269,6 +309,31 @@ void cComputer::func_00138B60(tComputerInput* input)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_00138BB8(tComputerInput* input)
+{
+    int passed;
+    int left;
+    int right;
+    if (func_001392A8(&Unknown868, &passed, &left, &right) && passed) {
+        input->Air.Unknown1 = 1;
+        func_00139D58(left, right);
+        return;
+    }
+    float turn = clamp(-Unknown198 * 2.0f, -1.0f, 1.0f);
+    float size = __builtin_fabsf(turn);
+    if (size > 0.1f) {
+        input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
+    } else if (rollSkill(Unknown464->Unknown1D)) {
+        input->Air.Unknown3 = 1;
+        if (Unknown888 == 0.0f) {
+            Unknown888 = turn;
+        }
+        float away = Unknown888 < 0.0f ? 1.0f : -1.0f;
+        input->Air.Unknown5 = static_cast<int>(away * 31.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60__9cComputerP14tComputerInput);
 
@@ -365,7 +430,36 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_00139A30);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139AB8__9cComputer);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139D58);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00139D58__9cComputerii);
+#ifdef SKIP_ASM
+// Picks what the rider does in the next jump: a trick for the better riders, and which ways it spins.
+void cComputer::func_00139D58(int left, int right)
+{
+    int spin = 0;
+    Unknown878 = 26;
+    if (left || right) {
+        spin = rollSkill(Unknown464->Unknown1D);
+    }
+    Unknown87C = spin;
+    Unknown880 = (func_0023D4D8() % 100) * (Unknown86C == 1.0f ? 0.0f : 1.0f - Unknown86C / 14.454015f) > 20.0f;
+    Unknown884 = 0;
+    if (rollSkill(Unknown464->Unknown1D)) {
+        Unknown878 = func_0011D368();
+    } else {
+        Unknown878 = 26;
+    }
+    if (Unknown87C) {
+        Unknown888 = left ? 1.0f : 0.0f;
+        Unknown88C = right ? 1.0f : 0.0f;
+        if (func_0023D4D8() & 1) {
+            Unknown888 = -Unknown888;
+        }
+        if (func_0023D4D8() & 1) {
+            Unknown88C = -Unknown88C;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60);
 
