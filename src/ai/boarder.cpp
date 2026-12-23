@@ -426,7 +426,14 @@ INCLUDE_ASM("ai/boarder", func_00118C08);
 
 INCLUDE_ASM("ai/boarder", func_00118F10);
 
-INCLUDE_ASM("ai/boarder", func_00119218);
+INCLUDE_ASM("ai/boarder", func_00119218__FPv);
+#ifdef SKIP_ASM
+// Nothing calls it.
+void* func_00119218(void* object)
+{
+    return object;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00119220__8cBoarderfi);
 
@@ -1913,7 +1920,35 @@ INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", _$_10cAirMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122C38);
+INCLUDE_ASM("ai/boarder", func_00122C38__FPvPC16tAIUnknownMotionP16tAIUnknownMotion);
+#ifdef SKIP_ASM
+// A position and a velocity, or how they change.
+struct tAIUnknownMotion {
+    /* 0x00 */ t4Vector Position;
+    /* 0x10 */ t4Vector Velocity;
+};
+
+// 60.4%, see doc/problematic_functions.md
+// How a falling rider's position and velocity change: gravity (weaker on the way up) and drag in the ground plane.
+// Nothing calls it.
+void func_00122C38(void*, const tAIUnknownMotion* state, tAIUnknownMotion* change)
+{
+    const t4Vector& velocity = state->Velocity;
+    t4Vector fall;
+    fall.Vector.Z = velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f;
+    fall.Vector.X = 0.0f;
+    fall.Vector.Y = 0.0f;
+    fall.Vector.W = 0.0f;
+    t4Vector drag;
+    drag.Vector.X = velocity.Vector.X * -0.20002478f;
+    drag.Vector.Y = velocity.Vector.Y * -0.20002478f;
+    drag.Vector.Z = 0.0f;
+    drag.Vector.W = 0.0f;
+    change->Position = velocity;
+    t4Vector acceleration = fall + drag;
+    change->Velocity = acceleration;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
 #ifdef SKIP_ASM
@@ -2005,7 +2040,14 @@ void cBoarder::func_00122D90(int)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00122D98);
+INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
+#ifdef SKIP_ASM
+// The direction of a vector with half as much again of its height. Nothing calls it.
+t4Vector cBoarder::func_00122D98(const t4Vector& vector)
+{
+    return !(vector + t4Vector(0.0f, 0.0f, vector.Vector.Z * 0.5f, 0.0f));
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122E10__8cBoarder);
 #ifdef SKIP_ASM
@@ -2220,7 +2262,14 @@ tBoarderQuaternion::tBoarderQuaternion(float w, float x, float y, float z)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_001231D8);
+INCLUDE_ASM("ai/boarder", func_001231D8__FRC8t4Vectorf);
+#ifdef SKIP_ASM
+// Nothing calls it.
+t4Vector func_001231D8(const t4Vector& vector, float scale)
+{
+    return vector * scale;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00123208__FRC6t3vectf);
 #ifdef SKIP_ASM

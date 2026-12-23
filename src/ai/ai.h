@@ -707,6 +707,7 @@ public:
     void func_0011EFD8();
     float func_001170D0();
     void func_0011F050(cBoarder* other);
+    t4Vector func_00122D98(const t4Vector& vector);
     int func_0011F2A0();
     void func_00116A18(int flag);
     void func_00119BE0(float first, float second);
@@ -733,7 +734,9 @@ public:
     /* 0x79C */ cAIUnknown79C Unknown79C;
     /* 0x449C */ char Unknown449C[0x214];
     /* 0x46B0 */ int Unknown46B0;
-    /* 0x46B4 */ char Unknown46B4[0xC];
+    /* 0x46B4 */ char Unknown46B4[4];
+    /* 0x46B8 */ int Unknown46B8;
+    /* 0x46BC */ char Unknown46BC[4];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
     /* 0x4AD0 */ t4vect Unknown4AD0;

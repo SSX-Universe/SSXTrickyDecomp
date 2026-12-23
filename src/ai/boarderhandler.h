@@ -234,6 +234,7 @@ public:
     virtual void update();
     void func_00135EB8();
     void func_00136148();
+    void func_00136370();
     void func_00136C48(tBoarderRenderMatrix* out);
     void func_00136E38(tBoarderRenderMatrix* out);
 
