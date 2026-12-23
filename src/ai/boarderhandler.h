@@ -124,7 +124,9 @@ public:
     /* 0x08 */ char Unknown08[0x24];
     /* 0x2C */ float Unknown76C; // radians a second; its handler offset, as the rider has an Unknown2C
     /* 0x30 */ float Unknown770; // the same for the other axis
-    /* 0x34 */ char Unknown34[0x3C];
+    /* 0x34 */ char Unknown34[0x24];
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ char Unknown5C[0x14];
 };
 
 struct tBoarderRenderVector {

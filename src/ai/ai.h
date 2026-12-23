@@ -146,6 +146,14 @@ public:
     void func_00208400();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
+    // Descriptive name. In line six times in func_00127D08: the bit of the skeleton in use in a mask.
+    int getMask(int index, int bit) const
+    {
+        if (index < 0) {
+            return 0;
+        }
+        return 1 << ((Unknown24 + index)->Unknown390 + bit);
+    }
     // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
     int isLoaded() const { return Unknown3F14; }
     void func_00207198(t4Matrix* matrices, float value);
@@ -178,6 +186,8 @@ void func_001507E8(void* object, t4vect* first, t4vect* second);
 class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
+    void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
+    void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
     void func_0015F7C8();
     void func_0015EE30();
     void func_0015F700();
@@ -297,7 +307,21 @@ public:
     void func_00129500();
     void func_00118F10(float time);
     void func_0011DB00(t4Vector& axis, float& angle);
+    void func_00126948(float value);
+    void func_00126AC8(float value);
+    void func_00126B38(float first, float second);
+    void func_00126C00(float value);
+    void func_00126C78(float value);
+    void func_00126E30();
     void func_00126FC0();
+    void func_00127298();
+    void func_00127D08();
+    void func_00128470();
+    void func_001284E0(float value);
+    void func_00128E20();
+    void func_00128E90(const t4Vector& axis, float angle);
+    void func_00129008();
+    void func_0012BEE0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
     void func_0011F608(int arg);

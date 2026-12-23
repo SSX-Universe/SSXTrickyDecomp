@@ -79,6 +79,12 @@ struct tBoarderValue : t3vect {
         Vector.X = 0.0f;
         Vector.Y = 0.0f;
     }
+    // Lets it go to target at rate (SSX 3's name).
+    void RateSlide(float target, float rate)
+    {
+        Vector.Z = target;
+        Vector.Y = rate;
+    }
     // Descriptive name: func_001230E0 in line, as in function 0x116AB8.
     void set(float value)
     {
@@ -152,7 +158,7 @@ public:
     /* 0x1AC */ float Unknown1BC;
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
-    /* 0x1B8 */ int Unknown1C8;
+    /* 0x1B8 */ float Unknown1C8;
     /* 0x1BC */ int Unknown1CC;
     /* 0x1C0 */ float Unknown1D0; // an angle, in radians
     /* 0x1C4 */ float Unknown1D4; // another
