@@ -10,6 +10,7 @@
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
+#include "object/scriptnode.h"
 #include "ui/overlayman.h"
 #include "sound/icepick/worldtriggermanager.h"
 

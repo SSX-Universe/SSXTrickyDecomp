@@ -12,6 +12,7 @@ struct tCamModeName {
 #include "camera/camcontrol.h"
 #include "camera/camdirector.h"
 #include "camera/camregion.h"
+#include "object/scriptnode.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "sound/bxaudio.h"
