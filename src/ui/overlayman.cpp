@@ -61,7 +61,7 @@ void formatRaceTime(int time, unsigned short* out)
     } else if (time < 0) {
         formatText(out, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x18C));
     } else if (time > 359999) {
-        func_0017CCB8(out, "59:59.99");
+        widenText(out, "59:59.99");
     } else {
         int seconds = time / 100;
         time %= 100;
@@ -92,7 +92,7 @@ INCLUDE_ASM("ui/overlayman", func_001A6C90__FiPUs);
 void func_001A6C90(int time, unsigned short* out)
 {
     if (time > 359999) {
-        func_0017CCB8(out, "59:59.99");
+        widenText(out, "59:59.99");
     } else if (time >= 0) {
         int seconds = time / 100;
         time %= 100;
@@ -635,7 +635,7 @@ INCLUDE_ASM("ui/overlayman", playSelectSound__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::playSelectSound()
 {
-    D_00343050->PlayMenuSelect();
+    gpBXAudio->PlayMenuSelect();
 }
 #endif
 
@@ -643,7 +643,7 @@ INCLUDE_ASM("ui/overlayman", func_001A8638__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::func_001A8638()
 {
-    D_00343050->func_00213B38();
+    gpBXAudio->func_00213B38();
 }
 #endif
 
@@ -651,7 +651,7 @@ INCLUDE_ASM("ui/overlayman", playMoveSound__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::playMoveSound()
 {
-    D_00343050->PlayMenuMove();
+    gpBXAudio->PlayMenuMove();
 }
 #endif
 
@@ -659,7 +659,7 @@ INCLUDE_ASM("ui/overlayman", playBackSound__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::playBackSound()
 {
-    D_00343050->PlayMenuBack();
+    gpBXAudio->PlayMenuBack();
 }
 #endif
 
@@ -667,7 +667,7 @@ INCLUDE_ASM("ui/overlayman", func_001A8668__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::func_001A8668()
 {
-    D_00343050->PlayMenuSelect();
+    gpBXAudio->PlayMenuSelect();
 }
 #endif
 
@@ -675,7 +675,7 @@ INCLUDE_ASM("ui/overlayman", func_001A8678__14cScreenOverlay);
 #ifdef SKIP_ASM
 void cScreenOverlay::func_001A8678()
 {
-    D_00343050->func_002141D0();
+    gpBXAudio->func_002141D0();
 }
 #endif
 
@@ -1637,22 +1637,22 @@ void cPauseMenuOverlay::onShow(int arg)
         tPauseMenuEntry* entry = &page->Entries[i];
         switch (entry->Unknown00) {
         case 14:
-            entry->Unknown08 = static_cast<int>(D_00343050->GetCurrSetVolume(0) * 50.0f);
+            entry->Unknown08 = static_cast<int>(gpBXAudio->GetCurrSetVolume(0) * 50.0f);
             break;
         case 15:
-            entry->Unknown08 = static_cast<int>(D_00343050->GetCurrSetVolume(1) * 50.0f);
+            entry->Unknown08 = static_cast<int>(gpBXAudio->GetCurrSetVolume(1) * 50.0f);
             break;
         case 16:
-            entry->Unknown08 = static_cast<int>(D_00343050->GetCurrSetVolume(2) * 50.0f);
+            entry->Unknown08 = static_cast<int>(gpBXAudio->GetCurrSetVolume(2) * 50.0f);
             break;
         case 19:
-            entry->Unknown08 = static_cast<int>(D_00343050->GetCurrSetVolume(4) * 50.0f);
+            entry->Unknown08 = static_cast<int>(gpBXAudio->GetCurrSetVolume(4) * 50.0f);
             break;
         case 21:
-            entry->Unknown08 = static_cast<int>(D_00343050->GetCurrSetVolume(3) * 50.0f);
+            entry->Unknown08 = static_cast<int>(gpBXAudio->GetCurrSetVolume(3) * 50.0f);
             break;
         case 13:
-            entry->Unknown08 = D_00343050->CurrentSong;
+            entry->Unknown08 = gpBXAudio->CurrentSong;
             break;
         case 8:
             entry->Unknown08 = static_cast<int>(cAppMan::TheAppMan->func_0017B970() * 50.0f);
@@ -1814,8 +1814,8 @@ void cPauseMenuOverlay::pushPage(int index)
     PageDepth++;
     Unknown7E0[PageDepth] = &Pages[index];
     if (PageDepth == 0) {
-        D_00343050->PauseAudio();
-        D_00343050->func_00215458();
+        gpBXAudio->PauseAudio();
+        gpBXAudio->func_00215458();
     }
     tPauseMenuPage* page = Unknown7E0[PageDepth];
     page->Unknown014 = 0;
@@ -1837,11 +1837,11 @@ void cPauseMenuOverlay::popPage()
     if (PageDepth < 0) {
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(6, -1);
         if (cAppMan::TheAppMan->Unknown730->Unknown54 != 1) {
-            D_00343050->ResumeAudio();
+            gpBXAudio->ResumeAudio();
             return;
         }
     } else {
-        D_00343050->MUSIC_Pause();
+        gpBXAudio->MUSIC_Pause();
     }
 }
 #endif
@@ -1887,7 +1887,7 @@ void cPauseMenuOverlay::drawMainPage()
         drawMenu(8, 233.0f, top + 95.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, -1, 1, 0, enabled);
         drawTitle(page->Unknown10C, 0x10, top + -8.0f);
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Unknown08->textShadowed(0.9f, 40.0f, 242.0f, (D_00331EA8 + rider)->Unknown04);
+        Unknown08->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Unknown04);
         unsigned short title[16];
         formatText(title, appText(0xE64), level + 1);
         Unknown08->textCentred(0.9f, 320.0f, 242.0f, title);
@@ -2038,13 +2038,13 @@ void cPauseMenuOverlay::setUpOptionsPage()
             line++;
         }
     }
-    int songs = D_00343050->getNumActiveSongs();
-    D_00343050->MUSIC_SelectSong(0);
+    int songs = gpBXAudio->getNumActiveSongs();
+    gpBXAudio->MUSIC_SelectSong(0);
     for (int i = 0; i < songs; i++) {
-        Unknown04->textExtent(D_00343050->SongNames[D_00343050->CurrentSong], 0, 0.8f);
-        D_00343050->MUSIC_NextSong();
+        Unknown04->textExtent(gpBXAudio->SongNames[gpBXAudio->CurrentSong], 0, 0.8f);
+        gpBXAudio->MUSIC_NextSong();
     }
-    D_00343050->MUSIC_SelectSong(0);
+    gpBXAudio->MUSIC_SelectSong(0);
     page->Entries[line].Set(0xD, 0, songs, 1, textD);
     line++;
     page->Entries[line].Set(0xE, 0, 0x32, 0, textE);
@@ -2106,7 +2106,7 @@ void cPauseMenuOverlay::drawOptionsPage()
             width = Unknown04->textExtent(D_00338230[entry->Unknown08], 0, 0.8f);
             break;
         case 13: {
-            const char* name = D_00343050->SongNames[D_00343050->CurrentSong];
+            const char* name = gpBXAudio->SongNames[gpBXAudio->CurrentSong];
             Unknown04->textShadowed(0.8f, x, y, name);
             width = Unknown04->textExtent(name, 0, 0.8f);
             break;
@@ -2137,7 +2137,7 @@ void cPauseMenuOverlay::drawOptionsPage()
             drawPicture(0x56, x, y + inset, 0, 135.0f / barWidth, 0.55f);
             graphics->SetDrawLayer(0x11);
             void* bar = getOverlayPicture(0x57);
-            func_001FC728(bar, x, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
+            drawPictureTiled(bar, x, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
         }
         if (i == page->Unknown014) {
             D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -2194,82 +2194,82 @@ void cPauseMenuOverlay::updateOptionsPage()
         switch (entry->Unknown00) {
         case 14: {
             if (held & 0x80004) {
-                D_00343050->IncCurrVolume(0);
+                gpBXAudio->IncCurrVolume(0);
             } else {
-                D_00343050->DecCurrVolume(0);
+                gpBXAudio->DecCurrVolume(0);
             }
-            int value = static_cast<int>(D_00343050->GetCurrSetVolume(0) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(0) * 50.0f);
             if (entry->Unknown08 != value) {
-                D_00343050->func_00212E98(0);
+                gpBXAudio->func_00212E98(0);
             }
             entry->Unknown08 = value;
-            D_0032B390.getOptions()->Unknown1650 = D_00343050->GetCurrSetVolume(0);
+            D_0032B390.getOptions()->Unknown1650 = gpBXAudio->GetCurrSetVolume(0);
             break;
         }
         case 15: {
             if (held & 0x80004) {
-                D_00343050->IncCurrVolume(1);
+                gpBXAudio->IncCurrVolume(1);
             } else {
-                D_00343050->DecCurrVolume(1);
+                gpBXAudio->DecCurrVolume(1);
             }
-            int value = static_cast<int>(D_00343050->GetCurrSetVolume(1) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(1) * 50.0f);
             if (entry->Unknown08 != value) {
-                D_00343050->func_00212E98(1);
+                gpBXAudio->func_00212E98(1);
             }
             entry->Unknown08 = value;
-            D_0032B390.getOptions()->Unknown1654 = D_00343050->GetCurrSetVolume(1);
+            D_0032B390.getOptions()->Unknown1654 = gpBXAudio->GetCurrSetVolume(1);
             break;
         }
         case 16: {
             if (held & 0x80004) {
-                D_00343050->IncCurrVolume(2);
+                gpBXAudio->IncCurrVolume(2);
             } else {
-                D_00343050->DecCurrVolume(2);
+                gpBXAudio->DecCurrVolume(2);
             }
-            int value = static_cast<int>(D_00343050->GetCurrSetVolume(2) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(2) * 50.0f);
             if (entry->Unknown08 != value) {
-                D_00343050->func_00212E98(2);
+                gpBXAudio->func_00212E98(2);
             }
             entry->Unknown08 = value;
-            D_0032B390.getOptions()->Unknown1658 = D_00343050->GetCurrSetVolume(2);
+            D_0032B390.getOptions()->Unknown1658 = gpBXAudio->GetCurrSetVolume(2);
             break;
         }
         case 19: {
             if (held & 0x80004) {
-                D_00343050->IncCurrVolume(4);
+                gpBXAudio->IncCurrVolume(4);
             } else {
-                D_00343050->DecCurrVolume(4);
+                gpBXAudio->DecCurrVolume(4);
             }
-            int value = static_cast<int>(D_00343050->GetCurrSetVolume(4) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(4) * 50.0f);
             if (entry->Unknown08 != value) {
-                D_00343050->func_00212E98(4);
+                gpBXAudio->func_00212E98(4);
             }
             entry->Unknown08 = value;
-            D_0032B390.getOptions()->Unknown1664 = D_00343050->GetCurrSetVolume(4);
+            D_0032B390.getOptions()->Unknown1664 = gpBXAudio->GetCurrSetVolume(4);
             break;
         }
         case 21: {
             if (held & 0x80004) {
-                D_00343050->IncCurrVolume(3);
+                gpBXAudio->IncCurrVolume(3);
             } else {
-                D_00343050->DecCurrVolume(3);
+                gpBXAudio->DecCurrVolume(3);
             }
-            int value = static_cast<int>(D_00343050->GetCurrSetVolume(3) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(3) * 50.0f);
             if (entry->Unknown08 != value) {
-                D_00343050->func_00212E98(3);
+                gpBXAudio->func_00212E98(3);
             }
             entry->Unknown08 = value;
-            D_0032B390.getOptions()->Unknown1660 = D_00343050->GetCurrSetVolume(3);
+            D_0032B390.getOptions()->Unknown1660 = gpBXAudio->GetCurrSetVolume(3);
             break;
         }
         case 13:
-            D_00343050->PlayMenuMove();
+            gpBXAudio->PlayMenuMove();
             if (held & 0x80004) {
-                D_00343050->MUSIC_NextSong();
+                gpBXAudio->MUSIC_NextSong();
             } else {
-                D_00343050->MUSIC_PrevSong();
+                gpBXAudio->MUSIC_PrevSong();
             }
-            D_00343050->PlayReplayMusic();
+            gpBXAudio->PlayReplayMusic();
             break;
         case 8:
             cAppMan::TheAppMan->setBrightness(entry->Unknown08 / 50.0f);
@@ -2439,7 +2439,7 @@ INCLUDE_ASM("ui/overlayman", onHide__17cPopFinishOverlayi);
 #ifdef SKIP_ASM
 void cPopFinishOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -2467,7 +2467,7 @@ void cPopFinishOverlay::updateOverlay()
                         usprintf(Entries[i].Unknown16, "%d", score);
                         const tAIUnknownRoster* roster = D_0032B390.getRoster();
                         if (roster->Count < 2) {
-                            switch (func_0016BAA8(score, roster->Unknown31C)) {
+                            switch (getShowoffMedal(score, roster->Unknown31C)) {
                             case 0:
                                 Entries[i].Unknown14[0] = '1';
                                 Entries[i].Unknown10 = 0x29;
@@ -2753,7 +2753,7 @@ void cRaceResultsOverlay::onShow(int arg)
     }
     Unknown10 = cResultsOverlay::Unknown34;
     Unknown430 = 0;
-    D_00343050->SayResultsScreen();
+    gpBXAudio->SayResultsScreen();
 }
 #endif
 
@@ -2761,7 +2761,7 @@ INCLUDE_ASM("ui/overlayman", onHide__19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -2877,7 +2877,7 @@ void cRaceResultsOverlay::func_001AF950()
         setColumnText(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
             gResultsRowColours[i] = kResultsColourNone;
-            setColumnText(1, i, (D_00331EA8 + roster->Entries[entry].Unknown38)->Unknown04);
+            setColumnText(1, i, (gRiderRecords + roster->Entries[entry].Unknown38)->Unknown04);
             setColumnText(2, i, "");
             formatRaceTime(results->Unknown18[entry], getColumnText(3, i));
         } else {
@@ -3095,7 +3095,7 @@ void cRaceResultsOverlay::func_001B0BB8()
     cResultsOverlay::Unknown08 = roster->Count * 3;
     setTitle(appText(0xE56));
     if (roster->Count == 1) {
-        Unknown1C = func_0016BAA8(D_0032B390.Unknown3264.getRecord(0)->Unknown7C, roster->Unknown31C);
+        Unknown1C = getShowoffMedal(D_0032B390.Unknown3264.getRecord(0)->Unknown7C, roster->Unknown31C);
         if (roster->Unknown320 == 5) {
             func_001B1BA8();
         }
@@ -3513,7 +3513,7 @@ void cRaceResultsOverlay::renderFront()
             int entry = D_0032B390.Unknown3264.Unknown00[i];
             cScreenOverlay::Unknown04->textShadowed(0.92f, 40.0f, y, roster->Entries[entry].Name);
             cScreenOverlay::Unknown04->textShadowed(0.92f, 200.0f, y,
-                                                     (D_00331EA8 + roster->Entries[entry].Unknown38)->Unknown04);
+                                                     (gRiderRecords + roster->Entries[entry].Unknown38)->Unknown04);
             unsigned short text[24];
             int time = D_0032B390.Unknown3264.Unknown18[entry];
             func_001A6C90(time, text);
@@ -3766,7 +3766,7 @@ void cViewHiScoresOverlay::onShow(int arg)
         gResultsRowColours[i] = kResultsColourNone;
         setColumnText(0, i, i + 1);
         setColumnText(1, i, entry->Unknown00);
-        setColumnText(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);
+        setColumnText(2, i, (gRiderRecords + entry->Unknown0C)->Unknown04);
         if (part->Unknown6C) {
             formatRaceTime(entry->Unknown10, getColumnText(3, i));
         } else {
@@ -3810,7 +3810,7 @@ cNextRaceOverlay::cNextRaceOverlay()
     D_00338290[2] = appText(0xE4A);
     Unknown1D8 = 0;
     for (int i = 0; i < 3; i++) {
-        func_0017CCB8(Unknown118[i], "No points");
+        widenText(Unknown118[i], "No points");
     }
 }
 #endif
@@ -3845,7 +3845,7 @@ void cNextRaceOverlay::onShow(int arg)
         func_001B4890();
         break;
     }
-    D_00343050->SayNextRace();
+    gpBXAudio->SayNextRace();
 }
 #endif
 
@@ -3853,7 +3853,7 @@ INCLUDE_ASM("ui/overlayman", onHide__16cNextRaceOverlayi);
 #ifdef SKIP_ASM
 void cNextRaceOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -3994,9 +3994,9 @@ void cNextRaceOverlay::func_001B4890()
 {
     tAIUnknownCourseEntry* entry = D_0032B390.getRecords(2, D_0032B390.Roster.Unknown31C)->Entries;
     formatRaceTime(entry->Unknown10, Unknown1E0);
-    func_0017CCB8(Unknown208, entry->Unknown00);
-    tAIUnknown331EA8* rider = &D_00331EA8[entry->Unknown0C];
-    func_0017CCB8(Unknown230, rider->Unknown04);
+    widenText(Unknown208, entry->Unknown00);
+    tAIUnknown331EA8* rider = &gRiderRecords[entry->Unknown0C];
+    widenText(Unknown230, rider->Unknown04);
     setTitle(appText(0xE96));
     Unknown114 = appText(0xC75);
 }
@@ -4068,12 +4068,12 @@ void cNextRaceOverlay::renderFront()
         cScreenOverlay::Unknown08->textShadowed(0.8f, 117.0f, top + 90.0f,
                                                  reinterpret_cast<const char*>(D_0032B390.getPlayerName(D_0032B390.getSlotId(0))));
         cScreenOverlay::Unknown08->textShadowed(0.85f, 117.0f, top + 120.0f,
-                                                 (D_00331EA8 + D_0032B390.getRiderId(D_0032B390.getSlotId(0)))->Unknown04);
+                                                 (gRiderRecords + D_0032B390.getRiderId(D_0032B390.getSlotId(0)))->Unknown04);
         if (D_0032B390.countPlayers() == 2) {
             cScreenOverlay::Unknown08->textShadowed(0.8f, 330.0f, top + 90.0f,
                                                      reinterpret_cast<const char*>(D_0032B390.getPlayerName(D_0032B390.getSlotId(1))));
             cScreenOverlay::Unknown08->textShadowed(0.85f, 330.0f, top + 120.0f,
-                                                     (D_00331EA8 + D_0032B390.getRiderId(D_0032B390.getSlotId(1)))->Unknown04);
+                                                     (gRiderRecords + D_0032B390.getRiderId(D_0032B390.getSlotId(1)))->Unknown04);
         }
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A = Unknown70;
@@ -4227,7 +4227,7 @@ void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
         NumLines++;
     } else if (count > 0) {
         if (kind == 3) {
-            formatText(gResultsText[0][NumLines], D_00338268[kind], UnlockCounts[slot][kind], (D_00331EA8 + LastUnlocks[slot][kind])->Unknown04);
+            formatText(gResultsText[0][NumLines], D_00338268[kind], UnlockCounts[slot][kind], (gRiderRecords + LastUnlocks[slot][kind])->Unknown04);
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == 2) {
@@ -4325,7 +4325,7 @@ void cUnlockedOverlay::onShow(int arg)
             func_001B5BF8(6, slot);
             Unknown1B0[slot] = D_0032B390.getPlayerName(D_0032B390.getSlotId(slot));
             if (UnlockCounts[slot][5] > 0 || UnlockCounts[slot][4] > 0) {
-                Unknown1C0[slot] = (D_00331EA8 + D_0032B390.getRiderId(D_0032B390.getSlotId(slot)))->Unknown04;
+                Unknown1C0[slot] = (gRiderRecords + D_0032B390.getRiderId(D_0032B390.getSlotId(slot)))->Unknown04;
             }
             if (NumLines > cResultsOverlay::Unknown04) {
                 cResultsOverlay::Unknown04 = NumLines;
@@ -4346,12 +4346,12 @@ void cUnlockedOverlay::onShow(int arg)
     for (int line = 1; line <= cResultsOverlay::Unknown04; line++) {
         const unsigned short* text = gResultsText[0][line - 1];
         int extra = 0x50;
-        if (func_0017CC48(text) == 0) {
+        if (textLength(text) == 0) {
             extra = 0;
         }
-        Unknown94.addRecord(line, line, 1, 0, 0, func_0017CC48(text) + extra);
+        Unknown94.addRecord(line, line, 1, 0, 0, textLength(text) + extra);
     }
-    D_00343050->SayUnlocked();
+    gpBXAudio->SayUnlocked();
 }
 #endif
 
@@ -4359,7 +4359,7 @@ INCLUDE_ASM("ui/overlayman", onHide__16cUnlockedOverlayi);
 #ifdef SKIP_ASM
 void cUnlockedOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -4409,7 +4409,7 @@ void cUnlockedOverlay::renderFront()
         if (Unknown1B0[i]) {
             unsigned short name[16];
             unsigned short line[200];
-            func_0017CCB8(name, Unknown1B0[i]);
+            widenText(name, Unknown1B0[i]);
             usprintf(line, "%s%s", appText(0xDF6), name);
             cScreenOverlay::Unknown08->textShadowed(0.656f, 116.0f, y, line);
             cScreenOverlay::Unknown08->textShadowed(0.8f, 116.0f, y + 28.0f, appText(0xDF7));
@@ -4544,7 +4544,7 @@ INCLUDE_ASM("ui/overlayman", onHide__21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
 void cHiScoreRecordOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -4813,7 +4813,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
         if (entry == record->Unknown0C) {
             gResultsRowColours[i] = kResultsColourWhite;
             Unknown054 = gResultsRowPositions[i];
-            D_00343050->SayNewRecord(i);
+            gpBXAudio->SayNewRecord(i);
             if (ReplaceName) {
                 libc__strcpy_newlib_(Name, entry->Unknown00);
                 const unsigned short* format = appText(0x114);
@@ -4823,7 +4823,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
             gResultsRowColours[i] = kResultsColourNone;
             setColumnText(1, i, entry->Unknown00);
         }
-        setColumnText(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);
+        setColumnText(2, i, (gRiderRecords + entry->Unknown0C)->Unknown04);
         if (record->Unknown08->Unknown6C) {
             formatRaceTime(entry->Unknown10, gResultsText[3][i]);
         } else {
@@ -5023,7 +5023,7 @@ void cSaveOverlay::drawSaveScreen()
     for (int i = 0; i < mpMemCard->GetMaxFiles(); i++) {
         unsigned short title[0x100];
         mpMemCard->GetTitleString(i, title);
-        if (i == mFileCursor && func_0017CC48(title)) {
+        if (i == mFileCursor && textLength(title)) {
             graphics->SetDrawLayer(0xA);
             graphics->SetTexture(-1, 0);
             D_00337FE8.setColour(bar);
@@ -5351,7 +5351,7 @@ void cPointDistributionOverlay::onShow(int arg)
     D_0032B390.func_00163F10("");
     D_0032B390.Unknown0004 = 0;
     if (D_0032B390.Unknown370C == 1) {
-        D_00343050->SayPointDistribution(D_0032B390.getRank(D_0032B390.getSlotId(0)));
+        gpBXAudio->SayPointDistribution(D_0032B390.getRank(D_0032B390.getSlotId(0)));
     }
 }
 #endif
@@ -5360,7 +5360,7 @@ INCLUDE_ASM("ui/overlayman", onHide__25cPointDistributionOverlayi);
 #ifdef SKIP_ASM
 void cPointDistributionOverlay::onHide(int arg)
 {
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
 }
 #endif
 
@@ -5463,7 +5463,7 @@ void cPointDistributionOverlay::updateOverlay()
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0xF, -1);
         if (D_0032B390.Unknown370C == 1) {
             D_0032B390.getRank(D_0032B390.getSlotId(0));
-            tAIUnknown331EA8* rider = &D_00331EA8[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
+            tAIUnknown331EA8* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
             cAppMan::TheAppMan->Unknown730->Unknown1C->func_00113BB0();
             D_0032B390.Unknown3260 = 0x30;
             cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
@@ -5558,7 +5558,7 @@ void cPointDistributionOverlay::renderFront()
         y += 19.0f;
     }
     char name[32];
-    tAIUnknown331EA8* rider = &D_00331EA8[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
+    tAIUnknown331EA8* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
     libc__strcpy_newlib_(name, rider->Unknown04);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
     cScreenOverlay::Unknown08->textCentred(1.3f, 320.0f, 113.0f, name);
@@ -5686,14 +5686,14 @@ void cSelectNextVenueOverlay::onShow(int arg)
     Unknown560 = (480.0f - NumLines * (Unknown04->MaxCharHeight * 0.73f)) * 0.5f;
     float width = 0.0f;
     for (int i = 0; i < NumVenues; i++) {
-        const tAIUnknownRecord* record = &D_00332F28[Venues[i]];
-        func_0017CCB8(LineTexts[i], record->Unknown04);
+        const tAIUnknownRecord* record = &gVenueRecords[Venues[i]];
+        widenText(LineTexts[i], record->Unknown04);
         float length = static_cast<unsigned int>(func_002FD260(record->Unknown04));
         if (width < length) {
             width = length;
         }
     }
-    func_0017CCB8(LineTexts[NumLines - 2], "");
+    widenText(LineTexts[NumLines - 2], "");
     copyText(LineTexts[NumLines - 1], appText(0x18F));
     Unknown564 -= width * 0.5f;
 }
@@ -6550,7 +6550,7 @@ INCLUDE_ASM("ui/overlayman", func_001C02B0__FPvffiff);
 void func_001C02B0(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

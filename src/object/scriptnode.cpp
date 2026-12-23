@@ -73,10 +73,10 @@ void cScriptNode::setRider(tScriptRider* rider, const tScriptPose* start, const 
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
+INCLUDE_ASM("object/scriptnode", restartScript__FPCc);
 #ifdef SKIP_ASM
 // Starts the script of this name, ending any node that already plays it.
-void func_0013BAD8(const char* name)
+void restartScript(const char* name)
 {
     int script = findNamedScript(&gCourseData, name);
     if (script >= 0) {
@@ -309,7 +309,7 @@ int cScriptNode::runCommand()
         break;
     }
     case 8:
-        D_00343050->WorldSound(Unknown0E4, command->Args[0].Integer);
+        gpBXAudio->WorldSound(Unknown0E4, command->Args[0].Integer);
         break;
     case 13:
         reinterpret_cast<cBoarder*>(Rider)->Unknown304 = 1;
@@ -326,11 +326,11 @@ int cScriptNode::runCommand()
         break;
     case 17:
         reinterpret_cast<cBoarder*>(Rider)->func_0011E910(command->Args[0].Real);
-        func_002340B8(D_00343050, reinterpret_cast<cBoarder*>(Rider));
+        func_002340B8(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 18:
         reinterpret_cast<cBoarder*>(Rider)->func_0011E930(command->Args[0].Real);
-        func_00234308(D_00343050, reinterpret_cast<cBoarder*>(Rider));
+        func_00234308(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 21:
         if (command->Args[0].Integer >= 0) {

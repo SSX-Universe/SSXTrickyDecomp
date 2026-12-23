@@ -21,7 +21,8 @@ tCourseOrder* findShowoffOrder(int course, int* index);
 
 // Descriptive name: the medal for a finishing place: 0 gold, 1 silver, 2 bronze, 3 none.
 int getRaceMedal(int value); // at most 3
-int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
+// Descriptive name: the medal for a score on a course: 0 gold, 1 silver, 2 bronze, 3 none.
+int getShowoffMedal(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
 // Descriptive name: the venue at a place in the order of the races.
 tVenue getRaceVenue(int index); // entries of three tables, -1 when out of range
 // Descriptive name: the venue at a place in the order of the showoffs.

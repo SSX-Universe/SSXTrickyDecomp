@@ -25,7 +25,8 @@ struct tRiderSequenceInfo {
     /* 0x14 */ int Unknown14; // frames to fade in over
     /* 0x18 */ int Unknown18;
 };
-extern tRiderSequenceInfo D_00325FA8[];
+// Descriptive name: The kind and data of each rider animation sequence.
+extern tRiderSequenceInfo gRiderSequenceInfo[];
 
 // The variants of a sequence of kind 3, one of which is picked at random. Descriptive name. mapAIDToGAD loads both halves with one
 // lw, which takes an int's alignment; initAnimMap counts as with a short.

@@ -46,26 +46,41 @@ struct tDtsWork { // descriptive name
 
 extern "C" {
 // The hooks the sound driver calls the encoder through; SNDSYS_linkdtsencoder fills them in.
-extern int (*D_00353D40)(int mode, int quality, int* stateSize, int* workSize);
-extern int (*D_00353D44)(int mode, int quality, char* state);
-extern int (*D_00353D48)(int* data, int output, char* work);
+// Descriptive name: SSX 3 (descriptive): snddtsgetsizes at 0x0050C840.
+extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);
+// Descriptive name: SSX 3 (descriptive): snddtsinit at 0x0050C844.
+extern int (*snddtsinit)(int mode, int quality, char* state);
+// Descriptive name: SSX 3 (descriptive): snddtsencode at 0x0050C848.
+extern int (*snddtsencode)(int* data, int output, char* work);
 
 // Descriptive name: SSX 3 (descriptive): snddtsbitpos at 0x0050AC68.
 extern tDtsState* snddtsbitpos;
 // Descriptive name: SSX 3 (descriptive): snddtsstate at 0x0050AC6C.
 extern tDtsWork* snddtsstate;
-extern float D_00351B00[24];       // a cosine per band
-extern int D_00351B60[136];        // the scale factors
-extern float D_00351D80[4];        // the transform tables
-extern float D_00351D90[8];
-extern float D_00351DB0[12];
-extern float D_00351DE0[24];
-extern float D_00351E40[48];       // a level per band
-extern float D_00351F00[256];      // the window tables, one per quality
-extern float D_00352300[384];
-extern float D_00352900[512];
-extern float D_00353100[14];       // the LFE decimation filter's coefficients
-extern unsigned char D_00353138[4]; // the scale factor index of a peak below 4
+// Descriptive name: SSX 3 (descriptive): snddtsbandcos at 0x0044C700.
+extern float snddtsbandcos[24];       // a cosine per band
+// Descriptive name: SSX 3 (descriptive): snddtsscalefactors at 0x0044C760.
+extern int snddtsscalefactors[136];        // the scale factors
+// Descriptive name: SSX 3 (descriptive): snddtscos4 at 0x0044C980.
+extern float snddtscos4[4];        // the transform tables
+// Descriptive name: SSX 3 (descriptive): snddtscos8 at 0x0044C990.
+extern float snddtscos8[8];
+// Descriptive name: SSX 3 (descriptive): snddtscos16 at 0x0044C9B0.
+extern float snddtscos16[12];
+// Descriptive name: SSX 3 (descriptive): snddtscos32 at 0x0044C9E0.
+extern float snddtscos32[24];
+// Descriptive name: SSX 3 (descriptive): snddtsbandlevels at 0x0044CA40.
+extern float snddtsbandlevels[48];       // a level per band
+// Descriptive name: SSX 3 (descriptive): snddtsqmfwindow0 at 0x0044CB00.
+extern float snddtsqmfwindow0[256];      // the window tables, one per quality
+// Descriptive name: SSX 3 (descriptive): snddtsqmfwindow1 at 0x0044CF00.
+extern float snddtsqmfwindow1[384];
+// Descriptive name: SSX 3 (descriptive): snddtsqmfwindow2 at 0x0044D500.
+extern float snddtsqmfwindow2[512];
+// Descriptive name: SSX 3 (descriptive): snddtslfefilter at 0x0044DD00.
+extern float snddtslfefilter[14];       // the LFE decimation filter's coefficients
+// Descriptive name: SSX 3 (descriptive): snddtslfescale at 0x0044DD38.
+extern unsigned char snddtslfescale[4]; // the scale factor index of a peak below 4
 
 void DTSENC_dmatospr(void* source, void* dest, int count, int flags);   // DMA to the scratchpad
 void DTSENC_dmafromspr(void* source, void* dest, int count, int flags); // DMA from the scratchpad

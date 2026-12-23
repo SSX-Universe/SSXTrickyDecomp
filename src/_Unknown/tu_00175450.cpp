@@ -231,7 +231,7 @@ void cBxCamera::stopScript(int arg)
 {
     if (Unknown034 == 1) {
         if (arg) {
-            D_00343050->StopNarrator();
+            gpBXAudio->StopNarrator();
         }
         if (libc__strcmp(Name, "chase near") || Mode != 4) {
             restartView();
@@ -289,7 +289,7 @@ void cBxCamera::updateScript()
     while (director.Data->Cues[index].Start < current.Time) {
         int done = 0;
         if (Unknown044) {
-            done = PopPlayedNarratorLines(D_00343050) != 0;
+            done = PopPlayedNarratorLines(gpBXAudio) != 0;
             if (done) {
                 Unknown044 = false;
             }
@@ -402,10 +402,10 @@ void cBxCamera::updateScript()
                 }
                 break;
             case 0x11:
-                D_00343050->func_00214E08();
+                gpBXAudio->func_00214E08();
                 break;
             case 0x12:
-                D_00343050->func_00214E00();
+                gpBXAudio->func_00214E00();
                 break;
             case 0x16:
                 Unknown424 = director.Data->Cues[index].Unknown1C;
@@ -417,29 +417,29 @@ void cBxCamera::updateScript()
                 D_00336600 = 0.5f;
                 break;
             case 0x21:
-                if (!IsNarratorPlaying(D_00343050)) {
-                    PlayNarratorLines(D_00343050, director.Data->Cues[index].Unknown28);
+                if (!IsNarratorPlaying(gpBXAudio)) {
+                    PlayNarratorLines(gpBXAudio, director.Data->Cues[index].Unknown28);
                 }
                 break;
             case 0x22:
-                D_00343050->StopNarrator();
+                gpBXAudio->StopNarrator();
                 break;
             case 0x28:
                 Unknown044 = true;
                 break;
             case 0x29:
-                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 0);
+                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 0);
                 break;
             case 0x2A:
-                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 2);
+                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 2);
                 break;
             case 0x2B:
-                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 1);
+                func_002310C8(gpBXAudio, Unknown4E8[0].Boarder, 1);
                 break;
             case 0x25: {
                 char name[32];
                 sprintf(name, "CameraScript_%d", director.Data->Cues[index].Unknown28);
-                func_0013BAD8(name);
+                restartScript(name);
                 break;
             }
             case 0x26:
@@ -1054,7 +1054,7 @@ void cBxCamera::restartView()
 {
     Unknown004 = 1;
     Unknown008 = 1;
-    D_00343050->BANKMONITOR_CameraChange();
+    gpBXAudio->BANKMONITOR_CameraChange();
 }
 #endif
 

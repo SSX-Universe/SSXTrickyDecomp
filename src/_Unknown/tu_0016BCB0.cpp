@@ -59,7 +59,7 @@ void tAIUnknown320C::func_0016BCB0()
         int medal = 3;
         if (Roster->Unknown320 == 5) {
             old = Slot->Unknown18->Unknown24[Roster->Unknown31C].A;
-            medal = func_0016BAA8(Results->Unknown30[0].Unknown7C, Roster->Unknown31C);
+            medal = getShowoffMedal(Results->Unknown30[0].Unknown7C, Roster->Unknown31C);
         } else {
             old = Slot->Unknown18->Unknown24[Roster->Unknown31C].B;
             for (int i = 0; i < Roster->Count; i++) {
@@ -85,7 +85,7 @@ void tAIUnknown320C::func_0016BCB0()
             func_0016D1F8(gain);
             int most = 0;
             for (int i = 0; i < 4; i++) {
-                most += D_00331EA8[Slot->Unknown14->Unknown00].StatScale[i] - Slot->Unknown18->ScaledStats[i];
+                most += gRiderRecords[Slot->Unknown14->Unknown00].StatScale[i] - Slot->Unknown18->ScaledStats[i];
             }
             if (most < Slot->Unknown18->ScaledPoints) {
                 Slot->Unknown18->ScaledPoints = most;
@@ -133,17 +133,17 @@ void tAIUnknown320C::setupRelations(int count, tAIUnknownEntry* entries, tAIUnkn
                         slots[D_0032B390.findSlot(id)].Unknown18->Values[rider].Unknown04;
                 }
             } else {
-                entry->Unknown20[j].Unknown0 = D_003352B4->func_00167DA0(rider, other);
+                entry->Unknown20[j].Unknown0 = gpAggressionManager->func_00167DA0(rider, other);
             }
-            entries[i].Unknown20[j].Unknown1 = D_003352B4->func_00167DE0(rider, other);
-            entries[i].Unknown20[j].Unknown2 = D_003352B4->func_00167DC0(rider, other);
-            entries[i].Unknown20[j].Unknown3 = D_003352B4->getRelation(rider, other);
+            entries[i].Unknown20[j].Unknown1 = gpAggressionManager->func_00167DE0(rider, other);
+            entries[i].Unknown20[j].Unknown2 = gpAggressionManager->func_00167DC0(rider, other);
+            entries[i].Unknown20[j].Unknown3 = gpAggressionManager->getRelation(rider, other);
         }
     }
     if (Unknown14 == RIVAL_RACE_FIRST) {
-        D_003352B4->func_00168180(count, entries);
+        gpAggressionManager->func_00168180(count, entries);
     } else {
-        D_003352B4->func_00168028(count, entries);
+        gpAggressionManager->func_00168028(count, entries);
     }
 }
 #endif
@@ -415,7 +415,7 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", setupEntry__14tAIUnknown320Cii);
 void tAIUnknown320C::setupEntry(int index, int rider)
 {
     if (Slot->Unknown14->Unknown00 != rider) {
-        setupComputer(&D_00331EA8[rider], &Slot->Unknown18->Values[rider], &Roster->Entries[index]);
+        setupComputer(&gRiderRecords[rider], &Slot->Unknown18->Values[rider], &Roster->Entries[index]);
     } else {
         Slot->Unknown04 = Options->Unknown1684[Slot->Id];
         setupPlayer(Slot, &Roster->Entries[index]);
@@ -506,11 +506,11 @@ void tAIUnknown320C::setupRace()
                 D_00335658[i].Unknown0[j] = RIVAL_FREE;
             }
             for (int j = 0; j < 3; j++) {
-                if (D_00331EA8[i].Unknown00 == Slot->Unknown14->Unknown00) {
+                if (gRiderRecords[i].Unknown00 == Slot->Unknown14->Unknown00) {
                     D_00335658[i].Unknown0[j] = RIVAL_NO;
                 } else {
                     for (int k = 0; k < 5; k++) {
-                        if (D_00331EA8[i].Unknown00 == others[j].Riders[k]) {
+                        if (gRiderRecords[i].Unknown00 == others[j].Riders[k]) {
                             D_00335658[i].Unknown0[j] = RIVAL_NO;
                             for (int l = 0; l < j; l++) {
                                 D_00335658[i].Unknown0[l] = RIVAL_TAKEN;

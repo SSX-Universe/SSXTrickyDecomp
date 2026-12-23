@@ -338,9 +338,9 @@ int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int fl
 {
     ResolveDebugPrint("### RESOLVING PS2 MESH CONTEXT DMA ");
     if (flags & 0x10) {
-        func_00240C78(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
+        PackChainCntBlocks(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
     } else {
-        func_00240A98(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
+        FlattenChain(mesh->Unknown0C, mesh->Unknown14, mesh->Unknown18, mesh->Unknown10);
     }
     mesh->Unknown10 = mesh->Unknown0C + mesh->Unknown10;
     return 1;

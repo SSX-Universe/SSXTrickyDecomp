@@ -9,7 +9,7 @@ extern char* D_00347100[]; // another name for each character
 void signalInstance(cFE3DThing* thing, int index, float value);
 int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash);
-void func_0013BAD8(const char* name);
+void restartScript(const char* name);
 #endif
 
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
@@ -104,7 +104,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", closeEntry__14tFE3DUnknown70);
 void tFE3DUnknown70::closeEntry()
 {
     if (Unknown01 >= 0) {
-        func_0013BAD8(D_00347180[Unknown01].Unknown4);
+        restartScript(D_00347180[Unknown01].Unknown4);
         Unknown01 = -1;
     }
 }

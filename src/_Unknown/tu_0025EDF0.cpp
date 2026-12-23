@@ -168,7 +168,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
 
     const char* name = "ssxfe";
     if (course != -1) {
-        name = func_00186350(&cAppMan::TheAppMan->Unknown64, course);
+        name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
     }
     if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         sprintf(pathFile, "|data/models/%s%s", name, ".sop");

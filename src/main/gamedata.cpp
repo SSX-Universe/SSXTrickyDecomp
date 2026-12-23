@@ -28,9 +28,9 @@ INCLUDE_ASM("main/gamedata", init__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::init()
 {
-    if (!D_003352B4) {
-        D_003352B4 = new ("Aggression Manager", 0) cAggressionManager;
-        D_003352B4->initRelations();
+    if (!gpAggressionManager) {
+        gpAggressionManager = new ("Aggression Manager", 0) cAggressionManager;
+        gpAggressionManager->initRelations();
     }
     resetOptions();
     setupStatPoints();
@@ -95,38 +95,38 @@ INCLUDE_ASM("main/gamedata", takeSoundOptions__15tAIUnknownTable);
 // Copies the sound system's volumes and speaker mode into the options; whether anything has changed since the save.
 int tAIUnknownTable::takeSoundOptions()
 {
-    if (D_00343050) {
-        float volume = D_00343050->GetCurrSetVolume(0);
+    if (gpBXAudio) {
+        float volume = gpBXAudio->GetCurrSetVolume(0);
         if (volume != Options.Unknown1650) {
             Options.Unknown1650 = volume;
             Unknown3258 = 1;
         }
-        volume = D_00343050->GetCurrSetVolume(1);
+        volume = gpBXAudio->GetCurrSetVolume(1);
         if (volume != Options.Unknown1654) {
             Options.Unknown1654 = volume;
             Unknown3258 = 1;
         }
-        volume = D_00343050->GetCurrSetVolume(2);
+        volume = gpBXAudio->GetCurrSetVolume(2);
         if (volume != Options.Unknown1658) {
             Options.Unknown1658 = volume;
             Unknown3258 = 1;
         }
-        volume = D_00343050->Unknown383C;
+        volume = gpBXAudio->Unknown383C;
         if (volume != Options.Unknown165C) {
             Options.Unknown165C = volume;
             Unknown3258 = 1;
         }
-        volume = D_00343050->GetCurrSetVolume(3);
+        volume = gpBXAudio->GetCurrSetVolume(3);
         if (volume != Options.Unknown1660) {
             Options.Unknown1660 = volume;
             Unknown3258 = 1;
         }
-        volume = D_00343050->GetCurrSetVolume(4);
+        volume = gpBXAudio->GetCurrSetVolume(4);
         if (volume != Options.Unknown1664) {
             Options.Unknown1664 = volume;
             Unknown3258 = 1;
         }
-        int mode = D_00343050->func_0021E688();
+        int mode = gpBXAudio->func_0021E688();
         if (mode != Options.Unknown166C) {
             Options.Unknown166C = mode;
             Unknown3258 = 1;
@@ -140,16 +140,16 @@ INCLUDE_ASM("main/gamedata", applyOptions__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::applyOptions()
 {
-    if (D_00343050 == 0) {
+    if (gpBXAudio == 0) {
         Unknown3258 = 0;
     } else {
-        D_00343050->SetCurrVolume(0, Options.Unknown1650);
-        D_00343050->SetCurrVolume(1, Options.Unknown1654);
-        D_00343050->SetCurrVolume(2, Options.Unknown1658);
-        D_00343050->SetCurrVolume(3, Options.Unknown1660);
-        D_00343050->SetCurrVolume(4, Options.Unknown1664);
-        D_00343050->func_00212210(Options.Unknown165C);
-        D_00343050->func_00212270(Options.Unknown166C);
+        gpBXAudio->SetCurrVolume(0, Options.Unknown1650);
+        gpBXAudio->SetCurrVolume(1, Options.Unknown1654);
+        gpBXAudio->SetCurrVolume(2, Options.Unknown1658);
+        gpBXAudio->SetCurrVolume(3, Options.Unknown1660);
+        gpBXAudio->SetCurrVolume(4, Options.Unknown1664);
+        gpBXAudio->func_00212210(Options.Unknown165C);
+        gpBXAudio->func_00212270(Options.Unknown166C);
         Unknown3258 = 0;
     }
     setupStatPoints();
@@ -1216,7 +1216,7 @@ int tAIUnknownTable::raiseStat(int id, int stat)
         float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
         Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
-        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * gRiderRecords[rider].StatScale[stat]);
         return 1;
     }
     return 0;
@@ -1237,7 +1237,7 @@ int tAIUnknownTable::lowerStat(int id, int stat)
         float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
         Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
-        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * gRiderRecords[rider].StatScale[stat]);
         return 1;
     }
     return 0;
@@ -1254,7 +1254,7 @@ void tAIUnknownTable::getStats(int id, tRiderStat* stats)
 {
     int index = findSlot(id);
     tAIUnknownSlotInfo* info = Slots[index].Unknown14;
-    fillStats(&Slots[index], &D_00332148[info->Unknown00][info->Unknown10], stats);
+    fillStats(&Slots[index], &gBoardInfo[info->Unknown00][info->Unknown10], stats);
 }
 #endif
 
@@ -1263,7 +1263,7 @@ INCLUDE_ASM("main/gamedata", getStatsWithBoard__15tAIUnknownTableiiP10tRiderStat
 void tAIUnknownTable::getStatsWithBoard(int id, int board, tRiderStat* stats)
 {
     int index = findSlot(id);
-    fillStats(&Slots[index], &D_00332148[Slots[index].Unknown14->Unknown00][board], stats);
+    fillStats(&Slots[index], &gBoardInfo[Slots[index].Unknown14->Unknown00][board], stats);
 }
 #endif
 
@@ -1772,7 +1772,7 @@ void tAIUnknownTable::setupSingle()
             break;
         }
     }
-    D_003352B4->setupRoster(Roster.Count, Roster.Entries, Slots);
+    gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
     D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
     D_0032ECF0.func_00168B88(&Roster);
 }
@@ -1801,7 +1801,7 @@ void tAIUnknownTable::setupPractice()
         }
     }
     Roster.Count = 1;
-    D_003352B4->setupRoster(Roster.Count, Roster.Entries, Slots);
+    gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
     D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
     D_0032ECF0.func_00168B88(&Roster);
 }
@@ -1823,9 +1823,9 @@ void tAIUnknownTable::func_00165A40()
     }
     SORT_shell(12, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
-        setupComputer(&D_00331EA8[riders[i]], 0, &Roster.Entries[i]);
+        setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
-    D_003352B4->setupRoster(Roster.Count, Roster.Entries, Slots);
+    gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
     D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
     D_0032ECF0.func_00168B88(&Roster);
 }
@@ -1847,9 +1847,9 @@ void tAIUnknownTable::setupComputers()
     }
     SORT_shell(12, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
-        setupComputer(&D_00331EA8[riders[i]], 0, &Roster.Entries[i]);
+        setupComputer(&gRiderRecords[riders[i]], 0, &Roster.Entries[i]);
     }
-    D_003352B4->setupRoster(Roster.Count, Roster.Entries, Slots);
+    gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
     D_0032ECF0.func_00168720(Roster.Entries[0].Unknown38, Roster.Unknown31C, Roster.Unknown320, 3);
     D_0032ECF0.func_00168B88(&Roster);
 }
@@ -2028,9 +2028,9 @@ void tAIUnknownTable::setupRace()
         tRiderId rider = riders[i];
         if (slot < 0) {
             if (extra) {
-                setupComputer(&D_00331EA8[rider], &extra->Values[rider], &Roster.Entries[i]);
+                setupComputer(&gRiderRecords[rider], &extra->Values[rider], &Roster.Entries[i]);
             } else {
-                setupComputer(&D_00331EA8[rider], 0, &Roster.Entries[i]);
+                setupComputer(&gRiderRecords[rider], 0, &Roster.Entries[i]);
             }
         } else {
             int outfit = Slots[slot].Unknown14->Unknown0C;
@@ -2050,7 +2050,7 @@ void tAIUnknownTable::setupRace()
         }
     }
     D_0032ECF0.func_00168B88(&Roster);
-    D_003352B4->setupRoster(Roster.Count, Roster.Entries, Slots);
+    gpAggressionManager->setupRoster(Roster.Count, Roster.Entries, Slots);
 }
 #endif
 
@@ -2139,7 +2139,7 @@ INCLUDE_ASM("main/gamedata", resetProgress__15tAIUnknownTablei);
 // Gives a rider's saved record its starting values.
 void tAIUnknownTable::resetProgress(int index)
 {
-    resetRecord(&D_00331EA8[index], &Options.Records[index]);
+    resetRecord(&gRiderRecords[index], &Options.Records[index]);
     tAIUnknownSlotExtra* extra = &Options.Unknown00F8[index];
     for (int i = 0; i < 13; i++) {
         extra->Unknown24[i].C = 0;
@@ -2160,13 +2160,13 @@ void tAIUnknownTable::resetProgress(int index)
         }
     }
     extra->Unknown5C = 1;
-    averageStats(extra->ScaledStats, D_00331EA8[index].Unknown0C);
+    averageStats(extra->ScaledStats, gRiderRecords[index].Unknown0C);
     for (int i = 0; i < 4; i++) {
         extra->Stats[i] = static_cast<int>(extra->ScaledStats[i] * 0.4f + 0.5f);
     }
     for (int i = 0; i < 12; i++) {
         extra->Values[i].Unknown00 = 0;
-        extra->Values[i].Unknown04 = D_003352B4->func_00167DA0(i, index);
+        extra->Values[i].Unknown04 = gpAggressionManager->func_00167DA0(i, index);
     }
     Unknown3258 = 1;
 }

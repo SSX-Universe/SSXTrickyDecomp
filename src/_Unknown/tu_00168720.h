@@ -7,7 +7,7 @@ class tAIUnknownRoster;
 // Descriptive names, both: retail's code shows that these are enums, as setupPlayer and setupComputer load them ahead of
 // earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
 // alias. The constants aren't known; those here only give the range of the values that occur.
-enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into D_00331EA8; RIDER_COUNT also stands for none
+enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into gRiderRecords; RIDER_COUNT also stands for none
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
 // Descriptive names: a record of a race's opening (an index into D_003CC028), and how the opening is shown. Enums rather
 // than ints: retail keeps the roster's ints in registers across the stores of these.

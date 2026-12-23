@@ -10,7 +10,8 @@
 extern const char* D_003BB9B0;       // a message to report instead of the caller's, or 0
 extern const char* REALabortfilename;       // the source file to report, or 0
 extern int REALabortlinenum;               // and its line
-extern int (*D_003BB9BC)(char* message); // sees the message first; returns 0 to go on running
+// Descriptive name: Sees an abort message first.
+extern int (*gAbortFilter)(char* message); // sees the message first; returns 0 to go on running
 // Descriptive name: Set while an abort message is being reported.
 extern int gReportingAbort;               // set while a message is being reported
 extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
@@ -33,7 +34,7 @@ void func_002CE2C8(const char* format, ...)
         } else {
             message[0] = 0;
         }
-        if (D_003BB9BC != 0 && D_003BB9BC(message) == 0) {
+        if (gAbortFilter != 0 && gAbortFilter(message) == 0) {
             gReportingAbort = 0;
         } else {
             if (D_003BB9B0 != 0) {

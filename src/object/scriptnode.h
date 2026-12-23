@@ -139,7 +139,8 @@ void stopScript(int script);
 
 // Descriptive name: starts an instance's collision script, or tells the node that drives it of the hit.
 void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-void func_0013BAD8(const char* name); // fires a script event by name
+// Descriptive name: starts the script of this name, ending a node that plays it already.
+void restartScript(const char* name); // fires a script event by name
 // Descriptive name: ends the node that plays the script of this name.
 void stopScript(const char* name);
 // Descriptive name: starts a script, without a rider.
