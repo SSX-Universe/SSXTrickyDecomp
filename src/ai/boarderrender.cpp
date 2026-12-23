@@ -349,7 +349,7 @@ void cBoarderRender::func_00135EB8()
 {
     {
         t4vect line[2];
-        line[0] = line[1] = Unknown4AD0;
+        line[0] = line[1] = Unknown4AA0.Rows[3];
         func_0025A160(&D_00346488, line, &Unknown400, Unknown410, Unknown440);
     }
     cAIUnknown2C* world = D_00337C58->Unknown730->Unknown2C;
@@ -416,7 +416,7 @@ void func_00250C10(float angle, float* sine, float* cosine);
 void cBoarderRender::func_00136370()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    t4Vector position = graphics->GetView() * static_cast<const t4Vector&>(Unknown140);
+    t4Vector position = graphics->GetView() * Unknown140;
     float distance = position.Vector.Z;
     float sine;
     float cosine;
@@ -449,20 +449,19 @@ INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRender
 #ifdef SKIP_ASM
 static inline t4Vector getPosition(const t4Matrix& matrix)
 {
-    return matrix.Rows[3];
+    t4Vector v = matrix.Rows[3];
+    return v;
 }
 
 static inline void extend(t4Vector& tip, const t4Matrix& a, const t4Matrix& b)
 {
-    t4Vector end;
-    end = getPosition(a);
-    t4Vector start;
-    start = getPosition(b);
+    t4Vector end = getPosition(a);
+    t4Vector start = getPosition(b);
     t4Vector direction = !(end - start);
     tip = t4Vector(reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(end + 15.000990f * direction)), 1.0f);
 }
 
-// 86.9%, see doc/problematic_functions.md
+// 88.9%, see doc/problematic_functions.md
 void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
     t4Matrix* bones = Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0;

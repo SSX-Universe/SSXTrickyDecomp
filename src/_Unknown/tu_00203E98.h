@@ -39,7 +39,7 @@ public:
     /* 0x000 */ int NumTextures;
     /* 0x004 */ char Names[60][5];
     /* 0x130 */ int TextureIds[60]; // -1 when there is none
-    /* 0x220 */ char Unknown220[0x78];
+    /* 0x220 */ char Unknown220[0x48];
 };
 
 // A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the

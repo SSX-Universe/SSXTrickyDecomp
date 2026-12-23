@@ -95,7 +95,7 @@ public:
     /* 0x124 */ float Unknown134;
     /* 0x128 */ float Unknown138;
     /* 0x12C */ int Unknown13C;
-    /* 0x130 */ t4vect Unknown140; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
+    /* 0x130 */ t4Vector Unknown140; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4Vector Unknown150;
     /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
     /* 0x154 */ char Unknown164[8];

@@ -431,7 +431,7 @@ INCLUDE_ASM("ai/boarder", func_00118610__8cBoarderi);
 // Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
 void cBoarder::func_00118610(int leave)
 {
-    t4Vector position = static_cast<const t4Vector&>(Unknown140) + 800.0f * !Unknown150;
+    t4Vector position = Unknown140 + 800.0f * !Unknown150;
     cEventPath* paths[3];
     t4Vector nearest;
     float distance;
@@ -447,7 +447,7 @@ void cBoarder::func_00118610(int leave)
             Unknown3B0.Unknown14 = -1;
         }
         t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
-        t4Vector away = static_cast<const t4Vector&>(Unknown140) - nearest;
+        t4Vector away = Unknown140 - nearest;
         float total = away * away + ahead * ahead;
         if (total < best) {
             found = paths[i];
@@ -600,6 +600,15 @@ void cBoarder::func_0011A020(float first, float second, int index)
         value = 0.0f;
     }
     func_00119D30(value, second, 1);
+}
+#endif
+
+#ifdef SKIP_ASM
+// Descriptive name: a row of a matrix by value. Retail has the copy in line here and in functions 0x11D4E8 and 0x136C48.
+static inline t4Vector getRow(const t4Matrix& matrix, int row)
+{
+    t4Vector v = matrix.Rows[row];
+    return v;
 }
 #endif
 
@@ -1363,7 +1372,52 @@ void cBoarder::func_0011D438()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D4E8);
+INCLUDE_ASM("ai/boarder", func_0011D4E8__8cBoarder);
+#ifdef SKIP_ASM
+// 97.2%, see doc/problematic_functions.md
+// Every 18 ticks, picks how the rider leans (the third animation layer) from his speed and the direction he moves in.
+void cBoarder::func_0011D4E8()
+{
+    if (Unknown428 == 1) {
+        return;
+    }
+    int phase = D_00337C58->Unknown730->Unknown1C->Tick % 18;
+    float speed = ~Unknown150;
+    if (phase != 0) {
+        return;
+    }
+    int id;
+    if (speed < 138.88889f) {
+        id = 0x2F0;
+        if (Unknown464->Unknown3C == 2 || Unknown464->Unknown3C == 0xB) {
+            int current = Unknown46C0.func_0015FDD0(0);
+            if (current == 0 || current == 0x1FE || current == 0x1FD || current == 0x1FC) {
+                id = 0x2F4;
+            }
+        }
+    } else {
+        float forward = Unknown150 * getRow(Unknown4AA0, 1);
+        if (speed < 833.3333f) {
+            id = forward < 0.0f ? 0x2F1 : 0x2F4;
+        } else {
+            float side = Unknown150 * getRow(Unknown4AA0, 0);
+            float up = Unknown150 * getRow(Unknown4AA0, 2);
+            float sideSize = fabsf(side);
+            float upSize = fabsf(up);
+            if (sideSize < upSize && upSize > 611.1111f) {
+                id = up < 0.0f ? 0x2F8 : 0x2F3;
+            } else if (sideSize > 416.66666f) {
+                id = side < 0.0f ? 0x2F6 : 0x2F7;
+            } else {
+                id = forward < 0.0f ? 0x2F2 : 0x2F5;
+            }
+        }
+    }
+    if (id != Unknown46C0.func_0015FDD0(2)) {
+        Unknown46C0.func_0015FCF8(id, 0, 5);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011D7B0__8cBoarder);
 #ifdef SKIP_ASM

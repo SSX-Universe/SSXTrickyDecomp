@@ -700,6 +700,7 @@ public:
     float func_001170D0();
     void func_0011F050(cBoarder* other);
     t4Vector func_00122D98(const t4Vector& vector);
+    void func_0011D4E8();
     void func_0011D830(const tAIUnknownWipeOut& wipeOut);
     int func_0011F2A0();
     void func_00116A18(int flag);
@@ -734,7 +735,7 @@ public:
     /* 0x46BC */ char Unknown46BC[4];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
-    /* 0x4AD0 */ t4vect Unknown4AD0;
+    /* 0x4AA0 */ t4Matrix Unknown4AA0;
     /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
     /* 0x5760 */ tAIUnknown5760 Unknown5760;
     /* 0x57A0 */ cEventPath* Unknown57A0;
@@ -766,7 +767,12 @@ public:
     /* 0x00 */ char Unknown00[0x60];
     /* 0x60 */ float Unknown60;
     /* 0x64 */ float Unknown64;
-    /* 0x68 */ char Unknown68[0x18];
+    /* 0x68 */ int Unknown68; // whether the two texture filter settings below apply
+    /* 0x6C */ float Unknown6C;
+    /* 0x70 */ int Unknown70;
+    /* 0x74 */ float Unknown74;
+    /* 0x78 */ int Unknown78;
+    /* 0x7C */ char Unknown7C[4];
     /* 0x80 */ float Unknown80; // how much of the colour below the riders' light takes
     /* 0x84 */ t3vect Unknown84;
     /* 0x90 */ float Unknown90; // scales the riders' light

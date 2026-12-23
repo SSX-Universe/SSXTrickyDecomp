@@ -1564,6 +1564,7 @@ func_0011D038__8cBoarderii = 0x0011D038; //type:func
 func_0011D368__8cBoarder = 0x0011D368; //type:func
 func_0011D3D8__8cBoarder = 0x0011D3D8; //type:func
 func_0011D438__8cBoarder = 0x0011D438; //type:func
+func_0011D4E8__8cBoarder = 0x0011D4E8; //type:func
 func_0011D7B0__8cBoarder = 0x0011D7B0; //type:func
 func_0011D830__8cBoarderRC17tAIUnknownWipeOut = 0x0011D830; //type:func
 func_0011D998__8cBoarder = 0x0011D998; //type:func
