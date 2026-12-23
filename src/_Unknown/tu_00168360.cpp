@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("_Unknown/tu_00168360", __16cAIUnknown32ECF0);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // Fills the table that finds the variants of a record in D_0032F468, and says which riders play its parts.
 cAIUnknown32ECF0::cAIUnknown32ECF0()
 {
