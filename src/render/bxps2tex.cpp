@@ -1984,7 +1984,6 @@ void cPS2DrawStateMan::func_001C57B8(int mode, int context, unsigned long*& pack
 
 INCLUDE_ASM("render/bxps2tex", func_001C5A18__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
-// 74.3%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& packet)
 {
     int reg;
@@ -2006,13 +2005,11 @@ void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& pack
     p[2] = 0x5000000200000000;
     p[3] = 0x1000000000008001;
     p[4] = 0xE;
-    unsigned long value = mode == 1;
-    if (mode == 1) {
-        value |= 4;
-    }
-    p[5] = value;
-    p[6] = reg;
-    packet = p + 7;
+    packet = p + 5;
+    // The GS's CLAMP register: how u and v wrap, then the region's lowest u.
+    *packet++ = static_cast<unsigned long>(mode == 1 ? 1 : 0) | (static_cast<unsigned long>(mode == 1 ? 1 : 0) << 2) |
+            (static_cast<unsigned long>(0) << 4);
+    *packet++ = reg;
 }
 #endif
 
@@ -2109,7 +2106,7 @@ void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, 
 
 INCLUDE_ASM("render/bxps2tex", func_001C5C88__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
-// 51.7%, see doc/problematic_functions.md
+// 91.2%, see doc/problematic_functions.md
 // The patch shaders' VU1 programs (DMA chains).
 extern char D_0030F960[], D_003110F0[], D_00312AF0[], D_00314620[];
 extern char D_00319E30[], D_0031C260[], D_0031C790[], D_00318080[];
@@ -2602,14 +2599,13 @@ void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, un
             packet = p + 33;
             view.World.transpose();
             t4Matrix world = view.World;
-            const unsigned long* rows = reinterpret_cast<const unsigned long*>(&world);
             unsigned long* q = packet;
-            *q++ = rows[0];
-            q[0] = rows[1];
-            q[1] = rows[2];
-            q[2] = rows[3];
-            q[3] = rows[4];
-            q[4] = rows[5];
+            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
+            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
+            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
+            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
+            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
+            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
             packet = q + 5;
             if (microprogram) {
                 unsigned long* q = packet;
@@ -2646,14 +2642,13 @@ void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, un
             packet = p + 21;
             view.World.transpose();
             t4Matrix world = view.World;
-            const unsigned long* rows = reinterpret_cast<const unsigned long*>(&world);
             unsigned long* q = packet;
-            *q++ = rows[0];
-            q[0] = rows[1];
-            q[1] = rows[2];
-            q[2] = rows[3];
-            q[3] = rows[4];
-            q[4] = rows[5];
+            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
+            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
+            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
+            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
+            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
+            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
             packet = q + 5;
             if (microprogram) {
                 unsigned long* q = packet;
@@ -2699,6 +2694,13 @@ void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, un
             break;
         }
         case 1:
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
         case 2:
             if (microprogram) {
                 unsigned long* q = packet;
