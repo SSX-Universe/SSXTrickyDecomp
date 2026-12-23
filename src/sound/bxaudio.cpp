@@ -1209,7 +1209,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021A710__FP8cBoarder);
 // 85.8%, see doc/problematic_functions.md
 int func_0021A710(cBoarder* rider)
 {
-    int value = static_cast<int>(rider->Unknown214 * 127.0f);
+    int value = static_cast<int>(rider->Unknown214.Vector.X * 127.0f);
     return value < 0 ? -value : value;
 }
 #endif

@@ -1813,7 +1813,12 @@ void cBoarder::func_00122EA8()
 
 INCLUDE_ASM("ai/boarder", __tf8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122F10);
+INCLUDE_ASM("ai/boarder", __13cBoarderState);
+#ifdef SKIP_ASM
+cBoarderState::cBoarderState()
+{
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122FC8__Fv);
 #ifdef SKIP_ASM
@@ -1877,7 +1882,15 @@ INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
 
 INCLUDE_ASM("ai/boarder", _$_14cAIUnknown57B0);
 
-INCLUDE_ASM("ai/boarder", func_001230E0);
+INCLUDE_ASM("ai/boarder", func_001230E0__13tBoarderValuef);
+#ifdef SKIP_ASM
+void tBoarderValue::func_001230E0(float value)
+{
+    Vector.Y = 0.0f;
+    Vector.Z = value;
+    Vector.X = value;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_001230F0);
 

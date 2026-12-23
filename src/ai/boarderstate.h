@@ -32,6 +32,12 @@ public:
     /* 0x16 */ char Unknown16[2];
 };
 
+// Each of these rider values starts with equal X and Z and a zero Y.
+struct tBoarderValue : t3vect {
+    tBoarderValue() { func_001230E0(0.0f); }
+    void func_001230E0(float value);
+};
+
 // The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
 // rider (the state constructor 0x122F10 and the rider's own code reach its members as this+0x10+offset). Its
 // RTTI base is cReplayRecordHeader, whose members are listed here until that class is declared. 0x460 bytes:
@@ -39,6 +45,8 @@ public:
 // comment is the one in the state), as the units that read them through a cBoarder do.
 class cBoarderState {
 public:
+    cBoarderState();
+
     /* 0x000 */ int Unknown010; // the size of the state when written (0x450)
     /* 0x004 */ int Unknown014; // 0xDEADBEF8 when written
     /* 0x008 */ char Unknown018[4];
@@ -75,12 +83,19 @@ public:
     /* 0x1AC */ char Unknown1BC[0x2C];
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
-    /* 0x1E0 */ char Unknown1F0[0x24];
-    /* 0x204 */ float Unknown214; // scaled by 127 for the audio (func_0021A710)
-    /* 0x208 */ char Unknown218[0x38];
-    /* 0x240 */ t3vect Unknown250; // the 12-byte vectors at 0x240 and 0x24C (constructor 0x122F10)
-    /* 0x24C */ t3vect Unknown25C;
-    /* 0x258 */ char Unknown268[0x28];
+    /* 0x1E0 */ tBoarderValue Unknown1F0;
+    /* 0x1EC */ tBoarderValue Unknown1FC;
+    /* 0x1F8 */ tBoarderValue Unknown208;
+    /* 0x204 */ tBoarderValue Unknown214; // X is scaled by 127 for audio (func_0021A710)
+    /* 0x210 */ tBoarderValue Unknown220;
+    /* 0x21C */ tBoarderValue Unknown22C;
+    /* 0x228 */ tBoarderValue Unknown238;
+    /* 0x234 */ tBoarderValue Unknown244;
+    /* 0x240 */ tBoarderValue Unknown250;
+    /* 0x24C */ tBoarderValue Unknown25C;
+    /* 0x258 */ tBoarderValue Unknown268;
+    /* 0x264 */ char Unknown274[0x10];
+    /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ char Unknown294[0x8C];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
