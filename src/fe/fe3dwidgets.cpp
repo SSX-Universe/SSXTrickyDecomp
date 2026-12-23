@@ -134,7 +134,7 @@ void cFE3DTiledIcon::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE098__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 void cFE3DWEntry::func_002AE098(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown110);
@@ -165,7 +165,7 @@ void cFE3DWEntry::func_002AE098(int icon, int text)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE230__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 void cFE3DWEntry::func_002AE230(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown114);
@@ -400,7 +400,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__11cFE3DWEntryP8t4Vector);
 #ifdef SKIP_ASM
-// 88.5%, see doc/problematic_functions.md
+// 91.7%, see doc/problematic_functions.md
 // The size of the entry: its first widget (or the size given for it), the gap and the second widget.
 void cFE3DWEntry::unknownSlot37(t4Vector* out)
 {
@@ -768,7 +768,7 @@ void cFE3DWSingleLineText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 #ifdef SKIP_ASM
-// 82.5%, see doc/problematic_functions.md
+// 85.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -864,7 +864,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 85.0%, see doc/problematic_functions.md
+// 85.6%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {

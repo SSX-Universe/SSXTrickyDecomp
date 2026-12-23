@@ -41,7 +41,7 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B51D8);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5668__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 // Moves the list to a new selection.
 void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
@@ -117,7 +117,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5958__10cFE3DWList);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
+// 95.8%, see doc/problematic_functions.md
 // How far the widget at Unknown194 is from being centred on the selected entry.
 t4Vector cFE3DWList::func_002B5958()
 {

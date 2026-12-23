@@ -56,7 +56,7 @@ void cFE3DWidget::unknownSlot7()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
 #ifdef SKIP_ASM
-// 77.8%, see doc/problematic_functions.md
+// 78.5%, see doc/problematic_functions.md
 // Limits each component to 0..1.
 inline void clampColour(tVec4F& colour)
 {
