@@ -301,7 +301,8 @@ struct SNDFILTERDEF {
 };
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// Unknown0C isn't in it: the server changes it, and retail reloads it after storing it.
+// Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
+// SNDSTRMI_parsedata, which our compiler does only then.
 struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
