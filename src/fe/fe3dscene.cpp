@@ -12,10 +12,15 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "fe/fe3dstatevideo.h"
+#include "_Unknown/tu_002AB860.h"
 #include "ai/asyncbigfile.h"
 #include "_Unknown/tu_00201B50.h"
 #include "bx/blockman.h"
+#include "math/eamath.h"
+#include "render/fogman.h"
+#include "fe/fe3dsound.h"
+#include "_Unknown/tu_0023B520.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "bx/bxobjnode.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
@@ -29,9 +34,17 @@ extern float D_00337FF8;
 
 void func_001CE278(tLightMats* mats);
 
-extern cFE3DStateVideo* D_003471FC;
+extern cFE3DState* D_003471FC;
 
 void func_0026CF60(tFE3DUnknown74* record);
+void func_0026CF28(tFE3DUnknown74* record, int value);
+void func_001EA408(int a, int b);
+void func_001F1580(void* shapes);
+void func_0025EDF0(cObjUnknown346488* object, int course);
+extern const tBlockPoolDesc D_003A8D78[4];
+extern char* D_003470C8[];
+extern char* D_00347100[];
+extern char* D_00347130[];
 void func_0025F498(cObjUnknown346488* object, int flag);
 #endif
 
@@ -426,6 +439,162 @@ void cFE3D::func_00182068()
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
+#ifdef SKIP_ASM
+// 99.0%, see doc/problematic_functions.md
+void cFE3D::unknownSlot1()
+{
+    int flags = D_003BB978;
+    D_003BB978 = 0x10;
+    D_00337C58->Unknown734 = this;
+    static_cast<cBlockMan&>(D_00345E48).init(4, D_003A8D78);
+    gBucketMan.init(14);
+    for (int i = 0; i < 2; i++) {
+        Unknown74[i] = new ("fe3dinput", 0) tFE3DUnknown74(i);
+        func_0026CF28(Unknown74[i], 0);
+    }
+    D_003211A8.func_00158EA0(0, 1, 0, 0);
+    D_00337C58->Unknown08 = 3;
+    D_00337C58->Unknown724->func_001E1088(0);
+    D_00337C58->func_0017B8A8();
+    func_001EA408(1, 0);
+    Unknown124 = new ("VideoStreamMan", 0) cVideoStreamMan(2);
+    Unknown124->CreateVideoStream(128, 128);
+    Unknown124->CreateVideoStream(128, 128);
+    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->loadFont("data/fonts/title.sfn", 0);
+    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->ScaleX = 1.4f;
+    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->ScaleY = 1.3f;
+    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->loadFont("data/fonts/menu.sfn", 0);
+    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->ScaleX = 1.8f;
+    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->ScaleY = 1.4f;
+    D_00337C58->Unknown08 = 4;
+    Unknown1C = new ("f3trkbig", 0x10) cUnknown23BB70;
+    Unknown1C->func_0023BC28("data/models/ssxfe.big", 0x10);
+    func_0025EDF0(&D_00346488, -1);
+    Unknown1C->func_0023BCC0();
+    delete Unknown1C;
+    Unknown1C = 0;
+    func_0013BAD8("FEStartScript");
+    D_00337C58->Unknown08 = 5;
+    new ("FogMan", 0) cFogObjMan(4);
+    func_001F1580(D_00337C58->Unknown728);
+    D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
+    D_00337C58->Unknown728->func_001F9F38();
+    Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
+    Unknown10 = new ("f3bigbrd", 0) cMemoryBigFile;
+    Unknown14 = new ("f3bigtex", 0) cAsyncBigFile;
+    Unknown18 = new ("f3biglod", 0) cAsyncBdrLoad;
+    Unknown18->func_00201788(1);
+    Unknown18->func_00201C10(Unknown0C, Unknown10, Unknown14);
+    Unknown14->func_0023BE90("data/char/texps2.big", 0);
+    Unknown10->func_0023BE90("data/char/brdps2.big", 0);
+    Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
+    D_00337C58->Unknown08 = 6;
+    for (int i = 0; i < D_0032B390.func_00164288(); i++) {
+        char* slot = D_0032B390.func_00164318(i);
+        if (slot != 0 && *slot >= 0) {
+            Unknown74[*slot]->Unknown44 = i;
+            tFE3DSceneEntry& entry = Unknown7C[i];
+            entry.Unknown1 = func_002658E8(D_0032B390.func_00164330(*slot));
+        }
+    }
+    if (D_0032B390.func_00164288() == 0) {
+        D_0032B390.func_001635B8(0, 0, D_00337C58->Unknown734->func_00265788(4));
+        func_00263670(1);
+    }
+    for (int i = 0; i < 12; i++) {
+        Unknown20[i] = new ("f3char", 0) cFE3DCharacter(D_00337C58->Unknown734->func_00265788(i));
+        Unknown20[i]->func_00267B18(0);
+    }
+    D_00337C58->Unknown08 = 7;
+    Unknown50 = new ("f3caman", 0) cFE3DCameraCombined;
+    Scene.addToEnd(Unknown50);
+    cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
+    characters->Unknown74 = bxStringHash("char grp");
+    characters->unknownSlot3(1);
+    Scene.addToEnd(characters);
+    cFE3DAnimRotate* rotation = new ("f3anrot", 0) cFE3DAnimRotate;
+    rotation->Unknown74 = bxStringHash("char");
+    rotation->func_0026C7E0(t3Vector(0.0f, 0.0f, 0.0f), t3Vector(0.0f, 0.0f, 0.0f));
+    characters->func_002ABC68(rotation);
+    for (int i = 0; i < 12; i++) {
+        cFE3DGroup* group = new ("f3grp", 0) cFE3DGroup;
+        group->Unknown74 = bxStringHash("char");
+        group->unknownSlot3(1);
+        characters->func_002ABC68(group);
+        t4Vector position;
+        {
+            cFE3DGeometry geometry;
+            geometry.func_00269A70(D_00347100[0]);
+            geometry.func_00269AD0(&position);
+        }
+        // How far the character is from the axis the group turns around.
+        position.Vector.X = EA::Math::fSqrt(EA::Math::fAbs(position.Vector.X) * EA::Math::fAbs(position.Vector.X) + EA::Math::fAbs(position.Vector.Y) * EA::Math::fAbs(position.Vector.Y));
+        position.Vector.W = 1.0f;
+        position.Vector.Y = 0.0f;
+        Unknown60 = position;
+        Unknown20[i]->Unknown0B8 = i;
+        group->func_002ABC68(Unknown20[i]);
+    }
+    D_00337C58->Unknown08 = 8;
+    for (char i = 0; i < 12; i++) {
+        cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
+        geometry->Unknown74 = bxStringHash(D_003470C8[i]);
+        geometry->func_00269A70(D_003470C8[i]);
+        geometry->unknownSlot4(0);
+        func_00269BE8(geometry, 2, 0.0f);
+        Scene.addToEnd(geometry);
+    }
+    {
+        cFE3DGeometry geometry;
+        geometry.func_00269A70(D_003470C8[12]);
+        func_00269BE8(&geometry, 4, 0.0f);
+        geometry.Unknown14 = 0;
+    }
+    for (int i = 0; i < 12; i++) {
+        cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
+        geometry->Unknown74 = bxStringHash(D_00347100[i]);
+        geometry->func_00269A70(D_00347100[i]);
+        geometry->unknownSlot4(0);
+        func_00269BE8(geometry, 2, 0.0f);
+        Scene.addToEnd(geometry);
+    }
+    for (int i = 0; i < 10; i++) {
+        UnknownFC[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
+        UnknownFC[i]->func_00269A70(D_00347130[i]);
+        Scene.addToEnd(UnknownFC[i]);
+    }
+    for (int i = 0; i < 10; i++) {
+        cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
+        geometry->Unknown74 = bxStringHash(D_00347158[i]);
+        geometry->func_00269A70(D_00347158[i]);
+        geometry->unknownSlot4(0);
+        func_00269BE8(geometry, 4, 0.0f);
+        Scene.addToEnd(geometry);
+    }
+    if (UnknownA4 == 0) {
+        D_003471F8 ^= 1;
+        UnknownA4 = reinterpret_cast<tFE3DSceneUnknownA4*>(new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8)));
+        UnknownA4->unknownSlot34();
+    }
+    int start = D_0032B390.Unknown3260;
+    D_00337C58->Unknown08 = 9;
+    switch (start) {
+    case 16: {
+        t3Vector colour(0.0f, 0.0f, 0.0f);
+        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 1.0f, 0.5f);
+    }
+    case 1:
+    case 2:
+    case 4:
+    case 8:
+        D_003471FC = new ("f3stttl", 0) cFE3DStateTitle;
+        break;
+    }
+    D_003471FC->func_00276460();
+    D_003BB978 = flags;
+    D_00337C58->Unknown08 = 10;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
 #ifdef SKIP_ASM

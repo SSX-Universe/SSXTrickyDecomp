@@ -101,6 +101,7 @@ extern const char* D_00348068[]; // the riders' names on the DVD content screen
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {
 public:
+    cFE3DStateTitle();
     ~cFE3DStateTitle() {}
     cFE3DState* func_002764A0();
     void func_00276460();

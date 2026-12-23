@@ -92,6 +92,17 @@ public:
 // (-1 when unset) and an int at 0x3C that the screens fill in.
 class tFE3DUnknown74 {
 public:
+    tFE3DUnknown74(int index)
+    {
+        Index = index;
+        Unknown00 = 0;
+        Unknown34 = 0;
+        Unknown38 = 1;
+        Unknown3C = 1;
+        Unknown48 = 0;
+        Unknown4C = 0;
+        func_00265BB8();
+    }
     ~tFE3DUnknown74();
     void func_00265BB8();
     void func_0026D1C0(int value);

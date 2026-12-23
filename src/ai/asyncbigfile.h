@@ -37,4 +37,19 @@ public:
     /* 0x0C */ bool Unknown0C;
 };
 
+class cMemoryBigFile : public cAsyncBigFile {
+public:
+    cMemoryBigFile();
+    virtual ~cMemoryBigFile();
+    virtual void func_0023BE90(const char* path, int flags);
+    virtual void func_0023BEA0();
+    virtual void func_0023C190(char* dest, const char* path);
+    virtual void func_0023C8D0(int index);
+    virtual bool func_0023C370(int index);
+    virtual char* func_0023C398(int index, int flags);
+    virtual char* func_0023C5C0(int index, int flags, const char* name);
+
+    /* 0x14 */ void* Data;
+};
+
 #endif

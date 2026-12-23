@@ -164,6 +164,9 @@ public:
     virtual ~cFE3DGeometry() {}
     virtual void unknownSlot10(int value);
 
+    void func_00269A70(char* name); // finds the instance of that name
+    void func_00269AD0(t4Vector* out); // the instance's position
+
     /* 0xA0 */ tInstanceRecord* Unknown0A0; // the instance it draws
 };
 

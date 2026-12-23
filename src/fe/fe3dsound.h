@@ -63,6 +63,7 @@ public:
 
 class cFE3DSound : public cFE3DSoundBase {
 public:
+    cFE3DSound(int value);
     virtual ~cFE3DSound();
     virtual void func_002714B8(int value); // slot 1
     virtual void func_002714B0(signed char value); // slot 2

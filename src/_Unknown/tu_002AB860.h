@@ -29,7 +29,7 @@ public:
     /* 0x54 */ char Unknown54[0x100];
     /* 0x154 */ cVideoPlayer* Unknown154;
     /* 0x158 */ int Unknown158;
-    /* 0x15C */ int Unknown15C;
+    /* 0x15C */ cFE3DState* Unknown15C;
 };
 
 #endif /* TU_002AB860_H */
