@@ -3,8 +3,6 @@
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-
-#pragma implementation "fe3dwidget.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
@@ -134,92 +132,29 @@ void cFE3DWidget::updateActivity()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$setFocus__11cFE3DWidgeti);
+INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$setActiveDefaultStartData__11cFE3DWidget);
 
-void cFE3DWidget::format()
-{
-}
+INCLUDE_ASM("_Unknown/tu_002AD250", format__11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", isWidget__11cFE3DWidget);
-#ifdef SKIP_ASM
-int cFE3DWidget::isWidget()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", getState__11cFE3DWidget);
-#ifdef SKIP_ASM
-cFE3DState* cFE3DWidget::getState()
-{
-    return Unknown0EC;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setSize__11cFE3DWidgetffff);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot38__11cFE3DWidgetRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot38(const t4Vector& value)
-{
-    Unknown100 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot37__11cFE3DWidgetP8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot37(t4Vector* out)
-{
-    *out = Unknown100;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", getExtent__11cFE3DWidgetP8t4VectorT1);
-#ifdef SKIP_ASM
-void cFE3DWidget::getExtent(t4Vector* min, t4Vector* max)
-{
-    t4Vector size;
-    min->x() = getPositionPtr()->Vector.X;
-    min->y() = getPositionPtr()->Vector.Y;
-    min->z() = getPositionPtr()->Vector.Z;
-    unknownSlot37(&size);
-    max->x() = getPositionPtr()->Vector.X + size.Vector.X;
-    max->y() = getPositionPtr()->Vector.Y + size.Vector.Y;
-    max->z() = getPositionPtr()->Vector.Z + size.Vector.Z;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setDisabledFocusedColour__11cFE3DWidgetRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DWidget::setDisabledFocusedColour(const tVec4F& value)
-{
-    Unknown0DC = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setDisabledColour__11cFE3DWidgetRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DWidget::setDisabledColour(const tVec4F& value)
-{
-    Unknown0CC = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setUnfocusedColour__11cFE3DWidgetRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DWidget::setUnfocusedColour(const tVec4F& value)
-{
-    Unknown0BC = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setFocusedColour__11cFE3DWidgetRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DWidget::setFocusedColour(const tVec4F& value)
-{
-    Unknown0AC = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", updateColour__11cFE3DWidget);
 
@@ -230,62 +165,18 @@ INCLUDE_ASM("_Unknown/tu_002AD250", setStatic__11cFE3DWidgeti);
 INCLUDE_ASM("_Unknown/tu_002AD250", setFocus__11cFE3DWidgeti);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", isEnabled__11cFE3DWidget);
-#ifdef SKIP_ASM
-int cFE3DWidget::isEnabled()
-{
-    return Unknown0A8;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", isStatic__11cFE3DWidget);
-#ifdef SKIP_ASM
-int cFE3DWidget::isStatic()
-{
-    return Unknown0A4;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", isFocused__11cFE3DWidget);
-#ifdef SKIP_ASM
-int cFE3DWidget::isFocused()
-{
-    return Unknown0A0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", getParent__11cFE3DWidget);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DWidget::getParent()
-{
-    return Unknown0F0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", sendInput__11cFE3DWidgetii);
-#ifdef SKIP_ASM
-void cFE3DWidget::sendInput(int type, int value)
-{
-    D_00347E10.Unknown00 = type;
-    D_00347E10.Index = value;
-    D_00347E10.Unknown3C = 1;
-    onInput(&D_00347E10);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", onInput__11cFE3DWidgetPC14tFE3DUnknown74);
-#ifdef SKIP_ASM
-int cFE3DWidget::onInput(const tFE3DUnknown74* message)
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", _$_11cFE3DWidget);
-#ifdef SKIP_ASM
-cFE3DWidget::~cFE3DWidget()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", __11cFE3DWidgetP10cFE3DStateP11cFE3DWidget);
 

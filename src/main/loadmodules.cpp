@@ -1445,7 +1445,7 @@ void c2PTrackLoad::unknownSlot7()
             bar.func_002B37E8(stats[1][i].Total, 1.0f);
             bar.setPosition(t4Vector(425.0f, y, 0.0f, 1.0f));
             bar.renderText();
-            y += bar.getSize().Vector.Y + 10.0f;
+            y += getWidgetSize(bar).Vector.Y + 10.0f;
         }
         for (int i = 0; i < 2; i++) {
             tLoadPicture* picture = &Pictures[i];

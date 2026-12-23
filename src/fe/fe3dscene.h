@@ -7,6 +7,7 @@
 #include "fe/fe3dcharacter.h"
 #include "bx/appman.h"
 #include "fe/fe3dsound.h"
+#include "_Unknown/tu_0026D1C0.h"
 
 // Out-of-line copies of the inline members are in fe/fe3dscene (#pragma implementation in the .cpp).
 #pragma interface
@@ -29,41 +30,6 @@ public:
     // Descriptive name: Updates the scene's things.
     void update(); // updates them
 };
-
-// A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
-// (-1 when unset) and an int at 0x3C that the screens fill in.
-class tFE3DUnknown74 {
-public:
-    tFE3DUnknown74(int index)
-        : Unknown00(0),
-          Unknown34(0),
-          Unknown38(1),
-          Unknown3C(1),
-          Index(index),
-          Unknown48(0),
-          Unknown4C(0)
-    {
-        func_00265BB8();
-    }
-    ~tFE3DUnknown74();
-    void func_00265BB8();
-    void func_0026D1C0(int value);
-    void func_0026D1C8();
-    void func_0026D348();
-
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
-    /* 0x34 */ char Unknown34;
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
-    /* 0x40 */ int Index;
-    /* 0x44 */ char Unknown44;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-};
-// Descriptive name: Whether the pad is connected.
-int isPadConnected(tFE3DUnknown74* record);
-int CheatMatchHelper(const int* buttons, const int* code);
 
 // Two bytes of the module's table at 0x7C.
 struct tFE3DSceneEntry {
