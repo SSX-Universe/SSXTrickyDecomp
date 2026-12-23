@@ -109,6 +109,55 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
+    // Every element times scale (t4mat::operator*= in the PSP build).
+    void operator*=(float scale)
+    {
+        int temp;
+        asm volatile("mfc1 %0, %2\n"
+                     "lqc2 $vf4, 0x0(%1)\n"
+                     "qmtc2.ni %0, $vf3\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "vmulx.xyzw $vf8, $vf4, $vf3x\n"
+                     "vmulx.xyzw $vf9, $vf5, $vf3x\n"
+                     "vmulx.xyzw $vf10, $vf6, $vf3x\n"
+                     "vmulx.xyzw $vf11, $vf7, $vf3x\n"
+                     "sqc2 $vf8, 0x0(%1)\n"
+                     "sqc2 $vf9, 0x10(%1)\n"
+                     "sqc2 $vf10, 0x20(%1)\n"
+                     "sqc2 $vf11, 0x30(%1)"
+                     : "=&r"(temp)
+                     : "r"(this), "f"(scale)
+                     : "memory");
+    }
+
+    // The sum, element by element. The instructions are Tricky's own (func_001E7AC0 in render/ps2graphicsman).
+    t4Matrix operator+(const t4Matrix& other) const
+    {
+        t4Matrix result;
+        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "lqc2 $vf5, 0x0(%2)\n"
+                     "lqc2 $vf6, 0x10(%2)\n"
+                     "lqc2 $vf7, 0x20(%2)\n"
+                     "lqc2 $vf8, 0x30(%2)\n"
+                     "vadd.xyzw $vf1, $vf1, $vf5\n"
+                     "vadd.xyzw $vf2, $vf2, $vf6\n"
+                     "vadd.xyzw $vf3, $vf3, $vf7\n"
+                     "vadd.xyzw $vf4, $vf4, $vf8\n"
+                     "sqc2 $vf1, 0x0(%0)\n"
+                     "sqc2 $vf2, 0x10(%0)\n"
+                     "sqc2 $vf3, 0x20(%0)\n"
+                     "sqc2 $vf4, 0x30(%0)"
+                     :
+                     : "r"(&result), "r"(this), "r"(&other)
+                     : "memory");
+        return result;
+    }
+
     // Moves the last row to this * v (PSP name).
     void translate(const t4Vector& v)
     {
