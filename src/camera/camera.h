@@ -88,17 +88,45 @@ struct tCamLook {
 
 // Descriptive name: what a camera's position half holds; func_00175450 copies the whole of it.
 struct tCamDataValues {
-    /* 0x000 */ char Unknown000[0xB8];
-    /* 0x0B8 */ float Unknown0B8;
+    /* 0x000 */ int Unknown000; // whether the camera follows a target
+    /* 0x004 */ int Unknown004; // which one
+    /* 0x008 */ char Unknown008[8];
+    /* 0x010 */ int Unknown010; // whether it turns smoothly
+    /* 0x014 */ float Unknown014; // the part of the way it turns each frame, as a divisor
+    /* 0x018 */ int Unknown018;
+    /* 0x01C */ int Unknown01C; // the shot's 0x3C, when 0x18 is set
+    /* 0x020 */ int Unknown020;
+    /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
+    /* 0x028 */ int Unknown028; // whether it is the place of the bone it follows
+    /* 0x02C */ int Unknown02C; // the bone of the rider; -1 and -2 for other places of him
+    /* 0x030 */ int Unknown030; // the stage area the position is relative to (func_001777D0's which), 0 for none
+    /* 0x034 */ char Unknown034[8];
+    /* 0x03C */ float Unknown03C; // the position: x
+    /* 0x040 */ char Unknown040[0x28];
+    /* 0x068 */ float Unknown068; // y
+    /* 0x06C */ char Unknown06C[0x28];
+    /* 0x094 */ float Unknown094; // z
+    /* 0x098 */ char Unknown098[0x20];
+    /* 0x0B8 */ float Unknown0B8; // the seconds left of a shake
     /* 0x0BC */ char Unknown0BC[8];
-    /* 0x0C4 */ float Unknown0C4;
-    /* 0x0C8 */ char Unknown0C8[4];
-    /* 0x0CC */ float Unknown0CC;
-    /* 0x0D0 */ char Unknown0D0[0xC];
-    /* 0x0DC */ float Unknown0DC;
-    /* 0x0E0 */ char Unknown0E0[0x20];
-    /* 0x100 */ float Unknown100;
-    /* 0x104 */ char Unknown104[0x18];
+    /* 0x0C4 */ float Unknown0C4; // how strong it is
+    /* 0x0C8 */ int Unknown0C8; // whether the camera stays behind the position
+    /* 0x0CC */ float Unknown0CC; // how far
+    /* 0x0D0 */ float Unknown0D0; // how much farther, times the rider's Unknown130
+    /* 0x0D4 */ int Unknown0D4; // whether it turns with the target's direction
+    /* 0x0D8 */ int Unknown0D8; // whether it turns with the bone
+    /* 0x0DC */ float Unknown0DC; // the turn about z
+    /* 0x0E0 */ int Unknown0E0;
+    /* 0x0E4 */ char Unknown0E4[0x14];
+    /* 0x0F8 */ int Unknown0F8; // whether it takes the slope of the target's direction
+    /* 0x0FC */ int Unknown0FC; // whether it takes the bone's
+    /* 0x100 */ float Unknown100; // the turn about x
+    /* 0x104 */ char Unknown104[4];
+    /* 0x108 */ int Unknown108; // whether that one has limits
+    /* 0x10C */ float Unknown10C;
+    /* 0x110 */ float Unknown110;
+    /* 0x114 */ float Unknown114; // the divisor of the target's slope when it goes down
+    /* 0x118 */ float Unknown118; // and up
 };
 
 // The first part of a camera's data (unnamed): it reaches its values through the pointer.
@@ -165,6 +193,11 @@ struct tCamSceneActor {
     /* 0x2C */ float Angle;
 };
 
+// A camera file's record of kind 5 (unnamed).
+struct tCamSceneData {
+    tCamSceneActor Actors[8];
+};
+
 // The camera scene of a name (RTTI name; type-info function 0x1721E8, vtable 0x382180).
 class CamScene : public cOfflineObject {
 public:
@@ -173,7 +206,7 @@ public:
     int func_00172100(int index, t4Vector* position, float* angle);
 
     /* 0x4 */ int Unknown4;
-    /* 0x8 */ tCamSceneActor* Actors; // eight of them
+    /* 0x8 */ tCamSceneData* Data;
 };
 
 // A camera file's record of kind 1 (unnamed): the numbers of the animations, below zero after the last one.
@@ -234,12 +267,12 @@ struct tCamProgress {
 };
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
 // A region of the camera file (unnamed): the cameras for its ways in, and which riders it takes.
-struct tCamRegionData {
-    /* 0x000 */ char Unknown000[0x120];
+struct tCamRegionData : tCamData {
     /* 0x120 */ char Unknown120[15];
     /* 0x12F */ char Unknown12F[15];
-    /* 0x13E */ char Unknown13E[22];
-    /* 0x154 */ int Unknown154; // an index into cBxCamera's targets
+    /* 0x13E */ char Unknown13E[15];
+    /* 0x150 */ float Unknown150; // the radius of the region
+    /* 0x154 */ int Unknown154;   // an index into cBxCamera's targets
     /* 0x158 */ int Unknown158;
     /* 0x15C */ int Unknown15C;
     /* 0x160 */ int Unknown160;
@@ -248,13 +281,25 @@ struct tCamRegionData {
     /* 0x16C */ int Unknown16C;
     /* 0x170 */ short Unknown170;
     /* 0x172 */ short Unknown172;
+    /* 0x174 */ int Unknown174;   // whether the region is a cylinder; a sphere if not
+    /* 0x178 */ float Unknown178; // its length
+    /* 0x17C */ float Unknown17C; // its turn about z
+    /* 0x180 */ float Unknown180; // and about y
+    /* 0x184 */ int Unknown184;   // whether the target has to be in the state func_00171500 looks at first
+    /* 0x188 */ float Unknown188; // how far the target has to be from its rider's Unknown57B0.Unknown10 then
+    /* 0x18C */ int Unknown18C;   // whether the target's rider has to be in state 5 or 6
+    /* 0x190 */ int Unknown190;   // the stage area the position is relative to (func_001777D0's which), 0 for none
 };
 
 // The class whose vtable is at 0x00381B20 (RTTI name).
 class CamRegion : public cOfflineObject {
 public:
+    CamRegion(const char* name);
     CamRegion(tCamRegionData* data) { Data = data; }
+    int func_00171500(tCamTarget* targets);
+    int func_00171610(tCamTarget* targets);
     int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
+    void func_00171ED8();
 
     /* 0x4 */ tCamRegionData* Data;
 };

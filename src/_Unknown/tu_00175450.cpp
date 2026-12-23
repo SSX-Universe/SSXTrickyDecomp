@@ -514,8 +514,8 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
         used[i] = 0;
     }
     for (i = 0; i < 8; i++) {
-        if (scene.Actors[i].Unknown10) {
-            int who = scene.Actors[i].Who;
+        if (scene.Data->Actors[i].Unknown10) {
+            int who = scene.Data->Actors[i].Who;
             if (who == 0) {
                 used[first] = 1;
             } else if (who == 10 && second != -1) {
@@ -551,9 +551,9 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
 
     int next = 0;
     for (i = 0; i < 8; i++) {
-        if (scene.Actors[i].Unknown10) {
+        if (scene.Data->Actors[i].Unknown10) {
             int rider = -1;
-            int who = scene.Actors[i].Who;
+            int who = scene.Data->Actors[i].Who;
             switch (who) {
             case 0:
                 if (first != -1) {
@@ -610,29 +610,30 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
                 const char* suffix =
                     D_00336650[D_00337C58->Unknown730->func_001814A8(rider)->Unknown464->Unknown38];
                 if (suffix) {
-                    Resources[i] = CamAnimation(scene.Actors[i].Name, suffix);
+                    Resources[i] = CamAnimation(scene.Data->Actors[i].Name, suffix);
                 } else {
-                    Resources[i] = CamAnimation(scene.Actors[i].Name);
+                    Resources[i] = CamAnimation(scene.Data->Actors[i].Name);
                 }
                 t4Vector position;
-                float angle = scene.Actors[i].Angle;
-                if (scene.Actors[i].Unknown1C == 0) {
-                    position = t4Vector(t3Vector(scene.Actors[i].Position.Vector.X, scene.Actors[i].Position.Vector.Y,
-                                                 scene.Actors[i].Position.Vector.Z), 1.0f);
+                float angle = scene.Data->Actors[i].Angle;
+                if (scene.Data->Actors[i].Unknown1C == 0) {
+                    position = t4Vector(t3Vector(scene.Data->Actors[i].Position.Vector.X,
+                                                 scene.Data->Actors[i].Position.Vector.Y,
+                                                 scene.Data->Actors[i].Position.Vector.Z), 1.0f);
                 } else {
                     float turn = 0.0f;
                     if (!scene.func_00172100(i, &position, &turn)) {
-                        position = t4Vector(t3Vector(scene.Actors[i].Position.Vector.X,
-                                                     scene.Actors[i].Position.Vector.Y,
-                                                     scene.Actors[i].Position.Vector.Z), 1.0f);
+                        position = t4Vector(t3Vector(scene.Data->Actors[i].Position.Vector.X,
+                                                     scene.Data->Actors[i].Position.Vector.Y,
+                                                     scene.Data->Actors[i].Position.Vector.Z), 1.0f);
                     }
                     angle = func_001741D0(angle + turn, 0.0f);
                 }
-                if (scene.Actors[i].Unknown18) {
+                if (scene.Data->Actors[i].Unknown18) {
                     t4Vector still(0.0f, 0.0f, 0.0f, 0.0f);
                     D_00337C58->Unknown730->func_001814A8(rider)->func_0011CAE8(position, still, 1, angle, 0.0f);
                 }
-                Resources[i].func_0016DA10(rider, scene.Actors[i].Unknown18 != 0, position, angle);
+                Resources[i].func_0016DA10(rider, scene.Data->Actors[i].Unknown18 != 0, position, angle);
             } else {
                 Resources[i].Unknown10 = 0;
             }

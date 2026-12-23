@@ -16,7 +16,7 @@ extern int D_003365F8;   // whether the long one runs
 extern float D_003365FC; // its time
 extern float D_00336600;
 
-void func_0016FB08(tCamShot* shot, const t3Vector* point, float frames);
+int func_0016FB08(t3Vector* position, const t3Vector* target, float size);
 float func_001704B0(float from, float to, float fromSlope, float toSlope, float amount);
 
 // The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
@@ -392,7 +392,6 @@ float func_001741D0(float angle, float centre) { return minradian(angle - centre
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174238__9cBxCamera);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
 void cBxCamera::func_00174238()
 {
@@ -418,7 +417,7 @@ void cBxCamera::func_00174238()
         }
         if (Unknown484.Unknown30) {
             if (Unknown020 > 0.0f) {
-                func_0016FB08(&Unknown42C, &Unknown484.Unknown24, 50.0f);
+                func_0016FB08(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
             }
             if (func_001741D0(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
                 Unknown484.Unknown0C = func_001741D0(Unknown484.Unknown0C + 3.1415927f, 0.0f);
@@ -446,7 +445,7 @@ void cBxCamera::func_00174238()
         Unknown42C = Unknown484;
         Unknown4DC = Unknown484.Unknown00;
         if (Unknown484.Unknown30 && Unknown020 > 0.0f) {
-            func_0016FB08(&Unknown42C, &Unknown484.Unknown24, 50.0f);
+            func_0016FB08(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
         }
         Unknown010 = 500.0f;
     }
@@ -574,7 +573,6 @@ void cBxCamera::func_00174C98(const char* name)
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174D28__9cBxCameraPCcT1f);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Moves the view from one camera to another; amount goes from 0 to 1. Returns whether it is there.
 int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
 {

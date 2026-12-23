@@ -14,11 +14,14 @@ public:
     virtual int func_001798C8(int index);
     virtual int func_00179900(int index);
 
+    void func_00179238(cPadDevice* pad);
+    // Calls of the four virtuals above and of func_00179940. The ones of func_00179860 (0x179758) and func_001798C8
+    // (0x1797A8) are declared in cLessonRiderLink in main/lessonman.h, which is this class too.
     int func_00179780(int index);
     int func_001797D0(int index);
     float func_001797F8(int index);
     float func_00179940(int index);
-    void func_00179818(int index, int value, int others);
+    void func_00179818(int index, unsigned int value, int others);
     void func_00179838(int index, int flags, int inverted);
     void func_00179850(int index, int value);
 
