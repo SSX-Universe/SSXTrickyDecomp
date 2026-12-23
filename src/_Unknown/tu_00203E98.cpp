@@ -197,9 +197,31 @@ int cAIUnknown4838::func_00204598(const char* name)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive names. Step over count elements of 4, 8 or 6 bytes, padded to whole quadwords, and the 0x30 bytes before
+// the next ones.
+static inline char* skipPadded4(char* data, int count)
+{
+    int quads = count * 4 / 16;
+    return (count * 4 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+}
+
+static inline char* skipPadded8(char* data, int count)
+{
+    int quads = count * 8 / 16;
+    return (count * 8 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+}
+
+static inline char* skipPadded6(char* data, int count)
+{
+    int quads = count * 6 / 16;
+    return (count * 6 & 15) ? data + (quads * 16 + 0x40) : data + (quads * 16 + 0x30);
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204638__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md: loop directions and registers
+// 90.3%, see doc/problematic_functions.md: the mask of the last tag
 tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
 {
     tUnknown204638* tag = packet;
@@ -211,8 +233,6 @@ tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
     int numRuns;
     int total;
     char* data;
-    int quads;
-    int offset;
     int done = 0;
 
     do {
@@ -233,12 +253,9 @@ tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
         for (int i = 0; i < total; i++) {
             // empty in retail too
         }
-        quads = total * 4 / 16;
-        offset = (total * 4 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-        data = reinterpret_cast<char*>(tag) + offset;
-        quads = total * 6 / 16;
-        offset = (total * 6 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-        vertex = reinterpret_cast<t3vect*>(data + offset + 0x30);
+        data = skipPadded4(reinterpret_cast<char*>(tag), total);
+        data = skipPadded6(data, total);
+        vertex = reinterpret_cast<t3vect*>(data + 0x30);
         for (int i = 0; i < total; i++) {
             *vertex *= scale;
             vertex++;
@@ -265,7 +282,6 @@ tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204810__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 91.4%, see doc/problematic_functions.md: registers around the two offsets
 tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
 {
     unsigned long value;
@@ -276,8 +292,6 @@ tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
     int numRuns;
     int total;
     char* data;
-    int quads;
-    int offset;
     int done = 0;
 
     do {
@@ -295,12 +309,9 @@ tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
         value = tag->Tag;
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
-        quads = total * 8 / 16;
-        offset = (total * 8 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-        data = reinterpret_cast<char*>(tag) + offset;
-        quads = total * 6 / 16;
-        offset = (total * 6 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-        vertex = reinterpret_cast<t3vect*>(data + offset + 0x30);
+        data = skipPadded8(reinterpret_cast<char*>(tag), total);
+        data = skipPadded6(data, total);
+        vertex = reinterpret_cast<t3vect*>(data + 0x30);
         for (int i = 0; i < total; i++) {
             *vertex *= scale;
             vertex++;
@@ -327,7 +338,6 @@ tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_002049B0__FP14tUnknown204638fi);
 #ifdef SKIP_ASM
-// 89.4%, see doc/problematic_functions.md: registers around the two offsets
 tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
 {
     unsigned long value;
@@ -337,8 +347,6 @@ tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
     int numRuns;
     int total;
     char* data;
-    int quads;
-    int offset;
 
     value = tag->Tag;
     size = static_cast<int>(value) & 0xFFFF;
@@ -354,12 +362,9 @@ tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
     value = tag->Tag;
     size = static_cast<int>(value) & 0xFFFF;
     tag++;
-    quads = total * 8 / 16;
-    offset = (total * 8 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-    data = reinterpret_cast<char*>(tag) + offset;
-    quads = total * 6 / 16;
-    offset = (total * 6 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
-    vertex = reinterpret_cast<t3vect*>(data + offset + 0x30);
+    data = skipPadded8(reinterpret_cast<char*>(tag), total);
+    data = skipPadded6(data, total);
+    vertex = reinterpret_cast<t3vect*>(data + 0x30);
     for (int i = 0; i < total; i++) {
         *vertex *= scale;
         vertex++;
