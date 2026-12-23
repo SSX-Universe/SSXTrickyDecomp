@@ -12,7 +12,7 @@
 #include "fe3d_callees.h"
 
 class cPadDevice;
-class cHUDOverlay;
+class cReplayOverlay;
 class cPauseMenuOverlay;
 class cRaceResultsOverlay;
 class cPopFinishOverlay;
@@ -48,7 +48,7 @@ public:
     cScreenOverlay();
     virtual ~cScreenOverlay() {}
     // Each of these is overridden by one class only, which returns itself.
-    virtual cHUDOverlay* func_001C01E0() { return 0; }
+    virtual cReplayOverlay* func_001C01E0() { return 0; }
     virtual cPauseMenuOverlay* func_001C01D8() { return 0; }
     virtual cRaceResultsOverlay* func_001C01D0() { return 0; }
     virtual cPopFinishOverlay* func_001C01C8() { return 0; }
@@ -197,7 +197,7 @@ public:
     void func_001A7860(int index, int arg);
     void func_001A7B30();
     void func_001A7B88();
-    cHUDOverlay* func_001A7BE0();
+    cReplayOverlay* func_001A7BE0();
     cPopFinishOverlay* func_001A7C10();
     cScreenOverlay* func_001A7C40();
     cScreenOverlay* func_001A7C48();

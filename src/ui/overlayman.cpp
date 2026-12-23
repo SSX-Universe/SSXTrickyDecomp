@@ -204,7 +204,7 @@ void cOverlayMan::func_001A7B88()
 
 INCLUDE_ASM("ui/overlayman", func_001A7BE0__11cOverlayMan);
 #ifdef SKIP_ASM
-cHUDOverlay* cOverlayMan::func_001A7BE0()
+cReplayOverlay* cOverlayMan::func_001A7BE0()
 {
     return Items[9]->func_001C01E0();
 }
