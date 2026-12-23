@@ -450,4 +450,7 @@ public:
 void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* widget, const char* string);
 
+// The width and the height of a cell of the name entry. fe/fe3dstates_options defines it.
+extern float D_00348464;
+
 #endif /* FE_FE3DWIDGETS_H */

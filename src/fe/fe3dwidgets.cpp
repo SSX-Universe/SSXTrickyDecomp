@@ -36,7 +36,6 @@ unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, i
 static tVec4F D_003D3700(1.0f, 0.8f, 0.1f, 0.1f);
 static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
-extern float D_00348464; // the width and the height of a cell of the name entry
 extern float D_00348468;
 extern float D_0034846C; // the scale of its last cell's text
 extern unsigned short D_00337E48; // '~': starts a heading of the scrolling text
