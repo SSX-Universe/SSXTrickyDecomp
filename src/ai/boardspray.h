@@ -159,20 +159,22 @@ public:
     /* 0x1984 */ char Unknown1984[0xC];
 };
 
-// Strips of 25 points, five of them (unnamed). Only the counts are known, from the constructor.
-struct tBoardSprayPoint {
-    tBoardSprayPoint() {}
-
-    /* 0x00 */ char Unknown00[0x10];
-};
-
+// A strip of 25 points along each of the board's edges, five of them (unnamed). Size 0x3C0.
 struct tBoardSprayStrip {
-    /* 0x000 */ tBoardSprayPoint Unknown000[25];
-    /* 0x190 */ tBoardSprayPoint Unknown190[25];
+    tBoardSprayStrip() {}
+
+    /* 0x000 */ t4Vector Unknown000[25]; // where the points started, from Unknown320
+    /* 0x190 */ t4Vector Unknown190[25]; // their velocities
+    /* 0x320 */ t4Vector Unknown320;
+    /* 0x330 */ char Unknown330[0x10];
+    /* 0x340 */ float Unknown340[25];
+    /* 0x3A4 */ char Unknown3A4[0x10];
+    /* 0x3B4 */ int Unknown3B4; // the points in use
+    /* 0x3B8 */ float Unknown3B8; // the strip's age
+    /* 0x3BC */ float Unknown3BC; // the age it ends at
 };
 
-// The object at 0x970 of the fifth part, named after its place in the effects object. Size 0x12E0. Where the strips
-// start in it isn't known.
+// The object at 0x970 of the fifth part, named after its place in the effects object. Size 0x12E0.
 class cAIUnknown3E0PartA320 {
 public:
     cAIUnknown3E0PartA320();
@@ -180,6 +182,8 @@ public:
     void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
     void func_0012D890();
     void func_0012CCC8(cBoarder* boarder, float speed);
+    // Where a point of a strip is, a time after the strip's age.
+    t4Vector func_0012D6C0(const tBoardSprayStrip* strip, int index, float time);
     void func_0012D108(cBoarder* boarder);
 
     /* 0x0000 */ char Unknown0000[0x10];
@@ -188,7 +192,6 @@ public:
     /* 0x0018 */ int Unknown0018;
     /* 0x001C */ int Unknown001C;
     /* 0x0020 */ tBoardSprayStrip Unknown0020[5];
-    /* 0x0FC0 */ char Unknown0FC0[0x320];
 };
 
 // One particle of the fifth ring (unnamed). Size 0x50.

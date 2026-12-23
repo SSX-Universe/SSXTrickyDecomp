@@ -41,7 +41,28 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8__21cAIUnknown3E0PartA320P8cBoa
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0__21cAIUnknown3E0PartA320PC16tBoardSprayStripif);
+#ifdef SKIP_ASM
+// Descriptive name: e to the power of -x, as the reciprocal of the fourth power of a polynomial for e to the x/4.
+static inline float expNeg(float x)
+{
+    float quarter =
+        x * (x * (x * (x * (x * (x * 6.906e-07f + 5.4302e-06f) + 0.000171562f) + 0.0025913713f) + 0.031257585f) +
+             0.24999869f) + 1.0f;
+    quarter *= quarter;
+    quarter *= quarter;
+    return 1.0f / quarter;
+}
+
+t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int index, float time)
+{
+    float age = strip->Unknown3B8;
+    t4Vector gravity(0.0f, 0.0f, -55.555553f, 0.0f);
+    t4Vector drift = strip->Unknown190[index] * time;
+    t4Vector fall = gravity * time * (time * 0.2f + 0.8f);
+    return strip->Unknown320 + strip->Unknown000[index] + drift * (1.0f - expNeg(age * 1.25f)) + fall * age;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 
