@@ -20,6 +20,7 @@ int HUFF_decompress(const void* src, void* dest, int tables); // Huffman
 extern "C" {
 int func_002C2D18(const void* src, void* dest, int);
 int func_002C3540(const void* src, void* dest, int);
+void func_002C34D8(unsigned char node); // the part of func_002C3540 that writes a byte out
 }
 
 #endif /* REFPACK_H */

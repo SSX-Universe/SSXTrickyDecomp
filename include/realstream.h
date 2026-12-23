@@ -11,6 +11,8 @@ extern "C" {
 
 // Unpacks a shape into a block of its own (or returns it as it is); the caller frees the block.
 void* UnpackStreamingShape(void* shape);
+// The same for a shape with mipmaps.
+SHAPE* func_002C2088(SHAPE* shape);
 
 #ifdef __cplusplus
 }
