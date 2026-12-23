@@ -58,7 +58,8 @@ extern const float D_003AE540;
 extern int D_00348020; // the frames of the trick book's tweens
 extern float D_00348024;
 
-// Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores.
+// Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores; this order
+// of the calls gives retail's order of the stores (2, 6, 4).
 inline void setTrickBookKeys(cFE3DMenu* menu)
 {
     menu->func_0026F9B0(6, 4);

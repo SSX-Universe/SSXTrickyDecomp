@@ -813,7 +813,7 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 void cFE3DStateTrickBook::func_00276460()
 {
     static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
@@ -878,6 +878,7 @@ void cFE3DStateTrickBook::func_00276460()
             Unknown110->Unknown80.Vector.X + (iconSize.Vector.X - nameSize.Vector.X) * 0.5f, 105.0f, 0.0f, 1.0f));
     }
     func_002763F0(name);
+    // the size of picture 0x2B, for the grid behind the trick's text
     float gridWidth = func_002759C8(0x2B)->ScaleX;
     float gridHeight = func_002759C8(0x2B)->ScaleY;
     cFE3DIcon* grid = new ("f3icngrd", 0) cFE3DIcon(this, 0);
@@ -889,15 +890,14 @@ void cFE3DStateTrickBook::func_00276460()
     Unknown100->func_002ACB20(t4Vector(480.0f, 105.0f, 0.0f, 1.0f));
     func_002763F0(Unknown100);
 
-    cFE3DWText* trickName = new ("f3trickname", 0) cFE3DWText(this, 0, D_00337C58->Unknown60);
-    Unknown10C = trickName;
+    Unknown10C = new ("f3trickname", 0) cFE3DWText(this, 0, D_00337C58->Unknown60);
     Unknown10C->func_002AD7E8(150.0f, 175.0f, 0.0f, 0.0f);
     setPosition(Unknown10C, 460.0f, 142.0f);
     Unknown10C->Unknown70 = 2;
     Unknown10C->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DWText*>(Unknown10C)->func_002B4CC8(0.85f);
-    static_cast<cFE3DWText*>(Unknown10C)->func_002B4EA8(0);
-    static_cast<cFE3DWText*>(Unknown10C)->func_002B4DE0(1);
+    static_cast<cFE3DWText*>(Unknown10C)->func_002B4EA8(false);
+    static_cast<cFE3DWText*>(Unknown10C)->func_002B4DE0(true);
     func_002763F0(Unknown10C);
     UnknownFC = new ("f3icnTRICK", 0) cFE3DIcon(this, 0);
     UnknownFC->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
@@ -907,6 +907,7 @@ void cFE3DStateTrickBook::func_00276460()
     UnknownFC->Unknown114 = 0x60;
     func_002763F0(UnknownFC);
 
+    // the frame's pieces are half as high as picture 0x29
     float frameHeight = func_002759C8(0x29)->ScaleY * 0.5f;
     cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->Unknown70 = 5;
@@ -974,6 +975,7 @@ void cFE3DStateTrickBook::func_00276460()
     func_002763F0(icon);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->Unknown70 = 3;
+    // the black bar behind the list is as high as picture 0x29
     float barHeight = func_002759C8(0x29)->ScaleY;
     cFE3DIcon* back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Unknown110 = 0x29;
@@ -1004,6 +1006,7 @@ void cFE3DStateTrickBook::func_00276460()
     list->Unknown158 = 0;
     list->unknownSlot29(0);
     list->Unknown70 = 1;
+    // the arrows' sizes (30.000002f is the value retail loads)
     static_cast<cFE3DWidget*>(list->Unknown148)->func_002AD7E8(30.000002f, 40.0f, 0.0f, 0.0f);
     static_cast<cFE3DWidget*>(list->Unknown14C)->func_002AD7E8(30.000002f, 40.0f, 0.0f, 0.0f);
     setPosition(list->Unknown148, 29.0f, 15.0f);
