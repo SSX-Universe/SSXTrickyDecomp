@@ -1,4 +1,5 @@
 #include "common.h"
+#include "filesys_internal.h"
 #include "realmem.h"
 #include "snd.h"
 #include "stdio.h"
@@ -11,18 +12,106 @@
 
 
 INCLUDE_ASM("sound/midisys", __10FileParserPCci);
+#ifdef SKIP_ASM
+FileParser::FileParser(const char* Filename, int MemType)
+{
+    mStart = 0;
+    mCursor = 0;
+    mSize = FILE_size(Filename);
+    if (mSize) {
+        mStart = new (Filename, MemType) char[mSize + 1];
+        FILE_loadat(Filename, mStart, mSize + 1);
+        mCursor = mStart;
+        mStart[mSize] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", _$_10FileParser);
+#ifdef SKIP_ASM
+FileParser::~FileParser()
+{
+    delete mStart;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", GetChar__10FileParser);
+#ifdef SKIP_ASM
+char FileParser::GetChar()
+{
+    return *mCursor++;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", SkipSpace__10FileParser);
+#ifdef SKIP_ASM
+// Skips spaces, line ends and comments; true at the end of the file or at a "[" (a section).
+bool FileParser::SkipSpace()
+{
+    while (*mCursor) {
+        if (SkipComment() == true) {
+            return true;
+        }
+        char c = *mCursor;
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r') {
+            bool section = false;
+            if (c == '[') {
+                section = true;
+            }
+            return section;
+        }
+        GetChar();
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", SkipComment__10FileParser);
+#ifdef SKIP_ASM
+// Skips a "#" or ";" comment to the end of its line; true at the end of the file.
+bool FileParser::SkipComment()
+{
+    char c = *mCursor;
+    if (c != 0) {
+        if (c == '#' || c == ';') {
+            if (FindEOL()) {
+                return true;
+            }
+        }
+        return false;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", SkipSectionNames__10FileParser);
+#ifdef SKIP_ASM
+bool FileParser::SkipSectionNames()
+{
+    SkipSpace();
+    while (*mCursor == '[') {
+        FindNextSection();
+        SkipSpace();
+    }
+    return IsEOF();
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", FindEOL__10FileParser);
+#ifdef SKIP_ASM
+// Moves to the end of the line; true if the file ended first.
+int FileParser::FindEOL()
+{
+    while (*mCursor) {
+        char c = *mCursor;
+        if (c == '\r' || c == '\n') {
+            return 0;
+        }
+        GetChar();
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM
@@ -324,8 +413,43 @@ int cMidiSys::func_00222798(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", func_00222888);
+INCLUDE_ASM("sound/midisys", func_00222888__Fv);
+#ifdef SKIP_ASM
+// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
+extern t3Vector D_003D2A68;
+extern t3Vector D_003D2A78;
+extern t3Vector D_003D2A88;
+
+void func_00222888()
+{
+    D_003D2A88.Vector.X = 1.0f;
+    D_003D2A88.Vector.Y = 0.0758f;
+    D_003D2A88.Vector.Z = 0.002f;
+    D_003D2A78.Vector.X = 1.0f;
+    D_003D2A78.Vector.Y = 0.4746f;
+    D_003D2A78.Vector.Z = 0.0f;
+    D_003D2A68.Vector.X = 1.0f;
+    D_003D2A68.Vector.Y = 0.9645f;
+    D_003D2A68.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", __tf8cMidiSys);
 
-INCLUDE_ASM("sound/midisys", func_00222958);
+INCLUDE_ASM("sound/midisys", func_00222958__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00222958(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

@@ -41,6 +41,7 @@ public:
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Unknown_2() = 0;
     virtual unsigned int SndRand() = 0;
+    cSoundManager* GetSoundManager(); // SSX 3's name (inline there)
 
     /* 0x0 */ cSoundManager* pManager;
     /* 0x4 */ // vtable pointer

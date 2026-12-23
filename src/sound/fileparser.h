@@ -8,7 +8,7 @@
 // sound/monitor; those after 0x221A00 are defined in sound/midisys.cpp, the rest are still asm.
 class FileParser {
 public:
-    FileParser(const char* Filename, int MemType); // not decompiled yet; declared for cMusicSys
+    FileParser(const char* Filename, int MemType); // loads the whole file
     ~FileParser();
     bool FindSection(const char* Section);
     char* GetName();
