@@ -768,7 +768,7 @@ void func_002C0AF8(void (*callback)(int project, int node))
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_addmapfile__FPc);
 #ifdef SKIP_ASM
-// Partial (92.8%, SN compiler): the order of the table size's multiplications and of the last stores.
+// Partial (95.7%, SN compiler): the place of the table size's multiplications and of one addition.
 // Gives a path map its project's slot and finds its tables. Returns the project's number, or -1 when its slot is taken
 // or it isn't a path map.
 int PATH_addmapfile(char* pmap)
@@ -793,7 +793,8 @@ int PATH_addmapfile(char* pmap)
         state->Nodes = reinterpret_cast<PATHFINDNODE*>(state->NodeOffsets + data->NumNodes);
         PATHFINDNODE* last = reinterpret_cast<PATHFINDNODE*>(reinterpret_cast<int*>(data) +
                                                              state->NodeOffsets[data->NumNodes - 1]);
-        int size = (data->NumEvents * data->NumSections * data->NumTracks + 3) & ~3;
+        int size = data->NumEvents * data->NumSections * data->NumTracks;
+        size = (size + 3) & ~3;
         state->EventLevels = reinterpret_cast<unsigned char*>(last->Branches + last->NumBranches);
         state->Levels = reinterpret_cast<PathLevel*>(state->EventLevels + size);
         state->RouteOffsets = reinterpret_cast<int*>(state->Levels + data->NumLevels);
@@ -801,9 +802,9 @@ int PATH_addmapfile(char* pmap)
         state->StreamRecords = reinterpret_cast<PathStreamRecord*>(state->TrackOffsets + data->NumTracks);
         state->ServiceStep = 50;
         state->ServiceStepB = 10;
-        state->DefaultController = 0;
         state->Events[0].Tracks = 0;
         state->Events[1].Tracks = 0;
+        state->DefaultController = 0;
     }
     D_003495C8 = 0;
     D_003495D3 = -1;
@@ -1079,7 +1080,7 @@ int func_002C1500(int projects, unsigned int* time)
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_event__Fisi);
 #ifdef SKIP_ASM
-// Partial (99.3%, SN compiler): retail adds the offsets into the queue to the player's address the other way round.
+// Partial (99.0%, SN compiler): registers of the loop that moves the queue.
 // Queues an event (bits 8-11 of its id: the project) for the tracks a mask selects, ahead of the queued ones with a
 // lower priority. Priority 2 stops everything first if the event is the first in the queue; a negative one takes the
 // tracks back from the event instead.

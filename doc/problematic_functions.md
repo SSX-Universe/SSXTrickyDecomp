@@ -267,9 +267,9 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `MEM_totalunused` | `mem/memclass` | 95.5% | the same; SSX 3 gets the nop with an empty `do {} while (0)`, which the brief forbids | while, for with break, if and do-while (all 95.5%) |
 | `THREAD_createparam` | `realcore/system/ps2/threads` | 99.5% | order of the stores | many store orders (best 99.6%) |
 | `REAL__inittimer` | `realcore/system/ps2/inittmr` | 96.0% | order the AddIntcHandler arguments are loaded | - |
-| `PATH_addmapfile__FPc` | `_Unknown/tu_002C0AF8` | 92.8% | the order of the table size's multiplications and of the last stores | - |
-| `PATH_event__Fisi` | `_Unknown/tu_002C0AF8` | 97.2% | retail steps two offsets in the loop that moves the queue, ours one | - |
-| `PATH_destroy__Fi` | `_Unknown/tu_002C0AF8` | 97.2% | two saved registers are swapped, and ours sets i on the way out of the loops | - |
+| `PATH_addmapfile__FPc` | `_Unknown/tu_002BECA0` | 95.7% | Order only: two multiplications of the table size, and 0xC (the branches) added before the count instead of after. | About 25 forms: the factors in five orders, the size inline (84%) or in steps, computed first, the last stores in seven orders, the branches as last + 1. |
+| `PATH_event__Fisi` | `_Unknown/tu_002BECA0` | 99.0% | Registers of the loop that moves the queue (counter and two offsets), and the operand order of two addu. | About 20 forms: from as a local or second counter, one or two pointers (96.5%), a while loop, j + 1 (93.7%), memcpy, the queued event in a pointer (98.4%). |
+| `PATH_destroy__Fi` | `_Unknown/tu_002BECA0` | 97.2% | Two saved registers are swapped, and ours sets i on the way out of the loops. | MATCH with a goto out of both loops, as in SSX 3 (notes/goto/PATH_destroy.cpp). A flag (82.5%), a closed track in both conditions (75%). |
 | `HUFF_decompress__FPCvPvi` | `_Unknown/tu_002C3730` | 96.4% | EA enters the decode loop in the middle (a goto in its source), which moves the 16-bit fetch above the quick decode | - |
 | `func_002C5160__FP17cUnknownTextTablei` | `realcore/std/cmn/locale` | 96.1% | only the registers of id and language differ | - |
 | `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | `intersect/worldinttypes` | 98.8% | a register pair swapped in the first cell's min/max; address of cell->mMin/mMax in the loop | min/max helpers, operand orders, pointers |
