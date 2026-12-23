@@ -56,7 +56,7 @@ static inline int fogOutCode(const cPS2GraphicsMan* graphics, const t4Vector& p)
     return code;
 }
 
-// CalcSortZ of the graphics manager, which retail has in line here. Written in place, unknownSlot3 drops from 99.6% to
+// CalcSortZ of the graphics manager, which retail has in line here. Written in place, unknownSlot3 drops from a match to
 // 96.8%.
 static inline int calcSortZ(cPS2GraphicsMan* graphics, const t4Vector& point)
 {
@@ -289,7 +289,6 @@ INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolumeRC8t4Matrixif);
 // Draws the spheres as sprites, nearest first. Those within 500 are left out and fade in up to about 2,600. With clip
 // set, a sprite with both corners outside the same clip edge is dropped. The sprites aren't counted against the table's
 // 100.
-// 99.6%: this and the graphics manager swap their registers
 void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alpha)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
