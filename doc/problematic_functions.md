@@ -5,6 +5,8 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `signal__20cUVScrollTexFlipNodeif` | `object/railmannode` | 68.4% | Texture rounding and index updates differ. | Compared switch dispatch and chained conditions. The latter matches the branch order. |
+| `signal__12cTexFlipNodeif` | `object/railmannode` | 75.8% | Floating-point rounding, hazard nops and texture index updates. | Tried switch and chained conditions with explicit rounding. |
 | `func_001605A0__14cAIUnknown46C0P16cBoarderSequencef` | `_Unknown/tu_0015F060` | 98.2% | Retail inserts a nop before frame count conversion. | Checked both animation calls and weight stores. |
 | `func_00160140__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 94.4% | Retail inserts a nop before frame count conversion. | Compared the generated frame and weight assignments. |
 | `func_0015A330__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 70.1% | Duration conversion and rate scheduling. | Tried store orders and local duration. |

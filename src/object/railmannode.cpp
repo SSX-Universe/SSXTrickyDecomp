@@ -6,6 +6,11 @@
 #include "realmem.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
+#ifdef SKIP_ASM
+#include "render/ps2graphicsman.h"
+
+extern int D_0031D498[];
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0013E0B8);
 
@@ -675,7 +680,7 @@ void cUVScrollNode::func_0013B798(tScriptRider* rider, const tScriptPose* start,
 
 INCLUDE_ASM("object/railmannode", func_001426D0);
 
-INCLUDE_ASM("object/railmannode", func_001427B8);
+INCLUDE_ASM("object/railmannode", func_001427B8__13cUVScrollNodeP27tTexFlipMaterialBlockRecordi);
 
 INCLUDE_ASM("object/railmannode", signal__13cUVScrollNodeif);
 #ifdef SKIP_ASM
@@ -834,7 +839,41 @@ void cTexFlipNode::func_001433B8()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001433D8);
+INCLUDE_ASM("object/railmannode", signal__12cTexFlipNodeif);
+#ifdef SKIP_ASM
+// 75.8%, see doc/problematic_functions.md
+void cTexFlipNode::signal(int signal, float arg)
+{
+    switch (signal) {
+    case 1:
+        StateUnknown14 = arg;
+        break;
+    case 2:
+        if (arg >= 0.0f && arg < 9.0f) {
+            float index = static_cast<int>(arg);
+            if (index < arg) {
+                index += 1.0f;
+            }
+            StateUnknown1C = static_cast<int>(index);
+            Unknown58.func_00142C78(StateUnknown1C);
+        }
+        break;
+    case 3:
+        StateUnknown1C++;
+        if (StateUnknown1C >= Unknown58.NumTexFlipMaterials) {
+            StateUnknown1C = 1;
+        }
+        Unknown58.func_00142C78(StateUnknown1C);
+        break;
+    case 4:
+        Unknown2D0 = arg != 0.0f;
+        break;
+    default:
+        cControllerNode::signal(signal, arg);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cTexFlipNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -852,7 +891,15 @@ INCLUDE_ASM("object/railmannode", func_00143550);
 
 INCLUDE_ASM("object/railmannode", func_00143740);
 
-INCLUDE_ASM("object/railmannode", func_00143800);
+INCLUDE_ASM("object/railmannode", _$_10cFenceNode);
+#ifdef SKIP_ASM
+cFenceNode::~cFenceNode()
+{
+    if (GridMesh) {
+        D_00337C58->Unknown724->DeleteGridMesh(GridMesh);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __10cFenceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -966,7 +1013,15 @@ INCLUDE_ASM("object/railmannode", func_00144778);
 
 INCLUDE_ASM("object/railmannode", func_00144810);
 
-INCLUDE_ASM("object/railmannode", func_001448C8);
+INCLUDE_ASM("object/railmannode", _$_9cFlagNode);
+#ifdef SKIP_ASM
+cFlagNode::~cFlagNode()
+{
+    if (GridMesh) {
+        D_00337C58->Unknown724->DeleteGridMesh(GridMesh);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00144938);
 
@@ -1159,9 +1214,42 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* dat
 
 INCLUDE_ASM("object/railmannode", func_001462D0);
 
-INCLUDE_ASM("object/railmannode", func_00146550);
+INCLUDE_ASM("object/railmannode", func_0017DF00__20cUVScrollTexFlipNode);
+#ifdef SKIP_ASM
+void cUVScrollTexFlipNode::func_0017DF00()
+{
+    Unknown90.setupMaterialRecords();
+    func_001427B8(&Unknown90.MaterialBlock, Unknown308);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00146588);
+INCLUDE_ASM("object/railmannode", signal__20cUVScrollTexFlipNodeif);
+#ifdef SKIP_ASM
+// 68.4%, see doc/problematic_functions.md
+void cUVScrollTexFlipNode::signal(int signal, float arg)
+{
+    if (signal == 21) {
+        cUVScrollTexFlipNodeState::StateUnknown18 = arg;
+    } else if (signal == 22) {
+        if (arg >= 0.0f && arg < 9.0f) {
+            float index = static_cast<int>(arg);
+            if (index < arg) {
+                index += 1.0f;
+            }
+            cUVScrollTexFlipNodeState::StateUnknown10 = static_cast<int>(index);
+            Unknown90.func_00142C78(cUVScrollTexFlipNodeState::StateUnknown10);
+        }
+    } else if (signal == 23) {
+        cUVScrollTexFlipNodeState::StateUnknown10++;
+        if (cUVScrollTexFlipNodeState::StateUnknown10 >= Unknown90.NumTexFlipMaterials) {
+            cUVScrollTexFlipNodeState::StateUnknown10 = 1;
+        }
+        Unknown90.func_00142C78(cUVScrollTexFlipNodeState::StateUnknown10);
+    } else {
+        cUVScrollNode::signal(signal, arg);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__20cUVScrollTexFlipNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1259,7 +1347,11 @@ INCLUDE_ASM("object/railmannode", func_00147CF8);
 
 INCLUDE_ASM("object/railmannode", func_00147D78);
 
-INCLUDE_ASM("object/railmannode", func_00147E10);
+INCLUDE_ASM("object/railmannode", _$_12cEmitterNode);
+#ifdef SKIP_ASM
+cEmitterNode::~cEmitterNode()
+{}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00147E60);
 
@@ -1267,7 +1359,7 @@ INCLUDE_ASM("object/railmannode", func_00147F28__12cEmitterNode);
 #ifdef SKIP_ASM
 void cEmitterNode::func_00147F28()
 {
-    func_001D8BC8(Unknown20);
+    Effect.func_001D8BC8();
 }
 #endif
 
@@ -1278,7 +1370,7 @@ void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     cBxTypeObjNode::writeToReplayFrame(data);
     func_00192F30(data, Unknown18, data);
     func_00192FE8(data, Unknown1C, data);
-    func_001D8D48(Unknown20, data);
+    Effect.writeToReplayFrame(data);
 }
 #endif
 
@@ -1286,7 +1378,11 @@ INCLUDE_ASM("object/railmannode", func_00147F88);
 
 INCLUDE_ASM("object/railmannode", func_00148028);
 
-INCLUDE_ASM("object/railmannode", func_001480B0);
+INCLUDE_ASM("object/railmannode", _$_13cParticleNode);
+#ifdef SKIP_ASM
+cParticleNode::~cParticleNode()
+{}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00148100);
 
@@ -1296,8 +1392,8 @@ INCLUDE_ASM("object/railmannode", signal__13cParticleNodeif);
 void cParticleNode::signal(int signal, float arg)
 {
     if (signal == 1) {
-        if (Unknown30 < 0.0f) {
-            func_001D8AC8(&Unknown30);
+        if (Effect.Unknown00 < 0.0f) {
+            Effect.func_001D8AC8(arg);
         }
     } else {
         cControllerNode::signal(signal, arg);
@@ -1309,7 +1405,7 @@ INCLUDE_ASM("object/railmannode", func_0017DF00__13cParticleNode);
 #ifdef SKIP_ASM
 void cParticleNode::func_0017DF00()
 {
-    func_001D8BC8(&Unknown30);
+    Effect.func_001D8BC8();
 }
 #endif
 
@@ -1319,7 +1415,7 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
     func_00193020(data, Unknown2C, data);
-    func_001D8D48(&Unknown30, data);
+    Effect.writeToReplayFrame(data);
 }
 #endif
 
@@ -1347,9 +1443,24 @@ INCLUDE_ASM("object/railmannode", func_00148680);
 
 INCLUDE_ASM("object/railmannode", func_00148748);
 
-INCLUDE_ASM("object/railmannode", func_00148890);
+INCLUDE_ASM("object/railmannode", _$_19cCollideEmitterNode);
+#ifdef SKIP_ASM
+cCollideEmitterNode::~cCollideEmitterNode()
+{
+    D_0031D498[StateUnknown30]--;
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00148900);
+INCLUDE_ASM("object/railmannode", func_00148900__FP8cBoarder);
+#ifdef SKIP_ASM
+bool func_00148900(cBoarder* rider)
+{
+    if (rider->Unknown41C != 1) {
+        return D_0031D498[rider->Unknown460] < 1;
+    }
+    return D_0031D498[rider->Unknown460] < 3;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00148948);
 
@@ -1357,7 +1468,7 @@ INCLUDE_ASM("object/railmannode", func_0017DF00__19cCollideEmitterNode);
 #ifdef SKIP_ASM
 void cCollideEmitterNode::func_0017DF00()
 {
-    func_001D8BC8(Unknown70);
+    Effect.func_001D8BC8();
 }
 #endif
 
@@ -1372,7 +1483,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
     func_00192F30(data, Unknown60, data);
     func_00192FE8(data, Unknown64, data);
-    func_001D8D48(Unknown70, data);
+    Effect.writeToReplayFrame(data);
 }
 #endif
 

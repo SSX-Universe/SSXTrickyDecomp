@@ -1,10 +1,31 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "object/railmannode.h"
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__FPv);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__11tNodeEffect);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8D48__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", writeToReplayFrame__11tNodeEffectP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void tNodeEffect::writeToReplayFrame(cBxReplayFrame* data)
+{
+    float values[2];
+    values[0] = Unknown00;
+    values[1] = Unknown18;
+    data->write(reinterpret_cast<const char*>(values), sizeof(values));
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8D80);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", readFromReplayFrame__11tNodeEffectP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
+{
+    float values[2];
+    data->read(reinterpret_cast<char*>(values), sizeof(values));
+    Unknown00 = values[0];
+    Unknown18 = values[1];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DC0);
 

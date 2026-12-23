@@ -2,6 +2,7 @@
 #define RENDER_PS2GRAPHICSMAN_H
 
 #include "common.h"
+#include "object/materialrecord.h"
 #include "math/vector.h"
 #include "math/matrix.h"
 #include "math/vector2.h"
@@ -15,7 +16,6 @@ class cGridMesh;
 struct tARGB;
 struct tBxVertex;
 struct tInstanceRecord;
-struct tMaterialBlockRecord;
 
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
@@ -123,17 +123,6 @@ struct tGraphicsNode {
     /* 0x08 */ cGridMesh* Object; // deleted through its virtual destructor
     /* 0x0C */ int ListIndex;
     /* 0x10 */ unsigned int Unknown10;
-};
-
-// A material (SSX 3's tMaterial; only the texture id is known). Size unknown.
-struct tMaterialRecord {
-    /* 0x0 */ short m_sTexture;
-};
-
-// A block of materials (SSX 3's tMaterialBlockRecord): the first material is all that decompiled code reads.
-struct tMaterialBlockRecord {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ tMaterialRecord* FirstMaterial;
 };
 
 // One strip of a grid mesh's packed vertex data (SSX 3's, unnamed there). Size 0x10.

@@ -10,12 +10,22 @@
 #include "video/videostreamman.h"
 
 class cBoarder;
+class cGridMesh;
 
-// Callees shared by several nodes of this file: they work on a sub-object the node embeds (SSX 3's
-// effect and light helpers); the sub-objects' classes aren't known yet.
-void func_001D8BC8(void* sub);
-void func_001D8AC8(void* sub);
-void func_001D8D48(void* sub, cBxReplayFrame* data);
+// The same effect is embedded at the end of all three emitter types. Only the fields used
+// by signal handling and replay are known. The name is descriptive.
+class tNodeEffect {
+public:
+    ~tNodeEffect();
+    void func_001D8AC8(float value);
+    void func_001D8BC8();
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
+
+    /* 0x00 */ float Unknown00;
+    /* 0x04 */ char Unknown04[0x14];
+    /* 0x18 */ float Unknown18;
+};
 
 // Keeps the rails of the loaded sections. Only what decompiled code uses is declared; the virtuals are not
 // declared yet (cBxSortObjNode in retail has about 90 slots, and the functions below are some of them).
@@ -115,12 +125,13 @@ public:
 // The RTTI lists no base; the vtable and the type-info function name cBxTypeObjNode.
 class cEmitterNode : public cBxTypeObjNode {
 public:
+    virtual ~cEmitterNode();
     void func_00147F28();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x18 */ cAIUnknownRefItem* Unknown18;
     /* 0x1C */ char* Unknown1C;
-    /* 0x20 */ char Unknown20[0x10]; // a sub-object
+    /* 0x20 */ tNodeEffect Effect;
 };
 
 // A camera animation being played: it keeps a frame up to date for the time it holds and passes the frame's
@@ -404,6 +415,7 @@ public:
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
     void func_001433B8();
+    void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x58 */ cTexFlip Unknown58;
@@ -495,20 +507,23 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF28 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ char StateUnknown20[0x20];
+    /* 0x20 */ char StateUnknown20[0x10];
+    /* 0x30 */ int StateUnknown30;
+    /* 0x34 */ char StateUnknown34[0xC];
 };
 
 // A node that makes emitters collide (RTTI: cCollideEmitterNodeState, cBxTypeObjNode; the state comes first in
 // RTTI but after the node in the layout).
 class cCollideEmitterNode : public cBxTypeObjNode, public cCollideEmitterNodeState {
 public:
+    virtual ~cCollideEmitterNode();
     void func_0017DF00();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x60 */ cAIUnknownRefItem* Unknown60;
     /* 0x64 */ char* Unknown64;
     /* 0x68 */ char Unknown68[8];
-    /* 0x70 */ char Unknown70[0x10]; // a sub-object
+    /* 0x70 */ tNodeEffect Effect;
 };
 
 // A fence node's saved state. Size 0x1C.
@@ -532,6 +547,7 @@ struct tUnknownVec2 {
 
 class cFenceNode : public cControllerNode, public cFenceNodeState {
 public:
+    virtual ~cFenceNode();
     cFenceNode(const int bucket, cBxReplayFrame* data);
     void func_00143FF8();
     void update();
@@ -543,7 +559,7 @@ public:
 
     /* 0x48 */ char Unknown48[8];
     /* 0x50 */ char* Unknown50;
-    /* 0x54 */ char Unknown54[4];
+    /* 0x54 */ cGridMesh* GridMesh;
     /* 0x58 */ t3Vector Unknown58[16]; // the grid's vertices (SSX 3's Verts)
     /* 0x118 */ tUnknownVec2 Unknown118[16]; // probably the grid's texture coordinates
     /* 0x198 */ char Unknown198[0x18];
@@ -561,11 +577,13 @@ public:
 
 class cFlagNode : public cControllerNode, public cFlagNodeState {
 public:
+    virtual ~cFlagNode();
     cFlagNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x38 */ char Unknown38[0x10];
     /* 0x48 */ char* Unknown48;
+    /* 0x4C */ cGridMesh* GridMesh;
 };
 
 // A UV scroll node's saved state. Size 0x24.
@@ -611,6 +629,7 @@ public:
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_001421A8();
     void func_00142220();
+    void func_001427B8(tTexFlipMaterialBlockRecord* materials, int flag);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -631,16 +650,21 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF23 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ int StateUnknown10; // the texture the flip starts at
-    /* 0x14 */ char StateUnknown14[0x10];
+    /* 0x14 */ char StateUnknown14[4];
+    /* 0x18 */ float StateUnknown18;
+    /* 0x1C */ char StateUnknown1C[8];
 };
 
 class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
     virtual ~cUVScrollTexFlipNode();
+    void func_0017DF00();
+    void signal(int signal, float arg);
     cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x90 */ cTexFlip Unknown90;
+    /* 0x308 */ int Unknown308;
 };
 
 // A node that plays a movie (RTTI: cControllerNode).
@@ -658,14 +682,14 @@ public:
 // A node that makes particles (RTTI: cControllerNode).
 class cParticleNode : public cControllerNode {
 public:
+    virtual ~cParticleNode();
     cParticleNode(const int bucket, cBxReplayFrame* data);
     void func_0017DF00();
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x2C */ char* Unknown2C;
-    /* 0x30 */ float Unknown30; // the first member of a sub-object
-    /* 0x34 */ char Unknown34[0xC];
+    /* 0x30 */ tNodeEffect Effect;
 };
 
 #endif /* OBJECT_RAILMANNODE_H */

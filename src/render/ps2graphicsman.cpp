@@ -855,7 +855,7 @@ INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMater
 #ifdef SKIP_ASM
 void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix)
 {
-    Render(instanceMatrix, materials->FirstMaterial->m_sTexture, textureMatrix);
+    Render(instanceMatrix, materials->Materials[0]->Texture, textureMatrix);
 }
 #endif
 
