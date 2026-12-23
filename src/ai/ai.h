@@ -395,6 +395,12 @@ public:
 };
 class cBoarderHandler;
 
+// Descriptive names: whether an animation is played mirrored.
+enum tAnimMirror {
+    ANIM_NORMAL = 0,
+    ANIM_MIRRORED = 1,
+};
+
 // One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
 class cAIUnknown7C0 {
 public:
@@ -418,7 +424,7 @@ public:
     /* 0x2B8 */ float Unknown2B8[10];
     /* 0x2E0 */ float Unknown2E0[10];
     /* 0x308 */ float Unknown308[10];
-    /* 0x330 */ int Unknown330[10];
+    /* 0x330 */ tAnimMirror Unknown330[10]; // an enum: func_00202930 stores one without reading the count again
     /* 0x358 */ int Unknown358[10];
     /* 0x380 */ float Unknown380;
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)

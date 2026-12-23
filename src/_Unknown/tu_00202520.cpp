@@ -75,17 +75,15 @@ void cAIUnknown7C0::func_00202868()
 
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202930__13cAIUnknown7C0P13tSequenceAnimffifi);
 #ifdef SKIP_ASM
-// 82.3%, see doc/problematic_functions.md
 // Adds an animation to the ones that are mixed.
 void cAIUnknown7C0::func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count)
 {
-    int index = Unknown28C;
-    if (index < 10) {
-        Unknown2B8[index] = frame;
-        Unknown330[index] = arg;
-        Unknown2E0[index] = weight;
-        Unknown308[index] = value;
-        Unknown358[index] = count;
+    if (Unknown28C < 10) {
+        Unknown2B8[Unknown28C] = frame;
+        Unknown2E0[Unknown28C] = weight;
+        Unknown308[Unknown28C] = value;
+        Unknown330[Unknown28C] = static_cast<tAnimMirror>(arg);
+        Unknown358[Unknown28C] = count;
         Unknown290[Unknown28C++] = anim;
     }
 }
