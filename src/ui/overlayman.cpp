@@ -1113,7 +1113,6 @@ void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, f
 
 INCLUDE_ASM("ui/overlayman", func_001AA090__16cBackdropOverlayPCUsT1T1T1T1);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 // Opens the dialogue and measures it.
 void cBackdropOverlay::func_001AA090(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                                      const unsigned short* prompt1, const unsigned short* prompt2)
@@ -1127,10 +1126,10 @@ void cBackdropOverlay::func_001AA090(const unsigned short* line0, const unsigned
     int width1 = line1 != 0 ? func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), line1, 0, 1.0f) : 0;
     int prompts = prompt0 != 0 ? func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), prompt0, 0, 1.0f) + 40 : 0;
     prompts += prompt1 != 0 ? func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), prompt1, 0, 1.0f) + 40 : 0;
-    prompts += prompt2 != 0 ? func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), prompt2, 0, 1.0f) + 40 : 0;
+    int total = prompts + (prompt2 != 0 ? func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), prompt2, 0, 1.0f) + 40 : 0);
     int width = width1 < width0 ? width0 : width1;
-    if (prompts >= width) {
-        width = prompts;
+    if (total >= width) {
+        width = total;
     }
     Unknown33C = width + 0.0f + 0.0f;
     Unknown340 = 70.0f;
@@ -1140,13 +1139,12 @@ void cBackdropOverlay::func_001AA090(const unsigned short* line0, const unsigned
     if (line1 != 0) {
         Unknown340 += 30.0f;
     }
-    Unknown344 = (Unknown33C - prompts) * 0.5f;
+    Unknown344 = (Unknown33C - total) * 0.5f;
 }
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001AA268__16cBackdropOverlay);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001AA268()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -1163,7 +1161,10 @@ void cBackdropOverlay::func_001AA268()
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
     float y = top + 20.0f;
-    for (int i = 0; i < 2 && Unknown328[i]; i++) {
+    for (int i = 0; i < 2; i++) {
+        if (!Unknown328[i]) {
+            break;
+        }
         float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), Unknown328[i], 0, 1.0f);
         func_0019D568(Unknown04, 1.0f, left + (Unknown33C - width) * 0.5f, y, Unknown328[i]);
         y += 30.0f;
@@ -1196,7 +1197,7 @@ void cBackdropOverlay::func_001C0050(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001AA630__16cBackdropOverlayiffPCUsfPPCUsiiiiiPi);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned short* title, float scale,
                                      const unsigned short** texts, int count, int selected, int picture, int arg,
                                      int animate, int* flags)
@@ -1255,7 +1256,7 @@ void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned
         } else {
             pictureY = top + reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown0C * scale * 0.5f;
         }
-        func_001C0068(picture, left - 16.0f, pictureY, 0x60, 0.9f, 0.9f);
+        func_0014EED0(func_001C0020(picture), left + -16.0f, pictureY, 0x60, 0.9f, 0.9f);
     }
     for (int i = 0; i < count; i++) {
         if (i == selected) {
@@ -1774,15 +1775,15 @@ void cPauseMenuOverlay::func_001AC678()
 
 INCLUDE_ASM("ui/overlayman", func_001AC7E0__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001AC7E0()
 {
     tPauseMenuPage* page = &Unknown438[0];
     const unsigned short* texts[12];
     int enabled[12];
     for (int i = 0; i < page->Unknown018; i++) {
-        enabled[i] = 1;
         texts[i] = page->Entries[i].Unknown14;
+        enabled[i] = 1;
     }
     D_00337C58->Unknown724->func_001E9458(0x10);
     float top = (480.0f - Unknown2C) * 0.5f;
@@ -5851,13 +5852,14 @@ void cHelpRaceOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__16cHelpRaceOverlay);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 void cHelpRaceOverlay::func_001C0058()
 {
     float left = 160.0f;
     func_001C0020(0x37);
     D_00337C58->Unknown724->func_001E9458(0x11);
-    if (D_00337C58->Unknown58 == 2 || D_00337C58->Unknown58 == 3) {
+    if (D_00337C58->Unknown58 == 2) {
+        left = 115.0f;
+    } else if (D_00337C58->Unknown58 == 3) {
         left = 115.0f;
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
