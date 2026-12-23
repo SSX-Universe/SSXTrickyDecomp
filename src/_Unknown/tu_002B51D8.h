@@ -28,6 +28,7 @@ public:
     virtual void unknownSlot41();
     virtual void unknownSlot42();
     virtual void unknownSlot43(int index);
+    virtual void unknownSlot44(); // func_002B51D8: builds the two arrow icons
     void func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction);
     t4Vector func_002B5958();
     int func_002B67F8();
