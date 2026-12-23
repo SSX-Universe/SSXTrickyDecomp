@@ -5,11 +5,30 @@
 #include "math/eamath.h"
 
 #ifdef SKIP_ASM
-// The VU1 addresses of the patch programs, one table for each list. The unit's static initialiser fills them (0x001DB640).
-extern unsigned int D_003D0F10[6]; // mixed
-extern unsigned int D_003D0F28[6]; // 8x8
-extern unsigned int D_003D0F40[6]; // 6x6
-extern unsigned int D_003D0F58[6]; // 4x4
+// Descriptive names: the entry points of the four patch microprograms, by their byte address in VU1 memory. Each program
+// has its own labels: retail loads the address again for every table, where it is the same.
+extern int Patch4x4_0[], Patch4x4_28[], Patch4x4_50[], Patch4x4_68[], Patch4x4_80[], Patch4x4_E0[];
+extern int Patch6x6_0[], Patch6x6_28[], Patch6x6_50[], Patch6x6_68[], Patch6x6_80[], Patch6x6_E0[];
+extern int Patch8x8_0[], Patch8x8_28[], Patch8x8_50[], Patch8x8_68[], Patch8x8_80[], Patch8x8_E0[];
+extern int PatchMixed_0[], PatchMixed_28[], PatchMixed_50[], PatchMixed_68[], PatchMixed_80[], PatchMixed_180[];
+#define VU1_ADDRESS(label) (reinterpret_cast<unsigned int>(label) >> 3)
+// The entry points as MSCAL takes them, one table for each list.
+unsigned int D_003D0F58[6] = {
+    VU1_ADDRESS(Patch4x4_50), VU1_ADDRESS(Patch4x4_0), VU1_ADDRESS(Patch4x4_80),
+    VU1_ADDRESS(Patch4x4_68), VU1_ADDRESS(Patch4x4_28), VU1_ADDRESS(Patch4x4_E0)
+};
+unsigned int D_003D0F40[6] = {
+    VU1_ADDRESS(Patch6x6_50), VU1_ADDRESS(Patch6x6_0), VU1_ADDRESS(Patch6x6_80),
+    VU1_ADDRESS(Patch6x6_68), VU1_ADDRESS(Patch6x6_28), VU1_ADDRESS(Patch6x6_E0)
+};
+unsigned int D_003D0F28[6] = {
+    VU1_ADDRESS(Patch8x8_50), VU1_ADDRESS(Patch8x8_0), VU1_ADDRESS(Patch8x8_80),
+    VU1_ADDRESS(Patch8x8_68), VU1_ADDRESS(Patch8x8_28), VU1_ADDRESS(Patch8x8_E0)
+};
+unsigned int D_003D0F10[6] = {
+    VU1_ADDRESS(PatchMixed_50), VU1_ADDRESS(PatchMixed_0), VU1_ADDRESS(PatchMixed_80),
+    VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
+};
 
 // Descriptive name: func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
 static inline void setCommand(cPS2GraphicsMan* graphics, int command)

@@ -7572,3 +7572,38 @@ func_00233E78__8cBXAudioP8cBoarder = 0x00233E78; //type:func
 func_002347C8__8cBXAudioP8cBoarderT1 = 0x002347C8; //type:func
 func_00235090__8cBXAudioP8cBoarder = 0x00235090; //type:func
 func_00235170__8cBXAudioP8cBoarderi = 0x00235170; //type:func
+// The entry points of the four patch microprograms in VU1 memory, by byte address: the 4x4, 6x6, 8x8 and mixed patches of
+// render/ps2bezierman (descriptive names). Each program is loaded at 0, so the addresses repeat; 0x001DB640 loads every one
+// of the 24 for itself.
+Patch4x4_0 = 0x0; // allow_duplicated:True
+Patch4x4_28 = 0x28; // allow_duplicated:True
+Patch4x4_50 = 0x50; // allow_duplicated:True
+Patch4x4_68 = 0x68; // allow_duplicated:True
+Patch4x4_80 = 0x80; // allow_duplicated:True
+Patch4x4_E0 = 0xE0; // allow_duplicated:True
+Patch6x6_0 = 0x0; // allow_duplicated:True
+Patch6x6_28 = 0x28; // allow_duplicated:True
+Patch6x6_50 = 0x50; // allow_duplicated:True
+Patch6x6_68 = 0x68; // allow_duplicated:True
+Patch6x6_80 = 0x80; // allow_duplicated:True
+Patch6x6_E0 = 0xE0; // allow_duplicated:True
+Patch8x8_0 = 0x0; // allow_duplicated:True
+Patch8x8_28 = 0x28; // allow_duplicated:True
+Patch8x8_50 = 0x50; // allow_duplicated:True
+Patch8x8_68 = 0x68; // allow_duplicated:True
+Patch8x8_80 = 0x80; // allow_duplicated:True
+Patch8x8_E0 = 0xE0; // allow_duplicated:True
+PatchMixed_0 = 0x0; // allow_duplicated:True
+PatchMixed_28 = 0x28; // allow_duplicated:True
+PatchMixed_50 = 0x50; // allow_duplicated:True
+PatchMixed_68 = 0x68; // allow_duplicated:True
+PatchMixed_80 = 0x80; // allow_duplicated:True
+PatchMixed_180 = 0x180; // allow_duplicated:True
+// The names splat makes for these numbers. It uses the last name of an address, so they keep the ones above out of the asm.
+D_0 = 0x0; // allow_duplicated:True
+D_28 = 0x28; // allow_duplicated:True
+D_50 = 0x50; // allow_duplicated:True
+D_68 = 0x68; // allow_duplicated:True
+D_80 = 0x80; // allow_duplicated:True
+D_E0 = 0xE0; // allow_duplicated:True
+D_180 = 0x180; // allow_duplicated:True
