@@ -8,6 +8,14 @@ namespace Math {
 
 static const float kPi = 3.1415927f;
 
+// The bare instruction: retail's callers have no test for a NaN and no call to sqrtf (SSX 3's name and body).
+inline float fSqrt(float x)
+{
+    float r;
+    asm("sqrt.s %0, %1" : "=f"(r) : "f"(x));
+    return r;
+}
+
 // Truncates towards zero without leaving the FPU.
 inline float fTrunc(float x)
 {
