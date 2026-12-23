@@ -53,6 +53,8 @@ public:
     unsigned int func_001953A0(int index); // an entry's tick
     int func_001951D0();
     int func_001951F8(unsigned int tick);
+    // Descriptive name: the number of entries. Written in place, cReplayControlOverlay::func_001EDEF0 is 99.2%.
+    int count() const { return Count; }
     int func_00195340(unsigned int tick);
     void func_001953C8();
     void func_001952D8(unsigned int tick);
