@@ -50,7 +50,7 @@ t4Matrix* cAIUnknown730::func_00181C20(int index)
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181C30__13cAIUnknown730);
 #ifdef SKIP_ASM
-cAIUnknownA0* cAIUnknown730::func_00181C30()
+cBxCamera* cAIUnknown730::func_00181C30()
 {
     tGameView* view = &Views[CurrentView];
     return view->Unknown10;
@@ -59,7 +59,7 @@ cAIUnknownA0* cAIUnknown730::func_00181C30()
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181C48__13cAIUnknown730i);
 #ifdef SKIP_ASM
-cAIUnknownA0* cAIUnknown730::func_00181C48(int index)
+cBxCamera* cAIUnknown730::func_00181C48(int index)
 {
     tGameView* view = &Views[index];
     return view->Unknown10;

@@ -148,10 +148,25 @@ class cBoarder;
 class tAIUnknownEntry;
 #include "replay/replay.h"
 
-// Unnamed members of the game object (0xA0 of the 0x730 object); the calls take it as this.
-class cAIUnknownA0 {
+struct tCameraResource {
+    void func_0016DAA8();
+
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ char Unknown14[0x2C];
+};
+
+// The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
+class cBxCamera {
 public:
+    virtual ~cBxCamera();
+    void func_00175C70();
+    void func_00175E88(const char* name);
     void func_00175EB8(int arg);
+    void func_00176F38();
+    void func_00177020();
+    int func_00177DA8();
+    int func_00177DD0();
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
     void func_00173A98();
@@ -162,14 +177,34 @@ public:
     /* 0x000 */ char Unknown000[4];
     /* 0x004 */ int Unknown004;
     /* 0x008 */ int Unknown008;
-    /* 0x00C */ char Unknown00C[8];
+    /* 0x00C */ int Unknown00C;
+    /* 0x010 */ char Unknown010[4];
     /* 0x014 */ int PreviousMode;
     /* 0x018 */ char Unknown018[8];
     /* 0x020 */ int Unknown020;
-    /* 0x024 */ char Unknown024[0x10];
+    /* 0x024 */ char Name[16];
     /* 0x034 */ int Unknown034;
-    /* 0x038 */ char Unknown038[0x3F0];
+    /* 0x038 */ int Unknown038;
+    /* 0x03C */ int Unknown03C;
+    /* 0x040 */ int Unknown040;
+    /* 0x044 */ int Unknown044;
+    /* 0x048 */ int Unknown048;
+    /* 0x04C */ int Unknown04C;
+    /* 0x050 */ char NextName[16];
+    /* 0x060 */ int Unknown060;
+    /* 0x064 */ char Unknown064[0x180];
+    /* 0x1E4 */ int Unknown1E4;
+    /* 0x1E8 */ char Unknown1E8[0x28];
+    /* 0x210 */ int Unknown210;
+    /* 0x214 */ char Unknown214[0xC];
+    /* 0x220 */ tCameraResource Resources[8];
+    /* 0x420 */ int Unknown420;
+    /* 0x424 */ char Unknown424[4];
     /* 0x428 */ int Mode;
+    /* 0x42C */ char Unknown42C[0xA84];
+    /* 0xEB0 */ int UnknownEB0;
+    /* 0xEB4 */ char UnknownEB4[4];
+    /* 0xEB8 */ // vtable pointer
 };
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
@@ -554,7 +589,7 @@ public:
     void func_0011AFE8();
     void func_0011E958(float value);
     void func_0011E608(int points);
-    cAIUnknownA0* func_0011CA88();
+    cBxCamera* func_0011CA88();
     int func_0011D998();
     int func_0011D9E0();
     bool func_0011F488();
@@ -644,7 +679,7 @@ public:
 
 struct tGameView {
     /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ cAIUnknownA0* Unknown10;
+    /* 0x10 */ cBxCamera* Unknown10;
     /* 0x14 */ cLessonUnknownA4* Unknown14;
     /* 0x18 */ char Unknown18[8];
     /* 0x20 */ cAIUnknownView View;
@@ -657,8 +692,8 @@ public:
     t4Matrix* func_00181B70(int index);
     t4Matrix* func_00181C08();
     t4Matrix* func_00181C20(int index);
-    cAIUnknownA0* func_00181C30();
-    cAIUnknownA0* func_00181C48(int index);
+    cBxCamera* func_00181C30();
+    cBxCamera* func_00181C48(int index);
     float func_00181C58();
     float func_00181C70(int index);
     void func_00181C80(float value);
@@ -724,7 +759,7 @@ void func_0013BAD8(const char* name);
 void func_00181D50(cAIUnknown730* game);
 void func_00136E70(cBoarderHandler* object);
 void func_00136EA0(cBoarderHandler* object);
-cAIUnknownA0* func_00181470(int id);
+cBxCamera* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
 struct tRaceLoadMode {

@@ -203,6 +203,7 @@ public:
     void func_002356A0();
     void func_002355C8();
     void func_002356F0(int value);
+    void func_00231318();
     void func_00231398(int value);
     void func_00235780(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).

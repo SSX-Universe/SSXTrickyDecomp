@@ -54,7 +54,7 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D9D0);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DA10);
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DAA8);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DAA8__15tCameraResource);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DB88);
 
