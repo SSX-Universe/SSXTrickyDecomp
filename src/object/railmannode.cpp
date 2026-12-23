@@ -788,8 +788,8 @@ void cLapBoostNode::update()
         if (rider->Unknown424 == 5) {
             rider->Unknown150.Vector.X *= 0.95f;
             rider->Unknown150.Vector.Y *= 0.95f;
-            // The rider's body while he wipes out: ai/boarderhandler.h has it as cAIUnknown560, with cRigidBody's layout.
-            reinterpret_cast<cRigidBody&>(rider->Unknown5AE0->cWipeOutMotion::Unknown70).setV(static_cast<t4Vector&>(rider->Unknown150));
+            // The rider's body while he wipes out.
+            rider->Unknown5AE0->cWipeOutMotion::Unknown70.setV(static_cast<t4Vector&>(rider->Unknown150));
         }
         t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
         offset -= static_cast<t4Vector&>(rider->Unknown140);

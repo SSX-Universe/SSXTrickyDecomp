@@ -7,6 +7,7 @@
 #include "ai/boardercmd.h"
 #include "render/ps2graphicsman.h"
 #include "math/quat.h"
+#include "object/rigidbody.h"
 
 class cAIUnknown3E0;
 class cPlayerShadow;
@@ -268,15 +269,6 @@ public:
     void resolve();
 };
 
-// The object at 0x70 of cWipeOutMotion (unnamed; its constructor is func_001537D0).
-class cAIUnknown560 {
-public:
-    cAIUnknown560();
-
-    /* 0x00 */ t4Vector Unknown00;
-    /* 0x10 */ char Unknown10[0x80];
-};
-
 // 0x4F0 (motion state 5). Size 0x100.
 // Retail has cWipeoutMotionState as a private base (its type info), but cBoarder::func_0011D830 and
 // cBXAudio::HandleWipeoutSlide use the state from outside, and how retail lets them isn't known.
@@ -288,7 +280,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     /* 0x64 */ char Unknown64[0xC];
-    /* 0x70 */ cAIUnknown560 Unknown70;
+    /* 0x70 */ cRigidBody Unknown70; // the body that tumbles
 };
 
 // 0x5F0 (motion state 6). Size 0x10.

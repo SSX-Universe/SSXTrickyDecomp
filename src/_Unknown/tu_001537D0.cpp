@@ -4,7 +4,7 @@
 #include "object/nodereplay.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001537D0", __13cAIUnknown560);
+INCLUDE_ASM("_Unknown/tu_001537D0", __10cRigidBody);
 
 INCLUDE_ASM("_Unknown/tu_001537D0", setW__10cRigidBodyRC8t4Vector);
 #ifdef SKIP_ASM

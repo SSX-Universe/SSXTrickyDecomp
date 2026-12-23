@@ -14,7 +14,7 @@
 #include "intersect/tree.h"
 #include "math/vector2.h"
 #include "object/materialrecord.h"
-#include "math/quat.h"
+#include "object/rigidbody.h"
 #include "video/videostreamman.h"
 
 class cBoarder;
