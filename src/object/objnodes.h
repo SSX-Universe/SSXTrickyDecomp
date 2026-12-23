@@ -1,6 +1,8 @@
 #ifndef OBJECT_OBJNODES_H
 #define OBJECT_OBJNODES_H
 
+#pragma interface
+
 #include "common.h"
 #include "ai/ai.h"
 #include "object/objunknown346488.h"
@@ -39,7 +41,7 @@ public:
 // A world node for the course's models (RTTI name).
 class cModelsObjNode : public cBxObjNode {
 public:
-    cModelsObjNode(int bucket);
+    cModelsObjNode(int bucket) : cBxObjNode(bucket) {}
     virtual ~cModelsObjNode();
     virtual void func_0017DF00();
 };
@@ -47,6 +49,7 @@ public:
 // A world node for the terrain (RTTI name).
 class cTerrainObjNode : public cBxObjNode {
 public:
+    cTerrainObjNode(int bucket) : cBxObjNode(bucket) {}
     virtual ~cTerrainObjNode();
     virtual void func_0017DF00();
 };

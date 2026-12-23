@@ -1,13 +1,11 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ai.h"
+#endif
 #include "ai/ai.h"
 #include "realmem.h"
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __3cAIi);
-#ifdef SKIP_ASM
-cAI::cAI(int bucket) : cBxObjNode(bucket)
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf3cAI);
 

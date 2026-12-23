@@ -2,12 +2,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "boarderhandler.h"
+#pragma implementation "ai.h"
 #endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "realmem.h"
 #include "math/eamath.h"
 #include "ai/aiworld.h"
+
+extern cAIUnknownRefMan D_00346488;
 #include "path/pathsys.h"
 #include "main/lessonman.h"
 #ifdef SKIP_ASM

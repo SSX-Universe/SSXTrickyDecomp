@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ai.h"
+#endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
@@ -828,11 +831,6 @@ cPostAI::~cPostAI()
 #endif
 
 INCLUDE_ASM("ai/aistate", __7cPostAIi);
-#ifdef SKIP_ASM
-cPostAI::cPostAI(int bucket) : cBxObjNode(bucket)
-{
-}
-#endif
 
 INCLUDE_ASM("ai/aistate", __tf7cPostAI);
 

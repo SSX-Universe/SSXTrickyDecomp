@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "objnodes.h"
+#endif
 #include "object/objnodes.h"
 #include <stdio.h>
 #include "stricmp.h"
@@ -83,11 +86,6 @@ cModelsObjNode::~cModelsObjNode()
 #endif
 
 INCLUDE_ASM("object/objnodes", __14cModelsObjNodei);
-#ifdef SKIP_ASM
-cModelsObjNode::cModelsObjNode(int bucket) : cBxObjNode(bucket)
-{
-}
-#endif
 
 INCLUDE_ASM("object/objnodes", __tf14cModelsObjNode);
 

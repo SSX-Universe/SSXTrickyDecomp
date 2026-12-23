@@ -1,6 +1,8 @@
 #include "common.h"
 #include "realmem.h"
 #include "ai/aiworld.h"
+
+extern cAIUnknownRefMan D_00346488;
 #include "sound/icepick/worldsound.h"
 
 INCLUDE_ASM("_Unknown/tu_0022A6D8", CreateAudioGrid__11cWorldSound);

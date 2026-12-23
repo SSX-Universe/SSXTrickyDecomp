@@ -45,7 +45,7 @@ void func_0014D138(cLessonMan* man, cScreenOverlay* overlay);
 void func_0014D320(cLessonMan* man, cScreenOverlay* overlay);
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014AAA0);
+INCLUDE_ASM("main/lessonman", __10cLessonManP13cAsyncBdrLoadi);
 
 INCLUDE_ASM("main/lessonman", _$_10cLessonMan);
 #ifdef SKIP_ASM

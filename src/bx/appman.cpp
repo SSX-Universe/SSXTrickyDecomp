@@ -29,15 +29,6 @@ void func_0017C1D0(void* text);
 void func_0023BE28();
 void func_0017BDF0();
 
-// The object at D_00346480 (unnamed class).
-class cUnknown346480 {
-public:
-    void func_002575B8();
-
-    /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
-};
-extern cUnknown346480 D_00346480;
-
 INCLUDE_ASM("bx/appman", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
 cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), Unknown34(0), Unknown38(0), Unknown3C(0), Unknown40(0), Unknown44(0), Unknown48(0),

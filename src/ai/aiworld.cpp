@@ -1,6 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/aiworld.h"
+
+extern cAIUnknownRefMan D_00346488;
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 

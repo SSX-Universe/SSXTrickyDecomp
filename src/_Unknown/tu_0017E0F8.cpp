@@ -5,12 +5,16 @@
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
 #include "bx/blockman.h"
+#include "bx/bxutil.h"
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
 #include "camera/camcontrol.h"
 #include "main/gamedata.h"
+#include "math/eamath.h"
 #include "main/lessonman.h"
+#include "object/objnodes.h"
 #include "render/ps2graphicsman.h"
+#include "render/fogman.h"
 #include "render/unknown337fe8.h"
 #include "realmem.h"
 #include "replay/replay.h"
@@ -35,10 +39,14 @@ extern int D_0032DE8C; // D_0032B390.Roster.Unknown320
 extern int D_0032E5EC; // D_0032B390.Slots
 extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
 extern int D_0032CA3C;
-class cObjUnknown346488;
 void func_00180350(cAIUnknown730* game);
 void func_001782A8(void* control, void* camera);
+void func_00154580();
 void func_001545B8();
+void* func_001EA408(int count, int flags);
+void func_001458E0();
+int func_002CDFD8();
+void func_0025EDF0(cObjUnknown346488* obj, int course);
 void func_00145AE8();
 void func_001C72E8(cAIUnknown730* game);
 void func_0025F498(cObjUnknown346488* obj, int arg);
@@ -52,6 +60,24 @@ public:
     virtual void func_00182060();
     virtual void unknownSlot5();
     virtual void unknownSlot6();
+};
+
+// The snow (RTTI name, in visualfx/snowfall). Size 0x4D0; only what the game uses is declared.
+class cSnowFallMan : public cBxObjNode {
+public:
+    cSnowFallMan(int bucket);
+    void func_001C90D0(float density);
+    void func_001C91C0(float first, float second);
+
+    /* 0x00C */ char Unknown00C[0x4C4];
+};
+
+// The list at 0x30 of the game, as its constructor's file has it (descriptive name, _Unknown/tu_0014F608). Size 0x44.
+class tOverlapManager {
+public:
+    tOverlapManager();
+
+    /* 0x00 */ char Unknown00[0x44];
 };
 
 // The particle manager (RTTI name, in _Unknown/tu_001D8BC8). Size 0xB60; only what the game uses is declared.
@@ -73,7 +99,138 @@ cAIUnknown730::cAIUnknown730()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", cGame__Init);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", Init__13cAIUnknown730);
+#ifdef SKIP_ASM
+// Descriptive name: toUpper, for the library call SSX 3's cBXString::makeUpper makes (toupper). Inline in retail, as in
+// realcore/file/ps2/cdvd.
+static inline char toUpper(char c)
+{
+    if (c >= 'a' && c <= 'z') {
+        return c - 0x20;
+    }
+    return c;
+}
+
+// The blocks of the fixed-size allocator for the game's memory.
+static const tBlockPoolDesc blockPools[12] = {
+    {10, 0x20}, {200, 0x30}, {100, 0x40}, {100, 0x80}, {100, 0x100}, {100, 0x200},
+    {192, 0x400}, {60, 0x580}, {40, 0x800}, {1, 0x1000}, {1, 0x2000}, {1, 0x4000},
+};
+
+// 98.4%, see doc/problematic_functions.md
+// Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
+void cAIUnknown730::Init()
+{
+    D_00337C58->Unknown08 = 0;
+    D_00337C58->Unknown730 = this;
+    tAIUnknownTable* table = &D_0032B390;
+    tAIUnknownRoster* roster = &table->Roster;
+    D_00346480.func_00257630();
+    D_00337C58->Unknown724->func_001E1088(0);
+    D_00337C58->Unknown08 = 1;
+    D_00337C58->Pads->GetPad(0)->func_0017AA90(table->Options.Unknown1670 != 0);
+    D_00337C58->Pads->GetPad(1)->func_0017AA90(table->Options.Unknown1674 != 0);
+    Unknown68 = 0;
+    Unknown48 = 0;
+    Unknown70 = -1.0f;
+    func_0023D4C8(roster->Unknown328);
+    Unknown54 = 0;
+    D_00337C58->Unknown08 = 2;
+    Unknown58 = 0;
+    Unknown50 = 0;
+    static_cast<cBlockMan*>(&D_00345E48)->init(12, blockPools);
+    gBucketMan.init(14);
+    gBucketMan.setsortflag(3);
+    D_003211A8.func_00158D18(1500000);
+    Unknown14 = new ("AIWorld", 0x80000000) cAIWorld(2);
+    Unknown1C = new ("AI", 0x80000000) cAI(7);
+    PreAI = new ("PREAI", 0x80000000) cPreAI(5);
+    int humans = 0;
+    int count = table->Roster.Count;
+    for (int i = 0; i < count; i++) {
+        if (roster->Entries[i].Unknown65 >= 0) {
+            humans++;
+        }
+    }
+    if (roster->Unknown320 != 6) {
+        Unknown40 = new ("ReplayMan", 0x80000000) cReplay(roster->Count, humans, 4);
+    } else {
+        Unknown40 = 0;
+    }
+    Unknown24 = new ("SnowCache", 0x80000000) cAIUnknown24;
+    Unknown24->func_00256188();
+    Unknown30 = reinterpret_cast<cAIUnknown30*>(new ("OverlapMan", 0x80000000) tOverlapManager);
+    Unknown10 = D_00337C58->Unknown64.func_001863F8(roster->Unknown31C);
+    D_00337C58->Unknown08 = 3;
+    Unknown28 = new ("WorldConf", 0x80000000) cAIUnknown28;
+    Unknown28->func_00257DC0();
+    Unknown2C = &Unknown28->Configs[bracket(0, D_0032B390.Roster.Unknown31C, 12)];
+    Unknown5C = tRGB(Unknown2C->Unknown48[0] / 255.0f, Unknown2C->Unknown48[1] / 255.0f, Unknown2C->Unknown48[2] / 255.0f);
+    func_00115DB8(Unknown14);
+    Unknown1C->func_001108F0();
+    Unknown29C = 0;
+    func_00180030();
+    D_00337C58->Unknown08 = 4;
+    D_00337C58->func_0017B8A8();
+    VideoStreamMan = new ("VideoStreamMan", 0) cVideoStreamMan(2);
+    VideoStreamMan->CreateVideoStream(0x80, 0x40);
+    PostAI = new ("PostAI", 0) cPostAI(11);
+    ParticleMan = new ("PowerFX Particles", 0) cParticleMan(2);
+    if (roster->Unknown320 == 2 || roster->Unknown320 == 4 || Unknown1C->Unknown7C >= 2 || Unknown1C->Unknown88 >= 3) {
+        Unknown74 = false;
+    } else {
+        Unknown74 = frand(0.0f, 1.0f) < Unknown2C->Unknown54;
+    }
+    cSnowFallMan* snow = new ("SnowFallMan", 0) cSnowFallMan(2);
+    Unknown78 = frand(0.0f, 1.0f) * 0.15f + 0.05f;
+    snow->func_001C90D0(Unknown78);
+    float slow = 5.0f + frand(0.0f, 1.0f);
+    snow->func_001C91C0(slow, 7.0f - frand(0.0f, 1.0f));
+    D_00337C58->Unknown08 = 5;
+    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown5C)->func_0019C858("data/fonts/title.sfn", 0);
+    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown5C)->ScaleY = 1.3f;
+    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown5C)->ScaleX = 1.4f;
+    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown60)->func_0019C858("data/fonts/menu.sfn", 0);
+    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->ScaleX = 1.8f;
+    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->ScaleY = 1.4f;
+    D_00337E08.init();
+    D_00337E08.Font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    D_00337C58->func_0017B848(Unknown10);
+    D_00337C58->Unknown08 = 6;
+    func_0025EDF0(&D_00346488, Unknown10);
+    func_002CDFD8();
+    D_00337C58->Unknown08 = 7;
+    char name[0x40];
+    libc__strcpy_newlib_(name, func_00186350(&D_00337C58->Unknown64, Unknown10));
+    for (int i = 0; name[i]; i++) {
+        name[i] = toUpper(name[i]);
+    }
+    D_00343050->func_00224CF8(name);
+    func_00154580();
+    D_00337C58->Unknown08 = 8;
+    Unknown38 = new ("OverlayNode", 0) cOverlayMan(12);
+    if (roster->Unknown320 == 6) {
+        LessonMan = new ("LessonMan", 0) cLessonMan(&Unknown1C->Unknown124, 6);
+    } else {
+        LessonMan = 0;
+    }
+    new ("ModelsNode", 0) cModelsObjNode(1);
+    new ("SkyNode", 0) cSkyBoxObjNode(0);
+    new ("TerrainNode", 0) cTerrainObjNode(0);
+    Unknown3C = func_001EA408(1, 0);
+    new ("FogMan", 0) cFogObjMan(1);
+    func_001458E0();
+    func_0017F168(func_0017F158(this));
+    D_00337C58->func_0017B980(D_00337C58->func_0017B970());
+    func_0017F1A0(func_0017F190());
+    D_00337C58->Unknown08 = 9;
+    D_00337C58->func_0017C2E0();
+    DebugMenu = new ("DebugMenu", 0x80000000) cDebugMenu;
+    func_00180C70();
+    D_00343050->func_00211098();
+    D_00337C58->Unknown08 = 10;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_13cAIUnknown730);
 #ifdef SKIP_ASM
@@ -119,7 +276,7 @@ cAIUnknown730::~cAIUnknown730()
     static_cast<cBlockMan*>(&D_00345E48)->func_0023D368();
     delete Unknown30;
     D_00337C58->func_0017B938();
-    func_0025F498(reinterpret_cast<cObjUnknown346488*>(&D_00346488), 0);
+    func_0025F498(&D_00346488, 0);
     func_00145AE8();
     delete DebugMenu;
     D_00337C58->Unknown724->MinFlipWait = 1;

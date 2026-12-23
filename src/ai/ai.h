@@ -1,6 +1,10 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
+// The inline constructors have out-of-line copies in ai/aistate and _Unknown/tu_00114C00, the implicit destructors of
+// the rider's members in ai/boarder.
+#pragma interface
+
 #include "math/vector.h"
 #include "ai/animbank.h"
 #include "path/pathsys.h"
@@ -43,6 +47,7 @@ class tSequenceAnim;
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
 class cPreAI : public cBxObjNode {
 public:
+    cPreAI(int bucket) : cBxObjNode(bucket) {}
     virtual ~cPreAI();
     virtual void update();
 };
@@ -50,7 +55,7 @@ public:
 // The same after it.
 class cPostAI : public cBxObjNode {
 public:
-    cPostAI(int bucket);
+    cPostAI(int bucket) : cBxObjNode(bucket) {}
     virtual ~cPostAI();
     virtual void update();
     void func_001147F8();
@@ -957,7 +962,7 @@ public:
 class cAI : public cBxObjNode, public cAIState {
 public:
     void func_001128B8();
-    cAI(int bucket);
+    cAI(int bucket) : cBxObjNode(bucket) {}
     virtual ~cAI();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);

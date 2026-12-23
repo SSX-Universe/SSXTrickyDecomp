@@ -23,7 +23,7 @@ void func_00260898(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F498__FP17cObjUnknown346488i);
 

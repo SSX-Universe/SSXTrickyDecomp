@@ -20,6 +20,7 @@ struct tAIWorldEntry {
 // decompiled code uses is declared.
 class cAIWorld : public cBxObjNode {
 public:
+    cAIWorld(int bucket) : cBxObjNode(bucket) {}
     virtual ~cAIWorld();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -37,6 +38,7 @@ public:
 };
 
 void func_00149A88(); // clears a 0x600-byte table
+void func_00115DB8(cAIWorld* world); // the same as func_00115DF0
 // Called with a cAIWorld, which it doesn't use.
 void func_00115FE8(cAIWorld* world);
 // Clears the entries, then calls func_00115FE8; func_00116648 forwards to it.

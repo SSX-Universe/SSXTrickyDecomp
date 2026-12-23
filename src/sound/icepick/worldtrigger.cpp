@@ -5,6 +5,8 @@
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
 
+extern cAIUnknownRefMan D_00346488;
+
 INCLUDE_ASM("sound/icepick/worldtrigger", CalcInstAudioBoundingBox__11cWorldSoundP14tInstanceAudioR8t3VectorT2);
 #ifdef SKIP_ASM
 // The box around all of the instance's audio volumes, in the world.

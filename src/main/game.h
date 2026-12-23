@@ -38,7 +38,10 @@ public:
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
 class cAIUnknown2C {
 public:
-    /* 0x00 */ char Unknown00[0x60];
+    /* 0x00 */ char Unknown00[0x48];
+    /* 0x48 */ int Unknown48[3]; // the colour the screen is cleared to, 0 to 255
+    /* 0x54 */ float Unknown54; // how likely it is to snow
+    /* 0x58 */ char Unknown58[8];
     /* 0x60 */ float Unknown60;
     /* 0x64 */ float Unknown64;
     /* 0x68 */ int Unknown68; // whether the two texture filter settings below apply
@@ -48,7 +51,7 @@ public:
     /* 0x78 */ int Unknown78;
     /* 0x7C */ char Unknown7C[4];
     /* 0x80 */ float Unknown80; // how much of the colour below the riders' light takes
-    /* 0x84 */ t3vect Unknown84;
+    /* 0x84 */ t3Vector Unknown84;
     /* 0x90 */ float Unknown90; // scales the riders' light
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
@@ -105,6 +108,7 @@ public:
 // Two of its objects (unnamed): "SnowCache" at 0x24 and "WorldConf" at 0x28.
 class cAIUnknown24 {
 public:
+    void func_00256188();
     void func_002575B0(); // empty
 
     /* 0x000 */ char Unknown000[0x7D0];
@@ -112,9 +116,10 @@ public:
 
 class cAIUnknown28 {
 public:
+    void func_00257DC0();
     void func_00259028(); // empty
 
-    /* 0x000 */ char Unknown000[0x784];
+    /* 0x000 */ cAIUnknown2C Configs[13]; // descriptive name: one per course
 };
 
 class cCamControl;
@@ -123,6 +128,7 @@ class cDebugMenu;
 class cAIUnknown730 : public cGameState, public cGameModule {
 public:
     cAIUnknown730();
+    void Init(); // from the name cGame__Init
     virtual ~cAIUnknown730();
     virtual void unknownSlot1();
     virtual int unknownSlot2();
@@ -198,7 +204,7 @@ public:
     /* 0x30 */ cAIUnknown30* Unknown30;
     /* 0x34 */ cLessonMan* LessonMan;
     /* 0x38 */ cOverlayMan* Unknown38;
-    /* 0x3C */ int Unknown3C;
+    /* 0x3C */ void* Unknown3C; // what func_001EA408 makes
     /* 0x40 */ cReplay* Unknown40; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ int Unknown48;

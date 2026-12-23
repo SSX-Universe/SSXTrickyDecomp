@@ -251,6 +251,7 @@ public:
 // it adds four virtuals to cBxObjNode's nine. Size 0x540 or more.
 class cLessonMan : public cBxObjNode, public cLessonManState {
 public:
+    cLessonMan(cAsyncBdrLoad* loader, int bucket);
     virtual ~cLessonMan();
     virtual void update();
     virtual void func_0017DF00();

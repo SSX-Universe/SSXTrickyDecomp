@@ -39,6 +39,7 @@ public:
 // The world node that owns the fog volumes (RTTI name). It overrides the base's slots 1 and 2.
 class cFogObjMan : public cBxObjNode {
 public:
+    cFogObjMan(int bucket);
     virtual ~cFogObjMan();
     virtual void update();
     virtual void func_0017DF00();

@@ -68,6 +68,7 @@ public:
 };
 class cReplay {
 public:
+    cReplay(int riders, int humans, int arg);
     void func_0018F208();
     cReplayFrame* func_0018EE68();
     void func_0018F448(cReplayFrame* frame, int ticks, int purge);
