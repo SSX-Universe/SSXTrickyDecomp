@@ -366,7 +366,7 @@ void cFE3DStateOptions::func_0029FB70()
     cFE3DMenu* menu = Unknown7C[0].Unknown4;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -380,7 +380,7 @@ void cFE3DStateOptions::func_0029FB70()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -464,7 +464,7 @@ void cFE3DStateOptions::func_0029FB70()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -617,7 +617,7 @@ void cFE3DStateOptions::func_002A36E8()
     func_002A9488();
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         list->func_0026F9B0(4, -1);
         list->func_0026F9B0(5, -1);
         list->func_0026F9B0(2, -1);
@@ -634,7 +634,7 @@ void cFE3DStateOptions::func_002A36E8()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         list->func_0026F9B0(4, -1);
         list->func_0026F9B0(5, -1);
         list->func_0026F9B0(2, -1);
@@ -651,7 +651,7 @@ void cFE3DStateOptions::func_002A36E8()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         list->func_0026F9B0(4, -1);
         list->func_0026F9B0(5, -1);
         list->func_0026F9B0(2, -1);
@@ -668,7 +668,7 @@ void cFE3DStateOptions::func_002A36E8()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         list->func_0026F9B0(4, -1);
         list->func_0026F9B0(5, -1);
         list->func_0026F9B0(2, -1);
@@ -718,7 +718,7 @@ void cFE3DStateOptions::func_002A53D0()
     cFE3DMenu* menu = Unknown7C[2].Unknown4;
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -732,7 +732,7 @@ void cFE3DStateOptions::func_002A53D0()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -746,7 +746,7 @@ void cFE3DStateOptions::func_002A53D0()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -760,7 +760,7 @@ void cFE3DStateOptions::func_002A53D0()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -774,7 +774,7 @@ void cFE3DStateOptions::func_002A53D0()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
-        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 0, 0, 1);
+        cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
         entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));

@@ -559,13 +559,12 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B24F0);
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
 // Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00296870(int id)
 {
     if (Unknown6C) {
         Unknown6C->destroyListNode();
     } else {
-        Unknown6C = new ("f3DVDOnecharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+        Unknown6C = new ("f3DVDOnecharLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
         Unknown6C->Unknown70 = 2;
     }
     cFE3DWList* list = Unknown6C;
@@ -813,9 +812,9 @@ void cFE3DStateDVDContent::func_00297178()
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
     float spacing = D_00348030;
-    cFE3DWList* columns = new ("f3DVDjukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    cFE3DWList* left = new ("f3DVDLeftJukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    cFE3DWList* right = new ("f3DVDRightJukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    cFE3DWList* columns = new ("f3DVDjukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
+    cFE3DWList* left = new ("f3DVDLeftJukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
+    cFE3DWList* right = new ("f3DVDRightJukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     left->Unknown15C = spacing;
     right->Unknown15C = spacing;
     columns->unknownSlot40(left);
@@ -920,15 +919,15 @@ void cFE3DStateDVDContent::func_00297178()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 91.2%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297FA0()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = D_00348030;
+    float spacing = D_00348030; // read before the list is made, as retail does
+    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
+    list->Unknown15C = spacing;
     int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
     for (int i = 0; i < 12; i++) {
         if (D_00348098[ids[i]]) {
@@ -974,15 +973,15 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2948);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 89.7%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00298368()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = D_00348030;
+    float spacing = D_00348030; // read before the list is made, as retail does
+    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
+    list->Unknown15C = spacing;
     int texts[] = { 0xDDB, 0xDDC };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)
