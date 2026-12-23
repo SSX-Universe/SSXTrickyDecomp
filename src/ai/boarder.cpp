@@ -482,7 +482,7 @@ void cBoarder::func_0011B1F8()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011B348);
+INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
 
 INCLUDE_ASM("ai/boarder", func_0011C648__15cBoarderHandleri);
 #ifdef SKIP_ASM
@@ -1477,115 +1477,115 @@ INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", __tf22cWipeOutRecoverControl);
 
-INCLUDE_ASM("ai/boarder", func_001209F0);
+INCLUDE_ASM("ai/boarder", _$_18cBoarderUnknown7F0);
 
 INCLUDE_ASM("ai/boarder", __tf15cWipeOutControl);
 
-INCLUDE_ASM("ai/boarder", func_00120B28);
+INCLUDE_ASM("ai/boarder", _$_15cWipeOutControl);
 
 INCLUDE_ASM("ai/boarder", __tf20cGetupFromSitControl);
 
-INCLUDE_ASM("ai/boarder", func_00120C60);
+INCLUDE_ASM("ai/boarder", _$_20cGetupFromSitControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cSitAndWaitControl);
 
-INCLUDE_ASM("ai/boarder", func_00120D98);
+INCLUDE_ASM("ai/boarder", _$_18cSitAndWaitControl);
 
 INCLUDE_ASM("ai/boarder", __tf12cSpinControl);
 
-INCLUDE_ASM("ai/boarder", func_00120ED8);
+INCLUDE_ASM("ai/boarder", _$_12cSpinControl);
 
 INCLUDE_ASM("ai/boarder", __tf17cRailSlideControl);
 
-INCLUDE_ASM("ai/boarder", func_00121018);
+INCLUDE_ASM("ai/boarder", _$_17cRailSlideControl);
 
 INCLUDE_ASM("ai/boarder", __tf15cPrewindControl);
 
-INCLUDE_ASM("ai/boarder", func_00121158);
+INCLUDE_ASM("ai/boarder", _$_15cPrewindControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cNaturalAirControl);
 
-INCLUDE_ASM("ai/boarder", func_00121298);
+INCLUDE_ASM("ai/boarder", _$_18cNaturalAirControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cLandNormalControl);
 
-INCLUDE_ASM("ai/boarder", func_001213D8);
+INCLUDE_ASM("ai/boarder", _$_18cLandNormalControl);
 
 INCLUDE_ASM("ai/boarder", __tf16cLandHardControl);
 
-INCLUDE_ASM("ai/boarder", func_00121510);
+INCLUDE_ASM("ai/boarder", _$_16cLandHardControl);
 
 INCLUDE_ASM("ai/boarder", __tf12cJumpControl);
 
-INCLUDE_ASM("ai/boarder", func_00121648);
+INCLUDE_ASM("ai/boarder", _$_12cJumpControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cGateLaunchControl);
 
-INCLUDE_ASM("ai/boarder", func_00121780);
+INCLUDE_ASM("ai/boarder", _$_18cGateLaunchControl);
 
 INCLUDE_ASM("ai/boarder", __tf22cGateAnticipateControl);
 
-INCLUDE_ASM("ai/boarder", func_001218C0);
+INCLUDE_ASM("ai/boarder", _$_22cGateAnticipateControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cLessonWaitControl);
 
-INCLUDE_ASM("ai/boarder", func_00121A00);
+INCLUDE_ASM("ai/boarder", _$_18cLessonWaitControl);
 
 INCLUDE_ASM("ai/boarder", __tf17cGate2BaseControl);
 
-INCLUDE_ASM("ai/boarder", func_00121B38);
+INCLUDE_ASM("ai/boarder", _$_17cGate2BaseControl);
 
 INCLUDE_ASM("ai/boarder", __tf17cResetWaitControl);
 
-INCLUDE_ASM("ai/boarder", func_00121C78);
+INCLUDE_ASM("ai/boarder", _$_17cResetWaitControl);
 
 INCLUDE_ASM("ai/boarder", __tf18cFinishLineControl);
 
-INCLUDE_ASM("ai/boarder", func_00121DB8);
+INCLUDE_ASM("ai/boarder", _$_18cFinishLineControl);
 
 INCLUDE_ASM("ai/boarder", __tf19cFakieCruiseControl);
 
-INCLUDE_ASM("ai/boarder", func_00121EF0);
+INCLUDE_ASM("ai/boarder", _$_19cFakieCruiseControl);
 
 INCLUDE_ASM("ai/boarder", __tf19cChangeFakieControl);
 
-INCLUDE_ASM("ai/boarder", func_00122028);
+INCLUDE_ASM("ai/boarder", _$_19cChangeFakieControl);
 
 INCLUDE_ASM("ai/boarder", __tf14cCruiseControl);
 
-INCLUDE_ASM("ai/boarder", func_00122168);
+INCLUDE_ASM("ai/boarder", _$_14cCruiseControl);
 
 INCLUDE_ASM("ai/boarder", __tf12cBumpControl);
 
-INCLUDE_ASM("ai/boarder", func_001222A8);
+INCLUDE_ASM("ai/boarder", _$_12cBumpControl);
 
 INCLUDE_ASM("ai/boarder", __tf12cVoidControl);
 
-INCLUDE_ASM("ai/boarder", func_001223E0);
+INCLUDE_ASM("ai/boarder", _$_12cVoidControl);
 
 INCLUDE_ASM("ai/boarder", __tf21cWipeOutRecoverMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122520);
+INCLUDE_ASM("ai/boarder", _$_21cWipeOutRecoverMotion);
 
 INCLUDE_ASM("ai/boarder", __tf14cWipeOutMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122660);
+INCLUDE_ASM("ai/boarder", _$_14cWipeOutMotion);
 
 INCLUDE_ASM("ai/boarder", __tf13cStaticMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122798);
+INCLUDE_ASM("ai/boarder", _$_13cStaticMotion);
 
 INCLUDE_ASM("ai/boarder", __tf16cRailSlideMotion);
 
-INCLUDE_ASM("ai/boarder", func_001228D8);
+INCLUDE_ASM("ai/boarder", _$_16cRailSlideMotion);
 
 INCLUDE_ASM("ai/boarder", __tf13cGroundMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122A18);
+INCLUDE_ASM("ai/boarder", _$_13cGroundMotion);
 
 INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122B58);
+INCLUDE_ASM("ai/boarder", _$_10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122C38);
 

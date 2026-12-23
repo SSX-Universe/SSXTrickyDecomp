@@ -41,11 +41,11 @@ INCLUDE_ASM("ai/boarderrender", func_00135258);
 
 INCLUDE_ASM("ai/boarderrender", func_00135268__13cAIUnknown3E0P8cBoarder);
 
-INCLUDE_ASM("ai/boarderrender", func_00135278);
+INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 
-INCLUDE_ASM("ai/boarderrender", func_001355C8);
+INCLUDE_ASM("ai/boarderrender", _$_14cBoarderRender);
 
-INCLUDE_ASM("ai/boarderrender", func_001356F8);
+INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 
 INCLUDE_ASM("ai/boarderrender", func_00135EB8);
 
