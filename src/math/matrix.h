@@ -175,6 +175,11 @@ struct __attribute__((aligned(16))) t4Matrix {
         return axis;
     }
 
+    // SSX 3's rotations. In line in func_00202B00 (setRotation, rotate) and func_00205E98 (setRotation, preRotate).
+    void setRotation(const t4Vector& axis, float angle);
+    void rotate(const t4Vector& axis, float angle);
+    void preRotate(const t4Vector& axis, float angle); // keeps the translation
+
     // The translation, by value (SSX 3's; in line in cPS2GraphicsMan::RenderModel).
     t4Vector getOffset() const
     {
