@@ -95,7 +95,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8__8cBoarder);
 bool cBoarder::func_00128AE8()
 {
     tIntersectInfo info;
-    t4Vector start = Unknown140 + (Unknown464->Unknown60 * Unknown244.Vector.X) * Unknown330;
+    t4Vector start = Unknown140 + (Unknown464->Unknown60 * Unknown244.X) * Unknown330;
     t4Vector above = start + -100.0f * Unknown2A0;
     t4Vector below = start + 200.0f * Unknown2A0;
     cWorldLine line(above, below, 0.5f, kIntPrecision_High);
@@ -302,16 +302,16 @@ void cBoarder::func_00129628()
 {
     setRotation(Unknown4AA0, reinterpret_cast<const tquat&>(Unknown170));
     t4Matrix& matrix = Unknown4AA0;
-    if (Unknown214.Vector.X != 0.0f && Unknown424 != 3) {
+    if (Unknown214.X != 0.0f && Unknown424 != 3) {
         if (Unknown420 == 2) {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 1.13446403f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 1.13446403f);
         } else if (Unknown420 == 0) {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 0.87266463f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 0.87266463f);
         } else {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 0.87266463f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 0.87266463f);
         }
     }
-    setRow(matrix, 3, Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.Vector.X * Unknown330);
+    setRow(matrix, 3, Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * Unknown330);
     if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
         float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C)->getMiddle().Vector.Z;
         matrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));

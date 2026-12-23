@@ -195,7 +195,6 @@ public:
     void func_0015F050();
 
     void func_0015F020();
-    void func_0015F050();
     void func_0015EF98(int id);
     int func_0015EEC0(int layer);
     void func_0015EEF8(float delta);
@@ -317,7 +316,6 @@ public:
     void func_00126E30();
     void func_00126FC0();
     void func_00127298();
-    int func_001272E8(bool arg1, int arg2);
     void func_00127918(float x, float y);
     void func_00127D08();
     void func_00127E80();
