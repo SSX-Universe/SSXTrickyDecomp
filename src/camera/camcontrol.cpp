@@ -85,8 +85,8 @@ const char* func_00178330()
     case 4:
         return "merqury";
     case 6:
-        return "pipedrea";
     case 9:
+        return "pipedrea";
     case 10:
         return "trick";
     case 0:
