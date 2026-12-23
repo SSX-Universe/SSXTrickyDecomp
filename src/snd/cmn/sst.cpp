@@ -286,7 +286,7 @@ int SNDSTRMI_parsechunk(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_isheld);
 #ifdef SKIP_ASM
-// 76.7%, see doc/problematic_functions.md
+// 81.3%, see doc/problematic_functions.md
 // Whether the request being parsed has to wait: until its hold time is buffered, or the file stream has nothing to add.
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
 {
@@ -392,7 +392,7 @@ int SNDSTRMI_numcreated(void)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 #ifdef SKIP_ASM
-// 82.1%, see doc/problematic_functions.md
+// 83.4%, see doc/problematic_functions.md
 // Creates a stream in a buffer that holds the stream, its requests, the packet player and, unless it reads from a file
 // stream's tap, a file stream of its own. Returns its handle; negative when that fails.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap)
@@ -451,7 +451,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_queue);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
+// 96.9%, see doc/problematic_functions.md
 // Queues a file (type 0), a block of memory (1) or a file stream's request (2, its id in offset) on a stream. Returns
 // the request's handle; negative when that fails.
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type)

@@ -304,7 +304,9 @@ struct SNDSTREAMREQUEST {
 };
 
 // A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
-// Unknown16 and Unknown17 aren't in it: the server changes them, and retail reloads them on every pass of a loop.
+// It lacks Unknown15, Unknown16 and Unknown17. The server changes the last two, and retail reloads them on every pass of
+// a loop. Unknown15's two readers, SNDSTRMI_isheld and SNDSTRMI_queue, load it with lbu and a shift, not with lb: the
+// compiler does that only for a volatile signed char.
 struct SNDSTREAMCHANNEL {
     /* 0x000 */ SNDSTREAMREQUEST* Unknown00;       // the requests, in the order they play
     /* 0x004 */ int streamhandle;                  // the file stream, or its tap
@@ -312,7 +314,7 @@ struct SNDSTREAMCHANNEL {
     /* 0x00C */ volatile int packetinstancehandle; // the packet player
     /* 0x010 */ volatile int lastsndrequesthandle;
     /* 0x014 */ volatile signed char state;     // 1 playing, 2 waiting to restart with a new format
-    /* 0x015 */ signed char Unknown15;          // how many requests there is room for
+    /* 0x015 */ volatile signed char Unknown15; // how many requests there is room for
     /* 0x016 */ volatile signed char Unknown16; // how many there are
     /* 0x017 */ volatile signed char Unknown17; // the index of the one being parsed
     /* 0x018 */ volatile signed char fromtap;   // the file stream isn't this one's to destroy
