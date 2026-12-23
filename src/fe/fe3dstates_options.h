@@ -32,11 +32,11 @@ extern tFE3DStateOptionsLayout D_003482C8[];
 extern tFE3DStateOptionsLayout D_00348338[];
 extern tFE3DStateOptionsLayout D_00348258[];
 
-// The screen's table of entries (12 bytes each); the first two words are widgets (the second one a group) or zero.
+// The screen's table of pages (12 bytes each): the text id of the title, the menu and the group that holds both.
 struct tFE3DStateOptionsEntry {
-    /* 0x0 */ cFE3DMenu* Unknown0;
-    /* 0x4 */ cFE3DWGroup* Unknown4;
-    /* 0x8 */ cFE3DWidget* Unknown8; // the last entry holds the left arrow of the selected item
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ cFE3DMenu* Unknown4;
+    /* 0x8 */ cFE3DWGroup* Unknown8;
 };
 
 void func_00262608(tFE3DUnknown70* manager);
@@ -49,6 +49,7 @@ void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
+extern const float D_003AE520; // the scale of the menu text
 extern int D_003481D0[];
 extern int D_003481E8[];
 extern int D_00348238[];
@@ -79,6 +80,7 @@ public:
     cFE3DStateOptions();
     ~cFE3DStateOptions() {}
     virtual cFE3DState* func_002764A0();
+    virtual void func_00276460();
     virtual void func_002717E8();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274F18();
@@ -101,7 +103,12 @@ public:
     void func_0029F508();
     void func_0029F5F0();
     void func_0029F720();
+    void func_0029FB70();
+    void func_002A36E8();
+    void func_002A53D0();
+    void func_002A7FD8();
     void func_002A8380();
+    void func_002A8520();
     void func_002A9720(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002A9848(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next);
@@ -111,8 +118,8 @@ public:
 
     /* 0x54 */ tFE3DStateOptionsSettings Unknown54;
     /* 0x78 */ int Unknown78;
-    /* 0x7C */ int Unknown7C;
-    /* 0x80 */ tFE3DStateOptionsEntry Unknown80[5];
+    /* 0x7C */ tFE3DStateOptionsEntry Unknown7C[5];
+    /* 0xB8 */ cFE3DWidget* UnknownB8; // the left arrow
     /* 0xBC */ cFE3DWidget* UnknownBC; // the right arrow
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };

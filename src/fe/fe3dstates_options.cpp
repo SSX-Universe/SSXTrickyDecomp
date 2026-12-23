@@ -5,6 +5,7 @@
 #endif
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
+#include "_Unknown/tu_00268940.h"
 #include "render/ps2graphicsman.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
@@ -19,8 +20,8 @@ cFE3DStateOptions::cFE3DStateOptions()
 {
     Unknown18 = 0;
     for (int i = 0; i < 5; i++) {
-        Unknown80[i].Unknown0 = 0;
-        Unknown80[i].Unknown4 = 0;
+        Unknown7C[i].Unknown4 = 0;
+        Unknown7C[i].Unknown8 = 0;
     }
 }
 #endif
@@ -30,7 +31,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029E988__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029E988()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[0].Unknown0->List;
+    cList* items = &Unknown7C[0].Unknown4->List;
     settings->Unknown18 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Unknown1C = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Levels[0] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->Unknown160;
@@ -47,7 +48,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EA90__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029EA90()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[0].Unknown0->List;
+    cList* items = &Unknown7C[0].Unknown4->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Unknown18);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Unknown1C);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->func_002B3950(settings->Levels[0]);
@@ -64,7 +65,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EBC0__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029EBC0()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[1].Unknown0->List;
+    cList* items = &Unknown7C[1].Unknown4->List;
     settings->Values[0] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Values[2] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Values[1] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->Unknown140->func_002ABEC0();
@@ -77,7 +78,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EC70__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029EC70()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[1].Unknown0->List;
+    cList* items = &Unknown7C[1].Unknown4->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Values[0]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->unknownSlot43(settings->Values[2]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Values[1]);
@@ -90,7 +91,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029ED50__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029ED50()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[2].Unknown0->List;
+    cList* items = &Unknown7C[2].Unknown4->List;
     settings->Values[1] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Values[2] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->Unknown140->func_002ABEC0();
     settings->Values[3] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->Unknown140->func_002ABEC0();
@@ -106,7 +107,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EE30__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029EE30()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
-    cList* items = &Unknown80[2].Unknown0->List;
+    cList* items = &Unknown7C[2].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(settings->Values[1]);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(settings->Values[2]);
     static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(settings->Values[3]);
@@ -120,7 +121,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EF50__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029EF50()
 {
-    cList* items = &Unknown80[0].Unknown0->List;
+    cList* items = &Unknown7C[0].Unknown4->List;
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(object->unknownSlot37());
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(object->unknownSlot39());
@@ -143,7 +144,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F178__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029F178()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
-    cList* items = &Unknown80[0].Unknown0->List;
+    cList* items = &Unknown7C[0].Unknown4->List;
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     switch (menu->Unknown140->ID) {
@@ -197,7 +198,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F430__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029F430()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
-    cList* items = &Unknown80[1].Unknown0->List;
+    cList* items = &Unknown7C[1].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1670);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown1674);
     static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown1684);
@@ -210,7 +211,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F508__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029F508()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
-    cList* items = &Unknown80[1].Unknown0->List;
+    cList* items = &Unknown7C[1].Unknown4->List;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     if (menu->Unknown140->ID == 5) {
@@ -245,7 +246,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029F5F0()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
-    cList* items = &Unknown80[2].Unknown0->List;
+    cList* items = &Unknown7C[2].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1678);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown167C);
     static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown169C == 0);
@@ -260,7 +261,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029F720()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
-    cList* items = &Unknown80[2].Unknown0->List;
+    cList* items = &Unknown7C[2].Unknown4->List;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -337,19 +338,48 @@ void cFE3DStateOptions::func_0029FB40()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70);
+INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70__17cFE3DStateOptions);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0__17cFE3DStateOptions);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A7FD8()
+{
+    cFE3DMenu* menu = Unknown7C[3].Unknown4;
+    menu->Unknown154 = 0;
+    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    item->ID = 0;
+    item->func_002B15E8(0xDE);
+    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    menu->unknownSlot40(item);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    item->ID = 1;
+    item->func_002B15E8(0xC6);
+    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    menu->unknownSlot40(item);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    item->ID = 2;
+    item->func_002B15E8(0xC7);
+    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    menu->unknownSlot40(item);
+    menu->unknownSlot39();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A8380__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_002A8380()
 {
-    cFE3DMenu* menu = Unknown80[4].Unknown0;
+    cFE3DMenu* menu = Unknown7C[4].Unknown4;
     cFE3DScrollingText* text = new ("f3crdts", 0)
         cFE3DScrollingText(this, menu, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
     text->func_002B2710(0x85F);
@@ -360,13 +390,117 @@ void cFE3DStateOptions::func_002A8380()
     menu->unknownSlot40(text);
     menu->unknownSlot39();
     menu->Unknown110[2] = -1;
-    Unknown80[4].Unknown4->unknownSlot3(0);
+    Unknown7C[4].Unknown8->unknownSlot3(0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A8520);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A8520__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A8520()
+{
+    cFE3DIcon* icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
+    icon->func_002ADF18();
+    icon->unknownSlot38(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
+    icon->Unknown70 = 1;
+    icon->unknownSlot4(0);
+    UnknownB8 = icon;
+    func_002763F0(icon);
+    icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
+    icon->func_002ADF30();
+    icon->unknownSlot38(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
+    icon->Unknown70 = 1;
+    icon->unknownSlot4(0);
+    UnknownBC = icon;
+    func_002763F0(icon);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A8A30);
+INCLUDE_ASM("fe/fe3dstates_options", func_00276460__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_00276460()
+{
+    func_00274278(450.0f, 0xDA5, 0xA);
+    Unknown38->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    func_002A8520();
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    Unknown7C[0].Unknown0 = 0xE18;
+    Unknown7C[1].Unknown0 = 0xB0;
+    Unknown7C[2].Unknown0 = 0xBA;
+    Unknown7C[3].Unknown0 = 0xCC;
+    Unknown7C[4].Unknown0 = 0xB4;
+    menu->Unknown110[5] = -1;
+    menu->Unknown110[4] = -1;
+    for (int i = 0; i < 5; i++) {
+        cFE3DWSingleLineText* item = new ("f3stopname", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(Unknown7C[i].Unknown0);
+        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->ID = i;
+        menu->unknownSlot40(item);
+
+        cFE3DWGroup* group = new ("f3stopwgrp", 0) cFE3DWGroup(this, 0);
+        cFE3DWSingleLineText* title = new ("controller options title", 0x10)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(group), D_00337C58->Unknown5C);
+        title->func_002B15E8(Unknown7C[i].Unknown0);
+        t4Vector size;
+        title->unknownSlot37(&size);
+        title->func_002ACB70(320.0f - size.Vector.X * 0.5f, 60.0f, 0.0f, 1.0f);
+        group->func_002762E0(title);
+        group->ID = i;
+        group->Unknown70 = 1;
+        Unknown7C[i].Unknown8 = group;
+        group->unknownSlot4(0);
+        Unknown7C[i].Unknown4 = new ("f3stopmnu", 0) cFE3DMenu(this, group, 1, 2, 0);
+        Unknown7C[i].Unknown4->Unknown110[4] = -1;
+        Unknown7C[i].Unknown4->Unknown110[5] = -1;
+        if (i == 3) {
+            Unknown7C[3].Unknown4->Unknown154 = 0;
+        }
+        Unknown7C[i].Unknown4->Unknown158 = 1;
+        group->func_002762E0(Unknown7C[i].Unknown4);
+        group->unknownSlot3(1);
+        static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(group);
+    }
+    func_0029FB70();
+    func_002A36E8();
+    func_002A53D0();
+    func_002A7FD8();
+    func_002A8380();
+    for (int i = 0; i < 5; i++) {
+        t3Vector low;
+        t3Vector high;
+        t4Vector size;
+        t4Vector boxSize;
+        Unknown7C[i].Unknown4->unknownSlot37(&size);
+        Unknown40->unknownSlot36(&low, &high);
+        float y = high.Vector.Y - low.Vector.Y;
+        Unknown38->unknownSlot37(&boxSize);
+        y -= 70.0f;
+        float height = 450.0f - static_cast<cFE3DDialog*>(Unknown38)->Unknown154;
+        if (Unknown7C[i].Unknown4) {
+            float x = 320.0f;
+            y += (height - size.Vector.Y) * 0.5f;
+            Unknown7C[i].Unknown4->Unknown15C = 6.0f;
+            if (i == 3) {
+                x -= size.Vector.X * 0.5f;
+            } else if (i == 4) {
+                y = 105.0f;
+            } else if (i == 1) {
+                y = 290.0f;
+                Unknown7C[1].Unknown4->Unknown15C = 2.0f;
+            }
+            Unknown7C[i].Unknown4->unknownSlot13(t4Vector(x, y, 0.0f, 0.0f));
+            Unknown7C[i].Unknown4->unknownSlot39();
+        }
+        Unknown7C[i].Unknown8->unknownSlot4(0);
+    }
+    func_002742E8();
+    Unknown20 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002717E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -374,8 +508,8 @@ void cFE3DStateOptions::func_002717E8()
 {
     cFE3DState::func_002717E8();
     for (int i = 0; i < 5; i++) {
-        Unknown80[i].Unknown0 = 0;
-        Unknown80[i].Unknown4 = 0;
+        Unknown7C[i].Unknown4 = 0;
+        Unknown7C[i].Unknown8 = 0;
     }
 }
 #endif
@@ -387,7 +521,7 @@ void cFE3DStateOptions::func_00274DF0(cFE3DState* other)
     if (D_00337C58->Unknown734->Unknown06 == 0) {
         cFE3DState::func_00274DF0(other);
         if (Unknown78 != -1) {
-            Unknown80[Unknown78].Unknown4->unknownSlot4(1);
+            Unknown7C[Unknown78].Unknown8->unknownSlot4(1);
         }
         func_0029FB40();
         if (other->func_00276430() == 0xD) {
@@ -395,7 +529,7 @@ void cFE3DStateOptions::func_00274DF0(cFE3DState* other)
         } else {
             func_00262608(&D_00337C58->Unknown734->Unknown70);
         }
-        func_002A9350(Unknown80[1].Unknown0->Unknown140);
+        func_002A9350(Unknown7C[1].Unknown4->Unknown140);
     }
 }
 #endif
@@ -406,7 +540,7 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
 {
     cFE3DStateOptionsItem* item = 0;
     int value = selection->ID;
-    cFE3DMenu* menu = Unknown80[1].Unknown0;
+    cFE3DMenu* menu = Unknown7C[1].Unknown4;
     if (value == 0xABCD1234) {
         return;
     }
@@ -632,7 +766,7 @@ cFE3DState* cFE3DStateOptions::func_002764A0()
     }
     int second = 0;
     int first = 0;
-    switch (Unknown80[3].Unknown0->Unknown140->ID) {
+    switch (Unknown7C[3].Unknown4->Unknown140->ID) {
     case 0:
         second = 1; // and the first too
     case 1:
@@ -655,23 +789,23 @@ void cFE3DStateOptions::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
         if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot17()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
             setMenuArrows(menu, 0, 0);
-            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownB8->unknownSlot4(0);
             UnknownBC->unknownSlot4(0);
         } else if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot23()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
             setBarArrows(bar, 0, 0);
-            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownB8->unknownSlot4(0);
             UnknownBC->unknownSlot4(0);
         }
     }
     if (next && next->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(next)->Unknown114) {
         if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot17()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
-            setMenuArrows(menu, Unknown80[4].Unknown8, UnknownBC);
+            setMenuArrows(menu, UnknownB8, UnknownBC);
             menu->func_0026D8C8();
         } else if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot23()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
-            setBarArrows(bar, Unknown80[4].Unknown8, UnknownBC);
+            setBarArrows(bar, UnknownB8, UnknownBC);
             bar->func_002AE3C0();
         }
     }
@@ -758,7 +892,7 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
 {
     if (Unknown78 == -1) {
         Unknown78 = widget->ID;
-        cFE3DMenu* menu = Unknown80[Unknown78].Unknown0;
+        cFE3DMenu* menu = Unknown7C[Unknown78].Unknown4;
         func_00275468(menu);
         switch (Unknown78) {
         case 0:
@@ -780,7 +914,7 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
             func_0029ED50();
             break;
         case 4:
-            Unknown80[4].Unknown4->unknownSlot3(1);
+            Unknown7C[4].Unknown8->unknownSlot3(1);
             func_002626B0(&D_00337C58->Unknown734->Unknown70);
             static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(0);
             break;
@@ -789,7 +923,7 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
             break;
         }
         Unknown3C->unknownSlot4(0);
-        Unknown80[Unknown78].Unknown4->unknownSlot4(1);
+        Unknown7C[Unknown78].Unknown8->unknownSlot4(1);
     } else if (Unknown78 == 3) {
         func_002749F0();
         func_00274BE0();
@@ -812,19 +946,19 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
                 cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
                 menu->Unknown148 = 0;
                 menu->Unknown14C = 0;
-                Unknown80[4].Unknown8->unknownSlot4(0);
+                UnknownB8->unknownSlot4(0);
                 UnknownBC->unknownSlot4(0);
             } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110->unknownSlot23()) {
                 cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110);
                 bar->Unknown188 = 0;
                 bar->Unknown18C = 0;
-                Unknown80[4].Unknown8->unknownSlot4(0);
+                UnknownB8->unknownSlot4(0);
                 UnknownBC->unknownSlot4(0);
             }
         }
         if (Unknown78 != -1) {
             func_002763D8()->unknownSlot4(1);
-            Unknown80[Unknown78].Unknown4->unknownSlot4(0);
+            Unknown7C[Unknown78].Unknown8->unknownSlot4(0);
         }
         Unknown78 = -1;
         func_00275468(func_002763D8());
@@ -853,7 +987,7 @@ void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
         func_0029F720();
         break;
     case 4:
-        Unknown80[4].Unknown4->unknownSlot3(0);
+        Unknown7C[4].Unknown8->unknownSlot3(0);
         static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(0);
         break;
     case 3:
@@ -864,19 +998,19 @@ void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
             menu->Unknown148 = 0;
             menu->Unknown14C = 0;
-            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownB8->unknownSlot4(0);
             UnknownBC->unknownSlot4(0);
         } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114 && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114->unknownSlot23()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114);
             bar->Unknown188 = 0;
             bar->Unknown18C = 0;
-            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownB8->unknownSlot4(0);
             UnknownBC->unknownSlot4(0);
         }
     }
     if (Unknown78 != -1) {
         func_002763D8()->unknownSlot4(1);
-        Unknown80[Unknown78].Unknown4->unknownSlot4(0);
+        Unknown7C[Unknown78].Unknown8->unknownSlot4(0);
         D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x24);
     }
     Unknown78 = -1;
@@ -890,13 +1024,13 @@ void cFE3DStateOptions::func_00274F18()
 {
     cFE3DState::func_00274F18();
     for (int i = 0; i < 5; i++) {
-        cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown80[i].Unknown4->List.getByIndex(0));
+        cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown7C[i].Unknown8->List.getByIndex(0));
         t4Vector size;
         widget->unknownSlot37(&size);
         widget->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, widget->Unknown80.Vector.Y, 0.0f, 1.0f));
     }
     func_002A9488();
-    cFE3DMenu* menu = Unknown80[3].Unknown0;
+    cFE3DMenu* menu = Unknown7C[3].Unknown4;
     t3Vector low;
     t3Vector high;
     menu->unknownSlot36(&low, &high);
