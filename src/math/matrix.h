@@ -156,6 +156,9 @@ struct __attribute__((aligned(16))) t4Matrix {
 
 // A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w. SSX 3's loads the vector before the
 // matrix; all of Tricky's load it after.
+// As in SSX 3, the compiler only gets the matrix's address, so it isn't told that the asm reads the matrix: check a
+// caller that fills a local matrix just before. An "m"(m) input would tell it, but costs cPS2GraphicsMan's
+// DrawString3D functions their match.
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
@@ -170,7 +173,7 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
         "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
         "sqc2 $vf12, %0"
         : "=m"(result)
-        : "r"(&m), "o"(v), "m"(m)); // "m"(m): the asm reads the matrix through the pointer
+        : "r"(&m), "o"(v));
     return result;
 }
 
