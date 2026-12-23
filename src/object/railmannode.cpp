@@ -3929,3 +3929,5 @@ unsigned int D_0031D478[8] = { 256, 0, 50, 100, 200, 100, 50, 0 };
 int D_0031D498[6] = { 0 };
 cRailManNode* cRailManNode::ActiveNode = 0;
 tMaterialRecord D_0031D4B8[16] = { { 0 } };
+
+tUVScrollModelUse D_0031D938[128] = { { 0 } };

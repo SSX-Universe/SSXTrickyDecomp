@@ -200,3 +200,6 @@ INCLUDE_RODATA("sound/monitor", D_0039FE68);
 INCLUDE_ASM("sound/monitor", __tf8cMonitor);
 
 INCLUDE_ASM("sound/monitor", func_00222F48__FPv);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+cMonitor* D_00343128 = 0;

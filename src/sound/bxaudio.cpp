@@ -4030,3 +4030,31 @@ void func_0021E860(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sound/bxaudio.h"
+
+extern const char D_0039E988[];
+extern const char D_0039E9A0[];
+extern const char D_0039E9B8[];
+extern const char D_0039E9D8[];
+extern const char D_0039E9F0[];
+extern const char D_0039EA08[];
+extern const char D_0039EA20[];
+cBXAudio* D_00343050 = 0;
+float D_00343054 = 1.0f;
+float D_00343058 = 1.0f;
+float D_0034305C = 1.0f;
+float D_00343060 = 1.0f;
+float D_00343064 = 1.0f;
+float D_00343068 = 1.0f;
+float D_0034306C = 0.75f;
+const char* D_00343070 = D_0039E988;
+const char* D_00343074 = D_0039E9A0;
+const char* D_00343078 = D_0039E9B8;
+const char* D_0034307C = D_0039E9D8;
+const char* D_00343080 = D_0039E9F0;
+const char* D_00343084 = D_0039EA08;
+const char* D_00343088 = D_0039EA20;
+int D_0034308C = 0;
+int D_00343090 = 0;
