@@ -26,9 +26,9 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "string.h"
 #endif
 
-int func_002FD260(const char* text);
 void func_0017C1D0(void* text);
 void func_0023BE28();
 void func_0017BDF0();

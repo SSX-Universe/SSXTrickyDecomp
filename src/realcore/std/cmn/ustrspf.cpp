@@ -2,8 +2,8 @@
 
 #ifdef SKIP_ASM
 #include "ustr.h"
+#include "string.h"
 
-int func_002FD260(const char* text); // strlen
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", format_uint);
