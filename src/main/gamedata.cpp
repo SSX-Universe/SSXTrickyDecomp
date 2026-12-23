@@ -697,7 +697,6 @@ int tAIUnknownTable::func_00164368(int id)
 
 INCLUDE_ASM("main/gamedata", func_00164398__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00164398(int id, int stat)
 {
     int index = func_00166550(id);
@@ -718,7 +717,6 @@ int tAIUnknownTable::func_00164398(int id, int stat)
 
 INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 int tAIUnknownTable::func_001644E8(int id, int stat)
 {
     int index = func_00166550(id);

@@ -25,11 +25,17 @@ extern int D_003794B8[][6][5];
 extern int D_00379180[];
 extern int D_003791D0[][2];
 
-// Descriptive name: used by the two functions that blend by the direction of a pair of rider values.
+// Descriptive name: used by the two functions that blend by the direction of a pair of rider values. bracket of
+// math/eamath.h has other branches: with it both get worse.
 static inline float clamp(float value, float low, float high)
 {
     return value < low ? low : (value > high ? high : value);
 }
+
+// Descriptive names: the first sequence of a layer, and the node that ends it. Inlined in retail: written in place,
+// func_0015F700 drops to 93.6%, because the layer and the output pointer swap registers.
+static inline cSkelSequence* getHead(tSkelSequenceList* list) { return list->Head.Next; }
+static inline cSkelSequence* getTail(tSkelSequenceList* list) { return &list->Tail; }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
@@ -225,14 +231,13 @@ void cAIUnknown46C0::func_0015F5B8(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F700__14cAIUnknown46C0);
 #ifdef SKIP_ASM
-// 93.6%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F700()
 {
     cBoarderSequence* ended[12];
     int count = 0;
     for (int i = 0; i < 3; i++) {
-        cSkelSequence* end = &(Layers + i)->Tail;
-        for (cSkelSequence* node = (Layers + i)->Head.Next; node != end; node = node->Next) {
+        cSkelSequence* end = getTail(&Layers[i]);
+        for (cSkelSequence* node = getHead(&Layers[i]); node != end; node = node->Next) {
             if (node->Unknown24) {
                 ended[count++] = static_cast<cBoarderSequence*>(node);
             }
@@ -246,18 +251,18 @@ void cAIUnknown46C0::func_0015F700()
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F7C8__14cAIUnknown46C0);
 #ifdef SKIP_ASM
-// 87.3%, see doc/problematic_functions.md
+// 94.4%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F7C8()
 {
     cBoarderSequence* sequences[12];
+    cBoarderSequence* sequence;
     int count = 0;
-    cBoarderSequence** next = sequences;
     for (int i = 0; i < 3; i++) {
-        cSkelSequence* end = &(Layers + i)->Tail;
-        for (cSkelSequence* node = (Layers + i)->Head.Next; node != end; node = node->Next) {
-            if (node->Unknown08 > 0.0f) {
-                *next++ = static_cast<cBoarderSequence*>(node);
-                count++;
+        cSkelSequence* end = getTail(&Layers[i]);
+        for (sequence = static_cast<cBoarderSequence*>(getHead(&Layers[i])); sequence != end;
+             sequence = static_cast<cBoarderSequence*>(sequence->Next)) {
+            if (sequence->Unknown08 > 0.0f) {
+                sequences[count++] = sequence;
             }
         }
     }
@@ -266,7 +271,7 @@ void cAIUnknown46C0::func_0015F7C8()
         int id = skeleton->Unknown384;
         skeleton->func_00202868();
         for (int j = 0; j < count; j++) {
-            cBoarderSequence* sequence = sequences[j];
+            sequence = sequences[j];
             for (int k = 0; k < sequence->Count; k++) {
                 tSequenceAnim* anim = sequence->Animations[k];
                 if (sequence->Weights[k] != 0.0f) {
@@ -458,7 +463,7 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
+// 96.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown27C;
@@ -492,7 +497,7 @@ void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
     }
     float length = EA::Math::fSqrt(y * y + x * x);
     length = clamp(length, 0.0f, 1.0f);
-    float weight = fabsf(rest) * 0.63661977f;
+    float weight = EA::Math::fAbs(rest) * 0.63661977f;
     sequence->Count = 2;
     sequence->Weights[0] = weight;
     sequence->Weights[1] = 1.0f - weight;
@@ -521,13 +526,12 @@ void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
 {
     float x = Unknown24->Unknown268.Vector.X;
-    float lengthX = fabsf(x);
+    float lengthX = EA::Math::fAbs(x);
     float y = Unknown24->Unknown1FC.Vector.X;
-    float lengthY = fabsf(y);
+    float lengthY = EA::Math::fAbs(y);
     float blend = Unknown24->Unknown208.Vector.X;
     int style = Unknown24->Unknown420;
     if (Unknown24->Unknown1B4) {
@@ -612,7 +616,7 @@ void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
+// 97.7%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown220.Vector.X;
@@ -667,7 +671,7 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
     }
     float length = EA::Math::fSqrt(y * y + x * x);
     length = clamp(length, 0.0f, 1.0f);
-    float weight = fabsf(rest) * 1.2732395f;
+    float weight = EA::Math::fAbs(rest) * 1.2732395f;
     sequence->Frames[0] = length * (sequence->Animations[0]->Frames->Count - 1);
     sequence->Weights[0] = blend * weight;
     sequence->Frames[1] = length * (sequence->Animations[1]->Frames->Count - 1);
@@ -681,18 +685,17 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
+// 96.2%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
 {
-    cBoarder* rider = Unknown24;
-    float weight = rider->Unknown208.Vector.X;
-    float speed = rider->Unknown214.Vector.X;
-    float amount = fabsf(speed);
+    float weight = Unknown24->Unknown208.Vector.X;
+    float speed = Unknown24->Unknown214.Vector.X;
+    float amount = EA::Math::fAbs(speed);
+    int style = Unknown24->Unknown420;
+    int kind = Unknown24->Unknown1DC;
     sequence->Count = 2;
     sequence->Weights[0] = 1.0f - weight;
     sequence->Weights[1] = weight;
-    int style = rider->Unknown420;
-    int kind = rider->Unknown1DC;
     if (amount == 0.0f || kind == 1 || kind == 2) {
         sequence->func_00159BB8(0, D_003794B8[style][4][kind]);
         sequence->func_00159BB8(1, D_003794B8[style][5][kind]);
