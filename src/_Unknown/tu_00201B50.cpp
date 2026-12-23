@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00201B50", __22cWipeOutRecoverControl);
+INCLUDE_ASM("_Unknown/tu_00201B50", __13cAsyncBdrLoad);
 
-INCLUDE_ASM("_Unknown/tu_00201B50", _$_22cWipeOutRecoverControl);
+INCLUDE_ASM("_Unknown/tu_00201B50", _$_13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_00201C10);
 
