@@ -3,35 +3,52 @@
 
 #include "intersect/worldinttypes.h"
 
+// A box between two corners (SSX 3 and PSP name). Size 0x20.
+struct tBoundBox {
+    /* 0x00 */ t4Vector MinPoint;
+    /* 0x10 */ t4Vector MaxPoint;
+};
+
 // One of a boarder's collision spheres. Size 0x20.
 struct tBoarderSphere {
+    tBoarderSphere() {}
+
     /* 0x00 */ t4Vector Center;
-    /* 0x10 */ float Unknown10[4];
+    /* 0x10 */ float Radius;
+    /* 0x14 */ int Unknown14[3];
 };
 
 // The collision spheres of a boarder (SSX 3's cRiderSphereTree under Tricky's rename; the class has no RTTI, so the
-// name is a guess). Size 0x270. Only what decompiled code uses is declared.
+// name is a guess). Size 0x270.
 class cBoarderSphereTree {
 public:
     cBoarderSphereTree();
+    cBoarderSphereTree(const cBoarderSphereTree& other);
     ~cBoarderSphereTree();
-    void func_00236050(float value);
-    void func_00236128(t4Matrix* matrices);
-    cBoarderSphereTree& operator=(const cBoarderSphereTree& tree);
+    cBoarderSphereTree& operator=(const cBoarderSphereTree& other);
+    void func_00236050(float size);
+    void func_00236128(t4Matrix* bones);
+    void Update();
+    void ApplyOffset(const t4Vector& offset);
     void ApplyTransform(const t4Matrix& matrix);
+    void GetBoundBox(tBoundBox& box) const; // around every sphere
+    void GetMaskBoundBox(t4Vector& min, t4Vector& max) const; // around the active spheres
+    bool IsRiderCollision(const cBoarderSphereTree& other, t4Vector& direction, t4Vector& position);
     // Tests against the active spheres; they fill in the overlap and the contact position (SSX 3 names).
-    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                        t4Vector& overlap, t4Vector& position);
-    bool func_00237480(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                       t4Vector& overlap, t4Vector& position);
-    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                              t4Vector& overlap, t4Vector& position);
-    bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& overlap, t4Vector& position);
+    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
+                        t4Vector& ipos);
+    bool func_00237480(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
+                       t4Vector& ipos);
+    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                              t4Vector& overlap, t4Vector& ipos);
+    bool IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& ipos);
+    bool func_002387D8(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& position);
+    void Draw() const;
 
-    /* 0x00 */ t4Matrix* Unknown00; // the matrices the spheres follow
-    /* 0x04 */ char Unknown04[0x1C];
+    /* 0x00 */ const t4Matrix* Bones;
+    /* 0x10 */ t4Vector boundCen;
     /* 0x20 */ float boundRad;
-    /* 0x24 */ int Unknown24;
+    /* 0x24 */ unsigned int sphMask; // a bit for each active sphere
     /* 0x28 */ int Count;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ tBoarderSphere Spheres[18];
