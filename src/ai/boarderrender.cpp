@@ -1173,7 +1173,6 @@ void cBoarderRender::func_00136370()
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::func_001364D0()
 {
@@ -1209,14 +1208,14 @@ void cBoarderHandler::func_001364D0()
     }
     t4Vector min;
     t4Vector max;
-    min.Vector.X = position.Vector.X - radius;
-    min.Vector.Y = position.Vector.Y - radius;
-    min.Vector.Z = position.Vector.Z + -50.0f;
-    min.Vector.W = 1.0f;
-    max.Vector.X = position.Vector.X + radius;
-    max.Vector.Y = position.Vector.Y + radius;
-    max.Vector.Z = position.Vector.Z + 150.0f;
-    max.Vector.W = 1.0f;
+    min.x() = position.x() - radius;
+    min.y() = position.y() - radius;
+    min.z() = position.z() + -50.0f;
+    min.w() = 1.0f;
+    max.x() = position.x() + radius;
+    max.y() = position.y() + radius;
+    max.z() = position.z() + 150.0f;
+    max.w() = 1.0f;
     if (graphics->func_001E1B10(min, max) == 1) {
         return;
     }
@@ -1252,8 +1251,7 @@ void cBoarderHandler::func_001364D0()
     if (D_00337C58->Unknown730) {
         if (!Unknown004) {
             Unknown004 = 1;
-            cBoarder* rider = this;
-            t4Matrix* bones = rider->Unknown79C.Unknown3CF8[0] ? rider->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+            t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
             t3Vector middle;
             t3Vector light;
             {
@@ -1265,15 +1263,15 @@ void cBoarderHandler::func_001364D0()
             light.Vector.X = 0.0f;
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
-            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(rider->Unknown1A0), light,
-                                                  rider->Unknown4AE0, rider->Unknown5760.Rows);
-            unsigned char previous = graphics->func_001E9448();
+            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Unknown1A0), light,
+                                                  Unknown4AE0, Unknown5760.Rows);
+            int previous = graphics->func_001E9448();
             graphics->func_001E9458(1);
             graphics->func_001E9478(2, 0, 0.08f);
             graphics->func_001E94E8(1);
             graphics->func_001E9418(0);
-            graphics->LockFrameToTexture(Unknown008->mLockTexture);
-            graphics->ShadowClearLockTexture(Unknown008->mLockTexture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+            graphics->LockFrameToTexture(Unknown008->GetShadowLockTID());
+            graphics->ShadowClearLockTexture(Unknown008->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
             if (Unknown424 == 2) {
                 height = Unknown1BC >= 0.0f ? 0.0f : Unknown1BC < -5.0f ? -5.0f : Unknown1BC;
