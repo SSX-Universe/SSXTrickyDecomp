@@ -280,7 +280,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 26CC58-26CDC8 | `fe/fe3danim` (end) | class or vtable | `cFE3DGeometry`'s functions (0x26CD48 here) lie on both sides and nowhere else | - |
 | 26D3B8-26D658 | `fe/fe3dmenu` (start) | class or vtable | `cFE3DMenu`'s functions (0x26D3B8 here) lie on both sides and nowhere else | static initialiser 0x26D260; per-file copy of __builtin_delete 0x26D378 end the file before it |
 | 26FA20-26FAA0 | `fe/fe3dmenu` (end) | class or vtable | `cFE3DMenu`'s functions (0x26FA20 here) lie on both sides and nowhere else | - |
-| 2702A0-2702E0 | `_Unknown/tu_00270038` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 2702A0-2702E0 | `_Unknown/tu_0026FE50` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 2702E0-270328 | `_Unknown/tu_00270328` (start) | class or vtable | rodata chunk 722 at 0x2702E0 | static initialiser 0x26FFD0; type info 0x270260 (5); per-file copy of __builtin_delete 0x2702A0 end the file before it |
 | 271140-271238 | `_Unknown/tu_00270328` (end) | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
 | 2764B8-2766B8 | `fe/fe3dstate` (end) | class or vtable | `cFE3DState`'s functions (0x2764E0 here) lie on both sides and nowhere else | - |
@@ -397,6 +397,7 @@ only what GCC writes at the end of a file.
 | 171FE0-1720C0 | `_Unknown/tu_001714C0` | the name string of its type info (cOfflineObject, 0x381F60) stands in one run with CamRegion's (0x381B30, used by 0x171F60 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x172080 ends the file |
 | 172268-1722E8 | `_Unknown/tu_001720C0` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
 | 177F00-1781C0 | `_Unknown/tu_00175450` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
+| 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 
 ## Small units kept
 
