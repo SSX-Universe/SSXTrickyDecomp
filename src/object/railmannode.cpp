@@ -105,7 +105,15 @@ void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013FDD0);
+INCLUDE_ASM("object/railmannode", __10cTimerNodeiP15tInstanceRecordP14tMakeTimerData);
+#ifdef SKIP_ASM
+cTimerNode::cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data)
+    : cControllerNode(bucket, 8, inst)
+{
+    StateUnknown08 = static_cast<int>(data->Unknown0C * 60.0f);
+    StateUnknown0C = static_cast<int>(data->Unknown10 * 60.0f);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __10cTimerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -165,7 +173,22 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001400D8);
+INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
+#ifdef SKIP_ASM
+cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
+{
+    StateRail = data->Rail;
+    StateTime = static_cast<int>(data->Time * 60.0f);
+    StateEnable = data->Enable != 0;
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    Instance->m_iFlags = (Instance->m_iFlags & ~0x20u) | 0x40;
+    if (StateEnable) {
+        func_001403C0();
+    } else {
+        func_00140400();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -883,7 +906,18 @@ void cTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_00143550);
 
-INCLUDE_ASM("object/railmannode", func_00143740);
+INCLUDE_ASM("object/railmannode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDatabf);
+#ifdef SKIP_ASM
+cFenceNode::cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, bool next, float force)
+    : cControllerNode(bucket, 0xC, inst)
+{
+    FenceData = data;
+    func_00143FF8();
+    setForce(force);
+    NextPropTime = 4;
+    PrevPropTime = 4;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_10cFenceNode);
 #ifdef SKIP_ASM
@@ -900,7 +934,7 @@ INCLUDE_ASM("object/railmannode", __10cFenceNodeiP14cBxReplayFrame);
 cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
     cFenceNodeState* state = this;
-    Unknown50 = func_00192EF8(data, data);
+    FenceData = reinterpret_cast<tMakeFenceData*>(func_00192EF8(data, data));
     func_00143FF8();
     data->read(reinterpret_cast<char*>(state), sizeof(cFenceNodeState));
 }
@@ -993,7 +1027,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cFenceNodeP14cBxReplayFr
 void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, Unknown50, data);
+    func_00193020(data, reinterpret_cast<char*>(FenceData), data);
     cFenceNodeState* state = this;
     state->StateSize = sizeof(cFenceNodeState);
     state->StateMarker = 0xDEADBF03;
@@ -1001,9 +1035,24 @@ void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00144778);
+INCLUDE_ASM("object/railmannode", __9cFlagNodeiP15tInstanceRecordP13tMakeFlagData);
+#ifdef SKIP_ASM
+cFlagNode::cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data) : cControllerNode(bucket, 0xD, inst)
+{
+    FlagData = data;
+    func_00144938();
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00144810);
+INCLUDE_ASM("object/railmannode", __9cFlagNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cFlagNode::cFlagNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    FlagData = reinterpret_cast<tMakeFlagData*>(func_00192EF8(data, data));
+    func_00144938();
+    data->read(reinterpret_cast<char*>(static_cast<cFlagNodeState*>(this)), sizeof(cFlagNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_9cFlagNode);
 #ifdef SKIP_ASM
@@ -1015,7 +1064,7 @@ cFlagNode::~cFlagNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00144938);
+INCLUDE_ASM("object/railmannode", func_00144938__9cFlagNode);
 
 INCLUDE_ASM("object/railmannode", func_00144E48);
 
@@ -1028,7 +1077,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__9cFlagNodeP14cBxReplayFram
 void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, Unknown48, data);
+    func_00193020(data, reinterpret_cast<char*>(FlagData), data);
     cFlagNodeState* state = this;
     state->StateSize = sizeof(cFlagNodeState);
     state->StateMarker = 0xDEADBF04;
@@ -1281,7 +1330,20 @@ INCLUDE_ASM("object/railmannode", func_00146F40);
 
 INCLUDE_ASM("object/railmannode", func_00147230);
 
-INCLUDE_ASM("object/railmannode", func_001474A0);
+INCLUDE_ASM("object/railmannode", loseFocus__13cMeshAnimNode);
+#ifdef SKIP_ASM
+void cMeshAnimNode::loseFocus()
+{
+    if (Unknown6C4 == 1) {
+        Instance->m_iFlags &= 0xFFFF0100;
+        Instance->m_iFlags |= Instance->m_iFlags >> 16;
+        Instance->m_iFlags |= 2;
+        delete this;
+    } else {
+        func_0013ABF0();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00147518);
 
@@ -1333,9 +1395,27 @@ void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147CF8);
+INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP15tInstanceRecordP17tMakeParticleData);
+#ifdef SKIP_ASM
+cEmitterNode::cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
+    : cBxTypeObjNode(bucket, 0x3EB)
+{
+    Unknown18 = inst;
+    Unknown1C = data;
+    Effect.func_001D8490(inst->m_fmTransform, data);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00147D78);
+INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
+{
+    Unknown18 = reinterpret_cast<tInstanceRecord*>(func_00192DF0(data, data));
+    Unknown1C = reinterpret_cast<tMakeParticleData*>(func_00192EC0(data, data));
+    Effect.readFromReplayFrame(data);
+    Effect.func_001D8490(Unknown18->m_fmTransform, Unknown1C);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_12cEmitterNode);
 #ifdef SKIP_ASM
@@ -1358,15 +1438,34 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cEmitterNodeP14cBxReplay
 void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNode::writeToReplayFrame(data);
-    func_00192F30(data, Unknown18, data);
-    func_00192FE8(data, Unknown1C, data);
+    func_00192F30(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown18), data);
+    func_00192FE8(data, reinterpret_cast<char*>(Unknown1C), data);
     Effect.writeToReplayFrame(data);
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147F88);
+INCLUDE_ASM("object/railmannode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleData);
+#ifdef SKIP_ASM
+cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
+    : cControllerNode(bucket, 0x16, inst)
+{
+    Unknown2C = data;
+    Effect.func_001D8490(inst->m_fmTransform, data);
+    if (Effect.Unknown00 < 0.0f) {
+        Effect.func_001D8AC8(0.0f);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00148028);
+INCLUDE_ASM("object/railmannode", __13cParticleNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    Unknown2C = reinterpret_cast<tMakeParticleData*>(func_00192EF8(data, data));
+    Effect.readFromReplayFrame(data);
+    Effect.func_001D8490(Instance->m_fmTransform, Unknown2C);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_13cParticleNode);
 #ifdef SKIP_ASM
@@ -1374,7 +1473,20 @@ cParticleNode::~cParticleNode()
 {}
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148100);
+INCLUDE_ASM("object/railmannode", update__13cParticleNode);
+#ifdef SKIP_ASM
+void cParticleNode::update()
+{
+    if (Effect.Unknown00 < 0.0f) {
+        Effect.func_001D8B20();
+        return;
+    }
+    Effect.func_001D8B20();
+    if (Effect.Unknown00 <= 0.0f) {
+        expire(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", signal__13cParticleNodeif);
 #ifdef SKIP_ASM
@@ -1403,7 +1515,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cParticleNodeP14cBxRepla
 void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cControllerNode::writeToReplayFrame(data);
-    func_00193020(data, Unknown2C, data);
+    func_00193020(data, reinterpret_cast<char*>(Unknown2C), data);
     Effect.writeToReplayFrame(data);
 }
 #endif
@@ -1428,9 +1540,34 @@ void cCamAnimPlayer::func_00148550()
 
 INCLUDE_ASM("object/railmannode", func_00148560);
 
-INCLUDE_ASM("object/railmannode", func_00148680);
+INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
+               sizeof(cCollideEmitterNodeState));
+    Unknown60 = reinterpret_cast<tInstanceRecord*>(func_00192DF0(data, data));
+    Unknown64 = reinterpret_cast<tMakeParticleData*>(func_00192EC0(data, data));
+    Effect.readFromReplayFrame(data);
+    func_00148748();
+    D_0031D498[StateUnknown30]++;
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00148748);
+INCLUDE_ASM("object/railmannode", func_00148748__19cCollideEmitterNode);
+#ifdef SKIP_ASM
+void cCollideEmitterNode::func_00148748()
+{
+    tParticleData data = *static_cast<tParticleData*>(Unknown64);
+    data.OffX = StateUnknown10.Vector.X;
+    data.OffY = StateUnknown10.Vector.Y;
+    data.OffZ = StateUnknown10.Vector.Z;
+    data.VelX = StateUnknown20.Vector.X;
+    data.VelY = StateUnknown20.Vector.Y;
+    data.VelZ = StateUnknown20.Vector.Z;
+    Effect.func_001D8490(t4Matrix::Identity, &data);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_19cCollideEmitterNode);
 #ifdef SKIP_ASM
@@ -1451,7 +1588,20 @@ bool func_00148900(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148948);
+INCLUDE_ASM("object/railmannode", update__19cCollideEmitterNode);
+#ifdef SKIP_ASM
+void cCollideEmitterNode::update()
+{
+    if ((Unknown60->m_iFlags & 0x900) != 0x100) {
+        delete this;
+        return;
+    }
+    Effect.func_001D8B20();
+    if (Effect.Unknown00 <= 0.0f) {
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__19cCollideEmitterNode);
 #ifdef SKIP_ASM
@@ -1470,8 +1620,8 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cCollideEmitterNodeState);
     state->StateMarker = 0xDEADBF28;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
-    func_00192F30(data, Unknown60, data);
-    func_00192FE8(data, Unknown64, data);
+    func_00192F30(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown60), data);
+    func_00192FE8(data, reinterpret_cast<char*>(Unknown64), data);
     Effect.writeToReplayFrame(data);
 }
 #endif
@@ -1508,7 +1658,19 @@ void func_00148D20()
 {
 }
 
-INCLUDE_ASM("object/railmannode", func_00148D28);
+INCLUDE_ASM("object/railmannode", func_0017DF00__10cMovieNode);
+#ifdef SKIP_ASM
+// Draws the instance with the movie's current frame as its material.
+void cMovieNode::func_0017DF00()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int material = D_00337C58->Unknown730->VideoStreamMan->func_002001C8(Unknown2C);
+    graphics->func_001E9418(3);
+    graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+                          reinterpret_cast<const tMaterialBlockRecord*>(material), Instance->m_fmTransform,
+                          &Instance->Unknown40, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cMovieNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

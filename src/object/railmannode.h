@@ -12,13 +12,39 @@
 class cBoarder;
 class cGridMesh;
 
+// A particle effect's parameters (SSX 3's tParticleData, which adds members at the end; PSP names). Only what
+// decompiled code uses is named. Size 0xCC.
+struct tParticleData {
+    /* 0x00 */ char Unknown00[0x24];
+    /* 0x24 */ float OffX;
+    /* 0x28 */ float OffY;
+    /* 0x2C */ float OffZ;
+    /* 0x30 */ char Unknown30[0x18];
+    /* 0x48 */ float VelX;
+    /* 0x4C */ float VelY;
+    /* 0x50 */ float VelZ;
+    /* 0x54 */ char Unknown54[0x78];
+};
+
+// The words every script's node data starts with (descriptive name).
+struct tMakeNodeData {
+    /* 0x00 */ char Unknown00[0xC];
+};
+
+// What a script asks for to make a particle or emitter node (descriptive name).
+struct tMakeParticleData : tMakeNodeData, tParticleData {
+};
+
 // The same effect is embedded at the end of all three emitter types. Only the fields used
 // by signal handling and replay are known.
 // descriptive name
 class tNodeEffect {
 public:
+    tNodeEffect();
     ~tNodeEffect();
+    void func_001D8490(const t4Matrix& transform, const tParticleData* data); // sets the effect up
     void func_001D8AC8(float value);
+    void func_001D8B20();
     void func_001D8BC8();
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
@@ -126,12 +152,14 @@ public:
 // The RTTI lists no base; the vtable and the type-info function name cBxTypeObjNode.
 class cEmitterNode : public cBxTypeObjNode {
 public:
+    cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data);
+    cEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cEmitterNode();
     void func_00147F28();
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x18 */ cAIUnknownRefItem* Unknown18;
-    /* 0x1C */ char* Unknown1C;
+    /* 0x18 */ tInstanceRecord* Unknown18;
+    /* 0x1C */ tMakeParticleData* Unknown1C;
     /* 0x20 */ tNodeEffect Effect;
 };
 
@@ -194,11 +222,19 @@ public:
     /* 0x0C */ int StateUnknown0C;
 };
 
+// What a script asks for to make a timer node (descriptive name).
+struct tMakeTimerData : tMakeNodeData {
+    /* 0x0C */ float Unknown0C; // seconds
+    /* 0x10 */ float Unknown10; // seconds
+};
+
 // A node that runs two timers (RTTI: cTimerNodeState, cControllerNode).
 class cTimerNode : public cControllerNode, public cTimerNodeState {
 public:
     virtual ~cTimerNode();
+    cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data);
     cTimerNode(const int bucket, cBxReplayFrame* data);
+    void update();
     void loseFocus();
     void expire(const bool runscript);
     void signal(int signal, float arg);
@@ -215,9 +251,18 @@ public:
     /* 0x10 */ int StateEnable; // whether it switches the rail on or off
 };
 
+// What a script asks for to make a rail node (descriptive name).
+struct tMakeRailData : tMakeNodeData {
+    /* 0x0C */ short Rail;
+    /* 0x0E */ char Unknown0E[2];
+    /* 0x10 */ int Enable;
+    /* 0x14 */ float Time; // seconds
+};
+
 // A node that switches a rail on or off and expires (RTTI: cRailNodeState, cControllerNode).
 class cRailNode : public cControllerNode, public cRailNodeState {
 public:
+    cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data);
     cRailNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRailNode();
     void update();
@@ -464,6 +509,7 @@ class cMeshAnimNode : public cControllerNode, public cMeshAnimNodeState {
 public:
     cMeshAnimNode(const int bucket, cBxReplayFrame* data);
     virtual ~cMeshAnimNode();
+    void loseFocus();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     // As in SSX 3's cMeshAnimNode: per-mesh arrays of 24 (rotations, axes, angles, positions, velocities).
@@ -475,7 +521,8 @@ public:
     /* 0x3C0 */ t4Vector Unknown3C0[24];
     /* 0x540 */ t4Vector Unknown540[24];
     /* 0x6C0 */ char* Unknown6C0; // an array it frees
-    /* 0x6C4 */ char Unknown6C4[8];
+    /* 0x6C4 */ int Unknown6C4;
+    /* 0x6C8 */ int Unknown6C8;
     /* 0x6CC */ int Unknown6CC;
 };
 
@@ -508,7 +555,7 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF28 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ char StateUnknown20[0x10];
+    /* 0x20 */ t4Vector StateUnknown20;
     /* 0x30 */ int StateUnknown30;
     /* 0x34 */ char StateUnknown34[0xC];
 };
@@ -517,12 +564,15 @@ public:
 // RTTI but after the node in the layout).
 class cCollideEmitterNode : public cBxTypeObjNode, public cCollideEmitterNodeState {
 public:
+    cCollideEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cCollideEmitterNode();
+    void update();
+    void func_00148748(); // sets the effect up from the saved position and velocity
     void func_0017DF00();
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x60 */ cAIUnknownRefItem* Unknown60;
-    /* 0x64 */ char* Unknown64;
+    /* 0x60 */ tInstanceRecord* Unknown60;
+    /* 0x64 */ tMakeParticleData* Unknown64;
     /* 0x68 */ char Unknown68[8];
     /* 0x70 */ tNodeEffect Effect;
 };
@@ -546,9 +596,16 @@ struct tUnknownVec2 {
     /* 0x4 */ float Unknown4;
 };
 
+// What a script asks for to make a fence node (SSX 3's tMakeFenceData).
+struct tMakeFenceData : tMakeNodeData {
+    /* 0x0C */ int Type;
+    /* 0x10 */ float Flexibility;
+};
+
 class cFenceNode : public cControllerNode, public cFenceNodeState {
 public:
     virtual ~cFenceNode();
+    cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, bool next, float force);
     cFenceNode(const int bucket, cBxReplayFrame* data);
     void func_00143FF8();
     void update();
@@ -558,12 +615,14 @@ public:
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x48 */ char Unknown48[8];
-    /* 0x50 */ char* Unknown50;
+    /* 0x48 */ int Type; // from the script data
+    /* 0x4C */ float Flexibility;
+    /* 0x50 */ tMakeFenceData* FenceData;
     /* 0x54 */ cGridMesh* GridMesh;
     /* 0x58 */ t3Vector Unknown58[16]; // the grid's vertices (SSX 3's Verts)
     /* 0x118 */ tUnknownVec2 Unknown118[16]; // probably the grid's texture coordinates
-    /* 0x198 */ char Unknown198[0x18];
+    /* 0x198 */ t3Vector Unknown198; // the grid's colour
+    /* 0x1A4 */ t3Vector Unknown1A4;
     /* 0x1B0 */ tInstanceRecord* NextInstance;
     /* 0x1B4 */ tInstanceRecord* PrevInstance;
 };
@@ -576,15 +635,21 @@ public:
     /* 0x08 */ int StateUnknown08;
 };
 
+struct tMakeFlagData;
+
 class cFlagNode : public cControllerNode, public cFlagNodeState {
 public:
     virtual ~cFlagNode();
+    cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data);
     cFlagNode(const int bucket, cBxReplayFrame* data);
+    void func_00144938();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x38 */ char Unknown38[0x10];
-    /* 0x48 */ char* Unknown48;
+    /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
+    /* 0x50 */ t3Vector Unknown50[16]; // the grid's vertices
+    /* 0x110 */ tUnknownVec2 Unknown110[16]; // probably the grid's texture coordinates
 };
 
 // A UV scroll node's saved state. Size 0x24.
@@ -674,6 +739,7 @@ public:
     cMovieNode(const int bucket, tInstanceRecord* inst);
     cMovieNode(const int bucket, cBxReplayFrame* data);
     ~cMovieNode();
+    void func_0017DF00();
     void func_00148B28();
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -684,12 +750,14 @@ public:
 class cParticleNode : public cControllerNode {
 public:
     virtual ~cParticleNode();
+    cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data);
     cParticleNode(const int bucket, cBxReplayFrame* data);
+    void update();
     void func_0017DF00();
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x2C */ char* Unknown2C;
+    /* 0x2C */ tMakeParticleData* Unknown2C;
     /* 0x30 */ tNodeEffect Effect;
 };
 

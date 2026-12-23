@@ -9,6 +9,8 @@
 // twice. One declaration of each, here: scriptnode.h and railmannode.h both include this header.
 
 // Reads a pointer back from the replay (stored relative to the level's data).
+char* func_00192EC0(cBxReplayFrame* frame, cBxReplayFrame* frame2);
+cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* frame, cBxReplayFrame* frame2);
 char* func_00192EF8(cBxReplayFrame* frame, cBxReplayFrame* frame2);
 // Writes a pointed-to value of a node to the replay.
 void func_00192FE8(cBxReplayFrame* frame, char* data, cBxReplayFrame* frame2);
