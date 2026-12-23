@@ -957,6 +957,104 @@ int c1PTrackLoad::unknownSlot10()
 #endif
 
 INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
+#ifdef SKIP_ASM
+void c1PTrackLoad::func_00246700()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    if (D_0032B390.Unknown3708 == 1) {
+        mode = D_0032B390.Unknown3818;
+    }
+    switch (mode) {
+    case 1:
+    case 6:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE2B));
+        break;
+    case 2:
+    case 3:
+    case 7:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE71));
+        break;
+    case 8:
+    case 9:
+        return;
+    default:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE2F));
+        break;
+    }
+    switch (mode) {
+    case 6:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2E));
+        break;
+    case 2:
+    case 4:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2C));
+        break;
+    case 7:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE72));
+        break;
+    case 3:
+    case 5:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2D));
+        break;
+    default:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2A));
+        break;
+    }
+    func_0017CC80(Texts[2], func_002C5160(getTexts(), D_0032B390.func_0016B650(func_00245598())));
+    int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    func_0017CC80(Texts[3], func_002C5160(getTexts(), 0x11D));
+    func_0017CC80(Texts[4], func_002C5160(getTexts(), 0x11F));
+    func_0017CC80(Texts[5], func_002C5160(getTexts(), 0x124));
+    func_0017CC80(Texts[6], func_002C5160(getTexts(), 0x11E));
+    func_0017CC80(Texts[7], func_002C5160(getTexts(), 0x121));
+    func_0017CC80(Texts[8], func_002C5160(getTexts(), 0x120));
+    func_0017CC80(Texts[9], func_002C5160(getTexts(), 0x123));
+    func_0017CC80(Texts[10], func_002C5160(getTexts(), 0x11C));
+    func_0017CC80(Texts[11], D_0032B390.func_0016B330(func_00245598()));
+    func_0017CC80(Texts[12], D_0032B390.func_0016B3F8(func_00245598()));
+    func_0017CC80(Texts[13], D_0032B390.func_0016B4C0(func_00245598()));
+    func_0017CC80(Texts[14], D_0032B390.func_0016B588(func_00245598()));
+    func_0017CCB8(Texts[15], getRiderName(rider));
+    func_0017CC80(Texts[16], D_0032B390.func_00164808(D_0032B390.func_00166580(0)));
+    int level = getLevel(0);
+    if (level == 6) {
+        func_0017CE38(Texts[17], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[17], "%d", level + 1);
+    }
+    switch (D_0032B390.func_00163E28(mode, func_00245598())) {
+    case 0:
+        func_0017CC80(Texts[18], func_002C5160(getTexts(), 0x12F));
+        break;
+    case 1:
+        func_0017CC80(Texts[18], func_002C5160(getTexts(), 0x135));
+        break;
+    case 2:
+        func_0017CC80(Texts[18], func_002C5160(getTexts(), 0x12C));
+        break;
+    default:
+        func_0017CC80(Texts[18], func_002C5160(getTexts(), 0x132));
+        break;
+    }
+    Unknown40C.func_001F11C0(1, 1, 2, 0, 0, func_0017CC48(Texts[0]));
+    Unknown40C.func_001F11C0(2, 1, 70, 3, 0, 1000);
+    Unknown40C.func_001F11C0(19, 1, 1, 0, 0, 130);
+    Unknown40C.func_001F11C0(4, 1, 70, 3, 0, 1000);
+    Unknown40C.func_001F11C0(17, 1, 2, 0, 0, func_0017CC48(Texts[18]) + 60);
+    Unknown40C.func_001F11C0(5, 2, 2, 0, 0, func_0017CC48(Texts[2]));
+    Unknown40C.func_001F11C0(6, 2, 60, 3, 0, 1000);
+    Unknown40C.func_001F11C0(7, 3, 50, 2, 400, 1000);
+    Unknown40C.func_001F11C0(8, 3, 70, 3, 0, 1000);
+    Unknown40C.func_001F11C0(9, 3, 2, 0, 0, func_0017CC48(Texts[11]) + 20);
+    Unknown40C.func_001F11C0(10, 4, 2, 0, 0, func_0017CC48(Texts[12]) + 20);
+    Unknown40C.func_001F11C0(11, 5, 2, 0, 0, func_0017CC48(Texts[13]) + 20);
+    Unknown40C.func_001F11C0(12, 6, 2, 0, 0, func_0017CC48(Texts[14]) + 20);
+    Unknown40C.func_001F11C0(13, 7, 50, 3, 0, 1000);
+    Unknown40C.func_001F11C0(14, 7, 2, 0, 0, func_0017CC48(Texts[15]) + 20);
+    Unknown40C.func_001F11C0(15, 8, 2, 0, 0, func_0017CC48(Texts[16]) + 20);
+    Unknown40C.func_001F11C0(16, 9, 2, 0, 0, func_0017CC48(Texts[17]) + 20);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00182060__12c1PTrackLoad);
 #ifdef SKIP_ASM
@@ -1045,6 +1143,65 @@ void c1PTrackLoad::unknownSlot7()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
+#ifdef SKIP_ASM
+void c1PTrackLoad::unknownSlot8()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    if (D_0032B390.Unknown3708 == 1) {
+        mode = D_0032B390.Unknown3818;
+    }
+    D_00337C58->Unknown724->func_001E9458(10);
+    cUnknown19DEC0 title;
+    cUnknown19E388 line;
+    title.func_0019E380(&Font1);
+    title.setSound(1);
+    line.func_0019E380(&Font0);
+    line.setSound(1);
+    if (mode == 4 || mode == 5) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        Font1.func_0019D568(1.1f, 15.0f, 25.0f, func_002C5160(getTexts(), 0xE73));
+        Font1.func_0019D568(1.1f, 46.0f, 54.0f, func_002C5160(getTexts(), 0xE74));
+    } else {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        title.func_0019DF90(0, Texts[0], 1.2f, 30.0f, 30.0f, Unknown40C.func_001F1448(1), 0, 1);
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
+    title.func_0019DF90(0, Texts[2], 0.8f, 395.0f, 30.0f, Unknown40C.func_001F1448(5), 0, 1);
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    float y = 186.0f;
+    Font0.righttext(460.0f, y, Texts[3], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[4], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[5], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[6], 1.16f);
+    y += 39.0f;
+    Font0.righttext(460.0f, y, Texts[7], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[8], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[9], 1.16f);
+    if (mode == 4 || mode == 5) {
+        Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
+        line.func_0019E460(0, Texts[18], 1.16f, 475.0f, 131.0f, Unknown40C.func_001F1448(17), 0, Unknown40C.Unknown000[0] == 1);
+    }
+    y = 186.0f;
+    line.func_0019E460(0, Texts[11], 1.16f, 475.0f, y, Unknown40C.func_001F1448(9), 0, Unknown40C.Unknown000[0] == 3);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[12], 1.16f, 475.0f, y, Unknown40C.func_001F1448(10), 0, Unknown40C.Unknown000[0] == 4);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[13], 1.16f, 475.0f, y, Unknown40C.func_001F1448(11), 0, Unknown40C.Unknown000[0] == 5);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[14], 1.16f, 475.0f, y, Unknown40C.func_001F1448(12), 0, Unknown40C.Unknown000[0] == 6);
+    y += 39.0f;
+    line.func_0019E460(0, Texts[15], 1.16f, 475.0f, y, Unknown40C.func_001F1448(14), 0, Unknown40C.Unknown000[0] == 7);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[16], 1.16f, 475.0f, y, Unknown40C.func_001F1448(15), 0, Unknown40C.Unknown000[0] == 8);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[17], 1.16f, 475.0f, y, Unknown40C.func_001F1448(16), 0, Unknown40C.Unknown000[0] == 9);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __12c2PTrackLoad);
 #ifdef SKIP_ASM
