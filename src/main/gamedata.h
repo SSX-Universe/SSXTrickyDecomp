@@ -165,7 +165,7 @@ public:
     /* 0x169C */ int Unknown169C;
     /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)
     /* 0x16A8 */ int Unknown16A8;
-    /* 0x16AC */ float Unknown16AC; // brightness, less 0.5
+    /* 0x16AC */ float Unknown16AC; // the filter brightness less 0.5
     /* 0x16B0 */ int Unknown16B0;
     /* 0x16B4 */ int Unknown16B4;
     /* 0x16B8 */ int Unknown16B8; // the language
@@ -445,6 +445,8 @@ public:
     const unsigned short* func_00164808(int id);
     const unsigned short* func_001634C0(int n);
     void func_00161A98();
+    void func_00166870();
+    void func_00167060(int index);
     void func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
     void func_00163E70(int id);
     void func_00166600(int index);

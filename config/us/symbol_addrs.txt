@@ -3403,6 +3403,7 @@ func_00292E70__17cFEStateMCOverlay = 0x00292E70; //type:func
 func_002930A8__17cFEStateMCOverlay = 0x002930A8; //type:func
 func_00293118__Fv = 0x00293118; // type:func
 func_00274DF0__17cFEStateMCOverlayP10cFE3DState = 0x00293120; //type:func
+_GLOBAL_$I$__17cFEStateMCOverlayii = 0x00293168; //type:func
 func_00293210__Fv = 0x00293210; // type:func
 func_00293218__Fv = 0x00293218; // type:func
 func_00293220__17cFEStateMCOverlay = 0x00293220; //type:func

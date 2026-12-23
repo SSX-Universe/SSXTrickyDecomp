@@ -5,12 +5,23 @@
 #include "fe/fe3dwidgets.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
+#include "replay/replay.h"
+
+class tFE3DUnknown74;
+int func_0026CDE8(const int* message);
+int func_0026CDF8(const int* message);
+int func_0026CE08(tFE3DUnknown74* record);
+int func_0026CE30(const int* message);
+int func_0026CE68(const int* message);
+int func_0026CE78(const int* message);
+int func_0026CE88(const int* message);
+void func_002B0F68(cFE3DWidget* widget, int id);
 
 // The memory card overlay screen (RTTI: derived from cFE3DState and cMCOverlayManager, which holds the first 0x42C
 // bytes; the constructor at 0x28F260 places the front-end state at 0x42C). Size 0x2C84.
 class cFEStateMCOverlay : public cMCOverlayManager, public cFE3DState {
 public:
-    cFEStateMCOverlay(int a, int b);
+    cFEStateMCOverlay(int fileType, int save);
     virtual ~cFEStateMCOverlay();
     virtual void func_001D0EC8();
     virtual int func_001D3B00();
@@ -26,10 +37,12 @@ public:
     void func_002923B8();
     void func_00292428(int visible);
     void func_002924D0(int visible);
+    void func_00292638();
     void func_002927A8();
     void func_002927D8(int id);
     void func_00292810(const unsigned short* text);
     void func_002928C0();
+    void func_00292E70();
     void func_002930A8();
     virtual void func_001D11B0();
     virtual void func_001D3AD8();
@@ -59,14 +72,14 @@ public:
     /* 0x494 */ int Unknown494;
     /* 0x498 */ int Unknown498;
     /* 0x49C */ int Unknown49C;
-    /* 0x4A0 */ int Unknown4A0; // the address where the next bytes read go
+    /* 0x4A0 */ char* Unknown4A0; // the address where the next bytes read go
     /* 0x4A4 */ tAIUnknownOptions Unknown4A4; // the settings block the screen reads
-    /* 0x2C78 */ cFE3DWidget* Unknown2C78;
+    /* 0x2C78 */ cFE3DWGroup* Unknown2C78;
     /* 0x2C7C */ cFE3DWText* Unknown2C7C;
-    /* 0x2C80 */ cFE3DWidget* Unknown2C80;
+    /* 0x2C80 */ cFE3DWText* Unknown2C80;
 };
 
-// The widget with this id in the screen's group at 0x38.
+// Descriptive name: the widget with this id in the screen's group at 0x38.
 inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 {
     return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->Unknown38)->List.getByID(id));
