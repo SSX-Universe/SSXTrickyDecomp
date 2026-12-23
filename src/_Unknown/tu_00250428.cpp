@@ -10,6 +10,10 @@ float func_00250D60(float x);
 const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
+
+// The coefficients of the arc sine's polynomial, for fASin and fATan (SSX 3 has the same values). They are in small data:
+// retail reads them relative to $gp, which the game's -G0 only does for a variable placed there.
+float D_003BB900[4] __attribute__((section(".sdata"))) = { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
@@ -308,8 +312,75 @@ float func_00250E98(float x)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", fASin__Q22EA4Mathf);
+#ifdef SKIP_ASM
+// SSX 3's name and body: beyond 1/sqrt(2) in magnitude it works from sqrt(1 - x*x) and measures from a quarter turn.
+float EA::Math::fASin(float x)
+{
+    if (x < -0.70710677f) {
+        float c0 = D_003BB900[0];
+        float c1 = D_003BB900[1];
+        float c2 = D_003BB900[2];
+        float c3 = D_003BB900[3];
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+    }
+    if (x > 0.70710677f) {
+        float c0 = D_003BB900[0];
+        float c1 = D_003BB900[1];
+        float c2 = D_003BB900[2];
+        float c3 = D_003BB900[3];
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+    }
+    float c0 = D_003BB900[0];
+    float c1 = D_003BB900[1];
+    float c2 = D_003BB900[2];
+    float c3 = D_003BB900[3];
+    float t = x * x;
+    return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", fATan__Q22EA4Mathf);
+#ifdef SKIP_ASM
+// SSX 3's name and body: the arc sine of x / sqrt(1 + x*x). Beyond 1 in magnitude it works from the complement,
+// 1 / sqrt(1 + x*x), and measures from a quarter turn.
+float EA::Math::fATan(float x)
+{
+    if (x < -1.0f) {
+        float c0 = D_003BB900[0];
+        float c1 = D_003BB900[1];
+        float c2 = D_003BB900[2];
+        float c3 = D_003BB900[3];
+        float t = 1.0f / (x * x + 1.0f);
+        x = fSqrt(t);
+        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+    }
+    if (x > 1.0f) {
+        float c0 = D_003BB900[0];
+        float c1 = D_003BB900[1];
+        float c2 = D_003BB900[2];
+        float c3 = D_003BB900[3];
+        float t = 1.0f / (x * x + 1.0f);
+        x = fSqrt(t);
+        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+    }
+    float c0 = D_003BB900[0];
+    float c1 = D_003BB900[1];
+    float c2 = D_003BB900[2];
+    float c3 = D_003BB900[3];
+    float x2 = x * x;
+    float t = x2 / (x2 + 1.0f);
+    float root = fSqrt(t);
+    float result = root * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+    if (x < 0.0f) {
+        result = -result;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", _GLOBAL_$I$_8t3Matrix$Identity);
 
