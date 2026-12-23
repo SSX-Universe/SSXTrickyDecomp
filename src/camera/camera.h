@@ -25,6 +25,12 @@ public:
 enum tCamShotKind {
     CAM_SHOT_KIND_NONE = -1
 };
+// Descriptive names: whether parts of a shot are set. An enum, as the stores to these move across those to ints in
+// retail (func_0016E900). 0x54 has the same type: its store stays in order with that of 0x30 in func_00174D28.
+enum tCamShotValue {
+    CAMSHOTVALUE_0,
+    CAMSHOTVALUE_1
+};
 // Where and how a camera looks (unnamed, 0x58 bytes).
 struct tCamShot {
     /* 0x00 */ t3Vector Unknown00;
@@ -35,16 +41,16 @@ struct tCamShot {
     /* 0x1C */ float Unknown1C;
     /* 0x20 */ float Unknown20;
     /* 0x24 */ t3Vector Unknown24;
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ int Unknown38;
+    /* 0x30 */ tCamShotValue Unknown30; // whether 0x24 is set
+    /* 0x34 */ tCamShotValue Unknown34;
+    /* 0x38 */ tCamShotValue Unknown38; // whether 0x3C is set
     /* 0x3C */ tCamShotKind Unknown3C;
-    /* 0x40 */ int Unknown40;
+    /* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set
     /* 0x44 */ float Unknown44;
     /* 0x48 */ float Unknown48;
     /* 0x4C */ float Unknown4C;
     /* 0x50 */ float Unknown50;
-    /* 0x54 */ int Unknown54;
+    /* 0x54 */ tCamShotValue Unknown54;
 
     tCamShot()
     {
@@ -54,8 +60,8 @@ struct tCamShot {
         Unknown18 = 1.6f;
         Unknown1C = 100.0f;
         Unknown20 = 0.0f;
-        Unknown30 = 0;
-        Unknown54 = 0;
+        Unknown30 = CAMSHOTVALUE_0;
+        Unknown54 = CAMSHOTVALUE_0;
         Unknown00 = t3Vector(0.0f, 0.0f, 0.0f);
     }
 };

@@ -407,7 +407,7 @@ void cBxCamera::func_00174238()
     Unknown01C = 1;
     t3Vector target = Unknown484.Unknown00;
     if (Unknown00C < 3) {
-        Unknown42C.Unknown34 = 0;
+        Unknown42C.Unknown34 = CAMSHOTVALUE_0;
     }
     if (!Unknown004 && !Unknown484.Unknown54) {
         if (!Unknown018 || (Unknown484.Unknown38 && Unknown484.Unknown3C > 0)) {
@@ -440,7 +440,7 @@ void cBxCamera::func_00174238()
         Unknown42C.Unknown14 += func_001741D0(Unknown484.Unknown14, Unknown42C.Unknown14) / 25.0f;
         Unknown42C.Unknown18 += (Unknown484.Unknown18 - Unknown42C.Unknown18) / frames;
     } else {
-        Unknown484.Unknown54 = 0;
+        Unknown484.Unknown54 = CAMSHOTVALUE_0;
         if (Unknown484.Unknown30) {
             if (func_001741D0(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
                 Unknown484.Unknown0C = func_001741D0(Unknown484.Unknown0C + 3.1415927f, 0.0f);
@@ -601,7 +601,7 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
     secondCamera.func_0016DDB8()->func_001722E8(&second, UnknownB68, restart, &Unknown010, UnknownEAC, 0, time);
     if (amount >= 1.0f) {
         Unknown484 = second;
-        Unknown484.Unknown30 = 0;
+        Unknown484.Unknown30 = CAMSHOTVALUE_0;
         func_00174238();
         func_00174C58(secondCamera);
         Unknown018 = 1;
@@ -612,7 +612,7 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
     Unknown484.Unknown10 = first.Unknown10 + func_001741D0(second.Unknown10, first.Unknown10) * amount;
     Unknown484.Unknown14 = first.Unknown14 + func_001741D0(second.Unknown14, first.Unknown14) * amount;
     Unknown484.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
-    Unknown484.Unknown30 = 0;
+    Unknown484.Unknown30 = CAMSHOTVALUE_0;
     func_00174238();
     func_00174C58(firstCamera);
     return 0;
