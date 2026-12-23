@@ -242,3 +242,10 @@ t3Vector func_001731C8(const t3Vector& v, float scale)
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+// The C++ build defines them above the functions.
+float D_00335724 = 0.0f;
+float D_00335728 = 0.0f;
+#endif

@@ -13,6 +13,8 @@
 #include "string.h"
 #include "ui/overlayman.h"
 
+#endif
+
 // descriptive name
 struct tTrickInfoEntry {
     /* 0x00 */ char Character;
@@ -22,7 +24,11 @@ struct tTrickInfoEntry {
     /* 0x10 */ int Advance;
     /* 0x14 */ int RecordIndex;
 };
+
+#ifdef SKIP_ASM
 extern tTrickInfoEntry D_0031E0F0[12]; // the characters that are drawn as pictures
+
+#endif
 
 // descriptive name: how a trick is done
 struct tTrickKeys {
@@ -37,13 +43,19 @@ struct tTrickKeys {
     /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
     /* 0x18 */ int NextGrab;
 };
+
+#ifdef SKIP_ASM
 extern tTrickKeys D_0031E210[][30];
+
+#endif
 
 // descriptive name: the character that stands for a button
 struct tButtonCharacter {
     /* 0x0 */ int Mask;
     /* 0x4 */ char Character;
 };
+
+#ifdef SKIP_ASM
 extern tButtonCharacter D_0031E090[12];
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -345,3 +357,35 @@ INCLUDE_ASM("_Unknown/tu_00154688", __10cTrickInfo);
 INCLUDE_ASM("_Unknown/tu_00154688", __tf10cTrickInfo);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155180);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+tButtonCharacter D_0031E090[12] = {
+    { 512, '@' },
+    { 1024, '!' },
+    { 4096, '$' },
+    { 8192, '#' },
+    { 16, '%' },
+    { 32, '^' },
+    { 64, '&' },
+    { 2048, '*' },
+    { 8, 'a' },
+    { 4, 'd' },
+    { 1, 'w' },
+    { 2, 'x' },
+};
+tTrickInfoEntry D_0031E0F0[12] = {
+    { '@', 1.0f, 4, 1, 32, 110 },
+    { '!', 1.0f, 4, 1, 32, 112 },
+    { '$', 1.0f, 4, -8, 32, 111 },
+    { '#', 1.0f, 4, -8, 32, 113 },
+    { '%', 1.0f, 3, 0, 26, 117 },
+    { '^', 1.0f, 3, 0, 26, 115 },
+    { '&', 1.0f, 3, 0, 26, 114 },
+    { '*', 1.0f, 3, 0, 26, 116 },
+    { 'a', 1.0f, 5, 5, 22, 98 },
+    { 'd', 1.0f, 5, 5, 22, 99 },
+    { 'w', 1.0f, 5, 4, 18, 100 },
+    { 'x', 1.0f, 5, 4, 18, 101 },
+};
+// The trick keys, by rider and trick.
+tTrickKeys D_0031E210[12][30] = { { { 0 } } };

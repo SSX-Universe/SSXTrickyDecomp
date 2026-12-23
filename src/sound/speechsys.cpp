@@ -599,3 +599,13 @@ void func_00228F48(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sound/speechsys.h"
+
+extern const char D_003A0398[];
+
+cSoundSys* D_003436F8 = 0;
+const char* D_003436FC = D_003A0398;
+cSpeechSys* D_00343700 = 0;
+int D_00343704 = 0;

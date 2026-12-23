@@ -447,3 +447,6 @@ tUnknown341CE8 D_00341CE8[13] = {
     { D_0039CB80, D_0039CBA0 }, { D_0039CBC0, D_0039CBE0 },
     { D_0039CC00, D_0039CC18 }
 };
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "_Unknown/tu_00201B50_data.inc"

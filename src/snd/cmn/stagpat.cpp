@@ -227,3 +227,6 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
     return result;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+unsigned char D_00351390 = 0;

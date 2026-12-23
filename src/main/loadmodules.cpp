@@ -2536,3 +2536,9 @@ void func_002502E8(void* record, float a, float b, int arg, float c, float d)
 
 // A second copy of cLoadModule's destructor (0x00181E48).
 INCLUDE_ASM("main/loadmodules", func_00250300);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+char D_003463D8[] = "data/textures/ps2load.big";
+int D_003463F8[4] = { 0 };
+// Nothing refers to these.
+int D_00346408[2] = { 0 };

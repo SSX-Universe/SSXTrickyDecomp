@@ -2182,3 +2182,32 @@ INCLUDE_RODATA("main/memcard", _vt$17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", __tf17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", func_001D3B48__FPv);
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "render/lightman.h"
+#include "main/memcard.h"
+
+cLightMan* cLightMan::TheLightMan = 0;
+#ifndef SKIP_ASM
+// The C++ build defines it above the functions: the static initialiser is named after it.
+bool cMCOverlayManager::mSaveInProgress = false;
+#endif
+int D_0033EFC0 = 0;
+int D_0033EFC4 = 0;
+int D_0033EFC8 = 0;
+int D_0033EFCC = 0;
+int D_0033EFD0 = 0;
+int D_0033EFD4 = 0;
+int D_0033EFD8 = 0;
+int D_0033EFDC = 0;
+int D_0033EFE0 = 0;
+int D_0033EFE4 = 0;
+int D_0033EFE8 = 0;
+int D_0033EFEC = 0;
+int D_0033EFF0 = 0;
+int D_0033EFF4 = 0;
+int D_0033EFF8 = 0;
+int D_0033EFFC = 0;
+int D_0033F000 = 0;
+int D_0033F004 = 0;
+int D_0033F008 = 0;
+int D_0033F00C = 0;

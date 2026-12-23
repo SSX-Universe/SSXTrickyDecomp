@@ -468,3 +468,10 @@ void func_002E1000(int voice, int level)
     func_002E00E0(psmv);
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sndmix.h"
+
+SNDFXSTATE D_00358EC0 __attribute__((aligned(64))) = { { { 0 } } };
+// Nothing refers to these: the rest of the piece.
+int D_0035A6C8[14] = { 0 };

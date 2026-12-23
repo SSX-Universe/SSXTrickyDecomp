@@ -33,11 +33,17 @@ void func_0025F598(cObjUnknown346488* obj, const char* name);
 void func_0025FD40(cObjUnknown346488* obj);
 int func_002FD260(const char* text); // its length
 
+#endif
+
+#include "render/ps2graphicsman.h"
+
 // A reflection texture of a course in data/textures/specmap.ssh (descriptive name). Size 0xC.
 struct tSpecularMap {
     /* 0x0 */ char Name[8];
     /* 0x8 */ eGMTexLockType LockType;
 };
+
+#ifdef SKIP_ASM
 extern tSpecularMap D_00346F60[24]; // two for each course: garis and garie, snows and snowe, ...
 
 extern tInstanceScripts D_003D2D70; // what an instance has when the course has no script file
@@ -742,3 +748,50 @@ int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures)
     return 1;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+extern const char D_003A8708[];
+extern const char D_003A8710[];
+extern const char D_003A8718[];
+extern const char D_003A8720[];
+extern const char D_003A8728[];
+extern const char D_003A8730[];
+extern const char D_003A8738[];
+extern const char D_003A8740[];
+extern const char D_003A8748[];
+extern const char D_003A8750[];
+extern const char D_003A8758[];
+extern const char D_003A8760[];
+extern const char D_003A8768[];
+
+tSpecularMap D_00346F60[24] = {
+    { "garis", GM_TEXTYPE_DYNAMIC },
+    { "garie", GM_TEXTYPE_DYNAMIC },
+    { "snows", GM_TEXTYPE_DYNAMIC },
+    { "snowe", GM_TEXTYPE_DYNAMIC },
+    { "elyss", GM_TEXTYPE_DYNAMIC },
+    { "elyse", GM_TEXTYPE_DYNAMIC },
+    { "mesas", GM_TEXTYPE_DYNAMIC },
+    { "mesae", GM_TEXTYPE_DYNAMIC },
+    { "merqs", GM_TEXTYPE_DYNAMIC },
+    { "merqe", GM_TEXTYPE_DYNAMIC },
+    { "alohs", GM_TEXTYPE_DYNAMIC },
+    { "alohe", GM_TEXTYPE_DYNAMIC },
+    { "pipes", GM_TEXTYPE_DYNAMIC },
+    { "pipee", GM_TEXTYPE_DYNAMIC },
+    { "untrs", GM_TEXTYPE_DYNAMIC },
+    { "untre", GM_TEXTYPE_DYNAMIC },
+    { "tokys", GM_TEXTYPE_DYNAMIC },
+    { "tokye", GM_TEXTYPE_DYNAMIC },
+    { "trics", GM_TEXTYPE_DYNAMIC },
+    { "trice", GM_TEXTYPE_DYNAMIC },
+    { "alass", GM_TEXTYPE_DYNAMIC },
+    { "alase", GM_TEXTYPE_DYNAMIC },
+    { "fends", GM_TEXTYPE_DYNAMIC },
+    { "fende", GM_TEXTYPE_DYNAMIC },
+};
+// Nothing refers to these.
+const char* D_00347080[14] = {
+    D_003A8708, D_003A8710, D_003A8718, D_003A8720, D_003A8728, D_003A8730, D_003A8738, D_003A8740, D_003A8748,
+    D_003A8750, D_003A8758, D_003A8760, D_003A8768, 0,
+};

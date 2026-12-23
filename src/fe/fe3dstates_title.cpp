@@ -2685,3 +2685,123 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029E858);
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E890);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E8E0);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+extern const char D_003B2238[];
+extern const char D_003B2248[];
+extern const char D_003B2258[];
+extern const char D_003B2278[];
+extern const char D_003B2290[];
+extern const char D_003B22A0[];
+extern const char D_003B22B0[];
+extern const char D_003B22C0[];
+extern const char D_003B22D0[];
+extern const char D_003B22E0[];
+extern const char D_003B22F8[];
+extern const char D_003B2308[];
+extern const char D_003B2318[];
+extern const char D_003B2330[];
+extern const char D_003B2340[];
+extern const char D_003B2350[];
+extern const char D_003B2360[];
+extern const char D_003B2370[];
+extern const char D_003B2380[];
+extern const char D_003B2390[];
+extern const char D_003B23A0[];
+extern const char D_003B2560[];
+extern const char D_003B2570[];
+extern const char D_003B2580[];
+extern const char D_003B2588[];
+extern const char D_003B2598[];
+extern const char D_003B25A0[];
+extern const char D_003B25A8[];
+extern const char D_003B25B8[];
+extern const char D_003B25C0[];
+extern const char D_003B25D0[];
+extern const char D_003B25E0[];
+extern const char D_003B25E8[];
+extern const char D_003B2608[];
+extern const char D_003B2610[];
+extern const char D_003B2618[];
+extern const char D_003B2638[];
+extern const char D_003B2640[];
+extern const char D_003B2648[];
+extern const char D_003B2658[];
+extern const char D_003B2668[];
+extern const char D_003B2670[];
+extern const char D_003B2680[];
+extern const char D_003B2690[];
+extern const char D_003B2698[];
+extern const char D_003B26B0[];
+extern const char D_003B26C8[];
+extern const char D_003B26D0[];
+extern const char D_003B26E0[];
+extern const char D_003B26F8[];
+extern const char D_003B2700[];
+extern const char D_003B2718[];
+extern const char D_003B2728[];
+extern const char D_003B2730[];
+extern const char D_003B2748[];
+extern const char D_003B2758[];
+extern const char D_003B2760[];
+extern const char D_003B2770[];
+extern const char D_003B2778[];
+extern const char D_003B2780[];
+extern const char D_003B2790[];
+extern const char D_003B2798[];
+extern const char D_003B27A8[];
+extern const char D_003B27B0[];
+extern const char D_003B27C0[];
+extern const char D_003B27D0[];
+extern const char D_003B27E0[];
+extern const char D_003B27F0[];
+extern const char D_003B27F8[];
+extern const char D_003B2810[];
+extern const char D_003B2818[];
+extern const char D_003B2820[];
+extern const char D_003B2830[];
+extern const char D_003B2838[];
+extern const char D_003B2840[];
+extern const char D_003B2848[];
+extern const char D_003B2858[];
+
+// The line spacing of the lists.
+float D_00348030 = 10.0f;
+const char* D_00348038[12] = {
+    D_003B2238, 0, D_003B2248, D_003B2258, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
+    D_003B22E0,
+};
+const char* D_00348068[12] = {
+    D_003B2238, 0, D_003B2248, D_003B22F8, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
+    D_003B22E0,
+};
+const char* D_00348098[12] = {
+    D_003B2308, 0, D_003B2318, D_003B2330, D_003B2340, D_003B2350, 0, D_003B2360, D_003B2370, D_003B2380, D_003B2390,
+    D_003B23A0,
+};
+tFE3DStateDVDText D_003480C8[21] = {
+    { D_003B2560, D_003B2570, D_003B2580 },
+    { D_003B2588, D_003B2598, D_003B25A0 },
+    { D_003B25A8, D_003B2570, D_003B25B8 },
+    { D_003B25C0, D_003B25D0, D_003B25E0 },
+    { D_003B25E8, D_003B2608, D_003B2610 },
+    { D_003B2618, D_003B2638, D_003B2640 },
+    { D_003B2648, D_003B2658, D_003B2668 },
+    { D_003B2670, D_003B2680, D_003B2690 },
+    { D_003B2698, D_003B26B0, D_003B26C8 },
+    { D_003B26D0, D_003B26E0, D_003B26F8 },
+    { D_003B2700, D_003B2718, D_003B2728 },
+    { D_003B2730, D_003B2748, D_003B2758 },
+    { D_003B2760, D_003B2770, D_003B2778 },
+    { D_003B2780, D_003B2570, D_003B2790 },
+    { D_003B2798, D_003B2570, D_003B27A8 },
+    { D_003B27B0, D_003B2770, D_003B2778 },
+    { D_003B27C0, D_003B27D0, D_003B2580 },
+    { D_003B27E0, D_003B2570, D_003B27F0 },
+    { D_003B27F8, D_003B2810, D_003B2818 },
+    { D_003B2820, D_003B2830, D_003B2838 },
+    { D_003B2840, D_003B2848, D_003B2858 },
+};
+float D_003481C4 = 0.8f;
+float D_003481C8 = 0.9f;
+float D_003481CC = 0.9f;

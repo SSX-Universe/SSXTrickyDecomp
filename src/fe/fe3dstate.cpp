@@ -1153,3 +1153,41 @@ INCLUDE_ASM("fe/fe3dstate", func_00276B20);
 INCLUDE_ASM("fe/fe3dstate", func_00276B58);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276BA8);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+tFE3DUnknown347F20 D_00347F20[17] = {
+    { 0, -1, 529 },
+    { 1, 81, 535 },
+    { 2, 81, 541 },
+    { 4, 81, 3326 },
+    { 8, 80, 538 },
+    { 16, 81, 543 },
+    { 32, 81, 536 },
+    { 64, 81, 531 },
+    { 128, 81, 539 },
+    { 256, 80, 530 },
+    { 512, 81, 540 },
+    { 1024, 81, 534 },
+    { 2048, 79, 532 },
+    { 4096, 80, 533 },
+    { 8192, 82, 537 },
+    { 16384, 81, 529 },
+    { 32768, 79, 542 },
+};
+extern const char D_003AE5E8[];
+extern const char D_003AE600[];
+extern const char D_003AE618[];
+extern const char D_003AE628[];
+extern const char D_003AE640[];
+extern const char D_003AE650[];
+extern const char D_003AE660[];
+extern const char D_003AE668[];
+extern const char D_003AE680[];
+extern const char D_003AE688[];
+
+// Nothing refers to these: a number after the table, then a table of names.
+int D_00347FEC = 3;
+const char* D_00347FF0[12] = {
+    0, 0, D_003AE5E8, D_003AE600, D_003AE618, D_003AE628, D_003AE640, D_003AE650, D_003AE660, D_003AE668, D_003AE680,
+    D_003AE688,
+};

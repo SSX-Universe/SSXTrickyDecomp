@@ -612,3 +612,13 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
     return 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "camera/camera.h"
+
+extern cBxCamera D_00335730;
+cBxCamera* D_003365F0 = &D_00335730;
+int D_003365F4 = 0;
+int D_003365F8 = 0;
+float D_003365FC = 0.0f;
+float D_00336600 = 0.0f;

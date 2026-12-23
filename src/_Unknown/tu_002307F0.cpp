@@ -3019,3 +3019,8 @@ INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A3528);
 
 INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A38E8);
 
+// The unit's .data, at the end of the file (doc/data_sections.md).
+extern const char D_003A25F0[];
+
+float D_00343998 = 30.0f;
+const char* D_0034399C = D_003A25F0;

@@ -1209,3 +1209,4 @@ INCLUDE_RODATA("_Unknown/tu_00157DA0", _vt$16cBoarderSequence);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 #include "_Unknown/tu_00157DA0_data.inc"
+#include "_Unknown/tu_00157DA0_names.inc"

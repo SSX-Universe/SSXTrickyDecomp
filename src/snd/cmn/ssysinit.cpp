@@ -143,3 +143,7 @@ int SNDSYS_restore()
     return SNDMEMI_percentused();
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_00350760 = 0;
+int D_00350764 = 0;

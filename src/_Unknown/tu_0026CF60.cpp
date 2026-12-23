@@ -7,10 +7,10 @@
 
 
 extern int D_003352B0;
-extern const int D_00347E60[12];
-extern const int D_00347E90[12];
-extern const int D_00347EC0[12];
-extern const int D_00347EF0[1][12]; // one code for each character that has one
+extern int D_00347E60[12];
+extern int D_00347E90[12];
+extern int D_00347EC0[12];
+extern int D_00347EF0[1][12]; // one code for each character that has one
 
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026CF60__FP14tFE3DUnknown74);
 #ifdef SKIP_ASM
@@ -72,3 +72,9 @@ void func_0026CF60(tFE3DUnknown74* record)
     record->Unknown34 = 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_00347E60[12] = { 2048, 32, 4, 64, 16, 2, 32, 16, 8, 64, 2048, 1 };
+int D_00347E90[12] = { 32, 32, 4, 32, 32, 2, 2048, 2048, 8, 2048, 2048, 1 };
+int D_00347EC0[12] = { 2048, 2048, 4, 64, 64, 2, 32, 32, 8, 16, 16, 1 };
+int D_00347EF0[1][12] = { { 2048, 2048, 4, 2048, 2048, 2, 2048, 2048, 8, 2048, 2048, 1 } };

@@ -1948,3 +1948,19 @@ int SNDPLATFORM_filterremove(int key, int order)
     return 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "snddrv.h"
+
+extern char D_003B9130[]; // in .sdata
+char* D_00353180 = D_003B9130;
+int D_00353184 = 0;
+SNDPLATFORMSTATE D_003531C0 __attribute__((aligned(64))) = { { 0 } };
+// The DTS encoder's functions, which DTSENC_install sets.
+int (*D_00353D40)(int, int, int*, int*) __attribute__((aligned(64))) = 0;
+int (*D_00353D44)(int, int, char*) = 0;
+int (*D_00353D48)(int*, int, char*) = 0;
+char D_00353D50[0x210] __attribute__((aligned(16))) = { 0 };
+char D_00353F60[0x2000] __attribute__((aligned(16))) = { 0 };
+int D_00355F60 = 0;
+char D_00355F80[0x2C00] __attribute__((aligned(64))) = { 0 };

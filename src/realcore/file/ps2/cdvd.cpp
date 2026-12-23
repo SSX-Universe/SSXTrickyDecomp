@@ -564,3 +564,6 @@ int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-by
 char D_00349DC0[0x800] = { 0 };  // the sector buffer
 char D_0034A5C0[0x800] = { 0 };  // the callback thread's stack
 char D_0034ADC0[0x4000] = { 0 }; // the reader thread's stack
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+char D_0034EDC0[256] = { 0 };
