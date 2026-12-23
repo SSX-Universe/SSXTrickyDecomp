@@ -60,7 +60,6 @@ int cSpeechBank::IsBank(int bank)
 
 INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiii);
 #ifdef SKIP_ASM
-// 81.8%, see doc/problematic_functions.md
 cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volControl, int a5)
 {
     mStream = stream;
@@ -86,7 +85,6 @@ INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceii);
 
 INCLUDE_ASM("sound/speechsys", _$_15cSpeechInstance);
 #ifdef SKIP_ASM
-// 65.8%, see doc/problematic_functions.md
 cSpeechInstance::~cSpeechInstance()
 {
     int i;
@@ -233,7 +231,6 @@ void cSpeechSys::SPEECH_Init()
 
 INCLUDE_ASM("sound/speechsys", func_002288D8__10cSpeechSys);
 #ifdef SKIP_ASM
-// 85.8%, see doc/problematic_functions.md
 void cSpeechSys::func_002288D8()
 {
     for (int i = 0; i < 2; i++) {
@@ -261,7 +258,6 @@ int cSpeechSys::func_00228958(int index)
 
 INCLUDE_ASM("sound/speechsys", func_00228998__10cSpeechSys);
 #ifdef SKIP_ASM
-// 84.4%, see doc/problematic_functions.md
 void cSpeechSys::func_00228998()
 {
     for (int i = 0; i < 2; i++) {

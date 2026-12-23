@@ -10,7 +10,6 @@ INCLUDE_ASM("ai/aiworld", func_00115E28);
 
 INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
 #ifdef SKIP_ASM
-// 78.6%, see doc/problematic_functions.md
 void func_00115FE8(cAIWorld* world)
 {
     int i = 0;
@@ -144,7 +143,7 @@ void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 66.9%, see doc/problematic_functions.md
+// 44.6%, see doc/problematic_functions.md
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 {
     func_001163A0();

@@ -35,7 +35,6 @@ INCLUDE_ASM("sound/banksys", SFX_End__8cBankSys);
 
 INCLUDE_ASM("sound/banksys", func_0020CDB0__Fv);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
 // The static initialiser of three t3Vector globals (the same three as crowdsys's func_00221428), listed in the
 // constructor table.
 extern t3Vector D_003D2988;

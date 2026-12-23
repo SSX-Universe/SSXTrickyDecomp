@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 74.2%, see doc/problematic_functions.md
 // Evaluates every active channel at time into Vals.
 void cAnimFrame::update(float time)
 {
@@ -50,7 +50,6 @@ void cCamAnimFrame::update(float time)
 
 INCLUDE_ASM("object/keyframeanim", nextSegment__12cAnimChannelRif);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
 cAnimSegment* cAnimChannel::nextSegment(int& seg, const float time)
 {
     cAnimSegment* segment;

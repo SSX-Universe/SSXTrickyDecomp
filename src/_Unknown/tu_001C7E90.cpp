@@ -74,7 +74,6 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8EC8__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 86.7%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C8EC8()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
@@ -107,7 +106,6 @@ void cSnowFallMan::func_001C90C8(float alpha)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C90D0__12cSnowFallManf);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C90D0(float density)
 {
     Density = density;
@@ -159,7 +157,7 @@ void cSnowFallMan::func_001C9208(const t4Vector& velocity)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9218__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 57.8%, see doc/problematic_functions.md
+// 70.3%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C9218()
 {
     float span = CellSize + CellSize;
@@ -175,7 +173,7 @@ void cSnowFallMan::func_001C9218()
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", update__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 16.5%, see doc/problematic_functions.md
+// 0.0%, see doc/problematic_functions.md
 void cSnowFallMan::update()
 {
     for (int i = 0; i < 4; i++) {

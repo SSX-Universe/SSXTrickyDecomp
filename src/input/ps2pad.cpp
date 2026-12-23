@@ -30,7 +30,7 @@ static const tPadKey D_003857C0[14] = {
 
 INCLUDE_ASM("input/ps2pad", __9cPadCache);
 #ifdef SKIP_ASM
-// 83.8%, see doc/problematic_functions.md
+// 90.6%, see doc/problematic_functions.md
 cPadCache::cPadCache()
 {
     NumPads = 0;
@@ -49,7 +49,6 @@ cPadCache::cPadCache()
 
 INCLUDE_ASM("input/ps2pad", purge__9cPadCache);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
 void cPadCache::purge()
 {
     for (int i = 0; i < NumPads; i++) {
@@ -73,7 +72,7 @@ void cPadCache::func_0017A658()
 
 INCLUDE_ASM("input/ps2pad", ReadPads__9cPadCache);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 void cPadCache::ReadPads()
 {
     int i = 0;
@@ -88,7 +87,6 @@ void cPadCache::ReadPads()
 
 INCLUDE_ASM("input/ps2pad", GetInputs__9cPadCache);
 #ifdef SKIP_ASM
-// 82%, see doc/problematic_functions.md
 int cPadCache::GetInputs()
 {
     if (Unknown0C == Unknown10) {
@@ -115,7 +113,6 @@ cPadDevice* cPadCache::GetPad(int pad)
 
 INCLUDE_ASM("input/ps2pad", func_0017A840__9cPadCachePi);
 #ifdef SKIP_ASM
-// 76%, see doc/problematic_functions.md
 int cPadCache::func_0017A840(int* pad)
 {
     int numPads = NumPads;
@@ -142,7 +139,6 @@ int cPadCache::func_0017A898(int pad)
 
 INCLUDE_ASM("input/ps2pad", func_0017A8B0__9cPadCache);
 #ifdef SKIP_ASM
-// 79%, see doc/problematic_functions.md
 void cPadCache::func_0017A8B0()
 {
     for (int i = 0; i < NumPads; i++) {

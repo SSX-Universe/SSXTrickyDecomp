@@ -122,7 +122,6 @@ void cFE3DIcon::func_002ADF88()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__14cFE3DTiledIcon);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 void cFE3DTiledIcon::unknownSlot11()
 {
     if (!Unknown14) {
@@ -146,7 +145,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE760__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 float cFE3DProgressBar::func_002AE760()
 {
     Unknown160 = Unknown160 + Unknown164;
@@ -162,7 +160,6 @@ float cFE3DProgressBar::func_002AE760()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE7F0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 float cFE3DProgressBar::func_002AE7F0()
 {
     Unknown160 = Unknown160 - Unknown164;
@@ -180,7 +177,6 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPCi);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // Moves the bar when the message is the direction it grows or shrinks in, and tells the widget at that end and the state.
 int cFE3DProgressBar::unknownSlot28(const int* message)
 {
@@ -380,7 +376,6 @@ int cFE3DWListBox::func_002AFFD0()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPCi);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Moves the selection through the list, wrapping round at the ends.
 int cFE3DWListBox::unknownSlot28(const int* message)
 {
@@ -460,7 +455,7 @@ void cFE3DWNameEntry::func_002B0428(char value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__15cFE3DWNameEntryP8t4Vector);
 #ifdef SKIP_ASM
-// 86.0%, see doc/problematic_functions.md
+// 92.7%, see doc/problematic_functions.md
 // The size of the grid of 42 characters.
 void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
 {
@@ -490,7 +485,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B0B90);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__10cFE3DWText);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cFE3DWText::unknownSlot11()
 {
     if (!Unknown14) {
@@ -514,7 +508,6 @@ void cFE3DWText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__10cFE3DWTextP8t4Vector);
 #ifdef SKIP_ASM
-// 90.0%, see doc/problematic_functions.md
 void cFE3DWText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(Unknown12C.func_001964D8(), Unknown12C.func_00196530(), 0.0f, 0.0f);
@@ -650,7 +643,7 @@ void cFE3DWSingleLineText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 #ifdef SKIP_ASM
-// 68.3%, see doc/problematic_functions.md
+// 85.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -746,7 +739,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 84.7%, see doc/problematic_functions.md
+// 85.6%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {
@@ -815,7 +808,6 @@ void cFE3DWColouredText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__18cFE3DWColouredTextP8t4Vector);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
 void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 {
     cFE3DWSingleLineText::unknownSlot37(out);
@@ -858,7 +850,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B1B20);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot39()
 {
     Unknown1B0 = Unknown100.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
@@ -967,7 +958,6 @@ void cFE3DScrollingText::func_002B1FF0(float value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__18cFE3DScrollingTextRC8t4Vector);
 #ifdef SKIP_ASM
-// 58.6%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 {
     Unknown1B0 = value.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
@@ -979,7 +969,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 93.1%, see doc/problematic_functions.md
+// 94.8%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot12()
 {
     if (Unknown14) {

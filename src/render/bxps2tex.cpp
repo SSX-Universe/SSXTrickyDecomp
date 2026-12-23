@@ -166,7 +166,6 @@ void cPS2TexMan::AddFrameTargetPacket(int textureId, unsigned long*& packet)
 }
 #endif
 
-// 25.8%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 #ifdef SKIP_ASM
 void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet)
@@ -202,7 +201,7 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
 }
 #endif
 
-// 90%, see doc/problematic_functions.md
+// 20.5%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", SetNewTextureData__10cPS2TexManPCcT1i);
 #ifdef SKIP_ASM
 void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textureId)
@@ -432,7 +431,7 @@ void cPS2TexMan::func_001C3BA8(int textureId, int address)
 }
 #endif
 
-// 64.5%, see doc/problematic_functions.md
+// 73.7%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C3D88__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
 void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
@@ -501,7 +500,7 @@ void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
 }
 #endif
 
-// 97.6%, see doc/problematic_functions.md
+// 64.5%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C3F68__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
 void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
@@ -698,7 +697,6 @@ void cPS2DrawStateMan::func_001C4D30(int a, int b)
 }
 #endif
 
-// 80.9%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C4D68__16cPS2DrawStateManP13tPS2DrawState);
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
@@ -811,7 +809,7 @@ void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& pack
 }
 #endif
 
-// 67.2%, see doc/problematic_functions.md
+// 46.3%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C5AC0__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::func_001C5AC0(int mode, int context, unsigned long*& packet)
@@ -861,7 +859,7 @@ int func_001C7068(tTexStateNode* node, int a, int b)
 }
 #endif
 
-// 69.5%, see doc/problematic_functions.md
+// 76.9%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
 int cPS2DrawStateMan::func_001C7088()

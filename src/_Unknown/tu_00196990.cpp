@@ -31,7 +31,6 @@ int cEventPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* 
 
 INCLUDE_ASM("_Unknown/tu_00196990", isForkInPath__10cEventPathff);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 bool cEventPath::isForkInPath(float l, float h)
 {
     float start = l < 0.0f ? 0.0f : Unknown38 - l;

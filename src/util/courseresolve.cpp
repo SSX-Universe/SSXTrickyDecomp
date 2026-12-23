@@ -5,7 +5,6 @@
 INCLUDE_ASM("util/courseresolve", func_00185B18__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
 // Loads the files of the course with this id into the slots.
-// 83.6%, see doc/problematic_functions.md
 void cCourseResolveUnknown::func_00185B18(int id)
 {
     tCourseEntry* course = 0;
@@ -82,7 +81,7 @@ void func_00185F80()
 INCLUDE_ASM("util/courseresolve", func_00185F90__Fv);
 #ifdef SKIP_ASM
 // Sets up the global: constructs its ten resolvers, counts the courses and clears the slots.
-// 89.2%, see doc/problematic_functions.md
+// 98.6%, see doc/problematic_functions.md
 void func_00185F90()
 {
     cCourseResolveUnknown* p = &D_00337CE8;
@@ -115,7 +114,6 @@ void func_00185F90()
 
 INCLUDE_ASM("util/courseresolve", _$_21cCourseResolveUnknown);
 #ifdef SKIP_ASM
-// 85.6%, see doc/problematic_functions.md
 cCourseResolveUnknown::~cCourseResolveUnknown()
 {
 }

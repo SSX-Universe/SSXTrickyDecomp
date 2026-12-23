@@ -503,7 +503,6 @@ int cFE3DSound::func_00271398()
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_00271390__10cFE3DSoundi);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 void cFE3DSound::func_00271390(int mode)
 {
     if (D_00343050->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) != keSOUNDMANAGER_SETMODE_RESTART) {

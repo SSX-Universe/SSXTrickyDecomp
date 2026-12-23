@@ -27,7 +27,7 @@ float cAIUnknown5820::func_00155410()
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155440__14cAIUnknown5820);
 #ifdef SKIP_ASM
-// 79.8%, see doc/problematic_functions.md
+// 84.2%, see doc/problematic_functions.md
 int cAIUnknown5820::func_00155440()
 {
     float value = Multiplier * Score * 0.6786545f;
@@ -41,7 +41,7 @@ int cAIUnknown5820::func_00155440()
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_001554C0__14cAIUnknown5820);
 #ifdef SKIP_ASM
-// 78.5%, see doc/problematic_functions.md
+// 79.8%, see doc/problematic_functions.md
 int cAIUnknown5820::func_001554C0()
 {
     float value = Score * 0.6786545f;

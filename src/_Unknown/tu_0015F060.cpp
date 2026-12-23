@@ -21,7 +21,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060);
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F300__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 81.1%, see doc/problematic_functions.md
+// 88.1%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F300(cBoarderSequence* sequence)
 {
     for (int i = 0; i < 4; i++) {
@@ -35,7 +35,7 @@ void cAIUnknown46C0::func_0015F300(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F390__14cAIUnknown46C0f);
 #ifdef SKIP_ASM
-// 69.2%, see doc/problematic_functions.md
+// 87.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F390(float value)
 {
     for (int i = 0; i < 3; i++) {
@@ -133,7 +133,6 @@ float cAIUnknown46C0::func_0015FE70(int layer)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FEC8__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
-// 86.7%, see doc/problematic_functions.md
 float cAIUnknown46C0::func_0015FEC8(int layer)
 {
     cBoarderSequence* sequence = Layers[layer].func_0015A6C8(SequenceIds[layer]);
@@ -146,7 +145,6 @@ float cAIUnknown46C0::func_0015FEC8(int layer)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FF40__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 int cAIUnknown46C0::func_0015FF40(int layer)
 {
     cBoarderSequence* sequence = Layers[layer].func_0015A6C8(SequenceIds[layer]);
@@ -202,7 +200,6 @@ void cAIUnknown46C0::func_001600D0(cBxReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160140__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 {
     float progress = Unknown24->Unknown1F0.Vector.X;
@@ -217,7 +214,6 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSe
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 {
     int index = Unknown24->Unknown420;
@@ -238,7 +234,6 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSe
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160AF0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 {
     sequence->Frame = Unknown24->Unknown238.Vector.X * (sequence->Animations[0]->Frames->Count - 1);
@@ -251,7 +246,6 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSe
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161300__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00161300(cBoarderSequence* sequence)
 {
     sequence->Frame = (1.0f - Unknown24->Unknown208.Vector.X) * (sequence->Animations[0]->Frames->Count - 1);

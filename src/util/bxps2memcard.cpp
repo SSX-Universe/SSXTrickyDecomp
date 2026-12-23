@@ -22,7 +22,6 @@ cPS2MemCard::~cPS2MemCard()
 }
 #endif
 
-// 20%, see doc/problematic_functions.md
 INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::Init()
@@ -563,7 +562,6 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
 }
 #endif
 
-// 85%, see doc/problematic_functions.md
 INCLUDE_ASM("util/bxps2memcard", DisableFullSlots__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::DisableFullSlots()

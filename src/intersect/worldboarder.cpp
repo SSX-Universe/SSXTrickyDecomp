@@ -51,7 +51,6 @@ void cWorldBoarder::func_00257C80(int value)
 
 INCLUDE_ASM("intersect/worldboarder", func_00257C88__13cWorldBoarderRC8t4Vector);
 #ifdef SKIP_ASM
-// 50%, see doc/problematic_functions.md
 void cWorldBoarder::func_00257C88(const t4Vector& vector)
 {
     Unknown2D0 = 1;

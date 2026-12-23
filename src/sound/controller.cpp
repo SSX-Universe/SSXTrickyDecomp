@@ -11,7 +11,6 @@ cController::~cController()
 
 INCLUDE_ASM("sound/controller", Update__20cBankMonitorInstanceP11cControllerf);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 void cBankMonitorInstance::Update(cController* Monitor, float Time)
 {
     if (IsFree()) {

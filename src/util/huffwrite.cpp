@@ -41,7 +41,7 @@ void func_00241E88(tHuffEncoder* enc, tHuffBuffer* out, unsigned int value, unsi
 
 INCLUDE_ASM("util/huffwrite", func_00241F78__FP12tHuffEncoderUii);
 #ifdef SKIP_ASM
-// 77.8%, see doc/problematic_functions.md
+// 68.2%, see doc/problematic_functions.md
 // Stores the code length (depth) of every leaf below node.
 void func_00241F78(tHuffEncoder* enc, unsigned int node, int depth)
 {
@@ -169,7 +169,6 @@ void func_00242548(tHuffEncoder* enc, tHuffBuffer* out, unsigned int symbol)
 
 INCLUDE_ASM("util/huffwrite", func_00242578__FP12tHuffEncoder);
 #ifdef SKIP_ASM
-// 91.2%, see doc/problematic_functions.md
 // Fills the length class tables: class i has ExtraBits[i] extra bits and starts at Base[i].
 void func_00242578(tHuffEncoder* enc)
 {

@@ -168,7 +168,6 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, i
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
 // Keeps the trigger's sound instance up to date, starting one for a new trigger.
 void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume,
                                          bool Positional, t3Vector Position)
@@ -197,7 +196,6 @@ void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__20cWorldTriggerManager);
 #ifdef SKIP_ASM
-// 82.1%, see doc/problematic_functions.md
 // Updates the triggers touched this frame; the others are released.
 void cWorldTriggerManager::Update()
 {
@@ -217,7 +215,6 @@ void cWorldTriggerManager::Update()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", StopAllTriggers__20cWorldTriggerManager);
 #ifdef SKIP_ASM
-// 80.8%, see doc/problematic_functions.md
 void cWorldTriggerManager::StopAllTriggers()
 {
     for (int i = 0; i < 40; i++) {
@@ -231,7 +228,6 @@ void cWorldTriggerManager::StopAllTriggers()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", StopTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-// 84.3%, see doc/problematic_functions.md
 // Stops every instance playing an audio trigger.
 void cWorldTriggerManager::StopTrigger(int audioTrigger)
 {
@@ -615,7 +611,7 @@ bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWo
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadChantBanks__20cWorldTriggerManagerPCc);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 // Reads the chant bank file: the numbers of banks (COUNT) and, in GLOBAL, the names of each character's banks, which
 // the file gives as MAC1, MAC2, ..., MOBY1, ... (descriptive name).
 void cWorldTriggerManager::LoadChantBanks(const char* path)
@@ -757,7 +753,6 @@ int cWorldTriggerManager::AfterCollisionTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectHit__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-// 77.9%, see doc/problematic_functions.md
 // Whether an object has been hit. The last answer is cached.
 bool cWorldTriggerManager::ObjectHit(int Inst)
 {

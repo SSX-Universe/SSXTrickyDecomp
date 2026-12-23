@@ -252,7 +252,6 @@ void CString::func_002B8418(char* out, unsigned int size) const
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B84B0__C7CString);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 // Returns the text in a new 8-bit buffer.
 C8bitBuffer* CString::func_002B84B0() const
 {
@@ -709,7 +708,6 @@ float CString::func_002B9400() const
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9458__7CStringPCce);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Sets the string from a printf format.
 void CString::func_002B9458(const char* format, ...)
 {

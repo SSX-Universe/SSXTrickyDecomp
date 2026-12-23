@@ -273,7 +273,7 @@ cScreenOverlay::cScreenOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001A7DB8__14cScreenOverlayi);
 #ifdef SKIP_ASM
-// 64.5%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 void cScreenOverlay::func_001A7DB8(int arg)
 {
     unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
@@ -292,7 +292,7 @@ void cScreenOverlay::func_001A7DB8(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A7E70__14cScreenOverlayi);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 void cScreenOverlay::func_001A7E70(int arg)
 {
     unsigned int bit = arg < 0 ? 0xFFFFFFFF : 1 << arg;
@@ -372,7 +372,6 @@ void cScreenOverlay::func_001A8678()
 
 INCLUDE_ASM("ui/overlayman", func_001A8688__14cScreenOverlayi);
 #ifdef SKIP_ASM
-// 82.1%, see doc/problematic_functions.md
 // Reads the buttons newly pressed on a pad (the first one with a player when pad is negative).
 int cScreenOverlay::func_001A8688(int pad)
 {
@@ -405,7 +404,7 @@ int cScreenOverlay::func_001A8688(int pad)
 
 INCLUDE_ASM("ui/overlayman", func_001A87A0__14cScreenOverlayi);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
+// 90.1%, see doc/problematic_functions.md
 // Reads the buttons held on a pad (the first one with a player holding what was held last when pad is negative),
 // repeating them after a delay.
 int cScreenOverlay::func_001A87A0(int pad)
@@ -486,7 +485,7 @@ cBackdropOverlay::cBackdropOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001A89B0__16cBackdropOverlayfi);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
+// 96.1%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A89B0(float value, int bits)
 {
     Unknown60 = Unknown60 | bits;
@@ -525,7 +524,6 @@ void cBackdropOverlay::func_001A89B0(float value, int bits)
 
 INCLUDE_ASM("ui/overlayman", func_001A8AD8__16cBackdropOverlayfi);
 #ifdef SKIP_ASM
-// 94.7%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A8AD8(float value, int bits)
 {
     Unknown78 = value;
@@ -549,7 +547,6 @@ void cBackdropOverlay::func_001A8AD8(float value, int bits)
 
 INCLUDE_ASM("ui/overlayman", func_001A8B70__16cBackdropOverlayi);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A8B70(int bits)
 {
     Unknown90 = Unknown90 | bits;
@@ -583,7 +580,7 @@ void cBackdropOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001A8C50__16cBackdropOverlay);
 #ifdef SKIP_ASM
-// 94.1%, see doc/problematic_functions.md
+// 97.7%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A8C50()
 {
     int flags = Unknown60;
@@ -647,7 +644,7 @@ void cBackdropOverlay::func_001A8C50()
 
 INCLUDE_ASM("ui/overlayman", func_001A8E10__16cBackdropOverlay);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 90.1%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A8E10()
 {
     if (Unknown78 > 0.0f) {
@@ -804,7 +801,6 @@ INCLUDE_ASM("ui/overlayman", func_001ADD28);
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__17cCountdownOverlayi);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 void cCountdownOverlay::func_001C0050(int arg)
 {
     Unknown2C = 90;
@@ -817,7 +813,6 @@ void cCountdownOverlay::func_001C0050(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cCountdownOverlay);
 #ifdef SKIP_ASM
-// 84.4%, see doc/problematic_functions.md
 void cCountdownOverlay::func_001A88F8()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
@@ -843,7 +838,7 @@ void cCountdownOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__17cCountdownOverlay);
 #ifdef SKIP_ASM
-// 82.3%, see doc/problematic_functions.md
+// 83.7%, see doc/problematic_functions.md
 void cCountdownOverlay::func_001C0060()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
@@ -884,7 +879,6 @@ void cPopAsyncLoadOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__20cPopAsyncLoadOverlay);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 void cPopAsyncLoadOverlay::func_001C0060()
 {
     D_00337C58->Unknown724->func_001E9458(0x13);
@@ -1099,7 +1093,6 @@ void cLessonControllerOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", __12cSaveOverlayi);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
 cSaveOverlay::cSaveOverlay()
 {
     Unknown434 = 0x1C2;
@@ -1285,7 +1278,7 @@ INCLUDE_ASM("ui/overlayman", func_001BDD90__23cSelectNextVenueOverlay);
 
 INCLUDE_ASM("ui/overlayman", _$_23cSelectNextVenueOverlay);
 #ifdef SKIP_ASM
-// 67.4%, see doc/problematic_functions.md
+// 84.5%, see doc/problematic_functions.md
 cSelectNextVenueOverlay::~cSelectNextVenueOverlay()
 {
 }
@@ -1486,7 +1479,7 @@ INCLUDE_ASM("ui/overlayman", func_001BFDE8__12cSaveOverlay);
 INCLUDE_ASM("ui/overlayman", func_001BFDF8__12cSaveOverlayi);
 
 INCLUDE_ASM("ui/overlayman", _$_12cSaveOverlay);
-// 64.2%, see doc/problematic_functions.md (defined inline in saveoverlay.h)
+// Defined inline in saveoverlay.h.
 
 INCLUDE_ASM("ui/overlayman", __tf12cSaveOverlay);
 

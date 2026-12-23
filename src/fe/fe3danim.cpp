@@ -26,7 +26,6 @@ INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DMovieGeometryi);
 
 INCLUDE_ASM("fe/fe3danim", func_00269EA0__9cFE3DAnim);
 #ifdef SKIP_ASM
-// 66.7%, see doc/problematic_functions.md
 void cFE3DAnim::func_00269EA0()
 {
     Unknown0A8 = 1.0f / (Unknown0A4 * 60.0f * 60.0f);
@@ -51,7 +50,6 @@ INCLUDE_ASM("fe/fe3danim", __11cFE3DCamera);
 
 INCLUDE_ASM("fe/fe3danim", func_0026A5D0__11cFE3DCameraPC14cAIUnknownView);
 #ifdef SKIP_ASM
-// 94.1%, see doc/problematic_functions.md
 void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
 {
     func_00260278(&D_00346488, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);

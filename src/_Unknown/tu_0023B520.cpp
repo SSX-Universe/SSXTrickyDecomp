@@ -68,7 +68,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BCC0__14cUnknown23BB70);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __13cAsyncBigFile);
 #ifdef SKIP_ASM
-// 71.0%, see doc/problematic_functions.md
+// 92.8%, see doc/problematic_functions.md
 cAsyncBigFile::cAsyncBigFile() : Unknown00(1), Unknown04(0), Unknown0C(0)
 {
     if (D_00343A54 == 0) {

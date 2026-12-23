@@ -63,7 +63,7 @@ INCLUDE_ASM("object/scriptnode", func_0013BD40);
 
 INCLUDE_ASM("object/scriptnode", func_0013BE78__11cScriptNode);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
 void cScriptNode::func_0013BE78()
 {

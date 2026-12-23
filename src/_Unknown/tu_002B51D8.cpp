@@ -112,7 +112,6 @@ void cFE3DWList::unknownSlot10(int value)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot11__10cFE3DWList);
 #ifdef SKIP_ASM
-// 100.0%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot11()
 {
     if (!Unknown14) {
@@ -236,7 +235,6 @@ void cFE3DWList::unknownSlot39()
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot36__10cFE3DWListP8t3VectorT1);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
 {
     cFE3DMenu::unknownSlot36(min, max);
@@ -256,7 +254,7 @@ void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot37__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// 97.5%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot37(t4Vector* out)
 {
     out->Vector.X = 0;

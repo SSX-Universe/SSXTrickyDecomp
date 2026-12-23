@@ -110,7 +110,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 
 INCLUDE_ASM("render/ps2bezierman", func_001D9EB8__13cPS2BezierManPC8t4VectorPC8t4MatrixT2fi);
 #ifdef SKIP_ASM
-// 5%, see doc/problematic_functions.md
+// 86.0%, see doc/problematic_functions.md
 void cPS2BezierMan::func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                   int index)
 {
@@ -161,7 +161,7 @@ void cPS2BezierMan::func_001DB4F8()
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB530__13cPS2BezierManRPf);
 #ifdef SKIP_ASM
-// 44%, see doc/problematic_functions.md
+// 50.4%, see doc/problematic_functions.md
 void cPS2BezierMan::func_001DB530(float*& table)
 {
     float* p = table;

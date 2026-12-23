@@ -163,7 +163,7 @@ void func_00262D48()
 
 INCLUDE_ASM("fe/fe3dscene", func_00262D80__14tFE3DUnknown70i);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 91.7%, see doc/problematic_functions.md
 void tFE3DUnknown70::func_00262D80(int flag)
 {
     int i = 0;
@@ -224,7 +224,6 @@ void func_00262FC0()
 
 INCLUDE_ASM("fe/fe3dscene", func_00263000__14tFE3DUnknown70ci);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
 void tFE3DUnknown70::func_00263000(char value, int flag)
 {
     for (int i = 0; i < 10; i++) {
@@ -285,7 +284,6 @@ void tFE3DSceneEntry::func_00263270()
 
 INCLUDE_ASM("fe/fe3dscene", __5cFE3Di);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
 cFE3D::cFE3D(int flag)
     : Unknown05(0), Unknown06(0), Unknown0C(0), Unknown10(0), Unknown14(0), Unknown18(0), Unknown50(0),
       UnknownA4(0)
@@ -309,7 +307,6 @@ INCLUDE_ASM("fe/fe3dscene", _$_5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", func_00263670__5cFE3Dc);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 void cFE3D::func_00263670(char value)
 {
     if (value < Unknown04) {
@@ -588,7 +585,6 @@ char cFE3D::func_00265C98()
 
 INCLUDE_ASM("fe/fe3dscene", __5cFE3D);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
 cFE3D::cFE3D()
 {
 }

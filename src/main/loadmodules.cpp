@@ -10,7 +10,7 @@ INCLUDE_ASM("main/loadmodules", func_00243B88);
 
 INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 93.2%, see doc/problematic_functions.md
+// 95.6%, see doc/problematic_functions.md
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
     : Picture0(0x10), Picture1(0x10), Unknown164(0), Unknown168(0), Unknown16C(0), Unknown170(0), Unknown174(0),
       Unknown160(1)
@@ -118,7 +118,7 @@ int cFlakeSpinnerLoad::unknownSlot3()
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 66.7%, see doc/problematic_functions.md
+// 63.6%, see doc/problematic_functions.md
 void cFlakeSpinnerLoad::unknownSlot5()
 {
     Unknown88 += 1.0f / 60.0f;

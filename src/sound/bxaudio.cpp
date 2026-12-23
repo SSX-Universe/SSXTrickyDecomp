@@ -49,7 +49,6 @@ INCLUDE_ASM("sound/bxaudio", func_0020E730);
 
 INCLUDE_ASM("sound/bxaudio", func_0020EA38__8cBXAudioi);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 int cBXAudio::func_0020EA38(int viewport)
 {
     int result = 3;
@@ -334,7 +333,7 @@ INCLUDE_ASM("sound/bxaudio", func_002116D8);
 
 INCLUDE_ASM("sound/bxaudio", func_00211960__8cBXAudio);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
+// 90.7%, see doc/problematic_functions.md
 void cBXAudio::func_00211960()
 {
     SetAudioUpdateState(0);
@@ -409,7 +408,6 @@ INCLUDE_ASM("sound/bxaudio", func_00211B58);
 INCLUDE_ASM("sound/bxaudio", SetCurrVolume__8cBXAudioif);
 #ifdef SKIP_ASM
 // Sets a control's volume (0 to 1) and reapplies it.
-// 89%, see doc/problematic_functions.md
 void cBXAudio::SetCurrVolume(int control, float volume)
 {
     volume = SNDOPTS_MIN(volume, 1.0f) < 0.0f ? 0.0f : SNDOPTS_MIN(volume, 1.0f);
@@ -492,7 +490,6 @@ void cBXAudio::DecCurrVolume(int control)
 
 INCLUDE_ASM("sound/bxaudio", DuckVolume__8cBXAudioUiff);
 #ifdef SKIP_ASM
-// 66.7%, see doc/problematic_functions.md
 void cBXAudio::DuckVolume(unsigned int duck, float finalLevel, float time)
 {
     if (time != 0.0f) {
@@ -557,7 +554,6 @@ void cBXAudio::UpdateDuck()
 
 INCLUDE_ASM("sound/bxaudio", func_00212210__8cBXAudiof);
 #ifdef SKIP_ASM
-// 75%, see doc/problematic_functions.md
 void cBXAudio::func_00212210(float value)
 {
     Unknown383C = SNDOPTS_MIN(value, 1.0f) < 0.0f ? 0.0f : SNDOPTS_MIN(value, 1.0f);
@@ -903,7 +899,6 @@ void cBXAudio::func_00215288()
 
 INCLUDE_ASM("sound/bxaudio", func_00215370__8cBXAudioi);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
 void cBXAudio::func_00215370(int viewport)
 {
     func_002210C8(viewport);
@@ -1131,7 +1126,6 @@ void cBXAudio::func_0021A468()
 
 INCLUDE_ASM("sound/bxaudio", func_0021A498__8cBXAudioPc);
 #ifdef SKIP_ASM
-// 81%, see doc/problematic_functions.md
 void cBXAudio::func_0021A498(char* names)
 {
     int i;
@@ -1146,7 +1140,7 @@ void cBXAudio::func_0021A498(char* names)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A548__8cBXAudioi);
 #ifdef SKIP_ASM
-// 66%, see doc/problematic_functions.md
+// 78.8%, see doc/problematic_functions.md
 int cBXAudio::func_0021A548(int index)
 {
     if (Unknown6AE0[index] == 0) {
@@ -1650,7 +1644,6 @@ void cBXAudio::func_0021C4D0()
 
 INCLUDE_ASM("sound/bxaudio", func_0021C510__8cBXAudioPCc);
 #ifdef SKIP_ASM
-// 90%, see doc/problematic_functions.md
 void cBXAudio::func_0021C510(const char* path)
 {
     char name[0x40];
@@ -1819,7 +1812,6 @@ INCLUDE_ASM("sound/bxaudio", func_0021CA20);
 
 INCLUDE_ASM("sound/bxaudio", func_0021CE78__8cBXAudioPCc);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 void cBXAudio::func_0021CE78(const char* path)
 {
     char name[0x40];

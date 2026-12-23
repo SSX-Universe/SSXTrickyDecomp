@@ -62,7 +62,6 @@ INCLUDE_ASM("main/lessonman", func_0014B638__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014B768__10cLessonMan);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
 void cLessonMan::func_0014B768()
 {
     Unknown54 = 0;
@@ -83,7 +82,6 @@ INCLUDE_ASM("main/lessonman", func_0014B7C8__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonMan);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
 void cLessonMan::func_0014B8A8()
 {
     if (func_0014EF28()) {
@@ -718,7 +716,6 @@ void cEndLessonHandler::OnGainState(cAI& ai)
 
 INCLUDE_ASM("main/lessonman", OnUpdate__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
 void cEndLessonHandler::OnUpdate(cAI& ai)
 {
     ai.Unknown08 += 1.0f / 60.0f;

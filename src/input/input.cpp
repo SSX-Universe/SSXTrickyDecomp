@@ -55,7 +55,7 @@ int cInput::func_00179900(int index)
 
 INCLUDE_ASM("input/input", func_00179940__6cInputi);
 #ifdef SKIP_ASM
-// 84%, see doc/problematic_functions.md
+// 95.2%, see doc/problematic_functions.md
 // The value of an axis entry: the first of its pad inputs that is not zero, negated, zeroed when it points the
 // wrong way for the entry or is inside the dead zone.
 float cInput::func_00179940(int index)
@@ -116,7 +116,7 @@ int cInputParserUnknown::func_00179D98(const char* name)
 
 INCLUDE_ASM("input/input", func_00179E60__19cInputParserUnknownPCc);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
+// 93.8%, see doc/problematic_functions.md
 // Turns a list of button names (separated by blanks, tabs or '|') into the mask of those buttons; stops at the
 // first name it doesn't know.
 int cInputParserUnknown::func_00179E60(const char* names)

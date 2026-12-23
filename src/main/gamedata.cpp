@@ -118,7 +118,7 @@ INCLUDE_ASM("main/gamedata", func_00161B40__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00163358__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 67.5%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00163358()
 {
     for (int i = 0; i < 4; i++) {
@@ -547,7 +547,7 @@ int tAIUnknownTable::func_00164368(int id)
 
 INCLUDE_ASM("main/gamedata", func_00164398__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 90.1%, see doc/problematic_functions.md
+// 95.9%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00164398(int id, int stat)
 {
     int index = func_00166550(id);
@@ -569,7 +569,7 @@ int tAIUnknownTable::func_00164398(int id, int stat)
 
 INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 90.2%, see doc/problematic_functions.md
+// 96.1%, see doc/problematic_functions.md
 int tAIUnknownTable::func_001644E8(int id, int stat)
 {
     int index = func_00166550(id);
@@ -888,7 +888,7 @@ void tAIUnknownTable::func_00165400(int id)
 
 INCLUDE_ASM("main/gamedata", func_00165468__15tAIUnknownTableP19tAIUnknownTableSlotP10tBoardInfoP10tRiderStat);
 #ifdef SKIP_ASM
-// 86.6%, see doc/problematic_functions.md
+// 90.1%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats)
 {
     int index = func_00166550(slot->Id);
@@ -971,7 +971,6 @@ INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00166450__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 55.8%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00166450()
 {
     func_001664B0();

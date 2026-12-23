@@ -153,7 +153,6 @@ cBoarder* cAIUnknown730::func_001814A8(int index)
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814C0__13cAIUnknown730);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
 void cAIUnknown730::func_001814C0()
 {
     if (func_0017F078()) {

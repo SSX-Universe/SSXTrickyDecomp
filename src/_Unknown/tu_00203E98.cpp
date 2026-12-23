@@ -117,7 +117,7 @@ void cAIUnknown4838::func_002042A0(const char* path)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_002042E8__14cAIUnknown4838Pv);
 #ifdef SKIP_ASM
-// 97.5%: retail hoists the address of the name first
+// 97.5%, see doc/problematic_functions.md: retail hoists the address of the name first
 void cAIUnknown4838::func_002042E8(void* shapes)
 {
     for (int i = 0; i < NumTextures; i++) {
@@ -199,7 +199,7 @@ int cAIUnknown4838::func_00204598(const char* name)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204638__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 87.4%: loop directions and registers
+// 87.4%, see doc/problematic_functions.md: loop directions and registers
 tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
 {
     tUnknown204638* tag = packet;
@@ -265,7 +265,7 @@ tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204810__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 91.4%: registers around the two offsets
+// 91.4%, see doc/problematic_functions.md: registers around the two offsets
 tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
 {
     unsigned long value;
@@ -327,7 +327,7 @@ tUnknown204638* func_00204810(tUnknown204638* tag, float scale)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_002049B0__FP14tUnknown204638fi);
 #ifdef SKIP_ASM
-// 89.4%: registers around the two offsets
+// 89.4%, see doc/problematic_functions.md: registers around the two offsets
 tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
 {
     unsigned long value;
@@ -385,7 +385,7 @@ tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204B80__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 95.6%: where the skipped count is loaded
+// 95.6%, see doc/problematic_functions.md: where the skipped count is loaded
 tUnknown204638* func_00204B80(tUnknown204638* packet, float scale)
 {
     tUnknown204638* tag = packet;

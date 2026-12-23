@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 #ifdef SKIP_ASM
-// 69%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cAI::func_001108F0()
 {
     cBxSortObjNode::ObjNodeSortIndex = 1;
@@ -39,7 +39,6 @@ void func_00110980()
 
 INCLUDE_ASM("ai/ai", func_001109B0__Fv);
 #ifdef SKIP_ASM
-// 90%, see doc/problematic_functions.md
 int func_001109B0()
 {
     int count;
@@ -95,7 +94,7 @@ int cAI::func_00110F28(int arg)
 
 INCLUDE_ASM("ai/ai", func_00110FA0__3cAI);
 #ifdef SKIP_ASM
-// 53.6%, see doc/problematic_functions.md
+// 85.2%, see doc/problematic_functions.md
 void cAI::func_00110FA0()
 {
     if (CurrentAIStateHandler) {
@@ -139,7 +138,7 @@ void cAI::func_001114D0()
 
 INCLUDE_ASM("ai/ai", func_00111560__3cAI);
 #ifdef SKIP_ASM
-// 56.4%, see doc/problematic_functions.md
+// 69.4%, see doc/problematic_functions.md
 void cAI::func_00111560()
 {
     gBucketMan.purgeBucket(3);

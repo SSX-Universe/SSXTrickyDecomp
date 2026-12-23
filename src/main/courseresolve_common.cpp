@@ -269,7 +269,7 @@ int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
 #ifdef SKIP_ASM
-// 92%, see doc/problematic_functions.md
+// 95.7%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING MODEL HEIRARCHIES");
@@ -395,7 +395,7 @@ int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelHierarchies__21cCourseResolve_CommoniP21tPS2ParticleHierarchy);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
+// 93.1%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHIES");

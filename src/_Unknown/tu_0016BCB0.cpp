@@ -7,7 +7,7 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C008);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C228__FP14tAIUnknown320CiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
+// 94.3%, see doc/problematic_functions.md
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
 {
     int found = -1;
@@ -90,7 +90,7 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D9D0);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DA10__12CamAnimationibRC8t4Vectorf);
 #ifdef SKIP_ASM
-// 81.3%, see doc/problematic_functions.md
+// 90.4%, see doc/problematic_functions.md
 void CamAnimation::func_0016DA10(int rider, bool flag, const t4Vector& position, float value)
 {
     Index = 0;
@@ -110,7 +110,7 @@ void CamAnimation::func_0016DA10(int rider, bool flag, const t4Vector& position,
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DAA8__12CamAnimation);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void CamAnimation::func_0016DAA8()
 {
     cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(Rider);
@@ -130,7 +130,6 @@ void CamAnimation::func_0016DAA8()
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016DB88__12CamAnimation);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
 bool CamAnimation::func_0016DB88()
 {
     cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(Rider);

@@ -88,7 +88,6 @@ int func_00223128()
 
 INCLUDE_ASM("sound/musicsys", func_00223158__Fv);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
 int func_00223158()
 {
     return static_cast<int>(static_cast<float>(func_002CFAC0()) / static_cast<float>(D_003BBA9C) * 1000.0f);
@@ -265,7 +264,6 @@ INCLUDE_ASM("sound/musicsys", func_00223950__FiiPCcUiScScSc);
 #ifdef SKIP_ASM
 int func_00223B70(int index, int value);
 
-// 88%, see doc/problematic_functions.md
 // Queues a file on a PATH slot, or plays a bank sound on it.
 int func_00223950(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
                   signed char purge)
@@ -329,7 +327,6 @@ int func_00223B70(int index, int value)
 
 INCLUDE_ASM("sound/musicsys", func_00223B78__FiSc);
 #ifdef SKIP_ASM
-// 92%, see doc/problematic_functions.md
 int func_00223B78(int index, signed char pause)
 {
     unsigned short pitch;
@@ -443,7 +440,7 @@ void cMusicStream::func_00224490()
 
 INCLUDE_ASM("sound/musicsys", func_00224498__12cMusicStream);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
+// 91.5%, see doc/problematic_functions.md
 void cMusicStream::func_00224498()
 {
     if (mFadingOut == 0) {
@@ -545,7 +542,6 @@ void cMusicStream::GetRequestStatus(SNDREQUESTSTATUS* status)
 
 INCLUDE_ASM("sound/musicsys", GetCurrentTime__12cMusicStream);
 #ifdef SKIP_ASM
-// 88.9%, see doc/problematic_functions.md
 float cMusicStream::GetCurrentTime()
 {
     SNDREQUESTSTATUS status;
@@ -559,7 +555,6 @@ float cMusicStream::GetCurrentTime()
 
 INCLUDE_ASM("sound/musicsys", GetTimeToEnd__12cMusicStream);
 #ifdef SKIP_ASM
-// 90.9%, see doc/problematic_functions.md
 float cMusicStream::GetTimeToEnd()
 {
     SNDREQUESTSTATUS status;
@@ -573,7 +568,6 @@ float cMusicStream::GetTimeToEnd()
 
 INCLUDE_ASM("sound/musicsys", GetBeatLength__12cMusicStream);
 #ifdef SKIP_ASM
-// 75%, see doc/problematic_functions.md
 float cMusicStream::GetBeatLength()
 {
     return 60.0f / mBPM * 1000.0f;
@@ -607,7 +601,6 @@ float cMusicStream::GetTimeToNextBeat()
 
 INCLUDE_ASM("sound/musicsys", GetCurrentBeat__12cMusicStream);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
 int cMusicStream::GetCurrentBeat()
 {
     return static_cast<int>(GetCurrentTime() / GetBeatLength());
@@ -659,7 +652,7 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// 86.5%, see doc/problematic_functions.md
+// 89.6%, see doc/problematic_functions.md
 extern const char* D_0034314C; // data/config/music.inf
 
 void cMusicSys::func_00224CF8(const char* section)
@@ -809,7 +802,7 @@ void cMusicSys::func_00225448(float seconds)
 
 INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolume__9cMusicSysScf);
 #ifdef SKIP_ASM
-// 85%, see doc/problematic_functions.md
+// 96.2%, see doc/problematic_functions.md
 void cMusicSys::MUSIC_FadeVolume(signed char value, float seconds)
 {
     if (mSongInstance && value != mSongInstance->mVolume) {

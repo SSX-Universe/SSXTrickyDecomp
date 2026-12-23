@@ -62,7 +62,6 @@ cListNode* cFE3DMenu::func_0026E5C8(cListNode* pNode)
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot41__9cFE3DMenu);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cFE3DMenu::unknownSlot41()
 {
     cListNode* node;
@@ -97,7 +96,6 @@ void cFE3DMenu::unknownSlot41()
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot42__9cFE3DMenu);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cFE3DMenu::unknownSlot42()
 {
     cListNode* node;

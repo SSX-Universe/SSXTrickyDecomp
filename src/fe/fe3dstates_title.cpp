@@ -14,7 +14,7 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
-// 92.4%, see doc/problematic_functions.md
+// 98.5%, see doc/problematic_functions.md
 void cFE3DStateTitle::func_00274DF0(cFE3DState* other)
 {
     D_00337C58->Unknown734->UnknownF8 = 0;
@@ -210,7 +210,6 @@ void cFE3DStateModeSelect::func_00276420()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276418__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
-// 81%, see doc/problematic_functions.md
 void cFE3DStateModeSelect::func_00276418()
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
@@ -385,7 +384,6 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateEventSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateEventSelP10cFE3DState);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
 void cFE3DStateEventSel::func_00274DF0(cFE3DState* other)
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
@@ -414,7 +412,6 @@ void cFE3DStateEventSel::func_00276428()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276418__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-// 81%, see doc/problematic_functions.md
 void cFE3DStateEventSel::func_00276418()
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
@@ -591,7 +588,6 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateVenueSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_00274DF0(cFE3DState* other)
 {
     func_0029BAA0();
@@ -613,7 +609,6 @@ void cFE3DStateVenueSel::func_00274DF0(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
-// 81.7%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_00274EC0(cFE3DState* other)
 {
     D_00337C58->Unknown734->Unknown70.func_00262D80(0);
@@ -647,7 +642,7 @@ void cFE3DStateVenueSel::func_00274F18()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateVenueSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);

@@ -148,7 +148,6 @@ void cMenu::checkFocus()
 
 INCLUDE_ASM("util/menu", nextFocus__5cMenu);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 void cMenu::nextFocus()
 {
     int old = FocusItem;
@@ -168,7 +167,6 @@ void cMenu::nextFocus()
 
 INCLUDE_ASM("util/menu", prevFocus__5cMenu);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
 void cMenu::prevFocus()
 {
     int old = FocusItem;
@@ -220,7 +218,6 @@ INCLUDE_ASM("util/menu", render__5cMenu);
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 #ifdef SKIP_ASM
-// 47%, see doc/problematic_functions.md
 void cMenu::addItem(cMenuItem* p, int pos)
 {
     p->Menu = this;
@@ -240,7 +237,6 @@ void cMenu::addItem(cMenuItem* p, int pos)
 
 INCLUDE_ASM("util/menu", remItem__5cMenui);
 #ifdef SKIP_ASM
-// 45%, see doc/problematic_functions.md
 void cMenu::remItem(int index)
 {
     for (int i = index; i < NumItems - 1; i++) {
@@ -456,7 +452,6 @@ void cMenuSys::render()
 
 INCLUDE_ASM("util/menu", pushMenu__8cMenuSysP5cMenu);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
 void cMenuSys::pushMenu(cMenu* menu)
 {
     if (MenuDepth != 0) {
@@ -631,7 +626,6 @@ tMIR cEnumMenuItem::input()
 
 INCLUDE_ASM("util/menu", preRender__13cEnumMenuItem);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
 // As wide as the widest tag text (or the invalid-value text).
 tRect cEnumMenuItem::preRender()
 {
@@ -650,7 +644,6 @@ tRect cEnumMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__13cEnumMenuItemG5tRect);
 #ifdef SKIP_ASM
-// 54%, see doc/problematic_functions.md
 // Shows the caption and the text of the tag matching the current value.
 void cEnumMenuItem::render(tRect rect)
 {
@@ -916,7 +909,6 @@ cIntMenuItem::cIntMenuItem(int id, int* value, int mini, int maxi, const char* c
 
 INCLUDE_ASM("util/menu", setMinMax__12cIntMenuItemii);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 // Changes the range and clamps the current value into it.
 void cIntMenuItem::setMinMax(int min, int max)
 {
@@ -936,7 +928,7 @@ void cIntMenuItem::setMinMax(int min, int max)
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value; holding it accelerates. The fractional part is kept between
 // frames in Fraction.
 tMIR cIntMenuItem::input()
@@ -1019,7 +1011,6 @@ cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, con
 
 INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cFloatMenuItem::input()
 {
@@ -1097,7 +1088,6 @@ cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const
 
 INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cAngleMenuItem::input()
 {
@@ -1197,7 +1187,6 @@ cColorMenuItem::cColorMenuItem(tRGB* color, int adjust) : cMenuItem(-1)
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
 // Left/right on the pad changes the selected channel (clamped to 0..1), accelerating while held.
 tMIR cColorMenuItem::input()
 {
@@ -1266,7 +1255,6 @@ cExpandMenuItem::cExpandMenuItem() : cMenuItem(-1), Title(0)
 
 INCLUDE_ASM("util/menu", __15cExpandMenuItemiP9cMenuItem);
 #ifdef SKIP_ASM
-// 43%, see doc/problematic_functions.md
 cExpandMenuItem::cExpandMenuItem(int id, cMenuItem* title) : cMenuItem(id), Title(title)
 {
     ExpandMenu.Item = this;
@@ -1306,7 +1294,6 @@ void cExpandMenuItem::remAllItems()
 
 INCLUDE_ASM("util/menu", setTitle__15cExpandMenuItemP9cMenuItem);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
 // Replaces the title line.
 void cExpandMenuItem::setTitle(cMenuItem* title)
 {
@@ -1374,7 +1361,7 @@ void cExpandMenuItem::onChange(cMenuItem* item)
 
 INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 // Measures the child items: the height adds up all of them while this item has the focus and only the title
 // otherwise; the width is the widest, with the other children indented by 20.
 tRect cExpandMenuItem::preRender()
@@ -1408,7 +1395,6 @@ tRect cExpandMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemG5tRect);
 #ifdef SKIP_ASM
-// 59%, see doc/problematic_functions.md
 // Stacks the lines of the list: the title always, and all of them (indented) while the item has the focus.
 void cExpandMenuItem::render(tRect rect)
 {
@@ -1429,7 +1415,6 @@ void cExpandMenuItem::render(tRect rect)
 
 INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
 // Entering from above focuses the first item of the list, from below the last.
 void cExpandMenuItem::gainFocus(tMIGainFocus whence)
 {

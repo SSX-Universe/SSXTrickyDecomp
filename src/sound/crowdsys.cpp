@@ -18,7 +18,6 @@ INCLUDE_ASM("sound/crowdsys", func_0021FC98__14tCrowdInstanceR12cSndPlayOptsi);
 
 INCLUDE_ASM("sound/crowdsys", func_002201F8__14tCrowdInstanceif);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
 void tCrowdInstance::func_002201F8(int slot, float fadeTime)
 {
     if (slot >= 0 && mCrowdObjectsInfo[slot].pCrowdObjectPos) {
@@ -70,7 +69,7 @@ void tCrowdInstance::func_00220338(float fadeTime)
 
 INCLUDE_ASM("sound/crowdsys", func_002203A8__14tCrowdInstancei);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
+// 89.1%, see doc/problematic_functions.md
 void tCrowdInstance::func_002203A8(int intensity)
 {
     func_00220720();
@@ -95,7 +94,7 @@ void tCrowdInstance::func_002203A8(int intensity)
 
 INCLUDE_ASM("sound/crowdsys", func_00220538__14tCrowdInstancei);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
+// 89.1%, see doc/problematic_functions.md
 void tCrowdInstance::func_00220538(int intensity)
 {
     func_00220720();
@@ -156,7 +155,7 @@ void tCrowdInstance::func_00220720()
 
 INCLUDE_ASM("sound/crowdsys", func_00220788__14tCrowdInstanceP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
-// 82.8%, see doc/problematic_functions.md
+// 94.8%, see doc/problematic_functions.md
 void tCrowdInstance::func_00220788(cBankMonitorInstance* monitor, float delta)
 {
     if (monitor->mHandle < 0) {
@@ -189,7 +188,6 @@ cCrowdSys::cCrowdSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
 
 INCLUDE_ASM("sound/crowdsys", _$_9cCrowdSys);
 #ifdef SKIP_ASM
-// 86.5%, see doc/problematic_functions.md
 cCrowdSys::~cCrowdSys()
 {
     func_00220BB8();
@@ -211,7 +209,6 @@ INCLUDE_ASM("sound/crowdsys", func_002209C8);
 
 INCLUDE_ASM("sound/crowdsys", func_00220BB8__9cCrowdSys);
 #ifdef SKIP_ASM
-// 76.6%, see doc/problematic_functions.md
 void cCrowdSys::func_00220BB8()
 {
     func_00221330();
@@ -335,7 +332,6 @@ int cCrowdSys::CROWD_Play(int sound)
 
 INCLUDE_ASM("sound/crowdsys", func_00221330__9cCrowdSys);
 #ifdef SKIP_ASM
-// 69.8%, see doc/problematic_functions.md
 void cCrowdSys::func_00221330()
 {
     for (int i = 0; i < mNumInstances; i++) {
@@ -375,7 +371,6 @@ int cCrowdSys::func_002213F8(int instance)
 
 INCLUDE_ASM("sound/crowdsys", func_00221428__Fv);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
 // The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
 // constructor table.
 extern t3Vector D_003D2A38;

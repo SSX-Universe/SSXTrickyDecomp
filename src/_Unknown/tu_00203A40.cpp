@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("_Unknown/tu_00203A40", unknownSlot2__13cSkelSequence);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void cSkelSequence::unknownSlot2()
 {
     Unknown08 += Unknown0C;

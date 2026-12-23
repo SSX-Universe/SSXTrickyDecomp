@@ -5,7 +5,7 @@ extern tPathEventNode* D_00337EF0[];
 
 INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffPPP14tPathEventNodePii);
 #ifdef SKIP_ASM
-// 85%, see doc/problematic_functions.md
+// 78.9%, see doc/problematic_functions.md
 int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
 {
     if (h < l) {
@@ -32,7 +32,6 @@ INCLUDE_ASM("path/pathsys", func_001979F8);
 
 INCLUDE_ASM("path/pathsys", getLength__C5cPath);
 #ifdef SKIP_ASM
-// 65%, see doc/problematic_functions.md
 float cPath::getLength() const
 {
     float len = 0.0f;
@@ -49,7 +48,6 @@ float cPath::getLength() const
 
 INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
 #ifdef SKIP_ASM
-// 82%, see doc/problematic_functions.md
 bool cPath::isForkInPath(float l, float h)
 {
     for (int i = 0; i < NumEvents; i++) {
@@ -65,7 +63,6 @@ bool cPath::isForkInPath(float l, float h)
 
 INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 {
     const t3Vector& lo = MinBound;

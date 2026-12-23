@@ -192,7 +192,6 @@ void cFE3DState::func_002759A0(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstate", func_002759C8__10cFE3DStatei);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
 void* cFE3DState::func_002759C8(int index)
 {
     return func_001F9E50(D_00337C58->Unknown728, index);

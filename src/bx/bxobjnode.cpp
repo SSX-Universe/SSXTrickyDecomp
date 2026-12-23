@@ -120,7 +120,6 @@ cBucketMan::cBucketMan()
 
 INCLUDE_ASM("bx/bxobjnode", init__10cBucketMani);
 #ifdef SKIP_ASM
-// 69.6%, see doc/problematic_functions.md
 void cBucketMan::init(int numBuckets)
 {
     Buckets = new ("Buckets", 0) tBucketHeader[numBuckets];
@@ -142,7 +141,6 @@ void cBucketMan::init(int numBuckets)
 
 INCLUDE_ASM("bx/bxobjnode", purge__10cBucketMan);
 #ifdef SKIP_ASM
-// 87.9%, see doc/problematic_functions.md
 void cBucketMan::purge()
 {
     for (int i = 0; i < NumBuckets; i++) {

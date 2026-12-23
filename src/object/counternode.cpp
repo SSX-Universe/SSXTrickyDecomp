@@ -249,7 +249,6 @@ void cCounterNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/counternode", signal__12cCounterNodeif);
 #ifdef SKIP_ASM
-// 86%, only the mtc1 hazard nop differs (doc/problematic_functions.md)
 // Signals 1 and 2 count the node down once per argument 1-10 (a bit each); 2 also needs the bit before it
 // (except for argument 1), and 3 always counts. Any other signal goes to the controller node.
 void cCounterNode::signal(int signal, float arg)

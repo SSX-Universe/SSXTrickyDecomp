@@ -333,7 +333,7 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A9488__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 81.6%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A9488()
 {
     for (int group = 0; group < 3; group++) {
@@ -461,7 +461,6 @@ INCLUDE_ASM("fe/fe3dstates_options", func_00275888__17cFE3DStateOptionsP11cFE3DW
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00274F18__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 93.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00274F18()
 {
     cFE3DState::func_00274F18();

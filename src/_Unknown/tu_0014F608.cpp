@@ -130,7 +130,6 @@ int tOverlapPool::func_0014F770(tOverlap* item)
 
 INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F780__12tOverlapListP8tOverlap);
 #ifdef SKIP_ASM
-// 88.3%, see doc/problematic_functions.md
 void tOverlapList::func_0014F780(tOverlap* item)
 {
     if (Last) {
@@ -185,7 +184,6 @@ void tOverlapList::func_0014F7E0(tOverlap* item)
 
 INCLUDE_ASM("_Unknown/tu_0014F608", __17tOverlapIndexPooli);
 #ifdef SKIP_ASM
-// 88.3%, see doc/problematic_functions.md
 tOverlapIndexPool::tOverlapIndexPool(int count)
 {
     Capacity = count;

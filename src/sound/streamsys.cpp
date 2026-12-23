@@ -77,7 +77,6 @@ void cStreamInstance::SetPitch(int Pitch)
 
 INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
 void cStreamInstance::Update()
 {
     if (0x78 < mQueuedTimeout) {
@@ -128,7 +127,6 @@ int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS
 
 INCLUDE_ASM("sound/streamsys", GetTime__15cStreamInstance);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 float cStreamInstance::GetTime()
 {
     SNDREQUESTSTATUS request;
@@ -142,7 +140,6 @@ float cStreamInstance::GetTime()
 
 INCLUDE_ASM("sound/streamsys", GetTimeRemaining__15cStreamInstance);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 float cStreamInstance::GetTimeRemaining()
 {
     SNDREQUESTSTATUS request;
@@ -217,7 +214,6 @@ void cStreamInstance::ReleaseHold(int request)
 
 INCLUDE_ASM("sound/streamsys", GetRequestLength__15cStreamInstance);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 float cStreamInstance::GetRequestLength()
 {
     SNDREQUESTSTATUS request;
@@ -302,7 +298,6 @@ int cStreamInstance::Requests()
 
 INCLUDE_ASM("sound/streamsys", __10cStreamSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 80.8%, see doc/problematic_functions.md
 cStreamSys::cStreamSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cMidiSys(MaxBanks, audioMode)
 {
@@ -316,7 +311,6 @@ cStreamSys::cStreamSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
 
 INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
 #ifdef SKIP_ASM
-// 81.1%, see doc/problematic_functions.md
 cStreamSys::~cStreamSys()
 {
     for (int i = 0; i < mNumStreams; i++) {

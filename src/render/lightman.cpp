@@ -18,7 +18,6 @@ INCLUDE_ASM("render/lightman", func_001CE058);
 
 INCLUDE_ASM("render/lightman", __dv__C8t3Vectorf);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 t3Vector t3Vector::operator/(float scale) const
 {
     float inverse = 1.0f / scale;

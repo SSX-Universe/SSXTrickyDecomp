@@ -104,7 +104,7 @@ void cComputer::func_00138438()
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138460__9cComputer);
 #ifdef SKIP_ASM
-// 79.1%, see doc/problematic_functions.md
+// 92.7%, see doc/problematic_functions.md
 float cComputer::func_00138460()
 {
     if (!D_0032DEA4) {
@@ -147,7 +147,7 @@ void cComputer::func_001389C8(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138AC0__9cComputerPUi);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
+// 95.1%, see doc/problematic_functions.md
 void cComputer::func_00138AC0(unsigned int* input)
 {
     Unknown884 = 1;
@@ -177,7 +177,6 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139210__9cComputer);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
 int cComputer::func_00139210()
 {
     tPathEventNode** events;

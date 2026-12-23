@@ -135,7 +135,6 @@ void cReplay::restoreFrame(cReplayFrame* frame)
 
 INCLUDE_ASM("replay/replay", saveBucket__7cReplayP14cBxReplayFramei);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
 // Saves how many object nodes the bucket holds, then each node's state.
 void cReplay::saveBucket(cBxReplayFrame* data, int bucket)
 {
@@ -156,7 +155,6 @@ void cReplay::saveBucket(cBxReplayFrame* data, int bucket)
 
 INCLUDE_ASM("replay/replay", restoreFrame__7cReplayP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 59%, see doc/problematic_functions.md
 // Puts the game back to the state the frame's block holds (SSX 3's restoreFrame).
 void cReplay::restoreFrame(cBxReplayFrame* data)
 {
@@ -179,7 +177,6 @@ void cReplay::restoreFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("replay/replay", restoreBucket__7cReplayP14cBxReplayFramei);
 #ifdef SKIP_ASM
-// 29.9%, see doc/problematic_functions.md
 void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
 {
     int header[2];
@@ -270,7 +267,7 @@ cReplayFrame* cReplay::func_00190D88(int index)
 
 INCLUDE_ASM("replay/replay", func_00190DB0__7cReplayUi);
 #ifdef SKIP_ASM
-// 65.5%, see doc/problematic_functions.md
+// 77.9%, see doc/problematic_functions.md
 cReplayFrame* cReplay::func_00190DB0(unsigned int ticks)
 {
     cReplayFrame* p = Unknown00;
@@ -325,7 +322,6 @@ cReplayFrame* cReplay::func_00190EE8(unsigned int ticks)
 
 INCLUDE_ASM("replay/replay", func_00190F58__7cReplayiP12cReplayFrame);
 #ifdef SKIP_ASM
-// 71.6%, see doc/problematic_functions.md
 int cReplay::func_00190F58(int player, cReplayFrame* frame)
 {
     for (int i = 0; i < Unknown394C[player]; i++) {
@@ -609,7 +605,6 @@ INCLUDE_ASM("replay/replay", func_00192058__7cReplayiP14cUnknown193A78);
 
 INCLUDE_ASM("replay/replay", func_00192178__7cReplayiUi);
 #ifdef SKIP_ASM
-// 75.4%, see doc/problematic_functions.md
 cUnknown193A78* cReplay::func_00192178(int player, unsigned int ticks)
 {
     for (int i = 0; i < Unknown394C[player]; i++) {
@@ -703,7 +698,6 @@ bool cReplayCache::moveTo(unsigned int ticks)
 
 INCLUDE_ASM("replay/replay", updateControlCmd__12cReplayCacheRUi);
 #ifdef SKIP_ASM
-// 90%, see doc/problematic_functions.md
 bool cReplayCache::updateControlCmd(unsigned int& cmd)
 {
     bool ret = false;
@@ -773,7 +767,7 @@ bool cReplayCache::addControlCmd(const unsigned int& cmd)
 
 INCLUDE_ASM("replay/replay", getControlCmd__12cReplayCacheRUi);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 bool cReplayCache::getControlCmd(unsigned int& cmd)
 {
     MEM_fill(&cmd, 0, 4);
@@ -1248,7 +1242,6 @@ void cUnknown193118::func_00193448()
 
 INCLUDE_ASM("replay/replay", func_001934F0__14cUnknown193118i);
 #ifdef SKIP_ASM
-// 81%, see doc/problematic_functions.md
 // The index of the held slot with the smallest value of the given kind (see func_00193AA0), or -1.
 int cUnknown193118::func_001934F0(int which)
 {
@@ -1270,7 +1263,7 @@ INCLUDE_ASM("replay/replay", func_001935D8__14cUnknown193118P14cUnknown193A78);
 
 INCLUDE_ASM("replay/replay", func_001937D0__14cUnknown193118);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void cUnknown193118::func_001937D0()
 {
     if (Unknown04 && Unknown04->Unknown08) {
@@ -1310,7 +1303,7 @@ void cUnknown193118::func_001938A0(cUnknown193A78* slot)
 
 INCLUDE_ASM("replay/replay", func_001938C8__14cUnknown193118PPc);
 #ifdef SKIP_ASM
-// 66%, see doc/problematic_functions.md
+// 69.7%, see doc/problematic_functions.md
 // Saves what the player holds: a header (marker, how many slots, each slot's frame tick), then each slot.
 void cUnknown193118::func_001938C8(char** data)
 {
@@ -1526,7 +1519,7 @@ void cReplay::writeBuffered()
 
 INCLUDE_ASM("replay/replay", writeSetup__7cReplayPci);
 #ifdef SKIP_ASM
-// 39.2%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 void cReplay::writeSetup(char* data, int size)
 {
     WriteCheckSum.Size += size;

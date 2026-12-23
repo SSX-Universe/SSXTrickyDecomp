@@ -65,7 +65,7 @@ void cFE3DStateCharacterSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 78.4%, see doc/problematic_functions.md
+// 74.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 {
     int i = 0;
@@ -94,7 +94,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterModif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__25cFE3DStateCharacterModifyP10cFE3DState);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterModify::func_00274DF0(cFE3DState* other)
 {
     if (other->func_00276430() == 7 && D_00337C58->Unknown734->UnknownF0 == 3
@@ -300,7 +300,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__19cFE3DStateTrickBookP11cF
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002763A8__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 void cFE3DStateTrickBook::func_002763A8()
 {
     if (Unknown2E == 1) {

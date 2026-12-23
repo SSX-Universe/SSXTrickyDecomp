@@ -117,7 +117,6 @@ void cPlayer::func_001535B0()
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_001535D0__7cPlayerf);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cPlayer::func_001535D0(float value)
 {
     if (Unknown87C) {
@@ -131,7 +130,6 @@ void cPlayer::func_001535D0(float value)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153608__7cPlayerf);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cPlayer::func_00153608(float value)
 {
     if (Unknown87C) {

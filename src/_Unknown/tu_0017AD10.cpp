@@ -44,7 +44,6 @@ void cPS2Device::func_0017B590(int on, int frames)
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B5B0__10cPS2Deviceif);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cPS2Device::func_0017B5B0(int frames, float strength)
 {
     if (Unknown48) {
@@ -82,7 +81,7 @@ int cPS2Device::func_0017B610(int button)
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B640__10cPS2Devicei);
 #ifdef SKIP_ASM
-// 50%, see doc/problematic_functions.md
+// 80.0%, see doc/problematic_functions.md
 float cPS2Device::func_0017B640(int index)
 {
     return Buttons[index] / 255.0f;

@@ -161,7 +161,6 @@ INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_001170D0__8cBoarder);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
 float cBoarder::func_001170D0()
 {
     if (Unknown114 == 0) {
@@ -310,7 +309,6 @@ INCLUDE_ASM("ai/boarder", func_00119220);
 
 INCLUDE_ASM("ai/boarder", func_00119BE0__8cBoarderff);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
 void cBoarder::func_00119BE0(float first, float second)
 {
     if (Unknown418 < 0 && func_00196858(Unknown57A4, Unknown344)) {
@@ -345,7 +343,6 @@ INCLUDE_ASM("ai/boarder", func_00119D30__8cBoarderffi);
 
 INCLUDE_ASM("ai/boarder", func_0011A020__8cBoarderffi);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 void cBoarder::func_0011A020(float first, float second, int index)
 {
     float value = D_00337C58->Unknown730->func_001814A8(index)->Unknown374 + first;
@@ -425,7 +422,7 @@ void cBoarder::func_0011AFE8()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011B018__8cBoarderf);
-// 88%, see doc/problematic_functions.md
+// 89.8%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cBoarder::func_0011B018(float value)
 {
@@ -458,7 +455,7 @@ void cBoarder::func_0011B018(float value)
 
 INCLUDE_ASM("ai/boarder", func_0011B1F8__8cBoarder);
 #ifdef SKIP_ASM
-// 86.1%, see doc/problematic_functions.md
+// 100.0%, see doc/problematic_functions.md
 void cBoarder::func_0011B1F8()
 {
     if (Unknown424 == 1 && Unknown24 > 0.0f && Unknown24 <= 1.0f / 60.0f) {
@@ -826,7 +823,7 @@ void cBoarder::func_0011CFF0(float value)
 
 INCLUDE_ASM("ai/boarder", func_0011D038__8cBoarderii);
 #ifdef SKIP_ASM
-// 80.1%, see doc/problematic_functions.md
+// 88.5%, see doc/problematic_functions.md
 void cBoarder::func_0011D038(int first, int second)
 {
     float limit;
@@ -911,7 +908,7 @@ int cBoarder::func_0011D3D8()
 
 INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 #ifdef SKIP_ASM
-// 36.9%, see doc/problematic_functions.md
+// 44.9%, see doc/problematic_functions.md
 void cBoarder::func_0011D438()
 {
     cAIUnknownRefTable* table = D_00346488.Table;
@@ -927,7 +924,6 @@ INCLUDE_ASM("ai/boarder", func_0011D4E8);
 
 INCLUDE_ASM("ai/boarder", func_0011D7B0__8cBoarder);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
 float cBoarder::func_0011D7B0()
 {
     float scale = Unknown464->Unknown1E * (Unknown464->Unknown12 * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
@@ -965,7 +961,7 @@ int cBoarder::func_0011D9E0()
 
 INCLUDE_ASM("ai/boarder", func_0011DA40__8cBoarder);
 #ifdef SKIP_ASM
-// 62.2%, see doc/problematic_functions.md
+// 94.3%, see doc/problematic_functions.md
 void cBoarder::func_0011DA40()
 {
     if (Unknown418 < 0) {
@@ -1018,7 +1014,7 @@ void cBoarder::func_0011E660(float value)
 
 INCLUDE_ASM("ai/boarder", func_0011E6F8__8cBoarderi);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
+// 95.2%, see doc/problematic_functions.md
 void cBoarder::func_0011E6F8(int amount)
 {
     if (D_0032DE8C == 3 || D_0032DE8C == 5) {
@@ -1101,7 +1097,6 @@ void cBoarder::func_0011E9A0()
 
 INCLUDE_ASM("ai/boarder", func_0011E9D8__8cBoarder);
 #ifdef SKIP_ASM
-// 90.0%, see doc/problematic_functions.md
 float cBoarder::func_0011E9D8()
 {
     return Unknown464->Unknown60 * -100.0f + 75.0f;
@@ -1160,7 +1155,6 @@ void cBoarder::func_0011EA70(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011EAF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
-// 92.0%, see doc/problematic_functions.md
 void cBoarder::func_0011EAF8(cBoarder* other)
 {
     int index = other->Unknown460;
@@ -1187,7 +1181,6 @@ void cBoarder::func_0011EAF8(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011EBF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
-// 92.0%, see doc/problematic_functions.md
 void cBoarder::func_0011EBF8(cBoarder* other)
 {
     int index = other->Unknown460;
@@ -1214,7 +1207,7 @@ void cBoarder::func_0011EBF8(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011ECF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
-// 70.5%, see doc/problematic_functions.md
+// 92.8%, see doc/problematic_functions.md
 void cBoarder::func_0011ECF8(cBoarder* other)
 {
     if (Unknown118 == 0) {
@@ -1256,7 +1249,7 @@ void cBoarder::func_0011ECF8(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011EF00__8cBoarderi);
 #ifdef SKIP_ASM
-// 64.7%, see doc/problematic_functions.md
+// 79.8%, see doc/problematic_functions.md
 void cBoarder::func_0011EF00(int which)
 {
     if (Unknown118 != 0) {
@@ -1295,7 +1288,6 @@ void cBoarder::func_0011EFD8()
 
 INCLUDE_ASM("ai/boarder", func_0011F050__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
-// 84.0%, see doc/problematic_functions.md
 void cBoarder::func_0011F050(cBoarder* other)
 {
     int index = other->Unknown460;
@@ -1315,7 +1307,7 @@ void cBoarder::func_0011F050(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011F118__8cBoarder);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 int cBoarder::func_0011F118()
 {
     int count = D_00337C58->Unknown730->Unknown1C->Unknown88;
@@ -1344,7 +1336,6 @@ int cBoarder::func_0011F118()
 
 INCLUDE_ASM("ai/boarder", func_0011F2A0__8cBoarder);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 int cBoarder::func_0011F2A0()
 {
     if (Unknown418 >= 0) {
@@ -1429,7 +1420,6 @@ int cBoarder::func_0011F468()
 
 INCLUDE_ASM("ai/boarder", func_0011F488__8cBoarder);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 bool cBoarder::func_0011F488()
 {
     if (Unknown1EC > 0) {
@@ -1605,7 +1595,6 @@ bool cBoarder::func_00122CE0(int type)
 
 INCLUDE_ASM("ai/boarder", func_00122D00__8cBoarderffUc);
 #ifdef SKIP_ASM
-// 78.6%, mtc1 hazard nop, see doc/problematic_functions.md
 float cBoarder::func_00122D00(float from, float to, unsigned char amount)
 {
     return from + amount * (to - from) * (1.0f / 255.0f);

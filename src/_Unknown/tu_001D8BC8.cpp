@@ -86,7 +86,7 @@ INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DF0);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __12cParticleMani);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
 {
     ActiveSlots = 0;
@@ -199,7 +199,7 @@ tParticleSettings* cParticleMan::func_001D9108(int index)
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9138__12cParticleMani);
 #ifdef SKIP_ASM
-// 80.8%, see doc/problematic_functions.md
+// 91.3%, see doc/problematic_functions.md
 int cParticleMan::func_001D9138(int index)
 {
     int result = 0;

@@ -4,7 +4,7 @@ INCLUDE_ASM("intersect/worldinttypes", func_0025C7C8);
 
 INCLUDE_ASM("intersect/worldinttypes", func_0025D3D8__19cWorldIntersectTypePC14tPolyModelMeshbP8t4VectorT3Pf);
 #ifdef SKIP_ASM
-// 84%, see doc/problematic_functions.md
+// 96.4%, see doc/problematic_functions.md
 bool cWorldIntersectType::func_0025D3D8(const tPolyModelMesh* mesh, bool is2Sided, t4Vector* point, t4Vector* hitNormal,
                                         float* param)
 {
@@ -55,7 +55,7 @@ const t4Vector* cWorldIntersectType::func_0025D5B8() const
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
+// 96.0%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
 {
     const t4Vector& max = boxMax;
@@ -71,7 +71,7 @@ bool cWorldIntersectType::IsInBox(const t3Vector& bMin, const t3Vector& bMax) co
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
+// 96.0%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
 {
     const t4Vector& max = boxMax;

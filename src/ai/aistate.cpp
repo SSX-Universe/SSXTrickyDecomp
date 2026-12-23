@@ -8,7 +8,6 @@
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
 void cPreRaceHandler::OnGainState(cAI& ai)
 {
     D_00337C58->Unknown730->Unknown38->func_001A7758();
@@ -78,7 +77,6 @@ void cStartRaceHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
-// 92.1%, see doc/problematic_functions.md
 void cCountdownHandler::OnGainState(cAI& ai)
 {
     int skip = ai.func_00112848();
@@ -134,7 +132,7 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 76.8%, see doc/problematic_functions.md
+// 87.0%, see doc/problematic_functions.md
 void cRaceHandler::OnGainState(cAI& ai)
 {
     for (int i = 5; i >= 0; i--) {
@@ -159,7 +157,6 @@ INCLUDE_ASM("ai/aistate", func_00113A88__3cAI);
 #include "main/lessonman.h"
 #include "replay/replay.h"
 
-// 84.6%, see doc/problematic_functions.md
 void cAI::func_00113A88()
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
@@ -285,7 +282,6 @@ void cPreAI::update()
 
 INCLUDE_ASM("ai/aistate", update__7cPostAI);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 void cPostAI::update()
 {
     int i = 0;
@@ -307,7 +303,6 @@ void cPostAI::update()
 
 INCLUDE_ASM("ai/aistate", func_001147F8__Fv);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
 void func_001147F8()
 {
     int i = 0;

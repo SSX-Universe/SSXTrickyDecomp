@@ -11,7 +11,7 @@ cBxCache::~cBxCache()
 
 INCLUDE_ASM("intersect/aifwddiff", func_00251C20__8cBxCacheii);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 void cBxCache::func_00251C20(int numSlots, int slotSize)
 {
     func_00251D18();
@@ -45,7 +45,6 @@ void cBxCache::func_00251D18()
 
 INCLUDE_ASM("intersect/aifwddiff", func_00251D70__8cBxCache);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
 void cBxCache::func_00251D70()
 {
     for (int i = 0; i < NumSlots; i++) {
@@ -60,7 +59,7 @@ INCLUDE_ASM("intersect/aifwddiff", func_00251DB8__8cBxCache);
 #ifdef SKIP_ASM
 // Picks the entry to reuse: the first free one (hits + unknown <= 0), else the one with the smallest sum. Marks it
 // used and returns its data.
-// 87%, see doc/problematic_functions.md
+// 64.0%, see doc/problematic_functions.md
 char* cBxCache::func_00251DB8()
 {
     char* data = Data;

@@ -148,7 +148,6 @@ void cAnimObjectNode::loseFocus()
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__15cAnimObjectNode);
 #ifdef SKIP_ASM
-// 87.2%, see doc/problematic_functions.md
 void cAnimObjectNode::func_00199258()
 {
     if (Frames) {
@@ -211,7 +210,6 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_001999E8);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199CC8__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
-// 73.8%, see doc/problematic_functions.md
 void cAnimObjectNode::func_00199CC8(const t4Vector& center, const t3Vector& value)
 {
     if (Bounds) {
@@ -251,7 +249,6 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_00199DB8);
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimDeltaNodeif);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void cAnimDeltaNode::signal(int signal, float arg)
 {
     if (signal == 2) {
@@ -296,7 +293,6 @@ cAnimComboNode::~cAnimComboNode()
 
 INCLUDE_ASM("_Unknown/tu_00198810", update__14cAnimComboNode);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
 void cAnimComboNode::update()
 {
     if (AnimComplete2) {
@@ -322,7 +318,7 @@ void cAnimComboNode::update()
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
-// 69.5%, see doc/problematic_functions.md
+// 91.6%, see doc/problematic_functions.md
 void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 3) {
@@ -376,7 +372,7 @@ void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__14cAnimComboNode);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
+// 88.2%, see doc/problematic_functions.md
 void cAnimComboNode::func_00199258()
 {
     if (Frames) {

@@ -4,7 +4,6 @@
 
 INCLUDE_ASM("sound/monitor", _$_8cMonitor);
 #ifdef SKIP_ASM
-// 87%, see doc/problematic_functions.md
 cMonitor::~cMonitor()
 {
     func_002D09A0(MONITOR_Callback);

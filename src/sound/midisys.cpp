@@ -10,7 +10,6 @@
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM
 // Moves past the next "[name]" and returns the name (in mKey), or 0.
-// 83.7%, see doc/problematic_functions.md
 char* FileParser::FindNextSection()
 {
     while (*mCursor) {
@@ -61,7 +60,6 @@ bool FileParser::FindPartialSection(const char* name)
 
 INCLUDE_ASM("sound/midisys", GetString__10FileParser);
 #ifdef SKIP_ASM
-// 71.6%, see doc/problematic_functions.md
 char* FileParser::GetString()
 {
     int i = 0;
@@ -79,7 +77,6 @@ char* FileParser::GetString()
 INCLUDE_ASM("sound/midisys", GetName__10FileParser);
 #ifdef SKIP_ASM
 // Reads the next word (up to a space, tab or line end) into mKey.
-// 58%, see doc/problematic_functions.md
 char* FileParser::GetName()
 {
     int i = 0;
@@ -122,7 +119,6 @@ int FileParser::GetInt()
 
 INCLUDE_ASM("sound/midisys", ExpectToken__10FileParserPCc);
 #ifdef SKIP_ASM
-// 76.8%, see doc/problematic_functions.md
 int FileParser::ExpectToken(const char* Token)
 {
     int i;
@@ -243,7 +239,6 @@ INCLUDE_ASM("sound/midisys", MIDI_Play__8cMidiSys);
 
 INCLUDE_ASM("sound/midisys", func_00222798__8cMidiSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
 int cMidiSys::func_00222798(cMonitorInstance* instance)
 {
     D_00343124->MIDI_Open(instance->mData1, reinterpret_cast<char*>(instance->mData2));

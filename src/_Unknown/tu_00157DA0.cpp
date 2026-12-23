@@ -63,7 +63,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_001586C0);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158798__14tAnimBankEntryii);
 #ifdef SKIP_ASM
-// 72.0%, see doc/problematic_functions.md
+// 92.0%, see doc/problematic_functions.md
 float tAnimBankEntry::func_00158798(int anim, int mark)
 {
     tSequenceFrames* record = &Records[anim];
@@ -167,7 +167,7 @@ void tAnimBankEntry::func_00158AF0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158B10__14tAnimBankEntryP8tAnimKey);
 #ifdef SKIP_ASM
-// 46.5%, see doc/problematic_functions.md
+// 48.1%, see doc/problematic_functions.md
 void tAnimBankEntry::func_00158B10(tAnimKey* key)
 {
     tAnimFileHeader* header = Header;
@@ -226,7 +226,7 @@ tAnimKey cAIUnknown3211A8::func_00158D68(int index)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158DC0__16cAIUnknown3211A8G8tAnimKey);
 #ifdef SKIP_ASM
-// 71.8%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 tSequenceAnim* cAIUnknown3211A8::func_00158DC0(tAnimKey key)
 {
     tSequenceAnim* anim = Entries[key.Bank].func_00158868(key.Anim);
@@ -318,7 +318,6 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", InitAnimationNameHash);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __13tSequenceAnim);
 #ifdef SKIP_ASM
-// 77.6%, see doc/problematic_functions.md
 tSequenceAnim::tSequenceAnim()
 {
     int* value = Unknown0A4;
@@ -351,7 +350,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159910);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159A80__13tSequenceAnim);
 #ifdef SKIP_ASM
-// 78.4%, see doc/problematic_functions.md
+// 87.9%, see doc/problematic_functions.md
 void tSequenceAnim::func_00159A80()
 {
     if (Frames && Frames->ChildCount) {
@@ -377,7 +376,7 @@ cBoarderSequence::cBoarderSequence()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159B50__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159B50()
 {
     MEM_fill(Animations, 0, sizeof(Animations));
@@ -398,7 +397,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159BB8__16cBoarderSequenceii);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 81.1%, see doc/problematic_functions.md
+// 90.2%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159D88(int frames)
 {
     float speed = fabsf(Unknown10);
@@ -421,7 +420,7 @@ void cBoarderSequence::func_00159D88(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E38__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 54.4%, see doc/problematic_functions.md
+// 71.1%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159E38(int frames)
 {
     Unknown0C = (1.0f - Unknown08) * (fabsf(Unknown10) * 30.0f / (frames * 60));
@@ -430,7 +429,7 @@ void cBoarderSequence::func_00159E38(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 67.1%, see doc/problematic_functions.md
+// 82.3%, see doc/problematic_functions.md
 float cBoarderSequence::func_00159E80()
 {
     float last = Animations[0]->Frames->Count - 1;
@@ -459,7 +458,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 70.1%, see doc/problematic_functions.md
+// 81.4%, see doc/problematic_functions.md
 void cBoarderSequence::func_0015A330(int frames)
 {
     if (!frames) {
@@ -475,7 +474,6 @@ void cBoarderSequence::func_0015A330(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", unknownSlot2__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void cBoarderSequence::unknownSlot2()
 {
     if (static_cast<int>(Frame) >= Unknown6C) {
@@ -487,7 +485,6 @@ void cBoarderSequence::unknownSlot2()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", writeToReplayFrame__16cBoarderSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 73.4%, see doc/problematic_functions.md
 void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* data)
 {
     int i = 0;
@@ -508,7 +505,6 @@ void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", readFromReplayFrame__16cBoarderSequenceP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 43.7%, see doc/problematic_functions.md
 void cBoarderSequence::readFromReplayFrame(cBxReplayFrame* data)
 {
     for (int i = 0; i < Count; i++) {

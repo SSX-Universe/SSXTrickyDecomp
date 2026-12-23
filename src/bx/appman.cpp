@@ -298,7 +298,6 @@ INCLUDE_ASM("bx/appman", cAppMan__RunModule);
 
 INCLUDE_ASM("bx/appman", func_0017C908__7cAppMan);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
 void cAppMan::func_0017C908()
 {
     if (Module) {
