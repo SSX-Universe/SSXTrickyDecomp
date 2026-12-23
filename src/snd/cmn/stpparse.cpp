@@ -5,6 +5,9 @@
 #include "snd_internal.h"
 #endif
 
+// The envelope of a patch that has none.
+signed char D_00351388[5] = { -1, -1, -1, 127, 127 };
+
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
 // Unpacks the next timbre's tags into patch; returns whether another one follows.

@@ -7,6 +7,8 @@
 extern void (*D_0034F4F8[64])(void);
 #endif
 
+void (*D_0034F4F8[64])(void) = { 0 };
+
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
 #ifdef SKIP_ASM
 void REAL_restore(void)

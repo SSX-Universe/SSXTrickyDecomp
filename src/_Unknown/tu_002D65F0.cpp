@@ -4,6 +4,9 @@
 #include "snd_internal.h"
 #endif
 
+// Each speaker's volume by azimuth.
+signed char D_00351398[256][6] = { { 0 } };
+
 INCLUDE_ASM("_Unknown/tu_002D65F0", func_002D65F0);
 #ifdef SKIP_ASM
 // Curves a 0 to 127 level: near twice the level when low, 127 at the top.

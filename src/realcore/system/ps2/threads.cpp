@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct tSleeper {
+    /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
+    /* 0x4 */ int thread;
+};
+
 #ifdef SKIP_ASM
 #include "realthread.h"
 #include "eekernel.h"
@@ -8,16 +13,13 @@
 #include "synctask.h"
 
 // Descriptive name: a sleeping thread (THREAD_yieldticks).
-struct tSleeper {
-    /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
-    /* 0x4 */ int thread;
-};
 
-extern tSleeper D_0034F5F8[256];
 extern int D_003BBB30;   // the main thread's id
 extern int D_003BBA48;   // the lock of D_0034F5F8
 extern void* D_003BBA4C; // the stack of the last thread that ended, until func_002CEE88 frees it
 #endif
+
+tSleeper D_0034F5F8[256] = { { 0, 0 } };
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
 #ifdef SKIP_ASM
