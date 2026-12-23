@@ -7,6 +7,25 @@
 
 class cBoarder;
 
+// What the replay is doing (SSX 3's tReplayState). It is an enum here too: with an int member retail's order of the
+// last stores in cReplay::load doesn't come out.
+enum tReplayState {
+    kGameRecording = 0,
+    kGamePlayback = 1,
+    kInstantPlayback = 2,
+    kPlaybackInput = 3,
+    kPlaybackStep = 4,
+    kPlaybackUpdate = 5,
+    kPlaybackStepUpdate = 6,
+    kPlaybackStart = 7,
+    kPlaybackLoad = 8,
+    kStartAutoReplay = 9,
+    kPreRace = 10,
+    kStartRace = 11,
+    kStartRace1 = 12,
+    kReplayEnd = 13,
+};
+
 // The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
 class cUnknown195440 {
 public:
@@ -58,6 +77,8 @@ public:
     int func_00195340(unsigned int tick);
     void func_001953C8();
     void func_001952D8(unsigned int tick);
+    // Descriptive name: the record as the bytes a save writes. Written in place, cReplay::func_00194268 is 76.7%.
+    char* getSaveData() { return reinterpret_cast<char*>(this); }
 
     /* 0x000 */ int Count;
     /* 0x004 */ int Current;
@@ -69,9 +90,8 @@ struct tWriteCheckSum {
     /* 0x0 */ int Size;
     /* 0x4 */ int CheckSum;
 };
-// The replay: SSX 3's cReplay, in an older layout. Its state is the same enumeration (9 StartAutoReplay,
-// 10 PreRace, 11 StartRace, 13 ReplayEnd), and its code sits with the replay strings ("Frame Block",
-// "ReplayCache", "WriteBlock"). It is the object at game+0x40.
+// The replay: SSX 3's cReplay, in an older layout. Its state is the same enumeration, and its code sits
+// with the replay strings ("Frame Block", "ReplayCache", "WriteBlock"). It is the object at game+0x40.
 // The header saveBucket writes before a bucket's nodes: how many there are, and a word of flags (SSX 3's tNumObj).
 struct tNumObj {
     void clear()
@@ -228,25 +248,25 @@ public:
     /* 0x14 */ cReplayFrame* Unknown14;
     /* 0x18 */ cReplayFrame* Unknown18; // where the search for a frame to free goes on
     /* 0x1C */ cReplayFrame* Unknown1C;
-    /* 0x20 */ int State; // 9 StartAutoReplay, 10 PreRace, 11 StartRace, 13 ReplayEnd (SSX 3 tReplayState)
+    /* 0x20 */ tReplayState State;
     // Whether a recording is being played back (SSX 3: not recording and before the pre-race state).
-    bool isPlayback() const { return State != 0 && State < 10; }
+    bool isPlayback() const { return State != kGameRecording && State < kPreRace; }
     bool isEndOfPlayback() const { return isPlayback() && Unknown34 == Unknown30; } // SSX 3's
     // SSX 3's; the local bool is there too.
     bool isPlaybackInput() const
     {
-        bool input = State == 3;
+        bool input = State == kPlaybackInput;
         return input;
     }
     // Descriptive names, from SSX 3's states kInstantPlayback (2) and kPlaybackStart (7).
     bool isInstantPlayback() const
     {
-        bool instant = State == 2;
+        bool instant = State == kInstantPlayback;
         return instant;
     }
     bool isPlaybackStart() const
     {
-        bool start = State == 7;
+        bool start = State == kPlaybackStart;
         return start;
     }
     /* 0x24 */ int Unknown24;
