@@ -237,9 +237,10 @@ public:
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
 public:
+    cAIUnknown72C();
     void func_001FF4C8(float value);
 
-    /* 0x00 */ char Unknown00[4];
+    /* 0x00 */ char Unknown00[0x7C];
 };
 class cBoarderHandler;
 
