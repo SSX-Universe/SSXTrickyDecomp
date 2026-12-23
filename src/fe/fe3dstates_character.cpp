@@ -594,6 +594,61 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275148__19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_00275148()
+{
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    if (Unknown64 >= 0
+        && static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_002002E8(Unknown64)) {
+        static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_00200098(Unknown64);
+        Unknown64 = -1;
+        UnknownFC->Unknown110 = static_cast<cFE3DWidgetIndexed*>(Unknown104->Unknown140)->Unknown110;
+    }
+    if (Unknown54 == 2) {
+        if (func_001F9D28(D_00337C58->Unknown728)) {
+            Unknown110->Unknown110 = 0x86;
+            Unknown110->unknownSlot3(0);
+            Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+            Unknown54 = 0;
+            func_0027A288(0);
+        }
+    } else if (Unknown54 == 1) {
+        if (func_001F9D28(D_00337C58->Unknown728)) {
+            tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(character));
+            int first = static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID * 5;
+            for (int i = 0; i < Unknown58; i++) {
+                cFE3DWidgetIndexed* entry = static_cast<cFE3DWidgetIndexed*>(Unknown104->func_0026F970(i));
+                entry->unknownSlot4(1);
+                entry->unknownSlot3(0);
+                if (slot->func_00164258(first + i)) {
+                    entry->unknownSlot31(1);
+                } else {
+                    entry->unknownSlot31(0);
+                }
+                entry->Unknown110 = i + 0x7C;
+            }
+            Unknown104->unknownSlot43(0);
+            float gap = Unknown104->Unknown15C;
+            float step = gap + 90.0f;
+            float x = (640.0f - Unknown58 * step) * 0.5f;
+            Unknown104->func_002ACB20(t4Vector(x, Unknown104->Unknown80.Vector.Y, 0.0f, 1.0f));
+            t4Vector size;
+            cFE3DWidget* left = static_cast<cFE3DWidget*>(Unknown104->Unknown148);
+            left->unknownSlot37(&size);
+            left->func_002ACB20(t4Vector(x - size.Vector.X - gap, left->Unknown80.Vector.Y, 0.0f, 1.0f));
+            cFE3DThing* right = Unknown104->Unknown14C;
+            right->func_002ACB20(t4Vector(x + Unknown58 * step, right->Unknown80.Vector.Y, 0.0f, 1.0f));
+            UnknownFC->Unknown110 = static_cast<cFE3DWidgetIndexed*>(Unknown104->Unknown140)->Unknown110;
+            UnknownFC->unknownSlot9(Unknown104->Unknown140->Unknown60);
+            Unknown54 = 0;
+            if (Unknown30 == 0) {
+                func_00275468(Unknown3C);
+            }
+        }
+    }
+    cFE3DState::func_00275148();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__19cFE3DStateTrickBookP10cFE3DState);
 
