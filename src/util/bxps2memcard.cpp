@@ -8,9 +8,6 @@
 #include <stdio.h>
 #include <string.h>
 
-char* func_0017CCF8(char* dest, const unsigned short* src);
-int func_002FD260(const char* text); // strlen
-
 // A save's icon.sys file (libmc's format). Size 0x3C4.
 struct tMemCardIconSys {
     /* 0x000 */ char Head[4];
@@ -34,6 +31,10 @@ extern int D_00345F60[4][4]; // the icon's background colours
 extern float D_00345FA0[3][4]; // light directions
 extern float D_00345FD0[3][4]; // light colours
 extern float D_00346000[4]; // ambient light
+
+char* func_0017CCF8(char* dest, const unsigned short* src);
+int func_002FD260(const char* text); // strlen
+
 extern const int D_003A49E0[]; // the icon files' sizes
 
 INCLUDE_ASM("util/bxps2memcard", __11cPS2MemCard);
@@ -1541,3 +1542,32 @@ INCLUDE_RODATA("util/bxps2memcard", D_003A49E0);
 INCLUDE_RODATA("util/bxps2memcard", D_003A49F0);
 
 INCLUDE_ASM("util/bxps2memcard", func_00240160);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+extern char D_003A4290[];
+// The icon file names: list, copy and delete.
+char* D_00345F40[3] = { D_003A4290, D_003A4290, D_003A4290 };
+int D_00345F4C = 0;
+int D_00345F50 = 0;
+int D_00345F54 = 0;
+int D_00345F58 = 0;
+// The icon's background colours, light directions, light colours and ambient light.
+int D_00345F60[4][4] = {
+    { 128, 0, 0, 0 },
+    { 0, 128, 0, 0 },
+    { 0, 0, 128, 0 },
+    { 128, 128, 128, 0 }
+};
+float D_00345FA0[3][4] = {
+    { 0.5f, 0.5f, 0.5f, 0.0f },
+    { 0.0f, -0.4f, -0.1f, 0.0f },
+    { -0.5f, -0.5f, 0.5f, 0.0f }
+};
+float D_00345FD0[3][4] = {
+    { 0.48f, 0.48f, 0.03f, 0.0f },
+    { 0.5f, 0.33f, 0.2f, 0.0f },
+    { 0.14f, 0.14f, 0.38f, 0.0f }
+};
+float D_00346000[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
+tMemCardIconSys D_00346010 = { { 0 } };

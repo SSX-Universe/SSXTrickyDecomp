@@ -10,8 +10,7 @@ int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 
 // Adds src to the end of dest (a 16-bit strcat).
 void func_0017CE00(unsigned short* dest, const unsigned short* src);
-// A space.
-extern const unsigned short D_00337E58[];
+extern unsigned short D_00337E58[];
 
 INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
 #ifdef SKIP_ASM
@@ -439,3 +438,12 @@ void cUnknown337FE8::func_001966E8(float a, float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// A space.
+
+// Three wide strings. Nothing refers to the last two.
+unsigned short D_00337E58[] = { ' ', 0 };
+unsigned short D_00337E60[] = { '\\', 0 };
+unsigned short D_00337E68[] = { 0 };

@@ -206,3 +206,9 @@ INCLUDE_ASM("bx/appman", func_0017CBA0);
 INCLUDE_ASM("bx/appman", func_0017CBC8);
 
 INCLUDE_ASM("bx/appman", func_0017CC08);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+class cApplication;
+cApplication* D_00337C58 = 0;
+int D_00337C5C = 1;

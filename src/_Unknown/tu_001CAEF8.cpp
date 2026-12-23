@@ -4,10 +4,6 @@
 #include "filesys.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
-#ifdef SKIP_ASM
-#include "ui/overlaydefaults.h"
-#include "ui/overlaycolours.h"
-#endif
 
 // A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {
@@ -15,6 +11,11 @@ struct tParticleTexture {
     /* 0x8 */ eGMTexLockType LockType;
 };
 extern tParticleTexture D_0033EDF0[38];
+
+#ifdef SKIP_ASM
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cUnknown1CAEF8);
 #ifdef SKIP_ASM
@@ -34,3 +35,46 @@ cUnknown1CAEF8::cUnknown1CAEF8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cUnknown1CAEF8);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tParticleTexture D_0033EDF0[38] = {
+    { "part", GM_TEXTYPE_DYNAMIC },
+    { "snfl", GM_TEXTYPE_DYNAMIC },
+    { "clod", GM_TEXTYPE_DYNAMIC },
+    { "spry", GM_TEXTYPE_DYNAMIC },
+    { "halo", GM_TEXTYPE_DYNAMIC },
+    { "brk1", GM_TEXTYPE_DYNAMIC },
+    { "brk2", GM_TEXTYPE_DYNAMIC },
+    { "brk3", GM_TEXTYPE_DYNAMIC },
+    { "ndl1", GM_TEXTYPE_DYNAMIC },
+    { "ndl2", GM_TEXTYPE_DYNAMIC },
+    { "swd1", GM_TEXTYPE_DYNAMIC },
+    { "swd2", GM_TEXTYPE_DYNAMIC },
+    { "swp1", GM_TEXTYPE_DYNAMIC },
+    { "swp2", GM_TEXTYPE_DYNAMIC },
+    { "cnf1", GM_TEXTYPE_DYNAMIC },
+    { "cnf2", GM_TEXTYPE_DYNAMIC },
+    { "blb1", GM_TEXTYPE_DYNAMIC },
+    { "blb2", GM_TEXTYPE_DYNAMIC },
+    { "str1", GM_TEXTYPE_DYNAMIC },
+    { "str2", GM_TEXTYPE_DYNAMIC },
+    { "str3", GM_TEXTYPE_DYNAMIC },
+    { "nois", GM_TEXTYPE_DYNAMIC },
+    { "strk", GM_TEXTYPE_DYNAMIC },
+    { "tral", GM_TEXTYPE_DYNAMIC },
+    { "ex06", GM_TEXTYPE_DYNAMIC },
+    { "ex07", GM_TEXTYPE_DYNAMIC },
+    { "ex08", GM_TEXTYPE_DYNAMIC },
+    { "ex09", GM_TEXTYPE_DYNAMIC },
+    { "lens", GM_TEXTYPE_DYNAMIC },
+    { "blnk", GM_TEXTYPE_DYNAMIC },
+    { "mip1", GM_TEXTYPE_LOCKED8H },
+    { "mip1", GM_TEXTYPE_LOCKED },
+    { "mip2", GM_TEXTYPE_LOCKED },
+    { "beam", GM_TEXTYPE_DYNAMIC },
+    { "fog0", GM_TEXTYPE_DYNAMIC },
+    { "spec", GM_TEXTYPE_DYNAMIC },
+    { "envr", GM_TEXTYPE_DYNAMIC },
+    { "exlm", GM_TEXTYPE_DYNAMIC }
+};

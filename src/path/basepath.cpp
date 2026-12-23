@@ -4,7 +4,7 @@
 #include "math/eamath.h"
 
 extern tPathEventNode* D_00337EF0[];
-extern const int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
+extern int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
@@ -411,3 +411,14 @@ t4Vector func_00197D70(const t4Vector& a, float scale)
     return a * scale;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The ID of each event type in the path data (SSX 3's kEventTypeToUID).
+int D_00337E70[0x20] = {
+    -1, 0, 1, 2, 3, 4, 5, 6,
+    7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22,
+    23, 100, 101, 102, 103, 104, 105, 300
+};
+tPathEventNode* D_00337EF0[50] = { 0 };

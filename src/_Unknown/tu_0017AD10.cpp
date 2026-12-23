@@ -2,7 +2,6 @@
 #include "input/padcache.h"
 #include "libpad.h"
 #include "string.h"
-
 extern int D_00337C08[16];          // the pad's bit for each of cPadDevice's button bits, -1 for none
 extern unsigned char D_00337C50[6]; // the order of the motor bytes
 
@@ -410,3 +409,14 @@ void cPS2Device::func_0017AA80(tPadDeviceState* in)
 INCLUDE_RODATA("_Unknown/tu_0017AD10", _vt$10cPS2Device);
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", __tf10cPS2Device);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The pad's bit for each of cPadDevice's button bits.
+int D_00337C08[16] = {
+    0x1000, 0x4000, 0x2000, 0x8000, 0x80, 0x10, 0x20, 0x800,
+    0x100, 0x4, 0x8, 0x40, 0x1, 0x2, 0x200, 0x400
+};
+int D_00337C48[2] = { 0 }; // nothing refers to these
+// The order of the motor bytes.
+unsigned char D_00337C50[6] = { 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0xFF };

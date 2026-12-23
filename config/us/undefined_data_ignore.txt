@@ -1,0 +1,15 @@
+# Names tools/undefined_data.py doesn't report: supplied by the linker or prebuilt code, not by the game's C++.
+# fnmatch patterns, one per line.
+
+# constant offsets splat takes for addresses (the D_28, D_80... entries of symbol_addrs.txt)
+D_[0-9A-F]
+D_[0-9A-F][0-9A-F]
+D_[0-9A-F][0-9A-F][0-9A-F]
+
+# linker-script symbols
+_gp
+_end
+_fbss
+_edata
+_stack*
+_heap*

@@ -4,8 +4,8 @@
 #include "print.h"
 #include "sort.h"
 #include "string.h"
-
 extern int D_003506C8[14]; // SORT_shell's gaps, 1 to 797161, and 0x7FFFFFFF (SSX 3's inctable)
+
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/ssort", func_002CFC00);
@@ -85,3 +85,11 @@ void PRINT_debuggerfunc(PRINTCHANNEL, const char* text)
     printf(text);
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// SORT_shell's gaps (SSX 3's inctable).
+int D_003506C8[14] = {
+    0x1, 0x4, 0xD, 0x28, 0x79, 0x16C, 0x445,
+    0xCD0, 0x2671, 0x7354, 0x159FD, 0x40DF8, 0xC29E9, 0x7FFFFFFF
+};

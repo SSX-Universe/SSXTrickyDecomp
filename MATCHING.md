@@ -10795,7 +10795,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cHUDOverlay::func_001C0058` | Matching | 100.00% | 576 |
 | `cHUDOverlay::func_001C0060` | Matching | 100.00% | 560 |
 | `cHUDOverlay::func_001A88F8` | Partial | 99.55% | 2232 |
-| `cHUDOverlay::func_001A2C40(int, float, float, float, float)` | Partial | 99.43% | 9008 |
+| `cHUDOverlay::func_001A2C40(int, float, float, float, float)` | Partial | 99.45% | 9008 |
 
 ### `ui/mockupeditor` (descriptive)
 
@@ -11422,7 +11422,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2MemCard::cPS2MemCard(void)` | Matching | 100.00% | 56 |
 | `cPS2MemCard type_info function` | Matching | 100.00% | 80 |
 | `cMemCard type_info function` | Matching | 100.00% | 64 |
-| `cPS2MemCard::Update` | Partial | 99.80% | 3480 |
+| `cPS2MemCard::Update` | Partial | 99.81% | 3480 |
 | `cPS2MemCard::Init` | Partial | 98.70% | 368 |
 
 ### `util/courseresolve` (descriptive)

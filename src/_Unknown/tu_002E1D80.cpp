@@ -568,3 +568,8 @@ void func_002E28C8(XADECODE* pxa)
     pxa->frames = left;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The predictors: two 16-bit coefficients for each of the types.
+int D_0035A700[4] = { 0x00000000, 0x000000F0, 0xFF3001CC, 0xFF240188 };

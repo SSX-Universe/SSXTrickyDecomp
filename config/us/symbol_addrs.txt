@@ -8347,3 +8347,9 @@ _GLOBAL_$I$func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif = 0x001730E0; /
 _GLOBAL_$I$func_002008F8__FP17cObjUnknown346488 = 0x00201018; //type:func
 _GLOBAL_$I$isPauseAI__C7cReplay = 0x001955E8; //type:func
 _GLOBAL_$I$__14cUnknown195FF0 = 0x001965E8; //type:func
+// Objects that asm also addresses by the labels inside them: their sizes.
+D_00349D50 = 0x00349D50; // size:0x44
+D_00341A38 = 0x00341A38; // size:0x2B0
+D_00341CE8 = 0x00341CE8; // size:0x68
+D_00346010 = 0x00346010; // size:0x3C4
+D_0033CA40 = 0x0033CA40; // size:0xC6C

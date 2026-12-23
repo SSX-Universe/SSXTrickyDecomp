@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "stdio.h"
+#include "render/bxps2tex.h"
+#include "ui/hudoverlay.h"
+
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/player.h"
@@ -12,7 +15,6 @@
 #include "render/ps2graphicsman.h"
 #include "replay/replay.h"
 #include "sound/bxaudio.h"
-#include "ui/hudoverlay.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
@@ -1930,3 +1932,7 @@ INCLUDE_RODATA("ui/hudoverlay", _vt$11cHUDOverlay);
 INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts

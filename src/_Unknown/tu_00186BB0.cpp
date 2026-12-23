@@ -500,3 +500,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", _$_15cResolutionMenu);
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf18cBezierOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cBezierOptionsMenu);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+char D_00337DE8[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line

@@ -781,3 +781,8 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D8__FR8t4VectorRC8t4Vector);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+unsigned int D_0031D310 = 0xFC3; // the spheres to test while he gets up
+int D_0031D314 = 0x273C3;        // the spheres to test while he lies

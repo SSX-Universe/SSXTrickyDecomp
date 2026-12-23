@@ -1,8 +1,6 @@
 #include "common.h"
 
-#ifdef SKIP_ASM
 #include "print.h"
-#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 #ifdef SKIP_ASM
@@ -186,3 +184,41 @@ void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+extern const char D_003BB9C8[];
+extern const char D_003BB9D0[];
+extern const char D_003BB9D8[];
+extern const char D_003BB9E0[];
+extern const char D_003BB9E8[];
+extern const char D_003B90F0[];
+extern const char D_003B9100[];
+extern const char D_003BB9F0[];
+extern const char D_003BB9F8[];
+extern const char D_003BBA00[];
+extern const char D_003BBA08[];
+extern const char D_003BBA10[];
+extern const char D_003BBA18[];
+extern const char D_003BBA20[];
+extern const char D_003BBA28[];
+extern const char D_003BBA30[];
+// The channels (SSX 3's PRINTchannellist), 16 of them named.
+PRINTCHANNELINFO D_0034F2F8[64] = {
+    { D_003BB9C8, 1, 1 },
+    { D_003BB9D0, 0, 1 },
+    { D_003BB9D8, 1, 1 },
+    { D_003BB9E0, 0, 1 },
+    { D_003BB9E8, 0, 1 },
+    { D_003B90F0, 0, 1 },
+    { D_003B9100, 0, 1 },
+    { D_003BB9F0, 0, 1 },
+    { D_003BB9F8, 0, 1 },
+    { D_003BBA00, 0, 1 },
+    { D_003BBA08, 0, 1 },
+    { D_003BBA10, 0, 1 },
+    { D_003BBA18, 0, 1 },
+    { D_003BBA20, 0, 1 },
+    { D_003BBA28, 0, 1 },
+    { D_003BBA30, 0, 1 }
+};

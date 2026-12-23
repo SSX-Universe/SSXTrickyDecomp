@@ -2,9 +2,9 @@
 #ifdef SKIP_ASM
 #include "ai/trickname.h"
 #include "filesys_internal.h"
-
 extern char D_0031E070[]; // data/tutorial/trickdef.dat
 extern int D_0031E08C;    // whether it is loaded
+
 extern tUnknown31E210 D_0031E210[12][30];
 #endif
 
@@ -52,3 +52,8 @@ tUnknown31E210* func_00154660(int page, int index)
     return &D_0031E210[page][index];
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+char D_0031E070[] = "data/tutorial/trickdef.dat";
+int D_0031E08C = 0; // whether it is loaded
