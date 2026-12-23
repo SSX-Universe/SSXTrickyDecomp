@@ -349,7 +349,6 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 `mfc1` (173 sites in 73 functions), even where the score drops for now: a drop means something else in the function
 is still wrong. Other conversions stay plain casts. The counts by unit and by function are in
 [evidence/float_to_int_f4.md](evidence/float_to_int_f4.md); to find the functions that use it, search `src/` for its name.
-| `func_001EDEF0__21cReplayControlOverlay` | `ui/replayoverlay` | 99.2% | Retail loads the list (0x3EC) again after its first use in two places, ours keeps it in a register. | - |
 | `func_001F00C8__14cReplayOverlay` | `ui/replayoverlay` | 89.1% | Retail leaves the pad search without a flag. | while, break (53.6), continue, an inline returning the pad (80.7) |
 | `func_001D8BC8__11tNodeEffect` | `_Unknown/tu_001D8BC8` | 87.6% | Matches with a local for the index from bracket; the name says nothing the call doesn't (bulletin 111). | the value in place |
 | `func_001F0F48__14cUnknown1F0E58` | `_Unknown/tu_001F08D0` | 91.8% | Matches when the wave's result also has a name before the test of Count; it is returned at once, so it stays in place (bulletin 111). | the result in place, the two returns as one expression (87.2) |

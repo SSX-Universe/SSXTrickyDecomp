@@ -21,6 +21,8 @@ public:
     int func_001954B8(unsigned int tick); // moves to the first slot after the tick, or returns 0
     int func_00195510(unsigned int tick); // moves to the last slot before the tick, or returns 0
     void func_001955E0(int index); // makes a slot the current one
+    // Descriptive name: the number of slots. Written in place, cReplayControlOverlay::func_001A88F8 is 99.7%.
+    int count() const { return Count; }
 
     /* 0x00 */ int Count;
     /* 0x04 */ int Current;

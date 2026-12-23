@@ -64,7 +64,6 @@ cReplayControlOverlay::~cReplayControlOverlay()
 
 INCLUDE_ASM("ui/replayoverlay", func_001A88F8__21cReplayControlOverlay);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001A88F8()
 {
     if (!D_003381E0) {
@@ -345,7 +344,7 @@ void cReplayControlOverlay::func_001A88F8()
                         for (int i = 0; i < Unknown378.SlotCount; i++) {
                             Unknown430.func_001955B8(Unknown378.Slots[i]);
                         }
-                        if (Unknown430.Count > 0) {
+                        if (Unknown430.count() > 0) {
                             if (Unknown430.func_00195510(D_00337C58->Unknown730->Unknown40->Unknown34)) {
                                 func_001A8648();
                                 command = 10;
@@ -368,7 +367,7 @@ void cReplayControlOverlay::func_001A88F8()
                         for (int i = 0; i < Unknown378.SlotCount; i++) {
                             Unknown430.func_001955B8(Unknown378.Slots[i]);
                         }
-                        if (Unknown430.Count > 0) {
+                        if (Unknown430.count() > 0) {
                             if (Unknown430.func_001954B8(D_00337C58->Unknown730->Unknown40->Unknown34)) {
                                 func_001A8648();
                                 command = 9;
@@ -395,7 +394,7 @@ void cReplayControlOverlay::func_001A88F8()
                                 Unknown430.func_001955B8(slot);
                             }
                         }
-                        if (Unknown430.Count > 0) {
+                        if (Unknown430.count() > 0) {
                             func_001A8648();
                             command = 6;
                             Unknown430.func_001955E0(0);
@@ -408,7 +407,7 @@ void cReplayControlOverlay::func_001A88F8()
                     }
                 }
             } else if (pressed & 0x40000) {
-                if (Unknown4A8 && Unknown430.Count > 0) {
+                if (Unknown4A8 && Unknown430.count() > 0) {
                     D_00337C58->Unknown730->Unknown40->func_00191B18(0);
                     if (!D_00337C58->Unknown730->Unknown40->isPlaybackInput()) {
                         func_001A8648();
@@ -904,7 +903,6 @@ void cReplayControlOverlay::func_001EDED0(int value)
 
 INCLUDE_ASM("ui/replayoverlay", func_001EDEF0__21cReplayControlOverlay);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001EDEF0()
 {
     if (Unknown4A4 || Unknown488) {
