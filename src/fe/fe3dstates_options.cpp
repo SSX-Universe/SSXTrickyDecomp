@@ -941,7 +941,7 @@ void cFE3DStateOptions::func_002AA998(cListNode* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", _GLOBAL_$I$func_0029E988__17cFE3DStateOptions);
+INCLUDE_ASM("fe/fe3dstates_options", _GLOBAL_$I$__17cFE3DStateOptions);
 
 INCLUDE_ASM("fe/fe3dstates_options", _$_17cFE3DStateOptions);
 
