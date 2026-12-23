@@ -99,7 +99,9 @@ public:
     /* 0x264 */ char Unknown274[0x10];
     /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
-    /* 0x284 */ char Unknown294[0x8C];
+    /* 0x284 */ char Unknown294[0x7C];
+    /* 0x300 */ int Unknown310;
+    /* 0x304 */ char Unknown314[0xC];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
     /* 0x320 */ char Unknown330[0x10];
     /* 0x330 */ float Unknown340;

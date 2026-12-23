@@ -613,7 +613,7 @@ public:
     /* 0x78C */ int Unknown78C; // the same
     /* 0x790 */ int Unknown790; // the surface type the sound last started with
     /* 0x794 */ int Unknown794; // the same
-    /* 0x798 */ char Unknown798[4];
+    /* 0x798 */ float Unknown798; // the landing and wipeout sounds take their volume from it
     /* 0x79C */ cAIUnknown79C Unknown79C;
     /* 0x7BC */ char Unknown7BC[0x3EF4];
     /* 0x46B0 */ int Unknown46B0;
