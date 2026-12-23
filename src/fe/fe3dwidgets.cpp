@@ -702,7 +702,7 @@ void cFE3DWEntry::unknownSlot37(t4Vector* out)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__11cFE3DWEntry);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
+// 96.3%, see doc/problematic_functions.md
 // Lays out the two widgets: each goes to the left, right or middle and the top, bottom or middle of its box.
 void cFE3DWEntry::unknownSlot39()
 {
@@ -733,12 +733,14 @@ void cFE3DWEntry::unknownSlot39()
     }
     if (Unknown114) {
         Unknown114->unknownSlot39();
-        if (Unknown120.Vector.X == 0 && ((Unknown11C >> 1) & 1) == 0) {
-            if ((Unknown11C & 3) == 0) {
+        if (Unknown120.Vector.X == 0) {
+            if ((Unknown11C >> 1) & 1) {
+                position.Vector.X += size.Vector.X;
+            } else if ((Unknown11C & 3) == 0) {
                 position.Vector.X += size.Vector.X * 0.5f;
             }
         } else {
-            position.Vector.X += size.Vector.X;
+            position.Vector.X += Unknown120.Vector.X;
         }
         position.Vector.X += Unknown118;
         t4Vector other;
@@ -1010,8 +1012,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
     if (func_0026CE98(message)) {
         if (Unknown114 > 1) {
             if (Unknown110 % Unknown114 == 0) {
-                int next = Unknown110 - 1;
-                Unknown110 = next + Unknown114;
+                Unknown110 += Unknown114 - 1;
                 if (Unknown110 > 41) {
                     Unknown110 = 41;
                 }
@@ -1028,8 +1029,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
         if (Unknown114 > 1) {
             int column = Unknown110 % Unknown114;
             if (column == Unknown114 - 1) {
-                int next = Unknown110 + 1;
-                Unknown110 = next - Unknown114;
+                Unknown110 += 1 - Unknown114;
                 if (Unknown110 < 0) {
                     Unknown110 = 0;
                 }

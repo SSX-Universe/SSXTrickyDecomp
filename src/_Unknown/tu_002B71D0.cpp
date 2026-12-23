@@ -186,7 +186,7 @@ int CDeci2CopydataCommDriver::func_002B7570()
 
 INCLUDE_ASM("_Unknown/tu_002B71D0", CDeci2CopyDataDriver__DeciHandler);
 #ifdef SKIP_ASM
-// 90.2%, see doc/problematic_functions.md
+// 90.3%, see doc/problematic_functions.md
 // Sony's Deci2 code calls this for every event of the link.
 void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
 {
@@ -232,6 +232,7 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
     case 5:
         break;
     case 6:
+    default:
         state->Unknown1C = parameter;
         break;
     }

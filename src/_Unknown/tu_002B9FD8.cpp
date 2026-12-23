@@ -233,10 +233,10 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot2__15cPS2VideoPlayer);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot3__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
 // Shows the next picture, or finishes once the pictures and the sound are over.
-void cPS2VideoPlayer::unknownSlot2()
+void cPS2VideoPlayer::unknownSlot3(int value)
 {
     if (!Unknown14 && func_002EA2A8(&Unknown68)) {
         Unknown14 = 1;
@@ -289,10 +289,10 @@ void cPS2VideoPlayer::func_002BA998()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot3__15cPS2VideoPlayeri);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot2__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 // Reads up to ten waiting inputs of the pads; the buttons 13 and 100 skip the film.
-void cPS2VideoPlayer::unknownSlot3(int value)
+void cPS2VideoPlayer::unknownSlot2()
 {
     int count = 0;
     while (D_00337C58->Pads->GetInputs()) {
