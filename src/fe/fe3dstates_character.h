@@ -46,6 +46,12 @@ struct tFE3DOutfit {
     /* 0x4 */ int Unknown4;
 };
 extern tFE3DOutfit D_00332C88[][7];
+// Descriptive name: one of a character's outfits. The same shape as riderBoard() in main/gamedata.h: retail adds both
+// offsets to each other after the table's address went to the second one, which our compiler only gives through an inline.
+inline const tFE3DOutfit& characterOutfit(int character, int outfit)
+{
+    return D_00332C88[character][outfit];
+}
 extern const float D_003AE520; // the scale of a menu entry's text
 
 class cFE3DStateCharacterSelect : public cFE3DState {

@@ -2440,7 +2440,6 @@ void cFE3DStateCustomBoard::func_0028D668(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__20cFE3DStateCustomBody);
 #ifdef SKIP_ASM
-// 91.3%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_00276460()
 {
     int player = Unknown2E;
@@ -2455,7 +2454,7 @@ void cFE3DStateCustomBody::func_00276460()
         item->func_002B4A80(D_003AE520);
         item->ID = i;
         menu->unknownSlot40(item);
-        item->func_002B1638(D_00332C88[character->func_00267E48()][i].Name);
+        item->func_002B1638(characterOutfit(character->func_00267E48(), i).Name);
         item->unknownSlot31(character->func_00267CC0(player, i));
     }
     func_002742E8();
