@@ -98,7 +98,6 @@ void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E1FF0);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // SFILTER_unpackxalf once the sustain loop has been reached: goes back to the block with the sustain start at the end
 // of the loop, restoring the history saved there.
 int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
@@ -139,7 +138,8 @@ int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int re
             if (pups->sustainstart % 28 != 0) {
                 pups->xa.frames = 28;
                 pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
-                pups->xa.pdst = block + 2;
+                pframe = block + 2;
+                pups->xa.pdst = pframe;
                 pups->decode(&pups->xa);
                 pups->curframe += 28;
                 over = pups->curframe - pups->sustainstart;
