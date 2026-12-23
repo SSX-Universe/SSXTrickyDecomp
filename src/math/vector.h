@@ -82,6 +82,13 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     {
         Quad = v.Quad;
     }
+    t4Vector(const t3Vector& v, float w_)
+    {
+        Vector.X = v.Vector.X;
+        Vector.Y = v.Vector.Y;
+        Vector.Z = v.Vector.Z;
+        Vector.W = w_;
+    }
     t4Vector(float x_, float y_, float z_, float w_)
     {
         Vector.X = x_;
@@ -106,6 +113,7 @@ inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
+// No "memory" clobber here: retail moves a load across it (cFE3DWidget's slot 8) and keeps one cached (func_00236530).
 inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -114,8 +122,7 @@ inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
         "vsub.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(result)
-        : "o"(a), "o"(b)
-        : "memory");
+        : "o"(a), "o"(b));
     return result;
 }
 
@@ -153,6 +160,55 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
         "sqc2 $vf5, %0"
         : "=m"(a), "=&r"(bits)
         : "o"(a), "f"(scale)
+        : "memory");
+    return a;
+}
+
+inline t4Vector operator*(const t4Vector& a, float scale)
+{
+    t4Vector result;
+    int bits;
+    asm("mfc1 %1, %3\n"
+        "lqc2 $vf4, %2\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vmulx.xyzw $vf5, $vf4, $vf3x\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result), "=&r"(bits)
+        : "o"(a), "f"(scale)
+        : "memory");
+    return result;
+}
+
+inline t4Vector operator/(const t4Vector& a, float divisor)
+{
+    t4Vector result;
+    int bits;
+    asm("mfc1 %1, %3\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vdiv Q, $vf0w, $vf3x\n"
+        "lqc2 $vf4, %2\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf4, $vf4, Q\n"
+        "sqc2 $vf4, %0"
+        : "=m"(result), "=&r"(bits)
+        : "o"(a), "f"(divisor)
+        : "memory");
+    return result;
+}
+
+// Unlike operator/, this puts the quotient in vf5.
+inline t4Vector& operator/=(t4Vector& a, float divisor)
+{
+    int bits;
+    asm("mfc1 %1, %3\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vdiv Q, $vf0w, $vf3x\n"
+        "lqc2 $vf4, %2\n"
+        "vwaitq\n"
+        "vmulq.xyzw $vf5, $vf4, Q\n"
+        "sqc2 $vf5, %0"
+        : "=m"(a), "=&r"(bits)
+        : "o"(a), "f"(divisor)
         : "memory");
     return a;
 }
