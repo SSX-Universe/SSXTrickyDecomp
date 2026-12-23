@@ -15,6 +15,8 @@ int func_002CA368(int op);
 int func_002CA3B0(int op);
 void* func_002CA3E0(int op);
 
+// Forwards to FILE_loadpackatz.
+int func_002C8BC8(const char* path, void* dest, int size);
 // Whether the file exists (unnamed; 0x002C7E38).
 int func_002C7E38(const char* path);
 // Loads a whole file into memory and returns the block (REAL's loadfileadr; 0x002C8018, the second argument is the

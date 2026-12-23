@@ -9,6 +9,19 @@
 #include "bx/bxutil.h"
 #include "replay/replay.h"
 #include "string.h"
+#include "filesys.h"
+#include <stdio.h>
+
+#ifdef SKIP_ASM
+struct tLessonInputInfo {
+    /* 0x00 */ char Unknown00[8];
+    /* 0x08 */ const char* Prefix;
+    /* 0x0C */ char Unknown0C[0x2C];
+};
+
+extern tLessonInputInfo D_00331EA8[];
+extern const char D_0031DF38[];
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014AAA0);
 
@@ -405,7 +418,27 @@ void cLessonWaitHandler::OnGainState(cLessonMan& man)
 
 INCLUDE_ASM("main/lessonman", func_0014DCC0);
 
-INCLUDE_ASM("main/lessonman", func_0014E138);
+INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPreviewHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPreviewHandler::OnGainState(cLessonMan& man)
+{
+    char path[256];
+    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870,
+        &man.PreviewControls.Blocks[0], &man.PreviewControls.Blocks[1], &man.PreviewControls.ShortBlock);
+    man.func_0014B768();
+    D_00343050->func_00228D10(0);
+    D_00343050->func_00231398(1);
+    D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+    int index = man.Unknown510;
+    const char* prefix = (index + D_00331EA8)->Prefix;
+    sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+    func_002C8BC8(path, man.TrickList, 0x4D598);
+    man.TrickList->Current = 0;
+    D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+    D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
+    D_00337C58->Unknown730->Unknown1C->setAIState(AIS_Countdown);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM
@@ -424,8 +457,8 @@ INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPreviewHandlerR10cLessonMan)
 #ifdef SKIP_ASM
 void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
 {
-    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870, &man.Blocks[0], &man.Blocks[1],
-        &man.Blocks[2]);
+    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870,
+        &man.Controls.Blocks[0], &man.Controls.Blocks[1], &man.Controls.ShortBlock);
 }
 #endif
 
@@ -446,7 +479,29 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
 
 INCLUDE_ASM("main/lessonman", func_0014E388);
 
-INCLUDE_ASM("main/lessonman", func_0014E558);
+INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPerformHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPerformHandler::OnGainState(cLessonMan& man)
+{
+    char path[256];
+    man.func_0014B768();
+    D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+    D_00343050->func_00228D10(0);
+    D_00343050->func_00231398(2);
+    int index = man.Unknown510;
+    const char* prefix = (index + D_00331EA8)->Prefix;
+    sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+    func_002C8BC8(path, man.TrickList, 0x4D598);
+    man.TrickList->Current = 0;
+    D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+    D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
+    D_00337C58->Unknown730->Unknown1C->setAIState(AIS_Countdown);
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (replay) {
+        replay->func_0018EBD0();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM

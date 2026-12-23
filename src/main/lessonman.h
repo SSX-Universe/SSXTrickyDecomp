@@ -20,10 +20,20 @@ public:
     /* 0x00 */ char Unknown00[0x20];
 };
 
-// A block of 0xA4 bytes (three of them follow the pose in cLessonMan).
+// The rider link copies two full blocks and a shorter third block.
 class tLessonBlock {
 public:
     /* 0x00 */ char Unknown00[0xA4];
+};
+
+class tLessonShortBlock {
+public:
+    /* 0x00 */ char Unknown00[0x80];
+};
+
+struct tLessonControls {
+    /* 0x000 */ tLessonBlock Blocks[2];
+    /* 0x148 */ tLessonShortBlock ShortBlock;
 };
 
 // The control of the rider the lesson drives (0x870 of the player, through a link; unnamed): 0x3C bytes of data,
@@ -252,8 +262,8 @@ public:
     /* 0x0B4 */ int UnknownB4;
     /* 0x0B8 */ int UnknownB8;
     /* 0x0BC */ tLessonPose Pose;
-    /* 0x0DC */ tLessonBlock Blocks[3];
-    /* 0x2C8 */ char Unknown2C8[0x1A4];
+    /* 0x0DC */ tLessonControls Controls;
+    /* 0x2A4 */ tLessonControls PreviewControls;
     /* 0x46C */ cLessonTrickList* TrickList;
     /* 0x470 */ char Unknown470[0x78];
     /* 0x4E8 */ int Unknown4E8;
@@ -271,6 +281,6 @@ void func_00174C48();
 void func_00136EA0(cBoarderHandler* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
-void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonBlock* c);
+void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */
