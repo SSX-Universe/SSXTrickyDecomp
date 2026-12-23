@@ -191,6 +191,19 @@ struct tCamShot {
     /* 0x4C */ float Unknown4C;
     /* 0x50 */ float Unknown50;
     /* 0x54 */ int Unknown54;
+
+    tCamShot()
+    {
+        Unknown0C = 0.0f;
+        Unknown10 = 0.0f;
+        Unknown14 = 0.0f;
+        Unknown18 = 1.6f;
+        Unknown1C = 100.0f;
+        Unknown20 = 0.0f;
+        Unknown00 = t3Vector(0.0f, 0.0f, 0.0f);
+        Unknown30 = 0;
+        Unknown54 = 0;
+    }
 };
 // What a camera can follow (unnamed): a rider and a position.
 struct tCamTarget {
@@ -198,16 +211,25 @@ struct tCamTarget {
     /* 0x04 */ char Unknown04[0x1C];
 };
 // The second part of a camera's data, at 0x120 of it (unnamed).
-struct tCamLook {
+// Descriptive name: what a camera's look half holds; func_00175450 copies the whole of it.
+struct tCamLookValues {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ float Unknown20;
-    /* 0x24 */ char Unknown24[0x20];
-    /* 0x44 */ tCamLook* Unknown44;
+    /* 0x24 */ char Unknown24[0x1C];
+    /* 0x40 */ int Unknown40;
 };
-// The first part of a camera's data (unnamed): it reaches its values through the pointer.
-struct tCamData {
-    void func_0016E8F0(float first, float second);
 
+// The second part of a camera's data, at 0x120 of it (unnamed).
+struct tCamLook {
+    void func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6);
+    void func_001730C0(float x, float y, float z, float value);
+
+    /* 0x00 */ tCamLookValues Unknown00;
+    /* 0x44 */ tCamLookValues* Unknown44;
+};
+
+// Descriptive name: what a camera's position half holds; func_00175450 copies the whole of it.
+struct tCamDataValues {
     /* 0x000 */ char Unknown000[0xB8];
     /* 0x0B8 */ float Unknown0B8;
     /* 0x0BC */ char Unknown0BC[8];
@@ -219,11 +241,21 @@ struct tCamData {
     /* 0x0E0 */ char Unknown0E0[0x20];
     /* 0x100 */ float Unknown100;
     /* 0x104 */ char Unknown104[0x18];
-    /* 0x11C */ tCamData* Unknown11C;
+};
+
+// The first part of a camera's data (unnamed): it reaches its values through the pointer.
+struct tCamData {
+    void func_0016E8F0(float first, float second);
+    void func_001703A0(float x, float y, float z);
+    void func_0016E900(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
+
+    /* 0x000 */ tCamDataValues Unknown000;
+    /* 0x11C */ tCamDataValues* Unknown11C;
 };
 // The two parts a CamCamera points to (unnamed): func_001786D0 copies them one by one.
 struct tCamDataPair : tCamData {
     /* 0x120 */ tCamLook Unknown120;
+    /* 0x168 */ float Unknown168;
 };
 // The camera of a name (RTTI name; vtable 0x37F558).
 class CamCamera : public cOfflineObject {
@@ -325,6 +357,36 @@ struct tCamProgress {
     /* 0x14 */ int Index;
 };
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
+// A region of the camera file (unnamed): the cameras for its ways in, and which riders it takes.
+struct tCamRegionData {
+    /* 0x000 */ char Unknown000[0x120];
+    /* 0x120 */ char Unknown120[15];
+    /* 0x12F */ char Unknown12F[15];
+    /* 0x13E */ char Unknown13E[22];
+    /* 0x154 */ int Unknown154; // an index into cBxCamera's targets
+    /* 0x158 */ int Unknown158;
+    /* 0x15C */ int Unknown15C;
+    /* 0x160 */ int Unknown160;
+    /* 0x164 */ int Unknown164;
+    /* 0x168 */ int Unknown168;
+    /* 0x16C */ int Unknown16C;
+    /* 0x170 */ short Unknown170;
+    /* 0x172 */ short Unknown172;
+};
+
+// The class whose vtable is at 0x00381B20 (RTTI name).
+class CamRegion : public cOfflineObject {
+public:
+    CamRegion(tCamRegionData* data) { Data = data; }
+    virtual ~CamRegion();
+    int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
+    // Descriptive names: whether the region counts in a race of one, and in one of two in mode 7.
+    bool forOne() const { return Data->Unknown164 != 0; }
+    bool forTwo() const { return Data->Unknown168 != 0; }
+
+    /* 0x4 */ tCamRegionData* Data;
+};
+
 class cBxCamera {
 public:
     cBxCamera();
@@ -344,7 +406,7 @@ public:
     int func_00175E50();
     void func_00173A88();
     void func_00173A98();
-    const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    const tCamShot& func_00173C18(); // the one at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     int func_00173E08(); // 0 to 3 from Unknown428
     void func_00173E70(int back);
     void func_00173C50(cBoarder* rider);
@@ -352,8 +414,11 @@ public:
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
+    void func_00174010();
     void func_00174238();
     void func_00174B38();
+    void func_00174C58(CamCamera& camera);
+    void func_00174C70(const char* name);
     int func_00174D28(const char* from, const char* to, float amount);
     int func_00175450(const char* from, const char* to, int arg, float amount);
     int func_00175A08(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
@@ -366,10 +431,11 @@ public:
     /* 0x004 */ int Unknown004;
     /* 0x008 */ int Unknown008;
     /* 0x00C */ int Unknown00C;
-    /* 0x010 */ char Unknown010[4];
+    /* 0x010 */ float Unknown010;
     /* 0x014 */ int PreviousMode;
-    /* 0x018 */ char Unknown018[8];
-    /* 0x020 */ int Unknown020;
+    /* 0x018 */ int Unknown018;
+    /* 0x01C */ int Unknown01C;
+    /* 0x020 */ float Unknown020;
     /* 0x024 */ char Name[16];
     /* 0x034 */ int Unknown034;
     /* 0x038 */ int Unknown038;
@@ -391,12 +457,12 @@ public:
     /* 0x484 */ tCamShot Unknown484;
     /* 0x4DC */ t3Vector Unknown4DC;
     /* 0x4E8 */ tCamTarget Unknown4E8[26];
-    /* 0x828 */ char Unknown828[0x340];
+    /* 0x828 */ tCamTarget Unknown828[26];
     /* 0xB68 */ tCamTarget UnknownB68[26];
-    /* 0xEA8 */ char UnknownEA8[4];
+    /* 0xEA8 */ int UnknownEA8;
     /* 0xEAC */ int UnknownEAC;
     /* 0xEB0 */ int UnknownEB0;
-    /* 0xEB4 */ char UnknownEB4[4];
+    /* 0xEB4 */ int UnknownEB4;
     /* 0xEB8 */ // vtable pointer
 };
 // What the application keeps at 0x72C (unnamed).

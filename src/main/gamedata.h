@@ -213,9 +213,10 @@ public:
     /* 0x324 */ int Unknown324; // a random seed (BXrand)
     /* 0x328 */ int Unknown328; // another
     /* 0x32C */ int Unknown32C;
-    /* 0x330 */ int Unknown330;
+    /* 0x330 */ int Unknown330; // two unsigned 16-bit halves in one word; the low one is tested first
     /* 0x334 */ int Unknown334; // the checksum of the 0x920 bytes, taken with this word zero
     /* 0x338 */ char Unknown338[4];
+    /* 0x338 */ int Unknown338;
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int Unknown918; // an index into Entries, -1 for none
     /* 0x91C */ int Unknown91C;
