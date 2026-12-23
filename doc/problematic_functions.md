@@ -363,6 +363,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001D3AB0__12cSaveOverlayPCUsT1T1i` | `ui/overlayman` | 98.9% | text argument last gives 98.8; the body has a width clamp whose result retail does not use | tested |
 | `func_001D3A90__12cSaveOverlay` | `ui/overlayman` | 94.5% | not narrowed down further | first correct version |
 | `func_001A88F8__25cPointDistributionOverlay` | `ui/overlayman` | 99.5% | order of the pair Unknown3260 = / Unknown54 = | none worth recording |
+| `func_001C0058__25cPointDistributionOverlay` | `ui/overlayman` | 95.5% | Stack offsets and registers around the store to the help text's `Unknown6C`; order of the stores in the inlined `cFE3DThing` constructor. | An inline setter for `cUnknown195FF0`'s `Unknown6C`: 99.4%, not kept because no full match depends on it. Without the `height` local: about 2% lower. Try again after the 991111b switch. |
 | `func_001C0050__23cSelectNextVenueOverlayi` | `ui/overlayman` | 89.4% | not narrowed down further | first correct version |
 | `func_001C0058__23cSelectNextVenueOverlay` | `ui/overlayman` | 98.2% | index register of one array read; order of three argument loads | pointer local for Unknown4B0: same |
 | `func_001A88F8__23cSelectNextEventOverlay` | `ui/overlayman` | 93.8% | not narrowed down further | first correct version |

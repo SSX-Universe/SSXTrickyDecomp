@@ -1,7 +1,7 @@
 #include "common.h"
 #include "render/bxps2tex.h"
 
-INCLUDE_ASM("_Unknown/tu_001C03E8", setAlpha__9cGSPacketiUci);
+INCLUDE_ASM("render/bxps2ds", setAlpha__9cGSPacketiUci);
 #ifdef SKIP_ASM
 void cGSPacket::setAlpha(int mode, unsigned char fix, int context)
 {

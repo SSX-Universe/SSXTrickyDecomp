@@ -261,6 +261,7 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 | `tu_0023D160`, 0x23D498-0x23D628 | `src/bx/bxutil.cpp` | SSX 3 path | `BXsrand`, `BXrand`, `AIfrand`, `AIrangernd` in SSX 3's order; the initialiser at 0x23D5F8 constructs `BXrandom` and the AI stream |
 | `tu_0023D160`, 0x23D628-0x23D738 | `src/util/bxmemcard.cpp` | SSX 3 path | `AsciiToShiftJIS`, `ShiftJISToAscii` and `cMemCard::CreateInstance`, SSX 3's first three functions in the same order |
 | `tu_0019C910` | `src/render/font.cpp` (and `font.h`) | SSX 3 path | tags "Glyphs" (0x38C9E8), "FontTemp" (0x38C9F0) and "FontPalTemp" (0x38CA00); `linkFont`, `downloadTexture`, `text`, `centertext` and `righttext` do the jobs of SSX 3's `cFont` methods |
+| `tu_001C03E8` | `src/render/bxps2ds.cpp` | SSX 3 path | `cGSPacket::setAlpha` does the job of SSX 3's function in `render/bxps2ds.cpp` (ALPHA_1/2 from a blend mode). Its neighbours, still asm in `bx`, are the other `cGSPacket` functions in SSX 3's order: `setScissor` (0x1C0340), `setAlpha` (0x1C03E8), `setClamp` (0x1C04F8), `setZBuffer` (0x1C0560), `setTest` (0x1C05D8), `closeList` (0x1C06A0); SSX 3 also has `texFlush` after the first |
 
 0x23D5F8 is now `_GLOBAL_$I$BXsrand__FUi`: GCC names the initialiser after the file's first function.
 

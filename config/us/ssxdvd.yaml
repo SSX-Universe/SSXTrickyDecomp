@@ -306,7 +306,7 @@ segments:
       - { type: asm, start: 0xa7b38, name: bx/text_001A6B38 }
       - [0xa7ba0, cpp, ui/overlayman]  # descriptive
       - { type: asm, start: 0xc1210, name: bx/text_001C0210 }
-      - [0xc13e8, cpp, _Unknown/tu_001C03E8]
+      - [0xc13e8, cpp, render/bxps2ds]
       - { type: asm, start: 0xc14f8, name: bx/text_001C04F8 }
       - [0xc19c8, cpp, _Unknown/unk_001C09C8]
       - { type: asm, start: 0xc19d0, name: bx/text_001C09D0 }
