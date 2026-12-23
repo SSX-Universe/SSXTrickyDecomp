@@ -4816,6 +4816,7 @@ func_00161568__14cAIUnknown46C0P16cBoarderSequence = 0x00161568; //type:func
 func_001615A8__14cAIUnknown46C0P16cBoarderSequence = 0x001615A8; //type:func
 func_001615E8__14cAIUnknown46C0P16cBoarderSequence = 0x001615E8; //type:func
 func_00161640__14cAIUnknown46C0P16cBoarderSequencei = 0x00161640; //type:func
+func_00161720__FPC14cUnknown161720T0 = 0x00161720; //type:func
 __15tAIUnknownTable = 0x00161730; //type:func
 _$_15tAIUnknownTable = 0x00161760; //type:func
 func_001617A0__15tAIUnknownTable = 0x001617A0; //type:func

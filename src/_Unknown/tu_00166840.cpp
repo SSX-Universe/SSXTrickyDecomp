@@ -17,11 +17,18 @@ void tAIUnknownTable::func_00166840()
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166870__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 45.6%, see doc/problematic_functions.md
+// Descriptive name: memcpy on top of MEM_copy. Retail calls MEM_copy and returns; without the copy's own result our compiler
+// ends the function with a jump to it.
+inline void* copyMemory(void* dest, const void* source, unsigned int size)
+{
+    MEM_copy(dest, source, size);
+    return dest;
+}
+
 void tAIUnknownTable::func_00166870()
 {
     Unknown3710 = 1;
-    MEM_copy(&Roster, Unknown36FC, sizeof(Roster));
+    copyMemory(&Roster, Unknown36FC, sizeof(Roster));
 }
 #endif
 
