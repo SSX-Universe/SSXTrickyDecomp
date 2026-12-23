@@ -8,7 +8,9 @@ struct __attribute__((aligned(16))) t4Matrix {
     /* 0x00 */ t4vect Rows[4];
 
     t4Matrix() {}
-    // Retail copies the four rows with lq/sq, in order, through one base register (PushView).
+    // Retail copies the four rows with lq/sq, in order, through one base register (PushView): copy a matrix with these
+    // two. Where retail loads the source pointer again for every row (func_00136E38 in ai/boarderrender), the original
+    // copied the rows one by one: write Rows[i] = m.Rows[i] in the caller there.
     t4Matrix(const t4Matrix& m)
     {
         Rows[0].Quad = m.Rows[0].Quad;
