@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "ai/ai.h" // before the node's header: retail's name strings have the node after the rider's classes
 #include "object/splinepathnode.h"
 #include "ai/player.h"

@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "fe3dwidgets.h"
 #pragma implementation "fe3dwentry.h"
 #endif

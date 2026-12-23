@@ -5,6 +5,9 @@ struct tUnknown341CE8 {
     const char* Unknown4;
 };
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_00201B50.h"
 #include "ai/ai.h"
 #include "main/gamedata.h"

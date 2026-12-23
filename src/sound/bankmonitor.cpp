@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "math/eamath.h"
 #include "sound/bankmonitor.h"
 #include "sound/streamsys.h"
@@ -786,37 +789,5 @@ INCLUDE_RODATA("sound/bankmonitor", _vt$12cBankMonitor);
 INCLUDE_ASM("sound/bankmonitor", __tf12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", func_0020C4B8__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0020C4B8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("sound/bankmonitor", func_0020C4F8__FPv);
-#ifdef SKIP_ASM
-// The same again.
-void func_0020C4F8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "sndplayopts.h"
 #endif
 #include "realmem.h"
@@ -170,19 +173,3 @@ INCLUDE_RODATA("sound/sndplayopts", _vt$12cSndPlayOpts);
 INCLUDE_ASM("sound/sndplayopts", __tf12cSndPlayOpts);
 
 INCLUDE_ASM("sound/sndplayopts", func_00227920__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00227920(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

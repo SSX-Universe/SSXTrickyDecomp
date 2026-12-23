@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "bx/appman.h"
 #include "realmem.h"
 #include "file_stubs.h"
@@ -516,19 +519,6 @@ cAppMan::~cAppMan()
 INCLUDE_ASM("_Unknown/tu_0017B748", __tf7cAppMan);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C4F0__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool when it lies inside it, otherwise to REAL.
-void func_0017C4F0(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = offset > 0 && offset < D_00345E48.Size;
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_0017B748", D_00386380);
 

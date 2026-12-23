@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "render/fogman.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
