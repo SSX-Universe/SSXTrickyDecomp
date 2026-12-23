@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fe3dstatebase.h"
+#endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
@@ -294,7 +297,7 @@ void cFE3DState::func_00274C78()
 
 INCLUDE_ASM("fe/fe3dstate", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
+// 80.0%, see doc/problematic_functions.md
 void cFE3DState::func_00274DF0(cFE3DState* other)
 {
     Unknown24 = 0;
@@ -364,6 +367,7 @@ INCLUDE_ASM("fe/fe3dstate", func_002755E8);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275760__10cFE3DStatei);
 #ifdef SKIP_ASM
+// 81.9%, see doc/problematic_functions.md
 void cFE3DState::func_00275760(int id)
 {
     if (Unknown40) {
@@ -617,88 +621,28 @@ void func_002763B0()
 }
 
 INCLUDE_ASM("fe/fe3dstate", func_002763B8__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_002763B8(int value)
-{
-    Unknown50 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763C0__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_002763C0()
-{
-    return Unknown4C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763C8__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_002763C8()
-{
-    return Unknown44;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763D0__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_002763D0()
-{
-    return Unknown40;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763D8__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_002763D8()
-{
-    return Unknown3C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763E0__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_002763E0()
-{
-    return Unknown38;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763E8__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DGroup* cFE3DState::func_002763E8()
-{
-    return Unknown34;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F0);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F8);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276400__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DState::func_00276400()
-{
-    return Unknown30;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276408__10cFE3DState);
-#ifdef SKIP_ASM
-char cFE3DState::func_00276408()
-{
-    return Unknown2E;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276410__10cFE3DStatec);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276410(char value)
-{
-    Unknown2E = value;
-}
-#endif
 
 void func_00276418()
 {
@@ -713,125 +657,35 @@ void func_00276428()
 }
 
 INCLUDE_ASM("fe/fe3dstate", func_00276430__10cFE3DState);
-#ifdef SKIP_ASM
-int cFE3DState::func_00276430()
-{
-    return 0xF;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276438__10cFE3DState);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276438()
-{
-    Unknown2D = 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276440__10cFE3DState);
-#ifdef SKIP_ASM
-char cFE3DState::func_00276440()
-{
-    return Unknown2D;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276448__10cFE3DStatec);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276448(char value)
-{
-    Unknown2D = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276450__10cFE3DState);
-#ifdef SKIP_ASM
-char cFE3DState::func_00276450()
-{
-    return Unknown2C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276458__10cFE3DStatec);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276458(char value)
-{
-    Unknown2C = value;
-}
-#endif
 
 void func_00276460()
 {
 }
 
 INCLUDE_ASM("fe/fe3dstate", func_00276468__10cFE3DState);
-#ifdef SKIP_ASM
-int cFE3DState::func_00276468()
-{
-    return Unknown28;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276470__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276470(int value)
-{
-    Unknown28 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276478__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276478(int value)
-{
-    Unknown24 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276480__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276480(int value)
-{
-    Unknown20 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276488__10cFE3DState);
-#ifdef SKIP_ASM
-int cFE3DState::func_00276488()
-{
-    return Unknown1C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276490__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276490(int value)
-{
-    Unknown1C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276498__10cFE3DStatei);
-#ifdef SKIP_ASM
-void cFE3DState::func_00276498(int value)
-{
-    Unknown18 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002764A0__10cFE3DState);
-#ifdef SKIP_ASM
-cFE3DState* cFE3DState::func_002764A0()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002764A8__10cFE3DState);
-#ifdef SKIP_ASM
-void cFE3DState::func_002764A8()
-{
-    Unknown10 = 2;
-}
-#endif

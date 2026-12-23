@@ -4,6 +4,7 @@
 #pragma implementation "fe3dstates_character.h"
 #endif
 #include "fe/fe3dstates_character.h"
+#include "fe/fe3dstates_title.h"
 #include "realmem.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
@@ -12,6 +13,23 @@
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+// 97.7%, see doc/problematic_functions.md
+cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
+{
+    cFE3DState* next;
+    if (D_00337C58->Unknown734->UnknownF0 == 2) {
+        next = new ("f3stcharmod", 0) cFE3DStateUserName;
+        static_cast<cFE3DStateUserName*>(next)->Unknown6C = 1;
+    } else {
+        next = new ("f3stcharaccpt", 0) cFE3DStateCharacterAccept;
+    }
+    next->func_00276448(func_00276440());
+    next->func_00276458(func_00276450());
+    next->func_00276410(func_00276408());
+    return next;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276D78);
 
@@ -99,7 +117,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterModif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__25cFE3DStateCharacterModifyP10cFE3DState);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 void cFE3DStateCharacterModify::func_00274DF0(cFE3DState* other)
 {
     if (other->func_00276430() == 7 && D_00337C58->Unknown734->UnknownF0 == 3
@@ -193,13 +211,13 @@ void cFE3DStateCharacterModify::func_002759A0(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterAccept);
 #ifdef SKIP_ASM
-// 83.1%, see doc/problematic_functions.md
+// 88.1%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateCharacterAccept::func_002764A0()
 {
-    cFE3DStateCharacterModify* next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
-    next->Unknown2D = Unknown2D;
-    next->Unknown2C = Unknown2C;
-    next->Unknown2E = Unknown2E;
+    cFE3DState* next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
+    next->func_00276448(func_00276440());
+    next->func_00276458(func_00276450());
+    next->func_00276410(func_00276408());
     return next;
 }
 #endif
@@ -223,7 +241,6 @@ void cFE3DStateCharacterAccept::func_00274DF0(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274EC0__25cFE3DStateCharacterAcceptP10cFE3DState);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 void cFE3DStateCharacterAccept::func_00274EC0(cFE3DState* other)
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -435,7 +452,6 @@ void cFE3DStateCustomBoard::func_00276428()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275888__21cFE3DStateCustomBoardP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::func_00275888(cFE3DWidget* widget)
 {
     int player = Unknown2E;
@@ -459,7 +475,6 @@ void cFE3DStateCustomBoard::func_002758C0(cFE3DWidget* previous, cFE3DWidget* ne
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__21cFE3DStateCustomBoardP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -500,7 +515,6 @@ void cFE3DStateCustomBody::func_00276428()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275888__20cFE3DStateCustomBodyP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_00275888(cFE3DWidget* widget)
 {
     int player = Unknown2E;
@@ -513,7 +527,6 @@ void cFE3DStateCustomBody::func_00275888(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__20cFE3DStateCustomBodyP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
@@ -529,7 +542,6 @@ void cFE3DStateCustomBody::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__20cFE3DStateCustomBodyP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;

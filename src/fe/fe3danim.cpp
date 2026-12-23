@@ -644,6 +644,7 @@ void cFE3DCameraCombined::func_0026BCB8(int flag)
 
 INCLUDE_ASM("fe/fe3danim", func_0026BE38__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
 int cFE3DCameraCombined::func_0026BE38(int value)
 {
     if (Unknown180 == value) {
