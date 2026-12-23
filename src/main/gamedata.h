@@ -77,6 +77,17 @@ public:
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10;
+
+    // Descriptive name: starts the record, its last two numbers at zero. An inline, as retail reads all three
+    // arguments before the first store.
+    void set(int first, int second, int third)
+    {
+        Unknown00 = first;
+        Unknown04 = second;
+        Unknown08 = third;
+        Unknown10 = 0;
+        Unknown0C = 0;
+    }
 };
 
 // A record of 0x150 bytes: three parts of 0x70.

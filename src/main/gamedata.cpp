@@ -1141,14 +1141,9 @@ void tAIUnknownTable::func_00165558()
 
 INCLUDE_ASM("main/gamedata", func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14);
 #ifdef SKIP_ASM
-// 47.0%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out)
 {
-    out->Unknown00 = src->Unknown00;
-    out->Unknown04 = src->Unknown28;
-    out->Unknown08 = src->Unknown30;
-    out->Unknown10 = 0;
-    out->Unknown0C = 0;
+    out->set(src->Unknown00, src->Unknown28, src->Unknown30);
 }
 #endif
 
