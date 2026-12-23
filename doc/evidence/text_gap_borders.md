@@ -117,7 +117,6 @@ from splat's empty functions and are no evidence of a file.
 | 235F48-235FC8 | `_Unknown/tu_00235F48` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
 | 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
 | 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
-| 238DD0-2391C8 | `_Unknown/tu_00238DD0` | none: it starts where the unit before ends | `_Unknown/tu_00238AF0` |
 | 2391C8-239960 | `intersect/bxtree` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
 | 239960-23B520 | `_Unknown/tu_00239960` | type info 0x2398E0; per-file inline copy 0x239930 end the file before it | `_Unknown/tu_0023B520` |
 | 250420-251390 | `_Unknown/tu_00250428` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
@@ -398,6 +397,7 @@ only what GCC writes at the end of a file.
 | 172268-1722E8 | `_Unknown/tu_001720C0` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
 | 177F00-1781C0 | `_Unknown/tu_00175450` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
+| 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 
 ## Small units kept
 

@@ -313,7 +313,6 @@ segments:
       - [0x136f48, cpp, _Unknown/tu_00235F48]
       - [0x136fc8, cpp, intersect/riderspheretree]
       - [0x139af0, cpp, _Unknown/tu_00238AF0]
-      - [0x139dd0, cpp, _Unknown/tu_00238DD0]
       - [0x13a1c8, cpp, intersect/bxtree]
       - [0x13a960, cpp, intersect/tree]
       - [0x13c5f8, cpp, intersect/treedef]
