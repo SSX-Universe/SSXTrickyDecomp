@@ -393,6 +393,7 @@ only what GCC writes at the end of a file.
 | 14F508-14F608 | `main/lessonman` | the name strings of its type info (cAIStateHandler 0x36EDD0, cLessonManState 0x36F010) stand in one run with cLoadLessonHandler's (0x36EDB8, used by 0x14F4B8 of the unit), 25 strings without a repeat or other data | type info 0x14F5B0 and the copies 0x14F570 (operator delete) and 0x14F5F0 end the file |
 | 15AD18-15ADA8 | `_Unknown/tu_0015A760` | the name strings of its type info (cBoarderSequenceState 0x3790C8, cReplayRecordHeader 0x3790E0) follow cBoarderSequence's (0x3790A0, used by 0x15ABE8 of the unit) with only that class's base table (0x3790B8) between | type info 0x15AD68 ends the file, after the copies of operator delete 0x15AC98 and 0x15ACD8 |
 | 182060-1820B0 | `_Unknown/tu_00181AD0` | the name string of its type info (cReplayRecordHeader, 0x386FD0) follows cGameState's (0x386FC0, used by 0x181FF0 of the unit) directly; the vtable of cLoadModule at 0x386F40 holds 0x182060 | type info 0x182070 ends the file; ordinary functions follow from 0x1820B0 |
+| 19B090-19B0D0 | `_Unknown/tu_00198810` | the name string of its type info (cReplayRecordHeader, 0x38C910) follows cAnimObjectNodeState's (0x38C8F8, used by 0x19AF10 of the unit) directly, and the unit's own 0x19AF60 and 0x19AFD8 use the same string | the file's last type info; ordinary functions follow from 0x19B0D0 |
 
 ## Small units kept
 
@@ -408,7 +409,6 @@ only what GCC writes at the end of a file.
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
-| `_Unknown/tu_0019B090` | 19B090 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/tu_001CBB38` | 1CBB38 | type info of `cAnimFrameState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
 | `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
