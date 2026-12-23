@@ -212,12 +212,6 @@ void func_00182728()
 
 INCLUDE_ASM("bx/ps2main", bxInit__Fv);
 #ifdef SKIP_ASM
-// Descriptive name: a clock field's value.
-static inline int fromBCD(unsigned char value)
-{
-    return (value & 0xF) + (value >> 4) * 10;
-}
-
 void bxInit()
 {
     func_00309088(0);
@@ -256,29 +250,32 @@ void bxInit()
 
     sceCdCLOCK clock;
     sceCdReadClock(&clock);
-    const unsigned int* words = reinterpret_cast<const unsigned int*>(&clock);
-    BXsrand(words[0] ^ (words[1] << 3));
-    debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n", fromBCD(clock.day), fromBCD(clock.month),
-                 fromBCD(clock.year), fromBCD(clock.hour), fromBCD(clock.minute), fromBCD(clock.second));
-
+    BXsrand(reinterpret_cast<unsigned int*>(&clock)[0] ^ (reinterpret_cast<unsigned int*>(&clock)[1] << 3));
+    debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n",
+                 (clock.day & 0xF) + (clock.day >> 4) * 10,
+                 (clock.month & 0xF) + (clock.month >> 4) * 10,
+                 (clock.year & 0xF) + (clock.year >> 4) * 10,
+                 (clock.hour & 0xF) + (clock.hour >> 4) * 10,
+                 (clock.minute & 0xF) + (clock.minute >> 4) * 10,
+                 (clock.second & 0xF) + (clock.second >> 4) * 10);
     THREAD_init(0);
-    // The memory after the C library's heap is the game's.
-    char* heap = static_cast<char*>(libc__malloc(0x400));
-    libc__free(heap);
-    char* memory = reinterpret_cast<char*>((reinterpret_cast<int>(heap) + 0x3F) & ~0x3F) + 0x800;
-    int size = static_cast<char*>(EndOfHeap()) - memory;
-    debug_printf("Memory start/size: %p/%d\n", memory, size);
-    char* end = memory + size;
-    for (unsigned int* p = reinterpret_cast<unsigned int*>(memory); p < reinterpret_cast<unsigned int*>(end); p++) {
+
+    // The heap starts 0x800 bytes above where malloc's own begins.
+    void* mallocHeap = libc__malloc(0x400);
+    libc__free(mallocHeap);
+    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 0x3F) & -0x40) + 0x800;
+    int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
+    int heapEnd = heapStart + heapSize;
+    debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
+    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
         *p = 0xDEAFC0DE;
     }
-    func_002CD798(memory, size);
-    func_00182680(reinterpret_cast<unsigned int*>(memory), reinterpret_cast<unsigned int*>(heap),
-                  reinterpret_cast<unsigned int*>(end));
-
-    REAL__inittimer(60);
+    func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
+    func_00182680(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
+                  reinterpret_cast<unsigned int*>(heapEnd));
+    REAL__inittimer(0x3C);
     D_00349D40.MediaMode = 2;
-    FILESYS_init(0x30, 500, 0x20);
+    FILESYS_init(0x30, 0x1F4, 0x20);
     ASYNCFILE_init(0x10, 0);
     FILESYS_setcurrentpath("cd:");
 }

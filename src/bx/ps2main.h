@@ -27,7 +27,6 @@ int sceFsReset();
 int func_002F10C8();         // starts the memory card library
 int func_002E7078(int mode); // starts the pad library
 void* EndOfHeap();
-// Starts the library's threads (SSX 3's name). include/realthread.h declares it without an argument, which fits its body;
 int func_002CD798(void* start, int size); // gives the library its heap
 }
 
