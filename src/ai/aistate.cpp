@@ -476,8 +476,8 @@ void cEndRaceHandler::func_00113D58(cAI& ai)
 #endif
 
 #include "ui/replayoverlay.h"
+#include "_Unknown/tu_0016B9A0.h"
 
-int func_0016BAA8(int score, int course);
 extern int D_0032ECA0;
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);

@@ -57,7 +57,6 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
-int func_0016BAA8(int a, int b);
 void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00250C10(float angle, float* sine, float* cosine);
 
