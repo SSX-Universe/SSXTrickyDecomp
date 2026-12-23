@@ -5371,6 +5371,123 @@ void cPointDistributionOverlay::func_001A88F8()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__25cPointDistributionOverlay);
+#ifdef SKIP_ASM
+// 95.5%, see doc/problematic_functions.md
+void cPointDistributionOverlay::func_001C0058()
+{
+    if (Unknown328[0]) {
+        func_001AA268();
+        return;
+    }
+    if (Unknown430 == 2) {
+        func_001CF628();
+        return;
+    }
+    if (Unknown444) {
+        func_001A9BB8(300.0f, 12);
+        D_00337C58->Unknown724->func_001E9458(0xF);
+        int level = D_0032B390.func_00164730(D_0032B390.func_00166580(0));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 165.0f, appText(0xD25));
+        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 200.0f, appText(0xD26));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        func_0019D770(cScreenOverlay::Unknown04, 1.2f, 320.0f, 230.0f, appText(level + 1));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 265.0f, appText(0xD27));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        func_0019D770(cScreenOverlay::Unknown04, 1.2f, 320.0f, 295.0f, appText(level));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.87f, 600.0f, 323.0f, appText(0x175));
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    func_001A9BB8(460.0f, 12);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    func_0019D568(cScreenOverlay::Unknown08, 0.77f, 115.0f, 48.0f, appText(0xEA6));
+    graphics->func_001E9458(0xF);
+    cFE3DProgressBar bar(0, 0);
+    bar.func_002B3818(0x44);
+    bar.func_002B3808(0x42);
+    bar.func_002B3810(0x43);
+    bar.func_002B3920(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    bar.func_002B38F8(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
+    float height = 10.0f;
+    int points = D_0032B390.func_00164368(D_0032B390.func_00166580(0));
+    static int firstPoints = points;
+    bar.func_002B3860(Unknown438 * 6.0f);
+    bar.func_002B3820(height);
+    bar.func_002B37E8(Unknown438, 1.0f);
+    bar.func_002B3970(Unknown438);
+    bar.func_002B3950(points);
+    bar.func_002ACB70(335.0f, 244.0f, 0.0f, 1.0f);
+    bar.unknownSlot11();
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.88f, 328.0f, 240.0f, appText(0xC7B));
+    tRiderStat stats[4];
+    D_0032B390.func_00164638(D_0032B390.func_00166580(0), stats);
+    float y = 270.0f;
+    for (int i = 0; i < 4; i++) {
+        const unsigned short* title = appText(D_0033D6B0[i]);
+        if (Unknown440 == i) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            func_001C0068(0x2B, 182.0f, y - 3.0f, 0, 0.68f, 0.68f);
+            func_001C0068(0x2C, 455.0f, y - 3.0f, 0, 0.68f, 0.68f);
+        } else {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.88f, 177.0f, y - 5.0f, title);
+        bar.func_002B3860(stats[i].Total * 5.0f);
+        bar.func_002B3820(10.0f);
+        bar.func_002B37E8(stats[i].Total, 1.0f);
+        bar.func_002B3970(stats[i].Total);
+        bar.func_002B3950(stats[i].Unknown04);
+        bar.func_002B3960(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
+        bar.func_002ACB70(200.0f, y, 0.0f, 1.0f);
+        char text[16];
+        sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D3F0(0.88f, 470.0f, y - 5.0f, text);
+        bar.unknownSlot11();
+        y += 19.0f;
+    }
+    char name[32];
+    tAIUnknown331EA8* rider = &D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(0))];
+    libc__strcpy_newlib_(name, rider->Unknown04);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
+    reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D6E0(1.3f, 320.0f, 113.0f, name);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    func_0019D770(cScreenOverlay::Unknown08, 0.88f, 320.0f, 75.0f, appText(0xE50));
+    cUnknown195FF0 help;
+    help.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+    help.func_00195EE8();
+    help.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    help.Unknown6C = 1;
+    help.Unknown38 = Unknown70;
+    help.func_001961F0(0.9f, 0.9f);
+    help.func_00196070(130.0f, 165.0f, 400.0f, 100.0f);
+    help.func_00196088(appText(0xC78));
+    help.func_00196218(0);
+    help.func_001957D8(-1, 0);
+    if (points == 0) {
+        const unsigned short* prompt = appText(0x113);
+        int enabled = 1;
+        func_001AA630(3, 600.0f, 430.0f, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 0, &enabled);
+    } else {
+        appText(0x197);
+        cUnknown195FF0 left;
+        left.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        left.func_00195EE8();
+        left.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        left.Unknown38 = Unknown70;
+        left.func_001961F0(0.8f, 0.8f);
+        left.func_00196070(115.0f, 370.0f, 400.0f, 50.0f);
+        left.func_00196088(appText(0xC79));
+        help.setAlign(1); // the first text's, as in retail
+        left.func_00196218(0);
+        left.func_001957D8(-1, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3AF8__25cPointDistributionOverlay);
 #ifdef SKIP_ASM
