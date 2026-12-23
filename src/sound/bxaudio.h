@@ -35,6 +35,8 @@ public:
     // Slot 1 of cSoundSys, kept in the primary vtable: sets the mode, remembers it when it was applied.
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual unsigned int SndRand();
+    virtual int SFX_Play2D(int Bank, int Patch); // slot 12: plays it under volume control 4
+    virtual int MusicBeatCallback(cMonitorInstance* cue); // slot 13
 
     // Volume controls (SSX 3's names); Tricky has seven controls and no character channels.
     float GetCurrSetVolume(int control);
@@ -221,12 +223,25 @@ public:
     void func_00213F88();
     void func_002141D0();
     void func_00228D10(int value);
-    int func_0020EAF0(int bank, int patch); // plays a bank's patch on volume control 4
     void func_00211B58();
     void func_002116D8();
     void func_00214E60(int flag);
-    void func_00215998(int a, int b, int c, int d);
-    void func_00215C28(int a);
+    // The history of sounds that shouldn't repeat yet, four values per entry in mPlayHistory (SSX 3's names).
+    int PlayHistoryExists(int instance);
+    void PlayHistoryUpdate();
+    void PlayHistoryAdd(int instance, int handle, int time, int stop);
+    void PlayHistoryTimeout(int instance);
+    // Sounds of riders (SSX 3's names).
+    void func_002162F0(cBoarder* rider);
+    void Punch(cBoarder* puncher, cBoarder* victim);
+    void Wipeout(cBoarder* rider, float boost);
+    void WipeoutHit(cBoarder* rider);
+    void Land(cBoarder* rider, float speed);
+    void func_00235090(cBoarder* rider);
+    void Tweak(cBoarder* rider);
+    void ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to);
+    void func_00233D38(cBoarder* rider);
+    void func_002347C8(cBoarder* rider, cBoarder* other);
     void func_00218EB0();
     void func_0021A210();
     void func_00233A18();
@@ -256,7 +271,8 @@ public:
     /* 0x6E00 */ int Unknown6E00;
     /* 0x6E04 */ int Unknown6E04;
     /* 0x6E08 */ char Unknown6E08[0x6E0C - 0x6E08];
-    /* 0x6E0C */ int Unknown6E0C[10]; // a handle per rider (-1 for none)
+    /* 0x6E0C */ int Unknown6E0C[6]; // a handle per rider (-1 for none)
+    /* 0x6E24 */ cCircBuffer mPlayHistory; // four ints per sound: instance, handle, time, stop (SSX 3's name)
     /* 0x6E34 */ int Unknown6E34;
     /* 0x6E38 */ int Unknown6E38;
     /* 0x6E3C */ int Unknown6E3C;
@@ -302,7 +318,7 @@ public:
     /* 0x7DC0 */ tAudioUnknown7C* Unknown7DC0; // an array of Unknown7DC4 entries
     /* 0x7DC4 */ int Unknown7DC4;
     /* 0x7DC8 */ int Unknown7DC8; // the last handle queued
-    /* 0x7DCC */ int Unknown7DCC;
+    /* 0x7DCC */ unsigned int Unknown7DCC; // flags
     /* 0x7DD0 */ int Unknown7DD0;
     /* 0x7DD4 */ cCircBuffer* Unknown7DD4;
     /* 0x7DD8 */ int Unknown7DD8;

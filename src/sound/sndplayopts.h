@@ -44,6 +44,8 @@ public:
     void OPTS_Callback(tSndPlayCallback callback);
     void OPTS_ExternalVol(bool external);
     void OPTS_CloseOnEnd(bool close);
+    // Sets mRadius, and mVanish to vanish or, when that is negative, to radius (descriptive name, from SSX 3).
+    void OPTS_Radius(float radius, float vanish);
     void OPTS_Close(); // pops a level
     void resetCurrent(); // gives the current level the defaults (shared with OPTS_Open in SSX 3)
 
@@ -116,7 +118,7 @@ inline void cSndPlayOpts::OPTS_VolControl(float* control)
 
 inline void cSndPlayOpts::OPTS_ScaleVol(float scale)
 {
-    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f);
+    mBaseVol[mInst] = static_cast<int>(SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f));
     mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
 }
 
