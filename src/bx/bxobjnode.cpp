@@ -64,9 +64,16 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxType
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D1C8);
+INCLUDE_ASM("bx/bxobjnode", func_0017D1C8__FP15cControllerNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D1D0);
+INCLUDE_ASM("bx/bxobjnode", func_0017D1D0__FPv);
+#ifdef SKIP_ASM
+// Nothing calls it. Perhaps the same cast as func_0017D1C8, for a class that begins with its controller node.
+void* func_0017D1D0(void* node)
+{
+    return node;
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__14cBxTypeObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -472,7 +479,7 @@ INCLUDE_ASM("bx/bxobjnode", __tf10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DF70__FPv);
 #ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL (as func_001DB970 does).
 void func_0017DF70(void* block)
 {
     if (isInPool(&D_00345E48, block)) {

@@ -1,4 +1,5 @@
 #include "input/input.h"
+#include "math/eamath.h"
 #include "filesys.h"
 #include "realmem.h"
 #include "stdio.h"
@@ -58,7 +59,6 @@ int cInput::func_00179900(int index)
 
 INCLUDE_ASM("input/input", func_00179940__6cInputi);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 // The value of an axis entry: the first of its pad inputs that is not zero, negated, zeroed when it points the
 // wrong way for the entry or is inside the dead zone.
 float cInput::func_00179940(int index)
@@ -76,7 +76,7 @@ float cInput::func_00179940(int index)
         value = -((flags & 0x71C7) ? Pad->Unknown24 : Pad->Unknown28);
     }
     if (((flags & 0x12492) && value < 0.0f) || ((flags & 0x24924) && value > 0.0f)
-        || 0.38046828f > __builtin_fabsf(value)) {
+        || 0.38046828f > EA::Math::fAbs(value)) {
         value = 0.0f;
     } else if (Axes[index].Inverted) {
         value = -value;

@@ -455,7 +455,7 @@ void cAIUnknown730::func_0017F390()
         setMatrix(translation, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                   -position.Vector.X, -position.Vector.Y, -position.Vector.Z, 1.0f);
         t4Matrix view = basis * translation;
-        t4Matrix& matrix = view;
+        t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
         matrix.transpose();
         Views[i].View.Matrix = matrix;
         Views[i].View.Unknown50 = bracket(0.054831136f, shot.Unknown18 * 0.5f, 1.3962634f);
