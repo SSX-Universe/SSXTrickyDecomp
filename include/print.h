@@ -33,9 +33,9 @@ struct PRINTDEVICEINFO {
     /* 0x8 */ unsigned int enabled : 1;
 };
 
-extern PRINTDEVICEINFO D_00350700[8];   // the devices (SSX 3's PRINTdevicelist)
-extern PRINTCHANNELINFO D_0034F2F8[64]; // the channels (PRINTchannellist)
-extern int D_003BBA38;                  // nonzero once PRINT_init has run (PRINTinitialized)
+extern PRINTDEVICEINFO PRINTdevicelist[8];   // the devices (SSX 3's PRINTdevicelist)
+extern PRINTCHANNELINFO PRINTchannellist[64]; // the channels (PRINTchannellist)
+extern int PRINTinitialized;                  // nonzero once PRINT_init has run (PRINTinitialized)
 
 void PRINT_movedevice(PRINTDEVICE device, int state);
 void PRINT_movechannel(PRINTCHANNEL channel, int state);

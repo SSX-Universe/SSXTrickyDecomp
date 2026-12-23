@@ -12,7 +12,8 @@
 #include "bx/appman.h"
 
 #ifdef SKIP_ASM
-tFogParticle D_0033D810[100];
+// Descriptive name: The fog's 100 particles.
+tFogParticle gFogParticles[100];
 extern tFogSortKey D_0033EAD0[];
 int func_001CAD28(const void* a, const void* b); // orders two sort keys by depth, nearest first
 
@@ -69,7 +70,7 @@ INCLUDE_ASM("render/fogman", __10cFogObjMani);
 #ifdef SKIP_ASM
 cFogObjMan::cFogObjMan(int bucket) : cBxObjNode(bucket)
 {
-    func_001C9BA8();
+    createVolumes();
 }
 #endif
 
@@ -77,29 +78,29 @@ INCLUDE_ASM("render/fogman", _$_10cFogObjMan);
 #ifdef SKIP_ASM
 cFogObjMan::~cFogObjMan()
 {
-    func_001C9CD0();
+    deleteVolumes();
 }
 #endif
 
-INCLUDE_ASM("render/fogman", func_001C9BA8__10cFogObjMan);
+INCLUDE_ASM("render/fogman", createVolumes__10cFogObjMan);
 #ifdef SKIP_ASM
-void cFogObjMan::func_001C9BA8()
+void cFogObjMan::createVolumes()
 {
     for (int i = 0x3F; i >= 0; i--) {
         Volumes[i] = 0;
     }
-    NumVolumes = D_00346488.Resolver.RefMan.Header->NumFogVolumes;
+    NumVolumes = gCourseData.Resolver.RefMan.Header->NumFogVolumes;
     for (int i = 0; i < NumVolumes; i++) {
-        tPS2ParticleModel* data = func_00252318(&D_00346488, i);
+        tPS2ParticleModel* data = getParticleModel(&gCourseData, i);
         data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
         data->Volume->unknownSlot1(data);
     }
 }
 #endif
 
-INCLUDE_ASM("render/fogman", func_001C9CD0__10cFogObjMan);
+INCLUDE_ASM("render/fogman", deleteVolumes__10cFogObjMan);
 #ifdef SKIP_ASM
-void cFogObjMan::func_001C9CD0()
+void cFogObjMan::deleteVolumes()
 {
     for (int i = 0; i < NumVolumes; i++) {
         if (Volumes[i] != 0) {
@@ -113,13 +114,13 @@ void cFogObjMan::update()
 {
 }
 
-INCLUDE_ASM("render/fogman", func_0017DF00__10cFogObjMan);
+INCLUDE_ASM("render/fogman", render__10cFogObjMan);
 #ifdef SKIP_ASM
 // Descriptive name: a group of the course's list. In place, the list's address is made in one step and
-// func_0017DF00 drops from a match to 99.2%.
+// render drops from a match to 99.2%.
 static inline tPS2TGroup* groupInView(cObjUnknown346488& course, int i)
 {
-    return course.Unknown3C.func_0025ECB8(i);
+    return course.Unknown3C.getGroup(i);
 }
 // Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. In place, the
 // temporaries are kept for the rest of the function, which drops from a match to 93.0%.
@@ -129,29 +130,29 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 }
 // Draws the volumes of the groups and nodes in view. Those 20,000 or more from the camera are left out, and they fade out
 // from 12,500.
-void cFogObjMan::func_0017DF00()
+void cFogObjMan::render()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int texture = D_00337C58->Unknown30->Textures[34]; // read before the calls below
-    graphics->func_001E9698();
-    graphics->func_001E9458(4);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int texture = cAppMan::TheAppMan->Unknown30->Textures[34]; // read before the calls below
+    graphics->PushDrawState();
+    graphics->SetDrawLayer(4);
     graphics->SetTexture(texture, 0);
-    graphics->func_001E9338(1, 0);
+    graphics->SetTextureClamp(1, 0);
     graphics->SetTexture(-1, 1);
-    graphics->func_001E9418(3);
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(0, 2, 0.0f);
+    graphics->SetBlendMode(3);
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(0, 2, 0.0f);
 
     t4Vector camera = viewPosition(graphics->GetView());
     camera = transform(graphics->GetView(), camera);
     camera.Vector.W = 1.0f;
 
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = groupInView(D_00346488, i)) != 0; i++) {
+    for (int i = 0; i < 0xA2 && (group = groupInView(gCourseData, i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }
-        for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
+        for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* node = &group->Unknown38INodes[j];
             int count = node->NumParticleModelsInside;
             if (count == 0) {
@@ -167,7 +168,7 @@ void cFogObjMan::func_0017DF00()
                 tAIUnknownRef70* instance = instances[k].Pointer;
                 int clip; // not set for a node that is wholly in view, as in retail (0x001CA1E0)
                 if (partial) {
-                    clip = graphics->func_001E1B10(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f));
+                    clip = graphics->ClipBoxToView(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f));
                     if (clip == 1) {
                         continue;
                     }
@@ -190,7 +191,7 @@ void cFogObjMan::func_0017DF00()
             }
         }
     }
-    graphics->func_001E9670();
+    graphics->PopDrawState();
 }
 #endif
 
@@ -290,9 +291,9 @@ INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolumeRC8t4Matrixif);
 // 100.
 void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alpha)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->ComputeNetMatrix();
-    graphics->func_001E93E8(2, calcSortZ(graphics, transform.getOffset()));
+    graphics->SetAlphaSort(2, calcSortZ(graphics, transform.getOffset()));
     t4Matrix net = transform * graphics->ScreenNetMatrix;
     int i;
     for (i = 0; i < NumSpheres; i++) {
@@ -312,21 +313,21 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
             float size = Radii[index] * inverseW;
             t4Vector offset(graphics->ScreenMatrix.Rows[0].Vector.X * size, graphics->ScreenMatrix.Rows[1].Vector.Y * size,
                             0.0f, 0.0f);
-            D_0033D810[count].TopLeft = ScreenPositions[index] - offset;
-            D_0033D810[count].BottomRight = ScreenPositions[index] + offset;
+            gFogParticles[count].TopLeft = ScreenPositions[index] - offset;
+            gFogParticles[count].BottomRight = ScreenPositions[index] + offset;
             if (clip) {
-                if (fogOutCode(graphics, D_0033D810[count].TopLeft) & fogOutCode(graphics, D_0033D810[count].BottomRight)) {
+                if (fogOutCode(graphics, gFogParticles[count].TopLeft) & fogOutCode(graphics, gFogParticles[count].BottomRight)) {
                     continue;
                 }
             }
-            D_0033D810[count].Colour.R = Colours[index].R;
-            D_0033D810[count].Colour.G = Colours[index].G;
-            D_0033D810[count].Colour.B = Colours[index].B;
+            gFogParticles[count].Colour.R = Colours[index].R;
+            gFogParticles[count].Colour.G = Colours[index].G;
+            gFogParticles[count].Colour.B = Colours[index].B;
             if (static_cast<float>(D_0033EAD0[i].miZ) < 2601.9497f) {
                 float fade = (static_cast<float>(D_0033EAD0[i].miZ) - 500.0f) / 2101.9497f;
-                D_0033D810[count].Colour.A = Colours[index].A * (fade * fade) * alpha;
+                gFogParticles[count].Colour.A = Colours[index].A * (fade * fade) * alpha;
             } else {
-                D_0033D810[count].Colour.A = Colours[index].A * alpha;
+                gFogParticles[count].Colour.A = Colours[index].A * alpha;
             }
             count++;
         }
@@ -361,17 +362,17 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
         unsigned long* packet = start + 10;
         for (int i = 0; i < count; i++) {
             packet[0] = floatBits(st0[0]) | static_cast<long>(floatBits(st0[1])) << 32;
-            packet[1] = static_cast<int>(D_0033D810[i].Colour.R) | static_cast<long>(static_cast<int>(D_0033D810[i].Colour.G)) << 8 |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].Colour.B)) << 16 |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].Colour.A)) << 24 |
+            packet[1] = static_cast<int>(gFogParticles[i].Colour.R) | static_cast<long>(static_cast<int>(gFogParticles[i].Colour.G)) << 8 |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].Colour.B)) << 16 |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].Colour.A)) << 24 |
                         static_cast<long>(floatBits(1.0f)) << 32;
-            packet[2] = static_cast<int>(D_0033D810[i].TopLeft.x()) |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].TopLeft.y())) << 16 |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].TopLeft.z() * D_0033D810[i].TopLeft.w())) << 32;
+            packet[2] = static_cast<int>(gFogParticles[i].TopLeft.x()) |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].TopLeft.y())) << 16 |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].TopLeft.z() * gFogParticles[i].TopLeft.w())) << 32;
             packet[3] = floatBits(st1[0]) | static_cast<long>(floatBits(st1[1])) << 32;
-            packet[4] = static_cast<int>(D_0033D810[i].BottomRight.x()) |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].BottomRight.y())) << 16 |
-                        static_cast<long>(static_cast<int>(D_0033D810[i].BottomRight.z() * D_0033D810[i].BottomRight.w())) << 32;
+            packet[4] = static_cast<int>(gFogParticles[i].BottomRight.x()) |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].BottomRight.y())) << 16 |
+                        static_cast<long>(static_cast<int>(gFogParticles[i].BottomRight.z() * gFogParticles[i].BottomRight.w())) << 32;
             packet += 5;
         }
         if (odd) {
@@ -393,7 +394,7 @@ int func_001CAD28(const void* a, const void* b)
 }
 #endif
 
-INCLUDE_ASM("render/fogman", _GLOBAL_$I$D_0033D810);
+INCLUDE_ASM("render/fogman", _GLOBAL_$I$gFogParticles);
 
 INCLUDE_RODATA("render/fogman", _vt$13cPS2FogVolume);
 

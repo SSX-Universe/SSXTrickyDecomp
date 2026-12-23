@@ -10,18 +10,26 @@ typedef struct SNDPLAYOPTS SNDPLAYOPTS;
 extern "C" {
 #endif
 
-int func_00223158(void);                       // the time in ms
+int PATH_milliseconds(void);                       // the time in ms
 int func_002231A8(int requests, int priority); // the memory a stream needs
-void func_00223450(int index);               // closes a player
+// Descriptive name: Closes a PATH sound slot's bank or stream.
+void pathxSND_close(int index);               // closes a player
 int func_002234E0(int index);                // whether it can take a request
-int func_002235A0(int index);                // the time left in its queue
-void func_00223648(int (*timerCallback)(void), void (*callback)(void), void (*shutdown)(void));
-void func_00223710(void);
-void func_00223A90(int index, int hold);
-int func_00223AC0(int index, int value, int time); // fades a player's volume
+// Descriptive name: Returns the time left in ms of a PATH sound slot, bank or stream, never below 0.
+int GetPathTimeRemaining(int index);                // the time left in its queue
+// Descriptive name: Clears the PATH sound slots and starts the timer client and the update task.
+void pathxSND_create(int (*timerCallback)(void), void (*callback)(void), void (*shutdown)(void));
+// Descriptive name: Removes the timer client and the update task of the PATH sound.
+void pathxSND_destroy(void);
+// Descriptive name: Releases the hold on a stream slot's request.
+void pathxSND_releasehold(int index, int hold);
+// Descriptive name: Fades a PATH sound slot to a volume.
+int pathxSND_fade(int index, int value, int time); // fades a player's volume
 int func_00223B70(int index, int value);           // sets it
-int func_00223B78(int index, signed char pause);
-int func_00223C40(int index); // stops a player
+// Descriptive name: Pauses or resumes a PATH sound slot through its pitch.
+int pathxSND_pause(int index, signed char pause);
+// Descriptive name: Stops a PATH sound slot.
+int pathxSND_stop(int index); // stops a player
 int func_002231D8(const char* path, SNDPLAYOPTS* opts, int requests, int maxchunks, void* mem, int size); // opens a player
 int func_00223780(int index, int* played, int* left);
 

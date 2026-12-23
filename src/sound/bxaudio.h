@@ -42,7 +42,7 @@ struct tAudioUnknown50 {
 };
 
 // The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
-// cBoarder::func_00125CB8, which loads and stores ints around its store (99.9% with an int).
+// cBoarder::checkRailBoardCollisions, which loads and stores ints around its store (99.9% with an int).
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
@@ -86,9 +86,10 @@ public:
     void UpdateDuck();
     // Sounds a rider causes (the rider is the one the sound is for).
     void func_002336B8(cBoarder* rider, cBoarder* opponent);
-    void func_00233E10(cBoarder* rider);
+    // Descriptive name: Sends the announcer's speech event for a player using the turbo.
+    void SayTurboUse(cBoarder* rider);
     // Each picks one of three sounds by how big the value is (the first by 3 and 5, the second by 5 and 10).
-    void func_00219760(cBoarder* rider);
+    void TurboOff(cBoarder* rider);
     // Starts the monitor that turns the world triggers on after 250 ms (SSX 3's name).
     void DelayMonitorTriggers();
     // Its callback (SSX 3's name): turns the world triggers on.
@@ -135,21 +136,27 @@ public:
     void func_0021DCE0(cBoarder* rider);
     void func_00211960();
     void func_0020EE58(int a, float b); // unnamed
-    void func_0021CE78(const char* path);
+    // Descriptive name: Loads the song names of the jukebox.
+    void LoadJukeboxNames(const char* path);
     void func_0021C510(const char* path);
-    void func_0021CFA0(int index);
+    // Descriptive name: Plays a song in the jukebox.
+    void PlayJukeboxSong(int index);
     void func_00218E20(cBoarder* rider);
     void func_00218E28(cBoarder* rider);
-    void func_0021A498(char* names);
-    int func_0021A640(char* name);
+    // Descriptive name: Writes the names of the sound banks.
+    void FillBankNames(char* names);
+    // Descriptive name: Returns the sound bank with this name.
+    int FindBank(char* name);
     // Loads the name'd bank 6 in the background: 1 once it is there, else -1.
     int func_0021A548(int index);
-    void func_0021CF38();
+    // Descriptive name: Starts the jukebox.
+    void StartJukebox();
     void func_0021C9A8();
     void func_0021E4F0();
     void func_00211B18();
     void func_002151C8();
-    void func_0021D5C8();
+    // Descriptive name: Stops the tunnel ambience.
+    void StopTunnelAmbience();
     void func_0021C808();
     void func_00212210(float value);
     void func_002122C8();
@@ -157,7 +164,8 @@ public:
     // The rider the sounds follow: in a replay or for viewport -1 the first local one, else the viewport's (SSX 3's
     // GetFocusRider(int viewport), Tricky's version).
     cBoarder* GetFocusRider(int viewport);
-    void func_0020F530();
+    // Descriptive name: Stops the music and the speech.
+    void StopMusicAndSpeech();
     int func_0020F510();
     int func_0021E640();
     void func_0021E648(int value);
@@ -167,13 +175,14 @@ public:
     int func_0021E688();
     int func_0021E690();
     float func_0021E6B0();
-    int func_0021E6B8();
+    int GetPreset();
     void func_0021E6E0(int value);
     void func_00212270(int value);
     void func_00212278(int value);
     void func_00214E00();
     void SetAudioUpdateState(int value);
-    void func_0021D020();
+    // Descriptive name: Stops the song of the jukebox.
+    void StopJukeboxSong();
     void func_0021E520();
     // Each plays one sound of bank 0 (or the bank given) on volume control 5 through slot 12.
     void func_00212348();
@@ -191,24 +200,31 @@ public:
     void func_0021C8A8();
     void func_0021C8E8();
     void func_00212300();
-    void func_0021A468();
+    // Descriptive name: Clears the table of used sound banks.
+    void ClearBankUse();
     void func_0020F500();
     void func_002191B8();
     void func_0021C928();
-    void func_0022E5A8(int value);
+    // Descriptive name: Stops the current speech and plays a character's front end line.
+    void SayFrontEndLine(int value);
     void func_00212378();
     // The loading screen's bank (bank 13) and its sounds.
-    void func_00214878();
-    int func_002148C8();
+    // Descriptive name: Loads the sound bank of the load screen.
+    void LoadLoadingScreenBank();
+    // Descriptive name: Tells whether the sound bank of the load screen is loaded.
+    int IsLoadingScreenBankLoaded();
     void func_00214910(int flag);
     void func_00214D10(int flag);
-    void func_00214D78();
+    // Descriptive name: Unloads the sound bank of the load screen.
+    void UnloadLoadingScreenBank();
     void func_00214E08();
-    void func_00215220();
+    // Descriptive name: Plays the music of the replay.
+    void PlayReplayMusic();
     void func_00215288();
     void func_0020F160(int value);
     void func_00211098(); // the same for a course
-    void func_0020F430();
+    // Descriptive name: Starts the menu music.
+    void StartMenuMusic();
     void func_0020F578();
     void func_00215370(int viewport);
     // Which of four levels the focus rider's trick value gives (0-2), or 3.
@@ -216,13 +232,15 @@ public:
     void func_002191C0(cBoarder* rider); // starts the turbo check after 3 s
     void BeginAllRiderSound();
     void StopAllRiderSounds();
-    void func_0021BC68();
-    void func_0021BC88();
+    void PrevPreset();
+    void NextPreset();
     // Applies one of the six fixed volume presets and remembers it (SSX 3's name).
     void SetPreset(int Preset);
     void func_0021C4D0();
-    void func_0021D078();
-    int func_0021D028();
+    // Descriptive name: Ends the jukebox.
+    void EndJukebox();
+    // Descriptive name: Tells whether the song of the jukebox has ended.
+    int IsJukeboxSongDone();
     void func_0021D0B0(int value);
     void func_0021E650(int value);
     void func_0021E660();
@@ -232,46 +250,67 @@ public:
     void func_002128D8();
     void func_00212960();
     // Called from the AI and the lessons with the sound system object.
-    void func_00235B70();
-    void func_002356A0();
-    bool func_00235710();
-    void func_002355C8();
-    void func_002356F0(int value);
-    void func_00230A00(const char* name); // reads the narrator's lines, _Unknown/tu_002307F0
-    void func_00231318();
-    void func_00231398(int value);
+    // Descriptive name: Stops the AI speech.
+    void StopAISpeech();
+    // Descriptive name: Stops the character scripts' speech and frees its queue.
+    void PurgeScriptSpeech();
+    // Descriptive name: Returns whether the queued line of a character script has loaded enough to play.
+    bool IsScriptLineReady();
+    // Descriptive name: Creates the queue for the sample handles of the character scripts' speech.
+    void InitScriptSpeech();
+    // Descriptive name: Requests a character script's line ahead of time and holds it.
+    void QueueScriptLine(int value);
+    // Descriptive name: Loads the breakpoints of the narrator's sentences.
+    void LoadNarratorBreakpoints(const char* name); // reads the narrator's lines, _Unknown/tu_002307F0
+    // Descriptive name: Stops the narrator's speech.
+    void StopNarrator();
+    // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
+    void SayLessonLine(int value);
     void func_00235778(int id);
-    void func_00235780(cBoarder* rider, int id);
+    // Descriptive name: Plays the sound, music event or speech line of a character script event.
+    void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).
-    void func_002192A8(cBoarder* rider, int flag);
+    void TurboOn(cBoarder* rider, int flag);
     void func_002197D8(cBoarder* rider);
     void func_00233EE0(cBoarder* rider);
     // The announcer (in _Unknown/tu_002307F0).
-    void func_002314E0(int index);
-    void func_00231C50();
-    void func_00231FF8();
-    void func_00232240(int seconds);
-    void func_00232330();
-    void func_00232498(cBoarder* rider, const tTrickNameDef* trick, int points);
+    // Descriptive name: Plays the narrator's line for the point distribution screen.
+    void SayPointDistribution(int index);
+    // Descriptive name: Plays the narrator's lines for the race results screen once.
+    void SayResultsScreen();
+    // Descriptive name: Plays the narrator's lines for the next race screen.
+    void SayNextRace();
+    // Descriptive name: Plays the narrator's line for a new entry in the record table.
+    void SayNewRecord(int seconds);
+    // Descriptive name: Plays the narrator's lines for the unlocked screen.
+    void SayUnlocked();
+    // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.
+    void SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points);
     void func_00233740(cBoarder* rider);
     void func_00233BA0(cBoarder* rider, int previous, int current);
-    void func_00234058();
+    // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
+    void SayTimeUp();
     void func_00234558(cBoarder* rider, int value);
     void func_00234610(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
-    void func_002138F0();
+    // Descriptive name: Plays the menu's select sound.
+    void PlayMenuSelect();
     void func_00213B38();
     void func_00214428();
     void func_00214650();
-    void func_00213D60();
-    void func_00213F88();
+    // Descriptive name: Plays the menu's move sound.
+    void PlayMenuMove();
+    // Descriptive name: Plays the menu's back sound.
+    void PlayMenuBack();
     void func_002141D0();
     void func_00211B58();
     void func_002116D8();
     void func_00214E60(int flag);
-    void func_00210C38();
+    // Descriptive name: Loads the sound programs of the boards.
+    void LoadBoardPrograms();
     void func_0021B828();
-    void func_0021D0C0();
+    // Descriptive name: Starts the ambience sound of the tunnel or river.
+    void StartTunnelAmbience();
     void FreeBoardPrograms(); // an inline, as in retail (descriptive name)
     // The history of sounds that shouldn't repeat yet, four values per entry in mPlayHistory (SSX 3's names).
     int PlayHistoryExists(int instance);
@@ -281,7 +320,7 @@ public:
     // Sounds of riders (SSX 3's names).
     void func_00215F18(cBoarder* rider, cBoarder* other);
     void func_002162F0(cBoarder* rider);
-    void func_00216C50(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
+    void CollisionSound(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);
     void WipeoutHit(cBoarder* rider);
@@ -296,10 +335,14 @@ public:
     void func_00235090(cBoarder* rider);
     void Tweak(cBoarder* rider);
     void ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to);
-    void func_00233D38(cBoarder* rider);
-    void func_002347C8(cBoarder* rider, cBoarder* other);
-    void func_00218EB0(cBoarder* rider);
-    void func_00233A18(cBoarder* rider);
+    // Descriptive name: Sends the announcer's speech events for the focused player's wipeout.
+    void SayWipeout(cBoarder* rider);
+    // Descriptive name: Lets one of two riders speak when one passes the other.
+    void PositionChangeSpeech(cBoarder* rider, cBoarder* other);
+    // Descriptive name: Plays the sounds for the finish line.
+    void PlayFinishLine(cBoarder* rider);
+    // Descriptive name: Sends the announcer's speech event for the focused player crossing the finish line.
+    void SayFinishLine(cBoarder* rider);
     void func_00233950(cBoarder* rider, int a2);
     void func_00235170(cBoarder* rider, int a2);
     void func_00212E98(int which);
@@ -329,7 +372,7 @@ public:
     /* 0x6AE0 */ int Unknown6AE0[200];
     /* 0x6E00 */ int Unknown6E00;
     /* 0x6E04 */ int Unknown6E04;
-    /* 0x6E08 */ int Unknown6E08; // the handle of the last sound func_00235780 played
+    /* 0x6E08 */ int Unknown6E08; // the handle of the last sound PlayScriptEvent played
     /* 0x6E0C */ int Unknown6E0C[6]; // a handle per rider (-1 for none)
     /* 0x6E24 */ cCircBuffer mPlayHistory; // four ints per sound: instance, handle, time, stop (SSX 3's name)
     /* 0x6E34 */ int Unknown6E34;
@@ -387,7 +430,8 @@ public:
     /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
 };
 
-void func_00233FF0(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: Sends the announcer's speech event for ten seconds left in a showoff.
+void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider);
 
 // Creates the audio system object (D_00343050) in a speaker mode, if it doesn't exist (SSX 3's name).
 void SSXAUDIO_Init(int mode);

@@ -21,7 +21,7 @@ INCLUDE_ASM("_Unknown/tu_001065C8", gainFocus__18cFinishLineControli);
 #ifdef SKIP_ASM
 void cFinishLineControl::gainFocus(int previous)
 {
-    if (~Unknown150 > 277.77777f) {
+    if (~Velocity > 277.77777f) {
         cFinishLineControlState::Unknown08 = 0;
     } else {
         cFinishLineControlState::Unknown08 = 1;

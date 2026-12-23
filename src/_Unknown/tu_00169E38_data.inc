@@ -266,7 +266,8 @@ tAIUnknownRecord D_00332F28[13] = {
     { 11, "Alaska", "ALASKA", 13500, "alaska", "alaska", 5 },
     { 12, "Fe", "Fe", 0, "ssxfe", "ssxfe", 0 },
 };
-int D_00333098[12][3][15][4] = {
+// Descriptive name: The trick inputs, by trick set and board kind.
+int kTrickInputs[12][3][15][4] = {
     {
         {
             { 22, 652, 678, 707 }, { 12, 643, 669, 702 }, { 11, 642, 668, 697 }, { 6, 638, 664, 696 },
@@ -510,7 +511,8 @@ int D_00333098[12][3][15][4] = {
 };
 #include "_Unknown/tu_00167208.h"
 
-bool D_00335258 = true;
+// Descriptive name: Set until the rider option tables are filled in.
+bool gRiderOptionsPending = true;
 tAIUnknown335260 D_00335260[4] = {
     { 2, { 3, 5, 16 } },
     { 2, { 0, 11, 16 } },

@@ -14,14 +14,20 @@ public:
     // Descriptive name: looks up the channel the patches are sent through. Inlined in retail: written in place in
     // cApplication::Init, the only caller, that function drops to 93%.
     void open() { Channel = sceDmaGetChan(0); }
-    void func_002575B8(); // uploads the VU0 microprogram chain D_0031CAC0
-    void func_00257630(); // uploads the VU0 microprogram chain D_0031D1D0
+    // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: sends the first VU0 program by DMA.
+    void UploadProgramChainA(); // uploads the VU0 microprogram chain D_0031CAC0
+    // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: sends the second VU0 program by DMA.
+    void UploadProgramChainB(); // uploads the VU0 microprogram chain D_0031D1D0
     // Loads a patch's four matrices into vf1-vf16 and starts the microprogram at VU0 address 0.
-    void func_002576A8(const t4Matrix* basis);
+    // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: loads the patch's basis matrices into the VU0
+    // registers.
+    void LoadBasis(const t4Matrix* basis);
     // Copies the 10 x 10 points out of VU0's data memory.
-    void func_00257708(t4Vector* dest);
+    // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: copies the results out of the VU0's memory.
+    void ReadResults(t4Vector* dest);
     // Reads vi1, which waits for the running microprogram to finish.
-    int func_00257780();
+    // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: waits for the VU0 program and returns its register vi1.
+    int GetVi1();
 
     /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
 };

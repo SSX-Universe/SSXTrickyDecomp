@@ -16,7 +16,7 @@ int SNDpitchbend(int handle, int bend)
     if (voice >= 0) {
         key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            chan = &D_00350FB8.chan[key];
+            chan = &sndgs.chan[key];
             if (chan->pitchbend == bend || chan->bendrange == 0) {
                 return 0;
             }

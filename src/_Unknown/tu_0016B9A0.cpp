@@ -8,20 +8,20 @@ extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9A0__Fi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", getRaceVenue__Fi);
 #ifdef SKIP_ASM
-tVenue func_0016B9A0(int index)
+tVenue getRaceVenue(int index)
 {
     if (index < 0 || index >= 8) {
         return kVenueNone;
     }
-    return D_003352F0[index].Course;
+    return kCourseOrder[index].Course;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9C8__Fi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", getShowoffVenue__Fi);
 #ifdef SKIP_ASM
-tVenue func_0016B9C8(int index)
+tVenue getShowoffVenue(int index)
 {
     if (index < 0 || index >= 8) {
         return kVenueNone;
@@ -30,9 +30,9 @@ tVenue func_0016B9C8(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9F0__Fi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", getVenue__Fi);
 #ifdef SKIP_ASM
-tVenue func_0016B9F0(int index)
+tVenue getVenue(int index)
 {
     if (index < 0 || index >= 10) {
         return kVenueNone;
@@ -41,22 +41,22 @@ tVenue func_0016B9F0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BA18__FiPi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", findRaceOrder__FiPi);
 #ifdef SKIP_ASM
-tCourseOrder* func_0016BA18(int course, int* index)
+tCourseOrder* findRaceOrder(int course, int* index)
 {
     for (*index = 0; *index < 8; (*index)++) {
-        if (D_003352F0[*index].Course == course) {
-            return &D_003352F0[*index];
+        if (kCourseOrder[*index].Course == course) {
+            return &kCourseOrder[*index];
         }
     }
-    return &D_003352F0[7];
+    return &kCourseOrder[7];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BA60__FiPi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", findShowoffOrder__FiPi);
 #ifdef SKIP_ASM
-tCourseOrder* func_0016BA60(int course, int* index)
+tCourseOrder* findShowoffOrder(int course, int* index)
 {
     for (*index = 0; *index < 8; (*index)++) {
         if (D_00335370[*index].Course == course) {
@@ -84,7 +84,7 @@ int func_0016BAA8(int score, int course)
         return 3;
     }
     int index;
-    tCourseOrder* order = func_0016BA60(course, &index);
+    tCourseOrder* order = findShowoffOrder(course, &index);
     for (int i = 0; i < 3; i++) {
         if (score >= order->Values[i]) {
             return i;
@@ -94,9 +94,9 @@ int func_0016BAA8(int score, int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BB58__Fi);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", getRaceMedal__Fi);
 #ifdef SKIP_ASM
-int func_0016BB58(int value)
+int getRaceMedal(int value)
 {
     int medal = 3;
     if (value <= 2) {
@@ -120,9 +120,9 @@ tAIUnknown320C::~tAIUnknown320C()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BBA0__14tAIUnknown320CP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", init__14tAIUnknown320CP19tAIUnknownTableSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016BBA0(tAIUnknownTableSlot* slot)
+void tAIUnknown320C::init(tAIUnknownTableSlot* slot)
 {
     Slot = slot;
     Unknown14 = RIVAL_RACE_FIRST;
@@ -133,18 +133,18 @@ void tAIUnknown320C::func_0016BBA0(tAIUnknownTableSlot* slot)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BBD0__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", isLastCourse__14tAIUnknown320C);
 #ifdef SKIP_ASM
 // Whether the course is the last one of its kind of race.
-bool tAIUnknown320C::func_0016BBD0()
+bool tAIUnknown320C::isLastCourse()
 {
     int index;
     if (Roster->Unknown320 == 4) {
-        func_0016BA18(Roster->Unknown31C, &index);
+        findRaceOrder(Roster->Unknown31C, &index);
         return index == 7;
     }
     if (Roster->Unknown320 == 5) {
-        func_0016BA60(Roster->Unknown31C, &index);
+        findShowoffOrder(Roster->Unknown31C, &index);
         return index == 7;
     }
     return false;
@@ -167,25 +167,25 @@ bool tAIUnknown320C::func_0016BC40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BC50__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", setup__14tAIUnknown320C);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016BC50()
+void tAIUnknown320C::setup()
 {
     for (int i = 0; i < 12; i++) {
         Values[i] = -1;
     }
     Unknown18 = 0.0f;
     if (Roster->Unknown320 == 4) {
-        func_0016D300();
+        setupRace();
     } else {
-        func_0016D230();
+        setupShowoff();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BCA0__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", resetRivalRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016BCA0()
+void tAIUnknown320C::resetRivalRace()
 {
     Unknown14 = RIVAL_RACE_FIRST;
 }
@@ -208,7 +208,7 @@ extern const tVenue D_0037EE18[10] = {
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "_Unknown/tu_0016B9A0.h"
 
-tCourseOrder D_003352F0[8] = {
+tCourseOrder kCourseOrder[8] = {
     { (tVenue)0, { 1, 2, 3 } },
     { (tVenue)1, { 1, 2, 3 } },
     { (tVenue)2, { 1, 2, 3 } },

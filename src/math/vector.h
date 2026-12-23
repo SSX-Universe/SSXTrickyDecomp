@@ -187,7 +187,8 @@ struct tquat {
         Z = z;
     }
     tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
-    tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
+    // Descriptive name: sets the four parts of the rotation.
+    tquat& set(float w, float x, float y, float z); // the same (ai/boarder)
     tquat& operator=(const tquat& q)
     {
         X = q.X;
@@ -248,7 +249,7 @@ struct tPose {
 
 // The empty constructors come after tPose on purpose. GCC keeps an inline function's code as it is where it's defined,
 // so tPose() has real calls to these two, while everything below has them in line. Retail shows that order in two places:
-// cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and func_0010DAD8
+// cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and setupBody
 // calls both for its tPose.
 inline t4Vector::t4Vector() {}
 inline tquat::tquat() {}

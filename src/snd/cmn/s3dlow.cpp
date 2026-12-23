@@ -21,7 +21,7 @@ int SND3dpos(int handle, int azimuth, int elevation)
     if (voice >= 0) {
         key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            CHANPUB* chan = &D_00350FB8.chan[key];
+            CHANPUB* chan = &sndgs.chan[key];
 
             chan->elevation = elevation;
             chan->azimuth = chan->builtinazimuth + azimuth;

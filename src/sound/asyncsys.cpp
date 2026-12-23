@@ -16,7 +16,7 @@ cAsyncSys::cAsyncSys(eSOUNDDEF_MODE audioMode)
 {
     mpBuffer = 0;
     mBufferSize = 0;
-    D_00342C40 = this;
+    gpAsyncSys = this;
 }
 #endif
 
@@ -25,7 +25,7 @@ INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
 cAsyncSys::~cAsyncSys()
 {
     ASYNCSYS_DeInit();
-    D_00342C40 = 0;
+    gpAsyncSys = 0;
 }
 #endif
 
@@ -254,5 +254,5 @@ INCLUDE_ASM("sound/asyncsys", func_00209BD8);
 // that a file defines, and retail's is named after a function.
 class cAsyncSys;
 class cBankManager;
-cAsyncSys* D_00342C40 = 0;
-cBankManager* D_00342C44 = 0;
+cAsyncSys* gpAsyncSys = 0;
+cBankManager* gpBankManager = 0;

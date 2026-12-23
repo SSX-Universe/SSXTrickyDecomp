@@ -62,7 +62,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", sampleZBuffer__17cPS2LensFXObjNodeR9tLensRec
 // that share is above a half (0 at worst).
 float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
     Unknown2FE0[0] = 0x1000000000008001;
     Unknown2FE0[1] = 0xE;
@@ -143,7 +143,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", func_001EA990__17cPS2LensFXObjNode);
 #ifdef SKIP_ASM
 void cPS2LensFXObjNode::func_001EA990()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     PacketSize = 0;
     Packet = graphics->ActiveVifHead;
     Packet[0] = 0x10000005;
@@ -206,7 +206,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", func_001EAB90__17cPS2LensFXObjNodeP9tLensHal
 void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
 {
     if (halo->Active) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         float level = halo->Unknown48 * halo->Visibility;
@@ -288,7 +288,7 @@ INCLUDE_ASM("_Unknown/tu_001EA408", func_001EB0A8__17cPS2LensFXObjNodeP8tLensSun
 void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
 {
     if (sun->Active) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
         int red = static_cast<int>(sun->Red * 128.0f);

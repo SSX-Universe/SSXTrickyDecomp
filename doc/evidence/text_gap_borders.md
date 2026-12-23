@@ -368,7 +368,7 @@ code, so the file ends where the small unit ended.
 
 `_Unknown/tu_00293388` (293388-2933D0) held one function of each neighbour, so the border is 0x293390:
 
-- 0x293388 is a copy of `cFE3DWGroup`'s inline `func_002762E0`. The object of `fe/fe3dstatemcoverlay` writes that copy
+- 0x293388 is a copy of `cFE3DWGroup`'s inline `addToEnd`. The object of `fe/fe3dstatemcoverlay` writes that copy
   as its last function, after `__tf14cFE3DIconEntry` (0x293338), as in retail.
 - 0x293390 is `cFE3DStateTitle`'s constructor, an ordinary function. The object of `fe/fe3dstates_title` writes it
   first.

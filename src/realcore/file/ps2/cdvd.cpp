@@ -23,10 +23,10 @@ char* CDVD_readsector(void)
             sceCdInit(5);
             sceCdInit(0);
             tries = 10;
-            func_002E9660(D_00349D40.MediaMode);
+            func_002E9660(cdoptions.MediaMode);
         }
         sceCdDiskReady_old(0);
-        ok = sceCdRead(D_00349D50.Read.Sector, 1, D_00349DC0, &D_00349D50.ReadMode);
+        ok = sceCdRead(gDiscState.Read.Sector, 1, cdsectorbuffer, &gDiscState.ReadMode);
         sceCdSync(0);
         if (ok) {
             ok = sceCdGetError() == 0;
@@ -35,7 +35,7 @@ char* CDVD_readsector(void)
             tries--;
         }
     } while (!ok);
-    return D_00349DC0;
+    return cdsectorbuffer;
 }
 #endif
 
@@ -68,7 +68,7 @@ void CDVD_scandir(int sector, int sectors)
     char path[0x100];
     int savedSector;
     tCdRecord* record;
-    tCdRead* read = &D_00349D50.Read;
+    tCdRead* read = &gDiscState.Read;
 
     savedSector = read->Sector;
     read->Sector = sector;
@@ -91,11 +91,11 @@ void CDVD_scandir(int sector, int sectors)
             memcpy(name, record->Name, record->NameLength);
             name[record->NameLength] = '/';
             name[record->NameLength + 1] = 0;
-            libc__strcpy_newlib_(saved, D_0034EDC0);
-            libc__strcat(D_0034EDC0, name);
+            libc__strcpy_newlib_(saved, cdcurrentpath);
+            libc__strcat(cdcurrentpath, name);
             CDVD_scandir(record->Sector, (record->Size + 0x7FF) >> 11);
             CDVD_readsector();
-            libc__strcpy_newlib_(D_0034EDC0, saved);
+            libc__strcpy_newlib_(cdcurrentpath, saved);
         } else {
             tCdEntry* entry;
             // Drop the ";1" version and a dot with no extension.
@@ -104,16 +104,16 @@ void CDVD_scandir(int sector, int sectors)
             if (name[record->NameLength - 3] == '.') {
                 name[record->NameLength - 3] = 0;
             }
-            entry = (tCdEntry*)(D_00349D50.Table + (D_00349D40.NameLength + 0xC) * D_00349D50.Count);
-            libc__strcpy_newlib_(path, D_0034EDC0);
+            entry = (tCdEntry*)(gDiscState.Table + (cdoptions.NameLength + 0xC) * gDiscState.Count);
+            libc__strcpy_newlib_(path, cdcurrentpath);
             libc__strcat(path, name);
             entry->Hash = func_002C9190(path);
             entry->Sector = record->Sector;
             entry->Size = record->Size;
-            if (D_00349D40.NameLength > 0) {
+            if (cdoptions.NameLength > 0) {
                 libc__strcpy_newlib_(entry->Name, path);
             }
-            D_00349D50.Count++;
+            gDiscState.Count++;
         }
         record = (tCdRecord*)((char*)record + record->Length);
     }
@@ -146,7 +146,7 @@ int func_002C9460(const void* a, const void* b)
 {
     int difference = static_cast<const tCdEntry*>(a)->Hash - static_cast<const tCdEntry*>(b)->Hash;
     if (difference == 0) {
-        D_00349D50.Compare = func_002C9440;
+        gDiscState.Compare = func_002C9440;
     }
     return difference;
 }
@@ -166,7 +166,7 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readcallback);
 void CDVD_readcallback(int reason)
 {
     if (reason == 1) {
-        iSignalSema(D_00349D50.Sema);
+        iSignalSema(gDiscState.Sema);
     }
 }
 #endif
@@ -177,8 +177,8 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_issueread);
 // if all fail the read is left for CDVD_checkread.
 void CDVD_issueread(void)
 {
-    tCdRead* read = &D_00349D50.Read;
-    tCdState* state = &D_00349D50;
+    tCdRead* read = &gDiscState.Read;
+    tCdState* state = &gDiscState;
     char* buffer;
     int ok;
     int i;
@@ -190,14 +190,14 @@ void CDVD_issueread(void)
     }
     ok = 0;
     for (i = 0; i < 3; i++) {
-        if (sceCdRead(read->Sector, read->Sectors, buffer, &D_00349D50.ReadMode) != 0) {
-            D_00349D50.Flags |= 2;
+        if (sceCdRead(read->Sector, read->Sectors, buffer, &gDiscState.ReadMode) != 0) {
+            gDiscState.Flags |= 2;
             ok = 1;
             break;
         }
     }
     if (!ok) {
-        D_00349D50.Flags |= 6;
+        gDiscState.Flags |= 6;
     }
 }
 
@@ -207,14 +207,14 @@ static inline void NextStep(tCdRead* read, int count)
 {
     if (count < 0x800) {
         read->Sectors = 1;
-        D_00349D50.Flags |= 1;
+        gDiscState.Flags |= 1;
         read->Chunk = count;
     } else if ((int)read->Dest & 0x3F) {
         read->Sectors = 1;
-        D_00349D50.Flags |= 1;
+        gDiscState.Flags |= 1;
         read->Chunk = 0x800;
     } else {
-        D_00349D50.Flags &= ~1;
+        gDiscState.Flags &= ~1;
         read->Chunk = count & ~0x7FF;
         read->Sectors = read->Chunk / 0x800;
     }
@@ -226,24 +226,24 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readerthread);
 // The reader thread: waits for each finished disc command and moves the current read on. Never returns.
 void CDVD_readerthread(void*)
 {
-    tCdRead* read = &D_00349D50.Read;
+    tCdRead* read = &gDiscState.Read;
 
     while (1) {
-        WaitSema(D_00349D50.Sema);
+        WaitSema(gDiscState.Sema);
         if (sceCdGetError() != 0) {
-            if (D_00349D50.Flags & 2) {
-                if (--D_00349D50.Retries > 0) {
+            if (gDiscState.Flags & 2) {
+                if (--gDiscState.Retries > 0) {
                     CDVD_issueread();
                 } else {
-                    D_00349D50.Flags |= 4;
+                    gDiscState.Flags |= 4;
                 }
             }
             continue;
         }
-        if (D_00349D50.Flags & 1) {
-            D_00349D50.Flags &= ~1;
-            D_00349D50.Cached = read->Sector;
-            MEM_copy(read->Dest, D_00349D50.Buffer + read->Head, read->Chunk);
+        if (gDiscState.Flags & 1) {
+            gDiscState.Flags &= ~1;
+            gDiscState.Cached = read->Sector;
+            MEM_copy(read->Dest, gDiscState.Buffer + read->Head, read->Chunk);
         }
         if (read->Remaining > 0) {
             read->Dest += read->Chunk;
@@ -251,23 +251,23 @@ void CDVD_readerthread(void*)
             read->Sector += read->Sectors;
             if (read->Remaining < 0x800) {
                 read->Chunk = read->Remaining;
-                D_00349D50.Flags |= 1;
+                gDiscState.Flags |= 1;
                 read->Sectors = 1;
             } else if ((int)read->Dest & 0x3F) {
                 read->Chunk = 0x800;
-                D_00349D50.Flags |= 1;
+                gDiscState.Flags |= 1;
                 read->Sectors = 1;
             } else {
                 int bytes = read->Remaining & -0x800;
-                D_00349D50.Flags &= ~1;
+                gDiscState.Flags &= ~1;
                 read->Sectors = bytes >> 11;
                 read->Chunk = bytes;
             }
             read->Remaining -= read->Chunk;
             CDVD_issueread();
-        } else if (D_00349D50.Callback) {
-            D_00349D50.Flags &= ~2;
-            D_00349D50.Callback(1);
+        } else if (gDiscState.Callback) {
+            gDiscState.Flags &= ~2;
+            gDiscState.Callback(1);
         }
     }
 }
@@ -290,7 +290,7 @@ int CDVD_recoverread(void)
         sceCdInit(5);
         sceCdInit(0);
         sceCdDiskReady_old(0);
-        if (sceCdRead(0x10, 1, D_00349D50.Buffer, &D_00349D50.ReadMode) != 0) {
+        if (sceCdRead(0x10, 1, gDiscState.Buffer, &gDiscState.ReadMode) != 0) {
             int error;
             sceCdSync(0);
             error = sceCdGetError();
@@ -298,12 +298,12 @@ int CDVD_recoverread(void)
             if (error == 0) {
                 for (i = 0; i < delay; i++) {
                 }
-                while (D_00349D50.Read.Sectors != 0) {
+                while (gDiscState.Read.Sectors != 0) {
                     int busy;
                     sceCdDiskReady_old(0);
-                    sceCdRead(D_00349D50.Read.Sector, 1,
-                              (D_00349D50.Flags & 1) ? D_00349D50.Buffer : D_00349D50.Read.Dest,
-                              &D_00349D50.ReadMode);
+                    sceCdRead(gDiscState.Read.Sector, 1,
+                              (gDiscState.Flags & 1) ? gDiscState.Buffer : gDiscState.Read.Dest,
+                              &gDiscState.ReadMode);
                     do {
                         busy = sceCdSync(1);
                         for (i = 0; i < delay; i++) {
@@ -312,17 +312,17 @@ int CDVD_recoverread(void)
                     if (sceCdGetError() != 0) {
                         break;
                     }
-                    D_00349D50.Read.Sector++;
-                    D_00349D50.Read.Sectors--;
-                    D_00349D50.Read.Dest += 0x800;
-                    D_00349D50.Read.Chunk -= 0x800;
+                    gDiscState.Read.Sector++;
+                    gDiscState.Read.Sectors--;
+                    gDiscState.Read.Dest += 0x800;
+                    gDiscState.Read.Chunk -= 0x800;
                 }
             }
         }
     } while (sceCdGetError() != 0);
-    func_002E8538(11, D_0034A5C0, 0x800);
+    func_002E8538(11, cdcallbackstack, 0x800);
     func_002E8380(CDVD_readcallback);
-    SignalSema(D_00349D50.Sema);
+    SignalSema(gDiscState.Sema);
     return 0;
 }
 #endif
@@ -332,8 +332,8 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_checkread);
 // The synchronous task: does a read that failed (flags 2 and 4) again.
 int CDVD_checkread(void)
 {
-    if ((D_00349D50.Flags & 6) == 6) {
-        D_00349D50.Flags &= ~6;
+    if ((gDiscState.Flags & 6) == 6) {
+        gDiscState.Flags &= ~6;
         CDVD_recoverread();
     }
     return 0;
@@ -354,12 +354,12 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
     tCdVolume* volume;
     tCdRecord* record;
 
-    MEM_fill(&D_00349D50, 0, sizeof(D_00349D50));
-    MEM_fill(files, 0, (D_00349D40.NameLength + 0xC) * count);
+    MEM_fill(&gDiscState, 0, sizeof(gDiscState));
+    MEM_fill(files, 0, (cdoptions.NameLength + 0xC) * count);
     if (sceCdInit(0) == 0) {
         return 0;
     }
-    func_002E9660(D_00349D40.MediaMode);
+    func_002E9660(cdoptions.MediaMode);
     sceCdDiskReady_old(0);
     if (func_002E9C48() == 18 || func_002E9C48() == 20) {
         ok = 1;
@@ -369,22 +369,22 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
     }
     sceCdDiskReady_old(0);
     sceCdGetToc(toc);
-    D_00349D50.ReadMode.SpindleControl = 1;
-    D_00349D50.Read.Sector = 0x10;
-    D_00349D50.ReadMode.TryCount = 0;
-    D_00349D50.ReadMode.DataPattern = 0;
+    gDiscState.ReadMode.SpindleControl = 1;
+    gDiscState.Read.Sector = 0x10;
+    gDiscState.ReadMode.TryCount = 0;
+    gDiscState.ReadMode.DataPattern = 0;
     FlushCache(0);
     volume = (tCdVolume*)CDVD_readsector();
-    D_00349D50.Table = files;
-    D_0034EDC0[0] = '/';
-    D_0034EDC0[1] = 0;
-    if (*D_00349D40.Root != 0) {
-        D_00349D50.Read.Sector = volume->Root.Sector;
-        for (record = (tCdRecord*)CDVD_readsector(); (char*)record <= D_00349DC0 + 0x800;
+    gDiscState.Table = files;
+    cdcurrentpath[0] = '/';
+    cdcurrentpath[1] = 0;
+    if (*cdoptions.Root != 0) {
+        gDiscState.Read.Sector = volume->Root.Sector;
+        for (record = (tCdRecord*)CDVD_readsector(); (char*)record <= cdsectorbuffer + 0x800;
              record = (tCdRecord*)((char*)record + record->Length)) {
-            if (func_002FD478(record->Name, D_00349D40.Root, record->NameLength) == 0) {
-                libc__strcat(D_0034EDC0, D_00349D40.Root);
-                libc__strcat(D_0034EDC0, "/");
+            if (func_002FD478(record->Name, cdoptions.Root, record->NameLength) == 0) {
+                libc__strcat(cdcurrentpath, cdoptions.Root);
+                libc__strcat(cdcurrentpath, "/");
                 CDVD_scandir(record->Sector, (record->Size + 0x7FF) >> 11);
                 break;
             }
@@ -392,23 +392,23 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
     } else {
         CDVD_scandir(volume->Root.Sector, (volume->Root.Size + 0x7FF) >> 11);
     }
-    if (count < D_00349D50.Count) {
+    if (count < gDiscState.Count) {
         return 0;
     }
-    D_00349D50.Compare = func_002C9488;
-    func_002FB5C8(D_00349D50.Table, D_00349D50.Count, D_00349D40.NameLength + 0xC, func_002C9460);
-    if (D_00349D50.Compare == func_002C9440) {
-        if (D_00349D40.NameLength == 0) {
+    gDiscState.Compare = func_002C9488;
+    func_002FB5C8(gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC, func_002C9460);
+    if (gDiscState.Compare == func_002C9440) {
+        if (cdoptions.NameLength == 0) {
             func_002E9B98();
             return 0;
         }
-        func_002FB5C8(D_00349D50.Table, D_00349D50.Count, D_00349D40.NameLength + 0xC, func_002C9420);
+        func_002FB5C8(gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC, func_002C9420);
     }
     sema.maxCount = 0x20;
     sema.initCount = 0;
-    D_00349D50.Sema = CreateSema(&sema);
+    gDiscState.Sema = CreateSema(&sema);
     thread.entry = CDVD_readerthread;
-    thread.stack = D_0034ADC0;
+    thread.stack = cdreaderstack;
     thread.stackSize = 0x4000;
     thread.initPriority = 0xC;
     thread.gpReg = &_gp;
@@ -416,12 +416,12 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
     id = CreateThread(&thread);
     if (id > 0) {
         StartThread(id, 0);
-        func_002E8538(11, D_0034A5C0, 0x800);
+        func_002E8538(11, cdcallbackstack, 0x800);
         func_002E8380(CDVD_readcallback);
-        D_00349D50.Callback = callback;
-        D_00349D50.Buffer = D_00349DC0;
+        gDiscState.Callback = callback;
+        gDiscState.Buffer = cdsectorbuffer;
         SYNCTASK_add(CDVD_checkread, 0, 0);
-        return D_00349D50.Count;
+        return gDiscState.Count;
     }
     func_002E9B98();
     return 0;
@@ -460,19 +460,19 @@ int CDVD_findfile(const char* name, unsigned int, int* index)
         to++;
     }
     *to = 0;
-    if (D_00349D50.Compare == func_002C9488) {
+    if (gDiscState.Compare == func_002C9488) {
         hash = func_002C9190(path);
-        found = (char*)func_002FA258(&hash, D_00349D50.Table, D_00349D50.Count, D_00349D40.NameLength + 0xC,
-                                     D_00349D50.Compare);
+        found = (char*)func_002FA258(&hash, gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC,
+                                     gDiscState.Compare);
     } else {
-        found = (char*)func_002FA258(path, D_00349D50.Table, D_00349D50.Count, D_00349D40.NameLength + 0xC,
-                                     D_00349D50.Compare);
+        found = (char*)func_002FA258(path, gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC,
+                                     gDiscState.Compare);
     }
     if (found == 0) {
         *index = 0;
         return 0;
     }
-    *index = (unsigned int)(found - D_00349D50.Table) / (unsigned int)(D_00349D40.NameLength + 0xC) + 1;
+    *index = (unsigned int)(found - gDiscState.Table) / (unsigned int)(cdoptions.NameLength + 0xC) + 1;
     return 1;
 }
 #endif
@@ -484,8 +484,8 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readstep);
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)
 {
-    tCdEntry* entry = (tCdEntry*)(D_00349D50.Table + (file - 1) * (D_00349D40.NameLength + 0xC));
-    tCdRead* read = &D_00349D50.Read;
+    tCdEntry* entry = (tCdEntry*)(gDiscState.Table + (file - 1) * (cdoptions.NameLength + 0xC));
+    tCdRead* read = &gDiscState.Read;
     int length;
 
     if (entry->Size - offset >= size) {
@@ -497,15 +497,15 @@ int CDVD_readstep(int file, void* data, int offset, int size)
     read->Head = offset % 0x800;
     if (read->Head != 0) {
         read->Sectors = 1;
-        D_00349D50.Flags |= 1;
+        gDiscState.Flags |= 1;
         read->Chunk = read->Head + length > 0x800 ? 0x800 - read->Head : length;
     } else {
         NextStep(read, length);
     }
     read->Remaining = length - read->Chunk;
     read->Sector = entry->Sector + offset / 0x800;
-    if (read->Sector == D_00349D50.Cached && read->Chunk <= 0x800) {
-        MEM_copy(read->Dest, D_00349D50.Buffer + read->Head, read->Chunk);
+    if (read->Sector == gDiscState.Cached && read->Chunk <= 0x800) {
+        MEM_copy(read->Dest, gDiscState.Buffer + read->Head, read->Chunk);
         if (read->Remaining > 0) {
             read->Head = 0;
             read->Dest += read->Chunk;
@@ -513,14 +513,14 @@ int CDVD_readstep(int file, void* data, int offset, int size)
             NextStep(read, read->Remaining);
             read->Remaining -= read->Chunk;
         } else {
-            if (D_00349D50.Callback) {
-                D_00349D50.Flags &= ~2;
-                D_00349D50.Callback(1);
+            if (gDiscState.Callback) {
+                gDiscState.Flags &= ~2;
+                gDiscState.Callback(1);
             }
             return length;
         }
     }
-    D_00349D50.Retries = 3;
+    gDiscState.Retries = 3;
     CDVD_issueread();
     return length;
 }
@@ -531,8 +531,8 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_getentry);
 // Copies out an entry's name and size; index is from 1. Returns the size.
 int CDVD_getentry(int index, char* name, int* size)
 {
-    int length = D_00349D40.NameLength;
-    tCdEntry* entry = (tCdEntry*)(D_00349D50.Table + (index - 1) * (length + 0xC));
+    int length = cdoptions.NameLength;
+    tCdEntry* entry = (tCdEntry*)(gDiscState.Table + (index - 1) * (length + 0xC));
     if (name) {
         strncpy(name, entry->Name, length);
     }
@@ -550,7 +550,7 @@ char* CDVD_findentry(const char* name)
 {
     int index;
     if (CDVD_findfile(name, 0, &index)) {
-        return D_00349D50.Table + (index - 1) * (D_00349D40.NameLength + 0xC);
+        return gDiscState.Table + (index - 1) * (cdoptions.NameLength + 0xC);
     }
     return 0;
 }
@@ -558,11 +558,11 @@ char* CDVD_findentry(const char* name)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tCdState D_00349D50 = { 0 };
+tCdState gDiscState = { 0 };
 int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
-char D_00349DC0[0x800] = { 0 };  // the sector buffer
-char D_0034A5C0[0x800] = { 0 };  // the callback thread's stack
-char D_0034ADC0[0x4000] = { 0 }; // the reader thread's stack
+char cdsectorbuffer[0x800] = { 0 };  // the sector buffer
+char cdcallbackstack[0x800] = { 0 };  // the callback thread's stack
+char cdreaderstack[0x4000] = { 0 }; // the reader thread's stack
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-char D_0034EDC0[256] = { 0 };
+char cdcurrentpath[256] = { 0 };

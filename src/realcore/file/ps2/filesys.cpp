@@ -16,7 +16,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 // Allocates the file system's memory and sets it up. Returns 0 if it was already set up.
 int FILESYS_init(int handles, int names, int ops)
 {
-    if (D_0034EEC0.maxfileops == 0) {
+    if (gFileDevice.maxfileops == 0) {
         return FILESYS_initadr(handles, names, ops,
                                D_003BB958("File Sys", FILESYS_overhead(handles, names, ops), 0x10));
     }
@@ -40,16 +40,16 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
     if (ops == 0) {
         ops = 32;
     }
-    if (D_0034EEC0.maxfileops == 0) {
-        D_0034EEC0.maxfileops = ops;
-        D_0034EEC0.minpriority = 0xFF;
-        D_0034EEC0.maxopen = handles;
-        MUTEX_create(&D_0034EEC0.mutex);
-        D_0034EEC0.oplist = static_cast<FILEOPERATION_def*>(buffer);
-        MEM_fill(D_0034EEC0.oplist, 0, FILESYS_overhead(handles, names, ops));
-        D_0034EEC0.handlelist = reinterpret_cast<char*>(D_0034EEC0.oplist + D_0034EEC0.maxfileops);
-        if (D_00349D40.MediaMode != 0) {
-            files = CDVD_init(names, D_0034EEC0.handlelist + D_0034EEC0.maxopen * sizeof(HANDLE_def),
+    if (gFileDevice.maxfileops == 0) {
+        gFileDevice.maxfileops = ops;
+        gFileDevice.minpriority = 0xFF;
+        gFileDevice.maxopen = handles;
+        MUTEX_create(&gFileDevice.mutex);
+        gFileDevice.oplist = static_cast<FILEOPERATION_def*>(buffer);
+        MEM_fill(gFileDevice.oplist, 0, FILESYS_overhead(handles, names, ops));
+        gFileDevice.handlelist = reinterpret_cast<char*>(gFileDevice.oplist + gFileDevice.maxfileops);
+        if (cdoptions.MediaMode != 0) {
+            files = CDVD_init(names, gFileDevice.handlelist + gFileDevice.maxopen * sizeof(HANDLE_def),
                               iFILESYS_CommandCompleteCallback);
         } else {
             files = 0;
@@ -74,7 +74,7 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * (D_00349D40.NameLength + 12) + 0x40;
+    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * (cdoptions.NameLength + 12) + 0x40;
 }
 #endif
 
@@ -83,10 +83,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
 int FILESYS_opstatus(int op)
 {
     OP_def* id = (OP_def*)&op;
-    if (id->sep.count != D_0034EEC0.oplist[id->sep.index].op.sep.count) {
+    if (id->sep.count != gFileDevice.oplist[id->sep.index].op.sep.count) {
         return -3;
     }
-    return D_0034EEC0.oplist[id->sep.index].status;
+    return gFileDevice.oplist[id->sep.index].status;
 }
 #endif
 
@@ -94,7 +94,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
 int FILESYS_operror(int op)
 {
-    return D_0034EEC0.oplist[((OP_def*)&op)->sep.index].error;
+    return gFileDevice.oplist[((OP_def*)&op)->sep.index].error;
 }
 #endif
 
@@ -102,7 +102,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
 void* FILESYS_opuserdata(int op)
 {
-    return D_0034EEC0.oplist[((OP_def*)&op)->sep.index].userdata;
+    return gFileDevice.oplist[((OP_def*)&op)->sep.index].userdata;
 }
 #endif
 
@@ -111,7 +111,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 // Sets the function called when an operation finishes; calls it at once if the operation has already finished.
 void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
 {
-    FILEOPERATION_def* fop = &D_0034EEC0.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     fop->callback = callback;
     if (fop->status != 0) {
         callback(op, fop->status, fop->userdata);
@@ -125,38 +125,38 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 // (kept in priority order, lowest value first).
 void FILESYS_priorityop(int op, int priority)
 {
-    FILEOPERATION_def* fop = &D_0034EEC0.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     FILEOPERATION_def* prev;
     FILEOPERATION_def* cur;
     int old;
     if (!OPVALID(op)) {
         return;
     }
-    MUTEX_lock(&D_0034EEC0.mutex);
+    MUTEX_lock(&gFileDevice.mutex);
     old = fop->priority;
     fop->priority = priority;
-    if (D_0034EEC0.numopsqueued >= 2 && fop != D_0034EEC0.exec && fop->status == 0 && old != priority) {
+    if (gFileDevice.numopsqueued >= 2 && fop != gFileDevice.exec && fop->status == 0 && old != priority) {
         prev = 0;
-        for (cur = D_0034EEC0.opqhead; cur != 0 && cur != fop; cur = cur->next) {
+        for (cur = gFileDevice.opqhead; cur != 0 && cur != fop; cur = cur->next) {
             prev = cur;
         }
         if (prev != 0) {
             prev->next = fop->next;
         } else {
-            D_0034EEC0.opqhead = fop->next;
+            gFileDevice.opqhead = fop->next;
         }
         prev = 0;
-        for (fop->next = D_0034EEC0.opqhead; fop->next != 0 && fop->priority >= fop->next->priority;
+        for (fop->next = gFileDevice.opqhead; fop->next != 0 && fop->priority >= fop->next->priority;
              fop->next = prev->next) {
             prev = fop->next;
         }
         if (prev != 0) {
             prev->next = fop;
         } else {
-            D_0034EEC0.opqhead = fop;
+            gFileDevice.opqhead = fop;
         }
     }
-    MUTEX_unlock(&D_0034EEC0.mutex);
+    MUTEX_unlock(&gFileDevice.mutex);
 }
 #endif
 
@@ -171,7 +171,7 @@ void FILESYS_cancelop(int op)
         case FOPTYPE_delbig:
             break;
         default:
-            D_0034EEC0.oplist[((OP_def*)&op)->sep.index].cancelled = 1;
+            gFileDevice.oplist[((OP_def*)&op)->sep.index].cancelled = 1;
             break;
         }
     }
@@ -184,7 +184,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 // Returns its status, or -3 if op is not (or stops being) a live operation.
 int FILESYS_waitop(int op)
 {
-    FILEOPERATION_def* fop = &D_0034EEC0.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     if (!OPVALID(op)) {
         return -3;
     }
@@ -207,7 +207,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 // addbig frees its handle.
 int FILESYS_completeop(int op)
 {
-    FILEOPERATION_def* fop = &D_0034EEC0.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     int result = 0;
     switch (fop->status) {
     case 0:
@@ -296,7 +296,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 int FILESYS_close(int handle, int priority, void* userdata)
 {
     FILEOPERATION_def* fop = reserveop();
-    FILEBIG_def* big = D_0034EEC0.bigfilelist;
+    FILEBIG_def* big = gFileDevice.bigfilelist;
     fop->op.sep.type = FOPTYPE_close;
     fop->priority = priority;
     fop->userdata = userdata;
@@ -401,7 +401,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 // file joins the list and the addbig operation runs.
 void iFILE_addbigreadcallback(int op, int result, void* userdata)
 {
-    FILEOPERATION_def* fop = &D_0034EEC0.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = fop->priority;
     int size;
@@ -415,12 +415,12 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
     if (size > big->headersize) {
         D_003BB95C(big->header);
         big->headersize = size;
-        big->header = D_003BB958("bigfile buf", size, D_003BB978);
+        big->header = D_003BB958("bigfile buf", size, mb_default);
         op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
         FILESYS_callbackop(op, iFILE_addbigreadcallback);
     } else {
-        big->next = D_0034EEC0.bigfilelist;
-        D_0034EEC0.bigfilelist = big;
+        big->next = gFileDevice.bigfilelist;
+        gFileDevice.bigfilelist = big;
         iFILESYS_ExecCommand(big->fop);
     }
 }
@@ -432,7 +432,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 void iFILE_addbigopencallback(int op, int result, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
-    int priority = D_0034EEC0.oplist[((OP_def*)&op)->sep.index].priority;
+    int priority = gFileDevice.oplist[((OP_def*)&op)->sep.index].priority;
     int handle = FILESYS_completeop(op);
 
     if (result != 1) {
@@ -451,7 +451,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
 // added, retail returns the operation's address instead).
 int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
 {
-    FILEBIG_def* big = D_0034EEC0.bigfilelist;
+    FILEBIG_def* big = gFileDevice.bigfilelist;
     FILEOPERATION_def* fop = reserveop();
 
     fop->op.sep.type = FOPTYPE_addbig;
@@ -468,7 +468,7 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
     big = static_cast<FILEBIG_def*>(D_003BB958(name, sizeof(FILEBIG_def), memFlags));
     big->fop = fop;
     big->headersize = 0x800;
-    big->header = D_003BB958("bigfile buf", 0x800, D_003BB978);
+    big->header = D_003BB958("bigfile buf", 0x800, mb_default);
     FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
     return fop->op.id;
 }
@@ -490,10 +490,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 // handle is itself a member of a big file, and when it is not an added big file. Returns the delbig operation.
 int FILESYS_delbig(int handle, int priority, void* userdata)
 {
-    FILEBIG_def* big = D_0034EEC0.bigfilelist;
+    FILEBIG_def* big = gFileDevice.bigfilelist;
     FILEBIG_def* prevBig = 0;
     FILEOPERATION_def* fop = reserveop();
-    HANDLE_def* file = reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist);
+    HANDLE_def* file = reinterpret_cast<HANDLE_def*>(gFileDevice.handlelist);
     int i;
     fop->op.sep.type = FOPTYPE_delbig;
     fop->userdata = userdata;
@@ -501,7 +501,7 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     if (reinterpret_cast<HANDLE_def*>(handle)->bigoffset != 0) {
         fop->error = 1;
     }
-    for (i = 0; i < D_0034EEC0.maxopen; i++, file++) {
+    for (i = 0; i < gFileDevice.maxopen; i++, file++) {
         if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == reinterpret_cast<HANDLE_def*>(handle)) {
             fop->status = -2;
             fop->error = 1;
@@ -518,7 +518,7 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     if (prevBig != 0) {
         prevBig->next = big->next;
     } else {
-        D_0034EEC0.bigfilelist = D_0034EEC0.bigfilelist->next;
+        gFileDevice.bigfilelist = gFileDevice.bigfilelist->next;
     }
     D_003BB95C(big->header);
     D_003BB95C(big);
@@ -533,11 +533,11 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 // the limit and starts any operation that can now run.
 int FILESYS_atomic(int (*atom)(int priority, void* data), int arg1, int priority, void* data)
 {
-    int oldLimit = D_0034EEC0.minpriority;
+    int oldLimit = gFileDevice.minpriority;
     int result;
-    D_0034EEC0.minpriority = priority;
+    gFileDevice.minpriority = priority;
     result = atom(priority, data);
-    D_0034EEC0.minpriority = oldLimit;
+    gFileDevice.minpriority = oldLimit;
     iFILESYS_ExecCommand(0);
     return result;
 }
@@ -548,7 +548,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setminpriority);
 // Sets the priority limit and starts any operation that can now run.
 void FILESYS_setminpriority(int priority)
 {
-    D_0034EEC0.minpriority = priority;
+    gFileDevice.minpriority = priority;
     iFILESYS_ExecCommand(0);
 }
 #endif
@@ -559,26 +559,26 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setcurrentpath);
 // that device can't be used. A '/' is added at the end when there is none.
 void FILESYS_setcurrentpath(const char* path)
 {
-    int length = func_002FD260(D_003BBA58);
+    int length = func_002FD260(REAL_filedevice);
 
     if (func_002FD478(path, D_003BB94C, 3) == 0) {
-        if ((D_003BBA64 & 3) == 2) {
+        if ((availablefilesystems & 3) == 2) {
             return;
         }
-        D_003BBA60 = 1;
+        currentfilesystem = 1;
         path += 3;
-    } else if (func_002FD478(path, D_003BBA58, length) == 0) {
-        if (!(D_003BBA64 & 2)) {
+    } else if (func_002FD478(path, REAL_filedevice, length) == 0) {
+        if (!(availablefilesystems & 2)) {
             return;
         }
-        D_003BBA60 = 2;
+        currentfilesystem = 2;
         path += length;
     }
-    libc__strcpy_newlib_(D_0034EEF8, path);
-    if (D_0034EEF8[0xFF] == 0) {
-        int end = func_002FD260(D_0034EEF8);
-        if (end > 0 && D_0034EEF8[end - 1] != '/') {
-            libc__strcat(D_0034EEF8, "/");
+    libc__strcpy_newlib_(currentdirectory, path);
+    if (currentdirectory[0xFF] == 0) {
+        int end = func_002FD260(currentdirectory);
+        if (end > 0 && currentdirectory[end - 1] != '/') {
+            libc__strcat(currentdirectory, "/");
         }
     }
 }
@@ -589,7 +589,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_getcurrentpath);
 // Copies the current directory (at most 0x100 characters).
 void FILESYS_getcurrentpath(char* dest)
 {
-    strncpy(dest, D_0034EEF8, 0x100);
+    strncpy(dest, currentdirectory, 0x100);
 }
 #endif
 
@@ -605,33 +605,33 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 void iFILESYS_ExecCommand(FILEOPERATION_def* command)
 {
     FILEOPERATION_def* prev;
-    MUTEX_lock(&D_0034EEC0.mutex);
+    MUTEX_lock(&gFileDevice.mutex);
     if (command != 0) {
         prev = 0;
-        for (command->next = D_0034EEC0.opqhead; command->next != 0 && command->priority >= command->next->priority;
+        for (command->next = gFileDevice.opqhead; command->next != 0 && command->priority >= command->next->priority;
              command->next = prev->next) {
             prev = command->next;
         }
         if (prev != 0) {
             prev->next = command;
         } else {
-            D_0034EEC0.opqhead = command;
+            gFileDevice.opqhead = command;
         }
-        D_0034EEC0.numopsqueued++;
+        gFileDevice.numopsqueued++;
     }
-    if (D_0034EEC0.exec != 0 || D_0034EEC0.waitlevel != 0) {
-        MUTEX_unlock(&D_0034EEC0.mutex);
+    if (gFileDevice.exec != 0 || gFileDevice.waitlevel != 0) {
+        MUTEX_unlock(&gFileDevice.mutex);
         return;
     }
-    command = D_0034EEC0.opqhead;
-    if (command != 0 && command->priority <= D_0034EEC0.minpriority) {
-        D_0034EEC0.opqhead = command->next;
-        D_0034EEC0.numopsqueued--;
+    command = gFileDevice.opqhead;
+    if (command != 0 && command->priority <= gFileDevice.minpriority) {
+        gFileDevice.opqhead = command->next;
+        gFileDevice.numopsqueued--;
     } else {
         command = 0;
     }
-    D_0034EEC0.exec = command;
-    MUTEX_unlock(&D_0034EEC0.mutex);
+    gFileDevice.exec = command;
+    MUTEX_unlock(&gFileDevice.mutex);
     if (command == 0) {
         return;
     }
@@ -680,7 +680,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
             }
         }
         if (!found && (type & 6)) {
-            big = D_0034EEC0.bigfilelist;
+            big = gFileDevice.bigfilelist;
             while (big != 0 && !found) {
                 if ((type & 4) && libc__strcmp(big->handle->name, bigName) != 0) {
                     big = big->next;
@@ -749,20 +749,20 @@ void iFILESYS_CommandCompleteCallback(int success)
 {
     FILEOPERATION_def* fop;
 
-    D_0034EEC0.waitlevel++;
-    fop = const_cast<FILEOPERATION_def*>(D_0034EEC0.exec);
+    gFileDevice.waitlevel++;
+    fop = const_cast<FILEOPERATION_def*>(gFileDevice.exec);
     if (fop != 0) {
         if (fop->cancelled) {
             fop->status = -1;
         } else {
             fop->status = success ? 1 : -2;
         }
-        D_0034EEC0.exec = 0;
+        gFileDevice.exec = 0;
         if (fop->callback != 0) {
             fop->callback(fop->op.id, fop->status, fop->userdata);
         }
-        D_0034EEC0.waitlevel--;
-        if (D_0034EEC0.waitlevel == 0) {
+        gFileDevice.waitlevel--;
+        if (gFileDevice.waitlevel == 0) {
             iFILESYS_ExecCommand(0);
         }
     }
@@ -818,7 +818,7 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
         return found;
     }
     if (type & 6) {
-        big = D_0034EEC0.bigfilelist;
+        big = gFileDevice.bigfilelist;
         while (big != 0 && !found) {
             if ((type & 4) && libc__strcmp(big->handle->name, bigName) != 0) {
                 big = big->next;
@@ -846,24 +846,24 @@ FILEOPERATION_def* reserveop()
 {
     int i;
 
-    MUTEX_lock(&D_0034EEC0.mutex);
-    for (i = 0; i < D_0034EEC0.maxfileops; i++) {
-        if ((FILEOPTYPE)D_0034EEC0.oplist[i].op.sep.type == FOPTYPE_unused) {
-            D_0034EEC0.oplist[i].op.sep.type = FOPTYPE_used;
-            D_0034EEC0.oplist[i].op.sep.index = i;
-            D_0034EEC0.oplist[i].op.sep.count = D_003BB954++;
-            if (D_003BB954 > 0xFFFFF) {
-                D_003BB954 = 1;
+    MUTEX_lock(&gFileDevice.mutex);
+    for (i = 0; i < gFileDevice.maxfileops; i++) {
+        if ((FILEOPTYPE)gFileDevice.oplist[i].op.sep.type == FOPTYPE_unused) {
+            gFileDevice.oplist[i].op.sep.type = FOPTYPE_used;
+            gFileDevice.oplist[i].op.sep.index = i;
+            gFileDevice.oplist[i].op.sep.count = opcount++;
+            if (opcount > 0xFFFFF) {
+                opcount = 1;
             }
             break;
         }
     }
-    MUTEX_unlock(&D_0034EEC0.mutex);
-    if (i == D_0034EEC0.maxfileops) {
+    MUTEX_unlock(&gFileDevice.mutex);
+    if (i == gFileDevice.maxfileops) {
         for (;;) {
         }
     }
-    return &D_0034EEC0.oplist[i];
+    return &gFileDevice.oplist[i];
 }
 #endif
 
@@ -872,9 +872,9 @@ INCLUDE_ASM("realcore/file/ps2/filesys", freeop__FP17FILEOPERATION_def);
 // Clears the operation so it can be reserved again (reserveop).
 void freeop(FILEOPERATION_def* op)
 {
-    MUTEX_lock(&D_0034EEC0.mutex);
+    MUTEX_lock(&gFileDevice.mutex);
     MEM_fill(op, 0, sizeof(FILEOPERATION_def));
-    MUTEX_unlock(&D_0034EEC0.mutex);
+    MUTEX_unlock(&gFileDevice.mutex);
 }
 #endif
 
@@ -885,19 +885,19 @@ HANDLE_def* reservehandle()
 {
     int i;
 
-    MUTEX_lock(&D_0034EEC0.mutex);
-    for (i = 0; i < D_0034EEC0.maxopen; i++) {
-        if (reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i].info.fh == 0) {
-            reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i].info.fh = 1;
+    MUTEX_lock(&gFileDevice.mutex);
+    for (i = 0; i < gFileDevice.maxopen; i++) {
+        if (reinterpret_cast<HANDLE_def*>(gFileDevice.handlelist)[i].info.fh == 0) {
+            reinterpret_cast<HANDLE_def*>(gFileDevice.handlelist)[i].info.fh = 1;
             break;
         }
     }
-    MUTEX_unlock(&D_0034EEC0.mutex);
-    if (i == D_0034EEC0.maxopen) {
+    MUTEX_unlock(&gFileDevice.mutex);
+    if (i == gFileDevice.maxopen) {
         for (;;) {
         }
     }
-    return &reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i];
+    return &reinterpret_cast<HANDLE_def*>(gFileDevice.handlelist)[i];
 }
 #endif
 
@@ -906,9 +906,9 @@ INCLUDE_ASM("realcore/file/ps2/filesys", freehandle__FP10HANDLE_def);
 // Returns a handle to the pool by clearing it.
 void freehandle(HANDLE_def* handle)
 {
-    MUTEX_lock(&D_0034EEC0.mutex);
+    MUTEX_lock(&gFileDevice.mutex);
     MEM_fill(handle, 0, sizeof(HANDLE_def));
-    MUTEX_unlock(&D_0034EEC0.mutex);
+    MUTEX_unlock(&gFileDevice.mutex);
 }
 #endif
 
@@ -925,4 +925,4 @@ void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "filesys_state.h"
 
-FILE_FILEDEVICE D_0034EEC0 = { 0 };
+FILE_FILEDEVICE gFileDevice = { 0 };

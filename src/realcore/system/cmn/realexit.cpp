@@ -4,7 +4,7 @@
 #include "realthread.h"
 #include "eeasm.h"
 
-extern void (*D_0034F4F8[64])(void);
+extern void (*exitfunctions[64])(void);
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
@@ -14,10 +14,10 @@ void REAL_restore(void)
     int i;
 
     for (i = 63; i >= 0; i--) {
-        if (D_0034F4F8[i] != 0) {
-            D_0034F4F8[i]();
+        if (exitfunctions[i] != 0) {
+            exitfunctions[i]();
         }
-        D_0034F4F8[i] = 0;
+        exitfunctions[i] = 0;
     }
 }
 #endif
@@ -38,13 +38,13 @@ void REAL_addexit(void (*func)(void))
     int i;
 
     for (i = 0; i < 64; i++) {
-        if (D_0034F4F8[i] == func) {
+        if (exitfunctions[i] == func) {
             return;
         }
     }
     for (i = 0; i < 64; i++) {
-        if (D_0034F4F8[i] == 0) {
-            D_0034F4F8[i] = func;
+        if (exitfunctions[i] == 0) {
+            exitfunctions[i] = func;
             break;
         }
     }
@@ -58,8 +58,8 @@ void REAL_removeexit(void (*func)(void))
     int i;
 
     for (i = 0; i < 64; i++) {
-        if (D_0034F4F8[i] == func) {
-            D_0034F4F8[i] = 0;
+        if (exitfunctions[i] == func) {
+            exitfunctions[i] = 0;
             break;
         }
     }
@@ -68,4 +68,4 @@ void REAL_removeexit(void (*func)(void))
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-void (*D_0034F4F8[64])(void) = { 0 };
+void (*exitfunctions[64])(void) = { 0 };

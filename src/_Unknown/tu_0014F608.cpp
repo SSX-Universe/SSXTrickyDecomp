@@ -29,9 +29,9 @@ tOverlapPool::~tOverlapPool()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F720__12tOverlapPool);
+INCLUDE_ASM("_Unknown/tu_0014F608", allocate__12tOverlapPool);
 #ifdef SKIP_ASM
-cBroadPhasePair* tOverlapPool::func_0014F720()
+cBroadPhasePair* tOverlapPool::allocate()
 {
     cBroadPhasePair* item = Free;
     Used++;
@@ -40,9 +40,9 @@ cBroadPhasePair* tOverlapPool::func_0014F720()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F740__12tOverlapPoolP15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_0014F608", free__12tOverlapPoolP15cBroadPhasePair);
 #ifdef SKIP_ASM
-void tOverlapPool::func_0014F740(cBroadPhasePair* item)
+void tOverlapPool::free(cBroadPhasePair* item)
 {
     Used--;
     item->NextActive = Free;
@@ -50,25 +50,25 @@ void tOverlapPool::func_0014F740(cBroadPhasePair* item)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F760__12tOverlapPooli);
+INCLUDE_ASM("_Unknown/tu_0014F608", getPair__12tOverlapPooli);
 #ifdef SKIP_ASM
-cBroadPhasePair* tOverlapPool::func_0014F760(int index)
+cBroadPhasePair* tOverlapPool::getPair(int index)
 {
     return &Items[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F770__12tOverlapPoolP15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_0014F608", getIndex__12tOverlapPoolP15cBroadPhasePair);
 #ifdef SKIP_ASM
-int tOverlapPool::func_0014F770(cBroadPhasePair* item)
+int tOverlapPool::getIndex(cBroadPhasePair* item)
 {
     return item - Items;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F780__12tOverlapListP15tBroadPhaseEdge);
+INCLUDE_ASM("_Unknown/tu_0014F608", addLast__12tOverlapListP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
-void tOverlapList::func_0014F780(tBroadPhaseEdge* item)
+void tOverlapList::addLast(tBroadPhaseEdge* item)
 {
     if (Last) {
         Last->Next = item;
@@ -81,9 +81,9 @@ void tOverlapList::func_0014F780(tBroadPhaseEdge* item)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F7A8__12tOverlapListP15tBroadPhaseEdge);
+INCLUDE_ASM("_Unknown/tu_0014F608", remove__12tOverlapListP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
-void tOverlapList::func_0014F7A8(tBroadPhaseEdge* item)
+void tOverlapList::remove(tBroadPhaseEdge* item)
 {
     if (item->Previous) {
         item->Previous->Next = item->Next;
@@ -98,9 +98,9 @@ void tOverlapList::func_0014F7A8(tBroadPhaseEdge* item)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F7E0__12tOverlapListP15tBroadPhaseEdge);
+INCLUDE_ASM("_Unknown/tu_0014F608", swapWithNext__12tOverlapListP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
-void tOverlapList::func_0014F7E0(tBroadPhaseEdge* item)
+void tOverlapList::swapWithNext(tBroadPhaseEdge* item)
 {
     tBroadPhaseEdge* next = item->Next;
     if (next->Next) {
@@ -143,17 +143,17 @@ tOverlapIndexPool::~tOverlapIndexPool()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F920__17tOverlapIndexPool);
+INCLUDE_ASM("_Unknown/tu_0014F608", allocate__17tOverlapIndexPool);
 #ifdef SKIP_ASM
-int tOverlapIndexPool::func_0014F920()
+int tOverlapIndexPool::allocate()
 {
     return Indices[Used++];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", func_0014F940__17tOverlapIndexPooli);
+INCLUDE_ASM("_Unknown/tu_0014F608", free__17tOverlapIndexPooli);
 #ifdef SKIP_ASM
-void tOverlapIndexPool::func_0014F940(int index)
+void tOverlapIndexPool::free(int index)
 {
     Indices[--Used] = index;
 }

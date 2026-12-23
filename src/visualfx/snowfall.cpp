@@ -32,13 +32,17 @@ class cSnowFallMan : public cBxObjNode {
 public:
     cSnowFallMan(int bucket);
     virtual void update();
-    virtual void func_0017DF00();
-    void func_001C8EC8();
-    void func_001C90C8(float alpha);
+    virtual void render();
+    // Descriptive name: Sets up the eight cells of the snowfall.
+    void initCells();
+    // Descriptive name: Sets the alpha of the snowfall.
+    void setAlpha(float alpha);
     void func_001C90D0(float density);
-    void func_001C9130(float size);
+    // Descriptive name: Sets the size of a snowfall cell.
+    void setCellSize(float size);
     void func_001C91C0(float first, float second);
-    void func_001C9208(const t4Vector& velocity);
+    // Descriptive name: Sets the velocity of the snowfall.
+    void setVelocity(const t4Vector& velocity);
     void func_001C9218();
     void func_001C9310(const t4Vector& corner, tSnowBoxData* cell);
     void func_001C9388(const t4Vector& centre, int x, int y, int z, int depth, int inside);
@@ -65,13 +69,13 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
     CellSize = 350.0f;
     Unknown4BC = 2.0f;
     Unknown4C0 = 3.0f;
-    func_001C8EC8();
+    initCells();
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C8EC8__12cSnowFallMan);
+INCLUDE_ASM("visualfx/snowfall", initCells__12cSnowFallMan);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C8EC8()
+void cSnowFallMan::initCells()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
     tSnowBoxData* cell = &Cells[0][0][0];
@@ -93,9 +97,9 @@ void cSnowFallMan::func_001C8EC8()
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C90C8__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setAlpha__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C90C8(float alpha)
+void cSnowFallMan::setAlpha(float alpha)
 {
     Alpha = alpha;
 }
@@ -114,9 +118,9 @@ void cSnowFallMan::func_001C90D0(float density)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C9130__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setCellSize__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C9130(float size)
+void cSnowFallMan::setCellSize(float size)
 {
     CellSize = size;
     tSnowBoxData* cell = &Cells[0][0][0];
@@ -143,9 +147,9 @@ void cSnowFallMan::func_001C91C0(float first, float second)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C9208__12cSnowFallManRC8t4Vector);
+INCLUDE_ASM("visualfx/snowfall", setVelocity__12cSnowFallManRC8t4Vector);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C9208(const t4Vector& velocity)
+void cSnowFallMan::setVelocity(const t4Vector& velocity)
 {
     Velocity = velocity;
 }
@@ -182,7 +186,7 @@ void cSnowFallMan::func_001C9310(const t4Vector& corner, tSnowBoxData* cell)
     if (cell->Count) {
         t4Vector origin = corner - t4Vector(CellSize, CellSize, CellSize, 0.0f);
         cell->Origin = origin;
-        D_00337C58->Unknown724->RenderSnowBoxFlakes(*cell);
+        cAppMan::TheAppMan->Unknown724->RenderSnowBoxFlakes(*cell);
     }
 }
 #endif
@@ -204,7 +208,7 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
         float half = CellSize * 0.5f;
         t4Vector corner = centre - t4Vector(half, half, half, 0.0f);
         tSnowBoxData* cell = &Cells[wrapIndex(x, 2)][wrapIndex(y, 2)][wrapIndex(z, 2)];
-        cGame* game = D_00337C58->Unknown730;
+        cGame* game = cAppMan::TheAppMan->Unknown730;
         tGameView* view = &game->Views[game->CurrentView];
         float distance = ~(corner - view->View.Position);
         float limit = CellSize * 7.0f;
@@ -231,7 +235,7 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
             if (!seen) {
                 t4Vector min = part - extent;
                 t4Vector max = part + extent;
-                int clip = D_00337C58->Unknown724->func_001E1B10(min, max);
+                int clip = cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max);
                 seen = 1;
                 if (clip == 1) {
                     continue;
@@ -247,20 +251,20 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_0017DF00__12cSnowFallMan);
+INCLUDE_ASM("visualfx/snowfall", render__12cSnowFallMan);
 #ifdef SKIP_ASM
 // Draws the snow around the current view.
-void cSnowFallMan::func_0017DF00()
+void cSnowFallMan::render()
 {
-    if (!D_00337C58->Unknown730->Unknown74) {
+    if (!cAppMan::TheAppMan->Unknown730->Unknown74) {
         return;
     }
-    tGameView* view = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView];
+    tGameView* view = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
     float density = view->Unknown14->Unknown18;
     if (density != Density) {
         func_001C90D0(density);
     }
-    cAIUnknownView* eye = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView].View;
+    cAIUnknownView* eye = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView].View;
     t4Vector position = eye->Position - Offset;
     // The cell the view is in, rounded to the nearest. Not fFloor: retail keeps one register for each of the two floats.
     float cell = position.Vector.X / CellSize + 0.5f;
@@ -281,16 +285,16 @@ void cSnowFallMan::func_0017DF00()
         whole -= 1.0f;
     }
     int z = static_cast<int>(whole);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(0, 0, 0.08f);
-    graphics->func_001E9418(5);
-    graphics->SetTexture(D_00337C58->Unknown30->Textures[19], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(0, 0, 0.08f);
+    graphics->SetBlendMode(5);
+    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[19], 0);
     t4Vector centre = Offset + CellSize * t4Vector(x, y, z, 0.0f);
     func_001C9388(centre, x, y, z, 0, 0);
-    graphics->func_001E9418(3);
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
+    graphics->SetBlendMode(3);
+    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetDepthMask(0);
 }
 #endif
 

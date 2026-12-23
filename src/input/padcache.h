@@ -12,32 +12,48 @@ class cPadDevice {
 public:
     cPadDevice();
     virtual ~cPadDevice();
-    virtual int func_0017AA68(int button); // whether a button reports pressure
-    virtual float func_0017AA70(int button); // how hard a button is pressed (0 to 1)
-    virtual void func_0017AA58(int on, int frames); // runs the small motor
-    virtual void func_0017AA60(int frames, float strength); // runs the large motor
-    virtual void func_0017AA90(int on); // turns the motors on or off
-    virtual void func_0017AA88(tPadDeviceState* out);
-    virtual void func_0017AA80(tPadDeviceState* in);
+    // Descriptive name: whether the pad says how hard this button is pressed.
+    virtual int hasPressure(int button); // whether a button reports pressure
+    // Descriptive name: how hard a button is pressed, from 0 to 1.
+    virtual float getPressure(int button); // how hard a button is pressed (0 to 1)
+    // Descriptive name: runs the pad's small motor for a number of frames.
+    virtual void setSmallMotor(int on, int frames); // runs the small motor
+    // Descriptive name: runs the pad's large motor for a number of frames.
+    virtual void setLargeMotor(int frames, float strength); // runs the large motor
+    // Descriptive name: turns the pad's motors on or off.
+    virtual void setMotorsOn(int on); // turns the motors on or off
+    // Descriptive name: copies the buttons and sticks out.
+    virtual void getState(tPadDeviceState* out);
+    // Descriptive name: copies the buttons and sticks in.
+    virtual void setState(tPadDeviceState* in);
     virtual int GetInputBufferSize() = 0;
     virtual void Read(void* buffer) = 0;
     virtual void ConvertToBxFormat(void* buffer) = 0;
 
-    void func_0017A958();
-    void func_0017AA98(int value);
-    void func_0017AAA0();
-    void func_0017AAB8(int mask);
-    void func_0017AAD0();
-    int func_0017AAD8();
+    // Descriptive name: turns the buttons held into a key that repeats while it is held.
+    void updateKey();
+    // Descriptive name: sets whether a held key repeats.
+    void setKeyRepeat(int value);
+    // Descriptive name: makes no button count as just pressed, and forgets the key.
+    void clearPressed();
+    // Descriptive name: makes the buttons of a mask not count as just pressed.
+    void clearPressedButtons(int mask);
+    // Descriptive name: forgets the present key.
+    void clearKey();
+    // Descriptive name: the present key.
+    int getKey();
     float func_0017AAE0();
     float func_0017AAE8();
     float func_0017AAF0();
     float func_0017AAF8();
     float func_0017AB00();
     float func_0017AB08();
-    int func_0017AB10();
-    int func_0017AB28();
-    int func_0017AB40();
+    // Descriptive name: the buttons that just went up.
+    int getReleased();
+    // Descriptive name: the buttons that just went down.
+    int getPressed();
+    // Descriptive name: the buttons held.
+    int getHeld();
     int func_0017AB48();
     int func_0017AB50();
 
@@ -87,13 +103,20 @@ class cPS2Device : public cPadDevice {
 public:
     cPS2Device(int port, int slot, int a, int b);
     virtual ~cPS2Device();
-    virtual int func_0017AA68(int button);
-    virtual float func_0017AA70(int button);
-    virtual void func_0017AA58(int on, int frames);
-    virtual void func_0017AA60(int frames, float strength);
-    virtual void func_0017AA90(int on);
-    virtual void func_0017AA88(tPadDeviceState* out);
-    virtual void func_0017AA80(tPadDeviceState* in);
+    // Descriptive name: whether the pad says how hard this button is pressed.
+    virtual int hasPressure(int button);
+    // Descriptive name: how hard a button is pressed, from 0 to 1.
+    virtual float getPressure(int button);
+    // Descriptive name: runs the pad's small motor for a number of frames.
+    virtual void setSmallMotor(int on, int frames);
+    // Descriptive name: runs the pad's large motor for a number of frames.
+    virtual void setLargeMotor(int frames, float strength);
+    // Descriptive name: turns the pad's motors on or off.
+    virtual void setMotorsOn(int on);
+    // Descriptive name: copies the buttons and sticks out.
+    virtual void getState(tPadDeviceState* out);
+    // Descriptive name: copies the buttons and sticks in.
+    virtual void setState(tPadDeviceState* in);
     virtual int GetInputBufferSize();
     virtual void Read(void* buffer);
     virtual void ConvertToBxFormat(void* buffer);
@@ -104,13 +127,17 @@ public:
     /* 0x40 */ int Slot;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48; // 1 after construction; the motor setters do nothing while it is 0
-    /* 0x4C */ bool Unknown4C; // the buttons report pressure
-    /* 0x50 */ bool Unknown50; // a DualShock 2
-    /* 0x54 */ int Unknown54; // the motors are set up
+    // Descriptive name: Whether the buttons report pressure.
+    /* 0x4C */ bool HasPressure; // the buttons report pressure
+    // Descriptive name: Whether the pad is a DualShock 2.
+    /* 0x50 */ bool IsDualShock2; // a DualShock 2
+    // Descriptive name: Set once the motors are set up.
+    /* 0x54 */ int MotorsReady; // the motors are set up
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int State; // descriptive name: the setup state machine's state (0 = port closed)
-    /* 0x64 */ int Unknown64; // reads since the last request was done
+    // Descriptive name: How often the pad was read since the last request was done.
+    /* 0x64 */ int ReadsSinceRequest; // reads since the last request was done
     /* 0x68 */ unsigned char Buttons[0x10]; // descriptive name: one byte per button
     /* 0x78 */ unsigned char SmallMotor; // descriptive name
     /* 0x79 */ unsigned char LargeMotor; // descriptive name
@@ -131,9 +158,11 @@ public:
     void ReadPads();
     int GetInputs();
     cPadDevice* GetPad(int pad);
-    int func_0017A840(int* pad);
-    int func_0017A898(int pad);
-    void func_0017A8B0();
+    // Descriptive name: the first key pressed on any pad, and which pad.
+    int findKey(int* pad);
+    // Descriptive name: a pad's present key.
+    int getKey(int pad);
+    void clearAllVibrations();
 
     /* 0x00 */ char* Buffer;
     /* 0x04 */ int InputSize; // bytes of one frame, summed over the pads

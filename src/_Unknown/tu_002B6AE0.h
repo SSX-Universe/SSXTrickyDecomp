@@ -16,14 +16,17 @@ public:
     {
     }
     ~cUnknown2B70C0();
-    void func_002B70C0(int count); // resizes the stack
-    void func_002B7118(); // removes the last value
-    void func_002B7178(); // removes every value
+    // Descriptive name: Changes the number of values on the stack.
+    void resize(int count); // resizes the stack
+    // Descriptive name: Removes the last value.
+    void pop(); // removes the last value
+    // Descriptive name: Removes every value.
+    void clear(); // removes every value
     // Descriptive names: the comm drivers have these two in line at every place that reads or adds a value.
     bool top() { return *Last; }
     void push(bool value)
     {
-        func_002B70C0(Count + 1);
+        resize(Count + 1);
         *Last = value;
     }
 
@@ -75,8 +78,10 @@ public:
     virtual int unknownSlot13(int value);
     virtual void unknownSlot14(const CString& name, const CString& value);
     virtual CString* unknownSlot15(const CString& name);
-    cUnknown2B70C0* func_002B6E60();
-    cUnknown2B70C0* func_002B6E68();
+    // Descriptive name: Returns the stack of answers.
+    cUnknown2B70C0* getAnswers();
+    // Descriptive name: Returns the stack that tells which answers have come.
+    cUnknown2B70C0* getAnswered();
 
     /* 0x00 */ cUnknown2B70C0 Unknown00; // whether the answer has come, for each slot 6 call under way
     /* 0x0C */ cUnknown2B70C0 Unknown0C; // the answers

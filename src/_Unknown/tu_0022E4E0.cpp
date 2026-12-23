@@ -3,9 +3,9 @@
 #include "spch_internal.h"
 #include "string.h"
 
-INCLUDE_ASM("_Unknown/tu_0022E4E0", func_0022E4E0__FRCiT0T0);
+INCLUDE_ASM("_Unknown/tu_0022E4E0", AddSpeechEvent0__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_0022E4E0(const int& a, const int& b, const int& c)
+int AddSpeechEvent0(const int& a, const int& b, const int& c)
 {
     int event[20];
     memset(event, 0, sizeof(event));

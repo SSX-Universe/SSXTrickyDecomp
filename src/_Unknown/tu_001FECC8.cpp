@@ -17,9 +17,9 @@ cAIUnknown72C::cAIUnknown72C()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FECE8__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", update__13cAIUnknown72C);
 #ifdef SKIP_ASM
-void cAIUnknown72C::func_001FECE8()
+void cAIUnknown72C::update()
 {
     if (!Active) {
         return;
@@ -43,7 +43,7 @@ void cAIUnknown72C::func_001FECE8()
             Format.mfXAspectAdjust += part * XAspect.Delta;
             Format.mfYAspectAdjust += part * YAspect.Delta;
         }
-        D_00337C58->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
         break;
     case 1:
         Format = OldFormat;
@@ -63,7 +63,7 @@ void cAIUnknown72C::func_001FECE8()
             Format.mfXAspectAdjust -= part * XAspect.Delta;
             Format.mfYAspectAdjust -= part * YAspect.Delta;
         }
-        D_00337C58->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
         break;
     case 2:
         switch (Phase) {
@@ -100,33 +100,33 @@ void cAIUnknown72C::func_001FECE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF000__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", renderFade__13cAIUnknown72C);
 #ifdef SKIP_ASM
-void cAIUnknown72C::func_001FF000()
+void cAIUnknown72C::renderFade()
 {
     if (Active && Type == 2) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->PushView();
-        graphics->func_001E9698();
+        graphics->PushDrawState();
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->func_001E9458(0x13);
-        graphics->func_001E94E8(1);
-        graphics->func_001E9478(2, 0, 0.08f);
-        graphics->func_001E9418(Unknown78);
+        graphics->SetDrawLayer(0x13);
+        graphics->SetDepthMask(1);
+        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetBlendMode(Unknown78);
         graphics->SetTexture(-1, 0);
         D_00337FE8.func_0018DF60(Colour, Alpha);
-        D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
-        graphics->func_001E9670();
+        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        graphics->PopDrawState();
         graphics->PopView();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF2B0__FP13cAIUnknown72Cf);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startSqueeze__FP13cAIUnknown72Cf);
 #ifdef SKIP_ASM
-void func_001FF2B0(cAIUnknown72C* obj, float value)
+void startSqueeze(cAIUnknown72C* obj, float value)
 {
     int restoring = 0;
     if (obj->Squeezed) {
@@ -136,7 +136,7 @@ void func_001FF2B0(cAIUnknown72C* obj, float value)
         restoring = 1;
     }
     if (obj->Active && !restoring) {
-        obj->func_001FF6A0();
+        obj->stop();
     }
     obj->InTime = value;
     obj->Phase = 0;
@@ -145,7 +145,7 @@ void func_001FF2B0(cAIUnknown72C* obj, float value)
     obj->Squeezed = 1;
     obj->Time = 0.0f;
     if (!restoring) {
-        obj->OldFormat = D_00337C58->Unknown724->GetTVDisplayFormat();
+        obj->OldFormat = cAppMan::TheAppMan->Unknown724->GetTVDisplayFormat();
         obj->Format = obj->OldFormat;
     }
     switch (obj->OldFormat.mDisplayFormat) {
@@ -194,7 +194,7 @@ void cAIUnknown72C::func_001FF4C8(float value)
         if (Type == 2) {
             return;
         }
-        func_001FF6A0();
+        stop();
     }
     Type = 1;
     Phase = 2;
@@ -221,26 +221,26 @@ void cAIUnknown72C::func_001FF590()
         tTVDisplayFormat format = OldFormat;
         format.mfTVYOffset = 0.0f;
         format.mfTVYScale = 1.0f;
-        D_00337C58->Unknown724->SetTVDisplayFormat(format);
+        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(format);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF608__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", applyDisplayFormat__13cAIUnknown72C);
 #ifdef SKIP_ASM
 // Sets the squeezed picture again.
-void cAIUnknown72C::func_001FF608()
+void cAIUnknown72C::applyDisplayFormat()
 {
     if (Squeezed) {
-        D_00337C58->Unknown724->SetTVDisplayFormat(Format);
+        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(Format);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF648__FP13cAIUnknown72CRC4tRGBfffi);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startFade__FP13cAIUnknown72CRC4tRGBfffi);
 #ifdef SKIP_ASM
 // Starts a fade to a colour, unless something runs.
-void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
+void startFade(cAIUnknown72C* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
 {
     if (!obj->Active) {
         obj->Type = 2;
@@ -263,9 +263,9 @@ void func_001FF698()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF6A0__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", stop__13cAIUnknown72C);
 #ifdef SKIP_ASM
-void cAIUnknown72C::func_001FF6A0()
+void cAIUnknown72C::stop()
 {
     switch (Type) {
     case 0:

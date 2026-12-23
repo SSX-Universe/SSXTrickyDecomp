@@ -10,7 +10,7 @@ INCLUDE_ASM("mem/resize", MEM_tailsize);
 #ifdef SKIP_ASM
 int MEM_tailsize(int type)
 {
-    return D_0034EFF8[type & 15]->infosize;
+    return memclass[type & 15]->infosize;
 }
 #endif
 
@@ -51,7 +51,7 @@ void* _MEM_resize(void* data, int size)
 {
     MEMBLOCK* block = static_cast<MEMBLOCK*>(data) - 1;
     int type = block->type;
-    MEMCLASS* mem = D_0034EFF8[type & 0xF];
+    MEMCLASS* mem = memclass[type & 0xF];
 
     if (mem->mutex) {
         func_002CF4D0(mem->mutex);

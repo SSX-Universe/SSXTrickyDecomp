@@ -10,7 +10,7 @@ INCLUDE_ASM("lib/path/pathdebug", PATHI_error);
 // Stops the game; the message isn't printed in this build.
 void PATHI_error(const char*, ...)
 {
-    D_003495D3 = 'B';
+    pflock = 'B';
     func_002F5450(0);
 }
 #endif

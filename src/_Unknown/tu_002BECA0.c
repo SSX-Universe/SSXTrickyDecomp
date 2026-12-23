@@ -11,7 +11,7 @@
 // Descriptive name: a node of the selected project's map (the same steps are inlined all over the unit).
 static inline PATHFINDNODE* getNode(int node)
 {
-    return (PATHFINDNODE*)((int*)D_003495C8->Map + D_003495C8->NodeOffsets[node]);
+    return (PATHFINDNODE*)((int*)pfstate->Map + pfstate->NodeOffsets[node]);
 }
 #endif
 
@@ -20,21 +20,21 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATHI_init);
 int PATHI_init(void)
 {
     int i;
-    if (D_003495D3 >= 0) {
+    if (pflock >= 0) {
         return -0x12;
     }
     for (i = 0; i < 4; i++) {
         int j;
-        D_003495E0[i].Map = 0;
+        pfstates[i].Map = 0;
         for (j = 0; j < 24; j++) {
-            D_003495E0[i].Tracks[j] = 0;
+            pfstates[i].Tracks[j] = 0;
         }
     }
-    D_003495D0 = 1;
-    D_003495D3 = -1;
-    D_003495C8 = 0;
-    D_003495D1 = 0;
-    *D_00349D30 = 'P';
+    inited = 1;
+    pflock = -1;
+    pfstate = 0;
+    paused = 0;
+    *pathlibauthor = 'P';
     return 0;
 }
 #endif
@@ -44,13 +44,13 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATHI_switchproject);
 // Selects a project if it is loaded. Returns its number, or -1.
 int PATHI_switchproject(int index)
 {
-    D_003495D3 = 0;
-    if ((unsigned int)index < 4 && D_003495E0[index].Map) {
-        D_003495C8 = &D_003495E0[index];
-        D_003495D3 = index;
+    pflock = 0;
+    if ((unsigned int)index < 4 && pfstates[index].Map) {
+        pfstate = &pfstates[index];
+        pflock = index;
         return index;
     }
-    D_003495D3 = -1;
+    pflock = -1;
     return -1;
 }
 #endif
@@ -60,8 +60,8 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_shutdown);
 int PATH_shutdown(void)
 {
     PATH_destroy(-1);
-    D_003495D0 = 0;
-    D_003495D3 = -1;
+    inited = 0;
+    pflock = -1;
     return 0;
 }
 #endif
@@ -75,11 +75,11 @@ PATHTRACK* PATHI_gettrackptr(unsigned int trackhandle)
     unsigned int bits = trackhandle & 0x00FFFFFF;
     int i;
     for (i = 0; i < 4; i++) {
-        if ((0x1000000 << i) == group && D_003495E0[i].Map) {
+        if ((0x1000000 << i) == group && pfstates[i].Map) {
             int j;
             for (j = 0; j < 24; j++) {
                 if ((1 << j) == bits) {
-                    return D_003495E0[i].Tracks[j];
+                    return pfstates[i].Tracks[j];
                 }
             }
         }
@@ -96,10 +96,10 @@ int PATH_numtracks(unsigned int trackhandle)
     int count = 0;
     int i;
     for (i = 0; i < 4; i++) {
-        if ((trackhandle & (0x1000000 << i)) && D_003495E0[i].Map) {
+        if ((trackhandle & (0x1000000 << i)) && pfstates[i].Map) {
             int j;
             for (j = 0; j < 24; j++) {
-                if (D_003495E0[i].Tracks[j]) {
+                if (pfstates[i].Tracks[j]) {
                     count++;
                 }
             }
@@ -116,11 +116,11 @@ void func_002BEF08(int tracks)
 {
     int i;
     for (i = 0; i < 24; i++) {
-        PATHTRACK* track = D_003495C8->Tracks[i];
+        PATHTRACK* track = pfstate->Tracks[i];
         if (track && ((tracks >> i) & 1) && track->Levels[0].Node >= 0) {
             int volume = track->Levels[0].Level * track->Volume / 100;
             if (track->Levels[0].Flags & 0x40) {
-                func_00223AC0(track->Sound, volume, 500);
+                pathxSND_fade(track->Sound, volume, 500);
             } else {
                 func_00223B70(track->Sound, volume);
             }
@@ -136,12 +136,12 @@ int PATHI_sampleoffset(int index)
 {
     int result = 0;
     PATHFINDNODE* node;
-    if (index < 0 || index >= D_003495C8->Map->NumNodes) {
+    if (index < 0 || index >= pfstate->Map->NumNodes) {
         return 0;
     }
     node = getNode(index);
     if (node->Sample > 0) {
-        result = D_003495C8->StreamRecords[node->Sample - 1].ByteOffset;
+        result = pfstate->StreamRecords[node->Sample - 1].ByteOffset;
     }
     return result;
 }
@@ -156,7 +156,7 @@ short PATHI_nextnode(short node, unsigned char selector)
     short result = -1;
     PATHFINDNODE* record = getNode(node);
     PATHFINDBRANCH* branches = record->Branches;
-    PATHTRACK* track = D_003495C8->Tracks[record->Track];
+    PATHTRACK* track = pfstate->Tracks[record->Track];
     short i;
 
     if (track->LoopNode == node) {
@@ -184,13 +184,13 @@ short PATHI_enternode(short current, short target, unsigned char selector)
 {
     short index = PATHI_routenode(current, target);
     PATHFINDNODE* node = getNode(index);
-    PATHTRACK* track = D_003495C8->Tracks[node->Track];
+    PATHTRACK* track = pfstate->Tracks[node->Track];
 
     while (node->Sample <= 0) {
         if (node->Sample == 0) {
             track->NextNode = node;
-            if (D_003495CC) {
-                D_003495CC(D_003495D3, index);
+            if (songprogress) {
+                songprogress(pflock, index);
             }
         } else if (node->Sample == -1) {
             if (node->LoopCount && index != track->LoopNode) {
@@ -219,7 +219,7 @@ int PATHI_routenode(int index, int value)
     if (index < 0) {
         return value;
     }
-    project = D_003495C8;
+    project = pfstate;
     list = ((PATHFINDNODE*)((int*)project->Map + project->NodeOffsets[index]))->Route;
     if (!list) {
         return value;
@@ -245,19 +245,19 @@ short func_002BF320(short event, short track, PathLevel* level)
 {
     PATHFINDNODE* node = 0;
     int index;
-    if (D_003495C8->Tracks[track] && D_003495C8->Tracks[track]->Levels[0].Node >= 0) {
-        node = getNode(D_003495C8->Tracks[track]->Levels[0].Node);
+    if (pfstate->Tracks[track] && pfstate->Tracks[track]->Levels[0].Node >= 0) {
+        node = getNode(pfstate->Tracks[track]->Levels[0].Node);
     }
-    index = track * D_003495C8->Map->NumSections * D_003495C8->Map->NumEvents + event * D_003495C8->Map->NumSections;
+    index = track * pfstate->Map->NumSections * pfstate->Map->NumEvents + event * pfstate->Map->NumSections;
     for (track = 0; !node && track < 24; track++) {
-        if (D_003495C8->Tracks[track] && D_003495C8->Tracks[track]->Levels[0].Node >= 0) {
-            node = getNode(D_003495C8->Tracks[track]->Levels[0].Node);
+        if (pfstate->Tracks[track] && pfstate->Tracks[track]->Levels[0].Node >= 0) {
+            node = getNode(pfstate->Tracks[track]->Levels[0].Node);
         }
     }
     if (node) {
         index += node->Section & 0x7F;
     }
-    *level = D_003495C8->Levels[D_003495C8->EventLevels[index]];
+    *level = pfstate->Levels[pfstate->EventLevels[index]];
     if (level->Node >= 0) {
         node = getNode(level->Node);
         if (node->Section & 0x80) {
@@ -291,8 +291,8 @@ int func_002BF508(int index)
 {
     int part = 1;
     int result = 0;
-    short event = D_003495C8->Events[0].Id;
-    PATHTRACK* track = D_003495C8->Tracks[index];
+    short event = pfstate->Events[0].Id;
+    PATHTRACK* track = pfstate->Tracks[index];
     PATHFINDNODE* node;
     short target;
     PATHTRACK save = *track;
@@ -304,7 +304,7 @@ int func_002BF508(int index)
         target = -event - 1;
         node = getNode(target);
         track->Levels[0].Node = PATHI_enternode(track->Levels[0].Node, target, track->Controller);
-        result = PATHI_queuenode(track, D_003495C8->Events[0].Immediate);
+        result = PATHI_queuenode(track, pfstate->Events[0].Immediate);
         if (node->Sample == 0) {
             track->NextNode = node;
         }
@@ -343,29 +343,29 @@ int func_002BF508(int index)
             }
             if (target >= 0) {
                 node = getNode(target);
-                if (index != D_003495C8->MasterTrack) {
+                if (index != pfstate->MasterTrack) {
                     part = PATHI_calcwaitbeat(node, track->NextNode, &track->EndTime);
                 }
                 if (track->EndTime > 0) {
-                    track->EndTime += func_00223158();
-                    if (D_003495C8->Events[0].EndTime < track->EndTime) {
-                        D_003495C8->Events[0].EndTime = track->EndTime;
+                    track->EndTime += PATH_milliseconds();
+                    if (pfstate->Events[0].EndTime < track->EndTime) {
+                        pfstate->Events[0].EndTime = track->EndTime;
                     }
                 }
                 track->Levels[0].Node = target;
                 track->Part = part;
                 if (track->EndTime == 0) {
-                    result = PATHI_queuenode(track, D_003495C8->Events[0].Immediate);
+                    result = PATHI_queuenode(track, pfstate->Events[0].Immediate);
                 }
             } else {
                 if (track->Levels[0].Flags & 0x40) {
                     return -1;
                 }
                 if (old.Node >= 0) {
-                    if (D_003495C8->Events[0].Immediate) {
-                        func_00223C40(track->Sound);
-                    } else if (D_003495C8->Events[0].Time < D_003495C8->Events[0].EndTime) {
-                        D_003495C8->Events[0].Time = D_003495C8->Events[0].EndTime;
+                    if (pfstate->Events[0].Immediate) {
+                        pathxSND_stop(track->Sound);
+                    } else if (pfstate->Events[0].Time < pfstate->Events[0].EndTime) {
+                        pfstate->Events[0].Time = pfstate->Events[0].EndTime;
                         *track = save;
                         return -1;
                     }
@@ -376,7 +376,7 @@ int func_002BF508(int index)
             }
         }
     }
-    D_003495C8->Events[0].Tracks |= 1 << track->Track;
+    pfstate->Events[0].Tracks |= 1 << track->Track;
     if (result < 0) {
         if (level.Level < 0) {
             *track = save;
@@ -394,7 +394,7 @@ void func_002BFA78(short event)
 {
     int i;
     for (i = 0; i < 24; i++) {
-        PATHTRACK* track = D_003495C8->Tracks[i];
+        PATHTRACK* track = pfstate->Tracks[i];
         if (track && track->NextNode && event >= 0 && track->Event == event) {
             int volume = track->Levels[1].Level & 0x7F;
             func_00223B70(track->Sound, volume * track->Volume / 100);
@@ -424,7 +424,7 @@ void PATHI_seeknextnode(int index)
 {
     short next = -1;
     int part = 1;
-    PATHTRACK* track = D_003495C8->Tracks[index];
+    PATHTRACK* track = pfstate->Tracks[index];
     PATHTRACK save = *track;
     PATHFINDNODE* node = getNode(track->Levels[0].Node);
 
@@ -453,11 +453,11 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATHI_queuenode);
 int PATHI_queuenode(PATHTRACK* track, signed char purge)
 {
     int priority = 100;
-    int now = func_00223158();
+    int now = PATH_milliseconds();
     int part;
 
     if (track->Levels[0].Node >= 0) {
-        int left = func_002235A0(track->Sound);
+        int left = GetPathTimeRemaining(track->Sound);
         unsigned char volume;
         if (track->Latency >= 50) {
             if (left <= 0) {
@@ -472,7 +472,7 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
             track->Part = 1;
         }
         part = track->Part;
-        if (D_003495C8->Events[0].Tracks && left) {
+        if (pfstate->Events[0].Tracks && left) {
             volume = 0xFF;
         } else {
             volume = track->Levels[0].Level * track->Volume / 100;
@@ -481,7 +481,7 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
                                        track->Part, purge);
         if (track->Latency < 50) {
             PATHFINDNODE* node = getNode(track->Levels[0].Node);
-            track->PartLength = D_003495C8->StreamRecords[node->Sample - 1].Duration;
+            track->PartLength = pfstate->StreamRecords[node->Sample - 1].Duration;
             if (node->Bars) {
                 track->PartLength /= node->Bars;
             }
@@ -534,16 +534,16 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     signed char sync;
 
     *wait = 0;
-    if (D_003495C8->MasterTrack < 0) {
+    if (pfstate->MasterTrack < 0) {
         return 0;
     }
-    track = D_003495C8->Tracks[D_003495C8->MasterTrack];
+    track = pfstate->Tracks[pfstate->MasterTrack];
     if (!track->NextNode || !node->Sync) {
         return 0;
     }
     playing = getNode(track->Levels[0].Node);
-    record = D_003495C8->StreamRecords[playing->Sample - 1];
-    targetRecord = D_003495C8->StreamRecords[target->Sample - 1];
+    record = pfstate->StreamRecords[playing->Sample - 1];
+    targetRecord = pfstate->StreamRecords[target->Sample - 1];
     beat = record.Duration;
     if (playing->Bars) {
         beat /= playing->Bars * playing->Beats;
@@ -559,14 +559,14 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     }
     if (track->PartLength) {
         if (track->Part) {
-            int parts = ((PATHFINDNODE*)((int*)D_003495C8->Map +
-                                                        D_003495C8->NodeOffsets[track->Levels[0].Node]))->Bars -
+            int parts = ((PATHFINDNODE*)((int*)pfstate->Map +
+                                                        pfstate->NodeOffsets[track->Levels[0].Node]))->Bars -
                         (track->Part - 1);
             left += parts * track->PartLength;
         }
         position = record.Duration - left;
     }
-    targetTrack = D_003495C8->Tracks[target->Track];
+    targetTrack = pfstate->Tracks[target->Track];
     sync = node->Sync;
     position += targetTrack->Latency;
     if (sync == 0x7F) {
@@ -623,7 +623,7 @@ void PATHI_servicetask(void)
 {
     int now = 0;
 
-    if (D_003495D0 && !D_003495D1 && D_003495D3 < 0) {
+    if (inited && !paused && pflock < 0) {
         int i;
         for (i = 0; i < 4; i++) {
             PATHTRACK* track;
@@ -633,17 +633,17 @@ void PATHI_servicetask(void)
             if (PATHI_switchproject(i) < 0) {
                 continue;
             }
-            event = &D_003495C8->Events[0];
-            D_003495C8->MasterTrack = -1;
-            D_003495C8->MasterPosition = 0;
+            event = &pfstate->Events[0];
+            pfstate->MasterTrack = -1;
+            pfstate->MasterPosition = 0;
             // The master track: the playing track with the largest latency.
             for (j = 0; j < 24; j++) {
-                track = D_003495C8->Tracks[j];
+                track = pfstate->Tracks[j];
                 if (track && !track->Paused) {
                     valid = isValidTrack(track);
-                    if (valid && D_003495C8->MasterPosition < track->Latency) {
-                        D_003495C8->MasterPosition = track->Latency;
-                        D_003495C8->MasterTrack = j;
+                    if (valid && pfstate->MasterPosition < track->Latency) {
+                        pfstate->MasterPosition = track->Latency;
+                        pfstate->MasterTrack = j;
                     }
                 }
             }
@@ -652,17 +652,17 @@ void PATHI_servicetask(void)
                 int pending;
                 int left;
                 int waiting;
-                track = D_003495C8->Tracks[j];
+                track = pfstate->Tracks[j];
                 if (!track || track->Paused) {
                     continue;
                 }
-                now = func_00223158();
+                now = PATH_milliseconds();
                 end = now + track->Latency;
                 valid = isValidTrack(track);
                 pending = event->Tracks && ((event->Tracks >> j) & 1) == 0;
                 if (pending && (event->Immediate || event->Time)) {
                     int wait = timeUntil(event->Time, end);
-                    if (D_003495C8->ServiceStep >= wait) {
+                    if (pfstate->ServiceStep >= wait) {
                         if (func_002BF508(j) < 0) {
                             continue;
                         }
@@ -674,7 +674,7 @@ void PATHI_servicetask(void)
                 }
                 if (track->StartTime) {
                     if (now >= track->StartTime) {
-                        func_00223A90(track->Sound, 0);
+                        pathxSND_releasehold(track->Sound, 0);
                         track->StartTime = 0;
                     }
                     continue;
@@ -682,24 +682,24 @@ void PATHI_servicetask(void)
                 if (!func_002234E0(track->Sound)) {
                     continue;
                 }
-                left = func_002235A0(track->Sound);
+                left = GetPathTimeRemaining(track->Sound);
                 if (pending && !event->Immediate) {
                     int nodeLeft = left;
                     unsigned int due;
                     if (track->PartLength && track->Part) {
-                        int parts = ((PATHFINDNODE*)((int*)D_003495C8->Map +
-                                                                    D_003495C8->NodeOffsets[track->Levels[0].Node]))->Bars -
+                        int parts = ((PATHFINDNODE*)((int*)pfstate->Map +
+                                                                    pfstate->NodeOffsets[track->Levels[0].Node]))->Bars -
                                     (track->Part - 1);
                         nodeLeft = parts * track->PartLength + left;
                     }
                     due = now + nodeLeft;
-                    if (event->Track == j || due < event->Time || (event->Time == 0 && D_003495C8->MasterTrack == j)) {
+                    if (event->Track == j || due < event->Time || (event->Time == 0 && pfstate->MasterTrack == j)) {
                         event->Time = due;
                         event->Track = j;
                     }
                 }
                 if (track->EndTime > 0) {
-                    end += track->Latency >= 50 ? D_003495C8->ServiceStep : D_003495C8->ServiceStepB;
+                    end += track->Latency >= 50 ? pfstate->ServiceStep : pfstate->ServiceStepB;
                     waiting = end < track->EndTime;
                 } else {
                     waiting = track->Latency < left;
@@ -716,13 +716,13 @@ void PATHI_servicetask(void)
                 int k;
                 func_002BEF08(0xFFFFFF);
                 for (k = 0; k < 15; k++) {
-                    D_003495C8->Events[k] = D_003495C8->Events[k + 1];
+                    pfstate->Events[k] = pfstate->Events[k + 1];
                 }
-                D_003495C8->Events[15].Tracks = 0;
+                pfstate->Events[15].Tracks = 0;
             }
         }
-        D_003495C8 = 0;
-        D_003495D3 = -1;
+        pfstate = 0;
+        pflock = -1;
     }
 }
 #endif
@@ -732,7 +732,7 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATHI_servicetimer);
 // Queues the next node of the low-latency tracks, except where an event is due soon.
 void PATHI_servicetimer(void)
 {
-    if (D_003495D0 && !D_003495D1 && D_003495D3 < 0) {
+    if (inited && !paused && pflock < 0) {
         int i;
         for (i = 0; i < 4; i++) {
             PATHTRACK* track;
@@ -742,17 +742,17 @@ void PATHI_servicetimer(void)
             if (PATHI_switchproject(i) < 0) {
                 continue;
             }
-            event = &D_003495C8->Events[0];
-            D_003495C8->MasterTrack = -1;
-            D_003495C8->MasterPosition = 0;
+            event = &pfstate->Events[0];
+            pfstate->MasterTrack = -1;
+            pfstate->MasterPosition = 0;
             // The master track: the playing track with the largest latency.
             for (j = 0; j < 24; j++) {
-                track = D_003495C8->Tracks[j];
+                track = pfstate->Tracks[j];
                 if (track && !track->Paused) {
                     valid = isValidTrack(track);
-                    if (valid && D_003495C8->MasterPosition < track->Latency) {
-                        D_003495C8->MasterPosition = track->Latency;
-                        D_003495C8->MasterTrack = j;
+                    if (valid && pfstate->MasterPosition < track->Latency) {
+                        pfstate->MasterPosition = track->Latency;
+                        pfstate->MasterTrack = j;
                     }
                 }
             }
@@ -760,31 +760,31 @@ void PATHI_servicetimer(void)
                 int end;
                 int pending;
                 int left;
-                track = D_003495C8->Tracks[j];
+                track = pfstate->Tracks[j];
                 if (!track || track->Paused || track->Latency >= 50) {
                     continue;
                 }
-                end = func_00223158() + track->Latency;
+                end = PATH_milliseconds() + track->Latency;
                 valid = isValidTrack(track);
-                pending = D_003495C8->Events[0].Tracks && ((D_003495C8->Events[0].Tracks >> j) & 1) == 0;
+                pending = pfstate->Events[0].Tracks && ((pfstate->Events[0].Tracks >> j) & 1) == 0;
                 if (pending && (event->Immediate || event->Time)) {
                     int wait = timeUntil(event->Time, end);
-                    if (D_003495C8->ServiceStep >= wait) {
+                    if (pfstate->ServiceStep >= wait) {
                         continue;
                     }
                 }
                 if (!valid) {
                     continue;
                 }
-                left = func_002235A0(track->Sound);
+                left = GetPathTimeRemaining(track->Sound);
                 if (track->EndTime > 0 ? end < track->EndTime : track->Latency < left) {
                     continue;
                 }
                 PATHI_seeknextnode(j);
             }
         }
-        D_003495C8 = 0;
-        D_003495D3 = -1;
+        pfstate = 0;
+        pflock = -1;
     }
 }
 #endif
@@ -793,7 +793,7 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_version);
 #ifdef SKIP_ASM
 char* PATH_version(void)
 {
-    return D_00349D30;
+    return pathlibauthor;
 }
 #endif
 
@@ -801,7 +801,7 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", func_002C0AF8);
 #ifdef SKIP_ASM
 void func_002C0AF8(void (*callback)(int project, int node))
 {
-    D_003495CC = callback;
+    songprogress = callback;
 }
 #endif
 
@@ -816,22 +816,22 @@ int PATH_addmapfile(char* pmap)
     int result = -1;
     unsigned char project;
 
-    if (!D_003495D0) {
+    if (!inited) {
         PATHI_init();
     }
-    if (D_003495D3 >= 0) {
+    if (pflock >= 0) {
         return -0x12;
     }
     project = map->Project;
-    if (D_003495E0[project].Map == 0 && map->Magic == 0x50464478 && map->Version == 0x103) {
+    if (pfstates[project].Map == 0 && map->Magic == 0x50464478 && map->Version == 0x103) {
         PATHPROJECT* state;
         PathMapHeader* data;
         PATHFINDNODE* last;
         int size;
-        D_003495E0[project].Map = map;
+        pfstates[project].Map = map;
         PATHI_switchproject(project);
         result = project;
-        state = D_003495C8;
+        state = pfstate;
         data = state->Map;
         state->NodeOffsets = data->NodeOffsets;
         state->Nodes = (PATHFINDNODE*)(state->NodeOffsets + data->NumNodes);
@@ -850,8 +850,8 @@ int PATH_addmapfile(char* pmap)
         state->Events[1].Tracks = 0;
         state->DefaultController = 0;
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return result;
 }
 #endif
@@ -865,12 +865,12 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
 {
     int result = -1;
 
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return -0x12;
     }
     if (PATHI_switchproject(project) >= 0) {
         result = -0xD;
-        if (D_003495C8->Tracks[track] == 0) {
+        if (pfstate->Tracks[track] == 0) {
             PATHTRACK* self = (PATHTRACK*)mem;
             PathLevel level;
             int used;
@@ -892,9 +892,9 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             level.Flags = 0;
             level.Node = -1;
             self->Track = track;
-            self->Controller = D_003495C8->DefaultController;
+            self->Controller = pfstate->DefaultController;
             self->Paused = 0;
-            self->Volume = D_003495D2;
+            self->Volume = volscale;
             self->Latency = latency;
             self->NextNode = 0;
             self->NumRequests = requests;
@@ -926,14 +926,14 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                     *c = 0;
                 }
             }
-            D_003495C8->Tracks[track] = self;
+            pfstate->Tracks[track] = self;
             if (PATH_numtracks(0x0F000000) == 1) {
-                func_00223648((int (*)())PATHI_servicetask, PATHI_servicetimer,
+                pathxSND_create((int (*)())PATHI_servicetask, PATHI_servicetimer,
                               (void (*)())PATH_shutdown);
             }
             self->Sound = func_002231D8(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
             if (self->Sound < 0) {
-                D_003495C8->Tracks[track] = 0;
+                pfstate->Tracks[track] = 0;
                 result = self->Sound;
             } else {
                 self->Request = -1;
@@ -941,8 +941,8 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             }
         }
     }
-    D_003495D3 = -1;
-    D_003495C8 = 0;
+    pflock = -1;
+    pfstate = 0;
     return result;
 }
 #endif
@@ -964,17 +964,17 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_setprojectparms);
 void PATH_setprojectparms(unsigned int projects, int first, int second)
 {
     int i;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
-            D_003495C8->ServiceStep = first;
-            D_003495C8->ServiceStepB = second;
+            pfstate->ServiceStep = first;
+            pfstate->ServiceStepB = second;
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1045,7 +1045,7 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_control);
 // Sets the controller of every track of the projects a mask selects; only values below 0x80 are applied.
 int PATH_control(int tracks, unsigned int controller)
 {
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return -0x12;
     }
     if (controller < 0x80) {
@@ -1054,7 +1054,7 @@ int PATH_control(int tracks, unsigned int controller)
             if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
                 int j;
                 for (j = 0; j < 24; j++) {
-                    PATHTRACK* track = D_003495C8->Tracks[j];
+                    PATHTRACK* track = pfstate->Tracks[j];
                     if (track) {
                         track->Controller = controller;
                     }
@@ -1062,8 +1062,8 @@ int PATH_control(int tracks, unsigned int controller)
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return 0;
 }
 #endif
@@ -1077,12 +1077,12 @@ void PATH_clearallevents(int projects)
         if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 16; j++) {
-                D_003495C8->Events[j].Tracks = 0;
+                pfstate->Events[j].Tracks = 0;
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1097,15 +1097,15 @@ int PATH_numevents(unsigned int projects)
         if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 16; j++) {
-                if (D_003495C8->Events[j].Tracks) {
+                if (pfstate->Events[j].Tracks) {
                     count++;
                 }
             }
             break;
         }
     }
-    D_003495D3 = -1;
-    D_003495C8 = 0;
+    pflock = -1;
+    pfstate = 0;
     return count;
 }
 #endif
@@ -1119,17 +1119,17 @@ int func_002C1500(int projects, unsigned int* time)
     int i;
     for (i = 0; i < 4; i++) {
         if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
-            if (D_003495C8->Events[0].Tracks) {
+            if (pfstate->Events[0].Tracks) {
                 if (time) {
-                    *time = D_003495C8->Events[0].Time;
+                    *time = pfstate->Events[0].Time;
                 }
-                event = D_003495C8->Events[0].Id;
+                event = pfstate->Events[0].Id;
                 break;
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return event;
 }
 #endif
@@ -1144,12 +1144,12 @@ int PATH_event(int tracks, short eventID, int priority)
     int slot = 16;
     int project;
 
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return -0x12;
     }
     project = (eventID & 0xF00) >> 8;
     eventID &= 0xFF;
-    if (PATHI_switchproject(project) >= 0 && eventID < D_003495C8->Map->NumEvents) {
+    if (PATHI_switchproject(project) >= 0 && eventID < pfstate->Map->NumEvents) {
         PATHEVENT event;
         int i;
 
@@ -1161,9 +1161,9 @@ int PATH_event(int tracks, short eventID, int priority)
         event.Time = 0;
         event.EndTime = 0;
         for (i = 0; i < 24; i++) {
-            if (D_003495C8->Tracks[i] && ((tracks >> i) & 1)) {
-                PathMapHeader* map = D_003495C8->Map;
-                PathLevel level = D_003495C8->Levels[D_003495C8->EventLevels[(i * map->NumEvents + eventID) *
+            if (pfstate->Tracks[i] && ((tracks >> i) & 1)) {
+                PathMapHeader* map = pfstate->Map;
+                PathLevel level = pfstate->Levels[pfstate->EventLevels[(i * map->NumEvents + eventID) *
                                                                              map->NumSections]];
                 event.Tracks -= 1 << i;
                 if (level.Flags & 0x80) {
@@ -1176,22 +1176,22 @@ int PATH_event(int tracks, short eventID, int priority)
         } else {
             int k;
             for (k = 0; k < 16; k++) {
-                if (D_003495C8->Events[k].Tracks == 0 || D_003495C8->Events[k].Priority < priority) {
+                if (pfstate->Events[k].Tracks == 0 || pfstate->Events[k].Priority < priority) {
                     slot = k;
                     break;
                 }
             }
             if (slot < 16) {
                 for (k = 15; k > slot; k--) {
-                    D_003495C8->Events[k] = D_003495C8->Events[k - 1];
+                    pfstate->Events[k] = pfstate->Events[k - 1];
                 }
-                D_003495C8->Events[slot] = event;
+                pfstate->Events[slot] = event;
                 if (event.Priority == 2) {
-                    D_003495C8->Events[slot].Immediate = 1;
-                    D_003495C8->Events[slot].Priority = 1;
+                    pfstate->Events[slot].Immediate = 1;
+                    pfstate->Events[slot].Priority = 1;
                     if (slot == 0) {
-                        D_003495D3 = -1;
-                        D_003495C8 = 0;
+                        pflock = -1;
+                        pfstate = 0;
                         PATH_stop(-1);
                         PATH_pause(-1, 0);
                     }
@@ -1199,8 +1199,8 @@ int PATH_event(int tracks, short eventID, int priority)
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return 0;
 }
 #endif
@@ -1216,14 +1216,14 @@ static inline void postBranch(int tracks, int node, signed char immediate)
     for (i = 0; i < 4; i++) {
         if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            if (node < 0 || node > D_003495C8->Map->NumNodes) {
+            if (node < 0 || node > pfstate->Map->NumNodes) {
                 return;
             }
             for (j = 0; j < 24; j++) {
                 int bit = 1 << j;
                 if (tracks & bit) {
                     PATHFINDNODE* target = (PATHFINDNODE*)(
-                        (int*)D_003495C8->Map + D_003495C8->NodeOffsets[node]);
+                        (int*)pfstate->Map + pfstate->NodeOffsets[node]);
                     int track;
                     PATHEVENT event;
                     if (!target) {
@@ -1240,8 +1240,8 @@ static inline void postBranch(int tracks, int node, signed char immediate)
                     event.Immediate = immediate;
                     event.Time = 0;
                     event.EndTime = 0;
-                    D_003495C8->Events[0] = event;
-                    D_003495C8->Events[1].Tracks = 0;
+                    pfstate->Events[0] = event;
+                    pfstate->Events[1].Tracks = 0;
                 }
             }
         }
@@ -1251,12 +1251,12 @@ static inline void postBranch(int tracks, int node, signed char immediate)
 // Sends the tracks a mask selects to a node.
 int PATH_branchto(int tracks, int node, signed char immediate)
 {
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return -0x12;
     }
     postBranch(tracks, node, immediate);
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return 0;
 }
 #endif
@@ -1271,20 +1271,20 @@ int PATH_destroy(int trackhandle)
     PATHTRACK* track = 0;
     int i;
     int left;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
         if ((trackhandle & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 24; j++) {
-                track = D_003495C8->Tracks[j];
+                track = pfstate->Tracks[j];
                 if (track && ((trackhandle >> j) & 1)) {
                     int player = track->Sound;
-                    D_003495C8->Tracks[j] = 0;
-                    func_00223450(player);
+                    pfstate->Tracks[j] = 0;
+                    pathxSND_close(player);
                     if (PATH_numtracks(0x1000000 << i) == 0) {
-                        D_003495C8->Map = 0;
+                        pfstate->Map = 0;
                     }
                     i = 4; break;
                 }
@@ -1292,11 +1292,11 @@ int PATH_destroy(int trackhandle)
         }
     }
     left = PATH_numtracks(0x0F000000);
-    if (D_003495D0 != 0 && left == 0) {
-        func_00223710();
+    if (inited != 0 && left == 0) {
+        pathxSND_destroy();
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
     return (int)track;
 }
 #endif
@@ -1307,26 +1307,26 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_pause);
 void PATH_pause(int tracks, signed char pause)
 {
     int i;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return;
     }
     if ((unsigned int)tracks == 0xFFFFFFFF) {
-        D_003495D1 = pause;
+        paused = pause;
     }
     for (i = 0; i < 4; i++) {
         if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 24; j++) {
-                PATHTRACK* track = D_003495C8->Tracks[j];
+                PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
-                    func_00223B78(track->Sound, pause);
+                    pathxSND_pause(track->Sound, pause);
                     track->Paused = pause;
                 }
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1336,23 +1336,23 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_stop);
 void PATH_stop(int tracks)
 {
     int i;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 24; j++) {
-                PATHTRACK* track = D_003495C8->Tracks[j];
+                PATHTRACK* track = pfstate->Tracks[j];
                 if (track) {
-                    func_00223C40(track->Sound);
+                    pathxSND_stop(track->Sound);
                     track->Levels[0].Node = -1;
                 }
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1362,7 +1362,7 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_volume);
 void PATH_volume(int tracks, signed char scale)
 {
     int i;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return;
     }
     if (scale > 100) {
@@ -1372,13 +1372,13 @@ void PATH_volume(int tracks, signed char scale)
         scale = 0;
     }
     if ((unsigned int)tracks == 0xFFFFFFFF) {
-        D_003495D2 = scale;
+        volscale = scale;
     }
     for (i = 0; i < 4; i++) {
         if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 24; j++) {
-                PATHTRACK* track = D_003495C8->Tracks[j];
+                PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
                     track->Volume = scale;
                     func_00223B70(track->Sound, track->Levels[0].Level * scale / 100);
@@ -1386,8 +1386,8 @@ void PATH_volume(int tracks, signed char scale)
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1397,22 +1397,22 @@ INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_fade);
 void PATH_fade(int tracks, int volume, int milliseconds)
 {
     int i;
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+    if (inited == 0 || pflock >= 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             int j;
             for (j = 0; j < 24; j++) {
-                PATHTRACK* track = D_003495C8->Tracks[j];
+                PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
-                    func_00223AC0(track->Sound, volume * track->Volume / 100, milliseconds);
+                    pathxSND_fade(track->Sound, volume * track->Volume / 100, milliseconds);
                 }
             }
         }
     }
-    D_003495C8 = 0;
-    D_003495D3 = -1;
+    pfstate = 0;
+    pflock = -1;
 }
 #endif
 
@@ -1421,17 +1421,17 @@ void PATH_fade(int tracks, int volume, int milliseconds)
 
 extern char D_003B8E40[];
 
-PATHPROJECT* D_003495C8 = 0;
-void (*D_003495CC)(int project, int node) = 0;
-signed char D_003495D0 = 0;
-signed char D_003495D1 = 0;
-signed char D_003495D2 = 100;
-signed char D_003495D3 = -1;
+PATHPROJECT* pfstate = 0;
+void (*songprogress)(int project, int node) = 0;
+signed char inited = 0;
+signed char paused = 0;
+signed char volscale = 100;
+signed char pflock = -1;
 // Nothing refers to these.
 int D_003495D4 = 0;
 int D_003495D8[2] = { 0 };
-PATHPROJECT D_003495E0[4] = { { 0 } };
-char* D_00349D30 = D_003B8E40;
+PATHPROJECT pfstates[4] = { { 0 } };
+char* pathlibauthor = D_003B8E40;
 // Nothing refers to these.
 int D_00349D34 = 0;
 int D_00349D38[2] = { 0 };

@@ -76,27 +76,30 @@ public:
     cAnimObjectNode(int bucket, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void signal(int signal, float arg);
-    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_00198FC0();
     void func_00199030();
     virtual void loseFocus();
-    virtual void func_00199258();
+    virtual void cacheFrame();
     virtual void func_00199320(const t4Matrix* transform, int flag);
-    virtual int func_0019ADE8();
+    // Descriptive name: Returns the number of frames.
+    virtual int getFrameCount();
     t4Matrix* func_001998D0(int index);
     void func_00199CC8(const t4Vector& center, const t3Vector& value);
-    virtual tAnimObjectBounds* func_0013B748();
+    // Descriptive name: the bounds of an animated object, 0 for the other nodes.
+    virtual tAnimObjectBounds* getBounds();
     virtual int func_0013B7B0(); // whether it has bounds
-    virtual void func_0013B758(const t4Vector& center, const t3Vector& value);
+    // Descriptive name: takes the place and rotation a spline path gives its instance.
+    virtual void setPosition(const t4Vector& center, const t3Vector& value);
     // Whether the instance is in view.
     bool func_0019AA18()
     {
         t4Vector min(Instance->m_fvMin, 1.0f);
         t4Vector max(Instance->m_fvMax, 1.0f);
-        return D_00337C58->Unknown724->func_001E1B10(min, max) != 1;
+        return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
     }
     void func_0019AAB0(); // makes the frames of the meshes that have an animation
     virtual void func_0013B760(); // makes the bounds
@@ -135,7 +138,7 @@ public:
     cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
     cAnimComboNode(int bucket, cBxReplayFrame* data);
     virtual ~cAnimComboNode();
-    virtual void func_00199258();
+    virtual void cacheFrame();
     virtual void signal(int signal, float arg);
     virtual void loseFocus();
     virtual void update();
@@ -158,7 +161,7 @@ public:
     cAnimTexFlipNode(int bucket, cBxReplayFrame* data);
     virtual ~cAnimTexFlipNode();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
     virtual void func_00199320(const t4Matrix* transform, int flag);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 

@@ -5,7 +5,7 @@
 #include "camera/camera.h"
 #include "math/eamath.h"
 
-t3Vector func_00102F80(const t3Vector& v, float scale); // v times scale
+t3Vector scaled(const t3Vector& v, float scale); // v times scale
 
 // The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
 static inline t3vect operator!(const t3vect& v)
@@ -20,7 +20,7 @@ static inline t3vect operator!(const t3vect& v)
 // The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto).
 static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 {
-    return func_00102F80(static_cast<const t3Vector&>(onto),
+    return scaled(static_cast<const t3Vector&>(onto),
                          v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
 }
 
@@ -49,13 +49,13 @@ static inline float dot(const t3vect& a, const t3vect& b)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif);
+INCLUDE_ASM("_Unknown/tu_001722E8", aimShot__8tCamLookP8tCamShotP10tCamTargetiPfiif);
 #ifdef SKIP_ASM
 float D_00335724; // the last direction to the target in the ground plane
 float D_00335728;
 
 // Turns the shot to what the camera looks at.
-void tCamLook::func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6)
+void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6)
 {
     t3Vector target(0.0f, 0.0f, 0.0f);
     t3Vector position = shot->Unknown00;
@@ -99,22 +99,22 @@ void tCamLook::func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, floa
 
         if (targets[Unknown44->Target].Boarder) {
             int motion = targets[Unknown44->Target].Boarder->Unknown424;
-            if (motion == 1 && targets[Unknown44->Target].Boarder->Unknown57B0.Unknown08 < 0.033333335f) {
-                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->Unknown57B0.Unknown20);
-                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->Unknown57B0.Unknown30);
+            if (motion == 1 && targets[Unknown44->Target].Boarder->AirPredictor.Unknown08 < 0.033333335f) {
+                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->AirPredictor.Unknown20);
+                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->AirPredictor.Unknown30);
                 if (dot(-velocity, normal) > 1000.0f) {
                     *arg3 = 0.0f;
                 }
             } else if (arg5 == 1 && motion == 2 && *arg3 < 0.083333336f) {
-                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->Unknown57B0.Unknown20);
-                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->Unknown57B0.Unknown30);
+                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->AirPredictor.Unknown20);
+                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->AirPredictor.Unknown30);
                 float amount = dot(-velocity, normal);
                 amount = (amount - 1000.0f) / 3000.0f;
                 if (amount > 1.0f) {
                     amount = 1.0f;
                 }
                 float height = 200.0f;
-                switch (targets[Unknown44->Target].Boarder->Unknown290) {
+                switch (targets[Unknown44->Target].Boarder->SurfaceType) {
                 case 3:
                     height = 166.0f;
                     break;
@@ -139,7 +139,7 @@ void tCamLook::func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, floa
         if (rider) {
             int motion = rider->Unknown424;
             if ((Unknown44->Unknown2C || arg4 == 1) && motion != 1 && motion != 3 && motion != 5 && motion != 6) {
-                t3Vector up = asVector3(rider->Unknown2A0);
+                t3Vector up = asVector3(rider->GroundNormal);
                 t3vect direction = !(target - position);
                 t3vect tipped = !(up - projectedOnto(up, direction));
                 t3Vector level(0.0f, 0.0f, 1.0f);
@@ -213,31 +213,34 @@ void tCamLook::func_001730D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", _GLOBAL_$I$func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif);
+INCLUDE_ASM("_Unknown/tu_001722E8", _GLOBAL_$I$aimShot__8tCamLookP8tCamShotP10tCamTargetiPfiif);
 
-INCLUDE_ASM("_Unknown/tu_001722E8", func_00173160__FRC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_001722E8", divided__FRC8t3Vectorf);
 #ifdef SKIP_ASM
 // v divided by scale (the same code as t3Vector's operator/ in render/lightman).
-t3Vector func_00173160(const t3Vector& v, float scale)
+// Descriptive name: a vector divided by a number.
+t3Vector divided(const t3Vector& v, float scale)
 {
     float inverse = 1.0f / scale;
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", func_00173198__FRC8t3VectorT0);
+INCLUDE_ASM("_Unknown/tu_001722E8", dotProduct__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The dot product (the same code as t3Vector's operator* there).
-float func_00173198(const t3Vector& a, const t3Vector& b)
+// Descriptive name: the dot product of two vectors.
+float dotProduct(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", func_001731C8__FRC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_001722E8", multiplied__FRC8t3Vectorf);
 #ifdef SKIP_ASM
 // v times scale.
-t3Vector func_001731C8(const t3Vector& v, float scale)
+// Descriptive name: a vector times a number.
+t3Vector multiplied(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }

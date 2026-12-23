@@ -43,7 +43,7 @@ SHAPE* func_002C2088(SHAPE* shape)
     if (shapeMipmaps(packed) != 0) {
         size *= 2;
     }
-    shape = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, D_003BB978));
+    shape = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, mb_default));
     MEM_copy(shape, packed, 0x10);
     MEM_copy(header, packed + 1, 8);
     REAL__unpack_wrapper_(packed + 1, shape + 1);
@@ -80,7 +80,7 @@ void* UnpackStreamingShape(void* data)
         } else {
             // The match needs this name (93.6% without): the size is worked out before the block's name is loaded.
             int size = REAL__unpacksize_wrapper_(shape + 1) + 0x10;
-            unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, D_003BB978));
+            unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, mb_default));
             MEM_copy(unpacked, shape, 0x10);
             REAL__unpack_wrapper_(shape + 1, unpacked + 1);
             if (getm(shape + 1, 2) == 0x1AFB) {
@@ -110,7 +110,7 @@ void* UnpackStreamingShape(void* data)
         }
         int size = (shape->width * bits / 8) * shape->height;
 
-        unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("undxt", size + 0x10, D_003BB978));
+        unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("undxt", size + 0x10, mb_default));
         MEM_copy(unpacked, shape, 0x10);
         ShapeUnpack(reinterpret_cast<unsigned char*>(shape + 1), reinterpret_cast<unsigned short*>(unpacked + 1),
                     shape->width, size, format);

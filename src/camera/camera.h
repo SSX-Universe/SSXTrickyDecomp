@@ -17,8 +17,10 @@ class cOfflineObject {
 public:
     virtual ~cOfflineObject() {}
     // The record with this name and kind of the first camera file that has it; the second adds a suffix to the name.
-    void* func_0016E518(const char* name, int kind);
-    void* func_0016E588(const char* name, const char* suffix, int kind);
+    // Descriptive name: finds a record by name in the three camera files.
+    void* find(const char* name, int kind);
+    // Descriptive name: finds a record by name and node in the three camera files, or by its name alone.
+    void* findOfNode(const char* name, const char* suffix, int kind);
 };
 // Descriptive names. An enum, as retail copies the member out of its order among the ints (it doesn't alias with them)
 // and compares it as signed.
@@ -26,7 +28,7 @@ enum tCamShotKind {
     CAM_SHOT_KIND_NONE = -1
 };
 // Descriptive names: whether parts of a shot are set. An enum, as the stores to these move across those to ints in
-// retail (func_0016E900). 0x54 has the same type: its store stays in order with that of 0x30 in func_00174D28.
+// retail (placeShot). 0x54 has the same type: its store stays in order with that of 0x30 in blendCameras.
 enum tCamShotValue {
     CAMSHOTVALUE_0,
     CAMSHOTVALUE_1
@@ -69,8 +71,10 @@ struct tCamShot {
 struct tCamTarget {
     tCamTarget() : Boarder(0), Direction(0.0f, 0.0f, 0.0f) {}
 
-    void func_001731F8();
-    void func_00173270(int restart);
+    // Descriptive name: takes the rider's position and speed.
+    void updatePosition();
+    // Descriptive name: follows the rider: position, speed and the direction he goes in, smoothed.
+    void update(int restart);
 
     /* 0x00 */ cBoarder* Boarder;
     /* 0x04 */ float Speed; // descriptive names
@@ -78,7 +82,7 @@ struct tCamTarget {
     /* 0x14 */ t3Vector Position;
 };
 // The second part of a camera's data, at 0x120 of it (unnamed).
-// Descriptive name: what a camera's look half holds; func_00175450 copies the whole of it.
+// Descriptive name: what a camera's look half holds; blendValues copies the whole of it.
 struct tCamLookValues {
     /* 0x00 */ int Unknown00; // whether it looks at a target; the three angles below are the camera's own if not
     /* 0x04 */ int Target; // descriptive name: an index into the targets
@@ -99,7 +103,8 @@ struct tCamLookValues {
 
 // The second part of a camera's data, at 0x120 of it (unnamed).
 struct tCamLook {
-    void func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6);
+    // Descriptive name: turns the shot to what the camera looks at.
+    void aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6);
     void func_001730C0(float x, float y, float z, float value);
     void func_001730D8();
 
@@ -107,7 +112,7 @@ struct tCamLook {
     /* 0x44 */ tCamLookValues* Unknown44;
 };
 
-// Descriptive name: what a camera's position half holds; func_00175450 copies the whole of it.
+// Descriptive name: what a camera's position half holds; blendValues copies the whole of it.
 struct tCamDataValues {
     /* 0x000 */ int Unknown000; // whether the camera follows a target
     /* 0x004 */ int Unknown004; // which one
@@ -120,7 +125,7 @@ struct tCamDataValues {
     /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
     /* 0x028 */ int Unknown028; // whether it is the place of the bone it follows
     /* 0x02C */ int Unknown02C; // the bone of the rider; -1 and -2 for other places of him
-    /* 0x030 */ int Unknown030; // the stage area the position is relative to (func_001777D0's which), 0 for none
+    /* 0x030 */ int Unknown030; // the stage area the position is relative to (stageAreaToWorld's which), 0 for none
     /* 0x034 */ char Unknown034[8];
     /* 0x03C */ float Unknown03C; // the position: x
     /* 0x040 */ char Unknown040[0x28];
@@ -153,14 +158,16 @@ struct tCamDataValues {
 // The first part of a camera's data (unnamed): it reaches its values through the pointer.
 struct tCamData {
     void func_0016E8F0(float first, float second);
-    void func_001703A0(float x, float y, float z);
+    // Descriptive name: sets where the camera stands.
+    void setPosition(float x, float y, float z);
     void func_001703B8();
-    int func_0016E900(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
+    // Descriptive name: places the shot's camera: behind the target it follows, or where the file says.
+    int placeShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
 
     /* 0x000 */ tCamDataValues Unknown000;
     /* 0x11C */ tCamDataValues* Unknown11C;
 };
-// The two parts a CamCamera points to (unnamed): func_001786D0 copies them one by one.
+// The two parts a CamCamera points to (unnamed): setReplayCameraMode copies them one by one.
 struct tCamDataPair : tCamData {
     /* 0x120 */ tCamLook Unknown120;
     /* 0x168 */ float Unknown168;
@@ -171,8 +178,10 @@ struct tCamDataPair : tCamData {
 class CamCamera : public cOfflineObject {
 public:
     CamCamera(const char* name);
-    tCamData* func_0016DDA8();
-    tCamLook* func_0016DDB8();
+    // Descriptive name: the part of the camera that says where it stands.
+    tCamData* getPosition();
+    // Descriptive name: the part of the camera that says what it looks at.
+    tCamLook* getLook();
     void func_0016DDD0();
 
     /* 0x4 */ tCamDataPair* Data;
@@ -188,9 +197,12 @@ public:
     CamAnimation() {}
     CamAnimation(const char* name);
     CamAnimation(const char* name, const char* suffix);
-    void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
-    void func_0016DAA8();
-    bool func_0016DB88();
+    // Descriptive name: starts the first animation of a rider in the scene, at a place if there is one.
+    void start(int rider, bool flag, const t4Vector& position, float value);
+    // Descriptive name: goes to the next animation when one has ended, and starts again after the last.
+    void update();
+    // Descriptive name: whether the rider's animation has ended.
+    bool isDone();
 
     /* 0x04 */ tCamAnimationList* Animations;
     /* 0x08 */ int Index;
@@ -212,19 +224,29 @@ class CamPath : public cOfflineObject {
 public:
     CamPath() {}
     CamPath(const char* name);
-    void func_00170510(tCamTarget* targets);
-    t3Vector func_00170610(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+    // Descriptive name: puts the path at its first camera.
+    void start(tCamTarget* targets);
+    // Descriptive name: the position between two cameras of the path.
+    t3Vector getPosition(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                            float amount, float* first, float* last);
-    tCamShot func_001708E8(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+    // Descriptive name: the shot between two cameras of the path: position, angles and field of view.
+    tCamShot getShot(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                            float amount);
-    tCamShot func_00170CA8(tCamTarget* targets, bool* ended);
+    // Descriptive name: moves along the path by a frame's distance and returns the shot there.
+    tCamShot update(tCamTarget* targets, bool* ended);
 
-    /* 0x04 */ int Unknown04;      // the camera it is at
-    /* 0x08 */ float Unknown08;    // how far it is to the next one, 0 to 1
-    /* 0x0C */ float Unknown0C;    // the last step of that
-    /* 0x10 */ t3Vector Unknown10; // the position
-    /* 0x1C */ float Unknown1C;    // the speed, 0 for the path's own
-    /* 0x20 */ int Unknown20;      // whether it speeds up at the start and slows down at the end (0 to 3)
+    // Descriptive name: The camera of the path it is at.
+    /* 0x04 */ int Index;      // the camera it is at
+    // Descriptive name: How far it is to the next camera, 0 to 1.
+    /* 0x08 */ float Amount;    // how far it is to the next one, 0 to 1
+    // Descriptive name: The last change of the amount.
+    /* 0x0C */ float LastStep;    // the last step of that
+    // Descriptive name: The position on the path.
+    /* 0x10 */ t3Vector Position; // the position
+    // Descriptive name: The speed, 0 for the path's own.
+    /* 0x1C */ float Speed;    // the speed, 0 for the path's own
+    // Descriptive name: Whether it speeds up at the start and slows down at the end, 0 to 3.
+    /* 0x20 */ int EaseMode;      // whether it speeds up at the start and slows down at the end (0 to 3)
     /* 0x24 */ tCamPathData* Data;
 };
 // One of the riders a camera scene places (descriptive name).
@@ -233,7 +255,7 @@ struct tCamSceneActor {
     /* 0x10 */ int Unknown10; // whether the entry is used
     /* 0x14 */ int Who; // descriptive name: which rider it is
     /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C; // the stage area its position is relative to (func_001777D0's which), 0 for none
+    /* 0x1C */ int Unknown1C; // the stage area its position is relative to (stageAreaToWorld's which), 0 for none
     /* 0x20 */ t3vect Position;
     /* 0x2C */ float Angle;
 };
@@ -248,7 +270,8 @@ class CamScene : public cOfflineObject {
 public:
     CamScene() {}
     CamScene(const char* name);
-    int func_00172100(int index, t4Vector* position, float* angle);
+    // Descriptive name: where one of the scene's riders stands, and which way he faces.
+    int getActorPosition(int index, t4Vector* position, float* angle);
 
     /* 0x4 */ int Unknown4;
     /* 0x8 */ tCamSceneData* Data;
@@ -265,48 +288,84 @@ class cBxCamera {
 public:
     cBxCamera();
     virtual ~cBxCamera();
-    virtual void func_00177078();
-    void func_00173C50(cBoarder* rider);
+    // Descriptive name: moves the camera on by a frame: its targets, regions, script and view.
+    virtual void update();
+    // Descriptive name: sets the targets up for a rider: himself, the others and those before and after him.
+    void setRider(cBoarder* rider);
     void setCharacterTarget(int index); // descriptive name; inline in _Unknown/tu_001731F8
-    cBoarder* func_00174008(); // the rider func_00173C50 set
-    void func_00175C70();
-    void func_00175E88(const char* name);
-    void func_00175EB8(int arg);
-    void func_00174C98(const char* name);
-    void func_00175F50();
-    void func_00176850(tCamDirectorCue* cue);
-    void func_00176F38();
-    void func_00177020();
+    // Descriptive name: the rider the camera follows.
+    cBoarder* getRider(); // the rider setRider set
+    // Descriptive name: stops the path of cameras.
+    void stopPath();
+    // Descriptive name: puts a script at its first cue.
+    void setScript(const char* name);
+    // Descriptive name: stops the script, its scene and its path.
+    void stopScript(int arg);
+    // Descriptive name: uses a camera for this frame.
+    void useCamera(const char* name);
+    // Descriptive name: moves the script on by a frame and does what its cues say.
+    void updateScript();
+    // Descriptive name: starts a scene: finds the riders for its actors and gives each an animation and a place.
+    void startScene(tCamDirectorCue* cue);
+    // Descriptive name: stops the scene and its riders' animations.
+    void stopScene();
+    // Descriptive name: moves the animations of the scene's riders on.
+    void updateScene();
     int func_00177DA8();
-    int func_00177DD0();
-    void func_00175DE0(const char* name, int arg);
+    // Descriptive name: the present mode.
+    int getMode();
+    // Descriptive name: starts a script of the camera.
+    void startScript(const char* name, int arg);
     int func_00175E50();
-    void func_001739F0();
+    // Descriptive name: puts the view at the start of the course's first path.
+    void setAtStart();
     void func_00173A60();
-    void func_00173A88();
-    void func_00173A98();
-    const tCamShot* func_00173C18(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
-    const tCamShot* func_00173C48();
-    int func_00173E08(); // 0 to 3 from Unknown428
-    void func_00173E70(int back);
-    void func_00173EB0(int value);
-    void func_00173EB8();
-    int func_00173F60(int target);
-    void func_00177DB0();
-    void func_001776D0(int mode);
+    // Descriptive name: resets the camera, with the second of the player's views.
+    void resetToDefault();
+    // Descriptive name: resets the camera and keeps the view the player chose.
+    void reset();
+    // Descriptive name: the shot to draw with, the shared camera's if that is in use.
+    const tCamShot* getSharedShot(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    // Descriptive name: this camera's own shot.
+    const tCamShot* getShot();
+    // Descriptive name: the number of the present view among the player's four.
+    int getViewNumber(); // 0 to 3 from Unknown428
+    // Descriptive name: goes to the next or the previous of the player's four views.
+    void changeView(int back);
+    // Descriptive name: goes to one of the player's four views.
+    void setView(int value);
+    // Descriptive name: goes to the mode of the view the player chose.
+    void applyView();
+    // Descriptive name: the number of a target's rider.
+    int getTargetRider(int target);
+    // Descriptive name: makes the view start anew instead of moving smoothly.
+    void restartView();
+    // Descriptive name: sets the mode.
+    void setMode(int mode);
     void func_001776F0(int value);
-    void func_00174010();
-    void func_00174238();
-    void func_00174888(const char* name);
-    void func_00174B38();
+    // Descriptive name: keeps the targets of the last frame and makes the targets follow their riders.
+    void updateTargets();
+    // Descriptive name: moves the view towards where the camera wants it, or puts it there.
+    void moveView();
+    // Descriptive name: works out where a camera wants the view, and moves the view.
+    void updateCamera(const char* name);
+    // Descriptive name: works out how dark the view is during a fade.
+    void updateFade();
     void func_00174C58(CamCamera& camera);
-    void func_00174C70(const char* name);
-    int func_00174D28(const char* from, const char* to, float amount);
-    int func_00175450(const char* from, const char* to, int arg, float amount);
-    int func_00175A08(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
-    void func_00175BA0(const char* name, float value, int arg);
-    void func_00175CB0();
-    void func_00177640(int back);
+    // Descriptive name: uses a camera unless a script or a path has the view.
+    void useCameraIfFree(const char* name);
+    // Descriptive name: moves the view from one camera to another.
+    int blendCameras(const char* from, const char* to, float amount);
+    // Descriptive name: moves the view between two cameras by blending their values, round either side.
+    int blendValues(const char* from, const char* to, int arg, float amount);
+    // Descriptive name: moves the view from one camera to another between two times, with one of four curves.
+    int blendTimed(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
+    // Descriptive name: starts a path of cameras.
+    void startPath(const char* name, float value, int arg);
+    // Descriptive name: moves the view along the path of cameras, and stops at its end.
+    void updatePath();
+    // Descriptive name: goes to the next or the previous mode the player can choose.
+    void changeMode(int back);
     void func_00177758(float first, float second);
 
     /* 0x000 */ int Unknown000; // the player's choice, 0 to 3

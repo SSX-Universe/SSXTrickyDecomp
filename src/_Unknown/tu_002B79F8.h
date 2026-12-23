@@ -14,7 +14,8 @@ struct tCommPacket {
 
 typedef void (*tCommPacketHandler)(tCommPacket* packet, char* data); // descriptive name
 
-extern char* D_00348670; // the packet being sent or received
+// Descriptive name: The buffer of the debug link packet being sent or received.
+extern char* gCommPacketBuffer; // the packet being sent or received
 
 // Sends and receives checked packets over the Deci2 link. Its name isn't known: it has the address of its constructor,
 // and nothing in retail makes one. Size 0x1F4.
@@ -23,19 +24,26 @@ public:
     cUnknown2B7A08(int size);
     ~cUnknown2B7A08();
     static int func_002B7B10(int, void*, int, void*);
-    int func_002B7B70();
-    int func_002B7B78();
+    // Descriptive name: Whether the link is open.
+    int isOpen();
+    // Descriptive name: Sets the driver's callbacks and starts it.
+    int open();
     static int func_002B7BE0(CCommDriver*, int, void*);
     static int func_002B7BE8(CCommDriver*, void*);
     static int func_002B7BF0(CCommDriver*, void*);
     int func_002B7C00();
     int func_002B7C08();
     int func_002B7C28();
-    void func_002B7C30(tCommPacketHandler handler, int kind);
-    int func_002B7C50(tCommPacket* packet, const void* data, int size);
-    int func_002B7D30(tCommPacket* packet, void* data);
-    int func_002B7E30();
-    int func_002B7E78();
+    // Descriptive name: Stores the function that handles a kind of packet.
+    void setHandler(tCommPacketHandler handler, int kind);
+    // Descriptive name: Sends a packet with its checksum.
+    int sendPacket(tCommPacket* packet, const void* data, int size);
+    // Descriptive name: Receives a packet and answers whether the checksum fits.
+    int receivePacket(tCommPacket* packet, void* data);
+    // Descriptive name: Handles a packet if one is waiting.
+    int poll();
+    // Descriptive name: Receives a packet and passes it to the handler of its kind.
+    int handlePacket();
 
     /* 0x000 */ int Unknown000[2];
     /* 0x008 */ CDeci2CopydataCommDriver Driver; // descriptive names
@@ -45,6 +53,7 @@ public:
     /* 0x1EC */ tCommPacketHandler Handlers[2];
 };
 
-unsigned int func_002B7180(const void* data, int size);
+// Descriptive name: Works out the checksum of a packet's data from a table.
+unsigned int computeChecksum(const void* data, int size);
 
 #endif /* UNKNOWN_TU_002B79F8_H */

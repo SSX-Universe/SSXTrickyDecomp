@@ -14,11 +14,11 @@
 
 **Decided 2026-12-25:** the owner accepted items 1-5:
 - keep `tPose`'s named return value and `getPad`;
-- leave cBXAudio::func_00231398 Partial;
+- leave cBXAudio::SayLessonLine Partial;
 - add the tool rule for initialisers with no public symbol (also item 7);
 - item 5 is done by split pass 8.
 Stage B is started (item 13). Also accepted:
-- item 6: keep func_00173F60's reference before the loop;
+- item 6: keep getTargetRider's reference before the loop;
 - item 7: the initialiser rule, being added;
 - item 8: data at the end of each file;
 - item 10: keep cCourseResolve's unknownInit/unknownPurge.
@@ -27,15 +27,15 @@ Stage B is started (item 13). Also accepted:
    kept because retail fills the returned matrix in place. Every standard form tried gives about 33%. Keep it (a
    real compiler feature), or drop it and leave the function Partial?
 2. **`getPad` in fe3dstate.cpp** is the weakest of the helpers the worker kept: a free function taking an array and an
-   index, inferred from the code alone. Without it, cFE3DState::func_00274DF0 is at 71.3%. Keep it, or drop it?
-3. **cBXAudio::func_00231398** is now Partial (92.5%). It matched only with `int which = 1;` for a speech-event
+   index, inferred from the code alone. Without it, cFE3DState::onGainFocus is at 71.3%. Keep it, or drop it?
+3. **cBXAudio::SayLessonLine** is now Partial (92.5%). It matched only with `int which = 1;` for a speech-event
    argument nobody can name yet. It will come back once that argument's meaning is found.
 4. **_GLOBAL_$I$D_003D0EF0** (tu_001D9BA8) is still Partial. The variable needs to be file `static`, and then GCC names
    the initialiser after the source file plus a random suffix, so it can't be paired with retail's. This needs a tool
    rule for `_GLOBAL_$I$` names that pairs by position (as SSX 3's rename_static_init.py does?).
 5. **func_0022BD68** (sound/icepick/worldtrigger) is still a hand-written initialiser counted as Matching. The unit
    has two initialisers, so it is two files. It is fixed by a split (see the split review below).
-6. **cBxCamera::func_00173F60** (tu_001731F8) now matches with `const tCamTarget& entry = Unknown4E8[target];` taken
+6. **cBxCamera::getTargetRider** (tu_001731F8) now matches with `const tCamTarget& entry = Unknown4E8[target];` taken
    before the search loop. It is commented "the match needs it". It reads as ordinary code (one lookup before a loop),
    so I let it in. Your call if you count it as steering (it would go back to 70.8%).
 7. **Colour initialisers in units with no public symbol** (tu_001790B8, tu_0010AFE8, tu_00196BE8, tu_001D9BA8, ...)
@@ -52,11 +52,11 @@ Stage B is started (item 13). Also accepted:
     destructor match with them. Keep them, or drop them and leave those two Partial?
 11. **Decomp yield is falling.** Decomp worker 4 matched only 2 functions. Most of the small game functions left are
     compiler-written copies (handled by border proofs), and what's left is big: cBoarderRender::update (1,984 bytes),
-    cAI func_00111820 (3,376), the tu_0012C0E8 particle functions, and cFE3DStateTrickBook's func_00276460 (13,984).
+    cAI rankRiders (3,376), the tu_0012C0E8 particle functions, and cFE3DStateTrickBook's onCreateScreen (13,984).
     I'm pointing the next workers at those big ones, one per worker.
 12. **The checking tools mispair %hi/%lo when a function takes two addresses in its own file's .data.** Matches show as
     lost even though the link is OK. The data worker worked around it by narrowing two pieces (snddrv stops before
-    0x358B80; font keeps D_00337FFC in asm). Fixing the pairing in check_func/check_bytes/check_addresses would free
+    0x358B80; font keeps gTextCursorVisible in asm). Fixing the pairing in check_func/check_bytes/check_addresses would free
     about 180 more bytes and matter more as data moves. Want me to fix the tools?
 13. **Stage B is now the main data blocker.** Everything the compiler makes (strings, floats, jump tables, local array
     initialisers such as D_003625C8's 7,872 bytes, and vtables), plus data with constructors (fogman's sprites,
@@ -138,9 +138,9 @@ opening tables). Data bar 61.5% → 63.2%. include_asm.h's INCLUDE_ASM/INCLUDE_R
 
 Decomp worker 8 found no big Not-started game function left outside what's assigned. The remaining Not-started game
 entries are mostly compiler output (type info, copies, thunks, initialisers). The real decompiling work left is:
-- the big Partials: CharacterSelect func_00276460 at 88%; cRaceResultsOverlay's five at 85-87%; cBxCamera func_00176850
+- the big Partials: CharacterSelect onCreateScreen at 88%; cRaceResultsOverlay's five at 85-87%; cBxCamera startScene
   at 80%; cPS2GridMesh::BuildPacket at 54%; and the lens-flare pair in tu_001EA408 at 33% and 61%;
-- cFE3DStateTrickBook's func_00276460 (13,984 bytes);
+- cFE3DStateTrickBook's onCreateScreen (13,984 bytes);
 - the ~431 Sony SDK functions, kept as asm by your decision.
 Split pass 10 found that the 13 one-function initialiser units are each a source file of their own: the unit before
 each one already ends its own file. With no public symbol, GCC names their initialisers after the object file, so

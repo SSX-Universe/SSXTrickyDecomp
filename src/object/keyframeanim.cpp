@@ -8,7 +8,7 @@
 #include "realmem.h"
 #include "string.h"
 
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);
@@ -53,7 +53,7 @@ void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
     StateMarker = 0xDEADBEF2;
     StateSize = 0x48;
     data->write(reinterpret_cast<const char*>(this), 0x48);
-    int offset = reinterpret_cast<int>(AnimRecord) - D_00346488.Resolver.RefMan.Header->Unknown6C;
+    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->Unknown6C;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -65,7 +65,7 @@ void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(this), 0x48);
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    AnimRecord = reinterpret_cast<const tAnimRecord*>(D_00346488.Resolver.RefMan.Header->Unknown6C + offset);
+    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->Unknown6C + offset);
 }
 #endif
 
@@ -113,9 +113,9 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t4Vector& position, co
     float cosY;
     float sinZ;
     float cosZ;
-    func_00250C10(angles.Vector.X, &sinX, &cosX);
-    func_00250C10(angles.Vector.Y, &sinY, &cosY);
-    func_00250C10(angles.Vector.Z, &sinZ, &cosZ);
+    fSinCos(angles.Vector.X, &sinX, &cosX);
+    fSinCos(angles.Vector.Y, &sinY, &cosY);
+    fSinCos(angles.Vector.Z, &sinZ, &cosZ);
     float sinXsinY = sinX * sinY;
     float cosXsinZ = cosX * sinZ;
     matrix.Rows[0].Vector.X = cosY * cosZ;
@@ -268,13 +268,13 @@ INCLUDE_ASM("object/keyframeanim", func_001CBAF8__FPv);
 // The same code as operator delete, once more.
 void func_001CBAF8(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

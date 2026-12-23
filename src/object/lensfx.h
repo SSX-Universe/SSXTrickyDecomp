@@ -133,7 +133,7 @@ class cLensFXObjNode : public cBxObjNode {
 public:
     cLensFXObjNode(const int bucket);
     virtual ~cLensFXObjNode();
-    virtual void func_0017DF00();
+    virtual void render();
     virtual float sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z) = 0; // SSX 3's name; its own signature
     virtual void func_001EA990() = 0;                    // starts the packet
     virtual void func_001EAA68(tViewInfo* viewInfo) = 0; // sets the view and its scissor rectangle
@@ -147,8 +147,10 @@ public:
     void func_001CD040();
     static void _drawFrameCallBack(void* data); // SSX 3's name
     void func_001CDC80();
-    void func_001CDFC0(float intensity);
-    float func_001CE000();
+    // Descriptive name: Sets the intensity of the lens flare.
+    void setIntensity(float intensity);
+    // Descriptive name: Returns the intensity of the lens flare.
+    float getIntensity();
 
     /* 0x000C */ int Buffer;      // the buffer being filled
     /* 0x0010 */ int ReadyBuffer; // the last buffer whose views are all filled, or -1

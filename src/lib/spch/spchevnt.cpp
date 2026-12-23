@@ -6,8 +6,8 @@
 
 extern int D_003488FC;
 extern int D_00348900;
-extern unsigned int D_0034951C;
-extern unsigned short D_00349520;
+extern unsigned int gLastTick;
+extern unsigned short gLastSubTick;
 
 struct UnkIdList {
     int count;
@@ -41,7 +41,7 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventDatInfo);
 #ifdef SKIP_ASM
 int iSPCH_FindEventDatInfo(EventKey* key, EventDat** out)
 {
-    EventDat* entry = D_00348E08;
+    EventDat* entry = gEventDats;
     int found = 0;
     int i;
 
@@ -107,7 +107,7 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventDat);
 #ifdef SKIP_ASM
 void iSPCH_InitEventDat(void)
 {
-    EventDat* entry = D_00348E08;
+    EventDat* entry = gEventDats;
     for (int i = 7; i >= 0; i--) {
         entry->bank = 0;
         entry->value = 0;
@@ -138,23 +138,23 @@ void iSPCH_InitEventQueue(void)
     int j;
 
     for (i = 0; i < 8; i++) {
-        D_00348E48.counts[i] = 0;
-        D_00348E48.a[i] = -1;
-        D_00348E48.b[i] = -1;
+        gVoxEvents.counts[i] = 0;
+        gVoxEvents.a[i] = -1;
+        gVoxEvents.b[i] = -1;
     }
-    D_00348E48.stolen = 0;
+    gVoxEvents.stolen = 0;
     for (i = 0; i < 16; i++) {
-        D_00348E48.voices[i].active = 0;
-        D_00348E48.voices[i].sub = 0;
-        D_00348E48.voices[i].age = 0;
-        D_00348E48.voices[i].sound = 0;
-        D_00348E48.voices[i].slot = 0xFF;
+        gVoxEvents.voices[i].active = 0;
+        gVoxEvents.voices[i].sub = 0;
+        gVoxEvents.voices[i].age = 0;
+        gVoxEvents.voices[i].sound = 0;
+        gVoxEvents.voices[i].slot = 0xFF;
         for (j = 19; j >= 0; j--) {
-            D_00348E48.voices[i].data[j] = 0;
+            gVoxEvents.voices[i].data[j] = 0;
         }
     }
-    D_0034951C = 0;
-    D_00349520 = 0;
+    gLastTick = 0;
+    gLastSubTick = 0;
 }
 #endif
 
@@ -169,19 +169,19 @@ int iSPCH_FindEventSlot(unsigned int level, int slot, int flag)
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (D_00348E48.voices[i].active == 0) {
+        if (gVoxEvents.voices[i].active == 0) {
             result = i;
             return result;
         }
     }
     if (flag) {
-        skip = D_00348E48.b[slot];
+        skip = gVoxEvents.b[slot];
     }
     now = func_002BEBB0();
     for (i = 0; i < 16; i++) {
-        if (D_00348E48.voices[i].busy == 0) {
-            unsigned int t = D_00348E48.voices[i].sound->timeout;
-            if (t != 0 && t < now - D_00348E48.voices[i].age && skip != i) {
+        if (gVoxEvents.voices[i].busy == 0) {
+            unsigned int t = gVoxEvents.voices[i].sound->timeout;
+            if (t != 0 && t < now - gVoxEvents.voices[i].age && skip != i) {
                 iSPCH_ClearEvent(i);
                 result = i;
                 return result;
@@ -189,14 +189,14 @@ int iSPCH_FindEventSlot(unsigned int level, int slot, int flag)
         }
     }
     for (i = 0; i < 16; i++) {
-        if (D_00348E48.voices[i].busy == 0) {
+        if (gVoxEvents.voices[i].busy == 0) {
             unsigned int vs;
-            unsigned int lv = D_00348E48.voices[i].sound->level;
-            vs = D_00348E48.voices[i].slot;
+            unsigned int lv = gVoxEvents.voices[i].sound->level;
+            vs = gVoxEvents.voices[i].slot;
             if (!(level < lv) && vs == slot && i != skip) {
-                D_00348E48.voices[i].active = 0;
+                gVoxEvents.voices[i].active = 0;
                 result = i;
-                D_00348E48.counts[vs]--;
+                gVoxEvents.counts[vs]--;
                 break;
             }
         }
@@ -209,9 +209,9 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_CheckLastEventIndex);
 #ifdef SKIP_ASM
 int iSPCH_CheckLastEventIndex(int index)
 {
-    int ok = (unsigned int)D_00348E48.a[index] < 16;
+    int ok = (unsigned int)gVoxEvents.a[index] < 16;
 
-    if ((unsigned int)D_00348E48.b[index] >= 16) {
+    if ((unsigned int)gVoxEvents.b[index] >= 16) {
         ok = 0;
     }
     return ok;
@@ -247,9 +247,9 @@ int iSPCH_AddEvent(int* data)
                     D_003488FC = 0;
                     return ok;
                 }
-                last = D_00348E48.b[slot];
-                prev = D_00348E48.a[slot];
-                level = D_00348E48.voices[last].sound->level;
+                last = gVoxEvents.b[slot];
+                prev = gVoxEvents.a[slot];
+                level = gVoxEvents.voices[last].sound->level;
             } else {
                 if (rec->priority < func_002BE908(100, -1)) {
                     D_003488FC = 0;
@@ -266,31 +266,31 @@ int iSPCH_AddEvent(int* data)
                 return ok;
             }
             now = func_002BEBB0();
-            if (now == D_0034951C) {
-                D_00349520++;
+            if (now == gLastTick) {
+                gLastSubTick++;
             } else {
-                D_00349520 = 0;
+                gLastSubTick = 0;
             }
-            D_0034951C = now;
-            D_00348E48.voices[index].sound = rec;
-            D_00348E48.voices[index].slot = slot;
-            D_00348E48.voices[index].sub = D_00349520;
-            D_00348E48.voices[index].age = now;
-            D_00348E48.voices[index].next = -1;
-            D_00348E48.voices[index].busy = linked;
+            gLastTick = now;
+            gVoxEvents.voices[index].sound = rec;
+            gVoxEvents.voices[index].slot = slot;
+            gVoxEvents.voices[index].sub = gLastSubTick;
+            gVoxEvents.voices[index].age = now;
+            gVoxEvents.voices[index].next = -1;
+            gVoxEvents.voices[index].busy = linked;
             if (linked) {
-                D_00348E48.voices[prev].next = index;
+                gVoxEvents.voices[prev].next = index;
             }
             for (i = 0; i < 20; i++) {
-                D_00348E48.voices[index].data[i] = data[i];
+                gVoxEvents.voices[index].data[i] = data[i];
             }
             if (!linked) {
-                D_00348E48.counts[slot]++;
+                gVoxEvents.counts[slot]++;
             }
-            D_00348E48.voices[index].active = 1;
-            D_00348E48.a[slot] = index;
+            gVoxEvents.voices[index].active = 1;
+            gVoxEvents.a[slot] = index;
             if (!linked) {
-                D_00348E48.b[slot] = index;
+                gVoxEvents.b[slot] = index;
             }
             ok = 1;
         }
@@ -364,10 +364,10 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
     bestLevel = 0;
     bestSub = 0;
 
-    now = func_002BEBB0() + D_00349518;
+    now = func_002BEBB0() + gPreLoadTicks;
     for (i = 0; i < 16; i++) {
-        if (D_00348E48.voices[i].active != 0 && D_00348E48.voices[i].slot == slot && D_00348E48.voices[i].busy == 0) {
-            UnkEventRec* rec = D_00348E48.voices[i].sound;
+        if (gVoxEvents.voices[i].active != 0 && gVoxEvents.voices[i].slot == slot && gVoxEvents.voices[i].busy == 0) {
+            UnkEventRec* rec = gVoxEvents.voices[i].sound;
             int timedOut = 0;
             int locked = 0;
             int listed = 1;
@@ -376,17 +376,17 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
             if (follow != 0) {
                 listed = iSPCH_EventInFollowGroup(rec->id, follow);
             }
-            age = now - D_00348E48.voices[i].age;
+            age = now - gVoxEvents.voices[i].age;
             if (rec->timeout != 0 && rec->timeout < age) {
                 timedOut = 1;
             }
-            if (D_003494F8[slot] == 1 && (rec->flags & 1)) {
+            if (gFilterSetting[slot] == 1 && (rec->flags & 1)) {
                 // Whether the event's level is below the one its bank sets.
                 EventKey key;
                 EventDat* entry;
                 int below = 0;
 
-                key = *reinterpret_cast<EventKey*>(D_00348E48.voices[i].data);
+                key = *reinterpret_cast<EventKey*>(gVoxEvents.voices[i].data);
                 if (iSPCH_FindEventDatInfo(&key, &entry)) {
                     if (rec->level < entry->bank->level) {
                         below = 1;
@@ -401,12 +401,12 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
                     best = i;
                     bestAge = age;
                     bestLevel = rec->level;
-                    bestSub = D_00348E48.voices[best].sub;
+                    bestSub = gVoxEvents.voices[best].sub;
                 } else if (rec->level == bestLevel) {
-                    if (age < bestAge || (age == bestAge && bestSub < D_00348E48.voices[i].sub)) {
+                    if (age < bestAge || (age == bestAge && bestSub < gVoxEvents.voices[i].sub)) {
                         best = i;
                         bestAge = age;
-                        bestSub = D_00348E48.voices[best].sub;
+                        bestSub = gVoxEvents.voices[best].sub;
                     }
                 }
             }
@@ -425,9 +425,9 @@ int iSPCH_ChooseEvent(int slot)
     int event;
 
     func_002BBD68(&follow);
-    if (D_003494B0[slot].id != 0xFFFF) {
+    if (gVoxInGame[slot].id != 0xFFFF) {
         UnkEventRec* rec =
-            reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(reinterpret_cast<EventKey*>(&D_003494B0[slot])));
+            reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(reinterpret_cast<EventKey*>(&gVoxInGame[slot])));
 
         if (rec != 0) {
             int found = 0;
@@ -464,14 +464,14 @@ void func_002BC170(void)
 {
     int i;
     for (i = 0; i < 16; i++) {
-        if (D_00348E48.voices[i].active) {
-            D_00348E48.voices[i].active = 0;
-            D_00348E48.counts[D_00348E48.voices[i].slot]--;
+        if (gVoxEvents.voices[i].active) {
+            gVoxEvents.voices[i].active = 0;
+            gVoxEvents.counts[gVoxEvents.voices[i].slot]--;
         }
     }
     for (i = 0; i < 8; i++) {
-        if (D_00348E48.counts[i]) {
-            D_00348E48.counts[i] = 0;
+        if (gVoxEvents.counts[i]) {
+            gVoxEvents.counts[i] = 0;
         }
     }
     iSPCH_InitInGame();
@@ -482,7 +482,7 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC1E8);
 #ifdef SKIP_ASM
 int func_002BC1E8(int index)
 {
-    return D_00348E48.counts[index];
+    return gVoxEvents.counts[index];
 }
 #endif
 
@@ -494,35 +494,35 @@ void iSPCH_ClearEvent(unsigned int index)
     int next = -1;
 
     if (index < 16) {
-        if (D_00348E48.voices[index].busy == 0) {
-            slot = D_00348E48.voices[index].slot;
-            D_00348E48.voices[index].active = 0;
-            if (index == D_00348E48.b[slot]) {
-                D_00348E48.b[slot] = -1;
+        if (gVoxEvents.voices[index].busy == 0) {
+            slot = gVoxEvents.voices[index].slot;
+            gVoxEvents.voices[index].active = 0;
+            if (index == gVoxEvents.b[slot]) {
+                gVoxEvents.b[slot] = -1;
             }
-            if (index == D_00348E48.a[slot]) {
-                D_00348E48.a[slot] = -1;
+            if (index == gVoxEvents.a[slot]) {
+                gVoxEvents.a[slot] = -1;
             }
-            next = D_00348E48.voices[index].next;
+            next = gVoxEvents.voices[index].next;
             while (next != -1) {
                 if ((unsigned int)next >= 16) {
                     break;
                 }
-                if (D_00348E48.voices[next].busy != 0 && D_00348E48.voices[next].active != 0) {
-                    if (next == D_00348E48.a[slot]) {
-                        D_00348E48.a[slot] = -1;
+                if (gVoxEvents.voices[next].busy != 0 && gVoxEvents.voices[next].active != 0) {
+                    if (next == gVoxEvents.a[slot]) {
+                        gVoxEvents.a[slot] = -1;
                     }
-                    D_00348E48.voices[next].active = 0;
-                    next = D_00348E48.voices[next].next;
+                    gVoxEvents.voices[next].active = 0;
+                    next = gVoxEvents.voices[next].next;
                 } else {
                     next = -1;
                 }
             }
-            if (D_00348E48.voices[index].busy == 0) {
-                D_00348E48.counts[slot]--;
+            if (gVoxEvents.voices[index].busy == 0) {
+                gVoxEvents.counts[slot]--;
             }
-            if (D_00348E48.counts[slot] < 0) {
-                D_00348E48.counts[slot] = 0;
+            if (gVoxEvents.counts[slot] < 0) {
+                gVoxEvents.counts[slot] = 0;
             }
         }
     }
@@ -539,26 +539,26 @@ void iSPCH_ClearOldEvents(int index)
     unsigned int sub;
     int i;
 
-    age = D_00348E48.voices[index].age;
-    slot = D_00348E48.voices[index].slot;
-    sub = D_00348E48.voices[index].sub;
-    D_00348E48.stolen = 0;
+    age = gVoxEvents.voices[index].age;
+    slot = gVoxEvents.voices[index].slot;
+    sub = gVoxEvents.voices[index].sub;
+    gVoxEvents.stolen = 0;
     for (i = 0; i < 16; i++) {
         if (i == index) {
             continue;
         }
-        if (!D_00348E48.voices[i].active || D_00348E48.voices[i].slot != slot || D_00348E48.voices[i].busy != 0) {
+        if (!gVoxEvents.voices[i].active || gVoxEvents.voices[i].slot != slot || gVoxEvents.voices[i].busy != 0) {
             continue;
         }
-        unsigned int otherAge = D_00348E48.voices[i].age;
-        unsigned int otherSub = D_00348E48.voices[i].sub;
+        unsigned int otherAge = gVoxEvents.voices[i].age;
+        unsigned int otherSub = gVoxEvents.voices[i].sub;
         if (otherAge < age || (otherAge == age && otherSub < sub)) {
-            if (((D_00348E48.voices[i].sound->flags >> 2) & 1) == 0) {
+            if (((gVoxEvents.voices[i].sound->flags >> 2) & 1) == 0) {
                 iSPCH_ClearEvent(i);
             }
-        } else if (D_00348E48.voices[i].sound->priority == 100) {
-            if (D_00348E48.voices[i].slot == slot) {
-                D_00348E48.stolen = 1;
+        } else if (gVoxEvents.voices[i].sound->priority == 100) {
+            if (gVoxEvents.voices[i].slot == slot) {
+                gVoxEvents.stolen = 1;
             }
         }
     }
@@ -571,8 +571,8 @@ int func_002BC490(int a)
 {
     int result = 1;
 
-    if (D_00348DE0.eventRule != 0) {
-        result = D_00348DE0.eventRule(a);
+    if (gCallbacks.eventRule != 0) {
+        result = gCallbacks.eventRule(a);
     }
     return result;
 }
@@ -583,7 +583,7 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC4C0);
 void func_002BC4C0(int index)
 {
     if (iSPCH_CheckLastEventIndex(index)) {
-        int last = D_00348E48.b[index];
+        int last = gVoxEvents.b[index];
         iSPCH_InitSentenceChoice();
         int chosen = iSPCH_ChooseSingleSentence(last);
         iSPCH_ClearEvent(last);
@@ -629,7 +629,7 @@ int SPCH_Choose(int slot)
     int done = 0;
     int result = 0;
 
-    if (D_00348E48.counts[slot] != 0) {
+    if (gVoxEvents.counts[slot] != 0) {
         int event;
         int next;
 
@@ -640,7 +640,7 @@ int SPCH_Choose(int slot)
             if (event < 0) {
                 return result;
             }
-            key = *reinterpret_cast<EventKey*>(D_00348E48.voices[event].data);
+            key = *reinterpret_cast<EventKey*>(gVoxEvents.voices[event].data);
             if (func_002BC490(reinterpret_cast<int>(&key)) == 1) {
                 done = 1;
             } else {
@@ -652,7 +652,7 @@ int SPCH_Choose(int slot)
         iSPCH_InitSentenceChoice();
         do {
             result = iSPCH_ChooseSingleSentence(next);
-            next = D_00348E48.voices[next].next;
+            next = gVoxEvents.voices[next].next;
         } while (next != -1 && result != 0);
         iSPCH_ClearEvent(event);
     }
@@ -672,7 +672,7 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC720);
 #ifdef SKIP_ASM
 void func_002BC720(int value, int index)
 {
-    D_003494F8[index] = value;
+    gFilterSetting[index] = value;
 }
 #endif
 

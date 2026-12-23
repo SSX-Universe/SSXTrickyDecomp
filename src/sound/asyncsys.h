@@ -120,6 +120,6 @@ public:
 };
 
 // The one loader, set by the constructor.
-extern cAsyncSys* D_00342C40;
+extern cAsyncSys* gpAsyncSys;
 
 #endif /* SOUND_ASYNCSYS_H */

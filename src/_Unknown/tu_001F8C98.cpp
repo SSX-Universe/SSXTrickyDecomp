@@ -41,31 +41,31 @@ void cUnknown1F8C98::func_001F8C98(void* shapes)
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "gene");
     if (shape) {
-        Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "gene", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[0] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "gene", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "trik");
     if (shape) {
-        Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "trik", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[1] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "trik", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "cons");
     if (shape) {
-        Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "cons", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[2] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "cons", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "fe_1");
     if (shape) {
-        Unknown15E8[3] = D_00337C58->Unknown724->AddTexture(shape, "fe_1", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[3] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "fe_1", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "fe_2");
     if (shape) {
-        Unknown15E8[4] = D_00337C58->Unknown724->AddTexture(shape, "fe_2", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[4] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "fe_2", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "ps2c");
     if (shape) {
-        Unknown15E8[5] = D_00337C58->Unknown724->AddTexture(shape, "ps2c", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[5] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "ps2c", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "dvd1");
     if (shape) {
-        Unknown15E8[6] = D_00337C58->Unknown724->AddTexture(shape, "dvd1", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[6] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "dvd1", GM_TEXTYPE_DYNAMIC);
     }
 
     Unknown0008[0].Unknown00 = Unknown15E8[0];
@@ -182,15 +182,15 @@ void cUnknown1F8C98::func_001F9080(void* shapes)
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "map1");
     if (shape) {
-        Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "map1", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[0] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "map1", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "map4");
     if (shape) {
-        Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "map4", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[1] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "map4", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "hud1");
     if (shape) {
-        Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "hud1", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[2] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "hud1", GM_TEXTYPE_DYNAMIC);
     }
 
     Unknown0008[0].Unknown00 = Unknown15E8[0];
@@ -342,15 +342,15 @@ void cUnknown1F8C98::func_001F93C8(void* shapes)
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "loa1");
     if (shape) {
-        Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "loa1", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[0] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "loa1", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "loa2");
     if (shape) {
-        Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "loa2", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[1] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "loa2", GM_TEXTYPE_DYNAMIC);
     }
     shape = SHAPE_locatez(shapes, "lcon");
     if (shape) {
-        Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "lcon", GM_TEXTYPE_DYNAMIC);
+        Unknown15E8[2] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "lcon", GM_TEXTYPE_DYNAMIC);
     }
 
     Unknown0008[0].Unknown00 = Unknown15E8[0];
@@ -391,7 +391,7 @@ void cUnknown1F8C98::func_001F9550(void* shapes)
     for (int i = 0; i < 30; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, D_00340A20[i].Name);
         if (shape) {
-            D_00337C58->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Unknown00, shape);
+            cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Unknown00, shape);
         }
     }
 }
@@ -403,7 +403,7 @@ void cUnknown1F8C98::func_001F9608(void* shapes)
 {
     SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
     if (shape) {
-        D_00337C58->Unknown724->SetNewTextureData(Unknown0008[134].Unknown00, shape);
+        cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown0008[134].Unknown00, shape);
     }
 }
 #endif
@@ -432,7 +432,7 @@ void cUnknown1F8C98::func_001F9660(void* shapes)
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
-            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
+            cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
             Unknown0008[pictures[i].Index].Unknown00 = Unknown0008[index].Unknown00;
         }
     }
@@ -470,7 +470,7 @@ void cUnknown1F8C98::func_001F9798(void* shapes)
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
-            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
+            cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
             Unknown0008[pictures[i].Index].Unknown00 = Unknown0008[index].Unknown00;
         }
     }
@@ -626,9 +626,9 @@ int func_001F9D28(void* pictures)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9E50__FPvi);
+INCLUDE_ASM("_Unknown/tu_001F8C98", getPicture__FPvi);
 #ifdef SKIP_ASM
-void* func_001F9E50(void* base, int index)
+void* getPicture(void* base, int index)
 {
     if (index < 0) {
         return &D_003D2060;
@@ -645,9 +645,9 @@ tOverlayRecord* cUnknown1F8C98::func_001F9E78(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9E90__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", copyPicture__14cUnknown1F8C98ii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::func_001F9E90(int to, int from)
+void cUnknown1F8C98::copyPicture(int to, int from)
 {
     Unknown0008[to] = Unknown0008[from];
 }
@@ -709,10 +709,10 @@ void cUnknown1F8C98::func_001F9F38()
     char* data = new ("dummy", 0x10) char[0x4000];
     for (int i = 0; i < 10; i++) {
         Unknown1610[i].Unknown00 =
-            D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+            cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     }
     Unknown0008[134].Unknown00 =
-        D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }
 #endif
