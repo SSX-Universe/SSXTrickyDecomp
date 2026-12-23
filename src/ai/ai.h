@@ -36,6 +36,7 @@ class cLessonMan;
 class cAIWorld;
 class cAIUnknownPlayer;
 class cLessonRiderLink;
+struct tComputerInput; // defined in _Unknown/tu_00138210.cpp
 class cUnknownTextTable;
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).

@@ -31,7 +31,7 @@ public:
     virtual ~cPlayer();
     // These override the rider's virtuals of the same address (cPlayer's vtable of the rider is at 0x36F168).
     virtual void update();
-    virtual void func_00122E50();
+    virtual void func_00122E50(tComputerInput* input);
     virtual void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
     virtual void func_0011A7A0(float amount);
     virtual void func_00122D90(int value);
@@ -90,7 +90,7 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayer);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayerP14tComputerInput);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770__7cPlayerP6cInput);
 #ifdef SKIP_ASM
