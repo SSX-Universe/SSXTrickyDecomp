@@ -133,7 +133,6 @@ INCLUDE_ASM("sound/ps2soundman", AllocSoundMem__16cPS2SoundManageri);
 #ifdef SKIP_ASM
 // Reuses a freed block of the same size, splits a bigger one, or takes new memory below mMainMemHighAddr. Returns the
 // block's id, -1 when there isn't room and -2 while loads are limited.
-// 92.8%, see doc/problematic_functions.md
 int cPS2SoundManager::AllocSoundMem(int size)
 {
     tSoundBlock* block;
