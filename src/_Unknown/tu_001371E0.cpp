@@ -62,7 +62,8 @@ float cComputer::calcTurn(const t4vect& target)
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: a value scaled by the rider's setting at 0x86C, unless that is 1.
+// Descriptive name: a value scaled by the rider's setting at 0x86C, unless that is 1. Inlined in retail; written in place,
+// followPathCruise is 97.4%.
 static inline float scaleSetting(float setting, float value)
 {
     if (setting != 1.0f) {

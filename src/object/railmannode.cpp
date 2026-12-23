@@ -2987,7 +2987,8 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 #ifdef SKIP_ASM
-// Descriptive name. The index comes as a reference: with a value our compiler loads it later than retail does.
+// Descriptive name: inlined in retail; written in place, the constructor is 75.8%. The index comes as a reference: with a
+// value our compiler loads it later than retail does.
 static inline tCameraAnimation* findCameraAnimation(const int& index)
 {
     return static_cast<tCameraAnimation*>(D_00346488.Resolver.func_00254B78(index));

@@ -869,7 +869,8 @@ extern int D_0031D378[4][16]; // the materials of the four animations
 
 // The materials the crowd is drawn with, one for each block (descriptive name).
 struct tCrowdBoxMaterialBlock {
-    void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; } // descriptive name
+    // Descriptive name: inlined in retail; written in place, func_00145E08 is 97.3%.
+    void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; }
 
     /* 0x00 */ int NumMaterials;
     /* 0x04 */ tMaterialRecord* Materials[16];
