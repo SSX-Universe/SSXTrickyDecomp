@@ -71,6 +71,7 @@ void cApplication::func_0017B848(int index)
 
 INCLUDE_ASM("bx/appman", func_0017B8A8__12cApplication);
 #ifdef SKIP_ASM
+// 99.6%, see doc/problematic_functions.md
 void cApplication::func_0017B8A8()
 {
     Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;

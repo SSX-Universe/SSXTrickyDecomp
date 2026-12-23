@@ -55,7 +55,7 @@ int cInput::func_00179900(int index)
 
 INCLUDE_ASM("input/input", func_00179940__6cInputi);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
+// 95.2%, see doc/problematic_functions.md
 // The value of an axis entry: the first of its pad inputs that is not zero, negated, zeroed when it points the
 // wrong way for the entry or is inside the dead zone.
 float cInput::func_00179940(int index)
