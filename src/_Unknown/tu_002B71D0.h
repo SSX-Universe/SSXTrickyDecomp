@@ -17,9 +17,9 @@ struct tDeci2Packet {
 class CDeci2CopydataCommDriver : public CCommDriver {
 public:
     CDeci2CopydataCommDriver()
-        : Unknown1CC(0),
+        : Unknown1CC(false),
           Unknown1D0(0),
-          Unknown1D4(0)
+          Unknown1D4(false)
     {
     }
     virtual ~CDeci2CopydataCommDriver();
@@ -33,9 +33,11 @@ public:
     void func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
     int func_002B7570();
 
-    /* 0x1CC */ int Unknown1CC;
+    // Nothing reads these. The first and last are bools (or pointers): retail's inlined constructor moves the middle store
+    // past them, which the compiler doesn't do when all three are ints.
+    /* 0x1CC */ bool Unknown1CC;
     /* 0x1D0 */ int Unknown1D0;
-    /* 0x1D4 */ int Unknown1D4;
+    /* 0x1D4 */ bool Unknown1D4;
 };
 
 int func_002B7700(); // whether a packet is waiting

@@ -7,7 +7,6 @@ INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B79F8);
 
 INCLUDE_ASM("_Unknown/tu_002B79F8", __14cUnknown2B7A08i);
 #ifdef SKIP_ASM
-// 92.2%, see doc/problematic_functions.md
 cUnknown2B7A08::cUnknown2B7A08(int size)
 {
     BufferSize = size + sizeof(tCommPacket);
