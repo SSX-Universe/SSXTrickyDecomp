@@ -62,8 +62,8 @@ void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP
         t4Vector vt = v - vn * hitN;
         float lv = ~vt;
         t4Vector vtn = vt / lv;
-        float t = vtn * ((InvMOI * (r % vtn)) % r);
-        float impulse = -friction * lv / (InvM + t);
+        float t = vtn * ((getInvMOI() * (r % vtn)) % r);
+        float impulse = -friction * lv / (getInvM() + t);
         t4Vector f = impulse * vtn;
         applyImpulse(r, f);
         v = pointVelocity(hitP);
@@ -72,8 +72,8 @@ void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP
             return;
         }
     }
-    float t = hitN * ((InvMOI * (r % hitN)) % r);
-    float impulse = -(elastic + 1.0f) * vn / (InvM + t);
+    float t = hitN * ((getInvMOI() * (r % hitN)) % r);
+    float impulse = -(elastic + 1.0f) * vn / (getInvM() + t);
     t4Vector force = impulse * hitN;
     applyImpulse(r, force);
 }

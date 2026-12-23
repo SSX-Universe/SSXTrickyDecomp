@@ -1123,11 +1123,15 @@ struct tMakeUVScrollData {
     /* 0x20 */ float Unknown20;
 };
 
+// Whether a model used by UV scroll nodes was drawn already (descriptive names). An enum and not an int: retail doesn't
+// load the slot again after it has stored one of these (cUVScrollNode's destructor).
+enum tUVScrollDrawn { kUVScrollNotDrawn, kUVScrollDrawn };
+
 // How many UV scroll nodes use a model (unnamed table D_0031D938 of 128 entries; descriptive name). Size 0xC.
 struct tUVScrollModelUse {
     /* 0x0 */ tModelRecord* Model; // 0 for a free entry
     /* 0x4 */ int Count;
-    /* 0x8 */ int Unknown8; // set when the last node of a model goes
+    /* 0x8 */ tUVScrollDrawn Unknown8; // set when the last node of a model goes
 };
 extern tUVScrollModelUse D_0031D938[128];
 

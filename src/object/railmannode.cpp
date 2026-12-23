@@ -34,17 +34,6 @@ void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* 
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
-#ifdef SKIP_ASM
-// Descriptive name: the texture a flip starts at, the one the script names or a random one from first up.
-static inline int startTexture(int id, float first)
-{
-    if (id < first) {
-        return EA::Math::floatToInt(EA::Math::fCeil(frand(first, first + 8.0f)));
-    }
-    return id;
-}
-#endif
-
 extern const float D_0031D350[8]; // half a sine wave, the bend of a fence's grid
 
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
@@ -243,6 +232,7 @@ void cRollerNode::func_0013F448(cBoarder* rider)
 
 INCLUDE_ASM("object/railmannode", func_0013F5C8__11cRollerNodeP11cRollerNode);
 #ifdef SKIP_ASM
+// 95.2%, see doc/problematic_functions.md
 // Bounces off another roller node with half of both nodes' elasticity, and sets the other one off.
 void cRollerNode::func_0013F5C8(cRollerNode* other)
 {
@@ -257,10 +247,9 @@ void cRollerNode::func_0013F5C8(cRollerNode* other)
             t4Vector r = point - Pose.P;
             t4Vector otherR = point - other->Pose.P;
             float elastic = (ContactElastic + other->ContactElastic) * 0.5f;
-            float impulse = -(elastic + 1.0f) * vn
-                / (InvM + other->InvM + normal * ((InvMOI * (r % normal)) % r)
-                    + normal * ((other->InvMOI * (otherR % normal)) % otherR));
-            t4Vector force = impulse * normal;
+            float turn = normal * ((getInvMOI() * (r % normal)) % r);
+            float otherTurn = normal * ((other->getInvMOI() * (otherR % normal)) % otherR);
+            t4Vector force = -(elastic + 1.0f) * vn / (getInvM() + other->getInvM() + turn + otherTurn) * normal;
             applyImpulse(r, force);
             other->applyImpulse(otherR, -1.0f * force);
             other->func_0013F448(0);
@@ -455,14 +444,16 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
 #ifdef SKIP_ASM
-// 92.1%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
 {
     StateRail = data->Rail;
     StateTime = EA::Math::floatToInt(data->Time * 60.0f);
     unsigned int flags = Instance->m_iFlags;
-    flags = (flags & ~2u) | 4;
-    flags = (flags & ~0x20u) | 0x40;
+    flags &= ~2u;
+    flags |= 4;
+    flags &= ~0x20u;
+    flags |= 0x40;
     bool enable = data->Enable != 0;
     StateEnable = enable;
     Instance->m_iFlags = flags;
@@ -1169,8 +1160,8 @@ cUVScrollNode::~cUVScrollNode()
     if (Unknown68 >= 0) {
         D_0031D938[Unknown68].Count--;
         if (D_0031D938[Unknown68].Count <= 0) {
-            D_0031D938[Unknown68].Unknown8 = 1;
             D_0031D938[Unknown68].Model = 0;
+            D_0031D938[Unknown68].Unknown8 = kUVScrollDrawn;
             D_0031D938[Unknown68].Count = 0;
         }
     }
@@ -1314,7 +1305,7 @@ void cUVScrollNode::func_0017DF00()
     }
     if (Unknown68 >= 0) {
         int drawn = D_0031D938[Unknown68].Unknown8;
-        D_0031D938[Unknown68].Unknown8 = 1;
+        D_0031D938[Unknown68].Unknown8 = kUVScrollDrawn;
         if (drawn) {
             scroll = 0;
         }
@@ -1338,7 +1329,7 @@ void cUVScrollNode::func_001427B8(tTexFlipMaterialBlockRecord* materials, int fl
     }
     if (Unknown68 >= 0) {
         int drawn = D_0031D938[Unknown68].Unknown8;
-        D_0031D938[Unknown68].Unknown8 = 1;
+        D_0031D938[Unknown68].Unknown8 = kUVScrollDrawn;
         if (drawn) {
             scroll = 0;
         }
@@ -1496,7 +1487,7 @@ void cTexFlip::func_00142DA8()
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 88.9%, see doc/problematic_functions.md
+// 92.4%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
@@ -1508,7 +1499,11 @@ cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlip
     StateUnknown08 = data->Unknown1C;
     StateUnknown18 = StateUnknown14;
     StateUnknown24 = 30;
-    StateUnknown1C = startTexture(data->StartId, StateUnknown10);
+    if (data->StartId < StateUnknown10) {
+        StateUnknown1C = EA::Math::floatToInt(EA::Math::fCeil(frand(StateUnknown10, StateUnknown10 + 8.0f)));
+    } else {
+        StateUnknown1C = data->StartId;
+    }
     if (data->StartId == -2.0f) {
         StateUnknown28 = 1;
     } else {
@@ -2418,7 +2413,7 @@ void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data)
     : cUVScrollNode(bucket, 0x13, inst, data)
 {
@@ -2428,7 +2423,11 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* in
     state->StateUnknown1C = state->StateUnknown18;
     state->StateUnknown14 = 0.0f;
     state->StateUnknown0C = data->Unknown30;
-    state->StateUnknown10 = startTexture(data->StartId, state->StateUnknown14);
+    if (data->StartId < state->StateUnknown14) {
+        state->StateUnknown10 = EA::Math::floatToInt(EA::Math::fCeil(frand(state->StateUnknown14, state->StateUnknown14 + 8.0f)));
+    } else {
+        state->StateUnknown10 = data->StartId;
+    }
     if (data->StartId == -2.0f) {
         state->StateUnknown20 = 1;
     } else {
@@ -2880,12 +2879,13 @@ cEmitterNode::~cEmitterNode()
 
 INCLUDE_ASM("object/railmannode", update__12cEmitterNode);
 #ifdef SKIP_ASM
-// 84.0%, see doc/problematic_functions.md
 void cEmitterNode::update()
 {
     if ((Unknown18->m_iFlags & 0x900) != 0x100) {
         delete this;
-    } else if (Effect.Unknown00 < 0.0f) {
+        return;
+    }
+    if (Effect.Unknown00 < 0.0f) {
         Effect.func_001D8B20();
     } else {
         Effect.func_001D8B20();
@@ -2993,10 +2993,15 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 #ifdef SKIP_ASM
-// 75.8%, see doc/problematic_functions.md
+// Descriptive name. The index comes as a reference: with a value our compiler loads it later than retail does.
+static inline tCameraAnimation* findCameraAnimation(const int& index)
+{
+    return static_cast<tCameraAnimation*>(D_00346488.Resolver.func_00254B78(index));
+}
+
 cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, 1000)
 {
-    Animation = static_cast<tCameraAnimation*>(D_00346488.Resolver.func_00254B78(data->Animation));
+    Animation = findCameraAnimation(data->Animation);
     func_00148350(data);
 }
 #endif

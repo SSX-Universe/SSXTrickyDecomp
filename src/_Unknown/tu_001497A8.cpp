@@ -49,7 +49,7 @@ INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A50__Fv);
 void func_00149A50()
 {
     for (int i = 0; i < 128; i++) {
-        D_0031D938[i].Unknown8 = 0;
+        D_0031D938[i].Unknown8 = kUVScrollNotDrawn;
     }
 }
 #endif
