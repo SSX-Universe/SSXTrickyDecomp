@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #endif
 #include "bx/appman.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "realmem.h"
 #include "file_stubs.h"
 #include "filesys_internal.h"
@@ -310,196 +311,52 @@ INCLUDE_ASM("_Unknown/tu_0017B748", _GLOBAL_$I$__12cApplicationP13cExecutionMan)
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1F8C98);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A0__12cApplication);
-#ifdef SKIP_ASM
-char* cApplication::func_0017C2A0()
-{
-    return Unknown740;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A8__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2A8()
-{
-    return Unknown738;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2B0__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2B0()
-{
-    Unknown7C4 = !Unknown7C4;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C0__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::func_0017C2C0()
-{
-    return Unknown7C4;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C8__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2C8()
-{
-    Unknown7C0 = !Unknown7C0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2D8__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::func_0017C2D8()
-{
-    return Unknown7C0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2E0__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2E0()
-{
-    Unknown698.close();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2E8__12cApplication);
-#ifdef SKIP_ASM
-cFont* cApplication::func_0017C2E8()
-{
-    return Unknown60;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2F0__12cApplication);
-#ifdef SKIP_ASM
-cFont* cApplication::func_0017C2F0()
-{
-    return Unknown5C;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2F8__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2F8()
-{
-    return Unknown58;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getTextTable__12cApplication);
-#ifdef SKIP_ASM
-void* cApplication::getTextTable()
-{
-    return Unknown50;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", hasFE3D__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::hasFE3D()
-{
-    return Unknown734 != 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", hasGame__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::hasGame()
-{
-    return Unknown730 != 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C328__12cApplication);
-#ifdef SKIP_ASM
-cAIUnknown72C* cApplication::func_0017C328()
-{
-    return Unknown72C;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getPictures__12cApplication);
-#ifdef SKIP_ASM
-void* cApplication::getPictures()
-{
-    return Unknown728;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getGraphicsMan__12cApplication);
-#ifdef SKIP_ASM
-cPS2GraphicsMan* cApplication::getGraphicsMan()
-{
-    return Unknown724;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getFE3D__12cApplication);
-#ifdef SKIP_ASM
-cFE3D* cApplication::getFE3D()
-{
-    return Unknown734;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getGame__12cApplication);
-#ifdef SKIP_ASM
-cGame* cApplication::getGame()
-{
-    return Unknown730;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", setGame__12cApplicationP5cGame);
-#ifdef SKIP_ASM
-void cApplication::setGame(cGame* value)
-{
-    Unknown730 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", setFE3D__12cApplicationP5cFE3D);
-#ifdef SKIP_ASM
-void cApplication::setFE3D(cFE3D* value)
-{
-    Unknown734 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C360__12cApplicationi);
-#ifdef SKIP_ASM
-int cApplication::func_0017C360(int index)
-{
-    return Unknown64.getId(index);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C380__12cApplicationi);
-#ifdef SKIP_ASM
-int cApplication::func_0017C380(int value)
-{
-    return Unknown64.findId(value);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C3A0__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C3A0()
-{
-    return Unknown64.Unknown000;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", getModelName__12cApplicationi);
-#ifdef SKIP_ASM
-const char* cApplication::getModelName(int index)
-{
-    return func_00186350(&Unknown64, index);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __tf12cApplication);
 
