@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "sndplayopts.h"
+#endif
 #include "realmem.h"
 #include "sound/sndplayopts.h"
 
@@ -67,89 +70,117 @@ cSndPlayOpts::~cSndPlayOpts()
 #endif
 
 INCLUDE_ASM("sound/sndplayopts", OPTS_Radius__12cSndPlayOptsff);
+#ifdef SKIP_ASM
+void cSndPlayOpts::OPTS_Radius(float radius, float vanish)
+{
+    mRadius[mInst] = radius;
+    if (vanish < 0.0f) {
+        mVanish[mInst] = radius;
+    } else {
+        mVanish[mInst] = vanish;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/sndplayopts", func_00226E28);
+// The rest, up to the type info, are the copies of the header's inline functions.
+INCLUDE_ASM("sound/sndplayopts", OPTS_CloseOnEnd__12cSndPlayOptsb);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226E40);
+INCLUDE_ASM("sound/sndplayopts", OPTS_ExternalVol__12cSndPlayOptsb);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226E58);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Callback__12cSndPlayOptsPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226E88);
+INCLUDE_ASM("sound/sndplayopts", OPTS_VolControl__12cSndPlayOptsPf);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226EA0);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Ptr__12cSndPlayOptsPv);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226EB8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Viewport__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226ED0);
+INCLUDE_ASM("sound/sndplayopts", OPTS_StaticPos__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226EF0);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Position__12cSndPlayOptsPCv);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F08);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Elevation__12cSndPlayOptss);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F28);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Azimuth__12cSndPlayOptsUs);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F48);
+INCLUDE_ASM("sound/sndplayopts", OPTS_DelayLevel__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F60);
+INCLUDE_ASM("sound/sndplayopts", OPTS_DelayFeedback__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F78);
+INCLUDE_ASM("sound/sndplayopts", OPTS_DelayTime__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226F90);
+INCLUDE_ASM("sound/sndplayopts", OPTS_DelayCount__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226FA8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Bend__12cSndPlayOptsSc);
 
-INCLUDE_ASM("sound/sndplayopts", func_00226FC8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_ScaleVol__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227128);
+INCLUDE_ASM("sound/sndplayopts", OPTS_ScaleVol__12cSndPlayOptsf);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227268);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Vol__12cSndPlayOptsi);
 
-INCLUDE_ASM("sound/sndplayopts", func_002272F8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Velocity__12cSndPlayOptsSc);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227318);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Key__12cSndPlayOptsSc);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227338);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Close__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227350);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Open__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227508);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Reset__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002276B8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_SetDefault__12cSndPlayOpts);
 
 INCLUDE_ASM("sound/sndplayopts", OPTS_LibDefault__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227720);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetCloseOnEnd__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227738);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetExternalVol__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227750);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetRadius__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227768);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetVanish__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227780);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetViewport__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227798);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetPtr__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002277B0);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetDelay__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002277C8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetElevation__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002277E8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetAzimuth__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227808);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetCallback__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227848);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetVolControl__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227860);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetVol__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227878);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetStaticPos__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227890);
+INCLUDE_ASM("sound/sndplayopts", OPTS_GetPos__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002278A8);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Current__12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_002278C0);
+INCLUDE_ASM("sound/sndplayopts", OPTS_Instance__12cSndPlayOpts);
 
 INCLUDE_ASM("sound/sndplayopts", __tf12cSndPlayOpts);
 
-INCLUDE_ASM("sound/sndplayopts", func_00227920);
+INCLUDE_ASM("sound/sndplayopts", func_00227920__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00227920(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

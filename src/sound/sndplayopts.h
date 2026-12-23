@@ -1,6 +1,10 @@
 #ifndef SOUND_SNDPLAYOPTS_H
 #define SOUND_SNDPLAYOPTS_H
 
+// The inline functions have out-of-line copies in sound/sndplayopts (#pragma implementation in the .cpp), in the reverse
+// of the declaration order.
+#pragma interface
+
 #include "common.h"
 #include "snd.h"
 #include "sound/soundsys.h"
@@ -26,44 +30,51 @@ class cSndPlayOpts : public cSoundSys {
 public:
     cSndPlayOpts(eSOUNDDEF_MODE mode);
     ~cSndPlayOpts();
-    int OPTS_GetViewport();
-    // Getters of the current level (SSX 3's names); inline, as in retail.
+    // The members from here to OPTS_CloseOnEnd are inline and work on the current level (SSX 3's names and order).
+    int OPTS_Instance() { return mInst; }
+    SNDPLAYOPTS* OPTS_Current() { return &mCurrent[mInst]; }
+    const void* OPTS_GetPos() { return mPosition[mInst]; }
+    bool OPTS_GetStaticPos() { return mPosStatic[mInst]; }
     int OPTS_GetVol() { return mBaseVol[mInst]; }
     float* OPTS_GetVolControl() { return mVolControl[mInst]; }
-    const void* OPTS_GetPos() { return mPosition[mInst]; }
-    float OPTS_GetRadius() { return mRadius[mInst]; }
-    bool OPTS_GetStaticPos() { return mPosStatic[mInst]; }
     tSndPlayCallback OPTS_GetCallback() { return mCallback[mInst]; }
+    unsigned short OPTS_GetAzimuth() { return mCurrent[mInst].azimuth; }
+    short OPTS_GetElevation() { return mCurrent[mInst].elevation; }
+    cDelayOpts* OPTS_GetDelay() { return &mDelay[mInst]; }
     void* OPTS_GetPtr() { return mPtr[mInst]; }
+    int OPTS_GetViewport() { return mViewport[mInst]; }
     float OPTS_GetVanish() { return mVanish[mInst]; }
+    float OPTS_GetRadius() { return mRadius[mInst]; }
     bool OPTS_GetExternalVol() { return mExternalVol[mInst]; }
     bool OPTS_GetCloseOnEnd() { return mCloseOnEnd[mInst]; }
-    cDelayOpts* OPTS_GetDelay() { return &mDelay[mInst]; }
-    SNDPLAYOPTS* OPTS_Current() { return &mCurrent[mInst]; }
-    void OPTS_Open(); // pushes a level with the defaults
-    // Setters of the current level (SSX 3's names).
-    void OPTS_Position(const void* pos);
+    void OPTS_LibDefault(); // the sound library's defaults for the current level
+    void OPTS_SetDefault(); // makes the current level the defaults
+    void OPTS_Reset();      // gives the current level the defaults
+    void OPTS_Open();       // pushes a level with the defaults
+    void OPTS_Close();      // pops a level
+    void OPTS_Key(signed char key);
+    void OPTS_Velocity(signed char velocity);
     void OPTS_Vol(int vol);
-    void OPTS_VolControl(float* control);
     void OPTS_ScaleVol(float scale);
     void OPTS_ScaleVol(int scale);
     void OPTS_Bend(signed char bend);
     void OPTS_DelayCount(int count);
     void OPTS_DelayTime(int time);
     void OPTS_DelayFeedback(int feedback);
+    void OPTS_DelayLevel(int level);
+    void OPTS_Azimuth(unsigned short azimuth);
+    void OPTS_Elevation(short elevation);
+    void OPTS_Position(const void* pos);
     void OPTS_StaticPos();
     void OPTS_Viewport(int viewport);
-    void OPTS_LowPassCutOffFrequency(int frequency);
+    void OPTS_LowPassCutOffFrequency(int frequency); // retail has no copy of this one here
     void OPTS_Ptr(void* ptr);
+    void OPTS_VolControl(float* control);
     void OPTS_Callback(tSndPlayCallback callback);
     void OPTS_ExternalVol(bool external);
     void OPTS_CloseOnEnd(bool close);
     // Sets mRadius, and mVanish to vanish or, when that is negative, to radius (descriptive name, from SSX 3).
     void OPTS_Radius(float radius, float vanish);
-    void OPTS_Close(); // pops a level
-    int OPTS_LibDefault(); // the sound library's defaults for the current level (SSX 3's name)
-    void OPTS_SetDefault(); // makes the current level the defaults (SSX 3's name)
-    void resetCurrent(); // gives the current level the defaults (shared with OPTS_Open in SSX 3)
 
     /* 0x08 */ SNDPLAYOPTS mDefault;
     /* 0x20 */ volatile int mInst; // the current level
@@ -82,10 +93,9 @@ public:
     /* 0x7C */ bool* mCloseOnEnd;
 };
 
-// Inline, as in retail: no out-of-line copy is called.
-inline int cSndPlayOpts::OPTS_GetViewport()
+inline void cSndPlayOpts::OPTS_LibDefault()
 {
-    return mViewport[mInst];
+    SNDplaysetdef(&mCurrent[mInst]);
 }
 
 inline void cSndPlayOpts::OPTS_SetDefault()
@@ -98,7 +108,7 @@ inline void cSndPlayOpts::OPTS_Close()
     mInst--;
 }
 
-inline void cSndPlayOpts::resetCurrent()
+inline void cSndPlayOpts::OPTS_Reset()
 {
     mCurrent[mInst] = mDefault;
     mPosition[mInst] = 0;
@@ -155,6 +165,31 @@ inline void cSndPlayOpts::OPTS_Bend(signed char bend)
     mCurrent[mInst].bend = bend;
 }
 
+inline void cSndPlayOpts::OPTS_Key(signed char key)
+{
+    mCurrent[mInst].keynum = key;
+}
+
+inline void cSndPlayOpts::OPTS_Velocity(signed char velocity)
+{
+    mCurrent[mInst].velocity = velocity;
+}
+
+inline void cSndPlayOpts::OPTS_DelayLevel(int level)
+{
+    mDelay[mInst].mLevel = level;
+}
+
+inline void cSndPlayOpts::OPTS_Azimuth(unsigned short azimuth)
+{
+    mCurrent[mInst].azimuth = azimuth;
+}
+
+inline void cSndPlayOpts::OPTS_Elevation(short elevation)
+{
+    mCurrent[mInst].elevation = elevation;
+}
+
 inline void cSndPlayOpts::OPTS_DelayCount(int count)
 {
     mDelay[mInst].mCount = count;
@@ -208,7 +243,7 @@ inline void cSndPlayOpts::OPTS_Viewport(int viewport)
 inline void cSndPlayOpts::OPTS_Open()
 {
     mInst++;
-    resetCurrent();
+    OPTS_Reset();
 }
 
 #endif /* SOUND_SNDPLAYOPTS_H */
