@@ -412,6 +412,9 @@ public:
             Unknown24 = 1;
         }
     }
+    // Descriptive name. Inlined where the overlays set it (func_001C0058 of cHiScoreRecordOverlay and of
+    // cPointDistributionOverlay): retail stores through the address of the object.
+    void setUnknown6C(int value) { Unknown6C = value; }
     void func_00195EE8(); // sets every member to its default
     int func_001964A0(); // how many lines the text has
     void func_001957D8(int count, int cursor); // draws up to count characters (-1: all of them)

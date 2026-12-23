@@ -216,7 +216,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B0188__19cRaceResultsOverlay` | `ui/overlayman` | 87.5% | not narrowed down further | first correct version |
 | `func_001B0BB8__19cRaceResultsOverlay` | `ui/overlayman` | 85.1% | not narrowed down further | first correct version |
 | `func_001B1278__19cRaceResultsOverlayP13tResultsRideri` | `ui/overlayman` | 84.9% | register allocation | results declared before entry: 88.6 before the rebase, not kept; floatToInt at its four sites |
-| `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 81.8% | not narrowed down further | first correct version |
+| `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 86.3% | not narrowed down further | first correct version |
 | `func_001C0050__20cViewHiScoresOverlayi` | `ui/overlayman` | 92.2% | not narrowed down further | first correct version |
 | `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 95.8% | text argument must be last (95.6 with it) | tested |
 | `__21cHiScoreRecordOverlayi` | `ui/overlayman` | 71.8% | retail copies the string into a local array that nothing reads | not reproduced: it would be a dead store |
