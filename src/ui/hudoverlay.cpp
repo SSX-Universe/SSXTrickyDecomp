@@ -3,6 +3,9 @@
 #include "stdio.h"
 #include "render/bxps2tex.h"
 #include "ui/hudoverlay.h"
+
+tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts
+
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "_Unknown/tu_00150E38.h"
@@ -43,8 +46,6 @@ inline cFont* cHUDOverlay::getFont()
     return D_00337C58->Unknown5C;
 }
 #endif
-
-tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts
 
 INCLUDE_RODATA("ui/hudoverlay", D_0038D020);
 
