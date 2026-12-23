@@ -359,6 +359,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_0022A470`, `tu_0022A6D8`, 0x22AAA0-0x22B370 of `worldtrigger` | `sound/icepick/worldsound` | SSX 3 `sound/icepick/worldsound.cpp` in its function order; a static initialiser and two `operator delete` copies end it at 0x22B370 (`TriggerWorldAudio` and `CalculateVolume` are in SSX 3 `worldtrigger.cpp`) |
 | 0x1DB908-0x1DB9F0 of `render/ps2graphicsman` | `render/ps2bezierman` | `cBezierMan` destructor, type info, vtable and the file's `operator delete` copies, after `ps2bezierman`'s static initialiser |
 | 0x2400F8-0x2401A0 of `tu_002400F8` (the rest becomes `_Unknown/tu_002401A0`) | `util/bxps2memcard` | `cMemCard` destructor, type info and the file's `operator delete` copy |
+| 0x2403A8-0x240E80 of `tu_002401A0` | `render/dmautil` | `sendGifDma` to `RebaseChainRefs` with the names and order of SSX 3 `render/dmautil.cpp` (the start rests on that order; `func_00240370`, which also touches the GIF channel, stays in the placeholder) |
 
 ## `object/railmannode` class mapping
 
