@@ -658,8 +658,26 @@ bool cWipeOutMotion::func_0010FD58()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", writeToReplayFrame__14cWipeOutMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cWipeOutMotion::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cWipeoutMotionState& state = *this;
+    state.StateMarker = 0xDEADBF24;
+    state.StateSize = sizeof(cWipeoutMotionState);
+    frame->write(reinterpret_cast<const char*>(&state), sizeof(cWipeoutMotionState));
+    Unknown70.writeToReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", readFromReplayFrame__14cWipeOutMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cWipeOutMotion::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    cWipeoutMotionState& state = *this;
+    frame->read(reinterpret_cast<char*>(&state), sizeof(cWipeoutMotionState));
+    Unknown70.readFromReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__21cWipeOutRecoverMotioni);
 #ifdef SKIP_ASM
@@ -735,8 +753,20 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("_Unknown/tu_0010C198", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110830__10cRigidBodyRC8t4Vector);
+#ifdef SKIP_ASM
+void cRigidBody::func_00110830(const t4Vector& offset)
+{
+    func_001108D0(Pose.P, offset);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110838__15cBroadPhasePairP14cBroadPhaseBox);
+#ifdef SKIP_ASM
+int cBroadPhasePair::func_00110838(cBroadPhaseBox* box)
+{
+    return Boxes[1] == box;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110848);
 

@@ -433,8 +433,24 @@ int cInputParserUnknown::func_0017A208()
 #endif
 
 INCLUDE_ASM("input/input", func_0017A290__6cInputPUiPiPQ26cInput5tAxis);
+#ifdef SKIP_ASM
+void cInput::func_0017A290(unsigned int* values, int* masks, tAxis* axes)
+{
+    MEM_copy(values, Values, sizeof(Values));
+    MEM_copy(masks, Masks, sizeof(Masks));
+    MEM_copy(axes, Axes, sizeof(Axes));
+}
+#endif
 
 INCLUDE_ASM("input/input", func_0017A2F8__6cInputPUiPiPQ26cInput5tAxis);
+#ifdef SKIP_ASM
+void cInput::func_0017A2F8(unsigned int* values, int* masks, tAxis* axes)
+{
+    MEM_copy(Values, values, sizeof(Values));
+    MEM_copy(Masks, masks, sizeof(Masks));
+    MEM_copy(Axes, axes, sizeof(Axes));
+}
+#endif
 
 INCLUDE_ASM("input/input", func_0017A358__6cInputi);
 #ifdef SKIP_ASM
