@@ -208,7 +208,7 @@ void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 86.4%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -455,7 +455,6 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_queue);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 // Queues a file (type 0), a block of memory (1) or a file stream's request (2, its id in offset) on a stream. Returns
 // the request's handle; negative when that fails.
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type)
