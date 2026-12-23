@@ -141,20 +141,20 @@ const char* func_00178330()
 
 INCLUDE_ASM("camera/camcontrol", func_001783E8__Fv);
 #ifdef SKIP_ASM
+// 92.3%, see doc/problematic_functions.md
 // Loads the camera data files for the current track, the common ones and the scripts.
 void func_001783E8()
 {
-    // Retail copies the format to the stack too, but passes the literal to sprintf.
     const char format[] = "data/camera/%s";
     char path[0x80];
     const char* name = func_00178330();
     if (name) {
-        sprintf(path, "data/camera/%s", name);
+        sprintf(path, format, name);
         func_0016E4C0(&D_00336688, path);
     }
-    sprintf(path, "data/camera/%s", func_00178310());
+    sprintf(path, format, func_00178310());
     func_0016E4C0(&D_00336690, path);
-    sprintf(path, "data/camera/%s", func_00178320());
+    sprintf(path, format, func_00178320());
     func_0016E4C0(&D_00336698, path);
 }
 #endif
