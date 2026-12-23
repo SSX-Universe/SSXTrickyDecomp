@@ -9,6 +9,12 @@
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
+#include "main/loadmodules.h"
+#include "filesys.h"
+#include "filesys_internal.h"
+#include "realmem.h"
+#include "shape.h"
+#include <string.h>
 
 extern tAIUnknownRoster D_0032DB6C;
 int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
@@ -319,3 +325,26 @@ tRailResource* func_002609B0(cAIUnknownRefMan* man, int id)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609D0__FP16cAIUnknownRefManPCcPPi);
+#ifdef SKIP_ASM
+// Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
+int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures)
+{
+    if (!func_002C7E38(name)) {
+        return 0;
+    }
+    SHAPEFILE* file = static_cast<SHAPEFILE*>(FILE_loadpack(name, 0x10));
+    int* ids = new ("texidmap", 0x10) int[file->num];
+    for (int i = 0; i < file->num; i++) {
+        char shapeName[5];
+        memset(shapeName, 0, sizeof(shapeName));
+        SHAPE_name(file, i, shapeName);
+        SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(file, i));
+        if (shape) {
+            ids[i] = D_00337C58->Unknown724->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
+        }
+    }
+    REAL__MEM_free(file);
+    *textures = ids;
+    return 1;
+}
+#endif
