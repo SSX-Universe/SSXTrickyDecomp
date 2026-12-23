@@ -7,6 +7,10 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_002B51D8.h"
+#include "fe/fe3danim.h"
+#include "fe/fe3dstates_options.h"
+#include "realmem.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
@@ -21,7 +25,35 @@ struct tFE3DUnknown347F20 {
 };
 extern tFE3DUnknown347F20 D_00347F20[17];
 
+int func_0026CE08(tFE3DUnknown74* record);
+int func_0026CEF8(tFE3DUnknown74* record);
+
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
+#ifdef SKIP_ASM
+cFE3DState::cFE3DState()
+    : Unknown10(2),
+      Unknown14(0),
+      Unknown18(1),
+      Unknown1C(1),
+      Unknown20(1),
+      Unknown24(0),
+      Unknown28(1),
+      Unknown2C(0),
+      Unknown2E(0),
+      Unknown30(0),
+      Unknown34(0),
+      Unknown38(0),
+      Unknown3C(0),
+      Unknown40(0),
+      Unknown44(0),
+      Unknown48(0),
+      Unknown50(0)
+{
+    Unknown34 = new ("f3strtgrp", 0) cFE3DGroup;
+    D_00337C58->Unknown734->Scene.addToEnd(Unknown34);
+    Unknown2D = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", _$_10cFE3DState);
 #ifdef SKIP_ASM
@@ -109,15 +141,126 @@ INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 
 INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
 
-INCLUDE_ASM("fe/fe3dstate", func_00274000);
+INCLUDE_ASM("fe/fe3dstate", func_00274000__10cFE3DStateP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 96.0%, see doc/problematic_functions.md
+void cFE3DState::func_00274000(cFE3DWidget* parent)
+{
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 0, 0, 1);
+    Unknown3C = list;
+    list->unknownSlot44();
+    static_cast<cFE3DMenu*>(Unknown3C)->Unknown144 = 1;
+    static_cast<cFE3DMenu*>(Unknown3C)->Unknown158 = 0;
+    Unknown3C->func_002ACB20(t4Vector(320.0f, 63.0f, 0.0f, 1.0f));
+    Unknown3C->Unknown70 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00274108__10cFE3DStateP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 93.1%, see doc/problematic_functions.md
+void cFE3DState::func_00274108(cFE3DWidget* parent)
+{
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 0, 0, 1);
+    Unknown3C = list;
+    list->Unknown150 = 1;
+    list->Unknown190 = 1;
+    list->Unknown158 = 1;
+    list->Unknown15C = 4.0f;
+    list->Unknown13C = 0;
+    list->Unknown154 = 0;
+    list->func_002ACB20(t4Vector(320.0f, 93.0f, 0.0f, 1.0f));
+    Unknown3C->Unknown70 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00274208__10cFE3DStatefii);
+#ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
+void cFE3DState::func_00274208(float y, int titleId, int mask)
+{
+    func_002720F8(y, titleId, mask, 30);
+    func_00273F18(y, 30);
+    func_00274000(Unknown38);
+    static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown3C);
+    func_002718F0(mask);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00274278__10cFE3DStatefii);
+#ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
+void cFE3DState::func_00274278(float y, int titleId, int mask)
+{
+    func_002720F8(y, titleId, mask, 30);
+    func_00273F18(y, 30);
+    func_00274108(Unknown38);
+    static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown3C);
+    func_002718F0(mask);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002742E8__10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DState::func_002742E8()
+{
+    if (Unknown3C) {
+        Unknown3C->unknownSlot39();
+        Unknown3C->unknownSlot13(static_cast<cFE3DMenu*>(Unknown3C)->Unknown170 * -0.5f);
+        if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown144 && static_cast<cFE3DMenu*>(Unknown3C)->Unknown148) {
+            t4Vector size;
+            static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->Unknown148)->unknownSlot37(&size);
+            float y = Unknown3C->Unknown80.Vector.Y
+                      + (static_cast<cFE3DMenu*>(Unknown3C)->Unknown170.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
+            t4Vector left(138.0f, y, 0.0f, 0.0f);
+            t4Vector right(485.0f, y, 0.0f, 0.0f);
+            placeThing(static_cast<cFE3DMenu*>(Unknown3C)->Unknown148, left);
+            placeThing(static_cast<cFE3DMenu*>(Unknown3C)->Unknown14C, right);
+        }
+        if (static_cast<cFE3DMenu*>(Unknown3C)->func_0026F790()) {
+            t4Vector from(1.0f, 1.0f, 1.0f, 1.0f);
+            t4Vector to(1.0f, 0.953f, 0.729f, 0.106f);
+            cListNode* node = static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0);
+            while (node && !node->isSentinel()) {
+                cFE3DThing* entry = static_cast<cFE3DThing*>(node);
+                if (entry->Unknown20 == 0) {
+                    entry->func_002AC348(5, from);
+                    entry->func_002AC3B0(5, to, 30, 2);
+                    entry->unknownSlot3(0);
+                }
+                node = node->Next;
+            }
+        }
+        Unknown3C->unknownSlot3(1);
+        func_00275468(Unknown3C);
+    }
+    if (Unknown38) {
+        t4Vector size;
+        Unknown38->unknownSlot37(&size);
+        func_002763E0()->func_002ACB20(t4Vector(0.0f, -size.Vector.Y, 0.0f, 1.0f));
+    }
+    if (Unknown40) {
+        t4Vector min;
+        t4Vector max;
+        Unknown40->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        func_002763D0()->func_002ACB20(t4Vector(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f));
+        Unknown40->func_002AC3B0(1, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, 0);
+        Unknown40->unknownSlot3(0);
+    }
+    if (Unknown44) {
+        func_002755E8(static_cast<tFE3DTextureRecord*>(func_002759C8(7))->Height + 40.0f + 35.0f);
+        t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
+        Unknown44->func_002ACB20(min);
+        t4Vector max;
+        Unknown44->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        t4Vector position(0.0f, 480.0f - (max.Vector.Y - min.Vector.Y), 0.0f, 1.0f);
+        Unknown44->func_002AC3B0(1, position, 30, 0);
+        Unknown44->unknownSlot3(0);
+    }
+    Unknown34->unknownSlot3(1);
+    func_002747B0();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002747B0__10cFE3DState);
 #ifdef SKIP_ASM
@@ -319,8 +462,94 @@ void cFE3DState::func_00274EC0(cFE3DState* other)
 #endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00274F18__10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DState::func_00274F18()
+{
+    cListNode* node = Unknown34->List.first();
+    while (node && !node->isSentinel()) {
+        if (static_cast<cFE3DThing*>(node)->unknownSlot15()) {
+            static_cast<cFE3DWidget*>(node)->unknownSlot39();
+        }
+        node = node->Next;
+    }
+    if (Unknown3C) {
+        t4Vector size = static_cast<cFE3DMenu*>(Unknown3C)->Unknown170;
+        t4Vector position = Unknown3C->Unknown80;
+        t4Vector offset;
+        offset[0] = (640.0f - size.Vector.X) * 0.5f - position.Vector.X;
+        offset[1] = 0.0f;
+        offset[2] = 0.0f;
+        Unknown3C->unknownSlot13(offset);
+        if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown144) {
+            offset[0] = -offset[0];
+            static_cast<cFE3DMenu*>(Unknown3C)->Unknown148->unknownSlot13(offset);
+            static_cast<cFE3DMenu*>(Unknown3C)->Unknown14C->unknownSlot13(offset);
+        }
+    }
+    if (Unknown40) {
+        cFE3DWidget* first = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(0));
+        cFE3DWidget* second = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(1));
+        cFE3DWidget* third = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(2));
+        t4Vector firstSize;
+        t4Vector secondSize;
+        second->unknownSlot37(&secondSize);
+        first->unknownSlot37(&firstSize);
+        second->func_002AD7E8(firstSize.Vector.X + 20.0f, secondSize.Vector.Y, 0.0f, 0.0f);
+        third->func_002ACB20(t4Vector(firstSize.Vector.X + 20.0f, third->Unknown80.Vector.Y, 0.0f, 1.0f));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275148__10cFE3DState);
+#ifdef SKIP_ASM
+// 77.0%, see doc/problematic_functions.md
+void cFE3DState::func_00275148()
+{
+    cFE3D* scene = D_00337C58->Unknown734;
+    func_00274C78();
+    if (scene->Unknown50 && !scene->Unknown50->unknownSlot28() && Unknown28) {
+        for (int i = 0; i < 2; i++) {
+            if (func_0026CE08(scene->Unknown74[i])) {
+                scene->Unknown50->func_0026C430();
+                scene->UnknownA4->unknownSlot17();
+                t3Vector colour(0.0f, 0.0f, 0.0f);
+                func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 0.5f);
+            }
+        }
+    }
+    if (isUnknown10(2) && (scene->Unknown50 == 0 || scene->Unknown50->unknownSlot28())) {
+        int handled = 0;
+        for (int i = 0; i < 2; i++) {
+            if (Unknown18 && func_0026CE58(reinterpret_cast<const int*>(scene->Unknown74[i]))) {
+                Unknown24 = 0;
+                func_002749F0();
+                Unknown34->unknownSlot6();
+                cFE3DState* next = new ("f3stopt", 0x10) cFE3DStateOptions;
+                next->func_00276460();
+                scene->UnknownA8.func_00275B10(next);
+                return;
+            }
+            if (Unknown30 && Unknown1C && func_0026CE30(reinterpret_cast<const int*>(scene->Unknown74[i]))) {
+                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(scene->Unknown74[i]));
+            }
+            tFE3DUnknown74* record = scene->Unknown74[i];
+            bool pressed = false;
+            if (record->Unknown3C) {
+                pressed = func_0026CEF8(record) != 0;
+            }
+            if (pressed && record->Unknown00 && handled == 0 && Unknown30) {
+                scene->Unknown05 = i + 1;
+                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(record));
+            }
+        }
+    } else if (isUnknown10(5)) {
+        if (Unknown14) {
+            scene->UnknownA8.func_00275B10(Unknown14);
+            Unknown14 = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275468__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
@@ -361,7 +590,30 @@ int cFE3DState::func_002754D8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002755E8);
+INCLUDE_ASM("fe/fe3dstate", func_002755E8__10cFE3DStatef);
+#ifdef SKIP_ASM
+// 98.4%, see doc/problematic_functions.md
+void cFE3DState::func_002755E8(float y)
+{
+    t4Vector size;
+    static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);
+    float start = 0.0f;
+    float top = static_cast<tFE3DTextureRecord*>(func_002759C8(5))->Height;
+    float scale = static_cast<tFE3DTextureRecord*>(func_002759C8(15))->Height;
+    float height = y - top - start;
+    if (height > start) {
+        scale = height / scale;
+        cFE3DTiledIcon* icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(0));
+        t4Vector old;
+        icon->unknownSlot37(&old);
+        icon->func_002AD7E8(320.0f, height, start, start);
+        icon->func_002B3F40(1.0f, scale);
+        icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(1));
+        icon->func_002AD7E8(320.0f, height, start, start);
+        icon->func_002B3F40(1.0f, scale);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275760__10cFE3DStatei);
 #ifdef SKIP_ASM
@@ -501,7 +753,7 @@ void cFE3DUnknown2759F0::func_00275C60()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$_$_10cFE3DState);
+INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", unknownSlot22__13cFE3DTextIcon);
 #ifdef SKIP_ASM
@@ -626,8 +878,20 @@ INCLUDE_ASM("fe/fe3dstate", func_002763E0__10cFE3DState);
 INCLUDE_ASM("fe/fe3dstate", func_002763E8__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F0__10cFE3DStateP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DState::func_002763F0(cFE3DWidget* widget)
+{
+    Unknown34->func_002ABC68(widget);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002763F8);
+INCLUDE_ASM("fe/fe3dstate", func_002763F8__10cFE3DStateP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DState::func_002763F8(cFE3DWidget* widget)
+{
+    Unknown34->func_002ABC60(widget);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276400__10cFE3DState);
 

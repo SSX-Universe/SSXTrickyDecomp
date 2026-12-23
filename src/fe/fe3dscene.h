@@ -95,7 +95,7 @@ public:
     void func_0026D1C8();
 
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x30];
+    /* 0x04 */ int Unknown04[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
     /* 0x34 */ char Unknown34;
     /* 0x38 */ int Unknown38;
     /* 0x3C */ int Unknown3C;

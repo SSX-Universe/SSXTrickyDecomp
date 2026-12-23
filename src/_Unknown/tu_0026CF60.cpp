@@ -1,3 +1,77 @@
 #include "common.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "input/padcache.h"
+#include "main/gamedata.h"
+#include "render/bxps2tex.h"
 
-INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026CF60);
+int func_0026CEF8(tFE3DUnknown74* record);
+int CheatMatchHelper(const int* buttons, const int* code);
+
+extern int D_003352B0;
+extern const int D_00347E60[12];
+extern const int D_00347E90[12];
+extern const int D_00347EC0[12];
+extern const int D_00347EF0[1][12]; // one code for each character that has one
+
+INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026CF60__FP14tFE3DUnknown74);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+// Reads a pad for the front end, and collects the cheat codes typed with two buttons held.
+void func_0026CF60(tFE3DUnknown74* record)
+{
+    if (func_0026CEF8(record) == 0) {
+        return;
+    }
+    record->Unknown00 = D_00337C58->Pads->GetPad(record->Index)->Unknown2C;
+    if (record->Unknown00) {
+        record->func_0026D1C8();
+    }
+    if (record->Unknown38 == 0) {
+        return;
+    }
+    if ((D_00337C58->Pads->GetPad(record->Index)->Unknown10 & 0x600) == 0x600) {
+        cPadDevice* pad = D_00337C58->Pads->GetPad(record->Index);
+        unsigned int buttons = pad->Unknown10 & ~pad->Unknown0C;
+        buttons &= ~0x200;
+        buttons &= ~0x400;
+        if (buttons) {
+            if (record->Unknown34 == 12) {
+                record->Unknown34 = 0;
+            }
+            record->Unknown04[record->Unknown34++] = buttons;
+        }
+        record->Unknown00 = 0;
+        return;
+    }
+    if (record->Unknown34 == 12) {
+        int found = 0;
+        if (CheatMatchHelper(record->Unknown04, D_00347E60)) {
+            found = 1;
+            debug_printf("Cheat:  Unlock everything\n");
+            D_003352A0 ^= 1;
+        } else if (CheatMatchHelper(record->Unknown04, D_00347E90)) {
+            found = 1;
+            debug_printf("Cheat:  Max attrib\n");
+            D_003352AC ^= 1;
+        } else if (CheatMatchHelper(record->Unknown04, D_00347EC0)) {
+            found = 1;
+            debug_printf("Cheat:  Mallora\n");
+            D_003352B0 ^= 1;
+        } else {
+            for (int i = 0; i < 1; i++) {
+                if (CheatMatchHelper(record->Unknown04, D_00347EF0[i])) {
+                    debug_printf("Cheat:  character %d\n", i);
+                    found = 1;
+                    D_0032B390.func_0016A998(i);
+                    break;
+                }
+            }
+        }
+        if (found) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(3);
+        }
+    }
+    record->Unknown34 = 0;
+}
+#endif

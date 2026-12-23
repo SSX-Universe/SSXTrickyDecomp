@@ -19,7 +19,7 @@ int func_0026CEA8(const int* message);
 inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
 {
     t4Vector offset = pos - thing->Unknown80;
-    offset.Vector.W = 1.0f;
+    offset[3] = 1.0f;
     thing->unknownSlot13(offset);
 }
 

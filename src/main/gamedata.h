@@ -455,6 +455,7 @@ public:
     void func_00166A58();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
+    void func_0016A998(int index);
 
     /* 0x0000 */ char Unknown0000[4];
     /* 0x0004 */ int Unknown0004;

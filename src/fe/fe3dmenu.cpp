@@ -64,9 +64,6 @@ void cFE3DMenu::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026D8C8__9cFE3DMenu);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
-inline int isFirstVisible(cFE3DMenu* m, cListNode* n) { return n == m->func_0026E5C8(n); }
-inline int isLastVisible(cFE3DMenu* m, cListNode* n) { return n == m->func_0026E538(n); }
 void cFE3DMenu::func_0026D8C8()
 {
     if (Unknown148 == 0 && Unknown14C == 0) {
@@ -79,7 +76,7 @@ void cFE3DMenu::func_0026D8C8()
     float left = min.Vector.X;
     if (Unknown150 == 0) {
         if (Unknown148) {
-            if (Unknown158 == 0 && isFirstVisible(this, Unknown140)) {
+            if (Unknown158 == 0 && func_0026F958() == func_0026E5C8(func_0026F958())) {
                 Unknown148->unknownSlot4(0);
             } else {
                 Unknown148->unknownSlot4(1);
@@ -94,7 +91,7 @@ void cFE3DMenu::func_0026D8C8()
             }
         }
         if (Unknown14C) {
-            if (Unknown158 == 0 && isLastVisible(this, Unknown140)) {
+            if (Unknown158 == 0 && func_0026F958() == func_0026E538(func_0026F958())) {
                 Unknown14C->unknownSlot4(0);
             } else {
                 Unknown14C->unknownSlot4(1);
@@ -111,7 +108,7 @@ void cFE3DMenu::func_0026D8C8()
     } else {
         float x = left;
         if (Unknown148) {
-            if (Unknown158 == 0 && isFirstVisible(this, Unknown140)) {
+            if (Unknown158 == 0 && func_0026F958() == func_0026E5C8(func_0026F958())) {
                 Unknown148->unknownSlot4(0);
             } else {
                 Unknown148->unknownSlot4(1);
@@ -125,7 +122,7 @@ void cFE3DMenu::func_0026D8C8()
             }
         }
         if (Unknown14C) {
-            if (Unknown158 == 0 && isLastVisible(this, Unknown140)) {
+            if (Unknown158 == 0 && func_0026F958() == func_0026E538(func_0026F958())) {
                 Unknown14C->unknownSlot4(0);
             } else {
                 Unknown14C->unknownSlot4(1);
@@ -144,7 +141,6 @@ void cFE3DMenu::func_0026D8C8()
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026DD60__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Unknown80;
@@ -177,7 +173,6 @@ void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026DF58__9cFE3DMenuP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
 {
     t4Vector position = entry->Unknown80;

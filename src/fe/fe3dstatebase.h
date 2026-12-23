@@ -48,10 +48,13 @@ public:
     void func_002742E8();
     void func_002718F0(int mask); // enables the menu entries whose ID bits are in the mask
     void func_002719C0(int mask, cFE3DWidget* parent);
-    void func_002720F8(int titleId, int mask, int duration);
+    void func_002720F8(float y, int titleId, int mask, int duration);
     void func_00273F18(float y, int duration);
+    void func_00274000(cFE3DWidget* parent);
     void func_00274108(cFE3DWidget* parent);
+    void func_002755E8(float y);
     void func_002763F0(cFE3DWidget* widget);
+    void func_002763F8(cFE3DWidget* widget);
     void func_00275468(cFE3DWidget* widget);
     int func_002754D8();
     void func_00275760(int id);

@@ -10,6 +10,7 @@
 #include "realmem.h"
 #include "object/counternode.h"
 #include "object/objnodes.h"
+#include "render/ps2graphicsman.h"
 #include "video/videostreamman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
@@ -81,7 +82,72 @@ void cFE3DAnim::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269EE8);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__15cFE3DAnimRotatei);
+#ifdef SKIP_ASM
+void func_00250C10(float angle, float* sine, float* cosine);
+
+// Descriptive name: writes the four components of a vector.
+inline void setVector(t4Vector& v, float x, float y, float z, float w)
+{
+    v.Vector.X = x;
+    v.Vector.Y = y;
+    v.Vector.Z = z;
+    v.Vector.W = w;
+}
+
+// Turns the matrix into the rotation by the angle about the axis (SSX 3's t4Matrix::setRotation).
+inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    m.Rows[0].Vector.X = tx * axis.Vector.X + c;
+    m.Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    m.Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    m.Rows[3].Vector.X = 0.0f;
+    m.Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    m.Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    m.Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    m.Rows[3].Vector.Y = 0.0f;
+    m.Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    m.Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    m.Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    m.Rows[3].Vector.Z = 0.0f;
+    m.Rows[0].Vector.W = 0.0f;
+    m.Rows[1].Vector.W = 0.0f;
+    m.Rows[2].Vector.W = 0.0f;
+    m.Rows[3].Vector.W = 1.0f;
+}
+
+// Turns the matrix by the angle about the axis (SSX 3's t4Matrix::rotate).
+inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    setRotation(rotation, axis, angle);
+    m *= rotation;
+}
+
+void cFE3DAnimRotate::unknownSlot10(int value)
+{
+    if (Unknown0AC == 0) {
+        t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
+        t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
+        rotate(copy, axis, Unknown0B0.Vector.X);
+        setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
+        rotate(copy, axis, Unknown0B0.Vector.Y);
+        setVector(axis, 0.0f, 0.0f, 1.0f, 0.0f);
+        rotate(copy, axis, Unknown0B0.Vector.Z);
+        *reinterpret_cast<t4Matrix*>(value) = copy;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot12__15cFE3DAnimRotate);
 #ifdef SKIP_ASM
@@ -106,7 +172,17 @@ void cFE3DAnimRotate::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026A430);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DAnimTranslatei);
+#ifdef SKIP_ASM
+void cFE3DAnimTranslate::unknownSlot10(int value)
+{
+    if (Unknown0AC == 0) {
+        t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
+        copy.translate(Unknown0B0);
+        *reinterpret_cast<t4Matrix*>(value) = copy;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", __11cFE3DCamera);
 #ifdef SKIP_ASM
@@ -127,7 +203,30 @@ void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026A658);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__11cFE3DCamerai);
+#ifdef SKIP_ASM
+void cFE3DCamera::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        t4Matrix view = t4Matrix::Identity;
+        view.Rows[1].Vector.Y = 0.0f;
+        view.Rows[2].Vector.Y = 1.0f;
+        view.Rows[1].Vector.Z = 1.0f;
+        view.Rows[2].Vector.Z = 0.0f;
+        t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
+        rotate(view, axis, Unknown90.Vector.X - 3.14159265f / 2.0f);
+        setVector(axis, 0.0f, 0.0f, 1.0f, 0.0f);
+        rotate(view, axis, Unknown90.Vector.Z);
+        setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
+        rotate(view, axis, Unknown90.Vector.Y);
+        view.translate(Unknown80);
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->SetViewportPerspective(Unknown0A0, Unknown0A4, Unknown0A8);
+        graphics->SetView(view);
+        func_0026A5D0(reinterpret_cast<cAIUnknownView*>(&Unknown80));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", __19cFE3DCameraScripted);
 #ifdef SKIP_ASM
@@ -165,7 +264,53 @@ void cFE3DCameraScripted::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026AC98);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
+#ifdef SKIP_ASM
+// 94.7%, see doc/problematic_functions.md
+float func_002510F8(float x);
+
+// Places the view where the script's current frame has the camera.
+void cFE3DCameraScripted::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        const tFE3DCameraFrame& frame = Unknown0B0->Unknown1C;
+        t4Matrix view = t4Matrix::Identity;
+        view.Rows[1].Vector.Y = 0.0f;
+        view.Rows[2].Vector.Y = 1.0f;
+        view.Rows[1].Vector.Z = 1.0f;
+        view.Rows[2].Vector.Z = 0.0f;
+        t4Vector position;
+        t4Vector eye;
+        t3Vector angles;
+        angles = t3Vector(frame.Unknown58.Vector.X, frame.Unknown58.Vector.Y, frame.Unknown58.Vector.Z);
+        position = t4Vector(frame.Unknown4C.Vector.X, frame.Unknown4C.Vector.Y, frame.Unknown4C.Vector.Z, 1.0f);
+        eye = position;
+        angles.Vector.X *= 3.14159265f / 180.0f;
+        angles.Vector.Y *= 3.14159265f / 180.0f;
+        angles.Vector.Z *= 3.14159265f / 180.0f;
+        position = -1.0f * position;
+        position.Vector.W = 1.0f;
+        float fov = 3.14159265f / 4.0f;
+        if (frame.Unknown78 > 0.0f) {
+            fov = func_002510F8(8.9979506f / frame.Unknown78) * 2.0f;
+        }
+        t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
+        rotate(view, axis, angles.Vector.X - 3.14159265f / 2.0f);
+        setVector(axis, 0.0f, 0.0f, 1.0f, 0.0f);
+        rotate(view, axis, angles.Vector.Z);
+        setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
+        rotate(view, axis, angles.Vector.Y);
+        view.translate(position);
+        Unknown90 = angles;
+        Unknown0A0 = fov;
+        Unknown80 = position;
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->SetViewportPerspective(fov, Unknown0A4, Unknown0A8);
+        graphics->SetView(view);
+        func_0026A5D0(reinterpret_cast<cAIUnknownView*>(&eye));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
