@@ -12,7 +12,7 @@ INCLUDE_ASM("_Unknown/tu_00269A70", func_00269A70__13cFE3DGeometryPc);
 void cFE3DGeometry::func_00269A70(char* name)
 {
     unsigned int hash = bxStringHash(name);
-    Unknown0A0 = reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.func_002550C8(hash));
+    Unknown0A0 = reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.RefMan.func_002550C8(hash));
     if (Unknown0A0) {
         Unknown0A0->m_iFlags = (Unknown0A0->m_iFlags & ~2u) | 4;
     }

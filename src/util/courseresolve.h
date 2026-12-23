@@ -7,6 +7,11 @@
 class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}
+
+    // Retail calls these two virtuals through the vtable on a resolver that is a member (cObjUnknown346488), where
+    // the compiler would call a member object's virtual directly: they go through inline functions (names unknown).
+    void unknownInit() { InitCopy_(); }
+    void unknownPurge() { InitCopy2_(); }
 };
 
 // One course's entry in the table at D_003880C0 (0x30 bytes, ended by an entry whose Count is -1): the ids of

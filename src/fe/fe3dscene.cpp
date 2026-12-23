@@ -614,7 +614,7 @@ int cFE3D::unknownSlot6()
         int saved = graphics->func_001E9FF8();
         graphics->func_001E93E8(0, 0);
         graphics->func_001E9478(1, 2, 0.08f);
-        if (D_00346488.Resolver.Table != 0) {
+        if (D_00346488.Resolver.RefMan.Table != 0) {
             tLightMats mats;
             func_001CE278(&mats);
             graphics->SetLightMats(mats);

@@ -4,6 +4,7 @@
 #include "ai/airefman.h"
 #include "intersect/aifwddiff.h"
 #include "math/vector.h"
+#include "util/courseresolve.h"
 
 // The course data the world nodes read (unnamed global D_00346488): the sky box, models, terrain, script and fog nodes
 // all go through it. Only what decompiled code uses is declared.
@@ -67,6 +68,9 @@ class cWorldSound;
 
 class cObjUnknown346488 {
 public:
+    cObjUnknown346488();
+    ~cObjUnknown346488();
+
     // The node of the grid the point is in, or 0; x and y are set to its cell, counted over the whole course.
     tPS2INode* func_00260B18(const t4Vector& position, int* x, int* y);
     tPS2INode* func_00260BA8(int x, int y);
@@ -77,8 +81,8 @@ public:
     void func_00260F90(); // empties the list at 0x3C
     void func_00260F98(tPS2TGroup* group); // adds to it
 
-    /* 0x00 */ cAIUnknownRefMan Resolver; // descriptive name: finds the course's records by index or hash
-    /* 0x10 */ char Unknown10[4]; // the resolver's vtable
+    // The resolver (its tables are in RefMan).
+    /* 0x00 */ cCourseResolve Resolver;
     /* 0x14 */ tCourseScripts* Scripts; // also subtracted from a script pointer when it is saved
     /* 0x18 */ tSphereTreeList* SphereTrees; // also subtracted from the pointer in a pose
     /* 0x1C */ bxSphereTree* AllSphereTrees; // the trees the entries of SphereTrees share out (descriptive name)

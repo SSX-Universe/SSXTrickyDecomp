@@ -186,8 +186,8 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
     if (!error) {
         func_00255DF0(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tPS2CourseData*>(file));
     }
-    func_002606F8(&obj->Resolver, textureFile);
-    func_00260898(&obj->Resolver, lightmapFile);
+    func_002606F8(&obj->Resolver.RefMan, textureFile);
+    func_00260898(&obj->Resolver.RefMan, lightmapFile);
     D_00337CE8.func_001859C0();
     if (course != -1) {
         D_00337CE8.func_00185B18(D_0032B390.Roster.Unknown31C);
@@ -201,16 +201,16 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
         obj->WorldSound->InitWorldAudioFile(audioFile);
     } else {
         // Every instance of the front end's scene starts with the flags 0x102.
-        for (int i = 0; i < D_00346488.Resolver.Table->Count; i++) {
+        for (int i = 0; i < D_00346488.Resolver.RefMan.Table->Count; i++) {
             tPS2TGroup* group;
             if (i == 0xFFFF) {
                 group = 0;
             } else {
-                group = static_cast<tPS2TGroup*>(D_00346488.Resolver.Table->Objects[i]);
+                group = static_cast<tPS2TGroup*>(D_00346488.Resolver.RefMan.Table->Objects[i]);
             }
             if (group) {
                 tPS2INode* inodes = group->Unknown38INodes;
-                for (int j = 0; j < D_00346488.Resolver.Table->NumINodes; j++) {
+                for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
                     tPS2INode* inode = &inodes[j];
                     if (inode) {
                         tInstanceRecord** refs = inode->Models;
@@ -248,8 +248,8 @@ void func_0025F498(cObjUnknown346488* obj, int keepPaths)
         obj->Unknown2C8[i] = -1;
     }
     D_00337CE8.func_00185A28();
-    char* table = reinterpret_cast<char*>(obj->Resolver.Table);
-    char* header = reinterpret_cast<char*>(obj->Resolver.Header);
+    char* table = reinterpret_cast<char*>(obj->Resolver.RefMan.Table);
+    char* header = reinterpret_cast<char*>(obj->Resolver.RefMan.Header);
     delete[] table;
     delete[] header;
     reinterpret_cast<cCourseResolve*>(obj)->InitCopy2_();
@@ -277,9 +277,9 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 
     int i;
     tInstanceRecord* inst;
-    int numInstances = obj->Resolver.Header->Count;
+    int numInstances = obj->Resolver.RefMan.Header->Count;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.func_00254A28(i));
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.func_00254A28(i));
         inst->UnknownEC = &D_003D2D70;
         inst->m_iFlags = D_003D2D70.Flags;
     }
@@ -287,7 +287,7 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
         return;
     }
     obj->Scripts = static_cast<tCourseScripts*>(FILE_loadpack(name, 0));
-    if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.Header->Count) {
+    if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.RefMan.Header->Count) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
         obj->Scripts = 0;
         return;
@@ -314,7 +314,7 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 
     int* index = obj->Scripts->InstanceIndices;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.func_00254A28(i));
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.func_00254A28(i));
         tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
         inst->UnknownEC = scripts;
         inst->m_iFlags = scripts->Flags;
@@ -328,7 +328,7 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 
     int numRails = obj->Scripts->NumRails;
     for (i = 0; i < numRails; i++) {
-        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.func_00254B20(i));
+        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.RefMan.func_00254B20(i));
         tRailScript script = obj->Scripts->Rails[i];
         rail->Unknown24 = script.Unknown4;
         rail->Flags = (script.Flags & 0xFFFF0000) | (script.Flags >> 16);
@@ -561,7 +561,7 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     int maxX = 0;
     int maxY = 0;
     obj->func_00260F90();
-    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
+    cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
     int x = EA::Math::floatToInt((viewX - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
@@ -580,8 +580,8 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
             tPS2TGroup* group = static_cast<tPS2TGroup*>(
-                obj->Resolver.Table->Objects[clampCell(i, 0, obj->Resolver.Table->Unknown2C - 1)
-                                             + clampCell(j, 0, obj->Resolver.Table->Unknown30 - 1) * obj->Resolver.Table->Unknown2C]);
+                obj->Resolver.RefMan.Table->Objects[clampCell(i, 0, obj->Resolver.RefMan.Table->Unknown2C - 1)
+                                             + clampCell(j, 0, obj->Resolver.RefMan.Table->Unknown30 - 1) * obj->Resolver.RefMan.Table->Unknown2C]);
             if (group) {
                 obj->func_00260F98(group);
             }
@@ -612,7 +612,7 @@ void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float val
         case 1:
             break;
         case 2:
-            for (int j = 0; j < D_00346488.Resolver.Table->NumINodes; j++) {
+            for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
                 tPS2INode* inode = &group->Unknown38INodes[j];
                 if (!inode->isEmpty()) {
                     t4Vector nodeMin(*reinterpret_cast<const t3Vector*>(inode->BBoxMin), 1.0f);

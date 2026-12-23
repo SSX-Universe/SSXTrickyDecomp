@@ -39,5 +39,22 @@ void cUnknown25EC60::func_0025ECC8(tPS2TGroup* group)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0025EC60", __17cObjUnknown346488);
+#ifdef SKIP_ASM
+cObjUnknown346488::cObjUnknown346488()
+{
+    Scripts = 0;
+    UnknownAC8 = 0;
+    for (int i = 0; i < 512; i++) {
+        Unknown2C8[i] = -1;
+    }
+    Resolver.unknownInit();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", cCourseResolve___cCourseResolve);
+INCLUDE_ASM("_Unknown/tu_0025EC60", _$_17cObjUnknown346488);
+#ifdef SKIP_ASM
+cObjUnknown346488::~cObjUnknown346488()
+{
+    Resolver.unknownPurge();
+}
+#endif

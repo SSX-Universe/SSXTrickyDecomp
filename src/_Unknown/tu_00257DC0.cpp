@@ -515,7 +515,7 @@ inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 // Adds a point's cell, counted from 1, and the two before it in each direction, and keeps the range inside the course.
 inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, int& maxY)
 {
-    const cAIUnknownRefTable* table = D_00346488.Resolver.Table;
+    const cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
     int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28);
     int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28);
     if (column - 2 < minX) {
@@ -548,12 +548,12 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
 // course.
 inline int getGroupIndex(cObjUnknown346488* table, int x, int y)
 {
-    return clampCell(x, 0, table->Resolver.Table->Unknown2C - 1) +
-           clampCell(y, 0, table->Resolver.Table->Unknown30 - 1) * table->Resolver.Table->Unknown2C;
+    return clampCell(x, 0, table->Resolver.RefMan.Table->Unknown2C - 1) +
+           clampCell(y, 0, table->Resolver.RefMan.Table->Unknown30 - 1) * table->Resolver.RefMan.Table->Unknown2C;
 }
 inline tPS2TGroup* getGroup(cObjUnknown346488* table, int x, int y)
 {
-    return static_cast<tPS2TGroup*>(table->Resolver.Table->Objects[getGroupIndex(table, x, y)]);
+    return static_cast<tPS2TGroup*>(table->Resolver.RefMan.Table->Objects[getGroupIndex(table, x, y)]);
 }
 
 // Descriptive name: a corner of a bounding box as a vector.
@@ -696,7 +696,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
         for (int y = minY; y <= maxY; y++) {
             const tPS2TGroup* group = getGroup(table, x, y);
             if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, 300.0f)) {
-                for (int i = 0; i < D_00346488.Resolver.Table->NumINodes; i++) {
+                for (int i = 0; i < D_00346488.Resolver.RefMan.Table->NumINodes; i++) {
                     const tPS2INode* node = &group->Unknown38INodes[i];
                     if (!node->isEmpty() &&
                         isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
@@ -913,19 +913,19 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
     const t4Vector& point = *static_cast<const t4Vector*>(position);
     float x = point.Vector.X;
     float y = point.Vector.Y;
-    int column = EA::Math::floatToInt((x - table->Resolver.Table->Unknown04 + table->Resolver.Table->Unknown28) /
-                                         table->Resolver.Table->Unknown28) - 1;
-    int row = EA::Math::floatToInt((y - table->Resolver.Table->Unknown08 + table->Resolver.Table->Unknown28) /
-                                      table->Resolver.Table->Unknown28) - 1;
+    int column = EA::Math::floatToInt((x - table->Resolver.RefMan.Table->Unknown04 + table->Resolver.RefMan.Table->Unknown28) /
+                                         table->Resolver.RefMan.Table->Unknown28) - 1;
+    int row = EA::Math::floatToInt((y - table->Resolver.RefMan.Table->Unknown08 + table->Resolver.RefMan.Table->Unknown28) /
+                                      table->Resolver.RefMan.Table->Unknown28) - 1;
     const tPS2TGroup* group = getGroup(table, column, row);
     if (!group) {
         return;
     }
     t3Vector centre = asVector3(
-        t4Vector(column * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f +
-                     table->Resolver.Table->Unknown04,
-                 row * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f +
-                     table->Resolver.Table->Unknown08,
+        t4Vector(column * table->Resolver.RefMan.Table->Unknown28 + table->Resolver.RefMan.Table->Unknown28 * 0.5f +
+                     table->Resolver.RefMan.Table->Unknown04,
+                 row * table->Resolver.RefMan.Table->Unknown28 + table->Resolver.RefMan.Table->Unknown28 * 0.5f +
+                     table->Resolver.RefMan.Table->Unknown08,
                  0.0f, 1.0f));
     const tPS2INode* node =
         table->func_00260D08(group, x - centre.Vector.X, y - centre.Vector.Y);
@@ -1077,7 +1077,7 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
             tPS2TGroup* group = getGroup(table, x, y);
             if (group && test->IsInBox(asVector(group->BBoxMin), asVector(group->BBoxMax))) {
                 const tPS2INode* node = group->Unknown38INodes;
-                for (int i = 0; i < D_00346488.Resolver.Table->NumINodes; i++, node++) {
+                for (int i = 0; i < D_00346488.Resolver.RefMan.Table->NumINodes; i++, node++) {
                     int numModels = noGems ? node->NumModelsInside : node->NumModelsAndGemsInside;
                     if ((node->NumPatchesInside || numModels) &&
                         test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
@@ -1138,7 +1138,7 @@ INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025B878__FP17cObjUnknown346488P19cWorl
 #ifdef SKIP_ASM
 float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
-    int numINodes = D_00346488.Resolver.Table->NumINodes;
+    int numINodes = D_00346488.Resolver.RefMan.Table->NumINodes;
     int minX;
     int minY;
     int maxX;
