@@ -395,7 +395,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 // 82.1%, see doc/problematic_functions.md
 // Creates a stream in a buffer that holds the stream, its requests, the packet player and, unless it reads from a file
 // stream's tap, a file stream of its own. Returns its handle; negative when that fails.
-int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size, int tap, int fromtap)
+int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap)
 {
     SNDSTREAMCHANNEL* stream;
     void* packetmem;
@@ -417,12 +417,12 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int channels, void* buffer,
     stream->Unknown00 = static_cast<SNDSTREAMREQUEST*>(buffer);
     buffer = static_cast<char*>(buffer) + requests * sizeof(SNDSTREAMREQUEST);
     size -= requests * sizeof(SNDSTREAMREQUEST);
-    packetsize = SNDPKTPLAY_overhead(channels);
+    packetsize = SNDPKTPLAY_overhead(packets);
     packetmem = buffer;
     buffer = static_cast<char*>(buffer) + packetsize;
     size -= packetsize;
     stream->packetinstancehandle = SNDPKTPLAY_create(SNDSTRMI_releasecallback, SNDSTRMI_framescallback, stream,
-                                                     packetmem, SNDPKTPLAY_overhead(channels));
+                                                     packetmem, SNDPKTPLAY_overhead(packets));
     if (stream->packetinstancehandle < 0) {
         return stream->packetinstancehandle;
     }
@@ -497,9 +497,9 @@ int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int t
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRM_create);
 #ifdef SKIP_ASM
-int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size)
+int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size)
 {
-    return SNDSTRMI_create(opts, requests, channels, buffer, size, 0, 0);
+    return SNDSTRMI_create(opts, requests, packets, buffer, size, 0, 0);
 }
 #endif
 

@@ -23,7 +23,7 @@ void* func_002CCF98(const char* name, int size, int flags); // allocates a named
 int func_002D0F98(int* out, void* data);
 int SNDbankheadersize(int handle);
 void func_002D1448(void* block, int handle);
-int SNDSTRM_overhead(int requests, int channels); // the memory a stream needs
+int SNDSTRM_overhead(int requests, int packets); // the memory a stream needs
 int SNDSTRM_autovol(int stream, int fadetime, int volume); // fades to a volume
 int SNDautovol(int handle, int fadetime, int volume);
 int SNDpitchmult(int handle, int pitch);
@@ -31,7 +31,7 @@ int SNDstop(int handle);
 int SNDseqstop(int handle); // stops a MIDI sequence; 0, or -1 when it is not playing
 int SNDtimeremaining(int handle); // in 100ths of a second
 int func_002D1200(int stream);
-int SNDSTRM_create(struct SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size);
+int SNDSTRM_create(struct SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size);
 int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned int* samples); // a patch's sample info
 int SNDMIDI_play(struct SNDPLAYOPTS* opts, const char* data, int bank, int drumbank); // plays a MIDI file
 

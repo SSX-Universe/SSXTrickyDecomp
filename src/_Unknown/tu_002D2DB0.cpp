@@ -14,8 +14,8 @@ int SNDSTRM_queuerequestid(int handle, int holdtime, int id)
 
 INCLUDE_ASM("_Unknown/tu_002D2DB0", SNDSTRM_createtap);
 #ifdef SKIP_ASM
-int SNDSTRM_createtap(int tap, SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size)
+int SNDSTRM_createtap(int tap, SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size)
 {
-    return SNDSTRMI_create(opts, requests, channels, buffer, size, tap, 1);
+    return SNDSTRMI_create(opts, requests, packets, buffer, size, tap, 1);
 }
 #endif

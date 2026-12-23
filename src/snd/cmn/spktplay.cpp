@@ -24,17 +24,17 @@ int SNDPKTPLAYI_gethighchannel(int key, int numchan)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 #ifdef SKIP_ASM
-int SNDPKTPLAYI_overhead(int channels)
+int SNDPKTPLAYI_overhead(int packets)
 {
-    return channels * 0x20 + 0x7C;
+    return packets * 0x20 + 0x7C;
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_overhead);
 #ifdef SKIP_ASM
-int SNDPKTPLAY_overhead(int channels)
+int SNDPKTPLAY_overhead(int packets)
 {
-    return SNDPKTPLAYI_overhead(channels) + SNDPLATFORM_packetoverhead();
+    return SNDPKTPLAYI_overhead(packets) + SNDPLATFORM_packetoverhead();
 }
 #endif
 

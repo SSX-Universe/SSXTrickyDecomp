@@ -435,7 +435,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
 int SNDI_pantoazimuth(int pan);
 void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end);
 int SNDPKTPLAYI_gethighchannel(int key, int numchan);
-int SNDPKTPLAYI_overhead(int channels);
+int SNDPKTPLAYI_overhead(int packets);
 void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation);
 void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames);
 int SNDPLATFORM_packetoverhead(void);
@@ -472,12 +472,12 @@ void func_002D2090(SNDSTREAMCHANNEL* stream, void* chunk); // a request's last c
 int SNDSTRMI_parsechunk(int handle, void* chunk);
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);
 void SNDSTRMI_service(void);
-int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size, int tap, int fromtap);
+int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap);
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type);
 int SNDI_fxrestore(int flags, int value, int first, int second, int third);
 int SNDI_fxbuslevel(int flags, int value);
 void func_002DECAC(void* dest, const void* src, int size); // copies memory
-int SNDPKTPLAY_overhead(int channels);
+int SNDPKTPLAY_overhead(int packets);
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
                       void (*pframesfunc)(int chan, int frames, void* clientdata), void* pclientdata, void* mem,
                       int memsize);
