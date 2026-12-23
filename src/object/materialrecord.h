@@ -19,7 +19,9 @@ struct tTextureFlipRecord {
 // A material. Size 0x48.
 struct tMaterialRecord {
     /* 0x00 */ short Texture;
-    /* 0x02 */ char Unknown02[0x42];
+    /* 0x02 */ short Unknown02[3];
+    /* 0x08 */ char Unknown08[0x38];
+    /* 0x40 */ int Unknown40;
     /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material
 };
 

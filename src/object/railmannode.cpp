@@ -9,6 +9,7 @@
 #ifdef SKIP_ASM
 #include "render/ps2graphicsman.h"
 
+extern int D_0032DE88; // the current track number
 extern int D_0031D498[];
 int bxStringHash(char* name);
 #endif
@@ -807,6 +808,38 @@ cTexFlip::cTexFlip()
 #endif
 
 INCLUDE_ASM("object/railmannode", func_00142AF0__8cTexFlipP15tInstanceRecordi);
+#ifdef SKIP_ASM
+void cTexFlip::func_00142AF0(tInstanceRecord* inst, int texIndex)
+{
+    Instance = inst;
+    NumMaterials = inst->m_MaterialBlock->NumMaterials;
+    int i;
+    for (i = 0; i < NumMaterials; i++) {
+        if (Instance->m_MaterialBlock->Materials[i]->TextureFlip) {
+            NumTexFlipMaterials = Instance->m_MaterialBlock->Materials[i]->TextureFlip->NumTextures;
+            break;
+        }
+    }
+    func_00142C78(texIndex);
+    MEM_fill(&MaterialBlock, 0, sizeof(MaterialBlock));
+    MaterialBlock.NumMaterials = NumMaterials;
+    for (i = 0; i < NumMaterials; i++) {
+        tMaterialRecord* material = Instance->m_MaterialBlock->Materials[i];
+        if (material->TextureFlip) {
+            tMaterialRecord* record = &MaterialBlock.MaterialRecords[i];
+            MaterialBlock.Materials[i] = record;
+            record->Unknown40 = material->Unknown40;
+            short* unknown = MaterialBlock.MaterialRecords[0].Unknown02; // retail always writes the first record's
+            for (int j = 0; j < 3; j++) {
+                *unknown++ = -1;
+            }
+            MaterialBlock.MaterialRecords[i].Texture = material->TextureFlip->Textures[TexIndex].Texture;
+        } else {
+            MaterialBlock.Materials[i] = material;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00142C78__8cTexFlipi);
 #ifdef SKIP_ASM
@@ -1832,6 +1865,54 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 #endif
 
 INCLUDE_ASM("object/railmannode", func_00148B28__10cMovieNode);
+#ifdef SKIP_ASM
+static inline int clampTrack(int track, int low, int high) { return track < low ? low : (track > high ? high : track); }
+// Opens the movie of the current track.
+void cMovieNode::func_00148B28()
+{
+    cVideoStreamMan* man = D_00337C58->Unknown730->VideoStreamMan;
+    char path[0x40];
+    int track = clampTrack(D_0032DE88, 0, 12);
+    switch (track) {
+    case 0:
+        strcpy(path, "data/video/jgari");
+        break;
+    case 1:
+        strcpy(path, "data/video/jsnow");
+        break;
+    case 2:
+        strcpy(path, "data/video/jelysium");
+        break;
+    case 3:
+        strcpy(path, "data/video/jmesa");
+        break;
+    case 4:
+        strcpy(path, "data/video/jmerquer");
+        break;
+    case 5:
+        strcpy(path, "data/video/jaloha");
+        break;
+    case 6:
+        strcpy(path, "data/video/jpipe");
+        break;
+    case 8:
+        strcpy(path, "data/video/jmegaple");
+        break;
+    case 11:
+        strcpy(path, "data/video/jalaska");
+        break;
+    case 7:
+    case 9:
+    case 10:
+    case 12:
+    default:
+        strcpy(path, "data/video/jumbo");
+        break;
+    }
+    libc__strcat(path, ".sss");
+    Unknown2C = man->OpenFile(path, 0x80, 0x40, 1, 15);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_10cMovieNode);
 #ifdef SKIP_ASM
