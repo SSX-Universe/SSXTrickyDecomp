@@ -20,18 +20,11 @@ static inline void putm(void* dest, unsigned int value, int bytes)
         value <<= 8;
     }
 }
-
-// The number of smaller images after the first one.
-// Descriptive name: shapeMipmaps. Both functions here test the count this way (srl, not a mask).
-static inline int shapeMipmaps(const SHAPE* shape)
-{
-    return shape->mipmaps;
-}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002C2088", func_002C2088);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 // Unpacks a shape with its mipmaps into a block of its own. The smaller images have no header of their own: each
 // gets the first one's, with its sizes divided, in place of the 8 bytes before its data.
 SHAPE* func_002C2088(SHAPE* shape)
@@ -40,7 +33,7 @@ SHAPE* func_002C2088(SHAPE* shape)
     unsigned char saved[8];
     SHAPE* packed = shape;
     int size = REAL__unpacksize_wrapper_(packed + 1) + 0x10;
-    if (shapeMipmaps(packed) != 0) {
+    if (packed->mipmaps != 0) {
         size *= 2;
     }
     shape = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, D_003BB978));
@@ -67,6 +60,7 @@ SHAPE* func_002C2088(SHAPE* shape)
 
 INCLUDE_ASM("_Unknown/tu_002C2088", UnpackStreamingShape);
 #ifdef SKIP_ASM
+// 91.5%, see doc/problematic_functions.md
 void* UnpackStreamingShape(void* data)
 {
     SHAPE* unpacked = static_cast<SHAPE*>(data);
@@ -75,11 +69,11 @@ void* UnpackStreamingShape(void* data)
     if (shape->type & 0x80) {
         unsigned int id = getm(shape + 1, 2);
 
-        if ((id == 0x18FB || id == 0x28FB) && shapeMipmaps(shape) != 0) {
+        if ((id == 0x18FB || id == 0x28FB) && shape->mipmaps != 0) {
             unpacked = func_002C2088(shape);
         } else {
-            int size = REAL__unpacksize_wrapper_(shape + 1) + 0x10;
-            unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, D_003BB978));
+            unpacked = static_cast<SHAPE*>(
+                REAL__MEM_alloc("unshp", REAL__unpacksize_wrapper_(shape + 1) + 0x10, D_003BB978));
             MEM_copy(unpacked, shape, 0x10);
             REAL__unpack_wrapper_(shape + 1, unpacked + 1);
             if (getm(shape + 1, 2) == 0x1AFB) {
