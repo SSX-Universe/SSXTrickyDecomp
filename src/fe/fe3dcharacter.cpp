@@ -7,7 +7,6 @@
 #include "ai/ai.h"
 #include "main/gamedata.h"
 
-
 INCLUDE_ASM("fe/fe3dcharacter", __14cFE3DCharacteri);
 
 INCLUDE_ASM("fe/fe3dcharacter", _$_14cFE3DCharacter);

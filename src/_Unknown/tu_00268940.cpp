@@ -4,6 +4,8 @@
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 
 // descriptive name
 struct tDialogData {
@@ -105,7 +107,7 @@ void cFE3DDialog::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268C38);
+INCLUDE_ASM("_Unknown/tu_00268940", _GLOBAL_$I$unknownSlot10__11cFE3DDialogi);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
@@ -325,7 +327,18 @@ void cFE3DWGroup::unknownSlot36(t3Vector* min, t3Vector* max)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00269270);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot13__11cFE3DWGroupRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot13(const t4Vector& value)
+{
+    cListFE3DOffsetOp op;
+    op.Offset = value;
+    List.traverseFlat(&op);
+    t4Vector offset = value;
+    offset.Vector.W = 0.0f;
+    Unknown80 += offset;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_11cFE3DWGroup);
 #ifdef SKIP_ASM
