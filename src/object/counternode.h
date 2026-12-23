@@ -62,7 +62,7 @@ public:
     virtual ~cControllerNode();
     // Retail's slot 10 overrides cBxTypeObjNode::func_0017DD98 (0x0013B7A8); slots 11-20 are new.
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void func_0013B7D0();
+    virtual int func_0013B7D0();
     virtual void func_0013B7C8();
     virtual void func_0013B7C0();
     virtual void func_0013B7B8();

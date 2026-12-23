@@ -1,6 +1,24 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "object/railmannode.h"
+#include "ai/ai.h"
+#include "realmem.h"
+
+// A quaternion (SSX 3 name); the real part comes first here.
+struct tquat {
+    tquat(float w, float x, float y, float z)
+    {
+        W = w;
+        X = x;
+        Y = y;
+        Z = z;
+    }
+
+    /* 0x0 */ float W;
+    /* 0x4 */ float X;
+    /* 0x8 */ float Y;
+    /* 0xC */ float Z;
+};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B00);
@@ -54,29 +72,85 @@ cTimerNode::~cTimerNode()
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149DB0);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E10);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_0013B7C0__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::func_0013B7C0()
+{
+    StateUnknown80 = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E18);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_0013B7C8__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::func_0013B7C8()
+{
+    StateUnknown80 = 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E28);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_0013B7D0__11cRollerNode);
+#ifdef SKIP_ASM
+int cRollerNode::func_0013B7D0()
+{
+    return StateUnknown80;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E30);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E30__11cRollerNode);
+#ifdef SKIP_ASM
+float cRollerNode::func_00149E30()
+{
+    return StateUnknown10;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E38);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E38__11cRollerNode);
+#ifdef SKIP_ASM
+float cRollerNode::func_00149E38()
+{
+    return StateUnknown0C;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E40);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E40__11cRollerNode);
+#ifdef SKIP_ASM
+bxSphereTree* cRollerNode::func_00149E40()
+{
+    return &Unknown150;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E48);
+INCLUDE_ASM("_Unknown/tu_00149B00", loseFocus__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::loseFocus()
+{
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E80);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149EE8);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149EE8__FPvP6t4vect);
+#ifdef SKIP_ASM
+void func_00149EE8(void* box, t4vect* bounds)
+{
+    func_001507E8(box, bounds, bounds + 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149EF0);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149EF8);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149F08);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149F08__FRC5tquatT0);
+#ifdef SKIP_ASM
+tquat func_00149F08(const tquat& a, const tquat& b)
+{
+    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    return q;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149FD8);
 
@@ -85,8 +159,39 @@ INCLUDE_ASM("_Unknown/tu_00149B00", func_0014A008);
 INCLUDE_ASM("_Unknown/tu_00149B00", func_0014A038);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", __builtin_vec_delete);
+#ifdef SKIP_ASM
+void operator delete[](void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_0014A080);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_0014A080__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete[] again.
+void func_0014A080(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", __tf10cRigidBody);
 

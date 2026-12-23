@@ -171,21 +171,61 @@ public:
     /* 0x20 */ tNodeEffect Effect;
 };
 
-// A camera animation being played: it keeps a frame up to date for the time it holds and passes the frame's
-// camera values on. Not polymorphic; its accessors are in the file's tail after the nodes. Size not known.
-// descriptive name
-class cCamAnimPlayer {
+// How a camera node plays an animation (descriptive name). Times are in frames; below zero for the animation's end.
+struct tCameraParams {
+    /* 0x00 */ float Start;
+    /* 0x04 */ float End;
+    /* 0x08 */ float Speed;
+    /* 0x0C */ int Reverse; // 1 to play from the end
+    /* 0x10 */ int Animation; // its index, or a pointer to its name for the constructor without script data
+};
+
+// What a script asks for to make a camera node (descriptive name).
+struct tMakeCameraHeader {
+    /* 0x00 */ char Unknown00[8];
+};
+struct tMakeCameraData : tMakeCameraHeader, tCameraParams {
+};
+
+// The animation a camera node plays, as the course data keeps it.
+struct tCameraAnimation {
+    /* 0x00 */ char Unknown00[0x50];
+    /* 0x50 */ float Length; // frames
+    /* 0x54 */ tAnimRecord* Record;
+};
+
+// A camera node's state (RTTI name). Size 0xAC.
+class cCameraNodeState {
 public:
-    ~cCamAnimPlayer();
-    void func_00148550(); // updates the frame to Time
+    ~cCameraNodeState();
     void func_00149338(float& focalLength) const;
     void func_00149348(t3Vector& angles) const;
     void func_00149380(t4Vector& position) const;
 
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ int StateSize;
+    /* 0x04 */ int StateMarker;
+    /* 0x08 */ float Start; // seconds
+    /* 0x0C */ float End;
+    /* 0x10 */ float Speed; // seconds a tick
     /* 0x14 */ float Time;
-    /* 0x18 */ int Unknown18;
+    /* 0x18 */ int Finished;
     /* 0x1C */ cCamAnimFrame Frame;
+};
+
+// A node that plays a camera animation (RTTI: cCameraNodeState, cBxTypeObjNode).
+class cCameraNode : public cCameraNodeState, public cBxTypeObjNode {
+public:
+    cCameraNode(const int bucket, tMakeCameraData* data);
+    cCameraNode(const int bucket, tCameraParams* params);
+    virtual ~cCameraNode();
+    virtual void update();
+    virtual void func_0017DF00();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void func_00148550(); // updates the frame to Time
+    void func_00148350(const tCameraParams* params); // starts the animation
+
+    /* 0xC4 */ tCameraAnimation* Animation;
 };
 
 // What a script asks for to make a debounce node (SSX 3's tMakeDebounceData; only the time is used so far).
@@ -215,10 +255,61 @@ public:
 
 // A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
 // class). Only what decompiled code uses is declared.
-class cRollerNode : public cControllerNode {
+// A rigid body's saved state (RTTI name). Size 0x90.
+class cRigidBodyState {
+public:
+    /* 0x00 */ int StateSize; // 0x90 when written
+    /* 0x04 */ int StateMarker; // 0xDEADBF17 when written
+    /* 0x08 */ char BodyUnknown08[8];
+    /* 0x10 */ t4Vector BodyUnknown10;
+    /* 0x20 */ char BodyUnknown20[0x70];
+};
+
+class cRigidBody : public cRigidBodyState {
+public:
+    void func_00154480(cBxReplayFrame* data); // writes the state
+};
+
+// A roller node's saved state. Size 0x90.
+class cRollerNodeState {
+public:
+    /* 0x00 */ int StateSize; // 0x90 when written
+    /* 0x04 */ int StateMarker; // 0xDEADBF05 when written
+    /* 0x08 */ float StateUnknown08;
+    /* 0x0C */ float StateUnknown0C;
+    /* 0x10 */ float StateUnknown10;
+    /* 0x14 */ char StateUnknown14[0xC];
+    /* 0x20 */ t4Vector StateUnknown20;
+    /* 0x30 */ char StateUnknown30[0x50];
+    /* 0x80 */ int StateUnknown80; // a flag
+    /* 0x84 */ char StateUnknown84[0xC];
+};
+
+// Collision spheres (type name from its vtable symbol). Its vtable pointer is at 0; the size is what the roller node
+// has room for.
+class bxSphereTree {
+public:
+    ~bxSphereTree();
+
+    /* 0x000 */ char Unknown000[0x170];
+};
+
+class cRollerNode : public cControllerNode, public cRigidBody, public cRollerNodeState {
 public:
     cRollerNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cRollerNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual int func_0013B7D0();
+    virtual void func_0013B7C8();
+    virtual void func_0013B7C0();
     void expire(const bool runscript);
+    virtual void loseFocus();
+    float func_00149E30();
+    float func_00149E38();
+    bxSphereTree* func_00149E40();
+
+    /* 0x150 */ bxSphereTree Unknown150;
+    /* 0x2C0 */ cBroadPhaseBox Unknown2C0;
 };
 
 // A timer node's saved state. Size 0x10.

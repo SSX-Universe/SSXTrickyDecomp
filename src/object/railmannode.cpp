@@ -12,7 +12,16 @@
 extern int D_0031D498[];
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013E0B8);
+INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+cRollerNode::~cRollerNode()
+{
+    D_00337C58->Unknown730->Unknown30->func_0014FB38(&Unknown2C0);
+    Instance->m_iFlags &= 0xFFFF0100;
+    Instance->m_iFlags = Instance->m_iFlags | (Instance->m_iFlags >> 16) | 2;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0013E140);
 
@@ -43,7 +52,19 @@ INCLUDE_ASM("object/railmannode", func_0013F5C8);
 
 INCLUDE_ASM("object/railmannode", func_0013F9F8);
 
-INCLUDE_ASM("object/railmannode", func_0013FB90);
+INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cRollerNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 95.6%, see doc/problematic_functions.md
+void cRollerNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cControllerNode::writeToReplayFrame(data);
+    cRollerNodeState* state = this;
+    state->StateSize = sizeof(cRollerNodeState);
+    state->StateMarker = 0xDEADBF05;
+    data->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
+    func_00154480(data);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceData);
 #ifdef SKIP_ASM
@@ -1470,13 +1491,15 @@ void cEmitterNode::update()
 {
     if ((Unknown18->m_iFlags & 0x900) != 0x100) {
         delete this;
-    } else if (Effect.Unknown00 < 0.0f) {
+        return;
+    }
+    if (Effect.Unknown00 < 0.0f) {
         Effect.func_001D8B20();
-    } else {
-        Effect.func_001D8B20();
-        if (Effect.Unknown00 <= 0.0f) {
-            delete this;
-        }
+        return;
+    }
+    Effect.func_001D8B20();
+    if (Effect.Unknown00 <= 0.0f) {
+        delete this;
     }
 }
 #endif
@@ -1579,19 +1602,60 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148218);
-
-INCLUDE_ASM("object/railmannode", __11cCameraNodeiPC15tCameraNodeData);
-
-INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
-
-INCLUDE_ASM("object/railmannode", func_00148478);
-
-INCLUDE_ASM("object/railmannode", func_001484C8);
-
-INCLUDE_ASM("object/railmannode", func_00148550__14cCamAnimPlayer);
+INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 #ifdef SKIP_ASM
-void cCamAnimPlayer::func_00148550()
+// 69.9%, see doc/problematic_functions.md
+cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, 1000)
+{
+    Animation = static_cast<tCameraAnimation*>(D_00346488.func_00254B78(data->Animation));
+    func_00148350(data);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __11cCameraNodeiP13tCameraParams);
+#ifdef SKIP_ASM
+// 65.3%, see doc/problematic_functions.md
+cCameraNode::cCameraNode(const int bucket, tCameraParams* params) : cBxTypeObjNode(bucket, 1000)
+{
+    func_00148350(params);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC13tCameraParams);
+
+INCLUDE_ASM("object/railmannode", _$_11cCameraNode);
+#ifdef SKIP_ASM
+cCameraNode::~cCameraNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", update__11cCameraNode);
+#ifdef SKIP_ASM
+void cCameraNode::update()
+{
+    if (Finished) {
+        return;
+    }
+    Time += Speed;
+    if (Speed >= 0.0f) {
+        if (Time >= End) {
+            Time = End;
+            Finished = 1;
+        }
+    } else {
+        if (Time <= Start) {
+            Time = Start;
+            Finished = 1;
+        }
+    }
+    func_00148550();
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00148550__11cCameraNode);
+#ifdef SKIP_ASM
+void cCameraNode::func_00148550()
 {
     Frame.update(Time);
 }
@@ -1860,43 +1924,52 @@ INCLUDE_ASM("object/railmannode", func_00149270);
 
 INCLUDE_ASM("object/railmannode", func_001492C8);
 
-void func_00149328()
-{
-}
-
-void func_00149330()
-{
-}
-
-INCLUDE_ASM("object/railmannode", func_00149338__C14cCamAnimPlayerRf);
+INCLUDE_ASM("object/railmannode", readFromReplayFrame__11cCameraNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cCamAnimPlayer::func_00149338(float& focalLength) const
+void cCameraNode::readFromReplayFrame(cBxReplayFrame* data)
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cCameraNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cCameraNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149338__C16cCameraNodeStateRf);
+#ifdef SKIP_ASM
+void cCameraNodeState::func_00149338(float& focalLength) const
 {
     focalLength = Frame.Vals[11];
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00149348__C14cCamAnimPlayerR8t3Vector);
+INCLUDE_ASM("object/railmannode", func_00149348__C16cCameraNodeStateR8t3Vector);
 #ifdef SKIP_ASM
 // 71.2%, see doc/problematic_functions.md
-void cCamAnimPlayer::func_00149348(t3Vector& angles) const
+void cCameraNodeState::func_00149348(t3Vector& angles) const
 {
     angles = t3Vector(Frame.Vals[3], Frame.Vals[4], Frame.Vals[5]);
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00149380__C14cCamAnimPlayerR8t4Vector);
+INCLUDE_ASM("object/railmannode", func_00149380__C16cCameraNodeStateR8t4Vector);
 #ifdef SKIP_ASM
 // 49.3%, see doc/problematic_functions.md
-void cCamAnimPlayer::func_00149380(t4Vector& position) const
+void cCameraNodeState::func_00149380(t4Vector& position) const
 {
     position = t4Vector(Frame.Vals[0], Frame.Vals[1], Frame.Vals[2], 1.0f);
 }
 #endif
 
-void func_001493C0()
+INCLUDE_ASM("object/railmannode", func_0017DF00__11cCameraNode);
+#ifdef SKIP_ASM
+void cCameraNode::func_0017DF00()
 {
 }
+#endif
 
 void func_001493C8()
 {
@@ -1916,9 +1989,9 @@ void func_001493E0()
 
 INCLUDE_ASM("object/railmannode", func_001493E8);
 
-INCLUDE_ASM("object/railmannode", _$_14cCamAnimPlayer);
+INCLUDE_ASM("object/railmannode", _$_16cCameraNodeState);
 #ifdef SKIP_ASM
-cCamAnimPlayer::~cCamAnimPlayer() {}
+cCameraNodeState::~cCameraNodeState() {}
 #endif
 
 INCLUDE_ASM("object/railmannode", func_001494A0);
