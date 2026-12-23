@@ -48,7 +48,7 @@ int cAppMan::Run(int argc, char** argv)
 {
     Module = 0;
     LoadState = 0;
-    Unknown20 = 0;
+    Unknown20 = false;
     ExecutionMan->init();
     Init(argc, argv);
     cPadCache* newPads = new ("PadCache", 0) cPadCache;

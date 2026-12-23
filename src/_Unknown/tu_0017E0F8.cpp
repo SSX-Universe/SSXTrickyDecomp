@@ -132,7 +132,7 @@ void cGame::Init()
     func_0023D4C8(roster->Unknown328);
     Unknown54 = false;
     D_00337C58->Unknown08 = 2;
-    Unknown58 = 0;
+    Unknown58 = false;
     Unknown50 = 0;
     static_cast<cBlockMan*>(&D_00345E48)->init(12, blockPools);
     gBucketMan.init(14);
@@ -165,7 +165,7 @@ void cGame::Init()
                      Unknown2C->Unknown48[2] / 255.0f);
     func_00115DB8(Unknown14);
     Unknown1C->func_001108F0();
-    Unknown29C = 0;
+    Unknown29C = false;
     func_00180030();
     D_00337C58->Unknown08 = 4;
     D_00337C58->func_0017B8A8();
@@ -335,11 +335,11 @@ bool cGame::func_0017F190()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__5cGamei);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__5cGameb);
 #ifdef SKIP_ASM
-void cGame::func_0017F1A0(int value)
+void cGame::func_0017F1A0(bool value)
 {
-    Unknown29C = value ^ 1;
+    Unknown29C = !value;
     func_00180350(this);
     if (value != D_0032B390.getOptions()->Unknown1680) {
         D_0032B390.getOptions()->Unknown1680 = value;
@@ -744,7 +744,7 @@ void cGame::unknownSlot5()
         } else {
             cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PFELoad);
         }
-        Unknown58 = 1;
+        Unknown58 = true;
     } else {
         D_00337C58->Unknown72C->func_001FECE8();
         if (Unknown4C) {
