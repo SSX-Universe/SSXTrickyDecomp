@@ -295,6 +295,24 @@ void readcallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
+// Steps to the next request. Returns 0 if it did or if the current request is still active (1), and 1 if there is none
+// left. Descriptive name: the compiler inlines it, and no symbol table has it.
+static inline int advancerequest(STREAMHEADERtag* stream)
+{
+    REQUESTSTRUCTtag* cur = stream->curreq;
+    if (cur == 0) {
+        return 1;
+    }
+    if (cur->active == 1) {
+        return 0;
+    }
+    if (cur->nextreq == 0) {
+        return 1;
+    }
+    stream->curreq = cur->nextreq;
+    return 0;
+}
+
 // Moves to the next request unless the current one is still active (1); with none left the stream goes idle
 // (state 0). The new request becomes active (2). A request with Unknown10 set restarts the stream at offset 0. Any
 // other request starts at its offset; the stream restarts at once if its file is already open, and otherwise
@@ -302,24 +320,10 @@ INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
 void startnextrequest(STREAMHEADERtag* stream, int priority)
 {
     REQUESTSTRUCTtag* req = 0;
-    REQUESTSTRUCTtag* cur;
     int done;
 
     MUTEX_lock(&stream->mutex);
-    cur = stream->curreq;
-    do {
-        if (cur != 0) {
-            done = 0;
-            if (cur->active == 1) {
-                break;
-            }
-            if (cur->nextreq != 0) {
-                stream->curreq = cur->nextreq;
-                break;
-            }
-        }
-        done = 1;
-    } while (0);
+    done = advancerequest(stream);
     if (done != 0) {
         stream->state = 0;
     } else {
