@@ -87,6 +87,7 @@ public:
     void func_001C3560();
     void func_001C1F50(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
     int func_001C3760(int skip);
+    int func_001C3818(int textureId, int slot, unsigned long*& packet); // makes a texture resident for texture slot 1 or 2
     void func_001C3BA8(int textureId, int address);
     void func_001C3D88(int textureId, unsigned long*& packet, int value);
     void func_001C3F68(int textureId, unsigned long*& packet, int value);
@@ -149,7 +150,8 @@ struct tDrawStateNode {
     /* 0x3C */ tDrawStateNode* Next; // the next draw state of its texture pair
 };
 
-int func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
+bool func_001C6F98(const tPS2DrawState* a, const tPS2DrawState* b); // whether the two states are the same
+bool func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
 
 // descriptive name: the PS2 draw state manager. It pools the texture pairs and draw states of the frame's draw calls,
 // remembers the state last applied (Current) and builds the GS packets that change it. Size 0xFA70.
@@ -169,7 +171,9 @@ public:
     void func_001C4D68(tPS2DrawState* state);
     void func_001C4F28(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
     void func_001C4EE8(tPS2DrawState* state);
-    void func_001C4FE0(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
+    unsigned long* func_001C4FE0(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
+    void func_001C51F0(tPS2DrawState* state, unsigned long*& packet); // builds the packet that sets every register of the state
+    void func_001C5368(tDrawStateNode* state, int a, int b, unsigned long*& packet); // applies a draw state
     int func_001C7088();
     void func_001C5A18(int mode, int context, unsigned long*& packet);
     void func_001C5AC0(int mode, int context, unsigned long*& packet);
@@ -190,9 +194,9 @@ public:
     /* 0xFA28 */ tPS2DrawState Current; // the state last applied
     /* 0xFA44 */ int CurrentTextureA;
     /* 0xFA48 */ int CurrentTextureB;
-    /* 0xFA4C */ int CurrentTexStateValid;
+    /* 0xFA4C */ bool CurrentTexStateValid;
     /* 0xFA50 */ tTexStateNode* CurrentTexState;
-    /* 0xFA54 */ int CurrentStateValid; // 0 once Current has changed
+    /* 0xFA54 */ bool CurrentStateValid; // 0 once Current has changed
     /* 0xFA58 */ tDrawStateNode* CurrentDrawState;
     /* 0xFA5C */ int CurrentUnknown1C;
     /* 0xFA60 */ int CurrentUnknown20;

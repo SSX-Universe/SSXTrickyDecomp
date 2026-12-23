@@ -260,38 +260,35 @@ INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
 
 INCLUDE_ASM("render/bxps2tex", func_001C3348__10cPS2TexMan);
 #ifdef SKIP_ASM
-// 85%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3348()
 {
-    for (int i = 0; i < NumTextures; i++) {
+    int i;
+    for (i = 0; i < NumTextures; i++) {
         Textures[i].Unknown58 = Textures[i].Unknown58 * 0.8f;
     }
-    int changed = 0;
+    bool changed = false;
     cAIUnknown730* game = D_00337C58->Unknown730;
-    if (game) {
-        if (game->Unknown2C) {
-            int mode = game->Unknown298;
-            if (Unknown78 != mode) {
-                Unknown78 = mode;
-                changed = 1;
-            }
+    if (game && game->Unknown2C) {
+        int mode = game->Unknown298;
+        if (Unknown78 != mode) {
+            Unknown78 = mode;
+            changed = true;
         }
     }
     if (changed) {
         func_001C0DA8();
-        for (int i = 0; i < NumTextures; i++) {
-            tPS2TexEntry* texture = &Textures[i];
-            int mode = texture->Unknown48;
-            if (mode < 0) {
-                continue;
-            }
-            if (mode < 2) {
-                texture->Unknown4C = Unknown00;
-                texture->Unknown50 = Unknown04;
-                texture->Unknown54 = Unknown08;
-            } else if (mode == 2) {
-                texture->Unknown54 = 0;
-                texture->Unknown4C = 1;
+        for (i = 0; i < NumTextures; i++) {
+            switch (Textures[i].Unknown48) {
+            case 0:
+            case 1:
+                Textures[i].Unknown4C = Unknown00;
+                Textures[i].Unknown50 = Unknown04;
+                Textures[i].Unknown54 = Unknown08;
+                break;
+            case 2:
+                Textures[i].Unknown4C = 1;
+                Textures[i].Unknown54 = 0;
+                break;
             }
         }
     }
@@ -312,7 +309,6 @@ void cPS2TexMan::func_001C3480(int flags)
 
 INCLUDE_ASM("render/bxps2tex", func_001C3560__10cPS2TexMan);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3560()
 {
     for (int i = 0; i < NumTextures; i++) {
@@ -334,9 +330,13 @@ void cPS2TexMan::func_001C3560()
         Unknown2C = 0;
         Unknown38 = 0;
     }
-    Unknown74 = -1;
+    if (Slots) {
+        Slots = 0;
+    }
     NumSlots = 0;
     Unknown70 = -1;
+    Unknown74 = -1;
+    Slots = 0;
 }
 #endif
 
@@ -367,7 +367,7 @@ int cPS2TexMan::func_001C3760(int skip)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C3818);
+INCLUDE_ASM("render/bxps2tex", func_001C3818__10cPS2TexManiiRPUl);
 
 // A quadword of the scratchpad (0x70000000), where retail builds the packet.
 static inline unsigned long& scratchpad(int offset)
@@ -573,8 +573,8 @@ void cPS2DrawStateMan::func_001C41A0()
     NumSorted = 0;
     CurrentTextureA = -1;
     CurrentTextureB = -1;
-    CurrentTexStateValid = 0;
-    CurrentStateValid = 0;
+    CurrentTexStateValid = false;
+    CurrentStateValid = false;
     CurrentDrawState = 0;
     func_001C4220(&Current);
     Unknown10 = 0;
@@ -620,37 +620,73 @@ INCLUDE_ASM("render/bxps2tex", func_001C42A0__16cPS2DrawStateMan);
 
 INCLUDE_ASM("render/bxps2tex", func_001C4340__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4340()
 {
     int key = CurrentTextureA > -1 ? CurrentTextureA : 0;
     int bucket = key % 512;
     tTexStateNode* first = Buckets[bucket];
-    tTexStateNode* node = first;
-    if (node) {
-        do {
-            if (func_001C7068(node, CurrentTextureA, CurrentTextureB)) {
-                CurrentTexState = node;
-                CurrentTexStateValid = 1;
-                CurrentStateValid = 0;
-                return;
-            }
-            node = node->Next;
-        } while (node);
+    for (tTexStateNode* node = first; node != 0; node = node->Next) {
+        if (func_001C7068(node, CurrentTextureA, CurrentTextureB)) {
+            CurrentTexState = node;
+            CurrentTexStateValid = true;
+            CurrentStateValid = false;
+            return;
+        }
     }
-    node = &TexStates[NumTexStates++];
-    node->Next = first;
-    Buckets[bucket] = node;
-    node->TextureA = CurrentTextureA;
-    CurrentTexState = node;
-    node->TextureB = CurrentTextureB;
-    CurrentTexStateValid = 1;
-    CurrentStateValid = 0;
-    node->DrawStates = 0;
+    tTexStateNode* added = &TexStates[NumTexStates++];
+    added->Next = first;
+    Buckets[bucket] = added;
+    added->TextureA = CurrentTextureA;
+    added->TextureB = CurrentTextureB;
+    added->DrawStates = 0;
+    CurrentTexState = added;
+    CurrentTexStateValid = true;
+    CurrentStateValid = false;
 }
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4468__16cPS2DrawStateMani);
+#ifdef SKIP_ASM
+// 97%, see doc/problematic_functions.md
+// Makes the draw state node of the current state current: one already queued with the current textures, or a new one.
+// A linked node (linked != 0) hangs off the last node instead of being sorted on its own.
+void cPS2DrawStateMan::func_001C4468(int linked)
+{
+    tDrawStateNode* last = CurrentDrawState;
+    tDrawStateNode* first = CurrentTexState->DrawStates;
+    for (tDrawStateNode* node = first; node != 0; node = node->Next) {
+        if (node->Unknown1C == CurrentUnknown1C && node->Unknown20 == CurrentUnknown20 && node->Unknown34 == 0 &&
+            func_001C6F98(&node->State, &Current)) {
+            CurrentDrawState = node;
+            CurrentStateValid = true;
+            return;
+        }
+    }
+    tDrawStateNode* added = &DrawStates[NumDrawStates++];
+    added->Next = first;
+    CurrentTexState->DrawStates = added;
+    added->State = Current;
+    added->Unknown1C = CurrentUnknown1C;
+    added->Unknown20 = CurrentUnknown20;
+    added->TexState = CurrentTexState;
+    added->Unknown2C = 0;
+    added->Unknown30 = 0;
+    added->Unknown34 = linked;
+    added->Unknown38 = 0;
+    CurrentDrawState = added;
+    CurrentStateValid = true;
+    if (linked && last) {
+        last->Unknown38 = added;
+        last->Unknown34 = 1;
+    } else {
+        added->SortKey = func_001C7088();
+        int index = NumSorted;
+        SortKeys[index] = (index << 16) | (added->SortKey & 0xFFFF);
+        Sorted[index] = added;
+        NumSorted++;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4638__16cPS2DrawStateManii);
 #ifdef SKIP_ASM
@@ -684,7 +720,7 @@ void cPS2DrawStateMan::func_001C4C38(tWindowRect* window)
         Windows[NumWindows].H = window->H;
         NumWindows++;
     }
-    CurrentStateValid = 0;
+    CurrentStateValid = false;
 }
 #endif
 
@@ -695,7 +731,7 @@ void cPS2DrawStateMan::func_001C4D30(int a, int b)
     if (CurrentTextureA != a || CurrentTextureB != b) {
         CurrentTextureA = a;
         CurrentTextureB = b;
-        CurrentTexStateValid = 0;
+        CurrentTexStateValid = false;
     }
 }
 #endif
@@ -706,63 +742,63 @@ void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
 {
     if (state->Unknown0E != Current.Unknown0E) {
         Current.Unknown0E = state->Unknown0E;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown04 != Current.Unknown04) {
         Current.Unknown04 = state->Unknown04;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown0F != Current.Unknown0F) {
         Current.Unknown0F = state->Unknown0F;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown10 != Current.Unknown10) {
         Current.Unknown10 = state->Unknown10;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown00 != Current.Unknown00) {
         Current.Unknown00 = state->Unknown00;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown11 != Current.Unknown11) {
         Current.Unknown11 = state->Unknown11;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown12 != Current.Unknown12) {
         Current.Unknown12 = state->Unknown12;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown13 != Current.Unknown13) {
         Current.Unknown13 = state->Unknown13;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown06 != Current.Unknown06) {
         Current.Unknown06 = state->Unknown06;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown15 != Current.Unknown15) {
         Current.Unknown15 = state->Unknown15;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown14 != Current.Unknown14) {
         Current.Unknown14 = state->Unknown14;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown0C != Current.Unknown0C) {
         Current.Unknown0C = state->Unknown0C;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown17 != Current.Unknown17) {
         Current.Unknown17 = state->Unknown17;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown16 != Current.Unknown16) {
         Current.Unknown16 = state->Unknown16;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
     if (state->Unknown0D != Current.Unknown0D) {
         Current.Unknown0D = state->Unknown0D;
-        CurrentStateValid = 0;
+        CurrentStateValid = false;
     }
 }
 #endif
@@ -777,12 +813,32 @@ void cPS2DrawStateMan::func_001C4EE8(tPS2DrawState* state)
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4F28__16cPS2DrawStateManPUlT1i);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C4F28(unsigned long* start, unsigned long* end, int linked)
+{
+    if (!CurrentTexStateValid) {
+        func_001C4340();
+    }
+    if (!CurrentStateValid) {
+        func_001C4468(linked);
+    }
+    if (CurrentDrawState->Unknown2C == 0) {
+        CurrentDrawState->Unknown2C = reinterpret_cast<int>(start);
+        CurrentDrawState->Unknown30 = end;
+    } else {
+        unsigned long* tag = CurrentDrawState->Unknown30;
+        tag[0] = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(start)) << 32) | 0x20000000;
+        tag[1] = 0;
+        CurrentDrawState->Unknown30 = end;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4FE0__16cPS2DrawStateManRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C51F0__16cPS2DrawStateManP13tPS2DrawStateRPUl);
 
-INCLUDE_ASM("render/bxps2tex", func_001C5368);
+INCLUDE_ASM("render/bxps2tex", func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C56A8__16cPS2DrawStateManiRPUl);
 
@@ -856,7 +912,7 @@ INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 INCLUDE_ASM("render/bxps2tex", func_001C7068__FP13tTexStateNodeii);
 #ifdef SKIP_ASM
 // 76%, see doc/problematic_functions.md
-int func_001C7068(tTexStateNode* node, int a, int b)
+bool func_001C7068(tTexStateNode* node, int a, int b)
 {
     return node->TextureA == a && node->TextureB == b;
 }
@@ -864,15 +920,12 @@ int func_001C7068(tTexStateNode* node, int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
-// 62%, see doc/problematic_functions.md
+// 78%, see doc/problematic_functions.md
 int cPS2DrawStateMan::func_001C7088()
 {
     int depth = 19 - CurrentDrawState->State.Unknown0F;
-    int mode;
-    switch (CurrentDrawState->State.Unknown0E) {
-    default:
-        mode = 0;
-        break;
+    int mode = 0;
+    switch (static_cast<int>(CurrentDrawState->State.Unknown0E)) {
     case 0:
         mode = 0x3FF;
         break;
@@ -922,7 +975,7 @@ int cPS2DrawStateMan::func_001C7088()
     if (texture < 0) {
         texture = 0;
     }
-    return (depth << 27 | unknown) | (type << 14 | mode << 17) | texture << 5;
+    return (depth << 27) | unknown | ((type << 14) | (mode << 17)) | (texture << 5);
 }
 #endif
 
