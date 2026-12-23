@@ -28,6 +28,7 @@ public:
     void func_00268CE0(const tARGB& colour);
     void func_0019C1E8(float x1, float y1, float x2, float y2); // a line
     void func_0019B108(float x, float y, float w, float h); // a filled rectangle
+    void func_0019B730(float x, float y, float w, float h, float a, float b, float c, float d);
     void func_0018DF38(const tRect& rect) { func_0019B108(rect.X, rect.Y, rect.W, rect.H); }
     // A rectangle with a colour per corner.
     void func_0019B2A0(float x, float y, float w, float h, const tARGB& a, const tARGB& b, const tARGB& c, const tARGB& d);

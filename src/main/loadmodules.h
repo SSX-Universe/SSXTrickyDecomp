@@ -37,6 +37,7 @@ class cUnknown19C788 {
 public:
     cUnknown19C788(int flags);
     ~cUnknown19C788();
+    void func_0019C858(const char* name, int flags); // loads the file
     void func_0019C8D0(); // frees the picture
 
     /* 0x00 */ int Unknown00[0x3C / 4];

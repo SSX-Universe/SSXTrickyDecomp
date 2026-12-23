@@ -553,7 +553,6 @@ int cAIUnknown730::unknownSlot6()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181470__Fi);
 #ifdef SKIP_ASM
-// 83.6%, see doc/problematic_functions.md
 cBxCamera* func_00181470(int id)
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
@@ -680,7 +679,7 @@ void func_001818C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$func_0017F078__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$__13cAIUnknown730);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__16cVideoLoadModule);
 #ifdef SKIP_ASM
