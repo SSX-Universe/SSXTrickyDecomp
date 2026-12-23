@@ -44,6 +44,7 @@ inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
 }
 
 // The bit a sample parameter stands for; 0xFF = none.
+// Descriptive name: parmMask.
 inline int parmMask(unsigned char parm)
 {
     if (parm == 0xFF) {
@@ -53,12 +54,14 @@ inline int parmMask(unsigned char parm)
 }
 
 // The context data after an event's sentence offsets and rules.
+// Descriptive name: contextData (SSX 3 has the same helper).
 inline char* contextData(UnkEventRec* rec)
 {
     return reinterpret_cast<char*>(eventRules(rec)) + ((rec->extra * 3 + 3) & ~3);
 }
 
 // One bit per event value that fits what the event's context data asks for.
+// Descriptive name: validParmsMask (SSX 3 has the same helper).
 inline int validParmsMask(UnkEventRec* rec, int* data)
 {
     unsigned int word = *reinterpret_cast<unsigned int*>(contextData(rec));

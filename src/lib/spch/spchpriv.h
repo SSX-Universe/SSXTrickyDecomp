@@ -77,6 +77,7 @@ struct RuleValues {
 };
 
 // The rule entries after an event's sentence offsets.
+// Descriptive name: eventRules (SSX 3 has the same helper).
 inline RuleEntry* eventRules(UnkEventRec* rec)
 {
     return reinterpret_cast<RuleEntry*>(reinterpret_cast<char*>(rec) + (((rec->count * 2 + 3) & 0x3FC) + 0xC));

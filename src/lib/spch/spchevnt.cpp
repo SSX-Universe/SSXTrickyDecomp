@@ -14,22 +14,6 @@ struct UnkIdList {
     unsigned short* ids;
 };
 
-// Whether a queued event's level is below the one its bank sets.
-inline int iSPCH_BelowBankLevel(int index, UnkEventRec* rec)
-{
-    EventKey key;
-    EventDat* entry;
-    int result = 0;
-
-    key = *reinterpret_cast<EventKey*>(D_00348E48.voices[index].data);
-    if (iSPCH_FindEventDatInfo(&key, &entry)) {
-        if (rec->level < entry->bank->level) {
-            result = 1;
-        }
-    }
-    return result;
-}
-
 extern int D_00348DC0;
 extern int D_00348DC4;
 
@@ -400,7 +384,18 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
                 timedOut = 1;
             }
             if (D_003494F8[slot] == 1 && (rec->flags & 1)) {
-                locked = iSPCH_BelowBankLevel(i, rec);
+                // Whether the event's level is below the one its bank sets.
+                EventKey key;
+                EventDat* entry;
+                int below = 0;
+
+                key = *reinterpret_cast<EventKey*>(D_00348E48.voices[i].data);
+                if (iSPCH_FindEventDatInfo(&key, &entry)) {
+                    if (rec->level < entry->bank->level) {
+                        below = 1;
+                    }
+                }
+                locked = below;
             }
             if (timedOut) {
                 iSPCH_ClearEvent(i);

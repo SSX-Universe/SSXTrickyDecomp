@@ -237,41 +237,36 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 INCLUDE_ASM("lib/spch/spchbank", func_002BB4F0);
 #ifdef SKIP_ASM
 // 79.9%, see doc/problematic_functions.md
-// Whether a bank's repeat queue is still as it was loaded: position 0, every entry 0xFF.
-inline int isQueueEmpty(VOXBANKHDR* bank)
-{
-    int skip = 0;
-    unsigned char* data = slotData(bank);
-
-    if (bank->flags & 0x80) {
-        skip = (bank->width + 7) / 8 + 1;
-    }
-    data += skip;
-    if (data[0] != 0) {
-        return 0;
-    }
-    for (int i = 0; i < bank->count; i++) {
-        if (data[i + 1] != 0xFF) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
 int func_002BB4F0(void* header)
 {
     VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);
     int result = -1;
 
     if (D_00348DCC != 0) {
-        if (bank->count == 0 || isQueueEmpty(bank)) {
-            result = func_002BB110();
-            if (result >= 0) {
-                if (bank->flags & 0x80) {
-                    iSPCH_SetCycleBits(bank);
-                }
-                D_00348DCC[result] = bank;
+        if (bank->count != 0) {
+            // The bank's repeat queue has to be as it was loaded: position 0, every entry 0xFF.
+            unsigned char* data = slotData(bank);
+            int skip = 0;
+
+            if (bank->flags & 0x80) {
+                skip = (bank->width + 7) / 8 + 1;
             }
+            data += skip;
+            if (data[0] != 0) {
+                return result;
+            }
+            for (int i = 0; i < bank->count; i++) {
+                if (data[i + 1] != 0xFF) {
+                    return result;
+                }
+            }
+        }
+        result = func_002BB110();
+        if (result >= 0) {
+            if (bank->flags & 0x80) {
+                iSPCH_SetCycleBits(bank);
+            }
+            D_00348DCC[result] = bank;
         }
     }
     return result;
