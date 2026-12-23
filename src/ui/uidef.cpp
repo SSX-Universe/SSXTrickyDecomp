@@ -204,7 +204,7 @@ void cList::clear()
 
 INCLUDE_ASM("ui/uidef", destroyList__5cList);
 #ifdef SKIP_ASM
-// 92%, see doc/problematic_functions.md
+// 92.0%, see doc/problematic_functions.md
 void cList::destroyList()
 {
     cListNode* next;
@@ -219,7 +219,7 @@ void cList::destroyList()
 
 INCLUDE_ASM("ui/uidef", size__5cList);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// 73.9%, see doc/problematic_functions.md
 int cList::size()
 {
     int count = 0;
@@ -237,7 +237,7 @@ int cList::size()
 INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
 #ifdef SKIP_ASM
 // Visits the nodes until one returns a result. The next node is read first, so a node may remove itself.
-// 91%, see doc/problematic_functions.md
+// 91.2%, see doc/problematic_functions.md
 void* cList::traverseFlat(cListOperator* pOperator)
 {
     cListNode* node = Start.Next;
@@ -505,7 +505,7 @@ int cFE3DThing::unknownSlot14()
 
 INCLUDE_ASM("ui/uidef", func_002ACA88__10cFE3DThingRC8t3Vector);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
+// 98.5%, see doc/problematic_functions.md
 t3Vector& cFE3DThing::func_002ACA88(const t3Vector& value)
 {
     Unknown90.Vector.X = value.Vector.X;

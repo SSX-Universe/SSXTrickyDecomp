@@ -5,6 +5,7 @@
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
+#include "main/gamedata.h"
 
 // Inline functions have out-of-line copies in fe/fe3dstates_title (#pragma implementation in the .cpp).
 #pragma interface
@@ -70,6 +71,15 @@ class cUnknownTextTable;
 inline cUnknownTextTable* getTextTable()
 {
     return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
+}
+inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
+{
+    return &table->Roster;
+}
+// The scene's marker for a track of the venue screen.
+inline cFE3DThing* getVenueMarker(cFE3D* scene, int index)
+{
+    return scene->UnknownFC[index];
 }
 extern const float D_003AE520; // the scale of the menu text
 

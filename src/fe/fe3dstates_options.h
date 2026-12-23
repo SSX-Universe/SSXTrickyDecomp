@@ -5,7 +5,8 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dstate.h"
-#include "fe/fe3dstatemcoverlay.h"
+#include "main/memcard.h"
+#include "main/gamedata.h"
 
 // The options menu screen (RTTI cFE3DStateOptions, derived from cFE3DState; 27 slots). Its code is in
 // fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
@@ -74,12 +75,10 @@ public:
         : Unknown78(-1)
     {
         Unknown18 = 0;
-        tFE3DStateOptionsEntry* entry = Unknown80;
-        do {
-            entry->Unknown4 = 0;
-            entry->Unknown0 = 0;
-            entry++;
-        } while (entry < &Unknown80[5]);
+        for (int i = 0; i < 5; i++) {
+            Unknown80[i].Unknown0 = 0;
+            Unknown80[i].Unknown4 = 0;
+        }
     }
     ~cFE3DStateOptions() {}
     virtual cFE3DState* func_002764A0();
@@ -112,5 +111,16 @@ public:
     /* 0xBC */ int UnknownBC;
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };
+
+// The front end's option values of the table.
+inline tAIUnknownOptions* getOptions(tAIUnknownTable* table)
+{
+    return &table->Options;
+}
+// The widget of the entry with this id.
+inline cFE3DWidget* getItem(cList* items, int id)
+{
+    return static_cast<cFE3DStateOptionsItem*>(items->getByID(id))->Unknown114;
+}
 
 #endif /* FE_FE3DSTATES_OPTIONS_H */

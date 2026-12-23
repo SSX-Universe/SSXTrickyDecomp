@@ -86,16 +86,17 @@ void cFE3DStateOptions::func_0029ED50()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029EE30__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 96.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029EE30()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown80[2].Unknown0->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Values[1]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Values[2]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->unknownSlot43(settings->Values[3]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->unknownSlot43(settings->Values[4]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->unknownSlot43(settings->Unknown14);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(settings->Levels[0]);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(settings->Values[1]);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(settings->Values[2]);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(settings->Values[3]);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(settings->Values[4]);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(settings->Unknown14);
+    static_cast<cFE3DProgressBar*>(getItem(items, 5))->func_002B3950(settings->Levels[0]);
 }
 #endif
 
@@ -122,15 +123,14 @@ void cFE3DStateOptions::func_0029EF50()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F178__17cFE3DStateOptions);
-// 99.0%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F178()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tAIUnknownOptions* options = getOptions(&D_0032B390);
     cList* items = &Unknown80[0].Unknown0->List;
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
-    cFE3DMenu* menu0 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114);
-    switch (menu0->Unknown140->ID) {
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
+    switch (menu->Unknown140->ID) {
     case 8:
         options->Unknown1668 = 0;
         object->unknownSlot38(0);
@@ -148,25 +148,25 @@ void cFE3DStateOptions::func_0029F178()
         object->unknownSlot38(3);
         break;
     }
-    cFE3DMenu* menu1 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114);
-    object->unknownSlot40(menu1->Unknown140->func_002ABEC0());
-    cFE3DProgressBar* bar2 = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114);
-    object->unknownSlot42(bar2->Unknown160);
-    options->Unknown1650 = bar2->Unknown160;
-    cFE3DProgressBar* bar3 = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114);
-    object->unknownSlot46(bar3->Unknown160);
-    options->Unknown1658 = bar3->Unknown160;
-    cFE3DProgressBar* bar4 = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114);
-    object->unknownSlot50(bar4->Unknown160);
-    options->Unknown1660 = bar4->Unknown160;
-    cFE3DProgressBar* bar5 = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114);
-    object->unknownSlot44(bar5->Unknown160);
-    options->Unknown1654 = bar5->Unknown160;
-    cFE3DProgressBar* bar6 = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114);
-    object->unknownSlot52(bar6->Unknown160);
-    options->Unknown1664 = bar6->Unknown160;
-    cFE3DMenu* menu7 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114);
-    if (menu7->Unknown140->ID == 0x12) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, 1));
+    object->unknownSlot40(menu->Unknown140->func_002ABEC0());
+    cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(items, 2));
+    object->unknownSlot42(bar->Unknown160);
+    options->Unknown1650 = bar->Unknown160;
+    bar = static_cast<cFE3DProgressBar*>(getItem(items, 3));
+    object->unknownSlot46(bar->Unknown160);
+    options->Unknown1658 = bar->Unknown160;
+    bar = static_cast<cFE3DProgressBar*>(getItem(items, 4));
+    object->unknownSlot50(bar->Unknown160);
+    options->Unknown1660 = bar->Unknown160;
+    bar = static_cast<cFE3DProgressBar*>(getItem(items, 5));
+    object->unknownSlot44(bar->Unknown160);
+    options->Unknown1654 = bar->Unknown160;
+    bar = static_cast<cFE3DProgressBar*>(getItem(items, 6));
+    object->unknownSlot52(bar->Unknown160);
+    options->Unknown1664 = bar->Unknown160;
+    menu = static_cast<cFE3DMenu*>(getItem(items, 7));
+    if (menu->Unknown140->ID == 0x12) {
         object->unknownSlot54(1);
         options->Unknown166C = 1;
     } else {
@@ -180,38 +180,42 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F430__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F430()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tAIUnknownOptions* options = getOptions(&D_0032B390);
     cList* items = &Unknown80[1].Unknown0->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(options->Unknown1670);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(options->Unknown1674);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->unknownSlot43(options->Unknown1684);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->unknownSlot43(options->Unknown1688);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1670);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown1674);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown1684);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown1688);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F508__17cFE3DStateOptions);
-// 97.6%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F508()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tAIUnknownOptions* options = getOptions(&D_0032B390);
     cList* items = &Unknown80[1].Unknown0->List;
-    if (static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->Unknown140->ID == 5) {
+    cFE3DMenu* menu;
+    menu = static_cast<cFE3DMenu*>(getItem(items, 0));
+    if (menu->Unknown140->ID == 5) {
         options->Unknown1670 = 1;
     } else {
         options->Unknown1670 = 0;
     }
-    if (static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->Unknown140->ID == 5) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, 1));
+    if (menu->Unknown140->ID == 5) {
         options->Unknown1674 = 1;
     } else {
         options->Unknown1674 = 0;
     }
-    if (static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->Unknown140->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, 2));
+    if (menu->Unknown140->ID == 7) {
         options->Unknown1684 = 1;
     } else {
         options->Unknown1684 = 0;
     }
-    if (static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->Unknown140->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, 3));
+    if (menu->Unknown140->ID == 7) {
         options->Unknown1688 = 1;
     } else {
         options->Unknown1688 = 0;
@@ -220,18 +224,18 @@ void cFE3DStateOptions::func_0029F508()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
-// 94.4%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029F5F0()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tAIUnknownOptions* options = getOptions(&D_0032B390);
     cList* items = &Unknown80[2].Unknown0->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(options->Unknown1678);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(options->Unknown167C);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->unknownSlot43(options->Unknown169C == 0);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->unknownSlot43(options->Unknown16B4);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->unknownSlot43(options->Unknown16B0 - 2);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(D_00337C58->func_0017B970());
+    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1678);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown167C);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown169C == 0);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown16B4);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(options->Unknown16B0 - 2);
+    static_cast<cFE3DProgressBar*>(getItem(items, 5))->func_002B3950(D_00337C58->func_0017B970());
 }
 #endif
 
@@ -263,16 +267,13 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002A8A30);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002717E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 84.6%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002717E8()
 {
     cFE3DState::func_002717E8();
-    tFE3DStateOptionsEntry* entry = Unknown80;
-    do {
-        entry->Unknown4 = 0;
-        entry->Unknown0 = 0;
-        entry++;
-    } while (entry < &Unknown80[5]);
+    for (int i = 0; i < 5; i++) {
+        Unknown80[i].Unknown0 = 0;
+        Unknown80[i].Unknown4 = 0;
+    }
 }
 #endif
 
@@ -333,7 +334,6 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A9488__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A9488()
 {
     for (int group = 0; group < 3; group++) {
@@ -354,9 +354,8 @@ void cFE3DStateOptions::func_002A9488()
         for (int i = 0; i < count; i++) {
             cFE3DWidget* node = static_cast<cFE3DWidget*>(UnknownC0[group]->List.getByIndex(i));
             node->unknownSlot39();
-            tFE3DStateOptionsLayout* row = &table[i];
-            node->func_002ACB20(t4Vector(baseX + row->X, baseY + row->Y, 0.0f, 1.0f));
-            int flags = row->Flags;
+            node->func_002ACB20(t4Vector(baseX + table[i].X, baseY + table[i].Y, 0.0f, 1.0f));
+            int flags = table[i].Flags;
             if (flags & 0x68) {
                 t4Vector size;
                 node->unknownSlot37(&size);
@@ -388,26 +387,21 @@ void func_002A9C50()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002764A0__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 89.4%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateOptions::func_002764A0()
 {
     if (Unknown78 != 3) {
         return 0;
     }
-    int second;
-    int first;
+    int second = 0;
+    int first = 0;
     switch (Unknown80[3].Unknown0->Unknown140->ID) {
     case 0:
-        first = 1;
-        second = 1;
-        break;
+        second = 1; // and the first too
     case 1:
         first = 1;
-        second = 0;
         break;
     case 2:
         first = 0;
-        second = 0;
         break;
     }
     return new ("cFEStateMCOverlay", 0x10) cFEStateMCOverlay(first, second);
@@ -461,6 +455,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_00275888__17cFE3DStateOptionsP11cFE3DW
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00274F18__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00274F18()
 {
     cFE3DState::func_00274F18();

@@ -34,17 +34,12 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 void cFE3DStateTitle::func_00274DF0(cFE3DState* other)
 {
     D_00337C58->Unknown734->UnknownF8 = 0;
-    tFE3DUnknown74** record = D_00337C58->Unknown734->Unknown74;
-    int n = 1;
-    do {
-        (*record)->Unknown38 = 1;
-        n--;
-        record++;
-    } while (n >= 0);
+    for (int i = 0; i < 2; i++) {
+        D_00337C58->Unknown734->Unknown74[i]->Unknown38 = 1;
+    }
     func_00262438(&D_00337C58->Unknown734->Unknown70);
     Unknown3C->unknownSlot4(1);
     Unknown54->unknownSlot4(1);
@@ -59,6 +54,7 @@ void cFE3DStateTitle::func_00274DF0(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
+// 83.4%, see doc/problematic_functions.md
 void cFE3DStateTitle::func_00274EC0(cFE3DState* other)
 {
     tFE3DUnknown74** record = D_00337C58->Unknown734->Unknown74;
@@ -339,21 +335,19 @@ void cFE3DStateModeSelect::func_0029A7A8(cListNode* widget)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateModeSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 69.6%, see doc/problematic_functions.md
 void cFE3DStateModeSelect::func_002759A0(cFE3DWidget* widget)
 {
-    int id = widget->ID;
-    switch (id) {
-    case 1:
-        Unknown24 = D_00337C58->Unknown734->func_00265870() < 2 ? id : 0;
-        Unknown28 = D_00337C58->Unknown734->func_00265870() < 2 ? id : 0;
+    switch (widget->ID) {
+    case 2:
+        Unknown24 = 1;
+        Unknown28 = 1;
         break;
     case 0:
         Unknown24 = 0;
         break;
-    case 2:
-        Unknown24 = 1;
-        Unknown28 = 1;
+    case 1:
+        Unknown24 = !D_00337C58->Unknown734->func_00265C28() ? 1 : 0;
+        Unknown28 = !D_00337C58->Unknown734->func_00265C28() ? 1 : 0;
         break;
     }
     cFE3DState::func_002759A0(widget);
@@ -447,6 +441,7 @@ void cFE3DStateNumPlayers::func_0029AD28(cListNode* widget)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateEventSel::func_002764A0()
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -577,19 +572,18 @@ void cFE3DStateEventSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateEventSelP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 76.8%, see doc/problematic_functions.md
 void cFE3DStateEventSel::func_002759A0(cFE3DWidget* widget)
 {
     int id = widget->ID;
     Unknown24 = 0;
     switch (id) {
-    case 1:
-        if (D_00337C58->Unknown734->func_00265C28()) {
-            Unknown24 = id;
-        }
-        break;
     case 4:
         Unknown24 = 1;
+        break;
+    case 1:
+        if (!D_00337C58->Unknown734->func_00265C28()) {
+            Unknown24 = 1;
+        }
         break;
     }
     cFE3DState::func_002759A0(widget);
@@ -697,16 +691,13 @@ cFE3DState* cFE3DStateVenueSel::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-// 89.6%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029BAA0()
 {
-    int i = 0;
-    do {
-        int unlocked = D_0032B390.func_00163BB8(D_0032B390.Roster.Unknown320, D_003A8AF0[i]);
+    for (int i = 0; i < 10; i++) {
+        int unlocked = D_0032B390.func_00163BB8(getRoster(&D_0032B390)->Unknown320, D_003A8AF0[i]);
         Unknown54[i]->unknownSlot31(unlocked);
-        func_00269BE8(D_00337C58->Unknown734->UnknownFC[i], 2, unlocked ? 1.0f : 0.0f);
-        i++;
-    } while (i < 10);
+        func_00269BE8(getVenueMarker(D_00337C58->Unknown734, i), 2, unlocked ? 1.0f : 0.0f);
+    }
 }
 #endif
 
@@ -738,11 +729,9 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__18cFE3DStateVenueSelP10cFE3DSt
 void cFE3DStateVenueSel::func_00274EC0(cFE3DState* other)
 {
     D_00337C58->Unknown734->Unknown70.func_00262D80(0);
-    int n = 9;
-    do {
+    for (int i = 0; i < 10; i++) {
         D_00337C58->Unknown734->Unknown70.func_00263000(-1, 0);
-        n--;
-    } while (n >= 0);
+    }
     cFE3DState::func_00274EC0(other);
 }
 #endif
@@ -790,6 +779,7 @@ void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029C010__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 {
     int track = D_003A8AF0[widget->ID];
@@ -843,6 +833,7 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateVenueSelP11cFE3DWi
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateUserName);
 #ifdef SKIP_ASM
+// 95.0%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateUserName::func_002764A0()
 {
     if (Unknown6C) {
@@ -860,6 +851,7 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateUserName);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateUserNameP10cFE3DState);
 #ifdef SKIP_ASM
+// 92.5%, see doc/problematic_functions.md
 void cFE3DStateUserName::func_00274DF0(cFE3DState* other)
 {
     sprintf(Unknown54, reinterpret_cast<const char*>(D_0032B390.func_00164918(*D_0032B390.func_00164318(Unknown2E))));
@@ -888,6 +880,7 @@ void cFE3DStateUserName::func_00275888(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateUserNameP11cFE3DWidget);
 #ifdef SKIP_ASM
+// 99.1%, see doc/problematic_functions.md
 void cFE3DStateUserName::func_002759A0(cFE3DWidget* widget)
 {
     int key = Unknown70->func_002B0410();
