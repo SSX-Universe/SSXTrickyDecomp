@@ -382,7 +382,7 @@ public:
     /* 0x0E0 */ float UnknownE0;
     /* 0x0E4 */ int UnknownE4;
     /* 0x0E8 */ tTrickNameDef UnknownE8; // the trick UnknownE4 was scored by
-    /* 0x0F0 */ int UnknownF0;
+    /* 0x0F0 */ int UnknownF0; // the score shown when the run ends
     /* 0x0F4 */ int UnknownF4;
     /* 0x0F8 */ char UnknownF8[0x38];
     /* 0x130 */ char Unknown130[0x28];
