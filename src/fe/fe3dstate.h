@@ -149,6 +149,7 @@ public:
 // uses the class). Members end at 0x134, rounded to 0x140 for alignment.
 class cFE3DWGroup : public cFE3DWidget {
 public:
+    cFE3DWGroup(cFE3DState* state = 0, cFE3DWidget* parent = 0) : cFE3DWidget(state, parent) {}
     virtual ~cFE3DWGroup();
     virtual void destroyListNode();
     virtual void unknownSlot6();
