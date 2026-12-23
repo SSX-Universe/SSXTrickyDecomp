@@ -8,7 +8,7 @@
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
-bool func_00196858(tRiderRecord40* arg, float value);
+bool func_00196858(cAIPath* arg, float value);
 void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
@@ -277,10 +277,10 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderP14tRiderRecord3CP14tRiderRecord40);
+INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderP10cEventPathP7cAIPath);
 #ifdef SKIP_ASM
 // 88.6%, see doc/problematic_functions.md
-void cBoarder::func_00118068(tRiderRecord3C* first, tRiderRecord40* second)
+void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 {
     Unknown3A4 = -1;
     Unknown57A0 = first;

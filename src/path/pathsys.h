@@ -57,7 +57,19 @@ public:
     /* 0x3C */ int IsResetPath;
 };
 
+// Event paths measure positions from the other end of the course. Size 0x3C.
+class cEventPath : public cPath {
+public:
+    virtual int getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index);
+    virtual bool isForkInPath(float l, float h);
+    virtual void populateDataWithDefaults();
+    virtual void populateData(char* p, int id, int size);
+
+    /* 0x38 */ float Unknown38;
+};
+
 // Copy a value out of path data (SSX 3 names).
+void func_00198750(float* dest, const char* src);
 void pathREAD_tInt32(int* dest, const char* src);
 
 #endif /* PATH_PATHSYS_H */

@@ -17,7 +17,8 @@ public:
     /* 0x08 */ unsigned short Unknown08;
     /* 0x0A */ unsigned short Unknown0A;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ char Unknown14[0xC];
 };
 
 // What the rider keeps at 0x430 (unnamed, 0x18 bytes): three halfwords and the object the game finds from them
@@ -100,10 +101,12 @@ public:
     /* 0x284 */ char Unknown294[0x8C];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
     /* 0x320 */ char Unknown330[0x10];
-    /* 0x330 */ int Unknown340;
+    /* 0x330 */ float Unknown340;
     /* 0x334 */ float Unknown344;
     /* 0x338 */ int Unknown348;
-    /* 0x33C */ char Unknown34C[0x28];
+    /* 0x33C */ char Unknown34C[0x14];
+    /* 0x350 */ t4vect Unknown360;
+    /* 0x360 */ char Unknown370[4];
     /* 0x364 */ float Unknown374;
     /* 0x368 */ char Unknown378[4];
     /* 0x36C */ float Unknown37C;

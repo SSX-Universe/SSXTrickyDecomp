@@ -3,6 +3,7 @@
 
 #include "math/vector.h"
 #include "ai/animbank.h"
+#include "path/pathsys.h"
 #include "ai/skelsequence.h"
 #include "math/matrix.h"
 
@@ -508,27 +509,18 @@ public:
     virtual int func_00122FC8();
 };
 
-// Replay frames identify the rider's two records by index in these tables.
-class tRiderRecord3C {
-public:
-    /* 0x00 */ char Unknown00[0x38];
-    /* 0x38 */ float Unknown38;
-};
-class tRiderRecord40 {
-public:
-    /* 0x00 */ char Unknown00[0x40];
-};
+// Replay frames identify the rider's event and AI paths by index.
 class cAIUnknown337FB8 {
 public:
-    tRiderRecord3C* func_00197EF0();
-    tRiderRecord40* func_00197EF8(int index);
-    int func_00198688(tRiderRecord3C* record);
-    int func_001986D8(tRiderRecord40* record);
+    cEventPath* func_00197EF0();
+    cAIPath* func_00197EF8(int index);
+    int func_00198688(cEventPath* record);
+    int func_001986D8(cAIPath* record);
 
     /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ tRiderRecord40* Unknown04;
+    /* 0x04 */ cAIPath* Unknown04;
     /* 0x08 */ char Unknown08[4];
-    /* 0x0C */ tRiderRecord3C* Unknown0C;
+    /* 0x0C */ cEventPath* Unknown0C;
 };
 extern cAIUnknown337FB8 D_00337FB8;
 
@@ -583,7 +575,7 @@ public:
     int func_0011F468();
     void func_0011E910(float value);
     void func_0011E930(float value);
-    void func_00118068(tRiderRecord3C* first, tRiderRecord40* second);
+    void func_00118068(cEventPath* first, cAIPath* second);
     void func_0011F3B8(float value, int flag);
     void func_0011DA40();
     void func_0011E6F8(int amount);
@@ -651,8 +643,8 @@ public:
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
     /* 0x5760 */ t4Matrix Unknown5760;
-    /* 0x57A0 */ tRiderRecord3C* Unknown57A0;
-    /* 0x57A4 */ tRiderRecord40* Unknown57A4;
+    /* 0x57A0 */ cEventPath* Unknown57A0;
+    /* 0x57A4 */ cAIPath* Unknown57A4;
     /* 0x57A8 */ char Unknown57A8[8];
     /* 0x57B0 */ cAIUnknown57B0 Unknown57B0;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;

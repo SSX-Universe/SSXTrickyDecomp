@@ -1,9 +1,41 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "path/pathsys.h"
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_00196990);
+INCLUDE_ASM("_Unknown/tu_00196990", populateDataWithDefaults__10cEventPath);
+#ifdef SKIP_ASM
+void cEventPath::populateDataWithDefaults()
+{
+    Unknown38 = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_00196998);
+INCLUDE_ASM("_Unknown/tu_00196990", populateData__10cEventPathPcii);
+#ifdef SKIP_ASM
+void cEventPath::populateData(char* p, int id, int size)
+{
+    if (!id) {
+        func_00198750(&Unknown38, p);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_001969B0);
+INCLUDE_ASM("_Unknown/tu_00196990", getEventsInRange__10cEventPathffPPP14tPathEventNodePii);
+#ifdef SKIP_ASM
+int cEventPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
+{
+    return cPath::getEventsInRange(Unknown38 - l, Unknown38 - h, list, typeMask, index);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_001969D8);
+INCLUDE_ASM("_Unknown/tu_00196990", isForkInPath__10cEventPathff);
+#ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
+bool cEventPath::isForkInPath(float l, float h)
+{
+    float start = l < 0.0f ? 0.0f : Unknown38 - l;
+    float end = h < 0.0f ? getLength() : Unknown38 - h;
+    return cPath::isForkInPath(start, end);
+}
+#endif
