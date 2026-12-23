@@ -124,9 +124,9 @@ struct tCamShot {
         Unknown18 = 1.6f;
         Unknown1C = 100.0f;
         Unknown20 = 0.0f;
-        Unknown00 = t3Vector(0.0f, 0.0f, 0.0f);
         Unknown30 = 0;
         Unknown54 = 0;
+        Unknown00 = t3Vector(0.0f, 0.0f, 0.0f);
     }
 };
 // What a camera can follow (unnamed): a rider and a position.
@@ -194,21 +194,31 @@ public:
 
     /* 0x4 */ tCamDataPair* Data;
 };
+// A camera path (unnamed): the names of the cameras it goes through.
+struct tCamPathData {
+    /* 0x000 */ char Names[20][15];
+    /* 0x12C */ int Count;
+    /* 0x130 */ float Unknown130; // the speed, unless the path has its own
+};
 // The camera path of a name (RTTI name; type-info function 0x171388, vtable 0x3814C0).
 class CamPath : public cOfflineObject {
 public:
     CamPath(const char* name);
     virtual ~CamPath();
     void func_00170510(tCamTarget* targets);
+    t3Vector func_00170610(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+                           float amount, float* first, float* last);
+    tCamShot func_001708E8(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+                           float amount);
     tCamShot func_00170CA8(tCamTarget* targets, int* ended);
 
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ t3Vector Unknown10;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ void* Unknown24;
+    /* 0x04 */ int Unknown04;      // the camera it is at
+    /* 0x08 */ float Unknown08;    // how far it is to the next one, 0 to 1
+    /* 0x0C */ float Unknown0C;    // the last step of that
+    /* 0x10 */ t3Vector Unknown10; // the position
+    /* 0x1C */ float Unknown1C;    // the speed, 0 for the path's own
+    /* 0x20 */ int Unknown20;      // whether it speeds up at the start and slows down at the end (0 to 3)
+    /* 0x24 */ tCamPathData* Data;
 };
 // One of the riders a camera scene places (descriptive name).
 struct tCamSceneActor {
