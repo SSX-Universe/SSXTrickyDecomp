@@ -160,7 +160,8 @@ tMIR cBoolMenuItem::input()
     and `~`, the length). EA hand-written VU0 code, user-approved on SSX 3's terms.
   - Also allowed: `src/math/matrix.h`'s operators for `t4Matrix` (`*`, `*=`, `translate` and matrix * vector). EA hand-written
     VU0 code, user-approved on SSX 3's terms.
-  - Also allowed: `src/math/vu0micro.h`'s helpers (the box clip microprogram at 0x320 and the graphics manager's projections).
+  - Also allowed: `src/math/vu0micro.h`'s helpers (the box clip microprogram at 0x320, the point-in-triangle test at 0x570
+    (`vu0Micro570`) and the graphics manager's projections).
     EA hand-written VU0 code, user-approved on SSX 3's terms.
   - Also allowed: `include/eeasm.h`'s macros for single EE instructions the compiler never generates (`sync`, `cache`, `ei`,
     `di`, `break`), where retail has them in the middle of compiled code.
@@ -170,6 +171,18 @@ tMIR cBoolMenuItem::input()
   reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
   conditions over lines at `&&`/`||`.
+- Don't add locals that only steer the compiler. A value that is named and used only once may stay, also when the match
+  depends on it, if its name says something true that a programmer would want named, and a reader would miss the name if
+  the value were written in place (decided by the project owner, 2026-12-23). A short comment says that the match needs
+  it:
+  ```cpp
+  float range = end - base; // named: the match needs it
+  return base + range * part;
+  ```
+  - Not allowed: a copy of something that already has a name (a global, a member, a pointer to one), a plain constant in
+    a local, a cast or type change that only steers, one sum split into two statements, unused values, dead stores.
+  - A value worked out or read once before a loop, or read before a call that can change it, isn't covered by this:
+    that's behaviour.
 - Headers list members in offset order with offset comments (`/* 0x48 */ tMenuKeys Key;`) and mark where the
   vtable pointer sits (`/* 0x10 */ // vtable pointer`). Put the size of the class in its comment.
 - Declare virtual functions in the order of the retail vtable (`doc/evidence/vtables_ntsc.tsv` lists every
