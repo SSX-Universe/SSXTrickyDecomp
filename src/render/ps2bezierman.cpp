@@ -30,7 +30,7 @@ unsigned int D_003D0F10[6] = {
     VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
 };
 
-// func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
+// Descriptive name: func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
 static inline void setCommand(cPS2GraphicsMan* graphics, int command)
 {
     tDrawState* state = graphics->mCurrentDrawState;
@@ -425,7 +425,7 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
                     lightMap = entry->Cache2;
                 }
                 packet = vifPtr;
-                    packet[0] = 0x10000002;
+                packet[0] = 0x10000002;
                 packet[1] = 0;
                 packet[2] = 0;
                 packet[3] = 0x6C16800000000000;
@@ -440,7 +440,7 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
                 int second = entry->Flag + 2;
                 for (j = 0; j < numHits; j++) {
                     packet = vifPtr;
-                            packet[0] = 0x1000000A;
+                    packet[0] = 0x1000000A;
                     packet[1] = 0;
                     packet[2] = 0;
                     packet[3] = 0x6C05800000000000;
@@ -457,12 +457,12 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
                     packet[20] = static_cast<unsigned long>(list->Programs[second] | 0x15000000) << 32;
                     packet[21] = 0x1000000000000000;
                     vifPtr = packet + 24;
-                    unsigned long* end = packet + 22;
+                    unsigned long* passEnd = packet + 22;
                     if (mQueued[hits[j]].Index != lightMap) {
                         gfxMan->SetTexture(mQueued[hits[j]].Index, 1);
                         lightMap = mQueued[hits[j]].Index;
                     }
-                    gfxMan->AddDMAToWorld(packet, end, true);
+                    gfxMan->AddDMAToWorld(packet, passEnd, true);
                 }
                 list->NumPatches--;
                 if (entry == list->Patches) {

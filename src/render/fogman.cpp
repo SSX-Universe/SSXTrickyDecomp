@@ -110,13 +110,14 @@ void cFogObjMan::update()
 
 INCLUDE_ASM("render/fogman", func_0017DF00__10cFogObjMan);
 #ifdef SKIP_ASM
-// Descriptive name: a group of the course's list. In place, the list's address is made in one step.
+// Descriptive name: a group of the course's list. In place, the list's address is made in one step and
+// func_0017DF00 drops from a match to 99.2%.
 static inline tPS2TGroup* groupInView(cObjUnknown346488& course, int i)
 {
     return course.Unknown3C.func_0025ECB8(i);
 }
 // Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. In place, the
-// temporaries are kept for the rest of the function.
+// temporaries are kept for the rest of the function, which drops from a match to 93.0%.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
     return -1.0f * view.getOffset();
@@ -137,15 +138,7 @@ void cFogObjMan::func_0017DF00()
     graphics->func_001E9478(0, 2, 0.0f);
 
     t4Vector camera = viewPosition(graphics->GetView());
-    const t4Matrix& view = graphics->GetView();
-    camera = t4Vector(camera.Vector.X * view.Rows[0].Vector.X + camera.Vector.Y * view.Rows[0].Vector.Y +
-                          camera.Vector.Z * view.Rows[0].Vector.Z + camera.Vector.W * view.Rows[0].Vector.W,
-                      camera.Vector.X * view.Rows[1].Vector.X + camera.Vector.Y * view.Rows[1].Vector.Y +
-                          camera.Vector.Z * view.Rows[1].Vector.Z + camera.Vector.W * view.Rows[1].Vector.W,
-                      camera.Vector.X * view.Rows[2].Vector.X + camera.Vector.Y * view.Rows[2].Vector.Y +
-                          camera.Vector.Z * view.Rows[2].Vector.Z + camera.Vector.W * view.Rows[2].Vector.W,
-                      camera.Vector.X * view.Rows[3].Vector.X + camera.Vector.Y * view.Rows[3].Vector.Y +
-                          camera.Vector.Z * view.Rows[3].Vector.Z + camera.Vector.W * view.Rows[3].Vector.W);
+    camera = transform(graphics->GetView(), camera);
     camera.Vector.W = 1.0f;
 
     tPS2TGroup* group;
@@ -166,7 +159,7 @@ void cFogObjMan::func_0017DF00()
             tParticleInstanceRef* instances = node->ParticleModels;
             for (int k = 0; k < count; k++) {
                 tAIUnknownRef70* instance = instances[k].Pointer;
-                int clip;
+                int clip; // not set for a node that is wholly in view, as in retail (0x001CA1E0)
                 if (partial) {
                     clip = graphics->func_001E1B10(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f));
                     if (clip == 1) {

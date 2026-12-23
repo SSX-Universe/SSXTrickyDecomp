@@ -33,12 +33,6 @@ struct tLensQuad {
     /* 0x1C */ int VH;
 };
 
-// Descriptive name.
-struct tLensPoint {
-    /* 0x0 */ float X;
-    /* 0x4 */ float Y;
-};
-
 // A light's halo on the screen: two upright rectangles and a turned one (descriptive name). Size 0xD0.
 struct tLensHalo {
     /* 0x00 */ int Active; // nothing is drawn while this is 0
@@ -52,7 +46,7 @@ struct tLensHalo {
     /* 0x50 */ float Green;
     /* 0x54 */ float Blue;
     /* 0x58 */ tLensQuad Quads[2];
-    /* 0x98 */ tLensPoint Corners[4]; // in order around the rectangle
+    /* 0x98 */ t2Vector Corners[4]; // in order around the rectangle
     /* 0xB8 */ int U;
     /* 0xBC */ int V;
     /* 0xC0 */ int UW;

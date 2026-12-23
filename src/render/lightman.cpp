@@ -13,18 +13,6 @@ extern const tLensRay D_00391CF8[37]; // the sun's rays
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
-// SSX 3's (from bxshadow.cpp): v times the matrix's columns.
-static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
-{
-    return t4Vector(v.Vector.X * m.Rows[0].Vector.X + v.Vector.Y * m.Rows[0].Vector.Y +
-                        v.Vector.Z * m.Rows[0].Vector.Z + v.Vector.W * m.Rows[0].Vector.W,
-                    v.Vector.X * m.Rows[1].Vector.X + v.Vector.Y * m.Rows[1].Vector.Y +
-                        v.Vector.Z * m.Rows[1].Vector.Z + v.Vector.W * m.Rows[1].Vector.W,
-                    v.Vector.X * m.Rows[2].Vector.X + v.Vector.Y * m.Rows[2].Vector.Y +
-                        v.Vector.Z * m.Rows[2].Vector.Z + v.Vector.W * m.Rows[2].Vector.W,
-                    v.Vector.X * m.Rows[3].Vector.X + v.Vector.Y * m.Rows[3].Vector.Y +
-                        v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
-}
 #endif
 
 INCLUDE_ASM("render/lightman", func_001CD040__14cLensFXObjNode);

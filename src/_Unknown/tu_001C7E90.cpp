@@ -35,23 +35,11 @@ static inline t3vect operator!(const t3vect& v)
     return v;
 }
 
-// Descriptive name: the dot product, which retail has in line here on a temporary.
+// Descriptive name: the dot product, which retail has in line here on a temporary. In place, the one function that uses
+// it drops from a match to 98.2%.
 static inline float dot(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
-}
-
-// SSX 3's (from bxshadow.cpp): v times the matrix's columns.
-static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
-{
-    return t4Vector(v.Vector.X * m.Rows[0].Vector.X + v.Vector.Y * m.Rows[0].Vector.Y +
-                        v.Vector.Z * m.Rows[0].Vector.Z + v.Vector.W * m.Rows[0].Vector.W,
-                    v.Vector.X * m.Rows[1].Vector.X + v.Vector.Y * m.Rows[1].Vector.Y +
-                        v.Vector.Z * m.Rows[1].Vector.Z + v.Vector.W * m.Rows[1].Vector.W,
-                    v.Vector.X * m.Rows[2].Vector.X + v.Vector.Y * m.Rows[2].Vector.Y +
-                        v.Vector.Z * m.Rows[2].Vector.Z + v.Vector.W * m.Rows[2].Vector.W,
-                    v.Vector.X * m.Rows[3].Vector.X + v.Vector.Y * m.Rows[3].Vector.Y +
-                        v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
 }
 #endif
 
