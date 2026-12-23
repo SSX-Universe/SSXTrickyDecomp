@@ -31,7 +31,7 @@ public:
     void func_001A91C8(float x, float y, float a, float b, float time);
     void func_001A9928(const unsigned short* text, int value, float y);
     void func_001A9BB8(float value, int bits);
-    void func_001A9F80(float x, float y, float width, float height, int flags);
+    void func_001A9F80(int flags, float x, float y, float width, float height);
     void func_001AA090(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                        const unsigned short* prompt1, const unsigned short* prompt2);
     void func_001AA268();

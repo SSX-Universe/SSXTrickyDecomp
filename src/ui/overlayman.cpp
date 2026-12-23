@@ -1095,11 +1095,11 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayffffi);
+INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayiffff);
 #ifdef SKIP_ASM
 // 93.4%, see doc/problematic_functions.md
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
-void cBackdropOverlay::func_001A9F80(float x, float y, float width, float height, int flags)
+void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, float height)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->func_001E9418(3);
@@ -4716,7 +4716,7 @@ void cSaveOverlay::func_001D22C8()
     float bottom = top + height;
     float step = 412.0f / 15.0f;
     float left = 104.0f;
-    func_001A9F80(left, top, 412.0f, height, 1);
+    func_001A9F80(1, left, top, 412.0f, height);
     graphics->func_001E9458(0x10);
     graphics->SetTexture(-1, 0);
     D_00337FE8.Colour.A = 1.0f;
@@ -4734,14 +4734,14 @@ void cSaveOverlay::func_001D22C8()
         D_00337FE8.Colour.R = 0.0f;
         D_00337FE8.Colour.G = 0.9f;
         D_00337FE8.Colour.B = 0.0f;
-        func_001A9F80(left - 1.0f, top, step * 14.0f * mProgress + step, height, 1);
+        func_001A9F80(1, left - 1.0f, top, step * 14.0f * mProgress + step, height);
     }
     graphics->func_001E9458(0x12);
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
-    func_001A9F80(104.0f, top - 0.5f, 412.0f, height, 2);
+    func_001A9F80(2, 104.0f, top - 0.5f, 412.0f, height);
     tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
     unsigned short message[0x100];
     cUnknown195FF0 text;
