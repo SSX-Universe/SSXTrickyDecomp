@@ -659,6 +659,31 @@ struct tGameView {
     /* 0x10 */ cBxCamera* Unknown10;
     /* 0x14 */ cBoarder* Unknown14;
     /* 0x20 */ cAIUnknownView View;
+
+    tGameView() {}
+    // Retail copies a view field by field, down to the members of View (func_00180518, func_00180848).
+    tGameView(const tGameView& v) : Window(v.Window)
+    {
+        Unknown10 = v.Unknown10;
+        Unknown14 = v.Unknown14;
+        View.Position = v.View.Position;
+        View.Matrix = v.View.Matrix;
+        View.Unknown50 = v.View.Unknown50;
+        View.Unknown54 = v.View.Unknown54;
+        View.Unknown58 = v.View.Unknown58;
+    }
+    tGameView& operator=(const tGameView& v)
+    {
+        Window = v.Window;
+        Unknown10 = v.Unknown10;
+        Unknown14 = v.Unknown14;
+        View.Position = v.View.Position;
+        View.Matrix = v.View.Matrix;
+        View.Unknown50 = v.View.Unknown50;
+        View.Unknown54 = v.View.Unknown54;
+        View.Unknown58 = v.View.Unknown58;
+        return *this;
+    }
 };
 
 // The game's state, cGame's first base (RTTI; it has no vtable). Size 8.

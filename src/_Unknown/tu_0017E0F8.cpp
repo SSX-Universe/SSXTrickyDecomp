@@ -323,13 +323,11 @@ void cAIUnknown730::func_00180518()
         Views[Unknown68] = view;
     }
     for (int i = 0; i < Unknown298; i++) {
-        cBoarder* rider;
+        cBoarder* rider = Unknown1C->Boarders[0];
         if (i < Unknown1C->Unknown7C) {
             rider = Unknown1C->Unknown8C[i] ? Unknown1C->Unknown8C[i]->Unknown0 : 0;
         } else if (i < Unknown1C->Unknown88) {
             rider = Unknown1C->Boarders[Unknown1C->Unknown88 - i - 1];
-        } else {
-            rider = Unknown1C->Boarders[0];
         }
         Views[i].Unknown14->Unknown38 = i;
         Views[i].Unknown10->func_00173C50(rider);
@@ -482,32 +480,33 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__13cAIUnknown730);
 void cAIUnknown730::unknownSlot5()
 {
     if (Unknown54) {
-        if (!Unknown58) {
-            tAIUnknownTable* table = &D_0032B390;
-            if (reinterpret_cast<tAIUnknownSlotInfo*>(table)->func_00163F08()) {
-                table->Unknown0004 = 0;
-                D_00337C58->func_0017C6B8(new ("VideoLoad", 0x10) cVideoLoadModule);
-            } else if (table->Unknown3710 == 1) {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(1));
-            } else if (table->Unknown3704 == 1 || table->Roster.Unknown320 == 6) {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
-            } else if (table->Unknown370C == 1) {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) cRiderRankingLoad);
-            } else if (table->Unknown3708 == 1) {
-                if (table->func_00164288() == 1) {
-                    D_00337C58->func_0017C6B8(new ("FELoad", 0x10) c1PTrackLoad);
-                } else {
-                    D_00337C58->func_0017C6B8(new ("FELoad", 0x10) c2PTrackLoad);
-                }
-            } else if (table->Roster.Unknown320 == 1) {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
-            } else if (table->func_00164288() == 1) {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) c1PFELoad);
-            } else {
-                D_00337C58->func_0017C6B8(new ("FELoad", 0x10) c2PFELoad);
-            }
-            Unknown58 = 1;
+        if (Unknown58) {
+            return;
         }
+        tAIUnknownTable* table = &D_0032B390;
+        if (reinterpret_cast<tAIUnknownSlotInfo*>(table)->func_00163F08()) {
+            table->Unknown0004 = 0;
+            cAppMan::getAppMan()->func_0017C6B8(new ("VideoLoad", 0x10) cVideoLoadModule);
+        } else if (table->Unknown3710 == 1) {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(1));
+        } else if (table->Unknown3704 == 1 || table->Roster.Unknown320 == 6) {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
+        } else if (table->Unknown370C == 1) {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cRiderRankingLoad);
+        } else if (table->Unknown3708 == 1) {
+            if (table->func_00164288() == 1) {
+                cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c1PTrackLoad);
+            } else {
+                cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PTrackLoad);
+            }
+        } else if (table->Roster.Unknown320 == 1) {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
+        } else if (table->func_00164288() == 1) {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c1PFELoad);
+        } else {
+            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PFELoad);
+        }
+        Unknown58 = 1;
     } else {
         D_00337C58->Unknown72C->func_001FECE8();
         if (Unknown4C) {

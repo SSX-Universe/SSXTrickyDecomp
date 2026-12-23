@@ -81,7 +81,7 @@ public:
     virtual cGameModule* CreateModule() = 0;
     int Run(int argc, char** argv);
     void RunModule();
-    void runActiveModule(); // descriptive name; inline in RunModule
+    static cAppMan* getAppMan();
     void func_0017C6B8(cLoadModule* module);
     void func_0017C998();
     void func_0017C908();
@@ -174,6 +174,9 @@ public:
 
 // The application object: the one running (cAppMan's constructor stores its this).
 extern cApplication* D_00337C58;
+
+// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in D_00337C58 the same way.
+inline cAppMan* cAppMan::getAppMan() { return D_00337C58; }
 
 // Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a
 // negative index gives a fixed default record.
