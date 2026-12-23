@@ -19,6 +19,7 @@ class cPS2GraphicsMan;
 #include "_Unknown/tu_00201B50.h"
 #include "_Unknown/tu_00203E98.h"
 #include "ai/boarderstate.h"
+#include "ai/trickname.h"
 #include "intersect/worldboarder.h"
 
 class cAI;
@@ -313,10 +314,17 @@ public:
     void func_00155EE8(int type);
     void func_00156050(int type);
     void func_00156148(int type, float value);
+    float func_00156568(int type);
+    float func_00156618(int arg1, int rail, int arg3, int arg4);
     void func_00156898();
     int func_001568B0(int count);
     void func_00157008();
     int func_00157198(int angle);
+    int func_00157088(const tTrickNameDef* trick, int arg);
+    int func_00157268(const tTrickNameDef* trick);
+    int func_00157490(tTrickNameDef* trick, int arg2, int type, int arg4);
+    int func_00157C50();
+    void func_001579E0(const tTrickNameDef* trick);
     void func_001571E0(int type);
     void func_00157330(int type, int value, int arg, float duration);
 
@@ -368,7 +376,7 @@ public:
     /* 0x0DC */ float UnknownDC;
     /* 0x0E0 */ float UnknownE0;
     /* 0x0E4 */ int UnknownE4;
-    /* 0x0E8 */ char UnknownE8[8];
+    /* 0x0E8 */ tTrickNameDef UnknownE8; // the trick UnknownE4 was scored by
     /* 0x0F0 */ int UnknownF0;
     /* 0x0F4 */ int UnknownF4;
     /* 0x0F8 */ char UnknownF8[0x38];
