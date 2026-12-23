@@ -17,7 +17,9 @@ class cLessonMan;
 // What the lesson passes to the rider's control: 0x20 bytes at 0xBC of cLessonMan.
 class tLessonPose {
 public:
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Unknown04; // the low four bits are pad directions
+    /* 0x08 */ char Unknown08[0x18];
 };
 
 // The rider link copies two full blocks and a shorter third block.
@@ -64,7 +66,10 @@ class cLessonRiderLink {
 public:
     int func_00179758(int input);
     int func_001797A8(int input);
-    /* 0x0 */ cLessonRiderControl* Unknown0;
+    /* 0x00 */ cLessonRiderControl* Unknown0;
+    /* 0x04 */ int Unknown4[26]; // the pad's buttons behind each input, -1 for none
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ int Unknown70[14]; // the pad's buttons behind each direction or grab
 };
 
 // What 0xA4 of the game object points to (unnamed): a large record; the lesson reads a name at 0x5820.
@@ -82,17 +87,28 @@ public:
 
 // The tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
-    /* 0x00 */ tLessonPose Pose;
-    /* 0x20 */ char Unknown20[0xC];
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04; // a bit for each entry of cLessonRiderLink::Unknown70
+    /* 0x08 */ int Unknown08; // a bit for each entry of cLessonRiderLink::Unknown4
+    /* 0x0C */ tLessonPose Pose;
 };
 
 class cLessonTrickList {
 public:
     /* 0x00 */ int Current;
     /* 0x04 */ int Total;
-    /* 0x08 */ char Unknown08[0x1C];
-    /* 0x24 */ tLessonTrick Tricks[1]; // Total of them
+    /* 0x08 */ char Unknown08[0x10];
+    /* 0x18 */ tLessonTrick Tricks[1]; // Total of them
 };
+
+// A picture of the pad drawing: where it goes and the buttons it stands for (table D_0031DF88, 14 entries).
+struct tUnknown31DF88 {
+    /* 0x0 */ float X;
+    /* 0x4 */ float Y;
+    /* 0x8 */ int Picture; // descriptive name
+    /* 0xC */ int Buttons;
+};
+extern const tUnknown31DF88 D_0031DF88[14];
 
 // The lesson states (cLessonManState::State), numbered after the handler each one selects (func_0014BB08).
 enum tLessonState {
@@ -265,7 +281,7 @@ public:
     int func_0014EF60() { return Unknown4E8; }
     int func_0014EF68() { return Unknown64; }
 
-    /* 0x0A0 */ char UnknownA0[0x4];
+    /* 0x0A0 */ float UnknownA0;
     /* 0x0A4 */ float UnknownA4;
     /* 0x0A8 */ cUnknown23BB70* UnknownA8;
     /* 0x0AC */ int UnknownAC;

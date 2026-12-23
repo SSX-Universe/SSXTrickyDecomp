@@ -293,9 +293,71 @@ void cLessonMan::func_0017DF00()
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014BD98__10cLessonMan);
+#ifdef SKIP_ASM
+// 95.5%, see doc/problematic_functions.md
+void cLessonMan::func_0014BD98()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9458(8);
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    func_0014EED0(func_001F9E50(D_00337C58->Unknown728, 0x60), UnknownA0, UnknownA4, 0, 1.0f, 1.0f);
+    if (TrickList->Current <= 120) {
+        return;
+    }
+    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    graphics->func_001E9458(9);
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    tLessonTrick trick = TrickList->Tricks[TrickList->Current - 1];
+    cLessonRiderLink* link = player->Unknown870;
+    int buttons = 0;
+    int i;
+    for (i = 0; i < 14; i++) {
+        if ((trick.Unknown04 >> i) & 1) {
+            buttons |= link->Unknown70[i];
+        }
+    }
+    for (i = 0; i < 26; i++) {
+        if ((trick.Unknown08 >> i) & 1) {
+            if (link->Unknown4[i] != -1) {
+                buttons |= link->Unknown4[i];
+            }
+        }
+    }
+    buttons |= trick.Pose.Unknown04 & 0xF;
+    int directions = buttons & link->Unknown70[5];
+    int count = 0;
+    int first = -1;
+    for (int i = 0; i < 32; i++) {
+        if ((directions >> i) & 1) {
+            count++;
+            if (first == -1) {
+                first = i;
+            }
+        }
+    }
+    if (count > 1 && first != -1) {
+        buttons &= ~directions;
+        buttons |= 1 << first;
+    }
+    for (int i = 0; i < 14; i++) {
+        float x = UnknownA0 + D_0031DF88[i].X;
+        float y = UnknownA4 + D_0031DF88[i].Y;
+        if (buttons & D_0031DF88[i].Buttons) {
+            func_0014EED0(func_001F9E50(D_00337C58->Unknown728, D_0031DF88[i].Picture), x, y, 0, 1.0f, 1.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
 // Draws the lesson's part of an overlay.
 void func_0014C098(cLessonMan* man, cScreenOverlay* overlay)
 {
@@ -406,6 +468,7 @@ void func_0014CFB0(cLessonMan* man, cScreenOverlay* overlay)
 
 INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
+// 98.2%, see doc/problematic_functions.md
 void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
@@ -1111,6 +1174,12 @@ void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014EEE8__14cUnknown337FE8RC5tARGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_0014EEE8(const tARGB& colour)
+{
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014EF00__10cLessonMan);
 
