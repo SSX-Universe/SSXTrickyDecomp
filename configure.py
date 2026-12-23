@@ -51,7 +51,6 @@ LIBRARY_UNKNOWN_UNITS = {
     "_Unknown/tu_002D2DB0",
     "_Unknown/tu_002D65F0",
     "_Unknown/tu_002DECAC",
-    "_Unknown/tu_002E00E0",
     "_Unknown/tu_002E12A0",
     "_Unknown/tu_002E13F8",
     "_Unknown/tu_002E1D80",

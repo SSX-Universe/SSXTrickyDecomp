@@ -7,7 +7,7 @@
 #include "string.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E00E0);
+INCLUDE_ASM("snd/mix/smixer", func_002E00E0);
 #ifdef SKIP_ASM
 // Works out the effect send's gain from the voice's level.
 void func_002E00E0(SNDMIXVOICE* psmv)
@@ -17,7 +17,7 @@ void func_002E00E0(SNDMIXVOICE* psmv)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", SNDMIXI_volramp);
+INCLUDE_ASM("snd/mix/smixer", SNDMIXI_volramp);
 #ifdef SKIP_ASM
 // Plays the first frames (32 at most) of a mixer voice while ramping its gains to their new values: pulls them through
 // the voice's filters; if none come the gains snap to their targets and 0 is returned.
@@ -62,7 +62,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_create);
+INCLUDE_ASM("snd/mix/smixer", MIX_create);
 #ifdef SKIP_ASM
 // Allocates the mixing buffers, aligned to 64 bytes, and the voices.
 void MIX_create(MIXCONFIG* pmc)
@@ -100,7 +100,7 @@ void MIX_create(MIXCONFIG* pmc)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_destroy);
+INCLUDE_ASM("snd/mix/smixer", MIX_destroy);
 #ifdef SKIP_ASM
 void MIX_destroy(void)
 {
@@ -128,7 +128,7 @@ void MIX_destroy(void)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_reset);
+INCLUDE_ASM("snd/mix/smixer", MIX_reset);
 #ifdef SKIP_ASM
 void MIX_reset(void)
 {
@@ -137,7 +137,7 @@ void MIX_reset(void)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_setresamplequality);
+INCLUDE_ASM("snd/mix/smixer", MIX_setresamplequality);
 #ifdef SKIP_ASM
 void MIX_setresamplequality(int quality)
 {
@@ -145,7 +145,7 @@ void MIX_setresamplequality(int quality)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_playinit);
+INCLUDE_ASM("snd/mix/smixer", MIX_playinit);
 #ifdef SKIP_ASM
 // Sets up a mixer voice for playback: clears the voice's filters, picks the decoder from the sample format and the play
 // type, allocates and initialises it and links it into the filter chain.
@@ -210,7 +210,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_play);
+INCLUDE_ASM("snd/mix/smixer", MIX_play);
 #ifdef SKIP_ASM
 // Starts a voice at its target levels.
 void MIX_play(int voice)
@@ -228,7 +228,7 @@ void MIX_play(int voice)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIXI_stop);
+INCLUDE_ASM("snd/mix/smixer", MIXI_stop);
 #ifdef SKIP_ASM
 void MIXI_stop(int voice)
 {
@@ -237,7 +237,7 @@ void MIXI_stop(int voice)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_stop);
+INCLUDE_ASM("snd/mix/smixer", MIX_stop);
 #ifdef SKIP_ASM
 // Ramps a voice down to silence, then frees its filters (running each one's restore function first) and marks the voice
 // unused.
@@ -263,7 +263,7 @@ void MIX_stop(int voice)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0980);
+INCLUDE_ASM("snd/mix/smixer", func_002E0980);
 #ifdef SKIP_ASM
 // Sets the level a voice ramps to, and with it its gain on each output.
 void func_002E0980(int voice, int level, short* gains)
@@ -279,7 +279,7 @@ void func_002E0980(int voice, int level, short* gains)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_audioslice);
+INCLUDE_ASM("snd/mix/smixer", MIX_audioslice);
 #ifdef SKIP_ASM
 // Mixes one slice of the software mixer into the output buffers: mixes every playing voice into the outputs and the
 // effect send, runs the effect and converts each output to 16 bits, clearing its mix buffer for the next slice.
@@ -332,7 +332,7 @@ void MIX_audioslice(short** poutput, int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C10);
+INCLUDE_ASM("snd/mix/smixer", func_002E0C10);
 #ifdef SKIP_ASM
 // Clears the effect send.
 void func_002E0C10(void)
@@ -342,7 +342,7 @@ void func_002E0C10(void)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C40);
+INCLUDE_ASM("snd/mix/smixer", func_002E0C40);
 #ifdef SKIP_ASM
 // Adds a voice's frames to the effect send.
 void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
@@ -354,7 +354,7 @@ void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C90);
+INCLUDE_ASM("snd/mix/smixer", func_002E0C90);
 #ifdef SKIP_ASM
 // 92.3%, see doc/problematic_functions.md
 // Runs the effect send through the delay lines and adds the result to the outputs; after 2000 slices without input it
@@ -448,7 +448,7 @@ void func_002E0C90(int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_setfxdest);
+INCLUDE_ASM("snd/mix/smixer", MIX_setfxdest);
 #ifdef SKIP_ASM
 // Has the effect send copied to a buffer in place of running the delay lines.
 void MIX_setfxdest(int* pbuf)
@@ -457,7 +457,7 @@ void MIX_setfxdest(int* pbuf)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E1000);
+INCLUDE_ASM("snd/mix/smixer", func_002E1000);
 #ifdef SKIP_ASM
 // Sets the effect send's level of a voice.
 void func_002E1000(int voice, int level)

@@ -119,7 +119,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `SNDPKTPLAY_start` | `snd/cmn/spktplay` | 98.6% | Where the store of Unknown23 goes. | MATCH with Unknown23 volatile; the PSP debug info lacks that member. |
 | `SNDPKTPLAY_submit` | `snd/cmn/spktplay` | 78.4% | As SNDPKTPLAY_start: retail stores Unknown23 after the volatile members. | MATCH with Unknown23 volatile. |
 | `SNDPKTPLAYI_get__FiiPiT2` | `snd/cmn/spktplay` | 99.3% | As SNDPKTPLAY_start: retail does not share the store of Unknown23 with the branch before it. | MATCH with Unknown23 volatile. |
-| `func_002E0C90` | `_Unknown/tu_002E00E0` | 92.3% | Registers in the inner loop. | About 20 forms: pointers or indexes, loop direction, order of the tests. |
+| `func_002E0C90` | `snd/mix/smixer` | 92.3% | Registers in the inner loop. | About 20 forms: pointers or indexes, loop direction, order of the tests. |
 | `MIX_setpitch` | `snd/mix/smixptch` | 92.3% | How the 0 or 1 method flag is built (retail uses movz). | About 25 forms: nested or joined tests, early return, order of the filter calls. |
 | `func_002E45A0` | `_Unknown/tu_002E4510` | 84.8% | Registers and scheduling of the fraction masks. | About 35 forms: unsigned or int position, shifts or masks, loop counters, statement order. |
 | `func_00211098__8cBXAudio` | `sound/bxaudio` | 97.9% | the upper-casing uses one register more; retail sets the loop count 5 in the first constructor call's delay slot | range test, ?:, if/else, int and char locals; an inline toUpper(char) with two returns fixes the upper-casing (98.7%), the loop count stays; loop upwards, for, do |
