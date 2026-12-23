@@ -6,12 +6,13 @@
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dstates_title.h"
 #include "_Unknown/tu_002AB860.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "realmem.h"
 #include "stdio.h"
+#include "video/videostreamman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
-#include "video/videostreamman.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 #endif
@@ -575,6 +576,76 @@ void cFE3DStateCharacterAccept::func_0027A240(cFE3DWidget* widget)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0027A288__19cFE3DStateTrickBooki);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_0027A288(int index)
+{
+    if (Unknown60 == index) {
+        return;
+    }
+    func_00275468(0);
+    Unknown60 = index;
+    if (index >= 0 && index < 6) {
+        int file;
+        switch (D_0032B390.func_00164330(*D_0032B390.func_00164318(Unknown2E))) {
+        case 0:
+            file = 0x60;
+            break;
+        case 1:
+            file = 0x108;
+            break;
+        case 2:
+            file = 0xD0;
+            break;
+        case 3:
+            file = 0x140;
+            break;
+        case 4:
+            file = 0x178;
+            break;
+        case 5:
+            file = 0x1B0;
+            break;
+        case 6:
+            file = 0x98;
+            break;
+        case 7:
+            file = 0x28;
+            break;
+        case 8:
+            file = 0x1E8;
+            break;
+        case 9:
+            file = 0x220;
+            break;
+        case 10:
+            file = 0x258;
+            break;
+        case 11:
+            file = 0x290;
+            break;
+        }
+        static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728)->func_001F9B08(file + index, 1);
+        Unknown54 = 1;
+        int first = index * 5 + 6;
+        Unknown5C = file + first;
+        Unknown58 = 5;
+        UnknownFC->Unknown110 = -5;
+        UnknownFC->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        for (int i = 0; i < 5; i++) {
+            cFE3DWidgetIndexed* entry = static_cast<cFE3DWidgetIndexed*>(Unknown104->func_0026F970(i));
+            entry->Unknown110 = -5;
+            entry->unknownSlot7();
+            entry->Unknown30 = 0;
+            entry->Unknown24 = 0;
+            entry->unknownSlot4(0);
+        }
+        tVec4F colour;
+        func_0019E840(index, &colour);
+        Unknown100->unknownSlot9(colour);
+        func_0027A4A8(index);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0027A4A8__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
@@ -651,6 +722,61 @@ void cFE3DStateTrickBook::func_00275148()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__19cFE3DStateTrickBookP10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_00274DF0(cFE3DState* other)
+{
+    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    UnknownF4 = 0;
+    func_00154580();
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    int rider = D_0032B390.func_00164330(character);
+    if (Unknown110->Unknown110 == -5) {
+        int file;
+        if (rider == 0) {
+            file = 5;
+        } else if (rider == 1) {
+            file = 8;
+        } else if (rider == 2) {
+            file = 7;
+        } else if (rider == 3) {
+            file = 9;
+        } else if (rider == 4) {
+            file = 10;
+        } else if (rider == 5) {
+            file = 11;
+        } else if (rider == 6) {
+            file = 6;
+        } else if (rider == 7) {
+            file = 4;
+        } else if (rider == 8) {
+            file = 12;
+        } else if (rider == 9) {
+            file = 13;
+        } else if (rider == 10) {
+            file = 14;
+        } else if (rider == 11) {
+            file = 15;
+        }
+        static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728)->func_001F9B90(file, 1);
+        Unknown54 = 2;
+    } else if (Unknown60 == -1 && Unknown54 == 0) {
+        func_0027A288(0);
+    }
+    char path[0x100];
+    sprintf(path, "data/video/tb/tb_%s.big", riderRecord(rider).Prefix);
+    Unknown68.func_0023BC28(path, 0x10);
+    int level = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(character))->func_00164060();
+    for (int i = 0; i < 6; i++) {
+        if (i <= level) {
+            static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->func_0026F970(i))->unknownSlot4(1);
+        } else {
+            static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->func_0026F970(i))->unknownSlot4(0);
+        }
+    }
+    Unknown3C->unknownSlot39();
+    cFE3DState::func_00274DF0(other);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274EC0__19cFE3DStateTrickBookP10cFE3DState);
 #ifdef SKIP_ASM
@@ -694,6 +820,42 @@ void cFE3DStateTrickBook::func_00275888(cFE3DWidget* widget)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__19cFE3DStateTrickBookP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_002759A0(cFE3DWidget* widget)
+{
+    if (Unknown54) {
+        return;
+    }
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    if (getID(widget) < 6 && getID(widget) >= 0) {
+        if (Unknown60 != getID(widget)) {
+            func_0027A288(getID(widget));
+            Unknown104->unknownSlot43(0);
+        }
+        func_00275468(Unknown104);
+        UnknownFC->Unknown110 = static_cast<cFE3DWidgetIndexed*>(Unknown104->Unknown140)->Unknown110;
+        UnknownFC->unknownSlot9(Unknown104->Unknown140->Unknown60);
+    } else if (getID(widget) >= 7 && getID(widget) < 12) {
+        int entry = getID(widget) - 7;
+        int trick = Unknown60 * 5 + entry;
+        int rider = D_0032B390.func_00164330(character);
+        char path[0x100];
+        sprintf(path, "data\\video\\tb\\%s_%03d.sss", riderRecord(rider).Prefix, trick);
+        if (Unknown64 < 0) {
+            Unknown64 = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->OpenFile(path, 128, 128, 1, 15);
+            tUnknown1F9E50 picture = *func_002759C8(0x7B);
+            picture.Texture =
+                static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->GetGsMemoryHandle(Unknown64);
+            picture.Width = 128.0f;
+            picture.Height = 128.0f;
+            static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728)->func_001F9EE8(0x7B, picture);
+            UnknownFC->Unknown110 = 0x7B;
+        }
+    } else {
+        cFE3DState::func_002759A0(widget);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__19cFE3DStateTrickBookP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
@@ -945,6 +1107,66 @@ cFE3DState* cFE3DStateRiderProfile::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__22cFE3DStateRiderProfileP10cFE3DState);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+void cFE3DStateRiderProfile::func_00274DF0(cFE3DState* other)
+{
+    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    if (Unknown54 == 0) {
+        int file;
+        switch (D_0032B390.func_00164330(character)) {
+        case 0:
+            file = 0x11;
+            break;
+        case 1:
+            file = 0x14;
+            break;
+        case 2:
+            file = 0x13;
+            break;
+        case 3:
+            file = 0x15;
+            break;
+        case 4:
+            file = 0x16;
+            break;
+        case 5:
+            file = 0x17;
+            break;
+        case 6:
+            file = 0x12;
+            break;
+        case 7:
+            file = 0x10;
+            break;
+        case 8:
+            file = 0x18;
+            break;
+        case 9:
+            file = 0x19;
+            break;
+        case 10:
+            file = 0x1A;
+            break;
+        case 11:
+            file = 0x1B;
+            break;
+        }
+        static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728)->func_001F9C18(file, 0);
+    }
+    int selected = D_0032B390.func_00164840(character);
+    Unknown504->unknownSlot43(selected);
+    Unknown504->Unknown140->unknownSlot29(1);
+    t4Vector position = Unknown504->Unknown140->Unknown80;
+    t4Vector cell = Unknown504->Unknown170;
+    t4Vector size;
+    Unknown504->Unknown140->unknownSlot37(&size);
+    Unknown508->func_002ACB20(
+        t4Vector(0.0f, position.Vector.Y + (size.Vector.Y - cell.Vector.Y) * 0.5f - 2.0f, 0.0f, 1.0f));
+    cFE3DState::func_00274DF0(other);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__22cFE3DStateRiderProfileP11cFE3DWidget);
 #ifdef SKIP_ASM

@@ -7,6 +7,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "fe/fe3danim.h"
@@ -261,7 +262,7 @@ void cFE3DState::func_002742E8()
         Unknown40->unknownSlot3(0);
     }
     if (Unknown44) {
-        func_002755E8(static_cast<tFE3DTextureRecord*>(func_002759C8(7))->Height + 40.0f + 35.0f);
+        func_002755E8(func_002759C8(7)->Height + 40.0f + 35.0f);
         t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
         Unknown44->func_002ACB20(min);
         t4Vector max;
@@ -610,8 +611,8 @@ void cFE3DState::func_002755E8(float y)
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);
     float start = 0.0f;
-    float top = static_cast<tFE3DTextureRecord*>(func_002759C8(5))->Height;
-    float scale = static_cast<tFE3DTextureRecord*>(func_002759C8(15))->Height;
+    float top = func_002759C8(5)->Height;
+    float scale = func_002759C8(15)->Height;
     float height = y - top - start;
     if (height > start) {
         scale = height / scale;

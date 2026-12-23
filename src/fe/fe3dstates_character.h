@@ -50,6 +50,7 @@ void func_001545B8();
 const tTrickNameDef* func_00154638(int page, int index);
 void func_002621A0(tFE3DUnknown70* manager);
 void func_0019E840(int index, tVec4F* colour);
+void func_00154580();
 
 // An outfit as the custom body screen lists it, seven for each character.
 struct tFE3DOutfit {
