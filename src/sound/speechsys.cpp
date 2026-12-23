@@ -251,7 +251,9 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                 if (D_00343700->STREAM_Playing(mStream)) {
                     if (otherTime > 300) {
                         if (difference >= 40) {
-                            otherTime += (otherTime - 30 < time) * length;
+                            if (otherTime - 30 < time) {
+                                otherTime += length;
+                            }
                             otherTime -= 30;
                             handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                                 mRadius);
