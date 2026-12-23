@@ -2,8 +2,10 @@
 #ifdef SKIP_ASM
 #include "bx/appman.h"
 #include "filesys.h"
+#include "filesys_state.h"
 #include "input/padcache.h"
 #include "realmem.h"
+#include "realthread.h"
 #include "render/ps2graphicsman.h"
 #include "snd.h"
 #include "video/videoplayer.h"

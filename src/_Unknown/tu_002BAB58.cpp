@@ -18,7 +18,7 @@ INCLUDE_ASM("_Unknown/tu_002BAB58", func_002BABC0__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_002BABC0(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = 0;
     if (offset > 0) {
         inPool = offset < D_00345E48.Size;

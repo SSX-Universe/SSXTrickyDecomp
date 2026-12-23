@@ -160,9 +160,12 @@ int CCommDriver::unknownSlot8()
 }
 #endif
 
-void func_002B6EC0()
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot1__11CCommDriver);
+#ifdef SKIP_ASM
+void CCommDriver::unknownSlot1()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", _$_11CCommDriver);
 

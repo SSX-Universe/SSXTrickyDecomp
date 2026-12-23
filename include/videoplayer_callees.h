@@ -31,8 +31,6 @@ int func_002EA158(struct tMpeg* mpeg, void* data, int size); // queue a piece of
 int func_002EA2A8(struct tMpeg* mpeg); // whether the stream has ended
 void* func_002EA370(struct tMpeg* mpeg, int type, int (*callback)(struct tMpeg*, void*, void*), void* data);
 
-extern int D_003BB978; // the default allocation flags
-
 #ifdef __cplusplus
 }
 #endif
