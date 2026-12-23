@@ -1109,7 +1109,7 @@ cFE3DWNameEntry::~cFE3DWNameEntry()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2A78);
+INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntryP10cFE3DStateP11cFE3DWidgeti);
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf15cFE3DWNameEntry);
 

@@ -4612,6 +4612,7 @@ func_002B2A18__15cFE3DWNameEntry = 0x002B2A18; //type:func
 func_002B2A20__15cFE3DWNameEntryi = 0x002B2A20; //type:func
 func_002B2A28__15cFE3DWNameEntry = 0x002B2A28; //type:func
 _$_15cFE3DWNameEntry = 0x002B2A30; //type:func
+__15cFE3DWNameEntryP10cFE3DStateP11cFE3DWidgeti = 0x002B2A78; //type:func
 _vt$18cFE3DScrollingText = 0x003B67D8;
 __tf10cFE3DSound = 0x002711E8; // type:func
 _$_14cFE3DSoundBase = 0x00271238; //type:func

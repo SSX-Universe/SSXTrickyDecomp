@@ -35,7 +35,7 @@ extern int D_00347E10[];
 class cFE3DWidget : public cFE3DThing {
 public:
     // Always inlined in retail. The widgets with a default constructor of their own pass no state.
-    cFE3DWidget(cFE3DState* state = 0, int value = 0)
+    cFE3DWidget(cFE3DState* state = 0, cFE3DWidget* parent = 0)
         : Unknown0A0(0),
           Unknown0A4(0),
           Unknown0A8(1),
@@ -44,7 +44,7 @@ public:
           Unknown0CC(1.0f, 0.5f, 0.5f, 0.5f),
           Unknown0DC(1.0f, 0.5f, 0.5f, 0.5f),
           Unknown0EC(state),
-          Unknown0F0(value),
+          Unknown0F0(parent),
           Unknown100(0.0f, 0.0f, 0.0f, 1.0f)
     {
         func_002AD988();
@@ -113,7 +113,7 @@ public:
     /* 0xCC */ tVec4F Unknown0CC;
     /* 0xDC */ tVec4F Unknown0DC;
     /* 0xEC */ cFE3DState* Unknown0EC;
-    /* 0xF0 */ int Unknown0F0;
+    /* 0xF0 */ cFE3DWidget* Unknown0F0; // the widget it belongs to
     /* 0xF4 */ char Unknown0F4[0xC];
     /* 0x100 */ t4Vector Unknown100; // size of the widget (slot 37 returns it, slot 38 sets it)
 };

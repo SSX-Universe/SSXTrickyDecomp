@@ -90,6 +90,14 @@ public:
 // A widget with an owned child widget at 0x11C and a name buffer at 0x120. Size at least 0x121.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
+    cFE3DWNameEntry(cFE3DState* state, cFE3DWidget* parent, int b)
+        : cFE3DWidget(state, parent),
+          Unknown110(0),
+          Unknown114(b),
+          Unknown118(1.0f),
+          Unknown11C(0)
+    {
+    }
     virtual ~cFE3DWNameEntry();
     virtual void destroyListNode();
     virtual void unknownSlot11();
