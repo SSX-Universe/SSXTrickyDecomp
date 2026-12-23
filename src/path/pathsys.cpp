@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "filesys_internal.h"
 #include "path/pathsys.h"
 #ifdef SKIP_ASM
@@ -261,19 +264,3 @@ static const t3Vector D_003CE238 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/pathsys", func_001987D0__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_001987D0(void* block)
-{
-    int offset = (int)block - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

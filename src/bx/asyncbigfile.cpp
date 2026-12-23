@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "ai/ai.h"
 #include "bx/asyncbigfile.h"
 #include "math/vector.h"
@@ -609,37 +612,5 @@ int cAsyncBigFile::func_0023D080()
 INCLUDE_ASM("bx/asyncbigfile", __tf13cAsyncBigFile);
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D0C8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_0023D0C8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D108__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_0023D108(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

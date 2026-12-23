@@ -141,10 +141,3 @@ void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int 
 INCLUDE_ASM("intersect/bxtree", __tf12bxSphereTree);
 
 INCLUDE_ASM("intersect/bxtree", func_00239930__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-// The unit's own copy of operator*(const t4Vector&, float), which is at 0x102F50; nothing calls it.
-t4Vector func_00239930(const t4Vector& a, float scale)
-{
-    return a * scale;
-}
-#endif

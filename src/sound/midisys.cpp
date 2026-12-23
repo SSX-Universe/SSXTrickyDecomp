@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "filesys_internal.h"
 #include "realmem.h"
 #include "snd.h"
@@ -116,19 +119,3 @@ INCLUDE_RODATA("sound/midisys", _vt$8cMidiSys);
 INCLUDE_ASM("sound/midisys", __tf8cMidiSys);
 
 INCLUDE_ASM("sound/midisys", func_00222958__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00222958(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
