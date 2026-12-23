@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "input/input.h"
+#include "main/gamedata.h"
+#include "realmem.h"
 #include "replay/frame.h"
 
 class cPlayerState {
@@ -40,17 +43,21 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Whether an event of the type lies on the AI path up to this far ahead of the rider.
     bool func_00153220(int type, float distance);
+    void func_00152770(cInput* input);
     cUnknown193A78* func_00153538(int index);
     bool func_00153558(int index);
-    cLessonRiderLink* func_00153660();
+    cInput* func_00153660();
 
-    /* 0x870 */ cLessonRiderLink* Unknown870;
+    /* 0x870 */ cInput* Unknown870; // cLessonRiderLink in ai/ai.h
     /* 0x874 */ cUnknown150A70* Unknown874;
     /* 0x878 */ cReplayCache* ReplayCache; // SSX 3 name
     /* 0x87C */ cUnknown193118* Unknown87C;
 };
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+
+// The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
+extern int D_00333098[][3][15][4];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __7cPlayerii);
@@ -85,7 +92,73 @@ cPlayer::~cPlayer()
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayer);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770__7cPlayerP6cInput);
+#ifdef SKIP_ASM
+// Sets up the player's pad from a button map file, and the rumble with it.
+void cPlayer::func_00152770(cInput* input)
+{
+    int buttons[] = { 0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
+                      0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0 };
+    cInputParserUnknown parser;
+
+    Unknown870 = input;
+    if (parser.func_00179A88(Unknown464->Unknown6C)) {
+        int (*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+        for (int i = 0; buttons[i] != 0; i++) {
+            Unknown870->func_00179818(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
+        }
+        Unknown870->func_00179818(27, parser.func_0017A018(0), parser.func_0017A028(0));
+        Unknown870->func_00179818(28, parser.func_0017A018(1), parser.func_0017A028(1));
+        Unknown870->func_00179818(29, parser.func_0017A018(2), parser.func_0017A028(2));
+        Unknown870->func_00179818(30, parser.func_0017A018(3), parser.func_0017A028(3));
+        Unknown870->func_00179818(31, parser.func_0017A018(4), parser.func_0017A028(4));
+        Unknown870->func_00179818(32, parser.func_0017A018(5), parser.func_0017A028(5));
+        Unknown870->func_00179818(33, parser.func_0017A018(6), parser.func_0017A028(6));
+        Unknown870->func_00179818(34, parser.func_0017A018(7), parser.func_0017A028(7));
+        Unknown870->func_00179818(35, parser.func_0017A018(8), parser.func_0017A028(8));
+        Unknown870->func_00179818(36, parser.func_0017A018(9), parser.func_0017A028(9));
+        Unknown870->func_00179818(37, parser.func_0017A018(10), parser.func_0017A028(10));
+        Unknown870->func_00179818(38, parser.func_0017A018(11), parser.func_0017A028(11));
+        Unknown870->func_00179818(39, parser.func_0017A018(12), parser.func_0017A028(12));
+        Unknown870->func_00179818(40, parser.func_0017A018(13), parser.func_0017A028(13));
+        Unknown870->func_00179838(0, parser.func_0017A108(0), parser.func_0017A118(0));
+        Unknown870->func_00179838(1, parser.func_0017A108(1), parser.func_0017A118(1));
+        Unknown870->func_00179838(2, parser.func_0017A108(2), parser.func_0017A118(2));
+        Unknown870->func_00179838(3, parser.func_0017A108(3), parser.func_0017A118(3));
+        Unknown870->func_00179838(4, parser.func_0017A108(4), parser.func_0017A118(4));
+        Unknown870->func_00179838(5, parser.func_0017A108(5), parser.func_0017A118(5));
+        Unknown870->func_00179838(6, parser.func_0017A108(6), parser.func_0017A118(6));
+        Unknown870->func_00179838(7, parser.func_0017A108(7), parser.func_0017A118(7));
+        Unknown870->func_00179838(8, parser.func_0017A108(8), parser.func_0017A118(8));
+        Unknown870->func_00179838(9, parser.func_0017A108(9), parser.func_0017A118(9));
+        Unknown870->func_00179838(10, parser.func_0017A108(10), parser.func_0017A118(10));
+        Unknown870->func_00179838(11, parser.func_0017A108(11), parser.func_0017A118(11));
+        Unknown870->func_00179838(12, parser.func_0017A108(12), parser.func_0017A118(12));
+        Unknown870->func_00179838(13, parser.func_0017A108(13), parser.func_0017A118(13));
+        Unknown870->func_00179838(14, parser.func_0017A108(14), parser.func_0017A118(14));
+        Unknown870->func_00179838(15, parser.func_0017A108(15), parser.func_0017A118(15));
+        row = D_00333098[Unknown464->Unknown5C][riderBoard(Unknown464->Unknown38, 0).Unknown08];
+        for (int j = 0; buttons[j] != 0; j++) {
+            Unknown870->func_00179850(row[j][0], parser.func_0017A128(j));
+        }
+        Unknown870->func_00179850(27, parser.func_0017A018(0));
+        Unknown870->func_00179850(28, parser.func_0017A018(1));
+        Unknown870->func_00179850(29, parser.func_0017A018(2));
+        Unknown870->func_00179850(30, parser.func_0017A018(3));
+        Unknown870->func_00179850(31, parser.func_0017A018(4));
+        Unknown870->func_00179850(32, parser.func_0017A018(5));
+        Unknown870->func_00179850(33, parser.func_0017A018(6));
+        Unknown870->func_00179850(34, parser.func_0017A018(7));
+        Unknown870->func_00179850(35, parser.func_0017A018(8));
+        Unknown870->func_00179850(36, parser.func_0017A018(9));
+        Unknown870->func_00179850(37, parser.func_0017A018(10));
+        Unknown870->func_00179850(38, parser.func_0017A018(11));
+        Unknown870->func_00179850(39, parser.func_0017A018(12));
+        Unknown870->func_00179850(40, parser.func_0017A018(13));
+    }
+    Unknown874 = new ("Vibration", 0) cUnknown150A70(Unknown870->Pad);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130);
 
@@ -246,7 +319,7 @@ void cPlayer::func_00122D90(int value)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153660__7cPlayer);
 #ifdef SKIP_ASM
-cLessonRiderLink* cPlayer::func_00153660()
+cInput* cPlayer::func_00153660()
 {
     return Unknown870;
 }

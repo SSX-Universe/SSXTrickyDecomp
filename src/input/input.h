@@ -15,6 +15,9 @@ public:
     virtual int func_00179900(int index);
 
     float func_00179940(int index);
+    void func_00179818(int index, int value, int others);
+    void func_00179838(int index, int flags, int inverted);
+    void func_00179850(int index, int value);
 
     /* 0x000 */ cPadDevice* Pad;
     /* 0x004 */ unsigned int Values[41]; // -1: unused
@@ -22,8 +25,8 @@ public:
     /* 0x14C */ struct {
         int Flags;
         int Inverted;
-    } Axes[36];
-    /* 0x26C */ char Unknown26C[4];
+    } Axes[16];
+    /* 0x1CC */ int Unknown1CC[41];
     /* 0x270 */ // vtable pointer
 };
 
@@ -37,6 +40,10 @@ struct tInputPair {
 // decompiled code are declared.
 class cInputParserUnknown {
 public:
+    cInputParserUnknown() : NumA(0), NumB(0), NumC(0) {}
+    ~cInputParserUnknown() {}
+
+    int func_00179A88(int index); // reads a button map file
     int func_00179E60(const char* names);
     void func_00179FB0(const char* first, const char* second);
     int func_0017A018(int index);
@@ -61,7 +68,7 @@ public:
     /* 0x10 */ int NumC;
     /* 0x14 */ tInputPair A[14];
     /* 0x84 */ tInputPair B[15];
-    /* 0xFC */ tInputPair C[10];
+    /* 0xFC */ tInputPair C[16];
 };
 
 #endif /* INPUT_INPUT_H */
