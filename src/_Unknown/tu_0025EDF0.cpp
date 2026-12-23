@@ -31,7 +31,6 @@ void func_00260898(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
 void func_0025F598(cObjUnknown346488* obj, const char* name);
 void func_0025FD40(cObjUnknown346488* obj);
-int func_002FD260(const char* text); // its length
 
 #endif
 

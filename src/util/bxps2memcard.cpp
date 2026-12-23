@@ -36,7 +36,6 @@ extern float D_00345FD0[3][4]; // light colours
 extern float D_00346000[4]; // ambient light
 
 char* func_0017CCF8(char* dest, const unsigned short* src);
-int func_002FD260(const char* text); // strlen
 
 extern const int D_003A49E0[]; // the icon files' sizes
 
