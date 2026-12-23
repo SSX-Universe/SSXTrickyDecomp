@@ -67,7 +67,7 @@ public:
     cFE3DWidget* func_002763C0() { return Unknown4C; }
     cFE3DWidget* func_002763C8() { return Unknown44; }
     cFE3DWidget* func_002763D0() { return Unknown40; }
-    cFE3DWidget* func_002763D8() { return Unknown3C; }
+    cFE3DMenu* func_002763D8() { return Unknown3C; }
     cFE3DWidget* func_002763E0() { return Unknown38; }
     cFE3DGroup* func_002763E8() { return Unknown34; }
     cFE3DWidget* func_00276400() { return Unknown30; }
@@ -101,7 +101,7 @@ public:
     /* 0x30 */ cFE3DWidget* Unknown30;
     /* 0x34 */ cFE3DGroup* Unknown34;
     /* 0x38 */ cFE3DWidget* Unknown38;
-    /* 0x3C */ cFE3DWidget* Unknown3C;
+    /* 0x3C */ cFE3DMenu* Unknown3C;
     /* 0x40 */ cFE3DWidget* Unknown40;
     /* 0x44 */ cFE3DWidget* Unknown44;
     /* 0x48 */ cFE3DMenu* Unknown48;

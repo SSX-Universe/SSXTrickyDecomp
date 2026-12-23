@@ -316,8 +316,8 @@ void cFE3DState::func_00274000(cFE3DWidget* parent)
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 0, 0, 1);
     Unknown3C = list;
     list->unknownSlot44();
-    static_cast<cFE3DMenu*>(Unknown3C)->Unknown144 = 1;
-    static_cast<cFE3DMenu*>(Unknown3C)->Unknown158 = 0;
+    Unknown3C->Unknown144 = 1;
+    Unknown3C->Unknown158 = 0;
     Unknown3C->func_002ACB20(t4Vector(320.0f, 63.0f, 0.0f, 1.0f));
     Unknown3C->Unknown70 = 1;
 }
@@ -373,21 +373,21 @@ void cFE3DState::func_002742E8()
 {
     if (Unknown3C) {
         Unknown3C->unknownSlot39();
-        Unknown3C->unknownSlot13(static_cast<cFE3DMenu*>(Unknown3C)->Unknown170 * -0.5f);
-        if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown144 && static_cast<cFE3DMenu*>(Unknown3C)->Unknown148) {
+        Unknown3C->unknownSlot13(Unknown3C->Unknown170 * -0.5f);
+        if (Unknown3C->Unknown144 && Unknown3C->Unknown148) {
             t4Vector size;
-            static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->Unknown148)->unknownSlot37(&size);
+            static_cast<cFE3DWidget*>(Unknown3C->Unknown148)->unknownSlot37(&size);
             float y = Unknown3C->Unknown80.Vector.Y
-                      + (static_cast<cFE3DMenu*>(Unknown3C)->Unknown170.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
+                      + (Unknown3C->Unknown170.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
             t4Vector left(138.0f, y, 0.0f, 0.0f);
             t4Vector right(485.0f, y, 0.0f, 0.0f);
-            placeThing(static_cast<cFE3DMenu*>(Unknown3C)->Unknown148, left);
-            placeThing(static_cast<cFE3DMenu*>(Unknown3C)->Unknown14C, right);
+            placeThing(Unknown3C->Unknown148, left);
+            placeThing(Unknown3C->Unknown14C, right);
         }
-        if (static_cast<cFE3DMenu*>(Unknown3C)->func_0026F790()) {
+        if (Unknown3C->func_0026F790()) {
             t4Vector from(1.0f, 1.0f, 1.0f, 1.0f);
             t4Vector to(1.0f, 0.953f, 0.729f, 0.106f);
-            cListNode* node = static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0);
+            cListNode* node = Unknown3C->List.getByIndex(0);
             while (node && !node->isSentinel()) {
                 cFE3DThing* entry = static_cast<cFE3DThing*>(node);
                 if (entry->Unknown20 == 0) {
@@ -614,7 +614,8 @@ void cFE3DState::func_00274DF0(cFE3DState* other)
     Unknown34->unknownSlot4(1);
     func_002747B0();
     for (int i = 0; i < 2; i++) {
-        D_00337C58->Unknown734->Unknown74[i]->Unknown3C = func_00271868(i);
+        cFE3D* scene = D_00337C58->Unknown734;
+        scene->Unknown74[i]->Unknown3C = func_00271868(i);
     }
 }
 #endif
@@ -640,17 +641,17 @@ void cFE3DState::func_00274F18()
         node = node->Next;
     }
     if (Unknown3C) {
-        t4Vector size = static_cast<cFE3DMenu*>(Unknown3C)->Unknown170;
+        t4Vector size = Unknown3C->Unknown170;
         t4Vector position = Unknown3C->Unknown80;
         t4Vector offset;
         offset[0] = (640.0f - size.Vector.X) * 0.5f - position.Vector.X;
         offset[1] = 0.0f;
         offset[2] = 0.0f;
         Unknown3C->unknownSlot13(offset);
-        if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown144) {
+        if (Unknown3C->Unknown144) {
             offset[0] = -offset[0];
-            static_cast<cFE3DMenu*>(Unknown3C)->Unknown148->unknownSlot13(offset);
-            static_cast<cFE3DMenu*>(Unknown3C)->Unknown14C->unknownSlot13(offset);
+            Unknown3C->Unknown148->unknownSlot13(offset);
+            Unknown3C->Unknown14C->unknownSlot13(offset);
         }
     }
     if (Unknown40) {

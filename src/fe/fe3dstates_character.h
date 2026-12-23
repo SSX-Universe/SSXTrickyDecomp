@@ -17,13 +17,6 @@
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
 
-// The menu widget a screen keeps at 0x3C (the base declares it as a plain cFE3DWidget).
-class cFE3DWidgetUnknown3C : public cFE3DWidget {
-public:
-    /* 0x110 */ char Unknown110[0x30];
-    /* 0x140 */ cListNode* Unknown140;
-};
-
 // Sets the string of a text widget (the empty string is a single zero word in .rodata).
 void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);

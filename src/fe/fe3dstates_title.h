@@ -1,6 +1,7 @@
 #ifndef FE_FE3DSTATES_TITLE_H
 #define FE_FE3DSTATES_TITLE_H
 
+#include "fe/fe3dmenu.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
@@ -14,16 +15,9 @@
 // screen overrides takes the base slot's name (cFE3DState's), since none of the screens' own functions is named.
 // The Unknown members are laid out from the constructors and the code in tu_002933D0.
 
-// The menu widget a screen keeps at 0x3C (cFE3DState::Unknown3C); its class is unknown. It holds a pointer to the
-// selection at 0x140.
-class cFE3DStateUnknown3C : public cFE3DWGroup {
-public:
-    /* 0x140 */ cListNode* Unknown140; // the selected entry
-};
-
-inline cFE3DStateUnknown3C* getUnknown3C(cFE3DState* state)
+inline cFE3DMenu* getUnknown3C(cFE3DState* state)
 {
-    return static_cast<cFE3DStateUnknown3C*>(state->Unknown3C);
+    return state->Unknown3C;
 }
 
 // Functions of other units that the screens call.
