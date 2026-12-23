@@ -91,6 +91,8 @@ struct tFE3DStateDVDText {
 extern tFE3DStateDVDText D_003480C8[];
 extern const char* D_00348098[]; // the texts of the riders' entries, or 0
 extern float D_00348030; // the line spacing of the lists
+extern int D_003AE51C; // a duration in frames
+extern const float D_003AE524; // the scale of the title
 extern float D_003481C4;
 extern float D_003481C8;
 extern float D_003481CC;
@@ -256,7 +258,7 @@ public:
     void func_002995A8(const char* text);
     void func_00299688();
 
-    /* 0x54 */ cFE3DWidget* Unknown54;
+    /* 0x54 */ cFE3DWGroup* Unknown54;
     /* 0x58 */ cFE3DWEntry* Unknown58;
     /* 0x5C */ cFE3DWEntry* Unknown5C;
     /* 0x60 */ cFE3DWEntry* Unknown60;
@@ -267,14 +269,11 @@ public:
     /* 0x74 */ cFE3DMenu* Unknown74;
     /* 0x78 */ cFE3DIcon* Unknown78;
     /* 0x7C */ cFE3DIcon* Unknown7C;
-    /* 0x80 */ cFE3DWidget* Unknown80;
-    /* 0x84 */ cFE3DWidget* Unknown84;
-    /* 0x88 */ cFE3DWidget* Unknown88;
-    /* 0x8C */ cFE3DWidget* Unknown8C;
+    /* 0x80 */ cFE3DWidget* Unknown80[4]; // the pulsing pictures
     /* 0x90 */ int Unknown90;
     /* 0x94 */ cFE3DWidget* Unknown94;
-    /* 0x98 */ cFE3DWidget* Unknown98;
-    /* 0x9C */ cFE3DWidget* Unknown9C;
+    /* 0x98 */ cFE3DIcon* Unknown98;
+    /* 0x9C */ cFE3DIcon* Unknown9C;
     /* 0xA0 */ cFE3DWEntry* UnknownA0;
     /* 0xA4 */ cFE3DWEntry* UnknownA4;
     /* 0xA8 */ int UnknownA8;

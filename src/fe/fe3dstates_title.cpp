@@ -225,6 +225,264 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
+// Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
+// two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
+// 98.9%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00276460()
+{
+    Unknown18 = 0;
+    {
+        cFE3DIcon* icon = new ("f3dDVDBkgrnd", 0) cFE3DIcon(this, 0);
+        icon->func_002AD7E8(640.0f, 480.0f, 0.0f, 0.0f);
+        setPosition(icon, 0.0f, 0.0f);
+        icon->func_002B43F8(0x2F);
+        icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        tVec4F colour(0.0f, 1.0f, 1.0f, 1.0f);
+        icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(colour));
+        colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(colour), D_003AE51C, 1);
+        func_002763F0(icon);
+    }
+    func_002719C0(0xE, 0);
+    Unknown48->Unknown70 = 2;
+    cFE3DWEntry* entry;
+    entry = static_cast<cFE3DWEntry*>(func_00271848(2));
+    entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+    entry = static_cast<cFE3DWEntry*>(func_00271848(4));
+    entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+    entry = static_cast<cFE3DWEntry*>(func_00271848(8));
+    entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+    func_002718F0(0xA);
+    {
+        t4Vector position(Unknown48->Unknown80.Vector.X, 425.0f, 0.0f, 0.0f);
+        t4Vector offset(position - Unknown48->Unknown80);
+        offset.Vector.W = 1.0f;
+        Unknown48->unknownSlot13(offset);
+    }
+    func_002763F0(Unknown48);
+    {
+        cFE3DIcon* icon = new ("f3DVDssxlogo", 0) cFE3DIcon(this, 0);
+        icon->Unknown70 = 3;
+        icon->func_002B43F8(0x30);
+        icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->func_002AD7E8(145.0f, 85.0f, 0.0f, 0.0f);
+        setPosition(icon, 15.0f, 10.0f);
+        func_002763F0(icon);
+    }
+    Unknown58 = new ("f3DVDTitle", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
+    Unknown5C = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown5C);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B15E8(0xCFC);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B4A80(D_003AE524);
+    Unknown58->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B4A90(0);
+    Unknown58->Unknown11C = 5;
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B15E8(0xCFC);
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B4A80(D_003AE524);
+    Unknown5C->unknownSlot9(tVec4F(0.2f, 1.0f, 1.0f, 1.0f));
+    Unknown5C->Unknown11C = 5;
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B4A90(0);
+    {
+        t4Vector target(-640.0f, 0.0f, 0.0f, 0.0f);
+        Unknown58->func_002AC3B0(2, target, 35, 0);
+        Unknown5C->func_002AC3B0(2, target, 35, 0);
+        t4Vector size;
+        Unknown58->unknownSlot37(&size);
+        setPosition(Unknown58, 1250.0f - size.Vector.X, 20.0f);
+        Unknown5C->unknownSlot37(&size);
+        setPosition(Unknown5C, 1250.0f - size.Vector.X + 20.0f, 20.0f);
+    }
+    func_002763F0(Unknown58);
+    func_002763F0(Unknown5C);
+    {
+        int pictures[] = { 0x31, 0x32, 0x33, 0x34 };
+        for (int i = 0; i < 4; i++) {
+            cFE3DIcon* icon = new ("f3DVDpulsICN", 0) cFE3DIcon(this, 0);
+            icon->func_002B43F8(pictures[i]);
+            icon->func_002B43F0(0x60);
+            icon->Unknown70 = 2;
+            float width = func_002759C8(pictures[i])->ScaleX;
+            float height = func_002759C8(pictures[i])->ScaleY;
+            t4Vector small(width * 0.5f, height * 0.5f, 0.0f, 0.0f);
+            t4Vector big(width, height, 0.0f, 0.0f);
+            if (i & 1) {
+                icon->func_002AC348(3, small);
+                icon->func_002AC3B0(3, big, 120, 2);
+                icon->unknownSlot38(small);
+            } else {
+                icon->func_002AC348(3, big);
+                icon->func_002AC3B0(3, small, 120, 2);
+                icon->unknownSlot38(big);
+            }
+            icon->unknownSlot3(1);
+            setPosition(icon, i * width * 0.7f + 80.0f, 425.0f - i % 2 * 0.3f * height);
+            Unknown80[i] = icon;
+            func_002763F0(icon);
+        }
+    }
+    tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
+    tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    func_00274108(0);
+    float spacing = D_00348030;
+    cFE3DWList* list = static_cast<cFE3DWList*>(Unknown3C);
+    {
+        int ids[] = { 0xCFB, 0xCF7, 0xCF6, 0xCF9, 0xCF8, 0xCFA, 0xCF5, 0xCFC, 0xCFD };
+        for (int i = 0; i < 9; i++) {
+            cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
+                cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+            item->ID = i;
+            item->func_002B15E8(ids[i]);
+            item->func_002B4A80(0.9f);
+            item->func_002B4A90(0);
+            item->unknownSlot32(colour0);
+            item->unknownSlot33(colour1);
+            item->unknownSlot35(colour2);
+            item->unknownSlot34(colour3);
+            item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 40, 0);
+            item->unknownSlot3(0);
+            item->unknownSlot31(1);
+            list->unknownSlot40(item);
+        }
+        list->Unknown70 = 2;
+        list->Unknown190 = 1;
+        list->Unknown13C = 0;
+        list->Unknown154 = 2;
+        setPosition(list, -640.0f, 132.0f);
+        setMenuKey(list, 2, -1);
+        setMenuKey(list, 4, -1);
+        setMenuKey(list, 5, -1);
+        list->Unknown15C = spacing;
+        list->unknownSlot39();
+        func_002763F0(list);
+    }
+    Unknown7C = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
+    Unknown7C->func_002B43F8(0x76);
+    Unknown7C->Unknown70 = 2;
+    Unknown7C->func_002AD7E8(262.0f, 224.0f, 0.0f, 0.0f);
+    setPosition(Unknown7C, 355.0f, 124.0f);
+    {
+        tVec4F from(0.0f, 1.0f, 1.0f, 1.0f);
+        tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
+        Unknown7C->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown7C->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
+    }
+    Unknown7C->unknownSlot3(0);
+    Unknown7C->unknownSlot4(0);
+    func_002763F0(Unknown7C);
+    Unknown78 = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
+    Unknown78->func_002B43F8(0x76);
+    Unknown78->Unknown70 = 2;
+    Unknown78->func_002AD7E8(297.0f, 283.0f, 0.0f, 0.0f);
+    setPosition(Unknown78, 349.0f, 133.0f);
+    {
+        tVec4F from(0.0f, 1.0f, 1.0f, 1.0f);
+        tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
+        Unknown78->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown78->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
+    }
+    Unknown78->unknownSlot3(0);
+    Unknown78->unknownSlot4(0);
+    func_002763F0(Unknown78);
+    Unknown54 = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
+    {
+        float width = func_002759C8(0x35)->ScaleX;
+        float height = func_002759C8(0x35)->ScaleY;
+        tVec4F from(1.0f, 1.0f, 0.0f, 0.0f);
+        tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
+        for (int i = 0; i < 5; i++) {
+            cFE3DIcon* icon = new ("f3arrwSldrDVD", 0) cFE3DIcon(this, Unknown54);
+            icon->func_002B43F8(0x35);
+            setPosition(icon, i * width * 0.8f, 0.0f);
+            icon->func_002AD7E8(width, height, 0.0f, 0.0f);
+            icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
+            icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 60, 1);
+            icon->unknownSlot7();
+            icon->Unknown24 = 60 - static_cast<int>(i / 5.0f * 60.0f);
+            icon->unknownSlot3(1);
+            icon->func_002B43F0(0x40);
+            Unknown54->func_002762E0(icon);
+        }
+    }
+    Unknown54->unknownSlot3(1);
+    Unknown54->Unknown70 = 3;
+    func_002763F0(Unknown54);
+    {
+        float width = func_002759C8(0x35)->ScaleX;
+        float height = func_002759C8(0x35)->ScaleY;
+        tVec4F from(1.0f, 1.0f, 0.0f, 0.0f);
+        tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
+        Unknown98 = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
+        Unknown98->func_002B43F8(0x35);
+        Unknown98->func_002AD7E8(width, height, 0.0f, 0.0f);
+        Unknown98->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown98->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 35, 2);
+        Unknown98->unknownSlot7();
+        Unknown98->unknownSlot3(1);
+        Unknown98->func_002B43F0(0x48);
+        Unknown98->Unknown70 = 4;
+        func_002763F0(Unknown98);
+    }
+    {
+        float width = func_002759C8(0x37)->ScaleX;
+        float height = func_002759C8(0x37)->ScaleY;
+        Unknown9C = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
+        Unknown9C->func_002B43F8(0x37);
+        Unknown9C->func_002AD7E8(width, height, 0.0f, 0.0f);
+        Unknown9C->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        Unknown9C->unknownSlot3(1);
+        Unknown9C->func_002B43F0(0x49);
+        Unknown9C->Unknown70 = 3;
+        func_002763F0(Unknown9C);
+    }
+    {
+        cFE3DWTextEntry* voice = new ("f3DVDvoicesENTRY", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3DVDvoiceTXT", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(voice), D_00337C58->Unknown5C);
+        text->func_002B1638("TESTING");
+        text->func_002B4A80(0.8f);
+        text->func_002B4A90(0);
+        voice->unknownSlot30(1);
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B1638("TESTING");
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B4A90(0);
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B4A80(0.8f);
+        voice->unknownSlot33(tVec4F(1.0f, 1.0f, 0.5333f, 0.0f));
+        voice->unknownSlot9(tVec4F(1.0f, 1.0f, 0.5333f, 0.0f));
+        voice->func_002B32A8(text);
+        voice->Unknown11C = 2;
+        voice->Unknown130 = 2;
+        setPosition(voice, -620.0f, 440.0f);
+        voice->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 40, 0);
+        voice->unknownSlot3(0);
+        voice->Unknown70 = 3;
+        Unknown60 = voice;
+        func_002763F0(voice);
+    }
+    func_00297178();
+    func_00297FA0();
+    func_00298368();
+    Unknown64 = new ("f3DVDTalentName", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
+    setPosition(Unknown64, 90.0f, 94.0f);
+    Unknown64->func_002B4A80(0.9f);
+    Unknown64->Unknown70 = 2;
+    Unknown64->func_002B1638("TEST");
+    Unknown64->unknownSlot4(0);
+    func_002763F0(Unknown64);
+    UnknownA8 = 1;
+    Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0));
+    Unknown94->unknownSlot3(1);
+    Unknown94->Unknown30 = 0;
+    Unknown3C->unknownSlot39();
+    func_00275468(0);
+    Unknown54->unknownSlot4(0);
+    Unknown20 = 2;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
@@ -583,10 +841,10 @@ void cFE3DStateDVDContent::func_00275148()
                         func_00275468(Unknown3C);
                     }
                     func_002994C8(0xCF3);
-                    Unknown80->unknownSlot4(1);
-                    Unknown84->unknownSlot4(1);
-                    Unknown88->unknownSlot4(1);
-                    Unknown8C->unknownSlot4(1);
+                    Unknown80[0]->unknownSlot4(1);
+                    Unknown80[1]->unknownSlot4(1);
+                    Unknown80[2]->unknownSlot4(1);
+                    Unknown80[3]->unknownSlot4(1);
                     break;
                 case 2:
                     if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 4) {
@@ -608,10 +866,10 @@ void cFE3DStateDVDContent::func_00275148()
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
                         func_002625C8(&D_00337C58->Unknown734->Unknown70);
                     }
-                    Unknown80->unknownSlot4(0);
-                    Unknown84->unknownSlot4(0);
-                    Unknown88->unknownSlot4(0);
-                    Unknown8C->unknownSlot4(0);
+                    Unknown80[0]->unknownSlot4(0);
+                    Unknown80[1]->unknownSlot4(0);
+                    Unknown80[2]->unknownSlot4(0);
+                    Unknown80[3]->unknownSlot4(0);
                     Unknown94->unknownSlot3(1);
                     Unknown94->Unknown30 = 0;
                     break;
