@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_00270038.h"
 #include "fe/fe3dscene.h"
 // This one adds the static initialiser retail has.
@@ -63,3 +66,43 @@ INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270008);
 
 INCLUDE_RODATA("_Unknown/tu_0026FE50", _vt$23cListFE3DFindHashNameOp);
 
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270038);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270088);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270090);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_002700C0);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270110);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270118);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270150);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_002701A0);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", onListNode__23cListFE3DFindHashNameOpP9cListNode);
+#ifdef SKIP_ASM
+void* cListFE3DFindHashNameOp::onListNode(cListNode* pNode)
+{
+    return static_cast<cFE3DThing*>(pNode)->Unknown74 == Hash ? pNode : 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", __tf23cListFE3DFindHashNameOp);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", _$_23cListFE3DFindHashNameOp);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", _$_14cUnknown270218);
+#ifdef SKIP_ASM
+cUnknown270218::~cUnknown270218()
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270238);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270260);
+
+INCLUDE_ASM("_Unknown/tu_0026FE50", func_002702A0);

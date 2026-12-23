@@ -4,6 +4,7 @@
 #pragma implementation "aimanager.h"
 #endif
 #include "ai/ai.h"
+#include "realmem.h"
 #include "ai/player.h"
 #include "input/input.h"
 #include "camera/camera.h"
@@ -13,7 +14,6 @@
 #include "object/scriptnode.h"
 #include "ui/overlayman.h"
 #include "sound/icepick/worldtriggermanager.h"
-
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -265,7 +265,6 @@ void cCountdownHandler::OnGainState(cAI& ai)
 }
 #endif
 
-
 INCLUDE_ASM("ai/aistate", OnUpdate__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
 void cCountdownHandler::OnUpdate(cAI& ai)
@@ -291,7 +290,6 @@ void cCountdownHandler::OnUpdate(cAI& ai)
     }
 }
 #endif
-
 
 INCLUDE_ASM("ai/aistate", OnLoseState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -319,7 +317,6 @@ void cRaceHandler::OnGainState(cAI& ai)
     }
 }
 #endif
-
 
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -760,7 +757,6 @@ void cPostAI::poseRiders()
 }
 #endif
 
-
 INCLUDE_ASM("ai/aistate", isLessonMode__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isLessonMode()
@@ -838,3 +834,98 @@ INCLUDE_ASM("ai/aistate", func_00114BE8__3cAI);
 INCLUDE_ASM("ai/aistate", func_00114BF0__3cAI);
 
 INCLUDE_ASM("ai/aistate", func_00114BF8__3cAI);
+
+INCLUDE_ASM("ai/aistate", __3cAIi);
+
+INCLUDE_ASM("ai/aistate", __tf3cAI);
+
+INCLUDE_ASM("ai/aistate", _$_3cAI);
+#ifdef SKIP_ASM
+cAI::~cAI()
+{
+}
+#endif
+
+INCLUDE_RODATA("ai/aistate", D_00364930);
+
+INCLUDE_RODATA("ai/aistate", D_00364940);
+
+INCLUDE_ASM("ai/aistate", __tf15cEndRaceHandler);
+
+INCLUDE_ASM("ai/aistate", __tf12cRaceHandler);
+
+INCLUDE_ASM("ai/aistate", __tf17cStartRaceHandler);
+
+INCLUDE_ASM("ai/aistate", __tf17cCountdownHandler);
+
+INCLUDE_RODATA("ai/aistate", D_003649B0);
+
+INCLUDE_ASM("ai/aistate", __tf15cPreRaceHandler);
+
+void cAIStateHandler::OnLoseState(cAI& ai)
+{
+}
+
+INCLUDE_ASM("ai/aistate", __tf15cAIStateHandler);
+
+INCLUDE_ASM("ai/aistate", keepRiderRelations__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::keepRiderRelations()
+{
+    keepRelations(&Unknown320C, Roster.Count, Roster.Entries);
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", __builtin_delete);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it came from there, otherwise to REAL.
+void operator delete(void* block)
+{
+    int offset = (int)block - gBlockMan.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < gBlockMan.Size;
+    }
+    if (inPool) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_RODATA("ai/aistate", _vt$21cReplayEndRaceHandler);
+
+INCLUDE_RODATA("ai/aistate", _vt$20cSelectLessonHandler);
+
+INCLUDE_ASM("ai/aistate", __tf8cAIState);
+
+void cReplayEndRaceHandler::OnUpdate(cAI& ai)
+{
+}
+
+INCLUDE_ASM("ai/aistate", OnGainState__21cReplayEndRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cReplayEndRaceHandler::OnGainState(cAI& ai)
+{
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", func_00115048);
+
+void cSelectLessonHandler::OnUpdate(cAI& ai)
+{
+}
+
+void cSelectLessonHandler::OnLoseState(cAI& ai)
+{
+}
+
+INCLUDE_ASM("ai/aistate", OnGainState__20cSelectLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cSelectLessonHandler::OnGainState(cAI& ai)
+{
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", __tf20cSelectLessonHandler);

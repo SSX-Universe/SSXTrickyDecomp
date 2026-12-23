@@ -3,7 +3,7 @@
 #define AI_AIMANAGER_H
 
 // The AI manager and the two nodes that run before and after the game's update. Only ai/ai.h includes this, at its
-// end. The inline members have out-of-line copies in ai/aistate and _Unknown/tu_00114C00 (#pragma implementation there).
+// end. The inline members have out-of-line copies in ai/aistate (#pragma implementation there).
 #pragma interface
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
