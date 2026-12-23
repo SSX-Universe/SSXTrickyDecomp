@@ -3,7 +3,7 @@ _vt$10cFirstLoad	8:unknownSlot8__10cFirstLoad	w11
 _vt$10cTrickInfo	5:00154B18	w03	
 _vt$11cFE3DWidget	39:unknownSlot39__11cFE3DWidget	w11,w14	
 _vt$12cRaceHandler	1:OnLoseState__12cRaceHandlerR3cAI	w01	
-_vt$13cAIUnknown730	1:unknownSlot1__13cAIUnknown730	w04	
+_vt$5cGame	1:unknownSlot1__5cGame	w04	
 _vt$13cFE3DWListBox	39:unknownSlot39__11cFE3DWidget	w14	
 _vt$13cSkelSequence	0:unknownSlot0__13cSkelSequence	w08	
 _vt$14cFE3DTiledIcon	39:unknownSlot39__11cFE3DWidget	w14	

@@ -410,7 +410,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - `D_0031D938` (128 entries of 0xC bytes) counts the UV scroll nodes per model (`tUVScrollModelUse`).
 - Unnamed callees still to be given a signature before more of the unit can be written: `func_0013AAF8` (called with
   only `this`; takes more arguments), the `cPS2GraphicsMan` slots 69, 79 and 80 (`DeleteGridMesh`, the
-  `ClipBoundBox`/render pair; their signatures are in `render/ps2graphicsman.h` as `()`), and `cAIUnknown730::Unknown44`
+  `ClipBoundBox`/render pair; their signatures are in `render/ps2graphicsman.h` as `()`), and `cGame::Unknown44`
   (the movie manager, `func_00200098`/`func_002001C8`).
 - The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
   and `src/math`; `func_00142C78`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `func_00144938`
@@ -437,7 +437,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   Descriptive names (marked): `cBroadPhaseBox` (constructor 0x150670, `func_00150818` points the edges at the
   instance's bounds, `setOwner` is the inline store), `cAIUnknown30::func_0014FA70` (add, returns the index) and
   `func_0014FB38` (remove).
-- `cAIUnknown730::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
+- `cGame::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
   RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `func_00200098` (release a
   slot) and `func_002001C8` (a slot's graphics memory) are mangled and declared in `video/videostreamman.h`.
 - Renamed: 0x140590 `__10cBoostNodeiP14cBxReplayFrame`, 0x140630 `_$_10cBoostNode`, 0x140498 the data constructor,

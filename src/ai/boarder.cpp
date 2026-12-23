@@ -1846,7 +1846,7 @@ void cBoarder::func_0011DA40()
             Unknown5820.Unknown0C = 1;
         }
         if (Unknown38 >= 0) {
-            cAIUnknown730* game = D_00337C58->Unknown730;
+            cGame* game = D_00337C58->Unknown730;
             if (game->LessonMan == 0) {
                 cReplay* replay = game->Unknown40;
                 if (replay == 0 || replay->State == 0 || replay->State >= 10) {

@@ -368,7 +368,7 @@ INCLUDE_ASM("ai/aistate", func_00113A88__3cAI);
 
 void cAI::func_00113A88()
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown1C->CurrentAIState != AIS_Race || (game->Unknown40 && game->Unknown40->isPlayback())) {
         return;
     }

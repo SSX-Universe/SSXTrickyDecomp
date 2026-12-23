@@ -362,10 +362,10 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi` | `_Unknown/tu_0025EDF0` | 96.0% | register reuse in the inlined groupAt | several forms of groupAt and clampCell |
 | `func_00178A28__Fiiffff` | `camera/camcontrol` | 98.5% | div.s in delay slot | six orders of the three stores |
 | `func_00178BE8__Fif` | `camera/camcontrol` | 96.5% | retail loads the rider ($a0) last, in the delay slot of the final call | none |
-| `func_00180B58__FP13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 98.1% | the pointer to the view (waiting for the inline accessor test) | not recorded |
-| `func_00182068__13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 94.2% | registers at the end | not recorded |
-| `unknownSlot6__13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 95.0% | div.s in delay slot | not recorded |
-| `func_00181638__13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 85.9% | layout of a loop | not recorded |
+| `func_00180B58__FP5cGame` | `_Unknown/tu_0017E0F8` | 98.1% | the pointer to the view (waiting for the inline accessor test) | not recorded |
+| `func_00182068__5cGame` | `_Unknown/tu_0017E0F8` | 94.2% | registers at the end | not recorded |
+| `unknownSlot6__5cGame` | `_Unknown/tu_0017E0F8` | 95.0% | div.s in delay slot | not recorded |
+| `func_00181638__5cGame` | `_Unknown/tu_0017E0F8` | 85.9% | layout of a loop | not recorded |
 | `func_00182728__Fv` | `bx/ps2main` | 98.3% | nothing in the code: splat left one `lw $5, -0x22E8($5)` (0x001827B0) without its %lo(D_003CDD18), so the relocation can't match | - |
 | `func_00183C20__12cStartScreenii` | `main/loadscreens` | 96.3% | register of the count; the last call is a jal in retail | a dead `width +=` in the last branch gives 99.4 (not allowed) |
 | `func_001842A8__12cStartScreeni` | `main/loadscreens` | 97.1% | movn against movz | not recorded |
@@ -447,7 +447,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `SNDI_fxrestore` | `snd/cmn/seffect` | 96.8% | The level is copied, then cleared with movz; ours clears it first and uses movn. | 20 forms: the test before, among and after the stores, if/else, ?:, switch, a local for the level. |
 | `PadReadImpl__10cPS2DevicePv` | `_Unknown/tu_0017AD10` | 93.7% | retail mixes the loads of the pad bytes with the stores into the buffer; register of the test of Unknown44; one branch-likely in the motors' countdown | all orders of the last four stores; 11 orders of the buffer's stores; the button bits in a local (int, unsigned, short; ~ or ^ 0xFFFF; in two steps) |
 | `func_0017AA70__10cPS2Devicei` | `_Unknown/tu_0017AD10` | 80.0% | div.s in the branch delay slot (out of reach) | not recorded |
-| `Init__13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 98.4% | retail has a pointer to the options at 0x1658 of the table (its fields 0x20 and 0x24); with one (test accessor, not committed) 98.8, then only s6/s7 swapped and the store to Unknown48 one place later | all orders of the first locals and of the three stores; the clamp as if/ternary/helper; the upper-case loop by pointer and by index |
+| `Init__5cGame` | `_Unknown/tu_0017E0F8` | 98.4% | retail has a pointer to the options at 0x1658 of the table (its fields 0x20 and 0x24); with one (test accessor, not committed) 98.8, then only s6/s7 swapped and the store to Unknown48 one place later | all orders of the first locals and of the three stores; the clamp as if/ternary/helper; the upper-case loop by pointer and by index |
 | `bxInit__Fv` | `bx/ps2main` | 98.9% | v0/v1 swapped in D_00349D40.MediaMode = 2 | through a pointer, through an inline setter |
 | `func_001C0DA8__10cPS2TexMan` | `render/bxps2tex` | 79.2% | retail keeps one constant 1 in s1 for the test and the shift; ours loads the 1 twice and fills the branch from the else side | order of the stores and loads, locals for the bias, the settings and the 1 (65.6), log in each branch (77.6), early return (60.4), 0x298 through an inline getter (bulletin 80: no change) |
 | `func_001C5C88__16cPS2DrawStateManiiiRPUl` | `render/bxps2tex` | 91.2% | same size as retail; shaders 1-4: retail does all the packet's stores before it loads D_00337C58, ours moves the load up, and the registers follow; shaders 6/7: the place of the two matrix reads; shader 8: which copy of the microprogram call is shared | block boundaries (do/while), union writes (58% when the load aliases everything, but nothing supports that), helpers for the packet, the four words before/after the tags, a scan of the two reads' places |

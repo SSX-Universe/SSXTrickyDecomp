@@ -172,10 +172,10 @@ cGameModule* cApplication::CreateModule()
             D_0032B390.Roster.Unknown32C = 0;
         }
         D_0032B390.func_00163980();
-        return new ("Game", 0x80000000) cAIUnknown730;
+        return new ("Game", 0x80000000) cGame;
     case 3:
         Unknown73C = 2;
-        return new ("Game", 0x80000000) cAIUnknown730;
+        return new ("Game", 0x80000000) cGame;
     }
     return 0;
 }
@@ -438,15 +438,15 @@ cFE3D* cApplication::func_0017C340()
 
 INCLUDE_ASM("bx/appman", func_0017C348__12cApplication);
 #ifdef SKIP_ASM
-cAIUnknown730* cApplication::func_0017C348()
+cGame* cApplication::func_0017C348()
 {
     return Unknown730;
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C350__12cApplicationP13cAIUnknown730);
+INCLUDE_ASM("bx/appman", func_0017C350__12cApplicationP5cGame);
 #ifdef SKIP_ASM
-void cApplication::func_0017C350(cAIUnknown730* value)
+void cApplication::func_0017C350(cGame* value)
 {
     Unknown730 = value;
 }

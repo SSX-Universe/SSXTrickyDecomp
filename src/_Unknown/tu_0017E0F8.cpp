@@ -41,7 +41,7 @@ extern int D_0032DE8C; // D_0032B390.Roster.Unknown320
 extern int D_0032E5EC; // D_0032B390.Slots
 extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
 extern int D_0032CA3C;
-void func_00180350(cAIUnknown730* game);
+void func_00180350(cGame* game);
 void func_001782A8(void* control, void* camera);
 void func_00154580();
 void func_001545B8();
@@ -51,7 +51,7 @@ int func_002CDFD8();
 void func_0025EDF0(cObjUnknown346488* obj, int course);
 void func_00145AE8();
 t3Vector func_00102F80(const t3Vector& v, float scale);
-void func_001C72E8(cAIUnknown730* game);
+void func_001C72E8(cGame* game);
 void func_0025F498(cObjUnknown346488* obj, int arg);
 
 class cVideoLoadModule : public cLoadModule {
@@ -94,16 +94,16 @@ public:
 };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", __13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", __5cGame);
 #ifdef SKIP_ASM
-cAIUnknown730::cAIUnknown730()
+cGame::cGame()
 {
     Unknown0C = 0;
     D_0032B390.Unknown3708 = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", Init__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", Init__5cGame);
 #ifdef SKIP_ASM
 // The blocks of the fixed-size allocator for the game's memory.
 static const tBlockPoolDesc blockPools[12] = {
@@ -113,7 +113,7 @@ static const tBlockPoolDesc blockPools[12] = {
 
 // 98.1%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
-void cAIUnknown730::Init()
+void cGame::Init()
 {
     D_00337C58->Unknown08 = 0;
     D_00337C58->Unknown730 = this;
@@ -228,9 +228,9 @@ void cAIUnknown730::Init()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_5cGame);
 #ifdef SKIP_ASM
-cAIUnknown730::~cAIUnknown730()
+cGame::~cGame()
 {
     D_00337C58->Unknown08 = 0;
     while (!D_00337C58->Unknown724->IsRenderIdle()) {
@@ -282,9 +282,9 @@ cAIUnknown730::~cAIUnknown730()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F078__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F078__5cGame);
 #ifdef SKIP_ASM
-bool cAIUnknown730::func_0017F078()
+bool cGame::func_0017F078()
 {
     bool paused = false;
     if (Unknown48 || D_00337E08.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->func_001A77F8()) {
@@ -294,9 +294,9 @@ bool cAIUnknown730::func_0017F078()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F0F8__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F0F8__5cGame);
 #ifdef SKIP_ASM
-bool cAIUnknown730::func_0017F0F8()
+bool cGame::func_0017F0F8()
 {
     bool paused = false;
     if (Unknown48 || D_00337E08.isActive() || Unknown38->func_001A77F8()) {
@@ -306,17 +306,17 @@ bool cAIUnknown730::func_0017F0F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F158__FP13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F158__FP5cGame);
 #ifdef SKIP_ASM
-int func_0017F158(cAIUnknown730* game)
+int func_0017F158(cGame* game)
 {
     return D_0032B390.getOptions()->Unknown16A8;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F168__13cAIUnknown730i);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F168__5cGamei);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_0017F168(int value)
+void cGame::func_0017F168(int value)
 {
     if (value != D_0032B390.getOptions()->Unknown16A8) {
         D_0032B390.getOptions()->Unknown16A8 = value;
@@ -325,17 +325,17 @@ void cAIUnknown730::func_0017F168(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F190__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F190__5cGame);
 #ifdef SKIP_ASM
-bool cAIUnknown730::func_0017F190()
+bool cGame::func_0017F190()
 {
     return D_0032B390.getOptions()->Unknown1680 != 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__13cAIUnknown730i);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__5cGamei);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_0017F1A0(int value)
+void cGame::func_0017F1A0(int value)
 {
     Unknown29C = value ^ 1;
     func_00180350(this);
@@ -346,11 +346,11 @@ void cAIUnknown730::func_0017F1A0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0__13cAIUnknown730i);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0__5cGamei);
 #ifdef SKIP_ASM
-bool cAIUnknown730::func_0017F1F0(int id)
+bool cGame::func_0017F1F0(int id)
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown40 && game->Unknown40->isPlayback()) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
             if (D_00337C58->Unknown730->Unknown40->func_00193CE0(D_00337C58->Unknown730->func_001814A8(i)) &&
@@ -373,9 +373,9 @@ bool cAIUnknown730::func_0017F1F0(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F328__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F328__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_0017F328()
+void cGame::func_0017F328()
 {
     for (int i = 0; i < Unknown298; i++) {
         func_00181D40(i)->Unknown10->func_00177DB0();
@@ -425,11 +425,11 @@ static inline void setMatrix(t4Matrix& m, float m00, float m10, float m20, float
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F390__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F390__5cGame);
 #ifdef SKIP_ASM
 // Fills in what each view draws with from its camera's shot: the place, the matrix into the camera's space and the
 // field of view.
-void cAIUnknown730::func_0017F390()
+void cGame::func_0017F390()
 {
     for (int i = 0; i < Unknown298; i++) {
         const tCamShot& shot = Views[i].Unknown10->func_00173C18();
@@ -466,9 +466,9 @@ void cAIUnknown730::func_0017F390()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180030__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180030__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00180030()
+void cGame::func_00180030()
 {
     if (Unknown1C->Unknown7C >= 0) {
         if (Unknown1C->Unknown7C < 2) {
@@ -512,9 +512,9 @@ void cAIUnknown730::func_00180030()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001802B8__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001802B8__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_001802B8()
+void cGame::func_001802B8()
 {
     for (int i = 0; i < Unknown298; i++) {
         delete func_00181D40(i)->Unknown10;
@@ -523,10 +523,10 @@ void cAIUnknown730::func_001802B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180350__FP13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180350__FP5cGame);
 #ifdef SKIP_ASM
 // Divides the screen between the views.
-void func_00180350(cAIUnknown730* game)
+void func_00180350(cGame* game)
 {
     int width = D_00337C58->Unknown724->GetScreenWidth();
     int height = D_00337C58->Unknown724->GetScreenHeight();
@@ -547,9 +547,9 @@ void func_00180350(cAIUnknown730* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180518__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180518__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00180518()
+void cGame::func_00180518()
 {
     if (Unknown68 > 0) {
         tGameView view = Views[0];
@@ -570,9 +570,9 @@ void cAIUnknown730::func_00180518()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180760__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180760__5cGame);
 #ifdef SKIP_ASM
-int cAIUnknown730::func_00180760()
+int cGame::func_00180760()
 {
     int leader = -1;
     if (D_0032DE8C == 5 || D_0032DE8C == 3) {
@@ -598,9 +598,9 @@ int cAIUnknown730::func_00180760()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180848__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180848__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00180848()
+void cGame::func_00180848()
 {
     Unknown68 = 0;
     if (Unknown298 >= 2) {
@@ -615,9 +615,9 @@ void cAIUnknown730::func_00180848()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00180A10()
+void cGame::func_00180A10()
 {
     func_00180518();
     for (int i = 0; i < Unknown294; i++) {
@@ -641,10 +641,10 @@ void cAIUnknown730::func_00180A10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP5cGame);
 #ifdef SKIP_ASM
 // 98.1%, see doc/problematic_functions.md
-void func_00180B58(cAIUnknown730* game)
+void func_00180B58(cGame* game)
 {
     game->func_00180518();
     for (int i = 0; i < game->Unknown294; i++) {
@@ -666,9 +666,9 @@ void func_00180B58(cAIUnknown730* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180C70__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180C70__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00180C70()
+void cGame::func_00180C70()
 {
     DebugMenu->func_00187AD0();
     Unknown1C->func_00111108(1, 0);
@@ -682,10 +682,10 @@ void cAIUnknown730::func_00180C70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__5cGame);
 #ifdef SKIP_ASM
 // 94.2%, see doc/problematic_functions.md
-void cAIUnknown730::func_00182068()
+void cGame::func_00182068()
 {
     D_00337C58->Unknown724->SetScreenClearColour(Unknown5C);
     D_00337C58->Unknown724->func_001E1090();
@@ -702,18 +702,18 @@ void cAIUnknown730::func_00182068()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__5cGame);
 #ifdef SKIP_ASM
-int cAIUnknown730::unknownSlot2()
+int cGame::unknownSlot2()
 {
     Unknown0C = 0;
     return 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot5__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::unknownSlot5()
+void cGame::unknownSlot5()
 {
     if (Unknown54) {
         if (Unknown58) {
@@ -754,10 +754,10 @@ void cAIUnknown730::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__5cGame);
 #ifdef SKIP_ASM
 // 95.0%, see doc/problematic_functions.md
-int cAIUnknown730::unknownSlot6()
+int cGame::unknownSlot6()
 {
     if (!D_00337C58->Unknown724->IsRenderReady()) {
         return 0;
@@ -792,7 +792,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181470__Fi);
 #ifdef SKIP_ASM
 cBxCamera* func_00181470(int id)
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (id < game->Unknown294) {
         return game->func_00181D40(id)->Unknown10;
     }
@@ -800,17 +800,17 @@ cBxCamera* func_00181470(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814A8__13cAIUnknown730i);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814A8__5cGamei);
 #ifdef SKIP_ASM
-cBoarder* cAIUnknown730::func_001814A8(int index)
+cBoarder* cGame::func_001814A8(int index)
 {
     return Unknown1C->Boarders[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814C0__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814C0__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_001814C0()
+void cGame::func_001814C0()
 {
     if (func_0017F078()) {
         for (int i = 0; i < 3; i++) {
@@ -828,9 +828,9 @@ void cAIUnknown730::func_001814C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001815A0__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001815A0__5cGame);
 #ifdef SKIP_ASM
-bool cAIUnknown730::func_001815A0()
+bool cGame::func_001815A0()
 {
     if (Unknown38->func_001A77A8()) {
         return false;
@@ -852,10 +852,10 @@ bool cAIUnknown730::func_001815A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__5cGame);
 #ifdef SKIP_ASM
 // 85.9%, see doc/problematic_functions.md
-void cAIUnknown730::func_00181638()
+void cGame::func_00181638()
 {
     if (Unknown40) {
         Unknown40->func_00191298();
@@ -898,9 +898,9 @@ void cAIUnknown730::func_00181638()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181878__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181878__5cGame);
 #ifdef SKIP_ASM
-void cAIUnknown730::func_00181878()
+void cGame::func_00181878()
 {
     gBucketMan.updateBucket(9);
     func_0017F390();
@@ -917,7 +917,7 @@ void func_001818C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$__5cGame);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__16cVideoLoadModule);
 #ifdef SKIP_ASM

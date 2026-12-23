@@ -398,7 +398,7 @@ bool cComputer::func_001394E0(int* value)
     if (Unknown46C0.func_0015EEC0(1) == 21) {
         return false;
     }
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown1C->Tick % 6) {
         return false;
     }
@@ -671,7 +671,7 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_0013A220__9cComputer);
 #ifdef SKIP_ASM
 void cComputer::func_0013A220()
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown1C->Tick % 60 == 0) {
         int index = Unknown100;
         if (index < 0) {

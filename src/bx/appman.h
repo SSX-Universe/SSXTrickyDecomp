@@ -9,7 +9,7 @@
 
 class cPS2GraphicsMan;
 class cAIUnknown72C;
-class cAIUnknown730;
+class cGame;
 class cFE3D;
 class cLoadModule;
 class cFont;
@@ -134,8 +134,8 @@ public:
     void* func_0017C330();
     cPS2GraphicsMan* func_0017C338();
     cFE3D* func_0017C340();
-    cAIUnknown730* func_0017C348();
-    void func_0017C350(cAIUnknown730* value);
+    cGame* func_0017C348();
+    void func_0017C350(cGame* value);
     void func_0017C358(cFE3D* value);
     int func_0017C3A0();
     void func_0017C118();
@@ -162,7 +162,7 @@ public:
     /* 0x724 */ cPS2GraphicsMan* Unknown724;
     /* 0x728 */ cUnknown1F8C98* Unknown728;
     /* 0x72C */ cAIUnknown72C* Unknown72C;
-    /* 0x730 */ cAIUnknown730* Unknown730; // the running game
+    /* 0x730 */ cGame* Unknown730; // the running game
     /* 0x734 */ cFE3D* Unknown734; // the front end's 3D module
     /* 0x738 */ int Unknown738;
     /* 0x73C */ int Unknown73C; // which module CreateModule makes next

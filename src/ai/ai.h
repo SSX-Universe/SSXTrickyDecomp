@@ -716,11 +716,11 @@ public:
 
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);
-void func_00180350(cAIUnknown730* game);
-void func_00181D50(cAIUnknown730* game);
+void func_00180350(cGame* game);
+void func_00181D50(cGame* game);
 void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
-void func_00180B58(cAIUnknown730* game);
+void func_00180B58(cGame* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
 
 // Unnamed globals the AI code reads.

@@ -5,7 +5,7 @@ INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105BC0__18cSitAndWaitControli);
 #ifdef SKIP_ASM
 void cSitAndWaitControl::func_00105BC0(int arg)
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown1C->CurrentAIState == 4) {
         if (Unknown38 >= 0) {
             (game->Views + Unknown38)->Unknown10->func_00175DE0("RaceStarted2", 0);

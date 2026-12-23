@@ -135,11 +135,11 @@ public:
 class cCamControl;
 class cDebugMenu;
 
-class cAIUnknown730 : public cGameState, public cGameModule {
+class cGame : public cGameState, public cGameModule {
 public:
-    cAIUnknown730();
+    cGame();
     void Init(); // from the name cGame__Init
-    virtual ~cAIUnknown730();
+    virtual ~cGame();
     virtual void unknownSlot1();
     virtual int unknownSlot2();
     virtual int unknownSlot3();

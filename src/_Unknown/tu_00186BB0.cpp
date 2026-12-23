@@ -20,7 +20,7 @@ extern int D_0032DE8C; // D_0032B390.Roster.Unknown320
 extern char D_00337DE8[]; // the caption of the debug menu's second line
 
 void bxLogPrint(char* format, ...);
-void func_00180350(cAIUnknown730* game);
+void func_00180350(cGame* game);
 
 static const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
     { "FullScreen", 0 },

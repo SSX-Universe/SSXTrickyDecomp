@@ -382,7 +382,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
 {
     tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
     viewport->Projection = PROJECTION_PERSPECTIVE;
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game && game->Unknown1C->CurrentAIState == AIS_PreRace) {
         nearZ = nearZ < 100.0f ? 100.0f : nearZ;
     } else if (D_00337C58->Unknown734) {

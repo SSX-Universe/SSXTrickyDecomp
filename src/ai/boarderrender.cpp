@@ -931,7 +931,7 @@ void cAIUnknown3E0::func_001350C0(cBoarder* boarder)
     Unknown4B60.func_001311B0(boarder);
     Unknown99B0.func_0012E6E8(boarder);
     UnknownB600.func_0012F4C0(boarder);
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
         Unknown8020.func_00132648(boarder);
     }
@@ -947,7 +947,7 @@ void cAIUnknown3E0::func_00135170()
     Unknown4B60.func_00132308();
     Unknown99B0.func_0012E918();
     UnknownB600.func_0012FB40();
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
         Unknown8020.func_001331A8();
     }

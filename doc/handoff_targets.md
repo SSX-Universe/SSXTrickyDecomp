@@ -687,13 +687,13 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_001F8C98` | `cUnknown1F8C98::func_001F9F38` | 98.2% |
 | `_Unknown/tu_00198810` | `cAnimObjectNode::cAnimObjectNode(int, int, tInstanceRecord *, tAnimObjectData *, int, int)` | 98.2% |
 | `fe/fe3dwidgets` | `cFE3DProgressBar::unknownSlot11` | 98.2% |
-| `_Unknown/tu_0017E0F8` | `func_00180B58(cAIUnknown730*)` | 98.1% |
+| `_Unknown/tu_0017E0F8` | `func_00180B58(cGame*)` | 98.1% |
 | `ui/overlayman` | `cScreenOverlay::func_001A87A0(int)` | 98.1% |
 | `ai/boarderrender` | `cBoarderHandler::func_001364D0` | 98.1% |
 | `main/gamedata` | `tAIUnknownTable::func_00165CF0` | 98.1% |
 | `sound/banksys` | `cBankSys::SFX_End` | 98.1% |
 | `ui/mockupeditor` | `cUnknown1D42F0::func_001D47F0` | 98.1% |
-| `_Unknown/tu_0017E0F8` | `cAIUnknown730::Init` | 98.1% |
+| `_Unknown/tu_0017E0F8` | `cGame::Init` | 98.1% |
 | `ui/replayoverlay` | `cReplayOverlay::func_001EF990(int)` | 98.0% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::func_002AE098(int, int)` | 98.0% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::func_002AE230(int, int)` | 98.0% |
@@ -800,4 +800,4 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `lib/spch/spchpick` | `iSPCH_SentenceLength` | 95.2% |
 | `main/gamedata` | `tAIUnknownTable::func_001635B8(int, int, int)` | 95.1% |
 | `ai/boarderrender` | `cAIUnknown3E4::func_00133940(cBoarder *)` | 95.0% |
-| `_Unknown/tu_0017E0F8` | `cAIUnknown730::unknownSlot6` | 95.0% |
+| `_Unknown/tu_0017E0F8` | `cGame::unknownSlot6` | 95.0% |

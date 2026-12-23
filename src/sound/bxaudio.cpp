@@ -229,7 +229,7 @@ extern int D_0032CA00; // whether sounds are placed around the listener
 // Gives the sound its direction as its view's camera hears it, and returns the square of its distance in metres.
 float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts)
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game == 0) {
         return 1.0f;
     }
@@ -289,7 +289,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
     if (replay || viewport == -1) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
             if (replay) {
-                cAIUnknown730* game = D_00337C58->Unknown730;
+                cGame* game = D_00337C58->Unknown730;
                 if (game->Unknown40->func_00193CE0(game->func_001814A8(i))) {
                     return D_00337C58->Unknown730->func_001814A8(i);
                 }
@@ -3124,7 +3124,7 @@ INCLUDE_ASM("sound/bxaudio", GetNumViews__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::GetNumViews()
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game) {
         return game->Unknown298;
     }

@@ -50,7 +50,7 @@ INCLUDE_ASM("render/bxps2tex", func_001C0DA8__10cPS2TexMan);
 // by L (the second), with four fraction bits.
 void cPS2TexMan::func_001C0DA8()
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game && game->Unknown2C && game->Unknown2C->Unknown68) {
         float scale;
         Unknown00 = 0;
@@ -906,7 +906,7 @@ void cPS2TexMan::func_001C3348()
         Textures[i].Unknown58 = Textures[i].Unknown58 * 0.8f;
     }
     bool changed = false;
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game && game->Unknown2C) {
         int mode = game->Unknown298;
         if (Unknown78 != mode) {
@@ -1705,7 +1705,7 @@ unsigned long* cPS2DrawStateMan::func_001C4FE0(unsigned long*& chain)
             *chain++ = 0;
         }
     }
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     if (game && game->unknownSlot3()) {
         texMan->func_001C3818(D_00337C58->Unknown30->Textures[28], 1, chain);
     }

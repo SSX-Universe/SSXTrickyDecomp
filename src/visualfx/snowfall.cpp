@@ -204,7 +204,7 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
         float half = CellSize * 0.5f;
         t4Vector corner = centre - t4Vector(half, half, half, 0.0f);
         tSnowBoxData* cell = &Cells[wrapIndex(x, 2)][wrapIndex(y, 2)][wrapIndex(z, 2)];
-        cAIUnknown730* game = D_00337C58->Unknown730;
+        cGame* game = D_00337C58->Unknown730;
         tGameView* view = &game->Views[game->CurrentView];
         float distance = ~(corner - view->View.Position);
         float limit = CellSize * 7.0f;

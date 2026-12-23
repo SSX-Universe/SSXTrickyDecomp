@@ -443,7 +443,7 @@ INCLUDE_ASM("ui/overlayman", func_001A7F40__14cScreenOverlay);
 void cScreenOverlay::func_001A7F40()
 {
     if (Flags != 0) {
-        cAIUnknown730* game = D_00337C58->Unknown730;
+        cGame* game = D_00337C58->Unknown730;
         int view = game->CurrentView;
         if (Flags == 0xFFFFFFFF) {
             if (view == game->Unknown298 - 1) {
@@ -466,7 +466,7 @@ INCLUDE_ASM("ui/overlayman", func_001A8110__14cScreenOverlay);
 void cScreenOverlay::func_001A8110()
 {
     if (Flags != 0) {
-        cAIUnknown730* game = D_00337C58->Unknown730;
+        cGame* game = D_00337C58->Unknown730;
         int view = game->CurrentView;
         if (Flags == 0xFFFFFFFF) {
             if (view == game->Unknown298 - 1) {
@@ -2531,7 +2531,7 @@ void cPopFinishOverlay::func_001C0058()
     if (!Entries[view].Unknown00) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A *= Entries[view].Unknown38;
-        cAIUnknown730* game = D_00337C58->Unknown730;
+        cGame* game = D_00337C58->Unknown730;
         cBoarder* boarder = reinterpret_cast<cBoarder*>(game->Views[game->CurrentView].Unknown14);
         Unknown08->func_0019D770(2.1f, 320.0f, 225.0f, appText(boarder->Unknown418 > 0 ? 0xE43 : 0xE5B));
     } else if (Entries[view].Unknown14[0]) {
@@ -2570,7 +2570,7 @@ INCLUDE_ASM("ui/overlayman", func_001C0060__17cBlackFadeOverlay);
 // Darkens or lightens the view while its rider asks for it, in a replay only for the riders the replay has.
 void cBlackFadeOverlay::func_001C0060()
 {
-    cAIUnknown730* game = D_00337C58->Unknown730;
+    cGame* game = D_00337C58->Unknown730;
     tGameView& view = game->Views[game->CurrentView];
     cBoarder* rider = reinterpret_cast<cBoarder*>(view.Unknown14);
     if (rider->Unknown44C > 0.0f) {
