@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "eventpath.h"
+#endif
 #include "common.h"
 #ifdef SKIP_ASM
 #include "path/pathsys.h"
@@ -48,12 +51,6 @@ static const t3Vector D_003CDF78 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00196990", getBaseDistanceLeft__C10cEventPath);
-#ifdef SKIP_ASM
-float cEventPath::getBaseDistanceLeft() const
-{
-    return Unknown38;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00196990", D_0038AC10);
 
