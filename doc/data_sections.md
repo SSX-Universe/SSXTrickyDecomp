@@ -102,11 +102,9 @@ Things the second round (2026-12-24) added to the steps:
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
   unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
-- **The checks pair `%hi`/`%lo` wrongly** (`tools/check_bytes.py`, `check_addresses.py`) when a function takes the
-  addresses of two of its own file's variables with both `lui`s first: once both are defined in the unit, the
-  relocations are against `.data`, and a match is reported as lost or an address as wrong. The link is right. Two
-  pieces stop short for this until the tools are fixed: `snd/ps2/snddrv`'s before its effect settings (0x358B80),
-  and `render/font`'s starts at `D_00338000`, leaving `D_00337FFC` (also font's) in asm.
+- **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
+  piece is whole. `D_00337FFC` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
+  can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
 - **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
   `D_00348DF8`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
 
