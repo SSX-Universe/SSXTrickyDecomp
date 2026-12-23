@@ -11,16 +11,16 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,542 | 86.52% |
-| Partial | 253 | 2.90% |
-| Not started | 922 | 10.58% |
+| Matching | 7,710 | 88.45% |
+| Partial | 255 | 2.93% |
+| Not started | 752 | 8.63% |
 | **Total** | **8,717** | |
 
 Of the matching functions, 430 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 73 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 1 of the matching functions (8 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 170 of the matching functions (9,240 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
-Code matched: 1,548,280 of 2,065,800 bytes (74.95%).
+Code matched: 1,557,448 of 2,065,800 bytes (75.39%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -42,18 +42,19 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `render/ps2graphicsman` |  | 196 | 9 | 4 | 209 |
 | `util/menu` |  | 201 | 3 | 1 | 205 |
 | `replay/replay` |  | 165 | 2 | 1 | 168 |
+| `fe/fe3dstates_title` | descriptive | 150 | 7 | 0 | 157 |
+| `fe/fe3dstates_character` | descriptive | 145 | 5 | 1 | 151 |
+| `fe/fe3dstate` | descriptive | 134 | 4 | 0 | 138 |
 | `main/memcard` |  | 133 | 1 | 0 | 134 |
-| `fe/fe3dstates_title` | descriptive | 111 | 7 | 39 | 157 |
 | `main/courseresolve_common` | descriptive | 113 | 0 | 1 | 114 |
 | `ui/uidef` |  | 110 | 1 | 9 | 120 |
 | `main/loadmodules` | descriptive | 102 | 3 | 1 | 106 |
-| `fe/fe3dstates_character` | descriptive | 101 | 3 | 47 | 151 |
-| `fe/fe3dstate` | descriptive | 99 | 4 | 35 | 138 |
 | `main/lessonman` | descriptive | 97 | 2 | 0 | 99 |
 | `main/gamedata` | descriptive | 89 | 5 | 0 | 94 |
 | `_Unknown/tu_0022E6A8` | placeholder | 93 | 0 | 0 | 93 |
+| `fe/fe3dstates_options` | descriptive | 86 | 5 | 0 | 91 |
+| `fe/fe3dmenu` | descriptive | 88 | 1 | 0 | 89 |
 | `util/bxps2memcard` |  | 83 | 2 | 0 | 85 |
-| `fe/fe3dmenu` | descriptive | 77 | 1 | 11 | 89 |
 | `sound/musicsys` |  | 75 | 0 | 0 | 75 |
 | `fe/fe3danim` | descriptive | 74 | 0 | 1 | 75 |
 | `bx/bxobjnode` | descriptive | 70 | 0 | 0 | 70 |
@@ -70,7 +71,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0023B520` | placeholder | 54 | 1 | 2 | 57 |
 | `_Unknown/tu_00198810` | placeholder | 52 | 1 | 2 | 55 |
 | `object/counternode` |  | 53 | 0 | 0 | 53 |
-| `fe/fe3dstates_options` | descriptive | 47 | 5 | 39 | 91 |
 | `render/bxps2tex` |  | 46 | 2 | 0 | 48 |
 | `_Unknown/tu_0017B748` | placeholder | 46 | 1 | 0 | 47 |
 | `sound/bankmonitor` |  | 47 | 0 | 0 | 47 |
@@ -5235,7 +5235,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dmenu` (descriptive)
 
-77 matching, 1 partial, 11 not started (89 total)
+88 matching, 1 partial, 0 not started (89 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5293,12 +5293,23 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DMenu::func_0026F990(int)` | Matching | 100.00% | 32 |
 | `cFE3DMenu::func_0026F9B0(int, char)` | Matching | 100.00% | 16 |
 | `cFE3DMenu::func_0026F9C0(int)` | Matching | 100.00% | 16 |
+| `func_0026FA70` | Matching (inline copy) | 100.00% | 48 |
 | `func_0026FAA0` | Matching | 100.00% | 80 |
+| `func_0026FAF0` | Matching (inline copy) | 100.00% | 8 |
+| `func_0026FB80` | Matching (inline copy) | 100.00% | 48 |
 | `func_0026FBB0` | Matching | 100.00% | 80 |
+| `func_0026FC00` | Matching (inline copy) | 100.00% | 8 |
+| `func_0026FC08` | Matching (inline copy) | 100.00% | 8 |
+| `func_0026FC10` | Matching (inline copy) | 100.00% | 48 |
 | `func_0026FC40` | Matching | 100.00% | 80 |
+| `func_0026FC90` | Matching (inline copy) | 100.00% | 8 |
+| `func_0026FC98` | Matching (inline copy) | 100.00% | 48 |
 | `func_0026FCC8` | Matching | 100.00% | 80 |
+| `func_0026FD18` | Matching (inline copy) | 100.00% | 8 |
+| `func_0026FD20` | Matching (inline copy) | 100.00% | 40 |
 | `func_0026FD48` | Matching | 100.00% | 64 |
-| `func_0026FD88(void*)` | Matching | 100.00% | 64 |
+| `func_0026FD88(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `func_0026FDC8` | Matching (inline copy) | 100.00% | 56 |
 | `func_0026FE00` | Matching | 100.00% | 80 |
 | `cListFE3DWMenuFormatOp::onListNode(cListNode *)` | Matching | 100.00% | 464 |
 | `cListFE3DSetActiveDefaultStartDataOp::onListNode(cListNode *)` | Matching | 100.00% | 48 |
@@ -5386,7 +5397,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstate` (descriptive)
 
-99 matching, 4 partial, 35 not started (138 total)
+134 matching, 4 partial, 0 not started (138 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5437,8 +5448,24 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWTextEntry::func_00275DB8` | Matching | 100.00% | 8 |
 | `cFE3DTextIcon::func_00275DC0` | Matching | 100.00% | 8 |
 | `cFE3DWTextEntry::func_00275DC0` | Matching | 100.00% | 8 |
+| `func_00275E30` | Matching (inline copy) | 100.00% | 8 |
+| `func_00275E38` | Matching (inline copy) | 100.00% | 80 |
+| `func_00275E88` | Matching (inline copy) | 100.00% | 80 |
+| `func_00275ED8` | Matching (inline copy) | 100.00% | 80 |
+| `func_00275F28` | Matching (inline copy) | 100.00% | 96 |
+| `func_00275F88` | Matching (inline copy) | 100.00% | 96 |
+| `func_00275FE8` | Matching (inline copy) | 100.00% | 200 |
+| `func_002760B0` | Matching (inline copy) | 100.00% | 216 |
+| `func_00276188` | Matching (inline copy) | 100.00% | 56 |
+| `func_002761C0` | Matching (inline copy) | 100.00% | 48 |
+| `func_002761F0` | Matching (inline copy) | 100.00% | 120 |
+| `func_00276268` | Matching (inline copy) | 100.00% | 120 |
 | `cFE3DWGroup::func_002762E0(cListNode *)` | Matching | 100.00% | 8 |
+| `func_002762E8` | Matching (inline copy) | 100.00% | 80 |
 | `func_00276338` | Matching | 100.00% | 80 |
+| `func_00276388` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276390` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276398` | Matching (inline copy) | 100.00% | 8 |
 | `cFE3DState::func_002763A0(cFE3DWidget *)` | Matching | 100.00% | 8 |
 | `cFE3DState::func_002763A8(cFE3DWidget *)` | Matching | 100.00% | 8 |
 | `cFE3DState::func_002763B0(int const *)` | Matching | 100.00% | 8 |
@@ -5476,15 +5503,34 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DState::func_002764B8` | Matching | 100.00% | 16 |
 | `cFE3DState::func_002764C8` | Matching | 100.00% | 16 |
 | `cFE3DState::func_002764D8` | Matching | 100.00% | 8 |
+| `func_00276530` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276538` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276540` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276548` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276550` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276558` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276560` | Matching (inline copy) | 100.00% | 8 |
+| `func_00276568` | Matching (inline copy) | 100.00% | 40 |
+| `func_00276590` | Matching (inline copy) | 100.00% | 64 |
+| `func_002765D0` | Matching (inline copy) | 100.00% | 232 |
 | `func_002766B8` | Matching | 100.00% | 80 |
+| `func_00276708` | Matching (inline copy) | 100.00% | 64 |
 | `func_00276748` | Matching | 100.00% | 80 |
+| `func_00276798` | Matching (inline copy) | 100.00% | 48 |
 | `func_002767C8` | Matching | 100.00% | 80 |
+| `func_00276818` | Matching (inline copy) | 100.00% | 48 |
 | `func_00276848` | Matching | 100.00% | 80 |
+| `func_00276898` | Matching (inline copy) | 100.00% | 48 |
 | `func_002768C8` | Matching | 100.00% | 80 |
+| `func_00276918` | Matching (inline copy) | 100.00% | 48 |
 | `func_00276948` | Matching | 100.00% | 80 |
+| `func_00276998` | Matching (inline copy) | 100.00% | 56 |
 | `func_002769D0` | Matching | 100.00% | 80 |
+| `func_00276A20` | Matching (inline copy) | 100.00% | 48 |
 | `func_00276A50` | Matching | 100.00% | 80 |
+| `func_00276AA0` | Matching (inline copy) | 100.00% | 48 |
 | `func_00276AD0` | Matching | 100.00% | 80 |
+| `func_00276B20` | Matching (inline copy) | 100.00% | 56 |
 | `func_00276B58` | Matching | 100.00% | 80 |
 | `func_00276BA8` | Matching | 100.00% | 64 |
 | `cFE3DTextIcon::unknownSlot19` | Matching | 100.00% | 8 |
@@ -5562,7 +5608,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_character` (descriptive)
 
-101 matching, 3 partial, 47 not started (151 total)
+145 matching, 5 partial, 1 not started (151 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5651,29 +5697,75 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateRiderProfile::func_00284F60` | Matching | 100.00% | 720 |
 | `cFE3DStateCustomBoard::func_0028D668(cFE3DWidget *)` | Matching | 100.00% | 856 |
 | `cFE3DStateCustomBody::func_0028DE90(cFE3DWidget *)` | Matching | 100.00% | 200 |
+| `func_0028E000` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E008` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E010` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E018` | Matching (inline copy) | 100.00% | 8 |
 | `cFE3DTextIcon::func_0028E020(int, float, float)` | Matching | 100.00% | 8 |
+| `func_0028E028` | Matching (inline copy) | 100.00% | 24 |
 | `func_0028E040` | Matching | 100.00% | 80 |
+| `func_0028E090` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E098` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E0A0` | Matching (inline copy) | 100.00% | 24 |
 | `func_0028E0B8` | Matching | 100.00% | 80 |
 | `cFE3DStateTrickBook::func_0028E358` | Matching | 100.00% | 8 |
+| `func_0028E638` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028E640` | Matching (inline copy) | 100.00% | 80 |
+| `func_0028E690` | Matching (inline copy) | 100.00% | 80 |
+| `func_0028E6E0` | Matching (inline copy) | 100.00% | 80 |
+| `func_0028E730` | Matching (inline copy) | 100.00% | 96 |
+| `func_0028E790` | Matching (inline copy) | 100.00% | 96 |
+| `func_0028E7F0` | Matching (inline copy) | 100.00% | 200 |
+| `func_0028E8B8` | Matching (inline copy) | 100.00% | 216 |
+| `func_0028E990` | Matching (inline copy) | 100.00% | 56 |
+| `func_0028E9C8` | Matching (inline copy) | 100.00% | 48 |
+| `func_0028E9F8` | Matching (inline copy) | 100.00% | 120 |
+| `func_0028EA70` | Matching (inline copy) | 100.00% | 120 |
+| `func_0028EAE8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EAF0` | Matching (inline copy) | 100.00% | 80 |
 | `func_0028EB40` | Matching | 100.00% | 80 |
+| `func_0028EB90` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EB98` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBA0` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBA8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBB0` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBB8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBC0` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBC8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBD0` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBD8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0028EBE0` | Matching (inline copy) | 100.00% | 40 |
+| `func_0028EC08` | Matching (inline copy) | 100.00% | 64 |
+| `func_0028EC48` | Matching (inline copy) | 100.00% | 232 |
 | `func_0028ED30` | Matching | 100.00% | 80 |
+| `func_0028ED80` | Matching (inline copy) | 100.00% | 64 |
 | `func_0028EDC0` | Matching | 100.00% | 80 |
+| `func_0028EE10` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028EE40` | Matching | 100.00% | 80 |
+| `func_0028EE90` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028EEC0` | Matching | 100.00% | 80 |
+| `func_0028EF10` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028EF40` | Matching | 100.00% | 80 |
+| `func_0028EF90` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028EFC0` | Matching | 100.00% | 80 |
+| `func_0028F010` | Matching (inline copy) | 100.00% | 56 |
 | `func_0028F048` | Matching | 100.00% | 80 |
+| `func_0028F098` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028F0C8` | Matching | 100.00% | 80 |
+| `func_0028F118` | Matching (inline copy) | 100.00% | 48 |
 | `func_0028F148` | Matching | 100.00% | 80 |
+| `func_0028F198` | Matching (inline copy) | 100.00% | 56 |
 | `func_0028F1D0` | Matching | 100.00% | 80 |
 | `func_0028F220` | Matching | 100.00% | 64 |
 | `cFE3DStateRiderProfile::func_00285230` | Partial | 98.91% | 26424 |
 | `cFE3DStateRiderProfile::func_00274DF0(cFE3DState *)` | Partial | 97.43% | 544 |
+| `cFE3DStateCustomBoard::func_00276460` | Partial | 93.44% | 3392 |
+| `cFE3DStateCharacterSelect::func_00276460` | Partial | 88.36% | 6000 |
 | `cFE3DStateCharacterAccept::func_002764A0` | Partial | 88.06% | 144 |
 
 ### `fe/fe3dstates_options` (descriptive)
 
-47 matching, 5 partial, 39 not started (91 total)
+86 matching, 5 partial, 0 not started (91 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5711,17 +5803,56 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateOptions::func_002A99A0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 688 |
 | `cFE3DStateOptions::func_002A9C50(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 8 |
 | `cFE3DStateOptions::func_002AA998(cListNode *)` | Matching | 100.00% | 280 |
+| `func_002AABC0` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AABC8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AABD0` | Matching (inline copy) | 100.00% | 24 |
 | `func_002AABE8` | Matching | 100.00% | 80 |
+| `func_002AAC38` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AAC40` | Matching (inline copy) | 100.00% | 80 |
+| `func_002AAC90` | Matching (inline copy) | 100.00% | 80 |
+| `func_002AACE0` | Matching (inline copy) | 100.00% | 80 |
+| `func_002AAD30` | Matching (inline copy) | 100.00% | 96 |
+| `func_002AAD90` | Matching (inline copy) | 100.00% | 96 |
+| `func_002AADF0` | Matching (inline copy) | 100.00% | 200 |
+| `func_002AAEB8` | Matching (inline copy) | 100.00% | 216 |
+| `func_002AAF90` | Matching (inline copy) | 100.00% | 56 |
+| `func_002AAFC8` | Matching (inline copy) | 100.00% | 48 |
+| `func_002AAFF8` | Matching (inline copy) | 100.00% | 120 |
+| `func_002AB070` | Matching (inline copy) | 100.00% | 120 |
+| `func_002AB0E8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB0F0` | Matching (inline copy) | 100.00% | 80 |
 | `func_002AB140` | Matching | 100.00% | 80 |
+| `func_002AB190` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB198` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1A0` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1A8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1B0` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1B8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1C0` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1C8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1D0` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1D8` | Matching (inline copy) | 100.00% | 8 |
+| `func_002AB1E0` | Matching (inline copy) | 100.00% | 40 |
+| `func_002AB208` | Matching (inline copy) | 100.00% | 64 |
+| `func_002AB248` | Matching (inline copy) | 100.00% | 232 |
 | `func_002AB330` | Matching | 100.00% | 80 |
+| `func_002AB380` | Matching (inline copy) | 100.00% | 64 |
 | `func_002AB3C0` | Matching | 100.00% | 80 |
+| `func_002AB410` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB440` | Matching | 100.00% | 80 |
+| `func_002AB490` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB4C0` | Matching | 100.00% | 80 |
+| `func_002AB510` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB540` | Matching | 100.00% | 80 |
+| `func_002AB590` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB5C0` | Matching | 100.00% | 80 |
+| `func_002AB610` | Matching (inline copy) | 100.00% | 56 |
 | `func_002AB648` | Matching | 100.00% | 80 |
+| `func_002AB698` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB6C8` | Matching | 100.00% | 80 |
+| `func_002AB718` | Matching (inline copy) | 100.00% | 48 |
 | `func_002AB748` | Matching | 100.00% | 80 |
+| `func_002AB798` | Matching (inline copy) | 100.00% | 56 |
 | `func_002AB7D0` | Matching | 100.00% | 80 |
 | `func_002AB820` | Matching | 100.00% | 64 |
 | `cFE3DStateOptions::func_00276460` | Partial | 99.68% | 2008 |
@@ -5732,7 +5863,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_title` (descriptive)
 
-111 matching, 7 partial, 39 not started (157 total)
+150 matching, 7 partial, 0 not started (157 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5833,18 +5964,57 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateDifficultSel::func_0029B9F8(cListNode *)` | Matching | 100.00% | 88 |
 | `cFE3DStateVenueSel::func_0029BAA0` | Matching | 100.00% | 240 |
 | `cFE3DStateVenueSel::func_0029C010(cFE3DWidget *)` | Matching | 100.00% | 552 |
+| `func_0029D730` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029D738` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029D740` | Matching (inline copy) | 100.00% | 24 |
 | `func_0029D758` | Matching | 100.00% | 80 |
 | `cFE3DStateUserName::func_0029D7A8(int)` | Matching | 100.00% | 8 |
+| `func_0029DCF8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029DD00` | Matching (inline copy) | 100.00% | 80 |
+| `func_0029DD50` | Matching (inline copy) | 100.00% | 80 |
+| `func_0029DDA0` | Matching (inline copy) | 100.00% | 80 |
+| `func_0029DDF0` | Matching (inline copy) | 100.00% | 96 |
+| `func_0029DE50` | Matching (inline copy) | 100.00% | 96 |
+| `func_0029DEB0` | Matching (inline copy) | 100.00% | 200 |
+| `func_0029DF78` | Matching (inline copy) | 100.00% | 216 |
+| `func_0029E050` | Matching (inline copy) | 100.00% | 56 |
+| `func_0029E088` | Matching (inline copy) | 100.00% | 48 |
+| `func_0029E0B8` | Matching (inline copy) | 100.00% | 120 |
+| `func_0029E130` | Matching (inline copy) | 100.00% | 120 |
+| `func_0029E1A8` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E1B0` | Matching (inline copy) | 100.00% | 80 |
 | `func_0029E200` | Matching | 100.00% | 80 |
+| `func_0029E250` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E258` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E260` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E268` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E270` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E278` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E280` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E288` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E290` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E298` | Matching (inline copy) | 100.00% | 8 |
+| `func_0029E2A0` | Matching (inline copy) | 100.00% | 40 |
+| `func_0029E2C8` | Matching (inline copy) | 100.00% | 64 |
+| `func_0029E308` | Matching (inline copy) | 100.00% | 232 |
 | `func_0029E3F0` | Matching | 100.00% | 80 |
+| `func_0029E440` | Matching (inline copy) | 100.00% | 64 |
 | `func_0029E480` | Matching | 100.00% | 80 |
+| `func_0029E4D0` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E500` | Matching | 100.00% | 80 |
+| `func_0029E550` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E580` | Matching | 100.00% | 80 |
+| `func_0029E5D0` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E600` | Matching | 100.00% | 80 |
+| `func_0029E650` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E680` | Matching | 100.00% | 80 |
+| `func_0029E6D0` | Matching (inline copy) | 100.00% | 56 |
 | `func_0029E708` | Matching | 100.00% | 80 |
+| `func_0029E758` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E788` | Matching | 100.00% | 80 |
+| `func_0029E7D8` | Matching (inline copy) | 100.00% | 48 |
 | `func_0029E808` | Matching | 100.00% | 80 |
+| `func_0029E858` | Matching (inline copy) | 100.00% | 56 |
 | `func_0029E890` | Matching | 100.00% | 80 |
 | `func_0029E8E0` | Matching | 100.00% | 64 |
 | `cFE3DStateDVDContent::func_00297178` | Partial | 99.86% | 3624 |
