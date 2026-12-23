@@ -1,6 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "fe/fe3dstate.h"
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
 
 struct tDialogData {
@@ -220,9 +222,34 @@ void cFE3DWGroup::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268FF0);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot11__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot11()
+{
+    if (Unknown14) {
+        int saved = D_00337C58->Unknown724->func_001E9448();
+        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        cListFE3DRenderTextOp op;
+        List.traverseFlat(&op);
+        D_00337C58->Unknown724->func_001E9458(saved);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002690B8);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DWGroupi);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        int saved = D_00337C58->Unknown724->func_001E9448();
+        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        cListFE3DRenderOp op;
+        op.Unknown4 = value;
+        List.traverseFlat(&op);
+        D_00337C58->Unknown724->func_001E9458(saved);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot39__11cFE3DWGroup);
 #ifdef SKIP_ASM
