@@ -44,6 +44,7 @@ public:
     cPostAI(int bucket);
     virtual ~cPostAI();
     virtual void update();
+    void func_001147F8();
 };
 
 // The names of Tricky's AI states, taken from the strings forceAIState stores.
@@ -735,7 +736,8 @@ public:
     /* 0x14 */ cAIWorld* Unknown14;
     /* 0x18 */ char Unknown18[4];
     /* 0x1C */ cAI* Unknown1C; // the AI manager
-    /* 0x20 */ char Unknown20[0xC];
+    /* 0x20 */ cPostAI* Unknown20;
+    /* 0x24 */ char Unknown24[8];
     /* 0x2C */ cAIUnknown2C* Unknown2C;
     /* 0x30 */ cAIUnknown30* Unknown30;
     /* 0x34 */ cLessonMan* LessonMan;
@@ -811,7 +813,6 @@ public:
     /* 0x14 */ char Unknown14[8];
 };
 extern tAIUnknownRecord D_00332F28[];
-void func_001147F8();
 extern int D_0032DE8C; // the current mode number (0-9)
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
@@ -850,6 +851,7 @@ public:
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {
 public:
+    void func_001128B8();
     cAI(int bucket);
     virtual ~cAI();
     virtual void update();

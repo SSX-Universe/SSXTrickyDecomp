@@ -145,9 +145,9 @@ int func_001786C0()
 
 INCLUDE_ASM("camera/camcontrol", func_001786D0__Fi);
 
-INCLUDE_ASM("camera/camcontrol", func_00178968);
+INCLUDE_ASM("camera/camcontrol", func_00178968__FPfT0T0T0Pi);
 
-INCLUDE_ASM("camera/camcontrol", func_00178A28);
+INCLUDE_ASM("camera/camcontrol", func_00178A28__Fiiffff);
 
 INCLUDE_ASM("camera/camcontrol", func_00178BE8);
 

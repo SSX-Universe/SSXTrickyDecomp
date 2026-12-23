@@ -25,6 +25,7 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
 
+    void func_00115DF0(); // clears both arrays
     void func_001162C0();
     void func_001162F8();
     void func_001163A0();

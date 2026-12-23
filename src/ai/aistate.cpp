@@ -301,9 +301,9 @@ void cPostAI::update()
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_001147F8__Fv);
+INCLUDE_ASM("ai/aistate", func_001147F8__7cPostAI);
 #ifdef SKIP_ASM
-void func_001147F8()
+void cPostAI::func_001147F8()
 {
     int i = 0;
     if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {

@@ -29,16 +29,9 @@ void func_0023D5C0(cBxReplayFrame* data);
 void func_001785C0(int a, int b);
 void func_001786D0(int value);
 void func_00174C30();
-// Not named yet, so these are declared here with a plain guess at their parameters: the camera's saved offsets
-// and rider, the riders' and the world's refresh, and the member of the object at game+0x20.
+// The camera's saved offsets and rider.
 void func_00178968(float* a, float* b, float* c, float* d, int* rider);
 void func_00178A28(int rider, int arg, float a, float b, float c, float d);
-void func_001128B8(cAI* ai);
-void func_00115DF0(cAIWorld* world);
-void func_001147F8(void* object);
-
-// The object at game+0x20 (its type is not known).
-static inline void* gameUnknown20() { return *reinterpret_cast<void**>(D_00337C58->Unknown730->Unknown20); }
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
@@ -337,7 +330,7 @@ void cReplay::func_00190878(int arg)
         restoreFrame(Unknown14);
         D_00337C58->Unknown730->Unknown38->func_001A7860(7, -1);
         D_00337C58->Unknown730->Unknown38->func_001A7860(4, -1);
-        func_001128B8(D_00337C58->Unknown730->Unknown1C);
+        D_00337C58->Unknown730->Unknown1C->func_001128B8();
         if (AutoReplay && Unknown391C) {
             int index = Unknown38EC.func_00195428()->Unknown18;
             cBoarder* rider = 0;
@@ -357,7 +350,7 @@ void cReplay::func_00190878(int arg)
         if (Unknown391C) {
             func_00174C30();
         }
-        func_001147F8(gameUnknown20());
+        D_00337C58->Unknown730->Unknown20->func_001147F8();
         return;
     }
     if (!(Unknown34 < Unknown30)) {
@@ -404,7 +397,7 @@ void cReplay::func_00190878(int arg)
         func_00190C28();
     }
     if (Unknown34 % 60 == 0) {
-        func_001147F8(gameUnknown20());
+        D_00337C58->Unknown730->Unknown20->func_001147F8();
     } else if (Unknown34 % 10 == 0) {
         D_00337C58->Unknown730->Unknown30->func_0014FE18();
         D_00337C58->Unknown730->Unknown30->func_00150428();
@@ -718,7 +711,7 @@ void cReplay::func_00191298()
         gBucketMan.purgeBucket(3);
         gBucketMan.purgeBucket(0xD);
         gBucketMan.purgeBucket(4);
-        func_00115DF0(D_00337C58->Unknown730->Unknown14);
+        D_00337C58->Unknown730->Unknown14->func_00115DF0();
         func_00115FE8(D_00337C58->Unknown730->Unknown14);
         func_00190D40();
         State = 12;
@@ -1052,14 +1045,14 @@ void cReplay::func_00191BE0()
             restoreFrame(Unknown1C);
         }
         if (EndReplay) {
-            func_001147F8(gameUnknown20());
+            D_00337C58->Unknown730->Unknown20->func_001147F8();
             State = 13;
         } else {
             if (Unknown1C) {
                 func_0018EFA0(Unknown1C);
                 Unknown1C = 0;
             }
-            func_001147F8(gameUnknown20());
+            D_00337C58->Unknown730->Unknown20->func_001147F8();
             State = 0;
         }
     }
