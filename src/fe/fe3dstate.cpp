@@ -57,11 +57,10 @@ cListNode* cFE3DState::func_00271848(int id)
 
 INCLUDE_ASM("fe/fe3dstate", func_00271868__10cFE3DStatec);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
 int cFE3DState::func_00271868(char bit)
 {
     int mask = 1 << bit;
-    return (Unknown2D & mask) != 0;
+    return (static_cast<unsigned char>(Unknown2D) & mask) != 0;
 }
 #endif
 
@@ -297,7 +296,12 @@ void cFE3DState::func_00274C78()
 
 INCLUDE_ASM("fe/fe3dstate", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// 80.0%, see doc/problematic_functions.md
+// Indexes the array through an inline returning a reference; retail adds the array's offset before the index.
+inline tFE3DUnknown74*& getEntry(tFE3DUnknown74** entries, int index)
+{
+    return entries[index];
+}
+
 void cFE3DState::func_00274DF0(cFE3DState* other)
 {
     Unknown24 = 0;
@@ -305,8 +309,7 @@ void cFE3DState::func_00274DF0(cFE3DState* other)
     Unknown34->unknownSlot4(1);
     func_002747B0();
     for (int i = 0; i < 2; i++) {
-        tFE3DUnknown74** record = &D_00337C58->Unknown734->Unknown74[i];
-        (*record)->Unknown3C = func_00271868(i);
+        getEntry(D_00337C58->Unknown734->Unknown74, i)->Unknown3C = func_00271868(i);
     }
 }
 #endif
