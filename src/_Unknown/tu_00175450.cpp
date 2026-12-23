@@ -12,6 +12,7 @@ struct tCamModeName {
 #include "camera/camcontrol.h"
 #include "camera/camdirector.h"
 #include "camera/camregion.h"
+#include "object/scriptnode.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "sound/bxaudio.h"
@@ -726,7 +727,20 @@ void cBxCamera::updateScene()
 
 INCLUDE_ASM("_Unknown/tu_00175450", update__9cBxCamera);
 #ifdef SKIP_ASM
-// 95.1%, see doc/problematic_functions.md
+// Descriptive name: whether the rider has finished (Unknown418 is -1 until then). Inlined in retail: with the test
+// written in place, update drops to 98%.
+static inline bool hasFinished(cBoarder* boarder)
+{
+    return boarder->Unknown418 >= 0;
+}
+
+// Descriptive name: whether the replay neither runs from the pad's input nor stands at its end. Inlined in retail:
+// written in place, update drops to 99%.
+static inline bool isReplayIdle(cReplay* replay)
+{
+    return replay->State != kPlaybackInput && !replay->isEndOfPlayback();
+}
+
 // A camera for a mode of the camera.
 extern tCamModeName D_00336608[]; // ends with mode 13
 extern cBxCamera* D_003365F0;
@@ -740,7 +754,7 @@ void cBxCamera::update()
     updateTargets();
     if (UnknownEA8 == 1 && !UnknownEB0) {
         int single = D_00337774;
-        do {
+        while (i < 3) {
             void** file;
             if (i == 0) {
                 file = &D_00336688;
@@ -753,12 +767,12 @@ void cBxCamera::update()
             tCamRegionData* data = static_cast<tCamRegionData*>(getFirstRecord(file, 4));
             while (data) {
                 CamRegion region(data);
-                if ((!single && region.Data->Unknown164 != 0) ||
-                    (single == 1 && Mode == 7 && region.Data->Unknown168 != 0)) {
+                if ((!single && region.isUnknown164() == true) ||
+                    (single == 1 && Mode == 7 && region.isUnknown168() == true)) {
                     int skip = 0;
                     cBoarder* boarder = Unknown4E8[region.Data->Unknown154].Boarder;
                     if (boarder) {
-                        if (region.Data->Unknown16C && boarder->Unknown418 < 0) {
+                        if (region.isUnknown16C() == true && !hasFinished(boarder)) {
                             skip = 1;
                         }
                         if (region.Data->Unknown170 && !boarder->Unknown114) {
@@ -788,14 +802,14 @@ void cBxCamera::update()
                 }
                 data = static_cast<tCamRegionData*>(getNextRecord(file, data, 4));
             }
-        } while (i < 3);
+        }
     }
 
     Unknown010 += 1.0f / 60.0f;
     int running = Unknown034;
     cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
     Unknown01C = 0;
-    if (!replay || (replay->State != kPlaybackInput && !replay->isEndOfPlayback()) || Unknown004) {
+    if (!replay || isReplayIdle(replay) || Unknown004) {
         updateScript();
         updatePath();
         updateScene();

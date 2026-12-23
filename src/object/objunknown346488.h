@@ -6,6 +6,8 @@
 #include "math/eamath.h"
 #include "math/vector.h"
 #include "util/courseresolve.h"
+#include "util/menu.h"
+#include "intersect/tree.h"
 
 // The course data the world nodes read (unnamed global gCourseData): the sky box, models, terrain, script and fog nodes
 // all go through it. Only what decompiled code uses is declared.

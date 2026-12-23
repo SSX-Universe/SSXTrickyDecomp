@@ -2,6 +2,7 @@
 #include "math.h"
 #include "common.h"
 #include "render/bxps2tex.h"
+#include "render/dmautil.h"
 #include "render/ps2bezierman.h"
 #include "string.h"
 #include "sort.h"

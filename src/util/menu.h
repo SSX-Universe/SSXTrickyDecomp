@@ -467,6 +467,8 @@ public:
     /* 0x38 */ cFont* Font; // descriptive name
 };
 
+extern cMenuSys D_00337E08; // the menu system
+
 inline cFont* cMenuItem::getFont() { return Menu->MenuSys->Font; }
 inline cFont* cMenu::getFont() { return MenuSys->Font; }
 

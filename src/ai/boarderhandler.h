@@ -151,7 +151,7 @@ public:
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ float Unknown50;
     /* 0x54 */ float Unknown54;
-    /* 0x58 */ int Unknown58;
+    /* 0x58 */ bool Unknown58;
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;
@@ -316,9 +316,12 @@ public:
 };
 
 // 0x4F0 (motion state 5). Size 0x100.
-// Retail has cWipeoutMotionState as a private base (its type info), but cBoarder::flagEventWipeout and
-// cBXAudio::HandleWipeoutSlide use the state from outside, and how retail lets them isn't known.
-class cWipeOutMotion : virtual public cBoarder, public cWipeoutMotionState {
+// The state is a private base in retail (its type info), and cBoarder::flagEventWipeout and cBXAudio::HandleWipeoutSlide use it
+// from outside. Retail has no copy of an accessor for it, so the two classes are friends here (inferred).
+class cWipeOutMotion : virtual public cBoarder, private cWipeoutMotionState {
+    friend class cBoarder;
+    friend class cBXAudio;
+
 public:
     void gainFocus(int previous);
     void loseFocus(int next);

@@ -19,6 +19,8 @@ struct tOverlayRecord {
     /* 0x18 */ float Unknown18;
 };
 
-void func_001FC178(void* record, float a, float b, float c, float d, int arg);
+// Draw a picture record; the second repeats the picture.
+void func_001FC178(void* record, float x, float y, float width, float height, int flags);
+void func_001FC728(void* record, float x, float y, float width, float height, int flags, float tilesX, float tilesY);
 
 #endif

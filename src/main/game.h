@@ -196,7 +196,7 @@ public:
     bool isPaused();
     bool func_0017F0F8();
     void func_0017F168(int value);
-    void func_0017F1A0(int value);
+    void func_0017F1A0(bool value);
     bool func_0017F190();
     // Descriptive name: makes the camera of every view start anew instead of moving smoothly.
     void restartCameras();
@@ -230,7 +230,7 @@ public:
     float func_00181CB0();
     cAIUnknownView* func_00181CC8();
     cAIUnknownView* func_00181CE0(int index);
-    void func_00181CF0(int value);
+    void func_00181CF0(bool value);
     int getCurrentRenderViewNum();
     // Descriptive name: the rider of a view.
     cBoarder* getViewRider(int index);
@@ -275,7 +275,7 @@ public:
     /* 0x4C */ bool Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ bool Unknown54;
-    /* 0x58 */ int Unknown58; // set once the loading screen has been made
+    /* 0x58 */ bool Unknown58; // set once the loading screen has been made
     /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
     /* 0x68 */ int Unknown68; // the view showLeaderFirst swapped with the first
     /* 0x6C */ int Unknown6C;
@@ -290,7 +290,7 @@ public:
     /* 0x290 */ int CurrentView;
     /* 0x294 */ int Unknown294;
     /* 0x298 */ int Unknown298;
-    /* 0x29C */ int Unknown29C;
+    /* 0x29C */ bool Unknown29C;
     /* 0x2A0 */ cDebugMenu* DebugMenu; // descriptive name
 };
 

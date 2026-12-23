@@ -15,7 +15,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern cMenuSys D_00337E08;
 // Descriptive name: The caption of the debug menu's second line.
 extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
 

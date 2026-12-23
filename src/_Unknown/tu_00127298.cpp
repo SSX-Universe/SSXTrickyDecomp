@@ -2,11 +2,11 @@
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
+#include "_Unknown/tu_00169E38.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 
-extern int kTrickInputs[][3][15][4]; // the tweaks: for each character and board type 15 of them, four words each
 void func_00235298(cBXAudio* audio, cBoarder* rider, float value);
 void func_00235468(cBXAudio* audio, cBoarder* rider);
 

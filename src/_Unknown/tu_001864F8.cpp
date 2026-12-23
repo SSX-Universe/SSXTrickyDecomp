@@ -114,12 +114,6 @@ int cVideoModule::unknownSlot6()
 INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$__12cVideoModulePCci);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot3__12cVideoModule);
-#ifdef SKIP_ASM
-int cVideoModule::unknownSlot3()
-{
-    return Unknown04;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_001864F8", _vt$12cVideoModule);
 

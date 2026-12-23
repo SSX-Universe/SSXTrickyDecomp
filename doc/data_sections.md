@@ -102,11 +102,13 @@ Things the second round (2026-12-24) added to the steps:
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
   unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
-- **The checks pair `%hi`/`%lo` wrongly** (`tools/check_bytes.py`, `check_addresses.py`) when a function takes the
-  addresses of two of its own file's variables with both `lui`s first: once both are defined in the unit, the
-  relocations are against `.data`, and a match is reported as lost or an address as wrong. The link is right. Two
-  pieces stop short for this until the tools are fixed: `snd/ps2/snddrv`'s before its effect settings (0x358B80),
-  and `render/font`'s starts at `gTextCursorTimer`, leaving `gTextCursorVisible` (also font's) in asm.
+- **`tools/check_addresses.py` pairs `%hi`/`%lo` wrongly** when a function takes the addresses of two of its own
+  file's variables with both `lui`s first: once both are defined in the unit, the relocations are against `.data`,
+  and it reports one variable at two addresses. The link is right, and `tools/check_bytes.py` pairs them as the
+  linker does since 1d790624. `snd/ps2/snddrv`'s piece stops before its effect settings (0x358B80) until the other
+  tool does too (`SNDDRV_setupiopfx`, `SNDDRV_startnexttransfer`). `gTextCursorVisible` (read by `render/font`) stays in asm
+  for another reason: it isn't aligned to 8, so it can't start an object's `.data` and belongs to the piece of
+  `D_00337FE8`, which has a constructor.
 - **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
   `gExtVecs`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
 
@@ -180,11 +182,19 @@ operator delete copies of include/gamedelete.h, `__tf` type-info functions, head
 unit's own `.text`, at the place retail has them, vtables are in its `.data`/`.rodata`, and type info objects are
 COMMON. So there is no linkonce placement, load order or `fix_linkonce_rel.py` (the assembler bug it corrects is in
 linkonce sections only). There is no `.lit4` (the game is `-G0`) and no unity file. `_gp` was already set.
-abs_align.py, split_sdata.py and asm_keep.py aren't ported yet: no linked unit needed them.
+abs_align.py and split_sdata.py aren't ported: no linked unit needed them.
+
+**Units with functions that don't match yet** (`tools/asm_keep.py`, SSX 3's without `.lit4` and `$gp`):
+`config/linked_asm_funcs.txt` lists the functions, one `<unit> <function>` per line. In the matching build the unit's compiler
+output has each of them cut out, retail's asm of its INCLUDE_ASM line is assembled apart, and `ld -r` joins the parts in the
+old order. The function's literals stay the compiler's, and its jump tables get retail's words under their `jtbl_` names. Every
+listed function needs C++ that compiles, with as many jump tables as retail's. `obj/current` isn't touched, so objdiff and the
+report still see the partial. Take a line out when its function matches. The game's and EA's
+library units can both use it.
 
 **Switching a unit:**
-1. Every function of the unit is Matching in MATCHING.md (Partials kept as asm, SSX 3's `asm_keep.py`, aren't
-   ported). Not fe/fe3dstates_*, which a decomp worker is editing.
+1. Every function of the unit has C++. One that isn't Matching in MATCHING.md gets a line in
+   `config/linked_asm_funcs.txt`. Not fe/fe3dstates_*, which a decomp worker is editing.
 2. `./configure.py --objects && ninja` (delete `.splache` first, or use `-c`: a run that reuses splat's cache writes
    incomplete `undefined_syms_auto.txt`), then `python3 tools/unit_link_check.py <unit>` (or `--matching` for every
    fully matching unit): it compares the compiled sections with the unit's yaml ranges.
@@ -198,49 +208,49 @@ abs_align.py, split_sdata.py and asm_keep.py aren't ported yet: no linked unit n
    `python3 tools/check_bytes.py <unit>` must be clean. If the SHA-1 differs, the first differing byte's object in
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
-**Linked: 152 units** (116,332 bytes of code, 4,122 bytes of data from the compiler), every one verified by the link
-and check_bytes:
-- the pilot `_Unknown/tu_0022E550` (a jump table), then 35 game units whose sections fit, among them
-  `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928` (0x80) and
-  `bx/bxutil`, whose startup-built 0x30 bytes now come from its compiled C++;
-- `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte `.rodata` padding),
-  `path/pathsys` (its `.rodata` cut out of an unnamed piece, its `.bss`, the startup-built D_003CE238, placed);
-- 113 EA library units (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units) whose sections fit,
-  as their own commit: they need SN's compiler (Wine) or 990721 in the matching build.
+**Linked: 186 units**, every one verified by the link:
+- 58 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
+  (0x80), `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
+  `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
+- two of them keep functions as asm: `_Unknown/tu_0018E850` (1) and `_Unknown/tu_00167208` (2);
+- 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
+  need SN's compiler (Wine) or 990721 in the matching build.
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
+tu_0019E7A0, tu_0019C788, tu_00238DD0. tu_001FF6F0 (with `Update__12cVideoStream` as asm) has retail's code; its `.rodata` row is 8
+bytes longer than the compiled section with its padding.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
 moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.
 
-**Blockers** of the other fully matching units (104 game units; `tools/unit_link_check.py --matching`):
-- **Type-name blocks of header classes.** A class with no key function (all virtuals inline, or only a virtual base,
-  as the ai control classes of ai/boarderhandler.h) makes GCC write its type name and base table into every unit
-  that parses it, used or not, at the end of the unit's `.rodata`. Retail's blocks show which classes had no key
-  function there: every unit including bx/appman.h has `7cAppMan`, `11cLoadModule`, `11cGameModule`,
-  `13cExecutionMan`, so their destructors were inline in retail, where ours are out of line (tu_0017B748 and
-  bx/ps2main define them). Making them inline changes where the destructors are emitted, so it needs a careful
-  pass over those units. The same goes for `13cBoarderCache`, `18SphereTreeBufCache`, `10cErrorMenu`,
-  `14cCourseResolve`. Most `.rodata` size differences are this, and the 0x554-byte block of the ai control classes
-  in ~40 ai units (retail has those blocks too, 86 copies, so the boundaries of those units are also off).
+**Blockers** of the other units:
+- **Type names of header classes.** GCC writes a class's type name and base table at the end of `.rodata` in every unit that
+  sees the class, if the class has no out-of-line virtual function (a pure one doesn't count) and its header has no `#pragma
+  interface`. They stand in the reverse order of the declarations, so retail's show which headers a unit included, and in what
+  order. Done: cExecutionMan, cGameModule, cLoadModule, cAppMan, cBdrLoad, cBoarderCache, SphereTreeBufCache, cErrorMenu,
+  cCourseResolve. Still missing in 30 to 40 units each: cAIStateHandler, cSelectLessonHandler, cReplayEndRaceHandler (all three in
+  ai/aistatehandler.h), cLessonStateHandler, cMemCard, cSoundManager, cTexFlip. Other units include too much or too little:
+  sound/banksys, controller, crowdsys, midisys and speechsys lack only the four names from cBoarderCache to cCourseResolve.
 - **Header literals at the start.** A header inline's string literal ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer
   constructor, "Script") comes first in a unit's `.rodata`, in retail as in our compile. The yaml borders were 8 to
   0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
   `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
   worldinttypes, is in retail as a whole at the new addresses.
-- **Function order.** Retail has some small members after the static initialiser or after the `__tf` functions
-  (path/aipath's getIsResetPath and getPathAttributes, intersect/aifwddiff's two 8-byte cBxCache members): our
-  compile writes them in source order, before. They're probably inline members retail emitted out of line.
+- **Function order.** In about 75 units retail has functions after the static initialiser that our compile writes before it, in
+  source order. GCC writes the inline functions of a header there, when it has to write them at all, so they were inline in
+  retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members
+  of cBXAudio, cMusicSys and the riders. A copy of a header's inline non-virtual function in one unit alone points to `#pragma
+  implementation` there. A linked unit needs the right order; the match count doesn't see it.
 - `.text` size differences (main/courseresolve_common, object/counternode, ai/aistate, intersect/tree, ...): inline
   copies retail has elsewhere or functions of a neighbour, not looked at.
-- Units with Partials (render/fogman, camera/camcontrol and the others the task named) need SSX 3's asm_keep.py
-  first; `D_003625C8` is in `_Unknown/tu_00108378`, blocked by the ai type-name block.
 
-**Next steps** (where the first stage B round stopped, merged with main 02cbeab):
-1. The header type-name pass above (inline destructors of cAppMan, cGameModule, cExecutionMan, cLoadModule; the ai
-   control classes), unit by unit with tools/check_func.py, then `tools/unit_link_check.py --matching` again.
-2. `tools/unit_link_carve.py` on the units whose compiled `.rodata` retail holds at a known place in a neighbour's or
-   an unnamed piece; move the boundary (dotted entry, INCLUDE_RODATA lines for labels splat doesn't migrate).
-3. Port asm_keep.py (Partials kept as asm) for render/fogman, camera/camcontrol and the other near-complete units.
-4. Port SSX 3's data_reloc_check.py or extend tools/check_bytes.py to the linked objects' data relocations.
+**Next steps:**
+1. The functions after the static initialiser, unit by unit: inline in the header, then `tools/check_func.py --unit`.
+2. The type names that are left, and the includes of the units that differ.
+3. `tools/unit_link_check.py --matching` after each round. A unit with partials: a line per function in
+   `config/linked_asm_funcs.txt`, then the steps above.
+
+`tools/check_addresses.py` compares every relocated address of the matching functions with retail's, which is what SSX 3's
+data_reloc_check.py does.
 
 ## Next
 

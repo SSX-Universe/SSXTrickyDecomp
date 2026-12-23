@@ -1,12 +1,11 @@
 #include "common.h"
 #include "math/eamath.h"
 #include "render/unknown337fe8.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "_Unknown/tu_00196128.h"
 #include "realmem.h"
 #include "ui/overlayman_callees.h"
 #include "string.h"
-
-int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 
 // Adds src to the end of dest (a 16-bit strcat).
 void appendText(unsigned short* dest, const unsigned short* src);

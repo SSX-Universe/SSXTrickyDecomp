@@ -40,8 +40,8 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
     Unknown50 = 0;
     Unknown54 = 0;
     Unknown7C8 = 0;
-    Unknown7C0 = 1;
-    Unknown7C4 = 1;
+    Unknown7C0 = true;
+    Unknown7C4 = true;
     Unknown5C = new ("Title Font", 0) cFont(0);
     Unknown60 = new ("Menu Font", 0) cFont(0);
 }
@@ -329,13 +329,13 @@ INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2B0__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::func_0017C2B0()
 {
-    Unknown7C4 ^= 1;
+    Unknown7C4 = !Unknown7C4;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C0__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C2C0()
+bool cApplication::func_0017C2C0()
 {
     return Unknown7C4;
 }
@@ -345,13 +345,13 @@ INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C8__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::func_0017C2C8()
 {
-    Unknown7C0 ^= 1;
+    Unknown7C0 = !Unknown7C0;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2D8__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C2D8()
+bool cApplication::func_0017C2D8()
 {
     return Unknown7C0;
 }

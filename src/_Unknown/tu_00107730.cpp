@@ -113,7 +113,7 @@ INCLUDE_ASM("_Unknown/tu_00107730", changeFakie__17cRailSlideControl);
 #ifdef SKIP_ASM
 void cRailSlideControl::changeFakie()
 {
-    Unknown1B4 ^= 1;
+    Unknown1B4 = !Unknown1B4;
     rotateOrientation(Unknown1A0, 3.1415927f);
     cBoarder* rider = this;
     rider->Lean.X = -rider->Lean.X;
