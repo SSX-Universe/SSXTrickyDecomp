@@ -2,19 +2,18 @@
 #include "filesys_internal.h"
 
 #ifdef SKIP_ASM
-// A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24.
-// offset, remaining, total and block are volatile, as in SSX 3: synccallback writes them on the disc reader thread while
-// syncblockio waits for the transfer to end. The asm reads remaining and block again straight after storing them.
+// A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24. The names and volatile are EA's
+// (PSP debug info).
 struct SYNC_TRANSFER_OP {
-    /* 0x00 */ int priority;
-    /* 0x04 */ int handle;
+    /* 0x00 */ volatile int priority;
+    /* 0x04 */ volatile int handle;
     /* 0x08 */ volatile int offset;    // where the next block goes
-    /* 0x0C */ volatile int remaining; // bytes still to move; 0 ends the transfer
-    /* 0x10 */ volatile int total;     // bytes moved so far
-    /* 0x14 */ volatile int block;     // the size of the block in flight
-    /* 0x18 */ char* data;
-    /* 0x1C */ int (*func)(int handle, int offset, void* data, int size, int priority, void* userdata);
-    /* 0x20 */ int op;        // the operation in flight, or 0
+    /* 0x0C */ volatile int amount;    // bytes still to move; 0 ends the transfer
+    /* 0x10 */ volatile int result;    // bytes moved so far
+    /* 0x14 */ volatile int requested; // the size of the block in flight
+    /* 0x18 */ volatile void* buffer;
+    /* 0x1C */ int (*opfunc)(int handle, int offset, void* data, int size, int priority, void* userdata);
+    /* 0x20 */ int fileop; // the operation in flight, or 0
 };
 #endif
 
@@ -24,33 +23,33 @@ INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 // most 0x8000 bytes, or ends the transfer (on a failure or a short block).
 void synccallback(int op, int status, void* userdata)
 {
-    SYNC_TRANSFER_OP* io = (SYNC_TRANSFER_OP*)userdata;
+    SYNC_TRANSFER_OP* io = static_cast<SYNC_TRANSFER_OP*>(userdata);
     int size = FILESYS_completeop(op);
-    io->op = 0;
+    io->fileop = 0;
     if (status == 1) {
         io->offset += size;
-        io->data += size;
-        io->total += size;
-        if (size < io->block) {
-            io->remaining = 0;
+        io->buffer = static_cast<volatile char*>(io->buffer) + size;
+        io->result += size;
+        if (size < io->requested) {
+            io->amount = 0;
         } else {
-            io->remaining -= size;
+            io->amount -= size;
         }
-        if (io->remaining <= 0) {
+        if (io->amount <= 0) {
             return;
         }
-        if (io->remaining > 0x8000) {
-            io->block = 0x8000;
+        if (io->amount > 0x8000) {
+            io->requested = 0x8000;
         } else {
-            io->block = io->remaining;
+            io->requested = io->amount;
         }
-        io->op = io->func(io->handle, io->offset, io->data, io->block, io->priority, (void*)io);
-        if (io->op != 0) {
-            FILESYS_callbackop(io->op, synccallback);
+        io->fileop = io->opfunc(io->handle, io->offset, const_cast<void*>(io->buffer), io->requested, io->priority, io);
+        if (io->fileop != 0) {
+            FILESYS_callbackop(io->fileop, synccallback);
             return;
         }
     }
-    io->remaining = 0;
+    io->amount = 0;
 }
 #endif
 
@@ -66,23 +65,23 @@ int syncblockio(int handle, int offset, void* data, int size, int priority,
     io.priority = priority;
     io.handle = handle;
     io.offset = offset;
-    io.remaining = size;
-    io.total = 0;
-    io.block = size;
-    io.data = (char*)data;
-    io.func = op;
-    if (io.block > 0x8000) {
-        io.block = 0x8000;
+    io.amount = size;
+    io.result = 0;
+    io.requested = size;
+    io.buffer = data;
+    io.opfunc = op;
+    if (io.requested > 0x8000) {
+        io.requested = 0x8000;
     }
-    result = op(handle, offset, io.data, io.block, priority, (void*)&io);
-    io.op = result;
+    result = op(handle, offset, const_cast<void*>(io.buffer), io.requested, priority, &io);
+    io.fileop = result;
     if (result != 0) {
         FILESYS_callbackop(result, synccallback);
-        while (io.remaining != 0 || io.op != 0) {
-            FILESYS_waitop(io.op);
+        while (io.amount != 0 || io.fileop != 0) {
+            FILESYS_waitop(io.fileop);
         }
     }
-    return io.total;
+    return io.result;
 }
 #endif
 
