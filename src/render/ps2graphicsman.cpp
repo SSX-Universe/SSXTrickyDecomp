@@ -162,7 +162,7 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
 // and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
 // dither, clear colour, brightness, display format and mode.
@@ -237,10 +237,10 @@ void cPS2GraphicsMan::Init()
     FrameSemaId = CreateSema(&sema);
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
-    thread.stackSize = 0x1000;
     thread.status = 0x10;
     thread.entry = RenderThreadEntry;
     thread.stack = ThreadStack;
+    thread.stackSize = 0x1000;
     thread.gpReg = &_gp;
     thread.initPriority = 5;
     thread.currentPriority = 5;
@@ -1948,10 +1948,10 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, const c
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
+INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 // Points the GS at a texture so later drawing goes into it.
-bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
+bool cPS2GraphicsMan::LockFrameToTexture(int textureId)
 {
     unsigned long* start = VifPtr;
     mTexMan->AddFrameTargetPacket(textureId, VifPtr);

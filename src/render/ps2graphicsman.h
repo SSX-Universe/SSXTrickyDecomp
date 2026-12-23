@@ -376,7 +376,7 @@ public:
     virtual void SetNewTextureData(int textureId, const SHAPE* shape) = 0;
     virtual void SetNewTextureData(int textureId, const char* data, const char* clut) = 0;
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat) = 0;
-    virtual bool LockFrameToTexture(int textureId, bool flag) = 0;
+    virtual bool LockFrameToTexture(int textureId) = 0;
     virtual bool RestoreFrameLock() = 0;
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour) = 0;
     virtual unsigned int GetTextureWidth(int textureId) = 0;
@@ -494,7 +494,8 @@ public:
     virtual void SetNewTextureData(int textureId, const SHAPE* shape); // slot 43
     virtual void SetNewTextureData(int textureId, const char* data, const char* clut); // slot 44
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat); // slot 45
-    virtual bool LockFrameToTexture(int textureId, bool flag); // slot 46 (flag is unused)
+    // slot 46 (SSX 3's also takes a bool; the caller at 0x00136AB4 passes none)
+    virtual bool LockFrameToTexture(int textureId);
     virtual bool RestoreFrameLock();                           // slot 47
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 48
     virtual unsigned int GetTextureWidth(int textureId);       // slot 49
