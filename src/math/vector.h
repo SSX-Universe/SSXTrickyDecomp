@@ -26,6 +26,7 @@ struct t3vect {
 };
 
 struct t4Vector;
+struct t4Matrix;
 
 struct t3Vector : t3vect {
     t3Vector() {}
@@ -138,7 +139,7 @@ struct __attribute__((aligned(16))) t4vect {
 };
 
 struct __attribute__((aligned(16))) t4Vector : t4vect {
-    t4Vector() {}
+    t4Vector(); // defined after tPose
     // Retail also copies one with a single lq/sq when it returns one by value.
     t4Vector(const t4Vector& v)
     {
@@ -164,6 +165,83 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
         Vector.W = w_;
     }
 };
+
+// A quaternion, real part first (PSP name). Its product, setter and prerotateto are real functions in retail; the
+// product and the setter have more copies (0x1230F0 and 0x1231C0 in ai/boarder, 0x149F08), as inline functions get.
+// The functions that make a quaternion or use a t4Matrix are in math/quat.h.
+struct tquat {
+    tquat();
+    tquat(float w, float x, float y, float z)
+    {
+        W = w;
+        X = x;
+        Y = y;
+        Z = z;
+    }
+    tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
+    tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
+    tquat& operator=(const tquat& q)
+    {
+        X = q.X;
+        Y = q.Y;
+        Z = q.Z;
+        W = q.W;
+        return *this;
+    }
+    // Its rate of change under an angular velocity (PSP name).
+    inline tquat deriv(const t4Vector& angVel) const;
+    inline tquat operator*(float scale) const;
+    // PSP name.
+    tquat& operator+=(const tquat& q)
+    {
+        W += q.W;
+        X += q.X;
+        Y += q.Y;
+        Z += q.Z;
+        return *this;
+    }
+    inline tquat& operator*=(const tquat& q); // in line in cSpinControl::loseFocus
+    // Scales it to unit length, or makes it no rotation when it is all zero (PSP name).
+    inline void normalize();
+    inline void rotate(const t4Vector& axis, float angle); // turns it by an angle about a unit axis (PSP name)
+    // Turns it by the turn from one vector to the other (PSP name).
+    void prerotateto(const t4Vector& from, const t4Vector& to);
+    inline void prerotate(const t4Vector& axis, float angle); // PSP name
+    inline t4Vector xform(const t4Vector& v) const; // PSP name
+    inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation
+    inline tquat invert() const; // PSP name
+    inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name
+    // The rotation as a matrix, moved to offset (SSX 3's tquat::matrix and tPose::matrix).
+    inline void matrix(t4Matrix& m, const t4Vector& offset) const;
+    inline void matrix(t4Matrix& m) const;
+
+    // Descriptive name: the three imaginary parts as a vector. The members are plain floats, not a t3Vector: stores
+    // through that one's union keep later loads below them, and retail has them above (cSpinControl::loseFocus).
+    const t3Vector& imaginary() const { return reinterpret_cast<const t3Vector&>(X); }
+
+    /* 0x0 */ float W;
+    /* 0x4 */ float X;
+    /* 0x8 */ float Y;
+    /* 0xC */ float Z;
+};
+
+// A position and a rotation (SSX 3 name).
+struct tPose {
+    tPose() {}
+    tPose(const t4Matrix& m); // 0x002504F0
+    tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
+    t4Matrix func_00250428() const; // as a matrix
+
+    /* 0x00 */ t4Vector P;
+    /* 0x10 */ tquat Q;
+};
+
+// The empty constructors come after tPose on purpose. GCC keeps an inline function's code as it is where it's defined,
+// so tPose() has real calls to these two, while everything below has them in line. Retail shows that order in two places:
+// cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and func_0010DAD8
+// calls both for its tPose.
+inline t4Vector::t4Vector() {}
+inline tquat::tquat() {}
 
 // The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
 // compiler does that when an inline function returns the reference, but not with a cast in place.

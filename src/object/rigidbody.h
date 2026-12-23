@@ -9,17 +9,6 @@
 
 class cBxReplayFrame;
 
-// A position and a rotation (SSX 3 name).
-struct tPose {
-    tPose() {}
-    tPose(const t4Matrix& m); // 0x002504F0
-    tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
-    t4Matrix func_00250428() const; // as a matrix
-
-    /* 0x00 */ t4Vector P;
-    /* 0x10 */ tquat Q;
-};
-
 // A rigid body's saved state (RTTI name). Size 0x90. Pose is SSX 3's name; Vel and AngVel are
 // descriptive names for SSX 3's V and W.
 class cRigidBodyState {

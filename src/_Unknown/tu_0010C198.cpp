@@ -739,11 +739,11 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_00110838__15cBroadPhasePairP14cBroadPha
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110848);
 
-INCLUDE_ASM("_Unknown/tu_0010C198", func_00110860);
+INCLUDE_ASM("_Unknown/tu_0010C198", __5tquat);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110868);
 
-INCLUDE_ASM("_Unknown/tu_0010C198", func_00110898);
+INCLUDE_ASM("_Unknown/tu_0010C198", __8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 
