@@ -6,7 +6,6 @@
 #include "eekernel.h"
 #include "string.h"
 
-int func_002FD260(const char* text);                             // strlen
 int func_002FD478(const char* a, const char* b, int length);     // strncmp
 extern char D_003BA521[]; // the C library's character classes, from character 0; 2: lower case
 #endif

@@ -295,11 +295,6 @@ INCLUDE_RODATA("bx/ps2main", _vt$16cPS2ExecutionMan);
 INCLUDE_ASM("bx/ps2main", __tf16cPS2ExecutionMan);
 
 INCLUDE_ASM("bx/ps2main", _$_13cExecutionMan);
-#ifdef SKIP_ASM
-cExecutionMan::~cExecutionMan()
-{
-}
-#endif
 
 INCLUDE_ASM("bx/ps2main", __tf13cExecutionMan);
 

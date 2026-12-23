@@ -11,10 +11,10 @@
 #include "_Unknown/tu_00196128.h"
 #include "render/unknown337fe8.h"
 #include "realmem.h"
+#include "string.h"
 
 // Draws a text at x, y and measures one (unnamed).
 
-int func_002FD260(const char* text); // the length of a text
 
 void drawBox(tRect rect, tRGB colour, int);
 
