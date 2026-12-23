@@ -2172,3 +2172,41 @@ void tAIUnknownTable::func_00166800()
     Unknown36FC = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+// The riders' names and prefixes, in .sdata.
+extern const char D_0037DD10[];
+extern const char D_0037DD18[];
+extern const char D_0037DD20[];
+extern const char D_0037DD28[];
+extern const char D_0037DD30[];
+extern const char D_0037DD38[];
+extern const char D_0037DD40[];
+extern const char D_0037DD48[];
+extern const char D_0037DD50[];
+extern const char D_0037DD58[];
+extern const char D_0037DD60[];
+extern const char D_0037DD68[];
+extern const char D_0037DD70[];
+extern const char D_0037DD78[];
+extern const char D_0037DD80[];
+extern const char D_0037DD88[];
+extern const char D_0037DD90[];
+extern const char D_0037DD98[];
+extern const char D_0037DDA0[];
+extern const char D_0037DDA8[];
+extern const char D_0037DDB0[];
+tAIUnknown331EA8 D_00331EA8[12] = {
+    { (tRiderId)0, D_0037DD10, D_0037DD18, { 40, 75, 80, 23, 20, 23, 28, 70, 20, 70, 75, 40, 28, 60, 48, 28 }, { 85, 95, 85, 85 }, 80, { 0 }, 0.85f, 1, 0, (tEntryValue)0, 0 },
+    { (tRiderId)1, D_0037DD20, D_0037DD28, { 28, 48, 95, 28, 13, 28, 43, 80, 13, 90, 94, 28, 43, 40, 50, 43 }, { 85, 85, 80, 99 }, 60, { 0 }, 0.7f, 0, 1, (tEntryValue)1, 1 },
+    { (tRiderId)2, D_0037DD30, D_0037DD38, { 25, 99, 80, 23, 50, 23, 13, 64, 50, 50, 55, 25, 13, 99, 95, 13 }, { 85, 85, 99, 80 }, 127, { 0 }, 1.0f, 0, 2, (tEntryValue)2, 2 },
+    { (tRiderId)3, D_0037DD40, D_0037DD40, { 28, 65, 90, 23, 15, 23, 45, 85, 15, 94, 88, 28, 45, 45, 56, 45 }, { 80, 85, 85, 99 }, 65, { 0 }, 0.75f, 0, 3, (tEntryValue)3, 3 },
+    { (tRiderId)4, D_0037DD48, D_0037DD48, { 30, 85, 80, 23, 23, 23, 35, 75, 23, 70, 80, 30, 35, 66, 84, 35 }, { 85, 85, 90, 90 }, 75, { 0 }, 0.87f, 1, 4, (tEntryValue)4, 4 },
+    { (tRiderId)5, D_0037DD50, D_0037DD50, { 33, 75, 80, 28, 20, 28, 30, 82, 20, 75, 75, 33, 30, 56, 82, 30 }, { 85, 90, 85, 90 }, 65, { 0 }, 0.85f, 0, 5, (tEntryValue)5, 5 },
+    { (tRiderId)6, D_0037DD58, D_0037DD60, { 30, 70, 85, 18, 23, 18, 40, 88, 23, 80, 65, 30, 40, 80, 72, 40 }, { 80, 88, 83, 99 }, 85, { 0 }, 0.9f, 1, 6, (tEntryValue)6, 6 },
+    { (tRiderId)7, D_0037DD68, D_0037DD70, { 30, 85, 75, 25, 25, 25, 30, 70, 25, 70, 70, 30, 30, 88, 64, 30 }, { 80, 95, 85, 90 }, 70, { 0 }, 0.95f, 1, 7, (tEntryValue)7, 7 },
+    { (tRiderId)8, D_0037DD78, D_0037DD80, { 38, 95, 75, 15, 30, 15, 28, 70, 30, 75, 70, 38, 28, 85, 10, 28 }, { 90, 88, 88, 85 }, 84, { 0 }, 0.85f, 0, 8, (tEntryValue)7, 8 },
+    { (tRiderId)9, D_0037DD88, D_0037DD90, { 33, 65, 80, 23, 18, 23, 38, 75, 18, 75, 80, 33, 38, 70, 10, 38 }, { 85, 90, 75, 99 }, 63, { 0 }, 0.9f, 1, 9, (tEntryValue)7, 9 },
+    { (tRiderId)10, D_0037DD98, D_0037DDA0, { 43, 40, 75, 20, 33, 20, 15, 70, 33, 70, 65, 43, 15, 90, 10, 15 }, { 90, 99, 90, 70 }, 93, { 0 }, 0.98f, 0, 10, (tEntryValue)7, 10 },
+    { (tRiderId)11, D_0037DDA8, D_0037DDB0, { 40, 55, 80, 28, 13, 28, 30, 80, 13, 80, 80, 40, 30, 50, 10, 30 }, { 90, 95, 80, 85 }, 54, { 0 }, 0.85f, 0, 11, (tEntryValue)7, 11 },
+};
