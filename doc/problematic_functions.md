@@ -268,6 +268,9 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan` | `render/ps2bezierman` | 99.9% | the first loop's `second` is spilled to 0x58 in retail, 0x5C in ours | about 110: scopes and order of the declarations, the queued entry in place; getters for the counts and the flag |
 | `unknownSlot3__13cPS2FogVolumeRC8t4Matrixif` | `render/fogman` | 99.5% | `this` and the graphics manager swap s3 and s4 | 16 forms; a getter for the number of spheres |
 | `func_00132518__21cAIUnknown3E0Part8020` | `_Unknown/tu_0012C0E8` | 92.8% | Retail reads `Unknown194C` once before the loop, and stores the current record's five floats from the y of the second vector temporary, loaded before the two quadword stores. | Separate and chained assignments of `Unknown194C` in the loop (chained: the load is hoisted, but the store order differs); the current record from `0.0f` (this form) and from `Unknown1970.Vector.Y`. |
+| `func_0012F178__18cAIUnknown3E0Part0` | `_Unknown/tu_0012C0E8` | 98.7% | Retail keeps a copy of the particle's age (`mov.s`) for the fade out and loads the ring's count before the graphics vtable at the loop's end. | The age in the member (this form) and in a local; the larger size as an `if`, a ternary and an inline function (this form). |
+| `func_0012FB40__21cAIUnknown3E0PartB600` | `_Unknown/tu_0012C0E8` | 99.4% | The same two differences as `func_0012F178`. | As above. |
+| `func_00132308__21cAIUnknown3E0Part4B60` | `_Unknown/tu_0012C0E8` | 99.8% | At the loop's end retail loads the ring's count before the graphics vtable, ours after. | The plain `for` loop over the ring (this form). |
 
 ## Type info that differs from retail's
 

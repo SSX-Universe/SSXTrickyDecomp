@@ -6,25 +6,29 @@
 
 #include "ai/boarderhandler.h"
 #include "math/vector.h"
+#include "math/vector2.h"
+#include "render/bxps2tex.h"
+#include "render/particle.h"
 
 class cBoarder;
 class cBoarderHandler;
 
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
-// Two values a sprite is drawn with (unnamed). The empty constructor is why retail's constructors count through
-// arrays of them.
-struct tBoardSprayPair {
-    tBoardSprayPair() {}
-
-    /* 0x0 */ float Unknown0;
-    /* 0x4 */ float Unknown4;
-};
-
 // One particle of the first ring (unnamed). Size 0x70.
 struct tBoardSprayParticle0 {
     /* 0x00 */ float Unknown00; // its age
-    /* 0x04 */ tBoardSprayPair Unknown04[2];
-    /* 0x14 */ char Unknown14[0x5C];
+    /* 0x04 */ t2Vector Unknown04[2]; // the texture corners
+    /* 0x14 */ char Unknown14[0xC];
+    /* 0x20 */ t4Vector Unknown20; // where it started
+    /* 0x30 */ t4Vector Unknown30; // its velocity
+    /* 0x40 */ int Unknown40; // the texture, from 24 on
+    /* 0x44 */ float Unknown44; // the most opaque it gets
+    /* 0x48 */ tARGB Unknown48;
+    /* 0x58 */ float Unknown58; // the age it has faded in at
+    /* 0x5C */ float Unknown5C; // the age it ends at
+    /* 0x60 */ float Unknown60; // its smallest size
+    /* 0x64 */ float Unknown64; // its size at the end
+    /* 0x68 */ char Unknown68[8];
 };
 
 class cAIUnknown3E0Part0 {
@@ -44,8 +48,8 @@ public:
 
 // One particle of the second ring (unnamed). Size 0xA0.
 struct tBoardSprayParticle1C20 {
-    /* 0x00 */ tBoardSprayPair Unknown00[4];
-    /* 0x20 */ tBoardSprayPair Unknown20[4];
+    /* 0x00 */ t2Vector Unknown00[4];
+    /* 0x20 */ t2Vector Unknown20[4];
     /* 0x40 */ char Unknown40[0x60];
 };
 
@@ -71,7 +75,10 @@ public:
 struct tBoardSprayParticle4B60 {
     tBoardSprayParticle4B60() {}
 
-    /* 0x000 */ char Unknown000[0x150];
+    /* 0x000 */ tParticleEmitter Unknown000; // drawn while it has particles
+    /* 0x140 */ int Unknown140;              // the texture
+    /* 0x144 */ int Unknown144;              // for func_001E9418
+    /* 0x148 */ char Unknown148[8];
 };
 
 class cAIUnknown3E0Part4B60 {
@@ -183,7 +190,7 @@ public:
 // One particle of the fifth ring (unnamed). Size 0x50.
 struct tBoardSprayParticle99B0 {
     /* 0x00 */ char Unknown00[0x30];
-    /* 0x30 */ tBoardSprayPair Unknown30[2];
+    /* 0x30 */ t2Vector Unknown30[2];
     /* 0x40 */ int Unknown40; // its age
     /* 0x44 */ char Unknown44[0xC];
 };
@@ -208,8 +215,15 @@ public:
 // One particle of the sixth ring (unnamed). Size 0x34.
 struct tBoardSprayParticleB600 {
     /* 0x00 */ float Unknown00; // its age
-    /* 0x04 */ tBoardSprayPair Unknown04[2];
-    /* 0x14 */ char Unknown14[0x20];
+    /* 0x04 */ t2Vector Unknown04[2]; // the texture corners
+    /* 0x14 */ float Unknown14; // how far along Unknown10 of the ring it starts
+    /* 0x18 */ float Unknown18; // and along Unknown20
+    /* 0x1C */ int Unknown1C; // the texture, from 24 on
+    /* 0x20 */ float Unknown20; // the most opaque it gets
+    /* 0x24 */ float Unknown24; // the age it has faded in at
+    /* 0x28 */ float Unknown28; // the age it ends at
+    /* 0x2C */ float Unknown2C; // its smallest size
+    /* 0x30 */ float Unknown30; // its size at the end
 };
 
 class cAIUnknown3E0PartB600 {
@@ -220,7 +234,11 @@ public:
     void func_0012F4C0(cBoarder* boarder);
     void func_0012FB40();
 
-    /* 0x0000 */ char Unknown0000[0x50];
+    /* 0x0000 */ t4Vector Unknown0000; // where the particles come from
+    /* 0x0010 */ t4Vector Unknown0010;
+    /* 0x0020 */ t4Vector Unknown0020;
+    /* 0x0030 */ t4Vector Unknown0030;
+    /* 0x0040 */ tARGB Unknown0040;
     /* 0x0050 */ tBoardSprayParticleB600 Unknown0050[64];
     /* 0x0D50 */ int Unknown0D50; // the particles in use
     /* 0x0D54 */ int Unknown0D54; // the oldest one

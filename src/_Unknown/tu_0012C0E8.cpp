@@ -1,6 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/boardspray.h"
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+
+// Descriptive name: the larger of the two.
+static inline float maxFloat(float a, float b) { return a < b ? b : a; }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartA320);
@@ -93,6 +98,38 @@ void cAIUnknown3E0Part0::func_0012EC98()
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012ECA8__18cAIUnknown3E0Part0P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F178__18cAIUnknown3E0Part0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part0::func_0012F178()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown1C10; i++) {
+        tBoardSprayParticle0& particle = Unknown0010[(Unknown1C14 + i) % 64];
+        if (particle.Unknown00 > particle.Unknown5C) {
+            continue;
+        }
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown40 + 24], 0);
+        float size = maxFloat(particle.Unknown64 / particle.Unknown5C * particle.Unknown00, particle.Unknown60);
+        if (particle.Unknown00 < particle.Unknown58) {
+            particle.Unknown48.A = particle.Unknown44 * particle.Unknown00 / particle.Unknown58;
+        } else {
+            particle.Unknown48.A = (particle.Unknown5C - particle.Unknown00) * particle.Unknown44 /
+                                   (particle.Unknown5C - particle.Unknown58);
+        }
+        // where the particle is drawn
+        t4Vector position = particle.Unknown20 + (size * 0.5f) * particle.Unknown30;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
+                             particle.Unknown48);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartB600);
 #ifdef SKIP_ASM
@@ -121,6 +158,38 @@ void cAIUnknown3E0PartB600::func_0012F4B0()
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F4C0__21cAIUnknown3E0PartB600P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FB40__21cAIUnknown3E0PartB600);
+#ifdef SKIP_ASM
+void cAIUnknown3E0PartB600::func_0012FB40()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0D50; i++) {
+        tBoardSprayParticleB600& particle = Unknown0050[(Unknown0D54 + i) % 64];
+        if (particle.Unknown00 > particle.Unknown28) {
+            continue;
+        }
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown1C + 24], 0);
+        float size = maxFloat(particle.Unknown30 / particle.Unknown28 * particle.Unknown00, particle.Unknown2C);
+        if (particle.Unknown00 < particle.Unknown24) {
+            Unknown0040.A = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
+        } else {
+            Unknown0040.A = (particle.Unknown28 - particle.Unknown00) * particle.Unknown20 /
+                            (particle.Unknown28 - particle.Unknown24);
+        }
+        // where the particle is drawn
+        t4Vector position = Unknown0000 + (particle.Unknown14 - particle.Unknown00 * 200.0f) * Unknown0010 +
+                            particle.Unknown18 * Unknown0020 + (size * 0.5f) * Unknown0030;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1], Unknown0040);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part1C20);
 #ifdef SKIP_ASM
@@ -173,6 +242,27 @@ void cAIUnknown3E0Part4B60::func_00131160()
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00132308__21cAIUnknown3E0Part4B60);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part4B60::func_00132308()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E94E8(1);
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0000; i++) {
+        tBoardSprayParticle4B60& particle = Unknown0040[(Unknown0004 + i) % 40];
+        if (particle.Unknown000.NumParticles) {
+            graphics->SetTexture(particle.Unknown140, 0);
+            graphics->func_001E9418(particle.Unknown144);
+            graphics->RenderParticleEmitter(particle.Unknown000);
+        }
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part8020);
 #ifdef SKIP_ASM
