@@ -161,7 +161,7 @@ void cWipeOutMotion::resolve()
                         Unknown1F0.clear();
                         Unknown46C0.play(0x224, 0, 5);
                         setMotionState(1);
-                        setControlState(0xD);
+                        setControlState(CS_NaturalAir);
                         return;
                     }
                 }
@@ -201,7 +201,7 @@ void cWipeOutMotion::resolve()
                 Unknown46C0.play(0x251, 0, 5);
             }
             setMotionState(2);
-            setControlState(3);
+            setControlState(CS_Cruise);
             return;
         }
     }
@@ -541,7 +541,7 @@ void cWipeOutMotion::playGetUpAnim()
     t4Vector after = Unknown170.xform(moved);
     Position += before - after;
     setMotionState(6);
-    setControlState(0x14);
+    setControlState(CS_WipeoutRecover);
 }
 #endif
 
@@ -782,7 +782,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
-INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D8__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_0010C198", addTo__FR8t4VectorRC8t4Vector);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

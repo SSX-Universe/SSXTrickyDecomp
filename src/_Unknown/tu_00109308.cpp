@@ -26,7 +26,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
         rider->Lean.clear();
         rider->Unknown268.clear();
         rider->Unknown46C0.play(0x1FF, 0, 5);
-        setControlState(0xC);
+        setControlState(CS_LandNormal);
     } else if (Unknown420 == 2) {
         if (backwards) {
             Unknown1B4 = !Unknown1B4;
@@ -42,19 +42,19 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
             } else {
                 Unknown46C0.play(0x1FF, 0, 5);
             }
-            setControlState(0xB);
+            setControlState(CS_LandHard);
         } else if (Unknown1B4 != Unknown464->Unknown40) {
             Unknown46C0.play(0x240, 0, 5);
-            setControlState(0xB);
+            setControlState(CS_LandHard);
         } else if (hard) {
             Unknown46C0.play(0x23E, 0, 5);
-            setControlState(0xB);
+            setControlState(CS_LandHard);
         } else if (leaning) {
             Unknown46C0.play(0x242, 0, 5);
-            setControlState(0xB);
+            setControlState(CS_LandHard);
         } else {
             Unknown46C0.play(0x1FF, 0, 5);
-            setControlState(0xC);
+            setControlState(CS_LandNormal);
         }
     } else if (leaning || hard) {
         if (backwards) {
@@ -68,10 +68,10 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
         } else {
             Unknown46C0.play(0x23E, 0, 5);
         }
-        setControlState(0xB);
+        setControlState(CS_LandHard);
     } else {
         Unknown46C0.play(0x1FF, 0, 5);
-        setControlState(0xC);
+        setControlState(CS_LandNormal);
     }
 }
 #endif

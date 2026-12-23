@@ -304,13 +304,10 @@ typedef struct SNDFILTERDEF {
 } SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
-// SNDSTRMI_parsedata, which our compiler does only then.
-// Unknown08, 20 and 24 aren't in it either. All their direct uses are on the game's thread, SNDSTRMI_service's too
-// (SYNCTASK_run, SNDSYS_service). The sound thread only moves them: SNDSTRMI_framescallback has SNDSTRMI_removerequest
-// copy the requests behind a finished one, whole. They're volatile for retail's code. Made plain, 08 or 24 becomes
-// the last store of SNDSTRMI_queue and moves into the delay slot that retail leaves empty (0x002D2858), and
-// SNDSTRMI_parsedata loads 20 before it stores outstandingframes, which retail does after it (0x002D203C).
+// Unknown08, 0C, 20 and 24 aren't in it. Two threads are NOT shown for them: all their direct uses are on the game's
+// thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the sound thread only moves them when
+// SNDSTRMI_removerequest copies whole requests. 08, 0C and 24 are volatile for one reason only, the match of
+// SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves empty (0x002D2858).
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
@@ -320,7 +317,7 @@ typedef struct SNDSTREAMREQUEST {
     /* 0x14 */ volatile unsigned int currentframe;
     /* 0x18 */ volatile unsigned int totalframes;
     /* 0x1C */ volatile unsigned int outstandingframes;
-    /* 0x20 */ volatile int Unknown20;  // the data chunks parsed
+    /* 0x20 */ int Unknown20;           // the data chunks parsed
     /* 0x24 */ volatile int Unknown24;  // the value of the request's SCCl chunk
     /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
     /* 0x2A */ unsigned char continuation;

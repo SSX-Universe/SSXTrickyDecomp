@@ -127,7 +127,6 @@ link-order position agree.
 | --- | --- | --- | --- |
 | `tu_0017CFE0` | cBxObjNode, cBxTypeObjNode, cBxSortObjNode, cBucketMan | SSX 3 `object/objnode.cpp` (Tricky's header is `bxobjnode.h`) | same classes and logic under `Bx` names |
 | `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/ps2pad` |
-| `tu_00114C00` | cAI constructor and destructor, handler type info | SSX 3 `ai/ai.cpp` | cAI members; follows `ai/aistate` |
 | `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
 | `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at D_00337CE8 |
 | `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
@@ -200,8 +199,7 @@ Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marke
 functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
 probably its members, not a second class.
 
-Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_00114C00` (cAI constructor and
-destructor, apart from `ai/ai`), `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
+Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
 code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class, now `bx/asyncbigfile`),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 

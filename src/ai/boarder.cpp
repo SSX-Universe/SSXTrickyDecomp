@@ -124,9 +124,9 @@ void cBoarder::initAlways()
     }
     Unknown470.setBones(Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0);
     Unknown470.init(Unknown464->Unknown60);
-    Unknown428 = 0;
     Unknown430.clear();
     Unknown424 = MS_None;
+    Unknown428 = CS_None;
 
     t4Vector direction = AIPath->func_00197738(0.0f);
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
@@ -136,7 +136,7 @@ void cBoarder::initAlways()
         func_00129628();
     }
     setMotionState(4);
-    setControlState(1);
+    setControlState(CS_Void);
     Unknown1E4 = 0x1A;
     Unknown1E8 = 0;
     Unknown1EC = 0;
@@ -160,7 +160,7 @@ void cBoarder::initAlways()
     const tAIUnknown24* part = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[1];
     SurfaceType = 1;
     Unknown1CC = 0;
-    Unknown118 = 0;
+    Unknown118 = false;
     PowderDepth1G = part->PowderDepth1G;
     PowderDepth3G = part->PowderDepth3G;
     Unknown2D0 = Position;
@@ -382,7 +382,7 @@ void cBoarder::update()
             resetToPath(101.46069f);
         }
         Unknown5820.update();
-        if (Unknown428 != 22) {
+        if (Unknown428 != CS_ResetWait) {
             updateLeanAnim();
         }
         int state = cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState;
@@ -740,16 +740,14 @@ void cBoarder::resetToPath(float time)
                (roster->Unknown320 == 2 || roster->Unknown320 == 7 || roster->Unknown320 == 4)) {
         int place = Unknown110 >= roster->Count - 1 ? Unknown110 - 1 : Unknown110 + 1;
         float speed = 0.0f;
-        int i = 0;
-        if (roster->Count > 0) {
-            do {
-                cBoarder* other = cAppMan::TheAppMan->Unknown730->getRider(i);
-                if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown110 == place) {
-                    speed = ~other->Velocity;
-                    break;
-                }
-                i++;
-            } while (i < roster->Count);
+        for (int i = 0; i < roster->getCount(); i++) {
+            // Retail looks the rider up twice: it keeps the first result for the speed and tests the place of the second.
+            // With other in the condition this gives 45.6%, with other inside the if 91.3%.
+            cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
+            if (cAppMan::TheAppMan->getGame()->getRider(i)->getPlace() == place) {
+                speed = ~other->getVelocity();
+                break;
+            }
         }
         if (Unknown464->Unknown65 < 0) {
             speed = 0.0f;
@@ -758,14 +756,14 @@ void cBoarder::resetToPath(float time)
         Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
         Unknown5AE0->cResetWaitControlState::Unknown10 = speed * 0.8003195f;
         setMotionState(4);
-        setControlState(22);
+        setControlState(CS_ResetWait);
         return;
     }
     Unknown5AE0->cResetWaitControlState::Unknown0C = time;
     Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
     Unknown5AE0->cResetWaitControlState::Unknown10 = 0.0f;
     setMotionState(4);
-    setControlState(22);
+    setControlState(CS_ResetWait);
 }
 #endif
 
@@ -931,7 +929,7 @@ void cBoarder::startReset(float first, float second)
         Unknown5AE0->cResetWaitControlState::Unknown10 = first;
         Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
         setMotionState(4);
-        setControlState(0x16);
+        setControlState(CS_ResetWait);
     }
 }
 #endif
@@ -945,7 +943,7 @@ void cBoarder::startReset(float first, float second, int third)
         Unknown5AE0->cResetWaitControlState::Unknown10 = first;
         Unknown5AE0->cResetWaitControlState::Unknown0C = second;
         setMotionState(4);
-        setControlState(0x16);
+        setControlState(CS_ResetWait);
     }
 }
 #endif
@@ -1168,8 +1166,8 @@ INCLUDE_ASM("ai/boarder", func_0011A7B0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A7B0()
 {
-    if (Unknown428 == 8) {
-        setControlState(9);
+    if (Unknown428 == CS_GateAnticipate) {
+        setControlState(CS_GateLaunch);
     }
 }
 #endif
@@ -1180,9 +1178,9 @@ void cBoarder::func_0011A7D0(int flag)
 {
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0, -1);
     if (flag) {
-        setControlState(8);
+        setControlState(CS_GateAnticipate);
     } else {
-        setControlState(0x11);
+        setControlState(CS_SitAndWait);
     }
 }
 #endif
@@ -1242,7 +1240,7 @@ INCLUDE_ASM("ai/boarder", func_0011AFA8__8cBoarder);
 void cBoarder::func_0011AFA8()
 {
     Unknown46C0.reset();
-    setControlState(1);
+    setControlState(CS_Void);
     setMotionState(4);
 }
 #endif
@@ -1251,7 +1249,7 @@ INCLUDE_ASM("ai/boarder", func_0011AFE8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011AFE8()
 {
-    setControlState(0x15);
+    setControlState(CS_LessonWait);
     putAtGate(0);
 }
 #endif
@@ -1414,125 +1412,125 @@ void cBoarderHandler::resolveMotion()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", _setControlState__15cBoarderHandleri);
+INCLUDE_ASM("ai/boarder", _setControlState__15cBoarderHandler13eControlState);
 #ifdef SKIP_ASM
-void cBoarderHandler::_setControlState(int state)
+void cBoarderHandler::_setControlState(eControlState state)
 {
     if (state != Unknown428) {
         loseControlState(state);
-        int previous = Unknown428;
+        eControlState previous = Unknown428;
         Unknown428 = state;
         gainControlState(previous);
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", loseControlState__15cBoarderHandleri);
+INCLUDE_ASM("ai/boarder", loseControlState__15cBoarderHandler13eControlState);
 #ifdef SKIP_ASM
-void cBoarderHandler::loseControlState(int next)
+void cBoarderHandler::loseControlState(eControlState next)
 {
     switch (Unknown428) {
-    case 0:
+    case CS_None:
         break;
-    case 2:
+    case CS_Bump:
         cBumpControl::loseFocus(next);
         break;
-    case 3:
+    case CS_Cruise:
         cCruiseControl::loseFocus(next);
         break;
-    case 4:
+    case CS_ChangeFakie:
         cChangeFakieControl::loseFocus(next);
         break;
-    case 5:
+    case CS_FakieCruise:
         cFakieCruiseControl::loseFocus(next);
         break;
-    case 8:
+    case CS_GateAnticipate:
         cGateAnticipateControl::loseFocus(next);
         break;
-    case 10:
+    case CS_Jump:
         cJumpControl::loseFocus(next);
         break;
-    case 11:
+    case CS_LandHard:
         cLandHardControl::loseFocus(next);
         break;
-    case 12:
+    case CS_LandNormal:
         cLandNormalControl::loseFocus(next);
         break;
-    case 14:
+    case CS_Prewind:
         cPrewindControl::loseFocus(next);
         break;
-    case 15:
+    case CS_Railslide:
         cRailSlideControl::loseFocus(next);
         break;
-    case 16:
+    case CS_Spin:
         cSpinControl::loseFocus(next);
         break;
-    case 19:
+    case CS_Wipeout:
         cWipeOutControl::loseFocus(next);
         break;
-    case 20:
+    case CS_WipeoutRecover:
         cWipeOutRecoverControl::loseFocus(next);
         break;
-    case 22:
+    case CS_ResetWait:
         cResetWaitControl::loseFocus(next);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", gainControlState__15cBoarderHandleri);
+INCLUDE_ASM("ai/boarder", gainControlState__15cBoarderHandler13eControlState);
 #ifdef SKIP_ASM
-void cBoarderHandler::gainControlState(int previous)
+void cBoarderHandler::gainControlState(eControlState previous)
 {
     switch (Unknown428) {
-    case 0:
+    case CS_None:
         break;
-    case 2:
+    case CS_Bump:
         cBumpControl::gainFocus(previous);
         break;
-    case 3:
+    case CS_Cruise:
         cCruiseControl::gainFocus(previous);
         break;
-    case 4:
+    case CS_ChangeFakie:
         cChangeFakieControl::gainFocus(previous);
         break;
-    case 6:
+    case CS_FinishLine:
         cFinishLineControl::gainFocus(previous);
         break;
-    case 7:
+    case CS_Gate2Base:
         cGate2BaseControl::gainFocus(previous);
         break;
-    case 8:
+    case CS_GateAnticipate:
         cGateAnticipateControl::gainFocus(previous);
         break;
-    case 9:
+    case CS_GateLaunch:
         cGateLaunchControl::gainFocus(previous);
         break;
-    case 11:
+    case CS_LandHard:
         cLandHardControl::gainFocus(previous);
         break;
-    case 12:
+    case CS_LandNormal:
         cLandNormalControl::gainFocus(previous);
         break;
-    case 13:
+    case CS_NaturalAir:
         cNaturalAirControl::gainFocus(previous);
         break;
-    case 14:
+    case CS_Prewind:
         cPrewindControl::gainFocus(previous);
         break;
-    case 15:
+    case CS_Railslide:
         cRailSlideControl::gainFocus(previous);
         break;
-    case 16:
+    case CS_Spin:
         cSpinControl::gainFocus(previous);
         break;
-    case 19:
+    case CS_Wipeout:
         cWipeOutControl::gainFocus(previous);
         break;
-    case 21:
+    case CS_LessonWait:
         cLessonWaitControl::gainFocus(previous);
         break;
-    case 22:
+    case CS_ResetWait:
         cResetWaitControl::gainFocus(previous);
         break;
     }
@@ -1544,72 +1542,72 @@ INCLUDE_ASM("ai/boarder", updateControl__15cBoarderHandlerRC11tControlCmd);
 void cBoarderHandler::updateControl(const tControlCmd& cmd)
 {
     switch (Unknown428) {
-    case 0:
+    case CS_None:
         break;
-    case 1:
+    case CS_Void:
         cVoidControl::update(cmd);
         break;
-    case 2:
+    case CS_Bump:
         cBumpControl::update(cmd);
         break;
-    case 3:
+    case CS_Cruise:
         cCruiseControl::update(cmd);
         break;
-    case 4:
+    case CS_ChangeFakie:
         cChangeFakieControl::update(cmd);
         break;
-    case 5:
+    case CS_FakieCruise:
         cFakieCruiseControl::update(cmd);
         break;
-    case 6:
+    case CS_FinishLine:
         cFinishLineControl::update(cmd);
         break;
-    case 7:
+    case CS_Gate2Base:
         cGate2BaseControl::update(cmd);
         break;
-    case 8:
+    case CS_GateAnticipate:
         cGateAnticipateControl::update(cmd);
         break;
-    case 9:
+    case CS_GateLaunch:
         cGateLaunchControl::update(cmd);
         break;
-    case 10:
+    case CS_Jump:
         cJumpControl::update(cmd);
         break;
-    case 11:
+    case CS_LandHard:
         cLandHardControl::update(cmd);
         break;
-    case 12:
+    case CS_LandNormal:
         cLandNormalControl::update(cmd);
         break;
-    case 13:
+    case CS_NaturalAir:
         cNaturalAirControl::update(cmd);
         break;
-    case 14:
+    case CS_Prewind:
         cPrewindControl::update(cmd);
         break;
-    case 15:
+    case CS_Railslide:
         cRailSlideControl::update(cmd);
         break;
-    case 16:
+    case CS_Spin:
         cSpinControl::update(cmd);
         break;
-    case 17:
+    case CS_SitAndWait:
         cSitAndWaitControl::update(cmd);
         break;
-    case 18:
+    case CS_GetupFromSit:
         cGetupFromSitControl::update(cmd);
         break;
-    case 19:
+    case CS_Wipeout:
         cWipeOutControl::update(cmd);
         break;
-    case 20:
+    case CS_WipeoutRecover:
         cWipeOutRecoverControl::update(cmd);
         break;
-    case 21:
+    case CS_LessonWait:
         cLessonWaitControl::update(cmd);
         break;
-    case 22:
+    case CS_ResetWait:
         cResetWaitControl::update(cmd);
         break;
     }
@@ -1708,17 +1706,17 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown46C0.setUnknown014(Unknown1B4);
     if (flag) {
         setMotionState(4);
-        setControlState(1);
+        setControlState(CS_Void);
     } else if (height > 0.0f) {
         setMotionState(1);
-        setControlState(13);
+        setControlState(CS_NaturalAir);
         Unknown46C0.play(0x223, 0, 5);
         AirPredictor.func_00123B10();
         Unknown1E8 = 3;
     } else {
         updateGround();
         setMotionState(2);
-        setControlState(3);
+        setControlState(CS_Cruise);
     }
     updateCollideInfo();
     if (Unknown304) {
@@ -1857,7 +1855,7 @@ INCLUDE_ASM("ai/boarder", updateLeanAnim__8cBoarder);
 // Every 18 ticks, picks how the rider leans (the third animation layer) from his speed and the direction he moves in.
 void cBoarder::updateLeanAnim()
 {
-    if (Unknown428 == 1) {
+    if (Unknown428 == CS_Void) {
         return;
     }
     int phase = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 18;
@@ -1920,7 +1918,7 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
     }
     gpBXAudio->Wipeout(this, value);
     Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
-    setControlState(0x13);
+    setControlState(CS_Wipeout);
     setMotionState(5);
     func_00122D90(2);
     func_00122D80(~wipeOut.Velocity);
@@ -1933,7 +1931,7 @@ INCLUDE_ASM("ai/boarder", func_0011D998__8cBoarder);
 int cBoarder::func_0011D998()
 {
     int result = 0;
-    if (Unknown418 >= 0 && Unknown428 == 6) {
+    if (Unknown418 >= 0 && Unknown428 == CS_FinishLine) {
         result = Unknown5AE0->func_001065C8() != 0;
     }
     return result;
@@ -1946,7 +1944,7 @@ int cBoarder::func_0011D9E0()
 {
     int result = 0;
     if (Unknown418 >= 0) {
-        if (Unknown428 == 1 || (Unknown428 == 6 && Unknown5AE0->func_001065F0())) {
+        if (Unknown428 == CS_Void || (Unknown428 == CS_FinishLine && Unknown5AE0->func_001065F0())) {
             result = 1;
         }
     }
@@ -2226,7 +2224,7 @@ void cBoarder::flagEventHardBump(cBoarder* other)
             }
         }
     } else if (Unknown464->Unknown65 >= 0) {
-        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+        if (other->Unknown118 && other->Unknown120 == Unknown460) {
             other->coolAnger(1);
         }
         other->Slots[Unknown460].Unknown1C += 1;
@@ -2252,7 +2250,7 @@ void cBoarder::flagEventKnockdown(cBoarder* other)
             }
         }
     } else if (Unknown464->Unknown65 >= 0) {
-        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+        if (other->Unknown118 && other->Unknown120 == Unknown460) {
             other->coolAnger(2);
         }
         other->Slots[Unknown460].Unknown1C += 2;
@@ -2264,8 +2262,8 @@ INCLUDE_ASM("ai/boarder", startAnger__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::startAnger(cBoarder* other)
 {
-    if (Unknown118 == 0) {
-        Unknown118 = 1;
+    if (!Unknown118) {
+        Unknown118 = true;
         Unknown128 = false;
         Unknown11C = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
@@ -2274,7 +2272,7 @@ void cBoarder::startAnger(cBoarder* other)
         Unknown128 = false;
     } else {
         coolAnger(0);
-        Unknown118 = 1;
+        Unknown118 = true;
         Unknown128 = false;
         Unknown11C = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
@@ -2305,7 +2303,7 @@ INCLUDE_ASM("ai/boarder", coolAnger__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::coolAnger(int which)
 {
-    if (Unknown118 != 0) {
+    if (Unknown118) {
         switch (which) {
         case 0:
             Unknown128 = true;
@@ -2336,7 +2334,7 @@ INCLUDE_ASM("ai/boarder", updateAnger__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateAnger()
 {
-    if (Unknown118 != 0 && Unknown124 == kContactMedium && !Unknown128
+    if (Unknown118 && Unknown124 == kContactMedium && !Unknown128
         && Unknown11C + 360.44952f < cAppMan::TheAppMan->Unknown730->Unknown1C->Tick) {
         coolAnger(0);
     }
@@ -2490,11 +2488,11 @@ bool cBoarder::func_0011F488()
 
 INCLUDE_ASM("ai/boarder", _GLOBAL_$I$__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", setControlState__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setControlState__8cBoarder13eControlState);
 #ifdef SKIP_ASM
-void cBoarder::setControlState(int arg)
+void cBoarder::setControlState(eControlState state)
 {
-    Unknown5AE0->_setControlState(arg);
+    Unknown5AE0->_setControlState(state);
 }
 #endif
 
@@ -2897,7 +2895,7 @@ float cBoarder::getSkill()
 
 INCLUDE_ASM("ai/boarder", getControlState__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::getControlState()
+eControlState cBoarder::getControlState()
 {
     return Unknown428;
 }
@@ -3042,9 +3040,9 @@ void tBoarderValue::setValue(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", multiplyQuat__FRC5tquatT0);
+INCLUDE_ASM("ai/boarder", func_001230F0__FRC5tquatT0);
 #ifdef SKIP_ASM
-tquat multiplyQuat(const tquat& a, const tquat& b)
+tquat func_001230F0(const tquat& a, const tquat& b)
 {
     tquat result;
     result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
@@ -3055,9 +3053,9 @@ tquat multiplyQuat(const tquat& a, const tquat& b)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", set__5tquatffff);
+INCLUDE_ASM("ai/boarder", func_001231C0__5tquatffff);
 #ifdef SKIP_ASM
-tquat& tquat::set(float w, float x, float y, float z)
+tquat& tquat::func_001231C0(float w, float x, float y, float z)
 {
     W = w;
     X = x;
@@ -3076,9 +3074,9 @@ t4Vector func_001231D8(const t4Vector& vector, float scale)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", scaled__FRC6t3vectf);
+INCLUDE_ASM("ai/boarder", func_00123208__FRC6t3vectf);
 #ifdef SKIP_ASM
-t3Vector scaled(const t3vect& v, float scale)
+t3Vector func_00123208(const t3vect& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
