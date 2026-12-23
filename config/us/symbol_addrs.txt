@@ -6102,6 +6102,7 @@ PATHI_routenode__Fii = 0x002BF290; //type:func
 SHAPE_isclut__Fi = 0x002C2040; //type:func
 _vt$12cVideoPlayer = 0x003B8DE8;
 _vt$15cVideoStreamMan = 0x0039AF08;
+_vt$13cAsyncBdrLoad = 0x0039DE40;
 __tf20cViewHiScoresOverlay = 0x001BF500; // type:func
 __tf21cWipeOutRecoverMotion = 0x001224C0; // type:func
 _$_21cWipeOutRecoverMotion = 0x00122520; //type:func

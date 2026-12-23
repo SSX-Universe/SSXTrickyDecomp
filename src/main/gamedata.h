@@ -21,7 +21,11 @@ public:
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ char Unknown48[0x14];
+    /* 0x48 */ int Unknown48; // which of the rider's models and textures to load: the board's
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ int Unknown50; // the character's
+    /* 0x54 */ int Unknown54; // the board's
+    /* 0x58 */ int Unknown58; // the character's
     /* 0x5C */ int Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
     /* 0x60 */ float Unknown60;
     /* 0x64 */ char Unknown64;
