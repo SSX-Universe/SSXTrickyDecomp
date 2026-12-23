@@ -21,7 +21,7 @@ public:
     /* 0x0008 */ cUnknown19C788 Picture;
     /* 0x0044 */ int Unknown44;
     /* 0x0048 */ cUnknown195FF0 Text;
-    /* 0x0ABC */ char UnknownABC[0x3CA4 - 0x48 - sizeof(cUnknown195FF0)];
+    /* 0x14B8 */ char Unknown14B8[0x3CA4 - 0x14B8];
     /* 0x3CA4 */ int Unknown3CA4;
 };
 

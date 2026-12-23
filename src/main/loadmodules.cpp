@@ -491,7 +491,7 @@ void c1PTrackLoad::unknownSlot9()
 
 #ifdef SKIP_ASM
 // Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset of
-// its own. The template form is an inference from the eight functions it matches: retail addresses the pictures from the
+// its own. The template form is an inference from the seven functions that call it: retail addresses the pictures from the
 // screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in 512ths of its
 // texture.
 template <class tScreen>
@@ -986,14 +986,12 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md (only names of data the split asm cuts differ)
+// 98.4%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
-    const tAIUnknownRoster* roster = &D_0032B390.Roster;
-    tAIUnknown3264* results = &D_0032B390.Unknown3264;
-    tAIUnknown3294* record = results->getRecord(D_0032B390.func_00166598(0));
-    switch (roster->Unknown320) {
+    tAIUnknown3294* record = getRecord(0);
+    switch (getMode(&D_0032B390.Roster)) {
     case 1:
         func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
         break;
@@ -1187,14 +1185,14 @@ int c2PFELoad::unknownSlot3()
 
 INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
 #ifdef SKIP_ASM
+// 99.5%, see doc/problematic_functions.md
 void c2PFELoad::func_0024BBD0()
 {
     int rider0 = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
     int rider1 = D_0032B390.func_00164330(D_0032B390.func_00166580(1));
-    const tAIUnknownRoster* roster = &D_0032B390.Roster;
     tAIUnknown3294* record0 = getRecord(0);
     tAIUnknown3294* record1 = getRecord(1);
-    switch (roster->Unknown320) {
+    switch (getMode(&D_0032B390.Roster)) {
     case 1:
         func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
         break;

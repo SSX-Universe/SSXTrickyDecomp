@@ -36,7 +36,7 @@ inline void gGenPatchNormal(t4Vector& normal, const t4Vector& a, const t4Vector&
     }
 }
 
-// 99.3%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
                                      float& t, tIntHint* hint)
 {
@@ -101,9 +101,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         const t4Vector* v01 = v00 + step;
         const t4Vector* v11 = v10 + step;
         for (int j = 0; j < cells; j++) {
-            const t4Vector& min = cell->mMin;
             gGenPatchMinMax(cell, v00, v10, v01, v11);
-            if (IsInBox(min, cell->mMax)) {
+            if (IsInBox(cell->mMin, cell->mMax)) {
                 gGenPatchNormal(cell->mNorm0, *v11, *v10, *v01);
                 if (IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, t)) {
                     if (Precision == kIntPrecision_High) {
@@ -147,9 +146,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
 
 INCLUDE_ASM("intersect/worldinttypes", IsMeshInt__19cWorldIntersectTypePC14tPolyModelMeshbP8t4VectorT3Pf);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t4Vector* point, t4Vector* hitNormal,
-                                        float* param)
+                                    float* param)
 {
     t4Vector hitPoint;
     t4Vector hitDir;
@@ -157,27 +155,27 @@ bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t
     float ideal = GetIdealParam();
     float best = 1.0e30f;
     for (int i = 0; i < mesh->NumFaces; i++) {
-            const t4Vector& normal = mesh->Normal[i];
-            const t4Vector& v0 = mesh->Vertex[mesh->Face[i][0]];
-            const t4Vector& v1 = mesh->Vertex[mesh->Face[i][1]];
-            const t4Vector& v2 = mesh->Vertex[mesh->Face[i][2]];
-            bool hit;
-            if (is2Sided) {
-                hit = Is2SidedTriInt(v0, v1, v2, normal, hitPoint, hitDir, t);
-            } else {
-                hit = IsTriInt(v0, v1, v2, normal, hitPoint, hitDir, t);
-            }
-            if (hit) {
-                if (EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
-                    *point = hitPoint;
-                    *hitNormal = hitDir;
-                    *param = t;
-                    if (ideal < 0.0f) {
-                        return true;
-                    }
+        const t4Vector& normal = mesh->Normal[i];
+        const t4Vector& v0 = mesh->Vertex[mesh->Face[i][0]];
+        const t4Vector& v1 = mesh->Vertex[mesh->Face[i][1]];
+        const t4Vector& v2 = mesh->Vertex[mesh->Face[i][2]];
+        bool hit;
+        if (is2Sided) {
+            hit = Is2SidedTriInt(v0, v1, v2, normal, hitPoint, hitDir, t);
+        } else {
+            hit = IsTriInt(v0, v1, v2, normal, hitPoint, hitDir, t);
+        }
+        if (hit) {
+            if (EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
+                *point = hitPoint;
+                *hitNormal = hitDir;
+                *param = t;
+                if (ideal < 0.0f) {
+                    return true;
                 }
-                best = t;
             }
+            best = t;
+        }
     }
     return best != 1.0e30f;
 }

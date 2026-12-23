@@ -148,18 +148,10 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi);
 #ifdef SKIP_ASM
 // 96.0%, see doc/problematic_functions.md
-// Descriptive names: the first is inlined twice in the second.
+// Descriptive name: inlined twice below.
 inline int clampCell(int value, int low, int high)
 {
     return value < low ? low : high < value ? high : value;
-}
-
-inline tPS2TGroup* groupAt(cObjUnknown346488* obj, int x, int y)
-{
-    cAIUnknownRefTable* table = obj->Table;
-    x = clampCell(x, 0, table->Unknown2C - 1);
-    y = clampCell(y, 0, table->Unknown30 - 1);
-    return static_cast<tPS2TGroup*>(table->Objects[y * table->Unknown2C + x]);
 }
 
 void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count)
@@ -187,7 +179,10 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     maxY = maxY <? table->Unknown30 - 1;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            tPS2TGroup* group = groupAt(obj, i, j);
+            cAIUnknownRefTable* groups = obj->Table;
+            int column = clampCell(i, 0, groups->Unknown2C - 1);
+            int row = clampCell(j, 0, groups->Unknown30 - 1);
+            tPS2TGroup* group = static_cast<tPS2TGroup*>(groups->Objects[row * groups->Unknown2C + column]);
             if (group) {
                 obj->func_00260F98(group);
             }

@@ -325,7 +325,7 @@ public:
     /* 0x130 */ unsigned short Unknown130[1];
 };
 
-// A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0xA72 bytes. The class is named after
+// A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
 // its first function; no name for it is known. Its functions are out of line in the asm of bx/.
 class cUnknown195FF0 {
 public:
@@ -369,7 +369,7 @@ public:
 };
 
 // A widget that draws text through an embedded layout object at 0x12C. Slots 9, 13, 24, 38 and 39 are its own.
-// Size at least 0xBA0.
+// Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:
     virtual ~cFE3DWText();

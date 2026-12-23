@@ -35,7 +35,7 @@ struct tPS2INode {
     /* 0x44 */ int LightsCrossingOffset;
     /* 0x48 */ int ParticleModelsOffset;
 
-    // Descriptive name.
+    // Descriptive name: inlined in retail's func_00260458; written in place, that function drops from a match to 91.0%.
     bool isEmpty() const
     {
         return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&
