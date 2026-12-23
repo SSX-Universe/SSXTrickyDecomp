@@ -168,7 +168,7 @@ void cFE3DState::func_002718F0(int mask)
 
 INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 93.5%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 {
     if (commands) {
@@ -189,7 +189,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
         Unknown48->unknownSlot39();
         t4Vector size;
         Unknown48->unknownSlot37(&size);
-        Unknown48->func_002ACB20(t4Vector(595.0f, 37.0f, 0.0f, 1.0f));
+        Unknown48->func_002ACB70(595.0f, 37.0f, 0.0f, 1.0f);
     }
 }
 #endif
