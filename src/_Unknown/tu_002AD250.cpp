@@ -1,5 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
+// These two add the static initialiser retail has.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+
 #pragma implementation "fe3dstate.h"
 #endif
 #include "fe/fe3dstate.h"
@@ -128,7 +132,7 @@ void cFE3DWidget::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD728);
+INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$unknownSlot29__11cFE3DWidgeti);
 
 void func_002AD7D0()
 {

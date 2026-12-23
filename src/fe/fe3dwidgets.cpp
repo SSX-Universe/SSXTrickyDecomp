@@ -25,8 +25,14 @@ void* func_002AC4B0(void* object, int index);         // the overlay record of a
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
 void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
-extern t4Vector D_003D36F0; // white
-extern t4Vector D_003D3700;
+#ifdef SKIP_ASM
+// These two add the static initialiser retail has.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+
+static tVec4F D_003D3700(1.0f, 0.8f, 0.1f, 0.1f);
+static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
+#endif
 extern float D_00348464; // the width and the height of a cell of the name entry
 extern float D_00348468;
 
@@ -73,9 +79,9 @@ void cFE3DIcon::func_002ADE40(int icon, int duration, float x, float y)
 {
     unknownSlot38(t4Vector(x, y, 0, 0));
     Unknown110 = icon;
-    unknownSlot9(reinterpret_cast<const tVec4F&>(D_003D36F0));
-    func_002AC348(5, D_003D3700);
-    func_002AC3B0(5, D_003D36F0, duration, 0);
+    unknownSlot9(D_003D36F0);
+    func_002AC348(5, reinterpret_cast<const t4Vector&>(D_003D3700));
+    func_002AC3B0(5, reinterpret_cast<const t4Vector&>(D_003D36F0), duration, 0);
     unknownSlot3(0);
     Unknown114 = 0;
 }
@@ -1201,7 +1207,7 @@ int cFE3DScrollingText::unknownSlot28(const int* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B25C0);
+INCLUDE_ASM("fe/fe3dwidgets", _GLOBAL_$I$unknownSlot39__18cFE3DWColouredText);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B26B0__18cFE3DScrollingTexti);
 

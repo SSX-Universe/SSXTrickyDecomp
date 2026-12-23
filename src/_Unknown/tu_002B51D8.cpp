@@ -5,6 +5,9 @@
 #include "fe/fe3dwidgets.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+// These two add the static initialiser retail has.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
@@ -417,7 +420,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B64B8);
+INCLUDE_ASM("_Unknown/tu_002B51D8", _GLOBAL_$I$unknownSlot44__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot17__10cFE3DWList);
 #ifdef SKIP_ASM
