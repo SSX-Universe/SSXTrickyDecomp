@@ -239,7 +239,6 @@ void func_0022B330(void* block)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 // Triggers every audio volume near the view's position: those of the instances in its grid cell.
 void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
 {

@@ -153,7 +153,7 @@ void cSplinePathNode::func_001FA838(t4Vector* direction)
 
 INCLUDE_ASM("object/splinepathnode", func_001FA8D8__15cSplinePathNodeiP8t4Vectorf);
 #ifdef SKIP_ASM
-// 94.8%: hazard nops, and retail keeps the starting pitch in a register of its own
+// 97.2%: hazard nops, and retail keeps the starting pitch in a register of its own
 void cSplinePathNode::func_001FA8D8(int index, t4Vector* direction, float distance)
 {
     float pitch = 0.0f;
