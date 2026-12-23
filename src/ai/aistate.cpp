@@ -22,7 +22,7 @@ void cPreRaceHandler::OnGainState(cAI& ai)
     } else {
         State = 2;
         for (int i = 0; i < D_0032B390.func_00164288(); i++) {
-            tAIUnknownTableSlot* slot = (tAIUnknownTableSlot*)D_0032B390.func_00164318(i);
+            tAIUnknownTableSlot* slot = reinterpret_cast<tAIUnknownTableSlot*>(D_0032B390.func_00164318(i));
             D_0032B390.func_00167010(slot->Unknown1C.Unknown00, D_0032B390.Roster.Unknown31C);
         }
         gWorldTriggerManager->MonitorTriggers(false, false);

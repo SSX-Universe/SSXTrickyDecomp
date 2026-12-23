@@ -131,7 +131,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291DA8__17cFEStateMCOverlayiii);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_00291DA8(int id, int arg, int flags)
 {
-    func_00291E00(func_002C5160((cUnknownTextTable*)D_00337C58->Unknown50, id), arg, flags);
+    func_00291E00(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id), arg, flags);
 }
 #endif
 

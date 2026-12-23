@@ -38,7 +38,7 @@ INCLUDE_ASM("lib/spch/spchbank", func_002BB098);
 // 74.3%, see doc/problematic_functions.md
 void func_002BB098(int count, void* bankMem)
 {
-    VOXBANKHDR** banks = (VOXBANKHDR**)bankMem;
+    VOXBANKHDR** banks = static_cast<VOXBANKHDR**>(bankMem);
     D_00348DD0 = count;
     D_00348DCC = banks;
     if (banks) {

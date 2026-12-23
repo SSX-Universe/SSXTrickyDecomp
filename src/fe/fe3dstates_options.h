@@ -5,20 +5,11 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dstate.h"
-#include "main/memcard.h"
+#include "fe/fe3dstatemcoverlay.h"
 
 // The options menu screen (RTTI cFE3DStateOptions, derived from cFE3DState; 27 slots). Its code is in
 // fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
 // members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
-
-// The memory card overlay screen the options screen opens (RTTI: derived from cFE3DState and cMCOverlayManager, which
-// holds the first 0x42C bytes). Its code is in fe/fe3dstatemcoverlay. Size 0x2C84.
-class cFEStateMCOverlay : public cMCOverlayManager, public cFE3DState {
-public:
-    cFEStateMCOverlay(int unknown1, int unknown2);
-
-    /* 0x480 */ char Unknown480[0x2804];
-};
 
 // An entry of the menu above: a widget that holds a menu at 0x114.
 class cFE3DStateOptionsItem : public cFE3DWidget {

@@ -26,7 +26,7 @@ void* SNDBANKI_getppatch(BANKVER5* header, int patch)
         return 0;
     }
     if (header->patch[patch]) {
-        return (char*)&header->patch[patch] + header->patch[patch];
+        return reinterpret_cast<char*>(&header->patch[patch]) + header->patch[patch];
     }
     return 0;
 }
