@@ -58,15 +58,15 @@ tSphereTreeList* cObjUnknown346488::func_00260CA0(const tInstanceRecord* inst)
 
 INCLUDE_ASM("_Unknown/tu_00260B18", func_00260CB8__FP16cAIUnknownRefManiii);
 #ifdef SKIP_ASM
-// 83.1%, see doc/problematic_functions.md
 void* func_00260CB8(cAIUnknownRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {
         return 0;
     }
-    tPS2TGroup* entry = static_cast<tPS2TGroup*>(man->Table->Objects[group]);
-    tPS2INode* inode = &entry->INodes[node];
-    return inode->Patches[patch].Pointer;
+    tPS2INode* inode = &static_cast<tPS2TGroup*>(man->Table->Objects[group])->INodes[node];
+    // The node's reference to the patch, which was resolved to a pointer (the name is needed for the match).
+    tPatchRef* ref = &inode->Patches[patch];
+    return ref->Pointer;
 }
 #endif
 
