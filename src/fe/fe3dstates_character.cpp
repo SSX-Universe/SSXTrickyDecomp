@@ -405,6 +405,7 @@ void cFE3DStateTrickBook::func_00274EC0(cFE3DState* other)
 INCLUDE_ASM("fe/fe3dstates_character", func_00275888__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
 // Reads the ID through an inline, as retail does (func_002ACF48 is the out-of-line copy).
+// Descriptive name: getID.
 inline int getID(const cListNode* node)
 {
     return node->ID;

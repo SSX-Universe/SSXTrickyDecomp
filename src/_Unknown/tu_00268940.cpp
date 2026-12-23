@@ -36,7 +36,7 @@ public:
 };
 
 // What slots 10 and 11 of the widget group do; retail has them inside cFE3DDialog's as well.
-// Descriptive names: renderGroup, renderGroupText.
+// Descriptive name: renderGroup.
 static inline void renderGroup(cFE3DWGroup* group, int value)
 {
     if (group->Unknown14) {
@@ -49,6 +49,8 @@ static inline void renderGroup(cFE3DWGroup* group, int value)
     }
 }
 
+// The same for the text.
+// Descriptive name: renderGroupText.
 static inline void renderGroupText(cFE3DWGroup* group)
 {
     if (group->Unknown14) {

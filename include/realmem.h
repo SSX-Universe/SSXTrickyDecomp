@@ -36,6 +36,14 @@ void func_0023D420(struct tMemPool* pool, void* block);
 #ifdef __cplusplus
 #include "string.h"
 
+// Whether the block lies in the pool.
+// Descriptive name: isInPool.
+static inline int isInPool(const tMemPool* pool, const void* block)
+{
+    int offset = reinterpret_cast<int>(block) - pool->Start;
+    return offset > 0 && offset < pool->Size;
+}
+
 // Allocates from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and
 // fills the block: with zeros if the sign bit of flags is set, otherwise with fill (0xDEADC0DE for `new`,
 // 0xDEADC0ED for `new[]`), so uninitialised reads show up. Inline, as in retail.

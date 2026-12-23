@@ -3,6 +3,10 @@
 Every decompiled function that doesn't match yet has a row here: its best match, what still differs, and every
 form tried, so the next attempt starts from there. Remove the row when the function matches.
 
+Inline asm in shared headers: `src/math/vector.h`'s operators for `t4Vector` (`+`, `-`, `+=`, `-=` and `*=`) are EA's
+hand-written VU0 code, with SSX 3's bodies. Retail has the same `lqc2`, VU0 operation, `sqc2` sequence inlined in its
+callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is in `doc/styleguide.md`.
+
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
 | `func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14` | `main/gamedata` | 47.0% | Retail loads all three source words before the first store; the direct copy loads and stores one word at a time. | Direct copy with the zero stores in both orders, chained and first. Lead: an inline helper that takes the three values as `int` arguments matches, as do three locals that only load the values first (banned). |
@@ -323,7 +327,7 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 | `loadTrackPaths__8cPathSysPc` | `_Unknown/tu_001983D0` | 97.4% | only nops: ours has an extra one in the short array-constructor loop, which shifts the alignment nops after it | reference to the member, direct store |
 | `loadAIPaths__8cPathSysPc` | `_Unknown/tu_001983D0` | 96.6% | only nops: ours has an extra one in the short array-constructor loop, which shifts the alignment nops after it | reference to the member, direct store |
 | `func_001C4468__16cPS2DrawStateMani` | `render/bxps2tex` | 97.3% | `this` and its +0x8000 copy get s1/s2 the other way round; the CurrentStateValid store comes earlier | while and for loops, own variable for the new node, five store orders, last/first load order |
-| `func_001C8BC8__14cUnknown1C8C38` | `_Unknown/tu_001C7E90` | 30.9% | first version, not refined | one form |
+| `func_001C8BC8__14cUnknown1C8C38` | `_Unknown/tu_001C7E90` | 24.6% | first version, not refined | one form; the point set by an inline helper: 30.9% |
 | `__14cUnknown1C8C38` | `_Unknown/tu_001C7E90` | 23.3% | retail stores Texture = -1 before loading D_0032DB6C and 0x178 before 0x174, 0x80 in a branch-likely delay slot | chained assignment in if/else; values in stack variables (35.8%, less natural) |
 | `func_001CDFC0__14cLensFXObjNodef` | `render/lightman` | 30.0% | first version, not refined | one form |
 | `func_001D4020__14cUnknown1D3BB0` | `ui/mockupeditor` | 95.7% | the splitter cut the last `jr ra` off into func_001D40E4 / func_001D41B4 | - |
@@ -352,10 +356,11 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 | `func_0024A188__9c1PFELoad` | `main/loadmodules` | 94.4% | three float to int conversions through $f4; roster and record addresses loaded separately | roster local, mode local, getter |
 | `func_0024BBD0__9c2PFELoad` | `main/loadmodules` | 93.1% | six conversions through $f4; roster address in a register | getter |
 | `__15cFELoadFromQuiti` | `main/loadmodules` | 96.1% | cUnknown195FF0 has no constructor declared in fe/fe3dwidgets.h | n/a |
-| `func_0024F520__17cRiderRankingLoad` | `main/loadmodules` | 93.2% | stack order of `rider` and `board` (retail 0 and 4) | locals, struct (92.5), references, pointers, parameter orders |
+| `func_0024F520__17cRiderRankingLoad` | `main/loadmodules` | 85.5% | stack order of `rider` and `board` (retail 0 and 4) | locals, struct (92.5), references, pointers, parameter orders. The rider and board search in an inline of its own: 93.2%, but nothing else uses it |
 | `func_00260060__FP16cAIUnknownRefManPv` | `_Unknown/tu_0025EDF0` | 56.3% | retail keeps the mode's lui and the constants 0x4C/3/5 in the outer loop | index, while, table local, continue, record local |
 | `func_00267B18__14cFE3DCharacterc` | `fe/fe3dcharacter` | 94.8% | retail shares s2 between `second` and func_002679A0's result | char, int, cast, declaration orders, conditional argument |
 | `func_0026BE38__19cFE3DCameraCombinedi` | `fe/fe3danim` | 99.8% | missing %lo relocations in the split asm | n/a |
 | `func_00275760__10cFE3DStatei` | `fe/fe3dstate` | 81.9% | func_002AD7E8 is inlined in retail | local inline copy: 100 |
 | `func_002764A0__25cFE3DStateCharacterSelect` | `fe/fe3dstates_character` | 97.7% | order of the last constructor store and `Unknown6C = 1` | separate cFE3DStateUserName variable (92.2), cast on `next` |
 | `func_00276460__20cFE3DStateCustomBody` | `fe/fe3dstates_character` | 91.3% | retail adds the entry's offset before the character's | an inline that returned a reference to the entry: matched, but it had no other use |
+| `unknownSlot12__15cFE3DAnimRotate` | `fe/fe3danim` | 86.3% | retail builds the scaled difference of the two vectors in a temporary first | an inline that returned the difference: matched, but nothing else uses it |

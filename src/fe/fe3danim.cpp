@@ -94,17 +94,13 @@ inline t3Vector& operator+=(t3Vector& a, const t3Vector& b)
     return a;
 }
 
-// The part of the way from one vector to another (an inline of retail with no symbol).
-inline t3Vector unknownDelta(const t3Vector& from, const t3Vector& to, float fraction)
-{
-    return t3Vector((to.Vector.X - from.Vector.X) * fraction, (to.Vector.Y - from.Vector.Y) * fraction,
-                    (to.Vector.Z - from.Vector.Z) * fraction);
-}
-
+// 86.3%, see doc/problematic_functions.md
 void cFE3DAnimRotate::unknownSlot12()
 {
     cFE3DAnim::unknownSlot12();
-    t3Vector value = unknownDelta(Unknown0B0, Unknown0BC, Unknown0A0);
+    t3Vector value((Unknown0BC.Vector.X - Unknown0B0.Vector.X) * Unknown0A0,
+                   (Unknown0BC.Vector.Y - Unknown0B0.Vector.Y) * Unknown0A0,
+                   (Unknown0BC.Vector.Z - Unknown0B0.Vector.Z) * Unknown0A0);
     value += Unknown0B0;
     if (Unknown0AC) {
         Unknown0AC->Unknown90 = value;

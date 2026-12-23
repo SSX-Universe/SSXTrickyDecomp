@@ -14,11 +14,14 @@
 
 #ifdef SKIP_ASM
 // The table func_002C5160 takes a string id's text from.
+// Descriptive name: getTexts.
 inline cUnknownTextTable* getTexts()
 {
     return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
 }
 
+// A rider's name.
+// Descriptive name: getRiderName.
 inline const char* getRiderName(int rider)
 {
     const tAIUnknown331EA8* entry = &D_00331EA8[rider];
@@ -26,33 +29,21 @@ inline const char* getRiderName(int rider)
 }
 
 // The level of the rider on a pad.
+// Descriptive name: getLevel.
 inline int getLevel(int pad)
 {
     return reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_0032B390.func_00166580(pad)))->func_00164060();
 }
 
 // What a rider did in the race.
+// Descriptive name: getRecord.
 inline tAIUnknown3294* getRecord(int pad)
 {
     return reinterpret_cast<tAIUnknown3264*>(D_0032B390.Unknown3264)->getRecord(D_0032B390.func_00166598(pad));
 }
 
-// The rider of the first pad and the board among the prizes of the race (0 if there is none).
-inline void getPrizeBoard(int& rider, int& board)
-{
-    board = 0;
-    rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
-    int count = D_003353F8;
-    const tAIUnknown335400* prizes = D_00335400;
-    for (int i = 0; i < count; i++) {
-        if (prizes[i].Unknown04 == 4) {
-            board = prizes[i].Unknown08;
-            break;
-        }
-    }
-}
-
 // The roster's mode.
+// Descriptive name: getMode.
 inline int getMode(const tAIUnknownRoster* roster)
 {
     return roster->Unknown320;
@@ -1402,12 +1393,20 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// 93.2%, see doc/problematic_functions.md
+// 85.5%, see doc/problematic_functions.md
 void cRiderRankingLoad::func_0024F520()
 {
-    int rider;
-    int board;
-    getPrizeBoard(rider, board);
+    // The rider of the first pad and the board among the prizes of the race (0 if there is none).
+    int board = 0;
+    int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    int count = D_003353F8;
+    const tAIUnknown335400* prizes = D_00335400;
+    for (int i = 0; i < count; i++) {
+        if (prizes[i].Unknown04 == 4) {
+            board = prizes[i].Unknown08;
+            break;
+        }
+    }
     func_0017CC80(Text0, func_002C5160(getTexts(), 0xD2A));
     func_0017CC80(Text1, func_002C5160(getTexts(), 0xD2B));
     func_0017CC80(Text2, func_002C5160(getTexts(), 0xD2C));

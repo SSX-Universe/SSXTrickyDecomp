@@ -62,13 +62,6 @@ static inline void setCommand(tDrawState* state, bool& dirty, int command, unsig
 
 int REF_decode(const void* packed, void* dest, int flag); // EA's refpack decoder
 
-// Whether the block lies in the pool.
-static inline int isInPool(const tMemPool* pool, const void* block)
-{
-    int offset = reinterpret_cast<int>(block) - pool->Start;
-    return offset > 0 && offset < pool->Size;
-}
-
 INCLUDE_ASM("render/ps2graphicsman", _$_10cBezierMan);
 #ifdef SKIP_ASM
 cBezierMan::~cBezierMan()

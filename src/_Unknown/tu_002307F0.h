@@ -52,7 +52,7 @@ struct tAudioUnknownC {
 extern tAudioUnknownC D_00335400[];
 extern int D_003353F8; // how many
 
-// SSX 3's inlines of cCircBuffer.
+// SSX 3's inlines of cCircBuffer (src/sound/asyncsys.h there; PSP names).
 inline bool Empty(const cCircBuffer* buffer)
 {
     return buffer->Head == buffer->Tail;
@@ -83,6 +83,7 @@ inline void Pop(cCircBuffer* buffer)
 }
 
 // The dot product of a direction and the first three components of a t4vect.
+// Descriptive name: Dot.
 inline float Dot(const t3vect& a, const t4vect& b)
 {
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;

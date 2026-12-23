@@ -84,13 +84,6 @@ INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DC0);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DF0__FPv);
 #ifdef SKIP_ASM
-// Whether the block lies in the pool.
-static inline int isInPool(const tMemPool* pool, const void* block)
-{
-    int offset = reinterpret_cast<int>(block) - pool->Start;
-    return offset > 0 && offset < pool->Size;
-}
-
 // Frees a block: back to the game's pool if it came from there, otherwise to REAL.
 void func_001D8DF0(void* block)
 {

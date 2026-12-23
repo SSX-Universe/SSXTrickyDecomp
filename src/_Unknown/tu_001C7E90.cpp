@@ -76,21 +76,15 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C7E90);
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8BC8__14cUnknown1C8C38);
 #ifdef SKIP_ASM
-// 30.9%, see doc/problematic_functions.md
-// Makes a point of a position.
-static inline void setPoint(t4Vector& point, const t3Vector& position)
-{
-    point.Vector.X = position.Vector.X;
-    point.Vector.Y = position.Vector.Y;
-    point.Vector.Z = position.Vector.Z;
-    point.Vector.W = 1.0f;
-}
-
+// 24.6%, see doc/problematic_functions.md
 void cUnknown1C8C38::func_001C8BC8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     t4Vector point;
-    setPoint(point, Position);
+    point.Vector.X = Position.Vector.X;
+    point.Vector.Y = Position.Vector.Y;
+    point.Vector.Z = Position.Vector.Z;
+    point.Vector.W = 1.0f;
     graphics->func_001E8FD8(&point, &Unknown090, &Unknown0D0, 1.0f, Texture);
 }
 #endif
