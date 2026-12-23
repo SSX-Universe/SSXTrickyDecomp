@@ -1,9 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "main/gamedata.h"
+#include "ai/ai.h"
 #include "bx/appman.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
+#include "replay/replay.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166840__15tAIUnknownTable);
@@ -33,6 +35,17 @@ void tAIUnknownTable::func_00166870()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_001668A0__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// Loads the replay that was read after the roster at 0x36FC, and frees both.
+void tAIUnknownTable::func_001668A0()
+{
+    if (Unknown36FC) {
+        char* data = static_cast<char*>(Unknown36FC) + sizeof(Roster);
+        D_00337C58->Unknown730->Unknown40->load(&data);
+        func_00166840();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0__20tAIUnknownCoursePartiii);
 #ifdef SKIP_ASM
