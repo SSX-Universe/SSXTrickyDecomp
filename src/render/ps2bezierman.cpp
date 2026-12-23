@@ -94,6 +94,12 @@ static inline void writeLods(unsigned long* packet, int at, const tPatchEntry* e
 #endif
 
 INCLUDE_ASM("render/ps2bezierman", __13cPS2BezierMan);
+#ifdef SKIP_ASM
+cPS2BezierMan::cPS2BezierMan()
+{
+    Init();
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", _$_13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -733,12 +739,36 @@ void cPS2BezierMan::SetNearLOD(float lod)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB898);
+INCLUDE_ASM("render/ps2bezierman", func_001DB898__13cPS2BezierMan);
+#ifdef SKIP_ASM
+unsigned int cPS2BezierMan::func_001DB898()
+{
+    return Unknown534[3];
+}
+#endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8A0);
+INCLUDE_ASM("render/ps2bezierman", func_001DB8A0__13cPS2BezierMan);
+#ifdef SKIP_ASM
+unsigned int cPS2BezierMan::func_001DB8A0()
+{
+    return Unknown534[2];
+}
+#endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8A8);
+INCLUDE_ASM("render/ps2bezierman", func_001DB8A8__13cPS2BezierMan);
+#ifdef SKIP_ASM
+unsigned int cPS2BezierMan::func_001DB8A8()
+{
+    return Unknown534[1];
+}
+#endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB8B0);
+INCLUDE_ASM("render/ps2bezierman", func_001DB8B0__13cPS2BezierMan);
+#ifdef SKIP_ASM
+unsigned int cPS2BezierMan::func_001DB8B0()
+{
+    return Unknown534[0];
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", __tf13cPS2BezierMan);

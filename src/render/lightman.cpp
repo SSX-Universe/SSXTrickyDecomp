@@ -407,7 +407,13 @@ INCLUDE_ASM("render/lightman", LoadLight__9cLightManii);
 
 INCLUDE_ASM("render/lightman", CreateAmbient__9cLightManiRC5tARGBf);
 
-INCLUDE_ASM("render/lightman", func_001CE400);
+INCLUDE_ASM("render/lightman", getTheLightMan__9cLightMan);
+#ifdef SKIP_ASM
+cLightMan* cLightMan::getTheLightMan()
+{
+    return TheLightMan;
+}
+#endif
 
 INCLUDE_ASM("render/lightman", __tf9cLightMan);
 

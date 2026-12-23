@@ -36,6 +36,8 @@ public:
     virtual void SetChannel(int light, int channel) {}                                        // slot 13
     virtual void ClearChannel(int channel) {}                                                 // slot 14
 
+    static cLightMan* getTheLightMan();
+
     static cLightMan* TheLightMan; // set by the constructor
 };
 

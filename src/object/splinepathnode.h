@@ -9,6 +9,8 @@
 #include "object/nodereplay.h"
 #include "replay/recordheader.h"
 
+struct tRGB;
+
 // Four floats a script gives (unnamed; nothing in this unit reads them).
 struct tUnknown1FA108 {
     tUnknown1FA108() {}
@@ -94,6 +96,8 @@ public:
     void func_001FA838(t4Vector* direction);
     void func_001FA8D8(int index, t4Vector* direction, float distance);
     void func_001FAAD0(t4Vector* direction);
+    void func_001FB300(const tRGB& colour); // sets the colour the path is drawn in
+    void func_001FB350(float speed); // in units a second
 
     /* 0x64 */ cUnknown2514C0 Path;
     /* 0x78 */ tInstanceRecord* Instance;

@@ -7,6 +7,13 @@
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "_Unknown/tu_00198810.h"
+#include "ui/overlaycolours.h"
+
+// Four more colours of this file's own, and the order retail's initialiser sets them up in. Descriptive names.
+static tRGB PathMagenta = tRGB(1.0f, 0.0f, 1.0f);
+static tRGB PathPurple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 void func_001CE278(tLightMats* mats);
@@ -267,15 +274,32 @@ void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FB230);
+INCLUDE_ASM("object/splinepathnode", _GLOBAL_$I$__15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 
-INCLUDE_ASM("object/splinepathnode", func_001FB300);
+INCLUDE_ASM("object/splinepathnode", func_001FB300__15cSplinePathNodeRC4tRGB);
+#ifdef SKIP_ASM
+void cSplinePathNode::func_001FB300(const tRGB& colour)
+{
+    Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B);
+}
+#endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FB350);
+INCLUDE_ASM("object/splinepathnode", func_001FB350__15cSplinePathNodef);
+#ifdef SKIP_ASM
+void cSplinePathNode::func_001FB350(float speed)
+{
+    Speed = speed / 60.0f;
+}
+#endif
 
 INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
 
 INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
+#ifdef SKIP_ASM
+cUnknown2514C0::~cUnknown2514C0()
+{
+}
+#endif
 
 INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
 

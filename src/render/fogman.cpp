@@ -9,7 +9,7 @@
 #include "bx/appman.h"
 
 #ifdef SKIP_ASM
-extern tFogParticle D_0033D810[100];
+tFogParticle D_0033D810[100];
 extern tFogSortKey D_0033EAD0[];
 int func_001CAD28(const void* a, const void* b); // orders two sort keys by depth, nearest first
 
@@ -62,6 +62,12 @@ static inline int calcSortZ(cPS2GraphicsMan* graphics, const t4Vector& point)
 #endif
 
 INCLUDE_ASM("render/fogman", __10cFogObjMani);
+#ifdef SKIP_ASM
+cFogObjMan::cFogObjMan(int bucket) : cBxObjNode(bucket)
+{
+    func_001C9BA8();
+}
+#endif
 
 INCLUDE_ASM("render/fogman", _$_10cFogObjMan);
 #ifdef SKIP_ASM
@@ -379,9 +385,15 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
 }
 #endif
 
-INCLUDE_ASM("render/fogman", func_001CAD28);
+INCLUDE_ASM("render/fogman", func_001CAD28__FPCvT0);
+#ifdef SKIP_ASM
+int func_001CAD28(const void* a, const void* b)
+{
+    return static_cast<const tFogSortKey*>(a)->miZ < static_cast<const tFogSortKey*>(b)->miZ;
+}
+#endif
 
-INCLUDE_ASM("render/fogman", func_001CAD38);
+INCLUDE_ASM("render/fogman", _GLOBAL_$I$D_0033D810);
 
 INCLUDE_ASM("render/fogman", __tf13cPS2FogVolume);
 

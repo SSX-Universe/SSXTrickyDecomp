@@ -1,3 +1,8 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ui/overlayrecord.h"
 
-INCLUDE_ASM("_Unknown/tu_001D9BA8", func_001D9BA8);
+tOverlayRecord D_003D0EF0;
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001D9BA8", _GLOBAL_$I$D_003D0EF0);

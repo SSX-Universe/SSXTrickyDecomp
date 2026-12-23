@@ -10,6 +10,7 @@
 #include "math/eamath.h"
 #include "render/bxps2tex.h"
 #include "_Unknown/tu_001D8BC8.h"
+#include "ui/overlaycolours.h"
 
 extern int D_00392CF8[]; // blend modes
 #endif
@@ -349,7 +350,7 @@ void cParticleMan::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9A68);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", _GLOBAL_$I$func_001D8BC8__11tNodeEffect);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __tf12cParticleMan);
 

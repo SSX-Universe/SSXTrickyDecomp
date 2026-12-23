@@ -34,6 +34,7 @@ struct tUnknown33F150 {
 // which calls cBackdropOverlay's). Its vtable is at 0x394338.
 class cReplayControlOverlay : public cBackdropOverlay {
 public:
+    cReplayControlOverlay();
     virtual ~cReplayControlOverlay();
     virtual void func_001C0060();
     virtual void func_001A88F8();
@@ -67,7 +68,8 @@ public:
     /* 0x364 */ float Unknown364;
     /* 0x368 */ char Unknown368[4];
     /* 0x36C */ float Unknown36C;
-    /* 0x370 */ char Unknown370[8];
+    /* 0x370 */ float Unknown370; // from the title's extent
+    /* 0x374 */ int Unknown374; // the height of the title's font
     /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
     /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow

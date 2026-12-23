@@ -117,6 +117,11 @@ public:
     void func_001DB1C8();
     void func_001DB1E8();
     void func_001DB4F8();
+    // The programs' constants for each kind of patch.
+    unsigned int func_001DB898();
+    unsigned int func_001DB8A0();
+    unsigned int func_001DB8A8();
+    unsigned int func_001DB8B0();
     void func_001DB530(float*& table);
     void func_001DA5C8(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
 

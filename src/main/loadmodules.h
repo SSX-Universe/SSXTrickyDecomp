@@ -33,7 +33,6 @@ struct tFloat4 {
 
 // Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
 // their names; named after the address of their constructor).
-// Size 0x3C: a picture loaded from a file.
 // How a record of the object below turns its count into a value (descriptive names).
 enum eUnknown1F0E58Type {
     RECORDTYPE_UP = 0,
