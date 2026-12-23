@@ -9,6 +9,7 @@
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0setmacflags);
 #ifdef SKIP_ASM
+// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 // Recreates saved VU0 MAC flags with one vector multiply that sets them: each lane's operands are picked by its zero
 // and overflow or underflow bits, and the second one is negated for the sign bit.
 void SNDDRV_vu0setmacflags(int flags)
@@ -103,6 +104,7 @@ void SNDDRV_vu0save(void* buf)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
 #ifdef SKIP_ASM
+// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 // Puts the VU0 registers SNDDRV_vu0save saved back.
 void SNDDRV_vu0restore(void* buf)
 {

@@ -27,7 +27,9 @@ address	name	unit	hand-written part	signs	checked by
 002DA710	DTSENC_quantize8bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
 002DA770	DTSENC_quantize5bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
 002DA7E0	DTSENC_decimatelfe	snd/ps2/dtsencoder	the whole function	trapping addi (4)	w16
+002DA8D8	SNDDRV_vu0setmacflags	snd/ps2/snddrv	the block after the loop (lqc2 of both vectors, vmul, vnops); the loop is C	VU0 macro-mode vmul whose result is dropped, only its MAC flags being wanted; three vnops written after it to let them settle	w16
 002DA980	SNDDRV_vu0save	snd/ps2/snddrv	the whole function	COP2 control moves (cfc2, ctc2) and the accumulator read in among the saves of all 31 vf registers; no compiler code around it	w16
+002DAA20	SNDDRV_vu0restore	snd/ps2/snddrv	the two blocks before and after the call of SNDDRV_vu0setmacflags; the prologue, the call and the epilogue are C	the accumulator written (vaddax) and a COP2 control move (ctc2.ni) among the loads of all 31 vf registers; the buffer copied to $8 again after the call	w16
 002DECAC	func_002DECAC	_Unknown/tu_002DECAC	the whole function	loop copying four quadword registers (lq/sq); the same bgez test twice in a row; an entry point past the return, reached by a branch and looped with j	w16
 002E28C8	func_002E28C8	_Unknown/tu_002E1D80	all but the prologue, the table's address and the store of the returned count	trapping add (15) and addi (8); MMI arithmetic	w16
 002E3620	lpcsynthesis__3SndiPCfPfT3	snd/extern/coda/ps2/lpcsynthesis	the whole function	trapping addi (2)	w16
