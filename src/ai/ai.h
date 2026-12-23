@@ -226,114 +226,8 @@ class cAIUnknown72C {
 public:
     /* 0x00 */ char Unknown00[4];
 };
-// What a rider keeps at 0x5AE0 (unnamed): a node of the buckets sits at 0x82C of it. Its first word leads back to
-// the rider.
-class cAIUnknown670 {
-public:
-    int func_001065C8();
-    int func_001065F0();
-
-    /* 0x0 */ char Unknown00[4]; // the size isn't known
-};
 class cBoarderHandler;
-class cBoarderRender;
 
-// Paired records at 0x20 and 0x200 of the rider handler. Size 0x1E0.
-// descriptive name
-struct tBoarderRenderRecord {
-    void clear()
-    {
-        Unknown1C4 = 0;
-        Unknown1C0 = 0;
-    }
-
-    /* 0x000 */ char Unknown000[0x1C0];
-    /* 0x1C0 */ int Unknown1C0;
-    /* 0x1C4 */ int Unknown1C4;
-    /* 0x1C8 */ char Unknown1C8[0x18];
-};
-
-// descriptive name
-struct tBoarderRenderVector {
-    /* 0x00 */ float Values[4];
-};
-
-class cAIUnknown5AE0Base {
-public:
-    void func_0011C648(int state);
-    void func_0011C7D8(int state);
-    void func_0011C6B0();
-    void func_0011C710(int previous);
-    void func_0011C840();
-    void func_0011C8E8(int previous);
-    void func_0011C770();
-    void func_0011C9A0();
-
-    /* 0x000 */ cBoarder* Boarder;
-    /* 0x004 */ char Unknown004[0x1C];
-    /* 0x020 */ tBoarderRenderRecord Unknown020[2];
-    /* 0x3E0 */ cBoarderRender* Unknown3E0;
-    /* 0x3E4 */ char Unknown3E4[0x1C];
-    /* 0x400 */ tBoarderRenderVector Unknown400;
-    /* 0x410 */ tBoarderRenderVector Unknown410[3];
-    /* 0x440 */ tBoarderRenderVector Unknown440[3];
-    /* 0x470 */ tBoarderRenderVector Unknown470;
-    /* 0x480 */ char Unknown480[0x30];
-    /* 0x4B0 */ char Unknown4B0[0x10];
-    /* 0x4C0 */ char Unknown4C0[0x20];
-    /* 0x4E0 */ char Unknown4E0[0x10];
-    /* 0x4F0 */ char Unknown4F0[0x100];
-    /* 0x5F0 */ char Unknown5F0[0x10];
-    /* 0x600 */ char Unknown600[0x10];
-    /* 0x610 */ char Unknown610[0x20];
-    /* 0x630 */ char Unknown630[0x20];
-    /* 0x650 */ char Unknown650[0x10];
-    /* 0x660 */ char Unknown660[0x10];
-    /* 0x670 */ cAIUnknown670 Unknown670;
-    /* 0x674 */ char Unknown674[0x1C];
-    /* 0x690 */ char Unknown690[0x10];
-    /* 0x6A0 */ char Unknown6A0[0x20];
-    /* 0x6C0 */ char Unknown6C0[0x10];
-    /* 0x6D0 */ char Unknown6D0[0x10];
-    /* 0x6E0 */ char Unknown6E0[0x10];
-    /* 0x6F0 */ char Unknown6F0[0x10];
-    /* 0x700 */ char Unknown700[0x10];
-    /* 0x710 */ char Unknown710[0x10];
-    /* 0x720 */ char Unknown720[0x20];
-    /* 0x740 */ char Unknown740[0x80];
-    /* 0x7C0 */ char Unknown7C0[0x10];
-    /* 0x7D0 */ char Unknown7D0[0x10];
-    /* 0x7E0 */ char Unknown7E0[0x10];
-    /* 0x7F0 */ char Unknown7F0[0x10];
-    /* 0x800 */ char Unknown800[0x10];
-    /* 0x810 */ char Unknown810[0xC];
-    /* 0x81C */ float Unknown81C;
-    /* 0x820 */ float Unknown820;
-    /* 0x824 */ int Unknown824;
-    /* 0x828 */ char Unknown828[4];
-};
-// The rider's handler (RTTI name "15cBoarderHandler", type-info function 0x11F628, vtable 0x3661F0; cPlayer and
-// cComputer derive from it). The first base holds the rider pointer and the control objects at 0x480 and after
-// (their RTTI names are the control classes the type-info function lists); the vtable belongs to the cBxSortObjNode
-// at 0x82C, whose entries adjust `this` back by 0x82C. The virtuals are the ones the vtable overrides.
-class cBoarderHandler : public cAIUnknown5AE0Base, public cBxObjNode {
-public:
-    virtual ~cBoarderHandler();
-    virtual void update();
-    virtual void func_0017DF00();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
-    void func_001364D0();
-    void func_00136E38(t4Matrix* out);
-    void func_00136E90();
-    tBoarderRenderVector* func_00136FF0(int index);
-    tBoarderRenderVector* func_00137000(int index);
-    tBoarderRenderVector* func_00137010();
-    tBoarderRenderVector* func_00137018();
-    void func_00137020();
-
-    /* 0x838 */ char Unknown838[0x28]; // cPlayerState follows at 0x860
-};
 // A pair of timers the rider keeps at 0x79C (the size of the object isn't known beyond them).
 class cAIUnknown79C {
 public:
@@ -509,7 +403,7 @@ class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();
     virtual ~cBoarder();
-    virtual void func_00117198();
+    virtual void update();
     virtual void func_00116AB8();
     virtual void func_00122E50();
     virtual void func_0011A348();
@@ -636,6 +530,8 @@ public:
     /* 0x5AF0 */ int Unknown5AF0;
     /* 0x5AF4 */ char Unknown5AF4[0xC];
 };
+#include "ai/boarderhandler.h"
+
 // What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
 class cAIUnknown30 {
 public:

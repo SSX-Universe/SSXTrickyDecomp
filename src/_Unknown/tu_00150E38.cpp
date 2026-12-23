@@ -24,7 +24,6 @@ public:
     void func_00153640(int value);
     cLessonRiderLink* func_00153660();
 
-    /* 0x86C */ int Unknown86C;
     /* 0x870 */ cLessonRiderLink* Unknown870;
     /* 0x874 */ char Unknown874[8];
     /* 0x87C */ cUnknown193118* Unknown87C;

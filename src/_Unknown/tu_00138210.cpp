@@ -82,7 +82,7 @@ void cComputer::func_001383B0()
     Unknown88C = 0;
     Unknown868 = 0;
     Unknown894 = 0;
-    Boarder->Unknown41C = 0;
+    Unknown41C = 0;
     Unknown878 = 26;
     Unknown898 = 0;
     func_0013A2B0();
@@ -98,7 +98,7 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_00138438__9cComputer);
 void cComputer::func_00138438()
 {
     func_001383B0();
-    Boarder->cBoarder::func_00116AB8();
+    cBoarder::func_00116AB8();
 }
 #endif
 
@@ -153,8 +153,8 @@ void cComputer::func_00138AC0(unsigned int* input)
     Unknown884 = 1;
     Unknown87C = 0;
     Unknown880 = 0;
-    if (Boarder->Unknown57B0.Unknown08 < 0.5f) {
-        int value = static_cast<int>(-func_001372F8(Boarder->Unknown360) * 31.0f);
+    if (Unknown57B0.Unknown08 < 0.5f) {
+        int value = static_cast<int>(-func_001372F8(Unknown360) * 31.0f);
         *input = (*input & ~0x3F00) | ((value & 0x3F) << 8);
         Unknown878 = 26;
     }
@@ -181,7 +181,7 @@ int cComputer::func_00139210()
 {
     tPathEventNode** events;
     int mask = 0;
-    int count = Boarder->Unknown57A4->getEventsInRange(Boarder->Unknown340, Boarder->Unknown344 + 0.0f,
+    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 0.0f,
                                                      &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == 27) {
@@ -222,10 +222,10 @@ void cComputer::func_0013A220()
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
     if (game->Unknown1C->Tick % 60 == 0) {
-        int index = Boarder->Slots[5].Unknown10;
+        int index = Slots[5].Unknown10;
         if (index < 0) {
             Unknown86C = Unknown870;
-        } else if (game->func_001814A8(index)->Unknown110 < Boarder->Unknown110) {
+        } else if (game->func_001814A8(index)->Unknown110 < Unknown110) {
             Unknown86C = Unknown870;
         } else {
             Unknown86C = Unknown874;

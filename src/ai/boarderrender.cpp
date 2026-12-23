@@ -3,9 +3,9 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 
-class cBoarderRender : public cBoarder {
+// The effects object at 0x3E0 of cBoarderRender (unnamed, 0xC360 bytes; allocated by the constructor at 0x135278).
+class cAIUnknown3E0 {
 public:
-    virtual ~cBoarderRender();
     void func_00135200();
     void func_00135268(cBoarder* boarder);
 };
@@ -35,11 +35,11 @@ INCLUDE_ASM("ai/boarderrender", func_001350C0);
 
 INCLUDE_ASM("ai/boarderrender", func_00135170);
 
-INCLUDE_ASM("ai/boarderrender", func_00135200__14cBoarderRender);
+INCLUDE_ASM("ai/boarderrender", func_00135200__13cAIUnknown3E0);
 
 INCLUDE_ASM("ai/boarderrender", func_00135258);
 
-INCLUDE_ASM("ai/boarderrender", func_00135268__14cBoarderRenderP8cBoarder);
+INCLUDE_ASM("ai/boarderrender", func_00135268__13cAIUnknown3E0P8cBoarder);
 
 INCLUDE_ASM("ai/boarderrender", func_00135278);
 
@@ -62,7 +62,7 @@ INCLUDE_ASM("ai/boarderrender", func_00136E38__15cBoarderHandlerP8t4Matrix);
 // 68.2%, see doc/problematic_functions.md
 void cBoarderHandler::func_00136E38(t4Matrix* out)
 {
-    *out = Boarder->Unknown5760;
+    *out = Unknown5760;
 }
 #endif
 
@@ -72,7 +72,7 @@ INCLUDE_ASM("ai/boarderrender", func_00136E90__15cBoarderHandler);
 #ifdef SKIP_ASM
 void cBoarderHandler::func_00136E90()
 {
-    Unknown3E0->func_00135268(Boarder);
+    Unknown3E0->func_00135268(this);
 }
 #endif
 

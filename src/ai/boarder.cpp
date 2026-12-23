@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "boarderhandler.h"
+#endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "realmem.h"
@@ -204,40 +207,40 @@ void cBoarder::func_00117190()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00117198__8cBoarder);
+INCLUDE_ASM("ai/boarder", update__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 {
-    cBoarderState& state = *Boarder;
+    cBoarderState& state = *this;
     state.Unknown010 = 0x450;
     state.Unknown014 = 0xDEADBEF8;
     data->write(reinterpret_cast<const char*>(&state), 0x450);
     int version[2];
     version[0] = 1;
     data->write(reinterpret_cast<const char*>(version), 8);
-    Boarder->Unknown46C0.func_00160058(data);
-    Boarder->Unknown57B0.func_00123F08(data);
-    Boarder->Unknown5820.func_00157980(data);
-    func_00109668(Unknown480, data);
-    func_0010AED8(Unknown4B0, data);
-    func_0010C060(Unknown4C0, data);
-    func_001101C0(Unknown4F0, data);
-    func_00110770(Unknown5F0, data);
-    func_001043B8(Unknown610, data);
-    func_00103E78(Unknown630, data);
-    func_00106A00(&Unknown670, data);
-    func_001061E8(Unknown6A0, data);
-    func_00105030(Unknown6F0, data);
-    func_00100558(Unknown700, data);
-    func_00105AD0(Unknown710, data);
-    func_00108050(Unknown720, data);
-    func_00102DC0(Unknown740, data);
-    func_00106CD8(Unknown810, data);
+    Unknown46C0.func_00160058(data);
+    Unknown57B0.func_00123F08(data);
+    Unknown5820.func_00157980(data);
+    func_00109668(static_cast<cAirMotion*>(this), data);
+    func_0010AED8(static_cast<cGroundMotion*>(this), data);
+    func_0010C060(static_cast<cRailSlideMotion*>(this), data);
+    func_001101C0(static_cast<cWipeOutMotion*>(this), data);
+    func_00110770(static_cast<cWipeOutRecoverMotion*>(this), data);
+    func_001043B8(static_cast<cBumpControl*>(this), data);
+    func_00103E78(static_cast<cCruiseControl*>(this), data);
+    func_00106A00(static_cast<cFinishLineControl*>(this), data);
+    func_001061E8(static_cast<cGateAnticipateControl*>(this), data);
+    func_00105030(static_cast<cLandNormalControl*>(this), data);
+    func_00100558(static_cast<cNaturalAirControl*>(this), data);
+    func_00105AD0(static_cast<cPrewindControl*>(this), data);
+    func_00108050(static_cast<cRailSlideControl*>(this), data);
+    func_00102DC0(static_cast<cSpinControl*>(this), data);
+    func_00106CD8(static_cast<cResetWaitControl*>(this), data);
     short index[2];
-    index[0] = D_00337FB8.func_00198688(Boarder->Unknown57A0);
-    index[1] = D_00337FB8.func_001986D8(Boarder->Unknown57A4);
+    index[0] = D_00337FB8.func_00198688(Unknown57A0);
+    index[1] = D_00337FB8.func_001986D8(Unknown57A4);
     data->write(reinterpret_cast<const char*>(index), 4);
 }
 #endif
@@ -246,34 +249,34 @@ INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFram
 #ifdef SKIP_ASM
 void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 {
-    cBoarderState& state = *Boarder;
+    cBoarderState& state = *this;
     data->read(reinterpret_cast<char*>(&state), 0x450);
     int version[2];
     data->read(reinterpret_cast<char*>(version), 8);
-    Boarder->Unknown46C0.func_001600D0(data);
-    Boarder->Unknown57B0.func_00123F30(data);
-    Boarder->Unknown5820.func_001579A8(data);
-    tAIUnknownCell& cell = Boarder->Unknown430;
+    Unknown46C0.func_001600D0(data);
+    Unknown57B0.func_00123F30(data);
+    Unknown5820.func_001579A8(data);
+    tAIUnknownCell& cell = Unknown430;
     cell.Unknown00 = func_00260CB8(&D_00346488, cell.Unknown10, cell.Unknown12, cell.Unknown14);
-    func_00109690(Unknown480, data);
-    func_0010AF00(Unknown4B0, data);
-    func_0010C088(Unknown4C0, data);
-    func_00110218(Unknown4F0, data);
-    func_00110798(Unknown5F0, data);
-    func_001043E0(Unknown610, data);
-    func_00103EA0(Unknown630, data);
-    func_00106A28(&Unknown670, data);
-    func_00106210(Unknown6A0, data);
-    func_00105058(Unknown6F0, data);
-    func_00100580(Unknown700, data);
-    func_00105AF8(Unknown710, data);
-    func_00108078(Unknown720, data);
-    func_00102DE8(Unknown740, data);
-    func_00106D00(Unknown810, data);
+    func_00109690(static_cast<cAirMotion*>(this), data);
+    func_0010AF00(static_cast<cGroundMotion*>(this), data);
+    func_0010C088(static_cast<cRailSlideMotion*>(this), data);
+    func_00110218(static_cast<cWipeOutMotion*>(this), data);
+    func_00110798(static_cast<cWipeOutRecoverMotion*>(this), data);
+    func_001043E0(static_cast<cBumpControl*>(this), data);
+    func_00103EA0(static_cast<cCruiseControl*>(this), data);
+    func_00106A28(static_cast<cFinishLineControl*>(this), data);
+    func_00106210(static_cast<cGateAnticipateControl*>(this), data);
+    func_00105058(static_cast<cLandNormalControl*>(this), data);
+    func_00100580(static_cast<cNaturalAirControl*>(this), data);
+    func_00105AF8(static_cast<cPrewindControl*>(this), data);
+    func_00108078(static_cast<cRailSlideControl*>(this), data);
+    func_00102DE8(static_cast<cSpinControl*>(this), data);
+    func_00106D00(static_cast<cResetWaitControl*>(this), data);
     short index[2];
     data->read(reinterpret_cast<char*>(index), 4);
-    Boarder->Unknown57A0 = &D_00337FB8.TrackPaths[index[0]];
-    Boarder->Unknown57A4 = &D_00337FB8.AIPaths[index[1]];
+    Unknown57A0 = &D_00337FB8.TrackPaths[index[0]];
+    Unknown57A4 = &D_00337FB8.AIPaths[index[1]];
 }
 #endif
 
@@ -316,9 +319,9 @@ void cBoarder::func_00119BE0(float first, float second)
         if (first < 0.0f) {
             first = 0.0f;
         }
-        Unknown5AE0->Unknown81C = second;
-        Unknown5AE0->Unknown820 = first;
-        Unknown5AE0->Unknown824 = -1;
+        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
+        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
+        Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
         func_0011F610(4);
         func_0011F608(0x16);
     }
@@ -331,9 +334,9 @@ INCLUDE_ASM("ai/boarder", func_00119C90__8cBoarderffi);
 void cBoarder::func_00119C90(float first, float second, int third)
 {
     if (Unknown418 < 0 && func_00196858(Unknown57A4, Unknown344)) {
-        Unknown5AE0->Unknown81C = second;
-        Unknown5AE0->Unknown820 = first;
-        Unknown5AE0->Unknown824 = third;
+        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
+        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
+        Unknown5AE0->cResetWaitControlState::Unknown14 = third;
         func_0011F610(4);
         func_0011F608(0x16);
     }
@@ -481,304 +484,304 @@ void cBoarder::func_0011B1F8()
 
 INCLUDE_ASM("ai/boarder", func_0011B348);
 
-INCLUDE_ASM("ai/boarder", func_0011C648__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C648__15cBoarderHandleri);
 #ifdef SKIP_ASM
-void cAIUnknown5AE0Base::func_0011C648(int state)
+void cBoarderHandler::func_0011C648(int state)
 {
-    if (state != Boarder->Unknown424) {
+    if (state != Unknown424) {
         func_0011C6B0();
-        int previous = Boarder->Unknown424;
-        Boarder->Unknown424 = state;
+        int previous = Unknown424;
+        Unknown424 = state;
         func_0011C710(previous);
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C6B0__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C6B0__15cBoarderHandler);
 #ifdef SKIP_ASM
 // 98.1%, see doc/problematic_functions.md
-void cAIUnknown5AE0Base::func_0011C6B0()
+void cBoarderHandler::func_0011C6B0()
 {
-    switch (Boarder->Unknown424) {
+    switch (Unknown424) {
     case 0:
         break;
     case 1:
-        func_00108368(Unknown480);
+        func_00108368(static_cast<cAirMotion*>(this));
         break;
     case 2:
-        func_0010AEC8(Unknown4B0);
+        func_0010AEC8(static_cast<cGroundMotion*>(this));
         break;
     case 3:
-        func_0010B090(Unknown4C0);
+        func_0010B090(static_cast<cRailSlideMotion*>(this));
         break;
     case 4:
         break;
     case 5:
-        func_0010D680(Unknown4F0);
+        func_0010D680(static_cast<cWipeOutMotion*>(this));
         break;
     case 6:
-        func_00110290(Unknown5F0);
+        func_00110290(static_cast<cWipeOutRecoverMotion*>(this));
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C710__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C710__15cBoarderHandleri);
 #ifdef SKIP_ASM
-void cAIUnknown5AE0Base::func_0011C710(int previous)
+void cBoarderHandler::func_0011C710(int previous)
 {
-    switch (Boarder->Unknown424) {
+    switch (Unknown424) {
     case 0:
         break;
     case 1:
-        func_00108310(Unknown480, previous);
+        func_00108310(static_cast<cAirMotion*>(this), previous);
         break;
     case 2:
-        func_00109858(Unknown4B0, previous);
+        func_00109858(static_cast<cGroundMotion*>(this), previous);
         break;
     case 3:
-        func_0010B068(Unknown4C0, previous);
+        func_0010B068(static_cast<cRailSlideMotion*>(this), previous);
         break;
     case 4:
         break;
     case 5:
-        func_0010C198(Unknown4F0, previous);
+        func_0010C198(static_cast<cWipeOutMotion*>(this), previous);
         break;
     case 6:
-        func_00110260(Unknown5F0, previous);
+        func_00110260(static_cast<cWipeOutRecoverMotion*>(this), previous);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C770__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C770__15cBoarderHandler);
 #ifdef SKIP_ASM
-void cAIUnknown5AE0Base::func_0011C770()
+void cBoarderHandler::func_0011C770()
 {
-    switch (Boarder->Unknown424) {
+    switch (Unknown424) {
     case 0:
         break;
     case 1:
-        func_00108378(Unknown480);
+        func_00108378(static_cast<cAirMotion*>(this));
         break;
     case 2:
-        func_0010A0D8(Unknown4B0);
+        func_0010A0D8(static_cast<cGroundMotion*>(this));
         break;
     case 3:
-        func_0010B0D0(Unknown4C0);
+        func_0010B0D0(static_cast<cRailSlideMotion*>(this));
         break;
     case 4:
-        func_0010AFE0(Unknown4E0);
+        func_0010AFE0(static_cast<cStaticMotion*>(this));
         break;
     case 5:
-        func_0010C2F0(Unknown4F0);
+        func_0010C2F0(static_cast<cWipeOutMotion*>(this));
         break;
     case 6:
-        func_001102C8(Unknown5F0);
+        func_001102C8(static_cast<cWipeOutRecoverMotion*>(this));
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C7D8__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C7D8__15cBoarderHandleri);
 #ifdef SKIP_ASM
-void cAIUnknown5AE0Base::func_0011C7D8(int state)
+void cBoarderHandler::func_0011C7D8(int state)
 {
-    if (state != Boarder->Unknown428) {
+    if (state != Unknown428) {
         func_0011C840();
-        int previous = Boarder->Unknown428;
-        Boarder->Unknown428 = state;
+        int previous = Unknown428;
+        Unknown428 = state;
         func_0011C8E8(previous);
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C840__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C840__15cBoarderHandler);
 #ifdef SKIP_ASM
 // 97.9%, see doc/problematic_functions.md
-void cAIUnknown5AE0Base::func_0011C840()
+void cBoarderHandler::func_0011C840()
 {
-    switch (Boarder->Unknown428) {
+    switch (Unknown428) {
     case 0:
         break;
     case 2:
-        func_00104388(Unknown610);
+        func_00104388(static_cast<cBumpControl*>(this));
         break;
     case 3:
-        func_001033C0(Unknown630);
+        func_001033C0(static_cast<cCruiseControl*>(this));
         break;
     case 4:
-        func_00104178(Unknown650);
+        func_00104178(static_cast<cChangeFakieControl*>(this));
         break;
     case 5:
-        func_00104688(Unknown660);
+        func_00104688(static_cast<cFakieCruiseControl*>(this));
         break;
     case 8:
-        func_00106140(Unknown6A0);
+        func_00106140(static_cast<cGateAnticipateControl*>(this));
         break;
     case 10:
-        func_00104780(Unknown6D0);
+        func_00104780(static_cast<cJumpControl*>(this));
         break;
     case 11:
-        func_00104790(Unknown6E0);
+        func_00104790(static_cast<cLandHardControl*>(this));
         break;
     case 12:
-        func_00104E38(Unknown6F0);
+        func_00104E38(static_cast<cLandNormalControl*>(this));
         break;
     case 14:
-        func_001055A8(Unknown710);
+        func_001055A8(static_cast<cPrewindControl*>(this));
         break;
     case 15:
-        func_001075F0(Unknown720);
+        func_001075F0(static_cast<cRailSlideControl*>(this));
         break;
     case 16:
-        func_001029D0(Unknown740);
+        func_001029D0(static_cast<cSpinControl*>(this));
         break;
     case 19:
-        func_00108190(Unknown7E0);
+        func_00108190(static_cast<cWipeOutControl*>(this));
         break;
     case 20:
-        func_00108280(Unknown7F0);
+        func_00108280(static_cast<cBoarderUnknown7F0*>(this));
         break;
     case 22:
-        func_00106A48(Unknown810);
+        func_00106A48(static_cast<cResetWaitControl*>(this));
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C8E8__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C8E8__15cBoarderHandleri);
 #ifdef SKIP_ASM
-void cAIUnknown5AE0Base::func_0011C8E8(int previous)
+void cBoarderHandler::func_0011C8E8(int previous)
 {
-    switch (Boarder->Unknown428) {
+    switch (Unknown428) {
     case 0:
         break;
     case 2:
-        func_00104190(Unknown610, previous);
+        func_00104190(static_cast<cBumpControl*>(this), previous);
         break;
     case 3:
-        func_00102FB0(Unknown630, previous);
+        func_00102FB0(static_cast<cCruiseControl*>(this), previous);
         break;
     case 4:
-        func_00103EB8(Unknown650, previous);
+        func_00103EB8(static_cast<cChangeFakieControl*>(this), previous);
         break;
     case 6:
-        func_00106600(&Unknown670, previous);
+        func_00106600(static_cast<cFinishLineControl*>(this), previous);
         break;
     case 7:
-        func_00105D80(Unknown690, previous);
+        func_00105D80(static_cast<cGate2BaseControl*>(this), previous);
         break;
     case 8:
-        func_00105F48(Unknown6A0, previous);
+        func_00105F48(static_cast<cGateAnticipateControl*>(this), previous);
         break;
     case 9:
-        func_00106228(Unknown6C0, previous);
+        func_00106228(static_cast<cGateLaunchControl*>(this), previous);
         break;
     case 11:
-        func_00104788(Unknown6E0, previous);
+        func_00104788(static_cast<cLandHardControl*>(this), previous);
         break;
     case 12:
-        func_001049F8(Unknown6F0, previous);
+        func_001049F8(static_cast<cLandNormalControl*>(this), previous);
         break;
     case 13:
-        func_001000B8(Unknown700, previous);
+        func_001000B8(static_cast<cNaturalAirControl*>(this), previous);
         break;
     case 14:
-        func_00105070(Unknown710, previous);
+        func_00105070(static_cast<cPrewindControl*>(this), previous);
         break;
     case 15:
-        func_00106DC8(Unknown720, previous);
+        func_00106DC8(static_cast<cRailSlideControl*>(this), previous);
         break;
     case 16:
-        func_00100598(Unknown740, previous);
+        func_00100598(static_cast<cSpinControl*>(this), previous);
         break;
     case 19:
-        func_00108110(Unknown7E0, previous);
+        func_00108110(static_cast<cWipeOutControl*>(this), previous);
         break;
     case 21:
-        func_00106500(Unknown800, previous);
+        func_00106500(static_cast<cLessonWaitControl*>(this), previous);
         break;
     case 22:
-        func_00106A88(Unknown810, previous);
+        func_00106A88(static_cast<cResetWaitControl*>(this), previous);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C9A0__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C9A0__15cBoarderHandler);
 #ifdef SKIP_ASM
 // 97.8%, see doc/problematic_functions.md
-void cAIUnknown5AE0Base::func_0011C9A0()
+void cBoarderHandler::func_0011C9A0()
 {
-    switch (Boarder->Unknown428) {
+    switch (Unknown428) {
     case 0:
         break;
     case 1:
-        func_00106A40(Unknown600);
+        func_00106A40(static_cast<cVoidControl*>(this));
         break;
     case 2:
-        func_001041B0(Unknown610);
+        func_001041B0(static_cast<cBumpControl*>(this));
         break;
     case 3:
-        func_00102FC8(Unknown630);
+        func_00102FC8(static_cast<cCruiseControl*>(this));
         break;
     case 4:
-        func_00104030(Unknown650);
+        func_00104030(static_cast<cChangeFakieControl*>(this));
         break;
     case 5:
-        func_001043F8(Unknown660);
+        func_001043F8(static_cast<cFakieCruiseControl*>(this));
         break;
     case 6:
-        func_00106668(&Unknown670);
+        func_00106668(static_cast<cFinishLineControl*>(this));
         break;
     case 7:
-        func_00105DC0(Unknown690);
+        func_00105DC0(static_cast<cGate2BaseControl*>(this));
         break;
     case 8:
-        func_00105F58(Unknown6A0);
+        func_00105F58(static_cast<cGateAnticipateControl*>(this));
         break;
     case 9:
-        func_001062B0(Unknown6C0);
+        func_001062B0(static_cast<cGateLaunchControl*>(this));
         break;
     case 10:
-        func_001046B0(Unknown6D0);
+        func_001046B0(static_cast<cJumpControl*>(this));
         break;
     case 11:
-        func_00104800(Unknown6E0);
+        func_00104800(static_cast<cLandHardControl*>(this));
         break;
     case 12:
-        func_00104E68(Unknown6F0);
+        func_00104E68(static_cast<cLandNormalControl*>(this));
         break;
     case 13:
-        func_001000E0(Unknown700);
+        func_001000E0(static_cast<cNaturalAirControl*>(this));
         break;
     case 14:
-        func_001050E8(Unknown710);
+        func_001050E8(static_cast<cPrewindControl*>(this));
         break;
     case 15:
-        func_001073E0(Unknown720);
+        func_001073E0(static_cast<cRailSlideControl*>(this));
         break;
     case 16:
-        func_00100908(Unknown740);
+        func_00100908(static_cast<cSpinControl*>(this));
         break;
     case 17:
-        func_00105BC0(Unknown7C0);
+        func_00105BC0(static_cast<cSitAndWaitControl*>(this));
         break;
     case 18:
-        func_00105C60(Unknown7D0);
+        func_00105C60(static_cast<cGetupFromSitControl*>(this));
         break;
     case 19:
-        func_00108140(Unknown7E0);
+        func_00108140(static_cast<cWipeOutControl*>(this));
         break;
     case 20:
-        func_00108198(Unknown7F0);
+        func_00108198(static_cast<cBoarderUnknown7F0*>(this));
         break;
     case 21:
-        func_00106540(Unknown800);
+        func_00106540(static_cast<cLessonWaitControl*>(this));
         break;
     case 22:
-        func_00106A90(Unknown810);
+        func_00106A90(static_cast<cResetWaitControl*>(this));
         break;
     }
 }
@@ -940,7 +943,7 @@ int cBoarder::func_0011D998()
 {
     int result = 0;
     if (Unknown418 >= 0 && Unknown428 == 6) {
-        result = Unknown5AE0->Unknown670.func_001065C8() != 0;
+        result = Unknown5AE0->func_001065C8() != 0;
     }
     return result;
 }
@@ -952,7 +955,7 @@ int cBoarder::func_0011D9E0()
 {
     int result = 0;
     if (Unknown418 >= 0) {
-        if (Unknown428 == 1 || (Unknown428 == 6 && Unknown5AE0->Unknown670.func_001065F0())) {
+        if (Unknown428 == 1 || (Unknown428 == 6 && Unknown5AE0->func_001065F0())) {
             result = 1;
         }
     }
@@ -1455,8 +1458,8 @@ INCLUDE_ASM("ai/boarder", update__15cBoarderHandler);
 #ifdef SKIP_ASM
 void cBoarderHandler::update()
 {
-    // Retail calls the rider's function directly, not through the vtable.
-    Boarder->cBoarder::func_00117198();
+    // Retail calls the rider's own update directly, not through the vtable.
+    cBoarder::update();
 }
 #endif
 
