@@ -1,14 +1,33 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "object/railmannode.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B00);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B60);
+INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B60__Fii);
+#ifdef SKIP_ASM
+void func_00149B60(int index, int value)
+{
+    D_0031D338[index] = value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B78);
+INCLUDE_ASM("_Unknown/tu_00149B00", _$_17cTubeEndBoostNode);
+#ifdef SKIP_ASM
+cTubeEndBoostNode::~cTubeEndBoostNode()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B90);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149BF0);
+INCLUDE_ASM("_Unknown/tu_00149B00", _$_16cRandomBoostNode);
+#ifdef SKIP_ASM
+cRandomBoostNode::~cRandomBoostNode()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149C08);
 
@@ -26,7 +45,12 @@ INCLUDE_ASM("_Unknown/tu_00149B00", func_00149CD8);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149D38);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149D98);
+INCLUDE_ASM("_Unknown/tu_00149B00", _$_10cTimerNode);
+#ifdef SKIP_ASM
+cTimerNode::~cTimerNode()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149DB0);
 

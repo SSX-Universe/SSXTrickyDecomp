@@ -150,6 +150,7 @@ struct tMakeDebounceData {
 // RTTI lists no state class.
 class cDebounceNode : public cControllerNode {
 public:
+    virtual ~cDebounceNode();
     cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data);
     cDebounceNode(const int bucket, cBxReplayFrame* data);
     void update();
@@ -184,6 +185,7 @@ public:
 // A node that runs two timers (RTTI: cTimerNodeState, cControllerNode).
 class cTimerNode : public cControllerNode, public cTimerNodeState {
 public:
+    virtual ~cTimerNode();
     cTimerNode(const int bucket, cBxReplayFrame* data);
     void loseFocus();
     void expire(const bool runscript);
@@ -294,6 +296,7 @@ struct tMakeRandomBoostData : tMakeBoostData {
 
 class cRandomBoostNode : public cBoostNode, public cRandomBoostNodeState {
 public:
+    virtual ~cRandomBoostNode();
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
     cRandomBoostNode(const int bucket, cBxReplayFrame* data);
     void func_001415A0();
@@ -302,7 +305,7 @@ public:
 };
 
 // Written to the replay after the node's own state: 0x18 bytes of an unnamed global.
-extern char D_0031D338[0x18];
+extern int D_0031D338[6];
 
 // A tube-end boost node's saved state. Size 0xC0.
 class cTubeEndBoostNodeState {
@@ -324,6 +327,7 @@ struct tMakeTubeEndBoostData : tMakeBoostData {
 
 class cTubeEndBoostNode : public cBoostNode, public cTubeEndBoostNodeState {
 public:
+    virtual ~cTubeEndBoostNode();
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     void func_001419F8();
@@ -395,6 +399,7 @@ struct tMakeTexFlipData {
 
 class cTexFlipNode : public cControllerNode, public cTexFlipNodeState {
 public:
+    virtual ~cTexFlipNode();
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
     void func_001433B8();
@@ -422,6 +427,7 @@ struct tMakeCrowdBoxData {
 
 class cCrowdBoxNode : public cControllerNode, public cCrowdBoxNodeState {
 public:
+    virtual ~cCrowdBoxNode();
     cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
     void func_00145C00();
@@ -628,6 +634,7 @@ public:
 
 class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
+    virtual ~cUVScrollTexFlipNode();
     cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
 

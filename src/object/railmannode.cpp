@@ -474,7 +474,7 @@ INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP14cBxReplayFrame);
 cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cTubeEndBoostNodeState*>(this)), sizeof(cTubeEndBoostNodeState));
-    data->read(D_0031D338, 0x18);
+    data->read(reinterpret_cast<char*>(D_0031D338), sizeof(D_0031D338));
 }
 #endif
 
@@ -512,7 +512,7 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cTubeEndBoostNodeState);
     state->StateMarker = 0xDEADBF29;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTubeEndBoostNodeState));
-    data->write(D_0031D338, 0x18);
+    data->write(reinterpret_cast<char*>(D_0031D338), sizeof(D_0031D338));
 }
 #endif
 
