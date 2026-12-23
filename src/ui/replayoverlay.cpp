@@ -31,7 +31,6 @@ INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::cReplayControlOverlay()
 {
-    Unknown430.func_00195690();
     func_0017CC80(Unknown3F0, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEB8));
     Unknown348 = D_00337C58->Unknown60;
     Unknown34C = D_00337C58->Unknown5C;
