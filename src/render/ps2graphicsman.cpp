@@ -496,8 +496,8 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     ScreenOffset.y() = cy + 2047.5f;
     ScreenOffset.z() = zCentre + viewport->ZBias;
     ScreenOffset.w() = 0.0f;
-    float gw = 896.0356f - 2.0f * __builtin_fabsf(cx);
-    float gh = 1024.0325f - 2.0f * __builtin_fabsf(cy);
+    float gw = 896.0356f - 2.0f * EA::Math::fAbs(cx);
+    float gh = 1024.0325f - 2.0f * EA::Math::fAbs(cy);
     GuardBandProjMatrix.Rows[0].x() = w / gw * px;
     GuardBandProjMatrix.Rows[0].y() = 0.0f;
     GuardBandProjMatrix.Rows[0].z() = 0.0f;
@@ -666,8 +666,8 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ScreenOffset.y() = cy + 2047.5f;
     ScreenOffset.z() = zCentre;
     ScreenOffset.w() = 0.0f;
-    float gw = 896.0356f - 2.0f * __builtin_fabsf(cx);
-    float gh = 1024.0325f - 2.0f * __builtin_fabsf(cy);
+    float gw = 896.0356f - 2.0f * EA::Math::fAbs(cx);
+    float gh = 1024.0325f - 2.0f * EA::Math::fAbs(cy);
     float gx = w / gw;
     float gy = h / gh;
     GuardBandProjMatrix.Rows[0].x() = gx * px;
