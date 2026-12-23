@@ -3,6 +3,7 @@
 
 #pragma interface
 
+#include "_Unknown/tu_0026FAA0.h"
 #include "fe/fe3dstate.h"
 #include "math/vector.h"
 
@@ -23,13 +24,7 @@ inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
     thing->unknownSlot13(offset);
 }
 
-// Operators the menu runs over its entries. SetActiveDefaultStartDataOp's code is in _Unknown/tu_0026FAA0.
-class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-};
-
-// Lays out the entries of a menu from the menu's own members. Size 0x40.
+// An operator the menu runs over its entries: lays out the entries of a menu from the menu's own members. Size 0x40.
 class cListFE3DWMenuFormatOp : public cListOperator {
 public:
     cListFE3DWMenuFormatOp(const t4Vector& position, int vertical, int alignment, float gap, const t4Vector& cell)

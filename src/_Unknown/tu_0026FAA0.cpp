@@ -1,5 +1,5 @@
 #include "common.h"
-#include "fe/fe3dmenu.h"
+#include "_Unknown/tu_0026FAA0.h"
 #include "realmem.h"
 
 INCLUDE_ASM("_Unknown/tu_0026FAA0", func_0026FAA0);

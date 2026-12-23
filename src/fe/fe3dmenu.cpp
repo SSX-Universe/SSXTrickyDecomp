@@ -594,7 +594,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$unknownSlot40__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$_$_9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
 

@@ -7,6 +7,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dstates_options.h"
@@ -140,6 +141,18 @@ INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 
 INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
+#ifdef SKIP_ASM
+void cFE3DState::func_00273F18(float y, int duration)
+{
+    cFE3DDialog* dialog = new ("f3dlg", 0) cFE3DDialog(this, 0);
+    dialog->func_00268808(y);
+    dialog->func_002AC3B0(1, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), duration, 0);
+    dialog->unknownSlot3(0);
+    Unknown38 = dialog;
+    Unknown38->Unknown70 = 2;
+    func_002763F0(Unknown38);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00274000__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
