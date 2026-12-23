@@ -970,15 +970,14 @@ int func_001640A8(int count)
 {
     if (count < 5) {
         return 0;
-    }
-    if (count < 10) {
+    } else if (count < 10) {
         return 1;
-    }
-    if (count < 15) {
+    } else if (count < 15) {
         return 2;
-    }
-    if (count < 20) {
+    } else if (count < 20) {
         return 3;
+    } else if (count <= 24) {
+        return 4;
     }
     if (count < 25) {
         return 4;
@@ -1051,7 +1050,6 @@ int tAIUnknownSlotInfo::func_001641F8()
 
 INCLUDE_ASM("main/gamedata", func_00164258__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
-// 82.5%, see doc/problematic_functions.md
 int tAIUnknownSlotInfo::func_00164258(int bit)
 {
     int result = 1;

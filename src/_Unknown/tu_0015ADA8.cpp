@@ -2176,18 +2176,21 @@ void cAIUnknown46C0::func_0015EF48(int value)
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF98__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
-// 90.3%, see doc/problematic_functions.md
+// Descriptive names: the first sequence of a layer, and the node that ends it. Inlined in retail, as in
+// _Unknown/tu_0015F060: written in place, func_0015EF98 drops to 90.3%.
+static inline cSkelSequence* getHead(tSkelSequenceList* list) { return list->Head.Next; }
+static inline cSkelSequence* getTail(tSkelSequenceList* list) { return &list->Tail; }
+
 void cAIUnknown46C0::func_0015EF98(int kind)
 {
     for (int i = 0; i < 3; i++) {
-        cBoarderSequence* sequence = static_cast<cBoarderSequence*>((Layers + i)->Head.Next);
-        cSkelSequence* end = &(Layers + i)->Tail;
-        while (sequence != end) {
-            int id = sequence->Id;
+        cSkelSequence* end = getTail(&Layers[i]);
+        for (cBoarderSequence* sequence = static_cast<cBoarderSequence*>(getHead(&Layers[i])); sequence != end;
+             sequence = static_cast<cBoarderSequence*>(sequence->Next)) {
+            int id = sequence->Id; // read before the test, as in retail
             if (kind == 28 || D_00325FA8[id].Unknown00 == kind) {
                 sequence->Unknown60 = -1;
             }
-            sequence = static_cast<cBoarderSequence*>(sequence->Next);
         }
     }
 }
