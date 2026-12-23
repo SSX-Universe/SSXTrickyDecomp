@@ -2728,3 +2728,71 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028EA70);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028EAE8);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028EAF0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EB40);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EB90);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EB98);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBA0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBA8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBB0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBB8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBC0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBC8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBD0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBD8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EBE0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EC08);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EC48);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028ED30);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028ED80);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EDC0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EE10);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EE40);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EE90);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EEC0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EF10);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EF40);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EF90);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EFC0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F010);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F048);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F098);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F0C8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F118);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F148);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F198);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F1D0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028F220);
