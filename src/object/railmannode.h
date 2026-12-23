@@ -574,6 +574,15 @@ public:
     /* 0x2D0 */ int Unknown2D0;
 };
 
+extern unsigned int D_0031D478[8]; // how likely a block pauses, of 256, by the crowd's state
+extern int D_0031D378[4][16]; // the materials of the four animations
+
+// The materials the crowd is drawn with, one for each block (descriptive name).
+struct tCrowdBoxMaterialBlock {
+    /* 0x00 */ int NumMaterials;
+    /* 0x04 */ tUnknownEntry48* Materials[16];
+};
+
 class cCrowdBoxNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x14 when written
@@ -599,7 +608,7 @@ public:
     void func_00145E08();
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x40 */ int Unknown40[0x11];
+    /* 0x40 */ tCrowdBoxMaterialBlock Materials;
     /* 0x84 */ int Unknown84[16];
     /* 0xC4 */ int UnknownC4[16];
 };
@@ -833,11 +842,21 @@ class cUVScrollTexFlipNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x24 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF23 when written
-    /* 0x08 */ char StateUnknown08[8];
+    /* 0x08 */ int StateUnknown08;
+    /* 0x0C */ int StateUnknown0C;
     /* 0x10 */ int StateUnknown10; // the texture the flip starts at
-    /* 0x14 */ char StateUnknown14[4];
+    /* 0x14 */ float StateUnknown14;
     /* 0x18 */ float StateUnknown18;
-    /* 0x1C */ char StateUnknown1C[8];
+    /* 0x1C */ float StateUnknown1C;
+    /* 0x20 */ int StateUnknown20;
+};
+
+// What a script asks for to make one (descriptive name).
+struct tMakeUVScrollTexFlipData : tMakeUVScrollData {
+    /* 0x24 */ int StartId; // below zero for a random start
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ int Unknown30;
 };
 
 class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
@@ -845,6 +864,7 @@ public:
     virtual ~cUVScrollTexFlipNode();
     void func_0017DF00();
     void signal(int signal, float arg);
+    cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data);
     cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
 

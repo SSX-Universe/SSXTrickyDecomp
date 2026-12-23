@@ -1660,6 +1660,7 @@ __13cCrowdBoxNodeiP14cBxReplayFrame = 0x00145BA8; //type:func
 func_00145C00__13cCrowdBoxNode = 0x00145C00; //type:func
 func_00145E08__13cCrowdBoxNode = 0x00145E08; //type:func
 writeToReplayFrame__13cCrowdBoxNodeP14cBxReplayFrame = 0x00146098; //type:func
+__20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData = 0x001460F0; //type:func
 __20cUVScrollTexFlipNodeiP14cBxReplayFrame = 0x00146258; //type:func
 func_0017DF00__20cUVScrollTexFlipNode = 0x00146550; //type:func
 signal__20cUVScrollTexFlipNodeif = 0x00146588; //type:func

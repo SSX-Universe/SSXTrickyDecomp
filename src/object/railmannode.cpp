@@ -15,6 +15,21 @@ extern int D_0031D498[];
 int bxStringHash(char* name);
 #endif
 
+#ifdef SKIP_ASM
+static inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
+#endif
+
+#ifdef SKIP_ASM
+// The texture a flip starts at: the one the script names, or a random one from first up (descriptive name).
+static inline int startTexture(int id, float first, float count)
+{
+    if (id < first) {
+        return static_cast<int>(EA::Math::fCeil(first + frand(count)));
+    }
+    return id;
+}
+#endif
+
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
 // 99.9%, see doc/problematic_functions.md
@@ -903,7 +918,6 @@ void cTexFlip::func_00142DA8()
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 61.2%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
@@ -915,12 +929,12 @@ cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlip
     Unknown2D0 = 1;
     StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
     StateUnknown18 = StateUnknown14;
-    if (data->StartId < StateUnknown10) {
-        StateUnknown1C = static_cast<int>(EA::Math::fCeil(StateUnknown10 + frand(8.0f)));
+    StateUnknown1C = startTexture(data->StartId, StateUnknown10, 8.0f);
+    if (data->StartId == -2.0f) {
+        StateUnknown28 = 1;
     } else {
-        StateUnknown1C = data->StartId;
+        StateUnknown28 = 0;
     }
-    StateUnknown28 = data->StartId == -2.0f ? 1 : 0;
     Unknown58.func_00142AF0(Instance, StateUnknown1C);
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
 }
@@ -1043,6 +1057,35 @@ cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 #endif
 
 INCLUDE_ASM("object/railmannode", makeNeighbour__10cFenceNodeP15tInstanceRecordb);
+#ifdef SKIP_ASM
+void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
+{
+    if (GridMesh && pInst) {
+        float force;
+        if (ForceStep < 0.0f) {
+            force = ForceMax * 0.4f;
+        } else {
+            force = ForceMax * -0.4f;
+        }
+        cControllerNode* node = pInst->m_pActiveNode;
+        if (node) {
+            if (isNodeType(node, 0xC) && __builtin_fabsf(force) >= 0.25f) {
+                if (bNext) {
+                    if (NextInstance && NextInstance->m_pActiveNode) {
+                        static_cast<cFenceNode*>(NextInstance->m_pActiveNode)->neighbourCollide(bNext, force);
+                    }
+                } else {
+                    if (PrevInstance && PrevInstance->m_pActiveNode) {
+                        static_cast<cFenceNode*>(PrevInstance->m_pActiveNode)->neighbourCollide(false, force);
+                    }
+                }
+            }
+        } else if (__builtin_fabsf(force) >= 0.25f) {
+            new ("Fence", 0x40000000) cFenceNode(3, pInst, FenceData, bNext, force);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", neighbourCollide__10cFenceNodebf);
 #ifdef SKIP_ASM
@@ -1345,8 +1388,8 @@ INCLUDE_ASM("object/railmannode", func_00145C00__13cCrowdBoxNode);
 #ifdef SKIP_ASM
 void cCrowdBoxNode::func_00145C00()
 {
-    MEM_fill(Unknown40, 0, sizeof(Unknown40));
-    Unknown40[0] = 0x10;
+    MEM_fill(&Materials, 0, sizeof(Materials));
+    Materials.NumMaterials = 0x10;
     for (int i = 0; i < 16; i++) {
         Unknown84[i] = BXrand() & 0xF;
         UnknownC4[i] = BXrand() & 3;
@@ -1358,6 +1401,35 @@ void cCrowdBoxNode::func_00145C00()
 INCLUDE_ASM("object/railmannode", func_00145C88);
 
 INCLUDE_ASM("object/railmannode", func_00145E08__13cCrowdBoxNode);
+#ifdef SKIP_ASM
+void cCrowdBoxNode::func_00145E08()
+{
+    int i;
+    if (StateUnknown10) {
+        for (i = 0; i < 16; i++) {
+            Unknown84[i]++;
+            if (Unknown84[i] >= 16 && (Unknown84[i] & 0xF) == 0) {
+                unsigned int random = BXrand();
+                UnknownC4[i] = random & 3;
+                if (StateUnknown10 < 7 && (random & 0xFF) < D_0031D478[StateUnknown10]) {
+                    Unknown84[i] = -static_cast<int>(random & 0x3F);
+                }
+            }
+        }
+    }
+    int block = 0;
+    for (i = 0; i < StateUnknown08; i++) {
+        for (int column = 0; column < StateUnknown0C; column++) {
+            if (Unknown84[block] >= 0) {
+                Materials.Materials[block] = &D_0031D4B8[D_0031D378[UnknownC4[block]][(Unknown84[block] + block) & 0xF]];
+            } else {
+                Materials.Materials[block] = &D_0031D4B8[D_0031D378[UnknownC4[block]][0]];
+            }
+            block++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00145FC0);
 
@@ -1373,7 +1445,26 @@ void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001460F0);
+INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData);
+#ifdef SKIP_ASM
+cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data)
+    : cUVScrollNode(bucket, 0x13, inst, data)
+{
+    cUVScrollTexFlipNodeState* state = this;
+    state->StateUnknown08 = data->Unknown2C;
+    state->StateUnknown14 = 0.0f;
+    state->StateUnknown0C = data->Unknown30;
+    state->StateUnknown1C = data->Unknown28 * (1.0f / 60.0f);
+    state->StateUnknown18 = state->StateUnknown1C;
+    state->StateUnknown10 = startTexture(data->StartId, state->StateUnknown14, 8.0f);
+    if (data->StartId == -2.0f) {
+        state->StateUnknown20 = 1;
+    } else {
+        state->StateUnknown20 = 0;
+    }
+    Unknown90.func_00142AF0(Instance, state->StateUnknown10);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
