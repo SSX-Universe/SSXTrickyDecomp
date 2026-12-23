@@ -3213,16 +3213,12 @@ void cPS2GridMesh::Update(t3Vector* verts)
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
-        int i = 0;
-        if (i < m_iWidth) {
-            do {
-                PackVertex(pAStrip->Verts, k, verts[row]);
-                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
-                k += 2;
-                row++;
-                nextRow++;
-                i++;
-            } while (i < m_iWidth);
+        for (int i = 0; i < m_iWidth; i++) {
+            PackVertex(pAStrip->Verts, k, verts[row]);
+            PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+            k += 2;
+            row++;
+            nextRow++;
         }
     }
     m_bUpdate = 1;
@@ -3241,16 +3237,12 @@ void cPS2GridMesh::Update(t2Vector* uvs)
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
-        int i = 0;
-        if (i < m_iWidth) {
-            do {
-                PackUv(pAStrip->Uvs, k, uvs[row]);
-                PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
-                k += 2;
-                row++;
-                nextRow++;
-                i++;
-            } while (i < m_iWidth);
+        for (int i = 0; i < m_iWidth; i++) {
+            PackUv(pAStrip->Uvs, k, uvs[row]);
+            PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+            k += 2;
+            row++;
+            nextRow++;
         }
     }
     m_bUpdate = 1;
@@ -3272,18 +3264,14 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
-        int i = 0;
-        if (i < m_iWidth) {
-            do {
-                PackColour(pAStrip->Colours, k, colours[row]);
-                PackVertex(pAStrip->Verts, k, verts[row]);
-                PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
-                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
-                k += 2;
-                row++;
-                nextRow++;
-                i++;
-            } while (i < m_iWidth);
+        for (int i = 0; i < m_iWidth; i++) {
+            PackColour(pAStrip->Colours, k, colours[row]);
+            PackVertex(pAStrip->Verts, k, verts[row]);
+            PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+            PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+            k += 2;
+            row++;
+            nextRow++;
         }
     }
     m_bUpdate = 1;
