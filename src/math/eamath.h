@@ -7,6 +7,9 @@ namespace EA {
 namespace Math {
 
 static const float kPi = 3.1415927f;
+float fASin(float x); // a real function (0x00250FD0)
+// The arc cosine, as pi/2 less the arc sine (SSX 3's inline).
+inline float fACos(float x) { return 3.1415927f / 2.0f - fASin(x); }
 
 inline float fAbs(float x)
 {
