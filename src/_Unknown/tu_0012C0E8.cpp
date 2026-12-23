@@ -34,9 +34,9 @@ static inline t4Vector throwVelocity(const t4Vector& flat, const t4Vector& norma
 static inline void greyOut(tBoarderRenderVector& colour, float amount)
 {
     float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
-    colour.Values[1] += (average - colour.Values[1]) * amount;
-    colour.Values[2] += (average - colour.Values[2]) * amount;
-    colour.Values[3] += (average - colour.Values[3]) * amount;
+    colour.Values[1] += amount * (average - colour.Values[1]);
+    colour.Values[2] += amount * (average - colour.Values[2]);
+    colour.Values[3] += amount * (average - colour.Values[3]);
 }
 
 // Descriptive name: keeps every channel of the colour inside the range.
@@ -1011,7 +1011,7 @@ void cAIUnknown3E0Part4B60::func_00131160()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 #ifdef SKIP_ASM
-// Partial, 95.4% (doc/problematic_functions.md).
+// Partial, 99.4% (doc/problematic_functions.md).
 // Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
 // sparks on the hard surfaces.
 void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
@@ -1020,6 +1020,11 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         Unknown0040[(Unknown0004 + i) % 40].Unknown000.step(1.0f / 60.0f);
     }
 
+    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
+    t4Vector forward = matrix.getYAxis();
+    t4Vector up = matrix.getZAxis();
+    t4Vector side = matrix.getXAxis();
+    t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
     int blend = 5;
     float upSpeed = 400.0f;   // the spread of the velocities along the board's up,
     int texture = 0;
@@ -1032,11 +1037,6 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
     float opacity = 0.25f;
     float grey = 0.7f;  // how far the colour goes to grey
     float lighten = 0.2f; // and how much is added to it
-    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
-    t4Vector forward = matrix.getYAxis();
-    t4Vector up = matrix.getZAxis();
-    t4Vector side = matrix.getXAxis();
-    t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
     float speed = ~boarder->Unknown150;
     float rate = 0.0f; // particles a second
 
@@ -1068,20 +1068,21 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
                     throwing += ((450.0f - across) * 0.5f) * up;
                 }
             }
-            sideSpeed = throwing * side;
+            float along = throwing * side; // and how much goes across it
+            throwing -= (along * 0.5f) * side;
+            sideSpeed = along;
             forwardSpeed = 0.0f;
-            throwing -= (sideSpeed * 0.5f) * side;
             const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
-            blend = surface->Unknown54;
+            rate *= surface->Unknown34;
             minSize = surface->Unknown38 * 0.8f;
             maxSize = surface->Unknown38 * 1.2f;
-            rate *= surface->Unknown34;
             texture = surface->Unknown44;
             minLife = surface->Unknown3C;
             maxLife = surface->Unknown40;
             opacity = surface->Unknown50;
             grey = surface->Unknown48;
             lighten = surface->Unknown4C;
+            blend = surface->Unknown54;
         }
     } else if (boarder->Unknown424 == MS_Air) {
         if (Unknown0008 == 0) {
@@ -1116,7 +1117,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         int index = (Unknown0004 + Unknown0000++) % 40;
         t4Vector position;
         if (boarder->Unknown424 != MS_Ground) {
-            position = matrix.getOffset();
+            position = matrix.Rows[3];
         } else {
             position = boarder->Unknown2D0;
         }
@@ -1126,7 +1127,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         colour.Values[2] += lighten;
         colour.Values[3] += lighten;
         clampColour(colour, 0.0f, 1.0f);
-        t4Vector start(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
+        const t4Vector& start = t4Vector(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
                        opacity * 128.0f);
         t4Vector end(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f, 0.0f);
         Unknown0040[index].Unknown000.init(count, 1, 0.025f, 0.005f, t4Vector(0.0f, 0.0f, -100.0f, 0.0f), 5.0f);
@@ -1179,12 +1180,12 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         int count = static_cast<int>(sparkRate * (1.0f / 60.0f) + frand(0.0f, 1.0f));
         if (count != 0) {
             if (Unknown0000 == 40) {
-                Unknown0000--;
                 Unknown0004 = (Unknown0004 + 1) % 40;
+                Unknown0000--;
             }
             int index = (Unknown0004 + Unknown0000++) % 40;
             float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
-            float upSpread = minFloat(spread * 0.35f, 1111.1111f);
+            float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
                 Unknown0040[index].Unknown000.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
             Unknown0040[index].Unknown000.randomize();
             Unknown0040[index].Unknown000.setSize(0.75f, 1.25f);
