@@ -27,7 +27,7 @@ struct tUnknown201A98 {
     unsigned int has11() const { return Unknown11; }
     unsigned int has12() const { return Unknown12; }
 
-    unsigned int Unknown0 : 8; // a bit per level of detail, 0xF for all
+    unsigned char Unknown0; // a bit per level of detail, 0xF for all
     unsigned int Unknown8 : 1; // the character's first two files
     unsigned int Unknown9 : 1; // the character's third file
     unsigned int Unknown10 : 1; // the board's last file

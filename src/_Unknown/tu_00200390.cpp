@@ -30,7 +30,7 @@ void func_00200390(cObjUnknown346488* obj)
         if (!group->NodesInView) {
             continue;
         }
-        for (int j = 0; j < obj->Table->NumINodes; j++) {
+        for (int j = 0; j < obj->Resolver.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Unknown38INodes[j];
             int count;
             if (D_0032B390.getRoster()->Unknown320 == 3 || D_0032B390.getRoster()->Unknown320 == 5) {
@@ -88,7 +88,7 @@ void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node)
         if (!group->NodesInView) {
             continue;
         }
-        for (int j = 0; j < obj->Table->NumINodes; j++) {
+        for (int j = 0; j < obj->Resolver.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Unknown38INodes[j];
             if (group->NodesInView >> j & 1) {
                 int count = inode->NumLightsInside;
