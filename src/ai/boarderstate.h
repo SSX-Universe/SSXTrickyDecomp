@@ -5,20 +5,29 @@
 #include "math/vector.h"
 
 // A slot of a rider: 0x20 bytes, the byte at 0x0 is read by func_0016C228.
+// Where a search along a path ended (cPath::func_00197478), unnamed. Size 0x20.
+struct tAIUnknown390 {
+    /* 0x00 */ t4vect Unknown00;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ int Unknown14; // the segment, -1 to search the whole path
+    /* 0x18 */ char Unknown18[8];
+};
+
 class tAIUnknownSlot {
 public:
-    /* 0x00 */ signed char Unknown00;
-    /* 0x01 */ signed char Unknown01;
-    /* 0x02 */ signed char Unknown02;
-    /* 0x03 */ signed char Unknown03;
-    /* 0x04 */ signed char Unknown04;
-    /* 0x05 */ unsigned char Unknown05;
-    /* 0x06 */ unsigned short Unknown06;
-    /* 0x08 */ unsigned short Unknown08;
-    /* 0x0A */ unsigned short Unknown0A;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ char Unknown14[0xC];
+    /* 0x00 */ float Unknown00; // the squared distance to the other rider in the ground plane (function 0x115A80)
+    /* 0x04 */ float Unknown04; // the direction to him
+    /* 0x08 */ char Unknown08[8];
+    /* 0x10 */ signed char Unknown10;
+    /* 0x11 */ signed char Unknown11;
+    /* 0x12 */ signed char Unknown12;
+    /* 0x13 */ signed char Unknown13;
+    /* 0x14 */ signed char Unknown14;
+    /* 0x15 */ unsigned char Unknown15;
+    /* 0x16 */ unsigned short Unknown16;
+    /* 0x18 */ unsigned short Unknown18;
+    /* 0x1A */ unsigned short Unknown1A;
+    /* 0x1C */ int Unknown1C;
 };
 
 // What the rider keeps at 0x430 (unnamed, 0x18 bytes): three halfwords and the object the game finds from them
@@ -67,8 +76,11 @@ public:
     /* 0x024 */ float Unknown34;
     /* 0x028 */ int Unknown38;
     /* 0x02C */ int Unknown3C;
-    /* 0x030 */ char Unknown040[0x10];
-    /* 0x040 */ tAIUnknownSlot Slots[6];
+    /* 0x030 */ tAIUnknownSlot Slots[6];
+    /* 0x0F0 */ int Unknown100;
+    /* 0x0F4 */ int Unknown104;
+    /* 0x0F8 */ int Unknown108;
+    /* 0x0FC */ int Unknown10C; // the Unknown110 the audio was last told
     /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;
     /* 0x108 */ int Unknown118;
@@ -127,14 +139,9 @@ public:
     /* 0x374 */ int Unknown384; // a mask of the event types the rider is in
     /* 0x378 */ int Unknown388; // the mask cPath::getEventsInRange fills
     /* 0x37C */ char Unknown38C[4];
-    /* 0x380 */ int Unknown390;
-    /* 0x384 */ char Unknown394[0x10];
-    /* 0x394 */ int Unknown3A4;
-    /* 0x398 */ char Unknown3A8[8];
-    /* 0x3A0 */ int Unknown3B0;
-    /* 0x3A4 */ char Unknown3B4[0x10];
-    /* 0x3B4 */ int Unknown3C4;
-    /* 0x3B8 */ char Unknown3C8[0x50];
+    /* 0x380 */ tAIUnknown390 Unknown390; // on the AI path
+    /* 0x3A0 */ tAIUnknown390 Unknown3B0; // on the event path
+    /* 0x3C0 */ char Unknown3D0[0x48];
     /* 0x408 */ int Unknown418;
     /* 0x40C */ int Unknown41C;
     /* 0x410 */ int Unknown420;

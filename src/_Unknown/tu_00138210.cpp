@@ -222,7 +222,7 @@ void cComputer::func_0013A220()
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
     if (game->Unknown1C->Tick % 60 == 0) {
-        int index = Slots[5].Unknown10;
+        int index = Unknown100;
         if (index < 0) {
             Unknown86C = Unknown870;
         } else if (game->func_001814A8(index)->Unknown110 < Unknown110) {

@@ -35,7 +35,7 @@ void cPreRaceHandler::OnGainState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00112D10);
+INCLUDE_ASM("ai/aistate", OnUpdate__15cPreRaceHandlerR3cAI);
 
 INCLUDE_ASM("ai/aistate", OnLoseState__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -132,18 +132,25 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 87.0%, see doc/problematic_functions.md
+static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
+{
+    return &table->Roster;
+}
+
+// 76.8%, see doc/problematic_functions.md
 void cRaceHandler::OnGainState(cAI& ai)
 {
-    for (int i = 5; i >= 0; i--) {
+    int i;
+    for (i = 5; i >= 0; i--) {
         ai.UnknownE4[i] = 0;
     }
-    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
-        ai.Unknown08 = D_00332F28[D_0032B390.Roster.Unknown31C].Unknown0C / 100.0f;
+    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    if (roster->Unknown320 == 3 || roster->Unknown320 == 5) {
+        ai.Unknown08 = D_00332F28[roster->Unknown31C].Unknown0C / 100.0f;
     } else {
         ai.Unknown08 = 0.0f;
     }
-    for (int i = 0; i < ai.Unknown88; i++) {
+    for (i = 0; i < ai.Unknown88; i++) {
         ai.Boarders[i]->func_0011A7B0();
     }
 }
@@ -307,9 +314,239 @@ void cEndRaceHandler::func_00113D58(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113E10);
+#include "ui/replayoverlay.h"
 
-INCLUDE_ASM("ai/aistate", func_001141E0);
+void func_00115A30(cEndRaceHandler* handler, cAI& ai);
+int func_0016BAA8(int score, int course);
+void func_001FF4C8(cAIUnknown72C* object, float value);
+extern int D_0032ECA0;
+extern int D_003353F8;
+extern struct tAIUnknown335400 {
+    /* 0x0 */ int Unknown00;
+    /* 0x4 */ int Unknown04;
+    /* 0x8 */ int Unknown08;
+} D_00335400[];
+
+// The number of entries that aren't of kind 7.
+static inline int countEntries(const tAIUnknown335400* entries, int size)
+{
+    int count = 0;
+    for (int i = 0; i < size; i++) {
+        if (entries[i].Unknown04 != 7) {
+            count++;
+        }
+    }
+    return count;
+}
+
+INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cEndRaceHandler::OnGainState(cAI& ai)
+{
+    func_00115A30(this, ai);
+    D_00337C58->Unknown730->func_00180848();
+    D_00337C58->Unknown730->func_00181D60();
+    D_0032B390.func_00164FC0();
+    int player = D_0032B390.Roster.Unknown918;
+    Unknown04 = 0;
+    Unknown08 = 0x10;
+    Unknown0C = 0x10;
+    int by = -1;
+    int to = -1;
+    int most = 2;
+    int other = 0;
+    for (int i = 0; i < D_0032B390.Roster.Count; i++) {
+        if (i != player) {
+            if (ai.Boarders[i]->Slots[player].Unknown1C > most) {
+                most = ai.Boarders[i]->Slots[player].Unknown1C;
+                by = other;
+                to = -1;
+            } else if (ai.Boarders[player]->Slots[i].Unknown1C > most) {
+                most = ai.Boarders[player]->Slots[i].Unknown1C;
+                by = -1;
+                to = other;
+            }
+            other++;
+        }
+    }
+    switch (by) {
+    case 0:
+        Unknown08 = 0xA;
+        break;
+    case 1:
+        Unknown08 = 0xB;
+        break;
+    case 2:
+        Unknown08 = 0xC;
+        break;
+    case 3:
+        Unknown08 = 0xD;
+        break;
+    case 4:
+        Unknown08 = 0xE;
+        break;
+    }
+    switch (to) {
+    case 0:
+        Unknown08 = 5;
+        break;
+    case 1:
+        Unknown08 = 6;
+        break;
+    case 2:
+        Unknown08 = 7;
+        break;
+    case 3:
+        Unknown08 = 8;
+        break;
+    case 4:
+        Unknown08 = 9;
+        break;
+    }
+    cBoarder* rider = ai.Boarders[player];
+    switch (getRoster(&D_0032B390)->Unknown320) {
+    case 3:
+    case 5:
+        if (func_0016BAA8(rider->Unknown5820.UnknownF0, D_0032B390.Roster.Unknown31C) == 3) {
+            Unknown0C = 4;
+        } else {
+            Unknown0C = 3;
+        }
+        break;
+    case 7:
+        if (rider->Unknown110 == 0
+            && static_cast<float>(rider->Unknown418) < static_cast<float>(getRoster(&D_0032B390)->Unknown32C)) {
+            Unknown0C = 3;
+        } else {
+            Unknown0C = 4;
+        }
+        break;
+    default:
+        if (rider->Unknown110 < (D_0032B390.Roster.Count + 1) / 2) {
+            Unknown0C = 3;
+        } else {
+            Unknown0C = 4;
+        }
+        break;
+    }
+    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    if (roster->Unknown320 == 4) {
+        D_0032B390.func_00166FA0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)),
+            roster->Unknown31C, rider->Unknown418);
+    } else if (roster->Unknown320 == 5) {
+        D_0032B390.func_00166FE0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)),
+            roster->Unknown31C, rider->Unknown5820.UnknownF0);
+    }
+    D_00337C58->Unknown730->Unknown38->func_001A7860(0, -1);
+    D_00337C58->Unknown730->Unknown38->func_001A7860(7, -1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
+    for (int i = 0; i < D_0032B390.Roster.Count; i++) {
+        ai.Boarders[i]->func_0011AFA8();
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cEndRaceHandler::OnUpdate(cAI& ai)
+{
+    ai.Unknown08 += 1.0f / 60.0f;
+    ai.func_00112920();
+    if (Unknown04 == 0) {
+        if (Unknown08 == 0x10 || D_0032B390.Roster.Unknown33C[Unknown08].Unknown00 == 0x39) {
+            Unknown04 = 4;
+        } else {
+            D_0032EDC0.func_001699A0(Unknown08);
+            if (ai.func_001109B0()) {
+                Unknown04 = 1;
+            } else {
+                Unknown04 = 2;
+            }
+        }
+    }
+    if (Unknown04 == 1 && !ai.Unknown4F8) {
+        Unknown04 = 2;
+    }
+    if (Unknown04 == 2) {
+        ai.func_00110A40();
+        Unknown04 = 3;
+    }
+    if (Unknown04 == 3) {
+        if (!D_00337C58->Unknown730->Views[0].Unknown10->func_00175E50()) {
+            Unknown04 = 4;
+        } else if (ai.func_00110AB8()) {
+            Unknown04 = 8;
+        }
+    }
+    if (Unknown04 == 4) {
+        if (Unknown0C == 0x10 || D_0032B390.Roster.Unknown33C[Unknown0C].Unknown00 == 0x39) {
+            Unknown04 = 8;
+        } else {
+            D_0032EDC0.func_001699A0(Unknown0C);
+            if (ai.func_001109B0()) {
+                Unknown04 = 5;
+            } else {
+                Unknown04 = 6;
+            }
+        }
+    }
+    if (Unknown04 == 5 && !ai.Unknown4F8) {
+        Unknown04 = 6;
+    }
+    if (Unknown04 == 6) {
+        ai.func_00110A40();
+        Unknown04 = 7;
+    }
+    if (Unknown04 == 7) {
+        if (!D_00337C58->Unknown730->Views[0].Unknown10->func_00175E50() || ai.func_00110AB8()) {
+            Unknown04 = 8;
+        }
+    }
+    if (Unknown04 == 8 && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
+        cReplayOverlay* overlay
+            = reinterpret_cast<cReplayOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7BE0());
+        if (!overlay->cBackdropOverlay::Unknown18) {
+            func_001FF4C8(D_00337C58->Unknown72C, 1.0f);
+            ai.func_00110980();
+            if (D_0032ECA0 >= 0) {
+                D_00337C58->Unknown730->Unknown38->func_001A7848(2, -1);
+            } else {
+                if (countEntries(D_00335400, D_003353F8)) {
+                    D_00337C58->Unknown730->Unknown38->func_001A7848(0xD, -1);
+                } else {
+                    D_00337C58->Unknown730->Unknown38->func_001A7848(1, -1);
+                }
+            }
+            D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+            D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
+            if (ai.Unknown4F8) {
+                Unknown04 = 9;
+            } else {
+                Unknown04 = 0xA;
+            }
+        }
+    }
+    if (Unknown04 == 9 && !ai.Unknown4F8) {
+        Unknown04 = 0xA;
+    }
+    if (Unknown04 == 0xA && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
+        D_00337C58->Unknown730->Unknown40->startAutoReplay();
+    }
+    if (Unknown04 == 0xC && !ai.Unknown4F8) {
+        cOverlayMan* overlays = D_00337C58->Unknown730->Unknown38;
+        overlays->func_001A7860(1, -1);
+        overlays->func_001A7848(9, -1);
+        reinterpret_cast<cReplayOverlay*>(overlays->func_001A7BE0())->Unknown440 = 1;
+        reinterpret_cast<cReplayOverlay*>(overlays->func_001A7BE0())->func_001EF990(1);
+        D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+        Unknown04 = 0xA;
+    }
+    if (Unknown04 == 0xB && !ai.Unknown4F8) {
+        D_00337C58->Unknown730->func_00180A10();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", OnLoseState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM

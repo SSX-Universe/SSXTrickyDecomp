@@ -8,13 +8,12 @@
 #include "realmem.h"
 #include "ai/aiworld.h"
 #include "path/pathsys.h"
+#include "main/lessonman.h"
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
-float func_00197250(cPath* path, const t4vect& position, t4vect* nearest, float* distance);
-float func_00197478(cPath* path, const t4vect& position, t4vect* nearest, float* distance, int* node);
 float func_002510F8(float value); // the arc tangent
 
 // The direction of a vector in the ground plane.
@@ -308,9 +307,9 @@ INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderP10cEventPathP7cAIPath);
 // 88.6%, see doc/problematic_functions.md
 void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 {
-    Unknown3A4 = -1;
+    Unknown390.Unknown14 = -1;
     Unknown57A0 = first;
-    Unknown3C4 = -1;
+    Unknown3B0.Unknown14 = -1;
     Unknown57A4 = second;
     Unknown344 = 0;
     Unknown340 = 0;
@@ -323,7 +322,7 @@ INCLUDE_ASM("ai/boarder", func_00118090__8cBoarder);
 void cBoarder::func_00118090()
 {
     Unknown340 = Unknown344;
-    Unknown344 = func_00197478(Unknown57A4, Unknown140, &Unknown350, &Unknown348, &Unknown390);
+    Unknown344 = Unknown57A4->func_00197478(Unknown140, &Unknown350, &Unknown348, &Unknown390);
     Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
     if (Unknown418 < 0) {
         if (Unknown348 > 500.0f && D_00337C58->Unknown730->Unknown1C->Tick % 60 == 0) {
@@ -344,7 +343,7 @@ void cBoarder::func_00118298()
 {
     t4Vector nearest(0.0f, 0.0f, 0.0f, 1.0f);
     float distance;
-    float along = func_00197478(Unknown57A0, Unknown140, &nearest, &distance, &Unknown3B0);
+    float along = Unknown57A0->func_00197478(Unknown140, &nearest, &distance, &Unknown3B0);
     Unknown374 = Unknown57A0->Unknown38 - along;
     if (Unknown114 > 0) {
         cEventPath* path = D_00337FB8.func_00197EF0();
@@ -371,8 +370,8 @@ void cBoarder::func_00118298()
         }
         if (Unknown57A0 != previous) {
             Unknown388 = 0;
-            Unknown3C4 = -1;
-            along = func_00197478(Unknown57A0, Unknown140, &nearest, &distance, &Unknown3B0);
+            Unknown3B0.Unknown14 = -1;
+            along = Unknown57A0->func_00197478(Unknown140, &nearest, &distance, &Unknown3B0);
             Unknown374 = Unknown57A0->Unknown38 - along;
             if (Unknown374 < Unknown378) {
                 count += Unknown57A0->getEventsInRange(Unknown378, Unknown374, &events, &Unknown388, count);
@@ -453,7 +452,7 @@ void cBoarder::func_00119D30(float first, float second, int third)
     t4Vector nearest;
     float distance;
     for (int i = 0; i < count; i++) {
-        float along = func_00197250(paths[i], position, &nearest, &distance);
+        float along = paths[i]->func_00197250(position, &nearest, &distance);
         if (distance < best) {
             best = distance;
             Unknown57A4 = paths[i];
@@ -461,14 +460,14 @@ void cBoarder::func_00119D30(float first, float second, int third)
             Unknown344 = along;
             Unknown340 = along;
             Unknown350 = nearest;
-            Unknown3A4 = -1;
+            Unknown390.Unknown14 = -1;
         }
     }
     Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
     Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
-    Unknown3C4 = -1;
-    Unknown3A4 = -1;
-    Unknown374 = Unknown57A0->Unknown38 - func_00197478(Unknown57A0, Unknown350, &nearest, &distance, &Unknown3B0);
+    Unknown3B0.Unknown14 = -1;
+    Unknown390.Unknown14 = -1;
+    Unknown374 = Unknown57A0->Unknown38 - Unknown57A0->func_00197478(Unknown350, &nearest, &distance, &Unknown3B0);
     if (Unknown114 > 0) {
         float length = D_00337FB8.func_00197EF0()->Unknown38;
         float ahead = Unknown374 - Unknown378;
@@ -494,7 +493,112 @@ void cBoarder::func_0011A020(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", func_0011A098);
 
+// Whether an event of a type has begun, or ended, since the previous mask.
+static inline int isEventNew(int previous, int current, int type)
+{
+    return ((current & ~previous) >> type) & 1;
+}
+
+static inline int isEventOver(int previous, int current, int type)
+{
+    return ((~current & previous) >> type) & 1;
+}
+
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
+#ifdef SKIP_ASM
+void cBoarder::func_0011A348(tPathEventNode* event)
+{
+    if (isEventNew(Unknown384, Unknown388, event->Type)) {
+        if (D_00337C58->Unknown730->LessonMan) {
+            if (event->Type == 0x10) {
+                func_0014D928(D_00337C58->Unknown730->LessonMan, event->Arg);
+            }
+            if (event->Type == 0xA) {
+                D_00337C58->Unknown730->LessonMan->func_0014D930();
+            }
+            return;
+        }
+        if (event->Type == 0xA && Unknown114 == 0) {
+            func_0011DA40();
+        }
+        if (event->Type == 0xD && Unknown114 > 0) {
+            Unknown5820.func_00155CA0(Unknown114);
+            Unknown114--;
+        }
+        if (event->Type == 0xC && Unknown418 < 0) {
+            D_00343050->func_00233EE0(this);
+            func_0011E6F8(event->Arg);
+        }
+    }
+    if (isEventNew(Unknown384, Unknown388, event->Type)) {
+        if (event->Type == 0xC) {
+            D_00343050->func_00233EE0(this);
+            D_00343050->func_00233BA0(this, Unknown10C, Unknown110);
+            Unknown10C = Unknown110;
+        }
+        if (D_00337C58->Unknown730->func_0017F1F0(Unknown460)) {
+            switch (event->Type) {
+            case 1:
+                D_00343050->func_00225318(0);
+                break;
+            case 9:
+                D_00343050->func_00225318(9);
+                break;
+            case 18:
+                if (Unknown114 == 0) {
+                    D_00343050->func_00225318(10);
+                    D_00343050->func_0021E528(this);
+                }
+                break;
+            case 19:
+                D_00343050->func_00234558(this, 0);
+                break;
+            case 20:
+                D_00343050->func_00234558(this, 1);
+                break;
+            case 21:
+                D_00343050->func_00234610(this, 0);
+                break;
+            case 22:
+                D_00343050->func_00233740(this);
+                break;
+            case 10:
+                if (Unknown114 == 0) {
+                    D_00343050->func_00225318(10);
+                }
+                break;
+            }
+        }
+    }
+    if (isEventNew(Unknown384, Unknown388, event->Type)) {
+        D_00343050->func_0021C0A0(this, &event->Type, 1);
+    }
+    if (isEventOver(Unknown384, Unknown388, event->Type)) {
+        D_00343050->func_0021C0A0(this, &event->Type, 0);
+    }
+    if (event->Type == 0xE) {
+        if (isEventNew(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D0B0(0);
+        } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D5C8();
+        }
+    }
+    if (event->Type == 0x17) {
+        if (isEventNew(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D0B0(1);
+        } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D5C8();
+        }
+    }
+    if (event->Type == 0x18) {
+        if (isEventNew(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D0B0(2);
+        } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
+            D_00343050->func_0021D5C8();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiii);
 #ifdef SKIP_ASM
@@ -1285,13 +1389,13 @@ void cBoarder::func_0011EA70(cBoarder* other)
 {
     int index = other->Unknown460;
     tAIUnknownEntry* entry = other->Unknown464;
-    Slots[index].Unknown06++;
+    Slots[index].Unknown16++;
     if (entry->Unknown65 >= 0 && Unknown464->Unknown65 < 0) {
-        Slots[index].Unknown03 += 9;
-        if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
-            Slots[index].Unknown03 = Slots[index].Unknown02;
+        Slots[index].Unknown13 += 9;
+        if (Slots[index].Unknown13 >= Slots[index].Unknown12) {
+            Slots[index].Unknown13 = Slots[index].Unknown12;
         }
-        if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+        if (Slots[index].Unknown13 == Slots[index].Unknown12) {
             func_0011ECF8(other);
         }
     }
@@ -1304,14 +1408,14 @@ void cBoarder::func_0011EAF8(cBoarder* other)
 {
     int index = other->Unknown460;
     tAIUnknownEntry* entry = other->Unknown464;
-    Slots[index].Unknown08++;
+    Slots[index].Unknown18++;
     if (entry->Unknown65 >= 0) {
         if (Unknown464->Unknown65 < 0) {
-            Slots[index].Unknown03 += 0xF;
-            if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
-                Slots[index].Unknown03 = Slots[index].Unknown02;
+            Slots[index].Unknown13 += 0xF;
+            if (Slots[index].Unknown13 >= Slots[index].Unknown12) {
+                Slots[index].Unknown13 = Slots[index].Unknown12;
             }
-            if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+            if (Slots[index].Unknown13 == Slots[index].Unknown12) {
                 func_0011ECF8(other);
             }
         }
@@ -1319,7 +1423,7 @@ void cBoarder::func_0011EAF8(cBoarder* other)
         if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
             other->func_0011EF00(1);
         }
-        other->Slots[Unknown460].Unknown0C += 1;
+        other->Slots[Unknown460].Unknown1C += 1;
     }
 }
 #endif
@@ -1330,14 +1434,14 @@ void cBoarder::func_0011EBF8(cBoarder* other)
 {
     int index = other->Unknown460;
     tAIUnknownEntry* entry = other->Unknown464;
-    Slots[index].Unknown0A++;
+    Slots[index].Unknown1A++;
     if (entry->Unknown65 >= 0) {
         if (Unknown464->Unknown65 < 0) {
-            Slots[index].Unknown03 += 0x1E;
-            if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
-                Slots[index].Unknown03 = Slots[index].Unknown02;
+            Slots[index].Unknown13 += 0x1E;
+            if (Slots[index].Unknown13 >= Slots[index].Unknown12) {
+                Slots[index].Unknown13 = Slots[index].Unknown12;
             }
-            if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+            if (Slots[index].Unknown13 == Slots[index].Unknown12) {
                 func_0011ECF8(other);
             }
         }
@@ -1345,7 +1449,7 @@ void cBoarder::func_0011EBF8(cBoarder* other)
         if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
             other->func_0011EF00(2);
         }
-        other->Slots[Unknown460].Unknown0C += 2;
+        other->Slots[Unknown460].Unknown1C += 2;
     }
 }
 #endif
@@ -1370,25 +1474,25 @@ void cBoarder::func_0011ECF8(cBoarder* other)
         Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
     }
-    if (Slots[Unknown120].Unknown00 >= 80.98926f) {
+    if (Slots[Unknown120].Unknown10 >= 80.98926f) {
         Unknown124 = 2;
         D_00343050->func_002336B8(this, other);
-        Slots[Unknown120].Unknown0C += 3;
-    } else if (Slots[Unknown120].Unknown00 >= 60.0f) {
+        Slots[Unknown120].Unknown1C += 3;
+    } else if (Slots[Unknown120].Unknown10 >= 60.0f) {
         Unknown124 = 1;
-        Slots[Unknown120].Unknown0C += 2;
+        Slots[Unknown120].Unknown1C += 2;
     } else {
         Unknown124 = 0;
-        Slots[Unknown120].Unknown0C += 1;
+        Slots[Unknown120].Unknown1C += 1;
     }
-    if (Slots[Unknown120].Unknown05 == 1) {
+    if (Slots[Unknown120].Unknown15 == 1) {
         Unknown124 = 0;
     }
-    Slots[Unknown120].Unknown00 += 0xF;
-    if (Slots[Unknown120].Unknown01 < Slots[Unknown120].Unknown00) {
-        Slots[Unknown120].Unknown00 = Slots[Unknown120].Unknown01;
+    Slots[Unknown120].Unknown10 += 0xF;
+    if (Slots[Unknown120].Unknown11 < Slots[Unknown120].Unknown10) {
+        Slots[Unknown120].Unknown10 = Slots[Unknown120].Unknown11;
     }
-    Slots[Unknown120].Unknown03 = 0;
+    Slots[Unknown120].Unknown13 = 0;
 }
 #endif
 
@@ -1401,20 +1505,20 @@ void cBoarder::func_0011EF00(int which)
         switch (which) {
         case 0:
             Unknown128 = 1;
-            Slots[Unknown120].Unknown03 -= 0xF;
+            Slots[Unknown120].Unknown13 -= 0xF;
             break;
         case 1:
-            Slots[Unknown120].Unknown03 -= 0x2D;
+            Slots[Unknown120].Unknown13 -= 0x2D;
             break;
         case 2: {
-            int value = Slots[Unknown120].Unknown03;
+            int value = Slots[Unknown120].Unknown13;
             int half = value / 2;
-            Slots[Unknown120].Unknown03 = half < 0x2E ? value - 0x2D : value - half;
+            Slots[Unknown120].Unknown13 = half < 0x2E ? value - 0x2D : value - half;
             break;
         }
         }
-        if (Slots[Unknown120].Unknown03 < 0) {
-            Slots[Unknown120].Unknown03 = 0;
+        if (Slots[Unknown120].Unknown13 < 0) {
+            Slots[Unknown120].Unknown13 = 0;
         }
     }
 }
@@ -1436,16 +1540,16 @@ INCLUDE_ASM("ai/boarder", func_0011F050__8cBoarderP8cBoarder);
 void cBoarder::func_0011F050(cBoarder* other)
 {
     int index = other->Unknown460;
-    float first = Slots[index].Unknown06;
-    float second = Slots[index].Unknown08;
-    float third = Slots[index].Unknown0A;
-    float low = Slots[index].Unknown04;
-    float high = Slots[index].Unknown00;
+    float first = Slots[index].Unknown16;
+    float second = Slots[index].Unknown18;
+    float third = Slots[index].Unknown1A;
+    float low = Slots[index].Unknown14;
+    float high = Slots[index].Unknown10;
     float total = first + second + third;
     if (total != 0.0f) {
-        Slots[index].Unknown00 = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
+        Slots[index].Unknown10 = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
     } else {
-        Slots[index].Unknown00 = low;
+        Slots[index].Unknown10 = low;
     }
 }
 #endif

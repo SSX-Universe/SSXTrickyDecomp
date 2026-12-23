@@ -20,7 +20,7 @@ void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
     D_0032B390.func_00166550(entries[found].Unknown65);
     for (int i = 0; i < count; i++) {
         if (i != found) {
-            out->Values[entries[i].Unknown38] = D_00337C58->Unknown730->Unknown1C->Boarders[i]->Slots[found].Unknown00;
+            out->Values[entries[i].Unknown38] = D_00337C58->Unknown730->Unknown1C->Boarders[i]->Slots[found].Unknown10;
         }
     }
 }

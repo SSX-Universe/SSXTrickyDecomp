@@ -114,8 +114,9 @@ public:
     void func_00113CE8(cAI& ai);
     void func_00113D58(cAI& ai);
 
-    /* 0x4 */ int Unknown04;
-    /* 0x8 */ char Unknown08[8];
+    /* 0x4 */ int Unknown04; // the step of the sequence
+    /* 0x8 */ int Unknown08; // the camera animations to play first and second (tRaceLoadList modes, 0x10 for none)
+    /* 0xC */ int Unknown0C;
 };
 
 // The lesson handlers and the replay one are defined in other files.
@@ -327,7 +328,8 @@ public:
     /* 0x0DC */ float UnknownDC;
     /* 0x0E0 */ float UnknownE0;
     /* 0x0E4 */ int UnknownE4;
-    /* 0x0E8 */ char UnknownE8[0xC];
+    /* 0x0E8 */ char UnknownE8[8];
+    /* 0x0F0 */ int UnknownF0;
     /* 0x0F4 */ int UnknownF4;
     /* 0x0F8 */ char UnknownF8[0x38];
     /* 0x130 */ char Unknown130[0x28];
@@ -615,6 +617,9 @@ public:
     tGameView* func_00181D28();
     tGameView* func_00181D40(int index);
     void func_00181D60();
+    void func_00180848();
+    int func_00180A10();
+    int func_0017F1F0(int rider);
     int func_00181D70();
     int func_00181D78();
     int func_00181D80();
@@ -684,6 +689,7 @@ public:
     ~tRaceLoadList();
     void func_00169688();
     int* func_00169948(int* count);
+    void func_001699A0(int mode);
     int* func_00169B60(int* count);
     const char* func_00169BB8();
     void func_00169BE8(cBoarder* rider, int animation);
