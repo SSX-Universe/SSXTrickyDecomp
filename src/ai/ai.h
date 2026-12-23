@@ -828,6 +828,9 @@ public:
     void func_001117F0();
     bool func_001148D0();
 
+    // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
+    int getNumRiders() const { return Unknown88; }
+
     /* 0x24 */ cPreRaceHandler PreRaceHandler;
     /* 0x2C */ cStartRaceHandler StartRaceHandler;
     /* 0x30 */ cCountdownHandler CountdownHandler;
