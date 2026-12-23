@@ -356,6 +356,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_002391D0` | `intersect/bxtree` | RTTI `bxSphereTree`; `__as`, `Load`, the two collision tests, `Draw`, `drawLeaves` as SSX 3 `intersect/bxtree.cpp` |
 | `tu_002E00E0` | `snd/mix/smixer` | `SNDMIXI_volramp`, `MIX_create` to `MIX_audioslice` in the order of SSX 3 `snd/mix/smixer.cpp` |
 | 0x221668-0x222080 of `sound/midisys` | `sound/fileparser` | `FileParser`, ending in its `operator delete` copy 0x222040; SSX 3 `sound/fileparser.cpp` |
+| `tu_0022A470`, `tu_0022A6D8`, 0x22AAA0-0x22B370 of `worldtrigger` | `sound/icepick/worldsound` | SSX 3 `sound/icepick/worldsound.cpp` in its function order; a static initialiser and two `operator delete` copies end it at 0x22B370 (`TriggerWorldAudio` and `CalculateVolume` are in SSX 3 `worldtrigger.cpp`) |
 
 ## `object/railmannode` class mapping
 
