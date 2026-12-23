@@ -59,20 +59,25 @@ objects (`./configure.py -c --objects && ninja`).
 4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
    `--unit <unit>` checks every decompiled function of the unit; run it after editing a shared header.
 
-## The assembler step, and the toolchain gap that is left
+## The assembler step, and the toolchain gap it emulates
 
-Our `as` (`ee-991111-01`) leaves out nops that retail's assembler put between floating-point instructions, and our
-compiler writes two nops before `div.s` that retail doesn't have. `configure.py` therefore compiles the
-`-DSKIP_ASM` objects to assembly, runs `tools/ee_as_hazards.py` on it and then assembles it with the same `as`. The
-script models retail's assembler with three rules, applied to every unit with no exceptions per function:
+Our `as` (`ee-991111-01`) isn't the assembler retail was built with: it leaves out nops that retail's put between
+floating-point instructions, and our compiler writes two nops before `div.s` that retail doesn't have. That gap is now
+emulated. `configure.py` compiles the `-DSKIP_ASM` objects to assembly, runs `tools/ee_as_hazards.py` on it and then
+assembles it with the same `as`. The script applies three rules to every unit, with no exceptions per function:
 
 - a `nop` after `mtc1`/`mfc1`/`li.s` when the next instruction reads the register just moved;
 - a `nop` between `c.<cond>.s` and `bc1t`/`bc1f`;
 - no compiler nops before `div.s`.
 
-The script's header gives the retail counts for each rule. With it the game units went from 2,999 to 3,081 matching
-functions and lost none (2026-12-23). Never write source that tries to produce these nops, and re-check old partials
-marked "mtc1 hazard nop".
+Retail follows them everywhere except in three EA library functions, which leave out 35 of the nops after `mtc1`/`mfc1`:
+`func_002CF7E0` (32), `func_002E3A5C` (2) and `DTSENC_decimatelfe` (1). No game function breaks a rule. A fourth step, for
+the sound and speech libraries only, keeps `as` from padding short loops; see "Compiler flags". It is chosen per library,
+from the counts in retail, never per function. These rules reproduce retail's instructions, not how its assembler worked.
+
+The script's header gives the retail counts for each rule. With the three rules the game units went from 2,999 to 3,081 matching
+functions and lost none (2026-12-23). Never write source that tries to produce these nops, and
+don't record them as the reason for a partial: a nop that still differs comes from the code around it.
 
 Still out of reach: retail can put a `div.s` in a branch delay slot (`func_00220788__14tCrowdInstance`). Our compiler
 never does, because it treats `div.s` and its two nops as one unit. Record such functions as partials with "div.s in
@@ -334,7 +339,11 @@ game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks t
 - **`-G8`**: realcore, mem and shape address globals of 8 bytes or less through `$gp` (0x3BB928-0x3BBB30). Five small `$gp`
   functions written as a test match with `-G4`, `-G8` and `-G16` and none with `-G0` or `-G2`; retail keeps those libraries'
   strings of 7 and 8 bytes in `.sdata` and those of 9 and more in `.rodata`, which leaves 8.
-- **Short loops**: see `loops` in `tools/ee_as_hazards.py`. The assembler is always the one in `ee-991111-01`.
+- **Short loops** (fewer than six instructions), padded with nops / not padded in retail: `snd` 1 / 52, `lib/spch` 0 / 12, the
+  other EA libraries 72 / 5. Our `as` always pads, so for `snd` and `lib/spch` `tools/ee_as_hazards.py --no-loop-padding`
+  hides from it that the branches go backward. That reproduces retail's instructions, but it isn't how retail's assembler
+  worked. The setting belongs to the group in the table, never to a function. The assembler is always the one in
+  `ee-991111-01`.
 - **`-fno-edge-lcm`**: `lib/spch` matches 74 of 103 decompiled functions with it, 62 without. In the game it loses 119.
   `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
 
