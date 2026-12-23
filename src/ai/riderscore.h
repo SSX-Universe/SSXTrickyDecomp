@@ -142,6 +142,7 @@ public:
     float func_00156618(int arg1, int rail, int arg3, int arg4);
     void func_00156898();
     int func_00156900(int points);
+    float func_001569B0(int rail, int arg2, int arg3);
     // Descriptive name: the HUD's loops keep the address of the scoring state, as an inline accessor makes them do.
     const tRiderScoreEvent& getEvent(int index) const { return Events[index]; }
     int func_001568B0(int count);

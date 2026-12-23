@@ -511,7 +511,7 @@ public:
     void func_0011C9A0(const tControlCmd& cmd);
     void func_001364D0();
     void func_00136E70(const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_00136E90();
+    void func_00136E90(float speed);
     tBoarderRenderVector* func_00136FF0(int index);
     tBoarderRenderVector* func_00137000(int index);
     tBoarderRenderVector* func_00137010();

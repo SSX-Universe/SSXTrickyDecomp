@@ -64,6 +64,7 @@ struct t3Vector : t3vect {
     {
         return t3Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y, Vector.Z - v.Vector.Z);
     }
+    t3Vector operator-() const { return t3Vector(-Vector.X, -Vector.Y, -Vector.Z); }
     t3Vector operator*(float scale) const { return t3Vector(Vector.X * scale, Vector.Y * scale, Vector.Z * scale); }
     t3Vector& operator*=(float scale)
     {

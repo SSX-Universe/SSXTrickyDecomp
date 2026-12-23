@@ -24,7 +24,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012DFD0__21cAIUnknown3E0Part99B0);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E008__21cAIUnknown3E0Part99B0P8cBoarderRC8t4VectorT2T2);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarder);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330);
 
