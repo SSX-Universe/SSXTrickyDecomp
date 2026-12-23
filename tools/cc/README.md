@@ -35,6 +35,9 @@ We have been able to recover important compiler flags (for at least C) from a ma
 | Test                    | `-g -O2 -fno-edge-lcm`                   | Close to release flags but with -g (debug info) and no fp-omission |
 | Release (and ReleaseCD) | `-O2 -fno-edge-lcm -fomit-frame-pointer` | Adds fp-omission.                                                  |
 
+These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it), so only
+EA's library units are built with it (+0/-12 without it). See "Compiler flags" in `doc/decomp_workflow.md`.
+
 `-fno-exceptions` is no longer a guess: without it, gcc 2.9 emits a
 `_GLOBAL_$F$<translation unit>` frame-registration entry into `.data` for every
 C++ translation unit -- 0x18 bytes apiece -- and a build carrying those cannot

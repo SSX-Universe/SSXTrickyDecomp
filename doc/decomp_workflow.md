@@ -301,6 +301,12 @@ steer code generation, empty or fake `__asm__`, invented symbol names, `extern "
 
 ## Compiler flags
 
+Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions -fno-rtti`. EA's library units also get
+`-fno-edge-lcm`; `configure.py` picks them by path (`lib/`, `realcore/`, `mem/`, `shape/`, `snd/`, `sce/`, `libgcc/`, and
+a list of `_Unknown` units inside the library range). Measured over the whole project on 2026-12-23: without the flag,
+game units gained 119 matches and lost 2 (since rewritten), library units gained none and lost 12. `util/huffread` and
+`util/huffwrite` are EA code but match better with the game flags (9 of 12 decompiled functions against 8).
+
 Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only the EA
 library units split out of the old `tu_002BAB58`, such as `realcore/file/*`, `mem/*` and `snd/*`, use `$gp`; they may need `-G8` when decompiled). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
 with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
