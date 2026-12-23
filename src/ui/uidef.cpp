@@ -13,10 +13,37 @@
 #endif
 
 INCLUDE_ASM("ui/uidef", func_002ABC18__FP8t4MatrixPC8t4Matrix);
+#ifdef SKIP_ASM
+void func_002ABC18(t4Matrix* out, const t4Matrix* in)
+{
+    long* to = reinterpret_cast<long*>(out);
+    const long* from = reinterpret_cast<const long*>(in);
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+    to[3] = from[3];
+    to[4] = from[4];
+    to[5] = from[5];
+    to[6] = from[6];
+    to[7] = from[7];
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002ABC60__10cFE3DGroupP9cListNode);
+#ifdef SKIP_ASM
+void cFE3DGroup::func_002ABC60(cListNode* node)
+{
+    List.addToFront(node);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002ABC68__10cFE3DGroupP9cListNode);
+#ifdef SKIP_ASM
+void cFE3DGroup::func_002ABC68(cListNode* node)
+{
+    List.addToEnd(node);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", destroyListNode__10cFE3DGroup);
 #ifdef SKIP_ASM
@@ -383,7 +410,7 @@ void* func_002AC4B0(void* object, int index)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", _GLOBAL_$I$destroyListNode__10cFE3DGroup);
+INCLUDE_ASM("ui/uidef", _GLOBAL_$I$func_002ABC18__FP8t4MatrixPC8t4Matrix);
 
 INCLUDE_ASM("ui/uidef", unknownSlot7__10cFE3DGroup);
 #ifdef SKIP_ASM

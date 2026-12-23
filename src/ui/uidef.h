@@ -182,7 +182,7 @@ inline cFE3DThing::cFE3DThing()
 
 struct t4Matrix;
 
-// Copies a matrix, eight bytes at a time (0x002ABC18, outside this unit).
+// Copies a matrix, eight bytes at a time (0x002ABC18).
 void func_002ABC18(t4Matrix* out, const t4Matrix* in);
 
 // A thing that holds a list of things. Size 0xC4.
