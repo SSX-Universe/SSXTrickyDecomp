@@ -343,6 +343,21 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
 #ifdef SKIP_ASM
+// Descriptive name: the depth range of a z buffer format (0x31 is 24 bit, the others 16) and the scale and offset that
+// put clip space's z on it. SetViewportOrthographic asks twice, for the range and then for the other two.
+static inline void ZBufferRange(int format, float& range, float& scale, float& centre)
+{
+    if (format == 0x31) {
+        range = 16777215.0f;
+        scale = -8388486.0f;
+        centre = 8388486.0f;
+    } else {
+        range = 65535.0f;
+        scale = -32767.5f;
+        centre = 32767.5f;
+    }
+}
+
 // Sets a perspective projection for the top viewport: the matrices to clip space, guard band and GS coordinates, the
 // scissor and the sort key's range. The near plane is kept away from the camera, further while the race is set up.
 void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
@@ -368,15 +383,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     float zScale;
     float zCentre;
     float zMax;
-    if (mZPSM == 0x31) {
-        zMax = 16777215.0f;
-        zScale = -8388486.0f;
-        zCentre = 8388486.0f;
-    } else {
-        zMax = 65535.0f;
-        zScale = -32767.5f;
-        zCentre = 32767.5f;
-    }
+    ZBufferRange(mZPSM, zMax, zScale, zCentre);
     CurrentFarZ = farZ;
     CurrentFOV = fov;
     unsigned int screenHeight = GetScreenHeight();
@@ -538,7 +545,6 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffff);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 // The same for an orthographic projection of the box at (left, top), right wide and bottom high.
 void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ)
 {
@@ -555,11 +561,9 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     float w = ViewportStack[mViewportStackIdx].WindowW;
     float h = ViewportStack[mViewportStackIdx].WindowH;
     float zMax;
-    if (mZPSM == 0x31) {
-        zMax = 16777215.0f;
-    } else {
-        zMax = 65535.0f;
-    }
+    float zScale;
+    float zCentre;
+    ZBufferRange(mZPSM, zMax, zScale, zCentre);
     float offX = 32768.0f - static_cast<float>(GetScreenWidth() * 8);
     float offY = 32768.0f - static_cast<float>(GetScreenHeight() * 8);
     float sx = w / right * 16.0f;
@@ -591,15 +595,7 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ScreenMax.z() = zz * farZ + zOffset;
     ScreenMax.w() = 1.0f;
     NetMatrixValid = 0;
-    float zScale;
-    float zCentre;
-    if (mZPSM == 0x31) {
-        zScale = -8388486.0f;
-        zCentre = 8388486.0f;
-    } else {
-        zScale = -32767.5f;
-        zCentre = 32767.5f;
-    }
+    ZBufferRange(mZPSM, zMax, zScale, zCentre);
     float px = 2.0f / right;
     float py = 2.0f / bottom;
     float width = static_cast<float>(GetScreenWidth());
