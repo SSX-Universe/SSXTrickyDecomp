@@ -36,6 +36,7 @@ public:
 struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = 0; }
     int getType() const { return Type; } // descriptive name; as a plain member the HUD's two tests of it are merged
+    int getValue() const { return Value; } // descriptive name
 
     /* 0x00 */ int Type;
     /* 0x04 */ int Value; // descriptive name: what the HUD shows, mostly points
