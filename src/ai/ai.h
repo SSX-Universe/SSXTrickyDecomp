@@ -913,7 +913,7 @@ public:
     /* 0x68 */ int Unknown68; // the view func_00180848 swapped with the first
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ float Unknown70;
-    /* 0x74 */ int Unknown74;
+    /* 0x74 */ bool Unknown74; // whether snow falls (the debug menu)
     /* 0x78 */ float Unknown78;
     /* 0x7C */ char Unknown7C[4];
     /* 0x80 */ cParticleMan* ParticleMan;

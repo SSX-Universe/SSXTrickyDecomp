@@ -388,6 +388,7 @@ public:
     /* 0x14 */ const char* OnText;
     /* 0x18 */ const char* OffText;
     /* 0x1C */ bool* Flag;
+    /* 0x20 */ char Unknown20[4]; // from the size; no method uses it
 };
 
 // One entry of a cEnumMenuItem's value list. Lists are terminated by a null Text.

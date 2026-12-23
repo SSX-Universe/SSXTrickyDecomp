@@ -2,30 +2,13 @@
 #ifdef SKIP_ASM
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
-#include "video/videoplayer.h"
+#include "video/videomodule.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "realmem.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-
-class cVideoModule : public cGameModule {
-public:
-    virtual ~cVideoModule();
-    virtual void unknownSlot1();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3();
-    virtual void func_00182068();
-    virtual void unknownSlot5();
-    virtual int unknownSlot6();
-
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ cVideoPlayer* Player;
-    /* 0x0C */ char Unknown0C[0x100];
-    /* 0x10C */ int Unknown10C;
-    /* 0x110 */ int Unknown110; // set once the next loading screen is up
-};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001864F8", _$_12cVideoModule);

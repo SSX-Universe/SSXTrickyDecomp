@@ -1,70 +1,438 @@
 #include "common.h"
 #include "util/debugmenu.h"
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00186BB0);
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "bx/appman.h"
+#include "main/gamedata.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2graphicsman.h"
+#include "sound/bxaudio.h"
+#include "stdio.h"
+#include "ui/overlayman.h"
+#include "ui/replayoverlay.h"
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00186CF8);
+extern cMenuSys D_00337E08;
+extern int D_0032DE8C; // D_0032B390.Roster.Unknown320
+extern char D_00337DE8[]; // the caption of the debug menu's second line
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00186DD0);
+void bxLogPrint(char* format, ...);
+void func_00180350(cAIUnknown730* game);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00186E30);
+// The PSP map's global helper (SSX 3: include/eamath.h). render/ps2graphicsman.cpp has the same inline.
+static inline float bracket(float low, float value, float high)
+{
+    if (value < low) {
+        return low;
+    }
+    if (high < value) {
+        return high;
+    }
+    return value;
+}
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001870A0);
+static const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
+    { "FullScreen", 0 },
+    { "WideScreen", 1 },
+    { "Animorphic", 2 },
+};
+static const tCFMEnumTag StereoModeNames[] = { // descriptive name
+    { "Mono", 0 },
+    { "Stereo", 1 },
+    { "3D", 2 },
+};
+static const tCFMEnumTag LanguageNames[] = { // descriptive name
+    { "American", 0 },
+    { "British", 1 },
+    { "German", 2 },
+    { "French", 3 },
+    { "Japanese", 4 },
+};
+static const tCFMEnumTag PresetNames[] = { // descriptive name
+    { "Tasty Mix", 0 },
+    { "Music/SFX Only", 1 },
+    { "Speech/SFX Only", 2 },
+    { "SFX Only", 3 },
+    { "Music Only", 4 },
+    { "No Sound", 5 },
+};
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187170);
+INCLUDE_ASM("_Unknown/tu_00186BB0", __15cResolutionMenu);
+#ifdef SKIP_ASM
+cResolutionMenu::cResolutionMenu()
+    : Title("Resolution Menu"), Space(10)
+{
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    for (int i = 0; i < D_00337C58->Unknown724->GetNumDisplayModes(); i++) {
+        cCommandMenuItem* item = &Modes[i];
+        const char* name = D_00337C58->Unknown724->GetDisplayModeName(i);
+        item->ID = i;
+        item->setCaption(name);
+        addItem(item, -1);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187468);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__15cResolutionMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cResolutionMenu::onGainFocus(cMenuSys* menuSys)
+{
+    cMenu::onGainFocus(menuSys);
+    int mode = D_00337C58->Unknown724->GetDisplayMode();
+    for (int i = 0; i < NumItems; i++) {
+        if (Items[i]->canHaveFocus() && Items[i]->ID == mode) {
+            setFocus(i);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001875D0);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__15cResolutionMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cResolutionMenu::onCommand(cMenuItem* item, int command)
+{
+    D_00337C58->Unknown724->SetDisplayMode(item->ID);
+    func_00180350(D_00337C58->Unknown730);
+    D_00337C58->Pads->func_0017A658();
+    return MIR_PopMenu;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187750);
+INCLUDE_ASM("_Unknown/tu_00186BB0", __18cRenderOptionsMenu);
+#ifdef SKIP_ASM
+cRenderOptionsMenu::cRenderOptionsMenu()
+    : Title("Render Options"), Space(10), BezierItem(&BezierMenu, "Bezier Options"),
+      SnowFallItem(0, &SnowFall, "Snow fall:", "On", "Off"),
+      SplitScreenItem(1, &SplitScreen, "Split Screen Mode:", "Horz", "Vert"),
+      BrightnessItem(2, &Brightness, 0.5f, 2.0f, "Screen Brightness:"),
+      DisplayFormatItem(3, &DisplayFormat, "Display Mode", 3, DisplayFormatNames),
+      ResolutionItem(&ResolutionMenu, "Resolution")
+{
+    SnowFall = D_00337C58->Unknown730->Unknown74;
+    SplitScreen = true;
+    Brightness = D_00337C58->Unknown724->FilterBrightness;
+    DisplayFormat = D_00337C58->Unknown724->GetTVDisplayFormat().mDisplayFormat;
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    addItem(&ResolutionItem, -1);
+    addItem(&BezierItem, -1);
+    addItem(&SnowFallItem, -1);
+    if (D_00337C58->Unknown730->Unknown298 == 2) {
+        addItem(&SplitScreenItem, -1);
+    }
+    addItem(&BrightnessItem, -1);
+    addItem(&DisplayFormatItem, -1);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187828);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__18cRenderOptionsMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cRenderOptionsMenu::onChange(cMenuItem* item)
+{
+    switch (item->ID) {
+    case 0:
+        D_00337C58->Unknown730->Unknown74 = SnowFall;
+        break;
+    case 1:
+        D_00337C58->Unknown730->Unknown29C = SplitScreen;
+        func_00180350(D_00337C58->Unknown730);
+        break;
+    case 2:
+        D_00337C58->func_0017B980(Brightness);
+        break;
+    case 3:
+        D_00337C58->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__cDebugMenu);
+INCLUDE_ASM("_Unknown/tu_00186BB0", __18cBezierOptionsMenu);
+#ifdef SKIP_ASM
+cBezierOptionsMenu::cBezierOptionsMenu()
+    : Title("Bezier Options"), Space(10), WireModeItem(0, &WireMode, "Wire Frame", "On", "Off"),
+      LightMapsItem(1, &LightMaps, "Light Maps", "On", "Off"), ShadowsItem(2, &Shadows, "Shadows", "On", "Off"),
+      NearLODItem(3, &NearLOD, 1000.0f, 3000.0f, "Near LOD"), FarLODItem(4, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
+{
+    WireMode = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsWireModeEnabled();
+    LightMaps = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsLightMapsEnabled();
+    Shadows = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsShadowsEnabled();
+    NearLOD = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->GetNearLOD();
+    FarLOD = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->GetFarLOD();
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    addItem(&WireModeItem, -1);
+    addItem(&LightMapsItem, -1);
+    addItem(&ShadowsItem, -1);
+    addItem(&NearLODItem, -1);
+    addItem(&FarLODItem, -1);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__18cBezierOptionsMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cBezierOptionsMenu::onChange(cMenuItem* item)
+{
+    switch (item->ID) {
+    case 0:
+        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableWireMode(WireMode);
+        break;
+    case 1:
+        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableLightMaps(LightMaps);
+        break;
+    case 2:
+        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableShadows(Shadows);
+        break;
+    case 3:
+        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->SetNearLOD(NearLOD);
+        break;
+    case 4:
+        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->SetFarLOD(FarLOD);
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00186BB0", __16cGameOptionsMenu);
+#ifdef SKIP_ASM
+cGameOptionsMenu::cGameOptionsMenu()
+    : Title("Game Options"), Space(10), AIPausedItem(0, &AIPaused, "AI Paused:", "On", "Off"),
+      EndRankItem(1, &EndRank, 1, 6, "End Race: User Rank"), EndGameItem(2, "Force End Game", 0)
+{
+    AIPaused = D_00337C58->Unknown730->func_0017F078();
+    EndRank = 1;
+    EndRankItem.setMinMax(1, D_00337C58->Unknown730->Unknown1C->Unknown88);
+    addItem(&Title, -1);
+    addItem(&Space, -1);
+    addItem(&AIPausedItem, -1);
+    addItem(&EndRankItem, -1);
+    addItem(&EndGameItem, -1);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__16cGameOptionsMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cGameOptionsMenu::onCommand(cMenuItem* item, int command)
+{
+    if (item->ID == 2) {
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+            D_00337C58->Unknown730->Unknown1C->Boarders[i]->func_0011DA40();
+        }
+        D_00337C58->Unknown730->Unknown1C->func_00111738(EndRank - 1);
+        return MIR_ExitMenu;
+    }
+    return MIR_Null;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__16cGameOptionsMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cGameOptionsMenu::onChange(cMenuItem* item)
+{
+    if (item->ID == 0) {
+        D_00337C58->Unknown730->Unknown48 = AIPaused;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00186BB0", __10cDebugMenu);
+#ifdef SKIP_ASM
+cDebugMenu::cDebugMenu()
+    : Title("BX Debug Menu"), NameItem(D_00337DE8), Space(10), ReturnItem("Return To Race"),
+      ReplayItem(2, "Instant Replay", 0), RestartItem(1, "Restart Race", 0), RenderItem(&RenderMenu, "Render Options"),
+      GameItem(&GameMenu, "Game Options"), SoundItem(&SoundMenu, "Sound Options"), ExitItem(0, "Exit the Game", 0)
+{
+    sprintf(D_00337DE8, "BX");
+    NameItem.setCaption(D_00337DE8);
+    addItem(&Title, -1);
+    addItem(&NameItem, -1);
+    addItem(&Space, -1);
+    addItem(&ReturnItem, -1);
+    if (D_00337C58->Unknown730->Unknown40 && D_0032DE8C != 6) {
+        addItem(&ReplayItem, -1);
+    }
+    addItem(&RestartItem, -1);
+    addItem(&RenderItem, -1);
+    addItem(&GameItem, -1);
+    addItem(&SoundItem, -1);
+    addItem(&ExitItem, -1);
+    func_00187AD0();
+}
+#endif
 
 void cDebugMenu::func_00187AD0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__onCommand);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__10cDebugMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
+{
+    switch (item->ID) {
+    case 0:
+        D_0032B390.Unknown3704 = 1;
+        D_0032B390.func_00161A98();
+        D_0032B390.Unknown3260 = 2;
+        D_00337C58->Unknown730->Unknown54 = 1;
+        D_0032B390.func_00161840();
+        return MIR_PopMenu;
+    case 1:
+        D_00337C58->Unknown730->func_00180A10();
+        return MIR_PopMenu;
+    case 2:
+        D_00337E08.activate(0);
+        D_00337C58->Unknown730->Unknown38->func_001A7848(9, -1);
+        D_00337C58->Unknown730->Unknown38->func_001A7BE0()->func_001EF990(1);
+        return MIR_Null;
+    }
+    return MIR_Null;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__onGainFocus);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__10cDebugMenuP8cMenuSys);
+#ifdef SKIP_ASM
+void cDebugMenu::onGainFocus(cMenuSys* menuSys)
+{
+    D_00343050->PauseAudio();
+    D_00343050->func_00215458();
+    cMenu::onGainFocus(menuSys);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__onLoseFocus);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onLoseFocus__10cDebugMenu);
+#ifdef SKIP_ASM
+void cDebugMenu::onLoseFocus()
+{
+    if (!MenuSys->MenuDepth && !D_00337C58->Unknown730->Unknown54) {
+        bxLogPrint("Resume\n");
+        D_00343050->ResumeAudio();
+    }
+    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Loaded) {
+        D_00337C58->Unknown730->Unknown38->func_001A7848(9, -1);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187CB8);
+INCLUDE_ASM("_Unknown/tu_00186BB0", __16cSoundVolumeMenu);
+#ifdef SKIP_ASM
+cSoundVolumeMenu::cSoundVolumeMenu()
+    : MusicVolumeItem(0, &MusicVolume, 0, 11, "Music Volume"), SFXVolumeItem(1, &SFXVolume, 0, 11, "SFX Volume"),
+      PAVolumeItem(2, &PAVolume, 0, 11, "PA Volume"),
+      SpeechVolumeItem(4, &SpeechVolume, 0, 11, "Character Speech Volume"),
+      DSPVolumeItem(5, &DSPVolume, 0, 11, "DSP Volume"), BassVolumeItem(6, &BassVolume, 0, 11, "Bass Volume"),
+      MasterVolumeItem(7, &MasterVolume, 0, 11, "Master Volume"),
+      StereoModeItem(8, &StereoMode, "Stereo Mode", 3, StereoModeNames),
+      PresetItem(9, &Preset, "Presets", 6, PresetNames), LanguageItem(10, &Language, "Language", 5, LanguageNames),
+      SongItem(11)
+{
+    Preset = D_00343050->mPreset;
+    MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
+    MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
+    SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
+    PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
+    func_00187F58();
+    addItem(&MasterVolumeItem, -1);
+    addItem(&MusicVolumeItem, -1);
+    addItem(&SFXVolumeItem, -1);
+    addItem(&PAVolumeItem, -1);
+    addItem(&PresetItem, -1);
+    addItem(&SongItem, -1);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187F58__FP21tDebugMenuUnknown1968);
+INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187F58__16cSoundVolumeMenu);
+#ifdef SKIP_ASM
+void cSoundVolumeMenu::func_00187F58()
+{
+    int count = D_00343050->func_00225588();
+    for (int i = 0; i < count; i++) {
+        Songs[i].Text = D_00343050->SongNames[D_00343050->CurrentSong];
+        Songs[i].Value = i;
+        D_00343050->func_00225660();
+    }
+    Song = 0;
+    D_00343050->func_002255C0(0);
+    SongItem.setEnumTags(count, Songs);
+    SongItem.setEnum(&Song);
+    SongItem.setCaption("Music Selection");
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188060);
+INCLUDE_ASM("_Unknown/tu_00186BB0", input__16cSoundVolumeMenu);
+#ifdef SKIP_ASM
+tMIR cSoundVolumeMenu::input()
+{
+    tMIR result = cMenu::input();
+    return result;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188080);
+INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__16cSoundVolumeMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cSoundVolumeMenu::onChange(cMenuItem* item)
+{
+    switch (item->ID) {
+    case 7:
+        D_00343050->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
+        break;
+    case 0:
+        D_00343050->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
+        break;
+    case 1:
+        D_00343050->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
+        break;
+    case 2:
+        D_00343050->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
+        break;
+    case 9:
+        D_00343050->SetPreset(Preset);
+        MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
+        MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
+        SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
+        PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
+        break;
+    case 11:
+        D_00343050->func_002255C0(Song);
+        D_00343050->func_00215220();
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188310);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _GLOBAL_$I$__15cResolutionMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001883B8);
+INCLUDE_ASM("_Unknown/tu_00186BB0", func_001883B8__10cDebugMenu);
+#ifdef SKIP_ASM
+cSoundVolumeMenu* cDebugMenu::func_001883B8()
+{
+    return &SoundMenu;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf10cDebugMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu___cDebugMenu);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_10cDebugMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf16cSoundVolumeMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188530);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_16cSoundVolumeMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf16cGameOptionsMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188638);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_16cGameOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf18cRenderOptionsMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001886F8);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cRenderOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf15cResolutionMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001887F8);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_15cResolutionMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf18cBezierOptionsMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188908);
+INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cBezierOptionsMenu);

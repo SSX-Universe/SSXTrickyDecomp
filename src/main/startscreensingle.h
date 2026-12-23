@@ -23,4 +23,6 @@ public:
     /* 0x3CC4 */ int Unknown3CC4; // the state, 0 to 27
 };
 
+cStartScreenSingle* func_00184318();
+
 #endif

@@ -11,7 +11,9 @@
 #include "ai/animbank.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
+#include "main/startscreensingle.h"
 #include "render/lightman.h"
+#include "video/videomodule.h"
 #include "sound/bxaudio.h"
 #include "sound/icepick/worldtriggermanager.h"
 #include "fe/fe3dscene.h"
@@ -148,7 +150,44 @@ void cApplication::Init(int, char**)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cApplication__CreateModule);
+INCLUDE_ASM("bx/appman", CreateModule__12cApplication);
+#ifdef SKIP_ASM
+cGameModule* cApplication::CreateModule()
+{
+    switch (Unknown73C) {
+    case 0:
+        Unknown73C = 1;
+        return func_00184318();
+    case 1:
+        Unknown73C = 3;
+        InitOnce();
+        return new ("FrontEnd", 0x80000000) cFE3D(1);
+    case 2:
+        if (D_0032B390.Unknown3260 & 0x20) {
+            D_0032B390.Unknown3260 &= ~0x20;
+            return new ("VideoPlayer Module", 0x80000000) cVideoModule(D_0032B390.Unknown3714, 1);
+        }
+        if (D_0032B390.Unknown3260 & 0x3B) {
+            Unknown73C = 3;
+            return new ("FrontEnd", 0x80000000) cFE3D(0);
+        }
+        D_0032B390.Roster.Unknown31C = D_0032B390.Unknown3814;
+        D_0032B390.Roster.Unknown320 = D_0032B390.Unknown3818;
+        D_0032B390.Roster.Count = D_0032B390.Unknown381C;
+        if (D_0032B390.Roster.Unknown320 == 7) {
+            D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.Roster.Unknown31C)->Entries[0].Unknown10;
+        } else {
+            D_0032B390.Roster.Unknown32C = 0;
+        }
+        D_0032B390.func_00163980();
+        return new ("Game", 0x80000000) cAIUnknown730;
+    case 3:
+        Unknown73C = 2;
+        return new ("Game", 0x80000000) cAIUnknown730;
+    }
+    return 0;
+}
+#endif
 
 void func_0017BDF0()
 {
