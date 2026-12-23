@@ -314,9 +314,12 @@ void cGameTrickInfo::func_001550C0(int value)
 }
 #endif
 
-void func_001550C8()
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__10cTrickInfoP6cInputff);
+#ifdef SKIP_ASM
+void cTrickInfo::func_00154B18(cInput* input, float x, float y)
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__10cTrickInfoP6cInput);
 #ifdef SKIP_ASM
@@ -326,13 +329,19 @@ float cTrickInfo::func_00154E20(cInput* input)
 }
 #endif
 
-void func_001550E0()
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550E0__10cTrickInfoPfif);
+#ifdef SKIP_ASM
+void cTrickInfo::func_001550E0(float* x, int index, float y)
 {
 }
+#endif
 
-void func_001550E8()
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550E8__10cTrickInfo);
+#ifdef SKIP_ASM
+void cTrickInfo::func_001550E8()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001550F0__10cTrickInfoP5cFont);
 #ifdef SKIP_ASM

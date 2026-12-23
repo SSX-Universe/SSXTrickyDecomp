@@ -494,9 +494,9 @@ void cControllerNode::func_0013B770(const tCollideInfo* collide, const tCollideI
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B798__Fv);
+INCLUDE_ASM("object/counternode", func_0013B798__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
-void func_0013B798()
+void cControllerNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
 {
 }
 #endif
