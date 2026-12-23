@@ -149,6 +149,85 @@ void cAI::func_00110FA0()
 
 
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
+#ifdef SKIP_ASM
+void func_0023D4C8(int seed);
+int func_002CDFD8();
+
+static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
+{
+    return &table->Roster;
+}
+
+void cAI::func_00111108(int load, int restart)
+{
+    D_00337C58->Unknown730->Unknown38->func_001A7758();
+    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    Unknown4F8 = 0;
+    Tick = 0;
+    Unknown4FC = -1;
+    Unknown08 = 0.0f;
+    PreviousAIState = AIS_Null;
+    PreviousAIStateHandler = 0;
+    CurrentAIState = AIS_Null;
+    CurrentAIStateHandler = 0;
+    AIStateName = 0;
+    if (load) {
+        for (int i = 0; i < roster->Count; i++) {
+            Boarders[i]->func_00116A18(1);
+        }
+        if (restart) {
+            Unknown4FC = -2;
+            Unknown4F8 = 1;
+            if (!UnknownE0 && !UnknownDC) {
+                for (int i = 0; i < roster->Count; i++) {
+                    RecoverControl.func_002010C8(Boarders[i], 1);
+                }
+            }
+        } else {
+            for (int i = 0; i < roster->Count; i++) {
+                tAIUnknown201A98 options;
+                if (UnknownE0 || UnknownDC) {
+                    RecoverControl.func_00201790(Boarders[i], 1, options);
+                } else {
+                    RecoverControl.func_00201790(Boarders[i], 0, options);
+                }
+            }
+        }
+    }
+    func_0023D4C8(roster->Unknown324);
+    cEventPath* path = D_00337FB8.func_00197EF0();
+    int offset = (6 - Unknown88) / 2;
+    for (int i = 0; i < Unknown88; i++) {
+        Boarders[i]->func_00122D68();
+        Boarders[i]->func_00118068(path, D_00337FB8.func_00197EF8(i + offset));
+        Boarders[i]->func_00116AB8();
+        cBxCamera* camera = Boarders[i]->func_0011CA88();
+        if (camera) {
+            camera->func_00173C50(Boarders[i]);
+        }
+    }
+    for (int j = 5; j >= 0; j--) {
+        UnknownE4[j] = 0;
+    }
+    if (func_001148D0()) {
+        if (load && !restart) {
+            D_003211A8.func_00158EA0(2, 1, 0, 0);
+        }
+        setAIState(AIS_LoadLesson);
+    } else {
+        func_002CDFD8();
+        if (load) {
+            D_003211A8.func_00159070();
+            D_0032EDC0.func_00169698(getRoster(&D_0032B390));
+            int count;
+            int* list = D_0032EDC0.func_00169948(&count);
+            D_003211A8.func_00158EA0(1, restart ^ 1, list, count);
+        }
+        setAIState(AIS_PreRace);
+    }
+    func_001128B8();
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_001114D0__3cAI);
 #ifdef SKIP_ASM

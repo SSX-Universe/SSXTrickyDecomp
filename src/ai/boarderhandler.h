@@ -169,6 +169,14 @@ struct tBoarderRenderVector {
         Values[2] = colour.G;
         Values[3] = colour.B;
     }
+    tBoarderRenderVector& operator+=(const tBoarderRenderVector& v)
+    {
+        Values[0] += v.Values[0];
+        Values[1] += v.Values[1];
+        Values[2] += v.Values[2];
+        Values[3] += v.Values[3];
+        return *this;
+    }
 
     /* 0x00 */ float Values[4];
 };
@@ -222,6 +230,7 @@ public:
     cBoarderRender();
     virtual ~cBoarderRender();
     virtual void update();
+    void func_00135EB8();
     void func_00136148();
     void func_00136C48(tBoarderRenderMatrix* out);
     void func_00136E38(tBoarderRenderMatrix* out);
@@ -341,6 +350,8 @@ class cNaturalAirControl : public cNaturalAirControlState, virtual public cBoard
 
 // 0x710 (control state 14). Size 0x10.
 class cPrewindControl : public cPrewindControlState, virtual public cBoarder {
+public:
+    void func_001055F0();
 };
 
 // 0x720 (control state 15). Size 0x20.

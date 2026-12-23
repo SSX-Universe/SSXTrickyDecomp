@@ -6,6 +6,7 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include "object/objunknown346488.h"
 
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
 class cAIUnknown3E0Part0 {
@@ -335,7 +336,60 @@ cBoarderRender::~cBoarderRender()
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 
-INCLUDE_ASM("ai/boarderrender", func_00135EB8);
+INCLUDE_ASM("ai/boarderrender", func_00135EB8__14cBoarderRender);
+#ifdef SKIP_ASM
+void func_0025A160(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
+    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
+t3Vector func_00102F80(const t3Vector& v, float scale);
+
+static inline t3Vector add(const t3vect& a, const t3vect& b)
+{
+    return t3Vector(a.Vector.X + b.Vector.X, a.Vector.Y + b.Vector.Y, a.Vector.Z + b.Vector.Z);
+}
+
+static inline t3Vector subtract(const t3vect& a, const t3vect& b)
+{
+    return t3Vector(a.Vector.X - b.Vector.X, a.Vector.Y - b.Vector.Y, a.Vector.Z - b.Vector.Z);
+}
+
+static inline void scale(t3vect& v, float factor)
+{
+    v.Vector.X *= factor;
+    v.Vector.Y *= factor;
+    v.Vector.Z *= factor;
+}
+
+// Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
+void cBoarderRender::func_00135EB8()
+{
+    {
+        t4vect line[2];
+        line[0] = line[1] = Unknown4AD0;
+        func_0025A160(&D_00346488, line, &Unknown400, Unknown410, Unknown440);
+    }
+    cAIUnknown2C* world = D_00337C58->Unknown730->Unknown2C;
+    t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
+    t3Vector target(world->Unknown84.Vector.X, world->Unknown84.Vector.Y, world->Unknown84.Vector.Z);
+    float amount = world->Unknown80;
+    t3Vector mixed = add(colour, func_00102F80(subtract(target, colour), amount));
+    float brightness = world->Unknown90;
+    scale(mixed, brightness);
+    Unknown400.Values[1] = mixed.Vector.X;
+    Unknown400.Values[2] = mixed.Vector.Y;
+    Unknown400.Values[3] = mixed.Vector.Z;
+    for (int i = 0; i < 3; i++) {
+        Unknown410[i].Values[1] *= brightness;
+        Unknown410[i].Values[2] *= brightness;
+        Unknown410[i].Values[3] *= brightness;
+    }
+    Unknown400 += Unknown3E0->Unknown4B60.Unknown0024;
+    Unknown470 = Unknown400;
+    tBoarderRenderVector lights = Unknown410[0];
+    lights += Unknown410[1];
+    lights += Unknown410[2];
+    Unknown470 += lights;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136148__14cBoarderRender);
 #ifdef SKIP_ASM

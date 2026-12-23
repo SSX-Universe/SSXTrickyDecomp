@@ -1,6 +1,7 @@
 #ifndef AI_BOARDERSTATE_H
 #define AI_BOARDERSTATE_H
 
+#include "math/matrix3.h"
 #include "main/gamedata.h"
 #include "math/vector.h"
 
@@ -101,7 +102,9 @@ public:
     /* 0x160 */ char Unknown170[0x44];
     /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
-    /* 0x1AC */ char Unknown1BC[0x20];
+    /* 0x1AC */ char Unknown1BC[4];
+    /* 0x1B0 */ float Unknown1C0;
+    /* 0x1B4 */ char Unknown1C4[0x18];
     /* 0x1CC */ int Unknown1DC;
     /* 0x1D0 */ char Unknown1E0[8];
     /* 0x1D8 */ int Unknown1E8;
@@ -141,7 +144,8 @@ public:
     /* 0x37C */ char Unknown38C[4];
     /* 0x380 */ tAIUnknown390 Unknown390; // on the AI path
     /* 0x3A0 */ tAIUnknown390 Unknown3B0; // on the event path
-    /* 0x3C0 */ char Unknown3D0[0x48];
+    /* 0x3C0 */ t3Matrix Unknown3D0; // two bones of the rider relative to the first one of 0x4498
+    /* 0x3E4 */ t3Matrix Unknown3F4;
     /* 0x408 */ int Unknown418;
     /* 0x40C */ int Unknown41C;
     /* 0x410 */ int Unknown420;

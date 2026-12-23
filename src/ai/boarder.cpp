@@ -6,6 +6,7 @@
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "realmem.h"
+#include "math/eamath.h"
 #include "ai/aiworld.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
@@ -644,6 +645,66 @@ void cBoarder::func_0011A7D0(int flag)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011A840__8cBoarderi);
+#ifdef SKIP_ASM
+static inline float fFloor(float x)
+{
+    float f = EA::Math::fTrunc(x);
+    if (x < f) {
+        f -= 1.0f;
+    }
+    return f;
+}
+
+// The angle in the range of -pi to pi.
+static inline float normalizeAngle(float angle)
+{
+    return angle - fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
+}
+
+static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
+{
+    sequences->Unknown020 = normalizeAngle(angle);
+    sequences->Unknown014 = fakie;
+}
+
+static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
+{
+    return bones ? bones->Unknown4 : 0;
+}
+
+void cBoarder::func_0011A840(int countdown)
+{
+    func_00116AB8();
+    Unknown46C0.func_0015FCF8(0x1FF, 0, 5);
+    Unknown46C0.func_0015F390(1.0f);
+    t4Matrix matrix;
+    matrix = t4Matrix::Identity;
+    Unknown79C.func_002083D8(&matrix);
+    Unknown79C.func_002083E8(&matrix);
+    t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
+    t4Matrix* base = getMatrices(Unknown79C.Unknown3CFC);
+    t3Matrix rotation = as3Matrix(base[0]);
+    rotation.transpose();
+    Unknown3D0 = rotation * as3Matrix(bones[15]);
+    Unknown3F4 = rotation * as3Matrix(bones[18]);
+    Unknown46C0.func_0015EE30();
+    Unknown1B4 = Unknown464->Unknown40;
+    setDirection(&Unknown46C0, Unknown1B4, Unknown1B4 ? 3.1415927f : 0.0f);
+    if (countdown) {
+        Unknown46C0.func_0015FCF8(0x1FC, 0, 5);
+        Unknown238.clear();
+        Unknown1C0 = func_0011E9D8();
+    } else {
+        Unknown46C0.func_0015FCF8(0, 0, 5);
+        Unknown1C0 = 0.0f;
+    }
+    if (Unknown464->Unknown3C == 2 || Unknown464->Unknown3C == 0xB) {
+        Unknown46C0.func_0015FCF8(0x2F4, 0, 5);
+    } else {
+        Unknown46C0.func_0015FCF8(0x2F0, 0, 5);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011AFA8__8cBoarder);
 #ifdef SKIP_ASM
