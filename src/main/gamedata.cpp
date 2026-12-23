@@ -1543,15 +1543,15 @@ void tAIUnknownTable::func_00164EF8(int id, int value)
 
 INCLUDE_ASM("main/gamedata", func_00164F40__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_00164F40(int id)
+bool tAIUnknownTable::func_00164F40(int id)
 {
     return Slots[func_00166550(id)].Unknown14->Unknown04;
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164F78__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164F78__15tAIUnknownTableib);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00164F78(int id, int value)
+void tAIUnknownTable::func_00164F78(int id, bool value)
 {
     Slots[func_00166550(id)].Unknown14->Unknown04 = value;
 }

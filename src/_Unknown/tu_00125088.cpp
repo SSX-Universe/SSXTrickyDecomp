@@ -256,13 +256,13 @@ void cBoarder::func_00125CB8()
         float height = up * info.Inorm;
         float angle = EA::Math::fATan2(height, across);
         if (EA::Math::fAbs(angle) > 2.6179938f) {
-            Unknown1DC = 2;
+            Unknown1DC = tUnknown1DC_2;
         } else if (angle < -0.5235988f) {
-            Unknown1DC = 4;
+            Unknown1DC = tUnknown1DC_4;
         } else if (angle > 0.5235988f) {
-            Unknown1DC = 3;
+            Unknown1DC = tUnknown1DC_3;
         } else {
-            Unknown1DC = 1;
+            Unknown1DC = tUnknown1DC_1;
         }
         D_00343050->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
         Unknown290 = info.Stype;

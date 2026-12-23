@@ -23,8 +23,8 @@ struct tRiderOption {
 
 extern tRiderOption D_003CD0E0[12][7];
 extern tBoardNumber D_003CD620[12][12];
-extern int D_003352A4;
-extern int D_003352A8;
+extern bool D_003352A4;
+extern bool D_003352A8;
 extern int D_003352B0;
 extern int D_003352B8[1];
 extern bool D_00335258; // set until the tables above are filled
@@ -574,15 +574,15 @@ void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* e
     entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
     entry->Unknown60 = record->Unknown24;
     entry->Unknown64 = record->Unknown34;
-    entry->Unknown40 = static_cast<tEntryValue>(info->Unknown04);
+    entry->Unknown40 = info->Unknown04;
     entry->Unknown65 = slot->Id;
     entry->Unknown6C = slot->Unknown04;
     entry->Slot = D_0032B390.func_00166550(slot->Id);
     entry->Unknown44 = board->Unknown08;
     entry->Unknown67 = entry->Unknown66 = -1;
     if (D_0032B390.Roster.Unknown320 == 6) {
-        entry->Unknown78 = 0;
-        entry->Unknown7C = 0;
+        entry->Unknown78 = false;
+        entry->Unknown7C = false;
     } else {
         entry->Unknown78 = D_003352A4;
         entry->Unknown7C = D_003352A8;
@@ -657,7 +657,7 @@ void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, 
     entry->Unknown3C = record->Unknown00;
     entry->Unknown1E = record->Unknown20;
     entry->Unknown60 = record->Unknown24;
-    entry->Unknown40 = static_cast<tEntryValue>(record->Unknown28);
+    entry->Unknown40 = record->Unknown28;
     entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
     entry->Unknown44 = riderBoard(entry->Unknown38, board).Unknown08;
     entry->Unknown64 = record->Unknown34;
@@ -666,8 +666,8 @@ void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, 
     entry->Unknown67 = -1;
     entry->Unknown70 = 0.0f;
     entry->Unknown74 = 0;
-    entry->Unknown78 = 0;
-    entry->Unknown7C = 0;
+    entry->Unknown78 = false;
+    entry->Unknown7C = false;
     entry->Unknown6C = -1;
     entry->Slot = -1;
     entry->Unknown80 = static_cast<tEntryValue>(2);
@@ -1064,8 +1064,8 @@ tAIUnknown335260 D_00335260[4] = {
     { 3, { 6, 12, 15 } },
 };
 int D_003352A0 = 0;
-int D_003352A4 = 0;
-int D_003352A8 = 0;
+bool D_003352A4 = false;
+bool D_003352A8 = false;
 int D_003352AC = 0;
 int D_003352B0 = 0;
 cAggressionManager* D_003352B4 = 0;

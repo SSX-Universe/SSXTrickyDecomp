@@ -214,7 +214,7 @@ void cBoarder::func_00116AB8()
     Unknown57B0.func_00123AB8();
     Unknown5820.func_00155AA8();
     Unknown5820.func_00155A20();
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     Unknown5820.setUnknown24C(this);
 }
 #endif
@@ -1192,7 +1192,7 @@ INCLUDE_ASM("ai/boarder", func_0011A840__8cBoarderi);
 #ifdef SKIP_ASM
 // Descriptive name: turns the rider's sequences to an angle. Inlined in retail: written in place, func_0011A840 drops to
 // 99.8%, because the two stores no longer go through the saved address of the sequences.
-static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
+static inline void setDirection(cAIUnknown46C0* sequences, bool fakie, float angle)
 {
     sequences->Unknown020 = minradian(angle);
     sequences->Unknown014 = fakie;
@@ -1663,7 +1663,7 @@ void cBoarder::func_0011CAE8(const t4Vector& position, const t4Vector& velocity,
     Unknown238.clear();
     Unknown250.clear();
     Unknown25C.clear();
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     Unknown268.clear();
     Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
     Unknown274 = 0.0f;

@@ -61,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA18__16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA28__16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA30__16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA30__16cBoarderSequenceb);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA38__16cBoarderSequencei);
 

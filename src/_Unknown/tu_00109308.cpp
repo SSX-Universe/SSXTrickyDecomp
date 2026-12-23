@@ -29,7 +29,7 @@ void cAirMotion::func_00109308(float turn, float lean, float fall)
         func_0011F608(0xC);
     } else if (Unknown420 == 2) {
         if (backwards) {
-            Unknown1B4 ^= 1;
+            Unknown1B4 = !Unknown1B4;
             float direction = Unknown1B4 ? 3.1415927f : 0.0f;
             cAIUnknown46C0* animation = &Unknown46C0;
             animation->Unknown020 = minradian(direction);

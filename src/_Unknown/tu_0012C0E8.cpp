@@ -778,7 +778,7 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 #ifdef SKIP_ASM
 // Descriptive name: the vector, pointing the other way when flip is set.
-static inline t4Vector flipped(const t4Vector& v, int flip)
+static inline t4Vector flipped(const t4Vector& v, bool flip)
 {
     if (flip) {
         return -1.0f * v;

@@ -76,12 +76,6 @@ class tAIUnknownEntry;
 class cBxCamera; // camera/camera.h
 class cBoarderHandler;
 
-// Descriptive names: whether an animation is played mirrored.
-enum tAnimMirror {
-    ANIM_NORMAL = 0,
-    ANIM_MIRRORED = 1,
-};
-
 // One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
 class cAIUnknown7C0 {
 public:
@@ -91,7 +85,7 @@ public:
     void func_00267F08();
     cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
     void func_00202868();
-    void func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
+    void func_00202930(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count);
     void func_00202990();
     void func_002029D8();
     void func_00202B00();
@@ -108,7 +102,7 @@ public:
     /* 0x2B8 */ float Unknown2B8[10];
     /* 0x2E0 */ float Unknown2E0[10];
     /* 0x308 */ float Unknown308[10];
-    /* 0x330 */ tAnimMirror Unknown330[10]; // an enum: func_00202930 stores one without reading the count again
+    /* 0x330 */ bool Unknown330[10];
     /* 0x358 */ int Unknown358[10];
     /* 0x380 */ float Unknown380;
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
@@ -179,7 +173,7 @@ public:
     void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
     void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
-    void setUnknown014(int value) { Unknown014 = value; }
+    void setUnknown014(bool value) { Unknown014 = value; }
     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
     void func_0015F7C8();
     void func_0015EE30();
@@ -194,7 +188,7 @@ public:
     void func_0015F020();
     int func_0015EEC0(int layer);
     void func_0015EEF8(float delta);
-    void func_0015EF48(int value);
+    void func_0015EF48(bool value);
     void func_0015EF98(int kind);
     void func_0015F050();
     int func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start);
@@ -233,7 +227,7 @@ public:
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
-    /* 0x014 */ int Unknown014;
+    /* 0x014 */ bool Unknown014;
     /* 0x018 */ float Unknown018;
     /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
     /* 0x020 */ float Unknown020;

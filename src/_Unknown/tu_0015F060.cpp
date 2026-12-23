@@ -269,7 +269,7 @@ void cAIUnknown46C0::func_0015F7C8()
                         tSequenceAnim* child = anim->Children[m];
                         if (child->Frames->Unknown08 == id) {
                             skeleton->func_00202930(child, sequence->Frames[k], sequence->Weights[k] * sequence->Unknown08,
-                                                    sequence->Unknown64, sequence->Unknown14, sequence->Unknown18);
+                                                    sequence->Unknown14, sequence->Unknown64, sequence->Unknown18);
                         }
                     }
                 }

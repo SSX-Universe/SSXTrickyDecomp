@@ -2164,9 +2164,9 @@ void cAIUnknown46C0::func_0015EEF8(float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF48__14cAIUnknown46C0i);
+INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF48__14cAIUnknown46C0b);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_0015EF48(int value)
+void cAIUnknown46C0::func_0015EF48(bool value)
 {
     for (int i = 0; i < 3; i++) {
         Layers[i].func_0015A690(value);
