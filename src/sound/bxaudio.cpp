@@ -1996,7 +1996,7 @@ INCLUDE_ASM("sound/bxaudio", func_00216C50__8cBXAudioP8cBoarderP15tInstanceRecor
 #ifdef SKIP_ASM
 void cBXAudio::func_00216C50(cBoarder* rider, tInstanceRecord* inst)
 {
-    tInstanceAudio* audio = static_cast<tAudioInstanceRecord*>(inst)->Audio;
+    tInstanceAudio* audio = inst->Audio;
     if (audio == 0) {
         return;
     }
@@ -2007,7 +2007,7 @@ void cBXAudio::func_00216C50(cBoarder* rider, tInstanceRecord* inst)
         int vol = func_0020D928(2, static_cast<int>(~static_cast<t4Vector&>(rider->Unknown150)));
         vol = SNDOPTS_MAX(SNDOPTS_MIN(vol, 127), 0);
         int handle = gWorldTriggerManager->HandleCollision(
-            reinterpret_cast<int>(inst), static_cast<tAudioInstanceRecord*>(inst)->Audio->Data->Unknown00, rider, vol);
+            reinterpret_cast<int>(inst), inst->Audio->Data->Unknown00, rider, vol);
         if (handle >= 0) {
             PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
         }

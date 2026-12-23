@@ -255,8 +255,9 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
         tAudioVolume* volumes[4];
         t3Vector pos;
         t3Vector delta;
-        instancePos = t3Vector(audio->Instance->Position.Vector.X, audio->Instance->Position.Vector.Y,
-                               audio->Instance->Position.Vector.Z);
+        instancePos = t3Vector(audio->Instance->m_fmTransform.Rows[3].Vector.X,
+                               audio->Instance->m_fmTransform.Rows[3].Vector.Y,
+                               audio->Instance->m_fmTransform.Rows[3].Vector.Z);
 
         tInstanceAudioData* data = audio->Data;
         int numVolumes = data->NumVolumes;
