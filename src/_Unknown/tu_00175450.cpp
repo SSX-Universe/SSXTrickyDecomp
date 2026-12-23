@@ -495,7 +495,7 @@ void func_00176720(int* first, int* second, int* before, int* after)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 86.0%, see doc/problematic_functions.md
 // Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
 void cBxCamera::func_00176850(tCamDirectorCue* cue)
 {
@@ -685,8 +685,9 @@ void cBxCamera::func_00177020()
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177078__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Descriptive names: whether the replay has played back to the end of its recording, and whether it is still going.
+// They are inlines, as retail makes a value of each result before it tests it.
 static inline bool isAtEnd(cReplay* replay)
 {
     return replay->isPlayback() && replay->Unknown34 == replay->Unknown30;

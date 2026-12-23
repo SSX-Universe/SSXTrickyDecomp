@@ -123,7 +123,6 @@ public:
     void func_00191728(cReplayFrame* frame);
     cUnknown193A78* func_00191EB0(unsigned int tick, int player);
     void func_00192058(int player, cUnknown193A78* slot);
-    cUnknown193118* func_00191A18(int player);
     void func_00191AC0(cUnknown193118* player);
     // Gives the first free input cache a new cache, or 0 when all four are taken (SSX 3's addCache).
     cReplayCache* addCache();

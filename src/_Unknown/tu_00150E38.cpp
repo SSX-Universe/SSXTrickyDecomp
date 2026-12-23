@@ -62,7 +62,7 @@ extern int D_00333098[][3][15][4];
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __7cPlayerii);
 #ifdef SKIP_ASM
-// 86.3%, see doc/problematic_functions.md
+// 89.6%, see doc/problematic_functions.md
 cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 {
     ReplayCache = 0;
@@ -77,7 +77,7 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", _$_7cPlayer);
 #ifdef SKIP_ASM
-// 82.8%, see doc/problematic_functions.md
+// 86.8%, see doc/problematic_functions.md
 cPlayer::~cPlayer()
 {
     if (ReplayCache) {
@@ -181,7 +181,6 @@ bool cPlayer::func_00153220(int type, float distance)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayeriRC8t4VectorT2);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cPlayer::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
 {
     cBoarder::func_0011A798(arg, a, b);

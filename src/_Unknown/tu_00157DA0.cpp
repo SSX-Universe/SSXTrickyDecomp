@@ -509,7 +509,7 @@ void cAIUnknown3211A8::func_00158EA0(int mode, int immediate, int* list, int cou
         break;
     }
     for (int i = 0; i < count; i++) {
-        LoadAnim(list[i], immediate);
+        func_00159738(list[i], immediate);
     }
     if (immediate) {
         func_001597D0();

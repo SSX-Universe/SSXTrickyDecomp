@@ -261,9 +261,9 @@ void cAIUnknown46C0::func_0015F7C8()
             }
         }
     }
-    for (int i = 0; i < Unknown24->Unknown7BC; i++) {
+    for (int i = 0; i < Unknown24->Unknown79C.Unknown20; i++) {
         cBoarder* rider = Unknown24;
-        cAIUnknown7C0* skeleton = &rider->Unknown7C0[i];
+        cAIUnknown7C0* skeleton = &rider->Unknown79C.Unknown24[i];
         int id = skeleton->Unknown384;
         skeleton->func_00202868();
         for (int j = 0; j < count; j++) {
