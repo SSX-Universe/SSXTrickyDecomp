@@ -705,7 +705,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                             const tAIUnknownRef80* segment = node->Splines[j].Pointer;
                             const tAIUnknownRef28* spline = segment->Spline;
                             if (!spline->isHidden() &&
-                                isNear(segment->Unknown5C, segment->Unknown68, position, 300.0f)) {
+                                isNear(segment->BoundMin, segment->BoundMax, position, 300.0f)) {
                                 // The chord nearest the point, then a golden section search around it (SSX 3's
                                 // staticSplineSegmentIntersect).
                                 int k;
@@ -717,11 +717,11 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                 float x3 = 1.0f;
                                 t4Vector nextp;
                                 t4Vector chord;
-                                lastp = splineEval(segment->Unknown00, x0);
+                                lastp = splineEval(segment->Curve, x0);
                                 float closestDist = ~(position - lastp);
                                 int closest = 0;
                                 for (k = 1; k < 5; k++) {
-                                    nextp = splineEval(segment->Unknown00, k * 0.25f);
+                                    nextp = splineEval(segment->Curve, k * 0.25f);
                                     chord = nextp - lastp;
                                     float t = ((position - lastp) * chord) / (chord * chord);
                                     if (t < 0.0f) {
@@ -744,13 +744,13 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                 x3 = maxx[closest];
                                 float x1 = x0 + (x3 - x0) * kBottomSplit;
                                 float x2 = x0 + (x3 - x0) * kTopSplit;
-                                lastp = splineEval(segment->Unknown00, x0);
+                                lastp = splineEval(segment->Curve, x0);
                                 dist0 = ~(lastp - position);
-                                lastp = splineEval(segment->Unknown00, x1);
+                                lastp = splineEval(segment->Curve, x1);
                                 dist1 = ~(lastp - position);
-                                lastp = splineEval(segment->Unknown00, x2);
+                                lastp = splineEval(segment->Curve, x2);
                                 dist2 = ~(lastp - position);
-                                lastp = splineEval(segment->Unknown00, x3);
+                                lastp = splineEval(segment->Curve, x3);
                                 dist3 = ~(lastp - position);
                                 float lastd = dist2;
                                 float lastt = x2;
@@ -759,7 +759,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                         x0 = x1;
                                         x1 = x2;
                                         x2 = x1 * kTopSplit + x3 * kBottomSplit;
-                                        lastp = splineEval(segment->Unknown00, x2);
+                                        lastp = splineEval(segment->Curve, x2);
                                         float probe = ~(lastp - position);
                                         dist0 = dist1;
                                         dist1 = dist2;
@@ -770,7 +770,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                         x3 = x2;
                                         x2 = x1;
                                         x1 = x2 * kTopSplit + x0 * kBottomSplit;
-                                        lastp = splineEval(segment->Unknown00, x1);
+                                        lastp = splineEval(segment->Curve, x1);
                                         float probe = ~(lastp - position);
                                         dist3 = dist2;
                                         dist2 = dist1;
@@ -783,7 +783,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                     found = true;
                                     nearest = lastd;
                                     info->Ipos = lastp;
-                                    info->Inorm = !splineSlope(segment->Unknown00, lastt);
+                                    info->Inorm = !splineSlope(segment->Curve, lastt);
                                     info->Stype = spline ? spline->Unknown24 : 0xD;
                                 }
                             }

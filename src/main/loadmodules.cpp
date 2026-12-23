@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/loadmodules.h"
+#include "fe/fe3dwidgets.h"
 #include "sound/bxaudio.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"

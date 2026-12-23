@@ -3519,6 +3519,7 @@ _GLOBAL_$D$func_002575B8__14cUnknown346480 = 0x00257790; //type:func
 _GLOBAL_$I$func_002575B8__14cUnknown346480 = 0x002577A0; //type:func
 _$_14cUnknown346480 = 0x002577B0; //type:func
 func_002577D0__FPv = 0x002577D0; //type:func
+__13cWorldBoarderP18cBoarderSphereTreeb = 0x00257810; //type:func
 func_0025D7A8__13cWorldBoarderRC8t4Vectorf = 0x002578C0; //type:func
 Transform__13cWorldBoarderRC8t4Matrix = 0x00257918; //type:func
 UnTransform__13cWorldBoarder = 0x00257978; //type:func

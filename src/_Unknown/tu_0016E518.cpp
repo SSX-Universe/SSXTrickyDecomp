@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "camera/camcontrol.h"
 #include "_Unknown/tu_0016DF80.h"
 #endif

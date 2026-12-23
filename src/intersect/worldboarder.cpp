@@ -12,7 +12,7 @@ cWorldBoarder::cWorldBoarder(cBoarderSphereTree* tree, bool isLow)
     st = origSt = tree;
     IsTransformed = 0;
     Precision = isLow ? kIntPrecision_Low : kIntPrecision_Med;
-    tree->func_00236830(boxMin, boxMax);
+    tree->GetMaskBoundBox(boxMin, boxMax);
     boxCenter = 0.5f * (boxMin + boxMax);
     Unknown2D0 = 0;
     Unknown2F0 = 0;

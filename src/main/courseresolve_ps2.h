@@ -11,7 +11,6 @@
 // comment, the type-info entry not counted).
 
 struct tInstanceRecord;
-union tParticleInstanceRef;
 
 // The entries of a texture group's lists: an index, resolved to a pointer.
 union tPatchRef {
@@ -65,7 +64,10 @@ struct tPS2INode {
         tSplineSegmentRef* Splines;
     };
     /* 0x40 */ int LightsInsideOffset;
-    /* 0x44 */ int LightsCrossingOffset;
+    /* 0x44 */ union {
+        int LightsCrossingOffset; // resolved to a pointer
+        tLightRef* LightsCrossing;
+    };
     /* 0x48 */ union {
         int ParticleModelsOffset; // resolved to a pointer
         tParticleInstanceRef* ParticleModels;

@@ -8,7 +8,6 @@
 #include "ui/overlaycolours.h"
 
 cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
-float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
 #endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);

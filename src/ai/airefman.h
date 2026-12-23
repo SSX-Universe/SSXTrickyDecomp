@@ -113,7 +113,7 @@ struct tAIUnknownRef80;
 struct tAIUnknownRef28 {
     /* 0x00 */ t3Vector BoundMin; // descriptive names; the box around the spline
     /* 0x0C */ t3Vector BoundMax;
-    /* 0x18 */ char Unknown18[4];
+    /* 0x18 */ int Unknown18; // flags; bit 0: it can be hit
     /* 0x1C */ int NumSegments;
     /* 0x20 */ union {
         int SegmentIndex; // resolved to a pointer
@@ -128,7 +128,7 @@ struct tAIUnknownRef80 {
     void func_00251390(float distance, t4vect* position, t4vect* direction) const; // the point at a distance
     int func_00251A98() const; // is its box in view?
 
-    /* 0x00 */ t4Matrix Curve; // descriptive name: gives the point from the parameter's powers
+    /* 0x00 */ t4Matrix Curve; // descriptive name: the point at t is this * (t^3, t^2, t, 1)
     /* 0x40 */ t4vect Unknown40; // a cubic from the distance / 100 to the curve's parameter
     /* 0x50 */ union {
         int Unknown50; // the index of another segment or -1, resolved to a pointer or 0

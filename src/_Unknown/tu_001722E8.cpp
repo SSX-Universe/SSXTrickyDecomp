@@ -27,10 +27,10 @@ static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 static inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vector&>(v); }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
+static inline t4Matrix* getMatrices(cUnknown205018* part)
 {
-    if (bones) {
-        return bones->Unknown4;
+    if (part) {
+        return part->Unknown04;
     }
     return 0;
 }
@@ -70,12 +70,12 @@ void tCamLook::func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, floa
         }
         if (Unknown44->Unknown30 && targets[Unknown44->Target].Boarder) {
             if (Unknown44->Bone != -1 && Unknown44->Bone != -2) {
-                t4Matrix* bones = getMatrices(targets[Unknown44->Target].Boarder->Unknown79C.Unknown3CF8);
+                t4Matrix* bones = getMatrices(targets[Unknown44->Target].Boarder->Unknown79C.Unknown3CF8[0]);
                 target += asVector3(bones[Unknown44->Bone].getOffset());
                 target -= targets[Unknown44->Target].Position;
             } else if (Unknown44->Bone == -1) {
                 // The inline asVector3 keeps the row's address in a register here, which retail doesn't.
-                t4Matrix* root = getMatrices(targets[Unknown44->Target].Boarder->Unknown79C.Unknown3CFC);
+                t4Matrix* root = getMatrices(targets[Unknown44->Target].Boarder->Unknown79C.Unknown3CF8[1]);
                 target += reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(root[0].getOffset())) -
                           targets[Unknown44->Target].Position;
             } else {
