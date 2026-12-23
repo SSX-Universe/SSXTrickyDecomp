@@ -133,7 +133,7 @@ These come from the project owner, and breaking them gets the work reverted.
 
 Regenerate the lists with `python3 tools/easy_targets.py` after merging work. They leave out functions that address globals through `$gp` in units built with `-G0`, which can't match; `realcore`, `mem` and `shape` units are built with `-G8` and are listed.
 
-### List 1: matching in SSX 3 under the same name (2)
+### List 1: matching in SSX 3 under the same name (0)
 
 This is the easiest work, mostly EA library code: SPCH speech, SND sound, shape, realcore, mem, plus a few engine functions. SSX 3 already has matching C++ for each one.
 
@@ -144,7 +144,7 @@ This is the easiest work, mostly EA library code: SPCH speech, SND sound, shape,
 
 Some SSX 3 files are `.c` (the SPCH and some SND files). Tricky keeps them as `.cpp`, so declare their C functions `extern "C"` in the `include/` header, as the rules above allow.
 
-### List 2: small not-started functions in named files (508)
+### List 2: small not-started functions in named files (547)
 
 These are 0x30 bytes (12 instructions) or less: getters, setters, wrappers, empty virtual functions and destructors, small inline copies.
 - Look up the class in the unit's header.
@@ -152,7 +152,7 @@ These are 0x30 bytes (12 instructions) or less: getters, setters, wrappers, empt
 - Search `../ssx3/src` for the same class or method, often under the same name.
 - Small constructors and destructors need the class layout. If the header doesn't have it yet, skip them.
 
-### List 3: partial functions at 95% or more (207)
+### List 3: partial functions at 95% or more (232)
 
 These are near-misses. Read the function's row in `doc/problematic_functions.md` first, so you don't repeat forms that were already tried. Rows that name the `mtc1` hazard nop are out of date: the build adds it now (`doc/decomp_workflow.md`, "The assembler step"), so check those functions again first. Spend a bounded amount of time on each one and record what you tried.
 
