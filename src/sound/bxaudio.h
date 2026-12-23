@@ -134,6 +134,7 @@ public:
     void func_0021CE78(const char* path);
     void func_0021C510(const char* path);
     void func_0021CFA0(int index);
+    void func_00218E20(cBoarder* rider);
     void func_00218E28(cBoarder* rider);
     void func_0021A498(char* names);
     int func_0021A640(char* name);

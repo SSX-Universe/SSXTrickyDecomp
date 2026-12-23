@@ -176,6 +176,7 @@ class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
     void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
+    void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
     void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
     void setUnknown014(int value) { Unknown014 = value; }
@@ -194,6 +195,8 @@ public:
     void func_0015F050();
 
     void func_0015F020();
+    void func_0015F050();
+    void func_0015EF98(int id);
     int func_0015EEC0(int layer);
     void func_0015EEF8(float delta);
     void func_0015EF48(int value);
@@ -305,6 +308,7 @@ public:
     void func_00125C48(const t4Vector& vector);
     void func_001267A0(const t4Vector& offset);
     void func_00126948(float value);
+    bool func_001272E8(bool start, int tweak);
     void func_00126AC8(float value);
     void func_00126B38(float first, float second);
     void func_00126C00(float value);

@@ -1,5 +1,12 @@
 #include "common.h"
 #include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four
+static tRGB Purple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB Blue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB Navy = tRGB(0.0f, 0.0f, 0.5f);
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00115A30", func_00115A30__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -36,4 +43,4 @@ void cRaceHandler::func_00115A80(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115A30", func_00115CE8);
+INCLUDE_ASM("_Unknown/tu_00115A30", _GLOBAL_$I$func_00115A30__15cEndRaceHandlerR3cAI);

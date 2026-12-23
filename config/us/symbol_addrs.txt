@@ -7216,6 +7216,7 @@ __tf20cSelectLessonHandler = 0x001150B0; // type:func
 func_00115100__12cRaceHandlerR3cAI = 0x00115100; //type:func
 func_00115A30__15cEndRaceHandlerR3cAI = 0x00115A30; //type:func
 func_00115A80__12cRaceHandlerR3cAI = 0x00115A80; //type:func
+_GLOBAL_$I$func_00115A30__15cEndRaceHandlerR3cAI = 0x00115CE8; //type:func
 func_00115DB8__FP8cAIWorld = 0x00115DB8; //type:func
 func_00115DC0__FP8cAIWorld = 0x00115DC0; //type:func
 func_00115DE8__FP8cAIWorld = 0x00115DE8; //type:func

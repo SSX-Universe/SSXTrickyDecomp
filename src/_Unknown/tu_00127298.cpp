@@ -6,6 +6,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
+extern int D_00333098[][3][15][4]; // the tweaks: for each character and board type 15 of them, four words each
 void func_00235298(cBXAudio* audio, cBoarder* rider, float value);
 void func_00235468(cBXAudio* audio, cBoarder* rider);
 
@@ -28,6 +29,117 @@ void cBoarder::func_00127298()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00127298", func_001272E8__8cBoarderbi);
+#ifdef SKIP_ASM
+// Starts, holds or ends a tweak in the air; 0x1A is none. Returns whether the trick goes on.
+bool cBoarder::func_001272E8(bool start, int tweak)
+{
+    if (Unknown1E8 == 3) {
+        if (!(Unknown150.Vector.Z > 0.0f)) {
+            return false;
+        }
+        Unknown1E8 = 0;
+    }
+    if (Unknown1E4 != 0x1A) {
+        if (Unknown46C0.func_0015FFB8(2, 0)) {
+            if (Unknown1EC == 0) {
+                Unknown5820.func_00155EE8(Unknown46C0.func_0015FDD0(0));
+            }
+            Unknown1EC++;
+            D_00343050->func_00218E20(this);
+        }
+        if (Unknown1E8 == 4 && Unknown46C0.func_0015EEC0(0) == 0x10 && !Unknown46C0.func_0015FFB8(3, 0)) {
+            if (Unknown46C0.func_00160008(1, 0)) {
+                float time = Unknown46C0.func_0015FEC8(0);
+                Unknown5820.func_00156148(Unknown46C0.func_0015FDD0(0), time);
+            }
+            return true;
+        }
+        if (start == (Unknown1E8 != 0) && Unknown1E4 == tweak) {
+            return true;
+        }
+        if (Unknown1E4 != tweak || Unknown1E8 != 0) {
+            D_00343050->func_00218E28(this);
+            if (Unknown46C0.func_0015EEC0(0) == 0xF) {
+                Unknown46C0.func_0015EF98(0xF);
+            } else if (Unknown46C0.func_0015EEC0(0) == 0xE) {
+                if (!Unknown46C0.func_0015FFB8(2, 0)) {
+                    if (!Unknown46C0.func_0015FFB8(1, 0)) {
+                        Unknown46C0.func_0015FCF8(0x223, 0, 5);
+                    } else {
+                        Unknown5820.func_00155EE8(Unknown46C0.func_0015FDD0(0));
+                    }
+                }
+                Unknown46C0.func_0015EF98(0xE);
+            }
+            Unknown1E8 = 0;
+            Unknown1EC = 0;
+            Unknown1E4 = 0x1A;
+            Unknown46C0.func_0015F050();
+        } else if (Unknown46C0.func_0015EEC0(0) == 0xE && Unknown46C0.func_0015FFB8(2, 0)) {
+            Unknown46C0.setFrameRateFactor(static_cast<unsigned char>(Unknown464->Unknown13[1]) * 0.805783391f * 0.003921569f + 0.782120347f);
+            int(*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+            for (int i = 0; i < 15; i++) {
+                if (row[i][1] == Unknown46C0.func_0015FDD0(0)) {
+                    if (Unknown24 > 0.0f && row[i][3] != 0x300) {
+                        Unknown46C0.setFrameRateFactor(1.0f);
+                        Unknown46C0.func_0015FCF8(row[i][3], 0, 5);
+                        Unknown5820.func_00156050(row[i][3]);
+                        Unknown1E8 = 4;
+                    } else {
+                        Unknown46C0.func_0015FCF8(row[i][2], 0, 5);
+                        Unknown5820.func_00156050(row[i][2]);
+                        Unknown1E8 = 1;
+                        D_00343050->Tweak(this);
+                    }
+                    break;
+                }
+            }
+            Unknown46C0.setFrameRateFactor(1.0f);
+        }
+    } else if (tweak != 0x1A) {
+        int ready = 1;
+        if (Unknown46C0.func_0015EEC0(0) == 0xE || Unknown46C0.func_0015EEC0(0) == 0xF) {
+            ready = 0;
+            if (Unknown46C0.func_0015FFB8(3, 0) || !Unknown46C0.func_0015FFB8(1, 0)) {
+                ready = 1;
+            }
+        } else if (Unknown46C0.func_0015EEC0(0) == 0x10) {
+            ready = Unknown46C0.func_0015FFB8(3, 0);
+        }
+        if (ready) {
+            Unknown46C0.setFrameRateFactor(static_cast<unsigned char>(Unknown464->Unknown13[1]) * 0.805783391f * 0.003921569f + 0.782120347f);
+            Unknown46C0.func_0015F050();
+            int(*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+            for (int i = 0; i < 15; i++) {
+                if ((*row)[0] == tweak) {
+                    Unknown46C0.func_0015FCF8((*row)[1], 0, 5);
+                    break;
+                }
+                row++;
+            }
+            Unknown46C0.setFrameRateFactor(1.0f);
+            Unknown1E4 = tweak;
+            Unknown1E8 = 0;
+            Unknown1EC = 0;
+            return true;
+        }
+    }
+    if (Unknown46C0.func_0015EEC0(0) == 0xE || Unknown46C0.func_0015EEC0(0) == 0xF) {
+        if (Unknown46C0.func_00160008(2, 0)) {
+            Unknown5820.func_00156148(Unknown46C0.func_0015FDD0(0), 0.0f);
+        }
+        return true;
+    }
+    if (Unknown46C0.func_0015EEC0(0) == 0x10) {
+        if (Unknown46C0.func_00160008(1, 0)) {
+            float time = Unknown46C0.func_0015FEC8(0);
+            Unknown5820.func_00156148(Unknown46C0.func_0015FDD0(0), time);
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00127298", func_00127918__8cBoarderff);
 #ifdef SKIP_ASM
