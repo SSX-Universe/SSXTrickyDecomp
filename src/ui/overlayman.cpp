@@ -18,6 +18,7 @@
 #include "ui/resultsoverlay.h"
 #include "ui/replayoverlay.h"
 #include "ui/overlayman_callees.h"
+#include "render/font.h"
 #include "sound/bxaudio.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
@@ -2044,7 +2045,7 @@ void cPauseMenuOverlay::func_001AD628()
 
 INCLUDE_ASM("ui/overlayman", func_001ADD28__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 // The options page: moves between its lines and changes the value of the chosen one.
 void cPauseMenuOverlay::func_001ADD28()
 {
@@ -4283,6 +4284,58 @@ void cUnlockedOverlay::func_001C0060()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__16cUnlockedOverlay);
+#ifdef SKIP_ASM
+void cUnlockedOverlay::func_001C0058()
+{
+    float y = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 5.0f;
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    D_00337FE8.Colour.A *= Unknown70;
+    for (int i = 0; i < 4; i++) {
+        if (Unknown1B0[i]) {
+            unsigned short name[16];
+            unsigned short line[200];
+            func_0017CCB8(name, Unknown1B0[i]);
+            func_0017CE70(line, "%s%s", appText(0xDF6), name);
+            func_0019D568(cScreenOverlay::Unknown08, 0.656f, 116.0f, y, line);
+            func_0019D568(cScreenOverlay::Unknown08, 0.8f, 116.0f, y + 28.0f, appText(0xDF7));
+            y += 148.0f;
+        }
+    }
+    cUnknown19DEC0 typed;
+    typed.func_0019E380(reinterpret_cast<cFont*>(cScreenOverlay::Unknown04));
+    typed.setSound(1);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    for (int row = 0; row < cResultsOverlay::Unknown04; row++) {
+        if (D_003385C0[0][row]) {
+            typed.func_0019DF90(0, D_003385C0[0][row], 0.85f, D_00338598[0], D_00338550[row], Unknown94.func_001F1448(row + 1), 1, 1);
+        }
+    }
+    if (Unknown1A8 || Unknown1AC) {
+        cUnknown195FF0 text;
+        text.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        text.func_00195EE8();
+        text.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        text.func_001961F0(0.85f, 0.85f);
+        text.func_00196070(65.0f, 330.0f, 450.0f, 100.0f);
+        if (Unknown1A8) {
+            text.func_00196088(appText(0xC9C));
+        } else {
+            text.func_00196088(appText(0xC9D));
+        }
+        text.func_001957D8(-1, 0);
+    }
+    if (cResultsOverlay::Unknown34 > 0) {
+        const unsigned short* texts[12];
+        int enabled[12];
+        for (int i = 0; i < cResultsOverlay::Unknown34; i++) {
+            texts[i] = Entries[i].Unknown04;
+            enabled[i] = 1;
+        }
+        func_001AA630(3, 600.0f, (Unknown2C + 480.0f) * 0.5f - 40.0f, 0, 0.73f, texts, cResultsOverlay::Unknown34,
+                      cResultsOverlay::Unknown38, 0x74, 1, 1, enabled);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__16cUnlockedOverlay);
 #ifdef SKIP_ASM
@@ -5321,7 +5374,7 @@ void cPointDistributionOverlay::func_001D3AF8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
-// 89.4%, see doc/problematic_functions.md
+// 88.7%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);

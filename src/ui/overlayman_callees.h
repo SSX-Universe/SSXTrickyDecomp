@@ -49,7 +49,7 @@ inline const unsigned short* appText(int id)
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }
 unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
-int func_0017CE38(unsigned short* out, const unsigned short* format, ...); // vsprintf into a 16-bit buffer
-int func_0017CE70(unsigned short* out, const char* format, ...); // the same with a plain-char format
+void func_0017CE38(unsigned short* out, const unsigned short* format, ...); // vsprintf into a 16-bit buffer
+void func_0017CE70(unsigned short* out, const char* format, ...); // the same with a plain-char format
 
 #endif /* UI_OVERLAYMAN_CALLEES_H */
