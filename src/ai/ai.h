@@ -943,7 +943,7 @@ extern int D_0032E5EC;
 class tAIUnknownRecord {
 public:
     /* 0x00 */ int Unknown00; // the id cAIUnknown64 finds the model by
-    /* 0x04 */ const char* Unknown04; // the name
+    /* 0x04 */ const char* Unknown04; // the name the venue screen shows
     /* 0x08 */ char Unknown08[4];
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ const char* Unknown10; // a string read by setTitleString
