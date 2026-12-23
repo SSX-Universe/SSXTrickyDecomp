@@ -1,4 +1,5 @@
 #include "intersect/worldline.h"
+#include "math/matrix3.h"
 
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
 
@@ -127,6 +128,121 @@ bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* 
 #endif
 
 INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRecordffR8t4VectorT4Rf);
+#ifdef SKIP_ASM
+// Component k of the four rows (SSX 3's helper).
+static inline t4Vector SubPatchColumn(const t4Matrix& rows, int k)
+{
+    return t4Vector(rows.Rows[0].Array.M[k], rows.Rows[1].Array.M[k], rows.Rows[2].Array.M[k], rows.Rows[3].Array.M[k]);
+}
+
+// Descriptive name (as in sound/bxaudio): the x, y and z of a t4Vector.
+static inline const t3Vector& asVector3(const t4Vector& v)
+{
+    return reinterpret_cast<const t3Vector&>(v);
+}
+
+// Refines (u, v) by four Newton steps on the patch towards the line. Each step solves [dP/du dP/dv -dp] * delta =
+// p0 - P(u, v); if u or v leaves [0, 1] it returns without a hit, else it writes P(u, v) and the surface normal.
+// The line parameter isn't kept (SSX 3's body; Tricky's takes u and v by value).
+void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float u, float v, t4Vector& point, t4Vector& normal,
+                                   float& t) const
+{
+    const t4Matrix& mat0 = patch->m_fBm0;
+    const t4Matrix& mat1 = patch->m_fBm1;
+    const t4Matrix& mat2 = patch->m_fBm2;
+    const t4Matrix& mat3 = patch->m_fBm3;
+    t4Vector surface;
+    t4Matrix rows;
+    t4Vector vPowers;
+    vPowers.Vector.W = 1.0f;
+    vPowers.Vector.Z = v;
+    vPowers.Vector.Y = v * v;
+    vPowers.Vector.X = v * v * v;
+    t4Vector uPowers;
+    uPowers.Vector.W = 1.0f;
+    uPowers.Vector.Z = u;
+    uPowers.Vector.Y = u * u;
+    uPowers.Vector.X = u * u * u;
+    rows.Rows[0] = mat0 * uPowers;
+    rows.Rows[1] = mat1 * uPowers;
+    rows.Rows[2] = mat2 * uPowers;
+    rows.Rows[3] = mat3 * uPowers;
+    surface.Vector.X = SubPatchColumn(rows, 0) * vPowers;
+    surface.Vector.Y = SubPatchColumn(rows, 1) * vPowers;
+    surface.Vector.Z = SubPatchColumn(rows, 2) * vPowers;
+    surface.Vector.W = 1.0f;
+    t4Vector vSlope;
+    vSlope.Vector.W = 0.0f;
+    vSlope.Vector.Z = 1.0f;
+    vSlope.Vector.Y = 2.0f * v;
+    vSlope.Vector.X = 3.0f * v * v;
+    t4Vector uSlope;
+    uSlope.Vector.W = 0.0f;
+    uSlope.Vector.Z = 1.0f;
+    uSlope.Vector.Y = 2.0f * u;
+    uSlope.Vector.X = 3.0f * u * u;
+    float dvx = vSlope * SubPatchColumn(rows, 0);
+    float dvy = vSlope * SubPatchColumn(rows, 1);
+    float dvz = vSlope * SubPatchColumn(rows, 2);
+    rows.Rows[0] = mat0 * uSlope;
+    rows.Rows[1] = mat1 * uSlope;
+    rows.Rows[2] = mat2 * uSlope;
+    rows.Rows[3] = mat3 * uSlope;
+    float dux = vPowers * SubPatchColumn(rows, 0);
+    float duy = vPowers * SubPatchColumn(rows, 1);
+    float duz = vPowers * SubPatchColumn(rows, 2);
+    for (int i = 0; i < 4; i++) {
+        t3Vector offset = asVector3(p0 - surface);
+        t3Matrix jacobian(dux, dvx, -asVector3(dp).Vector.X, duy, dvy, -asVector3(dp).Vector.Y, duz, dvz,
+                          -asVector3(dp).Vector.Z);
+        t3Vector delta = jacobian.invert() * offset;
+        u += delta.Vector.X;
+        v += delta.Vector.Y;
+        if (u < 0.0f || 1.0f < u || v < 0.0f || 1.0f < v) {
+            return;
+        }
+        vPowers.Vector.W = 1.0f;
+        vPowers.Vector.Z = v;
+        vPowers.Vector.Y = v * v;
+        vPowers.Vector.X = v * v * v;
+        uPowers.Vector.W = 1.0f;
+        uPowers.Vector.Z = u;
+        uPowers.Vector.Y = u * u;
+        uPowers.Vector.X = u * u * u;
+        rows.Rows[0] = mat0 * uPowers;
+        rows.Rows[1] = mat1 * uPowers;
+        rows.Rows[2] = mat2 * uPowers;
+        rows.Rows[3] = mat3 * uPowers;
+        surface.Vector.X = SubPatchColumn(rows, 0) * vPowers;
+        surface.Vector.Y = SubPatchColumn(rows, 1) * vPowers;
+        surface.Vector.Z = SubPatchColumn(rows, 2) * vPowers;
+        surface.Vector.W = 1.0f;
+        vSlope.Vector.W = 0.0f;
+        vSlope.Vector.Z = 1.0f;
+        vSlope.Vector.Y = 2.0f * v;
+        vSlope.Vector.X = 3.0f * v * v;
+        uSlope.Vector.W = 0.0f;
+        uSlope.Vector.Z = 1.0f;
+        uSlope.Vector.Y = 2.0f * u;
+        uSlope.Vector.X = 3.0f * u * u;
+        dvx = vSlope * SubPatchColumn(rows, 0);
+        dvy = vSlope * SubPatchColumn(rows, 1);
+        dvz = vSlope * SubPatchColumn(rows, 2);
+        rows.Rows[0] = mat0 * uSlope;
+        rows.Rows[1] = mat1 * uSlope;
+        rows.Rows[2] = mat2 * uSlope;
+        rows.Rows[3] = mat3 * uSlope;
+        dux = vPowers * SubPatchColumn(rows, 0);
+        duy = vPowers * SubPatchColumn(rows, 1);
+        duz = vPowers * SubPatchColumn(rows, 2);
+    }
+    t4Vector du(dux, duy, duz, 0.0f);
+    t4Vector dv(dvx, dvy, dvz, 0.0f);
+    t4Vector hitNormal = !(dv % du);
+    point = surface;
+    normal = hitNormal;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldline", GetIdealParam__C10cWorldLine);
 #ifdef SKIP_ASM
