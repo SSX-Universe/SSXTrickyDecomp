@@ -158,9 +158,7 @@ public:
     /* 0x1678 */ int Unknown1678;
     /* 0x167C */ int Unknown167C;
     /* 0x1680 */ int Unknown1680;
-    /* 0x1684 */ int Unknown1684; // the first of four, one per player (copied to the player's slot)
-    /* 0x1688 */ int Unknown1688;
-    /* 0x168C */ int Unknown168C[2];
+    /* 0x1684 */ int Unknown1684[4]; // one per player (copied to the player's slot)
     /* 0x1694 */ char Unknown1694[8];
     /* 0x169C */ int Unknown169C;
     /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)

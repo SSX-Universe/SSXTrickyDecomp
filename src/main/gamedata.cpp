@@ -209,23 +209,32 @@ const unsigned short* tAIUnknownTable::func_001634C0(int n)
 {
     if (n == 0) {
         return getText(0x17);
-    }     if (n == 1) {
+    }
+    if (n == 1) {
         return getText(0x18);
-    }     if (n == 2) {
+    }
+    if (n == 2) {
         return getText(0x19);
-    }     if (n == 3) {
+    }
+    if (n == 3) {
         return getText(0x1A);
-    }     if (n == 4) {
+    }
+    if (n == 4) {
         return getText(0x1B);
-    }     if (n == 5) {
+    }
+    if (n == 5) {
         return getText(0x1C);
-    }     if (n == 6) {
+    }
+    if (n == 6) {
         return getText(0x1D);
-    }     if (n == 7) {
+    }
+    if (n == 7) {
         return getText(0x1E);
-    }     if (n == 8) {
+    }
+    if (n == 8) {
         return getText(0x1F);
-    }     if (n == 9) {
+    }
+    if (n == 9) {
         return getText(0x20);
     }
     return 0;
@@ -242,6 +251,7 @@ unsigned short tAIUnknownTable::func_001635B0()
 
 INCLUDE_ASM("main/gamedata", func_001635B8__15tAIUnknownTableiii);
 #ifdef SKIP_ASM
+// 95.1%, see doc/problematic_functions.md
 void tAIUnknownTable::func_001635B8(int slot, int id, int rider)
 {
     if (slot < 0) {
@@ -258,7 +268,7 @@ void tAIUnknownTable::func_001635B8(int slot, int id, int rider)
     if (id >= 0) {
         Slots[slot].Id = id;
     }
-    Slots[slot].Unknown04 = (&Options.Unknown1684)[id];
+    Slots[slot].Unknown04 = Options.Unknown1684[id];
     Slots[slot].Unknown18 = &Options.Unknown00F8[rider];
     Slots[slot].Unknown14 = reinterpret_cast<tAIUnknownSlotInfo*>(&Slots[slot].Unknown1C);
     Slots[slot].Name = Options.PlayerNames[slot];
@@ -869,6 +879,7 @@ void tAIUnknownTable::func_00164950(int index, int id)
 
 INCLUDE_ASM("main/gamedata", func_00164968__15tAIUnknownTableiPCc);
 #ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
 char* tAIUnknownTable::func_00164968(int id, const char* name)
 {
     int slot = func_00166550(id);
@@ -1143,12 +1154,13 @@ void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* o
 
 INCLUDE_ASM("main/gamedata", func_00165688__15tAIUnknownTable);
 #ifdef SKIP_ASM
+// 93.3%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165688()
 {
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].Unknown04 = (&Options.Unknown1684)[Slots[i].Id];
+            Slots[i].Unknown04 = Options.Unknown1684[Slots[i].Id];
             func_0016A9D8(&Slots[i], &Roster.Entries[0]);
             Roster.Count = 1;
             break;
@@ -1168,7 +1180,7 @@ void tAIUnknownTable::func_00165778()
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].Unknown04 = (&Options.Unknown1684)[Slots[i].Id];
+            Slots[i].Unknown04 = Options.Unknown1684[Slots[i].Id];
             int saved = Slots[i].Unknown14->Unknown10;
             Slots[i].Unknown14->Unknown10 = 0;
             tAIUnknownSlotExtra extra = *Slots[i].Unknown18;
@@ -1321,6 +1333,7 @@ int tAIUnknownTable::func_00166598(int index)
 
 INCLUDE_ASM("main/gamedata", func_00166600__15tAIUnknownTablei);
 #ifdef SKIP_ASM
+// 76.7%, see doc/problematic_functions.md
 // Gives a rider's saved record its starting values.
 void tAIUnknownTable::func_00166600(int index)
 {

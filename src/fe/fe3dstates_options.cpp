@@ -215,8 +215,8 @@ void cFE3DStateOptions::func_0029F430()
     cList* items = &Unknown7C[1].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1670);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown1674);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown1684);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown1688);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown1684[0]);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown1684[1]);
 }
 #endif
 
@@ -241,15 +241,15 @@ void cFE3DStateOptions::func_0029F508()
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 2));
     if (menu->Unknown140->ID == 7) {
-        options->Unknown1684 = 1;
+        options->Unknown1684[0] = 1;
     } else {
-        options->Unknown1684 = 0;
+        options->Unknown1684[0] = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 3));
     if (menu->Unknown140->ID == 7) {
-        options->Unknown1688 = 1;
+        options->Unknown1684[1] = 1;
     } else {
-        options->Unknown1688 = 0;
+        options->Unknown1684[1] = 0;
     }
 }
 #endif
