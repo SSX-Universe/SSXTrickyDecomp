@@ -2,9 +2,6 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "sndplayopts.h"
-#endif
 #include "realmem.h"
 #include "sound/sndplayopts.h"
 
