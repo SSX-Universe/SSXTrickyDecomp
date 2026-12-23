@@ -26,6 +26,7 @@ extern int D_003791D0[][2];
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
 #ifdef SKIP_ASM
+// 97.2%, see doc/problematic_functions.md
 int cAIUnknown46C0::func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start)
 {
     int animation = func_0015ADA8(id, Unknown24);
@@ -216,6 +217,7 @@ void cAIUnknown46C0::func_0015F5B8(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F700__14cAIUnknown46C0);
 #ifdef SKIP_ASM
+// 93.6%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F700()
 {
     cBoarderSequence* ended[12];
@@ -441,6 +443,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSe
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
+// 94.6%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
 {
     cBoarder* rider = Unknown24;

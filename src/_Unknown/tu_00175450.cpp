@@ -100,7 +100,7 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00176850);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM
-// 87.0%, see doc/problematic_functions.md
+// 86.8%, see doc/problematic_functions.md
 void cBxCamera::func_00176F38()
 {
     if (Unknown210) {

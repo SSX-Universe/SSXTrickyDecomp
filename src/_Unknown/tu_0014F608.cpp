@@ -68,6 +68,7 @@ public:
 
 INCLUDE_ASM("_Unknown/tu_0014F608", __12tOverlapPooli);
 #ifdef SKIP_ASM
+// 91.2%, see doc/problematic_functions.md
 tOverlapPool::tOverlapPool(int count)
 {
     Capacity = count;

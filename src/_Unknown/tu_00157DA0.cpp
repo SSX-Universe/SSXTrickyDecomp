@@ -68,6 +68,7 @@ void tAnimMemBank::func_00157EA8()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157ED8__10tAnimTrackf);
 #ifdef SKIP_ASM
+// 98.4%, see doc/problematic_functions.md
 union tTrackHeader {
     unsigned short Value;
     struct {
@@ -125,6 +126,7 @@ float tAnimTrack::func_00157ED8(float time)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158030__10tAnimTrackPCUcf);
 #ifdef SKIP_ASM
+// 99.1%, see doc/problematic_functions.md
 // Descriptive names: the tracks aren't aligned, so their numbers are put together from bytes. A float's lowest byte
 // is left out and taken as 0x80. Retail repeats the same code for each of the numbers func_00158030 reads.
 union tTrackFloat {
@@ -619,6 +621,7 @@ void tSequenceAnim::func_001598E8(tSequenceFrames* frames, char* first, char* se
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159910__13tSequenceAnimPC10tAnimJointi);
 #ifdef SKIP_ASM
+// 71.2%, see doc/problematic_functions.md
 void tSequenceAnim::func_00159910(const tAnimJoint* joints, int count)
 {
     if (First && Second) {
@@ -628,31 +631,31 @@ void tSequenceAnim::func_00159910(const tAnimJoint* joints, int count)
             Unknown02C[i] = track;
             if (!joints) {
                 Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                track++;
+                offsets++;
             } else {
                 int flags = joints[i].Flags;
                 if (flags & 1) {
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                 }
                 if (flags & 2) {
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                     Unknown0A4[track] = Second + *offsets;
-track++;
-offsets++;
+                    track++;
+                    offsets++;
                 }
             }
         }
@@ -664,17 +667,14 @@ offsets++;
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159A80__13tSequenceAnim);
 #ifdef SKIP_ASM
-// 87.9%, see doc/problematic_functions.md
 void tSequenceAnim::func_00159A80()
 {
-    if (Frames && Frames->ChildCount) {
-        int i = 0;
-        do {
+    if (Frames) {
+        for (unsigned int i = 0; i < Frames->ChildCount; i++) {
             if (Children[i]) {
                 Children[i]->func_00159A80();
             }
-            i++;
-        } while (i < Frames->ChildCount);
+        }
     }
     delete this;
 }
@@ -830,6 +830,7 @@ void cBoarderSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 #ifdef SKIP_ASM
+// 98.2%, see doc/problematic_functions.md
 void cBoarderSequence::func_0015A030(float delta)
 {
     if (Unknown20 && hasEnded()) {

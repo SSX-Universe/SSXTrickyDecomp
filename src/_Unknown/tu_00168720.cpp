@@ -181,6 +181,7 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00168B80);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
 #ifdef SKIP_ASM
+// 95.7%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 {
     int riders = roster->Count;
@@ -288,6 +289,7 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001691F0__16cAIUnknown32ECF0iiPC16tAIUnknown37B390iiiiPCii);
 #ifdef SKIP_ASM
+// 83.1%, see doc/problematic_functions.md
 // As func_00168A18, with the other riders of the race among the conditions.
 void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course,
                                      int mode, int arg, const int* others, int otherCount)
@@ -317,6 +319,7 @@ void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169378__16cAIUnknown32ECF0P16tAIUnknownRosteri);
 #ifdef SKIP_ASM
+// 93.2%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
 {
     for (int i = 0; i < 15; i++) {
@@ -389,6 +392,7 @@ void tRaceLoadList::func_00169688()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169698__13tRaceLoadListP16tAIUnknownRoster);
 #ifdef SKIP_ASM
+// 77.1%, see doc/problematic_functions.md
 // Takes the parts from the roster and lists the animations they need, each once.
 void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 {
@@ -433,6 +437,7 @@ void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169948__13tRaceLoadListPi);
 #ifdef SKIP_ASM
+// 82.7%, see doc/problematic_functions.md
 int* tRaceLoadList::func_00169948(int* count)
 {
     for (*count = 0; *count < 90; (*count)++) {
@@ -592,6 +597,7 @@ int tAIUnknownTable::func_0016B270(int rider, int index)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298__15tAIUnknownTablePUcPCUc);
 #ifdef SKIP_ASM
+// 99.2%, see doc/problematic_functions.md
 void tAIUnknownTable::func_0016B298(unsigned char* out, const unsigned char* values)
 {
     for (int i = 0; i < 4; i++) {
