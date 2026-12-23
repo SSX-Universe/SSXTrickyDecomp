@@ -189,12 +189,4 @@ inline cFE3DWidget* getItem(cList* items, int id)
     return static_cast<cFE3DStateOptionsItem*>(items->getByID(id))->Unknown114;
 }
 
-// Descriptive name: sets an entry's bar. func_0029EE30 and func_0029F5F0 end with this call, and retail
-// returns after it instead of jumping to the setter, so the original returned a value here; which one isn't known.
-inline float setLevel(cFE3DWidget* bar, float value)
-{
-    static_cast<cFE3DProgressBar*>(bar)->func_002B3950(value);
-    return value;
-}
-
 #endif /* FE_FE3DSTATES_OPTIONS_H */

@@ -65,11 +65,11 @@ void cFE3DStateOptions::func_0029EA90()
     cList* items = &Unknown7C[0].Unknown4->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Unknown18);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Unknown1C);
-    setLevel(getItem(items, 2), settings->Levels[0]);
-    setLevel(getItem(items, 3), settings->Levels[1]);
-    setLevel(getItem(items, 4), settings->Levels[2]);
-    setLevel(getItem(items, 5), settings->Levels[3]);
-    setLevel(getItem(items, 6), settings->Levels[4]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->func_002B3950(settings->Levels[0]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->func_002B3950(settings->Levels[1]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->func_002B3950(settings->Levels[2]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(settings->Levels[3]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->func_002B3950(settings->Levels[4]);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114)->unknownSlot43(settings->Unknown14);
 }
 #endif
@@ -117,6 +117,7 @@ void cFE3DStateOptions::func_0029ED50()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029EE30__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 96.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029EE30()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
@@ -126,7 +127,7 @@ void cFE3DStateOptions::func_0029EE30()
     static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(settings->Values[3]);
     static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(settings->Values[4]);
     static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(settings->Unknown14);
-    setLevel(getItem(items, 5), settings->Levels[0]);
+    static_cast<cFE3DProgressBar*>(getItem(items, 5))->func_002B3950(settings->Levels[0]);
 }
 #endif
 
@@ -138,11 +139,11 @@ void cFE3DStateOptions::func_0029EF50()
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(object->unknownSlot37());
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(object->unknownSlot39());
-    setLevel(getItem(items, 2), object->unknownSlot41());
-    setLevel(getItem(items, 3), object->unknownSlot45());
-    setLevel(getItem(items, 4), object->unknownSlot49());
-    setLevel(getItem(items, 5), object->unknownSlot43());
-    setLevel(getItem(items, 6), object->unknownSlot51());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->func_002B3950(object->unknownSlot41());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->func_002B3950(object->unknownSlot45());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->func_002B3950(object->unknownSlot49());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(object->unknownSlot43());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->func_002B3950(object->unknownSlot51());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114);
     if (object->unknownSlot53()) {
         menu->unknownSlot43(0);
@@ -255,6 +256,7 @@ void cFE3DStateOptions::func_0029F508()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029F5F0()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
@@ -264,7 +266,7 @@ void cFE3DStateOptions::func_0029F5F0()
     static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown169C == 0);
     static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown16B4);
     static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(options->Unknown16B0 - 2);
-    setLevel(getItem(items, 5), D_00337C58->func_0017B970());
+    static_cast<cFE3DProgressBar*>(getItem(items, 5))->func_002B3950(D_00337C58->func_0017B970());
 }
 #endif
 
