@@ -462,7 +462,6 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 void cHUDOverlay::func_001A88F8()
 {
     func_001A1EB0();
@@ -531,7 +530,7 @@ void cHUDOverlay::func_001A88F8()
             }
             rider->Unknown07C = rateslide(rider->Unknown07C, boarder->Unknown1C, 0.3f * (1.0f / 60.0f));
             rider->Unknown080 = rateslide(rider->Unknown080, score.func_00155410(), 0.3f * (1.0f / 60.0f));
-            if (D_0032B390.Roster.getMode() == 6 && D_00337C58->Unknown730->LessonMan->func_0014EF00()) {
+            if (D_0032B390.getRoster()->getMode() == 6 && D_00337C58->Unknown730->LessonMan->func_0014EF00()) {
                 rider->Unknown07C = boarder->Unknown1C;
                 if (boarder->Unknown24 >= 20.0f) {
                     for (int j = 0; j < 14; j++) {
@@ -551,7 +550,7 @@ void cHUDOverlay::func_001A88F8()
                     rider->Unknown00C[j].Unknown4 = 0;
                     part = (second + first) / (1.0f / 14.0f);
                 }
-                part = part < 0.0f ? 0.0f : part > 1.0f ? 1.0f : part;
+                part = bracket(0.0f, part, 1.0f);
                 rider->Unknown00C[j].Unknown0 = part * D_00338008[j].Unknown04 + (1.0f - part) * D_00338008[j].Unknown00;
                 first -= 1.0f / 14.0f;
             }
@@ -602,21 +601,21 @@ void cHUDOverlay::func_001A88F8()
             if (boarder->Unknown1B4 != boarder->Unknown464->Unknown40) {
                 rider->Unknown0A4 = true;
             }
-            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
+            if (D_0032B390.getRoster()->getMode() == 3 || D_0032B390.getRoster()->getMode() == 5) {
+                const tAIUnknown5894& run = boarder->Unknown5820.Unknown74;
                 if (rider->Unknown098 > 0.0f) {
                     rider->Unknown098 += 1.0f / 120.0f;
                     if (rider->Unknown098 > 1.0f) {
                         rider->Unknown098 = 0.0f;
                     }
                 } else {
-                    int total = boarder->Unknown5820.Unknown74.Unknown7C;
-                    if (total >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                    if (run.Unknown7C >= Unknown0F8[0] && rider->Unknown094 == 2) {
                         rider->Unknown094 = 3;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (total >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                    } else if (run.Unknown7C >= Unknown0F8[1] && rider->Unknown094 == 1) {
                         rider->Unknown094 = 2;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (total >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                    } else if (run.Unknown7C >= Unknown0F8[2] && rider->Unknown094 == 0) {
                         rider->Unknown094 = 1;
                         rider->Unknown098 += 1.0f / 120.0f;
                     }
