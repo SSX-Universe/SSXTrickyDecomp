@@ -55,7 +55,6 @@ void cPS2BezierMan::ClearPatches()
 
 INCLUDE_ASM("render/ps2bezierman", AddPatch__13cPS2BezierManP12tPatchRecordPCUcPC14tPatchCacheRefb);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
 void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag)
 {
     tPatchEntry* entry = &mPatchPool[mNumPatches++];
@@ -80,29 +79,29 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
     if (lod[0] == lod[1] && lod[2] == lod[3] && lod[0] == lod[2]) {
         switch (lod[0]) {
         case 4:
-            mNum4x4Patches++;
             entry->Next = m4x4Patches;
+            mNum4x4Patches++;
             m4x4Patches = entry;
-            entry->Type = 0;
+            entry->Type = PATCHLIST_4X4;
             break;
         case 6:
             entry->Next = m6x6Patches;
-            entry->Type = 1;
             mNum6x6Patches++;
             m6x6Patches = entry;
+            entry->Type = PATCHLIST_6X6;
             break;
         case 8:
             entry->Next = m8x8Patches;
-            entry->Type = 2;
             mNum8x8Patches++;
             m8x8Patches = entry;
+            entry->Type = PATCHLIST_8X8;
             break;
         }
     } else {
         entry->Next = mMixedPatches;
-        entry->Type = 3;
         mNumMixedPatches++;
         mMixedPatches = entry;
+        entry->Type = PATCHLIST_MIXED;
     }
 }
 #endif
@@ -159,36 +158,39 @@ void cPS2BezierMan::func_001DB4F8()
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB530__13cPS2BezierManRPf);
 #ifdef SKIP_ASM
-// 50%, see doc/problematic_functions.md
 void cPS2BezierMan::func_001DB530(float*& table)
 {
     float* p = table;
+    float step = 1.0f / 7.0f;
     float t = 0.0f;
-    for (int i0 = 7; i0 >= 0; i0--) {
+    int i;
+    for (i = 0; i < 8; i++) {
         float t2 = t * t;
         *p++ = t2 * t;
         *p++ = t2;
         *p++ = t;
         *p++ = 1.0f;
-        t += 0.14285715f;
+        t += step;
     }
+    step = 1.0f / 5.0f;
     t = 0.0f;
-    for (int i1 = 5; i1 >= 0; i1--) {
+    for (i = 0; i < 6; i++) {
         float t2 = t * t;
         *p++ = t2 * t;
         *p++ = t2;
         *p++ = t;
         *p++ = 1.0f;
-        t += 0.2f;
+        t += step;
     }
+    step = 1.0f / 3.0f;
     t = 0.0f;
-    for (int i2 = 3; i2 >= 0; i2--) {
+    for (i = 0; i < 4; i++) {
         float t2 = t * t;
         *p++ = t2 * t;
         *p++ = t2;
         *p++ = t;
         *p++ = 1.0f;
-        t += 0.33333334f;
+        t += step;
     }
     table += 0x48;
 }
