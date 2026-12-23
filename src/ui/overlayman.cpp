@@ -5476,7 +5476,6 @@ void cPointDistributionOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__25cPointDistributionOverlay);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cPointDistributionOverlay::func_001C0058()
 {
     if (Unknown328[0]) {
