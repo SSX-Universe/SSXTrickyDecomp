@@ -101,7 +101,7 @@ public:
     cUnknown19DEC0();
     ~cUnknown19DEC0();
     void func_0019DEF0(int align, const char* text, float scale, float x, float y, int count, int shadow);
-    void func_0019DF90(int align, const unsigned short* text, float scale, float x, float y, int count, int shadow,
+    void func_0019DF90(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
                        int unknown);
     void func_0019E380(cFont* font);
     // Descriptive name: whether the characters typed play a sound. func_001C0058__16cUnlockedOverlay has it inlined:

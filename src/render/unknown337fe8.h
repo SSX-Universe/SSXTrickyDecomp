@@ -19,9 +19,14 @@ public:
         Colour.G = g;
         Colour.B = b;
     }
+    // Descriptive name: fades the colour. func_001957D8__14cUnknown195FF0ii reads the factor before the alpha, as an
+    // argument is; most other files write the product out.
+    void fade(float alpha) { Colour.A *= alpha; }
     void func_0018DF60(tRGB colour, float alpha) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
+    void func_001966E8(float a, float r, float g, float b); // a copy of func_0014F5F0
     void func_0014EEE8(const tARGB& colour); // sets the colour
-    // The copies of func_0014EEE8 that four other files hold; nothing calls them.
+    // The copies of func_0014EEE8 that five other files hold; nothing calls them.
+    void func_00196690(const tARGB& colour);
     void func_001A6AB8(const tARGB& colour);
     void func_001BDA18(const tARGB& colour);
     void func_001F0560(const tARGB& colour);

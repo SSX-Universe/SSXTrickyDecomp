@@ -3,6 +3,7 @@
 
 #include "fe/fe3dstate.h"
 #include "render/font.h"
+#include "render/bxps2tex.h"
 
 // Inline functions have out-of-line copies in fe/fe3dwidgets (#pragma implementation in the .cpp).
 #pragma interface
@@ -413,14 +414,18 @@ public:
     }
     void func_00195EE8(); // sets every member to its default
     int func_001964A0(); // how many lines the text has
-    void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
+    void func_001957D8(int count, int cursor); // draws up to count characters (-1: all of them)
+    void func_00195A48();
+    void func_00195C88(int count, int cursor);
+    void func_00195DE0(int count, int cursor);
+    void func_001965B8();
     void func_00195FF0();
     void func_00196028(cFont* font);
     void func_00196070(float x, float y, float width, float height);
     int func_00196088(const unsigned short* text);
     int func_00196128(const char* text); // widens the string first
     void func_001961E8(float value);
-    void func_001961F0(float a, float b);
+    void func_001961F0(float scale, float height);
     int func_00196218(int value);
     int func_001964D8();
     int func_00196530();
@@ -438,9 +443,11 @@ public:
     /* 0x28 */ char Unknown28[0x10];
     /* 0x38 */ float Unknown38; // multiplies the alpha
     /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
-    /* 0x4C */ char Unknown4C[0x20];
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ char Unknown70[0xA00];
+    /* 0x4C */ tARGB Unknown4C; // the colour of a line that starts with a tilde
+    /* 0x5C */ tARGB Unknown5C; // the shadow's colour
+    /* 0x6C */ int Unknown6C; // whether the text has a shadow
+    /* 0x70 */ unsigned short* Lines[0x80]; // descriptive name: the start of each line in Unknown270
+    /* 0x270 */ unsigned short Unknown270[0x400]; // the string, split into lines
     /* 0xA70 */ unsigned short UnknownA70[0x400]; // the string
     // Size 0x1470: func_001957D8 reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
     // after an object at sp+0 is at sp+0x1470.

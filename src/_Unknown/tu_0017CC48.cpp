@@ -14,7 +14,7 @@ INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CD70);
 
 INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CDB8__FPcPCUsi);
 
-INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CE00);
+INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CE00__FPUsPCUs);
 
 INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CE38__FPUsPCUse);
 

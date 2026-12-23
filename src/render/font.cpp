@@ -458,14 +458,14 @@ void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, flo
 {
     unsigned short buffer[176];
     func_0017CCB8(buffer, text);
-    func_0019DF90(align, buffer, scale, x, y, count, shadow, 1);
+    func_0019DF90(align, scale, x, y, buffer, count, shadow, 1);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019DF90__14cUnknown19DEC0iPCUsfffiii);
+INCLUDE_ASM("render/font", func_0019DF90__14cUnknown19DEC0ifffPCUsiii);
 #ifdef SKIP_ASM
 // Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
-void cUnknown19DEC0::func_0019DF90(int align, const unsigned short* text, float scale, float x, float y, int count,
+void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, const unsigned short* text, int count,
                                    int shadow, int unknown)
 {
     float alpha = D_00337FE8.Colour.A;
@@ -611,7 +611,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
     char typed[176];
     strcpy(typed, "");
     func_0017CDB8(typed, text, count);
-    func_0019DF90(align, text, scale, x, y, count, shadow, 0);
+    func_0019DF90(align, scale, x, y, text, count, shadow, 0);
     if (--D_00338000 < 0) {
         D_00338000 = 70;
         D_00337FFC ^= 1;
