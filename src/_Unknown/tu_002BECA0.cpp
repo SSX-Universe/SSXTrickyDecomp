@@ -1352,3 +1352,25 @@ void PATH_fade(int tracks, int volume, int milliseconds)
     D_003495D3 = -1;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "pathi.h"
+#endif
+
+extern char D_003B8E40[];
+
+PATHPROJECT* D_003495C8 = 0;
+void (*D_003495CC)(int project, int node) = 0;
+signed char D_003495D0 = 0;
+signed char D_003495D1 = 0;
+signed char D_003495D2 = 100;
+signed char D_003495D3 = -1;
+// Nothing refers to these.
+int D_003495D4 = 0;
+int D_003495D8[2] = { 0 };
+PATHPROJECT D_003495E0[4] = { { 0 } };
+char* D_00349D30 = D_003B8E40;
+// Nothing refers to these.
+int D_00349D34 = 0;
+int D_00349D38[2] = { 0 };

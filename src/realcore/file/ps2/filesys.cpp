@@ -922,3 +922,10 @@ void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int
     D_003BB95C = release;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "filesys_state.h"
+#endif
+
+FILE_FILEDEVICE D_0034EEC0 = { 0 };

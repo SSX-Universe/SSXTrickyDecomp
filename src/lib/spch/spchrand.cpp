@@ -154,3 +154,8 @@ int func_002BE908(int range, int tag)
     return v;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+unsigned int D_00349528[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64 };
+int D_00349540 = 0;
+unsigned short D_00349548[32][2] = { { 0 } };

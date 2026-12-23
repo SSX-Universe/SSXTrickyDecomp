@@ -126,3 +126,14 @@ void SPCH_Deinit(void)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "spch_internal.h"
+#endif
+
+int D_00348DD0 = 0;
+void (*D_00348DD4)(int first, int count, ...) = 0;
+int D_00348DD8 = 1;
+SpchCallbacks D_00348DE0 = { 0 };
+int D_00348DF8[3] = { 0 };

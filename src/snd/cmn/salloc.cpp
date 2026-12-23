@@ -187,3 +187,7 @@ int SNDVOICEI_get(int handle)
     return voice;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_00351270 = 0;
+short D_00351278[8] = { 0 };

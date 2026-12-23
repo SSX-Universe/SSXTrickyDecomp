@@ -292,3 +292,8 @@ int tmrint(int cause)
     return 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+void (*D_00350688[8])(void) = { 0 };
+// Nothing refers to these.
+int D_003506A8[8] = { 0 };
