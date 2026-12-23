@@ -11,6 +11,9 @@
 #include "render/bxps2tex.h"
 #include "render/lightman.h"
 #include "render/ps2graphicsman.h"
+#include "render/particleman.h"
+#include "_Unknown/tu_00203E98.h"
+#include "main/game.h"
 #include "object/objunknown346488.h"
 #include "_Unknown/tu_001C7E90.h"
 
@@ -946,18 +949,125 @@ cBoarderRender::~cBoarderRender()
     delete Unknown3E4;
     delete Unknown3E8;
     Unknown3EC = 0;
-    Unknown3F0 = -1;
-    Unknown3F4 = -1;
+    Unknown3F0[0] = -1;
+    Unknown3F0[1] = -1;
 }
 #endif
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
+#ifdef SKIP_ASM
+t3Vector func_00102F80(const t3Vector& v, float scale);
+
+// Descriptive name: the vector scaled to unit length, or itself when it has none.
+static inline t3vect normalized(const t3vect& v)
+{
+    float length = ~v;
+    if (length != 0.0f) {
+        return v / length;
+    }
+    return v;
+}
+
+// 81%, see doc/problematic_functions.md
+// Updates the rider's lighting and effects, and runs the two particle systems at his feet.
+void cBoarderRender::update()
+{
+    func_00135EB8();
+    cUnknown205018* part = this->Unknown79C.Unknown3CF8[0];
+    t4Matrix* bones = 0;
+    if (part) {
+        bones = part->Unknown04;
+    }
+    Unknown004 = 0;
+    if (Unknown13C) {
+        if (!Unknown3EC) {
+            tParticleSettings settings;
+            settings.LastPosition = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+            settings.Velocity = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+            settings.Count = 0.4455377f;
+            settings.CountR = 0.0f;
+            settings.CountRest = 0.0f;
+            settings.Life = 60;
+            settings.LifeR = 0;
+            settings.StartColour = t4Vector(1.0f, 1.3134012f, 1.2891573f, 1.0417476f);
+            settings.StartColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+            settings.EndColour = t4Vector(0.0f, 0.0f, 0.0f, 1.2399222f);
+            Unknown3EC = 1;
+            settings.EndColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+            settings.StartSize = 22.386444f;
+            settings.StartSizeR = 0.0f;
+            settings.EndSize = 2.5005205f;
+            settings.EndSizeR = 0.0f;
+            settings.Damp = 0.9903558f;
+            settings.Force = t4Vector(0.0f, 0.0f, -52.315754f, 60.0f) / 60.0f;
+            settings.TextureId = D_00337C58->Unknown30->Textures[20];
+
+            t3Vector toe0;
+            t3Vector foot0;
+            foot0 = getRow(bones[12], 3);
+            toe0 = getRow(bones[11], 3);
+            t3Vector direction0;
+            direction0 = normalized(foot0 - toe0);
+            settings.Position = t4Vector(foot0 + func_00102F80(direction0, 3.0679526f), 1.0f);
+            Unknown3F0[0] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
+
+            t3Vector toe1;
+            t3Vector foot1;
+            foot1 = getRow(bones[8], 3);
+            toe1 = getRow(bones[7], 3);
+            t3Vector direction1;
+            direction1 = normalized(foot1 - toe1);
+            settings.Position = t4Vector(foot1 + func_00102F80(direction1, 3.0679526f), 1.0f);
+            Unknown3F0[1] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
+        }
+    } else if (Unknown3EC) {
+        Unknown3EC = 0;
+        debug_printf("deleting 0 = %d\n", Unknown3F0[0]);
+        D_00337C58->Unknown730->ParticleMan->func_001D9138(Unknown3F0[0]);
+        Unknown3F0[0] = -1;
+        debug_printf("deleting 1 = %d\n", Unknown3F0[1]);
+        D_00337C58->Unknown730->ParticleMan->func_001D9138(Unknown3F0[1]);
+        Unknown3F0[1] = -1;
+    }
+    if (!D_00337C58->Unknown730->func_0017F078()) {
+        Unknown3E0->func_001350C0(this);
+        func_00136148();
+        if (Unknown3EC) {
+            for (int i = 0; i < 2; i++) {
+                D_00337C58->Unknown730->ParticleMan->func_001D9108(Unknown3F0[i])->Brightness = Unknown00C.X;
+            }
+            t4Vector back0;
+            t4Vector front0;
+            front0 = getRow(bones[12], 3);
+            back0 = getRow(bones[11], 3);
+            t4Vector heading0;
+            heading0 = !(front0 - back0);
+            D_00337C58->Unknown730->ParticleMan->func_001D9208(
+                Unknown3F0[0], front0 + 3.0679526f * heading0, Unknown150 * (1.0f / 60.0f));
+
+            t4Vector back1;
+            t4Vector front1;
+            front1 = getRow(bones[8], 3);
+            back1 = getRow(bones[7], 3);
+            t4Vector heading1;
+            heading1 = !(front1 - back1);
+            D_00337C58->Unknown730->ParticleMan->func_001D9208(
+                Unknown3F0[1], front1 + 3.0679526f * heading1, Unknown150 * (1.0f / 60.0f));
+        }
+    }
+    if (getUnknown41C(this) == 1) {
+        Unknown3E4->func_00133940(this);
+    }
+    if (getUnknown41C(this) != 1) {
+        Unknown3E8->func_001343D0(this);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00135EB8__14cBoarderRender);
 #ifdef SKIP_ASM
 void func_0025A160(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
     tBoarderRenderVector* colours, tBoarderRenderVector* directions);
-t3Vector func_00102F80(const t3Vector& v, float scale);
 
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
 void cBoarderRender::func_00135EB8()
