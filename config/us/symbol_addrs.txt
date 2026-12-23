@@ -806,6 +806,7 @@ unknownSlot37__9cFE3DMenuP8t4Vector = 0x0026EFD8; //type:func
 _GLOBAL_$I$unknownSlot40__9cFE3DMenuP9cListNode = 0x0026F1F8; //type:func
 onListNode__22cListFE3DWMenuFormatOpP9cListNode = 0x0026F2A0; //type:func
 func_0026CEF8__FP14tFE3DUnknown74 = 0x0026CEF8; //type:func
+__9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii = 0x0026D3B8; //type:func
 _$_11CCommDriver = 0x002B6EC8; //type:func
 CCommDriver__CCommDriver = 0x002B6FD0; //type:func
 CCommDriver___rtti_init = 0x002B7080; //type:func
