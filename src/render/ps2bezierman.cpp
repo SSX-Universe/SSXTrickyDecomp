@@ -1,6 +1,78 @@
 #include "common.h"
 #include "render/ps2bezierman.h"
 #include "realmem.h"
+#include "render/ps2graphicsman.h"
+#include "math/eamath.h"
+
+#ifdef SKIP_ASM
+// The VU1 addresses of the patch programs, one table for each list.
+extern unsigned int D_003D0F10[6]; // mixed
+extern unsigned int D_003D0F28[6]; // 8x8
+extern unsigned int D_003D0F40[6]; // 6x6
+extern unsigned int D_003D0F58[6]; // 4x4
+
+// func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
+static inline void setCommand(cPS2GraphicsMan* graphics, int command)
+{
+    tDrawState* state = graphics->mCurrentDrawState;
+    if (state->Unknown10 != command || state->Unknown00 != 0) {
+        state->Unknown10 = command;
+        state->Unknown00 = 0;
+        graphics->mDrawStateDirty = true;
+    }
+}
+
+// Descriptive name: the GS CLAMP register that keeps the texture coordinates inside the patch's part of the light map.
+static inline unsigned long lightMapClamp(const tPatchRecord* patch)
+{
+    int u = EA::Math::floatToInt(patch->m_fMapScale[0] * 128.0f);
+    int v = EA::Math::floatToInt(patch->m_fMapScale[1] * 128.0f);
+    int size = EA::Math::floatToInt(patch->m_fMapScale[2] * 128.0f);
+    return 0xA | static_cast<unsigned long>(u) << 4 | static_cast<unsigned long>(u + size - 1) << 14 |
+           static_cast<unsigned long>(v) << 24 | static_cast<unsigned long>(v + size - 1) << 34;
+}
+
+// Descriptive name: the packet that starts a patch's program: a reference to the patch's data (0x15 quads), the light
+// map's CLAMP_2 and the MSCAL.
+static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* entry, const tPatchList* list, int program)
+{
+    packet[at] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(entry->Patch)) << 32 | 0x30000015;
+    packet[at + 1] = 0;
+    packet[at + 2] = 0x10000004;
+    packet[at + 3] = 0;
+    packet[at + 4] = 0x1000000000000000;
+    packet[at + 5] = 0x5000000200000000;
+    packet[at + 6] = 0x1000000000008001;
+    packet[at + 7] = 0xE;
+    packet[at + 8] = lightMapClamp(entry->Patch);
+    packet[at + 9] = 9;
+    packet[at + 10] = 0;
+    packet[at + 11] = static_cast<unsigned long>(list->Programs[program] | 0x14000000) << 32;
+}
+
+// Descriptive name: a queued entry's second matrix.
+static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueuedEntry* queued)
+{
+    packet[at] = reinterpret_cast<const unsigned long*>(&queued->Second)[0];
+    packet[at + 1] = reinterpret_cast<const unsigned long*>(&queued->Second)[1];
+    packet[at + 2] = reinterpret_cast<const unsigned long*>(&queued->Second)[2];
+    packet[at + 3] = reinterpret_cast<const unsigned long*>(&queued->Second)[3];
+    packet[at + 4] = reinterpret_cast<const unsigned long*>(&queued->Second)[4];
+    packet[at + 5] = reinterpret_cast<const unsigned long*>(&queued->Second)[5];
+    packet[at + 6] = reinterpret_cast<const unsigned long*>(&queued->Second)[6];
+    packet[at + 7] = reinterpret_cast<const unsigned long*>(&queued->Second)[7];
+}
+
+// Descriptive name: the four levels of detail, a word each.
+static inline void writeLods(unsigned long* packet, int at, const tPatchEntry* entry)
+{
+    int* words = reinterpret_cast<int*>(packet);
+    words[at * 2] = entry->Lod[0];
+    words[at * 2 + 1] = entry->Lod[1];
+    words[at * 2 + 2] = entry->Lod[2];
+    words[at * 2 + 3] = entry->Lod[3];
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", __13cPS2BezierMan);
 
@@ -122,9 +194,275 @@ void cPS2BezierMan::func_001D9EB8(const t4Vector* vector, const t4Matrix* first,
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001D9F58);
+INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierManP15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Draws the four lists, the mixed one with each patch's levels of detail.
+void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
+{
+    unsigned long*& vifPtr = gfxMan->VifPtr;
+    mLists[0].NumPatches = mNum4x4Patches;
+    mLists[0].Patches = m4x4Patches;
+    mLists[0].Command = 3;
+    mLists[0].Programs = D_003D0F58;
+    mLists[1].NumPatches = mNum6x6Patches;
+    mLists[1].Patches = m6x6Patches;
+    mLists[1].Command = 2;
+    mLists[1].Programs = D_003D0F40;
+    mLists[2].NumPatches = mNum8x8Patches;
+    mLists[2].Patches = m8x8Patches;
+    mLists[2].Command = 1;
+    mLists[2].Programs = D_003D0F28;
+    mLists[3].NumPatches = mNumMixedPatches;
+    mLists[3].Patches = mMixedPatches;
+    mLists[3].Command = 4;
+    mLists[3].Programs = D_003D0F10;
+    gfxMan->ComputeNetMatrix();
+    if (mShadowsEnabled) {
+        func_001DA5C8(gfxMan);
+    }
+    int program;
+    unsigned long* packet;
+    unsigned short texture = 0xFFFF;
+    unsigned short lightMap = 0xFFFF;
+    gfxMan->func_001E9478(1, 0, 0.08f);
+    gfxMan->func_001E91E8(1, 1);
+    gfxMan->func_001E9338(0, 0);
+    gfxMan->func_001E9338(2, 1);
+    for (int i = 0; i < 3; i++) {
+        tPatchList* list = &mLists[i];
+        if (list->NumPatches) {
+            setCommand(gfxMan, list->Command);
+            for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
+                program = entry->Flag + 1;
+                if (entry->Cache != texture) {
+                    gfxMan->SetTexture(entry->Cache, 0);
+                    texture = entry->Cache;
+                }
+                if (entry->Cache2 != lightMap) {
+                    gfxMan->SetTexture(entry->Cache2, 1);
+                    lightMap = entry->Cache2;
+                }
+                packet = vifPtr;
+                packet[0] = 0x10000001;
+                packet[1] = 0;
+                packet[2] = 0;
+                packet[3] = 0x6C15800000000000;
+                writePatch(packet, 4, entry, list, program);
+                vifPtr = packet + 18;
+                gfxMan->AddDMAToWorld(packet, packet + 16, false);
+            }
+        }
+    }
+    tPatchList* list = &mLists[3];
+    if (list->NumPatches) {
+        setCommand(gfxMan, list->Command);
+        for (tPatchEntry* entry = list->Patches; entry; entry = entry->Next) {
+            program = entry->Flag + 1;
+            if (entry->Cache != texture) {
+                gfxMan->SetTexture(entry->Cache, 0);
+                texture = entry->Cache;
+            }
+            if (entry->Cache2 != lightMap) {
+                gfxMan->SetTexture(entry->Cache2, 1);
+                lightMap = entry->Cache2;
+            }
+            packet = vifPtr;
+            packet[0] = 0x10000002;
+            packet[1] = 0;
+            packet[2] = 0;
+            packet[3] = 0x6C16800000000000;
+            vifPtr = packet + 4;
+            writeLods(packet, 4, entry);
+            writePatch(packet, 6, entry, list, program);
+            vifPtr = packet + 20;
+            gfxMan->AddDMAToWorld(packet, packet + 18, false);
+        }
+    }
+    gfxMan->SetTexture(-1, 0);
+    gfxMan->SetTexture(-1, 1);
+    gfxMan->func_001E9478(0, 2, 0.08f);
+    gfxMan->func_001E9338(0, 1);
+    setCommand(gfxMan, 0);
+}
+#endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DA5C8);
+INCLUDE_ASM("render/ps2bezierman", func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan);
+// 99.9%: only the stack slot of the first `second` differs (0x58; ours 0x5C)
+#ifdef SKIP_ASM
+// Draws the patches that the queued entries' boxes fall on, a second pass for each entry over the patch, and takes them
+// off their lists.
+void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
+{
+    tPatchEntry* entry;
+    tPatchEntry* previous;
+    int hits[8];
+    int numHits;
+    int j;
+    int program;
+    unsigned long* end;
+    unsigned long* packet;
+    unsigned short texture;
+    unsigned short lightMap;
+    unsigned long*& vifPtr = gfxMan->VifPtr;
+    if (mNumQueued == 0) {
+        return;
+    }
+    texture = 0xFFFF;
+    lightMap = 0xFFFF;
+    gfxMan->func_001E9338(0, 0);
+    gfxMan->func_001E9338(2, 1);
+    gfxMan->ComputeNetMatrix();
+    for (int i = 0; i < 3; i++) {
+        tPatchList* list = &mLists[i];
+        if (list->NumPatches) {
+            setCommand(gfxMan, list->Command);
+            previous = 0;
+            for (entry = list->Patches; entry; entry = entry->Next) {
+                numHits = 0;
+                for (j = 0; j < mNumQueued; j++) {
+                    if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
+                                             mQueued[j].First) != 1) {
+                        hits[numHits++] = j;
+                    }
+                }
+                if (numHits > 0) {
+                    program = entry->Flag + 1;
+                    if (entry->Cache != texture) {
+                        gfxMan->SetTexture(entry->Cache, 0);
+                        texture = entry->Cache;
+                    }
+                    if (entry->Cache2 != lightMap) {
+                        gfxMan->SetTexture(entry->Cache2, 1);
+                        lightMap = entry->Cache2;
+                    }
+                    packet = vifPtr;
+                    packet[0] = 0x10000001;
+                    packet[1] = 0;
+                    packet[2] = 0;
+                    packet[3] = 0x6C15800000000000;
+                    writePatch(packet, 4, entry, list, program);
+                    vifPtr = packet + 18;
+                    end = packet + 16;
+                    gfxMan->func_001E91E8(1, 1);
+                    gfxMan->AddDMAToWorld(packet, end, false);
+                    gfxMan->func_001E91E8(2, 1);
+                    int second = entry->Flag + 2;
+                    for (j = 0; j < numHits; j++) {
+                        packet = vifPtr;
+                        packet[0] = 0x10000009;
+                        packet[1] = 0;
+                        packet[2] = 0;
+                        packet[3] = 0x6C04800000000000;
+                        const tQueuedEntry* queued = &mQueued[hits[j]];
+                        writeQueuedMatrix(packet, 4, queued);
+                        packet[12] = 0x1000000000000000;
+                        packet[13] = 0x5000000200000000;
+                        packet[14] = 0x1000000000008001;
+                        packet[15] = 0xE;
+                        packet[16] = 5;
+                        packet[17] = 9;
+                        packet[18] = static_cast<unsigned long>(list->Programs[second] | 0x15000000) << 32;
+                        packet[19] = 0;
+                        vifPtr = packet + 22;
+                        end = packet + 20;
+                        if (mQueued[hits[j]].Index != lightMap) {
+                            gfxMan->SetTexture(mQueued[hits[j]].Index, 1);
+                            lightMap = mQueued[hits[j]].Index;
+                        }
+                        gfxMan->AddDMAToWorld(packet, end, true);
+                    }
+                    list->NumPatches--;
+                    if (entry == list->Patches) {
+                        list->Patches = entry->Next;
+                    } else {
+                        previous->Next = entry->Next;
+                    }
+                } else {
+                    previous = entry;
+                }
+            }
+        }
+    }
+    tPatchList* list = &mLists[3];
+    if (list->NumPatches) {
+        setCommand(gfxMan, list->Command);
+        previous = 0;
+        for (entry = list->Patches; entry; entry = entry->Next) {
+            numHits = 0;
+            for (j = 0; j < mNumQueued; j++) {
+                if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
+                                         mQueued[j].First) != 1) {
+                    hits[numHits++] = j;
+                }
+            }
+            if (numHits > 0) {
+                program = entry->Flag + 1;
+                if (entry->Cache != texture) {
+                    gfxMan->SetTexture(entry->Cache, 0);
+                    texture = entry->Cache;
+                }
+                if (entry->Cache2 != lightMap) {
+                    gfxMan->SetTexture(entry->Cache2, 1);
+                    lightMap = entry->Cache2;
+                }
+                packet = vifPtr;
+                    packet[0] = 0x10000002;
+                packet[1] = 0;
+                packet[2] = 0;
+                packet[3] = 0x6C16800000000000;
+                vifPtr = packet + 4;
+                writeLods(packet, 4, entry);
+                writePatch(packet, 6, entry, list, program);
+                vifPtr = packet + 20;
+                end = packet + 18;
+                gfxMan->func_001E91E8(1, 1);
+                gfxMan->AddDMAToWorld(packet, end, false);
+                gfxMan->func_001E91E8(2, 1);
+                int second = entry->Flag + 2;
+                for (j = 0; j < numHits; j++) {
+                    packet = vifPtr;
+                            packet[0] = 0x1000000A;
+                    packet[1] = 0;
+                    packet[2] = 0;
+                    packet[3] = 0x6C05800000000000;
+                    vifPtr = packet + 4;
+                    writeLods(packet, 4, entry);
+                    const tQueuedEntry* queued = &mQueued[hits[j]];
+                    writeQueuedMatrix(packet, 6, queued);
+                    packet[14] = 0x1000000000000000;
+                    packet[15] = 0x5000000200000000;
+                    packet[16] = 0x1000000000008001;
+                    packet[17] = 0xE;
+                    packet[18] = 5;
+                    packet[19] = 9;
+                    packet[20] = static_cast<unsigned long>(list->Programs[second] | 0x15000000) << 32;
+                    packet[21] = 0x1000000000000000;
+                    vifPtr = packet + 24;
+                    unsigned long* end = packet + 22;
+                    if (mQueued[hits[j]].Index != lightMap) {
+                        gfxMan->SetTexture(mQueued[hits[j]].Index, 1);
+                        lightMap = mQueued[hits[j]].Index;
+                    }
+                    gfxMan->AddDMAToWorld(packet, end, true);
+                }
+                list->NumPatches--;
+                if (entry == list->Patches) {
+                    list->Patches = entry->Next;
+                } else {
+                    previous->Next = entry->Next;
+                }
+            } else {
+                previous = entry;
+            }
+        }
+    }
+    gfxMan->SetTexture(-1, 0);
+    gfxMan->SetTexture(-1, 1);
+    gfxMan->func_001E9478(0, 2, 0.08f);
+    gfxMan->func_001E9338(0, 1);
+    setCommand(gfxMan, 0);
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB150__13cPS2BezierMan);
 #ifdef SKIP_ASM
@@ -146,6 +484,94 @@ void cPS2BezierMan::func_001DB1C8()
 #endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB1E8__13cPS2BezierMan);
+#ifdef SKIP_ASM
+// Builds the constants of the patch programs, one block for each grid size (4, 6, 8 and the mixed one): the powers of
+// the parameter (func_001DB530), then the lightmap coordinates of the grid's points.
+void cPS2BezierMan::func_001DB1E8()
+{
+    if (Unknown530) {
+        delete[] Unknown530;
+        Unknown530 = 0;
+    }
+    char* block = new ("BEZIER TABLES", 0) char[0xE00];
+    Unknown530 = block;
+    float* table = reinterpret_cast<float*>(block);
+    Unknown534[0] = reinterpret_cast<unsigned int>(block);
+    block += 0x220;
+    Unknown534[1] = reinterpret_cast<unsigned int>(block);
+    block += 0x360;
+    Unknown534[2] = reinterpret_cast<unsigned int>(block);
+    block += 0x520;
+    Unknown534[3] = reinterpret_cast<unsigned int>(block);
+    float* p;
+    float step;
+    float s;
+    int i;
+    func_001DB530(table);
+    p = table;
+    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 3.0f);
+    s = 0.0f;
+    for (i = 0; i < 4; i++) {
+        float t = 0.0f;
+        for (int j = 0; j < 4; j++) {
+            *p++ = s;
+            *p++ = t;
+            *p++ = 1.0f;
+            *p++ = 1.0f;
+            t += step;
+        }
+        s += step;
+    }
+    table = reinterpret_cast<float*>(Unknown534[1]);
+    func_001DB530(table);
+    p = table;
+    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 5.0f);
+    s = 0.0f;
+    for (i = 0; i < 6; i++) {
+        float t = 0.0f;
+        for (int j = 0; j < 6; j++) {
+            *p++ = s;
+            *p++ = t;
+            *p++ = 1.0f;
+            *p++ = 1.0f;
+            t += step;
+        }
+        s += step;
+    }
+    table = reinterpret_cast<float*>(Unknown534[2]);
+    func_001DB530(table);
+    p = table;
+    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
+    s = 0.0f;
+    for (i = 0; i < 8; i++) {
+        float t = 0.0f;
+        for (int j = 0; j < 8; j++) {
+            *p++ = s;
+            *p++ = t;
+            *p++ = 1.0f;
+            *p++ = 1.0f;
+            t += step;
+        }
+        s += step;
+    }
+    table = reinterpret_cast<float*>(Unknown534[3]);
+    func_001DB530(table);
+    p = table;
+    step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
+    s = step;
+    for (i = 0; i < 6; i++) {
+        float t = step;
+        for (int j = 0; j < 6; j++) {
+            *p++ = s;
+            *p++ = t;
+            *p++ = 1.0f;
+            *p++ = 1.0f;
+            t += step;
+        }
+        s += step;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB4F8__13cPS2BezierMan);
 #ifdef SKIP_ASM

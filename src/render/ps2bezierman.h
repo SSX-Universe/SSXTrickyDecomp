@@ -81,6 +81,14 @@ struct tPatchEntry {
     /* 0x14 */ tPatchEntry* Next;
 };
 
+// A list with what draws it (descriptive names).
+struct tPatchList {
+    /* 0x0 */ int NumPatches;
+    /* 0x4 */ tPatchEntry* Patches;
+    /* 0x8 */ int Command; // the draw state manager's: it calls one of the constants chains
+    /* 0xC */ const unsigned int* Programs; // the VU1 addresses its passes start
+};
+
 // The PS2 patch renderer. Only the members used by decompiled code are declared.
 class cPS2BezierMan : public cBezierMan {
 public:
@@ -111,6 +119,7 @@ public:
     void func_001DB1E8();
     void func_001DB4F8();
     void func_001DB530(float*& table);
+    void func_001DA5C8(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
 
     /* 0x004 */ char Unknown04[0xC];
     /* 0x010 */ float mNearLODcm;
@@ -134,6 +143,7 @@ public:
     /* 0x560 */ tPatchEntry* m8x8Patches;
     /* 0x564 */ int mNumMixedPatches;
     /* 0x568 */ tPatchEntry* mMixedPatches;
+    /* 0x56C */ tPatchList mLists[4]; // descriptive name: the lists above in the order of drawing, set by DrawPatches
 };
 
 #endif /* RENDER_PS2BEZIERMAN_H */
