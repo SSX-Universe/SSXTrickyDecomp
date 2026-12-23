@@ -675,6 +675,7 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
     Unknown020 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240 * 0.5f, 0.0f);
     Unknown030 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240, 0.0f);
 
+    // The four rows of the texture. Written in place, the top one costs the match (89.9%).
     float top = 0.0f;
     float bottom = (Unknown240 + Unknown248) / Unknown250;
     float lower = bottom - Unknown248 / Unknown250;

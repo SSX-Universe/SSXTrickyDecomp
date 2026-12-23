@@ -76,6 +76,7 @@ class cAIPath : public cPath {
 public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* p, int id, int size);
+    t4Vector getResetPos(float& dist) const; // SSX 3 name
 
     t4Vector getResetPos(float& dist) const; // SSX 3 names
     int getPathAttributes() const;

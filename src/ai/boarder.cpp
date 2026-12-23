@@ -14,6 +14,9 @@
 #include "camera/camera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
+#include "_Unknown/tu_00259030.h"
+#include "intersect/worldline.h"
+#include "object/objunknown346488.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 static tRGB BoarderMagenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four
@@ -780,6 +783,146 @@ void* func_00119218(void* object)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00119220__8cBoarderfi);
+#ifdef SKIP_ASM
+// Descriptive name: another rider near the place this one is put at, and the plane along his way. Size 0x30.
+struct tNearRider {
+    /* 0x00 */ cBoarder* Rider;
+    /* 0x10 */ t4Vector Side; // to the side of his way, in the ground plane
+    /* 0x20 */ float Distance;
+    /* 0x24 */ int IsPassed; // whether the place was moved away from him already
+    /* 0x28 */ float Gap; // how far the place is from his way, to one side or the other
+    /* 0x2C */ int Direction; // to which side the place was moved
+};
+
+// Puts the rider at his place on the AI path, height above the ground and in the path's direction. With avoid, beside the
+// riders within 1,000 units: 200 to the side of each one's way.
+void cBoarder::func_00119220(float height, int avoid)
+{
+    Unknown350 = Unknown57A4->getResetPos(Unknown344);
+    t4Vector direction = Unknown57A4->func_00197738(Unknown344);
+    float heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
+    if (avoid) {
+        tNearRider riders[6];
+        int count = 0;
+        // The match needs the roster read once before the loop; it falls to 98.4% with D_0032B390.Roster.Count in place.
+        tAIUnknownRoster* roster = D_0032B390.getRoster();
+        for (int i = 0; i < roster->Count; i++) {
+            cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
+            if (other != this && ~(other->Unknown140 - Unknown350) < 1000.0f) {
+                riders[count].Rider = other;
+                riders[count].IsPassed = 0;
+                count++;
+            }
+        }
+        if (count) {
+            for (int i = 0; i < count; i++) {
+                cBoarder* other = riders[i].Rider;
+                t4Vector way = !other->Unknown150;
+                t4Vector across = way % t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+                t4Vector side = !across;
+                riders[i].Side = side;
+                riders[i].Distance = -(other->Unknown140 * side);
+            }
+            t4Vector offset(0.0f, 0.0f, 0.0f, 0.0f);
+            int isMoved = 0;
+            int last = -1;
+            while (true) {
+                float nearest = 200.0f;
+                int index = -1;
+                for (int i = 0; i < count; i++) {
+                    if (!riders[i].IsPassed) {
+                        float gap = (Unknown350 + offset) * riders[i].Side + riders[i].Distance;
+                        if (EA::Math::fAbs(gap) < 199.0f && EA::Math::fAbs(gap) < nearest) {
+                            riders[i].Gap = gap;
+                            nearest = EA::Math::fAbs(gap);
+                            index = i;
+                        }
+                    }
+                }
+                if (index < 0) {
+                    break;
+                }
+                int away = 1;
+                for (int i = 0; i < count; i++) {
+                    if (riders[i].IsPassed) {
+                        float agreement;
+                        if ((riders[index].Gap >= 0.0f && away > 0) || (riders[index].Gap < 0.0f && away < 0)) {
+                            if (riders[i].Direction > 0) {
+                                agreement = riders[i].Side * riders[index].Side;
+                            } else {
+                                agreement = (-1.0f * riders[i].Side) * riders[index].Side;
+                            }
+                        } else {
+                            if (riders[i].Direction > 0) {
+                                agreement = riders[i].Side * (-1.0f * riders[index].Side);
+                            } else {
+                                agreement = (-1.0f * riders[i].Side) * (-1.0f * riders[index].Side);
+                            }
+                        }
+                        if (agreement <= 0.0f) {
+                            away = -1;
+                        }
+                    }
+                }
+                float amount;
+                if (riders[index].Gap >= 0.0f) {
+                    if (away > 0) {
+                        riders[index].Direction = 1;
+                        amount = 200.0f - riders[index].Gap;
+                    } else {
+                        riders[index].Direction = -1;
+                        amount = -(riders[index].Gap + 200.0f);
+                    }
+                } else {
+                    if (away > 0) {
+                        riders[index].Direction = -1;
+                        amount = -(riders[index].Gap + 200.0f);
+                    } else {
+                        riders[index].Direction = 1;
+                        amount = 200.0f - riders[index].Gap;
+                    }
+                }
+                last = index;
+                isMoved = 1;
+                offset += amount * riders[last].Side;
+                riders[last].IsPassed = 1;
+            }
+            if (isMoved) {
+                bool isBlocked = false;
+                if (~offset > 800.0f) {
+                    isBlocked = true;
+                }
+                t4Vector up(0.0f, 0.0f, height, 0.0f);
+                tIntersectInfo info;
+                cWorldLine line(Unknown350 + up, Unknown350 + up + offset, 0.5f, kIntPrecision_Med);
+                if (func_0025AFF8(&D_00346488, &line, &info, 0) >= 0.0f) {
+                    isBlocked = true;
+                }
+                if (!isBlocked) {
+                    t4Vector way = !riders[last].Rider->Unknown150;
+                    if (way * direction > 0.866f) {
+                        direction = way;
+                        heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
+                    }
+                    Unknown350 += offset;
+                } else {
+                    func_00119D30(Unknown374 + 500.0f, height, 0);
+                }
+            }
+        }
+    }
+    direction.Vector.X *= 833.33331f;
+    direction.Vector.Y *= 833.33331f;
+    direction.Vector.Z = 0.0f;
+    if (!func_0011F430()) {
+        Unknown24 = 0.0f;
+    }
+    func_0011CAE8(Unknown350, direction, 0, heading, height);
+    if (Unknown38 >= 0) {
+        D_00337C58->Unknown730->func_00181D40(Unknown38)->Unknown10->func_00173A60();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00119BE0__8cBoarderff);
 #ifdef SKIP_ASM
@@ -1499,6 +1642,103 @@ bool cBoarder::func_0011CAC0()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011CAE8__8cBoarderRC8t4VectorT1iff);
+#ifdef SKIP_ASM
+// Puts the rider at a place, with a velocity, a heading and a height above the ground.
+void cBoarder::func_0011CAE8(const t4Vector& position, const t4Vector& velocity, int flag, float heading, float height)
+{
+    Unknown140 = position;
+    Unknown150 = velocity;
+    Unknown1C4 = 0.0f;
+    func_0011F3B8(0.0f, 0);
+    func_0011F3F8(0);
+    func_00128E20();
+    func_00128E90(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), heading);
+    Unknown1D0 = 0.0f;
+    Unknown1D4 = 0.0f;
+    Unknown1FC.clear();
+    Unknown208.clear();
+    Unknown214.clear();
+    Unknown220.clear();
+    Unknown22C.clear();
+    Unknown244.clear();
+    Unknown1F0.clear();
+    Unknown238.clear();
+    Unknown250.clear();
+    Unknown25C.clear();
+    Unknown1DC = 0;
+    Unknown268.clear();
+    Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+    Unknown274 = 0.0f;
+    Unknown278 = 0.0f;
+    Unknown27C = 0.0f;
+    Unknown280 = 0.0f;
+    if (flag) {
+        Unknown374 = Unknown378 = -1.0f;
+        Unknown3B0.Unknown14 = -1;
+        Unknown114 = 0;
+    } else {
+        t4Vector below = position;
+        t4Vector above = position;
+        above.Vector.Z += 200.0f;
+        below.Vector.Z -= height + 200.0f;
+        tIntersectInfo info;
+        cWorldLine line(below, above, 0.0f, kIntPrecision_High);
+        if (func_0025AFF8(&D_00346488, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) > 0.0f) {
+            Unknown140 = info.Ipos;
+            Unknown2A0 = info.Inorm;
+            t4Vector axis = Unknown2A0 % Unknown1A0;
+            float sine = ~axis;
+            if (sine > 0.00001f) {
+                axis /= sine;
+                if (sine > 0.99999f) {
+                    sine = 0.99999f;
+                }
+                // How far the ground leans. Written in place, the call falls to 99.3%.
+                float angle = -EA::Math::fASin(sine);
+                func_00128E90(axis, angle);
+            }
+        }
+    }
+    Unknown330 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    Unknown2C0 = Unknown2A0;
+    Unknown140.Vector.Z += height;
+    Unknown57B0.func_00123AB8();
+    if (!flag) {
+        Unknown46C0.func_0015EE30();
+    }
+    Unknown1B4 = Unknown464->Unknown40;
+    Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
+    Unknown46C0.setUnknown014(Unknown1B4);
+    if (flag) {
+        func_0011F610(4);
+        func_0011F608(1);
+    } else if (height > 0.0f) {
+        func_0011F610(1);
+        func_0011F608(13);
+        Unknown46C0.func_0015FCF8(0x223, 0, 5);
+        Unknown57B0.func_00123B10();
+        Unknown1E8 = 3;
+    } else {
+        func_00128AE8();
+        func_0011F610(2);
+        func_0011F608(3);
+    }
+    func_00126748();
+    if (Unknown304) {
+        Unknown5820.func_00155AA8();
+        Unknown304 = 0;
+    } else {
+        func_0011B018(Unknown5820.func_00155AA8());
+    }
+    Unknown5AE0->cBoarderRender::Unknown020.clear();
+    Unknown5AE0->cPrewindControlState::Unknown08 = 0;
+    Unknown5AE0->cBoarderRender::Unknown200.clear();
+    func_00122D70();
+    if (flag && Unknown79C.Unknown3F14) {
+        func_00129628();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011CFF0__8cBoarderf);
 #ifdef SKIP_ASM
