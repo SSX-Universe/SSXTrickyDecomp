@@ -217,7 +217,7 @@ public:
 struct tResultsRider {
     /* 0x00 */ int Unknown00; // the player slot
     /* 0x04 */ int Unknown04; // the first text group (column)
-    /* 0x08 */ unsigned short Unknown08[0x37];
+    /* 0x08 */ char Unknown08[0x6E]; // a trick's name, from gGenTrickName
 };
 
 extern const unsigned short* D_003384B0[3];

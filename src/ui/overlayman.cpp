@@ -3002,7 +3002,7 @@ void cRaceResultsOverlay::func_001B0BB8()
     }
     for (i = 0; i < roster->Count; i++) {
         const tAIUnknown3294& stats = D_0032B390.Unknown3264.Unknown30[roster->Entries[D_0032B390.func_00166598(i)].Index];
-        gGenTrickName(reinterpret_cast<char*>(D_003382D0[i].Unknown08), &stats.Unknown74);
+        gGenTrickName(D_003382D0[i].Unknown08, &stats.Unknown74);
     }
     cResultsOverlay::Unknown08 = roster->Count * 3;
     func_001BFB10(appText(0xE56));
