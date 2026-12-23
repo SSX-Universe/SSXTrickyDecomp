@@ -905,6 +905,7 @@ public:
 class cAIUnknown30 {
 public:
     ~cAIUnknown30();
+    void func_0014FE68(cBroadPhaseBox* box); // sorts a box again after it moved
     int func_0014FA70(cBroadPhaseBox* box); // adds a node's box to the list (returns its index)
     void func_0014FB38(cBroadPhaseBox* box); // removes it
     void func_0014FE18();

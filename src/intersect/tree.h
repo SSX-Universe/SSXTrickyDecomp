@@ -11,6 +11,7 @@ class cBoarderSphereTree;
 class SphereTree {
 public:
     float GetRadius() const;
+    void func_00239D18(const t4Vector& offset); // SSX 3's MoveOffset
     void TransformRel(const t4Matrix& matrix);
     bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm);
     bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm);

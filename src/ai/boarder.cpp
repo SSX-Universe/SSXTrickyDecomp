@@ -307,7 +307,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     Unknown57B0.func_00123F30(data);
     Unknown5820.func_001579A8(data);
     tAIUnknownCell& cell = Unknown430;
-    cell.Unknown00 = func_00260CB8(&D_00346488, cell.Unknown10, cell.Unknown12, cell.Unknown14);
+    cell.Unknown00 = func_00260CB8(&D_00346488.Resolver, cell.Unknown10, cell.Unknown12, cell.Unknown14);
     func_00109690(static_cast<cAirMotion*>(this), data);
     func_0010AF00(static_cast<cGroundMotion*>(this), data);
     func_0010C088(static_cast<cRailSlideMotion*>(this), data);
@@ -1354,12 +1354,12 @@ INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 // 65.5%, see doc/problematic_functions.md
 void cBoarder::func_0011D438()
 {
-    cAIUnknownRefTable* table = D_00346488.Table;
+    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
     int x = EA::Math::floatToInt((Unknown140.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
     int y = EA::Math::floatToInt((Unknown140.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
     x = x < 0 ? 0 : x <? table->Unknown2C - 1;
-    y = y < 0 ? 0 : y <? D_00346488.Table->Unknown30 - 1;
-    Unknown16C = y * D_00346488.Table->Unknown2C + x;
+    y = y < 0 ? 0 : y <? D_00346488.Resolver.Table->Unknown30 - 1;
+    Unknown16C = y * D_00346488.Resolver.Table->Unknown2C + x;
 }
 #endif
 

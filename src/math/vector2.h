@@ -9,6 +9,17 @@ struct t2Vector {
         Vector.X = ix;
         Vector.Y = iy;
     }
+    // SSX 3's operators.
+    t2Vector operator+(const t2Vector& v) const { return t2Vector(Vector.X + v.Vector.X, Vector.Y + v.Vector.Y); }
+    t2Vector operator-(const t2Vector& v) const { return t2Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y); }
+    t2Vector operator-() const { return t2Vector(-Vector.X, -Vector.Y); }
+    t2Vector operator*(float scale) const { return t2Vector(Vector.X * scale, Vector.Y * scale); }
+    t2Vector& operator+=(const t2Vector& v)
+    {
+        Vector.X += v.Vector.X;
+        Vector.Y += v.Vector.Y;
+        return *this;
+    }
 
     union {
         /* 0x0 */ struct {

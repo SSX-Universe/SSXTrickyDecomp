@@ -41,6 +41,7 @@ public:
 // members start at 0x50.
 class cWorldBoarder : public cWorldIntersectType {
 public:
+    cWorldBoarder(cBoarderSphereTree* tree, bool isLow); // SSX 3's cWorldRider constructor
     virtual void Transform(const t4Matrix& matrix, float scale);
     virtual void UnTransform();
     virtual float GetIdealParam() const;

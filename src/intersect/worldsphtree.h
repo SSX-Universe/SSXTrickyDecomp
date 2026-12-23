@@ -8,6 +8,7 @@
 // 0x60, SSX 3 a pointer). Only what decompiled code uses is declared.
 class cWorldSphTree : public cWorldIntersectType {
 public:
+    cWorldSphTree(bxSphereTree* tree, bool localize);
     virtual void Transform(const t4Matrix& matrix, float scale);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
