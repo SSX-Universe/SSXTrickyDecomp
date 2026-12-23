@@ -13,7 +13,7 @@ cFogObjMan::~cFogObjMan()
 
 INCLUDE_ASM("render/fogman", func_001C9BA8__10cFogObjMan);
 #ifdef SKIP_ASM
-// 82%, see doc/problematic_functions.md
+// 94.5%, see doc/problematic_functions.md
 void cFogObjMan::func_001C9BA8()
 {
     for (int i = 0x3F; i >= 0; i--) {

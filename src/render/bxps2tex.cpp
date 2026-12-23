@@ -970,7 +970,7 @@ void cPS2DrawStateMan::func_001C4638(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4650__16cPS2DrawStateManPC8t4Matrix);
 #ifdef SKIP_ASM
-// SSX 3's bxps2deferman.cpp has this pair.
+// Descriptive names: isSameVector and isSameMatrix. SSX 3's bxps2deferman.cpp has this pair.
 static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 {
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z && a.Vector.W == b.Vector.W;

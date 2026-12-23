@@ -160,6 +160,8 @@ tMIR cBoolMenuItem::input()
     and `~`, the length). EA hand-written VU0 code, user-approved on SSX 3's terms.
   - Also allowed: `src/math/matrix.h`'s operators for `t4Matrix` (`*`, `*=`, `translate` and matrix * vector). EA hand-written
     VU0 code, user-approved on SSX 3's terms.
+  - Also allowed: `src/math/vu0micro.h`'s helpers (the box clip microprogram at 0x320 and the graphics manager's projections).
+    EA hand-written VU0 code, user-approved on SSX 3's terms.
 - Use C++ casts in new code: `static_cast` between related classes, `reinterpret_cast` for pointer/integer
   reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long

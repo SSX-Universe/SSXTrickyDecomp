@@ -169,7 +169,7 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
+// 97.2%, see doc/problematic_functions.md
 // Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
 // and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
 // dither, clear colour, brightness, display format and mode.
@@ -1301,7 +1301,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DFF88);
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 78.7%, see doc/problematic_functions.md
+// 90.8%, see doc/problematic_functions.md
 // The display mode table (Tricky has one mode; SSX 3's has eight).
 extern tDisplayMode modes[];
 
@@ -1944,7 +1944,7 @@ void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 
 INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
+// 98.6%, see doc/problematic_functions.md
 void cPS2GraphicsMan::RunDmaKickThread()
 {
     for (;;) {
@@ -2204,7 +2204,7 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
 
 INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1P8t2Vector);
 #ifdef SKIP_ASM
-// 88.7%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 // Packs each strip's two rows of vertices, colours and UVs, interleaved, into the buffer not in use, or into both the
 // first time.
 void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
