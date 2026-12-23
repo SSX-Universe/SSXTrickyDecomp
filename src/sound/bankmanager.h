@@ -36,6 +36,9 @@ public:
     void OnBeginAsyncLoad();
     void SyncLoad(char* Filename, int mainMemFlag);
     void OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int dataSize);
+    // SSX 3's PSP names; inline.
+    int GetStatus() { return mBankStatus; }
+    int Handle() { return mBankHandle; }
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;
@@ -83,7 +86,7 @@ public:
     int BANK_Handle(int Bank)
     {
         if (BANK_Used(Bank)) {
-            return mBank[Bank].mBankHandle;
+            return mBank[Bank].Handle();
         }
         return -1;
     }

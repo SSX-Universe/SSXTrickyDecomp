@@ -351,7 +351,6 @@ void cMidiSys::MIDI_Open(int bank, char* data)
 
 INCLUDE_ASM("sound/midisys", MIDI_Play__8cMidiSys);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 // Plays the level's MIDI file, tracks it, and queues its echoes.
 int cMidiSys::MIDI_Play()
 {
