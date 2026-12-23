@@ -2,9 +2,10 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_0019C910.h"
 #include "bx/appman.h"
-#include "font_libc.h"
+#include "gamesock_libc.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include <stdarg.h>
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0019C910", linkFont__5cFontPCcii);

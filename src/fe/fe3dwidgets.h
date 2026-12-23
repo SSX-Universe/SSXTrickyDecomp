@@ -2,6 +2,7 @@
 #define FE_FE3DWIDGETS_H
 
 #include "fe/fe3dstate.h"
+#include "_Unknown/tu_0019C910.h"
 
 // Inline functions have out-of-line copies in fe/fe3dwidgets (#pragma implementation in the .cpp).
 #pragma interface
@@ -10,12 +11,8 @@
 // widgets' own members is named anywhere, so the members and the accessors are placeholders named after their
 // offsets or addresses. Every virtual a widget overrides takes the base slot's name (cFE3DWidget's).
 
-// A font or text style the widgets measure with (descriptive name). Only the int at 0xC, the line height by its use,
-// is known.
-class tFE3DFont {
-public:
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Unknown0C;
+// The front end's name for the fonts, which are cFonts (tFE3DFont comes from its functions' parameter types here).
+class tFE3DFont : public cFont {
 };
 
 // A widget that scrolls a line of text (what the list shows). A list of slot numbers sits at 0x110 and the

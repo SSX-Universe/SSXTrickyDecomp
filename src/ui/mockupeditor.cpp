@@ -2,16 +2,14 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "bx/appman.h"
+#include "fe/fe3dwidgets.h"
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "string.h"
 #include "ui/overlayman_callees.h"
 
-class tFE3DFont;
-
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the width of a text
-void func_0019D3F0(tFE3DFont* font, const char* text, float scale, float x, float y, ...); // draws a text
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
 
@@ -155,7 +153,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
             offset = -(width * 0.5f);
             break;
         }
-        func_0019D3F0(Font, text, Scale, X + offset, Y);
+        Font->func_0019D3F0(Scale, X + offset, Y, text);
     }
 }
 #endif
@@ -361,7 +359,8 @@ void cUnknown1D42F0::func_001D4338()
 {
     if (Count > 0 && Visible) {
         D_00337FE8.Colour.A = 1.0f;
-        func_0019D3F0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60), "PRESS START TO EXIT MOCKUP EDITOR", 0.82f, 18.0f, 445.0f);
+        reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)
+            ->func_0019D3F0(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
                 Items[i].func_001D3C00(1);
