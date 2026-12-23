@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
-#include "camera/camera.h"
+#include "camera/camdirector.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", __11CamDirectorPCc);

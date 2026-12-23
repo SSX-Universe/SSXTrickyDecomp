@@ -94,8 +94,8 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         }
         if (Unknown11C->Unknown0FC && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
             Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
-            cAIUnknown3CF8* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8;
-            t4Matrix* bones = set ? set->Unknown4 : 0;
+            cUnknown205018* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8[0];
+            t4Matrix* bones = set ? set->Unknown04 : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Unknown11C->Unknown02C] * direction;
             pitch += EA::Math::fATan2(direction.Vector.Z, EA::Math::fSqrt(direction.Vector.X * direction.Vector.X +
@@ -132,8 +132,8 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         }
         if (Unknown11C->Unknown0D8 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
             Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
-            cAIUnknown3CF8* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8;
-            t4Matrix* bones = set ? set->Unknown4 : 0;
+            cUnknown205018* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8[0];
+            t4Matrix* bones = set ? set->Unknown04 : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Unknown11C->Unknown02C] * direction;
             yaw -= EA::Math::fATan2(direction.Vector.X, direction.Vector.Y);
@@ -162,8 +162,8 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         if (Unknown11C->Unknown028 && targets[Unknown11C->Unknown004].Boarder) {
             cBoarder* boarder = targets[Unknown11C->Unknown004].Boarder;
             if (Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
-                cAIUnknown3CF8* set = boarder->Unknown79C.Unknown3CF8;
-                t4Matrix* bones = set ? set->Unknown4 : 0;
+                cUnknown205018* set = boarder->Unknown79C.Unknown3CF8[0];
+                t4Matrix* bones = set ? set->Unknown04 : 0;
                 offset += asVector3(bones[Unknown11C->Unknown02C].getOffset());
                 offset -= targets[Unknown11C->Unknown004].Position;
             } else if (Unknown11C->Unknown02C == -1) {
@@ -171,8 +171,8 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
                               static_cast<const t4Vector&>(boarder->Unknown4A60.getOffset())) -
                           targets[Unknown11C->Unknown004].Position;
             } else {
-                cAIUnknown3CF8* set = boarder->Unknown79C.Unknown3CFC;
-                t4Matrix* bones = set ? set->Unknown4 : 0;
+                cUnknown205018* set = boarder->Unknown79C.Unknown3CF8[1];
+                t4Matrix* bones = set ? set->Unknown04 : 0;
                 offset += asVector3(bones->getOffset());
                 offset -= targets[Unknown11C->Unknown004].Position;
             }
