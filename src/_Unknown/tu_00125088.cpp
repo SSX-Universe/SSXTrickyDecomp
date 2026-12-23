@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "bx/appman.h"
-#include "_Unknown/tu_00259030.h"
+#include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldboarder.h"
 #include "object/objunknown346488.h"
 #include "object/railmannode.h"
@@ -92,7 +92,7 @@ void cBoarder::func_00125088()
         case 0x101:
         case 0x102:
         case 0x103:
-            if (inst->UnknownEC->Unknown0C == -1) {
+            if (inst->UnknownEC->SurfaceType == -1) {
                 tIntersectInfo info;
                 cWorldBoarder test(&Unknown470, true);
                 float depth = node->func_0013AAD0(&test, &info);

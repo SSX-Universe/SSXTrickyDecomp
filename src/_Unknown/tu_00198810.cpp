@@ -343,15 +343,6 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-#ifdef SKIP_ASM
-// Descriptive name: the first three components of a vector. The same helper as in sound/bxaudio; w02 moves it to
-// math/vector.h.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-#endif
-
 INCLUDE_ASM("_Unknown/tu_00198810", func_0013B760__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.

@@ -280,9 +280,9 @@ void cGroundMotion::resolve()
         rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
         func_00128E90(Unknown2A0, rate);
     }
-    Unknown470.Unknown24 = D_0031D300;
+    Unknown470.sphMask = D_0031D300;
     int hit = func_00126250();
-    Unknown470.Unknown24 = 0xFFFFFFFF;
+    Unknown470.sphMask = 0xFFFFFFFF;
     int onGround = func_00128AE8();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.

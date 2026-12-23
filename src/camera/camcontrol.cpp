@@ -5,6 +5,7 @@
 #include "ui/overlayman.h"
 #include "util/menu.h"
 #include "stdio.h"
+#include "_Unknown/tu_00150E38.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -190,7 +191,7 @@ void func_001785C0(int on, int player)
         if (player >= ai->getNumPlayers() + ai->Unknown84) {
             player = 0;
         }
-        func_00178A28(0.0f, 0.0f, 10.0f, 1.0f, ai->Unknown8C[player]->Unknown0->Unknown460, 0);
+        func_00178A28(0.0f, 0.0f, 10.0f, 1.0f, ai->Unknown8C[player]->Unknown460, 0);
         func_001786D0(7);
     }
 }

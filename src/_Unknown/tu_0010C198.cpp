@@ -94,10 +94,10 @@ void cWipeOutMotion::resolve()
         if (sine < 0.1f && ~Unknown150 < slow && EA::Math::fAbs(Unknown180 * Unknown2A0) > 0.9f && func_00128AE8()) {
             func_0010F178();
         } else {
-            Unknown470.Unknown24 = D_0031D310;
+            Unknown470.sphMask = D_0031D310;
             func_00125088();
             func_00126250();
-            Unknown470.Unknown24 = 0xFFFFFFFF;
+            Unknown470.sphMask = 0xFFFFFFFF;
         }
         return;
     }
@@ -311,7 +311,7 @@ extern int D_0031D314; // the spheres to test while he lies
 // Moves the body out of the ground and off the instances it hits.
 void cWipeOutMotion::func_0010E190(float time, tIntersectInfo* result)
 {
-    Unknown470.setUnknown24(D_0031D314);
+    Unknown470.setSphMask(D_0031D314);
     result->HitType = tUnknown2E0_3;
     tIntersectInfo info;
     cWorldBoarder world(&Unknown470, false);
@@ -399,7 +399,7 @@ void cWipeOutMotion::func_0010E190(float time, tIntersectInfo* result)
             break;
         }
     }
-    Unknown470.Unknown24 = 0xFFFFFFFF;
+    Unknown470.sphMask = 0xFFFFFFFF;
 }
 #endif
 
@@ -467,7 +467,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_0010F178__14cWipeOutMotion);
 void cWipeOutMotion::func_0010F178()
 {
     const float limit = 0.70710677f;
-    t4Vector pivot(Unknown79C.Unknown24[Unknown79C.Unknown3D3C].getUnknown108(), 0.0f);
+    t4Vector pivot(Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108(), 0.0f);
     t4Vector before = Unknown170.xform(pivot);
     t4Vector ahead = !(Unknown360 - Unknown140);
     float side = Unknown1A0 * ahead;
@@ -635,7 +635,7 @@ bool cWipeOutMotion::func_0010FD58()
 {
     tIntersectInfo info;
     t4Vector reach = 400.0f * Unknown2A0;
-    t4Vector offset = Unknown170.xform(t4Vector(Unknown79C.Unknown24[Unknown79C.Unknown3D3C].getUnknown108(), 0.0f));
+    t4Vector offset = Unknown170.xform(t4Vector(Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108(), 0.0f));
     t4Vector centre = Unknown140 + offset - offset * Unknown2A0 * Unknown2A0;
     cWorldLine line(centre - reach, centre + reach, 0.5f, kIntPrecision_Med);
     if (func_0025AFF8(&D_00346488, &line, &info, 0) < 0.0f) {
@@ -705,10 +705,10 @@ void cWipeOutRecoverMotion::resolve()
     rotation.prerotateto(rotation.xform(ahead), facing);
     Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
     func_00129008();
-    Unknown470.Unknown24 = D_0031D310;
+    Unknown470.sphMask = D_0031D310;
     func_00125088();
     func_00126250();
-    Unknown470.Unknown24 = 0xFFFFFFFF;
+    Unknown470.sphMask = 0xFFFFFFFF;
 }
 #endif
 

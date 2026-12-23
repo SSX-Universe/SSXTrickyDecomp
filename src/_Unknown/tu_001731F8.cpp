@@ -37,12 +37,6 @@ static inline t3Vector divided(const t3Vector& v, float scale)
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 
-// Descriptive name: the x, y and z of a t4Vector.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-
 // Every component times scale, a real function in retail.
 t3Vector func_00102F80(const t3Vector& v, float scale);
 

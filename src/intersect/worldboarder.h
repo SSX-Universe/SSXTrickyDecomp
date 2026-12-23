@@ -19,6 +19,7 @@ public:
     cBoarderSphereTree();
     cBoarderSphereTree(const cBoarderSphereTree& other);
     ~cBoarderSphereTree();
+    void setSphMask(unsigned int mask) { sphMask = mask; }
     cBoarderSphereTree& operator=(const cBoarderSphereTree& other);
     void func_00236050(float size);
     void func_00236128(t4Matrix* bones);

@@ -37,7 +37,7 @@ void cBXAudio::func_002356F0(int line)
 
 INCLUDE_ASM("_Unknown/tu_002356A0", func_00235710__8cBXAudio);
 #ifdef SKIP_ASM
-int cBXAudio::func_00235710()
+bool cBXAudio::func_00235710()
 {
     if (!Unknown6E64) {
         return 1;

@@ -20,7 +20,7 @@ void func_00200390(cObjUnknown346488* obj)
     graphics->func_001E9478(0, 2, 0.01f);
     graphics->func_001E9418(3);
     for (int i = 0; i < 128; i++) {
-        D_0031D938[i].Unknown8 = 0;
+        D_0031D938[i].Unknown8 = kUVScrollNotDrawn;
     }
     for (int i = 0; i < 0xA2; i++) {
         tPS2TGroup* group = obj->Unknown3C.func_0025ECB8(i);

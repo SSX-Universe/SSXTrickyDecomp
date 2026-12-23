@@ -152,7 +152,7 @@ void cBoarder::func_00127918(float x, float y)
     if (Unknown46C0.func_0015EEC0(1) == 0x15) {
         return;
     }
-    int index = Unknown79C.Unknown3D3C;
+    int index = Unknown79C.Unknown3D3C[0];
     Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
                                 Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
                                 Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |
@@ -177,7 +177,7 @@ INCLUDE_ASM("_Unknown/tu_00127298", func_00127D08__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00127D08()
 {
-    int index = Unknown79C.Unknown3D3C;
+    int index = Unknown79C.Unknown3D3C[0];
     unsigned int mask = Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
                         Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) | Unknown79C.getMask(index, 8);
     if (Unknown46C0.func_0015EEC0(1) == 8) {
@@ -196,7 +196,7 @@ void cBoarder::func_00127E80()
         if (Unknown46C0.func_0015EEC0(1) == 8 &&
             (Unknown46C0.func_0015FDD0(0) == 0x1FF || Unknown46C0.func_0015FDD0(0) == 0x2EF)) {
             if (D_00337C58->Unknown730->Unknown1C->Tick - Unknown30 < 360) {
-                int index = Unknown79C.Unknown3D3C;
+                int index = Unknown79C.Unknown3D3C[0];
                 Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
                                         Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
                                         Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |
@@ -220,7 +220,7 @@ void cBoarder::func_00128150()
     if (Unknown2C >= 0) {
         if (Unknown46C0.func_0015EEC0(1) == 8) {
             if (D_00337C58->Unknown730->Unknown1C->Tick - Unknown2C < 360) {
-                int index = Unknown79C.Unknown3D3C;
+                int index = Unknown79C.Unknown3D3C[0];
                 Unknown46C0.setGraftingMask(Unknown79C.getMask(index, 3) | Unknown79C.getMask(index, 4) | Unknown79C.getMask(index, 9) |
                                         Unknown79C.getMask(index, 10) | Unknown79C.getMask(index, 11) | Unknown79C.getMask(index, 12) |
                                         Unknown79C.getMask(index, 5) | Unknown79C.getMask(index, 6) | Unknown79C.getMask(index, 7) |

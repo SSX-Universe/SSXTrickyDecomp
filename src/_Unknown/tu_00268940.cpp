@@ -216,7 +216,7 @@ INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot7__11cFE3DWGroup);
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot6__11cFE3DWGroup);
 
-INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot28__11cFE3DWGroupPCi);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot28__11cFE3DWGroupPC14tFE3DUnknown74);
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot12__11cFE3DWGroup);
 

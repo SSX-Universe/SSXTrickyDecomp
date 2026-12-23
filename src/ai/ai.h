@@ -86,7 +86,7 @@ enum tAnimMirror {
 class cAIUnknown7C0 {
 public:
     // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
-    t3Vector getUnknown108() const { return Unknown108; }
+    t3Vector getUnknown108() const { return Unknown108[0]; }
 
     void func_00267F08();
     cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
@@ -97,9 +97,10 @@ public:
     void func_00202B00();
     // Descriptive name.
     int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
+    t3Vector getMiddle() const { return Unknown108[0]; } // descriptive name
 
     /* 0x000 */ t3Vector Unknown000[22]; // the joints' angles
-    /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions
+    /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions; the first is the middle of the rider's turns
     /* 0x210 */ float Unknown210[30];    // the morph targets' weights
     /* 0x288 */ int Unknown288;          // set once the weights are filled
     /* 0x28C */ int Unknown28C; // the count of the animations
@@ -113,10 +114,9 @@ public:
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
     /* 0x388 */ tAnimJoint* Unknown388; // the joints; 0 for a skeleton with weights only
     /* 0x38C */ int Unknown38C;         // how many joints or weights there are
-    /* 0x390 */ int Unknown390;
+    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cAIUnknown46C0's Unknown01C
 };
 
-// What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
 // What the rider keeps at 0x79C: a pair of timers first (0x3F24 bytes, up to the next member).
 class cAIUnknown79C {
 public:
@@ -191,12 +191,8 @@ public:
     void func_00160058(cBxReplayFrame* frame);
     void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
-    void func_0015EEF8(float angle);
-    void func_0015EF48(int arg);
-    void func_0015F050();
 
     void func_0015F020();
-    void func_0015EF98(int id);
     int func_0015EEC0(int layer);
     void func_0015EEF8(float delta);
     void func_0015EF48(int value);
@@ -240,7 +236,7 @@ public:
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ int Unknown014;
     /* 0x018 */ float Unknown018;
-    /* 0x01C */ unsigned int Unknown01C;
+    /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
     /* 0x020 */ float Unknown020;
     /* 0x024 */ cBoarder* Unknown24; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
@@ -289,87 +285,6 @@ public:
 };
 
 
-// The AI's players (unnamed): each one leads to its rider, and through it to its entry of the table.
-class cAIUnknownPlayer {
-public:
-    /* 0x0 */ cBoarder* Unknown0;
-    /* 0x4 */ char Unknown4[0x86C];
-    /* 0x870 */ cInput* Unknown870;
-};
-
-// The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
-class cAI : public cBxObjNode, public cAIState {
-public:
-    void func_001128B8();
-    cAI(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cAI();
-    virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
-    virtual void setAIState(tAIState state);
-    virtual void func_001108F0();
-    virtual void func_00110BF8();
-    virtual void func_00112550();
-    virtual void func_00110FA0();
-    virtual void func_00111108(int arg1, int arg2);
-    virtual void func_001114D0();
-    virtual void func_00111560();
-    virtual void func_00111820(int arg);
-    virtual void func_00111708();
-    virtual void func_00111738(int arg);
-    void func_00112920();
-    void forceAIState(tAIState state);
-    int func_00112848();
-    void func_00113A88();
-    void func_00113BB0();
-    void func_00113BC0();
-    void func_00113BD0();
-    void func_00113BE0();
-    cAIUnknownPlayer* func_001148E8(int arg);
-    void func_00110980();
-    int func_001109B0();
-    void func_00110A40();
-    int func_00110AB8();
-    int func_00110F28(int arg);
-    void func_001117F0();
-    bool func_001148D0();
-
-    // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
-    int getNumRiders() const { return Unknown88; }
-    int getNumPlayers() { return Unknown7C; } // PSP map; SSX 3's inline too
-
-    /* 0x24 */ cPreRaceHandler PreRaceHandler;
-    /* 0x2C */ cStartRaceHandler StartRaceHandler;
-    /* 0x30 */ cCountdownHandler CountdownHandler;
-    /* 0x34 */ cRaceHandler RaceHandler;
-    /* 0x38 */ cEndRaceHandler EndRaceHandler;
-    /* 0x48 */ cLoadLessonHandler LoadLessonHandler;
-    /* 0x4C */ cPreLessonHandler PreLessonHandler;
-    /* 0x50 */ cRestartLessonHandler RestartLessonHandler;
-    /* 0x54 */ cSelectLessonHandler SelectLessonHandler;
-    /* 0x58 */ cEndLessonHandler EndLessonHandler;
-    /* 0x5C */ cReplayEndRaceHandler ReplayEndRaceHandler;
-    /* 0x60 */ cAIStateHandler* PreviousAIStateHandler;
-    /* 0x64 */ cAIStateHandler* CurrentAIStateHandler;
-    /* 0x68 */ const char* AIStateName;
-    /* 0x6C */ void* Unknown6C[4];
-    /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
-    /* 0x80 */ int Unknown80; // the number of computer riders (func_00115100)
-    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (func_001785C0)
-    /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
-    /* 0x8C */ cAIUnknownPlayer* Unknown8C[4];
-    /* 0x9C */ cAIUnknownPlayer* Unknown9C[6];
-    /* 0xB4 */ cAIUnknownPlayer* UnknownB4[4];
-    /* 0xC4 */ cBoarder* Boarders[6]; // the riders, Unknown88 of them
-    /* 0xDC */ int UnknownDC;
-    /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ bool UnknownE4[6];
-    /* 0xFC */ cAsyncBigFile AsyncFile0;
-    /* 0x110 */ cAsyncBigFile AsyncFile1;
-    /* 0x124 */ cAsyncBdrLoad Unknown124;
-    /* 0x4F8 */ int Unknown4F8;
-    /* 0x4FC */ int Unknown4FC;
-    /* 0x500 */ int Unknown500;
-};
+#include "ai/aimanager.h"
 
 #endif /* AI_AI_H */

@@ -24,9 +24,6 @@ static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 }
 
 // Descriptive name.
-static inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vector&>(v); }
-
-// Descriptive name.
 static inline t4Matrix* getMatrices(cUnknown205018* part)
 {
     if (part) {

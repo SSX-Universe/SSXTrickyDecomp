@@ -10,6 +10,7 @@ class cFE3DState;
 class cFE3DMenu;
 class cAIUnknown72C;
 struct tRGB;
+class tFE3DUnknown74;
 
 // Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
 void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c, int value);

@@ -153,6 +153,19 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
+    // SSX 3's rotations. In line in func_00202B00 (setRotation, rotate) and func_00205E98 (setRotation, preRotate).
+    void setRotation(const t4Vector& axis, float angle);
+    void rotate(const t4Vector& axis, float angle);
+    void preRotate(const t4Vector& axis, float angle); // keeps the translation
+
+    // The translation, by value (SSX 3's; in line in cPS2GraphicsMan::RenderModel).
+    t4Vector getOffset() const
+    {
+        t4Vector offset;
+        offset.Quad = Rows[3].Quad;
+        return offset;
+    }
+
     // The first row, by value (SSX 3's name and form).
     t4Vector getXAxis() const
     {
@@ -173,19 +186,6 @@ struct __attribute__((aligned(16))) t4Matrix {
         t4Vector axis;
         axis.Quad = Rows[2].Quad;
         return axis;
-    }
-
-    // SSX 3's rotations. In line in func_00202B00 (setRotation, rotate) and func_00205E98 (setRotation, preRotate).
-    void setRotation(const t4Vector& axis, float angle);
-    void rotate(const t4Vector& axis, float angle);
-    void preRotate(const t4Vector& axis, float angle); // keeps the translation
-
-    // The translation, by value (SSX 3's; in line in cPS2GraphicsMan::RenderModel).
-    t4Vector getOffset() const
-    {
-        t4Vector offset;
-        offset.Quad = Rows[3].Quad;
-        return offset;
     }
 
     // The sum, element by element. The instructions are Tricky's own (GenerateBlendedMatrices, 0x1E7AC0, in

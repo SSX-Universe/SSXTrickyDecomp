@@ -54,6 +54,7 @@ public:
 
     // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
     int getNumRiders() const { return Unknown88; }
+    int getNumPlayers() { return Unknown7C; } // PSP map; SSX 3's inline too
 
     /* 0x24 */ cPreRaceHandler PreRaceHandler;
     /* 0x2C */ cStartRaceHandler StartRaceHandler;

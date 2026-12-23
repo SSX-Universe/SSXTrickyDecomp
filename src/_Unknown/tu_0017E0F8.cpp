@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "camera/camera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
@@ -552,7 +553,7 @@ void cGame::func_00180518()
     for (int i = 0; i < Unknown298; i++) {
         cBoarder* rider = Unknown1C->Boarders[0];
         if (i < Unknown1C->getNumPlayers()) {
-            rider = Unknown1C->Unknown8C[i] ? Unknown1C->Unknown8C[i]->Unknown0 : 0;
+            rider = Unknown1C->Unknown8C[i];
         } else if (i < Unknown1C->Unknown88) {
             rider = Unknown1C->Boarders[Unknown1C->Unknown88 - i - 1];
         }
@@ -859,8 +860,8 @@ void cGame::func_00181638()
         int pad = 0;
         if (!Unknown40 || !Unknown40->Loaded) {
             for (int i = 0; i < Unknown1C->getNumPlayers(); i++) {
-                if (!Unknown1C->Unknown8C[i]->Unknown870->Unknown0->Unknown04) {
-                    pad = Unknown1C->Unknown8C[i]->Unknown0->Unknown464->Unknown65;
+                if (!Unknown1C->Unknown8C[i]->Unknown870->Pad->Unknown04) {
+                    pad = Unknown1C->Unknown8C[i]->Unknown464->Unknown65;
                     found = true;
                     break;
                 }

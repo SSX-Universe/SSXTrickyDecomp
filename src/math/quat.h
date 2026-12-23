@@ -151,6 +151,13 @@ inline void tquat::prerotate(const t4Vector& axis, float angle)
     func_00250C10(angle * 0.5f, &sine, &cosine);
     *this = func_00102E80(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
 }
+inline t3Vector tquat::xform(const t3Vector& v) const
+{
+    const t3Vector& axis = imaginary();
+    t3Vector cross = axis % v;
+    t3Vector cross2 = axis % cross;
+    return v + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f);
+}
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
     const t3Vector& axis = imaginary();

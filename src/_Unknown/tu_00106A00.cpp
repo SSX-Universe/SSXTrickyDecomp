@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "camera/camera.h"
 #include "replay/replay.h"
 #include "ui/overlayman.h"
 #ifdef SKIP_ASM

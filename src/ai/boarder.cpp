@@ -14,7 +14,7 @@
 #include "camera/camera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
-#include "_Unknown/tu_00259030.h"
+#include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
 #ifdef SKIP_ASM
@@ -1730,7 +1730,7 @@ void cBoarder::func_0011CAE8(const t4Vector& position, const t4Vector& velocity,
         func_0011B018(Unknown5820.func_00155AA8());
     }
     Unknown5AE0->cBoarderRender::Unknown020.clear();
-    Unknown5AE0->cPrewindControlState::Unknown08 = 0;
+    Unknown5AE0->cPrewindControl::setUnknown08(0);
     Unknown5AE0->cBoarderRender::Unknown200.clear();
     func_00122D70();
     if (flag && Unknown79C.Unknown3F14) {
@@ -1978,35 +1978,6 @@ void cBoarder::func_0011DA40()
     }
 }
 #endif
-
-// A quaternion, real part first (PSP name). Its product, setter and prerotateto are real functions in retail.
-// Local until the class has a header of its own.
-struct tquat {
-    tquat() {}
-    tquat(float w, float x, float y, float z)
-    {
-        W = w;
-        V.Vector.X = x;
-        V.Vector.Y = y;
-        V.Vector.Z = z;
-    }
-    tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
-    tquat& operator=(const tquat& q)
-    {
-        V = q.V;
-        W = q.W;
-        return *this;
-    }
-    void prerotateto(const t4Vector& from, const t4Vector& to); // applies that turn on the left (PSP name)
-    inline void prerotate(const t4Vector& axis, float angle); // PSP name
-    inline t4Vector xform(const t4Vector& v) const; // PSP name
-    inline tquat invert() const; // PSP name
-    inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name
-
-    /* 0x0 */ float W;
-    /* 0x4 */ t3Vector V;
-};
-tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
 
 // Descriptive name: the part of v along n. Written in place the function drops to 99.3% (an address kept in a register);
 // func_00132648 has the same helper.

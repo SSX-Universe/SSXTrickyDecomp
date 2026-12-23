@@ -49,7 +49,7 @@ public:
         return 0;
     }
 
-    /* 0x4 */ const int* Unknown4; // the message handed to slot 28
+    /* 0x4 */ const tFE3DUnknown74* Unknown4; // the message handed to slot 28
 };
 
 // Descriptive name: lowers a limit to a smaller value. Inlined in retail: with this and raiseTo written in place,
@@ -159,7 +159,7 @@ public:
             unknownSlot8();
         }
     }
-    virtual int unknownSlot28(const int* message)
+    virtual int unknownSlot28(const tFE3DUnknown74* message)
     {
         if (Unknown0A4) {
             return 0;

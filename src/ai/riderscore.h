@@ -23,7 +23,11 @@ public:
     // object kept in a register: a direct store to the rider's member doesn't give that.
     void setRider(cBoarder* rider) { Unknown60 = rider; }
     // Descriptive name: a copy, as cBxCamera::func_00174010 has in line.
-    t3Vector getUnknown10() const { return Unknown10; }
+    t3Vector getUnknown10() const { return asVector3(Unknown10); }
+    // In line in resolve__14cWipeOutMotion, which reaches the two through a pointer to this object, and the members
+    // after them directly.
+    float getUnknown08() const { return Unknown08; }
+    int getUnknown40() const { return Unknown40; }
     void func_00123AB8();
     void func_00123B10();
     void func_00123EC8();
@@ -31,12 +35,9 @@ public:
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
-    /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ float Unknown08; // read by the audio (cBXAudio::GetCrowdTrickLevel)
-    /* 0x0C */ char Unknown0C[4];
-    /* 0x10 */ t3Vector Unknown10;
-    /* 0x1C */ char Unknown1C[4];
-    /* 0x20 */ t4Vector Unknown20; // a direction, compared with where the rider faces
+    /* 0x08 */ float Unknown08; // the time until he lands; read by the audio (cBXAudio::GetCrowdTrickLevel)
+    /* 0x10 */ t4Vector Unknown10; // where he lands
+    /* 0x20 */ t4Vector Unknown20; // his velocity then; compared with where he faces
     /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (func_0011DB00)
     /* 0x40 */ int Unknown40;      // a type
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)

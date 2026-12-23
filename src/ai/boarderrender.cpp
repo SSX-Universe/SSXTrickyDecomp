@@ -370,8 +370,8 @@ void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
         rightBack = boarder->Unknown5760.Rows[3];
     } else {
         const t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
-        rightFront = getRow(bones[12], 3);
-        leftFront = getRow(bones[8], 3);
+        rightFront = bones[12].getOffset();
+        leftFront = bones[8].getOffset();
         leftBack = boarder->Unknown5760.Rows[0];
         rightBack = boarder->Unknown5760.Rows[3];
     }
@@ -670,7 +670,7 @@ INCLUDE_ASM("ai/boarderrender", func_00133940__13cAIUnknown3E4P8cBoarder);
 void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 {
     t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
-    Unknown010 = getRow(bones[4], 3) + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
+    Unknown010 = bones[4].getOffset() + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
     Unknown000 = Unknown010 + t4Vector(0.0f, 0.0f, -Unknown248, 0.0f);
     Unknown020 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240 * 0.5f, 0.0f);
     Unknown030 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240, 0.0f);
@@ -888,7 +888,7 @@ void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
         }
         Unknown050[i].Unknown58 = boarder->Slots[players[i]].Unknown13;
         t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
-        Unknown050[i].Position = getRow(bones[4], 3) + getRow(boarder->Unknown4AA0, 2) * 95.90865f;
+        Unknown050[i].Position = bones[4].getOffset() + getZAxis(boarder->Unknown4AA0) * 95.90865f;
     }
 }
 #endif
@@ -1319,10 +1319,20 @@ INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRender
 void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
     t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
-    extend(out->Row0, bones[8], bones[7]);
-    out->Row1 = bones[6].getOffset();
-    extend(out->Row2, bones[12], bones[11]);
-    out->Row3 = bones[10].getOffset();
+    {
+        t4Vector end = bones[8].getOffset();
+        t4Vector start = bones[7].getOffset();
+        t4Vector direction = !(end - start);
+        out->Row0 = t4Vector(asVector3(end + 15.000990f * direction), 1.0f);
+        out->Row1 = bones[6].getOffset();
+    }
+    {
+        t4Vector end = bones[12].getOffset();
+        t4Vector start = bones[11].getOffset();
+        t4Vector direction = !(end - start);
+        out->Row2 = t4Vector(asVector3(end + 15.000990f * direction), 1.0f);
+        out->Row3 = bones[10].getOffset();
+    }
 }
 #endif
 

@@ -219,7 +219,6 @@ public:
     void func_0021C4D0();
     void func_0021D078();
     int func_0021D028();
-    bool func_00235710();
     void func_0021D0B0(int value);
     void func_0021E650(int value);
     void func_0021E660();
@@ -231,7 +230,7 @@ public:
     // Called from the AI and the lessons with the sound system object.
     void func_00235B70();
     void func_002356A0();
-    int func_00235710();
+    bool func_00235710();
     void func_002355C8();
     void func_002356F0(int value);
     void func_00230A00(const char* name); // reads the narrator's lines, _Unknown/tu_002307F0

@@ -4,11 +4,10 @@
 #include "common.h"
 #include "math/vector.h"
 
-// An event on a path. Size 0x10. The event types have different values from the later games' tPathEventType
-// (the fork type is 0x1F here), so the type stays an int.
-// What happens at a point along a path (SSX 3 name; its values aren't Tricky's).
+// What happens at a point along a path (SSX 3 name; its values aren't Tricky's: the fork type is 0x1F here).
 enum tPathEventType { tPathEventType_0, tPathEventType_31 = 31 };
 
+// An event on a path. Size 0x10.
 struct tPathEventNode {
     /* 0x0 */ tPathEventType Type;
     /* 0x4 */ int Arg;
@@ -76,8 +75,6 @@ class cAIPath : public cPath {
 public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* p, int id, int size);
-    t4Vector getResetPos(float& dist) const; // SSX 3 name
-
     t4Vector getResetPos(float& dist) const; // SSX 3 names
     int getPathAttributes() const;
     int getIsResetPath() const;

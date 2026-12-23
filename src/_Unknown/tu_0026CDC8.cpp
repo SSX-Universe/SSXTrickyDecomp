@@ -30,27 +30,27 @@ int func_0026CDF8(const int* key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE08__FP14tFE3DUnknown74);
+INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE08__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int func_0026CE08(tFE3DUnknown74* record)
+int func_0026CE08(const tFE3DUnknown74* record)
 {
     return record->Unknown00 == 0x64 || record->Unknown00 == 0xD;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE30__FPCi);
+INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE30__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int func_0026CE30(const int* key)
+int func_0026CE30(const tFE3DUnknown74* record)
 {
-    return *key == 0x62 || *key == 0x1B;
+    return record->Unknown00 == 0x62 || record->Unknown00 == 0x1B;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE58__FPCi);
+INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CE58__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int func_0026CE58(const int* key)
+int func_0026CE58(const tFE3DUnknown74* record)
 {
-    return *key == 0x61;
+    return record->Unknown00 == 0x61;
 }
 #endif
 

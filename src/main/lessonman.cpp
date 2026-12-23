@@ -423,19 +423,19 @@ void cLessonMan::func_0014BD98()
     int i;
     for (i = 0; i < 14; i++) {
         if ((trick.Unknown04 >> i) & 1) {
-            buttons |= player->Unknown870->Unknown70[i];
+            buttons |= player->Unknown870->Values[27 + i];
         }
     }
     for (i = 0; i < 26; i++) {
         if ((trick.Unknown08 >> i) & 1) {
-            int mask = player->Unknown870->Unknown4[i];
+            int mask = player->Unknown870->Values[i];
             if (mask != -1) {
                 buttons |= mask;
             }
         }
     }
     buttons |= trick.Pose.Unknown04 & 0xF;
-    int directions = buttons & player->Unknown870->Unknown70[5];
+    int directions = buttons & player->Unknown870->Values[32];
     int first = -1;
     int count = 0;
     for (int i = 0; i < 32; i++) {

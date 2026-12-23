@@ -18,12 +18,6 @@ float func_001741D0(float angle, float centre); // how far one angle is from ano
 int func_0016FB08(t3Vector* position, const t3Vector* target, float size);
 int func_0016FE60(t3Vector* position, const t3Vector* target, float distance);
 
-// Descriptive name: the x, y and z of a t4Vector.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-
 // Component i (SSX 3's t4Vector has the same operator[], which adds the index to the base; so does retail here).
 static inline float getComponent(const t3Vector& v, int i)
 {

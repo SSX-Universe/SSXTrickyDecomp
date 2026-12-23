@@ -180,10 +180,10 @@ INCLUDE_ASM("object/splinepathnode", func_001FAAD0__15cSplinePathNodeP8t4Vector)
 #ifdef SKIP_ASM
 void cSplinePathNode::func_001FAAD0(t4Vector* direction)
 {
-    cAIUnknownPlayer* last = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* last = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     for (int i = 1; i < D_00337C58->Unknown730->Unknown1C->getNumPlayers(); i++) {
-        cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[i];
-        if (player->Unknown0->Unknown110 < last->Unknown0->Unknown110) {
+        cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[i];
+        if (player->Unknown110 < last->Unknown110) {
             last = player;
         }
     }

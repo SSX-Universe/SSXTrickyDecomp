@@ -831,11 +831,6 @@ void func_0025A028(float* values, tBoarderRenderVector* colours, t4Vector* direc
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025A160__FP17cObjUnknown346488PC6t4vectP20tBoarderRenderVectorT2T2);
 #ifdef SKIP_ASM
-// A t4Vector's first three components, as in intersect/worldline. Descriptive name.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return *reinterpret_cast<const t3Vector*>(&v);
-}
 
 // Descriptive names (each is inlined twice or more below).
 inline float lightFalloff(int kind, float distance)
@@ -1105,7 +1100,7 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                                         info->Inst = 0;
                                         info->Stype = patch->Unknown1A8;
                                         info->SphTree = 0;
-                                        info->HitType = 0;
+                                        info->HitType = tUnknown2E0_0;
                                         if (ideal < 0.0f) {
                                             return t;
                                         }
@@ -1277,14 +1272,14 @@ float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                 info->Inorm = world * normal;
                 if (inst->UnknownEC->SurfaceType != -1) {
                     if (mesh->Unknown10) {
-                        info->HitType = 2;
+                        info->HitType = tUnknown2E0_2;
                     } else {
-                        info->HitType = 0;
+                        info->HitType = tUnknown2E0_0;
                     }
                     info->Stype = inst->UnknownEC->SurfaceType;
                     info->Inst = inst;
                 } else {
-                    info->HitType = 1;
+                    info->HitType = tUnknown2E0_1;
                     info->Stype = -1;
                     info->Inst = inst;
                 }

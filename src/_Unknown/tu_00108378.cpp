@@ -29,7 +29,7 @@ void cAirMotion::resolve()
     int inAir = 1;
     float closing = 0.0f;
     const t4Vector& up = Unknown4AA0.getZAxis();
-    t4Vector offset(-Unknown79C.Unknown24[Unknown79C.Unknown3D3C].getUnknown108(), 1.0f);
+    t4Vector offset(-Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108(), 1.0f);
     t4Vector base = Unknown4AA0 * offset;
     t4Vector start = base + -100.0f * up;
     t4Vector end = base + 200.0f * up;
@@ -48,7 +48,7 @@ void cAirMotion::resolve()
             func_00250C10(Unknown1D4 * -0.5f, &sine, &cosine);
             lean *= tquat(cosine, sine, 0.0f, 0.0f);
             turned *= lean;
-            t4Vector foot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C].getUnknown108().Vector.Z, 0.0f);
+            t4Vector foot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
             t4Vector offset = turned.xform(lean.invxform(foot) - foot);
             Unknown140 += offset;
             bool free = func_00128AE8();
@@ -68,7 +68,7 @@ void cAirMotion::resolve()
     if (inAir) {
         func_00125CB8();
         func_00125088();
-        Unknown470.setUnknown24(0xCF);
+        Unknown470.setSphMask(0xCF);
         cWorldBoarder test(&Unknown470, false);
         float hit = func_0025AFF8(&D_00346488, &test, &info, 0);
         if (hit > 0.0f) {
@@ -108,7 +108,7 @@ void cAirMotion::resolve()
                 }
             }
         }
-        Unknown470.Unknown24 = 0xFFFFFFFF;
+        Unknown470.sphMask = 0xFFFFFFFF;
     } else {
         Unknown57B0.func_00123F00();
         Unknown5AE0->cLandNormalControl::func_001049A0(closing);

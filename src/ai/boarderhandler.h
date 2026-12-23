@@ -10,6 +10,10 @@
 #include "object/rigidbody.h"
 
 class cAIUnknown3E0;
+struct tAIUnknown24;
+struct tIntersectInfo;
+class cControllerNode;
+class cRollerNode;
 class cPlayerShadow;
 class cAIUnknown3E4;
 class cAIUnknown3E8;
@@ -65,13 +69,6 @@ public:
 
 class cBumpControlState : public cReplayRecordHeader {
 public:
-    // Descriptive name.
-    void setSpin(float first, float second)
-    {
-        Unknown08 = first;
-        Unknown0C = second;
-    }
-
     /* 0x08 */ float Unknown08; // the spin a hard bump gives him
     /* 0x0C */ float Unknown0C; // the angle turned so far
 };
@@ -269,14 +266,38 @@ inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
 
 // Handler offset 0x480 (motion state 1). Size 0x30.
 class cAirMotion : virtual public cBoarder, private cAirMotionState {
+public:
+    void func_00109308(float turn, float lean, float fall);
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void resolve();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x4B0 (motion state 2). Size 0x10.
 class cGroundMotion : virtual public cBoarder, private cGroundMotionState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void resolve();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    // SSX 3's names for the four.
+    float getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed, float time);
+    float getBoostForce(const tAIUnknown24* surface);
+    float getSlipForce(const tAIUnknown24* surface, float slipSpeed, float grip);
+    float getDigForce(const tAIUnknown24* surface, float speed, float slipSpeed, float lean);
 };
 
 // 0x4C0 (motion state 3). Size 0x20.
 class cRailSlideMotion : virtual public cBoarder, private cRailSlideMotionState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void resolve();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x4E0 (motion state 4). Size 0x10.
@@ -312,6 +333,12 @@ public:
 
 // 0x5F0 (motion state 6). Size 0x10.
 class cWipeOutRecoverMotion : virtual public cBoarder, private cWipeOutRecoverMotionState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void resolve();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x600 (control state 1). Size 0x10.
@@ -322,10 +349,32 @@ public:
 
 // 0x610 (control state 2). Size 0x20.
 class cBumpControl : virtual public cBoarder, private cBumpControlState {
+public:
+    // Descriptive name.
+    void setSpin(float first, float second)
+    {
+        Unknown08 = first;
+        Unknown0C = second;
+    }
+
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x630 (control state 3). Size 0x20.
 class cCruiseControl : virtual public cBoarder, private cCruiseControlState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    void func_001033D0();
+    void func_00103660();
+    void func_00103B88();
 };
 
 // 0x650 (control state 4). Size 0x10.
@@ -363,6 +412,12 @@ public:
 
 // 0x6A0 (control state 8). Size 0x20.
 class cGateAnticipateControl : virtual public cBoarder, private cGateAnticipateControlState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x6C0 (control state 9). Size 0x10.
@@ -389,15 +444,31 @@ public:
 
 // 0x6F0 (control state 12). Size 0x10.
 class cLandNormalControl : virtual public cBoarder, private cLandNormalControlState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    void func_001049A0(float speed);
 };
 
 // 0x700 (control state 13). Size 0x10.
 class cNaturalAirControl : virtual public cBoarder, private cNaturalAirControlState {
+public:
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // 0x710 (control state 14). Size 0x10.
 class cPrewindControl : virtual public cBoarder, private cPrewindControlState {
 public:
+    // Descriptive names, after the member: the state is a private base in retail, and the riders' code reads it.
+    int getUnknown08() const { return Unknown08; }
+    void setUnknown08(int value) { Unknown08 = value; }
+
     void gainFocus(int previous);
     void loseFocus(int next);
     void update(const tControlCmd& cmd);
@@ -461,10 +532,19 @@ public:
 
 // 0x800 (control state 21). Size 0x10.
 class cLessonWaitControl : virtual public cBoarder, private cLessonWaitControlState {
+public:
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x810 (control state 22). Size 0x20.
 class cResetWaitControl : virtual public cBoarder, public cResetWaitControlState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // The rider's handler (RTTI name; type-info function 0x11F628, vtable 0x3661F0; cPlayer and cComputer derive from it).

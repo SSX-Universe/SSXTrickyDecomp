@@ -36,9 +36,9 @@ void cCruiseControl::update(const tControlCmd& cmd)
         Unknown10 = 1;
     }
     cPrewindControl& prewind = *Unknown5AE0;
-    int unknown = prewind.cPrewindControlState::Unknown08;
+    int unknown = prewind.getUnknown08();
     if (unknown && !Unknown10) {
-        prewind.cPrewindControlState::Unknown08 = 0;
+        prewind.setUnknown08(0);
     }
     if (id == 0x221) {
         Unknown268.RateSlide(0.0f, 2.0f);
@@ -94,9 +94,9 @@ void cCruiseControl::func_001033D0()
         if (i != Unknown460) {
             float angle = minradian(Slots[i].Unknown04 - Unknown1B0);
             if (Slots[i].Unknown00 < 1477.6294f && EA::Math::fAbs(angle) > 2.0943952f) {
-                Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C, 3) |
-                    Unknown79C.getMask(Unknown79C.Unknown3D3C, 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 9) |
-                    Unknown79C.getMask(Unknown79C.Unknown3D3C, 5));
+                Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 3) |
+                    Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
+                    Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5));
                 if ((angle < 0.0f) == Unknown1B4) {
                     Unknown46C0.func_0015FCF8(0x210, 0, 5);
                 } else {
@@ -132,14 +132,14 @@ void cCruiseControl::func_00103660()
             if (isClose) {
                 float angle = minradian(Slots[i].Unknown04 - Unknown1B0);
                 if (Slots[i].Unknown00 < 1000.13214f && EA::Math::fAbs(angle) > 1.0471976f) {
-                    Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C, 3) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 9) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 10) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 11) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 5) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 7) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 1) |
-                        Unknown79C.getMask(Unknown79C.Unknown3D3C, 2));
+                    Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 3) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 11) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 1) |
+                        Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 2));
                     func_00234F68(D_00343050, this, D_00337C58->Unknown730->func_001814A8(i));
                     if (EA::Math::fAbs(angle) > 2.3561945f) {
                         Unknown46C0.func_0015FCF8(0x211, 0, 5);
@@ -164,11 +164,11 @@ void cCruiseControl::func_00103B88()
     if (Unknown46C0.func_0015EEC0(1) == 8) {
         float lean = EA::Math::fAbs(Unknown214.X);
         if (lean > 0.5502836f && Unknown214.X * Unknown214.Y > 0.0f && func_0023D4D8() % 96 == 0) {
-            Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C, 9) |
-                Unknown79C.getMask(Unknown79C.Unknown3D3C, 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 11) |
-                Unknown79C.getMask(Unknown79C.Unknown3D3C, 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 5) |
-                Unknown79C.getMask(Unknown79C.Unknown3D3C, 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 7) |
-                Unknown79C.getMask(Unknown79C.Unknown3D3C, 8));
+            Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
+                Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 11) |
+                Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5) |
+                Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
+                Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8));
             if (Unknown208.X < 0.2f) {
                 if (lean > 0.8000276f) {
                     Unknown46C0.func_0015FCF8(0x20B, 0, 5);
@@ -466,13 +466,13 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__18cLandNormalControli);
 void cLandNormalControl::gainFocus(int previous)
 {
     if (cLandNormalControlState::Unknown08 > 0.25f) {
-        Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C, 3) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 9) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 11) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 5) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 7) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C, 1) |
-            Unknown79C.getMask(Unknown79C.Unknown3D3C, 2));
+        Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 3) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 11) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 1) |
+            Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 2));
         t4Vector direction = !Unknown150;
         direction = !(direction - direction * Unknown1A0 * Unknown1A0);
         if (EA::Math::fAbs(Unknown180 * direction) > 0.866f) {

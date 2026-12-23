@@ -21,15 +21,15 @@ INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
 // The rotation as a matrix, moved to the position.
 t4Matrix tPose::func_00250428() const return m
 {
-    float x2 = Q.V.Vector.X + Q.V.Vector.X;
-    float y2 = Q.V.Vector.Y + Q.V.Vector.Y;
-    float z2 = Q.V.Vector.Z + Q.V.Vector.Z;
-    float xx = Q.V.Vector.X * x2;
-    float xy = Q.V.Vector.X * y2;
-    float xz = Q.V.Vector.X * z2;
-    float yy = Q.V.Vector.Y * y2;
-    float yz = Q.V.Vector.Y * z2;
-    float zz = Q.V.Vector.Z * z2;
+    float x2 = Q.X + Q.X;
+    float y2 = Q.Y + Q.Y;
+    float z2 = Q.Z + Q.Z;
+    float xx = Q.X * x2;
+    float xy = Q.X * y2;
+    float xz = Q.X * z2;
+    float yy = Q.Y * y2;
+    float yz = Q.Y * z2;
+    float zz = Q.Z * z2;
     float wx = Q.W * x2;
     float wy = Q.W * y2;
     float wz = Q.W * z2;
@@ -64,9 +64,9 @@ tPose::tPose(const t4Matrix& m)
         float scale = EA::Math::fSqrt(tr + 1.0f);
         Q.W = scale * 0.5f;
         scale = 0.5f / scale;
-        Q.V.Vector.X = (m.Rows[1].Array.M[2] - m.Rows[2].Array.M[1]) * scale;
-        Q.V.Vector.Y = (m.Rows[2].Array.M[0] - m.Rows[0].Array.M[2]) * scale;
-        Q.V.Vector.Z = (m.Rows[0].Array.M[1] - m.Rows[1].Array.M[0]) * scale;
+        Q.X = (m.Rows[1].Array.M[2] - m.Rows[2].Array.M[1]) * scale;
+        Q.Y = (m.Rows[2].Array.M[0] - m.Rows[0].Array.M[2]) * scale;
+        Q.Z = (m.Rows[0].Array.M[1] - m.Rows[1].Array.M[0]) * scale;
     } else {
         float quat[4];
         int i = 0;
@@ -86,9 +86,9 @@ tPose::tPose(const t4Matrix& m)
         quat[3] = (m.Rows[j].Array.M[k] - m.Rows[k].Array.M[j]) * scale;
         quat[j] = (m.Rows[i].Array.M[j] + m.Rows[j].Array.M[i]) * scale;
         quat[k] = (m.Rows[i].Array.M[k] + m.Rows[k].Array.M[i]) * scale;
-        Q.V.Vector.X = quat[0];
-        Q.V.Vector.Y = quat[1];
-        Q.V.Vector.Z = quat[2];
+        Q.X = quat[0];
+        Q.Y = quat[1];
+        Q.Z = quat[2];
         Q.W = quat[3];
     }
 }
@@ -148,19 +148,19 @@ INCLUDE_ASM("_Unknown/tu_00250428", func_00250A48__FRC5tquatT0f);
 // fall back to a linear blend. SSX 3's tquat::slerp.
 tquat func_00250A48(const tquat& from, const tquat& to, float t)
 {
-    float dot = from.V.Vector.X * to.V.Vector.X + from.V.Vector.Y * to.V.Vector.Y + from.V.Vector.Z * to.V.Vector.Z
+    float dot = from.X * to.X + from.Y * to.Y + from.Z * to.Z
         + from.W * to.W;
     tquat target;
     if (dot < 0.0f) {
-        target.V.Vector.X = -to.V.Vector.X;
-        target.V.Vector.Y = -to.V.Vector.Y;
-        target.V.Vector.Z = -to.V.Vector.Z;
+        target.X = -to.X;
+        target.Y = -to.Y;
+        target.Z = -to.Z;
         target.W = -to.W;
         dot = -dot;
     } else {
-        target.V.Vector.X = to.V.Vector.X;
-        target.V.Vector.Y = to.V.Vector.Y;
-        target.V.Vector.Z = to.V.Vector.Z;
+        target.X = to.X;
+        target.Y = to.Y;
+        target.Z = to.Z;
         target.W = to.W;
     }
     float scaleFrom;
@@ -175,9 +175,9 @@ tquat func_00250A48(const tquat& from, const tquat& to, float t)
         scaleTo = t;
     }
     tquat result;
-    result.V.Vector.X = scaleFrom * from.V.Vector.X + scaleTo * target.V.Vector.X;
-    result.V.Vector.Y = scaleFrom * from.V.Vector.Y + scaleTo * target.V.Vector.Y;
-    result.V.Vector.Z = scaleFrom * from.V.Vector.Z + scaleTo * target.V.Vector.Z;
+    result.X = scaleFrom * from.X + scaleTo * target.X;
+    result.Y = scaleFrom * from.Y + scaleTo * target.Y;
+    result.Z = scaleFrom * from.Z + scaleTo * target.Z;
     result.W = scaleFrom * from.W + scaleTo * target.W;
     return result;
 }
@@ -389,10 +389,10 @@ INCLUDE_ASM("_Unknown/tu_00250428", func_002512C0__FRC5tquatT0);
 // The product a * b, the same code as func_00102E80.
 tquat func_002512C0(const tquat& a, const tquat& b)
 {
-    tquat result(a.W * b.W - a.V.Vector.X * b.V.Vector.X - a.V.Vector.Y * b.V.Vector.Y - a.V.Vector.Z * b.V.Vector.Z,
-                 a.W * b.V.Vector.X + a.V.Vector.X * b.W + a.V.Vector.Y * b.V.Vector.Z - a.V.Vector.Z * b.V.Vector.Y,
-                 a.W * b.V.Vector.Y + a.V.Vector.Y * b.W + a.V.Vector.Z * b.V.Vector.X - a.V.Vector.X * b.V.Vector.Z,
-                 a.W * b.V.Vector.Z + a.V.Vector.Z * b.W + a.V.Vector.X * b.V.Vector.Y - a.V.Vector.Y * b.V.Vector.X);
+    tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
+                 a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+                 a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
+                 a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
     return result;
 }
 #endif

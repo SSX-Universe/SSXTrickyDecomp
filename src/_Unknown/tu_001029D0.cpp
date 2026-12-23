@@ -18,7 +18,7 @@ void cSpinControl::loseFocus(int next)
         rotation *= tquat(cosine, sine, 0.0f, 0.0f);
         Unknown170 *= rotation;
         func_00129008();
-        t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C].getUnknown108().Vector.Z, 0.0f);
+        t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
         Unknown140 += Unknown170.xform(rotation.invxform(pivot) - pivot);
         Unknown1D0 = 0.0f;
         Unknown1D4 = 0.0f;

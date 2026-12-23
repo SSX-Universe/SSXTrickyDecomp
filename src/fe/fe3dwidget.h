@@ -3,6 +3,8 @@
 
 #include "ui/uidef.h"
 
+class tFE3DUnknown74;
+
 // cFE3DWidget. Descriptive file name. The files that use a widget outside the front end (ui/overlayman has a progress bar)
 // include it without the list operators of ui/uilistops.h and fe/fe3dwgroup.h: retail has no names of those in their .rodata.
 // Inline functions have out-of-line copies in _Unknown/tu_002AD250 (#pragma implementation in the .cpp).
@@ -35,7 +37,7 @@ public:
     virtual void unknownSlot7();
     virtual void unknownSlot8();
     virtual int unknownSlot15();
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot29(int value)
     {
         Unknown0A0 = value;

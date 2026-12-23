@@ -2,7 +2,7 @@
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "math/quat.h"
-#include "_Unknown/tu_00259030.h"
+#include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
 #include "math/matrix3.h"
@@ -227,9 +227,9 @@ static inline void preRotate(t4Matrix& matrix, const t4Vector& axis, float angle
 }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
+static inline t4Matrix* getMatrices(cUnknown205018* bones)
 {
-    return bones ? bones->Unknown4 : 0;
+    return bones ? bones->Unknown04 : 0;
 }
 
 // Descriptive name: the turn of a quaternion as a matrix.
@@ -312,13 +312,13 @@ void cBoarder::func_00129628()
     }
     setRow(matrix, 3, Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * Unknown330);
     if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
-        float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C)->getMiddle().Vector.Z;
+        float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle().Vector.Z;
         matrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
         rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown1D0);
         rotate(matrix, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown1D4);
         Unknown4AA0.translate(t4Vector(0.0f, 0.0f, -height, 1.0f));
     }
-    t4Vector center(Unknown79C.getSkeleton(Unknown79C.Unknown3D3C)->getMiddle(), 1.0f);
+    t4Vector center(Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle(), 1.0f);
     func_0012AE18(Unknown30C);
     if (Unknown464->Unknown78) {
         t4Vector before = Unknown4AA0 * center;
@@ -354,17 +354,17 @@ void cBoarder::func_00129628()
                 Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
                 Unknown79C.func_002083E8(&Unknown4AA0);
             }
-            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
+            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
             rotate(bones[4], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown168);
-            t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+            t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
             setRow(*board, 3, getRow(*board, 3) - 15.0f * getRow(*board, 1) + 30.0f * getRow(*board, 0));
         } else {
             Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
             first = Unknown79C.func_00208398(1, 1, &Unknown4A60);
             second = Unknown79C.func_00208398(1, 0, &Unknown4A60);
             Unknown79C.func_002083F8(&Unknown4AA0, &first, &second);
-            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
-            t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
+            t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
             set3Matrix(bones[15], as3Matrix(*board) * Unknown3D0);
             set3Matrix(bones[18], as3Matrix(*board) * Unknown3F4);
         }
@@ -412,7 +412,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarderf);
 void cBoarder::func_0012AE18(float)
 {
     Unknown79C.func_002083D8(&Unknown4AA0);
-    t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+    t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
     if (Unknown424 == 2) {
         t4Vector side;
         side = board->Rows[0];

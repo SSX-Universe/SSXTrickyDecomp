@@ -14,6 +14,7 @@
 #include "stdio.h"
 #include "ui/overlayman_callees.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "camera/camera.h"
 #include "replay/replay.h"
 #include "_Unknown/tu_00196128.h"
@@ -471,7 +472,7 @@ inline int numPlayers()
 inline void findPadPlayer(cReplayControlOverlay* overlay)
 {
     for (int i = 0; i < numPlayers(); i++) {
-        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
+        if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Pad ==
             D_003381E0) {
             overlay->Unknown484 = i;
             return;
@@ -482,7 +483,7 @@ inline void findPadPlayer(cReplayControlOverlay* overlay)
 inline void findPadPlayer(cReplayOverlay* overlay)
 {
     for (int i = 0; i < numPlayers(); i++) {
-        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
+        if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Pad ==
             D_003381E0) {
             overlay->Unknown448 = i;
             return;
@@ -1286,7 +1287,7 @@ void cReplayOverlay::func_001EF990(int state)
                 D_00337C58->Unknown730->Unknown40->func_00191B60(0);
             }
             int view = D_0032B390.func_00166550(
-                D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown448]->Unknown0->Unknown464->Unknown65);
+                D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown448]->Unknown464->Unknown65);
             // The rider the view's camera follows, named for the match (98.1% without it).
             cBoarder* rider = (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008();
             D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(rider);

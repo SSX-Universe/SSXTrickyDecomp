@@ -71,10 +71,10 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
     int uid;
     pathREAD_tInt32(&uid, data);
     data += 4;
-    node->Type = 0;
+    node->Type = tPathEventType_0;
     for (int i = 0; i < 0x20; i++) {
         if (D_00337E70[i] == uid) {
-            node->Type = i;
+            node->Type = static_cast<tPathEventType>(i);
             break;
         }
     }

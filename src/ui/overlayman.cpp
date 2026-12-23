@@ -10,6 +10,7 @@
 #pragma implementation "resultsoverlay.h"
 #endif
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "camera/camera.h"
 #include "main/lessonman.h"
 #include "main/loadmodules.h"

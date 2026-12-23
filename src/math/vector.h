@@ -206,8 +206,10 @@ struct tquat {
     inline void rotate(const t4Vector& axis, float angle); // turns it by an angle about a unit axis (PSP name)
     // Turns it by the turn from one vector to the other (PSP name).
     void prerotateto(const t4Vector& from, const t4Vector& to);
+    void rotateto(const t4Vector& from, const t4Vector& to); // 0x00250728 (PSP name)
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
-    inline t4Vector xform(const t4Vector& v) const; // PSP name
+    inline t3Vector xform(const t3Vector& v) const; // a vector rotated by it (PSP name)
+    inline t4Vector xform(const t4Vector& v) const; // the same with w = 0 (SSX 3's)
     inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation
     inline tquat invert() const; // PSP name
     inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name

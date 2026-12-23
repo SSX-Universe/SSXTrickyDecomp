@@ -8,7 +8,6 @@ unsigned int func_0023D4D8(); // a random number
 void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
-extern int D_0032DE8C; // the current mode number (0-9)
 extern tAIUnknownRoster D_0032DB6C;
 
 #ifdef SKIP_ASM

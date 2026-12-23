@@ -160,7 +160,7 @@ void cRollerNode::func_0013EDA8()
             if (speed < StopContactSpeed) {
                 elastic = 0.0f;
             }
-            func_00153EE8(elastic, friction, hit.Ipos, hit.Inorm);
+            rigidImpact(elastic, friction, hit.Ipos, hit.Inorm);
             HitFrequency += 1.0f / 60.0f;
             if (Life > 5.0f) {
                 Life = 10.0f;
@@ -177,7 +177,7 @@ void cRollerNode::func_0013EDA8()
             setL((29.0f / 30.0f) * getL());
             setV((29.0f / 30.0f) * getV());
             if (pointVelocity(hit.Ipos) * hit.Inorm < 0.0f) {
-                func_00153EE8(ContactElastic, ContactFriction, hit.Ipos, hit.Inorm);
+                rigidImpact(ContactElastic, ContactFriction, hit.Ipos, hit.Inorm);
                 HitFrequency += 1.0f / 60.0f;
             }
         }
@@ -728,7 +728,6 @@ cLapBoostNode::~cLapBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 // Carries the riders that touch it over the lap line: pulls each one to its middle once, slows him sideways and pushes
 // him along. Also notes on which side of the node he came in, for the boost at the end of the tube.
 void cLapBoostNode::update()

@@ -46,8 +46,8 @@ struct tNamedScript {
 };
 // descriptive name
 struct tInstanceScripts {
-    /* 0x00 */ float Unknown00;
-    /* 0x04 */ float Unknown04;
+    /* 0x00 */ float Unknown00; // a mass; 0 for an instance that can't be pushed
+    /* 0x04 */ float Unknown04; // how much of a hit's speed it gives back
     /* 0x08 */ int Flags; // the instance's flags; the high half is what it starts with (descriptive name)
     /* 0x0C */ int SurfaceType; // -1 for none
     /* 0x10 */ short Method; // how it is intersected, as in SSX 3: 1 meshes, 2 boxes, 3 sphere trees

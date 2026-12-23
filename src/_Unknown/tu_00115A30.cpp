@@ -26,10 +26,10 @@ void cRaceHandler::func_00115A80(cAI& ai)
 {
     for (int i = 0; i < ai.Unknown88; i++) {
         cBoarder* rider = ai.Boarders[i];
-        t4Vector position = rider->Unknown470.boundCenter;
+        t4Vector position = rider->Unknown470.boundCen;
         for (int j = i + 1; j < ai.Unknown88; j++) {
             cBoarder* other = ai.Boarders[j];
-            t4Vector otherPosition = other->Unknown470.boundCenter;
+            t4Vector otherPosition = other->Unknown470.boundCen;
             t4Vector between;
             between = position - otherPosition;
             float distance = EA::Math::fSqrt(between.Vector.X * between.Vector.X + between.Vector.Y * between.Vector.Y);

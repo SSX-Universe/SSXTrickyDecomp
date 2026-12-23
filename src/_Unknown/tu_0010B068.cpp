@@ -189,10 +189,10 @@ void cRailSlideMotion::resolve()
         spin.Unknown58 = 0;
         func_0011F608(0x10);
     } else {
-        Unknown470.Unknown24 = 3;
+        Unknown470.sphMask = 3;
         func_00125088();
         func_00126250();
-        Unknown470.Unknown24 = 0xFFFFFFFF;
+        Unknown470.sphMask = 0xFFFFFFFF;
     }
 }
 #endif

@@ -26,16 +26,6 @@ struct tLessonControls {
 
 union tComputerInput;
 
-class cLessonRiderLink {
-public:
-    bool func_00179758(int input);
-    bool func_001797A8(int input);
-    /* 0x00 */ cLessonRiderControl* Unknown0;
-    /* 0x04 */ int Unknown4[26]; // the pad's buttons behind each input, -1 for none
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ int Unknown70[14]; // the pad's buttons behind each direction or grab
-};
-
 // Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
     /* 0x00 */ int Unknown00;
