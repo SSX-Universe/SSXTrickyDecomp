@@ -39,7 +39,7 @@ def not_started():
     """[(unit, name, size)] for every INCLUDE_ASM not followed by a SKIP_ASM body."""
     out = []
     for path in glob.glob(os.path.join(ROOT, "src", "**", "*.c*"), recursive=True):
-        unit = os.path.relpath(path, os.path.join(ROOT, "src"))[:-4]
+        unit = os.path.splitext(os.path.relpath(path, os.path.join(ROOT, "src")))[0]
         lines = open(path, encoding="utf-8").read().split("\n")
         for i, l in enumerate(lines):
             m = re.match(r'INCLUDE_ASM\("([^"]+)", *([^)]+)\);', l)
