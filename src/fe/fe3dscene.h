@@ -83,6 +83,9 @@ class cFE3DScene : public cList {
 public:
     virtual ~cFE3DScene() {}
     void func_0026FF88();
+    void func_0026FEB0();
+    void func_0026FEB8(); // draws the things
+    void func_0026FF40(); // draws their texts
 };
 
 // A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
@@ -146,6 +149,7 @@ struct tFE3DUnknown70 {
     void func_002631B0();
     void func_002631F0();
     void func_00263230();
+    void func_00261E98();
 
     /* 0x0 */ char Unknown00;
     /* 0x1 */ char Unknown01;
@@ -154,6 +158,10 @@ struct tFE3DUnknown70 {
 // The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
 // flag). Size 0x128 or more.
 class cAsyncBdrLoad;
+class cAsyncBigFile;
+class cUnknown23BB70;
+class cVideoStreamMan;
+class cFE3DStateVideo;
 
 class cFE3D : public cGameModule {
 public:
@@ -199,11 +207,11 @@ public:
     /* 0x05 */ char Unknown05;
     /* 0x06 */ char Unknown06;
     /* 0x08 */ int Unknown08; // the module's state, slot 3 returns it
-    /* 0x0C */ void* Unknown0C;
-    /* 0x10 */ void* Unknown10;
-    /* 0x14 */ void* Unknown14;
+    /* 0x0C */ cAsyncBigFile* Unknown0C; // the characters' files (a cMemoryBigFile)
+    /* 0x10 */ cAsyncBigFile* Unknown10; // the bodies' (a cMemoryBigFile)
+    /* 0x14 */ cAsyncBigFile* Unknown14; // the boards'
     /* 0x18 */ cAsyncBdrLoad* Unknown18;
-    /* 0x1C */ void* Unknown1C;
+    /* 0x1C */ cUnknown23BB70* Unknown1C;
     /* 0x20 */ cFE3DCharacter* Unknown20[12];
     /* 0x50 */ cFE3DCameraCombined* Unknown50;
     /* 0x54 */ char Unknown54[0xC];
@@ -216,9 +224,9 @@ public:
     /* 0xA8 */ cFE3DUnknown2759F0 UnknownA8; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ cFE3DState* UnknownF8;
+    /* 0xF8 */ cFE3DStateVideo* UnknownF8; // the movie, drawn instead of the scene
     /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
-    /* 0x124 */ void* Unknown124;
+    /* 0x124 */ cVideoStreamMan* Unknown124;
 };
 
 // The title screens inline this test; retail also has an out-of-line copy in fe/fe3dscene.

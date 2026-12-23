@@ -12,6 +12,24 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "fe/fe3dstatevideo.h"
+#include "ai/asyncbigfile.h"
+#include "_Unknown/tu_00201B50.h"
+#include "bx/blockman.h"
+#include "bx/bxobjnode.h"
+#include "main/gamedata.h"
+#include "main/loadmodules.h"
+#include "object/objnodes.h"
+#include "render/ps2graphicsman.h"
+#include "video/videostreamman.h"
+
+extern float D_00337FF8;
+
+void func_001CE278(tLightMats* mats);
+
+void func_001FF000(cAIUnknown72C* fade);
+void func_001FF6A0(cAIUnknown72C* fade);
+void func_0025F498(cObjUnknown346488* object, int flag);
 #endif
 
 extern int D_0032E5F0;
@@ -295,6 +313,40 @@ cFE3D::cFE3D(int flag)
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", _$_5cFE3D);
+#ifdef SKIP_ASM
+cFE3D::~cFE3D()
+{
+    Unknown70.func_00261E98();
+    func_001FF6A0(D_00337C58->Unknown72C);
+    for (int i = 0; i < 12; i++) {
+        Unknown20[i]->removeFromList();
+        delete Unknown20[i];
+    }
+    UnknownA8.func_00275C60();
+    Scene.func_0026FEB0();
+    func_0025F498(&D_00346488, 1);
+    delete Unknown18;
+    Unknown18 = 0;
+    Unknown10->func_0023BEA0();
+    delete Unknown10;
+    Unknown14->func_0023BEA0();
+    delete Unknown14;
+    delete Unknown74[0];
+    delete Unknown74[1];
+    UnknownA4->unknownSlot35();
+    delete UnknownA4;
+    delete Unknown124;
+    D_00337C58->func_0017B938();
+    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->purge();
+    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->purge();
+    D_00337C58->Unknown724->func_001E10B0();
+    D_003211A8.func_00159070();
+    D_003211A8.func_00158CC8();
+    gBucketMan.purge();
+    static_cast<cBlockMan&>(D_00345E48).func_0023D368();
+    D_00337C58->Unknown734 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00263670__5cFE3Dc);
 #ifdef SKIP_ASM
@@ -331,6 +383,63 @@ INCLUDE_ASM("fe/fe3dscene", func_00182068__5cFE3D);
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
+#ifdef SKIP_ASM
+int cFE3D::unknownSlot6()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (!graphics->IsRenderReady()) {
+        return 0;
+    }
+    if (Unknown06 == 0) {
+        Unknown124->func_0017DF00();
+    }
+    if (UnknownF8 == 0 && UnknownA8.Unknown00.last() != 0
+        && static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() != 0xC) {
+        func_001FF000(D_00337C58->Unknown72C);
+        if (Unknown06 != 0) {
+            return 1;
+        }
+        graphics->func_001E9698();
+        graphics->PushViewport();
+        graphics->PushView();
+        graphics->func_001E9338(0, 0);
+        graphics->func_001E9418(0);
+        int saved = graphics->func_001E9FF8();
+        graphics->func_001E93E8(0, 0);
+        graphics->func_001E9478(1, 2, 0.08f);
+        if (D_00346488.Table != 0) {
+            tLightMats mats;
+            func_001CE278(&mats);
+            graphics->SetLightMats(mats);
+            graphics->func_001E9458(2);
+            Scene.func_0026FEB8();
+            func_002008F8(&D_00346488);
+            graphics->func_001E9038();
+            func_00200390(&D_00346488);
+            gBucketMan.func_0017D9D8(3);
+            gBucketMan.func_0017D9D8(4);
+        }
+        graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
+        graphics->IdentityView();
+        graphics->func_001E9418(3);
+        graphics->func_001E9478(2, 2, 0.08f);
+        D_00337FE8.Unknown10 = 2.0f;
+        graphics->func_001E93E8(1, 0);
+        Scene.func_0026FF40();
+        graphics->func_001E93E8(saved, 0);
+        graphics->DrawFrame();
+        graphics->func_001E9670();
+        graphics->PopViewport();
+        graphics->PopView();
+    } else {
+        if (UnknownF8 != 0) {
+            UnknownF8->unknownSlot27();
+        }
+        graphics->DrawFrame();
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
 
@@ -353,6 +462,31 @@ int cFE3D::func_00265788(char index)
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", func_002657A8__5cFE3D);
+#ifdef SKIP_ASM
+// 96.0%, see doc/problematic_functions.md
+void cFE3D::func_002657A8()
+{
+    D_0032B390.getRoster()->Unknown32C = 0;
+    switch (D_0032B390.getRoster()->Unknown320) {
+    case 1:
+        D_0032B390.Roster.Count = Unknown04;
+        break;
+    case 6:
+        D_0032B390.Roster.Count = 1;
+        D_0032B390.Roster.Unknown31C = 10;
+        break;
+    case 7:
+        D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.getRoster()->Unknown31C)->Entries[0].Unknown10;
+        D_0032B390.Roster.Count = Unknown04;
+        break;
+    default:
+        D_0032B390.Roster.Count = D_0032B390.Options.Unknown16B0;
+        break;
+    }
+    D_0032B390.func_00163980();
+    Unknown06 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265870__5cFE3D);
 #ifdef SKIP_ASM
