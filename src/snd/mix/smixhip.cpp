@@ -7,7 +7,6 @@
 
 INCLUDE_ASM("snd/mix/smixhip", MIX_sethighpass);
 #ifdef SKIP_ASM
-// 68.7%, see doc/problematic_functions.md
 // Sets a mixer voice's high-pass cutoff, adding or removing its high-pass filter.
 void MIX_sethighpass(int voice, int cutoff)
 {

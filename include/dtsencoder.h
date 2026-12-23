@@ -24,7 +24,7 @@ struct tDtsState { // descriptive name
 
 // The work area (D_00403B04 points at it; in the scratchpad when it can be).
 struct tDtsWork { // descriptive name
-    /* 0x000 */ char Unknown000[0x600]; // 24 bands of 16 samples
+    /* 0x000 */ float Unknown000[24][16]; // 16 samples of each band
     /* 0x600 */ char Unknown600[0x200]; // two work blocks the transform passes bounce between
     /* 0x800 */ char Unknown800[0x200];
     /* 0xA00 */ unsigned short UnknownA00[16]; // the codes of one band
@@ -82,9 +82,9 @@ void DTSENC_transform2(void* src, void* dst);
 void DTSENC_transform3(void* src, void* dst);
 void DTSENC_transform4(void* src, void* dst);
 void DTSENC_transform5(void* src, void* dst);
-void DTSENC_transform6(void* src, void* table);
-void DTSENC_transform7(void* src, void* table, void* dst);
-void DTSENC_transform8(void* src, void* table, void* dst);
+void DTSENC_transform6(char* src, void* table);
+void DTSENC_transform7(char* src, void* table, char* dst);
+void DTSENC_transform8(char* src, void* table, char* dst);
 void DTSENC_transform9(void* src, void* table, void* dst);
 void DTSENC_transform10(void* src, void* table, void* dst, int stride);
 void DTSENC_bandpeaks(void* src, float* dst);

@@ -26,7 +26,6 @@ int SNDI_cheapsqrt(int value)
 
 INCLUDE_ASM("snd/cmn/SNDI_findprime", SNDI_findprime__Fii);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
 int SNDI_findprime(int rate, int time)
 {
     int value = time * rate / 1000;

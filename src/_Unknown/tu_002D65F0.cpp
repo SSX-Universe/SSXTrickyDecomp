@@ -15,7 +15,7 @@ int func_002D65F0(int level)
 
 INCLUDE_ASM("_Unknown/tu_002D65F0", func_002D6618);
 #ifdef SKIP_ASM
-// 70.5%, see doc/problematic_functions.md
+// 80.9%, see doc/problematic_functions.md
 // Fills D_00351398: the two speakers around an azimuth share it by how close each one is.
 void func_002D6618(void)
 {

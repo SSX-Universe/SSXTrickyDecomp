@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sattrdef", SND_attrsetdef);
 #ifdef SKIP_ASM
-// 86.0%, see doc/problematic_functions.md
 // Fills a sample attribute record with the defaults: full volume, centre pan, render mode 8, nothing else.
 int SND_attrsetdef(SNDSAMPLEATTR* attr)
 {
@@ -33,7 +32,6 @@ int SND_attrsetdef(SNDSAMPLEATTR* attr)
 
 INCLUDE_ASM("snd/cmn/sattrdef", SNDI_calcfxlevel);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 // Works out a channel's effect levels on one bus from its patch and programmed levels and the bus's own.
 void SNDI_calcfxlevel(int bus, int voice)
 {

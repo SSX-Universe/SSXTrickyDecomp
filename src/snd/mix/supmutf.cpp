@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/mix/supmutf", SFILTER_unpackmtf);
 #ifdef SKIP_ASM
-// 82.0%, see doc/problematic_functions.md
 // Decodes MicroTalk speech, clearing what lies past the end of the sample; -1 once it has ended.
 int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
@@ -54,7 +53,6 @@ int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, in
 
 INCLUDE_ASM("snd/mix/supmutf", SFILTER_unpackmtfinit);
 #ifdef SKIP_ASM
-// 41.9%, see doc/problematic_functions.md
 void SFILTER_unpackmtfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKMTFSTATE* pups = (UNPACKMTFSTATE*)pstate;

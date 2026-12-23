@@ -8,7 +8,6 @@
 
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackf);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
 // Reads 16-bit PCM, clearing what lies past the end of the sample; -1 once it has ended.
 int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
@@ -29,7 +28,7 @@ int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int 
         if (pups->bits16 != 0) {
             func_002DECAC(pdst, pups->psample + curframe, frames * 2);
         }
-        libc__unoptimized_memset(pdst + frames, 0, (framestoup - frames) * 2);
+        memset(pdst + frames, 0, (framestoup - frames) * 2);
     }
     return 1;
 }
@@ -37,7 +36,6 @@ int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int 
 
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfinit);
 #ifdef SKIP_ASM
-// 47.5%, see doc/problematic_functions.md
 void SFILTER_unpackfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;

@@ -67,7 +67,6 @@ int SNDPLATFORM_packetplaydestroy(int handle)
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATPPv);
 #ifdef SKIP_ASM
-// 84.1%, see doc/problematic_functions.md
 // Starts the voices of a packet channel through the mixer. Returns 0.
 int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
                            SNDSAMPLEFORMAT* format, void** ptsdata)

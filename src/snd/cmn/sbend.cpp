@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sbend", SNDpitchbend__Fii);
 #ifdef SKIP_ASM
-// 84.8%, see doc/problematic_functions.md
 int SNDpitchbend(int handle, int bend)
 {
     int voice;

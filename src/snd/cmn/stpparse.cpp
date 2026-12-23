@@ -7,7 +7,6 @@
 
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
 // Unpacks the next timbre's tags into patch; returns whether another one follows.
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 {
@@ -19,7 +18,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     SNDTAGINFO info;
     int i;
 
-    libc__unoptimized_memset(azimuth, 0, sizeof(azimuth));
+    memset(azimuth, 0, sizeof(azimuth));
     patch->ptimbre = info.ptag = static_cast<unsigned char*>(*cursor);
     for (i = 0; i < 38; i++) {
         ptr[i] = 0;

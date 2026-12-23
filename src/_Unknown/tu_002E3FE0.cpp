@@ -7,9 +7,8 @@
 
 INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E3FE0);
 #ifdef SKIP_ASM
-// 84.4%, see doc/problematic_functions.md
-// Works out the high-pass filter's coefficients for a cutoff frequency: a Hamming-windowed sinc, turned into a high pass
-// and scaled to unity gain at half the rate.
+// Works out the high-pass filter's coefficients for a cutoff frequency: a Hamming-windowed sinc, turned into a high
+// pass and scaled to unity gain at half the rate.
 void func_002E3FE0(HPFSTATE* phps, int frequency, int rate)
 {
     short i;
@@ -52,7 +51,6 @@ void func_002E3FE0(HPFSTATE* phps, int frequency, int rate)
 
 INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E4238);
 #ifdef SKIP_ASM
-// 44.0%, see doc/problematic_functions.md
 void func_002E4238(HPFSTATE* phps, int frequency, int rate)
 {
     phps->fir.gain = 1.0f;
@@ -62,7 +60,6 @@ void func_002E4238(HPFSTATE* phps, int frequency, int rate)
 
 INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E4260);
 #ifdef SKIP_ASM
-// 17.5%, see doc/problematic_functions.md
 void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain)
 {
     phps->fir.gain = gain;
@@ -72,7 +69,6 @@ void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain)
 
 INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E4280);
 #ifdef SKIP_ASM
-// 79.4%, see doc/problematic_functions.md
 // The high-pass filter's process function.
 int func_002E4280(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {

@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
 #ifdef SKIP_ASM
-// 93.1%, see doc/problematic_functions.md
 // Clips samples and scales them: pulls the input from the node feeding it, if any, passing on a result of 0 or less;
 // each sample is clamped to the node's range and multiplied by the gain >> 7, four at a time.
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)

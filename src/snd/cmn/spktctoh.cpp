@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/spktctoh", SNDPKTPLAYI_voicetopackethandle__Fi);
 #ifdef SKIP_ASM
-// 84.2%, see doc/problematic_functions.md
 // Returns the packet player channel whose sound is the given voice, -1 if none.
 int SNDPKTPLAYI_voicetopackethandle(int voice)
 {

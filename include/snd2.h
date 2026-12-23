@@ -16,7 +16,8 @@ int func_002C15C8(int handle, short value, int flag);
 void func_002C1A38(int handle);      // destroys the player
 
 // PATH library start-up calls (unnamed): registers a callback the library timer calls (arguments 5 and 100 are what
-// the one caller passes), and a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook slot.
+// the one caller passes), and a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook
+// slot.
 void func_002CEBE8(int (*callback)(void), int a, int b);
 void SNDSYS_add100hzclient(void (*callback)(void));
 int printf(const char* format, ...);

@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/SNDI_cos", SNDI_cos__Ff);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
 // Taylor series up to x^12, after bringing the angle down to at most 2 pi.
 float SNDI_cos(float angle)
 {

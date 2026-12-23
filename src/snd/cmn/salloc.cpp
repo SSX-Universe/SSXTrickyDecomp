@@ -19,7 +19,6 @@ int SNDVOICEI_isreserved(int voice, int count)
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_alloc__FiiPiii);
 #ifdef SKIP_ASM
-// 77.9%, see doc/problematic_functions.md
 // Takes numchan channels out of [first, end): free ones first, longest free first, then the lowest priority
 // ones. Returns the first channel and its new handle, or -9.
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
@@ -124,7 +123,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_free__Fi);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
+// SSX 3's helper.
 static inline void freechannel(CHANPUB* chan)
 {
     chan->status = 0;
@@ -152,7 +151,7 @@ void SNDVOICEI_free(int voice)
                 }
             }
         }
-        chan = &D_00350FB8.chan[voice];
+        chan = &D_00350FB8.chan[voice]; // retail works the pointer out again here (0x2D4FE0)
         if (count == 1) {
             freechannel(chan);
         } else if (D_00350FB8.chan[master].status == 2 && voice != master && count == 2) {

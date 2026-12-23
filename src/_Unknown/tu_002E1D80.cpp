@@ -8,7 +8,6 @@
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxaf);
 #ifdef SKIP_ASM
-// 53.7%, see doc/problematic_functions.md
 // Decodes framestoup frames of an EA-XA sample, clearing what lies past its end; -1 once it has ended. Blocks are 28
 // frames in 15 bytes; what a block gives beyond the frames asked for is kept for the next call.
 int SFILTER_unpackxaf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
@@ -81,7 +80,6 @@ int SFILTER_unpackgetframexaf(void* pstate)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxafinit);
 #ifdef SKIP_ASM
-// 26.6%, see doc/problematic_functions.md
 void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKXAFSTATE* pups = (UNPACKXAFSTATE*)pstate;
@@ -100,9 +98,9 @@ void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E1FF0);
 #ifdef SKIP_ASM
-// 76.3%, see doc/problematic_functions.md
-// SFILTER_unpackxalf once the sustain loop has been reached: goes back to the block with the sustain start at the end of
-// the loop, restoring the history saved there.
+// 99.3%, see doc/problematic_functions.md
+// SFILTER_unpackxalf once the sustain loop has been reached: goes back to the block with the sustain start at the end
+// of the loop, restoring the history saved there.
 int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
     UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
@@ -167,9 +165,8 @@ int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int re
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxalf);
 #ifdef SKIP_ASM
-// 65.8%, see doc/problematic_functions.md
-// Decodes a looped EA-XA sample up to the block with the sustain start, whose history it saves; func_002E1FF0 then takes
-// over.
+// Decodes a looped EA-XA sample up to the block with the sustain start, whose history it saves; func_002E1FF0 then
+// takes over.
 int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
     UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
@@ -241,7 +238,6 @@ int SFILTER_unpackgetframexalf(void* pstate)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxalfinit);
 #ifdef SKIP_ASM
-// 39.7%, see doc/problematic_functions.md
 void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
@@ -262,7 +258,6 @@ void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxapf);
 #ifdef SKIP_ASM
-// 91.4%, see doc/problematic_functions.md
 // Decodes EA-XA from the packet player, fetching the next packet when the current one runs out; each packet starts with
 // the decoder history. Without a packet the rest is cleared once anything played. Returns the frames produced since the
 // last report.
@@ -315,7 +310,7 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
                 pups->curframe = 0;
             } else if (framestoup > 0) {
                 if (pups->prevframesunpacked != 0) {
-                    libc__unoptimized_memset(pups->xa.pdst, 0, framestoup * 2);
+                    memset(pups->xa.pdst, 0, framestoup * 2);
                 }
                 pups->xa.pdst += framestoup;
                 framestoup = 0;
@@ -335,7 +330,6 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxapfinit);
 #ifdef SKIP_ASM
-// 56.5%, see doc/problematic_functions.md
 void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKXAPFSTATE* pups = (UNPACKXAPFSTATE*)pstate;
@@ -356,7 +350,6 @@ void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
 
 INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E2848);
 #ifdef SKIP_ASM
-// 83.8%, see doc/problematic_functions.md
 // Moves up to want frames from the start of a buffer to *ppdst, advancing it, and the rest of the buffer down to its
 // start. Returns the number moved out.
 int func_002E2848(int have, short* pbuf, int want, short** ppdst)

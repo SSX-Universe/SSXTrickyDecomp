@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sfxlevel", SNDfxlevel);
 #ifdef SKIP_ASM
-// 81.4%, see doc/problematic_functions.md
 // Sets the level a playing sound sends to an fx bus, on each of its channels.
 int SNDfxlevel(int handle, int bus, int value)
 {

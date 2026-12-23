@@ -212,6 +212,8 @@ void SNDI_mutexfree(void);
 void SNDI_mutexlock(void);
 void SNDI_mutexunlock(void);
 
+void SNDSYSI_timerservice(int hz);  // the library's timer service
+
 extern "C" {
 void func_00308C70(void* buffer, int count);                              // sceSifSetCmdBuffer
 void sceSifAddCmdHandler(int command, void (*handler)(void* packet, void* data), void* data);
@@ -232,7 +234,6 @@ unsigned int isceSifSendCmd(int command, void* packet, int packetSize, void* src
 void* sceSifAllocIopHeap(int size);
 int sceSifFreeSysMemory(void* mem);
 
-void func_002D05A0(int hz);  // the library's timer service
 void func_002D0908(void);    // enters the library's critical section
 void func_002D0938(void);    // leaves it
 void SNDDRV_vu0setmacflags(int flags);

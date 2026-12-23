@@ -7,7 +7,6 @@
 
 INCLUDE_ASM("snd/mix/smixfram", MIX_getframe);
 #ifdef SKIP_ASM
-// 62.2%, see doc/problematic_functions.md
 int MIX_getframe(int voice)
 {
     SNDMIXVOICE* psmv = &sndmix.smv[voice];

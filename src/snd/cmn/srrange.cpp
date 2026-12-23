@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/srrange", randrange__Fi);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 // A random number from -range to range; range is clamped to 0..0x10000.
 int randrange(int range)
 {

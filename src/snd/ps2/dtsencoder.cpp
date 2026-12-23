@@ -16,7 +16,6 @@ void SNDSYS_linkdtsencoder()
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmatospr);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
 void DTSENC_dmatospr(void* a, void* b, int count, int flags)
 {
     do {
@@ -34,7 +33,6 @@ void DTSENC_dmatospr(void* a, void* b, int count, int flags)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmafromspr);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
 void DTSENC_dmafromspr(void* a, void* b, int count, int flags)
 {
     do {
@@ -52,8 +50,8 @@ void DTSENC_dmafromspr(void* a, void* b, int count, int flags)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_putbits);
 #ifdef SKIP_ASM
-// Appends the low n bits of a value, most significant first, to the encoder's output frame. Bytes are addressed with the index XOR 1 (the frame is stored as byte-swapped
-// 16-bit words) and each one is cleared when first written.
+// Appends the low n bits of a value, most significant first, to the encoder's output frame. Bytes are addressed with
+// the index XOR 1 (the frame is stored as byte-swapped 16-bit words) and each one is cleared when first written.
 void DTSENC_putbits(int value, int n)
 {
     unsigned int fieldBits = value << (0x20 - n);
@@ -84,7 +82,6 @@ void DTSENC_putbits(int value, int n)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_writeheader);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 // Writes the fixed header and side information of a frame.
 void DTSENC_writeheader(void)
 {
@@ -151,7 +148,6 @@ void DTSENC_writeheader(void)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_encodelfe);
 #ifdef SKIP_ASM
-// 82.5%, see doc/problematic_functions.md
 // Encodes a frame of the LFE channel: 8 decimated samples
 // as 8-bit codes plus their scale-factor index. The peak magnitude picks the scale index, through the small table below
 // 4, otherwise from a log2 estimate taken from the float bits corrected against the scale-factor table.
@@ -198,9 +194,9 @@ void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_filterblock);
 #ifdef SKIP_ASM
-// 83.5%, see doc/problematic_functions.md
-// Decodes the four
-// parts of a block through the transform passes, using scratchpad DMA when both buffers are in main memory.
+// 99.2%, see doc/problematic_functions.md
+// Runs the four parts of a block through the transform passes, using scratchpad DMA when both buffers are in main
+// memory.
 void DTSENC_filterblock(char* source, char* output, char* line)
 {
     int useDma;
@@ -270,9 +266,7 @@ void DTSENC_filterblock(char* source, char* output, char* line)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize40);
 #ifdef SKIP_ASM
-// 91.0%, see doc/problematic_functions.md
-// Quantizes and packs one channel's subband samples into the frame: bands 0-13 as 10-bit codes, the rest as 8-bit
-//.
+// Quantizes and packs one channel's subband samples into the frame: bands 0-13 as 10-bit codes, the rest as 8-bit.
 void DTSENC_quantize40(int ch)
 {
     tChannel* blk;
@@ -304,7 +298,7 @@ void DTSENC_quantize40(int ch)
     out = D_00403B00->Unknown08 + (ch * 220 + 234);
     quantized = D_00403B04->UnknownA00;
     for (i = 0; i < 14; i++) {
-        DTSENC_quantize10bit((char*)D_00403B04 + i * 0x40, quantized, 1.0f / (float)D_00351B60[sf[i]]);
+        DTSENC_quantize10bit(D_00403B04->Unknown000[i], quantized, 1.0f / (float)D_00351B60[sf[i]]);
         out[1] = quantized[0] >> 2;
         out[0] = (quantized[0] << 6) | (quantized[1] >> 4);
         out[3] = (quantized[1] << 4) | (quantized[2] >> 6);
@@ -328,7 +322,8 @@ void DTSENC_quantize40(int ch)
         out += 10;
     }
     for (; i < 24; i++) {
-        DTSENC_quantize8bit((float*)((char*)D_00403B04 + i * 0x40), (unsigned char*)quantized, 1.0f / (float)D_00351B60[sf[i]]);
+        DTSENC_quantize8bit(D_00403B04->Unknown000[i], (unsigned char*)quantized,
+                            1.0f / (float)D_00351B60[sf[i]]);
         codeBytes = (unsigned char *)quantized;
         out[1] = codeBytes[0];
         out[0] = codeBytes[1];
@@ -353,8 +348,7 @@ void DTSENC_quantize40(int ch)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales40);
 #ifdef SKIP_ASM
-// Packs every channel's scale factor indices into the frame, two channels (42 bytes of swapped 16-bit words) at a time
-//.
+// Packs every channel's scale factor indices into the frame, two channels (42 bytes of swapped 16-bit words) at a time.
 void DTSENC_packscales40(void)
 {
     unsigned char* out;
@@ -414,7 +408,6 @@ void DTSENC_packscales40(void)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize51);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 // Quantizes one channel's 24 bands and packs them into the output frame at ch * 172 + 284: a scale factor per band
 // from its peak and weight, then 10-bit codes for bands 0-4, 8-bit codes for bands 5-13 and 5-bit codes for bands
 // 14-23 (two bands per pass). The second 8 samples of each band go 0x35C bytes further on.
@@ -451,7 +444,7 @@ void DTSENC_quantize51(int ch)
     quantized = D_00403B04->UnknownA00;
     bytes = (unsigned char*)quantized;
     for (i = 0; i < 5; i++) {
-        DTSENC_quantize10bit((char*)D_00403B04 + i * 0x40, quantized, 1.0f / (float)D_00351B60[scale[i]]);
+        DTSENC_quantize10bit(D_00403B04->Unknown000[i], quantized, 1.0f / (float)D_00351B60[scale[i]]);
         out[1] = (out[1] & 0xF8) | (quantized[0] >> 7);
         out[0] = (quantized[0] << 1) | (quantized[1] >> 9);
         out[3] = quantized[1] >> 1;
@@ -477,7 +470,8 @@ void DTSENC_quantize51(int ch)
         out += 10;
     }
     for (; i < 14; i++) {
-        DTSENC_quantize8bit((float*)((char*)D_00403B04 + i * 0x40), (unsigned char*)quantized, 1.0f / (float)D_00351B60[scale[i]]);
+        DTSENC_quantize8bit(D_00403B04->Unknown000[i], (unsigned char*)quantized,
+                            1.0f / (float)D_00351B60[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 5);
         out[0] = (bytes[0] << 3) | (bytes[1] >> 5);
         out[3] = (bytes[1] << 3) | (bytes[2] >> 5);
@@ -499,7 +493,8 @@ void DTSENC_quantize51(int ch)
         out += 8;
     }
     for (; i < 24; i += 2) {
-        DTSENC_quantize5bit((float*)((char*)D_00403B04 + i * 0x40), (unsigned char*)quantized, 1.0f / (float)D_00351B60[scale[i]]);
+        DTSENC_quantize5bit(D_00403B04->Unknown000[i], (unsigned char*)quantized,
+                            1.0f / (float)D_00351B60[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 2);
         out[0] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[3] = (bytes[2] << 4) | (bytes[3] >> 1);
@@ -512,7 +507,8 @@ void DTSENC_quantize51(int ch)
         out[0x35E] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
         out[0x361] = bytes[14] | (bytes[13] << 5);
         out[0x360] = (out[0x360] & 7) | (bytes[15] << 3);
-        DTSENC_quantize5bit((float*)((char*)D_00403B04 + (i + 1) * 0x40), (unsigned char*)quantized, 1.0f / (float)D_00351B60[scale[i + 1]]);
+        DTSENC_quantize5bit(D_00403B04->Unknown000[i + 1], (unsigned char*)quantized,
+                            1.0f / (float)D_00351B60[scale[i + 1]]);
         out[4] = (out[4] & 0xF8) | (bytes[0] >> 2);
         out[7] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[6] = (bytes[2] << 4) | (bytes[3] >> 1);
@@ -532,9 +528,7 @@ void DTSENC_quantize51(int ch)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales51);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
-// Packs every channel's scale factor indices and then the low-frequency channel into the frame
-//.
+// Packs every channel's scale factor indices and then the low-frequency channel into the frame.
 void DTSENC_packscales51(int* inputs)
 {
     signed char values[8];
@@ -645,9 +639,8 @@ int DTSENC_getbuffersize(int type, int rate, int* size0, int* size1)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_init);
 #ifdef SKIP_ASM
-// 79.4%, see doc/problematic_functions.md
-// Sets up the encoder state in a buffer for a mode and quality; returns -1 for a bad mode and -2 for a bad quality
-//.
+// 90.8%, see doc/problematic_functions.md
+// Sets up the encoder state in a buffer for a mode and quality; returns -1 for a bad mode and -2 for a bad quality.
 int DTSENC_init(int mode, int rate, char* buf)
 {
     int i;
@@ -726,9 +719,7 @@ int DTSENC_init(int mode, int rate, char* buf)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_encodeframe);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
-// Encodes one frame from the channels' input into an output buffer; returns -3 for a misaligned input or output
-//.
+// Encodes one frame from the channels' input into an output buffer; returns -3 for a misaligned input or output.
 int DTSENC_encodeframe(int* data, int output, char* buf)
 {
     int i;

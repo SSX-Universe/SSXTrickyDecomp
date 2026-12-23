@@ -13,7 +13,6 @@ INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3B2C);
 
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3BB0);
 #ifdef SKIP_ASM
-// 88.2%, see doc/problematic_functions.md
 // Runs a one-pole low-pass filter over a buffer.
 void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
 {
@@ -28,7 +27,6 @@ void func_002E3BB0(LPFRC* plpf, int frames, short* pdata)
 
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3C00);
 #ifdef SKIP_ASM
-// 81.7%, see doc/problematic_functions.md
 // The low-pass filter's process function.
 int func_002E3C00(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
@@ -49,7 +47,6 @@ int func_002E3C00(void* pstate, int frames, short* psrc, short* pdst, int reques
 
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3C90);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
 // Sets the low-pass filter's ratio.
 void func_002E3C90(LPFRCSTATE* plps, float ratio)
 {
@@ -75,7 +72,6 @@ void func_002E3CC0(LPFRCSTATE* plps)
 
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3CE8);
 #ifdef SKIP_ASM
-// 52.2%, see doc/problematic_functions.md
 // Runs a symmetric 9-tap FIR filter over 16-bit samples, clamping the result.
 void func_002E3CE8(FIRSTATE* pfir, int frames, short* psrc, short* pdst)
 {

@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sgettag", SNDI_gettag__FP10SNDTAGINFO);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 int SNDI_gettag(SNDTAGINFO* info)
 {
     while (*info->ptag == 0xFC) {

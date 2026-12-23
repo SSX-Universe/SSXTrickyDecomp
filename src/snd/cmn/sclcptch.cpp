@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sclcptch", iSNDdetunetolinear__Fi);
 #ifdef SKIP_ASM
-// 76.1%, see doc/problematic_functions.md
 int iSNDdetunetolinear(int detune)
 {
     int pitch = 0x1000;
@@ -35,7 +34,6 @@ int iSNDdetunetolinear(int detune)
 
 INCLUDE_ASM("snd/cmn/sclcptch", iSNDcalcpitch__Fi);
 #ifdef SKIP_ASM
-// 93.0%, see doc/problematic_functions.md
 // Works out a channel's pitch: the detune (the initial detune plus the pitch bend and the pitch LFO, each scaled by
 // its range) becomes a linear pitch once and is cached in detunepitch; finalpitch is that times progpitch.
 void iSNDcalcpitch(int key)

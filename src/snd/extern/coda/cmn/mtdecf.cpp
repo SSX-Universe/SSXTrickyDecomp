@@ -43,7 +43,6 @@ void Snd::discardbits(UTALKSTATE_CODA* state, int count)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", readsamples__3SndPQ23Snd15UTALKSTATE_CODAiPf);
 #ifdef SKIP_ASM
-// 88.2%, see doc/problematic_functions.md
 // Decodes the excitation of one MicroTalk subframe, every other of 108 samples. Voiced frames use the variable-length
 // code: symbols 4 and up are values, 2-3 a run of 7 to 70 zeros, 0-1 an escape (7 plus a unary count, then a sign bit).
 // Unvoiced frames use 2-bit codes: -2, +2, or 0 in a single bit.
@@ -122,7 +121,6 @@ void Snd::interpolate(float* sample)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", reftolpc__3SndPfT1);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 // Converts MicroTalk's 12 reflection coefficients into the 12 coefficients of the synthesis filter (lattice to direct
 // form, done through the impulse response).
 void Snd::reftolpc(float* ref, float* lpc)
@@ -155,7 +153,6 @@ void Snd::reftolpc(float* ref, float* lpc)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", filter__3SndPQ23Snd15UTALKSTATE_CODAii);
 #ifdef SKIP_ASM
-// 74.2%, see doc/problematic_functions.md
 // Runs the synthesis filter over count 12-sample blocks of the frame from index.
 void Snd::filter(UTALKSTATE_CODA* state, int index, int count)
 {
@@ -168,7 +165,6 @@ void Snd::filter(UTALKSTATE_CODA* state, int index, int count)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", initmut__3SndPUcPQ23Snd15UTALKSTATE_CODA);
 #ifdef SKIP_ASM
-// 76.0%, see doc/problematic_functions.md
 // Starts the MicroTalk bit reader on new data: loads its first byte, reads the stream header (the reduced-bandwidth
 // flag, the voicing threshold and the 64-entry fixed-gain table) and clears the reflection coefficients, filter history
 // and adaptive codebook.
@@ -199,7 +195,6 @@ void Snd::initmut(unsigned char* data, UTALKSTATE_CODA* state)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", decodemut__3SndPQ23Snd15UTALKSTATE_CODA);
 #ifdef SKIP_ASM
-// 88.7%, see doc/problematic_functions.md
 // Decodes one MicroTalk frame (432 samples) in 4 subframes.
 void Snd::decodemut(UTALKSTATE_CODA* state)
 {

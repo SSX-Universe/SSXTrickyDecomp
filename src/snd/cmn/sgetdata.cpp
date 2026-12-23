@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/sgetdata", SNDI_getb__FPvi);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
 int SNDI_getb(void* data, int size)
 {
     unsigned char* p = static_cast<unsigned char*>(data);

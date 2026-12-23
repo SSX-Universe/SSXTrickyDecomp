@@ -32,7 +32,6 @@ int SNDPKTPLAYI_overhead(int channels)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_overhead);
 #ifdef SKIP_ASM
-// 63.3%, see doc/problematic_functions.md
 int SNDPKTPLAY_overhead(int channels)
 {
     return SNDPKTPLAYI_overhead(channels) + SNDPLATFORM_packetoverhead();
@@ -41,7 +40,7 @@ int SNDPKTPLAY_overhead(int channels)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_create);
 #ifdef SKIP_ASM
-// 44.4%, see doc/problematic_functions.md
+// 68.7%, see doc/problematic_functions.md
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
                       void (*pframesfunc)(int chan, int frames, void* clientdata), void* pclientdata, void* mem,
                       int memsize)
@@ -80,7 +79,7 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
 #ifdef SKIP_ASM
-// 84.8%, see doc/problematic_functions.md
+// 98.6%, see doc/problematic_functions.md
 // Sets a voice up for the channel's packets and starts it, trying each render mode until one plays.
 // Returns the sound's handle, or a negative error.
 int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, SNDPLAYOPTS* options)
@@ -181,7 +180,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 #ifdef SKIP_ASM
-// 61.9%, see doc/problematic_functions.md
+// 78.4%, see doc/problematic_functions.md
 // Queues a packet. Returns its handle, or -13 when the queue is full.
 int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
 {
@@ -248,7 +247,6 @@ int SNDPKTPLAY_purge(int chan, int first, int last)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_stop);
 #ifdef SKIP_ASM
-// 86.8%, see doc/problematic_functions.md
 int SNDPKTPLAY_stop(int chan)
 {
     SNDPACKETCHAN* pc = D_00358C38[chan];
@@ -267,7 +265,6 @@ int SNDPKTPLAY_stop(int chan)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_destroy);
 #ifdef SKIP_ASM
-// 78.8%, see doc/problematic_functions.md
 int SNDPKTPLAY_destroy(int chan)
 {
     SNDPLATFORM_packetplaydestroy(chan);
@@ -278,7 +275,7 @@ int SNDPKTPLAY_destroy(int chan)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 // Gives the platform channel its next packet: the samples (or -1 when the packet has none), their length and whether
 // they continue the last ones. Returns 0 when nothing is queued. The master channel also releases the packet it
 // has finished with.
@@ -331,7 +328,6 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_freeframes__Fiii);
 #ifdef SKIP_ASM
-// 82.9%, see doc/problematic_functions.md
 // The platform played frames: counted (and passed to pframesfunc) for the master channel only.
 void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
 {
@@ -348,7 +344,7 @@ void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDSTRMI_getrequestptr__Fi);
 #ifdef SKIP_ASM
-// 44.5%, see doc/problematic_functions.md
+// 52.0%, see doc/problematic_functions.md
 // The request with this handle, or 0 when there is none; the stream is the handle's low byte.
 SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
 {

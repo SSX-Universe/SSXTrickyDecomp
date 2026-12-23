@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/slib", iSNDcalcvol__Fi);
 #ifdef SKIP_ASM
-// 86.2%, see doc/problematic_functions.md
 // A channel's volume: the patch, programmed, envelope and master volumes, then the volume LFO and the volume table.
 void iSNDcalcvol(int channel)
 {

@@ -7,7 +7,6 @@
 
 INCLUDE_ASM("snd/cmn/spat2hdr", SNDI_patchtohdr__FPvP11TAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESC);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 // Reads a patch's sample format, attributes and description from its tags.
 void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, SNDSAMPLEDESC* desc)
 {
@@ -19,14 +18,14 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
     char** ref;
     int ch;
 
-    libc__unoptimized_memset(vals, 0, sizeof(vals));
+    memset(vals, 0, sizeof(vals));
     n = 0;
     flags = 8;
     modes = 1;
-    libc__unoptimized_memset(format, 0, sizeof(*format));
+    memset(format, 0, sizeof(*format));
     ref = 0;
-    libc__unoptimized_memset(attr, 0, sizeof(*attr));
-    libc__unoptimized_memset(desc, 0, sizeof(*desc));
+    memset(attr, 0, sizeof(*attr));
+    memset(desc, 0, sizeof(*desc));
     SND_attrsetdef(attr);
     info.ptag = reinterpret_cast<unsigned char*>(patch + 1);
     format->samplerate = 22050;

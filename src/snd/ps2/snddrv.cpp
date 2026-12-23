@@ -53,7 +53,6 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 // Puts the VU0 registers SNDDRV_vu0save saved back.
 void SNDDRV_vu0restore(void* buf)
 {
@@ -112,7 +111,6 @@ void SNDDRV_vu0restore(void* buf)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprsave);
 #ifdef SKIP_ASM
-// 75.2%, see doc/problematic_functions.md
 // Saves the scratchpad's work area and the DMA channel registers.
 void SNDDRV_sprsave(void)
 {
@@ -130,7 +128,6 @@ void SNDDRV_sprsave(void)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprrestore);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
 // Puts back what SNDDRV_sprsave saved.
 void SNDDRV_sprrestore(void)
 {
@@ -147,7 +144,6 @@ void SNDDRV_sprrestore(void)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_iopcall);
 #ifdef SKIP_ASM
-// 83.7%, see doc/problematic_functions.md
 // Calls a function of the IOP driver with size bytes of data and returns its reply.
 int SNDDRV_iopcall(int number, void* source, int size)
 {
@@ -161,7 +157,6 @@ int SNDDRV_iopcall(int number, void* source, int size)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_freegroupvoice);
 #ifdef SKIP_ASM
-// 53.3%, see doc/problematic_functions.md
 // Frees a software mixer voice, given by its mixer index (the mixer's voice-done callback).
 void SNDDRV_freegroupvoice(int voice)
 {
@@ -191,7 +186,7 @@ void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 #ifdef SKIP_ASM
-// 46.7%, see doc/problematic_functions.md
+// 53.9%, see doc/problematic_functions.md
 // Fills in the output capabilities and the default settings. Returns 0.
 int SNDPLATFORM_outputcaps()
 {
@@ -250,7 +245,7 @@ int SNDPLATFORM_outputcaps()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputset__Fv);
 #ifdef SKIP_ASM
-// 84.2%, see doc/problematic_functions.md
+// 96.8%, see doc/problematic_functions.md
 // Applies the output settings: clamps them to what the hardware can do, then, once the library is running, takes over
 // only the ones that may still change. Returns 0.
 int SNDPLATFORM_outputset()
@@ -342,7 +337,6 @@ int SNDPLATFORM_outputset()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_freeendedvoices);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
 // Frees the hardware voices whose sound has ended on the IOP.
 void SNDDRV_freeendedvoices(void)
 {
@@ -379,7 +373,6 @@ void SNDDRV_freeendedvoices(void)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sifcmdhandler);
 #ifdef SKIP_ASM
-// 57.9%, see doc/problematic_functions.md
 // The SIF command handler: a finished transfer frees its queue slot; the packet buffer's address is kept and wakes the
 // sound thread.
 void SNDDRV_sifcmdhandler(void* packet, void* data)
@@ -402,7 +395,6 @@ void SNDDRV_sifcmdhandler(void* packet, void* data)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_strcat);
 #ifdef SKIP_ASM
-// 51.1%, see doc/problematic_functions.md
 // strcat without a return value.
 void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 {
@@ -418,7 +410,7 @@ void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
-// 45.1%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 // Lays out the buffer of tagged blocks the sound thread sends the IOP each frame.
 void SNDDRV_initpacketbuffer(void)
 {
@@ -426,13 +418,11 @@ void SNDDRV_initpacketbuffer(void)
     int length;
     int* size;
     unsigned short* pcmSize;
-    unsigned short dtsBlock;
-    unsigned short effectBlock;
     int channels;
     int i;
 
     D_003531C0.ppacketbuf = (char*)((int)D_00355F80 | 0x20000000);
-    libc__unoptimized_memset(D_003531C0.ppacketbuf, 0, 0x2C00);
+    memset(D_003531C0.ppacketbuf, 0, 0x2C00);
     length = samples = (D_00350FB8.sso.set.outputrate << 9) / 48000;
     D_003531C0.packetbufused = 0;
     *(int*)D_003531C0.ppacketbuf = 0;
@@ -453,8 +443,7 @@ void SNDDRV_initpacketbuffer(void)
     if (D_00350FB8.sso.set.routemaincpufxtoiopcpu) {
         *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 2;
         D_003531C0.packetbufused += 4;
-        effectBlock = D_003531C0.packetbufused;
-        D_003531C0.packetbufused = effectBlock + 0xC;
+        D_003531C0.packetbufused += 0xC;
         MIX_setfxdest((int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused));
         D_003531C0.packetbufused += samples * 4;
     }
@@ -480,10 +469,9 @@ void SNDDRV_initpacketbuffer(void)
         *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 5;
         D_003531C0.packetbufused += 4;
         // The DTS block is a 0xC-byte header and 0x800 bytes of output.
-        dtsBlock = D_003531C0.packetbufused;
         D_003531C0.packetbufused += 0xC;
         D_003531C0.pdtsout = D_003531C0.ppacketbuf + D_003531C0.packetbufused;
-        D_003531C0.packetbufused = dtsBlock + 0x80C;
+        D_003531C0.packetbufused += 0x800;
     }
     *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 6;
     D_003531C0.packetbufused += 4;
@@ -500,7 +488,6 @@ void SNDDRV_initpacketbuffer(void)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_thread);
 #ifdef SKIP_ASM
-// 93.6%, see doc/problematic_functions.md
 // The sound thread: mixes, encodes and sends one buffer to the IOP every time its semaphore is signalled.
 void SNDDRV_thread(void* arg)
 {
@@ -513,7 +500,7 @@ void SNDDRV_thread(void* arg)
         if (D_00350FB8.profileenter != 0) {
             D_00350FB8.profileenter();
         }
-        func_002D05A0(94);
+        SNDSYSI_timerservice(94);
         SNDDRV_freeendedvoices();
         MIX_audioslice(D_003531C0.pmixout, D_003531C0.framesamples);
         if (D_00350FB8.sso.set.outputspdifmode & 2) {
@@ -543,7 +530,7 @@ void SNDDRV_thread(void* arg)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
+// 97.7%, see doc/problematic_functions.md
 // Starts the PS2 driver: the packet buffer, the DTS encoder (spdif mode bit 2), the IOP modules, the sound thread, the
 // software mixer, then the driver on the IOP. Returns 0, or -1 when a module doesn't load.
 int SNDPLATFORM_init()
@@ -589,7 +576,7 @@ int SNDPLATFORM_init()
         }
         size = (D_00350FB8.sso.set.outputchannels + D_00350FB8.sso.set.outputlfe) << 10;
         D_003531C0.UnknownAF4 = (char*)SNDMEMI_allocz(size);
-        libc__unoptimized_memset(D_003531C0.UnknownAF4, 0, size);
+        memset(D_003531C0.UnknownAF4, 0, size);
         if (D_00350FB8.sso.set.outputchannels == 4) {
             D_003531C0.UnknownAF8[1] = D_003531C0.UnknownAF4;
             D_003531C0.UnknownAF8[0] = D_003531C0.UnknownAF4 + 0xC00;
@@ -697,7 +684,6 @@ int SNDPLATFORM_init()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_restore__Fv);
 #ifdef SKIP_ASM
-// 87.6%, see doc/problematic_functions.md
 // Shuts the driver down: leaves the critical section, turns the effect off, lets the server run 10 more ticks, stops
 // the IOP driver, then frees what SNDPLATFORM_init allocated. Returns 0.
 int SNDPLATFORM_restore()
@@ -743,7 +729,6 @@ void iSNDserve()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_stop__Fi);
 #ifdef SKIP_ASM
-// 82.6%, see doc/problematic_functions.md
 // Stops and frees a channel's voices. Returns 0.
 int SNDPLATFORM_stop(int key)
 {
@@ -775,7 +760,6 @@ int SNDPLATFORM_stop(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setpitch__Fi);
 #ifdef SKIP_ASM
-// 88.3%, see doc/problematic_functions.md
 // Applies a channel's pitch to each of its voices: the sample rate over the output rate (4096 = 1.0, 65536 for the
 // mixer) times finalpitch. Returns 0.
 int SNDPLATFORM_setpitch(int key)
@@ -813,7 +797,6 @@ int SNDPLATFORM_setpitch(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setfxlevel__Fii);
 #ifdef SKIP_ASM
-// 89.3%, see doc/problematic_functions.md
 // Applies the levels SNDI_calcfxlevel worked out for the effect bus to each of a channel's voices; SPU voices only have
 // the send switched on or off. Returns 0.
 int SNDPLATFORM_setfxlevel(int key, int bus)
@@ -852,7 +835,6 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setvol__Fi);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
 // Applies a channel's volume and speaker gains to each of its voices.
 void SNDPLATFORM_setvol(int key)
 {
@@ -911,7 +893,6 @@ void SNDPLATFORM_setvol(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_timemult__Fii);
 #ifdef SKIP_ASM
-// 81.8%, see doc/problematic_functions.md
 int SNDPLATFORM_timemult(int key, int timemult)
 {
     CHANPUB* chan = &D_00350FB8.chan[key];
@@ -928,7 +909,6 @@ int SNDPLATFORM_timemult(int key, int timemult)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setcliplevel);
 #ifdef SKIP_ASM
-// 83.2%, see doc/problematic_functions.md
 // Sets the clip level of a channel's software mixer voices.
 void SNDDRV_setcliplevel(int key, int level)
 {
@@ -945,7 +925,6 @@ void SNDDRV_setcliplevel(int key, int level)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_lowpass__Fii);
 #ifdef SKIP_ASM
-// 81.8%, see doc/problematic_functions.md
 // Sets the low-pass cutoff of a channel's software mixer voices, as a fraction of half the output rate.
 void SNDPLATFORM_lowpass(int key, int cutoff)
 {
@@ -964,7 +943,6 @@ void SNDPLATFORM_lowpass(int key, int cutoff)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_highpass);
 #ifdef SKIP_ASM
-// 83.2%, see doc/problematic_functions.md
 // Sets the high-pass cutoff of a channel's software mixer voices.
 void SNDPLATFORM_highpass(int key, int cutoff)
 {
@@ -981,7 +959,6 @@ void SNDPLATFORM_highpass(int key, int cutoff)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexalloc__Fv);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 // Creates the sound library's mutex, unowned.
 void SNDI_mutexalloc()
 {
@@ -997,7 +974,6 @@ void SNDI_mutexalloc()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexfree__Fv);
 #ifdef SKIP_ASM
-// 44.0%, see doc/problematic_functions.md
 void SNDI_mutexfree()
 {
     volatile SNDPLATFORMSTATE* state = &D_003531C0; // shared by the sound thread and the game
@@ -1008,7 +984,6 @@ void SNDI_mutexfree()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexlock__Fv);
 #ifdef SKIP_ASM
-// 85.0%, see doc/problematic_functions.md
 void SNDI_mutexlock()
 {
     int thread = GetThreadId();
@@ -1026,7 +1001,6 @@ void SNDI_mutexlock()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexunlock__Fv);
 #ifdef SKIP_ASM
-// 89.3%, see doc/problematic_functions.md
 void SNDI_mutexunlock()
 {
     int thread = GetThreadId();
@@ -1047,7 +1021,6 @@ void SNDI_mutexunlock()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setupiopfx);
 #ifdef SKIP_ASM
-// 65.2%, see doc/problematic_functions.md
 // Sends the mixer's effect to the IOP: hooks the mixer, counts the change in the packet buffer and copies the settings
 // after it. Type 0 is no effect.
 void SNDDRV_setupiopfx(int type)
@@ -1109,7 +1082,6 @@ void SNDDRV_reverbmode(unsigned int setting, int delay, int feedback)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initfx);
 #ifdef SKIP_ASM
-// 77.4%, see doc/problematic_functions.md
 // Sets the effect type for some rendermode bits: 0x40 the SPU's reverb, 0x20 the IOP's effect, 0x10 the mixer's.
 void SNDDRV_initfx(int flags, int type)
 {
@@ -1149,7 +1121,6 @@ void SNDDRV_initfx(int flags, int type)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_resetfx);
 #ifdef SKIP_ASM
-// 91.5%, see doc/problematic_functions.md
 // Sets an effect bus's rendermode bits (the bus number is in the low bits) and applies its settings once the library is
 // running. Returns 0.
 int SNDDRV_resetfx(int flags)
@@ -1234,7 +1205,7 @@ void SNDDRV_mirrorgains(int angle, short* x, short* y, int dx, int dy)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_set3dpos__Fi);
 #ifdef SKIP_ASM
-// 93.9%, see doc/problematic_functions.md
+// 99.5%, see doc/problematic_functions.md
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos(int key)
 {
@@ -1324,7 +1295,6 @@ int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii);
 #ifdef SKIP_ASM
-// 74.9%, see doc/problematic_functions.md
 // Starts a timbre's voices on a channel through its render path (SPU, IOP CPU or the mixer). Returns 0.
 int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
                            int highpasscutoff)
@@ -1386,7 +1356,6 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int ti
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_download);
 #ifdef SKIP_ASM
-// 72.5%, see doc/problematic_functions.md
 int SNDPLATFORM_download(int type, void* src, void* dst, int size)
 {
     return SNDDRV_queuedownload(type, (int)src, (int)dst, size, 10);
@@ -1395,7 +1364,6 @@ int SNDPLATFORM_download(int type, void* src, void* dst, int size)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_downloadcomplete);
 #ifdef SKIP_ASM
-// 72.5%, see doc/problematic_functions.md
 int SNDPLATFORM_downloadcomplete(int id)
 {
     return SNDDRV_waittransfer(id);
@@ -1404,7 +1372,6 @@ int SNDPLATFORM_downloadcomplete(int id)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getcurframe__Fi);
 #ifdef SKIP_ASM
-// 68.0%, see doc/problematic_functions.md
 // The frame a voice has reached: the rendermode picks which kind of voice it is (SPU, IOP CPU or main CPU).
 int SNDPLATFORM_getcurframe(int key)
 {
@@ -1423,7 +1390,6 @@ int SNDPLATFORM_getcurframe(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_startnexttransfer);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 // Descriptive name: sends a block to the IOP once the last transfer is done. SSX 3 calls SNDDRV_sendblock in both
 // functions that use this; here retail has it inlined.
 static inline void sendBlockToIop(unsigned int data, unsigned int addr, int size, int inInterrupt)
@@ -1432,7 +1398,7 @@ static inline void sendBlockToIop(unsigned int data, unsigned int addr, int size
 
     transfer.data = data;
     transfer.size = size;
-    transfer.addr = (unsigned int)addr;
+    transfer.addr = addr;
     transfer.mode = 0;
     if (inInterrupt) {
         iFlushCache(0);
@@ -1495,7 +1461,7 @@ void SNDDRV_startnexttransfer(int inInterrupt)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_kicktransfers);
 #ifdef SKIP_ASM
-// 81.2%, see doc/problematic_functions.md
+// 93.8%, see doc/problematic_functions.md
 // Starts the next queued transfer when none is running. Interrupts are off meanwhile, unless it is called from one.
 void SNDDRV_kicktransfers(int inInterrupt)
 {
@@ -1519,7 +1485,7 @@ void SNDDRV_kicktransfers(int inInterrupt)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuetransfer);
 #ifdef SKIP_ASM
-// 81.2%, see doc/problematic_functions.md
+// 86.2%, see doc/problematic_functions.md
 // Queues one transfer to sound memory, its size rounded up to 64 bytes, and returns its id; type 0x100 copies straight
 // to IOP memory. Returns 0 when all 28 slots are taken.
 int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
@@ -1567,7 +1533,6 @@ int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuedownload);
 #ifdef SKIP_ASM
-// 80.9%, see doc/problematic_functions.md
 // Queues a transfer to sound memory in pieces of up to 4 KB. Before each piece it waits until at least 5 of the 28
 // queue slots are free. Returns the last piece's id, 0 for a size of 0.
 int SNDDRV_queuedownload(int type, int src, int dst, int size, int priority)
@@ -1577,7 +1542,7 @@ int SNDDRV_queuedownload(int type, int src, int dst, int size, int priority)
 
     while (size > 0) {
         chunk = 0x1000;
-        if (!(size > 0xFFF)) {
+        if (size <= 0xFFF) {
             chunk = size;
         }
         while (28 - (signed char)D_003531C0.numtransfers < 5) {
@@ -1613,7 +1578,7 @@ int SNDDRV_waittransfer(int id)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_transferdone);
 #ifdef SKIP_ASM
-// 75.1%, see doc/problematic_functions.md
+// 82.6%, see doc/problematic_functions.md
 // Frees the queue slot of a finished transfer and starts the next one.
 void SNDDRV_transferdone(int id)
 {
@@ -1633,7 +1598,6 @@ void SNDDRV_transferdone(int id)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sendblock);
 #ifdef SKIP_ASM
-// 90.6%, see doc/problematic_functions.md
 // Sends a block to the IOP once the last transfer is done.
 void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
 {
@@ -1652,7 +1616,6 @@ int func_002DE4A8(void)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
 // Copies count quadwords to the scratchpad; flag 0x10000 waits for the end.
 void SNDDRV_dmatospr(int a, int b, int count, int flags)
 {
@@ -1675,7 +1638,6 @@ void SNDDRV_dmatospr(int a, int b, int count, int flags)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmafromspr);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
 // Copies count quadwords from the scratchpad; flag 0x10000 waits for the end.
 void SNDDRV_dmafromspr(int a, int b, int count, int flags)
 {
@@ -1718,7 +1680,7 @@ void SNDDRV_clipsegment(int* start, int* count)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memalloc);
 #ifdef SKIP_ASM
-// 62.8%, see doc/problematic_functions.md
+// 69.3%, see doc/problematic_functions.md
 // Allocates sound memory: size + 0x40 bytes of IOP heap for type 0x100; otherwise finds the first gap of the sorted
 // segment table, clipped to the limits, that holds the size in 64-byte units, inserts a segment there and returns its
 // address, or 0 when nothing fits.
@@ -1786,7 +1748,6 @@ void* SNDPLATFORM_memalloc(int type, int size)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memfree);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 // Frees sound memory: IOP heap for type 0x100, else the SPU memory segment starting at the address. Returns 0, or -8
 // when no segment starts there.
 int SNDPLATFORM_memfree(int type, void* mem)
@@ -1843,7 +1804,6 @@ int SNDPLATFORM_memlimits(int low, int high)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_memlargest);
 #ifdef SKIP_ASM
-// 81.5%, see doc/problematic_functions.md
 // Finds the largest free block of SPU memory: checks the gaps before, between and after the allocated segments, stores
 // the block's address in *out and returns its size in bytes.
 int SNDDRV_memlargest(int* out)
@@ -1899,7 +1859,6 @@ int SNDDRV_memlargest(int* out)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_filteradd);
 #ifdef SKIP_ASM
-// 84.6%, see doc/problematic_functions.md
 // Adds a custom filter to each of a channel's software mixer voices; -7 for other render kinds.
 int SNDPLATFORM_filteradd(int key, SNDFILTERDEF* filter)
 {
@@ -1918,7 +1877,6 @@ int SNDPLATFORM_filteradd(int key, SNDFILTERDEF* filter)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_filterremove);
 #ifdef SKIP_ASM
-// 83.6%, see doc/problematic_functions.md
 // Removes a custom filter from each of a channel's software mixer voices. Returns 0.
 int SNDPLATFORM_filterremove(int key, int order)
 {

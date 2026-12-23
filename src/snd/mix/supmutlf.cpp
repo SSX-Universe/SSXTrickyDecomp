@@ -8,7 +8,6 @@
 
 INCLUDE_ASM("snd/mix/supmutlf", SFILTER_unpackmtpf);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 // Decodes MicroTalk speech from the packet player, fetching the next packet when the current one runs out. Without a
 // packet the rest is cleared once anything played. Returns the frames produced since the last report.
 int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
@@ -30,7 +29,7 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
             pups->curframe = 0;
             if (psample == 0) {
                 if (pups->prevframesunpacked != 0) {
-                    libc__unoptimized_memset(pdst, 0, framestoup * 2);
+                    memset(pdst, 0, framestoup * 2);
                 }
                 pups->totalframes = 0;
                 return pups->prevframesunpacked;
@@ -68,7 +67,6 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
 
 INCLUDE_ASM("snd/mix/supmutlf", SFILTER_unpackmtpfinit);
 #ifdef SKIP_ASM
-// 66.7%, see doc/problematic_functions.md
 void SFILTER_unpackmtpfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKMTPFSTATE* pups = (UNPACKMTPFSTATE*)pstate;

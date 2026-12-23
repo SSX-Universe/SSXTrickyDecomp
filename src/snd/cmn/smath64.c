@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/smath64", iSNDmulu64);
 #ifdef SKIP_ASM
-// 44.4%, see doc/problematic_functions.md
 // Multiplies two unsigned 32-bit values into a 64-bit result (low word, high word) from the four 16 x 16-bit partial
 // products (EE longs are 64-bit, so each product is a __muldi3 call).
 tSndU64 iSNDmulu64(unsigned int a, unsigned int b)

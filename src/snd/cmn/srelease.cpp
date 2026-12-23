@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/srelease", SNDrelease);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
 // Releases a sound: moves each of its voices into the release part of its volume envelope (a voice with no release
 // segment is stopped). Returns the voice found, negative when the sound is gone.
 int SNDrelease(int handle)

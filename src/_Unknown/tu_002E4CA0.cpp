@@ -8,7 +8,6 @@
 
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4CA0);
 #ifdef SKIP_ASM
-// 77.4%, see doc/problematic_functions.md
 // Sets the effect up from its settings: works out each delay line's gains and allocates its buffer.
 void func_002E4CA0(int rate, SNDFXCONFIG* config)
 {
@@ -31,7 +30,7 @@ void func_002E4CA0(int rate, SNDFXCONFIG* config)
             D_0035AB98[line].Unknown14 = -D_0035AB98[line].Unknown10;
             size = SNDI_findprime(rate, SNDI_getb(pconfig[line].time, 2));
             D_0035AB98[line].pbuf = (int*)SNDMEMI_allocz(size * 4);
-            libc__unoptimized_memset(D_0035AB98[line].pbuf, 0, size * 4);
+            memset(D_0035AB98[line].pbuf, 0, size * 4);
             D_0035AB98[line].size = size;
             D_0035AB98[line].Unknown04 = size;
             D_0035AB98[line].Unknown00 = 0;
@@ -45,7 +44,6 @@ void func_002E4CA0(int rate, SNDFXCONFIG* config)
 
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4EC0);
 #ifdef SKIP_ASM
-// 79.1%, see doc/problematic_functions.md
 // Frees the delay lines' buffers.
 void func_002E4EC0(void)
 {

@@ -7,7 +7,6 @@
 
 INCLUDE_ASM("_Unknown/tu_002E13F8", MIX_filterremove);
 #ifdef SKIP_ASM
-// 84.7%, see doc/problematic_functions.md
 // Removes the filter of the given priority from a voice's chain: runs its restore function, unlinks it and frees it.
 // The chain must not be empty.
 void MIX_filterremove(int voice, int order)

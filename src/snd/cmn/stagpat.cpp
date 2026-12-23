@@ -26,7 +26,6 @@ int SNDBANKI_findfreekey()
 
 INCLUDE_ASM("snd/cmn/stagpat", SNDBANKI_playtimbre__FiiPvP11SNDPLAYOPTSP15SNDIPATCHHEADERiii);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 // Sets a channel up for one timbre and starts it, trying each render mode of the patch until one plays.
 // Returns the handle, or -9.
 int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch,
@@ -148,7 +147,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
 
 INCLUDE_ASM("snd/cmn/stagpat", SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS);
 #ifdef SKIP_ASM
-// 91.5%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 // Plays every timbre of a patch that takes the key and velocity. The ones still playing share a patch key,
 // the last being the master. Returns the last handle, or a negative error.
 int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, SNDPLAYOPTS* options)
