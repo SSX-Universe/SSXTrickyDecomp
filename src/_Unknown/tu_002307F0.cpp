@@ -2260,7 +2260,13 @@ void cBXAudio::func_00233740(cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002337C8__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 82.5%, see doc/problematic_functions.md
+// Descriptive name: sayEvent4C. The return value it passes on is why retail doesn't end with a tail call (82.5% with the
+// call in place).
+static inline int sayEvent4C()
+{
+    return func_0022F068();
+}
+
 void cBXAudio::func_002337C8(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
@@ -2269,7 +2275,7 @@ void cBXAudio::func_002337C8(cBoarder* rider)
         func_00235D58(this, 0x13) &&
         rider == GetFocusRider(-1) &&
         rider->Unknown5820.Unknown74.Unknown14 < 6) {
-        func_0022F068();
+        sayEvent4C();
     }
 }
 #endif
@@ -2392,7 +2398,12 @@ int func_00233B70(cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233BA0__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
+// Descriptive name: sayTrickEvent, like sayEvent4C (96.3% with the call in place).
+static inline int sayTrickEvent(const int& player, const int& trick, const int& size)
+{
+    return func_0022EF28(player, trick, size);
+}
+
 void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
 {
     if (rider->Unknown418 < 0 &&
@@ -2409,14 +2420,19 @@ void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
         }
         int trick;
         func_00233AB0(&trick, count, kind);
-        func_0022EF28(player, trick, func_00233B70(rider));
+        sayTrickEvent(player, trick, func_00233B70(rider));
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233CB8__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 80.1%, see doc/problematic_functions.md
+// Descriptive name: sayEvent2C, like sayEvent4C (80.1% with the call in place).
+static inline int sayEvent2C()
+{
+    return func_0022EB30();
+}
+
 void func_00233CB8(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
@@ -2424,7 +2440,7 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider)
         D_0032DE8C != 6 &&
         !audio->ReplayMode() &&
         rider == audio->GetFocusRider(-1)) {
-        func_0022EB30();
+        sayEvent2C();
     }
 }
 #endif
