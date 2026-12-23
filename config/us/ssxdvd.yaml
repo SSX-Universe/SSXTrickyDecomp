@@ -154,9 +154,6 @@ segments:
       - [0x3e6c0, cpp, _Unknown/tu_0013D6C0]
       - [0x3f0b8, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
-      - [0x50508, cpp, _Unknown/unk_0014F508]
-      - [0x50510, cpp, _Unknown/tu_0014F510]
-      - [0x50550, cpp, _Unknown/tu_0014F550]
       - [0x50608, cpp, _Unknown/tu_0014F608]
       - [0x50a00, cpp, _Unknown/tu_0014FA00]
       - [0x51670, cpp, _Unknown/tu_00150670]
@@ -782,8 +779,6 @@ segments:
       - [0x26c600, .rodata, object/scriptnode]
       - [0x26d390, .rodata, object/railmannode]
       - [0x26f3e0, .rodata, main/lessonman]
-      - [0x26fdd0, .rodata, _Unknown/tu_0014F510]
-      - [0x270010, .rodata, _Unknown/tu_0014F550]
       - [0x270028, .rodata, _Unknown/tu_0014F608]
       - [0x2700c0, .rodata, ai/player]
       - [0x270a50, .rodata, _Unknown/tu_00154688]

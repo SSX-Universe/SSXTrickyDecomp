@@ -306,7 +306,6 @@ borders. They become one unit only when it is certain which file the small unit 
 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
-| `_Unknown/tu_0014F550` | 14F550-14F608 | 14F020-14F608 |
 | `_Unknown/tu_0016DF40` | 16DF40-16DF80 | 16DD68-16DF80 |
 | `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
 | `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
@@ -391,6 +390,7 @@ only what GCC writes at the end of a file.
 |---|---|---|---|
 | 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
 | 13D680-13D6C0 | `object/scriptnode` | the name string of its type info (cReplayRecordHeader, 0x36C1B0) follows cScriptNodeState's (0x36C198, used by 0x13D630 of the unit) directly | the file's last type info; ordinary functions follow from 0x13D6C0 |
+| 14F508-14F608 | `main/lessonman` | the name strings of its type info (cAIStateHandler 0x36EDD0, cLessonManState 0x36F010) stand in one run with cLoadLessonHandler's (0x36EDB8, used by 0x14F4B8 of the unit), 25 strings without a repeat or other data | type info 0x14F5B0 and the copies 0x14F570 (operator delete) and 0x14F5F0 end the file |
 
 ## Small units kept
 
@@ -398,8 +398,6 @@ only what GCC writes at the end of a file.
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/unk_0014F508` | 14F508 | no unit on both sides of it |
-| `_Unknown/tu_0014F510` | 14F510 | type info of `cAIStateHandler`, and no function of that class in the unit before it |
 | `_Unknown/tu_0015AD18` | 15AD18 | type info of `cBoarderSequenceState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
 | `_Unknown/tu_0016DF00` | 16DF00 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |

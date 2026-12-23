@@ -31,7 +31,6 @@ _Unknown/tu_00228F88
 _Unknown/tu_0022E4E0
 _Unknown/tu_002714C0
 _Unknown/unk_00106DC0
-_Unknown/unk_0014F508
 _Unknown/unk_001790B0
 _Unknown/unk_00186BA8
 _Unknown/unk_00250420
