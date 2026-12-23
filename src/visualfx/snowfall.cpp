@@ -7,51 +7,11 @@
 #include "math/eamath.h"
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
+#include "visualfx/snowfall.h"
 
 extern t3Vector D_003D0DA0;
 extern t3Vector D_003D0DB0;
 extern t3Vector D_003D0DC0;
-
-// A box of snow, sent to VU1 as it is (SSX 3 has another layout under this name). Size 0x90.
-struct tSnowBoxData {
-    /* 0x00 */ int Count;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ char Unknown0C[4];
-    /* 0x10 */ t4Vector Seed;
-    /* 0x20 */ t4Vector Origin;
-    /* 0x30 */ t4Vector AxisX;
-    /* 0x40 */ t4Vector AxisY;
-    /* 0x50 */ t4Vector AxisZ;
-    /* 0x60 */ t4Vector Color;
-    /* 0x70 */ t4Vector Unknown70;
-    /* 0x80 */ t4Vector Unknown80;
-};
-
-class cSnowFallMan : public cBxObjNode {
-public:
-    cSnowFallMan(int bucket);
-    virtual void update();
-    virtual void func_0017DF00();
-    void func_001C8EC8();
-    void func_001C90C8(float alpha);
-    void func_001C90D0(float density);
-    void func_001C9130(float size);
-    void func_001C91C0(float first, float second);
-    void func_001C9208(const t4Vector& velocity);
-    void func_001C9218();
-    void func_001C9310(const t4Vector& corner, tSnowBoxData* cell);
-    void func_001C9388(const t4Vector& centre, int x, int y, int z, int depth, int inside);
-
-    /* 0x010 */ tSnowBoxData Cells[2][2][2];
-    /* 0x490 */ t4Vector Offset;
-    /* 0x4A0 */ t4Vector Velocity;
-    /* 0x4B0 */ float Alpha;
-    /* 0x4B4 */ float Density;
-    /* 0x4B8 */ float CellSize;
-    /* 0x4BC */ float Unknown4BC;
-    /* 0x4C0 */ float Unknown4C0;
-};
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __12cSnowFallMani);
