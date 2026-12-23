@@ -16,7 +16,7 @@ constructor or destructor of any other unit does: the class can have a name of o
     python3 tools/check_vtables.py <unit> [...]    only these units (e.g. sound/bxaudio)
     add --write to write the list as it should be, --list to print every table that was compared, --missing to print the classes whose table retail has and we don't emit
 
-Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; delete that first if a header changed).
+Run after `python3 configure.py -c --objects && ninja` (it reads obj/current).
 Where a slot is wrong because the base class lacks a virtual, the base's declaration gets fixed, not a stub added in the derived
 class.
 
