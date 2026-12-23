@@ -33,26 +33,26 @@ int SNDI_midigetseqindex(int handle)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3838);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiupdatefade__Fi);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3938);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiseqover__Fi);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D39C8);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsenoteon__FiP11SNDMIDICHANii);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3B90);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsenoteoff__Fiii);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3C30);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsecontrol__FiP11SNDMIDICHANii);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3E18);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsepitchbend__FiP11SNDMIDICHANii);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D3F00);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiprocesstick__Fi);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D4108);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midiserver__Fv);
 
 INCLUDE_ASM("snd/cmn/smidi", func_002D4228);
 
 INCLUDE_ASM("snd/cmn/smidi", func_002D42C8);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D4308);
+INCLUDE_ASM("snd/cmn/smidi", SNDmidistopall);
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D4368);
+INCLUDE_ASM("snd/cmn/smidi", SNDseqstop);

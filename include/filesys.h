@@ -12,9 +12,9 @@ int REAL__unpacksize_wrapper_(void* data);
 int func_002C9488(const void* a, const void* b);
 
 int FILESYS_overhead(int handles, int names, int ops);
-int func_002CA368(int op);
-int func_002CA3B0(int op);
-void* func_002CA3E0(int op);
+int FILESYS_opstatus(int op);
+int FILESYS_operror(int op);
+void* FILESYS_opuserdata(int op);
 
 // Forwards to FILE_loadpackatz.
 int func_002C8BC8(const char* path, void* dest, int size);

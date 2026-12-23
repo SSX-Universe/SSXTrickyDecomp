@@ -47,9 +47,9 @@ int FILESYS_overhead(int handles, int names, int ops)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA368);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
 #ifdef SKIP_ASM
-int func_002CA368(int op)
+int FILESYS_opstatus(int op)
 {
     OP_def* id = (OP_def*)&op;
     if (id->sep.count != D_0034EEE4[id->sep.index].op.sep.count) {
@@ -59,17 +59,17 @@ int func_002CA368(int op)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3B0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
-int func_002CA3B0(int op)
+int FILESYS_operror(int op)
 {
     return D_0034EEE4[((OP_def*)&op)->sep.index].error;
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3E0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
-void* func_002CA3E0(int op)
+void* FILESYS_opuserdata(int op)
 {
     return D_0034EEE4[((OP_def*)&op)->sep.index].userdata;
 }
@@ -81,13 +81,13 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA5C0);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA628);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA6F8);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA7F8);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_exists);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA8A8);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_open);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 
@@ -103,21 +103,21 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAE70);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_addbig);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAFA8);
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_delbigclosecallback);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB1F0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setminpriority);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", REAL__FILESYS_setcurrentpath);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setcurrentpath);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB300);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_getcurrentpath);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB328);
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
 
@@ -133,10 +133,10 @@ void func_002CB9C8()
 
 INCLUDE_ASM("realcore/file/ps2/filesys", reserveop__Fv);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBB18);
+INCLUDE_ASM("realcore/file/ps2/filesys", freeop__FP17FILEOPERATION_def);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", reservehandle__Fv);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC28);
+INCLUDE_ASM("realcore/file/ps2/filesys", freehandle__FP10HANDLE_def);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC78);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/sbpatinf", func_002D1570);
+INCLUDE_ASM("snd/cmn/sbpatinf", SNDBANK_patchinfo);

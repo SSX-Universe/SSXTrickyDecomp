@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("mem/memblock", func_002CD168);
+INCLUDE_ASM("mem/memblock", MEM_initblock);

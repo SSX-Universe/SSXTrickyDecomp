@@ -38,6 +38,6 @@ int SNDMEMI_percentused(void)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/smemman", func_002D0B98);
+INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_allocz__Fi);
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_free__FPv);

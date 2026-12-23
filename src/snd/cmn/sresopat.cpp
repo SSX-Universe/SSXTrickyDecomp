@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/sresopat", func_002D1680);
+INCLUDE_ASM("snd/cmn/sresopat", SNDBANKI_asyncresolvepatch__FiP11TAGGEDPATCHPcPi);

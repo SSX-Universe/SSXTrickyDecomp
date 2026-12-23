@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/smidplay", func_002D4440);
+INCLUDE_ASM("snd/cmn/smidplay", SNDMIDI_play);

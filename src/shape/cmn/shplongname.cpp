@@ -9,7 +9,7 @@ struct tShapeHeader {
 };
 #endif
 
-INCLUDE_ASM("shape/cmn/shplongname", func_002C2610);
+INCLUDE_ASM("shape/cmn/shplongname", SHAPE_longname);
 
 INCLUDE_ASM("shape/cmn/shplongname", func_002C2660);
 #ifdef SKIP_ASM

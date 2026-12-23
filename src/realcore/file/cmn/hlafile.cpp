@@ -8,15 +8,15 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", newrequestid__FP16REQUESTSTRUCTtag);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", locaterequest__Fi);
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", func_002C57A8);
+INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest__FP16REQUESTSTRUCTtag);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", finishrequest__FP16REQUESTSTRUCTtag);
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", func_002C5898);
+INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilereadcallback__FiiPv);
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", func_002C59C0);
+INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilesizecallback__FiiPv);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileopencallback__FiiPv);
 

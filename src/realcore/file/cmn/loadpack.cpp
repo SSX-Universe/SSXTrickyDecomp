@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackz);
 
-INCLUDE_ASM("realcore/file/cmn/loadpack", func_002C8A70);
+INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpack);
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackatz);
 

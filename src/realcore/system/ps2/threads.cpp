@@ -17,15 +17,15 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CF008);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF068);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF0F8);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_yieldticks);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF1A8);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_yield);
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_iscurrent);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF250);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_getpriority);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF2A0);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_setpriority);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF2F8);
 

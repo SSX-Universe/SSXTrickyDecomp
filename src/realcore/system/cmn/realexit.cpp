@@ -6,9 +6,9 @@
 extern void (*D_0034F4F8[64])(void);
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/realexit", func_002CE950);
+INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
 
-INCLUDE_ASM("realcore/system/cmn/realexit", func_002CE9B0);
+INCLUDE_ASM("realcore/system/cmn/realexit", REAL_exit);
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_addexit);
 #ifdef SKIP_ASM

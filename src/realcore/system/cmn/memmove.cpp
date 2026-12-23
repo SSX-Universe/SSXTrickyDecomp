@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("realcore/system/cmn/memmove", MEM_move);
 
-INCLUDE_ASM("realcore/system/cmn/memmove", func_002CE298);
+INCLUDE_ASM("realcore/system/cmn/memmove", MEM_bcopy);
 
 INCLUDE_ASM("realcore/system/cmn/memmove", func_002CE2C0);
 #ifdef SKIP_ASM

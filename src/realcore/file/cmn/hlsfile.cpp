@@ -42,6 +42,6 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_save);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_savez);
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C88D8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksizez);
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8910);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksize);
