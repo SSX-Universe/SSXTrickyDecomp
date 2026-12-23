@@ -24,31 +24,13 @@
 #include "libdma.h"
 #include <stdio.h>
 
-// Clamps value to low..high.
-static inline float bracket(float low, float value, float high)
-{
-    if (value < low) {
-        return low;
-    }
-    if (high < value) {
-        return high;
-    }
-    return value;
-}
-
-// The same for whole numbers.
-static inline int bracketInt(int low, int value, int high)
-{
-    return low <= value ? (value <? high) : low;
-}
-
 // The VU1 programs' entry points (micro memory addresses; the MSCAL immediate is the address / 8).
 extern char D_70[];  // the matrix upload
 extern char D_130[]; // a grid mesh's first chunk
 extern char D_1E0[]; // a grid mesh's other chunks
 extern char D_5E0[]; // the menu strip
 
-// The bit pattern of a float (SSX 3's, from fog.cpp).
+// The bit pattern of a float (SSX 3's name and body, from fog.cpp).
 static inline int floatBits(float value)
 {
     union {
@@ -59,7 +41,7 @@ static inline int floatBits(float value)
     return bits.Int;
 }
 
-// What func_001E93B8 does, inlined: sets the command (and its packet) the draw state manager runs next.
+// Descriptive name: what func_001E93B8 does, inlined. Sets the command (and its packet) the draw state manager runs next.
 static inline void setCommand(tDrawState* state, bool& dirty, int command, unsigned long* packet)
 {
     int address = reinterpret_cast<int>(packet);
@@ -530,10 +512,10 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     GuardBandOffset.y() = cy + 2047.5f;
     GuardBandOffset.z() = zCentre + viewport->ZBias;
     GuardBandOffset.w() = 0.0f;
-    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
-    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
-    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
-    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
+    Scissor.X = bracket(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracket(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracket(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracket(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
     SortZRange = 40000.0f;
     SortZScale.x() = 1023.0f;
     SortZScale.y() = 0.0f;
@@ -544,6 +526,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
+// 96.8%, see doc/problematic_functions.md
 // Moves the depth range so that what is drawn at pos comes out bias nearer or further along the view's z axis.
 void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 {
@@ -701,10 +684,10 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     GuardBandOffset.y() = cy + 2047.5f;
     GuardBandOffset.z() = zCentre;
     GuardBandOffset.w() = 0.0f;
-    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
-    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
-    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
-    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
+    Scissor.X = bracket(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracket(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracket(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracket(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
     SortZRange = 40000.0f;
     SortZScale.x() = 1023.0f;
     SortZScale.y() = 0.0f;
@@ -1633,19 +1616,7 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
-// The size a refpacked block unpacks to (three bytes, high byte first).
-static inline int unpackedSize(const unsigned char* packed)
-{
-    int size = 0;
-    int n = 3;
-    packed += 2;
-    while (n--) {
-        size = (size << 8) + *packed++;
-    }
-    return size;
-}
-
+// 86.0%, see doc/problematic_functions.md
 // Replaces a texture's pixels with a shape's. A refpacked shape is unpacked into a temporary copy first.
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 {
@@ -1657,7 +1628,14 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
     if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == 0x10 &&
         reinterpret_cast<const unsigned char*>(shape + 1)[1] == 0xFB) {
         const unsigned char* packed = reinterpret_cast<const unsigned char*>(shape + 1);
-        int size = unpackedSize(packed) + 0x10;
+        // The size the block unpacks to: three bytes, high byte first.
+        const unsigned char* sizeBytes = packed + 2;
+        int unpackedSize = 0;
+        int n = 3;
+        while (n--) {
+            unpackedSize = (unpackedSize << 8) + *sizeBytes++;
+        }
+        int size = unpackedSize + 0x10;
         SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
         if (buffer) {
             MEM_fill(buffer, 0, size);
@@ -2327,7 +2305,7 @@ static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned in
     return (addr | cmd) | ((num << 16) | (flg << 15));
 }
 
-// The quadwords that size bytes take, rounded up.
+// Descriptive name: the quadwords that size bytes take, rounded up.
 static inline int quadwords(int size)
 {
     int count = size / 16;
@@ -2546,10 +2524,10 @@ void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
     ViewportStack[mViewportStackIdx].WindowY = y;
     ViewportStack[mViewportStackIdx].WindowW = w;
     ViewportStack[mViewportStackIdx].WindowH = h;
-    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
-    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
-    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
-    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
+    Scissor.X = bracket(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracket(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracket(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracket(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
     mDrawStateMan->func_001C4C38(&Scissor);
 }
 #endif

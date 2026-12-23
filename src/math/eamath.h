@@ -102,6 +102,19 @@ inline float minradian(float angle)
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
 }
 
+// Clamps x to [lo, hi] (a global helper in the PSP build). SSX 3's name; its body takes the upper clamp with the g++
+// minimum operator, while Tricky's callers compare and branch.
+inline float bracket(float lo, float x, float hi)
+{
+    if (x < lo) {
+        return lo;
+    }
+    if (hi < x) {
+        return hi;
+    }
+    return x;
+}
+
 // The int overload (SSX 3's name and body): a conditional expression with the g++ minimum.
 inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
 

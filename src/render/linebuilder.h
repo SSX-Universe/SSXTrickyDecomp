@@ -8,9 +8,10 @@
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 
+// Writes GS line primitives into a packet (SSX 3's class and names; size 0x10 here).
+//
 // SSX 3 closes a strip in a member of its own, CloseStrip. All inline members of this class are emitted out of line and
 // retail has no CloseStrip among them, so the code is written out twice here.
-// Writes GS line primitives into a packet (SSX 3's class and names; size 0x10 here).
 class cLineBuilder {
 public:
     cLineBuilder(unsigned long*& packet)

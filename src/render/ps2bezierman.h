@@ -51,7 +51,6 @@ struct tQueuedEntry {
     /* 0x94 */ int Index;
 };
 
-// One 0x18-byte entry of the patch pool; the lists run through Next.
 // Which list an entry is on (descriptive names; an enum because its store doesn't alias the lists' counts).
 enum ePatchList {
     PATCHLIST_4X4 = 0,
@@ -60,6 +59,7 @@ enum ePatchList {
     PATCHLIST_MIXED = 3
 };
 
+// One 0x18-byte entry of the patch pool; the lists run through Next.
 struct tPatchEntry {
     /* 0x00 */ ePatchList Type;
     /* 0x04 */ int Flag; // 3 if AddPatch's flag was set

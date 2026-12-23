@@ -71,7 +71,7 @@ void cPS2TexMan::Purge()
 
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcUiUiUiiT1T1i14eGMTexLockType);
 #ifdef SKIP_ASM
-// The power of two a texture size is, or -1 (only sizes up to 512 are valid).
+// Descriptive name: the power of two a texture size is, or -1 (only sizes up to 512 are valid).
 static inline int sizeLog2(int size)
 {
     for (int i = 0, bit = 1; i < 10; i++, bit <<= 1) {
@@ -83,8 +83,7 @@ static inline int sizeLog2(int size)
 }
 
 int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int height, unsigned int mipLevels,
-        int texelFormat,
-                           const char* name, const char* clut, int clutFormat, eGMTexLockType lockType)
+                           int texelFormat, const char* name, const char* clut, int clutFormat, eGMTexLockType lockType)
 {
     int lcm = 1;
     int l = 0;
@@ -124,7 +123,8 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Unknown3C = false;
         LoadTextures[NumLoadTextures].Unknown0C = pages;
         LoadTextures[NumLoadTextures].Unknown28 = new (name, Unknown18) char[size + 0x7F];
-        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
+        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
+            (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
         MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
         LoadTextures[NumLoadTextures].Unknown34 = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
@@ -149,7 +149,8 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Unknown3C = false;
         LoadTextures[NumLoadTextures].Unknown0C = pages;
         LoadTextures[NumLoadTextures].Unknown28 = new (name, Unknown18) char[size + 0x7F];
-        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
+        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
+            (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
         MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
         LoadTextures[NumLoadTextures].Unknown34 = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
@@ -175,10 +176,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
             LoadTextures[NumLoadTextures].Unknown3C = false;
             LoadTextures[NumLoadTextures].Unknown0C = pages;
             LoadTextures[NumLoadTextures].Unknown28 = new (name, Unknown18) char[size + 0x7F];
-            LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
+            LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
+                (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown28) + 0x7F) & ~0x7F);
             MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
             LoadTextures[NumLoadTextures].Unknown34 = new (name, Unknown18) char[0x47F];
-            LoadTextures[NumLoadTextures].Palette = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown34) + 0x7F) & ~0x7F);
+            LoadTextures[NumLoadTextures].Palette = reinterpret_cast<char*>(
+                (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].Unknown34) + 0x7F) & ~0x7F);
             char* to = LoadTextures[NumLoadTextures].Palette;
             const char* from = clut;
             for (int i = 0; i < 8; i++) {
@@ -631,7 +634,7 @@ int cPS2TexMan::func_001C3818(int textureId, int slot, unsigned long*& packet)
 }
 #endif
 
-// A quadword of the scratchpad (0x70000000), where retail builds the packet.
+// Descriptive name: a doubleword of the scratchpad (0x70000000), where retail builds the packet.
 static inline unsigned long& scratchpad(int offset)
 {
     return *reinterpret_cast<unsigned long*>(0x70000000 + offset);
