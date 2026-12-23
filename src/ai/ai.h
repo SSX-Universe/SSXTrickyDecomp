@@ -11,6 +11,7 @@
 
 class cDebugMenu;
 class cPS2GraphicsMan;
+union tComputerInput;
 
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
@@ -608,7 +609,7 @@ public:
     virtual ~cBoarder();
     virtual void update();
     virtual void func_00116AB8();
-    virtual void func_00122E50();
+    virtual void func_00122E50(tComputerInput* input);
     virtual void func_0011A348(tPathEventNode* event);
     virtual void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
     virtual void func_0011A7A0(float value);

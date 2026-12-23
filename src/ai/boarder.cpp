@@ -2104,9 +2104,12 @@ int cBoarder::func_00122E48()
 }
 #endif
 
-void func_00122E50()
+INCLUDE_ASM("ai/boarder", func_00122E50__8cBoarderP14tComputerInput);
+#ifdef SKIP_ASM
+void cBoarder::func_00122E50(tComputerInput*)
 {
 }
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122E58__8cBoarder);
 #ifdef SKIP_ASM
