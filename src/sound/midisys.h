@@ -5,6 +5,12 @@
 #include "sound/banksys.h"
 #include "sound/monitor.h"
 
+// What a level of play options plays with MIDI_Play (descriptive).
+struct tMidiBank {
+    /* 0x0 */ int mBank;
+    /* 0x4 */ char* mData;
+};
+
 // The MIDI bank system (sound/midisys.cpp in SSX 3's July 17 build). Only the members used by decompiled code are
 // declared.
 class cMidiSys : public cBankSys {
@@ -17,7 +23,7 @@ public:
     int func_00222798(cMonitorInstance* instance);
     int MIDI_Play(); // plays it with the current play options (descriptive name, as in SSX 3)
 
-    /* 0xA48 */ char* Unknown0A48; // a 0x20-byte new[] buffer ("MIDIBANKS")
+    /* 0xA48 */ tMidiBank* mMidiBank; // one per level of play options ("MIDIBANKS" is its allocation tag)
 };
 
 // The MIDI system, set by its constructor and cleared by its destructor.

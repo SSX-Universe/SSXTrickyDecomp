@@ -24,8 +24,16 @@ struct cDelayOpts {
 // mCloseOnEnd and no two-player members. Only the members used by decompiled code are named.
 class cSndPlayOpts : public cSoundSys {
 public:
+    cSndPlayOpts(eSOUNDDEF_MODE mode);
     ~cSndPlayOpts();
     int OPTS_GetViewport();
+    // Getters of the current level (SSX 3's names); inline, as in retail.
+    int OPTS_GetVol() { return mBaseVol[mInst]; }
+    float* OPTS_GetVolControl() { return mVolControl[mInst]; }
+    const void* OPTS_GetPos() { return mPosition[mInst]; }
+    float OPTS_GetRadius() { return mRadius[mInst]; }
+    cDelayOpts* OPTS_GetDelay() { return &mDelay[mInst]; }
+    SNDPLAYOPTS* OPTS_Current() { return &mCurrent[mInst]; }
     void OPTS_Open(); // pushes a level with the defaults
     // Setters of the current level (SSX 3's names).
     void OPTS_Position(const void* pos);
@@ -47,6 +55,8 @@ public:
     // Sets mRadius, and mVanish to vanish or, when that is negative, to radius (descriptive name, from SSX 3).
     void OPTS_Radius(float radius, float vanish);
     void OPTS_Close(); // pops a level
+    int OPTS_LibDefault(); // the sound library's defaults for the current level (SSX 3's name)
+    void OPTS_SetDefault(); // makes the current level the defaults (SSX 3's name)
     void resetCurrent(); // gives the current level the defaults (shared with OPTS_Open in SSX 3)
 
     /* 0x08 */ SNDPLAYOPTS mDefault;
@@ -70,6 +80,11 @@ public:
 inline int cSndPlayOpts::OPTS_GetViewport()
 {
     return mViewport[mInst];
+}
+
+inline void cSndPlayOpts::OPTS_SetDefault()
+{
+    mDefault = mCurrent[mInst];
 }
 
 inline void cSndPlayOpts::OPTS_Close()
@@ -99,6 +114,7 @@ inline void cSndPlayOpts::resetCurrent()
 
 #define SNDOPTS_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SNDOPTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
+#define SNDOPTS_FMAX(a, b) ((a) < (b) ? (b) : (a))
 
 inline void cSndPlayOpts::OPTS_Position(const void* pos)
 {
@@ -118,7 +134,7 @@ inline void cSndPlayOpts::OPTS_VolControl(float* control)
 
 inline void cSndPlayOpts::OPTS_ScaleVol(float scale)
 {
-    mBaseVol[mInst] = static_cast<int>(SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f));
+    mBaseVol[mInst] = static_cast<int>(SNDOPTS_FMAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f));
     mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
 }
 

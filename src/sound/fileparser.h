@@ -27,6 +27,7 @@ public:
     bool SkipSpace();
     bool SkipComment();
     int FindEOL();
+    void rewind() { mCursor = mStart; } // back to the start of the file (SSX 3's name)
 
     /* 0x000 */ int mSize; // the file's length
     /* 0x004 */ char* mStart;

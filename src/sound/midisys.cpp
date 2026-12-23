@@ -4,8 +4,14 @@
 #include "stdio.h"
 #include "string.h"
 #include "sound/fileparser.h"
+#include "snd2.h"
+#include "sound/controller.h"
 #include "sound/midisys.h"
 #include "sound/sndplayopts.h"
+
+// cBankMonitor and cBankMonitorInstance functions, not renamed yet (SSX 3's BANKMONITOR_Create and SetMIDI).
+cBankMonitorInstance* func_0020BD68(cBankMonitor* monitor, int handle, int volume, int type);
+void func_0020ABF8(cBankMonitorInstance* instance, char* data, int bank);
 
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM
@@ -216,7 +222,7 @@ cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cBankSys(MaxBanks, audioMode)
 {
     func_002D4228();
-    Unknown0A48 = new ("MIDIBANKS", 0) char[0x20];
+    mMidiBank = new ("MIDIBANKS", 0) tMidiBank[4];
     D_00343124 = this;
 }
 #endif
@@ -225,8 +231,8 @@ INCLUDE_ASM("sound/midisys", _$_8cMidiSys);
 #ifdef SKIP_ASM
 cMidiSys::~cMidiSys()
 {
-    if (Unknown0A48) {
-        delete[] Unknown0A48;
+    if (mMidiBank) {
+        delete[] mMidiBank;
     }
     D_00343124 = 0;
     func_002D42C8();
@@ -234,8 +240,69 @@ cMidiSys::~cMidiSys()
 #endif
 
 INCLUDE_ASM("sound/midisys", MIDI_Open__8cMidiSysiPc);
+#ifdef SKIP_ASM
+// 83.6%, see doc/problematic_functions.md
+void cMidiSys::MIDI_Open(int bank, char* data)
+{
+    OPTS_Open();
+    mMidiBank[mInst].mBank = bank;
+    mMidiBank[mInst].mData = data;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", MIDI_Play__8cMidiSys);
+#ifdef SKIP_ASM
+// 99.2%, see doc/problematic_functions.md
+// Plays the level's MIDI file, tracks it, and queues its echoes.
+int cMidiSys::MIDI_Play()
+{
+    int baseVol = OPTS_GetVol();
+    if (OPTS_GetPos()) {
+        OPTS_Vol(0);
+    } else if (OPTS_GetVolControl()) {
+        OPTS_ScaleVol(*OPTS_GetVolControl());
+    }
+    int inst = mInst;
+    int handle = -1;
+    int bank = -1;
+    if (BANK_Used(mMidiBank[inst].mBank)) {
+        bank = cBankManager::mBank[mMidiBank[inst].mBank].mBankHandle;
+    }
+    if (OPTS_GetRadius() == 0.0f && bank >= 0) {
+        char* data = mMidiBank[inst].mData;
+        func_002D0908();
+        handle = func_002D4440(OPTS_Current(), data, bank, -1);
+        func_002D0938();
+    }
+    cBankMonitorInstance* monitor = func_0020BD68(this, handle, baseVol, MONITOR_MIDI);
+    if (monitor) {
+        func_0020ABF8(monitor, mMidiBank[inst].mData, bank);
+    }
+    cDelayOpts* delay = OPTS_GetDelay();
+    if (delay->mCount > 0) {
+        int delayTime = 0;
+        int vol = baseVol * delay->mLevel / 100;
+        while (delay->mCount > 0) {
+            delay->mCount--;
+            delayTime += delay->mTime;
+            vol = vol * delay->mFeedback / 100;
+            if (vol > 0x7F) {
+                vol = 0x7F;
+            }
+            if (vol < 0) {
+                vol = 0;
+            }
+            if (vol == 0) {
+                break;
+            }
+            MONITOR_Create(delayTime, static_cast<tMonitorCallback>(&cMidiSys::func_00222798), OPTS_GetVolControl(),
+                           mMidiBank[inst].mBank, reinterpret_cast<int>(mMidiBank[inst].mData), vol, 0);
+        }
+    }
+    OPTS_Close();
+    return handle;
+}
+#endif
 
 INCLUDE_ASM("sound/midisys", func_00222798__8cMidiSysP16cMonitorInstance);
 #ifdef SKIP_ASM

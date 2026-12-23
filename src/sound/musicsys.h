@@ -18,7 +18,7 @@ class cBankManager;
 // by decompiled code are declared.
 class cMusicStream {
 public:
-    cMusicStream(int a, int b, int c, signed char d, int e, int f); // not decompiled yet
+    cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl, int bank);
     ~cMusicStream();
     int GetHandle(); // the stream's handle in the player table
     int GetRandomBank(); // a random number below mNumBankData
@@ -52,7 +52,8 @@ public:
     /* 0x00C */ float* mpVolControl;
     /* 0x010 */ signed char mVolume;
     /* 0x014 */ int mFadingOut;
-    /* 0x018 */ char Unknown018[0x40];
+    /* 0x018 */ char mPathData[0x20]; // the song's file names, under the music directory
+    /* 0x038 */ char mMusData[0x20];
     /* 0x058 */ char mLoopData[5][0x20]; // the loop bank file names, mNumBankData of them
     /* 0x0F8 */ unsigned int mNumBankData;
     /* 0x0FC */ int mTransitioning; // while a loop bank is loading or the beat monitor runs
@@ -69,7 +70,7 @@ public:
     /* 0x128 */ int Unknown128;
     /* 0x12C */ int mPathLevel;
     /* 0x130 */ int Unknown130; // the beats' level, in percent
-    /* 0x134 */ char Unknown134[0x7134 - 0x134];
+    /* 0x134 */ char mPathFile[0x7000]; // the path file mPathData names
 };
 
 // The music system. Only the members used by decompiled code are declared.
@@ -88,7 +89,8 @@ public:
     void func_00225C30();
     void func_00225C40(cBoarder* rider); // starts the beat monitor (unnamed)
     int func_00225CE0(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
-    void func_00224E68(const char* name, int count, float* volume); // plays a song by name (unnamed)
+    void MUSIC_Play(const char* name, int bank, float* volControl); // plays a song by name (SSX 3's name)
+    void MUSIC_Start(const char* name, int bank); // (SSX 3's name)
     void func_00225CA8(); // stops the beat monitor if one runs (unnamed)
     void func_00225260();
     void func_002253E8(int arg);
@@ -119,8 +121,9 @@ public:
     void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
-    /* 0x1260 */ char Unknown1260[0x12E0 - 0x1260];
-    /* 0x12E0 */ char SongNames[(0x36E0 - 0x12E0) / 0x20][0x20];
+    /* 0x1260 */ char mBasePath[0x80]; // the music directory (SSX 3's name)
+    /* 0x12E0 */ char SongNames[32][0x20];
+    /* 0x16E0 */ char mLoopPaths[32][0x100]; // each song's loop bank file
     /* 0x36E0 */ int mNumSongs;
     /* 0x36E4 */ int Unknown36E4;
     /* 0x36E8 */ int CurrentSong;

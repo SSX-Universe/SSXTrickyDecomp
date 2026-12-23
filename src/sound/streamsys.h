@@ -65,6 +65,8 @@ public:
     void func_0022A228(int stream, int volume); // unnamed
     void STREAM_Resume(); // resumes every stream (SSX 3's name)
     float func_00229FC8(int stream);
+    int func_0022A2D0(cMonitorInstance* instance); // monitor callback: releases the hold on request mData1 (unnamed)
+    float func_0022A008(int stream); // the length of the stream's current request (unnamed)
     void STREAM_Destroy(int stream); // deletes the stream's instance (SSX 3's name)
     void STREAM_SetBigFile(int stream, const char* path); // (SSX 3's name)
     int STREAM_Queue(int stream, int priority, const char* name, int offset); // (SSX 3's name)

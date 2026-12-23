@@ -11,6 +11,7 @@ class cSndPlayOpts;
 struct tCrowdFileList {
     tCrowdFileList();
     ~tCrowdFileList();
+    bool Load(const char* name, int memFlags); // adds a file (SSX 3's name)
     char* GetRandom(); // one of the files, or 0 when there are none
     void Purge(); // frees the files
 
@@ -34,12 +35,15 @@ struct tCrowdEntry {
     /* 0x00 */ int sampleID;   // the sound id it plays, -1 when free
     /* 0x04 */ int handle;     // the bank monitor handle, -1 when stopped
     /* 0x08 */ int numObjects; // how many slots use it
-    /* 0x0C */ char Unknown0C[0x24];
+    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x10 */ t4Vector mPosition;
+    /* 0x20 */ int mIndex; // which of the instance's three entries this is
+    /* 0x24 */ char Unknown24[0xC];
 };
 
 // One of an instance's fifteen sound slots (SSX 3's names). Size 0xC.
 struct tCrowdSlot {
-    /* 0x0 */ const void* pCrowdObjectPos; // non-null while the slot is in use
+    /* 0x0 */ const t4Vector* pCrowdObjectPos; // non-null while the slot is in use
     /* 0x4 */ int mVolume;
     /* 0x8 */ tCrowdEntry* pInfo;
 };
@@ -48,6 +52,7 @@ struct tCrowdSlot {
 // decompiled code uses is declared. The functions keep their addresses as names: SSX 3's names for them are its
 // own descriptions.
 struct tCrowdInstance {
+    tCrowdInstance();
     ~tCrowdInstance();
     void func_0021EFB0();
     void func_0021FC68(int slot, int value);
@@ -63,7 +68,7 @@ struct tCrowdInstance {
 
     /* 0x000 */ int mViewPort;
     /* 0x004 */ char Unknown004[0xC];
-    /* 0x010 */ char mPosition[0x10]; // the crowd's position vector, given to the play options
+    /* 0x010 */ t4Vector mPosition; // the crowd's position vector, given to the play options
     /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[15];
     /* 0x0D4 */ int mNumCrowdObjects;
     /* 0x0D8 */ int mBank;
@@ -89,6 +94,10 @@ public:
     virtual void BANKMONITOR_DestroyAll();
     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback);
     void CROWD_Update();
+    void CROWD_Init(const char* configName, const char* level, int numInstances, int bank); // (SSX 3's name)
+    void CROWD_ReadSection(FileParser& file); // (SSX 3's name)
+    // Slot 15: the viewport's crowd level, pitch and volume (unnamed; SSX 3's GetCrowdTrickLevel).
+    virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume) = 0;
     void func_00220BB8();
     void CROWD_SplitHandle(int handle, int* instance, int* slot);
     void CROWD_Stop(int handle, float fadeTime);

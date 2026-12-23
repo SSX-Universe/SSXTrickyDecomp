@@ -2,11 +2,30 @@
 #include "filesys.h"
 #include "realmem.h"
 #include "snd.h"
+#include "snd2.h"
 #include "string.h"
 #include "sound/sndplayopts.h"
 #include "sound/streamsys.h"
 
 INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
+#ifdef SKIP_ASM
+cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
+{
+    mFileHeader = 0;
+    mHandle = -1;
+    mBigHandle = 0;
+    mMemAllocType = memflags;
+    mQueuedTimeout = 0;
+    mVolumeScale = opts->OPTS_GetVolControl();
+    mBaseVol = opts->OPTS_GetVol();
+    if (mVolumeScale) {
+        opts->OPTS_ScaleVol(*mVolumeScale);
+    }
+    int bytes = func_002D2AC0(8, 300) + size;
+    mBuffer = new ("Stream", memflags) char[bytes];
+    mHandle = func_002D2888(opts->OPTS_Current(), 8, 300, mBuffer, bytes);
+}
+#endif
 
 INCLUDE_ASM("sound/streamsys", __15cStreamInstancei);
 #ifdef SKIP_ASM
@@ -77,6 +96,7 @@ void cStreamInstance::SetPitch(int Pitch)
 
 INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
+// 95.4%, see doc/problematic_functions.md
 void cStreamInstance::Update()
 {
     if (0x78 < mQueuedTimeout) {

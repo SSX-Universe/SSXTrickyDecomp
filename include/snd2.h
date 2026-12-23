@@ -32,13 +32,27 @@ void* func_002CCF98(const char* name, int size, int flags); // allocates a named
 int func_002D0F98(int* out, void* data);
 int SNDbankheadersize(int handle);
 void func_002D1448(void* block, int handle);
-int func_002D2AC0(int requests);     // the memory a stream needs
+int func_002D2AC0(int requests, int priority); // the memory a stream needs
 int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
 int func_002D3048(int stream, int value, int flags);
 int SNDpitchmult(int stream, int pitch);
 int func_002D3260(int stream);
 int func_002D3358(int stream);
 int func_002D1200(int stream);
+int func_002D2888(void* opts, int requests, int priority, void* buffer, int size); // creates a stream
+int func_002D1570(int bank, int patch, void* format, void* info, unsigned int* samples); // a patch's sample info
+int func_002D4440(void* opts, const char* data, int bank, int arg); // plays a MIDI file
+
+// PATH player set-up calls.
+void func_002C0B08(void* data); // prepares a loaded path file
+int func_002C0CB0(int a, int b, const char* name, int c, void* opts, int d, int e, void* buffer, int size);
+
+// The REAL file library's whole-file and big-file calls.
+void* func_002C8068(const char* name, int flags);                     // loads a file into a new block
+int func_002C82F0(const char* name, void* buffer, int size);          // loads a file into buffer
+void* func_002CC0D8(void* bigFile, const char* name);                 // finds an entry's data
+int func_002CC1B0(void* bigFile);                                     // the number of entries
+char* func_002CBDC0(void* bigFile, int a, int index, int* offset, int b); // an entry's name and offset
 
 float fmodf(float x, float y); // fmodf
 

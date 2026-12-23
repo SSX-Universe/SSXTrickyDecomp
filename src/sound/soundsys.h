@@ -36,6 +36,7 @@ public:
 // The base of every sound system class, inherited virtually. The vtable pointer sits at 0x4, after pManager.
 class cSoundSys {
 public:
+    cSoundSys(eSOUNDDEF_MODE mode);
     virtual ~cSoundSys();
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Unknown_2() = 0;

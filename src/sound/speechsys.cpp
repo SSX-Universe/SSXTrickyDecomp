@@ -1,10 +1,14 @@
 #include "common.h"
 #include "realmem.h"
+#include "snd2.h"
 #include "spch.h"
+#include "spch_internal.h"
 #include "filesys.h"
 #include "stdio.h"
 #include "string.h"
-#include "sound/speechsys.h"
+#include "sound/controller.h"
+
+int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
@@ -68,9 +72,9 @@ cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volCont
     mNumBanks = 0;
     Unknown348 = 0;
     Unknown34C = 0;
-    Unknown350 = 0;
-    Unknown354 = 0;
-    Unknown368 = 0;
+    mPosition = 0;
+    mPtr = 0;
+    mRadius = 0;
     Unknown008[0] = 0;
     for (int i = 0; i < 4; i++) {
         mSlots[i].mData = 0;
@@ -82,6 +86,87 @@ cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volCont
 #endif
 
 INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceii);
+#ifdef SKIP_ASM
+// 87.5%, see doc/problematic_functions.md
+extern const char* D_003436FC; // the speech config file
+
+// Reads the section's file names, and loads its headers file and banks.
+void cSpeechInstance::LoadConfig(int index, int section)
+{
+    FileParser file(D_003436FC, 0x10);
+    if (file.FindPartialSection(reinterpret_cast<const char*>(section))) {
+        file.SkipSectionNames();
+        char path[0x100];
+        char value[0x40];
+        char directory[0x40];
+        char bankName[0x20];
+        char bankPath[0x60];
+        while (!file.IsEOF()) {
+            char* key = file.GetName();
+            if (stricmp_("BIGFILE", key) == 0) {
+                file.AssignString("BIGFILE", value);
+                D_00343700->STREAM_SetBigFile(mStream, value);
+            }
+            if (stricmp_("BASEPATH", key) == 0) {
+                file.AssignString("BASEPATH", mBasePath);
+                sprintf(path, "%sheaders.big", mBasePath);
+                mSlotData[mNumSlots] = func_002C8068(path, 0);
+                if (mSlotData[mNumSlots]) {
+                    directory[0] = 0;
+                    sprintf(path, "%seventdat\\events.evt", mBasePath);
+                    char* entry = path;
+                    int length = func_002FD260(path);
+                    int i = 0;
+                    while (i < length) {
+                        if (path[i++] == '|') {
+                            strncpy(directory, path, i);
+                            entry = path + i;
+                            directory[i] = 0;
+                            break;
+                        }
+                    }
+                    void* events = func_002CC0D8(mSlotData[mNumSlots], entry);
+                    mSlots[mNumSlots].mLoaded = 0;
+                    mSlots[mNumSlots].mData = events;
+                    if (!events) {
+                        REAL__MEM_free(mSlotData[mNumSlots]);
+                        mSlotData[mNumSlots] = 0;
+                        break;
+                    }
+                    func_002BAD70(static_cast<VoxDat*>(events), index);
+                    int count = func_002CC1B0(mSlotData[mNumSlots]);
+                    for (int entryIndex = 0; entryIndex < count; entryIndex++) {
+                        int offset;
+                        char* name = func_002CBDC0(mSlotData[mNumSlots], 0, entryIndex, &offset, 0);
+                        char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
+                        if (data != mSlots[mNumSlots].mData) {
+                            sprintf(bankPath, "%s%s", directory, name);
+                            bankPath[func_002FD260(bankPath) - 4] = 0;
+                            AddBank(bankPath, data);
+                        }
+                    }
+                    mNumSlots++;
+                } else {
+                    sprintf(path, "%seventdat\\events.evt", mBasePath);
+                    void* events = func_002C8068(path, 0);
+                    mSlots[mNumSlots].mData = events;
+                    if (!events) {
+                        break;
+                    }
+                    mSlots[mNumSlots].mLoaded = 1;
+                    func_002BAD70(static_cast<VoxDat*>(events), index);
+                    mNumSlots++;
+                }
+            }
+            if (stricmp_("BANK", key) == 0) {
+                file.AssignString("BANK", value);
+                sprintf(bankName, "%s%s", mBasePath, value);
+                AddBank(bankName, 0);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", _$_15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -152,7 +237,61 @@ void cSpeechInstance::AddBank(const char* name, void* data)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00228400);
+INCLUDE_ASM("sound/speechsys", func_00228400__15cSpeechInstanceP13tSpeechSample);
+#ifdef SKIP_ASM
+// 96.6%, see doc/problematic_functions.md
+int cSpeechInstance::func_00228400(tSpeechSample* sample)
+{
+    for (int i = 0; i < mNumBanks; i++) {
+        if (mBanks[i]->IsBank(sample->mBank)) {
+            char name[0x100];
+            sprintf(name, "%s.dat", mBanks[i]->mName);
+            int handle = -1;
+            int length = static_cast<int>(D_00343700->func_0022A008(Unknown004));
+            int otherTime = static_cast<int>(D_00343700->func_00229FC8(Unknown004));
+            int time = static_cast<int>(D_00343700->func_00229FC8(mStream));
+            int difference = abs(time - otherTime);
+            if (D_00343700->func_00229F60(mStream) && Unknown348 && Unknown004 != -1) {
+                if (D_00343700->STREAM_Playing(mStream)) {
+                    if (otherTime > 300) {
+                        if (difference >= 40) {
+                            int early = otherTime - 30 < time;
+                            int delay = early * length + otherTime - 30;
+                            handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
+                                                                mRadius);
+                            if (handle >= 0) {
+                                D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                            }
+                            return handle;
+                        }
+                    } else {
+                        int delay = otherTime - 30;
+                        delay += length;
+                        handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
+                                                            mRadius);
+                        if (handle >= 0) {
+                            D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                        }
+                        return handle;
+                    }
+                }
+            } else if (Unknown348 && Unknown004 != -1) {
+                int delay = otherTime - 30;
+                if (delay < 300) {
+                    delay += length;
+                }
+                handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
+                if (handle >= 0) {
+                    D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                }
+                return handle;
+            }
+            return D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, Unknown34C, mPtr, mRadius);
+        }
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002286D8__15cSpeechInstancei);
 #ifdef SKIP_ASM

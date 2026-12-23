@@ -57,7 +57,7 @@ INCLUDE_ASM("sound/bxaudio", func_0020DDB0);
 
 INCLUDE_ASM("sound/bxaudio", MusicBeatCallback__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
-// 89.8%, see doc/problematic_functions.md
+// 90.2%, see doc/problematic_functions.md
 // Plays the next beat of the current phrase from the song's loop bank.
 int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
 {
@@ -251,9 +251,9 @@ void cBXAudio::func_0020F430()
     func_0021D610(4, 1.0f);
     ResumeAudio();
     if (Unknown3838 == 3) {
-        func_00224E68("QUADMENU", 0xC, GetCurrAppliedVolumePtr(1));
+        MUSIC_Play("QUADMENU", 0xC, GetCurrAppliedVolumePtr(1));
     } else {
-        func_00224E68("MENU", 0xC, GetCurrAppliedVolumePtr(1));
+        MUSIC_Play("MENU", 0xC, GetCurrAppliedVolumePtr(1));
     }
     func_00225380(0);
     func_00225240();
@@ -1306,7 +1306,7 @@ INCLUDE_ASM("sound/bxaudio", func_00215220__8cBXAudio);
 void cBXAudio::func_00215220()
 {
     int count = func_00225CE0() + 8;
-    func_00224E68(0, count, GetCurrAppliedVolumePtr(1));
+    MUSIC_Play(0, count, GetCurrAppliedVolumePtr(1));
     func_00225380(0);
     func_002253E8(0x50);
 }
