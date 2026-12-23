@@ -243,7 +243,7 @@ tSequenceAnim* cAIUnknown3211A8::func_00158DC0(tAnimKey key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158EA0);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158EA0__16cAIUnknown3211A8iiPii);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158FC0);
 

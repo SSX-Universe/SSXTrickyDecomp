@@ -10,6 +10,6 @@ INCLUDE_ASM("mem/memvalid", func_002CDE70);
 
 INCLUDE_ASM("mem/memvalid", func_002CDF08);
 
-INCLUDE_ASM("mem/memvalid", func_002CDFD8);
+INCLUDE_ASM("mem/memvalid", func_002CDFD8__Fv);
 
 INCLUDE_ASM("mem/memvalid", func_002CE04C__FPCvi);

@@ -87,6 +87,7 @@ public:
     void func_00158D18(int size);
     tAnimKey func_00158D68(int index);
     tSequenceAnim* func_00158DC0(tAnimKey key);
+    void func_00158EA0(int mode, int arg, int* list, int count);
     void func_00159070();
     void func_00159140(int immediate);
     void func_00159150(int immediate);

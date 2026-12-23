@@ -61,7 +61,7 @@ void tRaceLoadList::func_00169688()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169698);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169698__13tRaceLoadListP16tAIUnknownRoster);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169948__13tRaceLoadListPi);
 #ifdef SKIP_ASM

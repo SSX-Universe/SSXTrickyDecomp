@@ -78,7 +78,9 @@ public:
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 
-    /* 0x4 */ int State;
+    int func_00112AF0(cAI& ai);
+
+    /* 0x4 */ int State; // the step of the sequence
 };
 
 class cStartRaceHandler : public cAIStateHandler {
@@ -98,6 +100,7 @@ public:
 class cRaceHandler : public cAIStateHandler {
 public:
     void func_00115100(cAI& ai);
+    void func_00115A80(cAI& ai);
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
@@ -109,6 +112,7 @@ public:
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 
+    void func_00115A30(cAI& ai);
     void func_00113BF0(cAI& ai);
     void func_00113C60(cAI& ai);
     void func_00113CE8(cAI& ai);
@@ -187,6 +191,7 @@ public:
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
     void func_00173A98();
+    void func_00173C50(cBoarder* rider);
     const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     void func_00177DB0();
     void func_001776D0(int mode);
@@ -228,19 +233,33 @@ public:
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
 public:
+    void func_001FF4C8(float value);
+
     /* 0x00 */ char Unknown00[4];
 };
 class cBoarderHandler;
 
-// A pair of timers the rider keeps at 0x79C (the size of the object isn't known beyond them).
+// A set of bone matrices of what the rider keeps at 0x79C.
+class cAIUnknown3CF8 {
+public:
+    /* 0x0 */ char Unknown0[4];
+    /* 0x4 */ t4Matrix* Unknown4;
+};
+
+// What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
 class cAIUnknown79C {
 public:
     ~cAIUnknown79C();
     void func_00123060(int first, int second);
     void func_002070A8();
+    void func_002083D8(t4Matrix* matrix);
+    void func_002083E8(t4Matrix* matrix);
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
+    /* 0x20 */ char Unknown20[0x3CD8];
+    /* 0x3CF8 */ cAIUnknown3CF8* Unknown3CF8;
+    /* 0x3CFC */ cAIUnknown3CF8* Unknown3CFC;
 };
 // What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
 class cAIUnknown57B0 {
@@ -389,7 +408,8 @@ public:
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ int Unknown014;
     /* 0x018 */ float Unknown018;
-    /* 0x01C */ char Unknown01C[8];
+    /* 0x01C */ char Unknown01C[4];
+    /* 0x020 */ float Unknown020;
     /* 0x024 */ cBoarder* Unknown24; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
 };
@@ -527,7 +547,7 @@ public:
     /* 0x794 */ int Unknown794; // the same
     /* 0x798 */ float Unknown798; // the landing and wipeout sounds take their volume from it
     /* 0x79C */ cAIUnknown79C Unknown79C;
-    /* 0x7BC */ char Unknown7BC[0x3EF4];
+    /* 0x449C */ char Unknown449C[0x214];
     /* 0x46B0 */ int Unknown46B0;
     /* 0x46B4 */ char Unknown46B4[0xC];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
@@ -563,6 +583,10 @@ public:
     /* 0x00 */ char Unknown00[0x60];
     /* 0x60 */ float Unknown60;
     /* 0x64 */ float Unknown64;
+    /* 0x68 */ char Unknown68[0x18];
+    /* 0x80 */ float Unknown80; // how much of the colour below the riders' light takes
+    /* 0x84 */ t3vect Unknown84;
+    /* 0x90 */ float Unknown90; // scales the riders' light
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
 // The terrain and camera routines take the view starting 0x20 bytes into that record.
@@ -692,6 +716,7 @@ public:
     void func_00169688();
     int* func_00169948(int* count);
     void func_001699A0(int mode);
+    void func_00169698(tAIUnknownRoster* roster);
     int* func_00169B60(int* count);
     const char* func_00169BB8();
     void func_00169BE8(cBoarder* rider, int animation);
@@ -741,11 +766,24 @@ public:
     /* 0x870 */ cLessonRiderLink* Unknown870;
 };
 
+// What the rider loads take by value (0x4 bytes).
+class tAIUnknown201A98 {
+public:
+    tAIUnknown201A98();
+
+    /* 0x0 */ unsigned int Unknown0 : 8;
+    /* 0x1 */ unsigned int Unknown1 : 5;
+    /* 0x1 */ unsigned int Unknown1_5 : 1;
+    /* 0x1 */ unsigned int Unknown1_6 : 18;
+};
+
 // The asynchronous rider loader (RTTI name; 0x3D4 bytes, a vtable pointer at 4 and twelve slots).
 class cAsyncBdrLoad {
 public:
     cAsyncBdrLoad();
     ~cAsyncBdrLoad();
+    void func_002010C8(cBoarder* rider, int arg);
+    void func_00201790(cBoarder* rider, int arg, tAIUnknown201A98 options);
 
     /* 0x00 */ char Unknown00[0x3D4];
 };
@@ -770,6 +808,7 @@ public:
     virtual void func_00111820(int arg);
     virtual void func_00111708();
     virtual void func_00111738(int arg);
+    void func_001128B8();
     void func_00112920();
     void forceAIState(tAIState state);
     int func_00112848();
