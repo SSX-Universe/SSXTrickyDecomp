@@ -6,6 +6,9 @@
 #include "bx/bxobjnode.h"
 #include "realmem.h"
 #include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "_Unknown/tu_00198810.h"
+#endif
 
 #ifdef SKIP_ASM
 // Their definitions: the bucket manager and the sort index counters.
@@ -64,7 +67,14 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxType
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D1C8__FP15cControllerNode);
+INCLUDE_ASM("bx/bxobjnode", func_0017D1C8__FR15cControllerNode);
+#ifdef SKIP_ASM
+// The animated object a controller node is part of.
+cAnimObjectNode& func_0017D1C8(cControllerNode& node)
+{
+    return static_cast<cAnimObjectNode&>(node);
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", func_0017D1D0__FPv);
 #ifdef SKIP_ASM

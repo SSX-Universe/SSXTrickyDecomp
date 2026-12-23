@@ -10,7 +10,7 @@
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 void func_001CE278(tLightMats* mats);
-cAnimObjectNode* func_0017D1C8(cControllerNode* node); // the node a controller is part of
+cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
 
 #ifdef SKIP_ASM
@@ -250,7 +250,7 @@ void cSplinePathNode::func_0017DF00()
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
             if (Instance->m_pActiveNode && Instance->m_pActiveNode->func_0017DD78()) {
-                func_0017D1C8(Instance->m_pActiveNode)->func_00199320(&transform, 0);
+                func_0017D1C8(*Instance->m_pActiveNode).func_00199320(&transform, 0);
             } else {
                 tLightMats lights;
                 func_001CE278(&lights);
