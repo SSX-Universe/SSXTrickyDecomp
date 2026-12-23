@@ -1,0 +1,107 @@
+#ifndef OBJECT_SPLINEPATHNODE_H
+#define OBJECT_SPLINEPATHNODE_H
+
+#include "common.h"
+#include "bx/bxobjnode.h"
+#include "math/eamath.h"
+#include "math/vector.h"
+#include "object/counternode.h"
+#include "object/nodereplay.h"
+
+// Four floats a script gives (unnamed; nothing in this unit reads them).
+struct tUnknown1FA108 {
+    tUnknown1FA108() {}
+    tUnknown1FA108(float a, float b, float c, float d)
+        : Unknown00(a), Unknown04(b), Unknown08(c), Unknown0C(d)
+    {
+    }
+
+    /* 0x00 */ float Unknown00;
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+};
+
+
+// A position on one of the course's spline paths (unnamed; its functions are at 0x2514C0). The first three members are
+// what is written to the replay.
+class cUnknown2514C0 {
+public:
+    cUnknown2514C0() { Unknown0C = 0; }
+    ~cUnknown2514C0();
+    void func_002514C0(int index);
+    void func_002515C8(t4vect* position, t4vect* direction, float distance);
+    void func_00251748(const tUnknown1FA108* colour); // draws the path
+    void func_002519B0(cBxReplayFrame* data);
+    void func_00251A28(cBxReplayFrame* data);
+    float getLength() const { return Length; }
+
+    /* 0x00 */ int StateSize; // 0xC when written
+    /* 0x04 */ int StateMarker; // 0xDEADBF1A when written
+    /* 0x08 */ int Index;
+    /* 0x0C */ void* Unknown0C; // the path's segment
+    /* 0x10 */ float Length;
+};
+
+// Where a copy of the model is on the path (the allocation is called "SplinePathModelPoses"). Size 0x20.
+struct tSplinePathPose {
+    /* 0x00 */ t4Vector Position;
+    /* 0x10 */ t3Vector Rotation;
+};
+
+// What a spline path node writes to the replay (RTTI name). Size 0x3C.
+class cSplinePathNodeState {
+public:
+    /* 0x00 */ int StateSize; // 0x3C when written
+    /* 0x04 */ int StateMarker; // 0xDEADBF1C when written
+    /* 0x08 */ int NumPoses;
+    /* 0x0C */ int Unknown34; // at the path's end: 0 is done, 2 turns back, 3 stops, anything else starts again
+    /* 0x10 */ int Unknown38; // which angles follow the path: 0 both, 1 the heading, 2 the pitch, 3 none
+    /* 0x14 */ int Unknown3C;
+    /* 0x18 */ int Unknown40; // set once it is done
+    /* 0x1C */ float Unknown44; // added to the heading
+    /* 0x20 */ float Spacing; // the distance between two copies
+    /* 0x24 */ float Speed;
+    /* 0x28 */ float Distance;
+    /* 0x2C */ tUnknown1FA108 Unknown54;
+};
+
+// What a script gives to start one (unnamed).
+struct tSplinePathData {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Path; // the path's index
+    /* 0x10 */ int Unknown10; // goes to Unknown34 of the node
+    /* 0x14 */ int Unknown14; // to Unknown38
+    /* 0x18 */ int NumPoses;
+    /* 0x1C */ float Speed; // in metres a second
+    /* 0x20 */ float Unknown20; // added to the heading
+    /* 0x24 */ int Unknown24; // to Unknown3C
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown2C;
+    /* 0x30 */ float Unknown30;
+    /* 0x34 */ float Unknown34;
+};
+
+// Moves an instance, or copies of its model, along a spline path (RTTI name). Size 0xA0.
+class cSplinePathNode : public cBxSortObjNode, public cSplinePathNodeState {
+public:
+    cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data);
+    cSplinePathNode(int bucket, cBxReplayFrame* data);
+    virtual ~cSplinePathNode();
+    virtual void update();
+    virtual void func_0017DF00();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    void func_001FA838(t4Vector* direction);
+    void func_001FA8D8(int index, t4Vector* direction, float distance);
+    void func_001FAAD0(t4Vector* direction);
+
+    /* 0x64 */ cUnknown2514C0 Path;
+    /* 0x78 */ tInstanceRecord* Instance;
+    /* 0x7C */ tSplinePathPose* Poses; // NumPoses of them
+    /* 0x80 */ t4Vector Unknown80; // the box's corners from the instance's position, as cubes
+    /* 0x90 */ t4Vector Unknown90;
+};
+
+cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
+
+#endif /* OBJECT_SPLINEPATHNODE_H */
