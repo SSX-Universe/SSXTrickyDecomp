@@ -310,7 +310,7 @@ void cFEStateMCOverlay::func_002927D8(int id)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292810__17cFEStateMCOverlayPCUs);
 #ifdef SKIP_ASM
-// 75.9%, see doc/problematic_functions.md
+// 88.4%, see doc/problematic_functions.md
 void cFEStateMCOverlay::func_00292810(const unsigned short* text)
 {
     Unknown2C7C->func_002B0F18(text);

@@ -531,7 +531,7 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
     case 4:
         break;
     case 5:
-        if (reinterpret_cast<cFE3DWidget*>(next->Unknown0F0)->ID == 0) {
+        if (next->Unknown0F0->ID == 0) {
             D_00337C58->Unknown734->Unknown74[0]->func_0026D1C0(1);
             D_00337C58->Unknown734->Unknown74[0]->func_0026D1C8();
             D_00337C58->Unknown734->Unknown74[0]->func_0026D1C0(0);
@@ -648,7 +648,6 @@ cFE3DState* cFE3DStateOptions::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002758C0__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
@@ -755,7 +754,6 @@ void cFE3DStateOptions::func_002763B0(const int* message)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002759A0__17cFE3DStateOptionsP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
 {
     if (Unknown78 == -1) {
@@ -810,8 +808,8 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
             return;
         }
         if (widget != func_002763D8()) {
-            if (reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0) && reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0)->unknownSlot17()) {
-                cFE3DMenu* menu = reinterpret_cast<cFE3DMenu*>(widget->Unknown0F0);
+            if (widget->Unknown0F0 && widget->Unknown0F0->unknownSlot17()) {
+                cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
                 menu->Unknown148 = 0;
                 menu->Unknown14C = 0;
                 Unknown80[4].Unknown8->unknownSlot4(0);
@@ -836,7 +834,6 @@ void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00275888__17cFE3DStateOptionsP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
 {
     switch (Unknown78) {
@@ -863,8 +860,8 @@ void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
         break;
     }
     if (widget != func_002763D8()) {
-        if (reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0) && reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0)->unknownSlot17()) {
-            cFE3DMenu* menu = reinterpret_cast<cFE3DMenu*>(widget->Unknown0F0);
+        if (widget->Unknown0F0 && widget->Unknown0F0->unknownSlot17()) {
+            cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
             menu->Unknown148 = 0;
             menu->Unknown14C = 0;
             Unknown80[4].Unknown8->unknownSlot4(0);
