@@ -262,7 +262,7 @@ void cComputer::func_00138BB8(tComputerInput* input)
     float size = EA::Math::fAbs(turn);
     if (size > 0.1f) {
         input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
-    } else if (rollSkill(Unknown464->Unknown1D)) {
+    } else if (rollSkill(Unknown464->Unknown0E[15])) {
         input->Air.Unknown3 = 1;
         if (Unknown888 == 0.0f) {
             Unknown888 = turn;
@@ -585,12 +585,12 @@ void cComputer::func_00139D58(int left, int right)
     int spin = 0;
     Unknown878 = 26;
     if (left || right) {
-        spin = rollSkill(Unknown464->Unknown1D);
+        spin = rollSkill(Unknown464->Unknown0E[15]);
     }
     Unknown87C = spin;
     Unknown880 = (func_0023D4D8() % 100) * (Unknown86C == 1.0f ? 0.0f : 1.0f - Unknown86C / 14.454015f) > 20.0f;
     Unknown884 = 0;
-    if (rollSkill(Unknown464->Unknown1D)) {
+    if (rollSkill(Unknown464->Unknown0E[15])) {
         Unknown878 = func_0011D368();
     } else {
         Unknown878 = 26;

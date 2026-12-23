@@ -861,7 +861,7 @@ INCLUDE_ASM("ai/boarder", func_0011B018__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011B018(float value)
 {
-    float amount = value * (Unknown464->Unknown1D * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
+    float amount = value * (Unknown464->Unknown0E[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
     func_00122D88(amount);
     if (Unknown1C < 0.85f && Unknown1C + amount >= 1.0f) {
         D_00343050->func_002191C0(this);
@@ -904,7 +904,7 @@ void cBoarder::func_0011B1F8()
         Unknown1C = 1.0f;
         Unknown24 = 1.0f;
     } else if (Unknown418 < 0 && Unknown1C != 0.0f) {
-        Unknown1C -= (Unknown464->Unknown1B * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
+        Unknown1C -= (Unknown464->Unknown0E[13] * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
         if (Unknown1C < 0.0f) {
             Unknown1C = 0.0f;
         }
@@ -1412,7 +1412,7 @@ INCLUDE_ASM("ai/boarder", func_0011D7B0__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::func_0011D7B0()
 {
-    float scale = Unknown464->Unknown1E * (Unknown464->Unknown12 * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
+    float scale = Unknown464->Unknown1E * (Unknown464->Unknown0E[4] * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
     return Unknown130 * 7.999995f * scale + scale;
 }
 #endif

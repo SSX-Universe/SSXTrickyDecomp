@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/tu_00102800", func_00102800__12cSpinControl);
 void cSpinControl::func_00102800()
 {
     cAIUnknown46C0* animation = &Unknown46C0;
-    animation->Unknown018 = Unknown464->Unknown1A * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+    animation->Unknown018 = Unknown464->Unknown0E[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
     switch (animation->func_0015FDD0(0)) {
     case 0x227:
         Unknown46C0.func_0015FCF8(0x237, 0, 5);

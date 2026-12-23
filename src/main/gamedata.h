@@ -27,15 +27,7 @@ class tAIUnknownEntry {
 public:
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
-    /* 0x0E */ unsigned char Unknown0E[4]; // the first of the rider's sixteen values (percent of 255), to 0x1D
-    /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ char Unknown13;
-    /* 0x14 */ unsigned char Unknown14;
-    /* 0x15 */ char Unknown15[5];
-    /* 0x1A */ unsigned char Unknown1A;
-    /* 0x1B */ unsigned char Unknown1B;
-    /* 0x1C */ char Unknown1C;
-    /* 0x1D */ unsigned char Unknown1D;
+    /* 0x0E */ unsigned char Unknown0E[0x10]; // the rider's sixteen values (percent of 255)
     /* 0x1E */ unsigned char Unknown1E;
     /* 0x1F */ char Unknown1F;
     /* 0x20 */ tAIUnknownEntry20 Unknown20[6]; // one per rider
