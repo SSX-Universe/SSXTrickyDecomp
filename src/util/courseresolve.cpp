@@ -31,7 +31,18 @@ void cCourseResolveUnknown::func_00185B18(int id)
 
 INCLUDE_ASM("util/courseresolve", func_00185C28__21cCourseResolveUnknownPCc);
 #ifdef SKIP_ASM
-// 90.9%, see doc/problematic_functions.md
+// Descriptive name: resolves a loaded model file and gives it the textures of its shape file. Inlined in retail, which tests
+// the status again after the two calls.
+inline int resolveModel(cCourseResolveUnknown* models, cCourseResolve* resolve, void* file, const char* shapes, int index)
+{
+    int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
+    if (!status) {
+        models->func_00185DD0(resolve, shapes);
+        models->func_00185DC8(index + 1);
+    }
+    return status;
+}
+
 // Loads a model file into the next free resolver and returns its index, or -1.
 int cCourseResolveUnknown::func_00185C28(const char* name)
 {
@@ -48,12 +59,7 @@ int cCourseResolveUnknown::func_00185C28(const char* name)
         return -1;
     }
     void* file = FILE_loadpack(path, 0);
-    int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
-    if (!status) {
-        func_00185DD0(resolve, shapes);
-        func_00185DC8(index + 1);
-    }
-    if (!status) {
+    if (!resolveModel(this, resolve, file, shapes, index)) {
         func_00255DF0(resolve, static_cast<tPS2CourseData*>(file));
     }
     return index;
