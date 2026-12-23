@@ -31,13 +31,13 @@ void cFE3DWidget::unknownSlot7()
     switch (Unknown20) {
     case 2:
         Unknown20 = 1;
-        reinterpret_cast<t4Vector&>(Unknown50) += reinterpret_cast<t4Vector&>(Unknown40);
+        Unknown50 += Unknown40;
         break;
     case 4:
         Unknown20 = 3;
-        Unknown50.X *= Unknown40.X;
-        Unknown50.Y *= Unknown40.Y;
-        Unknown50.Z *= Unknown40.Z;
+        Unknown50.Vector.X *= Unknown40.Vector.X;
+        Unknown50.Vector.Y *= Unknown40.Vector.Y;
+        Unknown50.Vector.Z *= Unknown40.Vector.Z;
         break;
     case 0:
     case 1:
@@ -82,11 +82,11 @@ void cFE3DWidget::unknownSlot8()
     const t4Vector* from;
     const t4Vector* to;
     if (Unknown30 == 0) {
-        to = reinterpret_cast<const t4Vector*>(&Unknown50);
-        from = reinterpret_cast<const t4Vector*>(&Unknown40);
+        to = &Unknown50;
+        from = &Unknown40;
     } else {
-        to = reinterpret_cast<const t4Vector*>(&Unknown40);
-        from = reinterpret_cast<const t4Vector*>(&Unknown50);
+        to = &Unknown40;
+        from = &Unknown50;
     }
     switch (Unknown20) {
     case 1: {
