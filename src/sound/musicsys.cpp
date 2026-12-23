@@ -65,12 +65,12 @@ INCLUDE_ASM("sound/musicsys", func_00223098__FPCc);
 #ifdef SKIP_ASM
 void* func_00223098(const char* file)
 {
-    int size = func_002C7EC8(file);
+    int size = FILE_size(file);
     void* buffer = func_002CCF98("PATHXbnk", size, 0);
     int handle;
-    func_002C8D98(file, 1, 0, &handle);
-    func_002C8E08(handle, 0, buffer, size, 0);
-    func_002C8E48(handle, 0);
+    FILESYS_opensync(file, 1, 0, &handle);
+    FILESYS_readsync(handle, 0, buffer, size, 0);
+    FILESYS_closesync(handle, 0);
     return buffer;
 }
 #endif

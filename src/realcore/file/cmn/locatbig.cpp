@@ -111,10 +111,10 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC010);
+INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateentry);
 #ifdef SKIP_ASM
 // BIG_locateentryz (SSX 3's BIG_locateentry).
-int func_002CC010(void* header, const char* name, int index, int* offset, int* size)
+int BIG_locateentry(void* header, const char* name, int index, int* offset, int* size)
 {
     return reinterpret_cast<int>(BIG_locateentryz(header, name, index, offset, size));
 }
@@ -185,11 +185,11 @@ int BIG_count(const void* data)
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_name);
 #ifdef SKIP_ASM
-// Copies the name of a BIG archive's member number index (through func_002CC010) into buffer; an empty string and
+// Copies the name of a BIG archive's member number index (through BIG_locateentry) into buffer; an empty string and
 // null when there is no such member.
 char* BIG_name(const void* data, int index, char* buffer)
 {
-    char* name = reinterpret_cast<char*>(func_002CC010(const_cast<void*>(data), 0, index, 0, 0));
+    char* name = reinterpret_cast<char*>(BIG_locateentry(const_cast<void*>(data), 0, index, 0, 0));
 
     if (name != 0) {
         libc__strcpy_newlib_(buffer, name);

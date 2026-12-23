@@ -29,10 +29,10 @@ void FILESYS_callbackop(int op, void (*callback)(int, int, void*));
 
 // The waiting forms: FILESYS_opensync, _readsync, _writesync, _closesync, _sizesync, _addbigsync, _delbigsync and
 // _existssync in SSX 3.
-int func_002C8D98(const char* name, int mode, int priority, int* handle);
-int func_002C8E08(int handle, int offset, void* data, int size, int priority);
+int FILESYS_opensync(const char* name, int mode, int priority, int* handle);
+int FILESYS_readsync(int handle, int offset, void* data, int size, int priority);
 int FILESYS_writesync(int handle, int offset, void* data, int size, int priority);
-int func_002C8E48(int handle, int priority);
+int FILESYS_closesync(int handle, int priority);
 int FILESYS_sizesync(int handle, int priority);
 int func_002C8EF8(int arg0, int arg1, int arg2);
 int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle);

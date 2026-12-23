@@ -5,7 +5,7 @@
 // needs them.
 #ifdef __cplusplus
 extern "C" {
-int func_002CA6F8(int operation);
+int FILESYS_completeop(int operation);
 void REAL__unpack_wrapper_(void* data, void* dest);
 int REAL__unpacksize_wrapper_(void* data);
 #endif
@@ -17,16 +17,16 @@ int FILESYS_operror(int op);
 void* FILESYS_opuserdata(int op);
 
 // Forwards to FILE_loadpackatz.
-int func_002C8BC8(const char* path, void* dest, int size);
+int FILE_loadpackat(const char* path, void* dest, int size);
 // Whether the file exists (unnamed; 0x002C7E38).
-int func_002C7E38(const char* path);
+int FILE_exists(const char* path);
 // Loads a whole file into memory and returns the block (REAL's loadfileadr; 0x002C8018, the second argument is the
 // allocation flags).
 void* REAL__loadfileadr_(const char* path, int flags);
 // Reads the header of a sound file ("big file") into memory allocated with flags (unnamed; 0x002C8668).
-void* func_002C8668(const char* path, int flags);
+void* FILE_loadbigheader(const char* path, int flags);
 // Finds an entry of a big file by name or, with a null name, by index; stores its offset (unnamed; 0x002CC010).
-int func_002CC010(void* header, const char* name, int index, int* offset, int* size);
+int BIG_locateentry(void* header, const char* name, int index, int* offset, int* size);
 
 #ifdef __cplusplus
 }

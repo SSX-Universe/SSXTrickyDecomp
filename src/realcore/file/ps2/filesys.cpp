@@ -84,7 +84,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA6F8);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_exists);
 

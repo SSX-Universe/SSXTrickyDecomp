@@ -102,7 +102,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
 void loadfileclosecallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
-    func_002CA6F8(req->fop);
+    FILESYS_completeop(req->fop);
     finishrequest(req);
 }
 #endif
@@ -115,7 +115,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilereadcallback__FiiPv);
 void loadfilereadcallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
-    int size = func_002CA6F8(req->fop);
+    int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;
     if (size < 0x8000 || req->cancelflag != 0) {
@@ -144,7 +144,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileopencallback__FiiPv);
 void loadfileopencallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
-    int handle = func_002CA6F8(req->fop);
+    int handle = FILESYS_completeop(req->fop);
     req->fhandle = handle;
     if (handle == 0) {
         finishrequest(req);
@@ -175,7 +175,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", readfilereadcallback__FiiPv);
 void readfilereadcallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
-    int size = func_002CA6F8(req->fop);
+    int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;
     if (size < 0x8000 || req->cancelflag != 0) {

@@ -232,7 +232,7 @@ INCLUDE_ASM("realcore/file/cmn/stream", opencallback__FiiPv);
 void opencallback(int op, int result, void* data)
 {
     STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
-    stream->fhandle = func_002CA6F8(stream->fop);
+    stream->fhandle = FILESYS_completeop(stream->fop);
     if (stream->fhandle != 0) {
         restartstream(stream, stream->priorityhigh);
     }
@@ -247,7 +247,7 @@ void opencallback(int op, int result, void* data);
 void closecallback(int op, int result, void* data)
 {
     STREAMHEADERtag* stream = (STREAMHEADERtag*)data;
-    func_002CA6F8(stream->fop);
+    FILESYS_completeop(stream->fop);
     stream->fop = FILESYS_open(stream->fname, 1, stream->priorityhigh, stream);
     if (stream->fop != 0) {
         FILESYS_callbackop(stream->fop, opencallback);
@@ -272,7 +272,7 @@ void readcallback(int op, int result, void* data)
         size = stream->readsize;
         done = stream->foffset + size >= req->Unknown118;
     } else {
-        size = func_002CA6F8(stream->fop);
+        size = FILESYS_completeop(stream->fop);
         done = size < stream->readsize;
     }
     stream->foffset += size;
@@ -578,7 +578,7 @@ void STREAM_destroy(int handle)
         }
         stream->id = 0;
         MUTEX_destroy(&stream->mutex);
-        func_002C8E48(stream->fhandle, 100);
+        FILESYS_closesync(stream->fhandle, 100);
     }
 }
 #endif

@@ -40,9 +40,9 @@ INCLUDE_ASM("sound/streamsys", SetBigFile__15cStreamInstancePCc);
 // Opens a sound file's header, if the file exists.
 void cStreamInstance::SetBigFile(const char* path)
 {
-    if (func_002C7E38(path)) {
+    if (FILE_exists(path)) {
         libc__strcpy_newlib_(mFileName, path);
-        mFileHeader = func_002C8668(mFileName, mMemAllocType);
+        mFileHeader = FILE_loadbigheader(mFileName, mMemAllocType);
     }
 }
 #endif
@@ -254,7 +254,7 @@ int cStreamInstance::Queue(int priority, const char* name, int offset)
 {
     if (mFileHeader) {
         int entryOffset;
-        func_002CC010(mFileHeader, name, 0, &entryOffset, 0);
+        BIG_locateentry(mFileHeader, name, 0, &entryOffset, 0);
         return func_002D2948(mHandle, priority, mFileName, offset + entryOffset);
     }
     return func_002D2948(mHandle, priority, name, offset);
@@ -269,7 +269,7 @@ int cStreamInstance::Queue(int priority, int index, int offset)
     int request;
     if (mFileHeader) {
         int entryOffset;
-        func_002CC010(mFileHeader, 0, index, &entryOffset, 0);
+        BIG_locateentry(mFileHeader, 0, index, &entryOffset, 0);
         request = func_002D2948(mHandle, priority, mFileName, offset + entryOffset);
     } else {
         request = 0;

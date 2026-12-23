@@ -14,7 +14,7 @@ cSpeechBank* LoadSpeechBank(const char* name, void* data)
     int ownsData = data == 0;
     sprintf(path, "%s.hdr", name);
     if (data == 0) {
-        if (!func_002C7E38(path)) {
+        if (!FILE_exists(path)) {
             return 0;
         }
         data = REAL__loadfileadr_(path, 0);

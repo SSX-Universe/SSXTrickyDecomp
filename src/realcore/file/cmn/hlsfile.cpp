@@ -18,11 +18,11 @@ struct FILELISTREQUEST {
 };
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C7E38);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", filesizeatom);
 #ifdef SKIP_ASM
-// func_002C7EC8's atom: the size of the request's file, 0 when it doesn't open.
+// FILE_size's atom: the size of the request's file, 0 when it doesn't open.
 int filesizeatom(int priority, void* data)
 {
     FILEREQUEST* req = (FILEREQUEST*)data;
@@ -30,17 +30,17 @@ int filesizeatom(int priority, void* data)
     int size;
     int pri;
 
-    if (func_002C8D98(req->name, 1, priority, &handle)) {
+    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
         pri = priority - 1;
         size = FILESYS_sizesync(handle, pri);
-        func_002C8E48(handle, pri);
+        FILESYS_closesync(handle, pri);
         return size;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C7EC8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_size);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C7F18);
 
@@ -69,10 +69,10 @@ int loadfileatatom(int priority, void* data)
     if (size <= 0) {
         size = 0x7FFFFFFF;
     }
-    if (func_002C8D98(req->name, 1, priority, &handle)) {
+    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
         int pri = priority - 1;
-        size = func_002C8E08(handle, 0, req->location, size, pri);
-        func_002C8E48(handle, pri);
+        size = FILESYS_readsync(handle, 0, req->location, size, pri);
+        FILESYS_closesync(handle, pri);
         return size;
     }
     return 0;
@@ -107,7 +107,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C84A0);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8668);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheader);
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C86B8);
 

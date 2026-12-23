@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 // Returns the size of the named file (unnamed; 0x002C7EC8).
-int func_002C7EC8(const char* name);
+int FILE_size(const char* name);
 
 #ifdef __cplusplus
 }

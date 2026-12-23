@@ -435,7 +435,7 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     D_00343050->func_00231398(1);
     D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
     sprintf(path, D_0031DF38, D_00331EA8[man.Unknown510].Prefix, man.Unknown4E8 + 1);
-    func_002C8BC8(path, man.TrickList, 0x4D598);
+    FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
@@ -493,7 +493,7 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     D_00343050->func_00228D10(0);
     D_00343050->func_00231398(2);
     sprintf(path, D_0031DF38, D_00331EA8[man.Unknown510].Prefix, man.Unknown4E8 + 1);
-    func_002C8BC8(path, man.TrickList, 0x4D598);
+    FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);

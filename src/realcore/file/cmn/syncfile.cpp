@@ -24,7 +24,7 @@ INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 void synccallback(int op, int status, void* userdata)
 {
     SYNC_TRANSFER_OP* io = (SYNC_TRANSFER_OP*)userdata;
-    int size = func_002CA6F8(op);
+    int size = FILESYS_completeop(op);
     io->op = 0;
     if (status == 1) {
         io->offset += size;
@@ -86,16 +86,16 @@ int syncblockio(int handle, int offset, void* data, int size, int priority,
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8D98);
+INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_opensync);
 #ifdef SKIP_ASM
-int func_002C8D98(const char* name, int mode, int priority, int* handle)
+int FILESYS_opensync(const char* name, int mode, int priority, int* handle)
 {
     int result = 0;
     int op = FILESYS_open(name, mode, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_opstatus(op) == 1;
-        *handle = func_002CA6F8(op);
+        *handle = FILESYS_completeop(op);
     } else {
         *handle = 0;
     }
@@ -103,9 +103,9 @@ int func_002C8D98(const char* name, int mode, int priority, int* handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8E08);
+INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_readsync);
 #ifdef SKIP_ASM
-int func_002C8E08(int handle, int offset, void* data, int size, int priority)
+int FILESYS_readsync(int handle, int offset, void* data, int size, int priority)
 {
     return syncblockio(handle, offset, data, size, priority, FILESYS_read);
 }
@@ -119,15 +119,15 @@ int FILESYS_writesync(int handle, int offset, void* data, int size, int priority
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8E48);
+INCLUDE_ASM("realcore/file/cmn/syncfile", FILESYS_closesync);
 #ifdef SKIP_ASM
-int func_002C8E48(int handle, int priority)
+int FILESYS_closesync(int handle, int priority)
 {
     int result = 0;
     int op = FILESYS_close(handle, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }
@@ -141,7 +141,7 @@ int FILESYS_sizesync(int handle, int priority)
     int op = FILESYS_size(handle, priority, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }
@@ -156,7 +156,7 @@ int func_002C8EF8(int arg0, int arg1, int arg2)
     int op = func_002CEBB0(arg0, arg1, arg2, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }
@@ -171,7 +171,7 @@ int FILESYS_addbigsync(const char* name, int arg1, int arg2, int* handle)
     if (op != 0) {
         FILESYS_waitop(op);
         result = FILESYS_opstatus(op) == 1;
-        *handle = func_002CA6F8(op);
+        *handle = FILESYS_completeop(op);
     } else {
         *handle = 0;
     }
@@ -187,7 +187,7 @@ int FILESYS_delbigsync(int handle, int arg)
     int op = FILESYS_delbig(handle, arg, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }
@@ -201,7 +201,7 @@ int FILESYS_existssync(const char* name, int arg)
     int op = FILESYS_exists(name, arg, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }
@@ -216,7 +216,7 @@ int func_002C9070(int arg0, int arg1)
     int op = func_002CEBB0(arg0, arg1, 0);
     if (op != 0) {
         FILESYS_waitop(op);
-        result = func_002CA6F8(op);
+        result = FILESYS_completeop(op);
     }
     return result;
 }

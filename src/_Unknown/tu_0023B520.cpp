@@ -187,7 +187,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE40__FiiP13cAsyncBigFile);
 void func_0023BE40(int operation, int status, cAsyncBigFile* file)
 {
     file->Unknown00 = 1;
-    file->Unknown04 = func_002CA6F8(operation);
+    file->Unknown04 = FILESYS_completeop(operation);
     file->func_0023C088();
 }
 #endif
@@ -197,7 +197,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE88__FiiP13cAsyncBigFile);
 void func_0023BE88(int operation, int status, cAsyncBigFile* file)
 {
     file->Unknown00 = 0;
-    func_002CA6F8(operation);
+    FILESYS_completeop(operation);
 }
 #endif
 

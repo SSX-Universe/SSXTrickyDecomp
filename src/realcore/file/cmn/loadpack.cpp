@@ -13,10 +13,10 @@ void* FILE_loadpack(const char* name, int memFlags)
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackatz);
 
-INCLUDE_ASM("realcore/file/cmn/loadpack", func_002C8BC8);
+INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackat);
 #ifdef SKIP_ASM
 // SSX 3's FILE_loadpackat.
-int func_002C8BC8(const char* path, void* dest, int size)
+int FILE_loadpackat(const char* path, void* dest, int size)
 {
     return FILE_loadpackatz(path, dest, size);
 }

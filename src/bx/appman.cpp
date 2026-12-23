@@ -43,7 +43,7 @@ void cApplication::InitLocale()
         REAL__MEM_free(Unknown50);
     }
     Unknown54 = 0;
-    int size = func_002C7EC8("data/lang/american.loc");
+    int size = FILE_size("data/lang/american.loc");
     int length = Unknown54 < size ? size : Unknown54;
     Unknown54 = length;
     Unknown50 = REAL__MEM_alloc("locale2", length, 0);
