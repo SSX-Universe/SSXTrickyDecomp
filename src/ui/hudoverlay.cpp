@@ -682,12 +682,12 @@ void cHUDOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A2C40__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 // Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
 void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, float height)
 {
     int layout = D_003381E4;
-    cBoarder* boarder = D_00337C58->Unknown730->Views[index].Unknown14;
+    cBoarder* boarder = (&D_00337C58->Unknown730->Views[index])->Unknown14;
     tHUDRider* rider = &Riders[index];
     float alpha;
     if (D_00337C58->Unknown730->Unknown38->func_001A77A8() || boarder->Unknown418 >= 0) {
@@ -746,9 +746,10 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
             float entryY = y + entry.Y;
             float time = boarder->Unknown24;
             if (time > 0.0f) {
-                float part = 20.0f - time;
-                if (part < 0.7f) {
-                    part = part / 0.7f;
+                float elapsed = 20.0f - time;
+                float part;
+                if (elapsed < 0.7f) {
+                    part = elapsed / 0.7f;
                 } else {
                     part = time / 19.3f;
                 }
@@ -978,7 +979,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
             if (event.Type == 15) {
                 char name[32];
                 char points[32];
-                float x = width * 0.5f;
+                float textX = width * 0.5f;
                 shown = true;
                 float nameY = 175.0f;
                 float pointsY = 225.0f;
@@ -1000,7 +1001,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     func_0017CCF8(name, appText(0xEB6));
                 }
                 sprintf(points, "+%d", event.getValue());
-                x = left + x;
+                float x = left + textX;
                 D_00337FE8.setColour(fade, 0.953f, 0.729f, 0.106f);
                 getFont()->func_0019D6E0(size, x, top + nameY - shift, name);
                 getFont()->func_0019D6E0(size, x - 15.0f, top + pointsY - shift, points);
@@ -1014,7 +1015,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
             if (event.Type == 16) {
                 char name[32];
                 char points[32];
-                float x = width * 0.5f;
+                float textX = width * 0.5f;
                 shownSecond = true;
                 float nameY = 175.0f;
                 float pointsY = 225.0f;
@@ -1022,7 +1023,6 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     nameY = 275.0f;
                     pointsY = 325.0f;
                 }
-                x = left + x;
                 float scale = 0.94f;
                 if (layout != 0) {
                     scale = 0.6f;
@@ -1032,6 +1032,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float shift = getFont()->MaxCharHeight * (size - scale) * 0.5f;
                 func_0017CCF8(name, appText(0xE94));
                 sprintf(points, "+%d", event.getValue());
+                float x = left + textX;
                 D_00337FE8.setColour(fade, 0.953f, 0.729f, 0.106f);
                 getFont()->func_0019D6E0(size, x, top + nameY - shift, name);
                 getFont()->func_0019D6E0(size, x - 15.0f, top + pointsY - shift, points);
@@ -1055,7 +1056,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     float x = left + textX;
                     float y = top + textY;
                     D_00337FE8.setColour((1.0f - event.Time / event.Duration) * alpha, 0.953f, 0.729f, 0.106f);
-                    D_00337C58->Unknown5C->func_0019D770(scale, x, y, appText(0xE93));
+                    getFont()->func_0019D770(scale, x, y, appText(0xE93));
                 }
             }
         }
@@ -1136,13 +1137,10 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     float time = event.Time / event.Duration;
                     const tHUDEntry& target = *getEntry(4);
                     float path = time * time + time;
-                    float startX = left + entry.X;
-                    float startY = top + entry.Y;
-                    float startScale = entry.ScaleX * (entry.ScaleY * rider->Unknown084);
-                    float x = startX + (target.X - entry.X) * path;
-                    float y = startY + (target.Y - entry.Y) * path;
+                    float x = left + entry.X + (target.X - entry.X) * path;
                     float scale = 1.0f - time * 0.5f;
-                    scale *= startScale;
+                    scale *= rider->Unknown084 * entry.ScaleY * entry.ScaleX;
+                    float y = top + entry.Y + (target.Y - entry.Y) * path;
                     float fade = (1.0f - time) * alpha;
                     if (event.getType() == 3) {
                         D_00337FE8.setColour(fade, 1.0f, 0.5f, 0.5f);
@@ -1177,7 +1175,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     float x = left + target.X;
                     float y = top + target.Y;
                     D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
-                    D_00337C58->Unknown5C->func_0019D770(scale, x, y, appText(0xE41));
+                    getFont()->func_0019D770(scale, x, y, appText(0xE41));
                 }
             }
         }
@@ -1192,7 +1190,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float y = top + entry.Y;
                 if (time < 1.0f) {
                     D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 1.0f);
-                    D_00337C58->Unknown5C->func_0019D770(entry.ScaleX, x, y, appText(0xE59));
+                    getFont()->func_0019D770(entry.ScaleX, x, y, appText(0xE59));
                 }
             } else if (event.Type == 10) {
                 float time = event.Time / event.Duration * 2.0f;
@@ -1200,7 +1198,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float y = top + entry.Y;
                 if (time < 1.0f) {
                     D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
-                    D_00337C58->Unknown5C->func_0019D770(entry.ScaleX, x, y, appText(0xE40));
+                    getFont()->func_0019D770(entry.ScaleX, x, y, appText(0xE40));
                 }
             }
         }
