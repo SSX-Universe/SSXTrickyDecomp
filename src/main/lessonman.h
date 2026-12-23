@@ -14,6 +14,7 @@
 #include "ui/overlayman_callees.h"
 
 class cLessonMan;
+class cAsyncBdrLoad;
 
 // What the lesson passes to the rider's control: 0x20 bytes at 0xBC of cLessonMan.
 class tLessonPose {
@@ -103,7 +104,7 @@ public:
     /* 0x00 */ int Current;
     /* 0x04 */ int Total;
     /* 0x08 */ char Unknown08[0x10];
-    /* 0x18 */ tLessonTrick Tricks[1]; // Total of them
+    /* 0x18 */ tLessonTrick Tricks[7200]; // Total of them are used
 };
 
 // A picture of the pad drawing: where it goes and the buttons it stands for (table D_0031DF88, 14 entries).
@@ -212,34 +213,13 @@ public:
     virtual void OnUpdate(cLessonMan& man);
 };
 
-// The state of the lesson manager (RTTI base of cLessonMan; 0xC into it). Which members belong to it and which
-// to cLessonMan isn't known: everything the state reset (func_0014B5A8) touches is here.
+// The state of the lesson manager (RTTI base of cLessonMan; 0xC into it). The handlers are cLessonMan's own: its
+// constructor sets its vtable pointer before theirs. Whether PreviousState belongs here isn't known.
 class cLessonManState {
 public:
     /* 0x0C */ int State; // a tLessonState
     /* 0x10 */ int NextState; // the state setState asked for; update switches to it
     /* 0x14 */ int PreviousState;
-    /* 0x18 */ cLessonInitHandler InitHandler;
-    /* 0x1C */ cLessonIntroHandler IntroHandler;
-    /* 0x24 */ cLessonStartHandler StartHandler;
-    /* 0x28 */ cLessonWaitHandler WaitHandler;
-    /* 0x2C */ cLessonPreviewHandler PreviewHandler;
-    /* 0x30 */ cLessonPreviewEndHandler PreviewEndHandler;
-    /* 0x34 */ cLessonPerformHandler PerformHandler;
-    /* 0x38 */ cLessonPracticeHandler PracticeHandler;
-    /* 0x3C */ cLessonPracticeEndHandler PracticeEndHandler;
-    /* 0x40 */ cLessonEndHandler EndHandler;
-    /* 0x44 */ cLessonExitHandler ExitHandler;
-    /* 0x48 */ cLessonStateHandler* CurrentHandler;
-    /* 0x4C */ cLessonStateHandler* PreviousHandler;
-    /* 0x50 */ int Ticks; // updates since the last state change
-    /* 0x54 */ int Unknown54; // a flag
-    /* 0x58 */ int Selected; // the menu choice (index into Choices)
-    /* 0x5C */ int NumChoices;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64; // a flag
-    /* 0x68 */ const unsigned short* Choices[7]; // strings of the menu
-    /* 0x84 */ int Unknown84[7];
 };
 
 // The lesson manager: a node that runs the lesson's state handlers. The vtable pointer is at 8 (cBxObjNode's);
@@ -286,6 +266,27 @@ public:
     int func_0014EF60() { return Unknown4E8; }
     int func_0014EF68() { return Unknown64; }
 
+    /* 0x018 */ cLessonInitHandler InitHandler;
+    /* 0x01C */ cLessonIntroHandler IntroHandler;
+    /* 0x024 */ cLessonStartHandler StartHandler;
+    /* 0x028 */ cLessonWaitHandler WaitHandler;
+    /* 0x02C */ cLessonPreviewHandler PreviewHandler;
+    /* 0x030 */ cLessonPreviewEndHandler PreviewEndHandler;
+    /* 0x034 */ cLessonPerformHandler PerformHandler;
+    /* 0x038 */ cLessonPracticeHandler PracticeHandler;
+    /* 0x03C */ cLessonPracticeEndHandler PracticeEndHandler;
+    /* 0x040 */ cLessonEndHandler EndHandler;
+    /* 0x044 */ cLessonExitHandler ExitHandler;
+    /* 0x048 */ cLessonStateHandler* CurrentHandler;
+    /* 0x04C */ cLessonStateHandler* PreviousHandler;
+    /* 0x050 */ int Ticks; // updates since the last state change
+    /* 0x054 */ int Unknown54; // a flag
+    /* 0x058 */ int Selected; // the menu choice (index into Choices)
+    /* 0x05C */ int NumChoices;
+    /* 0x060 */ int Unknown60;
+    /* 0x064 */ int Unknown64; // a flag
+    /* 0x068 */ const unsigned short* Choices[7]; // strings of the menu
+    /* 0x084 */ int Unknown84[7];
     /* 0x0A0 */ float UnknownA0;
     /* 0x0A4 */ float UnknownA4;
     /* 0x0A8 */ cUnknown23BB70* UnknownA8;
@@ -297,7 +298,7 @@ public:
     /* 0x0DC */ tLessonControls Controls;
     /* 0x2A4 */ tLessonControls PreviewControls;
     /* 0x46C */ cLessonTrickList* TrickList;
-    /* 0x470 */ char Unknown470[0x78];
+    /* 0x470 */ int Unknown470[30]; // the textures of the trick pictures
     /* 0x4E8 */ int Unknown4E8;
     /* 0x4EC */ char Unknown4EC[0xC];
     /* 0x4F8 */ int Unknown4F8;
@@ -314,6 +315,7 @@ void func_00136EA0(cBoarderHandler* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
 
+void func_0017A290(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */

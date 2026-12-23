@@ -12,6 +12,8 @@
 #include "bx/bxutil.h"
 #include "replay/replay.h"
 #include "string.h"
+#include "input/input.h"
+#include "main/loadmodules.h"
 #include "filesys.h"
 #include "main/gamedata.h"
 #include "render/ps2graphicsman.h"
@@ -32,7 +34,13 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 
 extern const char D_0031DF38[];
+extern const char D_0031DF58[];
+extern const char D_0031DF70[];
 extern cMenuSys D_00337E08;
+// The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
+extern int D_00333098[][3][15][4];
+extern float D_0031E068;
+extern float D_0031E06C;
 extern const char D_0036E3E0[];
 struct tARGB;
 void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
@@ -47,6 +55,90 @@ void func_0014D320(cLessonMan* man, cScreenOverlay* overlay);
 #endif
 
 INCLUDE_ASM("main/lessonman", __10cLessonManP13cAsyncBdrLoadi);
+#ifdef SKIP_ASM
+// Loads the pictures of the trick pages and the rider's tutorial, and maps the pad as the button map file says.
+cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
+{
+    func_0014B5A8();
+    UnknownA0 = 20.0f;
+    UnknownA4 = 20.0f;
+    TrickInfo.Unknown00 = D_00337C58->Unknown60;
+    Unknown4E8 = 0;
+    Unknown50C = 0;
+    UnknownB0 = 0;
+    UnknownB4 = 0;
+    UnknownB8 = 0;
+    TrickList = new ("LessonBuffer", 0) cLessonTrickList;
+    TrickList->Current = 0;
+    TrickList->Total = 0;
+    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    Unknown510 = player->Unknown0->Unknown464->Unknown38;
+    const tAIUnknown331EA8* rider = &D_00331EA8[Unknown510];
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int texture = 0;
+    char path[0x100];
+    for (int page = 0; page < 6; page++) {
+        sprintf(path, D_0031DF70, rider->Prefix, page, ".ssh");
+        void* file = REAL__loadfileadr_(path, 0x10);
+        for (int i = 0; i < 5; i++) {
+            char name[0x10];
+            sprintf(name, "%02d", i + 1);
+            Unknown470[texture++] = graphics->AddTexture(
+                reinterpret_cast<const SHAPE*>(SHAPE_pointer(file, i)), name, GM_TEXTYPE_DYNAMIC);
+        }
+        REAL__MEM_free(file);
+    }
+    sprintf(path, D_0031DF58, rider->Prefix);
+    UnknownA8 = 0;
+    UnknownA8 = new ("inputbig", 0) cUnknown23BB70;
+    UnknownA8->func_0023BC28(path, 0);
+    cLessonRiderLink* link = player->Unknown870;
+    func_0017A290(link, &Controls.Blocks[0], &Controls.Blocks[1], &Controls.ShortBlock);
+    int buttons[16] = {
+        0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
+        0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0
+    };
+    cInputParserUnknown parser;
+    if (parser.func_00179A88(0)) {
+        int (*row)[4] = D_00333098[player->Unknown0->Unknown464->Unknown5C][player->Unknown0->Unknown464->Unknown44];
+        for (int i = 0; buttons[i] != 0; i++) {
+            reinterpret_cast<cInput*>(link)->func_00179818(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
+        }
+        reinterpret_cast<cInput*>(link)->func_00179818(27, parser.func_0017A018(0), parser.func_0017A028(0));
+        reinterpret_cast<cInput*>(link)->func_00179818(28, parser.func_0017A018(1), parser.func_0017A028(1));
+        reinterpret_cast<cInput*>(link)->func_00179818(29, parser.func_0017A018(2), parser.func_0017A028(2));
+        reinterpret_cast<cInput*>(link)->func_00179818(30, parser.func_0017A018(3), parser.func_0017A028(3));
+        reinterpret_cast<cInput*>(link)->func_00179818(31, parser.func_0017A018(4), parser.func_0017A028(4));
+        reinterpret_cast<cInput*>(link)->func_00179818(32, parser.func_0017A018(5), parser.func_0017A028(5));
+        reinterpret_cast<cInput*>(link)->func_00179818(33, parser.func_0017A018(6), parser.func_0017A028(6));
+        reinterpret_cast<cInput*>(link)->func_00179818(34, parser.func_0017A018(7), parser.func_0017A028(7));
+        reinterpret_cast<cInput*>(link)->func_00179818(35, parser.func_0017A018(8), parser.func_0017A028(8));
+        reinterpret_cast<cInput*>(link)->func_00179818(36, parser.func_0017A018(9), parser.func_0017A028(9));
+        reinterpret_cast<cInput*>(link)->func_00179818(37, parser.func_0017A018(10), parser.func_0017A028(10));
+        reinterpret_cast<cInput*>(link)->func_00179818(38, parser.func_0017A018(11), parser.func_0017A028(11));
+        reinterpret_cast<cInput*>(link)->func_00179818(39, parser.func_0017A018(12), parser.func_0017A028(12));
+        reinterpret_cast<cInput*>(link)->func_00179818(40, parser.func_0017A018(13), parser.func_0017A028(13));
+        reinterpret_cast<cInput*>(link)->func_00179838(0, parser.func_0017A108(0), parser.func_0017A118(0));
+        reinterpret_cast<cInput*>(link)->func_00179838(1, parser.func_0017A108(1), parser.func_0017A118(1));
+        reinterpret_cast<cInput*>(link)->func_00179838(2, parser.func_0017A108(2), parser.func_0017A118(2));
+        reinterpret_cast<cInput*>(link)->func_00179838(3, parser.func_0017A108(3), parser.func_0017A118(3));
+        reinterpret_cast<cInput*>(link)->func_00179838(4, parser.func_0017A108(4), parser.func_0017A118(4));
+        reinterpret_cast<cInput*>(link)->func_00179838(5, parser.func_0017A108(5), parser.func_0017A118(5));
+        reinterpret_cast<cInput*>(link)->func_00179838(6, parser.func_0017A108(6), parser.func_0017A118(6));
+        reinterpret_cast<cInput*>(link)->func_00179838(7, parser.func_0017A108(7), parser.func_0017A118(7));
+        reinterpret_cast<cInput*>(link)->func_00179838(8, parser.func_0017A108(8), parser.func_0017A118(8));
+        reinterpret_cast<cInput*>(link)->func_00179838(9, parser.func_0017A108(9), parser.func_0017A118(9));
+        reinterpret_cast<cInput*>(link)->func_00179838(10, parser.func_0017A108(10), parser.func_0017A118(10));
+        reinterpret_cast<cInput*>(link)->func_00179838(11, parser.func_0017A108(11), parser.func_0017A118(11));
+        reinterpret_cast<cInput*>(link)->func_00179838(12, parser.func_0017A108(12), parser.func_0017A118(12));
+        reinterpret_cast<cInput*>(link)->func_00179838(13, parser.func_0017A108(13), parser.func_0017A118(13));
+        reinterpret_cast<cInput*>(link)->func_00179838(14, parser.func_0017A108(14), parser.func_0017A118(14));
+        reinterpret_cast<cInput*>(link)->func_00179838(15, parser.func_0017A108(15), parser.func_0017A118(15));
+    }
+    func_0017A290(link, &PreviewControls.Blocks[0], &PreviewControls.Blocks[1], &PreviewControls.ShortBlock);
+    func_0017A2F8(link, &Controls.Blocks[0], &Controls.Blocks[1], &Controls.ShortBlock);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", _$_10cLessonMan);
 #ifdef SKIP_ASM
@@ -447,6 +539,136 @@ void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay)
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014C2D0__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+// Draws the trick menu: the page's five pictures with the chosen one framed, and the trick's name and buttons.
+void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay)
+{
+    tAIUnknownTable& data = D_0032B390; // retail takes its address here, before the first call
+    static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9458(6);
+    unsigned short title[0x38];
+    func_0017CE38(title,
+        func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA8),
+        riderRecord(man->Unknown510).Unknown04);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    func_0019D770(overlay->Unknown08, 1.04f, 320.0f, 65.0f, title);
+    tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(data.func_00163F18(data.func_00166580(0)));
+    if (slot->func_00164060() >= man->Unknown50C) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    } else {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+    }
+    unsigned short page[0x10];
+    func_0017CE38(page,
+        func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE6A), man->Unknown50C + 1);
+    float pageWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), page, 0, 1.12f);
+    func_0019D568(overlay->Unknown08, 1.12f, 212.0f, 110.0f, page);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    unsigned short number[0x20];
+    func_0017CE38(number,
+        func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
+    func_0019D770(overlay->Unknown08, 0.61f, 318.0f, 155.0f, number);
+    unsigned short progress[0x20]; // made but not drawn
+    func_0017CE38(progress,
+        func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE6B),
+        slot->func_00164178(man->Unknown50C), func_00164108(man->Unknown50C));
+    if (D_0031E068 > 1.05f || D_0031E068 < 0.95f) {
+        D_0031E06C = -D_0031E06C;
+    }
+    D_0031E068 += D_0031E06C;
+    float centres[5] = {0.166f, 0.333f, 0.5f, 0.666f, 0.833f};
+    float widths[5] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
+    float heights[5] = {70.0f, 70.0f, 70.0f, 70.0f, 70.0f};
+    float y = 215.0f;
+    if (man->UnknownB0 == 1) {
+        float scale = D_0031E068 * 0.97f;
+        widths[man->UnknownB4] *= scale;
+        heights[man->UnknownB4] *= scale;
+        y += (1.0f - scale) * 45.0f;
+    }
+    for (int i = 0; i < 5; i++) {
+        if (slot->func_00164258(man->UnknownB8 + i)) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        } else {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+        }
+        graphics->func_001E9458(6);
+        graphics->SetTexture(man->Unknown470[man->UnknownB8 + i], 0);
+        if (i == man->UnknownB4) {
+            D_00337FE8.func_0019B108(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
+        } else {
+            D_00337FE8.func_0019B108(centres[i] * 640.0f - widths[i] * 0.5f, 215.0f, widths[i], heights[i]);
+        }
+    }
+    graphics->SetTexture(-1, 0);
+    float thickness = 4.0f;
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    float left = centres[man->UnknownB4] * 640.0f - widths[man->UnknownB4] * 0.5f;
+    float right = centres[man->UnknownB4] * 640.0f + widths[man->UnknownB4] * 0.5f;
+    float bottom = y + heights[man->UnknownB4];
+    float half = thickness * 0.5f;
+    if (man->UnknownB0) {
+        D_00337FE8.func_0019B108(left - half, y - half, widths[man->UnknownB4] + thickness, thickness);
+        D_00337FE8.func_0019B108(left - half, y - half, thickness, heights[man->UnknownB4] + thickness);
+        D_00337FE8.func_0019B108(right - half, y - half, thickness, heights[man->UnknownB4] + thickness);
+        D_00337FE8.func_0019B108(left - half, bottom - half, widths[man->UnknownB4] + thickness, thickness);
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    float scale = D_0031E068 * 1.2f;
+    if (man->UnknownB0 == 0) {
+        if (man->Unknown50C > 0) {
+            overlay->func_001C0068(0x2B, 192.0f, 126.0f, 0x60, scale, scale);
+        }
+        if (man->Unknown50C < 5) {
+            overlay->func_001C0068(0x2C, pageWidth + 212.0f + 25.0f, 126.0f, 0x60, scale, scale);
+        }
+    } else if (man->UnknownB0 == 1) {
+        if (man->UnknownB4 > 0) {
+            overlay->func_001C0068(0x2B, 31.0f, 249.0f, 0x60, scale, scale);
+        }
+        if (man->UnknownB4 < 4) {
+            overlay->func_001C0068(0x2C, 604.0f, 249.0f, 0x60, scale, scale);
+        }
+    }
+    char name[0x100];
+    gGenTrickName(name, &func_00154638(man->Unknown510, man->Unknown4E8)->Name);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
+        reinterpret_cast<cFont*>(overlay->Unknown04)->func_0019D6E0(0.9f, 314.0f, 187.0f, name);
+    } else {
+        reinterpret_cast<cFont*>(overlay->Unknown04)->func_0019D6E0(0.765f, 314.0f, 189.0f, name);
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
+    if (slot->func_00164258(man->Unknown4E8)) {
+        func_0019D770(overlay->Unknown04, 0.8f, 320.0f, 345.0f,
+            func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC93));
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    man->func_0014CF38(320.0f, 307.19998f);
+    if (man->UnknownB0 == 2) {
+        man->func_0014D5E0(1);
+    } else {
+        man->func_0014D5E0(0);
+    }
+    if (man->UnknownB0) {
+        float y = (man->Unknown53C + 480.0f) * 0.5f - 40.0f - 23.0f;
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        overlay->func_001C0068(0x73, 40.0f, y, 0, 1.0f, 1.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        func_0019D568(overlay->Unknown04, 0.73f, 64.0f, y + 4.0f,
+            func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D7));
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    if (man->UnknownB0 == 0) {
+        func_0019D770(overlay->Unknown04, 0.73f, 320.0f, 399.0f,
+            func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xDD9));
+    } else if (man->UnknownB0 == 1) {
+        func_0019D770(overlay->Unknown04, 0.73f, 320.0f, 399.0f,
+            func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xDDA));
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014CF38__10cLessonManff);
 #ifdef SKIP_ASM
@@ -1166,7 +1388,7 @@ const unsigned short* cLessonMan::func_0014ED88(int id)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", _GLOBAL_$I$_$_10cLessonMan);
+INCLUDE_ASM("main/lessonman", _GLOBAL_$I$__10cLessonManP13cAsyncBdrLoadi);
 
 INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
 #ifdef SKIP_ASM
