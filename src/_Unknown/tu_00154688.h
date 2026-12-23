@@ -5,6 +5,8 @@
 class cFont;
 class cLessonRiderLink;
 
+class cFont;
+
 class cTrickInfo {
 public:
     virtual ~cTrickInfo();

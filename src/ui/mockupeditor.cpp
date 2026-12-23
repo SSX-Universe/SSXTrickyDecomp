@@ -5,11 +5,11 @@
 #include "fe/fe3dwidgets.h"
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
+#include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "string.h"
 #include "ui/overlayman_callees.h"
 
-int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the width of a text
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
 
@@ -50,7 +50,7 @@ public:
     /* 0x18 */ float X;
     /* 0x1C */ float Y;
     /* 0x20 */ float Scale;
-    /* 0x24 */ tFE3DFont* Font;
+    /* 0x24 */ cFont* Font;
     /* 0x28 */ eMockupItemAlign Align;
     /* 0x2C */ tARGB Colour;
     /* 0x3C */ int TextId;
@@ -70,8 +70,9 @@ public:
     void func_001D42F0(); // clears it
     void func_001D4338(); // draws it
     void func_001D4410(const char* name, int record, float x, float y, float scaleX, float scaleY, tARGB colour, int arg);
-    void func_001D4538(const char* name, int textId, int font, float x, float y, float scale, tARGB colour, int align);
-    void func_001D4660(const char* name, const char* text, int font, float x, float y, float scale, tARGB colour,
+    void func_001D4538(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
+                       int align);
+    void func_001D4660(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
     void func_001D4790();                 // the next item
     void func_001D47C0();                 // the previous item
@@ -141,7 +142,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
             libc__strcpy_newlib_(text, Text);
         }
         float offset = 0.0f;
-        float width = func_0019DA30(Font, text, 0, Scale);
+        float width = Font->textExtent(text, 0, Scale);
         switch (Align) {
         case MOCKUPALIGN_LEFT:
             break;
@@ -350,7 +351,7 @@ void cUnknown1D42F0::func_001D4338()
 {
     if (Count > 0 && Visible) {
         D_00337FE8.Colour.A = 1.0f;
-        reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)
+        D_00337C58->Unknown60
             ->func_0019D3F0(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -382,10 +383,11 @@ void cUnknown1D42F0::func_001D4410(const char* name, int record, float x, float 
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4538__14cUnknown1D42F0PCciifffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", func_001D4538__14cUnknown1D42F0PCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a string id's text.
-void cUnknown1D42F0::func_001D4538(const char* name, int textId, int font, float x, float y, float scale, tARGB colour,
+void cUnknown1D42F0::func_001D4538(const char* name, int textId, cFont* font, float x, float y, float scale,
+                                   tARGB colour,
                                    int align)
 {
     Items[Count].Type = MOCKUPITEM_STRINGID;
@@ -396,15 +398,15 @@ void cUnknown1D42F0::func_001D4538(const char* name, int textId, int font, float
     Items[Count].Scale = scale;
     Items[Count].Colour = colour;
     Items[Count].Align = static_cast<eMockupItemAlign>(align);
-    Items[Count].Font = reinterpret_cast<tFE3DFont*>(font);
+    Items[Count].Font = font;
     Count++;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4660__14cUnknown1D42F0PCcT1ifffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", func_001D4660__14cUnknown1D42F0PCcT1P5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a text.
-void cUnknown1D42F0::func_001D4660(const char* name, const char* text, int font, float x, float y, float scale,
+void cUnknown1D42F0::func_001D4660(const char* name, const char* text, cFont* font, float x, float y, float scale,
                                    tARGB colour, int align)
 {
     Items[Count].Type = MOCKUPITEM_TEXT;
@@ -415,7 +417,7 @@ void cUnknown1D42F0::func_001D4660(const char* name, const char* text, int font,
     Items[Count].Scale = scale;
     Items[Count].Colour = colour;
     Items[Count].Align = static_cast<eMockupItemAlign>(align);
-    Items[Count].Font = reinterpret_cast<tFE3DFont*>(font);
+    Items[Count].Font = font;
     Count++;
 }
 #endif

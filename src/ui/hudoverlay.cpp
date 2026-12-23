@@ -31,7 +31,7 @@ inline tHUDEntry* cHUDOverlay::getEntry(int index)
 
 inline cFont* cHUDOverlay::getFont()
 {
-    return reinterpret_cast<cFont*>(D_00337C58->Unknown5C);
+    return D_00337C58->Unknown5C;
 }
 #endif
 
@@ -999,7 +999,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     float x = left + textX;
                     float y = top + textY;
                     D_00337FE8.setColour((1.0f - event.Time / event.Duration) * alpha, 0.953f, 0.729f, 0.106f);
-                    func_0019D770(D_00337C58->Unknown5C, scale, x, y, appText(0xE93));
+                    D_00337C58->Unknown5C->func_0019D770(scale, x, y, appText(0xE93));
                 }
             }
         }
@@ -1121,7 +1121,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                     float x = left + target.X;
                     float y = top + target.Y;
                     D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
-                    func_0019D770(D_00337C58->Unknown5C, scale, x, y, appText(0xE41));
+                    D_00337C58->Unknown5C->func_0019D770(scale, x, y, appText(0xE41));
                 }
             }
         }
@@ -1136,7 +1136,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float y = top + entry.Y;
                 if (time < 1.0f) {
                     D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 1.0f);
-                    func_0019D770(D_00337C58->Unknown5C, entry.ScaleX, x, y, appText(0xE59));
+                    D_00337C58->Unknown5C->func_0019D770(entry.ScaleX, x, y, appText(0xE59));
                 }
             } else if (event.Type == 10) {
                 float time = event.Time / event.Duration * 2.0f;
@@ -1144,7 +1144,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float y = top + entry.Y;
                 if (time < 1.0f) {
                     D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
-                    func_0019D770(D_00337C58->Unknown5C, entry.ScaleX, x, y, appText(0xE40));
+                    D_00337C58->Unknown5C->func_0019D770(entry.ScaleX, x, y, appText(0xE40));
                 }
             }
         }

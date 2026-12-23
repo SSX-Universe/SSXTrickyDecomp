@@ -13,6 +13,7 @@
 #include "math/eamath.h"
 #include "main/lessonman.h"
 #include "object/objnodes.h"
+#include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "render/fogman.h"
 #include "render/unknown337fe8.h"
@@ -248,8 +249,8 @@ cAIUnknown730::~cAIUnknown730()
     Unknown3C = 0;
     delete Unknown38;
     D_00337E08.Font = 0;
-    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown5C)->func_0019C8D0();
-    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown60)->func_0019C8D0();
+    D_00337C58->Unknown5C->purge();
+    D_00337C58->Unknown60->purge();
     D_00337C58->Unknown724->func_001E10B0();
     D_00337C58->Unknown08 = 1;
     D_00337C58->Unknown724->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));

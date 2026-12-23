@@ -427,7 +427,7 @@ void cStartScreenSingle::unknownSlot7()
     unsigned short message[0x100];
 
     box->func_00195EE8();
-    box->func_00196028(reinterpret_cast<tFE3DFont*>(&Picture));
+    box->func_00196028(&Picture);
     box->Unknown6C = 0;
     box->func_001961F0(1.0f, 1.0f);
     switch (Unknown3CC4) {

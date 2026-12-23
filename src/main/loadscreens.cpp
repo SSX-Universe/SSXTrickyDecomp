@@ -18,10 +18,10 @@ INCLUDE_ASM("main/loadscreens", unknownSlot1__12cStartScreen);
 void cStartScreen::unknownSlot1()
 {
     D_00337C58->Unknown724->func_001E1088(0);
-    cUnknown19C788* font = &Picture;
-    font->func_0019C858("data/fonts/menu.sfn", 0);
-    reinterpret_cast<cFont*>(font)->ScaleX = 1.8f;
-    reinterpret_cast<cFont*>(font)->ScaleY = 1.4f;
+    cFont* font = &Picture;
+    font->loadFont("data/fonts/menu.sfn", 0);
+    font->ScaleX = 1.8f;
+    font->ScaleY = 1.4f;
     func_001F1580(D_00337C58->Unknown728);
     D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
@@ -79,7 +79,7 @@ int cStartScreen::unknownSlot2()
             D_0032B390.func_00163358();
         }
         func_001843A0();
-        Picture.func_0019C8D0();
+        Picture.purge();
         graphics->func_001E10B0();
         Unknown3CA4 = 0;
         return 1;
@@ -135,7 +135,7 @@ INCLUDE_ASM("main/loadscreens", func_00183538__12cStartScreenPCUsii);
 void cStartScreen::func_00183538(const unsigned short* text, int buttons, int centred)
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 96.0f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->MaxCharHeight * 4.0f);
+    box->func_00196070(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->func_00196088(text);
     box->func_001961E8(box->Unknown14 + 4.0f);
     box->Unknown20 = 1;
@@ -155,7 +155,7 @@ INCLUDE_ASM("main/loadscreens", func_00183660__12cStartScreen);
 void cStartScreen::func_00183660()
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 230.4f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->MaxCharHeight * 4.0f);
+    box->func_00196070(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->func_00195FF0();
     box->func_00196088(appText(0x15E));
     box->func_001961E8(box->Unknown14 + 4.0f);
@@ -175,46 +175,46 @@ float cStartScreen::func_00183788(int count, int buttons)
 
     if (count == 3) {
         if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(0x155), 0, 1.0f);
         } else {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
         }
-        width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
+        width += Picture.textExtent(appText(0x1BA), 0, 1.0f);
         if (buttons & 0x10) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
+            width += Picture.textExtent(appText(0x154), 0, 1.0f);
         } else if (buttons & 8) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
+            width += Picture.textExtent(appText(0xC9B), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(0x162), 0, 1.0f);
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(0x155), 0, 1.0f);
         } else {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
         }
         if (buttons & 4) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
+            width += Picture.textExtent(appText(0x1BA), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
+            width += Picture.textExtent(appText(0x154), 0, 1.0f);
         } else if (buttons & 8) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
+            width += Picture.textExtent(appText(0xC9B), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(0x162), 0, 1.0f);
         }
     } else if (count == 1) {
         if (buttons & 2) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
         } else if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(0x155), 0, 1.0f);
         } else if (buttons & 8) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
+            width = Picture.textExtent(appText(0xC9B), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
+            width = Picture.textExtent(appText(0x154), 0, 1.0f);
         } else if (buttons & 4) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
+            width = Picture.textExtent(appText(0x1BA), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(0x162), 0, 1.0f);
         }
     }
     width += count * 35.0f;
@@ -247,8 +247,8 @@ float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned s
     }
     func_0014EED0(func_001F9E50(D_00337C58->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
-    reinterpret_cast<cFont*>(&Picture)->text(x + 35.0f, y, text, 1.0f);
-    return func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), text, 0, 1.0f) + 60.0f;
+    Picture.text(x + 35.0f, y, text, 1.0f);
+    return Picture.textExtent(text, 0, 1.0f) + 60.0f;
 }
 #endif
 

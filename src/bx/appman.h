@@ -12,7 +12,7 @@ class cAIUnknown72C;
 class cAIUnknown730;
 class cFE3D;
 class cLoadModule;
-class cUnknown19C788;
+class cFont;
 
 // One model in the application's list. Size 0x84.
 struct tAIUnknown64Entry {
@@ -124,8 +124,8 @@ public:
     int func_0017C2C0();
     void func_0017C2C8();
     int func_0017C2D8();
-    cUnknown19C788* func_0017C2E8();
-    cUnknown19C788* func_0017C2F0();
+    cFont* func_0017C2E8();
+    cFont* func_0017C2F0();
     int func_0017C2F8();
     void* func_0017C300();
     bool func_0017C308();
@@ -155,8 +155,8 @@ public:
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
     /* 0x058 */ int Unknown58;
-    /* 0x05C */ int Unknown5C; // the title font, a cUnknown19C788*
-    /* 0x060 */ int Unknown60; // the menu font, a cUnknown19C788*
+    /* 0x05C */ cFont* Unknown5C; // the title font
+    /* 0x060 */ cFont* Unknown60; // the menu font
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     /* 0x724 */ cPS2GraphicsMan* Unknown724;

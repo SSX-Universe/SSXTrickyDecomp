@@ -5,6 +5,7 @@
 #include "render/unknown337fe8.h"
 
 struct SHAPE;
+struct tRect;
 
 // One character of a font texture (SSX 3's name and members). Size 0xC.
 struct tGlyph {
@@ -45,10 +46,14 @@ struct tFontFile {
     /* 0x1C */ int ShapeOffset;
 };
 
-// A bitmap font (SSX 3's cFont; Tricky's keeps its offset and scale in its own order). The front end's headers call
-// it tFE3DFont, and an int in cApplication. Size at least 0x3C.
+// A bitmap font (SSX 3's cFont; Tricky's keeps its offset and scale in its own order). The
+// application's title font and menu font are two of them. Size 0x3C.
 class cFont {
 public:
+    cFont(int memFlags);
+    ~cFont();
+    void loadFont(const char* fileName, int memFlags);
+    void purge();
     void linkFont(const char* data, int advance, int offsetY);
     const tGlyph* findChar(int code) const;
     void downloadTexture(const SHAPE* shape);
@@ -59,12 +64,17 @@ public:
     void righttext(float x, float y, const char* str, float scale);
     void righttext(float x, float y, const unsigned short* str, float scale);
     void func_0019D3F0(float scale, float x, float y, const char* format, ...); // textf with a black shadow
+    void func_0019D568(float scale, float x, float y, const unsigned short* format, ...);
     void func_0019D6E0(float scale, float x, float y, const char* str); // centred on x, with a shadow
+    void func_0019D770(float scale, float x, float y, const unsigned short* str);
     void func_0019D800(float scale, float x, float y, const char* str);
     void func_0019D868(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
     void textf(float scale, float x, float y, const char* format, ...);
     // Descriptive name. An inline, as retail reads the scale before the call it is multiplied with (func_00154E20).
     float getScaleX() const { return ScaleX; }
+    void textf(float scale, float x, float y, const unsigned short* format, ...);
+    int textExtent(const char* str, tRect* rect, float scale) const; // the width, and the bounds if rect isn't 0
+    int textExtent(const unsigned short* str, tRect* rect, float scale) const;
     int charAdvance(char ch) const;
     int charAdvance(unsigned short ch) const;
 

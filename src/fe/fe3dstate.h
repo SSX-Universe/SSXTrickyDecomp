@@ -6,6 +6,7 @@
 // Inline functions have out-of-line copies in _Unknown/tu_002AD250 (#pragma implementation in the .cpp).
 #pragma interface
 
+class cFont;
 class cFE3DState;
 class cFE3DMenu;
 class cAIUnknown72C;
@@ -166,7 +167,7 @@ public:
 // An entry with text (42 slots).
 class cFE3DWTextEntry : public cFE3DWEntry {
 public:
-    cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font);
+    cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DWTextEntry();
     virtual int func_00275DC0();
     virtual int func_00275DB8();
@@ -175,7 +176,7 @@ public:
 // A text entry with an icon (43 slots).
 class cFE3DTextIcon : public cFE3DWTextEntry {
 public:
-    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, int font);
+    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DTextIcon();
     virtual int unknownSlot19();
     virtual int unknownSlot22();

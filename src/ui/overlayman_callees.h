@@ -30,15 +30,10 @@ int func_0016B9F0(int index);
 
 int func_0017F158(cAIUnknown730* game);
 void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);
-// Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
-void func_0019D770(int font, float scale, float x, float y, const unsigned short* text);
 float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
 void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
-class tFE3DFont;
+class cFont;
 class t4Vector;
-int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale); // the width of a text
-int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the same for a plain string
-void func_0019D568(int font, float scale, float x, float y, const unsigned short* text, ...);
 float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id

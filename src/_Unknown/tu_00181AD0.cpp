@@ -199,17 +199,17 @@ int cAIUnknown730::func_00181D78()
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D80__13cAIUnknown730);
 #ifdef SKIP_ASM
-cUnknown19C788* cAIUnknown730::func_00181D80()
+cFont* cAIUnknown730::func_00181D80()
 {
-    return reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown60);
+    return D_00337C58->Unknown60;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D90__13cAIUnknown730);
 #ifdef SKIP_ASM
-cUnknown19C788* cAIUnknown730::func_00181D90()
+cFont* cAIUnknown730::func_00181D90()
 {
-    return reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown5C);
+    return D_00337C58->Unknown5C;
 }
 #endif
 

@@ -24,16 +24,6 @@ class cHelpRaceOverlay;
 extern cPadDevice* D_003381E0; // the pad of the overlay that read the input last
 void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
 
-// What the overlays' Unknown04 and Unknown08 point to (the application's objects at 0x60 and 0x5C): they have a
-// float at 0x20 that the backdrops write.
-class tOverlayTarget {
-public:
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x10];
-    /* 0x20 */ float Unknown20;
-};
-
 // Descriptive name: what func_001C0020 returns, a picture of the application's 0x728 member.
 struct tOverlayPicture {
     /* 0x00 */ int Unknown00;
@@ -102,8 +92,8 @@ public:
     void func_001A8110(); // the same for slot 13
 
     /* 0x00 */ void* Unknown00; // the application's 0x728
-    /* 0x04 */ int Unknown04; // the application's 0x60
-    /* 0x08 */ int Unknown08; // the application's 0x5C
+    /* 0x04 */ cFont* Unknown04; // the application's menu font
+    /* 0x08 */ cFont* Unknown08; // the application's title font
     /* 0x0C */ int Flags;
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;

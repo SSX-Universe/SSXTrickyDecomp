@@ -8,6 +8,7 @@
 #include "_Unknown/tu_0023B520.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
+#include "render/font.h"
 #include "shape.h"
 #include "_Unknown/tu_001F8C98.h"
 
@@ -33,16 +34,6 @@ struct tFloat4 {
 // Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
 // their names; named after the address of their constructor).
 // Size 0x3C: a picture loaded from a file.
-class cUnknown19C788 {
-public:
-    cUnknown19C788(int flags);
-    ~cUnknown19C788();
-    void func_0019C858(const char* name, int flags); // loads the file
-    void func_0019C8D0(); // frees the picture
-
-    /* 0x00 */ int Unknown00[0x3C / 4];
-};
-
 // Size 0x294: an object that takes its parameters in six ints (func_001F11C0) and is stepped each frame.
 class cUnknown1F10C0 {
 public:
@@ -174,8 +165,8 @@ public:
 
     /* 0x004 */ cUnknown1F8C98* Unknown04;
     /* 0x008 */ int Unknown08;
-    /* 0x00C */ cUnknown19C788 Picture0;
-    /* 0x048 */ cUnknown19C788 Picture1;
+    /* 0x00C */ cFont Picture0;
+    /* 0x048 */ cFont Picture1;
     /* 0x084 */ char Unknown84[0x4];
     /* 0x088 */ float Unknown88;
     /* 0x08C */ float Unknown8C;

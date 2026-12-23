@@ -6,12 +6,12 @@
 #include "math/eamath.h"
 #include "input/padcache.h"
 #include "bx/appman.h"
+#include "render/font.h"
 #include "stdio.h"
 #include "fe/fe3dwidgets.h"
 #include "render/unknown337fe8.h"
 
 // Draws a text at x, y and measures one (unnamed).
-int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
 
 int func_002FD260(const char* text); // the length of a text
 
@@ -27,14 +27,14 @@ extern const char* D_0038A088[3]; // "Red", "Green", "Blue"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 // Descriptive name: the width of a text in the menu system's font.
-#define TEXT_WIDTH(text) func_0019DA30(Menu->MenuSys->Font, text, 0, 1.0f)
+#define TEXT_WIDTH(text) Menu->MenuSys->Font->textExtent(text, 0, 1.0f)
 
 // The width of a text, 0 without one (the SSX 3 decomp's helper).
 inline int textWidthOrZero(cMenuItem* item, const char* text)
 {
     int width;
     if (text) {
-        width = func_0019DA30(item->Menu->MenuSys->Font, text, 0, 1.0f);
+        width = item->Menu->MenuSys->Font->textExtent(text, 0, 1.0f);
     } else {
         width = 0;
     }
@@ -1910,8 +1910,8 @@ void cColorMenuItem::render(tRect rect)
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, name, 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
-    tFE3DFont* font = Menu->MenuSys->Font;
-    font->text(valueX - func_0019DA30(font, text, 0, 1.0f), rect.Y + 1, text, 1.0f);
+    cFont* font = Menu->MenuSys->Font;
+    font->text(valueX - font->textExtent(text, 0, 1.0f), rect.Y + 1, text, 1.0f);
 
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->SetTexture(-1, 0);

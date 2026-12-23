@@ -11,15 +11,11 @@
 // widgets' own members is named anywhere, so the members and the accessors are placeholders named after their
 // offsets or addresses. Every virtual a widget overrides takes the base slot's name (cFE3DWidget's).
 
-// The front end's name for the fonts, which are cFonts (tFE3DFont comes from its functions' parameter types here).
-class tFE3DFont : public cFont {
-};
-
 // A widget that scrolls a line of text (what the list shows). A list of slot numbers sits at 0x110 and the
 // number of slots in use at 0x1B0. Size at least 0x1BC.
 class cFE3DScrollingText : public cFE3DWidget {
 public:
-    cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, tFE3DFont* font);
+    cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     cFE3DScrollingText() {}
     virtual ~cFE3DScrollingText();
     virtual void unknownSlot11();
@@ -54,10 +50,10 @@ public:
     int func_002B2730() { return Unknown190; }
     void func_002B2738(float value) { Unknown18C = value; }
     float func_002B2740() { return Unknown18C; }
-    tFE3DFont* func_002B2748() { return Unknown188; }
+    cFont* func_002B2748() { return Unknown188; }
 
     /* 0x110 */ int Unknown110[30];
-    /* 0x188 */ tFE3DFont* Unknown188;
+    /* 0x188 */ cFont* Unknown188;
     /* 0x18C */ float Unknown18C;
     /* 0x190 */ int Unknown190;
     /* 0x194 */ int Unknown194;
@@ -300,7 +296,7 @@ public:
 // 16-byte alignment of the base).
 class cFE3DWSingleLineText : public cFE3DWidget {
 public:
-    cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, int font);
+    cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     cFE3DWSingleLineText() {}
     virtual ~cFE3DWSingleLineText();
     virtual void unknownSlot11();
@@ -330,10 +326,10 @@ public:
     float func_002B4A88() { return Unknown118; }
     void func_002B4A90(int value) { Unknown114 = value; }
     int func_002B4A98() { return Unknown114; }
-    void func_002B4AA0(tFE3DFont* value) { Unknown110 = value; }
-    tFE3DFont* func_002B4AA8() { return Unknown110; }
+    void func_002B4AA0(cFont* value) { Unknown110 = value; }
+    cFont* func_002B4AA8() { return Unknown110; }
 
-    /* 0x110 */ tFE3DFont* Unknown110;
+    /* 0x110 */ cFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ float Unknown118;
     /* 0x11C */ int Unknown11C; // the text is 16-bit characters
@@ -344,7 +340,7 @@ public:
 // A line of text with a colour at 0x130 and a length limit at 0x140. Size at least 0x144.
 class cFE3DWColouredText : public cFE3DWSingleLineText {
 public:
-    cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, int font);
+    cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     cFE3DWColouredText()
         : cFE3DWSingleLineText(0, 0, 0)
     {
@@ -373,7 +369,7 @@ public:
 class cFE3DWBufferedSingleLineText : public cFE3DWSingleLineText {
 public:
     virtual ~cFE3DWBufferedSingleLineText() {}
-    cFE3DWBufferedSingleLineText(cFE3DState* state, cFE3DWidget* parent, int font)
+    cFE3DWBufferedSingleLineText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
         : cFE3DWSingleLineText(state, parent, font)
     {
         Unknown130[0] = 0;
@@ -419,7 +415,7 @@ public:
     int func_001964A0(); // how many lines the text has
     void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
     void func_00195FF0();
-    void func_00196028(tFE3DFont* font);
+    void func_00196028(cFont* font);
     void func_00196070(float x, float y, float width, float height);
     int func_00196088(const unsigned short* text);
     int func_00196128(const char* text); // widens the string first
@@ -429,7 +425,7 @@ public:
     int func_001964D8();
     int func_00196530();
 
-    /* 0x00 */ tFE3DFont* Unknown00;
+    /* 0x00 */ cFont* Unknown00;
     /* 0x04 */ float Unknown04;
     /* 0x08 */ float Unknown08;
     /* 0x0C */ float Unknown0C;
@@ -455,7 +451,7 @@ public:
 // Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:
-    cFE3DWText(cFE3DState* state, cFE3DWidget* parent, tFE3DFont* font);
+    cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DWText();
     virtual void unknownSlot9(const tVec4F& value);
     virtual void unknownSlot11();
@@ -493,10 +489,10 @@ public:
         Unknown12C.Unknown6C = value;
     }
     int func_002B4EB8() { return Unknown114; }
-    void func_002B4EC0(tFE3DFont* value) { Unknown110 = value; }
-    tFE3DFont* func_002B4EC8() { return Unknown110; }
+    void func_002B4EC0(cFont* value) { Unknown110 = value; }
+    cFont* func_002B4EC8() { return Unknown110; }
 
-    /* 0x110 */ tFE3DFont* Unknown110;
+    /* 0x110 */ cFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ int Unknown118;
     /* 0x11C */ int Unknown11C;

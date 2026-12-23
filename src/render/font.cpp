@@ -225,11 +225,11 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D568__FifffPCUse);
+INCLUDE_ASM("render/font", func_0019D568__5cFontfffPCUse);
 
 INCLUDE_ASM("render/font", func_0019D6E0__5cFontfffPCc);
 
-INCLUDE_ASM("render/font", func_0019D770__FifffPCUs);
+INCLUDE_ASM("render/font", func_0019D770__5cFontfffPCUs);
 
 INCLUDE_ASM("render/font", func_0019D800__5cFontfffPCc);
 #ifdef SKIP_ASM
@@ -255,7 +255,7 @@ void cFont::textf(float scale, float x, float y, const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D960);
+INCLUDE_ASM("render/font", textf__5cFontfffPCUse);
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM
@@ -276,9 +276,9 @@ int cFont::charAdvance(unsigned short ch) const
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019DA30__FP9tFE3DFontPCcP8t4Vectorf);
+INCLUDE_ASM("render/font", textExtent__C5cFontPCcP5tRectf);
 
-INCLUDE_ASM("render/font", func_0019DC78__FP9tFE3DFontPCUsP8t4Vectorf);
+INCLUDE_ASM("render/font", textExtent__C5cFontPCUsP5tRectf);
 
 INCLUDE_ASM("render/font", __14cUnknown19DEC0);
 #ifdef SKIP_ASM

@@ -928,7 +928,7 @@ void cFE3DStateOptions::func_002A8380()
 {
     cFE3DMenu* menu = Unknown7C[4].Unknown4;
     cFE3DScrollingText* text = new ("f3crdts", 0)
-        cFE3DScrollingText(this, menu, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+        cFE3DScrollingText(this, menu, D_00337C58->Unknown60);
     text->func_002B2710(0x85F);
     text->func_002B2700(0xBAA);
     text->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));

@@ -10,7 +10,7 @@
 class cMenu;
 class cMenuItem;
 class cMenuSys;
-class tFE3DFont;
+class cFont;
 struct tCFMEnumTag;
 
 // Result of cMenuItem::input and cMenu::input.
@@ -441,7 +441,7 @@ public:
     /* 0x2C */ int ActivePad;
     /* 0x30 */ int Key;
     /* 0x34 */ int Active;
-    /* 0x38 */ tFE3DFont* Font; // descriptive name
+    /* 0x38 */ cFont* Font; // descriptive name
 };
 
 #endif /* UTIL_MENU_H */

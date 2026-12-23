@@ -96,8 +96,8 @@ INCLUDE_ASM("main/loadmodules", _$_17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
-    Picture0.func_0019C8D0();
-    Picture1.func_0019C8D0();
+    Picture0.purge();
+    Picture1.purge();
     D_00337C58->Unknown724->func_001E10B0();
 }
 #endif

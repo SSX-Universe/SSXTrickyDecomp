@@ -4,6 +4,7 @@
 #pragma implementation "lessonman.h"
 #endif
 #include "main/lessonman.h"
+#include "render/font.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
 #include "ui/saveoverlay.h"
@@ -468,7 +469,7 @@ void func_0014CFB0(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[0x10];
     func_0017CE38(title, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    func_0019D770(overlay->Unknown08, 1.0f, 320.0f, 155.0f, title);
+    overlay->Unknown08->func_0019D770(1.0f, 320.0f, 155.0f, title);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     func_001A6D38(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     man->func_0014D5E0(1);
@@ -484,13 +485,14 @@ void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
     char name[0x100];
     libc__strcpy_newlib_(name, func_00157978(record));
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    func_0019D770(overlay->Unknown08, 0.8f, 320.0f, 165.0f, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEBB));
+    overlay->Unknown08->func_0019D770(0.8f, 320.0f, 165.0f,
+                                      func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEBB));
     if (libc__strcmp(name, D_0036E3E0)) {
         func_001A6D38(func_00157978(record), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), man->UnknownAC);
-        func_0019D770(overlay->Unknown04, 0.9f, 320.0f, 215.0f, text);
+        overlay->Unknown04->func_0019D770(0.9f, 320.0f, 215.0f, text);
     }
     man->func_0014D5E0(1);
 }
@@ -503,7 +505,7 @@ void func_0014D320(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
     cUnknown195FF0 text;
-    text.func_00196028(reinterpret_cast<tFE3DFont*>(overlay->Unknown04));
+    text.func_00196028(overlay->Unknown04);
     text.func_00195EE8();
     text.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     text.func_001961F0(0.82f, 0.82f);
@@ -521,7 +523,7 @@ void func_0014D320(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[0x10];
     func_0017CE38(title, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    func_0019D770(overlay->Unknown08, 1.0f, 320.0f, 135.0f, title);
+    overlay->Unknown08->func_0019D770(1.0f, 320.0f, 135.0f, title);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     func_001A6D38(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     text.func_00196218(0);

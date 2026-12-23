@@ -29,7 +29,7 @@ public:
 
 #ifdef SKIP_ASM
 // An entry of the button help bar: a line of text, and for cFE3DTextIcon a button's icon beside it.
-inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
+inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DWEntry(state, parent, 2, 6)
 {
     func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
@@ -49,7 +49,7 @@ inline cFE3DIconText::cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, int 
     func_002AD7E8(18.0f, 15.0f, 0.0f, 0.0f);
 }
 
-inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, int font)
+inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DWTextEntry(state, parent, font)
 {
     cFE3DIcon* icon = new ("f3txtICNntr", 0) cFE3DIcon(state, parent);

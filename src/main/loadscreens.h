@@ -31,7 +31,7 @@ public:
     void func_001843A0();
 
     /* 0x0004 */ cMemCard* Unknown04;
-    /* 0x0008 */ cUnknown19C788 Picture; // the font
+    /* 0x0008 */ cFont Picture; // the font
     /* 0x0044 */ int Unknown44;
     /* 0x0048 */ cUnknown195FF0 Text;
     /* 0x14B8 */ int Unknown14B8;
