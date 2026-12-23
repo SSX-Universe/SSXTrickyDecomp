@@ -118,4 +118,27 @@ inline float bracket(float lo, float x, float hi)
 // The int overload (SSX 3's name and body): a conditional expression with the g++ minimum.
 inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
 
+// Moves cur towards target by at most rate (SSX 3's, from the PSP build, which has these two overloads).
+inline float rateslide(float cur, float target, float rate)
+{
+    if (cur > target + rate) {
+        return cur - rate;
+    }
+    if (cur < target - rate) {
+        return cur + rate;
+    }
+    return target;
+}
+
+inline int rateslide(int cur, int target, int rate)
+{
+    if (cur > target + rate) {
+        return cur - rate;
+    }
+    if (cur < target - rate) {
+        return cur + rate;
+    }
+    return target;
+}
+
 #endif /* MATH_EAMATH_H */

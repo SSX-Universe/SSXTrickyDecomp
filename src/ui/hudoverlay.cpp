@@ -435,18 +435,6 @@ void cHUDOverlay::func_001A1EB0()
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: moves a value towards another by at most a step.
-template <class T> inline T approach(T target, T value, T step)
-{
-    if (value > target + step) {
-        return value - step;
-    }
-    if (value < target - step) {
-        return value + step;
-    }
-    return target;
-}
-
 // Descriptive name.
 inline float clamp(float value, float low, float high)
 {
@@ -512,7 +500,7 @@ void cHUDOverlay::func_001A88F8()
             int points = score.func_00155440();
             if (points > 0 && points >= rider->Unknown004) {
                 float previous = rider->Unknown004;
-                rider->Unknown004 = approach(points, rider->Unknown004, 50);
+                rider->Unknown004 = rateslide(rider->Unknown004, points, 50);
                 rider->Unknown008 = score.func_001554C0();
                 if (Unknown104 & 0x10000) {
                     if (rider->Unknown004 % 100 < EA::Math::floatToInt(previous) % 100) {
@@ -523,8 +511,8 @@ void cHUDOverlay::func_001A88F8()
                 rider->Unknown004 = 0;
                 rider->Unknown008 = 0;
             }
-            rider->Unknown07C = approach(boarder->Unknown1C, rider->Unknown07C, 0.3f * (1.0f / 60.0f));
-            rider->Unknown080 = approach(score.func_00155410(), rider->Unknown080, 0.3f * (1.0f / 60.0f));
+            rider->Unknown07C = rateslide(rider->Unknown07C, boarder->Unknown1C, 0.3f * (1.0f / 60.0f));
+            rider->Unknown080 = rateslide(rider->Unknown080, score.func_00155410(), 0.3f * (1.0f / 60.0f));
             if (D_0032B390.Roster.getMode() == 6 && D_00337C58->Unknown730->LessonMan->func_0014EF00()) {
                 rider->Unknown07C = boarder->Unknown1C;
                 if (boarder->Unknown24 >= 20.0f) {
