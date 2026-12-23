@@ -1268,15 +1268,32 @@ void cAIUnknown3E0Part8020::func_00132518()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
+// The three below have descriptive names. They are inferred: with the members read in place the loop runs over the
+// directions instead of the colours (83.9%).
+// The sum of a colour's red, green and blue.
+static inline float brightness(const tBoarderRenderVector& colour)
+{
+    return colour.Values[1] + colour.Values[2] + colour.Values[3];
+}
+// The colour of one of the rider's three lights,
+static inline const tBoarderRenderVector& lightColour(const cBoarderHandler* handler, int light)
+{
+    return handler->Unknown410[light];
+}
+// and where it comes from.
+static inline const t4Vector& lightDirection(const cBoarderHandler* handler, int light)
+{
+    return reinterpret_cast<const t4Vector&>(handler->Unknown440[light]);
+}
+
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
 float cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler* handler, const t4Vector& direction)
 {
-    float total = handler->Unknown400.Values[1] + handler->Unknown400.Values[2] + handler->Unknown400.Values[3];
+    float total = brightness(handler->Unknown400);
     for (int i = 0; i < 3; i++) {
-        float facing = direction * reinterpret_cast<const t4Vector&>(handler->Unknown440[i]); // the light's direction
+        float facing = direction * lightDirection(handler, i);
         if (facing > 0.0f) {
-            total += facing * (handler->Unknown410[i].Values[1] + handler->Unknown410[i].Values[2] +
-                               handler->Unknown410[i].Values[3]);
+            total += facing * brightness(lightColour(handler, i));
         }
     }
     return total;

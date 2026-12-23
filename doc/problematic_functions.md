@@ -265,7 +265,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00111820__3cAIi` | `ai/ai` | 82.2% | Retail keeps `this` and the addresses of two record fields on the stack and reloads the game-data table's address at each use; ours keeps the table's address in a register (frame 0x1F0 against 0x200). | `results` as a local (this form) or `getResults()` at each use; `getRecord(index)`; `getMode()`; a record pointer (80.3%). |
 | `func_00132308__21cAIUnknown3E0Part4B60` | `_Unknown/tu_0012C0E8` | 99.8% | At the loop's end retail loads the ring's count before the graphics vtable, ours after. | The plain `for` loop over the ring (this form). |
 | `func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff` | `_Unknown/tu_0012C0E8` | 97.9% | Retail puts the taper's second multiply and its subtraction in the delay slots of the two vector products. | The taper after the sine call (this form), before it and after the offset; with and without a named square. Only splitting the taper into three assignments places the two instructions (99.3%); not kept. |
-| `func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector` | `_Unknown/tu_0012C0E8` | 83.9% | Retail takes the address of the ambient colour, and its loop pointer is at the colours (0x410) and reaches the directions at +0x30; ours is at the directions. | No locals (this form). With references to the ambient colour and to each colour: 97.1%, but they are only other names for members. |
 
 ## Type info that differs from retail's
 
