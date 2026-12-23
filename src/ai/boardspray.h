@@ -185,6 +185,8 @@ public:
     void func_0012D108(cBoarder* boarder);
     void func_0012C190(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side, const t4Vector& up,
                        float size, float jitter, float alpha, float along);
+    void func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side, const t4Vector& up,
+                       const t4Vector& across, float size, float width, float alpha, float along);
 
     /* 0x0000 */ char Unknown0000[0x10];
     /* 0x0010 */ int Unknown0010;

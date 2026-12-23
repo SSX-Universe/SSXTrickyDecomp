@@ -63,7 +63,37 @@ void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, const t4Vecto
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorT2T2T2ffff);
+#ifdef SKIP_ASM
+// Shapes a strip as a fan, tapering to its two ends.
+// Partial, 97.7% (doc/problematic_functions.md).
+void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side,
+                                          const t4Vector& up, const t4Vector& across, float size, float width,
+                                          float alpha, float along)
+{
+    float scale = 1.0f; // the random share of the radius
+    float spread = frand(EA::Math::kPi / 6.0f, EA::Math::kPi * 55.0f / 180.0f); // half the fan's angle
+    for (int i = 0; i < strip.NumPoints; i++) {
+        scale += frand(-0.3f, 0.3f);
+        if (scale < 0.8f) {
+            scale = 1.6f - scale;
+        }
+        if (scale > 1.2f) {
+            scale = 2.4f - scale;
+        }
+        float place = i / (strip.NumPoints - 1.0f) * 2.0f - 1.0f; // from -1 to 1
+        float square = place * place;
+        float sine, cosine;
+        func_00250C10(place * spread, &sine, &cosine);
+        float taper = 1.0f - square * square;
+        t4Vector offset = cosine * side + sine * up;
+        float radius = scale * size * taper;
+        strip.Left[i] = across * width * place;
+        strip.Right[i] = radius * (offset + along * velocity);
+        strip.Alpha[i] = alpha * scale * taper;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2);
 

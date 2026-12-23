@@ -7629,6 +7629,7 @@ func_0012C0B8__FRC8t3Vectorf = 0x0012C0B8; //type:func
 __21cAIUnknown3E0PartA320 = 0x0012C0E8; //type:func
 func_0012C178__21cAIUnknown3E0PartA320 = 0x0012C178; //type:func
 func_0012C190__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorT2T2ffff = 0x0012C190; //type:func
+func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorT2T2T2ffff = 0x0012C4D0; //type:func
 func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2 = 0x0012C7E0; //type:func
 func_0012D108__21cAIUnknown3E0PartA320P8cBoarder = 0x0012D108; //type:func
 func_0012D890__21cAIUnknown3E0PartA320 = 0x0012D890; //type:func
