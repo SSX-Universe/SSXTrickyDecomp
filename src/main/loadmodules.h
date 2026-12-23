@@ -7,6 +7,7 @@
 #include "common.h"
 #include "_Unknown/tu_0023B520.h"
 #include "bx/appman.h"
+#include "fe/fe3dwidgets.h"
 
 class cBXAudio;
 class cPS2GraphicsMan;
@@ -73,6 +74,39 @@ struct tSpinnerSlot {
     }
 };
 
+// The application's object at 0x728. Only the three textures the loading screens draw from are declared.
+class cLoadUnknown728 {
+public:
+    /* 0x0000 */ char Unknown0000[0x15E8];
+    /* 0x15E8 */ int Unknown15E8;
+    /* 0x15EC */ int Unknown15EC;
+    /* 0x15F0 */ int Unknown15F0;
+};
+void func_001F7F28(void* application);
+void func_001F9A80(void* application, int file, int async); // starts loading one of the texture files
+int func_001F9D28(void* application); // whether the textures are loaded
+void func_001F9E90(void* application, int to, int from); // copies one of its 0x1C-byte picture records
+
+// A picture a loading screen takes from the picture archive.
+struct tLoadPicture {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char File[0x25]; // its file in the archive
+    /* 0x29 */ char Name[0x7];  // the name of its texture
+    /* 0x30 */ int Texture;     // the texture's id, or -1
+    void init()
+    {
+        Unknown00 = 0;
+        File[0] = 0;
+        Name[0] = 0;
+        Texture = -1;
+    }
+};
+
+void func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a string
+void func_002459B0(int mode, char* file);  // the picture of a game mode
+void func_00245A48(int track, char* file); // the picture of a track
+void func_00245B68(int rider, char* file); // the picture of a rider
+
 void ASYNCFILE_setcallback(int handle, void (*callback)(int));
 int ASYNCFILE_load(const char* name, int flags);
 int ASYNCFILE_getstatus(int handle);
@@ -118,10 +152,11 @@ public:
     virtual void unknownSlot9() = 0;
     virtual int unknownSlot10() = 0;
 
-    void func_00244290(int a, int b);
+    void func_00244290(tLoadPicture* pictures, int count); // opens the archive to load the pictures
     void func_00244330();
+    int func_00245598(); // the track that is loading
 
-    /* 0x004 */ void* Unknown04;
+    /* 0x004 */ cLoadUnknown728* Unknown04;
     /* 0x008 */ int Unknown08;
     /* 0x00C */ cUnknown19C788 Picture0;
     /* 0x048 */ cUnknown19C788 Picture1;
@@ -138,8 +173,8 @@ public:
     /* 0x164 */ int Unknown164;
     /* 0x168 */ int Unknown168;
     /* 0x16C */ char* Unknown16C;
-    /* 0x170 */ int Unknown170;
-    /* 0x174 */ unsigned char Unknown174;
+    /* 0x170 */ tLoadPicture* Unknown170;
+    /* 0x174 */ unsigned char Unknown174; // how many pictures
     /* 0x178 */ cUnknown1F10C0 Unknown178;
 };
 
@@ -159,6 +194,7 @@ public:
 // The loading screen of the one-player front end (RTTI c1PFELoad, vtable 0x3A51B8).
 class c1PFELoad : public cFlakeSpinnerLoad {
 public:
+    c1PFELoad();
     virtual ~c1PFELoad();
     virtual void func_00182060();
     virtual void unknownSlot5();
@@ -167,15 +203,18 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_0024A188(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ int Unknown6A0[0x564 / 4];
-    /* 0xC04 */ tSpinnerSlot Slots[28];
-    /* 0xF14 */ int UnknownF14;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x564 / 2];
+    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
 };
 
 // The loading screen before a one-player track (RTTI c1PTrackLoad, vtable 0x3A5278).
 class c1PTrackLoad : public cFlakeSpinnerLoad {
 public:
+    c1PTrackLoad();
     virtual ~c1PTrackLoad();
     virtual int unknownSlot3();
     virtual void func_00182060();
@@ -185,12 +224,19 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_00246700(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x474 / 2];
+    /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0xE24 */ bool UnknownE24; // whether the textures of the pictures are there
+    /* 0xE28 */ tLoadPicture Pictures[3];
 };
 
 // The loading screen of the two-player front end (RTTI c2PFELoad, vtable 0x3A5158).
 class c2PFELoad : public cFlakeSpinnerLoad {
 public:
+    c2PFELoad();
     virtual ~c2PFELoad();
     virtual int unknownSlot3();
     virtual void func_00182060();
@@ -200,12 +246,19 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_0024BBD0(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x7BC / 2];
+    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
+    /* 0x1170 */ tLoadPicture Pictures[2];
 };
 
 // The loading screen before a two-player track (RTTI c2PTrackLoad, vtable 0x3A5218).
 class c2PTrackLoad : public cFlakeSpinnerLoad {
 public:
+    c2PTrackLoad();
     virtual ~c2PTrackLoad();
     virtual int unknownSlot3();
     virtual void func_00182060();
@@ -215,13 +268,19 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
-    /* 0x40C */ int Unknown40C;
+    void func_002485F8(); // writes the texts and sets their timings
+
+    /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
     /* 0x410 */ cUnknown1F10C0 Unknown410;
+    /* 0x6A4 */ unsigned short Unknown6A4[0x348 / 2];
+    /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0xCFC */ tLoadPicture Pictures[2];
 };
 
 // The loading screen of the front end after quitting a race (RTTI cFELoadFromQuit, vtable 0x3A50F8).
 class cFELoadFromQuit : public cFlakeSpinnerLoad {
 public:
+    cFELoadFromQuit(int value);
     virtual ~cFELoadFromQuit();
     virtual void func_00182060();
     virtual void unknownSlot5();
@@ -230,12 +289,21 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_0024D1A0(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x3C / 2];
+    /* 0x6DC */ cUnknown195FF0 Unknown6DC;
+    /* ..... */ char UnknownRest[0x1474 - sizeof(cUnknown195FF0)];
+    /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0x1E60 */ bool Unknown1E60; // whether the textures of the pictures are there
+    /* 0x1E64 */ int Unknown1E64;
 };
 
 // The loading screen of the trick tutorial (RTTI cTrickTutorialLoad, vtable 0x3A5098).
 class cTrickTutorialLoad : public cFlakeSpinnerLoad {
 public:
+    cTrickTutorialLoad();
     virtual ~cTrickTutorialLoad();
     virtual void func_00182060();
     virtual void unknownSlot5();
@@ -244,12 +312,18 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_0024E228(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x3C / 2];
+    /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0x9EC */ bool Unknown9EC; // whether the textures of the pictures are there
 };
 
 // The loading screen of the rider ranking (RTTI cRiderRankingLoad, vtable 0x3A5038).
 class cRiderRankingLoad : public cFlakeSpinnerLoad {
 public:
+    cRiderRankingLoad();
     virtual ~cRiderRankingLoad();
     virtual void func_00182060();
     virtual void unknownSlot5();
@@ -258,7 +332,13 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_0024F520(); // writes the texts and sets their timings
+
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x6A0 */ unsigned short Unknown6A0[0x3C0 / 2];
+    /* 0xA60 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0xD70 */ bool UnknownD70; // whether the textures of the pictures are there
+    /* 0xD74 */ tLoadPicture Pictures[1];
 };
 
 #endif /* MAIN_LOADMODULES_H */
