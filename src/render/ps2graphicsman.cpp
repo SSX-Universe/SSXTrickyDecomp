@@ -3,6 +3,7 @@
 #include "render/bxps2tex.h"
 #include "eekernel.h"
 #include "realmem.h"
+#include "refpack.h"
 #include "render/ps2intc.h"
 #include "render/font.h"
 #include "math/eamath.h"
@@ -62,8 +63,6 @@ static inline void copyQuadwords(unsigned long*& packet, const unsigned long* so
         *packet++ = *source++;
     }
 }
-
-int REF_decode(const void* packed, void* dest, int flag); // EA's refpack decoder
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
@@ -1883,7 +1882,7 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
+// 91.8%, see doc/problematic_functions.md
 // Replaces a texture's pixels with a shape's. A refpacked shape is unpacked into a temporary copy first.
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 {

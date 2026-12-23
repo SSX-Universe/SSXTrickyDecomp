@@ -68,7 +68,7 @@ public:
 
     /* 0x000 */ int Unknown010; // the size of the state when written (0x450)
     /* 0x004 */ int Unknown014; // 0xDEADBEF8 when written
-    /* 0x008 */ char Unknown018[4];
+    /* 0x008 */ float Unknown18; // the time the rider was reset
     /* 0x00C */ float Unknown1C;
     /* 0x010 */ int Unknown20;
     /* 0x014 */ float Unknown24;
@@ -80,8 +80,8 @@ public:
     /* 0x02C */ int Unknown3C;
     /* 0x030 */ tAIUnknownSlot Slots[6];
     /* 0x0F0 */ int Unknown100;
-    /* 0x0F4 */ int Unknown104;
-    /* 0x0F8 */ int Unknown108;
+    /* 0x0F4 */ float Unknown104;
+    /* 0x0F8 */ float Unknown108;
     /* 0x0FC */ int Unknown10C; // the Unknown110 the audio was last told
     /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;

@@ -58,7 +58,7 @@ public:
 // The terrain and camera routines take the view starting 0x20 bytes into that record.
 class cAIUnknownView {
 public:
-    /* 0x00 */ t4vect Position;
+    /* 0x00 */ t4Vector Position;
     /* 0x10 */ t4Matrix Matrix;
     /* 0x50 */ float Unknown50;
     /* 0x54 */ float Unknown54;
