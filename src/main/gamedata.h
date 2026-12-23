@@ -421,14 +421,14 @@ public:
     /* 0x3264 */ tAIUnknown3264 Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
-    /* 0x3704 */ char Unknown3704[0x4];
+    /* 0x3704 */ int Unknown3704;
     /* 0x3708 */ int Unknown3708;
-    /* 0x370C */ char Unknown370C[0x4];
+    /* 0x370C */ int Unknown370C;
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x100];
     /* 0x3814 */ int Unknown3814; // a track
     /* 0x3818 */ int Unknown3818; // a mode, as Unknown320 of the roster
-    /* 0x381C */ char Unknown381C[0x4];
+    /* 0x381C */ int Unknown381C;
     /* 0x3820 */ int PointScale[4];
     /* 0x3830 */ int AvailablePoints[4];
     /* 0x3840 */ int Unknown3840[4];
