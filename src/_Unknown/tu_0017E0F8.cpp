@@ -865,17 +865,13 @@ void cGame::func_00181638()
         bool found = false;
         int pad = 0;
         if (!Unknown40 || !Unknown40->Loaded) {
-            int i = 0;
-            if (i < Unknown1C->Unknown7C) {
-                do {
-                    cAIUnknownPlayer* player = Unknown1C->Unknown8C[i];
-                    if (!player->Unknown870->Unknown0->Unknown04) {
-                        pad = player->Unknown0->Unknown464->Unknown65;
-                        found = true;
-                        break;
-                    }
-                    i++;
-                } while (i < Unknown1C->Unknown7C);
+            for (int i = 0; i < Unknown1C->Unknown7C; i++) {
+                cAIUnknownPlayer* player = Unknown1C->Unknown8C[i];
+                if (!player->Unknown870->Unknown0->Unknown04) {
+                    pad = player->Unknown0->Unknown464->Unknown65;
+                    found = true;
+                    break;
+                }
             }
         }
         if (found || (D_00337C58->Pads->func_0017A840(&pad) == 0xD && Unknown1C->func_00110F28(pad))) {
