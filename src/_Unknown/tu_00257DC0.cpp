@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00257DC0", func_00257DC0__12cAIUnknown28);
 #ifdef SKIP_ASM
 void cAIUnknown28::func_00257DC0()
 {
-    t3Vector colour;
+    t3vect colour;
     for (int i = 0; i < 13; i++) {
         Configs[i].Unknown00 = 0;
         Configs[i].Unknown04 = 248;

@@ -70,7 +70,7 @@ public:
     /* 0x78 */ int Unknown78;
     /* 0x7C */ int Unknown7C;
     /* 0x80 */ float Unknown80; // how much of the colour below the riders' light takes
-    /* 0x84 */ t3Vector Unknown84;
+    /* 0x84 */ t3vect Unknown84;
     /* 0x90 */ float Unknown90; // scales the riders' light
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
