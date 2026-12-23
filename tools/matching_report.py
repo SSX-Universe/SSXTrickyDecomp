@@ -29,6 +29,7 @@ import match_rules
 import type_info
 import inline_copies
 import check_vtables
+import check_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJDIFF = ROOT / "tools" / "objdiff" / "objdiff-cli-linux-x86_64"
@@ -52,6 +53,9 @@ def diff_unit(unit, tmp):
     if res.returncode != 0 or not os.path.exists(tmp):
         sys.exit(f"objdiff failed on {unit['name']}: {res.stderr or res.stdout}")
     return json.loads(Path(tmp).read_text())
+
+
+BYTE_FAILS = {}      # (unit, name) -> what tools/check_bytes.py found different
 
 
 def collect(units):
@@ -102,7 +106,26 @@ def collect(units):
                          "Matching" if matched else "Partial", 100.0 if matched else pct))
     if os.path.exists(tmp):
         os.unlink(tmp)
+    # A function objdiff's rules count as matching must also give retail's bytes once linked: every relocation
+    # resolved to its retail address and the data it points at compared (tools/check_bytes.py).
+    bad = check_bytes.failures({u["name"] for u in units})
+    for i, r in enumerate(rows):
+        if r[4] == "Matching" and (r[0], r[1]) in bad:
+            BYTE_FAILS[(r[0], r[1])] = bad[(r[0], r[1])]
+            rows[i] = r[:4] + ("Partial", 99.99)
     return rows
+
+
+def handwritten_functions():
+    """(unit, name) of the functions doc/evidence/handwritten_asm.tsv says are hand-written as a whole: kept as asm."""
+    out = set()
+    with open(ROOT / "doc" / "evidence" / "handwritten_asm.tsv", encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            if len(c) > 3 and c[3].startswith("the whole function"):
+                out.add((c[2], c[1]))
+    return out
 
 
 def descriptive_units():
@@ -139,7 +162,8 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
           "- **Matching**: the C++ compiles to the same instructions as retail, by the rules of `tools/check_func.py` "
           "(`tools/match_rules.py`; it also counts a function whose only differences are the retail alignment nop "
           "after it, or the name of a data symbol that hasn't been split out yet, and fails one with a wrong string "
-          "literal).",
+          "literal), and once linked it gives retail's bytes: `tools/check_bytes.py` resolves every relocation to its "
+          "retail address and compares the data the code points at.",
           "- **Partial**: has C++ under `#ifdef SKIP_ASM`, but it doesn't match yet. The percentage is objdiff's match "
           "score.",
           "- **Not started**: still only an `INCLUDE_ASM` stub.", ""]
@@ -159,6 +183,20 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     L += [f"**Copies the compiler wrote:** another {len(made)} of the matching functions ({sum(r[3] for r in made):,} bytes) "
           "are further copies of inline functions, which GCC writes into every object file that needs one. They come from "
           "the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.", ""]
+    hand = handwritten_functions()
+    made = [r for r in rows if r[4] == "Matching" and (r[0], r[1]) in hand]
+    L += [f"**Hand-written asm:** {len(made)} of the matching functions are the game's own hand-written assembly, kept as "
+          "assembly because no compiler output gives it (each has a row in "
+          "[doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked "
+          "`Matching (hand-written asm)` below.", ""]
+    n_type = sum(1 for r in rows if r[4] == "Matching" and infos.address(r[1]) in infos.functions)
+    n_dec = mat - n_type - len(COPIES & {(r[0], r[1]) for r in rows if r[4] == "Matching"}) - len(made)
+    L += [f"**Decompiled:** that leaves {n_dec:,} matching functions written as C++ by hand.", ""]
+    if BYTE_FAILS:
+        L += [f"**Byte check:** {len(BYTE_FAILS)} functions that objdiff's rules accept are counted as Partial (99.99%), "
+              "because once linked they would not give retail's bytes (`tools/check_bytes.py`): "
+              + "; ".join(f"`{u}` {n}" for u, n in sorted(BYTE_FAILS)[:20])
+              + (" ..." if len(BYTE_FAILS) > 20 else "") + ".", ""]
     L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
     wrong, tables = check_vtables.summary(json.loads(OBJDIFF_JSON.read_text())["units"])
     if wrong:
@@ -203,7 +241,8 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
         if att:
             L += ["| Function | Status | Match % | Size |", "|---|---|---|---|"]
             for name, dem, size, status, mp in sorted(att, key=lambda x: (-x[4], x[0])):
-                label = status + (" (inline copy)" if (unit, name) in COPIES else "")
+                label = status + (" (inline copy)" if (unit, name) in COPIES else
+                                  " (hand-written asm)" if status == "Matching" and (unit, name) in hand else "")
                 L.append(f"| `{(dem or name).replace('|', chr(92) + '|')}` | {label} | {mp:.2f}% | {size} |")
             L.append("")
     output.write_text("\n".join(L) + "\n")
