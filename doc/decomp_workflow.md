@@ -326,6 +326,12 @@ More levers that matched partials here:
   the first two address-ordered functions before a `__tf` belong to that class, which settles owner and member offset.
   Implicit destructors of classes whose constructors are decompiled come for free: just rename the symbol.
 
+- Naming a base class on a member (`cResultsOverlay::Entries[i]`) can compile to other code than the plain name
+  (`Entries[i]`): the address is added the other way round. Qualify only where the name is ambiguous
+  (`cRaceResultsOverlay::func_001A88F8` matched this way).
+- In an inline helper, where a local object is declared among the stores moves registers in the caller
+  (`cBoarder::func_0012B340` matched with `fall` declared before the first store).
+
 ## Banned in game source
 
 None of these may land, even when they produce a match; record such a find as a lead in the partial's row:
