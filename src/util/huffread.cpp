@@ -484,7 +484,7 @@ INCLUDE_ASM("util/huffread", ggetm__FPCvi);
 // Reads a big-endian number of the given byte count.
 unsigned int ggetm(const void* src, int bytes)
 {
-    const unsigned char* s = (const unsigned char*)src;
+    const unsigned char* s = static_cast<const unsigned char*>(src);
     unsigned int value = 0;
     while (bytes--) {
         value = (value << 8) + *s++;
@@ -515,9 +515,9 @@ int HUFF_size(const void* compresseddata)
     int len;
     int packtype = ggetm(compresseddata, 2);
     if (packtype & 0x100) { // 31fb 33fb 35fb
-        len = ggetm((char*)compresseddata + 5, 3);
+        len = ggetm(static_cast<const char*>(compresseddata) + 5, 3);
     } else { // 30fb 32fb 34fb
-        len = ggetm((char*)compresseddata + 2, 3);
+        len = ggetm(static_cast<const char*>(compresseddata) + 2, 3);
     }
     return len;
 }

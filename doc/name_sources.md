@@ -282,8 +282,8 @@ A read-only pass over the eleven largest `_Unknown` game units, checked against 
 
 Names: `tu_0015AD18` is two type-info functions, `__tf21cBoarderSequenceState` (0x15AD18) and `__tf19cReplayRecordHeader`
 (0x15AD68, which settles its old clash with `cAIState`); it is probably the tail of `tu_00157DA0` (`cBoarderSequence`).
-The `HUFF_*` names above come from SSX 3's symbols (EA library rule); they are not applied yet because SSX 3's
-signatures use its `HuffEncodeContext`/`HUFFMemStruct` types, which `src/util/huff.h` calls `tHuffEncoder`/`tHuffBuffer`.
+The `HUFF_*` names above come from SSX 3's symbols (EA library rule), and so do the types in their signatures,
+`HuffEncodeContext` and `HUFFMemStruct`; `include/huff.h` declares the entry points.
 
 Left unnamed (job known, file not): `tu_00203E98` (rider part loader: "MdfMemBank", "head", "helm", "boot", "suit",
 "bord"; builds `cAIUnknown4838`), `tu_002307F0` (`cBXAudio` game-event and speech triggers, like SSX 3's `ssxSFX`/`ssxSpeech`),

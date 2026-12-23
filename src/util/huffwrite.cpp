@@ -3,8 +3,9 @@
 #include "memfill.h"
 
 // EA Canada's Huffman codec (the encoder half). The same code is in the C&C Generals source release
-// (Compression/EAC/huffencode.cpp); this version takes (source, size, dest, opts) and allocates with operator new.
-// Repeated stores and assignments are EA's own: SSX 3's copy of the file has them too.
+// (Compression/EAC/huffencode.cpp); this version takes (source, size, dest, opts) and allocates with
+// the library allocator (memfill.h).
+// Repeated stores and unread sums are EA's own, as in SSX 3's copy of the file; those retail doesn't show are left out.
 
 struct HUFFMemStruct
 {
@@ -529,7 +530,6 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
         EC->count[512+i] = 0;
     }
 
-    i = 1;
     i1 = 256;
     bptr1 = EC->buffer;
     while (bptr1<EC->bufptr) {
@@ -586,6 +586,7 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
                     while (i3) {
                         if (count2[EC->clue+i3]) {
                             rep1 = remaining/i3;
+                            // Nothing reads this second sum, but the function only matches with it.
                             irep = irep+rep1*EC->bitsarray[EC->clue+i3];
                             remaining = remaining-rep1*i3;
                             EC->count[EC->clue+i3] += rep1;
@@ -746,7 +747,7 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
 
 INCLUDE_ASM("util/huffwrite", HUFF_pack__FP17HuffEncodeContextP13HUFFMemStructUi);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
+// 99.96%, see doc/problematic_functions.md
 void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
 {
     unsigned char *bptr1;
@@ -755,83 +756,43 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
     unsigned int i1;
     unsigned int i2;
     unsigned int i3;
-    int uptype;
-    unsigned int ibits, rladjust;
     int di;
     unsigned int rep1, repn, ncode, irep, remaining, curpc;
 
     /* write header */
 
-    curpc = 0;
+    curpc = 0; // see the end of the loop
 
-    uptype = 38;
-    rladjust = 1;
-    if (uptype==38) {
-        if (uptype==34) {
-            HUFF_writenum(EC, dest, (unsigned int) EC->ulen);
+    HUFF_writebits(EC, dest, (unsigned int) EC->clue, 8); /* clue */
 
-            ibits = 0;
-            if ((opt & 16) && (!EC->chainused)) {
-                ibits = 1;
-            }
-
-            i = 0; /* write options field */
-            if (EC->clues) {
-                i = 1;
-            }
-            if (ibits) {
-                i += 2;
-            }
-            if (EC->dclues) {
-                i += 4;
-            }
-            HUFF_writenum(EC, dest, (unsigned int) i);
-
-            if (EC->clues) {
-                HUFF_writenum(EC, dest, (unsigned int) EC->clue);
-                HUFF_writenum(EC, dest, (unsigned int) EC->clues);
-            }
-            if (EC->dclues) {
-                HUFF_writenum(EC, dest, (unsigned int) EC->dclue);
-                HUFF_writenum(EC, dest, (unsigned int) EC->dclues);
-            }
-
-            if (!ibits) {
-                HUFF_writenum(EC, dest, (unsigned int) EC->mostbits);
-            }
-        } else {
-            HUFF_writebits(EC, dest, (unsigned int) EC->clue, 8); /* clue */
-            rladjust = 0;
-        }
-
-        for (i=1; i <= EC->mostbits; ++i) {
-            HUFF_writenum(EC, dest, (unsigned int) EC->bitnum[i]);
-        }
-
-        for (i=0; i<HUFFCODES; ++i) {
-            EC->qleapcode[i] = 0;
-        }
-
-        i = 0;
-        i2 = 255;
-        while (i<EC->codes) {
-            i1 = EC->sortptr[i];
-
-            /* calculate leapfrog delta */
-
-            di = -1;
-            do
-            {
-                i2 = (i2+1)&255;
-                if (!EC->qleapcode[i2]) {
-                    ++di;
-                }
-            } while (i1!=i2);
-            EC->qleapcode[i2] = 1;
-            HUFF_writenum(EC, dest, (unsigned int) di);
-            ++i;
-        }
+    for (i=1; i <= EC->mostbits; ++i) {
+        HUFF_writenum(EC, dest, (unsigned int) EC->bitnum[i]);
     }
+
+    for (i=0; i<HUFFCODES; ++i) {
+        EC->qleapcode[i] = 0;
+    }
+
+    i = 0;
+    i2 = 255;
+    while (i<EC->codes) {
+        i1 = EC->sortptr[i];
+
+        /* calculate leapfrog delta */
+
+        di = -1;
+        do
+        {
+            i2 = (i2+1)&255;
+            if (!EC->qleapcode[i2]) {
+                ++di;
+            }
+        } while (i1!=i2);
+        EC->qleapcode[i2] = 1;
+        HUFF_writenum(EC, dest, (unsigned int) di);
+        ++i;
+    }
+
     if (!EC->clues) {
         EC->clue = HUFFBIGNUM;
     }
@@ -890,7 +851,7 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
             } else {
                 if (repn < irep) {
                     HUFF_writebits(EC, dest, EC->patternarray[EC->clue], EC->bitsarray[EC->clue]);
-                    HUFF_writenum(EC, dest, (unsigned int) (i2-rladjust));
+                    HUFF_writenum(EC, dest, (unsigned int) i2);
                 } else {
                     remaining = i2;
                     irep = 0;
@@ -898,6 +859,7 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
                     while (i3) {
                         if (EC->count[EC->clue+i3]) {
                             rep1 = remaining/i3;
+                            // Nothing reads this second sum, but without it the function drops to 99.3%.
                             irep = irep+rep1*EC->bitsarray[EC->clue+i3];
                             remaining = remaining-rep1*i3;
                             while (rep1--) {
@@ -928,6 +890,7 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
             HUFF_writecode(EC, dest, i);
         }
 
+        // Nothing reads curpc, but retail keeps it: without it the function drops from 99.96 to 98.1%.
         if (((int) bptr1- (int) EC->buffer) >= (int)(EC->plen+curpc)) {
             curpc = (int) bptr1 - (int) EC->buffer - EC->plen;
         }
@@ -980,14 +943,13 @@ int HUFF_packfile(HuffEncodeContext* EC, HUFFMemStruct* infile, HUFFMemStruct* o
 
     /* pack a file */
 
-    outfile->ptr = outfile->ptr;
     outfile->len = 0;
 
     EC->packbits = 0;
     EC->workpattern = 0;
     EC->plen = 0;
 
-    opt = 57 | 49;
+    opt = 57;
 
     HUFF_analysis(EC, opt, chainsaw);
 

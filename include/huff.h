@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-// Compresses size bytes of source into dest and returns the compressed size.
-int HUFF_encode(const void* source, int size, void* dest, int* options);
+// Compresses sourcesize bytes of source into compresseddata and returns the compressed size.
+int HUFF_encode(const void* source, int sourcesize, void* compresseddata, int* opts);
 
 struct CODEXABOUT;
 struct CODEXABOUT* HUFF_about(void);

@@ -37,14 +37,15 @@ Run everything from the repo root, in WSL:
 3. **Write the C++ directly under its `INCLUDE_ASM` line**, inside `#ifdef SKIP_ASM`. The matching build keeps using the asm, and the tools compare your compiled C++ against it.
 
    ```cpp
-   INCLUDE_ASM("util/huffread", func_00241CF0__FPCUci);
+   INCLUDE_ASM("util/huffread", ggetm__FPCvi);
    #ifdef SKIP_ASM
-   // Reads an n-byte big-endian number.
-   unsigned int func_00241CF0(const unsigned char* p, int n)
+   // Reads a big-endian number of the given byte count.
+   unsigned int ggetm(const void* src, int bytes)
    {
+       const unsigned char* s = static_cast<const unsigned char*>(src);
        unsigned int value = 0;
-       while (n--) {
-           value = (value << 8) + *p++;
+       while (bytes--) {
+           value = (value << 8) + *s++;
        }
        return value;
    }
@@ -75,7 +76,7 @@ Run everything from the repo root, in WSL:
 7. **Commit** one batch per unit or theme, with a message naming the unit and the functions matched. Include the regenerated `MATCHING.md`.
 
 **Function names in C++ must mangle to the symbol in the INCLUDE_ASM line** (GCC 2.9 mangling). Examples:
-- `func_00241CF0__FPCUci` is `func_00241CF0(const unsigned char*, int)`;
+- `ggetm__FPCvi` is `ggetm(const void*, int)`;
 - `activate__8cMenuSysi` is `cMenuSys::activate(int)`;
 - `__8cMenuSys` is the constructor and `_$_8cMenuSys` the destructor.
 
