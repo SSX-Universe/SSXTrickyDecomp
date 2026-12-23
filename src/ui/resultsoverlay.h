@@ -281,7 +281,7 @@ public:
     /* 0xCC */ int UnknownCC;
     /* 0xD0 */ int UnknownD0[4];
     /* 0xE0 */ char UnknownE0[8];
-    /* 0xE8 */ bool UnknownE8;
+    /* 0xE8 */ int UnknownE8; // the number of entries of UnknownD0
     /* 0xEC */ char UnknownEC[0x20];
 };
 
