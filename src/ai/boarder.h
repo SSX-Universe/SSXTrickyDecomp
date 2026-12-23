@@ -20,7 +20,7 @@ public:
     virtual int func_00122FC8();
 };
 
-// Descriptive name: a row of a matrix by value. Retail has the copy in line in functions 0x11A098, 0x11D4E8 and 0x136C48.
+// Descriptive name: a row of a matrix by value. Retail has the copy in line in functions 0x11A098 and 0x136C48.
 inline t4Vector getRow(const t4Matrix& matrix, int row)
 {
     t4Vector v = matrix.Rows[row];
