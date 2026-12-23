@@ -33,9 +33,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `iSPCHBank_GetSampleTimeInQueue` | `lib/spch/spchbank` | 93.3% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_InitEventQueue` | `lib/spch/spchevnt` | 79.8% | short loop, see notes/w16.md | SSX 3 body |
 | `iSPCH_FindEventSlot` | `lib/spch/spchevnt` | 92.9% | SSX 3 leaves through a `goto` | SSX 3 body |
-| `iSPCH_GetPhraseBank` | `lib/spch/spchpick` | 92.9% | six more return forms, none better | SSX 3 body |
-| `func_002BCF90` | `lib/spch/spchpick` | 68.3% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_IterateChoice` | `lib/spch/spchpick` | 94.1% | register use and instruction order; not narrowed down | SSX 3 body |
+| `func_002BCF90` | `lib/spch/spchpick` | 68.3% | retail makes the last test (`mode == 0`) a conditional move, in two copies; 27 forms: 32-68.3% | SSX 3 body |
 | `iSPCH_InitSentenceChoice` | `lib/spch/spchpick` | 92.4% | short loop, see notes/w16.md | SSX 3 body |
 | `iSPCH_SaveChosenSentence` | `lib/spch/spchpick` | 96.1% | short loop, see notes/w16.md | SSX 3 body |
 | `func_002BE8C8` | `lib/spch/spchrand` | 83.8% | short loop, see notes/w16.md | SSX 3 body |
@@ -119,13 +117,10 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002BBA80` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto`; do/while(0) is worse (85%) | SSX 3 body |
 | `func_002BC5E0` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
 | `func_002BAF38` | `lib/spch/spchinit` | 90.5% | our assembler does not fill the delay slot of the short copy loop; `lui` register order | SSX 3 body |
-| `iSPCH_OrderSentences` | `lib/spch/spchpick` | 93.6% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_SentenceGetChoices` | `lib/spch/spchpick` | 70.3% | SSX 3 leaves through a `goto` | SSX 3 body |
+| `iSPCH_SentenceGetChoices` | `lib/spch/spchpick` | 70.3% | matches only with a `goto` to the end when there are no choices; `return`, `break`, a flag, an inline helper: 43-84.6% | SSX 3 body |
 | `iSPCH_ChooseSentenceIteratively` | `lib/spch/spchpick` | 80.9% | short loop, see notes/w16.md; retail also keeps `done` in a register and tests it before `ok`; 15 loop forms tried | SSX 3 body |
-| `iSPCH_PickPhraseSample` | `lib/spch/spchpick` | 94.9% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_SentenceMakeChoice` | `lib/spch/spchpick` | 84.4% | matches only with a `goto` out of the loop at each of two tests; early returns, `break`, an inline helper: 74.9-97.1% | SSX 3 body |
-| `iSPCH_MakeSampleRequests` | `lib/spch/spchpick` | 84.3% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_ChooseSentence` | `lib/spch/spchpick` | 83.7% | register use and instruction order; not narrowed down | SSX 3 body |
+| `iSPCH_ChooseSentence` | `lib/spch/spchpick` | 93.1% | retail computes `0 < n` before it builds the mask and tests it afterwards; ours knows the answer there. About 25 forms of the loop and that test | SSX 3 body |
 | `iSPCH_RuleSet` | `lib/spch/spchrule` | 97.0% | extra register copies of the rule fields (9 forms) | SSX 3 body |
 | `iSPCH_GetRuleSettings` | `lib/spch/spchrule` | 95.9% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_GetSampleSizeData` | `lib/spch/spchsamp` | 93.2% | register use and instruction order; not narrowed down | SSX 3 body |
