@@ -4482,21 +4482,20 @@ cHiScoreRecordOverlay::cHiScoreRecordOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__21cHiScoreRecordOverlayi);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
     func_001AAE88();
     func_001AAE10(static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
-    D_003384D0[0] = kResultsAlignLeft;
-    D_00338598[0] = 131.0f;
-    D_003384D0[1] = kResultsAlignLeft;
-    D_00338598[1] = 214.0f;
-    D_003384D0[2] = kResultsAlignLeft;
-    D_00338598[2] = 342.0f;
-    D_003384D0[3] = kResultsAlignRight;
-    D_00338598[3] = 415.0f;
-    D_00338598[4] = 505.0f;
+    func_001BFBE0(0, 131.0f);
+    func_001BFB80(0, 83.0f);
+    func_001BFB80(1, 128.0f);
+    func_001BFB80(2, 73.0f);
+    func_001BFB80(3, 90.0f);
+    func_001BFB50(0, kResultsAlignLeft);
+    func_001BFB50(1, kResultsAlignLeft);
+    func_001BFB50(2, kResultsAlignLeft);
+    func_001BFB50(3, kResultsAlignRight);
     cResultsOverlay::Unknown08 = 4;
     Unknown114 = true;
     cResultsOverlay::Unknown38 = 0;
