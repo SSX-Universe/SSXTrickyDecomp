@@ -105,7 +105,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B5BF8__16cUnlockedOverlayii` | `ui/overlayman` | 82.4% | order of the address arithmetic for the call to func_0017CE38 | - |
 | `func_001C0050__16cUnlockedOverlayi` | `ui/overlayman` | 98.4% | saved registers | - |
 | `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS` | `snd/cmn/stagpat` | 98.7% | See forms. | Needs a jump from the loop to the clean-up (SSX 3's `goto`). |
-| `DTSENC_init` | `snd/ps2/dtsencoder` | 90.8% | See forms. | SSX 3's form and reordered fills; register allocation in the table loops. |
 | `DTSENC_transform7` | `snd/ps2/dtsencoder` | 94.4% | Retail's loop is not aligned to 8 bytes; GCC aligns every real loop. | do while; MATCH only with a goto loop, as SSX 3 has it (goto is not allowed). |
 | `SNDPLATFORM_outputcaps__Fv` | `snd/ps2/snddrv` | 96.9% | Only the order the constants are loaded in, and so their registers. | SSX 3's statement order with resamplequality moved down (best; 53.9% without the move); 90.1% with it inside the speaker table; capability and settings blocks in address order, in every block order; the asm's store order; about 60 random swaps. |
 | `SNDPLATFORM_init__Fv` | `snd/ps2/snddrv` | 98.3% | The channel count in the IOP command is read twice, and the registers after it. | 12 forms: if or ?: for the count, kept in a local or not, order of the command's fields. |
@@ -117,7 +116,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `SNDPKTPLAY_start` | `snd/cmn/spktplay` | 98.6% | Where the store of Unknown23 goes. | MATCH with Unknown23 volatile; the PSP debug info lacks that member. |
 | `SNDPKTPLAY_submit` | `snd/cmn/spktplay` | 78.4% | As SNDPKTPLAY_start: retail stores Unknown23 after the volatile members. | MATCH with Unknown23 volatile. |
 | `SNDPKTPLAYI_get__FiiPiT2` | `snd/cmn/spktplay` | 99.3% | As SNDPKTPLAY_start: retail does not share the store of Unknown23 with the branch before it. | MATCH with Unknown23 volatile. |
-| `func_002E0C90` | `snd/mix/smixer` | 92.3% | Registers in the inner loop. | About 20 forms: pointers or indexes, loop direction, order of the tests. |
 | `MIX_setpitch` | `snd/mix/smixptch` | 92.3% | How the 0 or 1 method flag is built (retail uses movz). | About 25 forms: nested or joined tests, early return, order of the filter calls. |
 | `func_002E45A0` | `_Unknown/tu_002E4510` | 84.8% | Registers and scheduling of the fraction masks. | About 35 forms: unsigned or int position, shifts or masks, loop counters, statement order. |
 | `func_00211098__8cBXAudio` | `sound/bxaudio` | 97.9% | the upper-casing uses one register more; retail sets the loop count 5 in the first constructor call's delay slot | range test, ?:, if/else, int and char locals; an inline toUpper(char) with two returns fixes the upper-casing (98.7%), the loop count stays; loop upwards, for, do |
