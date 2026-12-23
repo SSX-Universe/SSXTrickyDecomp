@@ -1,23 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "realthread.h"
-
-enum PRINTDEVICE {
-    PRINT_NULL = 0,
-    PRINT_CONSOLE = 1,
-    PRINT_DEBUGGER = 2,
-    PRINT_LOGFILE = 3,
-    PRINT_USER_DEVICE = 4,
-};
-
-// descriptive name
-struct tPrintDevice {
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ unsigned int enabled : 1;
-};
-
-extern tPrintDevice D_00350700[];
+#include "print.h"
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
@@ -29,23 +13,176 @@ void PRINT_movedevice(PRINTDEVICE device, int state)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movechannel__F12PRINTCHANNELi);
+#ifdef SKIP_ASM
+// Switches a channel on or off. Channel 0 means every channel; channel 1 means every channel with real set.
+void PRINT_movechannel(PRINTCHANNEL channel, int state)
+{
+    int i;
+    if (channel == 0) {
+        for (i = 0; i < 64; i++) {
+            D_0034F2F8[i].enabled = state != 0;
+        }
+    } else if (channel == 1) {
+        for (i = 0; i < 64; i++) {
+            if (D_0034F2F8[i].real) {
+                D_0034F2F8[i].enabled = state != 0;
+            }
+        }
+    } else {
+        D_0034F2F8[channel].enabled = state != 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
+#ifdef SKIP_ASM
+// Sets up the tables once: every channel and device off, devices 4-7 and channels 16-63 cleared, then channel 2 and
+// device 2 on.
+void PRINT_init()
+{
+    int i;
+    if (D_003BBA38 == 0) {
+        D_003BBA38 = 1;
+        for (i = 0; i < 8; i++) {
+            D_00350700[i].enabled = 0;
+        }
+        for (i = 0; i < 64; i++) {
+            D_0034F2F8[i].enabled = 0;
+        }
+        for (i = 4; i < 8; i++) {
+            D_00350700[i].name = 0;
+            D_00350700[i].func = 0;
+        }
+        for (i = 16; i < 64; i++) {
+            D_0034F2F8[i].name = 0;
+            D_0034F2F8[i].real = 0;
+        }
+        PRINT_setchannelstate((PRINTCHANNEL)2, 1);
+        PRINT_setdevicestate(PRINT_DEBUGGER, 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore__Fv);
+#ifdef SKIP_ASM
+// Marks the tables as not set up, so the next print sets them up again.
+void PRINT_restore()
+{
+    if (D_003BBA38 != 0) {
+        D_003BBA38 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_string);
+#ifdef SKIP_ASM
+// Formats the text and hands it to every enabled device, if the channel is on.
+void PRINT_string(int channel, const char* format, ...)
+{
+    char text[0x800];
+    va_list args;
+    int i;
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    if (D_0034F2F8[channel].enabled) {
+        va_start(args, format);
+        vsprintf(text, format, args);
+        for (i = 0; i < 8; i++) {
+            if (D_00350700[i].enabled) {
+                PRINTFUNCTION func = D_00350700[i].func;
+                if (func != 0) {
+                    func((PRINTCHANNEL)channel, text);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
+#ifdef SKIP_ASM
+void PRINT_setdevicestate(PRINTDEVICE device, int state)
+{
+    if (D_00350700[device].func != 0) {
+        if (D_003BBA38 == 0) {
+            PRINT_init();
+        }
+        PRINT_movedevice(device, state);
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate__F11PRINTDEVICE);
+#ifdef SKIP_ASM
+// Whether a device is on.
+int PRINT_getdevicestate(PRINTDEVICE device)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    return D_00350700[device].enabled;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename__F11PRINTDEVICEPCcPF12PRINTCHANNELPCc_v);
+#ifdef SKIP_ASM
+// Installs a device's output function.
+void PRINT_setdevicename(PRINTDEVICE device, const char* name, PRINTFUNCTION func)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    D_00350700[device].name = name;
+    D_00350700[device].func = func;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelstate);
+#ifdef SKIP_ASM
+void PRINT_setchannelstate(PRINTCHANNEL channel, int state)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    PRINT_movechannel(channel, state);
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getchannelstate__F12PRINTCHANNEL);
+#ifdef SKIP_ASM
+// Whether a channel is on.
+int PRINT_getchannelstate(PRINTCHANNEL channel)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    return D_0034F2F8[channel].enabled;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelname__F12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+void PRINT_setchannelname(PRINTCHANNEL channel, const char* name)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    D_0034F2F8[channel].name = name;
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_todevice__F11PRINTDEVICE12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+// Passes a string to a print device's function.
+void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string)
+{
+    if (D_003BBA38 == 0) {
+        PRINT_init();
+    }
+    PRINTFUNCTION func = D_00350700[device].func;
+    if (func != 0) {
+        func(channel, string);
+    }
+}
+#endif
