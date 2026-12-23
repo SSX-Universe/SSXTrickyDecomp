@@ -404,7 +404,7 @@ bool cComputer::checkForPunching(int* value)
             float size = __builtin_fabsf(angle);
             if (size > 0.5235988f && size < 2.6179938f) {
                 bool busy = false;
-                if (Unknown118 != 0 && Unknown120 == i) {
+                if (Unknown118 && Unknown120 == i) {
                     // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (Unknown124) {
                     case 0:
@@ -472,7 +472,7 @@ bool cComputer::checkForAttack(int index)
         return true;
     }
     bool ret = false;
-    if (Unknown118 != 0 && Unknown120 == index) {
+    if (Unknown118 && Unknown120 == index) {
         switch (Unknown124) {
         case 0:
             break;

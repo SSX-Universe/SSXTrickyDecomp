@@ -160,7 +160,7 @@ void cBoarder::initAlways()
     const tAIUnknown24* part = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[1];
     SurfaceType = 1;
     Unknown1CC = 0;
-    Unknown118 = 0;
+    Unknown118 = false;
     PowderDepth1G = part->PowderDepth1G;
     PowderDepth3G = part->PowderDepth3G;
     Unknown2D0 = Position;
@@ -2226,7 +2226,7 @@ void cBoarder::flagEventHardBump(cBoarder* other)
             }
         }
     } else if (Unknown464->Unknown65 >= 0) {
-        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+        if (other->Unknown118 && other->Unknown120 == Unknown460) {
             other->coolAnger(1);
         }
         other->Slots[Unknown460].Unknown1C += 1;
@@ -2252,7 +2252,7 @@ void cBoarder::flagEventKnockdown(cBoarder* other)
             }
         }
     } else if (Unknown464->Unknown65 >= 0) {
-        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+        if (other->Unknown118 && other->Unknown120 == Unknown460) {
             other->coolAnger(2);
         }
         other->Slots[Unknown460].Unknown1C += 2;
@@ -2264,8 +2264,8 @@ INCLUDE_ASM("ai/boarder", startAnger__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::startAnger(cBoarder* other)
 {
-    if (Unknown118 == 0) {
-        Unknown118 = 1;
+    if (!Unknown118) {
+        Unknown118 = true;
         Unknown128 = false;
         Unknown11C = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
@@ -2274,7 +2274,7 @@ void cBoarder::startAnger(cBoarder* other)
         Unknown128 = false;
     } else {
         coolAnger(0);
-        Unknown118 = 1;
+        Unknown118 = true;
         Unknown128 = false;
         Unknown11C = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
@@ -2305,7 +2305,7 @@ INCLUDE_ASM("ai/boarder", coolAnger__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::coolAnger(int which)
 {
-    if (Unknown118 != 0) {
+    if (Unknown118) {
         switch (which) {
         case 0:
             Unknown128 = true;
@@ -2336,7 +2336,7 @@ INCLUDE_ASM("ai/boarder", updateAnger__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateAnger()
 {
-    if (Unknown118 != 0 && Unknown124 == kContactMedium && !Unknown128
+    if (Unknown118 && Unknown124 == kContactMedium && !Unknown128
         && Unknown11C + 360.44952f < cAppMan::TheAppMan->Unknown730->Unknown1C->Tick) {
         coolAnger(0);
     }

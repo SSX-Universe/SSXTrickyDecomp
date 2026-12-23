@@ -186,7 +186,7 @@ public:
     /* 0x0FC */ int Unknown10C; // the Unknown110 the audio was last told
     /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;
-    /* 0x108 */ int Unknown118;
+    /* 0x108 */ bool Unknown118; // whether he is angry (startAnger)
     /* 0x10C */ int Unknown11C;
     /* 0x110 */ int Unknown120; // the slot in use
     /* 0x114 */ tContactStrength Unknown124;

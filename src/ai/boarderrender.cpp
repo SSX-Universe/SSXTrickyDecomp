@@ -92,7 +92,7 @@ struct tAIUnknown3E8Entry {
     /* 0x60 */ float Unknown60;
     /* 0x64 */ int Unknown64; // whether the value below goes up
     /* 0x68 */ float Unknown68; // goes between 0 and 1
-    /* 0x6C */ int Unknown6C;
+    /* 0x6C */ bool Unknown6C; // whether the rider is angry at this player
     /* 0x70 */ int Unknown70;
     /* 0x74 */ char Unknown74[0xC];
 };
@@ -747,10 +747,10 @@ void cAIUnknown3E8::update(cBoarder* boarder)
             }
         }
 
-        Unknown050[i].Unknown6C = 0;
+        Unknown050[i].Unknown6C = false;
         if (boarder->Unknown118 && boarder->Unknown120 == players[i]) {
             int attack = boarder->Unknown124;
-            Unknown050[i].Unknown6C = 1;
+            Unknown050[i].Unknown6C = true;
             Unknown050[i].Unknown70 = attack;
             if (attack != Unknown050[i].Unknown4C) {
                 Unknown050[i].Unknown4C = attack;
