@@ -40,6 +40,7 @@ public:
 };
 
 // How a wipe-out starts (unnamed).
+// It is SSX 3's tCollideInfo (position, direction, reflection and speed of a hit).
 struct tAIUnknownWipeOut {
     /* 0x00 */ t4Vector Unknown00;
     /* 0x10 */ t4Vector Unknown10;
@@ -64,7 +65,14 @@ public:
 
 class cBumpControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ float Unknown08;
+    // Descriptive name.
+    void setSpin(float first, float second)
+    {
+        Unknown08 = first;
+        Unknown0C = second;
+    }
+
+    /* 0x08 */ float Unknown08; // the spin a hard bump gives him
     /* 0x0C */ float Unknown0C; // the angle turned so far
 };
 

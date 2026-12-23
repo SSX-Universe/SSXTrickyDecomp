@@ -2953,7 +2953,7 @@ void cBXAudio::func_0021B828()
         if (D_0032DE88 == 7) {
             lowest = 0x32;
         }
-        cAIUnknown57B0* jump = &rider->Unknown57B0;
+        cAirPredictor* jump = &rider->Unknown57B0;
         float time = jump->Unknown4C;
         float fadeEnd = jump->Unknown50 * 0.5f;
         fadeEnd += time;

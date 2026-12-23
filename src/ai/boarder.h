@@ -65,12 +65,19 @@ public:
     void func_00129500();
     void func_00118F10(float time);
     void func_0011DB00(t4Vector& axis, float& angle);
+    bool func_00124920(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse);
+    void func_00124DD0(const t4Vector& normal, int arg);
+    void func_001257A0(const t4Vector& normal);
+    void func_00125088();
+    void func_00125A00(struct tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const struct tIntersectInfo& info,
+                       float depth);
+    void func_00125CB8();
+    bool func_00126250();
+    void func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& normal, float speed);
     void func_00125C48(const t4Vector& vector);
+    void func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine);
     void func_001267A0(const t4Vector& offset);
     bool func_00128AE8(); // whether there is ground under the board
-    void func_00125088();
-    void func_00125CB8();
-    int func_00126250();
     void func_00126948(float value);
     bool func_001272E8(bool start, int tweak);
     void func_00126AC8(float value);
@@ -90,7 +97,6 @@ public:
     void func_00128E90(const t4Vector& axis, float angle);
     void func_00129008();
     void func_0012AE18(float value);
-    void func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine);
     bool func_0012BA78(const t4Vector& normal, float& angle, float& turn);
     void func_0012BEE0();
     void func_0011A7B0();
@@ -201,7 +207,7 @@ public:
     /* 0x57A0 */ cEventPath* Unknown57A0;
     /* 0x57A4 */ cAIPath* Unknown57A4;
     /* 0x57A8 */ char Unknown57A8[8];
-    /* 0x57B0 */ cAIUnknown57B0 Unknown57B0;
+    /* 0x57B0 */ cAirPredictor Unknown57B0;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;

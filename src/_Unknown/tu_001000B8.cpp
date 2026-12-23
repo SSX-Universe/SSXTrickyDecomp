@@ -376,7 +376,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                     if (Unknown150.Vector.Z > 0.0f) {
                         Unknown1F0.RateSlide(0.0f, 2.1666667f);
                     } else {
-                        const cAIUnknown57B0& air = Unknown57B0;
+                        const cAirPredictor& air = Unknown57B0;
                         float rest = air.Unknown08 - 0.25f;
                         if (rest > 0.0f) {
                             Unknown1F0.RateSlide(1.0f - rest / (rest + EA::Math::fAbs(air.Unknown50)), 3.3333333f);

@@ -21,6 +21,7 @@ struct tScriptRider {
     /* 0x460 */ int Index; // written to the replay in place of the pointer
 };
 // The pose a script starts from or ends at (unnamed, 0x40 bytes); one pointer in it is made relative when saved.
+// It is SSX 3's tCollideInfo (position, direction, reflection and speed of a hit).
 struct tScriptPose {
     /* 0x00 */ t4Vector Unknown00; // where a collide emitter starts
     /* 0x10 */ t4Vector Unknown10;

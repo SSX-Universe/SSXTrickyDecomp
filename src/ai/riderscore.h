@@ -3,6 +3,7 @@
 #define AI_RIDERSCORE_H
 
 #include "ai/trickname.h"
+#include "replay/recordheader.h"
 
 class cBoarder;
 class cBxReplayFrame;
@@ -10,11 +11,14 @@ class cBxReplayFrame;
 // The rider's crowd and score members. They have a header of their own because ai/ai.h is an interface header: the
 // destructors of these two are emitted by the unit that uses them, ai/boarder, after its constructor.
 
-// What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
-class cAIUnknown57B0 {
+// The prediction of a rider's landing, at 0x57B0 of the rider (its size isn't known, 0x70 bytes reach the next one).
+// SSX 3's name: the members and the calls are the same, but Tricky does its startLaunchIntoAir and simStep in one
+// function, func_00123B10. Base from the size and marker in its first 8 bytes and its replay functions; retail has no
+// type info for this class.
+class cAirPredictor : public cReplayRecordHeader {
 public:
-    cAIUnknown57B0();
-    ~cAIUnknown57B0() {}
+    cAirPredictor();
+    ~cAirPredictor() {}
     // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
     // object kept in a register: a direct store to the rider's member doesn't give that.
     void setRider(cBoarder* rider) { Unknown60 = rider; }
@@ -36,7 +40,7 @@ public:
     /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (func_0011DB00)
     /* 0x40 */ int Unknown40;      // a type
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
-    /* 0x48 */ char Unknown48[0x4];
+    /* 0x48 */ float Unknown48;
     /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (func_0021B828)
     /* 0x50 */ float Unknown50;
     /* 0x54 */ char Unknown54[0xC];

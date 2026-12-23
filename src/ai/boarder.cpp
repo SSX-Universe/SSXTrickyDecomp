@@ -2746,7 +2746,7 @@ void cBroadPhaseBox::func_00123098(t4vect* box)
 
 INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
 
-INCLUDE_ASM("ai/boarder", _$_14cAIUnknown57B0);
+INCLUDE_ASM("ai/boarder", _$_13cAirPredictor);
 
 INCLUDE_ASM("ai/boarder", func_001230E0__13tBoarderValuef);
 #ifdef SKIP_ASM
