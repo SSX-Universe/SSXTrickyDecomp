@@ -71,6 +71,16 @@ struct __attribute__((aligned(16))) t4vect {
     // it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
     float& operator[](int index) { return Array.M[index]; }
 
+    // The components (PSP names), with the same effect.
+    float& x() { return Vector.X; }
+    float& y() { return Vector.Y; }
+    float& z() { return Vector.Z; }
+    float& w() { return Vector.W; }
+    const float& x() const { return Vector.X; }
+    const float& y() const { return Vector.Y; }
+    const float& z() const { return Vector.Z; }
+    const float& w() const { return Vector.W; }
+
     // Retail copies a vector with one lq and one sq.
     t4vect& operator=(const t4vect& v)
     {
@@ -103,7 +113,9 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
 };
 
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
-// compound forms straight back to the left operand and the result of the others to a temporary.
+// compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's +, - and /
+// have a "memory" clobber; in Tricky GCC moves loads and stores across them (cFE3DWidget's slot 8, func_00236530,
+// cPS2GraphicsMan::DrawSprite, func_00257988), so they have none.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -112,12 +124,10 @@ inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
         "vadd.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(result)
-        : "o"(a), "o"(b)
-        : "memory");
+        : "o"(a), "o"(b));
     return result;
 }
 
-// No "memory" clobber here: retail moves a load across it (cFE3DWidget's slot 8) and keeps one cached (func_00236530).
 inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -195,8 +205,7 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
         "vmulq.xyzw $vf4, $vf4, Q\n"
         "sqc2 $vf4, %0"
         : "=m"(result), "=&r"(bits)
-        : "o"(a), "f"(divisor)
-        : "memory");
+        : "o"(a), "f"(divisor));
     return result;
 }
 
@@ -215,6 +224,46 @@ inline t4Vector& operator/=(t4Vector& a, float divisor)
         : "o"(a), "f"(divisor)
         : "memory");
     return a;
+}
+
+// The dot product of all four components.
+inline float operator*(const t4Vector& a, const t4Vector& b)
+{
+    float result;
+    int bits;
+    asm("lqc2 $vf3, %2\n"
+        "lqc2 $vf5, %3\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf4, $vf3, $vf5\n"
+        "vadday.x ACC, $vf4, $vf4y\n"
+        "vmaddaz.x ACC, $vf6, $vf4z\n"
+        "vmaddw.x $vf4, $vf6, $vf4w\n"
+        "qmfc2.ni %1, $vf4\n"
+        "mtc1 %1, %0"
+        : "=f"(result), "=r"(bits)
+        : "o"(a), "o"(b));
+    return result;
+}
+
+// The length. The nop after cfc2 is in all of Tricky's copies; SSX 3's have none.
+inline float operator~(const t4Vector& a)
+{
+    float result;
+    int bits;
+    asm("lqc2 $vf3, %2\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf4, $vf3, $vf3\n"
+        "vadday.x ACC, $vf4, $vf4y\n"
+        "vmaddaz.x ACC, $vf6, $vf4z\n"
+        "vmaddw.x $vf4, $vf6, $vf4w\n"
+        "vsqrt Q, $vf4x\n"
+        "vwaitq\n"
+        "cfc2.ni %1, $vi22\n"
+        "nop\n"
+        "mtc1 %1, %0"
+        : "=f"(result), "=r"(bits)
+        : "m"(a));
+    return result;
 }
 
 // Every component times scale (0x102F50, a real call in retail).
