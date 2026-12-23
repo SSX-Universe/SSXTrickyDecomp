@@ -74,9 +74,9 @@ void func_00115FE8(cAIWorld* world)
             i++;
         } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
     }
-    int count = D_00346488.Header->Count;
+    int count = D_00346488.Resolver.Header->Count;
     for (int j = 0; j < count; j++) {
-        cAIUnknownRefItem* item = D_00346488.func_00254A28(j);
+        cAIUnknownRefItem* item = D_00346488.Resolver.func_00254A28(j);
         int flags = item->UnknownE8 & 0xFFFF0000;
         flags |= flags >> 16;
         item->UnknownE8 = flags | 2;
@@ -95,7 +95,7 @@ INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 // 41.6%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
-    cAIUnknownRefTable* table = D_00346488.Table;
+    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
     int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
     int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
     int maxX = 0;
@@ -112,9 +112,9 @@ void cAIWorld::func_001160F8(const t4vect& position)
     minY = minY > -1 ? minY : 0;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            int cellX = clamp(i, 0, D_00346488.Table->Unknown2C - 1);
-            int cellY = clamp(j, 0, D_00346488.Table->Unknown30 - 1);
-            func_00116420(cellY * D_00346488.Table->Unknown2C + cellX);
+            int cellX = clamp(i, 0, D_00346488.Resolver.Table->Unknown2C - 1);
+            int cellY = clamp(j, 0, D_00346488.Resolver.Table->Unknown30 - 1);
+            func_00116420(cellY * D_00346488.Resolver.Table->Unknown2C + cellX);
         }
     }
 }
@@ -149,10 +149,10 @@ void cAIWorld::func_001162F8()
         n--;
         if (object) {
             if (e->Flag) {
-                func_0025FED0(&D_00346488, object);
+                func_0025FED0(&D_00346488.Resolver, object);
                 e->Flag = 0;
             } else if (e->Count <= 0) {
-                func_00260108(&D_00346488, object);
+                func_00260108(&D_00346488.Resolver, object);
                 e->Object = 0;
                 *slot = -1;
             }
@@ -174,7 +174,7 @@ void cAIWorld::func_001163A0()
         void* object = e->Object;
         n--;
         if (object) {
-            func_00260108(&D_00346488, object);
+            func_00260108(&D_00346488.Resolver, object);
             e->Object = 0;
             *slot = -1;
         }
@@ -193,7 +193,7 @@ void cAIWorld::func_00116420(int id)
     if (id == 0xFFFF) {
         object = 0;
     } else {
-        object = D_00346488.Table->Objects[id];
+        object = D_00346488.Resolver.Table->Objects[id];
     }
     if (object) {
         tAIWorldEntry* freeEntry = 0;
@@ -242,11 +242,11 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
         if (id != -1) {
             void* object = 0;
             if (id != 0xFFFF) {
-                object = D_00346488.Table->Objects[id];
+                object = D_00346488.Resolver.Table->Objects[id];
             }
             e->Count = 1;
             e->Object = object;
-            func_00260060(&D_00346488, object);
+            func_00260060(&D_00346488.Resolver, object);
             e->Flag = 0;
         } else {
             e->Object = 0;

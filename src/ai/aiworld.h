@@ -3,8 +3,8 @@
 
 #include "ai/ai.h"
 #include "ai/airefman.h"
+#include "object/objunknown346488.h"
 
-extern cAIUnknownRefMan D_00346488;
 void func_00260060(cAIUnknownRefMan* man, void* object);
 void func_0025FED0(cAIUnknownRefMan* man, void* object);
 void func_00260108(cAIUnknownRefMan* man, void* object);

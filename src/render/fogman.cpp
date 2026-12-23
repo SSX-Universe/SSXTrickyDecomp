@@ -19,7 +19,7 @@ void cFogObjMan::func_001C9BA8()
     for (int i = 0x3F; i >= 0; i--) {
         Volumes[i] = 0;
     }
-    NumVolumes = D_00346488.Head->NumFogVolumes;
+    NumVolumes = D_00346488.Resolver.Header->NumFogVolumes;
     int i = 0;
     if (i < NumVolumes) {
         do {

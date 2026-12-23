@@ -145,8 +145,8 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
             }
         }
     }
-    int lastX = D_00346488.Table->Unknown2C - 1;
-    int lastY = D_00346488.Table->Unknown30 - 1;
+    int lastX = D_00346488.Resolver.Table->Unknown2C - 1;
+    int lastY = D_00346488.Resolver.Table->Unknown30 - 1;
     for (i = 0; i < 2; i++) {
         if (range[i][0] > lastX) {
             range[i][0] = lastX;

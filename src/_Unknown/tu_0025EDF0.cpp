@@ -161,7 +161,7 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     int maxX = 0;
     int maxY = 0;
     obj->func_00260F90();
-    cAIUnknownRefTable* table = D_00346488.Table;
+    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
     int x = EA::Math::floatToInt((viewX - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
@@ -179,7 +179,7 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     maxY = maxY <? table->Unknown30 - 1;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            cAIUnknownRefTable* groups = obj->Table;
+            cAIUnknownRefTable* groups = obj->Resolver.Table;
             int column = clampCell(i, 0, groups->Unknown2C - 1);
             int row = clampCell(j, 0, groups->Unknown30 - 1);
             tPS2TGroup* group = static_cast<tPS2TGroup*>(groups->Objects[row * groups->Unknown2C + column]);
@@ -213,7 +213,7 @@ void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float val
         case 1:
             break;
         case 2:
-            for (int j = 0; j < D_00346488.Table->NumINodes; j++) {
+            for (int j = 0; j < D_00346488.Resolver.Table->NumINodes; j++) {
                 tPS2INode* inode = &group->Unknown38INodes[j];
                 if (!inode->isEmpty()) {
                     t4Vector nodeMin(*reinterpret_cast<const t3Vector*>(inode->BBoxMin), 1.0f);

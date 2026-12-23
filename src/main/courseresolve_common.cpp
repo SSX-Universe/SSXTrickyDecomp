@@ -68,13 +68,13 @@ tFogVolumeData* func_00252318(cObjUnknown346488* data, int index)
     if (index >= 4000) {
         return 0;
     }
-    if (!data->Head) {
+    if (!data->Resolver.Header) {
         return 0;
     }
-    if (!data->Head->Unknown70) {
+    if (!data->Resolver.Header->Unknown70) {
         return 0;
     }
-    return static_cast<tFogVolumeData*>(data->Head->Unknown70[index]);
+    return static_cast<tFogVolumeData*>(data->Resolver.Header->Unknown70[index]);
 }
 #endif
 

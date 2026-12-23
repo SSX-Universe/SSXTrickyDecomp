@@ -1,18 +1,11 @@
 #ifndef OBJECT_OBJUNKNOWN346488_H
 #define OBJECT_OBJUNKNOWN346488_H
 
+#include "ai/airefman.h"
+
 // The course data the world nodes read (unnamed global D_00346488): the sky box, models, terrain, script and fog nodes
 // all go through it. Only what decompiled code uses is declared.
 
-// The head of the course data (unnamed; pointed to by 0x04).
-struct tObjUnknown346488Head {
-    /* 0x00 */ char Unknown00[0x30];
-    /* 0x30 */ int NumFogVolumes;
-    /* 0x34 */ char Unknown34[0x3C];
-    /* 0x70 */ void** Unknown70;
-};
-
-class cAIUnknownRefTable;
 struct tPS2TGroup;
 
 // A list of up to 0xA2 terrain groups (unnamed; the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
@@ -31,9 +24,8 @@ public:
     void func_00260F90(); // empties the list at 0x3C
     void func_00260F98(tPS2TGroup* group); // adds to it
 
-    /* 0x00 */ cAIUnknownRefTable* Table;
-    /* 0x04 */ tObjUnknown346488Head* Head;
-    /* 0x08 */ char Unknown08[0xC];
+    /* 0x00 */ cAIUnknownRefMan Resolver; // descriptive name: finds the course's records by index or hash
+    /* 0x10 */ char Unknown10[4]; // the resolver's vtable
     /* 0x14 */ int ScriptBase; // subtracted from a script pointer when it is saved
     /* 0x18 */ int PoseBase; // subtracted from the pointer in a pose
     /* 0x1C */ char Unknown1C[0x20];

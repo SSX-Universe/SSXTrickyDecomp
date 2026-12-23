@@ -9,11 +9,11 @@ INCLUDE_ASM("_Unknown/tu_0022A6D8", CreateAudioGrid__11cWorldSound);
 // temporary block with room for four links per instance, then in one of the size that was used.
 int cWorldSound::CreateAudioGrid()
 {
-    Width = D_00346488.Table ? D_00346488.Table->Unknown2C : 0;
-    Height = D_00346488.Table ? D_00346488.Table->Unknown30 : 0;
+    Width = D_00346488.Resolver.Table ? D_00346488.Resolver.Table->Unknown2C : 0;
+    Height = D_00346488.Resolver.Table ? D_00346488.Resolver.Table->Unknown30 : 0;
     Cells = new ("AudioTGroups", 0) tAudioGridCell[Width * Height];
-    Origin = t2Vector(D_00346488.Table->Unknown04, D_00346488.Table->Unknown08);
-    CellSize = D_00346488.Table->Unknown28;
+    Origin = t2Vector(D_00346488.Resolver.Table->Unknown04, D_00346488.Resolver.Table->Unknown08);
+    CellSize = D_00346488.Resolver.Table->Unknown28;
     int i;
     int j;
     // As in retail, a cell's X comes from its row and its Y from its column.

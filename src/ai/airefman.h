@@ -170,7 +170,7 @@ public:
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
     /* 0x2C */ int Unknown2C;
-    /* 0x30 */ int Unknown30;
+    /* 0x30 */ int NumFogVolumes;
     /* 0x34 */ char Unknown34[4];
     /* 0x38 */ int Unknown38;
     /* 0x3C */ char Unknown3C[4];
@@ -186,7 +186,7 @@ public:
     /* 0x64 */ int* Unknown64;
     /* 0x68 */ void** Unknown68;
     /* 0x6C */ int Unknown6C;
-    /* 0x70 */ char Unknown70[4];
+    /* 0x70 */ void** Unknown70;
     /* 0x74 */ int Unknown74;
     /* 0x78 */ void** Unknown78;
     /* 0x7C */ int Unknown7C;
@@ -255,7 +255,7 @@ public:
     tAIUnknownRef5C* func_00255468() { return Header->Unknown58; }
     int func_00255478() { return Header->Unknown10; }
     tAIUnknownRef70* func_00255488() { return Header->Unknown4C; }
-    int func_00255498() { return Header->Unknown30; }
+    int func_00255498() { return Header->NumFogVolumes; }
     int func_002554A8() { return Header->Unknown74; }
     int func_002554B8() { return Header->Count; }
     cAIUnknownRefItem* func_002554C8() { return Header->Items; }
