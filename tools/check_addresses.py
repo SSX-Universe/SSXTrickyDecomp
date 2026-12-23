@@ -15,7 +15,7 @@ Run after `python3 configure.py -c --objects && ninja`. Exits non-zero if
 Listed and counted:
   - an instruction without a relocation that isn't retail's word;
   - not resolved: a symbol without an address in config/us/*symbol_addrs.txt or in its name (D_, func_, jtbl_XXXXXXXX), or a
-    relocation this doesn't know;
+    relocation this doesn't know. A type_info object (__ti<class>) has the address that retail's type-info functions give it;
   - the unit's own data (strings, constants, tables, statics) has no address of its own, so what is there is compared with what
     is at the address retail uses: the bytes a load reads, a whole string, at least one word. A difference is only listed,
     because the base of an array can point before it. check_data.py, check_strings.py and check_jumptables.py compare whole
@@ -29,6 +29,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
+import type_info
 from check_jumptables import Object, signed
 from check_strings import ELF, FILE_DELTA, GP, ROOT
 
@@ -38,6 +39,24 @@ PLACEHOLDER = re.compile(r"(?:(?:D|jtbl|lit)_|func_(?=[0-9A-F]{8}(?:__|$)))([0-9
 ADDRESS_FILES = ("config/us/symbol_addrs.txt", "config/us/eac_symbol_addrs.txt", "config/us/sdk_symbol_addrs.txt",
                  "config/undefined_syms_auto.txt", "config/undefined_funcs_auto.txt")
 _addresses = {}
+_type_objects = {}
+_retail_types = []
+
+
+def retail_types():
+    if not _retail_types:
+        _retail_types.append(type_info.Retail())
+    return _retail_types[0]
+
+
+def type_object(name):
+    """The address of a class's type_info object (__ti<class>), or None. No config file has them: it is the object that retail
+    passes with the class's name string to the __rtti_ functions (tools/type_info.py)."""
+    if not _type_objects:
+        for address, class_name in retail_types().objects.items():
+            _type_objects.setdefault("__ti" + class_name, set()).add(address)
+    found = _type_objects.get(name, ())
+    return next(iter(found)) if len(found) == 1 else None
 
 
 def named_address(name):
@@ -49,6 +68,8 @@ def named_address(name):
                 m = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+);", line)
                 if m:
                     _addresses.setdefault(m[1], int(m[2], 16))
+    if name.startswith("__ti") and name not in _addresses:
+        return type_object(name)
     m = PLACEHOLDER.match(name)
     return _addresses.get(name, int(m[1], 16) if m else None)
 
@@ -167,6 +188,8 @@ def check_function(code, place, base, retail, rows=None):
             found.append(("own", offset, text, (own, goal, kind)))
         elif address is None:
             found.append(("unresolved", offset, f"{NAMES[kind]} {text}, retail 0x{goal:08X}", None))
+        elif kind == R_26 and text.startswith("__tf") and retail_types().functions.get(goal) == text[4:]:
+            continue                                # another copy of the same class's type-info function
         elif linked(kind, ours, address) != theirs:
             shown = f"lui 0x{goal >> 16:X}" if kind == R_HI16 else f"0x{goal:08X}"
             found.append(("wrong", offset, f"{NAMES[kind]} {text} = 0x{address:08X}, retail {shown}", None))
@@ -212,6 +235,7 @@ def check_unit(unit, retail, lists):
         return 0, 0, 0
     code, diff = Code(obj), check_strings.diff_unit(unit["name"])
     right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+    proved = type_info.check_unit(retail_types(), diff, unit["base_path"])
     functions = references = own = 0
     met = defaultdict(set)                          # the unit's own (section, offset) -> {(retail's address, function)}
     for left in diff["left"]["symbols"]:
@@ -219,7 +243,7 @@ def check_unit(unit, retail, lists):
         r = right.get(name)
         if left.get("kind") != "SYMBOL_FUNCTION" or r is None or not r.get("instructions") or name not in places:
             continue
-        if not match_rules.compare(left, r)[0]:
+        if not (match_rules.compare(left, r)[0] or proved.get(name) == []):
             base = named_address(name)
             found = check_function(code, places[name], base, retail, paired_rows(left, r)) if base else []
             lines = [f"+0x{offset:X}: {text}" for kind, offset, text, _ in found if kind == "wrong"]

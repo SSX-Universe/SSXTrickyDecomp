@@ -88,8 +88,8 @@ def collect(units):
             matched, pct, _ = match_rules.compare(left, r)
             if matched and check_strings.wrong_literals(left, r, secs, retail):
                 matched = False
-            if matched and proved.get(name):
-                matched = False
+            if name in proved:                    # a type-info function: type_info.py compares more, and knows the copies
+                matched = not proved[name]
             rows.append((unit["name"], name, left.get("demangled_name"), size,
                          "Matching" if matched else "Partial", 100.0 if matched else pct))
     if os.path.exists(tmp):

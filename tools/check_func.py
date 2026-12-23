@@ -99,8 +99,9 @@ def main():
     if wrongf:
         matched = False
         notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
+    if symbol in proved:
+        matched = not proved[symbol]
     if proved.get(symbol):
-        matched = False
         notes = ["WRONG TYPE INFO: " + "; ".join(proved[symbol])] + notes
     lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
@@ -139,8 +140,9 @@ def check_unit(data, unit):
         if matched and check_strings.wrong_literals(left, r, secs, retail):
             matched = False
             print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
-        if matched and proved.get(left["name"]):
-            matched = False
+        if left["name"] in proved:          # type_info.py compares more, and knows the copies of a base's function
+            matched = not proved[left["name"]]
+        if proved.get(left["name"]):
             print(f"WRONG TYPE INFO in {left['name']}: {'; '.join(proved[left['name']])}")
         matched_count += matched
         print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")

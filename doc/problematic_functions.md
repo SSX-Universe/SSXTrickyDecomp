@@ -392,6 +392,18 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001FAAD0__15cSplinePathNodeP8t4Vector` | `object/splinepathnode` | 95.5% | Registers: the address of D_00337C58 is in $t4 or $t5, one off throughout. | the last player as index, rider or pointer, ternary, early locals, one expression, inline helper |
 | `func_00122E50__7cPlayerP14tComputerInput` | `_Unknown/tu_00150E38` | 99.8% | The fill of the 12-byte input record: retail loads both of the rider's states, then stores them, with the rider's state in v0; ours loads and stores one at a time, with it in v1. | Both orders of the stores; one or two locals; a setter with the parameters in both orders; the rider by reference or pointer; `getUnknown424()`; a struct assignment, also through a constructor (98.9%); float and unsigned members. Enum members for the record give retail's order but not its registers. Storing -1 and 1 directly for buttons 0x26 and 0x27 costs 0.6%: `axisDirection(-1.0f)` gives retail's masks. |
 
+## Type info that differs from retail's
+
+The compiler writes a class's type-info function (`__tf<class>`) from its declaration, so one that differs is about the
+declaration, or about when the compiler wrote it, not about code to decompile (`doc/decomp_workflow.md`, "RTTI"). A class leaves this
+list when its function matches. `python3 tools/check_func.py --unit <unit>` prints what differs.
+
+| Function | Unit | Best | What differs | Tried |
+| --- | --- | --- | --- | --- |
+| `__tf14cWipeOutMotion` | `ai/boarder` | 94.4% | Wrong access: `cWipeoutMotionState` is a private base in retail, public here, because `cBoarder::func_0011D830` writes the state and `cBXAudio::HandleWipeoutSlide` reads it. | Private: neither function compiles. Retail has no copy of an accessor for either member. |
+| `__tf15cAirMotionState` | `ai/boarder` | 47.9% | The declaration is right: retail has the function of the base, `cReplayRecordHeader`, inlined; ours calls it. | - |
+| `__tf15cTimerNodeState` | `_Unknown/tu_00149B00` | 47.9% | The same as `cAirMotionState`. | - |
+
 ## REVISIT: $f4 float-to-int helper
 
 `EA::Math::floatToInt` in `src/math/eamath.h` is inline asm with a fixed `$f4`, an exception the user approved on
