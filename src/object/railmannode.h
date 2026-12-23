@@ -116,7 +116,8 @@ struct tRailInfo {
 struct tRailResource {
     /* 0x00 */ char Unknown00[0x18];
     /* 0x18 */ int Flags;
-    /* 0x1C */ char Unknown1C[0xC];
+    /* 0x1C */ char Unknown1C[8];
+    /* 0x24 */ int Unknown24; // from the script file
 };
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
 

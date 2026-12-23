@@ -34,7 +34,10 @@ struct tScriptArgCommand : tScriptCommand {
 };
 struct tScriptData {
     /* 0x00 */ int NumCommands;
-    /* 0x04 */ char* Commands;
+    /* 0x04 */ union {
+        int CommandsOffset; // resolved to a pointer
+        char* Commands;
+    };
 };
 // A script that is found by its name (descriptive name). Size 0x18.
 struct tNamedScript {
@@ -44,21 +47,75 @@ struct tNamedScript {
 // descriptive name
 struct tInstanceScripts {
     /* 0x00 */ float Unknown00;
-    /* 0x04 */ char Unknown04[8];
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ int Flags; // the instance's flags; the high half is what it starts with (descriptive name)
     /* 0x0C */ int SurfaceType; // -1 for none
     /* 0x10 */ short Method; // how it is intersected, as in SSX 3: 1 meshes, 2 boxes, 3 sphere trees
     /* 0x12 */ short Unknown12; // an index into cObjUnknown346488's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
 
-// descriptive name
+// The packed sphere trees or collision meshes of one list (descriptive name). Size 0xC.
+struct tPackedModels {
+    /* 0x0 */ union {
+        int DataOffset; // resolved to a pointer
+        char* Data;
+    };
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Count;
+};
+// What the file gives a rail (descriptive name). Size 8.
+struct tRailScript {
+    /* 0x0 */ unsigned int Flags; // the high half is what it starts with
+    /* 0x4 */ int Unknown4;
+};
+// The course's .ssf file (descriptive name).
 struct tCourseScripts {
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ int (*Indices)[7];
-    /* 0x14 */ char Unknown14[0x14];
-    /* 0x28 */ tScriptData* Scripts;
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ union {
+        unsigned short Version; // 0x1500
+        char Cookie[4];         // SSX 3's name for the same field of its files
+    };
+    /* 0x08 */ char Unknown08[8];
+    /* 0x10 */ union {
+        int IndicesOffset; // resolved to a pointer
+        int (*Indices)[7];
+    };
+    /* 0x14 */ int NumSphereTreeLists;
+    /* 0x18 */ union {
+        int SphereTreeListsOffset; // resolved to a pointer
+        tPackedModels* SphereTreeLists;
+    };
+    /* 0x1C */ int NumPolyModelLists;
+    /* 0x20 */ union {
+        int PolyModelListsOffset; // resolved to a pointer
+        tPackedModels* PolyModelLists;
+    };
+    /* 0x24 */ int NumScripts;
+    /* 0x28 */ union {
+        int ScriptsOffset; // resolved to a pointer
+        tScriptData* Scripts; // the commands follow the table
+    };
     /* 0x2C */ int NumNamedScripts;
-    /* 0x30 */ tNamedScript* NamedScripts;
+    /* 0x30 */ union {
+        int NamedScriptsOffset; // resolved to a pointer
+        tNamedScript* NamedScripts;
+    };
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ union {
+        int InstanceScriptsOffset; // resolved to a pointer
+        tInstanceScripts* InstanceScripts;
+    };
+    /* 0x3C */ int NumInstances;
+    /* 0x40 */ union {
+        int InstanceIndicesOffset; // resolved to a pointer
+        int* InstanceIndices; // for each instance its entry in InstanceScripts
+    };
+    /* 0x44 */ int NumRails;
+    /* 0x48 */ union {
+        int RailsOffset; // resolved to a pointer
+        tRailScript* Rails;
+    };
 };
 
 int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index);

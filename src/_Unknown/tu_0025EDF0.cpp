@@ -14,6 +14,14 @@
 #include "filesys_internal.h"
 #include "realmem.h"
 #include "shape.h"
+#include "intersect/tree.h"
+#include "intersect/worldinttypes.h"
+#include "ai/aiworld.h"
+#include "path/pathsys.h"
+#include "render/lightman.h"
+#include "sound/icepick/worldsound.h"
+#include "util/courseresolve.h"
+#include <stdio.h>
 #include <string.h>
 
 extern tAIUnknownRoster D_0032DB6C;
@@ -21,15 +29,408 @@ int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
 void func_002606F8(cAIUnknownRefMan* man, const char* name);
 void func_00260898(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
+void func_0025F598(cObjUnknown346488* obj, const char* name);
+void func_0025FD40(cObjUnknown346488* obj);
+int func_002FD260(const char* text); // its length
+
+// A reflection texture of a course in data/textures/specmap.ssh (descriptive name). Size 0xC.
+struct tSpecularMap {
+    /* 0x0 */ char Name[8];
+    /* 0x8 */ eGMTexLockType LockType;
+};
+extern tSpecularMap D_00346F60[24]; // two for each course: garis and garie, snows and snowe, ...
+
+extern tInstanceScripts D_003D2D70; // what an instance has when the course has no script file
+
+// The head of a packed collision mesh; its faces, vertices and normals follow (descriptive name).
+struct tPackedMesh {
+    /* 0x0 */ int NumFaces;
+    /* 0x4 */ int NumVertices;
+    /* 0x8 */ int Padding; // bytes between the faces and the vertices
+};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
+#ifdef SKIP_ASM
+// 98.0%, see doc/problematic_functions.md
+// Loads a course, or with -1 the front end's scene.
+void func_0025EDF0(cObjUnknown346488* obj, int course)
+{
+    char groupFile[0x80];
+    char courseFile[0x80];
+    char textureFile[0x80];
+    char scriptFile[0x80];
+    char pathFile[0x80];
+    char audioFile[0x80];
+    char lightmapFile[0x80];
+    char lightmapName[0x80];
+
+    obj->func_00260F90();
+    obj->UnknownAC8 = 0;
+    for (int i = 0; i < 512; i++) {
+        obj->Unknown2C8[i] = -1;
+    }
+
+    int numSlots = 40;
+    if (course == -1) {
+        numSlots = 1;
+    } else {
+        switch (D_0032B390.Roster.Unknown31C) {
+        case 1:
+        case 6:
+        case 7:
+        case 8:
+        case 10:
+            numSlots = 80;
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 9:
+            break;
+        }
+    }
+
+    cPS2GraphicsMan* graphicsMan = D_00337C58->Unknown724;
+    int map;
+    switch (course == -1 ? 12 : D_0032B390.Roster.Unknown31C) {
+    case 0:
+        map = 0;
+        break;
+    case 1:
+        map = 1;
+        break;
+    case 2:
+        map = 2;
+        break;
+    case 3:
+        map = 3;
+        break;
+    case 4:
+        map = 4;
+        break;
+    case 5:
+        map = 5;
+        break;
+    case 6:
+        map = 6;
+        break;
+    case 7:
+        map = 7;
+        break;
+    case 8:
+        map = 8;
+        break;
+    case 10:
+        map = 9;
+        break;
+    case 11:
+        map = 10;
+        break;
+    case 9:
+    case 12:
+    default:
+        map = 11;
+        break;
+    }
+    void* maps = REAL__loadfileadr_("data/textures/specmap.ssh", 0x10);
+    int specular;
+    SHAPE* shape = SHAPE_locatez(maps, D_00346F60[map * 2].Name);
+    if (!shape) {
+        specular = D_00337C58->Unknown30->Textures[35];
+    } else {
+        specular = graphicsMan->AddTexture(shape, D_00346F60[map * 2].Name, D_00346F60[map * 2].LockType);
+    }
+    int environment;
+    shape = SHAPE_locatez(maps, D_00346F60[map * 2 + 1].Name);
+    if (!shape) {
+        environment = D_00337C58->Unknown30->Textures[36];
+    } else {
+        environment = graphicsMan->AddTexture(shape, D_00346F60[map * 2 + 1].Name, D_00346F60[map * 2 + 1].LockType);
+    }
+    REAL__MEM_free(maps);
+    graphicsMan->Unknown648 = environment;
+    graphicsMan->Unknown644 = specular;
+
+    const char* name = "ssxfe";
+    if (course != -1) {
+        name = func_00186350(&D_00337C58->Unknown64, course);
+    }
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
+        sprintf(pathFile, "|data/models/%s%s", name, ".sop");
+    } else {
+        sprintf(pathFile, "|data/models/%s%s", name, ".aip");
+    }
+    sprintf(groupFile, "|data/models/%s%s", name, ".ltg");
+    sprintf(courseFile, "|data/models/%s%s", name, ".pbd");
+    sprintf(textureFile, "|data/models/%s%s", name, ".ssh");
+    sprintf(scriptFile, "|data/models/%s%s", name, ".ssf");
+    sprintf(audioFile, "|data/models/%s%s", name, ".adl");
+    // The light maps' name has at most eight characters.
+    if (func_002FD260(name) < 7) {
+        sprintf(lightmapName, "%s_L", name);
+    } else {
+        sprintf(lightmapName, "%s", name);
+        lightmapName[6] = '_';
+        lightmapName[7] = 'L';
+        lightmapName[8] = 0;
+    }
+    sprintf(lightmapFile, "|data/models/%s%s", lightmapName, ".ssh");
+
+    obj->FwdDiffCache.func_00251EF8(numSlots);
+    tPS2TGroupData* groups = static_cast<tPS2TGroupData*>(FILE_loadpack(groupFile, 0));
+    tResolveFile* file = static_cast<tResolveFile*>(FILE_loadpack(courseFile, 0));
+    int error = reinterpret_cast<cCourseResolve*>(obj)->ResolveData_(groups, file);
+    func_0025F598(obj, scriptFile);
+    if (!error) {
+        func_00255DF0(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tPS2CourseData*>(file));
+    }
+    func_002606F8(&obj->Resolver, textureFile);
+    func_00260898(&obj->Resolver, lightmapFile);
+    D_00337CE8.func_001859C0();
+    if (course != -1) {
+        D_00337CE8.func_00185B18(D_0032B390.Roster.Unknown31C);
+    }
+    cLightMan::TheLightMan->Init(file->NumLights);
+    cLightMan::TheLightMan->CreateLights(reinterpret_cast<tLightRecord*>(file->LightsOffset), file->NumLights, 0);
+
+    if (course != -1) {
+        D_00337FB8.loadPaths(pathFile);
+        obj->WorldSound = new ("cWorldSound", 0) cWorldSound(false);
+        obj->WorldSound->InitWorldAudioFile(audioFile);
+    } else {
+        // Every instance of the front end's scene starts with the flags 0x102.
+        for (int i = 0; i < D_00346488.Resolver.Table->Count; i++) {
+            tPS2TGroup* group;
+            if (i == 0xFFFF) {
+                group = 0;
+            } else {
+                group = static_cast<tPS2TGroup*>(D_00346488.Resolver.Table->Objects[i]);
+            }
+            if (group) {
+                tPS2INode* inodes = group->Unknown38INodes;
+                for (int j = 0; j < D_00346488.Resolver.Table->NumINodes; j++) {
+                    tPS2INode* inode = &inodes[j];
+                    if (inode) {
+                        tInstanceRecord** refs = inode->Models;
+                        for (int k = 0; k < inode->NumModelsAndGemsInside; k++, refs++) {
+                            tInstanceRecord* inst = *refs;
+                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags |= inst->m_iFlags >> 16;
+                            inst->m_iFlags |= 0x102;
+                            inst->m_iFlags <<= 16;
+                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags |= inst->m_iFlags >> 16;
+                            inst->m_iFlags |= 2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    func_00149A88();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F498__FP17cObjUnknown346488i);
+#ifdef SKIP_ASM
+// Frees the course; keepPaths is set for the front end's scene, which has neither paths nor sounds.
+void func_0025F498(cObjUnknown346488* obj, int keepPaths)
+{
+    cLightMan::TheLightMan->Purge();
+    if (!keepPaths) {
+        D_00337FB8.purgePaths();
+        obj->WorldSound->PurgeWorldAudioFile();
+        delete obj->WorldSound;
+    }
+    for (int i = 0; i < 512; i++) {
+        obj->Unknown2C8[i] = -1;
+    }
+    D_00337CE8.func_00185A28();
+    char* table = reinterpret_cast<char*>(obj->Resolver.Table);
+    char* header = reinterpret_cast<char*>(obj->Resolver.Header);
+    delete[] table;
+    delete[] header;
+    reinterpret_cast<cCourseResolve*>(obj)->InitCopy2_();
+    obj->FwdDiffCache.func_00251D18();
+    func_0025FD40(obj);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598__FP17cObjUnknown346488PCc);
+#ifdef SKIP_ASM
+// Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
+void func_0025F598(cObjUnknown346488* obj, const char* name)
+{
+    MEM_fill(&D_003D2D70, 0, sizeof(tInstanceScripts));
+    D_003D2D70.Unknown00 = 1000.0f;
+    D_003D2D70.Unknown04 = 0.5f;
+    D_003D2D70.Index = -1;
+    D_003D2D70.Unknown12 = -1;
+    D_003D2D70.Flags |= 1;
+    D_003D2D70.Flags &= 0xFFFFFFFB;
+    D_003D2D70.Flags |= 2;
+    D_003D2D70.Flags <<= 16;
+    D_003D2D70.SurfaceType = -1;
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FD40);
+    int i;
+    tInstanceRecord* inst;
+    int numInstances = obj->Resolver.Header->Count;
+    for (i = 0; i < numInstances; i++) {
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.func_00254A28(i));
+        inst->UnknownEC = &D_003D2D70;
+        inst->m_iFlags = D_003D2D70.Flags;
+    }
+    if (!FILE_exists(name)) {
+        return;
+    }
+    obj->Scripts = static_cast<tCourseScripts*>(FILE_loadpack(name, 0));
+    if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.Header->Count) {
+        delete[] reinterpret_cast<char*>(obj->Scripts);
+        obj->Scripts = 0;
+        return;
+    }
+
+    obj->Scripts->NamedScriptsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->NamedScriptsOffset;
+    obj->Scripts->IndicesOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->IndicesOffset;
+    obj->Scripts->SphereTreeListsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->SphereTreeListsOffset;
+    obj->Scripts->PolyModelListsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->PolyModelListsOffset;
+    obj->Scripts->ScriptsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->ScriptsOffset;
+    obj->Scripts->InstanceScriptsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->InstanceScriptsOffset;
+    obj->Scripts->InstanceIndicesOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->InstanceIndicesOffset;
+    obj->Scripts->RailsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->RailsOffset;
+    int commands = reinterpret_cast<int>(obj->Scripts->Scripts + obj->Scripts->NumScripts);
+    for (i = 0; i < obj->Scripts->NumScripts; i++) {
+        tScriptData* script = &obj->Scripts->Scripts[i];
+        script->CommandsOffset = commands + script->CommandsOffset;
+    }
+    commands = reinterpret_cast<int>(obj->Scripts->Scripts + obj->Scripts->NumScripts);
+    for (i = 0; i < obj->Scripts->NumNamedScripts; i++) {
+        tScriptData* script = &obj->Scripts->NamedScripts[i].Script;
+        script->CommandsOffset = commands + script->CommandsOffset;
+    }
+
+    int* index = obj->Scripts->InstanceIndices;
+    for (i = 0; i < numInstances; i++) {
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.func_00254A28(i));
+        tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
+        inst->UnknownEC = scripts;
+        inst->m_iFlags = scripts->Flags;
+        if ((inst->m_iFlags >> 16) & 0x2000) {
+            inst->m_Model->Unknown10 |= 0x10;
+        }
+        if ((inst->m_iFlags >> 16) & 0x2000) {
+            inst->m_Model->Unknown10 |= 0x10;
+        }
+    }
+
+    int numRails = obj->Scripts->NumRails;
+    for (i = 0; i < numRails; i++) {
+        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.func_00254B20(i));
+        tRailScript script = obj->Scripts->Rails[i];
+        rail->Unknown24 = script.Unknown4;
+        rail->Flags = (script.Flags & 0xFFFF0000) | (script.Flags >> 16);
+    }
+
+    int numLists = obj->Scripts->NumSphereTreeLists;
+    if (numLists > 0) {
+        obj->SphereTrees = new ("SphereTrees", 0) tSphereTreeList[numLists];
+        SphereTreeBufCache cache;
+        cache.initCache(10, 4, 2, 5);
+        int id = 0;
+        int count = 0;
+        for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
+            tPackedModels* packed = &obj->Scripts->SphereTreeLists[i];
+            count += packed->Count; // 99.9% without the name for the entry
+        }
+        obj->AllSphereTrees = new ("SphereTrees", 0) bxSphereTree[count];
+        int first = 0;
+        for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
+            tPackedModels* packed = &obj->Scripts->SphereTreeLists[i];
+            tSphereTreeList* list = &obj->SphereTrees[i];
+            list->Trees = &obj->AllSphereTrees[first];
+            list->Count = packed->Count;
+            first += list->Count;
+            packed->DataOffset = reinterpret_cast<int>(obj->Scripts) + packed->DataOffset;
+            unsigned char* data = reinterpret_cast<unsigned char*>(packed->Data);
+            for (int j = 0; j < list->Count; j++) {
+                data += list->Trees[j].Load(data, id++);
+            }
+        }
+    }
+
+    int numModels = obj->Scripts->NumPolyModelLists;
+    if (numModels > 0) {
+        obj->PolyModelMeshes = new ("Poly Models", 0) tPolyModelMeshList[numModels];
+        int k;
+        int count = 0;
+        for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
+            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
+            count += packed->Count;
+        }
+        obj->AllPolyModelMeshes = new ("Poly Models", 0) tPolyModelMesh[count];
+        int first = 0;
+        for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
+            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
+            tPolyModelMeshList* list = &obj->PolyModelMeshes[k];
+            list->Meshes = &obj->AllPolyModelMeshes[first];
+            list->Count = packed->Count;
+            first += list->Count;
+            packed->DataOffset = reinterpret_cast<int>(obj->Scripts) + packed->DataOffset;
+            char* data = packed->Data;
+            for (int j = 0; j < list->Count; j++) {
+                tPolyModelMesh* mesh = &list->Meshes[j];
+                tPackedMesh* head = reinterpret_cast<tPackedMesh*>(data);
+                int numFaces = head->NumFaces;
+                int numVertices = head->NumVertices;
+                int padding = head->Padding; // needed for the match, 98.6% when read below
+                data += sizeof(tPackedMesh);
+                mesh->NumFaces = numFaces;
+                mesh->Unknown04 = numVertices;
+                mesh->Face = reinterpret_cast<int(*)[3]>(data);
+                // The cursor passes the faces and the padding separately: one step for both falls to 96.2%.
+                data += numFaces * sizeof(int[3]);
+                data += padding;
+                mesh->Vertex = reinterpret_cast<t4Vector*>(data);
+                data += numVertices * sizeof(t4Vector);
+                mesh->Normal = reinterpret_cast<t4Vector*>(data);
+                data += numFaces * sizeof(t4Vector);
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FD40__FP17cObjUnknown346488);
+#ifdef SKIP_ASM
+// Frees what func_0025F598 loaded.
+void func_0025FD40(cObjUnknown346488* obj)
+{
+    if (obj->Scripts) {
+        delete[] reinterpret_cast<char*>(obj->Scripts);
+        obj->Scripts = 0;
+    }
+    if (obj->PolyModelMeshes) {
+        delete[] obj->PolyModelMeshes;
+        obj->PolyModelMeshes = 0;
+    }
+    if (obj->SphereTrees) {
+        delete[] obj->SphereTrees;
+        obj->SphereTrees = 0;
+    }
+    if (obj->AllPolyModelMeshes) {
+        delete[] obj->AllPolyModelMeshes;
+        obj->AllPolyModelMeshes = 0;
+    }
+    if (obj->AllSphereTrees) {
+        delete[] obj->AllSphereTrees;
+        obj->AllSphereTrees = 0;
+    }
+    SphereTreeBufCache cache;
+    cache.purgeCache();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi);
 #ifdef SKIP_ASM

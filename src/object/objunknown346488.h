@@ -18,6 +18,11 @@ struct tPS2TGroup;
 // An entry of the table at 0x18 (unnamed): an array of sphere trees.
 class bxSphereTree;
 struct tSphereTreeList {
+    tSphereTreeList()
+    {
+        Count = 0;
+        Trees = 0;
+    }
     ~tSphereTreeList();
 
     /* 0x0 */ bxSphereTree* Trees;
@@ -27,6 +32,12 @@ struct tSphereTreeList {
 // An entry of the table at 0x20 (unnamed): an array of collision meshes.
 struct tPolyModelMesh;
 struct tPolyModelMeshList {
+    tPolyModelMeshList()
+    {
+        Count = 0;
+        Meshes = 0;
+    }
+
     /* 0x0 */ tPolyModelMesh* Meshes;
     /* 0x4 */ int Count;
 };
@@ -44,6 +55,8 @@ public:
     /* 0x288 */ int Count;
 };
 
+class cWorldSound;
+
 class cObjUnknown346488 {
 public:
     // The node of the grid the point is in, or 0; x and y are set to its cell, counted over the whole course.
@@ -60,11 +73,15 @@ public:
     /* 0x10 */ char Unknown10[4]; // the resolver's vtable
     /* 0x14 */ tCourseScripts* Scripts; // also subtracted from a script pointer when it is saved
     /* 0x18 */ tSphereTreeList* SphereTrees; // also subtracted from the pointer in a pose
-    /* 0x1C */ char Unknown1C[4];
+    /* 0x1C */ bxSphereTree* AllSphereTrees; // the trees the entries of SphereTrees share out (descriptive name)
     /* 0x20 */ tPolyModelMeshList* PolyModelMeshes;
-    /* 0x24 */ char Unknown24[4];
+    /* 0x24 */ tPolyModelMesh* AllPolyModelMeshes; // the same for PolyModelMeshes (descriptive name)
     /* 0x28 */ cAIFwdDiffCache FwdDiffCache; // descriptive name
     /* 0x3C */ cUnknown25EC60 Unknown3C; // the groups in view
+    /* 0x2C8 */ int Unknown2C8[512]; // -1 when the course is loaded and when it is freed
+    /* 0xAC8 */ int UnknownAC8; // 0 when the course is loaded
+    /* 0xACC */ char UnknownACC[4];
+    /* 0xAD0 */ cWorldSound* WorldSound; // descriptive name
 };
 extern cObjUnknown346488 D_00346488;
 
