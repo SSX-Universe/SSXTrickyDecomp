@@ -88,6 +88,7 @@ int REAL__unpacksize(const void* data)
             if (D_003BB928 == 0) {
                 break;
             }
+            // Falls through: the size is stored as for 0x10.
         case 0x10:
         case 0x18:
         case 0x1A:
@@ -101,6 +102,7 @@ int REAL__unpacksize(const void* data)
             if (D_003BB928 == 0) {
                 break;
             }
+            // Falls through: the size is stored as for 0x90.
         case 0x90:
         case 0x98:
         case 0x9A:

@@ -85,7 +85,7 @@ int SYNCTASK_run(int arg)
             func = D_00403A00[i].func;
             if (func != 0 && D_003BBA90 >= D_00403A00[i].due && D_00403A00[i].running == 0) {
                 D_00403A00[i].running = 1;
-                result |= ((int (*)(int, int))func)(arg, D_003BBA90 - D_00403A00[i].due);
+                result |= reinterpret_cast<int (*)(int, int)>(func)(arg, D_003BBA90 - D_00403A00[i].due);
                 D_00403A00[i].due = D_003BBA90 + D_00403A00[i].interval;
                 D_00403A00[i].running = 0;
             }

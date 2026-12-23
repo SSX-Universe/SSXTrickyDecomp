@@ -1,12 +1,12 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "eeasm.h"
+#include "eekernel.h"
 #include "realthread.h"
+#include "realtimer.h"
 
 extern void (*D_00350688[8])(void);
-#include "eekernel.h"
-#include "eeasm.h"
-#include "realtimer.h"
 
 // EE timer 1.
 #define T1_COUNT (*reinterpret_cast<volatile int*>(0x10000800))
@@ -15,13 +15,6 @@ extern void (*D_00350688[8])(void);
 
 extern int D_003BBAB4;            // AddIntcHandler's id (SSX 3's hTimerId)
 extern unsigned short D_003BBAB8; // timer 1's compare step (uSecTime)
-
-// The lock count of a semaphore used as a mutex, by semaphore id (func_002CF468).
-struct tSemaLock {
-    /* 0x0 */ int owner; // the thread that has it
-    /* 0x4 */ int count;
-};
-extern tSemaLock D_0034FDF8[];
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);

@@ -57,7 +57,7 @@ void PRINT_init()
             D_0034F2F8[i].name = 0;
             D_0034F2F8[i].real = 0;
         }
-        PRINT_setchannelstate((PRINTCHANNEL)2, 1);
+        PRINT_setchannelstate(static_cast<PRINTCHANNEL>(2), 1);
         PRINT_setdevicestate(PRINT_DEBUGGER, 1);
     }
 }
@@ -92,7 +92,7 @@ void PRINT_string(int channel, const char* format, ...)
             if (D_00350700[i].enabled) {
                 PRINTFUNCTION func = D_00350700[i].func;
                 if (func != 0) {
-                    func((PRINTCHANNEL)channel, text);
+                    func(static_cast<PRINTCHANNEL>(channel), text);
                 }
             }
         }

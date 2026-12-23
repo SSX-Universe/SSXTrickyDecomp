@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-void MEM_move(void* dest, const void* src, unsigned int size); // EA realcore (memmove)
+void MEM_move(void* dest, const void* src, int size); // EA realcore (memmove)
 
 #ifdef __cplusplus
 }

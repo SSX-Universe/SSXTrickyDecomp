@@ -2,7 +2,7 @@
 
 #ifdef SKIP_ASM
 #include "memclass.h"
-#include "memfill.h"
+#include "memmove.h"
 #include "realthread.h"
 #endif
 

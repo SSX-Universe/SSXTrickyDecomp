@@ -47,7 +47,7 @@ void func_002CFC00(int count, int* values, int* temp)
 
 INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);
 #ifdef SKIP_ASM
-// Sorts keys in ascending order and moves order's values along with them (a shell sort).
+// Sorts keys in descending order and moves order's values along with them (a shell sort).
 void SORT_shell(int count, int* keys, int* order)
 {
     int k;

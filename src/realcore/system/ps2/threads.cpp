@@ -7,20 +7,13 @@
 #include "realtimer.h"
 #include "synctask.h"
 
-// A sleeping thread (THREAD_yieldticks).
+// Descriptive name: a sleeping thread (THREAD_yieldticks).
 struct tSleeper {
     /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
     /* 0x4 */ int thread;
 };
 
-// The lock count of a semaphore used as a mutex, by semaphore id (func_002CF4D0).
-struct tSemaLock {
-    /* 0x0 */ int owner; // the thread that has it
-    /* 0x4 */ int count;
-};
-
 extern tSleeper D_0034F5F8[256];
-extern tSemaLock D_0034FDF8[];
 extern int D_003BBB30;   // the main thread's id
 extern int D_003BBA48;   // the lock of D_0034F5F8
 extern void* D_003BBA4C; // the stack of the last thread that ended, until func_002CEE88 frees it
@@ -94,7 +87,7 @@ void THREAD_destroy(THREAD* thread)
     struct ThreadParam status;
     void* stack;
     int id;
-    if (thread == (THREAD*)-1) {
+    if (thread == reinterpret_cast<THREAD*>(-1)) {
         id = GetThreadId();
     } else {
         id = thread->id;
@@ -184,7 +177,7 @@ int THREAD_iscurrent(THREAD* thread)
     if (thread == 0) {
         return id == D_003BBB30;
     }
-    if (thread == (THREAD*)-1) {
+    if (thread == reinterpret_cast<THREAD*>(-1)) {
         return 1;
     }
     return id == thread->id;
@@ -200,7 +193,7 @@ int THREAD_getpriority(THREAD* thread)
 
     if (thread == 0) {
         id = D_003BBB30;
-    } else if (thread == (THREAD*)-1) {
+    } else if (thread == reinterpret_cast<THREAD*>(-1)) {
         id = GetThreadId();
     } else {
         id = thread->id;
@@ -218,7 +211,7 @@ int THREAD_setpriority(THREAD* thread, int priority)
 
     if (thread == 0) {
         id = D_003BBB30;
-    } else if (thread == (THREAD*)-1) {
+    } else if (thread == reinterpret_cast<THREAD*>(-1)) {
         id = GetThreadId();
     } else {
         id = thread->id;

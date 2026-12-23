@@ -88,9 +88,9 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
             s = format_double(s, value, precision);
         }
     } else if (flags & 0x20) {
-        s = format_uint(s, (unsigned int)value, base, digits);
+        s = format_uint(s, static_cast<unsigned int>(value), base, digits);
     } else {
-        s = format_int(s, (int)value, base, digits);
+        s = format_int(s, static_cast<int>(value), base, digits);
     }
 
     if ((flags & 0x18) == 8) {
@@ -222,7 +222,7 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
         case '8':
         case '9':
             width = 0;
-            while ((unsigned int)(c - '0') < 10) {
+            while (static_cast<unsigned int>(c - '0') < 10) {
                 width = width * 10 + (c - '0');
                 c = *format++;
             }
@@ -245,7 +245,7 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
             case '8':
             case '9':
                 precision = 0;
-                while ((unsigned int)(c - '0') < 10) {
+                while (static_cast<unsigned int>(c - '0') < 10) {
                     precision = precision * 10 + (c - '0');
                     c = *format++;
                 }

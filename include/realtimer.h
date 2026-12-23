@@ -17,6 +17,7 @@ int TIMER_gettick(void);
 int TIMER_elapsedticks(void);
 // Waits the given number of ticks, running the synchronous tasks meanwhile.
 void TIMER_waitticks(int ticks);
+// Descriptive names: TIMER_reset, TIMER_settimeout, TIMER_waittimeout, TIMER_testtimeout (SSX 3 leaves them unnamed).
 // Clears the tick count, the last-call tick and the timeout.
 void TIMER_reset(void);
 // A timeout: start it, wait for it (running the synchronous tasks), test whether it has ended.

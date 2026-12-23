@@ -3,6 +3,13 @@
 
 #include "synctask.h"
 
+// Descriptive name: the lock count of a semaphore used as a mutex.
+struct tSemaLock {
+    /* 0x0 */ int owner; // the thread that has it
+    /* 0x4 */ int count;
+};
+extern tSemaLock D_0034FDF8[]; // by semaphore id
+
 extern "C" {
 int func_002CF468(void);
 int func_002CF4B0(int sema);
@@ -29,6 +36,7 @@ struct THREAD {
 };
 // Records the calling thread as the main thread, at priority 100.
 void THREAD_init(void);
+// Descriptive name: THREAD_create (SSX 3 leaves it unnamed).
 // Creates and starts a thread running entry, with a null argument or with arg. A stackSize of 0 means 0x2000 bytes.
 // Returns the kernel's thread id, or 0 if it wasn't created.
 int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int arg4, THREAD* thread);
@@ -42,6 +50,7 @@ int THREAD_setpriority(THREAD* thread, int priority);
 int THREAD_testexit(THREAD* thread);
 // Waits until that call returns 0; returns 1.
 int THREAD_waitexit(THREAD* thread);
+// Descriptive name: THREAD_exit (SSX 3 leaves it unnamed).
 // Ends the calling thread. A synchronous task (func_002CEE88) frees its stack.
 void THREAD_exit(void);
 int func_002CEE88(void);
