@@ -34,7 +34,7 @@ inline void vu0Micro320(const t4Vector& min, const t4Vector& max, const t4Matrix
                  "cfc2.i %0, $vi1\n"
                  "cfc2.ni %1, $vi2"
                  : "=&r"(out1), "=r"(out2)
-                 : "m"(min), "m"(max), "r"(&m), "r"(entry));
+                 : "m"(min), "m"(max), "r"(&m), "r"(entry), "m"(m));
     vi1 = out1;
     vi2 = out2;
 }
@@ -54,7 +54,7 @@ inline t4Vector vu0ProjectToClip(const t4Vector& v, const t4Matrix& m)
                  "vmaddw.xyzw $vf11, $vf4, $vf10w\n"
                  "sqc2 $vf11, %0"
                  : "=m"(result)
-                 : "m"(v), "r"(&m));
+                 : "m"(v), "r"(&m), "m"(m));
     return result;
 }
 
@@ -80,7 +80,7 @@ inline t4Vector vu0ProjectToScreen(const t4Vector& v, const t4Matrix& m, const t
                  "vmaddw.xyzw $vf13, $vf6, $vf0w\n"
                  "sqc2 $vf13, %0"
                  : "=m"(result)
-                 : "m"(v), "r"(&m), "m"(scale), "m"(offset));
+                 : "m"(v), "r"(&m), "m"(scale), "m"(offset), "m"(m));
     return result;
 }
 
@@ -105,7 +105,7 @@ inline int vu0CalcSortZ(const t4Vector& point, const t4Matrix& m, const t4Vector
                  "vmtir $vi1, $vf11w\n"
                  "cfc2.ni %0, $vi1"
                  : "=&r"(sortZ)
-                 : "m"(point), "r"(&m), "m"(range));
+                 : "m"(point), "r"(&m), "m"(range), "m"(m));
     return sortZ;
 }
 
