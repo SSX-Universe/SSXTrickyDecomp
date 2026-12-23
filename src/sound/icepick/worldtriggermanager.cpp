@@ -78,7 +78,6 @@ bool cWorldTriggerInstance::SameTriggerInstance(int ObjectRef, int VolNum, int V
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Starts the trigger's sound if it isn't playing yet, else sets its volume. Crowd sounds go through the crowd's own
 // bank; a swap trigger only plays in the followed rider's view, once its bank has loaded.
 void cWorldTriggerInstance::Update()
@@ -116,7 +115,7 @@ void cWorldTriggerInstance::Update()
             int status = -1;
             m_bCrowdTrigger = false;
             if (bank == 6) {
-                cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[m_iViewPort].Unknown14);
+                cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
                 if (rider != D_00343050->GetFocusRider(-1)) {
                     Reset();
                     return;
@@ -192,7 +191,6 @@ bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C648__21cWorldTriggerInstanceiRi);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 // Starts loading the bank a swap trigger plays and gives its handle. The general chant (0x66) picks a random chant
 // bank: the first riders' character has its own, the rest share the general ones.
 bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
@@ -258,7 +256,7 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
     case 0x66: {
-        cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[m_iViewPort].Unknown14);
+        cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
         int index;
         if (rider == D_00343050->GetFocusRider(-1)) {
             if (rider->Unknown110 < 2) {

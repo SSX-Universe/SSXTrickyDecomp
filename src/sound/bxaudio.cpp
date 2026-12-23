@@ -232,7 +232,7 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
     if (game == 0) {
         return 1.0f;
     }
-    t3Vector pos = asVector3(game->Views[instance->mViewport].View.Matrix *
+    t3Vector pos = asVector3(game->func_00181D40(instance->mViewport)->View.Matrix *
                              t4Vector(asVector3(static_cast<const t4Vector&>(*instance->mPosition)), 1.0f));
     pos.Vector.Z += -100.0f;
     pos.Vector.Y += 25.0f;
