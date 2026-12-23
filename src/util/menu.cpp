@@ -1214,7 +1214,7 @@ tMIR cColorMenuItem::input()
         int accel = AccelCount * AccelCount / 288;
         float step = 0.1f / 256.0f;
         step *= (accel > 0 ? accel : 1);
-        float value = Color->Channel[Adjust];
+        float value = (*Color)[Adjust];
         value += (float)dir * step;
         if (value < 0.0f) {
             value = 0.0f;
@@ -1222,7 +1222,7 @@ tMIR cColorMenuItem::input()
         if (value > 1.0f) {
             value = 1.0f;
         }
-        Color->Channel[Adjust] = value;
+        (*Color)[Adjust] = value;
         Menu->onChange(this);
     }
     return result;

@@ -5,6 +5,7 @@
 #pragma interface
 
 #include "common.h"
+#include "render/ps2graphicsman.h"
 
 class cMenu;
 class cMenuItem;
@@ -251,19 +252,6 @@ public:
     /* 0x28 */ float AccelCount;  // frames the stick has been held in one direction
     /* 0x2C */ float AccelDir;    // -1, 0 or 1
     /* 0x30 */ float* Mirror;     // a second float that follows the value
-};
-
-// A colour with three float channels, 0 to 1 (descriptive name). The menu colour items edit one of these; SSX 3's
-// cColorMenuItem edits a four-channel tARGB instead.
-struct tRGB {
-    tRGB(float r, float g, float b)
-    {
-        Channel[0] = r;
-        Channel[1] = g;
-        Channel[2] = b;
-    }
-
-    /* 0x0 */ float Channel[3];
 };
 
 // Edits one channel of a tRGB colour.

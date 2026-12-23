@@ -125,6 +125,7 @@ struct tRGB {
         G = g;
         B = b;
     }
+    float& operator[](int channel) { return (&R)[channel]; }
     /* 0x00 */ float R;
     /* 0x04 */ float G;
     /* 0x08 */ float B;
