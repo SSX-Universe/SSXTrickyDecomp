@@ -87,7 +87,7 @@ LIBRARY_GROUPS = [
     {   # files, memory, system and shapes
         "units": ("realcore/", "mem/", "shape/", "_Unknown/tu_002C2088", "_Unknown/tu_002C34D8", "_Unknown/tu_002C3730",
                   "_Unknown/tu_002CD798"),
-        "compiler": "sn", "cflags": "-fno-strength-reduce -funsigned-char", "loop_padding": True,
+        "compiler": "sn", "cflags": "-G8 -fno-strength-reduce -funsigned-char", "asflags": "-G8", "loop_padding": True,
     },
     {   # sound
         "units": ("snd/", "_Unknown/tu_002BEBE8", "_Unknown/tu_002C0AF8", "_Unknown/tu_002D", "_Unknown/tu_002E0",
@@ -175,10 +175,13 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
     group = next((g for g in LIBRARY_GROUPS if unit.startswith(g["units"])), None)
     if group is None:
         return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
+    variables = {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"}
+    if "asflags" in group:
+        variables["asflags"] = group["asflags"]
     return {
         "task": f"{language}_{'sn_' if group['compiler'] == 'sn' else ''}ee_as",
         "extra_flags": f"{group['cflags']} -DSKIP_ASM".strip(),
-        "variables": {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"},
+        "variables": variables,
     }
 
 

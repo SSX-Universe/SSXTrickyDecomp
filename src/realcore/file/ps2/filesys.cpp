@@ -22,8 +22,9 @@ struct FILEOPERATION_def {
     /* 0x18 */ char Unknown18[0x18];
 };
 
-extern int D_00349D44;
-extern FILEOPERATION_def* D_0034EEE4;
+// Declared as arrays: at -G8 they would be small data otherwise, and retail does not address them through $gp.
+extern int D_00349D44[];
+extern FILEOPERATION_def* D_0034EEE4[];
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
@@ -43,7 +44,7 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    return ops * sizeof(FILEOPERATION_def) + handles * 0x10C + names * (D_00349D44 + 12) + 0x40;
+    return ops * sizeof(FILEOPERATION_def) + handles * 0x10C + names * (D_00349D44[0] + 12) + 0x40;
 }
 #endif
 
@@ -52,10 +53,10 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opstatus);
 int FILESYS_opstatus(int op)
 {
     OP_def* id = (OP_def*)&op;
-    if (id->sep.count != D_0034EEE4[id->sep.index].op.sep.count) {
+    if (id->sep.count != D_0034EEE4[0][id->sep.index].op.sep.count) {
         return -3;
     }
-    return D_0034EEE4[id->sep.index].status;
+    return D_0034EEE4[0][id->sep.index].status;
 }
 #endif
 
@@ -63,7 +64,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
 int FILESYS_operror(int op)
 {
-    return D_0034EEE4[((OP_def*)&op)->sep.index].error;
+    return D_0034EEE4[0][((OP_def*)&op)->sep.index].error;
 }
 #endif
 
@@ -71,7 +72,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
 void* FILESYS_opuserdata(int op)
 {
-    return D_0034EEE4[((OP_def*)&op)->sep.index].userdata;
+    return D_0034EEE4[0][((OP_def*)&op)->sep.index].userdata;
 }
 #endif
 

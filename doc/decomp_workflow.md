@@ -319,7 +319,7 @@ game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks t
 |---|---|---|---|
 | the game, `util/huffread`, `util/huffwrite` | ee-gcc 2.9-ee-991111-01 | none | padded |
 | `lib/spch` | ee-gcc 2.9-ee-991111-01 | `-fno-edge-lcm` | not padded |
-| `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-fno-strength-reduce -funsigned-char` | padded |
+| `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-G8 -fno-strength-reduce -funsigned-char` | padded |
 | `snd` | SN ee-gcc 2.95.3 v1.14 | none | not padded |
 
 `_Unknown` units inside the library range are in the group of the code around them. How each was measured (2026-12-23):
@@ -331,6 +331,9 @@ game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks t
   shape unit loses any. In `snd` it only loses.
 - **`-funsigned-char`**: retail's realcore, mem and shape asm has 141 `lbu` and no `lb`
   (their unnamed units have 3 `lb`); `snd` has 138 `lb`.
+- **`-G8`**: realcore, mem and shape address globals of 8 bytes or less through `$gp` (0x3BB928-0x3BBB30). Five small `$gp`
+  functions written as a test match with `-G4`, `-G8` and `-G16` and none with `-G0` or `-G2`; retail keeps those libraries'
+  strings of 7 and 8 bytes in `.sdata` and those of 9 and more in `.rodata`, which leaves 8.
 - **Short loops**: see `loops` in `tools/ee_as_hazards.py`. The assembler is always the one in `ee-991111-01`.
 - **`-fno-edge-lcm`**: `lib/spch` matches 74 of 103 decompiled functions with it, 62 without. In the game it loses 119.
   `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
@@ -339,8 +342,11 @@ SN's compiler orders the arms of some `if`s differently, so a library function w
 conditions turned around. If a library function doesn't match as C++, try it as C: `iSNDmulu64` (`snd/cmn/smath64`)
 matches only as C. `volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
 
-Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only realcore, mem and shape
-code uses `$gp`). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
+The game, `lib/spch` and `snd` are `-G0`: they address globals with `lui`/`%lo`. In a `-G8` unit a small global declared
+with its size (`extern int x;`) goes through `$gp`. When retail uses `lui`/`%lo` for one, its variable is part of something
+larger or isn't small data: declare the struct it belongs to, or an array of unknown size (`extern T* x[];`, used as `x[0]`).
+
+All units use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
 with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
 linked from C++ instead of asm, check the vtables they emit against retail: those units will probably need `-frtti`.
 
