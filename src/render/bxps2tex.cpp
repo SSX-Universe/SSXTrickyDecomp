@@ -391,9 +391,9 @@ void cPS2TexMan::func_001C3BA8(int textureId, int address)
         bytes = 2;
         break;
     case 19:
+    case 27:
         bytes = 1;
         break;
-    case 27:
     default:
         bytes = 0;
         break;
