@@ -298,6 +298,11 @@ More levers that matched partials here:
   So a constant that retail builds in `.bss` in the static initialiser is a file static (`static const tRGB ...`), and
   the initialiser is then named after the unit's first public symbol. A static initialiser is never written by hand:
   define the objects (or include `ui/overlaycolours.h` under `SKIP_ASM`) and let the compiler write it.
+- A unit with no public global gets an initialiser named after the object file plus a random suffix, which can't pair
+  with retail's. List it in `config/static_inits.txt` with retail's name and run `configure.py` again:
+  `tools/rename_static_init.py` then renames the unit's one `_GLOBAL_$I$` (and `_GLOBAL_$D$`) symbol after the
+  `-DSKIP_ASM` compile, and nothing else. It must still pass `check_func.py`, bytes included. Don't list a unit that has a
+  public global, and don't add one just to get the name.
 - Static init/destructor stubs are `_GLOBAL_$I$_$_<first function's mangled class>` / `_GLOBAL_$D$...`, named
   from the unit's first function, not its first global.
 - Two different types must not share a name across headers (ODR): Tricky's menu colour is three floats, so it is

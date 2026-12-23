@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import hashlib
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -201,6 +202,18 @@ def unit_cflags(entry: LinkerEntry, extra_flags: str = "") -> str:
     return " ".join(([LIBRARY_CFLAGS] if library else []) + ([extra_flags] if extra_flags else []))
 
 
+def static_init_step(unit: str) -> str:
+    """The last step of a unit's -DSKIP_ASM compile, run with the object as its last argument: for a unit listed in
+    config/static_inits.txt, tools/rename_static_init.py, which gives its static initialiser retail's name; else `true`."""
+    for line in (ROOT / "config" / "static_inits.txt").read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if fields and fields[0] == unit:
+            names = " ".join(shlex.quote(f"{kind}={name}") for kind, name in zip("ID", fields[1:]))
+            step = f"python3 tools/rename_static_init.py {DECOMPALS_BINUTILS}/mips-ps2-decompals- {names}"
+            return ninja_syntax.escape(step)
+    return "true"
+
+
 def current_build(entry: LinkerEntry, language: str) -> dict:
     """The rule, flags and variables that compile a C/C++ unit's decompiled code (language: "cc" or "cpp")."""
     unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
@@ -208,7 +221,8 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
     if group is None and language == "cpp":
         library = unit.startswith(LIBRARY_PREFIXES) or unit in LIBRARY_UNKNOWN_UNITS
         return {"task": "cpp_991111b", "extra_flags": "-DSKIP_ASM",
-                "variables": {"unitflags": unit_cflags(entry, "" if library else RTTI_CXXFLAGS)}}
+                "variables": {"unitflags": unit_cflags(entry, "" if library else RTTI_CXXFLAGS),
+                              "sti_step": static_init_step(unit)}}
     if group is None:
         return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
     if group["compiler"] == "ee990721":
@@ -476,7 +490,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 f"{GAME_DIR}/bin/ee-gcc -xc++ -E -include {GAME_PRAGMA_FIX} {COMMON_INCLUDES} {GAME_PATH_FLAG} {COMMON_CFLAGS} "
                 f"{COMMON_CXXFLAGS} $in $cflags {write_headers} -o $out.ii && "
                 f"{game_cc1plus} $out.ii -quiet -dumpbase $in {COMMON_CFLAGS} {COMMON_CXXFLAGS} $unitflags -o $out.s && "
-                f"{GAME_AS} -o $out $out.s && {strip}",
+                f"{GAME_AS} -o $out $out.s && {strip} && $sti_step $out",
         **headers,
     )
 
