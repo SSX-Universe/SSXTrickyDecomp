@@ -174,8 +174,8 @@ void cRollerNode::func_0013EDA8()
     if (overlap > 0.0f) {
         t4Vector offset = pushOffset(overlap, hit.Reflect);
         func_0013ED30(offset);
-        dampL(29.0f / 30.0f);
-        dampV(29.0f / 30.0f);
+        setL((29.0f / 30.0f) * getL());
+        setV((29.0f / 30.0f) * getV());
         if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
             float speed = ~Vel;
             float elastic = ContactElastic;
@@ -197,8 +197,8 @@ void cRollerNode::func_0013EDA8()
         if (overlap > 0.0f) {
             t4Vector offset = pushOffset(overlap, hit.Reflect);
             func_0013ED30(offset);
-            dampL(29.0f / 30.0f);
-            dampV(29.0f / 30.0f);
+            setL((29.0f / 30.0f) * getL());
+            setV((29.0f / 30.0f) * getV());
             if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
                 func_00153EE8(ContactElastic, ContactFriction, hit.Direct, hit.Reflect);
                 HitFrequency += 1.0f / 60.0f;

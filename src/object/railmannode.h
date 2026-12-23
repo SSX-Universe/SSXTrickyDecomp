@@ -446,10 +446,9 @@ public:
         BodyUnknown50 = v / InvM;
         Vel = v;
     }
-    // Descriptive names: they scale a momentum by k. In func_0013EDA8 retail loads the same k again for each of the
-    // four calls; written out there, our compiler keeps k in a saved register instead.
-    void dampL(float k) { setL(k * BodyUnknown60); }
-    void dampV(float k) { setV(k * Vel); }
+    // SSX 3's inline functions.
+    const t4Vector& getL() const { return BodyUnknown60; }
+    const t4Vector& getV() const { return Vel; }
     // Descriptive name: the velocity of the body's point at p.
     t4Vector pointVelocity(const t4Vector& p) const { return Vel + AngVel % (p - Pose.P); }
 };
