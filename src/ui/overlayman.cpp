@@ -2947,8 +2947,7 @@ int cRaceResultsOverlay::func_001B0998(tResultsRider* rider)
     tAIUnknownTable* table = &D_0032B390;
     int entry = table->func_00166598(rider->Unknown00);
     int index = table->Roster.Entries[entry].Index;
-    tAIUnknown3264* results = &table->Unknown3264;
-    tAIUnknown3294* stats = &results->Unknown30[index];
+    tAIUnknown3294* stats = &table->getResults()->Unknown30[index];
     func_001BFA30(group, 0, appText(0xDC4));
     func_001BFA30(group, 1, appText(0x1F6));
     func_001BFA30(group, 2, appText(0x1FB));
@@ -3142,11 +3141,11 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
 
 INCLUDE_ASM("ui/overlayman", func_001B16F0__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
+// 96.7%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B16F0()
 {
     cResultsOverlay::Unknown44 = 0;
     func_001AAE10(static_cast<tOverlayPicture*>(cBackdropOverlay::func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
-    tAIUnknownRoster* roster = &D_0032B390.Roster;
     int i;
     int rows = cResultsOverlay::Unknown04;
     for (i = 0; i < rows; i++) {
@@ -3164,7 +3163,7 @@ void cRaceResultsOverlay::func_001B16F0()
     cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
     func_001BFB10(appText(0xE46));
-    if (roster->Count == 1) {
+    if (D_0032B390.Roster.Count == 1) {
         func_001BFBE0(0, 192.0f);
         cResultsOverlay::Unknown08 = 2;
     } else {
@@ -3173,7 +3172,7 @@ void cRaceResultsOverlay::func_001B16F0()
     }
     D_003382D0[0].Unknown04 = 0;
     D_003382D0[1].Unknown04 = 3;
-    if (roster->Count == 1) {
+    if (D_0032B390.Roster.Count == 1) {
         cResultsOverlay::Unknown04 = func_001B1278(&D_003382D0[0], 1);
         func_001BFB80(0, 160.0f);
         func_001BFB80(1, 90.0f);
@@ -5521,6 +5520,7 @@ void cPointDistributionOverlay::func_001D3AF8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
@@ -5590,9 +5590,8 @@ void cSelectNextVenueOverlay::func_001C0050(int arg)
             break;
         }
     }
-    unsigned short (*text)[0x28] = D_003CE378;
     for (int i = 0; i < Unknown438; i++) {
-        Unknown474[i] = *text++;
+        Unknown474[i] = D_003CE378[i];
     }
     for (int i = 0; i < Unknown43C; i++) {
         Unknown4B0[i] = D_0032B390.func_00163BB8(kind, Unknown440[i]);
