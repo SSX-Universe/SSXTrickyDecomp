@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
+#include "sound/soundsys.h" // retail has cSoundManager's type name in this file
 
 INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105BC0__18cSitAndWaitControli);
 #ifdef SKIP_ASM

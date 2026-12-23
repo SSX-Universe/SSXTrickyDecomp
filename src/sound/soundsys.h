@@ -21,15 +21,17 @@ enum eSOUNDMANAGER_SETMODE {
 // The platform's sound memory manager (cPS2SoundManager on the PS2). Virtual order follows the retail calls
 // (SetMode +0x10, Shutdown +0x18, AllocSoundMem +0x20, DeallocSoundMem +0x28, SetSoundMemLoadLimits +0x30,
 // RestoreSoundMemLoadLimits +0x38) and the SSX 3 decomp; the slots no decompiled code calls are placeholders.
+// They are pure: retail has the class's type name in every file that includes this header, and no function of the class
+// but Construct.
 class cSoundManager {
 public:
-    virtual void Init(eSOUNDDEF_MODE mode);
-    virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
-    virtual void Shutdown();
-    virtual int AllocSoundMem(int size);
-    virtual void DeallocSoundMem(int memHandle);
-    virtual void SetSoundMemLoadLimits(int soundMemHandle);
-    virtual void RestoreSoundMemLoadLimits();
+    virtual void Init(eSOUNDDEF_MODE mode) = 0;
+    virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode) = 0;
+    virtual void Shutdown() = 0;
+    virtual int AllocSoundMem(int size) = 0;
+    virtual void DeallocSoundMem(int memHandle) = 0;
+    virtual void SetSoundMemLoadLimits(int soundMemHandle) = 0;
+    virtual void RestoreSoundMemLoadLimits() = 0;
     static cSoundManager* Construct(); // makes the platform's manager
 };
 
