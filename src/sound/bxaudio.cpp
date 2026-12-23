@@ -648,7 +648,7 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
     if (GetNumViews() == 1) {
         return 0;
     }
-    return GetClosestCamera(const_cast<t4vect*>(&rider->Unknown140));
+    return GetClosestCamera(const_cast<t4vect*>(static_cast<const t4vect*>(&rider->Unknown140)));
 }
 #endif
 
