@@ -170,7 +170,7 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
         "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
         "sqc2 $vf12, %0"
         : "=m"(result)
-        : "r"(&m), "o"(v));
+        : "r"(&m), "o"(v), "m"(m)); // "m"(m): the asm reads the matrix through the pointer
     return result;
 }
 

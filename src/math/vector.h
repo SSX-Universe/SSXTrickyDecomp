@@ -110,7 +110,7 @@ struct __attribute__((aligned(16))) t4vect {
     // across it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
     float& operator[](int index) { return Array.M[index]; }
 
-    // The components (PSP names), with the same effect.
+    // The components, with the same effect (named x(), y(), z() and w() in the PSP build).
     float& x() { return Vector.X; }
     float& y() { return Vector.Y; }
     float& z() { return Vector.Z; }
@@ -278,7 +278,7 @@ inline t4Vector& operator/=(t4Vector& a, float divisor)
     return a;
 }
 
-// The dot product of all four components.
+// The dot product of all four components (t4vect::operator* in the PSP build).
 inline float operator*(const t4Vector& a, const t4Vector& b)
 {
     float result;
