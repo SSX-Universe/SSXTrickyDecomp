@@ -33,7 +33,7 @@ public:
     virtual void unknownSlot12();
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot22();
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot29(int value);
     virtual void unknownSlot31(int value);
     virtual void unknownSlot32(const tVec4F& value);

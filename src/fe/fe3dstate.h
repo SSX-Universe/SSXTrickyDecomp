@@ -14,8 +14,8 @@ struct tRGB;
 // Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
 void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c, int value);
 
-// The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
-extern int D_00347E10[];
+// The message record the front end builds and hands to slot 28 of a widget (fe/fe3dscene.h: word 0 is the type, 0x3C a flag, 0x40 a value).
+extern tFE3DUnknown74 D_00347E10;
 
 // The front end's 3D classes: the state base class every menu screen derives from, and the widget classes the
 // screens build. There is no counterpart in SSX 3 (its front end is the 2D cUIState/cFEState set), so the member

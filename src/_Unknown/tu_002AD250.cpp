@@ -7,6 +7,7 @@
 #pragma implementation "fe3dwidget.h"
 #endif
 #include "fe/fe3dstate.h"
+#include "fe/fe3dscene.h"
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot5__11cFE3DWidget);
 #ifdef SKIP_ASM
@@ -264,16 +265,16 @@ INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA58__11cFE3DWidgetii);
 #ifdef SKIP_ASM
 void cFE3DWidget::func_002ADA58(int type, int value)
 {
-    D_00347E10[0] = type;
-    D_00347E10[0x10] = value;
-    D_00347E10[0xF] = 1;
-    unknownSlot28(D_00347E10);
+    D_00347E10.Unknown00 = type;
+    D_00347E10.Index = value;
+    D_00347E10.Unknown3C = 1;
+    unknownSlot28(&D_00347E10);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot28__11cFE3DWidgetPCi);
+INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot28__11cFE3DWidgetPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DWidget::unknownSlot28(const int* message)
+int cFE3DWidget::unknownSlot28(const tFE3DUnknown74* message)
 {
     return 0;
 }

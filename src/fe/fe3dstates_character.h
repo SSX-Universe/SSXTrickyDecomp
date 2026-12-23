@@ -24,7 +24,7 @@ void func_002B0FB8(cFE3DWidget* text, const char* string);
 void func_00262300(tFE3DUnknown70* manager);
 void func_00262228(tFE3DUnknown70* manager);
 void func_00262260(tFE3DUnknown70* manager);
-int func_0026CE08(tFE3DUnknown74* record);
+int func_0026CE08(const tFE3DUnknown74* record);
 void func_00261EE0(tFE3DUnknown70* manager, int value);
 void func_00261B38(void* scene, int a, int b, int c);
 void func_00261F20(tFE3DUnknown70* manager);

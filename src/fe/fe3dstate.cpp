@@ -31,7 +31,7 @@ struct tFE3DUnknown347F20 {
 extern tFE3DUnknown347F20 D_00347F20[17];
 
 extern const char D_003AE5C8[]; // an empty string
-int func_0026CE08(tFE3DUnknown74* record);
+int func_0026CE08(const tFE3DUnknown74* record);
 
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM
@@ -676,7 +676,7 @@ void cFE3DState::func_00275148()
     if (isUnknown10(2) && (scene->Unknown50 == 0 || scene->Unknown50->unknownSlot28())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
-            if (Unknown18 && func_0026CE58(reinterpret_cast<const int*>(scene->Unknown74[i]))) {
+            if (Unknown18 && func_0026CE58(scene->Unknown74[i])) {
                 Unknown24 = 0;
                 func_002749F0();
                 Unknown34->unknownSlot6();
@@ -685,8 +685,8 @@ void cFE3DState::func_00275148()
                 scene->UnknownA8.func_00275B10(next);
                 return;
             }
-            if (Unknown30 && Unknown1C && func_0026CE30(reinterpret_cast<const int*>(scene->Unknown74[i]))) {
-                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(scene->Unknown74[i]));
+            if (Unknown30 && Unknown1C && func_0026CE30(scene->Unknown74[i])) {
+                handled = Unknown30->unknownSlot28(scene->Unknown74[i]);
             }
             bool pressed = false;
             if (scene->Unknown74[i]->Unknown3C) {
@@ -694,7 +694,7 @@ void cFE3DState::func_00275148()
             }
             if (pressed && scene->Unknown74[i]->Unknown00 && handled == 0 && Unknown30) {
                 scene->Unknown05 = i + 1;
-                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(scene->Unknown74[i]));
+                handled = Unknown30->unknownSlot28(scene->Unknown74[i]);
             }
         }
     } else if (isUnknown10(5)) {

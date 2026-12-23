@@ -235,11 +235,11 @@ void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot28__9cFE3DMenuPCi);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot28__9cFE3DMenuPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DMenu::unknownSlot28(const int* message)
+int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (message[0] == 0) {
+    if (message->Unknown00 == 0) {
         return 0;
     }
     if (Unknown10 && Unknown0EC) {
@@ -254,15 +254,15 @@ int cFE3DMenu::unknownSlot28(const int* message)
     if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->unknownSlot28(message)) {
         return 1;
     }
-    if ((func_0026CE98(message) && func_0026F7A0()) || (func_0026CE78(message) && func_0026F790())) {
+    if ((func_0026CE98(&message->Unknown00) && func_0026F7A0()) || (func_0026CE78(&message->Unknown00) && func_0026F790())) {
         unknownSlot42();
         return 1;
     }
-    if ((func_0026CEA8(message) && func_0026F7A0()) || (func_0026CE88(message) && func_0026F790())) {
+    if ((func_0026CEA8(&message->Unknown00) && func_0026F7A0()) || (func_0026CE88(&message->Unknown00) && func_0026F790())) {
         unknownSlot41();
         return 1;
     }
-    if (func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message)))) {
+    if (func_0026CE08(message)) {
         cFE3D* scene = D_00337C58->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
@@ -291,7 +291,7 @@ int cFE3DMenu::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CE68(message)) {
+    if (func_0026CE68(&message->Unknown00)) {
         cFE3D* scene = D_00337C58->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {

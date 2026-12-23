@@ -22,7 +22,7 @@ public:
     virtual ~cFE3DScrollingText();
     virtual void unknownSlot11();
     virtual void unknownSlot12();
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
@@ -82,7 +82,7 @@ public:
     virtual ~cFE3DWListBox();
     virtual void destroyListNode();
     virtual void unknownSlot11();
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
 
     void func_002AFF90(cListNode* node);
@@ -110,7 +110,7 @@ public:
     virtual void unknownSlot11();
     virtual void unknownSlot12();
     virtual int unknownSlot26() { return 1; }
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
 
     char func_002B0410();
@@ -164,7 +164,7 @@ public:
     virtual void destroyListNode();
     virtual void unknownSlot11();
     virtual int unknownSlot23();
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot39();
 
     void func_002AE3C0();

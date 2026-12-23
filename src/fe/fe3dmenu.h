@@ -8,8 +8,8 @@
 #include "ui/uilistops.h"
 
 // Tests of a message's type (word 0).
-int func_0026CE30(const int* message);
-int func_0026CE58(const int* message);
+int func_0026CE30(const tFE3DUnknown74* message);
+int func_0026CE58(const tFE3DUnknown74* message);
 int func_0026CE68(const int* message);
 int func_0026CE78(const int* message);
 int func_0026CE88(const int* message);
@@ -106,7 +106,7 @@ public:
         }
     }
     virtual int unknownSlot18() { return 1; }
-    virtual int unknownSlot28(const int* message);
+    virtual int unknownSlot28(const tFE3DUnknown74* message);
     virtual void unknownSlot29(int value)
     {
         cFE3DWidget::unknownSlot29(value);

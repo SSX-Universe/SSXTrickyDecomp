@@ -252,7 +252,7 @@ int cFEStateMCOverlay::func_001D3B00()
             }
             break;
         case 10:
-            if (func_0026CE30(&first->Unknown00) || func_0026CE30(&second->Unknown00)) {
+            if (func_0026CE30(first) || func_0026CE30(second)) {
                 if (func_0026CDF8(&first->Unknown00) || func_0026CDF8(&second->Unknown00)) {
                     return 0;
                 }
@@ -270,7 +270,7 @@ int cFEStateMCOverlay::func_001D3B00()
     if (func_0026CE08(first) || func_0026CE08(second)) {
         return 0x800;
     }
-    if (func_0026CE30(&first->Unknown00) || func_0026CE30(&second->Unknown00)) {
+    if (func_0026CE30(first) || func_0026CE30(second)) {
         return 0x20;
     }
     if (func_0026CE78(&first->Unknown00) || func_0026CE78(&second->Unknown00)) {

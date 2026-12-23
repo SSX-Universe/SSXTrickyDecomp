@@ -13,8 +13,8 @@
 class tFE3DUnknown74;
 int func_0026CDE8(const int* message);
 int func_0026CDF8(const int* message);
-int func_0026CE08(tFE3DUnknown74* record);
-int func_0026CE30(const int* message);
+int func_0026CE08(const tFE3DUnknown74* record);
+int func_0026CE30(const tFE3DUnknown74* message);
 int func_0026CE68(const int* message);
 int func_0026CE78(const int* message);
 int func_0026CE88(const int* message);

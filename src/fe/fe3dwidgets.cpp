@@ -21,9 +21,8 @@ int func_0026CE78(const int* message);
 int func_0026CE88(const int* message);
 int func_0026CE98(const int* message);
 int func_0026CEA8(const int* message);
-struct tFE3DUnknown74;
-int func_0026CE08(tFE3DUnknown74* message);
-int func_0026CE30(const int* message);
+int func_0026CE08(const tFE3DUnknown74* message);
+int func_0026CE30(const tFE3DUnknown74* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);
@@ -427,16 +426,16 @@ void cFE3DProgressBar::unknownSlot11()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 // Moves the bar when the message is the direction it grows or shrinks in, and tells the widget at that end and the state.
-int cFE3DProgressBar::unknownSlot28(const int* message)
+int cFE3DProgressBar::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (Unknown0A4 || !message[0]) {
+    if (Unknown0A4 || !message->Unknown00) {
         return 0;
     }
-    if ((Unknown168 == 0 && func_0026CEA8(message)) || (Unknown168 == 1 && func_0026CE98(message)) ||
-        (Unknown168 == 2 && func_0026CE78(message)) || (Unknown168 == 3 && func_0026CE88(message))) {
+    if ((Unknown168 == 0 && func_0026CEA8(&message->Unknown00)) || (Unknown168 == 1 && func_0026CE98(&message->Unknown00)) ||
+        (Unknown168 == 2 && func_0026CE78(&message->Unknown00)) || (Unknown168 == 3 && func_0026CE88(&message->Unknown00))) {
         func_002AE760();
         if (Unknown18C) {
             Unknown18C->unknownSlot3(1);
@@ -446,8 +445,8 @@ int cFE3DProgressBar::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if ((Unknown168 == 0 && func_0026CE98(message)) || (Unknown168 == 1 && func_0026CEA8(message)) ||
-        (Unknown168 == 2 && func_0026CE88(message)) || (Unknown168 == 3 && func_0026CE78(message))) {
+    if ((Unknown168 == 0 && func_0026CE98(&message->Unknown00)) || (Unknown168 == 1 && func_0026CEA8(&message->Unknown00)) ||
+        (Unknown168 == 2 && func_0026CE88(&message->Unknown00)) || (Unknown168 == 3 && func_0026CE78(&message->Unknown00))) {
         func_002AE7F0();
         if (Unknown188) {
             Unknown188->unknownSlot3(1);
@@ -457,7 +456,7 @@ int cFE3DProgressBar::unknownSlot28(const int* message)
         }
         return 1;
     }
-    return func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message))) != 0;
+    return func_0026CE08(message) != 0;
 }
 #endif
 
@@ -569,9 +568,9 @@ void cFE3DWEntry::unknownSlot31(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__11cFE3DWEntryPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__11cFE3DWEntryPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DWEntry::unknownSlot28(const int* message)
+int cFE3DWEntry::unknownSlot28(const tFE3DUnknown74* message)
 {
     if (Unknown114) {
         return Unknown114->unknownSlot28(message);
@@ -814,13 +813,13 @@ int cFE3DWListBox::func_002AFFD0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 // Moves the selection through the list, wrapping round at the ends.
-int cFE3DWListBox::unknownSlot28(const int* message)
+int cFE3DWListBox::unknownSlot28(const tFE3DUnknown74* message)
 {
     if (Unknown110) {
-        if (func_0026CE98(message)) {
+        if (func_0026CE98(&message->Unknown00)) {
             Unknown110->unknownSlot29(0);
             Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Prev);
             if (Unknown110->isSentinel()) {
@@ -832,7 +831,7 @@ int cFE3DWListBox::unknownSlot28(const int* message)
             }
             return 1;
         }
-        if (func_0026CEA8(message)) {
+        if (func_0026CEA8(&message->Unknown00)) {
             Unknown110->unknownSlot29(0);
             Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Next);
             if (Unknown110->isSentinel()) {
@@ -986,20 +985,20 @@ void cFE3DWNameEntry::unknownSlot11()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 // 98.1%, see doc/problematic_functions.md
 // Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
 // sound number in Unknown120.
-int cFE3DWNameEntry::unknownSlot28(const int* message)
+int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (message[16] != D_00337C58->Unknown734->Unknown05 - 1) {
+    if (message->Index != D_00337C58->Unknown734->Unknown05 - 1) {
         return 0;
     }
-    if (!message[0]) {
+    if (!message->Unknown00) {
         return 0;
     }
-    if (func_0026CE98(message)) {
+    if (func_0026CE98(&message->Unknown00)) {
         if (Unknown114 > 1) {
             if (Unknown110 % Unknown114 == 0) {
                 Unknown110 += Unknown114 - 1;
@@ -1015,7 +1014,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CEA8(message)) {
+    if (func_0026CEA8(&message->Unknown00)) {
         if (Unknown114 > 1) {
             int column = Unknown110 % Unknown114;
             if (column == Unknown114 - 1) {
@@ -1034,7 +1033,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CE78(message)) {
+    if (func_0026CE78(&message->Unknown00)) {
         if ((Unknown114 + 41) / Unknown114 > 1) {
             int column = Unknown110 % Unknown114;
             if (Unknown110 / Unknown114 == 0) {
@@ -1055,7 +1054,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CE88(message)) {
+    if (func_0026CE88(&message->Unknown00)) {
         int rows = (Unknown114 + 41) / Unknown114;
         if (rows > 1) {
             if (Unknown110 / Unknown114 < rows - 1) {
@@ -1072,7 +1071,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message)))) {
+    if (func_0026CE08(message)) {
         Unknown0EC->func_002759A0(this);
         if (D_00337C58->Unknown734) {
             D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[1]);
@@ -1711,11 +1710,11 @@ void cFE3DScrollingText::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__18cFE3DScrollingTextPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__18cFE3DScrollingTextPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DScrollingText::unknownSlot28(const int* message)
+int cFE3DScrollingText::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (func_0026CE78(message)) {
+    if (func_0026CE78(&message->Unknown00)) {
         if (Unknown1A0 == 0) {
             func_002B1FF0(Unknown1A8 + 0.1f);
         } else {
@@ -1723,7 +1722,7 @@ int cFE3DScrollingText::unknownSlot28(const int* message)
         }
         return 1;
     }
-    if (func_0026CE88(message)) {
+    if (func_0026CE88(&message->Unknown00)) {
         if (Unknown1A0 == 1) {
             func_002B1FF0(Unknown1A8 + 0.1f);
         } else {
