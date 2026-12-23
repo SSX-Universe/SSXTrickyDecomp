@@ -205,7 +205,6 @@ static inline t3Vector scale(const t3Vector& v, float factor)
     return func_00102F80(v, factor);
 }
 
-// 99.6%, see doc/problematic_functions.md
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
 void cAIUnknown7C0::func_00202B00()

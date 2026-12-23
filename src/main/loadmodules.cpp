@@ -959,7 +959,6 @@ int c1PTrackLoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 void c1PTrackLoad::func_00246700()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -2228,12 +2227,12 @@ void cTrickTutorialLoad::unknownSlot8()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.func_0019D770(1.4f, 320.0f, 25.0f, Texts[0]);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        if (D_0032B390.Options.Unknown1684 == 0) {
+        if (D_0032B390.Options.Unknown1684[0] == 0) {
             Font0.centertext(320.0f, 374.0f, func_002C5160(getTexts(), 0xD28), 1.0f);
         } else {
             Font0.centertext(320.0f, 374.0f, func_002C5160(getTexts(), 0xD29), 1.0f);
         }
-        if (D_0032B390.Options.Unknown1684 == 0) {
+        if (D_0032B390.Options.Unknown1684[0] == 0) {
             Font0.righttext(160.0f, 153.0f, func_002C5160(getTexts(), 0xC7C), 1.0f);
             Font0.righttext(160.0f, 167.0f, func_002C5160(getTexts(), 0xC7D), 1.0f);
             Font0.righttext(160.0f, 200.0f, func_002C5160(getTexts(), 0xC7E), 1.0f);
