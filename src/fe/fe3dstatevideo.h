@@ -28,7 +28,7 @@ public:
     /* 0x54 */ char Unknown54[0x100];
     /* 0x154 */ cVideoPlayer* Unknown154;
     /* 0x158 */ int Unknown158;
-    /* 0x15C */ int Unknown15C;
+    /* 0x15C */ cFE3DStateVideo* Unknown15C; // the screen that follows it
 };
 
 #endif /* FE_FE3DSTATEVIDEO_H */

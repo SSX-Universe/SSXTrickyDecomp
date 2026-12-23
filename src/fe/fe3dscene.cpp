@@ -20,13 +20,18 @@
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "object/objnodes.h"
+#include "synctask.h"
 #include "render/ps2graphicsman.h"
+#include "sound/bxaudio.h"
 #include "video/videostreamman.h"
 
 extern float D_00337FF8;
 
 void func_001CE278(tLightMats* mats);
 
+extern cFE3DStateVideo* D_003471FC;
+
+void func_0026CF60(tFE3DUnknown74* record);
 void func_001FF6A0(cAIUnknown72C* fade);
 void func_0025F498(cObjUnknown346488* object, int flag);
 #endif
@@ -378,6 +383,48 @@ int cFE3D::unknownSlot2()
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00182068__5cFE3D);
+#ifdef SKIP_ASM
+void cFE3D::func_00182068()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tAIUnknownOptions* options = D_0032B390.getOptions();
+    if (options != 0) {
+        graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->Unknown167C));
+    }
+    graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+    graphics->func_001E1090();
+    for (int i = 0; i < 12; i++) {
+        Unknown20[i]->func_00266320();
+        while (!Unknown20[i]->func_002663E8()) {
+            SYNCTASK_run(0);
+            Unknown20[i]->unknownSlot12();
+        }
+        Unknown20[i]->func_002661E8(0);
+    }
+    Unknown0C->func_0023BEA0();
+    delete Unknown0C;
+    Unknown0C = 0;
+    for (int i = 0; i < 2; i++) {
+        Unknown74[i]->Unknown4C = 10;
+    }
+    if (D_0032B390.Unknown3260 == 1) {
+        cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
+        intro->func_002ABB58("data/video/ssxintro.mpc");
+        intro->Unknown15C = D_003471FC;
+        intro->func_00276460();
+        UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
+        UnknownF8->func_002ABB58("data/video/eabig.mpc");
+        UnknownF8->func_002ABA70(0);
+        UnknownF8->Unknown15C = intro;
+        UnknownF8->func_00276460();
+        UnknownA8.func_00275B10(UnknownF8);
+        D_0032B390.Unknown3260 = 2;
+    } else {
+        UnknownA8.func_00275B10(D_003471FC);
+    }
+    Unknown08 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 
@@ -441,6 +488,57 @@ int cFE3D::unknownSlot6()
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
+#ifdef SKIP_ASM
+// Descriptive name. cFE3D::unknownSlot5 reads the application before it makes the module it passes.
+inline cApplication* getApp() { return D_00337C58; }
+void cFE3D::unknownSlot5()
+{
+    D_00337C58->Unknown72C->func_001FECE8();
+    Unknown124->update();
+    if (Unknown06 != 0) {
+        if (Unknown06 == 1) {
+            if (D_0032B390.Unknown3710 == 1) {
+                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) cFELoadFromQuit(1)));
+            } else if (D_0032B390.Roster.Unknown320 == 6) {
+                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) cTrickTutorialLoad));
+            } else if (Unknown04 == 2) {
+                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) c2PTrackLoad));
+            } else {
+                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) c1PTrackLoad));
+            }
+            Unknown06 = 2;
+        }
+        D_00343050->func_0020EE58(0, 0.02f);
+        D_00343050->func_0020EE58(0, 0.02f);
+        return;
+    }
+    for (int i = 0; i < 2; i++) {
+        func_0026CF60(Unknown74[i]);
+    }
+    Scene.func_0026FF88();
+    gBucketMan.updateBucket(3);
+    gBucketMan.updateBucket(4);
+    if (UnknownF8 == 0) {
+        int pressed = 0;
+        for (int i = 0; i < 2; i++) {
+            if (func_0026CEF8(Unknown74[i]) && Unknown74[i]->Unknown00) {
+                pressed = 1;
+            }
+        }
+        if (pressed) {
+            UnknownF4 = 0;
+        } else if (!static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() && ++UnknownF4 > 3600) {
+            // Nobody has played for a minute: show the introduction.
+            UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
+            UnknownF8->func_002ABB58("data/video/ssxintro.mpc");
+            UnknownF8->func_00276460();
+            UnknownA8.func_00275B10(UnknownF8);
+        }
+    }
+    UnknownA8.func_00275AC8();
+    D_00343050->func_0020EE58(0, 0.02f);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265758__5cFE3D);
 #ifdef SKIP_ASM
