@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "object/railmannode.h"
 #include "object/nodereplay.h"
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001537D0", __10cRigidBody);
@@ -108,7 +109,7 @@ void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001537D0", func_001544C0);
+INCLUDE_ASM("_Unknown/tu_001537D0", _GLOBAL_$I$setW__10cRigidBodyRC8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_001537D0", func_00154540);
 

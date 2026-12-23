@@ -1,6 +1,10 @@
 #ifndef AI_BOARDERSEQUENCE_H
 #define AI_BOARDERSEQUENCE_H
 
+// The inline functions have out-of-line copies in _Unknown/tu_0015A760 (#pragma implementation in the .cpp), in the
+// reverse of the declaration order.
+#pragma interface
+
 #include "ai/skelsequence.h"
 #include "ai/animbank.h"
 
@@ -40,8 +44,33 @@ public:
     float func_00159E80();
     void func_0015A030(float delta);
     void func_0015A330(int frames);
+    tSequenceAnim* func_0015ABD8(int index) const { return Animations[index]; }
+    tSequenceAnim* func_0015ABC8(int index) { return Animations[index]; }
+    int func_0015ABC0() const { return Count; }
+    float func_0015ABB0(int index) const { return Frames[index]; }
+    float func_0015ABA0(int index) const { return Weights[index]; }
+    int func_0015AB98() const { return Id; }
+    int func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
+    int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
+    int func_0015AB58() const { return Animations[0]->Frames->Count; }
+    int func_0015AB50() const { return Unknown68; }
+    int func_0015AB48() const { return Unknown64; }
     // Descriptive name: inlined by func_0015A030 and in the rider's sequences (tu_0015F060).
     bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
+    int func_0015AAF8(int index) const { return (Flags74 >> index) & 1; }
+    int func_0015AAE8(int index) const { return (Flags75 >> index) & 1; }
+    int func_0015AAD8(int index) const { return (Flags76 >> index) & 1; }
+    int func_0015AAC8(int index) const { return (SoundFlags >> index) & 1; }
+    void func_0015AAC0(int count) { Count = count; }
+    void func_0015AA90(int index, float frame) { Frames[index] = frame < 0.0f ? 0.0f : frame; }
+    // Goes to a part of the animation from 0 to 1.
+    void func_0015AA58(int index, float part) { Frames[index] = part * (Animations[index]->Frames->Count - 1); }
+    void func_0015AA48(int index, float weight) { Weights[index] = weight; }
+    void func_0015AA40(int id) { Id = id; }
+    void func_0015AA38(int value) { Unknown68 = value; }
+    void func_0015AA30(int value) { Unknown64 = value; }
+    void func_0015AA28(int value) { Unknown60 = value; }
+    void func_0015AA18() { Unknown60 = -1; }
 
     /* 0x78 */ tSequenceAnim* Animations[3];
     /* 0x84 */ tAnimKey Keys[3];

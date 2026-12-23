@@ -107,6 +107,7 @@ public:
         Second = 0;
         Request = -1;
     }
+    ~tAnimBankEntry() { func_00158AF0(); }
     void func_001586C0(int anim, t4Vector& position);
     float func_00158798(int anim, int mark);
     int func_001587E8(int anim, int index);
