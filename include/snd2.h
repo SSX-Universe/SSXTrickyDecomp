@@ -38,6 +38,7 @@ int func_002D2E50(int stream, int value, int flags); // autovolume: fade to valu
 int func_002D3048(int stream, int value, int flags);
 int SNDpitchmult(int stream, int pitch);
 int func_002D3260(int stream);
+int SNDseqstop(int handle); // stops a MIDI sequence; 0, or -1 when it is not playing (the name is SSX 3's)
 int func_002D3358(int stream);
 int func_002D1200(int stream);
 int func_002D2888(void* opts, int requests, int priority, void* buffer, int size); // creates a stream
