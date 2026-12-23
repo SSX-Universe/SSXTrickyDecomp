@@ -7,6 +7,14 @@
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 
+// Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
+struct tAIUnknownEntry20 {
+    /* 0x0 */ int Unknown0 : 8;
+    /* 0x1 */ int Unknown1 : 8;
+    /* 0x2 */ unsigned int Unknown2 : 8;
+    /* 0x3 */ int Unknown3 : 8;
+};
+
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
@@ -19,7 +27,8 @@ public:
     /* 0x1C */ char Unknown1C;
     /* 0x1D */ unsigned char Unknown1D;
     /* 0x1E */ unsigned char Unknown1E;
-    /* 0x1F */ char Unknown1F[0x19];
+    /* 0x1F */ char Unknown1F;
+    /* 0x20 */ tAIUnknownEntry20 Unknown20[6]; // one per rider
     /* 0x38 */ int Unknown38;
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ int Unknown40;
@@ -79,7 +88,8 @@ class tAIUnknownCoursePart {
 public:
     /* 0x00 */ tAIUnknownCourseEntry Entries[5];
     /* 0x64 */ int Count;
-    /* 0x68 */ char Unknown68[8];
+    /* 0x68 */ char Unknown68[4];
+    /* 0x6C */ int Unknown6C; // the values are times
 };
 class tAIUnknownRecord150 {
 public:
@@ -428,7 +438,8 @@ public:
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
 
-    /* 0x0000 */ char Unknown0000[8];
+    /* 0x0000 */ char Unknown0000[4];
+    /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;
     /* 0x27DC */ tAIUnknownRoster Roster;
     /* 0x30FC */ tAIUnknownTableSlot Slots[4];
