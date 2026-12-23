@@ -1762,7 +1762,20 @@ inline void cPS2GraphicsMan::ComputeNetMatrix()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1730);
+INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+// pos in whole screen pixels from the frame buffer's top left (the GS window is centred on 2048, 2048), with the
+// depth clamped to 24 bits.
+t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
+{
+    ComputeNetMatrix();
+    t4Vector point = ProjectToScreen(pos);
+    point.x() = EA::Math::floatToInt(point.x() - (2048.0f - (FrameWidth >> 1)));
+    point.y() = EA::Math::floatToInt(point.y() - (2048.0f - (FrameHeight >> 1)));
+    point.z() = bracket(0, EA::Math::floatToInt(point.z()), 0xFFFFFF);
+    return point;
+}
+#endif
 
 // Descriptive name: clips the box through the matrix on VU0: 1 when it is outside, else 2 or 0 by the micro code's other result.
 static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matrix& matrix)
@@ -2661,7 +2674,18 @@ INCLUDE_ASM("render/ps2graphicsman", _$_12cLineBuilder);
 
 INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8210);
+INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
+{
+    ComputeNetMatrix();
+    t4Vector point = ScreenNetMatrix * pos;
+    point.w() = 1.0f / point.w();
+    point.x() *= point.w();
+    point.y() *= point.w();
+    return projOutCode(point);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", ComputeNetMatrix__15cPS2GraphicsMan);
 

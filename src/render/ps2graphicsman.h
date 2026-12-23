@@ -408,8 +408,8 @@ public:
     virtual void func_001E2A60(); // slot 74 (signature unknown, declared to keep the vtable order)
     virtual void func_001E2E60(); // slot 75 (signature unknown, declared to keep the vtable order)
     virtual void func_001E3A98(); // slot 76 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E8210(); // slot 77 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1730(); // slot 78 (signature unknown, declared to keep the vtable order)
+    virtual int GetOutCode(const t4Vector& pos); // slot 77: the clip outcode of a world position (SSX 3's name)
+    virtual t4Vector GetScreenCoord(const t4Vector& pos); // slot 78: pos in screen pixels (SSX 3's name)
     virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
     virtual int func_001E1E68(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
