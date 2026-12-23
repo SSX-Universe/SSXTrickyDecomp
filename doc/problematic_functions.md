@@ -207,7 +207,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__8cBXAudioii14eSOUNDDEF_MODE` | `sound/bxaudio` | 90.7% | 23 rows in the virtual base set-up | - |
 | `func_00211098__8cBXAudio` | `sound/bxaudio` | 97.9% | the upper-casing uses one register more; retail sets the loop count 5 in the first constructor call's delay slot | range test, ?:, if/else, int and char locals |
 | `func_001A6D38__FPCcffffRC5tARGBi` | `ui/overlayman` | 87.8% | saved float registers of y and scale swapped; retail does not rotate the outer loop | break in an endless loop (87.8), && condition (85.1) |
-| `func_001C0058__15cResultsOverlay` | `ui/overlayman` | 97.2% | not narrowed down further | first correct version |
+| `func_001C0058__15cResultsOverlay` | `ui/overlayman` | 97.2% | Registers of the two colour temporaries, and the order of the loop's constants (0.5f first). | tARGB for the 1.0, 0.5, 0.0 colour: 94.6%. getRoster(), the style as a maximum: same. |
 | `func_001C0058__17cPopFinishOverlay` | `ui/overlayman` | 91.8% | not narrowed down further | first correct version |
 | `func_001AF950__19cRaceResultsOverlay` | `ui/overlayman` | 85.5% | not narrowed down further | first correct version |
 | `func_001B0188__19cRaceResultsOverlay` | `ui/overlayman` | 87.5% | not narrowed down further | first correct version |
@@ -216,7 +216,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B16F0__19cRaceResultsOverlay` | `ui/overlayman` | 96.7% | Retail forms the address of the roster (0x0032DB6C) again before each of the two tests of its count; ours keeps %hi(D_0032B390) in s6. | getRoster(), a getCount() of the roster. A local pointer to the roster matches, but would be there only for that. |
 | `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 86.6% | not narrowed down further | first correct version |
 | `func_001C0050__20cViewHiScoresOverlayi` | `ui/overlayman` | 93.0% | not narrowed down further | first correct version |
-| `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 96.9% | text argument must be last (95.6 with it) | tested |
+| `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 96.9% | Retail loads the mode through the roster's own address and keeps the table in another register. | The mode through Roster.getMode() gives that load, but 94.8% in all; getRoster(), the mode not kept: no better. |
 | `__21cHiScoreRecordOverlayi` | `ui/overlayman` | 71.8% | retail copies the string into a local array that nothing reads | not reproduced: it would be a dead store |
 | `func_001C0050__21cHiScoreRecordOverlayi` | `ui/overlayman` | 91.4% | not narrowed down further | first correct version |
 | `func_001C0058__21cHiScoreRecordOverlay` | `ui/overlayman` | 98.6% | text last gives 98.6; retail stores 0 then 1 to the text's Unknown20 (an inlined setter), the 0 is left out as a dead store | tested |
