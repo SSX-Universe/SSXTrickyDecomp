@@ -177,7 +177,7 @@ void cFE3DMenu::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026EA98);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot11__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot12__9cFE3DMenu);
 #ifdef SKIP_ASM
@@ -197,9 +197,9 @@ void cFE3DMenu::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026EC40);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t3VectorT1);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026EFD8);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot37__9cFE3DMenuP8t4Vector);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F1F8);
 

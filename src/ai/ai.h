@@ -813,8 +813,6 @@ public:
 extern tAIUnknownRecord D_00332F28[];
 void func_001147F8();
 extern int D_0032DE8C; // the current mode number (0-9)
-extern int D_00337C68;
-extern int D_00337C6C;
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI.

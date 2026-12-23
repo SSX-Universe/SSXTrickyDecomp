@@ -415,7 +415,7 @@ EA SND names: the rule is an EA-game symbol AND the same job. The SND names belo
 - 2FB220 memcmp (exact)
 - 2FB2B4 memcpy (exact)
 - 2FB364 memmove (exact)
-- 2FB468 memset (exact)  [Tricky now: libc__unoptimized_memset]
+- 2FB468 memset (exact)
 - 2FCA28 sprintf (callee)
 - 2FCAA0 sscanf (callee)
 - 2FE9F0 strtol (callee)

@@ -155,9 +155,6 @@ These are near-misses. Read the function's row in `doc/problematic_functions.md`
 
 | Current name | SSX 3 / EA name |
 |---|---|
-| `REAL__CORE__STREAM_*` | `STREAM_*` (create, destroy, queuefile, get, release) |
-| `REAL__CORE__STREAM_cancel` | `STREAM_cancelrequest` |
-| `REAL__CORE__STREAM_state` | `STREAM_isendofstream` (check the size first) |
 | `REAL__CORE__MUTEX_init` | `MUTEX_create` |
 | `REAL__MEM_alloc` / `REAL__MEM_free` | `MEM_alloc` / `_MEM_free` |
 

@@ -20,14 +20,14 @@ int func_0026CEA8(const int* message);
 struct tFE3DUnknown74;
 int func_0026CE08(tFE3DUnknown74* message);
 
-void func_0014EEE8(tARGB* out, const tVec4F* colour); // the asm calls it tARGB::tARGB
+void func_0014EEE8(tARGB* out, const tVec4F* colour); // copies the four floats
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
 void func_001957D8(cUnknown195FF0* text, int a, int b);
 // Draw a line of text at (x, y): 16-bit and 8-bit characters.
 void func_0019D0C0(tFE3DFont* font, const unsigned short* text, float x, float y, float scale);
 void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
-void func_0019D3F0(tFE3DFont* font, const char* text, float scale, float x, float y);
+void func_0019D3F0(tFE3DFont* font, const char* text, float scale, float x, float y, ...); // text is a printf format
 void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
 extern t4Vector D_003D36F0; // white

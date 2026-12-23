@@ -3,6 +3,7 @@
 #include "_Unknown/tu_00203E98.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
+#include "filesys_internal.h"
 #include "realmem.h"
 #include "realstream.h"
 #include "render/ps2graphicsman.h"
@@ -108,7 +109,7 @@ INCLUDE_ASM("_Unknown/tu_00203E98", func_002042A0__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
 void cAIUnknown4838::func_002042A0(const char* path)
 {
-    void* shapes = func_002C8A70(path, 0x10);
+    void* shapes = FILE_loadpack(path, 0x10);
     func_002042E8(shapes);
     REAL__MEM_free(shapes);
 }
@@ -120,7 +121,7 @@ INCLUDE_ASM("_Unknown/tu_00203E98", func_002042E8__14cAIUnknown4838Pv);
 void cAIUnknown4838::func_002042E8(void* shapes)
 {
     for (int i = 0; i < NumTextures; i++) {
-        SHAPE* shape = func_002C2528(shapes, Names[i]);
+        SHAPE* shape = SHAPE_locatez(shapes, Names[i]);
         if (shape) {
             TextureIds[i] = D_00337C58->Unknown724->AddTexture(shape, "plr", GM_TEXTYPE_DYNAMIC);
         }
@@ -132,7 +133,7 @@ INCLUDE_ASM("_Unknown/tu_00203E98", func_002043B0__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
 void cAIUnknown4838::func_002043B0(const char* path)
 {
-    void* shapes = func_002C8A70(path, 0x10);
+    void* shapes = FILE_loadpack(path, 0x10);
     func_002043F8(shapes);
     REAL__MEM_free(shapes);
 }
@@ -146,7 +147,7 @@ void cAIUnknown4838::func_002043F8(void* shapes)
 
     for (int i = 0; i < count; i++) {
         int texture = func_00204588(i);
-        SHAPE* shape = func_002C2528(shapes, Names[i]);
+        SHAPE* shape = SHAPE_locatez(shapes, Names[i]);
         if (shape && texture >= 0) {
             D_00337C58->Unknown724->SetNewTextureData(texture, shape);
         }

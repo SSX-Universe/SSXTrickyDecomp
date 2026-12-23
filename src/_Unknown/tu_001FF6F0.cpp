@@ -38,7 +38,7 @@ cVideoStream::cVideoStream(int width, int height)
     size += width * height / 2;
     size = size < 0x19000 ? 0x19000 : size;
     Unknown88 = REAL__MEM_alloc("buffer", size, 0);
-    Unknown80 = REAL__CORE__STREAM_create(2, 1, 1, Unknown88, 0x19000);
+    Unknown80 = STREAM_create(2, 1, 1, Unknown88, 0x19000);
     Unknown84 = 0;
 }
 #endif
@@ -50,7 +50,7 @@ cVideoStream::~cVideoStream()
     if (Unknown114) {
         Stop();
     }
-    REAL__CORE__STREAM_destroy(Unknown80);
+    STREAM_destroy(Unknown80);
     REAL__MEM_free(Unknown88);
     func_001FF988();
 }
@@ -106,7 +106,7 @@ void cVideoStream::OpenFile(const char* path, int loop, int framesPerSecond)
     Unknown108 = framesPerSecond;
     libc__strcpy_newlib_(Path, path);
     Unknown110 = 0;
-    Unknown84 = REAL__CORE__STREAM_queuefile(Unknown80, Path, 0, 0);
+    Unknown84 = STREAM_queuefile(Unknown80, Path, 0, 0);
     Unknown100 = 0;
     Unknown104 = 0;
 }
@@ -118,7 +118,7 @@ void cVideoStream::Stop()
 {
     if (Unknown114) {
         Unknown114 = 0;
-        REAL__CORE__STREAM_cancel(Unknown80, Unknown84);
+        STREAM_cancelrequest(Unknown80, Unknown84);
     }
 }
 #endif
@@ -128,8 +128,8 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", func_001FFA38__12cVideoStream);
 void cVideoStream::func_001FFA38()
 {
     Stop();
-    REAL__CORE__STREAM_destroy(Unknown80);
-    Unknown80 = REAL__CORE__STREAM_create(2, 1, 1, Unknown88, 0x19000);
+    STREAM_destroy(Unknown80);
+    Unknown80 = STREAM_create(2, 1, 1, Unknown88, 0x19000);
 }
 #endif
 
@@ -145,15 +145,15 @@ void cVideoStream::Update()
     if (Unknown104 - Unknown100 < 60 / Unknown108) {
         return;
     }
-    unsigned char* chunk = REAL__CORE__STREAM_get(Unknown80);
+    unsigned char* chunk = STREAM_get(Unknown80);
     if (chunk) {
         Unknown100 = Unknown104;
         DecompressStreamChunk(chunk + 8);
-        REAL__CORE__STREAM_release(Unknown80, chunk);
+        STREAM_release(Unknown80, chunk);
     }
-    if (REAL__CORE__STREAM_state(Unknown80)) {
+    if (STREAM_isendofstream(Unknown80)) {
         if (Unknown10C) {
-            Unknown84 = REAL__CORE__STREAM_queuefile(Unknown80, Path, 0, 0);
+            Unknown84 = STREAM_queuefile(Unknown80, Path, 0, 0);
         } else {
             Unknown110 = 1;
             Stop();
@@ -192,13 +192,13 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
         pixelSize = width * height * 2;
         imageSize = pixelSize + sizeof(SHAPE);
         size = imageSize;
-        type = func_002C26D8(16);
+        type = SHAPE_type(16);
         break;
     case 2:
         pixelSize = width * height;
         imageSize = pixelSize + sizeof(SHAPE);
         size = imageSize + sizeof(SHAPE) + 0x400;
-        type = func_002C26D8(8);
+        type = SHAPE_type(8);
         break;
     }
 

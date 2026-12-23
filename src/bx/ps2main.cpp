@@ -17,21 +17,21 @@ void cPS2ExecutionMan::init()
 {
     MainThreadId = GetThreadId();
     ThreadParam status;
-    libc__unoptimized_memset(&status, 0, sizeof(status));
+    memset(&status, 0, sizeof(status));
     ReferThreadStatus(MainThreadId, &status);
     MainThreadPriority = status.currentPriority;
 
     SemaParam haltParam;
-    libc__unoptimized_memset(&haltParam, 0, sizeof(haltParam));
+    memset(&haltParam, 0, sizeof(haltParam));
     HaltSema = CreateSema(&haltParam);
     Waiting = 0;
 
     SemaParam sema;
-    libc__unoptimized_memset(&sema, 0, sizeof(sema));
+    memset(&sema, 0, sizeof(sema));
     sema.maxCount = 0x400;
     TimerSema = CreateSema(&sema);
     ThreadParam thread;
-    libc__unoptimized_memset(&thread, 0, sizeof(thread));
+    memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
     thread.entry = _timerThreadFunc;
     thread.stack = TimerStack;

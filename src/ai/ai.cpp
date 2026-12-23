@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
 #include "sound/bxaudio.h"
 
@@ -8,8 +9,8 @@ INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 // 69%, see doc/problematic_functions.md
 void cAI::func_001108F0()
 {
-    D_00337C68 = 1;
-    D_00337C6C = 1;
+    cBxSortObjNode::ObjNodeSortIndex = 1;
+    cBxSortObjNode::ObjNodeNoSortIndex = 1;
     Unknown500 = -1;
     PreviousAIState = AIS_Null;
     PreviousAIStateHandler = 0;

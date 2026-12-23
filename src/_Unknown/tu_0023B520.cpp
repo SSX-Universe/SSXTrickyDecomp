@@ -98,7 +98,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE28__Fv);
 #ifdef SKIP_ASM
 void func_0023BE28()
 {
-    libc__unoptimized_memset(D_00343A58, 0, sizeof(D_00343A58));
+    memset(D_00343A58, 0, sizeof(D_00343A58));
 }
 #endif
 

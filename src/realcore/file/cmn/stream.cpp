@@ -513,7 +513,7 @@ int STREAM_create(int requests, int filters, int taps, void* buffer, int bufferS
     stream->datatail = data;
     stream->dataend = data;
     stream->freereq = stream->request;
-    libc__unoptimized_memset(stream->fname, 0, sizeof(stream->fname));
+    memset(stream->fname, 0, sizeof(stream->fname));
     stream->fhandle = 0;
     for (i = 0; i < requests; i++) {
         REQUESTSTRUCTtag* req = &stream->request[i];

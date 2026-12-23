@@ -3,6 +3,7 @@
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/appman.h"
 #include "main/loadmodules.h"
+#include "filesys_internal.h"
 #include "realmem.h"
 #include "realstream.h"
 #include "render/ps2graphicsman.h"
@@ -30,31 +31,31 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F8C98__14cUnknown1F8C98Pv);
 void cUnknown1F8C98::func_001F8C98(void* shapes)
 {
     SHAPE* shape;
-    shape = func_002C2528(shapes, "gene");
+    shape = SHAPE_locatez(shapes, "gene");
     if (shape) {
         Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "gene", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "trik");
+    shape = SHAPE_locatez(shapes, "trik");
     if (shape) {
         Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "trik", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "cons");
+    shape = SHAPE_locatez(shapes, "cons");
     if (shape) {
         Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "cons", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "fe_1");
+    shape = SHAPE_locatez(shapes, "fe_1");
     if (shape) {
         Unknown15E8[3] = D_00337C58->Unknown724->AddTexture(shape, "fe_1", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "fe_2");
+    shape = SHAPE_locatez(shapes, "fe_2");
     if (shape) {
         Unknown15E8[4] = D_00337C58->Unknown724->AddTexture(shape, "fe_2", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "ps2c");
+    shape = SHAPE_locatez(shapes, "ps2c");
     if (shape) {
         Unknown15E8[5] = D_00337C58->Unknown724->AddTexture(shape, "ps2c", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "dvd1");
+    shape = SHAPE_locatez(shapes, "dvd1");
     if (shape) {
         Unknown15E8[6] = D_00337C58->Unknown724->AddTexture(shape, "dvd1", GM_TEXTYPE_DYNAMIC);
     }
@@ -171,15 +172,15 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9080__14cUnknown1F8C98Pv);
 void cUnknown1F8C98::func_001F9080(void* shapes)
 {
     SHAPE* shape;
-    shape = func_002C2528(shapes, "map1");
+    shape = SHAPE_locatez(shapes, "map1");
     if (shape) {
         Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "map1", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "map4");
+    shape = SHAPE_locatez(shapes, "map4");
     if (shape) {
         Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "map4", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "hud1");
+    shape = SHAPE_locatez(shapes, "hud1");
     if (shape) {
         Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "hud1", GM_TEXTYPE_DYNAMIC);
     }
@@ -331,15 +332,15 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F93C8__14cUnknown1F8C98Pv);
 void cUnknown1F8C98::func_001F93C8(void* shapes)
 {
     SHAPE* shape;
-    shape = func_002C2528(shapes, "loa1");
+    shape = SHAPE_locatez(shapes, "loa1");
     if (shape) {
         Unknown15E8[0] = D_00337C58->Unknown724->AddTexture(shape, "loa1", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "loa2");
+    shape = SHAPE_locatez(shapes, "loa2");
     if (shape) {
         Unknown15E8[1] = D_00337C58->Unknown724->AddTexture(shape, "loa2", GM_TEXTYPE_DYNAMIC);
     }
-    shape = func_002C2528(shapes, "lcon");
+    shape = SHAPE_locatez(shapes, "lcon");
     if (shape) {
         Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "lcon", GM_TEXTYPE_DYNAMIC);
     }
@@ -380,7 +381,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9550__14cUnknown1F8C98Pv);
 void cUnknown1F8C98::func_001F9550(void* shapes)
 {
     for (int i = 0; i < 30; i++) {
-        SHAPE* shape = func_002C2528(shapes, D_00340A20[i].Name);
+        SHAPE* shape = SHAPE_locatez(shapes, D_00340A20[i].Name);
         if (shape) {
             D_00337C58->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Texture, shape);
         }
@@ -412,7 +413,7 @@ void cUnknown1F8C98::func_001F9660(void* shapes)
     int used = 0;
     for (int i = 0; i < 4; i++) {
         int index = 124 + used;
-        SHAPE* shape = func_002C2528(shapes, pictures[i].Name);
+        SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
             D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Texture, shape);
@@ -450,7 +451,7 @@ void cUnknown1F8C98::func_001F9798(void* shapes)
     int used = 0;
     for (int i = 0; i < 19; i++) {
         int index = 124 + used;
-        SHAPE* shape = func_002C2528(shapes, pictures[i].Name);
+        SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
             D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Texture, shape);
@@ -466,7 +467,7 @@ void cUnknown1F8C98::func_001F9970(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, 0x10);
+        void* shapes = FILE_loadpack(entry->Path, 0x10);
         func_001F8C98(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -482,7 +483,7 @@ void cUnknown1F8C98::func_001F99F8(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9080(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -498,7 +499,7 @@ void cUnknown1F8C98::func_001F9A80(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F93C8(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -514,7 +515,7 @@ void cUnknown1F8C98::func_001F9B08(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9550(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -530,7 +531,7 @@ void cUnknown1F8C98::func_001F9B90(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9608(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -546,7 +547,7 @@ void cUnknown1F8C98::func_001F9C18(int file, int async)
 {
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         func_001F9660(shapes);
         REAL__MEM_free(shapes);
     } else {
@@ -563,7 +564,7 @@ void func_001F9CA0(void* pictures, int file, int async)
     cUnknown1F8C98* self = static_cast<cUnknown1F8C98*>(pictures);
     const tUnknown33F3B8* entry = &D_0033F3B8[file];
     if (!async) {
-        void* shapes = func_002C8A70(entry->Path, entry->Flags);
+        void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         self->func_001F9798(shapes);
         REAL__MEM_free(shapes);
     } else {
