@@ -8,6 +8,7 @@
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
 #include "main/memcard.h"
+#include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayrecord.h"
 #include <string.h>
@@ -20,7 +21,6 @@ int func_0026CEA8(const int* message);
 struct tFE3DUnknown74;
 int func_0026CE08(tFE3DUnknown74* message);
 
-void func_0014EEE8(tARGB* out, const tVec4F* colour); // copies the four floats
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
 void func_001957D8(cUnknown195FF0* text, int a, int b);
@@ -53,7 +53,7 @@ void cFE3DIcon::unknownSlot11()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
-    func_0014EEE8(&D_00337FE8, &Unknown60);
+    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     func_001FC178(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
                   Unknown100.Vector.X, Unknown100.Vector.Y);
     graphics->func_001E9458(saved);
@@ -130,7 +130,7 @@ void cFE3DTiledIcon::unknownSlot11()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
-    func_0014EEE8(&D_00337FE8, &Unknown60);
+    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     func_001FC728(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
                   Unknown100.Vector.X, Unknown100.Vector.Y, Unknown120, Unknown124);
     graphics->func_001E9458(saved);
@@ -611,7 +611,7 @@ void cFE3DWSingleLineText::unknownSlot11()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
-    func_0014EEE8(&D_00337FE8, &Unknown60);
+    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     if (Unknown11C) {
         if (Unknown114) {
             func_0019D568(reinterpret_cast<int>(Unknown110), static_cast<const unsigned short*>(Unknown124), Unknown118,
@@ -752,7 +752,7 @@ void cFE3DWColouredText::unknownSlot11()
     graphics->func_001E9458(saved + Unknown70);
     if (Unknown140 > 0) {
         int width;
-        func_0014EEE8(&D_00337FE8, &Unknown130);
+        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
         if (Unknown11C) {
             unsigned short buffer[256];
             func_0017CD30(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
@@ -775,9 +775,9 @@ void cFE3DWColouredText::unknownSlot11()
             width = func_0019DA30(Unknown110, buffer, 0, Unknown118);
         }
         x += width;
-        func_0014EEE8(&D_00337FE8, &Unknown60);
+        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     } else {
-        func_0014EEE8(&D_00337FE8, &Unknown130);
+        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
     }
     if (Unknown11C) {
         const unsigned short* text = static_cast<const unsigned short*>(Unknown124) + Unknown140 + 1;

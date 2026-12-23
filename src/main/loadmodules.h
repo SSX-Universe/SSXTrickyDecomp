@@ -8,6 +8,7 @@
 #include "_Unknown/tu_0023B520.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_001F8C98.h"
 
 class cBXAudio;
 class cPS2GraphicsMan;
@@ -74,18 +75,8 @@ struct tSpinnerSlot {
     }
 };
 
-// The application's object at 0x728. Only the three textures the loading screens draw from are declared.
-class cLoadUnknown728 {
-public:
-    /* 0x0000 */ char Unknown0000[0x15E8];
-    /* 0x15E8 */ int Unknown15E8;
-    /* 0x15EC */ int Unknown15EC;
-    /* 0x15F0 */ int Unknown15F0;
-};
 void func_001F7F28(void* application);
-void func_001F9A80(void* application, int file, int async); // starts loading one of the texture files
 int func_001F9D28(void* application); // whether the textures are loaded
-void func_001F9E90(void* application, int to, int from); // copies one of its 0x1C-byte picture records
 
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
@@ -204,7 +195,7 @@ public:
     void func_00244EE8(float x, float value);
     void func_00244FC8(tSpinnerSlot* slots); // draws the background
 
-    /* 0x004 */ cLoadUnknown728* Unknown04;
+    /* 0x004 */ cUnknown1F8C98* Unknown04;
     /* 0x008 */ int Unknown08;
     /* 0x00C */ cUnknown19C788 Picture0;
     /* 0x048 */ cUnknown19C788 Picture1;
