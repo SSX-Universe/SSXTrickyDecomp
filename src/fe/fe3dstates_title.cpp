@@ -757,7 +757,6 @@ void cFE3DStateVenueSel::func_00274F18()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateVenueSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
@@ -766,7 +765,7 @@ void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
         char to = next->ID;
         int id = next->ID;
         cFE3DCameraCombined* camera = D_00337C58->Unknown734->Unknown50;
-        if ((from < to && from == to - 1) || (to == 0 && from == 9)) {
+        if ((from < to && from == to - 1) || (to == 0 && (unsigned char)from == 9)) {
             camera->func_0026C1A8(id);
         } else {
             camera->func_0026C090(id);

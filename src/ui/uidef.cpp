@@ -204,12 +204,11 @@ void cList::clear()
 
 INCLUDE_ASM("ui/uidef", destroyList__5cList);
 #ifdef SKIP_ASM
-// 92.0%, see doc/problematic_functions.md
 void cList::destroyList()
 {
-    cListNode* next;
     cListNode* node = Start.Next;
-    while ((next = node->Next) != node) {
+    while (node->Next != node) {
+        cListNode* next = node->Next;
         delete node;
         node = next;
     }
@@ -219,16 +218,11 @@ void cList::destroyList()
 
 INCLUDE_ASM("ui/uidef", size__5cList);
 #ifdef SKIP_ASM
-// 73.9%, see doc/problematic_functions.md
 int cList::size()
 {
     int count = 0;
-    cListNode* node = Start.Next;
-    cListNode* next = node->Next;
-    while (next != node) {
+    for (cListNode* node = Start.Next; node->Next != node; node = node->Next) {
         count++;
-        node = next;
-        next = next->Next;
     }
     return count;
 }
@@ -236,29 +230,96 @@ int cList::size()
 
 INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
 #ifdef SKIP_ASM
-// Visits the nodes until one returns a result. The next node is read first, so a node may remove itself.
-// 91.2%, see doc/problematic_functions.md
 void* cList::traverseFlat(cListOperator* pOperator)
 {
     cListNode* node = Start.Next;
-    cListNode* next = node->Next;
-    while (next != node) {
+    while (node->Next != node) {
+        cListNode* next = node->Next;
         void* result = node->traverseFlat(pOperator);
         if (result) {
             return result;
         }
         node = next;
-        next = node->Next;
     }
     return 0;
 }
 #endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot5__10cFE3DThing);
+#ifdef SKIP_ASM
+void cFE3DThing::unknownSlot5()
+{
+    if (Unknown1C == 0) {
+        switch (Unknown20) {
+        case 1:
+        case 2:
+            func_002AC348(Unknown20, Unknown80);
+            break;
+        case 3:
+        case 6:
+            func_002AC348(Unknown20, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+            break;
+        case 4:
+            func_002AC348(Unknown20, t4Vector(1.0f, 1.0f, 1.0f, 0.0f));
+            break;
+        case 5:
+            func_002AC348(Unknown20, reinterpret_cast<const t4Vector&>(Unknown60));
+            break;
+        case 0:
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC348__10cFE3DThingiRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DThing::func_002AC348(int index, const t4Vector& value)
+{
+    switch (index) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+        Unknown40 = value;
+        break;
+    case 5:
+        reinterpret_cast<tVec4F&>(Unknown40) = reinterpret_cast<const tVec4F&>(value);
+        break;
+    default:
+        return;
+    }
+    Unknown1C = 1;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC3B0__10cFE3DThingiRC8t4Vectorii);
+#ifdef SKIP_ASM
+void cFE3DThing::func_002AC3B0(int kind, const t4Vector& target, int duration, int loop)
+{
+    switch (kind) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+        Unknown50 = target;
+        break;
+    case 5:
+        reinterpret_cast<tVec4F&>(Unknown50) = reinterpret_cast<const tVec4F&>(target);
+        break;
+    default:
+        return;
+    }
+    Unknown20 = kind;
+    Unknown28 = duration;
+    Unknown2C = loop;
+    Unknown24 = 0;
+    Unknown30 = 0;
+    Unknown18 = 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot6__10cFE3DThing);
 #ifdef SKIP_ASM
@@ -331,6 +392,11 @@ cFE3DGroup::~cFE3DGroup()
 #endif
 
 INCLUDE_ASM("ui/uidef", __10cFE3DGroup);
+#ifdef SKIP_ASM
+cFE3DGroup::cFE3DGroup()
+{
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", __tf10cFE3DGroup);
 
