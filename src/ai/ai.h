@@ -326,7 +326,7 @@ public:
     void func_00128E20();
     void func_00128E90(const t4Vector& axis, float angle);
     void func_00129008();
-    void func_0012AE18();
+    void func_0012AE18(float value);
     void func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine);
     bool func_0012BA78(const t4Vector& normal, float& angle, float& turn);
     void func_0012BEE0();

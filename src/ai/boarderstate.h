@@ -221,7 +221,7 @@ public:
     /* 0x300 */ int Unknown310;
     /* 0x304 */ char Unknown314[0xC];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
-    /* 0x320 */ char Unknown330[0x10];
+    /* 0x320 */ t4Vector Unknown330;
     /* 0x330 */ float Unknown340;
     /* 0x334 */ float Unknown344;
     /* 0x338 */ float Unknown348; // how far Unknown140 is from the AI path

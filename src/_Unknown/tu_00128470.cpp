@@ -2,6 +2,7 @@
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "math/quat.h"
+#include "math/matrix3.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
@@ -146,8 +147,6 @@ void cBoarder::func_00129500()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129628__8cBoarder);
-
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarder);
 #ifdef SKIP_ASM
 // SSX 3's t4Matrix::setRotation.
 static inline void setRotation(t4Matrix& matrix, const t4Vector& axis, float angle)
@@ -198,13 +197,188 @@ static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
     return bones ? bones->Unknown4 : 0;
 }
 
+// Descriptive name: the turn of a quaternion as a matrix.
+static inline void setRotation(t4Matrix& matrix, const tquat& q)
+{
+    float x2 = q.V.Vector.X + q.V.Vector.X;
+    float y2 = q.V.Vector.Y + q.V.Vector.Y;
+    float z2 = q.V.Vector.Z + q.V.Vector.Z;
+    float xx = q.V.Vector.X * x2;
+    float yy = q.V.Vector.Y * y2;
+    float zz = q.V.Vector.Z * z2;
+    float xy = q.V.Vector.X * y2;
+    float xz = q.V.Vector.X * z2;
+    float yz = q.V.Vector.Y * z2;
+    float wx = q.W * x2;
+    float wy = q.W * y2;
+    float wz = q.W * z2;
+    matrix.Rows[0].Vector.X = 1.0f - yy - zz;
+    matrix.Rows[1].Vector.X = xy - wz;
+    matrix.Rows[2].Vector.X = xz + wy;
+    matrix.Rows[3].Vector.X = 0.0f;
+    matrix.Rows[0].Vector.Y = xy + wz;
+    matrix.Rows[1].Vector.Y = 1.0f - xx - zz;
+    matrix.Rows[2].Vector.Y = yz - wx;
+    matrix.Rows[3].Vector.Y = 0.0f;
+    matrix.Rows[0].Vector.Z = xz - wy;
+    matrix.Rows[1].Vector.Z = yz + wx;
+    matrix.Rows[2].Vector.Z = 1.0f - xx - yy;
+    matrix.Rows[3].Vector.Z = 0.0f;
+    matrix.Rows[0].Vector.W = 0.0f;
+    matrix.Rows[1].Vector.W = 0.0f;
+    matrix.Rows[2].Vector.W = 0.0f;
+    matrix.Rows[3].Vector.W = 1.0f;
+}
+
+// SSX 3's t4Matrix::rotate.
+static inline void rotate(t4Matrix& matrix, const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    setRotation(rotation, axis, angle);
+    matrix *= rotation;
+}
+
+// Descriptive name: replaces the turn of a matrix and leaves its place.
+static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
+{
+    matrix.Rows[0].Vector.X = rotation.M[0][0];
+    matrix.Rows[0].Vector.Y = rotation.M[0][1];
+    matrix.Rows[0].Vector.Z = rotation.M[0][2];
+    matrix.Rows[1].Vector.X = rotation.M[1][0];
+    matrix.Rows[1].Vector.Y = rotation.M[1][1];
+    matrix.Rows[1].Vector.Z = rotation.M[1][2];
+    matrix.Rows[2].Vector.X = rotation.M[2][0];
+    matrix.Rows[2].Vector.Y = rotation.M[2][1];
+    matrix.Rows[2].Vector.Z = rotation.M[2][2];
+}
+
+// Descriptive name: sets one row of a matrix.
+static inline void setRow(t4Matrix& matrix, int row, t4Vector value)
+{
+    t4Vector v = value;
+    matrix.Rows[row] = v;
+}
+
+// Makes the rider's matrix from his rotation and place, places the board and the feet with it, and finds the four
+// corners of the board.
+// 99.9%, see doc/problematic_functions.md
+void cBoarder::func_00129628()
+{
+    setRotation(Unknown4AA0, reinterpret_cast<const tquat&>(Unknown170));
+    t4Matrix& matrix = Unknown4AA0;
+    if (Unknown214.Vector.X != 0.0f && Unknown424 != 3) {
+        if (Unknown420 == 2) {
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 1.13446403f);
+        } else if (Unknown420 == 0) {
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 0.87266463f);
+        } else {
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.Vector.X * 0.87266463f);
+        }
+    }
+    setRow(matrix, 3, Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.Vector.X * Unknown330);
+    if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
+        float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C)->getMiddle().Vector.Z;
+        matrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
+        rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown1D0);
+        rotate(matrix, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown1D4);
+        Unknown4AA0.translate(t4Vector(0.0f, 0.0f, -height, 1.0f));
+    }
+    t4Vector center(Unknown79C.getSkeleton(Unknown79C.Unknown3D3C)->getMiddle(), 1.0f);
+    func_0012AE18(Unknown30C);
+    if (Unknown464->Unknown78) {
+        t4Vector before = Unknown4AA0 * center;
+        rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -Unknown168);
+        t4Vector after = Unknown4AA0 * center;
+        setRow(matrix, 3, getRow(matrix, 3) + before - after);
+    }
+    int sequence = Unknown46C0.func_0015FDD0(0);
+    if ((Unknown428 != 1 || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.func_0015EEC0(0) != 0x10) {
+        t4Vector place = center;
+        if (Unknown424 == 2 || Unknown424 == 4) {
+            place += Unknown2C0 * Unknown1C0 * Unknown464->Unknown60;
+        }
+        t4Vector first;
+        t4Vector second;
+        if (Unknown464->Unknown78) {
+            if (Unknown424 == 2 || Unknown424 == 3) {
+                float sine;
+                float cosine;
+                func_00250C10(Unknown164 * (-0.00785398204f / Unknown464->Unknown60), &sine, &cosine);
+                t4Vector base = Unknown140 - getRow(Unknown4AA0, 3);
+                base = getRow(matrix, 3) + base * Unknown1A0 * Unknown1A0;
+                float width = Unknown464->Unknown60 * 15.0f;
+                float reach = Unknown464->Unknown60 * 60.0f;
+                float lift = Unknown464->Unknown60 * 25.0f;
+                first = base + width * Unknown190 + reach * bracket(-0.8f, cosine, 0.8f) * Unknown180 +
+                        lift * (sine < 0.1f ? 0.1f : sine) * Unknown1A0;
+                second = base - width * Unknown190 - reach * bracket(-0.8f, cosine, 0.8f) * Unknown180 -
+                         lift * (0.1f < sine ? 0.1f : sine) * Unknown1A0;
+                Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+                Unknown79C.func_002083F8(&Unknown4AA0, &first, &second);
+            } else {
+                Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+                Unknown79C.func_002083E8(&Unknown4AA0);
+            }
+            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
+            rotate(bones[4], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown168);
+            t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+            setRow(*board, 3, getRow(*board, 3) - 15.0f * getRow(*board, 1) + 30.0f * getRow(*board, 0));
+        } else {
+            Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+            first = Unknown79C.func_00208398(1, 1, &Unknown4A60);
+            second = Unknown79C.func_00208398(1, 0, &Unknown4A60);
+            Unknown79C.func_002083F8(&Unknown4AA0, &first, &second);
+            t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
+            t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+            set3Matrix(bones[15], as3Matrix(*board) * Unknown3D0);
+            set3Matrix(bones[18], as3Matrix(*board) * Unknown3F4);
+        }
+    } else {
+        Unknown79C.func_002083E8(&Unknown4AA0);
+    }
+    Unknown4AA0.translate(center);
+    const t4Matrix& board = Unknown4A60;
+    t4Vector middle = getRow(Unknown4A60, 3);
+    float front;
+    float back;
+    float half;
+    if (Unknown420 == 0) {
+        front = 96.0936813f;
+        back = 98.0285797f;
+        half = 16.2265091f;
+    } else if (Unknown420 == 1) {
+        front = 84.922966f;
+        back = 84.0726318f;
+        half = 16.2327843f;
+    } else {
+        front = 114.155472f;
+        back = 124.238388f;
+        half = 15.9989929f;
+    }
+    if (Unknown464->Unknown40) {
+        float swap = front;
+        front = back;
+        back = swap;
+    }
+    t4Vector tip = middle + front * Unknown464->Unknown60 * getRow(Unknown4A60, 0);
+    t4Vector tail = middle - back * Unknown464->Unknown60 * getRow(Unknown4A60, 0);
+    t4Vector side = half * Unknown464->Unknown60 * getRow(board, 2);
+    Unknown5760.Rows[0] = tip + side;
+    Unknown5760.Rows[1] = tip - side;
+    Unknown5760.Rows[2] = tail + side;
+    Unknown5760.Rows[3] = tail - side;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarderf);
+#ifdef SKIP_ASM
 // Places the rider's bones, and turns the board to the snow (part of SSX 3's cRider::updateSkeleton).
-// 97.2%, see doc/problematic_functions.md
-void cBoarder::func_0012AE18()
+void cBoarder::func_0012AE18(float)
 {
     Unknown79C.func_002083D8(&Unknown4AA0);
     t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
-    if (Unknown424 == 2) {
+    float align = 1.0f; // SSX 3 makes this a member (BoardAlign), and tests it here too
+    if (align != 0.0f && Unknown424 == 2) {
         t4Vector side;
         side = board->Rows[0];
         t4Vector axis = Unknown2C0 % side;
@@ -258,7 +432,7 @@ static inline void getChange(const tFlight& flight, tFlight& change)
 
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
-// 97.1%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 void cBoarder::func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine)
 {
     Unknown1C4 = 3347.22217f;
