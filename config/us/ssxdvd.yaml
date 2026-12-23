@@ -859,7 +859,7 @@ segments:
       - [0x295b88, .rodata, _Unknown/tu_001F8C98]
       - [0x29b6f8, .rodata, object/splinepathnode]
       - [0x29bed8, .rodata, _Unknown/tu_001FF6F0]
-      - [0x29bfb8, .rodata, _Unknown/tu_002008F8]
+      - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
       - [0x29c0e0, .rodata, _Unknown/tu_002010C8]
       - [0x29ee40, .rodata, _Unknown/tu_00201B50]
       - [0x29f468, .rodata, _Unknown/tu_00203A40]
