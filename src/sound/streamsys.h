@@ -62,6 +62,7 @@ public:
     int func_00229F60(int stream);
     void STREAM_Pause(); // pauses every stream (SSX 3's name)
     void func_00229D98(); // unnamed
+    void func_0022A228(int stream, int volume); // unnamed
     void STREAM_Resume(); // resumes every stream (SSX 3's name)
     float func_00229FC8(int stream);
     void STREAM_Destroy(int stream); // deletes the stream's instance (SSX 3's name)

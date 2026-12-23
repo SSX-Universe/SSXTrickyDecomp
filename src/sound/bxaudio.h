@@ -88,6 +88,7 @@ public:
     int TurboUseCheck(cMonitorInstance* Inst);
     void PauseAudio();
     void ResumeAudio();
+    void BeginWind(); // starts the wind sound under mWindVolume (SSX 3's name)
     void EndWind();
     void HandleWind(cBankMonitorInstance* Inst, float Time); // empty on the PS2
     int Surface(cBoarder* rider);
@@ -220,6 +221,16 @@ public:
     void func_00213F88();
     void func_002141D0();
     void func_00228D10(int value);
+    int func_0020EAF0(int bank, int patch); // plays a bank's patch on volume control 4
+    void func_00211B58();
+    void func_002116D8();
+    void func_00214E60(int flag);
+    void func_00215998(int a, int b, int c, int d);
+    void func_00215C28(int a);
+    void func_00218EB0();
+    void func_0021A210();
+    void func_00233A18();
+    void func_00233E78(cBoarder* rider);
 
     /* 0x382C */ char Unknown382C[0x4];
     /* 0x3830 */ int Unknown3830;
@@ -274,7 +285,8 @@ public:
     /* 0x7420 */ int Unknown7420;
     /* 0x7424 */ int Unknown7424;
     /* 0x7428 */ int Unknown7428;
-    /* 0x742C */ char Unknown742C[0x7434 - 0x742C];
+    /* 0x742C */ int Unknown742C; // sound handles
+    /* 0x7430 */ int Unknown7430;
     /* 0x7434 */ int Unknown7434;
     /* 0x7438 */ int Unknown7438; // a bank handle
     /* 0x743C */ int Unknown743C;
@@ -284,7 +296,7 @@ public:
     /* 0x744C */ int Unknown744C;
     /* 0x7450 */ int Unknown7450;
     /* 0x7454 */ int Unknown7454;
-    /* 0x7458 */ char Unknown7458[0x4];
+    /* 0x7458 */ int Unknown7458; // a sound of bank 5
     /* 0x745C */ tAudioUnknown50 Unknown745C[3][10]; // for HandleGlide, HandleAIGlide and HandleCarve, one per surface type
     /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
     /* 0x7DC0 */ tAudioUnknown7C* Unknown7DC0; // an array of Unknown7DC4 entries

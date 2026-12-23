@@ -10,8 +10,6 @@ class cBankMonitorInstance;
 // Called for each monitored sound bank instance (the SSX 3 decomp's type).
 typedef void (cController::*tSndPlayCallback)(cBankMonitorInstance*, float);
 
-// Frees a block from the memory pool (unnamed).
-
 // The delay effect's settings, one per level (SSX 3's cDelayOpts). Size 0x10.
 struct cDelayOpts {
     /* 0x0 */ int mTime;
@@ -33,8 +31,19 @@ public:
     void OPTS_Position(const void* pos);
     void OPTS_Vol(int vol);
     void OPTS_VolControl(float* control);
-    void OPTS_ExternalVol(int value);
+    void OPTS_ScaleVol(float scale);
+    void OPTS_ScaleVol(int scale);
+    void OPTS_Bend(signed char bend);
+    void OPTS_DelayCount(int count);
+    void OPTS_DelayTime(int time);
+    void OPTS_DelayFeedback(int feedback);
+    void OPTS_StaticPos();
     void OPTS_Viewport(int viewport);
+    void OPTS_LowPassCutOffFrequency(int frequency);
+    void OPTS_Ptr(void* ptr);
+    void OPTS_Callback(tSndPlayCallback callback);
+    void OPTS_ExternalVol(bool external);
+    void OPTS_CloseOnEnd(bool close);
     void OPTS_Close(); // pops a level
     void resetCurrent(); // gives the current level the defaults (shared with OPTS_Open in SSX 3)
 
@@ -42,7 +51,7 @@ public:
     /* 0x20 */ volatile int mInst; // the current level
     /* 0x24 */ SNDPLAYOPTS* mCurrent;
     /* 0x28 */ const void* mPosition[4];
-    /* 0x38 */ int* mPosStatic;
+    /* 0x38 */ bool* mPosStatic;
     /* 0x3C */ int* mBaseVol;
     /* 0x40 */ float** mVolControl;
     /* 0x44 */ tSndPlayCallback mCallback[4];
@@ -51,8 +60,8 @@ public:
     /* 0x6C */ float* mVanish;
     /* 0x70 */ float* mRadius;
     /* 0x74 */ cDelayOpts* mDelay;
-    /* 0x78 */ int* mExternalVol;
-    /* 0x7C */ int* mCloseOnEnd;
+    /* 0x78 */ bool* mExternalVol;
+    /* 0x7C */ bool* mCloseOnEnd;
 };
 
 // Inline, as in retail: no out-of-line copy is called.
@@ -69,22 +78,21 @@ inline void cSndPlayOpts::OPTS_Close()
 inline void cSndPlayOpts::resetCurrent()
 {
     mCurrent[mInst] = mDefault;
-    // The statement order is the one that compiled closest to retail (80% in SFX_Play2D and CROWD_Open).
     mPosition[mInst] = 0;
-    mRadius[mInst] = 0.0f;
+    mPosStatic[mInst] = false;
     mBaseVol[mInst] = mCurrent[mInst].vol;
     mVolControl[mInst] = 0;
     mCallback[mInst] = 0;
+    mPtr[mInst] = 0;
     mViewport[mInst] = 0;
     mVanish[mInst] = 0.0f;
-    mDelay[mInst].mLevel = 50;
-    mPosStatic[mInst] = 0;
+    mRadius[mInst] = 0.0f;
     mDelay[mInst].mCount = 0;
-    mDelay[mInst].mFeedback = 90;
-    mCloseOnEnd[mInst] = 1;
-    mPtr[mInst] = 0;
     mDelay[mInst].mTime = 100;
-    mExternalVol[mInst] = 0;
+    mDelay[mInst].mFeedback = 90;
+    mDelay[mInst].mLevel = 50;
+    mExternalVol[mInst] = false;
+    mCloseOnEnd[mInst] = true;
 }
 
 #define SNDOPTS_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -106,9 +114,66 @@ inline void cSndPlayOpts::OPTS_VolControl(float* control)
     mVolControl[mInst] = control;
 }
 
-inline void cSndPlayOpts::OPTS_ExternalVol(int value)
+inline void cSndPlayOpts::OPTS_ScaleVol(float scale)
 {
-    mExternalVol[mInst] = value;
+    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f);
+    mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
+}
+
+inline void cSndPlayOpts::OPTS_ScaleVol(int scale)
+{
+    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale / 127, 127), 0);
+    mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
+}
+
+inline void cSndPlayOpts::OPTS_Bend(signed char bend)
+{
+    mCurrent[mInst].bend = bend;
+}
+
+inline void cSndPlayOpts::OPTS_DelayCount(int count)
+{
+    mDelay[mInst].mCount = count;
+}
+
+inline void cSndPlayOpts::OPTS_DelayTime(int time)
+{
+    mDelay[mInst].mTime = time;
+}
+
+inline void cSndPlayOpts::OPTS_DelayFeedback(int feedback)
+{
+    mDelay[mInst].mFeedback = feedback;
+}
+
+inline void cSndPlayOpts::OPTS_StaticPos()
+{
+    mPosStatic[mInst] = true;
+}
+
+inline void cSndPlayOpts::OPTS_LowPassCutOffFrequency(int frequency)
+{
+    mCurrent[mInst].lowpasscutoff = SNDOPTS_MAX(SNDOPTS_MIN(frequency, 0xFFFF), 0);
+}
+
+inline void cSndPlayOpts::OPTS_Ptr(void* ptr)
+{
+    mPtr[mInst] = ptr;
+}
+
+inline void cSndPlayOpts::OPTS_Callback(tSndPlayCallback callback)
+{
+    mCallback[mInst] = callback;
+}
+
+inline void cSndPlayOpts::OPTS_ExternalVol(bool external)
+{
+    mExternalVol[mInst] = external;
+}
+
+inline void cSndPlayOpts::OPTS_CloseOnEnd(bool close)
+{
+    mCloseOnEnd[mInst] = close;
 }
 
 inline void cSndPlayOpts::OPTS_Viewport(int viewport)
