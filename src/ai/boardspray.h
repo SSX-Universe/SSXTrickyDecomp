@@ -50,7 +50,11 @@ public:
 struct tBoardSprayParticle1C20 {
     /* 0x00 */ t2Vector Unknown00[4];
     /* 0x20 */ t2Vector Unknown20[4];
-    /* 0x40 */ char Unknown40[0x60];
+    /* 0x40 */ char Unknown40[0x40];
+    /* 0x80 */ tBoarderRenderVector Unknown80; // the colour, alpha first
+    /* 0x90 */ float Unknown90; // where its texture is along the trail
+    /* 0x94 */ char Unknown94[8];
+    /* 0x9C */ int Unknown9C;
 };
 
 class cAIUnknown3E0Part1C20 {
@@ -59,11 +63,13 @@ public:
     void func_0012FED8(); // empties the ring
     void func_0012FEF0(cBoarder* boarder);
     void func_00130B98();
+    // Adds a particle of about this colour.
+    void func_00130960(const tBoarderRenderVector& colour, int arg);
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ char Unknown0008[0x28];
-    /* 0x0030 */ int Unknown0030;
+    /* 0x0030 */ float Unknown0030; // wanders between -0.3 and 0.3
     /* 0x0034 */ char Unknown0034[0x1C];
     /* 0x0050 */ int Unknown0050;
     /* 0x0054 */ int Unknown0054;

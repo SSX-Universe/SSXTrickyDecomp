@@ -343,7 +343,41 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoa
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
+#ifdef SKIP_ASM
+// Descriptive name: moves the colour part of the way to the grey of the same brightness.
+static inline void greyOut(tBoarderRenderVector& colour, float amount)
+{
+    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
+    colour.Values[1] += (average - colour.Values[1]) * amount;
+    colour.Values[2] += (average - colour.Values[2]) * amount;
+    colour.Values[3] += (average - colour.Values[3]) * amount;
+}
+
+// 93%, see doc/problematic_functions.md
+// Adds a particle of about this colour at the start of the trail.
+void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
+{
+    Unknown0030 += frand(-0.13333334f, 0.13333334f);
+    if (Unknown0030 > 0.3f) {
+        Unknown0030 = 0.6f - Unknown0030;
+    }
+    if (Unknown0030 < -0.3f) {
+        Unknown0030 = -0.6f - Unknown0030;
+    }
+    if (Unknown0050 < 75) {
+        Unknown0050++;
+    }
+    Unknown0054 = (Unknown0054 + 74) % 75;
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown80 = colour;
+    particle.Unknown9C = arg;
+    float scroll = Unknown0004 * 0.25f;
+    greyOut(particle.Unknown80, 0.8f);
+    Unknown0004++;
+    particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 
