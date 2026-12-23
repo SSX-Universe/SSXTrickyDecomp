@@ -31,28 +31,6 @@ float func_00250D60(float angle); // the sine
 void func_00250C10(float angle, float* sine, float* cosine);
 t3Vector func_00102F80(const t3Vector& v, float scale);
 
-// Descriptive name: the direction of a vector in the ground plane.
-static inline float getDirection(float x, float y)
-{
-    if (x == 0.0f) {
-        if (y == 0.0f) {
-            return y;
-        }
-        if (y >= 0.0f) {
-            return 1.5707964f;
-        }
-        return -1.5707964f;
-    }
-    float angle = EA::Math::fATan(y / x);
-    if (x < 0.0f) {
-        if (y > 0.0f) {
-            angle += 3.1415927f;
-        } else {
-            angle -= 3.1415927f;
-        }
-    }
-    return angle;
-}
 void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
@@ -219,7 +197,7 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 #ifdef SKIP_ASM
-// 89.79%, see doc/problematic_functions.md
+// 86.8%, see doc/problematic_functions.md
 // Puts the rider at the start of his path and resets him.
 void cBoarder::func_00116AB8()
 {
@@ -248,7 +226,7 @@ void cBoarder::func_00116AB8()
     Unknown428 = 0;
 
     t4Vector direction = Unknown57A4->func_00197738(0.0f);
-    float angle = getDirection(direction.Vector.X, direction.Vector.Y);
+    float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     t4Vector position = t4Vector(Unknown57A4->Start, 1.0f) + func_0011EA00() * direction;
     func_0011CAE8(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
     if (Unknown79C.isLoaded()) {
@@ -417,7 +395,7 @@ void cBoarder::update()
             float x = up * Unknown190;
             t4Vector other = getRow(*matrix, 2);
             float y = other * Unknown180;
-            angle = getDirection(y, x);
+            angle = EA::Math::fATan2(x, y);
         }
         Unknown168 = rateslide(Unknown168, angle, 0.05235988f);
         Unknown294 = rateslide(Unknown294, surface->Unknown1C, 100.0f / 60.0f);
@@ -616,7 +594,7 @@ void cBoarder::func_00118090()
             func_00118830(0);
         }
     }
-    Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
+    Unknown370 = EA::Math::fATan2(Unknown360.Vector.Y - Unknown350.Vector.Y, Unknown360.Vector.X - Unknown350.Vector.X);
 }
 #endif
 
@@ -956,7 +934,7 @@ void cBoarder::func_00119D30(float first, float second, int third)
         }
     }
     Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
-    Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
+    Unknown370 = EA::Math::fATan2(Unknown360.Vector.Y - Unknown350.Vector.Y, Unknown360.Vector.X - Unknown350.Vector.X);
     Unknown3B0.Unknown14 = -1;
     Unknown390.Unknown14 = -1;
     Unknown374 = Unknown57A0->Unknown38 - Unknown57A0->func_00197478(Unknown350, &nearest, &distance, &Unknown3B0);
@@ -1006,7 +984,7 @@ void cBoarder::func_0011A098(const t4Matrix& start)
     offset = start * offset * 300.0f;
     position += offset;
     t4Vector direction = start * t4Vector(0.0f, 1.0f, 0.0f, 0.0f);
-    float angle = getDirection(direction.Vector.X, direction.Vector.Y);
+    float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     func_0011CAE8(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
     if (Unknown38 >= 0) {
         (D_00337C58->Unknown730->Views + Unknown38)->Unknown10->func_00177DB0();
@@ -1123,11 +1101,11 @@ void cBoarder::func_0011A348(tPathEventNode* event)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiRC8t4VectorT2);
+INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderRC8t4VectorT1T1);
 #ifdef SKIP_ASM
-void cBoarder::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
+void cBoarder::func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
-    Unknown5AE0->func_00136E70(arg, a, b);
+    Unknown5AE0->func_00136E70(position, a, b);
 }
 #endif
 
@@ -1869,6 +1847,35 @@ void cBoarder::func_0011DA40()
 }
 #endif
 
+// A quaternion, real part first (PSP name). Its product, setter and rotateto are real functions in retail.
+// Local until the class has a header of its own.
+struct tquat {
+    tquat() {}
+    tquat(float w, float x, float y, float z)
+    {
+        W = w;
+        V.Vector.X = x;
+        V.Vector.Y = y;
+        V.Vector.Z = z;
+    }
+    tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
+    tquat& operator=(const tquat& q)
+    {
+        V = q.V;
+        W = q.W;
+        return *this;
+    }
+    void rotateto(const t4Vector& from, const t4Vector& to); // makes it the turn from one vector to the other (PSP name)
+    inline void prerotate(const t4Vector& axis, float angle); // PSP name
+    inline t4Vector xform(const t4Vector& v) const; // PSP name
+    inline tquat invert() const; // PSP name
+    inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name
+
+    /* 0x0 */ float W;
+    /* 0x4 */ t3Vector V;
+};
+tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
+
 // Descriptive name: the part of v along n. Written in place the function drops to 99.3% (an address kept in a register);
 // func_00132648 has the same helper.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
@@ -1960,7 +1967,7 @@ void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
     } else if (forward * direction < 0.0f) {
         rotation.prerotate(up, 3.1415927f);
     }
-    rotation = multiply(Unknown170.invert(), rotation);
+    rotation = multiply(reinterpret_cast<const tquat&>(Unknown170).invert(), rotation);
     rotation.getAngleAxis(angle, axis);
     if (Unknown420 != 2) {
         float otherAngle;
@@ -1971,7 +1978,7 @@ void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
         } else if (forward * direction > 0.0f) {
             other.prerotate(up, 3.1415927f);
         }
-        other = multiply(Unknown170.invert(), other);
+        other = multiply(reinterpret_cast<const tquat&>(Unknown170).invert(), other);
         other.getAngleAxis(otherAngle, otherAxis);
         if (EA::Math::fAbs(minradian(otherAngle)) < EA::Math::fAbs(minradian(angle))) {
             angle = otherAngle;

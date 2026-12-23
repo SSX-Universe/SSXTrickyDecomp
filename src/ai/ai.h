@@ -565,7 +565,7 @@ public:
     virtual void func_00116AB8();
     virtual void func_00122E50(tComputerInput* input);
     virtual void func_0011A348(tPathEventNode* event);
-    virtual void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
+    virtual void func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     virtual void func_0011A7A0(float value);
     virtual float func_00122E20();
     virtual void func_00122D90(int value);

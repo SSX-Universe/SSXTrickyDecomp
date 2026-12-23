@@ -258,7 +258,7 @@ void cComputer::func_00138BB8(tComputerInput* input)
         func_00139D58(left, right);
         return;
     }
-    float turn = clamp(-Unknown198 * 2.0f, -1.0f, 1.0f);
+    float turn = clamp(-Unknown190.Vector.Z * 2.0f, -1.0f, 1.0f);
     float size = EA::Math::fAbs(turn);
     if (size > 0.1f) {
         input->Air.Unknown5 = static_cast<int>(turn * 31.0f);

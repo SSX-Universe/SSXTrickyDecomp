@@ -551,11 +551,11 @@ bool cPlayer::func_00153220(int type, float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayeriRC8t4VectorT2);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayerRC8t4VectorT1T1);
 #ifdef SKIP_ASM
-void cPlayer::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
+void cPlayer::func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
-    cBoarder::func_0011A798(arg, a, b);
+    cBoarder::func_0011A798(position, a, b);
     if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback()) {
         return;
     }
