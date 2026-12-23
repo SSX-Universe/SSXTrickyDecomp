@@ -110,12 +110,12 @@ void cBoarder::func_00116AB8()
     Unknown108 = 0.0f;
     Unknown2E4 = 0.0f;
     Unknown300 = 0.0f;
-    Unknown1D8 = 0;
-    Unknown284.set(1.0f);
     Unknown304 = 0;
+    Unknown1D8 = 0;
     Unknown29C = 0;
     Unknown384 = 0;
     Unknown388 = 0;
+    Unknown284.set(1.0f);
     func_0011F3B8(0, 0.0f);
     func_0011F3F8(0);
     Unknown46C0.func_0015EE30();
@@ -124,9 +124,9 @@ void cBoarder::func_00116AB8()
     }
     Unknown470.func_00236128(Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0);
     Unknown470.func_00236050(Unknown464->Unknown60);
+    Unknown428 = 0;
     Unknown430.clear();
     Unknown424 = MS_None;
-    Unknown428 = 0;
 
     t4Vector direction = Unknown57A4->func_00197738(0.0f);
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
@@ -158,22 +158,22 @@ void cBoarder::func_00116AB8()
     }
 
     const tAIUnknown24* part = &D_00337C58->Unknown730->Unknown24->Unknown000[1];
+    Unknown290 = 1;
     Unknown1CC = 0;
+    Unknown118 = 0;
     Unknown294 = part->Unknown1C;
     Unknown298 = part->Unknown20;
-    Unknown1B4 = Unknown464->Unknown40;
     Unknown2D0 = Unknown140;
-    Unknown290 = 1;
-    Unknown118 = 0;
+    Unknown1B4 = Unknown464->Unknown40;
     Unknown16C = -1;
     Unknown42C = -1;
     Unknown10C = -1;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     Unknown110 = 0;
     Unknown12C = 1.0f;
     Unknown130 = 0.0f;
     Unknown100 = -1;
     Unknown450 = t3Vector(Unknown140.Vector.X, Unknown140.Vector.Y, Unknown140.Vector.Z);
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
     Unknown134 = 0.0f;
     Unknown138 = 0.0f;
     Unknown13C = 0;
@@ -181,11 +181,11 @@ void cBoarder::func_00116AB8()
     Unknown30C = 0.0f;
     Unknown164 = 0.0f;
     Unknown168 = 0.0f;
-    Unknown418 = -1;
     Unknown374 = Unknown378 = Unknown57A0->Unknown38;
     Unknown350 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Unknown360 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown37C = 0.0f;
+    Unknown360 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown418 = -1;
     if (roster->Unknown31C == 8) {
         for (int i = 0; i < D_00337FB8.NumTrackPaths; i++) {
             cEventPath* path = &D_00337FB8.TrackPaths[i];
