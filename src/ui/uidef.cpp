@@ -755,28 +755,6 @@ cFE3DThing::~cFE3DThing()
 #endif
 
 INCLUDE_ASM("ui/uidef", __10cFE3DThing);
-#ifdef SKIP_ASM
-// 22%, see doc/problematic_functions.md
-cFE3DThing::cFE3DThing()
-    : Unknown40(0.0f, 0.0f, 0.0f, 0.0f),
-      Unknown50(0.0f, 0.0f, 0.0f, 0.0f),
-      Unknown60(1.0f, 1.0f, 1.0f, 1.0f)
-{
-    Unknown10 = 0;
-    Unknown14 = 1;
-    Unknown18 = 0;
-    Unknown1C = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
-    Unknown28 = 1;
-    Unknown2C = 0;
-    Unknown30 = 0;
-    Unknown70 = 0;
-    Unknown74 = 0;
-    Unknown80 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Unknown90 = t3Vector(0.0f, 0.0f, 0.0f);
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __tf10cFE3DThing);
 

@@ -152,8 +152,8 @@ public:
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30;
     /* 0x34 */ int Unknown34[3];
-    /* 0x40 */ tVec4F Unknown40;
-    /* 0x50 */ tVec4F Unknown50;
+    /* 0x40 */ t4Vector Unknown40;
+    /* 0x50 */ t4Vector Unknown50;
     /* 0x60 */ tVec4F Unknown60;
     /* 0x70 */ int Unknown70;
     /* 0x74 */ int Unknown74;
@@ -162,6 +162,26 @@ public:
     /* 0x90 */ t3Vector Unknown90;
     /* 0x9C */ int Unknown9C;
 };
+
+inline cFE3DThing::cFE3DThing()
+    : Unknown10(0),
+      Unknown14(1),
+      Unknown18(0),
+      Unknown1C(0),
+      Unknown20(0),
+      Unknown24(0),
+      Unknown28(1),
+      Unknown2C(0),
+      Unknown30(0),
+      Unknown40(0.0f, 0.0f, 0.0f, 0.0f),
+      Unknown50(0.0f, 0.0f, 0.0f, 0.0f),
+      Unknown60(1.0f, 1.0f, 1.0f, 1.0f),
+      Unknown70(0),
+      Unknown74(0)
+{
+    Unknown80 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown90 = t3Vector(0.0f, 0.0f, 0.0f);
+}
 
 // The operators the front end runs over its things. Each calls one virtual slot of cFE3DThing on every node.
 class cListFE3DUpdateOp : public cListOperator {
