@@ -450,7 +450,6 @@ void cAsyncBigFile::func_0023C818(int index, void* dest)
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C8D0__13cAsyncBigFilei);
 #ifdef SKIP_ASM
 // Drops a reference; the last one cancels the request and frees its data.
-// 96.3%, see doc/problematic_functions.md
 void cAsyncBigFile::func_0023C8D0(int index)
 {
     if (--D_00343A58[index].RefCount <= 0) {

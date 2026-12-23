@@ -68,7 +68,6 @@ void cVideoStream::Init()
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", DecompressStreamChunk__12cVideoStreamPUc);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cVideoStream::DecompressStreamChunk(unsigned char* data)
 {
     data[0] = 0x60;

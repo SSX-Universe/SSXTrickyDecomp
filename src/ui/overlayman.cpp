@@ -2586,7 +2586,6 @@ cRaceResultsOverlay::cRaceResultsOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001C0050(int arg)
 {
     cSaveOverlay::func_001C0050(arg);

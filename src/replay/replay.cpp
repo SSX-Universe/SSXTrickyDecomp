@@ -1446,7 +1446,6 @@ bool cReplayCache::addControlCmd(const tControlCmd& cmd)
 
 INCLUDE_ASM("replay/replay", getControlCmd__12cReplayCacheR11tControlCmd);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 bool cReplayCache::getControlCmd(tControlCmd& cmd)
 {
     MEM_fill(&cmd, 0, 4);

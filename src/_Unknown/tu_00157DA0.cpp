@@ -690,7 +690,6 @@ cBoarderSequence::cBoarderSequence()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159B50__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159B50()
 {
     MEM_fill(Animations, 0, sizeof(Animations));

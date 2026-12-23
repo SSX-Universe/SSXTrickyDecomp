@@ -10,8 +10,8 @@
 extern "C" {
 #endif
 
-// PATH library start-up calls (unnamed): a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook
-// slot.
+// Start-up calls: a 100 Hz callback, and the C library's printf (0x002FB578), which goes in the PATH library's
+// print-hook slot.
 void SNDSYS_add100hzclient(void (*callback)(void));
 int printf(const char* format, ...);
 

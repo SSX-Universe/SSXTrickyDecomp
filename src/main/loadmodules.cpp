@@ -135,7 +135,6 @@ void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
 
 INCLUDE_ASM("main/loadmodules", func_00244330__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cFlakeSpinnerLoad::func_00244330()
 {
     if (Unknown164) {
