@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/aiworld.h"
+#include "math/eamath.h"
 
 extern float D_003BC090[3];
 extern float D_003BC080[3];
@@ -60,11 +61,12 @@ void func_00115FE8(cAIWorld* world)
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
+// 47.2%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
     cAIUnknownRefTable* table = D_00346488.Table;
-    int x = static_cast<int>((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int y = static_cast<int>((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
+    int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
+    int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
     int maxX = 0;
     int maxY = 0;
     int minX = 0x7FFFFFFF;
@@ -151,7 +153,7 @@ void cAIWorld::func_001163A0()
 
 INCLUDE_ASM("ai/aiworld", func_00116420__8cAIWorldi);
 #ifdef SKIP_ASM
-// 75%, see doc/problematic_functions.md
+// 75.3%, see doc/problematic_functions.md
 void cAIWorld::func_00116420(int id)
 {
     void* object;
@@ -225,7 +227,7 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/aiworld", func_001165C8__Fv);
 #ifdef SKIP_ASM
-// 79%, see doc/problematic_functions.md
+// 78.9%, see doc/problematic_functions.md
 void func_001165C8()
 {
     D_003BC090[2] = 0.002f;

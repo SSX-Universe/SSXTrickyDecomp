@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
+#include "math/eamath.h"
 #include "ui/overlayman.h"
 #include "sound/icepick/worldtriggermanager.h"
 
@@ -255,7 +256,6 @@ void cCountdownHandler::OnGainState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnUpdate__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
-// 91.9%, see doc/problematic_functions.md
 void cCountdownHandler::OnUpdate(cAI& ai)
 {
     ai.Unknown08 = ai.Unknown08 + 2.0f;
@@ -272,7 +272,7 @@ void cCountdownHandler::OnUpdate(cAI& ai)
     } else {
         cReplay* net = D_00337C58->Unknown730->Unknown40;
         if (!net || !net->isPlayback()) {
-            if (static_cast<int>(ai.Unknown08) % 60 == 0) {
+            if (EA::Math::floatToInt(ai.Unknown08) % 60 == 0) {
                 D_00343050->func_00216930();
             }
         }
@@ -295,7 +295,7 @@ static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
     return &table->Roster;
 }
 
-// 76.8%, see doc/problematic_functions.md
+// 92.4%, see doc/problematic_functions.md
 void cRaceHandler::OnGainState(cAI& ai)
 {
     int i;
@@ -495,6 +495,7 @@ static inline int countEntries(const tAIUnknown335400* entries, int size)
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
+// 97.7%, see doc/problematic_functions.md
 void cEndRaceHandler::OnGainState(cAI& ai)
 {
     func_00115A30(ai);
@@ -603,6 +604,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
 void cEndRaceHandler::OnUpdate(cAI& ai)
 {
     ai.Unknown08 += 1.0f / 60.0f;
@@ -801,7 +803,7 @@ extern float D_003BBF90[3];
 extern float D_003BBF80[3];
 extern float D_003BBF70[3];
 
-// 40%, see doc/problematic_functions.md
+// 40.5%, see doc/problematic_functions.md
 void func_00114948()
 {
     D_003BBFE0[2] = 0.0f;

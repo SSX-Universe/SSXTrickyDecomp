@@ -30,7 +30,7 @@ static inline float getDirection(float x, float y)
 
 INCLUDE_ASM("_Unknown/tu_001055F0", func_001055F0__15cPrewindControl);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
+// 94.8%, see doc/problematic_functions.md
 // Starts the animation for the direction of the prewind, one column for each value of Unknown1DC.
 void cPrewindControl::func_001055F0()
 {

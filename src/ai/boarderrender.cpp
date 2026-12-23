@@ -213,6 +213,7 @@ INCLUDE_ASM("ai/boarderrender", func_00133C20);
 
 INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
 #ifdef SKIP_ASM
+// 99.0%, see doc/problematic_functions.md
 cAIUnknown3E8::cAIUnknown3E8()
 {
     Unknown000[0] = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
@@ -308,6 +309,7 @@ void cAIUnknown3E0::func_00135268(cBoarder* boarder)
 
 INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 #ifdef SKIP_ASM
+// 98.6%, see doc/problematic_functions.md
 cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC220);
@@ -429,7 +431,6 @@ INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRender
 
 INCLUDE_ASM("ai/boarderrender", func_00136E38__14cBoarderRenderP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
-// 68.2%, see doc/problematic_functions.md
 void cBoarderRender::func_00136E38(tBoarderRenderMatrix* out)
 {
     out->Row0.t4vect::operator=(Unknown5760.Rows[0]);

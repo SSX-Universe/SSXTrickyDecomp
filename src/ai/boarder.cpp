@@ -206,7 +206,7 @@ float cBoarder::func_001170D0()
 
 INCLUDE_ASM("ai/boarder", func_00117170__8cBoarder);
 #ifdef SKIP_ASM
-// 0%, see doc/problematic_functions.md
+// 0.0%, see doc/problematic_functions.md
 void cBoarder::func_00117170()
 {
     Unknown46C0.Unknown24 = this;
@@ -320,6 +320,7 @@ void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 
 INCLUDE_ASM("ai/boarder", func_00118090__8cBoarder);
 #ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
 void cBoarder::func_00118090()
 {
     Unknown340 = Unknown344;
@@ -428,13 +429,12 @@ void cBoarder::func_00119BE0(float first, float second)
 
 INCLUDE_ASM("ai/boarder", func_00119C90__8cBoarderffi);
 #ifdef SKIP_ASM
-// 94.9%, see doc/problematic_functions.md
 void cBoarder::func_00119C90(float first, float second, int third)
 {
     if (Unknown418 < 0 && func_00196858(Unknown57A4, Unknown344)) {
-        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
-        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
         Unknown5AE0->cResetWaitControlState::Unknown14 = third;
+        Unknown5AE0->cResetWaitControlState::Unknown10 = first;
+        Unknown5AE0->cResetWaitControlState::Unknown0C = second;
         func_0011F610(4);
         func_0011F608(0x16);
     }
@@ -443,6 +443,7 @@ void cBoarder::func_00119C90(float first, float second, int third)
 
 INCLUDE_ASM("ai/boarder", func_00119D30__8cBoarderffi);
 #ifdef SKIP_ASM
+// 98.4%, see doc/problematic_functions.md
 void cBoarder::func_00119D30(float first, float second, int third)
 {
     t4Vector position;
@@ -507,6 +508,7 @@ static inline int isEventOver(int previous, int current, int type)
 
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
 #ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
 void cBoarder::func_0011A348(tPathEventNode* event)
 {
     if (isEventNew(Unknown384, Unknown388, event->Type)) {
@@ -759,7 +761,6 @@ void cBoarder::func_0011B018(float value)
 
 INCLUDE_ASM("ai/boarder", func_0011B1F8__8cBoarder);
 #ifdef SKIP_ASM
-// 100.0%, see doc/problematic_functions.md
 void cBoarder::func_0011B1F8()
 {
     if (Unknown424 == 1 && Unknown24 > 0.0f && Unknown24 <= 1.0f / 60.0f) {
@@ -771,8 +772,8 @@ void cBoarder::func_0011B1F8()
         }
     }
     if (func_0011F430()) {
-        Unknown24 = 1.0f;
         Unknown1C = 1.0f;
+        Unknown24 = 1.0f;
     } else if (Unknown418 < 0 && Unknown1C != 0.0f) {
         Unknown1C -= (Unknown464->Unknown1B * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
         if (Unknown1C < 0.0f) {
@@ -784,6 +785,7 @@ void cBoarder::func_0011B1F8()
 
 INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
 #ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
 cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, 0x3EF)
 {
     Unknown5AE0 = this;
@@ -1218,12 +1220,12 @@ int cBoarder::func_0011D3D8()
 
 INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 #ifdef SKIP_ASM
-// 44.9%, see doc/problematic_functions.md
+// 65.5%, see doc/problematic_functions.md
 void cBoarder::func_0011D438()
 {
     cAIUnknownRefTable* table = D_00346488.Table;
-    int x = (int)((Unknown140.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
-    int y = (int)((Unknown140.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
+    int x = EA::Math::floatToInt((Unknown140.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
+    int y = EA::Math::floatToInt((Unknown140.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
     x = x < 0 ? 0 : x <? table->Unknown2C - 1;
     y = y < 0 ? 0 : y <? D_00346488.Table->Unknown30 - 1;
     Unknown16C = y * D_00346488.Table->Unknown2C + x;
@@ -1781,6 +1783,7 @@ INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
 #ifdef SKIP_ASM
+// 99.4%, see doc/problematic_functions.md
 cBoarderHandler::~cBoarderHandler()
 {
 }

@@ -6,11 +6,12 @@
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
+// 99.5%, see doc/problematic_functions.md
 void cAI::func_001108F0()
 {
     cBxSortObjNode::ObjNodeSortIndex = 1;
     cBxSortObjNode::ObjNodeNoSortIndex = 1;
+    Unknown4FC = -1;
     Unknown500 = -1;
     PreviousAIState = AIS_Null;
     PreviousAIStateHandler = 0;
@@ -20,7 +21,6 @@ void cAI::func_001108F0()
     UnknownDC = 0;
     UnknownE0 = 0;
     Unknown4F8 = 0;
-    Unknown4FC = -1;
     for (int i = 3; i >= 0; i--) {
         Unknown6C[i] = 0;
     }
@@ -68,6 +68,7 @@ void cAI::func_00110A40()
 
 INCLUDE_ASM("ai/ai", func_00110AB8__3cAI);
 #ifdef SKIP_ASM
+// 95.2%, see doc/problematic_functions.md
 int cAI::func_00110AB8()
 {
     int pressed = 0;
@@ -158,6 +159,7 @@ static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
     return &table->Roster;
 }
 
+// 99.5%, see doc/problematic_functions.md
 void cAI::func_00111108(int load, int restart)
 {
     D_00337C58->Unknown730->Unknown38->func_001A7758();
@@ -319,6 +321,7 @@ INCLUDE_ASM("ai/ai", func_00111820__3cAIi);
 
 INCLUDE_ASM("ai/ai", func_00112550__3cAI);
 #ifdef SKIP_ASM
+// 55.7%, see doc/problematic_functions.md
 // Reported 55.7% only because retail splits the case bodies (0x112588, 0x112594) into their own symbols, see
 // doc/problematic_functions.md. Passes the name of the game mode the current mode number (D_0032DE8C) belongs to.
 void cAI::func_00112550()
