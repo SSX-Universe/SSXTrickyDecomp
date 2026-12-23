@@ -232,11 +232,11 @@ void cLessonMan::func_0014D7D0()
     gBucketMan.purgeBucket(13);
     gBucketMan.purgeBucket(4);
     D_00337C58->Unknown730->Unknown38->func_001A7860(12, 0);
-    D_00337C58->Unknown730->UnknownA0->func_00173A98();
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00173A98();
     func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown5AE0);
     func_00115DC0(D_00337C58->Unknown730->Unknown14);
     D_00337C58->Unknown730->LessonMan->func_0014D898();
-    D_00337C58->Unknown730->UnknownA0->func_00177DB0();
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00177DB0();
     func_00174C48();
 }
 #endif
@@ -353,7 +353,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnUpdate(cLessonMan& man)
 {
-    if (!D_00337C58->Unknown730->UnknownA0->func_00175E50()) {
+    if (!D_00337C58->Unknown730->Views[0].Unknown10->func_00175E50()) {
         man.func_0014BAA8(kLessonStateWait);
     }
 }
@@ -432,7 +432,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.func_0014BAA8(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(func_00157978(&D_00337C58->Unknown730->UnknownA4->Unknown5820))) {
+    if (func_002FD260(func_00157978(&D_00337C58->Unknown730->Views[0].Unknown14->Unknown5820))) {
         man.Unknown64 = 1;
     }
 }

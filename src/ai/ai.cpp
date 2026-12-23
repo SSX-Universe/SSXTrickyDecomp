@@ -60,8 +60,8 @@ INCLUDE_ASM("ai/ai", func_00110A40__Fv);
 void func_00110A40()
 {
     const char* list = func_00169BB8(D_0032EDC0);
-    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
-    D_00337C58->Unknown730->UnknownA0->func_00175DE0(list, 1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0(list, 1);
     func_001FF2B0(D_00337C58->Unknown72C, 1.0f);
 }
 #endif

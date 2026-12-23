@@ -163,8 +163,8 @@ void cEndRaceHandler::func_00113BF0(cAI& ai)
 {
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = 0xB;
-    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
-    D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
 }
 #endif
 
@@ -176,8 +176,8 @@ void cEndRaceHandler::func_00113C60(cAI& ai)
     D_0032B390.func_00161840();
     D_0032B390.func_00163980();
     func_00180B58(D_00337C58->Unknown730);
-    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
-    D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
 }
 #endif
 
@@ -187,8 +187,8 @@ void cEndRaceHandler::func_00113CE8(cAI& ai)
 {
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = 0xC;
-    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
-    D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
 }
 #endif
 
@@ -198,8 +198,8 @@ void cEndRaceHandler::func_00113D58(cAI& ai)
 {
     Unknown04 = 0xE;
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
-    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
-    D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
     D_0032B390.func_00163AB0();
     if (D_0032B390.Unknown3260 == 4) {
         func_00180B58(D_00337C58->Unknown730);

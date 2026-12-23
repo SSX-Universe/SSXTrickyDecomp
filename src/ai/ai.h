@@ -2,6 +2,7 @@
 #define AI_AI_H
 
 #include "math/vector.h"
+#include "math/matrix.h"
 
 class cPS2GraphicsMan;
 
@@ -469,17 +470,64 @@ public:
     /* 0x60 */ float Unknown60;
     /* 0x64 */ float Unknown64;
 };
-// A record of the 0x730 object, stride 0x80, starting at 0xB0; the node classes read the first quadword.
+// The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
+// The terrain and camera routines take the view starting 0x20 bytes into that record.
 class cAIUnknownView {
 public:
     /* 0x00 */ t4vect Position;
-    /* 0x10 */ char Unknown10[0x70];
+    /* 0x10 */ t4Matrix Matrix;
+    /* 0x50 */ float Unknown50;
+    /* 0x54 */ float Unknown54;
+    /* 0x58 */ float Unknown58;
+    /* 0x5C */ char Unknown5C[4];
 };
+
+struct tGameView {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ cAIUnknownA0* Unknown10;
+    /* 0x14 */ cLessonUnknownA4* Unknown14;
+    /* 0x18 */ char Unknown18[8];
+    /* 0x20 */ cAIUnknownView View;
+};
+
 class cAIUnknown730 {
 public:
     cBoarder* func_001814A8(int index);
+    int func_00181B68();
+    t4Matrix* func_00181B70(int index);
+    t4Matrix* func_00181C08();
+    t4Matrix* func_00181C20(int index);
+    cAIUnknownA0* func_00181C30();
+    cAIUnknownA0* func_00181C48(int index);
+    float func_00181C58();
+    float func_00181C70(int index);
+    void func_00181C80(float value);
+    float func_00181C98();
+    float func_00181CB0();
+    cAIUnknownView* func_00181CC8();
+    cAIUnknownView* func_00181CE0(int index);
+    void func_00181CF0(int value);
+    int func_00181CF8();
+    cLessonUnknownA4* func_00181D00(int index);
+    cLessonUnknownA4* func_00181D10();
+    tGameView* func_00181D28();
+    tGameView* func_00181D40(int index);
+    void func_00181D60();
+    int func_00181D70();
+    int func_00181D78();
+    int func_00181D80();
+    int func_00181D90();
+    void func_00181DA0();
+    void func_00181DA8();
+    int func_00181DB8();
+    float func_00181DC0();
+    int func_00181DC8();
+    void func_00181DD0(int value);
+    int func_00181DD8();
+    int func_00181DE0();
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // the course's index
     /* 0x14 */ cAIWorld* Unknown14;
     /* 0x18 */ char Unknown18[4];
@@ -492,17 +540,23 @@ public:
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ cReplay* Unknown40; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
-    /* 0x48 */ char Unknown48[0xC];
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ char Unknown50[4];
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ char Unknown58[0x48];
-    /* 0xA0 */ cAIUnknownA0* UnknownA0;
-    /* 0xA4 */ cLessonUnknownA4* UnknownA4;
-    /* 0xA8 */ char UnknownA8[8];
-    /* 0xB0 */ cAIUnknownView Views[1]; // more than one; the count isn't known
-    /* 0x130 */ char Unknown130[0x160];
-    /* 0x290 */ int CurrentView; // index into Views
-    /* 0x294 */ char Unknown294[4];
+    /* 0x58 */ char Unknown58[0x10];
+    /* 0x68 */ int Unknown68;
+    /* 0x6C */ char Unknown6C[8];
+    /* 0x74 */ int Unknown74;
+    /* 0x78 */ float Unknown78;
+    /* 0x7C */ char Unknown7C[8];
+    /* 0x84 */ int Unknown84;
+    /* 0x88 */ char Unknown88[8];
+    /* 0x90 */ tGameView Views[4];
+    /* 0x290 */ int CurrentView;
+    /* 0x294 */ int Unknown294;
     /* 0x298 */ int Unknown298;
+    /* 0x29C */ int Unknown29C;
 };
 
 // A game object the AI clears when it is destroyed (unnamed; the global D_003211A8, about 0x2D00 bytes: a table
