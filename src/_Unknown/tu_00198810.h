@@ -1,9 +1,6 @@
 #ifndef UNKNOWN_TU_00198810_H
 #define UNKNOWN_TU_00198810_H
 
-// Inline functions have out-of-line copies in this unit (#pragma implementation in the .cpp).
-#pragma interface
-
 #include "replay/recordheader.h"
 #include "common.h"
 #include "object/broadphasebox.h"
@@ -85,22 +82,20 @@ public:
     virtual void loseFocus();
     virtual void cacheFrame();
     virtual void func_00199320(const t4Matrix* transform, int flag);
-    // Descriptive name: Returns the number of frames.
-    virtual int getFrameCount();
     t4Matrix* func_001998D0(int index);
     void func_00199CC8(const t4Vector& center, const t3Vector& value);
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual tAnimObjectBounds* getBounds();
-    virtual int func_0013B7B0(); // whether it has bounds
+    virtual int func_0013B7B0() { return Bounds != 0; } // whether it has bounds
     // Descriptive name: takes the place and rotation a spline path gives its instance.
-    virtual void setPosition(const t4Vector& center, const t3Vector& value);
-    // Whether the instance is in view.
-    bool func_0019AA18()
+    virtual void setPosition(const t4Vector& center, const t3Vector& value)
     {
-        t4Vector min(Instance->m_fvMin, 1.0f);
-        t4Vector max(Instance->m_fvMax, 1.0f);
-        return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+        func_00199CC8(center, value);
     }
+    // Descriptive name: Returns the number of frames.
+    virtual int getFrameCount() { return FrameCount; }
+    // Whether the instance is in view.
+    bool func_0019AA18();
     void func_0019AAB0(); // makes the frames of the meshes that have an animation
     virtual void func_0013B760(); // makes the bounds
 
@@ -113,7 +108,7 @@ class cAnimDeltaNode : public cAnimObjectNode {
 public:
     cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
     cAnimDeltaNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimDeltaNode();
+    virtual ~cAnimDeltaNode() {}
     virtual void update();
     virtual void signal(int signal, float arg);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -159,7 +154,7 @@ class cAnimTexFlipNode : private cAnimTexFlipNodeState, public cAnimObjectNode {
 public:
     cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
     cAnimTexFlipNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimTexFlipNode();
+    virtual ~cAnimTexFlipNode() {}
     virtual void update();
     virtual void render();
     virtual void func_00199320(const t4Matrix* transform, int flag);
