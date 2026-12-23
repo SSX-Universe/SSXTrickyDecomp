@@ -5,6 +5,13 @@
 #include "sound/sndplayopts.h"
 
 INCLUDE_ASM("sound/ps2soundman", func_00225FA0);
+#ifdef SKIP_ASM
+// The sound library's message callback: does nothing.
+int func_00225FA0()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/ps2soundman", __16cPS2SoundManager);
 #ifdef SKIP_ASM
