@@ -19,9 +19,9 @@ INCLUDE_ASM("sound/ps2soundman", Init__16cPS2SoundManager14eSOUNDDEF_MODE);
 void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
 {
     mSoundHeap = new ("mSoundHeap", 0) char[0x32000];
-    func_002D0548();
+    SNDSYS_vectortoreal();
     SetMode(mode);
-    func_002D0260(mSoundHeap, 0x32000, 0x21);
+    SNDSYSI_init(mSoundHeap, 0x32000, 0x21);
     mUnusedHead = 31;
     mFreedHead = -1;
     for (int i = 31; i >= 0; i--) {
@@ -34,7 +34,7 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
     }
     mLoadLimited = 0;
     int base = 0;
-    int size = func_002D0AA0(&base);
+    int size = SNDmemlargest(&base);
     mMainMemHighAddr = base + size;
 }
 #endif
@@ -45,7 +45,7 @@ INCLUDE_ASM("sound/ps2soundman", SetMode__16cPS2SoundManager14eSOUNDDEF_MODE);
 eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
 {
     SNDSYSOPTS options;
-    func_002CFEB0(&options);
+    SNDSYS_getopts(&options);
     options.vec.abortmsg = func_00225FA0;
     options.set.outputrate = 36000;
     options.set.loadiopmodules = 0;
@@ -104,7 +104,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         mMode = 1;
         break;
     }
-    func_002D0080(&options);
+    SNDSYS_setopts(&options);
     return keSOUNDMANAGER_SETMODE_SUCCESS;
 }
 #endif
@@ -113,8 +113,8 @@ INCLUDE_ASM("sound/ps2soundman", Shutdown__16cPS2SoundManager);
 #ifdef SKIP_ASM
 void cPS2SoundManager::Shutdown()
 {
-    func_002D0A80(-1, -1);
-    func_002D0430();
+    SNDmemlimits(-1, -1);
+    SNDSYS_restore();
     if (mSoundHeap) {
         delete[] mSoundHeap;
     }
@@ -172,7 +172,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
     }
 
     int address = 0;
-    if (func_002D0AA0(&address) < size) {
+    if (SNDmemlargest(&address) < size) {
         return -1;
     }
     if (mLoadLimited) {
@@ -186,7 +186,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
     block->lowAddr = end - size;
     block->state = 2;
     mMainMemHighAddr -= size;
-    func_002D0A80(-1, mMainMemHighAddr);
+    SNDmemlimits(-1, mMainMemHighAddr);
     return block->mId;
 }
 #endif
@@ -247,7 +247,7 @@ void cPS2SoundManager::SetSoundMemLoadLimits(int soundMemHandle)
 {
     mLoadLimited = 1;
     tSoundBlock* block = &mBlocks[soundMemHandle];
-    func_002D0A80(block->lowAddr, block->highAddr);
+    SNDmemlimits(block->lowAddr, block->highAddr);
 }
 #endif
 
@@ -255,7 +255,7 @@ INCLUDE_ASM("sound/ps2soundman", RestoreSoundMemLoadLimits__16cPS2SoundManager);
 #ifdef SKIP_ASM
 void cPS2SoundManager::RestoreSoundMemLoadLimits()
 {
-    func_002D0A80(-1, mMainMemHighAddr);
+    SNDmemlimits(-1, mMainMemHighAddr);
     mLoadLimited = 0;
 }
 #endif

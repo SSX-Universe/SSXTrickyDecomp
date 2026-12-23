@@ -43,31 +43,30 @@ struct SNDSTREAMSTATUS {
     /* 0x8 */ int timebuffered;
 };
 
-void func_002CFEB0(struct SNDSYSOPTS* options); // fills options with the library's current settings
-void func_002D0080(struct SNDSYSOPTS* options); // applies options
+int SNDSYS_getopts(struct SNDSYSOPTS* options); // fills options with the library's current settings
+int SNDSYS_setopts(struct SNDSYSOPTS* options); // applies options
 void SNDSYS_linkdtsencoder(void);                       // links in the DTS encoder
-void func_00225FA0(void);                       // the library's callback (game code, unnamed)
+void func_00225FA0(char* msg);                  // the library's abort callback (game code, unnamed)
 
-// Unregisters a function the library calls at 100 Hz (unnamed; 0x002D09A0).
-void func_002D09A0(void (*callback)(void));
+// Unregisters a function the library calls at 100 Hz.
+void SNDSYS_remove100hzclient(void (*callback)(void));
 
 // Sets the library's master volume.
 int SNDmastervol(int volume);
 
-// Sound memory calls (unnamed).
-int func_002D0AA0(int* address);          // returns the size of the largest free block and stores its address
-void func_002D0A80(int low, int high);     // limits the loadable range; -1 leaves a bound alone
-void func_002D0430(void);                  // restores the library's own settings
+// Sound memory calls.
+int SNDmemlargest(int* address);     // returns the size of the largest free block and stores its address
+int SNDmemlimits(int low, int high); // limits the loadable range; -1 leaves a bound alone
+int SNDSYS_restore(void);            // shuts the library down; returns the most of its heap that was used, in percent
 
-void func_002D0548(void);                  // sets up the library's vectors
-int func_002D0260(void* heap, int size, int flags); // starts the library on a heap
+int SNDSYS_vectortoreal(void); // sets up the library's vectors
 
 int SNDmidiinit(void);    // MIDI setup
 int SNDmidirestore(void); // MIDI teardown
 
 // Stream and voice calls. The game makes them inside the critical section.
-void func_002D0908(void); // enter the critical section
-void func_002D0938(void); // leave it
+void SNDSYS_entercritical(void); // enter the critical section
+void SNDSYS_leavecritical(void); // leave it
 int SNDover(int handle); // whether the sound is over
 int SNDSTRM_destroy(int stream);
 int SNDSTRM_queuefile(int stream, int holdtime, const char* name, int offset);
@@ -99,6 +98,8 @@ int SNDMIDI_azimuth(int handle, int azimuth);
 
 #ifdef __cplusplus
 }
+
+int SNDSYSI_init(void* heap, int size, int flags); // starts the library on a heap
 #endif
 
 #endif /* SND_H */

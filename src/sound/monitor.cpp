@@ -6,7 +6,7 @@ INCLUDE_ASM("sound/monitor", _$_8cMonitor);
 #ifdef SKIP_ASM
 cMonitor::~cMonitor()
 {
-    func_002D09A0(MONITOR_Callback);
+    SNDSYS_remove100hzclient(MONITOR_Callback);
     D_00343128 = 0;
 }
 #endif

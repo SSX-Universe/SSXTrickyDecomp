@@ -46,11 +46,11 @@ int func_00222FE8(int index, const char* file)
     if (!buffer) {
         return -0x27;
     }
-    if (func_002D0F98(&handle, buffer) == 7) {
+    if (SNDbankadd(&handle, buffer) == 7) {
         int size = SNDbankheadersize(handle);
         void* block = func_002CCF98("PATHXbkh", size, 0);
         if (block) {
-            func_002D1448(block, handle);
+            SNDbankheadercopy(block, handle);
             D_00343158[index].Buffer = block;
         }
     }
@@ -165,7 +165,7 @@ void func_00223450(int index)
 {
     tPathSlot* slot = &D_00343158[index];
     if (slot->IsBank) {
-        func_002D1200(slot->Handle);
+        SNDbankremove(slot->Handle);
         if (slot->Buffer) {
             REAL__MEM_free(slot->Buffer);
         }
@@ -192,9 +192,9 @@ int func_002234E0(int index)
         return 1;
     }
     SNDSTREAMSTATUS status;
-    func_002D0908();
+    SNDSYS_entercritical();
     int result = SNDSTRM_status(slot->Handle, &status);
-    func_002D0938();
+    SNDSYS_leavecritical();
     if (result < 0) {
         return 1;
     }
@@ -202,9 +202,9 @@ int func_002234E0(int index)
         return 0;
     }
     SNDREQUESTSTATUS request;
-    func_002D0908();
+    SNDSYS_entercritical();
     result = SNDSTRM_requeststatus(status.currentrequest, &request);
-    func_002D0938();
+    SNDSYS_leavecritical();
     if (result < 0 || request.state == 3) {
         return 1;
     }
@@ -222,14 +222,14 @@ int func_002235A0(int index)
     tPathSlot* slot = &D_00343158[index];
     int result;
     if (slot->IsBank) {
-        func_002D0908();
+        SNDSYS_entercritical();
         result = SNDtimeremaining(D_00343158[index].Stream) * 10;
-        func_002D0938();
+        SNDSYS_leavecritical();
     } else {
         SNDSTREAMSTATUS status;
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDSTRM_status(slot->Handle, &status);
-        func_002D0938();
+        SNDSYS_leavecritical();
         result = status.timebuffered;
     }
     return result < 0 ? 0 : result;
@@ -275,7 +275,7 @@ INCLUDE_ASM("sound/musicsys", func_00223710__Fv);
 void func_00223710()
 {
     if (D_0034313C) {
-        func_002D09A0(D_00343140);
+        SNDSYS_remove100hzclient(D_00343140);
         SYNCTASK_del(func_00223128);
         D_0034313C = 0;
         if (D_00343144) {
@@ -313,9 +313,9 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
         if (result < 0) {
             return result;
         }
-        func_002D0908();
+        SNDSYS_entercritical();
         *timeToEnd = SNDtimeremaining(D_00343158[index].Stream);
-        func_002D0938();
+        SNDSYS_leavecritical();
         if (*timeToEnd < 0) {
             return *timeToEnd;
         }
@@ -323,12 +323,12 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
         *currentTime = static_cast<int>(static_cast<float>(samples) / format[0] * 1000.0f) - *timeToEnd;
         return D_00343158[index].Stream;
     }
-    func_002D0908();
+    SNDSYS_entercritical();
     result = SNDSTRM_status(slot->Handle, &status);
     if (result >= 0) {
         result = SNDSTRM_requeststatus(status.currentrequest, &request);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     if (result < 0) {
         return result;
     }
@@ -353,9 +353,9 @@ int pathxSND_play(int index, int priority, const char* name, unsigned int key, s
     }
     if (D_00343158[index].IsBank) {
         D_00343158[index].Unknown0C = key + patch - 1;
-        func_002D0908();
-        result = func_002D1718(D_00343158[index].Handle, D_00343158[index].Unknown0C, &D_00343158[index].Opts);
-        func_002D0938();
+        SNDSYS_entercritical();
+        result = SNDBANK_play(D_00343158[index].Handle, D_00343158[index].Unknown0C, &D_00343158[index].Opts);
+        SNDSYS_leavecritical();
         D_00343158[index].Stream = result;
     } else {
         if (purge) {
@@ -382,7 +382,7 @@ INCLUDE_ASM("sound/musicsys", func_00223AC0__Fiii);
 #ifdef SKIP_ASM
 int func_00223AC0(int index, int value, int time)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     D_00343158[index].Pending = value;
     int result;
     if (D_00343158[index].IsBank) {
@@ -390,7 +390,7 @@ int func_00223AC0(int index, int value, int time)
     } else {
         result = SNDSTRM_autovol(D_00343158[index].Handle, time, value);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     return result;
 }
 #endif
@@ -414,13 +414,13 @@ int func_00223B78(int index, signed char pause)
     } else {
         pitch = D_00343158[index].SavedPitch;
     }
-    func_002D0908();
+    SNDSYS_entercritical();
     if (D_00343158[index].IsBank) {
         SNDpitchmult(D_00343158[index].Stream, pitch);
     } else {
         SNDSTRM_pitchmult(D_00343158[index].Handle, pitch);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif
@@ -429,13 +429,13 @@ INCLUDE_ASM("sound/musicsys", func_00223C40__Fi);
 #ifdef SKIP_ASM
 int func_00223C40(int index)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     if (D_00343158[index].IsBank) {
         SNDstop(D_00343158[index].Stream);
     } else {
         SNDSTRM_purge(D_00343158[index].Handle);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif
@@ -523,9 +523,9 @@ INCLUDE_ASM("sound/musicsys", func_002243E8__12cMusicStream);
 #ifdef SKIP_ASM
 void cMusicStream::func_002243E8()
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_pitchmult(GetHandle(), 0);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -533,9 +533,9 @@ INCLUDE_ASM("sound/musicsys", func_00224420__12cMusicStream);
 #ifdef SKIP_ASM
 void cMusicStream::func_00224420()
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_pitchmult(GetHandle(), 0x1000);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -583,11 +583,11 @@ void cMusicStream::func_00224498()
             volume = mVolume * (mPathLevel / 100.0f);
         }
         volume *= D_00343058;
-        func_002D0908();
+        SNDSYS_entercritical();
         int handle = GetHandle();
         signed char level = static_cast<signed char>(SNDOPTS_FMAX(SNDOPTS_MIN(volume, 127.0f), 0.0f));
         SNDSTRM_vol(handle, level);
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
 }
 #endif
@@ -596,9 +596,9 @@ INCLUDE_ASM("sound/musicsys", FadeOut__12cMusicStreamf);
 #ifdef SKIP_ASM
 void cMusicStream::FadeOut(float seconds)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_autovol(GetHandle(), static_cast<int>(seconds * 1000.0f), 0);
-    func_002D0938();
+    SNDSYS_leavecritical();
     mFadingOut = 1;
 }
 #endif

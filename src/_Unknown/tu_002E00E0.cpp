@@ -70,7 +70,7 @@ void MIX_create(MIXCONFIG* pmc)
     int i;
 
     sndmix.mc = *pmc;
-    func_002D0908();
+    SNDSYS_entercritical();
     for (i = 0; i < 2; i++) {
         sndmix.punalignedtempbuf[i] = SNDMEMI_allocz(0x107E);
         sndmix.ptempbuf[i] = (short*)sndmix.punalignedtempbuf[i] + 2;
@@ -89,7 +89,7 @@ void MIX_create(MIXCONFIG* pmc)
         sndmix.smv = (SNDMIXVOICE*)SNDMEMI_allocz(sndmix.mc.Unknown4 * sizeof(SNDMIXVOICE));
         memset(sndmix.smv, 0, sndmix.mc.Unknown4 * sizeof(SNDMIXVOICE));
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     MIXI_initunpack16();
     MIXI_initunpackxa();
     MIXI_initunpackmt();
@@ -106,7 +106,7 @@ void MIX_destroy(void)
 {
     int i;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     if (sndmix.smv != 0) {
         SNDMEMI_free(sndmix.smv);
         sndmix.smv = 0;
@@ -124,7 +124,7 @@ void MIX_destroy(void)
         }
     }
     SNDMIX_setmasterlowpass(2.0f);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 

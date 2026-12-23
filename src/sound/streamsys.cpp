@@ -70,9 +70,9 @@ INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
 #ifdef SKIP_ASM
 void cStreamInstance::Set3DPosition(int Azimuth, int Elevation)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_setazimuth(mHandle, Azimuth, Elevation);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -88,9 +88,9 @@ INCLUDE_ASM("sound/streamsys", SetPitch__15cStreamInstancei);
 #ifdef SKIP_ASM
 void cStreamInstance::SetPitch(int Pitch)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_pitchmult(mHandle, Pitch);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -109,9 +109,9 @@ void cStreamInstance::Update()
         if (volume < 0) {
             volume = 0;
         }
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDSTRM_vol(mHandle, volume);
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
 }
 #endif
@@ -120,9 +120,9 @@ INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP15SNDSTREAMSTATUS);
 #ifdef SKIP_ASM
 int cStreamInstance::GetStatus(SNDSTREAMSTATUS* status)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     int result = SNDSTRM_status(mHandle, status);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return result;
 }
 #endif
@@ -137,9 +137,9 @@ int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS
         status = &localStatus;
     }
     GetStatus(status);
-    func_002D0908();
+    SNDSYS_entercritical();
     int result = SNDSTRM_requeststatus(status->currentrequest, request);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return result;
 }
 #endif
@@ -249,9 +249,9 @@ INCLUDE_ASM("sound/streamsys", Pause__15cStreamInstance);
 // Stops playback by setting the pitch to zero.
 void cStreamInstance::Pause()
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_pitchmult(mHandle, 0);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -260,9 +260,9 @@ INCLUDE_ASM("sound/streamsys", Resume__15cStreamInstance);
 // Restores the normal pitch.
 void cStreamInstance::Resume()
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDSTRM_pitchmult(mHandle, 0x1000);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 

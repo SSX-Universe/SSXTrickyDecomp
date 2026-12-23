@@ -597,7 +597,7 @@ int SNDPLATFORM_init()
     int i;
 
     D_003531C0.fastramsize = 0;
-    func_002D0908();
+    SNDSYS_entercritical();
     D_003531C0.psegments = (SNDDRVSEGMENT*)SNDMEMI_allocz(D_00350FB8.sso.set.maxbanks * 4);
     if (D_00350FB8.sso.set.outputrate == 24000) {
         D_003531C0.framesamples = 0x100;
@@ -650,7 +650,7 @@ int SNDPLATFORM_init()
     if (D_003531C0.fastramsize != 0) {
         D_003531C0.pscratchsave = SNDMEMI_allocz(D_003531C0.fastramsize + 0x10);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     if (D_00353184 == 0) {
         D_00403B40.maxCount = 1;
         D_00403B40.initCount = 0;
@@ -743,7 +743,7 @@ int SNDPLATFORM_restore()
     unsigned int end;
 
     while (D_00350FB8.incritical) {
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
     if (D_003531C0.UnknownAC4 != 0) {
         D_003531C0.UnknownAC4(0x50, 0);
@@ -755,7 +755,7 @@ int SNDPLATFORM_restore()
     SNDDRV_iopcall(1, 0, 0);
     MIX_setfxdest(0);
     D_00350FB8.installed = 0;
-    func_002D0908();
+    SNDSYS_entercritical();
     if (D_003531C0.UnknownAF4 != 0) {
         SNDMEMI_free(D_003531C0.UnknownAF4);
         D_003531C0.UnknownAF4 = 0;
@@ -770,7 +770,7 @@ int SNDPLATFORM_restore()
     }
     MIX_destroy();
     SNDMEMI_free(D_003531C0.psegments);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif
@@ -1140,7 +1140,7 @@ void SNDDRV_initfx(int flags, int type)
     SNDFXBUS* bus = D_00350FB8.fxbus;
     SNDFXCONFIG* config;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     if (flags & 0x40) {
         SNDDRV_reverbmode(type, bus->Unknown08, bus->Unknown0C);
     }
@@ -1167,7 +1167,7 @@ void SNDDRV_initfx(int flags, int type)
             sndmix.fxadd = func_002E0C90;
         }
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 

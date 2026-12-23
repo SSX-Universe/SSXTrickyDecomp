@@ -47,18 +47,18 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
 {
     int handle;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     for (handle = 0; handle < D_00350FB8.sso.set.maxstreams; handle++) {
         if (D_00358C38[handle] == 0) {
             break;
         }
     }
     if (handle == D_00350FB8.sso.set.maxstreams) {
-        func_002D0938();
+        SNDSYS_leavecritical();
         return -9;
     }
     if (SNDPLATFORM_packetplaycreate(handle, mem) < 0) {
-        func_002D0938();
+        SNDSYS_leavecritical();
         return -6;
     }
     void* platformmem = mem;
@@ -72,7 +72,7 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
     pc->pclientdata = pclientdata;
     pc->shandle = -1;
     D_00358C38[handle] = pc;
-    func_002D0938();
+    SNDSYS_leavecritical();
     return handle;
 }
 #endif

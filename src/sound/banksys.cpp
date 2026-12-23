@@ -55,9 +55,9 @@ int cBankSys::SFX_End()
         OPTS_ScaleVol(*OPTS_GetVolControl());
     }
     int inst = mInst;
-    func_002D0908();
-    int handle = func_002D1718(BANK_Handle(mBank[inst]), mPatch[inst], OPTS_Current());
-    func_002D0938();
+    SNDSYS_entercritical();
+    int handle = SNDBANK_play(BANK_Handle(mBank[inst]), mPatch[inst], OPTS_Current());
+    SNDSYS_leavecritical();
     if (handle >= 0 || !OPTS_GetCloseOnEnd()) {
         cBankMonitorInstance* monitor = BANKMONITOR_Create(handle, baseVol, MONITOR_BANK);
         if (monitor) {

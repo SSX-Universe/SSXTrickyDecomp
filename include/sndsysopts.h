@@ -1,7 +1,7 @@
 #ifndef SNDSYSOPTS_H
 #define SNDSYSOPTS_H
 
-// The sound library's set-up values: func_002CFEB0 fills them with the defaults, func_002D0080 applies them. Type and
+// The sound library's set-up values: SNDSYS_getopts fills them with the defaults, SNDSYS_setopts applies them. Type and
 // member names from EA's PSP debug info (SNDSYSOPTS), lined up by offset and use; the rest stays Unknown.
 
 // The settings.
@@ -55,7 +55,7 @@ struct SNDSYSCAP {
 // The callbacks.
 struct SNDSYSVEC {
     /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ void (*abortmsg)(void);
+    /* 0x08 */ void (*abortmsg)(char* msg);
     /* 0x0C */ char Unknown0C[0xC];
 };
 

@@ -267,9 +267,9 @@ int cMidiSys::MIDI_Play()
     }
     if (OPTS_GetRadius() == 0.0f && bank >= 0) {
         char* data = mMidiBank[inst].mData;
-        func_002D0908();
+        SNDSYS_entercritical();
         handle = SNDMIDI_play(OPTS_Current(), data, bank, -1);
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
     cBankMonitorInstance* monitor = BANKMONITOR_Create(handle, baseVol, MONITOR_MIDI);
     if (monitor) {

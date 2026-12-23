@@ -234,8 +234,8 @@ unsigned int isceSifSendCmd(int command, void* packet, int packetSize, void* src
 void* sceSifAllocIopHeap(int size);
 int sceSifFreeSysMemory(void* mem);
 
-void func_002D0908(void);    // enters the library's critical section
-void func_002D0938(void);    // leaves it
+void SNDSYS_entercritical(void);    // enters the library's critical section
+void SNDSYS_leavecritical(void);    // leaves it
 void SNDDRV_vu0setmacflags(int flags);
 void SNDDRV_vu0save(void* buf);
 void SNDDRV_vu0restore(void* buf);

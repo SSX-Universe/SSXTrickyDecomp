@@ -70,12 +70,12 @@ public:
     // in SSX 3: retail calls BANK_Handle from it instead of inlining it.
     int BANK_InUse(int Bank)
     {
-        func_002D0908();
+        SNDSYS_entercritical();
         int inUse = 0;
         if (BANK_Used(Bank)) {
-            inUse = func_002D14D0(BANK_Handle(Bank)) == 1;
+            inUse = SNDbankinuse(BANK_Handle(Bank)) == 1;
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         return inUse;
     }
     // The bank's handle, or -1 while it isn't loaded (inline: retail's copy follows sound/bankmanager).

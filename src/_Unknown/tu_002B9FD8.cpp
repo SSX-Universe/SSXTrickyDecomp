@@ -249,9 +249,9 @@ void cPS2VideoPlayer::unknownSlot3(int value)
             if (Unknown08) {
                 Unknown10 = 1;
             } else if (UnknownB4 >= 0) {
-                func_002D0908();
+                SNDSYS_entercritical();
                 SNDSTRM_requeststatus(UnknownB4, &Unknown58);
-                func_002D0938();
+                SNDSYS_leavecritical();
                 if (Unknown58.state == 3) {
                     Unknown10 = 1;
                 } else if (UnknownB4 < 0) {

@@ -7,16 +7,20 @@
 #include "sndsysopts.h"
 
 struct BANKVER5 {
-    /* 0x00 */ char Unknown00[6];
+    /* 0x00 */ int id;
+    /* 0x04 */ unsigned char ver;
+    /* 0x05 */ char resolved;
     /* 0x06 */ unsigned short numpatches;
-    /* 0x08 */ int hdrsize;
-    /* 0x0C */ char Unknown0C[8];
+    /* 0x08 */ int hdrsize; // the IOP part, then the SPU part, follow the header at this offset
+    /* 0x0C */ int spusize;
+    /* 0x10 */ int iopcpusize; // from version 5 on
     /* 0x14 */ int patch[1];
 };
 
 struct BANKLIST {
     /* 0x00 */ BANKVER5* phdr;
-    /* 0x04 */ char Unknown04[8];
+    /* 0x04 */ char* Unknown04; // the bank's part in IOP memory
+    /* 0x08 */ char* Unknown08; // the bank's part in SPU memory
     /* 0x0C */ signed char locked;
     /* 0x0D */ char Unknown0D[3];
 };
@@ -32,7 +36,16 @@ struct SNDMEMSTATE {
     /* 0x08 */ int heapsize;
     /* 0x0C */ unsigned int endaddr;
     /* 0x10 */ int lowmark;
-    /* 0x14 */ int Unknown14;
+    /* 0x14 */ int nummallocs; // counts down from 0
+};
+
+// A user data block of a patch, as the user-data clients get it (the PSP debug info's type).
+struct SNDUSERDATACBINFO {
+    /* 0x00 */ int type;
+    /* 0x04 */ void* pdata;
+    /* 0x08 */ int size;
+    /* 0x0C */ int shandle;
+    /* 0x10 */ int sndstrmrequest;
 };
 
 // One step of a volume envelope.
@@ -72,7 +85,7 @@ struct CHANPUB {
     /* 0x2B */ signed char pitchbend;
     /* 0x2C */ unsigned int timestamp; // audiotick when the channel was last taken or freed
     /* 0x30 */ int fadePer100Hz;
-    /* 0x34 */ int Unknown34;
+    /* 0x34 */ int fadeTargetVol; // 16.16 fixed point
     /* 0x38 */ int programmedVol; // 16.16 fixed point
     /* 0x3C */ int envpertick;
     /* 0x40 */ int envvol;      // 16.16 fixed point
@@ -116,7 +129,7 @@ struct SNDGLOBALSTATE {
     /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ signed char mastervol;
-    /* 0x1DA */ unsigned char Unknown1DA; // set while the timer service runs
+    /* 0x1DA */ volatile unsigned char Unknown1DA; // set while the timer service runs
     /* 0x1DB */ volatile unsigned char incritical;
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
@@ -125,14 +138,14 @@ struct SNDGLOBALSTATE {
     /* 0x1E0 */ short voicestotal;
     /* 0x1E2 */ char Unknown1E2[2];
     /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs
-    /* 0x1E8 */ char Unknown1E8[4];
+    /* 0x1E8 */ void (*Unknown1E8)(void); // what the timer service calls, SNDSYSI_100hzserver unless set
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
     /* 0x21C */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info);
-    /* 0x22C */ char Unknown22C[4];
+    /* 0x22C */ void (*Unknown22C)(void); // SNDSYS_restore calls it
     /* 0x230 */ int (*bankremove)(int handle);
     /* 0x234 */ int (*midirestore)(void);
-    /* 0x238 */ char Unknown238[4];
+    /* 0x238 */ void (*Unknown238)(void); // SNDSYS_restore calls it
     /* 0x23C */ int (*streamrestore)(void);
     /* 0x240 */ CHANPUB* chan;
     /* 0x244 */ BANKLIST* banklist;
@@ -143,6 +156,7 @@ struct SNDGLOBALSTATE {
     /* 0x2A8 */ void (*profileleave)(void);
     /* 0x2AC */ volatile unsigned int servertick; // counts the timer service's runs
     /* 0x2B0 */ volatile short currenttimerhz; // the rate servertick counts at
+    /* 0x2B2 */ volatile short Unknown2B2; // how often the timer service found the library in its critical section
 };
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
@@ -399,6 +413,14 @@ void SNDI_midiprocesstick(int seqindex);
 void SNDI_midiserver(void);
 
 extern SNDGLOBALSTATE D_00350FB8;
+
+// Descriptive name: the library's globals. SNDSYS_setopts and SNDPLATFORM_outputset match only when they reach them
+// through an inline function like this one: retail works the address out again for each statement.
+static inline SNDGLOBALSTATE* getSndGlobals()
+{
+    return &D_00350FB8;
+}
+
 extern SNDPACKETCHAN* D_00358C38[]; // the packet players' channels
 extern int D_00351270;              // the count in the high bytes of the last handle given out
 extern short D_00351278[];          // the channels SNDVOICEI_alloc has picked so far
@@ -423,13 +445,19 @@ void iSNDserverremoveclient(void (*client)(void));
 int SNDpitchbend(int handle, int bend);
 int SNDBANKI_findfreekey(void);
 unsigned int iSNDrandom(void);
+void iSNDserve(void);
+void SNDSYSI_100hzserver(void); // steps the clients and the channels, 100 times a second
 int randrange(int range);
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch);
 SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle);
 SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle);
+void SNDMEMI_init(void* heap, int size);
 void* SNDMEMI_allocz(int size);
 void SNDMEMI_free(void* mem);
-int SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int type);
+void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int type);
+int SNDBANKI_alloc(void);
+void* SNDBANKI_getppatch(BANKVER5* header, int patch);
+int SNDBANKI_asyncresolvepatch(int type, TAGGEDPATCH* patch, char* mem, int* state);
 int SNDI_gettag(SNDTAGINFO* info);
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch);
 void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, SNDSAMPLEDESC* desc);
@@ -498,9 +526,11 @@ int SNDPKTPLAY_framesoutstanding(int index);
 int SNDPKTPLAY_hardwareframesoutstanding(int index);
 int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start);
 int func_002DE4A8(void);
-int func_002D0510(void);
+int SNDSYS_inited(void);
 int SNDMEMI_percentused(void);
 void SNDSYS_service(void);
+void SNDstopall(void);
+int func_002D3548(int, int, int, int, int);
 int SNDfxlevel(int handle, int bus, int value);
 int SNDrelease(int handle);
 int SND_attrsetdef(SNDSAMPLEATTR* attr);
