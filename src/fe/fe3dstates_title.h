@@ -53,20 +53,9 @@ extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
 void func_002B0F68(cFE3DWidget* widget, int id);
 class tAIUnknownTable;
-int func_0016B860(tAIUnknownTable* table, int track);
-int func_0016B8E0(tAIUnknownTable* table, int track);
-int func_00164968(tAIUnknownTable* table, int id, const char* name);
 void func_001FF648(cAIUnknown72C* sound, const t3Vector& position, int a, float b, float c, float d);
 int func_002FD260(const char* text); // strlen
 int bxStringHash(char* name);
-// The rest of the screen set-up is cFE3DState's (still asm in fe/fe3dstate).
-void func_00274108(cFE3DState* state, int a);
-void func_00274208(cFE3DState* state, float y, int titleId, int flags);
-void func_00274278(cFE3DState* state, float y, int titleId, int flags);
-void func_002742E8(cFE3DState* state);
-void func_002719C0(cFE3DState* state, int a, int b);
-void func_002718F0(cFE3DState* state, int id);
-void func_002763F0(cFE3DState* state, cFE3DWidget* widget);
 // The text table the application keeps at 0x50.
 class cUnknownTextTable;
 inline cUnknownTextTable* getTextTable()

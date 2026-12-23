@@ -351,6 +351,9 @@ public:
     void func_001637F8();
     void func_00163AB0();
     int func_00166550(int id);
+    char* func_00164968(int id, const char* name);
+    int func_0016B860(int track);
+    int func_0016B8E0(int track);
     void func_00114F70();
     void func_001617A0();
     void func_00161B40();
