@@ -11,4 +11,6 @@ public:
     virtual int unknownSlot5() = 0;
 };
 
+cVideoPlayer* func_002B9FD8();
+
 #endif /* VIDEO_VIDEOPLAYER_H */

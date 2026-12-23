@@ -1,12 +1,61 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "fe/fe3dscene.h"
+#include "video/videoplayer.h"
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_001864F8);
+class cVideoModule : public cGameModule {
+public:
+    virtual ~cVideoModule();
+    virtual void unknownSlot1();
+    virtual int unknownSlot2();
+    virtual int unknownSlot3();
+    virtual void func_00182068();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00186558);
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ cVideoPlayer* Player;
+    /* 0x0C */ char Unknown0C[0x100];
+    /* 0x10C */ int Unknown10C;
+};
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00186580);
+INCLUDE_ASM("_Unknown/tu_001864F8", _$_12cVideoModule);
+#ifdef SKIP_ASM
+cVideoModule::~cVideoModule()
+{
+    delete Player;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_001865D8);
+INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot1__12cVideoModule);
+#ifdef SKIP_ASM
+void cVideoModule::unknownSlot1()
+{
+    Player = func_002B9FD8();
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot2__12cVideoModule);
+#ifdef SKIP_ASM
+int cVideoModule::unknownSlot2()
+{
+    if (Player && !Player->unknownSlot4()) {
+        return 0;
+    }
+    Unknown04 = 0;
+    return 1;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001864F8", func_00182068__12cVideoModule);
+#ifdef SKIP_ASM
+void cVideoModule::func_00182068()
+{
+    Player->unknownSlot1(Unknown0C, Unknown10C);
+    Unknown04 = 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186620);
 
@@ -14,4 +63,10 @@ INCLUDE_ASM("_Unknown/tu_001864F8", func_00186970);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186A00);
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00186AA8);
+INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot3__12cVideoModule);
+#ifdef SKIP_ASM
+int cVideoModule::unknownSlot3()
+{
+    return Unknown04;
+}
+#endif

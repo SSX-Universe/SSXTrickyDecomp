@@ -5,8 +5,6 @@
 #include "string.h"
 #include "video/videoplayer.h"
 
-cVideoPlayer* func_002B9FD8();
-
 class cFE3DStateVideo : public cFE3DState {
 public:
     cFE3DStateVideo();
