@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "math/eamath.h"
 #include "ai/boardersequence.h"
 #include "sound/bxaudio.h"
 
@@ -15,14 +16,20 @@ struct tRiderSequenceInfo {
 };
 extern tRiderSequenceInfo D_00325FA8[];
 int func_0015ADA8(int id, cBoarder* rider);
-float func_002510F8(float value); // an arc tangent
 
 // The animations of a rider's ride style: what each number is for is unknown.
 extern int D_00379190[][5];
 extern int D_003791E8[][10];
+extern int D_00379260[][10][5];
 extern int D_003794B8[][6][5];
 extern int D_00379180[];
 extern int D_003791D0[][2];
+
+// Descriptive name: used by the two functions that blend by the direction of a pair of rider values.
+static inline float clamp(float value, float low, float high)
+{
+    return value < low ? low : (value > high ? high : value);
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
@@ -451,6 +458,49 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+// 98.7%, see doc/problematic_functions.md
+void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
+{
+    float x = Unknown24->Unknown27C;
+    int style = Unknown24->Unknown420;
+    float y = Unknown24->Unknown280;
+    if (x == 0.0f && y == 0.0f) {
+        sequence->func_00159BB8(0, D_00379190[style][4]);
+        sequence->Frames[0] = 0.0f;
+        sequence->Weights[0] = 1.0f;
+        sequence->Count = 1;
+        return;
+    }
+    float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
+    float rest = 0.0f;
+    if (angle >= 1.5707964f) {
+        rest = angle - 1.5707964f;
+        sequence->func_00159BB8(0, D_00379190[style][0]);
+        sequence->func_00159BB8(1, D_00379190[style][2]);
+    } else if (angle >= 0.0f) {
+        rest = angle - 0.0f;
+        sequence->func_00159BB8(0, D_00379190[style][2]);
+        sequence->func_00159BB8(1, D_00379190[style][1]);
+    } else if (angle <= -1.5707964f) {
+        rest = angle - -1.5707964f;
+        sequence->func_00159BB8(0, D_00379190[style][0]);
+        sequence->func_00159BB8(1, D_00379190[style][3]);
+    } else {
+        rest = angle - 0.0f;
+        sequence->func_00159BB8(0, D_00379190[style][3]);
+        sequence->func_00159BB8(1, D_00379190[style][1]);
+    }
+    float length = EA::Math::fSqrt(y * y + x * x);
+    length = clamp(length, 0.0f, 1.0f);
+    float weight = fabsf(rest) * 0.63661977f;
+    sequence->Count = 2;
+    sequence->Weights[0] = weight;
+    sequence->Weights[1] = 1.0f - weight;
+    sequence->Frames[0] = length * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[1] = length * (sequence->Animations[1]->Frames->Count - 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
@@ -472,6 +522,7 @@ void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
 {
     float x = Unknown24->Unknown268.Vector.X;
@@ -561,6 +612,73 @@ void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
+void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
+{
+    float x = Unknown24->Unknown220.Vector.X;
+    int index = Unknown24->Unknown1DC;
+    float blend = Unknown24->Unknown208.Vector.X;
+    float y = Unknown24->Unknown22C.Vector.X;
+    int style = Unknown24->Unknown420;
+    if (x == 0.0f && y == 0.0f) {
+        sequence->func_00159BB8(0, D_00379260[style][0][index]);
+        sequence->Frames[0] = 0.0f;
+        sequence->Weights[0] = 1.0f - blend;
+        sequence->func_00159BB8(1, D_00379260[style][1][index]);
+        sequence->Count = 2;
+        sequence->Weights[1] = blend;
+        sequence->Frames[1] = blend * (sequence->Animations[1]->Frames->Count - 1);
+        return;
+    }
+    float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
+    float rest = 0.0f;
+    if (angle >= 2.3561945f) {
+        rest = angle - 2.3561945f;
+        sequence->func_00159BB8(0, D_00379260[style][2][index]);
+        sequence->func_00159BB8(1, D_00379260[style][3][index]);
+    } else if (angle >= 1.5707964f) {
+        rest = angle - 1.5707964f;
+        sequence->func_00159BB8(0, D_00379260[style][3][index]);
+        sequence->func_00159BB8(1, D_00379260[style][4][index]);
+    } else if (angle >= 0.7853982f) {
+        rest = angle - 0.7853982f;
+        sequence->func_00159BB8(0, D_00379260[style][4][index]);
+        sequence->func_00159BB8(1, D_00379260[style][5][index]);
+    } else if (angle >= 0.0f) {
+        rest = angle - 0.0f;
+        sequence->func_00159BB8(0, D_00379260[style][5][index]);
+        sequence->func_00159BB8(1, D_00379260[style][6][index]);
+    } else if (angle <= -2.3561945f) {
+        rest = angle - -2.3561945f;
+        sequence->func_00159BB8(0, D_00379260[style][2][index]);
+        sequence->func_00159BB8(1, D_00379260[style][9][index]);
+    } else if (angle <= -1.5707964f) {
+        rest = angle - -1.5707964f;
+        sequence->func_00159BB8(0, D_00379260[style][9][index]);
+        sequence->func_00159BB8(1, D_00379260[style][8][index]);
+    } else if (angle <= -0.7853982f) {
+        rest = angle - -0.7853982f;
+        sequence->func_00159BB8(0, D_00379260[style][8][index]);
+        sequence->func_00159BB8(1, D_00379260[style][7][index]);
+    } else {
+        rest = angle - 0.0f;
+        sequence->func_00159BB8(0, D_00379260[style][7][index]);
+        sequence->func_00159BB8(1, D_00379260[style][6][index]);
+    }
+    float length = EA::Math::fSqrt(y * y + x * x);
+    length = clamp(length, 0.0f, 1.0f);
+    float weight = fabsf(rest) * 1.2732395f;
+    sequence->Frames[0] = length * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Weights[0] = blend * weight;
+    sequence->Frames[1] = length * (sequence->Animations[1]->Frames->Count - 1);
+    sequence->Weights[1] = blend * (1.0f - weight);
+    sequence->func_00159BB8(2, D_00379260[style][0][index]);
+    sequence->Count = 3;
+    sequence->Frames[2] = 0.0f;
+    sequence->Weights[2] = 1.0f - blend;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
