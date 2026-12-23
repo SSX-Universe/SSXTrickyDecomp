@@ -34,6 +34,16 @@ union tComputerInput {
         int Unknown8 : 6;
         unsigned int Unknown14 : 18;
     } Sit;
+    struct {
+        unsigned int Unknown0 : 8;
+        unsigned int Unknown8 : 4;
+        int Unknown12 : 2;
+        int Unknown14 : 2;
+        unsigned int Unknown16 : 4;
+        int Unknown20 : 2;
+        int Unknown22 : 2;
+        unsigned int Unknown24 : 8;
+    } Spin;
 };
 
 // Saved immediately after the boarder handler, starting at 0x860.
@@ -79,10 +89,14 @@ public:
     int func_00139210();
     bool func_001392A8(float* angle, int* passed, int* left, int* right);
     bool func_001393E0(float* angle, int* passed);
-    int func_001394E0(int* value);
+    bool func_001394E0(int* value);
     bool func_00139928(int index);
     void func_00139D58(int left, int right);
-    int func_00139AB8();
+    bool func_001396C8(int* value);
+    int func_001399A8();
+    int func_00139A30();
+    bool func_00139AB8();
+    float func_001371E0(const t4vect& vector);
     float func_0013A0F0();
     void func_00139F60(tComputerInput* input);
     void func_0013A028(tComputerInput* input);

@@ -3,6 +3,9 @@
 #include "_Unknown/tu_00138210.h"
 #include "ai/ai.h"
 #include "string.h"
+#include "main/gamedata.h"
+#include "main/loadmodules.h"
+#include "math/eamath.h"
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
 
@@ -13,6 +16,15 @@ static inline bool rollSkill(int skill)
 {
     return static_cast<int>(func_0023D4D8() % 100 - 16) < skill;
 }
+
+// Descriptive name: -1, 0 or 1, for a direction's sign with a dead zone of a half around zero.
+static inline int direction(float value)
+{
+    return value < -0.5f ? -1 : (value > 0.5f ? 1 : 0);
+}
+
+// Descriptive name: which side to hit a rider on. Inlined in retail: written in place, func_001389C8 drops to 95.65%.
+static inline void setAttack(tComputerInput* input, unsigned int side) { input->Ground.Unknown23 = side; }
 
 // Descriptive name: a value kept inside a range, as clampTrack in object/railmannode.cpp does for integers.
 static inline float clamp(float value, float low, float high)
@@ -35,7 +47,7 @@ cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
+// 96.2%, see doc/problematic_functions.md
 void cComputer::func_001383B0()
 {
     Unknown87C = 0;
@@ -195,16 +207,15 @@ void cComputer::func_001389C0(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001389C8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 95.6%, see doc/problematic_functions.md
 void cComputer::func_001389C8(tComputerInput* input)
 {
     input->Ground.Unknown0 = func_00139AB8();
     int value;
     if (func_001394E0(&value)) {
         if (value) {
-            input->Ground.Unknown23 = 3;
+            setAttack(input, 3);
         } else {
-            input->Ground.Unknown23 = 1;
+            setAttack(input, 1);
         }
     }
     (this->*CurrentHandler)(input);
@@ -237,7 +248,6 @@ void cComputer::func_00138B60(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 void cComputer::func_00138BB8(tComputerInput* input)
 {
     int passed;
@@ -249,7 +259,7 @@ void cComputer::func_00138BB8(tComputerInput* input)
         return;
     }
     float turn = clamp(-Unknown198 * 2.0f, -1.0f, 1.0f);
-    float size = __builtin_fabsf(turn);
+    float size = EA::Math::fAbs(turn);
     if (size > 0.1f) {
         input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
     } else if (rollSkill(Unknown464->Unknown1D)) {
@@ -264,6 +274,65 @@ void cComputer::func_00138BB8(tComputerInput* input)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+// Holds the spin and flip until there is only time left to land them, picks the trick, and steers when neither is on.
+void cComputer::func_00138D60(tComputerInput* input)
+{
+    float time = Unknown57B0.Unknown08;
+    if (Unknown87C) {
+        if (Unknown88C != 0.0f) {
+            int angle = static_cast<int>(Unknown1D4 * 57.295776f);
+            if (angle < 0) {
+                angle = -angle;
+            }
+            angle %= 360;
+            if (angle < 5 || angle > 340) {
+                if (time < 6.2831855f / EA::Math::fAbs(Unknown5AE0->Unknown770)) {
+                    Unknown88C = 0.0f;
+                }
+            }
+        }
+        if (Unknown888 != 0.0f) {
+            int half = Unknown420 == 2 ? 360 : 180;
+            int angle = static_cast<int>(Unknown1D0 * 57.295776f);
+            if (angle < 0) {
+                angle = -angle;
+            }
+            angle %= half;
+            if (angle > half - 20 || angle < 5) {
+                if (time < half * 0.017453292f / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
+                    Unknown888 = 0.0f;
+                }
+            }
+        }
+    }
+    if (Unknown878 == 26) {
+        if (Unknown884) {
+            float limit = 0.8f / (Unknown464->Unknown14 * 0.8057834f * 0.003921569f + 0.78212035f);
+            if (Unknown57B0.Unknown4C > limit && time > limit) {
+                Unknown878 = func_0011D368();
+                Unknown884 = 0;
+            }
+        }
+    } else if (Unknown880) {
+        if (time < 0.3f) {
+            Unknown878 = 26;
+        }
+    } else {
+        if (time < 0.8f / (Unknown464->Unknown14 * 0.8057834f * 0.003921569f + 0.78212035f)) {
+            Unknown878 = 26;
+        }
+    }
+    input->Spin.Unknown12 = direction(Unknown888);
+    input->Spin.Unknown14 = direction(Unknown88C);
+    input->Spin.Unknown0 = Unknown878;
+    if (Unknown878 == 26 && Unknown888 == 0.0f && Unknown88C == 0.0f) {
+        input->Spin.Unknown20 = direction(-func_001372F8(Unknown360));
+        t4Vector vector = Unknown57B0.Unknown30;
+        input->Spin.Unknown22 = direction(-func_001371E0(vector));
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139210__9cComputer);
 #ifdef SKIP_ASM
@@ -322,8 +391,81 @@ bool cComputer::func_001393E0(float* angle, int* passed)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001394E0__9cComputerPi);
+#ifdef SKIP_ASM
+// Whether another rider is close enough beside this one, and on which side.
+bool cComputer::func_001394E0(int* value)
+{
+    if (Unknown46C0.func_0015EEC0(1) == 21) {
+        return false;
+    }
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game->Unknown1C->Tick % 6) {
+        return false;
+    }
+    for (int i = 0; i < game->Unknown1C->Unknown88; i++) {
+        if (i != Unknown460 && Slots[i].Unknown00 < 200.0f) {
+            float angle = minradian(Unknown1B0 - Slots[i].Unknown04);
+            float size = EA::Math::fAbs(angle);
+            if (size > 0.5235988f && size < 2.6179938f) {
+                bool busy = false;
+                if (Unknown118 != 0 && Unknown120 == i) {
+                    switch (Unknown124) {
+                    case 0:
+                        break;
+                    case 1:
+                        busy = true;
+                        break;
+                    case 2:
+                        busy = true;
+                        break;
+                    }
+                }
+                if (busy) {
+                    *value = angle > 0.0f;
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001396C8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001396C8__9cComputerPi);
+#ifdef SKIP_ASM
+// Keeps or picks the rider to go for: the nearest one, with those behind counted as further away.
+bool cComputer::func_001396C8(int* value)
+{
+    if (Unknown890 >= 0) {
+        if (Slots[Unknown890].Unknown00 > 1050.0f || Unknown348 > 600.0f) {
+            Unknown890 = -1;
+        }
+    }
+    if (Unknown890 < 0 && Unknown348 < 540.0f && D_00337C58->Unknown730->Unknown1C->Tick % 12 == 0) {
+        float best = 1e10f;
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+            if (i != Unknown460) {
+                float distance = Slots[i].Unknown00;
+                if (!(distance > 700.0f)) {
+                    int hit = func_00139928(i);
+                    float ahead = func_00250E98(minradian(Slots[i].Unknown04 - Unknown1B0));
+                    if (hit) {
+                        distance *= EA::Math::fAbs(ahead) + 1.0f;
+                    } else {
+                        distance *= 1.0f - ahead;
+                    }
+                    if (distance <= best) {
+                        *value = hit;
+                        best = distance;
+                        Unknown890 = i;
+                    }
+                }
+            }
+        }
+    }
+    return Unknown890 >= 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139928__9cComputeri);
 #ifdef SKIP_ASM
@@ -351,11 +493,91 @@ bool cComputer::func_00139928(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001399A8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001399A8__9cComputer);
+#ifdef SKIP_ASM
+int cComputer::func_001399A8()
+{
+    int index = Unknown100;
+    if (index >= 0) {
+        tAIUnknownSlot* slot = &Slots[index];
+        if (slot->Unknown00 * func_00250E98(slot->Unknown04 - Unknown370 + 3.1415927f) < Unknown104) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139A30);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00139A30__9cComputer);
+#ifdef SKIP_ASM
+int cComputer::func_00139A30()
+{
+    int index = Unknown100;
+    if (index >= 0) {
+        tAIUnknownSlot* slot = &Slots[index];
+        if (slot->Unknown00 * func_00250E98(slot->Unknown04 - Unknown370 + 3.1415927f) > Unknown108) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139AB8__9cComputer);
+#ifdef SKIP_ASM
+// 98.6%, see doc/problematic_functions.md
+// Whether the rider has been stuck, or going the wrong way, for long enough to be put back on the course.
+bool cComputer::func_00139AB8()
+{
+    float angle = minradian(Unknown370 - Unknown1B0);
+    if (Unknown890 < 0 && EA::Math::fAbs(angle) > 1.0471976f) {
+        Unknown898++;
+    } else {
+        Unknown898 = 0;
+    }
+    bool wrong = Unknown898 > 60;
+    if (Unknown424 == 5) {
+        wrong = false;
+        Unknown894++;
+    } else if (Unknown424 == 3 && Unknown898 > 0) {
+        return true;
+    } else if (D_0032DE8C == 0) {
+        if (Unknown348 < 1500.0f) {
+            Unknown894 = 0;
+        } else {
+            Unknown894++;
+        }
+    } else if (Unknown424 == 1 || Unknown424 == 6 || Unknown348 < 1000.0f) {
+        wrong = false;
+        if (Unknown424 == 1 && Unknown57B0.Unknown4C > 30.0f) {
+            Unknown894 = 0;
+            return true;
+        }
+        Unknown894 = 0;
+    } else {
+        Unknown894++;
+    }
+    bool stuck = false;
+    if (wrong) {
+        stuck = true;
+    } else {
+        float time = Unknown894;
+        if ((Unknown86C == 1.0f ? time : time * (Unknown86C / 31.410845f)) > 222.0f) {
+            stuck = true;
+        }
+    }
+    switch (Unknown428) {
+    case 19:
+    case 20:
+        stuck = (stuck || func_001399A8()) && !func_00139A30();
+        break;
+    default:
+        stuck = stuck && Unknown890 < 0;
+        break;
+    }
+    return stuck;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139D58__9cComputerii);
 #ifdef SKIP_ASM
@@ -390,10 +612,14 @@ void cComputer::func_00139D58(int left, int right)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 void cComputer::func_00139F60(tComputerInput* input)
 {
-    float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
+    float scale;
+    if (Unknown86C == 1.0f) {
+        scale = 1.0f;
+    } else {
+        scale = Unknown86C / 2.211699f;
+    }
     if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
         scale = 1.0f;
     }
@@ -403,10 +629,14 @@ void cComputer::func_00139F60(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
 void cComputer::func_0013A028(tComputerInput* input)
 {
-    float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
+    float scale;
+    if (Unknown86C == 1.0f) {
+        scale = 1.0f;
+    } else {
+        scale = Unknown86C / 2.211699f;
+    }
     if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
         scale = 1.0f;
     }
@@ -416,6 +646,28 @@ void cComputer::func_0013A028(tComputerInput* input)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A0F0__9cComputer);
+#ifdef SKIP_ASM
+// How fast the rider should go for how far ahead the rider he follows is.
+float cComputer::func_0013A0F0()
+{
+    int index = Unknown100;
+    if (index < 0) {
+        return 1.0f;
+    }
+    tAIUnknownSlot* slot = &Slots[index];
+    float ahead = -slot->Unknown00 * func_00250E98(slot->Unknown04 - Unknown370);
+    float speed;
+    if (ahead < Unknown104) {
+        speed = ((ahead - Unknown104) / Unknown104 + 1.0f) * 1.1359849f;
+    } else if (ahead > Unknown108) {
+        speed = 1.0f / (ahead - Unknown108);
+        speed *= 2.0487268f;
+    } else {
+        speed = 1.0f;
+    }
+    return clamp(speed, 0.70005476f, 1.5022597f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A220__9cComputer);
 #ifdef SKIP_ASM
@@ -436,6 +688,76 @@ void cComputer::func_0013A220()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A2B0__9cComputer);
+#ifdef SKIP_ASM
+// The rider's two skill factors for the mode, the round and the difficulty.
+void cComputer::func_0013A2B0()
+{
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    if (roster->Unknown320 == 4) {
+        int round = roster->Unknown330 & 0xFFFF;
+        unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;
+        if (round == 0) {
+            Unknown874 = 0.40481392f;
+            Unknown870 = 0.75485283f;
+        } else if (round == 1) {
+            Unknown874 = 0.7084023f;
+            Unknown870 = 0.9092155f;
+        } else {
+            Unknown874 = 0.95130837f;
+            Unknown870 = 1.0f;
+        }
+        float scale = 1.0f;
+        switch (heat) {
+        case 0:
+            scale = 1.0f;
+            break;
+        case 1:
+            scale = 1.0f;
+            break;
+        case 2:
+            scale = 1.0f;
+            break;
+        case 3:
+            scale = 1.0f;
+            break;
+        case 4:
+            scale = 1.0f;
+            break;
+        case 5:
+            scale = 1.0f;
+            break;
+        case 6:
+            scale = 1.0f;
+            break;
+        case 7:
+            scale = 1.0f;
+            break;
+        }
+        Unknown874 *= scale;
+        Unknown870 *= scale;
+    } else if (roster->Unknown320 == 2) {
+        if (roster->Unknown338 == 0) {
+            Unknown874 = 0.27413622f;
+            Unknown870 = 0.6069216f;
+        } else if (roster->Unknown338 == 1) {
+            Unknown874 = 0.65664715f;
+            Unknown870 = 0.87232536f;
+        } else {
+            Unknown874 = 0.94908917f;
+            Unknown870 = 1.0f;
+        }
+    } else {
+        Unknown874 = 0.50875026f;
+        Unknown870 = 1.0f;
+    }
+    if (Unknown874 > 1.0f) {
+        Unknown874 = 1.0f;
+    }
+    if (Unknown870 > 1.0f) {
+        Unknown870 = 1.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", writeToReplayFrame__9cComputerP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -467,7 +789,7 @@ INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
 
 INCLUDE_ASM("_Unknown/tu_00138210", _$_9cComputer);
 #ifdef SKIP_ASM
-// 89.8%, see doc/problematic_functions.md
+// 89.7%, see doc/problematic_functions.md
 cComputer::~cComputer()
 {
 }
