@@ -37,7 +37,6 @@ extern cMenuSys D_00337E08;
 extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
 extern int D_0032CA18; // D_0032B390.Options.Unknown1680
 extern float D_00337FF8; // D_00337FE8.Unknown10
-extern int D_0032DE8C; // D_0032B390.Roster.Unknown320
 extern int D_0032E5EC; // D_0032B390.Slots
 extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
 extern int D_0032CA3C;

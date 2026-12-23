@@ -33,7 +33,6 @@ static inline float clamp(float value, float low, float high)
 }
 
 extern int D_0032DEA4;
-extern int D_0032DE8C; // the current mode number (0-9)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", __9cComputerii);

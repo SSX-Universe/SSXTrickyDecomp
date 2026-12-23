@@ -46,7 +46,6 @@ void func_00262338(tFE3DUnknown70* manager);
 extern int D_0032DE88; // the current track number
 extern char D_003A8AF0[];
 extern int D_0032DEA4;
-extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
 void func_002B0F68(cFE3DWidget* widget, int id);
 class tAIUnknownTable;

@@ -1618,7 +1618,6 @@ void cFE3DStateNumPlayers::func_0029AD28(cListNode* widget)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateEventSel::func_002764A0()
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -1627,13 +1626,13 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
     switch (getUnknown3C(this)->Unknown140->ID) {
     case 1:
         scene->UnknownA4->unknownSlot1(10);
-        D_0032DE8C = 1;
+        D_0032DE8C = kGameMode1;
         scene->UnknownF0 = 4;
         state = scene->func_00265A58(this);
         break;
     case 0:
         scene->UnknownA4->unknownSlot1(12);
-        D_0032DE8C = 7;
+        D_0032DE8C = kGameMode7;
         scene->UnknownF0 = 0;
         break;
     case 2:
@@ -1642,11 +1641,11 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
         case 1:
             break;
         case 0:
-            D_0032DE8C = 2;
+            D_0032DE8C = kGameMode2;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
         case 2:
-            D_0032DE8C = 4;
+            D_0032DE8C = kGameMode4;
             break;
         }
         break;
@@ -1656,16 +1655,16 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
         case 1:
             break;
         case 0:
-            D_0032DE8C = 3;
+            D_0032DE8C = kGameMode3;
             break;
         case 2:
-            D_0032DE8C = 5;
+            D_0032DE8C = kGameMode5;
             break;
         }
         break;
     case 4:
         scene->UnknownA4->unknownSlot1(11);
-        D_0032DE8C = 6;
+        D_0032DE8C = kGameMode6;
         scene->UnknownF0 = 3;
         scene->func_00263670(1);
         state = D_00337C58->Unknown734->func_00265970(this);

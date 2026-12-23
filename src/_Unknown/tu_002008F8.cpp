@@ -10,8 +10,7 @@
 #include "object/objunknown346488.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2graphicsman.h"
-
-extern int D_0032DE8C; // the current mode number
+#include "main/gamedata.h"
 
 // Descriptive name: keeps a level of detail between two others.
 static inline float clampLevel(float level, float low, float high)

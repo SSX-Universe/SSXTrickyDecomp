@@ -7,6 +7,7 @@
 #include "common.h"
 #include "_Unknown/tu_00167208.h"
 #include "sound/bxaudio.h"
+#include "main/gamedata.h"
 
 // A line that is spoken as several sentences: its number, then the numbers of the sentences (-1 queues a pause), ended
 // by a zero. Size 0x7C.
@@ -131,7 +132,6 @@ int func_0016BAA8(int a, int b);
 void func_00250C10(float angle, float* sine, float* cosine);
 
 extern int D_0032DE88; // the current track number
-extern int D_0032DE8C; // the current mode number (0-9)
 extern float D_00343998; // how near a camera must be for a rider to be heard
 extern const int D_003A2750[10];
 extern const int D_003A38E8[3]; // the points a trick needs for each kind of remark

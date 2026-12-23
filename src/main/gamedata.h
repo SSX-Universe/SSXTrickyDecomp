@@ -253,6 +253,22 @@ public:
     /* 0x1C */ int Values[12];
 };
 
+// Descriptive names: the game's modes (func_00163BB8 has a mask of venues for each). An enum, as retail's stores of one
+// move past stores of ints; the constants are only numbered, as nothing names the modes.
+enum tGameMode {
+    kGameMode0 = 0,
+    kGameMode1 = 1,
+    kGameMode2 = 2,
+    kGameMode3 = 3,
+    kGameMode4 = 4,
+    kGameMode5 = 5,
+    kGameMode6 = 6,
+    kGameMode7 = 7,
+    kGameMode8 = 8,
+    kGameMode9 = 9
+};
+extern tGameMode D_0032DE8C; // the current mode: D_0032B390.Roster.Unknown320
+
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
 class tAIUnknownRoster {
