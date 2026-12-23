@@ -56,7 +56,7 @@ void tCrowdInstance::func_0021EFB0()
         } while (k < 15);
         const t4Vector* position = slot->pCrowdObjectPos;
         int slotVolume = slot->mVolume;
-        float weight = (float)slotVolume / (float)(best + slotVolume);
+        float weight = static_cast<float>(slotVolume) / static_cast<float>(best + slotVolume);
         mean.Vector.X += (position->Vector.X - mean.Vector.X) * weight;
         mean.Vector.Y += (position->Vector.Y - mean.Vector.Y) * weight;
         mean.Vector.Z += (position->Vector.Z - mean.Vector.Z) * weight;
@@ -68,7 +68,7 @@ void tCrowdInstance::func_0021EFB0()
         }
         if (mNumCrowdAmbience >= 2) {
             int index = entry->mIndex;
-            weight = (float)slotVolume / (float)(entryMax[index] + slotVolume);
+            weight = static_cast<float>(slotVolume) / static_cast<float>(entryMax[index] + slotVolume);
             entryPos[index].Vector.X += (position->Vector.X - entryPos[index].Vector.X) * weight;
             entryPos[index].Vector.Y += (position->Vector.Y - entryPos[index].Vector.Y) * weight;
             entryPos[index].Vector.Z += (position->Vector.Z - entryPos[index].Vector.Z) * weight;

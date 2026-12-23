@@ -88,7 +88,7 @@ cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volCont
 
 INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceii);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
+// 94.6%, see doc/problematic_functions.md
 extern const char* D_003436FC; // the speech config file
 
 // Reads the section's file names, and loads its headers file and banks.
@@ -117,12 +117,11 @@ void cSpeechInstance::LoadConfig(int index, int section)
                     sprintf(path, "%seventdat\\events.evt", mBasePath);
                     char* entry = path;
                     int length = func_002FD260(path);
-                    int i = 0;
-                    while (i < length) {
-                        if (path[i++] == '|') {
-                            strncpy(directory, path, i);
-                            entry = path + i;
-                            directory[i] = 0;
+                    for (int i = 0; i < length; i++) {
+                        if (path[i] == '|') {
+                            strncpy(directory, path, i + 1);
+                            entry = path + i + 1;
+                            directory[i + 1] = 0;
                             break;
                         }
                     }
@@ -240,7 +239,7 @@ void cSpeechInstance::AddBank(const char* name, void* data)
 
 INCLUDE_ASM("sound/speechsys", func_00228400__15cSpeechInstanceP13tSpeechSample);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 int cSpeechInstance::func_00228400(tSpeechSample* sample)
 {
     for (int i = 0; i < mNumBanks; i++) {
@@ -256,34 +255,34 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                 if (D_00343700->STREAM_Playing(mStream)) {
                     if (otherTime > 300) {
                         if (difference >= 40) {
-                            int early = otherTime - 30 < time;
-                            int delay = early * length + otherTime - 30;
+                            otherTime += (otherTime - 30 < time) * length;
+                            otherTime -= 30;
                             handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                                 mRadius);
                             if (handle >= 0) {
-                                D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                                D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
                             }
                             return handle;
                         }
                     } else {
-                        int delay = otherTime - 30;
-                        delay += length;
+                        otherTime -= 30;
+                        otherTime += length;
                         handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                             mRadius);
                         if (handle >= 0) {
-                            D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                            D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
                         }
                         return handle;
                     }
                 }
             } else if (Unknown348 && Unknown004 != -1) {
-                int delay = otherTime - 30;
-                if (delay < 300) {
-                    delay += length;
+                otherTime -= 30;
+                if (otherTime < 300) {
+                    otherTime += length;
                 }
                 handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
                 if (handle >= 0) {
-                    D_00343700->MONITOR_Create(delay, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                    D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
                 }
                 return handle;
             }

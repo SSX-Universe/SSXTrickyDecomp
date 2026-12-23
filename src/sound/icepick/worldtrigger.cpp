@@ -150,7 +150,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", func_0022B2F0__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_0022B2F0(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = 0;
     if (offset > 0) {
         inPool = offset < D_00345E48.Size;
@@ -168,7 +168,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", func_0022B330__FPv);
 // Another copy of it (operator delete[]).
 void func_0022B330(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = 0;
     if (offset > 0) {
         inPool = offset < D_00345E48.Size;
