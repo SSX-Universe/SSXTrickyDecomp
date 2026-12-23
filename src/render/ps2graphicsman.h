@@ -5,6 +5,7 @@
 #include "object/materialrecord.h"
 #include "math/vector.h"
 #include "math/matrix.h"
+#include "render/mdfblendedmatrix.h"
 #include "math/vector2.h"
 #include "shape.h"
 
@@ -433,11 +434,13 @@ public:
     virtual void func_001DFF88(); // slot 94 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2E0(); // slot 95 (signature unknown, declared to keep the vtable order)
     virtual void* func_001E9FF0();                             // slot 96
-    virtual void func_001E7AC0(); // slot 97 (signature unknown, declared to keep the vtable order)
+    // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats
+    virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
+                                         int count, t4Matrix* out);
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data); // slot 98
     virtual void func_001DEE80(int numMatrices, const unsigned long* const* matrices); // slot 99: sends the light matrices and the matrices to VU1
     virtual void func_001DF2D8(int numMatrices, const unsigned long* const* matrices); // slot 100: sends the matrices alone
-    virtual void func_001DF120(); // slot 101 (signature unknown, declared to keep the vtable order)
+    virtual void func_001DF120(float scale); // slot 101: divides LightMatrix0 by scale and sends the light matrices
     void ComputeNetMatrix(); // SSX 3's name
     void func_001E93B8(int value, int value2);
     void func_001E88C8(); // sends the draw state manager what changed in the current draw state

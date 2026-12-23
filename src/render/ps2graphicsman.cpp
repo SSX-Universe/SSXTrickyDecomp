@@ -1227,7 +1227,33 @@ void cPS2GraphicsMan::func_001DEE80(int numMatrices, const unsigned long* const*
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DF120);
+INCLUDE_ASM("render/ps2graphicsman", func_001DF120__15cPS2GraphicsManf);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001DF120(float scale)
+{
+    unsigned long* start = VifPtr;
+    *VifPtr++ = 0x60000008;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x1100000000000000;
+    *VifPtr++ = 0x6C07000700000000;
+    LightMatrix0 *= 1.0f / scale;
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[0];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[1];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[2];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[3];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[4];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[5];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[0];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[1];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[2];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[3];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[4];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[5];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[6];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[7];
+    setCommand(mCurrentDrawState, mDrawStateDirty, 8, start);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DF2D8__15cPS2GraphicsManiPCPCUl);
 #ifdef SKIP_ASM
@@ -2633,7 +2659,31 @@ void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7AC0);
+INCLUDE_ASM("render/ps2graphicsman", GenerateBlendedMatrices__15cPS2GraphicsManPC8t4MatrixPiPC17tMdfBlendedMatrixiP8t4Matrix);
+#ifdef SKIP_ASM
+// Builds each blended matrix as the weighted sum of its bone matrices.
+void cPS2GraphicsMan::GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
+                                              int count, t4Matrix* out)
+{
+    if (!out) {
+        out = BlendedMats;
+    }
+    for (int i = 0; i < count; i++) {
+        const tMdfBlendedMatrix* entry = &table[i];
+        t4Matrix* blended = &out[i];
+        const tMdfBlendedMatrixComponent* component = entry->m_matrixList;
+        *blended = matrices[partOffsets[component->m_iPartId] + component->m_iMatrixId];
+        *blended *= component->m_iWeight / 100.0f;
+        component++;
+        for (int j = 1; j < entry->m_iNumMatrices; j++) {
+            t4Matrix matrix = matrices[partOffsets[component->m_iPartId] + component->m_iMatrixId];
+            matrix *= component->m_iWeight / 100.0f;
+            *blended = *blended + matrix;
+            component++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", PackUv__12cPS2GridMeshPsiRC8t2Vector);
 #ifdef SKIP_ASM
