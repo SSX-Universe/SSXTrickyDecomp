@@ -239,6 +239,7 @@ public:
     void func_00213B38();
     void func_00214428();
     void func_00214650();
+    void func_00212E98(int which);
     void func_00213D60();
     void func_00213F88();
     void func_002141D0();
