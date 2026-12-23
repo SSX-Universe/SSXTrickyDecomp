@@ -12,6 +12,7 @@
 #include "render/ps2lightman.h"
 #include "bx/appman.h"
 #include "string.h"
+#include "memmove.h"
 #include "eedmac.h"
 #include "libgraph.h"
 #include "libdev.h"
@@ -41,6 +42,25 @@ static inline int bracketInt(int low, int value, int high)
     }
     return value;
 }
+
+// The VU1 programs' entry points (micro memory addresses; the MSCAL immediate is the address / 8).
+extern char D_70[];  // the matrix upload
+extern char D_130[]; // a grid mesh's first chunk
+extern char D_1E0[]; // a grid mesh's other chunks
+extern char D_5E0[]; // the menu strip
+
+// What func_001E93B8 does, inlined: sets the command (and its packet) the draw state manager runs next.
+static inline void setCommand(tDrawState* state, bool& dirty, int command, unsigned long* packet)
+{
+    int address = reinterpret_cast<int>(packet);
+    if (state->Unknown10 != command || state->Unknown00 != address) {
+        state->Unknown00 = address;
+        dirty = true;
+        state->Unknown10 = command;
+    }
+}
+
+int REF_decode(const void* packed, void* dest, int flag); // EA's refpack decoder
 
 // Whether the block lies in the pool.
 static inline int isInPool(const tMemPool* pool, const void* block)
@@ -126,7 +146,7 @@ void cPS2GraphicsMan::Init()
     ViewportStack[0].ZBias = 0.0f;
     mCurrentDrawState = DrawStateStack;
     mCurrentDrawState->func_001C71B0();
-    mDrawStateDirty = 1;
+    mDrawStateDirty = true;
     mDrawStateDirty2 = 1;
     mDrawStateDepth = 0;
     CurrentDisplayMode = -1;
@@ -388,6 +408,67 @@ INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCc
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
 
 INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
+#ifdef SKIP_ASM
+// 98%, see doc/problematic_functions.md
+// Draws a strip of menu vertices in packets of at most 0x49, each overlapping the last by two.
+void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown)
+{
+    unsigned int program = reinterpret_cast<unsigned int>(D_5E0) >> 3;
+    tDrawState* state = mCurrentDrawState;
+    if (state->Unknown10 != 5 || state->Unknown00 != 0) {
+        mDrawStateDirty = true;
+        state->Unknown10 = 5;
+        state->Unknown00 = 0;
+    }
+    ComputeNetMatrix();
+    unsigned long prim;
+    unsigned long regs;
+    if (mCurrentDrawState->Unknown08 >= 0) {
+        prim = 0x5C;
+        regs = 0x412;
+    } else {
+        prim = 0x4C;
+        regs = 0x41F;
+    }
+    unsigned long* start = VifPtr;
+    int vertex = 0;
+    bool overlap = false;
+    while (numVertices != 0) {
+        int n;
+        if (overlap) {
+            n = numVertices < 0x48 ? numVertices : 0x47;
+            vertex -= 2;
+            numVertices -= n;
+            n += 2;
+        } else {
+            n = numVertices < 0x4A ? numVertices : 0x49;
+            numVertices -= n;
+        }
+        *VifPtr++ = (n * 3 + 4) | 0x10000000;
+        *VifPtr++ = 0;
+        *VifPtr++ = 0;
+        *VifPtr++ = static_cast<unsigned long>(static_cast<unsigned int>((n * 3 + 2) << 16) | 0x6C008000) << 32;
+        *VifPtr++ = static_cast<unsigned long>(n) | (1UL << 15) | (1UL << 46) | (prim << 47) | (3UL << 60);
+        *VifPtr++ = regs;
+        *VifPtr++ = static_cast<long>(n) * 3;
+        *VifPtr++ = 0;
+        tBxVertex* dest = reinterpret_cast<tBxVertex*>(VifPtr);
+        int count = n;
+        while (count--) {
+            *dest++ = vertices[vertex];
+            vertex++;
+        }
+        VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<tBxVertex*>(VifPtr) + n);
+        *VifPtr++ = 0;
+        *VifPtr++ = static_cast<unsigned long>(program | 0x14000000) << 32;
+        overlap = true;
+    }
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    AddDMAToWorld(start, end, false);
+    setCommand(mCurrentDrawState, mDrawStateDirty, 0, 0);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEA88__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -507,15 +588,100 @@ int cPS2GraphicsMan::DeleteGridMesh(cGridMesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DEE80);
+INCLUDE_ASM("render/ps2graphicsman", func_001DEE80__15cPS2GraphicsManiPCPCUl);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001DEE80(int numMatrices, const unsigned long* const* matrices)
+{
+    unsigned long* start = VifPtr;
+    *VifPtr++ = (numMatrices * 4 + 9) | 0x60000000;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x1100000000000000;
+    *VifPtr++ = static_cast<unsigned long>(static_cast<unsigned int>((numMatrices * 4 + 7) << 16) | 0x6C000007) << 32;
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[0];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[1];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[2];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[3];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[4];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix0)[5];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[0];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[1];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[2];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[3];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[4];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[5];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[6];
+    *VifPtr++ = reinterpret_cast<const unsigned long*>(&LightMatrix1)[7];
+    for (int i = 0; i < numMatrices; i++) {
+        const unsigned long* matrix = matrices[i];
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+    }
+    *VifPtr++ = 0;
+    *VifPtr++ = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_70) >> 3) | 0x14000000) << 32;
+    setCommand(mCurrentDrawState, mDrawStateDirty, 8, start);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DF120);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DF2D8);
+INCLUDE_ASM("render/ps2graphicsman", func_001DF2D8__15cPS2GraphicsManiPCPCUl);
+#ifdef SKIP_ASM
+// 98%, see doc/problematic_functions.md
+void cPS2GraphicsMan::func_001DF2D8(int numMatrices, const unsigned long* const* matrices)
+{
+    *VifPtr++ = (numMatrices * 4 + 2) | 0x10000000;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x1100000000000000;
+    *VifPtr++ = static_cast<unsigned long>(static_cast<unsigned int>((numMatrices * 4) << 16) | 0x6C00000E) << 32;
+    for (int i = 0; i < numMatrices; i++) {
+        const unsigned long* matrix = matrices[i];
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+        *VifPtr++ = *matrix++;
+    }
+    *VifPtr++ = static_cast<unsigned long>(numMatrices) << 32 | 0x600103FF;
+    *VifPtr++ = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_70) >> 3) | 0x14000000) << 32 | 0x11000000;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DF478);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DFE30);
+INCLUDE_ASM("render/ps2graphicsman", func_001DFE30__15cPS2GraphicsManiiPCUlT3T3);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+                                    const unsigned long* vector2)
+{
+    unsigned long* start = VifPtr;
+    *VifPtr++ = 0x60000007;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x1000000000000000;
+    *VifPtr++ = 0x6C06000000000000;
+    *VifPtr++ = matrix[0];
+    *VifPtr++ = matrix[1];
+    *VifPtr++ = matrix[2];
+    *VifPtr++ = matrix[3];
+    *VifPtr++ = matrix[4];
+    *VifPtr++ = matrix[5];
+    *VifPtr++ = matrix[6];
+    *VifPtr++ = matrix[7];
+    *VifPtr++ = vector[0];
+    *VifPtr++ = vector[1];
+    *VifPtr++ = vector2[0];
+    *VifPtr++ = vector2[1];
+    setCommand(mCurrentDrawState, mDrawStateDirty, 9, start);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DFF88);
 
@@ -857,6 +1023,46 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
+#ifdef SKIP_ASM
+// 87%, see doc/problematic_functions.md
+// The size a refpacked block unpacks to (three bytes, high byte first).
+static inline int unpackedSize(const unsigned char* packed)
+{
+    int size = 0;
+    int n = 3;
+    packed += 2;
+    while (n--) {
+        size = (size << 8) + *packed++;
+    }
+    return size;
+}
+
+// Replaces a texture's pixels with a shape's. A refpacked shape is unpacked into a temporary copy first.
+void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
+{
+    const char* clut = 0;
+    if (shape->Unknown00 & 0xFFFFFF00) {
+        const SHAPE* palette = reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8));
+        clut = palette ? reinterpret_cast<const char*>(palette + 1) : 0;
+    }
+    if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == 0x10 &&
+        reinterpret_cast<const unsigned char*>(shape + 1)[1] == 0xFB) {
+        const unsigned char* packed = reinterpret_cast<const unsigned char*>(shape + 1);
+        int size = unpackedSize(packed) + 0x10;
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        if (buffer) {
+            MEM_fill(buffer, 0, size);
+        }
+        MEM_move(buffer, shape, 0x10);
+        REF_decode(packed, buffer + 1, 1);
+        *reinterpret_cast<unsigned char*>(buffer) &= 0x7F;
+        mTexMan->SetNewTextureData(reinterpret_cast<const char*>(buffer + 1), clut, textureId);
+        REAL__MEM_free(buffer);
+    } else {
+        mTexMan->SetNewTextureData(reinterpret_cast<const char*>(shape + 1), clut, textureId);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcT2);
 
@@ -957,7 +1163,34 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E1F28);
 
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E2948);
+INCLUDE_ASM("render/ps2graphicsman", func_001E2948__15cPS2GraphicsManPC15tMeshQuadRecordP8t3VectorT2P8t2Vector);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+// Unpacks the four corners of a mesh's first context: vertices, normals and UVs (4.12 fixed point).
+void cPS2GraphicsMan::func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs)
+{
+    const char* data = mesh->Contexts[0]->Data;
+    const short* packedUvs = reinterpret_cast<const short*>(data + 0x90);
+    const short* packedNormals = reinterpret_cast<const short*>(data + 0xD0);
+    const short* packedVerts = reinterpret_cast<const short*>(data + 0x100);
+    for (int i = 0; i < 4; i++) {
+        verts->Vector.X = packedVerts[0] * (1.0f / 32767.0f);
+        verts->Vector.Y = packedVerts[1] * (1.0f / 32767.0f);
+        verts->Vector.Z = packedVerts[2] * (1.0f / 32767.0f);
+        packedVerts += 3;
+        verts++;
+        normals->Vector.X = packedNormals[0] * (1.0f / 32767.0f);
+        normals->Vector.Y = packedNormals[1] * (1.0f / 32767.0f);
+        normals->Vector.Z = packedNormals[2] * (1.0f / 32767.0f);
+        packedNormals += 3;
+        normals++;
+        uvs->Vector.X = packedUvs[0] * (1.0f / 4096.0f);
+        uvs->Vector.Y = packedUvs[1] * (1.0f / 4096.0f);
+        packedUvs += 2;
+        uvs++;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E2A60);
 
@@ -1084,6 +1317,77 @@ bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int 
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
+#ifdef SKIP_ASM
+// 94%, see doc/problematic_functions.md
+// Uploads rows of an image from main memory to the GS through the scratchpad: the bytes per row come from the pixel
+// format, then each chunk of at most 0x7FFF0 bytes gets a 0x90-byte packet (a DMA cnt tag, an A+D GIF tag with
+// BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH and TRXDIR, an IMAGE GIF tag and a DMA ref, refe on the last chunk). dbp is
+// FrameBufferPage << 5 from UploadImage.
+void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay)
+{
+    int bpr = 0;
+    unsigned long* packet = reinterpret_cast<unsigned long*>(0x70000000);
+
+    switch (psm) {
+    case 0:
+        bpr = w << 2;
+        break;
+    case 1:
+        bpr = w * 3;
+        break;
+    case 2:
+    case 10:
+        bpr = w << 1;
+        break;
+    case 0x13:
+        bpr = w;
+        break;
+    case 0x14:
+        bpr = w >> 1;
+        break;
+    }
+
+    // Wait for the GIF channel.
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) {
+    }
+
+    do {
+        unsigned long srcHi = static_cast<unsigned long>(src) << 32;
+        int qwc;
+        int rows = 0x7FFF0 / bpr;
+        if (height < rows) {
+            rows = height;
+        }
+        packet[0] = 0x10000007;
+        packet[1] = 0;
+        packet[2] = 0x1000000000000005;
+        packet[3] = 0xE;
+        packet[4] = (static_cast<unsigned long>(dbp) << 32) | (static_cast<unsigned long>(dbw >> 6) << 48) |
+                    (static_cast<unsigned long>(psm) << 56);
+        packet[5] = 0x50; // BITBLTBUF
+        packet[6] = (static_cast<unsigned long>(dsax) << 32) | (static_cast<unsigned long>(dsay) << 48);
+        packet[7] = 0x51; // TRXPOS
+        packet[9] = 0x52; // TRXREG
+        packet[10] = 0;
+        packet[11] = 0x3F; // TEXFLUSH
+        packet[12] = 0;
+        packet[13] = 0x53; // TRXDIR
+        packet[8] = w | (static_cast<unsigned long>(rows) << 32);
+        height -= rows;
+        qwc = (bpr * rows) >> 4;
+        packet[14] = static_cast<unsigned long>(qwc) | (1UL << 15) | (2UL << 58);
+        packet[15] = 0;
+        int id = 3;
+        packet[16] = qwc | (height != 0 ? srcHi | (static_cast<unsigned long>(id) << 28) : srcHi);
+        dsay += rows;
+        packet[17] = 0;
+        packet += 18;
+        src += bpr * rows;
+    } while (height != 0);
+
+    func_002408C8(reinterpret_cast<void*>(0x70000000), 6);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVertexP8t4VectorPi);
 
@@ -1335,6 +1639,98 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripPc);
+#ifdef SKIP_ASM
+// 53%, see doc/problematic_functions.md
+// A VIF UNPACK code: VU address, element count, FLG bit (address relative to TOPS) and the command byte, as the
+// high word (SSX 3's).
+static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)
+{
+    return (addr | cmd) | ((num << 16) | (flg << 15));
+}
+
+// The quadwords that size bytes take, rounded up.
+static inline int quadwords(int size)
+{
+    int count = size / 16;
+    if (size & 15) {
+        count++;
+    }
+    return count;
+}
+
+// Builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, colours and vertices for each
+// chunk, then the program call) and points the strips at their data in it.
+void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem)
+{
+    unsigned int first = reinterpret_cast<unsigned int>(D_130) >> 3;
+    unsigned int next = reinterpret_cast<unsigned int>(D_1E0) >> 3;
+    MEM_fill(mem, 0, BufferQwc << 4);
+    unsigned long* p = reinterpret_cast<unsigned long*>(mem);
+    int strip = 0;
+    *p++ = (BufferQwc - 3) | 0x10000000;
+    *p++ = 0;
+    for (int i = 0; i < NumChunks; i++) {
+        int base = i == 0 ? 0xB : 0;
+        *p++ = 0x0100010100000000;
+        *p++ = static_cast<unsigned long>(static_cast<unsigned int>(base) | 0x6C028000) << 32;
+        *p++ = static_cast<unsigned long>(Chunks[i].NumVertices) | (1UL << 15) | (1UL << 46) | (0x5CUL << 47) | (3UL << 60);
+        *p++ = 0x412;
+        *p++ = Chunks[i].NumStrips;
+        *p++ = Chunks[i].NumVertices;
+        *p++ = 0x0100010100000000;
+        *p++ = static_cast<unsigned long>(VifUnpackCode(base + 2, Chunks[i].NumStrips, 1, 0x66000000)) << 32;
+        unsigned char* lengths = reinterpret_cast<unsigned char*>(p);
+        for (int j = 0; j < Chunks[i].NumStrips; j++) {
+            *lengths++ = static_cast<unsigned char>(stripLen) * 3;
+            *lengths++ = 0;
+        }
+        p += quadwords(Chunks[i].NumStrips * 2) * 2;
+        int offset = Chunks[i].NumStrips + 2;
+        p[0] = 0x3000000005000000;
+        p[1] = 0;
+        p[2] = 0x0000100000001000;
+        p[3] = 0x5050505020000000;
+        p[4] = 0x0100010300000000;
+        p[5] = static_cast<unsigned long>(VifUnpackCode(base + offset, Chunks[i].NumVertices, 1, 0x75000000)) << 32;
+        p += 6;
+        short* uvs = reinterpret_cast<short*>(p);
+        p += quadwords(Chunks[i].NumVertices * 4) * 2;
+        p[0] = 0x3000000005000000;
+        p[1] = 0;
+        p[2] = 0x0000800000000000;
+        p[3] = 0x4040404020000000;
+        p[4] = 0x0100010300000000;
+        p[5] = static_cast<unsigned long>(VifUnpackCode(base + 1 + offset, Chunks[i].NumVertices, 1, 0x79000000)) << 32;
+        p += 6;
+        short* colours = reinterpret_cast<short*>(p);
+        p += quadwords(Chunks[i].NumVertices * 6) * 2;
+        p[0] = 0x0100010300000000;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(base + 2 + offset, Chunks[i].NumVertices, 1, 0x79000000)) << 32;
+        p += 2;
+        short* verts = reinterpret_cast<short*>(p);
+        p += quadwords(Chunks[i].NumVertices * 6) * 2;
+        if (i == 0) {
+            *p++ = 0;
+            *p++ = static_cast<unsigned long>(first | 0x14000000) << 32;
+        } else {
+            *p++ = 0;
+            *p++ = static_cast<unsigned long>(next | 0x14000000) << 32;
+        }
+        for (int j = 0; j < Chunks[i].NumStrips; j++) {
+            int vertex = j * stripLen;
+            strips[strip].cnt = stripLen;
+            strips[strip].Uvs = uvs + vertex * 2;
+            strips[strip].Verts = verts + vertex * 3;
+            strips[strip].Colours = colours + vertex * 3;
+            strip++;
+        }
+    }
+    *p++ = 0x60000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x0100010100000000;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetLensFXCallBack__15cPS2GraphicsManPFPv_vPv);
 #ifdef SKIP_ASM
@@ -1397,9 +1793,9 @@ INCLUDE_ASM("render/ps2graphicsman", AddDMAToWorld__15cPS2GraphicsManPUlT1b);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
 {
-    if (mDrawStateDirty != 0) {
+    if (mDrawStateDirty) {
         mDrawStateMan->func_001C4D68(mCurrentDrawState);
-        mDrawStateDirty = 0;
+        mDrawStateDirty = false;
     }
     if (mDrawStateDirty2 != 0) {
         mDrawStateMan->func_001C4D30(mCurrentDrawState->Unknown08, mCurrentDrawState->Unknown0A);
@@ -1413,9 +1809,9 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E88C8__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::func_001E88C8()
 {
-    if (mDrawStateDirty != 0) {
+    if (mDrawStateDirty) {
         mDrawStateMan->func_001C4D68(mCurrentDrawState);
-        mDrawStateDirty = 0;
+        mDrawStateDirty = false;
     }
     if (mDrawStateDirty2 != 0) {
         mDrawStateMan->func_001C4D30(mCurrentDrawState->Unknown08, mCurrentDrawState->Unknown0A);
@@ -1689,75 +2085,97 @@ INCLUDE_ASM("render/ps2graphicsman", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E91A0__15cPS2GraphicsManUci);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E91A0(unsigned char value, int selector)
 {
-    tDrawState* state = mCurrentDrawState;
     if (selector == 0) {
-        if (state->Unknown0C != value) {
-            state->Unknown0C = value;
-            mDrawStateDirty = 1;
+        if (mCurrentDrawState->Unknown0C != value) {
+            mCurrentDrawState->Unknown0C = value;
+            mDrawStateDirty = true;
         }
-    } else if (state->Unknown0D != value) {
-        state->Unknown0D = value;
-        mDrawStateDirty = 1;
+    } else {
+        if (mCurrentDrawState->Unknown0D != value) {
+            mCurrentDrawState->Unknown0D = value;
+            mDrawStateDirty = true;
+        }
     }
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E91E8__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 20%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E91E8(int mode)
 {
-    tDrawState* state = mCurrentDrawState;
-    int a;
-    int b = 3;
+    tDrawState* state;
     switch (mode) {
-    case 0:
-        a = 3;
-        b = 0;
-        break;
     case 1:
-        a = 6;
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 6 || state->Unknown15 != 3) {
+            state->Unknown15 = 3;
+            state->Unknown17 = 6;
+            mDrawStateDirty = true;
+        }
         break;
     case 2:
-        a = 7;
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 7 || state->Unknown15 != 3) {
+            state->Unknown15 = 3;
+            state->Unknown17 = 7;
+            mDrawStateDirty = true;
+        }
+        break;
+    case 0:
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 3 || state->Unknown15 != 0) {
+            state->Unknown15 = 0;
+            state->Unknown17 = 3;
+            mDrawStateDirty = true;
+        }
         break;
     case 4:
-        a = 9;
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 9 || state->Unknown15 != 3) {
+            state->Unknown15 = 3;
+            state->Unknown17 = 9;
+            mDrawStateDirty = true;
+        }
         break;
     case 5:
-        a = 0xA;
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 0xA || state->Unknown15 != 3) {
+            state->Unknown15 = 3;
+            state->Unknown17 = 0xA;
+            mDrawStateDirty = true;
+        }
         break;
-    default:
-        a = 1;
+    case -1:
+    case 3:
+        state = mCurrentDrawState;
+        if (state->Unknown17 != 1 || state->Unknown15 != 3) {
+            state->Unknown15 = 3;
+            state->Unknown17 = 1;
+            mDrawStateDirty = true;
+        }
         break;
-    }
-    if (state->Unknown17 != a || state->Unknown15 != b) {
-        state->Unknown17 = a;
-        mDrawStateDirty = 1;
-        state->Unknown15 = b;
     }
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9338__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
-// 52%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E9338(int value, int selector)
 {
     tDrawState* state = mCurrentDrawState;
     if (selector == 0) {
-        if (state->Unknown14 != value) {
-            state->Unknown14 = value;
-            mDrawStateDirty = 1;
+        if (state->Unknown14 == value) {
+            return;
         }
+        state->Unknown14 = value;
+        mDrawStateDirty = true;
         return;
     }
     if (state->Unknown16 != value) {
         state->Unknown16 = value;
-        mDrawStateDirty = 1;
+        mDrawStateDirty = true;
     }
 }
 #endif
@@ -1783,13 +2201,12 @@ void cPS2GraphicsMan::SetTexture(int textureId, unsigned int context)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E93B8__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
-// 76%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E93B8(int value, int value2)
 {
     tDrawState* state = mCurrentDrawState;
-    if (!(state->Unknown10 == value && state->Unknown00 == value2)) {
+    if (state->Unknown10 != value || state->Unknown00 != value2) {
         state->Unknown00 = value2;
-        mDrawStateDirty = 1;
+        mDrawStateDirty = true;
         state->Unknown10 = value;
     }
 }
@@ -1801,23 +2218,22 @@ void cPS2GraphicsMan::func_001E93E8(int value, int value2)
 {
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown0E != value || state->Unknown04 != value2) {
-        state->Unknown04 = value2;
-        mDrawStateDirty = 1;
         state->Unknown0E = value;
+        state->Unknown04 = value2;
+        mDrawStateDirty = true;
     }
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9418__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 76%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E9418(int value)
 {
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown15 != value || state->Unknown17 != value) {
-        state->Unknown17 = value;
-        mDrawStateDirty = 1;
         state->Unknown15 = value;
+        state->Unknown17 = value;
+        mDrawStateDirty = true;
     }
 }
 #endif
@@ -1837,7 +2253,7 @@ void cPS2GraphicsMan::func_001E9458(int value)
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown0F != value) {
         state->Unknown0F = value;
-        mDrawStateDirty = 1;
+        mDrawStateDirty = true;
     }
 }
 #endif
@@ -1848,7 +2264,7 @@ void cPS2GraphicsMan::func_001E9478(int value, int value2, float f)
 {
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown12 != value || state->Unknown13 != value2 || static_cast<float>(state->Unknown06) != f) {
-        mDrawStateDirty = 1;
+        mDrawStateDirty = true;
         state->Unknown12 = value;
         state->Unknown13 = value2;
         state->Unknown06 = static_cast<short>(f * 128.0f);
@@ -1863,7 +2279,7 @@ void cPS2GraphicsMan::func_001E94E8(int value)
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown11 != value) {
         state->Unknown11 = value;
-        mDrawStateDirty = 1;
+        mDrawStateDirty = true;
     }
 }
 #endif
@@ -1889,7 +2305,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9628__15cPS2GraphicsMan);
 void cPS2GraphicsMan::func_001E9628()
 {
     mCurrentDrawState->func_001C71B0();
-    mDrawStateDirty = 1;
+    mDrawStateDirty = true;
     mDrawStateDirty2 = 1;
     func_001E88C8();
 }
@@ -1901,7 +2317,7 @@ void cPS2GraphicsMan::func_001E9670()
 {
     mCurrentDrawState--;
     mDrawStateDepth--;
-    mDrawStateDirty = 1;
+    mDrawStateDirty = true;
     mDrawStateDirty2 = 1;
 }
 #endif

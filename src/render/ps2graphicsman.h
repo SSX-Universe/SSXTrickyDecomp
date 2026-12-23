@@ -35,6 +35,16 @@ enum eGMTexLockType {
     GM_TEXTYPE_VRAM = 4,
 };
 
+// What func_001E2948 reads a quad's packed corners through (unnamed).
+struct tMeshQuadContext {
+    /* 0x0 */ char Unknown00[0xC];
+    /* 0xC */ char* Data; // UVs at 0x90, normals at 0xD0, vertices at 0x100
+};
+struct tMeshQuadRecord {
+    /* 0x00 */ char Unknown00[0x28];
+    /* 0x28 */ tMeshQuadContext** Contexts;
+};
+
 // An image's header, the pixels following it (EA's SHAPE; SSX 3's stand-in). Only what AddTexture reads is declared.
 struct SHAPE {
     /* 0x00 */ int Unknown00; // its low byte is the pixel type, the rest the offset of the next image (the palette)
@@ -186,27 +196,28 @@ public:
 };
 
 // The state of one GS draw call that the draw state manager (render/bxps2tex.h) compares and caches (0x1C bytes; the
-// vtable pointer is at 0x18, its one virtual resets the state). Only the offsets are known.
+// vtable pointer is at 0x18, its one virtual resets the state). Only the offsets are known. Which members are
+// bit-fields shows in the order the compiler stores them against the bool flags (they do not alias, plain bytes do).
 class tPS2DrawState {
 public:
     virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA
     /* 0x00 */ int Unknown00;
     /* 0x04 */ unsigned short Unknown04;
-    /* 0x06 */ short Unknown06;
+    /* 0x06 */ int Unknown06 : 16;
     /* 0x08 */ short Unknown08;
     /* 0x0A */ short Unknown0A;
     /* 0x0C */ unsigned char Unknown0C;
     /* 0x0D */ unsigned char Unknown0D;
-    /* 0x0E */ unsigned char Unknown0E;
-    /* 0x0F */ unsigned char Unknown0F;
+    /* 0x0E */ unsigned int Unknown0E : 8;
+    /* 0x0F */ unsigned int Unknown0F : 8;
     /* 0x10 */ unsigned char Unknown10;
-    /* 0x11 */ unsigned char Unknown11;
-    /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ unsigned char Unknown13;
+    /* 0x11 */ unsigned int Unknown11 : 8;
+    /* 0x12 */ unsigned int Unknown12 : 8;
+    /* 0x13 */ unsigned int Unknown13 : 8;
     /* 0x14 */ unsigned char Unknown14;
-    /* 0x15 */ unsigned char Unknown15;
-    /* 0x16 */ unsigned char Unknown16;
-    /* 0x17 */ unsigned char Unknown17;
+    /* 0x15 */ unsigned int Unknown15 : 8;
+    /* 0x16 */ unsigned int Unknown16 : 8;
+    /* 0x17 */ unsigned int Unknown17 : 8;
 };
 
 // The draw state the manager keeps in a stack (Tricky's, 0x1C bytes; SSX 3's is 0x14) is the draw state manager's.
@@ -376,7 +387,7 @@ public:
     // alpha argument. The caller in object/railmannode passes (instance, materials, node, node + 0x40, 0, 0)).
     virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags);
-    virtual void func_001E2948(); // slot 85 (signature unknown, declared to keep the vtable order)
+    virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs); // slot 85: unpacks a mesh quad
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
     virtual void func_001E9068(); // slot 87: clears the patch manager's patches
     virtual void func_001E9038(); // slot 88: draws the patch manager's patches
@@ -384,15 +395,17 @@ public:
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
     virtual void func_001DF478(); // slot 91 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2E8(); // slot 92 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DFE30(); // slot 93 (signature unknown, declared to keep the vtable order)
+    virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+                               const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     virtual void func_001DFF88(); // slot 94 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2E0(); // slot 95 (signature unknown, declared to keep the vtable order)
     virtual void* func_001E9FF0();                             // slot 96
     virtual void func_001E7AC0(); // slot 97 (signature unknown, declared to keep the vtable order)
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data); // slot 98
-    virtual void func_001DEE80(); // slot 99 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DF2D8(); // slot 100 (signature unknown, declared to keep the vtable order)
+    virtual void func_001DEE80(int numMatrices, const unsigned long* const* matrices); // slot 99: sends the light matrices and the matrices to VU1
+    virtual void func_001DF2D8(int numMatrices, const unsigned long* const* matrices); // slot 100: sends the matrices alone
     virtual void func_001DF120(); // slot 101 (signature unknown, declared to keep the vtable order)
+    void ComputeNetMatrix(); // SSX 3's name
     void func_001E93B8(int value, int value2);
     void func_001E88C8(); // sends the draw state manager what changed in the current draw state
     void SetScreenBrightness(float brightness);
@@ -454,7 +467,7 @@ public:
     /* 0x3FC */ tDrawState DrawStateStack[4]; // descriptive name
     /* 0x46C */ int mDrawStateDepth;
     /* 0x470 */ tDrawState* mCurrentDrawState;
-    /* 0x474 */ int mDrawStateDirty;
+    /* 0x474 */ bool mDrawStateDirty;
     /* 0x478 */ int mDrawStateDirty2;
     /* 0x47C */ cPS2TexMan* mTexMan;
     /* 0x480 */ cPS2DrawStateMan* mDrawStateMan;

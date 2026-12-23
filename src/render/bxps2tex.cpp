@@ -702,20 +702,19 @@ void cPS2DrawStateMan::func_001C4D30(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4D68__16cPS2DrawStateManP13tPS2DrawState);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
 {
     if (state->Unknown0E != Current.Unknown0E) {
-        CurrentStateValid = 0;
         Current.Unknown0E = state->Unknown0E;
+        CurrentStateValid = 0;
     }
     if (state->Unknown04 != Current.Unknown04) {
         Current.Unknown04 = state->Unknown04;
         CurrentStateValid = 0;
     }
     if (state->Unknown0F != Current.Unknown0F) {
-        CurrentStateValid = 0;
         Current.Unknown0F = state->Unknown0F;
+        CurrentStateValid = 0;
     }
     if (state->Unknown10 != Current.Unknown10) {
         Current.Unknown10 = state->Unknown10;
@@ -726,24 +725,24 @@ void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
         CurrentStateValid = 0;
     }
     if (state->Unknown11 != Current.Unknown11) {
-        CurrentStateValid = 0;
         Current.Unknown11 = state->Unknown11;
+        CurrentStateValid = 0;
     }
     if (state->Unknown12 != Current.Unknown12) {
-        CurrentStateValid = 0;
         Current.Unknown12 = state->Unknown12;
+        CurrentStateValid = 0;
     }
     if (state->Unknown13 != Current.Unknown13) {
-        CurrentStateValid = 0;
         Current.Unknown13 = state->Unknown13;
+        CurrentStateValid = 0;
     }
     if (state->Unknown06 != Current.Unknown06) {
         Current.Unknown06 = state->Unknown06;
         CurrentStateValid = 0;
     }
     if (state->Unknown15 != Current.Unknown15) {
-        CurrentStateValid = 0;
         Current.Unknown15 = state->Unknown15;
+        CurrentStateValid = 0;
     }
     if (state->Unknown14 != Current.Unknown14) {
         Current.Unknown14 = state->Unknown14;
@@ -754,12 +753,12 @@ void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
         CurrentStateValid = 0;
     }
     if (state->Unknown17 != Current.Unknown17) {
-        CurrentStateValid = 0;
         Current.Unknown17 = state->Unknown17;
+        CurrentStateValid = 0;
     }
     if (state->Unknown16 != Current.Unknown16) {
-        CurrentStateValid = 0;
         Current.Unknown16 = state->Unknown16;
+        CurrentStateValid = 0;
     }
     if (state->Unknown0D != Current.Unknown0D) {
         Current.Unknown0D = state->Unknown0D;
@@ -865,7 +864,7 @@ int func_001C7068(tTexStateNode* node, int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
-// 69%, see doc/problematic_functions.md
+// 62%, see doc/problematic_functions.md
 int cPS2DrawStateMan::func_001C7088()
 {
     int depth = 19 - CurrentDrawState->State.Unknown0F;
