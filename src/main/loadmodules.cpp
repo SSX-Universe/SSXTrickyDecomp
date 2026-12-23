@@ -75,7 +75,7 @@ INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 // 95.6%, see doc/problematic_functions.md
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
-    : Picture0(0x10), Picture1(0x10), Unknown164(0), Unknown168(0), Unknown16C(0), Unknown170(0), Unknown174(0),
+    : Font0(0x10), Font1(0x10), Unknown164(0), Unknown168(0), Unknown16C(0), Unknown170(0), Unknown174(0),
       Unknown160(1)
 {
     Unknown90 = 0;
@@ -96,8 +96,8 @@ INCLUDE_ASM("main/loadmodules", _$_17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
-    Picture0.purge();
-    Picture1.purge();
+    Font0.purge();
+    Font1.purge();
     D_00337C58->Unknown724->func_001E10B0();
 }
 #endif
@@ -226,7 +226,36 @@ void cFlakeSpinnerLoad::func_00244540(tSpinnerSlot* slots, int progress)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_002447A8);
+INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlotffiPCUsffi);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, float x, float y, int texture, const unsigned short* text,
+                                      float shade, float size, int context)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cFont& font = Font1;
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    D_00337FE8.Colour.A *= shade;
+    graphics->func_001E9458(context);
+    graphics->SetTexture(texture, 0);
+    D_00337FE8.func_0019B108(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00337FE8.Colour.A *= shade;
+    graphics->func_001E9458(context + 1);
+    D_00337FE8.func_0019B108(x, y, 254.0f, 79.0f);
+    graphics->func_001E9458(context + 3);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    D_00337FE8.Colour.A *= shade;
+    float scaleX = font.ScaleX;
+    float scaleY = font.ScaleY;
+    font.ScaleX = 1.27f;
+    font.ScaleY = 1.34f;
+    if (text) {
+        font.righttext(x + 240.0f, y + 52.0f + 5.0f, 0.6f, text);
+    }
+    font.ScaleX = scaleX;
+    font.ScaleY = scaleY;
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_002449F8__17cFlakeSpinnerLoadP12tSpinnerSlot);
 #ifdef SKIP_ASM
@@ -318,7 +347,25 @@ int cFirstLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00245760);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__10cFirstLoad);
+#ifdef SKIP_ASM
+void cFirstLoad::unknownSlot7()
+{
+    if (Unknown40C >= 0) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->SetTexture(Unknown40C, 0);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        graphics->func_001E9338(1, 0);
+        D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+        graphics->func_001E9338(0, 0);
+    }
+}
+#endif
 
 void cFirstLoad::unknownSlot8()
 {
@@ -744,9 +791,9 @@ void c1PTrackLoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00246FE0);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__12c1PTrackLoad);
 
-INCLUDE_ASM("main/loadmodules", func_002473D8);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
 
 INCLUDE_ASM("main/loadmodules", __12c2PTrackLoad);
 #ifdef SKIP_ASM
@@ -921,11 +968,22 @@ void c2PTrackLoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00248B18);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__12c2PTrackLoad);
 
-INCLUDE_ASM("main/loadmodules", func_00249250);
+INCLUDE_ASM("main/loadmodules", func_00249250__12c2PTrackLoadffff);
+#ifdef SKIP_ASM
+void c2PTrackLoad::func_00249250(float x, float y, float w, float h)
+{
+    D_00337C58->Unknown724->SetTexture(-1, 0);
+    w *= 0.5f;
+    D_00337FE8.func_0019B2A0(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
+                             tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    D_00337FE8.func_0019B2A0(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
+                             tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+}
+#endif
 
-INCLUDE_ASM("main/loadmodules", func_002493E0);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__12c2PTrackLoad);
 
 INCLUDE_ASM("main/loadmodules", __9c1PFELoad);
 #ifdef SKIP_ASM
@@ -1097,7 +1155,7 @@ void c1PFELoad::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024AA70);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__9c1PFELoad);
 
 INCLUDE_ASM("main/loadmodules", __9c2PFELoad);
 #ifdef SKIP_ASM
@@ -1274,9 +1332,83 @@ void c2PFELoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024C2D0);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__9c2PFELoad);
+#ifdef SKIP_ASM
+void c2PFELoad::unknownSlot7()
+{
+    if (Unknown116C) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        for (int i = 0; i < 2; i++) {
+            tLoadPicture* picture = &Pictures[i];
+            if (picture->Unknown00 == 1) {
+                switch (i) {
+                case 0:
+                    func_002447A8(Slots, 23.0f, 100.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+                    break;
+                case 1:
+                    func_002447A8(Slots, 360.0f, 100.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+                    break;
+                }
+            }
+        }
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
-INCLUDE_ASM("main/loadmodules", func_0024C428);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__9c2PFELoad);
+#ifdef SKIP_ASM
+void c2PFELoad::unknownSlot8()
+{
+    D_00337C58->Unknown724->func_001E9458(12);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    func_0019D770(reinterpret_cast<int>(&Font1), Texts[0], 1.2f, 320.0f, 30.0f);
+    D_00337FE8.Colour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    float y = 202.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[4]);
+    y += 26.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[5]);
+    y += 40.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[6]);
+    y += 26.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[7]);
+    y += 26.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[8]);
+    y += 26.0f;
+    Font0.centertext(320.0f, y, 1.16f, Texts[9]);
+    y = 202.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[14]);
+    y += 26.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[15]);
+    y += 40.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[16]);
+    y += 26.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[17]);
+    y += 26.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[18]);
+    y += 26.0f;
+    Font0.righttext(210.0f, y, 1.16f, Texts[19]);
+    y = 202.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[24]);
+    y += 26.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[25]);
+    y += 40.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[26]);
+    y += 26.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[27]);
+    y += 26.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[28]);
+    y += 26.0f;
+    Font0.text(430.0f, y, 1.16f, Texts[29]);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __15cFELoadFromQuiti);
 #ifdef SKIP_ASM
@@ -1393,7 +1525,7 @@ void cFELoadFromQuit::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024D4D0);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__15cFELoadFromQuit);
 
 INCLUDE_ASM("main/loadmodules", __18cTrickTutorialLoad);
 #ifdef SKIP_ASM
@@ -1490,7 +1622,7 @@ void cTrickTutorialLoad::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024E3A8);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__18cTrickTutorialLoad);
 
 INCLUDE_ASM("main/loadmodules", __17cRiderRankingLoad);
 #ifdef SKIP_ASM
@@ -1608,9 +1740,32 @@ void cRiderRankingLoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024F918);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__17cRiderRankingLoad);
+#ifdef SKIP_ASM
+void cRiderRankingLoad::unknownSlot7()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (UnknownD70) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        graphics->func_001E9458(8);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+        tLoadPicture* picture = &Pictures[0];
+        if (picture->Unknown00 == 1) {
+            func_002447A8(Slots, 23.0f, 150.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+        }
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
-INCLUDE_ASM("main/loadmodules", func_0024FA48);
+INCLUDE_ASM("main/loadmodules", unknownSlot8__17cRiderRankingLoad);
 
 INCLUDE_ASM("main/loadmodules", func_0024FF58);
 

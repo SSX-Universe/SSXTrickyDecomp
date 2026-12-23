@@ -208,12 +208,15 @@ public:
     void func_00244540(tSpinnerSlot* slots, int progress); // draws the ten pictures that show the progress
     void func_002449F8(tSpinnerSlot* slots); // draws the two bars
     void func_00244EE8(float x, float value);
+    // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
+    void func_002447A8(tSpinnerSlot* slots, float x, float y, int texture, const unsigned short* text, float shade,
+                       float size, int context);
     void func_00244FC8(tSpinnerSlot* slots); // draws the background
 
     /* 0x004 */ cUnknown1F8C98* Unknown04;
     /* 0x008 */ int Unknown08;
-    /* 0x00C */ cFont Picture0;
-    /* 0x048 */ cFont Picture1;
+    /* 0x00C */ cFont Font0;
+    /* 0x048 */ cFont Font1;
     /* 0x084 */ char Unknown84[0x4];
     /* 0x088 */ float Unknown88;
     /* 0x08C */ float Unknown8C;
@@ -322,6 +325,7 @@ public:
     virtual void unknownSlot9();
     virtual int unknownSlot10();
 
+    void func_00249250(float x, float y, float w, float h); // a line that fades out to both sides
     void func_002485F8(); // writes the texts and sets their timings
 
     /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
