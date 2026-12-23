@@ -1,6 +1,8 @@
 #ifndef _UNKNOWN_TU_00203E98_H
 #define _UNKNOWN_TU_00203E98_H
 
+#include "math/vector.h"
+
 struct SHAPE;
 
 // A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its allocation; the
@@ -38,6 +40,132 @@ public:
     /* 0x004 */ char Names[60][5];
     /* 0x130 */ int TextureIds[60]; // -1 when there is none
     /* 0x220 */ char Unknown220[0xD08];
+};
+
+// A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the
+// packet, and the high 32 an address) in the quadword it fills. Unnamed.
+struct tUnknown204638 {
+    /* 0x0 */ unsigned long Tag;
+    /* 0x8 */ unsigned long Unknown8;
+};
+// A run of vertices of a packet (unnamed).
+struct tUnknown204638Run {
+    /* 0x0 */ int NumVertices;
+    /* 0x4 */ int Unknown4; // the vertices func_00204B80 and func_00204E00 scale
+    /* 0x8 */ int Unknown8; // the vertices func_00204B80 steps over
+    /* 0xC */ int UnknownC;
+};
+// The runs at the start of a packet's data (unnamed).
+struct tUnknown204638Runs {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ int NumRuns;
+    /* 0x24 */ char Unknown24[0xC];
+    /* 0x30 */ tUnknown204638Run Runs[1]; // NumRuns of them
+};
+// These walk a packet's tags, scale its vertices and return the tag after it (unnamed).
+tUnknown204638* func_00204638(tUnknown204638* packet, float scale);
+tUnknown204638* func_00204810(tUnknown204638* tag, float scale);
+tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count);
+tUnknown204638* func_00204B80(tUnknown204638* packet, float scale);
+tUnknown204638* func_00204CB8(tUnknown204638* packet, float scale);
+tUnknown204638* func_00204E00(tUnknown204638* packet, float scale);
+
+// One packet of a material's part (unnamed). Offsets in the file, pointers once loaded.
+struct tUnknown205080Packet {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4; // relative to Unknown0 in the file
+    /* 0x8 */ int Unknown8;
+};
+struct tUnknown205080Part {
+    /* 0x0 */ tUnknown205080Packet* Packets;
+    /* 0x4 */ int NumPackets;
+};
+// A material of a rider's model (unnamed).
+struct tUnknown205080Material {
+    void func_00204F28(int unused, int count, float scale);
+
+    /* 0x00 */ int Flags; // 0x8000 is set for "boot"
+    /* 0x04 */ int Texture; // an index of Names until func_00205670 changes it to a texture id
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int NumParts;
+    /* 0x10 */ tUnknown205080Part* Parts;
+};
+// The texture names of a material (unnamed).
+struct tUnknown205080Names {
+    /* 0x00 */ char Names[5][4];
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ char Unknown18[8];
+};
+struct tUnknown205080Unknown18 {
+    /* 0x00 */ char Unknown00[0x18];
+    /* 0x18 */ t3vect Unknown18;
+    /* 0x24 */ char Unknown24[0x30];
+};
+struct tUnknown205080Unknown1C {
+    /* 0x0 */ t3vect Unknown0;
+    /* 0xC */ int UnknownC;
+};
+struct tUnknown205080Unknown20 {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4; // an offset in the model's data
+};
+struct tUnknown205080Unknown2C {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ char* Unknown4;
+    /* 0x8 */ int Unknown8;
+};
+struct tUnknown205080Unknown30 {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ char* Unknown4;
+};
+// The header of a model in its file (unnamed): offsets in the data that follows, then counts.
+struct tUnknown205080Header {
+    /* 0x00 */ char Unknown00[0x14];
+    /* 0x14 */ int DataSize;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ int MaterialOffset;
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ char Unknown34[8];
+    /* 0x3C */ short Unknown3C;
+    /* 0x3E */ short Unknown3E;
+    /* 0x40 */ short NumMaterials;
+    /* 0x42 */ short Unknown42;
+    /* 0x44 */ short NumNames;
+    /* 0x46 */ short Unknown46;
+    /* 0x48 */ char Unknown48[2];
+    /* 0x4A */ char Unknown4A; // 1 when the model goes in the second memory block
+    /* 0x4B */ char Unknown4B[5];
+};
+// A model of a rider (unnamed).
+class cUnknown205018 {
+public:
+    ~cUnknown205018();
+    void func_00205068();
+    void func_00205080(const tUnknown205080Header* header, const void* data);
+    char* func_002054C8(int index, int* unknown0);
+    void func_002054F0(float scale);
+    void func_002055C0(cAIUnknown4838* textures);
+    void func_00205670(cAIUnknown4838* textures);
+
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ tUnknown205080Header* Header;
+    /* 0x10 */ char* Data;
+    /* 0x14 */ tUnknown205080Names* Names; // at the start of Data
+    /* 0x18 */ tUnknown205080Unknown18* Unknown18;
+    /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
+    /* 0x20 */ tUnknown205080Unknown20* Unknown20;
+    /* 0x24 */ char Unknown24[8];
+    /* 0x2C */ tUnknown205080Unknown2C* Unknown2C;
+    /* 0x30 */ tUnknown205080Unknown30* Unknown30;
+    /* 0x34 */ tUnknown205080Material* Materials;
+    /* 0x38 */ float Scale;
+    /* 0x3C */ int IsScaled;
+    /* 0x40 */ cAIUnknown79CTimer* Unknown40;
+    /* 0x44 */ cAIUnknown79CTimer* Unknown44;
 };
 
 #endif /* _UNKNOWN_TU_00203E98_H */
