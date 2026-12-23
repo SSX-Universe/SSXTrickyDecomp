@@ -219,7 +219,6 @@ void cUnknown1D3BB0::func_001D3F30()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4020__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D4020()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
@@ -256,11 +255,8 @@ void cUnknown1D3BB0::func_001D4020()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D40E4);
-
 INCLUDE_ASM("ui/mockupeditor", func_001D40F0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D40F0()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
@@ -296,8 +292,6 @@ void cUnknown1D3BB0::func_001D40F0()
     }
 }
 #endif
-
-INCLUDE_ASM("ui/mockupeditor", func_001D41B4);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D41C0__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
