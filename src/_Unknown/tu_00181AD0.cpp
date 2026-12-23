@@ -255,9 +255,9 @@ int cGame::func_00181DC8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DD0__5cGamei);
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DD0__5cGameb);
 #ifdef SKIP_ASM
-void cGame::func_00181DD0(int value)
+void cGame::func_00181DD0(bool value)
 {
     Unknown48 = value;
 }

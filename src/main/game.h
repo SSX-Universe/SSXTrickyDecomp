@@ -224,7 +224,7 @@ public:
     int func_00181DB8();
     float func_00181DC0();
     int func_00181DC8();
-    void func_00181DD0(int value);
+    void func_00181DD0(bool value);
     int func_00181DD8();
 
     /* 0x0C */ bool Unknown0C;
