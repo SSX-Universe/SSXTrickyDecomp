@@ -126,8 +126,8 @@ public:
     /* 0x54 */ tFE3DStateOptionsSettings Unknown54;
     /* 0x78 */ int Unknown78;
     /* 0x7C */ tFE3DStateOptionsEntry Unknown7C[5];
-    /* 0xB8 */ cFE3DWidget* UnknownB8; // the left arrow
-    /* 0xBC */ cFE3DWidget* UnknownBC; // the right arrow
+    /* 0xB8 */ cFE3DIcon* UnknownB8; // the left arrow
+    /* 0xBC */ cFE3DIcon* UnknownBC; // the right arrow
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };
 

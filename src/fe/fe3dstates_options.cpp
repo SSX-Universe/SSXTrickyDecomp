@@ -354,6 +354,7 @@ void cFE3DStateOptions::func_0029FB40()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 96.8%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029FB70()
 {
     cFE3DMenu* menu = Unknown7C[0].Unknown4;
@@ -551,7 +552,7 @@ void cFE3DStateOptions::func_0029FB70()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
+// 93.6%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A36E8()
 {
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
@@ -700,7 +701,7 @@ void cFE3DStateOptions::func_002A36E8()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// 95.6%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A53D0()
 {
     cFE3DMenu* menu = Unknown7C[2].Unknown4;
@@ -964,7 +965,7 @@ void cFE3DStateOptions::func_002A8520()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00276460__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
+// 95.5%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00276460()
 {
     func_00274278(450.0f, 0xDA5, 0xA);

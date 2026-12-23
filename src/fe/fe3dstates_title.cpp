@@ -108,7 +108,6 @@ void cFE3DStateTitle::func_00274DF0(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
-// 83.4%, see doc/problematic_functions.md
 void cFE3DStateTitle::func_00274EC0(cFE3DState* other)
 {
     tFE3DUnknown74** record = D_00337C58->Unknown734->Unknown74;
