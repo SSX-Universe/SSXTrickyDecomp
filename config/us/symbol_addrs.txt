@@ -6439,6 +6439,7 @@ func_001DB1C8__13cPS2BezierMan = 0x001DB1C8; //type:func
 func_001DB1E8__13cPS2BezierMan = 0x001DB1E8; //type:func
 func_001DB4F8__13cPS2BezierMan = 0x001DB4F8; //type:func
 func_001DB530__13cPS2BezierManRPf = 0x001DB530; //type:func
+_GLOBAL_$I$D_003D0F58 = 0x001DB640; //type:func
 IsShadowsEnabled__13cPS2BezierMan = 0x001DB840; //type:func
 IsLightMapsEnabled__13cPS2BezierMan = 0x001DB848; //type:func
 IsWireModeEnabled__13cPS2BezierMan = 0x001DB850; //type:func
