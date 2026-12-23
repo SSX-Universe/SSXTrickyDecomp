@@ -21,7 +21,6 @@ class cBXAudio;
 // Speech of the results and selection screens (_Unknown/tu_002307F0).
 
 int func_0017F158(cGame* game);
-void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);
 float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
 void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 class cFont;

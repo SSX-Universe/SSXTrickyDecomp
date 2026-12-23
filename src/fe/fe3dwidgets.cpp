@@ -21,8 +21,7 @@
 #include <string.h>
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
-void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);
-// The same with a colour for each corner.
+// func_001FC728 with a colour for each corner.
 void func_001FCCC8(void* record, float x, float y, float width, float height, int flags, float tileWidth,
                    float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
                    const tVec4F& corner3);

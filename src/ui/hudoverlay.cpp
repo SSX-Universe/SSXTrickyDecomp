@@ -32,7 +32,6 @@ void func_001A6BA0(int time, unsigned short* out);
 void func_001A6C90(int time, unsigned short* out);
 int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
-void func_001FC178(void* record, float a, float b, float c, float d, int arg);
 
 inline tHUDEntry* cHUDOverlay::getEntry(int index)
 {

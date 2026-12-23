@@ -159,8 +159,6 @@ inline int getPrizes(const tAIUnknown335400*& prizes)
 }
 
 void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
-void func_001FC178(void* record, float x, float y, float width, float height, int flags);
-void func_001FC728(void* record, float x, float y, float width, float height, int flags, float a, float b);
 float func_00250E98(float angle); // a sine or cosine, as func_00250D60 is
 extern int D_0032CA50;
 
