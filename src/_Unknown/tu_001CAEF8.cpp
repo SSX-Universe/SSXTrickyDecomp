@@ -12,14 +12,6 @@ struct tParticleTexture {
 };
 extern tParticleTexture D_0033EDF0[38];
 
-// The particle textures (unnamed).
-class cUnknown1CAEF8 {
-public:
-    cUnknown1CAEF8();
-
-    /* 0x00 */ int Textures[38];
-};
-
 INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cUnknown1CAEF8);
 #ifdef SKIP_ASM
 cUnknown1CAEF8::cUnknown1CAEF8()

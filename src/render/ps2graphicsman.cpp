@@ -110,7 +110,7 @@ INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
 #ifdef SKIP_ASM
 // 23.9%, see doc/problematic_functions.md
 // The PS2 build always makes the PS2 graphics manager.
-cGraphicsMan* cGraphicsMan::construct()
+cPS2GraphicsMan* cGraphicsMan::construct()
 {
     return new ("PS2GraphicsMan", 0) cPS2GraphicsMan;
 }

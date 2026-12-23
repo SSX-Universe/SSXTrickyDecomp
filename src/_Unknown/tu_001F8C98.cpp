@@ -20,7 +20,7 @@ struct tUnknown340A20 {
 };
 extern tUnknown33F3B8 D_0033F3B8[];
 extern tUnknown340A20 D_00340A20[30];
-extern tUnknown1F9E50 D_003D2060; // the picture a negative index gives
+extern tOverlayRecord D_003D2060; // the picture a negative index gives
 
 void func_001F9CA0(void* pictures, int file, int async);
 int func_001F9D28(void* pictures);
@@ -60,110 +60,110 @@ void cUnknown1F8C98::func_001F8C98(void* shapes)
         Unknown15E8[6] = D_00337C58->Unknown724->AddTexture(shape, "dvd1", GM_TEXTYPE_DYNAMIC);
     }
 
-    Unknown0008[0].Texture = Unknown15E8[0];
-    Unknown0008[1].Texture = Unknown15E8[1];
-    Unknown0008[2].Texture = Unknown15E8[2];
-    Unknown0008[3].Texture = Unknown15E8[3];
-    Unknown0008[4].Texture = Unknown15E8[3];
-    Unknown0008[5].Texture = Unknown15E8[3];
-    Unknown0008[6].Texture = Unknown15E8[3];
-    Unknown0008[7].Texture = Unknown15E8[3];
-    Unknown0008[8].Texture = Unknown15E8[3];
-    Unknown0008[9].Texture = Unknown15E8[3];
-    Unknown0008[10].Texture = Unknown15E8[3];
-    Unknown0008[11].Texture = Unknown15E8[3];
-    Unknown0008[12].Texture = Unknown15E8[3];
-    Unknown0008[13].Texture = Unknown15E8[3];
-    Unknown0008[14].Texture = Unknown15E8[3];
-    Unknown0008[15].Texture = Unknown15E8[3];
-    Unknown0008[16].Texture = Unknown15E8[3];
-    Unknown0008[17].Texture = Unknown15E8[3];
-    Unknown0008[18].Texture = Unknown15E8[3];
-    Unknown0008[19].Texture = Unknown15E8[3];
-    Unknown0008[20].Texture = Unknown15E8[3];
-    Unknown0008[21].Texture = Unknown15E8[3];
-    Unknown0008[22].Texture = Unknown15E8[3];
-    Unknown0008[23].Texture = Unknown15E8[3];
-    Unknown0008[24].Texture = Unknown15E8[3];
-    Unknown0008[25].Texture = Unknown15E8[3];
-    Unknown0008[26].Texture = Unknown15E8[3];
-    Unknown0008[27].Texture = Unknown15E8[3];
-    Unknown0008[28].Texture = Unknown15E8[3];
-    Unknown0008[29].Texture = Unknown15E8[3];
-    Unknown0008[30].Texture = Unknown15E8[3];
-    Unknown0008[31].Texture = Unknown15E8[3];
-    Unknown0008[32].Texture = Unknown15E8[3];
-    Unknown0008[33].Texture = Unknown15E8[3];
-    Unknown0008[34].Texture = Unknown15E8[3];
-    Unknown0008[35].Texture = Unknown15E8[3];
-    Unknown0008[36].Texture = Unknown15E8[3];
-    Unknown0008[37].Texture = Unknown15E8[3];
-    Unknown0008[38].Texture = Unknown15E8[4];
-    Unknown0008[39].Texture = Unknown15E8[4];
-    Unknown0008[40].Texture = Unknown15E8[3];
-    Unknown0008[41].Texture = Unknown15E8[3];
-    Unknown0008[42].Texture = Unknown15E8[3];
-    Unknown0008[43].Texture = Unknown15E8[4];
-    Unknown0008[44].Texture = Unknown15E8[3];
-    Unknown0008[45].Texture = Unknown15E8[4];
-    Unknown0008[46].Texture = Unknown15E8[4];
-    Unknown0008[47].Texture = Unknown15E8[6];
-    Unknown0008[48].Texture = Unknown15E8[4];
-    Unknown0008[49].Texture = Unknown15E8[4];
-    Unknown0008[50].Texture = Unknown15E8[4];
-    Unknown0008[51].Texture = Unknown15E8[4];
-    Unknown0008[52].Texture = Unknown15E8[4];
-    Unknown0008[53].Texture = Unknown15E8[4];
-    Unknown0008[54].Texture = Unknown15E8[4];
-    Unknown0008[55].Texture = Unknown15E8[4];
-    Unknown0008[56].Texture = Unknown15E8[4];
-    Unknown0008[57].Texture = Unknown15E8[4];
-    Unknown0008[58].Texture = Unknown15E8[4];
-    Unknown0008[59].Texture = Unknown15E8[4];
-    Unknown0008[60].Texture = Unknown15E8[4];
-    Unknown0008[61].Texture = Unknown15E8[5];
-    Unknown0008[62].Texture = Unknown15E8[3];
-    Unknown0008[63].Texture = Unknown15E8[3];
-    Unknown0008[64].Texture = Unknown15E8[3];
-    Unknown0008[65].Texture = Unknown15E8[3];
-    Unknown0008[66].Texture = Unknown15E8[3];
-    Unknown0008[67].Texture = Unknown15E8[3];
-    Unknown0008[68].Texture = Unknown15E8[3];
-    Unknown0008[69].Texture = Unknown15E8[3];
-    Unknown0008[70].Texture = Unknown15E8[3];
-    Unknown0008[71].Texture = Unknown15E8[3];
-    Unknown0008[72].Texture = Unknown15E8[3];
-    Unknown0008[73].Texture = Unknown15E8[3];
-    Unknown0008[74].Texture = Unknown15E8[3];
-    Unknown0008[75].Texture = Unknown15E8[3];
-    Unknown0008[76].Texture = Unknown15E8[3];
-    Unknown0008[77].Texture = Unknown15E8[3];
-    Unknown0008[78].Texture = Unknown15E8[3];
-    Unknown0008[79].Texture = Unknown15E8[5];
-    Unknown0008[80].Texture = Unknown15E8[5];
-    Unknown0008[81].Texture = Unknown15E8[5];
-    Unknown0008[82].Texture = Unknown15E8[5];
-    Unknown0008[83].Texture = Unknown15E8[3];
-    Unknown0008[84].Texture = Unknown15E8[3];
-    Unknown0008[85].Texture = Unknown15E8[3];
-    Unknown0008[86].Texture = Unknown15E8[3];
-    Unknown0008[87].Texture = Unknown15E8[3];
-    Unknown0008[88].Texture = Unknown15E8[3];
-    Unknown0008[89].Texture = Unknown15E8[3];
-    Unknown0008[90].Texture = Unknown15E8[3];
-    Unknown0008[91].Texture = Unknown15E8[3];
-    Unknown0008[92].Texture = Unknown15E8[3];
-    Unknown0008[93].Texture = Unknown15E8[3];
-    Unknown0008[94].Texture = Unknown15E8[3];
-    Unknown0008[95].Texture = Unknown15E8[3];
-    Unknown0008[96].Texture = Unknown15E8[3];
-    Unknown0008[97].Texture = Unknown15E8[3];
-    Unknown0008[98].Texture = Unknown15E8[3];
-    Unknown0008[99].Texture = Unknown15E8[3];
-    Unknown0008[100].Texture = Unknown15E8[3];
-    Unknown0008[101].Texture = Unknown15E8[3];
-    Unknown0008[102].Texture = Unknown15E8[3];
-    Unknown0008[103].Texture = Unknown15E8[3];
+    Unknown0008[0].Unknown00 = Unknown15E8[0];
+    Unknown0008[1].Unknown00 = Unknown15E8[1];
+    Unknown0008[2].Unknown00 = Unknown15E8[2];
+    Unknown0008[3].Unknown00 = Unknown15E8[3];
+    Unknown0008[4].Unknown00 = Unknown15E8[3];
+    Unknown0008[5].Unknown00 = Unknown15E8[3];
+    Unknown0008[6].Unknown00 = Unknown15E8[3];
+    Unknown0008[7].Unknown00 = Unknown15E8[3];
+    Unknown0008[8].Unknown00 = Unknown15E8[3];
+    Unknown0008[9].Unknown00 = Unknown15E8[3];
+    Unknown0008[10].Unknown00 = Unknown15E8[3];
+    Unknown0008[11].Unknown00 = Unknown15E8[3];
+    Unknown0008[12].Unknown00 = Unknown15E8[3];
+    Unknown0008[13].Unknown00 = Unknown15E8[3];
+    Unknown0008[14].Unknown00 = Unknown15E8[3];
+    Unknown0008[15].Unknown00 = Unknown15E8[3];
+    Unknown0008[16].Unknown00 = Unknown15E8[3];
+    Unknown0008[17].Unknown00 = Unknown15E8[3];
+    Unknown0008[18].Unknown00 = Unknown15E8[3];
+    Unknown0008[19].Unknown00 = Unknown15E8[3];
+    Unknown0008[20].Unknown00 = Unknown15E8[3];
+    Unknown0008[21].Unknown00 = Unknown15E8[3];
+    Unknown0008[22].Unknown00 = Unknown15E8[3];
+    Unknown0008[23].Unknown00 = Unknown15E8[3];
+    Unknown0008[24].Unknown00 = Unknown15E8[3];
+    Unknown0008[25].Unknown00 = Unknown15E8[3];
+    Unknown0008[26].Unknown00 = Unknown15E8[3];
+    Unknown0008[27].Unknown00 = Unknown15E8[3];
+    Unknown0008[28].Unknown00 = Unknown15E8[3];
+    Unknown0008[29].Unknown00 = Unknown15E8[3];
+    Unknown0008[30].Unknown00 = Unknown15E8[3];
+    Unknown0008[31].Unknown00 = Unknown15E8[3];
+    Unknown0008[32].Unknown00 = Unknown15E8[3];
+    Unknown0008[33].Unknown00 = Unknown15E8[3];
+    Unknown0008[34].Unknown00 = Unknown15E8[3];
+    Unknown0008[35].Unknown00 = Unknown15E8[3];
+    Unknown0008[36].Unknown00 = Unknown15E8[3];
+    Unknown0008[37].Unknown00 = Unknown15E8[3];
+    Unknown0008[38].Unknown00 = Unknown15E8[4];
+    Unknown0008[39].Unknown00 = Unknown15E8[4];
+    Unknown0008[40].Unknown00 = Unknown15E8[3];
+    Unknown0008[41].Unknown00 = Unknown15E8[3];
+    Unknown0008[42].Unknown00 = Unknown15E8[3];
+    Unknown0008[43].Unknown00 = Unknown15E8[4];
+    Unknown0008[44].Unknown00 = Unknown15E8[3];
+    Unknown0008[45].Unknown00 = Unknown15E8[4];
+    Unknown0008[46].Unknown00 = Unknown15E8[4];
+    Unknown0008[47].Unknown00 = Unknown15E8[6];
+    Unknown0008[48].Unknown00 = Unknown15E8[4];
+    Unknown0008[49].Unknown00 = Unknown15E8[4];
+    Unknown0008[50].Unknown00 = Unknown15E8[4];
+    Unknown0008[51].Unknown00 = Unknown15E8[4];
+    Unknown0008[52].Unknown00 = Unknown15E8[4];
+    Unknown0008[53].Unknown00 = Unknown15E8[4];
+    Unknown0008[54].Unknown00 = Unknown15E8[4];
+    Unknown0008[55].Unknown00 = Unknown15E8[4];
+    Unknown0008[56].Unknown00 = Unknown15E8[4];
+    Unknown0008[57].Unknown00 = Unknown15E8[4];
+    Unknown0008[58].Unknown00 = Unknown15E8[4];
+    Unknown0008[59].Unknown00 = Unknown15E8[4];
+    Unknown0008[60].Unknown00 = Unknown15E8[4];
+    Unknown0008[61].Unknown00 = Unknown15E8[5];
+    Unknown0008[62].Unknown00 = Unknown15E8[3];
+    Unknown0008[63].Unknown00 = Unknown15E8[3];
+    Unknown0008[64].Unknown00 = Unknown15E8[3];
+    Unknown0008[65].Unknown00 = Unknown15E8[3];
+    Unknown0008[66].Unknown00 = Unknown15E8[3];
+    Unknown0008[67].Unknown00 = Unknown15E8[3];
+    Unknown0008[68].Unknown00 = Unknown15E8[3];
+    Unknown0008[69].Unknown00 = Unknown15E8[3];
+    Unknown0008[70].Unknown00 = Unknown15E8[3];
+    Unknown0008[71].Unknown00 = Unknown15E8[3];
+    Unknown0008[72].Unknown00 = Unknown15E8[3];
+    Unknown0008[73].Unknown00 = Unknown15E8[3];
+    Unknown0008[74].Unknown00 = Unknown15E8[3];
+    Unknown0008[75].Unknown00 = Unknown15E8[3];
+    Unknown0008[76].Unknown00 = Unknown15E8[3];
+    Unknown0008[77].Unknown00 = Unknown15E8[3];
+    Unknown0008[78].Unknown00 = Unknown15E8[3];
+    Unknown0008[79].Unknown00 = Unknown15E8[5];
+    Unknown0008[80].Unknown00 = Unknown15E8[5];
+    Unknown0008[81].Unknown00 = Unknown15E8[5];
+    Unknown0008[82].Unknown00 = Unknown15E8[5];
+    Unknown0008[83].Unknown00 = Unknown15E8[3];
+    Unknown0008[84].Unknown00 = Unknown15E8[3];
+    Unknown0008[85].Unknown00 = Unknown15E8[3];
+    Unknown0008[86].Unknown00 = Unknown15E8[3];
+    Unknown0008[87].Unknown00 = Unknown15E8[3];
+    Unknown0008[88].Unknown00 = Unknown15E8[3];
+    Unknown0008[89].Unknown00 = Unknown15E8[3];
+    Unknown0008[90].Unknown00 = Unknown15E8[3];
+    Unknown0008[91].Unknown00 = Unknown15E8[3];
+    Unknown0008[92].Unknown00 = Unknown15E8[3];
+    Unknown0008[93].Unknown00 = Unknown15E8[3];
+    Unknown0008[94].Unknown00 = Unknown15E8[3];
+    Unknown0008[95].Unknown00 = Unknown15E8[3];
+    Unknown0008[96].Unknown00 = Unknown15E8[3];
+    Unknown0008[97].Unknown00 = Unknown15E8[3];
+    Unknown0008[98].Unknown00 = Unknown15E8[3];
+    Unknown0008[99].Unknown00 = Unknown15E8[3];
+    Unknown0008[100].Unknown00 = Unknown15E8[3];
+    Unknown0008[101].Unknown00 = Unknown15E8[3];
+    Unknown0008[102].Unknown00 = Unknown15E8[3];
+    Unknown0008[103].Unknown00 = Unknown15E8[3];
 }
 #endif
 
@@ -185,145 +185,145 @@ void cUnknown1F8C98::func_001F9080(void* shapes)
         Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "hud1", GM_TEXTYPE_DYNAMIC);
     }
 
-    Unknown0008[0].Texture = Unknown15E8[0];
-    Unknown0008[1].Texture = Unknown15E8[1];
-    Unknown0008[2].Texture = Unknown15E8[1];
-    Unknown0008[3].Texture = Unknown15E8[1];
-    Unknown0008[4].Texture = Unknown15E8[1];
-    Unknown0008[5].Texture = Unknown15E8[1];
-    Unknown0008[6].Texture = Unknown15E8[1];
-    Unknown0008[7].Texture = Unknown15E8[1];
-    Unknown0008[8].Texture = Unknown15E8[1];
-    Unknown0008[9].Texture = Unknown15E8[1];
-    Unknown0008[10].Texture = Unknown15E8[1];
-    Unknown0008[11].Texture = Unknown15E8[1];
-    Unknown0008[12].Texture = Unknown15E8[1];
-    Unknown0008[13].Texture = Unknown15E8[1];
-    Unknown0008[14].Texture = Unknown15E8[1];
-    Unknown0008[15].Texture = Unknown15E8[1];
-    Unknown0008[16].Texture = Unknown15E8[1];
-    Unknown0008[17].Texture = Unknown15E8[1];
-    Unknown0008[18].Texture = Unknown15E8[1];
-    Unknown0008[19].Texture = Unknown15E8[1];
-    Unknown0008[20].Texture = Unknown15E8[1];
-    Unknown0008[21].Texture = Unknown15E8[1];
-    Unknown0008[22].Texture = Unknown15E8[1];
-    Unknown0008[23].Texture = Unknown15E8[1];
-    Unknown0008[24].Texture = Unknown15E8[1];
-    Unknown0008[25].Texture = Unknown15E8[1];
-    Unknown0008[26].Texture = Unknown15E8[1];
-    Unknown0008[27].Texture = Unknown15E8[1];
-    Unknown0008[28].Texture = Unknown15E8[1];
-    Unknown0008[29].Texture = Unknown15E8[1];
-    Unknown0008[30].Texture = Unknown15E8[1];
-    Unknown0008[31].Texture = Unknown15E8[0];
-    Unknown0008[32].Texture = Unknown15E8[0];
-    Unknown0008[33].Texture = Unknown15E8[0];
-    Unknown0008[34].Texture = Unknown15E8[0];
-    Unknown0008[35].Texture = Unknown15E8[0];
-    Unknown0008[36].Texture = Unknown15E8[0];
-    Unknown0008[37].Texture = Unknown15E8[0];
-    Unknown0008[38].Texture = Unknown15E8[1];
-    Unknown0008[39].Texture = Unknown15E8[1];
-    Unknown0008[40].Texture = Unknown15E8[1];
-    Unknown0008[41].Texture = Unknown15E8[1];
-    Unknown0008[42].Texture = Unknown15E8[1];
-    Unknown0008[43].Texture = Unknown15E8[1];
-    Unknown0008[44].Texture = Unknown15E8[1];
-    Unknown0008[45].Texture = Unknown15E8[1];
-    Unknown0008[46].Texture = Unknown15E8[0];
-    Unknown0008[47].Texture = Unknown15E8[1];
-    Unknown0008[48].Texture = Unknown15E8[1];
-    Unknown0008[49].Texture = Unknown15E8[1];
-    Unknown0008[50].Texture = Unknown15E8[1];
-    Unknown0008[51].Texture = Unknown15E8[1];
-    Unknown0008[52].Texture = Unknown15E8[1];
-    Unknown0008[53].Texture = Unknown15E8[1];
-    Unknown0008[54].Texture = Unknown15E8[1];
-    Unknown0008[55].Texture = Unknown15E8[1];
-    Unknown0008[56].Texture = Unknown15E8[0];
-    Unknown0008[57].Texture = Unknown15E8[0];
-    Unknown0008[58].Texture = Unknown15E8[0];
-    Unknown0008[59].Texture = Unknown15E8[0];
-    Unknown0008[60].Texture = Unknown15E8[0];
-    Unknown0008[61].Texture = Unknown15E8[0];
-    Unknown0008[62].Texture = Unknown15E8[1];
-    Unknown0008[63].Texture = Unknown15E8[1];
-    Unknown0008[64].Texture = Unknown15E8[1];
-    Unknown0008[65].Texture = Unknown15E8[1];
-    Unknown0008[66].Texture = Unknown15E8[1];
-    Unknown0008[67].Texture = Unknown15E8[1];
-    Unknown0008[68].Texture = Unknown15E8[1];
-    Unknown0008[69].Texture = Unknown15E8[0];
-    Unknown0008[70].Texture = Unknown15E8[0];
-    Unknown0008[71].Texture = Unknown15E8[0];
-    Unknown0008[72].Texture = Unknown15E8[0];
-    Unknown0008[73].Texture = Unknown15E8[0];
-    Unknown0008[74].Texture = Unknown15E8[0];
-    Unknown0008[75].Texture = Unknown15E8[0];
-    Unknown0008[76].Texture = Unknown15E8[0];
-    Unknown0008[77].Texture = Unknown15E8[0];
-    Unknown0008[78].Texture = Unknown15E8[0];
-    Unknown0008[79].Texture = Unknown15E8[0];
-    Unknown0008[80].Texture = Unknown15E8[0];
-    Unknown0008[81].Texture = Unknown15E8[0];
-    Unknown0008[82].Texture = Unknown15E8[1];
-    Unknown0008[83].Texture = Unknown15E8[1];
-    Unknown0008[84].Texture = Unknown15E8[1];
-    Unknown0008[85].Texture = Unknown15E8[1];
-    Unknown0008[86].Texture = Unknown15E8[0];
-    Unknown0008[87].Texture = Unknown15E8[0];
-    Unknown0008[88].Texture = Unknown15E8[2];
-    Unknown0008[89].Texture = Unknown15E8[2];
-    Unknown0008[90].Texture = Unknown15E8[2];
-    Unknown0008[91].Texture = Unknown15E8[2];
-    Unknown0008[92].Texture = Unknown15E8[2];
-    Unknown0008[93].Texture = Unknown15E8[2];
-    Unknown0008[94].Texture = Unknown15E8[2];
-    Unknown0008[95].Texture = Unknown15E8[2];
-    Unknown0008[96].Texture = Unknown15E8[2];
-    Unknown0008[97].Texture = Unknown15E8[2];
-    Unknown0008[98].Texture = Unknown15E8[2];
-    Unknown0008[99].Texture = Unknown15E8[2];
-    Unknown0008[100].Texture = Unknown15E8[2];
-    Unknown0008[101].Texture = Unknown15E8[2];
-    Unknown0008[102].Texture = Unknown15E8[2];
-    Unknown0008[103].Texture = Unknown15E8[2];
-    Unknown0008[104].Texture = Unknown15E8[2];
-    Unknown0008[105].Texture = Unknown15E8[2];
-    Unknown0008[106].Texture = Unknown15E8[2];
-    Unknown0008[107].Texture = Unknown15E8[2];
-    Unknown0008[108].Texture = Unknown15E8[2];
-    Unknown0008[109].Texture = Unknown15E8[2];
-    Unknown0008[110].Texture = Unknown15E8[2];
-    Unknown0008[111].Texture = Unknown15E8[2];
-    Unknown0008[112].Texture = Unknown15E8[2];
-    Unknown0008[113].Texture = Unknown15E8[2];
-    Unknown0008[114].Texture = Unknown15E8[2];
-    Unknown0008[115].Texture = Unknown15E8[2];
-    Unknown0008[116].Texture = Unknown15E8[2];
-    Unknown0008[117].Texture = Unknown15E8[2];
-    Unknown0008[118].Texture = Unknown15E8[2];
-    Unknown0008[119].Texture = Unknown15E8[2];
-    Unknown0008[120].Texture = Unknown15E8[2];
-    Unknown0008[121].Texture = Unknown15E8[2];
-    Unknown0008[122].Texture = Unknown15E8[2];
-    Unknown0008[123].Texture = Unknown15E8[2];
-    Unknown0008[124].Texture = Unknown15E8[2];
-    Unknown0008[125].Texture = Unknown15E8[2];
-    Unknown0008[126].Texture = Unknown15E8[2];
-    Unknown0008[127].Texture = Unknown15E8[2];
-    Unknown0008[128].Texture = Unknown15E8[2];
-    Unknown0008[129].Texture = Unknown15E8[2];
-    Unknown0008[130].Texture = Unknown15E8[2];
-    Unknown0008[131].Texture = Unknown15E8[2];
-    Unknown0008[132].Texture = Unknown15E8[2];
-    Unknown0008[133].Texture = Unknown15E8[2];
-    Unknown0008[134].Texture = Unknown15E8[2];
-    Unknown0008[135].Texture = Unknown15E8[2];
-    Unknown0008[136].Texture = Unknown15E8[2];
-    Unknown0008[137].Texture = Unknown15E8[2];
-    Unknown0008[138].Texture = Unknown15E8[2];
+    Unknown0008[0].Unknown00 = Unknown15E8[0];
+    Unknown0008[1].Unknown00 = Unknown15E8[1];
+    Unknown0008[2].Unknown00 = Unknown15E8[1];
+    Unknown0008[3].Unknown00 = Unknown15E8[1];
+    Unknown0008[4].Unknown00 = Unknown15E8[1];
+    Unknown0008[5].Unknown00 = Unknown15E8[1];
+    Unknown0008[6].Unknown00 = Unknown15E8[1];
+    Unknown0008[7].Unknown00 = Unknown15E8[1];
+    Unknown0008[8].Unknown00 = Unknown15E8[1];
+    Unknown0008[9].Unknown00 = Unknown15E8[1];
+    Unknown0008[10].Unknown00 = Unknown15E8[1];
+    Unknown0008[11].Unknown00 = Unknown15E8[1];
+    Unknown0008[12].Unknown00 = Unknown15E8[1];
+    Unknown0008[13].Unknown00 = Unknown15E8[1];
+    Unknown0008[14].Unknown00 = Unknown15E8[1];
+    Unknown0008[15].Unknown00 = Unknown15E8[1];
+    Unknown0008[16].Unknown00 = Unknown15E8[1];
+    Unknown0008[17].Unknown00 = Unknown15E8[1];
+    Unknown0008[18].Unknown00 = Unknown15E8[1];
+    Unknown0008[19].Unknown00 = Unknown15E8[1];
+    Unknown0008[20].Unknown00 = Unknown15E8[1];
+    Unknown0008[21].Unknown00 = Unknown15E8[1];
+    Unknown0008[22].Unknown00 = Unknown15E8[1];
+    Unknown0008[23].Unknown00 = Unknown15E8[1];
+    Unknown0008[24].Unknown00 = Unknown15E8[1];
+    Unknown0008[25].Unknown00 = Unknown15E8[1];
+    Unknown0008[26].Unknown00 = Unknown15E8[1];
+    Unknown0008[27].Unknown00 = Unknown15E8[1];
+    Unknown0008[28].Unknown00 = Unknown15E8[1];
+    Unknown0008[29].Unknown00 = Unknown15E8[1];
+    Unknown0008[30].Unknown00 = Unknown15E8[1];
+    Unknown0008[31].Unknown00 = Unknown15E8[0];
+    Unknown0008[32].Unknown00 = Unknown15E8[0];
+    Unknown0008[33].Unknown00 = Unknown15E8[0];
+    Unknown0008[34].Unknown00 = Unknown15E8[0];
+    Unknown0008[35].Unknown00 = Unknown15E8[0];
+    Unknown0008[36].Unknown00 = Unknown15E8[0];
+    Unknown0008[37].Unknown00 = Unknown15E8[0];
+    Unknown0008[38].Unknown00 = Unknown15E8[1];
+    Unknown0008[39].Unknown00 = Unknown15E8[1];
+    Unknown0008[40].Unknown00 = Unknown15E8[1];
+    Unknown0008[41].Unknown00 = Unknown15E8[1];
+    Unknown0008[42].Unknown00 = Unknown15E8[1];
+    Unknown0008[43].Unknown00 = Unknown15E8[1];
+    Unknown0008[44].Unknown00 = Unknown15E8[1];
+    Unknown0008[45].Unknown00 = Unknown15E8[1];
+    Unknown0008[46].Unknown00 = Unknown15E8[0];
+    Unknown0008[47].Unknown00 = Unknown15E8[1];
+    Unknown0008[48].Unknown00 = Unknown15E8[1];
+    Unknown0008[49].Unknown00 = Unknown15E8[1];
+    Unknown0008[50].Unknown00 = Unknown15E8[1];
+    Unknown0008[51].Unknown00 = Unknown15E8[1];
+    Unknown0008[52].Unknown00 = Unknown15E8[1];
+    Unknown0008[53].Unknown00 = Unknown15E8[1];
+    Unknown0008[54].Unknown00 = Unknown15E8[1];
+    Unknown0008[55].Unknown00 = Unknown15E8[1];
+    Unknown0008[56].Unknown00 = Unknown15E8[0];
+    Unknown0008[57].Unknown00 = Unknown15E8[0];
+    Unknown0008[58].Unknown00 = Unknown15E8[0];
+    Unknown0008[59].Unknown00 = Unknown15E8[0];
+    Unknown0008[60].Unknown00 = Unknown15E8[0];
+    Unknown0008[61].Unknown00 = Unknown15E8[0];
+    Unknown0008[62].Unknown00 = Unknown15E8[1];
+    Unknown0008[63].Unknown00 = Unknown15E8[1];
+    Unknown0008[64].Unknown00 = Unknown15E8[1];
+    Unknown0008[65].Unknown00 = Unknown15E8[1];
+    Unknown0008[66].Unknown00 = Unknown15E8[1];
+    Unknown0008[67].Unknown00 = Unknown15E8[1];
+    Unknown0008[68].Unknown00 = Unknown15E8[1];
+    Unknown0008[69].Unknown00 = Unknown15E8[0];
+    Unknown0008[70].Unknown00 = Unknown15E8[0];
+    Unknown0008[71].Unknown00 = Unknown15E8[0];
+    Unknown0008[72].Unknown00 = Unknown15E8[0];
+    Unknown0008[73].Unknown00 = Unknown15E8[0];
+    Unknown0008[74].Unknown00 = Unknown15E8[0];
+    Unknown0008[75].Unknown00 = Unknown15E8[0];
+    Unknown0008[76].Unknown00 = Unknown15E8[0];
+    Unknown0008[77].Unknown00 = Unknown15E8[0];
+    Unknown0008[78].Unknown00 = Unknown15E8[0];
+    Unknown0008[79].Unknown00 = Unknown15E8[0];
+    Unknown0008[80].Unknown00 = Unknown15E8[0];
+    Unknown0008[81].Unknown00 = Unknown15E8[0];
+    Unknown0008[82].Unknown00 = Unknown15E8[1];
+    Unknown0008[83].Unknown00 = Unknown15E8[1];
+    Unknown0008[84].Unknown00 = Unknown15E8[1];
+    Unknown0008[85].Unknown00 = Unknown15E8[1];
+    Unknown0008[86].Unknown00 = Unknown15E8[0];
+    Unknown0008[87].Unknown00 = Unknown15E8[0];
+    Unknown0008[88].Unknown00 = Unknown15E8[2];
+    Unknown0008[89].Unknown00 = Unknown15E8[2];
+    Unknown0008[90].Unknown00 = Unknown15E8[2];
+    Unknown0008[91].Unknown00 = Unknown15E8[2];
+    Unknown0008[92].Unknown00 = Unknown15E8[2];
+    Unknown0008[93].Unknown00 = Unknown15E8[2];
+    Unknown0008[94].Unknown00 = Unknown15E8[2];
+    Unknown0008[95].Unknown00 = Unknown15E8[2];
+    Unknown0008[96].Unknown00 = Unknown15E8[2];
+    Unknown0008[97].Unknown00 = Unknown15E8[2];
+    Unknown0008[98].Unknown00 = Unknown15E8[2];
+    Unknown0008[99].Unknown00 = Unknown15E8[2];
+    Unknown0008[100].Unknown00 = Unknown15E8[2];
+    Unknown0008[101].Unknown00 = Unknown15E8[2];
+    Unknown0008[102].Unknown00 = Unknown15E8[2];
+    Unknown0008[103].Unknown00 = Unknown15E8[2];
+    Unknown0008[104].Unknown00 = Unknown15E8[2];
+    Unknown0008[105].Unknown00 = Unknown15E8[2];
+    Unknown0008[106].Unknown00 = Unknown15E8[2];
+    Unknown0008[107].Unknown00 = Unknown15E8[2];
+    Unknown0008[108].Unknown00 = Unknown15E8[2];
+    Unknown0008[109].Unknown00 = Unknown15E8[2];
+    Unknown0008[110].Unknown00 = Unknown15E8[2];
+    Unknown0008[111].Unknown00 = Unknown15E8[2];
+    Unknown0008[112].Unknown00 = Unknown15E8[2];
+    Unknown0008[113].Unknown00 = Unknown15E8[2];
+    Unknown0008[114].Unknown00 = Unknown15E8[2];
+    Unknown0008[115].Unknown00 = Unknown15E8[2];
+    Unknown0008[116].Unknown00 = Unknown15E8[2];
+    Unknown0008[117].Unknown00 = Unknown15E8[2];
+    Unknown0008[118].Unknown00 = Unknown15E8[2];
+    Unknown0008[119].Unknown00 = Unknown15E8[2];
+    Unknown0008[120].Unknown00 = Unknown15E8[2];
+    Unknown0008[121].Unknown00 = Unknown15E8[2];
+    Unknown0008[122].Unknown00 = Unknown15E8[2];
+    Unknown0008[123].Unknown00 = Unknown15E8[2];
+    Unknown0008[124].Unknown00 = Unknown15E8[2];
+    Unknown0008[125].Unknown00 = Unknown15E8[2];
+    Unknown0008[126].Unknown00 = Unknown15E8[2];
+    Unknown0008[127].Unknown00 = Unknown15E8[2];
+    Unknown0008[128].Unknown00 = Unknown15E8[2];
+    Unknown0008[129].Unknown00 = Unknown15E8[2];
+    Unknown0008[130].Unknown00 = Unknown15E8[2];
+    Unknown0008[131].Unknown00 = Unknown15E8[2];
+    Unknown0008[132].Unknown00 = Unknown15E8[2];
+    Unknown0008[133].Unknown00 = Unknown15E8[2];
+    Unknown0008[134].Unknown00 = Unknown15E8[2];
+    Unknown0008[135].Unknown00 = Unknown15E8[2];
+    Unknown0008[136].Unknown00 = Unknown15E8[2];
+    Unknown0008[137].Unknown00 = Unknown15E8[2];
+    Unknown0008[138].Unknown00 = Unknown15E8[2];
 }
 #endif
 
@@ -345,34 +345,34 @@ void cUnknown1F8C98::func_001F93C8(void* shapes)
         Unknown15E8[2] = D_00337C58->Unknown724->AddTexture(shape, "lcon", GM_TEXTYPE_DYNAMIC);
     }
 
-    Unknown0008[0].Texture = Unknown15E8[0];
-    Unknown0008[1].Texture = Unknown15E8[0];
-    Unknown0008[2].Texture = Unknown15E8[0];
-    Unknown0008[3].Texture = Unknown15E8[0];
-    Unknown0008[4].Texture = Unknown15E8[0];
-    Unknown0008[5].Texture = Unknown15E8[0];
-    Unknown0008[6].Texture = Unknown15E8[1];
-    Unknown0008[7].Texture = Unknown15E8[1];
-    Unknown0008[8].Texture = Unknown15E8[1];
-    Unknown0008[9].Texture = Unknown15E8[1];
-    Unknown0008[10].Texture = Unknown15E8[1];
-    Unknown0008[11].Texture = Unknown15E8[1];
-    Unknown0008[12].Texture = Unknown15E8[1];
-    Unknown0008[13].Texture = Unknown15E8[1];
-    Unknown0008[14].Texture = Unknown15E8[1];
-    Unknown0008[15].Texture = Unknown15E8[1];
-    Unknown0008[16].Texture = Unknown15E8[1];
-    Unknown0008[17].Texture = Unknown15E8[0];
-    Unknown0008[18].Texture = Unknown15E8[0];
-    Unknown0008[19].Texture = Unknown15E8[0];
-    Unknown0008[20].Texture = Unknown15E8[2];
-    Unknown0008[21].Texture = Unknown15E8[0];
-    Unknown0008[22].Texture = Unknown15E8[0];
-    Unknown0008[23].Texture = Unknown15E8[0];
-    Unknown0008[24].Texture = Unknown15E8[0];
-    Unknown0008[25].Texture = Unknown15E8[0];
-    Unknown0008[26].Texture = Unknown15E8[0];
-    Unknown0008[27].Texture = Unknown15E8[0];
+    Unknown0008[0].Unknown00 = Unknown15E8[0];
+    Unknown0008[1].Unknown00 = Unknown15E8[0];
+    Unknown0008[2].Unknown00 = Unknown15E8[0];
+    Unknown0008[3].Unknown00 = Unknown15E8[0];
+    Unknown0008[4].Unknown00 = Unknown15E8[0];
+    Unknown0008[5].Unknown00 = Unknown15E8[0];
+    Unknown0008[6].Unknown00 = Unknown15E8[1];
+    Unknown0008[7].Unknown00 = Unknown15E8[1];
+    Unknown0008[8].Unknown00 = Unknown15E8[1];
+    Unknown0008[9].Unknown00 = Unknown15E8[1];
+    Unknown0008[10].Unknown00 = Unknown15E8[1];
+    Unknown0008[11].Unknown00 = Unknown15E8[1];
+    Unknown0008[12].Unknown00 = Unknown15E8[1];
+    Unknown0008[13].Unknown00 = Unknown15E8[1];
+    Unknown0008[14].Unknown00 = Unknown15E8[1];
+    Unknown0008[15].Unknown00 = Unknown15E8[1];
+    Unknown0008[16].Unknown00 = Unknown15E8[1];
+    Unknown0008[17].Unknown00 = Unknown15E8[0];
+    Unknown0008[18].Unknown00 = Unknown15E8[0];
+    Unknown0008[19].Unknown00 = Unknown15E8[0];
+    Unknown0008[20].Unknown00 = Unknown15E8[2];
+    Unknown0008[21].Unknown00 = Unknown15E8[0];
+    Unknown0008[22].Unknown00 = Unknown15E8[0];
+    Unknown0008[23].Unknown00 = Unknown15E8[0];
+    Unknown0008[24].Unknown00 = Unknown15E8[0];
+    Unknown0008[25].Unknown00 = Unknown15E8[0];
+    Unknown0008[26].Unknown00 = Unknown15E8[0];
+    Unknown0008[27].Unknown00 = Unknown15E8[0];
 }
 #endif
 
@@ -383,7 +383,7 @@ void cUnknown1F8C98::func_001F9550(void* shapes)
     for (int i = 0; i < 30; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, D_00340A20[i].Name);
         if (shape) {
-            D_00337C58->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Texture, shape);
+            D_00337C58->Unknown724->SetNewTextureData(Unknown1610[D_00340A20[i].Index].Unknown00, shape);
         }
     }
 }
@@ -395,7 +395,7 @@ void cUnknown1F8C98::func_001F9608(void* shapes)
 {
     SHAPE* shape = reinterpret_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
     if (shape) {
-        D_00337C58->Unknown724->SetNewTextureData(Unknown0008[134].Texture, shape);
+        D_00337C58->Unknown724->SetNewTextureData(Unknown0008[134].Unknown00, shape);
     }
 }
 #endif
@@ -416,8 +416,8 @@ void cUnknown1F8C98::func_001F9660(void* shapes)
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
-            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Texture, shape);
-            Unknown0008[pictures[i].Index].Texture = Unknown0008[index].Texture;
+            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
+            Unknown0008[pictures[i].Index].Unknown00 = Unknown0008[index].Unknown00;
         }
     }
 }
@@ -454,8 +454,8 @@ void cUnknown1F8C98::func_001F9798(void* shapes)
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
-            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Texture, shape);
-            Unknown0008[pictures[i].Index].Texture = Unknown0008[index].Texture;
+            D_00337C58->Unknown724->SetNewTextureData(Unknown0008[index].Unknown00, shape);
+            Unknown0008[pictures[i].Index].Unknown00 = Unknown0008[index].Unknown00;
         }
     }
 }
@@ -623,7 +623,7 @@ void* func_001F9E50(void* base, int index)
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9E78__14cUnknown1F8C98i);
 #ifdef SKIP_ASM
-tUnknown1F9E50* cUnknown1F8C98::func_001F9E78(int index)
+tOverlayRecord* cUnknown1F8C98::func_001F9E78(int index)
 {
     return &Unknown0008[124 + index];
 }
@@ -637,9 +637,9 @@ void cUnknown1F8C98::func_001F9E90(int to, int from)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9EE8__14cUnknown1F8C98iRC14tUnknown1F9E50);
+INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9EE8__14cUnknown1F8C98iRC14tOverlayRecord);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::func_001F9EE8(int index, const tUnknown1F9E50& picture)
+void cUnknown1F8C98::func_001F9EE8(int index, const tOverlayRecord& picture)
 {
     Unknown0008[index] = picture;
 }
@@ -652,10 +652,10 @@ void cUnknown1F8C98::func_001F9F38()
 {
     char* data = new ("dummy", 0x10) char[0x4000];
     for (int i = 0; i < 10; i++) {
-        Unknown1610[i].Texture =
+        Unknown1610[i].Unknown00 =
             D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     }
-    Unknown0008[134].Texture =
+    Unknown0008[134].Unknown00 =
         D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }

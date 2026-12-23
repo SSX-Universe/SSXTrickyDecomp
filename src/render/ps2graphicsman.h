@@ -78,8 +78,6 @@ struct tDisplayMode {
 // pointer sits at 0x10. Only what decompiled code uses is declared.
 class cGraphicsMan {
 public:
-    static cGraphicsMan* construct(); // makes the platform's graphics manager
-
     /* 0x00 */ char Unknown00[0x10];
     // vtable pointer at 0x10
     virtual ~cGraphicsMan();

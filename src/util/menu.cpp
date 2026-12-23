@@ -11,7 +11,6 @@
 #include "render/unknown337fe8.h"
 
 // Draws a text at x, y and measures one (unnamed).
-void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
 
 int func_002FD260(const char* text); // the length of a text
@@ -1778,7 +1777,7 @@ tRect cMenuItem::textPreRender(const char* caption, const char* value, const cha
     rect.X = rect.Y = 0;
     if (caption && value && widest) {
         rect.W = TEXT_WIDTH(value) + MAX(TEXT_WIDTH(caption), TEXT_WIDTH(widest)) * 2 + 0x28;
-        rect.H = Menu->MenuSys->Font->Unknown0C;
+        rect.H = Menu->MenuSys->Font->MaxCharHeight;
     } else {
         int width = textWidthOrZero(this, caption);
         if (value) {
@@ -1788,7 +1787,7 @@ tRect cMenuItem::textPreRender(const char* caption, const char* value, const cha
             width += TEXT_WIDTH(widest);
         }
         rect.W = width;
-        rect.H = Menu->MenuSys->Font->Unknown0C;
+        rect.H = Menu->MenuSys->Font->MaxCharHeight;
         if ((caption && (value || widest)) || (value && widest)) {
             rect.W += 0x14;
         }
@@ -1807,15 +1806,15 @@ void cMenuItem::textRender(tRect rect, const char* caption, const char* value, c
     drawBox(rect, boxColour, 1);
     D_00337FE8.func_00181A48(textColour);
     if (caption) {
-        func_0019CF70(Menu->MenuSys->Font, caption, rect.X + 10, rect.Y + 1, 1.0f);
+        Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, 1.0f, caption);
     }
     if (value) {
         int width = TEXT_WIDTH(value);
-        func_0019CF70(Menu->MenuSys->Font, value, rect.X + (rect.W - width) / 2, rect.Y + 1, 1.0f);
+        Menu->MenuSys->Font->text(rect.X + (rect.W - width) / 2, rect.Y + 1, 1.0f, value);
     }
     if (widest) {
         int width = TEXT_WIDTH(widest);
-        func_0019CF70(Menu->MenuSys->Font, widest, rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f);
+        Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f, widest);
     }
 }
 #endif
@@ -1843,7 +1842,7 @@ tRect cStringMenuItem::preRender()
     rect.X = rect.Y = 0;
     rect.W = TEXT_WIDTH(Caption) + 0x14;
     rect.W += TEXT_WIDTH("BoogldyDoBoogldyDi");
-    rect.H = Menu->MenuSys->Font->Unknown0C;
+    rect.H = Menu->MenuSys->Font->MaxCharHeight;
     rect.H += 4;
     rect.W = (rect.W >? 200) + 0x14;
     return rect;
@@ -1860,9 +1859,9 @@ void cStringMenuItem::render(tRect rect)
     drawBox(rect, focused ? D_003CDE78 : D_003CDE88, 1);
     tRGB textColour = focused ? D_003CDE48 : D_003CDE58;
     D_00337FE8.func_00181A48(textColour);
-    func_0019CF70(Menu->MenuSys->Font, Caption, rect.X + 10, rect.Y + 1, 1.0f);
+    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, 1.0f, Caption);
     int width = TEXT_WIDTH(Text);
-    func_0019CF70(Menu->MenuSys->Font, Text, rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f);
+    Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f, Text);
 
     char saved = Text[Unknown1C];
     Text[Unknown1C] = 0;
@@ -1889,7 +1888,7 @@ tRect cColorMenuItem::preRender()
     tRect rect;
 
     rect.X = rect.Y = 0;
-    rect.H = Menu->MenuSys->Font->Unknown0C + 4;
+    rect.H = Menu->MenuSys->Font->MaxCharHeight + 4;
     rect.W = MAX(MAX(TEXT_WIDTH(D_0038A088[0]), TEXT_WIDTH(D_0038A088[1])), TEXT_WIDTH(D_0038A088[2]));
     rect.W = rect.W + TEXT_WIDTH("999") + 0xF2;
     return rect;
@@ -1908,11 +1907,11 @@ void cColorMenuItem::render(tRect rect)
     tRGB textColour = this == Menu->getFocusItem() ? D_003CDE48 : D_003CDE58;
     D_00337FE8.func_00181A48(textColour);
     const char* name = D_0038A088[Adjust];
-    func_0019CF70(Menu->MenuSys->Font, name, rect.X + 10, rect.Y + 1, 1.0f);
+    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, 1.0f, name);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
     tFE3DFont* font = Menu->MenuSys->Font;
-    func_0019CF70(font, text, valueX - func_0019DA30(font, text, 0, 1.0f), rect.Y + 1, 1.0f);
+    font->text(valueX - func_0019DA30(font, text, 0, 1.0f), rect.Y + 1, 1.0f, text);
 
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->SetTexture(-1, 0);

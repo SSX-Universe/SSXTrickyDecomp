@@ -5,6 +5,7 @@
 #include "input/padcache.h"
 #include "_Unknown/tu_0023B520.h"
 #include "ui/overlayrecord.h"
+#include "_Unknown/tu_001F8C98.h"
 
 class cPS2GraphicsMan;
 class cAIUnknown72C;
@@ -35,33 +36,13 @@ public:
 };
 const char* func_00186350(cAIUnknown64* list, int index);
 
-// What the application keeps at 0x728 (unnamed). Size 0x1614.
-class cAIUnknown728 {
-public:
-    cAIUnknown728() : Unknown0004(0)
-    {
-        Unknown1610 = 0;
-    }
-    ~cAIUnknown728() {}
-
-    /* 0x0000 */ char Unknown0000[0x4];
-    /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ tOverlayRecord Unknown0008[200];
-    /* 0x15E8 */ char Unknown15E8[0x28];
-    /* 0x1610 */ int Unknown1610;
-};
-
-// What the application keeps at 0x30 (unnamed; allocated as "EffectsLoader"). Size 0x98.
+// The particle textures (unnamed; the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
 class cUnknown1CAEF8 {
 public:
     cUnknown1CAEF8();
     ~cUnknown1CAEF8() {}
 
-    /* 0x00 */ char Unknown00[0x78];
-    /* 0x78 */ int Unknown78; // three values the texture manager gets
-    /* 0x7C */ int Unknown7C;
-    /* 0x80 */ int Unknown80;
-    /* 0x84 */ char Unknown84[0x14];
+    /* 0x00 */ int Textures[38];
 };
 
 // The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
@@ -176,7 +157,7 @@ public:
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     /* 0x724 */ cPS2GraphicsMan* Unknown724;
-    /* 0x728 */ cAIUnknown728* Unknown728;
+    /* 0x728 */ cUnknown1F8C98* Unknown728;
     /* 0x72C */ cAIUnknown72C* Unknown72C;
     /* 0x730 */ cAIUnknown730* Unknown730; // the running game
     /* 0x734 */ cFE3D* Unknown734; // the front end's 3D module

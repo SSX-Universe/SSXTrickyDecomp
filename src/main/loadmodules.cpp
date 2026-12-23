@@ -78,7 +78,7 @@ cFlakeSpinnerLoad::cFlakeSpinnerLoad()
       Unknown160(1)
 {
     Unknown90 = 0;
-    Unknown04 = static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728);
+    Unknown04 = D_00337C58->Unknown728;
     Slot.Id = -1;
     Unknown8C = 1.0f;
     Slot.X = 365.0f / 512.0f;

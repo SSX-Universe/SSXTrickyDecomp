@@ -2,7 +2,7 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "file_stubs.h"
-#include "bigfile.h"
+#include "filesys_internal.h"
 #include "dmachan.h"
 #include "filesys.h"
 #include "stdio.h"
@@ -26,7 +26,6 @@ int func_002FD260(const char* text);
 void func_0017C1D0(void* text);
 void func_0023BE28();
 void func_0017BDF0();
-cLightMan* func_001DB9F0(); // makes the PS2 light manager
 
 // The object at D_00346480 (unnamed class).
 class cUnknown346480 {
@@ -70,9 +69,9 @@ void cApplication::func_0017B8A8()
     Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;
     cPS2TexMan* texMan = Unknown724->mTexMan;
     cUnknown1CAEF8* effects = D_00337C58->Unknown30;
-    texMan->Unknown44 = effects->Unknown78;
-    texMan->Unknown48 = effects->Unknown7C;
-    texMan->Unknown4C = effects->Unknown80;
+    texMan->Unknown44 = effects->Textures[30];
+    texMan->Unknown48 = effects->Textures[31];
+    texMan->Unknown4C = effects->Textures[32];
 }
 #endif
 
@@ -109,8 +108,8 @@ void cApplication::Init(int, char**)
     Unknown724 = cGraphicsMan::construct();
     Unknown724->Init();
     Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
-    func_001DB9F0();
-    Unknown728 = new ("shpMngr", 0) cAIUnknown728;
+    cLightMan::construct();
+    Unknown728 = new ("shpMngr", 0) cUnknown1F8C98;
     debug_printf("Renderer initialised\n");
     func_002CED00(0);
     InitLocale();
@@ -141,18 +140,18 @@ void cApplication::InitOnce()
     func_0023BE28();
     int memClass = D_003BB978;
     D_003BB978 = 0;
-    if (func_002C7E38("data/audio/speech.big")) {
-        func_002C8F50("data/audio/speech.big", 0, 100, &Unknown4C);
+    if (FILE_exists("data/audio/speech.big")) {
+        FILESYS_addbigsync("data/audio/speech.big", 0, 100, &Unknown4C);
     }
-    if (func_002C7E38("data/audio/audio.big")) {
-        func_002C8F50("data/audio/audio.big", 0, 100, &Unknown44);
+    if (FILE_exists("data/audio/audio.big")) {
+        FILESYS_addbigsync("data/audio/audio.big", 0, 100, &Unknown44);
     }
-    func_002C8F50("data/char/mdlps2.big", 0, 100, &Unknown38);
-    func_002C8F50("data/char/brdps2.big", 0, 100, &Unknown3C);
-    func_002C8F50("data/char/anm.big", 0, 100, &Unknown34);
-    func_002C8F50("data/char/texps2.big", 0, 100, &Unknown40);
-    if (func_002C7E38("data/audio/music.big")) {
-        func_002C8F50("data/audio/music.big", 0, 100, &Unknown48);
+    FILESYS_addbigsync("data/char/mdlps2.big", 0, 100, &Unknown38);
+    FILESYS_addbigsync("data/char/brdps2.big", 0, 100, &Unknown3C);
+    FILESYS_addbigsync("data/char/anm.big", 0, 100, &Unknown34);
+    FILESYS_addbigsync("data/char/texps2.big", 0, 100, &Unknown40);
+    if (FILE_exists("data/audio/music.big")) {
+        FILESYS_addbigsync("data/audio/music.big", 0, 100, &Unknown48);
     }
     Unknown730 = 0;
     D_003BB978 = memClass;
@@ -168,18 +167,18 @@ void cApplication::Purge()
     debug_printf("cApplication::Purge\n");
     delete reinterpret_cast<cUnknown19C788*>(Unknown60);
     delete reinterpret_cast<cUnknown19C788*>(Unknown5C);
-    func_002C8FC0(Unknown34, 100);
-    func_002C8FC0(Unknown38, 100);
-    func_002C8FC0(Unknown3C, 100);
-    func_002C8FC0(Unknown40, 100);
+    FILESYS_delbigsync(Unknown34, 100);
+    FILESYS_delbigsync(Unknown38, 100);
+    FILESYS_delbigsync(Unknown3C, 100);
+    FILESYS_delbigsync(Unknown40, 100);
     if (Unknown4C) {
-        func_002C8FC0(Unknown4C, 100);
+        FILESYS_delbigsync(Unknown4C, 100);
     }
     if (Unknown48) {
-        func_002C8FC0(Unknown48, 100);
+        FILESYS_delbigsync(Unknown48, 100);
     }
     if (Unknown44) {
-        func_002C8FC0(Unknown44, 100);
+        FILESYS_delbigsync(Unknown44, 100);
     }
     func_0017C118();
     D_003211A8.func_00159070();
@@ -227,10 +226,10 @@ void cApplication::AlsoInitLocale_(int language)
     Unknown58 = language;
     switch (language) {
     case 1:
-        func_002C82F0("data/lang/british.loc", Unknown50, Unknown54);
+        FILE_loadat("data/lang/british.loc", Unknown50, Unknown54);
         break;
     case 0:
-        func_002C82F0("data/lang/american.loc", Unknown50, Unknown54);
+        FILE_loadat("data/lang/american.loc", Unknown50, Unknown54);
         break;
     }
     func_0017C1D0(Unknown50);
@@ -244,7 +243,7 @@ void func_0017C1D0(void*)
 
 INCLUDE_ASM("bx/appman", _GLOBAL_$I$__12cApplicationP13cExecutionMan);
 
-INCLUDE_ASM("bx/appman", _$_13cAIUnknown728);
+INCLUDE_ASM("bx/appman", _$_14cUnknown1F8C98);
 
 INCLUDE_ASM("bx/appman", func_0017C2A0__12cApplication);
 #ifdef SKIP_ASM
