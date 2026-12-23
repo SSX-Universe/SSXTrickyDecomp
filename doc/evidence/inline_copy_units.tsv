@@ -20,22 +20,6 @@ _Unknown/tu_001F08D0	001F08D0	001F1520	start: the file before ends with a copy o
 object/splinepathnode	001FA108	001FB4E0	start: the file before ends with its copy of operator delete (0x1FA0C8); end: after this file's static initialiser 0x1FB230 the unit ends with inline functions, type info and copies, the last one (__tf20cSplinePathNodeState, 0x1FB468) ends at 0x1FB4E0, and Swizzle4Block__10cPS2TexManPUcT1 there is an ordinary function of the next file
 sound/bankmanager	00209C18	0020A888	start: the file before ends with its copy of operator delete (0x209BD8); end: the unit ends with the file's copies, the last one (func_0020A848, 0x20A848) ends at 0x20A888, and __20cBankMonitorInstance there is an ordinary function of the next file
 _Unknown/tu_00256188	00256188	00257810	start: the file before ends with type info (__tf18cCourseResolve_PS2, 0x256138); end: after this file's static initialiser 0x2577A0 the unit ends with inline functions, type info and copies, the last one (func_002577D0__FPv, 0x2577D0) ends at 0x257810, and __13cWorldBoarderP18cBoarderSphereTreeb there is an ordinary function of the next file
-sound/fileparser	00221668	00222080	split pass 8 borders (doc/name_sources.md)
-sound/midisys	00222080	00222998	split pass 8 borders (doc/name_sources.md)
-sound/monitor	00222998	00222F88	split pass 8 borders (doc/name_sources.md)
-sound/musicsys	00222FE8	00225FA0	split pass 8 borders (doc/name_sources.md)
-sound/icepick/worldsound	0022A470	0022B370	split pass 8 borders (doc/name_sources.md)
-render/particleman	001D8E30	001D9BA8	split pass 8 borders (doc/name_sources.md)
-intersect/riderspheretree	00235FC8	00238AF0	split pass 8 borders (doc/name_sources.md)
-intersect/bxtree	002391D0	00239960	split pass 8 borders (doc/name_sources.md)
-intersect/tree	00239960	0023BB70	split pass 8 borders (doc/name_sources.md)
-bx/asyncbigfile	0023BB70	0023D148	split pass 8 borders (doc/name_sources.md)
-path/basepath	00196F28	00197DA0	split pass 8 borders (doc/name_sources.md)
-path/pathsys	00197DA0	00198810	split pass 8 borders (doc/name_sources.md)
-ai/cmpturn	001371E0	00138210	split pass 8 borders (doc/name_sources.md)
-ai/computer	00138210	0013A840	split pass 8 borders (doc/name_sources.md)
-ai/player	00150E38	001537D0	split pass 8 borders (doc/name_sources.md)
-gamesock/string_	002B7F58	002B9FD8	split pass 8 borders (doc/name_sources.md)
 sound/bankmonitor	0020A888	0020C538	start: the file before ends with its copy of operator delete (0x20A848); end: the unit ends with the file's copies, the last one (func_0020C4F8__FPv, 0x20C4F8) ends at 0x20C538, and func_0020C538__FPce there is an ordinary function of the next file
 sound/crowdsys	0021ECA8	00221668	start: the file before ends with type info (__tf11cController, 0x21EC58); end: after this file's static initialiser 0x221428 the unit ends with inline functions, type info and copies, the last one (func_00221628__FPv, 0x221628) ends at 0x221668, and __10FileParserPCci there is an ordinary function of the next file
 sound/ps2soundman	00225FA0	00226848	start: the file before ends with its copy of operator delete (0x225F60); end: the unit ends with the file's copies, the last one (func_00226808__FPv, 0x226808) ends at 0x226848, and __12cSndPlayOpts14eSOUNDDEF_MODE there is an ordinary function of the next file
