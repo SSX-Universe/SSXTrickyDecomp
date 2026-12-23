@@ -25,6 +25,8 @@ struct tTrickInfoEntry {
 #ifdef SKIP_ASM
 extern tTrickInfoEntry D_0031E0F0[12]; // the characters that are drawn as pictures
 
+#endif
+
 // descriptive name: how a trick is done
 struct tTrickKeys {
     /* 0x00 */ int Unknown00;
@@ -38,6 +40,8 @@ struct tTrickKeys {
     /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
     /* 0x18 */ int NextGrab;
 };
+
+#ifdef SKIP_ASM
 extern tTrickKeys D_0031E210[][30];
 
 #endif
@@ -380,3 +384,5 @@ tTrickInfoEntry D_0031E0F0[12] = {
     { 'w', 1.0f, 5, 4, 18, 100 },
     { 'x', 1.0f, 5, 4, 18, 101 },
 };
+// The trick keys, by rider and trick.
+tTrickKeys D_0031E210[12][30] = { { { 0 } } };

@@ -615,7 +615,6 @@ segments:
       - [0x21ef38, .data, main/lessonman]
       - [0x21f070, .data, _Unknown/tu_00154578]
       - [0x21f090, .data, _Unknown/tu_00154688]
-      - [0x21f210, data]
       - [0x221970, .data, _Unknown/tu_001551C0]
       - [0x222190, data]
       - [0x2252a0, .data, _Unknown/tu_00157DA0]
