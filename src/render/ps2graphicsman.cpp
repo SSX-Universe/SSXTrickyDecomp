@@ -2218,13 +2218,14 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1P8t2Vecto
 // first time.
 void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
 {
-    bool both = false;
+    int first = 0;
     if (m_ActiveHandle < 0) {
-        both = true;
         m_ActiveHandle = 0;
+        first = 1;
     }
     int buffer = m_ActiveHandle == 0;
-    for (int strip = 0; strip < m_iNumStrip; strip++) {
+    int strip;
+    for (strip = 0; strip < m_iNumStrip; strip++) {
         tGridStrip* pAStrip = &Strips[buffer][strip];
         int row = strip * m_iWidth;
         int nextRow = row + m_iWidth;
@@ -2241,9 +2242,10 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
             nextRow++;
         }
     }
-    if (both) {
-        for (int strip = 0; strip < m_iNumStrip; strip++) {
-            tGridStrip* pAStrip = &Strips[1][strip];
+    if (first) {
+        buffer = 1;
+        for (strip = 0; strip < m_iNumStrip; strip++) {
+            tGridStrip* pAStrip = &Strips[buffer][strip];
             int row = strip * m_iWidth;
             int nextRow = row + m_iWidth;
             int k = 0;
