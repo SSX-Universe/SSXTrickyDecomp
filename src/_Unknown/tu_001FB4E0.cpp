@@ -16,6 +16,26 @@ extern unsigned int D_00341110[32];
 extern unsigned int D_00341190[32];
 extern unsigned int D_00341210[32];
 extern unsigned int D_00341290[32];
+
+inline tVec4F operator*(const tVec4F& a, float scale)
+{
+    tVec4F result = a;
+    result.X *= scale;
+    result.Y *= scale;
+    result.Z *= scale;
+    result.W *= scale;
+    return result;
+}
+
+inline tVec4F operator+(const tVec4F& a, const tVec4F& b)
+{
+    tVec4F result = a;
+    result.X += b.X;
+    result.Y += b.Y;
+    result.Z += b.Z;
+    result.W += b.W;
+    return result;
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", Swizzle4Block__10cPS2TexManPUcT1);
@@ -563,6 +583,205 @@ void func_001FC728(void* object, float x, float y, float width, float height, in
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FCCC8__FPvffffiffRC6tVec4FT8T8T8);
+#ifdef SKIP_ASM
+// The same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
+void func_001FCCC8(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY,
+                   const tVec4F& colour0, const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
+{
+    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->SetTexture(record->Unknown00, 0);
+    float drawX = x;
+    float drawY = y;
+    float top = record->Unknown0C;
+    float left = record->Unknown10;
+    float bottom = record->Unknown18;
+    float right = record->Unknown14;
+    float oldTop = top;
+    float oldLeft = left;
+    tVec4F topLeft = colour0;
+    tVec4F topRight = colour1;
+    tVec4F bottomLeft = colour2;
+    tVec4F bottomRight = colour3;
+    if (tilesX <= 0.0f || tilesY <= 0.0f) {
+        return;
+    }
+    float tileWidth = width / tilesX;
+    float tileHeight = height / tilesY;
+    if (flags & 1) {
+        left = right;
+        right = oldLeft;
+        tVec4F colour = topLeft;
+        topLeft = topRight;
+        topRight = colour;
+        colour = bottomLeft;
+        bottomLeft = bottomRight;
+        bottomRight = colour;
+    }
+    if (flags & 2) {
+        top = bottom;
+        bottom = oldTop;
+        tVec4F colour = topLeft;
+        topLeft = bottomLeft;
+        bottomLeft = colour;
+        colour = topRight;
+        topRight = bottomRight;
+        bottomRight = colour;
+    }
+    if (flags & 0x10) {
+        tVec4F colour = topLeft;
+        topLeft = topRight;
+        topRight = bottomRight;
+        bottomRight = bottomLeft;
+        bottomLeft = colour;
+    }
+    if (flags & 4) {
+        drawY -= height;
+    }
+    if (flags & 8) {
+        drawX -= width;
+    }
+    if (flags & 0x20) {
+        drawX -= width * 0.5f;
+    }
+    if (flags & 0x40) {
+        drawY -= height * 0.5f;
+    }
+    int rows = static_cast<int>(tilesY);
+    int columns = static_cast<int>(tilesX);
+    float tileX;
+    float tileY = drawY;
+    int i;
+    int j;
+    if (rows) {
+        tVec4F rowLeft = topLeft;
+        tVec4F rowRight = topRight;
+        tVec4F nextLeft;
+        tVec4F nextRight;
+        for (i = 0; i < rows; i++) {
+            if (i + 1 == rows) {
+                nextLeft = bottomLeft;
+                nextRight = bottomRight;
+            } else {
+                float part = (i + 1) / tilesY;
+                nextLeft = bottomLeft * part + topLeft * (1.0f - part);
+                nextRight = bottomRight * part + topRight * (1.0f - part);
+            }
+            tVec4F leftTop;
+            tVec4F leftBottom;
+            tVec4F rightTop;
+            tVec4F rightBottom;
+            tileX = drawX;
+            if (flags & 0x10) {
+                leftTop = rowLeft;
+                leftBottom = nextLeft;
+                for (j = 0; j < columns; j++) {
+                    if (j + 1 == columns) {
+                        rightTop = rowRight;
+                        rightBottom = nextRight;
+                    } else {
+                        float part = (j + 1) / tilesX;
+                        rightTop = rowRight * part + rowLeft * (1.0f - part);
+                        rightBottom = nextRight * part + nextLeft * (1.0f - part);
+                    }
+                    D_00337FE8.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right, bottom);
+                    tileX += tileWidth;
+                    leftTop = rightTop;
+                    leftBottom = rightBottom;
+                }
+                if (columns != tilesX) {
+                    rightTop = rowRight;
+                    rightBottom = nextRight;
+                    D_00337FE8.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop, rightBottom, rightTop, top, left, right,
+                                             top + (bottom - top) * (tilesX - columns));
+                }
+            } else {
+                leftTop = rowLeft;
+                leftBottom = nextLeft;
+                for (j = 0; j < columns; j++) {
+                    if (j + 1 == columns) {
+                        rightTop = rowRight;
+                        rightBottom = nextRight;
+                    } else {
+                        float part = (j + 1) / tilesX;
+                        rightTop = rowRight * part + rowLeft * (1.0f - part);
+                        rightBottom = nextRight * part + nextLeft * (1.0f - part);
+                    }
+                    D_00337FE8.func_0019B4D8(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
+                    tileX += tileWidth;
+                    leftTop = rightTop;
+                    leftBottom = rightBottom;
+                }
+                if (columns != tilesX) {
+                    rightTop = rowRight;
+                    rightBottom = nextRight;
+                    D_00337FE8.func_0019B4D8(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                                             bottom);
+                }
+            }
+            tileY += tileHeight;
+            rowLeft = nextLeft;
+            rowRight = nextRight;
+        }
+        topLeft = nextLeft;
+        topRight = nextRight;
+    }
+    if (rows != tilesY) {
+        tVec4F leftTop = topLeft;
+        tVec4F rightTop = topRight;
+        tVec4F leftBottom = bottomLeft;
+        tVec4F rightBottom = bottomRight;
+        tileX = drawX;
+        if (flags & 0x10) {
+            float lastLeft = left + (right - left) * (1.0f - (tilesY - rows));
+            float lastHeight = drawY + height - tileY;
+            for (j = 0; j < columns; j++) {
+                if (j + 1 == columns) {
+                    rightTop = topRight;
+                    rightBottom = bottomRight;
+                } else {
+                    float part = (j + 1) / tilesX;
+                    rightTop = topRight * part + topLeft * (1.0f - part);
+                    rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
+                }
+                D_00337FE8.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right, bottom);
+                tileX += tileWidth;
+                leftTop = rightTop;
+                leftBottom = rightBottom;
+            }
+            if (columns != tilesX) {
+                rightTop = topRight;
+                rightBottom = bottomRight;
+                D_00337FE8.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop, rightBottom, rightTop, top, lastLeft, right,
+                                         top + (bottom - top) * (tilesX - columns));
+            }
+        } else {
+            float lastBottom = top + (bottom - top) * (tilesY - rows);
+            float lastHeight = drawY + height - tileY;
+            for (j = 0; j < columns; j++) {
+                if (j + 1 == columns) {
+                    rightTop = topRight;
+                    rightBottom = bottomRight;
+                } else {
+                    float part = (j + 1) / tilesX;
+                    rightTop = topRight * part + topLeft * (1.0f - part);
+                    rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
+                }
+                D_00337FE8.func_0019B4D8(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
+                tileX += tileWidth;
+                leftTop = rightTop;
+                leftBottom = rightBottom;
+            }
+            if (columns != tilesX) {
+                rightTop = topRight;
+                rightBottom = bottomRight;
+                D_00337FE8.func_0019B4D8(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                                         lastBottom);
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FEAF0__FPvfffiff);
 #ifdef SKIP_ASM
