@@ -6,6 +6,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
+#include "fe/fe3dtextentry.h"
 #include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "_Unknown/tu_00268940.h"
@@ -904,68 +905,22 @@ void cFE3DUnknown2759F0::func_00275C60()
 INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", unknownSlot22__13cFE3DTextIcon);
-#ifdef SKIP_ASM
-int cFE3DTextIcon::unknownSlot22()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275D38__13cFE3DTextIcon);
-#ifdef SKIP_ASM
-int cFE3DTextIcon::func_00275D38()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__13cFE3DTextIcon);
-#ifdef SKIP_ASM
-int cFE3DTextIcon::func_00275DC0()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", unknownSlot19__13cFE3DTextIcon);
-#ifdef SKIP_ASM
-int cFE3DTextIcon::unknownSlot19()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
-#ifdef SKIP_ASM
-cFE3DTextIcon::~cFE3DTextIcon()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", __tf13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DB8__15cFE3DWTextEntry);
-#ifdef SKIP_ASM
-int cFE3DWTextEntry::func_00275DB8()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__15cFE3DWTextEntry);
-#ifdef SKIP_ASM
-int cFE3DWTextEntry::func_00275DC0()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", _$_15cFE3DWTextEntry);
-#ifdef SKIP_ASM
-cFE3DWTextEntry::~cFE3DWTextEntry()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", __tf15cFE3DWTextEntry);
 

@@ -170,29 +170,6 @@ public:
 
 #include "fe/fe3dwentry.h"
 
-// An entry with text (42 slots).
-class cFE3DWTextEntry : public cFE3DWEntry {
-public:
-    cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font);
-    virtual ~cFE3DWTextEntry();
-    virtual int func_00275DC0();
-    virtual int func_00275DB8();
-    void setText(const unsigned short* text);
-    void setText(const char* text);
-};
-
-// A text entry with an icon (43 slots).
-class cFE3DTextIcon : public cFE3DWTextEntry {
-public:
-    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
-    virtual ~cFE3DTextIcon();
-    virtual int unknownSlot19();
-    virtual int unknownSlot22();
-    virtual int func_00275DC0();
-    virtual int func_00275D38();
-    void func_0028E020(int icon, float x, float y);
-};
-
 #include "fe/fe3dstatebase.h"
 
 #endif /* FE_FE3DSTATE_H */

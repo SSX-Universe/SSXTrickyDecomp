@@ -10,6 +10,30 @@
 // fe/fe3dstates_options). They are inside SKIP_ASM, because the strings of an inline function reach .rodata even when
 // nothing calls it.
 
+// An entry with text (42 slots). Like the group it is in a header without #pragma interface: ~cFE3DWTextEntry has copies in
+// four object files.
+class cFE3DWTextEntry : public cFE3DWEntry {
+public:
+    cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font);
+    virtual ~cFE3DWTextEntry() {}
+    virtual int func_00275DC0() { return 1; }
+    virtual int func_00275DB8() { return 1; }
+    void setText(const unsigned short* text);
+    void setText(const char* text);
+};
+
+// A text entry with an icon (43 slots).
+class cFE3DTextIcon : public cFE3DWTextEntry {
+public:
+    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
+    virtual ~cFE3DTextIcon() {}
+    virtual int unknownSlot19() { return 1; }
+    virtual int func_00275DC0() { return 1; }
+    virtual int func_00275D38() { return 1; }
+    virtual int unknownSlot22() { return 1; }
+    void func_0028E020(int icon, float x, float y);
+};
+
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
     cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent);
