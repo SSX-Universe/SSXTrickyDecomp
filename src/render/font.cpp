@@ -225,11 +225,11 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D568__FiPCUsfff);
+INCLUDE_ASM("render/font", func_0019D568__FifffPCUse);
 
 INCLUDE_ASM("render/font", func_0019D6E0__FP9tFE3DFontPCcfff);
 
-INCLUDE_ASM("render/font", func_0019D770__FiPCUsfff);
+INCLUDE_ASM("render/font", func_0019D770__FifffPCUs);
 
 INCLUDE_ASM("render/font", func_0019D800__5cFontfffPCc);
 #ifdef SKIP_ASM

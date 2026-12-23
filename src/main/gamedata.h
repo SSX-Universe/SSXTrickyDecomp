@@ -2,6 +2,7 @@
 #define MAIN_GAMEDATA_H
 
 #include "_Unknown/tu_00168720.h"
+#include "ai/trickname.h"
 
 // The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
@@ -297,22 +298,31 @@ int func_00164110(int count);
 
 // One of the six records in the table's results (unnamed). Size 0xBC.
 struct tAIUnknown3294 {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int Unknown00; // shown divided by 180
+    /* 0x04 */ int Unknown04; // shown divided by 360
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ char Unknown20[0x28];
     /* 0x48 */ int Unknown48;
-    /* 0x4C */ char Unknown4C[0x10];
-    /* 0x5C */ float Unknown5C; // three times in seconds
+    /* 0x4C */ char Unknown4C[4];
+    /* 0x50 */ float Unknown50; // times in seconds, up to Unknown64
+    /* 0x54 */ float Unknown54;
+    /* 0x58 */ float Unknown58;
+    /* 0x5C */ float Unknown5C;
     /* 0x60 */ float Unknown60;
     /* 0x64 */ float Unknown64;
-    /* 0x68 */ char Unknown68[4];
+    /* 0x68 */ float Unknown68; // divided by Unknown6C it is the average speed in km/h
     /* 0x6C */ float Unknown6C;
-    /* 0x70 */ char Unknown70[0xC];
-    /* 0x7C */ int Unknown7C;
-    /* 0x80 */ char Unknown80[0x34];
+    /* 0x70 */ char Unknown70[4];
+    /* 0x74 */ tTrickNameDef Unknown74; // the trick the results show
+    /* 0x7C */ int Unknown7C; // the score
+    /* 0x80 */ char Unknown80[0x24];
+    /* 0xA4 */ int UnknownA4[2]; // per player
+    /* 0xAC */ int UnknownAC[2];
     /* 0xB4 */ int UnknownB4[2]; // one per player
 };
 

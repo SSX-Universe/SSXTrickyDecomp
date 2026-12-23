@@ -131,7 +131,7 @@ public:
     /* 0x1A4 */ int Unknown1A4; // the next line
     /* 0x1A8 */ int Unknown1A8;
     /* 0x1AC */ int Unknown1AC;
-    /* 0x1B0 */ const char* Unknown1B0[4];
+    /* 0x1B0 */ const char* Unknown1B0[4]; // the name func_00164918 gives for the slot
     /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
     /* 0x1D0 */ int Unknown1D0[10]; // the picture of each kind
     /* 0x1F8 */ int Unknown1F8[28]; // the picture of each line, -1 for none

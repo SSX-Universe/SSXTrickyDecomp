@@ -3,6 +3,7 @@
 
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
+#include "ai/trickname.h"
 #include "bx/appman.h"
 #include "render/unknown337fe8.h"
 
@@ -29,9 +30,7 @@ int func_0016B9F0(int index);
 
 int func_0017F158(cAIUnknown730* game);
 void func_001FC728(void* record, float x, float y, int flags, float width, float height, float u, float v);
-struct tUnknown31E210; // an entry of the table at D_0031E210
-const tUnknown31E210* func_00154638(int rider, int index);
-void func_001551C0(char* text, const tUnknown31E210* entry);
+const tTrickNameDef* func_00154638(int rider, int index); // an entry of the table at D_0031E210
 // Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
 void func_0019D770(int font, float scale, float x, float y, const unsigned short* text);
 float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
