@@ -65,12 +65,12 @@ int func_002D0260(void* heap, int size, int flags); // starts the library on a h
 int SNDmidiinit(void);    // MIDI setup
 int SNDmidirestore(void); // MIDI teardown
 
-// Stream calls. Every one of them but the first two is made inside a critical section.
+// Stream and voice calls. The game makes them inside the critical section.
 void func_002D0908(void); // enter the critical section
 void func_002D0938(void); // leave it
 int SNDover(int handle); // whether the sound is over
 int SNDSTRM_destroy(int stream);
-int SNDSTRM_queuefile(int stream, int priority, const char* name, int offset);
+int SNDSTRM_queuefile(int stream, int holdtime, const char* name, int offset);
 int SNDSTRM_purge(int stream);
 int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status);
 int SNDSTRM_requeststatus(int request, SNDREQUESTSTATUS* status);
@@ -88,7 +88,7 @@ int SNDvol(int handle, int volume);
 int SND3dpos(int handle, int azimuth, int elevation);
 void SNDstopall(void);
 int SNDmidistopall(void);
-int SNDseqstop(int handle);
+int SNDseqstop(int handle); // stops a MIDI sequence; 0, or -1 when it is not playing
 int SNDseqpause(int handle);
 int SNDseqresume(int handle);
 int SNDseqstatus(int handle);

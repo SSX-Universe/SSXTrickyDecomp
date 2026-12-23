@@ -360,11 +360,11 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `sce/libmpeg/init` | `func_002EAC00` | 0x2c |
 | `shape/cmn/shplongname` | `func_002C2660` | 0xc |
 | `shape/cmn/shpsubs` | `SHAPE_pointer__FPvi` | 0x28 |
-| `snd/cmn/sover` | `func_002D3338` | 0x20 |
+| `snd/cmn/sover` | `SNDover` | 0x20 |
 | `snd/cmn/sserver` | `func_002D0908` | 0x30 |
 | `snd/cmn/sserver` | `func_002D0938` | 0x30 |
-| `snd/cmn/sst` | `func_002D2888` | 0x20 |
-| `snd/cmn/sst` | `func_002D2948` | 0x1c |
+| `snd/cmn/sst` | `SNDSTRM_create` | 0x20 |
+| `snd/cmn/sst` | `SNDSTRM_queuefile` | 0x1c |
 | `snd/cmn/ssysreal` | `SNDREAL_systemtask__Fii` | 0x20 |
 | `ui/overlayman` | `_$_14cLessonOverlay` | 0x14 |
 | `ui/overlayman` | `_$_14cScreenOverlay` | 0x24 |

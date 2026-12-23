@@ -206,7 +206,7 @@ void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 81.5%, see doc/problematic_functions.md
+// 78.9%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -227,7 +227,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         packet.psamples[i] = samples + offsets[i];
     }
     request = &stream->Unknown00[stream->Unknown17];
-    if (static_cast<int>(packet.numframes) == 0) {
+    if (packet.numframes == 0) {
         request->Unknown20++;
         STREAM_release(stream->streamhandle, chunk);
         return;
@@ -432,6 +432,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
     } else {
         stream->streamhandle = STREAM_create(requests + 2, 1, 1, buffer, size);
         stream->fromtap = 0;
+        // Retail passes the file stream's handle here, not the sound stream's as SSX 3 does.
         SNDSTRM_setgreedylevel(stream->streamhandle, STREAM_buffersize(stream->streamhandle) / 3);
     }
     stream->lastsndrequesthandle = 0;

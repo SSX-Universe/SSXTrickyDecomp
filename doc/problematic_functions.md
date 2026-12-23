@@ -341,7 +341,13 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `SNDPKTPLAY_start` | `snd/cmn/spktplay` | 98.6% | Reloads of members that are plain. | MATCH with lastpackethandle, submitpacket and Unknown23 volatile; they fail the volatile rule. |
 | `SNDPKTPLAY_submit` | `snd/cmn/spktplay` | 78.4% | As SNDPKTPLAY_start. | 95.5 to 98.7% with the same three members volatile. |
 | `SNDPKTPLAYI_get__FiiPiT2` | `snd/cmn/spktplay` | 99.3% | As SNDPKTPLAY_start. | MATCH with the same three members volatile. |
-| `SNDSTRMI_getrequestptr__Fi` | `snd/cmn/spktplay` | 52.0% | The request count is read on every pass. | 90.6% with that member volatile; SSX 3 has no such member (its requests are a list). |
+| `SNDSTRMI_getrequestptr__Fi` | `snd/cmn/spktplay` | 90.6% | Where the loop index is cleared, and a nop. | The request count is volatile now: sst's server changes it. |
+| `SNDSTRMI_framescallback` | `snd/cmn/sst` | 96.3% | Retail's loop top isn't aligned (as DTSENC_transform7), and the save of ra comes later. | do/while, while (true), for, the assignment in the condition; goto 95.4%. |
+| `SNDSTRMI_parsedata` | `snd/cmn/sst` | 78.9% | Registers of the frame mask and the sample pointer (SSX 3's stays at 98.9% for the same reason); how numframes is read for its 0 test; the order of the stores to the request. | 91.5% with Unknown08, 20 and 24 of the request volatile. 20 forms: offsets with and without a local, int casts of the bitfield (in the 0 test it gives 81.5%, but means nothing there), the request before and after. |
+| `SNDSTRMI_isheld` | `snd/cmn/sst` | 81.3% | The "buffered enough" exit sits before the stream state test. | MATCH with goto. One condition with "or", nested ifs, the exit written twice, while. |
+| `SNDSTRMI_create` | `snd/cmn/sst` | 83.4% | The code after the search loop is reached by a jump out of it. | MATCH with goto. The body in the loop, break, while, for (;;). |
+| `SNDSTRMI_queue` | `snd/cmn/sst` | 96.9% | Order of the stores that set the request up. | MATCH with the request's Unknown08, 20 and 24 volatile; the PSP debug info doesn't have them and retail doesn't reload them, so they fail the rule. |
+| `SNDI_fxrestore` | `snd/cmn/seffect` | 96.8% | The level is copied, then cleared with movz; ours clears it first and uses movn. | 20 forms: the test before, among and after the stores, if/else, ?:, switch, a local for the level. |
 | `func_002E0C90` | `_Unknown/tu_002E00E0` | 92.3% | Registers in the inner loop. | About 20 forms: pointers or indexes, loop direction, order of the tests. |
 | `MIX_setpitch` | `snd/mix/smixptch` | 92.3% | How the 0 or 1 method flag is built (retail uses movz). | About 25 forms: nested or joined tests, early return, order of the filter calls. |
 | `func_002E1FF0` | `_Unknown/tu_002E1D80` | 99.3% | One register (a2 for a0) for the address of block + 2. | 10 forms: index or pointer, statement order, the pointer kept in a local. |

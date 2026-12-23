@@ -24,7 +24,7 @@ int SNDMIDI_azimuth(int handle, int azimuth)
             SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
             if (partial->seqindex == index && partial->shandle >= 0) {
                 azimuth = seq->azimuth + (seq->smc[partial->channel].azimuth10 << 6);
-                SND3dpos(partial->shandle, (unsigned short)azimuth, 0);
+                SND3dpos(partial->shandle, static_cast<unsigned short>(azimuth), 0);
             }
         }
         result = 0;
