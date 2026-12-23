@@ -1152,7 +1152,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E1EC8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1F28);
 
-INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
+INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E2948__15cPS2GraphicsManPC15tMeshQuadRecordP8t3VectorT2P8t2Vector);
 #ifdef SKIP_ASM

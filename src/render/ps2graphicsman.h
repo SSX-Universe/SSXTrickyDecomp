@@ -18,6 +18,7 @@ class cGridMesh;
 struct tBxVertex;
 struct tARGB;
 struct tInstanceRecord;
+struct tModelRecord;
 
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
@@ -155,10 +156,17 @@ struct tGridStrip {
     /* 0xC */ short* Colours;
 };
 
-// The grid mesh base class (vtable pointer at 0). Only the destructor is declared.
+// The grid mesh base class (vtable pointer at 0). SSX 3's names and slots; pure in retail's vtable.
 class cGridMesh {
 public:
     virtual ~cGridMesh();
+    virtual bool IsOk() = 0; // slot 1
+    virtual void Update(t3Vector* verts) = 0; // slot 2
+    virtual void Update(t2Vector* uvs) = 0; // slot 3
+    virtual void Update(t3Vector* verts, t3Vector* colours) = 0; // slot 4
+    virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs) = 0; // slot 5
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix) = 0; // slot 6
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix) = 0; // slot 7
 };
 
 // The PS2 grid mesh. Only what the destructor uses is declared.
@@ -392,8 +400,9 @@ public:
     virtual void func_001EA300(); // slot 82 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2F8(); // slot 83 (signature unknown, declared to keep the vtable order)
     // slot 84 (SSX 3's, same job: builds the net matrix when stale, clips the instance, queues its meshes; Tricky's has no
-    // alpha argument. The caller in object/railmannode passes (instance, materials, node, node + 0x40, 0, 0)).
-    virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
+    // alpha argument. It takes the
+    // instance's model: the caller in object/railmannode passes (m_Model, materials, node, node + 0x40, 0, 0)).
+    virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags);
     virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs); // slot 85: unpacks a mesh quad
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
