@@ -1082,7 +1082,7 @@ void cBoarderRender::func_00135EB8()
     }
     cAIUnknown2C* world = D_00337C58->Unknown730->Unknown2C;
     t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
-    t3Vector target(world->Unknown84.Vector.X, world->Unknown84.Vector.Y, world->Unknown84.Vector.Z);
+    t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
     float amount = world->Unknown80;
     t3Vector mixed = colour + func_00102F80(target - colour, amount);
     float brightness = world->Unknown90;
