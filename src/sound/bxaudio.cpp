@@ -3930,14 +3930,6 @@ INCLUDE_ASM("sound/bxaudio", _$_15tAudioUnknown50);
 INCLUDE_ASM("sound/bxaudio", func_0021E788);
 
 INCLUDE_ASM("sound/bxaudio", SetPitchBend__20cBankMonitorInstancei);
-#ifdef SKIP_ASM
-void cBankMonitorInstance::SetPitchBend(int bend)
-{
-    SNDSYS_entercritical();
-    SNDpitchbend(mHandle, bend);
-    SNDSYS_leavecritical();
-}
-#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021E820__FPv);
 #ifdef SKIP_ASM

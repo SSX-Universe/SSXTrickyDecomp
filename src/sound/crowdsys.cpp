@@ -774,15 +774,6 @@ INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
 INCLUDE_ASM("sound/crowdsys", _$_15tCrowdLevelData);
 
 INCLUDE_ASM("sound/crowdsys", func_002215A8__FP20cBankMonitorInstancei);
-#ifdef SKIP_ASM
-// The same code as cBankMonitorInstance::SetPitchBend again.
-void func_002215A8(cBankMonitorInstance* instance, int bend)
-{
-    SNDSYS_entercritical();
-    SNDpitchbend(instance->mHandle, bend);
-    SNDSYS_leavecritical();
-}
-#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002215E8__FPv);
 
