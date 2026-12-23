@@ -10,6 +10,8 @@
 // what decompiled code uses is declared; the virtuals are in the order of the retail vtable (the slot is in the
 // comment, the type-info entry not counted).
 
+struct tInstanceRecord;
+
 // An INode of the course data (unnamed): the bounds of a part of the course and the offsets of what it holds.
 struct tPS2INode {
     /* 0x00 */ float BBoxMin[3];
@@ -24,7 +26,10 @@ struct tPS2INode {
     /* 0x30 */ short NumParticleModelsInside;
     /* 0x32 */ char Unknown32[2];
     /* 0x34 */ int PatchesOffset;
-    /* 0x38 */ int ModelsOffset;
+    /* 0x38 */ union {
+        int ModelsOffset; // resolved to a pointer
+        tInstanceRecord** Models;
+    };
     /* 0x3C */ int SplinesOffset;
     /* 0x40 */ int LightsInsideOffset;
     /* 0x44 */ int LightsCrossingOffset;
@@ -71,7 +76,10 @@ struct tPS2TGroup {
     /* 0x30 */ char Unknown30[4];
     /* 0x34 */ short NumElements;
     /* 0x36 */ char Unknown36[2];
-    /* 0x38 */ int Unknown38; // an offset, resolved to a pointer
+    /* 0x38 */ union {
+        int Unknown38; // the offset of INodes, resolved to a pointer
+        tPS2INode* Unknown38INodes;
+    };
     /* 0x3C */ union {
         int PatchesOffset; // resolved to a pointer
         tPatchRef* Patches;

@@ -23,7 +23,8 @@ public:
     /* 0x2C */ int Unknown2C; // the cells across
     /* 0x30 */ int Unknown30; // the cells down
     /* 0x34 */ int Count;
-    /* 0x38 */ char Unknown38[0x14];
+    /* 0x38 */ char Unknown38[0x10];
+    /* 0x48 */ int NumINodes; // the name is the course resolver's debug string
     /* 0x4C */ void** Objects;
     /* 0x50 */ tAIUnknownRefEntry* Entries;
 };
@@ -58,7 +59,17 @@ public:
 // The tables of a header (unnamed): patches, particle instances, materials, lights, splines and spline segments, by
 // the course resolver's debug strings.
 struct tAIUnknownRef0C { char Unknown00[0xC]; };
-struct tAIUnknownRef1C0 { char Unknown00[0x1C0]; };
+struct tAIUnknownRef1C0 {
+    /* 0x000 */ char Unknown000[0x1AC];
+    /* 0x1AC */ int Unknown1AC; // the kind of each entry of Unknown1B0, three bits each
+    /* 0x1B0 */ short Unknown1B0[4]; // texture indices, -1 for none
+    /* 0x1B8 */ char Unknown1B8[8];
+};
+// A counted list of texture indices (unnamed).
+struct tAIUnknownRefTextures {
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Textures[1];
+};
 struct tAIUnknownRef70 {
     /* 0x00 */ char Unknown00[0x40];
     /* 0x40 */ union {
@@ -70,7 +81,14 @@ struct tAIUnknownRef70 {
     /* 0x68 */ char Unknown68[8];
 };
 struct tAIUnknownRef5C { char Unknown00[0x5C]; };
-struct tAIUnknownRef48 { char Unknown00[0x48]; };
+struct tAIUnknownRef48 {
+    /* 0x00 */ short Unknown00[4]; // texture indices, -1 for none
+    /* 0x08 */ char Unknown08[0x3C];
+    /* 0x44 */ union {
+        int Unknown44; // an offset, resolved to a pointer or 0
+        tAIUnknownRefTextures* Unknown44Textures;
+    };
+};
 struct tAIUnknownRef80;
 struct tAIUnknownRef28 {
     /* 0x00 */ char Unknown00[0x20];
