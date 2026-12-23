@@ -171,6 +171,7 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `__tf15cAnimFrameState` | `object/keyframeanim` | 19.6% | Retail calls `cReplayRecordHeader`'s type-info function and has its copy (0x1CBB88) behind this one; ours has the base's in line here and no copy of it (29 words against 20). | Compiled in this unit since tu_001CBB38 was folded into it; nothing tried yet. |
 
 ## REVISIT: $f4 float-to-int helper
 
