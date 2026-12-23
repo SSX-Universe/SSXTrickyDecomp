@@ -10,6 +10,7 @@
 #include "render/ps2graphicsman.h"
 
 extern int D_0031D498[];
+int bxStringHash(char* name);
 #endif
 
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
@@ -842,6 +843,29 @@ void cTexFlip::setupMaterialRecords()
 #endif
 
 INCLUDE_ASM("object/railmannode", func_00142DA8__8cTexFlip);
+#ifdef SKIP_ASM
+// Draws the instance with this node's materials.
+void cTexFlip::func_00142DA8()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    t4Vector min;
+    t4Vector max;
+    min.Vector.X = Instance->m_fvMin.Vector.X;
+    min.Vector.Y = Instance->m_fvMin.Vector.Y;
+    min.Vector.Z = Instance->m_fvMin.Vector.Z;
+    min.Vector.W = 1.0f;
+    max.Vector.X = Instance->m_fvMax.Vector.X;
+    max.Vector.Y = Instance->m_fvMax.Vector.Y;
+    max.Vector.Z = Instance->m_fvMax.Vector.Z;
+    max.Vector.W = 1.0f;
+    if (graphics->func_001E1B10(min, max) != 1) {
+        setupMaterialRecords();
+        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+                              reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
+                              Instance->m_fmTransform, &Instance->Unknown40, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
@@ -1111,9 +1135,25 @@ cFlagNode::~cFlagNode()
 
 INCLUDE_ASM("object/railmannode", func_00144938__9cFlagNode);
 
-INCLUDE_ASM("object/railmannode", func_00144E48);
+INCLUDE_ASM("object/railmannode", update__9cFlagNode);
+#ifdef SKIP_ASM
+void cFlagNode::update()
+{
+    if (StateUnknown08 > 0) {
+        if (--StateUnknown08 == 0) {
+            expire(true);
+            return;
+        }
+    }
+    Unknown44 += Unknown3C;
+    if (Unknown44 >= 1.0f) {
+        Unknown44 -= 1.0f;
+    }
+    func_00144EC8();
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00144EC8);
+INCLUDE_ASM("object/railmannode", func_00144EC8__9cFlagNode);
 
 INCLUDE_ASM("object/railmannode", func_00145258);
 
@@ -1622,6 +1662,27 @@ cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxT
 #endif
 
 INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
+#ifdef SKIP_ASM
+void cCameraNode::func_00148350(const tCameraNodeData* params)
+{
+    int hash = bxStringHash(params->Name);
+    Animation = reinterpret_cast<tCameraAnimation*>(D_00346488.func_00255150(hash));
+    if (Animation) {
+        Start = (params->Start < 0.0f ? Animation->Length : params->Start) / 30.0f;
+        End = params->End < 0.0f ? Animation->Length / 30.0f : params->End / 30.0f;
+        Speed = params->Speed / 30.0f * (1.0f / 60.0f);
+        if (params->Reverse == 1) {
+            Speed = -Speed;
+            Time = End;
+        } else {
+            Time = Start;
+        }
+        Finished = 0;
+        Frame.AnimRecord = Animation->Record;
+        func_00148550();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", _$_11cCameraNode);
 #ifdef SKIP_ASM

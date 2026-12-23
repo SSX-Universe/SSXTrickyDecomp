@@ -177,7 +177,10 @@ struct tCameraNodeData {
     /* 0x04 */ float End;
     /* 0x08 */ float Speed;
     /* 0x0C */ int Reverse; // 1 to play from the end
-    /* 0x10 */ int Animation; // its index, or a pointer to its name for the constructor without script data
+    union {
+        /* 0x10 */ int Animation; // its index
+        /* 0x10 */ char* Name; // its name, for the constructor without script data
+    };
 };
 
 // What a script asks for to make a camera node (descriptive name).
@@ -762,10 +765,15 @@ public:
     virtual ~cFlagNode();
     cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data);
     cFlagNode(const int bucket, cBxReplayFrame* data);
+    void update();
     void func_00144938();
+    void func_00144EC8(); // moves the grid
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x38 */ char Unknown38[0x10];
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ float Unknown3C; // added to 0x44 every update
+    /* 0x40 */ float Unknown40;
+    /* 0x44 */ float Unknown44; // wraps at 1
     /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
     /* 0x50 */ t3Vector Unknown50[16]; // the grid's vertices

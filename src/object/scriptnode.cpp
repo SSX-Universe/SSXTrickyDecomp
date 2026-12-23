@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "object/scriptnode.h"
+#include "object/railmannode.h"
+#include "bx/appman.h"
+#include "ai/ai.h"
 #include "realmem.h"
 
 INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
@@ -28,6 +31,27 @@ void func_0013BB88(const char* name)
 #endif
 
 INCLUDE_ASM("object/scriptnode", func_0013BBC0__Fi);
+#ifdef SKIP_ASM
+static inline bool isScript(const cBxTypeObjNode* node) { return node->ObjNodeType == 0x3E9; }
+void func_0013BBC0(int script)
+{
+    tScriptData* data = func_00260E68(&D_00346488, script);
+    if (data) {
+        cBxObjNode* node = gBucketMan.first(3);
+        while (node) {
+            cBxTypeObjNode* typed = static_cast<cBxTypeObjNode*>(node);
+            if (isScript(typed)) {
+                cScriptNode* scriptNode = static_cast<cScriptNode*>(typed);
+                if (scriptNode->Script == data) {
+                    delete scriptNode;
+                    return;
+                }
+            }
+            node = gBucketMan.next(node, 3);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
 #ifdef SKIP_ASM
@@ -59,7 +83,21 @@ void cScriptNode::update()
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", func_0013BD40);
+INCLUDE_ASM("object/scriptnode", func_0013BD40__FP15tInstanceRecordP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+// Starts the collision script of an instance, or tells the node that drives it about the collision.
+void func_0013BD40(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->func_0013B7D0()) {
+        int script = func_0025FE78(&D_00346488, inst, 1);
+        if (script != -1) {
+            new ("Script", 0x40000000) cScriptNode(3, script, inst, rider, start, end);
+        }
+    } else {
+        inst->m_pActiveNode->func_0013B798(rider, start, end);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", func_0013BE78__11cScriptNode);
 #ifdef SKIP_ASM
@@ -103,29 +141,48 @@ INCLUDE_ASM("object/scriptnode", func_0013BFD0__11cScriptNode);
 
 INCLUDE_ASM("object/scriptnode", func_0013C5D0);
 
-INCLUDE_ASM("object/scriptnode", func_0013D0B8);
+INCLUDE_ASM("object/scriptnode", func_0013D0B8__11cScriptNodeP15tMakeCameraData);
+#ifdef SKIP_ASM
+void cScriptNode::func_0013D0B8(tMakeCameraData* data)
+{
+    new ("Camera", 0x40000000) cCameraNode(3, data);
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", func_0013D130);
 
-INCLUDE_ASM("object/scriptnode", func_0013D2F8);
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+{
+    read(data);
+    int saved[2];
+    data->read(reinterpret_cast<char*>(saved), 8);
+    Script = reinterpret_cast<tScriptData*>(D_00346488.ScriptBase + saved[1]);
+    if (saved[0] == -1) {
+        Rider = 0;
+    } else {
+        Rider = reinterpret_cast<tScriptRider*>(D_00337C58->Unknown730->Unknown1C->Boarders[saved[0]]);
+    }
+    Unknown0E4 = func_00192DF0(data, data);
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 49.4%, see doc/problematic_functions.md
 // Writes the state block, with the script and pose pointers made relative to their tables, then the rider's index,
 // the script's offset and whatever func_00192F30 saves for the node.
 void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 {
-    int saved[2];
-
     cBxSortObjNode::writeToReplayFrame(data);
-    StateSize = 0xB0;
-    StateMarker = 0xDEADBF01;
-    End.Unknown30 -= D_00346488.PoseBase;
-    data->write(reinterpret_cast<const char*>(&StateSize), 0xB0);
-    End.Unknown30 += D_00346488.PoseBase;
+    write(data);
+    int saved[2];
     saved[1] = reinterpret_cast<int>(Script) - D_00346488.ScriptBase;
-    saved[0] = Rider != 0 ? Rider->Index : -1;
+    if (Rider) {
+        saved[0] = Rider->Index;
+    } else {
+        saved[0] = -1;
+    }
     data->write(reinterpret_cast<const char*>(saved), 8);
     func_00192F30(data, Unknown0E4, data);
 }
