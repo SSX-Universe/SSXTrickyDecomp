@@ -46,8 +46,8 @@ struct tInstanceRecord {
     /* 0x80 */ char Unknown80[0x40];
     /* 0xC0 */ tModelRecord* m_Model;
     /* 0xC4 */ char UnknownC4[8];
-    /* 0xCC */ t3vect m_fvMin; // the bounding box
-    /* 0xD8 */ t3vect m_fvMax;
+    /* 0xCC */ t3Vector m_fvMin; // the bounding box
+    /* 0xD8 */ t3Vector m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
     /* 0xEC */ struct tInstanceScripts* UnknownEC;

@@ -24,24 +24,10 @@ static inline bool isNodeType(const cBxTypeObjNode* node, int type) { return nod
 static inline int startTexture(int id, float first, float count)
 {
     if (id < first) {
-        return static_cast<int>(EA::Math::fCeil(first + frand(count)));
+        return EA::Math::floatToInt(EA::Math::fCeil(first + frand(count)));
     }
     return id;
 }
-#endif
-
-#ifdef SKIP_ASM
-// A vector made from a point and a fourth component (descriptive name). Retail's t4Vector has this constructor
-// itself; this goes when math/vector.h does too.
-struct tPointVector : t4Vector {
-    tPointVector(const t3vect& point, float w)
-    {
-        Vector.X = point.Vector.X;
-        Vector.Y = point.Vector.Y;
-        Vector.Z = point.Vector.Z;
-        Vector.W = w;
-    }
-};
 #endif
 
 #ifdef SKIP_ASM
@@ -128,7 +114,7 @@ INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeD
 cDebounceNode::cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data)
     : cControllerNode(bucket, 2, inst)
 {
-    Life = static_cast<int>(data->Time * 60.0f);
+    Life = EA::Math::floatToInt(data->Time * 60.0f);
 }
 #endif
 
@@ -189,8 +175,8 @@ INCLUDE_ASM("object/railmannode", __10cTimerNodeiP15tInstanceRecordP14tMakeTimer
 cTimerNode::cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data)
     : cControllerNode(bucket, 8, inst)
 {
-    StateUnknown08 = static_cast<int>(data->Unknown0C * 60.0f);
-    StateUnknown0C = static_cast<int>(data->Unknown10 * 60.0f);
+    StateUnknown08 = EA::Math::floatToInt(data->Unknown0C * 60.0f);
+    StateUnknown0C = EA::Math::floatToInt(data->Unknown10 * 60.0f);
 }
 #endif
 
@@ -233,7 +219,7 @@ INCLUDE_ASM("object/railmannode", signal__10cTimerNodeif);
 void cTimerNode::signal(int signal, float arg)
 {
     if (signal == 1) {
-        StateUnknown0C = static_cast<int>(arg * 60.0f);
+        StateUnknown0C = EA::Math::floatToInt(arg * 60.0f);
     } else {
         cControllerNode::signal(signal, arg);
     }
@@ -258,7 +244,7 @@ INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailDat
 cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
 {
     StateRail = data->Rail;
-    StateTime = static_cast<int>(data->Time * 60.0f);
+    StateTime = EA::Math::floatToInt(data->Time * 60.0f);
     StateEnable = data->Enable != 0;
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     Instance->m_iFlags = (Instance->m_iFlags & ~0x20u) | 0x40;
@@ -385,7 +371,7 @@ cBoostNode::cBoostNode(const int bucket, const int type, tInstanceRecord* inst, 
     : cControllerNode(bucket, type, inst)
 {
     Type = data->Type;
-    BoostTime = static_cast<int>(data->BoostTime * 60.0f);
+    BoostTime = EA::Math::floatToInt(data->BoostTime * 60.0f);
     Time = Type == 1 ? BoostTime : 0;
     Boost = t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
     Unknown70.setOwner(this);
@@ -692,7 +678,7 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
 {
     Unknown50 = data;
     StateUnknown08 = data->Unknown0C;
-    StateUnknown0C = static_cast<int>(data->Unknown20 * 60.0f);
+    StateUnknown0C = EA::Math::floatToInt(data->Unknown20 * 60.0f);
     UVOffset.Unknown0 = 0;
     UVOffset.Unknown4 = 0;
     StateUnknown18 = 0;
@@ -828,7 +814,7 @@ void cUVScrollNode::func_001427B8(tTexFlipMaterialBlockRecord* materials, int fl
             scroll = 0;
         }
     }
-    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model),
                               reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
@@ -942,7 +928,7 @@ void cTexFlip::func_00142C78(int index)
         if (NumTexFlipMaterials < 3) {
             index = 1;
         } else {
-            index = static_cast<int>(EA::Math::fCeil(frand(1.0f, static_cast<float>(NumTexFlipMaterials))));
+            index = EA::Math::floatToInt(EA::Math::fCeil(frand(1.0f, static_cast<float>(NumTexFlipMaterials))));
         }
     }
     if (index >= NumTexFlipMaterials) {
@@ -972,7 +958,7 @@ INCLUDE_ASM("object/railmannode", func_00142DA8__8cTexFlip);
 void cTexFlip::func_00142DA8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         setupMaterialRecords();
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
                               reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
@@ -987,7 +973,7 @@ INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTex
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
-    StateUnknown0C = static_cast<int>(data->Unknown18 * 60.0f);
+    StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
     StateUnknown20 = data->Unknown10;
     StateUnknown10 = 0;
     StateUnknown24 = 30;
@@ -1048,7 +1034,7 @@ void cTexFlipNode::signal(int signal, float arg)
         break;
     case 2:
         if (arg >= 0.0f && arg < 9.0f) {
-            StateUnknown1C = static_cast<int>(EA::Math::fCeil(arg));
+            StateUnknown1C = EA::Math::floatToInt(EA::Math::fCeil(arg));
             Unknown58.func_00142C78(StateUnknown1C);
         }
         break;
@@ -1313,7 +1299,7 @@ INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCra
 cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg)
     : cControllerNode(bucket, 14, inst)
 {
-    StateUnknown08 = static_cast<int>(data->Time * 60.0f);
+    StateUnknown08 = EA::Math::floatToInt(data->Time * 60.0f);
     StateUnknown10 = data->Unknown10;
     StateUnknown0C = 30;
     func_00145808(arg);
@@ -1377,7 +1363,7 @@ INCLUDE_ASM("object/railmannode", signal__12cCrackedNodeif);
 void cCrackedNode::signal(int signal, float arg)
 {
     if (signal == 1) {
-        StateUnknown08 = static_cast<int>(arg * 60.0f);
+        StateUnknown08 = EA::Math::floatToInt(arg * 60.0f);
     } else if (signal == 2) {
         StateUnknown10 = arg;
     }
@@ -1498,7 +1484,7 @@ INCLUDE_ASM("object/railmannode", func_0017DF00__13cCrowdBoxNode);
 void cCrowdBoxNode::func_0017DF00()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
                               reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, 0);
@@ -1570,7 +1556,7 @@ void cUVScrollTexFlipNode::signal(int signal, float arg)
         cUVScrollTexFlipNodeState::StateUnknown18 = arg;
     } else if (signal == 22) {
         if (arg >= 0.0f && arg < 9.0f) {
-            cUVScrollTexFlipNodeState::StateUnknown10 = static_cast<int>(EA::Math::fCeil(arg));
+            cUVScrollTexFlipNodeState::StateUnknown10 = EA::Math::floatToInt(EA::Math::fCeil(arg));
             Unknown90.func_00142C78(cUVScrollTexFlipNodeState::StateUnknown10);
         }
     } else if (signal == 23) {
