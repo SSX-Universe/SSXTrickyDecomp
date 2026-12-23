@@ -26,19 +26,11 @@ static inline float clampLevel(float level, float low, float high)
     return result;
 }
 
-// Descriptive name: a matrix's position. The copy of the named result is in retail here and, for an instance's matrix,
-// in object/splinepathnode.
-static inline t4Vector matrixPosition(const t4Matrix& view)
-{
-    t4Vector position = view.Rows[3];
-    return position;
-}
-
 // Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. Retail keeps
 // this step's temporaries apart from those of the caller, which an inline does and the same line in place doesn't.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
-    return -1.0f * matrixPosition(view);
+    return -1.0f * view.getOffset();
 }
 #endif
 
@@ -145,10 +137,10 @@ void func_002008F8(cObjUnknown346488* obj)
                 lod[1] = levels[index1];
                 lod[2] = levels[index2];
                 lod[3] = levels[index3];
-                int cache[2]; // the two words of a tPatchCacheRef
-                cache[0] = patch->m_sTextures[0];
-                cache[1] = patch->m_sTextures[1];
-                graphics->func_001E9008(patch, lod, reinterpret_cast<const tPatchCacheRef*>(cache), clipped);
+                tPatchCacheRef cache;
+                cache.Index = patch->m_sTextures[0];
+                cache.Second = patch->m_sTextures[1];
+                graphics->func_001E9008(patch, lod, &cache, clipped);
             }
         }
     }

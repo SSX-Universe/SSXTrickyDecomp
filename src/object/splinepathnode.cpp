@@ -13,15 +13,6 @@ void func_001CE278(tLightMats* mats);
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
 
-#ifdef SKIP_ASM
-// Descriptive name: the instance's position, the last row of the matrix at its start, as a vector.
-static inline t4Vector instancePosition(const tInstanceRecord* inst)
-{
-    t4Vector position = reinterpret_cast<const t4Matrix*>(inst)->Rows[3];
-    return position;
-}
-#endif
-
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 #ifdef SKIP_ASM
 cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data)
@@ -44,8 +35,8 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
         Poses[i].Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
         Poses[i].Rotation = t3Vector(0.0f, 0.0f, 0.0f);
     }
-    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) - instancePosition(Instance);
-    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) - instancePosition(Instance);
+    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
+    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
     float low = Unknown80.Vector.X;
     if (Unknown80.Vector.Y < low) {
         low = Unknown80.Vector.Y;
@@ -80,8 +71,8 @@ cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
     Instance = reinterpret_cast<tInstanceRecord*>(func_00192DF0(data, data));
-    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) - instancePosition(Instance);
-    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) - instancePosition(Instance);
+    Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
+    Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
     Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
     data->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
     Path.func_00251A28(data);

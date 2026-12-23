@@ -48,8 +48,7 @@ public:
 
 // What AddPatch reads from its third argument: a cache index and a second one that is negative when unused.
 struct tPatchCacheRef {
-    /* 0x0 */ unsigned short Index;
-    /* 0x2 */ char Unknown02[0x2];
+    /* 0x0 */ int Index;
     /* 0x4 */ int Second;
 };
 

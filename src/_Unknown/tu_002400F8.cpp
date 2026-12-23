@@ -4,31 +4,7 @@
 #include "main/memcard.h"
 #include "render/dmautil.h"
 #include "string.h"
-
-// EE hardware registers (names from Sony's eeregs.h).
-#define EE_REG(addr) reinterpret_cast<volatile unsigned int*>(addr)
-#define D0_CHCR EE_REG(0x10008000)
-#define D0_MADR EE_REG(0x10008010)
-#define D0_QWC EE_REG(0x10008020)
-#define D1_CHCR EE_REG(0x10009000)
-#define D1_MADR EE_REG(0x10009010)
-#define D1_QWC EE_REG(0x10009020)
-#define D1_TADR EE_REG(0x10009030)
-#define D2_CHCR EE_REG(0x1000A000)
-#define D2_MADR EE_REG(0x1000A010)
-#define D2_QWC EE_REG(0x1000A020)
-#define D2_TADR EE_REG(0x1000A030)
-#define D8_CHCR EE_REG(0x1000D000)
-#define D8_MADR EE_REG(0x1000D010)
-#define D8_QWC EE_REG(0x1000D020)
-#define D8_SADR EE_REG(0x1000D080)
-#define D9_CHCR EE_REG(0x1000D400)
-#define D9_MADR EE_REG(0x1000D410)
-#define D9_QWC EE_REG(0x1000D420)
-#define D9_SADR EE_REG(0x1000D480)
-#define GIF_MODE EE_REG(0x10003010)
-#define D_CTRL EE_REG(0x1000E000)
-#define D_PCR EE_REG(0x1000E020)
+#include "eeregs.h"
 
 extern const unsigned int D_003A4A00[6]; // SSX 3's InitSeed
 

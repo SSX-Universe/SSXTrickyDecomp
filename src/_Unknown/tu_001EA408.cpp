@@ -5,19 +5,10 @@
 #include "render/dmautil.h"
 #include "render/ps2graphicsman.h"
 #include "eekernel.h"
+#include "eeregs.h"
 #include "libgraph.h"
 #include "realmem.h"
 
-// EE and GS hardware registers (names from Sony's eeregs.h).
-#define EE_REG(addr) reinterpret_cast<volatile unsigned int*>(addr)
-#define GS_REG(addr) reinterpret_cast<volatile unsigned long*>(addr)
-#define VIF1_STAT EE_REG(0x10003C00)
-#define D1_CHCR EE_REG(0x10009000)
-#define D1_MADR EE_REG(0x10009010)
-#define D1_QWC EE_REG(0x10009020)
-#define D2_CHCR EE_REG(0x1000A000)
-#define GS_CSR GS_REG(0x12001000)
-#define GS_BUSDIR GS_REG(0x12001040)
 
 static inline int floatBits(float value)
 {
@@ -110,8 +101,7 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     *VIF1_STAT = 0x800000;
     *GS_BUSDIR = 1;
     *D1_MADR = reinterpret_cast<unsigned int>(Unknown3050);
-    int columnSize = sampleRect.H * 3;
-    *D1_QWC = (sampleRect.W * columnSize) >> 4;
+    *D1_QWC = (sampleRect.W * (sampleRect.H * 3)) >> 4;
     *D1_CHCR = 0x100;
     while (*D1_CHCR & 0x100) {
     }

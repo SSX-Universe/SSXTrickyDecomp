@@ -23,11 +23,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-void func_001785C0(int a, int b);
-void func_00174C30();
-int func_001786C0(); // the kind of view the camera shows
-void func_00178968(float* a, float* b, float* c, float* d, int* rider);
-void func_00178BE8(int command, float scale);
 extern int D_0032CA4C;
 
 extern tUnknown33F0B0 D_0033F0B0[13];
