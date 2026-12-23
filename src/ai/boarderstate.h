@@ -115,11 +115,12 @@ public:
     /* 0x170 */ t4Vector Unknown180;
     /* 0x180 */ char Unknown190[8];
     /* 0x188 */ float Unknown198;
-    /* 0x18C */ char Unknown19C[0x14];
+    /* 0x18C */ char Unknown19C[4];
+    /* 0x190 */ t4Vector Unknown1A0;
     /* 0x1A0 */ float Unknown1B0; // passed to cBoarder::func_0011CAE8
     /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
-    /* 0x1AC */ char Unknown1BC[4];
+    /* 0x1AC */ float Unknown1BC;
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ char Unknown1C4[4];
     /* 0x1B8 */ int Unknown1C8;

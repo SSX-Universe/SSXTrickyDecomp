@@ -12,7 +12,7 @@ extern t3Vector D_003D0D80;
 extern t3Vector D_003D0D90;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C7E90);
+INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C7E90__14cUnknown1C8C38RC6t3vectRC6t4vectT1PC8t4MatrixT4);
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8BC8__14cUnknown1C8C38);
 #ifdef SKIP_ASM

@@ -440,6 +440,7 @@ public:
     void func_00166450();
     void func_001664B0();
     int func_00166598(int index);
+    bool func_00167038(int index);
     void func_00165400(int id);
     void func_00165CF0();
     int func_00163F88(int id);

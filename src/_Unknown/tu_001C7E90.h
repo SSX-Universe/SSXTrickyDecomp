@@ -8,6 +8,8 @@
 class cUnknown1C8C38 {
 public:
     cUnknown1C8C38();
+    void func_001C7E90(const t3vect& position, const t4vect& up, const t3vect& light, const t4Matrix* bones,
+                       const t4Matrix* board);
     void func_001C8BC8(); // queues it with the graphics manager's patch manager
     void func_001C8C70(); // makes its texture if it has none
 

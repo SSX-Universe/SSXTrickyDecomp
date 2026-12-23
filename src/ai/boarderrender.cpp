@@ -6,9 +6,14 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
+#include "render/lightman.h"
 #include "render/ps2graphicsman.h"
 #include "object/objunknown346488.h"
 #include "_Unknown/tu_001C7E90.h"
+
+// Fills the light matrices from seven vectors (render/lightman).
+void func_001CE140(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
+                   const t4Vector* e, const t4Vector* f, const t4Vector* g);
 
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
 class cAIUnknown3E0Part0 {
@@ -120,6 +125,7 @@ public:
     cAIUnknown3E4();
     void func_00133890();
     void func_00133940(cBoarder* boarder);
+    void func_00133C20();
 
     /* 0x000 */ t4Vector Unknown000; // the four corners
     /* 0x010 */ t4Vector Unknown010;
@@ -438,7 +444,7 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00133C20);
+INCLUDE_ASM("ai/boarderrender", func_00133C20__13cAIUnknown3E4);
 
 INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
 #ifdef SKIP_ASM
@@ -869,6 +875,125 @@ void cBoarderRender::func_00136370()
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
+#ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
+// Draws the rider and what goes with him: the trails, the displays above him and his shadow.
+void cBoarderHandler::func_001364D0()
+{
+    if (!Unknown46B0 || D_00337C58->Unknown730->Unknown1C->CurrentAIState == 6 || Unknown448 == 0.0f) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (Unknown020.isDrawable()) {
+        tBoarderRenderMatrix newest;
+        func_00136C48(&newest);
+        Unknown020.func_001F08D0(&newest);
+    }
+    if (Unknown200.isDrawable() && !Unknown464->Unknown78) {
+        tBoarderRenderMatrix newest;
+        func_00136E38(&newest);
+        Unknown200.func_001F08D0(&newest);
+    }
+    Unknown3E0->func_00135170();
+    if (D_00337C58->Unknown730->Unknown298 >= 2 && D_00337C58->Unknown730->Unknown1C->Unknown7C >= 2 && Unknown41C == 1) {
+        tGameView* view = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView];
+        if (view->Unknown10->func_00174008() != static_cast<cBoarder*>(this)) {
+            Unknown3E4->func_00133C20();
+        }
+    }
+    if (Unknown41C != 1) {
+        Unknown3E8->func_00134830();
+    }
+
+    t4Vector position = getRow(Unknown4AA0, 3);
+    float radius = 70.0f;
+    if (Unknown418 >= 0) {
+        radius = 100.0f;
+    }
+    t4Vector min;
+    t4Vector max;
+    min.Vector.X = position.Vector.X - radius;
+    min.Vector.Y = position.Vector.Y - radius;
+    min.Vector.Z = position.Vector.Z + -50.0f;
+    min.Vector.W = 1.0f;
+    max.Vector.X = position.Vector.X + radius;
+    max.Vector.Y = position.Vector.Y + radius;
+    max.Vector.Z = position.Vector.Z + 150.0f;
+    max.Vector.W = 1.0f;
+    if (graphics->func_001E1B10(min, max) == 1) {
+        return;
+    }
+
+    func_00136370();
+    Unknown79C.func_00208400();
+    if (Unknown464->Unknown65 != -1) {
+        D_00337C58->Unknown724->SetShinyBoarder(D_0032B390.func_00167038(Unknown464->Unknown65));
+    } else {
+        D_00337C58->Unknown724->SetShinyBoarder(false);
+    }
+    tLightMats lights;
+    func_001CE140(&lights, reinterpret_cast<const t4Vector*>(&Unknown400), reinterpret_cast<const t4Vector*>(&Unknown440[0]), reinterpret_cast<const t4Vector*>(&Unknown410[0]), reinterpret_cast<const t4Vector*>(&Unknown440[1]), reinterpret_cast<const t4Vector*>(&Unknown410[1]), reinterpret_cast<const t4Vector*>(&Unknown440[2]), reinterpret_cast<const t4Vector*>(&Unknown410[2]));
+    graphics->SetViewportZBias(-35.02286f, Unknown140);
+    if (Unknown448 < 0.95f) {
+        graphics->SetLightMats(lights);
+        graphics->func_001E9418(1);
+        graphics->func_001E93E8(0, 0);
+        Unknown79C.func_00207C30(Unknown3F8);
+        graphics->func_001E9478(1, 0, 0.08f);
+        graphics->func_001E9418(3);
+        graphics->func_001E93E8(2, 0);
+        Unknown79C.func_00207C30(Unknown3F8);
+        graphics->func_001E93E8(0, 0);
+        graphics->func_001E9478(0, 2, 0.08f);
+    } else {
+        graphics->SetLightMats(lights);
+        graphics->func_001E9418(3);
+        Unknown79C.func_00207C30(Unknown3F8);
+    }
+    graphics->SetViewportZBias(0.0f, Unknown140);
+
+    if (D_00337C58->Unknown730) {
+        if (!Unknown004) {
+            Unknown004 = 1;
+            cBoarder* rider = this;
+            t4Matrix* bones = rider->Unknown79C.Unknown3CF8 ? rider->Unknown79C.Unknown3CF8->Unknown4 : 0;
+            t3Vector middle;
+            t3Vector light;
+            {
+                const t4Vector& centre = (getRow(bones[15], 3) + getRow(bones[18], 3)) * 0.5f;
+                middle.Vector.X = centre.Vector.X;
+                middle.Vector.Y = centre.Vector.Y;
+                middle.Vector.Z = centre.Vector.Z;
+            }
+            light.Vector.X = 0.0f;
+            light.Vector.Y = 0.0f;
+            light.Vector.Z = -1.0f;
+            Unknown008->func_001C7E90(middle, rider->Unknown1A0, light, rider->Unknown4AE0, reinterpret_cast<const t4Matrix*>(&rider->Unknown5760));
+            unsigned char previous = graphics->func_001E9448();
+            graphics->func_001E9458(1);
+            graphics->func_001E9478(2, 0, 0.08f);
+            graphics->func_001E94E8(1);
+            graphics->func_001E9418(0);
+            graphics->LockFrameToTexture(Unknown008->Texture, false);
+            graphics->ShadowClearLockTexture(Unknown008->Texture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+            float height = 0.0f;
+            if (Unknown424 == 2) {
+                height = Unknown1BC >= 0.0f ? 0.0f : Unknown1BC < -5.0f ? -5.0f : Unknown1BC;
+            }
+            float shade = 0.3f - height / -5.0f * 0.3f;
+            tARGB colour(1.0f, shade, shade, shade);
+            tARGB colour2(1.0f, 0.3f, 0.3f, 0.3f);
+            Unknown79C.func_00207F18(Unknown008, colour, colour2);
+            graphics->RestoreFrameLock();
+            graphics->func_001E9478(0, 2, 0.08f);
+            graphics->func_001E94E8(0);
+            graphics->func_001E9458(previous);
+        }
+        Unknown008->func_001C8BC8();
+    }
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
