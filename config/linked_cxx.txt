@@ -152,3 +152,4 @@ snd/mix/smixfilt
 snd/mix/smixfram
 snd/mix/smixhip
 input/ps2pad
+path/pathsys
