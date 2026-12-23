@@ -34,7 +34,7 @@ public:
     /* 0x66 */ signed char Unknown66;
     /* 0x67 */ char Unknown67[9];
     /* 0x70 */ float Unknown70;
-    /* 0x74 */ int Unknown74;
+    /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
     /* 0x78 */ char Unknown78[0xC];
 };
 
