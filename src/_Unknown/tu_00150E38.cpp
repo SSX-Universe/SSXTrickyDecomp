@@ -163,7 +163,7 @@ void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", _GLOBAL_$I$_$_7cPlayer);
+INCLUDE_ASM("_Unknown/tu_00150E38", _GLOBAL_$I$__7cPlayerii);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153538__7cPlayeri);
 #ifdef SKIP_ASM
