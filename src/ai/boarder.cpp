@@ -1043,6 +1043,8 @@ static inline int isEventOver(int previous, int current, int type)
     return ((~current & previous) >> type) & 1;
 }
 
+INCLUDE_RODATA("ai/boarder", D_00365FC0);
+
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A348(tPathEventNode* event)

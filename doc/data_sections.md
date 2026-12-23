@@ -214,10 +214,11 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   pass over those units. The same goes for `13cBoarderCache`, `18SphereTreeBufCache`, `10cErrorMenu`,
   `14cCourseResolve`. Most `.rodata` size differences are this, and the 0x554-byte block of the ai control classes
   in ~40 ai units (retail has those blocks too, 86 copies, so the boundaries of those units are also off).
-- **Header literals at the end.** Retail writes a header inline's string literal after the unit's own data and type
-  names ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer constructor in sound/bankmanager, banksys, soundsys,
-  fileparser...), our compile at the point where the header is parsed (checked with a test file: in-class,
-  out-of-class and template inlines all come first). sound/bankmanager and bankmonitor stop at this.
+- **Header literals at the start.** A header inline's string literal ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer
+  constructor, "Script") comes first in a unit's `.rodata`, in retail as in our compile. The yaml borders were 8 to
+  0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
+  `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
+  worldinttypes, is in retail as a whole at the new addresses.
 - **Function order.** Retail has some small members after the static initialiser or after the `__tf` functions
   (path/aipath's getIsResetPath and getPathAttributes, intersect/aifwddiff's two 8-byte cBxCache members): our
   compile writes them in source order, before. They're probably inline members retail emitted out of line.

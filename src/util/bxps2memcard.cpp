@@ -241,6 +241,8 @@ void cPS2MemCard::ClearCardChanged()
 }
 #endif
 
+INCLUDE_RODATA("util/bxps2memcard", D_003A4290);
+
 INCLUDE_RODATA("util/bxps2memcard", D_003A42A0);
 
 INCLUDE_ASM("util/bxps2memcard", CreateFileSlot__11cPS2MemCardPCc);

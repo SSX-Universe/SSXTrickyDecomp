@@ -273,6 +273,8 @@ void cFE3DStateOptions::func_0029F5F0()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F70);
+
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F80);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);

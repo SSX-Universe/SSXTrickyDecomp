@@ -1336,3 +1336,8 @@ t4Vector func_0025C798(const t4Vector& v, float scale)
     return v * scale;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00257DC0", D_003A78D8);
+
+INCLUDE_RODATA("_Unknown/tu_00257DC0", D_003A78E0);
+

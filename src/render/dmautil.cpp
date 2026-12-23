@@ -407,3 +407,6 @@ void func_00240C78(int chain, int addrA, int addrB, int addrC)
     }
 }
 #endif
+
+INCLUDE_RODATA("render/dmautil", D_003A4A90);
+
