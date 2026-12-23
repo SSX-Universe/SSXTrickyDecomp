@@ -92,6 +92,7 @@ def fix(text):
     out = []
     pending, at = None, 0              # the hazard the previous instruction left, and where its nop would go
     noreorder = False
+    saved = []                         # what `.set push` saved
     for line in text.split("\n"):
         ins = line.split("#", 1)[0].strip()
         if not ins or re.match(r"[^\s\"]+:$", ins):
@@ -99,6 +100,10 @@ def fix(text):
         elif ins.startswith("."):
             if re.match(r"\.set\s+(no)?reorder$", ins):
                 noreorder = ins.endswith("noreorder")
+            elif re.match(r"\.set\s+push$", ins):
+                saved.append(noreorder)
+            elif re.match(r"\.set\s+pop$", ins):
+                noreorder = saved.pop() if saved else False
             elif re.match(r"\.(p2)?align\b", ins):
                 at = len(out) + 1
             elif re.match(r"\.(end|text|data|rdata|section)\b", ins):
