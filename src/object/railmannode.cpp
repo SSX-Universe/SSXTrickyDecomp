@@ -30,6 +30,9 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
 void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
                    const t4Vector* colour2);
+// How deep a shape is in the terrain and in the instances, and where it touches.
+float func_0025AFF8(cObjUnknown346488* table, cWorldSphTree* shape, tCollideInfo* hit, int arg);
+float func_0025B878(cObjUnknown346488* table, cWorldSphTree* shape, tCollideInfo* hit);
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
@@ -95,7 +98,59 @@ void cRollerNode::func_0013ED30(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013EDA8);
+#ifdef SKIP_ASM
+// Descriptive name: how far to move out of something: the overlap, at least 2, along the normal.
+static inline t4Vector pushOffset(float overlap, const t4Vector& normal)
+{
+    return (overlap < 2.0f ? 2.0f : overlap) * normal;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0013EDA8__11cRollerNode);
+#ifdef SKIP_ASM
+// Pushes the node out of the terrain and the instances it overlaps, damps it and bounces it off them (SSX 3's
+// cRollerModifier::collide).
+void cRollerNode::func_0013EDA8()
+{
+    tCollideInfo hit;
+    cWorldSphTree shape(&Unknown150, true);
+    float overlap = func_0025AFF8(&D_00346488, &shape, &hit, 0);
+    if (overlap > 0.0f) {
+        t4Vector offset = pushOffset(overlap, hit.Reflect);
+        func_0013ED30(offset);
+        dampL(29.0f / 30.0f);
+        dampV(29.0f / 30.0f);
+        if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
+            float speed = ~Vel;
+            float elastic = ContactElastic;
+            float friction = ContactFriction;
+            if (speed < StopContactSpeed) {
+                elastic = 0.0f;
+            }
+            func_00153EE8(elastic, friction, hit.Direct, hit.Reflect);
+            HitFrequency += 1.0f / 60.0f;
+            if (Life > 5.0f) {
+                Life = 10.0f;
+            }
+        }
+    }
+    {
+        tCollideInfo hit;
+        cWorldSphTree shape(&Unknown150, true);
+        float overlap = func_0025B878(&D_00346488, &shape, &hit);
+        if (overlap > 0.0f) {
+            t4Vector offset = pushOffset(overlap, hit.Reflect);
+            func_0013ED30(offset);
+            dampL(29.0f / 30.0f);
+            dampV(29.0f / 30.0f);
+            if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
+                func_00153EE8(ContactElastic, ContactFriction, hit.Direct, hit.Reflect);
+                HitFrequency += 1.0f / 60.0f;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0013F330__11cRollerNodeP15cControllerNode);
 #ifdef SKIP_ASM
@@ -125,8 +180,8 @@ INCLUDE_ASM("object/railmannode", func_0013F448__11cRollerNodeP8cBoarder);
 void cRollerNode::func_0013F448(cBoarder* rider)
 {
     if (func_0013B7D0()) {
-        StateUnknown20.Vector.Y = 0.0f;
-        StateUnknown20.Vector.Z = 0.0f;
+        Life = 0.0f;
+        HitFrequency = 0.0f;
         StateUnknown08 = Vel * BodyUnknown50 + AngVel * BodyUnknown60;
         int script = func_0025FE78(&D_00346488, Instance, 1);
         if (script != -1) {
@@ -141,7 +196,33 @@ void cRollerNode::func_0013F448(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013F5C8);
+INCLUDE_ASM("object/railmannode", func_0013F5C8__11cRollerNodeP11cRollerNode);
+#ifdef SKIP_ASM
+// Bounces off another roller node with half of both nodes' elasticity, and sets the other one off.
+void cRollerNode::func_0013F5C8(cRollerNode* other)
+{
+    t4Vector away;
+    t4Vector point;
+    if (Unknown150.IsTreeCollision(other->Unknown150, away, point)) {
+        t4Vector normal = !away;
+        t4Vector v = pointVelocity(point);
+        t4Vector otherV = other->pointVelocity(point);
+        float vn = (v - otherV) * normal;
+        if (vn < 0.0f) {
+            t4Vector r = point - Pose.P;
+            t4Vector otherR = point - other->Pose.P;
+            float elastic = (ContactElastic + other->ContactElastic) * 0.5f;
+            float impulse = -(elastic + 1.0f) * vn
+                / (InvM + other->InvM + normal * ((InvMOI * (r % normal)) % r)
+                    + normal * ((other->InvMOI * (otherR % normal)) % otherR));
+            t4Vector force = impulse * normal;
+            applyImpulse(r, force);
+            other->applyImpulse(otherR, -1.0f * force);
+            other->func_0013F448(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__11cRollerNode);
 #ifdef SKIP_ASM

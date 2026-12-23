@@ -92,6 +92,16 @@ struct t3Matrix {
         rotation.setRotation(axis, angle);
         *this *= rotation;
     }
+    // The matrix times the x, y and z of v; w is passed through (SSX 3's).
+    t4Vector operator*(const t4Vector& v) const
+    {
+        t4Vector r;
+        r.Vector.X = M[0][0] * v.Vector.X + M[1][0] * v.Vector.Y + M[2][0] * v.Vector.Z;
+        r.Vector.Y = M[0][1] * v.Vector.X + M[1][1] * v.Vector.Y + M[2][1] * v.Vector.Z;
+        r.Vector.Z = M[0][2] * v.Vector.X + M[1][2] * v.Vector.Y + M[2][2] * v.Vector.Z;
+        r.Vector.W = v.Vector.W;
+        return r;
+    }
     // Swaps rows and columns (PSP name).
     void transpose()
     {

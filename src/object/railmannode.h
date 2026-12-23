@@ -3,6 +3,7 @@
 
 #include "math/vector2.h"
 #include "common.h"
+#include "math/matrix3.h"
 #include "object/counternode.h"
 #include "object/keyframeanim.h"
 #include "ai/airefman.h"
@@ -372,7 +373,8 @@ class cRigidBodyState {
 public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF17 when written
-    /* 0x08 */ char BodyUnknown08[0x28];
+    /* 0x08 */ float InvM;       // PSP name
+    /* 0x0C */ t3Matrix InvMOI; // PSP name
     /* 0x30 */ tPose Pose;
     /* 0x50 */ t4Vector BodyUnknown50; // the velocity times the mass
     /* 0x60 */ t4Vector BodyUnknown60; // the angular velocity times the inertia
@@ -386,6 +388,26 @@ public:
     // The response to a hit at a point with a surface of the given normal; bounce and friction.
     void func_00153EE8(float bounce, float friction, const t4Vector& point, const t4Vector& normal);
     void func_00154480(cBxReplayFrame* data); // writes the state
+    void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // PSP name; pos is relative to the centre of mass
+
+    // SSX 3's inline functions (PSP names).
+    void setL(const t4Vector& l)
+    {
+        BodyUnknown60 = l;
+        AngVel = t4Vector(
+            reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(InvMOI * BodyUnknown60)), 0.0f);
+    }
+    void setV(const t4Vector& v)
+    {
+        BodyUnknown50 = v / InvM;
+        Vel = v;
+    }
+    // Descriptive names: they scale a momentum by k. In func_0013EDA8 retail loads the same k again for each of the
+    // four calls; written out there, our compiler keeps k in a saved register instead.
+    void dampL(float k) { setL(k * BodyUnknown60); }
+    void dampV(float k) { setV(k * Vel); }
+    // Descriptive name: the velocity of the body's point at p.
+    t4Vector pointVelocity(const t4Vector& p) const { return Vel + AngVel % (p - Pose.P); }
 };
 
 // A roller node's saved state. Size 0x90.
@@ -396,9 +418,13 @@ public:
     /* 0x08 */ float StateUnknown08;
     /* 0x0C */ float StateUnknown0C;
     /* 0x10 */ float StateUnknown10;
-    /* 0x14 */ char StateUnknown14[0xC];
-    /* 0x20 */ t4Vector StateUnknown20;
-    /* 0x30 */ char StateUnknown30[0x40];
+    /* 0x14 */ char StateUnknown14[4];
+    /* 0x18 */ float ContactElastic;   // PSP name
+    /* 0x1C */ float ContactFriction;  // PSP name
+    /* 0x20 */ float StopContactSpeed; // PSP name
+    /* 0x24 */ float Life;             // PSP name
+    /* 0x28 */ float HitFrequency;     // PSP name
+    /* 0x2C */ char StateUnknown2C[0x44];
     /* 0x70 */ t4Vector StateUnknown70; // the instance's origin from the body's centre
     /* 0x80 */ int StateUnknown80; // a flag
     /* 0x84 */ char StateUnknown84[0xC];
@@ -420,8 +446,10 @@ public:
     virtual void loseFocus();
     tPose func_0013E6A0();                      // where the instance is
     void func_0013ED30(const t4Vector& offset); // moves the body, its spheres and its box
+    void func_0013EDA8();                       // the hits with the terrain and the instances
     void func_0013F330(cControllerNode* node);  // the hit with another instance
     void func_0013F448(cBoarder* rider);        // set off by a rider, or by 0
+    void func_0013F5C8(cRollerNode* other);     // the hit with another roller
     float func_00149E30();
     float func_00149E38();
     bxSphereTree* func_00149E40();
