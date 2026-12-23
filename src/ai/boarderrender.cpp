@@ -733,7 +733,6 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 
 INCLUDE_ASM("ai/boarderrender", func_00133C20__13cAIUnknown3E4);
 #ifdef SKIP_ASM
-// 96.7%, see doc/problematic_functions.md
 // Draws the indicator: a strip through the four points, as wide on the screen at any distance within a range.
 void cAIUnknown3E4::func_00133C20()
 {
@@ -1069,7 +1068,6 @@ void cAIUnknown3E0::func_00135268(cBoarder* boarder)
 
 INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);

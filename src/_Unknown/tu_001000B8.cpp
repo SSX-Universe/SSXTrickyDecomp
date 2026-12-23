@@ -13,7 +13,6 @@ void cNaturalAirControl::gainFocus(int previous)
 
 INCLUDE_ASM("_Unknown/tu_001000B8", update__18cNaturalAirControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
 void cNaturalAirControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.func_0015FDD0(0);
@@ -180,7 +179,7 @@ static inline void keepRange(float& low, float& high, float least)
 
 INCLUDE_ASM("_Unknown/tu_001000B8", update__12cSpinControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cSpinControl::update(const tControlCmd& cmd)
 {
     float time = Unknown12C * (1.0f / 60.0f);
@@ -440,7 +439,6 @@ void cSpinControl::update(const tControlCmd& cmd)
 
 INCLUDE_ASM("_Unknown/tu_001000B8", func_00102158__12cSpinControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Starts a grab spin in the direction of the stick, if there is one. The animation goes by the eighth it points to.
 int cSpinControl::func_00102158(const tControlCmd& cmd)
 {

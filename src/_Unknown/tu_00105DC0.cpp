@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("_Unknown/tu_00105DC0", update__17cGate2BaseControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 94.9%, see doc/problematic_functions.md
 void cGate2BaseControl::update(const tControlCmd& cmd)
 {
     func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);

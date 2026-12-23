@@ -21,7 +21,6 @@ void cEndRaceHandler::func_00115A30(cAI& ai)
 INCLUDE_ASM("_Unknown/tu_00115A30", func_00115A80__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 // Works out how far apart the riders are, and in which direction.
-// 99.0%, see doc/problematic_functions.md
 void cRaceHandler::func_00115A80(cAI& ai)
 {
     for (int i = 0; i < ai.Unknown88; i++) {

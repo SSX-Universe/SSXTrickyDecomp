@@ -50,7 +50,6 @@ void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& tor
 
 INCLUDE_ASM("_Unknown/tu_001537D0", rigidImpact__10cRigidBodyffRC8t4VectorT3);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // An impulse against the sliding at the hit point (friction), then one along the normal that turns the approach
 // speed round, scaled by elastic (SSX 3's).
 void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN)

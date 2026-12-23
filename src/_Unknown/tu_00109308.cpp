@@ -2,9 +2,9 @@
 
 INCLUDE_ASM("_Unknown/tu_00109308", func_00109308);
 
-INCLUDE_ASM("_Unknown/tu_00109308", func_00109668__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00109308", writeToReplayFrame__10cAirMotionP14cBxReplayFrame);
 
-INCLUDE_ASM("_Unknown/tu_00109308", func_00109690__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00109308", readFromReplayFrame__10cAirMotionP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_00109308", func_001096A8);
 

@@ -151,7 +151,6 @@ void cBoarder::func_00128E90(const t4Vector& axis, float angle)
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129008__8cBoarder);
 #ifdef SKIP_ASM
 // SSX 3's cRider::updateOrientationImplicit: makes the axes of the rotation.
-// 99.2%, see doc/problematic_functions.md
 void cBoarder::func_00129008()
 {
     reinterpret_cast<tquat&>(Unknown170).normalize();
@@ -511,7 +510,6 @@ static inline bool isLandable(int surface)
 }
 
 // Whether the rider lands on his feet; gives how far the board is off the snow's direction and off its way up.
-// 98.6%, see doc/problematic_functions.md
 bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
 {
     cAIUnknown46C0* sequences = &Unknown46C0;
