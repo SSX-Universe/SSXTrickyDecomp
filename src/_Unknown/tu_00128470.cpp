@@ -410,12 +410,12 @@ void cBoarder::func_00129628()
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarderf);
 #ifdef SKIP_ASM
 // Places the rider's bones, and turns the board to the snow (part of SSX 3's cRider::updateSkeleton).
+// 97.2%, see doc/problematic_functions.md
 void cBoarder::func_0012AE18(float)
 {
     Unknown79C.func_002083D8(&Unknown4AA0);
     t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
-    float align = 1.0f; // SSX 3 makes this a member (BoardAlign), and tests it here too
-    if (align != 0.0f && Unknown424 == 2) {
+    if (Unknown424 == 2) {
         t4Vector side;
         side = board->Rows[0];
         t4Vector axis = Unknown2C0 % side;
