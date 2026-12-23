@@ -15,13 +15,20 @@ extern tUnknown343710 D_00343710[];
 
 INCLUDE_ASM("_Unknown/tu_0022E5A8", func_0022E5A8__8cBXAudioi);
 #ifdef SKIP_ASM
-// 60.8%, see doc/problematic_functions.md
+// Descriptive name: sayLine. Retail copies the three values to the stack before the call, as parameters by value do
+// (60.8% with the call written in place).
+static inline void sayLine(int a, int b, int language)
+{
+    func_0022E4E0(a, b, language);
+}
+
 // Stops the announcer and says a line of D_00343710, unless line is -1.
 void cBXAudio::func_0022E5A8(int line)
 {
     func_00228D10(0);
     if (line != -1) {
-        func_0022E4E0(D_00343710[line].Unknown0, D_00343710[line].Unknown4, func_0022E550());
+        // Pointer arithmetic for retail's address order (93.0% with an index).
+        sayLine((D_00343710 + line)->Unknown0, (D_00343710 + line)->Unknown4, func_0022E550());
         func_00228998();
     }
 }
