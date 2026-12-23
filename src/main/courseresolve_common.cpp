@@ -424,24 +424,21 @@ INCLUDE_ASM("main/courseresolve_common", ResolveInstances__21cCourseResolve_Comm
 int cCourseResolve_Common::ResolveInstances(int count, cAIUnknownRefItem* instances)
 {
     ResolveDebugPrint("### RESOLVING INSTANCES");
-    if (count > 0) {
-        do {
-            instances->Model = func_002522E0(instances->ModelIndex);
-            instances->MaterialBlock = RefMan.Unknown08[instances->MaterialBlockIndex];
-            instances->UnknownF4 = 0;
-            if (instances->UnknownC4 < 0) {
-                instances->UnknownC4 = 0;
-            } else {
-                instances->UnknownC4Item = RefMan.func_00254A28(instances->UnknownC4);
-            }
-            if (instances->UnknownC8 < 0) {
-                instances->UnknownC8 = 0;
-            } else {
-                instances->UnknownC8Item = RefMan.func_00254A28(instances->UnknownC8);
-            }
-            count--;
-            instances++;
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        instances->Model = func_002522E0(instances->ModelIndex);
+        instances->MaterialBlock = RefMan.Unknown08[instances->MaterialBlockIndex];
+        instances->UnknownF4 = 0;
+        if (instances->UnknownC4 < 0) {
+            instances->UnknownC4 = 0;
+        } else {
+            instances->UnknownC4Item = RefMan.func_00254A28(instances->UnknownC4);
+        }
+        if (instances->UnknownC8 < 0) {
+            instances->UnknownC8 = 0;
+        } else {
+            instances->UnknownC8Item = RefMan.func_00254A28(instances->UnknownC8);
+        }
+        instances++;
     }
     return 1;
 }
@@ -452,14 +449,11 @@ INCLUDE_ASM("main/courseresolve_common", ResolveParticleInstances__21cCourseReso
 int cCourseResolve_Common::ResolveParticleInstances(int count, tAIUnknownRef70* instances)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE INSTANCES");
-    if (count > 0) {
-        do {
-            instances->ParticleModel =
-                func_00252318(reinterpret_cast<cObjUnknown346488*>(&RefMan), instances->ParticleModelIndex);
-            instances->Unknown64 = 0;
-            count--;
-            instances++;
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        instances->ParticleModel =
+            func_00252318(reinterpret_cast<cObjUnknown346488*>(&RefMan), instances->ParticleModelIndex);
+        instances->Unknown64 = 0;
+        instances++;
     }
     return 1;
 }
@@ -483,12 +477,9 @@ INCLUDE_ASM("main/courseresolve_common", ResolveModels__21cCourseResolve_Commoni
 int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
 {
     ResolveDebugPrint("### RESOLVING MODELS");
-    if (count > 0) {
-        do {
-            ResolveModel(models);
-            count--;
-            models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        ResolveModel(models);
+        models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
     }
     return 1;
 }
@@ -521,44 +512,40 @@ INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResol
 int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING MODEL HEIRARCHIES");
-    int i = 0;
-    if (i < count) {
-        do {
-            ResolveDebugPrint("### RESOLVING MODEL HEIRARCHY");
-            ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
-            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD HI Offset", hierarchies->MeshLodHiOffset);
-            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD MED Offset", hierarchies->MeshLodMedOffset);
-            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD LO Offset", hierarchies->MeshLodLoOffset);
-            ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
-            if (hierarchies->MeshLodHiOffset != 0) {
-                hierarchies->MeshLodHiOffset += reinterpret_cast<int>(hierarchies);
-                ResolveMesh(hierarchies->MeshLodHi);
+    for (int i = 0; i < count; i++) {
+        ResolveDebugPrint("### RESOLVING MODEL HEIRARCHY");
+        ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
+        ResolveDebugPrint("%-24s  %-6d", "Mesh LOD HI Offset", hierarchies->MeshLodHiOffset);
+        ResolveDebugPrint("%-24s  %-6d", "Mesh LOD MED Offset", hierarchies->MeshLodMedOffset);
+        ResolveDebugPrint("%-24s  %-6d", "Mesh LOD LO Offset", hierarchies->MeshLodLoOffset);
+        ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
+        if (hierarchies->MeshLodHiOffset != 0) {
+            hierarchies->MeshLodHiOffset += reinterpret_cast<int>(hierarchies);
+            ResolveMesh(hierarchies->MeshLodHi);
+        }
+        if (hierarchies->MeshLodMedOffset != 0) {
+            hierarchies->MeshLodMedOffset += reinterpret_cast<int>(hierarchies);
+            if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodMedOffset) {
+                ResolveMesh(hierarchies->MeshLodMed);
             }
-            if (hierarchies->MeshLodMedOffset != 0) {
-                hierarchies->MeshLodMedOffset += reinterpret_cast<int>(hierarchies);
-                if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodMedOffset) {
-                    ResolveMesh(hierarchies->MeshLodMed);
-                }
+        }
+        if (hierarchies->MeshLodLoOffset != 0) {
+            hierarchies->MeshLodLoOffset += reinterpret_cast<int>(hierarchies);
+            if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodLoOffset
+                && hierarchies->MeshLodMedOffset != hierarchies->MeshLodLoOffset) {
+                ResolveMesh(hierarchies->MeshLodLo);
             }
-            if (hierarchies->MeshLodLoOffset != 0) {
-                hierarchies->MeshLodLoOffset += reinterpret_cast<int>(hierarchies);
-                if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodLoOffset
-                    && hierarchies->MeshLodMedOffset != hierarchies->MeshLodLoOffset) {
-                    ResolveMesh(hierarchies->MeshLodLo);
-                }
-            }
-            if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
-                hierarchies->Matrix = &t4Matrix::Identity;
-            } else {
-                hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
-            }
-            if (hierarchies->AnimationOffset != 0) {
-                hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
-                ResolveAnimation(hierarchies->Animation);
-            }
-            i++;
-            hierarchies++;
-        } while (i < count);
+        }
+        if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
+            hierarchies->Matrix = &t4Matrix::Identity;
+        } else {
+            hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
+        }
+        if (hierarchies->AnimationOffset != 0) {
+            hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
+            ResolveAnimation(hierarchies->Animation);
+        }
+        hierarchies++;
     }
     return 1;
 }
@@ -614,12 +601,9 @@ INCLUDE_ASM("main/courseresolve_common", ResolveParticleModels__21cCourseResolve
 int cCourseResolve_Common::ResolveParticleModels(int count, tPS2ParticleModel* models)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE MODELS");
-    if (count > 0) {
-        do {
-            ResolveParticleModel(models);
-            count--;
-            models = reinterpret_cast<tPS2ParticleModel*>(reinterpret_cast<char*>(models) + models->Length);
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        ResolveParticleModel(models);
+        models = reinterpret_cast<tPS2ParticleModel*>(reinterpret_cast<char*>(models) + models->Length);
     }
     return 1;
 }
@@ -645,29 +629,25 @@ INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelHierarchies__21cCou
 int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHIES");
-    int i = 0;
-    if (i < count) {
-        do {
-            ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHY");
-            ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
-            ResolveDebugPrint("%-24s  %-6d", "Mesh Offset", hierarchies->MeshOffset);
-            ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
-            if (hierarchies->MeshOffset != 0) {
-                hierarchies->MeshOffset += reinterpret_cast<int>(hierarchies);
-                ResolveParticleMesh(hierarchies->Mesh);
-            }
-            if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
-                hierarchies->Matrix = &t4Matrix::Identity;
-            } else {
-                hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
-            }
-            if (hierarchies->AnimationOffset != 0) {
-                hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
-                ResolveAnimation(hierarchies->Animation);
-            }
-            i++;
-            hierarchies++;
-        } while (i < count);
+    for (int i = 0; i < count; i++) {
+        ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHY");
+        ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
+        ResolveDebugPrint("%-24s  %-6d", "Mesh Offset", hierarchies->MeshOffset);
+        ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
+        if (hierarchies->MeshOffset != 0) {
+            hierarchies->MeshOffset += reinterpret_cast<int>(hierarchies);
+            ResolveParticleMesh(hierarchies->Mesh);
+        }
+        if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
+            hierarchies->Matrix = &t4Matrix::Identity;
+        } else {
+            hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
+        }
+        if (hierarchies->AnimationOffset != 0) {
+            hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
+            ResolveAnimation(hierarchies->Animation);
+        }
+        hierarchies++;
     }
     return 1;
 }
@@ -713,16 +693,12 @@ INCLUDE_ASM("main/courseresolve_common", ResolveAnimation__21cCourseResolve_Comm
 int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
 {
     ResolveDebugPrint("### RESOLVING ANIMATION");
-    int i = 0;
     animation->ChannelsOffset += reinterpret_cast<int>(animation);
     tPS2ChannelRef* channel = animation->Channels;
-    if (i < animation->NumChannels) {
-        do {
-            i++;
-            channel->Offset += reinterpret_cast<int>(animation);
-            ResolveChannel(channel->Channel);
-            channel++;
-        } while (i < animation->NumChannels);
+    for (int i = 0; i < animation->NumChannels; i++) {
+        channel->Offset += reinterpret_cast<int>(animation);
+        ResolveChannel(channel->Channel);
+        channel++;
     }
     return 1;
 }
@@ -792,12 +768,9 @@ INCLUDE_ASM("main/courseresolve_common", ResolveCameras__21cCourseResolve_Common
 int cCourseResolve_Common::ResolveCameras(int count, tPS2Camera* cameras)
 {
     ResolveDebugPrint("### RESOLVING CAMERAS");
-    if (count > 0) {
-        do {
-            ResolveCamera(cameras);
-            count--;
-            cameras = reinterpret_cast<tPS2Camera*>(reinterpret_cast<char*>(cameras) + cameras->Length);
-        } while (count != 0);
+    for (int i = 0; i < count; i++) {
+        ResolveCamera(cameras);
+        cameras = reinterpret_cast<tPS2Camera*>(reinterpret_cast<char*>(cameras) + cameras->Length);
     }
     return 1;
 }
@@ -837,12 +810,8 @@ INCLUDE_ASM("main/courseresolve_common", ResolveMaterials__21cCourseResolve_Comm
 int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
 {
     ResolveDebugPrint("### RESOLVING MATERIALS");
-    if (count > 0) {
-        do {
-            ResolveMaterial(materials);
-            count--;
-            materials++;
-        } while (count != 0);
+    for (int i = 0; i < count; i++, materials++) {
+        ResolveMaterial(materials);
     }
     return 1;
 }

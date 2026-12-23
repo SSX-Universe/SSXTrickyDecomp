@@ -190,8 +190,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262D80__14tFE3DUnknown70i);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262D80(int flag)
 {
-    int i = 0;
-    do {
+    for (int i = 0; i < 10; i++) {
         cFE3DThing* thing = static_cast<cFE3DThing*>(
             func_0026FE50(&D_00337C58->Unknown734->Scene, bxStringHash(D_00347158[i])));
         if (thing) {
@@ -217,8 +216,7 @@ void tFE3DUnknown70::func_00262D80(int flag)
                 func_00269BE8(thing, 4, 0.0f);
             }
         }
-        i++;
-    } while (i < 10);
+    }
 }
 #endif
 
@@ -765,13 +763,11 @@ INCLUDE_ASM("fe/fe3dscene", func_002658E8__5cFE3Dc);
 #ifdef SKIP_ASM
 int cFE3D::func_002658E8(char value)
 {
-    char i = 0;
-    do {
+    for (char i = 0; i < 12; i++) {
         if (func_00265788(i) == value) {
             return i;
         }
-        i++;
-    } while (i < 12);
+    }
     return 0;
 }
 #endif
