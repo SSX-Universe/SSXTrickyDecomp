@@ -794,6 +794,7 @@ struct tNearRider {
     /* 0x2C */ int Direction; // to which side the place was moved
 };
 
+// 98.4%, see doc/problematic_functions.md
 // Puts the rider at his place on the AI path, height above the ground and in the path's direction. With avoid, beside the
 // riders within 1,000 units: 200 to the side of each one's way.
 void cBoarder::func_00119220(float height, int avoid)
@@ -804,9 +805,7 @@ void cBoarder::func_00119220(float height, int avoid)
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
-        // The match needs the roster read once before the loop; it falls to 98.4% with D_0032B390.Roster.Count in place.
-        tAIUnknownRoster* roster = D_0032B390.getRoster();
-        for (int i = 0; i < roster->Count; i++) {
+        for (int i = 0; i < D_0032B390.Roster.Count; i++) {
             cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
             if (other != this && ~(other->Unknown140 - Unknown350) < 1000.0f) {
                 riders[count].Rider = other;
