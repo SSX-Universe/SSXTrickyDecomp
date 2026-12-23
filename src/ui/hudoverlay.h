@@ -13,6 +13,12 @@ struct tHUDEntry {
     /* 0x10 */ float ScaleY;
 };
 
+// A colour of the scores and the points it starts at. Descriptive names.
+struct tScoreColour {
+    /* 0x00 */ float Points;
+    /* 0x04 */ tARGB Colour;
+};
+
 struct tHUDTable {
     /* 0x000 */ tHUDEntry Entries[53];
 };
@@ -22,8 +28,15 @@ struct tHUDScale {
     /* 0x00 */ float Unknown00;
     /* 0x04 */ float Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10; // an angle in degrees
+};
+
+// One of the six parts of the second meter: its place and its two pictures. Descriptive names.
+struct tHUDLetter {
+    /* 0x0 */ int Entry;
+    /* 0x4 */ int OffShape;
+    /* 0x8 */ int OnShape;
 };
 
 struct tHUDRiderScale {
@@ -48,13 +61,13 @@ struct tHUDRider {
     /* 0x09C */ int Unknown09C;
     /* 0x0A0 */ int Unknown0A0;
     /* 0x0A4 */ bool Unknown0A4;
-    /* 0x0A8 */ float Unknown0A8;
+    /* 0x0A8 */ bool Unknown0A8;
     /* 0x0AC */ float Unknown0AC;
     /* 0x0B0 */ float Unknown0B0;
     /* 0x0B4 */ int Unknown0B4;
     /* 0x0B8 */ float Unknown0B8;
     /* 0x0BC */ float Unknown0BC;
-    /* 0x0C0 */ float Unknown0C0;
+    /* 0x0C0 */ bool Unknown0C0;
     /* 0x0C4 */ float Unknown0C4[6]; // one per rider in the race
     /* 0x0DC */ float MarkerDistances[25]; // descriptive name: how far each of the overlay's markers is ahead
 };
@@ -73,11 +86,20 @@ public:
     void func_001A1968();
     bool func_001A1E50(float position, int type); // whether a marker of this type is within 500 units
     void func_001A1EB0();
+    void func_001A2C40(int index, float top, float left, float width, float height); // draws one view's shapes
     void func_001A6860(int index); // picks the layout for one of the views
     float func_001A68F8(float time, float scale); // a bounce that dies out
     void func_001A6AD0(int index);
     int func_001A6AE0();
     tHUDEntry* func_001A6AF0(int index);
+
+    // Descriptive names. getEntry is what func_001A6AF0 does; the others mirror how retail repeats these calls.
+    tHUDEntry* getEntry(int index);
+    const unsigned short* getText(int id);
+    void drawEntry(int shape, const tHUDEntry& entry, float x, float y)
+    {
+        func_001C0068(shape, x + entry.X, y + entry.Y, entry.Flags, entry.ScaleX, entry.ScaleY);
+    }
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];

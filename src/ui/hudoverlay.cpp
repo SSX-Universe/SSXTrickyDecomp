@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "stdio.h"
 #include "math/eamath.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
@@ -7,13 +8,33 @@
 #include "main/lessonman.h"
 #include "math/eamath.h"
 #include "path/pathsys.h"
+#include "render/font.h"
+#include "render/ps2graphicsman.h"
 #include "sound/bxaudio.h"
 #include "ui/hudoverlay.h"
 #include "ui/overlayman_callees.h"
+#include "ui/overlayrecord.h"
 
 extern tHUDScale D_00338008[14];
 extern int D_003381E4;
 extern tHUDTable D_0033CA40[];
+extern tHUDLetter D_00338198[6];
+extern tScoreColour D_00338120[6];
+
+int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
+char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
+void func_001FC178(void* record, float a, float b, int arg, float c, float d);
+void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
+
+inline tHUDEntry* cHUDOverlay::getEntry(int index)
+{
+    return &D_0033CA40[D_003381E4].Entries[index];
+}
+
+inline const unsigned short* cHUDOverlay::getText(int id)
+{
+    return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
+}
 #endif
 
 INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
@@ -385,13 +406,13 @@ void cHUDOverlay::func_001A1968()
             rider->Unknown098 = 0.0f;
             rider->Unknown088 = 0.0f;
             rider->Unknown0A4 = false;
-            rider->Unknown0A8 = 0.0f;
+            rider->Unknown0A8 = false;
             rider->Unknown0AC = 0.0f;
             rider->Unknown0B0 = 1.0f;
             rider->Unknown0B4 = -1;
             rider->Unknown0B8 = 0.0f;
             rider->Unknown0BC = 1.0f;
-            rider->Unknown0C0 = 0.0f;
+            rider->Unknown0C0 = false;
             for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumBoarders(); j++) {
                 rider->Unknown0C4[j] = 0.0f;
             }
@@ -613,7 +634,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001C0060__11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001C0058__11cHUDOverlay);
 
-INCLUDE_ASM("ui/hudoverlay", func_001A2C40);
+INCLUDE_ASM("ui/hudoverlay", func_001A2C40__11cHUDOverlayiffff);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A4F70);
 

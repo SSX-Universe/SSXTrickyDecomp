@@ -38,10 +38,10 @@ struct tRiderScoreEvent {
     int getType() const { return Type; } // descriptive name; as a plain member the HUD's two tests of it are merged
 
     /* 0x00 */ int Type;
-    /* 0x04 */ char Unknown04[4];
+    /* 0x04 */ int Value; // descriptive name: what the HUD shows, mostly points
     /* 0x08 */ float Duration; // descriptive names: the HUD shakes by Time / Duration
     /* 0x0C */ float Time;
-    /* 0x10 */ char Unknown10[4];
+    /* 0x10 */ int Unknown10; // points; they pick the colour the HUD draws a landed score in
 };
 
 // The counts of a rider's run (unnamed): the part at 0x74 of cAIUnknown5820, cleared in one go.
@@ -106,6 +106,7 @@ public:
     float func_00156568(int type);
     float func_00156618(int arg1, int rail, int arg3, int arg4);
     void func_00156898();
+    int func_00156900(int points);
     int func_001568B0(int count);
     void func_00157008();
     int func_00157198(int angle);
