@@ -8,6 +8,11 @@
 // were inline asm in the original too; that is a reasoned guess, no source or symbol confirms it. One small helper per
 // sequence, the code around it stays C++. Plain vector and matrix operators are in math/vector.h and math/matrix.h.
 //
+// The matrix goes in by address, as in SSX 3's helpers, so the compiler isn't told that the asm reads its contents.
+// vu0ProjectToScreen and vu0CalcSortZ also take it as an "m" input, which says so. The other two can't: retail reuses
+// the register the address came from, and with the extra input ProjectToClip and func_001E1E68 don't. All four are
+// volatile, and their callers pass a member of the graphics manager, never a local that was just written.
+//
 // A microprogram call loads its arguments into fixed vf registers, puts the subroutine's address / 8 in vi27, starts it
 // with vcallmsr and reads the results from vi registers. The entry symbols are VU0 micro memory byte addresses, not EE
 // data, and differ from SSX 3's (its box clip is at 0x570).
@@ -34,7 +39,7 @@ inline void vu0Micro320(const t4Vector& min, const t4Vector& max, const t4Matrix
                  "cfc2.i %0, $vi1\n"
                  "cfc2.ni %1, $vi2"
                  : "=&r"(out1), "=r"(out2)
-                 : "m"(min), "m"(max), "r"(&m), "r"(entry), "m"(m));
+                 : "m"(min), "m"(max), "r"(&m), "r"(entry));
     vi1 = out1;
     vi2 = out2;
 }
@@ -54,7 +59,7 @@ inline t4Vector vu0ProjectToClip(const t4Vector& v, const t4Matrix& m)
                  "vmaddw.xyzw $vf11, $vf4, $vf10w\n"
                  "sqc2 $vf11, %0"
                  : "=m"(result)
-                 : "m"(v), "r"(&m), "m"(m));
+                 : "m"(v), "r"(&m));
     return result;
 }
 
