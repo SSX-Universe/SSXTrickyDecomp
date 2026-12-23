@@ -555,25 +555,9 @@ int cSpeechSys::func_00228E10(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00228E38__Fv);
+INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
-extern t3Vector D_003D2AC8;
-extern t3Vector D_003D2AD8;
-extern t3Vector D_003D2AE8;
-
-void func_00228E38()
-{
-    D_003D2AE8.Vector.X = 1.0f;
-    D_003D2AE8.Vector.Y = 0.0758f;
-    D_003D2AE8.Vector.Z = 0.002f;
-    D_003D2AD8.Vector.X = 1.0f;
-    D_003D2AD8.Vector.Y = 0.4746f;
-    D_003D2AD8.Vector.Z = 0.0f;
-    D_003D2AC8.Vector.X = 1.0f;
-    D_003D2AC8.Vector.Y = 0.9645f;
-    D_003D2AC8.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_RODATA("sound/speechsys", _vt$10cSpeechSys);

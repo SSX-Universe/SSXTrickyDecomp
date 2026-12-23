@@ -413,25 +413,9 @@ int cMidiSys::func_00222798(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", func_00222888__Fv);
+INCLUDE_ASM("sound/midisys", _GLOBAL_$I$__10FileParserPCci);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
-extern t3Vector D_003D2A68;
-extern t3Vector D_003D2A78;
-extern t3Vector D_003D2A88;
-
-void func_00222888()
-{
-    D_003D2A88.Vector.X = 1.0f;
-    D_003D2A88.Vector.Y = 0.0758f;
-    D_003D2A88.Vector.Z = 0.002f;
-    D_003D2A78.Vector.X = 1.0f;
-    D_003D2A78.Vector.Y = 0.4746f;
-    D_003D2A78.Vector.Z = 0.0f;
-    D_003D2A68.Vector.X = 1.0f;
-    D_003D2A68.Vector.Y = 0.9645f;
-    D_003D2A68.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_RODATA("sound/midisys", D_0039FD80);

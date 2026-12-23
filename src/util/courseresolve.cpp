@@ -155,42 +155,13 @@ void cCourseResolveUnknown::func_00185DD0(cCourseResolve* resolve, const char* p
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185F80__Fv);
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$func_00185B18__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
-void func_00185F80()
-{
-    D_00337CE8.~cCourseResolveUnknown();
-}
+// The global; the compiler writes its destructor call here and its constructor in the next function.
+cCourseResolveUnknown D_00337CE8;
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185F90__Fv);
-#ifdef SKIP_ASM
-// Sets up the global: constructs its ten resolvers, counts the courses and clears the slots.
-void func_00185F90()
-{
-    cCourseResolveUnknown* p = &D_00337CE8;
-    cCourseResolve* r = p->Resolvers;
-    int i = 9;
-    do {
-        new (r) cCourseResolve;
-        i--;
-        r++;
-    } while (i != -1);
-    p->NumCourses = 0;
-    tCourseEntry* e = D_003880C0;
-    if (e->Count != -1) {
-        int n = 0;
-        do {
-            e++;
-            n++;
-        } while (e->Count != -1);
-        p->NumCourses = n;
-    }
-    for (int k = 0; k < 12; k++) {
-        p->Slots[k] = -1;
-    }
-}
-#endif
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$func_00185B18__21cCourseResolveUnknowni);
 
 INCLUDE_ASM("util/courseresolve", _$_21cCourseResolveUnknown);
 #ifdef SKIP_ASM

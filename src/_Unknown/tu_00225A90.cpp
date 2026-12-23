@@ -130,25 +130,9 @@ char* cMusicSys::func_00225D20(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00225A90", func_00225D80__Fv);
+INCLUDE_ASM("_Unknown/tu_00225A90", _GLOBAL_$I$func_00225A90__9cMusicSys);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
-extern t3Vector D_003D2A98;
-extern t3Vector D_003D2AA8;
-extern t3Vector D_003D2AB8;
-
-void func_00225D80()
-{
-    D_003D2AB8.Vector.X = 1.0f;
-    D_003D2AB8.Vector.Y = 0.0758f;
-    D_003D2AB8.Vector.Z = 0.002f;
-    D_003D2AA8.Vector.X = 1.0f;
-    D_003D2AA8.Vector.Y = 0.4746f;
-    D_003D2AA8.Vector.Z = 0.0f;
-    D_003D2A98.Vector.X = 1.0f;
-    D_003D2A98.Vector.Y = 0.9645f;
-    D_003D2A98.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00225A90", func_00225E00__9cMusicSys);

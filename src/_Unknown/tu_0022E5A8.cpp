@@ -34,23 +34,7 @@ void cBXAudio::func_0022E5A8(int line)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0022E5A8", func_0022E628__Fv);
+INCLUDE_ASM("_Unknown/tu_0022E5A8", _GLOBAL_$I$func_0022E5A8__8cBXAudioi);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
-extern t3Vector D_003D2BD8;
-extern t3Vector D_003D2BE8;
-extern t3Vector D_003D2BF8;
-
-void func_0022E628()
-{
-    D_003D2BF8.Vector.X = 1.0f;
-    D_003D2BF8.Vector.Y = 0.0758f;
-    D_003D2BF8.Vector.Z = 0.002f;
-    D_003D2BE8.Vector.X = 1.0f;
-    D_003D2BE8.Vector.Y = 0.4746f;
-    D_003D2BE8.Vector.Z = 0.0f;
-    D_003D2BD8.Vector.X = 1.0f;
-    D_003D2BD8.Vector.Y = 0.9645f;
-    D_003D2BD8.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif

@@ -170,26 +170,9 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtrigger", func_0022B240__Fv);
+INCLUDE_ASM("sound/icepick/worldtrigger", _GLOBAL_$I$CalcInstAudioBoundingBox__11cWorldSoundP14tInstanceAudioR8t3VectorT2);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
-// constructor table.
-extern t3Vector D_003D2B48;
-extern t3Vector D_003D2B58;
-extern t3Vector D_003D2B68;
-
-void func_0022B240()
-{
-    D_003D2B68.Vector.X = 1.0f;
-    D_003D2B68.Vector.Y = 0.0758f;
-    D_003D2B68.Vector.Z = 0.002f;
-    D_003D2B58.Vector.X = 1.0f;
-    D_003D2B58.Vector.Y = 0.4746f;
-    D_003D2B58.Vector.Z = 0.0f;
-    D_003D2B48.Vector.X = 1.0f;
-    D_003D2B48.Vector.Y = 0.9645f;
-    D_003D2B48.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022B2C0__FRC8t3VectorT0);
@@ -490,7 +473,9 @@ float cWorldSound::CalculateVolume(float type, float distance)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BD68__Fv);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
+// The static initialiser of the file that ends here: the colours of ui/overlaycolours.h. Still written by hand: this
+// unit holds two initialisers, so it is two original files, and the compiler writes only one per unit. Splitting the
+// unit after the first one (0x0022B240) and its inline copies would let this one be the header's too.
 extern t3Vector D_003D2B78;
 extern t3Vector D_003D2B88;
 extern t3Vector D_003D2B98;

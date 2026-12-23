@@ -294,21 +294,9 @@ void cSnowFallMan::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C9A18__Fv);
+INCLUDE_ASM("visualfx/snowfall", _GLOBAL_$I$__12cSnowFallMani);
 #ifdef SKIP_ASM
-// Sets three vectors (unnamed globals).
-void func_001C9A18()
-{
-    D_003D0DC0.Vector.X = 1.0f;
-    D_003D0DC0.Vector.Y = 0.0758f;
-    D_003D0DC0.Vector.Z = 0.002f;
-    D_003D0DB0.Vector.X = 1.0f;
-    D_003D0DB0.Vector.Y = 0.4746f;
-    D_003D0DB0.Vector.Z = 0.0f;
-    D_003D0DA0.Vector.X = 1.0f;
-    D_003D0DA0.Vector.Y = 0.9645f;
-    D_003D0DA0.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_RODATA("visualfx/snowfall", _vt$12cSnowFallMan);

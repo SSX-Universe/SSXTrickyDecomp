@@ -292,6 +292,10 @@ More levers that matched partials here:
 - `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
+- A public global with a constructor or an initialiser goes to `.data` with this compiler, a file `static` one to `.bss`.
+  So a constant that retail builds in `.bss` in the static initialiser is a file static (`static const tRGB ...`), and
+  the initialiser is then named after the unit's first public symbol. A static initialiser is never written by hand:
+  define the objects (or include `ui/overlaycolours.h` under `SKIP_ASM`) and let the compiler write it.
 - Static init/destructor stubs are `_GLOBAL_$I$_$_<first function's mangled class>` / `_GLOBAL_$D$...`, named
   from the unit's first function, not its first global.
 - Two different types must not share a name across headers (ODR): Tricky's menu colour is three floats, so it is

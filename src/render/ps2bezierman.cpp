@@ -13,19 +13,19 @@ extern int Patch8x8_0[], Patch8x8_28[], Patch8x8_50[], Patch8x8_68[], Patch8x8_8
 extern int PatchMixed_0[], PatchMixed_28[], PatchMixed_50[], PatchMixed_68[], PatchMixed_80[], PatchMixed_180[];
 #define VU1_ADDRESS(label) (reinterpret_cast<unsigned int>(label) >> 3)
 // The entry points as MSCAL takes them, one table for each list.
-unsigned int D_003D0F58[6] = {
+static unsigned int D_003D0F58[6] = {
     VU1_ADDRESS(Patch4x4_50), VU1_ADDRESS(Patch4x4_0), VU1_ADDRESS(Patch4x4_80),
     VU1_ADDRESS(Patch4x4_68), VU1_ADDRESS(Patch4x4_28), VU1_ADDRESS(Patch4x4_E0)
 };
-unsigned int D_003D0F40[6] = {
+static unsigned int D_003D0F40[6] = {
     VU1_ADDRESS(Patch6x6_50), VU1_ADDRESS(Patch6x6_0), VU1_ADDRESS(Patch6x6_80),
     VU1_ADDRESS(Patch6x6_68), VU1_ADDRESS(Patch6x6_28), VU1_ADDRESS(Patch6x6_E0)
 };
-unsigned int D_003D0F28[6] = {
+static unsigned int D_003D0F28[6] = {
     VU1_ADDRESS(Patch8x8_50), VU1_ADDRESS(Patch8x8_0), VU1_ADDRESS(Patch8x8_80),
     VU1_ADDRESS(Patch8x8_68), VU1_ADDRESS(Patch8x8_28), VU1_ADDRESS(Patch8x8_E0)
 };
-unsigned int D_003D0F10[6] = {
+static unsigned int D_003D0F10[6] = {
     VU1_ADDRESS(PatchMixed_50), VU1_ADDRESS(PatchMixed_0), VU1_ADDRESS(PatchMixed_80),
     VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
 };
@@ -645,7 +645,7 @@ void cPS2BezierMan::func_001DB530(float*& table)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", _GLOBAL_$I$D_003D0F58);
+INCLUDE_ASM("render/ps2bezierman", _GLOBAL_$I$__13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", IsShadowsEnabled__13cPS2BezierMan);
 #ifdef SKIP_ASM

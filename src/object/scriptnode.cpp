@@ -16,7 +16,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-// The STL's: throw() gives retail's null test. util/courseresolve.h has one without it, as func_00185F90 has no test.
+// The STL's: throw() gives retail's null test.
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
