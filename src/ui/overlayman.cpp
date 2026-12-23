@@ -1940,7 +1940,6 @@ void cPauseMenuOverlay::func_001ACE00()
 
 INCLUDE_ASM("ui/overlayman", func_001AD198__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001AD198()
 {
     tPauseMenuPage* page = &Unknown438[1];
@@ -1958,16 +1957,20 @@ void cPauseMenuOverlay::func_001AD198()
     const unsigned short* text15 = appText(0xC99);
     page->Unknown10C = title;
     int line = 0;
-    page->Entries[line++].Set(8, 0, 0x32, 0, text8);
-    page->Entries[line++].Set(9, 0, 3, 1, text9);
+    page->Entries[line].Set(8, 0, 0x32, 0, text8);
+    line++;
+    page->Entries[line].Set(9, 0, 3, 1, text9);
+    line++;
     if (D_00337C58->Unknown730->Unknown298 > 0) {
         Unknown04->textExtent(appText(0x14C), 0, 0.8f);
         Unknown04->textExtent(appText(0x14E), 0, 0.8f);
         Unknown04->textExtent(appText(0x14A), 0, 0.8f);
         Unknown04->textExtent(appText(0x14D), 0, 0.8f);
-        page->Entries[line++].Set(0xB, 0, 0, 1, textB);
+        page->Entries[line].Set(0xB, 0, 0, 1, textB);
+        line++;
         if (D_00337C58->Unknown730->Unknown298 >= 2) {
-            page->Entries[line++].Set(0xC, 0, 0, 1, textC);
+            page->Entries[line].Set(0xC, 0, 0, 1, textC);
+            line++;
         }
     }
     int songs = D_00343050->func_00225588();
@@ -1977,12 +1980,18 @@ void cPauseMenuOverlay::func_001AD198()
         D_00343050->func_00225660();
     }
     D_00343050->func_002255C0(0);
-    page->Entries[line++].Set(0xD, 0, songs, 1, textD);
-    page->Entries[line++].Set(0xE, 0, 0x32, 0, textE);
-    page->Entries[line++].Set(0x10, 0, 0x32, 0, text10);
-    page->Entries[line++].Set(0x13, 0, 0x32, 0, text13);
-    page->Entries[line++].Set(0xF, 0, 0x32, 0, textF);
-    page->Entries[line++].Set(0x15, 0, 0x32, 0, text15);
+    page->Entries[line].Set(0xD, 0, songs, 1, textD);
+    line++;
+    page->Entries[line].Set(0xE, 0, 0x32, 0, textE);
+    line++;
+    page->Entries[line].Set(0x10, 0, 0x32, 0, text10);
+    line++;
+    page->Entries[line].Set(0x13, 0, 0x32, 0, text13);
+    line++;
+    page->Entries[line].Set(0xF, 0, 0x32, 0, textF);
+    line++;
+    page->Entries[line].Set(0x15, 0, 0x32, 0, text15);
+    line++;
     page->Unknown018 = line;
     page->Unknown110 = &cPauseMenuOverlay::func_001ADD28;
     page->Unknown118 = &cPauseMenuOverlay::func_001AD628;
@@ -2344,15 +2353,14 @@ INCLUDE_ASM("ui/overlayman", func_001C0058__20cPopAsyncLoadOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__17cPopFinishOverlayi);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cPopFinishOverlay::func_001C0050(int arg)
 {
     if (arg < 0) {
         arg = 0;
     }
-    Entries[arg].Unknown38 = 0;
     Entries[arg].Unknown04 = 8;
-    Entries[arg].Unknown08 = 1;
+    Entries[arg].Unknown08 = true;
+    Entries[arg].Unknown38 = 0.0f;
 }
 #endif
 
@@ -2376,7 +2384,7 @@ void cPopFinishOverlay::func_001A88F8()
         if (Entries[i].Unknown08) {
             Entries[i].Unknown04--;
             if (Entries[i].Unknown04 == 0) {
-                Entries[i].Unknown08 = 0;
+                Entries[i].Unknown08 = false;
                 Entries[i].Unknown00 = 0;
                 Entries[i].Unknown0C = 0;
                 Entries[i].Unknown16[0] = 0;
@@ -2638,7 +2646,7 @@ void cRaceResultsOverlay::func_001C0050(int arg)
         Unknown0C = D_0032B390.func_001618E0();
     }
     Unknown1C = 3;
-    UnknownC8 = 0;
+    UnknownC8 = false;
     UnknownC4 = 0;
     for (i = 0; i < 16; i++) {
         D_00338510[i] = -1;
@@ -2962,12 +2970,12 @@ int cRaceResultsOverlay::func_001B0998(tResultsRider* rider)
 
 INCLUDE_ASM("ui/overlayman", func_001B0BB8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 85.0%, see doc/problematic_functions.md
+// 85.1%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B0BB8()
 {
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     cResultsOverlay::Unknown44 = 0;
-    UnknownC8 = 1;
+    UnknownC8 = true;
     Unknown14 = 363.0f;
     Unknown18 = 320.0f;
     int i;
@@ -3136,12 +3144,11 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
 
 INCLUDE_ASM("ui/overlayman", func_001B16F0__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B16F0()
 {
-    tAIUnknownRoster* roster = &D_0032B390.Roster;
     cResultsOverlay::Unknown44 = 0;
     func_001AAE10(static_cast<tOverlayPicture*>(cBackdropOverlay::func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
+    tAIUnknownRoster* roster = &D_0032B390.Roster;
     int i;
     int rows = cResultsOverlay::Unknown04;
     for (i = 0; i < rows; i++) {
@@ -3306,7 +3313,6 @@ void cRaceResultsOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height)
 {
     cUnknown195FF0 text;
@@ -3321,8 +3327,8 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
     float titleLeft;
     if (align != 0) {
         if (align != 1) {
-            left = x;
             titleLeft = x + width - cScreenOverlay::Unknown08->textExtent(title, 0, 0.66f);
+            left = x;
             text.setAlign(2);
         }
     } else {

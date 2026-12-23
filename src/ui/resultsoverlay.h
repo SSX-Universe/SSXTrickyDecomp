@@ -269,7 +269,7 @@ public:
     /* 0x20 */ unsigned short Unknown20[0x50];
     /* 0xC0 */ int UnknownC0;
     /* 0xC4 */ int UnknownC4;
-    /* 0xC8 */ int UnknownC8;
+    /* 0xC8 */ bool UnknownC8;
     /* 0xCC */ int UnknownCC;
     /* 0xD0 */ int UnknownD0[4];
     /* 0xE0 */ char UnknownE0[8];

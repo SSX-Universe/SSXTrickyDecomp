@@ -215,10 +215,8 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001AF950__19cRaceResultsOverlay` | `ui/overlayman` | 85.4% | not narrowed down further | first correct version |
 | `func_001B0188__19cRaceResultsOverlay` | `ui/overlayman` | 87.5% | not narrowed down further | first correct version |
 | `func_001B0998__19cRaceResultsOverlayP13tResultsRider` | `ui/overlayman` | 96.9% | rider and stats in s2/s3 swapped; one address add the other way round | floatToInt at its one site |
-| `func_001B0BB8__19cRaceResultsOverlay` | `ui/overlayman` | 85.0% | not narrowed down further | first correct version |
+| `func_001B0BB8__19cRaceResultsOverlay` | `ui/overlayman` | 85.1% | not narrowed down further | first correct version |
 | `func_001B1278__19cRaceResultsOverlayP13tResultsRideri` | `ui/overlayman` | 84.9% | register allocation | results declared before entry: 88.6 before the rebase, not kept; floatToInt at its four sites |
-| `func_001B16F0__19cRaceResultsOverlay` | `ui/overlayman` | 99.8% | v0/a0 of the first load | none worth recording |
-| `func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff` | `ui/overlayman` | 99.5% | text argument must be last (99.4 with it) | tested |
 | `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 82.2% | not narrowed down further | first correct version |
 | `func_001C0050__20cViewHiScoresOverlayi` | `ui/overlayman` | 92.2% | not narrowed down further | first correct version |
 | `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 95.8% | text argument must be last (95.6 with it) | tested |
