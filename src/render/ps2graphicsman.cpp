@@ -2842,6 +2842,180 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVertexP8t4VectorPi);
+#ifdef SKIP_ASM
+// Cuts a line's ends to the screen, one plane at a time (codes are the ends' outcodes); returns false if none of it is left.
+bool cPS2GraphicsMan::ClipLineSegment(tBxVertex* vertices, t4Vector* points, int* codes)
+{
+    int outside = codes[0] | codes[1];
+    if (outside & 0x20) {
+        float w0 = points[0].w();
+        float plane = ScreenMin.w();
+        float t = (w0 - plane) / (w0 - points[1].w());
+        int k = (codes[0] & 0x20) == 0;
+        float dx = t * (points[0].x() - points[1].x());
+        float dy = t * (points[0].y() - points[1].y());
+        float tv = t * points[1].w() / plane;
+        points[k].x() = points[0].x() - dx;
+        points[k].y() = points[0].y() - dy;
+        points[k].z() = ScreenMin.z();
+        points[k].w() = ScreenMin.w();
+        vertices[k].U = vertices[0].U + tv * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + tv * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + tv * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + tv * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + tv * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + tv * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+        if (points[k].x() < ScreenMin.x()) {
+            codes[k] |= 2;
+        }
+        if (points[k].x() > ScreenMax.x()) {
+            codes[k] |= 1;
+        }
+        if (points[k].y() < ScreenMin.y()) {
+            codes[k] |= 8;
+        }
+        if (points[k].y() > ScreenMax.y()) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 0x10) {
+        float w0 = points[0].w();
+        float plane = ScreenMax.w();
+        float t = (w0 - plane) / (w0 - points[1].w());
+        int k = (codes[0] & 0x10) == 0;
+        float dx = t * (points[0].x() - points[1].x());
+        float dy = t * (points[0].y() - points[1].y());
+        float tv = t * points[1].w() / plane;
+        points[k].x() = points[0].x() - dx;
+        points[k].y() = points[0].y() - dy;
+        points[k].z() = ScreenMax.z();
+        points[k].w() = ScreenMax.w();
+        vertices[k].U = vertices[0].U + tv * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + tv * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + tv * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + tv * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + tv * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + tv * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+        if (points[k].x() < ScreenMin.x()) {
+            codes[k] |= 2;
+        }
+        if (points[k].x() > ScreenMax.x()) {
+            codes[k] |= 1;
+        }
+        if (points[k].y() < ScreenMin.y()) {
+            codes[k] |= 8;
+        }
+        if (points[k].y() > ScreenMax.y()) {
+            codes[k] |= 4;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 8) {
+        float t = (points[0].y() - ScreenMin.y()) / (points[0].y() - points[1].y());
+        int k = (codes[0] & 8) == 0;
+        float dx = t * (points[0].x() - points[1].x());
+        float dz = t * (points[0].z() - points[1].z());
+        float dw = t * (points[0].w() - points[1].w());
+        points[k].x() = points[0].x() - dx;
+        points[k].y() = ScreenMin.y();
+        points[k].z() = points[0].z() - dz;
+        points[k].w() = points[0].w() - dw;
+        vertices[k].U = vertices[0].U + t * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + t * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + t * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + t * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + t * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + t * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+        if (points[k].x() < ScreenMin.x()) {
+            codes[k] |= 2;
+        }
+        if (points[k].x() > ScreenMax.x()) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 4) {
+        float t = (points[0].y() - ScreenMax.y()) / (points[0].y() - points[1].y());
+        int k = (codes[0] & 4) == 0;
+        float dx = t * (points[0].x() - points[1].x());
+        float dz = t * (points[0].z() - points[1].z());
+        float dw = t * (points[0].w() - points[1].w());
+        points[k].x() = points[0].x() - dx;
+        points[k].y() = ScreenMax.y();
+        points[k].z() = points[0].z() - dz;
+        points[k].w() = points[0].w() - dw;
+        vertices[k].U = vertices[0].U + t * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + t * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + t * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + t * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + t * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + t * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+        if (points[k].x() < ScreenMin.x()) {
+            codes[k] |= 2;
+        }
+        if (points[k].x() > ScreenMax.x()) {
+            codes[k] |= 1;
+        }
+        if (codes[0] & codes[1]) {
+            return false;
+        }
+        outside = codes[0] | codes[1];
+    }
+    if (outside & 2) {
+        float plane = ScreenMin.x();
+        float t = (points[0].x() - plane) / (points[0].x() - points[1].x());
+        int k = (codes[0] & 2) == 0;
+        float dy = t * (points[0].y() - points[1].y());
+        float dz = t * (points[0].z() - points[1].z());
+        float dw = t * (points[0].w() - points[1].w());
+        points[k].x() = plane;
+        points[k].y() = points[0].y() - dy;
+        points[k].z() = points[0].z() - dz;
+        points[k].w() = points[0].w() - dw;
+        vertices[k].U = vertices[0].U + t * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + t * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + t * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + t * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + t * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + t * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+    }
+    if (outside & 1) {
+        float plane = ScreenMax.x();
+        float t = (points[0].x() - plane) / (points[0].x() - points[1].x());
+        int k = (codes[0] & 1) == 0;
+        float dy = t * (points[0].y() - points[1].y());
+        float dz = t * (points[0].z() - points[1].z());
+        float dw = t * (points[0].w() - points[1].w());
+        points[k].x() = plane;
+        points[k].y() = points[0].y() - dy;
+        points[k].z() = points[0].z() - dz;
+        points[k].w() = points[0].w() - dw;
+        vertices[k].U = vertices[0].U + t * (vertices[1].U - vertices[0].U);
+        vertices[k].V = vertices[0].V + t * (vertices[1].V - vertices[0].V);
+        vertices[k].R = static_cast<int>(vertices[0].R + t * (vertices[1].R - vertices[0].R));
+        vertices[k].G = static_cast<int>(vertices[0].G + t * (vertices[1].G - vertices[0].G));
+        vertices[k].B = static_cast<int>(vertices[0].B + t * (vertices[1].B - vertices[0].B));
+        vertices[k].A = static_cast<int>(vertices[0].A + t * (vertices[1].A - vertices[0].A));
+        codes[k] = 0;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
 #ifdef SKIP_ASM
