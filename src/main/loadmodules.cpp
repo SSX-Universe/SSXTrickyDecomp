@@ -43,7 +43,8 @@ inline int getLevel(int pad)
 // Descriptive name: getRecord.
 inline tAIUnknown3294* getRecord(int pad)
 {
-    return D_0032B390.Unknown3264.getRecord(D_0032B390.func_00166598(pad));
+    tAIUnknown3264* records = &D_0032B390.Unknown3264;
+    return records->getRecord(D_0032B390.func_00166598(pad));
 }
 
 // The roster's mode.
@@ -56,7 +57,6 @@ inline int getMode(const tAIUnknownRoster* roster)
 
 INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
 #ifdef SKIP_ASM
-// 92.8%, see doc/problematic_functions.md
 // Writes a time in hundredths of a second as text, as func_001A6BA0 (ui/overlayman) does.
 void func_00243B88(int time, unsigned short* out)
 {
@@ -67,9 +67,10 @@ void func_00243B88(int time, unsigned short* out)
     } else if (time > 359999) {
         func_0017CCB8(out, "59:59.99");
     } else {
+        int hundredths = time % 100;
         int seconds = time / 100;
         int minutes = seconds / 60;
-        func_0017CE70(out, "%d:%02d.%02d", minutes, seconds - minutes * 60, time % 100);
+        func_0017CE70(out, "%d:%02d.%02d", minutes, seconds - minutes * 60, hundredths);
     }
 }
 #endif
@@ -1545,7 +1546,7 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
