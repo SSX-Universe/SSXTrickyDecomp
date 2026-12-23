@@ -242,7 +242,6 @@ unsigned short tAIUnknownTable::func_001635B0()
 
 INCLUDE_ASM("main/gamedata", func_001635B8__15tAIUnknownTableiii);
 #ifdef SKIP_ASM
-// 95.1%, see doc/problematic_functions.md
 void tAIUnknownTable::func_001635B8(int slot, int id, int rider)
 {
     if (slot < 0) {
@@ -259,9 +258,9 @@ void tAIUnknownTable::func_001635B8(int slot, int id, int rider)
     if (id >= 0) {
         Slots[slot].Id = id;
     }
-    Slots[slot].Unknown04 = Options.Unknown1684[id];
-    Slots[slot].Unknown18 = &Options.Unknown00F8[rider];
     Slots[slot].Unknown14 = reinterpret_cast<tAIUnknownSlotInfo*>(&Slots[slot].Unknown1C);
+    Slots[slot].Unknown18 = &Options.Unknown00F8[rider];
+    Slots[slot].Unknown04 = Options.Unknown1684[id];
     Slots[slot].Name = Options.PlayerNames[slot];
     Slots[slot].Unknown10 = 0;
     Unknown320C.func_0016BBA0(&Slots[slot]);
@@ -707,11 +706,10 @@ int tAIUnknownTable::func_00164398(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Unknown18->Stats[stat]++;
         int rider = Slots[index].Unknown14->Unknown00;
-        Slots[index].Unknown18->ScaledPoints =
-            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
-        Slots[index].Unknown18->ScaledStats[stat] =
-            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
-                  D_00331EA8[rider].StatScale[stat]);
+        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
+        ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
         return 1;
     }
     return 0;
@@ -720,7 +718,7 @@ int tAIUnknownTable::func_00164398(int id, int stat)
 
 INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 int tAIUnknownTable::func_001644E8(int id, int stat)
 {
     int index = func_00166550(id);
@@ -729,11 +727,10 @@ int tAIUnknownTable::func_001644E8(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Unknown18->Stats[stat]--;
         int rider = Slots[index].Unknown14->Unknown00;
-        Slots[index].Unknown18->ScaledPoints =
-            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
-        Slots[index].Unknown18->ScaledStats[stat] =
-            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
-                  D_00331EA8[rider].StatScale[stat]);
+        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
+        ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
         return 1;
     }
     return 0;
@@ -1177,20 +1174,18 @@ void tAIUnknownTable::func_00165400(int id)
 
 INCLUDE_ASM("main/gamedata", func_00165468__15tAIUnknownTableP19tAIUnknownTableSlotP10tBoardInfoP10tRiderStat);
 #ifdef SKIP_ASM
-// 90.1%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats)
 {
     int index = func_00166550(slot->Id);
     tAIUnknownSlotExtra* extra = slot->Unknown18;
-    int* base = MaxStats[index];
     for (int i = 0; i < 4; i++) {
         int bonus = static_cast<int>(board->Bonuses[i] * 0.1f);
         stats[i].Unknown00 = MinStats[index][i];
         stats[i].Unknown04 = extra->Stats[i];
         stats[i].BoardBonus = bonus;
-        stats[i].Total = base[i] + stats[i].BoardBonus;
+        stats[i].Total = MaxStats[index][i] + stats[i].BoardBonus;
         if (D_003352AC) {
-            stats[i].Unknown04 = base[i];
+            stats[i].Unknown04 = MaxStats[index][i];
         }
     }
 }
@@ -1626,37 +1621,35 @@ int tAIUnknownTable::func_00166598(int index)
 
 INCLUDE_ASM("main/gamedata", func_00166600__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-// 81.9%, see doc/problematic_functions.md
 // Gives a rider's saved record its starting values.
 void tAIUnknownTable::func_00166600(int index)
 {
-    int i;
     func_00165660(&D_00331EA8[index], &Options.Records[index]);
     tAIUnknownSlotExtra* extra = &Options.Unknown00F8[index];
-    for (i = 0; i < 13; i++) {
+    for (int i = 0; i < 13; i++) {
         extra->Unknown24[i].C = 0;
         extra->Unknown24[i].D = 0;
         extra->Unknown24[i].B = 3;
         extra->Unknown24[i].A = 3;
     }
-    extra->Unknown24[0].D = 1;
     extra->Unknown24[0].C = 1;
+    extra->Unknown24[0].D = 1;
     extra->Unknown04 = 0;
     extra->Unknown08 = 0;
     extra->ScaledPoints = 0;
     extra->Unknown58 = 0;
     extra->Unknown5C = 0;
-    for (i = 0; i < 12; i++) {
-        if (D_00332148[index][i].Unknown0C == 0) {
+    for (int i = 0; i < 12; i++) {
+        if (riderBoard(index, i).Unknown0C == 0) {
             extra->Unknown58 |= 1 << i;
         }
     }
     extra->Unknown5C = 1;
     func_0016B298(extra->ScaledStats, D_00331EA8[index].Unknown0C);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         extra->Stats[i] = static_cast<int>(extra->ScaledStats[i] * 0.4f + 0.5f);
     }
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < 12; i++) {
         extra->Values[i].Unknown00 = 0;
         extra->Values[i].Unknown04 = D_003352B4->func_00167DA0(i, index);
     }

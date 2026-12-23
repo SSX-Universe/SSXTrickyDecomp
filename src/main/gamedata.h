@@ -102,7 +102,7 @@ public:
     /* 0xE0 */ tAIUnknownCoursePart C;
 };
 
-// A byte per index in the table a slot's pointer at 0x18 leads to.
+// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: func_00166600 only matches with them.
 class tAIUnknownExtraEntry {
 public:
     /* 0x0 */ unsigned int A : 8;
