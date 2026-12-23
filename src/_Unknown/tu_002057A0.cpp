@@ -5,8 +5,10 @@
 #include "bx/appman.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
+#include "render/bxps2tex.h"
 #include "render/charmodel.h"
 #include "render/ps2graphicsman.h"
+#include "_Unknown/tu_001C7E90.h"
 #include "_Unknown/tu_00203E98.h"
 
 #include <string.h>
@@ -569,6 +571,26 @@ void cAIUnknown79C::func_00207E50(int index)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00207F18__13cAIUnknown79CP13cPlayerShadowRC5tARGBT2);
+#ifdef SKIP_ASM
+// Draws the model's shadow: sends the shadow texture's projection for the bones, then the shadow in the second colour.
+void cAIUnknown79C::func_00207F18(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2)
+{
+    if (Unknown3F20) {
+        t4Matrix projection = shadow->mTUVProjMat;
+        t4Vector scale = shadow->mTUVScale;
+        t4Vector translation = shadow->mTUVTrans;
+        D_00337C58->Unknown724->func_001DFE30(0x19, reinterpret_cast<int>(Unknown3D80),
+                                              reinterpret_cast<const unsigned long*>(&projection),
+                                              reinterpret_cast<const unsigned long*>(&scale),
+                                              reinterpret_cast<const unsigned long*>(&translation));
+        int same = 0;
+        if (colour.R == colour2.R) {
+            same = 1;
+        }
+        D_00337C58->Unknown724->func_001DFF88(same, 0, this, colour2);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00208010__13cAIUnknown79Ci);
 #ifdef SKIP_ASM
