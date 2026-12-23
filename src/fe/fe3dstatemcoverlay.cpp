@@ -241,9 +241,12 @@ void cFEStateMCOverlay::func_00276460()
 }
 #endif
 
-void func_00290DD8()
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002717E8__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002717E8()
 {
 }
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3B00__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -482,9 +485,12 @@ int cFEStateMCOverlay::callbackWriteUpdate(int)
 }
 #endif
 
-void func_002914A0()
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AE0__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D3AE0()
 {
 }
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackWriteEnd__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -1084,9 +1090,12 @@ void cFEStateMCOverlay::func_002930A8()
 }
 #endif
 
-void func_00293118()
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002759A0__17cFEStateMCOverlayP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002759A0(cFE3DWidget* widget)
 {
 }
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00274DF0__17cFEStateMCOverlayP10cFE3DState);
 #ifdef SKIP_ASM
@@ -1099,13 +1108,19 @@ void cFEStateMCOverlay::func_00274DF0(cFE3DState* other)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", _GLOBAL_$I$__17cFEStateMCOverlayii);
 
-void func_00293210()
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A90__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D3A90()
 {
 }
+#endif
 
-void func_00293218()
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A88__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D3A88()
 {
 }
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293220__17cFEStateMCOverlay);
 #ifdef SKIP_ASM

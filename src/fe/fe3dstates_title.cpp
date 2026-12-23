@@ -267,16 +267,15 @@ void cFE3DStateDVDContent::func_00297FA0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
+// 89.7%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00298368()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = spacing;
+    list->Unknown15C = D_00348030;
     int texts[] = { 0xDDB, 0xDDC };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)

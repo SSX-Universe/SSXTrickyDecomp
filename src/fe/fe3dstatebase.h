@@ -25,16 +25,16 @@ public:
     virtual void func_00274BE0();
     virtual void func_00274C78();
     virtual cFE3DState* func_002764A0() { return 0; }
-    virtual void func_00276460();
+    virtual void func_00276460() {}
     virtual void func_002717E8();
     virtual int func_00276430() { return 0xF; }
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00274F18();
     virtual void func_00275148();
-    virtual void func_00276428();
-    virtual void func_00276420();
-    virtual void func_00276418();
+    virtual void func_00276428() {}
+    virtual void func_00276420() {}
+    virtual void func_00276418() {}
     virtual void func_00275888(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002763B0(const int* message) {}

@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00268940.h"
+#include "fe/fe3dstate.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
