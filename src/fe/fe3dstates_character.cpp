@@ -54,7 +54,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelec
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__25cFE3DStateCharacterSelectP10cFE3DState);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_00274DF0(cFE3DState* other)
 {
     func_00276D78();
@@ -81,6 +80,7 @@ void cFE3DStateCharacterSelect::func_00274DF0(cFE3DState* other)
         for (int i = 0; i < 12; i++) {
             scene->Unknown20[i]->func_00267B18(Unknown2E);
         }
+        scene->getCharacter(player);
     }
     for (int i = 0; i < 12; i++) {
         if (D_00337C58->Unknown734->func_00265AF8() && i == selected) {
@@ -121,7 +121,7 @@ void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
         D_0032B390.func_001635B8(player, -1, character);
         int id = *D_0032B390.func_00164318(player);
         tRiderStat stats[4];
-        D_0032B390.func_001646B0(id, scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267E38(), stats);
+        D_0032B390.func_001646B0(id, scene->getCharacter(player)->func_00267E38(), stats);
         for (int i = 0; i < 4; i++) {
             UnknownC8[i]->func_002B3860(stats[i].Total * 5.0f);
             UnknownC8[i]->func_002B3970(stats[i].Total);
@@ -276,7 +276,6 @@ void cFE3DStateCharacterSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 {
     for (int i = 0; i < 2; i++) {
@@ -292,7 +291,7 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
     cFE3D* scene = D_00337C58->Unknown734;
     int player = Unknown2E;
     scene->func_00265C10(player, widget->ID);
-    scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_002661E8(1);
+    scene->getCharacter(player)->func_002661E8(1);
     scene->Unknown50->func_0026B8A8(widget->ID);
     func_002749F0();
 }
@@ -541,7 +540,7 @@ void cFE3DStateCharacterAccept::func_00274EC0(cFE3DState* other)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
+    scene->getCharacter(index)->func_00266190(*value);
     scene->UnknownA4->unknownSlot10(0);
     cFE3DState::func_00274EC0(other);
 }
@@ -562,8 +561,10 @@ INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterAccep
 void cFE3DStateCharacterAccept::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
-    D_0032B390.func_00164318(Unknown2E);
-    if (scene->Unknown04 - 1 == Unknown2E) {
+    int player = Unknown2E;
+    D_0032B390.func_00164318(player);
+    scene->getCharacter(player);
+    if (Unknown2E == scene->Unknown04 - 1) {
         D_0032B390.func_001637F8();
         D_0032B390.func_00161A98();
     }
@@ -2360,7 +2361,7 @@ void cFE3DStateCustomBoard::func_00275888(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C20(Unknown54);
+    scene->getCharacter(player)->func_00267C20(Unknown54);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -2383,7 +2384,7 @@ void cFE3DStateCustomBoard::func_002759A0(cFE3DWidget* widget)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
+    scene->getCharacter(index)->func_00266190(*value);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -2396,7 +2397,7 @@ void cFE3DStateCustomBoard::func_0028D668(cFE3DWidget* widget)
     int board = widget->ID;
     int character = *D_0032B390.func_00164318(player);
     cFE3D* scene = D_00337C58->Unknown734;
-    scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C20(board);
+    scene->getCharacter(player)->func_00267C20(board);
     if (widget->Unknown0A8) {
         tRiderStat stats[4];
         D_0032B390.func_001646B0(character, board, stats);
@@ -2445,7 +2446,7 @@ void cFE3DStateCustomBody::func_00276460()
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    cFE3DCharacter* character = scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
+    cFE3DCharacter* character = scene->getCharacter(player);
     func_00274208(105.0f, 0xB6, 0x200A);
     cFE3DMenu* menu = Unknown3C;
     for (int i = 0; i < 7; i++) {
@@ -2472,7 +2473,7 @@ void cFE3DStateCustomBody::func_00274DF0(cFE3DState* other)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    cFE3DCharacter* character = scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
+    cFE3DCharacter* character = scene->getCharacter(player);
     Unknown3C->unknownSlot43(character->func_00267E30());
     func_0028DE90(Unknown3C->Unknown140);
     D_00337C58->Unknown734->Unknown50->func_0026BCB8(0);
@@ -2496,7 +2497,7 @@ void cFE3DStateCustomBody::func_00275888(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C48(Unknown54);
+    scene->getCharacter(player)->func_00267C48(Unknown54);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -2510,7 +2511,7 @@ void cFE3DStateCustomBody::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
         int player = Unknown2E;
         cFE3D* scene = D_00337C58->Unknown734;
         D_0032B390.func_00164318(player);
-        scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C48(next->ID);
+        scene->getCharacter(player)->func_00267C48(next->ID);
     }
     func_0028DE90(next);
 }
@@ -2523,7 +2524,7 @@ void cFE3DStateCustomBody::func_002759A0(cFE3DWidget* widget)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
+    scene->getCharacter(index)->func_00266190(*value);
     cFE3DState::func_00275888(widget);
 }
 #endif

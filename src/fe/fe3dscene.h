@@ -227,6 +227,9 @@ public:
     int func_00265BF0();
     void func_00265BF8(int value);
     char func_00265C00(int index);
+    // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
+    // "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens).
+    cFE3DCharacter* getCharacter(int player) { return Unknown20[(Unknown7C + player)->Unknown1 % 12]; }
     // Inlined in cFE3DStateCharacterSelect::func_002759A0; the copy at 0x00265C10 comes from the .cpp.
     void func_00265C10(int index, char value)
     {
