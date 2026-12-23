@@ -853,11 +853,11 @@ public:
     /* 0x870 */ cLessonRiderLink* Unknown870;
 };
 
-// Wipe-out recovery control (0x3D4 bytes, a vtable pointer at 4 and twelve slots).
-class cWipeOutRecoverControl {
+// The asynchronous rider loader (RTTI name; 0x3D4 bytes, a vtable pointer at 4 and twelve slots).
+class cAsyncBdrLoad {
 public:
-    cWipeOutRecoverControl();
-    ~cWipeOutRecoverControl();
+    cAsyncBdrLoad();
+    ~cAsyncBdrLoad();
 
     /* 0x00 */ char Unknown00[0x3D4];
 };
@@ -921,7 +921,7 @@ public:
     /* 0xE4 */ int UnknownE4[6];
     /* 0xFC */ cAsyncBigFile AsyncFile0;
     /* 0x110 */ cAsyncBigFile AsyncFile1;
-    /* 0x124 */ cWipeOutRecoverControl RecoverControl;
+    /* 0x124 */ cAsyncBdrLoad RecoverControl;
     /* 0x4F8 */ int Unknown4F8;
     /* 0x4FC */ int Unknown4FC;
     /* 0x500 */ int Unknown500;
