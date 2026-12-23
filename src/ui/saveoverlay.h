@@ -59,7 +59,8 @@ class cPauseMenuOverlay;
 
 // Descriptive name: a line of a pause menu page. Size 0x18.
 struct tPauseMenuEntry {
-    void Set(int id, int value, int count, int flag, const unsigned short* text) // only ever inlined: the name isn't known
+    // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
+    void Set(int id, int value, int count, int flag, const unsigned short* text)
     {
         Unknown00 = id;
         Unknown0C = count;

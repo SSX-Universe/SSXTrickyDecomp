@@ -30,7 +30,8 @@ extern float D_00338550[17];
 
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
-    void Set(int value, const unsigned short* text) // only ever inlined: the name isn't known
+    // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
+    void Set(int value, const unsigned short* text)
     {
         Unknown00 = value;
         Unknown04 = text;
