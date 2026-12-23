@@ -106,6 +106,16 @@ char* func_0017CDB8(char* dest, const unsigned short* src, int size)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CE00__FPUsPCUs);
+#ifdef SKIP_ASM
+// Appends a 16-bit string. void: our compiler makes the last call a jump only if there is no result.
+void func_0017CE00(unsigned short* dest, const unsigned short* src)
+{
+    while (*dest) {
+        dest++;
+    }
+    func_0017CC80(dest, src);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CE38__FPUsPCUse);
 #ifdef SKIP_ASM

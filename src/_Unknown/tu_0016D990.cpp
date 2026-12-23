@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
+#include "camera/camera.h"
 
 INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCc);
 #ifdef SKIP_ASM

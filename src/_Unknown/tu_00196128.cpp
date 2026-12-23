@@ -9,7 +9,7 @@ int func_002FD260(const char* text); // strlen
 int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 
 // Adds src to the end of dest (a 16-bit strcat).
-unsigned short* func_0017CE00(unsigned short* dest, const unsigned short* src);
+void func_0017CE00(unsigned short* dest, const unsigned short* src);
 // A space.
 extern const unsigned short D_00337E58[];
 
