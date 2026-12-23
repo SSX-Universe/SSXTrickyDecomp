@@ -619,7 +619,7 @@ void cAnimComboNode::func_00199258()
         i = 0;
         for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
             if (mesh->Unknown10) {
-                Frames[i].func_001CB658(ComboXform[i]);
+                Frames[i].transform(ComboXform[i]);
                 i++;
             }
         }

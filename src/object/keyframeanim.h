@@ -83,7 +83,7 @@ class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame() { init(); }
     cMeshAnimFrame(const tAnimRecord* record, float time);
-    void func_001CB658(const t4Matrix& matrix);
+    void transform(const t4Matrix& matrix); // PSP name
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);
     virtual ~cMeshAnimFrame();

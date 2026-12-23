@@ -148,7 +148,14 @@ void cMeshAnimFrame::update(float time)
 }
 #endif
 
-INCLUDE_ASM("object/keyframeanim", func_001CB658__14cMeshAnimFrameRC8t4Matrix);
+INCLUDE_ASM("object/keyframeanim", transform__14cMeshAnimFrameRC8t4Matrix);
+#ifdef SKIP_ASM
+// Turns and moves the frame matrix by another.
+void cMeshAnimFrame::transform(const t4Matrix& matrix)
+{
+    FrameMatrix = FrameMatrix * matrix;
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFramePC11tAnimRecordf);
 #ifdef SKIP_ASM
