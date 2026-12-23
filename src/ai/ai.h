@@ -314,6 +314,7 @@ public:
 class cBxCamera {
 public:
     cBxCamera();
+    cBoarder* func_00174008(); // the rider it follows
     virtual ~cBxCamera();
     virtual void func_00177078();
     void func_00173C50(cBoarder* rider);

@@ -5,6 +5,7 @@
 
 #include "bx/appman.h"
 #include "realmem.h"
+#include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "object/objunknown346488.h"
 #include "_Unknown/tu_001C7E90.h"
@@ -140,12 +141,10 @@ struct tAIUnknown3E8Entry {
     /* 0x00 */ float Unknown00; // from the count below: up to 1 at 60, up to 2 at 81, over 2 above
     /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ t4Vector Position; // above the rider's head
-    /* 0x20 */ char Unknown20[8];
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C;
-    /* 0x30 */ float Unknown30;
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ tBoarderRenderVector Unknown38;
+    /* 0x20 */ t2Vector Size;
+    /* 0x28 */ t2Vector Unknown28; // the texture coordinates of the corners
+    /* 0x30 */ t2Vector Unknown30;
+    /* 0x38 */ tARGB Colour;
     /* 0x48 */ int IsShown;
     /* 0x4C */ int Unknown4C; // the attack last made on the player
     /* 0x50 */ int Unknown50; // whether the pulse for an attack runs
@@ -160,13 +159,39 @@ struct tAIUnknown3E8Entry {
     /* 0x74 */ char Unknown74[0xC];
 };
 
+// Descriptive name: a colour part of the way between two others.
+static inline t4Vector blend(const t4Vector& a, const t4Vector& b, float amount)
+{
+    return a + amount * (b - a);
+}
+
 // The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
 class cAIUnknown3E8 {
 public:
     cAIUnknown3E8();
     void func_001343D0(cBoarder* boarder);
+    void func_00134830();
 
-    /* 0x000 */ t4vect Unknown000[4];
+    // Descriptive name: the colour of an attack's row.
+    void getAttackColour(int attack, t4Vector& colour) const
+    {
+        switch (attack) {
+        case 2:
+            colour = Unknown030;
+            break;
+        case 1:
+            colour = Unknown010;
+            break;
+        case 0:
+        default:
+            colour = Unknown000;
+            break;
+        }
+    }
+    /* 0x000 */ t4Vector Unknown000; // four colours, alpha first
+    /* 0x010 */ t4Vector Unknown010;
+    /* 0x020 */ t4Vector Unknown020;
+    /* 0x030 */ t4Vector Unknown030;
     /* 0x040 */ int Unknown040;
     /* 0x044 */ char Unknown044[0xC];
     /* 0x050 */ tAIUnknown3E8Entry Unknown050[2];
@@ -419,19 +444,19 @@ INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
 #ifdef SKIP_ASM
 cAIUnknown3E8::cAIUnknown3E8()
 {
-    Unknown000[0] = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
-    Unknown000[1] = t4Vector(0.33327362f, 1.99f, 1.99f, 0.0f);
-    Unknown000[2] = t4Vector(0.33327362f, 1.99f, 1.0f, 0.0f);
-    Unknown000[3] = t4Vector(0.33327362f, 1.99f, 0.0f, 0.0f);
+    Unknown000 = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
+    Unknown010 = t4Vector(0.33327362f, 1.99f, 1.99f, 0.0f);
+    Unknown020 = t4Vector(0.33327362f, 1.99f, 1.0f, 0.0f);
+    Unknown030 = t4Vector(0.33327362f, 1.99f, 0.0f, 0.0f);
     Unknown040 = 1;
     for (int i = 0; i < 2; i++) {
         Unknown050[i].Unknown00 = 0;
         Unknown050[i].IsShown = 0;
-        Unknown050[i].Unknown38 = tBoarderRenderVector(1.0f, 1.0f, 1.0f, 1.0f);
-        Unknown050[i].Unknown28 = 0.0f;
-        Unknown050[i].Unknown2C = 1.0f;
-        Unknown050[i].Unknown30 = 1.0f;
-        Unknown050[i].Unknown34 = 0;
+        Unknown050[i].Colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        Unknown050[i].Unknown28.Vector.X = 0.0f;
+        Unknown050[i].Unknown28.Vector.Y = 1.0f;
+        Unknown050[i].Unknown30.Vector.X = 1.0f;
+        Unknown050[i].Unknown30.Vector.Y = 0.0f;
         Unknown050[i].Unknown58 = 0;
         Unknown050[i].Unknown5C = 0;
         Unknown050[i].Unknown60 = 0;
@@ -539,7 +564,112 @@ void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00134830);
+INCLUDE_ASM("ai/boarderrender", func_00134830__13cAIUnknown3E8);
+#ifdef SKIP_ASM
+// 93.4%, see doc/problematic_functions.md
+// Draws the display above the rider for the player whose view this is.
+void cAIUnknown3E8::func_00134830()
+{
+    tGameView* gameView = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView];
+    cBoarder* viewer = gameView->Unknown10->func_00174008();
+    int i = 1;
+    if (viewer->Unknown460 == D_0032B390.func_00166598(0)) {
+        i = 0;
+    }
+    if (!Unknown050[i].IsShown || (!Unknown050[i].Unknown6C && !Unknown050[i].Unknown5C)) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    t4Matrix view = graphics->GetView();
+    t4Vector position = view * Unknown050[i].Position;
+    if (position.Vector.Z <= 0.0f || position.Vector.Z >= 3700.0784f) {
+        return;
+    }
+
+    t2Vector scale(1.0f, 1.0f);
+    t4Vector colour(1.0f, 1.0f, 1.0f, 1.0f);
+    if (Unknown050[i].Unknown5C) {
+        float amount = Unknown050[i].Unknown60;
+        float fade = amount < 0.1f ? amount / 0.1f : 1.0f - (amount - 0.1f) / 0.9f;
+        if (!Unknown050[i].Unknown6C) {
+            float level = Unknown050[i].Unknown00;
+            if (level < 1.0f) {
+                colour = blend(Unknown000, Unknown010, level);
+            } else if (level < 2.0f) {
+                colour = blend(Unknown010, Unknown020, level - 1.0f);
+            } else {
+                colour = blend(Unknown020, Unknown030, level - 2.0f);
+            }
+            colour.Vector.X = fade * 0.77786f;
+        } else {
+            t4Vector from;
+            getAttackColour(Unknown050[i].Unknown70, from);
+            t4Vector to;
+            float level = Unknown050[i].Unknown00;
+            if (level < 1.0f) {
+                to = blend(Unknown000, Unknown010, level);
+            } else if (level < 2.0f) {
+                to = blend(Unknown010, Unknown020, level - 1.0f);
+            } else {
+                to = blend(Unknown020, Unknown030, level - 2.0f);
+            }
+            colour = blend(from, to, fade);
+            scale.Vector.Y = scale.Vector.X = fade * (1.3f - 1.0f) + 1.0f;
+            colour.Vector.X += fade * (0.77786f - colour.Vector.X);
+        }
+    } else if (Unknown050[i].Unknown50) {
+        getAttackColour(Unknown050[i].Unknown70, colour);
+        float time = Unknown050[i].Unknown54;
+        if (time < 1.0f / 3.0f) {
+            time = time * 3.0f;
+            scale.Vector.X = time * (0.2f - 0.2f) + 0.2f;
+            scale.Vector.Y = time * (1.401849f - 0.3f) + 0.3f;
+        } else if (time < 2.0f / 3.0f) {
+            time = (time - 1.0f / 3.0f) * 3.0f;
+            scale.Vector.X = time * (1.5982834f - 0.2f) + 0.2f;
+            scale.Vector.Y = time * (0.4342727f - 1.401849f) + 1.401849f;
+        } else {
+            time = (time - 2.0f / 3.0f) * 3.0f;
+            scale.Vector.X = time * (1.0f - 1.5982834f) + 1.5982834f;
+            scale.Vector.Y = time * (1.0f - 0.4342727f) + 0.4342727f;
+        }
+        Unknown050[i].Unknown68 = 0.0f;
+    } else {
+        getAttackColour(Unknown050[i].Unknown70, colour);
+        scale.Vector.Y = scale.Vector.X = Unknown050[i].Unknown68 * (1.3408505f - 1.0f) + 1.0f;
+        colour.Vector.X += Unknown050[i].Unknown68 * (0.77786f - colour.Vector.X);
+    }
+    tAIUnknown3E8Entry& entry = Unknown050[i];
+    entry.Colour.A = colour.Vector.X;
+    entry.Colour.R = colour.Vector.Y;
+    entry.Colour.G = colour.Vector.Z;
+    entry.Colour.B = colour.Vector.W;
+
+    graphics->func_001E9698();
+    graphics->func_001E9478(0, 2, 0.01f);
+    graphics->func_001E93E8(2, 0);
+    graphics->SetTexture(D_00337C58->Unknown30->Textures[37], 0);
+    float size;
+    if (position.Vector.Z <= 500.0f) {
+        size = position.Vector.Z / 500.0f;
+        size *= 33.20431f;
+    } else if (position.Vector.Z >= 3000.0f) {
+        size = position.Vector.Z / 3000.0f;
+        size *= 33.20431f;
+    } else {
+        size = 33.20431f;
+    }
+    entry.Size.Vector.X = entry.Size.Vector.Y = size;
+    Unknown050[i].Size.Vector.X *= scale.Vector.X;
+    Unknown050[i].Size.Vector.Y *= scale.Vector.Y;
+    if (position.Vector.Z > 2777.4009f) {
+        Unknown050[i].Colour.A *= 1.0f - (position.Vector.Z - 2777.4009f) / (3700.0784f - 2777.4009f);
+    }
+    graphics->DrawSprite(Unknown050[i].Position, Unknown050[i].Size, Unknown050[i].Unknown28, Unknown050[i].Unknown30,
+                         Unknown050[i].Colour);
+    graphics->func_001E9670();
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_001350C0__13cAIUnknown3E0P8cBoarder);
 #ifdef SKIP_ASM
