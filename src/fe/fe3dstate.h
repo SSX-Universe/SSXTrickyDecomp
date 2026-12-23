@@ -163,6 +163,8 @@ public:
     virtual void unknownSlot36(t3Vector* min, t3Vector* max);
     virtual void unknownSlot39();
 
+    void func_002762E0(cListNode* node) { List.addToEnd(node); }
+
     /* 0x110 */ cList List;
 };
 
