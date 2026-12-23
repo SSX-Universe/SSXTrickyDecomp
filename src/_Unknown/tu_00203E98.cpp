@@ -231,6 +231,7 @@ tUnknown204638* func_00204638(tUnknown204638* packet, float scale)
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
         for (int i = 0; i < total; i++) {
+            // empty in retail too
         }
         quads = total * 4 / 16;
         offset = (total * 4 & 15) ? quads * 16 + 0x40 : quads * 16 + 0x30;
@@ -374,6 +375,7 @@ tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
         size = static_cast<int>(value) & 0xFFFF;
         tag++;
         for (int j = 0; j < total; j++) {
+            // empty in retail too
         }
         tag += size;
     }

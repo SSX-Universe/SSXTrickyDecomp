@@ -260,10 +260,9 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot37__10cFE3DWListP8t4Vector);
 void cFE3DWList::unknownSlot37(t4Vector* out)
 {
     out->Vector.X = 0;
-    int kind = Unknown190;
     out->Vector.Y = 0;
     out->Vector.Z = 0;
-    switch (kind) {
+    switch (Unknown190) {
     case 2: {
         cFE3DWidget* widget = Unknown140;
         t4Vector size(0, 0, 0, 0);

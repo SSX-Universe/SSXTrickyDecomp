@@ -13,10 +13,10 @@ void cTerrainObjNode::func_0017DF00()
     const cAIUnknownView* view = &game->Views[game->CurrentView].View;
     float value = 30000.0f;
     if (game != 0 || game->Unknown2C != 0) {
-        if (game->Unknown298 < 2) {
-            value = game->Unknown2C->Unknown60;
-        } else {
+        if (game->Unknown298 >= 2) {
             value = game->Unknown2C->Unknown64;
+        } else {
+            value = game->Unknown2C->Unknown60;
         }
     }
     func_00260278(&D_00346488, view, static_cast<int>(value - 1.0f) / 10000 + 1);
