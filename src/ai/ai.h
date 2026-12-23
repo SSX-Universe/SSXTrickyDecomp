@@ -330,7 +330,7 @@ public:
     int func_00175E50();
     void func_00173A88();
     void func_00173A98();
-    const tCamShot& func_00173C18(); // the one at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    const tCamShot& func_00173C18(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     int func_00173E08(); // 0 to 3 from Unknown428
     void func_00173E70(int back);
     void func_00173C50(cBoarder* rider);

@@ -11,6 +11,7 @@
 #include "camera/camcontrol.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
+#include "math/matrix3.h"
 #include "main/lessonman.h"
 #include "object/objnodes.h"
 #include "render/font.h"
@@ -49,6 +50,7 @@ void func_001458E0();
 int func_002CDFD8();
 void func_0025EDF0(cObjUnknown346488* obj, int course);
 void func_00145AE8();
+t3Vector func_00102F80(const t3Vector& v, float scale);
 void func_001C72E8(cAIUnknown730* game);
 void func_0025F498(cObjUnknown346488* obj, int arg);
 
@@ -103,23 +105,13 @@ cAIUnknown730::cAIUnknown730()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", Init__13cAIUnknown730);
 #ifdef SKIP_ASM
-// Descriptive name: toUpper, for the library call SSX 3's cBXString::makeUpper makes (toupper). Inline in retail, as in
-// realcore/file/ps2/cdvd.
-static inline char toUpper(char c)
-{
-    if (c >= 'a' && c <= 'z') {
-        return c - 0x20;
-    }
-    return c;
-}
-
 // The blocks of the fixed-size allocator for the game's memory.
 static const tBlockPoolDesc blockPools[12] = {
     {10, 0x20}, {200, 0x30}, {100, 0x40}, {100, 0x80}, {100, 0x100}, {100, 0x200},
     {192, 0x400}, {60, 0x580}, {40, 0x800}, {1, 0x1000}, {1, 0x2000}, {1, 0x4000},
 };
 
-// 98.4%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cAIUnknown730::Init()
 {
@@ -167,7 +159,8 @@ void cAIUnknown730::Init()
     Unknown28 = new ("WorldConf", 0x80000000) cAIUnknown28;
     Unknown28->func_00257DC0();
     Unknown2C = &Unknown28->Configs[bracket(0, D_0032B390.Roster.Unknown31C, 12)];
-    Unknown5C = tRGB(Unknown2C->Unknown48[0] / 255.0f, Unknown2C->Unknown48[1] / 255.0f, Unknown2C->Unknown48[2] / 255.0f);
+    Unknown5C = tRGB(Unknown2C->Unknown48[0] / 255.0f, Unknown2C->Unknown48[1] / 255.0f,
+                     Unknown2C->Unknown48[2] / 255.0f);
     func_00115DB8(Unknown14);
     Unknown1C->func_001108F0();
     Unknown29C = 0;
@@ -205,7 +198,8 @@ void cAIUnknown730::Init()
     char name[0x40];
     libc__strcpy_newlib_(name, func_00186350(&D_00337C58->Unknown64, Unknown10));
     for (int i = 0; name[i]; i++) {
-        name[i] = toUpper(name[i]);
+        int c = name[i]; // to upper case
+        name[i] = static_cast<unsigned int>(c - 'a') < 26 ? c - 0x20 : c;
     }
     D_00343050->func_00224CF8(name);
     func_00154580();
@@ -389,7 +383,88 @@ void cAIUnknown730::func_0017F328()
 }
 #endif
 
+#ifdef SKIP_ASM
+// The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
+static inline t3vect operator!(const t3vect& v)
+{
+    float length = ~v;
+    if (length != 0.0f) {
+        return v / length;
+    }
+    return v;
+}
+
+// The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto, which divides by onto's
+// length). Written in place it changes the stack layout: 781 of the 808 instructions then differ.
+static inline t3Vector projectedOnto(const t3Vector& v, const t3Vector& onto)
+{
+    return func_00102F80(onto, v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
+}
+
+// SSX 3's t4Matrix constructor: the arguments fill the matrix a column at a time.
+static inline void setMatrix(t4Matrix& m, float m00, float m10, float m20, float m30, float m01, float m11, float m21,
+                             float m31, float m02, float m12, float m22, float m32, float m03, float m13, float m23,
+                             float m33)
+{
+    m.Rows[0].Vector.X = m00;
+    m.Rows[1].Vector.X = m10;
+    m.Rows[2].Vector.X = m20;
+    m.Rows[3].Vector.X = m30;
+    m.Rows[0].Vector.Y = m01;
+    m.Rows[1].Vector.Y = m11;
+    m.Rows[2].Vector.Y = m21;
+    m.Rows[3].Vector.Y = m31;
+    m.Rows[0].Vector.Z = m02;
+    m.Rows[1].Vector.Z = m12;
+    m.Rows[2].Vector.Z = m22;
+    m.Rows[3].Vector.Z = m32;
+    m.Rows[0].Vector.W = m03;
+    m.Rows[1].Vector.W = m13;
+    m.Rows[2].Vector.W = m23;
+    m.Rows[3].Vector.W = m33;
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F390__13cAIUnknown730);
+#ifdef SKIP_ASM
+// Fills in what each view draws with from its camera's shot: the place, the matrix into the camera's space and the
+// field of view.
+void cAIUnknown730::func_0017F390()
+{
+    for (int i = 0; i < Unknown298; i++) {
+        const tCamShot& shot = Views[i].Unknown10->func_00173C18();
+        t3Vector forward(0.0f, -1.0f, 0.0f);
+        t3Matrix rotation = t3Matrix::Identity;
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot.Unknown0C - 1.5707964f);
+        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot.Unknown10);
+        forward = rotation * forward;
+
+        t3Vector up(0.0f, 0.0f, 1.0f);
+        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), shot.Unknown14);
+        up = rotation * up;
+        up = up - projectedOnto(up, forward);
+        up = !up;
+        t3Vector right;
+        right = forward % up;
+
+        t3Vector position = shot.Unknown00;
+        t4Matrix basis;
+        setMatrix(basis, right.Vector.X, up.Vector.X, forward.Vector.X, 0.0f, right.Vector.Y, up.Vector.Y,
+                  forward.Vector.Y, 0.0f, right.Vector.Z, up.Vector.Z, forward.Vector.Z, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        t4Matrix translation;
+        setMatrix(translation, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+                  -position.Vector.X, -position.Vector.Y, -position.Vector.Z, 1.0f);
+        t4Matrix view = basis * translation;
+        t4Matrix& matrix = view;
+        matrix.transpose();
+        Views[i].View.Matrix = matrix;
+        Views[i].View.Unknown50 = bracket(0.054831136f, shot.Unknown18 * 0.5f, 1.3962634f);
+        Views[i].View.Position = t4Vector(shot.Unknown00, 1.0f);
+        Views[i].View.Unknown54 = shot.Unknown1C < 1.0f ? 1.0f : shot.Unknown1C;
+        Views[i].View.Unknown58 = shot.Unknown20;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180030__13cAIUnknown730);
 #ifdef SKIP_ASM

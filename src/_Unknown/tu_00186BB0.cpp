@@ -1,4 +1,5 @@
 #include "common.h"
+#include "math/eamath.h"
 #include "util/debugmenu.h"
 
 #ifdef SKIP_ASM
