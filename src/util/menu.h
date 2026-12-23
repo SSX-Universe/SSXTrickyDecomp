@@ -91,6 +91,10 @@ public:
     void activate(int active);
     int isLocked();
     void lock(int locked);
+    // Names from the SSX 3 decomp's cMenuItem.
+    cFont* getFont(); // inline, at the end of this file
+    int getID() { return ID; }
+    void setID(int id) { ID = id; }
     int getKey();
     bool func_00188B68(int key);
     int func_00188B88(int mask);
@@ -122,6 +126,8 @@ public:
     void checkFocus();
     int getFocus();
     cMenuItem* getFocusItem();
+    cFont* getFont(); // inline, at the end of this file
+    cMenuSys* getMenuSys() { return MenuSys; }
     void nextFocus();
     void prevFocus();
     // Names from the SSX 3 decomp's cMenu.
@@ -456,5 +462,8 @@ public:
     /* 0x34 */ int Active;
     /* 0x38 */ cFont* Font; // descriptive name
 };
+
+inline cFont* cMenuItem::getFont() { return Menu->MenuSys->Font; }
+inline cFont* cMenu::getFont() { return MenuSys->Font; }
 
 #endif /* UTIL_MENU_H */

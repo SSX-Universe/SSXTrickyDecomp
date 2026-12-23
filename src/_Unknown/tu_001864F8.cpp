@@ -7,11 +7,22 @@
 #include "main/loadmodules.h"
 #include "realmem.h"
 #include "sound/bxaudio.h"
+#include "string.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001864F8", __12cVideoModulePCci);
+#ifdef SKIP_ASM
+cVideoModule::cVideoModule(const char* name, int value)
+{
+    Player = 0;
+    libc__strcpy_newlib_(Unknown0C, name);
+    Unknown10C = value;
+    Unknown110 = 0;
+    Unknown04 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001864F8", _$_12cVideoModule);
 #ifdef SKIP_ASM
@@ -100,7 +111,7 @@ int cVideoModule::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$_$_12cVideoModule);
+INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$__12cVideoModulePCci);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot3__12cVideoModule);
 #ifdef SKIP_ASM

@@ -26,6 +26,8 @@ class cAIUnknown64 {
 public:
     cAIUnknown64();
     ~cAIUnknown64();
+    void func_00186348();
+    int func_00186380(const char* name);
     int func_00186268();
     char* func_00186368(int index);
     int func_001863F8(int value);

@@ -24,6 +24,9 @@
 #include "sound/bxaudio.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
+#include "realmem.h"
+#include "render/unknown337fe8.h"
+#include "ui/overlayrecord.h"
 
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
@@ -6365,16 +6368,70 @@ INCLUDE_ASM("ui/overlayman", _$_14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", __tf14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0250);
+INCLUDE_ASM("ui/overlayman", func_001C0250__11cOverlayMani);
+#ifdef SKIP_ASM
+void cOverlayMan::func_001C0250(int value)
+{
+    Unknown0C = value;
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001C0258);
+INCLUDE_ASM("ui/overlayman", func_001C0258__11cOverlayMan);
+#ifdef SKIP_ASM
+int cOverlayMan::func_001C0258()
+{
+    return Unknown0C;
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", __tf11cOverlayMan);
 
-INCLUDE_ASM("ui/overlayman", func_001C02B0);
+INCLUDE_ASM("ui/overlayman", func_001C02B0__FPvffiff);
+#ifdef SKIP_ASM
+// The same code as func_00155040.
+void func_001C02B0(void* record, float a, float b, int arg, float c, float d)
+{
+    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
+    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001C02C8);
+INCLUDE_ASM("ui/overlayman", func_001C02C8__FPvi);
+#ifdef SKIP_ASM
+// The deleting destructor of an object that has nothing else to destroy.
+void func_001C02C8(void* object, int flags)
+{
+    if (flags & 1) {
+        operator delete(object);
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001C02E8);
+INCLUDE_ASM("ui/overlayman", func_001C02E8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_001C02E8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001C0328);
+INCLUDE_ASM("ui/overlayman", func_001C0328__14cUnknown337FE8ffff);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_001C0328(float a, float r, float g, float b)
+{
+    Colour.A = a;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif

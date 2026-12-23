@@ -2,22 +2,82 @@
 #ifdef SKIP_ASM
 #pragma implementation "keyframeanim.h"
 #include "math/eamath.h"
+#include "ai/aiworld.h"
+#include "bx/bxobjnode.h"
 #include "object/keyframeanim.h"
+#include "realmem.h"
+#include "string.h"
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);
+#ifdef SKIP_ASM
+cAnimFrame::cAnimFrame(const tAnimRecord* record, float time)
+{
+    init();
+    setAnimRecord(record, time);
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecordf);
+#ifdef SKIP_ASM
+void cAnimFrame::setAnimRecord(const tAnimRecord* record, float time)
+{
+    AnimRecord = record;
+    Vals[0] = record->Unknown00[0];
+    Vals[1] = record->Unknown00[1];
+    Vals[2] = record->Unknown00[2];
+    Vals[3] = record->Unknown00[3] * (EA::Math::kPi / 180.0f);
+    Vals[4] = record->Unknown00[4] * (EA::Math::kPi / 180.0f);
+    Vals[5] = record->Unknown00[5] * (EA::Math::kPi / 180.0f);
+    update(time);
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", init__10cAnimFrame);
+#ifdef SKIP_ASM
+void cAnimFrame::init()
+{
+    MEM_fill(Seg, 0, sizeof(Seg));
+    MEM_fill(Vals, 0, sizeof(Vals));
+    AnimRecord = 0;
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Saves the segments and which animation it is, as an offset from the animation data.
+void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
+{
+    StateMarker = 0xDEADBEF2;
+    StateSize = 0x48;
+    data->write(reinterpret_cast<const char*>(this), 0x48);
+    int offset = reinterpret_cast<int>(AnimRecord) - D_00346488.Header->Unknown6C;
+    data->write(reinterpret_cast<const char*>(&offset), 4);
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", readFromReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(this), 0x48);
+    int offset;
+    data->read(reinterpret_cast<char*>(&offset), 4);
+    AnimRecord = reinterpret_cast<const tAnimRecord*>(D_00346488.Header->Unknown6C + offset);
+}
+#endif
 
-INCLUDE_ASM("object/keyframeanim", func_001CB278);
+INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFramePC11tAnimRecordf);
+#ifdef SKIP_ASM
+cMeshAnimFrame::cMeshAnimFrame(const tAnimRecord* record, float time) : cAnimFrame(record, time)
+{
+    FrameMatrix = t4Matrix::Identity;
+    AnimRecord = record;
+    update(time);
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
@@ -191,4 +251,20 @@ INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", __tf10cAnimFrame);
 
-INCLUDE_ASM("object/keyframeanim", func_001CBAF8);
+INCLUDE_ASM("object/keyframeanim", func_001CBAF8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_001CBAF8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

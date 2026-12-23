@@ -2833,4 +2833,20 @@ void tPS2DrawState::func_001C71B0()
 
 INCLUDE_ASM("render/bxps2tex", __tf13tPS2DrawState);
 
-INCLUDE_ASM("render/bxps2tex", func_001C7250);
+INCLUDE_ASM("render/bxps2tex", func_001C7250__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_001C7250(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

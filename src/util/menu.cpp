@@ -10,6 +10,7 @@
 #include "stdio.h"
 #include "fe/fe3dwidgets.h"
 #include "render/unknown337fe8.h"
+#include "realmem.h"
 
 // Draws a text at x, y and measures one (unnamed).
 
@@ -2089,22 +2090,56 @@ INCLUDE_ASM("util/menu", __tf13cBoolMenuItem);
 
 INCLUDE_ASM("util/menu", _$_13cBoolMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E720);
+INCLUDE_ASM("util/menu", getFont__9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E730);
+INCLUDE_ASM("util/menu", getFont__5cMenu);
 
-INCLUDE_ASM("util/menu", func_0018E740);
+INCLUDE_ASM("util/menu", getMenuSys__5cMenu);
 
 INCLUDE_ASM("util/menu", __tf5cMenu);
 
-INCLUDE_ASM("util/menu", func_0018E788);
+INCLUDE_ASM("util/menu", getID__9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E790);
+INCLUDE_ASM("util/menu", setID__9cMenuItemi);
 
 INCLUDE_ASM("util/menu", __tf9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E7D8);
+INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_0018E7D8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018E818);
+INCLUDE_ASM("util/menu", func_0018E818__14cUnknown337FE8ffff);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_0018E818(float a, float r, float g, float b)
+{
+    Colour.A = a;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018E830);
+INCLUDE_ASM("util/menu", func_0018E830__14cUnknown337FE8fff);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_0018E830(float r, float g, float b)
+{
+    Colour.A = 1.0f;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif

@@ -24,6 +24,9 @@ extern tCourseEntry D_003880C0[];
 class cCourseResolveUnknown {
 public:
     ~cCourseResolveUnknown();
+    void func_001859C0();
+    void func_00185A28();
+    void func_00185A78(int index);
     cCourseResolve* func_00185D50(int index);
     void* func_00185D68(int slot);
     int func_00185DC0();

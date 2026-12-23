@@ -11,6 +11,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "realmem.h"
 #endif
 
 #ifdef SKIP_ASM
@@ -24,6 +25,42 @@ bool cMCOverlayManager::mSaveInProgress = false;
 #endif
 
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
+#ifdef SKIP_ASM
+cMCOverlayManager::cMCOverlayManager()
+{
+    mFileType = 1;
+    mSave = false;
+    SetAction(1);
+    mState = 0;
+    mFileCursor = 0;
+    mProgress = 0;
+    mStackDepth = 0;
+    mDisplayWaitTicks = 0;
+    mDelete = false;
+    Unknown10 = 0;
+    Unknown14 = 0;
+    Unknown18 = 0;
+    Unknown1C = 0;
+    mSize = 0;
+    mLoadedSize = 0;
+    mSavedSize = 0;
+    mSaved = false;
+    mMaxFiles = 0;
+    mWrapItems = 0;
+    mFlash = 1.0f;
+    mFlashStep = 0.01667f;
+    Unknown218 = -1;
+    MEM_fill(mDevices, 0, sizeof(mDevices));
+    Unknown21C = 0;
+    mCurrCheckDevice = 0;
+    MEM_fill(mActiveTitleString, 0, 0x42);
+    mCheckAllowed = false;
+    mCheckDeviceTicks = 5;
+    mCheckCard = false;
+    mpMemCard = 0;
+    mSaveInProgress = false;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", _$_17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -2135,4 +2172,20 @@ int cMCOverlayManager::func_001D3B00()
 
 INCLUDE_ASM("main/memcard", __tf17cMCOverlayManager);
 
-INCLUDE_ASM("main/memcard", func_001D3B48);
+INCLUDE_ASM("main/memcard", func_001D3B48__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_001D3B48(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

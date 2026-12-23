@@ -4,6 +4,7 @@
 #include "filesys_internal.h"
 #include "object/objunknown346488.h"
 #include "stdio.h"
+#include "realmem.h"
 
 extern const char D_003A7B58[]; // ".pbd"
 int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
@@ -197,6 +198,38 @@ INCLUDE_ASM("util/courseresolve", _$_14cCourseResolve);
 // cCourseResolve has no destructor of its own: the compiler's stub jumps to cCourseResolve_PS2's.
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00186170);
+INCLUDE_ASM("util/courseresolve", func_00186170__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_00186170(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("util/courseresolve", func_001861B0);
+INCLUDE_ASM("util/courseresolve", func_001861B0__FPv);
+#ifdef SKIP_ASM
+// And again.
+void func_001861B0(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

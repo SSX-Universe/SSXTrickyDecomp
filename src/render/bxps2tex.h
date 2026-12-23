@@ -7,10 +7,11 @@
 void debug_printf(const char* format, ...);
 
 // A list of GS register writes being built: each entry is a 64-bit value followed by its register number. The code is
-// still asm in bx (0x001C0340 to 0x001C08B0); the class and function names are the SSX 3 decomp's stand-ins
+// in tu_001C03E8; the class and function names are the SSX 3 decomp's stand-ins
 // (render/bxps2ds.h), the members' are descriptive.
 struct cGSPacket {
     void setScissor(int x, int w, int y, int h); // SCISSOR_1 and SCISSOR_2
+    void texFlush(); // TEXFLUSH, so that the next texture is read again
     void setAlpha(int mode, unsigned char fix, int context); // ALPHA_1 or 2 from a blend mode
     void setClamp(int mode, int context); // CLAMP_1 or 2
     void setZBuffer(unsigned int page, unsigned int format, int mask, int context); // ZBUF_1 or 2; mask 1 stops depth writes

@@ -253,4 +253,20 @@ cExecutionMan::~cExecutionMan()
 
 INCLUDE_ASM("bx/ps2main", __tf13cExecutionMan);
 
-INCLUDE_ASM("bx/ps2main", func_00182CC8);
+INCLUDE_ASM("bx/ps2main", func_00182CC8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_00182CC8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

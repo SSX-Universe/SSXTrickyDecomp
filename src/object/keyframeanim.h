@@ -23,7 +23,7 @@ struct tChannelRecord {
 
 // An animation. Only the members used by decompiled code are declared.
 struct tAnimRecord {
-    /* 0x00 */ char Unknown00[0x18];
+    /* 0x00 */ float Unknown00[6]; // the first values of channels 0-5, the angles in degrees
     /* 0x18 */ int m_ChannelMask;
     /* 0x1C */ int m_NumChannels;
     /* 0x20 */ tChannelRecord** m_pChannels;
@@ -82,6 +82,7 @@ public:
 class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame() { init(); }
+    cMeshAnimFrame(const tAnimRecord* record, float time);
     void func_001CB658(const t4Matrix& matrix);
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);

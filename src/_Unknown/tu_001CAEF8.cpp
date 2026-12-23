@@ -4,6 +4,8 @@
 #include "filesys.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 
 // A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {
@@ -29,4 +31,4 @@ cUnknown1CAEF8::cUnknown1CAEF8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CAEF8", func_001CAFD0);
+INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cUnknown1CAEF8);

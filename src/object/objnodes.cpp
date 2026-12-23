@@ -96,6 +96,6 @@ cTerrainObjNode::~cTerrainObjNode()
 }
 #endif
 
-INCLUDE_ASM("object/objnodes", func_001C7E08);
+INCLUDE_ASM("object/objnodes", __15cTerrainObjNodei);
 
 INCLUDE_ASM("object/objnodes", __tf15cTerrainObjNode);

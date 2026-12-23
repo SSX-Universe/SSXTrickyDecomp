@@ -181,6 +181,8 @@ public:
     virtual void update();
     virtual void func_0017DF00();
 
+    void func_001C0250(int value);
+    int func_001C0258();
     void func_001A7758();
     bool func_001A77A8();
     bool func_001A77F8();

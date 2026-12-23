@@ -11,6 +11,7 @@
 #include "util/menu.h"
 #include <stdarg.h>
 #include <string.h>
+#include "ui/overlaycolours.h"
 
 int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies count characters
@@ -632,12 +633,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
 #endif
 
 INCLUDE_ASM("render/font", _GLOBAL_$I$linkFont__5cFontPCcii);
-#ifdef SKIP_ASM
-// Three colours nothing reads.
-const tRGB D_003CE2C8 = tRGB(1.0f, 0.0758f, 0.002f);
-const tRGB D_003CE2B8 = tRGB(1.0f, 0.4746f, 0.0f);
-const tRGB D_003CE2A8 = tRGB(1.0f, 0.9645f, 0.0f);
-#endif
+
 
 INCLUDE_ASM("render/font", func_0019E720__FPv);
 #ifdef SKIP_ASM

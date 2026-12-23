@@ -9,6 +9,11 @@
 #include "render/ps2graphicsman.h"
 #include "string.h"
 #include "ui/overlayman_callees.h"
+#include "realmem.h"
+#include "render/unknown337fe8.h"
+#include "ui/overlayrecord.h"
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
@@ -94,8 +99,18 @@ public:
 #endif
 
 INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D3BB0);
+#ifdef SKIP_ASM
+cUnknown1D3BB0::cUnknown1D3BB0()
+{
+}
+#endif
 
 INCLUDE_ASM("ui/mockupeditor", _$_14cUnknown1D3BB0);
+#ifdef SKIP_ASM
+cUnknown1D3BB0::~cUnknown1D3BB0()
+{
+}
+#endif
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
@@ -608,12 +623,51 @@ void cUnknown1D42F0::func_001D4DE8(int page)
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4F80);
+INCLUDE_ASM("ui/mockupeditor", _GLOBAL_$I$__14cUnknown1D3BB0);
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5028);
+INCLUDE_ASM("ui/mockupeditor", func_001D5028__14cUnknown337FE8RC5tARGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_001D5028(const tARGB& colour)
+{
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
+}
+#endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5040);
+INCLUDE_ASM("ui/mockupeditor", func_001D5040__FPvffiff);
+#ifdef SKIP_ASM
+// The same code as func_00155040.
+void func_001D5040(void* record, float a, float b, int arg, float c, float d)
+{
+    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
+    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+}
+#endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5058);
+INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_001D5058(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5098);
+INCLUDE_ASM("ui/mockupeditor", func_001D5098__14cUnknown337FE8ffff);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_001D5098(float a, float r, float g, float b)
+{
+    Colour.A = a;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif

@@ -8,9 +8,11 @@
 #include "ui/overlayman.h"
 #include "main/gamedata.h"
 #include "realmem.h"
+#include "render/bxps2tex.h"
 #include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "input/padcache.h"
+#include "render/unknown337fe8.h"
 #endif
 
 INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
@@ -404,11 +406,42 @@ INCLUDE_ASM("main/loadscreens", func_001844A0);
 
 INCLUDE_ASM("main/loadscreens", func_001844C8);
 
-INCLUDE_ASM("main/loadscreens", func_00184508);
+INCLUDE_ASM("main/loadscreens", func_00184508__FPvi);
+#ifdef SKIP_ASM
+// The deleting destructor of an object that has nothing else to destroy.
+void func_00184508(void* object, int flags)
+{
+    if (flags & 1) {
+        operator delete(object);
+    }
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00184528);
+INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_00184528(const tRGB& colour)
+{
+    func_00182040(colour.R, colour.G, colour.B);
+}
+#endif
 
-INCLUDE_ASM("main/loadscreens", func_00184538);
+INCLUDE_ASM("main/loadscreens", func_00184538__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_00184538(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadscreens", func_00184578__Fv);
 #ifdef SKIP_ASM
@@ -417,4 +450,14 @@ void func_00184578()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00184580);
+INCLUDE_ASM("main/loadscreens", func_00184580__FP5tARGBfff);
+#ifdef SKIP_ASM
+// Sets a colour with an alpha of 1.
+void func_00184580(tARGB* colour, float r, float g, float b)
+{
+    colour->A = 1.0f;
+    colour->R = r;
+    colour->G = g;
+    colour->B = b;
+}
+#endif
