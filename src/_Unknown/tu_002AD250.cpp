@@ -151,12 +151,6 @@ cFE3DState* cFE3DWidget::func_002AD7E0()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD7E8__11cFE3DWidgetffff);
-#ifdef SKIP_ASM
-void cFE3DWidget::func_002AD7E8(float x, float y, float z, float w)
-{
-    unknownSlot38(t4Vector(x, y, z, w));
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot38__11cFE3DWidgetRC8t4Vector);
 #ifdef SKIP_ASM

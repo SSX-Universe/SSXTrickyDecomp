@@ -98,7 +98,7 @@ public:
         }
     }
     cFE3DState* func_002AD7E0();
-    void func_002AD7E8(float x, float y, float z, float w);
+    void func_002AD7E8(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
     int func_002ADA38();
     int func_002ADA40();
     int func_002ADA48();
