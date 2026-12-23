@@ -50,7 +50,6 @@ extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
 void func_002B0F68(cFE3DWidget* widget, int id);
 class tAIUnknownTable;
-void func_001FF648(cAIUnknown72C* sound, const t3Vector& position, int a, float b, float c, float d);
 int func_002FD260(const char* text); // strlen
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.

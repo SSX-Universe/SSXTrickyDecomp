@@ -14,6 +14,7 @@
 #include "fe/fe3dtextentry.h"
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
+#include "render/ps2graphicsman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
@@ -441,13 +442,13 @@ void cFE3DState::func_00274878()
     switch (Unknown20) {
     case 1:
     {
-        t3Vector colour(1.0f, 1.0f, 1.0f);
+        tRGB colour(1.0f, 1.0f, 1.0f);
         func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.5f, 0.0f, 0.5f);
         break;
     }
     case 2:
     {
-        t3Vector colour(1.0f, 1.0f, 1.0f);
+        tRGB colour(1.0f, 1.0f, 1.0f);
         func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 1.5f);
         break;
     }
@@ -477,13 +478,13 @@ void cFE3DState::func_002749F0()
     switch (Unknown24) {
     case 1:
     {
-        t3Vector colour(0.0f, 0.0f, 0.0f);
+        tRGB colour(0.0f, 0.0f, 0.0f);
         func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.5f, 0.0f, 0.5f);
         break;
     }
     case 2:
     {
-        t3Vector colour(0.0f, 0.0f, 0.0f);
+        tRGB colour(0.0f, 0.0f, 0.0f);
         func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 1.5f);
         break;
     }
@@ -661,7 +662,7 @@ void cFE3DState::func_00275148()
             if (func_0026CE08(scene->Unknown74[i])) {
                 scene->Unknown50->func_0026C430();
                 scene->UnknownA4->unknownSlot17();
-                t3Vector colour(0.0f, 0.0f, 0.0f);
+                tRGB colour(0.0f, 0.0f, 0.0f);
                 func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 0.5f);
             }
         }

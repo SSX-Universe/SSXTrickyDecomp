@@ -10,9 +10,10 @@ class cFont;
 class cFE3DState;
 class cFE3DMenu;
 class cAIUnknown72C;
+struct tRGB;
 
 // Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
-void func_001FF648(cAIUnknown72C* obj, const t3Vector& colour, int value, float a, float b, float c);
+void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, int value, float a, float b, float c);
 
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
 extern int D_00347E10[];

@@ -14,6 +14,7 @@
 #include "main/memcard.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
+#include "render/ps2graphicsman.h"
 #include "stdio.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
@@ -2103,12 +2104,11 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 88.5%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_002759A0(cFE3DWidget* widget)
 {
     D_00337C58->Unknown734->Unknown50->func_0026C2C0(widget->ID);
     D_00337C58->Unknown734->Unknown70.func_00263150(widget->ID);
-    func_001FF648(D_00337C58->Unknown72C, t3Vector(0.0f, 0.0f, 0.0f), 3, 1.0f, 10.0f, 0.0f);
+    func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 3, 1.0f, 10.0f, 0.0f);
     cFE3DState::func_002759A0(widget);
 }
 #endif
