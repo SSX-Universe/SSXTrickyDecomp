@@ -287,7 +287,7 @@ void cComputer::func_00138D60(tComputerInput* input)
             }
             angle %= 360;
             if (angle < 5 || angle > 340) {
-                if (time < 6.2831855f / EA::Math::fAbs(Unknown5AE0->Unknown770)) {
+                if (time < 6.2831855f / __builtin_fabsf(Unknown5AE0->Unknown770)) {
                     Unknown88C = 0.0f;
                 }
             }
@@ -405,10 +405,11 @@ bool cComputer::func_001394E0(int* value)
     for (int i = 0; i < game->Unknown1C->Unknown88; i++) {
         if (i != Unknown460 && Slots[i].Unknown00 < 200.0f) {
             float angle = minradian(Unknown1B0 - Slots[i].Unknown04);
-            float size = EA::Math::fAbs(angle);
+            float size = __builtin_fabsf(angle);
             if (size > 0.5235988f && size < 2.6179938f) {
                 bool busy = false;
                 if (Unknown118 != 0 && Unknown120 == i) {
+                    // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (Unknown124) {
                     case 0:
                         break;
@@ -450,7 +451,7 @@ bool cComputer::func_001396C8(int* value)
                     int hit = func_00139928(i);
                     float ahead = func_00250E98(minradian(Slots[i].Unknown04 - Unknown1B0));
                     if (hit) {
-                        distance *= EA::Math::fAbs(ahead) + 1.0f;
+                        distance *= __builtin_fabsf(ahead) + 1.0f;
                     } else {
                         distance *= 1.0f - ahead;
                     }
@@ -705,6 +706,8 @@ void cComputer::func_0013A2B0()
             Unknown870 = 1.0f;
         }
         float scale = 1.0f;
+        // Retail has all eight cases, with the same value: its jump table has eight equal entries, and with the labels
+        // stacked on one body the compiler makes no table.
         switch (heat) {
         case 0:
             scale = 1.0f;
