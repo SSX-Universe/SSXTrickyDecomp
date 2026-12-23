@@ -5,6 +5,8 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_00169B60__13tRaceLoadListPi` | `_Unknown/tu_00168720` | 67.3% | Retail reloads the sound sentinel inside the loop and shares the return differently. | Tried direct indexing and local pointer with pre- and post-tested loops. |
+| `func_00169948__13tRaceLoadListPi` | `_Unknown/tu_00168720` | 54.8% | Retail branches separately for an empty animation list and returns its base in a register. | Tried indexed, local pointer, for and do loops. |
 | `func_001613A0__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 67.3% | Tail call and scheduling of the six zero stores differ. | Tried value initialization calls and component writes with a local rider. |
 | `func_00161360__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 58.8% | Compiler tail calls sequence change where retail uses jal. | Direct call after unlink. |
 | `func_00161300__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 87.5% | Floating point conversion scheduling differs. | Used inverse of rider X component. |

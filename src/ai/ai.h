@@ -671,13 +671,32 @@ void func_00136EA0(cBoarderHandler* object);
 cAIUnknownA0* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
-int* func_00169B60(void* list, int* count);
-const char* func_00169BB8(void* list);
+struct tRaceLoadMode {
+    /* 0x00 */ int View;
+    /* 0x04 */ char Unknown04[0x60];
+};
+
+class tRaceLoadList {
+public:
+    tRaceLoadList();
+    ~tRaceLoadList();
+    void func_00169688();
+    int* func_00169948(int* count);
+    int* func_00169B60(int* count);
+    const char* func_00169BB8();
+
+    /* 0x000 */ int Mode;
+    /* 0x004 */ char Unknown004[0x438];
+    /* 0x43C */ tRaceLoadMode* Modes;
+    /* 0x440 */ int Sounds[6];
+    /* 0x458 */ int Animations[90];
+};
+
 // Unnamed globals the AI code reads.
 class cBXAudio;
 extern cBXAudio* D_00343050; // the sound system object
 void debug_printf(const char* format, ...); // the game's own printf
-extern char D_0032EDC0[]; // a list object
+extern tRaceLoadList D_0032EDC0;
 extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
 class tAIUnknownRecord {

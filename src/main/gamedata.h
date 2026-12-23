@@ -288,11 +288,11 @@ public:
     int func_00164C40(int id, int value);
     int func_00164CD8(int id, int value);
     int func_00164D70(int id, int value);
-    bool func_0016B1D0(int a, int b);
-    bool func_0016B1F8(int a, int b);
-    bool func_0016B220(int a, int b);
-    bool func_0016B248(int a, int b);
-    bool func_0016B270(int a, int b);
+    int func_0016B1D0(int rider, int index);
+    int func_0016B1F8(int rider, int index);
+    int func_0016B220(int rider, int index);
+    int func_0016B248(int rider, int index);
+    int func_0016B270(int rider, int index);
     char func_00166580(int index);
     int func_00164398(int id, int stat);
     int func_001644E8(int id, int stat);

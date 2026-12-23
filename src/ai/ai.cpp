@@ -42,7 +42,7 @@ INCLUDE_ASM("ai/ai", func_001109B0__Fv);
 int func_001109B0()
 {
     int count;
-    int* list = func_00169B60(D_0032EDC0, &count);
+    int* list = D_0032EDC0.func_00169B60(&count);
     if (count == 0) {
         return 0;
     }
@@ -59,7 +59,7 @@ INCLUDE_ASM("ai/ai", func_00110A40__Fv);
 #ifdef SKIP_ASM
 void func_00110A40()
 {
-    const char* list = func_00169BB8(D_0032EDC0);
+    const char* list = D_0032EDC0.func_00169BB8();
     D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
     D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0(list, 1);
     func_001FF2B0(D_00337C58->Unknown72C, 1.0f);

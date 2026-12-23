@@ -1,4 +1,18 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+
+struct tRiderOption {
+    /* 0x00 */ int Id;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+};
+
+extern const char* D_0032F380[];
+extern tRiderOption D_003CD0E0[12][7];
+extern int D_003CD620[12][12];
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168720);
 
@@ -22,21 +36,68 @@ void func_00169638()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169640);
+INCLUDE_ASM("_Unknown/tu_00168720", __13tRaceLoadList);
+#ifdef SKIP_ASM
+tRaceLoadList::tRaceLoadList()
+{
+    func_00169688();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169668);
+INCLUDE_ASM("_Unknown/tu_00168720", _$_13tRaceLoadList);
+#ifdef SKIP_ASM
+tRaceLoadList::~tRaceLoadList()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169688);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169688__13tRaceLoadList);
+#ifdef SKIP_ASM
+void tRaceLoadList::func_00169688()
+{
+    Modes = 0;
+    Mode = 16;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169698);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169948);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169948__13tRaceLoadListPi);
+#ifdef SKIP_ASM
+// 54.8%, see doc/problematic_functions.md
+int* tRaceLoadList::func_00169948(int* count)
+{
+    *count = 0;
+    while (*count < 90 && Animations[*count] != 0x1BF) {
+        (*count)++;
+    }
+    return Animations;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001699A0);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169B60__FPvPi);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169B60__13tRaceLoadListPi);
+#ifdef SKIP_ASM
+// 67.3%, see doc/problematic_functions.md
+int* tRaceLoadList::func_00169B60(int* count)
+{
+    int* list = Sounds;
+    *count = 0;
+    while (*count < 6 && list[*count] != -1) {
+        (*count)++;
+    }
+    return list;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169BB8__FPv);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169BB8__13tRaceLoadList);
+#ifdef SKIP_ASM
+const char* tRaceLoadList::func_00169BB8()
+{
+    return D_0032F380[Modes[Mode].View];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8);
 
@@ -57,14 +118,44 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8);
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016AE68);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B1D0__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B1D0(int rider, int index)
+{
+    return D_003CD620[rider][index];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B1F8__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B1F8(int rider, int index)
+{
+    return D_003CD0E0[rider][index].Id;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B220__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B220(int rider, int index)
+{
+    return D_003CD0E0[rider][index].Unknown08;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B248__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B248(int rider, int index)
+{
+    return D_003CD0E0[rider][index].Unknown04;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B270__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B270(int rider, int index)
+{
+    return D_003CD0E0[rider][index].Unknown0C;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298);
 
