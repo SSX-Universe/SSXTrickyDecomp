@@ -6,7 +6,7 @@ extern float D_003BC090[3];
 extern float D_003BC080[3];
 extern float D_003BC070[3];
 
-INCLUDE_ASM("ai/aiworld", func_00115E28);
+INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 
 INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
 #ifdef SKIP_ASM
@@ -35,7 +35,7 @@ void func_00115FE8(cAIWorld* world)
 #endif
 
 
-INCLUDE_ASM("ai/aiworld", func_001160F8);
+INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 
 INCLUDE_ASM("ai/aiworld", func_001162C0__8cAIWorld);
 #ifdef SKIP_ASM

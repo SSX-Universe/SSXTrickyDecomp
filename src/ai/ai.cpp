@@ -28,18 +28,18 @@ void cAI::func_001108F0()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110980__Fv);
+INCLUDE_ASM("ai/ai", func_00110980__3cAI);
 #ifdef SKIP_ASM
-void func_00110980()
+void cAI::func_00110980()
 {
     D_00343050->func_00235B70();
     D_00343050->func_002356A0();
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001109B0__Fv);
+INCLUDE_ASM("ai/ai", func_001109B0__3cAI);
 #ifdef SKIP_ASM
-int func_001109B0()
+int cAI::func_001109B0()
 {
     int count;
     int* list = D_0032EDC0.func_00169B60(&count);
@@ -55,9 +55,9 @@ int func_001109B0()
 
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110A40__Fv);
+INCLUDE_ASM("ai/ai", func_00110A40__3cAI);
 #ifdef SKIP_ASM
-void func_00110A40()
+void cAI::func_00110A40()
 {
     const char* list = D_0032EDC0.func_00169BB8();
     D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
@@ -66,7 +66,37 @@ void func_00110A40()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110AB8);
+INCLUDE_ASM("ai/ai", func_00110AB8__3cAI);
+#ifdef SKIP_ASM
+int cAI::func_00110AB8()
+{
+    int pressed = 0;
+    for (int i = 0; i < D_00337C58->Pads->NumPads; i++) {
+        if (func_00110F28(i) && D_00337C58->Pads->func_0017A898(i)) {
+            cPadDevice* pad = D_00337C58->Pads->GetPad(i);
+            int buttons = pad->Unknown10 & ~pad->Unknown0C;
+            pad->Unknown2C = 0;
+            if (D_00337C58->Unknown58 == 4) {
+                if (buttons & 0xC0) {
+                    pressed = 1;
+                    pad->Unknown0C |= pad->Unknown10 & 0xC0;
+                }
+            } else {
+                if (buttons & 0x880) {
+                    pressed = 1;
+                    pad->Unknown0C |= pad->Unknown10 & 0x880;
+                }
+            }
+            break;
+        }
+    }
+    if (pressed) {
+        func_00110980();
+        D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    }
+    return pressed;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00110BF8__3cAI);
 

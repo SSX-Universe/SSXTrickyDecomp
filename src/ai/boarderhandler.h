@@ -15,6 +15,19 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
+// A quaternion, real part first (the product is func_001230F0). Size 0x10.
+struct tBoarderQuaternion {
+    tBoarderQuaternion() {}
+    tBoarderQuaternion(float w, float x, float y, float z);
+
+    /* 0x0 */ float W;
+    /* 0x4 */ float X;
+    /* 0x8 */ float Y;
+    /* 0xC */ float Z;
+};
+tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuaternion& b);
+t3Vector func_00123208(const t3vect& v, float scale);
+
 // The saved states start with the size and marker of cReplayRecordHeader (their RTTI base).
 class cAirMotionState {
 public:
@@ -298,6 +311,8 @@ public:
 
 // 0x690 (control state 7). Size 0x10.
 class cGate2BaseControl : virtual public cBoarder {
+public:
+    void func_00105D80(int previous);
 };
 
 // 0x6A0 (control state 8). Size 0x20.
@@ -330,6 +345,8 @@ class cPrewindControl : public cPrewindControlState, virtual public cBoarder {
 
 // 0x720 (control state 15). Size 0x20.
 class cRailSlideControl : public cRailSlideControlState, virtual public cBoarder {
+public:
+    void func_00107628();
 };
 
 // 0x740 (control state 16). Size 0x80.
@@ -338,10 +355,14 @@ class cSpinControl : public cSpinControlState, virtual public cBoarder {
 
 // 0x7C0 (control state 17). Size 0x10.
 class cSitAndWaitControl : virtual public cBoarder {
+public:
+    void func_00105BC0(int arg);
 };
 
 // 0x7D0 (control state 18). Size 0x10.
 class cGetupFromSitControl : virtual public cBoarder {
+public:
+    void func_00105C60(int arg);
 };
 
 // 0x7E0 (control state 19). Size 0x10.
@@ -403,12 +424,12 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void func_0011C648(int state);
     void func_0011C7D8(int state);
-    void func_0011C6B0();
+    void func_0011C6B0(int next);
     void func_0011C710(int previous);
-    void func_0011C840();
+    void func_0011C840(int next);
     void func_0011C8E8(int previous);
     void func_0011C770();
-    void func_0011C9A0();
+    void func_0011C9A0(int arg);
     void func_001364D0();
     void func_00136E70(int arg1, int arg2, int arg3);
     void func_00136E90();

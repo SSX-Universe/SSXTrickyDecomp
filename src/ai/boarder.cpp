@@ -23,25 +23,25 @@ void func_0010B0D0(void* object);
 void func_0010AFE0(void* object);
 void func_0010C2F0(void* object);
 void func_001102C8(void* object);
-void func_00104388(void* object);
-void func_001033C0(void* object);
-void func_00104178(void* object);
-void func_00104688(void* object);
-void func_00106140(void* object);
+void func_00104388(void* object, int next);
+void func_001033C0(void* object, int next);
+void func_00104178(void* object, int next);
+void func_00104688(void* object, int next);
+void func_00106140(void* object, int next);
 void func_00104780(void* object);
-void func_00104790(void* object);
-void func_00104E38(void* object);
-void func_001055A8(void* object);
-void func_001075F0(void* object);
-void func_001029D0(void* object);
+void func_00104790(void* object, int next);
+void func_00104E38(void* object, int next);
+void func_001055A8(void* object, int next);
+void func_001075F0(void* object, int next);
+void func_001029D0(void* object, int next);
 void func_00108190(void* object);
-void func_00108280(void* object);
-void func_00106A48(void* object);
-void func_00108368(void* object);
-void func_0010AEC8(void* object);
-void func_0010B090(void* object);
-void func_0010D680(void* object);
-void func_00110290(void* object);
+void func_00108280(void* object, int next);
+void func_00106A48(void* object, int next);
+void func_00108368(void* object, int next);
+void func_0010AEC8(void* object, int next);
+void func_0010B090(void* object, int next);
+void func_0010D680(void* object, int next);
+void func_00110290(void* object, int next);
 void func_00108310(void* object, int previous);
 void func_00109858(void* object, int previous);
 void func_0010B068(void* object, int previous);
@@ -51,7 +51,6 @@ void func_00104190(void* object, int previous);
 void func_00102FB0(void* object, int previous);
 void func_00103EB8(void* object, int previous);
 void func_00106600(void* object, int previous);
-void func_00105D80(void* object, int previous);
 void func_00105F48(void* object, int previous);
 void func_00106228(void* object, int previous);
 void func_00104788(void* object, int previous);
@@ -64,27 +63,25 @@ void func_00108110(void* object, int previous);
 void func_00106500(void* object, int previous);
 void func_00106A88(void* object, int previous);
 void func_00106A40(void* object);
-void func_001041B0(void* object);
-void func_00102FC8(void* object);
-void func_00104030(void* object);
-void func_001043F8(void* object);
-void func_00106668(void* object);
-void func_00105DC0(void* object);
-void func_00105F58(void* object);
-void func_001062B0(void* object);
-void func_001046B0(void* object);
-void func_00104800(void* object);
-void func_00104E68(void* object);
+void func_001041B0(void* object, int arg);
+void func_00102FC8(void* object, int arg);
+void func_00104030(void* object, int arg);
+void func_001043F8(void* object, int arg);
+void func_00106668(void* object, int arg);
+void func_00105DC0(void* object, int arg);
+void func_00105F58(void* object, int arg);
+void func_001062B0(void* object, int arg);
+void func_001046B0(void* object, int arg);
+void func_00104800(void* object, int arg);
+void func_00104E68(void* object, int arg);
 void func_001000E0(void* object);
-void func_001050E8(void* object);
-void func_001073E0(void* object);
+void func_001050E8(void* object, int arg);
+void func_001073E0(void* object, int arg);
 void func_00100908(void* object);
-void func_00105BC0(void* object);
-void func_00105C60(void* object);
-void func_00108140(void* object);
-void func_00108198(void* object);
+void func_00108140(void* object, int arg);
+void func_00108198(void* object, int arg);
 void func_00106540(void* object);
-void func_00106A90(void* object);
+void func_00106A90(void* object, int arg);
 void func_00109668(void* object, cBxReplayFrame* frame);
 void func_0010AED8(void* object, cBxReplayFrame* frame);
 void func_0010C060(void* object, cBxReplayFrame* frame);
@@ -498,7 +495,7 @@ INCLUDE_ASM("ai/boarder", func_0011C648__15cBoarderHandleri);
 void cBoarderHandler::func_0011C648(int state)
 {
     if (state != Unknown424) {
-        func_0011C6B0();
+        func_0011C6B0(state);
         int previous = Unknown424;
         Unknown424 = state;
         func_0011C710(previous);
@@ -506,30 +503,29 @@ void cBoarderHandler::func_0011C648(int state)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C6B0__15cBoarderHandler);
+INCLUDE_ASM("ai/boarder", func_0011C6B0__15cBoarderHandleri);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
-void cBoarderHandler::func_0011C6B0()
+void cBoarderHandler::func_0011C6B0(int next)
 {
     switch (Unknown424) {
     case 0:
         break;
     case 1:
-        func_00108368(static_cast<cAirMotion*>(this));
+        func_00108368(static_cast<cAirMotion*>(this), next);
         break;
     case 2:
-        func_0010AEC8(static_cast<cGroundMotion*>(this));
+        func_0010AEC8(static_cast<cGroundMotion*>(this), next);
         break;
     case 3:
-        func_0010B090(static_cast<cRailSlideMotion*>(this));
+        func_0010B090(static_cast<cRailSlideMotion*>(this), next);
         break;
     case 4:
         break;
     case 5:
-        func_0010D680(static_cast<cWipeOutMotion*>(this));
+        func_0010D680(static_cast<cWipeOutMotion*>(this), next);
         break;
     case 6:
-        func_00110290(static_cast<cWipeOutRecoverMotion*>(this));
+        func_00110290(static_cast<cWipeOutRecoverMotion*>(this), next);
         break;
     }
 }
@@ -597,7 +593,7 @@ INCLUDE_ASM("ai/boarder", func_0011C7D8__15cBoarderHandleri);
 void cBoarderHandler::func_0011C7D8(int state)
 {
     if (state != Unknown428) {
-        func_0011C840();
+        func_0011C840(state);
         int previous = Unknown428;
         Unknown428 = state;
         func_0011C8E8(previous);
@@ -605,55 +601,54 @@ void cBoarderHandler::func_0011C7D8(int state)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C840__15cBoarderHandler);
+INCLUDE_ASM("ai/boarder", func_0011C840__15cBoarderHandleri);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
-void cBoarderHandler::func_0011C840()
+void cBoarderHandler::func_0011C840(int next)
 {
     switch (Unknown428) {
     case 0:
         break;
     case 2:
-        func_00104388(static_cast<cBumpControl*>(this));
+        func_00104388(static_cast<cBumpControl*>(this), next);
         break;
     case 3:
-        func_001033C0(static_cast<cCruiseControl*>(this));
+        func_001033C0(static_cast<cCruiseControl*>(this), next);
         break;
     case 4:
-        func_00104178(static_cast<cChangeFakieControl*>(this));
+        func_00104178(static_cast<cChangeFakieControl*>(this), next);
         break;
     case 5:
-        func_00104688(static_cast<cFakieCruiseControl*>(this));
+        func_00104688(static_cast<cFakieCruiseControl*>(this), next);
         break;
     case 8:
-        func_00106140(static_cast<cGateAnticipateControl*>(this));
+        func_00106140(static_cast<cGateAnticipateControl*>(this), next);
         break;
     case 10:
         func_00104780(static_cast<cJumpControl*>(this));
         break;
     case 11:
-        func_00104790(static_cast<cLandHardControl*>(this));
+        func_00104790(static_cast<cLandHardControl*>(this), next);
         break;
     case 12:
-        func_00104E38(static_cast<cLandNormalControl*>(this));
+        func_00104E38(static_cast<cLandNormalControl*>(this), next);
         break;
     case 14:
-        func_001055A8(static_cast<cPrewindControl*>(this));
+        func_001055A8(static_cast<cPrewindControl*>(this), next);
         break;
     case 15:
-        func_001075F0(static_cast<cRailSlideControl*>(this));
+        func_001075F0(static_cast<cRailSlideControl*>(this), next);
         break;
     case 16:
-        func_001029D0(static_cast<cSpinControl*>(this));
+        func_001029D0(static_cast<cSpinControl*>(this), next);
         break;
     case 19:
         func_00108190(static_cast<cWipeOutControl*>(this));
         break;
     case 20:
-        func_00108280(static_cast<cWipeOutRecoverControl*>(this));
+        func_00108280(static_cast<cWipeOutRecoverControl*>(this), next);
         break;
     case 22:
-        func_00106A48(static_cast<cResetWaitControl*>(this));
+        func_00106A48(static_cast<cResetWaitControl*>(this), next);
         break;
     }
 }
@@ -679,7 +674,7 @@ void cBoarderHandler::func_0011C8E8(int previous)
         func_00106600(static_cast<cFinishLineControl*>(this), previous);
         break;
     case 7:
-        func_00105D80(static_cast<cGate2BaseControl*>(this), previous);
+        cGate2BaseControl::func_00105D80(previous);
         break;
     case 8:
         func_00105F48(static_cast<cGateAnticipateControl*>(this), previous);
@@ -718,10 +713,9 @@ void cBoarderHandler::func_0011C8E8(int previous)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C9A0__15cBoarderHandler);
+INCLUDE_ASM("ai/boarder", func_0011C9A0__15cBoarderHandleri);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
-void cBoarderHandler::func_0011C9A0()
+void cBoarderHandler::func_0011C9A0(int arg)
 {
     switch (Unknown428) {
     case 0:
@@ -730,67 +724,67 @@ void cBoarderHandler::func_0011C9A0()
         func_00106A40(static_cast<cVoidControl*>(this));
         break;
     case 2:
-        func_001041B0(static_cast<cBumpControl*>(this));
+        func_001041B0(static_cast<cBumpControl*>(this), arg);
         break;
     case 3:
-        func_00102FC8(static_cast<cCruiseControl*>(this));
+        func_00102FC8(static_cast<cCruiseControl*>(this), arg);
         break;
     case 4:
-        func_00104030(static_cast<cChangeFakieControl*>(this));
+        func_00104030(static_cast<cChangeFakieControl*>(this), arg);
         break;
     case 5:
-        func_001043F8(static_cast<cFakieCruiseControl*>(this));
+        func_001043F8(static_cast<cFakieCruiseControl*>(this), arg);
         break;
     case 6:
-        func_00106668(static_cast<cFinishLineControl*>(this));
+        func_00106668(static_cast<cFinishLineControl*>(this), arg);
         break;
     case 7:
-        func_00105DC0(static_cast<cGate2BaseControl*>(this));
+        func_00105DC0(static_cast<cGate2BaseControl*>(this), arg);
         break;
     case 8:
-        func_00105F58(static_cast<cGateAnticipateControl*>(this));
+        func_00105F58(static_cast<cGateAnticipateControl*>(this), arg);
         break;
     case 9:
-        func_001062B0(static_cast<cGateLaunchControl*>(this));
+        func_001062B0(static_cast<cGateLaunchControl*>(this), arg);
         break;
     case 10:
-        func_001046B0(static_cast<cJumpControl*>(this));
+        func_001046B0(static_cast<cJumpControl*>(this), arg);
         break;
     case 11:
-        func_00104800(static_cast<cLandHardControl*>(this));
+        func_00104800(static_cast<cLandHardControl*>(this), arg);
         break;
     case 12:
-        func_00104E68(static_cast<cLandNormalControl*>(this));
+        func_00104E68(static_cast<cLandNormalControl*>(this), arg);
         break;
     case 13:
         func_001000E0(static_cast<cNaturalAirControl*>(this));
         break;
     case 14:
-        func_001050E8(static_cast<cPrewindControl*>(this));
+        func_001050E8(static_cast<cPrewindControl*>(this), arg);
         break;
     case 15:
-        func_001073E0(static_cast<cRailSlideControl*>(this));
+        func_001073E0(static_cast<cRailSlideControl*>(this), arg);
         break;
     case 16:
         func_00100908(static_cast<cSpinControl*>(this));
         break;
     case 17:
-        func_00105BC0(static_cast<cSitAndWaitControl*>(this));
+        cSitAndWaitControl::func_00105BC0(arg);
         break;
     case 18:
-        func_00105C60(static_cast<cGetupFromSitControl*>(this));
+        cGetupFromSitControl::func_00105C60(arg);
         break;
     case 19:
-        func_00108140(static_cast<cWipeOutControl*>(this));
+        func_00108140(static_cast<cWipeOutControl*>(this), arg);
         break;
     case 20:
-        func_00108198(static_cast<cWipeOutRecoverControl*>(this));
+        func_00108198(static_cast<cWipeOutRecoverControl*>(this), arg);
         break;
     case 21:
         func_00106540(static_cast<cLessonWaitControl*>(this));
         break;
     case 22:
-        func_00106A90(static_cast<cResetWaitControl*>(this));
+        func_00106A90(static_cast<cResetWaitControl*>(this), arg);
         break;
     }
 }
@@ -1878,13 +1872,39 @@ void tBoarderValue::func_001230E0(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_001230F0);
+INCLUDE_ASM("ai/boarder", func_001230F0__FRC18tBoarderQuaternionT0);
+#ifdef SKIP_ASM
+tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuaternion& b)
+{
+    tBoarderQuaternion result;
+    result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
+    result.X = a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y;
+    result.Y = a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z;
+    result.Z = a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X;
+    return result;
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_001231C0);
+INCLUDE_ASM("ai/boarder", __18tBoarderQuaternionffff);
+#ifdef SKIP_ASM
+tBoarderQuaternion::tBoarderQuaternion(float w, float x, float y, float z)
+{
+    W = w;
+    X = x;
+    Y = y;
+    Z = z;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_001231D8);
 
-INCLUDE_ASM("ai/boarder", func_00123208);
+INCLUDE_ASM("ai/boarder", func_00123208__FRC6t3vectf);
+#ifdef SKIP_ASM
+t3Vector func_00123208(const t3vect& v, float scale)
+{
+    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00123238__FPv);
 #ifdef SKIP_ASM

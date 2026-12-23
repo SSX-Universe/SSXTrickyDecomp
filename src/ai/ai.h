@@ -713,9 +713,6 @@ public:
     /* 0x14 */ tAIState PreviousAIState; // the state whose handler was last entered
 };
 
-void func_00110980();
-int func_001109B0();
-void func_00110A40();
 
 // The AI's players (unnamed): each one leads to its rider, and through it to its entry of the table.
 class cAIUnknownPlayer {
@@ -763,6 +760,10 @@ public:
     void func_00113BD0();
     void func_00113BE0();
     cAIUnknownPlayer* func_001148E8(int arg);
+    void func_00110980();
+    int func_001109B0();
+    void func_00110A40();
+    int func_00110AB8();
     int func_00110F28(int arg);
     void func_001117F0();
     bool func_001148D0();

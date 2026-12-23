@@ -86,9 +86,12 @@ public:
     /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
     /* 0x154 */ char Unknown164[8];
     /* 0x15C */ int Unknown16C;
-    /* 0x160 */ char Unknown170[0x48];
+    /* 0x160 */ char Unknown170[0x44];
+    /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
-    /* 0x1AC */ char Unknown1BC[0x2C];
+    /* 0x1AC */ char Unknown1BC[0x20];
+    /* 0x1CC */ int Unknown1DC;
+    /* 0x1D0 */ char Unknown1E0[8];
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
     /* 0x1E0 */ tBoarderValue Unknown1F0;

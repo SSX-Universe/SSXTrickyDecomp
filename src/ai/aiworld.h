@@ -26,6 +26,7 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
 
     void func_00115DF0(); // clears both arrays
+    void func_001160F8(const t4vect& position);
     void func_001162C0();
     void func_001162F8();
     void func_001163A0();
