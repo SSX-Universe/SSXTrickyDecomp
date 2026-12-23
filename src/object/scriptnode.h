@@ -10,11 +10,13 @@
 // A pose's pointer is saved relative to its table (descriptive names).
 inline void makeRelative(tScriptPose& pose)
 {
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) - D_00346488.PoseBase);
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) -
+                                             reinterpret_cast<int>(D_00346488.SphereTrees));
 }
 inline void makeAbsolute(tScriptPose& pose)
 {
-    pose.Unknown30 = reinterpret_cast<void*>(D_00346488.PoseBase + reinterpret_cast<int>(pose.Unknown30));
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(D_00346488.SphereTrees) +
+                                             reinterpret_cast<int>(pose.Unknown30));
 }
 
 // A script of the script table (unnamed): a run of commands, each starting with its type and its size.

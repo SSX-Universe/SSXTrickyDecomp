@@ -533,7 +533,7 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNod
     read(data);
     int saved[2];
     data->read(reinterpret_cast<char*>(saved), 8);
-    Script = reinterpret_cast<tScriptData*>(D_00346488.ScriptBase + saved[1]);
+    Script = reinterpret_cast<tScriptData*>(reinterpret_cast<int>(D_00346488.Scripts) + saved[1]);
     if (saved[0] == -1) {
         Rider = 0;
     } else {
@@ -552,7 +552,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
     cBxSortObjNode::writeToReplayFrame(data);
     write(data);
     int saved[2];
-    saved[1] = reinterpret_cast<int>(Script) - D_00346488.ScriptBase;
+    saved[1] = reinterpret_cast<int>(Script) - reinterpret_cast<int>(D_00346488.Scripts);
     if (Rider) {
         saved[0] = Rider->Index;
     } else {

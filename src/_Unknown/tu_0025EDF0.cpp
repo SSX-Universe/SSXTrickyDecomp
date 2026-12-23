@@ -39,7 +39,7 @@ int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
     if (!inst->UnknownEC) {
         return -1;
     }
-    tCourseScripts* scripts = reinterpret_cast<tCourseScripts*>(table->ScriptBase);
+    tCourseScripts* scripts = table->Scripts;
     int row = inst->UnknownEC->Index;
     if (!scripts || row < 0) {
         return -1;
@@ -52,7 +52,7 @@ INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FEB8__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
 tScriptData* func_0025FEB8(cObjUnknown346488* table, int script)
 {
-    tCourseScripts* scripts = reinterpret_cast<tCourseScripts*>(table->ScriptBase);
+    tCourseScripts* scripts = table->Scripts;
     return &scripts->Scripts[script];
 }
 #endif

@@ -58,14 +58,8 @@ public:
 
     /* 0x00 */ cAIUnknownRefMan Resolver; // descriptive name: finds the course's records by index or hash
     /* 0x10 */ char Unknown10[4]; // the resolver's vtable
-    /* 0x14 */ union {
-        int ScriptBase; // subtracted from a script pointer when it is saved
-        tCourseScripts* Scripts;
-    };
-    /* 0x18 */ union {
-        int PoseBase; // subtracted from the pointer in a pose
-        tSphereTreeList* SphereTrees;
-    };
+    /* 0x14 */ tCourseScripts* Scripts; // also subtracted from a script pointer when it is saved
+    /* 0x18 */ tSphereTreeList* SphereTrees; // also subtracted from the pointer in a pose
     /* 0x1C */ char Unknown1C[4];
     /* 0x20 */ tPolyModelMeshList* PolyModelMeshes;
     /* 0x24 */ char Unknown24[4];

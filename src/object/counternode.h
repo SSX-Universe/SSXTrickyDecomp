@@ -25,7 +25,7 @@ struct tScriptPose {
     /* 0x00 */ t4Vector Unknown00; // where a collide emitter starts
     /* 0x10 */ t4Vector Unknown10;
     /* 0x20 */ t4Vector Unknown20; // its direction
-    /* 0x30 */ void* Unknown30; // into the table at PoseBase
+    /* 0x30 */ void* Unknown30; // into D_00346488.SphereTrees
     /* 0x34 */ char Unknown34[0xC];
 };
 
