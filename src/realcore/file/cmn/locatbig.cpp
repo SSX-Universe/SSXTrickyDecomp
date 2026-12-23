@@ -3,7 +3,6 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
-int func_002FD260(const char* text); // strlen
 
 // A big-endian number of the given width (SSX 3's name).
 static inline unsigned int getm(const void* src, int bytes)

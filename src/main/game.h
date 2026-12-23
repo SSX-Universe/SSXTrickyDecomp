@@ -243,7 +243,7 @@ public:
     /* 0x40 */ cReplay* Unknown40; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
+    /* 0x4C */ bool Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ bool Unknown54;
     /* 0x58 */ int Unknown58; // set once the loading screen has been made

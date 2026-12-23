@@ -13,7 +13,7 @@ extern int D_00337774;
 extern cBxCamera D_003368B0;
 // The jolt func_00174B38 adds to the view (descriptive names in the comments).
 extern int D_003365F4;   // the frames the short one has left
-extern int D_003365F8;   // whether the long one runs
+extern bool D_003365F8;   // whether the long one runs
 extern float D_003365FC; // its time
 extern float D_00336600;
 
@@ -68,12 +68,11 @@ void tCamTarget::func_001731F8()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173270__10tCamTargeti);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 // Follows the rider: his position and speed, and the direction he goes in, smoothed unless restart is set.
 void tCamTarget::func_00173270(int restart)
 {
     if (Boarder) {
-        if ((Direction.Vector.X == 0.0f && Direction.Vector.Y == 0.0f) || ~Direction < 0.5f) {
+        if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
             restart = 1;
         }
         if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 5) {
@@ -119,7 +118,7 @@ INCLUDE_ASM("_Unknown/tu_001731F8", __9cBxCamera);
 cBxCamera::cBxCamera()
 {
     D_003365F4 = 0;
-    D_003365F8 = 0;
+    D_003365F8 = false;
     D_003365FC = 0.0f;
     D_00336600 = 0.0f;
     func_00173A88();
@@ -167,19 +166,19 @@ void cBxCamera::func_00173A98()
     PreviousMode = 4;
     Unknown00C = 0;
     UnknownEA8 = 0;
-    UnknownEB0 = 0;
+    UnknownEB0 = false;
     Unknown018 = 0;
     Unknown01C = 0;
     Unknown034 = 0;
-    Unknown038 = 0;
+    Unknown038 = false;
     Unknown03C = 0;
     Unknown1E4 = 0;
     Unknown210 = 0;
-    Unknown420 = 0;
-    Unknown044 = 0;
+    Unknown420 = false;
+    Unknown044 = false;
     UnknownEB4 = 0;
     Unknown048 = 0;
-    UnknownEAC = 0;
+    UnknownEAC = false;
     Unknown42C.Unknown00.Vector.X = 0.0f;
     Unknown42C.Unknown00.Vector.Y = 0.0f;
     Unknown42C.Unknown00.Vector.Z = 0.0f;
@@ -509,7 +508,7 @@ void cBxCamera::func_00174B38()
         }
         D_003365FC += 1.0f / 60.0f;
         if (D_003365FC >= 0.6f) {
-            D_003365F8 = 0;
+            D_003365F8 = false;
         }
     } else {
         Unknown42C.Unknown20 = 0.0f;
@@ -526,7 +525,7 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C30__Fv);
 void func_00174C30()
 {
     D_003365FC = 0.0f;
-    D_003365F8 = 1;
+    D_003365F8 = true;
 }
 #endif
 
@@ -619,6 +618,6 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
 extern cBxCamera D_00335730;
 cBxCamera* D_003365F0 = &D_00335730;
 int D_003365F4 = 0;
-int D_003365F8 = 0;
+bool D_003365F8 = false;
 float D_003365FC = 0.0f;
 float D_00336600 = 0.0f;

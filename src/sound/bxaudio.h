@@ -41,6 +41,10 @@ struct tAudioUnknown50 {
     /* 0x4C */ int Unknown4C; // the value being worked on
 };
 
+// The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
+// cBoarder::func_00125CB8, which loads and stores ints around its store (99.9% with an int).
+enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
+
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
 // ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp): both sit on cController and drive the sound system for the game. Tricky's
 // class is the earlier one and its layout differs from SSX 3's, so the members keep offset names until they are
@@ -331,7 +335,7 @@ public:
     /* 0x6E34 */ int Unknown6E34;
     /* 0x6E38 */ int Unknown6E38;
     /* 0x6E3C */ int Unknown6E3C;
-    /* 0x6E40 */ int Unknown6E40;
+    /* 0x6E40 */ tRailSurface Unknown6E40; // set by SetRailSurface
     /* 0x6E44 */ int Unknown6E44; // the next piece of the track's stream
     /* 0x6E48 */ int Unknown6E48;
     /* 0x6E4C */ int Unknown6E4C;
