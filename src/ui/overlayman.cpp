@@ -61,7 +61,7 @@ void func_001A6C90(int time, unsigned short* out)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A6D38);
+INCLUDE_ASM("ui/overlayman", func_001A6D38__FPCcffffRC5tARGBi);
 
 INCLUDE_ASM("ui/overlayman", __11cOverlayMani);
 
