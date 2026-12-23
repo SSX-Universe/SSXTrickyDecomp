@@ -187,7 +187,7 @@ void func_001785C0(int on, int player)
     D_00337770 = 0;
     if (on) {
         cAI* ai = D_00337C58->Unknown730->Unknown1C;
-        if (player >= ai->Unknown7C + ai->Unknown84) {
+        if (player >= ai->getNumPlayers() + ai->Unknown84) {
             player = 0;
         }
         func_00178A28(0.0f, 0.0f, 10.0f, 1.0f, ai->Unknown8C[player]->Unknown0->Unknown460, 0);
