@@ -5,6 +5,8 @@
 // member names follow the SSX 3 decomp's vector.h (PSP names): the components sit in a base without a
 // constructor (t3vect, t4vect) and the vector class derives from it.
 
+#include "math/eamath.h"
+
 // The components of a t3Vector. Size 0xC.
 struct t3vect {
     union {
@@ -17,6 +19,9 @@ struct t3vect {
             float M[3];
         } Array;
     };
+
+    float operator*(const t3vect& v) const; // the dot product, a real call in retail (0x00137140)
+    inline float operator~() const;         // the length
 };
 
 struct t4Vector;
@@ -51,7 +56,38 @@ struct t3Vector : t3vect {
     float operator*(const t3Vector& v) const;
     // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
     t3Vector operator/(float scale) const;
+    t3Vector operator+(const t3Vector& v) const
+    {
+        return t3Vector(Vector.X + v.Vector.X, Vector.Y + v.Vector.Y, Vector.Z + v.Vector.Z);
+    }
+    t3Vector operator-(const t3Vector& v) const
+    {
+        return t3Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y, Vector.Z - v.Vector.Z);
+    }
+    t3Vector operator*(float scale) const { return t3Vector(Vector.X * scale, Vector.Y * scale, Vector.Z * scale); }
+    t3Vector& operator*=(float scale)
+    {
+        Vector.X *= scale;
+        Vector.Y *= scale;
+        Vector.Z *= scale;
+        return *this;
+    }
+    t3Vector& operator-=(const t3Vector& v)
+    {
+        Vector.X -= v.Vector.X;
+        Vector.Y -= v.Vector.Y;
+        Vector.Z -= v.Vector.Z;
+        return *this;
+    }
+    // The cross product.
+    t3Vector operator%(const t3Vector& v) const
+    {
+        return t3Vector(Vector.Y * v.Vector.Z - Vector.Z * v.Vector.Y, Vector.Z * v.Vector.X - Vector.X * v.Vector.Z,
+                        Vector.X * v.Vector.Y - Vector.Y * v.Vector.X);
+    }
 };
+
+inline float t3vect::operator~() const { return EA::Math::fSqrt(*this * *this); }
 
 // A 128-bit EE quadword (lq/sq).
 typedef int tQuadWord __attribute__((mode(TI)));
