@@ -89,7 +89,7 @@ from splat's empty functions and are no evidence of a file.
 | 19E7A0-19E888 | `_Unknown/tu_0019E7A0` | static initialiser 0x19E6A0; per-file copy of __builtin_delete 0x19E760 end the file before it | `ui/hudoverlay` |
 | 1C08A8-1C0CD8 | `_Unknown/tu_001C08A8` | SSX 3's order: render/bxps2ds (cGSPacket) ends, render/bxps2intc (cPS2IntC, saveRegisters 0x1C09D0, restoreRegisters, vif1IntcHandler) follows | - |
 | 1C7290-1C7810 | `_Unknown/tu_001C7290` | type info 0x1C7210; per-file copy of __builtin_delete 0x1C7250 end the file before it | `object/objnodes` |
-| 1D50B0-1D8BC8 | `_Unknown/tu_001D50B0` | static initialiser 0x1D4F80; per-file copy of __builtin_delete 0x1D5058 end the file before it | `_Unknown/tu_001D8BC8` (0x1D8488 shares class tNodeEffect with it) |
+| 1D50B0-1D8BC8 | `_Unknown/tu_001D50B0` | static initialiser 0x1D4F80; per-file copy of __builtin_delete 0x1D5058 end the file before it | `render/particleman` (0x1D8488 shares class tNodeEffect with it) |
 | 1D9BA8-1D9BE0 | `_Unknown/tu_001D9BA8` | static initialiser 0x1D9A68; type info 0x1D9AE8; per-file copy of __builtin_delete 0x1D9B68 end the file before it | - |
 | 1F08D0-1F1520 | `_Unknown/tu_001F08D0` | type info 0x1F0808 (2); per-file copy of __builtin_delete 0x1F0878 end the file before it | - |
 | 1F1520-1F8C98 | `_Unknown/tu_001F1520` | per-file copy of __builtin_delete 0x1F14E0 ends the file before it | `_Unknown/tu_001F8C98` |
@@ -219,7 +219,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 1D3B08-1D3B88 | `main/memcard` (end) | class or vtable | `cMCOverlayManager`'s functions (0x1D3B08 here) lie on both sides and nowhere else | - |
 | 1D3B88-1D3BB0 | `ui/mockupeditor` (start) | class or vtable | `cUnknown1D3BB0`'s functions (0x1D3B88 here) lie on both sides and nowhere else | static initialiser 0x1D39A0; type info 0x1D3B08; per-file copy of __builtin_delete 0x1D3B48 end the file before it |
 | 1D4F80-1D50B0 | `ui/mockupeditor` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
-| 1D9A68-1D9BA8 | `_Unknown/tu_001D8BC8` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
+| 1D9A68-1D9BA8 | `render/particleman` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
 | 1D9BE0-1D9C40 | `render/ps2bezierman` (start) | class or vtable | `cPS2BezierMan`'s functions (0x1D9BE0 here) lie on both sides and nowhere else | static initialiser 0x1D9BA8 ends the file before it |
 | 1DB898-1DB908 | `render/ps2bezierman` (end) | class or vtable | `cPS2BezierMan`'s functions (0x1DB8B8 here) lie on both sides and nowhere else | - |
 | 1EA318-1EA408 | `render/ps2graphicsman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |

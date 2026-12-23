@@ -274,7 +274,7 @@ segments:
       - [0xcf490, cpp, main/memcard]
       - [0xd4b88, cpp, ui/mockupeditor]  # descriptive
       - [0xd60b0, cpp, _Unknown/tu_001D50B0]
-      - [0xd9bc8, cpp, _Unknown/tu_001D8BC8]
+      - [0xd9e30, cpp, render/particleman]  # descriptive
       - [0xdaba8, cpp, _Unknown/tu_001D9BA8]
       - [0xdabe0, cpp, render/ps2bezierman]
       - [0xdc9f0, cpp, render/ps2graphicsman]
@@ -885,7 +885,8 @@ segments:
       - [0x292c60, .rodata, render/lightman]
       - [0x292ef0, .rodata, main/memcard]
       - [0x2934e8, .rodata, ui/mockupeditor]
-      - [0x293cf8, .rodata, _Unknown/tu_001D8BC8]
+      - [0x293cf8, .rodata, _Unknown/tu_001D50B0]
+      - [0x293d18, .rodata, render/particleman]
       - [0x293fb8, .rodata, render/ps2bezierman]
       - [0x294170, .rodata, render/ps2graphicsman]
       - [0x294ea0, .rodata, _Unknown/tu_001EA408]

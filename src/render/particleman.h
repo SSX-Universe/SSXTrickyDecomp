@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TU_001D8BC8_H
-#define UNKNOWN_TU_001D8BC8_H
+#ifndef RENDER_PARTICLEMAN_H
+#define RENDER_PARTICLEMAN_H
 
 #include "bx/bxobjnode.h"
 #include "math/vector.h"
@@ -75,4 +75,4 @@ public:
     /* 0xB5C */ int UsedCount;
 };
 
-#endif // UNKNOWN_TU_001D8BC8_H
+#endif // RENDER_PARTICLEMAN_H

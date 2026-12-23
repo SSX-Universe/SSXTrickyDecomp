@@ -76,7 +76,7 @@ public:
     /* 0x00C */ char Unknown00C[0x4C4];
 };
 
-// The particle manager (RTTI name, in _Unknown/tu_001D8BC8). Size 0xB60; only what the game uses is declared.
+// The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {
 public:
     cParticleMan(int bucket);
