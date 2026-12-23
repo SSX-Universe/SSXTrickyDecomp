@@ -33,6 +33,9 @@ public:
     void func_001D5098(float a, float r, float g, float b);
     void func_0018E830(float r, float g, float b);
     void func_00184528(const tRGB& colour);
+    // The copies of the two functions above that _Unknown/tu_001FF6A0 holds; nothing calls them.
+    void func_001FF6C8(tRGB colour, float alpha);
+    void func_001FF6D8(float a, float r, float g, float b);
     void func_0014EEE8(const tARGB& colour); // sets the colour
     // The copies of func_0014EEE8 that six other files hold; nothing calls them.
     void func_00196690(const tARGB& colour);

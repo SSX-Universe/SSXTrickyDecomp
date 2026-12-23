@@ -440,7 +440,6 @@ public:
     ~cAIUnknown79C();
     void func_00123060(int first, int second);
     void func_002070A8();
-    void func_00207C30(int unknown);
     void func_00207F18(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
     void func_002083D8(t4Matrix* matrix);
     void func_002083E8(t4Matrix* matrix);

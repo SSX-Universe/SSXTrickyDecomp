@@ -13,40 +13,6 @@
 struct tInstanceRecord;
 union tParticleInstanceRef;
 
-// An INode of the course data (unnamed): the bounds of a part of the course and the offsets of what it holds.
-struct tPS2INode {
-    /* 0x00 */ float BBoxMin[3];
-    /* 0x0C */ float BBoxMax[3];
-    /* 0x18 */ float BBoxCenter[3];
-    /* 0x24 */ short NumPatchesInside;
-    /* 0x26 */ short NumModelsInside;
-    /* 0x28 */ short NumModelsAndGemsInside;
-    /* 0x2A */ short NumSplinesInside;
-    /* 0x2C */ short NumLightsInside;
-    /* 0x2E */ short NumLightsCrossing;
-    /* 0x30 */ short NumParticleModelsInside;
-    /* 0x32 */ char Unknown32[2];
-    /* 0x34 */ int PatchesOffset;
-    /* 0x38 */ union {
-        int ModelsOffset; // resolved to a pointer
-        tInstanceRecord** Models;
-    };
-    /* 0x3C */ int SplinesOffset;
-    /* 0x40 */ int LightsInsideOffset;
-    /* 0x44 */ int LightsCrossingOffset;
-    /* 0x48 */ union {
-        int ParticleModelsOffset; // resolved to a pointer
-        tParticleInstanceRef* ParticleModels;
-    };
-
-    // Descriptive name: inlined in retail's func_00260458; written in place, that function drops from a match to 91.0%.
-    bool isEmpty() const
-    {
-        return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&
-               !ParticleModelsOffset;
-    }
-};
-
 // The entries of a texture group's lists: an index, resolved to a pointer.
 union tPatchRef {
     int Index;
@@ -97,7 +63,10 @@ struct tPS2INode {
     /* 0x3C */ int SplinesOffset;
     /* 0x40 */ int LightsInsideOffset;
     /* 0x44 */ int LightsCrossingOffset;
-    /* 0x48 */ int ParticleModelsOffset;
+    /* 0x48 */ union {
+        int ParticleModelsOffset; // resolved to a pointer
+        tParticleInstanceRef* ParticleModels;
+    };
 
     // Descriptive name: inlined in retail's func_00260458; written in place, that function drops from a match to 91.0%.
     bool isEmpty() const

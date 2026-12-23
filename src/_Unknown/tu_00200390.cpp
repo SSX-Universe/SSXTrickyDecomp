@@ -98,7 +98,7 @@ void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node)
                         t4Vector pos(light->m_fvWorldPos, 1.0f);
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
-                            if (viewPos.Vector.Z < settings->Unknown5C) {
+                            if (viewPos.Vector.Z < settings->HaloDistance) {
                                 node->func_001CC088(light, viewPos.Vector.Z);
                             }
                         }

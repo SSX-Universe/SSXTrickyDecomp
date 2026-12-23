@@ -1164,10 +1164,10 @@ void c1PTrackLoad::unknownSlot8()
         Font1.func_0019D568(1.1f, 46.0f, 54.0f, func_002C5160(getTexts(), 0xE74));
     } else {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        title.func_0019DF90(0, Texts[0], 1.2f, 30.0f, 30.0f, Unknown40C.func_001F1448(1), 0, 1);
+        title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.func_001F1448(1), 0, 1);
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
-    title.func_0019DF90(0, Texts[2], 0.8f, 395.0f, 30.0f, Unknown40C.func_001F1448(5), 0, 1);
+    title.func_0019DF90(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.func_001F1448(5), 0, 1);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1185,22 +1185,22 @@ void c1PTrackLoad::unknownSlot8()
     Font0.righttext(460.0f, y, Texts[9], 1.16f);
     if (mode == 4 || mode == 5) {
         Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
-        line.func_0019E460(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.func_001F1448(17), 0, Unknown40C.Unknown000[0] == 1);
+        line.func_0019E460(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.func_001F1448(17), 0, Unknown40C.Step == 1);
     }
     y = 186.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.func_001F1448(9), 0, Unknown40C.Unknown000[0] == 3);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.func_001F1448(9), 0, Unknown40C.Step == 3);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.func_001F1448(10), 0, Unknown40C.Unknown000[0] == 4);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.func_001F1448(10), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.func_001F1448(11), 0, Unknown40C.Unknown000[0] == 5);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.func_001F1448(11), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.func_001F1448(12), 0, Unknown40C.Unknown000[0] == 6);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.func_001F1448(12), 0, Unknown40C.Step == 6);
     y += 39.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.func_001F1448(14), 0, Unknown40C.Unknown000[0] == 7);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.func_001F1448(14), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.func_001F1448(15), 0, Unknown40C.Unknown000[0] == 8);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.func_001F1448(15), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.func_001F1448(16), 0, Unknown40C.Unknown000[0] == 9);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.func_001F1448(16), 0, Unknown40C.Step == 9);
 }
 #endif
 
@@ -1671,7 +1671,7 @@ void c1PFELoad::unknownSlot8()
     line.func_0019E380(&Font0);
     line.setSound(1);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    title.func_0019DF90(0, Texts[0], 1.2f, 30.0f, 30.0f, Unknown40C.func_001F1448(1), 0, 1);
+    title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.func_001F1448(1), 0, 1);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1694,25 +1694,25 @@ void c1PFELoad::unknownSlot8()
     y += 26.0f;
     Font0.righttext(460.0f, y, Texts[12], 1.16f);
     y = 98.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.func_001F1448(5), 0, Unknown40C.Unknown000[0] == 4);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.func_001F1448(5), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.func_001F1448(6), 0, Unknown40C.Unknown000[0] == 5);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.func_001F1448(6), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.func_001F1448(7), 0, Unknown40C.Unknown000[0] == 6);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.func_001F1448(7), 0, Unknown40C.Step == 6);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.func_001F1448(8), 0, Unknown40C.Unknown000[0] == 7);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.func_001F1448(8), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.func_001F1448(9), 0, Unknown40C.Unknown000[0] == 8);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.func_001F1448(9), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.func_001F1448(10), 0, Unknown40C.Unknown000[0] == 9);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.func_001F1448(10), 0, Unknown40C.Step == 9);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.func_001F1448(11), 0, Unknown40C.Unknown000[0] == 10);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.func_001F1448(11), 0, Unknown40C.Step == 10);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.func_001F1448(12), 0, Unknown40C.Unknown000[0] == 11);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.func_001F1448(12), 0, Unknown40C.Step == 11);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.func_001F1448(13), 0, Unknown40C.Unknown000[0] == 12);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.func_001F1448(13), 0, Unknown40C.Step == 12);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.func_001F1448(14), 0, Unknown40C.Unknown000[0] == 13);
+    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.func_001F1448(14), 0, Unknown40C.Step == 13);
 }
 #endif
 
@@ -2094,7 +2094,7 @@ void cFELoadFromQuit::unknownSlot8()
     title.func_0019E380(&Font1);
     title.setSound(1);
     line.func_0019E380(&Font0);
-    if (Unknown40C.Unknown000[3] != 1) {
+    if (Unknown40C.Finished != 1) {
         line.setSound(1);
     }
     if (UnknownB4 == 4) {
@@ -2422,7 +2422,7 @@ void cRiderRankingLoad::unknownSlot8()
         Font1.func_0019D568(1.1f, 15.0f, 25.0f, func_002C5160(getTexts(), 0xE73));
         Font1.func_0019D568(1.1f, 46.0f, 54.0f, func_002C5160(getTexts(), 0xE74));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        title.func_0019DF90(0, Text0, 1.2f, 320.0f, 110.0f, Unknown40C.func_001F1448(1), 0, 1);
+        title.func_0019DF90(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.func_001F1448(1), 0, 1);
         cUnknown195FF0 message;
         message.func_00196028(&Font0);
         message.func_00195EE8();
@@ -2439,15 +2439,15 @@ void cRiderRankingLoad::unknownSlot8()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, Text2, 1.2f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, Text3, 1.2f, 410.0f, 290.0f, Unknown40C.func_001F1448(3), 1, 1);
+        title.func_0019DF90(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.func_001F1448(3), 1, 1);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 323.0f, Text4, 1.2f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, Text5, 1.2f, 410.0f, 323.0f, Unknown40C.func_001F1448(4), 1, 1);
+        title.func_0019DF90(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.func_001F1448(4), 1, 1);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 356.0f, Text6, 1.2f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, Text7, 1.2f, 410.0f, 356.0f, Unknown40C.func_001F1448(5), 1, 1);
+        title.func_0019DF90(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.func_001F1448(5), 1, 1);
     }
 }
 #endif
