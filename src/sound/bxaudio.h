@@ -86,6 +86,7 @@ public:
     void func_0021C610(cBoarder* rider);
     void func_002337C8(cBoarder* rider);
     virtual void Unknown_2(); // empty
+    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // SSX 3's name
     int func_0021C370(cMonitorInstance* Inst); // monitor callback
     void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds

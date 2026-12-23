@@ -2,6 +2,7 @@
 #define SOUND_ASYNCSYS_H
 
 #include "common.h"
+#include "realmem.h"
 #include "sound/bankmonitor.h"
 
 // How an asynchronous load ended (the PSP build's DWARF names, via the SSX 3 decomp).
@@ -14,7 +15,47 @@ enum eAsyncSysEndState {
 // A circular FIFO of ints (SSX 3's cCircBuffer). Size 0x10.
 class cCircBuffer {
 public:
+    cCircBuffer(int Size)
+    {
+        ArraySize = Size;
+        Head = 0;
+        Tail = 0;
+        Array = new ("CircFIFOBuff", 0) int[ArraySize];
+    }
     ~cCircBuffer();
+    bool Empty() const { return Head == Tail; }
+    bool Full() const { return (Head + 1) % ArraySize == Tail; }
+    int Used() const { return (Head - Tail + ArraySize) % ArraySize; }
+    void Push(int value)
+    {
+        if (!Full()) {
+            Array[Head] = value;
+            if (++Head >= ArraySize) {
+                Head = 0;
+            }
+        }
+    }
+    int Peek(int index) const
+    {
+        if (Empty()) {
+            return -1;
+        }
+        if (index >= Used()) {
+            return -1;
+        }
+        return Array[(Tail + index) % ArraySize];
+    }
+    int Pop()
+    {
+        if (Empty()) {
+            return -1;
+        }
+        int value = Array[Tail];
+        if (++Tail >= ArraySize) {
+            Tail = 0;
+        }
+        return value;
+    }
 
     /* 0x0 */ int ArraySize;
     /* 0x4 */ int* Array;

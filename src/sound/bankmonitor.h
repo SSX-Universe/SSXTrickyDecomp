@@ -58,7 +58,8 @@ public:
     virtual void BANKMONITOR_DestroyAll();
     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback); // destroys the instances that call callback
     virtual void BANKMONITOR_Update(float Time) = 0; // slot 7, overridden by cController (SSX 3's name)
-    virtual void Unknown_8() = 0;
+    // Slot 8, overridden by cBXAudio (SSX 3's name): sets the options' azimuth and elevation, returns the distance squared.
+    virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts) = 0;
 
     int FindFreeInstance(int SkipCount);
     cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);

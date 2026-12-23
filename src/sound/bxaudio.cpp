@@ -15,6 +15,12 @@
 #include "object/objnodes.h"
 #include "fe/fe3dscene.h"
 
+#ifdef SKIP_ASM
+// The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+#endif
+
 // The volume controls' scale factors (unnamed).
 extern float D_00343054;
 extern float D_00343058;
@@ -41,6 +47,14 @@ void func_002CFBB0(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
+#ifdef SKIP_ASM
+void SSXAUDIO_Init(int mode)
+{
+    if (D_00343050 == 0) {
+        D_00343050 = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_DeInit__Fv);
 #ifdef SKIP_ASM
@@ -52,6 +66,62 @@ void SSXAUDIO_DeInit()
 #endif
 
 INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// 90.6%, see doc/problematic_functions.md
+extern const char* D_00343088; // the volume scale factors' .INF file
+
+cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
+    : cController(MaxBanks, numStreams, audioMode),
+      Unknown3830(0),
+      Unknown3840(1),
+      Unknown3844(1),
+      mWindPlaying(0),
+      mDucking(0),
+      mDuckCurValue(1.0f),
+      Unknown38D8(0),
+      mPlayHistory(80),
+      Unknown6E34(0),
+      Unknown6E3C(0),
+      Unknown6E50(0),
+      Unknown6E64(0),
+      Unknown6E68(10),
+      Unknown6E80(0),
+      Unknown6E98(0),
+      Unknown7420(0),
+      Unknown7424(-1),
+      Unknown742C(0),
+      Unknown7430(0),
+      Unknown7434(0),
+      Unknown7438(0),
+      Unknown743C(4),
+      Unknown7440(1.0f),
+      Unknown7444(0),
+      Unknown7448(0),
+      Unknown744C(0),
+      Unknown7450(0),
+      Unknown7454(0),
+      Unknown7DBC(0),
+      Unknown7DC0(0),
+      Unknown7DC4(0),
+      Unknown7DCC(0),
+      Unknown7DD0(0),
+      Unknown7DD4(0)
+{
+    for (int i = 0; i < 7; i++) {
+        mDuckLevel[i] = 1.0f;
+    }
+    SetCurrVolume(0, 0.90909094f);
+    Unknown3838 = audioMode;
+    mPreset = 0;
+    SetPreset(0);
+    func_0021CE78(D_00343088);
+    SetCurrVolume(5, 1.0f);
+    SetCurrVolume(6, 1.0f);
+    for (int i = 0; i < 4; i++) {
+        Unknown6E6C[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", _$_8cBXAudio);
 #ifdef SKIP_ASM
@@ -1584,12 +1654,90 @@ void cBXAudio::ResumeAudio()
 #endif
 
 INCLUDE_ASM("sound/bxaudio", PlayHistoryExists__8cBXAudioi);
+#ifdef SKIP_ASM
+int cBXAudio::PlayHistoryExists(int instance)
+{
+    int used = mPlayHistory.Used();
+    for (int i = 0; i < used; i += 4) {
+        if (instance == mPlayHistory.Peek(i)) {
+            int handle = mPlayHistory.Peek(i + 1);
+            if (handle == 0 || BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", PlayHistoryUpdate__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::PlayHistoryUpdate()
+{
+    int count = mPlayHistory.Used() >> 2;
+    for (int i = 0; i < count; i++) {
+        int instance = mPlayHistory.Pop();
+        int handle = mPlayHistory.Pop();
+        int time = mPlayHistory.Pop();
+        int stop = mPlayHistory.Pop();
+        if (handle < 0) {
+            continue;
+        }
+        if (handle != 0 && !BANKMONITOR_GetHandle(handle, MONITOR_BANK)) {
+            continue;
+        }
+        if (mCounter < time) {
+            mPlayHistory.Push(instance);
+            mPlayHistory.Push(handle);
+            mPlayHistory.Push(time);
+            mPlayHistory.Push(stop);
+        } else if (stop) {
+            BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", PlayHistoryAdd__8cBXAudioiiii);
+#ifdef SKIP_ASM
+void cBXAudio::PlayHistoryAdd(int instance, int handle, int time, int stop)
+{
+    if (mPlayHistory.Full()) {
+        mPlayHistory.Pop();
+        BANKMONITOR_StopHandle(mPlayHistory.Pop(), 0.0f, MONITOR_BANK);
+        mPlayHistory.Pop();
+        mPlayHistory.Pop();
+    }
+    mPlayHistory.Push(instance);
+    mPlayHistory.Push(handle);
+    mPlayHistory.Push(time);
+    mPlayHistory.Push(stop);
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", PlayHistoryTimeout__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::PlayHistoryTimeout(int instance)
+{
+    int count = mPlayHistory.Used(); // as retail: not divided by the 4 words of an entry
+    for (int i = 0; i < count; i++) {
+        int entryInstance = mPlayHistory.Pop();
+        int handle = mPlayHistory.Pop();
+        int time = mPlayHistory.Pop();
+        int stop = mPlayHistory.Pop();
+        if (instance == entryInstance) {
+            if (stop) {
+                BANKMONITOR_StopHandle(handle, 0.0f, MONITOR_BANK);
+            }
+        } else {
+            mPlayHistory.Push(entryInstance);
+            mPlayHistory.Push(handle);
+            mPlayHistory.Push(time);
+            mPlayHistory.Push(stop);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_00215F18);
 
