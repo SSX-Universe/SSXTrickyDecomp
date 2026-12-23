@@ -355,8 +355,6 @@ struct tAIUnknown3264 {
 
 class tAIUnknownTable {
 public:
-    tAIUnknownRoster& getRoster() { return Roster; } // descriptive name; inline in the HUD's constructor
-
     void func_00161840();
     int func_00161928();
     void func_00163980();

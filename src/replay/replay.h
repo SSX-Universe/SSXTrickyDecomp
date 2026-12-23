@@ -190,24 +190,6 @@ public:
     /* 0x20 */ int State; // 9 StartAutoReplay, 10 PreRace, 11 StartRace, 13 ReplayEnd (SSX 3 tReplayState)
     // Whether a recording is being played back (SSX 3: not recording and before the pre-race state).
     bool isPlayback() const { return State != 0 && State < 10; }
-    bool isEndOfPlayback() const { return isPlayback() && Unknown34 == Unknown30; } // SSX 3's
-    // SSX 3's; the local bool is there too.
-    bool isPlaybackInput() const
-    {
-        bool input = State == 3;
-        return input;
-    }
-    // Descriptive names, from SSX 3's states kInstantPlayback (2) and kPlaybackStart (7).
-    bool isInstantPlayback() const
-    {
-        bool instant = State == 2;
-        return instant;
-    }
-    bool isPlaybackStart() const
-    {
-        bool start = State == 7;
-        return start;
-    }
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
     /* 0x2C */ unsigned int Unknown2C;

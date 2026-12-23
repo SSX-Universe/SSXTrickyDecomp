@@ -88,6 +88,8 @@ Rules when carrying a name back from SSX 3:
   from Tricky. Note the chain in the commit message.
 - File names and directory layout (`ai/control/…`, `bx/…`, `shape/cmn/…`) carry over more reliably than
   individual method names.
+- `HUFF_decode` (0x00241E28) is SSX 3's (its `include/huff.h`): Tricky's replay unpacks its blocks through it with 0 as
+  the second argument, as SSX 3's `replay/frameptr.cpp` does.
 
 ## 3. The other builds
 

@@ -22,13 +22,6 @@ inline float fAbs(float x)
     return r;
 }
 
-inline float fAbs(float x)
-{
-    float r;
-    asm("abs.s %0, %1" : "=f"(r) : "f"(x));
-    return r;
-}
-
 // The bare instruction: retail's callers have no test for a NaN and no call to sqrtf (SSX 3's name and body).
 inline float fSqrt(float x)
 {

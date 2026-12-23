@@ -98,7 +98,6 @@ public:
     // Descriptive names. getEntry is what func_001A6AF0 does.
     tHUDEntry* getEntry(int index);
     cFont* getFont();
-    const unsigned short* getText(int id);
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];

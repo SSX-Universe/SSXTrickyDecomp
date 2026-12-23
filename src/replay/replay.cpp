@@ -8,7 +8,7 @@
 #include "replay/replaycache.h"
 #include "object/counternode.h"
 #include "realmem.h"
-#include "util/huff.h"
+#include <huff.h>
 #include <string.h>
 
 // The base the replay saves pointers into the game's table of references against (unnamed).
@@ -689,7 +689,6 @@ void cReplay::startRace()
 
 INCLUDE_ASM("replay/replay", func_00191298__7cReplay);
 #ifdef SKIP_ASM
-// 100.0%, see doc/problematic_functions.md
 // Steps the replay by a frame, by its state.
 void cReplay::func_00191298()
 {
@@ -1476,11 +1475,11 @@ bool cReplayCache::load(char** d)
     int size;
     MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
-    HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Commands));
+    HUFF_decode(*d, 0, Commands);
     *d += size;
     MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
-    HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, Counts);
+    HUFF_decode(*d, 0, Counts);
     *d += size;
     return true;
 }
@@ -1600,7 +1599,7 @@ bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
     int packedSize;
     MEM_copy(&packedSize, *d, 4);
     *d += 4;
-    int size = HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Block));
+    int size = HUFF_decode(*d, 0, Block);
     *d += packedSize;
     WriteData = Block + size;
     readRewind();
