@@ -201,9 +201,12 @@ void cSkelSequence::unknownSlot1()
 }
 #endif
 
-void func_00203D38()
+INCLUDE_ASM("_Unknown/tu_00203A40", unknownSlot0__13cSkelSequence);
+#ifdef SKIP_ASM
+void cSkelSequence::unknownSlot0()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00203A40", __13cSkelSequence);
 

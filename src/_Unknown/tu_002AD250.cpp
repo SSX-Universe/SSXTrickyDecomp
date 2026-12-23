@@ -128,7 +128,7 @@ void cFE3DWidget::unknownSlot8()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$unknownSlot29__11cFE3DWidgeti);
 
-void func_002AD7D0()
+void cFE3DWidget::unknownSlot39()
 {
 }
 

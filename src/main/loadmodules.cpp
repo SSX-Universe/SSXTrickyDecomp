@@ -320,7 +320,7 @@ int cFirstLoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_00245760);
 
-void func_00245838()
+void cFirstLoad::unknownSlot8()
 {
 }
 
