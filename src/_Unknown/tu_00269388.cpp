@@ -64,11 +64,37 @@ void func_002695C8(void* block)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269608);
+INCLUDE_ASM("_Unknown/tu_00269388", func_00269608__FP8t4Vectorffff);
+#ifdef SKIP_ASM
+// Sets the four components.
+void func_00269608(t4Vector* v, float x, float y, float z, float w)
+{
+    v->Vector.X = x;
+    v->Vector.Y = y;
+    v->Vector.Z = z;
+    v->Vector.W = w;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", onListNode__20cListFE3DGetExtentOpP9cListNode);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
+// Descriptive name: lowers a limit to a smaller value.
+static inline void lowerTo(float& limit, float value)
+{
+    if (value < limit) {
+        limit = value;
+    }
+}
+
+// Descriptive name: raises a limit to a larger value.
+static inline void raiseTo(float& limit, float value)
+{
+    if (value > limit) {
+        limit = value;
+    }
+}
+
+// Widens the extent so far by the widget's own.
 void* cListFE3DGetExtentOp::onListNode(cListNode* pNode)
 {
     cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
@@ -76,26 +102,12 @@ void* cListFE3DGetExtentOp::onListNode(cListNode* pNode)
         t3Vector low;
         t3Vector high;
         widget->unknownSlot36(&low, &high);
-        t3Vector* min = Unknown4;
-        if (low.Vector.X < min->Vector.X) {
-            min->Vector.X = low.Vector.X;
-        }
-        if (low.Vector.Y < min->Vector.Y) {
-            min->Vector.Y = low.Vector.Y;
-        }
-        if (low.Vector.Z < min->Vector.Z) {
-            min->Vector.Z = low.Vector.Z;
-        }
-        t3Vector* max = Unknown8;
-        if (max->Vector.X < high.Vector.X) {
-            max->Vector.X = high.Vector.X;
-        }
-        if (max->Vector.Y < high.Vector.Y) {
-            max->Vector.Y = high.Vector.Y;
-        }
-        if (max->Vector.Z < high.Vector.Z) {
-            max->Vector.Z = high.Vector.Z;
-        }
+        lowerTo(Unknown4->Vector.X, low.Vector.X);
+        lowerTo(Unknown4->Vector.Y, low.Vector.Y);
+        lowerTo(Unknown4->Vector.Z, low.Vector.Z);
+        raiseTo(Unknown8->Vector.X, high.Vector.X);
+        raiseTo(Unknown8->Vector.Y, high.Vector.Y);
+        raiseTo(Unknown8->Vector.Z, high.Vector.Z);
     }
     return 0;
 }

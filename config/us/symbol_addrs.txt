@@ -5486,6 +5486,7 @@ unknownSlot8__11cFE3DWidget = 0x002AD380; //type:func
 _vt$9cListNode = 0x003B5B00;
 __tf13cListOperator = 0x00269588; // type:func
 func_002695C8__FPv = 0x002695C8; //type:func
+func_00269608__FP8t4Vectorffff = 0x00269608; //type:func
 onListNode__20cListFE3DGetExtentOpP9cListNode = 0x00269620; //type:func
 __tf18cLoadLessonHandler = 0x0014F4B8; // type:func
 _vt$18cLoadLessonHandler = 0x0036E780;
