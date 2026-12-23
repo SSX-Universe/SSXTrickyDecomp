@@ -152,6 +152,20 @@ struct tDrawStateNode {
 bool func_001C6F98(const tPS2DrawState* a, const tPS2DrawState* b); // whether the two states are the same
 bool func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
 
+// One cached set of view matrices, the graphics manager's from ViewMatrix to ScreenOffset (SSX 3's stand-in names,
+// where its PS2 defer manager keeps them). Size 0x180.
+struct tDeferViewState {
+    /* 0x000 */ t4Matrix World;
+    /* 0x040 */ t4Matrix View;
+    /* 0x080 */ t4Matrix WorldView;
+    /* 0x0C0 */ t4Vector GuardScale;
+    /* 0x0D0 */ t4Vector GuardOffset;
+    /* 0x0E0 */ t4Matrix ViewProj;
+    /* 0x120 */ t4Matrix WorldClip;
+    /* 0x160 */ t4Vector ScreenScale;
+    /* 0x170 */ t4Vector ScreenOffset;
+};
+
 // descriptive name: the PS2 draw state manager. It pools the texture pairs and draw states of the frame's draw calls,
 // remembers the state last applied (Current) and builds the GS packets that change it. Size 0xFA70.
 class cPS2DrawStateMan {
@@ -165,6 +179,7 @@ public:
     void func_001C4340();
     void func_001C4468(int linked);
     void func_001C4638(int a, int b);
+    void func_001C4650(const t4Matrix* matrices); // finds or adds the view state (SSX 3's SelectViewState)
     void func_001C4C38(tWindowRect* window);
     void func_001C4D30(int a, int b);
     void func_001C4D68(tPS2DrawState* state);
@@ -181,8 +196,8 @@ public:
     /* 0x0004 */ tTexStateNode* TexStates; // "Texture State Pool", 0x800 nodes
     /* 0x0008 */ int NumDrawStates;
     /* 0x000C */ tDrawStateNode* DrawStates; // "Draw State Pool", 0x1000 nodes
-    /* 0x0010 */ int Unknown10;
-    /* 0x0014 */ char Unknown14[0x300C];
+    /* 0x0010 */ int NumViewStates; // SSX 3's name
+    /* 0x0020 */ tDeferViewState ViewStates[32];
     /* 0x3020 */ int NumWindows;
     /* 0x3024 */ tWindowRect Windows[64];
     /* 0x3224 */ tTexStateNode* Buckets[512]; // hash buckets of TexStates

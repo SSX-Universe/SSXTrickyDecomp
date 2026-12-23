@@ -8,6 +8,7 @@
 #include "realmem.h"
 #include "render/ps2intc.h"
 #include "render/linebuilder.h"
+#include "math/vu0micro.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
 #include "bx/appman.h"
@@ -61,6 +62,41 @@ static inline void setCommand(tDrawState* state, bool& dirty, int command, unsig
 }
 
 int REF_decode(const void* packed, void* dest, int flag); // EA's refpack decoder
+
+void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+
+// Turns matrix by angle about axis (SSX 3's t4Matrix::rotate).
+static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    rotation.Rows[0].Vector.X = tx * axis.Vector.X + c;
+    rotation.Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    rotation.Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    rotation.Rows[3].Vector.X = 0.0f;
+    rotation.Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    rotation.Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    rotation.Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    rotation.Rows[3].Vector.Y = 0.0f;
+    rotation.Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    rotation.Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    rotation.Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    rotation.Rows[3].Vector.Z = 0.0f;
+    rotation.Rows[0].Vector.W = 0.0f;
+    rotation.Rows[1].Vector.W = 0.0f;
+    rotation.Rows[2].Vector.W = 0.0f;
+    rotation.Rows[3].Vector.W = 1.0f;
+    matrix *= rotation;
+}
 
 INCLUDE_ASM("render/ps2graphicsman", _$_10cBezierMan);
 #ifdef SKIP_ASM
@@ -338,6 +374,39 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 INCLUDE_ASM("render/ps2graphicsman", func_001DC3E0);
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
+#ifdef SKIP_ASM
+// Moves the depth range so that what is drawn at pos comes out bias nearer or further along the view's z axis.
+void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
+{
+    tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
+    ComputeNetMatrix();
+    float zBias;
+    if (bias != 0.0f) {
+        t4Vector axis(CurrentView->Rows[0].Vector.Z, CurrentView->Rows[1].Vector.Z, CurrentView->Rows[2].Vector.Z, 0.0f);
+        t4Vector nearPos = CurrentNetMatrix * pos;
+        t4Vector farPos = CurrentNetMatrix * (pos + axis * bias);
+        float nearZ = nearPos.Vector.Z / nearPos.Vector.W;
+        float farZ = farPos.Vector.Z / farPos.Vector.W;
+        if (nearZ >= -1.0f && nearZ <= 1.0f && farZ >= -1.0f && farZ <= 1.0f) {
+            zBias = ScreenScale.Vector.Z * (farZ - nearZ);
+        } else {
+            zBias = 0.0f;
+        }
+    } else {
+        zBias = 0.0f;
+    }
+    if (zBias != viewport->ZBias) {
+        viewport->ZBias = zBias;
+        float zCentre = 32767.5f;
+        if (mZPSM == 0x31) {
+            zCentre = 8388486.0f;
+        }
+        ScreenOffset.Vector.Z = zCentre + zBias;
+        GuardBandOffset.Vector.Z = zCentre + viewport->ZBias;
+        NetMatrixValid = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DCE08);
 
@@ -1139,17 +1208,85 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Before ComputeNetMatrix, which retail calls here rather than inlining it.
+int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
+{
+    ComputeNetMatrix();
+    return vu0CalcSortZ(point, CurrentNetMatrix, Unknown630);
+}
+
+// Rebuilds the matrices that depend on the view when it has changed. An inline: the functions below have it in line, the
+// ones above and the members retail emits at the end of the file call the copy there.
+inline void cPS2GraphicsMan::ComputeNetMatrix()
+{
+    if (!NetMatrixValid) {
+        NetMatrixValid = 1;
+        ScreenNetMatrix = *CurrentView * ScreenMatrix;
+        ViewMatrix = *CurrentView;
+        GuardBandMatrix = ViewMatrix * GuardBandProjMatrix;
+        CurrentNetMatrix = ViewMatrix * ProjMatrix;
+        mDrawStateMan->func_001C4650(&ViewMatrix);
+        mDrawStateMan->func_001C4C38(&Scissor);
+    }
+}
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", func_001E1730);
 
+// Clips the box through the matrix on VU0: 1 when it is outside, else 2 or 0 by the micro code's other result.
+static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matrix& matrix)
+{
+    int vi1;
+    int vi2;
+    vu0Micro320(min, max, matrix, vi1, vi2);
+    int result = 1;
+    if (vi2 == 0) {
+        result = vi1 != 0 ? 2 : 0;
+    }
+    return result;
+}
+
 INCLUDE_ASM("render/ps2graphicsman", func_001E1B10__15cPS2GraphicsManRC8t4VectorT1);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::func_001E1B10(const t4Vector& min, const t4Vector& max)
+{
+    ComputeNetMatrix();
+    return clipBox(min, max, CurrentNetMatrix);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform)
+{
+    return clipBox(min, max, transform);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1E68);
+INCLUDE_ASM("render/ps2graphicsman", func_001E1E68__15cPS2GraphicsManRC8t4VectorT1);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::func_001E1E68(const t4Vector& min, const t4Vector& max)
+{
+    return clipBox(min, max, GuardBandMatrix);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1EC8);
+INCLUDE_ASM("render/ps2graphicsman", ProjectToScreen__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+t4Vector cPS2GraphicsMan::ProjectToScreen(const t4Vector& v)
+{
+    return vu0ProjectToScreen(v, CurrentNetMatrix, ScreenScale, ScreenOffset);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1F28);
+INCLUDE_ASM("render/ps2graphicsman", ProjectToClip__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+t4Vector cPS2GraphicsMan::ProjectToClip(const t4Vector& v)
+{
+    return vu0ProjectToClip(v, CurrentNetMatrix);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
 
@@ -2317,8 +2454,22 @@ void cPS2GraphicsMan::func_001E9698()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RotateView__15cPS2GraphicsManfRC8t4Vector);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
+{
+    rotateMatrix(*CurrentView, axis, angle);
+    NetMatrixValid = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", TranslateView__15cPS2GraphicsManRC8t4Vector);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::TranslateView(const t4Vector& translation)
+{
+    CurrentView->translate(translation);
+    NetMatrixValid = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", IdentityView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -2330,6 +2481,13 @@ void cPS2GraphicsMan::IdentityView()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", AppendView__15cPS2GraphicsManRC8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::AppendView(const t4Matrix& view)
+{
+    *CurrentView *= view;
+    NetMatrixValid = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -2349,6 +2507,24 @@ void cPS2GraphicsMan::SetView(const t4Matrix& view)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetView__15cPS2GraphicsManfffRC8t4Vector);
+#ifdef SKIP_ASM
+// A view looking from position with the three angles, turned so that z is up.
+void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position)
+{
+    *CurrentView = t4Matrix::Identity;
+    CurrentView->Rows[1].Vector.Y = 0.0f;
+    CurrentView->Rows[2].Vector.Y = 1.0f;
+    CurrentView->Rows[1].Vector.Z = 1.0f;
+    CurrentView->Rows[2].Vector.Z = 0.0f;
+    rotateMatrix(*CurrentView, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), -xAngle);
+    rotateMatrix(*CurrentView, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -zAngle);
+    rotateMatrix(*CurrentView, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), -yAngle);
+    t4Vector offset = -1.0f * position;
+    offset.Vector.W = -offset.Vector.W;
+    CurrentView->translate(offset);
+    NetMatrixValid = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", PopView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM

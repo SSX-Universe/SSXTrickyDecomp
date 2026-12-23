@@ -577,7 +577,7 @@ void cPS2DrawStateMan::func_001C41A0()
     CurrentStateValid = false;
     CurrentDrawState = 0;
     func_001C4220(&Current);
-    Unknown10 = 0;
+    NumViewStates = 0;
     CurrentUnknown1C = -1;
     NumWindows = 0;
     CurrentUnknown20 = -1;
@@ -697,7 +697,55 @@ void cPS2DrawStateMan::func_001C4638(int a, int b)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C4650);
+INCLUDE_ASM("render/bxps2tex", func_001C4650__16cPS2DrawStateManPC8t4Matrix);
+#ifdef SKIP_ASM
+static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
+{
+    return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z && a.Vector.W == b.Vector.W;
+}
+
+static inline bool isSameMatrix(const t4Matrix& a, const t4Matrix& b)
+{
+    return a.Rows[0].Vector.X == b.Rows[0].Vector.X && a.Rows[0].Vector.Y == b.Rows[0].Vector.Y &&
+           a.Rows[0].Vector.Z == b.Rows[0].Vector.Z && a.Rows[0].Vector.W == b.Rows[0].Vector.W &&
+           a.Rows[1].Vector.X == b.Rows[1].Vector.X && a.Rows[1].Vector.Y == b.Rows[1].Vector.Y &&
+           a.Rows[1].Vector.Z == b.Rows[1].Vector.Z && a.Rows[1].Vector.W == b.Rows[1].Vector.W &&
+           a.Rows[2].Vector.X == b.Rows[2].Vector.X && a.Rows[2].Vector.Y == b.Rows[2].Vector.Y &&
+           a.Rows[2].Vector.Z == b.Rows[2].Vector.Z && a.Rows[2].Vector.W == b.Rows[2].Vector.W &&
+           a.Rows[3].Vector.X == b.Rows[3].Vector.X && a.Rows[3].Vector.Y == b.Rows[3].Vector.Y &&
+           a.Rows[3].Vector.Z == b.Rows[3].Vector.Z && a.Rows[3].Vector.W == b.Rows[3].Vector.W;
+}
+
+// Finds the cached view state with the same screen offset and scale, projection and clip matrix as the one given (the
+// graphics manager's, read as a tDeferViewState) and makes it current, or adds a copy. There is no capacity check.
+void cPS2DrawStateMan::func_001C4650(const t4Matrix* matrices)
+{
+    const tDeferViewState* in = reinterpret_cast<const tDeferViewState*>(matrices);
+    CurrentUnknown1C = -1;
+    for (int i = 0; i < NumViewStates; i++) {
+        if (isSameVector(ViewStates[i].ScreenOffset, in->ScreenOffset) &&
+            isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) && isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) &&
+            isSameMatrix(ViewStates[i].WorldClip, in->WorldClip)) {
+            CurrentUnknown1C = i;
+            break;
+        }
+    }
+    if (CurrentUnknown1C < 0) {
+        ViewStates[NumViewStates].World = in->World;
+        ViewStates[NumViewStates].View = in->View;
+        ViewStates[NumViewStates].WorldView = in->WorldView;
+        ViewStates[NumViewStates].GuardScale = in->GuardScale;
+        ViewStates[NumViewStates].GuardOffset = in->GuardOffset;
+        ViewStates[NumViewStates].ViewProj = in->ViewProj;
+        ViewStates[NumViewStates].WorldClip = in->WorldClip;
+        ViewStates[NumViewStates].ScreenScale = in->ScreenScale;
+        ViewStates[NumViewStates].ScreenOffset = in->ScreenOffset;
+        CurrentUnknown1C = NumViewStates;
+        NumViewStates++;
+    }
+    CurrentStateValid = false;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4C38__16cPS2DrawStateManP11tWindowRect);
 #ifdef SKIP_ASM

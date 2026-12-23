@@ -396,7 +396,7 @@ public:
     virtual void func_001E1730(); // slot 78 (signature unknown, declared to keep the vtable order)
     virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
-    virtual void func_001E1E68(); // slot 81 (signature unknown, declared to keep the vtable order)
+    virtual int func_001E1E68(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
     virtual void func_001EA300(); // slot 82 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2F8(); // slot 83 (signature unknown, declared to keep the vtable order)
     // slot 84 (SSX 3's, same job: builds the net matrix when stale, clips the instance, queues its meshes; Tricky's has no
@@ -443,6 +443,9 @@ public:
     // Sets the display up from one mode's values. SSX 3's takes the display size and format and a DTV flag too.
     bool ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat, unsigned int zFormat,
                           short resetMode, short interlace, short fieldMode);
+    int CalcSortZ(const t4Vector& point); // the integer depth sort key of a point (SSX 3's name)
+    t4Vector ProjectToScreen(const t4Vector& v); // SSX 3's names
+    t4Vector ProjectToClip(const t4Vector& v);
     int projOutCode(const t4Vector& point); // the clip outcode of a point already in clip space
     void func_001E9F48(int value);
     void func_001E9F50(int value);
@@ -489,9 +492,20 @@ public:
     /* 0x47C */ cPS2TexMan* mTexMan;
     /* 0x480 */ cPS2DrawStateMan* mDrawStateMan;
     /* 0x484 */ cBezierMan* mBezierMan; // descriptive name
-    /* 0x488 */ char Unknown488[0x188];
+    /* 0x488 */ char Unknown488[0x8];
+    // The view state, in SSX 3's order (its descriptive names).
+    /* 0x490 */ t4Matrix ViewMatrix;          // a copy of *CurrentView (ComputeNetMatrix)
+    /* 0x4D0 */ t4Matrix GuardBandProjMatrix;
+    /* 0x510 */ t4Matrix GuardBandMatrix;     // GuardBandProjMatrix * ViewMatrix
+    /* 0x550 */ t4Vector GuardBandScale;
+    /* 0x560 */ t4Vector GuardBandOffset;
+    /* 0x570 */ t4Matrix ProjMatrix;
+    /* 0x5B0 */ t4Matrix CurrentNetMatrix;    // ProjMatrix * ViewMatrix
+    /* 0x5F0 */ t4Vector ScreenScale;         // clip space to GS pixels, scale
+    /* 0x600 */ t4Vector ScreenOffset;        // and offset
     /* 0x610 */ tWindowRect Scissor;
-    /* 0x618 */ char Unknown618[0x28];
+    /* 0x618 */ char Unknown618[0x18];
+    /* 0x630 */ t4Vector Unknown630; // what CalcSortZ scales (w) and limits (x) its key with
     /* 0x640 */ int Unknown640;
     /* 0x644 */ int Unknown644;
     /* 0x648 */ int Unknown648;
@@ -547,7 +561,8 @@ public:
     /* 0x171C */ int Unknown171C;
     /* 0x1720 */ int Unknown1720;
     /* 0x1724 */ unsigned int ScreenClearColour; // 0x00BBGGRR
-    /* 0x1728 */ char Unknown1728[0x88];
+    /* 0x1730 */ t4Matrix ScreenMatrix;    // view space to GS coordinates (SSX 3's descriptive names)
+    /* 0x1770 */ t4Matrix ScreenNetMatrix; // ScreenMatrix * view
     /* 0x17B0 */ t4Vector ScreenMin;
     /* 0x17C0 */ t4Vector ScreenMax;
     /* 0x17D0 */ int NetMatrixValid;
