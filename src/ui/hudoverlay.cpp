@@ -1258,7 +1258,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
         if (place >= 5) {
             place = 4;
         }
-        func_0019D568(reinterpret_cast<int>(font), suffix.ScaleX, x, y, appText(suffixes[place - 1]));
+        font->func_0019D568(suffix.ScaleX, x, y, appText(suffixes[place - 1]));
     }
     if (Unknown104 & 1) {
         if (D_00337C58->Unknown730->Unknown1C->CurrentAIState != 3) {
@@ -1280,7 +1280,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                 func_001A6BA0(time, text);
                 D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
                 if (entry.Flags & 0x60) {
-                    func_0019DC78(reinterpret_cast<tFE3DFont*>(font), text, reinterpret_cast<t4Vector*>(&extent), entry.ScaleX);
+                    font->textExtent(text, &extent, entry.ScaleX);
                     float x = left + entry.X;
                     float y = top + entry.Y;
                     if (entry.Flags & 0x20) {
@@ -1289,9 +1289,9 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                     if (entry.Flags & 0x40) {
                         y -= extent.H * 0.5f;
                     }
-                    func_0019D568(reinterpret_cast<int>(font), entry.ScaleX, x, y, text);
+                    font->func_0019D568(entry.ScaleX, x, y, text);
                 } else {
-                    func_0019D568(reinterpret_cast<int>(font), entry.ScaleX, left + entry.X, top + entry.Y - lineHeight * entry.ScaleX, text);
+                    font->func_0019D568(entry.ScaleX, left + entry.X, top + entry.Y - lineHeight * entry.ScaleX, text);
                 }
             }
         }
@@ -1331,7 +1331,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                     D_00337FE8.setColour(fade, 0.9f, 0.1f, 0.1f);
                 }
                 if (entry.Flags & 0x60) {
-                    func_0019DC78(reinterpret_cast<tFE3DFont*>(font), text, reinterpret_cast<t4Vector*>(&extent), scale);
+                    font->textExtent(text, &extent, scale);
                     float x = left + entry.X;
                     float y = top + entry.Y;
                     if (entry.Flags & 0x20) {
@@ -1340,10 +1340,10 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                     if (entry.Flags & 0x40) {
                         y -= extent.H * 0.5f;
                     }
-                    func_0019D568(reinterpret_cast<int>(font), scale, x, y, text);
+                    font->func_0019D568(scale, x, y, text);
                 } else {
                     float grown = scale - entry.ScaleX;
-                    func_0019D568(reinterpret_cast<int>(font), scale, left + entry.X - grown * 65.0f, top + entry.Y - grown * 10.0f - scale, text);
+                    font->func_0019D568(scale, left + entry.X - grown * 65.0f, top + entry.Y - grown * 10.0f - scale, text);
                 }
             }
         }
@@ -1361,7 +1361,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
         }
         const tHUDEntry& entry = *getEntry(6);
         float bounce = func_001A68F8(rider->Unknown090, 1.5f);
-        float textWidth = func_0019DA30(reinterpret_cast<tFE3DFont*>(font), speedText, 0, entry.ScaleX + bounce);
+        float textWidth = font->textExtent(speedText, 0, entry.ScaleX + bounce);
         float scale = entry.ScaleX + bounce;
         float x = left + entry.X;
         float y = top + entry.Y;
@@ -1394,9 +1394,9 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                 } else {
                     func_0017CE38(text, appText(0x116), event.getValue() - 1);
                 }
-                float textWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(font), text, 0, scale);
+                float textWidth = font->textExtent(text, 0, scale);
                 D_00337FE8.setColour(fade, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
-                func_0019D568(reinterpret_cast<int>(font), scale, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
+                font->func_0019D568(scale, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
                 break;
             }
         }
@@ -1404,11 +1404,11 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
     if (Unknown104 & 8) {
         const tHUDEntry& entry = *getEntry(4);
         char text[16];
-        sprintf(text, "%d", boarder->Unknown5820.UnknownF0);
+        sprintf(text, "%d", boarder->Unknown5820.Unknown74.Unknown7C);
         float x = left + entry.X;
         float scale = entry.ScaleX * rider->Unknown084;
         if (entry.Flags & 8) {
-            x -= func_0019DA30(reinterpret_cast<tFE3DFont*>(font), text, 0, scale);
+            x -= font->textExtent(text, 0, scale);
         }
         if (rider->Unknown084 != 1.0f) {
             D_00337FE8.setColour(alpha, 0.0f, 1.0f, 0.0f);
@@ -1434,7 +1434,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                 text[0] = 'X';
                 text[1] = event.getValue() + '0';
                 text[2] = 0;
-                float textWidth = func_0019DA30(reinterpret_cast<tFE3DFont*>(font), text, 0, entry.ScaleX);
+                float textWidth = font->textExtent(text, 0, entry.ScaleX);
                 font->func_0019D3F0(entry.ScaleX, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
                 break;
             }
@@ -1469,7 +1469,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
             if (D_00337C58->Unknown730->Unknown1C->Tick & 0x20) {
                 D_00337FE8.func_0014EEE8(titleColour);
                 cFont* titleFont = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
-                func_0019D770(reinterpret_cast<int>(titleFont), entry.ScaleX, left + entry.X, top + titleY, appText(0xDF2));
+                titleFont->func_0019D770(entry.ScaleX, left + entry.X, top + titleY, appText(0xDF2));
             }
             cPauseMenuOverlay* overlay = D_00337C58->Unknown730->Unknown38->func_001A7C58();
             cGameTrickInfo* info = overlay->func_001BE848();
@@ -1492,8 +1492,8 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                     D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 0.0f);
                     func_0017CE38(text, appText(0xE29), value);
                     float x = left + entry.X;
-                    float textWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(font), text, 0, entry.ScaleY);
-                    func_0019D568(reinterpret_cast<int>(font), entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                    float textWidth = font->textExtent(text, 0, entry.ScaleY);
+                    font->func_0019D568(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
                 }
                 break;
             } else if (event.Type == 10) {
@@ -1512,8 +1512,8 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                         func_001A6BA0(event.getValue(), text + 1);
                     }
                     float x = left + entry.X;
-                    float textWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(font), text, 0, entry.ScaleY);
-                    func_0019D568(reinterpret_cast<int>(font), entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                    float textWidth = font->textExtent(text, 0, entry.ScaleY);
+                    font->func_0019D568(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
                 }
                 break;
             }
@@ -1557,7 +1557,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                             id = 0xE27;
                         }
                     }
-                    float textWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(font), appText(id), 0, scale);
+                    float textWidth = font->textExtent(appText(id), 0, scale);
                     if (offset > 0.0f && MarkerTypes[i] == 1) {
                         offset = 0.0f;
                     }
@@ -1568,7 +1568,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                     } else {
                         x += 3.0f;
                     }
-                    func_0019D568(reinterpret_cast<int>(font), scale, x, y + offset, appText(id));
+                    font->func_0019D568(scale, x, y + offset, appText(id));
                     break;
                 }
                 case -1:
@@ -1609,12 +1609,12 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
                 float bounce = func_001A68F8(rider->Unknown098, 0.7f);
                 float nameScale = entry.ScaleX + bounce;
                 float titleScale = entry.ScaleY + bounce;
-                func_0019D568(reinterpret_cast<int>(font), nameScale, left + entry.X, top + entry.Y - lineHeight * nameScale, name);
-                func_0019D568(reinterpret_cast<int>(font), titleScale, left + entry.X, top + entry.Y, title);
+                font->func_0019D568(nameScale, left + entry.X, top + entry.Y - lineHeight * nameScale, name);
+                font->func_0019D568(titleScale, left + entry.X, top + entry.Y, title);
             } else if (rider->Unknown094 < 3) {
                 const tHUDEntry& next = rider->Unknown094 == 0 ? *getEntry(38) : *getEntry(39);
-                func_0019D568(reinterpret_cast<int>(font), next.ScaleX, left + next.X, top + next.Y - lineHeight * next.ScaleX, goal);
-                func_0019D568(reinterpret_cast<int>(font), next.ScaleY, left + next.X, top + next.Y, points);
+                font->func_0019D568(next.ScaleX, left + next.X, top + next.Y - lineHeight * next.ScaleX, goal);
+                font->func_0019D568(next.ScaleY, left + next.X, top + next.Y, points);
             }
         }
     }
@@ -1623,11 +1623,11 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
         cFont* errorFont = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
         if (replay->ShowError > 0) {
             float scale = 1.0f;
-            float textWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(errorFont), appText(0x1B8), 0, scale);
+            float textWidth = errorFont->textExtent(appText(0x1B8), 0, scale);
             float x = left + width * 0.5f - textWidth * 0.5f;
             float y = top + height - 30.0f;
             D_00337FE8.setColour(alpha, 1.0f, 198.0f / 255.0f, 0.0f);
-            func_0019D568(reinterpret_cast<int>(errorFont), scale, x, y, appText(0x1B8));
+            errorFont->func_0019D568(scale, x, y, appText(0x1B8));
         }
     }
 }
