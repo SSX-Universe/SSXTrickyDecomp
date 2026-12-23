@@ -337,8 +337,6 @@ segments:
       - [0x141ef8, cpp, util/huffread]
       - [0x142e48, cpp, util/huffwrite]
       - [0x144b88, cpp, main/loadmodules]  # descriptive
-      - [0x151328, cpp, _Unknown/tu_00250328]
-      - [0x151368, cpp, _Unknown/tu_00250368]
       - [0x151420, cpp, _Unknown/unk_00250420]
       - [0x151428, cpp, _Unknown/tu_00250428]
       - [0x152390, cpp, _Unknown/tu_00251390]
@@ -916,7 +914,6 @@ segments:
       - [0x2a5a00, rodata]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b30, .rodata, main/loadmodules]
-      - [0x2a6a98, .rodata, _Unknown/tu_00250328]
       - [0x2a74e8, .rodata, intersect/aifwddiff]
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]

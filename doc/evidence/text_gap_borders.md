@@ -311,7 +311,6 @@ borders. They become one unit only when it is certain which file the small unit 
 | `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
 | `_Unknown/tu_00172020` | 172020-1720C0 | 1714C0-1720C0 |
 | `_Unknown/tu_001722A8` | 1722A8-1722E8 | 1720C0-1722E8 |
-| `_Unknown/tu_00250368` | 250368-250420 | 24FF58-250420 |
 | `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
 | `_Unknown/tu_00265E90` | 265E90-265ED0 | 265DD8-265ED0 |
 
@@ -395,6 +394,7 @@ only what GCC writes at the end of a file.
 | 182060-1820B0 | `_Unknown/tu_00181AD0` | the name string of its type info (cReplayRecordHeader, 0x386FD0) follows cGameState's (0x386FC0, used by 0x181FF0 of the unit) directly; the vtable of cLoadModule at 0x386F40 holds 0x182060 | type info 0x182070 ends the file; ordinary functions follow from 0x1820B0 |
 | 19B090-19B0D0 | `_Unknown/tu_00198810` | the name string of its type info (cReplayRecordHeader, 0x38C910) follows cAnimObjectNodeState's (0x38C8F8, used by 0x19AF10 of the unit) directly, and the unit's own 0x19AF60 and 0x19AFD8 use the same string | the file's last type info; ordinary functions follow from 0x19B0D0 |
 | 1CBB38-1CBBC8 | `object/keyframeanim` | the name strings of its type info (cAnimFrameState 0x391BA8, cReplayRecordHeader 0x391BC0) follow cAnimFrame's (0x391B90, used by 0x1CBAA0 of the unit) with only that class's base table between | type info 0x1CBB88 ends the file, after the copy of operator delete 0x1CBAF8 |
+| 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
 
 ## Small units kept
 
@@ -410,7 +410,6 @@ only what GCC writes at the end of a file.
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
-| `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/tu_00260FE0` | 260FE0 | type info of `cCourseResolve`, and no function of that class in the unit before it |
 | `_Unknown/tu_00265E50` | 265E50 | type info of `cGameModule`, and no function of that class in the unit before it |
