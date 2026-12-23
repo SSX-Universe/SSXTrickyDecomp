@@ -121,10 +121,9 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", setVelocity__16tParticleEmitterRC8t4Vectorf)
 void tParticleEmitter::setVelocity(const t4Vector& velocity, float spread)
 {
     V0 = velocity / Damp;
-    float speed = ~V0;
     t4Vector side = !(velocity.x() != 0.0f ? velocity % t4Vector(0.0f, 1.0f, 0.0f, 0.0f)
                                            : velocity % t4Vector(1.0f, 0.0f, 0.0f, 0.0f));
-    Vr0 = side * spread * speed;
+    Vr0 = side * spread * ~V0;
     Vr1 = V0 % side * spread;
     Vr2 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     V0 -= 1.5f * (Vr0 + Vr1 + Vr2);

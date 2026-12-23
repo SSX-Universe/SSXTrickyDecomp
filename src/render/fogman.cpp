@@ -169,8 +169,7 @@ void cFogObjMan::func_0017DF00()
                         continue;
                     }
                 }
-                t4Vector centre((instance->m_fvMin + instance->m_fvMax) * 0.5f, 1.0f);
-                t4Vector offset = centre - camera;
+                t4Vector offset = t4Vector((instance->m_fvMin + instance->m_fvMax) * 0.5f, 1.0f) - camera;
                 offset.Vector.W = 0.0f;
                 float distance = ~offset;
                 if (distance >= 20000.182f) {

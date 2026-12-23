@@ -24,8 +24,7 @@ void tNodeEffect::func_001D8BC8()
     if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
-    int index = bracket(0, BlendMode, 10);
-    int blendMode = D_00392CF8[index];
+    int blendMode = D_00392CF8[bracket(0, BlendMode, 10)];
     graphics->func_001E94E8(1);
     graphics->func_001E9478(0, 0, 0.08f);
     graphics->func_001E9418(blendMode);

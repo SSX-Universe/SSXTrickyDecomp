@@ -367,3 +367,9 @@ is still wrong. Other conversions stay plain casts. The counts by unit and by fu
 [evidence/float_to_int_f4.md](evidence/float_to_int_f4.md); to find the functions that use it, search `src/` for its name.
 | `func_001EDEF0__21cReplayControlOverlay` | `ui/replayoverlay` | 99.2% | Retail loads the list (0x3EC) again after its first use in two places, ours keeps it in a register. | - |
 | `func_001F00C8__14cReplayOverlay` | `ui/replayoverlay` | 89.1% | Retail leaves the pad search without a flag. | while, break (53.6), continue, an inline returning the pad (80.7) |
+| `func_001D8BC8__11tNodeEffect` | `_Unknown/tu_001D8BC8` | 87.6% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |
+| `setVelocity__16tParticleEmitterRC8t4Vectorf` | `_Unknown/tu_001D50B0` | 83.8% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |
+| `func_001F0F48__14cUnknown1F0E58` | `_Unknown/tu_001F08D0` | 61.3% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |
+| `func_0017DF00__10cFogObjMan` | `render/fogman` | 92.6% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |
+| `func_001EF990__14cReplayOverlayi` | `ui/replayoverlay` | 98.1% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |
+| `func_001CC190__14cLensFXObjNode` | `_Unknown/tu_001CBDB8` | 98.5% | Matches with a one-use local for an intermediate value (notes/steering). | the value in place |

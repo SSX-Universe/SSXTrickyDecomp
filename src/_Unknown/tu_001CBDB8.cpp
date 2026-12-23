@@ -172,9 +172,7 @@ void cLensFXObjNode::func_001CC190()
         // The depth is taken a little nearer to the camera.
         t3Vector toCamera(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
                           Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
-        t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
-        t4Vector screenFront = graphics->GetScreenCoord(front);
-        halo->Unknown20 = screenFront.z();
+        halo->Unknown20 = graphics->GetScreenCoord(position - t4Vector(toCamera * depth, 0.0f)).z();
 
         t4Vector right = transformed(t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         t4Vector above = transformed(t4Vector(0.0f, -1.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);

@@ -126,23 +126,20 @@ float cUnknown1F0E58::func_001F0F48()
     case RECORDTYPE_WAVE: {
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
-        float wave = func_00250D60(static_cast<float>(Count) / Rate * 6.28318f);
         float middle = (end + base) * 0.5f;
-        float value = middle + wave * (end - middle);
         if (Count == 0) {
             return 0.0f;
         }
-        return value;
+        return middle + func_00250D60(static_cast<float>(Count) / Rate * 6.28318f) * (end - middle);
     }
     case RECORDTYPE_LINE: {
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
-        float range = end - base;
         float part = static_cast<float>(Count) / Rate;
         if (static_cast<float>(Count) > Rate) {
             part = 1.0f;
         }
-        return base + range * part;
+        return base + (end - base) * part;
     }
     }
     return 0.0f;

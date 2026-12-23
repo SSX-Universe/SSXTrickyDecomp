@@ -1289,8 +1289,8 @@ void cReplayOverlay::func_001EF990(int state)
             }
             int view = D_0032B390.func_00166550(
                 D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown448]->Unknown0->Unknown464->Unknown65);
-            cBoarder* rider = (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008();
-            D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(rider);
+            D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(
+                (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008());
             if (!D_00337C58->Unknown730->Unknown40->EndReplay) {
                 D_00337C58->Unknown730->func_00181D60();
             }
