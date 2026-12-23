@@ -368,6 +368,13 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
 | `tu_00168720` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
 | `tu_00222998` | `sound/monitor` | `cMonitorInstance`, `MONITOR_Callback`, the `cMonitor` constructor, then the rest of `cMonitor`, the order of SSX 3 `sound/monitor.cpp` |
+| `tu_00225A90` | `sound/musicsys` | more `cMusicSys` methods; the file's one static initialiser, `__tf9cMusicSys` and `operator delete` copies are only at its end |
+
+Not split: EA's `libs/pathxSND.c` code (0x222FE8-0x223CA8) stays in `sound/musicsys`. Its `__FILE__` string names another
+source file, but `.data` rules out a separate object: `cMusicSys`'s variables (0x343148-0x343157) sit between the
+PATH hooks (0x343130-0x343147) and the PATH slot array (0x343158), so the file was probably included into
+`musicsys`. `_Unknown/tu_00222F88` uses the same slot array and follows `monitor`'s `operator delete` copy, so it
+is probably the start of this file too.
 
 ## `object/railmannode` class mapping
 
