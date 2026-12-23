@@ -11,8 +11,8 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,710 | 88.45% |
-| Partial | 255 | 2.93% |
+| Matching | 7,714 | 88.49% |
+| Partial | 251 | 2.88% |
 | Not started | 752 | 8.63% |
 | **Total** | **8,717** | |
 
@@ -20,7 +20,7 @@ Of the matching functions, 430 are type info: the compiler writes them from the 
 
 **Copies the compiler wrote:** another 170 of the matching functions (9,240 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
-Code matched: 1,557,448 of 2,065,800 bytes (75.39%).
+Code matched: 1,559,640 of 2,065,800 bytes (75.50%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 |---|---|---|---|---|---|
 | `ui/overlayman` | descriptive | 281 | 24 | 0 | 305 |
 | `object/railmannode` |  | 274 | 5 | 0 | 279 |
-| `fe/fe3dwidgets` | descriptive | 253 | 3 | 5 | 261 |
+| `fe/fe3dwidgets` | descriptive | 254 | 2 | 5 | 261 |
 | `ai/boarder` | descriptive | 216 | 6 | 0 | 222 |
 | `sound/bxaudio` | descriptive | 204 | 3 | 1 | 208 |
 | `render/ps2graphicsman` |  | 196 | 9 | 4 | 209 |
@@ -236,7 +236,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002356A0` | placeholder | 7 | 0 | 0 | 7 |
 | `mem/memvalid` |  | 7 | 0 | 0 | 7 |
 | `realcore/system/cmn/timer` |  | 7 | 0 | 0 | 7 |
-| `render/bxps2ds` |  | 5 | 2 | 0 | 7 |
+| `render/bxps2ds` |  | 7 | 0 | 0 | 7 |
 | `_Unknown/tu_001029D0` | placeholder | 6 | 0 | 1 | 7 |
 | `_Unknown/tu_00108110` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_0010B068` | placeholder | 5 | 1 | 3 | 9 |
@@ -322,7 +322,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0016E518` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_0019E7A0` | placeholder | 2 | 0 | 0 | 2 |
-| `_Unknown/tu_001C7290` | placeholder | 1 | 1 | 0 | 2 |
+| `_Unknown/tu_001C7290` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_001CAEF8` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_0020D928` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_00222F88` | placeholder | 2 | 0 | 0 | 2 |
@@ -2389,12 +2389,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_001C7290` (placeholder)
 
-1 matching, 1 partial, 0 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_001C7290(cGame*)` | Matching | 100.00% | 88 |
-| `func_001C72E8(cGame*)` | Partial | 99.99% | 1320 |
+| `func_001C72E8(cGame*)` | Matching | 100.00% | 1320 |
 
 ### `_Unknown/tu_001C7E90` (placeholder)
 
@@ -6027,7 +6027,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dwidgets` (descriptive)
 
-253 matching, 3 partial, 5 not started (261 total)
+254 matching, 2 partial, 5 not started (261 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6238,6 +6238,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWNameEntry::unknownSlot11` | Matching | 100.00% | 808 |
 | `cFE3DProgressBar::unknownSlot11` | Matching | 100.00% | 1704 |
 | `cFE3DScrollingText::unknownSlot11` | Matching | 100.00% | 928 |
+| `cFE3DWColouredText::unknownSlot11` | Matching | 100.00% | 648 |
 | `cFE3DWSingleLineText::unknownSlot11` | Matching | 100.00% | 304 |
 | `cFE3DIcon::unknownSlot11` | Matching | 100.00% | 200 |
 | `cFE3DWText::unknownSlot12` | Matching | 100.00% | 40 |
@@ -6284,7 +6285,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWEntry::unknownSlot4(int)` | Matching | 100.00% | 104 |
 | `cFE3DWText::unknownSlot9(tVec4F const &)` | Matching | 100.00% | 112 |
 | `cFE3DWEntry::unknownSlot9(tVec4F const &)` | Matching | 100.00% | 136 |
-| `cFE3DWColouredText::unknownSlot11` | Partial | 99.20% | 648 |
 | `cFE3DWEntry::unknownSlot36(t4Vector *, t4Vector *)` | Partial | 98.85% | 768 |
 | `cFE3DWNameEntry::unknownSlot28(tFE3DUnknown74 const *)` | Partial | 98.06% | 832 |
 
@@ -8322,17 +8322,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `render/bxps2ds`
 
-5 matching, 2 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGSPacket::closeList(unsigned long *&, int)` | Matching | 100.00% | 520 |
 | `cGSPacket::setAlpha(int, unsigned char, int)` | Matching | 100.00% | 272 |
+| `cGSPacket::setClamp(int, int)` | Matching | 100.00% | 104 |
+| `cGSPacket::setScissor(int, int, int, int)` | Matching | 100.00% | 120 |
 | `cGSPacket::setTest(int, int, int, int)` | Matching | 100.00% | 200 |
 | `cGSPacket::setZBuffer(unsigned int, unsigned int, int, int)` | Matching | 100.00% | 120 |
 | `cGSPacket::texFlush` | Matching | 100.00% | 48 |
-| `cGSPacket::setScissor(int, int, int, int)` | Partial | 94.00% | 120 |
-| `cGSPacket::setClamp(int, int)` | Partial | 91.73% | 104 |
 
 ### `render/bxps2tex`
 
