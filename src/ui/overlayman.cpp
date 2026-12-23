@@ -3483,7 +3483,7 @@ void cRaceResultsOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001A88F8()
 {
     cResultsOverlay::func_001A88F8();
@@ -5285,7 +5285,6 @@ int cPointDistributionOverlay::func_001BA300()
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__25cPointDistributionOverlay);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cPointDistributionOverlay::func_001A88F8()
 {
     int done = 0;

@@ -684,7 +684,6 @@ void cGame::func_00180C70()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__5cGame);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 void cGame::func_00182068()
 {
     D_00337C58->Unknown724->SetScreenClearColour(Unknown5C);
@@ -853,7 +852,7 @@ bool cGame::func_001815A0()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__5cGame);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 void cGame::func_00181638()
 {
     if (Unknown40) {
