@@ -5,6 +5,7 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi` | `_Unknown/tu_0025EDF0` | 97.2% | v0 and v1 swapped for the instance pointer and row stride. | Combined and separate null guards, local row index. |
 | `func_002C5070` | `realcore/std/cmn/locale` | 83.8% | Shift increment outside branch delay slot. | Forward index, signed and sentinel countdown. |
 | `func_002C5038` | `realcore/std/cmn/locale` | 50.0% | Byte loop delay slots differ. | Corrected branch guard and countdown loop. |
 | `func_002CF608` | `realcore/system/ps2/inittmr` | 78.1% | Pointer instead of scaled index. | Break, return, and unequal loop bound. |

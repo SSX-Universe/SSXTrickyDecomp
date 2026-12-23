@@ -1,7 +1,18 @@
 #include "common.h"
 #include "object/counternode.h"
+#ifdef SKIP_ASM
+#include "object/scriptnode.h"
+
+float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
+#endif
 
 INCLUDE_ASM("object/counternode", _$_15cControllerNode);
+#ifdef SKIP_ASM
+cControllerNode::~cControllerNode()
+{
+    clearActiveNode(Instance);
+}
+#endif
 
 INCLUDE_ASM("object/counternode", loseFocus__15cControllerNode);
 #ifdef SKIP_ASM
@@ -32,8 +43,29 @@ void cControllerNode::expire(const bool runscript)
 #endif
 
 INCLUDE_ASM("object/counternode", runExpireScript__15cControllerNode);
+#ifdef SKIP_ASM
+bool cControllerNode::runExpireScript()
+{
+    int script = func_0025FE78(&D_00346488, Instance, 3);
+    if (script >= 0) {
+        func_0013D538(script, Instance);
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("object/counternode", signal__15cControllerNodeif);
+#ifdef SKIP_ASM
+void cControllerNode::signal(int signal, float arg)
+{
+    if (signal == 7) {
+        Instance->m_iFlags &= ~0x800u;
+    } else if (signal == 8) {
+        Instance->m_iFlags |= 0x800;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/counternode", setActiveNode__15cControllerNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
@@ -57,7 +89,13 @@ void cControllerNode::clearActiveNode(tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013AAD0);
+INCLUDE_ASM("object/counternode", func_0013AAD0__15cControllerNodePvT1);
+#ifdef SKIP_ASM
+float cControllerNode::func_0013AAD0(void* input, void* output)
+{
+    return func_0025BF48(&D_00346488, input, output, Instance);
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013AAF8);
 
@@ -66,18 +104,68 @@ INCLUDE_ASM("object/counternode", func_0013ABF0);
 INCLUDE_ASM("object/counternode", func_0013AC88);
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__15cControllerNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cBxSortObjNode::writeToReplayFrame(data);
+    func_00192F78(data, this, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013AF38);
+INCLUDE_ASM("object/counternode", __9cDeadNodeP15tInstanceRecordi);
+#ifdef SKIP_ASM
+cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(13, 5, inst)
+{
+    Instance->m_iFlags &= ~0xF0u;
+    Instance->m_iFlags &= ~2u;
+    Instance->m_iFlags |= 4;
+    if (flag) {
+        Instance->m_iFlags |= 0x800;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013AFB8);
+INCLUDE_ASM("object/counternode", _$_9cDeadNode);
+#ifdef SKIP_ASM
+cDeadNode::~cDeadNode()
+{
+    Instance->m_iFlags &= ~0xF0u;
+    Instance->m_iFlags &= ~2u;
+    Instance->m_iFlags |= 4;
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013AFF8);
+INCLUDE_ASM("object/counternode", __12cRestoreNodeP15tInstanceRecord);
+#ifdef SKIP_ASM
+cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(3, 0x3EE, inst)
+{
+    Instance->m_iFlags &= ~0xF0u;
+    Instance->m_iFlags &= ~2u;
+    Instance->m_iFlags |= 4;
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013B060);
+INCLUDE_ASM("object/counternode", _$_12cRestoreNode);
+#ifdef SKIP_ASM
+cRestoreNode::~cRestoreNode()
+{
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013B078);
+INCLUDE_ASM("object/counternode", __12cRestoreNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cRestoreNode::cRestoreNode(int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013B0B0);
+INCLUDE_ASM("object/counternode", writeToReplayFrame__12cRestoreNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRestoreNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cControllerNode::writeToReplayFrame(data);
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013B0B8);
 

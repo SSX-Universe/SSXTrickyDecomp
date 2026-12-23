@@ -37,7 +37,7 @@ struct tInstanceRecord {
     /* 0xD8 */ t3vect m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
-    /* 0xEC */ char UnknownEC[4];
+    /* 0xEC */ struct tInstanceScripts* UnknownEC;
     /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
 };
 
@@ -68,8 +68,24 @@ public:
     void setActiveNode(tInstanceRecord* inst);
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();
+    float func_0013AAD0(void* input, void* output);
 
     /* 0x28 */ tInstanceRecord* Instance; // the world instance it drives
+};
+
+// Type names from the RTTI strings at 0x36B4B0 and 0x36B498.
+class cDeadNode : public cControllerNode {
+public:
+    cDeadNode(tInstanceRecord* inst, int flag);
+    virtual ~cDeadNode();
+};
+
+class cRestoreNode : public cControllerNode {
+public:
+    cRestoreNode(tInstanceRecord* inst);
+    cRestoreNode(int bucket, cBxReplayFrame* data);
+    virtual ~cRestoreNode();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
 // A counter node's saved state, written to the replay as one block. Size 0x10.

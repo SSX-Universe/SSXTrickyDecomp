@@ -27,6 +27,21 @@ struct tScriptData {
     /* 0x00 */ int NumCommands;
     /* 0x04 */ char* Commands;
 };
+struct tInstanceScripts {
+    /* 0x00 */ char Unknown00[0x14];
+    /* 0x14 */ short Index;
+};
+
+struct tCourseScripts {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int (*Indices)[7];
+    /* 0x14 */ char Unknown14[0x14];
+    /* 0x28 */ tScriptData* Scripts;
+};
+
+int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index);
+tScriptData* func_0025FEB8(cObjUnknown346488* table, int script);
+
 // What the script table (D_00346488) hands out for a script (unnamed; 0x0025FEB8 and 0x00260E68).
 tScriptData* func_00260E68(cObjUnknown346488* table, int script);
 
