@@ -45,23 +45,24 @@ void cPS2TexMan::Init()
 
 INCLUDE_ASM("render/bxps2tex", func_001C0DA8__10cPS2TexMan);
 #ifdef SKIP_ASM
-// 79.21%, see doc/problematic_functions.md
 // The course has a pair of settings for one player and another for more; TEX1's K is -log2 of the first number, shifted
 // by L (the second), with four fraction bits.
 void cPS2TexMan::func_001C0DA8()
 {
     cGame* game = D_00337C58->Unknown730;
     if (game && game->Unknown2C && game->Unknown2C->Unknown68) {
-        float scale;
-        Unknown00 = 0;
+        float bias;
         if (game->Unknown298 == 1) {
-            scale = game->Unknown2C->Unknown6C;
+            Unknown00 = 0;
             Unknown04 = game->Unknown2C->Unknown70;
+            bias = -(logf(game->Unknown2C->Unknown6C) / 0.6931472f * (1 << Unknown04));
+            Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         } else {
-            scale = game->Unknown2C->Unknown74;
+            Unknown00 = 0;
             Unknown04 = game->Unknown2C->Unknown78;
+            bias = -(logf(game->Unknown2C->Unknown74) / 0.6931472f * (1 << Unknown04));
+            Unknown08 = EA::Math::floatToInt(bias * 16.0f);
         }
-        Unknown08 = EA::Math::floatToInt(-(logf(scale) / 0.6931472f * (1 << Unknown04)) * 16.0f);
     } else {
         Unknown00 = 1;
         Unknown04 = 0;

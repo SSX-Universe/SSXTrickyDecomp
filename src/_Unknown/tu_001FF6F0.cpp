@@ -172,36 +172,32 @@ void cVideoStream::UploadShape()
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", AllocStreamShape__12cVideoStreamiii);
 #ifdef SKIP_ASM
-// 93.1%, see doc/problematic_functions.md
 SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
 {
     int type;
     int pixelSize;
-    int imageSize;
     int size;
     switch (format) {
     case 0:
         pixelSize = (width * height) >> 1;
-        imageSize = pixelSize + sizeof(SHAPE);
-        size = imageSize;
+        size = pixelSize + sizeof(SHAPE);
         break;
     case 1:
         pixelSize = width * height * 2;
-        imageSize = pixelSize + sizeof(SHAPE);
-        size = imageSize;
+        size = pixelSize + sizeof(SHAPE);
         type = SHAPE_type(16);
         break;
     case 2:
         pixelSize = width * height;
-        imageSize = pixelSize + sizeof(SHAPE);
-        size = imageSize + sizeof(SHAPE) + 0x400;
+        size = pixelSize + sizeof(SHAPE);
+        size += sizeof(SHAPE) + 0x400;
         type = SHAPE_type(8);
         break;
     }
 
     char* data = new ("VidStreamShape", 0) char[size];
     SHAPE* shape = reinterpret_cast<SHAPE*>(data);
-    SHAPE* clut = reinterpret_cast<SHAPE*>(data + imageSize);
+    SHAPE* clut = reinterpret_cast<SHAPE*>(data + (pixelSize + sizeof(SHAPE)));
     MEM_fill(shape, 0, sizeof(SHAPE));
     shape->type = type;
     shape->width = width;
