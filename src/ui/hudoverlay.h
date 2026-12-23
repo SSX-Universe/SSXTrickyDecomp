@@ -4,17 +4,64 @@
 #include "ui/overlayman.h"
 #include "math/vector.h"
 
+// Where and how one part of the HUD is drawn. Descriptive names.
 struct tHUDEntry {
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ float X;
+    /* 0x04 */ float Y;
+    /* 0x08 */ int Flags;
+    /* 0x0C */ float ScaleX;
+    /* 0x10 */ float ScaleY;
 };
 
 struct tHUDTable {
     /* 0x000 */ tHUDEntry Entries[53];
 };
 
+// How one number of the HUD is drawn: D_00338008 has 14 of them. Descriptive name.
+struct tHUDScale {
+    /* 0x00 */ float Unknown00;
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ float Unknown10; // an angle in degrees
+};
+
+struct tHUDRiderScale {
+    /* 0x0 */ float Unknown0; // starts at the tHUDScale's
+    /* 0x4 */ int Unknown4;
+};
+
+// What the HUD keeps for each rider with a view. Descriptive name.
+struct tHUDRider {
+    /* 0x000 */ float Unknown000;
+    /* 0x004 */ char Unknown004[8];
+    /* 0x00C */ tHUDRiderScale Unknown00C[14];
+    /* 0x07C */ float Unknown07C;
+    /* 0x080 */ float Unknown080;
+    /* 0x084 */ float Unknown084;
+    /* 0x088 */ float Unknown088;
+    /* 0x08C */ float Unknown08C;
+    /* 0x090 */ float Unknown090;
+    /* 0x094 */ float Unknown094;
+    /* 0x098 */ float Unknown098;
+    /* 0x09C */ float Unknown09C;
+    /* 0x0A0 */ float Unknown0A0;
+    /* 0x0A4 */ float Unknown0A4;
+    /* 0x0A8 */ float Unknown0A8;
+    /* 0x0AC */ float Unknown0AC;
+    /* 0x0B0 */ float Unknown0B0;
+    /* 0x0B4 */ int Unknown0B4;
+    /* 0x0B8 */ float Unknown0B8;
+    /* 0x0BC */ float Unknown0BC;
+    /* 0x0C0 */ float Unknown0C0;
+    /* 0x0C4 */ int Unknown0C4[6]; // one per rider in the race
+    /* 0x0DC */ float MarkerDistances[25]; // descriptive name: how far each of the overlay's markers is ahead
+};
+
 // RTTI and the vtable at 0x0038DA80 identify overrides of slots 0 and 12 through 16.
 class cHUDOverlay : public cScreenOverlay {
 public:
+    cHUDOverlay();
     virtual ~cHUDOverlay();
     virtual void func_001C0060();
     virtual void func_001C0058();
@@ -34,11 +81,13 @@ public:
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];
     /* 0x094 */ int MarkerTypes[25];
-    /* 0x0F8 */ char Unknown0F8[0xC];
-    /* 0x104 */ int Unknown104; // one of the three below, by the number of players
-    /* 0x108 */ int Unknown108;
-    /* 0x10C */ int Unknown10C;
-    /* 0x110 */ int Unknown110;
+    /* 0x0F8 */ int Unknown0F8[3]; // three scores, by the course (descriptive)
+    /* 0x104 */ unsigned int Unknown104; // one of the three below, by the number of players
+    /* 0x108 */ unsigned int Unknown108;
+    /* 0x10C */ unsigned int Unknown10C;
+    /* 0x110 */ unsigned int Unknown110;
+    /* 0x114 */ tHUDRider Riders[4];
+    /* 0x614 */ float Unknown614;
 };
 
 #endif
