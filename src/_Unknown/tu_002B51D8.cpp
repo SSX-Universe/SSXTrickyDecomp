@@ -40,8 +40,99 @@ public:
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B51D8);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5668__10cFE3DWListP11cFE3DWidgetT1i);
+#ifdef SKIP_ASM
+// 96.1%, see doc/problematic_functions.md
+// Moves the list to a new selection.
+void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction)
+{
+    switch (Unknown190) {
+    case 2: {
+        t4Vector position = Unknown80;
+        t4Vector size;
+        current->unknownSlot37(&size);
+        if (Unknown170.Vector.X != 0) {
+            if (Unknown150 == 0) {
+                if (Unknown154 & 1) {
+                    position.Vector.X += Unknown170.Vector.X - size.Vector.X;
+                } else if (!(Unknown154 & 3)) {
+                    position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
+                }
+            } else {
+                position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
+            }
+        }
+        if (Unknown170.Vector.Y != 0) {
+            if (Unknown150 == 1) {
+                if ((Unknown154 >> 3) & 1) {
+                    position.Vector.Y += Unknown170.Vector.Y - size.Vector.Y;
+                } else if (!(Unknown154 & 0xC)) {
+                    position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
+                }
+            } else {
+                position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
+            }
+        }
+        t4Vector offset = position - current->Unknown80;
+        offset.Vector.W = 1.0f;
+        current->unknownSlot13(offset);
+        break;
+    }
+    case 1:
+        break;
+    case 3: {
+        t4Vector offset = func_002B5958();
+        Unknown194->unknownSlot13(offset);
+        break;
+    }
+    case 4: {
+        cListNode* first;
+        cListNode* last;
+        if ((direction == 1 && !Unknown13C) || (direction == -1 && Unknown13C)) {
+            first = func_0026E538(Unknown198);
+            last = func_0026E538(Unknown19C);
+            if (last != Unknown19C) {
+                func_0026DF58(Unknown19C, last);
+            }
+        } else {
+            first = func_0026E5C8(Unknown198);
+            last = func_0026E5C8(Unknown19C);
+            if (first != Unknown198) {
+                func_0026DD60(Unknown198, first);
+            }
+        }
+        Unknown198 = first;
+        Unknown19C = last;
+        t4Vector offset = -1.0f * func_002B5958();
+        cListFE3DOffsetOp op;
+        op.Offset = offset;
+        List.traverseFlat(&op);
+        break;
+    }
+    default:
+        return;
+    }
+    func_0026D8C8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5958__10cFE3DWList);
+#ifdef SKIP_ASM
+// 94.0%, see doc/problematic_functions.md
+// How far the widget at Unknown194 is from being centred on the selected entry.
+t4Vector cFE3DWList::func_002B5958()
+{
+    cFE3DWidget* widget = Unknown140;
+    t4Vector size;
+    t4Vector other;
+    Unknown194->unknownSlot37(&size);
+    widget->unknownSlot37(&other);
+    size -= other;
+    size *= 0.5f;
+    t4Vector offset = widget->Unknown80 - Unknown194->Unknown80;
+    t4Vector result = offset - size;
+    return result;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot12__10cFE3DWList);
 #ifdef SKIP_ASM
@@ -254,7 +345,7 @@ void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot37__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot37(t4Vector* out)
 {
     out->Vector.X = 0;
@@ -398,6 +489,29 @@ void cFE3DWList::unknownSlot5()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot13__10cFE3DWListRC8t4Vector);
+#ifdef SKIP_ASM
+// Moves the list and everything in it.
+void cFE3DWList::unknownSlot13(const t4Vector& value)
+{
+    {
+        cListFE3DOffsetOp op;
+        op.Offset = value;
+        List.traverseFlat(&op);
+        t4Vector offset = value;
+        offset.Vector.W = 0;
+        Unknown80 += offset;
+        if (Unknown148) {
+            Unknown148->unknownSlot13(value);
+        }
+        if (Unknown14C) {
+            Unknown14C->unknownSlot13(value);
+        }
+    }
+    if (Unknown194) {
+        Unknown194->unknownSlot13(value);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B67F8__10cFE3DWList);
 #ifdef SKIP_ASM

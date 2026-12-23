@@ -39,7 +39,7 @@ extern char D_003B7F58[];
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__9cFE3DIcon);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
+// 99.5%, see doc/problematic_functions.md
 void cFE3DIcon::unknownSlot11()
 {
     if (!Unknown14) {
@@ -728,7 +728,7 @@ void cFE3DWSingleLineText::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
+// 85.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot11()
 {
     if (!Unknown14) {
@@ -768,7 +768,7 @@ void cFE3DWSingleLineText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 82.5%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -864,7 +864,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
+// 85.0%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {

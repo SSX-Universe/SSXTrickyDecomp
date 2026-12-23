@@ -47,6 +47,8 @@ public:
     virtual void unknownSlot43(int index);
 
     void func_0026D8C8();
+    void func_0026DD60(cListNode* from, cListNode* to);
+    void func_0026DF58(cListNode* from, cListNode* to);
     cListNode* func_0026E538(cListNode* pNode);
     cListNode* func_0026E5C8(cListNode* pNode);
     void func_0026F678(int value);

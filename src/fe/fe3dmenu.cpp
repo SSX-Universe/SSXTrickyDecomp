@@ -19,9 +19,9 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot39__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026D8C8__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DD60);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DD60__9cFE3DMenuP9cListNodeT1);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DF58);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DF58__9cFE3DMenuP9cListNodeT1);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026E150);
 

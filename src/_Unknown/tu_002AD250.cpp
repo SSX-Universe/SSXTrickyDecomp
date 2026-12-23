@@ -6,22 +6,127 @@
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot5__11cFE3DWidget);
 #ifdef SKIP_ASM
-// 83.4%, see doc/problematic_functions.md
 void cFE3DWidget::unknownSlot5()
 {
-    if (Unknown20 < 5 && Unknown20 >= 3) {
+    switch (Unknown20) {
+    case 3:
+    case 4: {
         t4Vector size;
         unknownSlot37(&size);
         func_002AC348(Unknown20, size);
-    } else {
+        break;
+    }
+    default:
         cFE3DThing::unknownSlot5();
+        break;
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot7__11cFE3DWidget);
+#ifdef SKIP_ASM
+// Starts a tween: a relative one (kinds 2 and 4) becomes the absolute one, its target worked out from the start.
+void cFE3DWidget::unknownSlot7()
+{
+    switch (Unknown20) {
+    case 2:
+        Unknown20 = 1;
+        reinterpret_cast<t4Vector&>(Unknown50) += reinterpret_cast<t4Vector&>(Unknown40);
+        break;
+    case 4:
+        Unknown20 = 3;
+        Unknown50.X *= Unknown40.X;
+        Unknown50.Y *= Unknown40.Y;
+        Unknown50.Z *= Unknown40.Z;
+        break;
+    case 0:
+    case 1:
+    case 3:
+    case 5:
+        break;
+    default:
+        return;
+    }
+    Unknown18 = 1;
+    Unknown24 = 0;
+    Unknown30 = 0;
+    unknownSlot8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
+#ifdef SKIP_ASM
+// 77.8%, see doc/problematic_functions.md
+// Limits each component to 0..1.
+inline void clampColour(tVec4F& colour)
+{
+    colour.Y = colour.Y < 0.0f ? 0.0f : colour.Y > 1.0f ? 1.0f : colour.Y;
+    colour.Z = colour.Z < 0.0f ? 0.0f : colour.Z > 1.0f ? 1.0f : colour.Z;
+    colour.W = colour.W < 0.0f ? 0.0f : colour.W > 1.0f ? 1.0f : colour.W;
+    colour.X = colour.X < 0.0f ? 0.0f : colour.X > 1.0f ? 1.0f : colour.X;
+}
+
+// Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
+void cFE3DWidget::unknownSlot8()
+{
+    if (!Unknown10 || !Unknown20) {
+        return;
+    }
+    if (!Unknown1C) {
+        unknownSlot5();
+        unknownSlot7();
+    } else if (!Unknown18) {
+        unknownSlot7();
+    }
+    float t = static_cast<float>(Unknown24) / static_cast<float>(Unknown28);
+    const t4Vector* from;
+    const t4Vector* to;
+    if (Unknown30 == 0) {
+        to = reinterpret_cast<const t4Vector*>(&Unknown50);
+        from = reinterpret_cast<const t4Vector*>(&Unknown40);
+    } else {
+        to = reinterpret_cast<const t4Vector*>(&Unknown40);
+        from = reinterpret_cast<const t4Vector*>(&Unknown50);
+    }
+    switch (Unknown20) {
+    case 1: {
+        t4Vector position = (1.0f - t) * *from + t * *to;
+        t4Vector offset = position - Unknown80;
+        offset.Vector.W = 1.0f;
+        unknownSlot13(offset);
+        break;
+    }
+    case 3: {
+        t4Vector size;
+        unknownSlot37(&size);
+        t4Vector next = (1.0f - t) * *from + t * *to;
+        unknownSlot38(next);
+        break;
+    }
+    case 5: {
+        tVec4F colour;
+        colour.X = from->Vector.X + (to->Vector.X - from->Vector.X) * t;
+        colour.Y = from->Vector.Y + (to->Vector.Y - from->Vector.Y) * t;
+        colour.Z = from->Vector.Z + (to->Vector.Z - from->Vector.Z) * t;
+        colour.W = from->Vector.W + (to->Vector.W - from->Vector.W) * t;
+        clampColour(colour);
+        unknownSlot9(colour);
+        break;
+    }
+    default:
+        return;
+    }
+    Unknown24++;
+    if (Unknown24 > Unknown28) {
+        Unknown24 = 0;
+        if (Unknown2C == 0) {
+            unknownSlot3(0);
+        } else if (Unknown2C == 2) {
+            Unknown30 = !Unknown30;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD728);
 
