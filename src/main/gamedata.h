@@ -95,7 +95,7 @@ public:
     /* 0x00 */ tAIUnknownCourseEntry Entries[5];
     /* 0x64 */ int Count;
     /* 0x68 */ int Unknown68;
-    /* 0x6C */ int Unknown6C; // the values are times
+    /* 0x6C */ bool Unknown6C; // the values are times
 };
 class tAIUnknownRecord150 {
 public:
