@@ -150,6 +150,7 @@ func_0017CC80__FPUsPCUs = 0x0017CC80; //type:func
 func_0017CCB8__FPUsPCc = 0x0017CCB8; //type:func
 func_0017CCF8__FPcPCUs = 0x0017CCF8; //type:func
 func_0017CD30__FPUsPCUsi = 0x0017CD30; //type:func
+func_0017CDB8__FPcPCUsi = 0x0017CDB8; //type:func
 func_0017CE38__FPUsPCUse = 0x0017CE38; //type:func
 func_0017CE70__FPUsPCce = 0x0017CE70; //type:func
 OnVBlankEnd__7cAppMan = 0x0017C9D8; //type:func

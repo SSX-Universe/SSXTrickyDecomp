@@ -3,9 +3,22 @@
 #include "render/font.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
+#include "math/eamath.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include "sound/bxaudio.h"
+#include "ustr.h"
+#include "util/menu.h"
 #include <stdarg.h>
+#include <string.h>
+
+int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
+unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies count characters
+void func_0017CDB8(char* out, const unsigned short* text, int count); // the same, narrowing them
+
+extern cBXAudio* D_00343050;
+extern int D_00337FFC; // whether the cursor shows
+extern int D_00338000; // counts down to the cursor's next change
 #endif
 
 INCLUDE_ASM("render/font", linkFont__5cFontPCcii);
@@ -184,6 +197,14 @@ void cFont::centertext(float x, float y, const char* str, float scale)
 #endif
 
 INCLUDE_ASM("render/font", centertext__5cFontffPCUsf);
+#ifdef SKIP_ASM
+void cFont::centertext(float x, float y, const unsigned short* str, float scale)
+{
+    tRect bounds;
+    textExtent(str, &bounds, scale);
+    text(x - bounds.W * 0.5f, y, str, scale);
+}
+#endif
 
 INCLUDE_ASM("render/font", righttext__5cFontffPCcf);
 #ifdef SKIP_ASM
@@ -196,6 +217,12 @@ void cFont::righttext(float x, float y, const char* str, float scale)
 #endif
 
 INCLUDE_ASM("render/font", righttext__5cFontffPCUsf);
+#ifdef SKIP_ASM
+void cFont::righttext(float x, float y, const unsigned short* str, float scale)
+{
+    text(x - textExtent(str, 0, scale), y, str, scale);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_0019D3F0__5cFontfffPCce);
 #ifdef SKIP_ASM
@@ -226,10 +253,51 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
 #endif
 
 INCLUDE_ASM("render/font", func_0019D568__5cFontfffPCUse);
+#ifdef SKIP_ASM
+void cFont::func_0019D568(float scale, float x, float y, const unsigned short* format, ...)
+{
+    unsigned short buffer[0x800];
+    va_list args;
+    va_start(args, format);
+    USTR_vsprintf(buffer, format, args);
+
+    int layer = D_00337C58->Unknown724->func_001E9448() - 1;
+    tARGB colour = D_00337FE8.Colour;
+    D_00337FE8.Colour.R = 0.0f;
+    D_00337FE8.Colour.G = 0.0f;
+    D_00337FE8.Colour.B = 0.0f;
+    if (layer < 0) {
+        layer = 0;
+    }
+    D_00337C58->Unknown724->func_001E9458(layer);
+    text(x + 2.0f, y + 2.0f, buffer, scale);
+    D_00337FE8.Colour.R = colour.R;
+    D_00337FE8.Colour.G = colour.G;
+    D_00337FE8.Colour.B = colour.B;
+    D_00337C58->Unknown724->func_001E9458(layer + 1);
+    text(x, y, buffer, scale);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_0019D6E0__5cFontfffPCc);
+#ifdef SKIP_ASM
+void cFont::func_0019D6E0(float scale, float x, float y, const char* str)
+{
+    tRect bounds;
+    textExtent(str, &bounds, scale);
+    func_0019D3F0(scale, x - bounds.W * 0.5f, y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_0019D770__5cFontfffPCUs);
+#ifdef SKIP_ASM
+void cFont::func_0019D770(float scale, float x, float y, const unsigned short* str)
+{
+    tRect bounds;
+    textExtent(str, &bounds, scale);
+    func_0019D568(scale, x - bounds.W * 0.5f, y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", func_0019D800__5cFontfffPCc);
 #ifdef SKIP_ASM
@@ -242,6 +310,12 @@ void cFont::func_0019D800(float scale, float x, float y, const char* str)
 #endif
 
 INCLUDE_ASM("render/font", func_0019D868__5cFontfffPCUs);
+#ifdef SKIP_ASM
+void cFont::func_0019D868(float scale, float x, float y, const unsigned short* str)
+{
+    func_0019D568(scale, x - textExtent(str, 0, scale), y, str);
+}
+#endif
 
 INCLUDE_ASM("render/font", textf__5cFontfffPCce);
 #ifdef SKIP_ASM
@@ -256,6 +330,16 @@ void cFont::textf(float scale, float x, float y, const char* format, ...)
 #endif
 
 INCLUDE_ASM("render/font", textf__5cFontfffPCUse);
+#ifdef SKIP_ASM
+void cFont::textf(float scale, float x, float y, const unsigned short* format, ...)
+{
+    unsigned short buffer[0x800];
+    va_list args;
+    va_start(args, format);
+    USTR_vsprintf(buffer, format, args);
+    text(x, y, buffer, scale);
+}
+#endif
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM
@@ -277,8 +361,82 @@ int cFont::charAdvance(unsigned short ch) const
 #endif
 
 INCLUDE_ASM("render/font", textExtent__C5cFontPCcP5tRectf);
+#ifdef SKIP_ASM
+// The bounds of str at the given scale; returns the width.
+int cFont::textExtent(const char* str, tRect* rect, float scale) const
+{
+    tRect bounds;
+    tRect* box = rect ? rect : &bounds;
+    box->X = 0;
+    box->Y = 0;
+    box->W = 0;
+    box->H = 0;
+    float scaleX = scale * ScaleX;
+    float scaleY = scale * ScaleY;
+    float x = OffsetX * scaleX;
+    float y = OffsetY * scaleY;
+    for (; *str; str++) {
+        const tGlyph* glyph = findChar(static_cast<unsigned char>(*str));
+        if (glyph) {
+            int left = box->X;
+            int glyphLeft = static_cast<int>(EA::Math::fFloor(x + glyph->xoffset * scaleX));
+            box->X = left < glyphLeft ? left : glyphLeft;
+            int top = box->Y;
+            int glyphTop = static_cast<int>(EA::Math::fFloor(y + (glyph->yoffset + glyph->height) * scaleY));
+            box->Y = top < glyphTop ? top : glyphTop;
+            int right = box->W;
+            int glyphRight = static_cast<int>(EA::Math::fCeil(x + (glyph->xoffset + glyph->width) * scaleX));
+            box->W = right > glyphRight ? right : glyphRight;
+            int bottom = box->H;
+            int glyphBottom = static_cast<int>(EA::Math::fCeil(y + glyph->yoffset * scaleY));
+            box->H = bottom > glyphBottom ? bottom : glyphBottom;
+            x += glyph->advance * scaleX;
+        }
+    }
+    box->W -= box->X;
+    box->H -= box->Y;
+    return box->W;
+}
+#endif
 
 INCLUDE_ASM("render/font", textExtent__C5cFontPCUsP5tRectf);
+#ifdef SKIP_ASM
+// The bounds of str at the given scale; returns the width.
+int cFont::textExtent(const unsigned short* str, tRect* rect, float scale) const
+{
+    tRect bounds;
+    tRect* box = rect ? rect : &bounds;
+    box->X = 0;
+    box->Y = 0;
+    box->W = 0;
+    box->H = 0;
+    float scaleX = scale * ScaleX;
+    float scaleY = scale * ScaleY;
+    float x = OffsetX * scaleX;
+    float y = OffsetY * scaleY;
+    for (; *str; str++) {
+        const tGlyph* glyph = findChar(*str);
+        if (glyph) {
+            int left = box->X;
+            int glyphLeft = static_cast<int>(EA::Math::fFloor(x + glyph->xoffset * scaleX));
+            box->X = left < glyphLeft ? left : glyphLeft;
+            int top = box->Y;
+            int glyphTop = static_cast<int>(EA::Math::fFloor(y + (glyph->yoffset + glyph->height) * scaleY));
+            box->Y = top < glyphTop ? top : glyphTop;
+            int right = box->W;
+            int glyphRight = static_cast<int>(EA::Math::fCeil(x + (glyph->xoffset + glyph->width) * scaleX));
+            box->W = right > glyphRight ? right : glyphRight;
+            int bottom = box->H;
+            int glyphBottom = static_cast<int>(EA::Math::fCeil(y + glyph->yoffset * scaleY));
+            box->H = bottom > glyphBottom ? bottom : glyphBottom;
+            x += glyph->advance * scaleX;
+        }
+    }
+    box->W -= box->X;
+    box->H -= box->Y;
+    return box->W;
+}
+#endif
 
 INCLUDE_ASM("render/font", __14cUnknown19DEC0);
 #ifdef SKIP_ASM
@@ -306,6 +464,103 @@ void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, flo
 #endif
 
 INCLUDE_ASM("render/font", func_0019DF90__14cUnknown19DEC0iPCUsfffiii);
+#ifdef SKIP_ASM
+// Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
+void cUnknown19DEC0::func_0019DF90(int align, const unsigned short* text, float scale, float x, float y, int count,
+                                   int shadow, int unknown)
+{
+    float alpha = D_00337FE8.Colour.A;
+    if (count == -1) {
+        switch (align) {
+        case 0:
+            if (shadow) {
+                Unknown00->func_0019D568(scale, x, y, text);
+            } else {
+                Unknown00->text(x, y, text, scale);
+            }
+            break;
+        case 1:
+            if (shadow) {
+                Unknown00->func_0019D770(scale, x, y, text);
+            } else {
+                Unknown00->text(x, y, text, scale);
+            }
+            break;
+        case 2:
+            if (shadow) {
+                Unknown00->func_0019D868(scale, x, y, text);
+            } else {
+                Unknown00->righttext(x, y, text, scale);
+            }
+            break;
+        }
+        return;
+    }
+    int length = func_0017CC48(text);
+    unsigned short typed[176];
+    unsigned short next[2];
+    next[0] = 0;
+    func_0017CD30(typed, text, count);
+    if (count > 0 && count < length) {
+        next[1] = 0;
+        next[0] = text[count];
+    }
+    switch (align) {
+    case 0:
+        if (shadow) {
+            Unknown00->func_0019D568(scale, x, y, typed);
+        } else {
+            Unknown00->text(x, y, typed, scale);
+        }
+        break;
+    case 1:
+        if (shadow) {
+            Unknown00->func_0019D770(scale, x, y, typed);
+        } else {
+            Unknown00->text(x, y, typed, scale);
+        }
+        break;
+    case 2:
+        if (shadow) {
+            Unknown00->func_0019D868(scale, x, y, typed);
+        } else {
+            Unknown00->righttext(x, y, typed, scale);
+        }
+        break;
+    }
+    float width = Unknown00->textExtent(typed, 0, scale);
+    if (count > 0 && typed[count - 1] == ' ') {
+        width += scale * 6.0f;
+    }
+    D_00337FE8.Colour.A *= 0.5f;
+    text = next;
+    switch (align) {
+    case 0:
+        if (shadow) {
+            Unknown00->func_0019D568(scale, x + width, y, text);
+        } else {
+            Unknown00->text(x + width, y, text, scale);
+        }
+        break;
+    case 1:
+        if (shadow) {
+            Unknown00->func_0019D770(scale, x + width, y, text);
+        } else {
+            Unknown00->text(x + width, y, text, scale);
+        }
+        break;
+    case 2:
+        if (shadow) {
+            Unknown00->func_0019D868(scale, x + width, y, text);
+        } else {
+            Unknown00->righttext(x + width, y, text, scale);
+        }
+        break;
+    }
+    Unknown00->textExtent(text, 0, scale);
+    D_00337FE8.Colour.A = alpha;
+}
+#endif
 
 INCLUDE_ASM("render/font", func_0019E380__14cUnknown19DEC0P5cFont);
 #ifdef SKIP_ASM
@@ -341,3 +596,38 @@ void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, flo
 #endif
 
 INCLUDE_ASM("render/font", func_0019E460__14cUnknown19E388ifffPCUsiii);
+#ifdef SKIP_ASM
+void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, const unsigned short* text, int count,
+                                   int shadow, int cursor)
+{
+    if (count == -1) {
+        if (shadow) {
+            Unknown00->func_0019D568(scale, x, y, text);
+        } else {
+            Unknown00->text(x, y, text, scale);
+        }
+        return;
+    }
+    int length = func_0017CC48(text);
+    char typed[176];
+    strcpy(typed, "");
+    func_0017CDB8(typed, text, count);
+    func_0019DF90(align, text, scale, x, y, count, shadow, 0);
+    if (--D_00338000 < 0) {
+        D_00338000 = 70;
+        D_00337FFC ^= 1;
+    }
+    float width = Unknown00->textExtent(typed, 0, scale);
+    if (count > 0 && count < length && typed[count - 1] == ' ') {
+        width += scale * 6.0f;
+    }
+    float height = Unknown00->MaxCharHeight * scale;
+    D_00337C58->Unknown724->SetTexture(-1, 0);
+    if (D_00337FFC && cursor) {
+        D_00337FE8.func_0019B108(x + width + 3.0f, y, 10.0f, height);
+    }
+    if (count > 0 && length >= count && Unknown04) {
+        D_00343050->func_00214DD0();
+    }
+}
+#endif
