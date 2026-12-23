@@ -316,6 +316,8 @@ public:
     cBxCamera();
     virtual ~cBxCamera();
     virtual void func_00177078();
+    void func_00173C50(cBoarder* rider);
+    cBoarder* func_00174008(); // the rider func_00173C50 set
     void func_00175C70();
     void func_00175E88(const char* name);
     void func_00175EB8(int arg);
