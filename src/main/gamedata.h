@@ -161,7 +161,7 @@ public:
     /* 0x168C */ int Unknown168C[2];
     /* 0x1694 */ char Unknown1694[8];
     /* 0x169C */ int Unknown169C;
-    /* 0x16A0 */ char Unknown16A0[8];
+    /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)
     /* 0x16A8 */ int Unknown16A8;
     /* 0x16AC */ char Unknown16AC[4];
     /* 0x16B0 */ int Unknown16B0;
