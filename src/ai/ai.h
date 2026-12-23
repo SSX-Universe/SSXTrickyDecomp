@@ -162,14 +162,101 @@ class cBoarder;
 class tAIUnknownEntry;
 #include "replay/replay.h"
 
-// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
-class CamAnimation {
+// What the camera code reads from the camera files (RTTI name; type-info function 0x16DCE8, vtable 0x37F350).
+class cOfflineObject {
 public:
+    virtual ~cOfflineObject();
+};
+// Where and how a camera looks (unnamed, 0x58 bytes).
+struct tCamShot {
+    /* 0x00 */ t3Vector Unknown00;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ t3Vector Unknown24;
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ void* Unknown3C; // or another type than the three before it: retail copies it out of their order
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ float Unknown44;
+    /* 0x48 */ float Unknown48;
+    /* 0x4C */ float Unknown4C;
+    /* 0x50 */ float Unknown50;
+    /* 0x54 */ int Unknown54;
+};
+// What a camera can follow (unnamed): a rider and a position.
+struct tCamTarget {
+    /* 0x00 */ cBoarder* Boarder;
+    /* 0x04 */ char Unknown04[0x1C];
+};
+// The second part of a camera's data, at 0x120 of it (unnamed).
+struct tCamLook {
+    /* 0x00 */ char Unknown00[0x44];
+    /* 0x44 */ tCamLook* Unknown44;
+};
+// The first part of a camera's data (unnamed): it reaches its values through the pointer.
+struct tCamData {
+    void func_0016E8F0(float first, float second);
+
+    /* 0x000 */ char Unknown000[0xB8];
+    /* 0x0B8 */ float Unknown0B8;
+    /* 0x0BC */ char Unknown0BC[8];
+    /* 0x0C4 */ float Unknown0C4;
+    /* 0x0C8 */ char Unknown0C8[4];
+    /* 0x0CC */ float Unknown0CC;
+    /* 0x0D0 */ char Unknown0D0[0xC];
+    /* 0x0DC */ float Unknown0DC;
+    /* 0x0E0 */ char Unknown0E0[0x20];
+    /* 0x100 */ float Unknown100;
+    /* 0x104 */ char Unknown104[0x18];
+    /* 0x11C */ tCamData* Unknown11C;
+    /* 0x120 */ tCamLook Unknown120;
+};
+// The camera of a name (RTTI name; vtable 0x37F558).
+class CamCamera : public cOfflineObject {
+public:
+    CamCamera(const char* name);
+    virtual ~CamCamera();
+    tCamData* func_0016DDA8();
+    tCamLook* func_0016DDB8();
+
+    /* 0x4 */ tCamData* Data;
+};
+// The camera path of a name (RTTI name; type-info function 0x171388, vtable 0x3814C0).
+class CamPath : public cOfflineObject {
+public:
+    CamPath(const char* name);
+    virtual ~CamPath();
+    void func_00170510(tCamTarget* targets);
+    tCamShot func_00170CA8(tCamTarget* targets, int* ended);
+
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ t3Vector Unknown10;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ int Unknown20;
+    /* 0x24 */ void* Unknown24;
+};
+// The camera scene of a name (RTTI name; type-info function 0x1721E8, vtable 0x382180).
+class CamScene : public cOfflineObject {
+public:
+    virtual ~CamScene();
+
+    /* 0x4 */ char Unknown4[8];
+};
+// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
+class CamAnimation : public cOfflineObject {
+public:
+    virtual ~CamAnimation();
     void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
     void func_0016DAA8();
     bool func_0016DB88();
 
-    /* 0x00 */ char Unknown00[4]; // cOfflineObject vtable pointer
     /* 0x04 */ int* Animations;
     /* 0x08 */ int Index;
     /* 0x0C */ int Rider;
@@ -182,6 +269,12 @@ public:
 };
 
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
+// How far the camera has got in a director's list (unnamed).
+struct tCamProgress {
+    /* 0x00 */ float Time;
+    /* 0x04 */ char Name[16];
+    /* 0x14 */ int Index;
+};
 class cBxCamera {
 public:
     cBxCamera();
@@ -205,6 +298,15 @@ public:
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
+    void func_00174238();
+    void func_00174B38();
+    int func_00174D28(const char* from, const char* to, float amount);
+    int func_00175450(const char* from, const char* to, int arg, float amount);
+    int func_00175A08(const char* from, const char* to, int type, float start, float time, float end, int flag, int arg);
+    void func_00175BA0(const char* name, int arg, float value);
+    void func_00175CB0();
+    void func_00177640(int back);
+    void func_00177758(float first, float second);
 
     /* 0x000 */ char Unknown000[4];
     /* 0x004 */ int Unknown004;
@@ -221,20 +323,24 @@ public:
     /* 0x040 */ int Unknown040;
     /* 0x044 */ int Unknown044;
     /* 0x048 */ int Unknown048;
-    /* 0x04C */ int Unknown04C;
-    /* 0x050 */ char NextName[16];
-    /* 0x060 */ int Unknown060;
-    /* 0x064 */ char Unknown064[0x180];
+    /* 0x04C */ tCamProgress Unknown04C;
+    /* 0x064 */ tCamProgress Unknown064[16]; // the ones to return to; Unknown048 is their count
     /* 0x1E4 */ int Unknown1E4;
-    /* 0x1E8 */ char Unknown1E8[0x28];
+    /* 0x1E8 */ CamPath Unknown1E8;
     /* 0x210 */ int Unknown210;
-    /* 0x214 */ char Unknown214[0xC];
+    /* 0x214 */ CamScene Unknown214;
     /* 0x220 */ CamAnimation Resources[8];
     /* 0x420 */ int Unknown420;
-    /* 0x424 */ char Unknown424[4];
+    /* 0x424 */ float Unknown424;
     /* 0x428 */ int Mode;
-    /* 0x42C */ t3vect Unknown42C;
-    /* 0x438 */ char Unknown438[0xA78];
+    /* 0x42C */ tCamShot Unknown42C;
+    /* 0x484 */ tCamShot Unknown484;
+    /* 0x4DC */ t3Vector Unknown4DC;
+    /* 0x4E8 */ tCamTarget Unknown4E8[26];
+    /* 0x828 */ char Unknown828[0x340];
+    /* 0xB68 */ tCamTarget UnknownB68[26];
+    /* 0xEA8 */ char UnknownEA8[4];
+    /* 0xEAC */ int UnknownEAC;
     /* 0xEB0 */ int UnknownEB0;
     /* 0xEB4 */ char UnknownEB4[4];
     /* 0xEB8 */ // vtable pointer

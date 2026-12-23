@@ -63,9 +63,9 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00175E88__9cBxCameraPCc);
 #ifdef SKIP_ASM
 void cBxCamera::func_00175E88(const char* name)
 {
-    Unknown04C = 0;
-    libc__strcpy_newlib_(NextName, name);
-    Unknown060 = 0;
+    Unknown04C.Time = 0.0f;
+    libc__strcpy_newlib_(Unknown04C.Name, name);
+    Unknown04C.Index = 0;
 }
 #endif
 
