@@ -852,7 +852,7 @@ bool cGame::func_001815A0()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__5cGame);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
+// 85.9%, see doc/problematic_functions.md
 void cGame::func_00181638()
 {
     if (Unknown40) {
