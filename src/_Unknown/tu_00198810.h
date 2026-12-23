@@ -37,16 +37,12 @@ struct tAnimTexFlipData : tAnimObjectData {
     /* 0x30 */ float FlipSpeed;  // flips a second
 };
 
-// The lights on a model: three directions and their colours, as render/lightman lays them out for the VU (descriptive
-// names).
-struct tLightMatrices {
-    /* 0x00 */ t4Matrix Directions; // light i's direction is column i
-    /* 0x40 */ t4Matrix Colours;    // the last row is the ambient colour
-};
-void func_001CE140(tLightMatrices* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
+// render/lightman's functions for a model's lights. Column i of the first matrix is light i's direction, and the last
+// row of the second, which has their colours, is the ambient colour.
+void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
                    const t4Vector* colour2);
-void func_001CE310(tLightMatrices* lights, const t4Matrix* transform); // turns the directions into the model's space
+void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 
 // Animating course objects. The state precedes the controller in each replay constructor.
 class cAnimObjectNodeState {

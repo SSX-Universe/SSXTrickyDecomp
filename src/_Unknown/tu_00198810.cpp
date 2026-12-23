@@ -56,11 +56,11 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     ToTime /= 30.0f;
     float time = FromTime;
     if (data->RandomStart) {
-        time = func_0023D4F8(FromTime, ToTime);
+        time = AIfrand(FromTime, ToTime);
     }
     CurrTime = time;
     if (data->SpeedRange != 0.0f) {
-        AnimSpeed = func_0023D560(data->Speed / 30.0f, data->SpeedRange / 30.0f) * (1.0f / 60.0f);
+        AnimSpeed = AIrangernd(data->Speed / 30.0f, data->SpeedRange / 30.0f) * (1.0f / 60.0f);
     } else {
         AnimSpeed = data->Speed / 30.0f * (1.0f / 60.0f);
     }
@@ -276,7 +276,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
                               *transform, &Instance->Unknown40, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     } else {
-        tLightMatrices lights;
+        tLightMats lights;
         t4Vector colours[3];
         t4Vector directions[3];
         t4Vector ambient;
@@ -289,7 +289,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
         func_001CE310(&lights, transform);
         graphics->func_001E9478(0, 2, 0.01f);
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
-                              *transform, &lights.Directions, matrices, 0);
+                              *transform, &lights.Matrix0, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     }
 }
