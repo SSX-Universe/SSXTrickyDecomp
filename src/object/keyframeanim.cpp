@@ -81,7 +81,6 @@ cMeshAnimFrame::cMeshAnimFrame(const tAnimRecord* record, float time) : cAnimFra
 
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
-// 92.2%, see doc/problematic_functions.md
 // Evaluates every active channel at time into Vals.
 void cAnimFrame::update(float time)
 {
@@ -96,7 +95,7 @@ void cAnimFrame::update(float time)
             if (!segment->checkTime(time)) {
                 segment = current->nextSegment(*seg, time);
             }
-            *val = segment->getValue(time);
+            segment->getValue(time, *val);
             seg++;
         }
     }
