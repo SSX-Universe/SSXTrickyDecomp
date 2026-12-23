@@ -580,7 +580,7 @@ void SNDDRV_thread(void* arg)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 // Starts the PS2 driver: the packet buffer, the DTS encoder (spdif mode bit 2), the IOP modules, the sound thread, the
 // software mixer, then the driver on the IOP. Returns 0, or -1 when a module doesn't load.
 int SNDPLATFORM_init()
@@ -1511,7 +1511,6 @@ void SNDDRV_startnexttransfer(int inInterrupt)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_kicktransfers);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
 // Starts the next queued transfer when none is running. Interrupts are off meanwhile, unless it is called from one.
 void SNDDRV_kicktransfers(int inInterrupt)
 {
@@ -1535,7 +1534,7 @@ void SNDDRV_kicktransfers(int inInterrupt)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuetransfer);
 #ifdef SKIP_ASM
-// 86.2%, see doc/problematic_functions.md
+// 87.9%, see doc/problematic_functions.md
 // Queues one transfer to sound memory, its size rounded up to 64 bytes, and returns its id; type 0x100 copies straight
 // to IOP memory. Returns 0 when all 28 slots are taken.
 int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)

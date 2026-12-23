@@ -9,12 +9,15 @@ our compiler writes two nops of its own that retail doesn't have. No option of a
 changes either. The rules below model that assembler: they look only at the instructions, never at a unit or a function.
 The counts are over the retail asm of every split unit except the Sony SDK and the unsplit bx/text_* gaps (2026-12-23).
 
-move  A `nop` between `mtc1`/`mfc1` (or `li.s`, whose last instruction is an `mtc1`) and the next instruction when that
-      one reads the register just moved. Even and odd FPRs count as one register, as in GNU as (`mtc1 $1,$f1` then
+move  A `nop` between `mtc1`/`mfc1`/`mfc0` (or `li.s`, whose last instruction is an `mtc1`) and the next instruction when
+      that one reads the register just moved. Even and odd FPRs count as one register, as in GNU as (`mtc1 $1,$f1` then
       `add.s $f2,$f2,$f0` gets the nop). The nop goes right before the reading instruction: after an alignment, and
       before the label, so a loop's back edge skips it.
       Retail: 1,735 pairs have the nop, 35 don't, and all 35 are EA library code: the context save func_002CF7E0 (32
       `mfc1`/`sd` pairs), func_002E3A5C (2) and DTSENC_decimatelfe (1). No game function breaks the rule.
+      `mfc0` (inline asm, the status register): 3 of 3 have it, all in EA's snd/ps2/snddrv. The only 4 pairs without it
+      are in Sony's libkernel (_sceSDC and _sceIDC, reading $28), and Sony's libraries don't follow this rule for
+      `mtc1`/`mfc1` either: in sce/libm 56 of 61 pairs have no nop.
 cmp   A `nop` between `c.<cond>.s` and the `bc1t`/`bc1f` that follows it.
       Retail: 1,427 of 1,427 have exactly one. `as` adds it only when the branch is inside `.set noreorder`.
 div   Drops the two nops cc1 writes before every `div.s`.
@@ -36,7 +39,7 @@ An instruction in a `.set noreorder` block doesn't start a move or cmp hazard: a
 import re
 import sys
 
-MOVE = re.compile(r"(mtc1|mfc1|li\.s)\s+(\$\w+)\s*,\s*([^\s,]+)$")
+MOVE = re.compile(r"(mtc1|mfc[01]|li\.s)\s+(\$\w+)\s*,\s*([^\s,]+)$")
 COMPARE = re.compile(r"c\.\w+\.s\s")
 DIV_NOPS = re.compile(r"\t\.set\tnoreorder\n\tnop\n\tnop\n(\tdiv\.s\t[^\n]*\n)\t\.set\treorder\n")
 REG = re.compile(r"\$(?:f\d+|\d+|sp|fp|gp|ra|at)(?!\w)")
