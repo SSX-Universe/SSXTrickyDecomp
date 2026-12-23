@@ -11,7 +11,8 @@ For each unit it diffs obj/target against obj/current with objdiff and classifie
   Not started  still only an INCLUDE_ASM stub.
 `--without-libraries <file>` is for a machine that can't build EA's library units (no Wine or SN compiler): it leaves them
 out, lists them in the report, and writes that to <file> only. MATCHING.md and the graphic need every unit.
-Units with no source file (asm gaps between files, the SDK's crt0) are counted apart, not in the totals.
+Sony's SDK, the compiler's runtime and the C library aren't in the totals (tools/not_counted.py): the files that hold them are
+listed apart, and so are the functions with no source file (asm gaps between files, the SDK's crt0).
 """
 import datetime
 import json
@@ -31,6 +32,7 @@ import inline_copies
 import check_vtables
 import check_bytes
 import name_progress
+import not_counted
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJDIFF = ROOT / "tools" / "objdiff" / "objdiff-cli-linux-x86_64"
@@ -145,10 +147,14 @@ def tag(unit, desc):
     return "descriptive" if unit in desc else ""
 
 
-def write_markdown(rows, kept, date, desc, output, unbuilt):
-    by_unit = defaultdict(list)
-    for unit, name, dem, size, status, mp in rows:
-        by_unit[unit].append((name, dem, size, status, mp))
+def write_markdown(rows, apart, kept, date, desc, output, unbuilt):
+    def grouped(some):
+        units = defaultdict(list)
+        for unit, name, dem, size, status, mp in some:
+            units[unit].append((name, dem, size, status, mp))
+        return units
+
+    by_unit = grouped(rows)
     cnt = lambda s: sum(1 for r in rows if r[4] == s)
     total = len(rows)
     mat, par, nst = cnt("Matching"), cnt("Partial"), cnt("Not started")
@@ -204,12 +210,15 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
         L += [f"{wrong} of {tables} vtables differ from retail (`tools/check_vtables.py`; the slots are in "
               "[doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).", ""]
     kb = sum(r[3] for r in kept)
-    with open("config/us/ssxdvd.yaml", encoding="utf-8") as f:
-        gaps = sum("name: bx/text_" in line for line in f)
-    L += [f"Not counted above: {len(kept):,} functions ({kb:,} bytes) in asm segments with no source file: the Sony "
-          f"SDK's `crt0` and the {gaps} `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps are parts of "
-          "libgcc, libstdc++ and libc (see `doc/evidence/libsplit_2CFEB0_end.md`). They count once they are split into "
-          "files.", ""]
+    whose = not_counted.units()
+    parts = []
+    for who in (not_counted.SONY, not_counted.RUNTIME):
+        some = [r for r in apart if whose[r[0]] == who]
+        parts.append(f"{len(some):,} functions ({sum(r[3] for r in some):,} bytes) of {who}")
+    L += [f"**Not counted:** code that EA didn't write and that stays assembly: {parts[0]} and {parts[1]}, in "
+          f"{len({r[0] for r in apart})} files (listed at the end), and {len(kept):,} more functions ({kb:,} bytes) of both kinds in "
+          "asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` "
+          "the evidence. The data, name and file figures leave the same code out.", ""]
     n_ph = sum(1 for u in by_unit if u.startswith(PLACEHOLDER_DIR))
     n_desc = sum(1 for u in by_unit if u in desc)
     ph_rows = [r for r in rows if r[0].startswith(PLACEHOLDER_DIR)]
@@ -235,10 +244,18 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     L += ["", "## Full per-file breakdown", ""]
     L += ["Every file. Matching and Partial functions are listed individually with their match percentage; Not started "
           "functions are only counted.", ""]
-    for unit, m, p, n, t in sorted(summary):
+    summary = [(unit, by_unit) for unit in sorted(by_unit)]
+    others = grouped(apart)
+    summary += [(unit, others) for unit in sorted(others)]
+    for unit, group in summary:
+        if group is others and unit == min(others):
+            L += ["## Not counted: Sony's SDK, the compiler's runtime and the C library", "",
+                  "These files aren't in any figure above.", ""]
+        it = group[unit]
+        m, p, n = (sum(1 for x in it if x[3] == s) for s in ("Matching", "Partial", "Not started"))
         t_ = tag(unit, desc)
-        L += [f"### `{unit}`" + (f" ({t_})" if t_ else ""), "", f"{m} matching, {p} partial, {n} not started ({t} total)", ""]
-        att = [x for x in by_unit[unit] if x[3] != "Not started"]
+        L += [f"### `{unit}`" + (f" ({t_})" if t_ else ""), "", f"{m} matching, {p} partial, {n} not started ({len(it)} total)", ""]
+        att = [x for x in it if x[3] != "Not started"]
         if att:
             L += ["| Function | Status | Match % | Size |", "|---|---|---|---|"]
             for name, dem, size, status, mp in sorted(att, key=lambda x: (-x[4], x[0])):
@@ -259,7 +276,8 @@ C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".lit8"}
 
 
 def data_progress():
-    """(initialised data bytes owned by C/C++ segments, total initialised data bytes), as SSX 3's report counts it.
+    """(initialised data bytes owned by C/C++ segments, total initialised data bytes), as SSX 3's report counts it,
+    but without the data of Sony's SDK, the compiler's runtime and the C library (tools/not_counted.py).
 
     Counts .data, .rodata and .sdata from the yaml: a byte is done when the segment that holds it is a C/C++ unit
     or a data subsegment linked to one. An undotted `data`/`rodata`/`sdata` entry of a unit in config/linked_cxx.txt
@@ -283,13 +301,18 @@ def data_progress():
         entries.append((int(m.group(1), 16), m.group(2)))
     entries.sort(key=lambda e: e[0])  # stable: a subsegment at its section's start offset wins over the section line
     end = max(start + size for start, size in DATA_FIGURE_SECTIONS)
+    ranges = []                       # the sections without the libraries' blocks, which lie at a section's end
+    for start, size in DATA_FIGURE_SECTIONS:
+        cut = [lo - not_counted.FILE_TO_ADDRESS for lo, _ in not_counted.DATA
+               if start < lo - not_counted.FILE_TO_ADDRESS < start + size]
+        ranges.append((start, cut[0] if cut else start + size))
     done = 0
     for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(end, None)]):
         if typ not in C_DATA_TYPES:
             continue
-        for start, size in DATA_FIGURE_SECTIONS:
-            done += max(0, min(next_off, start + size) - max(off, start))
-    return done, sum(size for _, size in DATA_FIGURE_SECTIONS)
+        for start, end in ranges:
+            done += max(0, min(next_off, end) - max(off, start))
+    return done, sum(end - start for start, end in ranges)
 
 
 def write_graphic(rows, date, desc):
@@ -336,7 +359,7 @@ def write_graphic(rows, date, desc):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Data", dd, 0, dt, f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet" if dd == 0 else f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Data", dd, 0, dt, f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet" if dd == 0 else f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files")}
   <text x="24" y="270" class="section">Names</text>{bar(292, "Function names", fn - fc, fc, ft, f"{fn:,} of {ft:,} functions named · {fn - fc:,} original (green) · {fc:,} created (blue)", "created", True)}{bar(352, "Variable names", vn - vc, vc, vt, f"{vn:,} of {vt:,} variables named · {vn - vc:,} original (green) · {vc:,} created (blue)", "created", True)}{bar(412, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
 </svg>
 """
@@ -374,12 +397,15 @@ def main():
     no_src = {u["name"] for u in units if "base_path" not in u}
     kept = [r for r in rows if r[0] in no_src]
     rows = [r for r in rows if r[0] not in no_src]
+    others = not_counted.units()
+    apart = [r for r in rows if r[0] in others]
+    rows = [r for r in rows if r[0] not in others]
     date = datetime.date.today().isoformat()
     desc = descriptive_units()
-    write_markdown(rows, kept, date, desc, output, unbuilt)
+    write_markdown(rows, apart, kept, date, desc, output, unbuilt)
     if output == OUTPUT:
         write_graphic(rows, date, desc)
-    list_missing_rows(rows)
+    list_missing_rows(rows + apart)
 
 
 if __name__ == "__main__":
