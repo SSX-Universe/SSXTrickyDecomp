@@ -725,9 +725,9 @@ INCLUDE_ASM("ui/uidef", func_002ACCE0__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", func_002ACCE8__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", unknownSlot4__10cFE3DThingi);
+INCLUDE_ASM("ui/uidef", unknownSlot4__10cFE3DThingb);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot4(int value)
+void cFE3DThing::unknownSlot4(bool value)
 {
     Unknown14 = value;
 }

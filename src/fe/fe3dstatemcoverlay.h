@@ -34,7 +34,7 @@ public:
     virtual void func_002759A0(cFE3DWidget* widget);
     int func_00290FC8();
     void func_002923B8();
-    void func_00292428(int visible);
+    void func_00292428(bool visible);
     void func_002924D0(int visible);
     void func_00292638();
     void func_002927A8();
@@ -52,8 +52,8 @@ public:
     virtual void func_001D3A70(int device);
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
-    void func_00291DA8(int id, int arg, int flags);
-    void func_00291E00(const unsigned short* text, int arg, int flags);
+    void func_00291DA8(int id, bool visible, int flags);
+    void func_00291E00(const unsigned short* text, bool visible, int flags);
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
     void func_00292968();

@@ -516,9 +516,9 @@ void cFE3DWEntry::unknownSlot35(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot4__11cFE3DWEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot4__11cFE3DWEntryb);
 #ifdef SKIP_ASM
-void cFE3DWEntry::unknownSlot4(int value)
+void cFE3DWEntry::unknownSlot4(bool value)
 {
     Unknown14 = value;
     Unknown110->unknownSlot4(value);

@@ -84,7 +84,7 @@ public:
     cFE3DThing();
     virtual ~cFE3DThing();
     virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
+    virtual void unknownSlot4(bool value);
     virtual void unknownSlot5();
     virtual void unknownSlot6();
     virtual void unknownSlot7();
@@ -140,9 +140,9 @@ public:
     void func_002ACB70(float x, float y, float z, float w) { func_002ACB20(t4Vector(x, y, z, w)); }
 
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x14 */ bool Unknown14;
+    /* 0x18 */ bool Unknown18;
+    /* 0x1C */ bool Unknown1C;
     /* 0x20 */ int Unknown20;
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
@@ -162,9 +162,9 @@ public:
 
 inline cFE3DThing::cFE3DThing()
     : Unknown10(0),
-      Unknown14(1),
-      Unknown18(0),
-      Unknown1C(0),
+      Unknown14(true),
+      Unknown18(false),
+      Unknown1C(false),
       Unknown20(0),
       Unknown24(0),
       Unknown28(1),
