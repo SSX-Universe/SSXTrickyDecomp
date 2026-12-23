@@ -341,7 +341,6 @@ cMidiSys::~cMidiSys()
 
 INCLUDE_ASM("sound/midisys", MIDI_Open__8cMidiSysiPc);
 #ifdef SKIP_ASM
-// 83.7%, see doc/problematic_functions.md
 void cMidiSys::MIDI_Open(int bank, char* data)
 {
     OPTS_Open();
@@ -366,14 +365,14 @@ int cMidiSys::MIDI_Play()
     int handle = -1;
     int bank = BANK_Handle(mMidiBank[inst].mBank);
     if (OPTS_GetRadius() == 0.0f && bank >= 0) {
-        char* data = mMidiBank[inst].mData;
+        char* data = static_cast<char*>(mMidiBank[inst].mData);
         SNDSYS_entercritical();
         handle = SNDMIDI_play(OPTS_Current(), data, bank, -1);
         SNDSYS_leavecritical();
     }
     cBankMonitorInstance* monitor = BANKMONITOR_Create(handle, baseVol, MONITOR_MIDI);
     if (monitor) {
-        monitor->SetMIDI(mMidiBank[inst].mData, bank);
+        monitor->SetMIDI(static_cast<char*>(mMidiBank[inst].mData), bank);
     }
     cDelayOpts* delay = OPTS_GetDelay();
     if (delay->mCount > 0) {

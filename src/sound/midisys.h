@@ -8,7 +8,7 @@
 // What a level of play options plays with MIDI_Play (descriptive).
 struct tMidiBank {
     /* 0x0 */ int mBank;
-    /* 0x4 */ char* mData;
+    /* 0x4 */ void* mData;
 };
 
 // The MIDI bank system (sound/midisys.cpp in SSX 3's July 17 build). Only the members used by decompiled code are
