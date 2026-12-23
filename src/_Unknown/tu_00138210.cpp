@@ -77,16 +77,15 @@ void cComputer::func_00116AB8()
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00122E20__9cComputer);
 #ifdef SKIP_ASM
-// 92.7%, see doc/problematic_functions.md
 float cComputer::func_00122E20()
 {
     if (!D_0032DEA4) {
         return 0.0f;
     }
-    if (Unknown86C == 1.0f) {
-        return 1.0f;
+    if (Unknown86C != 1.0f) {
+        return Unknown86C / 1.104f;
     }
-    return Unknown86C / 1.104f;
+    return 1.0f;
 }
 #endif
 
