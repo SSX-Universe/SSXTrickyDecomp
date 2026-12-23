@@ -38,7 +38,6 @@ extern int D_0032DE8C; // the current mode number (0-9)
 
 INCLUDE_ASM("_Unknown/tu_00138210", __9cComputerii);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
 cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 {
     func_001383B0();
@@ -92,9 +91,9 @@ float cComputer::func_00122E20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001384B8__9cComputerP14tComputerInput);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00122E50__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-void cComputer::func_001384B8(tComputerInput* input)
+void cComputer::func_00122E50(tComputerInput* input)
 {
     MEM_fill(input, 0, sizeof(tComputerInput));
     func_0011CFF0(func_0013A0F0());
@@ -790,7 +789,6 @@ INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
 
 INCLUDE_ASM("_Unknown/tu_00138210", _$_9cComputer);
 #ifdef SKIP_ASM
-// 89.7%, see doc/problematic_functions.md
 cComputer::~cComputer()
 {
 }

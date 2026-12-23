@@ -76,9 +76,9 @@ public:
     float func_001372F8(const t4vect& vector);
     void func_001383B0();
     virtual void func_00116AB8();
+    virtual void func_00122E50(tComputerInput* input);
     virtual float func_00122E20();
     void func_001389C8(tComputerInput* input);
-    void func_001384B8(tComputerInput* input);
     void func_00138628(tComputerInput* input);
     void func_001387E8(tComputerInput* input);
     void func_001389C0(tComputerInput* input);
