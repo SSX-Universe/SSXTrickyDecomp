@@ -14,7 +14,7 @@ units whose ranges are in that order. `--unknown` matters here: Tricky's `_Unkno
 | Section | Pieces | Named after a unit | Owned by the unit |
 |---|---|---|---|
 | `.rodata` | 254 | 203 | all 203 (`[0x..., .rodata, <unit>]`) |
-| `.data` | 151 | 99 | those with the dot, see below (`data` without it is still splat asm) |
+| `.data` | 147 | 101 | those with the dot, see below (`data` without it is still splat asm) |
 | `.sdata` | 22 | 16 | none yet |
 | `.sbss`, `.bss` | not split | | |
 
@@ -83,18 +83,40 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
 relocation of the compiled objects against retail.
 
+Things the second round (2026-12-24) added to the steps:
+- **Includes at the end.** The types a definition needs are included right above the definitions, without a guard:
+  the headers have their own, and the matching build otherwise doesn't include them. A type declared in the `.cpp`
+  inside `SKIP_ASM` moves out of it.
+- **A variable that the C++ build already defines above the functions** keeps that definition (the static
+  initialiser may be named after it), and the definition at the end is inside `#ifndef SKIP_ASM`
+  (`main/memcard`, `_Unknown/tu_001722E8`).
+- **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
+  the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
+  instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
+- **A file's .data need not start at 8 bytes** when it holds only scalars: `render/font`'s starts at 0x337FFC.
+- **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
+  unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
+- **`check_func.py` pairs `%hi`/`%lo` wrongly** when a function takes the addresses of two of its own file's
+  variables with both `lui`s first: once both are defined in the unit, the relocations are against `.data` and a
+  match is reported as lost. The link is right. `snd/ps2/snddrv`'s piece stops before its effect settings
+  (0x358B80) for this; the tool needs fixing first.
+
 Not moved yet, and why:
 
 - `.sdata`: the matching build compiles with `-G0`, so a definition lands in `.data`.
-- `render/font`, `_Unknown/tu_0016B9A0`, `tu_00169E38`, `tu_0016E8F0`: the piece cuts through an object or
-  holds another unit's variable. The split point has to move first.
-- `render/fogman`, `bx/bxutil`, `camera/camcontrol`: types with constructors.
-- Pieces with bytes of unknown type: `snd/cmn/smemman`, `snd/cmn/srandom`, `realcore/system/ps2/inittmr`,
-  `snd/mix/smixer`.
+- **Built at startup.** `render/fogman` (the 100 sprites), `camera/camcontrol`, `bx/bxutil`, `intersect/worldline`
+  hold objects with constructors, and `_Unknown/tu_00109858` a float computed from another. Retail's bytes are
+  zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
+  build would add a second copy of that function to the code. They can move when the unit links its compiled
+  object (stage B).
+- `snd/cmn/smemman`: its piece is the middle of `D_00350FB8`, the sound library's state.
+- `_Unknown/tu_002BAB58`, `_Unknown/tu_002E4CA0`: no decompiled code uses the piece, so its type isn't known.
+- The Sony SDK's and the C++ runtime's units, whose code stays asm.
+- The unnamed pieces that more than one unit could own.
 
 ## Next
 
-- **The other named `.data` pieces**, the same way.
+- **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
 - **Stage B**: a unit whose functions all match links its compiled object instead of the asm. This is SSX 3's
   `config/linked_cxx.txt` and `place_linked_cxx_sections()`. It's where compiler-made strings, floats and jump
