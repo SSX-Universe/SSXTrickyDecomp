@@ -11,6 +11,7 @@
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "fe/fe3danim.h"
+#include "fe/fe3dtextentry.h"
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #ifdef SKIP_ASM
@@ -26,24 +27,6 @@ struct tFE3DUnknown347F20 {
     /* 0x8 */ int Unknown8;
 };
 extern tFE3DUnknown347F20 D_00347F20[17];
-
-#ifdef SKIP_ASM
-// (Inside SKIP_ASM: the strings of an inline function reach .rodata even when nothing calls it.)
-// An entry of the button help bar: a line of text, and for cFE3DTextIcon a button's icon beside it.
-inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
-    : cFE3DWEntry(state, parent, 2, 6)
-{
-    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
-}
-
-inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, int font)
-    : cFE3DWTextEntry(state, parent, font)
-{
-    cFE3DIcon* icon = new ("f3txtICNntr", 0) cFE3DIcon(state, parent);
-    func_002B32A8(icon);
-    icon->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
-}
-#endif
 
 extern const unsigned short D_003AE5C8[]; // an empty string
 int func_0026CE08(tFE3DUnknown74* record);
@@ -187,7 +170,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 #ifdef SKIP_ASM
 // 96.3%, see doc/problematic_functions.md
-void cFE3DState::func_002720F8(float y, int titleId, int commands, int duration)
+void cFE3DState::func_002720F8(int titleId, int commands, int duration)
 {
     float barHeight = func_002759C8(9)->Height;
     float cornerHeight = func_002759C8(5)->Height;
@@ -345,10 +328,9 @@ void cFE3DState::func_00274108(cFE3DWidget* parent)
 
 INCLUDE_ASM("fe/fe3dstate", func_00274208__10cFE3DStatefii);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cFE3DState::func_00274208(float y, int titleId, int mask)
 {
-    func_002720F8(y, titleId, mask, 30);
+    func_002720F8(titleId, mask, 30);
     func_00273F18(y, 30);
     func_00274000(Unknown38);
     static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown3C);
@@ -358,10 +340,9 @@ void cFE3DState::func_00274208(float y, int titleId, int mask)
 
 INCLUDE_ASM("fe/fe3dstate", func_00274278__10cFE3DStatefii);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cFE3DState::func_00274278(float y, int titleId, int mask)
 {
-    func_002720F8(y, titleId, mask, 30);
+    func_002720F8(titleId, mask, 30);
     func_00273F18(y, 30);
     func_00274108(Unknown38);
     static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown3C);

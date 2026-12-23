@@ -272,7 +272,7 @@ void cFE3DStateCharacterSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 {
     for (int i = 0; i < 2; i++) {
@@ -287,7 +287,7 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
     Unknown28 = 1;
     cFE3D* scene = D_00337C58->Unknown734;
     int player = Unknown2E;
-    scene->Unknown7C[player].Unknown0 = widget->ID;
+    scene->func_00265C10(player, widget->ID);
     scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_002661E8(1);
     scene->Unknown50->func_0026B8A8(widget->ID);
     func_002749F0();
