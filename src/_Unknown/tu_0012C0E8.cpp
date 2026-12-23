@@ -605,7 +605,7 @@ void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vect
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 // Adds a particle of about this colour at the start of the trail.
 void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
 {
@@ -622,11 +622,11 @@ void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, in
     Unknown0054 = (Unknown0054 + 74) % 75;
     tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
     particle.Unknown80 = colour;
-    particle.Unknown9C = arg;
-    float scroll = Unknown0004 * 0.25f;
     greyOut(particle.Unknown80, 0.8f);
+    float scroll = Unknown0004 * 0.25f;
     Unknown0004++;
     particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
+    particle.Unknown9C = arg;
 }
 #endif
 
