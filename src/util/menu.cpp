@@ -14,6 +14,10 @@ INCLUDE_ASM("util/menu", _$_9cMenuItem);
 cMenuItem::~cMenuItem()
 {
 }
+
+cMenuItem::cMenuItem(int id) : ID(id), Flags(1)
+{
+}
 #endif
 
 INCLUDE_ASM("util/menu", input__9cMenuItem);

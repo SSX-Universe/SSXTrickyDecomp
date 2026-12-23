@@ -132,6 +132,11 @@ void cMeshAnimFrame::init()
 #endif
 
 INCLUDE_ASM("object/keyframeanim", _$_14cMeshAnimFrame);
+#ifdef SKIP_ASM
+cMeshAnimFrame::~cMeshAnimFrame()
+{
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
 #ifdef SKIP_ASM

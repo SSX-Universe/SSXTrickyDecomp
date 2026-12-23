@@ -70,7 +70,7 @@ public:
 class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame();
-    virtual ~cMeshAnimFrame() {}
+    virtual ~cMeshAnimFrame();
     virtual void update(float time);
     void init();
     const t4Matrix& getFrameMatrix() const; // PSP name
