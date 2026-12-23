@@ -171,7 +171,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 16B960-16B9A0 | `_Unknown/tu_00168720` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 16DCC0-16DD68 | `_Unknown/tu_0016D990` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 177EC0-177F00 | `_Unknown/tu_00175450` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
-| 178078-1781C0 | `_Unknown/tu_00177F00` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 178078-1781C0 | `_Unknown/tu_00175450` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 1781C0-178240 | `camera/camcontrol` (start) | class or vtable | `cCamControl`'s functions (0x1781C0 here) lie on both sides and nowhere else | type info 0x178038 (5); per-file copy of __builtin_delete 0x178180 end the file before it |
 | 178DC8-178FA0 | `camera/camcontrol` (end) | class or vtable | `cCamControl`'s functions (0x178F50 here) lie on both sides and nowhere else | - |
 | 179068-1790B0 | `_Unknown/tu_00178FA0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
@@ -396,6 +396,7 @@ only what GCC writes at the end of a file.
 | 171410-1714C0 | `_Unknown/tu_00170470` | the name string of its type info (cOfflineObject, 0x381900) stands in one run with CamPath's (0x3818D0, used by 0x171388 of the unit), 4 strings with nothing between | the copy of operator delete 0x171480 ends the file |
 | 171FE0-1720C0 | `_Unknown/tu_001714C0` | the name string of its type info (cOfflineObject, 0x381F60) stands in one run with CamRegion's (0x381B30, used by 0x171F60 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x172080 ends the file |
 | 172268-1722E8 | `_Unknown/tu_001720C0` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
+| 177F00-1781C0 | `_Unknown/tu_00175450` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
 
 ## Small units kept
 
