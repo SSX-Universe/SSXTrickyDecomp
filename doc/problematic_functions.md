@@ -5,6 +5,8 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `__eq__7CStringPCc` | `_Unknown/tu_002B7F58` | 86.7% | Compiler increments pointers where retail indexes both inputs. Saved registers differ. | Both operand orders, signed and unsigned index. |
+| `func_002B8418__7CStringPcUi` | `_Unknown/tu_002B7F58` | 88.5% | Different saved registers and terminator address calculation on the empty path. | Loop count and final index for terminator, local destination, explicit nonzero guard. |
 | `unknownSlot2__13cSkelSequence` | `_Unknown/tu_00203A40` | 91.7% | Missing nop before the lower bound comparison and trailing padding nop. | Else-if and early return, both orders of the lower bound float stores. |
 | `sceMpegGetPictureRAW8` | `_Unknown/tu_002E9E70` | 94.3% | Zero stores to width and output mode are reversed. | Mode first, after the dimensions, and between output and dimensions. |
 | `__13cAsyncBigFile` | `_Unknown/tu_0023B520` | 71.0% | Saved registers and scheduling of the shared semaphore reference count differ. | Member initializer list and body assignments, both orders of final flag updates. |
