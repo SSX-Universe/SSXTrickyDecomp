@@ -14,7 +14,7 @@
 #ifdef SKIP_ASM
 extern const tLensRay D_00391CF8[37]; // the sun's rays
 
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
 #endif
 
@@ -26,13 +26,13 @@ INCLUDE_ASM("render/lightman", func_001CD040__14cLensFXObjNode);
 void cLensFXObjNode::func_001CD040()
 {
     tLensSun* sun = &Suns[Buffer][View];
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
     if (!settings->SunEnabled) {
         sun->Active = 0;
         return;
     }
 
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     // A sun beyond the far plane is brought in front of it and made smaller.
     float distance;
     float size;
@@ -45,8 +45,8 @@ void cLensFXObjNode::func_001CD040()
     }
 
     float sinHeading, cosHeading, sinPitch, cosPitch;
-    func_00250C10(settings->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
-    func_00250C10(settings->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
+    fSinCos(settings->SunHeading * (3.1415927f / 180.0f), &sinHeading, &cosHeading);
+    fSinCos(settings->SunPitch * (3.1415927f / 180.0f), &sinPitch, &cosPitch);
     t4Vector position;
     t4Vector sunPosition;
     position = -1.0f * Views[Buffer][View].mViewMat.getOffset();
@@ -153,7 +153,7 @@ void cLensFXObjNode::func_001CD040()
             angle = D_00391CF8[i].Angle;
             alpha = D_00391CF8[i].Alpha;
         }
-        func_00250C10(angle, &sine, &cosine);
+        fSinCos(angle, &sine, &cosine);
         float scaleX = 10.0f;
         float scaleY = 10.0f;
         if (0.0f < cosine) {
@@ -253,17 +253,17 @@ void cLensFXObjNode::func_001CDC80()
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CDFC0__14cLensFXObjNodef);
+INCLUDE_ASM("render/lightman", setIntensity__14cLensFXObjNodef);
 #ifdef SKIP_ASM
-void cLensFXObjNode::func_001CDFC0(float intensity)
+void cLensFXObjNode::setIntensity(float intensity)
 {
     Intensity = bracket(0.0f, intensity, 1.0f);
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CE000__14cLensFXObjNode);
+INCLUDE_ASM("render/lightman", getIntensity__14cLensFXObjNode);
 #ifdef SKIP_ASM
-float cLensFXObjNode::func_001CE000()
+float cLensFXObjNode::getIntensity()
 {
     return Intensity;
 }

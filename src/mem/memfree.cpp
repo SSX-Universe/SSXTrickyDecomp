@@ -11,7 +11,7 @@ INCLUDE_ASM("mem/memfree", REAL__MEM_free);
 int REAL__MEM_free(void* ptr)
 {
     if (ptr) {
-        MEMCLASS* mem = D_0034EFF8[static_cast<MEMBLOCK*>(ptr)[-1].type & 0xF];
+        MEMCLASS* mem = memclass[static_cast<MEMBLOCK*>(ptr)[-1].type & 0xF];
         if (mem->mutex) {
             func_002CF4D0(mem->mutex);
         }

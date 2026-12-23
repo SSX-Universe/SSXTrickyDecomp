@@ -6,15 +6,15 @@
 #include "realthread.h"
 #include "realtimer.h"
 
-extern void (*D_00350688[8])(void);
+extern void (*tmrsub[8])(void);
 
 // EE timer 1.
 #define T1_COUNT (*reinterpret_cast<volatile int*>(0x10000800))
 #define T1_MODE (*reinterpret_cast<volatile int*>(0x10000810))
 #define T1_COMP (*reinterpret_cast<volatile int*>(0x10000820))
 
-extern int D_003BBAB4;            // AddIntcHandler's id (SSX 3's hTimerId)
-extern unsigned short D_003BBAB8; // timer 1's compare step (uSecTime)
+extern int hTimerId;            // AddIntcHandler's id (SSX 3's hTimerId)
+extern unsigned short uSecTime; // timer 1's compare step (uSecTime)
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);
@@ -22,8 +22,8 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);
 // Releases one lock of a mutex func_002CF468 made; the last one signals the semaphore.
 void func_002CF550(int sema)
 {
-    if (--D_0034FDF8[sema].count == 0) {
-        D_0034FDF8[sema].owner = 0;
+    if (--gSemaOwners[sema].count == 0) {
+        gSemaOwners[sema].owner = 0;
         SignalSema(sema);
     }
 }
@@ -35,13 +35,13 @@ void func_002CF598(void (*callback)(void))
 {
     int i;
     for (i = 0; i < 8; i++) {
-        if (D_00350688[i] == callback) {
+        if (tmrsub[i] == callback) {
             return;
         }
     }
     for (i = 0; i < 8; i++) {
-        if (!D_00350688[i]) {
-            D_00350688[i] = callback;
+        if (!tmrsub[i]) {
+            tmrsub[i] = callback;
             return;
         }
     }
@@ -53,8 +53,8 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF608);
 void func_002CF608(void (*callback)(void))
 {
     for (int i = 0; i < 8; i++) {
-        if (D_00350688[i] == callback) {
-            D_00350688[i] = 0;
+        if (tmrsub[i] == callback) {
+            tmrsub[i] = 0;
             return;
         }
     }
@@ -68,34 +68,34 @@ int REAL__inittimer(int hz)
 {
     int clock;
 
-    if (D_003BBAB4 != 0) {
-        return D_003BBA9C;
+    if (hTimerId != 0) {
+        return TIMERhz;
     }
     if (hz == 0) {
         hz = 100;
     }
     if (hz < 3150) {
         if (hz < 196) {
-            D_003BBAB8 = (0x8CA00 + hz / 2) / hz;
-            D_003BBA9C = 0x8CA00 / D_003BBAB8;
+            uSecTime = (0x8CA00 + hz / 2) / hz;
+            TIMERhz = 0x8CA00 / uSecTime;
             clock = 2;
         } else {
-            D_003BBAB8 = (0x8CA000 + hz / 2) / hz;
-            D_003BBA9C = 0x8CA000 / D_003BBAB8;
+            uSecTime = (0x8CA000 + hz / 2) / hz;
+            TIMERhz = 0x8CA000 / uSecTime;
             clock = 1;
         }
     } else {
-        D_003BBAB8 = (0x8CA0000 + hz / 2) / hz;
-        D_003BBA9C = 0x8CA0000 / D_003BBAB8;
+        uSecTime = (0x8CA0000 + hz / 2) / hz;
+        TIMERhz = 0x8CA0000 / uSecTime;
         clock = 0;
     }
     T1_COUNT = 0;
-    T1_COMP = D_003BBAB8;
+    T1_COMP = uSecTime;
     T1_MODE = clock | 0x180;
-    D_003BBAB4 = AddIntcHandler(10, tmrint, 0);
+    hTimerId = AddIntcHandler(10, tmrint, 0);
     EnableIntc(10);
     REAL_addexit(TIMER_restore);
-    return D_003BBA9C;
+    return TIMERhz;
 }
 #endif
 
@@ -103,11 +103,11 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", TIMER_restore);
 #ifdef SKIP_ASM
 void TIMER_restore(void)
 {
-    if (D_003BBAB4 != 0) {
+    if (hTimerId != 0) {
         T1_MODE = 0;
         DisableIntc(10);
-        RemoveIntcHandler(10, D_003BBAB4);
-        D_003BBAB4 = 0;
+        RemoveIntcHandler(10, hTimerId);
+        hTimerId = 0;
     }
 }
 #endif
@@ -279,14 +279,14 @@ int tmrint(int cause)
     unsigned long registers[32];
     int i;
     func_002CF7E0(registers);
-    T1_COMP = D_003BBAB8 + T1_COMP - T1_COUNT;
+    T1_COMP = uSecTime + T1_COMP - T1_COUNT;
     T1_COUNT = 0;
     T1_MODE |= 0x400;
-    D_003BBA8C++;
-    D_003BBA90++;
+    ticks++;
+    libticks++;
     for (i = 0; i < 8; i++) {
-        if (D_00350688[i] != 0) {
-            D_00350688[i]();
+        if (tmrsub[i] != 0) {
+            tmrsub[i]();
         }
     }
     func_002CF8E8(registers);
@@ -297,6 +297,6 @@ int tmrint(int cause)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-void (*D_00350688[8])(void) = { 0 };
+void (*tmrsub[8])(void) = { 0 };
 // Nothing refers to these.
 int D_003506A8[8] = { 0 };

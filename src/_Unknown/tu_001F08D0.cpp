@@ -8,8 +8,9 @@
 #include "main/loadmodules.h"
 #include "render/ps2graphicsman.h"
 
-float func_00250D60(float angle); // a sine or cosine
-extern float D_0033F398[8]; // how opaque the trail is, from its newest end
+float fSin(float angle); // a sine or cosine
+// Descriptive name: How opaque the trail is, from its newest end.
+extern float kTrailFade[8]; // how opaque the trail is, from its newest end
 
 // Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first. An inline
 // function because retail raises the count before it uses the vertex's address (92.6% with the statements in place).
@@ -30,19 +31,19 @@ void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
 {
     tBoarderRenderVector colour = Unknown1C8;
     tBxVertex vertices[16];
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (D_00337C58->Unknown30) {
-        graphics->SetTexture(D_00337C58->Unknown30->Textures[29], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (cAppMan::TheAppMan->Unknown30) {
+        graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[29], 0);
     } else {
         graphics->SetTexture(-1, 0);
     }
-    graphics->func_001E9478(0, 0, 0.08f);
-    graphics->func_001E94E8(1);
-    graphics->func_001E9418(3);
-    graphics->func_001E93E8(2, 0);
+    graphics->SetPixelTest(0, 0, 0.08f);
+    graphics->SetDepthMask(1);
+    graphics->SetBlendMode(3);
+    graphics->SetAlphaSort(2, 0);
 
     int count = 0;
-    const float* fade = &D_0033F398[7 - Unknown1C4];
+    const float* fade = &kTrailFade[7 - Unknown1C4];
     colour.Values[0] = fade[0];
     setVertex(vertices[count++], colour, newest->Row0);
     setVertex(vertices[count++], Unknown1C8, newest->Row1);
@@ -59,7 +60,7 @@ void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
     graphics->DrawMenuStrip(count, vertices, 0);
 
     count = 0;
-    fade = &D_0033F398[7 - Unknown1C4];
+    fade = &kTrailFade[7 - Unknown1C4];
     colour.Values[0] = fade[0];
     setVertex(vertices[count++], colour, newest->Row2);
     setVertex(vertices[count++], Unknown1C8, newest->Row3);
@@ -75,9 +76,9 @@ void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
     }
     graphics->DrawMenuStrip(count, vertices, 0);
 
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
-    graphics->func_001E93E8(0, 0);
+    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetDepthMask(0);
+    graphics->SetAlphaSort(0, 0);
 }
 #endif
 
@@ -95,9 +96,9 @@ cUnknown1F0E58::~cUnknown1F0E58()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F0E80__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cUnknown1F0E58);
 #ifdef SKIP_ASM
-bool cUnknown1F0E58::func_001F0E80()
+bool cUnknown1F0E58::update()
 {
     int count = 0;
     Frames++;
@@ -116,9 +117,9 @@ bool cUnknown1F0E58::func_001F0E80()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F0F48__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cUnknown1F0E58);
 #ifdef SKIP_ASM
-float cUnknown1F0E58::func_001F0F48()
+float cUnknown1F0E58::getValue()
 {
     switch (Type) {
     case RECORDTYPE_UP:
@@ -128,7 +129,7 @@ float cUnknown1F0E58::func_001F0F48()
     case RECORDTYPE_WAVE: {
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
-        float wave = func_00250D60(static_cast<float>(Count) / Rate * 6.28318f); // the sine, from -1 to 1
+        float wave = fSin(static_cast<float>(Count) / Rate * 6.28318f); // the sine, from -1 to 1
         float middle = (end + base) * 0.5f;
         float level = middle + wave * (end - middle); // worked out before the test of Count, as in retail
         if (Count == 0) {
@@ -155,7 +156,7 @@ INCLUDE_ASM("_Unknown/tu_001F08D0", __14cUnknown1F10C0);
 #ifdef SKIP_ASM
 cUnknown1F10C0::cUnknown1F10C0()
 {
-    func_001F1258();
+    reset();
 }
 #endif
 
@@ -166,10 +167,10 @@ cUnknown1F10C0::~cUnknown1F10C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F11C0__14cUnknown1F10C0iiiiii);
+INCLUDE_ASM("_Unknown/tu_001F08D0", addRecord__14cUnknown1F10C0iiiiii);
 #ifdef SKIP_ASM
 // Adds a record.
-void cUnknown1F10C0::func_001F11C0(int id, int start, int rate, int type, int base, int end)
+void cUnknown1F10C0::addRecord(int id, int start, int rate, int type, int base, int end)
 {
     Finished = 0;
     Records[NumRecords].Id = id;
@@ -185,9 +186,9 @@ void cUnknown1F10C0::func_001F11C0(int id, int start, int rate, int type, int ba
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F1258__14cUnknown1F10C0);
+INCLUDE_ASM("_Unknown/tu_001F08D0", reset__14cUnknown1F10C0);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::func_001F1258()
+void cUnknown1F10C0::reset()
 {
     Finished = 1;
     NumRecords = 0;
@@ -212,14 +213,14 @@ void cUnknown1F10C0::func_001F12D0()
     for (int i = 0; i < NumRecords; i++) {
         if (Records[i].Type == RECORDTYPE_WAVE) {
             if (Step >= Records[i].Start) {
-                Records[i].func_001F0E80();
+                Records[i].update();
             }
         } else if (Records[i].Type == RECORDTYPE_LINE) {
             if (Step >= Records[i].Start) {
-                Records[i].func_001F0E80();
+                Records[i].update();
             }
         } else if (Records[i].Start == Step) {
-            if (Records[i].func_001F0E80()) {
+            if (Records[i].update()) {
                 NumActive--;
             }
         }
@@ -246,9 +247,9 @@ void cUnknown1F10C0::func_001F13B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F1448__14cUnknown1F10C0i);
+INCLUDE_ASM("_Unknown/tu_001F08D0", getCount__14cUnknown1F10C0i);
 #ifdef SKIP_ASM
-int cUnknown1F10C0::func_001F1448(int id)
+int cUnknown1F10C0::getCount(int id)
 {
     for (int i = 0; i < 20; i++) {
         if (Records[i].Id == id) {
@@ -259,13 +260,13 @@ int cUnknown1F10C0::func_001F1448(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F1488__14cUnknown1F10C0i);
+INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cUnknown1F10C0i);
 #ifdef SKIP_ASM
-float cUnknown1F10C0::func_001F1488(int id)
+float cUnknown1F10C0::getValue(int id)
 {
     for (int i = 0; i < 20; i++) {
         if (Records[i].Id == id) {
-            return Records[i].func_001F0F48();
+            return Records[i].getValue();
         }
     }
     return 0.0f;
@@ -277,4 +278,4 @@ INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F14E0);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // How opaque the trail is, from its newest end.
-float D_0033F398[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };
+float kTrailFade[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };

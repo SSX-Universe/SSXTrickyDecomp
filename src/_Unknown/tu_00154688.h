@@ -16,11 +16,16 @@ public:
     }
     virtual ~cTrickInfo();
     virtual void func_001550E8();
-    virtual void func_00154688(cInput* input, int arg0, int arg1);
-    virtual void func_001550E0(float* x, int index, float y);
-    virtual float func_00154E20(cInput* input);
-    virtual void func_00154B18(cInput* input, float arg0, float arg1);
-    void func_001550F0(cFont* font);
+    // Descriptive name: sets which trick is shown and measures its width.
+    virtual void setTrick(cInput* input, int arg0, int arg1);
+    // Descriptive name: draws the picture of a key.
+    virtual void drawIcon(float* x, int index, float y);
+    // Descriptive name: how wide the trick is drawn; 0 in the base class cTrickInfo.
+    virtual float getWidth(cInput* input);
+    // Descriptive name: draws the keys of the trick.
+    virtual void draw(cInput* input, float arg0, float arg1);
+    // Descriptive name: sets the font the trick is drawn with.
+    void setFont(cFont* font);
 
     /* 0x00 */ cFont* Font; // descriptive name
     /* 0x04 */ int Unknown04;
@@ -38,9 +43,12 @@ class cGameTrickInfo : public cTrickInfo {
 public:
     cGameTrickInfo();
     virtual ~cGameTrickInfo();
-    virtual void func_001550E0(float* x, int index, float y);
-    virtual float func_00154E20(cInput* input);
-    virtual void func_00154B18(cInput* input, float arg0, float arg1);
+    // Descriptive name: draws the picture of a key and moves x on.
+    virtual void drawIcon(float* x, int index, float y);
+    // Descriptive name: how wide the trick is drawn; 0 in the base class cTrickInfo.
+    virtual float getWidth(cInput* input);
+    // Descriptive name: draws the keys of the trick, centred on x.
+    virtual void draw(cInput* input, float arg0, float arg1);
     void func_001550C0(int value);
 };
 

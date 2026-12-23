@@ -6,7 +6,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 #ifdef SKIP_ASM
 void PRINT_movedevice(PRINTDEVICE device, int state)
 {
-    D_00350700[device].enabled = state;
+    PRINTdevicelist[device].enabled = state;
 }
 #endif
 
@@ -18,16 +18,16 @@ void PRINT_movechannel(PRINTCHANNEL channel, int state)
     int i;
     if (channel == 0) {
         for (i = 0; i < 64; i++) {
-            D_0034F2F8[i].enabled = state != 0;
+            PRINTchannellist[i].enabled = state != 0;
         }
     } else if (channel == 1) {
         for (i = 0; i < 64; i++) {
-            if (D_0034F2F8[i].real) {
-                D_0034F2F8[i].enabled = state != 0;
+            if (PRINTchannellist[i].real) {
+                PRINTchannellist[i].enabled = state != 0;
             }
         }
     } else {
-        D_0034F2F8[channel].enabled = state != 0;
+        PRINTchannellist[channel].enabled = state != 0;
     }
 }
 #endif
@@ -39,21 +39,21 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
 void PRINT_init()
 {
     int i;
-    if (D_003BBA38 == 0) {
-        D_003BBA38 = 1;
+    if (PRINTinitialized == 0) {
+        PRINTinitialized = 1;
         for (i = 0; i < 8; i++) {
-            D_00350700[i].enabled = 0;
+            PRINTdevicelist[i].enabled = 0;
         }
         for (i = 0; i < 64; i++) {
-            D_0034F2F8[i].enabled = 0;
+            PRINTchannellist[i].enabled = 0;
         }
         for (i = 4; i < 8; i++) {
-            D_00350700[i].name = 0;
-            D_00350700[i].func = 0;
+            PRINTdevicelist[i].name = 0;
+            PRINTdevicelist[i].func = 0;
         }
         for (i = 16; i < 64; i++) {
-            D_0034F2F8[i].name = 0;
-            D_0034F2F8[i].real = 0;
+            PRINTchannellist[i].name = 0;
+            PRINTchannellist[i].real = 0;
         }
         PRINT_setchannelstate(static_cast<PRINTCHANNEL>(2), 1);
         PRINT_setdevicestate(PRINT_DEBUGGER, 1);
@@ -66,8 +66,8 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore__Fv);
 // Marks the tables as not set up, so the next print sets them up again.
 void PRINT_restore()
 {
-    if (D_003BBA38 != 0) {
-        D_003BBA38 = 0;
+    if (PRINTinitialized != 0) {
+        PRINTinitialized = 0;
     }
 }
 #endif
@@ -80,15 +80,15 @@ void PRINT_string(int channel, const char* format, ...)
     char text[0x800];
     va_list args;
     int i;
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    if (D_0034F2F8[channel].enabled) {
+    if (PRINTchannellist[channel].enabled) {
         va_start(args, format);
         vsprintf(text, format, args);
         for (i = 0; i < 8; i++) {
-            if (D_00350700[i].enabled) {
-                PRINTFUNCTION func = D_00350700[i].func;
+            if (PRINTdevicelist[i].enabled) {
+                PRINTFUNCTION func = PRINTdevicelist[i].func;
                 if (func != 0) {
                     func(static_cast<PRINTCHANNEL>(channel), text);
                 }
@@ -102,8 +102,8 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
 #ifdef SKIP_ASM
 void PRINT_setdevicestate(PRINTDEVICE device, int state)
 {
-    if (D_00350700[device].func != 0) {
-        if (D_003BBA38 == 0) {
+    if (PRINTdevicelist[device].func != 0) {
+        if (PRINTinitialized == 0) {
             PRINT_init();
         }
         PRINT_movedevice(device, state);
@@ -116,10 +116,10 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate__F11PRINTDEVICE
 // Whether a device is on.
 int PRINT_getdevicestate(PRINTDEVICE device)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    return D_00350700[device].enabled;
+    return PRINTdevicelist[device].enabled;
 }
 #endif
 
@@ -128,11 +128,11 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename__F11PRINTDEVICEP
 // Installs a device's output function.
 void PRINT_setdevicename(PRINTDEVICE device, const char* name, PRINTFUNCTION func)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    D_00350700[device].name = name;
-    D_00350700[device].func = func;
+    PRINTdevicelist[device].name = name;
+    PRINTdevicelist[device].func = func;
 }
 #endif
 
@@ -140,7 +140,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelstate);
 #ifdef SKIP_ASM
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
     PRINT_movechannel(channel, state);
@@ -152,10 +152,10 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getchannelstate__F12PRINTCHANN
 // Whether a channel is on.
 int PRINT_getchannelstate(PRINTCHANNEL channel)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    return D_0034F2F8[channel].enabled;
+    return PRINTchannellist[channel].enabled;
 }
 #endif
 
@@ -163,10 +163,10 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelname__F12PRINTCHANNE
 #ifdef SKIP_ASM
 void PRINT_setchannelname(PRINTCHANNEL channel, const char* name)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    D_0034F2F8[channel].name = name;
+    PRINTchannellist[channel].name = name;
 }
 #endif
 
@@ -175,10 +175,10 @@ INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_todevice__F11PRINTDEVICE12PRIN
 // Passes a string to a print device's function.
 void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string)
 {
-    if (D_003BBA38 == 0) {
+    if (PRINTinitialized == 0) {
         PRINT_init();
     }
-    PRINTFUNCTION func = D_00350700[device].func;
+    PRINTFUNCTION func = PRINTdevicelist[device].func;
     if (func != 0) {
         func(channel, string);
     }
@@ -204,7 +204,7 @@ extern const char D_003BBA20[];
 extern const char D_003BBA28[];
 extern const char D_003BBA30[];
 // The channels (SSX 3's PRINTchannellist), 16 of them named.
-PRINTCHANNELINFO D_0034F2F8[64] = {
+PRINTCHANNELINFO PRINTchannellist[64] = {
     { D_003BB9C8, 1, 1 },
     { D_003BB9D0, 0, 1 },
     { D_003BB9D8, 1, 1 },

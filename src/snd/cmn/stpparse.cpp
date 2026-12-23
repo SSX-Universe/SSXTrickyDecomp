@@ -46,7 +46,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     val[19] = 0;
     patch->numuserdata = 0;
     val[23] = 0;
-    val[25] = reinterpret_cast<int>(D_00351388);
+    val[25] = reinterpret_cast<int>(snddefaultenvelope);
     val[28] = 127;
     val[29] = 0;
     val[30] = 0;
@@ -150,10 +150,10 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     azimuth[5] = platval[39];
 
     for (i = 0; i < patch->numchan; i++) {
-        if (D_00350FB8.sso.set.outputchannels == 2 && patch->numchan == 2) {
+        if (sndgs.sso.set.outputchannels == 2 && patch->numchan == 2) {
             azimuth[i] = 0;
         }
-        patch->azimuth[i] = D_00350FB8.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
+        patch->azimuth[i] = sndgs.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
     }
     if (modes != 1 && patch->rendermode == 8) {
         patch->rendermode = 0;
@@ -178,4 +178,4 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The envelope of a patch that has none.
-signed char D_00351388[5] = { -1, -1, -1, 127, 127 };
+signed char snddefaultenvelope[5] = { -1, -1, -1, 127, 127 };

@@ -2,7 +2,7 @@
 #define RENDER_PS2INTC_H
 
 // The EE interrupt and DMA handler table (SSX 3's cPS2IntC; the instance there is gPS2IntC, here the retail
-// symbol D_0033D7B0). Only what decompiled code uses is declared.
+// symbol gPS2IntC). Only what decompiled code uses is declared.
 class cPS2IntC {
 public:
     void func_001C08A8(); // SSX 3's addHandlers
@@ -22,11 +22,15 @@ public:
     } Unknown0C[3];
 };
 
-int func_001C0C70(int cause); // the VIF1 interrupt handler (SSX 3's vif1IntcHandler)
+// Descriptive name: Handles the VIF1 interrupt: clears a stall and counts the interrupt.
+int vif1IntcHandler(int cause); // the VIF1 interrupt handler (SSX 3's vif1IntcHandler)
 // Save and restore the 32 FPU registers around it (SSX 3's saveRegisters and restoreRegisters).
-void func_001C09D0(unsigned long* registers);
-void func_001C0B60(const unsigned long* registers);
+// Descriptive name: Saves the floating-point registers for an interrupt handler.
+void saveRegisters(unsigned long* registers);
+// Descriptive name: Restores the floating-point registers after an interrupt handler.
+void restoreRegisters(const unsigned long* registers);
 
-extern cPS2IntC D_0033D7B0;
+// Descriptive name: SSX 3 (descriptive): gPS2IntC at 0x005059D8.
+extern cPS2IntC gPS2IntC;
 
 #endif /* RENDER_PS2INTC_H */

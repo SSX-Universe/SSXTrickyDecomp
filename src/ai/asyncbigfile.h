@@ -12,18 +12,30 @@ public:
     virtual void func_0023BE98(const char* path, int flags);
     virtual void func_0023BEA8();
     virtual int func_0023D080();
-    virtual void func_0023C088();
-    virtual void func_0023C190(char* dest, const char* path);
-    virtual int func_0023C010(const char* path, int flags);
-    virtual void func_0023C050(tBigFileRequest* request);
-    virtual void func_0023C8D0(int index);
-    virtual bool func_0023C370(int index);
-    virtual char* func_0023C398(int index, int flags);
-    virtual char* func_0023C5C0(int index, int flags, const char* name);
-    virtual int func_0023C1D0();
-    virtual int func_0023C210(const char* path, int flags, int arg3, int arg4);
-    void func_0023C818(int index, void* dest);
-    int func_0023C7C8(int index);
+    // Descriptive name: Starts the loads that are waiting for this archive, when it's open and allowed to.
+    virtual void startPendingLoads();
+    // Descriptive name: Copies the path in the form the archive wants, with or without the leading bar.
+    virtual void getArchivePath(char* dest, const char* path);
+    // Descriptive name: Starts an asynchronous load of the path and sets the finish callback on it.
+    virtual int startLoad(const char* path, int flags);
+    // Descriptive name: Cancels and releases the request's asynchronous load.
+    virtual void cancelLoad(tBigFileRequest* request);
+    // Descriptive name: Drops a reference to the request and frees it when the last one is gone.
+    virtual void releaseFile(int index);
+    // Descriptive name: Tells whether the request has finished loading.
+    virtual bool isLoaded(int index);
+    // Descriptive name: Unpacks the loaded file into a buffer the request keeps, and returns it.
+    virtual char* getFile(int index, int flags);
+    // Descriptive name: Unpacks the loaded file into a new buffer that belongs to the caller, and returns it.
+    virtual char* takeFile(int index, int flags, const char* name);
+    // Descriptive name: Counts the requests that haven't finished loading.
+    virtual int getNumPending();
+    // Descriptive name: Returns the request for the file, adding a reference to an existing one or making a new one.
+    virtual int requestFile(const char* path, int flags, int arg3, int arg4);
+    // Descriptive name: Unpacks the loaded file into the caller's buffer and frees the packed data.
+    void readFile(int index, void* dest);
+    // Descriptive name: Returns the unpacked size of the loaded file.
+    int getFileSize(int index);
     void func_0023D040();
     void func_0023D050();
     int func_0023D058();
@@ -43,12 +55,18 @@ public:
     virtual ~cMemoryBigFile();
     virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
-    virtual void func_0023C088();
-    virtual void func_0023C190(char* dest, const char* path);
-    virtual void func_0023C8D0(int index);
-    virtual bool func_0023C370(int index);
-    virtual char* func_0023C398(int index, int flags);
-    virtual char* func_0023C5C0(int index, int flags, const char* name);
+    // Descriptive name: Starts the loads that are waiting for this archive, when it's open and allowed to.
+    virtual void startPendingLoads();
+    // Descriptive name: Copies the path in the form the archive wants, with or without the leading bar.
+    virtual void getArchivePath(char* dest, const char* path);
+    // Descriptive name: Drops a reference to the request and frees it when the last one is gone.
+    virtual void releaseFile(int index);
+    // Descriptive name: Tells whether the request has finished loading.
+    virtual bool isLoaded(int index);
+    // Descriptive name: Unpacks the loaded file into a buffer the request keeps, and returns it.
+    virtual char* getFile(int index, int flags);
+    // Descriptive name: Unpacks the loaded file into a new buffer that belongs to the caller, and returns it.
+    virtual char* takeFile(int index, int flags, const char* name);
 
     /* 0x14 */ void* Data;
 };

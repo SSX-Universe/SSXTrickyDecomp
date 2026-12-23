@@ -4,9 +4,9 @@
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00105A60", func_00105A60__15cPrewindControlfiP13tBoarderValuef);
+INCLUDE_ASM("_Unknown/tu_00105A60", slidePrewind__15cPrewindControlfiP13tBoarderValuef);
 #ifdef SKIP_ASM
-void cPrewindControl::func_00105A60(float target, int flip, tBoarderValue* value, float rate)
+void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value, float rate)
 {
     if (flip) {
         target = -target;
@@ -36,7 +36,7 @@ void cPrewindControl::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00105A60", _GLOBAL_$I$func_00105A60__15cPrewindControlfiP13tBoarderValuef);
+INCLUDE_ASM("_Unknown/tu_00105A60", _GLOBAL_$I$slidePrewind__15cPrewindControlfiP13tBoarderValuef);
 
 INCLUDE_ASM("_Unknown/tu_00105A60", func_00105B90__FfRC8t4Vector);
 #ifdef SKIP_ASM

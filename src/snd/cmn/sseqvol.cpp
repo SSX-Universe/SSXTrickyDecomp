@@ -17,13 +17,13 @@ int SNDseqvol(int handle, int volume)
     if (index < 0) {
         return index;
     }
-    seq = &D_003507F0.ssi[index];
+    seq = &sndms.ssi[index];
     seq->fadepertick = 0;
     if (seq->progvol != volume << 16) {
         if (seq->status == 3) {
             seq->progvol = volume << 16;
             for (int i = 0; i < 24; i++) {
-                SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+                SNDMIDIPARTIAL* partial = &sndms.smp[i];
                 if (partial->seqindex == index && partial->shandle >= 0) {
                     SNDvol(partial->shandle, static_cast<int>(seq->smc[partial->channel].vol) * volume >> 7);
                 }

@@ -26,7 +26,7 @@ CString::CString(char value)
     Data = 0;
     Size = 0;
     Capacity = 0;
-    func_002B8950(1);
+    Resize(1);
     Data[0] = value;
 }
 #endif
@@ -45,7 +45,7 @@ CString::CString(const char* text)
     Size = 0;
     Capacity = 0;
     unsigned int size = func_002FD260(text);
-    func_002B8950(size);
+    Resize(size);
     for (unsigned int i = 0; i < size; i++) {
         Data[i] = text[i];
     }
@@ -60,7 +60,7 @@ CString::CString(const CString& other)
     Size = 0;
     Capacity = 0;
     unsigned int size = other.Length();
-    func_002B8950(size);
+    Resize(size);
     if (Valid()) {
         memcpy(Data, other.Data, size * sizeof(unsigned short));
     }
@@ -77,7 +77,7 @@ CString::CString(const char* text, unsigned int size)
     Data = 0;
     Size = 0;
     Capacity = 0;
-    func_002B8950(size);
+    Resize(size);
     for (unsigned int i = 0; i < size; i++) {
         Data[i] = text[i];
     }
@@ -100,7 +100,7 @@ CString::CString(const unsigned short* text, unsigned int size)
     Data = 0;
     Size = 0;
     Capacity = 0;
-    func_002B8950(size);
+    Resize(size);
     memcpy(Data, text, size * sizeof(unsigned short));
 }
 #endif
@@ -122,7 +122,7 @@ INCLUDE_ASM("gamesock/string_", _$_7CString);
 #ifdef SKIP_ASM
 CString::~CString()
 {
-    func_002B89D0();
+    Free();
 }
 #endif
 
@@ -130,7 +130,7 @@ INCLUDE_ASM("gamesock/string_", __as__7CStringc);
 #ifdef SKIP_ASM
 CString& CString::operator=(char value)
 {
-    func_002B8950(1);
+    Resize(1);
     Data[0] = value;
     return *this;
 }
@@ -144,7 +144,7 @@ CString& CString::operator=(const char* text)
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 160, "psz != NULL");
     }
     unsigned int size = func_002FD260(text);
-    func_002B8950(size);
+    Resize(size);
     for (unsigned int i = 0; i < size; i++) {
         Data[i] = text[i];
     }
@@ -158,7 +158,7 @@ CString& CString::operator=(const CString& other)
 {
     if (this != &other) {
         unsigned int size = other.Length();
-        func_002B8950(size);
+        Resize(size);
         if (Valid() && other.Valid()) {
             memcpy(Data, other.Data, size * sizeof(unsigned short));
         }
@@ -167,9 +167,9 @@ CString& CString::operator=(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B83D0__C7CString);
+INCLUDE_ASM("gamesock/string_", GetData__C7CString);
 #ifdef SKIP_ASM
-unsigned short* CString::func_002B83D0() const
+unsigned short* CString::GetData() const
 {
     if (!Valid()) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 189, "false");
@@ -178,9 +178,9 @@ unsigned short* CString::func_002B83D0() const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8418__C7CStringPcUi);
+INCLUDE_ASM("gamesock/string_", CopyTo__C7CStringPcUi);
 #ifdef SKIP_ASM
-void CString::func_002B8418(char* out, unsigned int size) const
+void CString::CopyTo(char* out, unsigned int size) const
 {
     unsigned int count = size < Length() ? size : Length();
     for (unsigned int i = 0; i < count; i++) {
@@ -190,10 +190,10 @@ void CString::func_002B8418(char* out, unsigned int size) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B84B0__C7CString);
+INCLUDE_ASM("gamesock/string_", To8bitBuffer__C7CString);
 #ifdef SKIP_ASM
 // Returns the text in a new 8-bit buffer.
-C8bitBuffer* CString::func_002B84B0() const
+C8bitBuffer* CString::To8bitBuffer() const
 {
     C8bitBuffer* buffer = new C8bitBuffer;
     if (!buffer) {
@@ -201,47 +201,47 @@ C8bitBuffer* CString::func_002B84B0() const
     }
     buffer->unknownSlot1(Length());
     char* out = buffer->unknownSlot2();
-    func_002B8418(out, Length());
+    CopyTo(out, Length());
     return buffer;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8578__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", Append__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Appends another string.
-CString& CString::func_002B8578(const CString& other)
+CString& CString::Append(const CString& other)
 {
     unsigned int length = Length();
     unsigned int added = other.Length();
     if (added) {
-        func_002B8950(length + added);
+        Resize(length + added);
         memcpy(Data + length, other.Data, added * sizeof(unsigned short));
     }
     return *this;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B85F8__7CStringc);
+INCLUDE_ASM("gamesock/string_", Append__7CStringc);
 #ifdef SKIP_ASM
 // Appends one character.
-CString& CString::func_002B85F8(char value)
+CString& CString::Append(char value)
 {
     unsigned int length = Length();
-    func_002B8950(length + 1);
+    Resize(length + 1);
     Data[length] = value;
     return *this;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8658__7CStringPCc);
+INCLUDE_ASM("gamesock/string_", Append__7CStringPCc);
 #ifdef SKIP_ASM
 // Appends 8-bit text.
-CString& CString::func_002B8658(const char* text)
+CString& CString::Append(const char* text)
 {
     unsigned int length = Length();
     unsigned int added = func_002FD260(text);
     if (added) {
-        func_002B8950(length + added);
+        Resize(length + added);
         for (unsigned int i = 0; i < added; i++) {
             Data[length + i] = text[i];
         }
@@ -323,20 +323,20 @@ bool CString::operator==(const CString& other) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8948__C7CString);
+INCLUDE_ASM("gamesock/string_", GetCapacity__C7CString);
 #ifdef SKIP_ASM
-unsigned int CString::func_002B8948() const
+unsigned int CString::GetCapacity() const
 {
     return Capacity;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8950__7CStringUi);
+INCLUDE_ASM("gamesock/string_", Resize__7CStringUi);
 #ifdef SKIP_ASM
-void CString::func_002B8950(unsigned int size)
+void CString::Resize(unsigned int size)
 {
     Size = size;
-    if (size > func_002B8948()) {
+    if (size > GetCapacity()) {
         Data = static_cast<unsigned short*>(libc__realloc(Data, size * sizeof(unsigned short)));
         if (!Data) {
             libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 360, "0");
@@ -354,9 +354,9 @@ bool CString::Valid() const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B89D0__7CString);
+INCLUDE_ASM("gamesock/string_", Free__7CString);
 #ifdef SKIP_ASM
-void CString::func_002B89D0()
+void CString::Free()
 {
     if (Valid()) {
         libc__free(Data);
@@ -374,10 +374,10 @@ unsigned int CString::Length() const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8A18__C7CStringRC7CStringPUi);
+INCLUDE_ASM("gamesock/string_", Find__C7CStringRC7CStringPUi);
 #ifdef SKIP_ASM
 // Finds the first place the other string appears.
-bool CString::func_002B8A18(const CString& other, unsigned int* position) const
+bool CString::Find(const CString& other, unsigned int* position) const
 {
     if (!Valid()) {
         return false;
@@ -403,10 +403,10 @@ bool CString::func_002B8A18(const CString& other, unsigned int* position) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8B20__C7CStringRC7CStringPUi);
+INCLUDE_ASM("gamesock/string_", FindLast__C7CStringRC7CStringPUi);
 #ifdef SKIP_ASM
 // Looks for the other string from the end; the position runs on below zero when it isn't there.
-bool CString::func_002B8B20(const CString& other, unsigned int* position) const
+bool CString::FindLast(const CString& other, unsigned int* position) const
 {
     if (!Valid()) {
         return false;
@@ -431,78 +431,78 @@ bool CString::func_002B8B20(const CString& other, unsigned int* position) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8C00__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", Match__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Finds the other string and remembers where it is.
-bool CString::func_002B8C00(const CString& other)
+bool CString::Match(const CString& other)
 {
     FoundLength = other.Length();
-    return func_002B8A18(other, &FoundPosition);
+    return Find(other, &FoundPosition);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8C48__C7CString);
+INCLUDE_ASM("gamesock/string_", BeforeMatch__C7CString);
 #ifdef SKIP_ASM
 // The text before the last match.
-CString CString::func_002B8C48() const
+CString CString::BeforeMatch() const
 {
-    return func_002B8CB0(FoundPosition);
+    return Left(FoundPosition);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8C78__C7CString);
+INCLUDE_ASM("gamesock/string_", AfterMatch__C7CString);
 #ifdef SKIP_ASM
 // The text after the last match.
-CString CString::func_002B8C78() const
+CString CString::AfterMatch() const
 {
-    return func_002B8E10(FoundPosition + FoundLength);
+    return Mid(FoundPosition + FoundLength);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8CB0__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", Left__C7CStringUi);
 #ifdef SKIP_ASM
 // The first count characters.
-CString CString::func_002B8CB0(unsigned int count) const
+CString CString::Left(unsigned int count) const
 {
     if (count >= Length()) {
         return *this;
     }
     CString result;
-    result.func_002B8950(count);
+    result.Resize(count);
     memcpy(result.Data, Data, count * sizeof(unsigned short));
     return result;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8D50__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", Right__C7CStringUi);
 #ifdef SKIP_ASM
 // The last count characters.
-CString CString::func_002B8D50(unsigned int count) const
+CString CString::Right(unsigned int count) const
 {
     unsigned int length = Length();
     if (count >= length) {
         return *this;
     }
     CString result;
-    result.func_002B8950(count);
+    result.Resize(count);
     memcpy(result.Data, Data + length - count, count * sizeof(unsigned short));
     return result;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8E10__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", Mid__C7CStringUi);
 #ifdef SKIP_ASM
 // The text from start on.
-CString CString::func_002B8E10(unsigned int start) const
+CString CString::Mid(unsigned int start) const
 {
-    return func_002B8E68(start, Length() - start);
+    return Mid(start, Length() - start);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8E68__C7CStringUiUi);
+INCLUDE_ASM("gamesock/string_", Mid__C7CStringUiUi);
 #ifdef SKIP_ASM
 // Up to count characters from start on.
-CString CString::func_002B8E68(unsigned int start, unsigned int count) const
+CString CString::Mid(unsigned int start, unsigned int count) const
 {
     CString result;
     if (start >= Length()) {
@@ -517,19 +517,19 @@ CString CString::func_002B8E68(unsigned int start, unsigned int count) const
     if (!start && count == Length()) {
         return *this;
     }
-    result.func_002B8950(count);
+    result.Resize(count);
     memcpy(result.Data, Data + start, count * sizeof(unsigned short));
     return result;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B8F88__7CString);
+INCLUDE_ASM("gamesock/string_", Shrink__7CString);
 #ifdef SKIP_ASM
 // Gives back the memory past the end of the text.
-void CString::func_002B8F88()
+void CString::Shrink()
 {
     unsigned int length = Length();
-    if (length < func_002B8948()) {
+    if (length < GetCapacity()) {
         Data = static_cast<unsigned short*>(libc__realloc(Data, length * sizeof(unsigned short)));
         if (!Data) {
             libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 525, "0");
@@ -539,61 +539,61 @@ void CString::func_002B8F88()
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9000__7CString);
+INCLUDE_ASM("gamesock/string_", Trim__7CString);
 #ifdef SKIP_ASM
-void CString::func_002B9000()
+void CString::Trim()
 {
-    func_002B9028();
-    func_002B90E0();
+    TrimLeft();
+    TrimRight();
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9028__7CString);
+INCLUDE_ASM("gamesock/string_", TrimLeft__7CString);
 #ifdef SKIP_ASM
 // Removes the spaces and control characters at the start.
-void CString::func_002B9028()
+void CString::TrimLeft()
 {
     for (unsigned int i = 0; i < Length(); i++) {
         if (Data[i] > ' ') {
             if (i) {
                 unsigned int length = Length() - i;
                 memmove(Data, Data + i, length * sizeof(unsigned short));
-                func_002B8950(length);
+                Resize(length);
             }
             return;
         }
     }
-    func_002B8950(0);
+    Resize(0);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B90E0__7CString);
+INCLUDE_ASM("gamesock/string_", TrimRight__7CString);
 #ifdef SKIP_ASM
 // Removes the spaces and control characters at the end.
-void CString::func_002B90E0()
+void CString::TrimRight()
 {
     for (long i = static_cast<long>(Length()) - 1; i >= 0; i--) {
         unsigned int index = i;
         if (Data[index] > ' ') {
             if (i < static_cast<long>(Length()) - 1) {
-                func_002B8950(index + 1);
+                Resize(index + 1);
             }
             return;
         }
     }
-    func_002B8950(0);
+    Resize(0);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B91A8__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", Prepend__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Puts another string in front.
-void CString::func_002B91A8(const CString& other)
+void CString::Prepend(const CString& other)
 {
     unsigned int added = other.Length();
     if (added) {
         unsigned int length = Length();
-        func_002B8950(added + length);
+        Resize(added + length);
         memmove(Data + added, Data, length * sizeof(unsigned short));
         memcpy(Data, other.Data, added * sizeof(unsigned short));
     }
@@ -602,10 +602,10 @@ void CString::func_002B91A8(const CString& other)
 
 INCLUDE_RODATA("gamesock/string_", D_003B8BB8);
 
-INCLUDE_ASM("gamesock/string_", func_002B9258__7CStringRC7CStringT1);
+INCLUDE_ASM("gamesock/string_", Replace__7CStringRC7CStringT1);
 #ifdef SKIP_ASM
 // Replaces every str1 with str2 and returns how many there were.
-int CString::func_002B9258(const CString& str1, const CString& str2)
+int CString::Replace(const CString& str1, const CString& str2)
 {
     if (&str1 == this) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 601, "&str1 != this");
@@ -619,39 +619,39 @@ int CString::func_002B9258(const CString& str1, const CString& str2)
     int count = 0;
     unsigned int length = str1.Length();
     unsigned int position;
-    while (func_002B8A18(str1, &position)) {
+    while (Find(str1, &position)) {
         count++;
-        CString text = func_002B8CB0(position);
-        text.func_002B8578(str2);
-        text.func_002B8578(func_002B8E10(position + length));
+        CString text = Left(position);
+        text.Append(str2);
+        text.Append(Mid(position + length));
         *this = text;
     }
     return count;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B93B0__C7CString);
+INCLUDE_ASM("gamesock/string_", ToInt__C7CString);
 #ifdef SKIP_ASM
-int CString::func_002B93B0() const
+int CString::ToInt() const
 {
     C8bitBuffer buffer(*this);
     return atoi(buffer.unknownSlot2());
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9400__C7CString);
+INCLUDE_ASM("gamesock/string_", ToFloat__C7CString);
 #ifdef SKIP_ASM
-float CString::func_002B9400() const
+float CString::ToFloat() const
 {
     C8bitBuffer buffer(*this);
     return func_002FA210(buffer.unknownSlot2());
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9458__7CStringPCce);
+INCLUDE_ASM("gamesock/string_", Format__7CStringPCce);
 #ifdef SKIP_ASM
 // Sets the string from a printf format.
-void CString::func_002B9458(const char* format, ...)
+void CString::Format(const char* format, ...)
 {
     va_list args;
     if (!format) {
@@ -664,15 +664,15 @@ void CString::func_002B9458(const char* format, ...)
     va_start(args, format);
     vsprintf(text, format, args);
     *this = text;
-    func_002B8F88();
+    Shrink();
     delete[] text;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9520__C7CStringPv);
+INCLUDE_ASM("gamesock/string_", GetBytes__C7CStringPv);
 #ifdef SKIP_ASM
 // Copies out the bytes Set stored.
-void CString::func_002B9520(void* p) const
+void CString::GetBytes(void* p) const
 {
     if (!p) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 664, "p != NULL");
@@ -684,10 +684,10 @@ void CString::func_002B9520(void* p) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9598__C7CString);
+INCLUDE_ASM("gamesock/string_", GetNumBytes__C7CString);
 #ifdef SKIP_ASM
 // The number of bytes Set stored.
-unsigned int CString::func_002B9598() const
+unsigned int CString::GetNumBytes() const
 {
     if (!Valid()) {
         return 0;
@@ -709,19 +709,19 @@ void CString::Set(void* p, unsigned int size)
     unsigned int length = (size + 1) / 2 + 2;
     {
         CString message;
-        message.func_002B9458("Cstring::Set(%d), resizing buffer to %d chars", size, length);
+        message.Format("Cstring::Set(%d), resizing buffer to %d chars", size, length);
     }
-    func_002B8950(length);
+    Resize(length);
     unsigned int* data = reinterpret_cast<unsigned int*>(Data);
     data[0] = size;
     memcpy(data + 1, p, size);
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9688__C7CStringi);
+INCLUDE_ASM("gamesock/string_", GetPackedSize__C7CStringi);
 #ifdef SKIP_ASM
 // The size of the string packed with 8-bit (0) or 16-bit (1) characters.
-int CString::func_002B9688(int type) const
+int CString::GetPackedSize(int type) const
 {
     int size = 5;
     switch (type) {
@@ -739,10 +739,10 @@ int CString::func_002B9688(int type) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B96F8__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", GetPackedSize__7CStringP13tPackedString);
 #ifdef SKIP_ASM
 // The size of a packed string.
-int CString::func_002B96F8(tPackedString* packed)
+int CString::GetPackedSize(tPackedString* packed)
 {
     int size = 5;
     switch (packed->Type) {
@@ -760,11 +760,11 @@ int CString::func_002B96F8(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9770__C7CStringi);
+INCLUDE_ASM("gamesock/string_", AllocatePacked__C7CStringi);
 #ifdef SKIP_ASM
-tPackedString* CString::func_002B9770(int type) const
+tPackedString* CString::AllocatePacked(int type) const
 {
-    tPackedString* packed = static_cast<tPackedString*>(libc__malloc(func_002B9688(type)));
+    tPackedString* packed = static_cast<tPackedString*>(libc__malloc(GetPackedSize(type)));
     if (!packed) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 767, "0");
     }
@@ -772,9 +772,9 @@ tPackedString* CString::func_002B9770(int type) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B97C8__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", FreePacked__7CStringP13tPackedString);
 #ifdef SKIP_ASM
-void CString::func_002B97C8(tPackedString* packed)
+void CString::FreePacked(tPackedString* packed)
 {
     if (packed) {
         libc__free(packed);
@@ -782,13 +782,13 @@ void CString::func_002B97C8(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B97E0__C7CStringiP13tPackedString);
+INCLUDE_ASM("gamesock/string_", Pack__C7CStringiP13tPackedString);
 #ifdef SKIP_ASM
 // Packs the string, into new memory when none is given.
-tPackedString* CString::func_002B97E0(int type, tPackedString* packed) const
+tPackedString* CString::Pack(int type, tPackedString* packed) const
 {
     if (!packed) {
-        packed = func_002B9770(type);
+        packed = AllocatePacked(type);
     }
     packed->Type = type;
     packed->Length = Length();
@@ -809,13 +809,13 @@ tPackedString* CString::func_002B97E0(int type, tPackedString* packed) const
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B98D0__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", Unpack__7CStringP13tPackedString);
 #ifdef SKIP_ASM
 // Sets the string from a packed one.
-void CString::func_002B98D0(tPackedString* packed)
+void CString::Unpack(tPackedString* packed)
 {
     unsigned int length = packed->Length;
-    func_002B8950(length);
+    Resize(length);
     if (length) {
         unsigned char* text = packed->Text;
         switch (packed->Type) {
@@ -832,41 +832,41 @@ void CString::func_002B98D0(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B9990__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", StartsWith__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Whether the string starts with the other one.
-bool CString::func_002B9990(const CString& other)
+bool CString::StartsWith(const CString& other)
 {
     bool result = false;
     FoundLength = other.Length();
-    if (func_002B8A18(other, &FoundPosition)) {
+    if (Find(other, &FoundPosition)) {
         result = FoundPosition == 0;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("gamesock/string_", func_002B99F8__7CStringR7CStringb);
+INCLUDE_ASM("gamesock/string_", GetLine__7CStringR7CStringb);
 #ifdef SKIP_ASM
 // 89.2%, see doc/problematic_functions.md
 // Moves the first line into line; with skipBlank it trims lines and passes over empty ones.
-bool CString::func_002B99F8(CString& line, bool skipBlank)
+bool CString::GetLine(CString& line, bool skipBlank)
 {
     while (true) {
         if (!Length()) {
             return false;
         }
-        if (!func_002B8C00(CString('\n'))) {
+        if (!Match(CString('\n'))) {
             line = *this;
-            func_002B8950(0);
+            Resize(0);
         } else {
-            line = func_002B8C48();
-            *this = func_002B8C78();
+            line = BeforeMatch();
+            *this = AfterMatch();
         }
         if (!skipBlank) {
             break;
         }
-        line.func_002B9000();
+        line.Trim();
         if (line.Length()) {
             break;
         }
@@ -880,37 +880,37 @@ INCLUDE_ASM("gamesock/string_", func_002B9B08__7CString);
 // Tidies a decimal number: no plus sign, no spare zeros, a digit before the point.
 void CString::func_002B9B08()
 {
-    func_002B9000();
+    Trim();
     if (!Length()) {
         *this = '0';
         return;
     }
-    bool hasPoint = func_002B8C00(CString('.'));
+    bool hasPoint = Match(CString('.'));
     if (hasPoint) {
-        while (func_002B8D50(1) == '0') {
-            func_002B8950(Length() - 1);
+        while (Right(1) == '0') {
+            Resize(Length() - 1);
         }
     }
-    if (func_002B8D50(1) == '.') {
+    if (Right(1) == '.') {
         hasPoint = false;
-        func_002B8950(Length() - 1);
+        Resize(Length() - 1);
     }
-    bool positive = func_002B8CB0(1) != '-';
-    if (!positive || func_002B8CB0(1) == '+') {
-        *this = func_002B8E10(1);
+    bool positive = Left(1) != '-';
+    if (!positive || Left(1) == '+') {
+        *this = Mid(1);
     }
     unsigned int minimum = hasPoint ? 2 : 1;
-    while (Length() > minimum && func_002B8CB0(1) == '0') {
-        *this = func_002B8E10(1);
+    while (Length() > minimum && Left(1) == '0') {
+        *this = Mid(1);
     }
     if (!(Length() >= 1)) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 918, "this->Length() >= 1");
     }
     if (Data[0] == '.') {
-        func_002B91A8(CString('0'));
+        Prepend(CString('0'));
     }
     if (!positive) {
-        func_002B91A8(CString('-'));
+        Prepend(CString('-'));
     }
     if (!(Length() >= 1)) {
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 929, "this->Length() >= 1");
@@ -969,7 +969,7 @@ char* C8bitBuffer::unknownSlot3(const CString& value)
         Data[0] = 0;
     } else {
         char* out = unknownSlot2();
-        value.func_002B8418(out, value.Length());
+        value.CopyTo(out, value.Length());
     }
     return unknownSlot2();
 }

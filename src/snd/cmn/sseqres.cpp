@@ -17,8 +17,8 @@ int SNDseqresume(int handle)
         return result;
     }
     // 5 is paused (SNDseqpause), 3 is playing.
-    if (D_003507F0.ssi[result].status == 5) {
-        D_003507F0.ssi[result].status = 3;
+    if (sndms.ssi[result].status == 5) {
+        sndms.ssi[result].status = 3;
     }
     result = SNDseqstatus(handle);
     SNDSYS_leavecritical();

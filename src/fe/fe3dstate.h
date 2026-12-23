@@ -13,7 +13,8 @@ struct tRGB;
 class tFE3DUnknown74;
 
 // Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
-void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c, int value);
+// Descriptive name: Starts a fade with a colour and the times to fade in, hold and fade out.
+void startFade(cAIUnknown72C* obj, const tRGB& colour, float a, float b, float c, int value);
 
 // The message record the front end builds and hands to slot 28 of a widget (fe/fe3dscene.h: word 0 is the type, 0x3C a flag, 0x40 a value).
 extern tFE3DUnknown74 D_00347E10;

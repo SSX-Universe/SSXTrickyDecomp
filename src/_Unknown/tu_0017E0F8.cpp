@@ -31,7 +31,8 @@
 #include "util/debugmenu.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
-extern int D_00337C70[11];
+// Descriptive name: The draw buckets in the order they are updated (11 entries).
+extern int kUpdateBuckets[11];
 extern int D_00337CA0[3];
 extern int D_00337CB0[1];
 
@@ -42,18 +43,18 @@ extern float D_00337FF8; // D_00337FE8.Unknown10
 extern int D_0032E5EC; // D_0032B390.Slots
 extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
 extern int D_0032CA3C;
-void func_00180350(cGame* game);
+void divideScreen(cGame* game);
 void func_001782A8(void* control, void* camera);
-void func_00154580();
-void func_001545B8();
+void loadTrickDefs();
+void unloadTrickDefs();
 void* func_001EA408(int count, int flags);
-void func_001458E0();
-int func_002CDFD8();
-void func_0025EDF0(cObjUnknown346488* obj, int course);
-void func_00145AE8();
-t3Vector func_00102F80(const t3Vector& v, float scale);
+void loadCrowdTextures();
+int checkAllClasses();
+void loadCourse(cObjUnknown346488* obj, int course);
+void clearCrowdTextures();
+t3Vector scaled(const t3Vector& v, float scale);
 void func_001C72E8(cGame* game);
-void func_0025F498(cObjUnknown346488* obj, int arg);
+void freeCourse(cObjUnknown346488* obj, int arg);
 
 class cVideoLoadModule : public cLoadModule {
 public:
@@ -117,27 +118,27 @@ static inline char upperCase(char c)
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cGame::Init()
 {
-    D_00337C58->Unknown08 = 0;
-    D_00337C58->Unknown730 = this;
+    cAppMan::TheAppMan->Unknown08 = 0;
+    cAppMan::TheAppMan->Unknown730 = this;
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
-    D_00346480.func_00257630();
-    D_00337C58->Unknown724->func_001E1088(0);
-    D_00337C58->Unknown08 = 1;
-    D_00337C58->Pads->GetPad(0)->func_0017AA90(table->getOptions()->Unknown1670 != 0);
-    D_00337C58->Pads->GetPad(1)->func_0017AA90(table->getOptions()->Unknown1674 != 0);
+    D_00346480.UploadProgramChainB();
+    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->Unknown08 = 1;
+    cAppMan::TheAppMan->Pads->GetPad(0)->setMotorsOn(table->getOptions()->Unknown1670 != 0);
+    cAppMan::TheAppMan->Pads->GetPad(1)->setMotorsOn(table->getOptions()->Unknown1674 != 0);
     Unknown68 = 0;
     Unknown48 = false;
     Unknown70 = -1.0f;
     func_0023D4C8(roster->Unknown328);
     Unknown54 = false;
-    D_00337C58->Unknown08 = 2;
+    cAppMan::TheAppMan->Unknown08 = 2;
     Unknown58 = 0;
     Unknown50 = 0;
-    static_cast<cBlockMan*>(&D_00345E48)->init(12, blockPools);
+    static_cast<cBlockMan*>(&gBlockMan)->init(12, blockPools);
     gBucketMan.init(14);
     gBucketMan.setsortflag(3);
-    D_003211A8.func_00158D18(1500000);
+    D_003211A8.init(1500000);
     Unknown14 = new ("AIWorld", 0x80000000) cAIWorld(2);
     Unknown1C = new ("AI", 0x80000000) cAI(7);
     PreAI = new ("PREAI", 0x80000000) cPreAI(5);
@@ -156,19 +157,19 @@ void cGame::Init()
     Unknown24 = new ("SnowCache", 0x80000000) cAIUnknown24;
     Unknown24->func_00256188();
     Unknown30 = new ("OverlapMan", 0x80000000) cAIUnknown30;
-    Unknown10 = D_00337C58->Unknown64.func_001863F8(roster->Unknown31C);
-    D_00337C58->Unknown08 = 3;
+    Unknown10 = cAppMan::TheAppMan->Unknown64.findId(roster->Unknown31C);
+    cAppMan::TheAppMan->Unknown08 = 3;
     Unknown28 = new ("WorldConf", 0x80000000) cAIUnknown28;
     Unknown28->func_00257DC0();
     Unknown2C = &Unknown28->Configs[bracket(0, D_0032B390.Roster.Unknown31C, 12)];
     Unknown5C = tRGB(Unknown2C->Unknown48[0] / 255.0f, Unknown2C->Unknown48[1] / 255.0f,
                      Unknown2C->Unknown48[2] / 255.0f);
     func_00115DB8(Unknown14);
-    Unknown1C->func_001108F0();
+    Unknown1C->init();
     Unknown29C = 0;
-    func_00180030();
-    D_00337C58->Unknown08 = 4;
-    D_00337C58->func_0017B8A8();
+    createViews();
+    cAppMan::TheAppMan->Unknown08 = 4;
+    cAppMan::TheAppMan->loadEffects();
     VideoStreamMan = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     VideoStreamMan->CreateVideoStream(0x80, 0x40);
     PostAI = new ("PostAI", 0) cPostAI(11);
@@ -183,28 +184,28 @@ void cGame::Init()
     snow->func_001C90D0(Unknown78);
     float slow = 5.0f + frand(0.0f, 1.0f);
     snow->func_001C91C0(slow, 7.0f - frand(0.0f, 1.0f));
-    D_00337C58->Unknown08 = 5;
-    D_00337C58->Unknown5C->loadFont("data/fonts/title.sfn", 0);
-    D_00337C58->Unknown5C->ScaleY = 1.3f;
-    D_00337C58->Unknown5C->ScaleX = 1.4f;
-    D_00337C58->Unknown60->loadFont("data/fonts/menu.sfn", 0);
-    D_00337C58->Unknown60->ScaleX = 1.8f;
-    D_00337C58->Unknown60->ScaleY = 1.4f;
+    cAppMan::TheAppMan->Unknown08 = 5;
+    cAppMan::TheAppMan->Unknown5C->loadFont("data/fonts/title.sfn", 0);
+    cAppMan::TheAppMan->Unknown5C->ScaleY = 1.3f;
+    cAppMan::TheAppMan->Unknown5C->ScaleX = 1.4f;
+    cAppMan::TheAppMan->Unknown60->loadFont("data/fonts/menu.sfn", 0);
+    cAppMan::TheAppMan->Unknown60->ScaleX = 1.8f;
+    cAppMan::TheAppMan->Unknown60->ScaleY = 1.4f;
     D_00337E08.init();
-    D_00337E08.Font = D_00337C58->Unknown60;
-    D_00337C58->func_0017B848(Unknown10);
-    D_00337C58->Unknown08 = 6;
-    func_0025EDF0(&D_00346488, Unknown10);
-    func_002CDFD8();
-    D_00337C58->Unknown08 = 7;
+    D_00337E08.Font = cAppMan::TheAppMan->Unknown60;
+    cAppMan::TheAppMan->func_0017B848(Unknown10);
+    cAppMan::TheAppMan->Unknown08 = 6;
+    loadCourse(&gCourseData, Unknown10);
+    checkAllClasses();
+    cAppMan::TheAppMan->Unknown08 = 7;
     char name[0x40];
-    libc__strcpy_newlib_(name, func_00186350(&D_00337C58->Unknown64, Unknown10));
+    libc__strcpy_newlib_(name, func_00186350(&cAppMan::TheAppMan->Unknown64, Unknown10));
     for (int i = 0; name[i]; i++) {
         name[i] = upperCase(name[i]);
     }
     D_00343050->func_00224CF8(name);
-    func_00154580();
-    D_00337C58->Unknown08 = 8;
+    loadTrickDefs();
+    cAppMan::TheAppMan->Unknown08 = 8;
     Unknown38 = new ("OverlayNode", 0) cOverlayMan(12);
     if (roster->Unknown320 == 6) {
         LessonMan = new ("LessonMan", 0) cLessonMan(&Unknown1C->Unknown124, 6);
@@ -216,17 +217,17 @@ void cGame::Init()
     new ("TerrainNode", 0) cTerrainObjNode(0);
     Unknown3C = func_001EA408(1, 0);
     new ("FogMan", 0) cFogObjMan(1);
-    func_001458E0();
+    loadCrowdTextures();
     func_0017F168(func_0017F158(this));
-    cApplication* app = D_00337C58;
-    app->func_0017B980(app->func_0017B970());
+    cApplication* app = cAppMan::TheAppMan;
+    app->setBrightness(app->func_0017B970());
     func_0017F1A0(func_0017F190());
-    D_00337C58->Unknown08 = 9;
-    D_00337C58->func_0017C2E0();
+    cAppMan::TheAppMan->Unknown08 = 9;
+    cAppMan::TheAppMan->func_0017C2E0();
     DebugMenu = new ("DebugMenu", 0x80000000) cDebugMenu;
     func_00180C70();
     D_00343050->func_00211098();
-    D_00337C58->Unknown08 = 10;
+    cAppMan::TheAppMan->Unknown08 = 10;
 }
 #endif
 
@@ -234,8 +235,8 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_5cGame);
 #ifdef SKIP_ASM
 cGame::~cGame()
 {
-    D_00337C58->Unknown08 = 0;
-    while (!D_00337C58->Unknown724->IsRenderIdle()) {
+    cAppMan::TheAppMan->Unknown08 = 0;
+    while (!cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
     }
     gWorldTriggerManager->Reset();
     D_00343050->func_00211960();
@@ -244,17 +245,17 @@ cGame::~cGame()
     Unknown3C = 0;
     delete Unknown38;
     D_00337E08.Font = 0;
-    D_00337C58->Unknown5C->purge();
-    D_00337C58->Unknown60->purge();
-    D_00337C58->Unknown724->func_001E10B0();
-    D_00337C58->Unknown08 = 1;
-    D_00337C58->Unknown724->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    cAppMan::TheAppMan->Unknown5C->purge();
+    cAppMan::TheAppMan->Unknown60->purge();
+    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    cAppMan::TheAppMan->Unknown08 = 1;
+    cAppMan::TheAppMan->Unknown724->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     func_00115DE8(Unknown14);
     delete Unknown14;
     delete PreAI;
-    Unknown1C->func_00110FA0();
+    Unknown1C->shutdown();
     delete Unknown1C;
-    func_001802B8();
+    deleteViews();
     delete VideoStreamMan;
     Unknown24->func_002575B0();
     delete Unknown24;
@@ -263,30 +264,30 @@ cGame::~cGame()
     delete Unknown28;
     Unknown28 = 0;
     delete PostAI;
-    func_001545B8();
+    unloadTrickDefs();
     delete LessonMan;
     delete ParticleMan;
     ParticleMan = 0;
     gBucketMan.purge();
-    while (!D_00337C58->Unknown724->IsRenderIdle()) {
+    while (!cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
     }
-    static_cast<cBlockMan*>(&D_00345E48)->func_0023D368();
+    static_cast<cBlockMan*>(&gBlockMan)->purge();
     delete Unknown30;
-    D_00337C58->func_0017B938();
-    func_0025F498(&D_00346488, 0);
-    func_00145AE8();
+    cAppMan::TheAppMan->freeEffects();
+    freeCourse(&gCourseData, 0);
+    clearCrowdTextures();
     delete DebugMenu;
-    D_00337C58->Unknown724->MinFlipWait = 1;
-    D_003211A8.func_00159070();
-    D_003211A8.func_00158CC8();
-    D_00337C58->Unknown08 = 2;
-    D_00337C58->Unknown730 = 0;
+    cAppMan::TheAppMan->Unknown724->MinFlipWait = 1;
+    D_003211A8.reset();
+    D_003211A8.purge();
+    cAppMan::TheAppMan->Unknown08 = 2;
+    cAppMan::TheAppMan->Unknown730 = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F078__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", isPaused__5cGame);
 #ifdef SKIP_ASM
-bool cGame::func_0017F078()
+bool cGame::isPaused()
 {
     bool paused = false;
     if (Unknown48 || D_00337E08.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->func_001A77F8()) {
@@ -340,7 +341,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__5cGamei);
 void cGame::func_0017F1A0(int value)
 {
     Unknown29C = value ^ 1;
-    func_00180350(this);
+    divideScreen(this);
     if (value != D_0032B390.getOptions()->Unknown1680) {
         D_0032B390.getOptions()->Unknown1680 = value;
         D_0032B390.Unknown3258 = 1;
@@ -352,11 +353,11 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0__5cGamei);
 #ifdef SKIP_ASM
 bool cGame::func_0017F1F0(int id)
 {
-    cGame* game = D_00337C58->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Unknown730;
     if (game->Unknown40 && game->Unknown40->isPlayback()) {
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
-            if (D_00337C58->Unknown730->Unknown40->func_00193CE0(D_00337C58->Unknown730->func_001814A8(i)) &&
-                D_00337C58->Unknown730->func_001814A8(i)->Unknown460 == id) {
+        for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
+            if (cAppMan::TheAppMan->Unknown730->Unknown40->isCameraTarget(cAppMan::TheAppMan->Unknown730->getRider(i)) &&
+                cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown460 == id) {
                 return true;
             }
         }
@@ -375,12 +376,12 @@ bool cGame::func_0017F1F0(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F328__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", restartCameras__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_0017F328()
+void cGame::restartCameras()
 {
     for (int i = 0; i < Unknown298; i++) {
-        func_00181D40(i)->Unknown10->func_00177DB0();
+        func_00181D40(i)->Unknown10->restartView();
     }
 }
 #endif
@@ -400,7 +401,7 @@ static inline t3vect operator!(const t3vect& v)
 // length). Written in place it changes the stack layout: 781 of the 808 instructions then differ.
 static inline t3Vector projectedOnto(const t3Vector& v, const t3Vector& onto)
 {
-    return func_00102F80(onto, v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
+    return scaled(onto, v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
 }
 
 // SSX 3's t4Matrix constructor: the arguments fill the matrix a column at a time.
@@ -427,14 +428,14 @@ static inline void setMatrix(t4Matrix& m, float m00, float m10, float m20, float
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F390__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", updateViews__5cGame);
 #ifdef SKIP_ASM
 // Fills in what each view draws with from its camera's shot: the place, the matrix into the camera's space and the
 // field of view.
-void cGame::func_0017F390()
+void cGame::updateViews()
 {
     for (int i = 0; i < Unknown298; i++) {
-        const tCamShot* shot = Views[i].Unknown10->func_00173C18();
+        const tCamShot* shot = Views[i].Unknown10->getSharedShot();
         t3Vector forward(0.0f, -1.0f, 0.0f);
         t3Matrix rotation = t3Matrix::Identity;
         rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Unknown0C - 1.5707964f);
@@ -468,9 +469,9 @@ void cGame::func_0017F390()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180030__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", createViews__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00180030()
+void cGame::createViews()
 {
     if (Unknown1C->getNumPlayers() >= 0) {
         if (Unknown1C->getNumPlayers() < 2) {
@@ -485,9 +486,9 @@ void cGame::func_00180030()
     for (int i = 0; i < Unknown298; i++) {
         Views[i].Unknown10 = new ("Camera", 0x80000000) cBxCamera;
         if (i == 0) {
-            Views[0].Unknown10->func_00173EB0(D_0032CA38);
+            Views[0].Unknown10->setView(D_0032CA38);
         } else if (i == 1) {
-            Views[1].Unknown10->func_00173EB0(D_0032CA3C);
+            Views[1].Unknown10->setView(D_0032CA3C);
         }
         func_001782A8(CamControl, Views[i].Unknown10);
         if (i < Unknown1C->getNumPlayers()) {
@@ -495,7 +496,7 @@ void cGame::func_00180030()
             cBoarder* rider;
             // getNumPlayers() here would cost the match (98.2%).
             for (int j = 0; j < Unknown1C->Unknown7C; j++) {
-                int place = D_0032B390.func_00166550(Unknown1C->Unknown8C[j]->Unknown464->Unknown65);
+                int place = D_0032B390.findSlot(Unknown1C->Unknown8C[j]->Unknown464->Unknown65);
                 if (place < lowest && last < place) {
                     rider = Unknown1C->Unknown8C[j];
                     lowest = place;
@@ -509,15 +510,15 @@ void cGame::func_00180030()
             Views[i].Unknown14 = Unknown1C->Boarders[0];
         }
         Views[i].Unknown14->Unknown38 = i;
-        Views[i].Unknown10->func_00173C50(Views[i].Unknown14);
+        Views[i].Unknown10->setRider(Views[i].Unknown14);
     }
-    func_00180350(this);
+    divideScreen(this);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001802B8__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", deleteViews__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_001802B8()
+void cGame::deleteViews()
 {
     for (int i = 0; i < Unknown298; i++) {
         delete func_00181D40(i)->Unknown10;
@@ -526,13 +527,13 @@ void cGame::func_001802B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180350__FP5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", divideScreen__FP5cGame);
 #ifdef SKIP_ASM
 // Divides the screen between the views.
-void func_00180350(cGame* game)
+void divideScreen(cGame* game)
 {
-    int width = D_00337C58->Unknown724->GetScreenWidth();
-    int height = D_00337C58->Unknown724->GetScreenHeight();
+    int width = cAppMan::TheAppMan->Unknown724->GetScreenWidth();
+    int height = cAppMan::TheAppMan->Unknown724->GetScreenHeight();
     switch (game->Unknown298) {
         case 1:
             game->func_00181D40(0)->Window = tRect(0, 0, width, height);
@@ -550,9 +551,9 @@ void func_00180350(cGame* game)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180518__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", resetViews__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00180518()
+void cGame::resetViews()
 {
     if (Unknown68 > 0) {
         tGameView view = Views[0];
@@ -567,15 +568,15 @@ void cGame::func_00180518()
             rider = Unknown1C->Boarders[Unknown1C->Unknown88 - i - 1];
         }
         Views[i].Unknown14->Unknown38 = i;
-        Views[i].Unknown10->func_00173C50(rider);
+        Views[i].Unknown10->setRider(rider);
     }
     Unknown68 = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180760__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", getLeader__5cGame);
 #ifdef SKIP_ASM
-int cGame::func_00180760()
+int cGame::getLeader()
 {
     int leader = -1;
     if (D_0032DE8C == 5 || D_0032DE8C == 3) {
@@ -601,13 +602,13 @@ int cGame::func_00180760()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180848__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", showLeaderFirst__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00180848()
+void cGame::showLeaderFirst()
 {
     Unknown68 = 0;
     if (Unknown298 >= 2) {
-        int leader = func_00180760();
+        int leader = getLeader();
         if (leader > 0) {
             Unknown68 = leader;
             tGameView view = Views[0];
@@ -618,28 +619,28 @@ void cGame::func_00180848()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", restart__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00180A10()
+void cGame::restart()
 {
-    func_00180518();
+    resetViews();
     for (int i = 0; i < Unknown294; i++) {
-        func_00181D40(i)->Unknown10->func_00173A98();
+        func_00181D40(i)->Unknown10->reset();
     }
-    func_00181D40(0)->Unknown10->func_00175EB8(1);
-    func_00174C48();
+    func_00181D40(0)->Unknown10->stopScript(1);
+    startBlack();
     if (Unknown40) {
         Unknown40->reset();
     }
-    Unknown1C->func_001114D0();
-    func_00116648(Unknown14);
+    Unknown1C->restart();
+    restartWorld(Unknown14);
     gWorldTriggerManager->Reset();
     D_00343050->func_00211B58();
-    D_00337C58->Pads->func_0017A658();
+    cAppMan::TheAppMan->Pads->func_0017A658();
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
     if (roster->Unknown320 == 7) {
-        table->Roster.Unknown32C = table->func_00163468(2, roster->Unknown31C)->Entries[0].Unknown10;
+        table->Roster.Unknown32C = table->getRecords(2, roster->Unknown31C)->Entries[0].Unknown10;
     }
 }
 #endif
@@ -649,23 +650,23 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP5cGame);
 // 98.1%, see doc/problematic_functions.md
 void func_00180B58(cGame* game)
 {
-    game->func_00180518();
+    game->resetViews();
     for (int i = 0; i < game->Unknown294; i++) {
-        game->func_00181D40(i)->Unknown10->func_00173A98();
+        game->func_00181D40(i)->Unknown10->reset();
     }
-    game->func_00181D40(0)->Unknown10->func_00175EB8(1);
-    func_00174C48();
+    game->func_00181D40(0)->Unknown10->stopScript(1);
+    startBlack();
     if (game->Unknown40) {
         game->Unknown40->reset();
     }
     if (game->LessonMan) {
-        game->LessonMan->func_0014B5A8();
+        game->LessonMan->reset();
     }
     game->Unknown1C->func_00111560();
-    func_00116648(game->Unknown14);
+    restartWorld(game->Unknown14);
     gWorldTriggerManager->Reset();
     D_00343050->func_00211B58();
-    D_00337C58->Pads->func_0017A658();
+    cAppMan::TheAppMan->Pads->func_0017A658();
 }
 #endif
 
@@ -675,11 +676,11 @@ void cGame::func_00180C70()
 {
     DebugMenu->func_00187AD0();
     Unknown1C->func_00111108(1, 0);
-    func_00115DC0(Unknown14);
+    resetWorld(Unknown14);
     if (Unknown40) {
-        D_0032B390.func_001668A0();
+        D_0032B390.loadReplay();
         if (Unknown40->Loaded) {
-            D_003211A8.func_00158EA0(1, 1, 0, 0);
+            D_003211A8.loadMode(1, 1, 0, 0);
         }
     }
 }
@@ -689,18 +690,18 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__5cGame);
 #ifdef SKIP_ASM
 void cGame::func_00182068()
 {
-    D_00337C58->Unknown724->SetScreenClearColour(Unknown5C);
-    D_00337C58->Unknown724->func_001E1090();
+    cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
+    cAppMan::TheAppMan->Unknown724->func_001E1090();
     gWorldTriggerManager->Reset();
     D_00343050->func_002116D8();
     if (Unknown40 && Unknown40->Loaded) {
-        Unknown38->func_001A7878(D_0032E5EC);
-        Unknown38->func_001A7848(9, -1);
-        Unknown38->func_001A7BE0()->func_001EF990(1);
+        Unknown38->setPad(D_0032E5EC);
+        Unknown38->showOverlay(9, -1);
+        Unknown38->getReplayOverlay()->setState(1);
     }
-    func_00180350(this);
+    divideScreen(this);
     Unknown0C = true;
-    Unknown6C = D_00337C58->Unknown10;
+    Unknown6C = cAppMan::TheAppMan->Unknown10;
 }
 #endif
 
@@ -724,33 +725,33 @@ void cGame::unknownSlot5()
         tAIUnknownTable* table = &D_0032B390;
         if (reinterpret_cast<tAIUnknownSlotInfo*>(table)->func_00163F08()) {
             table->Unknown0004 = 0;
-            cAppMan::getAppMan()->func_0017C6B8(new ("VideoLoad", 0x10) cVideoLoadModule);
+            cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
         } else if (table->Unknown3710 == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(1));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(1));
         } else if (table->Unknown3704 == 1 || table->Roster.Unknown320 == 6) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (table->Unknown370C == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cRiderRankingLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
         } else if (table->Unknown3708 == 1) {
-            if (table->func_00164288() == 1) {
-                cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c1PTrackLoad);
+            if (table->countPlayers() == 1) {
+                cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PTrackLoad);
             } else {
-                cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PTrackLoad);
             }
         } else if (table->Roster.Unknown320 == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
-        } else if (table->func_00164288() == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c1PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
+        } else if (table->countPlayers() == 1) {
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
         } else {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
         }
         Unknown58 = 1;
     } else {
-        D_00337C58->Unknown72C->func_001FECE8();
+        cAppMan::TheAppMan->Unknown72C->update();
         if (Unknown4C) {
-            func_00181878();
+            updateCameras();
         } else {
-            func_00181638();
+            update();
         }
     }
 }
@@ -760,27 +761,27 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__5cGame);
 #ifdef SKIP_ASM
 int cGame::unknownSlot6()
 {
-    if (!D_00337C58->Unknown724->IsRenderReady()) {
+    if (!cAppMan::TheAppMan->Unknown724->IsRenderReady()) {
         return 0;
     }
     if (!Unknown54) {
-        D_00337C58->Unknown72C->func_001FF000();
+        cAppMan::TheAppMan->Unknown72C->renderFade();
         func_001C72E8(this);
         D_00343050->func_0020EE58(1, Unknown50 / 60.0f);
         gWorldTriggerManager->Update();
         Unknown50 = 0;
     } else {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->func_001E9478(2, 0, 0.08f);
-        graphics->func_001E9458(6);
+        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetDrawLayer(6);
         D_00337FE8.Unknown10 = 0.01f;
-        graphics->func_001E9418(3);
+        graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-        D_00337FE8.func_0019B108(0.0f, 0.0f, 1.0f, 1.0f);
+        D_00337FE8.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
         D_00343050->func_0020EE58(1, Unknown50 / 60.0f);
         Unknown50 = 0;
@@ -789,11 +790,11 @@ int cGame::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181470__Fi);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", getCamera__Fi);
 #ifdef SKIP_ASM
-cBxCamera* func_00181470(int id)
+cBxCamera* getCamera(int id)
 {
-    cGame* game = D_00337C58->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Unknown730;
     if (id < game->Unknown294) {
         return game->func_00181D40(id)->Unknown10;
     }
@@ -801,25 +802,25 @@ cBxCamera* func_00181470(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814A8__5cGamei);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", getRider__5cGamei);
 #ifdef SKIP_ASM
-cBoarder* cGame::func_001814A8(int index)
+cBoarder* cGame::getRider(int index)
 {
     return Unknown1C->Boarders[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814C0__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", updateBuckets__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_001814C0()
+void cGame::updateBuckets()
 {
-    if (func_0017F078()) {
+    if (isPaused()) {
         for (int i = 0; i < 3; i++) {
             gBucketMan.updateBucket(D_00337CA0[i]);
         }
     } else {
         for (int i = 0; i < 11; i++) {
-            gBucketMan.updateBucket(D_00337C70[i]);
+            gBucketMan.updateBucket(kUpdateBuckets[i]);
         }
         for (int i = 0; i < 1; i++) {
             gBucketMan.mergeBucket(D_00337CB0[i]);
@@ -829,9 +830,9 @@ void cGame::func_001814C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001815A0__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", canPause__5cGame);
 #ifdef SKIP_ASM
-bool cGame::func_001815A0()
+bool cGame::canPause()
 {
     if (Unknown38->func_001A77A8()) {
         return false;
@@ -853,18 +854,18 @@ bool cGame::func_001815A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", update__5cGame);
 #ifdef SKIP_ASM
 // 98.9%, see doc/problematic_functions.md
-void cGame::func_00181638()
+void cGame::update()
 {
     if (Unknown40) {
-        Unknown40->func_00191298();
+        Unknown40->update();
     }
-    func_001814C0();
+    updateBuckets();
     if (D_00337E08.isActive()) {
         D_00337E08.input();
-    } else if (func_001815A0()) {
+    } else if (canPause()) {
         bool found = false;
         int pad = 0;
         if (!Unknown40 || !Unknown40->Loaded) {
@@ -876,34 +877,34 @@ void cGame::func_00181638()
                 }
             }
         }
-        if (found || (D_00337C58->Pads->func_0017A840(&pad) == 0xD && Unknown1C->func_00110F28(pad))) {
-            if (D_00337C58->Unknown730->Unknown38->func_001A7BE0()->Flags) {
-                if (!found || (D_00337C58->Pads->func_0017A840(&pad) == 0xD && Unknown1C->func_00110F28(pad))) {
-                    D_00337C58->Unknown730->Unknown38->func_001A7BE0()->func_001EFDB0(pad);
+        if (found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && Unknown1C->isPadInUse(pad))) {
+            if (cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->Flags) {
+                if (!found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && Unknown1C->isPadInUse(pad))) {
+                    cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->func_001EFDB0(pad);
                 }
             } else {
                 D_00337E08.setActivePad(pad);
-                Unknown38->func_001A7878(pad);
+                Unknown38->setPad(pad);
                 if (D_00337E08.MenuDepth) {
                     D_00337E08.activate(1);
                 } else {
-                    Unknown38->func_001A7848(6, -1);
+                    Unknown38->showOverlay(6, -1);
                 }
             }
         }
     }
     gBucketMan.updateBucket(9);
-    func_0017F390();
+    updateViews();
     Unknown50++;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181878__5cGame);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", updateCameras__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00181878()
+void cGame::updateCameras()
 {
     gBucketMan.updateBucket(9);
-    func_0017F390();
+    updateViews();
     Unknown50++;
 }
 #endif
@@ -912,7 +913,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001818C0__Fv);
 #ifdef SKIP_ASM
 void func_001818C0()
 {
-    D_00337C58->Unknown724->IdentityView();
+    cAppMan::TheAppMan->Unknown724->IdentityView();
     D_00337FF8 = 0.002f;
 }
 #endif
@@ -997,6 +998,6 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf21cReplayEndRaceHandler);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The draw buckets of each pass, by id.
-int D_00337C70[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
+int kUpdateBuckets[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
 int D_00337CA0[3] = { 8, 10, 12 };
 int D_00337CB0[1] = { 3 };

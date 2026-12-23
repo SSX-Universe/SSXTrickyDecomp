@@ -5,7 +5,7 @@
 #include "math/matrix3.h"
 #include "object/railmannode.h"
 
-float func_00250D60(float x);
+float fSin(float x);
 
 const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
@@ -169,9 +169,9 @@ tquat func_00250A48(const tquat& from, const tquat& to, float t)
     float scaleTo;
     if (1.0f - dot > 0.001f) {
         float angle = EA::Math::kPi / 2.0f - EA::Math::fASin(dot);
-        float sine = func_00250D60(angle);
-        scaleFrom = func_00250D60((1.0f - t) * angle) / sine;
-        scaleTo = func_00250D60(t * angle) / sine;
+        float sine = fSin(angle);
+        scaleFrom = fSin((1.0f - t) * angle) / sine;
+        scaleTo = fSin(t * angle) / sine;
     } else {
         scaleFrom = 1.0f - t;
         scaleTo = t;
@@ -185,12 +185,12 @@ tquat func_00250A48(const tquat& from, const tquat& to, float t)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250C10__FfPfT1);
+INCLUDE_ASM("_Unknown/tu_00250428", fSinCos__FfPfT1);
 #ifdef SKIP_ASM
 // The sine and cosine of an angle (SSX 3's EA::Math::fSinCos, which takes references): the quarter-turn reduction of
-// func_00250D60, then the sine polynomial once. The cosine is sqrt(1 - sine^2), and the quadrant picks which is which
+// fSin, then the sine polynomial once. The cosine is sqrt(1 - sine^2), and the quadrant picks which is which
 // and their signs.
-void func_00250C10(float angle, float* sine, float* cosine)
+void fSinCos(float angle, float* sine, float* cosine)
 {
     float turns = angle * (2.0f / EA::Math::kPi);
     if (angle < 0.0f) {
@@ -232,11 +232,11 @@ void func_00250C10(float angle, float* sine, float* cosine)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250D60__Ff);
+INCLUDE_ASM("_Unknown/tu_00250428", fSin__Ff);
 #ifdef SKIP_ASM
 // The sine (SSX 3's EA::Math::fSin). Reduces to the nearest quarter turn, then uses a Taylor polynomial: the cosine's
 // for odd quadrants, the sine's for even ones.
-float func_00250D60(float x)
+float fSin(float x)
 {
     float turns = x * (2.0f / EA::Math::kPi);
     if (x < 0.0f) {
@@ -274,10 +274,10 @@ float func_00250D60(float x)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250E98__Ff);
+INCLUDE_ASM("_Unknown/tu_00250428", fCos__Ff);
 #ifdef SKIP_ASM
-// The cosine (SSX 3's EA::Math::fCos): func_00250D60's reduction, one quadrant on.
-float func_00250E98(float x)
+// The cosine (SSX 3's EA::Math::fCos): fSin's reduction, one quadrant on.
+float fCos(float x)
 {
     float turns = x * (2.0f / EA::Math::kPi);
     if (x < 0.0f) {
@@ -388,7 +388,7 @@ INCLUDE_ASM("_Unknown/tu_00250428", _GLOBAL_$I$_8t3Matrix$Identity);
 
 INCLUDE_ASM("_Unknown/tu_00250428", func_002512C0__FRC5tquatT0);
 #ifdef SKIP_ASM
-// The product a * b, the same code as func_00102E80.
+// The product a * b, the same code as multiplyQuats.
 tquat func_002512C0(const tquat& a, const tquat& b)
 {
     tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,

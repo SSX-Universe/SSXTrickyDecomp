@@ -34,13 +34,17 @@ public:
     void FadeOut(float seconds);
     void SetVolume(signed char value) { mVolume = value; }
     // Unnamed members, each a call into the PATH library on the stream's handle.
-    void func_002243E8();
-    void func_00224420();
+    // Descriptive name: Pauses the song.
+    void Pause();
+    // Descriptive name: Resumes the song.
+    void Resume();
     void func_00224458(int value);
     void func_00224470(int value);
-    void func_00224488(int arg);
-    void func_00224490(int latency);
-    void func_00224498();
+    void SetControl(int arg);
+    void SetLatency(int latency);
+    // Descriptive name: Works out the song's volume from its own, path and control levels and sets it on the stream
+    // unless it's fading out.
+    void updateVolume();
     int IsLoopBankBusy(cBankManager* banks);
     int func_00224768();
     int func_002246A8(int a, int b);
@@ -79,43 +83,59 @@ public:
     cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
     ~cMusicSys();
     // Unnamed members that forward to the current song.
-    void func_00225240();
+    // Descriptive name: Pauses the song that is playing.
+    void MUSIC_Pause();
     void func_00225A90();
     void func_00225AC8();
     void func_00225B10();
     void func_00225B58();
     void func_00225BA0();
     void func_00225BE8();
-    void func_00225C30();
-    void func_00225C40(cBoarder* rider); // starts the beat monitor (unnamed)
-    int func_00225CE0(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
+    // Descriptive name: Fades the song out over four seconds.
+    void fadeOutSong();
+    // Descriptive name: Remembers the rider and starts the beat monitor, unless it's running already.
+    void startBeatTracking(cBoarder* rider); // starts the beat monitor (unnamed)
+    // Descriptive name: Counts the active songs before CurrentSong, which is its place in the active list.
+    int getCurrentSongIndex(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
     void MUSIC_Play(const char* name, int bank, float* volControl); // plays a song by name (SSX 3's name)
     void MUSIC_Start(const char* name, int bank); // (SSX 3's name)
-    void func_00225CA8(); // stops the beat monitor if one runs (unnamed)
-    void func_00225260();
-    void func_002253E8(int arg);
-    void func_00225408(int latency);
-    void func_00225428(signed char volume);
-    void func_00225448(float seconds);
-    void func_00225318(int value);
+    // Descriptive name: Stops the beat monitor if it was started for a rider.
+    void stopBeatTracking(); // stops the beat monitor if one runs (unnamed)
+    // Descriptive name: Resumes the song that is playing.
+    void MUSIC_Resume();
+    // Descriptive name: Sets the PATH control value of the song that is playing.
+    void SetControl(int arg);
+    void SetLatency(int latency);
+    // Descriptive name: Sets the volume of the song that is playing.
+    void MUSIC_SetVolume(signed char volume);
+    // Descriptive name: Fades the playing song out over the given seconds.
+    void MUSIC_FadeOut(float seconds);
+    // Descriptive name: Sends an event to the song that is playing.
+    void MUSIC_Event(int value);
     void func_00225380(int value);
-    int func_00225588();
-    void func_00225618();
-    void func_00225660();
-    void func_002256A0();
+    // Descriptive name: Counts the songs set in PlayedSongMask.
+    int getNumActiveSongs();
+    // Descriptive name: Goes back to the active song before this one.
+    void MUSIC_PrevSong();
+    // Descriptive name: Goes on to the next active song.
+    void MUSIC_NextSong();
+    // Descriptive name: Updates the playing song's volume, if there is one.
+    void updateVolume();
     void MUSIC_ClearBeatMonitor();
     // Monitor callback: goes on to the pure virtual slot 13, which the audio layer above fills.
     int MUSIC_BeatCallback(cMonitorInstance* instance);
     int MUSIC_FadeVolumeCallback(cMonitorInstance* instance); // the fade's monitor callback
     void MUSIC_FadeVolume(signed char value, float seconds); // fades the song's volume to value over the given time
     virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
-    void func_002255C0(int count);
+    // Descriptive name: Selects the nth active song.
+    void MUSIC_SelectSong(int count);
     int MUSIC_BeatMonitorCallback(cMonitorInstance* instance);
     int MUSIC_LoopBankFreeCallback(cMonitorInstance* instance);
     void MUSIC_StartBeatMonitor(int force);
     void MUSIC_StopBeatMonitor(int force);
     void MUSIC_Stop();
-    void func_00225E40(); // unnamed
+    // Descriptive name: Calls ApplyDelay on the playing song.
+    void applySongDelay(); // unnamed
     // SSX 3's names.
     int MUSIC_GetNumSongs();
     int MUSIC_GetCurrentSongNum();
@@ -124,15 +144,18 @@ public:
     cMusicStream* MUSIC_Current();
     // Unnamed.
     char* func_00225D20(int index); // a played song's loop bank file
-    char* func_00225E58(); // the current song's
+    // Descriptive name: Returns the loop path of the current song.
+    char* getCurrentLoopPath(); // the current song's
     int func_00225E00();
     int func_00225E08();
     void func_00225E10(int value);
     int func_00225E18();
     void func_00225E20();
     int func_00225E28();
-    cBoarder* func_00225E30();
-    int func_00225E38();
+    // Descriptive name: Returns the rider the beat monitor was started for.
+    cBoarder* getBeatRider();
+    // Descriptive name: Returns the flag that says the beat monitor was started for a rider.
+    int isBeatTracking();
     int func_00225E88();
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
@@ -153,7 +176,7 @@ public:
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ int Unknown3704;
     /* 0x3708 */ bool Unknown3708;
-    /* 0x370C */ cBoarder* Unknown370C; // the rider func_00225C40 was called for
+    /* 0x370C */ cBoarder* Unknown370C; // the rider startBeatTracking was called for
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ int Unknown3714;
 };
@@ -171,7 +194,9 @@ struct tPathSlot {
     /* 0x20 */ void* Buffer;        // freed with REAL__MEM_free
     /* 0x24 */ SNDPLAYOPTS Opts;
 };
-extern tPathSlot D_00343158[24];
-int func_00222FB0(); // the first free slot, or 24
+// Descriptive name: The music system's 24 PATH slots.
+extern tPathSlot gPathSlots[24];
+// Descriptive name: Returns the first of the 24 PATH sound slots with no handle.
+int FindFreePathSlot(); // the first free slot, or 24
 
 #endif /* SOUND_MUSICSYS_H */

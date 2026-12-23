@@ -1,7 +1,8 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
 // The names of the riders' model parts, by level of detail.
-static const char* D_00341318[13][4][3] = {
+// Descriptive name: The names of the riders' model parts, by model, level of detail and part.
+static const char* kRiderModelParts[13][4][3] = {
     {
         { "Body3000", 0, 0 }, { "Body1500", 0, 0 }, { "Body750", 0, 0 },
         { "BodyShdw750", 0, 0 }
@@ -117,7 +118,8 @@ static const char* D_00341588[13][4][5] = {
         { 0, 0, "HeadShdw750", 0, 0 }
     }
 };
-static const char* D_00341998[2][2][3] = {
+// Descriptive name: The names of the riders' head parts, one table for the shadow.
+static const char* kRiderHeadParts[2][2][3] = {
     {
         { "Bx", "Fr", "Al" },
         { "BxGoofy", "FrGoofy", "AlGoofy" }
@@ -140,7 +142,8 @@ const char* D_00341A00[14] = {
     "|data/char/marisol_head.mpf", "|data/char/zz_mmm_head.mpf", 0,
 };
 // The files of the board and character models.
-tUnknown341CE8 D_00341A38[86] = {
+// Descriptive name: The two files of each board model (86 entries).
+tUnknown341CE8 kBoardModelFiles[86] = {
     { "|data/char/eddie1_suit.ssh", "|data/char/eddie1_boot.ssh" },
     { "|data/char/eddie2_suit.ssh", "|data/char/eddie2_boot.ssh" },
     { "|data/char/eddie3_suit.ssh", "|data/char/eddie3_boot.ssh" },

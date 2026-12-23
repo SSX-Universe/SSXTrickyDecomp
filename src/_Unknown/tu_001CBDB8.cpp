@@ -10,8 +10,8 @@
 #include "render/ps2graphicsman.h"
 
 #ifdef SKIP_ASM
-float func_00250D60(float angle); // the sine of an angle
-float func_00250E98(float angle); // the cosine of an angle
+float fSin(float angle); // the sine of an angle
+float fCos(float angle); // the cosine of an angle
 
 // Descriptive name: the vector with a length of 1, or the vector itself when it has none (SSX 3 writes it as
 // operator!). One use: written in place, func_001CC190 is at 98.9% instead of matching.
@@ -40,7 +40,7 @@ inline void setPoint(t2Vector& point, const t4Vector& v)
 }
 #endif
 
-void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node);
+void addHalos(cObjUnknown346488* obj, cLensFXObjNode* node);
 
 INCLUDE_ASM("_Unknown/tu_001CBDB8", __14cLensFXObjNodei);
 #ifdef SKIP_ASM
@@ -55,9 +55,9 @@ cLensFXObjNode::cLensFXObjNode(const int bucket) : cBxObjNode(bucket)
     for (int buffer = 0; buffer < 2; buffer++) {
         NumViews[buffer] = 0;
     }
-    D_00337C58->Unknown724->SetLensFXCallBack(_drawFrameCallBack, this);
+    cAppMan::TheAppMan->Unknown724->SetLensFXCallBack(_drawFrameCallBack, this);
     Intensity = 1.0f;
-    Texture = D_00337C58->Unknown30->Textures[28];
+    Texture = cAppMan::TheAppMan->Unknown30->Textures[28];
 }
 #endif
 
@@ -65,26 +65,26 @@ INCLUDE_ASM("_Unknown/tu_001CBDB8", _$_14cLensFXObjNode);
 #ifdef SKIP_ASM
 cLensFXObjNode::~cLensFXObjNode()
 {
-    D_00337C58->Unknown724->SetLensFXCallBack(0, 0);
+    cAppMan::TheAppMan->Unknown724->SetLensFXCallBack(0, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CBDB8", func_0017DF00__14cLensFXObjNode);
+INCLUDE_ASM("_Unknown/tu_001CBDB8", render__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Fills the current view's camera and starts its halos; the buffer is ready when its last view is filled.
-void cLensFXObjNode::func_0017DF00()
+void cLensFXObjNode::render()
 {
-    View = D_00337C58->Unknown730->CurrentView;
+    View = cAppMan::TheAppMan->Unknown730->CurrentView;
     if (View == 0) {
         Buffer = (Buffer + 1) & 1;
     }
-    NumViews[Buffer] = D_00337C58->Unknown730->Unknown298;
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    NumViews[Buffer] = cAppMan::TheAppMan->Unknown730->Unknown298;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     Views[Buffer][View].mViewRect = graphics->GetViewportWindow();
     Views[Buffer][View].mViewMat = graphics->GetView();
     graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
     NumHalos[Buffer][View] = 0;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
     Unknown2FC4[0] = Intensity * settings->Unknown3C;
     Unknown2FC4[1] = Intensity * settings->Unknown40;
     Unknown2FC4[2] = Intensity * settings->Unknown44;
@@ -92,7 +92,7 @@ void cLensFXObjNode::func_0017DF00()
     Unknown2FC4[4] = Intensity * settings->Unknown10;
     TextureWidth = graphics->GetTextureWidth(Texture);
     TextureHeight = graphics->GetTextureHeight(Texture);
-    func_002006E8(&D_00346488, this);
+    addHalos(&gCourseData, this);
     func_001CD040();
     func_001CC190();
     if (View == NumViews[Buffer] - 1) {
@@ -136,8 +136,8 @@ INCLUDE_ASM("_Unknown/tu_001CBDB8", func_001CC190__14cLensFXObjNode);
 // 99.6%, see doc/problematic_functions.md
 void cLensFXObjNode::func_001CC190()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
     int numHalos = NumHalos[Buffer][View]; // read once, before the calls in the loop
     for (int i = 0; i < numHalos; i++) {
         tLensHalo* halo = &Halos[Buffer][View][i];
@@ -152,7 +152,7 @@ void cLensFXObjNode::func_001CC190()
         // The limit of y is taken from the rectangle's X, as in retail.
         halo->Unknown34.Y = bracket(0, halo->Unknown34.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
 
-        // All three kinds have one of these flags (func_002006E8 adds no others).
+        // All three kinds have one of these flags (addHalos adds no others).
         float radius;
         float depth;
         switch (halo->Light->Unknown04 & 0x70) {
@@ -219,9 +219,9 @@ void cLensFXObjNode::func_001CC190()
 
         // The third rectangle turns by up to a quarter to each side.
         float angle = -(x * 3.1415927f * 0.5f);
-        right = transformed(t4Vector(func_00250E98(angle), func_00250D60(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
+        right = transformed(t4Vector(fCos(angle), fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         angle += 3.1415927f / 2.0f;
-        above = transformed(t4Vector(-func_00250E98(angle), -func_00250D60(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
+        above = transformed(t4Vector(-fCos(angle), -fSin(angle), 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         float turnedSize = radius * (settings->Unknown38 + nearness * 1.2522545f);
         rightEdge = position + right * turnedSize;
         aboveEdge = position + above * turnedSize;

@@ -15,7 +15,7 @@
 
 int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
 t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector);
 t4Vector operator*(float scale, const t4Vector& vector);
@@ -29,9 +29,9 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, co
     float cosY;
     float sinZ;
     float cosZ;
-    func_00250C10(angles.Vector.X, &sinX, &cosX);
-    func_00250C10(angles.Vector.Y, &sinY, &cosY);
-    func_00250C10(angles.Vector.Z, &sinZ, &cosZ);
+    fSinCos(angles.Vector.X, &sinX, &cosX);
+    fSinCos(angles.Vector.Y, &sinY, &cosY);
+    fSinCos(angles.Vector.Z, &sinZ, &cosZ);
     float sinXsinY = sinX * sinY;
     float cosXsinZ = cosX * sinZ;
     matrix.Rows[0].Vector.X = cosY * cosZ;
@@ -67,14 +67,14 @@ static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
 t4Matrix D_00341FC0[50]; // the bones' matrices of the model that is drawn
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002057A0__14cUnknown205018iP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_002057A0", poseChildren__14cUnknown205018iP8t4Matrix);
 #ifdef SKIP_ASM
-void cUnknown205018::func_002057A0(int parent, t4Matrix* matrix)
+void cUnknown205018::poseChildren(int parent, t4Matrix* matrix)
 {
     for (int i = 0; i < Header->mNumBones; i++) {
         if (Unknown18[i].Unknown12 == parent) {
             poseJoint(Unknown04[i], *matrix, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
-            func_002057A0(i, &Unknown04[i]);
+            poseChildren(i, &Unknown04[i]);
         }
     }
 }
@@ -88,27 +88,27 @@ t4Vector cUnknown205018::func_002059F8(int index, t4Matrix* matrices)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00205A78__14cUnknown205018P8t4MatrixPC8t4VectorT2);
+INCLUDE_ASM("_Unknown/tu_002057A0", poseWithIK__14cUnknown205018P8t4MatrixPC8t4VectorT2);
 #ifdef SKIP_ASM
-void cUnknown205018::func_00205A78(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
+void cUnknown205018::poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
 {
     poseJoint(Unknown04[0], *matrix, Unknown00->Unknown108[0], Unknown00->Unknown000[0]);
     for (int i = 1; i < 13; i++) {
         poseJoint(Unknown04[i], Unknown04[Unknown18[i].Unknown12], Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
     }
-    func_00205E98(16, 17, 18, first, Unknown04);
-    func_00205E98(13, 14, 15, second, Unknown04);
+    solveTwoBoneIK(16, 17, 18, first, Unknown04);
+    solveTwoBoneIK(13, 14, 15, second, Unknown04);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00205E98__14cUnknown205018iiiPC8t4VectorP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_002057A0", solveTwoBoneIK__14cUnknown205018iiiPC8t4VectorP8t4Matrix);
 #ifdef SKIP_ASM
 // SSX 3's t4Matrix::setRotation: the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
     float s;
     float c;
-    func_00250C10(angle, &s, &c);
+    fSinCos(angle, &s, &c);
     float t = 1.0f - c;
     float tx = t * axis.Vector.X;
     float ty = t * axis.Vector.Y;
@@ -179,7 +179,7 @@ static inline float getX(const t3Vector& v)
     return v.Vector.X;
 }
 
-// Descriptive name: the vector without its w. func_00205E98 needs it as a function (retail keeps the address).
+// Descriptive name: the vector without its w. solveTwoBoneIK needs it as a function (retail keeps the address).
 static inline const t3Vector& asT3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -187,7 +187,7 @@ static inline const t3Vector& asT3(const t4Vector& v)
 
 // Bends a limb of two bones so that its end, joint3, reaches the target: the second bone turns about z, then the first one
 // so that the end lies in the target's direction.
-void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices)
+void cUnknown205018::solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices)
 {
     poseJoint(matrices[joint], matrices[Unknown18[joint].Unknown12], Unknown18[joint].Unknown18,
               Unknown00->Unknown000[joint]);
@@ -201,7 +201,7 @@ void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Ve
     }
     float sine;
     float cosine;
-    func_00250C10(bend, &sine, &cosine);
+    fSinCos(bend, &sine, &cosine);
     // Where the end is with the second bone turned, first from this joint and then in the model. The match needs the names of
     // these vectors and of the angle (94 to 99% without one of them).
     t4Vector reach(getX(Unknown18[joint2].Unknown18) + cosine * getX(Unknown18[joint3].Unknown18),
@@ -220,10 +220,10 @@ void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Ve
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206818__14cUnknown205018PP14cUnknown205018);
+INCLUDE_ASM("_Unknown/tu_002057A0", copyBones__14cUnknown205018PP14cUnknown205018);
 #ifdef SKIP_ASM
 // Poses every joint from its parent, which may be in another part.
-void cUnknown205018::func_00206818(cUnknown205018** parts)
+void cUnknown205018::copyBones(cUnknown205018** parts)
 {
     for (int i = 0; i < Header->mNumBones; i++) {
         Unknown04[i] = parts[Unknown18[i].Unknown10]->Unknown04[Unknown18[i].Unknown12];
@@ -242,10 +242,10 @@ tCharModel::~tCharModel()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206AC0__10tCharModelPC15tMdfModelHeaderPCv);
+INCLUDE_ASM("_Unknown/tu_002057A0", addPart__10tCharModelPC15tMdfModelHeaderPCv);
 #ifdef SKIP_ASM
 // Loads a part in place of the one with the same part ID, or in the first free place.
-void tCharModel::func_00206AC0(const tMdfModelHeader* header, const void* data)
+void tCharModel::addPart(const tMdfModelHeader* header, const void* data)
 {
     int id = header->mPartId;
     int index = Unknown08[id];
@@ -257,28 +257,30 @@ void tCharModel::func_00206AC0(const tMdfModelHeader* header, const void* data)
         }
     }
     Unknown08[id] = index;
-    Parts[index].func_00205080(header, data);
-    func_00206C10();
+    Parts[index].load(header, data);
+    mergeBlendedMatrices();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206B60__FPC26tMdfBlendedMatrixComponentT0);
+INCLUDE_ASM("_Unknown/tu_002057A0", isEqual__FPC26tMdfBlendedMatrixComponentT0);
 #ifdef SKIP_ASM
-int func_00206B60(const tMdfBlendedMatrixComponent* a, const tMdfBlendedMatrixComponent* b)
+// Descriptive name: Tells whether two weights of a blended matrix are equal.
+int isEqual(const tMdfBlendedMatrixComponent* a, const tMdfBlendedMatrixComponent* b)
 {
     return a->m_iMatrixId == b->m_iMatrixId && a->m_iPartId == b->m_iPartId && a->m_iWeight == b->m_iWeight;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206B88__FPC17tMdfBlendedMatrixT0);
+INCLUDE_ASM("_Unknown/tu_002057A0", isEqual__FPC17tMdfBlendedMatrixT0);
 #ifdef SKIP_ASM
-int func_00206B88(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b)
+// Descriptive name: Tells whether two blended matrices are equal.
+int isEqual(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b)
 {
     if (a->m_iNumMatrices != b->m_iNumMatrices) {
         return 0;
     }
     for (int i = 0; i < a->m_iNumMatrices; i++) {
-        if (!func_00206B60(&a->m_matrixList[i], &b->m_matrixList[i])) {
+        if (!isEqual(&a->m_matrixList[i], &b->m_matrixList[i])) {
             return 0;
         }
     }
@@ -286,10 +288,10 @@ int func_00206B88(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206C10__10tCharModel);
+INCLUDE_ASM("_Unknown/tu_002057A0", mergeBlendedMatrices__10tCharModel);
 #ifdef SKIP_ASM
 // Gathers the parts' blended matrices, each different one once.
-void tCharModel::func_00206C10()
+void tCharModel::mergeBlendedMatrices()
 {
     for (int i = 0; i < NumParts; i++) {
         cUnknown205018* part = &Parts[i];
@@ -301,7 +303,7 @@ void tCharModel::func_00206C10()
             tMdfBlendedMatrix* matrix = &part->BlendedMatrices[j];
             int id;
             for (id = 0; id < NumBlendedMatrices; id++) {
-                if (func_00206B88(&BlendedMatrices[id], matrix)) {
+                if (isEqual(&BlendedMatrices[id], matrix)) {
                     break;
                 }
             }
@@ -317,11 +319,11 @@ void tCharModel::func_00206C10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206D68__10tCharModeli);
+INCLUDE_ASM("_Unknown/tu_002057A0", allocParts__10tCharModeli);
 #ifdef SKIP_ASM
-void tCharModel::func_00206D68(int numParts)
+void tCharModel::allocParts(int numParts)
 {
-    Parts = reinterpret_cast<cUnknown205018*>(Unknown58F4->func_00203F60(numParts * sizeof(cUnknown205018)));
+    Parts = reinterpret_cast<cUnknown205018*>(Unknown58F4->alloc(numParts * sizeof(cUnknown205018)));
     for (int i = 0; i < numParts; i++) {
         new (&Parts[i]) cUnknown205018(Unknown58F4, Unknown58F8);
     }
@@ -332,32 +334,32 @@ void tCharModel::func_00206D68(int numParts)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206E30__10tCharModelf);
+INCLUDE_ASM("_Unknown/tu_002057A0", setScale__10tCharModelf);
 #ifdef SKIP_ASM
-void tCharModel::func_00206E30(float scale)
+void tCharModel::setScale(float scale)
 {
     for (int i = 0; i < NumParts; i++) {
-        Parts[i].func_002054F0(scale);
+        Parts[i].setScale(scale);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206EA0__10tCharModelP14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_002057A0", addTextureNames__10tCharModelP14cAIUnknown4838);
 #ifdef SKIP_ASM
-void tCharModel::func_00206EA0(cAIUnknown4838* textures)
+void tCharModel::addTextureNames(cAIUnknown4838* textures)
 {
     for (int i = 0; i < NumParts; i++) {
-        Parts[i].func_002055C0(textures);
+        Parts[i].addTextureNames(textures);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206F10__10tCharModelP14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_002057A0", resolveTextures__10tCharModelP14cAIUnknown4838);
 #ifdef SKIP_ASM
-void tCharModel::func_00206F10(cAIUnknown4838* textures)
+void tCharModel::resolveTextures(cAIUnknown4838* textures)
 {
     for (int i = 0; i < NumParts; i++) {
-        Parts[i].func_00205670(textures);
+        Parts[i].resolveTextures(textures);
     }
 }
 #endif
@@ -390,25 +392,26 @@ void cAIUnknown79C::func_002070A8()
     Unknown20 = 0;
     Unknown3F20 = 0;
     Unknown3F14 = 0;
-    First.func_00203FA0();
-    Second.func_00203FA0();
+    First.reset();
+    Second.reset();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002070E8__FP13cAIUnknown79C);
+INCLUDE_ASM("_Unknown/tu_002057A0", resetBoards__FP13cAIUnknown79C);
 #ifdef SKIP_ASM
 // Drops what the parts with ID 1 loaded, and all that is in the second block.
-void func_002070E8(cAIUnknown79C* model)
+// Descriptive name: Drops the board parts of every model and empties the second pool.
+void resetBoards(cAIUnknown79C* model)
 {
     for (int i = 0; i < model->Unknown3F1C; i++) {
         cUnknown205018* part = model->Unknown3F18[i].getPart(1);
         if (part) {
-            part->func_00205068();
+            part->clear();
         }
     }
     model->Unknown20 = 0;
     model->Unknown3F14 = 0;
-    model->Second.func_00203FA0();
+    model->Second.reset();
 }
 #endif
 
@@ -534,11 +537,11 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00207B58__13cAIUnknown79Ci);
+INCLUDE_ASM("_Unknown/tu_002057A0", allocModels__13cAIUnknown79Ci);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_00207B58(int count)
+void cAIUnknown79C::allocModels(int count)
 {
-    Unknown3F18 = reinterpret_cast<tCharModel*>(First.func_00203F60(count * sizeof(tCharModel)));
+    Unknown3F18 = reinterpret_cast<tCharModel*>(First.alloc(count * sizeof(tCharModel)));
     for (int i = 0; i < count; i++) {
         tCharModel* model = new (&Unknown3F18[i]) tCharModel;
         model->Unknown58F4 = &First;
@@ -548,7 +551,7 @@ void cAIUnknown79C::func_00207B58(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00207C30__13cAIUnknown79Ci);
+INCLUDE_ASM("_Unknown/tu_002057A0", render__13cAIUnknown79Ci);
 #ifdef SKIP_ASM
 // Descriptive name: a part by its number, by reference; retail keeps the pointer to its header twice in the callers.
 static inline cUnknown205018& getPartAt(tCharModel* model, int index)
@@ -556,7 +559,7 @@ static inline cUnknown205018& getPartAt(tCharModel* model, int index)
     return model->Parts[index];
 }
 
-void cAIUnknown79C::func_00207C30(int index)
+void cAIUnknown79C::render(int index)
 {
     int partOffsets[32];
     int offset = 0;
@@ -571,9 +574,9 @@ void cAIUnknown79C::func_00207C30(int index)
         offset += part.Header->mNumBones;
     }
     model = &Unknown3F18[index];
-    D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
+    cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
                                                     model->NumBlendedMatrices, 0);
-    D_00337C58->Unknown724->func_001DF478(&Unknown3F18[index], Unknown3D80);
+    cAppMan::TheAppMan->Unknown724->func_001DF478(&Unknown3F18[index], Unknown3D80);
 }
 #endif
 
@@ -584,22 +587,22 @@ void cAIUnknown79C::func_00207E50(int index)
     for (int i = 0; i < getModels()[index].NumParts; i++) {
         cUnknown205018* part = &getModels()[index].Parts[i];
         if (part->Header->mNumMorphTargs) {
-            D_00337C58->Unknown724->func_001EA2E8(part, part->Unknown00->Unknown210);
+            cAppMan::TheAppMan->Unknown724->func_001EA2E8(part, part->Unknown00->Unknown210);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00207F18__13cAIUnknown79CP13cPlayerShadowRC5tARGBT2);
+INCLUDE_ASM("_Unknown/tu_002057A0", renderShadow__13cAIUnknown79CP13cPlayerShadowRC5tARGBT2);
 #ifdef SKIP_ASM
 // Draws the model's shadow: sends the shadow texture's projection for the bones, then the shadow in the second colour.
-void cAIUnknown79C::func_00207F18(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2)
+void cAIUnknown79C::renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2)
 {
     if (Unknown3F20) {
         t4Matrix projection = shadow->mTUVProjMat;
         t4Vector scale = shadow->mTUVScale;
         t4Vector translation = shadow->mTUVTrans;
-        D_00337C58->Unknown724->func_001DFE30(0x19, reinterpret_cast<int>(Unknown3D80),
+        cAppMan::TheAppMan->Unknown724->func_001DFE30(0x19, reinterpret_cast<int>(Unknown3D80),
                                               reinterpret_cast<const unsigned long*>(&projection),
                                               reinterpret_cast<const unsigned long*>(&scale),
                                               reinterpret_cast<const unsigned long*>(&translation));
@@ -607,7 +610,7 @@ void cAIUnknown79C::func_00207F18(cPlayerShadow* shadow, const tARGB& colour, co
         if (colour.R == colour2.R) {
             same = 1;
         }
-        D_00337C58->Unknown724->func_001DFF88(same, 0, this, colour2);
+        cAppMan::TheAppMan->Unknown724->func_001DFF88(same, 0, this, colour2);
     }
 }
 #endif
@@ -630,87 +633,87 @@ void cAIUnknown79C::func_00208010(int index)
             }
             offset += part.Header->mNumBones;
         }
-        D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
+        cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
                                                         model->NumBlendedMatrices, 0);
-        D_00337C58->Unknown724->func_001DF478(Unknown3F18, Unknown3D80);
+        cAppMan::TheAppMan->Unknown724->func_001DF478(Unknown3F18, Unknown3D80);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00208220__13cAIUnknown79Cf);
+INCLUDE_ASM("_Unknown/tu_002057A0", setScale__13cAIUnknown79Cf);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_00208220(float value)
+void cAIUnknown79C::setScale(float value)
 {
     cAIUnknown7C0* skeleton = Unknown24;
     for (int i = 0; i < 17; i++, skeleton++) {
         skeleton->Unknown380 = value;
     }
     for (int i = 0; i < Unknown3F1C; i++) {
-        Unknown3F18[i].func_00206E30(value);
+        Unknown3F18[i].setScale(value);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002082B8__13cAIUnknown79CP14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_002057A0", addTextureNames__13cAIUnknown79CP14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_002082B8(cAIUnknown4838* textures)
+void cAIUnknown79C::addTextureNames(cAIUnknown4838* textures)
 {
     for (int i = 0; i < Unknown3F1C; i++) {
-        Unknown3F18[i].func_00206EA0(textures);
+        Unknown3F18[i].addTextureNames(textures);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00208328__13cAIUnknown79CP14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_002057A0", resolveTextures__13cAIUnknown79CP14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_00208328(cAIUnknown4838* textures)
+void cAIUnknown79C::resolveTextures(cAIUnknown4838* textures)
 {
     for (int i = 0; i < Unknown3F1C; i++) {
-        Unknown3F18[i].func_00206F10(textures);
+        Unknown3F18[i].resolveTextures(textures);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00208398__13cAIUnknown79CiiP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_002057A0", transformHotSpot__13cAIUnknown79CiiP8t4Matrix);
 #ifdef SKIP_ASM
-t4Vector cAIUnknown79C::func_00208398(int part, int index, t4Matrix* matrices)
+t4Vector cAIUnknown79C::transformHotSpot(int part, int index, t4Matrix* matrices)
 {
     return Unknown3CF8[part]->func_002059F8(index, matrices);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002083D8__13cAIUnknown79CP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_002057A0", poseBoard__13cAIUnknown79CP8t4Matrix);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_002083D8(t4Matrix* matrix)
+void cAIUnknown79C::poseBoard(t4Matrix* matrix)
 {
-    Unknown3CF8[1]->func_002057A0(-1, matrix);
+    Unknown3CF8[1]->poseChildren(-1, matrix);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002083E8__13cAIUnknown79CP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_002057A0", poseBody__13cAIUnknown79CP8t4Matrix);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_002083E8(t4Matrix* matrix)
+void cAIUnknown79C::poseBody(t4Matrix* matrix)
 {
-    Unknown3CF8[0]->func_002057A0(-1, matrix);
+    Unknown3CF8[0]->poseChildren(-1, matrix);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_002083F8__13cAIUnknown79CP8t4MatrixPC8t4VectorT2);
+INCLUDE_ASM("_Unknown/tu_002057A0", poseBodyWithIK__13cAIUnknown79CP8t4MatrixPC8t4VectorT2);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_002083F8(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
+void cAIUnknown79C::poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second)
 {
-    Unknown3CF8[0]->func_00205A78(matrix, first, second);
+    Unknown3CF8[0]->poseWithIK(matrix, first, second);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00208400__13cAIUnknown79C);
+INCLUDE_ASM("_Unknown/tu_002057A0", copyBones__13cAIUnknown79C);
 #ifdef SKIP_ASM
 // Poses the parts from the third on, whose joints hang on other parts'.
-void cAIUnknown79C::func_00208400()
+void cAIUnknown79C::copyBones()
 {
     for (int i = 2; i < 17; i++) {
         if (Unknown3CF8[i]) {
-            Unknown3CF8[i]->func_00206818(Unknown3CF8);
+            Unknown3CF8[i]->copyBones(Unknown3CF8);
         }
     }
 }
@@ -727,14 +730,14 @@ void cMdfArchive::linkArchive(const tMdfArchive* archive)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00208488__11cMdfArchivePCcP10tCharModel);
+INCLUDE_ASM("_Unknown/tu_002057A0", addModelPart__11cMdfArchivePCcP10tCharModel);
 #ifdef SKIP_ASM
-void cMdfArchive::func_00208488(const char* name, tCharModel* model)
+void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
         if (func_002FD398(header->Name, name, 15) == 0) {
-            model->func_00206AC0(header, Data + header->Unknown10);
+            model->addPart(header, Data + header->Unknown10);
             return;
         }
     }

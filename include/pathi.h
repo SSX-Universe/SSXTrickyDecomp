@@ -125,14 +125,15 @@ typedef struct PATHPROJECT {
     /* 0x174 */ PATHTRACK* Tracks[24];
 } PATHPROJECT;
 
-extern PATHPROJECT* D_003495C8;             // the selected project (SSX 3's pfstate)
-extern void (*D_003495CC)(int project, int node); // told each control node a track passes (songprogress)
-extern signed char D_003495D0;              // set once the library is up (inited)
-extern signed char D_003495D1;              // paused
-extern signed char D_003495D2;              // the volume percent new tracks get (volscale)
-extern signed char D_003495D3;              // the selected project's number, -1 when none is (pflock)
-extern PATHPROJECT D_003495E0[4];           // pfstates
-extern char* D_00349D30;                    // the author string, "PATHAUTH: ... v11S" (SSX 3's pathlibauthor)
+extern PATHPROJECT* pfstate;             // the selected project (SSX 3's pfstate)
+extern void (*songprogress)(int project, int node); // told each control node a track passes (songprogress)
+extern signed char inited;              // set once the library is up (inited)
+extern signed char paused;              // paused
+extern signed char volscale;              // the volume percent new tracks get (volscale)
+extern signed char pflock;              // the selected project's number, -1 when none is (pflock)
+extern PATHPROJECT pfstates[4];           // pfstates
+// Descriptive name: SSX 3 (descriptive): points to "PATHAUTH: ...".
+extern char* pathlibauthor;                    // the author string, "PATHAUTH: ... v11S" (SSX 3's pathlibauthor)
 
 #ifdef __cplusplus
 extern "C" {

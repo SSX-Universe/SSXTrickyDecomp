@@ -11,9 +11,9 @@ int SNDmastervol(int volume)
     int i;
 
     SNDSYS_entercritical();
-    D_00350FB8.mastervol = volume;
-    for (i = 0; i < D_00350FB8.voicestotal; i++) {
-        CHANPUB* chan = &D_00350FB8.chan[i];
+    sndgs.mastervol = volume;
+    for (i = 0; i < sndgs.voicestotal; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
 
         if (chan->status == 1 && chan->handle >= 0) {
             iSNDcalcvol(i);

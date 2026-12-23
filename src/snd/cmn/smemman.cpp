@@ -8,8 +8,8 @@ INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_constrain__FPUiPi);
 #ifdef SKIP_ASM
 void SNDMEMI_constrain(unsigned int* addr, int* size)
 {
-    if (D_00350FB8.mm->endaddr < *addr + *size) {
-        *size = D_00350FB8.mm->endaddr - *addr;
+    if (sndgs.mm->endaddr < *addr + *size) {
+        *size = sndgs.mm->endaddr - *addr;
     }
 }
 #endif
@@ -18,15 +18,15 @@ INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_init__FPvi);
 #ifdef SKIP_ASM
 void SNDMEMI_init(void* heap, int size)
 {
-    D_00350FB8.mm = static_cast<SNDMEMSTATE*>(heap);
-    D_00350FB8.mm->heapsize = size;
-    D_00350FB8.mm->r = reinterpret_cast<SNDMEMREC*>(static_cast<char*>(heap) + size - sizeof(SNDMEMREC));
-    D_00350FB8.mm->pheap = static_cast<char*>(heap) + sizeof(SNDMEMSTATE);
-    D_00350FB8.mm->pheap += 15;
-    D_00350FB8.mm->pheap = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(D_00350FB8.mm->pheap) & ~15);
+    sndgs.mm = static_cast<SNDMEMSTATE*>(heap);
+    sndgs.mm->heapsize = size;
+    sndgs.mm->r = reinterpret_cast<SNDMEMREC*>(static_cast<char*>(heap) + size - sizeof(SNDMEMREC));
+    sndgs.mm->pheap = static_cast<char*>(heap) + sizeof(SNDMEMSTATE);
+    sndgs.mm->pheap += 15;
+    sndgs.mm->pheap = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(sndgs.mm->pheap) & ~15);
     size -= 15;
-    D_00350FB8.mm->endaddr = size - sizeof(SNDMEMSTATE) - sizeof(SNDMEMREC);
-    D_00350FB8.mm->lowmark = size;
+    sndgs.mm->endaddr = size - sizeof(SNDMEMSTATE) - sizeof(SNDMEMREC);
+    sndgs.mm->lowmark = size;
 }
 #endif
 
@@ -34,7 +34,7 @@ INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_percentused);
 #ifdef SKIP_ASM
 int SNDMEMI_percentused(void)
 {
-    return (D_00350FB8.mm->heapsize - D_00350FB8.mm->lowmark) * 100 / D_00350FB8.mm->heapsize;
+    return (sndgs.mm->heapsize - sndgs.mm->lowmark) * 100 / sndgs.mm->heapsize;
 }
 #endif
 
@@ -57,52 +57,52 @@ void* SNDMEMI_allocz(int size)
 
     size += 15;
     size &= ~15;
-    if (D_00350FB8.mm->nummallocs == 0) {
+    if (sndgs.mm->nummallocs == 0) {
         addr = 0;
-        space = D_00350FB8.mm->endaddr;
+        space = sndgs.mm->endaddr;
         SNDMEMI_constrain(&addr, &space);
         if (space < size) {
             return 0;
         }
     } else {
-        for (i = 0; i > D_00350FB8.mm->nummallocs; i--) {
-            rec = &D_00350FB8.mm->r[i];
+        for (i = 0; i > sndgs.mm->nummallocs; i--) {
+            rec = &sndgs.mm->r[i];
             if (i == 0) {
                 addr = 0;
                 space = rec->addr - addr;
             } else {
-                prev = &D_00350FB8.mm->r[i + 1];
+                prev = &sndgs.mm->r[i + 1];
                 addr = prev->addr + prev->size;
                 space = rec->addr - addr;
             }
             SNDMEMI_constrain(&addr, &space);
             if (space >= size) {
-                for (j = D_00350FB8.mm->nummallocs; j < i; j++) {
-                    D_00350FB8.mm->r[j] = D_00350FB8.mm->r[j + 1];
+                for (j = sndgs.mm->nummallocs; j < i; j++) {
+                    sndgs.mm->r[j] = sndgs.mm->r[j + 1];
                 }
                 found = 1;
                 break;
             }
         }
         if (!found) {
-            prev = &D_00350FB8.mm->r[i + 1];
+            prev = &sndgs.mm->r[i + 1];
             addr = prev->addr + prev->size;
-            space = D_00350FB8.mm->endaddr - addr;
+            space = sndgs.mm->endaddr - addr;
             SNDMEMI_constrain(&addr, &space);
             if (space < size) {
                 return 0;
             }
         }
     }
-    rec = &D_00350FB8.mm->r[i];
+    rec = &sndgs.mm->r[i];
     rec->addr = addr;
     rec->size = size;
-    D_00350FB8.mm->nummallocs--;
-    D_00350FB8.mm->endaddr -= sizeof(SNDMEMREC);
-    result = D_00350FB8.mm->pheap + addr;
-    left = D_00350FB8.mm->endaddr - (addr + size);
-    if (left < D_00350FB8.mm->lowmark) {
-        D_00350FB8.mm->lowmark = left;
+    sndgs.mm->nummallocs--;
+    sndgs.mm->endaddr -= sizeof(SNDMEMREC);
+    result = sndgs.mm->pheap + addr;
+    left = sndgs.mm->endaddr - (addr + size);
+    if (left < sndgs.mm->lowmark) {
+        sndgs.mm->lowmark = left;
     }
     return result;
 }
@@ -112,15 +112,15 @@ INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_free__FPv);
 #ifdef SKIP_ASM
 void SNDMEMI_free(void* handle)
 {
-    unsigned int addr = static_cast<char*>(handle) - D_00350FB8.mm->pheap;
+    unsigned int addr = static_cast<char*>(handle) - sndgs.mm->pheap;
 
-    for (int i = 0; i > D_00350FB8.mm->nummallocs; i--) {
-        SNDMEMREC* rec = D_00350FB8.mm->r + i;
+    for (int i = 0; i > sndgs.mm->nummallocs; i--) {
+        SNDMEMREC* rec = sndgs.mm->r + i;
         if (rec->addr == addr) {
-            D_00350FB8.mm->nummallocs++;
-            D_00350FB8.mm->endaddr += sizeof(SNDMEMREC);
-            for (; i > D_00350FB8.mm->nummallocs; i--) {
-                D_00350FB8.mm->r[i] = D_00350FB8.mm->r[i - 1];
+            sndgs.mm->nummallocs++;
+            sndgs.mm->endaddr += sizeof(SNDMEMREC);
+            for (; i > sndgs.mm->nummallocs; i--) {
+                sndgs.mm->r[i] = sndgs.mm->r[i - 1];
             }
             return;
         }

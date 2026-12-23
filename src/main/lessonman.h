@@ -52,7 +52,7 @@ struct tUnknown31DF88 {
 };
 extern tUnknown31DF88 D_0031DF88[14];
 
-// The lesson states (cLessonManState::State), numbered after the handler each one selects (func_0014BB08).
+// The lesson states (cLessonManState::State), numbered after the handler each one selects (changeState).
 enum tLessonState {
     kLessonStateNull = 0,
     kLessonStateInit = 1,
@@ -165,25 +165,38 @@ public:
     cLessonMan(cAsyncBdrLoad* loader, int bucket);
     virtual ~cLessonMan();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
 
-    void func_0014B5A8();
-    int func_0014D6E0();
-    void func_0014D5E0(int arg);
-    void func_0014D7D0();
-    void func_0014D898();
+    // Descriptive name: sets the lesson back to its first state.
+    void reset();
+    // Descriptive name: moves the menu's choice by the buttons pressed, and returns them.
+    int updateMenu();
+    // Descriptive name: draws the menu under the overlay, unless the overlay asks a question of its own.
+    void drawMenu(int arg);
+    // Descriptive name: clears the course's scripts and effects and puts the rider back.
+    void clearWorld();
+    // Descriptive name: puts the player back on the start of his path.
+    void resetPlayer();
     void func_0014DAA8();
-    void func_0014B638();
-    void func_0014B768();
-    void func_0014B7C8();
+    // Descriptive name: starts the lesson's present step again.
+    void restart();
+    // Descriptive name: clears the lesson's flags and gives the rider the boost the lesson needs.
+    void resetRider();
+    // Descriptive name: gives the pad the pose of the current trick and keeps the player's own state.
+    void showPose();
     void func_0014B8A8(tComputerInput* input);
-    void func_0014B958();
-    void func_0014BAA8(int state);
-    void func_0014CF38(float arg0, float arg1);
-    void func_0014BB08(int state);
+    // Descriptive name: gives the pad the player's own state back.
+    void restorePad();
+    // Descriptive name: asks for a state at the next update.
+    void setNextState(int state);
+    // Descriptive name: draws the keys of the trick at a place.
+    void drawTrick(float arg0, float arg1);
+    // Descriptive name: goes to a state now, with its handler.
+    void changeState(int state);
     void func_0014BD98();
     // A member, as it reads State, which is in a private base.
-    void func_0014C098(cScreenOverlay* overlay);
+    // Descriptive name: draws the lesson's part of an overlay.
+    void drawOverlay(cScreenOverlay* overlay);
     void func_0014C2A8();
     void func_0014C2B8();
     void func_0014D928(int arg); // empty
@@ -191,13 +204,16 @@ public:
     void func_0014D948();
     void func_0014D9C8();
     void func_0014DA38();
-    const unsigned short* func_0014ED88(int id);
+    // Descriptive name: the text with a number, in the game's language.
+    const unsigned short* getText(int id);
 
     // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68.
     bool func_0014EF00() { return Unknown50C == 5; }
     int func_0014EF10() { return 0; }
-    bool func_0014EF18() { return State == kLessonStatePerform; }
-    bool func_0014EF28() { return State == kLessonStatePreview; }
+    // Descriptive name: whether the player performs the lesson's trick now.
+    bool isPerforming() { return State == kLessonStatePerform; }
+    // Descriptive name: whether the lesson shows its trick now.
+    bool isPreviewing() { return State == kLessonStatePreview; }
     bool func_0014EF38()
     {
         return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
@@ -249,7 +265,8 @@ public:
 };
 
 // Unnamed functions of the game's own code the lesson system calls.
-void func_00174C48();
+// Descriptive name: keeps the view dark for ten frames.
+void startBlack();
 void func_00136EA0(cBoarderHandler* object);
 
 #endif /* MAIN_LESSONMAN_H */

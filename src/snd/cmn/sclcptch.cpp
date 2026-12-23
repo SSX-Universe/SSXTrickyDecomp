@@ -24,9 +24,9 @@ int iSNDdetunetolinear(int detune)
         step = -0xFF;
     }
     if (step < 0) {
-        pitch = (pitch * (D_00351288[step + 0x100] + 0x100)) >> 9;
+        pitch = (pitch * (sndcents[step + 0x100] + 0x100)) >> 9;
     } else {
-        pitch = (pitch * (D_00351288[step] + 0x100)) >> 8;
+        pitch = (pitch * (sndcents[step] + 0x100)) >> 8;
     }
     return pitch;
 }
@@ -38,7 +38,7 @@ INCLUDE_ASM("snd/cmn/sclcptch", iSNDcalcpitch__Fi);
 // its range) becomes a linear pitch once and is cached in detunepitch; finalpitch is that times progpitch.
 void iSNDcalcpitch(int key)
 {
-    CHANPUB* chan = &D_00350FB8.chan[key];
+    CHANPUB* chan = &sndgs.chan[key];
 
     if (chan->detunepitch == 0) {
         int detune = chan->initialdetune;
@@ -65,7 +65,7 @@ void iSNDcalcpitch(int key)
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The fractional semitone steps iSNDdetunetolinear scales by.
-unsigned char D_00351288[256] = {
+unsigned char sndcents[256] = {
     0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 11,
     12, 12, 13, 14, 14, 15, 16, 17, 17, 18, 19, 20, 20, 21, 22, 23,
     23, 24, 25, 26, 26, 27, 28, 29, 30, 30, 31, 32, 33, 33, 34, 35,

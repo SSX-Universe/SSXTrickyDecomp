@@ -46,7 +46,7 @@ void cResetWaitControl::loseFocus(int next)
     rider->Unknown448 = 1.0f;
     rider->Unknown44C = 0.0f;
     if (rider->Unknown38 >= 0) {
-        D_00337C58->Unknown730->Unknown38->func_001A7860(0xC, rider->Unknown38);
+        cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(0xC, rider->Unknown38);
     }
 }
 #endif
@@ -69,25 +69,25 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     Unknown448 = bracket(0.0f, level, 1.0f);
     if (cResetWaitControlState::Unknown08 > 0.2f) {
         if (Unknown38 >= 0) {
-            D_00337C58->Unknown730->Unknown38->func_001A7848(0xC, Unknown38);
+            cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(0xC, Unknown38);
         }
         float alpha = 1.0f - (0.5f - cResetWaitControlState::Unknown08) / 0.3f;
         Unknown44C = bracket(0.0f, alpha, 1.0f);
     }
     if (cResetWaitControlState::Unknown08 > 0.8f) {
-        cReplay* replay = D_00337C58->Unknown730->Unknown40;
+        cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (replay && replay->isPlayback() && D_00337770 == Unknown460) {
             if (D_003368B0.func_00175E50() || D_003368B0.Unknown03C) {
-                D_003368B0.func_00175EB8(1);
+                D_003368B0.stopScript(1);
             }
-            if (D_00337C58->Unknown730->Views[0].Unknown10->func_00175E50() || D_00337C58->Unknown730->Views[0].Unknown10->Unknown03C) {
-                D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+            if (cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->func_00175E50() || cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->Unknown03C) {
+                cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->stopScript(1);
             }
         }
         func_00118C08(Unknown10);
-        func_00119220(Unknown0C, 0);
+        putAtPath(Unknown0C, 0);
     }
-    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->AutoReplay) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay) {
         Unknown44C = 0.0f;
     }
 }

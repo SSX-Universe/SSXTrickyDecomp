@@ -10,16 +10,18 @@ public:
     void loadPaths(const char* fileName); // SSX 3 names
     void purgePaths();
     cEventPath* func_001982D0(t4vect* position, float distance);
-    int func_00197F08(const t4vect& position, cAIPath** paths, int count);
-    int func_00197F28(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly);
-    int func_00198110(const t4vect& position, cEventPath** paths, int maxPaths);
+    int getNearResetPaths(const t4vect& position, cAIPath** paths, int count);
+    int getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly);
+    int getNearTrackPaths(const t4vect& position, cEventPath** paths, int maxPaths);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
     // Replay frames identify the rider's event and AI paths by index.
-    cEventPath* func_00197EF0();
-    cAIPath* func_00197EF8(int index);
-    int func_00198688(cEventPath* record);
-    int func_001986D8(cAIPath* record);
+    // Descriptive name: Returns the main event path.
+    cEventPath* getMainPath();
+    // Descriptive name: Returns the start path with this index.
+    cAIPath* getStartPath(int index);
+    int getTrackPathIndex(cEventPath* record);
+    int getAIPathIndex(cAIPath* record);
     // Descriptive name; the HUD's loop over the paths only compiles to the retail code through an inline accessor.
     int getNumTrackPaths() const { return NumTrackPaths; }
 
@@ -31,10 +33,10 @@ public:
     /* 0x14 */ cAIPath* StartPaths[6]; // by an index in the data
     /* 0x2C */ char* Data;
 };
-extern cPathSys D_00337FB8;
+extern cPathSys gPaths;
 
 // Copy a value out of path data (SSX 3 names).
-void func_00198750(float* dest, const char* src);
+void pathREAD_float(float* dest, const char* src);
 void pathREAD_tInt32(int* dest, const char* src);
 void pathREAD_t3Vector(t3Vector* dest, const char* src);
 
