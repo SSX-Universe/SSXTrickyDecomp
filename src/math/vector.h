@@ -72,6 +72,13 @@ struct t3Vector : t3vect {
         Vector.Z *= scale;
         return *this;
     }
+    t3Vector& operator+=(const t3Vector& v)
+    {
+        Vector.X += v.Vector.X;
+        Vector.Y += v.Vector.Y;
+        Vector.Z += v.Vector.Z;
+        return *this;
+    }
     t3Vector& operator-=(const t3Vector& v)
     {
         Vector.X -= v.Vector.X;
