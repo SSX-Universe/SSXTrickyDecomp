@@ -27,7 +27,7 @@ void func_002C34D8(unsigned char node)
 
 INCLUDE_ASM("_Unknown/tu_002C34D8", func_002C3540);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 // Unpacks byte pair data (type 0x46) into dest and returns the unpacked size.
 int func_002C3540(const void* src, void* dest, int unpack)
 {
