@@ -60,7 +60,7 @@ void operator delete(void* block)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00114C00", func_00114FC0);
+INCLUDE_ASM("_Unknown/tu_00114C00", __tf8cAIState);
 
 void func_00115038()
 {

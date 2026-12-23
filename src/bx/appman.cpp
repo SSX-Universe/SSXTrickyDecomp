@@ -500,7 +500,7 @@ const char* cApplication::func_0017C3A8(int index)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cApplication___rtti_init);
+INCLUDE_ASM("bx/appman", __tf12cApplication);
 
 INCLUDE_ASM("bx/appman", _$_12cApplication);
 
@@ -513,7 +513,7 @@ cAppMan::~cAppMan()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan___rtti_init);
+INCLUDE_ASM("bx/appman", __tf7cAppMan);
 
 INCLUDE_ASM("bx/appman", func_0017C4F0__FPv);
 #ifdef SKIP_ASM

@@ -4,11 +4,11 @@ INCLUDE_ASM("_Unknown/tu_002F8D68", cxxabi____user_type_info_____user_type_info)
 
 INCLUDE_ASM("_Unknown/tu_002F8D68", func_002F8D98);
 
-INCLUDE_ASM("_Unknown/tu_002F8D68", cxxabi____rtti_class);
+INCLUDE_ASM("_Unknown/tu_002F8D68", __rtti_class);
 
-INCLUDE_ASM("_Unknown/tu_002F8D68", cxxabi____rtti_si);
+INCLUDE_ASM("_Unknown/tu_002F8D68", __rtti_si);
 
-INCLUDE_ASM("_Unknown/tu_002F8D68", cxxabi____rtti_user);
+INCLUDE_ASM("_Unknown/tu_002F8D68", __rtti_user);
 
 INCLUDE_ASM("_Unknown/tu_002F8D68", func_002F8E40);
 

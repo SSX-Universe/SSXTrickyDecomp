@@ -167,7 +167,7 @@ cExecutionMan* bxInitExecution()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", cPS2ExecutionMan___rtti_init);
+INCLUDE_ASM("bx/ps2main", __tf16cPS2ExecutionMan);
 
 INCLUDE_ASM("bx/ps2main", _$_13cExecutionMan);
 #ifdef SKIP_ASM
@@ -176,4 +176,4 @@ cExecutionMan::~cExecutionMan()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", cExecutionMan___rtti_init);
+INCLUDE_ASM("bx/ps2main", __tf13cExecutionMan);

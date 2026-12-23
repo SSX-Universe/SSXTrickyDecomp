@@ -1446,4 +1446,4 @@ INCLUDE_ASM("main/courseresolve_common", func_00255558__16cAIUnknownRefMan);
 
 INCLUDE_ASM("main/courseresolve_common", func_00255560__16cAIUnknownRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common___rtti_init);
+INCLUDE_ASM("main/courseresolve_common", __tf21cCourseResolve_Common);

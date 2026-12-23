@@ -1208,4 +1208,4 @@ INCLUDE_ASM("main/lessonman", func_0014EF68__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", __tf10cLessonMan);
 
-INCLUDE_ASM("main/lessonman", func_0014EFD0);
+INCLUDE_ASM("main/lessonman", __tf18cLessonExitHandler);

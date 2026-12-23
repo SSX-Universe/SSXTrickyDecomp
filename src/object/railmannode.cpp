@@ -2226,9 +2226,9 @@ INCLUDE_ASM("object/railmannode", _GLOBAL_$I$_$_11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", __tf12cRailManNode);
 
-INCLUDE_ASM("object/railmannode", func_00149270);
+INCLUDE_ASM("object/railmannode", __tf10cMovieNode);
 
-INCLUDE_ASM("object/railmannode", func_001492C8);
+INCLUDE_ASM("object/railmannode", __tf19cCollideEmitterNode);
 
 INCLUDE_ASM("object/railmannode", readFromReplayFrame__11cCameraNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -2291,11 +2291,11 @@ void func_001493E0()
 {
 }
 
-INCLUDE_ASM("object/railmannode", func_001493E8);
+INCLUDE_ASM("object/railmannode", __tf11cCameraNode);
 
 INCLUDE_ASM("object/railmannode", _$_16cCameraNodeState);
 #ifdef SKIP_ASM
 cCameraNodeState::~cCameraNodeState() {}
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001494A0);
+INCLUDE_ASM("object/railmannode", __tf13cParticleNode);

@@ -21,7 +21,7 @@ struct tquat {
 };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B00);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf11cZBoostNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B60__Fii);
 #ifdef SKIP_ASM
@@ -38,7 +38,7 @@ cTubeEndBoostNode::~cTubeEndBoostNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149B90);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf17cTubeEndBoostNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", _$_16cRandomBoostNode);
 #ifdef SKIP_ASM
@@ -47,9 +47,9 @@ cRandomBoostNode::~cRandomBoostNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149C08);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf16cRandomBoostNode);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149C68);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf13cLapBoostNode);
 
 void func_00149CC8()
 {
@@ -59,9 +59,9 @@ void func_00149CD0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149CD8);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf10cBoostNode);
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149D38);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf9cRailNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", _$_10cTimerNode);
 #ifdef SKIP_ASM
@@ -70,7 +70,7 @@ cTimerNode::~cTimerNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149DB0);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf10cTimerNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_0013B7C0__11cRollerNode);
 #ifdef SKIP_ASM
@@ -128,7 +128,7 @@ void cRollerNode::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E80);
+INCLUDE_ASM("_Unknown/tu_00149B00", __tf11cRollerNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", func_00149EE8__FPvP6t4vect);
 #ifdef SKIP_ASM

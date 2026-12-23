@@ -382,7 +382,7 @@ cAnimTexFlipNode::~cAnimTexFlipNode()
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf16cAnimTexFlipNode);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AD18);
+INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimComboNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_14cAnimDeltaNode);
 #ifdef SKIP_ASM
@@ -390,7 +390,7 @@ cAnimDeltaNode::~cAnimDeltaNode()
 {}
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AD90);
+INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimDeltaNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADE8__15cAnimObjectNode);
 #ifdef SKIP_ASM
@@ -416,7 +416,7 @@ bool cAnimObjectNode::func_0019ADF8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE08);
+INCLUDE_ASM("_Unknown/tu_00198810", __tf15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE68);
 

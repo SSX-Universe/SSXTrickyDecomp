@@ -453,7 +453,7 @@ cBxTypeObjNode::~cBxTypeObjNode()
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DDF8);
+INCLUDE_ASM("bx/bxobjnode", __tf14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_Q210cBucketMan13tBucketHeader);
 
@@ -484,7 +484,7 @@ void func_0017DF08()
 // The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF30);
+INCLUDE_ASM("bx/bxobjnode", __tf10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DF70);
 

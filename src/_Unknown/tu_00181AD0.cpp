@@ -297,7 +297,7 @@ int cAIUnknown730::unknownSlot3()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", cGame___rtti_init);
+INCLUDE_ASM("_Unknown/tu_00181AD0", __tf5cGame);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", _$_11cLoadModule);
 
@@ -305,4 +305,4 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", __tf11cLoadModule);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", _$_11cGameModule);
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", cGameModule___rtti_init);
+INCLUDE_ASM("_Unknown/tu_00181AD0", __tf11cGameModule);

@@ -157,4 +157,4 @@ int func_00256128(cCourseResolve_PS2* resolve)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", cCourseResolve_PS2___rtti_init);
+INCLUDE_ASM("main/courseresolve_ps2", __tf18cCourseResolve_PS2);

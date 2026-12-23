@@ -386,4 +386,4 @@ cPadDevice::~cPadDevice()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", cPadDevice___rtti_init);
+INCLUDE_ASM("input/ps2pad", __tf10cPadDevice);

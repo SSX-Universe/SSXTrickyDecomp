@@ -3248,7 +3248,7 @@ void* cPS2GraphicsMan::func_001EA068()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan___rtti_init);
+INCLUDE_ASM("render/ps2graphicsman", __tf15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", __15cPS2GraphicsMan);
 

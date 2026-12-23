@@ -217,4 +217,4 @@ void cReplayOverlay::func_001F07F8()
 }
 #endif
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0808);
+INCLUDE_ASM("ui/replayoverlay", __tf21cReplayControlOverlay);

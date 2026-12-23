@@ -383,7 +383,7 @@ void func_0013B678()
 {
 }
 
-INCLUDE_ASM("object/counternode", func_0013B680);
+INCLUDE_ASM("object/counternode", __tf12cRestoreNode);
 
 void func_0013B6D8()
 {
@@ -397,4 +397,4 @@ void func_0013B6E8()
 {
 }
 
-INCLUDE_ASM("object/counternode", func_0013B6F0);
+INCLUDE_ASM("object/counternode", __tf9cDeadNode);

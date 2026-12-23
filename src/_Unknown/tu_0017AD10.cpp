@@ -118,4 +118,4 @@ void cPS2Device::func_0017B6B0(tPadDeviceState* in)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", cPS2Device___rtti_init);
+INCLUDE_ASM("_Unknown/tu_0017AD10", __tf10cPS2Device);

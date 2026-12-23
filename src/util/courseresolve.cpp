@@ -190,7 +190,7 @@ cCourseResolveUnknown::~cCourseResolveUnknown()
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", cCourseResolve___rtti_init);
+INCLUDE_ASM("util/courseresolve", __tf14cCourseResolve);
 
 INCLUDE_ASM("util/courseresolve", _$_14cCourseResolve);
 #ifdef SKIP_ASM

@@ -168,4 +168,4 @@ INCLUDE_ASM("_Unknown/tu_002B6AE0", _$_11CCommDriver);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", CCommDriver___rtti_init);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_001EA318", cGraphicsMan___rtti_init);
+INCLUDE_ASM("_Unknown/tu_001EA318", __tf12cGraphicsMan);

@@ -30,8 +30,11 @@ and calls the base classes' `__tf` functions. Three things follow:
   repeats mark where one source file's `.rodata` ends and the next begins.
 
 Applied so far: `tools/rtti_symbols.py` writes the `__tf<Class>` and `_vt$<Class>` names into
-`config/us/symbol_addrs.txt` (313 type-info functions and 232 vtables; 21 more type-info functions keep their
-older `<Class>___rtti_init` names). `tools/rtti_verify.py` checks each `__tf` address against the code: 336 of
+`config/us/symbol_addrs.txt` (313 type-info functions and 232 vtables). The other classes got their `__tf` name on
+2026-12-23, from the class string that each function passes to `__rtti_user`, `__rtti_si` or `__rtti_class`: the string
+is the mangled class name, so the function is `__tf<string>` and its type_info object `__ti<string>`. That worked for all
+379 classes of the game: no string was unusable, and none is a nested name. 106 further type-info functions are copies of a
+class that has its name already, and stay `func_XXXXXXXX`. `tools/rtti_verify.py` checks each `__tf` address against the code: 336 of
 337 start with a prologue and build their own name string; `cBoarderHandler` failed and is left out, as are
 `cAIState` and `cReplayRecordHeader`, which resolve to one address. A function that stores `_vt$<Class>` is a
 constructor or destructor of that class.
