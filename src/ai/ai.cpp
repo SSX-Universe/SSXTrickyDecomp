@@ -33,6 +33,7 @@
 #include "ui/overlayman.h"
 #include "math/eamath.h"
 #include "sound/icepick/worldtriggermanager.h"
+#include "memclass.h"
 
 INCLUDE_ASM("ai/ai", init__3cAI);
 #ifdef SKIP_ASM
@@ -211,9 +212,6 @@ void cAI::shutdown()
 
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 #ifdef SKIP_ASM
-void seedAIRandom(unsigned int seed);
-int checkAllClasses();
-
 void cAI::func_00111108(int load, int restart)
 {
     cAppMan::TheAppMan->Game->OverlayMan->hideAll();

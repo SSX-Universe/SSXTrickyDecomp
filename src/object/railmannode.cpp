@@ -29,11 +29,10 @@
 #include "main/loadmodules.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
+#include "main/gamerender.h"
 
 // Descriptive name: How many collision emitters each rider has.
 extern int gNumCollideEmitters[];
-// draws it
-void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights);
 #endif
 
 extern float bendtable[8]; // half a sine wave, the bend of a fence's grid

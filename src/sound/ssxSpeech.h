@@ -98,4 +98,22 @@ void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
 // Descriptive name: the rider's remark for a bad reaction.
 void SayBadReaction(cBXAudio* audio, cBoarder* rider);
 
+// Descriptive name: Frees the breakpoints of the narrator's sentences.
+void FreeNarratorBreakpoints(cBXAudio* audio);
+
+// Announces the event and the track.
+// Descriptive name: Sends the announcer's speech events for the start of an event, by its type, track and round.
+void SayEventStart(cBXAudio* audio);
+
+// Descriptive name: has the announcer comment that the focused rider ran into another, by how the two get on.
+void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
+
+void func_00233CB8(cBXAudio* audio, cBoarder* rider);
+
+// One rider knocks the other down.
+// Descriptive name: Lets one of two riders speak after one hits the other.
+void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
+
+void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
+
 #endif /* SOUND_SSXSPEECH_H */
