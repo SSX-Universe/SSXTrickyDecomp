@@ -5,10 +5,9 @@
 #include "main/riderstats.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
 
-void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
-void SayBadReaction(cBXAudio* audio, cBoarder* rider);
 
 INCLUDE_ASM("_Unknown/tu_00127298", playJumpAnim__8cBoarder);
 #ifdef SKIP_ASM

@@ -27,7 +27,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-char* narrowText(char* dest, const unsigned short* src); // narrows a string
 // Descriptive name: Counts the frames of the selected mock-up item's blinking, 0 to 40.
 extern int gMockupBlinkTimer; // counts the frames of the selected item's blinking, 0 to 40
 

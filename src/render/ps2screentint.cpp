@@ -7,6 +7,7 @@
 #include "ui/overlayrecord.h"
 #include "ui/uidef.h"
 #include <string.h>
+#include "render/ps2screentint.h"
 
 // The orders of the 4 and 8 bit texture swizzles (SSX 3's kSwizzle4Order, kSwizzle8Order, and the block and column orders
 // of each).

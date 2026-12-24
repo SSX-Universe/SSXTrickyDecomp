@@ -24,19 +24,12 @@ static tRGB BoarderPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB BoarderBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
+#include "world/coursedata.h"
 #endif
 
 union tComputerInput {
     unsigned int Word;
 };
-
-// An unnamed table: three groups of 15 records of four words for each of the entries' TrickSet.
-bool isResetPermitted(cAIPath* arg, float value);
-
-void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch);
-// Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
-// they are given to a replay frame.
-// The controls' own functions the handler dispatches to by state, with the control object they work on.
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM

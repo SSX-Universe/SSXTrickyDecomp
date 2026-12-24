@@ -12,6 +12,7 @@
 #include "render/graphicsman.h"
 #include "object/animobject.h"
 #include "ui/overlaycolours.h"
+#include "render/lightman.h"
 
 // Four more colours of this file's own, and the order retail's initialiser sets them up in. Descriptive names.
 static tRGB PathMagenta = tRGB(1.0f, 0.0f, 1.0f);
@@ -20,8 +21,6 @@ static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 
 void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
-void clearLightMats(tLightMats* mats);
-cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
 
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);

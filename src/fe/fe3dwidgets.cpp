@@ -21,11 +21,7 @@
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include <string.h>
-
-void* getOverlay(void* object, int index);         // the overlay record of an icon
-// drawPictureTiled with a colour for each corner.
-void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, const tVec4F& corner0,
-                   const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3, float tilesX, float tilesY);
+#include "render/ps2screentint.h"
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.

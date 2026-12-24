@@ -14,10 +14,11 @@
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#include "ai/boarderground.h"
+#include "intersect/riderspheretree.h"
 #endif
 
 #ifdef SKIP_ASM
-t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
@@ -247,7 +248,6 @@ void cWipeOutMotion::loseFocus(int next)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", setupMass__14cWipeOutMotion);
 #ifdef SKIP_ASM
-void getMassProperties(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia);
 
 t4Vector cWipeOutMotion::setupMass()
 {

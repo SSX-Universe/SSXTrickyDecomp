@@ -20,6 +20,7 @@
 #include "object/scriptnode.h"
 #include "sound/soundsys.h"
 #include "sound/asyncsys.h"
+#include "ai/boarderground.h"
 
 void func_00106DC0(cBoarder* rider); // empty (ai/control/railslidecontrol)
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);

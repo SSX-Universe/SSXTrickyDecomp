@@ -46,4 +46,8 @@ void setReplayCamera(float a, float b, float c, float d, int rider, int update);
 // Descriptive name: turns, moves or zooms the replay camera by a command.
 void moveReplayCamera(int command, float scale);
 
+void func_001782A8(void* control, void* camera);
+
+void setReplayCameraMode(int value);
+
 #endif /* CAMERA_CAMCONTROL_H */

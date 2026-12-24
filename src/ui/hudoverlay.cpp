@@ -36,8 +36,6 @@ extern tHUDScale gHUDNumberScales[14];
 extern tHUDLetter kHUDLetters[6];
 
 void formatRaceTime(int time, unsigned short* out);
-void formatSignedTime(int time, unsigned short* out);
-char* narrowText(char* dest, const unsigned short* src); // narrows a string
 
 // Descriptive name: the title font.
 inline cFont* getFont()

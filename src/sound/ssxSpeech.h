@@ -87,4 +87,16 @@ void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.
 void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue);
 
+void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
+
+void func_002333E0(cBXAudio* audio, cBoarder* rider);
+
+void func_00233448(cBXAudio* audio, cBoarder* rider);
+
+// Descriptive name: the rider's remark for a good reaction, stronger from 0.65 up.
+void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
+
+// Descriptive name: the rider's remark for a bad reaction.
+void SayBadReaction(cBXAudio* audio, cBoarder* rider);
+
 #endif /* SOUND_SSXSPEECH_H */

@@ -203,4 +203,8 @@ public:
     /* 0x28 */ // vtable pointer
 };
 
+// Writes a time in hundredths of a second as text, with a minus sign for a negative one.
+// Descriptive name: writes a time in hundredths of a second as text, with a minus sign for a negative one.
+void formatSignedTime(int time, unsigned short* out);
+
 #endif /* UI_OVERLAYMAN_H */
