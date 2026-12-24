@@ -1,6 +1,4 @@
-#include "ui/uidef.h"
-#include "ui/uilistops.h"
-#include "ui/fe3dgroup.h"
+#include "fe/fe3dstatebase.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
 #include "render/ps2graphicsman.h"

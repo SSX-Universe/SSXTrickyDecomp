@@ -2,8 +2,8 @@
 #define FE_FE3DSCENE_H
 
 #include "math/vector.h"
-#include "ui/uidef.h"
 #include "bx/appman.h"
+#include "fe/fe3dstatebase.h"
 #include "fe/fe3dsound.h"
 
 // The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
