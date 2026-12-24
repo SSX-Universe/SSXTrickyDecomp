@@ -17,7 +17,10 @@
 
 void drawBox(tRect rect, tRGB colour, int);
 
-extern const char* const D_0038A088[3]; // "Red", "Green", "Blue"
+#ifdef SKIP_ASM
+// Descriptive name: the names of a colour's channels.
+static const char* const kChannelNames[3] = { "Red", "Green", "Blue" };
+#endif
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 // Descriptive name: the width of a text in the menu system's font.
@@ -39,11 +42,11 @@ INCLUDE_ASM("util/menu", __9cMenuItemi);
 
 INCLUDE_ASM("util/menu", _$_9cMenuItem);
 #ifdef SKIP_ASM
-cMenuItem::~cMenuItem()
+cMenuItem::cMenuItem(int id) : ID(id), Flags(1)
 {
 }
 
-cMenuItem::cMenuItem(int id) : ID(id), Flags(1)
+cMenuItem::~cMenuItem()
 {
 }
 #endif
@@ -1904,7 +1907,7 @@ tRect cColorMenuItem::preRender()
 
     rect.X = rect.Y = 0;
     rect.H = Menu->MenuSys->Font->MaxCharHeight + 4;
-    rect.W = MAX(MAX(TEXT_WIDTH(D_0038A088[0]), TEXT_WIDTH(D_0038A088[1])), TEXT_WIDTH(D_0038A088[2]));
+    rect.W = MAX(MAX(TEXT_WIDTH(kChannelNames[0]), TEXT_WIDTH(kChannelNames[1])), TEXT_WIDTH(kChannelNames[2]));
     rect.W = rect.W + TEXT_WIDTH("999") + 0xF2;
     return rect;
 }
@@ -1920,7 +1923,7 @@ void cColorMenuItem::render(tRect rect)
     int valueX = barX - 0x14;
     tRGB textColour = this == Menu->getFocusItem() ? kFocusItemTextColour : kItemTextColour;
     D_00337FE8.setColour(textColour);
-    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, D_0038A088[Adjust], 1.0f);
+    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, kChannelNames[Adjust], 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
     cFont* font = Menu->MenuSys->Font;
@@ -2157,12 +2160,7 @@ INCLUDE_RODATA("util/menu", D_0038A078);
 
 INCLUDE_RODATA("util/menu", D_0038A080);
 
-extern const char D_0038A070[];
-extern const char D_0038A078[];
-extern const char D_0038A080[];
-
-// "Red", "Green", "Blue".
-extern const char* const D_0038A088[3] = { D_0038A070, D_0038A078, D_0038A080 };
+INCLUDE_RODATA("util/menu", D_0038A088);
 
 INCLUDE_RODATA("util/menu", D_0038A098);
 
