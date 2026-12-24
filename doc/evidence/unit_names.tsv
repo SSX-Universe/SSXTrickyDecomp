@@ -75,3 +75,15 @@ _Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
 _Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
 _Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
 _Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
+# Joined units: several old units, one file.
+_Unknown/tu_0016B9A0	main/raceprogress	descriptive	the order of the courses, the medals and how far the player is in the race events; joined
+_Unknown/tu_0016BCB0	main/raceprogress	descriptive	the order of the courses, the medals and how far the player is in the race events; joined
+_Unknown/unk_00106DC0	ai/control/railslidecontrol	real	SSX 3 has ai/control/railslidecontrol with this class; joined
+_Unknown/tu_00106DC8	ai/control/railslidecontrol	real	SSX 3 has ai/control/railslidecontrol with this class; joined
+_Unknown/tu_00107628	ai/control/railslidecontrol	real	SSX 3 has ai/control/railslidecontrol with this class; joined
+_Unknown/tu_00107730	ai/control/railslidecontrol	real	SSX 3 has ai/control/railslidecontrol with this class; joined
+_Unknown/tu_001065C8	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
+_Unknown/tu_00106668	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
+_Unknown/tu_00106A00	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
+_Unknown/tu_00108310	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
+_Unknown/tu_00108378	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined

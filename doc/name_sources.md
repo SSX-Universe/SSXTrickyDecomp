@@ -548,7 +548,6 @@ with the same class and functions), "descriptive" is ours.
 |---|---|---|---|
 | `tu_001000B8` | `src/ai/control/spincontrol` | real | SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl |
 | `tu_00102FB0` | `src/ai/control/cruisecontrol` | real | SSX 3 ai/control/cruisecontrol, after the first of its eight control classes |
-| `tu_00105BC0` | `src/ai/control/sitcontrol` | descriptive | cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol |
 | `tu_00105DC0` | `src/ai/control/gatecontrol` | real | SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl |
 | `tu_00106500` | `src/ai/control/lessonwaitcontrol` | descriptive | cLessonWaitControl |
 | `tu_00108110` | `src/ai/control/wipeoutcontrol` | real | SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl |
@@ -592,7 +591,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00106A00` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
 | `tu_00108310` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
 | `tu_00108378` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
-| `sitcontrol` | `src/ai/control/gatecontrol` | real | SSX 3 has ai/control/gatecontrol, whose one class sits, gets up, rocks and launches at the gate; joined |
 | `tu_00170470` | `src/camera/campath` | descriptive | CamPath |
 | `tu_001714C0` | `src/camera/camregion` | descriptive | CamRegion |
 | `tu_001720C0` | `src/camera/camscene` | descriptive | CamScene |
@@ -637,3 +635,4 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
 | `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
+| `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
