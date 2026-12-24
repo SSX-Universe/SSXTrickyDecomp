@@ -3,7 +3,7 @@
 #include "gamevecdelete.h"
 #endif
 #include "sound/ssxSpeech.h"
-#include "_Unknown/tu_0016B9A0.h"
+#include "main/raceprogress.h"
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "bx/bxutil.h"

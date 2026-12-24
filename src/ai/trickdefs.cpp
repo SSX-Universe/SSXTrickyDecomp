@@ -10,8 +10,6 @@ extern int gTrickDefLoaded;    // whether it is loaded
 extern tTrickKey gTrickKeys[12][30];
 #endif
 
-INCLUDE_ASM("ai/trickdefs", func_00154578);
-
 INCLUDE_ASM("ai/trickdefs", loadTrickDefs__Fv);
 #ifdef SKIP_ASM
 void loadTrickDefs()

@@ -105,19 +105,12 @@ segments:
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
       - [0x10b8, cpp, ai/control/spincontrol]
       - [0x3fb0, cpp, ai/control/cruisecontrol]
-      - [0x6bc0, cpp, ai/control/sitcontrol]  # descriptive
-      - [0x6dc0, cpp, ai/control/gatecontrol]
+      - [0x6bc0, cpp, ai/control/gatecontrol]
       - [0x7500, cpp, ai/control/lessonwaitcontrol]  # descriptive
-      - [0x75c8, cpp, _Unknown/tu_001065C8]
-      - [0x7668, cpp, _Unknown/tu_00106668]
-      - [0x7a00, cpp, _Unknown/tu_00106A00]
-      - [0x7dc0, cpp, _Unknown/unk_00106DC0]
-      - [0x7dc8, cpp, _Unknown/tu_00106DC8]
-      - [0x8628, cpp, _Unknown/tu_00107628]
-      - [0x8730, cpp, _Unknown/tu_00107730]
+      - [0x75c8, cpp, ai/control/finishlinecontrol]
+      - [0x7dc0, cpp, ai/control/railslidecontrol]
       - [0x9110, cpp, ai/control/wipeoutcontrol]
-      - [0x9310, cpp, _Unknown/tu_00108310]
-      - [0x9378, cpp, _Unknown/tu_00108378]
+      - [0x9310, cpp, ai/motion/airmotion]
       - [0xa858, cpp, ai/motion/groundmotion]
       - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
       - [0xbfe8, cpp, _Unknown/tu_0010AFE8]
@@ -146,19 +139,18 @@ segments:
       - [0x51670, cpp, object/broadphasebox]  # descriptive
       - [0x51a70, cpp, ai/player]
       - [0x547d0, cpp, object/rollermodifier]
-      - [0x55578, cpp, ai/trickdefs]  # descriptive
+      - [0x55580, cpp, ai/trickdefs]  # descriptive
       - [0x55688, cpp, ai/trickinfo]  # descriptive
       - [0x561c0, cpp, ai/ridermetrix]
       - [0x58d58, cpp, ai/boardersequence]  # descriptive
       - [0x5bda8, cpp, ai/boarderanim]  # descriptive
-      - [0x62720, cpp, _Unknown/tu_00161720]
+      - [0x62720, cpp, main/gamedatactor]  # descriptive
       - [0x627a0, cpp, main/gamedata]  # descriptive
-      - [0x67840, cpp, _Unknown/tu_00166840]
+      - [0x67840, cpp, main/gamedatarecords]  # descriptive
       - [0x68208, cpp, ai/aggressionmanager]  # descriptive
       - [0x69360, cpp, main/raceopening]  # descriptive
       - [0x6ae38, cpp, main/riderstats]  # descriptive
-      - [0x6c9a0, cpp, _Unknown/tu_0016B9A0]
-      - [0x6ccb0, cpp, _Unknown/tu_0016BCB0]
+      - [0x6c9a0, cpp, main/raceprogress]  # descriptive
       - [0x6e990, cpp, camera/camanimation]  # descriptive
       - [0x6ed68, cpp, camera/camcamera]  # descriptive
       - [0x6ef80, cpp, camera/camfile]  # descriptive
@@ -540,7 +532,8 @@ segments:
 
 
       # --- .data
-      - [0x21e300, data, ai/motion/groundmotion]
+      - [0x21e300, .data, ai/motion/groundmotion]
+      - [0x21e30c, .data, ai/motion/railslidemotion]
       - [0x21e310, .data, ai/motion/wipeoutmotion]
       - [0x21e318, .data, ai/cmpturn]
       - [0x21e338, .data, object/railmannode]
@@ -550,12 +543,11 @@ segments:
       - [0x221970, .data, ai/ridermetrix]
       - [0x222190, .data, ai/boardersequence]
       - [0x226fa8, .data, ai/boarderanim]
-      - [0x22c390, .data, _Unknown/tu_00166840]
+      - [0x22c390, .data, main/gamedatarecords]
       - [0x22fcf0, .data, main/raceopening]
       - [0x232ea8, .data, main/riderstats]
       - [0x2362c0, data]
-      - [0x2362f0, .data, _Unknown/tu_0016B9A0]
-      - [0x2363f0, .data, _Unknown/tu_0016BCB0]
+      - [0x2362f0, .data, main/raceprogress]
       - [0x236718, .data, camera/camdata]
       - [0x236724, .data, camera/camlook]
       - [0x236730, .data, camera/bxcamera]
@@ -692,10 +684,17 @@ segments:
       # --- .rodata
       - [0x260700, .rodata, ai/control/spincontrol]
       - [0x260ec0, .rodata, ai/control/cruisecontrol]
-      - [0x261610, .rodata, ai/control/sitcontrol]
-      - [0x262350, .rodata, _Unknown/tu_00106668]
-      - [0x262a10, .rodata, _Unknown/tu_00107628]
-      - [0x2635b8, .rodata, _Unknown/tu_00108378]
+      - [0x261610, .rodata, ai/control/gatecontrol]
+      - [0x261ce8, .rodata, ai/control/lessonwaitcontrol]
+      - [0x262340, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
+      - [0x262350, .rodata, ai/control/finishlinecontrol]
+      - [0x262a10, .rodata, ai/control/railslidecontrol]
+      - [0x262fd0, .rodata, ai/control/wipeoutcontrol]
+      - [0x2635b8, .rodata, ai/motion/airmotion]
+      - [0x263be8, .rodata, ai/motion/groundmotion]
+      - [0x264200, .rodata, _Unknown/unk_0010AFE0]
+      - [0x2647a8, .rodata, ai/motion/railslidemotion]
+      - [0x264db0, .rodata, ai/motion/wipeoutmotion]
       - [0x265440, .rodata, ai/ai]
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]
@@ -716,12 +715,12 @@ segments:
       - [0x271180, .rodata, ai/ridermetrix]
       - [0x272790, .rodata, ai/boardersequence]
       - [0x27a100, .rodata, ai/boarderanim]
-      - [0x27ad20, .rodata, main/gamedata]
-      - [0x27b748, .rodata, _Unknown/tu_00166840]
+      - [0x27ad20, rodata]  # main/gamedata; from asm until the inline of camera/camera.h that writes the 16 zero bytes at 0x379D30 is known
+      - [0x27b748, .rodata, main/gamedatarecords]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
-      - [0x27fe18, .rodata, _Unknown/tu_0016B9A0]
-      - [0x27fe40, .rodata, _Unknown/tu_0016BCB0]
+      - [0x27fd30, .rodata, main/raceprogress]
+      - [0x27fe50, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x27fe60, .rodata, camera/camanimation]
       - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
