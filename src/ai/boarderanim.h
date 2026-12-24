@@ -127,16 +127,6 @@ struct tRiderSequenceVariants {
     /* 0x2 */ short Count;
 };
 
-// Descriptive name: The animation of each sequence, for each kind of board.
-extern int gBoardSequenceAnims[767][3];                  // kind 0: the animation for each value of cBoarder's 0x420
-// Descriptive name: The animation of each rider, by sequence.
-extern int gRiderSequenceAnims[767][12];                 // kind 1: the animation for each rider
-// Descriptive name: The animation of each sequence that has only one.
-extern int gSequenceAnims[767];                     // kind 2: the animation
-// Descriptive name: The variants of each sequence that has several.
-extern tRiderSequenceVariants gSequenceVariants[767];  // kind 3: its variants in gVariantAnims
-// Descriptive name: The animation of each variant, for each kind of board.
-extern int gVariantAnims[49][3];                   // like gBoardSequenceAnims, for each variant
 
 int mapAIDToGAD(int id, cBoarder* rider); // the animation of a sequence for a rider
 // Descriptive name: fills the tables that say which animation plays for each animation id.

@@ -4,7 +4,7 @@
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
 #include "main/raceprogress.h"
-#include "_Unknown/tu_0017CC48.h"
+#include "util/bxustr.h"
 #include "ai/trickname.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"

@@ -10,6 +10,7 @@
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
+#include "fe/fe3dlistwidgets.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "_Unknown/tu_0026CDC8.h"
@@ -46,7 +47,10 @@ extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
 // The characters a name can hold, in the order the name entry cycles through them.
-extern const char D_003B7F58[];
+#ifdef SKIP_ASM
+// Descriptive name: The characters a name can hold.
+static const char kNameEntryCharacters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+#endif
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B6780);
 
@@ -596,11 +600,6 @@ void cFE3DWEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", getExtent__11cFE3DWEntryP8t4VectorT1);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
-// Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
-inline void lower(float& corner, const float& value) { corner = value < corner ? value : corner; }
-inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
-
 // The corners of the entry: its box and both widgets.
 void cFE3DWEntry::getExtent(t4Vector* min, t4Vector* max)
 {
@@ -608,36 +607,35 @@ void cFE3DWEntry::getExtent(t4Vector* min, t4Vector* max)
     *max = *min + EntryBox;
     t4Vector low = *max;
     t4Vector high;
-    float edge; // the right or the lower edge of the second widget
     Entry->getExtent(&low, &high);
-    lower(min->Vector.X, low.Vector.X);
-    lower(min->Vector.Y, low.Vector.Y);
-    lower(min->Vector.Z, low.Vector.Z);
-    raise(max->Vector.X, high.Vector.X);
-    raise(max->Vector.Y, high.Vector.Y);
-    raise(max->Vector.Z, high.Vector.Z);
+    min->x() = low.x() < min->x() ? low.x() : min->x();
+    min->y() = low.y() < min->y() ? low.y() : min->y();
+    min->z() = low.z() < min->z() ? low.z() : min->z();
+    max->x() = max->x() < high.x() ? high.x() : max->x();
+    max->y() = max->y() < high.y() ? high.y() : max->y();
+    max->z() = max->z() < high.z() ? high.z() : max->z();
     if (Widget) {
         if (WidgetBox.Vector.X != 0) {
-            edge = WidgetBox.Vector.X;
+            float right = WidgetBox.Vector.X;
             if (EntryBox.Vector.X == 0) {
-                edge += max->Vector.X;
+                right += max->Vector.X;
             } else {
-                edge += Position.Vector.X + EntryBox.Vector.X;
+                right += Position.Vector.X + EntryBox.Vector.X;
             }
-            edge += Spacing;
-            raise(max->Vector.X, edge);
+            right += Spacing;
+            max->x() = max->x() < right ? right : max->x();
         }
         if (WidgetBox.Vector.Y != 0) {
-            edge = Position.Vector.Y + WidgetBox.Vector.Y;
-            raise(max->Vector.Y, edge);
+            float bottom = Position.Vector.Y + WidgetBox.Vector.Y;
+            max->y() = max->y() < bottom ? bottom : max->y();
         }
         Widget->getExtent(&low, &high);
-        lower(min->Vector.X, low.Vector.X);
-        lower(min->Vector.Y, low.Vector.Y);
-        lower(min->Vector.Z, low.Vector.Z);
-        raise(max->Vector.X, high.Vector.X);
-        raise(max->Vector.Y, high.Vector.Y);
-        raise(max->Vector.Z, high.Vector.Z);
+        min->x() = low.x() < min->x() ? low.x() : min->x();
+        min->y() = low.y() < min->y() ? low.y() : min->y();
+        min->z() = low.z() < min->z() ? low.z() : min->z();
+        max->x() = max->x() < high.x() ? high.x() : max->x();
+        max->y() = max->y() < high.y() ? high.y() : max->y();
+        max->z() = max->z() < high.z() ? high.z() : max->z();
     }
 }
 #endif
@@ -897,7 +895,7 @@ INCLUDE_ASM("fe/fe3dwidgets", getSelectedChar__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
 char cFE3DWNameEntry::getSelectedChar()
 {
-    return D_003B7F58[CurrentCell];
+    return kNameEntryCharacters[CurrentCell];
 }
 #endif
 
@@ -906,7 +904,7 @@ INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 void cFE3DWNameEntry::selectChar(char value)
 {
     for (int i = 0; i < 0x2A; i++) {
-        if (D_003B7F58[i] == value) {
+        if (kNameEntryCharacters[i] == value) {
             CurrentCell = i;
         }
     }
@@ -953,7 +951,7 @@ void cFE3DWNameEntry::renderText()
         float x = (i % NumColumns) * kNameEntryCellSize * TextScale + position.Vector.X;
         float y = (i / NumColumns) * kNameEntryRowHeight * TextScale + position.Vector.Y;
         char text[2];
-        text[0] = D_003B7F58[i];
+        text[0] = kNameEntryCharacters[i];
         text[1] = 0;
         if (i == CurrentCell && Focused) {
             if (Unknown11C) {
@@ -2118,8 +2116,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B5180);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
 
-// The characters of the on-screen keyboard.
-extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F58);
 
 float kNameEntryRowHeight = 25.0f; // the height of a row of the name entry
 float kNameEntryLastCellScale = 0.8f;

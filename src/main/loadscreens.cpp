@@ -3,7 +3,7 @@
 #include "gamedelete.h"
 #include "main/memcard.h"
 #include "render/unknown337fe8.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "bx/appman.h"
 #include "main/loadscreens.h"
 #include "render/ps2graphicsman.h"

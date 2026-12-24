@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "bx/core/logprint.h"
 #include "gamevecdelete.h"
 #endif
 #include "math/eamath.h"
@@ -8,8 +9,6 @@
 #include "realmem.h"
 #include "snd2.h"
 #include "string.h"
-
-void bxLogPrint(char* format, ...);
 
 INCLUDE_ASM("sound/bankmonitor", __20cBankMonitorInstance);
 #ifdef SKIP_ASM
@@ -793,3 +792,6 @@ INCLUDE_ASM("sound/bankmonitor", __tf12cBankMonitor);
 INCLUDE_ASM("sound/bankmonitor", func_0020C4B8__FPv);
 
 INCLUDE_ASM("sound/bankmonitor", func_0020C4F8__FPv);
+
+// The copy of the inline function in bx/core/logprint.h.
+INCLUDE_ASM("sound/bankmonitor", func_0020C538__FPce);

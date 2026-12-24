@@ -1,4 +1,5 @@
 #include "common.h"
+#include "filevars.h"
 #include "filesys_internal.h"
 #include "string.h"
 
@@ -22,7 +23,6 @@ struct FILELISTREQUEST {
 int sync_priority = 100; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
-extern const char* REAL_filedevice; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 

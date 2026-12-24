@@ -3,11 +3,8 @@
 #ifdef SKIP_ASM
 #include "gamesock_libc.h"
 #include "memclass.h"
+#include "memvars.h"
 #include "realthread.h"
-
-// The memory of class 0 (or the first given to MEM_initadr).
-// Descriptive name: The memory block that the default heap was made from.
-extern void* gDefaultHeap;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002CD798", MEM_initadr);

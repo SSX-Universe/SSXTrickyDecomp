@@ -412,13 +412,14 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
 }
 #endif
 
-// Descriptive name: Room for the texture manager's block sizes and blocks.
-extern char gTexPoolMemory[0x2000];      // room for the block sizes and the blocks
-// Descriptive name: The texture manager's slot list.
-extern tPS2TexSlot gTexSlotList[80]; // the slot list
 
 INCLUDE_ASM("render/bxps2tex", layOutMemory__10cPS2TexManiiii);
 #ifdef SKIP_ASM
+// Descriptive name: Room for the texture manager's block sizes and blocks.
+static char gTexPoolMemory[0x2000];      // room for the block sizes and the blocks
+// Descriptive name: The texture manager's slot list.
+static tPS2TexSlot gTexSlotList[80]; // the slot list
+
 // Divides the GS memory from a, b blocks long, up among the textures, and uploads the locked ones. c is the start of
 // the 32 bit buffers whose high 8 bits hold 8 bit textures and d their size.
 void cPS2TexMan::layOutMemory(int a, int b, int c, int d)

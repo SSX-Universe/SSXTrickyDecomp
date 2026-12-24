@@ -12,6 +12,18 @@
 
 #ifdef SKIP_ASM
 extern int gAnimMapReady;
+
+// The tables initAnimMap fills.
+// Descriptive name: The variants of each sequence that has several.
+static tRiderSequenceVariants gSequenceVariants[767];  // kind 3: its variants in gVariantAnims
+// Descriptive name: The animation of each variant, for each kind of board.
+static int gVariantAnims[49][3];                   // like gBoardSequenceAnims, for each variant
+// Descriptive name: The animation of each sequence that has only one.
+static int gSequenceAnims[767];                     // kind 2: the animation
+// Descriptive name: The animation of each sequence, for each kind of board.
+static int gBoardSequenceAnims[767][3];                  // kind 0: the animation for each value of cBoarder's 0x420
+// Descriptive name: The animation of each rider, by sequence.
+static int gRiderSequenceAnims[767][12];                 // kind 1: the animation for each rider
 #endif
 
 INCLUDE_ASM("ai/boarderanim", mapAIDToGAD__FiP8cBoarder);

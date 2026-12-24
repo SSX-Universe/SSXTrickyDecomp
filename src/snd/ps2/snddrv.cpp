@@ -5,6 +5,19 @@
 #include "string.h"
 
 #define VOICES_BEFORE_MIXER (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu)
+
+// Descriptive name: SSX 3 (descriptive): snddrvthreadparam at 0x0050AC80.
+static struct ThreadParam snddrvthreadparam; // its parameters
+// Descriptive name: SSX 3 (descriptive): snddrvsemaparam at 0x0050ACB0.
+static struct SemaParam snddrvsemaparam;  // its semaphore's parameters
+// Descriptive name: SSX 3 (descriptive): snddrvinitcmd at 0x0050ACC8.
+static SNDDRVINITCMD snddrvinitcmd;
+// Descriptive name: SSX 3 (descriptive): snddrvmutexparam at 0x0050ACE0.
+static struct SemaParam snddrvmutexparam;  // the mutex's parameters
+// Descriptive name: The SIF command handler table.
+static char snddrvsifhandlers[0x80] __attribute__((aligned(16)));            // the SIF command handler table
+// Descriptive name: The data given to the sound driver's SIF command handler.
+static char snddrvsifdata[0x30];            // the data passed to our handler
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0setmacflags);

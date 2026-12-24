@@ -1,4 +1,5 @@
 #include "common.h"
+#include "filevars.h"
 #include "filesys_internal.h"
 #include "string.h"
 
@@ -14,10 +15,7 @@ struct FILEDEV_READREQ {
 // volatile, as SSX 3 declares it: a completion callback that starts the next command can queue a request from the disc
 // reader thread. FILEDEV_readexec's asm reads fd, offset and size again with no call in between; for the other two
 // members only the order of the accesses shows it.
-extern volatile FILEDEV_READREQ gReadRequest;
-extern int currentfilesystem;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
-extern int availablefilesystems;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
-extern const char* REAL_filedevice; // the host prefix (REAL_filedevice)
+static volatile FILEDEV_READREQ gReadRequest;
 const char* CDdevicename = "cd:"; // the disc prefix (CDdevicename)
 // Descriptive name: SSX 3 (descriptive): hostreadfd at 0x00450C40.
 int hostreadfd = -1;         // the host file FILEDEV_readexec last read (hostreadfd)
