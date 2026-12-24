@@ -661,7 +661,9 @@ segments:
       - [0x249470, .data, _Unknown/tu_002B7118]
       - [0x249670, .data, _Unknown/tu_002B79F8]
       - [0x249678, data, _Unknown/tu_002BAB58]
-      - [0x249698, data]
+      - [0x249698, data] # the linker's startup and exit lists
+      - [0x2498fc, .data, lib/spch/spchevnt]
+      - [0x249904, data]
       - [0x249dd0, .data, lib/spch/spchinit]
       - [0x249df8, data]
       - [0x24a528, .data, lib/spch/spchrand]
