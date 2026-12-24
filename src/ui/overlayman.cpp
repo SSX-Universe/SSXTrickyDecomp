@@ -23,6 +23,7 @@
 #include "render/font.h"
 #include "util/menu.h"
 #include "sound/bxaudio.h"
+#include "fe/fe3dtextentry.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
