@@ -32,8 +32,6 @@
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.
 extern tHUDScale gHUDNumberScales[14];
-extern int D_0032DE98;
-extern int D_0032CA10;
 extern tHUDLetter D_00338198[6];
 
 void formatRaceTime(int time, unsigned short* out);
@@ -679,7 +677,7 @@ void cHUDOverlay::updateOverlay()
         cScreenOverlay::updateOverlay();
         return;
     }
-    switch (D_0032DE8C) {
+    switch (D_0032B390.Roster.Unknown320) {
     case 1:
     case 2:
     case 4:
@@ -1505,7 +1503,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (Unknown104 & 0x20000000) {
         const tHUDEntry& entry = *getEntry(51);
         if (entry.ScaleX > 0.0f && (layout == 0 || layout == 1)) {
-            int target = D_0032DE98;
+            int target = D_0032B390.Roster.Unknown32C;
             cBoarder* first = cAppMan::TheAppMan->Unknown730->Views[0].Unknown14;
             cBoarder* second = cAppMan::TheAppMan->Unknown730->Views[1].Unknown14;
             bool finished = first->Unknown418 >= 0;
@@ -1558,7 +1556,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         char speedText[16];
         char unit[16];
         float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
-        if (D_0032CA10) {
+        if (D_0032B390.Options.Unknown1678) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");
         } else {

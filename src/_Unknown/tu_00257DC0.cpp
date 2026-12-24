@@ -997,7 +997,7 @@ float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tInt
 {
     float best = 1.0e20f;
     float ideal = test->GetIdealParam();
-    bool noGems = D_0032DE8C != 3 && D_0032DE8C != 5;
+    bool noGems = D_0032B390.Roster.Unknown320 != 3 && D_0032B390.Roster.Unknown320 != 5;
     const t4Vector& center = test->boxCenter;
     tIntersectInfo hit;
     int minX;

@@ -128,7 +128,6 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
-extern int D_0032DE88; // the current track number
 
 // Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints around
 // them in another order than for ints.
@@ -192,7 +191,7 @@ public:
     /* 0x165C */ float Unknown165C;
     /* 0x1660 */ float Unknown1660;
     /* 0x1664 */ float Unknown1664;
-    /* 0x1668 */ int Unknown1668;
+    /* 0x1668 */ int Unknown1668; // 0: sounds aren't placed around the listener
     /* 0x166C */ int Unknown166C;
     /* 0x1670 */ int Unknown1670;
     /* 0x1674 */ int Unknown1674;
@@ -320,7 +319,6 @@ enum tGameMode {
     kGameMode8 = 8,
     kGameMode9 = 9
 };
-extern tGameMode D_0032DE8C; // the current mode: D_0032B390.Roster.Unknown320
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.

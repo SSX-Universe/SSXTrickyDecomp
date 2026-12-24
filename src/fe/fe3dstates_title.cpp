@@ -1604,7 +1604,7 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
     func_002623D8(&cAppMan::TheAppMan->Unknown734->Unknown70);
     cFE3DState::onGainFocus(other);
     if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
-        switch (D_0032DE8C) {
+        switch (D_0032B390.Roster.Unknown320) {
         case 1:
         case 6:
             static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(0);
@@ -1847,13 +1847,13 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     switch (getUnknown3C(this)->Unknown140->ID) {
     case 1:
         scene->UnknownA4->func_002714B8(10);
-        D_0032DE8C = kGameMode1;
+        D_0032B390.Roster.Unknown320 = kGameMode1;
         scene->UnknownF0 = 4;
         state = scene->func_00265A58(this);
         break;
     case 0:
         scene->UnknownA4->func_002714B8(12);
-        D_0032DE8C = kGameMode7;
+        D_0032B390.Roster.Unknown320 = kGameMode7;
         scene->UnknownF0 = 0;
         break;
     case 2:
@@ -1862,11 +1862,11 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            D_0032DE8C = kGameMode2;
+            D_0032B390.Roster.Unknown320 = kGameMode2;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
         case 2:
-            D_0032DE8C = kGameMode4;
+            D_0032B390.Roster.Unknown320 = kGameMode4;
             break;
         }
         break;
@@ -1876,16 +1876,16 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            D_0032DE8C = kGameMode3;
+            D_0032B390.Roster.Unknown320 = kGameMode3;
             break;
         case 2:
-            D_0032DE8C = kGameMode5;
+            D_0032B390.Roster.Unknown320 = kGameMode5;
             break;
         }
         break;
     case 4:
         scene->UnknownA4->func_002714B8(11);
-        D_0032DE8C = kGameMode6;
+        D_0032B390.Roster.Unknown320 = kGameMode6;
         scene->UnknownF0 = 3;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->Unknown734->func_00265970(this);
@@ -2114,15 +2114,15 @@ void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         switch (id) {
         case 0:
             cAppMan::TheAppMan->Unknown734->Unknown70.func_002631B0();
-            D_0032DEA4 = 0;
+            D_0032B390.Roster.Unknown338 = 0;
             break;
         case 1:
             cAppMan::TheAppMan->Unknown734->Unknown70.func_002631F0();
-            D_0032DEA4 = id;
+            D_0032B390.Roster.Unknown338 = id;
             break;
         case 2:
             cAppMan::TheAppMan->Unknown734->Unknown70.func_00263230();
-            D_0032DEA4 = id;
+            D_0032B390.Roster.Unknown338 = id;
             break;
         }
     }
@@ -2153,7 +2153,7 @@ INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateVenueSel);
 cFE3DState* cFE3DStateVenueSel::createNextState()
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
-    D_0032DE88 = D_003A8AF0[getUnknown3C(this)->Unknown140->ID];
+    D_0032B390.Roster.Unknown31C = static_cast<tVenue>(D_003A8AF0[getUnknown3C(this)->Unknown140->ID]);
     scene->func_002657A8();
     return 0;
 }

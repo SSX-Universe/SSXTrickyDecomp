@@ -84,11 +84,10 @@ void cApplication::freeEffects()
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B970__12cApplication);
 #ifdef SKIP_ASM
-extern float D_0032CA44;
 
 float cApplication::func_0017B970()
 {
-    return D_0032CA44;
+    return D_0032B390.Options.Unknown16AC;
 }
 #endif
 

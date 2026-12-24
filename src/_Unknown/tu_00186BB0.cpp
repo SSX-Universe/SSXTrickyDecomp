@@ -270,7 +270,7 @@ cDebugMenu::cDebugMenu()
     addItem(&NameItem, -1);
     addItem(&Space, -1);
     addItem(&ReturnItem, -1);
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && D_0032DE8C != 6) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 && D_0032B390.Roster.Unknown320 != 6) {
         addItem(&ReplayItem, -1);
     }
     addItem(&RestartItem, -1);

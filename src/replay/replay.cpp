@@ -38,7 +38,6 @@ void startReplayCamera(int a, int b);
 void setReplayCameraMode(int value);
 int getReplayCameraMode();
 // Set while the replay keeps more than one camera setting per player (unnamed).
-extern int D_0032CA4C;
 void startFade();
 // The camera's saved offsets and rider.
 void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
@@ -3082,7 +3081,7 @@ INCLUDE_ASM("replay/replay", func_00194C88__14cUnknown194D18);
 // The tick of the last entry, or 0.
 unsigned int cUnknown194D18::func_00194C88()
 {
-    if (D_0032CA4C && Count > 0) {
+    if (D_0032B390.Options.Unknown16B4 && Count > 0) {
         return Entries[Count - 1].Tick;
     }
     return 0;
@@ -3191,7 +3190,7 @@ void cUnknown194D18::updateCut(unsigned int tick)
     float a, b, c, d;
     int rider;
     getReplayCamera(&a, &b, &c, &d, &rider);
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         for (int i = Count - 1; i >= 0; i--) {
             if (!(tick < Entries[i].Tick)) {
                 Entries[i].Mode = getReplayCameraMode();
@@ -3219,7 +3218,7 @@ INCLUDE_ASM("replay/replay", hasRoom__14cUnknown194D18);
 // Whether there is room for another entry.
 int cUnknown194D18::hasRoom()
 {
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         return Count < 0x80;
     }
     return 0;
@@ -3231,7 +3230,7 @@ INCLUDE_ASM("replay/replay", func_001951F8__14cUnknown194D18Ui);
 // Removes the first entry at the tick or after it, except entry 0.
 int cUnknown194D18::func_001951F8(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         for (int i = 1; i < Count; i++) {
             if (!(Entries[i].Tick < tick)) {
                 for (int j = i; j < Count - 1; j++) {
@@ -3251,7 +3250,7 @@ INCLUDE_ASM("replay/replay", seek__14cUnknown194D18Ui);
 // Makes the last entry that is not after the tick the current one.
 void cUnknown194D18::seek(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         for (int i = Count - 1; i >= 0; i--) {
             if (!(tick < Entries[i].Tick)) {
                 Current = i;
@@ -3270,7 +3269,7 @@ INCLUDE_ASM("replay/replay", advance__14cUnknown194D18Ui);
 // Moves to the next entry once its tick is reached.
 int cUnknown194D18::advance(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         if (Count <= 0 || Current + 1 >= Count) {
             return 0;
         }
@@ -3287,7 +3286,7 @@ INCLUDE_ASM("replay/replay", func_001953A0__14cUnknown194D18i);
 #ifdef SKIP_ASM
 unsigned int cUnknown194D18::func_001953A0(int index)
 {
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         return Entries[index].Tick;
     }
     return 0;
@@ -3300,7 +3299,7 @@ INCLUDE_ASM("replay/replay", func_001953C8__14cUnknown194D18);
 void cUnknown194D18::func_001953C8()
 {
     tUnknown194D18Entry* entry = &Default;
-    if (D_0032CA4C) {
+    if (D_0032B390.Options.Unknown16B4) {
         entry = &Entries[Current];
     }
     setReplayCameraMode(entry->Mode);

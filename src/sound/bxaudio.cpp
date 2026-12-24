@@ -38,7 +38,6 @@ extern float D_00343068;
 extern const char* D_00343070; // paths of sound .INF files
 extern const char* kpSoundBankConfigFilename;
 extern int D_0034308C;
-extern int D_0032DE88; // the current track number
 // Descriptive name: The application tick of the last punch sound.
 extern int gLastPunchSoundTick; // the app's tick (Unknown10) of the last punch sound
 extern float D_0034306C;
@@ -300,7 +299,6 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
 
 INCLUDE_ASM("sound/bxaudio", Calc3DPos__8cBXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
 #ifdef SKIP_ASM
-extern int D_0032CA00; // whether sounds are placed around the listener
 
 // Gives the sound its direction as its view's camera hears it, and returns the square of its distance in metres.
 float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts)
@@ -314,7 +312,7 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
     pos.Vector.Z += -100.0f;
     pos.Vector.Y += 25.0f;
     pos *= 0.01f;
-    if (D_0032CA00 == 0) {
+    if (D_0032B390.Options.Unknown1668 == 0) {
         opts->azimuth = 0;
         opts->elevation = 0;
     } else {
@@ -418,7 +416,8 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 4:
         if (STREAM_Requests(2) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
-            if (D_0032DE88 == 7 || D_0032DE88 == 3 || D_0032DE88 == 8 || D_0032DE88 == 0xB) {
+            if (D_0032B390.Roster.Unknown31C == 7 || D_0032B390.Roster.Unknown31C == 3 ||
+                D_0032B390.Roster.Unknown31C == 8 || D_0032B390.Roster.Unknown31C == 0xB) {
                 track = Unknown6E44++;
                 if (Unknown6E44 >= 16) {
                     Unknown6E44 = 8;
@@ -435,7 +434,7 @@ void cBXAudio::func_0020EE58(int a, float b)
             int level = 99 - (GetFocusRider(-1)->Unknown110 - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
-        } else if (D_0032DE88 != 10) {
+        } else if (D_0032B390.Roster.Unknown31C != 10) {
             float speed = GetFocusRider(-1)->Unknown1C * 1.5f;
             float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
@@ -1044,7 +1043,7 @@ void cBXAudio::func_002116D8()
     ResumeAudio();
     if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
         SetAudioUpdateState(6);
-    } else if (D_0032DE8C == 6) {
+    } else if (D_0032B390.Roster.Unknown320 == 6) {
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
             MUSIC_NextSong();
@@ -1815,7 +1814,8 @@ void cBXAudio::func_00214E60(int flag)
     STREAM_Create(2, GetCurrAppliedVolumePtr(1), 0x10, 0x37000);
     STREAM_SetBigFile(2, path);
     Unknown6E44 = 0;
-    if (D_0032DE88 != 7 && D_0032DE88 != 3 && D_0032DE88 != 8 && D_0032DE88 != 0xB) {
+    if (D_0032B390.Roster.Unknown31C != 7 && D_0032B390.Roster.Unknown31C != 3 && D_0032B390.Roster.Unknown31C != 8 &&
+        D_0032B390.Roster.Unknown31C != 0xB) {
         if (!flag) {
             STREAM_Queue(2, 1000, 0, 0);
             STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
@@ -1864,7 +1864,7 @@ void cBXAudio::func_00215288()
     SetAudioUpdateState(6);
     StopAllRiderSounds();
     func_002151C8();
-    if (D_0032DE8C == 6) {
+    if (D_0032B390.Roster.Unknown320 == 6) {
         SetControl(BXrand() % 100);
     } else {
         if (ReplayMode()) {
@@ -2060,7 +2060,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
         return;
     }
-    if (D_0032DE88 == 4 && sound == 0x7A) {
+    if (D_0032B390.Roster.Unknown31C == 4 && sound == 0x7A) {
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
@@ -3088,7 +3088,7 @@ void cBXAudio::func_0021B828()
     D_0034308C = 0;
     if (!ReplayMode() && airTime > 1.5f) {
         int lowest = 0x10;
-        if (D_0032DE88 == 7) {
+        if (D_0032B390.Roster.Unknown31C == 7) {
             lowest = 0x32;
         }
         cAirPredictor* jump = &rider->AirPredictor;

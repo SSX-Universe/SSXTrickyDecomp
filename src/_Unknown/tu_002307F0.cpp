@@ -118,7 +118,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", GetTrackBit__Fv);
 // Descriptive name: Returns the narrator's speech bit for the current track.
 int GetTrackBit()
 {
-    switch (D_0032DE88) {
+    switch (D_0032B390.Roster.Unknown31C) {
     case 0:
         return 0x10;
     case 1:
@@ -484,7 +484,7 @@ int SayEventResult(cBXAudio* audio)
     if (audio->ReplayMode()) {
         return 0;
     }
-    switch (D_0032DE8C) {
+    switch (D_0032B390.Roster.Unknown320) {
     case 2:
     case 4:
         return SayRaceResult(audio);
@@ -884,7 +884,7 @@ void cBXAudio::SayNewRecord(int seconds)
         const int language = GetSpeechLanguageMask(this);
         int event = 1;
         int which = 1;
-        switch (D_0032DE8C) {
+        switch (D_0032B390.Roster.Unknown320) {
         case 3:
         case 5:
             event |= 0x10;
@@ -2038,7 +2038,7 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                 }
             }
         }
-        if (ShouldSay(this, 0x10) && (D_0032DE8C == 5 || D_0032DE8C == 3)) {
+        if (ShouldSay(this, 0x10) && (D_0032B390.Roster.Unknown320 == 5 || D_0032B390.Roster.Unknown320 == 3)) {
             func_0022F270(1);
         }
     }
@@ -2104,8 +2104,8 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233220__FP8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
 void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value)
 {
-    if (rider && rider->Unknown418 < 0 && D_0032DE8C != 6 && D_0032DE8C != 1 && rider == audio->GetFocusRider(-1) &&
-        !audio->ReplayMode() && ShouldSay(audio, 3)) {
+    if (rider && rider->Unknown418 < 0 && D_0032B390.Roster.Unknown320 != 6 && D_0032B390.Roster.Unknown320 != 1 &&
+        rider == audio->GetFocusRider(-1) && !audio->ReplayMode() && ShouldSay(audio, 3)) {
         int event = 0;
         switch (kind) {
         case 12:
@@ -2169,7 +2169,7 @@ void func_002333E0(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(audio, 4) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !audio->ReplayMode()) {
         func_0022E8C0();
     }
@@ -2182,7 +2182,7 @@ void func_00233448(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(audio, 0x17) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !audio->ReplayMode()) {
         func_0022F0A0();
     }
@@ -2287,7 +2287,7 @@ void cBXAudio::func_002336B8(cBoarder* rider, cBoarder* opponent)
 {
     if (rider->Unknown418 < 0 &&
         !ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0x11) &&
         opponent->Unknown41C == 1) {
         func_0022F128();
@@ -2301,7 +2301,7 @@ void cBXAudio::func_00233740(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         !ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0x12) &&
         rider == GetFocusRider(-1)) {
         func_0022F2F8();
@@ -2322,7 +2322,7 @@ void cBXAudio::func_002337C8(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         !ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0x13) &&
         rider == GetFocusRider(-1) &&
         rider->Unknown5820.Unknown74.Unknown14 < 6) {
@@ -2337,7 +2337,7 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (opponent->Unknown418 < 0 &&
         !audio->ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(audio, 0x14) &&
         rider == audio->GetFocusRider(-1)) {
         int relation = gpAggressionManager->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
@@ -2364,7 +2364,7 @@ void cBXAudio::func_00233950(cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0 &&
         !ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0x15) &&
         !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
         rider == GetFocusRider(-1)) {
@@ -2379,7 +2379,7 @@ void cBXAudio::SayFinishLine(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         !ReplayMode() &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         rider == GetFocusRider(-1) &&
         Unknown6E50 &&
         ShouldSay(this, 0x16)) {
@@ -2459,7 +2459,7 @@ void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(this, 6) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !ReplayMode() &&
         cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88 >= 2 &&
         rider == GetFocusRider(-1)) {
@@ -2488,7 +2488,7 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(audio, 7) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !audio->ReplayMode() &&
         rider == audio->GetFocusRider(-1)) {
         sayEvent2C();
@@ -2520,7 +2520,7 @@ void cBXAudio::SayTurboUse(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(this, 9) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !ReplayMode()) {
         func_0022EE38(1);
     }
@@ -2533,7 +2533,7 @@ void cBXAudio::func_00233E78(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(this, 0xA) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !ReplayMode()) {
         func_0022ECE0(2);
     }
@@ -2563,7 +2563,7 @@ void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         ShouldSay(audio, 0xC) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !audio->ReplayMode()) {
         func_0022EDC8();
     }
@@ -2575,7 +2575,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", SayTimeUp__8cBXAudio);
 void cBXAudio::SayTimeUp()
 {
     if (ShouldSay(this, 0xD) &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         !ReplayMode()) {
         func_0022EE00();
     }
@@ -2615,7 +2615,7 @@ void cBXAudio::func_00234558(cBoarder* rider, int which)
     if (!ReplayMode() &&
         rider->Unknown418 < 0 &&
         rider->Unknown41C == 1 &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0xE)) {
         int parameter = 0;
         switch (which) {
@@ -2639,7 +2639,7 @@ void cBXAudio::func_00234610(cBoarder* rider, int)
     if (!ReplayMode() &&
         rider->Unknown418 < 0 &&
         rider->Unknown41C == 1 &&
-        D_0032DE8C != 6 &&
+        D_0032B390.Roster.Unknown320 != 6 &&
         ShouldSay(this, 0xF)) {
         func_0022F238();
     }

@@ -22,7 +22,6 @@ extern const int D_0037EE40[4]; // the points for each medal, and none
 extern int kFrontEndRiderOrder[12];
 extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
-extern int D_0032E5E8;
 
 int getRaceMedal(int place);
 
@@ -43,7 +42,7 @@ inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
 {
     addPrizes(before, after, medal);
     if (gNumPrizes) {
-        D_0032E5E8 = 1;
+        D_0032B390.Unknown3258 = 1;
     }
 }
 

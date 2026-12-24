@@ -29,7 +29,6 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 
-extern int D_0032DE88; // the current track number
 extern int D_0031D498[];
 int bxStringHash(char* name);
 void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights); // draws it
@@ -3306,7 +3305,7 @@ void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Unknown730->VideoStreamMan;
     char path[0x40];
-    int track = clampTrack(D_0032DE88, 0, 12);
+    int track = clampTrack(D_0032B390.Roster.Unknown31C, 0, 12);
     switch (track) {
     case 0:
         strcpy(path, "data/video/jgari");

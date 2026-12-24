@@ -1395,7 +1395,7 @@ void cAIUnknown5820::addTrick(const tTrickNameDef* trick, int arg)
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
-        if (arg && D_0032DE8C != 6) {
+        if (arg && D_0032B390.Roster.Unknown320 != 6) {
             func_002333E0(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());

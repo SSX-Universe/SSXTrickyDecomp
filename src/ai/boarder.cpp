@@ -1961,7 +1961,7 @@ void cBoarder::doFinishEvent()
 {
     if (Unknown418 < 0) {
         Unknown418 = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08 * 100.0f;
-        if ((D_0032DE8C == 3 || D_0032DE8C == 5) && Unknown418 == 0) {
+        if ((D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) && Unknown418 == 0) {
             Unknown5820.Unknown0C = 1;
         }
         if (Unknown38 >= 0) {
@@ -2044,7 +2044,7 @@ INCLUDE_ASM("ai/boarder", flagEventAddPoints__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventAddPoints(int points)
 {
-    switch (D_0032DE8C) {
+    switch (D_0032B390.Roster.Unknown320) {
     case 3:
     case 5:
         flagEventBoostPowerUp(Unknown5820.evAddPoints(points));
@@ -2057,7 +2057,7 @@ INCLUDE_ASM("ai/boarder", flagEventTrickMultiplier__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTrickMultiplier(float value)
 {
-    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         if (Unknown424 == 1 || Unknown424 == 3) {
             Unknown5820.evCollectMultiplier(value);
         }
@@ -2072,7 +2072,7 @@ INCLUDE_ASM("ai/boarder", flagEventPathCheckpoint__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventPathCheckpoint(int amount)
 {
-    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         if (Unknown418 >= 0) {
             debug_printf("Check Point past finish\n");
             return;
@@ -2087,7 +2087,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         float value = amount;
         Unknown5820.func_00155C60(1, value);
         cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08 += value;
-    } else if (D_0032DE8C == 2 || D_0032DE8C == 4) {
+    } else if (D_0032B390.Roster.Unknown320 == 2 || D_0032B390.Roster.Unknown320 == 4) {
         int points = getLead();
         Unknown5820.func_00155C60(0, points);
     }
@@ -2099,7 +2099,7 @@ INCLUDE_ASM("ai/boarder", flagEventTimeBonus__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTimeBonus(float value)
 {
-    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         Unknown5820.addTimeBonus(value);
         cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08 += value;
     }
@@ -2128,7 +2128,7 @@ INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E958(float value)
 {
-    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         flagEventBoostPowerUp(value);
     }
 }
@@ -2138,7 +2138,7 @@ INCLUDE_ASM("ai/boarder", func_0011E988__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E988()
 {
-    Unknown5820.evWipeout(D_0032DE8C == 0);
+    Unknown5820.evWipeout(D_0032B390.Roster.Unknown320 == 0);
 }
 #endif
 

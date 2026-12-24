@@ -67,8 +67,8 @@ void renderPatches(cObjUnknown346488* obj)
     camera.Vector.W = farLevel;
 
     graphics->func_001E9068();
-    if (D_0032DE8C != 3) {
-        skip = D_0032DE8C != 5;
+    if (D_0032B390.Roster.Unknown320 != 3) {
+        skip = D_0032B390.Roster.Unknown320 != 5;
     }
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {

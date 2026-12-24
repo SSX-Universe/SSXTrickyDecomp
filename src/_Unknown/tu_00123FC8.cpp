@@ -18,7 +18,6 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
-extern tAIUnknownRoster D_0032DB6C;
 extern const float D_00368540[5];
 
 #ifdef SKIP_ASM
@@ -146,7 +145,7 @@ void cBoarder::checkOpponentCollisions()
                 mass = getMass();
                 otherMass = other->getMass();
                 normal = !(other->Position - Position);
-                if (!D_0032DB6C.Unknown320) {
+                if (!D_0032B390.Roster.getMode()) {
                     impulse = 250.59537f;
                 }
                 t4Vector push = 6.6016498f * normal;
@@ -205,7 +204,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
         hardness = 0.0f;
     }
     float limit = 733.9661f;
-    if (!D_0032DE8C) {
+    if (!D_0032B390.Roster.Unknown320) {
         limit = 530.50287f;
     }
     if (limit < hardness || Unknown424 == 3) {

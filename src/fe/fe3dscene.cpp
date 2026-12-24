@@ -32,7 +32,6 @@
 #include "video/videostreamman.h"
 #include "render/unknown337fe8.h"
 
-extern float D_00337FF8;
 
 void func_001CE278(tLightMats* mats);
 
@@ -44,7 +43,6 @@ extern const tBlockPoolDesc D_003A8D78[4];
 void freeCourse(cObjUnknown346488* object, int flag);
 #endif
 
-extern int D_0032E5F0;
 
 void func_00261B38(void* module, int a, int b, int c);
 void signalInstance(cFE3DThing* thing, int index, float value);
@@ -1217,7 +1215,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00265AF8__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::func_00265AF8()
 {
-    return (D_0032E5F0 & 3) == 0;
+    return (D_0032B390.Unknown3260 & 3) == 0;
 }
 #endif
 

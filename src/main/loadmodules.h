@@ -167,7 +167,6 @@ inline int getPrizes(const tAIUnknown335400*& prizes)
 }
 
 float fCos(float angle); // a sine or cosine, as fSin is
-extern int D_0032CA50;
 
 // The text ids of the two-player screen (0xE81 to 0xE84, set each time).
 // Descriptive name: The text ids of the two-player loading screen.

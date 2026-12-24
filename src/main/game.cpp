@@ -40,12 +40,6 @@ extern int kUpdateBuckets[11];
 extern int D_00337CA0[3];
 extern int D_00337CB0[1];
 
-extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
-extern int D_0032CA18; // D_0032B390.Options.Unknown1680
-extern float D_00337FF8; // D_00337FE8.Unknown10
-extern int D_0032E5EC; // D_0032B390.Slots
-extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
-extern int D_0032CA3C;
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
@@ -468,9 +462,9 @@ void cGame::createViews()
     for (int i = 0; i < Unknown298; i++) {
         Views[i].Unknown10 = new ("Camera", 0x80000000) cBxCamera;
         if (i == 0) {
-            Views[0].Unknown10->setView(D_0032CA38);
+            Views[0].Unknown10->setView(D_0032B390.Options.Unknown16A0[0]);
         } else if (i == 1) {
-            Views[1].Unknown10->setView(D_0032CA3C);
+            Views[1].Unknown10->setView(D_0032B390.Options.Unknown16A0[1]);
         }
         func_001782A8(CamControl, Views[i].Unknown10);
         if (i < Unknown1C->getNumPlayers()) {
@@ -561,7 +555,7 @@ INCLUDE_ASM("main/game", getLeader__5cGame);
 int cGame::getLeader()
 {
     int leader = -1;
-    if (D_0032DE8C == 5 || D_0032DE8C == 3) {
+    if (D_0032B390.Roster.Unknown320 == 5 || D_0032B390.Roster.Unknown320 == 3) {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
             float score = func_00181D40(i)->Unknown14->Unknown5820.Unknown74.Unknown7C;
@@ -677,7 +671,7 @@ void cGame::gainFocus()
     gWorldTriggerManager->Reset();
     gpBXAudio->func_002116D8();
     if (Unknown40 && Unknown40->Loaded) {
-        Unknown38->setPad(D_0032E5EC);
+        Unknown38->setPad(D_0032B390.Unknown325C);
         Unknown38->showOverlay(9, -1);
         Unknown38->getReplayOverlay()->setState(1);
     }
@@ -896,7 +890,7 @@ INCLUDE_ASM("main/game", func_001818C0__Fv);
 void func_001818C0()
 {
     cAppMan::TheAppMan->Unknown724->IdentityView();
-    D_00337FF8 = 0.002f;
+    D_00337FE8.Unknown10 = 0.002f;
 }
 #endif
 

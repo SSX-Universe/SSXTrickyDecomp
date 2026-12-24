@@ -33,7 +33,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern tAIUnknownRoster D_0032DB6C;
 int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
 void func_002606F8(cAIUnknownRefMan* man, const char* name);
 void func_00260898(cAIUnknownRefMan* man, const char* name);
@@ -591,7 +590,7 @@ void func_0025FED0(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032DB6C.Unknown320 == 3 || D_0032DB6C.Unknown320 == 5) {
+            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
@@ -648,7 +647,7 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032DB6C.Unknown320 == 3 || D_0032DB6C.Unknown320 == 5) {
+            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
