@@ -134,7 +134,7 @@ void cRenderOptionsMenu::onChange(cMenuItem* item)
         cAppMan::TheAppMan->Game->IsSnowing = SnowFall;
         break;
     case kRenderItem_SplitScreen:
-        cAppMan::TheAppMan->Game->Unknown29C = SplitScreen;
+        cAppMan::TheAppMan->Game->SideBySide = SplitScreen;
         divideScreen(cAppMan::TheAppMan->Game);
         break;
     case kRenderItem_Brightness:
@@ -253,7 +253,7 @@ INCLUDE_ASM("util/debugmenu", onChange__16cGameOptionsMenuP9cMenuItem);
 void cGameOptionsMenu::onChange(cMenuItem* item)
 {
     if (item->ID == kGameItem_AIPaused) {
-        cAppMan::TheAppMan->Game->Unknown48 = AIPaused;
+        cAppMan::TheAppMan->Game->AIPaused = AIPaused;
     }
 }
 #endif
@@ -300,7 +300,7 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
         gGameData.HasQuit = 1;
         gGameData.applyOptions();
         gGameData.NextScreen = NEXT_FRONT_END;
-        cAppMan::TheAppMan->Game->Unknown54 = 1;
+        cAppMan::TheAppMan->Game->IsLeaving = 1;
         gGameData.clearAllNew();
         return MIR_PopMenu;
     case kDebugItem_Restart:
@@ -330,7 +330,7 @@ INCLUDE_ASM("util/debugmenu", onLoseFocus__10cDebugMenu);
 #ifdef SKIP_ASM
 void cDebugMenu::onLoseFocus()
 {
-    if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Game->Unknown54) {
+    if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Game->IsLeaving) {
         bxLogPrint("Resume\n");
         gpBXAudio->ResumeAudio();
     }

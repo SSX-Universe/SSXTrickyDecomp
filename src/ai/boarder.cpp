@@ -89,9 +89,9 @@ INCLUDE_ASM("ai/boarder", func_00116A88__8cBoarderi);
 void cBoarder::func_00116A88(int flag)
 {
     if (flag) {
-        Model.func_00123060(0x50910, 0x1388);
+        Model.createBanks(0x50910, 0x1388);
     } else {
-        Model.func_00123060(0x927C0, 0x4E20);
+        Model.createBanks(0x927C0, 0x4E20);
     }
 }
 #endif
@@ -210,7 +210,7 @@ void cBoarder::initAlways()
     RiderMetrix.evReset();
     RiderMetrix.reset();
     RailslideMode = kRSM_None;
-    RiderMetrix.setUnknown24C(this);
+    RiderMetrix.setRider(this);
 }
 #endif
 
@@ -1260,7 +1260,7 @@ INCLUDE_ASM("ai/boarder", flagEventBoostPowerUp__8cBoarderf);
 void cBoarder::flagEventBoostPowerUp(float value)
 {
     float amount = value * (Entry->Stats[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
-    func_00122D88(amount);
+    setTrickScore(amount);
     if (BoostPowerBar < 0.85f && BoostPowerBar + amount >= 1.0f) {
         gpBXAudio->StartTurboUseCheck(this);
     }
@@ -1712,7 +1712,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         setMotionState(MS_Air);
         setControlState(CS_NaturalAir);
         RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
-        AirPredictor.func_00123B10();
+        AirPredictor.startLaunchIntoAir();
         Unknown1E8 = 3;
     } else {
         updateGround();
@@ -1829,7 +1829,7 @@ static inline int clamp(int x, int low, int high)
 }
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
-// cAIWorld::requestCellsAround has the first in line too.
+// cAIWorld::requestGroupsAround has the first in line too.
 static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
     x = clamp(x, 0, man.Table->TGroupWidth - 1);
@@ -1923,8 +1923,8 @@ void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
     Unknown5AE0->Hit = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
-    func_00122D90(2);
-    func_00122D80(~wipeOut.Reflect);
+    beginHighlight(kHighlight_Wipeout);
+    setWipeoutScore(~wipeOut.Reflect);
     tricks->CurTrickAirTicks = -1;
 }
 #endif
@@ -1963,7 +1963,7 @@ void cBoarder::doFinishEvent()
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
         if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
             FinishTime == 0) {
-            RiderMetrix.Unknown0C = 1;
+            RiderMetrix.ScoreIsZero = 1;
         }
         if (ViewIndex >= 0) {
             cGame* game = cAppMan::TheAppMan->Game;
@@ -2087,11 +2087,11 @@ void cBoarder::flagEventPathCheckpoint(int amount)
             }
         }
         float value = amount;
-        RiderMetrix.func_00155C60(1, value);
+        RiderMetrix.evCheckpoint(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
-        RiderMetrix.func_00155C60(0, points);
+        RiderMetrix.evCheckpoint(0, points);
     }
     gpBXAudio->SayCheckpoint(this);
 }
@@ -2733,17 +2733,17 @@ INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D68__8cBoarder);
+INCLUDE_ASM("ai/boarder", clearHighlights__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", endHighlight__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D78__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D80__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setWipeoutScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D88__8cBoarderf);
+INCLUDE_ASM("ai/boarder", setTrickScore__8cBoarderf);
 
-INCLUDE_ASM("ai/boarder", func_00122D90__8cBoarderi);
+INCLUDE_ASM("ai/boarder", beginHighlight__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
 
@@ -2799,7 +2799,7 @@ INCLUDE_RODATA("ai/boarder", D_00367C60);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
-INCLUDE_ASM("ai/boarder", func_00123060__13cBoarderModelii);
+INCLUDE_ASM("ai/boarder", createBanks__13cBoarderModelii);
 
 INCLUDE_ASM("ai/boarder", setBox__14cBroadPhaseBoxP6t4vect);
 

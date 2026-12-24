@@ -2,71 +2,73 @@
 
 #include "spch_internal.h"
 
+// The sentences that have been chosen and are to be played, all of one channel. Descriptive names.
+#define MAXCHOSENSAMPLES 48
+#define MAXCHOSENSENTENCES 8
+
 struct ChoiceEntry {
-    short a, b, c, d;
+    short bank, row, sample, Unknown06;
 };
 
 struct ChoiceRecord {
-    int w0;
-    VoxSentence* w4;
-    unsigned char b8;
-    char b9, UnknownA, bB;
-    int data[20];
+    int event; // a VoxEvent
+    VoxSentence* sentence;
+    unsigned char index; // the sentence's number
+    char used, Unknown0A, Unknown0B;
+    int data[SPCH_MAXPARMS];
 };
 
 struct ChoiceState {
-    int key;
-    int value;
-    int w8;
-    ChoiceEntry entries[48];
-    ChoiceRecord records[8];
+    int channel; // -1 for none
+    int count;   // of the records
+    int numentries;
+    ChoiceEntry entries[MAXCHOSENSAMPLES];
+    ChoiceRecord records[MAXCHOSENSENTENCES];
 };
 
 #ifdef SKIP_ASM
-struct UnkSlotRef {
-    short slot;
-    short sub;
+struct BankRef {
+    short bank;
+    short row;
 };
 
 extern int multiple[8];
-// Descriptive name: SSX 3 (descriptive): gChosenKey at 0x00450700.
+// Descriptive name.
 extern ChoiceState gChosenKey;
 
 inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
 {
     int result = 0;
 
-    if (q->used < 100) {
+    if (q->used < SPCH_MAXPICKS) {
         result = 1;
-        q->buf[q->used] = value;
+        q->picks[q->used] = value;
         q->used++;
     }
     return result;
 }
 
 // The context data after an event's sentence offsets and rules.
-// Descriptive name: contextData (SSX 3 has the same helper).
-inline char* contextData(UnkEventRec* rec)
+inline char* contextData(VoxEvent* rec)
 {
-    return reinterpret_cast<char*>(eventRules(rec)) + ((rec->extra * 3 + 3) & ~3);
+    return reinterpret_cast<char*>(eventRules(rec)) + ((rec->numrules * 3 + 3) & ~3);
 }
 
 // Descriptive name: a sentence of an event.
-inline VoxSentence* sentenceAt(UnkEventRec* rec, int i)
+inline VoxSentence* sentenceAt(VoxEvent* rec, int i)
 {
     return reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[i] * 4);
 }
 
 // One bit per event value that fits what the event's context data asks for.
-// Descriptive name: validParmsMask (SSX 3 has the same helper).
-inline int validParmsMask(UnkEventRec* rec, int* data)
+inline int validParmsMask(VoxEvent* rec, int* data)
 {
     unsigned int word = *reinterpret_cast<unsigned int*>(contextData(rec));
     unsigned short bit = 1;
     unsigned short bits = 0;
 
-    for (int i = 0; i < 20; i++) {
-        if (func_002BDDF0(word, data[i + 1], i)) {
+    for (int i = 0; i < SPCH_MAXPARMS; i++) {
+        if (iSPCH_ParmFitsContext(word, data[i + 1], i)) {
             bits |= bit;
         }
         bit <<= 1;
@@ -80,7 +82,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_MatchSample);
 int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* values)
 {
     int ok = 1;
-    int n = phrase->count;
+    int n = phrase->numparms;
 
     if (n >= 5) {
         ok = 0;
@@ -91,10 +93,10 @@ int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* v
             ok = 0;
             if (id < 32) {
                 unsigned int bit = 1 << id;
-                unsigned int value = phrase->ids[i];
+                unsigned int value = phrase->parms[i];
 
                 if (bit & phrase->mask[i]) {
-                    if (value == 0 || value == 0xFF || value == 0xFE) {
+                    if (value == PHRASEPARM_ANY || value == PHRASEPARM_POSTED || value == PHRASEPARM_POST) {
                         ok = 1;
                     } else if (bit & values[value]) {
                         ok = 1;
@@ -114,38 +116,38 @@ int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* v
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetPhraseBank);
 #ifdef SKIP_ASM
-int iSPCH_GetPhraseBank(PhraseKey* key, unsigned int* table, UnkSlotRef* out)
+int iSPCH_GetPhraseBank(PhraseKey* key, unsigned int* table, BankRef* out)
 {
-    unsigned int sel = key->b2;
-    unsigned int mode = key->b3;
+    unsigned int sel = key->parm;
+    unsigned int mode = key->lookup;
     unsigned int id = key->id;
-    int slot;
+    int bank;
     int none = -1;
 
-    out->sub = none;
-    out->slot = none;
+    out->row = none;
+    out->bank = none;
     switch (mode) {
-    case 0:
-        out->slot = iSPCH_FindBank(id);
+    case PHRASEBANK_ANY:
+        out->bank = iSPCH_FindBank(id);
         break;
-    case 1:
-        if (sel >= 20) {
-            out->slot = none;
+    case PHRASEBANK_SUBBANK:
+        if (sel >= SPCH_MAXPARMS) {
+            out->bank = none;
         } else {
-            out->slot = iSPCH_FindSubBank(id, *reinterpret_cast<unsigned short*>(&table[sel]));
+            out->bank = iSPCH_FindSubBank(id, *reinterpret_cast<unsigned short*>(&table[sel]));
         }
         break;
-    case 2:
-        slot = iSPCH_FindBank(id);
-        if (iSPCH_TestSubBankBounds(slot, table[sel])) {
-            out->sub = *reinterpret_cast<unsigned short*>(&table[sel]);
+    case PHRASEBANK_ROW:
+        bank = iSPCH_FindBank(id);
+        if (iSPCH_TestSubBankBounds(bank, table[sel])) {
+            out->row = *reinterpret_cast<unsigned short*>(&table[sel]);
         } else {
-            slot = -1;
+            bank = -1;
         }
-        out->slot = slot;
+        out->bank = bank;
         break;
     }
-    if (out->slot <= -1) {
+    if (out->bank <= -1) {
         return 0;
     }
     return 1;
@@ -156,7 +158,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ClearCycleBit);
 #ifdef SKIP_ASM
 void iSPCH_ClearCycleBit(VOXBANKHDR* bank, int bit)
 {
-    unsigned char* data = slotData(bank);
+    unsigned char* data = bankData(bank);
     data += (bit / 8 + 1);
     *data &= ~(1 << (bit % 8));
 }
@@ -184,8 +186,8 @@ int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample
         unsigned char* data;
 
         sample += bank->width * row;
-        data = slotData(bank);
-        if (bank->flags & 0x80) {
+        data = bankData(bank);
+        if (bank->flags & VOXBANK_CYCLED) {
             skip = (bank->width + 7) / 8 + 1;
         }
         unsigned char* matrix = data + skip;
@@ -207,8 +209,8 @@ int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample)
     if (bank->width < sample) {
         result = 0;
     } else if (pick->row == -1 || (result = iSPCH_CheckTemplateSample(pick, bank, sample)) != 0) {
-        if (bank->flags & 0x80) {
-            result = iSPCH_TestBit(slotData(bank) + 1, sample);
+        if (bank->flags & VOXBANK_CYCLED) {
+            result = iSPCH_TestBit(bankData(bank) + 1, sample);
         }
     }
     return result;
@@ -223,7 +225,7 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, PhrasePickInfo* pick, VoxPhrase* ph
     int count = 0;
     int bestTime = 0;
     int best = -1;
-    int id = pick->id;
+    int id = pick->bank;
     VOXBANKHDR* bank = gVoxBanks[id];
     int width = bank->width;
 
@@ -253,12 +255,13 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, PhrasePickInfo* pick, VoxPhrase* ph
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConvertTime);
 #ifdef SKIP_ASM
-int iSPCH_ConvertTime(int a)
+// The time that size bytes of samples take, in 1/100 s.
+int iSPCH_ConvertTime(int size)
 {
     int result = 0;
 
     if (gDataRate != 0) {
-        result = a * 100 / gDataRate;
+        result = size * 100 / gDataRate;
     }
     return result;
 }
@@ -269,12 +272,12 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceLength);
 int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 {
     int total = 0;
-    int n = sentence->b3 >> 2;
+    int n = NUMPHRASES(sentence);
 
     for (int i = 0; i < n; i++) {
         SampleRequest sample;
-        int picked = q->buf[q->entries[i].sel];
-        VOXBANKHDR* bank = gVoxBanks[q->entries[i].id];
+        int picked = q->picks[q->entries[i].sel];
+        VOXBANKHDR* bank = gVoxBanks[q->entries[i].bank];
 
         if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
             total += sample.length;
@@ -286,19 +289,19 @@ int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
 #ifdef SKIP_ASM
-int iSPCH_DecodeWeight(unsigned char a)
+int iSPCH_DecodeWeight(unsigned char weight)
 {
-    return (a & 0x1F) * multiple[a >> 5];
+    return (weight & 0x1F) * multiple[weight >> 5];
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_OrderSentences);
 #ifdef SKIP_ASM
 // A weighted random order of an event's sentences; those without weight come last.
-void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order)
+void iSPCH_OrderSentences(VoxEvent* rec, unsigned char* order)
 {
     int weights[100];
-    int n = rec->count;
+    int n = rec->numsentences;
     int total = 0;
     unsigned char* sentence;
     int k;
@@ -336,13 +339,14 @@ void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_RepeatEvent);
 #ifdef SKIP_ASM
-int iSPCH_RepeatEvent(UnkEventRec* rec, int channel)
+// Whether an event may be played, or has already been repeated as often as it may.
+int iSPCH_RepeatEvent(VoxEvent* rec, int channel)
 {
     int result = 1;
 
     if (rec->id == gVoxInGame[channel].id) {
-        int need = rec->need;
-        if (need > 0 && gVoxInGame[channel].value >= need) {
+        int need = rec->maxrepeats;
+        if (need > 0 && gVoxInGame[channel].repeats >= need) {
             result = 0;
         }
     }
@@ -352,31 +356,32 @@ int iSPCH_RepeatEvent(UnkEventRec* rec, int channel)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ShortRuleStatus);
 #ifdef SKIP_ASM
-int iSPCH_ShortRuleStatus(VoxSentence* r, int kind)
+// Whether a sentence may be used with a filter setting.
+int iSPCH_ShortRuleStatus(VoxSentence* sentence, int filter)
 {
-    int mode = r->b3 & 3;
+    int use = sentence->countAndUse & SENTENCEUSE_MASK;
     int result = 0;
 
-    if (mode == 1 && kind == 2) {
+    if (use == SENTENCEUSE_SHORT && filter == SPCHFILTER_SHORT) {
         result = 1;
-    } else if (mode == 2 && kind != 2) {
+    } else if (use == SENTENCEUSE_NOTSHORT && filter != SPCHFILTER_SHORT) {
         result = 1;
-    } else if (mode == 0) {
+    } else if (use == SENTENCEUSE_ALWAYS) {
         result = 1;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BCFD8);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetBankParm);
 #ifdef SKIP_ASM
 // The parameter a bank ties one of its sample columns to, or -1.
-int func_002BCFD8(int index, int column)
+int iSPCH_GetBankParm(int index, int column)
 {
     VOXBANKHDR* bank = gVoxBanks[index];
     int result = -1;
-    unsigned char* parms = bank->rows + bank->width * ((bank->flags & 0xF) + 2);
-    int n = (bank->flags & 0x70) >> 4;
+    unsigned char* parms = bank->rows + bank->width * ((bank->flags & VOXBANK_NUMPARMS) + 2);
+    int n = (bank->flags & VOXBANK_NUMTIEDPARMS) >> 4;
 
     for (int i = 0; i < n; i++) {
         unsigned int parm = parms[i * 2 + 1] | (parms[i * 2] << 8);
@@ -392,29 +397,28 @@ int func_002BCFD8(int index, int column)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
 #ifdef SKIP_ASM
-// 84.6%, see doc/problematic_functions.md
 // Lists the candidate samples of every phrase of a sentence; 1 when each phrase has some.
 int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* values, int settings,
                              int missed, int mode)
 {
     int result = 1;
-    int n = sentence->b3 >> 2;
+    int n = NUMPHRASES(sentence);
 
-    if (n > 12) {
+    if (n > SPCH_MAXPHRASES) {
         result = 0;
     } else if (!iSPCH_ShortRuleStatus(sentence, mode)) {
         result = 0;
     } else if (!iSPCH_TestRuleBits(settings, missed, &sentence->rule)) {
         result = 0;
     } else {
-        q->b60 = n;
+        q->numphrases = n;
         for (int i = 0; i < n; i++) {
             PhrasePickInfo* pick = &q->entries[i];
 
             pick->start = q->used;
-            VoxPhrase* phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->hdr[i] * 4);
+            VoxPhrase* phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->phrases[i] * 4);
             if (!iSPCH_GetPhraseBank(&phrase->key, reinterpret_cast<unsigned int*>(values),
-                                     reinterpret_cast<UnkSlotRef*>(pick))) {
+                                     reinterpret_cast<BankRef*>(pick))) {
                 result = 0;
                 break;
             }
@@ -430,9 +434,9 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* va
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BD198);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ShufflePicks);
 #ifdef SKIP_ASM
-void func_002BD198(unsigned char* order, int count)
+void iSPCH_ShufflePicks(unsigned char* order, int count)
 {
     for (int i = 0; i < count / 2; i++) {
         int j = iSPCH_Rand(count, count);
@@ -447,16 +451,16 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_RandomizeSentencePicks);
 #ifdef SKIP_ASM
 void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* q)
 {
-    int n = sentence->b3 >> 2;
+    int n = NUMPHRASES(sentence);
 
     for (int i = 0; i < n; i++) {
         PhrasePickInfo* pick = &q->entries[i];
         unsigned int count = pick->count;
-        unsigned char* picks = &q->buf[pick->start];
+        unsigned char* picks = &q->picks[pick->start];
         int half = count / 2;
 
         for (int j = 0; j < half; j++) {
-            int k = iSPCH_Rand(count, pick->id);
+            int k = iSPCH_Rand(count, pick->bank);
             unsigned char tmp = picks[j];
 
             picks[j] = picks[k];
@@ -468,11 +472,12 @@ void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* q)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_IterateChoice);
 #ifdef SKIP_ASM
-int iSPCH_IterateChoice(VoxSentence* r, PhrasePickInfo* entries)
+// Goes on to the next combination of samples. Returns 1 after the last one.
+int iSPCH_IterateChoice(VoxSentence* sentence, PhrasePickInfo* entries)
 {
     int wrapped = 0;
     int stop = 0;
-    int k = (r->b3 >> 2) - 1;
+    int k = NUMPHRASES(sentence) - 1;
     PhrasePickInfo* e = &entries[k];
     int t = e->count;
     int end = e->start + t;
@@ -501,7 +506,7 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, 
 {
     int ok = 0;
     int done = 0;
-    int n = sentence->b3 >> 2;
+    int n = NUMPHRASES(sentence);
 
     for (int i = 0; i < n; i++) {
         q->entries[i].sel = q->entries[i].start;
@@ -520,25 +525,24 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, 
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PickPhraseSample);
 #ifdef SKIP_ASM
-// Picks one of a phrase's samples: any one, storing a parameter for later phrases (0xFE), or one that matches a
-// stored parameter (0xFF).
+// Picks one of a phrase's samples: any one, storing a parameter for later phrases, or one that matches a stored
+// parameter.
 int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInfo* pick)
 {
     int ok = 0;
-    VOXBANKHDR* bank = gVoxBanks[pick->id];
-    int n = phrase->count;
+    VOXBANKHDR* bank = gVoxBanks[pick->bank];
+    int n = phrase->numparms;
     int bound = 0;
 
     for (int i = 0; i < n && !ok; i++) {
         SampleRequest sample;
         int bit;
 
-        if (phrase->ids[i] == 0xFE) {
+        if (phrase->parms[i] == PHRASEPARM_POST) {
             bound = 1;
-            // One variable for the index and the sample it finds, as retail's register use suggests; two give 99.3%.
-            int picked = pick->sel = pick->start + iSPCH_Rand(pick->count, pick->id);
-            picked = q->buf[picked];
-            int parm = func_002BCFD8(pick->id, i);
+            int picked = pick->sel = pick->start + iSPCH_Rand(pick->count, pick->bank);
+            picked = q->picks[picked];
+            int parm = iSPCH_GetBankParm(pick->bank, i);
             if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
                 bit = sample.ids[i];
                 if (bit == 0xFF) {
@@ -546,21 +550,21 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
                 } else {
                     bit = 1 << bit;
                 }
-                func_002BC750(parm, bit);
+                iSPCH_PostParm(parm, bit);
             }
             ok = 1;
-        } else if (phrase->ids[i] == 0xFF) {
+        } else if (phrase->parms[i] == PHRASEPARM_POSTED) {
             bound = 1;
-            int mask = func_002BC768(func_002BCFD8(pick->id, i));
+            int mask = iSPCH_GetPostedParm(iSPCH_GetBankParm(pick->bank, i));
             int count = pick->count;
-            if (count > 100) {
+            if (count > SPCH_MAXPICKS) {
                 count = 0;
             }
-            func_002BD198(&q->buf[pick->start], count);
+            iSPCH_ShufflePicks(&q->picks[pick->start], count);
             for (int j = 0; j < count; j++) {
                 unsigned char sel = pick->start + j;
 
-                if (iSPCH_GetSampleSizeData(bank, q->buf[sel], &sample)) {
+                if (iSPCH_GetSampleSizeData(bank, q->picks[sel], &sample)) {
                     bit = sample.ids[i];
                     if (bit == 0xFF) {
                         bit = 0;
@@ -577,7 +581,7 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
     }
     if (!ok && !bound) {
         ok = 1;
-        pick->sel = pick->start + iSPCH_Rand(pick->count, pick->id);
+        pick->sel = pick->start + iSPCH_Rand(pick->count, pick->bank);
     }
     return ok;
 }
@@ -585,17 +589,17 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceMakeChoice);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// Picks a sample for each phrase of a sentence.
 int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mode, int limit)
 {
     int result;
 
-    func_002BC788();
-    if (mode == 1) {
+    iSPCH_ClearPostedParm();
+    if (mode == SPCHFILTER_LIMIT) {
         iSPCH_RandomizeSentencePicks(sentence, q);
         result = iSPCH_ChooseSentenceIteratively(sentence, q, limit);
     } else {
-        int n = sentence->b3 >> 2;
+        int n = NUMPHRASES(sentence);
 
         result = 1;
         for (int i = 0; i < n; i++) {
@@ -604,7 +608,7 @@ int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mod
                 return result;
             }
             if (!iSPCH_PickPhraseSample(
-                    q, reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->hdr[i] * 4),
+                    q, reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->phrases[i] * 4),
                     &q->entries[i])) {
                 result = 0;
                 return result;
@@ -619,17 +623,17 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConstantRuleSet);
 #ifdef SKIP_ASM
 void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentence, int first)
 {
-    int dat;
+    int datId;
     int n;
     int i;
 
     if (gCallbacks.setRule == 0) {
         return;
     }
-    iSPCH_GetDatID(key, &dat);
-    n = sentence->b3 >> 2;
+    iSPCH_GetDatID(key, &datId);
+    n = NUMPHRASES(sentence);
     for (i = 0; i < n; i++) {
-        unsigned char* rules = reinterpret_cast<unsigned char*>(sentence) + sentence->hdr[i] * 4 + 0xC;
+        unsigned char* rules = reinterpret_cast<unsigned char*>(sentence) + sentence->phrases[i] * 4 + 0xC; // VoxPhrase::rules
         int j;
 
         for (j = 0; j < 4; j++) {
@@ -638,11 +642,11 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
 
             if (rule != 0xFF) {
                 int id = iSPCH_GetRuleID(table, rule);
-                int picked = static_cast<unsigned short>(gChosenKey.entries[i + first].c);
+                int picked = static_cast<unsigned short>(gChosenKey.entries[i + first].sample);
 
-                if (iSPCH_GetSampleSizeData(gVoxBanks[gChosenKey.entries[i + first].a], picked, &sample)) {
+                if (iSPCH_GetSampleSizeData(gVoxBanks[gChosenKey.entries[i + first].bank], picked, &sample)) {
                     long value = 1 << sample.ids[j];
-                    gCallbacks.setRule(key, id, static_cast<int>(value), dat);
+                    gCallbacks.setRule(key, id, static_cast<int>(value), datId);
                 }
             }
         }
@@ -652,43 +656,43 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_MakeSampleRequests);
 #ifdef SKIP_ASM
-// Hands the chosen samples of a sentence to the game; returns their length in percent of the data rate.
+// Hands the chosen samples of a sentence to the game; returns their length in 1/100 s.
 int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first)
 {
     int total = 0;
     int result = 0;
-    int value = 0;
-    int dat;
+    int channel = 0;
+    int datId;
 
     if (gCallbacks.sample != 0) {
-        iSPCH_GetDatID(key, &dat);
-        func_002BB700(key, &value);
-        int n = sentence->b3 >> 2;
+        iSPCH_GetDatID(key, &datId);
+        iSPCH_FindEventChannel(key, &channel);
+        int n = NUMPHRASES(sentence);
         for (int i = 0; i < n; i++) {
             SampleRequest sample;
             SamplePlayInfo info;
             ChoiceEntry* entry = &gChosenKey.entries[first + i];
-            int id = entry->a;
-            int picked = static_cast<unsigned short>(entry->c);
+            int id = entry->bank;
+            int picked = static_cast<unsigned short>(entry->sample);
             VOXBANKHDR* bank = gVoxBanks[id];
 
-            if ((bank->flags & 0x80) && gClearCycle != 0) {
+            if ((bank->flags & VOXBANK_CYCLED) && gClearCycle != 0) {
                 iSPCH_ClearCycleBit(bank, picked);
             }
             if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
                 int size = bank->end * ((bank->scale + 1) << 8);
                 int pos = sample.start;
 
-                if (entry->b != -1) {
-                    pos = entry->b * size + pos;
+                if (entry->row != -1) {
+                    pos = entry->row * size + pos;
                 }
                 info.pos = pos;
-                info.id = id;
+                info.bank = id;
                 total += sample.length;
                 info.length = sample.length;
                 info.key = *key;
-                info.dat = dat;
-                info.value = value;
+                info.datId = datId;
+                info.channel = channel;
                 info.subId = bank->subId;
                 gCallbacks.sample(&info);
                 iSPCHBank_AddToQueue(bank, picked);
@@ -705,7 +709,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentencePickInfo);
 void iSPCH_InitSentencePickInfo(SentencePickInfo* q)
 {
     q->used = 0;
-    q->b60 = 0;
+    q->numphrases = 0;
 }
 #endif
 
@@ -715,53 +719,54 @@ void iSPCH_InitSentenceChoice(void)
 {
     int i;
 
-    gChosenKey.key = -1;
-    gChosenKey.value = 0;
-    gChosenKey.w8 = 0;
-    for (i = 0; i < 8; i++) {
-        gChosenKey.records[i].w0 = 0;
-        gChosenKey.records[i].w4 = 0;
-        gChosenKey.records[i].b8 = 0;
-        gChosenKey.records[i].b9 = 0;
-        gChosenKey.records[i].bB = 0;
+    gChosenKey.channel = -1;
+    gChosenKey.count = 0;
+    gChosenKey.numentries = 0;
+    for (i = 0; i < MAXCHOSENSENTENCES; i++) {
+        gChosenKey.records[i].event = 0;
+        gChosenKey.records[i].sentence = 0;
+        gChosenKey.records[i].index = 0;
+        gChosenKey.records[i].used = 0;
+        gChosenKey.records[i].Unknown0B = 0;
     }
-    for (i = 0; i < 48; i++) {
-        gChosenKey.entries[i].a = -1;
-        gChosenKey.entries[i].b = -1;
-        gChosenKey.entries[i].c = 0;
-        gChosenKey.entries[i].d = 0;
+    for (i = 0; i < MAXCHOSENSAMPLES; i++) {
+        gChosenKey.entries[i].bank = -1;
+        gChosenKey.entries[i].row = -1;
+        gChosenKey.entries[i].sample = 0;
+        gChosenKey.entries[i].Unknown06 = 0;
     }
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SaveChosenSentence);
 #ifdef SKIP_ASM
-void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence* rec, int b8, int* data)
+// Adds a sentence to the ones to be played, unless they are another channel's.
+void iSPCH_SaveChosenSentence(SentencePickInfo* q, int channel, int event, VoxSentence* sentence, int index, int* data)
 {
     int n;
     int i;
     int m;
     int j;
 
-    if (gChosenKey.key < 0 || gChosenKey.key == key) {
-        n = gChosenKey.value++;
-        if (n < 8) {
-            gChosenKey.key = key;
-            gChosenKey.records[n].w0 = w0;
-            gChosenKey.records[n].w4 = rec;
-            gChosenKey.records[n].b8 = b8;
-            for (i = 0; i < 20; i++) {
+    if (gChosenKey.channel < 0 || gChosenKey.channel == channel) {
+        n = gChosenKey.count++;
+        if (n < MAXCHOSENSENTENCES) {
+            gChosenKey.channel = channel;
+            gChosenKey.records[n].event = event;
+            gChosenKey.records[n].sentence = sentence;
+            gChosenKey.records[n].index = index;
+            for (i = 0; i < SPCH_MAXPARMS; i++) {
                 gChosenKey.records[n].data[i] = data[i];
             }
-            gChosenKey.records[n].b9 = 1;
-            m = rec->b3 >> 2;
-            j = gChosenKey.w8;
+            gChosenKey.records[n].used = 1;
+            m = NUMPHRASES(sentence);
+            j = gChosenKey.numentries;
             for (i = 0; i < m; i++) {
-                gChosenKey.entries[j + i].a = q->entries[i].id;
-                gChosenKey.entries[j + i].b = q->entries[i].row;
-                gChosenKey.entries[j + i].c = q->buf[q->entries[i].sel];
+                gChosenKey.entries[j + i].bank = q->entries[i].bank;
+                gChosenKey.entries[j + i].row = q->entries[i].row;
+                gChosenKey.entries[j + i].sample = q->picks[q->entries[i].sel];
             }
-            gChosenKey.w8 += m;
+            gChosenKey.numentries += m;
         }
     }
 }
@@ -769,12 +774,12 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_OneChosen);
 #ifdef SKIP_ASM
-int iSPCH_OneChosen(int a)
+int iSPCH_OneChosen(int channel)
 {
     int result = 0;
 
-    if (gChosenKey.key == a) {
-        result = gChosenKey.value > 0;
+    if (gChosenKey.channel == channel) {
+        result = gChosenKey.count > 0;
     }
     return result;
 }
@@ -782,28 +787,29 @@ int iSPCH_OneChosen(int a)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PlayChosen);
 #ifdef SKIP_ASM
+// Plays the chosen sentences of a channel. Returns the number of their samples.
 int iSPCH_PlayChosen(int channel)
 {
     int total = 0;
 
     if (iSPCH_OneChosen(channel)) {
-        int n = gChosenKey.value;
+        int n = gChosenKey.count;
 
         for (int i = 0; i < n; i++) {
             EventKey key = *reinterpret_cast<EventKey*>(gChosenKey.records[i].data);
 
-            iSPCH_RuleSet(&key, reinterpret_cast<UnkEventRec*>(gChosenKey.records[i].w0), gChosenKey.records[i].b8,
+            iSPCH_RuleSet(&key, reinterpret_cast<VoxEvent*>(gChosenKey.records[i].event), gChosenKey.records[i].index,
                           gChosenKey.records[i].data);
-            iSPCH_ConstantRuleSet(&key, reinterpret_cast<RuleTable*>(gChosenKey.records[i].w0),
-                                  gChosenKey.records[i].w4, total);
-            iSPCH_MakeSampleRequests(gChosenKey.records[i].w4, &key, total);
-            total += gChosenKey.records[i].w4->b3 >> 2;
+            iSPCH_ConstantRuleSet(&key, reinterpret_cast<RuleTable*>(gChosenKey.records[i].event),
+                                  gChosenKey.records[i].sentence, total);
+            iSPCH_MakeSampleRequests(gChosenKey.records[i].sentence, &key, total);
+            total += NUMPHRASES(gChosenKey.records[i].sentence);
             if (i == 0) {
                 if (key.id == gVoxInGame[channel].id) {
-                    gVoxInGame[channel].value++;
+                    gVoxInGame[channel].repeats++;
                 } else {
                     *reinterpret_cast<EventKey*>(&gVoxInGame[channel]) = key;
-                    gVoxInGame[channel].value = 1;
+                    gVoxInGame[channel].repeats = 1;
                 }
             }
         }
@@ -813,20 +819,21 @@ int iSPCH_PlayChosen(int channel)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BDDF0);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ParmFitsContext);
 #ifdef SKIP_ASM
-int func_002BDDF0(unsigned int word, unsigned int v, int j)
+// Whether a parameter is what the context data asks for, 2 bits for each: 1 for not 0, 2 for not -1.
+int iSPCH_ParmFitsContext(unsigned int context, unsigned int value, int parm)
 {
     int match = 0;
 
-    switch ((word >> (j * 2)) & 3) {
+    switch ((context >> (parm * 2)) & 3) {
     case 1:
-        if (v != 0) {
+        if (value != 0) {
             match = 1;
         }
         break;
     case 2:
-        if (~v != 0) {
+        if (~value != 0) {
             match = 1;
         }
         break;
@@ -837,7 +844,8 @@ int func_002BDDF0(unsigned int word, unsigned int v, int j)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
+// Chooses a sentence for an event: tries them in a random order until one has samples for all of its phrases.
+// Returns 1 if there is one, or -1 if the event has no sentences.
 int iSPCH_ChooseSentence(int* data)
 {
     unsigned char order[100];
@@ -853,31 +861,31 @@ int iSPCH_ChooseSentence(int* data)
     int result = 0;
     int mode;
     int n;
-    UnkEventRec* rec;
+    VoxEvent* rec;
 
     key = *reinterpret_cast<EventKey*>(data);
-    rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
-    if (rec != 0 && func_002BB700(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
+    rec = iSPCH_FindEvent(&key);
+    if (rec != 0 && iSPCH_FindEventChannel(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
         mode = gFilterSetting[channel];
-        if (gVoxEvents.stolen == 1) {
+        if (gVoxEvents.urgent == 1) {
             mode++;
-            if (mode > 2) {
-                mode = 2;
+            if (mode > SPCHFILTER_SHORT) {
+                mode = SPCHFILTER_SHORT;
             }
         }
-        if ((rec->flags & 1) == 0 && mode == 1) {
-            mode = 0;
+        if ((rec->flags & (1 << VOXEVENT_FILTERED)) == 0 && mode == SPCHFILTER_LIMIT) {
+            mode = SPCHFILTER_NONE;
         }
-        if (mode != 0) {
+        if (mode != SPCHFILTER_NONE) {
             filterLength = iSPCH_GetFilterLength(&key);
         }
         settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
         iSPCH_OrderSentences(rec, order);
-        n = rec->count;
+        n = rec->numsentences;
         if (n <= 0) {
             result = -1;
         } else {
-            hasContext = (rec->flags >> 3) & 1;
+            hasContext = (rec->flags >> VOXEVENT_CONTEXT) & 1;
             if (hasContext) {
                 mask = validParmsMask(rec, data);
             }
@@ -919,9 +927,10 @@ int iSPCH_ChooseSentence(int* data)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
+// Chooses a sentence for a queued event. The game may change the event's parameters when there is none.
 int iSPCH_ChooseSingleSentence(int index)
 {
-    int* data = gVoxEvents.voices[index].data;
+    int* data = gVoxEvents.events[index].data;
     int result = iSPCH_ChooseSentence(data);
 
     if (result == 0 && gCallbacks.reparm != 0) {
@@ -950,7 +959,7 @@ void SPCH_SetPreLoadTicks(int value)
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 
-// The largest weight that each range of iSPCH_DecodeWeight's encoding holds (SSX 3 name). Nothing reads it.
+// The largest weight that each range of iSPCH_DecodeWeight's encoding holds. Nothing reads it.
 int gWeightRangeLimit[8] = { 32, 126, 504, 2016, 8064, 32256, 129024, 516096 };
 int multiple[8] = { 1, 4, 16, 64, 256, 1024, 4096, 16384 };
 ChoiceState gChosenKey = { 0 };

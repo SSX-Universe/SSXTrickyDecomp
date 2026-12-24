@@ -1,24 +1,26 @@
 #ifndef REPLAY_REPLAYCACHE_H
 #define REPLAY_REPLAYCACHE_H
 
+#include "common.h"
 #include "ai/boardercmd.h"
 
-#include "common.h"
+enum { kMaxControlCmds = 6553 }; // descriptive name: how many commands a cache has room for
 
 // Written before an input cache's data in a saved replay (SSX 3's tReplayCacheSave).
 struct tReplayCacheSave {
-    /* 0x0 */ int Type;
+    /* 0x0 */ int Type; // kSaveMark_Cache
     /* 0x4 */ int RecordCursor;
 };
 
-// The recorded control commands of one player's replay (SSX 3's cReplayCache in an older layout: the commands
-// are in the object, 0x800C bytes in all, and each has a one-byte run length in a second array).
+// The recorded control commands of one player's replay (SSX 3's name). Each command comes with the
+// number of frames that it lasts. Size 0x800C.
 class cReplayCache {
 public:
     cReplayCache();
     ~cReplayCache();
     void reset();
-    void func_00192750();
+    // Descriptive name: empties the cache.
+    void clear();
     // Puts the playback cursor on the command that covers the given frame.
     bool moveTo(unsigned int ticks);
     // Records or plays back one frame's command, by what the replay is doing.
@@ -29,14 +31,14 @@ public:
     bool addControlCmd(const tControlCmd& cmd);
     // Gives the command that covers the next played frame; false once all of them have been played.
     bool getControlCmd(tControlCmd& cmd);
-    // Reads a saved command cache, moving *d past it.
+    // Reads a saved cache, and moves the pointer past it.
     bool load(char** d);
 
-    /* 0x0000 */ tControlCmd Commands[0x1999];
-    /* 0x6664 */ unsigned char Counts[0x199C]; // how many frames each command lasts
+    /* 0x0000 */ tControlCmd Commands[kMaxControlCmds];
+    /* 0x6664 */ unsigned char Counts[kMaxControlCmds]; // how many frames each command lasts
     /* 0x8000 */ int RecordCursor;
     /* 0x8004 */ int PlaybackCursor;
-    /* 0x8008 */ int PlaybackLeft;
+    /* 0x8008 */ int PlaybackLeft; // for how many more frames the current command lasts
 };
 
 #endif /* REPLAY_REPLAYCACHE_H */

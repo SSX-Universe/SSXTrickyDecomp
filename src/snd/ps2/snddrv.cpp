@@ -1570,7 +1570,7 @@ int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
 
     if (size & 63) {
         size += 64;
-        size &= ~63;
+        size &= 0xFFFFFFC0; // unsigned, as in retail
     }
     do {
         EE_DI();

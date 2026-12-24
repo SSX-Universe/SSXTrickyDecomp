@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/trickname.h"
+#include "input/padcache.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -18,81 +19,80 @@
 #include "string.h"
 #endif
 
-// descriptive name
-struct tTrickInfoEntry {
+// Descriptive names, in all of this file but the class. The text that shows how a trick is done has a character for each
+// button; these are drawn as pictures.
+enum { kNumButtonCharacters = 12, kTrickTextSize = 48 };
+
+struct tTrickPicture {
     /* 0x00 */ char Character;
     /* 0x04 */ float Unknown04;
     /* 0x08 */ int OffsetX;
     /* 0x0C */ int OffsetY;
     /* 0x10 */ int Advance;
-    /* 0x14 */ int RecordIndex;
+    /* 0x14 */ int Picture; // the number of an overlay picture
 };
 
 #ifdef SKIP_ASM
-// Descriptive name: The characters of a trick text that are drawn as pictures, with offsets and width.
-extern tTrickInfoEntry kTrickTextPictures[12]; // the characters that are drawn as pictures
-
+extern tTrickPicture kTrickTextPictures[kNumButtonCharacters];
 #endif
 
-// descriptive name: the character that stands for a button
 struct tButtonCharacter {
-    /* 0x0 */ int Mask;
+    /* 0x0 */ int Mask; // the button's bit
     /* 0x4 */ char Character;
 };
 
 #ifdef SKIP_ASM
-// Descriptive name: The character of the font that draws each button.
-extern tButtonCharacter kButtonCharacters[12];
+extern tButtonCharacter kButtonCharacters[kNumButtonCharacters];
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
 
 INCLUDE_ASM("ai/trickinfo", setTrick__10cTrickInfoP6cInputii);
 #ifdef SKIP_ASM
-void cTrickInfo::setTrick(cInput* input, int arg0, int arg1)
+void cTrickInfo::setTrick(cInput* input, int rider, int trick)
 {
-    Unknown08 = arg0;
-    Unknown0C = arg1;
-    Unknown10 = getWidth(input);
+    Rider = rider;
+    Trick = trick;
+    Width = getWidth(input);
 }
 #endif
 
 INCLUDE_ASM("ai/trickinfo", getTrickKeysText__FP6cInputPcPC10tTrickKeys);
 #ifdef SKIP_ASM
-// Writes how a trick is done, with a character for each button.
-// Descriptive name: writes how a trick is done, with a character for each button.
+// Writes how a trick is done: the spins and flips in degrees, then the grab's buttons, the tweak's, and the same for a second
+// grab.
 void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
 {
     int length = 0;
-    MEM_fill(text, 0, 0x30);
-    int flips = trick->Flips;
+    MEM_fill(text, 0, kTrickTextSize);
+    int spins = trick->Spins;
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->AI->Players[i]->Input == input) {
             if (cAppMan::TheAppMan->Game->AI->Players[i]->Entry->IsGoofy) {
-                flips = -flips;
+                spins = -spins; // left and right are the other way round
             }
             break;
         }
     }
-    if (flips) {
-        if (flips < 0) {
+    if (spins) {
+        if (spins < 0) {
             text[0] = 'a';
-            length = sprintf(text + 1, "%d", -flips * 180) + 1;
+            length = sprintf(text + 1, "%d", -spins * 180) + 1;
         } else {
             text[0] = 'd';
-            length = sprintf(text + 1, "%d", flips * 180) + 1;
+            length = sprintf(text + 1, "%d", spins * 180) + 1;
         }
     }
-    if (trick->Spins) {
-        if (trick->Flips) {
+    if (trick->Flips) {
+        if (trick->Spins) {
             text[length++] = '+';
         }
-        if (trick->Spins < 0) {
+        if (trick->Flips < 0) {
             text[length++] = 'x';
-            length += sprintf(text + length, "%d", -trick->Spins * 360);
+            length += sprintf(text + length, "%d", -trick->Flips * 360);
         } else {
             text[length++] = 'w';
-            length += sprintf(text + length, "%d", trick->Spins * 360);
+            length += sprintf(text + length, "%d", trick->Flips * 360);
         }
     }
     if (trick->Rail) {
@@ -105,18 +105,18 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
     if (trick->Grab != kIS_NoGrab) {
         int buttons = input->ShownButtons[trick->Grab];
         if (buttons != -1) {
-            for (unsigned int i = 0; i < 12; i++) {
+            for (unsigned int i = 0; i < kNumButtonCharacters; i++) {
                 if (buttons & kButtonCharacters[i].Mask) {
                     text[length++] = kButtonCharacters[i].Character;
                 }
             }
         }
     }
-    if (trick->Unknown10) {
+    if (trick->Tweak) {
         length += sprintf(text + length, "+");
         int count = 0;
         int buttons = input->ShownButtons[kIS_Tweak];
-        for (unsigned int i = 0; i < 12; i++) {
+        for (unsigned int i = 0; i < kNumButtonCharacters; i++) {
             if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {
                     text[length] = text[length - 1];
@@ -138,18 +138,18 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         length += sprintf(text + length, " TO ");
         int buttons = input->ShownButtons[trick->NextGrab];
         if (buttons != -1) {
-            for (unsigned int i = 0; i < 12; i++) {
+            for (unsigned int i = 0; i < kNumButtonCharacters; i++) {
                 if (buttons & kButtonCharacters[i].Mask) {
                     text[length++] = kButtonCharacters[i].Character;
                 }
             }
         }
     }
-    if (trick->Unknown12) {
+    if (trick->NextTweak) {
         length += sprintf(text + length, "+");
         int count = 0;
         int buttons = input->ShownButtons[kIS_Tweak];
-        for (unsigned int i = 0; i < 12; i++) {
+        for (unsigned int i = 0; i < kNumButtonCharacters; i++) {
             if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {
                     text[length] = text[length - 1];
@@ -172,22 +172,21 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
 
 INCLUDE_ASM("ai/trickinfo", draw__14cGameTrickInfoP6cInputff);
 #ifdef SKIP_ASM
-// Draws the trick, centred on x.
 void cGameTrickInfo::draw(cInput* input, float x, float y)
 {
     func_001550E8();
-    float left = x - Unknown10 * 0.5f;
-    char text[0x30];
-    getTrickKeysText(input, text, &gTrickKeys[Unknown08][Unknown0C]);
+    float left = x - Width * 0.5f;
+    char text[kTrickTextSize];
+    getTrickKeysText(input, text, &gTrickKeys[Rider][Trick]);
     for (char* c = text; *c; c++) {
         unsigned int i;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < kNumButtonCharacters; i++) {
             if (*c == kTrickTextPictures[i].Character) {
                 drawIcon(&left, i, y);
                 break;
             }
         }
-        if (i < 12) {
+        if (i < kNumButtonCharacters) {
             continue;
         }
         float dx = 0.0f;
@@ -203,8 +202,8 @@ void cGameTrickInfo::draw(cInput* input, float x, float y)
         if (*c == ' ') {
             left += 8.0f;
         } else {
-            Font->textShadowed(1.0f, left / Unknown20 + dx, y / Unknown20 + dy, buffer);
-            left += Font->getScaleX() * Font->charAdvance(*c) * Unknown20 + 1.0f;
+            Font->textShadowed(1.0f, left / Scale + dx, y / Scale + dy, buffer);
+            left += Font->getScaleX() * Font->charAdvance(*c) * Scale + 1.0f;
         }
     }
 }
@@ -216,7 +215,7 @@ cGameTrickInfo::cGameTrickInfo()
 {
     Unknown14 = 240.0f;
     Unknown18 = 20.0f;
-    Unknown20 = 1.0f;
+    Scale = 1.0f;
 }
 #endif
 
@@ -226,35 +225,33 @@ void cGameTrickInfo::drawIcon(float* x, int index, float y)
 {
     float dx = kTrickTextPictures[index].OffsetX;
     y += kTrickTextPictures[index].OffsetY;
-    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, kTrickTextPictures[index].RecordIndex),
-                  *x + dx, y, 0, 1.0f, 1.0f);
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, kTrickTextPictures[index].Picture), *x + dx, y, 0, 1.0f, 1.0f);
     *x += kTrickTextPictures[index].Advance;
 }
 #endif
 
 INCLUDE_ASM("ai/trickinfo", getWidth__14cGameTrickInfoP6cInput);
 #ifdef SKIP_ASM
-// How wide the trick is drawn.
 float cGameTrickInfo::getWidth(cInput* input)
 {
     float width = 0.0f;
-    char text[0x30];
-    getTrickKeysText(input, text, &gTrickKeys[Unknown08][Unknown0C]);
+    char text[kTrickTextSize];
+    getTrickKeysText(input, text, &gTrickKeys[Rider][Trick]);
     for (char* c = text; *c; c++) {
         unsigned int i;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < kNumButtonCharacters; i++) {
             if (*c == kTrickTextPictures[i].Character) {
                 width += kTrickTextPictures[i].Advance;
                 break;
             }
         }
-        if (i < 12) {
+        if (i < kNumButtonCharacters) {
             continue;
         }
         if (*c == ' ') {
             width += 8.0f;
         } else {
-            width += Font->getScaleX() * Font->charAdvance(*c) * Unknown20 + 1.0f;
+            width += Font->getScaleX() * Font->charAdvance(*c) * Scale + 1.0f;
         }
     }
     return width;
@@ -289,22 +286,22 @@ INCLUDE_ASM("ai/trickinfo", __tf10cTrickInfo);
 
 INCLUDE_ASM("ai/trickinfo", func_00155180);
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
-tButtonCharacter kButtonCharacters[12] = {
-    { 512, '@' },
-    { 1024, '!' },
-    { 4096, '$' },
-    { 8192, '#' },
-    { 16, '%' },
-    { 32, '^' },
-    { 64, '&' },
-    { 2048, '*' },
-    { 8, 'a' },
-    { 4, 'd' },
-    { 1, 'w' },
-    { 2, 'x' },
+// The tables stand after the functions, so that the file's start function is named after a function.
+tButtonCharacter kButtonCharacters[kNumButtonCharacters] = {
+    { PAD_LSHIFT, '@' },
+    { PAD_RSHIFT, '!' },
+    { PAD_LSHIFT2, '$' },
+    { PAD_RSHIFT2, '#' },
+    { PAD_SQUARE, '%' },
+    { PAD_TRIANGLE, '^' },
+    { PAD_CIRCLE, '&' },
+    { PAD_X, '*' },
+    { PAD_DPAD_LEFT, 'a' },
+    { PAD_DPAD_RIGHT, 'd' },
+    { PAD_DPAD_UP, 'w' },
+    { PAD_DPAD_DOWN, 'x' },
 };
-tTrickInfoEntry kTrickTextPictures[12] = {
+tTrickPicture kTrickTextPictures[kNumButtonCharacters] = {
     { '@', 1.0f, 4, 1, 32, 110 },
     { '!', 1.0f, 4, 1, 32, 112 },
     { '$', 1.0f, 4, -8, 32, 111 },
@@ -318,7 +315,6 @@ tTrickInfoEntry kTrickTextPictures[12] = {
     { 'w', 1.0f, 5, 4, 18, 100 },
     { 'x', 1.0f, 5, 4, 18, 101 },
 };
-// The trick keys, by rider and trick.
-#include "ai/trickname.h"
 
-tTrickKeys gTrickKeys[12][30] = { { { 0 } } };
+// Filled from data/tutorial/trickdef.dat (ai/trickdefs).
+tTrickKeys gTrickKeys[RIDER_COUNT][TRICKS_PER_RIDER] = { { { 0 } } };

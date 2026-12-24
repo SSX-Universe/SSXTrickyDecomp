@@ -2235,7 +2235,7 @@ void cFE3DStateVenueSel::onSelect(cFE3DWidget* widget)
 {
     cAppMan::TheAppMan->FE3D->Camera->func_0026C2C0(widget->ID);
     cAppMan::TheAppMan->FE3D->Stage.openVenue(widget->ID);
-    startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
+    startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
     cFE3DState::onSelect(widget);
 }
 #endif

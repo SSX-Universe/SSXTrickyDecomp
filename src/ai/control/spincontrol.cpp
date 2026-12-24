@@ -39,7 +39,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
                PrewindSpin.X == 0.0f && PrewindFlip.X == 0.0f) {
         if (cmd.NaturalAirCmd.getCruiseTurn() != 0.0f || Crouch.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Crouch.X);
-            if (AirPredictor.getUnknown44() > 0.35f) {
+            if (AirPredictor.getTotalAirTime() > 0.35f) {
                 playJumpAnim();
             }
             cSpinControl& spin = *Unknown5AE0;
@@ -361,7 +361,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                         rotation *= tquat(spinCosine, 0.0f, 0.0f, -spinSine);
                         Rotation *= rotation;
                         updateOrientationImplicit();
-                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z,
+                        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z,
                             0.0f);
                         Position -= Rotation.xform(pivot - rotation.xform(pivot));
                         IsRidingFakie = !IsRidingFakie;
@@ -599,7 +599,7 @@ void cSpinControl::loseFocus(int next)
         rotation *= tquat(cosine, sine, 0.0f, 0.0f);
         Rotation *= rotation;
         updateOrientationImplicit();
-        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getUnknown108().Vector.Z, 0.0f);
+        t4Vector pivot(0.0f, 0.0f, Model.Skeletons[Model.PartSkeletons[0]].getMiddle().Vector.Z, 0.0f);
         Position += Rotation.xform(rotation.invxform(pivot) - pivot);
         SpinAngle = 0.0f;
         FlipAngle = 0.0f;

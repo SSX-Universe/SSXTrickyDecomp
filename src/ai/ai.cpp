@@ -92,7 +92,7 @@ void cAI::startRaceView()
     const char* list = gRaceLoadList.getViewName();
     cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
     cAppMan::TheAppMan->Game->getView(0)->Camera->startScript(list, 1);
-    startSqueeze(cAppMan::TheAppMan->Unknown72C, 1.0f);
+    startSqueeze(cAppMan::TheAppMan->TransitionMan, 1.0f);
 }
 #endif
 
@@ -154,8 +154,8 @@ void cAI::InitPlayers()
             Boarders[NumberOfRidersAllocated++] = Players[NumberOfPlayersAllocated++];
         }
     }
-    AsyncFile1.func_0023BE90("data/char/texps2.big", 0x10);
-    AsyncFile0.func_0023BE90("data/char/mdlps2.big", 0x10);
+    AsyncFile1.open("data/char/texps2.big", 0x10);
+    AsyncFile0.open("data/char/mdlps2.big", 0x10);
     Unknown124.setArchives(&AsyncFile0, 0, &AsyncFile1);
 }
 #endif
@@ -202,8 +202,8 @@ void cAI::shutdown()
         }
         Inputs[i] = 0;
     }
-    AsyncFile1.func_0023BEA0();
-    AsyncFile0.func_0023BEA0();
+    AsyncFile1.close();
+    AsyncFile0.close();
     gAnimBankMan.reset();
 }
 #endif
@@ -251,7 +251,7 @@ void cAI::func_00111108(int load, int restart)
     cEventPath* path = gPaths.getMainPath();
     int offset = (6 - NumberOfRidersAllocated) / 2;
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
-        Boarders[i]->func_00122D68();
+        Boarders[i]->clearHighlights();
         Boarders[i]->setPaths(path, gPaths.getStartPath(i + offset));
         Boarders[i]->initAlways();
         cBxCamera* camera = Boarders[i]->getViewCamera();
@@ -964,7 +964,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         }
     }
     if (State == 0xE) {
-        cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
+        cAppMan::TheAppMan->TransitionMan->startRestore(1.0f);
         int countdown = ai.hasCountdown();
         for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
             ai.Boarders[i]->putAtGate(countdown);
@@ -1148,8 +1148,8 @@ void cRaceHandler::OnUpdate(cAI& ai)
     for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
         ai.Boarders[i]->updateBoost();
     }
-    func_00115A80(ai);
-    func_00115100(ai);
+    UpdateGroupAI(ai);
+    UpdateRankingPlacement(ai);
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         ai.Unknown08 -= 1.0f / 60.0f;
         bool expired = ai.Unknown08 <= 0.0f;
@@ -1291,7 +1291,7 @@ void cEndRaceHandler::goOn(cAI& ai)
     if (gGameData.NextScreen == NEXT_RACE) {
         restartRace(cAppMan::TheAppMan->Game);
     } else {
-        cAppMan::TheAppMan->Game->Unknown54 = 1;
+        cAppMan::TheAppMan->Game->IsLeaving = 1;
     }
 }
 #endif
@@ -1467,7 +1467,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         cReplayOverlay* overlay
             = reinterpret_cast<cReplayOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay());
         if (!overlay->cBackdropOverlay::Unknown18) {
-            cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
+            cAppMan::TheAppMan->TransitionMan->startRestore(1.0f);
             ai.stopScriptSpeech();
             if (gBeatenRecords[0].Rider >= 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayHiScoreRecord, -1);

@@ -24,7 +24,7 @@ blocks don't matter. At a loop, only what was equal in both versions every time 
                                                isn't in the list
     tools/partials_check.py --list=write       the same, and then takes the percentages and places over into the list. The rows and
                                                their remarks stay hand work: read the new places first
-Run after `./configure.py -c --objects && ninja`.
+Run after `./configure.py -c --objects && ninja`. JOBS=<n> sets how many processes share the work (default 2).
 
 SAME is a proof, but for what it takes for granted, printed with it when it was needed:
   - `types`: a float access and an integer access through different pointers don't overlap (GCC orders them by this rule);
@@ -34,6 +34,8 @@ Always taken for granted: the EE's compare has no NaN, so !(a < b) is b <= a; no
 a pointer that the function was given or loaded doesn't lead into its own frame. A difference it reports isn't always one: it knows
 few rules of arithmetic, pairs blocks strictly, and can't see which arguments a virtual call reads ("perhaps argument").
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -43,6 +45,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
+import processes
 from check_jumptables import ASM_WORD, Object, code_part, jump_tables, retail_function, signed
 from check_strings import ELF, ROOT, c_string, retail_bytes
 
@@ -69,6 +72,13 @@ def node(*t):
             owners |= under(x)
         OWNERS.append(frozenset(owners))
     return n
+
+
+def forget(count):
+    """Takes out all expressions but the first count: what compare prints then doesn't depend on the functions before."""
+    for t in NODES[count:]:
+        del INDEX[t]
+    del NODES[count:], OWNERS[count:]
 
 
 class N(int):
@@ -1544,14 +1554,18 @@ def with_slots(ours, theirs, unit, name, retail, level):
     return best
 
 
+def functions_of(unit):
+    """[(unit, function, whether it matches, percent)] of every function that is in both"""
+    diff = check_strings.diff_unit(unit["name"])
+    right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+    pairs = ((left, right.get(left["name"])) for left in diff["left"]["symbols"] if left.get("kind") == "SYMBOL_FUNCTION")
+    return [(unit, left["name"], match_rules.compare(left, r)[0], left.get("match_percent") or 0.0)
+            for left, r in pairs if r is not None and r.get("instructions")]
+
+
 def partials(units):
-    for unit in units:
-        diff = check_strings.diff_unit(unit["name"])
-        right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
-        for left in diff["left"]["symbols"]:
-            r = right.get(left["name"])
-            if left.get("kind") == "SYMBOL_FUNCTION" and r is not None and r.get("instructions"):
-                yield unit, left["name"], match_rules.compare(left, r)[0], left.get("match_percent") or 0.0
+    """functions_of all of them, unit by unit"""
+    return [f for found in processes.results(functions_of, units) for f in found]
 
 
 def spoiled(side, i):
@@ -1713,16 +1727,26 @@ def main():
         return selftest(chosen, retail)
     total = same = 0
     known = List() if any(a.startswith("--list") for a in sys.argv) else None
-    for unit, name, matched, percent in partials(chosen):
-        if matched and "--all" not in sys.argv and len(args) < 2 or len(args) > 1 and name != args[1]:
-            continue
+    shared = len(NODES)     # the constants of this file
+
+    def compared(function):
+        """(what compare prints, problems, notes)"""
+        unit, name, _, _ = function
+        forget(shared)
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            try:
+                found = compare(unit["name"], Object(unit["base_path"]), name, retail)
+            except Exception as e:
+                if "--trace" in sys.argv:
+                    raise
+                found = ["%s: %s" % (type(e).__name__, e)], []
+        return printed.getvalue(), *found
+
+    wanted = [f for f in partials(chosen)
+              if not (f[2] and "--all" not in sys.argv and len(args) < 2 or len(args) > 1 and f[1] != args[1])]
+    for (unit, name, _, percent), (printed, problems, notes) in zip(wanted, processes.results(compared, wanted)):
+        print(printed, end="")
         total += 1
-        try:
-            problems, notes = compare(unit["name"], Object(unit["base_path"]), name, retail)
-        except Exception as e:
-            if "--trace" in sys.argv:
-                raise
-            problems, notes = ["%s: %s" % (type(e).__name__, e)], []
         same += not problems
         if known:
             known.compare(unit["name"], name, percent, problems)

@@ -661,7 +661,7 @@ void cBoarderModelPart::setScale(float scale)
         Scale = scale;
         IsScaled = 1;
         for (int i = 0; i < Header->mNumBones; i++) {
-            Joints[i].Unknown18 *= scale;
+            Joints[i].StartPosition *= scale;
         }
         for (int i = 0; i < Header->Unknown46; i++) {
             Unknown1C[i].Unknown0 *= scale;
@@ -776,7 +776,7 @@ INCLUDE_ASM("animation/boardermodel", poseChildren__17cBoarderModelPartiP8t4Matr
 void cBoarderModelPart::poseChildren(int parent, t4Matrix* matrix)
 {
     for (int i = 0; i < Header->mNumBones; i++) {
-        if (Joints[i].Unknown12 == parent) {
+        if (Joints[i].ParentJoint == parent) {
             poseJoint(Matrices[i], *matrix, Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
             poseChildren(i, &Matrices[i]);
         }
@@ -798,7 +798,7 @@ void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* first, cons
 {
     poseJoint(Matrices[0], *matrix, Skeleton->JointPositions[0], Skeleton->JointAngles[0]);
     for (int i = 1; i < 13; i++) {
-        poseJoint(Matrices[i], Matrices[Joints[i].Unknown12], Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
+        poseJoint(Matrices[i], Matrices[Joints[i].ParentJoint], Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
     }
     solveTwoBoneIK(16, 17, 18, first, Matrices);
     solveTwoBoneIK(13, 14, 15, second, Matrices);
@@ -893,13 +893,13 @@ static inline const t3Vector& asT3(const t4Vector& v)
 // so that the end lies in the target's direction.
 void cBoarderModelPart::solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices)
 {
-    poseJoint(matrices[joint], matrices[Joints[joint].Unknown12], Joints[joint].Unknown18,
+    poseJoint(matrices[joint], matrices[Joints[joint].ParentJoint], Joints[joint].StartPosition,
               Skeleton->JointAngles[joint]);
     t4Vector origin = getRow(matrices[joint], 3);
     t4Vector direction = *target - origin;
     float inverse = 1.0f / ~direction;
     direction *= inverse;
-    float bend = getBend(getX(Joints[joint2].Unknown18) * inverse, getX(Joints[joint3].Unknown18) * inverse);
+    float bend = getBend(getX(Joints[joint2].StartPosition) * inverse, getX(Joints[joint3].StartPosition) * inverse);
     if (bend < 0.2f) {
         bend = 0.2f;
     }
@@ -908,8 +908,8 @@ void cBoarderModelPart::solveTwoBoneIK(int joint, int joint2, int joint3, const 
     fSinCos(bend, &sine, &cosine);
     // Where the end is with the second bone turned, first from this joint and then in the model. The match needs the names of
     // these vectors and of the angle (94 to 99% without one of them).
-    t4Vector reach(getX(Joints[joint2].Unknown18) + cosine * getX(Joints[joint3].Unknown18),
-                   sine * getX(Joints[joint3].Unknown18), 0.0f, 1.0f);
+    t4Vector reach(getX(Joints[joint2].StartPosition) + cosine * getX(Joints[joint3].StartPosition),
+                   sine * getX(Joints[joint3].StartPosition), 0.0f, 1.0f);
     t4Vector end = matrices[joint] * reach;
     t4Vector current = !(end - origin);
     t4Vector axis = direction % current;
@@ -919,8 +919,8 @@ void cBoarderModelPart::solveTwoBoneIK(int joint, int joint2, int joint3, const 
         float angle = EA::Math::fASin(length < 0.99999f ? length : 0.99999f);
         preRotate(matrices[joint], t4Vector(asT3(axis), 0.0f), angle);
     }
-    poseJoint(matrices[joint2], matrices[joint], Joints[joint2].Unknown18, t3Vector(0.0f, 0.0f, -bend));
-    matrices[joint3].Rows[3] = matrices[joint2] * t4Vector(Joints[joint3].Unknown18, 1.0f);
+    poseJoint(matrices[joint2], matrices[joint], Joints[joint2].StartPosition, t3Vector(0.0f, 0.0f, -bend));
+    matrices[joint3].Rows[3] = matrices[joint2] * t4Vector(Joints[joint3].StartPosition, 1.0f);
 }
 #endif
 
@@ -930,7 +930,7 @@ INCLUDE_ASM("animation/boardermodel", copyBones__17cBoarderModelPartPP17cBoarder
 void cBoarderModelPart::copyBones(cBoarderModelPart** parts)
 {
     for (int i = 0; i < Header->mNumBones; i++) {
-        Matrices[i] = parts[Joints[i].Unknown10]->Matrices[Joints[i].Unknown12];
+        Matrices[i] = parts[Joints[i].ParentPartId]->Matrices[Joints[i].ParentJoint];
         t4Matrix local;
         setFrameMatrix(local, Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
         Matrices[i] *= local;
@@ -1123,9 +1123,9 @@ INCLUDE_ASM("animation/boardermodel", setupParts__13cBoarderModelP8t4Matrixf);
 #ifdef SKIP_ASM
 // Descriptive names: what setupParts sets in a skeleton and in a part. They take the array's elements by reference;
 // retail's order of the addresses shows it, and it differs from that of getSkeleton and &array[i].
-static inline void setChild(cBoarderSkeleton& skeleton, int id)
+static inline void setPartId(cBoarderSkeleton& skeleton, int id)
 {
-    skeleton.Unknown384 = id;
+    skeleton.PartId = id;
 }
 static inline void setTargets(cBoarderSkeleton& skeleton, int count)
 {
@@ -1165,21 +1165,21 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
                 int offset = 0;
                 for (; index < NumSkeletons; index++) {
                     offset += Skeletons[index].getNumJoints();
-                    if (Skeletons[index].Unknown384 == id) {
+                    if (Skeletons[index].PartId == id) {
                         break;
                     }
                 }
                 setPose(part, Skeletons[index], matrices[offset], model->Unknown4C70[offset]);
                 if (index > NumSkeletons - 1) {
                     NumSkeletons++;
-                    setChild(Skeletons[index], id);
+                    setPartId(Skeletons[index], id);
                     Parts[id] = part;
                     PartSkeletons[id] = index;
                     if (numTargets) {
                         setTargets(Skeletons[index], numTargets);
                     } else {
                         setJoints(Skeletons[index], numJoints, part->Joints);
-                        Skeletons[index].Unknown390 = offset;
+                        Skeletons[index].FirstMaskBit = offset;
                     }
                 }
             }
@@ -1188,7 +1188,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
             cBoarderModelPart* part = &model->Parts[j];
             if (!part->IsScaled) {
                 for (int k = 0; k < part->Header->mNumBones; k++) {
-                    setFrameMatrix(part->Unknown08[k], part->Joints[k].Unknown18, part->Joints[k].Unknown24);
+                    setFrameMatrix(part->Unknown08[k], part->Joints[k].StartPosition, part->Joints[k].StartAngles);
                 }
             }
         }
@@ -1196,9 +1196,9 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float value)
             cBoarderModelPart* part = &model->Parts[j];
             if (!part->IsScaled) {
                 for (int k = 0; k < part->Header->mNumBones; k++) {
-                    if (part->Joints[k].Unknown10 >= 0) {
-                        cBoarderModelPart* other = model->getPart(part->Joints[k].Unknown10);
-                        part->Unknown08[k] = part->Unknown08[k] * other->Unknown08[part->Joints[k].Unknown12];
+                    if (part->Joints[k].ParentPartId >= 0) {
+                        cBoarderModelPart* other = model->getPart(part->Joints[k].ParentPartId);
+                        part->Unknown08[k] = part->Unknown08[k] * other->Unknown08[part->Joints[k].ParentJoint];
                     }
                 }
             }
