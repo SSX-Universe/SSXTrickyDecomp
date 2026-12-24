@@ -714,7 +714,8 @@ segments:
       - [0x266fc0, .rodata, ai/boarder]
       - [0x269528, .rodata, _Unknown/tu_00124DD0]
       - [0x269be0, .rodata, _Unknown/tu_00126FC0]
-      - [0x26a3b0, rodata]
+      - [0x26a3b0, .rodata, _Unknown/tu_00128470]
+      - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
       - [0x26aa50, .rodata, ai/boarderrender]
       - [0x26b890, .rodata, ai/computer]
       - [0x26c0a0, .rodata, object/counternode]
