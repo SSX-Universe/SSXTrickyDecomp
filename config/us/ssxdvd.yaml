@@ -322,8 +322,7 @@ segments:
       - [0x162b38, cpp, fe/fe3dscene]  # descriptive
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
       - [0x168f58, cpp, _Unknown/tu_00268940]
-      - [0x16aa70, cpp, _Unknown/tu_00269A70]
-      - [0x16ab08, cpp, fe/fe3danim]  # descriptive
+      - [0x16aa70, cpp, fe/fe3danim]  # descriptive
       - [0x16ddc8, cpp, _Unknown/tu_0026CDC8]
       - [0x16df60, cpp, _Unknown/tu_0026CF60]
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
