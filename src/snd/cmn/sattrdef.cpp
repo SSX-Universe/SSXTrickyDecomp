@@ -6,13 +6,14 @@
 
 INCLUDE_ASM("snd/cmn/sattrdef", SND_attrsetdef);
 #ifdef SKIP_ASM
-// Fills a sample attribute record with the defaults: full volume, centre pan, render mode 8, nothing else.
+// Fills a sample attribute record with the defaults: full volume, centre pan, played by the SPU, nothing else.
 int SND_attrsetdef(SNDSAMPLEATTR* attr)
 {
     int i;
-    attr->vol = 0x7F;
-    attr->pan = 0x40;
-    attr->rendermode = 8;
+
+    attr->vol = 127;
+    attr->pan = 64;
+    attr->rendermode = RENDERMODE_SPU;
     attr->priority = 0;
     attr->detune = 0;
     attr->fxlevel0 = 0;
@@ -32,18 +33,19 @@ int SND_attrsetdef(SNDSAMPLEATTR* attr)
 
 INCLUDE_ASM("snd/cmn/sattrdef", SNDI_calcfxlevel);
 #ifdef SKIP_ASM
-// Works out a channel's effect levels on one bus from its patch and programmed levels and the bus's own.
+// Works out a channel's effect levels on one bus from its patch and programmed levels and the bus's own. When the IOP
+// runs the mixer's effect, the mixer's voices get its level.
 void SNDI_calcfxlevel(int bus, int voice)
 {
     CHANPUB* chan = &sndgs.chan[voice];
-    int level = chan->Unknown5C[bus] * chan->progfxlevel[bus];
+    int level = chan->builtinfxlevel[bus] * chan->progfxlevel[bus];
 
-    chan->Unknown5E[bus] = level * sndgs.fxbus[bus].Unknown04 >> 14;
+    chan->spufxlevel[bus] = level * sndgs.fxbus[bus].spulevel >> 14;
     if (sndgs.sso.set.routemaincpufxtoiopcpu != 0) {
-        chan->Unknown5F[bus] = level * sndgs.fxbus[bus].Unknown06 >> 14;
+        chan->maincpufxlevel[bus] = level * sndgs.fxbus[bus].iopcpulevel >> 14;
     } else {
-        chan->Unknown5F[bus] = level * sndgs.fxbus[bus].Unknown05 >> 14;
+        chan->maincpufxlevel[bus] = level * sndgs.fxbus[bus].maincpulevel >> 14;
     }
-    chan->Unknown60[bus] = level * sndgs.fxbus[bus].Unknown06 >> 14;
+    chan->iopcpufxlevel[bus] = level * sndgs.fxbus[bus].iopcpulevel >> 14;
 }
 #endif

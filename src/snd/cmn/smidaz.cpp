@@ -18,9 +18,9 @@ int SNDMIDI_azimuth(int handle, int azimuth)
     SNDSEQINSTANCE* seq = &sndms.ssi[index];
     if (azimuth == seq->azimuth) {
         result = 0;
-    } else if (seq->status == 3) {
+    } else if (seq->status == SEQSTATUS_PLAYING) {
         seq->azimuth = azimuth;
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < MIDI_NUMPARTIALS; i++) {
             SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == index && partial->shandle >= 0) {
                 azimuth = seq->azimuth + (seq->smc[partial->channel].azimuth10 << 6);

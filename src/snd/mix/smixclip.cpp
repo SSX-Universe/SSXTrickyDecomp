@@ -14,18 +14,18 @@ void MIX_setclip(int voice, int level)
     SNDMIXVOICE* psmv = &sndmix.smv[voice];
 
     if (level > 0) {
-        if (psmv->Unknown58 == 0) {
-            psmv->Unknown58 = static_cast<CLIPSTATE*>(SNDMEMI_allocz(sizeof(CLIPSTATE)));
-            psmv->Unknown58->sfn.restorefn = 0;
-            psmv->Unknown58->sfn.priority = 0x78;
-            SFILTER_clipinit(psmv->Unknown58);
-            SFILTER_add(&psmv->filterhead, &psmv->Unknown58->sfn);
+        if (psmv->pcs == 0) {
+            psmv->pcs = static_cast<CLIPSTATE*>(SNDMEMI_allocz(sizeof(CLIPSTATE)));
+            psmv->pcs->sfn.restorefn = 0;
+            psmv->pcs->sfn.priority = FILTERPRIORITY_CLIP;
+            SFILTER_clipinit(psmv->pcs);
+            SFILTER_add(&psmv->filterhead, &psmv->pcs->sfn);
         }
-        SFILTER_clipsetlevel(psmv->Unknown58, level);
-    } else if (psmv->Unknown58 != 0) {
-        SFILTER_remove(&psmv->filterhead, &psmv->Unknown58->sfn);
-        SNDMEMI_free(psmv->Unknown58);
-        psmv->Unknown58 = 0;
+        SFILTER_clipsetlevel(psmv->pcs, level);
+    } else if (psmv->pcs != 0) {
+        SFILTER_remove(&psmv->filterhead, &psmv->pcs->sfn);
+        SNDMEMI_free(psmv->pcs);
+        psmv->pcs = 0;
     }
 }
 #endif

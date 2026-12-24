@@ -29,12 +29,12 @@ int SFILTER_unpackmtf(void* pstate, int framestoup, short* psrc, short* pdst, in
     }
     framestoup -= frames;
     pups->ft16s.sfn.filterfn(&pups->ft16s, frames,
-                             reinterpret_cast<short*>(&pups->mutstate.data[432 - pups->bufframes]), pdst, 0);
+                             reinterpret_cast<short*>(&pups->mutstate.data[MICROTALK_FRAMES - pups->bufframes]), pdst, 0);
     pdst += frames;
     pups->bufframes -= frames;
     while (framestoup > 0) {
         Snd::decodemut(&pups->mutstate);
-        pups->bufframes = 432;
+        pups->bufframes = MICROTALK_FRAMES;
         frames = pups->bufframes;
         if (framestoup < frames) {
             frames = framestoup;

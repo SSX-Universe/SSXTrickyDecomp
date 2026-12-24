@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/sseqstat", SNDseqstatus);
 #ifdef SKIP_ASM
+// A sequence's SEQSTATUS_...
 int SNDseqstatus(int handle)
 {
     SNDSEQINSTANCE* seq;
@@ -15,8 +16,8 @@ int SNDseqstatus(int handle)
     if (status >= 0) {
         seq = &sndms.ssi[status];
         status = seq->status;
-        if (seq->status == 3 && seq->fadepertick) {
-            status = 6;
+        if (seq->status == SEQSTATUS_PLAYING && seq->fadepertick) {
+            status = SEQSTATUS_FADING;
         }
     }
     return status;

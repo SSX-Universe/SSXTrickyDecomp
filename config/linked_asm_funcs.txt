@@ -40,7 +40,7 @@ ai/aistate func_00115100__12cRaceHandlerR3cAI
 world/coursedata loadCourse__FP11cCourseDatai
 world/coursedata markGroupActive__FP16cAIUnknownRefManPv
 world/coursedata getGroupPatch__FP16cAIUnknownRefManiii
-snd/mix/sfrsf func_002E45A0
+snd/mix/sfrsf SFILTER_rsflinear
 realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
 shape/cmn/unpackstream func_002C2088
 gamesock/string_ GetLine__7CStringR7CStringb
@@ -72,8 +72,8 @@ snd/ps2/dtsencoder DTSENC_transform7
 snd/ps2/dtsencoder DTSENC_quantize10bit
 snd/ps2/dtsencoder DTSENC_transform2
 snd/ps2/smemcpy SNDI_memcpy
-snd/mix/sfft16 func_002E3A5C
-snd/mix/sfft16 func_002E3B2C
+snd/mix/sfft16 MIXI_convertfloatto16
+snd/mix/sfft16 MIXI_convertmixto16
 bx/asyncbigfile requestFile__13cAsyncBigFilePCciii
 fe/fe3dstates_character onCreateScreen__21cFE3DStateCustomBoard
 fe/fe3dstates_character onCreateScreen__25cFE3DStateCharacterSelect

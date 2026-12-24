@@ -17,7 +17,7 @@ int iSNDpatchkey(int voice, int* key)
         (*key)++;
         while (*key < sndgs.voicestotal) {
             chan = &sndgs.chan[*key];
-            if (chan->patchkey == patchkey && chan->status == 1 && chan->handle >= 0) {
+            if (chan->patchkey == patchkey && chan->status == CHANSTATUS_PLAYING && chan->handle >= 0) {
                 return 1;
             }
             (*key)++;

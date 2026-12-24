@@ -4,7 +4,42 @@
 #include "snd_internal.h"
 #include "sndcoda.h"
 
-/* EA SND's software mixer and its filter chain. Each filter's state starts with its chain node. */
+/* EA SND's software mixer and its filter chain. Each filter's state starts with its chain node.
+
+   A voice is a chain of filters: the first one pulls frames from the next, down to the decoder at the end. Every slice the
+   mixer pulls each voice's frames, adds them to the mix buffer of each output and to the effect send, runs the effect and
+   turns the mix buffers into 16-bit samples. */
+
+// Descriptive names, all the constants here.
+#define MIX_MAXFRAMES 512 // the most frames of one slice
+
+// SNDMIXVOICE::status
+#define MIXVOICE_FREE 0
+#define MIXVOICE_READY 1 // MIX_playinit has set it up
+#define MIXVOICE_PLAYING 2
+
+// SFILTERNODE::priority, from the voice's output to its decoder
+#define FILTERPRIORITY_LOWPASS 40
+#define FILTERPRIORITY_HIGHPASS 80
+#define FILTERPRIORITY_CLIP 120
+#define FILTERPRIORITY_RESAMPLE 160
+#define FILTERPRIORITY_UNPACK 240
+
+// The decoders in SNDMIXSTATE::filterunpackinit: a row for each format, with an entry for each way to play it.
+#define UNPACK_16BIT 3
+#define UNPACK_XA 6
+#define UNPACK_MICROTALK 9
+#define UNPACK_WHOLE 0   // a sample in memory, from start to end
+#define UNPACK_LOOPED 1  // a sample in memory with a sustain loop
+#define UNPACK_PACKETS 2 // packets of a stream
+
+// EA-XA packs 28 samples of a channel in a block of 15 bytes.
+#define XA_BLOCKFRAMES 28
+#define XA_BLOCKBYTES 15
+
+#define MICROTALK_FRAMES 432 // the samples of one MicroTalk frame
+
+#define FX_MAXDELAYS 11 // the effect's delay lines, of all three stages
 
 struct SFILTERNODE {
     /* 0x00 */ SFILTERNODE* pfnnext; // the next node (the input it pulls from)
@@ -85,7 +120,7 @@ struct UNPACKMTPFSTATE {
     /* 0xD74 */ unsigned char samplechan;
 };
 
-// What the EA-XA block decoder (func_002E28C8) works on.
+// What the EA-XA block decoder, SNDI_decodexa, works on.
 struct XADECODE { // descriptive name
     /* 0x0 */ int frames; // to decode; what is left when it returns (negative when it wrote more than asked)
     /* 0x4 */ short sample1; // the last two samples
@@ -102,7 +137,7 @@ struct UNPACKXAFSTATE {
     /* 0x24 */ int totalframes;
     /* 0x28 */ int curframe;
     /* 0x2C */ int bufframes; // decoded frames kept for the next call
-    /* 0x30 */ short buf[28];
+    /* 0x30 */ short buf[XA_BLOCKFRAMES];
     /* 0x68 */ void (*decode)(XADECODE* pxa);
 };
 
@@ -120,7 +155,7 @@ struct UNPACKXALFSTATE {
     /* 0x3C */ short sustainstarts1; // the history at the sustain start
     /* 0x3E */ short sustainstarts2;
     /* 0x40 */ int Unknown40;
-    /* 0x44 */ short buf[56];
+    /* 0x44 */ short buf[2 * XA_BLOCKFRAMES];
 };
 
 // The EA-XA packet decoder filter's state.
@@ -136,7 +171,7 @@ struct UNPACKXAPFSTATE {
     /* 0x38 */ signed char bufframes;
     /* 0x39 */ unsigned char samplechan;
     /* 0x3A */ char Unknown3A[2];
-    /* 0x3C */ short buf[28];
+    /* 0x3C */ short buf[XA_BLOCKFRAMES];
 };
 
 typedef void (*UnpackInit)(void*, UNPACKINITPARAMS*);
@@ -164,7 +199,7 @@ struct LPFRCSTATE {
 
 // A symmetric 9-tap FIR filter.
 struct FIRSTATE { // descriptive name
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // nothing uses it
     /* 0x04 */ float gain;
     /* 0x08 */ float cutoff; // 2 * frequency / rate
     /* 0x0C */ float coef[5];
@@ -195,31 +230,32 @@ struct RSFSTATE {
 
 // A mixer voice.
 struct SNDMIXVOICE {
-    /* 0x00 */ unsigned char status; // 1 set up, 2 playing
-    /* 0x01 */ signed char gainchanged;
-    /* 0x04 */ int Unknown04; // the effect send's level, a multiplier for the voice's
-    /* 0x08 */ int Unknown08; // what func_002E00E0 works out from it: the effect send's gain
-    /* 0x0C */ int Unknown0C; // the voice's level in use
-    /* 0x10 */ int Unknown10; // the level to ramp to
-    /* 0x14 */ int drybusgainprev[6]; // the gains in use, by output
-    /* 0x2C */ int drybusgain[6];     // the gains to ramp to
+    /* 0x00 */ unsigned char status;    // MIXVOICE_...
+    /* 0x01 */ signed char gainchanged; // the gains have to be ramped in the next slice
+    /* 0x04 */ int fxlevel;             // descriptive: how much of the voice goes to the effect, 1.15 fixed point
+    /* 0x08 */ int wetbusgain;          // the gain of the effect send: volprev times fxlevel
+    /* 0x0C */ int volprev;             // descriptive: the volume in use
+    /* 0x10 */ int vol;                 // descriptive: the volume to ramp to
+    /* 0x14 */ int drybusgainprev[6];   // the gains in use, by output
+    /* 0x2C */ int drybusgain[6];       // the gains to ramp to
     /* 0x44 */ SFILTERNODE* filterhead;
     /* 0x48 */ int (*unpackgetframe)(void* pstate);
-    /* 0x4C */ SFILTERNODE* pups; // the decoder
-    /* 0x50 */ void* Unknown50;
-    /* 0x54 */ RSFSTATE* prss;
-    /* 0x58 */ CLIPSTATE* Unknown58; // MIX_setclip's filter; MIX_playinit doesn't clear it
+    /* 0x4C */ SFILTERNODE* pups;    // the decoder
+    /* 0x50 */ void* ptss;           // the time stretcher: always 0, this version has none
+    /* 0x54 */ RSFSTATE* prss;       // MIX_setpitch's resampler
+    /* 0x58 */ CLIPSTATE* pcs;       // descriptive: MIX_setclip's filter; MIX_playinit doesn't clear it
     /* 0x5C */ LPFRCSTATE* plps;     // MIX_setlowpass's filter
     /* 0x60 */ HPFSTATE* phps;       // MIX_sethighpass's filter
 };
 
 // The settings MIX_create creates the software mixer with.
 struct MIXCONFIG {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ unsigned char Unknown4; // the number of voices
-    /* 0x5 */ unsigned char Unknown5; // the number of outputs
+    // The names are descriptive.
+    /* 0x0 */ int outputrate;
+    /* 0x4 */ unsigned char numvoices;
+    /* 0x5 */ unsigned char numoutputs;
     /* 0x6 */ unsigned char Unknown6;
-    /* 0x8 */ void (*Unknown8)(int voice); // called when a voice has stopped
+    /* 0x8 */ void (*voicestopped)(int voice); // told each voice that has ended
 };
 
 // The software mixer's state.
@@ -227,11 +263,11 @@ struct SNDMIXSTATE {
     /* 0x000 */ MIXCONFIG mc;
     /* 0x00C */ short outputframeincr;
     /* 0x00E */ unsigned char resamplequality;
-    /* 0x010 */ void (*Unknown10)(void); // clears the effect
-    /* 0x014 */ void (*Unknown14)(SNDMIXVOICE* psmv, int frames, short* psrc, int offset); // adds to the effect send
-    /* 0x018 */ void (*fxadd)(int frames);
-    /* 0x01C */ int* Unknown1C; // when set, the effect send is copied here and no delay line runs
-    /* 0x020 */ UnpackInit filterunpackinit[27]; // three play types a format: whole, looped, packets
+    /* 0x010 */ void (*fxclear)(void); // descriptive: clears the effect send
+    /* 0x014 */ void (*fxsend)(SNDMIXVOICE* psmv, int frames, short* psrc, int offset); // descriptive: a voice's share
+    /* 0x018 */ void (*fxadd)(int frames);       // runs the effect and adds it to the outputs
+    /* 0x01C */ int* pfxdest;                    // descriptive: when set, the send is copied here and no delay line runs
+    /* 0x020 */ UnpackInit filterunpackinit[27]; // indexed by UNPACK_format + UNPACK_way to play it
     /* 0x08C */ int filterunpacksize[27];
     /* 0x0F8 */ void* punalignedtempbuf[2];
     /* 0x100 */ short* ptempbuf[2];
@@ -244,47 +280,48 @@ struct SNDMIXSTATE {
 
 // The effect send's buffers.
 struct SNDFXSTATE { // descriptive name
-    /* 0x0000 */ int bus[3][0x200]; // the send, then the two delay stages' outputs
-    /* 0x1800 */ int idle;          // slices since something was added
+    /* 0x0000 */ int bus[3][MIX_MAXFRAMES]; // the send, then the two delay stages' outputs
+    /* 0x1800 */ int idle;                  // slices since something was added
 };
 
 // One delay line of the effect.
 struct SNDFXDELAY { // descriptive name
-    /* 0x00 */ int Unknown00; // the frames left before the write position wraps
-    /* 0x04 */ int Unknown04; // and before the read position does
-    /* 0x08 */ int size;      // in frames
+    // Both positions run backward through the buffer, so each is also the number of frames before it wraps.
+    /* 0x00 */ int writepos;
+    /* 0x04 */ int readpos;
+    /* 0x08 */ int size; // of the buffer, in frames
     /* 0x0C */ int* pbuf;
-    /* 0x10 */ int Unknown10; // the feedback gain
-    /* 0x14 */ int Unknown14; // and its negative
-    /* 0x18 */ int Unknown18; // the low pass filter's last output
-    /* 0x1C */ int Unknown1C; // its feedback
-    /* 0x20 */ int Unknown20; // the input's share
+    // The gains are in 128ths.
+    /* 0x10 */ int feedback;
+    /* 0x14 */ int negfeedback; // -feedback
+    /* 0x18 */ int accumulator; // the low-pass filter, with the names of LPFRC: its last output
+    /* 0x1C */ int leakage;     // how much of it is kept
+    /* 0x20 */ int inverse;     // the share of the new sample
 };
 
 // The settings of one delay line.
 struct SNDFXDELAYCONFIG { // descriptive name
-    /* 0x0 */ unsigned char time[2]; // big endian
-    /* 0x2 */ signed char Unknown2;  // 127ths
-    /* 0x3 */ signed char Unknown3;  // 127ths
+    /* 0x0 */ unsigned char time[2]; // the delay in milliseconds, big endian
+    /* 0x2 */ signed char feedback;  // 127ths
+    /* 0x3 */ signed char leakage;   // of the low-pass filter, 127ths
 };
 
 // The effect's settings.
 struct SNDFXCONFIG { // descriptive name
-    /* 0x0 */ char Unknown0[4];
+    /* 0x0 */ char id[2]; // "FX"
+    /* 0x2 */ char Unknown2[2];
     /* 0x4 */ unsigned char numdelays[3]; // by stage
-    /* 0x7 */ unsigned char Unknown7;
-    /* 0x8 */ SNDFXDELAYCONFIG delay[11];
+    /* 0x7 */ unsigned char gain; // of all the low-pass filters: 250 leaves them as they are
+    /* 0x8 */ SNDFXDELAYCONFIG delay[FX_MAXDELAYS];
 };
 
 extern SNDMIXSTATE sndmix;
 extern SNDFXSTATE sndfx;
-// Descriptive name: The effect's 11 delay lines.
-extern SNDFXDELAY sndfxdelaylines[11];
-// Descriptive name: How many delay lines are in use, by stage.
-extern int sndfxnumdelays[3]; // the delay lines in use, by stage
+extern SNDFXDELAY sndfxdelaylines[FX_MAXDELAYS]; // descriptive name
+extern int sndfxnumdelays[3];                    // descriptive name: the delay lines in use, by stage
 
 extern "C" {
-void func_002E00E0(SNDMIXVOICE* psmv);
+void MIXI_calcwetgain(SNDMIXVOICE* psmv); // descriptive name
 int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames);
 void MIX_create(MIXCONFIG* pmc);
 void MIX_destroy(void);
@@ -295,13 +332,13 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
 void MIX_play(int voice);
 void MIXI_stop(int voice);
 void MIX_stop(int voice);
-void func_002E0980(int voice, int level, short* gains);
+void MIX_setvol(int voice, int vol, short* gains); // descriptive name
 void MIX_audioslice(short** poutput, int frames);
-void func_002E0C10(void);
-void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset);
-void func_002E0C90(int frames);
+void MIXI_clearfx(void); // descriptive name
+void MIXI_fxsend(SNDMIXVOICE* psmv, int frames, short* psrc, int offset); // descriptive name
+void MIXI_fxadd(int frames); // descriptive name
 void MIX_setfxdest(int* pbuf);
-void func_002E1000(int voice, int level);
+void MIX_setfxlevel(int voice, int level); // descriptive name
 int MIX_getframe(int voice);
 void MIX_setpitch(int voice, int pitch);
 void MIX_settimemult(int voice, int timemult);
@@ -327,7 +364,7 @@ int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int 
 int SFILTER_unpacklf(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
 int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
 int SFILTER_unpackxaf(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
-int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
+int SFILTER_unpackxalfloop(void* pstate, int framestoup, short* psrc, short* pdst, int requester); // descriptive name
 int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
 int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, int requester);
 void SFILTER_unpackmtfinit(void* pstate, UNPACKINITPARAMS* pupip);
@@ -338,33 +375,33 @@ void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip);
 void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip);
 void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip);
 void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip);
-int func_002E2848(int have, short* pbuf, int want, short** ppdst);
-void func_002E28C8(XADECODE* pxa);
+int SFILTER_takeframes(int have, short* pbuf, int want, short** ppdst); // descriptive name
+void SNDI_decodexa(XADECODE* pxa); // descriptive name
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void SFILTER_clipinit(CLIPSTATE* state);
 void SFILTER_clipsetlevel(CLIPSTATE* state, int value);
-void func_002E3A5C(int frames, float* psrc, short* pdst); // floats to 16-bit samples
-void func_002E3B2C(int frames, int* psrc, short* pdst);   // mix buffer to 16-bit samples
-void func_002E3BB0(LPFRC* plpf, int frames, short* pdata);
+void MIXI_convertfloatto16(int frames, float* psrc, short* pdst); // descriptive name: floats to 16-bit samples
+void MIXI_convertmixto16(int frames, int* psrc, short* pdst); // descriptive name: mix buffer to 16-bit samples
+void SNDI_lpfRC(LPFRC* plpf, int frames, short* pdata); // descriptive name
 int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio);
 void SFILTER_createLPFRC(LPFRCSTATE* plps);
 void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst);
 void SFILTER_createHPFFIR8(HPFSTATE* phps);
-void func_002E3FE0(HPFSTATE* phps, int frequency, int rate);
+void SFILTER_calcHPFFIR8(HPFSTATE* phps, int frequency, int rate); // descriptive name
 void SFILTER_modifyHPFFIR8(HPFSTATE* phps, int frequency, int rate);
-void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain);
+void SFILTER_modifyHPFFIR8gain(HPFSTATE* phps, int frequency, int rate, float gain); // descriptive name
 int SFILTER_hpfFIR8(void* pstate, int frames, short* psrc, short* pdst, int requester);
-void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst);
-void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst);
+void SFILTER_rsfnearest(RSFSTATE* prss, int frames, short* psrc, short* pdst); // descriptive name
+void SFILTER_rsflinear(RSFSTATE* prss, int frames, short* psrc, short* pdst); // descriptive name
 void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor);
 int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method);
 int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void MIX_initreverb(int rate, SNDFXCONFIG* config);
 void MIX_restorereverb(void);
-void func_002E4F18(int frames, int* psrc, int* pdst); // adds psrc to pdst
-void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst);
+void MIXI_addbuffer(int frames, int* psrc, int* pdst); // descriptive name: adds psrc to pdst
+void MIXI_rundelay(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst); // descriptive name
 }
 
 void SFILTER_ft16init(FT16STATE* ps);
