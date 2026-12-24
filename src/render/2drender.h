@@ -10,15 +10,14 @@ struct tVec4F;
 class c2DRender {
 public:
     c2DRender(); // white
-    // Retail has copies of the next five in the files that call them: GCC doesn't inline a function that ends in a call, so it
-    // writes that one out, and the one it calls too.
+
     // Descriptive name: sets the colour things are drawn with.
     void setColour(const tARGB& colour) { setColour(colour.A, colour.R, colour.G, colour.B); }
-    // Descriptive name: sets the colour from red, green and blue.
+    // Descriptive name: the same without an alpha, which becomes 1.
     void setColour(const tRGB& colour) { setColour(colour.R, colour.G, colour.B); }
     // Descriptive name: sets the colour and its alpha.
     void setColour(float alpha, tRGB colour) { setColour(alpha, colour.R, colour.G, colour.B); }
-    // Descriptive name: sets the colour, with an alpha of 1.
+    // Descriptive name: sets the colour with an alpha of 1.
     void setColour(float r, float g, float b)
     {
         Colour.A = 1.0f;
@@ -27,9 +26,6 @@ public:
         Colour.B = b;
     }
     // Descriptive name: sets the colour from its four parts.
-    // Descriptive name: sets the colour from its channels. Retail stores a 0.0f channel from a float register
-    // (drawSaving__12cSaveOverlay); a plain assignment of 0.0f stores $zero.
-    // Descriptive name: sets the colour from its four parts.
     void setColour(float a, float r, float g, float b)
     {
         Colour.A = a;
@@ -37,9 +33,9 @@ public:
         Colour.G = g;
         Colour.B = b;
     }
-    // Descriptive name: fades the colour. Retail reads the factor before the alpha it multiplies
-    // (drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb).
+    // Descriptive name: fades the colour.
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
+
     // The drawing functions. Places and sizes are in the units of the view that is set, angles in degrees; top, left, right and
     // bottom are the edges of the part of the texture that is shown. drawRect, drawRotRect and drawLine are SSX 3's names, the
     // others are descriptive.
