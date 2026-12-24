@@ -51,13 +51,21 @@ inline char* contextData(UnkEventRec* rec)
     return reinterpret_cast<char*>(eventRules(rec)) + ((rec->extra * 3 + 3) & ~3);
 }
 
+// Descriptive name: a sentence of an event.
+inline VoxSentence* sentenceAt(UnkEventRec* rec, int i)
+{
+    unsigned short* offsets = rec->index;
+
+    return reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + offsets[i] * 4);
+}
+
 // One bit per event value that fits what the event's context data asks for.
 // Descriptive name: validParmsMask (SSX 3 has the same helper).
 inline int validParmsMask(UnkEventRec* rec, int* data)
 {
     unsigned int word = *reinterpret_cast<unsigned int*>(contextData(rec));
-    unsigned short bits = 0;
     unsigned short bit = 1;
+    unsigned short bits = 0;
 
     for (int i = 0; i < 20; i++) {
         if (func_002BDDF0(word, data[i + 1], i)) {
@@ -299,7 +307,7 @@ void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order)
     int i;
 
     for (i = 0; i < n; i++) {
-        sentence = reinterpret_cast<unsigned char*>(rec) + rec->index[i] * 4;
+        sentence = reinterpret_cast<unsigned char*>(sentenceAt(rec, i));
 
         weights[i] = iSPCH_DecodeWeight(*sentence);
         total += iSPCH_DecodeWeight(*sentence);
@@ -318,7 +326,7 @@ void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order)
         weights[i] = 0;
     }
     for (i = 0; i < n; i++) {
-        sentence = reinterpret_cast<unsigned char*>(rec) + rec->index[i] * 4;
+        sentence = reinterpret_cast<unsigned char*>(sentenceAt(rec, i));
 
         if (iSPCH_DecodeWeight(*sentence) == 0) {
             order[k] = i;
@@ -831,7 +839,7 @@ int func_002BDDF0(unsigned int word, unsigned int v, int j)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 int iSPCH_ChooseSentence(int* data)
 {
     unsigned char order[100];
@@ -885,7 +893,7 @@ int iSPCH_ChooseSentence(int* data)
                     if (index < 0 || index >= n) {
                         return result;
                     }
-                    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[index] * 4);
+                    sentence = sentenceAt(rec, index);
                     if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
                         fits = 0;
                     }
