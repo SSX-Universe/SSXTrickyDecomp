@@ -74,7 +74,9 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
 5. **Labels inside an object** that asm still uses need the object's size in `config/us/symbol_addrs.txt`
    (`gMemCardIconSys = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
    that are needed, and relink: `gRiderSequenceInfo`, which needed none, made another unit's `.rodata` come out 0x18
-   bytes short.
+   bytes short. If C++ of other units names such labels too (`D_0032DE8C` in `D_0032B390`), list every label at its address
+   in `symbol_addrs.txt` instead of the size: with the size the names exist nowhere (`tools/check_callees.py` fails), and
+   with only some of them listed splat doesn't write the others as `object + offset` and the link fails.
 6. **Check.** `./configure.py -c && ninja` must end with `out/SLUS_203.26: OK`. If it doesn't, compare where
    each piece lands in `out/SLUS_203.26.map` with its yaml address. Then build the objects
    (`./configure.py -c --objects && ninja`) and run `tools/check_bytes.py <unit>`.
