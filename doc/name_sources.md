@@ -310,8 +310,7 @@ rest of `realcore/system/*`, then EA SND (`snd/cmn/*`, `snd/mix/*`, `snd/ps2/*`,
 SDK (libgraph, libdma, libdev, libpad, libcdvd, libmpeg, libipu, libmc, libm) and the GCC runtime (`libgcc/*`). The
 libraries are older than SSX 3's: fewer files, smaller functions, some files in a different order.
 
-Kept in `_Unknown` (no single file supported): `tu_002BAB58` (now 0x2BAB58-0x2BAC78: the `cVideoPlayer` deleting
-destructor, `__tf12cVideoPlayer` and a static-init pair, really the tail of the video player before it), the
+Kept in `_Unknown` (no single file supported; `tu_002BAB58` is gone, see "Files from 0x220000 up"): the
 PATH unit `tu_002BECA0` (0x2BECA0-0x2C2040, see below), `tu_002C2088` (the Tricky-only
 `UnpackStreamingShape`), `tu_002C34D8` (a Tricky-only codec with a 0x47FB header), `tu_002C3730` (an older,
 second copy of `HUFF_decompress`: the full Huffman pair is `util/huffread`/`util/huffwrite` at 0x240EF8),
@@ -536,6 +535,15 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   0x5910) that `ai/` doesn't declare; `runCollideScript` is called without its arguments; the particle and emitter nodes'
   0x10-byte sub-object (`func_001D8488`/`001D8490`/`001D8B00`/`001D8D80`) is another unnamed class.
 
+### Files from 0x220000 up (2026-12-24)
+
+Borders proved by at least two signs in retail's own bytes. The names are in the table "Units with a file name since 2026-12-24".
+
+| Old unit or range | File | Evidence |
+|---|---|---|
+| 0x2BAB58-0x2BAC00 of `_Unknown/tu_002BAB58` | `video/ps2videoplayer` (its end) | one run of type names without a repeat (0x3B8D38-0x3B8E20) that the old border cut before `cVideoPlayer`; the file's one copy of `operator delete` (0x2BABC0) stands behind the base class's inline destructor and type info |
+| 0x2BAC00-0x2BAC78 of `_Unknown/tu_002BAB58` | `libgcc/ctors` (descriptive) | not EA's: the last entries of the linker's startup and exit lists. They register the exception-frame tables listed at 0x348678, directly before those lists, and are compiled without optimisation, with a frame pointer. It was taken for a static initialiser pair |
+
 ## Units with a file name since 2026-12-24
 
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file
@@ -571,3 +579,4 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
+| `tu_002B9FD8` | `src/video/ps2videoplayer` | descriptive | cPS2VideoPlayer, with its base class cVideoPlayer at the end |

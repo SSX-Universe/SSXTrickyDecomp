@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "bx/appman.h"
 #include "filesys.h"
 #include "filesys_state.h"
@@ -78,7 +79,7 @@ public:
 int supplyDataCallback(tMpeg* mpeg, void* data, void* player);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", createVideoPlayer__Fv);
+INCLUDE_ASM("video/ps2videoplayer", createVideoPlayer__Fv);
 #ifdef SKIP_ASM
 cVideoPlayer* createVideoPlayer()
 {
@@ -86,7 +87,7 @@ cVideoPlayer* createVideoPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", __15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", __15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 cPS2VideoPlayer::cPS2VideoPlayer()
 {
@@ -103,7 +104,7 @@ cPS2VideoPlayer::cPS2VideoPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", _$_15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", _$_15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 cPS2VideoPlayer::~cPS2VideoPlayer()
 {
@@ -116,7 +117,7 @@ cPS2VideoPlayer::~cPS2VideoPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", drainStream__15cPS2VideoPlayeri);
+INCLUDE_ASM("video/ps2videoplayer", drainStream__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
 // Throws away what a stream has buffered.
 void cPS2VideoPlayer::drainStream(int stream)
@@ -129,7 +130,7 @@ void cPS2VideoPlayer::drainStream(int stream)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", drawPicture__15cPS2VideoPlayerP5tMpegPUc);
+INCLUDE_ASM("video/ps2videoplayer", drawPicture__15cPS2VideoPlayerP5tMpegPUc);
 #ifdef SKIP_ASM
 // 85.1%, see doc/problematic_functions.md
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
@@ -173,7 +174,7 @@ void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", supplyDataCallback__FP5tMpegPvT1);
+INCLUDE_ASM("video/ps2videoplayer", supplyDataCallback__FP5tMpegPvT1);
 #ifdef SKIP_ASM
 // The MPEG library asks for more data through this.
 int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
@@ -182,7 +183,7 @@ int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", supplyData__15cPS2VideoPlayerP5tMpegPv);
+INCLUDE_ASM("video/ps2videoplayer", supplyData__15cPS2VideoPlayerP5tMpegPv);
 #ifdef SKIP_ASM
 // Hands the next chunk of the film to the MPEG library, or its end code once the stream is over.
 int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
@@ -212,7 +213,7 @@ int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot1__15cPS2VideoPlayerPCci);
+INCLUDE_ASM("video/ps2videoplayer", unknownSlot1__15cPS2VideoPlayerPCci);
 #ifdef SKIP_ASM
 // Plays a film to its end.
 void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
@@ -258,7 +259,7 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot3__15cPS2VideoPlayeri);
+INCLUDE_ASM("video/ps2videoplayer", unknownSlot3__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
 // Shows the next picture, or finishes once the pictures and the sound are over.
 void cPS2VideoPlayer::unknownSlot3(int value)
@@ -298,7 +299,7 @@ void cPS2VideoPlayer::unknownSlot3(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", shutDown__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", shutDown__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 // Frees everything the film used.
 void cPS2VideoPlayer::shutDown()
@@ -314,7 +315,7 @@ void cPS2VideoPlayer::shutDown()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot2__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", unknownSlot2__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 // Reads up to ten waiting inputs of the pads; the buttons 13 and 100 skip the film.
 void cPS2VideoPlayer::unknownSlot2()
@@ -336,7 +337,7 @@ void cPS2VideoPlayer::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot4__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", unknownSlot4__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 int cPS2VideoPlayer::unknownSlot4()
 {
@@ -344,7 +345,7 @@ int cPS2VideoPlayer::unknownSlot4()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot5__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", unknownSlot5__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 int cPS2VideoPlayer::unknownSlot5()
 {
@@ -352,6 +353,14 @@ int cPS2VideoPlayer::unknownSlot5()
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_002B9FD8", _vt$15cPS2VideoPlayer);
+INCLUDE_RODATA("video/ps2videoplayer", _vt$15cPS2VideoPlayer);
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", __tf15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", __tf15cPS2VideoPlayer);
+
+INCLUDE_ASM("video/ps2videoplayer", _$_12cVideoPlayer);
+
+INCLUDE_ASM("video/ps2videoplayer", __tf12cVideoPlayer);
+
+INCLUDE_ASM("video/ps2videoplayer", func_002BABC0__FPv);
+
+INCLUDE_RODATA("video/ps2videoplayer", _vt$12cVideoPlayer);

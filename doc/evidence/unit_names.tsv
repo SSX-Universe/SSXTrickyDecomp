@@ -27,3 +27,4 @@ _Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads 
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
+_Unknown/tu_002B9FD8	video/ps2videoplayer	descriptive	cPS2VideoPlayer, with its base class cVideoPlayer at the end

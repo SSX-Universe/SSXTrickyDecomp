@@ -337,8 +337,8 @@ segments:
       - [0x1b81d0, cpp, _Unknown/tu_002B71D0]
       - [0x1b89f8, cpp, _Unknown/tu_002B79F8]
       - [0x1b8ef0, cpp, gamesock/string_]
-      - [0x1bafd8, cpp, _Unknown/tu_002B9FD8]
-      - [0x1bbb58, cpp, _Unknown/tu_002BAB58]
+      - [0x1bafd8, cpp, video/ps2videoplayer]  # descriptive
+      - [0x1bbc00, cpp, libgcc/ctors]  # descriptive
       - [0x1bbc78, cpp, lib/spch/spchrslv]
       - [0x1bbdc0, cpp, lib/spch/spchinit]
       - [0x1bc060, cpp, lib/spch/spchbank]
@@ -628,7 +628,7 @@ segments:
       - [0x249468, .data, fe/fe3dwidgets]
       - [0x249470, .data, _Unknown/tu_002B7118]
       - [0x249670, .data, _Unknown/tu_002B79F8]
-      - [0x249678, data, _Unknown/tu_002BAB58]
+      - [0x249678, data, libgcc/ctors]
       - [0x249698, data] # the linker's startup and exit lists
       - [0x2498fc, .data, lib/spch/spchevnt]
       - [0x249904, data]
@@ -860,8 +860,7 @@ segments:
       - [0x2b99a0, .rodata, _Unknown/tu_002B6AE0]
       - [0x2b9a40, .rodata, _Unknown/tu_002B71D0]
       - [0x2b9b58, .rodata, gamesock/string_]
-      - [0x2b9c80, .rodata, _Unknown/tu_002B9FD8]
-      - [0x2b9dd8, .rodata, _Unknown/tu_002BAB58]
+      - [0x2b9c80, .rodata, video/ps2videoplayer]
       - [0x2b9e20, .rodata, lib/spch/spchrule]
       - [0x2b9e38, .rodata, _Unknown/tu_002BECA0]
       - [0x2b9e80, .rodata, shape/cmn/cluttype]
