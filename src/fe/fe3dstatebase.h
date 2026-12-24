@@ -1,12 +1,10 @@
 #ifndef FE_FE3DSTATEBASE_H
 #define FE_FE3DSTATEBASE_H
 
-#include "ui/uidef.h"
+#include "ui/fe3dgroup.h"
 
 // Descriptive file name (the real one isn't known). fe/fe3dwgroup.h includes this between its list
-// operators, where retail's order puts it: include fe/fe3dstate.h. It is a file of its own because the
-// out-of-line copies of these inline functions are in fe/fe3dstate, while the widgets' are in _Unknown/tu_002AD250.
-#pragma interface
+// operators, where retail's order puts it: include fe/fe3dstate.h.
 
 class cFE3DWidget;
 class cFE3DMenu;
@@ -148,7 +146,6 @@ public:
     void setCtrlBitsByCtrlIndex(char bit);
     // Descriptive name: SSX 3 (descriptive), ui/uistate.h: takes one pad out of the mask.
     void clearCtrlBits(char bit);
-    bool isUnknown10(int value) { return Unknown10 == value; }
 
     /* 0x10 */ int Unknown10; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
     /* 0x14 */ cFE3DState* Unknown14;

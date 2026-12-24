@@ -1,8 +1,6 @@
 #ifndef FE_FE3DSTATES_CHARACTER_H
 #define FE_FE3DSTATES_CHARACTER_H
 
-#pragma interface
-
 #include "ai/trickname.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
@@ -72,13 +70,13 @@ class cFE3DWTextEntry;
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
     cFE3DStateCharacterSelect();
-    virtual ~cFE3DStateCharacterSelect();
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 4; }
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType();
+    virtual ~cFE3DStateCharacterSelect() {}
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: Lays out all of the screen's widgets.
@@ -117,14 +115,14 @@ public:
 
 class cFE3DStateCharacterModify : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 6; }
     cFE3DStateCharacterModify() {}
-    virtual ~cFE3DStateCharacterModify();
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType();
+    virtual ~cFE3DStateCharacterModify() {}
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: Called when the closing on the way to the next screen has ended.
@@ -137,14 +135,14 @@ public:
 
 class cFE3DStateCharacterAccept : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 5; }
     cFE3DStateCharacterAccept() {}
-    virtual ~cFE3DStateCharacterAccept();
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType();
+    virtual ~cFE3DStateCharacterAccept() {}
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: Called with the other state when this one stops being the top of the stack.
@@ -161,6 +159,8 @@ public:
 // Size 0x110 or more.
 class cFE3DStateTrickBook : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 7; }
     cFE3DStateTrickBook()
         : Unknown54(0), Unknown58(0), Unknown5C(0), Unknown60(-1), Unknown64(-1)
     {
@@ -172,11 +172,9 @@ public:
         Unknown108 = 0;
         Unknown10C = 0;
     }
-    virtual ~cFE3DStateTrickBook();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType();
+    virtual ~cFE3DStateTrickBook() {}
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
     // Descriptive name: Called with the other state when this one stops being the top of the stack.
@@ -192,7 +190,7 @@ public:
     // Descriptive name: Called when the player selects a widget.
     virtual void onSelect(cFE3DWidget* widget);
 
-    int func_0028E358();
+    int func_0028E358() { return UnknownF4; }
     void func_0027A288(int index);
     void func_0027A4A8(int count);
 
@@ -212,16 +210,6 @@ public:
     /* 0x110 */ cFE3DIcon* Unknown110;
 };
 
-class cFE3DStateHintBook : public cFE3DState {
-public:
-    cFE3DStateHintBook() {}
-    virtual ~cFE3DStateHintBook();
-    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
-    virtual void onCreateScreen();
-    // Descriptive name: Called when the player selects a widget.
-    virtual void onSelect(cFE3DWidget* widget);
-};
-
 // Size 0x4F0 or more.
 class cFE3DStateRiderProfile : public cFE3DState {
 public:
@@ -230,7 +218,7 @@ public:
         Unknown54 = 0;
         Unknown4EC = 0;
     }
-    virtual ~cFE3DStateRiderProfile();
+    virtual ~cFE3DStateRiderProfile() {}
     // Descriptive name: Creates the screen that the selection leads to, 0 for none.
     virtual cFE3DState* createNextState();
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
@@ -266,11 +254,21 @@ public:
     /* 0x508 */ cFE3DWidget* RowMarker; // marks the row of the menu
 };
 
+class cFE3DStateHintBook : public cFE3DState {
+public:
+    cFE3DStateHintBook() {}
+    virtual ~cFE3DStateHintBook() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
+};
+
 // Size 0x90 or more.
 class cFE3DStateCustomBoard : public cFE3DState {
 public:
     cFE3DStateCustomBoard();
-    virtual ~cFE3DStateCustomBoard();
+    virtual ~cFE3DStateCustomBoard() {}
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
@@ -297,7 +295,7 @@ public:
 class cFE3DStateCustomBody : public cFE3DState {
 public:
     cFE3DStateCustomBody() { Unknown54 = 0; }
-    virtual ~cFE3DStateCustomBody();
+    virtual ~cFE3DStateCustomBody() {}
     // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
     virtual void onCreateScreen();
     // Descriptive name: Called with the other state when this one becomes the top of the stack.

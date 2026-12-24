@@ -40,21 +40,21 @@ public:
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
     cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent);
-    virtual ~cFE3DIconEntry();
+    virtual ~cFE3DIconEntry() {}
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
-    virtual int isIcon();
-    virtual int unknownSlot40();
+    virtual int isIcon() { return 1; }
+    virtual int unknownSlot40() { return 1; }
 };
 
 class cFE3DIconText : public cFE3DIconEntry {
 public:
     cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
-    virtual ~cFE3DIconText();
+    virtual ~cFE3DIconText() {}
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
-    virtual int isIcon();
+    virtual int isIcon() { return 1; }
+    virtual int unknownSlot41() { return 1; }
     // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
-    virtual int isEntry();
-    virtual int unknownSlot41();
+    virtual int isEntry() { return 1; }
 };
 
 #ifdef SKIP_ASM

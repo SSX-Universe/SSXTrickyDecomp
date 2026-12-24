@@ -2,10 +2,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-// The out-of-line copies of the inline functions of fe/fe3dmenu.h are emitted here.
-#pragma implementation "fe3dmenu.h"
-#endif
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
@@ -14,6 +10,59 @@
 #include "ui/overlaycolours.h"
 #include "ui/uilistops.h"
 #include "realmem.h"
+
+// An operator the menu runs over its entries: lays out the entries of a menu from the menu's own members. Size 0x40.
+class cListFE3DWMenuFormatOp : public cListOperator {
+public:
+    cListFE3DWMenuFormatOp(const t4Vector& position, int vertical, int alignment, float gap, const t4Vector& cell)
+        : Unknown10(position),
+          Unknown20(vertical),
+          Unknown24(alignment),
+          Unknown28(gap),
+          Unknown30(cell)
+    {
+    }
+    virtual void* onListNode(cListNode* pNode)
+    {
+        cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
+        if (widget->Unknown14) {
+            t4Vector position = Unknown10;
+            t4Vector size;
+            widget->unknownSlot37(&size);
+            if (Unknown20 == 0) {
+                if (Unknown30.Vector.X == 0.0f) {
+                    Unknown10.Vector.X += size.Vector.X + Unknown28;
+                } else {
+                    Unknown10.Vector.X += Unknown30.Vector.X + Unknown28;
+                }
+            } else {
+                if (Unknown30.Vector.Y == 0.0f) {
+                    Unknown10.Vector.Y += size.Vector.Y + Unknown28;
+                } else {
+                    Unknown10.Vector.Y += Unknown30.Vector.Y + Unknown28;
+                }
+            }
+            if (Unknown24 & 1) {
+                position.Vector.X += Unknown30.Vector.X - size.Vector.X;
+            } else if (!(Unknown24 & 2)) {
+                position.Vector.X += (Unknown30.Vector.X - size.Vector.X) * 0.5f;
+            }
+            if (Unknown24 & 8) {
+                position.Vector.Y += Unknown30.Vector.Y - size.Vector.Y;
+            } else if (!(Unknown24 & 4)) {
+                position.Vector.Y += (Unknown30.Vector.Y - size.Vector.Y) * 0.5f;
+            }
+            widget->setPosition(position);
+        }
+        return 0;
+    }
+
+    /* 0x10 */ t4Vector Unknown10;
+    /* 0x20 */ int Unknown20;
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ float Unknown28;
+    /* 0x30 */ t4Vector Unknown30;
+};
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
@@ -121,7 +170,7 @@ void cFE3DMenu::placeArrows()
                     t4Vector position = Unknown80;
                     position.Vector.X = min.Vector.X - size.Vector.X - 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    placeThing(Unknown148, position);
+                    Unknown148->setPosition(position);
                 }
             }
         }
@@ -136,7 +185,7 @@ void cFE3DMenu::placeArrows()
                     t4Vector position = Unknown80;
                     position.Vector.X = max.Vector.X + 5.0f;
                     position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                    placeThing(Unknown14C, position);
+                    Unknown14C->setPosition(position);
                 }
             }
         }
@@ -153,7 +202,7 @@ void cFE3DMenu::placeArrows()
                 t4Vector position = Unknown80;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                placeThing(Unknown148, position);
+                Unknown148->setPosition(position);
             }
         }
         if (Unknown14C) {
@@ -167,7 +216,7 @@ void cFE3DMenu::placeArrows()
                 t4Vector position = Unknown80;
                 position.Vector.X = x - 5.0f;
                 position.Vector.Y = middle - size.Vector.Y * 0.5f;
-                placeThing(Unknown14C, position);
+                Unknown14C->setPosition(position);
             }
         }
     }
@@ -202,7 +251,7 @@ void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.Y -= size.Vector.Y + Unknown15C;
         }
     }
-    placeThing(other, position);
+    other->setPosition(position);
 }
 #endif
 
@@ -234,7 +283,7 @@ void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
             position.Vector.Y += size.Vector.Y + Unknown15C;
         }
     }
-    placeThing(other, position);
+    other->setPosition(position);
 }
 #endif
 
@@ -247,7 +296,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     }
     if (Unknown10 && Unknown0EC) {
         Unknown0EC->skipTransition();
-        if (!Unknown0EC->isUnknown10(2)) {
+        if (!Unknown0EC->isOpen()) {
             return 0;
         }
     }
@@ -627,7 +676,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$_$_9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$__9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
 
 INCLUDE_ASM("fe/fe3dmenu", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
 
@@ -652,20 +701,8 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026F678__9cFE3DMenui);
 INCLUDE_ASM("fe/fe3dmenu", func_0026F680__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F688__9cFE3DMenuRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F688(const t4Vector& value)
-{
-    Unknown170 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F698__9cFE3DMenuff);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F698(float x, float y)
-{
-    func_0026F688(t4Vector(x, y, 0.0f, 0.0f));
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6C8__9cFE3DMenuP8t4Vector);
 

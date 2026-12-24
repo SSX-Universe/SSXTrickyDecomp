@@ -162,7 +162,7 @@ void cFEStateMCOverlay::onCreateScreen()
         cFE3DWText(this, Unknown2C78, cAppMan::TheAppMan->Unknown60);
     widget->ID = 16;
     widget->Unknown70 = 1;
-    placeThing(widget, t4Vector(0.0f, 50.0f, 0.0f, 0.0f));
+    widget->setPosition(t4Vector(0.0f, 50.0f, 0.0f, 0.0f));
     widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     setText(widget, "  ");
     Unknown2C78->addToEnd(widget);
@@ -194,9 +194,9 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C7C->Unknown70 = 1;
     cFE3DWText* status = Unknown2C7C;
     if (mSave) {
-        placeThing(status, t4Vector(20.0f, 255.0f, 0.0f, 0.0f));
+        status->setPosition(t4Vector(20.0f, 255.0f, 0.0f, 0.0f));
     } else {
-        placeThing(status, t4Vector(20.0f, 280.0f, 0.0f, 0.0f));
+        status->setPosition(t4Vector(20.0f, 280.0f, 0.0f, 0.0f));
     }
     Unknown2C7C->unknownSlot38(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C7C);
@@ -206,7 +206,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C80->setVisible(0);
     Unknown2C80->Unknown70 = 1;
     cFE3DWText* prompt = Unknown2C80;
-    placeThing(prompt, t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
+    prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
     Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Unknown2C80);
     func_002742E8();
@@ -313,7 +313,7 @@ void cFEStateMCOverlay::onUpdate()
         Unknown2C80->unknownSlot9(colour);
     }
     if (mAction == 0 && mState < 4 && mState >= 2) {
-        if (!isUnknown10(2)) {
+        if (!isOpen()) {
             getWidget(this, 0xB)->setVisible(0);
             Unknown2C78->setVisible(0);
             D_00348028 = 0;
@@ -1066,7 +1066,7 @@ void cFEStateMCOverlay::func_00292E70()
     float height = size.y();
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Unknown80.y() + 60.0f;
-    placeThing(widget, position);
+    widget->setPosition(position);
     widget->setVisible(1);
     widget = getWidget(this, 0x16);
     mpMemCard->GetStatus(text);
@@ -1074,7 +1074,7 @@ void cFEStateMCOverlay::func_00292E70()
     widget->unknownSlot37(&size);
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Unknown80.y() + 60.0f + height + 7.0f;
-    placeThing(widget, position);
+    widget->setPosition(position);
     widget->setVisible(1);
 }
 #endif
@@ -1107,34 +1107,12 @@ void cFEStateMCOverlay::onGainFocus(cFE3DState* other)
 INCLUDE_ASM("fe/fe3dstatemcoverlay", _GLOBAL_$I$__17cFEStateMCOverlayii);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", drawDeviceSelect__17cFEStateMCOverlay);
-#ifdef SKIP_ASM
-void cFEStateMCOverlay::drawDeviceSelect()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A88__17cFEStateMCOverlay);
-#ifdef SKIP_ASM
-void cFEStateMCOverlay::func_001D3A88()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293220__17cFEStateMCOverlay);
-#ifdef SKIP_ASM
-int cFEStateMCOverlay::func_00293220()
-{
-    return Unknown480;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", getStateType__17cFEStateMCOverlay);
-#ifdef SKIP_ASM
-int cFEStateMCOverlay::getStateType()
-{
-    return 13;
-}
-#endif
 
 INCLUDE_RODATA("fe/fe3dstatemcoverlay", D_003B12B8);
 
@@ -1147,62 +1125,22 @@ INCLUDE_RODATA("fe/fe3dstatemcoverlay", _vt$14cFE3DIconEntry);
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", isEntry__13cFE3DIconText);
-#ifdef SKIP_ASM
-int cFE3DIconText::isEntry()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot41__13cFE3DIconText);
-#ifdef SKIP_ASM
-int cFE3DIconText::unknownSlot41()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", isIcon__13cFE3DIconText);
-#ifdef SKIP_ASM
-int cFE3DIconText::isIcon()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_13cFE3DIconText);
-#ifdef SKIP_ASM
-cFE3DIconText::~cFE3DIconText()
-{
-}
-#endif
 
 INCLUDE_RODATA("fe/fe3dstatemcoverlay", D_003B1820);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf13cFE3DIconText);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot40__14cFE3DIconEntry);
-#ifdef SKIP_ASM
-int cFE3DIconEntry::unknownSlot40()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", isIcon__14cFE3DIconEntry);
-#ifdef SKIP_ASM
-int cFE3DIconEntry::isIcon()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_14cFE3DIconEntry);
-#ifdef SKIP_ASM
-cFE3DIconEntry::~cFE3DIconEntry()
-{
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf14cFE3DIconEntry);
 

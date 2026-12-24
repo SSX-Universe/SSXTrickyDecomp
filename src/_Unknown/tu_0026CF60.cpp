@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 #include "main/gamedata.h"
 #include "render/bxps2tex.h"

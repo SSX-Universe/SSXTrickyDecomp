@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_002B51D8.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
@@ -424,137 +423,28 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
 INCLUDE_ASM("_Unknown/tu_002B51D8", _GLOBAL_$I$unknownSlot44__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", isList__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::isList()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", setSelectedByIndex__10cFE3DWListi);
-#ifdef SKIP_ASM
-void cFE3DWList::setSelectedByIndex(int index)
-{
-    cList& entries = List;
-    cFE3DWidget* previous = Unknown140;
-    cFE3DWidget* widget = static_cast<cFE3DWidget*>(entries.getByIndex(index));
-    if (widget) {
-        if (Unknown140) {
-            Unknown140->setFocus(0);
-        }
-        if (Unknown0A0) {
-            widget->setFocus(1);
-        }
-        Unknown140 = widget;
-    }
-    if (ListKind == 2) {
-        func_002B5668(static_cast<cFE3DWidget*>(entries.first()), Unknown140, 1);
-    } else if (ListKind != 1 && Unknown140 != previous) {
-        func_002B5668(previous, Unknown140, 1);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", destroyListNode__10cFE3DWList);
-#ifdef SKIP_ASM
-void cFE3DWList::destroyListNode()
-{
-    if (Unknown194) {
-        delete Unknown194;
-    }
-    Unknown194 = 0;
-    cFE3DMenu::destroyListNode();
-    NumShown = 0;
-    FirstShown = 0;
-    LastShown = 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", setActiveDefaultStartData__10cFE3DWList);
-#ifdef SKIP_ASM
-void cFE3DWList::setActiveDefaultStartData()
-{
-    cFE3DMenu::setActiveDefaultStartData();
-    if (Unknown194) {
-        Unknown194->setActiveDefaultStartData();
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot13__10cFE3DWListRC8t4Vector);
-#ifdef SKIP_ASM
-// Moves the list and everything in it.
-void cFE3DWList::unknownSlot13(const t4Vector& value)
-{
-    {
-        cListFE3DOffsetOp op;
-        op.Offset = value;
-        List.traverseFlat(&op);
-        t4Vector offset = value;
-        offset.Vector.W = 0;
-        Unknown80 += offset;
-        if (Unknown148) {
-            Unknown148->unknownSlot13(value);
-        }
-        if (Unknown14C) {
-            Unknown14C->unknownSlot13(value);
-        }
-    }
-    if (Unknown194) {
-        Unknown194->unknownSlot13(value);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B67F8__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::func_002B67F8()
-{
-    return NumShown;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6800__10cFE3DWListi);
-#ifdef SKIP_ASM
-void cFE3DWList::func_002B6800(int value)
-{
-    NumShown = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6808__10cFE3DWListP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DWList::func_002B6808(cFE3DWidget* value)
-{
-    Unknown194 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6810__10cFE3DWList);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DWList::func_002B6810()
-{
-    return Unknown194;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", setStyle__10cFE3DWListi);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", getStyle__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::getStyle()
-{
-    return ListKind;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", _$_10cFE3DWList);
-#ifdef SKIP_ASM
-cFE3DWList::~cFE3DWList()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWListP10cFE3DStateP11cFE3DWidgetiiii);
 
