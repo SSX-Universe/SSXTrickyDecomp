@@ -667,7 +667,7 @@ segments:
       - [0x249028, .data, fe/fe3dstatemcoverlay]
       - [0x249030, .data, fe/fe3dstates_title]
       - [0x2491d0, .data, fe/fe3dstates_options]
-      - [0x249468, data]
+      - [0x249468, .data, fe/fe3dwidgets]
       - [0x249470, .data, _Unknown/tu_002B7118]
       - [0x249670, .data, _Unknown/tu_002B79F8]
       - [0x249678, data, _Unknown/tu_002BAB58]
