@@ -74,7 +74,9 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
 5. **Labels inside an object** that asm still uses need the object's size in `config/us/symbol_addrs.txt`
    (`gMemCardIconSys = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
    that are needed, and relink: `gRiderSequenceInfo`, which needed none, made another unit's `.rodata` come out 0x18
-   bytes short.
+   bytes short. If C++ of other units names such labels too (`D_0032DE8C` in `D_0032B390`), list every label at its address
+   in `symbol_addrs.txt` instead of the size: with the size the names exist nowhere (`tools/check_callees.py` fails), and
+   with only some of them listed splat doesn't write the others as `object + offset` and the link fails.
 6. **Check.** `./configure.py -c && ninja` must end with `out/SLUS_203.26: OK`. If it doesn't, compare where
    each piece lands in `out/SLUS_203.26.map` with its yaml address. Then build the objects
    (`./configure.py -c --objects && ninja`) and run `tools/check_bytes.py <unit>`.
@@ -139,12 +141,12 @@ functions that read it where possible so that GCC doesn't fold its values into t
 - **The symbol often holds more than the table**: strings nothing labels follow it. Add a label at the table's end
   (rounded to 8) in `config/us/rodata_labels.txt` and `INCLUDE_RODATA` the rest.
 - **A table used by one function** is moved by splat into that function's asm file. To define it in C++, give it
-  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168720's eight tables).
+  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168360's eight tables).
 - `INCLUDE_ASM` and `INCLUDE_RODATA` now use `.pushsection`/`.popsection`. GCC writes no section directive between
   two variables, so a definition after an asm block that left `.text` current landed in `.text`.
 
-`_Unknown/tu_00168720` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
-`tu_00168720_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
+`_Unknown/tu_00168360` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
+`tu_00168360_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
 
 ## Stage B: units linked from their compiled C++ (2026-12-24)
 

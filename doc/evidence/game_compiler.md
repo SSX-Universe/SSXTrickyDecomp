@@ -38,7 +38,7 @@ and stack slot choice. In 7 of the 14, retail has 991111b's code at every site w
 |---|---|---|---|
 | `_$_15cBoarderHandler` | `ai/boarder` | 99.42% | match |
 | `__15cBoarderHandleris` | `ai/boarder` | 99.35% | match |
-| `averageStats__15tAIUnknownTablePUcPCUc` | `_Unknown/tu_00168720` | 99.21% | match |
+| `averageStats__15tAIUnknownTablePUcPCUc` | `_Unknown/tu_00168360` | 99.21% | match |
 | `Update__12cPS2GridMeshP8t3Vector` | `render/ps2graphicsman` | 99.94% | match |
 | `LoadBoardPrograms__8cBXAudio` | `sound/bxaudio` | 99.14% | match |
 | `shutdown__3cAI` | `ai/ai` | 85.16% | 85.22% |

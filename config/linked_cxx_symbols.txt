@@ -10,3 +10,4 @@ __ti12cSndPlayOpts = 0x0040BC08;
 __ti10cBxObjNode = 0x003BBBE8;
 __ti18cCourseResolve_PS2 = 0x0040BD18;
 __ti8cBoarder = 0x0040AF48;
+__ti13cSkelSequence = 0x0040BB48;

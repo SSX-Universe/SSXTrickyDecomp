@@ -1,7 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "main/game.h"
+#include "ai/boarder.h"
 #include "main/gamedata.h"
-#include "ai/ai.h"
 #include "bx/appman.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
@@ -246,4 +247,5 @@ INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$freeReplayFile__15tAIUnknownTable
 INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$freeReplayFile__15tAIUnknownTable);
 #ifdef SKIP_ASM
 tAIUnknownTable D_0032B390; // its constructor and the colours make the initialiser
+tAIUnknown32ECA0 D_0032ECA0[5] = { { 0 } };
 #endif

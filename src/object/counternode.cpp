@@ -70,7 +70,7 @@ bool cControllerNode::runExpireScript()
 {
     int script = getWScriptHeaderId(&gCourseData, Instance, 3);
     if (script >= 0) {
-        startScript(script, Instance);
+        cScriptNode::startScript(script, Instance);
         return true;
     }
     return false;
@@ -284,7 +284,7 @@ void cCounterNode::update()
     if (Count <= 0) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script >= 0) {
-            startScript(script, Instance);
+            cScriptNode::startScript(script, Instance);
         }
         expire(false);
     } else if (StateUnknown0C > 0 && --StateUnknown0C == 0) {
