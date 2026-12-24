@@ -5,13 +5,51 @@
 
 struct tPadDeviceState;
 
+// The bits of a pad's buttons. The names are those of the game's own table, kPadButtonNames (input/input.cpp), which the
+// button map files use; SHIFT and SHIFT2 are L1/R1 and L2/R2. UP to LEFT, a direction by either the d-pad or the left stick,
+// and SHOULDERS are descriptive names.
+enum ePadButton {
+    PAD_DPAD_UP = 0x1,
+    PAD_DPAD_DOWN = 0x2,
+    PAD_DPAD_RIGHT = 0x4,
+    PAD_DPAD_LEFT = 0x8,
+    PAD_SQUARE = 0x10,
+    PAD_TRIANGLE = 0x20,
+    PAD_CIRCLE = 0x40,
+    PAD_START = 0x80,
+    PAD_SELECT = 0x100,
+    PAD_LSHIFT = 0x200,
+    PAD_RSHIFT = 0x400,
+    PAD_X = 0x800,
+    PAD_LSHIFT2 = 0x1000,
+    PAD_RSHIFT2 = 0x2000,
+    PAD_LJOY = 0x4000,
+    PAD_RJOY = 0x8000,
+    PAD_LJOY_UP = 0x20000,
+    PAD_LJOY_DOWN = 0x40000,
+    PAD_LJOY_RIGHT = 0x80000,
+    PAD_LJOY_LEFT = 0x100000,
+    PAD_RJOY_UP = 0x200000,
+    PAD_RJOY_DOWN = 0x400000,
+    PAD_RJOY_RIGHT = 0x800000,
+    PAD_RJOY_LEFT = 0x1000000,
+    PAD_UP = PAD_DPAD_UP | PAD_LJOY_UP,
+    PAD_DOWN = PAD_DPAD_DOWN | PAD_LJOY_DOWN,
+    PAD_RIGHT = PAD_DPAD_RIGHT | PAD_LJOY_RIGHT,
+    PAD_LEFT = PAD_DPAD_LEFT | PAD_LJOY_LEFT,
+    PAD_SHOULDERS = PAD_LSHIFT | PAD_RSHIFT | PAD_LSHIFT2 | PAD_RSHIFT2,
+};
+
 // A pad as the menu system reads it. The vtable pointer sits at 0x38 (GCC 2.x layout). Virtuals are in the order
 // of the retail vtable; slots 8-10 are pure here and filled in by cPS2Device (cPS2Device::GetInputBufferSize,
 // ::Read, ::ConvertToBxFormat in the early hand-given names). Only the members used by decompiled code are declared.
 class cPadDevice {
 public:
     cPadDevice();
-    virtual ~cPadDevice();
+    virtual ~cPadDevice() {}
+    int func_0017AB50() { return Unknown00; }
+    // Descriptive name: whether the pad was connected when it was last read.
+    int isConnected() { return Unknown04; }
     // Descriptive name: whether the pad says how hard this button is pressed.
     virtual int hasPressure(int button); // whether a button reports pressure
     // Descriptive name: how hard a button is pressed, from 0 to 1.
@@ -60,9 +98,6 @@ public:
     int getPressed();
     // Descriptive name: the buttons held.
     int getHeld();
-    // Descriptive name: whether the pad was connected when it was last read.
-    int isConnected();
-    int func_0017AB50();
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;

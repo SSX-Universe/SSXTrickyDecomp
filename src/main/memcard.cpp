@@ -763,10 +763,10 @@ void cMCOverlayManager::UpdateNoCardsError()
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         gNoCardsBackPressed = 1;
         onCancel();
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         gNoCardsRetryPressed = 1;
         onAccept();
     }
@@ -820,10 +820,10 @@ void cMCOverlayManager::UpdateCardInvalid()
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gCardInvalidBackPressed = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gCardInvalidRetryPressed = 1;
     }
@@ -877,10 +877,10 @@ void cMCOverlayManager::UpdateFormatConfirm()
         }
     }
     int keys = getInput();
-    if (keys & 0x800) {
+    if (keys & PAD_X) {
         onCancel();
         SetState(7);
-    } else if (keys & 0x20) {
+    } else if (keys & PAD_TRIANGLE) {
         onAccept();
         gFormatConfirmed = 1;
     }
@@ -962,10 +962,10 @@ void cMCOverlayManager::UpdateNoFreeBlocks()
         }
     }
     int keys = getInput();
-    if (keys & 0x800) {
+    if (keys & PAD_X) {
         onAccept();
         gNoBlocksRetryPressed = 1;
-    } else if (keys & 0x20) {
+    } else if (keys & PAD_TRIANGLE) {
         onCancel();
         gNoBlocksBackPressed = 1;
     }
@@ -977,10 +977,10 @@ INCLUDE_ASM("main/memcard", UpdateSaveDone__17cMCOverlayManager);
 void cMCOverlayManager::UpdateSaveDone()
 {
     int keys = getInput();
-    if (keys & 0x80) {
+    if (keys & PAD_START) {
         onAccept();
         SetState(1);
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         SetState(1);
     }
@@ -1122,18 +1122,18 @@ void cMCOverlayManager::UpdateSave()
         }
     }
     int buttons = getInput();
-    if (buttons & 0x20) {
+    if (buttons & PAD_TRIANGLE) {
         onCancel();
         gSaveBackPressed = 1;
-    } else if (buttons & 0x800) {
+    } else if (buttons & PAD_X) {
         onAccept();
         gSavePressed = 1;
-    } else if (buttons & 0x40) {
+    } else if (buttons & PAD_CIRCLE) {
         onAccept();
         gSaveDeletePressed = 1;
-    } else if (buttons & 0x20001) {
+    } else if (buttons & PAD_UP) {
         OnHighlightPrevFile();
-    } else if (buttons & 0x40002) {
+    } else if (buttons & PAD_DOWN) {
         OnHighlightNextFile();
     }
 }
@@ -1213,10 +1213,10 @@ void cMCOverlayManager::UpdateLoadDone()
         SetState(1);
     } else {
         int keys = getInput();
-        if (keys & 0x80) {
+        if (keys & PAD_START) {
             onAccept();
             SetState(1);
-        } else if (keys & 0x800) {
+        } else if (keys & PAD_X) {
             onAccept();
             SetState(1);
         }
@@ -1299,18 +1299,18 @@ void cMCOverlayManager::UpdateLoad()
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gLoadBackPressed = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gLoadPressed = 1;
-    } else if (keys & 0x40) {
+    } else if (keys & PAD_CIRCLE) {
         onAccept();
         gLoadDeletePressed = 1;
-    } else if (keys & 0x20001) {
+    } else if (keys & PAD_UP) {
         OnHighlightPrevFile();
-    } else if (keys & 0x40002) {
+    } else if (keys & PAD_DOWN) {
         OnHighlightNextFile();
     }
 }
@@ -1360,10 +1360,10 @@ void cMCOverlayManager::UpdateDeleteConfirm()
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onCancel();
         gDeleteCancelled = 1;
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onAccept();
         gDeleteConfirmed = 1;
     }
@@ -1452,10 +1452,10 @@ void cMCOverlayManager::UpdateOverwriteConfirm()
         }
     }
     int keys = getInput();
-    if (keys & 0x20) {
+    if (keys & PAD_TRIANGLE) {
         onAccept();
         SetState(7);
-    } else if (keys & 0x800) {
+    } else if (keys & PAD_X) {
         onCancel();
         gOverwriteConfirmed = 1;
     }

@@ -18,11 +18,11 @@ Snapshot as of 2026-12-24.
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 488 of the matching functions (23,880 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 492 of the matching functions (24,120 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,174 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,170 matching functions written as C++ by hand.
 
 Code matched: 1,853,684 of 1,987,712 bytes (93.26%).
 
@@ -794,7 +794,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::updateBoost` | Matching | 100.00% | 336 |
 | `cBoarderHandler::updateControl(tControlCmd const &)` | Matching | 100.00% | 232 |
 | `cBoarder::updateGridCell` | Matching | 100.00% | 176 |
-| `cBoarder::updateLeanAnim` | Matching | 100.00% | 712 |
+| `cBoarder::updateHairAnim` | Matching | 100.00% | 712 |
 | `cBoarder::updateRelation(cBoarder *)` | Matching | 100.00% | 200 |
 | `cBoarder::updateTimeWarp(float)` | Matching | 100.00% | 72 |
 | `cBoarder::updateTrackPath` | Matching | 100.00% | 888 |
@@ -810,56 +810,56 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `global constructors keyed to mapAIDToGAD(int, cBoarder *)` | Matching | 100.00% | 128 |
-| `cAIUnknown46C0::cAIUnknown46C0(void)` | Matching | 100.00% | 200 |
-| `cAIUnknown46C0::changeHeadingOffset(float)` | Matching | 100.00% | 80 |
-| `cAIUnknown46C0::changeIsFlipped(bool)` | Matching | 100.00% | 80 |
-| `cAIUnknown46C0::checkForSoundEvents(cBoarderSequence *)` | Matching | 100.00% | 144 |
-| `cAIUnknown46C0::expireAnimation` | Matching | 100.00% | 200 |
-| `cAIUnknown46C0::expireRule(cBoarderSequence *)` | Matching | 100.00% | 328 |
-| `cAIUnknown46C0::func_0015F020` | Matching | 100.00% | 48 |
-| `cAIUnknown46C0::func_0015F050` | Matching | 100.00% | 16 |
-| `cAIUnknown46C0::func_00160B20(cBoarderSequence *)` | Matching | 100.00% | 1528 |
-| `cAIUnknown46C0::func_00161300(cBoarderSequence *)` | Matching | 100.00% | 64 |
-| `cAIUnknown46C0::func_00161360(cBoarderSequence *)` | Matching | 100.00% | 64 |
-| `cAIUnknown46C0::func_001613A0(cBoarderSequence *)` | Matching | 100.00% | 96 |
-| `cAIUnknown46C0::func_00161400(cBoarderSequence *)` | Matching | 100.00% | 296 |
-| `cAIUnknown46C0::func_00161528(cBoarderSequence *)` | Matching | 100.00% | 64 |
-| `cAIUnknown46C0::func_00161568(cBoarderSequence *)` | Matching | 100.00% | 64 |
-| `cAIUnknown46C0::func_001615A8(cBoarderSequence *)` | Matching | 100.00% | 64 |
-| `cAIUnknown46C0::func_001615E8(cBoarderSequence *)` | Matching | 100.00% | 88 |
-| `cAIUnknown46C0::getAnimMark(int)` | Matching | 100.00% | 176 |
-| `cAIUnknown46C0::getCurrentAnimCategory(int)` | Matching | 100.00% | 56 |
-| `cAIUnknown46C0::getCurrentAnimDuration(int)` | Matching | 100.00% | 120 |
-| `cAIUnknown46C0::getCurrentAnimFramePercent(int)` | Matching | 100.00% | 88 |
-| `cAIUnknown46C0::getCurrentAnimID(int)` | Matching | 100.00% | 16 |
-| `cAIUnknown46C0::getCurrentAnimMarkTime(int, int)` | Matching | 100.00% | 144 |
-| `cAIUnknown46C0::getCurrentAnimPosition(int)` | Matching | 100.00% | 200 |
+| `cBoarderAnim::cBoarderAnim(void)` | Matching | 100.00% | 200 |
+| `cBoarderAnim::blendOutAll` | Matching | 100.00% | 16 |
+| `cBoarderAnim::changeHeadingOffset(float)` | Matching | 100.00% | 80 |
+| `cBoarderAnim::changeIsFlipped(bool)` | Matching | 100.00% | 80 |
+| `cBoarderAnim::checkForSoundEvents(cBoarderSequence *)` | Matching | 100.00% | 144 |
+| `cBoarderAnim::expireAnimation` | Matching | 100.00% | 200 |
+| `cBoarderAnim::expireIntoCrunchCycle(cBoarderSequence *)` | Matching | 100.00% | 64 |
+| `cBoarderAnim::expireIntoFakieCruise(cBoarderSequence *)` | Matching | 100.00% | 64 |
+| `cBoarderAnim::expireIntoFallingCycle(cBoarderSequence *)` | Matching | 100.00% | 64 |
+| `cBoarderAnim::expireRule(cBoarderSequence *)` | Matching | 100.00% | 328 |
+| `cBoarderAnim::expireSwitch(cBoarderSequence *)` | Matching | 100.00% | 88 |
+| `cBoarderAnim::getAnimMark(int)` | Matching | 100.00% | 176 |
+| `cBoarderAnim::getCurrentAnimCategory(int)` | Matching | 100.00% | 56 |
+| `cBoarderAnim::getCurrentAnimDuration(int)` | Matching | 100.00% | 120 |
+| `cBoarderAnim::getCurrentAnimFramePercent(int)` | Matching | 100.00% | 88 |
+| `cBoarderAnim::getCurrentAnimID(int)` | Matching | 100.00% | 16 |
+| `cBoarderAnim::getCurrentAnimMarkTime(int, int)` | Matching | 100.00% | 144 |
+| `cBoarderAnim::getCurrentAnimPosition(int)` | Matching | 100.00% | 200 |
 | `initAnimMap()` | Matching | 100.00% | 16040 |
-| `cAIUnknown46C0::isCurrentAnimEndFlag(int)` | Matching | 100.00% | 120 |
-| `cAIUnknown46C0::isCurrentAnimEventJustSet(int, int)` | Matching | 100.00% | 80 |
-| `cAIUnknown46C0::isCurrentAnimEventSet(int, int)` | Matching | 100.00% | 80 |
+| `cBoarderAnim::isCurrentAnimEndFlag(int)` | Matching | 100.00% | 120 |
+| `cBoarderAnim::isCurrentAnimEventJustSet(int, int)` | Matching | 100.00% | 80 |
+| `cBoarderAnim::isCurrentAnimEventSet(int, int)` | Matching | 100.00% | 80 |
 | `mapAIDToGAD(int, cBoarder*)` | Matching | 100.00% | 280 |
-| `cAIUnknown46C0::onExpireNOP(cBoarderSequence *, int)` | Matching | 100.00% | 96 |
-| `cAIUnknown46C0::onUpdateASYNC_GATEROCK(cBoarderSequence *)` | Matching | 100.00% | 48 |
-| `cAIUnknown46C0::onUpdateCYCLE(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
-| `cAIUnknown46C0::onUpdateFWD(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
-| `cAIUnknown46C0::onUpdateHOLD_LAST(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
-| `cAIUnknown46C0::play(int, int, int)` | Matching | 100.00% | 216 |
-| `cAIUnknown46C0::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 112 |
-| `cAIUnknown46C0::reset` | Matching | 100.00% | 144 |
-| `cAIUnknown46C0::setAnimMark(int, int)` | Matching | 100.00% | 320 |
-| `cAIUnknown46C0::setupAnimation` | Matching | 100.00% | 632 |
-| `cAIUnknown46C0::startSequence(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | Matching | 100.00% | 672 |
-| `cAIUnknown46C0::stopKind(int)` | Matching | 100.00% | 136 |
-| `cAIUnknown46C0::updateAirSwitch(cBoarderSequence *)` | Matching | 100.00% | 144 |
-| `cAIUnknown46C0::updateAirTurn(cBoarderSequence *)` | Matching | 100.00% | 976 |
-| `cAIUnknown46C0::updateAnimation(float)` | Matching | 100.00% | 176 |
-| `cAIUnknown46C0::updateLean(cBoarderSequence *, float)` | Matching | 100.00% | 488 |
-| `cAIUnknown46C0::updatePlain(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
-| `cAIUnknown46C0::updateRule(cBoarderSequence *, float)` | Matching | 100.00% | 376 |
-| `cAIUnknown46C0::updateSwitch(cBoarderSequence *, float)` | Matching | 100.00% | 224 |
-| `cAIUnknown46C0::updateTurn(cBoarderSequence *, float)` | Matching | 100.00% | 1136 |
-| `cAIUnknown46C0::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 120 |
+| `cBoarderAnim::onExpireINTO_AIR(cBoarderSequence *)` | Matching | 100.00% | 64 |
+| `cBoarderAnim::onExpireINTO_CRUISE(cBoarderSequence *)` | Matching | 100.00% | 96 |
+| `cBoarderAnim::onExpireINTO_SPIN_CYC(cBoarderSequence *)` | Matching | 100.00% | 296 |
+| `cBoarderAnim::onExpireNOP(cBoarderSequence *, int)` | Matching | 100.00% | 96 |
+| `cBoarderAnim::onUpdateASYNC_AIR_ADJ(cBoarderSequence *)` | Matching | 100.00% | 976 |
+| `cBoarderAnim::onUpdateASYNC_GATEROCK(cBoarderSequence *)` | Matching | 100.00% | 48 |
+| `cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence *)` | Matching | 100.00% | 1528 |
+| `cBoarderAnim::onUpdateASYNC_RAIL(cBoarderSequence *, float)` | Matching | 100.00% | 488 |
+| `cBoarderAnim::onUpdateCYCLE(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
+| `cBoarderAnim::onUpdateFWD(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
+| `cBoarderAnim::onUpdateHOLD_LAST(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
+| `cBoarderAnim::play(int, int, int)` | Matching | 100.00% | 216 |
+| `cBoarderAnim::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 112 |
+| `cBoarderAnim::removeAll` | Matching | 100.00% | 48 |
+| `cBoarderAnim::reset` | Matching | 100.00% | 144 |
+| `cBoarderAnim::setAnimMark(int, int)` | Matching | 100.00% | 320 |
+| `cBoarderAnim::setupAnimation` | Matching | 100.00% | 632 |
+| `cBoarderAnim::startSequence(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | Matching | 100.00% | 672 |
+| `cBoarderAnim::stopKind(int)` | Matching | 100.00% | 136 |
+| `cBoarderAnim::updateAirCycle(cBoarderSequence *)` | Matching | 100.00% | 144 |
+| `cBoarderAnim::updateAnimation(float)` | Matching | 100.00% | 176 |
+| `cBoarderAnim::updateHoldMark(cBoarderSequence *, float)` | Matching | 100.00% | 8 |
+| `cBoarderAnim::updateRule(cBoarderSequence *, float)` | Matching | 100.00% | 376 |
+| `cBoarderAnim::updateSwitch(cBoarderSequence *, float)` | Matching | 100.00% | 224 |
+| `cBoarderAnim::updateTakeoff(cBoarderSequence *)` | Matching | 100.00% | 64 |
+| `cBoarderAnim::updateTurn(cBoarderSequence *, float)` | Matching | 100.00% | 1136 |
+| `cBoarderAnim::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 120 |
 
 ### `ai/boardercollide` (descriptive)
 
@@ -1041,24 +1041,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequenceState type_info function` | Matching | 100.00% | 80 |
 | `tAnimMemBank::allocate(int)` | Matching | 100.00% | 64 |
 | `tSkelSequenceList::changeHeadingOffset(float)` | Matching | 100.00% | 56 |
+| `tSkelSequenceList::clearExpireRules` | Matching | 100.00% | 56 |
+| `cBoarderSequence::clearHoldFrame` | Matching | 100.00% | 16 |
+| `cBoarderSequence::clear` | Matching | 100.00% | 272 |
 | `cAnimBankMan::createAnim(tAnimKey)` | Matching | 100.00% | 224 |
 | `tAnimBankEntry::createAnim(int)` | Matching | 100.00% | 160 |
 | `tSequenceAnim::destroy` | Matching | 100.00% | 136 |
+| `cBoarderSequence::destroy` | Matching | 100.00% | 56 |
 | `cBoarderSequence::fadeIn(int)` | Matching | 100.00% | 72 |
 | `tSkelSequenceList::fadeOutAll(int)` | Matching | 100.00% | 88 |
 | `cBoarderSequence::fadeOut(int)` | Matching | 100.00% | 176 |
 | `tAnimBankEntry::func_001589B0` | Matching | 100.00% | 8 |
 | `cAnimBankMan::func_00159140(int)` | Matching | 100.00% | 16 |
-| `tSkelSequenceList::func_0015A760` | Matching | 100.00% | 56 |
-| `cBoarderSequence::func_0015AA18` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AA28(int)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AA30(bool)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AA38(int)` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AAC8(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AAD8(int) const` | Matching | 100.00% | 16 |
-| `cBoarderSequence::func_0015AB48(void) const` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AB50(void) const` | Matching | 100.00% | 8 |
-| `cBoarderSequence::func_0015AB68(int) const` | Matching | 100.00% | 24 |
 | `func_0015AC98` | Matching (inline copy) | 100.00% | 64 |
 | `func_0015ACD8` | Matching (inline copy) | 100.00% | 64 |
 | `func_0015AD68` | Matching | 100.00% | 64 |
@@ -1066,7 +1060,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::getAnim(int) const` | Matching | 100.00% | 16 |
 | `cBoarderSequence::getCount(void) const` | Matching | 100.00% | 8 |
 | `cBoarderSequence::getFrame(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::getHasExpireRule(void) const` | Matching | 100.00% | 8 |
 | `cBoarderSequence::getId(void) const` | Matching | 100.00% | 8 |
+| `cBoarderSequence::getIsFlipped(void) const` | Matching | 100.00% | 8 |
 | `cAnimBankMan::getKey(int)` | Matching | 100.00% | 88 |
 | `tAnimBankEntry::getMarkTime(int, int)` | Matching | 100.00% | 80 |
 | `cBoarderSequence::getMark(int) const` | Matching | 100.00% | 24 |
@@ -1075,6 +1071,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::getProgress` | Matching | 100.00% | 104 |
 | `tSkelSequenceList::getSequence(int)` | Matching | 100.00% | 56 |
 | `tAnimBankEntry::getSoundMark(int, int)` | Matching | 100.00% | 48 |
+| `cBoarderSequence::getSound(int) const` | Matching | 100.00% | 24 |
 | `tAnimTrack::getValue(float)` | Matching | 100.00% | 344 |
 | `cBoarderSequence::getWeight(int) const` | Matching | 100.00% | 16 |
 | `cBoarderSequence::hasEnded(void) const` | Matching | 100.00% | 64 |
@@ -1083,6 +1080,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::isEventJustSet(int) const` | Matching | 100.00% | 16 |
 | `cBoarderSequence::isEventSet(int) const` | Matching | 100.00% | 16 |
 | `cAnimBankMan::isLoaded` | Matching | 100.00% | 176 |
+| `cBoarderSequence::isSoundJustPassed(int) const` | Matching | 100.00% | 16 |
+| `cBoarderSequence::isSoundPassed(int) const` | Matching | 100.00% | 16 |
 | `cAnimBankMan::loadMode(int, int, int *, int)` | Matching | 100.00% | 288 |
 | `cAnimBankMan::loadRaceBanks(int)` | Matching | 100.00% | 8 |
 | `cAnimBankMan::loadRace(int)` | Matching | 100.00% | 1504 |
@@ -1105,18 +1104,19 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAnimBankEntry::setData(char *)` | Matching | 100.00% | 40 |
 | `cBoarderSequence::setFadeOutFrame(int)` | Matching | 100.00% | 120 |
 | `cBoarderSequence::setFrame(int, float)` | Matching | 100.00% | 48 |
+| `cBoarderSequence::setHasExpireRule(int)` | Matching | 100.00% | 8 |
+| `cBoarderSequence::setHoldFrame(int)` | Matching | 100.00% | 8 |
 | `cBoarderSequence::setId(int)` | Matching | 100.00% | 8 |
+| `cBoarderSequence::setIsFlipped(bool)` | Matching | 100.00% | 8 |
 | `tSkelSequenceList::setIsFlipped(bool)` | Matching | 100.00% | 56 |
 | `cBoarderSequence::setProgress(int, float)` | Matching | 100.00% | 56 |
 | `tAnimBankEntry::setSoundMark(int, int, int)` | Matching | 100.00% | 80 |
 | `cBoarderSequence::setWeight(int, float)` | Matching | 100.00% | 16 |
 | `tSequenceAnim::setupTracks(tAnimJoint const *, int)` | Matching | 100.00% | 368 |
 | `tAnimBankEntry::startLoad(cAsyncBigFile *, int)` | Matching | 100.00% | 120 |
-| `cBoarderSequence::unknownSlot0` | Matching | 100.00% | 56 |
-| `cBoarderSequence::unknownSlot1` | Matching | 100.00% | 272 |
-| `cBoarderSequence::unknownSlot2` | Matching | 100.00% | 48 |
 | `cBoarderSequence::updateFrames(float)` | Matching | 100.00% | 768 |
 | `tAnimBankEntry::updateLoad(cAsyncBigFile *)` | Matching | 100.00% | 192 |
+| `cBoarderSequence::update` | Matching | 100.00% | 48 |
 | `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
 | `tSkelSequenceList::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 128 |
 | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | Partial | 99.10% | 1680 |
@@ -1706,9 +1706,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tSkelSequenceList::addHead(cSkelSequence *)` | Matching | 100.00% | 32 |
 | `blendAngles(t3Vector const &, t3Vector const &, t3Vector &, float)` | Matching | 100.00% | 152 |
 | `blendArrays(t3Vector **, t3Vector **, float *, int)` | Matching | 100.00% | 120 |
+| `cSkelSequence::clear` | Matching | 100.00% | 64 |
 | `tSkelSequenceList::clear` | Matching | 100.00% | 112 |
-| `tSkelSequenceList::func_00203B00(cSkelSequence *)` | Matching | 100.00% | 72 |
-| `tSkelSequenceList::func_00203BD8(cSkelSequence *)` | Matching | 100.00% | 72 |
+| `cSkelSequence::destroy` | Matching | 100.00% | 8 |
+| `tSkelSequenceList::expire(cSkelSequence *)` | Matching | 100.00% | 72 |
 | `func_00203DC8` | Matching (inline copy) | 100.00% | 48 |
 | `func_00203E48` | Matching | 100.00% | 64 |
 | `tSkelSequenceList::getCount` | Matching | 100.00% | 64 |
@@ -1722,13 +1723,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSkeleton::mixJoints` | Matching | 100.00% | 3904 |
 | `cBoarderSkeleton::mixMorphs` | Matching | 100.00% | 296 |
 | `cSkelSequence::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 24 |
+| `tSkelSequenceList::remove(cSkelSequence *)` | Matching | 100.00% | 72 |
 | `cBoarderSkeleton::reset` | Matching | 100.00% | 200 |
 | `cSkelSequence::setNext(cSkelSequence *)` | Matching | 100.00% | 8 |
 | `cSkelSequence::setPrevious(cSkelSequence *)` | Matching | 100.00% | 8 |
-| `cSkelSequence::unknownSlot0` | Matching | 100.00% | 8 |
-| `cSkelSequence::unknownSlot1` | Matching | 100.00% | 64 |
-| `cSkelSequence::unknownSlot2` | Matching | 100.00% | 96 |
 | `cSkelSequence::unlink` | Matching | 100.00% | 40 |
+| `cSkelSequence::update` | Matching | 100.00% | 96 |
 | `cSkelSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 40 |
 
 ### `bx/appman`
@@ -3356,7 +3356,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateOptions::showSoundOptions` | Matching | 100.00% | 552 |
 | `cFE3DStateOptions::restoreGameSettings` | Partial | 96.39% | 288 |
 | `cFE3DStateOptions::showGameOptions` | Partial | 94.39% | 304 |
-| `cFE3DStateOptions::func_002A7FD8` | Partial | 92.11% | 936 |
+| `cFE3DStateOptions::func_002A7FD8` | Partial | 92.13% | 936 |
 
 ### `fe/fe3dstates_title` (descriptive)
 
@@ -4223,8 +4223,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0025C758(const t4Matrix&, const t4Vector&)` | Matching | 100.00% | 64 |
-| `func_0025C798(const t4Vector&, float)` | Matching | 100.00% | 48 |
+| `func_0025C758(const t4Matrix&, const t4Vector&)` | Matching (inline copy) | 100.00% | 64 |
+| `func_0025C798(const t4Vector&, float)` | Matching (inline copy) | 100.00% | 48 |
 | `cCourseData::getFwdDiff(tPatchRecord const *, tAIFwdDiff **)` | Matching | 100.00% | 8 |
 | `getGroundHeight(cCourseData*, const t4Vector&, float*, int*, t4Vector*)` | Matching | 100.00% | 768 |
 | `hitsSolid(cCourseData*, cWorldIntersectType*, tIntersectInfo*)` | Matching | 100.00% | 192 |
@@ -4788,74 +4788,74 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknownRefMan::findObjectByHash(unsigned int, int *)` | Matching | 100.00% | 176 |
 | `cAIUnknownRefMan::findPatchByHash(unsigned int)` | Matching | 100.00% | 136 |
 | `cAIUnknownRefMan::findSplineByHash(unsigned int)` | Matching | 100.00% | 136 |
-| `cAIUnknownRefMan::func_00255448` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::func_00255458` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getCameraData` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::func_00255448` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::func_00255458` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getCameraData` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getCameraHashes` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getCamera(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getEntries` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getEntries` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getEntry(int)` | Matching | 100.00% | 48 |
 | `cAIUnknownRefMan::getFirstLight` | Matching | 100.00% | 32 |
 | `cAIUnknownRefMan::getGroupSlot(int)` | Matching | 100.00% | 40 |
-| `cAIUnknownRefMan::getGroups` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getGroups` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getHashTable` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getHeader` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::getHeader` | Matching | 100.00% | 8 |
 | `cAIUnknownRefMan::getInstanceHashes` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getInstance(int)` | Matching | 100.00% | 40 |
-| `cAIUnknownRefMan::getInstances` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getInstances` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getLightHashes` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getLight(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getLights` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getMaterialBlockData` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getMaterialBlock(int)` | Matching | 100.00% | 24 |
-| `cAIUnknownRefMan::getMaterialBlocks` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::getLights` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getMaterialBlockData` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getMaterialBlock(int)` | Matching | 100.00% | 24 |
+| `cCourseResolve_Common::getMaterialBlocks` | Matching | 100.00% | 8 |
 | `cAIUnknownRefMan::getMaterial(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getMaterials` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getModelData` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getMaterials` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getModelData` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getModelHashes` | Matching | 100.00% | 56 |
 | `cCourseResolve_Common::getModel(int)` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getNumCameraHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumCameras` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumCameras` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getNumInstanceHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumInstances` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumInstances` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getNumLightHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumMaterialBlocks` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getNumMaterials` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumMaterialBlocks` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumMaterials` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getNumModelHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumModels` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getNumParticleInstances` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getNumParticleModels` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumModels` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumParticleInstances` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumParticleModels` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getNumPatchHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumPatches` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getNumPlayerStarts` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumPatches` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumPlayerStarts` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getNumSplineHashes` | Matching | 100.00% | 56 |
-| `cAIUnknownRefMan::getNumSplineSegments` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getNumSplines` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumSplineSegments` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getNumSplines` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getParticleInstance(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getParticleInstances` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getParticleModelData` | Matching | 100.00% | 16 |
-| `getParticleModel(cCourseData*, int)` | Matching | 100.00% | 56 |
+| `cCourseResolve_Common::getParticleInstances` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getParticleModelData` | Matching | 100.00% | 16 |
+| `getParticleModel(cAIUnknownRefMan*, int)` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getPatchHashes` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getPatch(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getPatches` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getPatches` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getPlayerStart(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getPlayerStarts` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getPlayerStarts` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getSecondLight` | Matching | 100.00% | 32 |
 | `cAIUnknownRefMan::getSplineHashes` | Matching | 100.00% | 56 |
 | `cAIUnknownRefMan::getSplineSegment(int)` | Matching | 100.00% | 40 |
-| `cAIUnknownRefMan::getSplineSegments` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getSplineSegments` | Matching | 100.00% | 16 |
 | `cAIUnknownRefMan::getSpline(int)` | Matching | 100.00% | 48 |
-| `cAIUnknownRefMan::getSplines` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getTable` | Matching | 100.00% | 8 |
-| `cAIUnknownRefMan::getTextureFlipData` | Matching | 100.00% | 16 |
-| `cAIUnknownRefMan::getTextureFlip(int)` | Matching | 100.00% | 24 |
-| `cAIUnknownRefMan::getTextureFlips` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::getSplines` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getTable` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::getTextureFlipData` | Matching | 100.00% | 16 |
+| `cCourseResolve_Common::getTextureFlip(int)` | Matching | 100.00% | 24 |
+| `cCourseResolve_Common::getTextureFlips` | Matching | 100.00% | 8 |
 | `cAIUnknownRefMan::indexMaterialBlocks` | Matching | 100.00% | 64 |
 | `cAIUnknownRefMan::indexTextureFlips` | Matching | 100.00% | 64 |
-| `cAIUnknownRefMan::setHeader(cAIUnknownRefHeader *)` | Matching | 100.00% | 8 |
-| `cAIUnknownRefMan::setMaterialBlocks(void **)` | Matching | 100.00% | 8 |
-| `cAIUnknownRefMan::setTable(cPatchGroupTable *)` | Matching | 100.00% | 8 |
-| `cAIUnknownRefMan::setTextureFlips(void **)` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::setHeader(cAIUnknownRefHeader *)` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::setMaterialBlocks(void **)` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::setTable(cPatchGroupTable *)` | Matching | 100.00% | 8 |
+| `cCourseResolve_Common::setTextureFlips(void **)` | Matching | 100.00% | 8 |
 
 ### `main/courseresolve_ps2` (descriptive)
 
@@ -10010,8 +10010,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cStreamInstance::cStreamInstance(cSndPlayOpts *, int, int)` | Matching | 100.00% | 672 |
 | `cStreamInstance::cStreamInstance(int)` | Matching | 100.00% | 24 |
 | `cStreamSys type_info function` | Matching | 100.00% | 80 |
-| `func_0022A348(void*)` | Matching | 100.00% | 64 |
-| `func_0022A388(void*)` | Matching | 100.00% | 64 |
+| `func_0022A348(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `func_0022A388(void*)` | Matching (inline copy) | 100.00% | 64 |
 
 ### `ui/hudoverlay` (descriptive)
 

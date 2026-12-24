@@ -1,8 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "fe/fe3dstatevideo.h"
+#include "ai/motionstates.h"
+#include "video/videoplayer.h"
+#include "bx/appman.h"
+#include "ui/uilistops.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dsound.h"
+#include "fe/fe3dstatevideo.h"
 #include "string.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"

@@ -161,7 +161,7 @@ void cSplineCursor::writeToReplayFrame(cBxReplayFrame* data)
     StateSize = 0xC;
     data->write(reinterpret_cast<const char*>(this), 0xC);
     // The segment is saved as its offset from the splines.
-    int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(gCourseData.Resolver.RefMan.getSplines());
+    int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(gCourseData.Resolver.getSplines());
     data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
 }
 #endif
@@ -173,7 +173,7 @@ void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
     int offset;
     data->read(reinterpret_cast<char*>(this), 0xC);
     data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
-    Segment = reinterpret_cast<tAIUnknownRef80*>(reinterpret_cast<int>(gCourseData.Resolver.RefMan.getSplines()) + offset);
+    Segment = reinterpret_cast<tAIUnknownRef80*>(reinterpret_cast<int>(gCourseData.Resolver.getSplines()) + offset);
     Length = calcLength();
 }
 #endif

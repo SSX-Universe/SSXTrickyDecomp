@@ -165,9 +165,9 @@ void cFE3DWEntry::setLeftIcon(int icon, int text)
     line->Shadow = 0;
     line->unknownSlot9(tARGB(1.0f, 0, 0, 0));
     EntryBox = t4Vector(0, height, 0, 1.0f);
-    EntryAlignment = 1;
+    EntryAlignment = kAlignRight;
     WidgetBox = t4Vector(0, height, 0, 1.0f);
-    WidgetAlignment = 2;
+    WidgetAlignment = kAlignLeft;
     Spacing = 4.0f;
     format();
 }
@@ -194,9 +194,9 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
     line->Shadow = 0;
     line->unknownSlot9(tARGB(1.0f, 0, 0, 0));
     EntryBox = t4Vector(0, height + 1.0f, 0, 1.0f);
-    EntryAlignment = 1;
+    EntryAlignment = kAlignRight;
     WidgetBox = t4Vector(0, height + 1.0f, 0, 1.0f);
-    WidgetAlignment = 2;
+    WidgetAlignment = kAlignLeft;
     Spacing = 4.0f;
     format();
 }

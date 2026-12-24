@@ -7,8 +7,6 @@
 #include "render/graphicstypes.h"
 
 struct tPS2ParticleModel; // the fog's spheres are the course data's particle models (main/courseresolve_ps2.h)
-// Descriptive name: Returns the particle model with the index, 0 if there is none.
-tPS2ParticleModel* getParticleModel(cCourseData* data, int index);
 
 // A volume of fog (RTTI name). Only the vtable pointer is known; its virtuals are slots 1-3 (slot 3 draws it).
 class cFogVolume {

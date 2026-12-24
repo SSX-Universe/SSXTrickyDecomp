@@ -35,13 +35,13 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", update__22cWipeOutRecoverControlRC11tCo
 #ifdef SKIP_ASM
 void cWipeOutRecoverControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (id == kAID_RL_BASECYCLEFAST || id == kAID_J_2GO) {
         setControlState(CS_Cruise);
-        setMotionState(2);
+        setMotionState(MS_Ground);
     } else if (id == kAID_R_FAKIECRUISE) {
         setControlState(CS_FakieCruise);
-        setMotionState(2);
+        setMotionState(MS_Ground);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;

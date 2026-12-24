@@ -123,7 +123,7 @@ public:
     // Descriptive name: Whether the entries are centred between left and right.
     int isCentredHorizontally() { return (Alignment & 3) == 0; }
     // Descriptive name: Whether the entries are centred in both directions.
-    int isCentred() { return Alignment == 0; }
+    int isCentred() { return Alignment == kAlignCentre; }
     // Descriptive name: Whether the entries are aligned at the top.
     int isAlignedTop() { return (Alignment >> 2) & 1; }
     // Descriptive name: Whether the entries are aligned at the bottom.

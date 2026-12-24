@@ -508,8 +508,25 @@ INCLUDE_ASM("ai/player", setInput__7cPlayerP6cInput);
 // Sets up the player's pad from a button map file, and the rumble with it.
 void cPlayer::setInput(cInput* input)
 {
-    int buttons[] = { 0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
-                      0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0 };
+    // Every combination of the shoulder buttons, in the order of the button map's grabs.
+    int buttons[] = {
+        PAD_LSHIFT2,
+        PAD_RSHIFT,
+        PAD_RSHIFT2,
+        PAD_LSHIFT,
+        PAD_RSHIFT | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT2,
+        PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT,
+        PAD_RSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT | PAD_RSHIFT2,
+        PAD_RSHIFT | PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_LSHIFT | PAD_RSHIFT | PAD_LSHIFT2,
+        PAD_LSHIFT | PAD_LSHIFT2 | PAD_RSHIFT2,
+        PAD_SHOULDERS,
+        0,
+    };
     cPadConfigParser parser;
 
     Input = input;

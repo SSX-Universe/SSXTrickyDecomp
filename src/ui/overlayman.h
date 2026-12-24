@@ -34,6 +34,31 @@ struct tOverlayPicture {
     /* 0x08 */ float Height;
 };
 
+// The race's overlays: the numbers showOverlay and hideOverlay take, the order cOverlayMan's constructor makes them in. The
+// names are those of their classes (cHUDOverlay and so on), which the RTTI gives.
+enum tOverlayId {
+    kOverlayHUD = 0,
+    kOverlayRaceResults = 1,
+    kOverlayHiScoreRecord = 2,
+    kOverlayNextRace = 3,
+    kOverlayCountdown = 4,
+    kOverlayReplayControl = 5,
+    kOverlayPauseMenu = 6,
+    kOverlayPopFinish = 7,
+    kOverlayPopAsyncLoad = 8,
+    kOverlayReplay = 9,
+    kOverlayLesson = 10,
+    kOverlayViewHiScores = 11,
+    kOverlayBlackFade = 12,
+    kOverlayUnlocked = 13,
+    kOverlayLessonController = 14,
+    kOverlayPointDistribution = 15,
+    kOverlaySelectNextVenue = 16,
+    kOverlaySelectNextEvent = 17,
+    kOverlayHelpRace = 18,
+    kNumOverlays = 19,
+};
+
 // Keeps 19 overlays (the retail constructor, 0x700 bytes, makes them in this order: the HUD, ..., the
 // countdown at 4, the pop-finish at 7, the pop-async-load at 8, the lesson at 10, the black fade at 12, the
 // lesson controller at 14, ...).

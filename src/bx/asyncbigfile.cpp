@@ -30,7 +30,7 @@ extern int gBigFileUsers;
 extern tBigFileRequest gBigFileRequests[100];
 
 #ifdef SKIP_ASM
-#include "main/loadmodules.h"
+#include "asyncfile.h"
 #include "filesys.h"
 #include "filesys_internal.h"
 #include "realmem.h"
@@ -561,60 +561,18 @@ INCLUDE_RODATA("bx/asyncbigfile", _vt$13cAsyncBigFile);
 INCLUDE_ASM("bx/asyncbigfile", __tf14cMemoryBigFile);
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D040__13cAsyncBigFile);
-#ifdef SKIP_ASM
-void cAsyncBigFile::func_0023D040()
-{
-    Unknown0C = true;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D050__13cAsyncBigFile);
-#ifdef SKIP_ASM
-void cAsyncBigFile::func_0023D050()
-{
-    Unknown0C = false;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D058__13cAsyncBigFile);
-#ifdef SKIP_ASM
-int cAsyncBigFile::func_0023D058()
-{
-    return Unknown0C;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D060__13cAsyncBigFile);
-#ifdef SKIP_ASM
-void cAsyncBigFile::func_0023D060()
-{
-    Unknown08 = 1;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D070__13cAsyncBigFile);
-#ifdef SKIP_ASM
-void cAsyncBigFile::func_0023D070()
-{
-    Unknown08 = 0;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D078__13cAsyncBigFile);
-#ifdef SKIP_ASM
-int cAsyncBigFile::func_0023D078()
-{
-    return Unknown08;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D080__13cAsyncBigFile);
-#ifdef SKIP_ASM
-int cAsyncBigFile::func_0023D080()
-{
-    return Unknown00;
-}
-#endif
 
 INCLUDE_ASM("bx/asyncbigfile", __tf13cAsyncBigFile);
 
