@@ -2361,7 +2361,6 @@ cFE3DState* cFE3DStateUserName::createNextState()
 INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateUserName);
 #ifdef SKIP_ASM
 // Builds the screen for typing a name: the heading, the letters with their highlight, and the name on its background.
-// 99.8%, see doc/problematic_functions.md
 void cFE3DStateUserName::onCreateScreen()
 {
     func_00274208(300.0f, 0xDB1, 0x200A);
@@ -2397,7 +2396,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->Unknown70 = -1;
         Unknown70->func_002B2A08(icon);
     }
-    cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown38);
+    cFE3DWGroup* group = Unknown38;
     Unknown74 = new ("f3usrName", 0)
         cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown5C);
     Unknown74->setAsciiString(Unknown54);
@@ -2432,7 +2431,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon->Unknown70 = 1;
         group->addToEnd(icon);
     }
-    static_cast<cFE3DWGroup*>(Unknown38)->addToEnd(Unknown70);
+    Unknown38->addToEnd(Unknown70);
     func_002742E8();
     setFocusedWidget(Unknown70);
 }

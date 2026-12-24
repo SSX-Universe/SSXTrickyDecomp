@@ -34,4 +34,21 @@ struct tRGB {
     /* 0x08 */ float B;
 };
 
+// A colour with float components, 0 to 1 (SSX 3's name; the order follows the name).
+struct tARGB {
+    tARGB() {}
+    // cColorMenuItem::render loads all the channels before it stores them, as with a constructor.
+    tARGB(float a, float r, float g, float b)
+    {
+        A = a;
+        R = r;
+        G = g;
+        B = b;
+    }
+    /* 0x0 */ float A;
+    /* 0x4 */ float R;
+    /* 0x8 */ float G;
+    /* 0xC */ float B;
+};
+
 #endif /* RENDER_GRAPHICSTYPES_H */

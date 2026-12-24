@@ -592,12 +592,5 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267EA0);
 INCLUDE_ASM("fe/fe3dcharacter", func_00267EC8);
 
 INCLUDE_ASM("fe/fe3dcharacter", clearJointAngles__13cAIUnknown7C0);
-#ifdef SKIP_ASM
-// Clears the joints' angles.
-void cAIUnknown7C0::clearJointAngles()
-{
-    MEM_fill(Unknown000, 0, sizeof(Unknown000));
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267F18);

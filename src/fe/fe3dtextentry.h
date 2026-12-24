@@ -23,20 +23,6 @@ public:
     void setText(int id);
 };
 
-// A text entry with an icon (43 slots).
-class cFE3DTextIcon : public cFE3DWTextEntry {
-public:
-    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
-    virtual ~cFE3DTextIcon() {}
-    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
-    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
-    virtual int isIcon() { return 1; }
-    virtual int func_00275DC0() { return 1; }
-    virtual int func_00275D38() { return 1; }
-    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
-    virtual int isEntry() { return 1; }
-};
-
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
     cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent);
@@ -53,6 +39,20 @@ public:
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
     virtual int isIcon() { return 1; }
     virtual int unknownSlot41() { return 1; }
+    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
+    virtual int isEntry() { return 1; }
+};
+
+// A text entry with an icon (43 slots).
+class cFE3DTextIcon : public cFE3DWTextEntry {
+public:
+    cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
+    virtual ~cFE3DTextIcon() {}
+    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon() { return 1; }
+    virtual int func_00275DC0() { return 1; }
+    virtual int func_00275D38() { return 1; }
     // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
     virtual int isEntry() { return 1; }
 };

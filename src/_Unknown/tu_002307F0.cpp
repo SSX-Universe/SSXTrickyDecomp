@@ -14,6 +14,9 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+
 // Descriptive name: Plays the narrator's line for the result of a race or showoff and returns whether it did.
 int SayEventResult(cBXAudio* audio);
 // Descriptive name: Plays the narrator's line for the player's race result once.
@@ -2944,7 +2947,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235170__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00235170(cBoarder* rider, int which)
 {
-    if (rider->Unknown418 < 0 && !(rider->AirPredictor.Unknown44 < 3.0f) &&
+    if (rider->Unknown418 < 0 && !(rider->AirPredictor.getUnknown44() < 3.0f) &&
         (rider->Unknown41C == 1 || GetFocusRider(-1) == rider) && rider->Unknown418 < 0 && SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
@@ -3039,7 +3042,199 @@ void cBXAudio::InitScriptSpeech()
 }
 #endif
 
-// The chance, out of 1024, of each kind at each level (ai tu_00235D58).
+INCLUDE_ASM("_Unknown/tu_002307F0", PurgeScriptSpeech__8cBXAudio);
+#ifdef SKIP_ASM
+// Stops the speech and frees its queue.
+void cBXAudio::PurgeScriptSpeech()
+{
+    if (Unknown6E64) {
+        ClearAndPurge(1);
+        Unknown6E64 = 0;
+        delete Unknown7DD4;
+        Unknown7DD4 = 0;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", QueueScriptLine__8cBXAudioi);
+#ifdef SKIP_ASM
+// Queues a line for no rider; the numbers below 1000 are sounds.
+void cBXAudio::QueueScriptLine(int line)
+{
+    if (line < 1000) {
+        return;
+    }
+    SayScriptLine(this, 0, line, 1);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", IsScriptLineReady__8cBXAudio);
+#ifdef SKIP_ASM
+bool cBXAudio::IsScriptLineReady()
+{
+    if (!Unknown6E64) {
+        return 1;
+    }
+    int handle = SPEECH_GetStreamHandle(1);
+    if (!STREAM_Requests(handle)) {
+        return 1;
+    }
+    return STREAM_IsBufferFilled(handle, 500);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00235778__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::func_00235778(int)
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", PlayScriptEvent__8cBXAudioP8cBoarderi);
+#ifdef SKIP_ASM
+// Plays what a rider says or does: below 128 a sound of bank 7, below 256 one of two music events, from 1000 on a line
+// of speech. When there is a speech queue, the lines waiting in it are given the rider's position and started.
+void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
+{
+    if (!Unknown7DD0) {
+        return;
+    }
+    if (event < 1000) {
+        if (event < 0x80) {
+            SFX_Begin(7, event);
+            OPTS_Viewport(GetClosestCamera(rider));
+            OPTS_VolControl(GetCurrAppliedVolumePtr(3));
+            OPTS_Radius(gRiderHearingRadius, -1.0f);
+            OPTS_Position(&rider->Position);
+            Unknown6E08 = SFX_End();
+        } else if (event < 0x100) {
+            int musicEvent = event - 0x80;
+            if (musicEvent == 0x50) {
+                func_0021D9B0(rider);
+            } else if (musicEvent == 0x51) {
+                func_0021D680(rider);
+            }
+        }
+    } else if (!Unknown6E64) {
+        SayScriptLine(this, rider, event, 0);
+    } else if (Unknown7DD4->Head != Unknown7DD4->Tail) {
+        int handle = Pop(Unknown7DD4);
+        while (handle != -2) {
+            if (handle >= 0) {
+                BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Position;
+                STREAM_ReleaseHold(SPEECH_GetStreamHandle(1), handle);
+            }
+            handle = Pop(Unknown7DD4);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", StopAISpeech__8cBXAudio);
+#ifdef SKIP_ASM
+// Stops the rider's sound and the speech.
+void cBXAudio::StopAISpeech()
+{
+    BANKMONITOR_StopHandle(Unknown6E08, 0.0f, MONITOR_BANK);
+    ClearAndPurge(1);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", SayScriptLine__FP8cBXAudioP8cBoarderii);
+#ifdef SKIP_ASM
+// Starts a line of speech at a rider, or at the first one when the line is queued without a rider.
+void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue)
+{
+    if (line < 1000) {
+        return;
+    }
+    func_0022FD00(line);
+    t4vect* position = 0;
+    if (rider) {
+        position = &rider->Position;
+    } else if (queue) {
+        position = &cAppMan::TheAppMan->Unknown730->getRider(0)->Position;
+    }
+    if (queue) {
+        audio->func_00228BB0(1, -1);
+        audio->Unknown7DD8 = 0;
+        audio->SPEECH_SetRequest(1, position, StoreScriptHandle, 0, 1500.0f);
+        if (!audio->Unknown7DD8) {
+            Push(audio->Unknown7DD4, -1);
+        }
+        Push(audio->Unknown7DD4, -2);
+        audio->func_00228BB0(1, 0);
+    } else {
+        audio->SPEECH_SetRequest(1, position, 0, 0, 1500.0f);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", ShouldSay__FP8cBXAudioi);
+#ifdef SKIP_ASM
+int ShouldSay(cBXAudio* audio, int kind)
+{
+    int level = audio->Unknown383C;
+    if (audio->Unknown6E68 < level) {
+        level = audio->Unknown6E68;
+    }
+    return static_cast<int>(BXrand() & 0x3FF) < D_003A3528[kind][level];
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", _GLOBAL_$I$GetSpeakerBit__Fi);
+
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00235E70__FP11cCircBufferi);
+#ifdef SKIP_ASM
+// The same code as cCircBuffer's destructor at 0x209B40.
+void func_00235E70(cCircBuffer* buffer, int inCharge)
+{
+    if (buffer->Array) {
+        delete[] buffer->Array;
+    }
+    if (inCharge & 1) {
+        operator delete(buffer);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00235EC8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00235EC8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < gBlockMan.Size;
+    }
+    if (inPool) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00235F08__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00235F08(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < gBlockMan.Size;
+    }
+    if (inPool) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+// The chance, out of 1024, of each kind at each level.
 extern const int D_003A3528[24][10] = {
     { 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0, 0, 0, 0 },
     { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0 },
@@ -3071,8 +3266,6 @@ extern const int D_003A3528[24][10] = {
 extern const int D_003A38E8[3] = {
     0, 0xFA0, 0x2710,
 };
-
-INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A38F8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 extern const char D_003A25F0[];

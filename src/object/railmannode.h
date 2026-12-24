@@ -950,7 +950,10 @@ struct tMakeCameraData : tMakeCameraHeader, tCameraNodeData {
 struct tCameraAnimation {
     /* 0x00 */ char Unknown00[0x50];
     /* 0x50 */ float Length; // frames
-    /* 0x54 */ tAnimRecord* Record;
+    /* 0x54 */ union {
+        int RecordOffset; // resolved to a pointer (ResolveCamera; tPS2Camera::AnimationOffset)
+        tAnimRecord* Record;
+    };
 };
 
 // A camera node's state (RTTI name). Size 0xAC.

@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+// Retail's type names at the end of .rodata (0x38C2B0) show these two headers, in this order.
+#include "object/objunknown346488.h"
+#include "bx/appman.h"
 #endif
 #include "filesys_internal.h"
 #include "path/pathsys.h"
@@ -301,3 +304,5 @@ static const t3Vector D_003CE238 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/pathsys", func_001987D0__FPv);
+
+cPathSys gPaths;

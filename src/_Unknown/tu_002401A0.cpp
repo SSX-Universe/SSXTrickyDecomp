@@ -4,10 +4,12 @@
 #include "render/dmautil.h"
 #include "string.h"
 #include "eeregs.h"
+#ifdef SKIP_ASM
+#include "util/menu.h" // retail has cErrorMenu's type name at the end of .rodata (0x3A4A18)
+#endif
 
-extern const unsigned int InitSeed[6]; // SSX 3's InitSeed
-
-extern const unsigned int InitSeed[6]; // SSX 3's InitSeed
+// SSX 3's InitSeed.
+extern const unsigned int InitSeed[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x0702C49C, 0x9E353F7D, 0x6FDF3B64 };
 
 // VU1 microprogram entry points.
 extern char D_130[];

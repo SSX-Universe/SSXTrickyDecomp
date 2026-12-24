@@ -1,7 +1,7 @@
 // Address halves that splat leaves as plain numbers, because the `lui` and the low half are in different blocks, or
 // two luis share one low half. rom is the address minus 0xFF000. tools/rename_symbol.py renames the symbols here too.
 
-// OnUpdate__15cEndRaceHandlerR3cAI (ai/aistate)
+// OnUpdate__15cEndRaceHandlerR3cAI (ai/ai)
 rom:0x154A4 reloc:MIPS_HI16 symbol:D_00364620
 rom:0x154C4 reloc:MIPS_HI16 symbol:D_00364620
 // drawOverlay__10cLessonManP14cScreenOverlay (main/lessonman)
@@ -23,7 +23,7 @@ rom:0x64414 reloc:MIPS_LO16 symbol:D_00379F60 addend:0x20
 rom:0x693A4 reloc:MIPS_HI16 symbol:D_0037B2D8
 // blendCameras (unsplit)
 rom:0x75D94 reloc:MIPS_HI16 symbol:D_0033664C
-// update__9cBxCamera (_Unknown/tu_00175450)
+// update__9cBxCamera (_Unknown/tu_001731F8)
 rom:0x785F4 reloc:MIPS_LO16 symbol:D_00382E78
 // cGame__Init (_Unknown/tu_0017E0F8)
 rom:0x7F43C reloc:MIPS_HI16 symbol:D_003867D0

@@ -3009,7 +3009,6 @@ cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxT
 
 INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
 #ifdef SKIP_ASM
-// 92.8%, see doc/problematic_functions.md
 void cCameraNode::func_00148350(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);

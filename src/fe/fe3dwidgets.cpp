@@ -18,9 +18,8 @@
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon
 // drawPictureTiled with a colour for each corner.
-void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tileWidth,
-                   float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
-                   const tVec4F& corner3);
+void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, const tVec4F& corner0,
+                   const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3, float tilesX, float tilesY);
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
@@ -400,11 +399,11 @@ void cFE3DProgressBar::renderText()
         graphics->SetDrawLayer(saved + Unknown70 + 2);
     }
     if (Unknown168 == 0 || Unknown168 == 1) {
-        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, value / range * Unknown180, Unknown184,
-                      corner0, corner1, corner2, corner3);
+        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+                      value / range * Unknown180, Unknown184);
     } else {
-        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, Unknown180, value / range * Unknown184,
-                      corner0, corner1, corner2, corner3);
+        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+                      Unknown180, value / range * Unknown184);
     }
     if (Unknown0A0) {
         if (Unknown188) {
@@ -2112,3 +2111,5 @@ extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F88);
 
+float D_00348468 = 25.0f; // the height of a row of the name entry
+float kNameEntryLastCellScale = 0.8f;

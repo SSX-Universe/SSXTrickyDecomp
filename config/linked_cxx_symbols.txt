@@ -7,3 +7,5 @@ __ti9cAsyncSys = 0x0040BB58;
 __ti19cWorldIntersectType = 0x003BBC68;
 __ti5cPath = 0x003BBC08;
 __ti12cSndPlayOpts = 0x0040BC08;
+__ti10cBxObjNode = 0x003BBBE8;
+__ti18cCourseResolve_PS2 = 0x0040BD18;
