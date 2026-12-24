@@ -3,15 +3,13 @@
 #define AI_AIMANAGER_H
 
 // The AI manager and the two nodes that run before and after the game's update. Only ai/ai.h includes this, at its
-// end. The inline members have out-of-line copies in ai/aistate (#pragma implementation there).
-#pragma interface
+// end. The inline members have out-of-line copies in ai/ai, which defines each class's first virtual function that is not inline.
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {
 public:
     void func_001128B8();
     cAI(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cAI();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);

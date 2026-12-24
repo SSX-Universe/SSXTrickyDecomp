@@ -20,10 +20,8 @@ from splat's empty functions and are no evidence of a file.
 
 | Range | Unit | Sign for its start | Open towards |
 |---|---|---|---|
-| 1000B8-102800 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | `_Unknown/tu_00102800` (func_00100908 calls func_00102800) |
-| 1029D0-102FB0 | `_Unknown/tu_001029D0` | none: it starts where the unit before ends | `_Unknown/tu_00102800` |
-| 102FB0-1055F0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | `_Unknown/tu_001055F0` |
-| 105A60-105BC0 | `_Unknown/tu_00105A60` | none: it starts where the unit before ends | `_Unknown/tu_001055F0` |
+| 1000B8-102FB0 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | - |
+| 102FB0-105BC0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | - |
 | 105DC0-106500 | `_Unknown/tu_00105DC0` | none: it starts where the unit before ends | `_Unknown/tu_00105BC0` |
 | 106500-1065C8 | `_Unknown/tu_00106500` | static initialiser 0x106480 ends the file before it | - |
 | 1065C8-106668 | `_Unknown/tu_001065C8` | static initialiser 0x106548 ends the file before it | `_Unknown/tu_00106668` |
@@ -32,12 +30,10 @@ from splat's empty functions and are no evidence of a file.
 | 107730-108110 | `_Unknown/tu_00107730` | none: it starts where the unit before ends | `_Unknown/tu_00107628` |
 | 108110-108310 | `_Unknown/tu_00108110` | static initialiser 0x108090 ends the file before it | - |
 | 108310-108378 | `_Unknown/tu_00108310` | static initialiser 0x108290 ends the file before it | `_Unknown/tu_00108378` |
-| 109308-109858 | `_Unknown/tu_00109308` | none: it starts where the unit before ends | `_Unknown/tu_00108378` |
 | 109858-10AFE0 | `_Unknown/tu_00109858` | static initialiser 0x1096A8; per-file inline copy 0x109828 end the file before it | - |
 | 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `_Unknown/tu_0010B068` | static initialiser 0x10AFE8 ends the file before it | - |
 | 10C198-1108F0 | `_Unknown/tu_0010C198` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
-| 112848-112B88 | `_Unknown/tu_00112848` | none: it starts where the unit before ends | `ai/ai;`; `ai/aistate` |
 | 115A30-115DB8 | `_Unknown/tu_00115A30` | none: it starts where the unit before ends | `_Unknown/tu_00115100` |
 | 1166F0-116828 | `_Unknown/tu_001166F0` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
 | 123A88-123FC8 | `_Unknown/tu_00123A88` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
@@ -97,8 +93,8 @@ from splat's empty functions and are no evidence of a file.
 | 1FECC8-1FF6F0 | `_Unknown/tu_001FECC8` | static initialiser 0x1FEC90 ends the file before it | `_Unknown/tu_001FF6F0` |
 | 200390-2008F8 | `_Unknown/tu_00200390` | type info 0x200300; per-file copy of __builtin_delete 0x200350 end the file before it | `_Unknown/tu_002008F8` |
 | 2010C8-201B50 | `_Unknown/tu_002010C8` | static initialiser 0x201018; per-file inline copy 0x201098 end the file before it | `_Unknown/tu_00201B50` |
-| 202520-203A40 | `_Unknown/tu_00202520` | static initialiser 0x2023A8; type info 0x2024A0 (2); per-file copy of __builtin_delete 0x2024E0 end the file before it | `_Unknown/tu_00203A40` |
-| 203E88-203E98 | `_Unknown/tu_00203E88` | none: it starts where the unit before ends | `_Unknown/tu_00203A40;`; `_Unknown/tu_00203E98` |
+| 202520-203E88 | `_Unknown/tu_00202520` | static initialiser 0x2023A8; type info 0x2024A0 (2); per-file copy of __builtin_delete 0x2024E0 end the file before it | - |
+| 203E88-203E98 | `_Unknown/tu_00203E88` | none: it starts where the unit before ends | `_Unknown/tu_00202520;`; `_Unknown/tu_00203E98` |
 | 2057A0-2086D8 | `_Unknown/tu_002057A0` | none: it starts where the unit before ends | `_Unknown/tu_00203E98` |
 | 2086D8-208950 | `_Unknown/tu_002086D8` | static initialiser 0x208540; per-file copy of __builtin_delete 0x208698 end the file before it | `sound/asyncsys` |
 | 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
@@ -149,8 +145,8 @@ The start of a part that joins the unit after it has its own sign, given in the 
 
 | Range | Unit | Kind | Sign that it is one file | Sign for the start |
 |---|---|---|---|---|
-| 114B20-114C00 | `ai/aistate` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/aistate and 0x114C00) | - |
-| 1150B0-115100 | `ai/aistate` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 114B20-114C00 | `ai/ai` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/ai and 0x114C00) | - |
+| 1150B0-115100 | `ai/ai` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
 | 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
 | 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
 | 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
@@ -211,8 +207,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 1CAFD0-1CB078 | `_Unknown/tu_001CAEF8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: its static initialiser | - |
 | 1CB078-1CB300 | `object/keyframeanim` (start) | class or vtable | `cAnimFrame`'s functions (0x1CB078 here) lie on both sides and nowhere else | static initialiser 0x1CAFD0 ends the file before it |
 | 1CBA68-1CBBC8 | `object/keyframeanim` (end) | class or vtable | `cAnimFrame`'s functions (0x1CBAA0 here) lie on both sides and nowhere else | - |
-| 1CBBC8-1CBDB8 | `_Unknown/tu_001CBDB8` (start) | class or vtable | rodata chunk 530 at 0x1CBBC8 | type info 0x1CBB88 (5); per-file copy of __builtin_delete 0x1CBAF8 end the file before it |
-| 1CC088-1CD040 | `_Unknown/tu_001CBDB8` (end) | class or vtable | `cLensFXObjNode`'s functions (0x1CC190 here) lie on both sides and nowhere else | - |
+| 1CBBC8-1CBDB8 | `render/lightman` (start) | class or vtable | rodata chunk 530 at 0x1CBBC8 | type info 0x1CBB88 (5); per-file copy of __builtin_delete 0x1CBAF8 end the file before it |
 | 1CE400-1CE490 | `render/lightman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete, type info | - |
 | 1CE490-1CE580 | `main/memcard` (start) | class or vtable | `cMCOverlayManager`'s functions (0x1CE490 here) lie on both sides and nowhere else | type info 0x1CE410; per-file copy of __builtin_delete 0x1CE450 end the file before it |
 | 1D3B08-1D3B88 | `main/memcard` (end) | class or vtable | `cMCOverlayManager`'s functions (0x1D3B08 here) lie on both sides and nowhere else | - |
@@ -399,7 +394,22 @@ only what GCC writes at the end of a file.
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
-| 114C00-115100 | `ai/aistate` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+| 114C00-115100 | `ai/ai` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+| 112848-115100 | `ai/ai` | one file, joined with the owner's agreement: cAI's inline functions, constructor and type info stand behind the static initialiser 0x114948, and the compiler writes them only in the file with the class's first virtual function that isn't inline (cAI::update, 0x1126F0); 0x1108F0-0x115100 has only this one initialiser and no other end of a file; ai/ai calls operator delete, and the copy is at 0x114F80 | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+
+### Files joined by the copies of their inline functions
+
+GCC writes a copy of an inline function only into an object that needs it. So a unit that calls one without a copy of its
+own belongs to the file whose end has the copy. The linker sends every call to the first copy in retail, so the address
+in the `jal` says nothing about the file. The owner agreed to these joins on 2026-12-24.
+
+| Range | Unit | Joined from | Sign | Its end |
+|---|---|---|---|---|
+| 1000B8-102FB0 | `_Unknown/tu_001000B8` | `_Unknown/tu_001000B8`, `_Unknown/tu_00102800`, `_Unknown/tu_001029D0` | cSpinControl::update (0x100908, first unit) calls t4Vector's product with a float, which GCC writes into every object that needs it (34 copies in retail). The first unit has no copy; the next one is 0x102F50, at the end of the third unit, whose own code doesn't call it. cSpinControl's functions stand in all three, and the only static initialiser is 0x102E00 | the copies 0x102E80, 0x102F50 and 0x102F80 behind the static initialiser end the file |
+| 102FB0-105BC0 | `_Unknown/tu_00102FB0` | `_Unknown/tu_00102FB0`, `_Unknown/tu_001055F0`, `_Unknown/tu_00105A60` | cLandNormalControl::gainFocus (0x1049F8, first unit) calls t4Vector's product with a float (34 copies in retail) and the first unit has no copy; the next one is 0x105B90, at the end of the third unit, whose own code doesn't call it. cPrewindControl's functions stand in all three, and the only static initialiser is 0x105B10 | the copy 0x105B90 behind the static initialiser ends the file |
+| 108378-109858 | `_Unknown/tu_00108378` | `_Unknown/tu_00108378`, `_Unknown/tu_00109308` | cAirMotion::resolve (0x108378, first unit) calls the product of two quaternions (5 copies in retail) and t3Vector's scaling (13 copies) and the first unit has no copy; the next ones are 0x109728 and 0x109828, at the end of the second unit, whose own code calls neither. Both units hold only cAirMotion's functions, and the only static initialiser is 0x1096A8 | the copies 0x109728 to 0x109828 behind the static initialiser end the file |
+| 1CBBC8-1CE490 | `render/lightman` | `_Unknown/tu_001CBDB8`, `render/lightman` | cLensFXObjNode::func_001CC190 (first unit) calls t3Vector's division by a float (6 copies in retail) and product by parts (10 copies) and the first unit has no copy; the next ones are 0x1CE088 and 0x1CE0C0 in the second unit, whose own code calls neither. cLensFXObjNode's functions stand in both, its type info 0x1CE008 in the second | the copy of operator delete 0x1CE450 ends the file; cMemCard's code follows from 0x1CE490 |
+| 202520-203E88 | `_Unknown/tu_00202520` | `_Unknown/tu_00202520`, `_Unknown/tu_00203A40` | func_00202758 and func_00202B00 (first unit) call t3Vector's scaling (13 copies in retail) and the first unit has no copy; the next one is 0x203DC8 in the second unit, whose own code doesn't call it. No static initialiser and nothing else that GCC writes at the end of a file stands between | type info 0x203DF8 and the copies up to 0x203E88 end the file |
 
 ## Small units kept
 

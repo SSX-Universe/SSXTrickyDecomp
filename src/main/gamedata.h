@@ -478,6 +478,9 @@ struct tAIUnknown3264 {
     /* 0x30 */ tAIUnknown3294 Unknown30[6];
 };
 
+// Descriptive name: keeps how each rider feels about the player at the end of a race.
+void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
+
 class tAIUnknownTable : public cUnknown169E38 {
 public:
     tAIUnknownTable();
@@ -496,8 +499,6 @@ public:
     void func_00163AB0();
     // Descriptive name: the slot a player is in, or -1.
     int findSlot(int id);
-    // Descriptive name: keeps how each rider feels about the player at the end of a race.
-    void keepRiderRelations();
     // Descriptive name: makes the aggression manager and gives everything that is saved its starting values.
     void init();
     // Descriptive name: gives everything that is saved its starting values.
@@ -658,6 +659,9 @@ public:
     // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of
     // cFE3DStateRiderProfile), as a method that returns them by value does.
     tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
+
+    // Descriptive name: keeps how each rider feels about the player at the end of a race.
+    void keepRiderRelations() { keepRelations(&Unknown320C, Roster.Count, Roster.Entries); }
 
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;
