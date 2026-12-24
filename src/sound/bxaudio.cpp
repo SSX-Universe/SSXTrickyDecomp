@@ -1832,7 +1832,7 @@ void cBXAudio::func_00215370(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
-    if (rider->Unknown424 == 1 && rider->AirPredictor.Unknown44 > 2.0f) {
+    if (rider->Unknown424 == 1 && rider->AirPredictor.getUnknown44() > 2.0f) {
         CROWD_StartAnticipate(viewport);
     }
 }
@@ -2113,7 +2113,7 @@ INCLUDE_ASM("sound/bxaudio", func_002174F8__8cBXAudioP8cBoarderi);
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
 void cBXAudio::func_002174F8(cBoarder* rider, int a2)
 {
-    float airTime = rider->AirPredictor.Unknown44;
+    float airTime = rider->AirPredictor.getUnknown44();
     if (airTime > 5.0f) {
         func_00233950(rider, a2);
     }
@@ -3019,14 +3019,13 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", func_0021B828__8cBXAudio);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 extern int D_00343090; // D_0034308C as it was in the last update
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
 void cBXAudio::func_0021B828()
 {
     cBoarder* rider = GetFocusRider(-1);
-    float airTime = rider->Unknown424 == 1 ? rider->AirPredictor.Unknown44 : 0.0f;
+    float airTime = rider->Unknown424 == 1 ? rider->AirPredictor.getUnknown44() : 0.0f;
     if (Unknown3708 == 0) {
         Unknown389C = 0.0f;
     } else {
