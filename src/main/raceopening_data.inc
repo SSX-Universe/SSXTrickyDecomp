@@ -10,9 +10,8 @@ static const char* kRaceViewNames[58] = {
     "FL_LUT_VS_USR", "FL_MAC_VS_USR", "FL_MOB_VS_USR", "FL_ZOE_VS_USR", "FL_JP_VS_USR", "FL_ELI_VS_USR",
     "FL_PSY_VS_USR", "FL_SEE_VS_USR", "FL_BRO_VS_USR", "FL_MAR_VS_USR", "Null",
 };
-// The variants of each record (see tu_00168720.h).
 // Descriptive name: The sequences of the six parts of each race opening variant.
-static short kRaceVariantSequences[901][6] = {
+static short kRaceVariantSequences[kNumRaceVariants][kNumRaceLoadParts] = {
     { 121, 122, 123, 124, 125, 126 }, { 127, 128, 129, 130, 131, 132 }, { 133, 134, 135, 136, 137, 138 },
     { 139, 140, 141, 142, 143, 144 }, { 1, 126, 121, 122, 123, 125 }, { 2, 128, 129, 127, 130, 131 },
     { 3, 133, 134, 135, 136, 137 }, { 4, 139, 140, 141, 142, 144 }, { 5, 126, 121, 122, 123, 125 },

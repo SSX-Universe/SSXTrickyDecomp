@@ -79,6 +79,8 @@ enum {
     kMaxRaceAnimBanks = kNumRaceLoadModes * kNumRaceLoadParts
 };
 
+enum { kNumRaceVariants = 901 }; // descriptive name: of all records together
+
 // One of the six parts of a race's opening (descriptive name). Size 0x10.
 struct tRaceLoadPart {
     /* 0x0 */ tRacePerformer Performer;

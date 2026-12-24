@@ -253,15 +253,15 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveDataDMA__FP18cCourseResolve_PS2PC12
 int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file)
 {
     if (file == 0) {
-        return 4;
+        return kResolve_NoFile;
     }
-    if (file->NumModels > 4000) {
-        return 6;
+    if (file->NumModels > kMaxModels) {
+        return kResolve_TooManyModels;
     }
     if (file->Models != 0 && ResolveModelsDMA(resolve, file->NumModels, file->Models) != 0) {
-        return 0;
+        return kResolve_Ok;
     }
-    return 0;
+    return kResolve_Ok;
 }
 #endif
 

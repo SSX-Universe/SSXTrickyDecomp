@@ -50,6 +50,7 @@ void cStartScreen::Init()
     font->ScaleY = 1.4f;
     cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(kPictureFile_FrontEnd, 0);
+    // The original seems to mix these two up: cStartScreenSingle::setState sets them the other way round.
     WarningAlpha = 0.01667f;
     WarningAlphaStep = 1.0f;
     HasLoadedSettings = 0;
@@ -289,6 +290,7 @@ void cStartScreen::drawButtons(int buttons, int centred)
     float y = kButtonsTop;
     float width = 0.0f;
 
+    // One button of each kind at most: to go on, to stop or format, and to try again.
     if (buttons & (kStartButton_Continue | kStartButton_ContinueNoSave)) {
         numButtons = 1;
     }
@@ -298,6 +300,7 @@ void cStartScreen::drawButtons(int buttons, int centred)
     if (buttons & (kStartButton_Retry | kStartButton_RetryCircle)) {
         numButtons++;
     }
+    // Centred, the buttons stand beside each other, else one below the other.
     if (centred) {
         x = 320.0f - getButtonsWidth(numButtons, buttons) * 0.5f;
     } else {

@@ -43,7 +43,7 @@ cRaceOpening::cRaceOpening()
 {
     reset();
     // The record of each variant, by the runs that riders and counts describe.
-    short records[901] = {
+    short records[kNumRaceVariants] = {
         // Run 0.
         FOUR_FROM(0x78),
         // Run 1.
@@ -132,10 +132,11 @@ cRaceOpening::cRaceOpening()
     };
     short runLengths[20] = { 4, 120, 48, 48, 4, 72, 72, 48, 43, 43, 22, 43, 43, 33, 43, 43, 43, 43, 43, 43 };
 
-    int record = 0x1AD;
+    // A record's variants follow each other, and all variants of a run have the same riders.
+    int record = RACERECORD_NONE;
     int inRun = 0;
     int run = 0;
-    for (int i = 0; i < 901; i++) {
+    for (int i = 0; i < kNumRaceVariants; i++) {
         inRun++;
         if (runLengths[run] < inRun) {
             inRun = 1;

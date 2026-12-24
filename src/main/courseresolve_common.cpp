@@ -60,7 +60,7 @@ INCLUDE_ASM("main/courseresolve_common", getModel__21cCourseResolve_Commoni);
 #ifdef SKIP_ASM
 void* cCourseResolve_Common::getModel(int index)
 {
-    if (index >= 4000) {
+    if (index >= kMaxModels) {
         return 0;
     }
     if (!RefMan.Header) {
@@ -77,7 +77,7 @@ INCLUDE_ASM("main/courseresolve_common", getParticleModel__FP13cCourseRefMani);
 #ifdef SKIP_ASM
 tPS2ParticleModel* getParticleModel(cCourseRefMan* man, int index)
 {
-    if (index >= 4000) {
+    if (index >= kMaxModels) {
         return 0;
     }
     if (!man->Header) {
@@ -94,25 +94,25 @@ INCLUDE_ASM("main/courseresolve_common", ResolveData___21cCourseResolve_CommonP1
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file)
 {
-    void* models[4000];
-    void* pointers[1000];
+    void* materialBlocks[kMaxMaterialBlocks]; // only needed while the file is resolved
+    void* textureFlips[kMaxTextureFlips];
     if (!data) {
-        return 3;
+        return kResolve_NoGroups;
     }
     if (!file) {
-        return 4;
+        return kResolve_NoFile;
     }
-    if (file->NumModels > 4000) {
-        return 6;
+    if (file->NumModels > kMaxModels) {
+        return kResolve_TooManyModels;
     }
     RefMan.Table = data;
     RefMan.Header = file;
-    RefMan.MaterialBlocks = models;
-    RefMan.TextureFlips = pointers;
+    RefMan.MaterialBlocks = materialBlocks;
+    RefMan.TextureFlips = textureFlips;
     if (ResolveDataHeader(file) != 0 && ResolveTGroupHeader(data, file) != 0) {
-        return 0;
+        return kResolve_Ok;
     }
-    return 1;
+    return kResolve_Failed;
 }
 #endif
 
@@ -120,18 +120,18 @@ INCLUDE_ASM("main/courseresolve_common", ResolveGrouplessData___21cCourseResolve
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveGrouplessData_(tResolveFile* file)
 {
-    void* models[4000];
-    void* pointers[1000];
+    void* materialBlocks[kMaxMaterialBlocks]; // only needed while the file is resolved
+    void* textureFlips[kMaxTextureFlips];
     if (!file) {
-        return 4;
+        return kResolve_NoFile;
     }
-    if (file->NumModels > 4000) {
-        return 6;
+    if (file->NumModels > kMaxModels) {
+        return kResolve_TooManyModels;
     }
     RefMan.Header = file;
-    RefMan.MaterialBlocks = models;
-    RefMan.TextureFlips = pointers;
-    return ResolveDataHeader(file) == 0;
+    RefMan.MaterialBlocks = materialBlocks;
+    RefMan.TextureFlips = textureFlips;
+    return ResolveDataHeader(file) == 0; // kResolve_Failed or kResolve_Ok
 }
 #endif
 
@@ -254,6 +254,7 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     ResolveDebugPrint("%-24s  %-6d", "Num Lights Crossing",
                       group->NumLightsInside); // the original prints this one again, not NumLightsCrossing
     ResolveDebugPrint("%-24s  %-6d", "Num Elements", group->NumElements);
+    // The lists.
     group->NodesOffset += reinterpret_cast<int>(group);
     if (group->PatchesOffset != 0) {
         group->PatchesOffset += reinterpret_cast<int>(group);
@@ -273,6 +274,7 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     if (group->LightsCrossingOffset != 0) {
         group->LightsCrossingOffset += reinterpret_cast<int>(group);
     }
+    // The INodes, and then the records that the lists name.
     int i;
     tPS2INode* inode = group->INodes;
     for (i = 0; i < kNumINodes; i++, inode++) {
@@ -450,6 +452,8 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
     ResolveDebugPrint("%-32s  %-6d", "Camera Pointer Offset", reinterpret_cast<int>(file->CameraPointers));
     ResolveDebugPrint("%-32s  %-6d", "Cameras Offset", file->CamerasOffset);
     ResolveDebugPrint("%-32s  %-6d", "Hash Offset", file->HashOffset);
+    // Each part of the file, unless it has none: the offset becomes a pointer, then the part's own offsets are resolved. The
+    // models and instances need the materials.
     if (file->MaterialOffset != 0) {
         file->MaterialOffset += reinterpret_cast<int>(file);
     }

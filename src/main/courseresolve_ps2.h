@@ -201,8 +201,8 @@ public:
 };
 
 class cCourseResolve_PS2;
-// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Gives a status: 4 without a
-// file, 6 for more than 4000 models.
+// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Returns a
+// kResolve_ value.
 int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file);
 // Descriptive name: the same for some models (prints "RESOLVING MODELS DMA").
 int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models);

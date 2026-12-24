@@ -50,7 +50,7 @@ cMCOverlayManager::cMCOverlayManager()
     mProgress = 0;
     mStackDepth = 0;
     mDisplayWaitTicks = 0;
-    mDelete = false;
+    mCardChanged = false;
     mCanSaveTo = 0;
     mCanLoadFrom = 0;
     mCanDelete = 0;
@@ -229,7 +229,7 @@ void cMCOverlayManager::SetState(int state)
         break;
     case kMCOverlay_ReadingCard:
         mFileCursor = 0;
-        mDelete = false;
+        mCardChanged = false;
         mDisplayWaitTicks = 90;
         mFlash = 1.0f;
         mFlashStep = kFlashStep;
@@ -284,7 +284,7 @@ void cMCOverlayManager::SetState(int state)
         mFlashStep = kFlashStep;
         mDisplayWaitTicks = 120;
         mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
-        mLoadedSize = 131;
+        mLoadedSize = 131; // what it stands for isn't known; readFile sets the real size
         mProgress = 0.0f;
         callbackLoadStart();
         break;
@@ -436,7 +436,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
             }
         }
         if (mpMemCard->CardChanged()) {
-            mDelete = true;
+            mCardChanged = true;
             mpMemCard->ClearCardChanged();
         }
     }
@@ -849,7 +849,7 @@ void cMCOverlayManager::UpdateReadingCard()
 {
     if (mDisplayWaitTicks-- <= 0) {
         if (!mpMemCard->IsBusy()) {
-            if (mDelete && IS_READABLE(mpMemCard)) {
+            if (mCardChanged && IS_READABLE(mpMemCard)) {
                 SetState(kMCOverlay_ReadingCard);
             } else if (mSave) {
                 if (!mpMemCard->IsAvailable() || mpMemCard->IsInvalid()) {
@@ -947,6 +947,7 @@ INCLUDE_ASM("main/memcard", UpdateSaveTooBig__17cMCOverlayManager);
 void cMCOverlayManager::UpdateSaveTooBig()
 {
     if (!mpMemCard->IsBusy()) {
+        // Nothing tests whether a button was pressed, so the message goes as soon as the card is free.
         gSaveTooBigPressed = 0;
         mpMemCard->CleanUp();
         SetState(kMCOverlay_Save);
@@ -1090,7 +1091,7 @@ void cMCOverlayManager::UpdateSave()
             SetState(kMCOverlay_CardInvalid);
             return;
         }
-        if (mDelete && IS_READABLE(mpMemCard)) {
+        if (mCardChanged && IS_READABLE(mpMemCard)) {
             SetState(kMCOverlay_ReadingCard);
             return;
         }
@@ -1288,7 +1289,7 @@ void cMCOverlayManager::UpdateLoad()
             SetState(kMCOverlay_CardInvalid);
             return;
         }
-        if (mDelete && IS_READABLE(mpMemCard)) {
+        if (mCardChanged && IS_READABLE(mpMemCard)) {
             SetState(kMCOverlay_ReadingCard);
             return;
         }
@@ -1463,6 +1464,7 @@ void cMCOverlayManager::UpdateOverwriteConfirm()
             SetState(kMCOverlay_PreSaveFile);
         }
     }
+    // The original mixes up the two sounds: going back has that of accepting, overwriting that of going back.
     int keys = getInput();
     if (keys & PAD_TRIANGLE) {
         onAccept();
@@ -1973,7 +1975,7 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
         formatText(pString, getText(kOVFormatCard), mpMemCard->GetDevice() + 1);
         break;
     case kMCOverlay_FormatProgress:
-        MEM_fill(pString, 0, iNumberOfChars * 2);
+        MEM_fill(pString, 0, iNumberOfChars * sizeof(*pString));
         formatText(pString, getText(kOVFormatting), mpMemCard->GetDevice() + 1);
         break;
     case kMCOverlay_FormatFailed:
@@ -2019,7 +2021,7 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
     case kMCOverlay_LoadProgress:
     case kMCOverlay_LoadClosing:
     case kMCOverlay_LoadDoneWait:
-        MEM_fill(pString, 0, iNumberOfChars * 2);
+        MEM_fill(pString, 0, iNumberOfChars * sizeof(*pString));
         formatText(pString, getText(kOVMCLoading), mActiveTitleString);
         break;
     case kMCOverlay_ReadingCard:
@@ -2037,7 +2039,7 @@ void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
         break;
     case kMCOverlay_DeleteProgress:
     case kMCOverlay_DeleteDoneWait:
-        MEM_fill(pString, 0, iNumberOfChars * 2);
+        MEM_fill(pString, 0, iNumberOfChars * sizeof(*pString));
         formatText(pString, getText(kOVDeleting), mActiveTitleString);
         break;
     case kMCOverlay_DeleteFailed:
@@ -2068,7 +2070,7 @@ void cMCOverlayManager::GatherDeviceInfo()
         mDevices[mCurrCheckDevice].bCorrectEncoding = false;
     } else {
         mDevices[mCurrCheckDevice].iFreeSpace = mpMemCard->GetFreeSpace();
-        mpMemCard->GetDeviceName(mCurrCheckDevice, mDevices[mCurrCheckDevice].szName, 0x21);
+        mpMemCard->GetDeviceName(mCurrCheckDevice, mDevices[mCurrCheckDevice].szName, kDeviceNameSize);
     }
 }
 #endif
