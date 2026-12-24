@@ -679,7 +679,7 @@ segments:
       - [0x2502f8, .data, realcore/system/cmn/printstr]
       - [0x2504f8, .data, realcore/system/cmn/realexit]
       - [0x2505f8, .data, realcore/system/ps2/threads]
-      - [0x250df8, data]
+      - [0x2515f8, data]
       - [0x251688, .data, realcore/system/ps2/inittmr]
       - [0x2516c8, .data, realcore/system/cmn/ssort]
       - [0x251700, data]
