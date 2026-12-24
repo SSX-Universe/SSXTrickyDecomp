@@ -563,7 +563,7 @@ INCLUDE_ASM("fe/fe3dscene", returnToTitle__10tFE3DStage);
 #ifdef SKIP_ASM
 void tFE3DStage::returnToTitle()
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271460(0);
+    cAppMan::TheAppMan->FE3D->Sound->playReturnToTitle(0);
     showMode(kStageMode_None);
 }
 #endif
@@ -692,7 +692,7 @@ void tFE3DStage::openVenue(char venue)
 {
     Venue = venue;
     restartScript(kVenueScriptNames[venue].Open);
-    cAppMan::TheAppMan->FE3D->Sound->func_002714A8(0);
+    cAppMan::TheAppMan->FE3D->Sound->playVenueChosen(0);
 }
 #endif
 

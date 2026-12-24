@@ -107,18 +107,19 @@ public:
         Colour = value;
         TextLayout.TextColour = tARGB(Colour);
     }
-    int func_002B4DE8() { return Unknown11C; }
-    void func_002B4DE0(bool value) { Unknown11C = value; }
+    // Descriptive names: whether format measures a word again that goes to a new line (wrapText).
+    int getRemeasureWord() { return RemeasureWord; }
+    void setRemeasureWord(bool value) { RemeasureWord = value; }
     virtual void format()
     {
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
-        TextLayout.wrapText(Unknown11C);
+        TextLayout.wrapText(RemeasureWord);
     }
     virtual void setSize(const t4Vector& value)
     {
         Size = value;
         TextLayout.setRect(Position.Vector.X, Position.Vector.Y, Size.Vector.X, Size.Vector.Y);
-        TextLayout.wrapText(Unknown11C);
+        TextLayout.wrapText(RemeasureWord);
     }
     virtual void moveBy(const t4Vector& value)
     {
@@ -141,7 +142,7 @@ public:
     // Descriptive name: Whether the text has a shadow.
     /* 0x114 */ int Shadow;
     /* 0x118 */ int Alignment;
-    /* 0x11C */ bool Unknown11C;
+    /* 0x11C */ bool RemeasureWord;
     /* 0x120 */ int IsUnicode;
     /* 0x124 */ int TextID;
     /* 0x128 */ int Unknown128;
@@ -292,8 +293,9 @@ public:
     // Descriptive names: makes the icon an arrow that says there is an entry before or after this one.
     void showPreviousArrow();
     void showNextArrow();
-    void func_002ADF48();
-    void func_002ADF88();
+    // Descriptive names: the same for arrows up and down. It is the arrow to the left, turned.
+    void showUpArrow();
+    void showDownArrow();
     // Descriptive name: Stores the number of the picture that render draws.
     void setTexture(int value) { Texture = value; }
     // Descriptive name: sets the flags that the picture is drawn with.

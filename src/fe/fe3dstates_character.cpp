@@ -959,7 +959,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     TrickName->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DWText*>(TrickName)->setTextScale(0.85f);
     static_cast<cFE3DWText*>(TrickName)->setShadow(false);
-    static_cast<cFE3DWText*>(TrickName)->func_002B4DE0(true);
+    static_cast<cFE3DWText*>(TrickName)->setRemeasureWord(true);
     addWidgetToEnd(TrickName);
     TrickPicture = new ("f3icnTRICK", 0) cFE3DIcon(this, 0);
     TrickPicture->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1450,6 +1450,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createBiographyPage__22cFE3DStateRiderPro
         text->setShadow(0);                                                                                              \
         menu->addEntry(entry);                                                                                           \
     }
+
 void cFE3DStateRiderProfile::createBiographyPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Biography];
@@ -1932,6 +1933,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createBestsPage__22cFE3DStateRiderProfile
         venue->setTextScale(0.8f);                                                                     \
         menu->addEntry(entry);                                                                         \
     }
+
 void cFE3DStateRiderProfile::createBestsPage()
 {
     // The text of the lines, one row each.

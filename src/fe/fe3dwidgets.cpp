@@ -106,18 +106,18 @@ void cFE3DIcon::showNextArrow()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
+INCLUDE_ASM("fe/fe3dwidgets", showUpArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADF48()
+void cFE3DIcon::showUpArrow()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
+INCLUDE_ASM("fe/fe3dwidgets", showDownArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADF88()
+void cFE3DIcon::showDownArrow()
 {
     showPulsing(3, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_ON_SIDE;
@@ -1092,7 +1092,7 @@ cFE3DWText::cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     TextLayout.setFont(Font);
     cFE3DWText::setSize(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     setAlign(1);
-    Unknown11C = false;
+    RemeasureWord = false;
 }
 #endif
 
@@ -2074,9 +2074,9 @@ INCLUDE_ASM("fe/fe3dwidgets", setSize__10cFE3DWTextRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidgets", format__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTextb);
+INCLUDE_ASM("fe/fe3dwidgets", setRemeasureWord__10cFE3DWTextb);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", getRemeasureWord__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", setColour__10cFE3DWTextRC5tARGB);
 

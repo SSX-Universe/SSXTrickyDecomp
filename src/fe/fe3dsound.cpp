@@ -26,10 +26,10 @@ INCLUDE_RODATA("fe/fe3dsound", D_003AD900);
 
 INCLUDE_ASM("fe/fe3dsound", __10cFE3DSoundi);
 #ifdef SKIP_ASM
-cFE3DSound::cFE3DSound(int value)
-    : Unknown04(value)
+cFE3DSound::cFE3DSound(int soundSet)
+    : SoundSet(soundSet)
 {
-    gpBXAudio->FrontEndLoad(value);
+    gpBXAudio->FrontEndLoad(soundSet);
 }
 #endif
 
@@ -96,11 +96,11 @@ void cFE3DSound::sayCharacterName(signed char rider)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_002714A8__10cFE3DSoundi);
+INCLUDE_ASM("fe/fe3dsound", playVenueChosen__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002714A8(int)
+void cFE3DSound::playVenueChosen(int)
 {
-    func_00271400();
+    fadeOutWithSound();
 }
 #endif
 
@@ -271,12 +271,12 @@ void cFE3DSound::stopSpeech()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271460__10cFE3DSoundi);
+INCLUDE_ASM("fe/fe3dsound", playReturnToTitle__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271460(int value)
+void cFE3DSound::playReturnToTitle(int forward)
 {
     sayLine(kFELine_None);
-    if (!value) {
+    if (!forward) {
         gpBXAudio->func_0021C928();
     }
 }
@@ -284,10 +284,10 @@ void cFE3DSound::func_00271460(int value)
 
 INCLUDE_ASM("fe/fe3dsound", playTitleTransition__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::playTitleTransition(int on)
+void cFE3DSound::playTitleTransition(int forward)
 {
     sayLine(kFELine_None);
-    if (on) {
+    if (forward) {
         gpBXAudio->PlayTitleTransition();
     } else {
         stopSpeech();
@@ -298,10 +298,10 @@ void cFE3DSound::playTitleTransition(int on)
 
 INCLUDE_ASM("fe/fe3dsound", playCharacterTransition__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::playCharacterTransition(int on)
+void cFE3DSound::playCharacterTransition(int forward)
 {
     sayLine(kFELine_None);
-    if (on) {
+    if (forward) {
         gpBXAudio->PlayCharacterTransition();
     } else {
         gpBXAudio->func_0021C928();
@@ -311,10 +311,10 @@ void cFE3DSound::playCharacterTransition(int on)
 
 INCLUDE_ASM("fe/fe3dsound", playVenueTransition__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::playVenueTransition(int on)
+void cFE3DSound::playVenueTransition(int forward)
 {
     sayLine(kFELine_None);
-    if (on) {
+    if (forward) {
         gpBXAudio->func_0021C8A8();
         stopSpeech();
     } else {
@@ -389,9 +389,9 @@ void cFE3DSound::playDVDContentMusic()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271400__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", fadeOutWithSound__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271400()
+void cFE3DSound::fadeOutWithSound()
 {
     sayLine(kFELine_None);
     gpBXAudio->fadeOutSong();
@@ -539,7 +539,7 @@ void cFE3DSound::setAudioMode(int mode)
     gpBXAudio->SetCurrVolume(keVolumeControl_PA, announcerVolume);
     gpBXAudio->SetCurrVolume(keVolumeControl_Character, characterVolume);
     gpBXAudio->SetCurrVolume(keVolumeControl_SFX, sfxVolume);
-    gpBXAudio->FrontEndLoad(Unknown04);
+    gpBXAudio->FrontEndLoad(SoundSet);
     updateScene();
     gpBXAudio->StartMenuMusic();
     updateScene();
@@ -747,7 +747,7 @@ INCLUDE_ASM("fe/fe3dsound", playPanelOpenSound__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", playPanelCloseSound__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271400__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", fadeOutWithSound__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", playDVDContentMusic__14cFE3DSoundBase);
 
@@ -771,7 +771,7 @@ INCLUDE_ASM("fe/fe3dsound", playCharacterTransition__14cFE3DSoundBasei);
 
 INCLUDE_ASM("fe/fe3dsound", playTitleTransition__14cFE3DSoundBasei);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271460__14cFE3DSoundBasei);
+INCLUDE_ASM("fe/fe3dsound", playReturnToTitle__14cFE3DSoundBasei);
 
 INCLUDE_ASM("fe/fe3dsound", stopSpeech__14cFE3DSoundBase);
 
@@ -789,7 +789,7 @@ INCLUDE_ASM("fe/fe3dsound", fadeOutMusic__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", sayVenueName__14cFE3DSoundBaseSc);
 
-INCLUDE_ASM("fe/fe3dsound", func_002714A8__14cFE3DSoundBasei);
+INCLUDE_ASM("fe/fe3dsound", playVenueChosen__14cFE3DSoundBasei);
 
 INCLUDE_ASM("fe/fe3dsound", sayCharacterName__14cFE3DSoundBaseSc);
 
