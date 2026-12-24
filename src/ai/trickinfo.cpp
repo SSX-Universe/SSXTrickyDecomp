@@ -30,26 +30,6 @@ extern tTrickInfoEntry kTrickTextPictures[12]; // the characters that are drawn 
 
 #endif
 
-// descriptive name: how a trick is done
-struct tTrickKeys {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ unsigned int Unknown04; // half turns of its rail part in bits 4-7
-    /* 0x08 */ short Spins;   // descriptive names: full turns and half turns, below zero the other way
-    /* 0x0A */ short Flips;
-    /* 0x0C */ short Rail;
-    /* 0x0E */ short Unknown0E;
-    /* 0x10 */ short Unknown10; // whether the first grab takes the tweak buttons
-    /* 0x12 */ short Unknown12; // the same for the second
-    /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
-    /* 0x18 */ int NextGrab;
-};
-
-#ifdef SKIP_ASM
-// Descriptive name: The keys of each lesson trick, by rider and trick ([12][30]).
-extern tTrickKeys gTrickKeys[][30];
-
-#endif
-
 // descriptive name: the character that stands for a button
 struct tButtonCharacter {
     /* 0x0 */ int Mask;
@@ -73,11 +53,11 @@ void cTrickInfo::setTrick(cInput* input, int arg0, int arg1)
 }
 #endif
 
-INCLUDE_ASM("ai/trickinfo", getTrickKeysText__FP6cInputPcPC10tTrickKeys);
+INCLUDE_ASM("ai/trickinfo", getTrickKeysText__FP6cInputPcPC9tTrickKey);
 #ifdef SKIP_ASM
 // Writes how a trick is done, with a character for each button.
 // Descriptive name: writes how a trick is done, with a character for each button.
-void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
+void getTrickKeysText(cInput* input, char* text, const tTrickKey* trick)
 {
     int length = 0;
     MEM_fill(text, 0, 0x30);
@@ -113,8 +93,8 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
     }
     if (trick->Rail) {
         length += sprintf(text + length, " RAIL");
-        if (trick->Unknown04 & 0xF0) {
-            length += sprintf(text + length, " %d", ((trick->Unknown04 >> 4) & 0xF) * 180);
+        if (trick->Name.railSpin) {
+            length += sprintf(text + length, " %d", trick->Name.railSpin * 180);
         }
     }
     text[length++] = ' ';
@@ -345,4 +325,6 @@ tTrickInfoEntry kTrickTextPictures[12] = {
     { 'x', 1.0f, 5, 4, 18, 101 },
 };
 // The trick keys, by rider and trick.
-tTrickKeys gTrickKeys[12][30] = { { { 0 } } };
+#include "ai/trickname.h"
+
+tTrickKey gTrickKeys[12][30] = { { { 0 } } };

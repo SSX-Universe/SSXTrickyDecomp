@@ -1563,8 +1563,6 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-extern tAIUnknown32ECA0 gBeatenRecords[5]; // in _Unknown/tu_00166840
-
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
 

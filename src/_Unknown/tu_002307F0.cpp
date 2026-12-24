@@ -658,8 +658,8 @@ int SayRaceResult(cBXAudio* audio)
     }
     int known = 1;
     tHiScoreRecord* records = gBeatenRecords;
-    for (int i = 0; records[i].Unknown00 >= 0; i++) {
-        if (records[i].Unknown00 == id) {
+    for (int i = 0; records[i].Rider >= 0; i++) {
+        if (records[i].Rider == id) {
             known = 2;
             break;
         }

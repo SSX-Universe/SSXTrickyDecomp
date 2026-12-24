@@ -6,8 +6,6 @@
 extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
 // Descriptive name: Set while the trick definition file is loaded.
 extern int gTrickDefLoaded;    // whether it is loaded
-
-extern tTrickKey gTrickKeys[12][30];
 #endif
 
 INCLUDE_ASM("ai/trickdefs", func_00154578);

@@ -1,9 +1,5 @@
 #include "common.h"
 // The name of a camera mode.
-struct tCamModeName {
-    int Mode;
-    const char* Name;
-};
 
 #ifdef SKIP_ASM
 // Retail's order: the type names at the end of .rodata and the inline functions at the end of .text stand in the reverse of it.

@@ -24,8 +24,17 @@ struct tTrickNameDef {
 // Descriptive name: A trick of the lessons, an entry of gTrickKeys.
 struct tTrickKey {
     /* 0x00 */ tTrickNameDef Name;
-    /* 0x08 */ char Unknown08[0x14];
+    /* 0x08 */ short Spins; // descriptive names: full turns and half turns, below zero the other way
+    /* 0x0A */ short Flips;
+    /* 0x0C */ short Rail;
+    /* 0x0E */ short Unknown0E;
+    /* 0x10 */ short Unknown10; // whether the first grab takes the tweak buttons
+    /* 0x12 */ short Unknown12; // the same for the second
+    /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
+    /* 0x18 */ int NextGrab;
 };
+// Descriptive name: The keys of each lesson trick, by rider and trick. In ai/trickinfo.
+extern tTrickKey gTrickKeys[12][30];
 // Descriptive name: a trick of the tutorial's trick file, to read.
 const tTrickKey* getTrickDef(int page, int index);
 

@@ -9,6 +9,7 @@
 // the unit, in the reverse of the declaration order.
 
 #include "main/memcard.h"
+#include "main/gamedata.h"
 #include "ui/backdropoverlay.h"
 #include "ui/overlayman_callees.h"
 #include "ui/saveoverlay.h"
@@ -263,16 +264,6 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
 };
-
-// A list of records a player got into (0x10 bytes).
-struct tHiScoreRecord {
-    /* 0x00 */ int Unknown00; // the player's pad, -1 ends the list
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ tRecordTable* Unknown08;
-    /* 0x0C */ tRecordEntry* Unknown0C; // the player's entry in it
-};
-// Descriptive name: The records the riders of the race have beaten.
-extern tHiScoreRecord gBeatenRecords[];
 
 // Descriptive name: The frame of the results screen's animation, 0 to 30.
 extern float gResultsAnimFrame; // a counter from 0 to 30 for the animation of drawChangeBar

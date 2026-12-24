@@ -142,4 +142,11 @@ public:
     /* 0xEB8 */ // vtable pointer
 };
 
+// Descriptive name: a camera mode and its name; mode 13 ends the table.
+struct tCamModeName {
+    int Mode;
+    const char* Name;
+};
+extern tCamModeName D_00336608[8]; // in _Unknown/tu_001731F8
+
 #endif /* CAMERA_BXCAMERA_H */
