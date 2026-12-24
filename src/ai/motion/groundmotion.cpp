@@ -23,7 +23,7 @@ INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotioni);
 void cGroundMotion::gainFocus(int previous)
 {
     RailslideMode = kRSM_None;
-    Unknown08 = 0.0f;
+    ChatterTime = 0.0f;
     gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
@@ -53,8 +53,7 @@ float cGroundMotion::getSnowForce(const tSurfData* surface, float depth, float d
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the smaller of the two, taken to be a min helper of the original. With the comparison written in
-// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional); by value, one load takes another register.
+// Descriptive name: the smaller of the two. Needed for the match of getBoostForce, by reference too.
 static inline float least(const float& a, const float& b)
 {
     return !(a < b) ? b : a;
@@ -334,11 +333,11 @@ void cGroundMotion::resolve()
         chatter = 1.0f;
     }
     float amount = chatter * shake;
-    Unknown08 += amount * 2.65f;
-    if (Unknown08 >= 2.0f * EA::Math::kPi) {
-        Unknown08 -= 2.0f * EA::Math::kPi;
+    ChatterTime += amount * 2.65f;
+    if (ChatterTime >= 2.0f * EA::Math::kPi) {
+        ChatterTime -= 2.0f * EA::Math::kPi;
     }
-    ChatterMag = amount * 7.5f * fCos(Unknown08);
+    ChatterMag = amount * 7.5f * fCos(ChatterTime);
     checkRailBoardCollisions();
     checkObjectCollisions();
 }

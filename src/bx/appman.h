@@ -154,13 +154,13 @@ public:
     // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse
     // order.
     // Descriptive name: the name of a model by its index.
-    const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
+    const char* getModelName(int index) { return getModelEntryName(&ModelNames, index); }
     // Descriptive name: how many models the list has.
-    int getNumModels() { return Unknown64.NumEntries; }
+    int getNumModels() { return ModelNames.NumEntries; }
     // Descriptive name: the index of the model with an id.
-    int findModel(int value) { return Unknown64.findId(value); }
+    int findModel(int value) { return ModelNames.findId(value); }
     // Descriptive name: the id of a model by its index.
-    int getModelId(int index) { return Unknown64.getId(index); }
+    int getModelId(int index) { return ModelNames.getId(index); }
     // Descriptive name: sets the front end.
     void setFE3D(cFE3D* value) { FE3D = value; }
     // Descriptive name: sets the race game.
@@ -213,7 +213,7 @@ public:
     /* 0x05C */ cFont* TitleFont; // the title font
     // Descriptive name: The font of the menus.
     /* 0x060 */ cFont* MenuFont; // the menu font
-    /* 0x064 */ cModelNameList Unknown64;
+    /* 0x064 */ cModelNameList ModelNames; // descriptive name
     /* 0x698 */ cUnknown23BB70 CourseArchive; // open while the course loads
     // Descriptive name: The graphics manager.
     /* 0x724 */ cGraphicsMan* GraphicsMan;

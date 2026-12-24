@@ -152,7 +152,7 @@ void cFogObjMan::render()
     camera.Vector.W = 1.0f;
 
     tPS2TGroup* group;
-    for (int i = 0; i < 162 && (group = groupInView(gCourseData, i)) != 0; i++) {
+    for (int i = 0; i < MAX_GROUPS_IN_VIEW && (group = groupInView(gCourseData, i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }

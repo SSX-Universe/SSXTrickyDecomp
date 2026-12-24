@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
+// The order of the headers sets the order of their type names in .rodata.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "util/menu.h"
@@ -121,9 +121,9 @@ bool cBoarder::updateGround()
     }
     if (SurfaceType != info.Stype) {
         SurfaceType = info.Stype;
-        Unknown29C = 0x80000001;
-    } else if (Unknown29C >= 0) {
-        Unknown29C = 0;
+        SurfaceChanged = 0x80000001;
+    } else if (SurfaceChanged >= 0) {
+        SurfaceChanged = 0;
     }
     GroundNormal = info.Inorm;
     SurfacePos = info.Ipos;
@@ -444,8 +444,8 @@ void cBoarder::poseBoard(float)
 
 INCLUDE_ASM("ai/boarderground", predictFlight__8cBoarderfR8t4VectorT2i);
 #ifdef SKIP_ASM
-// Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
-// step, as retail does.
+// Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as
+// its step, but the time still goes down by 0.2 s.
 void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine)
 {
     TerminalVelocity = 3347.22217f;

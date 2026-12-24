@@ -1,7 +1,5 @@
 // Descriptive file name (the real one isn't known).
-// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units
-// that include this header have cBoarderCache's type name,
-// and those with a class derived from cBoarder have copies of its functions.
+// No #pragma interface: the units that include this header have copies of its inline functions and type names.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
 
@@ -17,7 +15,7 @@
 
 class cBoarderHandler;
 class cBxCamera;
-union tComputerInput;
+union tControlCmd;
 struct tCollideInfo;
 
 // Descriptive name: the corners of the board in the world: two at the tip, two at the tail.
@@ -37,8 +35,7 @@ struct tFlight {
     /* 0x10 */ t4Vector Velocity;
 };
 
-// Descriptive name: the acceleration of the fall, weaker on the way up. An inline function, like getDrag: retail's copy of
-// cBoarder::getFlightChange (0x122C38) takes the velocity's address first.
+// Descriptive name: the acceleration of the fall, weaker on the way up.
 inline t4Vector getGravity(const t4Vector& velocity)
 {
     return t4Vector(0.0f, 0.0f, velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f, 0.0f);
@@ -50,14 +47,13 @@ inline t4Vector getDrag(const t4Vector& velocity)
     return t4Vector(velocity.Vector.X * -0.20002478f, velocity.Vector.Y * -0.20002478f, 0.0f, 0.0f);
 }
 
-// The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
-// rider (the state constructor 0x122F10 and the rider's own code reach its members as this+0x10+offset). Its
-// RTTI base is cReplayRecordHeader (size 0x450 and marker 0xDEADBEF8 when written). 0x460 bytes: the rider's own
-// members start at 0x470. The members keep the names of their offset in the rider (the offset
-// comment is the one in the state), as the units that read them through a cBoarder do.
+// What a replay has to keep of a rider: where they are, how they move, what they do and how the race goes. Members still
+// called Unknown have their offset in cBoarder, which is 0x10 more than the one in the comment.
 class cBoarderState : public cReplayRecordHeader {
 public:
-    // No constructor is declared: retail's cBoarder constructor calls the compiler's own instead of having it in line.
+    // Descriptive name: the bytes a replay keeps, without the last members.
+    enum { kStateSize = 0x450 };
+
     // Descriptive name: the point a distance ahead of the rider, the way they move.
     t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
     // Descriptive name.
@@ -152,7 +148,7 @@ public:
     /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ float PowderDepth1G;
     /* 0x288 */ float PowderDepth3G;
-    /* 0x28C */ int Unknown29C;
+    /* 0x28C */ int SurfaceChanged; // descriptive name: 0x80000001 once SurfaceType has changed; nothing reads it
     /* 0x290 */ t4Vector GroundNormal;
     /* 0x2A0 */ t4Vector DownHill; // SSX 3's name
     /* 0x2B0 */ t4Vector DampGroundNormal;
@@ -195,9 +191,9 @@ public:
     /* 0x40C */ tRiderDriver Driver; // who steers the rider
     // Descriptive name: The kind of board the rider has, from the roster entry.
     /* 0x410 */ tBoardKind BoardKind;
-    // Descriptive name: a getter because cBoarderAnim::onUpdateASYNC_RAIL doesn't match with the member itself.
+    // Descriptive name.
     tBoardKind getBoardKind() const { return BoardKind; }
-    /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
+    /* 0x414 */ eMotionState MotionState;
     /* 0x418 */ eControlState ControlState;
     // Descriptive name: The cell of the course's grid the rider was in before.
     /* 0x41C */ int PrevGridCell;
@@ -213,9 +209,7 @@ public:
     /* 0x458 */ char Unknown468[8];
 };
 
-// A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
-// 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
-// 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader).
+// A rider on the course, a player's or the computer's (SSX 3's cRider).
 class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();
@@ -232,14 +226,13 @@ public:
     void savePrevGridCell() { PrevGridCell = GridCell; }
     // Descriptive name: forgets the grid cell of the tick before.
     void clearPrevGridCell() { PrevGridCell = -1; }
-    virtual void getControlCmd(tComputerInput*) {}
+    virtual void getControlCmd(tControlCmd*) {}
     int getDriver() { return Driver; }
     int func_00122E40() { return BoardKind; }
-    // A test of the member itself for two states becomes a range test, which retail doesn't have.
     int getMotionState() { return MotionState; }
     eControlState getControlState() { return ControlState; }
     virtual void flagEventPathEvent(tPathEventNode* event);
-    // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
+    // Descriptive name: shakes the player's pad when the rider hits a surface, by the speed into it.
     virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: shakes the player's pad by an amount.
     virtual void rumble(float value);
@@ -294,9 +287,9 @@ public:
     void checkOpponentCollisions();
     // Descriptive name: moves the board to the side the rider leans to, and follows the ground's normal.
     void updateLeanOffset();
-    // Descriptive name: puts the rider back on his path, near the others when he is far behind.
-    void resetToPath(float time);
-    // Descriptive name: the turn that makes the rider stand on the predicted landing and look along his way.
+    // Descriptive name: puts the rider back on their path, near the others when far behind.
+    void resetToPath(float height);
+    // Descriptive name: the turn that makes the rider stand on the predicted landing and look along their way.
     void getAirTurn(t4Vector& axis, float& angle);
     bool doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse);
     void doBump(const t4Vector& normal, int arg);
@@ -311,7 +304,6 @@ public:
     // Descriptive name: adds how far a hit's normal turned from the last one, and keeps it.
     void addNormalDivergence(const t4Vector& vector);
     // Descriptive name: flies a place and a velocity on for a time, as a rider in the air.
-    // The order of the parameters comes from the order in which retail loads the registers in cAirPredictor.
     void predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine);
     void moveFromCollision(const t4Vector& offset);
     // Descriptive name: finds the surface under the board, with its type and normal.
@@ -454,10 +446,10 @@ public:
     // Descriptive name: drops the model, and the animations if asked.
     void dropModel(int flag);
     // Descriptive name: starts to put the rider back at a distance of the course.
-    void startReset(float first, float second);
+    void startReset(float ahead, float height);
     // Descriptive name: sends the rider into the reset control and the static motion, with the three values the reset
     // uses.
-    void startReset(float first, float second, int third);
+    void startReset(float ahead, float height, int third);
     void updateAIPath();
     void updateTrackPath();
     void checkTrackPathSwitch(int leave);

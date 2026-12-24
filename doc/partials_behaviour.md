@@ -91,8 +91,8 @@ places and percentages over.
 | intersect/intersect | `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2` | 0x0025A160 | 99.09% | same | by hand | 0x0025A3C8 / +268: stores to different stack slots in another order; a minimum is chosen with movz instead of movn |
 | intersect/worldinttypes | `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | 0x0025C7C8 | 98.81% | same | by hand | 0x0025CFD0 / +804, 0x0025D000 / +834: two addresses in the object are worked out behind the two paths instead of on each; same addresses, same floats compared |
 | world/coursedata | `loadCourse__FP11cCourseDatai` | 0x0025EDF0 | 98.34% | same | by hand | 0x0025F3C4 / +5CC: stack slots of the path buffers swapped throughout; the last loop keeps its pointer in another register |
-| world/coursedata | `markGroupActive__FP16cAIUnknownRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
-| world/coursedata | `getGroupPatch__FP16cAIUnknownRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
+| world/coursedata | `markGroupActive__FP13cCourseRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
+| world/coursedata | `getGroupPatch__FP13cCourseRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
 | fe/fe3dstate | `createFrame__10cFE3DStateiii` | 0x002720F8 | 96.38% | same | script | a float and an integer access are taken not to overlap |
 | fe/fe3dstates_character | `onCreateScreen__25cFE3DStateCharacterSelect` | 0x00276E28 | 98.76% | same | by hand | 0x00276FE0 / +1B4, 0x00277DE4 / +FBC: a left-over register at virtual calls |
 | fe/fe3dstates_character | `onCreateScreen__21cFE3DStateCustomBoard` | 0x0028C718 | 99.86% | same | script | new widgets and the function's own locals are taken for different places; locals at other places in the frame (0x38 in ours is 0x40, 0x40 in ours is 0x38 in retail) |
@@ -168,7 +168,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
-- `markGroupActive__FP16cAIUnknownRefManPv`: 00260084 condition; 002600F4 condition
+- `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition
 - `onCreateScreen__25cFE3DStateCharacterSelect`: 00276FE0 r6?; 00277DE4 r6?
 - `CDeci2CopyDataDriver__DeciHandler`: 002B76F4 r2 at the end
 - `iSPCH_ChooseSentence`: 002BDEAC stores differ; 002BE010 condition; 002BE084 condition; 002BE134 stores before this point differed already

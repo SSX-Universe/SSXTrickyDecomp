@@ -11,6 +11,7 @@
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
 #include "sound/ssxSpeech.h"
+#include "input/input.h"
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
@@ -20,7 +21,7 @@ void cAirMotion::gainFocus(int previous)
     AirPredictor.startLaunchIntoAir();
     cBoarder* rider = this;
     rider->CurGrab = kIS_NoGrab;
-    rider->TweakState = kTweak_None;
+    rider->TweakState = 0;
     rider->GrabHoldTicks = 0;
     gpBXAudio->Lift(rider, rider->ControlState == CS_NaturalAir);
 }
@@ -46,9 +47,9 @@ void cAirMotion::resolve()
     if (AirPredictor.GuessLandSurface != eST_Undefined) {
         if (SurfaceType != AirPredictor.GuessLandSurface) {
             SurfaceType = AirPredictor.GuessLandSurface;
-            Unknown29C = 0x80000001;
-        } else if (Unknown29C >= 0) {
-            Unknown29C = 0;
+            SurfaceChanged = 0x80000001;
+        } else if (SurfaceChanged >= 0) {
+            SurfaceChanged = 0;
         }
     }
     tIntersectInfo info;
@@ -137,28 +138,27 @@ void cAirMotion::resolve()
         SphereTree.sphMask = 0xFFFFFFFF;
     } else {
         AirPredictor.land();
-        Handler->cLandNormalControl::func_001049A0(closing);
-        // The factor is 0xBA3CBE63, one step from -0.00072 (-1 over 50 km/h in cm/s), which gives 0xBA3CBE62.
-        rumble(closing * -0.00072000007f);
+        Handler->setLandCrouch(closing);
+        rumble(closing * -0.00072000007f); // 1 at 50 km/h
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_LandBobble) {
             RiderAnim.blendOutAll();
         }
-        float first;
-        float second;
-        if (checkLanding(GroundNormal, first, second)) {
+        float turn;
+        float lean;
+        if (checkLanding(GroundNormal, turn, lean)) {
             LastLandSpeed = -closing;
             bool fakie = IsRidingFakie != Entry->IsGoofy;
-            if (EA::Math::fAbs(first) > 1.57079637f) {
+            if (EA::Math::fAbs(turn) > 1.57079637f) {
                 fakie = !fakie;
             }
-            playLandAnim(first, second, closing);
-            second = bracket(0.261799395f, EA::Math::fAbs(second), 0.87266463f);
-            if (second > 0.261799395f) {
-                Velocity *= second * -0.245418459f + 1.06425035f;
+            playLandAnim(turn, lean, closing);
+            lean = bracket(0.261799395f, EA::Math::fAbs(lean), 0.87266463f);
+            if (lean > 0.261799395f) {
+                Velocity *= lean * -0.245418459f + 1.06425035f;
             }
-            first = bracket(0.436332315f, EA::Math::fAbs(first), 1.39626336f);
-            if (first > 0.436332315f) {
-                Velocity *= first * -0.260324538f + 1.11358798f;
+            turn = bracket(0.436332315f, EA::Math::fAbs(turn), 1.39626336f);
+            if (turn > 0.436332315f) {
+                Velocity *= turn * -0.260324538f + 1.11358798f;
             }
             int tricks = RiderMetrix.Totals.NumUberTricks;
             float points = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
@@ -193,7 +193,7 @@ void cAirMotion::resolve()
 #endif
 
 #ifdef SKIP_ASM
-// As in ai/boarderrender.cpp: with the product written in place, playLandAnim keeps -1 in a saved register (96.1%).
+// As in ai/boarderrender.cpp. Needed for the match of playLandAnim.
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 #endif
 
@@ -204,7 +204,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
 {
     bool backwards = EA::Math::kPi / 2.0f < EA::Math::fAbs(turn);
     bool leaning = lean < -0.7853982f;
-    bool hard = fall < -2777.1052f;
+    bool hard = fall < -2777.1052f; // 100 km/h
     setMotionState(MS_Ground);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
         cBoarder* rider = this;

@@ -17,8 +17,8 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", update__15cWipeOutControlRC11tControlCm
 #ifdef SKIP_ASM
 void cWipeOutControl::update(const tControlCmd& cmd)
 {
-    if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        IsResetFree = !cmd.CruiseCmd.Reset;
+    if (cmd.WipeoutCmd.Reset || !SurfaceType) {
+        IsResetFree = !cmd.WipeoutCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -43,8 +43,8 @@ void cWipeOutRecoverControl::update(const tControlCmd& cmd)
         setControlState(CS_FakieCruise);
         setMotionState(MS_Ground);
     }
-    if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        IsResetFree = !cmd.CruiseCmd.Reset;
+    if (cmd.WipeoutCmd.Reset || !SurfaceType) {
+        IsResetFree = !cmd.WipeoutCmd.Reset;
         resetToPath(101.46069f);
     }
 }

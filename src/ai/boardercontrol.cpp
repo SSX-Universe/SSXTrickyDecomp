@@ -117,9 +117,9 @@ void cBoarder::leavePrewind()
     case kAID_RSJ_FSTAKEOFF: {
         playJumpAnim();
         cSpinControlState& spin = *Handler;
-        spin.Unknown76C = 0.0f;
-        spin.Unknown770 = 0.0f;
-        spin.Unknown58 = 0;
+        spin.SpinSpeed = 0.0f;
+        spin.FlipSpeed = 0.0f;
+        spin.IsLateSpin = false;
         setControlState(CS_Spin);
         break;
     }
@@ -134,9 +134,9 @@ void cBoarder::leavePrewind()
             flip = -flip;
         }
         cSpinControlState& spin = *Handler;
-        spin.Unknown76C = turn;
-        spin.Unknown770 = flip;
-        spin.Unknown58 = 0;
+        spin.SpinSpeed = turn;
+        spin.FlipSpeed = flip;
+        spin.IsLateSpin = false;
         playPrewindAnim();
         setControlState(CS_Spin);
         break;

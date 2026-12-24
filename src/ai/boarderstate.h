@@ -20,15 +20,14 @@ struct tPathIntersectInfo {
 // How the rider slides on a rail: straight on, straight on backwards, or across it on the front or back side (SSX 3's names).
 enum eRailslideMode { kRSM_None, kRSM_Riding, kRSM_Fakie, kRSM_FS, kRSM_BS };
 
-// Who steers a rider (descriptive names): cComputer sets 0 and cPlayer sets 1. That it's an enum is inferred from
-// cComputer::Init, whose stores come in another order with an int (96.3%).
+// Who steers a rider (descriptive names): cComputer sets 0 and cPlayer sets 1.
 enum tRiderDriver { kDriver_Computer, kDriver_Player };
 
-// What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
+// What a rider keeps about each of the others: how far away that rider is and in which direction, and the counts between the two.
 // Size 0x20.
 class tOpponentInfo {
 public:
-    /* 0x00 */ float XYDist; // the distance to the other rider in the ground plane (function 0x115A80)
+    /* 0x00 */ float XYDist; // the distance to the other rider in the ground plane
     /* 0x04 */ float Theta; // the direction to that rider
     /* 0x08 */ int CollideTick;
     /* 0x0C */ int PunchTick;
@@ -58,22 +57,20 @@ enum tTweakState {
     kTweak_Uber = 4
 };
 
-// Each of these rider values starts with equal X and Z and a zero Y.
-// descriptive name
-// X goes towards Z by Y in a second.
-// How angry he is (descriptive names; SSX 3 has five levels there): low never attacks, high always, medium until his anger
-// has cooled once. An enum: retail reads ints past its stores.
+// How angry a rider is (descriptive names; SSX 3 has five levels there): low never attacks, high always, medium until the
+// anger has cooled once.
 enum tAngerLevel {
     kAnger_Low = 0,
     kAnger_Medium = 1,
     kAnger_High = 2
 };
 
-// Descriptive names: why the anger goes down: time ran out or he has a new target, or he got back at the other rider.
+// Descriptive names: why the anger goes down: time ran out or there is a new target, or the rider got back at the other one.
 enum tAngerCooling { kAngerCooling_GaveUp, kAngerCooling_HardBump, kAngerCooling_Knockdown };
 
+// Descriptive name: a value that slides: X goes towards Z by Y in a second (SSX 3's cSlider).
 struct tBoarderValue {
-    // Descriptive name. In line eleven times in update__8cBoarder.
+    // Descriptive name: one frame's step.
     void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }
     tBoarderValue() { setValue(0.0f); }
     void clear()
@@ -94,7 +91,7 @@ struct tBoarderValue {
         Z = target;
         Y = fabsf(target - X) / time;
     }
-    // Descriptive name: setValue in line, as in function 0x116AB8.
+    // Descriptive name: setValue again; the match needs both.
     void set(float value)
     {
         Z = value;
@@ -116,7 +113,7 @@ struct tBoarderValue {
 };
 
 // The rider's motion state (SSX 3's name for the type and its values; the numbers are those of cBoarderHandler's motion
-// classes). Retail moves loads of it above stores to int members, which our compiler only does for an enum.
+// classes).
 enum eMotionState {
     MS_None = 0, // descriptive name
     MS_Air = 1,
@@ -127,7 +124,7 @@ enum eMotionState {
     MS_WipeoutRecover = 6, // descriptive name, from cWipeOutRecoverMotion
 };
 
-// The rider's control state: which of cBoarderHandler's control classes runs him. The type's name is SSX 3's
+// The rider's control state: which of cBoarderHandler's control classes runs them. The type's name is SSX 3's
 // (setControlState__6cRider13eControlState); its numbers are others there. The values are named after the classes that
 // cBoarderHandler::updateControl calls for them. CS_Void, Bump, Cruise, FinishLine, NaturalAir, Prewind, Railslide, Spin and
 // Wipeout are SSX 3's names too, the rest are descriptive.
