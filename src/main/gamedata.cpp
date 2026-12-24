@@ -12,7 +12,7 @@
 #include <stdio.h>
 
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00167208.h"
+#include "ai/aggressionmanager.h"
 extern tRiderId kFrontEndRiderOrder[12]; // the riders in the order of the front end
 
 // Descriptive name: the locale text with this id.

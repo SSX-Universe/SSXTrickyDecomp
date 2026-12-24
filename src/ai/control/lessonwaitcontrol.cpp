@@ -1,0 +1,22 @@
+#include "common.h"
+#include "ai/boarderhandler.h"
+#include "ai/ai.h"
+
+INCLUDE_ASM("ai/control/lessonwaitcontrol", gainFocus__18cLessonWaitControli);
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+void cLessonWaitControl::gainFocus(int previous)
+{
+    RiderAnim.play(0x1FF, 0, 5);
+    cLessonWaitControlState::Unknown08 = 0;
+}
+#endif
+
+INCLUDE_ASM("ai/control/lessonwaitcontrol", update__18cLessonWaitControlRC11tControlCmd);
+#ifdef SKIP_ASM
+void cLessonWaitControl::update(const tControlCmd& cmd)
+{
+}
+#endif
+
+INCLUDE_ASM("ai/control/lessonwaitcontrol", _GLOBAL_$I$gainFocus__18cLessonWaitControli);
