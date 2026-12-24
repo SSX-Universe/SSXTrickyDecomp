@@ -680,6 +680,7 @@ segments:
       # --- .rodata
       - [0x260700, .rodata, ai/control/spincontrol]
       - [0x260ec0, .rodata, ai/control/cruisecontrol]
+      - [0x261600, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x261610, .rodata, ai/control/gatecontrol]
       - [0x261ce8, .rodata, ai/control/lessonwaitcontrol]
       - [0x262340, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
@@ -718,6 +719,7 @@ segments:
       - [0x27fd30, .rodata, main/raceprogress]
       - [0x27fe50, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x27fe60, .rodata, camera/camanimation]
+      - [0x280538, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x280b98, .rodata, camera/offlineobject]

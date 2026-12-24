@@ -285,3 +285,6 @@ gamesock/string_
 snd/cmn/smemman
 util/huffread
 fe/fe3dstatemcoverlay
+ai/control/spincontrol
+ai/control/cruisecontrol
+camera/camanimation
