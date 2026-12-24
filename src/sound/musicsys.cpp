@@ -65,7 +65,7 @@ int func_00222FE8(int index, const char* file)
     }
     if (SNDbankadd(&handle, buffer) == 7) {
         int size = SNDbankheadersize(handle);
-        void* block = func_002CCF98("PATHXbkh", size, 0);
+        void* block = _MEM_allocz("PATHXbkh", size, 0);
         if (block) {
             SNDbankheadercopy(block, handle);
             gPathSlots[index].Buffer = block;
@@ -80,7 +80,7 @@ INCLUDE_ASM("sound/musicsys", LoadPathBank__FPCc);
 void* LoadPathBank(const char* file)
 {
     int size = FILE_size(file);
-    void* buffer = func_002CCF98("PATHXbnk", size, 0);
+    void* buffer = _MEM_allocz("PATHXbnk", size, 0);
     int handle;
     FILESYS_opensync(file, 1, 0, &handle);
     FILESYS_readsync(handle, 0, buffer, size, 0);

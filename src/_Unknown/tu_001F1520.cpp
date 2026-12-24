@@ -3,7 +3,8 @@
 #include "_Unknown/tu_001F8C98.h"
 
 // The places of the pictures in their textures: size, then the coordinates of two corners in texels of a 256 x 256 texture. A
-// swapped pair mirrors the picture. The texture ids stay -1 until func_001F8C98 and its neighbours load the files.
+// swapped pair mirrors the picture. The texture ids stay -1 until setFrontEndPictures and its neighbours load the
+// files.
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1520__14cUnknown1F8C98);

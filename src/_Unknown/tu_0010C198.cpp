@@ -242,14 +242,14 @@ void cWipeOutMotion::loseFocus(int next)
 
 INCLUDE_ASM("_Unknown/tu_0010C198", setupMass__14cWipeOutMotion);
 #ifdef SKIP_ASM
-void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia);
+void getMassProperties(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia);
 
 t4Vector cWipeOutMotion::setupMass()
 {
     t4Vector centre;
     t3Matrix moi;
     float mass;
-    func_00236530(&Unknown470, mass, centre, moi.Array.M);
+    getMassProperties(&Unknown470, mass, centre, moi.Array.M);
     moi *= 1.2f;
     t3Matrix inverse = moi;
     inverse.invert();

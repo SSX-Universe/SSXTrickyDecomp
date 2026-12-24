@@ -97,7 +97,7 @@ rom:0xD1D64 reloc:MIPS_LO16 symbol:gSaveDeletePressed
 // UpdateLoad__17cMCOverlayManager (main/memcard)
 rom:0xD2590 reloc:MIPS_LO16 symbol:gLoadPressed
 rom:0xD25B4 reloc:MIPS_LO16 symbol:gLoadDeletePressed
-// func_00202B00 (unsplit)
+// mixJoints (unsplit)
 rom:0x103B60 reloc:MIPS_HI16 symbol:D_003D21C8
 rom:0x103B64 reloc:MIPS_HI16 symbol:D_003D22D0
 // func_0020EE58__8cBXAudioif (sound/bxaudio)

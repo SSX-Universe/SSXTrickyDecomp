@@ -174,7 +174,8 @@ public:
     void resolveTextures(cAIUnknown4838* textures);
     // Descriptive name: Works out the matrices of the child bones.
     void poseChildren(int parent, t4Matrix* matrix);
-    t4Vector func_002059F8(int index, t4Matrix* matrices);
+    // Descriptive name: turns one of the part's hot spots by the matrix of its bone.
+    t4Vector transformHotSpot(int index, t4Matrix* matrices);
     // Descriptive name: Poses the bones from the matrix, with the two legs or arms solved to reach two points.
     void poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
     // Descriptive name: Bends a two-bone chain so that its end reaches a target.

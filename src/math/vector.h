@@ -305,7 +305,7 @@ inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
 // compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's have a
 // "memory" clobber; in Tricky GCC moves loads and stores across +, -, *, / and +=, -=, *= (cFE3DWidget's slot 8,
-// func_00236530, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
+// getMassProperties, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;

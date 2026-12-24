@@ -85,7 +85,7 @@ tMIR cResolutionMenu::onCommand(cMenuItem* item, int command)
 {
     cAppMan::TheAppMan->Unknown724->SetDisplayMode(item->ID);
     divideScreen(cAppMan::TheAppMan->Unknown730);
-    cAppMan::TheAppMan->Pads->func_0017A658();
+    cAppMan::TheAppMan->Pads->flush();
     return MIR_PopMenu;
 }
 #endif
@@ -316,7 +316,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__10cDebugMenuP8cMenuSys);
 void cDebugMenu::onGainFocus(cMenuSys* menuSys)
 {
     gpBXAudio->PauseAudio();
-    gpBXAudio->func_00215458();
+    gpBXAudio->PlayPauseSound();
     cMenu::onGainFocus(menuSys);
 }
 #endif

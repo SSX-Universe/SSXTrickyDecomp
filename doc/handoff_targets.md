@@ -741,13 +741,13 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::createJukebox` | 99.9% |
 | `_Unknown/tu_001000B8` | `cSpinControl::update(tControlCmd const &)` | 99.9% |
 | `_Unknown/tu_0023B520` | `cAsyncBigFile::requestFile(char const *, int, int, int)` | 99.9% |
-| `render/ps2bezierman` | `cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan *)` | 99.9% |
+| `render/ps2bezierman` | `cPS2BezierMan::drawQueued(cPS2GraphicsMan *)` | 99.9% |
 | `_Unknown/tu_0010C198` | `cWipeOutMotion::resolveBody(float, tIntersectInfo *)` | 99.8% |
 | `ai/player` | `cPlayer::getControlCmd(tComputerInput *)` | 99.8% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
-| `render/lightman` | `cLensFXObjNode::func_001CD040` | 99.8% |
-| `object/railmannode` | `cTexFlip::func_00142AF0(tInstanceRecord *, int)` | 99.8% |
+| `render/lightman` | `cLensFXObjNode::placeSun` | 99.8% |
+| `object/railmannode` | `cTexFlip::init(tInstanceRecord *, int)` | 99.8% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::onCreateScreen` | 99.8% |
 | `fe/fe3dstates_title` | `cFE3DStateUserName::onCreateScreen` | 99.8% |
 | `main/lessonman` | `cLessonMan::cLessonMan(cAsyncBdrLoad *, int)` | 99.7% |
@@ -758,7 +758,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `main/memcard` | `cMCOverlayManager::ManagerLoadSaveUpdate` | 99.7% |
 | `fe/fe3dmenu` | `cFE3DMenu::unknownSlot36(t4Vector *, t4Vector *)` | 99.7% |
 | `_Unknown/tu_00102FB0` | `cPrewindControl::update(tControlCmd const &)` | 99.6% |
-| `_Unknown/tu_001CBDB8` | `cLensFXObjNode::func_001CC190` | 99.6% |
+| `_Unknown/tu_001CBDB8` | `cLensFXObjNode::placeHalos` | 99.6% |
 | `ui/overlayman` | `cHiScoreRecordOverlay::onShow(int)` | 99.6% |
 | `ui/mockupeditor` | `cUnknown1D42F0::update` | 99.6% |
 | `ui/overlayman` | `cRaceResultsOverlay::updateOverlay` | 99.6% |
@@ -799,7 +799,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/overlayman` | `cSaveOverlay::drawQuestion(unsigned short const *, unsigned short const *, unsigned short const *, int)` | 98.9% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::unknownSlot36(t4Vector *, t4Vector *)` | 98.8% |
 | `_Unknown/tu_00168720` | `cUnknown169E38::cUnknown169E38(void)` | 98.8% |
-| `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_001601D0(cBoarderSequence *)` | 98.8% |
+| `_Unknown/tu_0015F060` | `cAIUnknown46C0::updateAirTurn(cBoarderSequence *)` | 98.8% |
 | `intersect/worldinttypes` | `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, tIntHint *)` | 98.8% |
 | `_Unknown/tu_00105DC0` | `cGateLaunchControl::update(tControlCmd const &)` | 98.8% |
 | `object/railmannode` | `cUVScrollTexFlipNode::cUVScrollTexFlipNode(int, tInstanceRecord *, tMakeUVScrollTexFlipData *)` | 98.8% |
@@ -811,7 +811,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `snd/cmn/spktplay` | `SNDPKTPLAY_start` | 98.6% |
 | `ui/uidef` | `cFE3DThing::setRotation(t3Vector const &)` | 98.5% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getValue(float)` | 98.5% |
-| `_Unknown/tu_001F8C98` | `cUnknown1F8C98::func_001F9F38` | 98.5% |
+| `_Unknown/tu_001F8C98` | `cUnknown1F8C98::createSpareTextures` | 98.5% |
 | `_Unknown/tu_002B79F8` | `cUnknown2B7A08::open` | 98.5% |
 | `_Unknown/tu_002307F0` | `cBXAudio::SayTrick(cBoarder *, tTrickNameDef const *, int)` | 98.4% |
 | `main/loadmodules` | `c1PFELoad::setupTexts` | 98.4% |
@@ -827,7 +827,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `sound/bxaudio` | `cBXAudio::UpdateJumpFade` | 98.1% |
 | `fe/fe3dwidgets` | `cFE3DWNameEntry::unknownSlot28(tFE3DUnknown74 const *)` | 98.1% |
 | `_Unknown/tu_0025EDF0` | `loadCourse(cObjUnknown346488*, int)` | 98.0% |
-| `path/pathsys` | `cPath::func_00197478(t4vect const &, t4vect *, float *, tAIUnknown390 *)` | 98.0% |
+| `path/pathsys` | `cPath::intersectPath(t4vect const &, t4vect *, float *, tAIUnknown390 *)` | 98.0% |
 | `realcore/file/ps2/cdvd` | `CDVD_readstep` | 98.0% |
 | `ai/aiworld` | `cAIWorld::readFromReplayFrame(cBxReplayFrame *)` | 97.9% |
 | `sound/bxaudio` | `cBXAudio::InGameLoad` | 97.9% |
@@ -864,7 +864,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `mem/memclass` | `func_002CD6B0` | 97.1% |
 | `ui/mockupeditor` | `cUnknown1D42F0::func_001D4DE8(int)` | 97.1% |
 | `ai/boarder` | `cBoarder::initAlways` | 97.0% |
-| `render/ps2graphicsman` | `cPS2GraphicsMan::func_001DFF88(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
+| `render/ps2graphicsman` | `cPS2GraphicsMan::DrawCharShadowModel(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
 | `ui/overlayman` | `cNextRaceOverlay::renderFront` | 96.9% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_outputcaps()` | 96.9% |
 | `_Unknown/tu_00102FB0` | `cFakieCruiseControl::update(tControlCmd const &)` | 96.8% |
@@ -879,7 +879,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `main/loadscreens` | `cStartScreen::drawButtons(int, int)` | 96.3% |
 | `fe/fe3dstate` | `cFE3DState::createFrame(int, int, int)` | 96.3% |
 | `util/menu` | `cStringMenuItem::input` | 96.2% |
-| `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00161118(cBoarderSequence *, float)` | 96.2% |
+| `_Unknown/tu_0015F060` | `cAIUnknown46C0::updateLean(cBoarderSequence *, float)` | 96.2% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
 | `main/gamedata` | `tAIUnknownTable::endRace` | 95.9% |
 | `_Unknown/tu_00170470` | `CamPath::update(tCamTarget *, int *)` | 95.9% |

@@ -9,7 +9,7 @@
 #include "math/quat.h"
 #include "math/vector.h"
 
-// Where a search along a path ended (cPath::func_00197478), unnamed. Size 0x20.
+// Where a search along a path ended (cPath::intersectPath), unnamed. Size 0x20.
 struct tAIUnknown390 {
     /* 0x00 */ t4vect Unknown00;
     /* 0x10 */ float Unknown10;
@@ -20,7 +20,7 @@ struct tAIUnknown390 {
 // Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
 // inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
 // Which way a rider is on a rail: 1 to 4 by the angle to it (checkRailBoardCollisions), 0 when he isn't on one. An enum, as retail's
-// order of loads and stores in func_00161118 needs a type of its own; with an int it is 97.5%.
+// order of loads and stores in updateLean needs a type of its own; with an int it is 97.5%.
 enum tUnknown1DC { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
 
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
@@ -288,7 +288,7 @@ public:
     /* 0x408 */ int Unknown418;
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     /* 0x410 */ tBoardKind Unknown420;
-    // Descriptive name. Retail has it in line in func_00161118: with the member read in place that is 97.8%.
+    // Descriptive name. Retail has it in line in updateLean: with the member read in place that is 97.8%.
     tBoardKind getUnknown420() const { return Unknown420; }
     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ eControlState Unknown428;

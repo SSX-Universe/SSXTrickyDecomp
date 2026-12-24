@@ -62,7 +62,7 @@ void cFE3DGeometry::render(int value)
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + Unknown70);
         tLightMats lights;
-        func_001CE278(&lights);
+        clearLightMats(&lights);
         t4Matrix transform = Unknown0A0->m_fmTransform;
         renderInstance(&gCourseData, Unknown0A0, &transform, &lights);
         graphics->SetDrawLayer(previous);
@@ -406,7 +406,7 @@ void cFE3DCameraScripted::startScript(int index)
             delete Unknown0B0;
         }
         Unknown0B0 = new ("camnode", 0x40000000) cCameraNode(3, &data);
-        Unknown0B0->func_00148350(&data);
+        Unknown0B0->startAnimation(&data);
         Unknown0B4 = index;
     }
 }

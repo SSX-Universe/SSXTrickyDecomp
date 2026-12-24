@@ -821,7 +821,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
             file = 0x290;
             break;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->func_001F9B08(file + index, 1);
+        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->loadTrickPagePictures(file + index, 1);
         Unknown54 = 1;
         int first = index * 5 + 6;
         Unknown5C = file + first;
@@ -1220,7 +1220,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
         } else if (rider == 11) {
             file = 15;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->func_001F9B90(file, 1);
+        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->loadTrickBookPicture(file, 1);
         Unknown54 = 2;
     } else if (Unknown60 == -1 && Unknown54 == 0) {
         func_0027A288(0);
@@ -1311,7 +1311,7 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->GetGsMemoryHandle(Unknown64);
             picture.ScaleX = 128.0f;
             picture.ScaleY = 128.0f;
-            static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->func_001F9EE8(0x7B, picture);
+            static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->setPicture(0x7B, picture);
             UnknownFC->Unknown110 = 0x7B;
         }
     } else {
@@ -2680,7 +2680,7 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
             file = 0x1B;
             break;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->func_001F9C18(file, 0);
+        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Unknown728)->loadProfilePictures(file, 0);
     }
     int selected = D_0032B390.getRank(character);
     Unknown504->setSelectedByIndex(selected);

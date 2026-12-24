@@ -466,7 +466,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", resumeSound__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::resumeSound()
 {
-    gpBXAudio->func_0021E520();
+    gpBXAudio->ResumeMusicAndSounds();
 }
 #endif
 

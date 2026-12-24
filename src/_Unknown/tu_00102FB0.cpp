@@ -126,7 +126,7 @@ void cCruiseControl::func_00103660()
     if (Unknown0C < 1.0253273f) {
         return;
     }
-    int chance = func_0023D4D8() % 100;
+    int chance = _AIrand() % 100;
     if (chance > 90) {
         return;
     }
@@ -167,7 +167,7 @@ void cCruiseControl::playLeanAnim()
 {
     if (Unknown46C0.getCurrentAnimCategory(1) == 8) {
         float lean = EA::Math::fAbs(Lean.X);
-        if (lean > 0.5502836f && Lean.X * Lean.Y > 0.0f && func_0023D4D8() % 96 == 0) {
+        if (lean > 0.5502836f && Lean.X * Lean.Y > 0.0f && _AIrand() % 96 == 0) {
             Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
                 Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 11) |
                 Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5) |

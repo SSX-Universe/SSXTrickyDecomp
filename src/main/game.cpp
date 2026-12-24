@@ -45,7 +45,7 @@ extern int kMergeBuckets[1];
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
-void* func_001EA408(int count, int flags);
+void* createLensFX(int count, int flags);
 void loadCrowdTextures();
 int checkAllClasses();
 void loadCourse(cObjUnknown346488* obj, int course);
@@ -111,14 +111,14 @@ void cGame::Init()
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
     gPatchTessellator.UploadProgramChainB();
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->Unknown724->InitTextures(0);
     cAppMan::TheAppMan->Unknown08 = 1;
     cAppMan::TheAppMan->Pads->GetPad(0)->setMotorsOn(table->getOptions()->Unknown1670 != 0);
     cAppMan::TheAppMan->Pads->GetPad(1)->setMotorsOn(table->getOptions()->Unknown1674 != 0);
     Unknown68 = 0;
     Unknown48 = false;
     Unknown70 = -1.0f;
-    func_0023D4C8(roster->Unknown328);
+    seedAIRandom(roster->Unknown328);
     Unknown54 = false;
     cAppMan::TheAppMan->Unknown08 = 2;
     Unknown58 = false;
@@ -203,7 +203,7 @@ void cGame::Init()
     new ("ModelsNode", 0) cModelsObjNode(1);
     new ("SkyNode", 0) cSkyBoxObjNode(0);
     new ("TerrainNode", 0) cTerrainObjNode(0);
-    Unknown3C = func_001EA408(1, 0);
+    Unknown3C = createLensFX(1, 0);
     new ("FogMan", 0) cFogObjMan(1);
     loadCrowdTextures();
     func_0017F168(func_0017F158(this));
@@ -235,7 +235,7 @@ cGame::~cGame()
     gMenuSystem.Font = 0;
     cAppMan::TheAppMan->Unknown5C->purge();
     cAppMan::TheAppMan->Unknown60->purge();
-    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    cAppMan::TheAppMan->Unknown724->PurgeTextures();
     cAppMan::TheAppMan->Unknown08 = 1;
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     func_00115DE8(Unknown14);
@@ -614,7 +614,7 @@ void cGame::restart()
     Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
     gpBXAudio->RestartEvent();
-    cAppMan::TheAppMan->Pads->func_0017A658();
+    cAppMan::TheAppMan->Pads->flush();
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
     if (roster->Unknown320 == 7) {
@@ -644,7 +644,7 @@ void restartRace(cGame* game)
     game->Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
     gpBXAudio->RestartEvent();
-    cAppMan::TheAppMan->Pads->func_0017A658();
+    cAppMan::TheAppMan->Pads->flush();
 }
 #endif
 
@@ -669,7 +669,7 @@ INCLUDE_ASM("main/game", gainFocus__5cGame);
 void cGame::gainFocus()
 {
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
-    cAppMan::TheAppMan->Unknown724->func_001E1090();
+    cAppMan::TheAppMan->Unknown724->UploadTextures();
     gWorldTriggerManager->Reset();
     gpBXAudio->InGameInit();
     if (Unknown40 && Unknown40->Loaded) {

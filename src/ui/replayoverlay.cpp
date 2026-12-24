@@ -342,7 +342,7 @@ void cReplayControlOverlay::updateOverlay()
                         moveReplayCamera(5, 1.0f);
                     }
                     gWorldTriggerManager->Update();
-                    gpBXAudio->func_00215370(cAppMan::TheAppMan->Unknown730->CurrentView);
+                    gpBXAudio->UpdateCrowdAnticipation(cAppMan::TheAppMan->Unknown730->CurrentView);
                     cAppMan::TheAppMan->Unknown730->Unknown40->updateCameraCut(
                         cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick);
                 }

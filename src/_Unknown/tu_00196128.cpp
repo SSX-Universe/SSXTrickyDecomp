@@ -64,12 +64,12 @@ void cUnknown195FF0::draw(int count, int cursor)
             D_00337FE8.scaleAlpha(AlphaScale);
             if (cursor) {
                 cUnknown19E388 text;
-                text.func_0019E380(Unknown00);
-                text.func_0019E460(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                text.setFont(Unknown00);
+                text.drawTypedWithCursor(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
             } else {
                 cUnknown19DEC0 text;
-                text.func_0019E380(Unknown00);
-                text.func_0019DF90(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                text.setFont(Unknown00);
+                text.drawTyped(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
             }
             if (i == Unknown1C) {
                 FirstLineX = EA::Math::floatToInt(x);

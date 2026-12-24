@@ -19,7 +19,8 @@
 tFogParticle gFogParticles[100];
 // Descriptive name: The depth and index of each sphere of a fog volume, for sorting.
 extern tFogSortKey gFogSortKeys[];
-int func_001CAD28(const void* a, const void* b); // orders two sort keys by depth, nearest first
+// Descriptive name: sorts the fog entries by depth.
+int compareFogDepth(const void* a, const void* b); // orders two sort keys by depth, nearest first
 
 // The bit pattern of a float (SSX 3's).
 static inline int floatBits(float value)
@@ -305,7 +306,7 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
         gFogSortKeys[i].mIdx = static_cast<unsigned short>(i);
         gFogSortKeys[i].miZ = static_cast<int>(ScreenPositions[i].w());
     }
-    func_002FB5C8(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), func_001CAD28);
+    func_002FB5C8(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), compareFogDepth);
     int count = 0;
     for (i = 0; i < NumSpheres; i++) {
         if (static_cast<float>(gFogSortKeys[i].miZ) > 500.0f) {
@@ -390,9 +391,9 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
 }
 #endif
 
-INCLUDE_ASM("render/fogman", func_001CAD28__FPCvT0);
+INCLUDE_ASM("render/fogman", compareFogDepth__FPCvT0);
 #ifdef SKIP_ASM
-int func_001CAD28(const void* a, const void* b)
+int compareFogDepth(const void* a, const void* b)
 {
     return static_cast<const tFogSortKey*>(a)->miZ < static_cast<const tFogSortKey*>(b)->miZ;
 }

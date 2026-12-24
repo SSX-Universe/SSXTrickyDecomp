@@ -104,9 +104,12 @@ public:
     void func_002337C8(cBoarder* rider);
     virtual void Unknown_2(); // empty
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // SSX 3's name
-    int func_0021C370(cMonitorInstance* Inst); // monitor callback
-    void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
-    void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds
+    // Descriptive name: ends the music's change a second after a music event, unless another one has begun.
+    int MusicEventCallback(cMonitorInstance* Inst); // monitor callback
+    // Descriptive name: changes the music as a rider goes into or out of an event of his path.
+    void RiderMusicEvent(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
+    // Descriptive name: has MusicEventCallback handle a music event after a second.
+    void DelayMusicEvent(int* event); // starts MusicEventCallback after a second for the event whose number event holds
     void func_0021E528(cBoarder* rider);
     void DuckToStream(int mode, float value);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
@@ -139,7 +142,7 @@ public:
     void func_0021DDC0();
     void func_0021DFE8();
     void func_0021E248();
-    void func_0021DCE0(cBoarder* rider);
+    void MaxPowerEvent(cBoarder* rider);
     void InGameDeInit();
     void func_0020EE58(int a, float b); // unnamed
     // Descriptive name: Loads the song names of the jukebox.
@@ -207,7 +210,8 @@ public:
     void SetAudioUpdateState(int value);
     // Descriptive name: Stops the song of the jukebox.
     void StopJukeboxSong();
-    void func_0021E520();
+    // Descriptive name: resumes what PauseMusicAndSounds paused.
+    void ResumeMusicAndSounds();
     // Each plays one sound of bank 0 (or the bank given) on volume control 5 through slot 12.
     void func_00212348();
     void func_00212388();
@@ -216,7 +220,7 @@ public:
     void func_00212428();
     void func_002129F8(int value);
     void func_00214DD0();
-    void func_00215458();
+    void PlayPauseSound();
     void CountdownBeep();
     void func_0021A210();
     void func_0021C930();
@@ -253,7 +257,8 @@ public:
     // Descriptive name: Starts the menu music.
     void StartMenuMusic();
     void FrontEndPurge();
-    void func_00215370(int viewport);
+    // Descriptive name: has the crowd hold its breath while the rider of a view is in a long jump.
+    void UpdateCrowdAnticipation(int viewport);
     // Which of four levels the focus rider's trick value gives (0-2), or 3.
     virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume); // leaves the pitch and the volume alone
     // Descriptive name: starts the check that reminds the player to use the turbo, after three seconds.
@@ -264,7 +269,8 @@ public:
     void NextPreset();
     // Applies one of the six fixed volume presets and remembers it (SSX 3's name).
     void SetPreset(int Preset);
-    void func_0021C4D0();
+    // Descriptive name: ends the music's change for an event, if one is on.
+    void EndMusicEvent();
     // Descriptive name: Ends the jukebox.
     void EndJukebox();
     // Descriptive name: Tells whether the song of the jukebox has ended.
@@ -347,7 +353,7 @@ public:
     void PlayHistoryTimeout(int instance);
     // Sounds of riders (SSX 3's names).
     void RiderCollision(cBoarder* rider, cBoarder* other);
-    void func_002162F0(cBoarder* rider);
+    void WallCollision(cBoarder* rider);
     void CollisionSound(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);

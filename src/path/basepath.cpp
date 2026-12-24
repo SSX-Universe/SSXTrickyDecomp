@@ -90,10 +90,10 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197250__5cPathRC6t4vectP6t4vectPf);
+INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPf);
 #ifdef SKIP_ASM
 // SSX 3's intersectPath, always measured in x and y only.
-float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* distance)
+float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance)
 {
     t4Vector cur(Start, 1.0f);
     float bestDistSq = 1e37f;
@@ -123,12 +123,12 @@ float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
 #ifdef SKIP_ASM
-// As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
+// As intersectPath, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
 // it is more than 3000 units past where it started.
-float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last)
+float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last)
 {
     float bestDistSq = 1e37f;
     float param = 0.0f;
@@ -181,10 +181,10 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_00197738__5cPathf);
+INCLUDE_ASM("path/basepath", getPathHeading__5cPathf);
 #ifdef SKIP_ASM
 // The direction of the segment that holds the distance (SSX 3's getPathHeading).
-t4Vector cPath::func_00197738(float distance)
+t4Vector cPath::getPathHeading(float distance)
 {
     for (int i = 0;; i++) {
         tPathNode* node = &Nodes[i];

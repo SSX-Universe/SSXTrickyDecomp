@@ -6,10 +6,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_002CE2C0(const void* data, int size, int flags);
+int MEMSYS_validaddress(const void* data, int size, int flags);
 int func_002CD790(void);
 int MEM_tailsize(int type);
-int func_002CD9B0(void* data);
+int MEM_size(void* data);
 int func_002CDA10(void* data);
 
 // Allocates size bytes from the pool; name is the debug name for the memory tracker.

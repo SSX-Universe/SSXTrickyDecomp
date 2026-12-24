@@ -1039,7 +1039,7 @@ void cFE3DStateDVDContent::onUpdate()
                     if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 4) {
                         UnknownA8 = 3;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
-                        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 3, 1);
+                        loadDVDPictures(cAppMan::TheAppMan->Unknown728, 3, 1);
                         func_00262548(&cAppMan::TheAppMan->Unknown734->Unknown70);
                     } else if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 7) {
                         UnknownA8 = 8;
@@ -1234,7 +1234,7 @@ void cFE3DStateDVDContent::onGainFocus(cFE3DState* other)
 {
     if (other->getStateType() != 0xC) {
         func_00262508(&cAppMan::TheAppMan->Unknown734->Unknown70);
-        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 2, 1);
+        loadDVDPictures(cAppMan::TheAppMan->Unknown728, 2, 1);
     }
     cFE3DState::onGainFocus(other);
 }
@@ -1506,7 +1506,7 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         Unknown94->setActive(1);
         Unknown78->Unknown30 = 1;
         Unknown78->setActive(1);
-        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 2, 1);
+        loadDVDPictures(cAppMan::TheAppMan->Unknown728, 2, 1);
     } else if (Unknown30 == Unknown6C) {
         UnknownA8 = 7;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));

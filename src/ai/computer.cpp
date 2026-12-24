@@ -12,12 +12,12 @@
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
 
-unsigned int func_0023D4D8(); // a random number
+unsigned int _AIrand(); // a random number
 
 // Descriptive name: whether a roll of 0 to 99, less 16, comes out below a rider's skill.
 static inline bool rollSkill(int skill)
 {
-    return static_cast<int>(func_0023D4D8() % 100 - 16) < skill;
+    return static_cast<int>(_AIrand() % 100 - 16) < skill;
 }
 
 // Descriptive name: -1, 0 or 1, for a direction's sign with a dead zone of a half around zero.
@@ -584,7 +584,7 @@ void cComputer::setupPrewindState(int left, int right)
         spin = rollSkill(Unknown464->Unknown0E[15]);
     }
     mIsSpinTrick = spin;
-    Unknown880 = (func_0023D4D8() % 100) * (mAccuracy == 1.0f ? 0.0f : 1.0f - mAccuracy / 14.454015f) > 20.0f;
+    Unknown880 = (_AIrand() % 100) * (mAccuracy == 1.0f ? 0.0f : 1.0f - mAccuracy / 14.454015f) > 20.0f;
     mIsNaturalAir = 0;
     if (rollSkill(Unknown464->Unknown0E[15])) {
         mGrabID = chooseRandomGrab();
@@ -594,10 +594,10 @@ void cComputer::setupPrewindState(int left, int right)
     if (mIsSpinTrick) {
         mSpinAxis = left ? 1.0f : 0.0f;
         mFlipAxis = right ? 1.0f : 0.0f;
-        if (func_0023D4D8() & 1) {
+        if (_AIrand() & 1) {
             mSpinAxis = -mSpinAxis;
         }
-        if (func_0023D4D8() & 1) {
+        if (_AIrand() & 1) {
             mFlipAxis = -mFlipAxis;
         }
     }

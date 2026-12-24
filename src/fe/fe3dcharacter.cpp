@@ -255,7 +255,7 @@ void cFE3DCharacter::render(int value)
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(1, 2, 0.08f);
         graphics->PopDrawState();
-        func_001CE278(&full);
+        clearLightMats(&full);
         graphics->SetLightMats(full);
         graphics->SetShinyBoarder(false);
     }

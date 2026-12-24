@@ -104,7 +104,8 @@ public:
     void updatePoses(t4Vector* direction);
     // Descriptive name: Updates the pose with this index.
     void updatePose(int index, t4Vector* direction, float distance);
-    void func_001FAAD0(t4Vector* direction);
+    // Descriptive name: sets the speed by how far ahead of the last player the object is.
+    void updateSpeed(t4Vector* direction);
     // Descriptive name: Sets the speed along the path.
     void setSpeed(float speed) { Speed = speed / 60.0f; } // in units a second
     // Descriptive name: Sets the colour the path is drawn in.

@@ -414,11 +414,11 @@ extern char gTexPoolMemory[0x2000];      // room for the block sizes and the blo
 // Descriptive name: The texture manager's slot list.
 extern tPS2TexSlot gTexSlotList[80]; // the slot list
 
-INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
+INCLUDE_ASM("render/bxps2tex", layOutMemory__10cPS2TexManiiii);
 #ifdef SKIP_ASM
 // Divides the GS memory from a, b blocks long, up among the textures, and uploads the locked ones. c is the start of
 // the 32 bit buffers whose high 8 bits hold 8 bit textures and d their size.
-void cPS2TexMan::func_001C1F50(int a, int b, int c, int d)
+void cPS2TexMan::layOutMemory(int a, int b, int c, int d)
 {
     if (LoadTextures) {
         NumTextures = NumLoadTextures;
@@ -937,9 +937,9 @@ void cPS2TexMan::UpdateTextures()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C3480__10cPS2TexMani);
+INCLUDE_ASM("render/bxps2tex", beginLoad__10cPS2TexMani);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_001C3480(int flags)
+void cPS2TexMan::beginLoad(int flags)
 {
     NumLoadTextures = 0;
     Unknown20 = 0;
@@ -949,9 +949,9 @@ void cPS2TexMan::func_001C3480(int flags)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C3560__10cPS2TexMan);
+INCLUDE_ASM("render/bxps2tex", freeTextures__10cPS2TexMan);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_001C3560()
+void cPS2TexMan::freeTextures()
 {
     for (int i = 0; i < NumTextures; i++) {
         if (Textures[i].Unknown28) {
@@ -1580,9 +1580,9 @@ void cPS2DrawStateMan::SetTextures(int a, int b)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C4D68__16cPS2DrawStateManP13tPS2DrawState);
+INCLUDE_ASM("render/bxps2tex", setState__16cPS2DrawStateManP13tPS2DrawState);
 #ifdef SKIP_ASM
-void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
+void cPS2DrawStateMan::setState(tPS2DrawState* state)
 {
     if (state->Unknown0E != Current.Unknown0E) {
         Current.Unknown0E = state->Unknown0E;
@@ -1651,7 +1651,7 @@ INCLUDE_ASM("render/bxps2tex", SetStateAndTextures__16cPS2DrawStateManP13tPS2Dra
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::SetStateAndTextures(tPS2DrawState* state)
 {
-    func_001C4D68(state);
+    setState(state);
     SetTextures(state->Unknown08, state->Unknown0A);
 }
 #endif
@@ -2819,7 +2819,7 @@ int cPS2DrawStateMan::getSortKey()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C71B0__13tPS2DrawState);
+INCLUDE_ASM("render/bxps2tex", setDefaults__13tPS2DrawState);
 
 INCLUDE_RODATA("render/bxps2tex", D_00390B10);
 

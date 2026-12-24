@@ -775,9 +775,9 @@ void cUnknown205018::poseChildren(int parent, t4Matrix* matrix)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002059F8__14cUnknown205018iP8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_00203E98", transformHotSpot__14cUnknown205018iP8t4Matrix);
 #ifdef SKIP_ASM
-t4Vector cUnknown205018::func_002059F8(int index, t4Matrix* matrices)
+t4Vector cUnknown205018::transformHotSpot(int index, t4Matrix* matrices)
 {
     return matrices[Unknown1C[index].UnknownC] * t4Vector(Unknown1C[index].Unknown0, 1.0f);
 }
@@ -1074,13 +1074,13 @@ INCLUDE_ASM("_Unknown/tu_00203E98", _$_13cAIUnknown79C);
 #ifdef SKIP_ASM
 cAIUnknown79C::~cAIUnknown79C()
 {
-    func_002070A8();
+    reset();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002070A8__13cAIUnknown79C);
+INCLUDE_ASM("_Unknown/tu_00203E98", reset__13cAIUnknown79C);
 #ifdef SKIP_ASM
-void cAIUnknown79C::func_002070A8()
+void cAIUnknown79C::reset()
 {
     Unknown3F18 = 0;
     Unknown3F1C = 0;
@@ -1251,7 +1251,7 @@ void cAIUnknown79C::render(int index)
     model = &Unknown3F18[index];
     cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(gBoneMatrices, partOffsets, model->BlendedMatrices,
                                                     model->NumBlendedMatrices, 0);
-    cAppMan::TheAppMan->Unknown724->func_001DF478(&Unknown3F18[index], Unknown3D80);
+    cAppMan::TheAppMan->Unknown724->DrawCharModel(&Unknown3F18[index], Unknown3D80);
 }
 #endif
 
@@ -1277,7 +1277,7 @@ void cAIUnknown79C::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
         t4Matrix projection = shadow->mTUVProjMat;
         t4Vector scale = shadow->mTUVScale;
         t4Vector translation = shadow->mTUVTrans;
-        cAppMan::TheAppMan->Unknown724->func_001DFE30(0x19, reinterpret_cast<int>(Unknown3D80),
+        cAppMan::TheAppMan->Unknown724->SetShadowCharMatrices(0x19, reinterpret_cast<int>(Unknown3D80),
                                               reinterpret_cast<const unsigned long*>(&projection),
                                               reinterpret_cast<const unsigned long*>(&scale),
                                               reinterpret_cast<const unsigned long*>(&translation));
@@ -1285,7 +1285,7 @@ void cAIUnknown79C::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
         if (colour.R == colour2.R) {
             same = 1;
         }
-        cAppMan::TheAppMan->Unknown724->func_001DFF88(same, 0, this, colour2);
+        cAppMan::TheAppMan->Unknown724->DrawCharShadowModel(same, 0, this, colour2);
     }
 }
 #endif
@@ -1310,7 +1310,7 @@ void cAIUnknown79C::func_00208010(int index)
         }
         cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(gBoneMatrices, partOffsets, model->BlendedMatrices,
                                                         model->NumBlendedMatrices, 0);
-        cAppMan::TheAppMan->Unknown724->func_001DF478(Unknown3F18, Unknown3D80);
+        cAppMan::TheAppMan->Unknown724->DrawCharModel(Unknown3F18, Unknown3D80);
     }
 }
 #endif
@@ -1353,7 +1353,7 @@ INCLUDE_ASM("_Unknown/tu_00203E98", transformHotSpot__13cAIUnknown79CiiP8t4Matri
 #ifdef SKIP_ASM
 t4Vector cAIUnknown79C::transformHotSpot(int part, int index, t4Matrix* matrices)
 {
-    return Unknown3CF8[part]->func_002059F8(index, matrices);
+    return Unknown3CF8[part]->transformHotSpot(index, matrices);
 }
 #endif
 

@@ -33,11 +33,11 @@
 #include "render/unknown337fe8.h"
 
 
-void func_001CE278(tLightMats* mats);
+void clearLightMats(tLightMats* mats);
 
 void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
-void func_001EA408(int a, int b);
+void createLensFX(int a, int b);
 void loadCourse(cObjUnknown346488* object, int course);
 // Descriptive name: The pools of memory blocks the front end uses.
 extern const tBlockPoolDesc kFrontEndBlockPools[4];
@@ -765,7 +765,7 @@ cFE3D::~cFE3D()
     cAppMan::TheAppMan->freeEffects();
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->purge();
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->purge();
-    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    cAppMan::TheAppMan->Unknown724->PurgeTextures();
     gAnimBankMan.reset();
     gAnimBankMan.purge();
     gBucketMan.purge();
@@ -818,7 +818,7 @@ void cFE3D::gainFocus()
         graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->Unknown167C));
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
-    graphics->func_001E1090();
+    graphics->UploadTextures();
     for (int i = 0; i < 12; i++) {
         Unknown20[i]->startLoad();
         while (!Unknown20[i]->func_002663E8()) {
@@ -868,9 +868,9 @@ void cFE3D::Init()
     }
     gAnimBankMan.loadMode(0, 1, 0, 0);
     cAppMan::TheAppMan->Unknown08 = 3;
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->Unknown724->InitTextures(0);
     cAppMan::TheAppMan->loadEffects();
-    func_001EA408(1, 0);
+    createLensFX(1, 0);
     Unknown124 = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     Unknown124->CreateVideoStream(128, 128);
     Unknown124->CreateVideoStream(128, 128);
@@ -891,8 +891,8 @@ void cFE3D::Init()
     cAppMan::TheAppMan->Unknown08 = 5;
     new ("FogMan", 0) cFogObjMan(4);
     cAppMan::TheAppMan->Unknown728->func_001F1580();
-    cAppMan::TheAppMan->Unknown728->func_001F9970(0x2C9, 0);
-    cAppMan::TheAppMan->Unknown728->func_001F9F38();
+    cAppMan::TheAppMan->Unknown728->loadFrontEndPictures(0x2C9, 0);
+    cAppMan::TheAppMan->Unknown728->createSpareTextures();
     Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
     Unknown10 = new ("f3bigbrd", 0) cMemoryBigFile;
     Unknown14 = new ("f3bigtex", 0) cAsyncBigFile;
@@ -1035,12 +1035,12 @@ int cFE3D::unknownSlot6()
         graphics->SetPixelTest(1, 2, 0.08f);
         if (gCourseData.Resolver.RefMan.Table != 0) {
             tLightMats mats;
-            func_001CE278(&mats);
+            clearLightMats(&mats);
             graphics->SetLightMats(mats);
             graphics->SetDrawLayer(2);
             Scene.render();
             renderPatches(&gCourseData);
-            graphics->func_001E9038();
+            graphics->drawPatches();
             renderModels(&gCourseData);
             gBucketMan.renderBucket(3);
             gBucketMan.renderBucket(4);

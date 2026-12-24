@@ -41,7 +41,8 @@ void func_00262160(tFE3DUnknown70* manager);
 void func_002627F0(tFE3DUnknown70* manager);
 void func_00262840(tFE3DUnknown70* manager);
 void func_00262890(tFE3DUnknown70* manager);
-void func_001F9CA0(void* application, int a, int b);
+// Descriptive name: loads the file for setDVDPictures, at once or in the background.
+void loadDVDPictures(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern const char D_003A8AF0[10];
 class tAIUnknownTable;

@@ -64,9 +64,9 @@ public:
 
     // The distance along the path of the point nearest to a position, which is stored with its distance from it.
     // The rider's version starts at the segment of the last call.
-    float func_00197250(const t4vect& position, t4vect* nearest, float* distance);
-    float func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
-    t4Vector func_00197738(float distance); // the direction there
+    float intersectPath(const t4vect& position, t4vect* nearest, float* distance);
+    float intersectPath(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
+    t4Vector getPathHeading(float distance); // the direction there
     // Descriptive name: Returns the path's event of a type with an argument.
     tPathEventNode* findEvent(int type, int arg); // its first event of a type with an argument
     // Descriptive name: Returns the path's first event of a type.

@@ -21,14 +21,14 @@
 float fSin(float angle); // the sine of an angle
 float fCos(float angle); // the cosine of an angle
 
-// Descriptive name: transform with the vector first. func_001CC190 computes the vector before it reads the matrix's
+// Descriptive name: transform with the vector first. placeHalos computes the vector before it reads the matrix's
 // address; with the matrix first it is at 98.8%.
 inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
 {
     return transform(m, v);
 }
 
-// Descriptive name: a corner's x and y from a vector. func_001CC190 sets four corners with it;
+// Descriptive name: a corner's x and y from a vector. placeHalos sets four corners with it;
 // written in place, it is at 92.9%.
 inline void setPoint(t2Vector& point, const t4Vector& v)
 {
@@ -90,8 +90,8 @@ void cLensFXObjNode::render()
     TextureWidth = graphics->GetTextureWidth(Texture);
     TextureHeight = graphics->GetTextureHeight(Texture);
     addHalos(&gCourseData, this);
-    func_001CD040();
-    func_001CC190();
+    placeSun();
+    placeHalos();
     if (View == NumViews[Buffer] - 1) {
         ReadyBuffer = Buffer;
     }
@@ -126,12 +126,12 @@ void cLensFXObjNode::func_001CC088(tLightRecord* light, float distance)
 }
 #endif
 
-INCLUDE_ASM("object/lensfx", func_001CC190__14cLensFXObjNode);
+INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's halos: the part of the z buffer their depth is tested in, two upright rectangles and one
 // that turns with the place on the screen. The last two grow towards the middle of the view.
 // 99.6%, see doc/problematic_functions.md
-void cLensFXObjNode::func_001CC190()
+void cLensFXObjNode::placeHalos()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
@@ -262,10 +262,10 @@ void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of
 
 INCLUDE_RODATA("object/lensfx", D_00391C60);
 
-INCLUDE_ASM("object/lensfx", func_001CD040__14cLensFXObjNode);
+INCLUDE_ASM("object/lensfx", placeSun__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's sun: its rectangle on the screen, and the fan of rays from it to the view's edges.
-void cLensFXObjNode::func_001CD040()
+void cLensFXObjNode::placeSun()
 {
     tLensSun* sun = &Suns[Buffer][View];
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
@@ -446,14 +446,14 @@ INCLUDE_ASM("object/lensfx", _drawFrameCallBack__14cLensFXObjNodePv);
 #ifdef SKIP_ASM
 void cLensFXObjNode::_drawFrameCallBack(void* data)
 {
-    static_cast<cLensFXObjNode*>(data)->func_001CDC80();
+    static_cast<cLensFXObjNode*>(data)->drawReadyBuffer();
 }
 #endif
 
-INCLUDE_ASM("object/lensfx", func_001CDC80__14cLensFXObjNode);
+INCLUDE_ASM("object/lensfx", drawReadyBuffer__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Tests the depth of the ready buffer's suns and halos, then draws them if any can be seen.
-void cLensFXObjNode::func_001CDC80()
+void cLensFXObjNode::drawReadyBuffer()
 {
     int buffer = ReadyBuffer;
     if (buffer >= 0) {
@@ -477,19 +477,19 @@ void cLensFXObjNode::func_001CDC80()
             }
         }
         if (visible) {
-            func_001EA990();
+            beginPacket();
             for (int view = 0; view < NumViews[buffer]; view++) {
-                func_001EAA68(&Views[buffer][view]);
+                setView(&Views[buffer][view]);
                 tLensSun* sun = &Suns[buffer][view];
                 if (sun->Active) {
-                    func_001EB0A8(sun);
+                    drawSun(sun);
                 }
                 for (int i = 0; i < NumHalos[buffer][view]; i++) {
-                    func_001EAB90(&Halos[buffer][view][i]);
+                    drawHalo(&Halos[buffer][view][i]);
                 }
                 func_001EAB88();
             }
-            func_001EAA40();
+            endPacket();
         }
     }
 }

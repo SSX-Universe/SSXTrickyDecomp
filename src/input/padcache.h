@@ -154,7 +154,8 @@ class cPadCache {
 public:
     void init(); // SSX 3 name
     void purge();
-    void func_0017A658();
+    // Descriptive name: throws away the input that hasn't been read yet.
+    void flush();
     void ReadPads();
     int GetInputs();
     cPadDevice* GetPad(int pad);

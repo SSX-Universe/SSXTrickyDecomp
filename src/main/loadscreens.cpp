@@ -21,13 +21,13 @@ INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::Init()
 {
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->Unknown724->InitTextures(0);
     cFont* font = &Picture;
     font->loadFont("data/fonts/menu.sfn", 0);
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
     cAppMan::TheAppMan->Unknown728->func_001F1580();
-    cAppMan::TheAppMan->Unknown728->func_001F9970(0x2C9, 0);
+    cAppMan::TheAppMan->Unknown728->loadFrontEndPictures(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
     Unknown3CB0 = 0;
@@ -38,7 +38,7 @@ INCLUDE_ASM("main/loadscreens", gainFocus__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::gainFocus()
 {
-    cAppMan::TheAppMan->Unknown724->func_001E1090();
+    cAppMan::TheAppMan->Unknown724->UploadTextures();
     Unknown04 = cMemCard::CreateInstance();
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
@@ -84,7 +84,7 @@ int cStartScreen::unknownSlot2()
         }
         func_001843A0();
         Picture.purge();
-        graphics->func_001E10B0();
+        graphics->PurgeTextures();
         Unknown3CA4 = 0;
         return 1;
     }

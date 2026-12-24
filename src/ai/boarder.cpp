@@ -71,7 +71,7 @@ INCLUDE_ASM("ai/boarder", func_00116A18__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00116A18(int flag)
 {
-    Unknown79C.func_002070A8();
+    Unknown79C.reset();
     if (flag) {
         Unknown46C0.reset();
     }
@@ -131,7 +131,7 @@ void cBoarder::initAlways()
     Unknown424 = MS_None;
     Unknown428 = CS_None;
 
-    t4Vector direction = AIPath->func_00197738(0.0f);
+    t4Vector direction = AIPath->getPathHeading(0.0f);
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     t4Vector position = t4Vector(AIPath->Start, 1.0f) + getStartGateHorizOffset() * direction;
     putAt(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
@@ -489,7 +489,7 @@ INCLUDE_ASM("ai/boarder", updateAIPath__8cBoarder);
 void cBoarder::updateAIPath()
 {
     Unknown340 = PathParam;
-    PathParam = AIPath->func_00197478(Position, &PathPos, &PathDistXY, &Unknown390);
+    PathParam = AIPath->intersectPath(Position, &PathPos, &PathDistXY, &Unknown390);
     IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
     if (Unknown418 < 0) {
         if (PathDistXY > 500.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 60 == 0) {
@@ -510,7 +510,7 @@ void cBoarder::updateTrackPath()
 {
     t4Vector nearest(0.0f, 0.0f, 0.0f, 1.0f);
     float distance;
-    float along = TrackPath->func_00197478(Position, &nearest, &distance, &Unknown3B0);
+    float along = TrackPath->intersectPath(Position, &nearest, &distance, &Unknown3B0);
     DistanceLeft = TrackPath->BaseDistanceLeft - along;
     if (Unknown114 > 0) {
         cEventPath* path = gPaths.getMainPath();
@@ -538,7 +538,7 @@ void cBoarder::updateTrackPath()
         if (TrackPath != previous) {
             Unknown388 = 0;
             Unknown3B0.Unknown14 = -1;
-            along = TrackPath->func_00197478(Position, &nearest, &distance, &Unknown3B0);
+            along = TrackPath->intersectPath(Position, &nearest, &distance, &Unknown3B0);
             DistanceLeft = TrackPath->BaseDistanceLeft - along;
             if (DistanceLeft < MinDistanceLeft) {
                 count += TrackPath->getEventsInRange(MinDistanceLeft, DistanceLeft, &events, &Unknown388, count);
@@ -579,7 +579,7 @@ void cBoarder::checkTrackPathSwitch(int leave)
         if (leave && paths[i] == TrackPath) {
             continue;
         }
-        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        float along = paths[i]->intersectPath(position, &nearest, &distance);
         if (paths[i] == TrackPath && fabsf(paths[i]->BaseDistanceLeft - DistanceLeft - along) > 1600.0f) {
             Unknown3B0.Unknown14 = -1;
         }
@@ -629,7 +629,7 @@ void cBoarder::checkAIPathSwitch(int leave)
             }
         }
         float skill = getSkill();
-        unsigned int chance = func_0023D4D8() % 100;
+        unsigned int chance = _AIrand() % 100;
         if (chance > static_cast<unsigned int>(skill * 100.0f)) {
             wanted = 50;
         }
@@ -639,7 +639,7 @@ void cBoarder::checkAIPathSwitch(int leave)
         if (paths[i] == AIPath && leave) {
             continue;
         }
-        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        float along = paths[i]->intersectPath(position, &nearest, &distance);
         if (along > paths[i]->getLength() - 200.0f) {
             continue;
         }
@@ -664,7 +664,7 @@ void cBoarder::checkAIPathSwitch(int leave)
     if (found) {
         AIPath = found;
         Unknown390.Unknown14 = -1;
-        PathParam = found->func_00197478(Position, &PathPos, &PathDistXY, &Unknown390);
+        PathParam = found->intersectPath(Position, &PathPos, &PathDistXY, &Unknown390);
         IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
         Unknown340 = PathParam;
     }
@@ -686,13 +686,13 @@ void cBoarder::func_00118C08(float ahead)
     if (PathParam + ahead <= length) {
         position = AIPath->getPathPos(PathParam + ahead, 0);
     } else {
-        t4Vector direction = AIPath->func_00197738(length);
+        t4Vector direction = AIPath->getPathHeading(length);
         t4Vector end = AIPath->getPathPos(length, 0);
         position = end + direction * (ahead - (length - PathParam));
     }
     int count = gPaths.getNearResetPaths(position, paths, 6);
     for (int i = 0; i < count; i++) {
-        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        float along = paths[i]->intersectPath(position, &nearest, &distance);
         if (paths[i]->getLength() - 200.0f < along) {
             continue;
         }
@@ -711,7 +711,7 @@ void cBoarder::func_00118C08(float ahead)
         AIPath = found;
         Unknown390.Unknown14 = -1;
     }
-    PathParam = AIPath->func_00197478(position, &PathPos, &PathDistXY, &Unknown390);
+    PathParam = AIPath->intersectPath(position, &PathPos, &PathDistXY, &Unknown390);
     IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
     Unknown340 = PathParam;
 }
@@ -797,7 +797,7 @@ struct tNearRider {
 void cBoarder::putAtPath(float height, int avoid)
 {
     PathPos = AIPath->getResetPos(PathParam);
-    t4Vector direction = AIPath->func_00197738(PathParam);
+    t4Vector direction = AIPath->getPathHeading(PathParam);
     float heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     if (avoid) {
         tNearRider riders[6];
@@ -956,14 +956,14 @@ INCLUDE_ASM("ai/boarder", putAtDistance__8cBoarderffi);
 void cBoarder::putAtDistance(float first, float second, int third)
 {
     t4Vector position;
-    TrackPath = gPaths.func_001982D0(&position, first);
+    TrackPath = gPaths.findTrackPathAt(&position, first);
     float best = 1e37f;
     cAIPath* paths[6];
     int count = gPaths.getNearResetPaths(position, paths, 6);
     t4Vector nearest;
     float distance;
     for (int i = 0; i < count; i++) {
-        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        float along = paths[i]->intersectPath(position, &nearest, &distance);
         if (distance < best) {
             best = distance;
             AIPath = paths[i];
@@ -978,7 +978,7 @@ void cBoarder::putAtDistance(float first, float second, int third)
     PathHeading = EA::Math::fATan2(IntersectPos.Vector.Y - PathPos.Vector.Y, IntersectPos.Vector.X - PathPos.Vector.X);
     Unknown3B0.Unknown14 = -1;
     Unknown390.Unknown14 = -1;
-    DistanceLeft = TrackPath->BaseDistanceLeft - TrackPath->func_00197478(PathPos, &nearest, &distance, &Unknown3B0);
+    DistanceLeft = TrackPath->BaseDistanceLeft - TrackPath->intersectPath(PathPos, &nearest, &distance, &Unknown3B0);
     if (Unknown114 > 0) {
         float length = gPaths.getMainPath()->BaseDistanceLeft;
         float ahead = DistanceLeft - MinDistanceLeft;
@@ -1111,12 +1111,12 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 }
             }
             if (isEventNew(Unknown384, Unknown388, event->Type)) {
-                gpBXAudio->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 1);
+                gpBXAudio->RiderMusicEvent(this, reinterpret_cast<int*>(&event->Type), 1);
             }
         }
     }
     if (isEventOver(Unknown384, Unknown388, event->Type)) {
-        gpBXAudio->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 0);
+        gpBXAudio->RiderMusicEvent(this, reinterpret_cast<int*>(&event->Type), 0);
     }
     if (event->Type == 0xE) {
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
@@ -1274,7 +1274,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
         if (previous <= 0.0f) {
             Unknown28 = (Unknown28 + 1) % 4;
         }
-        gpBXAudio->func_0021DCE0(this);
+        gpBXAudio->MaxPowerEvent(this);
         if (previous <= 0.0f) {
             gpBXAudio->func_0021C610(this);
         }
@@ -1810,7 +1810,7 @@ INCLUDE_ASM("ai/boarder", chooseRandomGrab__8cBoarder);
 int cBoarder::chooseRandomGrab()
 {
     int (*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[func_0023D4D8() % 15][0];
+    return row[_AIrand() % 15][0];
 }
 #endif
 
@@ -1819,7 +1819,7 @@ INCLUDE_ASM("ai/boarder", func_0011D3D8__8cBoarder);
 int cBoarder::func_0011D3D8()
 {
     int (*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[func_0023D4D8() & 3][0];
+    return row[_AIrand() & 3][0];
 }
 #endif
 

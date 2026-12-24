@@ -15,7 +15,7 @@ INCLUDE_ASM("_Unknown/tu_002CD798", func_002CD798);
 // Makes the memory class 0, which class 1 shares.
 int func_002CD798(void* memory, int size)
 {
-    int result = func_002CD278(0, "RAM", memory, size, 0x40, 0x80, 0, 0, 0, 0, 1, func_002CD790);
+    int result = MEMCLASS_create(0, "RAM", memory, size, 0x40, 0x80, 0, 0, 0, 0, 1, func_002CD790);
     memclass[1] = memclass[0];
     if (!gDefaultHeap) {
         gDefaultHeap = memory;

@@ -21,28 +21,43 @@ public:
     void func_001F7F28(); // the loading screens'
 
     // Give the shapes of a loaded file to the pictures; one function per file.
-    void func_001F8C98(void* shapes);
-    void func_001F9080(void* shapes);
-    void func_001F93C8(void* shapes);
-    void func_001F9550(void* shapes);
-    void func_001F9608(void* shapes);
-    void func_001F9660(void* shapes);
-    void func_001F9798(void* shapes);
+    // Descriptive name: gives the pictures of the front end their textures from a loaded file.
+    void setFrontEndPictures(void* shapes);
+    // Descriptive name: gives the pictures of the overlays their textures from a loaded file.
+    void setOverlayPictures(void* shapes);
+    // Descriptive name: gives the pictures of the loading screens their textures from a loaded file.
+    void setLoadingPictures(void* shapes);
+    // Descriptive name: puts the pictures of a trick book page into the textures kept for them.
+    void setTrickPagePictures(void* shapes);
+    // Descriptive name: puts the first picture of a file into the texture kept for the trick book.
+    void setTrickBookPicture(void* shapes);
+    // Descriptive name: puts the pictures of a rider's profile into the textures kept for them.
+    void setProfilePictures(void* shapes);
+    // Descriptive name: puts the pictures of the DVD content into the textures kept for them.
+    void setDVDPictures(void* shapes);
 
     // Load file `file` of the table and use it at once, or with `async` set only start loading it
     // (func_001F9D28 finishes).
-    void func_001F9970(int file, int async);
-    void func_001F99F8(int file, int async);
-    void func_001F9A80(int file, int async);
-    void func_001F9B08(int file, int async);
-    void func_001F9B90(int file, int async);
-    void func_001F9C18(int file, int async);
+    // Descriptive name: loads the file for setFrontEndPictures, at once or in the background.
+    void loadFrontEndPictures(int file, int async);
+    // Descriptive name: loads the file for setOverlayPictures, at once or in the background.
+    void loadOverlayPictures(int file, int async);
+    // Descriptive name: loads the file for setLoadingPictures, at once or in the background.
+    void loadLoadingPictures(int file, int async);
+    // Descriptive name: loads the file for setTrickPagePictures, at once or in the background.
+    void loadTrickPagePictures(int file, int async);
+    // Descriptive name: loads the file for setTrickBookPicture, at once or in the background.
+    void loadTrickBookPicture(int file, int async);
+    // Descriptive name: loads the file for setProfilePictures, at once or in the background.
+    void loadProfilePictures(int file, int async);
 
     tOverlayRecord* func_001F9E78(int index);
     // Descriptive name: Copies one picture's record to another.
     void copyPicture(int to, int from);
-    void func_001F9EE8(int index, const tOverlayRecord& picture);
-    void func_001F9F38(); // makes the textures that are replaced later
+    // Descriptive name: sets a picture by its index.
+    void setPicture(int index, const tOverlayRecord& picture);
+    // Descriptive name: makes the textures that are filled from files later.
+    void createSpareTextures(); // makes the textures that are replaced later
 
     /* 0x0000 */ int Unknown0000; // which of the functions above gets the file being loaded
     /* 0x0004 */ int Unknown0004; // the handle of the file being loaded, 0 for none

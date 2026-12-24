@@ -38,9 +38,12 @@ public:
     void setRange(float first, float second);
     // Descriptive name: Sets the velocity of the snowfall.
     void setVelocity(const t4Vector& velocity);
-    void func_001C9218();
-    void func_001C9310(const t4Vector& corner, tSnowBoxData* cell);
-    void func_001C9388(const t4Vector& centre, int x, int y, int z, int depth, int inside);
+    // Descriptive name: keeps the snow's offset within two boxes.
+    void wrapOffset();
+    // Descriptive name: draws one box of snow.
+    void drawBox(const t4Vector& corner, tSnowBoxData* cell);
+    // Descriptive name: draws the boxes of snow that are in view, an eighth of the cube at a time.
+    void drawBoxes(const t4Vector& centre, int x, int y, int z, int depth, int inside);
 
     /* 0x010 */ tSnowBoxData Cells[2][2][2];
     /* 0x490 */ t4Vector Offset;

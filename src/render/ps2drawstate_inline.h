@@ -8,7 +8,7 @@
 
 #include "render/ps2drawstate.h"
 
-inline void tPS2DrawState::func_001C71B0()
+inline void tPS2DrawState::setDefaults()
 {
     Unknown0F = 3;
     Unknown12 = 1;

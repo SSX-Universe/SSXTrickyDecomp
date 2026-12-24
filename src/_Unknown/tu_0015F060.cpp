@@ -57,23 +57,23 @@ int cAIUnknown46C0::startSequence(cBoarderSequence* sequence, tSkelSequenceList*
     int frame = 0;
     switch (start) {
     case 1:
-        if (sequence->func_0015AB80(0) != 0xFFFF) {
-            frame = sequence->func_0015AB80(0);
+        if (sequence->getMark(0) != 0xFFFF) {
+            frame = sequence->getMark(0);
         }
         break;
     case 2:
-        if (sequence->func_0015AB80(1) != 0xFFFF) {
-            frame = sequence->func_0015AB80(1);
+        if (sequence->getMark(1) != 0xFFFF) {
+            frame = sequence->getMark(1);
         }
         break;
     case 3:
-        if (sequence->func_0015AB80(2) != 0xFFFF) {
-            frame = sequence->func_0015AB80(2);
+        if (sequence->getMark(2) != 0xFFFF) {
+            frame = sequence->getMark(2);
         }
         break;
     case 4:
-        if (sequence->func_0015AB80(3) != 0xFFFF) {
-            frame = sequence->func_0015AB80(3);
+        if (sequence->getMark(3) != 0xFFFF) {
+            frame = sequence->getMark(3);
         }
         break;
     case 6:
@@ -158,22 +158,22 @@ void cAIUnknown46C0::updateRule(cBoarderSequence* sequence, float delta)
         onUpdateCYCLE(sequence, delta);
         break;
     case 4:
-        func_00160680(sequence, delta);
+        updateTurn(sequence, delta);
         break;
     case 5:
-        func_001605A0(sequence, delta);
+        updateSwitch(sequence, delta);
         break;
     case 6:
         func_00161300(sequence);
         break;
     case 7:
-        func_00161118(sequence, delta);
+        updateLean(sequence, delta);
         break;
     case 8:
-        func_00160140(sequence);
+        updateAirSwitch(sequence);
         break;
     case 9:
-        func_001601D0(sequence);
+        updateAirTurn(sequence);
         break;
     case 10:
         func_00160B20(sequence);
@@ -281,7 +281,7 @@ void cAIUnknown46C0::setupAnimation()
                 }
             }
         }
-        skeleton->func_00202990();
+        skeleton->mixAnimations();
     }
 }
 #endif
@@ -445,9 +445,9 @@ void cAIUnknown46C0::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00160140__14cAIUnknown46C0P16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateAirSwitch__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
+void cAIUnknown46C0::updateAirSwitch(cBoarderSequence* sequence)
 {
     float progress = Unknown24->Unknown1F0.X;
     sequence->setAnimID(0, kAirToSwitchAnims[Unknown24->Unknown420]);
@@ -457,10 +457,10 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateAirTurn__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
 // 98.8%, see doc/problematic_functions.md
-void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
+void cAIUnknown46C0::updateAirTurn(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown27C;
     int style = Unknown24->Unknown420;
@@ -502,9 +502,9 @@ void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateSwitch__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateSwitch(cBoarderSequence* sequence, float delta)
 {
     int index = Unknown24->Unknown420;
     float weight = Unknown24->Unknown208.X;
@@ -520,9 +520,9 @@ void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateTurn__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateTurn(cBoarderSequence* sequence, float delta)
 {
     float x = Unknown24->Unknown268.X;
     float lengthX = EA::Math::fAbs(x);
@@ -679,9 +679,9 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
+INCLUDE_ASM("_Unknown/tu_0015F060", updateLean__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
+void cAIUnknown46C0::updateLean(cBoarderSequence* sequence, float delta)
 {
     float weight = Unknown24->Unknown208.X;
     float speed = Unknown24->Lean.X;

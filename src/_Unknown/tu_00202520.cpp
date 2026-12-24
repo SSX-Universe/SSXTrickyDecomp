@@ -11,16 +11,18 @@
 #endif
 
 #ifdef SKIP_ASM
-t3Vector func_00202520(const t3Vector& from, const t3Vector& to);
-void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
+// Descriptive name: the shortest turn from one set of angles to another.
+t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to);
+// Descriptive name: turns part of the way from one set of angles to another.
+void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
 void fSinCos(float angle, float* sine, float* cosine);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202520__FRC8t3VectorT0);
+INCLUDE_ASM("_Unknown/tu_00202520", getShortestTurn__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The shortest turn from one set of angles to the other: straight, or by way of the same direction written with every angle
 // half a turn further and the second one reversed.
-t3Vector func_00202520(const t3Vector& from, const t3Vector& to)
+t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to)
 {
     t3Vector direct;
     t3Vector other;
@@ -38,13 +40,13 @@ t3Vector func_00202520(const t3Vector& from, const t3Vector& to)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202758__FRC8t3VectorT0R8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_00202520", blendAngles__FRC8t3VectorT0R8t3Vectorf);
 #ifdef SKIP_ASM
 // Turns part of the way.
-void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
+void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
     // The match needs the name (74.8% without).
-    t3Vector turn = func_00202520(from, to);
+    t3Vector turn = getShortestTurn(from, to);
     out = from + amount * turn;
 }
 #endif
@@ -55,7 +57,7 @@ INCLUDE_ASM("_Unknown/tu_00202520", blendArrays__FPP8t3VectorT0Pfi);
 void blendArrays(t3Vector** angles, t3Vector** targets, float* amounts, int count)
 {
     for (int i = 0; i < count; i++) {
-        func_00202758(*angles[i], *targets[i], *angles[i], amounts[i]);
+        blendAngles(*angles[i], *targets[i], *angles[i], amounts[i]);
     }
 }
 #endif
@@ -96,25 +98,25 @@ void cAIUnknown7C0::addAnim(tSequenceAnim* anim, float frame, float weight, floa
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202990__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixAnimations__13cAIUnknown7C0);
 #ifdef SKIP_ASM
-void cAIUnknown7C0::func_00202990()
+void cAIUnknown7C0::mixAnimations()
 {
     if (!Unknown28C) {
         return;
     }
     if (Unknown388) {
-        func_00202B00();
+        mixJoints();
     } else {
-        func_002029D8();
+        mixMorphs();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_002029D8__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixMorphs__13cAIUnknown7C0);
 #ifdef SKIP_ASM
 // Adds up the weights of the morph targets.
-void cAIUnknown7C0::func_002029D8()
+void cAIUnknown7C0::mixMorphs()
 {
     for (int i = 0; i < Unknown28C; i++) {
         Unknown290[i]->setupTracks(Unknown388, Unknown38C);
@@ -128,7 +130,7 @@ void cAIUnknown7C0::func_002029D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202B00__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixJoints__13cAIUnknown7C0);
 #ifdef SKIP_ASM
 // Descriptive name: SSX 3's t4Matrix::setRotation, the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
@@ -179,7 +181,7 @@ static inline t3Vector operator*(const t3Matrix& m, const t3Vector& v)
     return r;
 }
 
-// Descriptive names: the components, for writing and for reading. func_00202B00 matches only with them: retail keeps the
+// Descriptive names: the components, for writing and for reading. mixJoints matches only with them: retail keeps the
 // address of every component it writes.
 static inline float& refX(t3Vector& v)
 {
@@ -214,7 +216,7 @@ static inline t3Vector scale(const t3Vector& v, float factor)
 
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
-void cAIUnknown7C0::func_00202B00()
+void cAIUnknown7C0::mixJoints()
 {
     static float weights[22];
     static t3Vector angles[22];

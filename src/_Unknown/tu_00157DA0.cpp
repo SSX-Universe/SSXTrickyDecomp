@@ -909,9 +909,9 @@ void cBoarderSequence::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159BA8__16cBoarderSequenceiP13tSequenceAnim);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setAnim__16cBoarderSequenceiP13tSequenceAnim);
 #ifdef SKIP_ASM
-void cBoarderSequence::func_00159BA8(int index, tSequenceAnim* anim)
+void cBoarderSequence::setAnim(int index, tSequenceAnim* anim)
 {
     Animations[index] = anim;
 }
@@ -1287,15 +1287,15 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA30__16cBoarderSequenceb);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA38__16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA40__16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setId__16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA48__16cBoarderSequenceif);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setWeight__16cBoarderSequenceif);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA58__16cBoarderSequenceif);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setProgress__16cBoarderSequenceif);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AA90__16cBoarderSequenceif);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setFrame__16cBoarderSequenceif);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AAC0__16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setCount__16cBoarderSequencei);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AAC8__C16cBoarderSequencei);
 
@@ -1311,23 +1311,23 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB48__C16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB50__C16cBoarderSequence);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB58__C16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getNumFrames__C16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB68__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB80__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getMark__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015AB98__C16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getId__C16cBoarderSequence);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015ABA0__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getWeight__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015ABB0__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getFrame__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015ABC0__C16cBoarderSequence);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getCount__C16cBoarderSequence);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015ABC8__16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getAnim__16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015ABD8__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_00157DA0", getAnim__C16cBoarderSequencei);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __tf16cBoarderSequence);
 

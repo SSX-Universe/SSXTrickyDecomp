@@ -198,7 +198,7 @@ void cAI::shutdown()
 
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 #ifdef SKIP_ASM
-void func_0023D4C8(unsigned int seed);
+void seedAIRandom(unsigned int seed);
 int checkAllClasses();
 
 void cAI::func_00111108(int load, int restart)
@@ -238,7 +238,7 @@ void cAI::func_00111108(int load, int restart)
             }
         }
     }
-    func_0023D4C8(roster->Unknown324);
+    seedAIRandom(roster->Unknown324);
     cEventPath* path = gPaths.getMainPath();
     int offset = (6 - Unknown88) / 2;
     for (int i = 0; i < Unknown88; i++) {

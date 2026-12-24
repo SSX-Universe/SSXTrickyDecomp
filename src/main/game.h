@@ -286,7 +286,7 @@ public:
     /* 0x30 */ cAIUnknown30* Unknown30;
     /* 0x34 */ cLessonMan* LessonMan;
     /* 0x38 */ cOverlayMan* Unknown38;
-    /* 0x3C */ void* Unknown3C; // what func_001EA408 makes
+    /* 0x3C */ void* Unknown3C; // what createLensFX makes
     /* 0x40 */ cReplay* Unknown40; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ bool Unknown48; // set from the debug menu's AIPaused

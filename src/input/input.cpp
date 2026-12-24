@@ -102,7 +102,7 @@ int cInputParserUnknown::loadFile(int index)
     if (!text) {
         return 0;
     }
-    int size = func_002CD9B0(text);
+    int size = MEM_size(text);
     Text = text;
     Remaining = size;
     parse();
@@ -124,7 +124,7 @@ void cInputParserUnknown::parse()
     if (findEntry("IS_BOOL")) {
         while (!isAtEnd() && skipSpace()) {
             if (sscanf(Text, format, first, second) == 2) {
-                func_00179FB0(first, second);
+                addBool(first, second);
             }
             if (!nextLine()) {
                 break;
@@ -134,7 +134,7 @@ void cInputParserUnknown::parse()
     if (findEntry("IS_BOOLGRAB")) {
         while (!isAtEnd() && skipSpace()) {
             if (sscanf(Text, format, first, second) == 2) {
-                func_0017A038(first, second);
+                addBoolGrab(first, second);
             }
             if (!nextLine()) {
                 break;
@@ -210,9 +210,9 @@ int cInputParserUnknown::parseButtons(const char* names)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_00179FB0__19cInputParserUnknownPCcT1);
+INCLUDE_ASM("input/input", addBool__19cInputParserUnknownPCcT1);
 #ifdef SKIP_ASM
-void cInputParserUnknown::func_00179FB0(const char* first, const char* second)
+void cInputParserUnknown::addBool(const char* first, const char* second)
 {
     A[NumA].First = parseButtons(first);
     A[NumA].Second = parseButtons(second);
@@ -220,25 +220,25 @@ void cInputParserUnknown::func_00179FB0(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A018__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolFirst__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A018(int index)
+int cInputParserUnknown::getBoolFirst(int index)
 {
     return A[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A028__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolSecond__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A028(int index)
+int cInputParserUnknown::getBoolSecond(int index)
 {
     return A[index].Second;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A038__19cInputParserUnknownPCcT1);
+INCLUDE_ASM("input/input", addBoolGrab__19cInputParserUnknownPCcT1);
 #ifdef SKIP_ASM
-void cInputParserUnknown::func_0017A038(const char* first, const char* second)
+void cInputParserUnknown::addBoolGrab(const char* first, const char* second)
 {
     B[NumB].First = parseButtons(first);
     B[NumB].Second = parseButtons(second);
@@ -255,33 +255,33 @@ void cInputParserUnknown::addAnalog(const char* first, const char* second)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A108__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getAnalogFirst__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A108(int index)
+int cInputParserUnknown::getAnalogFirst(int index)
 {
     return C[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A118__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getAnalogSecond__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A118(int index)
+int cInputParserUnknown::getAnalogSecond(int index)
 {
     return C[index].Second;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A128__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolGrabFirst__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A128(int index)
+int cInputParserUnknown::getBoolGrabFirst(int index)
 {
     return B[index].First;
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A138__19cInputParserUnknowni);
+INCLUDE_ASM("input/input", getBoolGrabSecond__19cInputParserUnknowni);
 #ifdef SKIP_ASM
-int cInputParserUnknown::func_0017A138(int index)
+int cInputParserUnknown::getBoolGrabSecond(int index)
 {
     return B[index].Second;
 }

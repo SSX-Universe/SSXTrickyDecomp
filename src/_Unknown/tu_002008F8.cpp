@@ -66,7 +66,7 @@ void renderPatches(cObjUnknown346488* obj)
                           camera.Vector.Z * view.Rows[3].Vector.Z + camera.Vector.W * view.Rows[3].Vector.W);
     camera.Vector.W = farLevel;
 
-    graphics->func_001E9068();
+    graphics->clearPatches();
     if (D_0032B390.Roster.Unknown320 != 3) {
         skip = D_0032B390.Roster.Unknown320 != 5;
     }
@@ -141,7 +141,7 @@ void renderPatches(cObjUnknown346488* obj)
                 tPatchCacheRef cache;
                 cache.Index = patch->m_sTextures[0];
                 cache.Second = patch->m_sTextures[1];
-                graphics->func_001E9008(patch, lod, &cache, clipped);
+                graphics->addPatch(patch, lod, &cache, clipped);
             }
         }
     }

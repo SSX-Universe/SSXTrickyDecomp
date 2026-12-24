@@ -36,9 +36,9 @@ void MEM_bcopy(const void* source, void* dest, int count)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/memmove", func_002CE2C0);
+INCLUDE_ASM("realcore/system/cmn/memmove", MEMSYS_validaddress);
 #ifdef SKIP_ASM
-int func_002CE2C0(const void* data, int size, int flags)
+int MEMSYS_validaddress(const void* data, int size, int flags)
 {
     return data != 0;
 }

@@ -238,9 +238,9 @@ cOverlayMan::cOverlayMan(int bucket)
     Items[18]->setBlocking(false, false);
     cAppMan::TheAppMan->Unknown728->func_001F4440();
     if (D_0032B390.Roster.Unknown320 == 6) {
-        cAppMan::TheAppMan->Unknown728->func_001F99F8(0x2CA, 0);
+        cAppMan::TheAppMan->Unknown728->loadOverlayPictures(0x2CA, 0);
     } else {
-        cAppMan::TheAppMan->Unknown728->func_001F99F8(0x2CB, 0);
+        cAppMan::TheAppMan->Unknown728->loadOverlayPictures(0x2CB, 0);
     }
 }
 #endif
@@ -1833,7 +1833,7 @@ void cPauseMenuOverlay::pushPage(int index)
     Unknown7E0[PageDepth] = &Pages[index];
     if (PageDepth == 0) {
         gpBXAudio->PauseAudio();
-        gpBXAudio->func_00215458();
+        gpBXAudio->PlayPauseSound();
     }
     tPauseMenuPage* page = Unknown7E0[PageDepth];
     page->Unknown014 = 0;
@@ -4452,12 +4452,13 @@ void cUnlockedOverlay::renderFront()
         }
     }
     cUnknown19DEC0 typed;
-    typed.func_0019E380(reinterpret_cast<cFont*>(cScreenOverlay::Unknown04));
+    typed.setFont(reinterpret_cast<cFont*>(cScreenOverlay::Unknown04));
     typed.setSound(1);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     for (int row = 0; row < cResultsOverlay::Unknown04; row++) {
         if (gResultsText[0][row]) {
-            typed.func_0019DF90(0, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row], gResultsText[0][row], Unknown94.getCount(row + 1), 1, 1);
+            typed.drawTyped(0, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row], gResultsText[0][row],
+                Unknown94.getCount(row + 1), 1, 1);
         }
     }
     if (Unknown1A8 || Unknown1AC) {

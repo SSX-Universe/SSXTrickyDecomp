@@ -13,7 +13,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-unsigned int func_0023D4D8(); // a random number
+unsigned int _AIrand(); // a random number
 void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
@@ -114,7 +114,7 @@ void cBoarder::checkOpponentCollisions()
                     } else if (otherFell && fell) {
                         other->flagEventBoostPowerUp(other->Unknown5820.evWipeout(0));
                         flagEventBoostPowerUp(Unknown5820.evWipeout(0));
-                        func_0023D4D8();
+                        _AIrand();
                     }
                 }
             }
@@ -264,13 +264,13 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         }
         if (side < 0.0f) {
             if (spun) {
-                Unknown5AE0->setSpin(kBumpSpins[func_0023D4D8() % 5], 0.0f);
+                Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
                 Unknown46C0.play(0x249, 0, 5);
             } else {
                 Unknown46C0.play(0x247, 0, 5);
             }
         } else if (spun) {
-            Unknown5AE0->setSpin(kBumpSpins[func_0023D4D8() % 5], 0.0f);
+            Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
             Unknown46C0.play(0x248, 0, 5);
         } else {
             Unknown46C0.play(0x246, 0, 5);
@@ -570,7 +570,7 @@ bool cBoarder::checkTerrainCollision()
             if (info.Inst) {
                 gpBXAudio->CollisionSound(this, info.Inst);
             }
-            gpBXAudio->func_002162F0(this);
+            gpBXAudio->WallCollision(this);
             return true;
         }
     }

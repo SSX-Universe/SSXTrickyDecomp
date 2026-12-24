@@ -476,7 +476,7 @@ Names taken from SSX 3's per-class files where Tricky's function does the same j
 | 0x143CD0 | `cFenceNode::updateGrid` | `cFenceNode::updateGrid` (the 8-entry bend table bendtable); asm only |
 | 0x142948 | `cUVScrollNode::signal` | `cUVScrollModifier::signal` (200-205 there, 1-6 here: scroll speed, on/off times, offset) |
 | 0x1420B8 | `cUVScrollNode(bucket, data)` | `cUVScrollModifier(cBxReplayFrame*)` reads its state; Tricky's also reads a script-data pointer |
-| 0x142AF0 | `cTexFlip::func_00142AF0(inst, texIndex)` | like `cTexFlipModifier::setupTexFlip` plus the instance and start index; unnamed because it differs |
+| 0x142AF0 | `cTexFlip::init(inst, texIndex)` | like `cTexFlipModifier::setupTexFlip` plus the instance and start index; unnamed because it differs |
 
 Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes under `cControllerNode`):
 - `cFenceNodeState` is `Force, ForceMax, ForceStep, NextPropTime, PrevPropTime` after the size/marker header (SSX 3 has

@@ -17,10 +17,10 @@ extern int gReportingAbort;               // set while a message is being report
 extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/abortmsg", func_002CE2C8);
+INCLUDE_ASM("realcore/system/cmn/abortmsg", SYSTEM_abortmessage);
 #ifdef SKIP_ASM
 // Prints an abort message to channel 2 and stops the program.
-void func_002CE2C8(const char* format, ...)
+void SYSTEM_abortmessage(const char* format, ...)
 {
     char message[0x200];
     va_list args;
@@ -54,7 +54,7 @@ INCLUDE_ASM("realcore/system/cmn/abortmsg", func_002CE3A8);
 #ifdef SKIP_ASM
 void func_002CE3A8()
 {
-    REALabortmessage = func_002CE2C8;
+    REALabortmessage = SYSTEM_abortmessage;
 }
 #endif
 

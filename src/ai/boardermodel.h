@@ -25,9 +25,12 @@ public:
     void reset();
     // Descriptive name: Adds an animation with its weight to the blend.
     void addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count);
-    void func_00202990();
-    void func_002029D8();
-    void func_00202B00();
+    // Descriptive name: mixes the animations into the joints, or into the morph targets without a skeleton.
+    void mixAnimations();
+    // Descriptive name: adds up the weights that the animations give the morph targets.
+    void mixMorphs();
+    // Descriptive name: mixes the animations into the angles and positions of the joints.
+    void mixJoints();
     // Descriptive name.
     int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
     t3Vector getMiddle() const { return Unknown108[0]; } // descriptive name
@@ -58,7 +61,8 @@ class cAIUnknown79C {
 public:
     cAIUnknown79C();
     ~cAIUnknown79C();
-    void func_002070A8();
+    // Descriptive name: forgets the models and the animations.
+    void reset();
     // Descriptive name: Draws the model's shadow with the player's shadow projection.
     void renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
     // Descriptive name: Poses the bones of the board part.

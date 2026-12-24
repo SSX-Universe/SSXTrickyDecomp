@@ -1169,9 +1169,9 @@ float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIn
         if (mesh->Unknown10 && animated) {
             int parentMesh = mesh->Unknown00;
             if (parentMesh != -1) {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).func_001998D0(frame++) * matrices[parentMesh];
+                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
             } else {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).func_001998D0(frame++);
+                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++);
             }
         } else {
             if (mesh->Unknown14) {

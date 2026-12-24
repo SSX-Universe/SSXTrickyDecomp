@@ -80,7 +80,7 @@ void func_001C72E8(cGame* game)
         layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(2);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
-        graphics->func_001E9038();
+        graphics->drawPatches();
         graphics->SetDrawLayer(layer);
         if (game->Views[game->CurrentView].View.Unknown58 > brightness) {
             brightness = game->Views[game->CurrentView].View.Unknown58;

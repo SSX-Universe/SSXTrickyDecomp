@@ -135,18 +135,21 @@ public:
     virtual ~cLensFXObjNode();
     virtual void render();
     virtual float sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z) = 0; // SSX 3's name; its own signature
-    virtual void func_001EA990() = 0;                    // starts the packet
-    virtual void func_001EAA68(tViewInfo* viewInfo) = 0; // sets the view and its scissor rectangle
-    virtual void func_001EAB90(tLensHalo* halo) = 0;     // draws a halo
-    virtual void func_001EB0A8(tLensSun* sun) = 0;       // draws the sun
+    virtual void beginPacket() = 0;                    // starts the packet
+    virtual void setView(tViewInfo* viewInfo) = 0; // sets the view and its scissor rectangle
+    virtual void drawHalo(tLensHalo* halo) = 0;     // draws a halo
+    virtual void drawSun(tLensSun* sun) = 0;       // draws the sun
     virtual void func_001EAB88() = 0;
-    virtual void func_001EAA40() = 0; // ends the packet
+    virtual void endPacket() = 0; // ends the packet
 
     void func_001CC088(tLightRecord* light, float distance); // adds a halo, or replaces the farthest when all are used
-    void func_001CC190();
-    void func_001CD040();
+    // Descriptive name: works out where the halos of the current view are on the screen.
+    void placeHalos();
+    // Descriptive name: works out where the sun of the current view is on the screen.
+    void placeSun();
     static void _drawFrameCallBack(void* data); // SSX 3's name
-    void func_001CDC80();
+    // Descriptive name: tests which suns and halos of the ready buffer can be seen, and draws them.
+    void drawReadyBuffer();
     // Descriptive name: Sets the intensity of the lens flare.
     void setIntensity(float intensity);
     // Descriptive name: Returns the intensity of the lens flare.

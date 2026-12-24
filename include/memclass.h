@@ -36,7 +36,7 @@ struct MEMCLASS {
     /* 0x30 */ int infosize;
     /* 0x34 */ int flags;
     /* 0x38 */ int mutex; // a semaphore of func_002CF468, or 0
-    /* 0x3C */ int (*Unknown3C)(void); // the last argument of func_002CD278 (func_002CD790)
+    /* 0x3C */ int (*Unknown3C)(void); // the last argument of MEMCLASS_create (func_002CD790)
     /* 0x40 */ void* freeadr;          // freed when the class is removed at exit
 };
 
@@ -55,15 +55,15 @@ const char* func_002CD9B8(void* data);
 
 void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6);
 // Allocate a named block: with an alignment and an offset, and with neither.
-void* func_002CCF50(const char* name, int size, int align, int offset, int flags);
-void* func_002CCF98(const char* name, int size, int flags);
+void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags);
+void* _MEM_allocz(const char* name, int size, int flags);
 
 void func_002CD250(void); // clears the class table
-int func_002CD278(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
+int MEMCLASS_create(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
                   int endmarks, int arg9, int names, int lock, int (*arg12)(void));
 int MEMCLASS_remove(int classID);
-void func_002CD570(int classID);
-int func_002CD5D8(void);
+void MEMCLASS_purge(int classID);
+int MEMCLASS_getfree(void);
 int func_002CD620(void);
 int func_002CD6B0(int classID);
 int MEM_totalunused(void);

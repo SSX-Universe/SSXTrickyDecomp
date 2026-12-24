@@ -16,7 +16,7 @@
 #include "ui/overlaycolours.h"
 
 // Here because the constructors have it in line.
-inline void cAnimObjectNode::func_0019AAB0()
+inline void cAnimObjectNode::createFrames()
 {
     tModelRecord* model = Instance->m_Model;
     tModelMesh* mesh = model->m_Meshes;
@@ -41,7 +41,7 @@ inline void cAnimObjectNode::func_0019AAB0()
     }
 }
 
-inline bool cAnimObjectNode::func_0019AA18()
+inline bool cAnimObjectNode::isInView()
 {
     t4Vector min(Instance->m_fvMin, 1.0f);
     t4Vector max(Instance->m_fvMax, 1.0f);
@@ -77,7 +77,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
         AnimSpeed = -AnimSpeed;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
-    func_0019AAB0();
+    createFrames();
     if (flag) {
         cAnimObjectNode::cacheFrame();
     }
@@ -105,7 +105,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cController
         data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
         data->read(reinterpret_cast<char*>(&Bounds->UnknownC8), sizeof(t3Vector));
     }
-    func_0019AAB0();
+    createFrames();
     if (FrameCount) {
         for (int i = 0; i < FrameCount; i++) {
             Frames[i].readFromReplayFrame(data);
@@ -144,10 +144,10 @@ void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, c
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00198FC0__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", updateBounds__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // Moves the bounds to where the object is.
-void cAnimObjectNode::func_00198FC0()
+void cAnimObjectNode::updateBounds()
 {
     Bounds->Min = Bounds->Center - Bounds->Extent;
     Bounds->Max = Bounds->Center + Bounds->Extent;
@@ -170,7 +170,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", update__15cAnimObjectNode);
 void cAnimObjectNode::update()
 {
     if (Bounds) {
-        func_00198FC0();
+        updateBounds();
     }
     func_00199030();
     if (!AnimComplete) {
@@ -244,17 +244,17 @@ INCLUDE_ASM("_Unknown/tu_00198810", render__15cAnimObjectNode);
 void cAnimObjectNode::render()
 {
     if (Instance->m_iFlags & 4) {
-        func_00199320(&Instance->m_fmTransform, 1);
+        drawInstance(&Instance->m_fmTransform, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__15cAnimObjectNodePC8t4Matrixi);
+INCLUDE_ASM("_Unknown/tu_00198810", drawInstance__15cAnimObjectNodePC8t4Matrixi);
 #ifdef SKIP_ASM
 // Draws an instance with the node's frames as its meshes' matrices, when it is in view (or always when flag is 0).
-void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
+void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
 {
-    if (flag && !func_0019AA18()) {
+    if (flag && !isInView()) {
         return;
     }
     tModelRecord* model = Instance->m_Model;
@@ -265,9 +265,9 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
         if (mesh->Unknown10) {
             int parent = mesh->Unknown00;
             if (parent != -1) {
-                matrices[i] = *func_001998D0(frame++) * matrices[parent];
+                matrices[i] = *getFrameMatrix(frame++) * matrices[parent];
             } else {
-                matrices[i] = *func_001998D0(frame++);
+                matrices[i] = *getFrameMatrix(frame++);
             }
         } else {
             int parent = mesh->Unknown00;
@@ -294,7 +294,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
                       reinterpret_cast<tBoarderRenderVector*>(directions));
         func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
-        func_001CE310(&lights, transform);
+        turnLightMats(&lights, transform);
         graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &lights.Matrix0, matrices, 0);
         graphics->SetPixelTest(0, 2, 0.08f);
@@ -319,9 +319,9 @@ void cAnimObjectNode::signal(int signal, float arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_001998D0__15cAnimObjectNodei);
+INCLUDE_ASM("_Unknown/tu_00198810", getFrameMatrix__15cAnimObjectNodei);
 #ifdef SKIP_ASM
-t4Matrix* cAnimObjectNode::func_001998D0(int index)
+t4Matrix* cAnimObjectNode::getFrameMatrix(int index)
 {
     if (!Frames) {
         return 0;
@@ -650,7 +650,7 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimO
     } else {
         RandomTexture = 0;
     }
-    Flip.func_00142AF0(Instance, Texture);
+    Flip.init(Instance, Texture);
 }
 #endif
 
@@ -659,7 +659,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP14cBxReplayFrame);
 cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimTexFlipNodeState*>(this)), sizeof(cAnimTexFlipNodeState));
-    Flip.func_00142AF0(Instance, Texture);
+    Flip.init(Instance, Texture);
 }
 #endif
 
@@ -692,17 +692,17 @@ INCLUDE_ASM("_Unknown/tu_00198810", render__16cAnimTexFlipNode);
 void cAnimTexFlipNode::render()
 {
     if (Instance->m_iFlags & 4) {
-        func_00199320(&Instance->m_fmTransform, 1);
+        drawInstance(&Instance->m_fmTransform, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__16cAnimTexFlipNodePC8t4Matrixi);
+INCLUDE_ASM("_Unknown/tu_00198810", drawInstance__16cAnimTexFlipNodePC8t4Matrixi);
 #ifdef SKIP_ASM
-void cAnimTexFlipNode::func_00199320(const t4Matrix* transform, int flag)
+void cAnimTexFlipNode::drawInstance(const t4Matrix* transform, int flag)
 {
     Flip.setupMaterialRecords();
-    cAnimObjectNode::func_00199320(transform, flag);
+    cAnimObjectNode::drawInstance(transform, flag);
 }
 #endif
 
@@ -720,9 +720,9 @@ void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00198810", _GLOBAL_$I$__15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", isInView__15cAnimObjectNode);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", createFrames__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_16cAnimTexFlipNode);
 

@@ -209,7 +209,8 @@ public:
     virtual void func_0013B7C8() { StateUnknown80 = 1; }
     virtual void func_0013B7C0() { StateUnknown80 = 0; }
     // Sends it off with a velocity (nothing in SSX 3 is like it).
-    void func_0013DBE8(t4Vector& velocity);
+    // Descriptive name: sends the object off with a velocity, spinning.
+    void launch(t4Vector& velocity);
     // SSX 3's name: the hit of a rider that sets it off.
     void Collision(const tCollideInfo* info, const tScriptPose* intersect);
     tPose getBodyPose();                      // where the instance is
@@ -540,7 +541,8 @@ class cTexFlip {
 public:
     cTexFlip();
     virtual ~cTexFlip() {}
-    void func_00142AF0(tInstanceRecord* inst, int texIndex);
+    // Descriptive name: makes the instance's own materials, whose textures can be flipped.
+    void init(tInstanceRecord* inst, int texIndex);
     void setupMaterialRecords();
     int getNumTextures() const { return NumTexFlipMaterials; } // SSX 3's name
     // Descriptive name: picks the texture to show, a random one for a negative index.
@@ -991,7 +993,8 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data) {}
     // Descriptive name: works out the camera's frame at the present time.
     virtual void updateFrame(); // updates the frame to Time
-    void func_00148350(const tCameraNodeData* params); // starts the animation
+    // Descriptive name: starts a camera animation, found by its name.
+    void startAnimation(const tCameraNodeData* params); // starts the animation
 
     /* 0xC4 */ tCameraAnimation* Animation;
 };

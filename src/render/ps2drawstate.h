@@ -8,7 +8,9 @@
 // bit-fields shows in the order the compiler stores them against the bool flags (they do not alias, plain bytes do).
 class tPS2DrawState {
 public:
-    virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline, render/ps2drawstate_inline.h)
+    // Descriptive name: sets every field to its default.
+    // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline, render/ps2drawstate_inline.h)
+    virtual void setDefaults();
     /* 0x00 */ unsigned long* Unknown00; // the packet that sets the shader up, 0 for none
     /* 0x04 */ unsigned short Unknown04;
     /* 0x06 */ int Unknown06 : 16;

@@ -113,7 +113,7 @@ cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
     Font0.purge();
     Font1.purge();
-    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    cAppMan::TheAppMan->Unknown724->PurgeTextures();
 }
 #endif
 
@@ -123,7 +123,7 @@ void cFlakeSpinnerLoad::unknownSlot1()
 {
     Unknown08 = ASYNCFILE_load("data/textures/hud.ssh", 0);
     UnknownB4 = 0;
-    cAppMan::TheAppMan->Unknown724->func_001E1088(0x10);
+    cAppMan::TheAppMan->Unknown724->InitTextures(0x10);
 }
 #endif
 
@@ -279,7 +279,7 @@ INCLUDE_ASM("main/loadmodules", onShow__17cFlakeSpinnerLoad);
 void cFlakeSpinnerLoad::onShow()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    graphics->func_001E1090();
+    graphics->UploadTextures();
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     Unknown178.addRecord(1, 1, 100, 2, 5000, 70000);
     Unknown178.addRecord(2, 1, 250, 2, 5000, 70000);
@@ -738,7 +738,7 @@ void c1PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -1183,9 +1183,9 @@ void c1PTrackLoad::unknownSlot8()
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(10);
     cUnknown19DEC0 title;
     cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
     if (mode == 4 || mode == 5) {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1193,10 +1193,10 @@ void c1PTrackLoad::unknownSlot8()
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
     } else {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
+        title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
     }
     D_00337FE8.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
-    title.func_0019DF90(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.getCount(5), 0, 1);
+    title.drawTyped(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.getCount(5), 0, 1);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1214,22 +1214,22 @@ void c1PTrackLoad::unknownSlot8()
     Font0.righttext(460.0f, y, Texts[9], 1.16f);
     if (mode == 4 || mode == 5) {
         Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
-        line.func_0019E460(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.getCount(17), 0, Unknown40C.Step == 1);
+        line.drawTypedWithCursor(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.getCount(17), 0, Unknown40C.Step == 1);
     }
     y = 186.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.getCount(9), 0, Unknown40C.Step == 3);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[11], Unknown40C.getCount(9), 0, Unknown40C.Step == 3);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.getCount(10), 0, Unknown40C.Step == 4);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[12], Unknown40C.getCount(10), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(11), 0, Unknown40C.Step == 5);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(11), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(12), 0, Unknown40C.Step == 6);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(12), 0, Unknown40C.Step == 6);
     y += 39.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(14), 0, Unknown40C.Step == 7);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(14), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(15), 0, Unknown40C.Step == 8);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(15), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(16), 0, Unknown40C.Step == 9);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(16), 0, Unknown40C.Step == 9);
 }
 #endif
 
@@ -1260,7 +1260,7 @@ void c2PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -1558,7 +1558,7 @@ void c1PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownF14 = false;
 }
 #endif
@@ -1699,12 +1699,12 @@ void c1PFELoad::unknownSlot8()
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
     cUnknown19DEC0 title;
     cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    title.func_0019DF90(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
+    title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1727,25 +1727,25 @@ void c1PFELoad::unknownSlot8()
     y += 26.0f;
     Font0.righttext(460.0f, y, Texts[12], 1.16f);
     y = 98.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(5), 0, Unknown40C.Step == 4);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Unknown40C.getCount(5), 0, Unknown40C.Step == 4);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(6), 0, Unknown40C.Step == 5);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Unknown40C.getCount(6), 0, Unknown40C.Step == 5);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(7), 0, Unknown40C.Step == 6);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Unknown40C.getCount(7), 0, Unknown40C.Step == 6);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(8), 0, Unknown40C.Step == 7);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Unknown40C.getCount(8), 0, Unknown40C.Step == 7);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(9), 0, Unknown40C.Step == 8);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Unknown40C.getCount(9), 0, Unknown40C.Step == 8);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.getCount(10), 0, Unknown40C.Step == 9);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[18], Unknown40C.getCount(10), 0, Unknown40C.Step == 9);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.getCount(11), 0, Unknown40C.Step == 10);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[19], Unknown40C.getCount(11), 0, Unknown40C.Step == 10);
     y += 40.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.getCount(12), 0, Unknown40C.Step == 11);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[20], Unknown40C.getCount(12), 0, Unknown40C.Step == 11);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.getCount(13), 0, Unknown40C.Step == 12);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[21], Unknown40C.getCount(13), 0, Unknown40C.Step == 12);
     y += 26.0f;
-    line.func_0019E460(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.getCount(14), 0, Unknown40C.Step == 13);
+    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[22], Unknown40C.getCount(14), 0, Unknown40C.Step == 13);
 }
 #endif
 
@@ -1776,7 +1776,7 @@ void c2PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -2030,7 +2030,7 @@ void cFELoadFromQuit::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown1E60 = false;
 }
 #endif
@@ -2124,9 +2124,9 @@ void cFELoadFromQuit::unknownSlot8()
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(12);
     cUnknown19DEC0 title;
     cUnknown19E388 line;
-    title.func_0019E380(&Font1);
+    title.setFont(&Font1);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     if (Unknown40C.Finished != 1) {
         line.setSound(1);
     }
@@ -2183,7 +2183,7 @@ void cTrickTutorialLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown9EC = false;
 }
 #endif
@@ -2324,7 +2324,7 @@ void cRiderRankingLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
-    Unknown04->func_001F9A80(0x2CC, 1);
+    Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -2448,9 +2448,9 @@ void cRiderRankingLoad::unknownSlot8()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cUnknown19DEC0 title;
     cUnknown19E388 line;
-    title.func_0019E380(&Font0);
+    title.setFont(&Font0);
     title.setSound(1);
-    line.func_0019E380(&Font0);
+    line.setFont(&Font0);
     line.setSound(1);
     if (UnknownB4 == 4) {
         graphics->SetDrawLayer(10);
@@ -2458,7 +2458,7 @@ void cRiderRankingLoad::unknownSlot8()
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        title.func_0019DF90(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
+        title.drawTyped(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
         cUnknown195FF0 message;
         message.setFont(&Font0);
         message.init();
@@ -2475,15 +2475,15 @@ void cRiderRankingLoad::unknownSlot8()
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, Text2, 1.2f);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.getCount(3), 1, 1);
+        title.drawTyped(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.getCount(3), 1, 1);
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 323.0f, Text4, 1.2f);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.getCount(4), 1, 1);
+        title.drawTyped(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.getCount(4), 1, 1);
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 356.0f, Text6, 1.2f);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.func_0019DF90(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.getCount(5), 1, 1);
+        title.drawTyped(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.getCount(5), 1, 1);
     }
 }
 #endif

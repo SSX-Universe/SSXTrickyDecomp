@@ -149,10 +149,11 @@ void cBoarderSphereTree::ApplyTransform(const t4Matrix& matrix)
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00236530__FPC18cBoarderSphereTreeRfR8t4VectorPf);
+INCLUDE_ASM("intersect/riderspheretree", getMassProperties__FPC18cBoarderSphereTreeRfR8t4VectorPf);
 #ifdef SKIP_ASM
 // Adds up a boarder's collision spheres: their mass, its centre and the inertia matrix about it.
-void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia)
+// Descriptive name: adds up the mass, the centre and the inertia of a rider's spheres.
+void getMassProperties(const cBoarderSphereTree* spheres, float& mass, t4Vector& center, float* inertia)
 {
     mass = 0.0f;
     center = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);

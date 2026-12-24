@@ -90,7 +90,7 @@ inline void cAppMan::runOneModule()
     ActiveModule->Init();
     endLoadModule();
     ActiveModule->gainFocus();
-    Pads->func_0017A658();
+    Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
         if (Unknown20 || (!done && Module && Module->unknownSlot2())) {
@@ -112,7 +112,7 @@ inline void cAppMan::runOneModule()
                 ActiveModule->unknownSlot6();
             }
             if (steps >= Unknown14) {
-                Pads->func_0017A658();
+                Pads->flush();
                 break;
             }
         }

@@ -33,8 +33,8 @@ int peekObjNodeType(cBxReplayFrame* frame);
 // Descriptive name: The buckets the replay saves and restores.
 extern const int kReplayBuckets[4];
 
-void func_0023D5B0(cBxReplayFrame* data);
-void func_0023D5C0(cBxReplayFrame* data);
+void saveAIRandom(cBxReplayFrame* data);
+void restoreAIRandom(cBxReplayFrame* data);
 void startReplayCamera(int a, int b);
 void setReplayCameraMode(int value);
 int getReplayCameraMode();
@@ -447,7 +447,7 @@ void cReplay::saveFrame(cReplayFrame* frame, int ticks, int purge)
 {
     Unknown58 = 0;
     frame->writeRewind();
-    func_0023D5B0(frame);
+    saveAIRandom(frame);
     frame->FrameStartTick = ticks;
     for (int i = 0; i < 4; i++) {
         for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
@@ -506,7 +506,7 @@ void cReplay::restoreFrame(cBxReplayFrame* data)
     gBucketMan.purgeBucket(0xD);
     gBucketMan.purgeBucket(4);
     data->readRewind();
-    func_0023D5C0(data);
+    restoreAIRandom(data);
     for (int i = 0; i < 4; i++) {
         for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
             node = gBucketMan.next(node, kReplayBuckets[i])) {

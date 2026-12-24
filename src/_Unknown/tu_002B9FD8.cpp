@@ -95,7 +95,7 @@ cPS2VideoPlayer::cPS2VideoPlayer()
     Unknown04 = graphics->GetDisplayMode();
     ScreenWidth = 512;
     ScreenHeight = 448;
-    CopyBuffer = static_cast<unsigned char*>(func_002CCF50("Copy Buffer", 0x5400, 0x80, 0, 0));
+    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", 0x5400, 0x80, 0, 0));
     int mode = graphics->GetDisplayMode(ScreenWidth, ScreenHeight, 24, 24);
     graphics->SetDisplayMode(mode);
     graphics->MinFlipWait = 1;
@@ -328,7 +328,7 @@ void cPS2VideoPlayer::unknownSlot2()
         }
         count++;
         if (count >= 10) {
-            cAppMan::TheAppMan->Pads->func_0017A658();
+            cAppMan::TheAppMan->Pads->flush();
             break;
         }
     }

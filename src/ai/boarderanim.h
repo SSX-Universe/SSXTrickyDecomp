@@ -64,12 +64,17 @@ public:
     void updatePlain(cBoarderSequence* sequence, float delta);
     void onUpdateHOLD_LAST(cBoarderSequence* sequence, float delta);
     void onUpdateCYCLE(cBoarderSequence* sequence, float delta);
-    void func_00160680(cBoarderSequence* sequence, float delta);
-    void func_001605A0(cBoarderSequence* sequence, float delta);
+    // Descriptive name: mixes the animations for turning, braking and riding switch.
+    void updateTurn(cBoarderSequence* sequence, float delta);
+    // Descriptive name: mixes the animations for riding forwards and switch.
+    void updateSwitch(cBoarderSequence* sequence, float delta);
     void func_00161300(cBoarderSequence* sequence);
-    void func_00161118(cBoarderSequence* sequence, float delta);
-    void func_00160140(cBoarderSequence* sequence);
-    void func_001601D0(cBoarderSequence* sequence);
+    // Descriptive name: mixes the animations for leaning to a side, forwards and switch.
+    void updateLean(cBoarderSequence* sequence, float delta);
+    // Descriptive name: moves the animation for a switch in the air to where the rider's switch is.
+    void updateAirSwitch(cBoarderSequence* sequence);
+    // Descriptive name: mixes the four air animations by the direction the rider pushes in.
+    void updateAirTurn(cBoarderSequence* sequence);
     void func_00160B20(cBoarderSequence* sequence);
     void onUpdateASYNC_GATEROCK(cBoarderSequence* sequence);
     int func_00161360(cBoarderSequence* sequence);

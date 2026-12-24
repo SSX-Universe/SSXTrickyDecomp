@@ -22,7 +22,7 @@ int mapAIDToGAD(int id, cBoarder* rider)
         return 0x585;
     } else if (source == KIND_RANDOM) {
         tRiderSequenceVariants range = gSequenceVariants[id];
-        int variant = range.First + func_0023D4D8() % range.Count; // the match needs the name: 97.9% without
+        int variant = range.First + _AIrand() % range.Count; // the match needs the name: 97.9% without
         return gVariantAnims[variant][rider->Unknown420];
     }
     return gSequenceAnims[id];

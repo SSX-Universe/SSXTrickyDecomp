@@ -52,9 +52,9 @@ void cPadCache::purge()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017A658__9cPadCache);
+INCLUDE_ASM("input/ps2pad", flush__9cPadCache);
 #ifdef SKIP_ASM
-void cPadCache::func_0017A658()
+void cPadCache::flush()
 {
     CacheReadPos = CacheWritePos;
 }

@@ -28,7 +28,7 @@ public:
     // after them directly.
     float getUnknown08() const { return Unknown08; }
     int getUnknown40() const { return Unknown40; }
-    // Descriptive name. Every read of it from outside the class uses this: the audio's three (func_00215370,
+    // Descriptive name. Every read of it from outside the class uses this: the audio's three (UpdateCrowdAnticipation,
     // Lift and UpdateJumpFade, which needs it), SayJumpRemark and the rider's update. SSX 3's class has such
     // getters for its air times (getCurrentAirTime, a PSP name).
     float getUnknown44() const { return Unknown44; }

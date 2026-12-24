@@ -166,9 +166,9 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_002CCF50);
+INCLUDE_ASM("mem/memalloc", _MEM_allocalign);
 #ifdef SKIP_ASM
-void* func_002CCF50(const char* name, int size, int align, int offset, int flags)
+void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags)
 {
     return _MEM_allocaligna(name, size, align, offset, flags, 1);
 }
@@ -182,9 +182,9 @@ void* REAL__MEM_alloc(const char* name, int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_002CCF98);
+INCLUDE_ASM("mem/memalloc", _MEM_allocz);
 #ifdef SKIP_ASM
-void* func_002CCF98(const char* name, int size, int flags)
+void* _MEM_allocz(const char* name, int size, int flags)
 {
     return _MEM_allocaligna(name, size, 0, 0, flags, 0);
 }

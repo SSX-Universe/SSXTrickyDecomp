@@ -38,7 +38,7 @@ static unsigned int kPatchMixedPrograms[6] = {
 };
 
 // Descriptive name: SetVu1Program with no packet, in line. Sets the command the draw state manager runs next.
-// Written in place, DrawPatches drops from a match to 96.6% and func_001DA5C8 to 98.0%.
+// Written in place, DrawPatches drops from a match to 96.6% and drawQueued to 98.0%.
 static inline void setCommand(cPS2GraphicsMan* graphics, int command)
 {
     tDrawState* state = graphics->mCurrentDrawState;
@@ -246,7 +246,7 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     mLists[3].Programs = kPatchMixedPrograms;
     gfxMan->ComputeNetMatrix();
     if (mShadowsEnabled) {
-        func_001DA5C8(gfxMan);
+        drawQueued(gfxMan);
     }
     int program;
     unsigned long* packet;
@@ -314,12 +314,12 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2bezierman", drawQueued__13cPS2BezierManP15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 // Draws the patches that the queued entries' boxes fall on, a second pass for each entry over the patch, and takes them
 // off their lists.
-void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
+void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
 {
     tPatchEntry* entry;
     tPatchEntry* previous;

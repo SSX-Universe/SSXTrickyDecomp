@@ -20,7 +20,7 @@ int SNDBANK_play(int bank, int patch, struct SNDPLAYOPTS* opts); // plays a bank
 
 // SND stream calls.
 int SNDbankinuse(int bank); // whether the bank is in use
-void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
+void* _MEM_allocz(const char* name, int size, int flags); // allocates a named block
 int SNDbankadd(int* handle, void* data); // adds a bank: 7 or 8, or -6 without the memory for it
 int SNDbankheadersize(int handle);
 int SNDbankheadercopy(void* dest, int bank); // moves a bank's header

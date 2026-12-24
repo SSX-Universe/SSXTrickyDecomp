@@ -101,11 +101,12 @@ INCLUDE_RODATA("sound/bxaudio", D_0039EA08);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039EA20);
 
-INCLUDE_ASM("sound/bxaudio", func_0020D928__Fii);
+INCLUDE_ASM("sound/bxaudio", interpolateSoundCurve__Fii);
 
 #ifdef SKIP_ASM
 // The curve's output for an input, interpolated between its points and held at the ends.
-int func_0020D928(int curve, int input)
+// Descriptive name: a sound curve's output for an input, interpolated between its four points.
+int interpolateSoundCurve(int curve, int input)
 {
     tSoundCurve* points = &kSoundCurves[curve];
     for (int i = 1; i < 4; i++) {
@@ -1170,7 +1171,7 @@ void cBXAudio::RestartEvent()
     gpBXAudio->STREAM_SetBaseVolume(2, 0x7F);
     gpBXAudio->STREAM_SetBaseVolume(0, 0x7F);
     gpBXAudio->STREAM_SetBaseVolume(3, 0x7F);
-    func_0021C4D0();
+    EndMusicEvent();
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
     ResumeAudio();
@@ -1892,9 +1893,9 @@ void cBXAudio::StartEvent()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00215370__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", UpdateCrowdAnticipation__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_00215370(int viewport)
+void cBXAudio::UpdateCrowdAnticipation(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
@@ -1919,9 +1920,9 @@ void cBXAudio::PauseAudio()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00215458__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPauseSound__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00215458()
+void cBXAudio::PlayPauseSound()
 {
     SFX_Play2D(0, 0x7E);
 }
@@ -2037,7 +2038,7 @@ void cBXAudio::RiderCollision(cBoarder* rider, cBoarder* other)
     if (CameraInRange(pos, 40.0f) >= 0 && InCameraView(pos, 40.0f) &&
         !PlayHistoryExists(reinterpret_cast<int>(rider))) {
         t4Vector speed = static_cast<t4Vector&>(rider->Velocity) + static_cast<t4Vector&>(other->Velocity);
-        int vol = func_0020D928(3, static_cast<int>(~speed));
+        int vol = interpolateSoundCurve(3, static_cast<int>(~speed));
         SFX_Begin(0, 0x32);
         OPTS_Vol(vol);
         OPTS_VolControl(GetCurrAppliedVolumePtr(4));
@@ -2050,9 +2051,9 @@ void cBXAudio::RiderCollision(cBoarder* rider, cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002162F0__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", WallCollision__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_002162F0(cBoarder* rider)
+void cBXAudio::WallCollision(cBoarder* rider)
 {
     if (!PlayHistoryExists(reinterpret_cast<int>(rider))) {
         SFX_Begin(0, 0x31);
@@ -2140,7 +2141,7 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
         return;
     }
     if (!PlayHistoryExists(reinterpret_cast<int>(inst))) {
-        int vol = func_0020D928(2, static_cast<int>(~static_cast<t4Vector&>(rider->Velocity)));
+        int vol = interpolateSoundCurve(2, static_cast<int>(~static_cast<t4Vector&>(rider->Velocity)));
         vol = SNDOPTS_MAX(SNDOPTS_MIN(vol, 127), 0);
         int handle = gWorldTriggerManager->HandleCollision(
             reinterpret_cast<int>(inst), inst->Audio->Data->Unknown00, rider, vol);
@@ -2237,7 +2238,7 @@ void cBXAudio::Land(cBoarder* rider, float speed)
     if (rider->Unknown41C != 1) {
         curve = 1;
     }
-    int vol = func_0020D928(curve, static_cast<int>(rider->Unknown798));
+    int vol = interpolateSoundCurve(curve, static_cast<int>(rider->Unknown798));
     if (vol > 127) {
         vol = 127;
     }
@@ -2300,7 +2301,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
     if (rider->Unknown41C != 1 && CameraInRange(*static_cast<const t4Vector*>(&rider->Position), 40.0f) < 0) {
         return;
     }
-    int vol = func_0020D928(7, static_cast<int>(rider->Unknown798));
+    int vol = interpolateSoundCurve(7, static_cast<int>(rider->Unknown798));
     if (vol > 127) {
         vol = 127;
     }
@@ -2333,7 +2334,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
         CameraInRange(*static_cast<const t4Vector*>(&wipeout->Position), 40.0f) < 0) {
         return;
     }
-    int vol = func_0020D928(7, static_cast<int>(wipeout->Unknown798));
+    int vol = interpolateSoundCurve(7, static_cast<int>(wipeout->Unknown798));
     if (vol > 127) {
         vol = 127;
     }
@@ -2430,7 +2431,7 @@ void cBXAudio::PlayFinishLine(cBoarder* rider)
     OPTS_VolControl(GetCurrAppliedVolumePtr(4));
     SFX_End();
     STREAM_Purge(3);
-    func_0021C4D0();
+    EndMusicEvent();
     StopTunnelAmbience();
 }
 #endif
@@ -2977,8 +2978,8 @@ void cBXAudio::HandleChatter(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (rider->Unknown424 == 2) {
         int speed = GetSlipSpeed(rider);
-        vol = func_0020D928(5, speed);
-        pitch = func_0020D928(6, speed);
+        vol = interpolateSoundCurve(5, speed);
+        pitch = interpolateSoundCurve(6, speed);
     }
     if (rider->Unknown5AE4 != 0) {
         vol = 0;
@@ -3272,9 +3273,9 @@ int cBXAudio::GetNumViews()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C0A0__8cBXAudioP8cBoarderPii);
+INCLUDE_ASM("sound/bxaudio", RiderMusicEvent__8cBXAudioP8cBoarderPii);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C0A0(cBoarder* rider, int* event, int start)
+void cBXAudio::RiderMusicEvent(cBoarder* rider, int* event, int start)
 {
     if (start) {
         if (rider == GetFocusRider(-1)) {
@@ -3329,37 +3330,37 @@ void cBXAudio::func_0021C0A0(cBoarder* rider, int* event, int start)
         case 2:
             if (Unknown6E50 == 1) {
                 Unknown6E5C = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         case 3:
             if (Unknown6E54 == 1) {
                 Unknown6E60 = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         case 4:
             if (Unknown6E50 == 2) {
                 Unknown6E5C = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         case 5:
             if (Unknown6E54 == 2) {
                 Unknown6E60 = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         case 6:
             if (Unknown6E50 == 3) {
                 Unknown6E5C = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         case 7:
             if (Unknown6E54 == 3) {
                 Unknown6E60 = 0;
-                func_0021C348(event);
+                DelayMusicEvent(event);
             }
             break;
         }
@@ -3367,19 +3368,19 @@ void cBXAudio::func_0021C0A0(cBoarder* rider, int* event, int start)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C348__8cBXAudioPi);
+INCLUDE_ASM("sound/bxaudio", DelayMusicEvent__8cBXAudioPi);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C348(int* event)
+void cBXAudio::DelayMusicEvent(int* event)
 {
-    MONITOR_Create(1000, static_cast<tMonitorCallback>(&cBXAudio::func_0021C370), 0, *event, 0, 0, 0);
+    MONITOR_Create(1000, static_cast<tMonitorCallback>(&cBXAudio::MusicEventCallback), 0, *event, 0, 0, 0);
 }
 #endif
 
 INCLUDE_RODATA("sound/bxaudio", D_0039F118);
 
-INCLUDE_ASM("sound/bxaudio", func_0021C370__8cBXAudioP16cMonitorInstance);
+INCLUDE_ASM("sound/bxaudio", MusicEventCallback__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cBXAudio::func_0021C370(cMonitorInstance* Inst)
+int cBXAudio::MusicEventCallback(cMonitorInstance* Inst)
 {
     switch (Inst->mData1) {
     case 2:
@@ -3432,9 +3433,9 @@ int cBXAudio::func_0021C370(cMonitorInstance* Inst)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C4D0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", EndMusicEvent__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C4D0()
+void cBXAudio::EndMusicEvent()
 {
     if (Unknown6E50 > 0) {
         MUSIC_Event(Unknown6E50 * 2);
@@ -3849,9 +3850,9 @@ void cBXAudio::BindingsOn(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021DCE0__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", MaxPowerEvent__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021DCE0(cBoarder* rider)
+void cBXAudio::MaxPowerEvent(cBoarder* rider)
 {
     if (ReplayMode() == 0) {
         if (rider->Unknown418 < 0) {
@@ -3943,9 +3944,9 @@ void cBXAudio::PauseMusicAndSounds()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E520__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", ResumeMusicAndSounds__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021E520()
+void cBXAudio::ResumeMusicAndSounds()
 {
     ResumeAudio();
 }
@@ -3961,7 +3962,7 @@ void cBXAudio::func_0021E528(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$func_0020D928__Fii);
+INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$interpolateSoundCurve__Fii);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
 
@@ -4064,7 +4065,7 @@ const char* kpChantConfigFilename = D_0039EA08;
 const char* kpJukeboxConfigFilename = D_0039EA20;
 int gWindFadesMusic = 0;
 int gWindFadedMusic = 0;
-// The curves of func_0020D928.
+// The curves of interpolateSoundCurve.
 tSoundCurve kSoundCurves[8] = {
     { { 100, 300, 800, 1200 }, { 22, 60, 100, 127 } },
     { { 100, 300, 800, 2000 }, { 11, 30, 60, 120 } },
