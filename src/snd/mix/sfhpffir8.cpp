@@ -72,7 +72,7 @@ INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_hpfFIR8);
 // The high-pass filter's process function.
 int SFILTER_hpfFIR8(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
-    HPFSTATE* phps = (HPFSTATE*)pstate;
+    HPFSTATE* phps = static_cast<HPFSTATE*>(pstate);
     int result;
 
     if (phps->sfn.pfnnext != 0) {

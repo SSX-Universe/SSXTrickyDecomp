@@ -10,7 +10,7 @@ INCLUDE_ASM("snd/mix/suplf", SFILTER_unpacklf);
 // Reads looped 16-bit PCM.
 int SFILTER_unpacklf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKLFSTATE* pups = (UNPACKLFSTATE*)pstate;
+    UNPACKLFSTATE* pups = static_cast<UNPACKLFSTATE*>(pstate);
     int frames;
 
     while (framestoup > 0) {
@@ -36,10 +36,10 @@ INCLUDE_ASM("snd/mix/suplf", SFILTER_unpacklfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpacklfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKLFSTATE* pups = (UNPACKLFSTATE*)pstate;
+    UNPACKLFSTATE* pups = static_cast<UNPACKLFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpacklf;
-    pups->psample = (short*)pupip->psample;
+    pups->psample = static_cast<short*>(pupip->psample);
     pups->curframe = 0;
     pups->sustainstart = pupip->sustainstart;
     pups->sustainend = pupip->sustainend;

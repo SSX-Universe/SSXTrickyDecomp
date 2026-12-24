@@ -151,7 +151,7 @@ void cBankInstance::AllocMem(int mainMemSize, int soundMemSize, int memflags)
         }
     }
     mMainMemDataSize = mainMemSize;
-    mpMainMemData = (char*)REAL__MEM_alloc("StaticSoundMem", mainMemSize, memflags);
+    mpMainMemData = static_cast<char*>(REAL__MEM_alloc("StaticSoundMem", mainMemSize, memflags));
 }
 #endif
 
@@ -257,7 +257,7 @@ INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
 void* cBankInstance::OnAsyncMainMemAlloc(int size, int memflags)
 {
     if (mAllocLocation == keSoundMemLocation_Dynamic) {
-        mpMainMemData = (char*)REAL__MEM_alloc("DynamicSoundMem", size, memflags);
+        mpMainMemData = static_cast<char*>(REAL__MEM_alloc("DynamicSoundMem", size, memflags));
         mMainMemDataSize = size;
     }
     return mpMainMemData;

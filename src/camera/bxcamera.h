@@ -11,6 +11,29 @@ struct tCamProgress {
     /* 0x04 */ char Name[16];
     /* 0x14 */ int Index;
 };
+// What a camera shows. The names are EA's texts for them (kOVCameraReverse and so on); ManualTarget, the camera "manual target",
+// and the end mark of kCameraModeNames are descriptive.
+enum tCameraMode {
+    kCameraMode_Reverse = 1,
+    kCameraMode_Board = 2,
+    kCameraMode_ChaseEyes = 3,
+    kCameraMode_ChaseNear = 4,
+    kCameraMode_ChaseFar = 5,
+    kCameraMode_ChaseOverHead = 6,
+    kCameraMode_Demo = 7,
+    kCameraMode_Manual = 8,
+    kCameraMode_ManualTarget = 10,
+    kCameraMode_End = 13,
+};
+
+// The view a player chooses in the menu, with the names of the modes it stands for.
+enum tCameraView {
+    kCameraView_Board = 0,
+    kCameraView_ChaseNear = 1,
+    kCameraView_ChaseFar = 2,
+    kCameraView_ChaseOverHead = 3,
+};
+
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
 class cBxCamera {
 public:

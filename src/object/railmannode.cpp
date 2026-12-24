@@ -44,7 +44,7 @@ INCLUDE_ASM("object/railmannode", __11cRollerNodeiP15tInstanceRecordP8cBoarderPC
 // cRollerModifier constructor).
 cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                          const tScriptPose* end, tMakeRollerData* data)
-    : cControllerNode(bucket, 0, inst)
+    : cControllerNode(bucket, ATYPE_ROLLER, inst)
 {
     int hasVelocity = 0;
     Life = 0.0f;
@@ -401,7 +401,7 @@ void cRollerNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceData);
 #ifdef SKIP_ASM
 cDebounceNode::cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data)
-    : cControllerNode(bucket, 2, inst)
+    : cControllerNode(bucket, ATYPE_DEBOUNCE, inst)
 {
     Life = EA::Math::floatToInt(data->Time * 60.0f);
 }
@@ -461,7 +461,7 @@ void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __10cTimerNodeiP15tInstanceRecordP14tMakeTimerData);
 #ifdef SKIP_ASM
 cTimerNode::cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data)
-    : cControllerNode(bucket, 8, inst)
+    : cControllerNode(bucket, ATYPE_TIMER, inst)
 {
     StateUnknown08 = EA::Math::floatToInt(data->Unknown0C * 60.0f);
     StateUnknown0C = EA::Math::floatToInt(data->Unknown10 * 60.0f);
@@ -546,7 +546,7 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
 #ifdef SKIP_ASM
-cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
+cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, ATYPE_RAIL, inst)
 {
     StateRail = data->Rail;
     StateTime = EA::Math::floatToInt(data->Time * 60.0f);
@@ -735,7 +735,7 @@ void cBoostNode::update()
         while (pair) {
             int other = pair->getOtherIndex(&Unknown70);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
-            if (owner->ObjNodeType == 0x3EF) {
+            if (owner->ObjNodeType == ATYPE_BOARDER) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 tCollideInfo collide;
                 cWorldBoarder shape(&rider->Unknown470, true);
@@ -796,7 +796,7 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP15tInstanceRecordP17tMakeLapBoostData);
 #ifdef SKIP_ASM
 cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data)
-    : cControllerNode(bucket, 15, inst)
+    : cControllerNode(bucket, ATYPE_LAPBOOST, inst)
 {
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
     StateMaxSpeed = data->Unknown10 * 100.0f;
@@ -843,7 +843,7 @@ void cLapBoostNode::update()
     for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->getNext(&Unknown70)) {
         int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
-        if (owner->ObjNodeType != 0x3EF) {
+        if (owner->ObjNodeType != ATYPE_BOARDER) {
             continue;
         }
         cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -949,7 +949,7 @@ void cLapBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __16cRandomBoostNodeiP15tInstanceRecordP20tMakeRandomBoostData);
 #ifdef SKIP_ASM
 cRandomBoostNode::cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data)
-    : cBoostNode(bucket, 0x10, inst, data)
+    : cBoostNode(bucket, ATYPE_RANDOMBOOST, inst, data)
 {
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
     MEM_fill(StateUnknown80, 0, 6);
@@ -1037,7 +1037,7 @@ void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP15tInstanceRecordP21tMakeTubeEndBoostData);
 #ifdef SKIP_ASM
 cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data)
-    : cBoostNode(bucket, 0x18, inst, data)
+    : cBoostNode(bucket, ATYPE_TUBEENDBOOST, inst, data)
 {
     StateUnknown10[0] = t4Vector(data->Unknown28[0], data->Unknown28[1], data->Unknown28[2], 0.0f);
     StateUnknown10[1] = t4Vector(data->Unknown28[3], data->Unknown28[4], data->Unknown28[5], 0.0f);
@@ -1118,7 +1118,8 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __11cZBoostNodeiP15tInstanceRecordP15tMakeZBoostData);
 #ifdef SKIP_ASM
-cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data) : cControllerNode(bucket, 0x12, inst)
+cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data)
+    : cControllerNode(bucket, ATYPE_ZBOOST, inst)
 {
     StateUnknown10 = t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
     StateMaxSpeed = data->MaxSpeed * 100.0f;
@@ -1162,7 +1163,7 @@ void cZBoostNode::update()
     while (pair) {
         int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
-        if (owner->ObjNodeType == 0x3EF) {
+        if (owner->ObjNodeType == ATYPE_BOARDER) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
             tCollideInfo collide;
             cWorldBoarder shape(&rider->Unknown470, true);
@@ -1585,7 +1586,7 @@ void cTexFlip::render()
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
-    : cControllerNode(bucket, 0xB, inst)
+    : cControllerNode(bucket, ATYPE_TEXFLIP, inst)
 {
     StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
     StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
@@ -1747,7 +1748,7 @@ INCLUDE_ASM("object/railmannode", __10cFenceNodeiP15tInstanceRecordP14tMakeFence
 #ifdef SKIP_ASM
 // A fence that something hit.
 cFenceNode::cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, const tCollideInfo* collide)
-    : cControllerNode(bucket, 0xC, inst)
+    : cControllerNode(bucket, ATYPE_FENCE, inst)
 {
     FenceData = data;
     setupFence();
@@ -1775,7 +1776,7 @@ cFenceNode::cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* 
 INCLUDE_ASM("object/railmannode", __10cFenceNodeiP15tInstanceRecordP14tMakeFenceDatabf);
 #ifdef SKIP_ASM
 cFenceNode::cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, bool next, float force)
-    : cControllerNode(bucket, 0xC, inst)
+    : cControllerNode(bucket, ATYPE_FENCE, inst)
 {
     FenceData = data;
     setupFence();
@@ -1821,7 +1822,7 @@ void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
         }
         cControllerNode* node = pInst->m_pActiveNode;
         if (node) {
-            if (isNodeType(node, 0xC) && EA::Math::fAbs(force) >= 0.25f) {
+            if (isNodeType(node, ATYPE_FENCE) && EA::Math::fAbs(force) >= 0.25f) {
                 if (bNext) {
                     if (NextInstance && NextInstance->m_pActiveNode) {
                         static_cast<cFenceNode*>(NextInstance->m_pActiveNode)->neighbourCollide(bNext, force);
@@ -2046,7 +2047,7 @@ void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cFlagNodeiP15tInstanceRecordP13tMakeFlagData);
 #ifdef SKIP_ASM
-cFlagNode::cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data) : cControllerNode(bucket, 0xD, inst)
+cFlagNode::cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data) : cControllerNode(bucket, ATYPE_FLAG, inst)
 {
     FlagData = data;
     setupFlag();
@@ -2209,7 +2210,7 @@ void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCrackedDataPC12tCollideInfo);
 #ifdef SKIP_ASM
 cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide)
-    : cControllerNode(bucket, 14, inst)
+    : cControllerNode(bucket, ATYPE_CRACKED, inst)
 {
     StateUnknown08 = EA::Math::floatToInt(data->Time * 60.0f);
     StateUnknown10 = data->Unknown10;
@@ -2396,7 +2397,7 @@ void clearCrowdTextures()
 INCLUDE_ASM("object/railmannode", __13cCrowdBoxNodeiP15tInstanceRecordP17tMakeCrowdBoxData);
 #ifdef SKIP_ASM
 cCrowdBoxNode::cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data)
-    : cControllerNode(bucket, 0x11, inst)
+    : cControllerNode(bucket, ATYPE_CROWDBOX, inst)
 {
     StateUnknown08 = data->Unknown10;
     StateUnknown0C = data->Unknown14;
@@ -2512,7 +2513,7 @@ void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData);
 #ifdef SKIP_ASM
 cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data)
-    : cUVScrollNode(bucket, 0x13, inst, data)
+    : cUVScrollNode(bucket, ATYPE_UVSCROLLTEXFLIP, inst, data)
 {
     cUVScrollTexFlipNodeState* state = this;
     state->StateUnknown08 = data->Unknown2C;
@@ -2646,7 +2647,7 @@ INCLUDE_ASM("object/railmannode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeMe
 // animation that drove the instance if there was one, and init picks the spins and velocities.
 cMeshAnimNode::cMeshAnimNode(const int bucket, tInstanceRecord* inst, tMakeMeshAnimData* data,
                              const tCollideInfo* collide, cControllerNode* parent)
-    : cControllerNode(bucket, 0x14, inst)
+    : cControllerNode(bucket, ATYPE_MESHANIM, inst)
 {
     Type = data->Type;
     StateLife = EA::Math::floatToInt(data->Life * 60.0f);
@@ -2866,7 +2867,7 @@ INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP15tInstanceRecordP21tMa
 #ifdef SKIP_ASM
 cTrickTriggerNode::cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data,
                                      cBoarder* rider)
-    : cControllerNode(bucket, 0x15, inst)
+    : cControllerNode(bucket, ATYPE_TRICKTRIGGER, inst)
 {
     StateUnknown08 = data->Unknown0C;
     StateUnknown0C = data->Unknown10;
@@ -2910,7 +2911,7 @@ void cTrickTriggerNode::update()
         while (pair) {
             int other = pair->getOtherIndex(&Unknown50);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
-            if (owner->ObjNodeType == 0x3EF) {
+            if (owner->ObjNodeType == ATYPE_BOARDER) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 if (rider == Unknown4C) {
                     if (rider->MotionState == MS_Air) {
@@ -2952,7 +2953,7 @@ void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP15tInstanceRecordP17tMakeParticleData);
 #ifdef SKIP_ASM
 cEmitterNode::cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
-    : cBxTypeObjNode(bucket, 0x3EB)
+    : cBxTypeObjNode(bucket, ATYPE_EMITTER)
 {
     Unknown18 = inst;
     Unknown1C = data;
@@ -3018,7 +3019,7 @@ void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleData);
 #ifdef SKIP_ASM
 cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
-    : cControllerNode(bucket, 0x16, inst)
+    : cControllerNode(bucket, ATYPE_PARTICLE, inst)
 {
     Unknown2C = data;
     Effect.init(inst->m_fmTransform, data);
@@ -3100,7 +3101,7 @@ static inline tCameraAnimation* findCameraAnimation(const int& index)
     return static_cast<tCameraAnimation*>(gCourseData.Resolver.RefMan.getCamera(index));
 }
 
-cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, 1000)
+cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, ATYPE_CAMERA)
 {
     Animation = findCameraAnimation(data->Animation);
     startAnimation(data);
@@ -3109,7 +3110,7 @@ cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNo
 
 INCLUDE_ASM("object/railmannode", __11cCameraNodeiPC15tCameraNodeData);
 #ifdef SKIP_ASM
-cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxTypeObjNode(bucket, 1000)
+cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxTypeObjNode(bucket, ATYPE_CAMERA)
 {
     startAnimation(params);
 }
@@ -3180,7 +3181,7 @@ INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP15tInstanceRecordP8cB
 #ifdef SKIP_ASM
 cCollideEmitterNode::cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider,
                                          const tScriptPose* pose, tMakeParticleData* data)
-    : cBxTypeObjNode(bucket, 0x3EC)
+    : cBxTypeObjNode(bucket, ATYPE_COLLIDEEMITTER)
 {
     Unknown60 = inst;
     StateUnknown30 = rider->AIIndex;
@@ -3283,7 +3284,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/railmannode", __10cMovieNodeiP15tInstanceRecordP13tMakeNodeData);
 #ifdef SKIP_ASM
 cMovieNode::cMovieNode(const int bucket, tInstanceRecord* inst, tMakeNodeData* data)
-    : cControllerNode(bucket, 0x17, inst)
+    : cControllerNode(bucket, ATYPE_MOVIE, inst)
 {
     openMovie();
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -3389,7 +3390,7 @@ void cMovieNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 #ifdef SKIP_ASM
-cRailManNode::cRailManNode(const int bucket) : cBxSortObjNode(bucket, 0x3ED)
+cRailManNode::cRailManNode(const int bucket) : cBxSortObjNode(bucket, ATYPE_RAILMAN)
 {
     ActiveNode = this;
     for (int i = 0; i < 128; i++) {

@@ -28,7 +28,7 @@ unsigned short* iSPCH_SearchEventDat(VoxDat* b, unsigned int id)
     int i;
 
     for (i = 0; i < count; i++) {
-        record = (unsigned short*)((char*)b + b->index[i] * 4);
+        record = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(b) + b->index[i] * 4);
         if (*record == id) {
             return record;
         }
