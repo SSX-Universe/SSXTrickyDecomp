@@ -506,4 +506,6 @@ void SSXAUDIO_Init(int mode);
 // Deletes the audio system object (SSX 3's name).
 void SSXAUDIO_DeInit();
 
+extern float gMusicScaling; // the music volume scale
+
 #endif /* SOUND_BXAUDIO_H */

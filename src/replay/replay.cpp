@@ -34,9 +34,6 @@ int peekObjNodeType(cBxReplayFrame* frame);
 // Descriptive name: The buckets the replay saves and restores.
 extern const int kReplayBuckets[4];
 
-// Set while the replay keeps more than one camera setting per player (unnamed).
-void startFade();
-
 INCLUDE_RODATA("replay/replay", D_0038A0A0);
 
 INCLUDE_ASM("replay/replay", __7cReplayiii);

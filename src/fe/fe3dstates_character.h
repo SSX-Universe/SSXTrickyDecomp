@@ -39,15 +39,11 @@ void sayTrickBookLine(tFE3DUnknown70* manager);
 // Descriptive name: says the line of the user's name.
 void sayUserNameLine(tFE3DUnknown70* manager);
 #include "main/raceprogress.h"
-// Descriptive name: marks the tutorial's trick file as not loaded.
-void unloadTrickDefs();
 // Descriptive name: says the line of the character select and starts its music.
 void enterCharacterSelect(tFE3DUnknown70* manager);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
 void func_0019E840(int index, tVec4F* colour);
-// Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
-void loadTrickDefs();
 
 // Descriptive name: The x of the text with the board's type.
 extern const float kBoardTypeLeft;

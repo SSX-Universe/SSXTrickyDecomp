@@ -36,6 +36,8 @@ public:
 // Descriptive name: The message in which a widget is sent a key.
 extern tFE3DUnknown74 gKeyMessage;
 
+void readPad(tFE3DUnknown74* record);
+void func_0026CF28(tFE3DUnknown74* record, int value);
 // Descriptive name: Whether the pad is connected.
 int isPadConnected(tFE3DUnknown74* record);
 int CheatMatchHelper(const int* buttons, const int* code);

@@ -30,10 +30,10 @@
 #include "stdio.h"
 #include "string.h"
 #include "path/pathsys.h"
+#include "sound/ssxSpeech.h"
 
 #include "ui/overlaycolours.h"
 
-extern int gReplayCameraOn;
 // Descriptive name: For each rider, the suffix of its own animations' names, or none.
 extern const char* kRiderAnimSuffix[]; // for each rider number, the suffix of the names of its own animations, or none
 // The jolt updateFade adds to the view (descriptive names in the comments).
@@ -45,19 +45,8 @@ extern bool gFadeRunning;
 extern float gFadeTime;
 extern float D_00336600;
 
-void PlayNarratorLines(cBXAudio* audio, int id);
-int PopPlayedNarratorLines(cBXAudio* audio);
-void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
-int IsNarratorPlaying(cBXAudio* audio);
-
-float angleDifference(float angle, float centre);
-float hermite(float from, float to, float fromSlope, float toSlope, float amount);
 // Descriptive name: finds the riders in the first two places, and those before and after the first in the list.
 void findLeaders(int* first, int* second, int* before, int* after);
-
-extern cBxCamera gReplayCamera;
-
-int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 
 // Descriptive name: t3Vector's operator/, which retail has in line here (and copies of from other files, 0x173160).
 static inline t3Vector divided(const t3Vector& v, float scale)
@@ -1362,9 +1351,6 @@ static inline bool isReplayIdle(cReplay* replay)
 {
     return replay->State != kPlaybackInput && !replay->isEndOfPlayback();
 }
-
-void* getFirstRecord(void** file, int kind);              // the file's first record of the kind
-void* getNextRecord(void** file, void* record, int kind); // the one after it
 
 void cBxCamera::update()
 {

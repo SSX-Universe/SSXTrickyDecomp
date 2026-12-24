@@ -54,8 +54,6 @@ extern char kTrickBookTextureFormat[];
 extern float gLessonTextScale;
 // Descriptive name: How much the scale of the chosen text changes each frame.
 extern float gLessonTextScaleStep;
-struct tARGB;
-void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 
 // The parts of an overlay the lesson states draw.
 void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay);

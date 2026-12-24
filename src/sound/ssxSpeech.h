@@ -58,6 +58,12 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
+// The narrator's lines.
+void PlayNarratorLines(cBXAudio* audio, int id);
+int PopPlayedNarratorLines(cBXAudio* audio);
+int IsNarratorPlaying(cBXAudio* audio);
+void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
+
 // Descriptive name: one rider talks to another, if the player is close to both.
 void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 
