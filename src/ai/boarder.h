@@ -148,7 +148,7 @@ public:
     /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ float PowderDepth1G;
     /* 0x288 */ float PowderDepth3G;
-    /* 0x28C */ int Unknown29C;
+    /* 0x28C */ int SurfaceChanged; // descriptive name: 0x80000001 once SurfaceType has changed; nothing reads it
     /* 0x290 */ t4Vector GroundNormal;
     /* 0x2A0 */ t4Vector DownHill; // SSX 3's name
     /* 0x2B0 */ t4Vector DampGroundNormal;

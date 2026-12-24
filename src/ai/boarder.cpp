@@ -110,7 +110,7 @@ void cBoarder::initAlways()
     AirBounceyFactor = 0.0f;
     IsResetFree = 0;
     LeanAngle = 0;
-    Unknown29C = 0;
+    SurfaceChanged = 0;
     PrevEventMask = 0;
     EventMask = 0;
     RailBoardTolScale.set(1.0f);

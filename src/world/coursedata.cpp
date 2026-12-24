@@ -306,7 +306,7 @@ void loadCourse(cCourseData* obj, int course)
         obj->WorldSound = new ("cWorldSound", 0) cWorldSound(false);
         obj->WorldSound->InitWorldAudioFile(audioFile);
     } else {
-        // Every instance of the front end's scene starts with the flags 0x102.
+        // Every instance of the front end's scene is drawn with its group, which is active.
         for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumTGroups; i++) {
             tPS2TGroup* group;
             if (i == 0xFFFF) {
@@ -322,13 +322,13 @@ void loadCourse(cCourseData* obj, int course)
                         tInstanceRecord** refs = inode->Models;
                         for (int k = 0; k < inode->NumModelsAndGemsInside; k++, refs++) {
                             tInstanceRecord* inst = *refs;
-                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags &= INST_START_FLAGS;
                             inst->m_iFlags |= inst->m_iFlags >> 16;
-                            inst->m_iFlags |= 0x102;
+                            inst->m_iFlags |= INST_GROUP_ACTIVE | INST_DRAWN_BY_COURSE;
                             inst->m_iFlags <<= 16;
-                            inst->m_iFlags &= 0xFFFF0000;
+                            inst->m_iFlags &= INST_START_FLAGS;
                             inst->m_iFlags |= inst->m_iFlags >> 16;
-                            inst->m_iFlags |= 2;
+                            inst->m_iFlags |= INST_DRAWN_BY_COURSE;
                         }
                     }
                 }
@@ -390,9 +390,9 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     gDefaultInstanceScripts.Elasticity = 0.5f;
     gDefaultInstanceScripts.Index = -1;
     gDefaultInstanceScripts.ModelIndex = -1;
-    gDefaultInstanceScripts.Flags |= 1;
-    gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
-    gDefaultInstanceScripts.Flags |= 2;
+    gDefaultInstanceScripts.Flags |= INST_VISIBLE;
+    gDefaultInstanceScripts.Flags &= ~INST_DRAWN_BY_NODE;
+    gDefaultInstanceScripts.Flags |= INST_DRAWN_BY_COURSE;
     gDefaultInstanceScripts.Flags <<= 16;
     gDefaultInstanceScripts.SurfaceType = eST_Undefined;
 
@@ -594,7 +594,7 @@ void activateGroup(cCourseRefMan* man, void* object)
             }
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
-                inst->m_iFlags |= 0x100;
+                inst->m_iFlags |= INST_GROUP_ACTIVE;
                 if (inst->m_pActiveNode) {
                     if (inst->m_pActiveNode->isIdle() && inst->m_pActiveNode->canWakeUp()) {
                         inst->m_pActiveNode->wakeUp();
@@ -628,7 +628,7 @@ void markGroupActive(cCourseRefMan* man, void* object)
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++) {
-                (*inst)->m_iFlags |= 0x100;
+                (*inst)->m_iFlags |= INST_GROUP_ACTIVE;
                 inst++;
             }
         }
@@ -651,7 +651,7 @@ void deactivateGroup(cCourseRefMan* man, void* object)
             }
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
-                inst->m_iFlags &= 0xFFFFFEFF;
+                inst->m_iFlags &= ~INST_GROUP_ACTIVE;
                 if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                     continue;
                 }

@@ -47,9 +47,9 @@ void cAirMotion::resolve()
     if (AirPredictor.GuessLandSurface != eST_Undefined) {
         if (SurfaceType != AirPredictor.GuessLandSurface) {
             SurfaceType = AirPredictor.GuessLandSurface;
-            Unknown29C = 0x80000001;
-        } else if (Unknown29C >= 0) {
-            Unknown29C = 0;
+            SurfaceChanged = 0x80000001;
+        } else if (SurfaceChanged >= 0) {
+            SurfaceChanged = 0;
         }
     }
     tIntersectInfo info;
