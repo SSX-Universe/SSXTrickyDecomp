@@ -8,8 +8,6 @@
 
 float fSin(float angle); // the sine
 void fSinCos(float angle, float* sine, float* cosine);
-// Descriptive name: a vector times a number.
-t3Vector scaled(const t3Vector& v, float scale);
 
 // tquat itself is in math/vector.h, before the empty constructors; see there.
 
@@ -168,7 +166,7 @@ inline t3Vector tquat::xform(const t3Vector& v) const
     const t3Vector& axis = imaginary();
     t3Vector cross = axis % v;
     t3Vector cross2 = axis % cross;
-    return v + scaled(cross, W + W) + scaled(cross2, 2.0f);
+    return v + (W + W) * cross + 2.0f * cross2;
 }
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
@@ -176,7 +174,7 @@ inline t4Vector tquat::xform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p + scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
+    return t4Vector(p + (W + W) * cross + 2.0f * cross2, 0.0f);
 }
 inline t4Vector tquat::invxform(const t4Vector& v) const
 {
@@ -184,7 +182,7 @@ inline t4Vector tquat::invxform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p - scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
+    return t4Vector(p - (W + W) * cross + 2.0f * cross2, 0.0f);
 }
 inline tquat tquat::invert() const
 {

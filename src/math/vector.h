@@ -117,6 +117,14 @@ inline t3Vector t3vect::operator!() const
     }
     return static_cast<const t3Vector&>(*this);
 }
+// Descriptive name: v times scale. Defined after the operator that uses it, as t4Vector's below, so GCC keeps real calls to it;
+// retail has a copy at the end of the files that call it (the first at 0x102F80).
+inline t3Vector scaled(const t3Vector& v, float scale);
+inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
+inline t3Vector scaled(const t3Vector& v, float scale)
+{
+    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
+}
 // These two are defined after the operators that use them, so that GCC keeps real calls there, as retail has (the first
 // copies are 0x137140 and 0x137108).
 inline float t3vect::operator*(const t3vect& v) const

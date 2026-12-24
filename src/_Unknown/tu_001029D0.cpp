@@ -55,9 +55,3 @@ INCLUDE_ASM("_Unknown/tu_001029D0", multiplyQuats__FRC5tquatT0);
 INCLUDE_ASM("_Unknown/tu_001029D0", __ml__FRC8t4Vectorf);
 
 INCLUDE_ASM("_Unknown/tu_001029D0", scaled__FRC8t3Vectorf);
-#ifdef SKIP_ASM
-t3Vector scaled(const t3Vector& v, float scale)
-{
-    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
-}
-#endif
