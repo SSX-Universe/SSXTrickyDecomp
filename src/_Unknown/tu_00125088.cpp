@@ -58,7 +58,7 @@ void cBoarder::checkObjectCollisions()
 
     cBroadPhasePair* pair = Unknown700.Pairs;
     while (pair) {
-        int index = !pair->isSecond(&Unknown700);
+        int index = pair->getOtherIndex(&Unknown700);
         cControllerNode* node = static_cast<cControllerNode*>(pair->Boxes[index]->Owner);
         tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->func_0017DD98());
         switch (node->ObjNodeType) {
@@ -113,7 +113,7 @@ void cBoarder::checkObjectCollisions()
             }
             break;
         }
-        pair = pair->Next[pair->isSecond(&Unknown700)];
+        pair = pair->getNext(&Unknown700);
     }
 }
 #endif

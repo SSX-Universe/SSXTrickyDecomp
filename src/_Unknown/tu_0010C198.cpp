@@ -388,8 +388,8 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             gpBXAudio->CollisionSound(this, inst);
         }
     }
-    for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->Next[pair->isSecond(&Unknown700)]) {
-        int other = !pair->isSecond(&Unknown700);
+    for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->getNext(&Unknown700)) {
+        int other = pair->getOtherIndex(&Unknown700);
         cBxSortObjNode* node = pair->Boxes[other]->Owner;
         switch (node->ObjNodeType) {
         case 0:
@@ -762,12 +762,6 @@ void cRigidBody::func_00110830(const t4Vector& offset)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", isSecond__15cBroadPhasePairP14cBroadPhaseBox);
-#ifdef SKIP_ASM
-int cBroadPhasePair::isSecond(cBroadPhaseBox* box)
-{
-    return Boxes[1] == box;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110848);
 

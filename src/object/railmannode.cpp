@@ -632,7 +632,7 @@ void cBoostNode::update()
     if (Type == 1 || Time <= 0) {
         cBroadPhasePair* pair = Unknown70.Pairs;
         while (pair) {
-            int other = !pair->isSecond(&Unknown70);
+            int other = pair->getOtherIndex(&Unknown70);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -643,7 +643,7 @@ void cBoostNode::update()
                     applyBoost(rider);
                 }
             }
-            pair = pair->Next[pair->isSecond(&Unknown70)];
+            pair = pair->getNext(&Unknown70);
         }
     }
     boostEnd();
@@ -739,8 +739,8 @@ void cLapBoostNode::update()
     for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
         touched[i] = 0;
     }
-    for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->Next[pair->isSecond(&Unknown70)]) {
-        int other = !pair->isSecond(&Unknown70);
+    for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->getNext(&Unknown70)) {
+        int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
         if (owner->ObjNodeType != 0x3EF) {
             continue;
@@ -1059,7 +1059,7 @@ void cZBoostNode::update()
     bool alive = false;
     cBroadPhasePair* pair = Unknown70.Pairs;
     while (pair) {
-        int other = !pair->isSecond(&Unknown70);
+        int other = pair->getOtherIndex(&Unknown70);
         cBxSortObjNode* owner = pair->Boxes[other]->Owner;
         if (owner->ObjNodeType == 0x3EF) {
             cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -1069,7 +1069,7 @@ void cZBoostNode::update()
                 StateUnknown34[rider->Unknown460] = 1;
             }
         }
-        pair = pair->Next[pair->isSecond(&Unknown70)];
+        pair = pair->getNext(&Unknown70);
     }
     for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
         if (StateUnknown34[i]) {
@@ -2800,7 +2800,7 @@ void cTrickTriggerNode::update()
     if (Unknown4C) {
         cBroadPhasePair* pair = Unknown50.Pairs;
         while (pair) {
-            int other = !pair->isSecond(&Unknown50);
+            int other = pair->getOtherIndex(&Unknown50);
             cBxSortObjNode* owner = pair->Boxes[other]->Owner;
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
@@ -2818,7 +2818,7 @@ void cTrickTriggerNode::update()
                     }
                 }
             }
-            pair = pair->Next[pair->isSecond(&Unknown50)];
+            pair = pair->getNext(&Unknown50);
         }
         expire(true);
     } else if (StateUnknown1C > 0) {
