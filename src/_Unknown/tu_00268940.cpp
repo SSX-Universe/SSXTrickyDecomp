@@ -260,7 +260,7 @@ INCLUDE_ASM("_Unknown/tu_00268940", _$_23cListFE3DSkipActivityOp);
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DOffsetOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002693C0);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__17cListFE3DUpdateOpP9cListNode);
 
 INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA490);
 
@@ -280,13 +280,13 @@ INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DUpdateOp);
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DUpdateOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00269448);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__21cListFE3DRenderTextOpP9cListNode);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf21cListFE3DRenderTextOp);
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_21cListFE3DRenderTextOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002694D0);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__17cListFE3DRenderOpP9cListNode);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DRenderOp);
 
@@ -316,15 +316,15 @@ INCLUDE_ASM("_Unknown/tu_00268940", onListNode__25cListFE3DUpdateActivityOpP9cLi
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf25cListFE3DUpdateActivityOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002698E8);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__24cListFE3DResetActivityOpP9cListNode);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf24cListFE3DResetActivityOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00269968);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__23cListFE3DSkipActivityOpP9cListNode);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf23cListFE3DSkipActivityOp);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002699E8);
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__17cListFE3DOffsetOpP9cListNode);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DOffsetOp);
 
