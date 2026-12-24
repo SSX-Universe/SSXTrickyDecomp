@@ -13,7 +13,7 @@ INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpf);
 // report.
 int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;
+    UNPACKPFSTATE* pups = static_cast<UNPACKPFSTATE*>(pstate);
     int totalframes;
     int continuation;
     int maxframes;
@@ -24,8 +24,8 @@ int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int
     }
     while (framestoup > 0) {
         if (pups->curframe >= pups->totalframes) {
-            pups->psample = (short*)SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &totalframes,
-                                                    &continuation);
+            pups->psample = static_cast<short*>(
+                SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &totalframes, &continuation));
             if (pups->psample == 0) {
                 if (pups->prevframesunpacked != 0) {
                     memset(pdst, 0, framestoup * 2);
@@ -55,7 +55,7 @@ INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;
+    UNPACKPFSTATE* pups = static_cast<UNPACKPFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpackpf;
     pups->packetinstancehandle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(pupip->voice));

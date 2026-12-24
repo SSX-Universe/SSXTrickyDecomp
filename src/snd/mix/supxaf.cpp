@@ -12,7 +12,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxaf);
 // frames in 15 bytes; what a block gives beyond the frames asked for is kept for the next call.
 int SFILTER_unpackxaf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKXAFSTATE* pups = (UNPACKXAFSTATE*)pstate;
+    UNPACKXAFSTATE* pups = static_cast<UNPACKXAFSTATE*>(pstate);
     int i;
     int left;
     int frames;
@@ -74,7 +74,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackgetframexaf);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframexaf(void* pstate)
 {
-    return ((UNPACKXAFSTATE*)pstate)->curframe;
+    return static_cast<UNPACKXAFSTATE*>(pstate)->curframe;
 }
 #endif
 
@@ -82,10 +82,10 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxafinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKXAFSTATE* pups = (UNPACKXAFSTATE*)pstate;
+    UNPACKXAFSTATE* pups = static_cast<UNPACKXAFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpackxaf;
-    pups->psample = (unsigned char*)pupip->psample;
+    pups->psample = static_cast<unsigned char*>(pupip->psample);
     pups->totalframes = pupip->totalframes;
     pups->curframe = 0;
     pups->bufframes = 0;
@@ -102,7 +102,7 @@ INCLUDE_ASM("snd/mix/supxaf", func_002E1FF0);
 // of the loop, restoring the history saved there.
 int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
+    UNPACKXALFSTATE* pups = static_cast<UNPACKXALFSTATE*>(pstate);
     short block[30];
     short* psaved;
     short* pframe;
@@ -169,7 +169,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalf);
 // takes over.
 int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
+    UNPACKXALFSTATE* pups = static_cast<UNPACKXALFSTATE*>(pstate);
     int i;
     int left;
     int over;
@@ -232,7 +232,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackgetframexalf);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframexalf(void* pstate)
 {
-    return ((UNPACKXALFSTATE*)pstate)->curframe;
+    return static_cast<UNPACKXALFSTATE*>(pstate)->curframe;
 }
 #endif
 
@@ -240,10 +240,10 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
+    UNPACKXALFSTATE* pups = static_cast<UNPACKXALFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpackxalf;
-    pups->psample = (unsigned char*)pupip->psample;
+    pups->psample = static_cast<unsigned char*>(pupip->psample);
     pups->totalframes = pupip->totalframes;
     pups->curframe = 0;
     pups->sustainstart = pupip->sustainstart;
@@ -263,7 +263,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxapf);
 // last report.
 int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKXAPFSTATE* pups = (UNPACKXAPFSTATE*)pstate;
+    UNPACKXAPFSTATE* pups = static_cast<UNPACKXAPFSTATE*>(pstate);
     int continuation;
     int frames;
     int over;
@@ -301,11 +301,11 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
                 pups->xa.pdst -= over;
                 pups->prevframesunpacked += 28 - over;
             }
-            pups->psample = (unsigned char*)SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan,
-                                                            &pups->totalframes, &continuation);
+            pups->psample = static_cast<unsigned char*>(
+                SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &pups->totalframes, &continuation));
             if (pups->psample != 0) {
-                pups->xa.sample1 = (short)(float)((short*)pups->psample)[0];
-                pups->xa.sample2 = (short)(float)((short*)pups->psample)[1];
+                pups->xa.sample1 = (short)(float)reinterpret_cast<short*>(pups->psample)[0];
+                pups->xa.sample2 = (short)(float)reinterpret_cast<short*>(pups->psample)[1];
                 pups->psample += 4;
                 pups->curframe = 0;
             } else if (framestoup > 0) {
@@ -332,7 +332,7 @@ INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxapfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKXAPFSTATE* pups = (UNPACKXAPFSTATE*)pstate;
+    UNPACKXAPFSTATE* pups = static_cast<UNPACKXAPFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpackxapf;
     pups->packetinstancehandle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(pupip->voice));

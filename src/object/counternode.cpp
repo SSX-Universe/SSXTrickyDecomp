@@ -153,7 +153,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
     switch (data->Type) {
     case 0:
         if (inst->m_pActiveNode != 0) {
-            if (inst->m_pActiveNode->ObjNodeType == 5) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
             }
             delete inst->m_pActiveNode;
@@ -168,7 +168,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
         break;
     case 2:
         if (inst->m_pActiveNode != 0) {
-            if (inst->m_pActiveNode->ObjNodeType == 5) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
             }
             delete inst->m_pActiveNode;
@@ -177,7 +177,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
         break;
     case 3:
         if (inst->m_pActiveNode != 0) {
-            if (inst->m_pActiveNode->ObjNodeType == 5) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 break;
             }
             delete inst->m_pActiveNode;
@@ -186,7 +186,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
         break;
     case 4:
         if (inst->m_pActiveNode != 0) {
-            if (inst->m_pActiveNode->ObjNodeType == 5 || inst->m_pActiveNode->ObjNodeType == 0x3EE) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD || inst->m_pActiveNode->ObjNodeType == ATYPE_RESTORE) {
                 break;
             }
             delete inst->m_pActiveNode;
@@ -208,7 +208,7 @@ void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/counternode", __9cDeadNodeP15tInstanceRecordi);
 #ifdef SKIP_ASM
-cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(13, 5, inst)
+cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(13, ATYPE_DEAD, inst)
 {
     Instance->m_iFlags &= ~0xF0u;
     Instance->m_iFlags &= ~2u;
@@ -231,7 +231,7 @@ cDeadNode::~cDeadNode()
 
 INCLUDE_ASM("object/counternode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(3, 0x3EE, inst)
+cRestoreNode::cRestoreNode(tInstanceRecord* inst) : cControllerNode(3, ATYPE_RESTORE, inst)
 {
     Instance->m_iFlags &= ~0xF0u;
     Instance->m_iFlags &= ~2u;
@@ -264,7 +264,7 @@ void cRestoreNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/counternode", __12cCounterNodeiP15tInstanceRecordP16tMakeCounterData);
 #ifdef SKIP_ASM
 cCounterNode::cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data)
-    : cControllerNode(bucket, 6, inst)
+    : cControllerNode(bucket, ATYPE_COUNTER, inst)
 {
     Count = static_cast<short>(data->StartCount);
     Counted = 0;

@@ -4999,7 +4999,7 @@ void cSaveOverlay::drawSaveScreen()
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
     tARGB selected(1.0f, 1.0f, 0.8203125f, 0.0f);
     tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
-    if (mState != 7) {
+    if (mState != kMCOverlay_Save) {
         on = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
         selected = tARGB(0.4f, 1.0f, 0.8203125f, 0.0f);
         bar = tARGB(0.4f, 0.15625f, 0.29296875f, 0.78125f);
@@ -5045,7 +5045,7 @@ void cSaveOverlay::drawSaveScreen()
         usprintf(line, "%d", i + 1);
         font->textShadowed(1.0f, 640.0f * 0.32f, y, line);
         font->textShadowed(1.0f, 640.0f * 0.37f, y, title);
-        if (mFileType == 1) {
+        if (mFileType == kMCFileType_Settings) {
             break;
         }
         y += step;
@@ -5077,7 +5077,7 @@ void cSaveOverlay::drawSaveScreen()
     drawPicture(PICTURE_TRIANGLE, x, backY, 0, 1.0f, 1.0f);
     gShapeRenderer.setColour(cMCOverlayManager::Unknown18 ? on : off);
     drawPicture(PICTURE_CIRCLE, x, eraseY, 0, 1.0f, 1.0f);
-    if (mState != 7) {
+    if (mState != kMCOverlay_Save) {
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.0f, 0.0f, 0.0f);

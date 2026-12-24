@@ -50,7 +50,7 @@ void cBoarder::checkOpponentCollisions()
     while (pair) {
         int index = pair->getOtherIndex(&BroadPhaseBox);
         cBxSortObjNode* node = pair->Boxes[index]->Owner;
-        if (node->ObjNodeType == 0x3EF) {
+        if (node->ObjNodeType == ATYPE_BOARDER) {
             other = static_cast<cBoarderHandler*>(node);
             theirs = &other->Slots[AIIndex];
             mine = &Slots[other->AIIndex];
@@ -305,7 +305,7 @@ void cBoarder::checkObjectCollisions()
         cControllerNode* node = static_cast<cControllerNode*>(pair->Boxes[index]->Owner);
         tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->func_0017DD98());
         switch (node->ObjNodeType) {
-        case 0: {
+        case ATYPE_ROLLER: {
             cRollerNode* roller = static_cast<cRollerNode*>(node);
             t4Vector overlap;
             t4Vector position;

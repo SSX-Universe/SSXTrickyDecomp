@@ -225,6 +225,21 @@ public:
     /* 0xB4 */ int UnknownB4;
 };
 
+// The entries of the first menu, and the events of the next one (their ID); named after EA's texts for them.
+enum tFEModeSelectEntry {
+    kModeSelect_Practice,
+    kModeSelect_SingleEvent,
+    kModeSelect_WorldCircuit,
+};
+
+enum tFEEvent {
+    kFEEvent_TimeChallenge,
+    kFEEvent_FreeRide,
+    kFEEvent_Race,
+    kFEEvent_ShowOff,
+    kFEEvent_TrickTutorial,
+};
+
 class cFE3DStateModeSelect : public cFE3DState {
 public:
     // Descriptive name: Returns the number of the kind of screen.

@@ -887,7 +887,7 @@ INCLUDE_ASM("main/courseresolve_common", ResolveChannel__21cCourseResolve_Common
 int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
 {
     ResolveDebugPrint("### RESOLVING CHANNEL");
-    channel->Offset += (int)channel;
+    channel->Offset += reinterpret_cast<int>(channel);
     return 1;
 }
 #endif

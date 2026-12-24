@@ -124,6 +124,71 @@ struct tFE3DCameraScriptEntry {
     /* 0x10 */ char Unknown10;
 };
 
+// The places of the character select screen: kCharacterOrder gives the rider at each.
+enum tCharacterPlace {
+    kCharacterPlace_Mac,
+    kCharacterPlace_Kaori,
+    kCharacterPlace_Psymon,
+    kCharacterPlace_Brodi,
+    kCharacterPlace_Eddie,
+    kCharacterPlace_Elise,
+    kCharacterPlace_Marisol,
+    kCharacterPlace_Seeiah,
+    kCharacterPlace_Luther,
+    kCharacterPlace_JP,
+    kCharacterPlace_Zoe,
+    kCharacterPlace_Moby,
+};
+
+// The numbers of kFrontEndCameraScripts, after the names of their shapes. A script for each character or venue has the number of
+// the first here, to which its place is added; Start and End stand still on the shape's first or last frame.
+enum tFE3DCameraScript {
+    kFECam_ModeSelectIntroStart = 0,
+    kFECam_ModeSelectIntro = 1,
+    kFECam_WorldCircuit = 2,
+    kFECam_SingleEvent = 3,
+    kFECam_Practice = 4,
+    kFECam_SingleEventToWorldCircuit = 5,
+    kFECam_SingleEventToPractice = 6,
+    kFECam_WorldCircuitToSingleEvent = 7,
+    kFECam_PracticeToSingleEvent = 8,
+    kFECam_WorldCircuitToCharacters = 9,
+    kFECam_SingleEventToCharacters = 10,
+    kFECam_PracticeToCharacters = 11,
+    kFECam_WorldCircuitToCharactersJP = 12,
+    kFECam_SingleEventToCharactersJP = 13,
+    kFECam_PracticeToCharactersJP = 14,
+    kFECam_CharacterCycleRight = 15,
+    kFECam_CharacterCycleLeft = 27,
+    kFECam_CharacterSelectStart = 39,
+    kFECam_CharacterSelect = 51,
+    kFECam_CharacterSelectEnd = 63,
+    kFECam_ModifyBoard = 75,
+    kFECam_ModifyBoardBack = 87,
+    kFECam_ModifyOutfit = 99,
+    kFECam_ModifyOutfitBack = 111,
+    kFECam_VenueIntro = 123,
+    kFECam_VenueCycleRight = 124,
+    kFECam_VenueCycleLeft = 134,
+    kFECam_VenueChoose = 144,
+    kNumFECam = 154,
+};
+
+// Where the front end's camera is or goes to (goToPlace; descriptive names).
+enum tFE3DCameraPlace {
+    kFECamPlace_Title = 1,
+    kFECamPlace_ModeSelect = 2,
+    kFECamPlace_WorldCircuit = 3,
+    kFECamPlace_Practice = 4,
+    kFECamPlace_SingleEvent = 5,
+    kFECamPlace_CharacterSelect = 6,
+    kFECamPlace_CharacterCycle = 7,
+    kFECamPlace_CharacterSelectStart = 8,
+    kFECamPlace_CharacterChosen = 9,
+    kFECamPlace_CharacterModify = 10,
+    kFECamPlace_VenueSelect = 11,
+};
+
 // Base of the cameras: the field of view and the near and far planes. Size 0xB0 (29 slots; slot 28 is new).
 class cFE3DCamera : public cFE3DThing {
 public:
@@ -200,7 +265,7 @@ public:
     // Descriptive name: moves the camera for the choice of an outfit, or back.
     void moveForBody(int flag);
     // Descriptive name: moves the camera to one of the front end's places.
-    int goToPlace(int value);
+    int goToPlace(int value); // tFE3DCameraPlace
     void func_0026C090(char index);
     void func_0026C1A8(char index);
     void func_0026C2C0(char index); // doesn't read it, but its caller passes one

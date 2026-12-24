@@ -4,6 +4,47 @@
 #include "camera/camera.h"
 
 // The camera scripts. Descriptive file name.
+// The types of cue, named after what cBxCamera::updateScript does for them (descriptive). The others aren't clear.
+enum tCamCueType {
+    kCue_Camera = 0x0,
+    kCue_Blend = 0x1,
+    kCue_BlendValues = 0x2,
+    kCue_BlendValuesLongWay = 0x3,
+    kCue_Path = 0x4,
+    kCue_ChaseNear = 0x5,
+    kCue_ChaseFar = 0x6,
+    kCue_RandomScript = 0xA,
+    kCue_CallScript = 0xB,
+    kCue_Restart = 0xD,
+    kCue_StartScene = 0xE,
+    kCue_StopScene = 0xF,
+    kCue_Fade = 0x17,
+    kCue_StopAfterFinish = 0x1B,
+    kCue_Stop = 0x20,
+    kCue_Narrate = 0x21,
+    kCue_StopNarrator = 0x22,
+    kCue_ScriptByNumber = 0x25,
+    kCue_WaitForNarrator = 0x28,
+};
+
+// How a blend between two cameras speeds up and slows down (descriptive names).
+enum tCamEase {
+    kCamEase_None,
+    kCamEase_In,
+    kCamEase_InOut,
+    kCamEase_Out,
+};
+
+// Who plays an actor of a scene (descriptive names). From FirstCharacter on, the rider with that character.
+enum tCamActorKind {
+    kCamActor_Player1 = 0,
+    kCamActor_Player2 = 10,
+    kCamActor_BeforePlayer1 = 11,
+    kCamActor_AfterPlayer1 = 12,
+    kCamActor_OtherRider = 13,
+    kCamActor_FirstCharacter = 14,
+};
+
 // One thing a camera script does at its time (descriptive name): what it is depends on Type.
 struct tCamDirectorCue {
     /* 0x00 */ char Name[16];

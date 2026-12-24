@@ -14,7 +14,7 @@ void MIX_sethighpass(int voice, int cutoff)
 
     if (cutoff > 0) {
         if (psmv->phps == 0) {
-            psmv->phps = (HPFSTATE*)SNDMEMI_allocz(sizeof(HPFSTATE));
+            psmv->phps = static_cast<HPFSTATE*>(SNDMEMI_allocz(sizeof(HPFSTATE)));
             psmv->phps->sfn.restorefn = 0;
             psmv->phps->sfn.priority = 0x50;
             SFILTER_createHPFFIR8(psmv->phps);

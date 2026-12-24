@@ -19,6 +19,6 @@ INCLUDE_ASM("snd/mix/sinitut", SFILTER_unpackgetframemtf);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframemtf(void* pstate)
 {
-    return ((UNPACKMTFSTATE*)pstate)->curframe;
+    return static_cast<UNPACKMTFSTATE*>(pstate)->curframe;
 }
 #endif

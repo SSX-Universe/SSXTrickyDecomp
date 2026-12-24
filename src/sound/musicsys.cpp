@@ -291,8 +291,8 @@ void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown
     SYNCTASK_add(SND_update, 5, 100);
     REALabortfilename = "libs/pathxSND.c";
     REALabortlinenum = 381;
-    gpSndAbortHook = (tPathHook)REALabortmessage;
-    gpSndPrintHook = (tPathHook)printf;
+    gpSndAbortHook = reinterpret_cast<tPathHook>(REALabortmessage);
+    gpSndPrintHook = reinterpret_cast<tPathHook>(printf);
 }
 #endif
 

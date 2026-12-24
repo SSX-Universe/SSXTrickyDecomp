@@ -214,7 +214,7 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         *Next++ = (unsigned long)(unsigned int)((NumEntries + 1) | 0x50000000) << 32; // VIF DIRECT
         *Next++ = (unsigned long)NumEntries | (1UL << 15) | (1UL << 60); // GIF tag: last packet, one register
         *Next++ = 0xE; // that register is A+D: a value and the register's number
-        *chain++ = (unsigned long)(unsigned int)gGSPacketCall << 32 | 0x50000000; // DMA call
+        *chain++ = static_cast<unsigned long>(reinterpret_cast<unsigned int>(gGSPacketCall)) << 32 | 0x50000000; // DMA call
         *chain++ = 0;
         break;
     case 1:
