@@ -1623,7 +1623,7 @@ cTexFlipNode::cTexFlipNode(const int bucket, cBxReplayFrame* data) : cController
 INCLUDE_ASM("object/railmannode", update__12cTexFlipNode);
 #ifdef SKIP_ASM
 // Shows the next texture each time the timer passes 1. An even flip steps forwards or backwards, or picks a random
-// texture. The other two types take turns: a texture stays for a random time, the next one for a sixth of a second.
+// texture. The other two types take turns: a texture stays for a random time, the next one for six frames.
 void cTexFlipNode::update()
 {
     if (ScriptDelay > 0) {

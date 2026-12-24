@@ -43,6 +43,13 @@ int libc__strncmp(const char* a, const char* b, int length);
         packet = p + 7; \
     }
 
+// How much of a shader's setup goes to VU1 (descriptive names).
+enum tVu1Setup {
+    kVu1Setup_Program,      // all of it: the program, its constants and the view
+    kVu1Setup_View,         // the program is there already: only the view, and the microprogram
+    kVu1Setup_Microprogram, // only the call of the microprogram
+};
+
 // Descriptive name: a DMA tag with an address, alone in its quadword.
 #define ADD_DMA_TAG(packet, tag) \
     { \
@@ -1738,7 +1745,7 @@ void cPS2DrawStateMan::WriteDrawState(unsigned long*& packet)
     p[1] = 0;
     p[2] = VIF_CODES(0, VIF_FLUSHE);
     packet = p + 3;
-    WriteVu1ProgramSetup(state.Shader, 0, reinterpret_cast<int>(state.ShaderPacket), packet);
+    WriteVu1ProgramSetup(state.Shader, kVu1Setup_Program, reinterpret_cast<int>(state.ShaderPacket), packet);
     cGSPacket list;
     list.NumEntries = 0;
     list.Start = packet;
@@ -1770,18 +1777,18 @@ void cPS2DrawStateMan::SetupDrawState(tDrawStateNode* node, int viewState, int w
             Current.Shader = node->State.Shader;
             CurrentViewState = viewState;
             Current.ShaderPacket = node->State.ShaderPacket;
-            WriteVu1ProgramSetup(Current.Shader, 0, reinterpret_cast<int>(Current.ShaderPacket), packet);
+            WriteVu1ProgramSetup(Current.Shader, kVu1Setup_Program, reinterpret_cast<int>(Current.ShaderPacket), packet);
         } else if (viewState != CurrentViewState) {
             Current.Shader = node->State.Shader;
             CurrentViewState = viewState;
             Current.ShaderPacket = node->State.ShaderPacket;
-            WriteVu1ProgramSetup(Current.Shader, 1, reinterpret_cast<int>(Current.ShaderPacket), packet);
+            WriteVu1ProgramSetup(Current.Shader, kVu1Setup_View, reinterpret_cast<int>(Current.ShaderPacket), packet);
         }
         if (Current.ShaderPacket != node->State.ShaderPacket) {
             Current.Shader = node->State.Shader;
             Current.ShaderPacket = node->State.ShaderPacket;
             CurrentViewState = viewState;
-            WriteVu1ProgramSetup(Current.Shader, 2, reinterpret_cast<int>(Current.ShaderPacket), packet);
+            WriteVu1ProgramSetup(Current.Shader, kVu1Setup_Microprogram, reinterpret_cast<int>(Current.ShaderPacket), packet);
         }
     }
     cGSPacket list;
@@ -2041,9 +2048,78 @@ static inline void addVectors(unsigned long*& packet, const void* vectors, int c
     (p)[(first) + 10] = constants[26]; \
     (p)[(first) + 11] = constants[27]
 
+// Descriptive name. The view's matrix and guard band for a program that is there already.
+#define ADD_VIEW_CONSTANTS(packet) \
+    { \
+        unsigned long* p = packet; \
+        *p++ = DMA_CNT(7); \
+        p[0] = 0; \
+        p[1] = 0; \
+        p[2] = VIF_CODES(0, VIF_UNPACK(6, 0)); \
+        SET_VIEW_CONSTANTS(p, 3); \
+        packet = p + 15; \
+    }
+
+// Descriptive name: a patch shader's program, its constants, and its table of that many quadwords.
+#define ADD_PATCH_PROGRAM(packet, program, quadwords, table) \
+    { \
+        unsigned long* p = packet; \
+        *p++ = DMA_TAG(DMA_CALL(0), program); \
+        p[0] = 0; \
+        p[1] = DMA_CNT(12); \
+        p[2] = 0; \
+        p[3] = 0; \
+        p[4] = VIF_CODES(0, VIF_UNPACK(11 + (quadwords), 0)); \
+        SET_VIEW_CONSTANTS(p, 5); \
+        int* scale = reinterpret_cast<int*>(&p[17]); \
+        scale[0] = 128; \
+        scale[1] = 128; \
+        scale[2] = 128; \
+        scale[3] = 128; \
+        p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_0, SCE_GIF_PACKED, 3); \
+        p[20] = GIF_ST_RGBAQ_XYZF; \
+        p[21] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3); \
+        p[22] = GIF_ST_RGBAQ_XYZF; \
+        p[23] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3); \
+        p[24] = GIF_ST_RGBAQ_XYZF; \
+        p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_1, SCE_GIF_PACKED, 3); \
+        p[26] = GIF_ST_RGBAQ_XYZF; \
+        packet = p + 27; \
+        cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan()); \
+        ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(quadwords), bezier->Tables[table])); \
+    }
+
+// Descriptive name: the clip matrix, the screen's scale and offset, and the size of a particle at distance 1.
+#define ADD_PARTICLE_CONSTANTS(packet) \
+    { \
+        addVectors(packet, &view.WorldClip, 4); \
+        t4Vector scale = view.ScreenScale; \
+        scale.z() *= 0.0625f; \
+        addVectors(packet, &scale, 1); \
+        t4Vector offset = view.ScreenOffset; \
+        offset.z() *= 0.0625f; \
+        addVectors(packet, &offset, 1); \
+        t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f); \
+        addVectors(packet, &projection, 1); \
+    }
+
+// Descriptive name. Turns the view's world matrix over and adds its first three rows.
+#define ADD_WORLD_ROTATION(packet) \
+    { \
+        view.World.transpose(); \
+        t4Matrix world = view.World; \
+        unsigned long* q = packet; \
+        *q++ = reinterpret_cast<const unsigned long*>(&world)[0]; \
+        q[0] = reinterpret_cast<const unsigned long*>(&world)[1]; \
+        q[1] = reinterpret_cast<const unsigned long*>(&world)[2]; \
+        q[2] = reinterpret_cast<const unsigned long*>(&world)[3]; \
+        q[3] = reinterpret_cast<const unsigned long*>(&world)[4]; \
+        q[4] = reinterpret_cast<const unsigned long*>(&world)[5]; \
+        packet = q + 5; \
+    }
+
 // Does not match yet, see doc/problematic_functions.md.
-// Adds what a patch shader needs to the packet. Stage 0 calls its VU1 program and sends the clip matrix with the
-// shader's constants, stage 1 sends the matrix again for another view, stage 2 only calls the microprogram (8 and 9).
+// Adds what a shader needs to the packet; how much of it, stage says (a tVu1Setup).
 void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprogram, unsigned long*& packet)
 {
     tDeferViewState& view = ViewStates[CurrentViewState];
@@ -2053,179 +2129,55 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         break;
     case SHADER_PATCH_4X4:
         switch (stage) {
-        case 0: {
-            unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader3Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(12);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(45, 0));
-            SET_VIEW_CONSTANTS(p, 5);
-            int* scale = reinterpret_cast<int*>(&p[17]);
-            scale[0] = 128;
-            scale[1] = 128;
-            scale[2] = 128;
-            scale[3] = 128;
-            p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[20] = GIF_ST_RGBAQ_XYZF;
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[24] = GIF_ST_RGBAQ_XYZF;
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
-            packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(34), bezier->Tables[PATCHLIST_4X4]));
+        case kVu1Setup_Program:
+            ADD_PATCH_PROGRAM(packet, gVu1Shader3Program, 34, PATCHLIST_4X4);
             break;
-        }
-        case 1: {
-            unsigned long* p = packet;
-            *p++ = DMA_CNT(7);
-            p[0] = 0;
-            p[1] = 0;
-            p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
-            packet = p + 15;
+        case kVu1Setup_View:
+            ADD_VIEW_CONSTANTS(packet);
             break;
-        }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_PATCH_6X6:
         switch (stage) {
-        case 0: {
-            unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader2Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(12);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(65, 0));
-            SET_VIEW_CONSTANTS(p, 5);
-            int* scale = reinterpret_cast<int*>(&p[17]);
-            scale[0] = 128;
-            scale[1] = 128;
-            scale[2] = 128;
-            scale[3] = 128;
-            p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[20] = GIF_ST_RGBAQ_XYZF;
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[24] = GIF_ST_RGBAQ_XYZF;
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
-            packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(54), bezier->Tables[PATCHLIST_6X6]));
+        case kVu1Setup_Program:
+            ADD_PATCH_PROGRAM(packet, gVu1Shader2Program, 54, PATCHLIST_6X6);
             break;
-        }
-        case 1: {
-            unsigned long* p = packet;
-            *p++ = DMA_CNT(7);
-            p[0] = 0;
-            p[1] = 0;
-            p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
-            packet = p + 15;
+        case kVu1Setup_View:
+            ADD_VIEW_CONSTANTS(packet);
             break;
-        }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_PATCH_8X8:
         switch (stage) {
-        case 0: {
-            unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader1Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(12);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(93, 0));
-            SET_VIEW_CONSTANTS(p, 5);
-            int* scale = reinterpret_cast<int*>(&p[17]);
-            scale[0] = 128;
-            scale[1] = 128;
-            scale[2] = 128;
-            scale[3] = 128;
-            p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[20] = GIF_ST_RGBAQ_XYZF;
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[24] = GIF_ST_RGBAQ_XYZF;
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
-            packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(82), bezier->Tables[PATCHLIST_8X8]));
+        case kVu1Setup_Program:
+            ADD_PATCH_PROGRAM(packet, gVu1Shader1Program, 82, PATCHLIST_8X8);
             break;
-        }
-        case 1: {
-            unsigned long* p = packet;
-            *p++ = DMA_CNT(7);
-            p[0] = 0;
-            p[1] = 0;
-            p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
-            packet = p + 15;
+        case kVu1Setup_View:
+            ADD_VIEW_CONSTANTS(packet);
             break;
-        }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_PATCH_MIXED:
         switch (stage) {
-        case 0: {
-            unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader4Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(12);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(65, 0));
-            SET_VIEW_CONSTANTS(p, 5);
-            int* scale = reinterpret_cast<int*>(&p[17]);
-            scale[0] = 128;
-            scale[1] = 128;
-            scale[2] = 128;
-            scale[3] = 128;
-            p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[20] = GIF_ST_RGBAQ_XYZF;
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[24] = GIF_ST_RGBAQ_XYZF;
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_1, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
-            packet = p + 27;
-            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(54), bezier->Tables[PATCHLIST_MIXED]));
+        case kVu1Setup_Program:
+            ADD_PATCH_PROGRAM(packet, gVu1Shader4Program, 54, PATCHLIST_MIXED);
             break;
-        }
-        case 1: {
-            unsigned long* p = packet;
-            *p++ = DMA_CNT(7);
-            p[0] = 0;
-            p[1] = 0;
-            p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
-            packet = p + 15;
+        case kVu1Setup_View:
+            ADD_VIEW_CONSTANTS(packet);
             break;
-        }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_MODEL:
         switch (stage) {
-        case 0: {
+        case kVu1Setup_Program: {
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader5Program);
             p[0] = 0;
@@ -2247,23 +2199,16 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             packet = p + 27;
             break;
         }
-        case 1: {
-            unsigned long* p = packet;
-            *p++ = DMA_CNT(7);
-            p[0] = 0;
-            p[1] = 0;
-            p[2] = VIF_CODES(0, VIF_UNPACK(6, 0));
-            SET_VIEW_CONSTANTS(p, 3);
-            packet = p + 15;
+        case kVu1Setup_View:
+            ADD_VIEW_CONSTANTS(packet);
             break;
-        }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_PARTICLES:
         switch (stage) {
-        case 0: {
+        case kVu1Setup_Program: {
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader6Program);
             p[0] = 0;
@@ -2272,42 +2217,26 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 5;
-            addVectors(packet, &view.WorldClip, 4);
-            t4Vector scale = view.ScreenScale;
-            scale.z() *= 0.0625f;
-            addVectors(packet, &scale, 1);
-            t4Vector offset = view.ScreenOffset;
-            offset.z() *= 0.0625f;
-            addVectors(packet, &offset, 1);
-            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
-            addVectors(packet, &projection, 1);
+            ADD_PARTICLE_CONSTANTS(packet);
             break;
         }
-        case 1: {
+        case kVu1Setup_View: {
             unsigned long* p = packet;
             *p++ = DMA_CNT(8);
             p[0] = 0;
             p[1] = 0;
             p[2] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 3;
-            addVectors(packet, &view.WorldClip, 4);
-            t4Vector scale = view.ScreenScale;
-            scale.z() *= 0.0625f;
-            addVectors(packet, &scale, 1);
-            t4Vector offset = view.ScreenOffset;
-            offset.z() *= 0.0625f;
-            addVectors(packet, &offset, 1);
-            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
-            addVectors(packet, &projection, 1);
+            ADD_PARTICLE_CONSTANTS(packet);
             break;
         }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_SNOW:
         switch (stage) {
-        case 0: {
+        case kVu1Setup_Program: {
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader7Program);
             p[0] = 0;
@@ -2316,42 +2245,26 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 5;
-            addVectors(packet, &view.WorldClip, 4);
-            t4Vector scale = view.ScreenScale;
-            scale.z() *= 0.0625f;
-            addVectors(packet, &scale, 1);
-            t4Vector offset = view.ScreenOffset;
-            offset.z() *= 0.0625f;
-            addVectors(packet, &offset, 1);
-            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
-            addVectors(packet, &projection, 1);
+            ADD_PARTICLE_CONSTANTS(packet);
             break;
         }
-        case 1: {
+        case kVu1Setup_View: {
             unsigned long* p = packet;
             *p++ = DMA_CNT(8);
             p[0] = 0;
             p[1] = 0;
             p[2] = VIF_CODES(0, VIF_UNPACK(7, 0));
             packet = p + 3;
-            addVectors(packet, &view.WorldClip, 4);
-            t4Vector scale = view.ScreenScale;
-            scale.z() *= 0.0625f;
-            addVectors(packet, &scale, 1);
-            t4Vector offset = view.ScreenOffset;
-            offset.z() *= 0.0625f;
-            addVectors(packet, &offset, 1);
-            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
-            addVectors(packet, &projection, 1);
+            ADD_PARTICLE_CONSTANTS(packet);
             break;
         }
-        case 2:
+        case kVu1Setup_Microprogram:
             break;
         }
         break;
     case SHADER_CHARACTER:
         switch (stage) {
-        case 0: {
+        case kVu1Setup_Program: {
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader8Program);
             p[0] = 0;
@@ -2377,22 +2290,13 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[31] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
             p[32] = GIF_ST_RGBAQ_XYZF;
             packet = p + 33;
-            view.World.transpose();
-            t4Matrix world = view.World;
-            unsigned long* q = packet;
-            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
-            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
-            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
-            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
-            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
-            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
-            packet = q + 5;
+            ADD_WORLD_ROTATION(packet);
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
-        case 1: {
+        case kVu1Setup_View: {
             unsigned long* p = packet;
             *p++ = DMA_CNT(7);
             p[0] = 0;
@@ -2406,22 +2310,13 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[19] = SCE_GIF_SET_TAG(0, 1, 1, STRIP_TEXTURE_1, SCE_GIF_PACKED, 3);
             p[20] = GIF_ST_RGBAQ_XYZF;
             packet = p + 21;
-            view.World.transpose();
-            t4Matrix world = view.World;
-            unsigned long* q = packet;
-            *q++ = reinterpret_cast<const unsigned long*>(&world)[0];
-            q[0] = reinterpret_cast<const unsigned long*>(&world)[1];
-            q[1] = reinterpret_cast<const unsigned long*>(&world)[2];
-            q[2] = reinterpret_cast<const unsigned long*>(&world)[3];
-            q[3] = reinterpret_cast<const unsigned long*>(&world)[4];
-            q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
-            packet = q + 5;
+            ADD_WORLD_ROTATION(packet);
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
-        case 2:
+        case kVu1Setup_Microprogram:
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
@@ -2430,7 +2325,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         break;
     case SHADER_CHARACTER_SHADOW:
         switch (stage) {
-        case 0: {
+        case kVu1Setup_Program: {
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader8Program);
             p[0] = 0;
@@ -2450,12 +2345,12 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             }
             break;
         }
-        case 1:
+        case kVu1Setup_View:
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
-        case 2:
+        case kVu1Setup_Microprogram:
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }

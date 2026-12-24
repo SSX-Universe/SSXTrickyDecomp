@@ -1046,14 +1046,12 @@ void cPS2GraphicsMan::InitNodeLists()
     ListCounts[0] = 0;
     ListCounts[1] = 0;
     ListCounts[2] = 0;
-    int i = 0;
-    do {
+    for (int i = 0; i < 64; i++) {
         Nodes[i].ListIndex = GRAPHICSLIST_NONE;
         Nodes[i].Object = 0;
         Nodes[i].LastFrame = 0;
         AddNode(&Nodes[i], GRAPHICSLIST_FREE);
-        i++;
-    } while (i < 64);
+    }
 }
 #endif
 
