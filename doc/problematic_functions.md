@@ -128,3 +128,31 @@ is still wrong. Other conversions stay plain casts. The counts by unit and by fu
 [evidence/float_to_int_f4.md](evidence/float_to_int_f4.md); to find the functions that use it, search `src/` for its name.
 | `onCreateScreen__21cFE3DStateCustomBoard` | `fe/fe3dstates_character` | 99.8% | Only the order of four spill slots. gcse numbers its registers in hash-bucket order, and the number of buckets follows the count of insns: ours has 419, where the address of `Unknown58` comes last and those of `Unknown68` and `Unknown78` wrap to the start. 415 or 423 (some eight insns fewer or more) would give retail's order. | `setText(id)` for the stat's name keeps `Unknown58` indexed (96.5 to 99.2%), `setPosition` for the positions (93.4 to 96.5%). No change: setters for `Unknown70` and the colours, forwarders for the scale and the alignment, the sum for `y` turned around. Worse: the group inside the loop or read each time, the two arrays set earlier or last, the menu or the scene without a local. `Unknown114` of the text line as a bool gave 99.2 to 99.8%. It matches with one more insn in each `new` (`block` set to 0 first), but that is a dead store, so it is not used; it also lowers CharacterSelect. No change: five other ways to write operator new, accessors for the board's name. No change: `setColour`, `setDrawLayer`, `setEntryAlignment`, the player as a char, the board as an int, `getMenu`. Worse: char counters, a local for the rider. It matches with the native 991111, most likely by coincidence (doc/evidence/game_compiler.md). With 991111b no change from any mix of `setSpacing`, `setEntryAlignment`, `setWidgetAlignment`, `getEntry` (three places), `getSelected` and the font in a local (256). |
 | `onCreateScreen__25cFE3DStateCharacterSelect` | `fe/fe3dstates_character` | 98.7% | Same size, only the first loop is left. There retail hoists only the high half of `gRiderRecords`; ours also hoists the low half (loop.c: 60 or 63 against 59 insns, so retail's loop had one or two more). | Settled: `setText(id)`, `riderRecord()`, `setPosition`, the real type of `UnknownE8` (retail does not reload `Unknown110` after storing it), the alignment before the draw order. No change: a reference to the rider's record, `Unknown124[i]` for the item, the scale after the constructor. 98.35% but 8 bytes longer: `Unknown84[i]` set first. Worse: no local for the character, `Unknown124[i]` set last, the other orders of the value's three calls. `Unknown114` of the text line as a bool settled the stat loop. The character as a char or a short gives 99.5%, but 8 bytes longer (its sign extension, two insns); getCharacterAt returning a char takes that away again, and the two insns with it. No change: accessors for the rider's name or record, other ways to write operator new. No change: helpers for the rider, the new item, the name or adding the item; one that sets the scale and the name is worse (98.5). No change: `setColour`, `setEntryAlignment`. Worse: `Unknown70` stored directly. |
+
+## The inline functions of src/math
+
+What the code of `src/math` has to keep, and where retail shows it.
+
+- Out-of-line copies. GCC keeps a real call to an inline function that is defined after its user. Retail has such copies of
+  `operator*(const t4Vector&, float)` in 34 units (the first at 0x102F50), of `scaled` (0x102F80), `t3vect::operator*`
+  (0x137140) and `t3vect::operator/` (0x137108), of `func_001108D0` (0x1108D0), `multiplyQuats` and `tquat::set`
+  (0x1230F0 and 0x1231C0) and `operator*(const t4Matrix&, const t4Vector&)` (0x178078, three units). So each of them stands
+  below what uses it. `tquat::tquat()` stands where it does because of the copies in ai/motion/wipeoutmotion
+  (0x110860-0x1108D0), which GCC writes in the reverse order.
+- `t4Vector::t4Vector()` comes after `tPose`: `cRigidBody`'s constructor (0x1537D0) calls it for `Pose` but has it in line for
+  its other vectors, and `setupBody` calls it for its `tPose`.
+- The vector operators `+`, `-`, `*`, `/`, `+=`, `-=` and `*=` have no "memory" clobber (SSX 3's have one): retail moves loads
+  and stores across them in `getMassProperties`, `cPS2GraphicsMan::DrawSprite` and `cMeshAnimNode::update`. `/=` puts its
+  quotient in vf5, `/` in vf4.
+- `t4vect`'s `x()` and `operator[]` return a float reference: a store through it can't alias a pointer, so GCC keeps the
+  vector's address in a register, as in `cPS2GraphicsMan::SetView`.
+- `tquat`'s imaginary parts are plain floats: stores through a `t3Vector`'s union keep later loads below them, and retail has
+  them above (`cSpinControl::loseFocus`).
+- `t4Matrix` copies its rows as quadwords through one register (`PushView`). Where retail loads the source pointer again for
+  every row (`getBoardPoints`), the caller copies the rows one by one.
+- `getMatrixPosition` goes through a local: `drawInstance` and `cBoarderSphereTree::Update` store the copy twice (`Update` is
+  at 91% with the row copied directly). `identity` is an inline function around `set`: 97% with `set` called directly.
+- `vu0micro.h` takes the matrix by address, as SSX 3 does. Only `vu0ProjectToScreen` can also name it as an "m" input: with
+  one, `vu0ProjectToClip` and the box clip don't reuse the register that the address came from, and `vu0CalcSortZ` swaps two
+  registers in `cPS2FogVolume::unknownSlot3`. That these sequences were inline asm in the original is a guess from their fixed
+  registers. The entry points differ from SSX 3's (its box clip is at 0x570, its triangle test at 0x6E0).

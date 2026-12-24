@@ -9,19 +9,23 @@
 #include "bx/bxutil.h"
 #include "cdvd_internal.h"
 #include "eeasm.h"
+#include "eeregs.h"
 #include "filesys_internal.h"
 #include "gamesock_libc.h"
 #include "realthread.h"
 #include "realtimer.h"
 
-// Descriptive name: The end of the marked memory before the heap.
+// The memory that markFreeMemory marked, before the heap and after it. Descriptive names.
 static unsigned int* gPreHeapEnd;
-// Descriptive name: The start of the marked memory before the heap.
 static unsigned int* gPreHeapStart;
-// Descriptive name: The start of the marked memory after the heap.
 static unsigned int* gPostHeapStart;
-// Descriptive name: The end of the marked memory after the heap.
 static unsigned int* gPostHeapEnd;
+
+#ifdef SKIP_ASM
+// What unused memory is filled with. Descriptive names.
+#define MARK_UNUSED 0xDEAFC0ED // before the heap and below the stack
+#define MARK_HEAP 0xDEAFC0DE
+#endif
 
 INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
@@ -32,8 +36,7 @@ INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
     c(save[i]), c(save[i + 1]), c(save[i + 2]), c(save[i + 3]), c(save[i + 4]), c(save[i + 5]), c(save[i + 6]),     \
         c(save[i + 7])
 
-// The interrupt handler that the execution manager installs: calls arg with the cause, keeping the FPU registers (the
-// form is the SSX 3 decomp's; see doc/evidence/handwritten_asm.tsv for the hand-written part).
+// The interrupt handler that the execution manager installs: calls arg with the cause, keeping the FPU registers.
 int callWithFpuSaved(int cause, void* arg, void* addr)
 {
     int save[32];
@@ -95,7 +98,7 @@ void cPS2ExecutionMan::init()
 
     SemaParam sema;
     memset(&sema, 0, sizeof(sema));
-    sema.maxCount = 0x400;
+    sema.maxCount = 1024;
     TimerSema = CreateSema(&sema);
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
@@ -111,9 +114,10 @@ void cPS2ExecutionMan::init()
     TimerThreadId = CreateThread(&thread);
     StartThread(TimerThreadId, this);
 
-    DisableIntc(3);
-    IntcHandlerId = AddIntcHandler2(3, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(_timerFunction)));
-    EnableIntc(3);
+    DisableIntc(INTC_VBLANK_END);
+    IntcHandlerId = AddIntcHandler2(INTC_VBLANK_END, callWithFpuSaved, 0,
+                                    reinterpret_cast<void*>(reinterpret_cast<unsigned int>(_timerFunction)));
+    EnableIntc(INTC_VBLANK_END);
 }
 #endif
 
@@ -121,9 +125,9 @@ INCLUDE_ASM("bx/ps2main", purge__16cPS2ExecutionMan);
 #ifdef SKIP_ASM
 void cPS2ExecutionMan::purge()
 {
-    DisableIntc(3);
-    RemoveIntcHandler(3, IntcHandlerId);
-    EnableIntc(3);
+    DisableIntc(INTC_VBLANK_END);
+    RemoveIntcHandler(INTC_VBLANK_END, IntcHandlerId);
+    EnableIntc(INTC_VBLANK_END);
     TerminateThread(TimerThreadId);
     DeleteThread(TimerThreadId);
     DeleteSema(TimerSema);
@@ -175,7 +179,6 @@ void cPS2ExecutionMan::wakeup()
 
 INCLUDE_ASM("bx/ps2main", markFreeMemory__FPUiT0T0);
 #ifdef SKIP_ASM
-// Fills the space before the heap and the stack below this frame with a marker, for reportUsedMemory to measure.
 void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase)
 {
     unsigned int here[4];
@@ -184,17 +187,16 @@ void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsign
     gPostHeapStart = stackBase;
     gPostHeapEnd = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned int>(here) | 0xFFFF);
     for (unsigned int* p = preHeapStart; p < preHeapEnd; p++) {
-        *p = 0xDEAFC0ED;
+        *p = MARK_UNUSED;
     }
     for (unsigned int* q = stackBase; q < here - 0x100; q++) {
-        *q = 0xDEAFC0ED;
+        *q = MARK_UNUSED;
     }
 }
 #endif
 
 INCLUDE_ASM("bx/ps2main", reportUsedMemory__Fv);
 #ifdef SKIP_ASM
-// Reports how much of both was used.
 void reportUsedMemory()
 {
     if (!gPreHeapEnd) {
@@ -202,13 +204,13 @@ void reportUsedMemory()
     }
     unsigned int* p = gPreHeapEnd - 1;
     for (; p >= gPreHeapStart; p--) {
-        if (*p != 0xDEAFC0ED) {
+        if (*p != MARK_UNUSED) {
             break;
         }
     }
     debug_printf("Pre heap space used: %d\n", p - gPreHeapStart);
     p = gPostHeapStart;
-    while (*p == 0xDEAFC0ED) {
+    while (*p == MARK_UNUSED) {
         p++;
     }
     debug_printf("Post heap space used: %d\n", gPostHeapEnd - p);
@@ -221,7 +223,7 @@ void bxInit()
 {
     sceSifInitRpc(0);
     sceCdInit(0);
-    sceCdMmode(2);
+    sceCdMmode(CD_MEDIA_DVD);
     debug_printf("Rebooting IOP: IOPRP224.IMG\n");
     while (!ps2sdk__sceSifRebootIop("cdrom0:\\DATA\\MODULES\\IOPRP224.IMG;1")) {
     }
@@ -230,7 +232,7 @@ void bxInit()
     debug_printf("Done rebooting IOP.\n");
     sceSifInitRpc(0);
     sceCdInit(0);
-    sceCdMmode(2);
+    sceCdMmode(CD_MEDIA_DVD);
     sceFsReset();
     debug_printf("Loading SIO2MAN.IRX\n");
     while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\SIO2MAN.IRX;1", 0, 0) < 0) {
@@ -250,8 +252,8 @@ void bxInit()
     debug_printf("Loading MCSERV.IRX\n");
     while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\MCSERV.IRX;1", 0, 0) < 0) {
     }
-    func_002F10C8();
-    func_002E7078(0);
+    sceMcInit();
+    scePadInit(0);
 
     sceCdCLOCK clock;
     sceCdReadClock(&clock);
@@ -268,20 +270,20 @@ void bxInit()
     // The heap starts 0x800 bytes above where malloc's own begins.
     void* mallocHeap = libc__malloc(0x400);
     libc__free(mallocHeap);
-    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 0x3F) & -0x40) + 0x800;
+    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 63) & -64) + 0x800;
     int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
     int heapEnd = heapStart + heapSize;
     debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
     for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
-        *p = 0xDEAFC0DE;
+        *p = MARK_HEAP;
     }
     MEM_initadr(reinterpret_cast<void*>(heapStart), heapSize);
     markFreeMemory(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
                   reinterpret_cast<unsigned int*>(heapEnd));
-    REAL__inittimer(0x3C);
-    cdoptions.MediaMode = 2;
-    FILESYS_init(0x30, 0x1F4, 0x20);
-    ASYNCFILE_init(0x10, 0);
+    REAL__inittimer(60);
+    cdoptions.MediaMode = CD_MEDIA_DVD;
+    FILESYS_init(48, 500, 32);
+    ASYNCFILE_init(16, 0);
     FILESYS_setcurrentpath("cd:");
 }
 #endif

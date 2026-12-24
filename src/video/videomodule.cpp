@@ -45,7 +45,7 @@ INCLUDE_ASM("video/videomodule", unknownSlot2__12cVideoModule);
 #ifdef SKIP_ASM
 int cVideoModule::unknownSlot2()
 {
-    if (Player && !Player->unknownSlot4()) {
+    if (Player && !Player->isFinished()) {
         return 0;
     }
     Unknown04 = 0;
@@ -57,7 +57,7 @@ INCLUDE_ASM("video/videomodule", gainFocus__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::gainFocus()
 {
-    Player->unknownSlot1(Unknown0C, Unknown10C);
+    Player->play(Unknown0C, Unknown10C);
     Unknown04 = 1;
 }
 #endif
@@ -69,8 +69,8 @@ INCLUDE_ASM("video/videomodule", unknownSlot5__12cVideoModule);
 void cVideoModule::unknownSlot5()
 {
     gpBXAudio->UpdateAudio(0, 0.02f);
-    if (!Player->unknownSlot4()) {
-        Player->unknownSlot2();
+    if (!Player->isFinished()) {
+        Player->readInput();
         return;
     }
     if (Unknown110 == 1) {
@@ -109,7 +109,7 @@ int cVideoModule::unknownSlot6()
     if (!cAppMan::TheAppMan->GraphicsMan->IsRenderReady()) {
         return 0;
     }
-    Player->unknownSlot3(-1);
+    Player->showNextPicture(-1);
     cAppMan::TheAppMan->GraphicsMan->DrawFrame();
     return 1;
 }

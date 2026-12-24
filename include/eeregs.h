@@ -48,10 +48,12 @@
 #define VIF1_STALLED 0x400 // by an interrupt bit in a VIF code
 #define GS_CSR_FIFO 0xC000
 #define GS_CSR_FIFO_EMPTY 0x4000
+#define GS_CSR_FIELD 0x2000 // the odd field is being shown
 #define GS_CSR_VSINT 8
 
 // An interrupt cause and a DMA channel, for their handlers.
 #define INTC_VBLANK_START 2
+#define INTC_VBLANK_END 3
 #define INTC_VIF1 5
 #define DMAC_VIF1 1
 

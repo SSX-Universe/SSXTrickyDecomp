@@ -15,7 +15,8 @@ struct tMemBlock {
         /* 0x4 */ tMemBlock* Next;
         /* 0x4 */ const char* Name;
     };
-    /* 0x8 */ int Unknown08; // the allocation's last two arguments (SSX 3's PSP build has a file and a line)
+    // MemPool_Alloc's last two arguments, always 0 (a file and a line in SSX 3's PSP version).
+    /* 0x8 */ int Unknown08;
     /* 0xC */ int Unknown0C;
 };
 
@@ -36,12 +37,12 @@ struct tBlockPoolDesc {
 // The fixed-size block allocator (SSX 3's cBlockMan; both allocate their memory as "BlockManMem"). Size 0x10.
 class cBlockMan : public tMemPool {
 public:
-    cBlockMan(); // 0x23D148
+    cBlockMan();
     // Rounds a size up to a multiple of 16 (SSX 3's name and spelling; the alignment is a member there).
     static int allignSize(int size) { return (size + 15) / 16 * 16; }
     void init(int numPools, const tBlockPoolDesc* descs);
-    // Descriptive name: Frees every group of blocks.
-    void purge(); // frees the memory
+    // Descriptive name: frees the memory of all groups.
+    void purge();
 
     /* 0x8 */ tBlockGroup* Groups;
     /* 0xC */ int NumGroups;

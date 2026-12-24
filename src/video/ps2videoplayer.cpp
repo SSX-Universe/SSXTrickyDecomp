@@ -3,9 +3,12 @@
 #include "gamedelete.h"
 #include "video/videoplayer.h"
 #include "bx/appman.h"
+#include "eeregs.h"
 #include "filesys.h"
 #include "filesys_state.h"
 #include "input/padcache.h"
+#include "memclass.h"
+#include "realfile.h"
 #include "realmem.h"
 #include "realthread.h"
 #include "render/ps2graphicsman.h"
@@ -13,69 +16,60 @@
 #include "synctask.h"
 #include "videoplayer_callees.h"
 
-// Plays an MPEG film with its sound (the class name is from its type information). Size 0xC0.
+// Descriptive names, all of them.
+enum {
+    kColumnWidth = 16, // a picture is drawn in columns of this width
+    kMaxMacroblocks = 1280, // of 16 by 16 pixels, in the largest picture
+    kMpegBufferSize = 0x168800,
+    kStreamBufferSize = 0x100000,
+    kMaxInputs = 10, // that are read at a time
+};
+
+// Plays an MPEG film with its sound (RTTI name). Size 0xC0. The members' names are descriptive.
 class cPS2VideoPlayer : public cVideoPlayer {
 public:
     cPS2VideoPlayer();
     virtual ~cPS2VideoPlayer();
-    virtual void unknownSlot1(const char* name, int value);
-    virtual void unknownSlot2();
-    virtual void unknownSlot3(int value);
-    virtual int unknownSlot4();
-    virtual int unknownSlot5();
+    virtual void play(const char* name, int canSkip);
+    virtual void readInput();
+    virtual void showNextPicture(int);
+    virtual int isFinished();
+    virtual int wasSkipped();
 
-    // Descriptive name: Throws away what a stream still holds.
+    // Descriptive name: throws away what a stream still holds.
     void drainStream(int stream);
     // Descriptive name: draws a decoded picture in columns of 16 pixels.
     void drawPicture(tMpeg* mpeg, unsigned char* picture);
-    // Descriptive name: Gives the decoder the next chunk of the stream.
+    // Descriptive name: gives the decoder the next chunk of the film.
     int supplyData(tMpeg* mpeg, void* data);
-    // Descriptive name: Destroys the streams and the decoder and frees the buffers.
+    // Descriptive name: destroys the streams and the decoder and frees the buffers.
     void shutDown();
 
-    /* 0x04 */ int Unknown04; // the display mode to go back to
-    // Descriptive name: Set when a button is pressed to skip the film.
+    /* 0x04 */ int OldDisplayMode; // the display mode to go back to
     /* 0x08 */ int Skipped; // the player pressed a button to skip the film
-    // Descriptive name: Whether the film may be skipped.
     /* 0x0C */ int CanSkip; // the film can be skipped
-    // Descriptive name: Set once the player's work is over.
-    /* 0x10 */ int Finished; // finished
-    // Descriptive name: Set once the last picture has been shown.
+    /* 0x10 */ int Finished; // the film is over and its memory is free again
     /* 0x14 */ int LastPictureShown; // the last picture has been shown
-    // Descriptive name: The screen's width.
-    /* 0x18 */ int ScreenWidth; // the screen's width
-    // Descriptive name: The screen's height.
-    /* 0x1C */ int ScreenHeight; // the screen's height
-    // Descriptive name: The buffer tagged "Copy Buffer" that is uploaded in strips.
-    /* 0x20 */ unsigned char* CopyBuffer; // "Copy Buffer"
-    // Descriptive name: The buffer tagged "rgbbuff" that sceMpegGetPicture decodes into.
-    /* 0x24 */ unsigned char* PictureBuffer; // "rgbbuff"
-    // Descriptive name: The work buffer tagged "mpegbuff" for sceMpegCreate.
-    /* 0x28 */ void* MpegBuffer; // "mpegbuff"
-    // Descriptive name: The buffer tagged "streambuff" for STREAM_create.
-    /* 0x2C */ void* StreamBuffer; // "streambuff"
-    // Descriptive name: The buffer tagged "audiobuff" for the sound stream.
-    /* 0x30 */ void* AudioBuffer; // "audiobuff"
-    // Descriptive name: The handle STREAM_taphandle gives for the sound in the stream.
-    /* 0x34 */ int AudioTap; // the handle of the sound in the stream
-    // Descriptive name: The film's stream from STREAM_create.
-    /* 0x38 */ int Stream; // the stream
-    // Descriptive name: The request STREAM_queuefile gives for the film's file.
+    /* 0x18 */ int ScreenWidth;
+    /* 0x1C */ int ScreenHeight;
+    /* 0x20 */ unsigned char* CopyBuffer; // one column of the picture, without its alpha
+    /* 0x24 */ unsigned char* PictureBuffer; // the decoded picture
+    /* 0x28 */ void* MpegBuffer; // the decoder's work memory
+    /* 0x2C */ void* StreamBuffer; // what Stream has read of the film
+    /* 0x30 */ void* AudioBuffer; // the sound stream's memory
+    /* 0x34 */ int AudioTap; // the handle of the sound in Stream
+    /* 0x38 */ int Stream; // the film's stream
     /* 0x3C */ int FileRequest; // the request for the film's file
-    /* 0x40 */ SNDPLAYOPTS Unknown40;
-    /* 0x58 */ SNDREQUESTSTATUS Unknown58;
-    /* 0x68 */ tMpeg Unknown68;
-    // Descriptive name: The sound stream from SNDSTRM_createtap.
+    /* 0x40 */ SNDPLAYOPTS PlayOptions; // of the sound
+    /* 0x58 */ SNDREQUESTSTATUS AudioStatus; // of AudioRequest
+    /* 0x68 */ tMpeg Mpeg; // the decoder
     /* 0xB0 */ int AudioStream; // the sound stream
-    // Descriptive name: The sound stream's request, negative without sound.
     /* 0xB4 */ int AudioRequest; // the sound stream's request, negative without sound
-    // Descriptive name: The buffer tagged "chunkbuff" as allocated.
-    /* 0xB8 */ void* ChunkBuffer; // "chunkbuff"
-    // Descriptive name: The same chunk buffer through its uncached address.
-    /* 0xBC */ char* ChunkBufferUncached; // the same without the cache
+    /* 0xB8 */ void* ChunkBuffer; // the chunk that the decoder reads
+    /* 0xBC */ char* ChunkBufferUncached; // the same memory, written past the cache
 };
 
-// Descriptive name: Passes the MPEG library's request for data on to the player.
+// Descriptive name: the MPEG library asks for more data through this.
 int supplyDataCallback(tMpeg* mpeg, void* data, void* player);
 #endif
 
@@ -94,10 +88,10 @@ cPS2VideoPlayer::cPS2VideoPlayer()
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = false;
-    Unknown04 = graphics->GetDisplayMode();
+    OldDisplayMode = graphics->GetDisplayMode();
     ScreenWidth = 512;
     ScreenHeight = 448;
-    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", 0x5400, 0x80, 0, 0));
+    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", kColumnWidth * 448 * 3, 128, 0, 0));
     int mode = graphics->GetDisplayMode(ScreenWidth, ScreenHeight, 24, 24);
     graphics->SetDisplayMode(mode);
     graphics->MinFlipWait = 1;
@@ -112,14 +106,13 @@ cPS2VideoPlayer::~cPS2VideoPlayer()
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = true;
-    graphics->SetDisplayMode(Unknown04);
+    graphics->SetDisplayMode(OldDisplayMode);
     graphics->MinFlipWait = 1;
 }
 #endif
 
 INCLUDE_ASM("video/ps2videoplayer", drainStream__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
-// Throws away what a stream has buffered.
 void cPS2VideoPlayer::drainStream(int stream)
 {
     unsigned char* chunk = STREAM_get(stream);
@@ -132,7 +125,6 @@ void cPS2VideoPlayer::drainStream(int stream)
 
 INCLUDE_ASM("video/ps2videoplayer", drawPicture__15cPS2VideoPlayerP5tMpegPUc);
 #ifdef SKIP_ASM
-// 85.1%, see doc/problematic_functions.md
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
 void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 {
@@ -176,7 +168,6 @@ void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 
 INCLUDE_ASM("video/ps2videoplayer", supplyDataCallback__FP5tMpegPvT1);
 #ifdef SKIP_ASM
-// The MPEG library asks for more data through this.
 int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
 {
     return static_cast<cPS2VideoPlayer*>(player)->supplyData(mpeg, data);
@@ -195,9 +186,9 @@ int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
     int size;
     int i;
     if (chunk) {
-        int length = reinterpret_cast<int*>(chunk)[1] - 8;
+        int length = reinterpret_cast<STREAMCHUNKHDR*>(chunk)->size - sizeof(STREAMCHUNKHDR);
         size = (length + 15) & ~15;
-        MEM_copy(ChunkBufferUncached, chunk + 8, length);
+        MEM_copy(ChunkBufferUncached, chunk + sizeof(STREAMCHUNKHDR), length);
         for (i = length; i < size + 16; i += 4) {
             *reinterpret_cast<int*>(ChunkBufferUncached + i) = 0;
         }
@@ -205,66 +196,66 @@ int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
     } else {
         size = 16;
         for (i = 0; i < 16; i += 4) {
-            *reinterpret_cast<int*>(ChunkBufferUncached + i) = 0xB7010000;
+            *reinterpret_cast<int*>(ChunkBufferUncached + i) = MPEG_SEQUENCE_END;
         }
     }
-    func_002EA158(mpeg, ChunkBuffer, size);
+    sceMpegAddBs(mpeg, ChunkBuffer, size);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("video/ps2videoplayer", unknownSlot1__15cPS2VideoPlayerPCci);
+INCLUDE_ASM("video/ps2videoplayer", play__15cPS2VideoPlayerPCci);
 #ifdef SKIP_ASM
-// Plays a film to its end.
-void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
+// Plays a film to its end, or the fallback if there is no such file.
+void cPS2VideoPlayer::play(const char* name, int canSkip)
 {
     char fallback[128];
     Skipped = 0;
-    CanSkip = value;
+    CanSkip = canSkip;
     Finished = 0;
     LastPictureShown = 0;
     if (!FILE_exists(name)) {
         __builtin_strcpy(fallback, "data/video/eabig.mpc");
         name = fallback;
     }
-    MpegBuffer = REAL__MEM_alloc("mpegbuff", 0x168800, 0);
-    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", 0x140000, 0x40));
-    StreamBuffer = REAL__MEM_alloc("streambuff", 0x100000, 0);
-    ChunkBuffer = REAL__MEM_alloc("chunkbuff", 0x32000, 0x40);
+    MpegBuffer = REAL__MEM_alloc("mpegbuff", kMpegBufferSize, 0);
+    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", kMaxMacroblocks * 16 * 16 * 4, MEMF_CLASSALIGN));
+    StreamBuffer = REAL__MEM_alloc("streambuff", kStreamBufferSize, 0);
+    ChunkBuffer = REAL__MEM_alloc("chunkbuff", 0x32000, MEMF_CLASSALIGN);
     ChunkBufferUncached = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(ChunkBuffer) & 0x0FFFFFFF) | 0x30000000);
-    Stream = STREAM_create(2, 2, 2, StreamBuffer, 0x100000);
+    Stream = STREAM_create(2, 2, 2, StreamBuffer, kStreamBufferSize);
     AudioTap = STREAM_taphandle(Stream, 2);
-    STREAM_setfilter(Stream, 1, 0xFFFF, 0x4353, 2);
+    STREAM_setfilter(Stream, 1, 0xFFFF, 0x4353, 2); // the chunks of the sound: their ids start with "SC"
     FileRequest = STREAM_queuefile(Stream, name, 0, 0);
-    func_002E9E70();
-    sceMpegCreate(&Unknown68, MpegBuffer, 0x168800);
-    func_002EA370(&Unknown68, 1, supplyDataCallback, this);
+    sceMpegInit();
+    sceMpegCreate(&Mpeg, MpegBuffer, kMpegBufferSize);
+    sceMpegAddCallback(&Mpeg, MPEG_CB_NODATA, supplyDataCallback, this);
     while (STREAM_gettable(Stream) < 0x64000 && STREAM_state(Stream) == STREAM_READING) {
         SYNCTASK_run(0);
     }
-    SNDplaysetdef(&Unknown40);
+    SNDplaysetdef(&PlayOptions);
     int size = SNDSTRM_overheadtap(1, 30);
     AudioBuffer = REAL__MEM_alloc("audiobuff", size, mb_default);
-    AudioStream = SNDSTRM_createtap(AudioTap, &Unknown40, 1, 30, AudioBuffer, size);
+    AudioStream = SNDSTRM_createtap(AudioTap, &PlayOptions, 1, 30, AudioBuffer, size);
     if (!STREAM_gettable(AudioTap)) {
         AudioRequest = -1;
     } else {
         AudioRequest = SNDSTRM_queuerequestid(AudioStream, 0, FileRequest);
     }
     while (!Finished) {
-        unknownSlot2();
+        readInput();
         SYNCTASK_run(0);
-        unknownSlot3(-1);
+        showNextPicture(-1);
     }
 }
 #endif
 
-INCLUDE_ASM("video/ps2videoplayer", unknownSlot3__15cPS2VideoPlayeri);
+INCLUDE_ASM("video/ps2videoplayer", showNextPicture__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
 // Shows the next picture, or finishes once the pictures and the sound are over.
-void cPS2VideoPlayer::unknownSlot3(int value)
+void cPS2VideoPlayer::showNextPicture(int)
 {
-    if (!LastPictureShown && func_002EA2A8(&Unknown68)) {
+    if (!LastPictureShown && sceMpegIsEnd(&Mpeg)) {
         LastPictureShown = 1;
     }
     if (Skipped || LastPictureShown) {
@@ -273,9 +264,9 @@ void cPS2VideoPlayer::unknownSlot3(int value)
                 Finished = 1;
             } else if (AudioRequest >= 0) {
                 SNDSYS_entercritical();
-                SNDSTRM_requeststatus(AudioRequest, &Unknown58);
+                SNDSTRM_requeststatus(AudioRequest, &AudioStatus);
                 SNDSYS_leavecritical();
-                if (Unknown58.state == 3) {
+                if (AudioStatus.state == REQUESTSTATE_FINISHED) {
                     Finished = 1;
                 } else if (AudioRequest < 0) {
                     drainStream(AudioTap);
@@ -287,12 +278,12 @@ void cPS2VideoPlayer::unknownSlot3(int value)
         }
         return;
     }
-    sceMpegGetPicture(&Unknown68, PictureBuffer, 0x500);
+    sceMpegGetPicture(&Mpeg, PictureBuffer, kMaxMacroblocks);
     if (AudioRequest < 0) {
         drainStream(AudioTap);
     }
-    drawPicture(&Unknown68, PictureBuffer);
-    while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
+    drawPicture(&Mpeg, PictureBuffer);
+    while (*GS_CSR & GS_CSR_FIELD) {
         SYNCTASK_run(0);
     }
     static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->PageFlip(true);
@@ -306,7 +297,7 @@ void cPS2VideoPlayer::shutDown()
 {
     SNDSTRM_destroy(AudioStream);
     STREAM_destroy(Stream);
-    func_002EA150(&Unknown68);
+    sceMpegDelete(&Mpeg);
     REAL__MEM_free(AudioBuffer);
     REAL__MEM_free(ChunkBuffer);
     REAL__MEM_free(StreamBuffer);
@@ -315,21 +306,21 @@ void cPS2VideoPlayer::shutDown()
 }
 #endif
 
-INCLUDE_ASM("video/ps2videoplayer", unknownSlot2__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", readInput__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
-// Reads up to ten waiting inputs of the pads; the buttons 13 and 100 skip the film.
-void cPS2VideoPlayer::unknownSlot2()
+// Reads the waiting inputs of the pads: START and X skip the film.
+void cPS2VideoPlayer::readInput()
 {
     int count = 0;
     while (cAppMan::TheAppMan->Pads->GetInputs()) {
         if (CanSkip) {
-            if (cAppMan::TheAppMan->Pads->GetPad(0)->Key == 13 || cAppMan::TheAppMan->Pads->GetPad(0)->Key == 100
-                || cAppMan::TheAppMan->Pads->GetPad(1)->Key == 13 || cAppMan::TheAppMan->Pads->GetPad(1)->Key == 100) {
+            if (cAppMan::TheAppMan->Pads->GetPad(0)->Key == KEY_ENTER || cAppMan::TheAppMan->Pads->GetPad(0)->Key == 'd'
+                || cAppMan::TheAppMan->Pads->GetPad(1)->Key == KEY_ENTER || cAppMan::TheAppMan->Pads->GetPad(1)->Key == 'd') {
                 Skipped = 1;
             }
         }
         count++;
-        if (count >= 10) {
+        if (count >= kMaxInputs) {
             cAppMan::TheAppMan->Pads->flush();
             break;
         }
@@ -337,17 +328,17 @@ void cPS2VideoPlayer::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("video/ps2videoplayer", unknownSlot4__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", isFinished__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
-int cPS2VideoPlayer::unknownSlot4()
+int cPS2VideoPlayer::isFinished()
 {
     return Finished;
 }
 #endif
 
-INCLUDE_ASM("video/ps2videoplayer", unknownSlot5__15cPS2VideoPlayer);
+INCLUDE_ASM("video/ps2videoplayer", wasSkipped__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
-int cPS2VideoPlayer::unknownSlot5()
+int cPS2VideoPlayer::wasSkipped()
 {
     return Skipped;
 }
