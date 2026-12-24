@@ -407,6 +407,10 @@ render/fogman =__ti10cFogVolume 0x003BBC20
 render/fogman =__ti11cGameModule 0x003BBB58
 render/fogman =__ti11cLoadModule 0x003BBB60
 render/fogman =__ti13cPS2FogVolume 0x0040BA28
+render/ps2bezierman .bss 0x003D0F10
+render/ps2bezierman =__ti10cBezierMan 0x003BBBE0
+render/ps2bezierman =__ti10cErrorMenu 0x0040AC88
+render/ps2bezierman =__ti13cPS2BezierMan 0x0040BA98
 sound/bankmanager =__ti12cBankManager 0x0040BB68
 sound/bankmanager =__ti13cSoundManager 0x003BBB50
 sound/bankmonitor =__ti12cBankMonitor 0x0040BB78
