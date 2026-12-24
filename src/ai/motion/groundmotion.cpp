@@ -23,7 +23,7 @@ INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotioni);
 void cGroundMotion::gainFocus(int previous)
 {
     RailslideMode = kRSM_None;
-    Unknown08 = 0.0f;
+    ChatterTime = 0.0f;
     gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
@@ -53,8 +53,7 @@ float cGroundMotion::getSnowForce(const tSurfData* surface, float depth, float d
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the smaller of the two, taken to be a min helper of the original. With the comparison written in
-// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional); by value, one load takes another register.
+// Descriptive name: the smaller of the two. Needed for the match of getBoostForce, by reference too.
 static inline float least(const float& a, const float& b)
 {
     return !(a < b) ? b : a;
@@ -263,7 +262,7 @@ void cGroundMotion::resolve()
         }
         float turn = speed * 2.0029847e-05f * speed * time;
         float rate = 1.0f < turn ? 1.0f : turn;
-        float across = EA::Math::fAbs(Velocity * Unknown2B0) / speed;
+        float across = EA::Math::fAbs(Velocity * DownHill) / speed;
         float headSpeed = speed / 555.55554f;
         headSpeed = 1.0f < headSpeed ? 1.0f : headSpeed;
         float head = headSpeed * (0.5f - across) * 40.0f;
@@ -282,9 +281,9 @@ void cGroundMotion::resolve()
         rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
         rotateOrientation(GroundNormal, rate);
     }
-    Unknown470.sphMask = kGroundSphereMask;
+    SphereTree.sphMask = kGroundSphereMask;
     int hit = checkTerrainCollision();
-    Unknown470.sphMask = 0xFFFFFFFF;
+    SphereTree.sphMask = 0xFFFFFFFF;
     int onGround = updateGround();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
@@ -298,7 +297,7 @@ void cGroundMotion::resolve()
         }
     }
     if (!hit && (!onGround || surface->AirHeight < SnowOffset)) {
-        func_00128470();
+        leaveGround();
         return;
     }
     bool safe = SurfaceType != 6 && SurfaceType != 0xA;
@@ -334,11 +333,11 @@ void cGroundMotion::resolve()
         chatter = 1.0f;
     }
     float amount = chatter * shake;
-    Unknown08 += amount * 2.65f;
-    if (Unknown08 >= 2.0f * EA::Math::kPi) {
-        Unknown08 -= 2.0f * EA::Math::kPi;
+    ChatterTime += amount * 2.65f;
+    if (ChatterTime >= 2.0f * EA::Math::kPi) {
+        ChatterTime -= 2.0f * EA::Math::kPi;
     }
-    ChatterMag = amount * 7.5f * fCos(Unknown08);
+    ChatterMag = amount * 7.5f * fCos(ChatterTime);
     checkRailBoardCollisions();
     checkObjectCollisions();
 }

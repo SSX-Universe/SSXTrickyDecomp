@@ -15,6 +15,20 @@ struct tARGB;
 struct tCharModel;
 
 // One of the skeletons the rider's animations move. All the names of this class and the next are descriptive.
+// The joints of a rider's skeleton that the code asks for by number. Descriptive names, from what is done with each; which
+// side of the body 0 and 1 are isn't known.
+enum tRiderJoint {
+    kRiderJoint_Head = 4,
+    kRiderJoint_Elbow0 = 6,
+    kRiderJoint_Wrist0 = 7,
+    kRiderJoint_Hand0 = 8,
+    kRiderJoint_Elbow1 = 10,
+    kRiderJoint_Wrist1 = 11,
+    kRiderJoint_Hand1 = 12,
+    kRiderJoint_Foot0 = 15,
+    kRiderJoint_Foot1 = 18
+};
+
 class cBoarderSkeleton {
 public:
     cBoarderSkeleton() : Scale(1.0f), PartId(-1), FirstMaskBit(0) {}

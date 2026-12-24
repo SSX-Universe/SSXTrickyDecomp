@@ -155,16 +155,19 @@ public:
 
     // Descriptive name: clears which rider each computer rider is paired with.
     void clearTargets(cAI& ai);
-    void func_00113BF0(cAI& ai);
+    // Descriptive name: stops the replay behind the results and has OnUpdate ride the same race again.
+    void restartSameRace(cAI& ai);
     // Descriptive name: stops the replay behind the results and starts the event again from its first heat.
     void restart(cAI& ai);
-    void func_00113CE8(cAI& ai);
+    // Descriptive name: stops the replay behind the results and has OnUpdate show it with its menu.
+    void watchReplay(cAI& ai);
     // Descriptive name: stops the replay behind the results and goes to the next heat, or ends the event.
     void goOn(cAI& ai);
 
-    /* 0x4 */ tEndRaceStep Unknown04; // the step of the sequence
-    /* 0x8 */ tRaceLoadModeId Unknown08; // the camera animations to play first and second
-    /* 0xC */ tRaceLoadModeId Unknown0C;
+    // Descriptive names.
+    /* 0x4 */ tEndRaceStep Step;
+    /* 0x8 */ tRaceLoadModeId FirstScene; // with a rival, kRaceLoadMode_None if no rival went far enough
+    /* 0xC */ tRaceLoadModeId SecondScene; // of the player who has won or lost
 };
 
 class cReplayEndRaceHandler : public cAIStateHandler {

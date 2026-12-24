@@ -345,24 +345,24 @@ int cScriptNode::runCommand()
         gpBXAudio->WorldSound(Instance, command->Args[0].Integer);
         break;
     case kScript_ResetRider:
-        Rider->Unknown304 = 1;
+        Rider->IsResetFree = 1;
         Rider->resetToPath(101.460693f);
         break;
     case kScript_TrickMultiplier:
         Rider->flagEventTrickMultiplier(command->Args[0].Real);
         break;
     case kScript_BoostPowerUp:
-        Rider->func_0011E958(command->Args[0].Real);
+        Rider->addShowoffBoost(command->Args[0].Real);
         break;
     case kScript_TimeBonus:
         Rider->flagEventTimeBonus(command->Args[0].Real);
         break;
     case kScript_SpeedBoost:
-        Rider->limitSpeedBoost(command->Args[0].Real);
+        Rider->extendSpeedBoost(command->Args[0].Real);
         PlaySpeedBoost(gpBXAudio, Rider);
         break;
-    case 18:
-        Rider->func_0011E930(command->Args[0].Real);
+    case kScript_TrickBoost:
+        Rider->extendTrickBoost(command->Args[0].Real);
         func_00234308(gpBXAudio, Rider);
         break;
     case kScript_RunScript:

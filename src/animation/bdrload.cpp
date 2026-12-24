@@ -35,9 +35,9 @@ INCLUDE_ASM("animation/bdrload", createTextures__8cBdrLoadP8cBoarderi);
 #ifdef SKIP_ASM
 void cBdrLoad::createTextures(cBoarder* rider, int hasShadow)
 {
-    rider->Unknown4838.createTextures();
+    rider->Textures.createTextures();
     if (hasShadow) {
-        rider->Unknown5AE0->Unknown008->LockShadowTexture();
+        rider->Handler->Shadow->LockShadowTexture();
     }
 }
 #endif
@@ -67,7 +67,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
     }
     cBoarder* rider = slot->Boarder;
     tRosterEntry* entry = rider->Entry;
-    cBoarderTextures* textures = &rider->Unknown4838;
+    cBoarderTextures* textures = &rider->Textures;
     if (slot->Flags.hasRiderModels()) {
         rider->initAnimation();
         cMdfArchive body;
@@ -140,7 +140,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                 }
             }
             if (slot->Flags.Lods & 1 << LOD_SHADOW) {
-                rider->Unknown5AE0->Unknown008->LockShadowTexture();
+                rider->Handler->Shadow->LockShadowTexture();
             }
         } else {
             for (int i = 0; i < 5; i++) {
@@ -497,7 +497,7 @@ void cAsyncBdrLoad::finishLoad(int index)
     }
     if (rider->Model.isLoaded()) {
         if (slot->Flags.hasRiderModels()) {
-            rider->func_00116A18(!slot->Flags.KeepsAnimation);
+            rider->dropModel(!slot->Flags.KeepsAnimation);
         } else if (slot->Flags.hasBoardModel()) {
             resetBoards(&rider->Model);
         }
