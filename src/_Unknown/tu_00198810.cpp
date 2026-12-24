@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
 #pragma implementation "tu_00198810.h"
 // ai/ai.h isn't included: retail's name strings of this unit have none of the rider's motions, controls and states.
 #include "_Unknown/tu_00198810.h"
@@ -759,40 +760,8 @@ INCLUDE_ASM("_Unknown/tu_00198810", __tf15cAnimObjectNode);
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE68);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE90__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0019AE90(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AED0__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete[]).
-void func_0019AED0(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7F0);
 

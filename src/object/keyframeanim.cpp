@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "math/eamath.h"
 #include "object/objunknown346488.h"
 #include "bx/bxobjnode.h"
@@ -230,22 +231,6 @@ INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
 INCLUDE_ASM("object/keyframeanim", __tf10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", func_001CBAF8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001CBAF8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("object/keyframeanim", D_00391BA0);
 
