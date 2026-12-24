@@ -418,7 +418,7 @@ static inline SNDGLOBALSTATE* getSndGlobals()
     return &sndgs;
 }
 
-extern SNDPACKETCHAN* sndpps[]; // the packet players' channels
+extern SNDPACKETCHAN* sndpps[32]; // the packet players' channels, one for each stream
 extern int lasthandle;              // the count in the high bytes of the last handle given out
 extern short sndvoicereserved[];          // the channels SNDVOICEI_alloc has picked so far
 extern unsigned char sndcents[];  // the fractional semitone steps iSNDdetunetolinear scales by
