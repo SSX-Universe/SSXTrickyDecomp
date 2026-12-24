@@ -20,7 +20,7 @@ INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
 tCrowdFileList::tCrowdFileList()
 {
     mNumEventData = 0;
-    for (int i = 4; i >= 0; i--) {
+    for (int i = kCROWDSYS_MAXVARIATIONS_PER_CATEGORY - 1; i >= 0; i--) {
         mpData[i] = 0;
     }
 }
@@ -38,7 +38,7 @@ INCLUDE_ASM("sound/crowdsys", Load__14tCrowdFileListPCci);
 #ifdef SKIP_ASM
 bool tCrowdFileList::Load(const char* name, int memFlags)
 {
-    if (mNumEventData < 5) {
+    if (mNumEventData < kCROWDSYS_MAXVARIATIONS_PER_CATEGORY) {
         char* data = static_cast<char*>(FILE_loadz(name, memFlags));
         mpData[mNumEventData] = data;
         if (data) {
@@ -82,16 +82,16 @@ tCrowdInstance::tCrowdInstance()
     mNumCrowdAmbience = 0;
     mVolume = 0;
     mVolControl = 0;
-    mState = 0;
+    mState = CROWD_ANTICIPATE_OFF;
     mSwellTime = 0.0f;
     mLevel = 0;
-    mAmbientCheerIntensity = 3;
-    for (int i = 0; i < 15; i++) {
+    mAmbientCheerIntensity = keCrowdIntensity_Num;
+    for (int i = 0; i < MAX_CROWD_OBJECTS; i++) {
         mCrowdObjectsInfo[i].pCrowdObjectPos = 0;
         mCrowdObjectsInfo[i].mVolume = 0;
         mCrowdObjectsInfo[i].pInfo = 0;
     }
-    for (int j = 0; j < 3; j++) {
+    for (int j = 0; j < MAX_CROWD_AMBIENCES; j++) {
         mCrowdAmbientInfo[j].mIndex = j;
         mCrowdAmbientInfo[j].sampleID = -1;
         mCrowdAmbientInfo[j].handle = -1;
@@ -120,11 +120,11 @@ void tCrowdInstance::Update()
     int k = 0;
     int bonus = 0;
     t4Vector mean(0.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector entryPos[3];
-    int entryMax[3];
-    int entrySum[3];
+    t4Vector entryPos[MAX_CROWD_AMBIENCES];
+    int entryMax[MAX_CROWD_AMBIENCES];
+    int entrySum[MAX_CROWD_AMBIENCES];
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MAX_CROWD_AMBIENCES; i++) {
         entryPos[i].x() = 0.0f;
         entryPos[i].y() = 0.0f;
         entryPos[i].z() = 0.0f;
@@ -141,7 +141,7 @@ void tCrowdInstance::Update()
         if (slot->pCrowdObjectPos != 0) {
             break;
         }
-    } while (k < 15);
+    } while (k < MAX_CROWD_OBJECTS);
     mean = *slot->pCrowdObjectPos;
     int best = slot->mVolume;
     entryPos[entry->mIndex] = mean;
@@ -154,7 +154,7 @@ void tCrowdInstance::Update()
             if (slot->pCrowdObjectPos != 0) {
                 break;
             }
-        } while (k < 15);
+        } while (k < MAX_CROWD_OBJECTS);
         float weight = static_cast<float>(slot->mVolume) / static_cast<float>(best + slot->mVolume);
         mean.x() += (slot->pCrowdObjectPos->x() - mean.x()) * weight;
         mean.y() += (slot->pCrowdObjectPos->y() - mean.y()) * weight;
@@ -199,7 +199,7 @@ void tCrowdInstance::Update()
             }
         }
     } else {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < MAX_CROWD_AMBIENCES; i++) {
             entry = &mCrowdAmbientInfo[i];
             if (entry->numObjects != 0 && entry->handle >= 0) {
                 entry->mPosition = entryPos[entry->mIndex];
@@ -221,14 +221,14 @@ void tCrowdInstance::Update()
             }
         }
     }
-    int pitch = 0x1000;
+    int pitch = 0x1000; // 1.0, as the volume
     int volume = 0x1000;
-    if (mState != 0) {
+    if (mState != CROWD_ANTICIPATE_OFF) {
         int level = gpCrowdSys->GetCrowdTrickLevel(mViewPort, &pitch, &volume);
         if (level == 1 || level == 2) {
             mLevel = level;
         }
-        if (mState == 1 && level != 3) {
+        if (mState == CROWD_ANTICIPATE_WAITING && level != keCrowdIntensity_Num) {
             StopSwell();
             char* data = gpCrowdSys->CrowdData[level].mAnticipate.GetRandom();
             if (data) {
@@ -240,7 +240,7 @@ void tCrowdInstance::Update()
                 gpCrowdSys->OPTS_Viewport(mViewPort);
                 mHandle = gpCrowdSys->MIDI_Play();
                 if (mHandle >= 0) {
-                    mState = 2;
+                    mState = CROWD_ANTICIPATE_PLAYING;
                 }
             }
         }
@@ -252,7 +252,7 @@ void tCrowdInstance::Update()
             mLevel = 0;
         } else {
             int cheerVolume = best;
-            if (mState == 2) {
+            if (mState == CROWD_ANTICIPATE_PLAYING) {
                 voice->PitchUpdate(pitch);
                 cheerVolume = best * volume >> 12;
             }
@@ -280,12 +280,12 @@ INCLUDE_ASM("sound/crowdsys", AddSound__14tCrowdInstanceR12cSndPlayOptsi);
 int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 {
     int index;
-    if (mNumCrowdObjects >= 15 || !opts.mPosition[opts.mInst]) {
+    if (mNumCrowdObjects >= MAX_CROWD_OBJECTS || !opts.mPosition[opts.mInst]) {
         return -1;
     }
     tCrowdSlot* slot = 0;
     int i;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < MAX_CROWD_OBJECTS; i++) {
         if (!slot && !mCrowdObjectsInfo[i].pCrowdObjectPos) {
             slot = &mCrowdObjectsInfo[i];
             index = i;
@@ -294,7 +294,7 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
     mNumCrowdObjects++;
     slot->pCrowdObjectPos = static_cast<const t4Vector*>(opts.mPosition[opts.mInst]);
     slot->mVolume = opts.mBaseVol[opts.mInst];
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MAX_CROWD_AMBIENCES; i++) {
         if (mCrowdAmbientInfo[i].sampleID == sound) {
             slot->pInfo = &mCrowdAmbientInfo[i];
             mCrowdAmbientInfo[i].numObjects++;
@@ -307,7 +307,7 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
         mPosition = *slot->pCrowdObjectPos;
     }
     if (!slot->pInfo) {
-        i = 0;
+        i = 0; // a for loop here doesn't match
         do {
             if (mCrowdAmbientInfo[i].numObjects == 0) {
                 mCrowdAmbientInfo[i].sampleID = sound;
@@ -317,7 +317,7 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
                 break;
             }
             i++;
-        } while (i < 3);
+        } while (i < MAX_CROWD_AMBIENCES);
         slot->pInfo->mPosition = *slot->pCrowdObjectPos;
         gpCrowdSys->SFX_Begin(mBank, sound);
         gpCrowdSys->OPTS_Position(&slot->pInfo->mPosition);
@@ -362,8 +362,8 @@ void tCrowdInstance::StopSlot(int slot, float fadeTime)
                     gpCrowdSys->BANKMONITOR_StopHandle(mHandle, fadeTime, MONITOR_MIDI);
                 }
                 mHandle = -1;
-                if (mState == 2) {
-                    mState = 1;
+                if (mState == CROWD_ANTICIPATE_PLAYING) {
+                    mState = CROWD_ANTICIPATE_WAITING;
                 }
             }
             mVolume = 0;
@@ -377,7 +377,7 @@ INCLUDE_ASM("sound/crowdsys", StopAll__14tCrowdInstancef);
 #ifdef SKIP_ASM
 void tCrowdInstance::StopAll(float fadeTime)
 {
-    for (int i = 0; i < 15; i++) {
+    for (int i = 0; i < MAX_CROWD_OBJECTS; i++) {
         if (mCrowdObjectsInfo[i].pCrowdObjectPos) {
             StopSlot(i, fadeTime);
         }
@@ -400,7 +400,7 @@ void tCrowdInstance::PlayTrick(int intensity)
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);
-            gpCrowdSys->OPTS_ExternalVol(1);
+            gpCrowdSys->OPTS_ExternalVol(true);
             gpCrowdSys->OPTS_Viewport(mViewPort);
             mHandle = gpCrowdSys->MIDI_Play();
             mLevel = intensity + 1;
@@ -424,7 +424,7 @@ void tCrowdInstance::PlayFall(int intensity)
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);
-            gpCrowdSys->OPTS_ExternalVol(1);
+            gpCrowdSys->OPTS_ExternalVol(true);
             gpCrowdSys->OPTS_Viewport(mViewPort);
             mHandle = gpCrowdSys->MIDI_Play();
             mLevel = ~intensity;
@@ -437,8 +437,8 @@ INCLUDE_ASM("sound/crowdsys", StartAnticipate__14tCrowdInstance);
 #ifdef SKIP_ASM
 void tCrowdInstance::StartAnticipate()
 {
-    if (mState == 0) {
-        mState = 1;
+    if (mState == CROWD_ANTICIPATE_OFF) {
+        mState = CROWD_ANTICIPATE_WAITING;
     }
 }
 #endif
@@ -447,10 +447,10 @@ INCLUDE_ASM("sound/crowdsys", StopAnticipate__14tCrowdInstance);
 #ifdef SKIP_ASM
 void tCrowdInstance::StopAnticipate()
 {
-    if (mState == 2) {
+    if (mState == CROWD_ANTICIPATE_PLAYING) {
         StopSwell();
     }
-    mState = 0;
+    mState = CROWD_ANTICIPATE_OFF;
 }
 #endif
 
@@ -461,7 +461,7 @@ void tCrowdInstance::StopSwell()
     if (mSwellTime > 0.25f) {
         mSwellTime = 0.25f;
     }
-    mState = 0;
+    mState = CROWD_ANTICIPATE_OFF;
     if (mHandle >= 0) {
         gpCrowdSys->BANKMONITOR_StopHandle(mHandle, 0.0f, MONITOR_MIDI);
         mHandle = -1;
@@ -532,7 +532,7 @@ void cCrowdSys::CROWD_Init(const char* configName, const char* level, int numIns
     int i;
     mNumInstances = numInstances;
     mpCrowdInstances = new ("CrowdInstances", 0) tCrowdInstance[numInstances];
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < keCrowdIntensity_Num; i++) {
         CrowdData[i].mAttack = 0.0f;
         CrowdData[i].mDecay = 0.0f;
         CrowdData[i].mMaxBend = 0.0f;
@@ -565,7 +565,7 @@ void cCrowdSys::CROWD_Free()
         mpCrowdInstances = 0;
         mNumInstances = 0;
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < keCrowdIntensity_Num; i++) {
         CrowdData[i].mAttack = 0.0f;
         CrowdData[i].mDecay = 0.0f;
         CrowdData[i].mMaxBend = 0.0f;
@@ -580,11 +580,11 @@ INCLUDE_ASM("sound/crowdsys", CROWD_ReadSection__9cCrowdSysR10FileParser);
 #ifdef SKIP_ASM
 void cCrowdSys::CROWD_ReadSection(FileParser& file)
 {
-    char value[0x200];
+    char value[512];
     while (!file.IsEOF()) {
         char* key = file.GetName();
-        for (int i = 0; i < 3; i++) {
-            char name[0x200];
+        for (int i = 0; i < keCrowdIntensity_Num; i++) {
+            char name[512];
             sprintf(name, "TRICK%d", i + 1);
             if (stricmp_(key, name) == 0) {
                 file.AssignString(key, value);
