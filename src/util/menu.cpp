@@ -2150,15 +2150,6 @@ INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
 INCLUDE_ASM("util/menu", func_0018E818__14cUnknown337FE8ffff);
 
 INCLUDE_ASM("util/menu", func_0018E830__14cUnknown337FE8fff);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_0018E830(float r, float g, float b)
-{
-    Colour.A = 1.0f;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 INCLUDE_RODATA("util/menu", D_0038A070);
 

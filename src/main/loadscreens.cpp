@@ -1,9 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "loadscreens.h"
+#include "gamedelete.h"
 #include "main/memcard.h"
+#include "render/unknown337fe8.h"
 #include "main/loadscreens.h"
 #include "main/startscreensingle.h"
+#include "main/loadmodules.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayman.h"
@@ -13,7 +15,6 @@
 #include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "input/padcache.h"
-#include "render/unknown337fe8.h"
 #endif
 
 INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
@@ -374,7 +375,9 @@ INCLUDE_ASM("main/loadscreens", createStartScreen__Fv);
 // 84.4%, see doc/problematic_functions.md
 cStartScreenSingle* createStartScreen()
 {
-    return new ("cStartScreenSingle", 0) cStartScreenSingle;
+    cStartScreenSingle* screen = new ("cStartScreenSingle", 0) cStartScreenSingle;
+    screen->Unknown3CA4 = 0;
+    return screen;
 }
 #endif
 
@@ -388,13 +391,6 @@ void cStartScreen::func_001843A0()
 INCLUDE_ASM("main/loadscreens", _GLOBAL_$I$Init__12cStartScreen);
 
 INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
-#ifdef SKIP_ASM
-void func_001843E0(void* record, float a, float b, int arg, float c, float d)
-{
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
-}
-#endif
 
 INCLUDE_ASM("main/loadscreens", unknownSlot3__12cStartScreen);
 
@@ -409,58 +405,12 @@ INCLUDE_ASM("main/loadscreens", func_001844A0);
 INCLUDE_ASM("main/loadscreens", func_001844C8);
 
 INCLUDE_ASM("main/loadscreens", func_00184508__FPvi);
-#ifdef SKIP_ASM
-// The deleting destructor of an object that has nothing else to destroy.
-void func_00184508(void* object, int flags)
-{
-    if (flags & 1) {
-        operator delete(object);
-    }
-}
-#endif
 
 INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_00184528(const tRGB& colour)
-{
-    setColour(colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("main/loadscreens", func_00184538__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_00184538(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("main/loadscreens", func_00184578__Fv);
-#ifdef SKIP_ASM
-void func_00184578()
-{
-}
-#endif
 
 INCLUDE_ASM("main/loadscreens", func_00184580__FP5tARGBfff);
-#ifdef SKIP_ASM
-// Sets a colour with an alpha of 1.
-void func_00184580(tARGB* colour, float r, float g, float b)
-{
-    colour->A = 1.0f;
-    colour->R = r;
-    colour->G = g;
-    colour->B = b;
-}
-#endif
 

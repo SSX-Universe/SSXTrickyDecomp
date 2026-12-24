@@ -1247,21 +1247,11 @@ INCLUDE_ASM("main/game", func_00181FB0);
 
 INCLUDE_RODATA("main/game", _vt$11cLoadModule);
 
-INCLUDE_RODATA("main/game", D_00386F80);
+INCLUDE_RODATA("main/game", _vt$11cGameModule);
 
 INCLUDE_ASM("main/game", __tf10cGameState);
 
 INCLUDE_ASM("main/game", setColour__14cUnknown337FE8fff);
-#ifdef SKIP_ASM
-// Sets the colour, with an alpha of 1.
-void cUnknown337FE8::setColour(float r, float g, float b)
-{
-    Colour.A = 1.0f;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif
 
 INCLUDE_ASM("main/game", onShow__11cLoadModule);
 
