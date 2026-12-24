@@ -789,11 +789,6 @@ INCLUDE_RODATA("ai/computer", D_0036A9C0);
 INCLUDE_ASM("ai/computer", __tf9cComputer);
 
 INCLUDE_ASM("ai/computer", _$_9cComputer);
-#ifdef SKIP_ASM
-cComputer::~cComputer()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/computer", func_0013A758);
 

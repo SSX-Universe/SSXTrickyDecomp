@@ -3,7 +3,6 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-#pragma implementation "tu_00154688.h"
 #include "_Unknown/tu_00154688.h"
 #include "ai/ai.h"
 #include "ai/player.h"
@@ -291,11 +290,6 @@ void func_00155040(void* record, float a, float b, int arg, float c, float d)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", _$_14cGameTrickInfo);
-#ifdef SKIP_ASM
-cGameTrickInfo::~cGameTrickInfo()
-{
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00154688", D_0036FA80);
 
@@ -309,57 +303,19 @@ INCLUDE_RODATA("_Unknown/tu_00154688", _vt$10cTrickInfo);
 
 INCLUDE_ASM("_Unknown/tu_00154688", __tf14cGameTrickInfo);
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001550C0__14cGameTrickInfoi);
-#ifdef SKIP_ASM
-void cGameTrickInfo::func_001550C0(int value)
-{
-    Unknown04 = value;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550C0__10cTrickInfoi);
 
 INCLUDE_ASM("_Unknown/tu_00154688", draw__10cTrickInfoP6cInputff);
-#ifdef SKIP_ASM
-void cTrickInfo::draw(cInput* input, float x, float y)
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", getWidth__10cTrickInfoP6cInput);
-#ifdef SKIP_ASM
-float cTrickInfo::getWidth(cInput* input)
-{
-    return 0.0f;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", drawIcon__10cTrickInfoPfif);
-#ifdef SKIP_ASM
-void cTrickInfo::drawIcon(float* x, int index, float y)
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001550E8__10cTrickInfo);
-#ifdef SKIP_ASM
-void cTrickInfo::func_001550E8()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", setFont__10cTrickInfoP5cFont);
-#ifdef SKIP_ASM
-void cTrickInfo::setFont(cFont* font)
-{
-    Font = font;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", _$_10cTrickInfo);
-#ifdef SKIP_ASM
-cTrickInfo::~cTrickInfo()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", __10cTrickInfo);
 

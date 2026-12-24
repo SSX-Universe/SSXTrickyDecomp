@@ -76,7 +76,6 @@ class cComputer : public cBoarderHandler, public cComputerState {
 public:
     typedef void (cComputer::*Handler)(tComputerInput*);
     cComputer(const int bucket);
-    virtual ~cComputer();
     float calcTurn(const t4vect& target);
     void Init();
     virtual void initAlways();
