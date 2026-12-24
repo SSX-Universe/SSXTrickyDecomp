@@ -50,12 +50,12 @@ _Unknown/tu_001864F8	video/videomodule	descriptive	cVideoModule
 _Unknown/tu_00186BB0	util/debugmenu	descriptive	cDebugMenu and the menus it opens
 _Unknown/tu_00196128	ui/textblock	descriptive	cTextBlock
 _Unknown/tu_00196990	path/eventpath	descriptive	cEventPath
-_Unknown/tu_00196B18	path/pathempty1	descriptive	a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left
-_Unknown/tu_00196BE8	path/pathempty2	descriptive	as path/pathempty1
-_Unknown/tu_00196C50	path/pathempty3	descriptive	as path/pathempty1
-_Unknown/tu_00196CB8	path/pathempty4	descriptive	as path/pathempty1
-_Unknown/tu_00196D88	path/pathempty5	descriptive	as path/pathempty1
-_Unknown/tu_00196E58	path/pathempty6	descriptive	as path/pathempty1
+_Unknown/tu_00196B18	path/patheditor1	descriptive	probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" in doc/name_sources.md); only the static initialiser of a header's colours is left
+_Unknown/tu_00196BE8	path/patheditor2	descriptive	as path/patheditor1
+_Unknown/tu_00196C50	path/patheditor3	descriptive	as path/patheditor1
+_Unknown/tu_00196CB8	path/patheditor4	descriptive	as path/patheditor1
+_Unknown/tu_00196D88	path/patheditor5	descriptive	as path/patheditor1
+_Unknown/tu_00196E58	path/patheditor6	descriptive	as path/patheditor1
 _Unknown/tu_00198810	object/animobject	real	SSX 3 object/animobject; cAnimObjectNode
 _Unknown/tu_0019B0D0	render/2drender	real	SSX 3 render/2drender: c2DRender has the same drawing functions
 _Unknown/tu_0019C788	render/fontload	descriptive	constructs, loads and frees a cFont; perhaps part of render/font

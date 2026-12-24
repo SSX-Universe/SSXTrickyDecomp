@@ -722,12 +722,12 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00186BB0` | `src/util/debugmenu` | descriptive | cDebugMenu and the menus it opens |
 | `tu_00196128` | `src/ui/textblock` | descriptive | cTextBlock |
 | `tu_00196990` | `src/path/eventpath` | descriptive | cEventPath |
-| `tu_00196B18` | `src/path/pathempty1` | descriptive | a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left |
-| `tu_00196BE8` | `src/path/pathempty2` | descriptive | as path/pathempty1 |
-| `tu_00196C50` | `src/path/pathempty3` | descriptive | as path/pathempty1 |
-| `tu_00196CB8` | `src/path/pathempty4` | descriptive | as path/pathempty1 |
-| `tu_00196D88` | `src/path/pathempty5` | descriptive | as path/pathempty1 |
-| `tu_00196E58` | `src/path/pathempty6` | descriptive | as path/pathempty1 |
+| `tu_00196B18` | `src/path/patheditor1` | descriptive | probably the path editor, which the release leaves out; which of its files isn't known (fits and doubts: "The path editor's files" below); only the static initialiser of a header's colours is left |
+| `tu_00196BE8` | `src/path/patheditor2` | descriptive | as path/patheditor1 |
+| `tu_00196C50` | `src/path/patheditor3` | descriptive | as path/patheditor1 |
+| `tu_00196CB8` | `src/path/patheditor4` | descriptive | as path/patheditor1 |
+| `tu_00196D88` | `src/path/patheditor5` | descriptive | as path/patheditor1 |
+| `tu_00196E58` | `src/path/patheditor6` | descriptive | as path/patheditor1 |
 | `tu_00198810` | `src/object/animobject` | real | SSX 3 object/animobject; cAnimObjectNode |
 | `tu_0019B0D0` | `src/render/2drender` | real | SSX 3 render/2drender: c2DRender has the same drawing functions |
 | `tu_0019C788` | `src/render/fontload` | descriptive | constructs, loads and frees a cFont; perhaps part of render/font |
@@ -811,3 +811,29 @@ three are used by `cBoarderRender::updateLights`. `Unknown58` and `Unknown7C` ar
 - `tInstanceRecord`, `tParticleInstanceRecord`, `tLightRecord`, `tSplineRecord` and `cSplineSegment` are SSX 3's names;
   the records hold the same members in the same order.
 - `cCourseRefMan`, `tPS2TGroupEntry`, `tCourseHashTable` and `tCourseObjectKind` are descriptive names.
+
+## The path editor's files: `path/patheditor1` to `path/patheditor6` (2026-12-24)
+
+Six files between `path/eventpath` and `path/basepath` have no code, only static initialisers and the type names of their headers. They
+are probably the path editor, which the release leaves out. The names and their numbers are ours (the link order).
+
+What speaks for it: the debug build of SSX On Tour (PSP, 2005, the same code base as SSX 3) has a path editor in seven files of its path
+folder, `path/patheditcursor`, `event`, `menu`, `node`, `record`, `shape` and `start`. Its line tables name the file of every function,
+so what each file needs is known.
+
+| File | Its headers here | Best fit | What the functions of 2005 use |
+|---|---|---|---|
+| 1 | the camera first, the rider | `patheditcursor` | reads and sets the camera's position |
+| 2 | only `bx/appman` (by its place) | `patheditevent` | little beyond the path and the input |
+| 3 | the AI's states, `camera/camanimation` | `patheditmenu` | weak: nothing in the menus explains camanimation |
+| 4 | the most: rider, AI, camera, sound | `patheditnode` | the riders, the AI and the camera |
+| 5 | the rider | `patheditrecord` | the scores of the rider that records |
+| 6 | the game, the course, `intersect/tree` | `patheditstart` | the only one that asks for the height of the ground |
+
+The doubts:
+
+- The fit supposes that the files were linked in alphabetical order. That holds for the sound folder, but not for ai/control.
+- Six files for seven names: here `patheditshape` is the one without a trace. If it is `patheditevent` instead, 2 to 5 are menu, node,
+  record and shape, which fits about as well. Only 1 and 6 are the same in both.
+- `path/pathbuffersys`, which the build of 2005 has too, belongs in the same place and could be one of the six.
+- The names are four years younger than the game, and Tricky has no text or symbol of a path editor.
