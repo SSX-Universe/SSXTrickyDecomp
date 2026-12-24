@@ -1397,26 +1397,26 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
 
 INCLUDE_ASM("ui/overlayman", getMessageAnswer__16cBackdropOverlayi);
 #ifdef SKIP_ASM
-// Reads the buttons of the dialogue: 1-3 for the prompt that closed it, 0 while it is open.
+// Closes the message when one of its prompts is chosen.
 int cBackdropOverlay::getMessageAnswer(int pad)
 {
     int buttons = getPressed(-1);
     if (RefusePrompt != 0 && (buttons & 0x40)) {
         playBackSound();
         MessageLines[0] = 0;
-        return 3;
+        return ANSWER_REFUSE;
     }
     if (CancelPrompt != 0 && (buttons & 0x120)) {
         playBackSound();
         MessageLines[0] = 0;
-        return 2;
+        return ANSWER_CANCEL;
     }
     if (AcceptPrompt != 0 && (buttons & 0x800)) {
         playConfirmSound();
         MessageLines[0] = 0;
-        return 1;
+        return ANSWER_ACCEPT;
     }
-    return 0;
+    return ANSWER_NONE;
 }
 #endif
 
@@ -1664,19 +1664,19 @@ void cPauseMenuOverlay::onShow(int arg)
         tPauseMenuEntry* entry = &page->Entries[i];
         switch (entry->Id) {
         case PAUSE_MASTER_VOLUME:
-            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(0) * 50.0f);
+            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master) * 50.0f);
             break;
         case PAUSE_MUSIC_VOLUME:
-            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(1) * 50.0f);
+            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music) * 50.0f);
             break;
         case PAUSE_SPEECH_VOLUME:
-            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(2) * 50.0f);
+            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA) * 50.0f);
             break;
         case PAUSE_SFX_VOLUME:
-            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(4) * 50.0f);
+            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX) * 50.0f);
             break;
         case PAUSE_CHARACTER_SPEECH:
-            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(3) * 50.0f);
+            entry->Value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Character) * 50.0f);
             break;
         case PAUSE_SONG:
             entry->Value = gpBXAudio->CurrentSong;
@@ -1779,17 +1779,17 @@ void cPauseMenuOverlay::updateOverlay()
         }
     } else if (MessageLines[0] != 0) {
         int result = getMessageAnswer(-1);
-        if (result == 0) {
+        if (result == ANSWER_NONE) {
             return;
         }
-        if (result == 3 && SaveState != SAVE_ASKED) {
+        if (result == ANSWER_REFUSE && SaveState != SAVE_ASKED) {
             return;
         }
-        if (result == 2) {
+        if (result == ANSWER_CANCEL) {
             SaveState = SAVE_NONE;
             return;
         }
-        if (result == 1 && SaveState == SAVE_ASKED) {
+        if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
             for (int i = 0; i < 4; i++) {
                 gGameData.clearNew(gGameData.getSlotId(i));
@@ -2140,8 +2140,8 @@ void cPauseMenuOverlay::drawOptionsPage()
             width = MenuFont->textExtent(name, 0, 0.8f);
             break;
         }
-        case 11:
-        case 12: {
+        case PAUSE_CAMERA_1:
+        case PAUSE_CAMERA_2: {
             unsigned short text[32];
             if (entry->Value == 2) {
                 copyText(text, appText(kOVCameraChaseFar));
@@ -2223,75 +2223,75 @@ void cPauseMenuOverlay::updateOptionsPage()
         switch (entry->Id) {
         case PAUSE_MASTER_VOLUME: {
             if (held & 0x80004) {
-                gpBXAudio->IncCurrVolume(0);
+                gpBXAudio->IncCurrVolume(keVolumeControl_Master);
             } else {
-                gpBXAudio->DecCurrVolume(0);
+                gpBXAudio->DecCurrVolume(keVolumeControl_Master);
             }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(0) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master) * 50.0f);
             if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(0);
+                gpBXAudio->PlayVolumeTick(keVolumeControl_Master);
             }
             entry->Value = value;
-            gGameData.getOptions()->Settings.MasterVolume = gpBXAudio->GetCurrSetVolume(0);
+            gGameData.getOptions()->Settings.MasterVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
             break;
         }
-        case 15: {
+        case PAUSE_MUSIC_VOLUME: {
             if (held & 0x80004) {
-                gpBXAudio->IncCurrVolume(1);
+                gpBXAudio->IncCurrVolume(keVolumeControl_Music);
             } else {
-                gpBXAudio->DecCurrVolume(1);
+                gpBXAudio->DecCurrVolume(keVolumeControl_Music);
             }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(1) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music) * 50.0f);
             if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(1);
+                gpBXAudio->PlayVolumeTick(keVolumeControl_Music);
             }
             entry->Value = value;
-            gGameData.getOptions()->Settings.MusicVolume = gpBXAudio->GetCurrSetVolume(1);
+            gGameData.getOptions()->Settings.MusicVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
             break;
         }
-        case 16: {
+        case PAUSE_SPEECH_VOLUME: {
             if (held & 0x80004) {
-                gpBXAudio->IncCurrVolume(2);
+                gpBXAudio->IncCurrVolume(keVolumeControl_PA);
             } else {
-                gpBXAudio->DecCurrVolume(2);
+                gpBXAudio->DecCurrVolume(keVolumeControl_PA);
             }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(2) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA) * 50.0f);
             if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(2);
+                gpBXAudio->PlayVolumeTick(keVolumeControl_PA);
             }
             entry->Value = value;
-            gGameData.getOptions()->Settings.PAVolume = gpBXAudio->GetCurrSetVolume(2);
+            gGameData.getOptions()->Settings.PAVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
             break;
         }
-        case 19: {
+        case PAUSE_SFX_VOLUME: {
             if (held & 0x80004) {
-                gpBXAudio->IncCurrVolume(4);
+                gpBXAudio->IncCurrVolume(keVolumeControl_SFX);
             } else {
-                gpBXAudio->DecCurrVolume(4);
+                gpBXAudio->DecCurrVolume(keVolumeControl_SFX);
             }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(4) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX) * 50.0f);
             if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(4);
+                gpBXAudio->PlayVolumeTick(keVolumeControl_SFX);
             }
             entry->Value = value;
-            gGameData.getOptions()->Settings.SFXVolume = gpBXAudio->GetCurrSetVolume(4);
+            gGameData.getOptions()->Settings.SFXVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
             break;
         }
-        case 21: {
+        case PAUSE_CHARACTER_SPEECH: {
             if (held & 0x80004) {
-                gpBXAudio->IncCurrVolume(3);
+                gpBXAudio->IncCurrVolume(keVolumeControl_Character);
             } else {
-                gpBXAudio->DecCurrVolume(3);
+                gpBXAudio->DecCurrVolume(keVolumeControl_Character);
             }
-            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(3) * 50.0f);
+            int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Character) * 50.0f);
             if (entry->Value != value) {
-                gpBXAudio->PlayVolumeTick(3);
+                gpBXAudio->PlayVolumeTick(keVolumeControl_Character);
             }
             entry->Value = value;
-            gGameData.getOptions()->Settings.CharVolume = gpBXAudio->GetCurrSetVolume(3);
+            gGameData.getOptions()->Settings.CharVolume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
             break;
         }
-        case 13:
+        case PAUSE_SONG:
             gpBXAudio->PlayMenuMove();
             if (held & 0x80004) {
                 gpBXAudio->MUSIC_NextSong();
@@ -2300,20 +2300,20 @@ void cPauseMenuOverlay::updateOptionsPage()
             }
             gpBXAudio->PlayReplayMusic();
             break;
-        case 8:
+        case PAUSE_BRIGHTNESS:
             cAppMan::TheAppMan->setBrightness(entry->Value / 50.0f);
             playConfirmSound();
             break;
-        case 9:
+        case PAUSE_HUD_DETAIL:
             cAppMan::TheAppMan->Game->func_0017F168(entry->Value);
             playConfirmSound();
             break;
-        case 10:
+        case PAUSE_SPLIT_SCREEN:
             cAppMan::TheAppMan->Game->setSplitMode(entry->Value != 0);
             playConfirmSound();
             break;
-        case 11:
-        case 12: {
+        case PAUSE_CAMERA_1:
+        case PAUSE_CAMERA_2: {
             int view = 0;
             if (entry->Id == PAUSE_CAMERA_2) {
                 view = 1;
@@ -2528,15 +2528,15 @@ void cPopFinishOverlay::updateOverlay()
                     }
                     break;
                 }
-                case 9: {
+                case kGameModeTest: {
                     cBoarder* boarder =
                         reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
                     Entries[i].ShowsPlace = true;
                     formatRaceTime(boarder->estimateFinishTime(), Entries[i].ResultText);
                     break;
                 }
-                case 2:
-                case 4: {
+                case kGameModePracticeRace:
+                case kGameModeCircuitRace: {
                     if (gGameData.Roster.Mode == kGameModePracticeRace ||
                         (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2)) {
                         Entries[i].ShowsPlace = true;
@@ -2563,7 +2563,7 @@ void cPopFinishOverlay::updateOverlay()
                     formatRaceTime(boarder->estimateFinishTime(), Entries[i].ResultText);
                     break;
                 }
-                case 7:
+                case kGameModePracticeTimedRace:
                     Entries[i].ShowsPlace = false;
                     Entries[i].ShowsTime = true;
                     break;
@@ -3594,16 +3594,16 @@ void cRaceResultsOverlay::updateOverlay()
         }
     } else if (MessageLines[0] != 0) {
         int result = getMessageAnswer(-1);
-        if (result == 0 || (result == 3 && SaveState != SAVE_ASKED)) {
+        if (result == ANSWER_NONE || (result == ANSWER_REFUSE && SaveState != SAVE_ASKED)) {
             SelectedEntry = 0;
             return;
         }
-        if (result == 2) {
+        if (result == ANSWER_CANCEL) {
             SaveState = SAVE_NONE;
             SelectedEntry = 0;
             return;
         }
-        if (result == 1 && SaveState == SAVE_ASKED) {
+        if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
@@ -4639,7 +4639,7 @@ void cHiScoreRecordOverlay::renderFront()
         title.setFont(TitleFont);
         title.init();
         title.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
-        title.setUnknown6C(1);
+        title.setShadow(1);
         title.setAlign(1);
         title.AlphaScale = TextAlpha;
         title.setScale(0.7f, 0.7f);
@@ -5416,18 +5416,18 @@ void cPointDistributionOverlay::updateOverlay()
         }
     } else if (MessageLines[0]) {
         int result = getMessageAnswer(-1);
-        if (result == 2) {
+        if (result == ANSWER_CANCEL) {
             return;
         }
-        if (result == 0) {
+        if (result == ANSWER_NONE) {
             return;
         }
-        if (result == 3) {
+        if (result == ANSWER_REFUSE) {
             SaveState = SAVE_NONE;
             if (showNewRank() == 0) {
                 done = 1;
             }
-        } else if (result == 1 && SaveState == SAVE_ASKED) {
+        } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
@@ -5581,7 +5581,7 @@ void cPointDistributionOverlay::renderFront()
     help.setFont(MenuFont);
     help.init();
     help.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-    help.setUnknown6C(1);
+    help.setShadow(1);
     help.AlphaScale = TextAlpha;
     help.setScale(0.9f, 0.9f);
     help.setRect(130.0f, 165.0f, 400.0f, 100.0f);
@@ -5731,12 +5731,12 @@ void cSelectNextVenueOverlay::updateOverlay()
     }
     if (MessageLines[0] != 0) {
         int result = getMessageAnswer(-1);
-        if (result == 0) {
+        if (result == ANSWER_NONE) {
             return;
         }
-        if (result == 2) {
+        if (result == ANSWER_CANCEL) {
             SaveState = SAVE_NONE;
-        } else if (result == 1 && SaveState == SAVE_ASKED) {
+        } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
@@ -5903,24 +5903,24 @@ INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextEventOverlayi);
 void cSelectNextEventOverlay::onShow(int arg)
 {
     cBackdropOverlay::onShow(arg);
-    LineTexts[0] = appText(kOvRace);
-    LineTexts[1] = appText(kOvShowoff);
-    LineTexts[2] = appText(kOvTimeChallenge);
-    LineTexts[3] = appText(kOVSetupCharacter);
-    LineTexts[4] = appText(kOvOptionQuitCaps);
+    LineTexts[NEXT_EVENT_RACE] = appText(kOvRace);
+    LineTexts[NEXT_EVENT_SHOWOFF] = appText(kOvShowoff);
+    LineTexts[NEXT_EVENT_TIME_CHALLENGE] = appText(kOvTimeChallenge);
+    LineTexts[NEXT_EVENT_SET_UP_CHARACTER] = appText(kOVSetupCharacter);
+    LineTexts[NEXT_EVENT_QUIT] = appText(kOvOptionQuitCaps);
     int mode = gGameData.Roster.Mode;
-    LineEnabled[0] = 1;
-    LineEnabled[1] = 1;
-    LineEnabled[2] = 1;
-    LineEnabled[3] = 1;
-    LineEnabled[4] = 1;
+    LineEnabled[NEXT_EVENT_RACE] = 1;
+    LineEnabled[NEXT_EVENT_SHOWOFF] = 1;
+    LineEnabled[NEXT_EVENT_TIME_CHALLENGE] = 1;
+    LineEnabled[NEXT_EVENT_SET_UP_CHARACTER] = 1;
+    LineEnabled[NEXT_EVENT_QUIT] = 1;
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-        LineEnabled[2] = 0;
+        LineEnabled[NEXT_EVENT_TIME_CHALLENGE] = 0;
     }
     if (mode == kGameModePracticeTimedRace) {
-        SelectedLine = 2;
+        SelectedLine = NEXT_EVENT_TIME_CHALLENGE;
     } else if (mode == kGameModePracticeShowoff || mode == kGameModeCircuitShowoff) {
-        SelectedLine = 1;
+        SelectedLine = NEXT_EVENT_SHOWOFF;
     } else {
         SelectedLine = 0;
     }
@@ -5928,7 +5928,7 @@ void cSelectNextEventOverlay::onShow(int arg)
     ListLeft = 320.0f;
     ListTop = (480.0f - (MenuFont->MaxCharHeight + 4.0f) * 5.0f) * 0.5f;
     float width = 0.0f;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_NEXT_EVENT_LINES; i++) {
         float textWidth = MenuFont->textExtent(LineTexts[i], 0, ListScale);
         if (width < textWidth) {
             width = textWidth;
@@ -5959,12 +5959,12 @@ void cSelectNextEventOverlay::updateOverlay()
     }
     if (MessageLines[0] != 0) {
         int result = getMessageAnswer(-1);
-        if (result == 0) {
+        if (result == ANSWER_NONE) {
             return;
         }
-        if (result == 2) {
+        if (result == ANSWER_CANCEL) {
             SaveState = SAVE_NONE;
-        } else if (result == 1 && SaveState == SAVE_ASKED) {
+        } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
@@ -5981,17 +5981,17 @@ void cSelectNextEventOverlay::updateOverlay()
                 playMoveSound();
                 SelectedLine--;
                 if (SelectedLine < 0) {
-                    SelectedLine = 4;
+                    SelectedLine = NUM_NEXT_EVENT_LINES - 1;
                 }
             } else if (buttons & 0x40002) {
                 playMoveSound();
                 SelectedLine++;
-                if (SelectedLine >= 5) {
+                if (SelectedLine >= NUM_NEXT_EVENT_LINES) {
                     SelectedLine = 0;
                 }
             } else if (buttons & 0x800) {
                 switch (SelectedLine) {
-                case 0:
+                case NEXT_EVENT_RACE:
                     playConfirmSound();
                     if (gGameData.getRoster()->Mode == kGameModeCircuitRace ||
                         gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
@@ -6003,7 +6003,7 @@ void cSelectNextEventOverlay::updateOverlay()
                     }
                     leave = 1;
                     break;
-                case 1:
+                case NEXT_EVENT_SHOWOFF:
                     playConfirmSound();
                     if (gGameData.getRoster()->Mode == kGameModeCircuitRace ||
                         gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
@@ -6015,19 +6015,19 @@ void cSelectNextEventOverlay::updateOverlay()
                     }
                     leave = 1;
                     break;
-                case 2:
-                    if (LineEnabled[2]) {
+                case NEXT_EVENT_TIME_CHALLENGE:
+                    if (LineEnabled[NEXT_EVENT_TIME_CHALLENGE]) {
                         playConfirmSound();
                         leave = 1;
                         gGameData.Unknown3818 = kGameModePracticeTimedRace;
                         gGameData.Unknown381C = gGameData.countPlayers();
                     }
                     break;
-                case 3:
+                case NEXT_EVENT_SET_UP_CHARACTER:
                     playConfirmSound();
                     setMessage(appText(kOVGoToFrontEnd), 0, appText(kOVYes), 0, appText(kOVNo));
                     break;
-                case 4:
+                case NEXT_EVENT_QUIT:
                     playConfirmSound();
                     if (gGameData.takeSoundOptions()) {
                         SaveState = SAVE_ASKED;
@@ -6201,8 +6201,8 @@ void cHelpRaceOverlay::renderFront()
     drawMenu(600.0f, bottom, 3, 0, 0.73f, &prompt, 1, 0, PICTURE_X, 1, 1, &enabled);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     gShapeRenderer.Colour.A = TextAlpha;
-    drawPicture(0x71, left + 8.0f + width, 262.0f, 0, 1.0f, 1.0f);
-    drawPicture(0x75, left + 10.0f + lastWidth, 320.0f, 0, 1.0f, 1.0f);
+    drawPicture(PICTURE_RSHIFT2, left + 8.0f + width, 262.0f, 0, 1.0f, 1.0f);
+    drawPicture(PICTURE_SQUARE, left + 10.0f + lastWidth, 320.0f, 0, 1.0f, 1.0f);
 }
 #endif
 

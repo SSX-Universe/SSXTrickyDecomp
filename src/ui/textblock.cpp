@@ -74,7 +74,7 @@ void cTextBlock::draw(int count, int cursor)
             }
             if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
-                Unknown30 = EA::Math::floatToInt(y);
+                FirstLineY = EA::Math::floatToInt(y);
             }
         }
         y += LineHeight;
@@ -114,7 +114,7 @@ void cTextBlock::draw()
             Font->text(x, y, text, TextScale);
             if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
-                Unknown30 = EA::Math::floatToInt(y);
+                FirstLineY = EA::Math::floatToInt(y);
             }
         }
         y += LineHeight;
@@ -149,7 +149,7 @@ void cTextBlock::drawCentred(int count, int cursor)
 
 INCLUDE_ASM("ui/textblock", drawVCentred__10cTextBlockii);
 #ifdef SKIP_ASM
-// Draws the text Unknown34 to the right, in the middle of its box from top to bottom.
+// Draws the text ShiftX to the right, in the middle of its box from top to bottom.
 void cTextBlock::drawVCentred(int count, int cursor)
 {
     if (getNumLines()) {
@@ -159,13 +159,13 @@ void cTextBlock::drawVCentred(int count, int cursor)
         if (height < Height) {
             Y += (Height - height) * 0.5f;
         }
-        X += Unknown34;
+        X += ShiftX;
         draw(count, cursor);
         Y = y;
         X = x;
     } else {
         float x = X;
-        X += Unknown34;
+        X += ShiftX;
         draw(count, cursor);
         X = x;
     }
@@ -192,7 +192,7 @@ void cTextBlock::init()
     TextScale = 1.0f;
     AlphaScale = 1.0f;
     LineIndent = 0.0f;
-    Unknown34 = 0.0f;
+    ShiftX = 0.0f;
     for (int i = 0; i < 0x80; i++) {
         Lines[i] = 0;
     }

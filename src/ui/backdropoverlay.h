@@ -17,6 +17,14 @@ extern float gSelectedTextScale;
 // Descriptive name: How much the selected text's scale changes per draw.
 extern float gSelectedTextScaleStep;
 
+// Descriptive names: the prompts of a message, as getMessageAnswer gives them.
+enum tMessageAnswer {
+    ANSWER_NONE,
+    ANSWER_ACCEPT,
+    ANSWER_CANCEL,
+    ANSWER_REFUSE
+};
+
 class cBackdropOverlay : public cScreenOverlay {
 public:
     cBackdropOverlay();

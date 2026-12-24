@@ -197,6 +197,16 @@ public:
     /* 0x568 */ char Unknown568[8];
 };
 
+// Descriptive names, after the texts: the lines of cSelectNextEventOverlay's menu.
+enum tNextEventOption {
+    NEXT_EVENT_RACE,
+    NEXT_EVENT_SHOWOFF,
+    NEXT_EVENT_TIME_CHALLENGE,
+    NEXT_EVENT_SET_UP_CHARACTER,
+    NEXT_EVENT_QUIT,
+    NUM_NEXT_EVENT_LINES
+};
+
 // The screen that offers the next event. The backdrop is at 0x478.
 class cSelectNextEventOverlay : public cSaveOverlay {
 public:
