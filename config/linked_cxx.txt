@@ -318,7 +318,6 @@ snd/ps2/snddrv
 snd/mix/supxaf
 snd/ps2/dtsencoder
 snd/ps2/smemcpy
-snd/mix/smixto16
 snd/mix/sflpf
 fe/fe3dstate
 util/bxmemcard

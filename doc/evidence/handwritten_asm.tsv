@@ -39,8 +39,8 @@ address	name	unit	hand-written part	signs	checked by
 002DECAC	SNDI_memcpy	snd/ps2/smemcpy	the whole function	starts off the 8-byte boundary; loop copying four quadword registers (lq/sq); the same bgez test twice in a row; an entry point past the return, reached by a branch and looped with j	w16
 002E28C8	func_002E28C8	snd/mix/supxaf	all but the prologue, the table's address and the store of the returned count	trapping add (15) and addi (8); MMI arithmetic	w16
 002E3620	lpcsynthesis__3SndiPCfPfT3	snd/extern/coda/ps2/lpcsynthesis	the whole function	trapping addi (2)	w16
-002E3A5C	func_002E3A5C	snd/mix/smixto16	the whole function	starts off the 8-byte boundary; trapping addi (7)	w16
-002E3B2C	func_002E3B2C	snd/mix/smixto16	the whole function	starts off the 8-byte boundary; trapping addi (5); MMI arithmetic	w16
+002E3A5C	func_002E3A5C	snd/mix/sfft16	the whole function	starts off the 8-byte boundary; trapping addi (7)	w16
+002E3B2C	func_002E3B2C	snd/mix/sfft16	the whole function	starts off the 8-byte boundary; trapping addi (5); MMI arithmetic	w16
 002E4510	func_002E4510	snd/mix/sfrsf	the whole function	trapping add (1)	w16
 002E4AF8	MIXI_mixscaled	snd/mix/sfrsf	the whole function	trapping addi (5); MMI arithmetic	w16
 002E4F18	func_002E4F18	snd/mix/sfxrevc	all but the prologue and epilogue	trapping addi (3); MMI arithmetic	w16
