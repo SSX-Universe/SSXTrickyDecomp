@@ -90,7 +90,8 @@ void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
 
 void func_002333E0(cBXAudio* audio, cBoarder* rider);
 
-void func_00233448(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: says the line for an uber trick that is landed.
+void SayUberTrick(cBXAudio* audio, cBoarder* rider);
 
 // Descriptive name: the rider's remark for a good reaction, stronger from 0.65 up.
 void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
@@ -108,7 +109,8 @@ void SayEventStart(cBXAudio* audio);
 // Descriptive name: has the announcer comment that the focused rider ran into another, by how the two get on.
 void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 
-void func_00233CB8(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: says the line for a rider who is hit by another.
+void SayPunch(cBXAudio* audio, cBoarder* rider);
 
 // One rider knocks the other down.
 // Descriptive name: Lets one of two riders speak after one hits the other.

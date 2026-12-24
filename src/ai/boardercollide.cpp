@@ -145,7 +145,7 @@ void cBoarder::checkOpponentCollisions()
                         other->recordWipeout();
                     }
                     gpBXAudio->Punch(this, other);
-                    func_00233CB8(gpBXAudio, other);
+                    SayPunch(gpBXAudio, other);
                     mine->NumKnockdowns++;
                     theirs->PunchTick = getTick();
                     mine->PunchTick = getTick();

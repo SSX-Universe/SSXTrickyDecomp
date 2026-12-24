@@ -52,12 +52,18 @@ public:
                   bool* flags);
     // Descriptive name: Returns the prompt that was chosen for the message and closes the message.
     int getMessageAnswer(int pad);
-    void func_001A89B0(int bits, float value);
-    void func_001A8AD8(int bits, float value);
-    void func_001A8B70(int bits, float unknown);
-    void func_001A8C50();
-    void func_001A8E10();
-    void func_001A8F28();
+    // Descriptive name: sets how the panel comes in.
+    void startPanelMove(int bits, float value);
+    // Descriptive name: sets how the text comes in.
+    void startTextMove(int bits, float value);
+    // Descriptive name: sets how the title comes in.
+    void startTitleMove(int bits, float unknown);
+    // Descriptive name: moves and fades the panel on.
+    void updatePanelMove();
+    // Descriptive name: moves and fades the text on.
+    void updateTextMove();
+    // Descriptive name: moves the title on.
+    void updateTitleMove();
 
     // Descriptive name: The height the panel is drawn with, growing while it opens.
     /* 0x2C */ float PanelHeight;

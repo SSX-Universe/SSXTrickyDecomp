@@ -604,9 +604,9 @@ void func_00167D98()
 }
 #endif
 
-INCLUDE_ASM("ai/aggressionmanager", func_00167DA0__18cAggressionManagerii);
+INCLUDE_ASM("ai/aggressionmanager", getBaseOpinion__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::func_00167DA0(int first, int second)
+int cAggressionManager::getBaseOpinion(int first, int second)
 {
     return Relations[first][second].Unknown4;
 }
@@ -679,7 +679,7 @@ void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSl
                 entries[i].Opinions[j].Unknown0 =
                     slots[gGameData.findSlot(entries[j].SlotId)].Progress->Values[first].Unknown04;
             } else {
-                entries[i].Opinions[j].Unknown0 = func_00167DA0(first, second);
+                entries[i].Opinions[j].Unknown0 = getBaseOpinion(first, second);
             }
             entries[i].Opinions[j].Unknown1 = func_00167DE0(first, second);
             entries[i].Opinions[j].Unknown2 = func_00167DC0(first, second);
@@ -709,7 +709,7 @@ void cAggressionManager::func_00168028(int count, tRosterEntry* entries)
             if (entries[i].Opinions[j].Unknown0 < 0) {
                 entries[i].Opinions[j].Unknown0 = 0;
             }
-            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
+            int start = getBaseOpinion(entries[i].getRider(), entries[j].getRider());
             if (entries[i].Opinions[j].Unknown0 < start) {
                 entries[i].Opinions[j].Unknown0 = start;
             }
@@ -738,7 +738,7 @@ void cAggressionManager::func_00168180(int count, tRosterEntry* entries)
             if (entries[i].Opinions[j].Unknown0 < 0) {
                 entries[i].Opinions[j].Unknown0 = 0;
             }
-            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
+            int start = getBaseOpinion(entries[i].getRider(), entries[j].getRider());
             if (entries[i].Opinions[j].Unknown0 < start) {
                 entries[i].Opinions[j].Unknown0 = start;
             }

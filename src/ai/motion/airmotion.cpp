@@ -167,7 +167,7 @@ void cAirMotion::resolve()
                 func_00122D88(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
-                    func_00233448(gpBXAudio, this);
+                    SayUberTrick(gpBXAudio, this);
                 }
                 Unknown28 = (Unknown28 + 1) % 4;
             } else if (points > levels[Entry->Rank]) {

@@ -77,7 +77,8 @@ void cVideoModule::unknownSlot5()
         return;
     }
     if (gGameData.Unknown3260 & 0x3B) {
-        if (gGameData.Unknown3704 == 1 || gGameData.Roster.Mode == 6 || gGameData.Roster.Mode == 1) {
+        if (gGameData.Unknown3704 == 1 || gGameData.Roster.Mode == kGameModeLesson ||
+            gGameData.Roster.Mode == kGameModePracticeFreeride) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (gGameData.Unknown370C == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
