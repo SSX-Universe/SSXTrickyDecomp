@@ -709,7 +709,6 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", updateOverlay__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 99.55%, see doc/problematic_functions.md
 void cHUDOverlay::updateOverlay()
 {
     func_001A1EB0();
@@ -850,19 +849,21 @@ void cHUDOverlay::updateOverlay()
                 rider->Unknown0A4 = true;
             }
             if (gGameData.getRoster()->getMode() == 3 || gGameData.getRoster()->getMode() == 5) {
+                // Retail forms the address of the totals here (0x1A26D8) and reads the points from it.
+                const tRiderStats& totals = boarder->RiderMetrix.Totals;
                 if (rider->Unknown098 > 0.0f) {
                     rider->Unknown098 += 1.0f / 120.0f;
                     if (rider->Unknown098 > 1.0f) {
                         rider->Unknown098 = 0.0f;
                     }
                 } else {
-                    if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                    if (totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
                         rider->Unknown094 = 3;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                    } else if (totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
                         rider->Unknown094 = 2;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                    } else if (totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
                         rider->Unknown094 = 1;
                         rider->Unknown098 += 1.0f / 120.0f;
                     }
