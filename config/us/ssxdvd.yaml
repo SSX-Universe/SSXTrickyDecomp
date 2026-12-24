@@ -247,8 +247,7 @@ segments:
       - [0x103520, cpp, animation/skelsequence]  # descriptive
       - [0x104e88, cpp, animation/mdfmembank]  # descriptive
       - [0x104e98, cpp, animation/boardermodel]  # descriptive
-      - [0x1096d8, cpp, _Unknown/tu_002086D8]
-      - [0x109950, cpp, sound/asyncsys]
+      - [0x1096d8, cpp, sound/asyncsys]
       - [0x10ac18, cpp, sound/bankmanager]
       - [0x10b888, cpp, sound/bankmonitor]
       - [0x10d560, cpp, sound/banksys]

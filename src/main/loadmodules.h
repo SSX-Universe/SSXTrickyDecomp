@@ -4,6 +4,7 @@
 // The loading screens (RTTI classes cFlakeSpinnerLoad and the eight screens derived from it). The file they were
 // written in isn't known (SSX 3 has no counterpart), so they sit in the header of their unit.
 
+#include "asyncfile.h"
 #include "common.h"
 #include "bx/asyncbigfile.h"
 #include "ui/textblock.h"
@@ -176,12 +177,6 @@ float fCos(float angle); // a sine or cosine, as fSin is
 // The text ids of the two-player screen (0xE81 to 0xE84, set each time).
 // Descriptive name: The text ids of the two-player loading screen.
 extern int gTwoPlayerLoadTexts[4];
-
-void ASYNCFILE_setcallback(int handle, void (*callback)(int));
-int ASYNCFILE_load(const char* name, int flags);
-int ASYNCFILE_getstatus(int handle);
-int ASYNCFILE_cancel(int handle);
-int ASYNCFILE_release(int handle, void** out, int* size);
 
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
 // Descriptive name: The path "data/textures/ps2load.big".
