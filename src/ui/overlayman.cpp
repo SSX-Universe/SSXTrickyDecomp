@@ -3212,9 +3212,7 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
     int group = rider->Unknown04;
     int first = line;
     int entry = gGameData.findEntry(rider->Unknown00);
-    int index = gGameData.Roster.Entries[entry].Index;
-    tRaceResults* results = &gGameData.Unknown3264;
-    tRiderResult* stats = &results->Records[index];
+    tRiderResult* stats = gGameData.Unknown3264.getRecord(gGameData.Roster.Entries[entry].Index);
     setColumnText(group, line++, appText(0xDE6));
     setColumnText(group, line++, appText(0x1F8));
     setColumnText(group, line++, appText(0x202));
