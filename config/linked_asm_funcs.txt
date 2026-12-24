@@ -31,7 +31,6 @@ snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
 snd/mix/sfrsf func_002E45A0
 realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
-video/videostreamman Update__12cVideoStream
 animation/boardermodel loadTextures__16cBoarderTexturesPv
 animation/boardermodel func_00204638__FP7tDmaTagf
 ai/boardersequence getSegmentValue__10tAnimTrackPCUcf
@@ -39,14 +38,9 @@ ai/boardersequence loadBank__12cAnimBankManii
 ai/boarderground func_0012AE18__8cBoarderf
 shape/cmn/unpackstream func_002C2088
 realcore/file/ps2/cdvd CDVD_readstep
-mem/memclass MEM_totalunused
-mem/memclass func_002CD620
-mem/memclass func_002CD6B0
-camera/camcontrol loadCameraFiles__Fv
 main/loadscreens drawButtons__12cStartScreenii
 camera/bxcamera getSharedShot__9cBxCamera
 camera/bxcamera startScene__9cBxCameraP15tCamDirectorCue
-camera/bxcamera stopScene__9cBxCamera
 visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
 main/loadmodules setupTexts__9c1PFELoad
@@ -55,6 +49,7 @@ gamesock/string_ GetLine__7CStringR7CStringb
 snd/cmn/smemman SNDMEMI_allocz__Fi
 util/huffread HUFF_decompress__FPUcT0
 fe/fe3dstatemcoverlay showMessage__17cFEStateMCOverlayPCUs
+ai/aistate func_00115100__12cRaceHandlerR3cAI
 render/bxps2tex SelectDrawState__16cPS2DrawStateMani
 render/bxps2tex WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl
 object/lensfx placeSun__14cLensFXObjNode

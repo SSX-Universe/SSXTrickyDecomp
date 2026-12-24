@@ -560,6 +560,8 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 | `_Unknown/tu_002D2DB0` | `snd/cmn/sstqreqi`, `snd/cmn/sstcrtap` (0x2D2DD8) | border based on SSX 3's file layout: the same two functions with the same instructions but for how `$ra` is saved, one file each (SSX 3 has `sstqueuemem` between them, which Tricky lacks). Nothing in retail speaks for or against the border |
 | `_Unknown/tu_002E13F8` | `snd/mix/smixfilt` (its end, to 0x2E1480), `snd/mix/sfilter` | border based on SSX 3's file layout: `MIX_filteradd` and `MIX_filterremove` in one file, `SFILTER_add` and `SFILTER_remove` first in the next. The code is the same but for the places of three members and a link back that SSX 3 adds. In retail too `MIX_filterremove` is called only by the driver, as `MIX_filteradd`, and the SFILTER ones by several files |
 | 0x2E0C10-0x2E1030 of `snd/mix/smixer` | `snd/mix/smixfx` (descriptive) | the effect's state and buffers (0x358EC0-0x35A6C0) need an alignment of 64, which the mixer's own block `sndmix` (0x358CB8), 520 bytes before them, doesn't have, and no function of the mixer uses them. SSX 3's `snd/mix/smixer` ends at the same function, as does the PSP build's `smixer.c`. SSX 3 has `MIX_setfxdest` in `snd/mix/sfxrevc`, but it can't be that file here: `MIX_initreverb` and `MIX_restorereverb` stand at 0x2E4CA0, and a file has one place in .text |
+| 0x256188-0x2575B8 of `_Unknown/tu_00256188` | `util/surfprop` (`render/vu0patch` starts at 0x2575B8) | retail has two type-name lists between those of `main/courseresolve_ps2` and `intersect/worldboarder`: `cErrorMenu` alone (0x3A7788), and three names with `cErrorMenu` again (0x3A7798). Both parts link from C++, each with its own list. SSX 3 has both files |
+| 0x257DC0-0x259030 of `_Unknown/tu_00257DC0` | `intersect/worldconf` (descriptive; `intersect/intersect` starts at 0x259030) | `cErrorMenu` stands alone at 0x3A78C8, between the list of `intersect/worldboarder`, which has it too and ends right there, and `intersect/intersect`'s first string. The file links from C++ with that name as its only .rodata |
 
 Second sign for the start of `gamesock/checksum` (0x2B7180), beside the copies that close `gamesock/commdriver`: nothing in commdriver
 calls `computeChecksum` or reads its table; its only callers are in `gamesock/deci2packetlink`, a file further on.
@@ -581,6 +583,16 @@ writes (a list found at the part's own place would make it a file of its own):
   0x2BAB80 only from 0x2BAB24, both in the video player. With `video/videoplayer.h` as its first header, the joined object writes
   retail's whole .rodata (0x3B8C80-0x3B8E20) in retail's order.
 - The copies at the ends of `sound/speechsys` and the gamesock files write no .rodata.
+
+Checked and left as they are:
+
+- The empty print at 0x222F88 stays the start of `sound/musicsys`. Retail has seven such bodies. The compiler writes a copy only into a
+  file that calls the function, and each copy (0x20C538, 0x228F88, 0x256100) is in a file with such a call. Neither `sound/monitor` nor
+  `sound/musicsys` calls any of the seven, so this one is an ordinary function, and those don't follow a file's copies.
+- `getFlagIndex` (0x2714C0, `fe/flagindex`) can't be decided by counting: alone it writes no .rodata, and `fe/fe3dsound` and
+  `fe/fe3dstate` have one list each in retail. It has no caller and no data.
+- The type names at 0x3A5D60-0x3A64E8 are the lists of three files without code of their own (0x3A5D60, 0x3A5E38, 0x3A6498), between
+  `object/spline3d` and `intersect/aifwddiff`. A file with nothing but includes writes just such a list. Their names aren't known.
 
 ## Units with a file name since 2026-12-24
 
@@ -615,7 +627,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016D990` | `src/camera/camanimation` | descriptive | CamAnimation |
 | `tu_0016DD68` | `src/camera/camcamera` | descriptive | CamCamera |
 | `tu_0016DF80` | `src/camera/camfile` | descriptive | finds the records of the camera files |
-| `tu_0016E4C0` | `src/camera/camfileload` | descriptive | the one function that loads a camera file |
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
@@ -665,8 +676,8 @@ with the same class and functions), "descriptive" is ours.
 | `tu_002EB630` | `src/sce/libmpeg/decode` | descriptive | macroblock decoding and colour conversion |
 | `unk_002FB528` | `src/libc/mlock` | descriptive | two empty functions, probably the allocator's lock and unlock |
 | `tu_0022E4E0` | `src/sound/speechevents_fe` | descriptive | one generated speech event function |
-| `tu_00256188` | `src/render/vu0patch` | descriptive | cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open |
-| `tu_00257DC0` | `src/intersect/intersect` | descriptive | the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open |
+| `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop |
+| `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf |
 | `tu_002714C0` | `src/fe/flagindex` | descriptive | getFlagIndex, its only function; may belong to fe/fe3dstate |
 | `tu_002F44E0` | `src/libgcc/_eh` | descriptive | the core of the exception runtime; its last function is libgcc/_exit |
 | `tu_002F67B0` | `src/libgcc/exception` | descriptive | C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame |
@@ -742,3 +753,17 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00200390` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, there a method of cGame; joined |
 | `tu_002086D8` | `src/sound/asyncsys` | real | SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined |
 | `tu_001C7290` | `src/object/objnodes` | descriptive | the draw function of the game, with the nodes for terrain, models and sky; joined |
+| `tu_00115100` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00115A30` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined; joined |
+| `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_0016E4C0` | `src/camera/offlineobject` | descriptive | reads a camera file and finds cOfflineObject's records in it; joined |
+| `unk_0010AFE0` | `src/ai/motion/staticmotion` | real | SSX 3 ai/motion/staticmotion, between groundmotion and railslidemotion as here; cStaticMotion |
+| `tu_0010AFE8` | `src/ai/motion/motionempty` | descriptive | a file behind ai/motion/staticmotion without code: only the static initialiser of a header's colours is left; perhaps part of ai/motion/staticmotion |
+| `tu_0016E870` | `src/camera/camempty4` | descriptive | as camera/camempty1; it stands in front of camera/camdata and has a list of type names of its own |
+| `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
+| `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |

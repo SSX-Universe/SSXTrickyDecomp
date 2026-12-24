@@ -41,6 +41,7 @@
 #include "visualfx/snowfall.h"
 #include "util/menu.h"
 #include "util/debugmenu.h"
+#include "object/lensfx.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 // Descriptive name: The draw buckets in the order they are updated (11 entries).
@@ -53,7 +54,6 @@ extern int kMergeBuckets[1];
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
-void* createLensFX(int count, int flags);
 void loadCrowdTextures();
 int checkAllClasses();
 void loadCourse(cCourseData* obj, int course);

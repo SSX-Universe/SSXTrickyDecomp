@@ -21,8 +21,6 @@ static const int kShadowBones[6] = { 4, 8, 12, 15, 18, 0 };
 static const int kShadowBoardCorners[4] = { 0, 1, 2, 3 };
 
 // The operators below are SSX 3's (t3vect's in the PSP build); retail has them in line here.
-static inline t3Vector operator-(const t3Vector& v) { return t3Vector(-v.Vector.X, -v.Vector.Y, -v.Vector.Z); }
-
 static inline bool operator==(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z;
