@@ -433,7 +433,7 @@ void cMockupEditor::render()
         cAppMan::TheAppMan->getMenuFont()
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
-            if (i == Current) {
+            if (Current == i) {
                 Items[i].render(1);
             } else {
                 Items[i].render(0);
