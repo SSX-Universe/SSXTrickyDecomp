@@ -634,7 +634,7 @@ void cFE3DStateOptions::createControllerPage()
     cFE3DWGroup* page = Pages[kOptionsPage_Controller].Group;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
     if (!gControllerPagePlaced) {
-        gControllerPageLeft = (640.0f - getOverlay(0x3D)->ScaleX * 0.8f) * 0.5f;
+        gControllerPageLeft = (640.0f - getOverlay(kFEPicture_Controller)->ScaleX * 0.8f) * 0.5f;
         gControllerPagePlaced = 1;
     }
     for (int i = 0; i < 3; i++) {

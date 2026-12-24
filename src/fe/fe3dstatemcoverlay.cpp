@@ -761,44 +761,44 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     cFE3DWEntry* second = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x14));
     second->setVisible(false);
     if (flags & 0x10) {
-        first->setLeftIcon(0x51, 0x155);
+        first->setLeftIcon(kFEPicture_Cross, 0x155);
         first->setVisible(true);
     }
     if (flags & 1) {
-        first->setLeftIcon(0x51, 0x1BA);
+        first->setLeftIcon(kFEPicture_Cross, 0x1BA);
         first->setVisible(true);
     }
     if (flags & 4) {
-        first->setLeftIcon(0x51, 0x155);
+        first->setLeftIcon(kFEPicture_Cross, 0x155);
         first->setVisible(true);
     }
     if (flags & 8) {
-        first->setLeftIcon(0x51, 0x157);
+        first->setLeftIcon(kFEPicture_Cross, 0x157);
         first->setVisible(true);
     }
     if (flags & 0x20) {
-        first->setLeftIcon(0x50, 0x162);
+        first->setLeftIcon(kFEPicture_Triangle, 0x162);
         first->setVisible(true);
     }
     if (flags & 0x40) {
-        first->setLeftIcon(0x51, 0x1D6);
+        first->setLeftIcon(kFEPicture_Cross, 0x1D6);
         first->setVisible(true);
     }
     if (flags & 2) {
         if (!first->Visible) {
-            first->setLeftIcon(0x50, 0x154);
+            first->setLeftIcon(kFEPicture_Triangle, 0x154);
             first->setVisible(true);
         } else {
             if (mState == kMCOverlay_FormatConfirm) {
-                second->setLeftIcon(0x51, 0x154);
+                second->setLeftIcon(kFEPicture_Cross, 0x154);
             } else {
-                second->setLeftIcon(0x50, 0x154);
+                second->setLeftIcon(kFEPicture_Triangle, 0x154);
             }
             second->setVisible(true);
         }
     }
     if (flags & 0x80) {
-        second->setLeftIcon(0x50, 0x188);
+        second->setLeftIcon(kFEPicture_Triangle, 0x188);
         second->setVisible(true);
     }
     first->getSize(&firstSize);

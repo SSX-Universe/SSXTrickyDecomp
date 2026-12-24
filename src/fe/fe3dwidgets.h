@@ -8,6 +8,32 @@
 
 // The front end's widgets. The class names come from the RTTI, the other names are descriptive.
 
+// Descriptive names, after what each is drawn for: the front end's pictures (cFE3DIcon::Texture). The others stay numbers.
+enum tFrontEndPicture {
+    kFEPicture_Plain = -5, // an area of one colour
+    kFEPicture_RankReached = 0x1B,
+    kFEPicture_Rank = 0x1C, // one the rider still has to reach
+    kFEPicture_BarFilled = 0x1D,
+    kFEPicture_BarEnd = 0x1E,
+    kFEPicture_BarEmpty = 0x1F,
+    kFEPicture_ProfileEdge = 0x28,
+    kFEPicture_TrickBookFrame = 0x29,
+    kFEPicture_TrickNameBack = 0x2B,
+    kFEPicture_TrickCursor = 0x2E,
+    kFEPicture_DVDArrow = 0x35,
+    kFEPicture_DVDPlaying = 0x37,
+    kFEPicture_MedalBronze = 0x38,
+    kFEPicture_MedalSilver = 0x39,
+    kFEPicture_MedalGold = 0x3A,
+    kFEPicture_TrickBookTile = 0x3C,
+    kFEPicture_Controller = 0x3D,
+    kFEPicture_Circle = 79,
+    kFEPicture_Triangle = 80,
+    kFEPicture_Cross = 81,
+    kFEPicture_Square = 82,
+    kFEPicture_TrickVideo = 0x7B, // the picture that the trick book's movies are drawn into
+};
+
 // A widget that draws a text that is broken into lines. Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:

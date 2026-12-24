@@ -420,13 +420,13 @@ void cFE3DStateDVDContent::onCreateScreen()
     addWidgetToEnd(RiderPicture);
     Marker = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
     {
-        float width = getOverlay(0x35)->ScaleX;
-        float height = getOverlay(0x35)->ScaleY;
+        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
+        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < 5; i++) {
             cFE3DIcon* icon = new ("f3arrwSldrDVD", 0) cFE3DIcon(this, Marker);
-            icon->setTexture(0x35);
+            icon->setTexture(kFEPicture_DVDArrow);
             icon->setPosition(i * width * 0.8f, 0.0f, 0.0f, 1.0f);
             icon->setSize(width, height, 0.0f, 0.0f);
             icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(from));
@@ -442,12 +442,12 @@ void cFE3DStateDVDContent::onCreateScreen()
     Marker->DrawLayer = 3;
     addWidgetToEnd(Marker);
     {
-        float width = getOverlay(0x35)->ScaleX;
-        float height = getOverlay(0x35)->ScaleY;
+        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
+        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         JukeboxArrow = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
-        JukeboxArrow->setTexture(0x35);
+        JukeboxArrow->setTexture(kFEPicture_DVDArrow);
         JukeboxArrow->setSize(width, height, 0.0f, 0.0f);
         JukeboxArrow->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(from));
         JukeboxArrow->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(to), 35, kTweenRepeat_BackAndForth);
@@ -458,10 +458,10 @@ void cFE3DStateDVDContent::onCreateScreen()
         addWidgetToEnd(JukeboxArrow);
     }
     {
-        float width = getOverlay(0x37)->ScaleX;
-        float height = getOverlay(0x37)->ScaleY;
+        float width = getOverlay(kFEPicture_DVDPlaying)->ScaleX;
+        float height = getOverlay(kFEPicture_DVDPlaying)->ScaleY;
         PlayingIcon = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
-        PlayingIcon->setTexture(0x37);
+        PlayingIcon->setTexture(kFEPicture_DVDPlaying);
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
         PlayingIcon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         PlayingIcon->setActive(1);
@@ -645,7 +645,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
         list->addEntry(line);
     }
     cFE3DIcon* icon = new ("f3DVDicon", 0) cFE3DIcon(this, list);
-    icon->Texture = -5;
+    icon->Texture = kFEPicture_Plain;
     icon->setFocusedColour(tARGB(0.0f, 0.0f, 0.0f, 0.0f));
     icon->setUnfocusedColour(tARGB(0.0f, 0.0f, 0.0f, 0.0f));
     icon->setSize(10.0f, 10.0f, 0.0f, 0.0f);
@@ -2104,7 +2104,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     }
     enableUnlockedVenues();
     finishList();
-    Menu->setSelectedByIndex(scene->Camera->Unknown185);
+    Menu->setSelectedByIndex(scene->Camera->VenuePlace);
     CameraSkippable = 0;
 }
 #endif
@@ -2172,9 +2172,9 @@ void cFE3DStateVenueSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
         int id = next->ID;
         cFE3DCameraCombined* camera = cAppMan::TheAppMan->FE3D->Camera;
         if ((from < to && from == to - 1) || (to == 0 && (unsigned char)from == 9)) {
-            camera->func_0026C1A8(id);
+            camera->moveToNextVenue(id);
         } else {
-            camera->func_0026C090(id);
+            camera->moveToPreviousVenue(id);
         }
     }
     cAppMan::TheAppMan->FE3D->Stage.showVenueMovie(next->ID, next->Enabled);
@@ -2239,7 +2239,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateVenueSelP11cFE3DWidget)
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::onSelect(cFE3DWidget* widget)
 {
-    cAppMan::TheAppMan->FE3D->Camera->func_0026C2C0(widget->ID);
+    cAppMan::TheAppMan->FE3D->Camera->showChosenVenue(widget->ID);
     cAppMan::TheAppMan->FE3D->Stage.openVenue(widget->ID);
     startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
     cFE3DState::onSelect(widget);

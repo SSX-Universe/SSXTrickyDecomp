@@ -18,7 +18,7 @@ struct tInstanceRecord;
 // A thing that draws a model. Size 0xB0.
 class cFE3DGeometry : public cFE3DThing {
 public:
-    cFE3DGeometry() : Unknown0A0(0) {}
+    cFE3DGeometry() : Instance(0) {}
     virtual ~cFE3DGeometry() {}
     virtual void render(int value);
 
@@ -27,13 +27,13 @@ public:
     // Descriptive name: Returns the position of the instance.
     void getInstancePosition(t4Vector* out); // the instance's position
 
-    /* 0xA0 */ tInstanceRecord* Unknown0A0; // the instance it draws
+    /* 0xA0 */ tInstanceRecord* Instance; // the instance it draws
 };
 
 // A geometry thing that plays a movie; 0xB0 is the stream handle (-1 when closed). Size 0xB0 or more.
 class cFE3DMovieGeometry : public cFE3DGeometry {
 public:
-    cFE3DMovieGeometry() : Unknown0B0(-1) {}
+    cFE3DMovieGeometry() : Stream(-1) {}
     virtual ~cFE3DMovieGeometry();
     virtual void render(int value);
 
@@ -42,7 +42,7 @@ public:
     // Descriptive name: Closes the movie file.
     void closeMovie();
 
-    /* 0xB0 */ int Unknown0B0;
+    /* 0xB0 */ int Stream;
 };
 
 // rate is the reciprocal of the length (0xA4) in frames.
@@ -51,7 +51,7 @@ public:
     cFE3DAnim()
         : Progress(0.0f),
           Duration(0.0f),
-          Unknown0A8(0.0f),
+          Step(0.0f),
           Target(0)
     {
     }
@@ -73,9 +73,9 @@ public:
     /* 0xA0 */ float Progress;
     // Descriptive name: How long the animation takes.
     /* 0xA4 */ float Duration;
-    /* 0xA8 */ float Unknown0A8;
+    /* 0xA8 */ float Step; // the progress per frame
     // Descriptive name: The thing the animation moves.
-    /* 0xAC */ cFE3DThing* Target; // the thing the animation moves; the animation itself when 0
+    /* 0xAC */ cFE3DThing* Target;
 };
 
 // Turns its target between two rotations. Size 0xD0.
@@ -89,12 +89,12 @@ public:
     // Descriptive name: Stores the rotations that the animation moves between.
     void setRange(const t3Vector& from, const t3Vector& to)
     {
-        Unknown0B0 = from;
-        Unknown0BC = to;
+        From = from;
+        To = to;
     }
 
-    /* 0xB0 */ t3Vector Unknown0B0;
-    /* 0xBC */ t3Vector Unknown0BC;
+    /* 0xB0 */ t3Vector From;
+    /* 0xBC */ t3Vector To;
 };
 
 // Moves its target between two positions. Size 0xD0.
@@ -107,21 +107,21 @@ public:
     // Descriptive name: Stores the positions that the animation moves between.
     void setRange(const t4Vector& from, const t4Vector& to)
     {
-        Unknown0B0 = from;
-        Unknown0C0 = to;
+        From = from;
+        To = to;
     }
 
-    /* 0xB0 */ t4Vector Unknown0B0;
-    /* 0xC0 */ t4Vector Unknown0C0;
+    /* 0xB0 */ t4Vector From;
+    /* 0xC0 */ t4Vector To;
 };
 
 // An entry of the table of camera scripts (0x00347208). Size 0x14.
 struct tFE3DCameraScriptEntry {
     /* 0x00 */ char* Name;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ char Unknown10;
+    /* 0x04 */ float Start;
+    /* 0x08 */ float End;
+    /* 0x0C */ float Speed;
+    /* 0x10 */ char Reverse;
 };
 
 // The places of the character select screen: kCharacterOrder gives the rider at each.
@@ -214,11 +214,11 @@ public:
     virtual int isFinished() { return 1; }
 
     // Descriptive name: The field of view, in radians.
-    /* 0xA0 */ float FieldOfView; // field of view (a quarter of pi at first)
+    /* 0xA0 */ float FieldOfView;
     // Descriptive name: The distance of the near plane.
-    /* 0xA4 */ float NearPlane; // near plane (20.0)
+    /* 0xA4 */ float NearPlane;
     // Descriptive name: The distance of the far plane.
-    /* 0xA8 */ float FarPlane; // far plane (20000.0)
+    /* 0xA8 */ float FarPlane;
 };
 
 // A camera that plays a script. Size 0xC0.
@@ -239,7 +239,7 @@ public:
     // Descriptive name: Whether the camera has finished moving; the plain camera always has.
     virtual int isFinished() { return Finished; }
 
-    /* 0xB0 */ cCameraNode* Unknown0B0;
+    /* 0xB0 */ cCameraNode* Node;
     // Descriptive name: The number of the camera script.
     /* 0xB4 */ int Script;
     // Descriptive name: Whether the script has ended.
@@ -256,32 +256,40 @@ public:
     // Descriptive name: Whether the camera has finished moving; the plain camera always has.
     virtual int isFinished();
 
-    void func_0026B4E8(char index);
-    void func_0026B760(char index);
-    void func_0026B8A8(char index);
-    void func_0026B9F0(char index);
+    // Descriptive name: moves the camera to the next or previous rider.
+    void moveToCharacter(char index);
+    // Descriptive name: moves the camera to the rider that the select screen opens with.
+    void showCharacter(char index);
+    // Descriptive name: moves the camera to the rider the player has chosen.
+    void showChosenCharacter(char index);
+    // Descriptive name: moves the camera to the rider for their menu.
+    void showCharacterToModify(char index);
     // Descriptive name: moves the camera for the choice of a board, or back.
     void moveForBoard(int flag);
     // Descriptive name: moves the camera for the choice of an outfit, or back.
     void moveForBody(int flag);
     // Descriptive name: moves the camera to one of the front end's places.
     int goToPlace(int value); // tFE3DCameraPlace
-    void func_0026C090(char index);
-    void func_0026C1A8(char index);
-    void func_0026C2C0(char index); // doesn't read it, but its caller passes one
+    // Descriptive name: moves the camera left to the venue.
+    void moveToPreviousVenue(char index);
+    // Descriptive name: moves the camera right to the venue.
+    void moveToNextVenue(char index);
+    // Descriptive name: moves the camera to the venue the player has chosen. It takes VenuePlace, not the argument.
+    void showChosenVenue(char index);
     // Descriptive name: Switches to the scripted camera and starts a camera script.
     void startScript(int index);
     // Descriptive name: Whether the scripted camera is the current one.
     int isScripted() { return Current == &Scripted; }
     // Descriptive name: Makes the scripted camera's script end at once.
     void rushScript() { Scripted.rushScript(); }
-    char func_0026C428() { return Unknown185; }
+    // Descriptive name: Returns the place of the venue the camera is at.
+    char getVenuePlace() { return VenuePlace; }
 
     /* 0xB0 */ cFE3DCamera* Current;
     /* 0xC0 */ cFE3DCameraScripted Scripted;
-    /* 0x180 */ int Unknown180;
-    /* 0x184 */ char Unknown184;
-    /* 0x185 */ char Unknown185;
+    /* 0x180 */ int Place; // a tFE3DCameraPlace
+    /* 0x184 */ char CharacterPlace; // a tCharacterPlace
+    /* 0x185 */ char VenuePlace;
 };
 
 #endif /* FE_FE3DANIM_H */
