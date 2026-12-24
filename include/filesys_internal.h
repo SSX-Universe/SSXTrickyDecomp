@@ -80,7 +80,7 @@ int FILE_sizez(const char* name);
 int FILE_save(const char* path, const char* data, int size);
 int FILE_savez(const char* path, const char* data, int size);
 // Runs func(priority, data) as one uninterrupted file operation and returns its result.
-int FILESYS_atomic(int (*func)(int priority, void* data), int arg1, int priority, void* data);
+int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data);
 void ASYNCFILE_init(int requests, int memtype);
 void ASYNCFILE_restore(void);
 int ASYNCFILE_loadat(const char* name, void* address, int maxsize);
@@ -107,7 +107,7 @@ char* BIG_name(const void* data, int index, char* buffer);
 void FILEDEV_setcurrentpath(const char* path);
 void FILEDEV_getcurrentpath(char* dest);
 int CDVD_findfile(const char* name, unsigned int mode, int* index);
-int CDVD_getentry(int index, char* name, int* first);
+int CDVD_getentry(int index, char* name, int* size);
 int CDVD_readstep(int fd, void* data, int offset, int size);
 
 // sceOpen's flags and sceLseek's whence.

@@ -113,14 +113,14 @@ int iSPCH_FindSubBank(unsigned short id, unsigned short subId)
 INCLUDE_ASM("lib/spch/spchbank", iSPCH_TestSubBankBounds);
 #ifdef SKIP_ASM
 // Whether a bank has a row with this number.
-int iSPCH_TestSubBankBounds(int index, unsigned int value)
+int iSPCH_TestSubBankBounds(int bankIndex, unsigned int row)
 {
     int result = 0;
 
-    if (gVoxBanks != 0 && index >= 0) {
-        VOXBANKHDR* bank = gVoxBanks[index];
+    if (gVoxBanks != 0 && bankIndex >= 0) {
+        VOXBANKHDR* bank = gVoxBanks[bankIndex];
         if (bank->limit != 0xFFFF) {
-            result = value < bank->limit;
+            result = row < bank->limit;
         }
     }
     return result;

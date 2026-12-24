@@ -272,9 +272,9 @@ int cTextBlock::addText(const char* text)
 INCLUDE_ASM("ui/textblock", setLineHeight__10cTextBlockf);
 #ifdef SKIP_ASM
 // Sets the height of a line.
-void cTextBlock::setLineHeight(float value)
+void cTextBlock::setLineHeight(float height)
 {
-    LineHeight = value;
+    LineHeight = height;
 }
 #endif
 

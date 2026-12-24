@@ -599,16 +599,16 @@ void SPCH_PlayLastEvent(int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_Play);
 #ifdef SKIP_ASM
-int SPCH_Play(int key)
+int SPCH_Play(int channel)
 {
     int result = 0;
 
     if (!gSPCHPlayStatus) {
         gSPCHPlayStatus = 1;
-        if (iSPCH_OneChosen(key)) {
-            result = iSPCH_PlayChosen(key);
-        } else if (SPCH_Choose(key)) {
-            result = iSPCH_PlayChosen(key);
+        if (iSPCH_OneChosen(channel)) {
+            result = iSPCH_PlayChosen(channel);
+        } else if (SPCH_Choose(channel)) {
+            result = iSPCH_PlayChosen(channel);
         }
     }
     gSPCHPlayStatus = 0;
@@ -680,10 +680,10 @@ void SPCH_SetFilter(int filter, int channel)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
-void SPCH_GetEventDatInfo(VoxDat* bank, int* a, int* b)
+void SPCH_GetEventDatInfo(VoxDat* bank, int* unknown08, int* datId)
 {
-    *a = bank->Unknown08;
-    *b = bank->datId;
+    *unknown08 = bank->Unknown08;
+    *datId = bank->datId;
 }
 #endif
 

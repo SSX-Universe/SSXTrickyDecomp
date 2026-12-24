@@ -36,7 +36,7 @@ public:
         }
     }
     // Sets whether the text has a shadow.
-    void setShadow(bool value) { HasShadow = value; }
+    void setShadow(bool shadow) { HasShadow = shadow; }
     // Resets the text, the scale and the line height.
     void init();
     // Returns the number of lines of the text.
@@ -62,7 +62,7 @@ public:
     // Adds the text to the box and wraps it.
     int addText(const char* text);
     // Sets the height of a line.
-    void setLineHeight(float value);
+    void setLineHeight(float height);
     // Returns the height of a line.
     float getLineHeight() { return LineHeight; }
     // Sets the scale of the text.

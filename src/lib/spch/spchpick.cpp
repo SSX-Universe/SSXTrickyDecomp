@@ -54,12 +54,6 @@ inline char* contextData(VoxEvent* rec)
     return reinterpret_cast<char*>(eventRules(rec)) + ((rec->numrules * 3 + 3) & ~3);
 }
 
-// Descriptive name: for each sentence, the event values its context needs, as validParmsMask gives them.
-inline unsigned short* contextMasks(VoxEvent* rec)
-{
-    return reinterpret_cast<unsigned short*>(contextData(rec) + 4);
-}
-
 // Descriptive name: a sentence of an event.
 inline VoxSentence* sentenceAt(VoxEvent* rec, int i)
 {
@@ -905,7 +899,7 @@ int iSPCH_ChooseSentence(int* data)
                     return result;
                 }
                 sentence = sentenceAt(rec, index);
-                if (hasContext && contextMasks(rec)[index] != mask) {
+                if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
                     fits = 0;
                 }
                 if (fits) {
@@ -951,9 +945,9 @@ int iSPCH_ChooseSingleSentence(int index)
 
 INCLUDE_ASM("lib/spch/spchpick", SPCH_SetPreLoadTicks);
 #ifdef SKIP_ASM
-void SPCH_SetPreLoadTicks(int value)
+void SPCH_SetPreLoadTicks(int ticks)
 {
-    gPreLoadTicks = value;
+    gPreLoadTicks = ticks;
 }
 #endif
 

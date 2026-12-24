@@ -652,7 +652,7 @@ float SNDI_sin(float angle);
 float SNDI_cos(float angle);
 int SNDPLATFORM_stop(int key);
 int SNDPLATFORM_setpitch(int key);
-int SNDPLATFORM_setfxlevel(int voice, int bus);
+int SNDPLATFORM_setfxlevel(int key, int bus);
 int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
                            int highpasscutoff);
 
@@ -677,8 +677,8 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);
 void SNDSTRMI_service(void);
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap);
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type);
-int SNDI_fxrestore(int flags, int value, int type, int param1, int param2);
-int SNDI_fxbuslevel(int flags, int value);
+int SNDI_fxrestore(int flags, int level, int type, int param1, int param2);
+int SNDI_fxbuslevel(int flags, int level);
 void SNDI_memcpy(void* dest, const void* src, int size); // copies memory
 int SNDPKTPLAY_overhead(int packets);
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
@@ -701,7 +701,7 @@ int SNDSYS_inited(void);
 int SNDMEMI_percentused(void);
 void SNDSYS_service(void);
 void SNDstopall(void);
-int SNDfxlevel(int handle, int bus, int value);
+int SNDfxlevel(int handle, int bus, int level);
 int SNDrelease(int handle);
 int SND_attrsetdef(SNDSAMPLEATTR* attr);
 void SNDI_calcfxlevel(int bus, int voice);

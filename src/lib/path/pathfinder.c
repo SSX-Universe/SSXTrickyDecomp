@@ -207,7 +207,7 @@ short PATHI_enternode(short current, short target, unsigned char selector)
 INCLUDE_ASM("lib/path/pathfinder", PATHI_routenode);
 #ifdef SKIP_ASM
 // Maps a node through the route list of node index: a list of (from, to) pairs.
-int PATHI_routenode(int index, int value)
+int PATHI_routenode(int index, int node)
 {
     PATHPROJECT* project;
     int list;
@@ -216,23 +216,23 @@ int PATHI_routenode(int index, int value)
     int* pairs;
     int i;
     if (index < 0) {
-        return value;
+        return node;
     }
     project = pfstate;
     list = ((PATHFINDNODE*)((int*)project->Map + project->NodeOffsets[index]))->Route;
     if (!list) {
-        return value;
+        return node;
     }
     start = project->RouteOffsets[list - 1];
     count = project->RouteOffsets[list] - start;
     pairs = (int*)project->Map + start;
     for (i = 0; i < count; i++) {
         int pair = pairs[i];
-        if (value == pair >> 16) {
-            value = pair & 0xFFFF;
+        if (node == pair >> 16) {
+            node = pair & 0xFFFF;
         }
     }
-    return value;
+    return node;
 }
 #endif
 
@@ -966,7 +966,7 @@ int PATH_streammemsize(int count, int priority)
 INCLUDE_ASM("lib/path/pathfinder", PATH_setprojectparms);
 #ifdef SKIP_ASM
 // Sets the service periods of the projects a mask selects.
-void PATH_setprojectparms(unsigned int projects, int first, int second)
+void PATH_setprojectparms(unsigned int projects, int servicestep, int servicestepB)
 {
     int i;
     if (!inited || pflock >= 0) {
@@ -974,8 +974,8 @@ void PATH_setprojectparms(unsigned int projects, int first, int second)
     }
     for (i = 0; i < PATH_MAXPROJECTS; i++) {
         if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
-            pfstate->ServiceStep = first;
-            pfstate->ServiceStepB = second;
+            pfstate->ServiceStep = servicestep;
+            pfstate->ServiceStepB = servicestepB;
         }
     }
     pfstate = 0;

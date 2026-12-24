@@ -1694,15 +1694,15 @@ int SNDDRV_transferspace(void)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
 #ifdef SKIP_ASM
 // Copies count quadwords to the scratchpad; the flag SPRDMA_WAIT waits for the end.
-void SNDDRV_dmatospr(int a, int b, int count, int flags)
+void SNDDRV_dmatospr(int source, int dest, int count, int flags)
 {
     int status;
 
     do {
         status = *D9_CHCR;
     } while (status & DMACHCR_START);
-    *D9_MADR = a;
-    *D9_SADR = b;
+    *D9_MADR = source;
+    *D9_SADR = dest;
     *D9_QWC = count;
     *D9_CHCR = DMACHCR_START;
     if (flags & SPRDMA_WAIT) {
@@ -1716,15 +1716,15 @@ void SNDDRV_dmatospr(int a, int b, int count, int flags)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmafromspr);
 #ifdef SKIP_ASM
 // Copies count quadwords from the scratchpad; the flag SPRDMA_WAIT waits for the end.
-void SNDDRV_dmafromspr(int a, int b, int count, int flags)
+void SNDDRV_dmafromspr(int source, int dest, int count, int flags)
 {
     int status;
 
     do {
         status = *D8_CHCR;
     } while (status & DMACHCR_START);
-    *D8_MADR = b;
-    *D8_SADR = a;
+    *D8_MADR = dest;
+    *D8_SADR = source;
     *D8_QWC = count;
     *D8_CHCR = DMACHCR_START;
     if (flags & SPRDMA_WAIT) {

@@ -7,7 +7,7 @@
 // needs them.
 #ifdef __cplusplus
 extern "C" {
-int FILESYS_completeop(int operation);
+int FILESYS_completeop(int op);
 int REAL__unpack_wrapper_(const void* data, void* dest);
 int REAL__unpacksize_wrapper_(const void* data);
 #endif

@@ -14,12 +14,12 @@
 INCLUDE_ASM("snd/cmn/sbadd", SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi);
 #ifdef SKIP_ASM
 // Hands each of a patch's user data blocks, last first, to every user-data client.
-void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event)
+void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int type)
 {
     while (patch->numuserdata > 0) {
         SNDUSERDATACBINFO info;
         patch->numuserdata--;
-        info.type = event;
+        info.type = type;
         info.pdata = patch->puserdata[patch->numuserdata];
         info.size = patch->userdatasize[patch->numuserdata];
         for (int i = 0; i < sndgs.numuserdataclients; i++) {

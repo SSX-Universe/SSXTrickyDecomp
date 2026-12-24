@@ -168,9 +168,9 @@ int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_TestRuleBits);
 #ifdef SKIP_ASM
 // Whether the rule bits are the ones a sentence needs; the ones in ignore don't matter.
-int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key)
+int iSPCH_TestRuleBits(unsigned char bits, unsigned char ignore, EventSpec* key)
 {
     int care = key->mask & ~ignore;
-    return ((key->value ^ value) & care) == 0;
+    return ((key->value ^ bits) & care) == 0;
 }
 #endif
