@@ -183,7 +183,7 @@ void cRailSlideMotion::resolve()
         spin.IsLateSpin = false;
         setControlState(CS_Spin);
     } else {
-        SphereTree.sphMask = 3;
+        SphereTree.sphMask = 3; // the body and the head
         checkObjectCollisions();
         checkTerrainCollision();
         SphereTree.sphMask = 0xFFFFFFFF;

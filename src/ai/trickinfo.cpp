@@ -74,6 +74,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
             break;
         }
     }
+    // The letters a, d, x and w stand for the pictures of the directions left, right, down and up (kTrickTextPictures).
     if (spins) {
         if (spins < 0) {
             text[0] = 'a';

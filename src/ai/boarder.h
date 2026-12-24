@@ -12,6 +12,7 @@
 #include "object/broadphasebox.h"
 #include "ai/boardermodel.h"
 #include "ai/boardercache.h"
+#include "util/surfprop.h"
 
 class cBoarderHandler;
 class cBxCamera;
@@ -79,8 +80,8 @@ public:
     /* 0x02C */ int Unknown3C;
     /* 0x030 */ tOpponentInfo Slots[6];
     /* 0x0F0 */ int CheckID; // the rider whose distance sets this one's speed, -1 for none (SSX 3 name)
-    /* 0x0F4 */ float LoCheckOffset; // cComputer compares how far another rider is ahead with it
-    /* 0x0F8 */ float HiCheckOffset; // the same, the upper one of the two
+    /* 0x0F4 */ float LoCheckOffset; // how far ahead of the rider in CheckID this one should at least be; below 0 is behind
+    /* 0x0F8 */ float HiCheckOffset; // and how far at most
     /* 0x0FC */ int PrevRanking; // the RaceRanking the audio was last told
     /* 0x100 */ int RaceRanking;
     // Descriptive name: The laps still to ride, 0 on a course without laps.
@@ -223,7 +224,8 @@ public:
     virtual ~cBoarder();
     virtual void update();
     virtual void initAlways();
-    void func_00122EA8() { FinishTime = 0; }
+    // Descriptive name.
+    void clearFinishTime() { FinishTime = 0; }
     bool isPastFinishLine() { return FinishTime >= 0; }
     // Descriptive name: the finish time in hundredths of a second, below 0 until then.
     int getFinishTime() { return FinishTime; }
@@ -235,7 +237,8 @@ public:
     void clearPrevGridCell() { PrevGridCell = -1; }
     virtual void getControlCmd(tControlCmd*) {}
     int getDriver() { return Driver; }
-    int func_00122E40() { return BoardKind; }
+    // Descriptive name: getBoardKind as a number. Nothing calls it.
+    int getBoardNumber() { return BoardKind; }
     int getMotionState() { return MotionState; }
     eControlState getControlState() { return ControlState; }
     virtual void flagEventPathEvent(tPathEventNode* event);
@@ -273,7 +276,7 @@ public:
     // Descriptive name: the value between two others, by an amount out of 255.
     float mixByte(float from, float to, unsigned char amount) { return from + amount * (to - from) * (1.0f / 255.0f); }
     // Descriptive name: whether a rider can land on a surface.
-    bool isLandableSurface(int type) { return type != 6 && type != 10; }
+    bool isLandableSurface(int type) { return type != 6 && type != eST_Rock_WipeOut; }
     // Descriptive name: the change of a rider in the air. Drag on the horizontal velocity, and a weaker gravity while rising
     // (what SSX 3's cAirPredictor::simOneTick does in one step). In line four times in predictFlight.
     void getFlightChange(const tFlight& flight, tFlight& change)

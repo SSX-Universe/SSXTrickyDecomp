@@ -59,7 +59,7 @@ float cComputer::calcTurn(const t4vect& target)
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: a value scaled by the rider's accuracy, unless that is 1. Written in place, followPathCruise doesn't match.
+// Descriptive name: a value scaled by the rider's accuracy, unless that is 1.
 static inline float scaleByAccuracy(float accuracy, float value)
 {
     if (accuracy != 1.0f) {
@@ -75,14 +75,14 @@ INCLUDE_ASM("ai/cmpturn", followPathCruise__9cComputerP11tControlCmd);
 // switches to the jump setup; a rider near by switches to attacking or avoiding them.
 void cComputer::followPathCruise(tControlCmd* cmd)
 {
-    cmd->CruiseCmd.CruiseTurn = static_cast<int>(calcTurn(IntersectPos) * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(calcTurn(IntersectPos) * kFullStick);
 
     int inZone;
     if (checkForSpeedZone(&mDesiredSpeed, &inZone)) {
         float speed = ~static_cast<t4Vector&>(Velocity);
         if (mDesiredSpeed + SpeedTolerance < speed) {
             if (inZone) {
-                cmd->CruiseCmd.CruiseBrake = 31;
+                cmd->CruiseCmd.CruiseBrake = kFullStick;
             }
         } else if (speed < scaleByAccuracy(mAccuracy, mDesiredSpeed - SpeedTolerance)) {
             if (inZone) {
@@ -132,7 +132,7 @@ void cComputer::jumpSetupCruise(tControlCmd* cmd)
     }
 
     float turn = calcTurn(IntersectPos);
-    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * kFullStick);
     float speed = ~static_cast<t4Vector&>(Velocity);
     if (reached && PathDistXY < 153.10213f && EA::Math::fAbs(turn) < 0.53616524f) {
         setupPrewindState(spin, flip);
@@ -140,7 +140,7 @@ void cComputer::jumpSetupCruise(tControlCmd* cmd)
     } else if (speed < mDesiredSpeed - SpeedTolerance) {
         setupRecklessCrouch(cmd);
     } else if (mDesiredSpeed + SpeedTolerance < speed) {
-        cmd->CruiseCmd.CruiseBrake = 31;
+        cmd->CruiseCmd.CruiseBrake = kFullStick;
     }
 }
 #endif
@@ -159,7 +159,7 @@ void cComputer::attackTargetCruise(tControlCmd* cmd)
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);
         if (Slots[mTargetID].XYDist > 200.0f && targetSpeed + 0.0f < speed) {
-            cmd->CruiseCmd.CruiseBrake = 31;
+            cmd->CruiseCmd.CruiseBrake = kFullStick;
         }
     } else {
         t4Vector dir = !static_cast<t4Vector&>(target->Velocity);
@@ -173,11 +173,11 @@ void cComputer::attackTargetCruise(tControlCmd* cmd)
         } else if (speed < targetSpeed - 0.0f) {
             setupCrouch(cmd);
         } else if (targetSpeed + 0.0f < speed) {
-            cmd->CruiseCmd.CruiseBrake = 31;
+            cmd->CruiseCmd.CruiseBrake = kFullStick;
         }
         turn = calcTurn(aim);
     }
-    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * kFullStick);
 
     int reached;
     int spin;
@@ -233,7 +233,7 @@ void cComputer::avoidTargetCruise(tControlCmd* cmd)
             setupRecklessCrouch(cmd);
         }
     }
-    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * 31.0f);
+    cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * kFullStick);
 
     int reached;
     int spin;

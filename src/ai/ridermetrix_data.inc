@@ -49,7 +49,15 @@ static const char* gStrTrickNameGrab[102] = {
     "Pirouette Grind ", "Bronco Buster ", "Walking The Dog ", "SuperMan Barspin ", "Pommel Me ", "HeadSpin 2 Poseur ",
     "LaLaLa Lock Step ", "Guillotine ", "Soul Grind ", "Hang 10 Backflip ", "Aerial Spock 540 ", "Combo Grab "
 };
-static int gKickerSpecial[21][7] = {
+// Descriptive names: how the two tables of named tricks are laid out. A row for every spin: none, 180 to 1800 degrees
+// frontside, the same backside. A column for every flip: none, one to three forwards, one to three backwards.
+enum {
+    kMaxNamedSpins = 10, // half turns
+    kMaxNamedFlips = 3,
+    kNumSpinRows = 1 + 2 * kMaxNamedSpins,
+    kNumFlipColumns = 1 + 2 * kMaxNamedFlips
+};
+static int gKickerSpecial[kNumSpinRows][kNumFlipColumns] = {
     { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 6, 16, 0, 25, 35 }, { 0, 0, 0, 17, 0, 0, 36 }, { 0, 0, 7, 18, 0, 26, 37 },
     { 0, 0, 8, 19, 0, 27, 43 }, { 0, 0, 9, 0, 0, 28, 0 }, { 0, 0, 10, 0, 0, 29, 0 }, { 0, 0, 0, 0, 0, 0, 0 },
@@ -57,7 +65,7 @@ static int gKickerSpecial[21][7] = {
     { 0, 0, 0, 22, 0, 0, 41 }, { 0, 0, 12, 23, 0, 31, 42 }, { 0, 0, 13, 24, 0, 32, 43 }, { 0, 0, 14, 0, 0, 33, 0 },
     { 0, 0, 15, 0, 0, 34, 0 }
 };
-static int gWallSpecial[21][7] = {
+static int gWallSpecial[kNumSpinRows][kNumFlipColumns] = {
     { 0, 2, 0, 0, 2, 0, 0 }, { 0, 0, 0, 0, 1, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 }, { 0, 5, 6, 16, 0, 25, 35 }, { 0, 0, 0, 17, 0, 0, 36 }, { 0, 0, 7, 18, 0, 26, 37 },
     { 0, 0, 8, 19, 0, 27, 43 }, { 0, 0, 9, 0, 0, 28, 0 }, { 0, 0, 10, 0, 0, 29, 0 }, { 0, 0, 0, 0, 1, 0, 0 },

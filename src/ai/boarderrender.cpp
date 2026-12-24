@@ -118,7 +118,7 @@ void cSnowStrips::shapeArch(tSnowStrip& strip, float size, const t4Vector& norma
 INCLUDE_ASM("ai/boarderrender", shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff);
 #ifdef SKIP_ASM
 // Shapes a strip as a fan, tapering to its two ends.
-// Partial, 97.9% (doc/problematic_functions.md).
+// Partial: see doc/problematic_functions.md.
 void cSnowStrips::shapeFan(tSnowStrip& strip, float size, const t4Vector& normal, const t4Vector& forward,
                                           const t4Vector& side, const t4Vector& across, float width,
                                           float alpha, float rise)
@@ -184,6 +184,10 @@ void cSnowStrips::addTrail(cBoarder* boarder, const t4Vector& position, const t4
 
 INCLUDE_ASM("ai/boarderrender", addLanding__11cSnowStripsP8cBoarderf);
 #ifdef SKIP_ASM
+// Descriptive names, in cm/s: how hard a landing must be to throw up a strip, and from where on it gets no larger.
+static const float kSoftLanding = 154.46002f;
+static const float kHardLanding = 490.53189f;
+
 // Throws up a strip from a landing.
 void cSnowStrips::addLanding(cBoarder* boarder, float amount)
 {
@@ -192,11 +196,11 @@ void cSnowStrips::addLanding(cBoarder* boarder, float amount)
         return;
     }
     float speed = amount * -0.28114587f;
-    if (speed <= 154.46002f) {
+    if (speed <= kSoftLanding) {
         return;
     }
-    if (speed > 490.53189f) {
-        speed = 490.53189f;
+    if (speed > kHardLanding) {
+        speed = kHardLanding;
     }
     if (NumStrips < kMaxStrips) {
         NumStrips++;
@@ -206,7 +210,7 @@ void cSnowStrips::addLanding(cBoarder* boarder, float amount)
     t4Vector flat = boarder->Velocity - boarder->GroundNormal * (boarder->Velocity * boarder->GroundNormal);
     t4Vector side = !(flat % boarder->GroundNormal);
     t4Vector forward = boarder->GroundNormal % side;
-    strip.Life = (speed * (0.8f / 490.53189f) + 0.2f) * kStripLife;
+    strip.Life = (speed * (0.8f / kHardLanding) + 0.2f) * kStripLife;
     strip.NumPoints = tSnowStrip::kMaxPoints;
     strip.Age = 0.0f;
     strip.Colour = boarder->Handler->TotalLight;
@@ -223,7 +227,7 @@ INCLUDE_ASM("ai/boarderrender", update__11cSnowStripsP8cBoarder);
 void cSnowStrips::update(cBoarder* boarder)
 {
     RecentTrail *= 0.6666666f;
-    float lean = EA::Math::fAbs(boarder->Brake.X); // named: the match needs it
+    float lean = EA::Math::fAbs(boarder->Brake.X);
     if (boarder->HitType != kHITTYPE_ANIMATED && lean > 0.7f && boarder->MotionState == MS_Ground) {
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
         if (NextStripTime <= 0.0f || surface->StripOpacity < 0.02f) {
@@ -299,8 +303,7 @@ t4Vector cSnowStrips::getPoint(const tSnowStrip* strip, int index, float time)
 
 INCLUDE_ASM("ai/boarderrender", render__11cSnowStrips);
 #ifdef SKIP_ASM
-// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. A function because the
-// match needs it.
+// Descriptive name: a colour channel of a strip, brightened, as the GS takes it.
 static inline int brightChannel(float value)
 {
     return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
@@ -444,7 +447,7 @@ void cSnowBursts::addLanding(cBoarder* boarder, float speed)
 INCLUDE_ASM("ai/boarderrender", addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f);
 #ifdef SKIP_ASM
 // Adds one burst of the light's colour, half greyed, moving over the surface.
-// Partial, 97.7% (doc/problematic_functions.md).
+// Partial: see doc/problematic_functions.md.
 void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector& position,
                                          const t4Vector& normal, const t4Vector& velocity, float amount)
 {
@@ -476,7 +479,7 @@ INCLUDE_ASM("ai/boarderrender", update__11cSnowBurstsP8cBoarder);
 void cSnowBursts::update(cBoarder* boarder)
 {
     Strips.update(boarder);
-    float speed = ~boarder->Velocity; // the rider's speed; named: the match needs it
+    float speed = ~boarder->Velocity; // the rider's speed
     if (boarder->HitType != kHITTYPE_ANIMATED && fabsf(boarder->Brake.X) > 0.7f &&
         boarder->MotionState == MS_Ground && speed > kph2cps(10)) {
         Strength = minFloat(Strength + 0.05f, 1.0f);
@@ -525,7 +528,7 @@ void cSnowBursts::render()
             size = (burst.Age - 0.2f) * 130.0f / 1.8f + 120.0f;
             burst.Colour.Values[0] = left * (left * 0.4f + 0.6f) * burst.MaxAlpha;
         }
-        // where the burst is drawn; named: the match needs it
+        // where the burst is drawn
         t4Vector position = burst.Position + (size * 0.9f) * burst.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), burst.TexCorners[0], burst.TexCorners[1],
                              reinterpret_cast<const tARGB&>(burst.Colour));
@@ -640,7 +643,7 @@ void cSnowPuffs::render()
             puff.Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
                                    (puff.Life - puff.FadeInTime);
         }
-        // where the puff is drawn; named: the match needs it
+        // where the puff is drawn
         t4Vector position = puff.Position + (size * 0.5f) * puff.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
                              reinterpret_cast<const tARGB&>(puff.Colour));
@@ -758,7 +761,7 @@ void cPowderPuffs::render()
             Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
                             (puff.Life - puff.FadeInTime);
         }
-        // where the puff is drawn; named: the match needs it
+        // where the puff is drawn
         t4Vector position = Centre + (puff.Along - puff.Age * 200.0f) * Forward +
                             puff.Across * Side + (size * 0.5f) * Up;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
@@ -1004,7 +1007,7 @@ void cBoardEmitters::reset()
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoardEmittersP8cBoarder);
 #ifdef SKIP_ASM
-// Partial, 99.97% (doc/problematic_functions.md).
+// Partial: see doc/problematic_functions.md.
 // Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
 // sparks on the hard surfaces.
 void cBoardEmitters::update(cBoarder* boarder)
@@ -1034,8 +1037,8 @@ void cBoardEmitters::update(cBoarder* boarder)
     float rate = 0.0f; // particles a second
 
     if (boarder->MotionState == MS_Ground && boarder->HitType != kHITTYPE_ANIMATED) {
-        if (boarder->SurfaceType == 9 || boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 ||
-            boarder->SurfaceType == 19) {
+        if (boarder->SurfaceType == eST_Rock_Surface || boarder->SurfaceType == eST_Metal_Surface ||
+            boarder->SurfaceType == eST_Chute || boarder->SurfaceType == eST_Chute_Plain) {
             // Nothing but the sparks further down.
             throwing = boarder->Velocity;
             texture = FXTEX_SWP2;
@@ -1093,7 +1096,8 @@ void cBoardEmitters::update(cBoarder* boarder)
         texture = FXTEX_SWP2;
     } else if (boarder->MotionState == MS_Railslide) {
         IsInAir = false;
-        if (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
+        if (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == eST_Chute ||
+            boarder->SurfaceType == eST_Chute_Plain) {
             rate = 0.0f;
         } else {
             rate = 30.0f;
@@ -1161,8 +1165,8 @@ void cBoardEmitters::update(cBoarder* boarder)
     // Sparks where the board scrapes over something hard, and now and then a shower of them.
     int onRail = boarder->MotionState == MS_Railslide;
     if ((boarder->MotionState == MS_Ground || onRail) &&
-        (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19 ||
-         boarder->SurfaceType == 9)) {
+        (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == eST_Chute ||
+         boarder->SurfaceType == eST_Chute_Plain || boarder->SurfaceType == eST_Rock_Surface)) {
         t4Vector position = boarder->SurfacePos + 0.02f * boarder->Velocity;
         if (onRail) {
             position += 0.02f * boarder->Velocity;
@@ -1259,20 +1263,20 @@ void cBoardTrailRing::reset()
     NextRecord = 0;
     TrailFade = 0.0f;
     for (int i = 0; i < kMaxRecords; i++) {
-        Records[i].Fade = Records[i].LeftLight = Records[i].RightLight = Records[i].LeftAlpha =
-            Records[i].RightAlpha = 0.0f;
+        Records[i].Fade = Records[i].RightLight = Records[i].LeftLight = Records[i].RightAlpha =
+            Records[i].LeftAlpha = 0.0f;
     }
     LastPosition = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     RecordDrawn = false;
     LastDirection = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     LastWidth = 0.0f;
-    Current.Fade = Current.LeftLight = Current.RightLight = Current.LeftAlpha = Current.RightAlpha = 0.0f;
+    Current.Fade = Current.RightLight = Current.LeftLight = Current.RightAlpha = Current.LeftAlpha = 0.0f;
 }
 #endif
 
 INCLUDE_ASM("ai/boarderrender", getLight__15cBoardTrailRingP15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
-// The three below have descriptive names; the match needs them as functions.
+// The three below have descriptive names.
 // The sum of a colour's red, green and blue.
 static inline float brightness(const tBoarderRenderVector& colour)
 {
@@ -1424,7 +1428,7 @@ INCLUDE_RODATA("ai/boarderrender", D_00369A50);
 
 INCLUDE_ASM("ai/boarderrender", update__15cBoardTrailRingP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive names, from update. The match needs them as functions.
+// Descriptive names.
 // The part of a vector along a unit vector.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
@@ -1450,6 +1454,7 @@ static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 // Makes the trail of the board: a new record when the rider has moved or turned far enough.
 void cBoardTrailRing::update(cBoarder* boarder)
 {
+    // What the board leaves a trail in, and how often the trail's picture repeats.
     float textureScale = 0.0f;
     bool isMade;
     switch (boarder->SurfaceType) {
@@ -1470,18 +1475,18 @@ void cBoardTrailRing::update(cBoarder* boarder)
         textureScale = 0.016661247f;
         isMade = true;
         break;
-    case 0:
+    case eST_Reset:
     case 6:
     case 7:
-    case 9:
-    case 10:
+    case eST_Rock_Surface:
+    case eST_Rock_WipeOut:
     case 11:
     case eST_Wood_Surface:
     case eST_Metal_Surface:
     case eST_Glass_Surface:
-    case 17:
-    case 18:
-    case 19:
+    case eST_NoCollision:
+    case eST_Chute:
+    case eST_Chute_Plain:
     default:
         isMade = false;
         break;
@@ -1502,8 +1507,8 @@ void cBoardTrailRing::update(cBoarder* boarder)
                     index += kMaxRecords;
                 }
                 Records[index].Fade *= fade;
-                Records[index].LeftAlpha = Records[index].LeftLight * Records[index].Fade;
                 Records[index].RightAlpha = Records[index].RightLight * Records[index].Fade;
+                Records[index].LeftAlpha = Records[index].LeftLight * Records[index].Fade;
                 fade += 0.3f;
                 if (fade >= 1.0f) {
                     break;
@@ -1513,8 +1518,8 @@ void cBoardTrailRing::update(cBoarder* boarder)
         }
         TrailFade = 0.0f;
         RecordDrawn = false;
-        Records[NextRecord].Fade = Records[NextRecord].LeftLight = Records[NextRecord].RightLight =
-            Records[NextRecord].LeftAlpha = Records[NextRecord].RightAlpha = TrailFade;
+        Records[NextRecord].Fade = Records[NextRecord].RightLight = Records[NextRecord].LeftLight =
+            Records[NextRecord].RightAlpha = Records[NextRecord].LeftAlpha = TrailFade;
         return;
     }
 
@@ -1541,21 +1546,22 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector other = tip1 - tail0;
     float acrossWidth = across * side;
     float otherWidth = other * side;
-    // The edge of the track that faces the light is drawn brighter, the other darker, and more so the further the rider leans.
-    bool isLitFromRight = getLight(boarder->Handler, side) < getLight(boarder->Handler, -side);
+    // The edge of the track that faces the light, the one on the far side, is drawn brighter and the other darker, and more so
+    // the further the rider leans.
+    bool isLitFromLeft = getLight(boarder->Handler, side) < getLight(boarder->Handler, -side);
     float ramp = TrailFade;
     if (ramp == 0.0f) {
-        LightSide = isLitFromRight ? 1.0f : -1.0f;
+        LightSide = isLitFromLeft ? 1.0f : -1.0f;
     } else {
-        LightSide = clamp(LightSide + (isLitFromRight ? 1.0f / 30.0f : -1.0f / 30.0f), -1.0f, 1.0f);
+        LightSide = clamp(LightSide + (isLitFromLeft ? 1.0f / 30.0f : -1.0f / 30.0f), -1.0f, 1.0f);
     }
-    float left = LightSide * (2.0f / 3.0f);
-    float right = -LightSide * (2.0f / 3.0f);
+    float right = LightSide * (2.0f / 3.0f);
+    float left = -LightSide * (2.0f / 3.0f);
     float tilt = boarder->Lean.X;
     if (tilt > 0.0f) {
-        left *= tilt * 0.5f + 1.0f;
+        right *= tilt * 0.5f + 1.0f;
     } else {
-        right *= 1.0f - tilt * 0.5f;
+        left *= 1.0f - tilt * 0.5f;
     }
 
     t4Vector move;
@@ -1581,8 +1587,8 @@ void cBoardTrailRing::update(cBoarder* boarder)
         LastPosition = boarder->SurfacePos;
         LastDirection = move;
         LastWidth = width;
-        Records[NextRecord].Left = centre + offset;
-        Records[NextRecord].Right = centre - offset;
+        Records[NextRecord].Right = centre + offset;
+        Records[NextRecord].Left = centre - offset;
         Records[NextRecord].Width = width * textureScale;
         Records[NextRecord].SurfaceType = static_cast<eSurfaceType>(boarder->SurfaceType);
         Records[NextRecord].IsEnd = TrailFade == 0.0f;
@@ -1592,11 +1598,11 @@ void cBoardTrailRing::update(cBoarder* boarder)
             TrailFade = 1.0f;
         }
         float fade = TrailFade;
-        Records[NextRecord].RightAlpha = right * fade;
         Records[NextRecord].LeftAlpha = left * fade;
+        Records[NextRecord].RightAlpha = right * fade;
         Records[NextRecord].Fade = fade;
-        Records[NextRecord].RightLight = right;
         Records[NextRecord].LeftLight = left;
+        Records[NextRecord].RightLight = right;
         if (NumRecords < kMaxRecords) {
             NumRecords++;
         }
@@ -1620,10 +1626,10 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector offset = half(length, edge);
     t4Vector centre = above(boarder);
     Current.Width = length * textureScale;
-    Current.Left = centre + offset;
-    Current.Right = centre - offset;
-    Current.LeftAlpha = left * TrailFade;
+    Current.Right = centre + offset;
+    Current.Left = centre - offset;
     Current.RightAlpha = right * TrailFade;
+    Current.LeftAlpha = left * TrailFade;
     // When an edge would run back behind the last record, as in a turn on the spot, it stays where it was.
     if (NumRecords >= 2) {
         int index = NextRecord - 1;
@@ -1631,13 +1637,13 @@ void cBoardTrailRing::update(cBoarder* boarder)
             index += kMaxRecords;
         }
         tBoardTrailRecord& last = Records[index];
-        t4Vector step = Current.Left - last.Left;
-        if (step * boarder->Velocity < 0.0f) {
-            Current.Left = last.Left;
-        }
-        step = Current.Right - last.Right;
+        t4Vector step = Current.Right - last.Right;
         if (step * boarder->Velocity < 0.0f) {
             Current.Right = last.Right;
+        }
+        step = Current.Left - last.Left;
+        if (step * boarder->Velocity < 0.0f) {
+            Current.Left = last.Left;
         }
     }
     RecordDrawn = true;
@@ -1696,32 +1702,32 @@ void cBoardTrailRing::renderSide(int side)
     int count = 0;
     int odd = 0;
     tBxVertex vertices[202];
-    int wide = -1; // which edge has the wide end, 0 right and 1 left
+    int wide = -1; // which edge has the wide end, 0 left and 1 right
     tBxVertex* last[2];
     last[0] = 0;
     last[1] = 0;
     if (RecordDrawn) {
-        int left = static_cast<int>(Current.LeftAlpha * brightness);
         int right = static_cast<int>(Current.RightAlpha * brightness);
-        if (left < 0) {
-            left = 0;
-        }
+        int left = static_cast<int>(Current.LeftAlpha * brightness);
         if (right < 0) {
             right = 0;
         }
-        float leftU;
+        if (left < 0) {
+            left = 0;
+        }
         float rightU;
-        if (right < left) {
-            leftU = 0.0f;
-            rightU = Current.Width;
+        float leftU;
+        if (left < right) {
+            rightU = 0.0f;
+            leftU = Current.Width;
             wide = 0;
         } else {
-            leftU = Current.Width;
-            rightU = 0.0f;
+            rightU = Current.Width;
+            leftU = 0.0f;
             wide = 1;
         }
-        ADD_TRAIL_VERTEX(vertices, count, Current.Left - offset, left, leftU, 0.0f, last[0]);
-        ADD_TRAIL_VERTEX(vertices, count, Current.Right - offset, right, rightU, 0.0f, last[1]);
+        ADD_TRAIL_VERTEX(vertices, count, Current.Right - offset, right, rightU, 0.0f, last[0]);
+        ADD_TRAIL_VERTEX(vertices, count, Current.Left - offset, left, leftU, 0.0f, last[1]);
         odd = !odd;
     }
     int index = NextRecord - 1;
@@ -1729,43 +1735,43 @@ void cBoardTrailRing::renderSide(int side)
         if (index < 0) {
             index += kMaxRecords;
         }
-        int left = static_cast<int>(Records[index].LeftAlpha * brightness);
         int right = static_cast<int>(Records[index].RightAlpha * brightness);
-        if (left < 0) {
-            left = 0;
-        }
+        int left = static_cast<int>(Records[index].LeftAlpha * brightness);
         if (right < 0) {
             right = 0;
         }
-        float leftU;
+        if (left < 0) {
+            left = 0;
+        }
         float rightU;
-        if (right < left) {
-            leftU = 0.0f;
-            rightU = Records[index].Width;
+        float leftU;
+        if (left < right) {
+            rightU = 0.0f;
+            leftU = Records[index].Width;
             if (wide != 0) {
                 if (wide != -1) { // the edges change places: fade out here, so that the texture's jump isn't seen
-                    right = 0;
                     left = 0;
+                    right = 0;
                     last[0]->A = 0;
                     last[1]->A = 0;
                 }
                 wide = 0;
             }
         } else {
-            leftU = Records[index].Width;
-            rightU = 0.0f;
+            rightU = Records[index].Width;
+            leftU = 0.0f;
             if (wide != 1) {
                 if (wide != -1) { // the edges change places: fade out here, so that the texture's jump isn't seen
-                    right = 0;
                     left = 0;
+                    right = 0;
                     last[0]->A = 0;
                     last[1]->A = 0;
                 }
                 wide = 1;
             }
         }
-        ADD_TRAIL_VERTEX(vertices, count, Records[index].Left - offset, left, leftU, odd ? 1.0f : 0.0f, last[0]);
-        ADD_TRAIL_VERTEX(vertices, count, Records[index].Right - offset, right, rightU, odd ? 1.0f : 0.0f, last[1]);
+        ADD_TRAIL_VERTEX(vertices, count, Records[index].Right - offset, right, rightU, odd ? 1.0f : 0.0f, last[0]);
+        ADD_TRAIL_VERTEX(vertices, count, Records[index].Left - offset, left, leftU, odd ? 1.0f : 0.0f, last[1]);
         odd = !odd;
         if (Records[index].IsEnd) {
             if (count >= 3) {
@@ -1817,7 +1823,7 @@ void cPlayerIndicator::update(cBoarder* boarder)
     MiddlePoint = LowerPoint + t4Vector(0.0f, 0.0f, Height * 0.5f, 0.0f);
     TopPoint = LowerPoint + t4Vector(0.0f, 0.0f, Height, 0.0f);
 
-    // The four rows of the texture; the match needs the top one named.
+    // The four rows of the texture.
     float top = 0.0f;
     float bottom = (Height + FadeHeight) / TextureHeight;
     float lower = bottom - FadeHeight / TextureHeight;
@@ -2404,6 +2410,7 @@ void cBoarderRender::updateLOD()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector position = graphics->GetView() * Position;
+    // How far away the rider looks: a narrow view brings them nearer.
     float distance = position.Vector.Z;
     float sine;
     float cosine;
@@ -2412,20 +2419,20 @@ void cBoarderRender::updateLOD()
     distance *= 0.05f;
     if (distance < 26.020023f) {
         ModelLOD = 0;
-        Unknown3FC = 0;
+        SecondLOD = 0;
     } else if (distance < 45.182713f) {
         ModelLOD = 1;
-        Unknown3FC = 1;
+        SecondLOD = 1;
     } else {
         ModelLOD = 2;
-        Unknown3FC = 1;
+        SecondLOD = 1;
     }
     int last = Model.NumModels - 2;
     if (ModelLOD > last) {
         ModelLOD = last;
     }
-    if (Unknown3FC > last) {
-        Unknown3FC = last;
+    if (SecondLOD > last) {
+        SecondLOD = last;
     }
 }
 #endif

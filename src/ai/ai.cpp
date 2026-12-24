@@ -369,6 +369,13 @@ INCLUDE_ASM("ai/ai", rankRiders__3cAIi);
     } else {                                                     \
         (points) = 0;                                            \
     }
+// Descriptive name: keeps what a rider thinks of one of the two players for the results screen.
+#define KEEP_RELATION(record, slot, player)                                        \
+    (record).Relations[player] = static_cast<tResultRelation>((slot).Relation);    \
+    (record).AngerBefore[player] = (slot).StartAnger;                              \
+    (record).AngerAfter[player] = (slot).Anger;                                    \
+    (record).AttackPoints[player] = (slot).AttackPoints
+
 // Ranks the riders at the end of a race: gives each a time or a score, keeps what each did for the results screen, sorts
 // them and records the places. place is the place the player took, or below zero to work the places out.
 void cAI::rankRiders(int place)
@@ -406,6 +413,7 @@ void cAI::rankRiders(int place)
         }
     }
 
+    // Each rider's time or points: what they really got, or something made up that gives the player the place asked for.
     int next = 0; // the next of the times to give out
     for (i = 0; i < NumberOfRidersAllocated; i++) {
         int score = 50000; // the time in hundredths of a second
@@ -464,43 +472,24 @@ void cAI::rankRiders(int place)
         int index = rider->Entry->Index;
         results.FinishTimes[index] = score;
         results.Records[index] = stats;
+        // How they get on with the players.
         if (count == 1) {
             if (i == players[0]) {
                 results.Records[index].Relations[0] = RESULT_RELATION_SELF;
                 results.Records[index].Relations[1] = RESULT_RELATION_SELF;
             } else {
-                results.Records[index].Relations[0] =
-                    static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-                results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
-                results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
-                results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
+                KEEP_RELATION(results.Records[index], Boarders[i]->Slots[players[0]], 0);
                 results.Records[index].Relations[1] = RESULT_RELATION_SELF;
             }
         } else if (i == players[0]) {
             results.Records[index].Relations[0] = RESULT_RELATION_SELF;
-            results.Records[index].Relations[1] =
-                static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].StartAnger;
-            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Anger;
-            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].AttackPoints;
+            KEEP_RELATION(results.Records[index], Boarders[i]->Slots[players[1]], 1);
         } else if (i == players[1]) {
-            results.Records[index].Relations[0] =
-                static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
-            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
-            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
+            KEEP_RELATION(results.Records[index], Boarders[i]->Slots[players[0]], 0);
             results.Records[index].Relations[1] = RESULT_RELATION_SELF;
         } else {
-            results.Records[index].Relations[0] =
-                static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
-            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
-            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
-            results.Records[index].Relations[1] =
-                static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].StartAnger;
-            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Anger;
-            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].AttackPoints;
+            KEEP_RELATION(results.Records[index], Boarders[i]->Slots[players[0]], 0);
+            KEEP_RELATION(results.Records[index], Boarders[i]->Slots[players[1]], 1);
         }
         if (gGameData.Roster.Mode != kGameModePracticeFreeride) {
             if (i == players[0]) {

@@ -129,7 +129,7 @@ static inline int axisDirection(float value)
 void cPlayer::getControlCmd(tControlCmd* cmd)
 {
     MEM_fill(cmd, 0, sizeof(tControlCmd));
-    tBoarderInputRecord* record = reinterpret_cast<tBoarderInputRecord*>(func_00122FC8());
+    tBoarderInputRecord* record = getInputRecord();
     if (record) {
         MEM_fill(record, 0, sizeof(tBoarderInputRecord));
         record->ControlState = ControlState;
@@ -155,7 +155,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
     case CS_LandHard:
     case CS_LandNormal:
     case CS_GetupFromSit: {
-        float scale = 31.0f;
+        float scale = kFullStick;
         updateSpeedScale();
         cmd->CruiseCmd.CruiseTurn = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
         cmd->CruiseCmd.JumpPressed = Input->isExactPressed(kIS_Antic);
@@ -177,7 +177,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
         break;
     }
     case CS_Railslide: {
-        float scale = 31.0f;
+        float scale = kFullStick;
         updateSpeedScale();
         cmd->RailslideCmd.RailBalance = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
         cmd->RailslideCmd.CruiseCrouch = static_cast<int>(Input->getAxis(kISAxis_Crouch) * scale);
@@ -190,7 +190,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
         break;
     }
     case CS_Prewind: {
-        float scale = 31.0f;
+        float scale = kFullStick;
         cmd->PrewindCmd.PrewindTurn = static_cast<int>(Input->getAxis(kISAxis_PrewindTurn) * scale);
         cmd->PrewindCmd.PrewindSpin = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
         cmd->PrewindCmd.PrewindFlip = static_cast<int>(Input->getAxis(kISAxis_PrewindFlip) * scale);
@@ -255,7 +255,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
         }
         break;
     case CS_NaturalAir: {
-        float scale = 31.0f;
+        float scale = kFullStick;
         cmd->NaturalAirCmd.Reset = Input->isExactPressed(kIS_Reset);
         cmd->NaturalAirCmd.CruiseTurn = static_cast<int>(Input->getAxis(kISAxis_Turn) * scale);
         cmd->NaturalAirCmd.PrewindSpin = static_cast<int>(Input->getAxis(kISAxis_PrewindSpin) * scale);
@@ -303,7 +303,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
         break;
     }
     case CS_Wipeout: {
-        float scale = 31.0f;
+        float scale = kFullStick;
         cmd->WipeoutCmd.AirTurn = static_cast<int>(Input->getAxis(kISAxis_AirTurn) * scale);
         cmd->WipeoutCmd.AirTilt = static_cast<int>(Input->getAxis(kISAxis_AirTilt) * scale);
         cmd->WipeoutCmd.Reset = Input->isExactPressed(kIS_Reset);
@@ -315,7 +315,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
     case CS_GateAnticipate:
     case CS_GateLaunch:
     case CS_SitAndWait:
-        cmd->GateCmd.Anticipate = static_cast<int>(Input->getAxis(kISAxis_GateRock) * 31.0f);
+        cmd->GateCmd.Anticipate = static_cast<int>(Input->getAxis(kISAxis_GateRock) * kFullStick);
         break;
     case CS_LessonWait:
         cmd->LessonWaitCmd.Continue = Input->isAnyPressed(kIS_LessonWait);

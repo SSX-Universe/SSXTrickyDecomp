@@ -98,7 +98,7 @@ void cComputer::getControlCmd(tControlCmd* cmd)
     updateTimeWarp(setupWarp());
     switch (ControlState) {
     case CS_FakieCruise:
-        cmd->CruiseCmd.CruiseTurn = 31;
+        cmd->CruiseCmd.CruiseTurn = kFullStick;
         break;
     case CS_Bump:
     case CS_Cruise:
@@ -135,7 +135,7 @@ void cComputer::getControlCmd(tControlCmd* cmd)
         break;
     case CS_GateLaunch:
     case CS_SitAndWait:
-        cmd->GateCmd.Anticipate = 31;
+        cmd->GateCmd.Anticipate = kFullStick;
         break;
     case CS_Void:
     case CS_FinishLine:
@@ -155,11 +155,11 @@ void cComputer::getGateCmd(tControlCmd* cmd)
 {
     float left = -cAppMan::TheAppMan->Game->AI->EventTimer;
     if (left < (mAccuracy == 1.0f ? 30.0f : mAccuracy / 3.2585914f * 30.0f)) {
-        cmd->GateCmd.Anticipate = 31;
+        cmd->GateCmd.Anticipate = kFullStick;
         return;
     }
     if (left < (mAccuracy == 1.0f ? 60.0f : mAccuracy / 3.2585914f * 60.0f)) {
-        cmd->GateCmd.Anticipate = -31;
+        cmd->GateCmd.Anticipate = -kFullStick;
         return;
     }
     if (GateRock.X == GateRock.Z || mDesiredSpeed == 0.0f) {
@@ -169,7 +169,7 @@ void cComputer::getGateCmd(tControlCmd* cmd)
             mDesiredSpeed = 1.0f;
         }
     }
-    cmd->GateCmd.Anticipate = static_cast<int>(mDesiredSpeed * 31.0f);
+    cmd->GateCmd.Anticipate = static_cast<int>(mDesiredSpeed * kFullStick);
 }
 #endif
 
@@ -191,9 +191,9 @@ void cComputer::getPrewindCmd(tControlCmd* cmd)
             break;
         }
     }
-    cmd->PrewindCmd.PrewindTurn = static_cast<int>(calcTurn(IntersectPos) * 31.0f);
-    cmd->PrewindCmd.PrewindSpin = static_cast<int>(mSpinAxis * 31.0f);
-    cmd->PrewindCmd.PrewindFlip = static_cast<int>(mFlipAxis * 31.0f);
+    cmd->PrewindCmd.PrewindTurn = static_cast<int>(calcTurn(IntersectPos) * kFullStick);
+    cmd->PrewindCmd.PrewindSpin = static_cast<int>(mSpinAxis * kFullStick);
+    cmd->PrewindCmd.PrewindFlip = static_cast<int>(mFlipAxis * kFullStick);
 }
 #endif
 
@@ -229,7 +229,7 @@ void cComputer::getNaturalAirCmd(tControlCmd* cmd)
     mIsSpinTrick = 0;
     mIsGonnaMessUp = 0;
     if (AirPredictor.AirTimeLeft < 0.5f) {
-        cmd->NaturalAirCmd.CruiseTurn = static_cast<int>(-calcTurn(IntersectPos) * 31.0f);
+        cmd->NaturalAirCmd.CruiseTurn = static_cast<int>(-calcTurn(IntersectPos) * kFullStick);
         mGrabID = kIS_NoGrab;
     }
 }
@@ -260,14 +260,14 @@ void cComputer::getRailslideCmd(tControlCmd* cmd)
     float turn = clamp(-Side.Vector.Z * 2.0f, -1.0f, 1.0f);
     float size = EA::Math::fAbs(turn);
     if (size > 0.1f) {
-        cmd->RailslideCmd.RailBalance = static_cast<int>(turn * 31.0f);
+        cmd->RailslideCmd.RailBalance = static_cast<int>(turn * kFullStick);
     } else if (rollSkill(Entry->Stats[kAbility_Trick])) {
         cmd->RailslideCmd.SpinMode = true;
         if (mSpinAxis == 0.0f) {
             mSpinAxis = turn;
         }
         float away = mSpinAxis < 0.0f ? 1.0f : -1.0f;
-        cmd->RailslideCmd.RailBalance = static_cast<int>(away * 31.0f);
+        cmd->RailslideCmd.RailBalance = static_cast<int>(away * kFullStick);
     }
 }
 #endif
@@ -407,7 +407,6 @@ bool cComputer::checkForPunching(int* isLeft)
             if (size > EA::Math::kPi / 6.0f && size < EA::Math::kPi - EA::Math::kPi / 6.0f) {
                 bool busy = false;
                 if (PissedOff && PissedAIIndex == i) {
-                    // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (PissedOffType) {
                     case kAnger_Low:
                         break;
@@ -621,7 +620,7 @@ void cComputer::setupCrouch(tControlCmd* cmd)
     if (~static_cast<t4Vector&>(Velocity) < 833.3333f) { // 30 km/h
         scale = 1.0f;
     }
-    cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * 31.0f);
+    cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);
 }
 #endif
 
@@ -638,7 +637,7 @@ void cComputer::setupRecklessCrouch(tControlCmd* cmd)
     if (~static_cast<t4Vector&>(Velocity) < 833.3333f) { // 30 km/h
         scale = 1.0f;
     }
-    cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * 31.0f);
+    cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);
     cmd->CruiseCmd.BoostHeld = true;
 }
 #endif
@@ -704,8 +703,7 @@ void cComputer::initSkill()
             BaseAccuracy = 1.0f;
         }
         float scale = 1.0f;
-        // Retail has all eight cases, with the same value: its jump table has eight equal entries, and with the labels
-        // stacked on one body the compiler makes no table.
+        // By the event of the circuit; all eight have the same value.
         switch (event) {
         case 0:
             scale = 1.0f;

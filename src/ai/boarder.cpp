@@ -750,7 +750,7 @@ void cBoarder::resetToPath(float height)
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
-            // The rider is looked up twice; the match needs it.
+            // Looked up twice, as in the original.
             cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
             if (cAppMan::TheAppMan->getGame()->getRider(i)->getPlace() == place) {
                 speed = ~other->getVelocity();
@@ -1199,7 +1199,7 @@ void cBoarder::waitAtGate(int flag)
 
 INCLUDE_ASM("ai/boarder", putAtGate__8cBoarderi);
 #ifdef SKIP_ASM
-// Descriptive name: turns the rider's sequences to an angle. A function because the match needs it.
+// Descriptive name: turns the rider's sequences to an angle.
 static inline void setDirection(cBoarderAnim* sequences, bool fakie, float angle)
 {
     sequences->HeadingOffset = minradian(angle);
@@ -1699,7 +1699,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int isS
                 if (sine > 0.99999f) {
                     sine = 0.99999f;
                 }
-                // How far the ground leans; named, as the match needs it.
+                // How far the ground leans.
                 float angle = -EA::Math::fASin(sine);
                 rotateOrientation(axis, angle);
             }
@@ -2000,7 +2000,7 @@ INCLUDE_ASM("ai/boarder", getAirTurn__8cBoarderR8t4VectorRf);
 // velocity, forwards or backwards, whichever is the smaller turn.
 void cBoarder::getAirTurn(t4Vector& axis, float& angle)
 {
-    bool isTurning = AirPredictor.GuessLandSurface != 6 && AirPredictor.GuessLandSurface != 10;
+    bool isTurning = AirPredictor.GuessLandSurface != 6 && AirPredictor.GuessLandSurface != eST_Rock_WipeOut;
     if (!isTurning) {
         angle = 0.0f;
         return;
@@ -2769,7 +2769,7 @@ INCLUDE_ASM("ai/boarder", getControlState__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", getMotionState__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
+INCLUDE_ASM("ai/boarder", getBoardNumber__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", getDriver__8cBoarder);
 
@@ -2785,7 +2785,7 @@ INCLUDE_ASM("ai/boarder", getFinishTime__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", isPastFinishLine__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122EA8__8cBoarder);
+INCLUDE_ASM("ai/boarder", clearFinishTime__8cBoarder);
 
 INCLUDE_RODATA("ai/boarder", D_00367C40);
 
@@ -2793,7 +2793,7 @@ INCLUDE_ASM("ai/boarder", __tf8cBoarder);
 
 INCLUDE_ASM("ai/boarder", __13cBoarderState);
 
-INCLUDE_ASM("ai/boarder", func_00122FC8__13cBoarderCache);
+INCLUDE_ASM("ai/boarder", getInputRecord__13cBoarderCache);
 
 INCLUDE_ASM("ai/boarder", func_00122FD0__13cBoarderCache);
 

@@ -766,7 +766,7 @@ INCLUDE_ASM("ai/boardersequence", __13tSequenceAnim);
 tSequenceAnim::tSequenceAnim()
 {
     char** track = Tracks;
-    for (int i = 127; i != -1; i--) { // the match needs the count down
+    for (int i = 127; i != -1; i--) {
         *track++ = 0;
     }
     Frames = 0;
@@ -938,7 +938,7 @@ INCLUDE_ASM("ai/boardersequence", getProgress__16cBoarderSequence);
 float cBoarderSequence::getProgress()
 {
     float last = Animations[0]->Frames->Count - 1;
-    float frame = Frames[0]; // read before the test; the match needs the name
+    float frame = Frames[0];
     if (last == 0.0f) {
         last = 1.0f;
     }
@@ -1019,6 +1019,7 @@ void cBoarderSequence::updateFrames(float delta)
         float step = delta * FrameRateFactor * 30.0f / 60.0f;
         float after = before + step;
         Frames[i] = after;
+        // Which marks and sounds of the animation were passed so far, and which in this step?
         float low = before < after ? before : after;
         float high = after < before ? before : after;
         for (int j = 0; j < 4; j++) {
@@ -1045,6 +1046,7 @@ void cBoarderSequence::updateFrames(float delta)
                 }
             }
         }
+        // Stop at the frame to hold and at the end, or at the start when it runs backwards.
         if (step > 0.0f) {
             if (HoldFrame != -1 && Frames[i] > HoldFrame) {
                 Frames[i] = HoldFrame;

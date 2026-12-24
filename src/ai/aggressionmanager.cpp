@@ -5,7 +5,7 @@
 #include "ai/aggressionmanager.h"
 
 // Descriptive name: how one rider gets on with another: the annoyance that leads to anger, the anger at the start and
-// the most it can get to (0 to 100), and the relation. A macro, because the code doesn't match with an inline function.
+// the most it can get to (0 to 100), and the relation.
 #define SET_RELATION(rider, other, angerLimit, startAnger, maxAnger, relation) \
     Relations[rider][other].AngerLimit = angerLimit;                           \
     Relations[rider][other].StartAnger = startAnger;                           \

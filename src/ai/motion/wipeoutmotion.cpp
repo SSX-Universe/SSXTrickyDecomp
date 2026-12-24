@@ -60,6 +60,7 @@ void cWipeOutMotion::resolve()
     float time = TimeWarp * (1.0f / 60.0f);
     WipeoutSec += time;
     int animation = RiderAnim.getCurrentAnimID(kSEQR_Body);
+    // Lying on their back or belly they slide down the slope, slower and slower, until they can get up.
     if (animation == kAID_CC_BUTTSLIDE || animation == kAID_CC_FACESLIDE) {
         OnGroundSec += time;
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
@@ -93,7 +94,8 @@ void cWipeOutMotion::resolve()
             float angle = -EA::Math::fASin(sine) * (1.0f / 12.0f);
             rotateOrientation(side, angle);
         }
-        float slow = OnGroundSec * 694.4444f + kph2cps(30.0f); // 25 km/h more a second; kph2cps doesn't match
+        // Slow enough? The longer they lie, the higher the speed they get up at.
+        float slow = OnGroundSec * 694.4444f + kph2cps(30.0f); // 25 km/h more a second
         slow = slow > kph2cps(80.0f) ? kph2cps(80.0f) : slow;
         if (sine < 0.1f && ~Velocity < slow && EA::Math::fAbs(Forward * GroundNormal) > 0.9f && updateGround()) {
             playGetUpAnim();
@@ -105,6 +107,7 @@ void cWipeOutMotion::resolve()
         }
         return;
     }
+    // Otherwise the body tumbles freely.
     bool damped = true;
     t4Vector push;
     float height = (PowderDepth1G + 10.0f) * 0.5f * (GroundNormal.Vector.Z < 0.0f ? 0.0f : GroundNormal.Vector.Z);
@@ -150,6 +153,8 @@ void cWipeOutMotion::resolve()
                 const t4Vector& normal = AirPredictor.GuessLandNormal;
                 float facing = Up * normal;
                 if (EA::Math::fAbs(InputFlip) < 0.5f && EA::Math::fAbs(InputRoll) < 0.5f) {
+                    // Left alone, they turn back onto their feet in a long flight and look along it; upright and calm again,
+                    // they fly on as if nothing had happened.
                     t4Vector ahead = !(landing - landing * normal * normal);
                     float turn = Forward * ahead;
                     t4Vector torque = time * 250951.34f * Body.getM() * (Up % normal);
@@ -179,6 +184,7 @@ void cWipeOutMotion::resolve()
         }
         InAirSec += time;
     }
+    // On the ground for a while: they lie down to slide, or turn until they can.
     if (grounded && OnGroundSec > 0.25f && isSafeSurface(SurfaceType)) {
         float up = Forward * GroundNormal;
         gpBXAudio->WipeoutSlideStart(this);
@@ -194,6 +200,7 @@ void cWipeOutMotion::resolve()
             }
         }
     }
+    // Or they land on their feet and ride on.
     if (WipeoutSec > 0.5f && OnGroundSec > 0.1f && isSafeSurface(SurfaceType) && ~Body.getW() < 7.0f
         && GroundNormal.Vector.Z > 0.34906584f) {
         t4Vector toPath = !(IntersectPos - Position);
@@ -209,6 +216,7 @@ void cWipeOutMotion::resolve()
             return;
         }
     }
+    // The player can roll the body with the stick.
     t4Vector torque = time * 75285.4f * Body.getM() * InputFlip * Side;
     torque += time * -125475.67f * Body.getM() * InputRoll * Forward;
     if (damped) {
@@ -216,6 +224,7 @@ void cWipeOutMotion::resolve()
     } else {
         Body.setL(Body.getL() + torque);
     }
+    // It takes too long: get up, or go back to the path (cBoarder::update does it when NormalDivergence is too high).
     if (OnGroundSec >= 3.0f || WipeoutSec > 7.0f) {
         if (FinishTime >= 0) {
             if (Forward * GroundNormal > 0.0f) {
@@ -264,10 +273,10 @@ t4Vector cWipeOutMotion::setupMass()
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", setupBody__14cWipeOutMotion);
 #ifdef SKIP_ASM
+// Makes the rider a body that tumbles freely, starting with their speed, and lets it bounce off what they hit.
 void cWipeOutMotion::setupBody()
 {
     tPose pose;
-    // The centre has a name of its own, as in stepBody: needed for the match.
     t4Vector centre = setupMass();
     pose.Q = Rotation;
     pose.P = centre;
@@ -339,6 +348,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             Body.setL(0.95f * Body.getL());
             *result = info;
         }
+        // Once more, as it can lie in a corner between two surfaces.
         t4Vector normal = info.Inorm;
         world.setIgnoredNormal(normal);
         depth = terrainIntersect(&gCourseData, &world, &info, 0);
@@ -469,17 +479,17 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", playGetUpAnim__14cWipeOutMotion);
 // place are changed so that they don't jump.
 void cWipeOutMotion::playGetUpAnim()
 {
-    const float limit = 0.70710677f;
+    const float limit = 0.70710677f; // within 45 degrees
     t4Vector pivot(Model.Skeletons[Model.PartSkeletons[0]].getMiddle(), 0.0f);
     t4Vector before = Rotation.xform(pivot);
     t4Vector ahead = !(IntersectPos - Position);
-    float side = Up * ahead;
-    float front = Side * ahead;
+    float upward = Up * ahead;
+    float right = Side * ahead;
     if (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_CC_FACESLIDE) {
         rotateOrientation(Side, EA::Math::kPi / 2.0f);
-        if (side > limit) {
+        if (upward > limit) {
             RiderAnim.play(kAID_GU_FROMFACEFWD, 0, PLAY_FROM_START);
-        } else if (front > limit) {
+        } else if (right > limit) {
             if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, EA::Math::kPi / 2.0f);
                 RiderAnim.setHeadingOffset(0.0f);
@@ -495,7 +505,7 @@ void cWipeOutMotion::playGetUpAnim()
                 RiderAnim.setIsFlipped(true);
                 RiderAnim.play(kAID_GU_FROMFACERIGHT, 0, PLAY_FROM_START);
             }
-        } else if (side < -limit) {
+        } else if (upward < -limit) {
             rotateOrientation(Up, EA::Math::kPi);
             RiderAnim.play(kAID_GU_FROMFACEBWD, 0, PLAY_FROM_START);
         } else {
@@ -508,10 +518,10 @@ void cWipeOutMotion::playGetUpAnim()
         }
     } else {
         rotateOrientation(Side, -EA::Math::kPi / 2.0f);
-        if (side > limit) {
+        if (upward > limit) {
             rotateOrientation(Up, EA::Math::kPi);
             RiderAnim.play(kAID_CT_ROLLBWD2BASE, 0, PLAY_FROM_START);
-        } else if (front > limit) {
+        } else if (right > limit) {
             if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
                 rotateOrientation(Up, EA::Math::kPi / 2.0f);
                 RiderAnim.setHeadingOffset(0.0f);
@@ -527,7 +537,7 @@ void cWipeOutMotion::playGetUpAnim()
                 RiderAnim.setIsFlipped(true);
                 RiderAnim.play(kAID_GU_FROMBUTTRIGHT, 0, PLAY_FROM_START);
             }
-        } else if (side < -limit) {
+        } else if (upward < -limit) {
             RiderAnim.play(kAID_GU_FROMBUTTFWD, 0, PLAY_FROM_START);
         } else {
             if (Entry->IsGoofy && BoardKind == kBoard_Alpine) {
@@ -548,57 +558,42 @@ void cWipeOutMotion::playGetUpAnim()
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", playFallAnim__14cWipeOutMotion);
 #ifdef SKIP_ASM
+// Descriptive name: starts the first animation for a rider who is doubled up, and the second for one who is stretched out.
+#define PLAY_FALL_ANIM(isCrunched, crunchedAnim, stretchedAnim)                                                        \
+    if (isCrunched) {                                                                                                  \
+        RiderAnim.play(crunchedAnim, 0, PLAY_FROM_START);                                                              \
+    } else {                                                                                                           \
+        RiderAnim.play(stretchedAnim, 0, PLAY_FROM_START);                                                             \
+    }
+
 void cWipeOutMotion::playFallAnim()
 {
-    int lying = RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_WCrunched;
+    int isCrunched = RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_WCrunched;
     float along = Up * GroundNormal;
     gpBXAudio->WipeoutHit(this);
+    // By the side of the body that is towards the ground.
     if (along < -0.7f) {
-        if (lying) {
-            RiderAnim.play(kAID_CI_HEAD, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_HEAD, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_HEAD, kAID_I_HEAD);
         return;
     }
     if (along > 0.7f) {
-        if (lying) {
-            RiderAnim.play(kAID_CI_FEET, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_FEET, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_FEET, kAID_I_FEET);
         return;
     }
     along = Side * GroundNormal;
     if (along > 0.7f) {
-        if (lying) {
-            RiderAnim.play(kAID_CI_LEFT, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_LEFT, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_LEFT, kAID_I_LEFT);
         return;
     }
     if (along < -0.7f) {
-        if (lying) {
-            RiderAnim.play(kAID_CI_RIGHT, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_RIGHT, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_RIGHT, kAID_I_RIGHT);
         return;
     }
     along = Forward * GroundNormal;
     if (along > 0.0f) {
-        if (lying) {
-            RiderAnim.play(kAID_CI_BUTT, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_BUTT, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_BUTT, kAID_I_BUTT);
     } else {
-        if (lying) {
-            RiderAnim.play(kAID_CI_FACE, 0, PLAY_FROM_START);
-        } else {
-            RiderAnim.play(kAID_I_FACE, 0, PLAY_FROM_START);
-        }
+        PLAY_FALL_ANIM(isCrunched, kAID_CI_FACE, kAID_I_FACE);
     }
 }
 #endif
