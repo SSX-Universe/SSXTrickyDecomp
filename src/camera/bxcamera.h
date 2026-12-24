@@ -30,7 +30,6 @@ public:
     virtual void update();
     // Descriptive name: sets the targets up for a rider: himself, the others and those before and after him.
     void setRider(cBoarder* rider);
-    void setCharacterTarget(int index); // descriptive name; inline in _Unknown/tu_001731F8
     // Descriptive name: the rider the camera follows.
     cBoarder* getRider(); // the rider setRider set
     // Descriptive name: stops the path of cameras.
