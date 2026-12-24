@@ -50,7 +50,7 @@ public:
     // Descriptive name: whether the region's target is inside it, and in the state it is for.
     int isInside(tCamTarget* targets);
     // Descriptive name: whether the target has come into the region, has left it or is inside, by the kind asked for.
-    int check(tCamTarget* targets, tCamTarget* others, int kind);
+    int check(tCamTarget* targets, tCamTarget* lastTargets, int kind);
     void func_00171ED8(); // calls an empty function; no caller found
 
     /* 0x4 */ tCamRegionData* Data;

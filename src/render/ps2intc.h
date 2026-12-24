@@ -15,7 +15,7 @@ public:
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ struct {
-        int Unknown0;
+        int NumInterrupts;
         int Unknown4;
     } Counters[3]; // the VIF1 handler counts in the first
 };

@@ -179,7 +179,7 @@ void cBxCamera::reset()
     WipeoutAmount = 0.0f;
     Restart = 1;
     RestartTwice = 1;
-    PreviousMode = 4;
+    PreviousMode = kCameraMode_ChaseNear;
     StillFrames = 0;
     HasTargets = 0;
     IgnoresRegions = false;
@@ -275,22 +275,22 @@ INCLUDE_ASM("camera/bxcamera", getViewNumber__9cBxCamera);
 #ifdef SKIP_ASM
 int cBxCamera::getViewNumber()
 {
-    int value = kCameraView_ChaseNear;
+    int view = kCameraView_ChaseNear;
     switch (Mode) {
     case kCameraMode_Board:
-        value = kCameraView_Board;
+        view = kCameraView_Board;
         break;
     case kCameraMode_ChaseNear:
-        value = kCameraView_ChaseNear;
+        view = kCameraView_ChaseNear;
         break;
     case kCameraMode_ChaseFar:
-        value = kCameraView_ChaseFar;
+        view = kCameraView_ChaseFar;
         break;
     case kCameraMode_ChaseOverHead:
-        value = kCameraView_ChaseOverHead;
+        view = kCameraView_ChaseOverHead;
         break;
     }
-    return value;
+    return view;
 }
 #endif
 
@@ -315,9 +315,9 @@ void cBxCamera::changeView(int back)
 
 INCLUDE_ASM("camera/bxcamera", setView__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::setView(int value)
+void cBxCamera::setView(int view)
 {
-    View = value;
+    View = view;
     applyView();
 }
 #endif
@@ -384,13 +384,13 @@ void cBxCamera::updateTargets()
         Targets[i].update(Restart);
     }
     if (Targets[0].Boarder) {
-        Targets[8].Boarder = Targets[0].Boarder;
-        Targets[8].Position = Targets[0].Boarder->AirPredictor.getLandPosition();
+        Targets[kCamTarget_Landing].Boarder = Targets[0].Boarder;
+        Targets[kCamTarget_Landing].Position = Targets[0].Boarder->AirPredictor.getLandPosition();
     }
-    for (i = 0; i < 16; i++) {
-        Targets[10 + i].updatePosition();
+    for (i = 0; i < NUM_CAMERA_TARGETS - kCamActor_Player2; i++) {
+        Targets[kCamActor_Player2 + i].updatePosition();
     }
-    if (StillFrames < 3) {
+    if (StillFrames < MAX_STILL_FRAMES) {
         for (i = 0; i < NUM_CAMERA_TARGETS; i++) {
             ViewTargets[i] = Targets[i];
         }
@@ -411,7 +411,7 @@ void cBxCamera::moveView()
 {
     HasMoved = 1;
     t3Vector target = WantedShot.Position;
-    if (StillFrames < 3) {
+    if (StillFrames < MAX_STILL_FRAMES) {
         Shot.Unknown34 = CAMSHOT_UNSET;
     }
     if (!Restart && !WantedShot.Restart) {
@@ -427,7 +427,7 @@ void cBxCamera::moveView()
         if (frames < 50.0f && WipeoutAmount > 0.0f) {
             frames = WipeoutAmount * 20.0f + 10.0f;
         }
-        if (StillFrames < 3) {
+        if (StillFrames < MAX_STILL_FRAMES) {
             Shot.Position += divided(target - Shot.Position, positionFrames);
         }
         if (WantedShot.HasTargetDirection) {
@@ -439,7 +439,7 @@ void cBxCamera::moveView()
                 WantedShot.Pitch = angleDifference(EA::Math::kPi, WantedShot.Pitch);
             }
         }
-        if (StillFrames == 3) {
+        if (StillFrames == MAX_STILL_FRAMES) {
             WantedShot = Shot;
         }
         Shot.Yaw += angleDifference(WantedShot.Yaw, Shot.Yaw) / frames;
@@ -454,7 +454,7 @@ void cBxCamera::moveView()
                 WantedShot.Pitch = angleDifference(EA::Math::kPi, WantedShot.Pitch);
             }
         }
-        if (StillFrames == 3) {
+        if (StillFrames == MAX_STILL_FRAMES) {
             WantedShot = Shot;
         }
         Shot = WantedShot;
@@ -574,8 +574,8 @@ void cBxCamera::useCamera(const char* name)
     CamCamera camera(name);
     if (camera.Data->StandsStill) {
         StillFrames++;
-        if (StillFrames > 3) {
-            StillFrames = 3;
+        if (StillFrames > MAX_STILL_FRAMES) {
+            StillFrames = MAX_STILL_FRAMES;
         }
     } else {
         StillFrames = 0;
@@ -594,7 +594,7 @@ int gHoldFrames = 0;
 bool gFadeRunning = false;
 float gFadeTime = 0.0f;
 float gUnusedFadeValue = 0.0f;
-extern const char D_00382DE0[]; // empty
+extern const char kNoCameraName[]; // descriptive name: an empty text
 tCamModeName kCameraModeNames[8] = {
     { kCameraMode_Reverse, "chase reverse" },
     { kCameraMode_Board, "chase board" },
@@ -603,7 +603,7 @@ tCamModeName kCameraModeNames[8] = {
     { kCameraMode_ChaseFar, "chase far" },
     { kCameraMode_ChaseOverHead, "chase over" },
     { kCameraMode_Manual, "replay start" },
-    { kCameraMode_End, D_00382DE0 },
+    { kCameraMode_End, kNoCameraName },
 };
 
 INCLUDE_ASM("camera/bxcamera", blendCameras__9cBxCameraPCcT1f);
@@ -648,7 +648,7 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
 
 INCLUDE_ASM("camera/bxcamera", blendValues__9cBxCameraPCcT1if);
 #ifdef SKIP_ASM
-int cBxCamera::blendValues(const char* from, const char* to, int arg, float amount)
+int cBxCamera::blendValues(const char* from, const char* to, int longWayRound, float amount)
 {
     CamCamera first(from);
     CamCamera second(to);
@@ -662,7 +662,7 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
     *look->Values = *first.getLook()->Values;
 
     float turn = angleDifference(secondData->Values->Yaw, firstData->Values->Yaw);
-    if (arg) {
+    if (longWayRound) {
         if (turn < 0.0f) {
             turn += 2.0f * EA::Math::kPi;
         } else {
@@ -699,7 +699,7 @@ int cBxCamera::blendValues(const char* from, const char* to, int arg, float amou
 INCLUDE_ASM("camera/bxcamera", blendTimed__9cBxCameraPCcT1fffiii);
 #ifdef SKIP_ASM
 int cBxCamera::blendTimed(const char* from, const char* to, float start, float time, float end, int type,
-                             int flag, int arg)
+                             int blendsValues, int longWayRound)
 {
     if (time < start) {
         time = start;
@@ -726,8 +726,8 @@ int cBxCamera::blendTimed(const char* from, const char* to, float start, float t
         amount = 1.0f;
     }
     int result;
-    if (flag) {
-        result = blendValues(from, to, arg, amount);
+    if (blendsValues) {
+        result = blendValues(from, to, longWayRound, amount);
     } else {
         result = blendCameras(from, to, amount);
     }
@@ -740,15 +740,15 @@ int cBxCamera::blendTimed(const char* from, const char* to, float start, float t
 
 INCLUDE_ASM("camera/bxcamera", startPath__9cBxCameraPCcfi);
 #ifdef SKIP_ASM
-void cBxCamera::startPath(const char* name, float value, int arg)
+void cBxCamera::startPath(const char* name, float speed, int easeMode)
 {
     IsOnPath = 1;
     CamPath path(name);
     Path = path;
     CamPath& current = Path;
     current.start(Targets);
-    current.Speed = value;
-    current.EaseMode = arg;
+    current.Speed = speed;
+    current.EaseMode = easeMode;
 }
 #endif
 
@@ -782,9 +782,9 @@ void cBxCamera::updatePath()
 
 INCLUDE_ASM("camera/bxcamera", startScript__9cBxCameraPCci);
 #ifdef SKIP_ASM
-void cBxCamera::startScript(const char* name, int arg)
+void cBxCamera::startScript(const char* name, int enabled)
 {
-    if (arg) {
+    if (enabled) {
         stopPath();
         stopScene();
         StillFrames = 0;
@@ -822,10 +822,10 @@ void cBxCamera::setScript(const char* name)
 
 INCLUDE_ASM("camera/bxcamera", stopScript__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::stopScript(int arg)
+void cBxCamera::stopScript(int stopsNarrator)
 {
     if (IsScripted == 1) {
-        if (arg) {
+        if (stopsNarrator) {
             gpBXAudio->StopNarrator();
         }
         if (libc__strcmp(Name, "chase near") || Mode != kCameraMode_ChaseNear) {
@@ -1060,7 +1060,7 @@ void cBxCamera::updateScript()
         if (!done) {
             break;
         }
-        if (StillFrames == 3) {
+        if (StillFrames == MAX_STILL_FRAMES) {
             StillFrames = 0;
         }
         moved = true;
@@ -1296,7 +1296,7 @@ INCLUDE_ASM("camera/bxcamera", stopScene__9cBxCamera);
 void cBxCamera::stopScene()
 {
     if (HasScene) {
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
             if ((ActorAnimations + i)->IsPlaying) {
                 // Set before the loop: the match needs it.
                 tRaceRoster* roster = gGameData.getRoster();
@@ -1316,12 +1316,12 @@ INCLUDE_ASM("camera/bxcamera", updateScene__9cBxCamera);
 void cBxCamera::updateScene()
 {
     if (HasScene) {
-        CamAnimation* resource = ActorAnimations;
-        for (int i = 0; i < 8; i++) {
-            if (resource->IsPlaying) {
-                resource->update();
+        CamAnimation* animation = ActorAnimations;
+        for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
+            if (animation->IsPlaying) {
+                animation->update();
             }
-            resource++;
+            animation++;
         }
     }
 }
@@ -1347,7 +1347,7 @@ void cBxCamera::update()
     updateTargets();
     if (HasTargets == 1 && !IgnoresRegions) {
         // The regions of the three files: the first one that the target has entered or left, or is in, starts its script.
-        int single = gReplayCameraOn;
+        int inReplay = gReplayCameraOn;
         while (i < 3) {
             void** file;
             if (i == 0) {
@@ -1361,8 +1361,8 @@ void cBxCamera::update()
             tCamRegionData* data = static_cast<tCamRegionData*>(getFirstRecord(file, kCamFile_Region));
             while (data) {
                 CamRegion region(data);
-                if ((!single && region.isForRiding() == true) ||
-                    (single == 1 && Mode == kCameraMode_Demo && region.isForDemo() == true)) {
+                if ((!inReplay && region.isForRiding() == true) ||
+                    (inReplay == 1 && Mode == kCameraMode_Demo && region.isForDemo() == true)) {
                     int skip = 0;
                     cBoarder* boarder = Targets[region.Data->Target].Boarder;
                     if (boarder) {
@@ -1469,7 +1469,7 @@ void cBxCamera::update()
         useCameraIfFree("replay cam");
         break;
     case kCameraMode_Demo:
-    case 9:
+    case 9: // its name is not known
     default:
         useCameraIfFree("chase far");
         break;
@@ -1518,14 +1518,14 @@ void cBxCamera::setMode(int mode)
 
 INCLUDE_ASM("camera/bxcamera", setEyesView__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::setEyesView(int value)
+void cBxCamera::setEyesView(int on)
 {
     if (!IsScripted && !gReplayCameraOn) {
-        if (value == 1 && Mode != kCameraMode_ChaseEyes) {
+        if (on == 1 && Mode != kCameraMode_ChaseEyes) {
             PreviousMode = Mode;
             WipeoutAmount = 0.0f;
             setMode(kCameraMode_ChaseEyes);
-        } else if (value == 0 && Mode == kCameraMode_ChaseEyes) {
+        } else if (on == 0 && Mode == kCameraMode_ChaseEyes) {
             setMode(PreviousMode);
         }
     }
@@ -1544,9 +1544,9 @@ void cBxCamera::startShake(float time, float strength)
 INCLUDE_ASM("camera/bxcamera", stageAreaToWorld__FiP8t4VectorPf);
 #ifdef SKIP_ASM
 // Descriptive name: the hash of the name of the start area's model or the finish area's.
-static inline unsigned int getStageAreaModel(int which)
+static inline unsigned int getStageAreaModel(int area)
 {
-    switch (which) {
+    switch (area) {
     case kCamStageArea_None:
         return 0;
     case kCamStageArea_Start:
@@ -1558,9 +1558,9 @@ static inline unsigned int getStageAreaModel(int which)
 
 // Descriptive name: takes a position from the frame of the start area's model or the finish area's to the course's, and
 // gives the direction the model faces. Whether there is such a model.
-int stageAreaToWorld(int which, t4Vector* position, float* angle)
+int stageAreaToWorld(int area, t4Vector* position, float* angle)
 {
-    unsigned int hash = getStageAreaModel(which);
+    unsigned int hash = getStageAreaModel(area);
     if (hash != 0) {
         const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
         if (matrix) {
@@ -1578,9 +1578,9 @@ int stageAreaToWorld(int which, t4Vector* position, float* angle)
 INCLUDE_ASM("camera/bxcamera", worldToStageArea__FiP8t4VectorPf);
 #ifdef SKIP_ASM
 // Descriptive name: takes a position from the course's frame to the start or finish area's.
-int worldToStageArea(int which, t4Vector* position, float* angle)
+int worldToStageArea(int area, t4Vector* position, float* angle)
 {
-    unsigned int hash = getStageAreaModel(which);
+    unsigned int hash = getStageAreaModel(area);
     if (hash != 0) {
         const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
         if (matrix) {

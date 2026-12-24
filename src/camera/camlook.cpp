@@ -168,13 +168,13 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
         shot->Pitch = -shot->Pitch;
     }
     if (Values->LooksAtTarget && Values->ZoomsWithDistance) {
-        float value = Values->ZoomDistance / (~(target - position) * Values->FieldOfView);
-        if (value < 0.25f) {
-            value = 0.25f;
-        } else if (value > 2.0f) {
-            value = 2.0f;
+        float fieldOfView = Values->ZoomDistance / (~(target - position) * Values->FieldOfView);
+        if (fieldOfView < 0.25f) {
+            fieldOfView = 0.25f;
+        } else if (fieldOfView > 2.0f) {
+            fieldOfView = 2.0f;
         }
-        shot->FieldOfView = value;
+        shot->FieldOfView = fieldOfView;
     } else {
         shot->FieldOfView = Values->FieldOfView;
     }
