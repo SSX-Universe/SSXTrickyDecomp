@@ -33,7 +33,6 @@ realcore/file/ps2/cdvd CDVD_readstep
 main/loadscreens drawButtons__12cStartScreenii
 animation/boardermodel loadTextures__16cBoarderTexturesPv
 animation/boardermodel func_00204638__FP7tDmaTagf
-camera/bxcamera getSharedShot__9cBxCamera
 camera/bxcamera startScene__9cBxCameraP15tCamDirectorCue
 visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
