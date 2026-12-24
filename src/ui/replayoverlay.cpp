@@ -86,6 +86,16 @@ cReplayControlOverlay::~cReplayControlOverlay()
 
 INCLUDE_ASM("ui/replayoverlay", updateOverlay__21cReplayControlOverlay);
 #ifdef SKIP_ASM
+// Descriptive name: moves the camera of the manual mode, one way while the left shift button is held and another without it.
+#define MOVE_FREE_CAMERA(held, shiftedMove, move)      \
+    if (getReplayCameraMode() == kCameraMode_Manual) { \
+        if (held & PAD_LSHIFT) {                       \
+            moveReplayCamera(shiftedMove, 1.0f);       \
+        } else {                                       \
+            moveReplayCamera(move, 1.0f);              \
+        }                                              \
+    }
+
 void cReplayControlOverlay::updateOverlay()
 {
     if (!gOverlayInputPad) {
@@ -158,37 +168,13 @@ void cReplayControlOverlay::updateOverlay()
         }
     }
     if (held & PAD_RJOY_UP) {
-        if (getReplayCameraMode() == kCameraMode_Manual) {
-            if (held & PAD_LSHIFT) {
-                moveReplayCamera(kReplayCamera_ZoomIn, 1.0f);
-            } else {
-                moveReplayCamera(kReplayCamera_TurnUp, 1.0f);
-            }
-        }
+        MOVE_FREE_CAMERA(held, kReplayCamera_ZoomIn, kReplayCamera_TurnUp);
     } else if (held & PAD_RJOY_DOWN) {
-        if (getReplayCameraMode() == kCameraMode_Manual) {
-            if (held & PAD_LSHIFT) {
-                moveReplayCamera(kReplayCamera_ZoomOut, 1.0f);
-            } else {
-                moveReplayCamera(kReplayCamera_TurnDown, 1.0f);
-            }
-        }
+        MOVE_FREE_CAMERA(held, kReplayCamera_ZoomOut, kReplayCamera_TurnDown);
     } else if (held & PAD_RJOY_LEFT) {
-        if (getReplayCameraMode() == kCameraMode_Manual) {
-            if (held & PAD_LSHIFT) {
-                moveReplayCamera(kReplayCamera_Closer, 1.0f);
-            } else {
-                moveReplayCamera(kReplayCamera_TurnLeft, 1.0f);
-            }
-        }
+        MOVE_FREE_CAMERA(held, kReplayCamera_Closer, kReplayCamera_TurnLeft);
     } else if (held & PAD_RJOY_RIGHT) {
-        if (getReplayCameraMode() == kCameraMode_Manual) {
-            if (held & PAD_LSHIFT) {
-                moveReplayCamera(kReplayCamera_Farther, 1.0f);
-            } else {
-                moveReplayCamera(kReplayCamera_TurnRight, 1.0f);
-            }
-        }
+        MOVE_FREE_CAMERA(held, kReplayCamera_Farther, kReplayCamera_TurnRight);
     } else {
         int frameStep = held & PAD_LSHIFT;
         if (frameStep && (pressed & PAD_LSHIFT2)) {
@@ -486,6 +472,7 @@ void cReplayControlOverlay::updateOverlay()
         ScrollTicks = ViewTicks / 10;
     }
 }
+#undef MOVE_FREE_CAMERA
 #endif
 
 #ifdef SKIP_ASM

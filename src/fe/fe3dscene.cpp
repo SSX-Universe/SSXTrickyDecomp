@@ -865,6 +865,17 @@ void cFE3D::gainFocus()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
+// Descriptive name: adds a model of the front end's world to the scene, hidden, so that it can be found by its name.
+#define ADD_HIDDEN_MODEL(scene, name, modelName, signal)       \
+    {                                                          \
+        cFE3DGeometry* geometry = new (name, 0) cFE3DGeometry; \
+        geometry->HashName = bxStringHash(modelName);          \
+        geometry->setInstanceByName(modelName);                \
+        geometry->setVisible(false);                           \
+        signalInstance(geometry, signal, 0.0f);                \
+        scene.addToEnd(geometry);                              \
+    }
+
 // Descriptive name: The pools of memory blocks the front end uses.
 extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
 
@@ -981,12 +992,7 @@ void cFE3D::Init()
     markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
     for (char i = 0; i < RIDER_COUNT; i++) {
-        cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
-        geometry->HashName = bxStringHash(kCharacterModelNames[i]);
-        geometry->setInstanceByName(kCharacterModelNames[i]);
-        geometry->setVisible(false);
-        signalInstance(geometry, 2, 0.0f);
-        Scene.addToEnd(geometry);
+        ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], 2);
     }
     {
         cFE3DGeometry geometry;
@@ -995,12 +1001,7 @@ void cFE3D::Init()
         geometry.Visible = 0;
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
-        cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->HashName = bxStringHash(kPlatformModelNames[i]);
-        geometry->setInstanceByName(kPlatformModelNames[i]);
-        geometry->setVisible(false);
-        signalInstance(geometry, 2, 0.0f);
-        Scene.addToEnd(geometry);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], 2);
     }
     for (int i = 0; i < 10; i++) {
         VenueMovies[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
@@ -1008,12 +1009,7 @@ void cFE3D::Init()
         Scene.addToEnd(VenueMovies[i]);
     }
     for (int i = 0; i < 10; i++) {
-        cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
-        geometry->HashName = bxStringHash(kMedalModelNames[i]);
-        geometry->setInstanceByName(kMedalModelNames[i]);
-        geometry->setVisible(false);
-        signalInstance(geometry, 4, 0.0f);
-        Scene.addToEnd(geometry);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], 4);
     }
     markLoadStep("FE FX/Geometry");
     if (!Sound) {
@@ -1039,6 +1035,7 @@ void cFE3D::Init()
     mb_default = flags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
+#undef ADD_HIDDEN_MODEL
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", render__5cFE3D);

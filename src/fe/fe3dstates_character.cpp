@@ -872,6 +872,17 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6F0);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
+// Descriptive name: adds a piece of the frame around the trick's picture. All are the same picture, turned by its flags.
+#define ADD_FRAME_PIECE(icon, width, height, x, y, flags) \
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);        \
+    icon->DrawLayer = 5;                                  \
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));       \
+    icon->Texture = kFEPicture_TrickBookFrame;            \
+    icon->setSize(width, height, 0.0f, 0.0f);             \
+    icon->setPosition(x, y, 0.0f, 1.0f);                  \
+    icon->PictureFlags = flags;                           \
+    addWidgetToEnd(icon)
+
 void cFE3DStateTrickBook::onCreateScreen()
 {
     // The menu's entries.
@@ -971,70 +982,15 @@ void cFE3DStateTrickBook::onCreateScreen()
 
     // the frame's pieces are half as high as their picture
     float frameHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height * 0.5f;
-    cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_BOTTOM;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(320.0f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_FROM_BOTTOM;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(448.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(448.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(320.0f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_UPSIDE_DOWN;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
+    cFE3DIcon* icon;
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 191.5f, 126.0f, PICTURE_MIRRORED | PICTURE_FROM_BOTTOM);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 320.0f, 126.0f, PICTURE_FROM_BOTTOM);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 448.5f, 126.0f, PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 448.5f, 205.0f, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 320.0f, 284.0f, PICTURE_UPSIDE_DOWN);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 191.5f, 284.0f, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 205.0f, PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 126.0f, PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
     // the black bar behind the list is as high as its picture
@@ -1137,6 +1093,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     }
     setFocusedWidget(0);
 }
+#undef ADD_FRAME_PIECE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", onUpdate__19cFE3DStateTrickBook);
@@ -1525,6 +1482,19 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
 
 INCLUDE_ASM("fe/fe3dstates_character", createRecordsPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
+// Descriptive name: adds the title of a column to a page of the profile.
+#define ADD_COLUMN_TITLE(group, textId, x, y)                                                        \
+    {                                                                                                \
+        cFE3DWSingleLineText* title =                                                                \
+            new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont); \
+        title->setUnicodeStringByID(textId);                                                         \
+        title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                             \
+        title->setShadow(0);                                                                         \
+        title->setPosition(x, y, 0.0f, 1.0f);                                                        \
+        title->setTextScale(0.8f);                                                                   \
+        group->addToEnd(title);                                                                      \
+    }
+
 void cFE3DStateRiderProfile::createRecordsPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Status];
@@ -1635,49 +1605,12 @@ void cFE3DStateRiderProfile::createRecordsPage()
     scores->setAlignment(kAlignLeft);
     scores->setSpacing(6.0f);
     group->addToEnd(scores);
-    cFE3DWSingleLineText* title =
-        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusRace);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(320.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusTIme);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(320.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatsuMedal);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(390.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusShowoff);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(470.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusPoints);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(470.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatsuMedal);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(540.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
+    ADD_COLUMN_TITLE(group, kFEStatusRace, 320.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusTIme, 320.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatsuMedal, 390.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusShowoff, 470.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusPoints, 470.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatsuMedal, 540.0f, 125.0f);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
     cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->setOrientation(kMenu_Vertical);
@@ -2009,23 +1942,11 @@ void cFE3DStateRiderProfile::createBestsPage()
         menu->setSpacing(3.0f);
         group->addToEnd(menu);
     }
-    cFE3DWSingleLineText* title =
-        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEBestResults);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(375.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEBestVenue);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(500.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
+    ADD_COLUMN_TITLE(group, kFEBestResults, 375.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEBestVenue, 500.0f, 110.0f);
     group->setActive(1);
 }
+#undef ADD_COLUMN_TITLE
 #undef ADD_BEST_LINE
 #endif
 
@@ -2181,6 +2102,14 @@ void cFE3DStateRiderProfile::onBack(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", onSelectionChange__22cFE3DStateRiderProfileP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// Descriptive name: shows a page of the profile, with its help text and its picture of the rider.
+#define SHOW_PROFILE_PAGE(page, helpId, picture, brightness)              \
+    setTextByID(HelpText, helpId);                                        \
+    Portrait->setColour(tARGB(1.0f, brightness, brightness, brightness)); \
+    Portrait->Texture = picture;                                          \
+    PageGroups[page]->setVisible(true);                                   \
+    PageGroups[page]->setActive(1)
+
 void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::onSelectionChange(previous, next);
@@ -2200,43 +2129,24 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     }
     switch (next->ID) {
     case kProfilePage_Biography:
-        setTextByID(HelpText, kFEHelp_RiderBio);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileBiography;
-        PageGroups[kProfilePage_Biography]->setVisible(true);
-        PageGroups[kProfilePage_Biography]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Biography, kFEHelp_RiderBio, kFEPicture_ProfileBiography, 1.0f);
         break;
     case kProfilePage_Status:
-        setTextByID(HelpText, kFEHelp_RiderWCStatus);
-        Portrait->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
-        Portrait->Texture = kFEPicture_ProfileStatus;
-        PageGroups[kProfilePage_Status]->setVisible(true);
-        PageGroups[kProfilePage_Status]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Status, kFEHelp_RiderWCStatus, kFEPicture_ProfileStatus, 0.5f);
         break;
     case kProfilePage_Interview:
-        setTextByID(HelpText, kFEHelp_RiderInterview);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileInterview;
-        PageGroups[kProfilePage_Interview]->setVisible(true);
-        PageGroups[kProfilePage_Interview]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Interview, kFEHelp_RiderInterview, kFEPicture_ProfileInterview, 1.0f);
         break;
     case kProfilePage_Backstory:
-        setTextByID(HelpText, kFEHelp_RiderBackstory);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileStatus;
-        PageGroups[kProfilePage_Backstory]->setVisible(true);
-        PageGroups[kProfilePage_Backstory]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Backstory, kFEHelp_RiderBackstory, kFEPicture_ProfileStatus, 1.0f);
         break;
     case kProfilePage_Bests:
-        setTextByID(HelpText, kFEHelp_RiderBest);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileBests;
-        PageGroups[kProfilePage_Bests]->setVisible(true);
-        PageGroups[kProfilePage_Bests]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Bests, kFEHelp_RiderBest, kFEPicture_ProfileBests, 1.0f);
         break;
     }
     HelpText->format();
 }
+#undef SHOW_PROFILE_PAGE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__18cFE3DStateHintBook);
