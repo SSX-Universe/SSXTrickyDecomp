@@ -8,11 +8,11 @@ INCLUDE_ASM("snd/mix/sinitxa", MIXI_initunpackxa);
 #ifdef SKIP_ASM
 void MIXI_initunpackxa(void)
 {
-    sndmix.filterunpackinit[6] = SFILTER_unpackxafinit;
-    sndmix.filterunpacksize[6] = 0x6C;
-    sndmix.filterunpacksize[7] = 0xB4;
-    sndmix.filterunpackinit[7] = SFILTER_unpackxalfinit;
-    sndmix.filterunpackinit[8] = SFILTER_unpackxapfinit;
-    sndmix.filterunpacksize[8] = 0x74;
+    sndmix.filterunpackinit[UNPACK_XA + UNPACK_WHOLE] = SFILTER_unpackxafinit;
+    sndmix.filterunpacksize[UNPACK_XA + UNPACK_WHOLE] = sizeof(UNPACKXAFSTATE);
+    sndmix.filterunpacksize[UNPACK_XA + UNPACK_LOOPED] = sizeof(UNPACKXALFSTATE);
+    sndmix.filterunpackinit[UNPACK_XA + UNPACK_LOOPED] = SFILTER_unpackxalfinit;
+    sndmix.filterunpackinit[UNPACK_XA + UNPACK_PACKETS] = SFILTER_unpackxapfinit;
+    sndmix.filterunpacksize[UNPACK_XA + UNPACK_PACKETS] = sizeof(UNPACKXAPFSTATE);
 }
 #endif

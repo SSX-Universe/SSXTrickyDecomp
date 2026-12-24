@@ -721,10 +721,10 @@ int SNDPLATFORM_init()
     SNDDRV_initfx((signed char)(SndDrvPs2.UnknownACC[0] | 0x40), sndgs.fxbus[0].Unknown00);
     for (i = 0; i < sndgs.sso.set.numrendermodes; i++) {
         if (sndgs.sso.set.rendermode[i] & 4) {
-            mix.Unknown5 = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
-            mix.Unknown4 = sndgs.sso.set.voicesmaincpu;
-            mix.Unknown0 = sndgs.sso.set.outputrate;
-            mix.Unknown8 = SNDDRV_freegroupvoice;
+            mix.numoutputs = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
+            mix.numvoices = sndgs.sso.set.voicesmaincpu;
+            mix.outputrate = sndgs.sso.set.outputrate;
+            mix.voicestopped = SNDDRV_freegroupvoice;
             mix.Unknown6 = 0;
             MIX_create(&mix);
             break;
@@ -907,7 +907,7 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
         }
     } else {
         for (i = 0; i < chan->numchan; i++) {
-            func_002E1000(chan->voices[i] - VOICES_BEFORE_MIXER, chan->Unknown5F[0] << 8);
+            MIX_setfxlevel(chan->voices[i] - VOICES_BEFORE_MIXER, chan->Unknown5F[0] << 8);
         }
     }
     return 0;
@@ -965,7 +965,7 @@ void SNDPLATFORM_setvol(int key)
         }
     } else {
         for (i = 0; i < chan->numchan; i++) {
-            func_002E0980(chan->voices[i] - VOICES_BEFORE_MIXER, chan->finalvol << 8,
+            MIX_setvol(chan->voices[i] - VOICES_BEFORE_MIXER, chan->finalvol << 8,
                           SndDrvPs2.Unknown338[chan->voices[i]].balances);
         }
     }
@@ -1109,8 +1109,8 @@ void SNDDRV_setupiopfx(int type)
     SNDFXBUS* bus = sndgs.fxbus;
     SNDFXCONFIG* config;
 
-    sndmix.Unknown14 = func_002E0C40;
-    sndmix.fxadd = func_002E0C90;
+    sndmix.fxsend = MIXI_fxsend;
+    sndmix.fxadd = MIXI_fxadd;
     snddrvfxchanges++;
     SndDrvPs2.UnknownB1C[0] = snddrvfxchanges;
     if (type == 0) {
@@ -1179,8 +1179,8 @@ void SNDDRV_initfx(int flags, int type)
     if (flags & 0x10) {
         if (type == 0 || sndgs.sso.set.routemaincpufxtoiopcpu != 0) {
             if (sndgs.sso.set.routemaincpufxtoiopcpu == 0) {
-                sndmix.Unknown10 = 0;
-                sndmix.Unknown14 = 0;
+                sndmix.fxclear = 0;
+                sndmix.fxsend = 0;
                 sndmix.fxadd = 0;
             }
             MIX_restorereverb();
@@ -1191,9 +1191,9 @@ void SNDDRV_initfx(int flags, int type)
                 config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
             }
             MIX_initreverb(sndgs.sso.set.outputrate, config);
-            sndmix.Unknown10 = func_002E0C10;
-            sndmix.Unknown14 = func_002E0C40;
-            sndmix.fxadd = func_002E0C90;
+            sndmix.fxclear = MIXI_clearfx;
+            sndmix.fxsend = MIXI_fxsend;
+            sndmix.fxadd = MIXI_fxadd;
         }
     }
     SNDSYS_leavecritical();

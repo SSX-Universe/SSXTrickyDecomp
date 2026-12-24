@@ -25,6 +25,13 @@ typedef struct BANKLIST {
     /* 0x0D */ char Unknown0D[3];
 } BANKLIST;
 
+// How a sample is stored (samplerep, tag 160 of a patch). Descriptive names; the numbers are the bank format's.
+#define SAMPLEREP_MICROTALK 4 // speech
+#define SAMPLEREP_VAG 5       // the SPU's own ADPCM, the default
+#define SAMPLEREP_16BIT 8
+#define SAMPLEREP_8BIT 9
+#define SAMPLEREP_XA 10 // EA-XA ADPCM
+
 typedef struct SNDMEMREC {
     /* 0x00 */ unsigned int addr;
     /* 0x04 */ int size;
