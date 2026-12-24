@@ -449,6 +449,8 @@ intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
 intersect/worldboarder =__ti14cCourseResolve 0x0040ADA8
 intersect/worldboarder =__ti18SphereTreeBufCache 0x003BBB48
 intersect/worldconf =__ti10cErrorMenu 0x0040AC88
+main/courseresolve_ps2 =__ti14cCourseResolve 0x0040ADA8
+main/courseresolve_ps2 =__ti18cCourseResolve_PS2 0x0040BD18
 main/loadmodules .bss 0x003D2C88
 main/loadmodules =__ti10cFirstLoad 0x0040BCD8
 main/loadmodules =__ti11cGameModule 0x003BBB58
@@ -518,6 +520,13 @@ object/objnodes =__ti14cModelsObjNode 0x0040B9D8
 object/objnodes =__ti14cSkyBoxObjNode 0x0040B9F8
 object/objnodes =__ti15cAIStateHandler 0x003BBB38
 object/objnodes =__ti15cTerrainObjNode 0x0040B9E8
+object/spline3d .bss 0x003D2CD8
+object/spline3d =__ti10cErrorMenu 0x0040AC88
+object/spline3d =__ti11cGameModule 0x003BBB58
+object/spline3d =__ti11cLoadModule 0x003BBB60
+object/spline3d =__ti13cExecutionMan 0x003BBB88
+object/spline3d =__ti14cCourseResolve 0x0040ADA8
+object/spline3d =__ti18SphereTreeBufCache 0x003BBB48
 path/aipath .bss 0x003CDF38
 path/aipath =__ti7cAIPath 0x0040B778
 path/basepath .bss 0x003CE1F8

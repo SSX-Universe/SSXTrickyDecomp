@@ -584,6 +584,16 @@ writes (a list found at the part's own place would make it a file of its own):
   retail's whole .rodata (0x3B8C80-0x3B8E20) in retail's order.
 - The copies at the ends of `sound/speechsys` and the gamesock files write no .rodata.
 
+Checked and left as they are:
+
+- The empty print at 0x222F88 stays the start of `sound/musicsys`. Retail has seven such bodies. The compiler writes a copy only into a
+  file that calls the function, and each copy (0x20C538, 0x228F88, 0x256100) is in a file with such a call. Neither `sound/monitor` nor
+  `sound/musicsys` calls any of the seven, so this one is an ordinary function, and those don't follow a file's copies.
+- `getFlagIndex` (0x2714C0, `fe/flagindex`) can't be decided by counting: alone it writes no .rodata, and `fe/fe3dsound` and
+  `fe/fe3dstate` have one list each in retail. It has no caller and no data.
+- The type names at 0x3A5D60-0x3A64E8 are the lists of three files without code of their own (0x3A5D60, 0x3A5E38, 0x3A6498), between
+  `object/spline3d` and `intersect/aifwddiff`. A file with nothing but includes writes just such a list. Their names aren't known.
+
 ## Units with a file name since 2026-12-24
 
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file

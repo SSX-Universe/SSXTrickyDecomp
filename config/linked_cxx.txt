@@ -258,3 +258,5 @@ util/surfprop
 render/vu0patch
 intersect/worldconf
 intersect/worldboarder
+main/courseresolve_ps2
+object/spline3d
