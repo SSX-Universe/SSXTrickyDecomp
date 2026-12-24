@@ -44,9 +44,6 @@ mem/memclass func_002CD620
 mem/memclass func_002CD6B0
 camera/camcontrol loadCameraFiles__Fv
 main/loadscreens drawButtons__12cStartScreenii
-video/videostreamman Update__12cVideoStream
-animation/boardermodel loadTextures__16cBoarderTexturesPv
-animation/boardermodel func_00204638__FP7tDmaTagf
 camera/bxcamera getSharedShot__9cBxCamera
 camera/bxcamera startScene__9cBxCameraP15tCamDirectorCue
 camera/bxcamera stopScene__9cBxCamera
