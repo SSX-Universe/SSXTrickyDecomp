@@ -45,12 +45,6 @@ extern int D_00337780;
 extern cBxCamera* D_00337788[];
 #endif
 
-// A name for each camera mode, ended by mode 13.
-struct tCameraModeName {
-    int Mode;
-    const char* Name;
-};
-extern tCameraModeName D_00336608[];
 
 float angleDifference(float angle, float centre);
 

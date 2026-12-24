@@ -19,6 +19,7 @@ class cAIWorld;
 class cBoarder;
 class cBxCamera;
 class cLessonMan;
+class cLensFXObjNode;
 class cOverlayMan;
 class cParticleMan;
 class cPostAI;
@@ -215,7 +216,7 @@ public:
     /* 0x34 */ cLessonMan* LessonMan;
     // Descriptive name: The manager of the screen overlays.
     /* 0x38 */ cOverlayMan* OverlayMan;
-    /* 0x3C */ void* Unknown3C; // what createLensFX makes
+    /* 0x3C */ cLensFXObjNode* Unknown3C; // what createLensFX makes
     /* 0x40 */ cReplay* Replay; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ bool Unknown48; // set from the debug menu's AIPaused

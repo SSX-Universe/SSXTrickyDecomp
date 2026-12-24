@@ -1475,7 +1475,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (!overlay->cBackdropOverlay::Unknown18) {
             cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
             ai.stopScriptSpeech();
-            if (gBeatenRecords[0].Unknown00 >= 0) {
+            if (gBeatenRecords[0].Rider >= 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(2, -1);
             } else {
                 int count = 0;

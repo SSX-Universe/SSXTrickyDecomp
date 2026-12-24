@@ -75,6 +75,8 @@ _Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
 _Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
 _Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
 _Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
+_Unknown/tu_002008F8	main/gamerender	real	SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame
+_Unknown/tu_00179238	input/inputmap	descriptive	cInput's table of controls: setDefaults, the tests and the setters; perhaps part of input/input
 _Unknown/tu_002B9FD8	video/ps2videoplayer	descriptive	cPS2VideoPlayer, with its base class cVideoPlayer at the end
 _Unknown/tu_002B6AE0	gamesock/commdriver	descriptive	CCommDriver, the driver of the debug link; folder of string_, which it uses
 _Unknown/tu_002B71D0	gamesock/deci2copydatacommdriver	descriptive	CDeci2CopydataCommDriver
@@ -140,3 +142,6 @@ _Unknown/tu_00106668	ai/control/finishlinecontrol	real	SSX 3 has ai/control/fini
 _Unknown/tu_00106A00	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
 _Unknown/tu_00108310	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
 _Unknown/tu_00108378	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
+_Unknown/tu_00200390	main/gamerender	real	SSX 3 main/gamerender; renderModels, there a method of cGame; joined
+_Unknown/tu_002086D8	sound/asyncsys	real	SSX 3 sound/asyncsys; cAsyncSys::DoCancel; joined
+_Unknown/tu_001C7290	object/objnodes	descriptive	the draw function of the game, with the nodes for terrain, models and sky; joined
