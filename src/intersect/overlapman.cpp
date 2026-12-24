@@ -1,13 +1,178 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#endif
-#ifdef SKIP_ASM
-#include "bx/bxobjnode.h"
+#include "realmem.h"
+#include "bx/appman.h"
 #include "object/broadphasebox.h"
+#include "bx/bxobjnode.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", _$_11cOverlapMan);
+INCLUDE_ASM("intersect/overlapman", __12tOverlapPooli);
+#ifdef SKIP_ASM
+tOverlapPool::tOverlapPool(int count)
+{
+    Capacity = count;
+    Used = 0;
+    Items = new ("Overlaps", 0) cBroadPhasePair[count];
+    Free = Items;
+    for (int i = 0; i < Capacity - 1; i++) {
+        Items[i].NextActive = Items + i + 1;
+    }
+    Items[Capacity - 1].NextActive = 0;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", _$_12tOverlapPool);
+#ifdef SKIP_ASM
+tOverlapPool::~tOverlapPool()
+{
+    if (Items) {
+        delete[] Items;
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", allocate__12tOverlapPool);
+#ifdef SKIP_ASM
+cBroadPhasePair* tOverlapPool::allocate()
+{
+    cBroadPhasePair* item = Free;
+    Used++;
+    Free = item->NextActive;
+    return item;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", free__12tOverlapPoolP15cBroadPhasePair);
+#ifdef SKIP_ASM
+void tOverlapPool::free(cBroadPhasePair* item)
+{
+    Used--;
+    item->NextActive = Free;
+    Free = item;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", getPair__12tOverlapPooli);
+#ifdef SKIP_ASM
+cBroadPhasePair* tOverlapPool::getPair(int index)
+{
+    return &Items[index];
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", getIndex__12tOverlapPoolP15cBroadPhasePair);
+#ifdef SKIP_ASM
+int tOverlapPool::getIndex(cBroadPhasePair* item)
+{
+    return item - Items;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", addLast__12tOverlapListP15tBroadPhaseEdge);
+#ifdef SKIP_ASM
+void tOverlapList::addLast(tBroadPhaseEdge* item)
+{
+    if (Last) {
+        Last->Next = item;
+    } else {
+        First = item;
+    }
+    item->Previous = Last;
+    item->Next = 0;
+    Last = item;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", remove__12tOverlapListP15tBroadPhaseEdge);
+#ifdef SKIP_ASM
+void tOverlapList::remove(tBroadPhaseEdge* item)
+{
+    if (item->Previous) {
+        item->Previous->Next = item->Next;
+    } else {
+        First = item->Next;
+    }
+    if (item->Next) {
+        item->Next->Previous = item->Previous;
+    } else {
+        Last = item->Previous;
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", swapWithNext__12tOverlapListP15tBroadPhaseEdge);
+#ifdef SKIP_ASM
+void tOverlapList::swapWithNext(tBroadPhaseEdge* item)
+{
+    tBroadPhaseEdge* next = item->Next;
+    if (next->Next) {
+        next->Next->Previous = item;
+    } else {
+        Last = item;
+    }
+    if (item->Previous) {
+        item->Previous->Next = next;
+    } else {
+        First = next;
+    }
+    item->Next = next->Next;
+    next->Previous = item->Previous;
+    item->Previous = next;
+    next->Next = item;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", __17tOverlapIndexPooli);
+#ifdef SKIP_ASM
+tOverlapIndexPool::tOverlapIndexPool(int count)
+{
+    Capacity = count;
+    Used = 0;
+    Indices = new ("OverlapIndex", 0) int[Capacity];
+    for (int i = 0; i < Capacity; i++) {
+        Indices[i] = i;
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", _$_17tOverlapIndexPool);
+#ifdef SKIP_ASM
+tOverlapIndexPool::~tOverlapIndexPool()
+{
+    if (Indices) {
+        delete[] Indices;
+    }
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", allocate__17tOverlapIndexPool);
+#ifdef SKIP_ASM
+int tOverlapIndexPool::allocate()
+{
+    return Indices[Used++];
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", free__17tOverlapIndexPooli);
+#ifdef SKIP_ASM
+void tOverlapIndexPool::free(int index)
+{
+    Indices[--Used] = index;
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", __11cOverlapMan);
+#ifdef SKIP_ASM
+cOverlapMan::cOverlapMan() : Indices(256), Pool(256)
+{
+    Capacity = 256;
+    Overlaps = new ("OverlapFlags", 0) tBoxOverlap[256 * 255 / 2];
+    MEM_fill(Overlaps, 0, 256 * 255 / 2 * sizeof(tBoxOverlap));
+}
+#endif
+
+INCLUDE_ASM("intersect/overlapman", _$_11cOverlapMan);
 #ifdef SKIP_ASM
 cOverlapMan::~cOverlapMan()
 {
@@ -17,7 +182,7 @@ cOverlapMan::~cOverlapMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", addBox__11cOverlapManP14cBroadPhaseBox);
+INCLUDE_ASM("intersect/overlapman", addBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 int cOverlapMan::addBox(cBroadPhaseBox* box)
 {
@@ -34,7 +199,7 @@ int cOverlapMan::addBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", removeBox__11cOverlapManP14cBroadPhaseBox);
+INCLUDE_ASM("intersect/overlapman", removeBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 void cOverlapMan::removeBox(cBroadPhaseBox* box)
 {
@@ -68,7 +233,7 @@ void cOverlapMan::removeBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", removePair__11cOverlapManP15cBroadPhasePair);
+INCLUDE_ASM("intersect/overlapman", removePair__11cOverlapManP15cBroadPhasePair);
 #ifdef SKIP_ASM
 void cOverlapMan::removePair(cBroadPhasePair* pair)
 {
@@ -86,7 +251,7 @@ void cOverlapMan::removePair(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", addPair__11cOverlapMan);
+INCLUDE_ASM("intersect/overlapman", addPair__11cOverlapMan);
 #ifdef SKIP_ASM
 cBroadPhasePair* cOverlapMan::addPair()
 {
@@ -106,7 +271,7 @@ cBroadPhasePair* cOverlapMan::addPair()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortEdges__11cOverlapMan);
+INCLUDE_ASM("intersect/overlapman", sortEdges__11cOverlapMan);
 #ifdef SKIP_ASM
 void cOverlapMan::sortEdges()
 {
@@ -116,7 +281,7 @@ void cOverlapMan::sortEdges()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", updateBox__11cOverlapManP14cBroadPhaseBox);
+INCLUDE_ASM("intersect/overlapman", updateBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 void cOverlapMan::updateBox(cBroadPhaseBox* box)
 {
@@ -126,7 +291,7 @@ void cOverlapMan::updateBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortAxis__11cOverlapMani);
+INCLUDE_ASM("intersect/overlapman", sortAxis__11cOverlapMani);
 #ifdef SKIP_ASM
 // Sorts the edges along an axis: an insertion sort from the back.
 void cOverlapMan::sortAxis(int axis)
@@ -146,7 +311,7 @@ void cOverlapMan::sortAxis(int axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", updateBoxAxis__11cOverlapManiP14cBroadPhaseBox);
+INCLUDE_ASM("intersect/overlapman", updateBoxAxis__11cOverlapManiP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 // Moves the two edges of a box on an axis to their new places: first those that make it larger, then those that make
 // it smaller.
@@ -181,7 +346,7 @@ void cOverlapMan::updateBoxAxis(int axis, cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", changeOverlap__11cOverlapManiP15tBroadPhaseEdge);
+INCLUDE_ASM("intersect/overlapman", changeOverlap__11cOverlapManiP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
 void cOverlapMan::changeOverlap(int axis, tBroadPhaseEdge* edge)
 {
@@ -204,7 +369,7 @@ void cOverlapMan::changeOverlap(int axis, tBroadPhaseEdge* edge)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlapIndex__11cOverlapManii);
+INCLUDE_ASM("intersect/overlapman", getOverlapIndex__11cOverlapManii);
 #ifdef SKIP_ASM
 int cOverlapMan::getOverlapIndex(int first, int second)
 {
@@ -212,7 +377,7 @@ int cOverlapMan::getOverlapIndex(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlap__11cOverlapManii);
+INCLUDE_ASM("intersect/overlapman", getOverlap__11cOverlapManii);
 #ifdef SKIP_ASM
 tBoxOverlap* cOverlapMan::getOverlap(int a, int b)
 {
@@ -231,7 +396,7 @@ static inline unsigned long getPairKey(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortPairs__11cOverlapMan);
+INCLUDE_ASM("intersect/overlapman", sortPairs__11cOverlapMan);
 #ifdef SKIP_ASM
 void cOverlapMan::sortPairs()
 {
@@ -271,6 +436,6 @@ void cOverlapMan::sortPairs()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_001505F0);
+INCLUDE_ASM("intersect/overlapman", func_001505F0);
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_00150630);
+INCLUDE_ASM("intersect/overlapman", func_00150630);
