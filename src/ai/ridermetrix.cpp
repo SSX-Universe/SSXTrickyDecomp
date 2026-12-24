@@ -637,10 +637,11 @@ float cRiderMetrix::evTakeoff(int isFakie, int railslideMode, int isPipe, int is
         gpBXAudio->NumTrickNamesSaid = 0;
     }
     float score = 0.0f;
+    // The rail was a trick of its own: name it, score it, and start the next one.
     if (InitTrickRailslideMode) {
         CurTrickSpinAng = roundToHalfTurn(CurTrickSpinAng);
-        int turns = CurTrickSpinAng / 180;
-        int spins = turns < 0 ? -turns : turns;
+        int halfTurns = CurTrickSpinAng / 180;
+        int spins = halfTurns < 0 ? -halfTurns : halfTurns;
         float time = CurTrickRailTicks * (1.0f / 60.0f);
         Totals.NumRails++;
         Totals.RailTime += time;
@@ -777,11 +778,14 @@ float cRiderMetrix::evLand(int railslideMode, int isFakie, int isPipe)
             func_00155CC8();
         }
     }
+    // Behind the finish line nothing counts any more.
     if (Rider->FinishTime >= 0) {
         resetCurTrick();
         CurTrickPointMult = 1.0f;
         return 0.0f;
     }
+    // The power and the points go down with every repeat among the last tricks. The points for a combo and for a long time in
+    // the air come on top.
     int divisor = repeats + 1;
     float score = getCurTrickPower() / divisor;
     Totals.SpinDegs += CurTrickSpinAng < 0 ? -CurTrickSpinAng : CurTrickSpinAng;
@@ -828,6 +832,7 @@ float cRiderMetrix::evLand(int railslideMode, int isFakie, int isPipe)
         Totals.BestTrickPoints = points;
         Totals.BestTrick = trick;
     }
+    // On a rail the next trick has begun already, and its time goes on.
     if (railslideMode) {
         int ticks = CurTrickRailTicks;
         resetCurTrick();
@@ -993,7 +998,6 @@ int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
     unsigned int moves = words[1];
     int count = 0;
     for (int i = 0; i < kNumRecentTricks; i++) {
-        // The match needs both words read before the first is compared.
         const unsigned int* last = reinterpret_cast<const unsigned int*>(&RecentTricks[i]);
         unsigned int lastGrabs = last[0];
         unsigned int lastMoves = last[1];
@@ -1063,7 +1067,9 @@ INCLUDE_ASM("ai/ridermetrix", buildTrickName__12cRiderMetrixP13tTrickNameDefiii)
 #ifdef SKIP_ASM
 int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int railslideMode, int isFakie, int isPipe)
 {
+    const int kOffAxisSpins = 3; // the half turns that go with each flip of a rodeo or a misty
     MEM_fill(trick, 0, sizeof(*trick));
+    // Seen from the rider: the other way round when they started backwards.
     if (InitTrickIsFakie) {
         CurTrickSpinAng = -CurTrickSpinAng;
     }
@@ -1072,30 +1078,32 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int railslideMode, int is
     }
     CurTrickSpinAng = roundToHalfTurn(CurTrickSpinAng);
     CurTrickFlipAng = roundToHalfTurn(CurTrickFlipAng);
-    int turns = CurTrickFlipAng / 360;
-    int flips = turns < 0 ? -turns : turns;
+    // How many flips and half turns, whichever way.
+    int fullTurns = CurTrickFlipAng / 360;
+    int flips = fullTurns < 0 ? -fullTurns : fullTurns;
     int halfTurns = CurTrickSpinAng / 180;
     int spins = halfTurns < 0 ? -halfTurns : halfTurns;
     int unnamed = 0;
-    int reps = 0;
-    int spinIndex = spins;
-    int flipIndex = flips;
-    // Counts how often a flip comes with one and a half spins: a rodeo or a misty.
-    while (flips > 0 && spins >= 3) {
+    int offAxis = 0;
+    int spinRow = spins;
+    int flipColumn = flips;
+    // How many of the flips have one and a half spins to go with them, as a rodeo and a misty do? Counts both down, and then
+    // takes them back.
+    while (flips > 0 && spins >= kOffAxisSpins) {
         flips--;
-        spins -= 3;
-        reps++;
+        spins -= kOffAxisSpins;
+        offAxis++;
     }
-    flips = flipIndex;
-    spins = spinIndex;
-    // The tables have ten spins to the left, then ten to the right; three flips forwards, then three backwards.
-    if (CurTrickSpinAng > 0 || spins >= 11) {
-        spinIndex = spins + 10;
+    flips = flipColumn;
+    spins = spinRow;
+    // Their row and column in the tables. Too many of them lead out of the tables.
+    if (CurTrickSpinAng > 0 || spins > kMaxNamedSpins) {
+        spinRow = spins + kMaxNamedSpins;
     }
-    if (CurTrickFlipAng < 0 || flipIndex >= 4) {
-        flipIndex += 3;
+    if (CurTrickFlipAng < 0 || flipColumn > kMaxNamedFlips) {
+        flipColumn += kMaxNamedFlips;
     }
-    int grabs;
+    int grabs; // how many there were
     for (grabs = 0; grabs < kMaxGrabs; grabs++) {
         if (CurTrickGrabList[grabs] == kGrab_None) {
             break;
@@ -1112,15 +1120,18 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int railslideMode, int is
     } else if (InitTrickIsFakie) {
         trick->takeoff = kTakeoff_Switch;
     }
-    if (spinIndex < 21 && flipIndex < 7) {
+    // Some spins with flips have a name of their own, others in a pipe than elsewhere. More than ten spins or three flips have
+    // none.
+    if (spinRow < kNumSpinRows && flipColumn < kNumFlipColumns) {
         if (InitTrickIsPipe && isPipe) {
-            trick->special = gWallSpecial[spinIndex][flipIndex];
+            trick->special = gWallSpecial[spinRow][flipColumn];
         } else {
-            trick->special = gKickerSpecial[spinIndex][flipIndex];
+            trick->special = gKickerSpecial[spinRow][flipColumn];
         }
     } else {
         unnamed = 1;
     }
+    // The rest is put together: the side, the spin or the flip and what is left of the spin, the landing and the grabs.
     if (trick->special == kSpecial_None) {
         if (spins > 0) {
             if (CurTrickSpinAng > 0) {
@@ -1134,7 +1145,7 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int railslideMode, int is
         }
         trick->reps = flips;
         if (flips > 0) {
-            if (reps > 0 && reps == flips) {
+            if (offAxis > 0 && offAxis == flips) {
                 if (CurTrickFlipAng > 0) {
                     trick->flip = kFlip_Misty;
                 } else {
@@ -1149,12 +1160,12 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int railslideMode, int is
             }
         }
     }
-    if (flips > 0 && spins != flips * 3 && spins < 11) {
+    if (flips > 0 && spins != flips * kOffAxisSpins && spins <= kMaxNamedSpins) {
         trick->postSpin = spins;
     }
     if (railslideMode) {
         trick->land = kLand_ToRail;
-    } else if (trick->special == kSpecial_None && (reps == 0 || trick->postSpin != 0)) {
+    } else if (trick->special == kSpecial_None && (offAxis == 0 || trick->postSpin != 0)) {
         if (isFakie && !InitTrickIsFakie) {
             trick->land = kLand_ToFakie;
         } else if (spins == 0 && flips == 0 && grabs > 0) {

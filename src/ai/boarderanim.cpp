@@ -37,7 +37,7 @@ int mapAIDToGAD(int id, cBoarder* rider)
         return kGAD_Invalid;
     } else if (kind == KIND_RANDOM) {
         tRiderSequenceVariants variants = gSequenceVariants[id];
-        int variant = variants.First + _AIrand() % variants.Count; // the match needs the name
+        int variant = variants.First + _AIrand() % variants.Count;
         return gVariantAnims[variant][rider->BoardKind];
     }
     return gSequenceAnims[id];
@@ -1012,7 +1012,7 @@ void cBoarderAnim::changeIsFlipped(bool value)
 
 INCLUDE_ASM("ai/boarderanim", stopKind__12cBoarderAnimi);
 #ifdef SKIP_ASM
-// Descriptive names: the first sequence of a layer, and the node that ends the list. Needed for the match.
+// Descriptive names: the first sequence of a layer, and the node that ends the list.
 static inline cSkelSequence* getHead(tSkelSequenceList* list) { return list->Head.Next; }
 static inline cSkelSequence* getTail(tSkelSequenceList* list) { return &list->Tail; }
 
@@ -1022,7 +1022,7 @@ void cBoarderAnim::stopKind(int category)
         cSkelSequence* end = getTail(&Layers[i]);
         for (cBoarderSequence* sequence = static_cast<cBoarderSequence*>(getHead(&Layers[i])); sequence != end;
              sequence = static_cast<cBoarderSequence*>(sequence->Next)) {
-            int id = sequence->Id; // needed for the match
+            int id = sequence->Id;
             if (category == kANCAT_All || gRiderSequenceInfo[id].AnimCategory == category) {
                 sequence->clearHoldFrame();
             }
@@ -1529,7 +1529,7 @@ void cBoarderAnim::onUpdateASYNC_AIR_ADJ(cBoarderSequence* sequence)
     }
     // The two animations next to the direction are mixed; the four directions are 90 degrees (1.5707964) apart.
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
-    float rest = 0.0f; // needed for the match
+    float rest = 0.0f;
     if (angle >= EA::Math::kPi / 2.0f) {
         rest = angle - EA::Math::kPi / 2.0f;
         sequence->setAnimID(0, kAirDirectionAnims[board][AIR_BS]);
@@ -1691,7 +1691,7 @@ void cBoarderAnim::onUpdateASYNC_PREWIND(cBoarderSequence* sequence)
     // The two animations next to the direction are mixed; the eight directions are 45 degrees (0.7853982) apart. Upright,
     // the rider doesn't wind up, so the crouch weighs them too.
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-flip, -spin) : EA::Math::fATan2(flip, spin);
-    float rest = 0.0f; // needed for the match
+    float rest = 0.0f;
     if (angle >= deg2rad(135)) {
         rest = angle - deg2rad(135);
         sequence->setAnimID(0, kPrewindAnims[board][PREWIND_LEFT][mode]);
@@ -1936,55 +1936,33 @@ extern const int kRailTurnAnims[3][6][5] = {
 
 INCLUDE_ASM("ai/boarderanim", onExpireINTO_SPIN_CYC__12cBoarderAnimP16cBoarderSequence);
 #ifdef SKIP_ASM
+// Descriptive name: the animation that starts a spin or a flip, and the one that then goes round and round.
+#define FOLLOW_WITH_CYCLE(startAnim, cycleAnim)      \
+    case startAnim:                                  \
+        id = play(cycleAnim, 0, PLAY_FROM_START);    \
+        break;
+
 int cBoarderAnim::onExpireINTO_SPIN_CYC(cBoarderSequence* sequence)
 {
     int id = sequence->Id;
     Layers[kSEQR_Body].expire(sequence);
     switch (id) {
-    case kAID_A_INTOFLIPBWD:
-        id = play(kAID_A_FLIPCYCLEBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOMISTYBS:
-        id = play(kAID_A_MISTYCYCLEBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOMISTYFS:
-        id = play(kAID_A_MISTYCYCLEFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTORODEOBS:
-        id = play(kAID_A_RODEOCYCLEBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTORODEOFS:
-        id = play(kAID_A_RODEOCYCLEFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOSPINBS:
-        id = play(kAID_A_SPINCYCLEBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_A_INTOSPINFS:
-        id = play(kAID_A_SPINCYCLEFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOBSROT:
-        id = play(kAID_A_SPINCYCLEBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOFSROT:
-        id = play(kAID_A_SPINCYCLEFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_FS_INTOFLIPBWD:
-        id = play(kAID_A_FLIPCYCLEBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOBSROT:
-        id = play(kAID_A_SPINCYCLEBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOFSROT:
-        id = play(kAID_A_SPINCYCLEFS, 0, PLAY_FROM_START);
-        break;
+    FOLLOW_WITH_CYCLE(kAID_A_INTOFLIPBWD, kAID_A_FLIPCYCLEBWD)
+    FOLLOW_WITH_CYCLE(kAID_A_INTOMISTYBS, kAID_A_MISTYCYCLEBS)
+    FOLLOW_WITH_CYCLE(kAID_A_INTOMISTYFS, kAID_A_MISTYCYCLEFS)
+    FOLLOW_WITH_CYCLE(kAID_A_INTORODEOBS, kAID_A_RODEOCYCLEBS)
+    FOLLOW_WITH_CYCLE(kAID_A_INTORODEOFS, kAID_A_RODEOCYCLEFS)
+    FOLLOW_WITH_CYCLE(kAID_A_INTOSPINBS, kAID_A_SPINCYCLEBS)
+    FOLLOW_WITH_CYCLE(kAID_A_INTOSPINFS, kAID_A_SPINCYCLEFS)
+    FOLLOW_WITH_CYCLE(kAID_RSA_FS_INTOBSROT, kAID_A_SPINCYCLEBS)
+    FOLLOW_WITH_CYCLE(kAID_RSA_FS_INTOFSROT, kAID_A_SPINCYCLEFS)
+    FOLLOW_WITH_CYCLE(kAID_RSA_FS_INTOFLIPBWD, kAID_A_FLIPCYCLEBWD)
+    FOLLOW_WITH_CYCLE(kAID_RSA_BS_INTOBSROT, kAID_A_SPINCYCLEBS)
+    FOLLOW_WITH_CYCLE(kAID_RSA_BS_INTOFSROT, kAID_A_SPINCYCLEFS)
     case kAID_A_INTOFLIPFWD:
     case kAID_RSA_FS_INTOFLIPFWD:
-    case kAID_RSA_BS_INTOFLIPFWD:
-        id = play(kAID_A_FLIPCYCLEFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSA_BS_INTOFLIPBWD:
-        id = play(kAID_A_FLIPCYCLEFWD, 0, PLAY_FROM_START);
-        break;
+    FOLLOW_WITH_CYCLE(kAID_RSA_BS_INTOFLIPFWD, kAID_A_FLIPCYCLEFWD)
+    FOLLOW_WITH_CYCLE(kAID_RSA_BS_INTOFLIPBWD, kAID_A_FLIPCYCLEFWD)
     }
     return id;
 }

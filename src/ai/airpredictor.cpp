@@ -48,8 +48,7 @@ void cAirPredictor::startLaunchIntoAir()
         float high = 4.0f;
         int i = 0;
         time = 2.0f; // seconds
-        float range;
-        do {
+        while (true) {
             position = Rider->Position;
             velocity = Rider->Velocity;
             Rider->predictFlight(time, position, velocity, 0);
@@ -62,9 +61,12 @@ void cAirPredictor::startLaunchIntoAir()
             if (i >= 10) {
                 break;
             }
-            range = high - low;
+            float range = high - low;
             time = (high + low) * 0.5f;
-        } while (!(range < 0.01f));
+            if (range < 0.01f) {
+                break;
+            }
+        }
         ApexTime = time;
     }
 
@@ -82,6 +84,7 @@ void cAirPredictor::startLaunchIntoAir()
         Rider->predictFlight(step, position, velocity, 1);
         t4Vector start = lastPosition;
         t4Vector end = position;
+        // A little longer at both ends, so that nothing slips through between two steps.
         t4Vector extension = end - start;
         extension *= 0.02f;
         start -= extension;
@@ -103,6 +106,7 @@ void cAirPredictor::startLaunchIntoAir()
         lastVelocity = velocity;
         scale *= 1.28f;
     }
+    // No ground in reach.
     AirTimeLeft = 0.0f;
     GuessLandPosition = Rider->Position;
     GuessLandVelocity = Rider->Velocity;

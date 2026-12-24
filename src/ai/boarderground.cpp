@@ -506,7 +506,7 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
     if (!isLandable(SurfaceType)) {
         return false;
     }
-    if (SurfaceType == 0) {
+    if (SurfaceType == eST_Reset) {
         return false;
     }
     setControlState(CS_Void);

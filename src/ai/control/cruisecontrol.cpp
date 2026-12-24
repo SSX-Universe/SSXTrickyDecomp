@@ -103,7 +103,8 @@ void cCruiseControl::lookBehind()
         if (i != AIIndex) {
             float angle = minradian(Slots[i].Theta - Heading);
             if (Slots[i].XYDist < 1477.6294f && EA::Math::fAbs(angle) > deg2rad(120.0f)) {
-                RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(5));
+                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
+                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Shoulder0));
                 if ((angle < 0.0f) == IsRidingFakie) {
                     RiderAnim.play(kAID_R_HEADCHECKHS, 0, PLAY_FROM_START);
                 } else {
@@ -119,6 +120,7 @@ void cCruiseControl::lookBehind()
 
 INCLUDE_ASM("ai/control/cruisecontrol", tauntRider__14cCruiseControl);
 #ifdef SKIP_ASM
+// Once a second a rider who is angry with another one near them, but not straight ahead, may turn and shout at them.
 void cCruiseControl::tauntRider()
 {
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
@@ -135,13 +137,16 @@ void cCruiseControl::tauntRider()
     }
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
         if (i != AIIndex) {
-            bool isRival = PissedOff && PissedAIIndex == i && PissedOffType < 3 && PissedOffType >= 0;
+            bool isRival = PissedOff && PissedAIIndex == i && PissedOffType <= kAnger_High && PissedOffType >= kAnger_Low;
             if (isRival) {
                 float angle = minradian(Slots[i].Theta - Heading);
                 if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > deg2rad(60.0f)) {
-                    RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
-                                              boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) |
-                                              boneMask(1) | boneMask(2));
+                    RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
+                                              boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
+                                              boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                                              boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
+                                              boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
+                                              boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
                     SayToRider(gpBXAudio, this, cAppMan::TheAppMan->Game->getRider(i));
                     if (EA::Math::fAbs(angle) > deg2rad(135.0f)) {
                         RiderAnim.play(kAID_RT_AITAUNT, 0, PLAY_FROM_START);
@@ -166,8 +171,10 @@ void cCruiseControl::playLeanAnim()
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
         float lean = EA::Math::fAbs(Lean.X);
         if (lean > 0.5502836f && Lean.X * Lean.Y > 0.0f && _AIrand() % 96 == 0) {
-            RiderAnim.setGraftingMask(boneMask(9) | boneMask(10) | boneMask(11) | boneMask(12) | boneMask(5) | boneMask(6) |
-                                      boneMask(7) | boneMask(8));
+            RiderAnim.setGraftingMask(boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
+                                      boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                                      boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
+                                      boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0));
             if (Crouch.X < 0.2f) {
                 if (lean > 0.8000276f) {
                     RiderAnim.play(kAID_R_BOBBLEL, 0, PLAY_FROM_START);
@@ -460,8 +467,11 @@ INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__18cLandNormalControli);
 void cLandNormalControl::gainFocus(int previous)
 {
     if (LandCrouch > 0.25f) {
-        RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) | boneMask(12) |
-                                  boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(1) | boneMask(2));
+        RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |
+                                  boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                                  boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
+                                  boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) | boneMask(kRiderJoint_Spine1) |
+                                  boneMask(kRiderJoint_Spine2));
         t4Vector direction = !Velocity;
         direction = !(direction - direction * Up * Up);
         if (EA::Math::fAbs(Forward * direction) > 0.866f) {

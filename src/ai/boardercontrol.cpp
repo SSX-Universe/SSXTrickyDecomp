@@ -149,69 +149,35 @@ void cBoarder::leavePrewind()
 
 INCLUDE_ASM("ai/boardercontrol", playPrewindAnim__8cBoarder);
 #ifdef SKIP_ASM
+// Descriptive name: a takeoff's animation and the one in the air that follows it.
+#define FOLLOW_TAKEOFF(takeoffAnim, airAnim)            \
+    case takeoffAnim:                                   \
+        RiderAnim.play(airAnim, 0, PLAY_FROM_START);    \
+        break;
+
 void cBoarder::playPrewindAnim()
 {
     switch (RiderAnim.getCurrentAnimID(kSEQR_Body)) {
-    case kAID_J_TAKEOFFFLIPFWD:
-        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFFLIPBWD:
-        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFMISTYBS:
-        RiderAnim.play(kAID_A_INTOMISTYBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFMISTYFS:
-        RiderAnim.play(kAID_A_INTOMISTYFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFRODEOBS:
-        RiderAnim.play(kAID_A_INTORODEOBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFRODEOFS:
-        RiderAnim.play(kAID_A_INTORODEOFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFSPINBS:
-        RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_J_TAKEOFFSPINFS:
-        RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_FS_TOFSROT:
-        RiderAnim.play(kAID_RSA_FS_INTOFSROT, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_FS_TOBSROT:
-        RiderAnim.play(kAID_RSA_FS_INTOBSROT, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_FS_TOFLIPFWD:
-        RiderAnim.play(kAID_RSA_FS_INTOFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_FS_TOFLIPBWD:
-        RiderAnim.play(kAID_RSA_FS_INTOFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_BS_TOFSROT:
-        RiderAnim.play(kAID_RSA_BS_INTOFSROT, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_BS_TOBSROT:
-        RiderAnim.play(kAID_RSA_BS_INTOBSROT, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_BS_TOFLIPFWD:
-        RiderAnim.play(kAID_RSA_BS_INTOFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_BS_TOFLIPBWD:
-        RiderAnim.play(kAID_RSA_BS_INTOFLIPBWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_TOFSROT:
-        RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_TOBSROT:
-        RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_TOFLIPFWD:
-        RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
-        break;
-    case kAID_RSJ_TOFLIPBWD:
-        RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
-        break;
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFFLIPFWD, kAID_A_INTOFLIPFWD)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFFLIPBWD, kAID_A_INTOFLIPBWD)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFMISTYBS, kAID_A_INTOMISTYBS)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFMISTYFS, kAID_A_INTOMISTYFS)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFRODEOBS, kAID_A_INTORODEOBS)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFRODEOFS, kAID_A_INTORODEOFS)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFSPINBS, kAID_A_INTOSPINBS)
+    FOLLOW_TAKEOFF(kAID_J_TAKEOFFSPINFS, kAID_A_INTOSPINFS)
+    FOLLOW_TAKEOFF(kAID_RSJ_FS_TOFSROT, kAID_RSA_FS_INTOFSROT)
+    FOLLOW_TAKEOFF(kAID_RSJ_FS_TOBSROT, kAID_RSA_FS_INTOBSROT)
+    FOLLOW_TAKEOFF(kAID_RSJ_FS_TOFLIPFWD, kAID_RSA_FS_INTOFLIPFWD)
+    FOLLOW_TAKEOFF(kAID_RSJ_FS_TOFLIPBWD, kAID_RSA_FS_INTOFLIPBWD)
+    FOLLOW_TAKEOFF(kAID_RSJ_BS_TOFSROT, kAID_RSA_BS_INTOFSROT)
+    FOLLOW_TAKEOFF(kAID_RSJ_BS_TOBSROT, kAID_RSA_BS_INTOBSROT)
+    FOLLOW_TAKEOFF(kAID_RSJ_BS_TOFLIPFWD, kAID_RSA_BS_INTOFLIPFWD)
+    FOLLOW_TAKEOFF(kAID_RSJ_BS_TOFLIPBWD, kAID_RSA_BS_INTOFLIPBWD)
+    FOLLOW_TAKEOFF(kAID_RSJ_TOFSROT, kAID_A_INTOSPINFS)
+    FOLLOW_TAKEOFF(kAID_RSJ_TOBSROT, kAID_A_INTOSPINBS)
+    FOLLOW_TAKEOFF(kAID_RSJ_TOFLIPFWD, kAID_A_INTOFLIPFWD)
+    FOLLOW_TAKEOFF(kAID_RSJ_TOFLIPBWD, kAID_A_INTOFLIPBWD)
     }
 }
 #endif
@@ -363,8 +329,10 @@ void cBoarder::playPunchAnim(float x, float y)
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return;
     }
-    RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) | boneMask(12) |
-                              boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(1) | boneMask(2));
+    RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |
+                              boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                              boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) | boneMask(kRiderJoint_Wrist0) |
+                              boneMask(kRiderJoint_Hand0) | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
     float angle = EA::Math::fATan2(x, y);
     PunchAngle = angle;
     float size = EA::Math::fAbs(angle);
@@ -385,7 +353,8 @@ INCLUDE_ASM("ai/boardercontrol", playLandBobble__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playLandBobble()
 {
-    unsigned int mask = boneMask(10) | boneMask(11) | boneMask(12) | boneMask(6) | boneMask(7) | boneMask(8);
+    unsigned int mask = boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                        boneMask(kRiderJoint_Elbow0) | boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
         RiderAnim.setGraftingMask(mask);
         RiderAnim.play(kAID_A_LANDBOBBLE, 0, PLAY_FROM_START);
@@ -403,8 +372,12 @@ void cBoarder::playBadReaction()
             (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_RL_BASECYCLEFAST ||
              RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_FL_FINISHCYCLE)) {
             if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
-                                          boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(2));
+                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
+                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
+                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
+                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
+                                          boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_NEG, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
             }
@@ -424,8 +397,12 @@ void cBoarder::playGoodReaction()
     if (GoodReactionTick >= 0) {
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
-                                          boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(2));
+                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
+                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
+                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
+                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
+                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
+                                          boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, GoodReactionAmount);

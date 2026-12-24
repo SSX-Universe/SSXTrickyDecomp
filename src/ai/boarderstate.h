@@ -91,7 +91,7 @@ struct tBoarderValue {
         Z = target;
         Y = fabsf(target - X) / time;
     }
-    // Descriptive name: setValue again; the match needs both.
+    // Descriptive name: does the same as setValue.
     void set(float value)
     {
         Z = value;
