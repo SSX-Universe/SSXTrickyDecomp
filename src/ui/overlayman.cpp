@@ -20,7 +20,7 @@
 #include "ui/popoverlays.h"
 #include "ai/ai.h"
 #include "ai/player.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "sound/bxaudio.h"
 #include "main/lessonman.h"
 #include "main/loadmodules.h"

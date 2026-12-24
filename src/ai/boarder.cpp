@@ -10,7 +10,7 @@
 #include "math/eamath.h"
 #include "math/quat.h"
 #include "ai/aiworld.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
 #include "_Unknown/tu_00169E38.h"

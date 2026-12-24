@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "camera/camcontrol.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "ui/overlayman.h"
 #include "util/menu.h"
 #include "stdio.h"

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "sound/soundsys.h" // retail has cSoundManager's type name in this file
 
 INCLUDE_RODATA("_Unknown/tu_00105BC0", D_00360610);
