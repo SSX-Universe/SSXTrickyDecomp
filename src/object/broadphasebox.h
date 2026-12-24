@@ -49,6 +49,7 @@ public:
     // Points the six edges at the instance's bounding box min and max.
     // Descriptive name: sets the corners the box takes its six ends from.
     void setBounds(const t3vect* min, const t3vect* max);
+    void setBounds(const t4vect* min, const t4vect* max); // the same (0x1507E8)
     void func_00123098(t4vect* box); // in ai/boarder
     // Descriptive name: sorts the box's pairs by the sort numbers of the other boxes' nodes.
     void sortPairs(); // sorts its pairs by the sort index of the other box's node
@@ -62,8 +63,6 @@ public:
     /* 0x80 */ int Index; // what the list returned when the box was added
     /* 0x84 */ cBxSortObjNode* Owner;
 };
-
-void func_001507E8(void* object, t4vect* first, t4vect* second);
 
 // The pairs, allocated as one block.
 class tOverlapPool {
