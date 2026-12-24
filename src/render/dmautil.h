@@ -22,8 +22,8 @@ void setDmaEnable(int enable); // of all channels
 // These three rewrite a chain that was built with addresses counted from its start.
 unsigned long* RebaseChainRefs(unsigned long* chain);
 // Descriptive name: Turns a DMA chain into one flat block.
-void FlattenChain(int data, int addrA, int addrB, int addrC);    
+void FlattenChain(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef);
 // Descriptive name: Packs a DMA chain's blocks into CNT blocks.
-void PackChainCntBlocks(int data, int addrA, int addrB, int addrC);    
+void PackChainCntBlocks(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef);
 
 #endif /* RENDER_DMAUTIL_H */

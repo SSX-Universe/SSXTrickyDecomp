@@ -58,6 +58,6 @@ void moveReplayCamera(int command, float scale);
 // Descriptive name: adds a player's camera to the ones that are updated.
 void addPlayerCamera(void* control, void* camera);
 
-void setReplayCameraMode(int value);
+void setReplayCameraMode(int mode);
 
 #endif /* CAMERA_CAMCONTROL_H */

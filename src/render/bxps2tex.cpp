@@ -157,13 +157,13 @@ void cPS2TexMan::Purge()
 
 // Descriptive name: what a texture is and a copy of its texels, which starts at a multiple of 0x80. units: its size in blocks
 // of 256 bytes.
-#define SET_TEXELS(texture, format, kind, lcm, l, k, lockType, units, name, data, size) \
+#define SET_TEXELS(texture, format, kind, lodLCM, lodL, lodK, lockType, units, name, data, size) \
     { \
         texture.TexelFormat = format; \
         texture.Kind = kind; \
-        texture.LodLCM = lcm; \
-        texture.LodL = l; \
-        texture.LodK = k; \
+        texture.LodLCM = lodLCM; \
+        texture.LodL = lodL; \
+        texture.LodK = lodK; \
         texture.LockType = lockType; \
         texture.NumMipLevels = 0; \
         texture.MipKind = MIP_NONE; \
@@ -191,20 +191,20 @@ static inline int sizeLog2(int size)
 int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int height, unsigned int mipLevels,
                            int texelFormat, const char* name, const char* clut, int clutFormat, eGMTexLockType lockType)
 {
-    int lcm = 1;
-    int l = 0;
+    int lodLCM = 1;
+    int lodL = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
-    int k = 0;
+    int lodK = 0;
     if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
-        lcm = LodLCM;
-        l = LodL;
-        k = LodK;
+        lodLCM = LodLCM;
+        lodL = LodL;
+        lodK = LodK;
     } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
-        lcm = LodLCM;
-        l = LodL;
-        k = LodK;
+        lodLCM = LodLCM;
+        lodL = LodL;
+        lodK = LodK;
     }
     if (lockType) {
         NumLockedTextures++;
@@ -214,7 +214,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
         int size = width * height * 4;
         int units = (size + 0xFF) / 256;
-        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT32, kind, lcm, l, k, lockType, units, name, data, size);
+        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT32, kind, lodLCM, lodL, lodK, lockType, units, name, data, size);
         LoadTextures[NumLoadTextures].PaletteMemory = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
@@ -223,7 +223,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
         int size = width * height * 2;
         int units = (size + 0xFF) / 256;
-        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT16, kind, lcm, l, k, lockType, units, name, data, size);
+        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT16, kind, lodLCM, lodL, lodK, lockType, units, name, data, size);
         LoadTextures[NumLoadTextures].PaletteMemory = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
@@ -233,7 +233,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
             SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
             int size = width * height;
             int units = (size + 0xFF) / 256;
-            SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMT8, kind, lcm, l, k, lockType, units, name, data, size);
+            SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMT8, kind, lodLCM, lodL, lodK, lockType, units, name, data, size);
             LoadTextures[NumLoadTextures].PaletteMemory = new (name, LoadMemFlags) char[0x47F];
             LoadTextures[NumLoadTextures].Palette = reinterpret_cast<char*>(
                 (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].PaletteMemory) + 0x7F) & ~0x7F);
@@ -355,7 +355,7 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
     p[2] = VIF_CODES(0, VIF_DIRECT(5));
     p[3] = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_REGLIST, 4); // a sprite: PRIM, RGBAQ and two corners
     p[4] = 0x5510;
-    p[5] = 0x10E;
+    p[5] = SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 1, 0, 0, 0, 0, 1, 0, 0);
     int r = EA::Math::floatToInt(colour.R * 128.0f);
     q.f = 1.0f;
     int b = EA::Math::floatToInt(colour.B * 128.0f);
@@ -403,15 +403,16 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
         }
     }
     if (Textures[textureId].TexelFormat == SCE_GS_PSMT8) {
-        const char* src = clut;
-        char* dst = Textures[textureId].Palette;
-        for (int n = 7; n >= 0; n--) {
-            MEM_copy(dst, src, 0x20);
-            MEM_copy(dst + 0x20, src + 0x40, 0x20);
-            MEM_copy(dst + 0x40, src + 0x20, 0x20);
-            MEM_copy(dst + 0x60, src + 0x60, 0x20);
-            src += 0x80;
-            dst += 0x80;
+        // As in AddTexture.
+        const char* from = clut;
+        char* to = Textures[textureId].Palette;
+        for (int i = 7; i >= 0; i--) {
+            MEM_copy(to, from, 0x20);
+            MEM_copy(to + 0x20, from + 0x40, 0x20);
+            MEM_copy(to + 0x40, from + 0x20, 0x20);
+            MEM_copy(to + 0x60, from + 0x60, 0x20);
+            from += 0x80;
+            to += 0x80;
         }
         if (Slots) {
             if (Textures[textureId].Slot >= 0) {
@@ -907,9 +908,9 @@ void cPS2TexMan::UpdateTextures()
     bool changed = false;
     cGame* game = cAppMan::TheAppMan->Game;
     if (game && game->CourseConf) {
-        int mode = game->NumViews;
-        if (NumViews != mode) {
-            NumViews = mode;
+        int numViews = game->NumViews;
+        if (NumViews != numViews) {
+            NumViews = numViews;
             changed = true;
         }
     }
@@ -935,13 +936,13 @@ void cPS2TexMan::UpdateTextures()
 
 INCLUDE_ASM("render/bxps2tex", beginLoad__10cPS2TexMani);
 #ifdef SKIP_ASM
-void cPS2TexMan::beginLoad(int flags)
+void cPS2TexMan::beginLoad(int memFlags)
 {
     NumLoadTextures = 0;
     NumLoadPalettes = 0;
     NumLockedTextures = 0;
-    LoadTextures = new ("mLoadTexNodes", flags ^ MEMF_FROMTOP) tPS2TexEntry[0x200];
-    LoadMemFlags = flags;
+    LoadTextures = new ("mLoadTexNodes", memFlags ^ MEMF_FROMTOP) tPS2TexEntry[0x200];
+    LoadMemFlags = memFlags;
 }
 #endif
 
@@ -1196,7 +1197,7 @@ void cPS2TexMan::UploadImage(int textureId, int address)
     scratchpad(20) = 0;
     scratchpad(21) = SCE_GS_TEXFLUSH;
     FlushCache(0);
-    sendGifChain(reinterpret_cast<void*>(SCRATCHPAD), 6);
+    sendGifChain(reinterpret_cast<void*>(SCRATCHPAD), DMA_WAIT_END | DMA_WAIT_IDLE);
 }
 #endif
 
@@ -1218,7 +1219,8 @@ void cPS2TexMan::AddUploadPacket(int textureId, unsigned long*& packet, int addr
         bytes = 2;
         break;
     case SCE_GS_PSMT8:
-        format = 0;
+        // Swizzle8 has put it in the order of a 32 bit image of half the width and height, which uploads faster.
+        format = SCE_GS_PSMCT32;
         width >>= 1;
         height >>= 1;
         bytes = 4;
@@ -1274,7 +1276,7 @@ void cPS2TexMan::AddClutUploadPacket(int textureId, unsigned long*& packet, int 
     p[2] = VIF_CODES(0, VIF_DIRECT(0x48));
     p[3] = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
     p[4] = GIF_ADDRESS_DATA;
-    p[5] = SCE_GS_SET_BITBLTBUF(0, 0, 0, address, 1, SCE_GS_PSMCT32);
+    p[5] = SCE_GS_SET_BITBLTBUF(0, 0, SCE_GS_PSMCT32, address, 1, SCE_GS_PSMCT32);
     p[6] = SCE_GS_BITBLTBUF;
     p[8] = SCE_GS_TRXPOS;
     p[9] = SCE_GS_SET_TRXREG(16, 16);
@@ -1492,27 +1494,27 @@ static inline bool isSameMatrix(const t4Matrix& a, const t4Matrix& b)
 // graphics manager's, read as a tDeferViewState) and makes it current, or adds a copy. There is no capacity check.
 void cPS2DrawStateMan::SelectViewState(const t4Matrix* matrices)
 {
-    const tDeferViewState* in = reinterpret_cast<const tDeferViewState*>(matrices);
+    const tDeferViewState* view = reinterpret_cast<const tDeferViewState*>(matrices);
     CurrentViewState = -1;
     for (int i = 0; i < NumViewStates; i++) {
-        if (isSameVector(ViewStates[i].ScreenOffset, in->ScreenOffset) &&
-            isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) &&
-            isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) &&
-            isSameMatrix(ViewStates[i].WorldClip, in->WorldClip)) {
+        if (isSameVector(ViewStates[i].ScreenOffset, view->ScreenOffset) &&
+            isSameVector(ViewStates[i].ScreenScale, view->ScreenScale) &&
+            isSameMatrix(ViewStates[i].ViewProj, view->ViewProj) &&
+            isSameMatrix(ViewStates[i].WorldClip, view->WorldClip)) {
             CurrentViewState = i;
             break;
         }
     }
     if (CurrentViewState < 0) {
-        ViewStates[NumViewStates].World = in->World;
-        ViewStates[NumViewStates].View = in->View;
-        ViewStates[NumViewStates].WorldView = in->WorldView;
-        ViewStates[NumViewStates].GuardScale = in->GuardScale;
-        ViewStates[NumViewStates].GuardOffset = in->GuardOffset;
-        ViewStates[NumViewStates].ViewProj = in->ViewProj;
-        ViewStates[NumViewStates].WorldClip = in->WorldClip;
-        ViewStates[NumViewStates].ScreenScale = in->ScreenScale;
-        ViewStates[NumViewStates].ScreenOffset = in->ScreenOffset;
+        ViewStates[NumViewStates].World = view->World;
+        ViewStates[NumViewStates].View = view->View;
+        ViewStates[NumViewStates].WorldView = view->WorldView;
+        ViewStates[NumViewStates].GuardScale = view->GuardScale;
+        ViewStates[NumViewStates].GuardOffset = view->GuardOffset;
+        ViewStates[NumViewStates].ViewProj = view->ViewProj;
+        ViewStates[NumViewStates].WorldClip = view->WorldClip;
+        ViewStates[NumViewStates].ScreenScale = view->ScreenScale;
+        ViewStates[NumViewStates].ScreenOffset = view->ScreenOffset;
         CurrentViewState = NumViewStates;
         NumViewStates++;
     }
@@ -1547,11 +1549,11 @@ void cPS2DrawStateMan::SetScissor(tWindowRect* window)
 
 INCLUDE_ASM("render/bxps2tex", SetTextures__16cPS2DrawStateManii);
 #ifdef SKIP_ASM
-void cPS2DrawStateMan::SetTextures(int a, int b)
+void cPS2DrawStateMan::SetTextures(int textureA, int textureB)
 {
-    if (CurrentTextureA != a || CurrentTextureB != b) {
-        CurrentTextureA = a;
-        CurrentTextureB = b;
+    if (CurrentTextureA != textureA || CurrentTextureB != textureB) {
+        CurrentTextureA = textureA;
+        CurrentTextureB = textureB;
         CurrentTexStateValid = false;
     }
 }
@@ -1559,68 +1561,32 @@ void cPS2DrawStateMan::SetTextures(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", setState__16cPS2DrawStateManP13tPS2DrawState);
 #ifdef SKIP_ASM
+// Descriptive name: takes one setting of the state over.
+#define TAKE_SETTING(state, setting) \
+    { \
+        if (state->setting != Current.setting) { \
+            Current.setting = state->setting; \
+            CurrentStateValid = false; \
+        } \
+    }
+
 void cPS2DrawStateMan::setState(tPS2DrawState* state)
 {
-    if (state->AlphaSort != Current.AlphaSort) {
-        Current.AlphaSort = state->AlphaSort;
-        CurrentStateValid = false;
-    }
-    if (state->AlphaSortKey != Current.AlphaSortKey) {
-        Current.AlphaSortKey = state->AlphaSortKey;
-        CurrentStateValid = false;
-    }
-    if (state->DrawLayer != Current.DrawLayer) {
-        Current.DrawLayer = state->DrawLayer;
-        CurrentStateValid = false;
-    }
-    if (state->Shader != Current.Shader) {
-        Current.Shader = state->Shader;
-        CurrentStateValid = false;
-    }
-    if (state->ShaderPacket != Current.ShaderPacket) {
-        Current.ShaderPacket = state->ShaderPacket;
-        CurrentStateValid = false;
-    }
-    if (state->DepthMask != Current.DepthMask) {
-        Current.DepthMask = state->DepthMask;
-        CurrentStateValid = false;
-    }
-    if (state->DepthTest != Current.DepthTest) {
-        Current.DepthTest = state->DepthTest;
-        CurrentStateValid = false;
-    }
-    if (state->AlphaTest != Current.AlphaTest) {
-        Current.AlphaTest = state->AlphaTest;
-        CurrentStateValid = false;
-    }
-    if (state->AlphaReference != Current.AlphaReference) {
-        Current.AlphaReference = state->AlphaReference;
-        CurrentStateValid = false;
-    }
-    if (state->BlendMode0 != Current.BlendMode0) {
-        Current.BlendMode0 = state->BlendMode0;
-        CurrentStateValid = false;
-    }
-    if (state->TextureClamp0 != Current.TextureClamp0) {
-        Current.TextureClamp0 = state->TextureClamp0;
-        CurrentStateValid = false;
-    }
-    if (state->FixAlpha0 != Current.FixAlpha0) {
-        Current.FixAlpha0 = state->FixAlpha0;
-        CurrentStateValid = false;
-    }
-    if (state->BlendMode1 != Current.BlendMode1) {
-        Current.BlendMode1 = state->BlendMode1;
-        CurrentStateValid = false;
-    }
-    if (state->TextureClamp1 != Current.TextureClamp1) {
-        Current.TextureClamp1 = state->TextureClamp1;
-        CurrentStateValid = false;
-    }
-    if (state->FixAlpha1 != Current.FixAlpha1) {
-        Current.FixAlpha1 = state->FixAlpha1;
-        CurrentStateValid = false;
-    }
+    TAKE_SETTING(state, AlphaSort);
+    TAKE_SETTING(state, AlphaSortKey);
+    TAKE_SETTING(state, DrawLayer);
+    TAKE_SETTING(state, Shader);
+    TAKE_SETTING(state, ShaderPacket);
+    TAKE_SETTING(state, DepthMask);
+    TAKE_SETTING(state, DepthTest);
+    TAKE_SETTING(state, AlphaTest);
+    TAKE_SETTING(state, AlphaReference);
+    TAKE_SETTING(state, BlendMode0);
+    TAKE_SETTING(state, TextureClamp0);
+    TAKE_SETTING(state, FixAlpha0);
+    TAKE_SETTING(state, BlendMode1);
+    TAKE_SETTING(state, TextureClamp1);
+    TAKE_SETTING(state, FixAlpha1);
 }
 #endif
 
@@ -1720,7 +1686,7 @@ void cPS2DrawStateMan::WriteDrawState(unsigned long*& packet)
     list.setAlpha(state.BlendMode1, state.FixAlpha1, 2);
     list.setZBuffer(ZBufferPage, ZBufferFormat, state.DepthMask, 2);
     list.setTest(state.DepthTest, state.AlphaTest, state.AlphaReference, 2);
-    list.closeList(packet, 1);
+    list.closeList(packet, kGSList_Direct);
 }
 #endif
 
@@ -1796,7 +1762,7 @@ void cPS2DrawStateMan::SetupDrawState(tDrawStateNode* node, int viewState, int w
         Current.FixAlpha1 = node->State.FixAlpha1;
         list.setAlpha(Current.BlendMode1, Current.FixAlpha1, 2);
     }
-    list.closeList(packet, 1);
+    list.closeList(packet, kGSList_Direct);
 }
 #endif
 
@@ -1906,12 +1872,12 @@ void cPS2DrawStateMan::WriteZBuffer(int mode, int context, unsigned long*& packe
     }
     unsigned long* p = packet;
     BEGIN_REGISTER_PACKET(p, 1, 0);
-    unsigned long value = ZBufferPage | (static_cast<unsigned long>(ZBufferFormat - 0x30) << 24);
+    unsigned long zBuffer = ZBufferPage | (static_cast<unsigned long>(ZBufferFormat - 0x30) << 24);
     packet = p + 6;
     if (mode == 1) {
-        value |= 1UL << 32; // no depth writes
+        zBuffer |= 1UL << 32; // no depth writes
     }
-    p[5] = value;
+    p[5] = zBuffer;
     p[6] = reg;
     packet = p + 7;
 }
@@ -2310,7 +2276,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             break;
         }
         break;
-    case 10:
+    case 10: // nothing sets this one
         break;
     }
 }
@@ -2333,9 +2299,9 @@ bool isSameDrawState(const tPS2DrawState* a, const tPS2DrawState* b)
 
 INCLUDE_ASM("render/bxps2tex", hasTextures__FP13tTexStateNodeii);
 #ifdef SKIP_ASM
-bool hasTextures(tTexStateNode* node, int a, int b)
+bool hasTextures(tTexStateNode* node, int textureA, int textureB)
 {
-    if (node->TextureA == a && node->TextureB == b) {
+    if (node->TextureA == textureA && node->TextureB == textureB) {
         return true;
     }
     return false;
@@ -2349,51 +2315,51 @@ INCLUDE_ASM("render/bxps2tex", getSortKey__16cPS2DrawStateMan);
 // The biggest key is drawn first: by layer, then the alpha sort, the shader, the texture and the view.
 inline int cPS2DrawStateMan::getSortKey()
 {
-    int depth = 19 - CurrentDrawState->State.DrawLayer;
-    int mode;
+    int layer = 19 - CurrentDrawState->State.DrawLayer;
+    int alphaSort;
     switch (static_cast<int>(CurrentDrawState->State.AlphaSort)) {
     case GM_ALPHASORT_FIRST:
-        mode = 0x3FF;
+        alphaSort = 0x3FF;
         break;
     case GM_ALPHASORT_SECOND:
-        mode = 0x3FE;
+        alphaSort = 0x3FE;
         break;
     case GM_ALPHASORT_KEY:
-        mode = CurrentDrawState->State.AlphaSortKey;
+        alphaSort = CurrentDrawState->State.AlphaSortKey;
         break;
     default:
-        mode = 0;
+        alphaSort = 0;
         break;
     }
-    int type;
+    int shader;
     switch (CurrentDrawState->State.Shader) {
     case SHADER_PATCH_4X4:
-        type = 4;
+        shader = 4;
         break;
     case SHADER_PATCH_6X6:
-        type = 5;
+        shader = 5;
         break;
     case SHADER_PATCH_8X8:
-        type = 7;
+        shader = 7;
         break;
     case SHADER_PATCH_MIXED:
-        type = 6;
+        shader = 6;
         break;
     case SHADER_MODEL:
-        type = 3;
+        shader = 3;
         break;
     case SHADER_CHARACTER:
     case SHADER_CHARACTER_SHADOW:
-        type = 2;
+        shader = 2;
         break;
     case SHADER_PARTICLES:
     case SHADER_SNOW:
-    case 10:
-        type = 1;
+    case 10: // nothing sets this one
+        shader = 1;
         break;
     case SHADER_NONE:
     default:
-        type = 0;
+        shader = 0;
         break;
     }
     int view = 0;
@@ -2404,8 +2370,8 @@ inline int cPS2DrawStateMan::getSortKey()
     if (CurrentTexState->TextureA >= 0) {
         texture = CurrentTexState->TextureA;
     }
-    int key = (depth << 27) | view;
-    key |= ((type << 14) | (mode << 17));
+    int key = (layer << 27) | view;
+    key |= ((shader << 14) | (alphaSort << 17));
     key |= texture << 5;
     return key;
 }
