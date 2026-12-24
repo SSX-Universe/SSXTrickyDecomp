@@ -955,7 +955,7 @@ void cBxCamera::updateScript()
                 }
                 stopScript(1);
                 return;
-            case 7:
+            case kCue_Hold:
                 Unknown03C = 1;
                 Unknown040 = 1;
                 useCamera(Name);
@@ -990,10 +990,10 @@ void cBxCamera::updateScript()
                 Unknown034 = 0;
                 stopScript(1);
                 return;
-            case 0x1E:
+            case kCue_IgnoreRegions:
                 UnknownEB0 = true;
                 break;
-            case 0x1F:
+            case kCue_WaitForScene:
                 if (!Resources[0].isDone()) {
                     Unknown040 = 0;
                     Unknown03C = 1;
@@ -1007,10 +1007,10 @@ void cBxCamera::updateScript()
                     return;
                 }
                 break;
-            case 0x11:
+            case kCue_EndPreraceAmbience:
                 gpBXAudio->EndPreraceAmbience();
                 break;
-            case 0x12:
+            case kCue_StartPreraceAmbience:
                 gpBXAudio->StartPreraceAmbience();
                 break;
             case 0x16:
@@ -1048,10 +1048,10 @@ void cBxCamera::updateScript()
                 restartScript(name);
                 break;
             }
-            case 0x26:
+            case kCue_PauseGame:
                 cAppMan::TheAppMan->Game->Unknown4C = true;
                 break;
-            case 0x27:
+            case kCue_ResumeGame:
                 cAppMan::TheAppMan->Game->Unknown4C = false;
                 break;
             case 0x10:
