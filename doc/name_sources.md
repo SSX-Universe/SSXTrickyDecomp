@@ -580,3 +580,7 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |
 | `tu_0016B9A0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
 | `tu_0016BCB0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `unk_00106DC0` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00106DC8` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107628` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107730` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
