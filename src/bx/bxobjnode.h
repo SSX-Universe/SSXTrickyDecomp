@@ -7,13 +7,13 @@
 class cAnimObjectNode;
 class cControllerNode;
 
-// A replay frame (the SSX 3 decomp's cBxReplayFrame): the node state is written to it and read back.
-// A block of replay data with separate write and read cursors (SSX 3's cReplayFramePtr, without the vtable).
-// Size 0x10.
-// The saved form of a replay block's first word (SSX 3's tFramePtrSave).
+// The saved form of a replay block's first word (SSX 3's name).
 struct tFramePtrSave {
     /* 0x0 */ int Type;
 };
+
+// A block of replay data that the nodes write their state to and read it back from, with a place to write at and one to read
+// at (SSX 3's cReplayFramePtr). Size 0x10.
 class cBxReplayFrame {
 public:
     cBxReplayFrame();
@@ -25,13 +25,11 @@ public:
     void read(char* data, int size);
     // Unpacks a saved block into this one and moves *d past it (SSX 3's loadBlock).
     bool loadBlock(char** d, tFramePtrSave* ptrsave);
-    // Empty in retail, as in SSX 3's cReplayFramePtr.
+    // These two do nothing.
     void putFrameBlock(bool);
     void getFrameBlock(bool);
-    // Reads without moving the read cursor.
-    // Descriptive name: Copies data from the frame without moving its read position.
+    // Descriptive name: reads without moving on.
     void peekReplayData(char* data, int size);
-    // Write and read the two sort index counters of cBxSortObjNode.
     // Descriptive name: writes the two counters the sorted nodes get their index from.
     void writeSortIndices();
     // Descriptive name: reads the two counters the sorted nodes get their index from.
@@ -86,7 +84,7 @@ enum tObjNodeType {
 // The saved state of a node with a type, written to the replay as one block. Size 0xC.
 class cBxTypeObjNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int ObjNodeType; // bit 8 is a flag (isAnimObject)
+    /* 0x08 */ int ObjNodeType; // a tObjNodeType
 };
 
 // The saved state of a node with a render sort index. Size 0x10.
@@ -96,9 +94,7 @@ public:
     /* 0x0C */ unsigned int SectionId;
 };
 
-// A node of the object buckets (the SSX 3 decomp's cObjNode; its Tricky name is from the symbol table, with no
-// RTTI). Size 0xC: the links, then the vtable pointer (GCC 2.x puts it after the data of the first base).
-// Virtual order from the retail vtable (0x00386520).
+// Something that is updated and drawn in each frame: a node of one of the buckets below (SSX 3's cObjNode). Size 0xC.
 class cBxObjNode {
 public:
     cBxObjNode()
@@ -111,6 +107,7 @@ public:
     virtual ~cBxObjNode();
     virtual void update() {}
     virtual void render() {}
+    // Whether the node comes after another in a sorted bucket, and whether it takes the other's place.
     virtual bool compare(cBxObjNode* node) const { return false; }
     virtual bool equal(cBxObjNode* node) const { return false; }
     virtual unsigned int getSortIndex() const { return 0; }
@@ -141,12 +138,15 @@ enum tBucket {
     kNumBuckets = 14
 };
 
-// Keeps the nodes in buckets (the SSX 3 decomp's cBucketMan). Each bucket has a main list (Head..Tail) and a
-// list of nodes waiting to be added (AddHead..AddTail), each bounded by sentinel nodes. Size 0x8.
+// Keeps the nodes in buckets (SSX 3 name). A bucket has a main list and a list of nodes that wait to be sorted into it. The
+// lists begin and end with a node that isn't used. Size 0x8.
 class cBucketMan {
 public:
     // One bucket. Size 0x34.
     struct tBucketHeader {
+        // Descriptive name, a bit of Flags: the bucket is sorted, so new nodes wait until mergeBucket puts them in.
+        enum { kSorted = 1 };
+
         /* 0x00 */ int Flags;
         /* 0x04 */ cBxObjNode Head;
         /* 0x10 */ cBxObjNode Tail;
@@ -164,14 +164,14 @@ public:
     void add(cBxObjNode* node, const int bucket);
     void purgeBucket(int bucket);
     void mergeBucket(int bucket);
-    void renderBucket(int bucket); // calls virtual slot 2 on every node
+    void renderBucket(int bucket);
     void updateBucket(int bucket);
     void init(int numBuckets);
     void setsortflag(int bucket);
     void remove(cBxObjNode* node);
-    void unlink(cBxObjNode* node);
+    void unlink(cBxObjNode* node); // remove, and clears the node's links
     // Descriptive name: takes a node out of its bucket and adds it to another.
-    void moveToBucket(cBxObjNode* node, int bucket); // remove, then add
+    void moveToBucket(cBxObjNode* node, int bucket);
     // Descriptive name: moves every node of one bucket to another.
     void moveBucket(int bucket, int fromBucket);
     // Descriptive name: deletes the nodes with the lowest section ids until fewer than a count are left.
@@ -185,8 +185,7 @@ public:
 // The one bucket manager.
 extern cBucketMan gBucketMan;
 
-// A node with a type (cBxTypeObjNodeState). Size 0x18. Retail's vtable (0x003864C0) adds two slots to
-// cBxObjNode's.
+// A node with a type. Size 0x18.
 class cBxTypeObjNode : public cBxObjNode, public cBxTypeObjNodeState {
 public:
     cBxTypeObjNode() {}
@@ -197,14 +196,14 @@ public:
     virtual void render() {}
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int shouldRebound() { return ObjNodeType != 0; }
-    virtual int getInstance() { return 0; }
+    virtual int getInstance() { return 0; } // the tInstanceRecord* that it moves, if any
 
     bool isType(int type) { return ObjNodeType == type; }
+    // Whether the type has ATYPE_ANIMOBJECT's bit.
     bool isAnimObject() { return (ObjNodeType >> 8) & 1; }
 };
 
-// The base of the world's objects that update each frame (cBxSortObjNodeState). Size 0x28. Its retail vtable
-// (0x00386460) adds no slots.
+// A node with a number that it is sorted by: the base of the nodes that move the course's objects. Size 0x28.
 class cBxSortObjNode : public cBxTypeObjNode, public cBxSortObjNodeState {
 public:
     cBxSortObjNode(const int bucket, const int type);
@@ -226,12 +225,12 @@ public:
     static unsigned int nextSortIndex() { return ObjNodeSortIndex++; }
     static unsigned int nextNoSortIndex() { return ObjNodeNoSortIndex++; }
 
-    // The next index of a node that is sorted, and of the dead nodes (type 5), which are numbered apart.
+    // The next number of a node, and of a dead one (ATYPE_DEAD), which are numbered apart.
     static unsigned int ObjNodeSortIndex;
     static unsigned int ObjNodeNoSortIndex;
 };
 
-// The animated object a controller node is part of.
-cAnimObjectNode& func_0017D1C8(cControllerNode& node);
+// Descriptive name: the animated object that a controller node is part of.
+cAnimObjectNode& getAnimObjectNode(cControllerNode& node);
 
 #endif /* BX_BXOBJNODE_H */

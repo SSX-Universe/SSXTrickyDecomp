@@ -24,31 +24,30 @@ enum tTransitionPhase {
     kTransitionPhase_Done = 3
 };
 
-// The screen's transitions, which the application keeps at 0x72C: its allocation is tagged "Transition Man" (SSX 3 has a
-// cTransitionMan, built differently). The members' names are descriptive. Size 0x7C.
+// The screen's transitions, one at a time: the lower picture of the scenes before and after a race, and the fades. Named after
+// its allocation, "Transition Man"; the members' names are descriptive. Size 0x7C.
 class cTransitionMan {
 public:
     cTransitionMan();
-    // Descriptive name: Advances the screen fade and the squeeze.
-    void update(); // the step of a frame
-    // Descriptive name: Draws the screen fade.
-    void renderFade(); // draws the fade
-    // Descriptive name: starts to bring the squeezed picture back to the player's display format.
-    void startRestore(float value); // starts the way back to the player's picture, which takes this long
-    // Descriptive name: shows the squeezed picture at its full height.
+    // The functions' names are descriptive. This one does the step of a frame.
+    void update();
+    void renderFade();
+    // Starts the way from the squeezed picture back to the player's, which takes this many seconds.
+    void startRestore(float time);
+    // Sets the player's picture at its full height, if it is squeezed.
     void setFullHeight();
-    // Descriptive name: Sets the squeezed display format while the squeeze is on.
+    // Sets the squeezed picture again.
     void applyDisplayFormat();
-    // Descriptive name: Stops the screen fade.
-    void stop(); // stops a fade
+    // Stops a fade; a squeeze goes on.
+    void stop();
 
     /* 0x00 */ int Active;
     /* 0x04 */ int Type; // tTransitionType
     /* 0x08 */ int Phase; // tTransitionPhase
-    /* 0x0C */ float InTime;
+    /* 0x0C */ float InTime; // these times are in seconds
     /* 0x10 */ float HoldTime;
     /* 0x14 */ float OutTime;
-    /* 0x18 */ float Time;
+    /* 0x18 */ float Time; // since the phase began
     /* 0x1C */ tTVDisplayFormat OldFormat; // the player's
     /* 0x30 */ tTVDisplayFormat Format;    // the one that is set
     /* 0x44 */ tTransitionValue YOffset;
@@ -58,11 +57,12 @@ public:
     /* 0x64 */ int Squeezed; // the picture isn't the player's
     /* 0x68 */ tRGB Colour;
     /* 0x74 */ float Alpha;
-    /* 0x78 */ int BlendMode; // descriptive name: the fade's, eGMBlendMode
+    /* 0x78 */ int BlendMode; // the fade's, eGMBlendMode
 };
 
-// Squeezes the picture; it takes this long.
-// Descriptive name: Starts to squeeze the picture on the screen.
-void startSqueeze(cTransitionMan* obj, float value);
+// Descriptive name: starts to squeeze the picture, which takes this many seconds.
+void startSqueeze(cTransitionMan* transitions, float time);
+// Descriptive name: starts a fade to a colour, unless a transition runs.
+void startFade(cTransitionMan* transitions, const tRGB& colour, float inTime, float holdTime, float outTime, int blendMode);
 
 #endif /* VISUALFX_TRANSITIONMAN_H */

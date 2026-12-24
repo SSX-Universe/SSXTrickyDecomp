@@ -1,4 +1,4 @@
-// Descriptive file name. A header of its own: retail has the inline members of this class only in path/basepath.
+// Descriptive file name. A header of its own, so that one file only writes the inline functions.
 #ifndef PATH_BASEPATH_H
 #define PATH_BASEPATH_H
 
@@ -9,8 +9,9 @@
 #include "common.h"
 #include "math/vector.h"
 
-// What happens at a point along a path. The type's name and most names are SSX 3's, matched by what the same functions do
-// with them; the values are Tricky's own. The music sections, Checkpoint, FinishCheer and SmallRiver are descriptive names.
+// What happens at a point along a path. The type's name and most names are SSX 3's; the values are Tricky's own. The music
+// sections, Checkpoint, LessonEvent, FinishCheer, SmallRiver,
+// the shortcuts and BigJump are descriptive names.
 // The numbers left out have no known meaning.
 enum tPathEventType {
     PE_Null = 0,
@@ -24,7 +25,12 @@ enum tPathEventType {
     PE_Checkpoint = 12,
     PE_Lap = 13,
     PE_Tunnel = 14,
+    PE_LessonEvent = 16, // tells the lesson that the rider is there
     PE_FinishCheer = 18,
+    PE_ShortcutStart1 = 19, // the commentator announces a shortcut
+    PE_ShortcutStart2 = 20,
+    PE_ShortcutComplete = 21,
+    PE_BigJump = 22,
     PE_SmallRiver = 23,
     PE_Jump = 25,
     PE_SpeedZone = 26,
@@ -55,13 +61,11 @@ public:
         /* 0x0C */ float Len;
     };
 
-    // SSX 3 names. Declared before the virtual functions: GCC writes a header's inline functions in the reverse order, and
-    // retail has these three after the two empty virtual ones, getNumEvents first.
+    // SSX 3 names. They stand here because the match needs the order.
     t4Vector getStart() const { return t4Vector(Start, 1.0f); }
     tPathEventNode* getAllEvents() { return Events; }
     int getNumEvents() const { return NumEvents; }
 
-    // The vtable order is the retail one (doc/evidence/vtables_ntsc.tsv).
     // Collects the events between two distances along the path into the global list, from index; returns how many.
     // Tricky's takes extra arguments (the list and a mask of the event types it found) and has one fork type.
     virtual int getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index);

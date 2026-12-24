@@ -5,7 +5,7 @@
 #include "string.h"
 #include "eeregs.h"
 #ifdef SKIP_ASM
-#include "util/menu.h" // retail has cErrorMenu's type name at the end of .rodata (0x3A4A18)
+#include "util/menu.h" // for the type name of cErrorMenu, which is in this file's .rodata
 #endif
 
 // What the state starts with (SSX 3's name).

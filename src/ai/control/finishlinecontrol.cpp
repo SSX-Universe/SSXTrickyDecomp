@@ -32,7 +32,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", gainFocus__18cFinishLineControli);
 #ifdef SKIP_ASM
 void cFinishLineControl::gainFocus(int previous)
 {
-    if (~Velocity > 277.77777f) { // 10 km/h
+    if (~Velocity > kph2cps(10.0f)) {
         FinishState = kFINISH_Brake;
     } else {
         FinishState = kFINISH_IntoStance;
@@ -50,7 +50,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
     switch (FinishState) {
     case kFINISH_Brake:
         setupCrouchBrake(0.0f, 1.0f);
-        if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < 277.77777f) { // 10 km/h
+        if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < kph2cps(10.0f)) {
             setupLean(0.0f);
             FinishState = kFINISH_IntoStance;
         }

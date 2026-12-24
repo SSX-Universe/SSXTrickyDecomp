@@ -93,7 +93,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    // How far along the line the nearest hit is, negative without one. The match needs it (98.4% without).
+    // How far along the line the nearest hit is, negative without one. The match needs it.
     float hitParam = terrainIntersect(table, &line, &info, 0);
     int found = 0;
     if (hitParam >= 0.0f) {
@@ -243,7 +243,7 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                     nearest = lastd;
                                     info->Ipos = lastp;
                                     info->Inorm = !splineSlope(segment->mBasisMat, lastt);
-                                    info->Stype = spline ? spline->m_eSurfaceType : 0xD;
+                                    info->Stype = spline ? spline->m_eSurfaceType : eST_Metal_Surface;
                                 }
                             }
                         }
@@ -292,6 +292,7 @@ INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP20tBoar
 #ifdef SKIP_ASM
 
 // Descriptive names (each is inlined twice or more below).
+// How much of a light is left at a distance: from 100 on it falls with the distance, its square or its cube.
 inline float lightFalloff(int decayRate, float distance)
 {
     switch (decayRate) {
@@ -673,7 +674,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
 {
     float best = 1.0e20f;
     int method = inst->UnknownEC->Method;
-    if (method != 3 && method != 1 && method != 2) {
+    if (method != kIntersect_SphereTrees && method != kIntersect_Meshes && method != kIntersect_Boxes) {
         return -1.0f;
     }
     const t4Matrix* root = &inst->m_fmTransform; // as in SSX 3's instanceIntersect
@@ -691,9 +692,9 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
         if (mesh->Animation && animated) {
             int parentMesh = mesh->Parent;
             if (parentMesh != -1) {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
+                matrices[i] = *getAnimObjectNode(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
             } else {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++);
+                matrices[i] = *getAnimObjectNode(*inst->m_pActiveNode).getFrameMatrix(frame++);
             }
         } else {
             if (mesh->Matrix) {
@@ -718,9 +719,9 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
             float t;
             bool hit;
             bxSphereTree* tree = 0;
-            if (method == 2) {
+            if (method == kIntersect_Boxes) {
                 hit = test->IsBoxInt(mesh->MeshLodHi->BBoxMin, mesh->MeshLodHi->BBoxMax, &point, &normal, &t);
-            } else if (method == 3) {
+            } else if (method == kIntersect_SphereTrees) {
                 tree = getMeshTree(table, inst, collideMesh++);
                 hit = test->IsSphTreeInt(tree, &point, &normal, &t);
             } else {

@@ -156,7 +156,7 @@ void cVideoStream::Update()
     unsigned char* chunk = STREAM_get(Stream);
     if (chunk) {
         LastFrameTick = UpdateTicks;
-        // Nothing reads it: retail copies the chunk's first word to the stack.
+        // Nothing reads this copy; the match needs it.
         int header[2];
         header[0] = *reinterpret_cast<int*>(chunk);
         DecompressStreamChunk(chunk + sizeof(STREAMCHUNKHDR));

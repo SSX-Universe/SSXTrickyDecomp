@@ -91,7 +91,8 @@ void formatLoadTime(int time, unsigned short* out)
 INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
-    : Font0(0x10), Font1(0x10), PictureHandle(0), LoadingPicture(0), PictureBuffer(0), PictureList(0), NumPictures(0),
+    : Font0(MEMF_FROMTOP), Font1(MEMF_FROMTOP), PictureHandle(0), LoadingPicture(0), PictureBuffer(0), PictureList(0),
+      NumPictures(0),
       ArePicturesLoaded(1)
 {
     FadingIn = 0;
@@ -124,7 +125,7 @@ void cFlakeSpinnerLoad::load()
 {
     LoadHandle = ASYNCFILE_load("data/textures/hud.ssh", 0);
     LoadStage = kFlakeLoad_Flake;
-    cAppMan::TheAppMan->GraphicsMan->InitTextures(0x10);
+    cAppMan::TheAppMan->GraphicsMan->InitTextures(MEMF_FROMTOP);
 }
 #endif
 
@@ -239,7 +240,7 @@ INCLUDE_ASM("main/loadmodules", openPictures__17cFlakeSpinnerLoadP12tLoadPicture
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::openPictures(tLoadPicture* pictures, int count)
 {
-    PictureArchive.open(kLoadScreenArchive, 0x10);
+    PictureArchive.open(kLoadScreenArchive, MEMF_FROMTOP);
     PictureList = pictures;
     NumPictures = count;
     if (count) {

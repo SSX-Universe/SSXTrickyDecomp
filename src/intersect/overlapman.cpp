@@ -186,7 +186,7 @@ INCLUDE_ASM("intersect/overlapman", addBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 int cOverlapMan::addBox(cBroadPhaseBox* box)
 {
-    for (int i = 0; i < 3; i++) { // retail has this empty loop too
+    for (int i = 0; i < 3; i++) { // the original has this empty loop too
     }
     int index = Indices.allocate();
     box->Index = index;

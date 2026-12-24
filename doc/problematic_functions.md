@@ -135,7 +135,7 @@ What the code of `src/math` has to keep, and where retail shows it.
 
 - Out-of-line copies. GCC keeps a real call to an inline function that is defined after its user. Retail has such copies of
   `operator*(const t4Vector&, float)` in 34 units (the first at 0x102F50), of `scaled` (0x102F80), `t3vect::operator*`
-  (0x137140) and `t3vect::operator/` (0x137108), of `func_001108D0` (0x1108D0), `multiplyQuats` and `tquat::set`
+  (0x137140) and `t3vect::operator/` (0x137108), of `translate` (0x1108D0), `multiplyQuats` and `tquat::set`
   (0x1230F0 and 0x1231C0) and `operator*(const t4Matrix&, const t4Vector&)` (0x178078, three units). So each of them stands
   below what uses it. `tquat::tquat()` stands where it does because of the copies in ai/motion/wipeoutmotion
   (0x110860-0x1108D0), which GCC writes in the reverse order.
@@ -156,3 +156,7 @@ What the code of `src/math` has to keep, and where retail shows it.
   one, `vu0ProjectToClip` and the box clip don't reuse the register that the address came from, and `vu0CalcSortZ` swaps two
   registers in `cPS2FogVolume::unknownSlot3`. That these sequences were inline asm in the original is a guess from their fixed
   registers. The entry points differ from SSX 3's (its box clip is at 0x570, its triangle test at 0x6E0).
+- `asVector3` returns a reference from an inline function: retail reads the three floats through a kept address, which a cast in
+  place doesn't give.
+- `cAppMan::runOneModule` is an inline function in `RunModule`: written in place it drops to 26%, because retail leaves the inner
+  loop from its middle as a return does.

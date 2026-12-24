@@ -241,7 +241,7 @@ void cBXAudio::LoadNarratorBreakpoints(const char* name)
     NarratorSentences = new ("NarrSpeechSamples", 0) tSpokenSequence[15];
     NumNarratorSentences = 0;
     MEM_clear(NarratorSentences, 15 * sizeof(tSpokenSequence));
-    FileParser parser(kpNarratorScriptFilename, 0x10);
+    FileParser parser(kpNarratorScriptFilename, MEMF_FROMTOP);
     for (int pass = 0; pass < 2; pass++) {
         const char* suffixes[5] = {"_ENG", "_ENG", "_GER", "_FRE", "_JAP"};
         char localName[0x40];
@@ -3111,7 +3111,7 @@ void cBXAudio::InitScriptSpeech()
 {
     if (!ScriptSpeechReady) {
         ScriptSpeechReady = 1;
-        ScriptHandles = new ("CharScriptSampleHandles", 0x10) cCircBuffer(20);
+        ScriptHandles = new ("CharScriptSampleHandles", MEMF_FROMTOP) cCircBuffer(20);
         ClearAndPurge(SPEECH_CHARACTER);
     }
 }

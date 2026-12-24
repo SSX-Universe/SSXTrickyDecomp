@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-// Retail's type names at the end of .rodata (0x38C2B0) show these two headers, in this order.
+// The order of the headers sets the order of their type names in .rodata.
 #include "object/objunknown346488.h"
 #include "bx/appman.h"
 #endif

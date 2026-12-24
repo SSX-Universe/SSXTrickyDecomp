@@ -243,7 +243,8 @@ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 void SSXAUDIO_Init(int mode)
 {
     if (!gpBXAudio) {
-        gpBXAudio = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
+        gpBXAudio = new ("BXAudioSystem", MEMF_ZERO | MEMF_CLASSALIGN)
+            cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
     }
 }
 #endif
@@ -556,13 +557,13 @@ void cBXAudio::FrontEndLoad(int character)
     if (ScriptSpeechReady) {
         PurgeScriptSpeech();
     }
-    FileParser levels(kpAudioConfigFilename, 0x10);
+    FileParser levels(kpAudioConfigFilename, MEMF_FROMTOP);
     ReadVolumeScaling(&levels, "FELEVELSCALING", "FE");
     Unknown6E4C = -1;
     BeatVolume = *GetCurrAppliedVolumePtr(keVolumeControl_Music);
     SetAudioUpdateState(FE_UPDATE);
 
-    FileParser banks(kpSoundBankConfigFilename, 0x10);
+    FileParser banks(kpSoundBankConfigFilename, MEMF_FROMTOP);
     char path[0x80];
     banks.rewind();
     if (banks.FindSection("GLOBAL")) {
@@ -975,7 +976,7 @@ extern const char* kpBoardSoundFilename;
 // Loads the programs of the glide, AI glide and carve sounds for each of the ten surfaces.
 void cBXAudio::LoadBoardPrograms()
 {
-    FileParser file(kpBoardSoundFilename, 0x10);
+    FileParser file(kpBoardSoundFilename, MEMF_FROMTOP);
     freeBoardPrograms(this);
     CompileBoardProgram(&GlidePrograms[SOUND_SURFACE_PACK], &file, "PACK", "GLIDE");
     CompileBoardProgram(&GlidePrograms[SOUND_SURFACE_POWDER], &file, "POWDER", "GLIDE");
@@ -1042,7 +1043,7 @@ void cBXAudio::InGameLoad()
         track[i] = toUpper(track[i]);
     }
     markLoadStep("InGameLoadStart");
-    FileParser levels(kpAudioConfigFilename, 0x10);
+    FileParser levels(kpAudioConfigFilename, MEMF_FROMTOP);
     ReadVolumeScaling(&levels, "IGLEVELSCALING", track);
     i = 5; // retail sets it before these calls
     MenuSoundHandle = -1;
@@ -1087,7 +1088,7 @@ void cBXAudio::InGameLoad()
     markLoadStep("InGameLoadF");
     char path[0x80];
     NumBankNames = 0;
-    FileParser banks(kpSoundBankConfigFilename, 0x10);
+    FileParser banks(kpSoundBankConfigFilename, MEMF_FROMTOP);
     banks.rewind();
     if (banks.FindSection("GLOBAL")) {
         while (!banks.IsEOF()) {
@@ -1792,8 +1793,8 @@ INCLUDE_ASM("sound/bxaudio", LoadLoadingScreenBank__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::LoadLoadingScreenBank()
 {
-    BANK_AllocMem(SOUND_BANK_LOADING, 0x28000, 0, 16);
-    BANK_AsyncLoad(SOUND_BANK_LOADING, "|data\\audio\\loadingscreen.bnk", 16);
+    BANK_AllocMem(SOUND_BANK_LOADING, 0x28000, 0, MEMF_FROMTOP);
+    BANK_AsyncLoad(SOUND_BANK_LOADING, "|data\\audio\\loadingscreen.bnk", MEMF_FROMTOP);
 }
 #endif
 
@@ -1907,7 +1908,7 @@ void cBXAudio::StartAmbience(int flag)
     for (i = 0; trackName[i]; i++) {
         trackName[i] = toLower(trackName[i]);
     }
-    FileParser file(kpTrackAmbienceFilename, 0x10);
+    FileParser file(kpTrackAmbienceFilename, MEMF_FROMTOP);
     char path[0x60];
     char value[0x40];
     int found = 0;
@@ -1928,7 +1929,7 @@ void cBXAudio::StartAmbience(int flag)
     if (!found) {
         return;
     }
-    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Music), 0x10, 0x37000);
+    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Music), MEMF_FROMTOP, 0x37000);
     STREAM_SetBigFile(SOUND_STREAM_AMBIENCE, path);
     NextAmbiencePiece = 0;
     if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca &&
@@ -2759,7 +2760,7 @@ int cBXAudio::LoadAmbienceBank(int index)
         return -1;
     case EMPTY:
         BankLoaded[index] = 1;
-        BANK_AsyncLoad(bank, BankNames[index], 0x10);
+        BANK_AsyncLoad(bank, BankNames[index], MEMF_FROMTOP);
         return -1;
     }
     return -1;
@@ -3549,7 +3550,7 @@ INCLUDE_ASM("sound/bxaudio", LoadAmbienceNames__8cBXAudioPCc);
 void cBXAudio::LoadAmbienceNames(const char* path)
 {
     char name[0x40];
-    FileParser file(path, 0x10);
+    FileParser file(path, MEMF_FROMTOP);
     if (file.FindSection("GLOBAL")) {
         while (!file.IsEOF()) {
             file.AssignString(file.GetName(), name);
@@ -3788,7 +3789,7 @@ INCLUDE_ASM("sound/bxaudio", LoadJukeboxNames__8cBXAudioPCc);
 void cBXAudio::LoadJukeboxNames(const char* path)
 {
     char name[0x40];
-    FileParser file(path, 0x10);
+    FileParser file(path, MEMF_FROMTOP);
     if (file.FindSection("GLOBAL")) {
         while (!file.IsEOF()) {
             file.AssignString(file.GetName(), name);
@@ -3803,7 +3804,7 @@ INCLUDE_ASM("sound/bxaudio", StartJukebox__8cBXAudio);
 void cBXAudio::StartJukebox()
 {
     MUSIC_FadeVolume(0, 0.5f);
-    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Jukebox), 16, 0x37000);
+    STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Jukebox), MEMF_FROMTOP, 0x37000);
     STREAM_SetBigFile(SOUND_STREAM_AMBIENCE, "data/audio/jukebox.big");
 }
 #endif

@@ -5,7 +5,7 @@
 
 // What ai/boarderground gives other files.
 
-// The way up of a surface along direction; other when direction is vertical.
+// The way down a slope with this normal; other where the ground is level.
 t4Vector getDownHill(const t4Vector& normal, const t4Vector& other);
 
 #endif /* AI_BOARDERGROUND_H */

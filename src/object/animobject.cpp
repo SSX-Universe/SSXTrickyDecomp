@@ -33,7 +33,7 @@ inline void cAnimObjectNode::createFrames()
         }
     }
     if (FrameCount) {
-        Frames = new ("MeshAnimFrames", 0x50000000) cMeshAnimFrame[FrameCount];
+        Frames = new ("MeshAnimFrames", MEMF_POOL | 0x10000000) cMeshAnimFrame[FrameCount];
     } else {
         Frames = 0;
     }
@@ -143,7 +143,7 @@ void cAnimObjectNode::onCollide(cBoarder* rider, const tCollideInfo* start, cons
         int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
         ScriptDelay = ScriptInterval;
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
         }
     }
 }
@@ -365,7 +365,7 @@ INCLUDE_ASM("object/animobject", makeBounds__15cAnimObjectNode);
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
 void cAnimObjectNode::makeBounds()
 {
-    Bounds = new ("AnimOverlapInfo", 0x40000000) tAnimObjectBounds;
+    Bounds = new ("AnimOverlapInfo", MEMF_POOL) tAnimObjectBounds;
     t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
     t4Vector max = t4Vector(Instance->m_fvMax, 1.0f) - Instance->getPosition();
     float extent = 1e-10f;
@@ -504,7 +504,7 @@ cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjec
     AnimSpeed2 = combo->ComboSpeed / 30.0f * (1.0f / 60.0f);
     Stop = combo->StopAtEnd != 0;
     StopInPlace = combo->StopAtEnd < 0;
-    ComboXform = new ("ComboXform", 0x40000000) t4Matrix[FrameCount];
+    ComboXform = new ("ComboXform", MEMF_POOL) t4Matrix[FrameCount];
     AnimActive2 = 0;
     AnimComplete2 = 0;
     CurrTime2 = 0.0f;
@@ -517,7 +517,7 @@ INCLUDE_ASM("object/animobject", __14cAnimComboNodeiP14cBxReplayFrame);
 cAnimComboNode::cAnimComboNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
-    ComboXform = new ("ComboXform", 0x40000000) t4Matrix[FrameCount];
+    ComboXform = new ("ComboXform", MEMF_POOL) t4Matrix[FrameCount];
     data->read(reinterpret_cast<char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
 #endif

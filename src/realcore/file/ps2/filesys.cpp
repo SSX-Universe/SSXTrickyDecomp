@@ -25,7 +25,7 @@ int FILESYS_init(int handles, int names, int ops)
 {
     if (gFileDevice.maxfileops == 0) {
         return FILESYS_initadr(handles, names, ops,
-                               gFileAlloc("File Sys", FILESYS_overhead(handles, names, ops), 0x10));
+                               gFileAlloc("File Sys", FILESYS_overhead(handles, names, ops), MEMF_FROMTOP));
     }
     return 0;
 }
@@ -81,7 +81,7 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * (cdoptions.NameLength + 12) + 64;
+    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * CDENTRYSIZE(cdoptions.NameLength) + 64;
 }
 #endif
 

@@ -1,6 +1,8 @@
 #ifndef ASYNCFILE_H
 #define ASYNCFILE_H
 
+#include "realmemlib.h"
+
 // Asynchronous loads of whole files (realcore/file/cmn/hlafile; SSX 3's header of this name).
 void ASYNCFILE_setcallback(int handle, void (*callback)(int));
 int ASYNCFILE_load(const char* name, int flags);

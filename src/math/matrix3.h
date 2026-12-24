@@ -3,12 +3,12 @@
 
 #include "math/matrix.h"
 
-// A 3x3 matrix (PSP name). Size 0x24. Only what decompiled code uses is declared.
+// A 3x3 matrix (PSP name). Size 0x24.
 struct t3Matrix {
     static const t3Matrix Identity; // PSP name
 
     t3Matrix() {}
-    // The nine elements column by column (SSX 3's constructor).
+    // The nine elements column by column.
     t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
     {
         Matrix.M[0][0] = m00;
@@ -25,33 +25,51 @@ struct t3Matrix {
     t3Matrix operator*(const t3Matrix& o) const
     {
         t3Matrix r;
-        r.Matrix.M[0][0] = Matrix.M[0][0] * o.Matrix.M[0][0] + Matrix.M[1][0] * o.Matrix.M[0][1] + Matrix.M[2][0] * o.Matrix.M[0][2];
-        r.Matrix.M[1][0] = Matrix.M[0][0] * o.Matrix.M[1][0] + Matrix.M[1][0] * o.Matrix.M[1][1] + Matrix.M[2][0] * o.Matrix.M[1][2];
-        r.Matrix.M[2][0] = Matrix.M[0][0] * o.Matrix.M[2][0] + Matrix.M[1][0] * o.Matrix.M[2][1] + Matrix.M[2][0] * o.Matrix.M[2][2];
-        r.Matrix.M[0][1] = Matrix.M[0][1] * o.Matrix.M[0][0] + Matrix.M[1][1] * o.Matrix.M[0][1] + Matrix.M[2][1] * o.Matrix.M[0][2];
-        r.Matrix.M[1][1] = Matrix.M[0][1] * o.Matrix.M[1][0] + Matrix.M[1][1] * o.Matrix.M[1][1] + Matrix.M[2][1] * o.Matrix.M[1][2];
-        r.Matrix.M[2][1] = Matrix.M[0][1] * o.Matrix.M[2][0] + Matrix.M[1][1] * o.Matrix.M[2][1] + Matrix.M[2][1] * o.Matrix.M[2][2];
-        r.Matrix.M[0][2] = Matrix.M[0][2] * o.Matrix.M[0][0] + Matrix.M[1][2] * o.Matrix.M[0][1] + Matrix.M[2][2] * o.Matrix.M[0][2];
-        r.Matrix.M[1][2] = Matrix.M[0][2] * o.Matrix.M[1][0] + Matrix.M[1][2] * o.Matrix.M[1][1] + Matrix.M[2][2] * o.Matrix.M[1][2];
-        r.Matrix.M[2][2] = Matrix.M[0][2] * o.Matrix.M[2][0] + Matrix.M[1][2] * o.Matrix.M[2][1] + Matrix.M[2][2] * o.Matrix.M[2][2];
+        r.Matrix.M[0][0] = Matrix.M[0][0] * o.Matrix.M[0][0] + Matrix.M[1][0] * o.Matrix.M[0][1]
+                           + Matrix.M[2][0] * o.Matrix.M[0][2];
+        r.Matrix.M[1][0] = Matrix.M[0][0] * o.Matrix.M[1][0] + Matrix.M[1][0] * o.Matrix.M[1][1]
+                           + Matrix.M[2][0] * o.Matrix.M[1][2];
+        r.Matrix.M[2][0] = Matrix.M[0][0] * o.Matrix.M[2][0] + Matrix.M[1][0] * o.Matrix.M[2][1]
+                           + Matrix.M[2][0] * o.Matrix.M[2][2];
+        r.Matrix.M[0][1] = Matrix.M[0][1] * o.Matrix.M[0][0] + Matrix.M[1][1] * o.Matrix.M[0][1]
+                           + Matrix.M[2][1] * o.Matrix.M[0][2];
+        r.Matrix.M[1][1] = Matrix.M[0][1] * o.Matrix.M[1][0] + Matrix.M[1][1] * o.Matrix.M[1][1]
+                           + Matrix.M[2][1] * o.Matrix.M[1][2];
+        r.Matrix.M[2][1] = Matrix.M[0][1] * o.Matrix.M[2][0] + Matrix.M[1][1] * o.Matrix.M[2][1]
+                           + Matrix.M[2][1] * o.Matrix.M[2][2];
+        r.Matrix.M[0][2] = Matrix.M[0][2] * o.Matrix.M[0][0] + Matrix.M[1][2] * o.Matrix.M[0][1]
+                           + Matrix.M[2][2] * o.Matrix.M[0][2];
+        r.Matrix.M[1][2] = Matrix.M[0][2] * o.Matrix.M[1][0] + Matrix.M[1][2] * o.Matrix.M[1][1]
+                           + Matrix.M[2][2] * o.Matrix.M[1][2];
+        r.Matrix.M[2][2] = Matrix.M[0][2] * o.Matrix.M[2][0] + Matrix.M[1][2] * o.Matrix.M[2][1]
+                           + Matrix.M[2][2] * o.Matrix.M[2][2];
         return r;
     }
-    // Multiplies in place: *this = *this * o (SSX 3's name and body, like the four below).
+    // Multiplies in place: *this = *this * o.
     t3Matrix& operator*=(const t3Matrix& o)
     {
         t3Matrix t = *this;
-        Matrix.M[0][0] = t.Matrix.M[0][0] * o.Matrix.M[0][0] + t.Matrix.M[1][0] * o.Matrix.M[0][1] + t.Matrix.M[2][0] * o.Matrix.M[0][2];
-        Matrix.M[1][0] = t.Matrix.M[0][0] * o.Matrix.M[1][0] + t.Matrix.M[1][0] * o.Matrix.M[1][1] + t.Matrix.M[2][0] * o.Matrix.M[1][2];
-        Matrix.M[2][0] = t.Matrix.M[0][0] * o.Matrix.M[2][0] + t.Matrix.M[1][0] * o.Matrix.M[2][1] + t.Matrix.M[2][0] * o.Matrix.M[2][2];
-        Matrix.M[0][1] = t.Matrix.M[0][1] * o.Matrix.M[0][0] + t.Matrix.M[1][1] * o.Matrix.M[0][1] + t.Matrix.M[2][1] * o.Matrix.M[0][2];
-        Matrix.M[1][1] = t.Matrix.M[0][1] * o.Matrix.M[1][0] + t.Matrix.M[1][1] * o.Matrix.M[1][1] + t.Matrix.M[2][1] * o.Matrix.M[1][2];
-        Matrix.M[2][1] = t.Matrix.M[0][1] * o.Matrix.M[2][0] + t.Matrix.M[1][1] * o.Matrix.M[2][1] + t.Matrix.M[2][1] * o.Matrix.M[2][2];
-        Matrix.M[0][2] = t.Matrix.M[0][2] * o.Matrix.M[0][0] + t.Matrix.M[1][2] * o.Matrix.M[0][1] + t.Matrix.M[2][2] * o.Matrix.M[0][2];
-        Matrix.M[1][2] = t.Matrix.M[0][2] * o.Matrix.M[1][0] + t.Matrix.M[1][2] * o.Matrix.M[1][1] + t.Matrix.M[2][2] * o.Matrix.M[1][2];
-        Matrix.M[2][2] = t.Matrix.M[0][2] * o.Matrix.M[2][0] + t.Matrix.M[1][2] * o.Matrix.M[2][1] + t.Matrix.M[2][2] * o.Matrix.M[2][2];
+        Matrix.M[0][0] = t.Matrix.M[0][0] * o.Matrix.M[0][0] + t.Matrix.M[1][0] * o.Matrix.M[0][1]
+                         + t.Matrix.M[2][0] * o.Matrix.M[0][2];
+        Matrix.M[1][0] = t.Matrix.M[0][0] * o.Matrix.M[1][0] + t.Matrix.M[1][0] * o.Matrix.M[1][1]
+                         + t.Matrix.M[2][0] * o.Matrix.M[1][2];
+        Matrix.M[2][0] = t.Matrix.M[0][0] * o.Matrix.M[2][0] + t.Matrix.M[1][0] * o.Matrix.M[2][1]
+                         + t.Matrix.M[2][0] * o.Matrix.M[2][2];
+        Matrix.M[0][1] = t.Matrix.M[0][1] * o.Matrix.M[0][0] + t.Matrix.M[1][1] * o.Matrix.M[0][1]
+                         + t.Matrix.M[2][1] * o.Matrix.M[0][2];
+        Matrix.M[1][1] = t.Matrix.M[0][1] * o.Matrix.M[1][0] + t.Matrix.M[1][1] * o.Matrix.M[1][1]
+                         + t.Matrix.M[2][1] * o.Matrix.M[1][2];
+        Matrix.M[2][1] = t.Matrix.M[0][1] * o.Matrix.M[2][0] + t.Matrix.M[1][1] * o.Matrix.M[2][1]
+                         + t.Matrix.M[2][1] * o.Matrix.M[2][2];
+        Matrix.M[0][2] = t.Matrix.M[0][2] * o.Matrix.M[0][0] + t.Matrix.M[1][2] * o.Matrix.M[0][1]
+                         + t.Matrix.M[2][2] * o.Matrix.M[0][2];
+        Matrix.M[1][2] = t.Matrix.M[0][2] * o.Matrix.M[1][0] + t.Matrix.M[1][2] * o.Matrix.M[1][1]
+                         + t.Matrix.M[2][2] * o.Matrix.M[1][2];
+        Matrix.M[2][2] = t.Matrix.M[0][2] * o.Matrix.M[2][0] + t.Matrix.M[1][2] * o.Matrix.M[2][1]
+                         + t.Matrix.M[2][2] * o.Matrix.M[2][2];
         return *this;
     }
-    // The matrix times v (SSX 3's).
+    // The matrix times v.
     t3Vector operator*(const t3Vector& v) const
     {
         t3Vector r;
@@ -155,7 +173,8 @@ struct t3Matrix {
         adj.Matrix.M[2][0] = Matrix.M[1][0] * Matrix.M[2][1] - Matrix.M[1][1] * Matrix.M[2][0];
         adj.Matrix.M[2][1] = Matrix.M[2][0] * Matrix.M[0][1] - Matrix.M[2][1] * Matrix.M[0][0];
         adj.Matrix.M[2][2] = Matrix.M[0][0] * Matrix.M[1][1] - Matrix.M[0][1] * Matrix.M[1][0];
-        float det = Matrix.M[0][0] * adj.Matrix.M[0][0] + Matrix.M[1][0] * adj.Matrix.M[0][1] + Matrix.M[2][0] * adj.Matrix.M[0][2];
+        float det = Matrix.M[0][0] * adj.Matrix.M[0][0] + Matrix.M[1][0] * adj.Matrix.M[0][1]
+                    + Matrix.M[2][0] * adj.Matrix.M[0][2];
         det = 1.0f / det;
         *this = adj * det;
         return *this;

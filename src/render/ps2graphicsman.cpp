@@ -1120,14 +1120,14 @@ INCLUDE_RODATA("render/ps2graphicsman", D_003931D8);
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
-// With flag 0x20000000 a mesh that didn't set itself up is deleted and none is returned.
+// With MEMF_MAYFAIL a mesh that didn't set itself up is deleted and none is returned.
 cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 {
     if (ListCounts[GRAPHICSLIST_FREE] == 0) {
         return 0;
     }
     cPS2GridMesh* mesh = new ("cPS2GridMesh", flags) cPS2GridMesh(width, height, this, flags);
-    if (flags & 0x20000000) {
+    if (flags & MEMF_MAYFAIL) {
         if (!mesh) {
             return 0;
         }
@@ -1863,7 +1863,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
             unpackedSize = (unpackedSize << 8) + *sizeBytes++;
         }
         int size = unpackedSize + sizeof(SHAPE);
-        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, MEMF_FROMTOP));
         if (buffer) {
             MEM_fill(buffer, 0, size);
         }
@@ -1894,7 +1894,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, const c
             unpackedSize = (unpackedSize << 8) + *sizeBytes++;
         }
         int size = unpackedSize + sizeof(SHAPE);
-        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, MEMF_FROMTOP));
         if (buffer) {
             MEM_fill(buffer, 0, size);
         }

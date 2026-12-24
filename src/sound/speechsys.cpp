@@ -121,7 +121,7 @@ extern const char* kpSpeechConfigFilename;
 // Reads the section's file names, and loads its headers file and banks.
 void cSpeechInstance::LoadConfig(int index, const char* section)
 {
-    FileParser file(kpSpeechConfigFilename, 0x10);
+    FileParser file(kpSpeechConfigFilename, MEMF_FROMTOP);
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         char path[256];
