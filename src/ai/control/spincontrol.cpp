@@ -1,7 +1,10 @@
 #include "common.h"
-#include "ai/boarderhandler.h"
 #ifdef SKIP_ASM
+#include "ai/boarderhandler.h"
+#include "bx/appman.h"
 #include "ai/ai.h"
+#include "main/lessonman.h"
+#include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -504,8 +507,6 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
 }
 #endif
 
-INCLUDE_RODATA("ai/control/spincontrol", D_0035F700);
-
 INCLUDE_ASM("ai/control/spincontrol", func_00102800__12cSpinControl);
 #ifdef SKIP_ASM
 void cSpinControl::func_00102800()
@@ -583,8 +584,6 @@ void cSpinControl::func_00102800()
     RiderAnim.FrameRateFactor = 1.0f;
 }
 #endif
-
-INCLUDE_RODATA("ai/control/spincontrol", D_0035F858);
 
 INCLUDE_ASM("ai/control/spincontrol", loseFocus__12cSpinControli);
 #ifdef SKIP_ASM

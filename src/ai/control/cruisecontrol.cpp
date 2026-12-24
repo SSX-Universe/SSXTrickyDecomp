@@ -1,9 +1,13 @@
 #include "common.h"
-#include "sound/ssxSpeech.h"
-#include "ai/boarderhandler.h"
-#include "ai/ai.h"
-#include "bx/bxutil.h"
 #ifdef SKIP_ASM
+#include "ai/boarderhandler.h"
+#include "bx/appman.h"
+#include "main/lessonman.h"
+#include "ai/ai.h"
+#include "sound/bxaudio.h"
+#include "main/memcard.h"
+#include "sound/ssxSpeech.h"
+#include "bx/bxutil.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -680,10 +684,6 @@ void cPrewindControl::playPrewindAnim()
 }
 #endif
 
-INCLUDE_RODATA("ai/control/cruisecontrol", D_0035FEC0);
-
-INCLUDE_RODATA("ai/control/cruisecontrol", D_0035FED0);
-
 INCLUDE_ASM("ai/control/cruisecontrol", slidePrewind__15cPrewindControlfiP13tBoarderValuef);
 #ifdef SKIP_ASM
 void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value, float rate)
@@ -719,7 +719,3 @@ void cPrewindControl::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("ai/control/cruisecontrol", _GLOBAL_$I$gainFocus__14cCruiseControli);
 
 INCLUDE_ASM("ai/control/cruisecontrol", func_00105B90__FfRC8t4Vector);
-#ifdef SKIP_ASM
-// A second copy of __ml__FfRC8t4Vector, probably of the same inline function.
-t4Vector func_00105B90(float scale, const t4Vector& a) { return a * scale; }
-#endif

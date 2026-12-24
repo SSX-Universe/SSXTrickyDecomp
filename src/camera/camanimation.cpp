@@ -1,11 +1,18 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "main/game.h"
 #include "ai/ai.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
-#include "camera/camera.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("camera/camanimation", __12CamAnimationPCc);
 #ifdef SKIP_ASM
@@ -81,10 +88,6 @@ void func_0016DBE0()
 
 INCLUDE_ASM("camera/camanimation", _GLOBAL_$I$__12CamAnimationPCc);
 
-INCLUDE_RODATA("camera/camanimation", D_0037EE60);
-
-INCLUDE_RODATA("camera/camanimation", D_0037EE70);
-
 INCLUDE_ASM("camera/camanimation", __tf12CamAnimation);
 
 INCLUDE_ASM("camera/camanimation", _$_12CamAnimation);
@@ -94,6 +97,4 @@ INCLUDE_ASM("camera/camanimation", _$_14cOfflineObject);
 INCLUDE_ASM("camera/camanimation", __tf14cOfflineObject);
 
 INCLUDE_ASM("camera/camanimation", func_0016DD28__FPv);
-
-INCLUDE_RODATA("camera/camanimation", _vt$14cOfflineObject);
 

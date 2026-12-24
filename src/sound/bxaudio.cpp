@@ -2831,7 +2831,6 @@ tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const cha
 
 INCLUDE_ASM("sound/bxaudio", RunBoardProgram__FP10tBoardProgP8cBoarderPiT2);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // Descriptive name: reads the int emitInt wrote.
 static inline int readInt(tBoardProg* program)
 {
@@ -2857,7 +2856,6 @@ static inline int pop(tBoardProg* program)
 // Runs a surface's sound program (CompileBoardProgram compiles it) for the rider, giving the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* bend)
 {
-    int value;
     int done = 0;
     program->CodePos = 0;
     program->StackDepth = 0;
@@ -2914,16 +2912,14 @@ void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* bend)
             program->Value = -program->Value;
             break;
         case 11:
-            value = program->Value;
-            if (value < 0) {
-                program->Value = -value;
+            if (program->Value < 0) {
+                program->Value = -program->Value;
             }
             break;
         case 12: {
-            value = program->Value;
             int low = readInt(program);
             int high = readInt(program);
-            program->Value = BXAUDIO_CLAMP(value, low, high);
+            program->Value = BXAUDIO_CLAMP(program->Value, low, high);
             break;
         }
         case 13:
