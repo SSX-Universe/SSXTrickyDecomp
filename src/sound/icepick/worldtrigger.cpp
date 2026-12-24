@@ -40,20 +40,7 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
         for (int j = 0; j < numVolumes; j++) {
             tAudioVolume* volume = reinterpret_cast<tAudioVolume*>(cursor);
             volumes[j] = volume;
-            switch (volume->m_eType) {
-            case kAUDIO_VOLUME_SPHERE:
-                cursor += sizeof(tAudioVolumeSphere);
-                break;
-            case kAUDIO_VOLUME_ELLIPSE:
-                cursor += sizeof(tAudioVolumeEllipse);
-                break;
-            case kAUDIO_VOLUME_CONE:
-                cursor += sizeof(tAudioVolumeCone);
-                break;
-            case kAUDIO_VOLUME_AMBIENT:
-                cursor += sizeof(tAudioVolumeAmbient);
-                break;
-            }
+            SKIP_AUDIO_VOLUME(cursor, volume->m_eType)
         }
 
         for (int i = 0; i < numVolumes; i++) {
@@ -165,20 +152,7 @@ void GetAudioVolumeTriggers(void* worldSound, int instance, int& trigger0, int& 
 
     for (int i = 0; i < numVolumes; i++) {
         volumes[i] = reinterpret_cast<tAudioVolume*>(cursor);
-        switch (volumes[i]->m_eType) {
-        case kAUDIO_VOLUME_SPHERE:
-            cursor += sizeof(tAudioVolumeSphere);
-            break;
-        case kAUDIO_VOLUME_ELLIPSE:
-            cursor += sizeof(tAudioVolumeEllipse);
-            break;
-        case kAUDIO_VOLUME_CONE:
-            cursor += sizeof(tAudioVolumeCone);
-            break;
-        case kAUDIO_VOLUME_AMBIENT:
-            cursor += sizeof(tAudioVolumeAmbient);
-            break;
-        }
+        SKIP_AUDIO_VOLUME(cursor, volumes[i]->m_eType)
     }
 
     trigger0 = 0;

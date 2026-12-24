@@ -19,7 +19,9 @@ class cBXAudio;
 
 // Speech of the results and selection screens (sound/ssxSpeech).
 
-// Descriptive name: returns how much of the race display is shown.
+// Descriptive name: how much of the race display is shown, in the order of the pause menu.
+enum tHUDDetail { HUD_DETAIL_HIGH, HUD_DETAIL_MEDIUM, HUD_DETAIL_LOW };
+// Descriptive name: returns the tHUDDetail.
 int getHUDDetail(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
 float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);

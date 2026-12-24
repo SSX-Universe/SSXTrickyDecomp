@@ -53,6 +53,32 @@ enum tSoundBank {
     SOUND_BANK_LOADING = 13
 };
 
+// Descriptive names: who speaks on the riders' channel besides the riders themselves (tRider).
+enum tSpeaker {
+    SPEAKER_ANSWER = 12, // the victim of a hit who answers; a cry of pain cuts it off. The cheat characters too
+    SPEAKER_HURT = 13, // a cry of pain; the rider's next line doesn't cut it off
+};
+
+// Descriptive names: what the narrator says in a lesson. Nothing asks for 3, 6 and 7.
+enum tLessonLine {
+    kLessonLine_Intro = 0,
+    kLessonLine_Preview = 1,
+    kLessonLine_Perform = 2,
+    kLessonLine_TrickDone = 4,
+    kLessonLine_TrickMissed = 5,
+};
+
+// Descriptive names, for DuckVolume: what the other sounds are turned down for. What each one leaves at its volume
+// shows what it is (cBXAudio::UpdateDuck).
+enum tDuckFor {
+    DUCK_FOR_SFX = 0,
+    DUCK_FOR_MUSIC = 1,
+    DUCK_FOR_SPEECH = 2, // the announcer's and the riders'
+    DUCK_FOR_PA = 3,
+    DUCK_FOR_CHARACTER = 4,
+    DUCK_FOR_NOTHING = 5
+};
+
 // Descriptive name: the streams, and the two speech channels that play on them.
 enum tSoundStream {
     SOUND_STREAM_NARRATOR = 0,
@@ -71,9 +97,9 @@ enum tSayRelations { kSayRelations_None = 0, kSayRelations_Rivals = 1, kSayRelat
 // Descriptive name: the bits of cBXAudio::LinesSaid.
 enum tLineSaid {
     LINE_SAID_RESULT = 0x1,
-    LINE_SAID_LESSON_0 = 0x2,
-    LINE_SAID_LESSON_1 = 0x4,
-    LINE_SAID_LESSON_2 = 0x8,
+    LINE_SAID_LESSON_INTRO = 0x2,
+    LINE_SAID_LESSON_PREVIEW = 0x4,
+    LINE_SAID_LESSON_PERFORM = 0x8,
     LINE_SAID_RESULTS_SCREEN = 0x10
 };
 
@@ -120,12 +146,13 @@ struct tBoardProg {
     /* 0x4C */ int Value;
 };
 
-// Descriptive name: the raw surface code of the rail a rider is on. An enum: checkRailBoardCollisions doesn't match with an int.
+// Descriptive name: the raw surface code of the rail a rider is on. An enum: checkRailBoardCollisions doesn't match
+// with an int.
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
-// The game's audio front end (RTTI: cBXAudio : cController), the earlier form of SSX 3's cSSXAudio (src/sound/ssxAudio.cpp,
-// ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp) with another layout. Only what decompiled code uses is declared. Size 0x7DE0 as far as
-// known.
+// The game's audio front end (RTTI: cBXAudio : cController), the earlier form of SSX 3's cSSXAudio
+// (src/sound/ssxAudio.cpp, ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp) with another layout. Only what decompiled code uses
+// is declared. Size 0x7DE0 as far as known.
 class cBXAudio : public cController {
 public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
@@ -189,7 +216,7 @@ public:
     void DelayMusicEvent(int* event);
     // Descriptive name: has the crowd cheer the rider who finishes.
     void CheerFinish(cBoarder* rider);
-    void DuckToStream(int mode, float value);
+    void DuckToStream(int stream, float level);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
     void PlayMultiplierSound(float value);
     // Descriptive name: plays the sound for a time bonus, higher for 5 and for 10 seconds.
@@ -363,7 +390,7 @@ public:
     // Descriptive name: Plays the music of the replay.
     void PlayReplayMusic();
     void StartEvent();
-    void FrontEndLoad(int value);
+    void FrontEndLoad(int soundSet);
     void InGameLoad(); // the same for a course
     // Descriptive name: Starts the menu music.
     void StartMenuMusic();
@@ -414,9 +441,9 @@ public:
     // Descriptive name: Stops the narrator's speech.
     void StopNarrator();
     // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
-    void SayLessonLine(int value);
+    void SayLessonLine(int line); // tLessonLine
     // Descriptive name: does nothing. Called with the category of each animation that a rider starts.
-    void OnAnimStarted(int id);
+    void OnAnimStarted(int category);
     // Descriptive name: Plays the sound, music event or speech line of a character script event.
     void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).
@@ -466,7 +493,7 @@ public:
     void InGameInit();
     // Descriptive name: opens the stream of the ambience file listed for the current track, and queues its first
     // pieces.
-    void StartAmbience(int flag);
+    void StartAmbience(int restart);
     // Descriptive name: Loads the sound programs of the boards.
     void LoadBoardPrograms();
     // Descriptive name: fades the music out, and the wind in, while the focused rider is on a long jump.

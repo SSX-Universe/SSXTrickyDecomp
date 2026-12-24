@@ -67,7 +67,7 @@ int loadSlotBank(int index, const char* file)
     if (!buffer) {
         return -39;
     }
-    if (SNDbankadd(&handle, buffer) == 7) {
+    if (SNDbankadd(&handle, buffer) == SNDBANKADD_KEEPHEADER) {
         int size = SNDbankheadersize(handle);
         void* block = _MEM_allocz("PATHXbkh", size, 0);
         if (block) {
@@ -114,11 +114,11 @@ int PATH_milliseconds()
 
 INCLUDE_ASM("sound/musicsys", PATHI_memsize);
 #ifdef SKIP_ASM
-int PATHI_memsize(int requests, int priority)
+int PATHI_memsize(int requests, int packets)
 {
     int size = 0;
-    if (priority > 0) {
-        size = SNDSTRM_overhead(requests, priority) + 0x20000;
+    if (packets > 0) {
+        size = SNDSTRM_overhead(requests, packets) + 0x20000;
     }
     return size;
 }
@@ -126,8 +126,8 @@ int PATHI_memsize(int requests, int priority)
 
 INCLUDE_ASM("sound/musicsys", PATHI_createplayer);
 #ifdef SKIP_ASM
-// Opens a player slot on a stream, or (with no priority) on a bank file; returns the slot, or an error.
-int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
+// Opens a player slot on a stream, or (with no packets) on a bank file; returns the slot, or an error.
+int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size)
 {
     int index = FindFreePathSlot();
     if (index < 0) {
@@ -148,8 +148,8 @@ int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int pr
         base--;
     }
     sprintf(gPathSlots[index].Name, "%-8s", base + 1);
-    if (priority > 0) {
-        gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, priority, buffer, size);
+    if (packets > 0) {
+        gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, packets, buffer, size);
     } else {
         gPathSlots[index].IsBank = 1;
         gPathSlots[index].Handle = loadSlotBank(index, name);

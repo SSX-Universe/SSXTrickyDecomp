@@ -241,6 +241,14 @@ void cBankMonitorInstance::PitchUpdate(int Pitch)
 }
 #endif
 
+// Descriptive name: scales a volume by the multiplier, if there is one, and keeps it from 0 to 127.
+#define SCALE_VOLUME(volume, multiplier) \
+    if (multiplier >= 0.0f) { \
+        volume = static_cast<int>(multiplier * volume); \
+    } \
+    volume = volume < 128 ? volume : 127; \
+    volume = volume > -1 ? volume : 0;
+
 INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
 #ifdef SKIP_ASM
 // Applies the monitor's volume multiplier and sends the new volume when it moved by more than 4. A volume
@@ -250,11 +258,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
     int requested = Vol;
     switch (mMonitorType) {
     case MONITOR_BANK:
-        if (mVolMultiplier >= 0.0f) {
-            Vol = static_cast<int>(mVolMultiplier * Vol);
-        }
-        Vol = Vol < 128 ? Vol : 127;
-        Vol = Vol > -1 ? Vol : 0;
+        SCALE_VOLUME(Vol, mVolMultiplier)
         if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
             return;
         }
@@ -268,11 +272,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         SNDSYS_leavecritical();
         return;
     case MONITOR_MIDI:
-        if (mVolMultiplier >= 0.0f) {
-            Vol = static_cast<int>(mVolMultiplier * Vol);
-        }
-        Vol = Vol < 128 ? Vol : 127;
-        Vol = Vol > -1 ? Vol : 0;
+        SCALE_VOLUME(Vol, mVolMultiplier)
         if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
             return;
         }
@@ -286,11 +286,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         SNDSYS_leavecritical();
         return;
     case MONITOR_STREAM:
-        if (mVolMultiplier >= 0.0f) {
-            Vol = static_cast<int>(mVolMultiplier * Vol);
-        }
-        Vol = Vol < 128 ? Vol : 127;
-        Vol = Vol > -1 ? Vol : 0;
+        SCALE_VOLUME(Vol, mVolMultiplier)
         if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
             return;
         }

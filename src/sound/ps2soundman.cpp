@@ -79,7 +79,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
     options.set.iopcpuresamplequality = 50;
     switch (mode) {
     case keSOUNDDEF_MODE_Num:
-        if (mMode == 1) {
+        if (mMode == SOUND_OUTPUT_STEREO) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
         options.set.voicesmaincpu = 16;
@@ -92,10 +92,10 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.rendermode[2] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
         options.set.outputspdifmode = SPDIF_DTS;
         SNDSYS_linkdtsencoder();
-        mMode = 2;
+        mMode = SOUND_OUTPUT_DTS;
         break;
     case keSOUNDDEF_MODE_DOLBYSURROUND:
-        if (mMode == 2) {
+        if (mMode == SOUND_OUTPUT_DTS) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
         options.set.voicesmaincpu = 16;
@@ -110,11 +110,11 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.rendermode[3] = RENDERMODE_SPU | RENDERMODE_PAN;
         options.set.rendermode[4] = RENDERMODE_IOPCPU | RENDERMODE_PAN;
         options.set.rendermode[5] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
-        mMode = 1;
+        mMode = SOUND_OUTPUT_STEREO;
         break;
     case keSOUNDDEF_MODE_MONO:
     case keSOUNDDEF_MODE_STEREO:
-        if (mMode == 2) {
+        if (mMode == SOUND_OUTPUT_DTS) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
         options.set.voicesmaincpu = 16;
@@ -126,7 +126,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.rendermode[0] = RENDERMODE_SPU | RENDERMODE_PAN;
         options.set.rendermode[1] = RENDERMODE_IOPCPU | RENDERMODE_PAN;
         options.set.rendermode[2] = RENDERMODE_MAINCPU | RENDERMODE_PAN;
-        mMode = 1;
+        mMode = SOUND_OUTPUT_STEREO;
         break;
     }
     SNDSYS_setopts(&options);

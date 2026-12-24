@@ -43,7 +43,7 @@ void cAsyncSys::DoCancel(bool bAll)
             mBusy = 0;
             break;
         }
-        case 1: {
+        case keSoundMemLocation_Main: {
             int result = ASYNCFILE_cancel(mHandle);
             ASYNCFILE_release(mHandle, 0, 0);
             ASYNCSYS_OnEndAsyncLoad(userHandle, -1,
@@ -219,7 +219,7 @@ void cAsyncSys::ASYNCSYS_Update()
                 int size = 0;
                 ASYNCFILE_release(mHandle, &pBuffer, &size);
                 if (size > 0) {
-                    if (SNDbankadd(&mHandle, pBuffer) != 7) {
+                    if (SNDbankadd(&mHandle, pBuffer) != SNDBANKADD_KEEPHEADER) {
                         SNDbankremove(mHandle);
                         void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
                         MEM_copy(pMainMem, pBuffer, size);
