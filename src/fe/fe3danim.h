@@ -9,10 +9,9 @@ class cRenderView;
 class cCameraNode;
 struct tInstanceRecord;
 
-// The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
-// the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
-// Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
-// out-of-line copies in the unit; GCC writes the classes and their inline functions in the reverse of the order here.
+// The front end's animation, camera and geometry things. The names of the classes are from the RTTI. SSX 3 has no 3D front
+// end, so most of the members' names are descriptive. Keep the order of the classes and of their inline functions
+// (doc/decomp_workflow.md).
 
 // An animation that drives another thing. Size 0xB0. The time (0xA0) steps by the rate (0xA8) in slot 12; the
 // A thing that draws a model. Size 0xB0.

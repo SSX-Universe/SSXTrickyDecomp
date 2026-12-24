@@ -7,6 +7,9 @@
 
 class cPauseMenuOverlay;
 
+// Descriptive names: the pages of the pause menu that are used.
+enum tPausePage { kPausePage_Main = 0, kPausePage_Options = 1 };
+
 // Descriptive names: the lines of the pause menu (tPauseMenuEntry::Id).
 enum tPauseOption {
     PAUSE_CONTINUE = 1,
@@ -30,13 +33,13 @@ enum tPauseOption {
 // Descriptive name: a line of a pause menu page. Size 0x18.
 struct tPauseMenuEntry {
     // Descriptive name: fills in the line.
-    void Set(int id, int value, int count, int flag, const unsigned short* text)
+    void Set(int id, int value, int count, int isChoice, const unsigned short* text)
     {
         Id = id;
         NumValues = count;
         Value = value;
         Text = text;
-        IsChoice = flag;
+        IsChoice = isChoice;
     }
 
     // Descriptive name: Which option the line stands for.

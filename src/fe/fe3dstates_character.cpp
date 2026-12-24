@@ -77,7 +77,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF520);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
     createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2,
@@ -2095,7 +2095,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB58);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::onCreateScreen()
 {
     int player = UserNum;

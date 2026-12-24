@@ -155,7 +155,7 @@ void cFE3DStateOptions::keepGameSettings()
 
 INCLUDE_ASM("fe/fe3dstates_options", restoreGameSettings__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateOptions::restoreGameSettings()
 {
     tFE3DStateOptionsSettings* settings = &KeptSettings;
@@ -304,7 +304,7 @@ void cFE3DStateOptions::applyControllerOptions()
 
 INCLUDE_ASM("fe/fe3dstates_options", showGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateOptions::showGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
@@ -325,6 +325,14 @@ INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F80);
 
 INCLUDE_ASM("fe/fe3dstates_options", applyGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// Descriptive name: stores the screen's format and switches to it.
+#define APPLY_SCREEN_FORMAT(options, graphics, savedFormat, format, tvFormat) \
+    options->Settings.DisplayFormat = savedFormat;                            \
+    setDisplayFormat(&gGameData, format);                                     \
+    options->Settings.SplitMode = 0;                                          \
+    graphics->SetTVDisplayFormat(tvFormat);                                   \
+    graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight())
+
 void cFE3DStateOptions::applyGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
@@ -339,25 +347,13 @@ void cFE3DStateOptions::applyGameOptions()
     menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_WideScreen));
     switch (menu->Selected->ID) {
     case kGameOption_WideScreenOff:
-        options->Settings.DisplayFormat = 0;
-        setDisplayFormat(&gGameData, 0);
-        options->Settings.SplitMode = 0;
-        graphics->SetTVDisplayFormat(GM_FULLSCREEN);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        APPLY_SCREEN_FORMAT(options, graphics, 0, 0, GM_FULLSCREEN);
         break;
     case kGameOption_WideScreen169:
-        options->Settings.DisplayFormat = 1;
-        setDisplayFormat(&gGameData, 1);
-        options->Settings.SplitMode = 0;
-        graphics->SetTVDisplayFormat(GM_WIDESCREEN);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        APPLY_SCREEN_FORMAT(options, graphics, 1, 1, GM_WIDESCREEN);
         break;
     case kGameOption_WideScreenAnamorphic:
-        options->Settings.DisplayFormat = 1;
-        setDisplayFormat(&gGameData, 2);
-        options->Settings.SplitMode = 0;
-        graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        APPLY_SCREEN_FORMAT(options, graphics, 1, 2, GM_ANIMORPHIC);
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad));
@@ -392,6 +388,7 @@ void cFE3DStateOptions::applyGameOptions()
     }
     cAppMan::TheAppMan->setBrightness(static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->Value);
 }
+#undef APPLY_SCREEN_FORMAT
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", showOptions__17cFE3DStateOptions);
@@ -693,7 +690,7 @@ INCLUDE_ASM("fe/fe3dstates_options", createMemoryCardPage__17cFE3DStateOptions);
     item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                                  \
     menu->addEntry(item)
 
-// 92.1%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateOptions::createMemoryCardPage()
 {
     cFE3DMenu* menu = Pages[kOptionsPage_MemoryCard].Menu;
@@ -1022,6 +1019,15 @@ void cFE3DStateOptions::onControllerChange(cFE3DWidget* previous, cFE3DWidget* n
 
 INCLUDE_ASM("fe/fe3dstates_options", onGameChange__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// Descriptive name: switches to a format of the screen as soon as it is chosen.
+#define SHOW_SCREEN_FORMAT(format, tvFormat)                                                              \
+    {                                                                                                     \
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;                                         \
+        gGameData.Options.Settings.DisplayFormat = format;                                                \
+        graphics->SetTVDisplayFormat(tvFormat);                                                           \
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight()); \
+    }
+
 void cFE3DStateOptions::onGameChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     switch (next->ID) {
@@ -1031,7 +1037,7 @@ void cFE3DStateOptions::onGameChange(cFE3DWidget* previous, cFE3DWidget* next)
     case kGameOption_ReplayMode:
     case kGameOption_MaxBoarders:
     case kGameOption_Brightness:
-    case 6:
+    case 6: // no option has this number
         break;
     // Retail has these two the wrong way round; applyGameOptions sets the right one when the page is left.
     case kGameOption_KmPerHour:
@@ -1040,27 +1046,15 @@ void cFE3DStateOptions::onGameChange(cFE3DWidget* previous, cFE3DWidget* next)
     case kGameOption_MilesPerHour:
         gGameData.Options.Settings.UseMph = 0;
         break;
-    case kGameOption_WideScreenOff: {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.Settings.DisplayFormat = 0;
-        graphics->SetTVDisplayFormat(GM_FULLSCREEN);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+    case kGameOption_WideScreenOff:
+        SHOW_SCREEN_FORMAT(0, GM_FULLSCREEN);
         break;
-    }
-    case kGameOption_WideScreen169: {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.Settings.DisplayFormat = 1;
-        graphics->SetTVDisplayFormat(GM_WIDESCREEN);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+    case kGameOption_WideScreen169:
+        SHOW_SCREEN_FORMAT(1, GM_WIDESCREEN);
         break;
-    }
-    case kGameOption_WideScreenAnamorphic: {
-        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        gGameData.Options.Settings.DisplayFormat = 2;
-        graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
-        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+    case kGameOption_WideScreenAnamorphic:
+        SHOW_SCREEN_FORMAT(2, GM_ANIMORPHIC);
         break;
-    }
     case kGameOption_AutoLoadOn:
         gGameData.Options.Settings.AutoLoad = 1;
         break;
@@ -1082,6 +1076,7 @@ void cFE3DStateOptions::onGameChange(cFE3DWidget* previous, cFE3DWidget* next)
         break;
     }
 }
+#undef SHOW_SCREEN_FORMAT
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", onMemoryCardChange__17cFE3DStateOptionsP11cFE3DWidgetT1);

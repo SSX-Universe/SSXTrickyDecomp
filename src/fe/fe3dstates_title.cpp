@@ -252,9 +252,20 @@ const char* kDVDRiderNames[12] = {
 
 INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
+// Descriptive name: gives a line its colours and its way in from the side, and adds it to a list.
+#define ADD_SLIDING_LINE(list, item, focused, unfocused, disabledFocused, disabled, duration)       \
+    item->setFocusedColour(focused);                                                                \
+    item->setUnfocusedColour(unfocused);                                                            \
+    item->setDisabledFocusedColour(disabledFocused);                                                \
+    item->setDisabledColour(disabled);                                                              \
+    item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), duration, kTweenRepeat_Once); \
+    item->setActive(0);                                                                             \
+    item->setEnabled(1);                                                                            \
+    list->addEntry(item)
+
 // Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
 // two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
-// 99.5%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateDVDContent::onCreateScreen()
 {
     OptionsAllowed = 0;
@@ -365,14 +376,7 @@ void cFE3DStateDVDContent::onCreateScreen()
             item->setUnicodeStringByID(ids[i]);
             item->setTextScale(0.9f);
             item->setShadow(0);
-            item->setFocusedColour(colour0);
-            item->setUnfocusedColour(colour1);
-            item->setDisabledFocusedColour(colour2);
-            item->setDisabledColour(colour3);
-            item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 40, kTweenRepeat_Once);
-            item->setActive(0);
-            item->setEnabled(1);
-            list->addEntry(item);
+            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 40);
         }
         list->DrawLayer = 2;
         list->Style = kListStyle_Plain;
@@ -811,14 +815,7 @@ void cFE3DStateDVDContent::createRiderList()
             item->setAsciiString(kDVDRiderNames[ids[i]]);
             item->setShadow(0);
             item->setTextScale(kDVDRiderTextScale);
-            item->setFocusedColour(colour0);
-            item->setUnfocusedColour(colour1);
-            item->setDisabledFocusedColour(colour2);
-            item->setDisabledColour(colour3);
-            item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, kTweenRepeat_Once);
-            item->setActive(0);
-            item->setEnabled(1);
-            list->addEntry(item);
+            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
         }
     }
     list->Orientation = kMenu_Vertical;
@@ -864,14 +861,7 @@ void cFE3DStateDVDContent::createDemoList()
         item->setUnicodeStringByID(texts[i]);
         item->setShadow(0);
         item->setTextScale(kDVDDemoTextScale);
-        item->setFocusedColour(colour0);
-        item->setUnfocusedColour(colour1);
-        item->setDisabledFocusedColour(colour2);
-        item->setDisabledColour(colour3);
-        item->setTween(kTween_Offset, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, kTweenRepeat_Once);
-        item->setActive(0);
-        item->setEnabled(1);
-        list->addEntry(item);
+        ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
     }
     list->Orientation = kMenu_Vertical;
     list->Style = kListStyle_Plain;
@@ -885,6 +875,7 @@ void cFE3DStateDVDContent::createDemoList()
     DemoList = list;
     addWidgetToEnd(list);
 }
+#undef ADD_SLIDING_LINE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", onUpdate__20cFE3DStateDVDContent);
@@ -1994,7 +1985,7 @@ void cFE3DStateVenueSel::enableUnlockedVenues()
     for (int i = 0; i < 10; i++) {
         int unlocked = gGameData.isCourseOpen(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i]);
         VenueEntries[i]->setEnabled(unlocked);
-        // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
+        // The venue's; read before the test, as in retail.
         cFE3DMovieGeometry* movie = cAppMan::TheAppMan->FE3D->VenueMovies[i];
         signalInstance(movie, 2, unlocked ? 1.0f : 0.0f);
     }
@@ -2274,7 +2265,7 @@ void cFE3DStateUserName::onCreateScreen()
 
 INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateUserNameP10cFE3DState);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateUserName::onGainFocus(cFE3DState* other)
 {
     sprintf(Name,

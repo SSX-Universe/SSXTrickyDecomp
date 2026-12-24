@@ -1,12 +1,8 @@
 #ifndef UI_SAVEOVERLAY_H
 #define UI_SAVEOVERLAY_H
 
-// The overlays of the unit `ui/overlayman` that also act as memory card screens. cSaveOverlay (RTTI name: the string
-// "12cSaveOverlay" in the type-info function at 0x1BFF08) derives from cMCOverlayManager and has cBackdropOverlay as
-// a virtual base: its constructor (0x1B8568) takes the in-charge flag in a1 and builds the backdrop at 0x438 when
-// asked to, so every constructor and destructor here has a flag parameter. The vtable pointer of the memory card
-// part is at 0x428, the pointer to the backdrop at 0x42C. In the pause overlay the backdrop sits at 0x820, after
-// the overlay's own data.
+// The overlays of `ui/overlayman` that also act as memory card screens. cSaveOverlay (RTTI name) derives from
+// cMCOverlayManager and has cBackdropOverlay as a virtual base.
 // The inline functions have out-of-line copies in the unit.
 
 #include "main/memcard.h"

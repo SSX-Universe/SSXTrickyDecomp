@@ -102,6 +102,7 @@ void cReplayControlOverlay::updateOverlay()
         return;
     }
     slidePanel();
+    // the message stays for a while, then fades out
     if (MessageAlpha > 0.0f) {
         if (MessageFrames > 0) {
             MessageFrames--;
@@ -112,6 +113,7 @@ void cReplayControlOverlay::updateOverlay()
             }
         }
     }
+    // the time line slides back into place
     if (ScrollOffset) {
         if (ScrollOffset < 0) {
             ScrollOffset += 5;
@@ -144,6 +146,7 @@ void cReplayControlOverlay::updateOverlay()
     int command = kReplayCmd_None;
     int pressed = gOverlayInputPad->Buttons & ~gOverlayInputPad->LastButtons;
     int held = gOverlayInputPad->Buttons;
+    // A held button works again every 15 frames, and then only that button is read.
     int repeat = RepeatFrames;
     RepeatFrames = 0;
     if (RepeatButton) {
@@ -154,6 +157,7 @@ void cReplayControlOverlay::updateOverlay()
         repeat = 0;
     }
     RepeatButton = 0;
+    // up and down show more or less of the panel
     if (pressed & PAD_DPAD_UP) {
         if (PanelSize < MaxPanelSize) {
             gpBXAudio->PlayReplayPanelMove();
@@ -167,6 +171,7 @@ void cReplayControlOverlay::updateOverlay()
             PanelSize--;
         }
     }
+    // the right stick moves the camera
     if (held & PAD_RJOY_UP) {
         MOVE_FREE_CAMERA(held, kReplayCamera_ZoomIn, kReplayCamera_TurnUp);
     } else if (held & PAD_RJOY_DOWN) {
@@ -176,8 +181,9 @@ void cReplayControlOverlay::updateOverlay()
     } else if (held & PAD_RJOY_RIGHT) {
         MOVE_FREE_CAMERA(held, kReplayCamera_Farther, kReplayCamera_TurnRight);
     } else {
-        int frameStep = held & PAD_LSHIFT;
-        if (frameStep && (pressed & PAD_LSHIFT2)) {
+        int shiftHeld = held & PAD_LSHIFT;
+        if (shiftHeld && (pressed & PAD_LSHIFT2)) {
+            // to the first frame; while the replay runs these buttons only stop it
             gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
             if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -189,7 +195,8 @@ void cReplayControlOverlay::updateOverlay()
                 playMoveSound();
                 command = kReplayCmd_Pause;
             }
-        } else if (frameStep && (pressed & PAD_RSHIFT2)) {
+        } else if (shiftHeld && (pressed & PAD_RSHIFT2)) {
+            // to the last frame
             gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
             if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -202,8 +209,9 @@ void cReplayControlOverlay::updateOverlay()
                 playMoveSound();
                 command = kReplayCmd_Pause;
             }
-        } else if (!frameStep || (held & PAD_RSHIFT2)) {
+        } else if (!shiftHeld || (held & PAD_RSHIFT2)) {
             if ((pressed & PAD_LSHIFT2) || (held & PAD_LSHIFT2)) {
+                // one frame back
                 RepeatButton = PAD_LSHIFT2;
                 if (repeat && repeat < 15) {
                     RepeatFrames = ++repeat;
@@ -227,6 +235,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if ((pressed & PAD_RSHIFT2) || (held & PAD_RSHIFT2)) {
+                // one frame on
                 RepeatButton = PAD_RSHIFT2;
                 if (repeat && repeat < 15) {
                     RepeatFrames = ++repeat;
@@ -262,6 +271,7 @@ void cReplayControlOverlay::updateOverlay()
                     RepeatFrames = ++repeat;
                 }
             } else if (pressed & PAD_TRIANGLE) {
+                // deletes the camera change at this place
                 if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -280,6 +290,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_CIRCLE) {
+                // starts a highlight
                 if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -301,6 +312,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_SQUARE) {
+                // deletes the highlight at this place
                 if (FullControls) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -314,6 +326,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_X) {
+                // plays or stops
                 if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                     if (!cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
                         command = kReplayCmd_PlayPause;
@@ -328,6 +341,7 @@ void cReplayControlOverlay::updateOverlay()
             } else if (pressed & PAD_START) {
                 // nothing
             } else if (pressed & PAD_SELECT) {
+                // the next camera; without the full controls the manual one is left out
                 playMoveSound();
                 gpBXAudio->PlayReplayCameraChange();
                 nextReplayCamera(1);
@@ -337,6 +351,7 @@ void cReplayControlOverlay::updateOverlay()
                 cAppMan::TheAppMan->Game->Replay->updateCameraCut(
                     cAppMan::TheAppMan->Game->Replay->PlaybackTick);
             } else if (pressed & (PAD_DPAD_RIGHT | PAD_DPAD_LEFT)) {
+                // the camera goes to the next or previous rider
                 if (cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated >= 2) {
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->applyCamera();
@@ -351,6 +366,7 @@ void cReplayControlOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->Replay->PlaybackTick);
                 }
             } else if (pressed & PAD_LJOY_LEFT) {
+                // to the highlight before this place
                 if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         Playlist.clear();
@@ -374,6 +390,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_LJOY_RIGHT) {
+                // to the highlight after this place
                 if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         Playlist.clear();
@@ -396,15 +413,16 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_LJOY_UP) {
+                // plays the highlights that aren't over yet, one after the other
                 if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         Playlist.clear();
                         for (int i = 0; i < SaveInfo.NumHighlights; i++) {
-                            cHighlight* slot = SaveInfo.Highlights[i];
-                            int end = slot->Frame->FrameStartTick + slot->Length;
+                            cHighlight* highlight = SaveInfo.Highlights[i];
+                            int end = highlight->Frame->FrameStartTick + highlight->Length;
                             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             if (end >= tick) {
-                                Playlist.add(slot);
+                                Playlist.add(highlight);
                             }
                         }
                         if (Playlist.count() > 0) {
@@ -420,6 +438,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_LJOY_DOWN) {
+                // stops playing the highlights
                 if (FullControls && Playlist.count() > 0) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (!cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
@@ -428,6 +447,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & PAD_RJOY) {
+                // adds a camera change at this place
                 if (FullControls) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Game->Replay->hasCameraRoom()) {

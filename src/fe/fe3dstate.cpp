@@ -210,7 +210,7 @@ INCLUDE_ASM("fe/fe3dstate", createFrame__10cFE3DStateiii);
     icon->setColour(tARGB(1.0f, brightness, brightness, brightness));               \
     panel->addToEnd(icon)
 
-// 96.3%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DState::createFrame(int titleId, int commands, int duration)
 {
     float barHeight = getOverlayPicture(9)->Height;
@@ -585,9 +585,8 @@ void cFE3DState::updateTransition()
 
 INCLUDE_ASM("fe/fe3dstate", onGainFocus__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// Descriptive name: one of the pad records. An accessor inferred from the code alone: retail works out the element's
-// address before the call of isCtrlBitSet and reads the pointer after it, as when an inline returns a reference.
-// Indexing the array in cFE3DState::onGainFocus gives 71.3%.
+// Descriptive name: one of the pad records. An accessor inferred from the code: retail works out the element's address
+// before the call of isCtrlBitSet and reads the pointer after it.
 inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
 {
     return pads[index];
@@ -909,7 +908,7 @@ INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$kFrontEndTweenFrames);
 
 INCLUDE_ASM("fe/fe3dstate", isEntry__13cFE3DTextIcon);
 
-INCLUDE_ASM("fe/fe3dstate", func_00275D38__13cFE3DTextIcon);
+INCLUDE_ASM("fe/fe3dstate", isTextIcon__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__13cFE3DTextIcon);
 
@@ -955,7 +954,7 @@ INCLUDE_RODATA("fe/fe3dstate", _vt$10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", __tf13cFE3DTextIcon);
 
-INCLUDE_ASM("fe/fe3dstate", func_00275DB8__15cFE3DWTextEntry);
+INCLUDE_ASM("fe/fe3dstate", isTextEntry__15cFE3DWTextEntry);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__15cFE3DWTextEntry);
 

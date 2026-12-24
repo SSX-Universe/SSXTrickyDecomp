@@ -29,6 +29,7 @@
 #include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"
 #include "render/pictureman.h"
+#include "render/picturefiles.h"
 #include "ui/overlayman_callees.h"
 #include "math/eamath.h"
 #include "render/font.h"
@@ -244,9 +245,9 @@ cOverlayMan::cOverlayMan(int bucket)
     Items[kOverlayHelpRace]->setBlocking(false, false);
     cAppMan::TheAppMan->Pictures->placeOverlayPictures();
     if (gGameData.Roster.Mode == kGameModeLesson) {
-        cAppMan::TheAppMan->Pictures->loadOverlayPictures(0x2CA, 0);
+        cAppMan::TheAppMan->Pictures->loadOverlayPictures(kPictureFile_LessonOverlay, 0);
     } else {
-        cAppMan::TheAppMan->Pictures->loadOverlayPictures(0x2CB, 0);
+        cAppMan::TheAppMan->Pictures->loadOverlayPictures(kPictureFile_GameOverlay, 0);
     }
 }
 #endif
@@ -1639,7 +1640,7 @@ INCLUDE_ASM("ui/overlayman", onShow__17cPauseMenuOverlayi);
 void cPauseMenuOverlay::onShow(int arg)
 {
     cBackdropOverlay::onShow(arg);
-    pushPage(0);
+    pushPage(kPausePage_Main);
     startPanelMove(MOVE_GROW, 0.0f);
     startPanelMove(MOVE_FADE, 0.88f);
     startTextMove(MOVE_FADE, 0.0f);
@@ -1651,7 +1652,7 @@ void cPauseMenuOverlay::onShow(int arg)
     if (TrickBookPage == -1 || TrickBookPage >= 30) {
         TrickBookPage = getFirstOfPage(5);
     }
-    tPauseMenuPage* page = &Pages[1];
+    tPauseMenuPage* page = &Pages[kPausePage_Options];
     for (int i = 0; i < page->NumLines; i++) {
         tPauseMenuEntry* entry = &page->Entries[i];
         switch (entry->Id) {
@@ -1752,6 +1753,14 @@ void cPauseMenuOverlay::renderFront()
 
 INCLUDE_ASM("ui/overlayman", updateOverlay__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
+// Descriptive name: starts to save the game's settings on a memory card.
+#define START_SAVING_SETTINGS()         \
+    TitleText = kOVSaveSettings;        \
+    ManagerGainState();                 \
+    writeSetSize(sizeof(tGameOptions)); \
+    writeSetFileType(1);                \
+    ManagerStart()
+
 void cPauseMenuOverlay::updateOverlay()
 {
     cBackdropOverlay::updateOverlay();
@@ -1786,11 +1795,7 @@ void cPauseMenuOverlay::updateOverlay()
             for (int i = 0; i < 4; i++) {
                 gGameData.clearNew(gGameData.getSlotId(i));
             }
-            TitleText = kOVSaveSettings;
-            ManagerGainState();
-            writeSetSize(sizeof(tGameOptions));
-            writeSetFileType(1);
-            ManagerStart();
+            START_SAVING_SETTINGS();
             return;
         }
         if (IsQuitting != 0) {
@@ -1869,7 +1874,7 @@ INCLUDE_ASM("ui/overlayman", setUpMainPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::setUpMainPage()
 {
-    tPauseMenuPage* page = &Pages[0];
+    tPauseMenuPage* page = &Pages[kPausePage_Main];
     page->Title = appText(kPauseMainTitle);
     page->Entries[0].Set(PAUSE_CONTINUE, 0, 0, false, appText(kPauseMainContinue));
     page->Entries[1].Set(PAUSE_RESTART, 0, 0, false, appText(kPauseMainRestart));
@@ -1886,7 +1891,7 @@ INCLUDE_ASM("ui/overlayman", drawMainPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::drawMainPage()
 {
-    tPauseMenuPage* page = &Pages[0];
+    tPauseMenuPage* page = &Pages[kPausePage_Main];
     const unsigned short* texts[12];
     bool enabled[12];
     for (int i = 0; i < page->NumLines; i++) {
@@ -1951,7 +1956,7 @@ INCLUDE_ASM("ui/overlayman", updateMainPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::updateMainPage()
 {
-    tPauseMenuPage* page = &Pages[0];
+    tPauseMenuPage* page = &Pages[kPausePage_Main];
     int buttons = getPressed(-1);
     if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
         playBackSound();
@@ -2004,7 +2009,7 @@ void cPauseMenuOverlay::updateMainPage()
             setMessage(appText(kOVAreYouSure), 0, appText(kOVYes), 0, appText(kOVNo));
             break;
         case PAUSE_OPTIONS:
-            pushPage(1);
+            pushPage(kPausePage_Options);
             break;
         case PAUSE_TRICK_BOOK:
             TrickBookOpen = 1;
@@ -2028,10 +2033,10 @@ INCLUDE_ASM("ui/overlayman", setUpOptionsPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::setUpOptionsPage()
 {
-    tPauseMenuPage* page = &Pages[1];
+    tPauseMenuPage* page = &Pages[kPausePage_Options];
     const unsigned short* title = appText(kOVOptionsMenuTitle);
     const unsigned short* brightness = appText(kPauseOptBrightness);
-    appText(kPauseOptLanguage);
+    appText(kPauseOptLanguage); // there is no line for it
     const unsigned short* hudDetail = appText(kPauseOptHUDDetail);
     const unsigned short* camera1 = appText(kPauseOpt1PCameraToggle);
     const unsigned short* camera2 = appText(kPauseOpt2PCameraToggle);
@@ -2048,6 +2053,7 @@ void cPauseMenuOverlay::setUpOptionsPage()
     page->Entries[line].Set(PAUSE_HUD_DETAIL, 0, 3, true, hudDetail);
     line++;
     if (cAppMan::TheAppMan->Game->NumViews > 0) {
+        // The original measures the texts of the views, and the songs' names below, and doesn't use the widths.
         MenuFont->textExtent(appText(kOVCameraChaseFar), 0, 0.8f);
         MenuFont->textExtent(appText(kOVCameraChaseOverHead), 0, 0.8f);
         MenuFont->textExtent(appText(kOVCameraBoard), 0, 0.8f);
@@ -2092,7 +2098,7 @@ INCLUDE_ASM("ui/overlayman", drawOptionsPage__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::drawOptionsPage()
 {
-    tPauseMenuPage* page = &Pages[1];
+    tPauseMenuPage* page = &Pages[kPausePage_Options];
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     gShapeRenderer.scaleAlpha(TextAlpha);
     // The column of the values.
@@ -2134,13 +2140,13 @@ void cPauseMenuOverlay::drawOptionsPage()
         case PAUSE_CAMERA_1:
         case PAUSE_CAMERA_2: {
             unsigned short text[32];
-            if (entry->Value == 2) {
+            if (entry->Value == kCameraView_ChaseFar) {
                 copyText(text, appText(kOVCameraChaseFar));
-            } else if (entry->Value == 3) {
+            } else if (entry->Value == kCameraView_ChaseOverHead) {
                 copyText(text, appText(kOVCameraChaseOverHead));
-            } else if (entry->Value == 1) {
+            } else if (entry->Value == kCameraView_ChaseNear) {
                 copyText(text, appText(kOVCameraChaseNear));
-            } else if (entry->Value == 0) {
+            } else if (entry->Value == kCameraView_Board) {
                 copyText(text, appText(kOVCameraBoard));
             } else {
                 copyText(text, appText(kOVCameraChaseNear));
@@ -2150,6 +2156,7 @@ void cPauseMenuOverlay::drawOptionsPage()
             break;
         }
         }
+        // a bar for a value that isn't one of several texts
         if (!entry->IsChoice) {
             float filled = static_cast<float>(entry->Value) / entry->NumValues;
             gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -2159,6 +2166,7 @@ void cPauseMenuOverlay::drawOptionsPage()
             void* bar = getOverlayPicture(PICTURE_BAR_FILLED);
             drawPictureTiled(bar, x, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
         }
+        // the arrows on both sides of the selected line's value
         if (i == page->SelectedLine) {
             gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
             gShapeRenderer.scaleAlpha(TextAlpha);
@@ -2175,7 +2183,7 @@ INCLUDE_ASM("ui/overlayman", updateOptionsPage__17cPauseMenuOverlay);
 // The options page: moves between its lines and changes the value of the chosen one.
 void cPauseMenuOverlay::updateOptionsPage()
 {
-    tPauseMenuPage* page = &Pages[1];
+    tPauseMenuPage* page = &Pages[kPausePage_Options];
     int pressed = getPressed(-1);
     int held = getPressedRepeat(-1);
     if (pressed & PAD_TRIANGLE) {
@@ -3582,11 +3590,7 @@ void cRaceResultsOverlay::updateOverlay()
         }
         if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
-            TitleText = kOVSaveSettings;
-            ManagerGainState();
-            writeSetSize(sizeof(tGameOptions));
-            writeSetFileType(1);
-            ManagerStart();
+            START_SAVING_SETTINGS();
             return;
         }
         gGameData.applyOptions();
@@ -3883,6 +3887,14 @@ void cNextRaceOverlay::setupNextRace()
 
 INCLUDE_ASM("ui/overlayman", setupNextShowoff__16cNextRaceOverlay);
 #ifdef SKIP_ASM
+// Descriptive name: the points that the medals of a venue's showoff take.
+#define SET_MEDAL_POINTS(points, course, venue, gold, silver, bronze) \
+    if (course == venue) {                                            \
+        points[0] = gold;                                             \
+        points[1] = silver;                                           \
+        points[2] = bronze;                                           \
+    }
+
 void cNextRaceOverlay::setupNextShowoff()
 {
     const char* points[3];
@@ -3920,51 +3932,20 @@ void cNextRaceOverlay::setupNextShowoff()
         sprintf(text, "%d", 250000);
         formatText(MedalPoints[2], format, text);
     } else {
-        if (course == 0) {
-            points[0] = "55000";
-            points[1] = "40000";
-            points[2] = "25000";
-        }
-        if (course == 1) {
-            points[0] = "95000";
-            points[1] = "65000";
-            points[2] = "35000";
-        }
-        if (course == 2) {
-            points[0] = "225000";
-            points[1] = "150000";
-            points[2] = "75000";
-        }
-        if (course == 3) {
-            points[0] = "225000";
-            points[1] = "150000";
-            points[2] = "75000";
-        }
-        if (course == 4) {
-            points[0] = "275000";
-            points[1] = "175000";
-            points[2] = "125000";
-        }
-        if (course == 8) {
-            points[0] = "350000";
-            points[1] = "225000";
-            points[2] = "100000";
-        }
-        if (course == 5) {
-            points[0] = "175000";
-            points[1] = "115000";
-            points[2] = "75000";
-        }
-        if (course == 11) {
-            points[0] = "500000";
-            points[1] = "300000";
-            points[2] = "150000";
-        }
+        SET_MEDAL_POINTS(points, course, kVenueGaribaldi, "55000", "40000", "25000");
+        SET_MEDAL_POINTS(points, course, kVenueSnowdream, "95000", "65000", "35000");
+        SET_MEDAL_POINTS(points, course, kVenueElysiumAlps, "225000", "150000", "75000");
+        SET_MEDAL_POINTS(points, course, kVenueMesablanca, "225000", "150000", "75000");
+        SET_MEDAL_POINTS(points, course, kVenueMerquryCity, "275000", "175000", "125000");
+        SET_MEDAL_POINTS(points, course, kVenueTokyoMegaplex, "350000", "225000", "100000");
+        SET_MEDAL_POINTS(points, course, kVenueAlohaIceJam, "175000", "115000", "75000");
+        SET_MEDAL_POINTS(points, course, kVenueAlaska, "500000", "300000", "150000");
         for (int i = 0; i < 3; i++) {
             formatText(MedalPoints[i], format, points[i]);
         }
     }
 }
+#undef SET_MEDAL_POINTS
 #endif
 
 INCLUDE_ASM("ui/overlayman", setupNextTimedRace__16cNextRaceOverlay);
@@ -4213,15 +4194,15 @@ void cUnlockedOverlay::addUnlockLine(int kind, int slot)
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == PRIZE_KIND_COURSE) {
-            if (LastUnlocks[slot][kind] == 6) {
+            if (LastUnlocks[slot][kind] == kVenuePipedream) {
                 formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                    LOCALE_getstr(textTable(), gGameData.getTrackNameId(6)));
+                    LOCALE_getstr(textTable(), gGameData.getTrackNameId(kVenuePipedream)));
                 LinePictures[NumLines] = PICTURE_SHOWOFF_COURSE;
                 NumLines++;
-            } else if (LastUnlocks[slot][kind] == 7) {
+            } else if (LastUnlocks[slot][kind] == kVenueUntracked) {
                 formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind],
-                    LOCALE_getstr(textTable(), gGameData.getTrackNameId(7)));
-                LinePictures[NumLines] = -1;
+                    LOCALE_getstr(textTable(), gGameData.getTrackNameId(kVenueUntracked)));
+                LinePictures[NumLines] = -1; // no picture
                 NumLines++;
             }
         } else if (kind == PRIZE_KIND_SHOWOFF_COURSE || kind == PRIZE_KIND_SSX_COURSE) {
@@ -4546,7 +4527,7 @@ void cHiScoreRecordOverlay::renderBack()
     char text[2];
     text[0] = gNameEntryCharacters[CursorRow][CursorColumn];
     text[1] = 0;
-    MenuFont->textExtent(text, 0, 1.0f);
+    MenuFont->textExtent(text, 0, 1.0f); // the original doesn't use the width
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (BlinkOn) {
         gShapeRenderer.scaleAlpha(TextAlpha * 0.5f);
@@ -4561,6 +4542,7 @@ void cHiScoreRecordOverlay::renderBack()
         gShapeRenderer.scaleAlpha(0.3f);
         gShapeRenderer.drawRect(213.0f, 287.0f, 200.0f, 25.0f);
     } else {
+        // The original measures the name with a full stop behind it and doesn't use the width.
         int length = libc__strlen(Name);
         Name[length] = '.';
         Name[length + 1] = 0;
@@ -4883,22 +4865,25 @@ void cSaveOverlay::drawSaving()
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawBackdrop(290.0f, 0xE);
+    // the empty bar, in the middle of the screen
     float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.8f;
     float top = 240.0f - height * 0.5f;
     graphics->SetDrawLayer(0xF);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     float bottom = top + height;
     float left = 104.0f;
-    float step = 412.0f / 15.0f;
+    float step = 412.0f / 15.0f; // the bar has 15 parts
     drawBox(BOX_FILLING, left, top, 412.0f, height);
     graphics->SetDrawLayer(0x10);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    // the lines between its parts
     float x = left + step;
     for (int i = 0; i < 14; i++, x += step) {
         gShapeRenderer.drawLine(x, top + 0.5f, x, bottom - 1.0f);
     }
     graphics->SetDrawLayer(0x11);
+    // the part that is done, and the frame around the bar
     if (mProgress > 0.0f) {
         float filled = step * 14.0f * mProgress + step; // named: the match needs it
         gShapeRenderer.setColour(0.8f, 0.0f, 0.9f, 0.0f);
@@ -4910,6 +4895,7 @@ void cSaveOverlay::drawSaving()
     cFont* font = cAppMan::TheAppMan->MenuFont;
     unsigned short message[0x100];
     cTextBlock text;
+    // the message above it
     formatText(message, appText(kOvSaveSaving), mActiveTitleString);
     float width = font->textExtent(message, 0, 1.0f);
     if (width < 200.0f) {
@@ -5378,11 +5364,7 @@ void cPointDistributionOverlay::updateOverlay()
             }
         } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
-            TitleText = kOVSaveSettings;
-            ManagerGainState();
-            writeSetSize(sizeof(tGameOptions));
-            writeSetFileType(1);
-            ManagerStart();
+            START_SAVING_SETTINGS();
         }
     } else {
         int buttons = getPressed(-1);
@@ -5687,11 +5669,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             SaveState = SAVE_NONE;
         } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
-            TitleText = kOVSaveSettings;
-            ManagerGainState();
-            writeSetSize(sizeof(tGameOptions));
-            writeSetFileType(1);
-            ManagerStart();
+            START_SAVING_SETTINGS();
         } else {
             leave = 1;
         }
@@ -5915,11 +5893,7 @@ void cSelectNextEventOverlay::updateOverlay()
             SaveState = SAVE_NONE;
         } else if (result == ANSWER_ACCEPT && SaveState == SAVE_ASKED) {
             SaveState = SAVE_RUNNING;
-            TitleText = kOVSaveSettings;
-            ManagerGainState();
-            writeSetSize(sizeof(tGameOptions));
-            writeSetFileType(1);
-            ManagerStart();
+            START_SAVING_SETTINGS();
         } else {
             leave = 1;
         }
@@ -6010,6 +5984,7 @@ void cSelectNextEventOverlay::updateOverlay()
         }
     }
 }
+#undef START_SAVING_SETTINGS
 #endif
 
 INCLUDE_ASM("ui/overlayman", renderFront__23cSelectNextEventOverlay);

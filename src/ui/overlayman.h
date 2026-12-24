@@ -50,10 +50,7 @@ enum tOverlayId {
     kNumOverlays = 19,
 };
 
-// Keeps 19 overlays (the retail constructor, 0x700 bytes, makes them in this order: the HUD, ..., the
-// countdown at 4, the pop-finish at 7, the pop-async-load at 8, the lesson at 10, the black fade at 12, the
-// lesson controller at 14, ...).
-// The game holds it at 0x38 of the object the application keeps at 0x730. Size 0x5C.
+// Makes and keeps the overlays. Size 0x5C.
 class cOverlayMan : public cBxObjNode {
 public:
     cOverlayMan(int bucket);
