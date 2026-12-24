@@ -24,7 +24,7 @@ enum tAIState {
 // The part of cAI that the replay saves (RTTI name).
 class cAIState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ float Unknown08;
+    /* 0x08 */ float EventTimer; // descriptive name: seconds since the start, or in showoff those left; ticks below 0 before the start
     /* 0x0C */ int Tick;
     /* 0x10 */ tAIState CurrentAIState;
     /* 0x14 */ tAIState PreviousAIState; // the state whose handler was last entered

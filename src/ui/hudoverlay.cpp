@@ -318,7 +318,7 @@ cHUDOverlay::cHUDOverlay()
         position = next;
     }
     findTrackMarkers();
-    LastTime = cAppMan::TheAppMan->Game->AI->Unknown08;
+    LastTime = cAppMan::TheAppMan->Game->AI->EventTimer;
     gHUDLayouts[0].Entries[0] = (tHUDEntry){320.0f, 240.0f, 0x60, 1.0f, 1.0f};
     gHUDLayouts[0].Entries[HUD_AT_PLACE] = (tHUDEntry){66.0f, 27.0f, 0x8, 1.9f, 2.0f};
     gHUDLayouts[0].Entries[HUD_AT_PLACE_SUFFIX] = (tHUDEntry){71.0f, 30.0f, 0x0, 0.7f, 1.0f};
@@ -728,7 +728,7 @@ void cHUDOverlay::updateOverlay()
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff: {
         int last = EA::Math::floatToInt(LastTime);
-        int time = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->Unknown08);
+        int time = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->EventTimer);
         if (time >= 1 && time <= 10 && time == last - 1) {
             int i = 0;
             do {
@@ -746,7 +746,7 @@ void cHUDOverlay::updateOverlay()
         break;
     }
     }
-    LastTime = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->Unknown08);
+    LastTime = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->EventTimer);
     for (int i = 0; i < 4; i++) {
         cBoarder* boarder = (&cAppMan::TheAppMan->Game->Views[i])->Boarder;
         if (boarder) {
@@ -1478,7 +1478,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     }
     if (ShownParts & HUD_LAST_SECONDS) {
         if (!boarder->hasFinishedWaiting() && boarder->FinishTime < 0) {
-            float time = cAppMan::TheAppMan->Game->AI->Unknown08;
+            float time = cAppMan::TheAppMan->Game->AI->EventTimer;
             if (time < 11.0f && time > 1.0f) {
                 const tHUDEntry& entry = *getEntry(HUD_AT_LAST_SECONDS);
                 int seconds = EA::Math::floatToInt(time);

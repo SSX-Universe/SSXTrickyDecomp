@@ -1380,7 +1380,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__18cLoadLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cLoadLessonHandler::OnGainState(cAI& ai)
 {
-    ai.Unknown4F8 = 1;
+    ai.IsLoading = 1;
 }
 #endif
 
@@ -1389,7 +1389,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLoadLessonHandlerR3cAI);
 void cLoadLessonHandler::OnUpdate(cAI& ai)
 {
     ai.updateModelLoad();
-    if (!ai.Unknown4F8) {
+    if (!ai.IsLoading) {
         cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
         cAppMan::TheAppMan->Game->LessonMan->setNextState(kLessonStateIntro);
         ai.forceAIState(AIS_PreLesson);
@@ -1423,7 +1423,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnUpdate(cAI& ai)
 {
-    ai.Unknown08 += 1.0f / 60.0f;
+    ai.EventTimer += 1.0f / 60.0f;
 }
 #endif
 

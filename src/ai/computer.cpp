@@ -152,7 +152,7 @@ INCLUDE_ASM("ai/computer", getGateCmd__9cComputerP14tComputerInput);
 // Leans one way before the start, the other for the second half of the countdown, then away from the last side.
 void cComputer::getGateCmd(tComputerInput* input)
 {
-    float left = -cAppMan::TheAppMan->Game->AI->Unknown08;
+    float left = -cAppMan::TheAppMan->Game->AI->EventTimer;
     if (left < (mAccuracy == 1.0f ? 30.0f : mAccuracy / 3.2585914f * 30.0f)) {
         input->Rail.Unknown0 = 31;
         return;

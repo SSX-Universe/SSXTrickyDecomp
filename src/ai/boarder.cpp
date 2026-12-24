@@ -1964,7 +1964,7 @@ INCLUDE_ASM("ai/boarder", doFinishEvent__8cBoarder);
 void cBoarder::doFinishEvent()
 {
     if (FinishTime < 0) {
-        FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
+        FinishTime = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
         if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
             FinishTime == 0) {
             RiderMetrix.ScoreIsZero = 1;
@@ -2092,7 +2092,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         }
         float value = amount;
         RiderMetrix.evCheckpoint(1, value);
-        cAppMan::TheAppMan->Game->AI->Unknown08 += value;
+        cAppMan::TheAppMan->Game->AI->EventTimer += value;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
         RiderMetrix.evCheckpoint(0, points);
@@ -2107,7 +2107,7 @@ void cBoarder::flagEventTimeBonus(float value)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         RiderMetrix.addTimeBonus(value);
-        cAppMan::TheAppMan->Game->AI->Unknown08 += value;
+        cAppMan::TheAppMan->Game->AI->EventTimer += value;
     }
     gpBXAudio->PlayTimeBonusSound(value);
 }
@@ -2187,7 +2187,7 @@ int cBoarder::getRaceTime()
 {
     int value = FinishTime;
     if (value < 0) {
-        value = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
+        value = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
     }
     if (value < 0) {
         return 0;
