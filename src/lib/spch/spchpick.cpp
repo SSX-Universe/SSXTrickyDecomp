@@ -36,13 +36,13 @@ extern int multiple[8];
 // Descriptive name.
 extern ChoiceState gChosenKey;
 
-inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
+inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int sample)
 {
     int result = 0;
 
     if (q->used < SPCH_MAXPICKS) {
         result = 1;
-        q->picks[q->used] = value;
+        q->picks[q->used] = sample;
         q->used++;
     }
     return result;
@@ -93,12 +93,12 @@ int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* v
             ok = 0;
             if (id < 32) {
                 unsigned int bit = 1 << id;
-                unsigned int value = phrase->parms[i];
+                unsigned int parm = phrase->parms[i];
 
                 if (bit & phrase->mask[i]) {
-                    if (value == PHRASEPARM_ANY || value == PHRASEPARM_POSTED || value == PHRASEPARM_POST) {
+                    if (parm == PHRASEPARM_ANY || parm == PHRASEPARM_POSTED || parm == PHRASEPARM_POST) {
                         ok = 1;
-                    } else if (bit & values[value]) {
+                    } else if (bit & values[parm]) {
                         ok = 1;
                     }
                 }
@@ -645,8 +645,8 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
                 int picked = static_cast<unsigned short>(gChosenKey.entries[i + first].sample);
 
                 if (iSPCH_GetSampleSizeData(gVoxBanks[gChosenKey.entries[i + first].bank], picked, &sample)) {
-                    long value = 1 << sample.ids[j];
-                    gCallbacks.setRule(key, id, static_cast<int>(value), datId);
+                    long bit = 1 << sample.ids[j];
+                    gCallbacks.setRule(key, id, static_cast<int>(bit), datId);
                 }
             }
         }

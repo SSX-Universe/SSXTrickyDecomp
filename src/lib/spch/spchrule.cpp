@@ -59,7 +59,7 @@ int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_RuleSet);
 #ifdef SKIP_ASM
 // Reports the values of the rules the chosen sentence uses.
-void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
+void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
 {
     int datId;
     int n;
@@ -72,7 +72,7 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
     }
     iSPCH_GetDatID(key, &datId);
     n = rec->numrules;
-    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[which] * 4);
+    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[sentenceIndex] * 4);
     rules = eventRules(rec);
     for (i = 0; i < n; i++) {
         RuleValues rule;

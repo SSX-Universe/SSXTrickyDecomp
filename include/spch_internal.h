@@ -89,7 +89,7 @@ int iSPCH_ChooseEventSearch(FollowList* follow, int channel);
 int iSPCH_ChooseEvent(int channel);
 void iSPCH_ClearOldEvents(int index);
 int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id);
-void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args);
+void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args);
 int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char* missed);
 int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* values);
 int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample);
