@@ -543,23 +543,23 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                         const tPatchRef* patches = node->Patches;
                         for (int j = 0; j < node->NumPatchesInside; j++, patches++) {
                             const tPatchRecord* patch = patches->Pointer;
-                            if ((patch->m_iFlags >= 0 || !noGems) && patch->m_eSurfaceType != 0x11 &&
+                            if ((patch->m_iFlags >= 0 || !noGems) && patch->m_eSurfaceType != 17 &&
                                 test->IsInBox(patch->m_fvMin, patch->m_fvMax)) {
                                 gCourseData.getFwdDiff(patch, &diff);
                                 if (test->IsPatchInt(patch, diff, point, normal, t, hint)) {
                                     if (hint) {
-                                        hint->Unknown10 = getGroupIndex(table, x, y);
-                                        hint->Unknown12 = i;
-                                        hint->Unknown14 = j;
+                                        hint->GroupIndex = getGroupIndex(table, x, y);
+                                        hint->INodeIndex = i;
+                                        hint->PatchIndex = j;
                                     }
                                     if (EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal) &&
-                                        !test->func_0025D7A8(normal, t)) {
+                                        !test->IsIgnored(normal, t)) {
                                         info->Ipos = point;
                                         info->Inorm = normal;
                                         info->Inst = 0;
                                         info->Stype = patch->m_eSurfaceType;
                                         info->SphTree = 0;
-                                        info->HitType = tUnknown2E0_0;
+                                        info->HitType = kHit_Surface;
                                         if (ideal < 0.0f) {
                                             return t;
                                         }
@@ -571,11 +571,11 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                         tInstanceRecord** models = node->Models;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = models[j];
-                            if (inst->UnknownEC->SurfaceType != eST_Undefined && (inst->m_iFlags & 0x20) &&
+                            if (inst->UnknownEC->SurfaceType != eST_Undefined && (inst->m_iFlags & INST_CAN_BE_HIT) &&
                                 test->IsInBox(inst->m_fvMin, inst->m_fvMax)) {
                                 float t = instanceIntersect(table, test, &hit, inst);
                                 if (t >= 0.0f && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal) &&
-                                    !test->func_0025D7A8(hit.Inorm, t)) {
+                                    !test->IsIgnored(hit.Inorm, t)) {
                                     *info = hit;
                                     if (ideal < 0.0f) {
                                         return t;
@@ -618,7 +618,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                                             node->NumModelsInside;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = node->Models[j];
-                            if ((inst->m_iFlags & 0x20) && inst->UnknownEC->SurfaceType == eST_Undefined) {
+                            if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->UnknownEC->SurfaceType == eST_Undefined) {
                                 if (inst->m_pActiveNode && inst->m_pActiveNode->func_0017DD78()) {
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
@@ -732,14 +732,14 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
                 info->Inorm = world * normal;
                 if (inst->UnknownEC->SurfaceType != eST_Undefined) {
                     if (mesh->Unknown10) {
-                        info->HitType = tUnknown2E0_2;
+                        info->HitType = kHit_AnimatedSurface;
                     } else {
-                        info->HitType = tUnknown2E0_0;
+                        info->HitType = kHit_Surface;
                     }
                     info->Stype = inst->UnknownEC->SurfaceType;
                     info->Inst = inst;
                 } else {
-                    info->HitType = tUnknown2E0_1;
+                    info->HitType = kHit_Object;
                     info->Stype = eST_Undefined;
                     info->Inst = inst;
                 }
@@ -764,7 +764,7 @@ bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* in
     if (terrainIntersect(&gCourseData, test, info, 0) > 0.0f) {
         return true;
     }
-    if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & 0x80) &&
+    if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & INST_SOLID) &&
         info->Inst->UnknownEC->Unknown00 != 0.0f) {
         return true;
     }

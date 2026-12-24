@@ -583,6 +583,8 @@ tScriptData* getWScriptScript(cCourseData* table, int script)
 
 INCLUDE_ASM("world/coursedata", activateGroup__FP13cCourseRefManPv);
 #ifdef SKIP_ASM
+// man is the first member of the course data (cCourseData::Resolver, cCourseResolve_Common::RefMan), so its address is the
+// course data's too: the casts to cCourseData below rely on that.
 void activateGroup(cCourseRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);

@@ -121,11 +121,11 @@ void cWipeOutMotion::resolve()
     }
     bool grounded = findGround();
     HitType = info.HitType;
-    if (info.HitType != tUnknown2E0_3) {
+    if (info.HitType != kHit_None) {
         if (!grounded || info.Inorm.Vector.Z > GroundNormal.Vector.Z) {
             GroundNormal = info.Inorm;
         }
-        if (info.HitType == tUnknown2E0_0 || info.HitType == tUnknown2E0_2) {
+        if (info.HitType == kHit_Surface || info.HitType == kHit_AnimatedSurface) {
             SurfaceType = info.Stype;
         } else {
             SurfaceType = 10;
@@ -174,7 +174,7 @@ void cWipeOutMotion::resolve()
         } else if (!grounded) {
             Unknown10 = 0.0f;
         } else {
-            HitType = tUnknown2E0_0;
+            HitType = kHit_Surface;
             Unknown10 += time;
         }
         Unknown08 += time;
@@ -316,7 +316,7 @@ extern int kLyingSphereMask; // the spheres to test while he lies
 void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
 {
     Unknown470.setSphMask(kLyingSphereMask);
-    result->HitType = tUnknown2E0_3;
+    result->HitType = kHit_None;
     tIntersectInfo info;
     cWorldBoarder world(&Unknown470, false);
     float depth = terrainIntersect(&gCourseData, &world, &info, 0);
@@ -340,7 +340,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             *result = info;
         }
         t4Vector normal = info.Inorm;
-        world.setUnknown2E0(normal);
+        world.setIgnoredNormal(normal);
         depth = terrainIntersect(&gCourseData, &world, &info, 0);
         if (depth > 0.0f) {
             float along = info.Inorm * normal;
@@ -366,12 +366,12 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             }
         }
     }
-    world.setUnknown2F0(1);
+    world.setFrontOnly(true);
     depth = staticObjectIntersect(&gCourseData, &world, &info);
     if (depth > 0.0f) {
         info.Inorm = !(info.Inorm - info.Inorm * GroundNormal * GroundNormal);
         tInstanceRecord* inst = info.Inst;
-        if (inst->m_iFlags & 0x80) {
+        if (inst->m_iFlags & INST_SOLID) {
             t4Vector push = depth * info.Inorm;
             Body.func_00110830(push);
             Unknown470.ApplyOffset(push);
@@ -384,7 +384,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             collide.Vel = ~Body.Vel;
             onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(static_cast<cBoarder*>(this)),
                           reinterpret_cast<const tScriptPose*>(&collide), reinterpret_cast<const tScriptPose*>(&info));
-            if (inst->m_iFlags & 0x80) {
+            if (inst->m_iFlags & INST_SOLID) {
                 addNormalDivergence(info.Inorm);
                 Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
             }
@@ -645,7 +645,7 @@ bool cWipeOutMotion::findGround()
         GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
         SlipDir = !(Up - Up * GroundNormal * GroundNormal);
         Unknown2B0 = Up;
-        HitType = tUnknown2E0_3;
+        HitType = kHit_None;
         return false;
     } else {
         SurfaceType = info.Stype;

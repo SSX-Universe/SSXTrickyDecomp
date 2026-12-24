@@ -35,6 +35,12 @@ struct tModelRecord {
     /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
 };
 
+// Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is played.
+enum tInstanceFlags {
+    INST_CAN_BE_HIT = 0x20, // the intersection tests skip an instance without it
+    INST_SOLID = 0x80,      // it pushes back a rider who hits it
+};
+
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
 // larger and laid out differently).
 struct tInstanceRecord {
