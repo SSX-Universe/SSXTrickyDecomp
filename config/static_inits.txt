@@ -16,7 +16,7 @@ _Unknown/tu_0016E870 func_0016E870
 _Unknown/tu_001790B8 func_001790B8
 _Unknown/tu_00179138 func_00179138
 _Unknown/tu_001791B8 func_001791B8
-_Unknown/tu_00235F48 func_00235F48
+intersect/rider_init func_00235F48
 _Unknown/tu_0010AFE8 func_0010AFE8
-_Unknown/tu_0022A3C8 func_0022A3C8__Fv
+sound/icepick/icepick_init func_0022A3C8__Fv
 _Unknown/tu_001D9BA8 _GLOBAL_$I$D_003D0EF0

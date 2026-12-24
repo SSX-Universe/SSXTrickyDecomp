@@ -1,7 +1,7 @@
 # Stage B (doc/data_sections.md): units whose matching-build object is their compiled C++ (the -DSKIP_ASM compile,
 # what obj/current holds) instead of the INCLUDE_ASM object. One unit per line, the src path without the extension.
 # Add a unit only when the full link still ends with `out/SLUS_203.26: OK`.
-_Unknown/tu_0022E6A8
+sound/speechevents
 _Unknown/tu_0016B9A0
 util/huffwrite
 _Unknown/tu_0017CC48
@@ -12,19 +12,19 @@ _Unknown/tu_001C08A8
 render/bxps2ds
 render/fogman
 util/courseresolve
-_Unknown/tu_0025EC60
+world/coursedata
 camera/camcontrol
-_Unknown/tu_002401A0
-_Unknown/tu_00250428
+bx/random
+bx/math3d
 _Unknown/tu_001F1520
 _Unknown/tu_00161720
-_Unknown/unk_002FB528
+libc/mlock
 bx/core/hashname
 _Unknown/tu_00203E88
 _Unknown/tu_0020C538
 sound/speechsys
-_Unknown/tu_0022E4E0
-_Unknown/tu_002714C0
+sound/speechevents_fe
+fe/flagindex
 _Unknown/unk_00106DC0
 _Unknown/unk_001790B0
 bx/core/logprint
@@ -45,7 +45,7 @@ realcore/system/cmn/mutex2
 realcore/system/cmn/systask
 shape/cmn/unpackf
 gamesock/checksum
-_Unknown/tu_002E3FE0
+snd/mix/sfhpffir8
 realcore/file/cmn/loadpack
 realcore/system/cmn/realexit
 snd/cmn/salloc
@@ -61,7 +61,7 @@ snd/cmn/ssysserv
 snd/mix/sfclip
 snd/mix/supf
 snd/mix/supmutlf
-_Unknown/tu_002C34D8
+realcore/codec/cmn/btreedecode
 _Unknown/tu_002D0A80
 _Unknown/tu_002D2DB0
 _Unknown/tu_002E39D0
@@ -82,7 +82,7 @@ snd/mix/sinitut
 snd/mix/suplf
 snd/mix/supmutf
 snd/mix/suppf
-_Unknown/tu_002E12A0
+snd/mix/smixlowp
 mem/memblock
 mem/memfree
 realcore/codec/cmn/refdecode
@@ -150,7 +150,7 @@ intersect/riderspheretree
 sound/fileparser
 sound/soundsys
 _Unknown/tu_001820B0
-_Unknown/tu_00238AF0
+intersect/spheretreebufcache
 _Unknown/tu_0010AFE8
 _Unknown/tu_0016E870
 _Unknown/tu_001790B8
@@ -163,8 +163,8 @@ _Unknown/tu_00196CB8
 _Unknown/tu_00196D88
 _Unknown/tu_00196E58
 _Unknown/tu_001D9BA8
-_Unknown/tu_0022A3C8
-_Unknown/tu_00235F48
+sound/icepick/icepick_init
+intersect/rider_init
 ai/aggressionmanager
 path/aipath
 lib/spch/spchpick
@@ -179,9 +179,9 @@ snd/mix/smixptch
 snd/cmn/srender
 realcore/std/cmn/ustrspf
 _Unknown/tu_002E4510
-_Unknown/tu_002C3730
+realcore/codec/cmn/huffdecode
 snd/mix/smixer
-_Unknown/tu_002D65F0
+snd/cmn/satospkr
 _Unknown/tu_001FF6F0
 sound/sndplayopts
 sound/monitor
@@ -189,14 +189,14 @@ _Unknown/tu_0019C788
 _Unknown/tu_00203E98
 bx/blockman
 intersect/treedef
-_Unknown/tu_0022E550
+sound/fespeech
 _Unknown/tu_00166840
 main/raceopening
 ai/boardersequence
 ai/boarderground
 bx/bxobjnode
 util/menu
-_Unknown/tu_002C2088
+shape/cmn/unpackstream
 realcore/file/cmn/hlafile
 realcore/codec/cmn/unpack
 realcore/file/cmn/hlsfile
@@ -204,7 +204,7 @@ realcore/file/ps2/cdvd
 realcore/file/cmn/locatbig
 realcore/file/ps2/filedev
 mem/memalloc
-_Unknown/tu_002CD798
+mem/meminit
 mem/memvalid
 realcore/system/cmn/abortmsg
 realcore/system/cmn/printstr
@@ -242,7 +242,7 @@ _Unknown/tu_0017AD10
 ai/boarderanim
 _Unknown/tu_001EA408
 main/loadscreens
-_Unknown/tu_00270328
-_Unknown/tu_00268940
-_Unknown/tu_002B51D8
+fe/fe3dsound
+fe/fe3ddialog
+fe/fe3dwlist
 object/broadphasebox

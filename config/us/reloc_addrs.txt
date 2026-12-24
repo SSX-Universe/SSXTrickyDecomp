@@ -112,7 +112,7 @@ rom:0x139E1C reloc:MIPS_HI16 symbol:_18SphereTreeBufCache$bigBufID
 rom:0x149768 reloc:MIPS_LO16 symbol:gGameData
 // setupTexts__9c1PFELoad (main/loadmodules)
 rom:0x14B2A0 reloc:MIPS_LO16 symbol:gGameData
-// splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo (_Unknown/tu_00257DC0)
+// splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo (intersect/intersect)
 rom:0x15A7BC reloc:MIPS_HI16 symbol:D_003A7838 addend:0xA8
 rom:0x15A7F8 reloc:MIPS_HI16 symbol:D_003A7838 addend:0xC0
 rom:0x15AA44 reloc:MIPS_LO16 symbol:D_003A7838 addend:0xA8
@@ -129,9 +129,9 @@ rom:0x19D188 reloc:MIPS_LO16 symbol:gGameData
 rom:0x19D1D4 reloc:MIPS_LO16 symbol:gGameData
 // iFILESYS_ExecCommand (realcore/file/ps2/filesys)
 rom:0x1CC5B8 reloc:MIPS_LO16 symbol:gFileDevice
-// _motionComp0 (_Unknown/tu_002EB630)
+// _motionComp0 (sce/libmpeg/decode)
 rom:0x1EC688 reloc:MIPS_HI16 symbol:D_0035CAEC
-// func_002EE778 (_Unknown/tu_002EB630)
+// func_002EE778 (sce/libmpeg/decode)
 rom:0x1EF7D4 reloc:MIPS_HI16 symbol:D_0035D1DC
 rom:0x1EF7D8 reloc:MIPS_HI16 symbol:D_0035CA48
 // sceLseek (unsplit)

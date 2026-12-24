@@ -5,7 +5,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
-#include "_Unknown/tu_00268940.h"
+#include "fe/fe3ddialog.h"
 #include "_Unknown/tu_0026CDC8.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"

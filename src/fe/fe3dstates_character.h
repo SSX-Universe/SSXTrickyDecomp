@@ -8,7 +8,7 @@
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
 #include "main/riderstats.h"
-#include "_Unknown/tu_002B51D8.h"
+#include "fe/fe3dwlist.h"
 #include "bx/asyncbigfile.h"
 #include "main/gamedata.h"
 #include "fe/fe3dwidgets.h"

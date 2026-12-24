@@ -20,8 +20,8 @@
 #include "fe/fe3dstates_options.h"
 #include "fe/fe3dstatemcoverlay.h"
 #include "realmem.h"
-#include "_Unknown/tu_00268940.h"
-#include "_Unknown/tu_002B51D8.h"
+#include "fe/fe3ddialog.h"
+#include "fe/fe3dwlist.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM

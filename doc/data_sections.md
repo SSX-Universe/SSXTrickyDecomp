@@ -182,7 +182,7 @@ smaller, and listed here. With the list empty the build is the same as before.
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
 - `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first
   one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
-  `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
+  `world/coursedata` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
   next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
   of its entry without it).
@@ -211,7 +211,7 @@ library units can both use it.
 3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
    addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
    A type info object used only by the rows in the unit's `.rodata` is reported as "no reference from a compiled
-   function"; its address is in retail's `.rodata` at the same place (17 of them in `_Unknown/tu_0025EC60`).
+   function"; its address is in retail's `.rodata` at the same place (17 of them in `world/coursedata`).
    `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
    the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
    an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`
@@ -228,7 +228,7 @@ library units can both use it.
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x33D810), `util/courseresolve` (0x337CE8),
-`_Unknown/tu_0025EC60` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
+`world/coursedata` (gCourseData, 0x346488) and `camera/camcontrol` (0x3366A0-0x337798). What they taught:
 - The type names at the end of `.rodata` stand in the reverse order of the classes' declarations, and the inline copies at the end of
   `.text` in the reverse order of the functions' definitions. So both show the file's include order.
 - A small function behind the static initialiser that other files have in line is an inline member of the class whose vtable the unit has.

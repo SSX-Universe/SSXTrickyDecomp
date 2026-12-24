@@ -113,7 +113,7 @@ public:
 extern cCourseData gCourseData;
 
 // The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three
-// functions of _Unknown/tu_00257DC0 have them in line.
+// functions of intersect/intersect have them in line.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
     minX = 0x7FFFFFFF;

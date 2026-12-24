@@ -139,7 +139,7 @@ public:
 };
 
 // Descriptive name: the widget's size by reference. No member of the class: retail has a copy of every inline member in
-// _Unknown/tu_002AD250 and none of this one. c2PTrackLoad's slot 7 reads the bar's height through the address of the size, which
+// fe/fe3dwidget and none of this one. c2PTrackLoad's slot 7 reads the bar's height through the address of the size, which
 // retail keeps on the stack from the constructor on: with this getter the function matches, with the member or getHeight it is
 // at 95.9%.
 inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Size; }

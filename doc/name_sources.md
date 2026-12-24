@@ -614,3 +614,42 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |
 | `tu_0015ADA8` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
 | `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
+| `tu_002401A0` | `src/bx/random` | descriptive | cRandom; SSX 3 has it in bx/bxutil, which is another unit here |
+| `tu_00238AF0` | `src/intersect/spheretreebufcache` | descriptive | SphereTreeBufCache |
+| `tu_0022A3C8` | `src/sound/icepick/icepick_init` | descriptive | stopgap: only a static initialiser |
+| `tu_00235F48` | `src/intersect/rider_init` | descriptive | stopgap: only a static initialiser; its names are the rider classes |
+| `tu_0022E6A8` | `src/sound/speechevents` | descriptive | about 90 generated speech event functions of the race |
+| `tu_002307F0` | `src/sound/ssxSpeech` | real | SSX 3 (GetSpeakerBit, GetRiderSpeakerBit, PositionChangeSpeech, PlayBumpSpeech, PurgeSpeechIfPlaying are in it) |
+| `tu_00250428` | `src/bx/math3d` | real | SSX 3 (same functions, same order) |
+| `tu_00251390` | `src/object/spline3d` | real | SSX 3 (exactly the same order) |
+| `tu_0025EC60` | `src/world/coursedata` | descriptive | cCourseData, cPatchGroupList, tSphereTreeList; SSX 3 world/world |
+| `tu_00268940` | `src/fe/fe3ddialog` | descriptive | cFE3DDialog |
+| `tu_0026FE50` | `src/fe/fe3dscenelist` | descriptive | list operators over cFE3DScene |
+| `tu_00270328` | `src/fe/fe3dsound` | descriptive | cFE3DSound; fe/fe3dsound.h exists |
+| `tu_002AB860` | `src/fe/fe3dstatevideo` | descriptive | cFE3DStateVideo |
+| `tu_002AD250` | `src/fe/fe3dwidget` | descriptive | base widget |
+| `tu_002B51D8` | `src/fe/fe3dwlist` | descriptive | list widget |
+| `tu_002CD798` | `src/mem/meminit` | real | SSX 3 (MEM_initadr) |
+| `tu_002D65F0` | `src/snd/cmn/satospkr` | real | SSX 3 (same order: helper, SNDI_precalcaztospkrvol, SNDI_aztospkrvol) |
+| `tu_0022E550` | `src/sound/fespeech` | descriptive | cBXAudio::SayFrontEndLine |
+| `tu_002BECA0` | `src/lib/path/pathfinder` | descriptive | EA PathFinder |
+| `tu_002C2088` | `src/shape/cmn/unpackstream` | descriptive | UnpackStreamingShape, Tricky only |
+| `tu_002C34D8` | `src/realcore/codec/cmn/btreedecode` | descriptive | recursive pair decoder for the 0x47FB format |
+| `tu_002C3730` | `src/realcore/codec/cmn/huffdecode` | descriptive | HUFF_decompress; util/huffread already exists |
+| `tu_002DECAC` | `src/snd/ps2/smemcpy` | descriptive | SNDI_memcpy, hand-written |
+| `tu_002E12A0` | `src/snd/mix/smixlowp` | real | SSX 3 (MIX_setlowpass) |
+| `tu_002E3FE0` | `src/snd/mix/sfhpffir8` | real | SSX 3 (SFILTER_hpfFIR8, SFILTER_modifyHPFFIR8) |
+| `tu_002E4CA0` | `src/snd/mix/sfxrevc` | real | SSX 3 (MIX_initreverb, MIX_restorereverb) |
+| `tu_002E5650` | `src/sce/libgraph/graph012` | descriptive | the path is a guess from SSX 3 |
+| `tu_002E62B0` | `src/sce/libdev/devvu` | descriptive | both vector units |
+| `tu_002E82F0` | `src/sce/libcdvd/cdvd001` | descriptive | library core |
+| `tu_002E9B98` | `src/sce/libcdvd/sceCdStop` | descriptive | sends drive command 7 |
+| `tu_002E9C48` | `src/sce/libcdvd/sceCdGetDiskType` | real | SSX 3 path |
+| `tu_002E9E70` | `src/sce/libmpeg/mpeg` | descriptive | sceMpegCreate and the public functions |
+| `tu_002EA570` | `src/sce/libmpeg/picture` | descriptive | runs the picture decoder |
+| `tu_002EB630` | `src/sce/libmpeg/decode` | descriptive | macroblock decoding and colour conversion |
+| `unk_002FB528` | `src/libc/mlock` | descriptive | two empty functions, probably the allocator's lock and unlock |
+| `tu_0022E4E0` | `src/sound/speechevents_fe` | descriptive | one generated speech event function |
+| `tu_00256188` | `src/render/vu0patch` | descriptive | cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open |
+| `tu_00257DC0` | `src/intersect/intersect` | descriptive | the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open |
+| `tu_002714C0` | `src/fe/flagindex` | descriptive | getFlagIndex, its only function; may belong to fe/fe3dstate |

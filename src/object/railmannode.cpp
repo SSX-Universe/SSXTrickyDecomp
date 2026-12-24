@@ -22,7 +22,7 @@
 #include "render/graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
-#include "_Unknown/tu_00257DC0.h"
+#include "intersect/intersect.h"
 #include "intersect/worldsphtree.h"
 #include "sound/bxaudio.h"
 #include "main/loadmodules.h"
