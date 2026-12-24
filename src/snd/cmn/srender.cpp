@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("snd/cmn/srender", SNDI_validrendermode__FPiP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 // Steps *index through the render modes of the sound options and returns the next one the patch can be played
 // in (its bits 0x71C and 0xE0 must agree with the patch's), 0 when there are no more.
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
@@ -16,8 +15,11 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
     for (; *index < sndgs.sso.set.numrendermodes; (*index)++) {
         int kind = sndgs.sso.set.rendermode[*index] & 0x71C;
         if (patch->rendermode & 0x71C) {
-            result = patch->rendermode & kind;
-            if (result == 0) {
+            int match = patch->rendermode & kind;
+            if (match != 0) {
+                result = match;
+            } else {
+                result = 0;
                 continue;
             }
         } else {
