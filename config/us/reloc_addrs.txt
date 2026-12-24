@@ -1,7 +1,7 @@
 // Address halves that splat leaves as plain numbers, because the `lui` and the low half are in different blocks, or
 // two luis share one low half. rom is the address minus 0xFF000. tools/rename_symbol.py renames the symbols here too.
 
-// OnUpdate__15cEndRaceHandlerR3cAI (ai/aistate)
+// OnUpdate__15cEndRaceHandlerR3cAI (ai/ai)
 rom:0x154A4 reloc:MIPS_HI16 symbol:D_00364620
 rom:0x154C4 reloc:MIPS_HI16 symbol:D_00364620
 // drawOverlay__10cLessonManP14cScreenOverlay (main/lessonman)
