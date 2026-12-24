@@ -6,8 +6,6 @@
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
-
-int stageAreaToWorld(int which, t4Vector* position, float* angle);
 #endif
 
 INCLUDE_ASM("camera/camscene", __8CamScenePCc);

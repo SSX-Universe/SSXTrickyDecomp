@@ -87,6 +87,10 @@ struct tTrickKeys {
 extern tTrickKeys gTrickKeys[12][30];
 // Descriptive name: a trick of the tutorial's trick file, to read.
 const tTrickKeys* getTrickDef(int page, int index);
+// Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
+void loadTrickDefs();
+// Descriptive name: marks the tutorial's trick file as not loaded.
+void unloadTrickDefs();
 
 void gGenTrickName(char* destBuf, const tTrickNameDef* name);
 

@@ -174,15 +174,15 @@ void cRaceHandler::func_00115100(cAI& ai)
                 }
             } else {
                 switch (gGameData.Roster.Difficulty) {
-                case 0:
+                case kDifficultyEasy:
                     finishScale = 1.0f;
                     gapScale = 0.600729f;
                     break;
-                case 1:
+                case kDifficultyMedium:
                     finishScale = 0.5f;
                     gapScale = 0.4006506f;
                     break;
-                case 2:
+                case kDifficultyHard:
                     finishScale = 0.0f;
                     gapScale = 0.3501341f;
                     break;

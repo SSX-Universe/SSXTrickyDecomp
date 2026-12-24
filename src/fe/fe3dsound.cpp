@@ -57,40 +57,40 @@ void cFE3DSound::sayCharacterName(signed char value)
 {
     switch (value) {
     case RIDER_EDDIE:
-        sayLine(21);
+        sayLine(kFELine_Eddie);
         break;
     case RIDER_KAORI:
-        sayLine(19);
+        sayLine(kFELine_Kaori);
         break;
     case RIDER_LUTHER:
-        sayLine(20);
+        sayLine(kFELine_Luther);
         break;
     case RIDER_MAC:
-        sayLine(17);
+        sayLine(kFELine_Mac);
         break;
     case RIDER_MOBY:
-        sayLine(18);
+        sayLine(kFELine_Moby);
         break;
     case RIDER_ZOE:
-        sayLine(25);
+        sayLine(kFELine_Zoe);
         break;
     case RIDER_JP:
-        sayLine(22);
+        sayLine(kFELine_JP);
         break;
     case RIDER_ELISE:
-        sayLine(24);
+        sayLine(kFELine_Elise);
         break;
     case RIDER_PSYMON:
-        sayLine(26);
+        sayLine(kFELine_Psymon);
         break;
     case RIDER_SEEIAH:
-        sayLine(27);
+        sayLine(kFELine_Seeiah);
         break;
     case RIDER_BRODI:
-        sayLine(28);
+        sayLine(kFELine_Brodi);
         break;
     case RIDER_MARISOL:
-        sayLine(23);
+        sayLine(kFELine_Marisol);
         break;
     }
 }
@@ -110,34 +110,34 @@ void cFE3DSound::sayVenueName(signed char value)
 {
     switch (value) {
     case kVenueGaribaldi:
-        sayLine(48);
+        sayLine(kFELine_Garibaldi);
         break;
     case kVenueSnowdream:
-        sayLine(49);
+        sayLine(kFELine_Snowdream);
         break;
     case kVenueElysiumAlps:
-        sayLine(50);
+        sayLine(kFELine_ElysiumAlps);
         break;
     case kVenueMesablanca:
-        sayLine(51);
+        sayLine(kFELine_Mesablanca);
         break;
     case kVenueMerquryCity:
-        sayLine(52);
+        sayLine(kFELine_MerquryCity);
         break;
     case kVenueAlohaIceJam:
-        sayLine(54);
+        sayLine(kFELine_AlohaIceJam);
         break;
     case kVenuePipedream:
-        sayLine(57);
+        sayLine(kFELine_Pipedream);
         break;
     case kVenueUntracked:
-        sayLine(56);
+        sayLine(kFELine_Untracked);
         break;
     case kVenueTokyoMegaplex:
-        sayLine(53);
+        sayLine(kFELine_TokyoMegaplex);
         break;
     case kVenueAlaska:
-        sayLine(55);
+        sayLine(kFELine_Alaska);
         break;
     }
 }
@@ -227,25 +227,25 @@ void cFE3DSound::playSound(int value)
     case 15:
         gpBXAudio->func_00212300();
         break;
-    case 17:
+    case kFESound_SoundPreset:
         gpBXAudio->PlayVolumeSample(-1);
         break;
-    case 18:
+    case kFESound_MasterVolume:
         gpBXAudio->PlayVolumeSample(0);
         break;
-    case 19:
+    case kFESound_MCSpeechVolume:
         gpBXAudio->PlayVolumeSample(2);
         break;
     case 20:
         gpBXAudio->func_00212680();
         break;
-    case 21:
+    case kFESound_CharacterSpeechVolume:
         gpBXAudio->PlayVolumeSample(3);
         break;
-    case 22:
+    case kFESound_SFXVolume:
         gpBXAudio->PlayVolumeSample(4);
         break;
-    case 23:
+    case kFESound_ArcadeSFX:
         gpBXAudio->func_00212680();
         break;
     case 24:
@@ -275,7 +275,7 @@ INCLUDE_ASM("fe/fe3dsound", func_00271460__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271460(int value)
 {
-    sayLine(-1);
+    sayLine(kFELine_None);
     if (!value) {
         gpBXAudio->func_0021C928();
     }
@@ -286,7 +286,7 @@ INCLUDE_ASM("fe/fe3dsound", playTitleTransition__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::playTitleTransition(int value)
 {
-    sayLine(-1);
+    sayLine(kFELine_None);
     if (value) {
         gpBXAudio->PlayTitleTransition();
     } else {
@@ -300,7 +300,7 @@ INCLUDE_ASM("fe/fe3dsound", playCharacterTransition__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::playCharacterTransition(int value)
 {
-    sayLine(-1);
+    sayLine(kFELine_None);
     if (value) {
         gpBXAudio->PlayCharacterTransition();
     } else {
@@ -313,7 +313,7 @@ INCLUDE_ASM("fe/fe3dsound", func_00271448__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271448(int value)
 {
-    sayLine(-1);
+    sayLine(kFELine_None);
     if (value) {
         gpBXAudio->func_0021C8A8();
         stopSpeech();
@@ -393,7 +393,7 @@ INCLUDE_ASM("fe/fe3dsound", func_00271400__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271400()
 {
-    sayLine(-1);
+    sayLine(kFELine_None);
     gpBXAudio->fadeOutSong();
     gpBXAudio->func_0021C930();
 }

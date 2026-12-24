@@ -130,7 +130,7 @@ int cStartScreen::getPressed()
     int buttons = 0;
     for (int i = 0; i < cAppMan::TheAppMan->Pads->NumPads; i++) {
         cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(i);
-        buttons |= pad->Unknown10 & ~pad->Unknown0C;
+        buttons |= pad->Buttons & ~pad->LastButtons;
     }
     return buttons;
 }

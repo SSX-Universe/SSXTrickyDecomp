@@ -35,7 +35,6 @@
 
 // The volume controls' scale factors (unnamed).
 extern float gSFXScaling;
-extern float gMusicScaling;
 extern float gCharSpchScaling;
 extern float gPASpchScaling;
 // Descriptive name: Scales the volume of the jukebox.
