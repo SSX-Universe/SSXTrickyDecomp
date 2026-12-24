@@ -43,7 +43,7 @@ void func_00262890(tFE3DUnknown70* manager);
 void func_001F9CA0(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern int D_0032DE88; // the current track number
-extern char D_003A8AF0[];
+extern const char D_003A8AF0[10];
 extern int D_0032DEA4;
 int func_001F9D28(void* application);
 class tAIUnknownTable;

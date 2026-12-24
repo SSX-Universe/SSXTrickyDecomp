@@ -121,8 +121,9 @@ from splat's empty functions and are no evidence of a file.
 | 257DC0-25C7C8 | `_Unknown/tu_00257DC0` | type info 0x257D00; per-file copy of __builtin_delete 0x257D80 end the file before it | `intersect/worldinttypes` |
 | 25D7F0-25D948 | `_Unknown/tu_0025D7F0` | type info 0x25D7B0 ends the file before it | `intersect/worldline` |
 | 25EC60-261120 | `_Unknown/tu_0025EC60` | type info 0x25EBE0; per-file inline copy 0x25EC30 end the file before it | - |
+| 261B38-265ED0 | `fe/fe3dscene` | `_Unknown/tu_00261B38`, `fe/fe3dscene` | One .data block (0x347080-0x347201): the tables that the first unit's functions read (0x3470C8, 0x347100, 0x347180) alternate with ones that only the second's read (0x3470B8, 0x347130, 0x347158, 0x3471D0, 0x3471F8-0x347200). In .rodata the constant 0x3A8AF0, which the first unit never reads, stands between the name strings of two of the tables, and the strings of the second unit's first function follow them. closeEntry (0x261E98) stands in the first unit, openEntry and the class's other functions in the second. The first unit has no static initialiser. Compiled as one file, .data has retail's bytes | the copies behind the static initialiser 0x265B10 |
 | 261120-2611B0 | `_Unknown/tu_00261120` | static initialiser 0x260EA8; type info 0x261060 (2); per-file copy of __builtin_delete 0x2610E0 end the file before it | `intersect/worldsphere` |
-| 261B38-262960 | `_Unknown/tu_00261B38` | type info 0x261AA8; per-file copy of __builtin_delete 0x261AF8 end the file before it | `fe/fe3dscene` |
+| 261B38-262960 | `fe/fe3dscene` (start) | type info 0x261AA8; per-file copy of __builtin_delete 0x261AF8 end the file before it | joined with `fe/fe3dscene`, see below |
 | 269A70-269B08 | `_Unknown/tu_00269A70` | static initialiser 0x268C38; type info 0x269A20 (13); per-file copy of __builtin_delete 0x2695C8 end the file before it | `fe/fe3danim` |
 | 26CDC8-26CF60 | `_Unknown/tu_0026CDC8` | type info 0x26CD48; per-file inline copy 0x26CD98 end the file before it | `_Unknown/tu_0026CF60` |
 | 26D1C0-26D3B8 | `_Unknown/tu_0026D1C0` | none: it starts where the unit before ends | `_Unknown/tu_0026CF60` |
