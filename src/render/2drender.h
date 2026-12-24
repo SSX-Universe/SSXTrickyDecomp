@@ -44,7 +44,8 @@ public:
     void drawRect(float x, float y, float w, float h); // filled
     void drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                   const tARGB& bottomLeft, const tARGB& bottomRight);
-    void drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
+    void drawTexturedRect(float x, float y, float w, float h, float top, float left, float right,
+                                 float bottom);
     // With a colour for each corner.
     void drawTexturedRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                           const tARGB& bottomLeft, const tARGB& bottomRight, float top, float left, float right, float bottom);
