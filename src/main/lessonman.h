@@ -19,7 +19,7 @@ struct tLessonControls {
     /* 0x148 */ cInput::tAxis Axes[kISAxis_Num];
 };
 
-union tComputerInput;
+union tControlCmd;
 
 // Descriptive name: one frame of a recorded trick.
 struct tLessonFrame {
@@ -219,7 +219,7 @@ public:
     // Descriptive name: gives the pad the pose of the current trick and keeps the player's own state.
     void showPose();
     // Descriptive name: goes to the next step of the trick's input while the game shows or performs it.
-    void stepTrickInput(tComputerInput* input);
+    void stepTrickInput(tControlCmd* cmd);
     // Descriptive name: gives the pad the player's own state back.
     void restorePad();
     // Descriptive name: asks for a state at the next update.

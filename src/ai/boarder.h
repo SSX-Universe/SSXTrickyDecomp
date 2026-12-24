@@ -17,7 +17,7 @@
 
 class cBoarderHandler;
 class cBxCamera;
-union tComputerInput;
+union tControlCmd;
 struct tCollideInfo;
 
 // Descriptive name: the corners of the board in the world: two at the tip, two at the tail.
@@ -232,7 +232,7 @@ public:
     void savePrevGridCell() { PrevGridCell = GridCell; }
     // Descriptive name: forgets the grid cell of the tick before.
     void clearPrevGridCell() { PrevGridCell = -1; }
-    virtual void getControlCmd(tComputerInput*) {}
+    virtual void getControlCmd(tControlCmd*) {}
     int getDriver() { return Driver; }
     int func_00122E40() { return BoardKind; }
     // A test of the member itself for two states becomes a range test, which retail doesn't have.
@@ -290,7 +290,7 @@ public:
     // Descriptive name: moves the board to the side the rider leans to, and follows the ground's normal.
     void updateLeanOffset();
     // Descriptive name: puts the rider back on his path, near the others when he is far behind.
-    void resetToPath(float time);
+    void resetToPath(float height);
     // Descriptive name: the turn that makes the rider stand on the predicted landing and look along his way.
     void getAirTurn(t4Vector& axis, float& angle);
     bool doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse);
@@ -448,10 +448,10 @@ public:
     // Descriptive name: drops the model, and the animations if asked.
     void dropModel(int flag);
     // Descriptive name: starts to put the rider back at a distance of the course.
-    void startReset(float first, float second);
+    void startReset(float ahead, float height);
     // Descriptive name: sends the rider into the reset control and the static motion, with the three values the reset
     // uses.
-    void startReset(float first, float second, int third);
+    void startReset(float ahead, float height, int third);
     void updateAIPath();
     void updateTrackPath();
     void checkTrackPathSwitch(int leave);

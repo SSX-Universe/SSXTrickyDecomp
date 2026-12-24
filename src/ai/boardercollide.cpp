@@ -290,8 +290,7 @@ void cBoarder::checkObjectCollisions()
             hit.Direct = !Velocity;
             hit.Reflect = info.Inorm;
             hit.Vel = speed;
-            onInstanceCollide(inst, this, &hit,
-                          &info);
+            onInstanceCollide(inst, this, &hit, &info);
             if (inst->m_iFlags & INST_SOLID) {
                 doObjectCollision(inst, hit, info, depth);
             }
@@ -348,9 +347,7 @@ void cBoarder::checkObjectCollisions()
                     hit.Direct = !Velocity;
                     hit.Reflect = info.Inorm;
                     hit.Vel = hit.Reflect * Velocity;
-                    onInstanceCollide(inst, this,
-                                  &hit,
-                                  &info);
+                    onInstanceCollide(inst, this, &hit, &info);
                     if (inst->m_iFlags & INST_SOLID) {
                         doObjectCollision(inst, hit, info, depth);
                         gpBXAudio->CollisionSound(this, inst);

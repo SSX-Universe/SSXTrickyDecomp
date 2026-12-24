@@ -966,7 +966,7 @@ void cBXAudio::InGameLoad()
     }
     char track[0x40];
     libc__strcpy_newlib_(track,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     int i;
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
@@ -1833,7 +1833,7 @@ void cBXAudio::StartAmbience(int flag)
     int i;
     char trackName[0x40];
     libc__strcpy_newlib_(trackName,
-        getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Game->CourseIndex));
+        getModelEntryName(&cAppMan::TheAppMan->ModelNames, cAppMan::TheAppMan->Game->CourseIndex));
     for (i = 0; trackName[i]; i++) {
         trackName[i] = toLower(trackName[i]);
     }
@@ -2396,7 +2396,7 @@ void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
     cWipeOutMotion* wipeout = static_cast<cWipeOutMotion*>(Inst->mPtr);
     if (wipeout->mWipeoutSlideHandle < 0) {
         Inst->Reset();
-    } else if (wipeout->Unknown08 > 0.1f) {
+    } else if (wipeout->InAirSec > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
         Inst->mBaseVol = wipeout->WipeoutSlideVol;

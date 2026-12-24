@@ -17,20 +17,20 @@ INCLUDE_ASM("ai/control/railslidecontrol", gainFocus__17cRailSlideControli);
 void cRailSlideControl::gainFocus(int previous)
 {
     RailTurn = kRailTurn_None;
-    Unknown0C = 0;
+    TurnedAngle = 0;
     RiderMetrix.evSpin(0);
     moveBrake(0.0f);
-    Unknown10 = 0;
+    IsJumpHeld = 0;
     AirCycle.RateSlide(0.0f, 3.3333333f);
     RiderAnim.blendOutAll();
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
-        if (RailslideMode == 2) {
+        if (RailslideMode == kRSM_Fakie) {
             RailslideMode = kRSM_Riding;
-        } else if (RailslideMode == 1) {
+        } else if (RailslideMode == kRSM_Riding) {
             RailslideMode = kRSM_Fakie;
         }
     }
-    if (RailslideMode == 4) {
+    if (RailslideMode == kRSM_BS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
@@ -53,7 +53,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.setHeadingOffset(1.5707964f);
         }
         RiderAnim.play(kAID_RS_BSANTIC, 0, PLAY_FROM_START);
-    } else if (RailslideMode == 3) {
+    } else if (RailslideMode == kRSM_FS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
@@ -76,7 +76,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.setHeadingOffset(-1.5707964f);
         }
         RiderAnim.play(kAID_RS_FSANTIC, 0, PLAY_FROM_START);
-    } else if (RailslideMode == 2) {
+    } else if (RailslideMode == kRSM_Fakie) {
         if (BoardKind == kBoard_Alpine) {
             if (Entry->IsGoofy) {
                 if (IsRidingFakie) {
@@ -119,16 +119,16 @@ INCLUDE_ASM("ai/control/railslidecontrol", update__17cRailSlideControlRC11tContr
 #ifdef SKIP_ASM
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
-    setupBoostWarp(cmd.CruiseCmd.Unknown4, false);
-    float turn = cmd.CruiseCmd.getUnknown5();
-    if (Unknown10) {
-        Unknown10 = cmd.CruiseCmd.Unknown1 || cmd.CruiseCmd.Unknown2;
-    } else if (cmd.CruiseCmd.Unknown1) {
-        Unknown10 = 1;
+    setupBoostWarp(cmd.RailslideCmd.BoostHeld, false);
+    float turn = cmd.RailslideCmd.getRailBalance();
+    if (IsJumpHeld) {
+        IsJumpHeld = cmd.RailslideCmd.JumpPressed || cmd.RailslideCmd.JumpHeld;
+    } else if (cmd.RailslideCmd.JumpPressed) {
+        IsJumpHeld = 1;
     }
     if (RailTurn == kRailTurn_None) {
-        if (cmd.CruiseCmd.Unknown3 || cmd.CruiseCmd.getUnknown17() != 0.0f) {
-            float value = cmd.CruiseCmd.getUnknown17();
+        if (cmd.RailslideCmd.SpinMode || cmd.RailslideCmd.getRailSpin() != 0.0f) {
+            float value = cmd.RailslideCmd.getRailSpin();
             if (value != 0.0f) {
                 turn = value;
             }
@@ -138,15 +138,15 @@ void cRailSlideControl::update(const tControlCmd& cmd)
             }
         } else {
             setupRailBalance(turn);
-            moveCrouch(cmd.CruiseCmd.getUnknown11());
-            if (Unknown10) {
+            moveCrouch(cmd.RailslideCmd.getCruiseCrouch());
+            if (IsJumpHeld) {
                 setControlState(CS_Prewind);
             }
         }
     } else if (RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
         updateTurn();
     }
-    if (cmd.CruiseCmd.Reset) {
+    if (cmd.RailslideCmd.Reset) {
         resetToPath(101.46069f);
     }
 }
@@ -202,15 +202,15 @@ void cRailSlideControl::updateTurn()
 
 INCLUDE_ASM("ai/control/railslidecontrol", turnOnRail__17cRailSlideControli);
 #ifdef SKIP_ASM
-void cRailSlideControl::turnOnRail(int arg)
+void cRailSlideControl::turnOnRail(int side)
 {
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
-        arg ^= 1;
+        side ^= 1;
     }
-    if (arg) {
+    if (side) {
         RiderAnim.changeHeadingOffset(-1.5707964f);
-        Unknown0C -= 90;
-        RiderMetrix.evSpin(Unknown0C);
+        TurnedAngle -= 90;
+        RiderMetrix.evSpin(TurnedAngle);
         func_00106DC0(this);
         switch (RailslideMode) {
         case kRSM_Riding:
@@ -256,8 +256,8 @@ void cRailSlideControl::turnOnRail(int arg)
         }
     } else {
         RiderAnim.changeHeadingOffset(1.5707964f);
-        Unknown0C += 90;
-        RiderMetrix.evSpin(Unknown0C);
+        TurnedAngle += 90;
+        RiderMetrix.evSpin(TurnedAngle);
         func_00106DC0(this);
         switch (RailslideMode) {
         case kRSM_Riding:

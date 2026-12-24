@@ -15,8 +15,8 @@ INCLUDE_ASM("ai/motion/railslidemotion", gainFocus__16cRailSlideMotioni);
 #ifdef SKIP_ASM
 void cRailSlideMotion::gainFocus(int previous)
 {
-    Unknown08 = 0.0f;
-    Unknown0C = 0.0f;
+    RailLeanAngle = 0.0f;
+    RailTime = 0.0f;
     RailBoardTolScale.RateSlide(0.0f, 1.6666666f);
 }
 #endif
@@ -52,7 +52,7 @@ void cRailSlideMotion::resolve()
         }
         float relSpeed;
         float speed = ~Velocity;
-        if (speed < 555.55554f) {
+        if (speed < 555.55554f) { // 20 km/h
             relSpeed = 0.5f;
         } else {
             relSpeed = speed * 0.00090000004f;
@@ -65,7 +65,7 @@ void cRailSlideMotion::resolve()
         float frontDistance = front * foot;
         float upDistance = up * foot;
         float scale = RailBoardTolScale.X;
-        if (Unknown0C < 0.6f) {
+        if (RailTime < 0.6f) {
             RailBoardTolScale.X = 1.0f;
             scale = 1.0f;
         }
@@ -76,7 +76,7 @@ void cRailSlideMotion::resolve()
             EA::Math::fAbs(upDistance) < maxUp) {
             float sideOffset = Side * offset;
             onRail = true;
-            Unknown0C += time;
+            RailTime += time;
 
             // Snap the height toward the rail and turn the velocity onto it.
             float upOffset = bracket(-8.333333f, offset * Up, 8.333333f);
@@ -100,7 +100,7 @@ void cRailSlideMotion::resolve()
             float slide = (Up.Vector.Z < 0.0f ? Lean.X : -Lean.X) * turnRate;
             bool steep = EA::Math::fAbs(info.Inorm.Vector.Z) > 0.92f;
             float drift;
-            if (Unknown0C < 0.6f || steep) {
+            if (RailTime < 0.6f || steep) {
                 drift = -5.0f;
             } else {
                 drift = 1.8153523f;
@@ -125,7 +125,7 @@ void cRailSlideMotion::resolve()
 
             // Lean with the distance from the rail.
             float lean;
-            if (RailslideMode == 3 || RailslideMode == 4) {
+            if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
                 lean = sideOffset * 0.6981317f * 0.0125f;
             } else {
                 lean = sideOffset * 0.34906584f * (1.0f / 30.0f);
@@ -133,10 +133,10 @@ void cRailSlideMotion::resolve()
             if (Up.Vector.Z < 0.0f) {
                 lean = -lean;
             }
-            Unknown08 = rateslide(Unknown08, lean, 5.0f);
+            RailLeanAngle = rateslide(RailLeanAngle, lean, 5.0f);
             float sine;
             float cosine;
-            fSinCos(Unknown08, &sine, &cosine);
+            fSinCos(RailLeanAngle, &sine, &cosine);
             t4Vector upNormal;
             if (!steep) {
                 upNormal = !(t4Vector(0.0f, 0.0f, 1.0f, 0.0f) - info.Inorm * info.Inorm.Vector.Z);
@@ -178,9 +178,9 @@ void cRailSlideMotion::resolve()
         playJumpAnim();
         setMotionState(MS_Air);
         cSpinControlState& spin = *Handler;
-        spin.Unknown76C = 0.0f;
-        spin.Unknown770 = 0.0f;
-        spin.Unknown58 = 0;
+        spin.SpinSpeed = 0.0f;
+        spin.FlipSpeed = 0.0f;
+        spin.IsLateSpin = false;
         setControlState(CS_Spin);
     } else {
         SphereTree.sphMask = 3;

@@ -146,8 +146,6 @@ static const char kAudioExtension[] = ".adl";
 INCLUDE_ASM("world/coursedata", loadCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
-// Loads a course, or with -1 the front end's scene.
-// Descriptive name: Loads a course's files.
 void loadCourse(cCourseData* obj, int course)
 {
     char groupFile[0x80];
@@ -253,7 +251,7 @@ void loadCourse(cCourseData* obj, int course)
 
     const char* name = "ssxfe";
     if (course != -1) {
-        name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
+        name = getModelEntryName(&cAppMan::TheAppMan->ModelNames, course);
     }
     markLoadStep("InitMap2");
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
@@ -345,8 +343,6 @@ void loadCourse(cCourseData* obj, int course)
 
 INCLUDE_ASM("world/coursedata", freeCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
-// Frees the course; keepPaths is set for the front end's scene, which has neither paths nor sounds.
-// Descriptive name: Frees what loadCourse loaded, on request without the paths.
 void freeCourse(cCourseData* obj, int keepPaths)
 {
     cLightMan::TheLightMan->Purge();
@@ -511,7 +507,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 int padding = head->Padding; // needed for the match, 98.6% when read below
                 data += sizeof(tPackedMesh);
                 mesh->NumFaces = numFaces;
-                mesh->Unknown04 = numVertices;
+                mesh->NumVertices = numVertices;
                 mesh->Face = reinterpret_cast<int(*)[3]>(data);
                 // The cursor passes the faces and the padding separately: one step for both falls to 96.2%.
                 data += numFaces * sizeof(int[3]);
@@ -848,7 +844,6 @@ tRailResource* getRail(cCourseRefMan* man, int id)
 
 INCLUDE_ASM("world/coursedata", loadShapeTextures__FP13cCourseRefManPCcPPi);
 #ifdef SKIP_ASM
-// Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
 int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
 {
     if (!FILE_exists(name)) {
@@ -918,7 +913,6 @@ tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 INCLUDE_ASM("world/coursedata", getGroupPatch__FP13cCourseRefManiii);
 #ifdef SKIP_ASM
 // 83.1%, see doc/problematic_functions.md
-// Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
 tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {

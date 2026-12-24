@@ -33,10 +33,6 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "world/coursedata.h"
 #endif
 
-union tComputerInput {
-    unsigned int Word;
-};
-
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
 cBoarder::cBoarder()
@@ -363,9 +359,9 @@ void cBoarder::update()
         }
         SnowDensity = rateslide(SnowDensity, density, 1.0f / 120.0f);
 
-        tComputerInput input;
-        getControlCmd(&input);
-        Handler->updateControl(reinterpret_cast<const tControlCmd&>(input));
+        tControlCmd cmd;
+        getControlCmd(&cmd);
+        Handler->updateControl(cmd);
         LastImpactNormal *= 0.98f;
         NormalDivergence *= 0.95603746f;
         if (NormalDivergence > 4.492007f) {
@@ -720,7 +716,7 @@ INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 #ifdef SKIP_ASM
 // 99.28%, see doc/problematic_functions.md
 // Puts the rider back on his path, near the others when he is far behind.
-void cBoarder::resetToPath(float time)
+void cBoarder::resetToPath(float height)
 {
     if (FinishTime >= 0 || !isResetPermitted(AIPath, PathParam)) {
         return;
@@ -735,7 +731,7 @@ void cBoarder::resetToPath(float time)
             for (int i = 0; i < roster->Count; i++) {
                 sum += cAppMan::TheAppMan->Game->getRider(i)->DistanceLeft;
             }
-            startReset(sum / (roster->Count - 1), time);
+            startReset(sum / (roster->Count - 1), height);
             return;
         }
     } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
@@ -755,16 +751,16 @@ void cBoarder::resetToPath(float time)
         if (Entry->SlotId < 0) {
             speed = 0.0f;
         }
-        Handler->cResetWaitControlState::Unknown0C = time;
+        Handler->ResetHeight = height;
         Handler->cResetWaitControlState::Unknown14 = -1;
-        Handler->cResetWaitControlState::Unknown10 = speed * 0.8003195f;
+        Handler->ResetAhead = speed * 0.8003195f;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
         return;
     }
-    Handler->cResetWaitControlState::Unknown0C = time;
+    Handler->ResetHeight = height;
     Handler->cResetWaitControlState::Unknown14 = -1;
-    Handler->cResetWaitControlState::Unknown10 = 0.0f;
+    Handler->ResetAhead = 0.0f;
     setMotionState(MS_Static);
     setControlState(CS_ResetWait);
 }
@@ -923,14 +919,14 @@ void cBoarder::putAtPath(float height, int avoid)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderff);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second)
+void cBoarder::startReset(float ahead, float height)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
-        if (first < 0.0f) {
-            first = 0.0f;
+        if (ahead < 0.0f) {
+            ahead = 0.0f;
         }
-        Handler->cResetWaitControlState::Unknown0C = second;
-        Handler->cResetWaitControlState::Unknown10 = first;
+        Handler->ResetHeight = height;
+        Handler->ResetAhead = ahead;
         Handler->cResetWaitControlState::Unknown14 = -1;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
@@ -940,12 +936,12 @@ void cBoarder::startReset(float first, float second)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float first, float second, int third)
+void cBoarder::startReset(float ahead, float height, int third)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
         Handler->cResetWaitControlState::Unknown14 = third;
-        Handler->cResetWaitControlState::Unknown10 = first;
-        Handler->cResetWaitControlState::Unknown0C = second;
+        Handler->ResetAhead = ahead;
+        Handler->ResetHeight = height;
         setMotionState(MS_Static);
         setControlState(CS_ResetWait);
     }
@@ -1731,7 +1727,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         flagEventBoostPowerUp(RiderMetrix.evReset());
     }
     Handler->cBoarderRender::HandStreamer.clear();
-    Handler->cPrewindControl::setUnknown08(0);
+    Handler->setAborted(false);
     Handler->cBoarderRender::BoardStreamer.clear();
     endHighlight();
     if (flag && Model.Loaded) {
@@ -1924,7 +1920,7 @@ void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
         UberStateSec = 0.0f;
     }
     gpBXAudio->Wipeout(this, value);
-    Handler->cWipeoutMotionState::WipeOut = wipeOut;
+    Handler->Hit = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
     beginHighlight(kHighlight_Wipeout);
@@ -2765,7 +2761,7 @@ INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", getDriver__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP14tComputerInput);
+INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP11tControlCmd);
 
 INCLUDE_ASM("ai/boarder", clearPrevGridCell__8cBoarder);
 
