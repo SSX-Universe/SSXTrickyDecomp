@@ -5620,7 +5620,7 @@ void cPointDistributionOverlay::callbackWriteStart()
 
 INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
+// 91.4%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::onShow(int arg)
 {
     cBackdropOverlay::onShow(arg);
