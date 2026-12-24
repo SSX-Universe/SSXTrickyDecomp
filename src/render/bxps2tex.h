@@ -23,23 +23,6 @@ struct cGSPacket {
     /* 0x8 */ unsigned long* Start; // the room for the tags, before the entries
 };
 
-// A colour with float components, 0 to 1 (SSX 3's name; the order follows the name).
-struct tARGB {
-    tARGB() {}
-    // cColorMenuItem::render loads all the channels before it stores them, as with a constructor.
-    tARGB(float a, float r, float g, float b)
-    {
-        A = a;
-        R = r;
-        G = g;
-        B = b;
-    }
-    /* 0x0 */ float A;
-    /* 0x4 */ float R;
-    /* 0x8 */ float G;
-    /* 0xC */ float B;
-};
-
 // One texture of the PS2 texture manager (0x5C bytes; SSX 3 has a pointer to a 0x58 byte record per texture
 // instead). Only what decompiled code uses is named.
 struct tPS2TexEntry {
