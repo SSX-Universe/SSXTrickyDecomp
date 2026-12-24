@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "ai/ai.h"
 #include "ai/player.h"
 #include "sound/bxaudio.h"
@@ -3424,40 +3427,8 @@ INCLUDE_ASM("replay/replay", _$_14cUnknown193A78);
 INCLUDE_ASM("replay/replay", _$_12cReplayFrame);
 
 INCLUDE_ASM("replay/replay", func_00195730__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete.
-void func_00195730(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("replay/replay", func_00195770__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete again.
-void func_00195770(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("replay/replay", D_0038A3F8);
 

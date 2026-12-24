@@ -62,7 +62,8 @@ count takes every `jal` target as a function start).
 
 - **Named (38).** The classes whose vtables sit in the file's `.rodata` all have one SSX 3 source file, so the
   file takes that name (`input/ps2pad`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
-  files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`). One group, `render/ps2graphicsman`,
+  files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`; joined again on 2026-12-24, see
+  `doc/evidence/text_gap_borders.md`). One group, `render/ps2graphicsman`,
   holds the methods of four SSX 3 files that overlap. It takes the file with the most methods (110 of 136), and
   may really be several files.
 - **Unnamed (136).** These are bounded the same way but have no SSX 3 file, and are kept as `_Unknown/tu_XXXXXXXX`.

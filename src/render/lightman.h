@@ -51,9 +51,11 @@ public:
     static cLightMan* TheLightMan; // set by the constructor
 };
 
-// Only its type name is in retail, in 25 units: nothing makes one, so its functions aren't known. render/lightman has the name before
-// cLightMan's, so it was declared after it. That cLightMan is its base rests on the name.
+// A light manager that nothing uses (RTTI name). Retail has only its name: in render/lightman, in front of cLightMan's, and
+// in the units that include the PS2 one. So it stands here and its virtual functions are inline; which it has isn't known.
 class cLightMan_Generic : public cLightMan {
+public:
+    virtual ~cLightMan_Generic() {}
 };
 
 // Fills the matrices from an ambient colour and three lights, each a direction and a colour. The colours are scaled by 128.
