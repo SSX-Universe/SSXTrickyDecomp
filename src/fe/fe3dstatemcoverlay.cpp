@@ -25,8 +25,9 @@
 #include "ui/overlaydefaults.h"
 #endif
 
-// Descriptive names: how many replays a card can hold, and the lengths of a file's title and of a message.
-enum { NUM_REPLAY_FILES = 4, MAX_FILE_TITLE = 0x30, MAX_CARD_MESSAGE = 0x200 };
+// Descriptive names: how many replays a card can hold, the lengths of a file's title, of a message and of a device's name,
+// and how much of a replay is read at once.
+enum { NUM_REPLAY_FILES = 4, MAX_FILE_TITLE = 0x30, MAX_CARD_MESSAGE = 0x200, MAX_DEVICE_NAME = 0x80, MAX_READ_SIZE = 0x4000 };
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __17cFEStateMCOverlayii);
 #ifdef SKIP_ASM
@@ -60,7 +61,7 @@ cFEStateMCOverlay::cFEStateMCOverlay(int fileType, int save)
             ActionTextID = kOVLoadSettings;
             break;
         case kMCFileType_Replay:
-            readSetSize(0x80000);
+            readSetSize(kReplayFileSize);
             ActionTextID = kOVLoadReplay;
             break;
         }
@@ -394,6 +395,7 @@ void cFEStateMCOverlay::callbackReadStart()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadUpdate__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
+// Asks for the next piece of a replay. The first piece was the roster, whose checksum has to be right.
 int cFEStateMCOverlay::callbackReadUpdate(int remaining)
 {
     if (mFileType != kMCFileType_Replay) {
@@ -411,8 +413,8 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
         }
     }
     if (remaining > 0) {
-        if (remaining > 0x4000) {
-            remaining = 0x4000;
+        if (remaining > MAX_READ_SIZE) {
+            remaining = MAX_READ_SIZE;
         }
         ReadData(ReadPosition, remaining);
         ReadPosition += remaining;
@@ -442,13 +444,13 @@ int cFEStateMCOverlay::callbackReadEnd()
     }
     case kMCFileType_Replay: {
         char* data = static_cast<char*>(gGameData.ReplayFile);
-        const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
+        const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + kReplayFileSize - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
         int size = checkSum->Size;
         if (size <= 0) {
             return 0;
         }
-        int sum = 0xDEADBEEF;
+        int sum = 0xDEADBEEF; // the start value of the checksum that the replay was saved with
         for (int i = 0; i < size; i++) {
             sum += *data++;
         }
@@ -522,7 +524,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", updateDeviceDisplay__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::updateDeviceDisplay(int device)
 {
-    unsigned short text[0x80];
+    unsigned short text[MAX_DEVICE_NAME];
     MEM_fill(text, 0, sizeof(text));
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, kMemCard_Devices));
     enableButtons(kCommand_Continue | kCommand_Cancel);
@@ -539,7 +541,7 @@ void cFEStateMCOverlay::updateDeviceDisplay(int device)
             button->setEnabled(1);
         }
     }
-    GetDeviceDisplayString(device, text, 0x80);
+    GetDeviceDisplayString(device, text, MAX_DEVICE_NAME);
     entry->setUnicodeString(text);
     menu->format();
 }
@@ -625,6 +627,7 @@ void cFEStateMCOverlay::SetState(int state)
         GetMessage(text, MAX_CARD_MESSAGE);
         showMessage(text);
         break;
+    // The card is in use: a message and a warning.
     case kMCOverlay_PreSaveFile:
     case kMCOverlay_PreSaveFileDelete:
     case kMCOverlay_CreateFile:
@@ -647,6 +650,7 @@ void cFEStateMCOverlay::SetState(int state)
         showMessage(text);
         showWarning();
         break;
+    // Questions and errors, with the buttons to answer them.
     case kMCOverlay_NoCardsError:
     case kMCOverlay_CardInvalid:
     case kMCOverlay_NoFreeBlocks:
@@ -687,6 +691,7 @@ void cFEStateMCOverlay::SetState(int state)
     case kMCOverlay_DeleteDone:
         showDialog(kOVDeleteDone, false, kDialogButton_Acknowledge);
         break;
+    // The files to choose from.
     case kMCOverlay_Save:
     case kMCOverlay_Load: {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, kMemCard_Files));
@@ -1085,7 +1090,7 @@ void cFEStateMCOverlay::clearFileList()
             break;
         }
         i++;
-    } while (i < 4);
+    } while (i < NUM_REPLAY_FILES);
     menu->format();
 }
 #endif
@@ -1096,9 +1101,9 @@ void cFEStateMCOverlay::showDeviceInfo()
 {
     t4Vector size;
     t4Vector position;
-    unsigned short text[0x80];
+    unsigned short text[MAX_DEVICE_NAME];
     cFE3DWidget* widget = getWidget(this, kMemCard_DeviceName);
-    mpMemCard->GetDeviceName(mSelectedDevice, text, 0x80);
+    mpMemCard->GetDeviceName(mSelectedDevice, text, MAX_DEVICE_NAME);
     static_cast<cFE3DWSingleLineText*>(widget)->setUnicodeString(text);
     widget->getSize(&size);
     float height = size.y();

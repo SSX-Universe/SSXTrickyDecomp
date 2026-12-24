@@ -95,7 +95,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showPreviousArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showPreviousArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -103,7 +103,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showNextArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showNextArrow()
 {
-    showPulsing(4, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_NextArrow, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -111,7 +111,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showUpArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showUpArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
@@ -120,7 +120,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showDownArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showDownArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_ON_SIDE;
 }
 #endif
@@ -1551,13 +1551,13 @@ INCLUDE_ASM("fe/fe3dwidgets", addNextLine__18cFE3DScrollingText);
 void cFE3DScrollingText::addNextLine()
 {
     if (countLines() < NumLines && NextString >= FirstString && NextString <= LastString) {
-        int index = NextString;
+        int textId = NextString;
         if (Direction == kScroll_Up) {
-            NextString = index + 1;
-            addLine(index);
+            NextString = textId + 1;
+            addLine(textId);
         } else {
-            NextString = index - 1;
-            addLine(index);
+            NextString = textId - 1;
+            addLine(textId);
         }
     }
     if (countLines() == 0) {

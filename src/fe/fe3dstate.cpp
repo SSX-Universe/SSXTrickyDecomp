@@ -28,6 +28,8 @@
 #include "ui/overlaycolours.h"
 #endif
 
+// Descriptive name: the size of kCommandIcons.
+#define NUM_COMMAND_ICONS 17
 // Descriptive name: one of the buttons at the bottom of a screen, by the ID of its entry.
 struct tMenuCommand {
     /* 0x0 */ int ID;
@@ -35,7 +37,7 @@ struct tMenuCommand {
     /* 0x8 */ int TextID;
 };
 // Descriptive name: The picture and the text of each button command.
-extern tMenuCommand kCommandIcons[17];
+extern tMenuCommand kCommandIcons[NUM_COMMAND_ICONS];
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4D0);
 
@@ -180,7 +182,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
     if (commands) {
         Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, kMenu_Vertical, kAlignLeft, 0);
         Buttons->setStatic(1);
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < NUM_COMMAND_ICONS; i++) {
             if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Buttons, cAppMan::TheAppMan->MenuFont);
                 entry->setRightIcon(kCommandIcons[i].Picture, kCommandIcons[i].TextID);
@@ -631,6 +633,7 @@ void cFE3DState::formatWidgets()
         }
         node = node->Next;
     }
+    // The menu goes back to the middle and its fixed arrows stay where they are.
     if (Menu) {
         t4Vector size = Menu->CellSize;
         t4Vector position = Menu->Position;
@@ -645,16 +648,17 @@ void cFE3DState::formatWidgets()
             Menu->NextArrow->moveBy(offset);
         }
     }
+    // The bar behind the title is as wide as the title.
     if (TitlePanel) {
-        cFE3DWidget* first = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(0));
-        cFE3DWidget* second = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(1));
-        cFE3DWidget* third = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(2));
-        t4Vector firstSize;
-        t4Vector secondSize;
-        second->getSize(&secondSize);
-        first->getSize(&firstSize);
-        second->setSize(firstSize.Vector.X + 20.0f, secondSize.Vector.Y, 0.0f, 0.0f);
-        third->setPosition(firstSize.Vector.X + 20.0f, third->Position.Vector.Y, 0.0f, 1.0f);
+        cFE3DWidget* title = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(0));
+        cFE3DWidget* bar = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(1));
+        cFE3DWidget* barEnd = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(2));
+        t4Vector titleSize;
+        t4Vector barSize;
+        bar->getSize(&barSize);
+        title->getSize(&titleSize);
+        bar->setSize(titleSize.Vector.X + 20.0f, barSize.Vector.Y, 0.0f, 0.0f);
+        barEnd->setPosition(titleSize.Vector.X + 20.0f, barEnd->Position.Vector.Y, 0.0f, 1.0f);
     }
 }
 #endif
@@ -735,7 +739,7 @@ int cFE3DState::countButtons()
         return 0;
     }
     int count = 0;
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < NUM_COMMAND_ICONS; i++) {
         if (Buttons->List.getByID(kCommandIcons[i].ID)) {
             int j;
             for (j = 0; j < i; j++) {
@@ -927,7 +931,7 @@ INCLUDE_ASM("fe/fe3dstate", isIcon__13cFE3DTextIcon);
 INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 
 // The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
-tMenuCommand kCommandIcons[17] = {
+tMenuCommand kCommandIcons[NUM_COMMAND_ICONS] = {
     { 0, -1, kSTRAccept },
     { kCommand_Next, kFEPicture_Cross, kSTRNext },
     { kCommand_Select, kFEPicture_Cross, kSTRSelect },

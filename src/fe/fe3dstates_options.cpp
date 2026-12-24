@@ -176,23 +176,23 @@ INCLUDE_ASM("fe/fe3dstates_options", showSoundOptions__17cFE3DStateOptions);
 void cFE3DStateOptions::showSoundOptions()
 {
     cList* items = &Pages[kOptionsPage_Sound].Menu->List;
-    cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
+    cFE3DSoundBase* sound = cAppMan::TheAppMan->FE3D->Sound;
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Speaker))->Widget)->setSelectedByIndex(
-        object->getAudioMode());
+        sound->getAudioMode());
     static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Preset))->Widget)->setSelectedByIndex(
-        object->getPreset());
+        sound->getPreset());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Master))->Widget)->setValue(
-        object->getMasterVolume());
+        sound->getMasterVolume());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_MCSpeech))->Widget)->setValue(
-        object->getAnnouncerVolume());
+        sound->getAnnouncerVolume());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_CharacterSpeech))->Widget)->setValue(
-        object->getCharSpeechVolume());
+        sound->getCharSpeechVolume());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Music))->Widget)->setValue(
-        object->getMusicVolume());
+        sound->getMusicVolume());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_SFX))->Widget)->setValue(
-        object->getSFXVolume());
+        sound->getSFXVolume());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_ArcadeSFX))->Widget);
-    if (object->getArcadeSFX()) {
+    if (sound->getArcadeSFX()) {
         menu->setSelectedByIndex(0);
     } else {
         menu->setSelectedByIndex(1);
@@ -908,19 +908,20 @@ void cFE3DStateOptions::showControllerLabels(cListNode* selection)
 
 INCLUDE_ASM("fe/fe3dstates_options", placeControllerLabels__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// Puts the texts of the three groups around the picture of the controller.
 void cFE3DStateOptions::placeControllerLabels()
 {
     for (int group = 0; group < 3; group++) {
         int count;
         tFE3DStateOptionsLayout* table;
         if (group == 0) {
-            count = 7;
+            count = NUM_DEFAULT_LABELS;
             table = kDefaultControllerLabels;
         } else if (group == 1) {
-            count = 9;
+            count = NUM_PRO_LABELS;
             table = kProControllerLabels;
         } else if (group == 2) {
-            count = 7;
+            count = NUM_COMMON_LABELS;
             table = kCommonControllerLabels;
         }
         float baseX = LabelGroups[group]->Position.Vector.X;
@@ -953,7 +954,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onSoundChange__17cFE3DStateOptionsP11cFE3DW
 #ifdef SKIP_ASM
 void cFE3DStateOptions::onSoundChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
+    cFE3DSoundBase* sound = cAppMan::TheAppMan->FE3D->Sound;
     switch (next->ID) {
     case kSoundOption_Speaker:
     case kSoundOption_Preset:
@@ -968,8 +969,8 @@ void cFE3DStateOptions::onSoundChange(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_Stereo:
     case kSoundOption_Surround:
     case kSoundOption_DTS:
-        object->setAudioMode(next->getIndex());
-        object->playSound(kFESound_SpeakerMode);
+        sound->setAudioMode(next->getIndex());
+        sound->playSound(kFESound_SpeakerMode);
         break;
     case kSoundOption_TastyMix:
     case kSoundOption_NoSpeech:
@@ -977,14 +978,14 @@ void cFE3DStateOptions::onSoundChange(cFE3DWidget* previous, cFE3DWidget* next)
     case kSoundOption_SfxOnly:
     case kSoundOption_MusicOnly:
     case kSoundOption_NoSound:
-        object->setPreset(next->getIndex());
+        sound->setPreset(next->getIndex());
         showSoundOptions();
-        object->playSound(kFESound_SoundPreset);
+        sound->playSound(kFESound_SoundPreset);
         break;
     case kSoundOption_ArcadeSFXOn:
     case kSoundOption_ArcadeSFXOff:
-        object->setArcadeSFX(next->ID == kSoundOption_ArcadeSFXOn);
-        object->playSound(kFESound_ArcadeSFX);
+        sound->setArcadeSFX(next->ID == kSoundOption_ArcadeSFXOn);
+        sound->playSound(kFESound_ArcadeSFX);
         break;
     }
 }
@@ -1192,26 +1193,26 @@ void cFE3DStateOptions::onValueChange(const int* bar)
 {
     switch (Page) {
     case kOptionsPage_Sound: {
-        cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
+        cFE3DSoundBase* sound = cAppMan::TheAppMan->FE3D->Sound;
         switch (bar[0]) {
         case kSoundOption_Master:
-            object->setMasterVolume(getBarValue(bar));
-            object->playSound(kFESound_MasterVolume);
+            sound->setMasterVolume(getBarValue(bar));
+            sound->playSound(kFESound_MasterVolume);
             break;
         case kSoundOption_MCSpeech:
-            object->setAnnouncerVolume(getBarValue(bar));
-            object->playSound(kFESound_MCSpeechVolume);
+            sound->setAnnouncerVolume(getBarValue(bar));
+            sound->playSound(kFESound_MCSpeechVolume);
             break;
         case kSoundOption_CharacterSpeech:
-            object->setCharSpeechVolume(getBarValue(bar));
-            object->playSound(kFESound_CharacterSpeechVolume);
+            sound->setCharSpeechVolume(getBarValue(bar));
+            sound->playSound(kFESound_CharacterSpeechVolume);
             break;
         case kSoundOption_SFX:
-            object->setSFXVolume(getBarValue(bar));
-            object->playSound(kFESound_SFXVolume);
+            sound->setSFXVolume(getBarValue(bar));
+            sound->playSound(kFESound_SFXVolume);
             break;
         case kSoundOption_Music:
-            object->setMusicVolume(getBarValue(bar));
+            sound->setMusicVolume(getBarValue(bar));
             break;
         }
         break;
@@ -1545,7 +1546,7 @@ int kControllerHelpTexts[8] = {
     kFEHelp_Vibration1, kFEHelp_Vibration2, kFEHelp_Controller1, kFEHelp_Controller2, kFEHelp_Vibration1,
     kFEHelp_Vibration1, kFEHelp_Controller1, kFEHelp_Controller1,
 };
-tFE3DStateOptionsLayout kCommonControllerLabels[7] = {
+tFE3DStateOptionsLayout kCommonControllerLabels[NUM_COMMON_LABELS] = {
     { 118.0f, 125.0f, 0, kLD_DC_start },
     { 75.0f, 145.0f, PICTURE_CENTRED_X, kLD_DC_select },
     { 40.0f, -20.0f, PICTURE_FROM_RIGHT, kLD_DC_trigger },
@@ -1554,7 +1555,7 @@ tFE3DStateOptionsLayout kCommonControllerLabels[7] = {
     { 210.0f, 88.0f, 0, kLD_PS2DC_buttonsquare },
     { 210.0f, 107.0f, 0, kLD_DC_ra },
 };
-tFE3DStateOptionsLayout kDefaultControllerLabels[7] = {
+tFE3DStateOptionsLayout kDefaultControllerLabels[NUM_DEFAULT_LABELS] = {
     { 210.0f, 24.0f, 0, kLD_PS2DC_buttonnofunction },
     { -10.0f, 10.0f, PICTURE_FROM_RIGHT, kLD_DC_ud1 },
     { -10.0f, 26.0f, PICTURE_FROM_RIGHT, kLD_DC_ud2 },
@@ -1563,7 +1564,7 @@ tFE3DStateOptionsLayout kDefaultControllerLabels[7] = {
     { -45.0f, 91.0f, PICTURE_FROM_RIGHT, kLD_PRO_la_ud1 },
     { -36.0f, 127.0f, PICTURE_FROM_RIGHT, kLD_PRO_la_lr1 },
 };
-tFE3DStateOptionsLayout kProControllerLabels[9] = {
+tFE3DStateOptionsLayout kProControllerLabels[NUM_PRO_LABELS] = {
     { 210.0f, 24.0f, 0, kLD_PS2DC_buttontri },
     { -10.0f, 10.0f, PICTURE_FROM_RIGHT, kLD_DC_ud1 },
     { -10.0f, 26.0f, PICTURE_FROM_RIGHT, kLD_DC_ud2 },

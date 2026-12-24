@@ -114,6 +114,7 @@ INCLUDE_ASM("fe/fe3dmenu", format__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::format()
 {
+    // The selection has to be on an entry that can be chosen.
     if (!Selected || Selected->Static || !Selected->Visible) {
         cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
         if (first->Static || !first->Visible) {
@@ -130,6 +131,7 @@ void cFE3DMenu::format()
         placeArrows();
         return;
     }
+    // Cells as large as the largest entry.
     if (CellSizeMeasured) {
         cListNode* node = List.first();
         CellSize = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -155,6 +157,8 @@ void cFE3DMenu::format()
 
 INCLUDE_ASM("fe/fe3dmenu", placeArrows__9cFE3DMenu);
 #ifdef SKIP_ASM
+// Puts the arrows beside the selected entry: one at each side of a row, both on the left of a column. An arrow is hidden at
+// the end of the list, unless the list goes round.
 void cFE3DMenu::placeArrows()
 {
     if (!PreviousArrow && !NextArrow) {

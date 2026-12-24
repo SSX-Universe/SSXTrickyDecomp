@@ -35,7 +35,7 @@ void cFE3DGeometry::setInstanceByName(char* name)
     unsigned int hash = bxStringHash(name);
     Instance = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
     if (Instance) {
-        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+        Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
     }
 }
 #endif
@@ -235,12 +235,12 @@ inline t3Vector getPartOfWay(const t3Vector& from, const t3Vector& to, float fra
 void cFE3DAnimRotate::update()
 {
     cFE3DAnim::update();
-    t3Vector value = getPartOfWay(From, To, Progress);
-    value += From;
+    t3Vector rotation = getPartOfWay(From, To, Progress);
+    rotation += From;
     if (Target) {
-        Target->Rotation = value;
+        Target->Rotation = rotation;
     } else {
-        Rotation = value;
+        Rotation = rotation;
     }
 }
 #endif

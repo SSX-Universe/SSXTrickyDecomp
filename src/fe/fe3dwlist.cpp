@@ -43,6 +43,8 @@ INCLUDE_ASM("fe/fe3dwlist", moveToSelection__10cFE3DWListP11cFE3DWidgetT1i);
 // Descriptive name: whether the list runs down. Only an inline matches where the list tests this.
 static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == kMenu_Vertical; }
 
+// Brings the new entry into view: a single one to its place in the cell, the cursor to the entry, or a scrolling list on by
+// one line.
 void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
     switch (Style) {
@@ -121,13 +123,13 @@ t4Vector cFE3DWList::getCursorOffset()
 {
     cFE3DWidget* widget = Selected;
     t4Vector size;
-    t4Vector other;
+    t4Vector widgetSize;
     Cursor->getSize(&size);
-    widget->getSize(&other);
-    size -= other;
+    widget->getSize(&widgetSize);
+    size -= widgetSize;
     size *= 0.5f;
-    t4Vector result = widget->Position - Cursor->Position - size;
-    return result;
+    t4Vector offset = widget->Position - Cursor->Position - size;
+    return offset;
 }
 #endif
 
@@ -343,6 +345,7 @@ void cFE3DWList::getExtent(t4Vector* min, t4Vector* max)
 
 INCLUDE_ASM("fe/fe3dwlist", getSize__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
+// The selected entry (no larger than the cell), all of them, or the shown part of a scrolling list.
 void cFE3DWList::getSize(t4Vector* out)
 {
     out->x() = 0;
