@@ -210,6 +210,10 @@ public:
 };
 
 // A rider on the course, a player's or the computer's (SSX 3's cRider).
+// Descriptive names: what the boost bar must hold for its second and its third colour, which boost harder.
+static const float kBoostLevelMedium = 0.33362994f;
+static const float kBoostLevelHigh = 0.66599226f;
+
 class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();
@@ -292,7 +296,7 @@ public:
     // Descriptive name: the turn that makes the rider stand on the predicted landing and look along their way.
     void getAirTurn(t4Vector& axis, float& angle);
     bool doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse);
-    void doBump(const t4Vector& normal, int arg);
+    void doBump(const t4Vector& normal, int isObject);
     void turnFromCollision(const t4Vector& normal);
     void checkObjectCollisions();
     void doObjectCollision(struct tInstanceRecord* inst, const tCollideInfo& hit, const struct tIntersectInfo& info,
@@ -373,7 +377,7 @@ public:
     void flagEventPathCheckpoint(int amount);
     // Descriptive name: works out which cell of the course's grid the rider is in.
     void updateGridCell();
-    void setupBoostWarp(bool first, bool second);
+    void setupBoostWarp(bool isHeld, bool isPressed);
     // Descriptive name: how far the rider is ahead of the next one, or behind the first, in hundredths of a second.
     int getLead();
     // Descriptive name: whether the rider's time is good enough for the course's table of bests.
@@ -398,7 +402,7 @@ public:
     void flagEventAddPoints(int points);
     // Descriptive name: the camera of the rider's view, or none without a view.
     cBxCamera* getViewCamera();
-    void putAt(const t4Vector& position, const t4Vector& vector, int flag, float value, float arg);
+    void putAt(const t4Vector& position, const t4Vector& velocity, int isStill, float heading, float height);
     // Descriptive name: whether the rider has finished and stood behind the line for four seconds.
     int hasFinishedWaiting();
     // Descriptive name: whether the rider is past the finish and through with the reaction to it.

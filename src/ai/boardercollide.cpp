@@ -55,6 +55,7 @@ void cBoarder::checkOpponentCollisions()
             theirs = &other->Slots[AIIndex];
             mine = &Slots[other->AIIndex];
             if (SphereTree.IsRiderCollision(other->SphereTree, direction, position)) {
+                // Push them apart. A rider who waits behind the finish line stays where they are.
                 if (hasFinishedWaiting()) {
                     if (!other->hasFinishedWaiting()) {
                         other->moveFromCollision(direction);
@@ -70,13 +71,14 @@ void cBoarder::checkOpponentCollisions()
                     other->moveFromCollision(direction);
                     other->Position += direction;
                 }
+                // The same two riders hit each other again after three frames at the earliest.
                 if (mine->CollideTick <= getTick() - 3) {
                     mine->CollideTick = getTick();
                     theirs->CollideTick = getTick();
                     mass = getMass();
                     otherMass = other->getMass();
                     if (hasFinishedWaiting()) {
-                        mass = 1e30f;
+                        mass = 1e30f; // nothing moves them
                     }
                     if (other->hasFinishedWaiting()) {
                         otherMass = 1e30f;
@@ -108,6 +110,7 @@ void cBoarder::checkOpponentCollisions()
         pair = pair->getNext(&BroadPhaseBox);
     }
 
+    // The punch: it can hit from the first mark in its animation to the second.
     int count = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
     for (int i = 0; i < count; i++) {
         if (i == AIIndex) {
@@ -119,6 +122,7 @@ void cBoarder::checkOpponentCollisions()
         if (theirs->PunchTick < getTick() - 3 && RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch &&
             mine->PunchTick <= getTick() - 3 && RiderAnim.isCurrentAnimEventSet(1, kSEQR_Graft) &&
             !RiderAnim.isCurrentAnimEventSet(2, kSEQR_Graft)) {
+            // Is the other one near enough, and in the direction of the punch?
             t4Vector toOther = other->RiderMatrix.getOffset() - RiderMatrix.getOffset();
             float height = toOther * RiderMatrix.getZAxis();
             if (EA::Math::fAbs(height) > 150.0f) {
@@ -133,7 +137,7 @@ void cBoarder::checkOpponentCollisions()
                 mass = getMass();
                 otherMass = other->getMass();
                 normal = !(other->Position - Position);
-                if (!gGameData.Roster.getMode()) {
+                if (gGameData.Roster.getMode() == kGameModePracticeKnockdown) {
                     impulse = 250.59537f;
                 }
                 t4Vector push = 6.6016498f * normal;
@@ -169,6 +173,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         impulse = impulse < 500.0f ? impulse : 500.0f;
     }
     float up = direction * GroundNormal * impulse;
+    // A hard hit along the way the rider goes, from ahead or behind, throws them into the air.
     if (hardness > 1000.0f && MotionState == MS_Ground && EA::Math::fAbs(angle) < deg2rad(45) && up > 0.0f) {
         LaunchAmount = 1.0f;
         applyJumpPop(0.0f);
@@ -192,9 +197,10 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         hardness = 0.0f;
     }
     float limit = 733.9661f;
-    if (!gGameData.Roster.Mode) {
+    if (gGameData.Roster.Mode == kGameModePracticeKnockdown) { // they fall more easily
         limit = 530.50287f;
     }
+    // Then by how hard it was: a fall, a bump, or nothing. On a rail every hit is a fall.
     if (limit < hardness || MotionState == MS_Railslide) {
         tCollideInfo hit;
         hit.Pos = Position + direction * slot->XYDist;
@@ -224,10 +230,10 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
 INCLUDE_ASM("ai/boardercollide", doBump__8cBoarderRC8t4Vectori);
 #ifdef SKIP_ASM
 // Shakes a rider who touches something too softly to fall: the animation goes by the side the surface is on
-// (SSX 3's cRider::doBump).
-void cBoarder::doBump(const t4Vector& normal, int arg)
+// (SSX 3's cRider::doBump). It costs some boost, unless isObject is set.
+void cBoarder::doBump(const t4Vector& normal, int isObject)
 {
-    if (ControlState != CS_Bump && !arg) {
+    if (ControlState != CS_Bump && !isObject) {
         flagEventBoostPowerUp(-0.02001444f);
     }
     if (ControlState != CS_Cruise && ControlState != CS_Prewind) {
@@ -319,6 +325,7 @@ void cBoarder::checkObjectCollisions()
                     reactToCollision(hit, hit.Reflect, speed);
                 }
                 if (hit.Vel < 0.0f) {
+                    // Push the roller away with 0.3 of the speed given back.
                     float closing = hit.Vel * 1.3f;
                     t4Vector r = position - roller->Pose.P;
                     float inverse = 1.0f;
@@ -475,6 +482,7 @@ void cBoarder::checkRailBoardCollisions()
     } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
                RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
                RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        // Not in the middle of a trick: its animation has to be past its fourth mark.
         if (!RiderAnim.isCurrentAnimEventSet(4, kSEQR_Body)) {
             canLand = false;
         }
@@ -482,6 +490,7 @@ void cBoarder::checkRailBoardCollisions()
     if (!canLand) {
         return;
     }
+    // Near enough? RailBoardTolScale goes between the narrow limits (0) and the wide ones (1).
     float amount = RailBoardTolScale.X;
     float x = side * offset;
     float y = front * offset;
@@ -495,6 +504,7 @@ void cBoarder::checkRailBoardCollisions()
         speed = least(speed, ~Velocity);
         Velocity = speed * info.Inorm;
         Velocity.Vector.Z *= 0.1f;
+        // How the board lies on the rail: along it, along it backwards, or across it.
         float across = side * info.Inorm;
         float height = up * info.Inorm;
         float angle = EA::Math::fATan2(height, across);

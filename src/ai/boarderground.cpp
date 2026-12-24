@@ -46,7 +46,7 @@ INCLUDE_ASM("ai/boarderground", applyJumpPop__8cBoarderf);
 // Makes the rider jump, by how long the crouch lasted (SSX 3's cRider::applyJumpPop).
 void cBoarder::applyJumpPop(float minimum)
 {
-    float strength = Entry->Stats[kAbility_JumpPop] * 0.78700274f * 0.003921569f + 0.09851468f;
+    float strength = Entry->Stats[kAbility_JumpPop] * 0.78700274f * (1.0f / 255.0f) + 0.09851468f;
     float held = LaunchAmount - Crouch.X;
     float pop = held < 0.0f ? 0.0f : held;
     float speed = ~Velocity;
@@ -66,6 +66,7 @@ void cBoarder::applyJumpPop(float minimum)
         float cosMin = fCos(deg2rad(50));
         float cosMax = fCos(deg2rad(70));
         float steep = (GroundNormal.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
+        // Up a steep wall, as in a pipe, the jump goes more along the wall; elsewhere away from the ground.
         if (SlipDir.Vector.Z < 0.0f || steep < 0.0f || Velocity.Vector.Z < 0.0f) {
             t4Vector normal = !(GroundNormal + SlipDir * 0.2f);
             Velocity += normal * pop;
@@ -315,6 +316,7 @@ void cBoarder::updateSkeleton()
         }
     }
     RiderMatrix.setOffset(Position + RideHeight * DampGroundNormal + Entry->Scale * LeanOffset.X * DigDir);
+    // Spins and flips turn the rider about the middle of the body.
     if (SpinAngle != 0.0f || FlipAngle != 0.0f) {
         float height = Model.getSkeleton(Model.PartSkeletons[0])->getMiddle().Vector.Z;
         RiderMatrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
@@ -337,13 +339,15 @@ void cBoarder::updateSkeleton()
         if (MotionState == MS_Ground || MotionState == MS_Static) {
             place += DampGroundNormal * KneeOffset * Entry->Scale;
         }
+        // Pose the body so that its feet are on the board, or on the ground for a rider who walks.
         t4Vector first;
         t4Vector second;
         if (Entry->WalksWithoutBoard) {
             if (MotionState == MS_Ground || MotionState == MS_Railslide) {
+                // Both feet have made their step after 800 units: they go back and forth and up in turns.
                 float sine;
                 float cosine;
-                fSinCos(ForwardDistance * (-0.00785398204f / Entry->Scale), &sine, &cosine);
+                fSinCos(ForwardDistance * (-EA::Math::kPi / 400.0f / Entry->Scale), &sine, &cosine);
                 t4Vector base = Position - RiderMatrix.getOffset();
                 base = RiderMatrix.getOffset() + base * Up * Up;
                 float width = Entry->Scale * 15.0f;
@@ -376,6 +380,7 @@ void cBoarder::updateSkeleton()
     } else {
         Model.poseBody(&RiderMatrix);
     }
+    // The corners, by how far the board of each kind reaches from its middle.
     RiderMatrix.translate(center);
     const t4Matrix& board = BoardMatrix;
     t4Vector middle = BoardMatrix.getOffset();

@@ -1518,26 +1518,27 @@ void cBoardTrailRing::update(cBoarder* boarder)
         return;
     }
 
-    t4Vector rightFront; // the names of the four corners are guesses
-    t4Vector leftFront;
-    t4Vector leftBack;
-    t4Vector rightBack;
+    t4Vector tip0; // the corners of the board; of a rider who has fallen, the hands and the board
+    t4Vector tip1;
+    t4Vector tail0;
+    t4Vector tail1;
     if (boarder->MotionState == MS_Ground) {
-        rightFront = boarder->BoardCorners.Rows[0];
-        leftFront = boarder->BoardCorners.Rows[1];
-        leftBack = boarder->BoardCorners.Rows[2];
-        rightBack = boarder->BoardCorners.Rows[3];
+        tip0 = boarder->BoardCorners.Rows[0];
+        tip1 = boarder->BoardCorners.Rows[1];
+        tail0 = boarder->BoardCorners.Rows[2];
+        tail1 = boarder->BoardCorners.Rows[3];
     } else {
         const t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
-        rightFront = bones[kRiderJoint_Hand1].getOffset();
-        leftFront = bones[kRiderJoint_Hand0].getOffset();
-        leftBack = boarder->BoardCorners.Rows[0];
-        rightBack = boarder->BoardCorners.Rows[3];
+        tip0 = bones[kRiderJoint_Hand1].getOffset();
+        tip1 = bones[kRiderJoint_Hand0].getOffset();
+        tail0 = boarder->BoardCorners.Rows[0];
+        tail1 = boarder->BoardCorners.Rows[3];
     }
 
     t4Vector side = !(boarder->Velocity % boarder->GroundNormal);
-    t4Vector across = rightFront - rightBack;
-    t4Vector other = leftFront - leftBack;
+    // The track is as wide as the longer of the board's two diagonals, seen along the way the rider goes.
+    t4Vector across = tip0 - tail1;
+    t4Vector other = tip1 - tail0;
     float acrossWidth = across * side;
     float otherWidth = other * side;
     // The edge of the track that faces the light is drawn brighter, the other darker, and more so the further the rider leans.
@@ -1603,8 +1604,8 @@ void cBoardTrailRing::update(cBoarder* boarder)
     }
 
     // The piece between the last record and the board, which moves on every frame.
-    across = rightFront - leftFront;
-    other = rightFront - leftBack;
+    across = tip0 - tip1;
+    other = tip0 - tail0;
     acrossWidth = side * across;
     otherWidth = side * other;
     if (EA::Math::fAbs(otherWidth) > EA::Math::fAbs(acrossWidth)) {
@@ -2374,9 +2375,9 @@ void cBoarderRender::updateStreamers()
         if (BoostWarp > 0.0f || SpeedBoostSec > 0.0f) {
             if (SpeedBoostSec > 0.0f) {
                 HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayRed);
-            } else if (BoostWarp > 0.66599226f) {
+            } else if (BoostWarp > kBoostLevelHigh) {
                 HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayRed);
-            } else if (BoostWarp > 0.333629936f) {
+            } else if (BoostWarp > kBoostLevelMedium) {
                 HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayOrange);
             } else {
                 HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayYellow);
