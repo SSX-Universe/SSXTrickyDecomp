@@ -62,7 +62,7 @@ public:
     virtual int hasBounds() { return 0; }
     // Descriptive name: the instance, as a number.
     virtual int getInstance() { return reinterpret_cast<int>(Instance); }
-    virtual void func_0013B7A0() {}
+    virtual void func_0013B7A0() {} // empty, as the two below; no node has its own and no caller was found
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end) {}
     // Descriptive name: something other than a rider hit it.
     virtual void bump(const tCollideInfo* collide, const tIntersectInfo* hit) { wakeUp(); }

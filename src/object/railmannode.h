@@ -910,7 +910,7 @@ public:
     cCameraNode(const int bucket, const tCameraNodeData* params);
     virtual ~cCameraNode();
     virtual void update();
-    // Four empty functions that nothing calls.
+    // Four empty functions; no caller found.
     void func_001493E0() {}
     void func_001493D8() {}
     void func_001493D0() {}

@@ -67,7 +67,7 @@ void cBlockMan::purge()
 INCLUDE_ASM("bx/blockman", MemPool_Alloc);
 #ifdef SKIP_ASM
 // Takes a free block from the first group whose blocks are big enough and still has one. When none does it
-// returns 0, which operator new passes on to its caller.
+// returns 0, and so does operator new. Only the callers that give new the flag 0x20000000 test for that.
 void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6)
 {
     cBlockMan* man = static_cast<cBlockMan*>(pool);
