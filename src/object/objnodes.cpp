@@ -1,14 +1,31 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#include "object/objnodes.h"
-#include <stdio.h>
-#include "stricmp.h"
 #ifdef SKIP_ASM
-#include "object/counternode.h"
-#include "render/ps2lightman.h"
+// The order of the headers is the one that retail's .rodata shows.
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#endif
+#include "object/objnodes.h"
+#ifdef SKIP_ASM
+#include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bankmanager.h"
+#include "ai/boarderhandler.h"
+#include "main/memcard.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+#include "object/railmannode.h"
+#include "main/lessonman.h"
 #include "render/ps2graphicsman.h"
+#include "object/scriptnode.h"
+#include "ui/resultsoverlay.h"
+#include "main/game.h"
+#include "main/gamedata.h"
+#include "object/counternode.h"
+#include "stricmp.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include <stdio.h>
 #endif
 
 INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);

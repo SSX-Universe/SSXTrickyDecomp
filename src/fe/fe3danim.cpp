@@ -8,6 +8,7 @@
 #include "fe/fe3danim.h"
 #include "realmem.h"
 #include "object/counternode.h"
+#include "ai/ai.h"
 #include "object/objnodes.h"
 #include "render/lightman.h"
 #include "render/graphicsman.h"

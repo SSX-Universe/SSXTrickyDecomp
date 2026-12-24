@@ -1,17 +1,30 @@
 #include "common.h"
 #include "math/eamath.h"
+#ifdef SKIP_ASM
+// The order of the headers is the one that retail's .rodata shows.
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "main/memcard.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+#include "camera/camera.h"
+#include "sound/bankmanager.h"
+#endif
 #include "util/debugmenu.h"
 
 #ifdef SKIP_ASM
-#include "ai/ai.h"
-#include "bx/appman.h"
-#include "main/gamedata.h"
-#include "render/ps2bezierman.h"
 #include "render/ps2graphicsman.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
+#include "main/gamedata.h"
+#include "replay/replay.h"
 #include "sound/bxaudio.h"
 #include "stdio.h"
 #include "ui/overlayman.h"
 #include "ui/replayoverlay.h"
+#include "ui/resultsoverlay.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
@@ -21,31 +34,10 @@ extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
 void bxLogPrint(char* format, ...);
 void divideScreen(cGame* game);
 
-static const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
-    { "FullScreen", 0 },
-    { "WideScreen", 1 },
-    { "Animorphic", 2 },
-};
-static const tCFMEnumTag StereoModeNames[] = { // descriptive name
-    { "Mono", 0 },
-    { "Stereo", 1 },
-    { "3D", 2 },
-};
-static const tCFMEnumTag LanguageNames[] = { // descriptive name
-    { "American", 0 },
-    { "British", 1 },
-    { "German", 2 },
-    { "French", 3 },
-    { "Japanese", 4 },
-};
-static const tCFMEnumTag PresetNames[] = { // descriptive name
-    { "Tasty Mix", 0 },
-    { "Music/SFX Only", 1 },
-    { "Speech/SFX Only", 2 },
-    { "SFX Only", 3 },
-    { "Music Only", 4 },
-    { "No Sound", 5 },
-};
+extern const tCFMEnumTag DisplayFormatNames[];
+extern const tCFMEnumTag StereoModeNames[];
+extern const tCFMEnumTag LanguageNames[];
+extern const tCFMEnumTag PresetNames[];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __15cResolutionMenu);
@@ -104,6 +96,12 @@ INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CC8);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __18cRenderOptionsMenu);
 #ifdef SKIP_ASM
+const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
+    { "FullScreen", 0 },
+    { "WideScreen", 1 },
+    { "Animorphic", 2 },
+};
+
 cRenderOptionsMenu::cRenderOptionsMenu()
     : Title("Render Options"), Space(10), BezierItem(&BezierMenu, "Bezier Options"),
       SnowFallItem(0, &SnowFall, "Snow fall:", "On", "Off"),
@@ -371,6 +369,27 @@ INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F60);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __16cSoundVolumeMenu);
 #ifdef SKIP_ASM
+const tCFMEnumTag StereoModeNames[] = { // descriptive name
+    { "Mono", 0 },
+    { "Stereo", 1 },
+    { "3D", 2 },
+};
+const tCFMEnumTag LanguageNames[] = { // descriptive name
+    { "American", 0 },
+    { "British", 1 },
+    { "German", 2 },
+    { "French", 3 },
+    { "Japanese", 4 },
+};
+const tCFMEnumTag PresetNames[] = { // descriptive name
+    { "Tasty Mix", 0 },
+    { "Music/SFX Only", 1 },
+    { "Speech/SFX Only", 2 },
+    { "SFX Only", 3 },
+    { "Music Only", 4 },
+    { "No Sound", 5 },
+};
+
 cSoundVolumeMenu::cSoundVolumeMenu()
     : MusicVolumeItem(0, &MusicVolume, 0, 11, "Music Volume"), SFXVolumeItem(1, &SFXVolume, 0, 11, "SFX Volume"),
       PAVolumeItem(2, &PAVolume, 0, 11, "PA Volume"),

@@ -24,6 +24,7 @@
 #include "bx/bxobjnode.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
+#include "ai/ai.h"
 #include "object/objnodes.h"
 #include "object/scriptnode.h"
 #include "synctask.h"

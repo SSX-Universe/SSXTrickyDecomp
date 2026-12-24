@@ -2,7 +2,7 @@
 #define OBJECT_OBJNODES_H
 
 #include "common.h"
-#include "ai/ai.h"
+#include "bx/bxobjnode.h"
 #include "object/objunknown346488.h"
 #include "util/courseresolve.h"
 
