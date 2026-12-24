@@ -322,6 +322,11 @@ _Unknown/tu_00196CB8 .bss 0x003CE0A8
 _Unknown/tu_00196D88 .bss 0x003CE118
 _Unknown/tu_00196E58 .bss 0x003CE188
 _Unknown/tu_001D9BA8 .bss 0x003D0EF0
+_Unknown/tu_001EA408 =__ti10cBezierMan 0x003BBBE0
+_Unknown/tu_001EA408 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_001EA408 =__ti11cLoadModule 0x003BBB60
+_Unknown/tu_001EA408 =__ti13cExecutionMan 0x003BBB88
+_Unknown/tu_001EA408 =__ti17cPS2LensFXObjNode 0x0040BAC8
 _Unknown/tu_001FF6F0 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_001FF6F0 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_001FF6F0 =__ti15cVideoStreamMan 0x0040BB18
