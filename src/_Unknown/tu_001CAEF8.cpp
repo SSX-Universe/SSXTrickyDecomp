@@ -3,7 +3,7 @@
 #include "bx/appman.h"
 #include "filesys.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {

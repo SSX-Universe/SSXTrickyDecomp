@@ -290,7 +290,7 @@ void cFE3DStateOptions::func_0029F720()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     if (menu->Unknown140->ID == 8) {
@@ -1271,21 +1271,21 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
         D_0032B390.Options.Unknown1678 = 0;
         break;
     case 9: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         D_0032B390.Options.Unknown167C = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 10: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         D_0032B390.Options.Unknown167C = 1;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 11: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         D_0032B390.Options.Unknown167C = 2;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());

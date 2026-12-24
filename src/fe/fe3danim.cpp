@@ -10,7 +10,7 @@
 #include "object/counternode.h"
 #include "object/objnodes.h"
 #include "render/lightman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "video/videostreamman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
@@ -58,7 +58,7 @@ INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 void cFE3DGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + Unknown70);
         tLightMats lights;
@@ -117,7 +117,7 @@ INCLUDE_ASM("fe/fe3danim", render__18cFE3DMovieGeometryi);
 void cFE3DMovieGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + Unknown70);
         if (Unknown0B0 >= 0) {
@@ -292,7 +292,7 @@ void cFE3DCamera::render(int value)
         setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
         rotate(view, axis, Unknown90.Vector.Y);
         view.translate(Unknown80);
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetViewportPerspective(Unknown0A0, Unknown0A4, Unknown0A8);
         graphics->SetView(view);
         drawWorld(reinterpret_cast<cAIUnknownView*>(&Unknown80));
@@ -374,7 +374,7 @@ void cFE3DCameraScripted::render(int value)
         Unknown90 = angles;
         Unknown0A0 = fov;
         Unknown80 = position;
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetViewportPerspective(fov, Unknown0A4, Unknown0A8);
         graphics->SetView(view);
         drawWorld(reinterpret_cast<cAIUnknownView*>(&eye));

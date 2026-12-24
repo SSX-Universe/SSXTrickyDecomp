@@ -7,14 +7,14 @@
 #include "fe/fe3dscene.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 // These two add the static initialiser retail has.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
 static inline void updateScene()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cAppMan::TheAppMan->Unknown734->Scene.update();
     while (!graphics->IsRenderReady()) {
     }

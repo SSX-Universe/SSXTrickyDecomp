@@ -4,7 +4,7 @@
 #include "_Unknown/tu_00268940.h"
 #include "fe/fe3dstate.h"
 #include "bx/appman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "ui/overlayman_callees.h"
 #include "render/bxps2tex.h"
 #include "render/unknown337fe8.h"
@@ -40,7 +40,7 @@ INCLUDE_ASM("_Unknown/tu_00268940", drawBox__11cFE3DDialog);
 // Draws the box: its middle and the inner strips along the edges in the dialog's colour, then the edges over them.
 void cFE3DDialog::drawBox()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
     float half = EdgeHeight * 0.5f;
@@ -135,7 +135,7 @@ INCLUDE_ASM("_Unknown/tu_00268940", render__11cFE3DDialogi);
 void cFE3DDialog::render(int value)
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + 1);
         cFE3DWGroup::render(value);
@@ -149,7 +149,7 @@ INCLUDE_ASM("_Unknown/tu_00268940", renderText__11cFE3DDialog);
 void cFE3DDialog::renderText()
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + Unknown70);
         drawBox();

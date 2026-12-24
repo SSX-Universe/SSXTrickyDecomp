@@ -5,7 +5,7 @@
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -146,7 +146,7 @@ void cFE3DWList::render(int value)
     if (Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     switch (ListKind) {
@@ -202,7 +202,7 @@ void cFE3DWList::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     if (ListKind == 2) {

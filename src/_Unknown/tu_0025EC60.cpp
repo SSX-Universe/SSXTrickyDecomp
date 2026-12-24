@@ -192,7 +192,7 @@ void loadCourse(cObjUnknown346488* obj, int course)
     }
 
     markLoadStep("InitMap1");
-    cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
     int map;
     switch (course == -1 ? 12 : D_0032B390.Roster.Unknown31C) {
     case 0:
@@ -718,7 +718,7 @@ INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260458__FP17cObjUnknown346488PC14cAIU
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
 void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
         t4Vector min;

@@ -4,7 +4,7 @@
 #include "fe/fe3dstatebase.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -57,7 +57,7 @@ INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 void cFE3DGroup::render(int value)
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
+        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + Unknown70);
         cUnknown270218 matrix;
@@ -76,7 +76,7 @@ INCLUDE_ASM("ui/uidef", renderText__10cFE3DGroup);
 void cFE3DGroup::renderText()
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
+        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + Unknown70);
         cListFE3DRenderTextOp op;

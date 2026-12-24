@@ -9,7 +9,7 @@
 #include "math/eamath.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "string.h"
 
 extern const float D_003A3F68[18]; // the masses of a boarder's collision spheres
@@ -542,7 +542,7 @@ INCLUDE_ASM("intersect/riderspheretree", Draw__C18cBoarderSphereTree);
 // Draws the bounding sphere (blue) and the active spheres (red).
 void cBoarderSphereTree::Draw() const
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->DrawSphere(boundCen, boundRad, tARGB(1.0f, 0.0f, 0.0f, 1.0f), -1);
     for (int i = 0; i < Count; i++) {
         if (sphMask & (1 << i)) {

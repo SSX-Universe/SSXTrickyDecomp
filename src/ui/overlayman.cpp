@@ -34,7 +34,7 @@
 #include "render/font.h"
 #include "util/menu.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "realmem.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
@@ -324,7 +324,7 @@ INCLUDE_ASM("ui/overlayman", render__11cOverlayMan);
 // Draws the overlays, each in two passes.
 void cOverlayMan::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int layer = graphics->GetDrawLayer();
     graphics->PushViewport();
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -528,7 +528,7 @@ void cScreenOverlay::func_001A7F40()
         int view = game->CurrentView;
         if (Flags == 0xFFFFFFFF) {
             if (view == game->Unknown298 - 1) {
-                cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+                cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
                 graphics->PushViewport();
                 graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
                 graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -551,7 +551,7 @@ void cScreenOverlay::func_001A8110()
         int view = game->CurrentView;
         if (Flags == 0xFFFFFFFF) {
             if (view == game->Unknown298 - 1) {
-                cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+                cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
                 graphics->PushViewport();
                 graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
                 graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
@@ -1129,7 +1129,7 @@ INCLUDE_ASM("ui/overlayman", drawTitle__16cBackdropOverlayPCUsif);
 #ifdef SKIP_ASM
 void cBackdropOverlay::drawTitle(const unsigned short* text, int layer, float y)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float scale = 0.79f;
     float inset = -2.0f;
     float shift = 0.0f;
@@ -1160,7 +1160,7 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
     } else {
         Unknown2C = height;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     D_00337FE8.Unknown10 = 0.15f;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(2, 2, 0.08f);
@@ -1202,7 +1202,7 @@ INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayiffff);
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
 void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, float height)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(0x2A));
     if (flags & 1) {
@@ -1253,7 +1253,7 @@ INCLUDE_ASM("ui/overlayman", drawPromptMessage__16cBackdropOverlay);
 #ifdef SKIP_ASM
 void cBackdropOverlay::drawPromptMessage()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     graphics->SetTextureClamp(1, 0);
     int layer = graphics->GetDrawLayer();
@@ -1315,7 +1315,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
         }
         gSelectedTextScale += gSelectedTextScaleStep;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     graphics->SetTextureClamp(1, 0);
     float lineHeight = Unknown04->MaxCharHeight * scale + 4.0f;
@@ -1473,7 +1473,7 @@ INCLUDE_ASM("ui/overlayman", func_001AB028__15cResultsOverlay);
 #ifdef SKIP_ASM
 void cResultsOverlay::func_001AB028()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(5);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     graphics->SetTexture(-1, 0);
@@ -1707,7 +1707,7 @@ void cPauseMenuOverlay::renderBack()
     if (Unknown430 == 2) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float base = 100.0f;
     if (PageDepth == 0) {
         base = 95.0f;
@@ -2094,7 +2094,7 @@ void cPauseMenuOverlay::drawOptionsPage()
     // 135.0f and 0.55f: that points to a variable. 95.7% with 305.0f in every call.
     float x = 305.0f;
     float inset = 3.0f;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     graphics->SetTextureClamp(1, 0);
     graphics->SetDrawLayer(0x10);
@@ -2574,7 +2574,7 @@ void cPopFinishOverlay::renderBack()
     if (Entries[view].Unknown38 > 1.0f) {
         Entries[view].Unknown38 = 1.0f;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetPixelTest(0, 2, 0.0f);
     graphics->SetBlendMode(3);
     graphics->SetDrawLayer(0xD);
@@ -2687,7 +2687,7 @@ void cBlackFadeOverlay::renderBack()
     if (rider->Unknown44C > 0.0f) {
         cReplay* replay = game->Unknown40;
         if (!replay || !replay->isPlayback() || replay->isCameraTarget(rider)) {
-            cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+            cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
             graphics->SetDrawLayer(0xB);
             graphics->SetTexture(-1, 0);
             graphics->SetBlendMode(3);
@@ -3357,7 +3357,7 @@ void cRaceResultsOverlay::renderBack()
     } else {
         drawHeader(460.0f);
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (UnknownC8) {
         if (D_0032B390.Roster.Count == 2) {
             func_001AB028();
@@ -4581,7 +4581,7 @@ INCLUDE_ASM("ui/overlayman", renderBack__21cHiScoreRecordOverlay);
 void cHiScoreRecordOverlay::renderBack()
 {
     int mode = D_0032B390.Roster.Unknown320;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (mode == 7) {
         drawHeader(410.0f);
     } else {
@@ -4907,7 +4907,7 @@ INCLUDE_ASM("ui/overlayman", drawRect__12cSaveOverlayRC5tARGBffff);
 #ifdef SKIP_ASM
 void cSaveOverlay::drawRect(const tARGB& colour, float x, float y, float width, float height)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(0);
     graphics->SetTexture(-1, 0);
     D_00337FE8.setColour(colour);
@@ -4919,7 +4919,7 @@ INCLUDE_ASM("ui/overlayman", drawSaving__12cSaveOverlay);
 #ifdef SKIP_ASM
 void cSaveOverlay::drawSaving()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     graphics->SetTexture(-1, 0);
     D_00337FE8.Colour.A = 1.0f;
@@ -5026,7 +5026,7 @@ void cSaveOverlay::drawSaveScreen()
         bar = tARGB(0.4f, 0.15625f, 0.29296875f, 0.78125f);
     }
     cFont* font = cAppMan::TheAppMan->Unknown60;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float y = 480.0f * 0.18f;
     float step = 36.0f; // from one line to the next
     graphics->SetDrawLayer(0xB);
@@ -5113,7 +5113,7 @@ INCLUDE_ASM("ui/overlayman", drawQuestion__12cSaveOverlayPCUsT1T1i);
 void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no, int flag)
 {
     drawBackdrop(300.0f, 0x10);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(0x12);
     cFont* font = cAppMan::TheAppMan->Unknown60;
     cUnknown195FF0 text;
@@ -5239,7 +5239,7 @@ void cSaveOverlay::drawDeviceSelect()
     tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
     drawBackdrop(380.0f, 5);
     float y = 96.0f;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cFont* font = cAppMan::TheAppMan->Unknown60;
     graphics->SetDrawLayer(0xB);
     graphics->SetBlendMode(3);
@@ -5538,7 +5538,7 @@ void cPointDistributionOverlay::renderFront()
         cScreenOverlay::Unknown04->textRight(0.87f, 600.0f, 323.0f, appText(0x175));
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     drawBackdrop(460.0f, 12);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     cScreenOverlay::Unknown08->textShadowed(0.77f, 115.0f, 48.0f, appText(0xEA6));

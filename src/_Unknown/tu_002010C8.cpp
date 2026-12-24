@@ -17,7 +17,7 @@ struct tUnknown341CE8 {
 #include "main/gamedata.h"
 #include "realmem.h"
 #include "render/charmodel.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "string.h"
 // The interface colours this file's static initialiser sets up (0x002023A8).
 #include "ui/overlaycolours.h"

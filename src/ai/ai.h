@@ -13,7 +13,7 @@
 class cDebugMenu;
 class cPlayerShadow;
 struct tARGB;
-class cPS2GraphicsMan;
+class cGraphicsMan;
 union tComputerInput;
 struct tAIUnknownWipeOut;
 struct tCharModel;

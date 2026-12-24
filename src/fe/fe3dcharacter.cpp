@@ -183,7 +183,7 @@ void cFE3DCharacter::render(int value)
 {
     if (Unknown14 && func_002663E8()) {
         cFE3D* fe = cAppMan::TheAppMan->Unknown734; // read before the calls
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
         if (Unknown0B8 >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);

@@ -1693,7 +1693,7 @@ INCLUDE_ASM("util/menu", preRender__5cMenu);
 #ifdef SKIP_ASM
 void cMenu::preRender()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
     Unknown000 = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0xC);
@@ -1705,7 +1705,7 @@ INCLUDE_ASM("util/menu", postRender__5cMenu);
 #ifdef SKIP_ASM
 void cMenu::postRender()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
     graphics->SetDrawLayer(Unknown000);
     graphics->SetPixelTest(1, 2, 0.08f);
@@ -1717,7 +1717,7 @@ INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
 // Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
 void drawBox(tRect rect, tRGB colour, int)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
     graphics->SetDrawLayer(0xB);
     graphics->SetTexture(-1, 0);
@@ -1759,7 +1759,7 @@ INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 void cMenu::renderUpArrow(const tRect& rect)
 {
     drawBox(rect, kFocusItemBoxColour, 1);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
     D_00337FE8.setColour(kItemTextColour);
@@ -1775,7 +1775,7 @@ INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
 void cMenu::renderDownArrow(const tRect& rect)
 {
     drawBox(rect, kFocusItemBoxColour, 1);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
     D_00337FE8.setColour(kItemTextColour);
@@ -1929,7 +1929,7 @@ void cColorMenuItem::render(tRect rect)
     cFont* font = Menu->MenuSys->Font;
     font->text(valueX - font->textExtent(text, 0, 1.0f), rect.Y + 1, text, 1.0f);
 
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
     tRect bar(barX, rect.Y + rect.H - 13, 0xB6, 11);
@@ -1964,7 +1964,7 @@ INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemG5tRect);
 void cRGBTitleMenuItem::render(tRect rect)
 {
     textRender(rect, Caption, 0, 0);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     D_00337FE8.setColour(*Color);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);

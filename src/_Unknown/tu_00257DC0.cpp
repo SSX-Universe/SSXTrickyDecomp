@@ -9,7 +9,7 @@
 #include "main/gamedata.h"
 #include "math/eamath.h"
 #include "object/scriptnode.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_00257DC0__12cAIUnknown28);

@@ -2393,7 +2393,7 @@ inline cLineBuilder::~cLineBuilder()
         header[1] = 0;
         header[2] = 0;
         header[3] = static_cast<unsigned long>(static_cast<unsigned int>(qwc - 2) | 0x50000000) << 32;
-        cAppMan::TheAppMan->Unknown724->AddDMAToWorld(DMATag, end, false);
+        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724)->AddDMAToWorld(DMATag, end, false);
     }
 }
 

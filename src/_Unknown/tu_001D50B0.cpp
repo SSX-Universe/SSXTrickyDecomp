@@ -9,7 +9,7 @@
 #include "bx/bxutil.h"
 #include "render/particle.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "bx/appman.h"
 #include "render/bxps2tex.h"
 
@@ -417,7 +417,7 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", render__11tNodeEffect);
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
 void tNodeEffect::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }

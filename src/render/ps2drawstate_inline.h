@@ -2,9 +2,8 @@
 #define RENDER_PS2DRAWSTATE_INLINE_H
 
 // Descriptive file name. tPS2DrawState's virtual function is inline: retail has it in render/bxps2tex and once more in
-// render/ps2graphicsman (0x1EA138), each time with the type info behind it. The body is kept apart from the class because far more units
-// include render/ps2graphicsman.h than have the class's name string in retail (23), and with the body all of them would get the string.
-// In render/ps2graphicsman.cpp it comes before render/ps2graphicsman.h: retail has the copy behind cPS2GraphicsMan's functions.
+// render/ps2graphicsman (0x1EA138), each time with the type info behind it. The body is kept apart from the class because
+// render/bxps2tex.h needs the class too, and more units include that than have the class's name string in retail (23).
 
 #include "render/ps2drawstate.h"
 

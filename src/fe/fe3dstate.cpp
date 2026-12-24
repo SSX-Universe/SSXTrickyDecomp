@@ -17,7 +17,7 @@
 #include "fe/fe3dtextentry.h"
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"

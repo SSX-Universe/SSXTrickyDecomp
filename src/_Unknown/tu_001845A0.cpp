@@ -165,7 +165,7 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 table->applyOptions();
                 Unknown3CB0 = 1;
-                cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+                cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
                 tRGB scale = graphics->GetRGBScale();
                 float low = 0.0f;
                 float brightness = Options.Unknown16AC + 0.5f;

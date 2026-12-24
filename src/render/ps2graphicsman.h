@@ -2,7 +2,9 @@
 #define RENDER_PS2GRAPHICSMAN_H
 
 #include "render/graphicsman.h"
-#include "render/ps2drawstate.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate_inline.h"
 
 // The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
 // declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are
@@ -295,19 +297,6 @@ public:
     /* 0x1D94 */ char Unknown1D94[0xC];
 };
 
-// A vertex of a line strip (SSX 3's name and layout; size 0x30).
-struct tBxVertex {
-    /* 0x00 */ float U;
-    /* 0x04 */ float V;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ unsigned int R;
-    /* 0x14 */ unsigned int G;
-    /* 0x18 */ unsigned int B;
-    /* 0x1C */ unsigned int A;
-    /* 0x20 */ t4Vector Position;
-};
-
 // Writes GS line primitives into a packet (SSX 3's class and names; size 0x10 here). RenderLineStrip calls its members
 // and retail emits them at the end of the file, so they are inlines defined after it.
 class cLineBuilder {
@@ -326,5 +315,47 @@ public:
 // The GS (cause 2) and DMA channel 1 interrupt handlers; arg is the graphics manager.
 int GSInterruptHandler(int cause, void* arg, void* addr);
 int DMAInterruptHandler(int channel, void* arg, void* addr);
+
+// The PS2 grid mesh. Only what the destructor uses is declared.
+class cPS2GridMesh : public cGridMesh {
+public:
+    cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags);
+    virtual ~cPS2GridMesh();
+
+    virtual bool IsOk(); // slot 1 (SSX 3's name and slot)
+    virtual void Update(t3Vector* verts); // slot 2 (SSX 3's, packs the vertices into the buffer not in use)
+    virtual void Update(t2Vector* uvs); // slot 3 (the same for the UVs)
+    virtual void Update(t3Vector* verts, t3Vector* colours); // slot 4 (the vertices and their colours)
+    virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs); // slot 5 (SSX 3's: all three)
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix); // slot 6 (SSX 3's: renders with the first material's texture)
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix); // slot 7
+
+    int GetPacketSize(int numStrip, int stripLen); // splits the strips into chunks; returns one buffer's size (SSX 3's name)
+    void BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem); // points the strips into mem (SSX 3's name)
+    // Unnamed, SSX 3's names (this is unused here: the scales are constants).
+    void PackUv(short* uvs, int index, const t2Vector& uv); // packs a UV to 4.12 fixed point
+    void PackColour(short* colours, int index, const t3Vector& colour); // packs a colour to 16-bit fixed point (SSX 3's name; Tricky's takes three floats)
+    void PackVertex(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point (Update(verts) calls it)
+
+    /* 0x04 */ struct tGridChunk { // a run of strips that fits one DMA buffer (SSX 3's; GetPacketSize fills these)
+        int Size;
+        int NumStrips;
+        int NumVertices;
+    } Chunks[2];
+    /* 0x1C */ int NumChunks; // SSX 3's name
+    /* 0x20 */ unsigned short m_iWidth; // SSX 3's name
+    /* 0x22 */ unsigned short m_iHeight;
+    /* 0x24 */ char* m_pMem; // the block that holds the packed vertex data (SSX 3's name)
+    /* 0x28 */ int m_ActiveHandle; // the strip buffer last handed to the GS; the other one is updated (SSX 3's name)
+    /* 0x2C */ int m_bUpdate; // set once a buffer has new data
+    /* 0x30 */ int BufferQwc; // the quadwords of one buffer (SSX 3's name)
+    /* 0x34 */ char* Packets[2]; // the two packed vertex buffers in m_pMem (SSX 3's name)
+    /* 0x3C */ tGridStrip* Strips[2]; // the two strip buffers (descriptive name)
+    /* 0x44 */ int m_iNumStrip; // height - 1
+    /* 0x48 */ int m_iStripLen; // width * 2
+    /* 0x4C */ cPS2GraphicsMan* m_pGfxMan;
+    /* 0x50 */ bool mbOK; // IsOk returns it
+    /* 0x54 */ tGraphicsNode* Unknown54; // the node in the graphics manager's pool that DeleteGridMesh frees
+};
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */

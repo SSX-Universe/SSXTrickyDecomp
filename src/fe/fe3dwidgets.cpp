@@ -16,7 +16,7 @@
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include <string.h>
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon
@@ -51,7 +51,7 @@ void cFE3DIcon::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
@@ -128,7 +128,7 @@ void cFE3DTiledIcon::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
@@ -309,7 +309,7 @@ void cFE3DProgressBar::renderText()
         return;
     }
     int flags = 0;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     tVec4F corner0;
@@ -776,7 +776,7 @@ void cFE3DWEntry::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     Unknown110->renderText();
@@ -939,7 +939,7 @@ void cFE3DWNameEntry::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     t4Vector position = Unknown80;
@@ -1105,7 +1105,7 @@ void cFE3DWText::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     Unknown12C.draw(-1, 0);
@@ -1234,7 +1234,7 @@ void cFE3DWSingleLineText::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
@@ -1366,7 +1366,7 @@ void cFE3DWColouredText::renderText()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int saved = graphics->GetDrawLayer();
     float x = Unknown80.Vector.X;
     graphics->SetDrawLayer(saved + Unknown70);
@@ -1613,7 +1613,7 @@ void cFE3DScrollingText::renderText()
         return;
     }
     cFont* font = Unknown188;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float y = Unknown80.Vector.Y - Unknown1A4;
     float step = font->MaxCharHeight * Unknown18C + Unknown1AC;
     int saved = graphics->GetDrawLayer();

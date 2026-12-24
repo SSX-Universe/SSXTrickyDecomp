@@ -27,7 +27,7 @@
 #include "object/objnodes.h"
 #include "object/scriptnode.h"
 #include "synctask.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
 #include "render/unknown337fe8.h"
@@ -802,7 +802,7 @@ INCLUDE_ASM("fe/fe3dscene", gainFocus__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::gainFocus()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tAIUnknownOptions* options = D_0032B390.getOptions();
     if (options != 0) {
         graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->Unknown167C));
@@ -1002,7 +1002,7 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (!graphics->IsRenderReady()) {
         return 0;
     }

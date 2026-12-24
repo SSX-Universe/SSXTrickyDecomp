@@ -9,7 +9,7 @@
 #include "bx/appman.h"
 #include "main/game.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
@@ -277,7 +277,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
             }
         }
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (func_0013B7B0() || (model->Unknown10 & 2)) {
         graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);

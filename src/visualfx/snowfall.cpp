@@ -8,7 +8,7 @@
 #include "bx/bxutil.h"
 #include "math/eamath.h"
 #include "math/vector.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 extern t3Vector D_003D0DA0;
 extern t3Vector D_003D0DB0;
@@ -242,7 +242,7 @@ void cSnowFallMan::render()
         whole -= 1.0f;
     }
     int z = static_cast<int>(whole);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0.08f);
     graphics->SetBlendMode(5);

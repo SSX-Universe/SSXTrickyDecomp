@@ -594,7 +594,7 @@ INCLUDE_ASM("ui/replayoverlay", renderBack__21cReplayControlOverlay);
 void cReplayControlOverlay::renderBack()
 {
     if (!cAppMan::TheAppMan->Unknown730->LessonMan && !Unknown498) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetBlendMode(3);
         graphics->SetTextureClamp(1, 0);
         graphics->SetDepthMask(0);
@@ -672,7 +672,7 @@ INCLUDE_ASM("ui/replayoverlay", drawStateText__21cReplayControlOverlay);
 void cReplayControlOverlay::drawStateText()
 {
     if (!cAppMan::TheAppMan->Unknown730->LessonMan) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetBlendMode(3);
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
         tARGB yellow(1.0f, 0.953f, 0.729f, 0.106f);
@@ -788,7 +788,7 @@ void cReplayControlOverlay::drawTimelineMarks()
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
             marked = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
         }
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetBlendMode(3);
         graphics->SetTextureClamp(1, 0);
         if (ViewStart + ViewTicks < now) {
@@ -923,7 +923,7 @@ void cReplayControlOverlay::drawTimeline()
         }
         float now = static_cast<int>(cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick);
         float total = Unknown378.Unknown04;
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         float left = Unknown36C * 0.8f - 204.8f;
         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
         graphics->SetBlendMode(3);
@@ -983,7 +983,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001EE660__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 void cReplayControlOverlay::func_001EE660()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->PushViewport();
     graphics->SetViewportOrthographic(0.0f, 0.0f, 512.0f, 448.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
@@ -1016,7 +1016,7 @@ void cReplayControlOverlay::func_001EE720()
     float pictureX0 = 154.0f;
     float pictureX1 = 381.0f;
     float pictureX2 = 593.0f;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(0xE);
     graphics->SetBlendMode(3);
     D_00337FE8.setColour(white);
@@ -1092,7 +1092,7 @@ void cReplayControlOverlay::drawHelp()
     }
     float centre = 320.0f;
     float scale = 0.9f;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(0xD);
     graphics->SetBlendMode(3);
     D_00337FE8.setColour(pictureColour);
@@ -1244,7 +1244,7 @@ void cReplayOverlay::onShow(int arg)
     writeSetSize(0x80000);
     writeSetFileType(0);
     PreviousRider = cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getRider();
-    cAppMan::TheAppMan->Unknown724->MinFlipWait = 2;
+    static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724)->MinFlipWait = 2;
 }
 #endif
 
@@ -1257,7 +1257,7 @@ void cReplayOverlay::onHide(int arg)
         cAppMan::TheAppMan->Unknown730->restoreViews();
     }
     cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->setRider(PreviousRider);
-    cAppMan::TheAppMan->Unknown724->MinFlipWait = 1;
+    static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724)->MinFlipWait = 1;
 }
 #endif
 

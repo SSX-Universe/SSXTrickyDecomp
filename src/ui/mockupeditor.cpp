@@ -9,7 +9,7 @@
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "string.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"

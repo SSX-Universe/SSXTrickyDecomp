@@ -1,7 +1,8 @@
 #ifndef RENDER_BXPS2TEX_H
 #define RENDER_BXPS2TEX_H
 
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
+#include "render/ps2drawstate.h"
 
 // The game's debug print (0x0023D5D0).
 void debug_printf(const char* format, ...);
@@ -91,8 +92,8 @@ struct tPS2TexSlot {
 // textures are 0x5C byte entries in an array, not pointers to records. Only what decompiled code uses is declared.
 class cPS2TexMan {
 public:
-    void Init(); // SSX 3's name (cPS2GraphicsMan::Init calls it right after creating the manager)
-    void Purge(); // SSX 3's name (cPS2GraphicsMan::Purge calls it before deleting the manager)
+    void Init(); // SSX 3's name (cGraphicsMan::Init calls it right after creating the manager)
+    void Purge(); // SSX 3's name (cGraphicsMan::Purge calls it before deleting the manager)
     // Descriptive name: Works out the texture LOD settings from the game's current view mode.
     void UpdateLodSettings(); // sets the texture filter bias from the game's view
     // Descriptive name: Lowers every texture's use count each frame and sets the LOD values again when the view mode

@@ -89,7 +89,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", __15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 cPS2VideoPlayer::cPS2VideoPlayer()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = false;
     Unknown04 = graphics->GetDisplayMode();
@@ -107,7 +107,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", _$_15cPS2VideoPlayer);
 cPS2VideoPlayer::~cPS2VideoPlayer()
 {
     REAL__MEM_free(CopyBuffer);
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = true;
     graphics->SetDisplayMode(Unknown04);
@@ -134,7 +134,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA290__15cPS2VideoPlayerP5tMpegPUc);
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
 void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
     int width = mpeg->Width;
     int height = mpeg->Height;
     int pictureWidth = width;
@@ -293,7 +293,7 @@ void cPS2VideoPlayer::unknownSlot3(int value)
     while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
         SYNCTASK_run(0);
     }
-    cAppMan::TheAppMan->Unknown724->PageFlip(true);
+    static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724)->PageFlip(true);
 }
 #endif
 

@@ -277,7 +277,7 @@ INCLUDE_ASM("main/loadmodules", onShow__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::onShow()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->func_001E1090();
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     Unknown178.addRecord(1, 1, 100, 2, 5000, 70000);
@@ -350,7 +350,7 @@ INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlo
 void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                                       float size, int context)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cFont& font = Font1;
     D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     D_00337FE8.Colour.A *= shade;
@@ -380,7 +380,7 @@ INCLUDE_ASM("main/loadmodules", drawBorder__17cFlakeSpinnerLoadP12tSpinnerSlot);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tARGB white;
     white.A = 1.0f;
     white.R = 1.0f;
@@ -398,7 +398,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (graphics->IsRenderReady()) {
         graphics->PushDrawState();
         graphics->PushViewport();
@@ -409,7 +409,7 @@ void cFlakeSpinnerLoad::unknownSlot6()
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetDrawLayer(4);
-        cAppMan::TheAppMan->Unknown724->SetScreenBrightness(0.0f);
+        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724)->SetScreenBrightness(0.0f);
         unknownSlot7();
         unknownSlot8();
         graphics->SetDrawLayer(9);
@@ -436,7 +436,7 @@ INCLUDE_ASM("main/loadmodules", drawFlake__17cFlakeSpinnerLoadff);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawFlake(float x, float value)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float width = fCos(value) * 45.0f;
     x -= 30.0f;
     x -= width * 0.5f;
@@ -453,7 +453,7 @@ INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP12tSpinnerSlot
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float width = slots[24].ScaleX;
     float height = slots[24].ScaleY;
     float right = 640.0f - width;
@@ -570,7 +570,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__10cFirstLoad);
 void cFirstLoad::unknownSlot7()
 {
     if (Unknown40C >= 0) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetTexture(Unknown40C, 0);
         tARGB white;
         white.A = 1.0f;
@@ -1126,7 +1126,7 @@ void c1PTrackLoad::unknownSlot7()
         mode = D_0032B390.Unknown3818;
     }
     float scale = 80.0f / Slots[1].ScaleY;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (UnknownE24) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -1673,7 +1673,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (UnknownF14) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2098,7 +2098,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (Unknown1E60) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2232,7 +2232,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (Unknown9EC) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2418,7 +2418,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::unknownSlot7()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (UnknownD70) {
         drawBackdrop(Slots);
         drawBorder(Slots);
@@ -2443,7 +2443,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::unknownSlot8()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     cUnknown19DEC0 title;
     cUnknown19E388 line;
     title.func_0019E380(&Font0);

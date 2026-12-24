@@ -20,7 +20,7 @@
 #include "math/eamath.h"
 #include "path/pathsys.h"
 #include "render/font.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "replay/replay.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayrecord.h"
@@ -877,7 +877,7 @@ void cHUDOverlay::renderFront()
     if (cAppMan::TheAppMan->Unknown730->LessonMan && cAppMan::TheAppMan->Unknown730->LessonMan->func_0014EF38()) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetDrawLayer(5);
     float scaleX = 640.0f / graphics->GetScreenWidth();
     float scaleY = 480.0f / graphics->GetScreenHeight();
@@ -904,7 +904,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     } else {
         alpha = 1.0f;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetBlendMode(3);
     graphics->SetTextureClamp(1, 0);
     graphics->SetDrawLayer(6);
@@ -1440,7 +1440,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     int layout = D_003381E4;
     tHUDRider* rider = &Riders[index];
     float alpha;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77A8() || boarder->Unknown418 >= 0) {
         alpha = 0.35f;
     } else {

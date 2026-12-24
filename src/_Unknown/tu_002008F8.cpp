@@ -11,7 +11,7 @@
 #include "object/objunknown346488.h"
 #include "render/ps2bezierman.h"
 #include "render/lightmangeneric.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "main/gamedata.h"
 
 // Descriptive name: keeps a level of detail between two others.
@@ -43,7 +43,7 @@ INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP17cObjUnknown346488);
 void renderPatches(cObjUnknown346488* obj)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     bool skip = false;
     float nearLevel = 3.0f;
     float farLevel = 1.0f;

@@ -13,7 +13,7 @@ struct tRivalChoice {
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00167208.h"
 #include "_Unknown/tu_0016B9A0.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "ui/overlaycolours.h"
 
 extern tRivalChoice D_00335658[12];

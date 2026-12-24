@@ -80,7 +80,7 @@ void cSkyBoxObjNode::render()
     if (Data == 0) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     t4Matrix transform = t4Matrix::Identity;
     transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->func_00181D28()->View.Position.Quad;
     tLightMats lights;

@@ -15,7 +15,7 @@ struct tUnknown33F3B8 {
 #include "filesys_internal.h"
 #include "realmem.h"
 #include "realstream.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 #endif
 

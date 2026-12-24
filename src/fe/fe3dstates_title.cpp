@@ -17,7 +17,7 @@
 #include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "stdio.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"

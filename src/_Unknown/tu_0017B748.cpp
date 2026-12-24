@@ -73,7 +73,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", loadEffects__12cApplication);
 void cApplication::loadEffects()
 {
     Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;
-    cPS2TexMan* texMan = Unknown724->mTexMan;
+    cPS2TexMan* texMan = static_cast<cPS2GraphicsMan*>(Unknown724)->mTexMan;
     cUnknown1CAEF8* effects = cAppMan::TheAppMan->Unknown30;
     texMan->Unknown44 = effects->Textures[30];
     texMan->Unknown48 = effects->Textures[31];
@@ -105,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", setBrightness__12cApplicationf);
 // Sets the brightness and marks the options as changed.
 void cApplication::setBrightness(float value)
 {
-    cPS2GraphicsMan* graphics = Unknown724;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(Unknown724);
     tRGB scale = graphics->GetRGBScale();
     float low = 0.0f;
     float brightness = value + 0.5f;

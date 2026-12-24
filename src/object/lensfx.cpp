@@ -9,7 +9,7 @@
 #include "main/game.h"
 #include "object/objunknown346488.h"
 #include "render/lightman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #ifdef SKIP_ASM
 #include "math/eamath.h"
 #include "math/matrix.h"
@@ -76,7 +76,7 @@ void cLensFXObjNode::render()
         Buffer = (Buffer + 1) & 1;
     }
     NumViews[Buffer] = cAppMan::TheAppMan->Unknown730->Unknown298;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     Views[Buffer][View].mViewRect = graphics->GetViewportWindow();
     Views[Buffer][View].mViewMat = graphics->GetView();
     graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
@@ -133,7 +133,7 @@ INCLUDE_ASM("object/lensfx", func_001CC190__14cLensFXObjNode);
 // 99.6%, see doc/problematic_functions.md
 void cLensFXObjNode::func_001CC190()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
     int numHalos = NumHalos[Buffer][View]; // read once, before the calls in the loop
     for (int i = 0; i < numHalos; i++) {
@@ -273,7 +273,7 @@ void cLensFXObjNode::func_001CD040()
         return;
     }
 
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     // A sun beyond the far plane is brought in front of it and made smaller.
     float distance;
     float size;

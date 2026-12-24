@@ -3,7 +3,7 @@
 
 #include "bx/appman.h"
 #include "fe/fe3dstatebase.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // Descriptive file name. Included by fe/fe3dstate.h, after cFE3DWidget; don't include it directly. Like ui/uilistops.h it has
 // no #pragma interface, and its classes stand in the reverse of the copies' order.

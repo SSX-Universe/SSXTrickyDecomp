@@ -40,7 +40,7 @@ void cStartScreen::gainFocus()
 {
     cAppMan::TheAppMan->Unknown724->func_001E1090();
     Unknown04 = cMemCard::CreateInstance();
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->Unknown724);
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     graphics->SetScreenBrightness(0.0f);
     Unknown14B8 = 0;
@@ -59,7 +59,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot2__12cStartScreen);
 int cStartScreen::unknownSlot2()
 {
     if (Unknown44) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         while (!graphics->IsRenderReady()) {
         }
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
@@ -96,7 +96,7 @@ INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
 int cStartScreen::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (!graphics->IsRenderReady()) {
         return 0;
     }

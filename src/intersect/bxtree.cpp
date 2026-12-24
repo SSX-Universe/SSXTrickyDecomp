@@ -7,7 +7,7 @@
 #include "math/eamath.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #endif
 
 INCLUDE_ASM("intersect/bxtree", func_002391C8__Fb);

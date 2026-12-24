@@ -18,7 +18,7 @@
 #include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
 #include "_Unknown/tu_00257DC0.h"
@@ -1401,7 +1401,7 @@ INCLUDE_ASM("object/railmannode", render__13cUVScrollNode);
 void cUVScrollNode::render()
 {
     const tModelRecord* model = Instance->m_Model;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     t2Vector offsets[24];
     const t2Vector* scroll = offsets;
     for (int i = 0; i < Unknown64; i++) {
@@ -1425,7 +1425,7 @@ INCLUDE_ASM("object/railmannode", renderTexFlip__13cUVScrollNodeP27tTexFlipMater
 void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag)
 {
     const tModelRecord* model = Instance->m_Model;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     t2Vector offsets[24];
     const t2Vector* scroll = offsets;
     for (int i = 0; i < Unknown64; i++) {
@@ -1579,7 +1579,7 @@ INCLUDE_ASM("object/railmannode", render__8cTexFlip);
 // Draws the instance with this node's materials.
 void cTexFlip::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         setupMaterialRecords();
         graphics->RenderModel(Instance->m_Model,
@@ -2491,7 +2491,7 @@ INCLUDE_ASM("object/railmannode", render__13cCrowdBoxNode);
 // Draws the crowd when it is in view.
 void cCrowdBoxNode::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
@@ -2817,7 +2817,7 @@ void cMeshAnimNode::render()
     if (!MeshActive) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (!WasInView) {
         if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
             return;
@@ -3370,7 +3370,7 @@ INCLUDE_ASM("object/railmannode", render__10cMovieNode);
 // Draws the instance with the movie's current frame as its material.
 void cMovieNode::render()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int material = cAppMan::TheAppMan->Unknown730->VideoStreamMan->func_002001C8(Unknown2C);
     graphics->SetBlendMode(3);
     graphics->RenderModel(Instance->m_Model,

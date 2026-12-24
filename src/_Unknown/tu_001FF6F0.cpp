@@ -7,7 +7,7 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "realstream.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "string.h"
 #endif
 
@@ -61,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Init__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::Init()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     FrameShape = AllocStreamShape(Width, Height, 1);
     FrameSize = Width * Height * 2;
     MEM_fill(FrameShape + 1, 0, FrameSize);

@@ -6,7 +6,7 @@
 #include "math/matrix.h"
 #include "object/objunknown346488.h"
 #include "object/splinepathnode.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -105,7 +105,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", draw__14cUnknown2514C0PC14tUnknown1FA108);
 void cUnknown2514C0::draw(const tUnknown1FA108* colour)
 {
     int numSegments = Segment->Spline->NumSegments;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tAIUnknownRef80* segment = Segment->Spline->Segment;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);

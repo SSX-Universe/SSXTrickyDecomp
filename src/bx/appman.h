@@ -6,7 +6,7 @@
 #include "input/padcache.h"
 #include "bx/asyncbigfile.h"
 
-class cPS2GraphicsMan;
+class cGraphicsMan;
 class cAIUnknown72C;
 class cGame;
 class cFE3D;
@@ -180,7 +180,7 @@ public:
     // Descriptive name: the front end, 0 if it isn't running.
     cFE3D* getFE3D() { return Unknown734; }
     // Descriptive name: the graphics manager.
-    cPS2GraphicsMan* getGraphicsMan() { return Unknown724; }
+    cGraphicsMan* getGraphicsMan() { return Unknown724; }
     // Descriptive name: the pictures that drawing code takes by index.
     void* getPictures() { return Unknown728; }
     cAIUnknown72C* func_0017C328() { return Unknown72C; }
@@ -217,7 +217,7 @@ public:
     /* 0x060 */ cFont* Unknown60; // the menu font
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
-    /* 0x724 */ cPS2GraphicsMan* Unknown724;
+    /* 0x724 */ cGraphicsMan* Unknown724;
     /* 0x728 */ cUnknown1F8C98* Unknown728;
     /* 0x72C */ cAIUnknown72C* Unknown72C;
     /* 0x730 */ cGame* Unknown730; // the running game
