@@ -9,6 +9,7 @@
 #include "replay/replay.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "camera/camcontrol.h"
 #endif
 
 INCLUDE_ASM("ai/control/finishlinecontrol", isFinishWaitOver__18cFinishLineControl);
@@ -116,9 +117,6 @@ void cFinishLineControl::update(const tControlCmd& cmd)
 #endif
 
 #ifdef SKIP_ASM
-extern int gReplayCameraRider;
-extern cBxCamera gReplayCamera;
-
 // Here and not on top: retail has this header's strings (0x361378) behind the jump table of update.
 #include "ui/resultsoverlay.h"
 #endif

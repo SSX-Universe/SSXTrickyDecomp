@@ -54,7 +54,6 @@ inline const tPolyModelMesh* getMeshPolyModel(cCourseData* table, const tInstanc
     return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
 }
 
-cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the animation node a controller node is part of
 #endif
 
 INCLUDE_ASM("intersect/intersect", getGroundHeight__FP11cCourseDataRC8t4VectorPfPiP8t4Vector);

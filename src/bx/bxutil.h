@@ -58,4 +58,7 @@ inline float frand(float lo, float hi)
     return lo + (hi - lo) * (value.f - 1.0f);
 }
 
+// The game's own printf; empty in retail.
+void debug_printf(const char* format, ...);
+
 #endif /* BX_BXUTIL_H */

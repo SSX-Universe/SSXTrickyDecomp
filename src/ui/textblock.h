@@ -126,4 +126,10 @@ public:
     /* 0x1270 */ int LineWidths[0x80]; // the width of each line
 };
 
+// Descriptive name: The character that starts a heading in the scrolling text ('~').
+extern unsigned short kHeadingMark[];
+
+// Descriptive name: The character that starts a line the scrolling text leaves empty ('-').
+extern unsigned short kBlankLineMark[];
+
 #endif

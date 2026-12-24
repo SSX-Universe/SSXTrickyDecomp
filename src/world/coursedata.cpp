@@ -48,6 +48,7 @@ void freeCourseScripts(cCourseData* obj);
 #endif
 
 #include "render/ps2graphicsman.h"
+#include "world/coursedata.h"
 
 // A reflection texture of a course in data/textures/specmap.ssh (descriptive name). Size 0xC.
 struct tSpecularMap {

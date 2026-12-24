@@ -43,6 +43,8 @@
 #include "object/lensfx.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "memclass.h"
+#include "world/coursedata.h"
 // Descriptive name: The draw buckets in the order they are updated (11 entries).
 extern int kUpdateBuckets[11];
 // Descriptive name: The buckets the game updates while it is paused.
@@ -50,15 +52,8 @@ extern int kPausedUpdateBuckets[3];
 // Descriptive name: The buckets the game merges.
 extern int kMergeBuckets[1];
 
-void addPlayerCamera(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
-void loadCrowdTextures();
-int checkAllClasses();
-void loadCourse(cCourseData* obj, int course);
-void clearCrowdTextures();
-void func_001C72E8(cGame* game);
-void freeCourse(cCourseData* obj, int arg);
 
 class cVideoLoadModule : public cLoadModule {
 public:

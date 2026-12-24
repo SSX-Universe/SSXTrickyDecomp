@@ -18,4 +18,7 @@ inline const tFE3DOutfit& characterOutfit(int character, int outfit)
     return kCharacterOutfits[character][outfit];
 }
 
+// Descriptive name: Set by the Mallora cheat.
+extern int gCheatMallora;
+
 #endif /* MAIN_RIDERSTATS_H */

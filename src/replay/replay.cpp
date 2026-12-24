@@ -19,6 +19,7 @@
 #include "realmem.h"
 #include <huff.h>
 #include <string.h>
+#include "camera/camcontrol.h"
 
 // How a reference to a table entry is saved in a replay frame: its index, and what the entry holds.
 struct tReplayRefRecord {
@@ -33,16 +34,8 @@ int peekObjNodeType(cBxReplayFrame* frame);
 // Descriptive name: The buckets the replay saves and restores.
 extern const int kReplayBuckets[4];
 
-void saveAIRandom(cBxReplayFrame* data);
-void restoreAIRandom(cBxReplayFrame* data);
-void startReplayCamera(int a, int b);
-void setReplayCameraMode(int value);
-int getReplayCameraMode();
 // Set while the replay keeps more than one camera setting per player (unnamed).
 void startFade();
-// The camera's saved offsets and rider.
-void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
-void setReplayCamera(float a, float b, float c, float d, int rider, int arg);
 
 INCLUDE_RODATA("replay/replay", D_0038A0A0);
 

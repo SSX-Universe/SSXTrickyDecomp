@@ -29,13 +29,6 @@ public:
     static int getReplayCameraRider() { return gReplayCameraRider; }
 };
 
-// The camera data files cCamControl loads (the three globals gpTrackCameraFile/90/98 each hold a loaded file).
-// Descriptive name: the camera data of the current track.
-extern void* gpTrackCameraFile;
-// Descriptive name: the camera data that all tracks share.
-extern void* gpCommonCameraFile;
-// Descriptive name: the camera scripts.
-extern void* gpCameraScriptsFile;
 // The four values and the rider of the replay camera (unnamed): read them, set them, and step one of them.
 // Descriptive name: goes on to the next mode of the replay camera.
 void nextReplayCamera(int); // the argument is not read; both calls (in func_001EB6D0) pass 1
@@ -51,5 +44,10 @@ void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
 void setReplayCamera(float a, float b, float c, float d, int rider, int update);
 // Descriptive name: turns, moves or zooms the replay camera by a command.
 void moveReplayCamera(int command, float scale);
+
+// Descriptive name: adds a player's camera to the ones that are updated.
+void addPlayerCamera(void* control, void* camera);
+
+void setReplayCameraMode(int value);
 
 #endif /* CAMERA_CAMCONTROL_H */

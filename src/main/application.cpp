@@ -37,10 +37,10 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "string.h"
+#include "main/application.h"
 #endif
 
 void func_0017C1D0(void* text);
-void clearAsyncBigFileRequests();
 
 INCLUDE_RODATA("main/application", D_00385978);
 

@@ -11,14 +11,8 @@
 #include "sound/bxaudio.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
-
-unsigned int _AIrand(); // a random number
-void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-// Descriptive name: says the line for a rider who is hit by another.
-void SayPunch(cBXAudio* audio, cBoarder* rider);
-void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
-void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 
 #ifdef SKIP_ASM
 // Descriptive name: The spins of which a hard bump gives a rider one at random.

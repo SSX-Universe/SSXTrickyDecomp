@@ -16,10 +16,9 @@
 
 struct tARGB;
 #include "math/eamath.h"
+#include "ui/hudoverlay.h"
+#include "sound/ssxSpeech.h"
 
-int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
-void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
-void func_002333E0(cBXAudio* audio, cBoarder* rider);
 #endif
 
 INCLUDE_RODATA("ai/ridermetrix", D_00370180);

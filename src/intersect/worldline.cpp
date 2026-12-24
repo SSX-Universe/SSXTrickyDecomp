@@ -6,8 +6,6 @@
 #include "intersect/worldline.h"
 #include "math/matrix3.h"
 
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
-
 INCLUDE_ASM("intersect/worldline", __10cWorldLineRC8t4VectorT1f13tIntPrecision);
 #ifdef SKIP_ASM
 // The box is the segment's bounds (SSX 3's body).

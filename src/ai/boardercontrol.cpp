@@ -1,16 +1,222 @@
 #include "common.h"
-#include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "ai/boarderhandler.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
+#include "main/lessonman.h"
+#include "ai/ai.h"
 #include "main/riderstats.h"
-#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
 
-void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
-void SayBadReaction(cBXAudio* audio, cBoarder* rider);
+INCLUDE_ASM("ai/boardercontrol", setupLean__8cBoarderf);
+#ifdef SKIP_ASM
+// SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
+void cBoarder::setupLean(float value)
+{
+    if (BoostWarp == 0.0f) {
+        value = bracket(-0.90518558f, value, 0.90518558f);
+    }
+    float fullSpeed = 1138.2727f;
+    if (BoardKind != 2) {
+        fullSpeed = 1119.0095f;
+        if (BoardKind == 0) {
+            fullSpeed = 1134.9739f;
+        }
+    }
+    float speedScale = ~Velocity / fullSpeed;
+    if (speedScale < 1.0f) {
+        value *= speedScale;
+    }
+    float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
+    if (SurfaceType == 3 || SurfaceType == 4) {
+        rate *= 0.59997261f;
+    }
+    Lean.RateSlide(value, rate);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", playJumpAnim__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", setupRailBalance__8cBoarderf);
+#ifdef SKIP_ASM
+// Like SSX 3's cRider::setupRailBalance.
+void cBoarder::setupRailBalance(float value)
+{
+    Lean.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f));
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", setupCrouchBrake__8cBoarderff);
+#ifdef SKIP_ASM
+// SSX 3's cRider::setupCrouchBrake: one of the two must be back at zero before the other moves.
+void cBoarder::setupCrouchBrake(float first, float second)
+{
+    if (first > 0.0f && Brake.X != 0.0f) {
+        Brake.RateSlide(0.0f, 5.0353317f);
+    } else if (second != 0.0f && Crouch.X > 0.0f) {
+        Crouch.RateSlide(0.0f, 5.0024881f);
+    } else {
+        moveCrouch(first);
+        moveBrake(second);
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", moveCrouch__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::moveCrouch(float value)
+{
+    if (value > 0.0f && Brake.X != 0.0f) {
+        value = 0.0f;
+    }
+    float distance = EA::Math::fAbs(value - Crouch.X);
+    float rate = distance < 0.1f ? 0.1f : distance;
+    Crouch.RateSlide(value, rate * 5.0024881f);
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", moveBrake__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::moveBrake(float value)
+{
+    if (BoostWarp == 0.0f && ControlState != CS_FinishLine) {
+        value = bracket(-1.0f, value, 1.0f);
+    }
+    float target = value;
+    float lean = Lean.X;
+    float leanTarget = Lean.Z;
+    if (target != 0.0f && Crouch.X > 0.0f) {
+        target = 0.0f;
+    }
+    if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
+        target = -value;
+        if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
+            leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
+            Brake.RateSlide(target, leanTarget);
+        }
+    }
+    float distance = EA::Math::fAbs(target - Brake.X);
+    float rate = distance < 0.1f ? 0.1f : distance;
+    if (target == 0.0f) {
+        rate = 1.1f - rate;
+    }
+    Brake.RateSlide(target, rate * 5.0353317f);
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", leavePrewind__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::leavePrewind()
+{
+    func_0012BEE0();
+    switch (RiderAnim.getCurrentAnimID(0)) {
+    case 0x218:
+        Unknown1F0.set(1.0f - Crouch.X);
+        // fall through
+    case 0x260:
+    case 0x261: {
+        playJumpAnim();
+        cSpinControlState& spin = *Unknown5AE0;
+        spin.Unknown76C = 0.0f;
+        spin.Unknown770 = 0.0f;
+        spin.Unknown58 = 0;
+        setControlState(CS_Spin);
+        break;
+    }
+    default: {
+        float amount = (Entry->Stats[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float turn = amount * Unknown220.X;
+        float flip = amount * (2.0f / 3.0f) * Unknown22C.X;
+        if (BoardKind == 2) {
+            turn *= 2.0f / 3.0f;
+        }
+        if (IsRidingFakie != 0) {
+            flip = -flip;
+        }
+        cSpinControlState& spin = *Unknown5AE0;
+        spin.Unknown76C = turn;
+        spin.Unknown770 = flip;
+        spin.Unknown58 = 0;
+        playPrewindAnim();
+        setControlState(CS_Spin);
+        break;
+    }
+    }
+    Unknown220.clear();
+    Unknown22C.clear();
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", playPrewindAnim__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::playPrewindAnim()
+{
+    switch (RiderAnim.getCurrentAnimID(0)) {
+    case 0x21A:
+        RiderAnim.play(0x227, 0, 5);
+        break;
+    case 0x219:
+        RiderAnim.play(0x226, 0, 5);
+        break;
+    case 0x21B:
+        RiderAnim.play(0x228, 0, 5);
+        break;
+    case 0x21C:
+        RiderAnim.play(0x229, 0, 5);
+        break;
+    case 0x21D:
+        RiderAnim.play(0x22A, 0, 5);
+        break;
+    case 0x21E:
+        RiderAnim.play(0x22B, 0, 5);
+        break;
+    case 0x21F:
+        RiderAnim.play(0x22C, 0, 5);
+        break;
+    case 0x220:
+        RiderAnim.play(0x22D, 0, 5);
+        break;
+    case 0x268:
+        RiderAnim.play(0x270, 0, 5);
+        break;
+    case 0x269:
+        RiderAnim.play(0x271, 0, 5);
+        break;
+    case 0x266:
+        RiderAnim.play(0x272, 0, 5);
+        break;
+    case 0x267:
+        RiderAnim.play(0x273, 0, 5);
+        break;
+    case 0x26C:
+        RiderAnim.play(0x274, 0, 5);
+        break;
+    case 0x26D:
+        RiderAnim.play(0x275, 0, 5);
+        break;
+    case 0x26A:
+        RiderAnim.play(0x276, 0, 5);
+        break;
+    case 0x26B:
+        RiderAnim.play(0x277, 0, 5);
+        break;
+    case 0x262:
+        RiderAnim.play(0x22D, 0, 5);
+        break;
+    case 0x263:
+        RiderAnim.play(0x22C, 0, 5);
+        break;
+    case 0x264:
+        RiderAnim.play(0x227, 0, 5);
+        break;
+    case 0x265:
+        RiderAnim.play(0x226, 0, 5);
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("ai/boardercontrol", playJumpAnim__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playJumpAnim()
 {
@@ -28,7 +234,7 @@ void cBoarder::playJumpAnim()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", updateTweak__8cBoarderbi);
+INCLUDE_ASM("ai/boardercontrol", updateTweak__8cBoarderbi);
 #ifdef SKIP_ASM
 // Starts, holds or ends a tweak in the air; 0x1A is none. Returns whether the trick goes on.
 bool cBoarder::updateTweak(bool start, int tweak)
@@ -141,7 +347,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", func_00127918__8cBoarderff);
+INCLUDE_ASM("ai/boardercontrol", func_00127918__8cBoarderff);
 #ifdef SKIP_ASM
 // Plays the animation that fits the direction (x, y).
 void cBoarder::func_00127918(float x, float y)
@@ -173,7 +379,7 @@ void cBoarder::func_00127918(float x, float y)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", func_00127D08__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", func_00127D08__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00127D08()
 {
@@ -188,7 +394,7 @@ void cBoarder::func_00127D08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", playBadReaction__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", playBadReaction__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playBadReaction()
 {
@@ -213,7 +419,7 @@ void cBoarder::playBadReaction()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", playGoodReaction__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", playGoodReaction__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playGoodReaction()
 {
@@ -235,4 +441,4 @@ void cBoarder::playGoodReaction()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00127298", _GLOBAL_$I$playJumpAnim__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", _GLOBAL_$I$setupLean__8cBoarderf);

@@ -60,7 +60,6 @@ inline float Dot(const t3vect& a, const t4vect& b)
 
 // Descriptive name: one rider talks to another, if the player is close to both.
 void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void fSinCos(float angle, float* sine, float* cosine);
 
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
@@ -86,5 +85,37 @@ void func_00234308(cBXAudio* audio, cBoarder* rider);
 void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.
 void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue);
+
+void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
+
+void func_002333E0(cBXAudio* audio, cBoarder* rider);
+
+// Descriptive name: says the line for an uber trick that is landed.
+void SayUberTrick(cBXAudio* audio, cBoarder* rider);
+
+// Descriptive name: the rider's remark for a good reaction, stronger from 0.65 up.
+void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
+
+// Descriptive name: the rider's remark for a bad reaction.
+void SayBadReaction(cBXAudio* audio, cBoarder* rider);
+
+// Descriptive name: Frees the breakpoints of the narrator's sentences.
+void FreeNarratorBreakpoints(cBXAudio* audio);
+
+// Announces the event and the track.
+// Descriptive name: Sends the announcer's speech events for the start of an event, by its type, track and round.
+void SayEventStart(cBXAudio* audio);
+
+// Descriptive name: has the announcer comment that the focused rider ran into another, by how the two get on.
+void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
+
+// Descriptive name: says the line for a rider who is hit by another.
+void SayPunch(cBXAudio* audio, cBoarder* rider);
+
+// One rider knocks the other down.
+// Descriptive name: Lets one of two riders speak after one hits the other.
+void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
+
+void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 
 #endif /* SOUND_SSXSPEECH_H */

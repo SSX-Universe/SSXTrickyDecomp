@@ -29,6 +29,7 @@
 // The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "sound/ssxSpeech.h"
 #endif
 
 // The volume controls' scale factors (unnamed).
@@ -53,11 +54,8 @@ extern float gIntroDuckLevel;
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 // Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
 int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
-void SayEventStart(cBXAudio* audio); // unnamed
-void FreeNarratorBreakpoints(cBXAudio* audio); // unnamed
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 

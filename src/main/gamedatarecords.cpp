@@ -8,6 +8,7 @@
 #include "realmem.h"
 #include "replay/replay.h"
 #include "ui/overlaycolours.h"
+#include "main/gamedatarecords.h"
 #endif
 
 INCLUDE_ASM("main/gamedatarecords", freeReplayFile__9cGameData);

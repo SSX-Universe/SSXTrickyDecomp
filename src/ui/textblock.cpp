@@ -13,8 +13,6 @@
 #include "ui/overlayman_callees.h"
 #include "string.h"
 
-// Adds src to the end of dest (a 16-bit strcat).
-void appendText(unsigned short* dest, const unsigned short* src);
 // Descriptive name: A space as a wide string.
 extern unsigned short kWideSpace[];
 

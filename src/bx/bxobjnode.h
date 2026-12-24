@@ -4,6 +4,9 @@
 #include "replay/recordheader.h"
 #include "common.h"
 
+class cAnimObjectNode;
+class cControllerNode;
+
 // A replay frame (the SSX 3 decomp's cBxReplayFrame): the node state is written to it and read back.
 // A block of replay data with separate write and read cursors (SSX 3's cReplayFramePtr, without the vtable).
 // Size 0x10.
@@ -169,5 +172,8 @@ public:
     static unsigned int ObjNodeSortIndex;
     static unsigned int ObjNodeNoSortIndex;
 };
+
+// The animated object a controller node is part of.
+cAnimObjectNode& func_0017D1C8(cControllerNode& node);
 
 #endif /* BX_BXOBJNODE_H */

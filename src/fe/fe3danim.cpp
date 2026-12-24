@@ -17,6 +17,7 @@
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
+#include "main/gamerender.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -155,8 +156,6 @@ void cFE3DAnim::update()
 
 INCLUDE_ASM("fe/fe3danim", render__15cFE3DAnimRotatei);
 #ifdef SKIP_ASM
-void fSinCos(float angle, float* sine, float* cosine);
-
 // Descriptive name: writes the four components of a vector.
 inline void setVector(t4Vector& v, float x, float y, float z, float w)
 {

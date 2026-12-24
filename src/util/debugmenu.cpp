@@ -32,7 +32,6 @@
 // Descriptive name: The caption of the debug menu's second line.
 extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
 
-void divideScreen(cGame* game);
 
 extern const tCFMEnumTag DisplayFormatNames[];
 extern const tCFMEnumTag StereoModeNames[];

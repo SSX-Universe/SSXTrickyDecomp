@@ -9,8 +9,6 @@
 #include "math/quat.h"
 #include "object/objunknown346488.h"
 #include "ui/overlaycolours.h"
-
-tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
 INCLUDE_ASM("ai/motion/railslidemotion", gainFocus__16cRailSlideMotioni);

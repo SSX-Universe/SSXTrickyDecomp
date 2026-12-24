@@ -9,6 +9,7 @@
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
@@ -32,11 +33,6 @@ void cAirMotion::loseFocus(int next)
     rider->Unknown13C = 0;
     rider->Unknown138 = 0.0f;
 }
-#endif
-
-#ifdef SKIP_ASM
-// Descriptive name: says the line for an uber trick that is landed.
-void SayUberTrick(cBXAudio* audio, cBoarder* rider);
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);

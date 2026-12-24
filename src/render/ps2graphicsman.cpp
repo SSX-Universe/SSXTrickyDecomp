@@ -71,8 +71,6 @@ static inline void copyQuadwords(unsigned long*& packet, const unsigned long* so
     }
 }
 
-void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
-
 // Descriptive name: turns matrix by angle about axis (what SSX 3's t4Matrix::rotate does).
 static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float angle)
 {

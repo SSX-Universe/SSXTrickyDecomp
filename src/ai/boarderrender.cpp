@@ -2360,9 +2360,6 @@ void cBoarderRender::update()
 
 INCLUDE_ASM("ai/boarderrender", updateLights__14cBoarderRender);
 #ifdef SKIP_ASM
-void getLightsAt(cCourseData* table, const t4vect* line, tBoarderRenderVector* ambient,
-    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
-
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
 void cBoarderRender::updateLights()
 {
@@ -2429,8 +2426,6 @@ void cBoarderRender::updateStreamers()
 
 INCLUDE_ASM("ai/boarderrender", updateLOD__14cBoarderRender);
 #ifdef SKIP_ASM
-void fSinCos(float angle, float* sine, float* cosine);
-
 // Picks the rider's two levels of detail from how large he is on the screen.
 void cBoarderRender::updateLOD()
 {

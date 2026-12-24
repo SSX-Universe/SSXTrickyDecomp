@@ -17,7 +17,6 @@
 t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to);
 // Descriptive name: turns part of the way from one set of angles to another.
 void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
-void fSinCos(float angle, float* sine, float* cosine);
 #endif
 
 INCLUDE_ASM("animation/skelsequence", getShortestTurn__FRC8t3VectorT0);

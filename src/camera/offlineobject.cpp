@@ -1,10 +1,29 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "camera/camera.h"
-#include "camera/camcontrol.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "camera/camdirector.h"
+#include "camera/camregion.h"
 #include "camera/camfile.h"
+#include "filesys.h"
+#include "stdio.h"
+#include "ui/overlaycolours.h"
+#endif
+
+INCLUDE_ASM("camera/offlineobject", loadCameraFile__FPPvPCc);
+#ifdef SKIP_ASM
+// Loads a camera file (.cml) if there is one.
+void loadCameraFile(void** file, const char* name)
+{
+    char path[0x100];
+    sprintf(path, "%s.cml", name);
+    *file = 0;
+    if (FILE_exists(path)) {
+        *file = REAL__loadfileadr_(path, 0);
+    }
+}
 #endif
 
 INCLUDE_ASM("camera/offlineobject", find__14cOfflineObjectPCci);
@@ -43,4 +62,4 @@ void* cOfflineObject::findOfNode(const char* name, const char* suffix, int kind)
 }
 #endif
 
-INCLUDE_ASM("camera/offlineobject", _GLOBAL_$I$find__14cOfflineObjectPCci);
+INCLUDE_ASM("camera/offlineobject", _GLOBAL_$I$loadCameraFile__FPPvPCc);
