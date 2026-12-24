@@ -6,17 +6,17 @@
 # random suffix. A unit with a public global gets its name from that global: name the retail symbol to suit instead.
 # The rule renames nothing else, and the function must still match by its own code and bytes (tools/check_func.py).
 # configure.py reads this file: run it again after an edit. Game units only (the 991111b compile).
-_Unknown/tu_00196B18 func_00196B18
-_Unknown/tu_00196BE8 func_00196BE8
-_Unknown/tu_00196C50 func_00196C50
-_Unknown/tu_00196CB8 func_00196CB8
-_Unknown/tu_00196D88 func_00196D88
-_Unknown/tu_00196E58 func_00196E58
+path/pathempty1 func_00196B18
+path/pathempty2 func_00196BE8
+path/pathempty3 func_00196C50
+path/pathempty4 func_00196CB8
+path/pathempty5 func_00196D88
+path/pathempty6 func_00196E58
 _Unknown/tu_0016E870 func_0016E870
-_Unknown/tu_001790B8 func_001790B8
-_Unknown/tu_00179138 func_00179138
-_Unknown/tu_001791B8 func_001791B8
+camera/camempty1 func_001790B8
+camera/camempty2 func_00179138
+camera/camempty3 func_001791B8
 intersect/rider_init func_00235F48
 _Unknown/tu_0010AFE8 func_0010AFE8
 sound/icepick/icepick_init func_0022A3C8__Fv
-_Unknown/tu_001D9BA8 _GLOBAL_$I$D_003D0EF0
+render/recordempty _GLOBAL_$I$D_003D0EF0

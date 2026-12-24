@@ -1,8 +1,8 @@
 address	name	unit	hand-written part	signs	checked by
 00182170	callWithFpuSaved__FiPvT1	bx/ps2main	the two register blocks, sync and ei	$f0 to $f31 saved to the frame and loaded back one after the other through $2 with no scheduling; ei; the prologue, the call and the return are compiled code	w05
-001C09D0	saveRegisters__FPUl	_Unknown/tu_001C08A8	the whole function but its return	mfc1, nop and sd of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
-001C0B60	restoreRegisters__FPCUl	_Unknown/tu_001C08A8	the whole function but its return	ld and mtc1 of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
-001C0C70	vif1IntcHandler__Fi	_Unknown/tu_001C08A8	sync and ei at the end	ei, which the compiler doesn't generate; the rest is compiled code	w05
+001C09D0	saveRegisters__FPUl	render/bxps2intc	the whole function but its return	mfc1, nop and sd of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
+001C0B60	restoreRegisters__FPCUl	render/bxps2intc	the whole function but its return	ld and mtc1 of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
+001C0C70	vif1IntcHandler__Fi	render/bxps2intc	sync and ei at the end	ei, which the compiler doesn't generate; the rest is compiled code	w05
 002576A8	LoadBasis__17cPatchTessellatorPC8t4Matrix	render/vu0patch	the whole function but its return	lqc2 of $vf1 to $vf16 in order, straight from the argument; ctc2.ni, two vnop and vcallmsr, which the compiler doesn't generate; the assembler moves the vcallmsr into the delay slot of the compiled return	w06
 00257780	GetVi1__17cPatchTessellator	render/vu0patch	the cfc2.i	cfc2.i (reads $vi1, waiting for the microprogram), which the compiler doesn't generate; the return is compiled code	w06
 002C2660	func_002C2660	shape/cmn/shplongname	the whole function	still asm; nop in the delay slot of jr after a load the compiler would put there; the next function starts right after it, off the 8-byte boundary every compiled function has	w15

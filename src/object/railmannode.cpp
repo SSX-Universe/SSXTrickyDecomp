@@ -21,7 +21,7 @@
 #include "render/lightman.h"
 #include "render/graphicsman.h"
 #include "object/scriptnode.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 #include "intersect/intersect.h"
 #include "intersect/worldsphtree.h"
 #include "sound/bxaudio.h"
@@ -37,7 +37,7 @@ void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* t
 // The course's light at a point: an ambient colour, three colours and three directions.
 void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
-// render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
+// render/lightman's functions for a model's lights, as in object/animobject.h.
 void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 

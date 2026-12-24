@@ -4,7 +4,7 @@
 
 #include "math/matrix.h"
 #include "render/mdfblendedmatrix.h"
-#include "_Unknown/tu_00203E98.h"
+#include "animation/boardermodel.h"
 
 // A rider's model as the graphics manager draws it. The tMdf types are SSX 3's (its archive's layouts are a little
 // different); the others and the members without an SSX 3 name are descriptive.

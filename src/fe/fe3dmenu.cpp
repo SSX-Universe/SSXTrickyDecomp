@@ -577,7 +577,6 @@ void cFE3DMenu::update()
 
 INCLUDE_ASM("fe/fe3dmenu", getExtent__9cFE3DMenuP8t4VectorT1);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
 {
     cListNode* node = List.first();
@@ -586,41 +585,38 @@ void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
     while (!node->isSentinel()) {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
         if (widget->Visible) {
-            t4Vector low;
-            t4Vector high;
-            widget->getExtent(&low, &high);
-            min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
-            min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
-            min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
-            min->Vector.W = low.Vector.W < min->Vector.W ? low.Vector.W : min->Vector.W;
-            max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
-            max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
-            max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
-            max->Vector.W = max->Vector.W < high.Vector.W ? high.Vector.W : max->Vector.W;
+            tBoundBox box;
+            widget->getExtent(&box.MinPoint, &box.MaxPoint);
+            min->Vector.X = box.MinPoint.Vector.X < min->Vector.X ? box.MinPoint.Vector.X : min->Vector.X;
+            min->Vector.Y = box.MinPoint.Vector.Y < min->Vector.Y ? box.MinPoint.Vector.Y : min->Vector.Y;
+            min->Vector.Z = box.MinPoint.Vector.Z < min->Vector.Z ? box.MinPoint.Vector.Z : min->Vector.Z;
+            min->Vector.W = box.MinPoint.Vector.W < min->Vector.W ? box.MinPoint.Vector.W : min->Vector.W;
+            max->Vector.X = max->Vector.X < box.MaxPoint.Vector.X ? box.MaxPoint.Vector.X : max->Vector.X;
+            max->Vector.Y = max->Vector.Y < box.MaxPoint.Vector.Y ? box.MaxPoint.Vector.Y : max->Vector.Y;
+            max->Vector.Z = max->Vector.Z < box.MaxPoint.Vector.Z ? box.MaxPoint.Vector.Z : max->Vector.Z;
+            max->Vector.W = max->Vector.W < box.MaxPoint.Vector.W ? box.MaxPoint.Vector.W : max->Vector.W;
         }
         node = node->Next;
     }
     if (PreviousArrow) {
-        t4Vector low;
-        t4Vector high;
-        static_cast<cFE3DWidget*>(PreviousArrow)->getExtent(&low, &high);
-        min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
-        min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
-        min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
-        max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
-        max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
-        max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
+        tBoundBox box;
+        static_cast<cFE3DWidget*>(PreviousArrow)->getExtent(&box.MinPoint, &box.MaxPoint);
+        min->Vector.X = box.MinPoint.Vector.X < min->Vector.X ? box.MinPoint.Vector.X : min->Vector.X;
+        min->Vector.Y = box.MinPoint.Vector.Y < min->Vector.Y ? box.MinPoint.Vector.Y : min->Vector.Y;
+        min->Vector.Z = box.MinPoint.Vector.Z < min->Vector.Z ? box.MinPoint.Vector.Z : min->Vector.Z;
+        max->Vector.X = max->Vector.X < box.MaxPoint.Vector.X ? box.MaxPoint.Vector.X : max->Vector.X;
+        max->Vector.Y = max->Vector.Y < box.MaxPoint.Vector.Y ? box.MaxPoint.Vector.Y : max->Vector.Y;
+        max->Vector.Z = max->Vector.Z < box.MaxPoint.Vector.Z ? box.MaxPoint.Vector.Z : max->Vector.Z;
     }
     if (NextArrow) {
-        t4Vector low;
-        t4Vector high;
-        static_cast<cFE3DWidget*>(NextArrow)->getExtent(&low, &high);
-        min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
-        min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
-        min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
-        max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
-        max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
-        max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
+        tBoundBox box;
+        static_cast<cFE3DWidget*>(NextArrow)->getExtent(&box.MinPoint, &box.MaxPoint);
+        min->Vector.X = box.MinPoint.Vector.X < min->Vector.X ? box.MinPoint.Vector.X : min->Vector.X;
+        min->Vector.Y = box.MinPoint.Vector.Y < min->Vector.Y ? box.MinPoint.Vector.Y : min->Vector.Y;
+        min->Vector.Z = box.MinPoint.Vector.Z < min->Vector.Z ? box.MinPoint.Vector.Z : min->Vector.Z;
+        max->Vector.X = max->Vector.X < box.MaxPoint.Vector.X ? box.MaxPoint.Vector.X : max->Vector.X;
+        max->Vector.Y = max->Vector.Y < box.MaxPoint.Vector.Y ? box.MaxPoint.Vector.Y : max->Vector.Y;
+        max->Vector.Z = max->Vector.Z < box.MaxPoint.Vector.Z ? box.MaxPoint.Vector.Z : max->Vector.Z;
     }
 }
 #endif

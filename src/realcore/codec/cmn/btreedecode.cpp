@@ -5,15 +5,15 @@
 
 // The state of the byte pair decoder.
 // Descriptive name: What each byte of the pair-packed data is.
-extern signed char* gUnpackKinds;   // per byte: 0 a plain byte, negative a pair, 1 the escape byte
+static signed char* gUnpackKinds;   // per byte: 0 a plain byte, negative a pair, 1 the escape byte
 // Descriptive name: The left half of each byte pair.
-extern unsigned char* gUnpackLeft; // the left half of each pair
+static unsigned char* gUnpackLeft; // the left half of each pair
 // Descriptive name: The right half of each byte pair.
-extern unsigned char* gUnpackRight; // the right half
+static unsigned char* gUnpackRight; // the right half
 // Descriptive name: The next byte of the packed data being unpacked.
-extern const unsigned char* gUnpackSource; // the packed data
+static const unsigned char* gUnpackSource; // the packed data
 // Descriptive name: Where the next unpacked byte goes.
-extern unsigned char* gUnpackDest; // where the next byte goes
+static unsigned char* gUnpackDest; // where the next byte goes
 #endif
 
 INCLUDE_ASM("realcore/codec/cmn/btreedecode", func_002C34D8);

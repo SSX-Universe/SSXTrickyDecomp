@@ -34,15 +34,15 @@ struct tDeci2State {
 };
 
 // Descriptive name: The state of the debug link to the host.
-extern tDeci2State gDeci2State;
+static tDeci2State gDeci2State __attribute__((aligned(64)));
 // Descriptive name: The debug link packet that is sent.
-extern char gDeci2SendBuffer[0x10000]; // sent from here
+static char gDeci2SendBuffer[0x10000] __attribute__((aligned(64))); // sent from here
 // Descriptive name: The last whole packet the debug link received.
-extern char gDeci2PacketBuffer[0x10000]; // the last whole packet
+static char gDeci2PacketBuffer[0x10000] __attribute__((aligned(64))); // the last whole packet
 // Descriptive name: Where the debug link receives into.
-extern char gDeci2ReceiveBuffer[0x10000]; // received into here
+static char gDeci2ReceiveBuffer[0x10000] __attribute__((aligned(64))); // received into here
 // Descriptive name: The driver that receives the DECI2 data.
-extern CDeci2CopydataCommDriver* gpDeci2Driver;
+static CDeci2CopydataCommDriver* gpDeci2Driver;
 
 // Descriptive name: Copies received data out, as much as fits.
 int readData(void* buffer, int size);

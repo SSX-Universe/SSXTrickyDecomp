@@ -6,7 +6,7 @@
 #include "bx/appman.h"
 #include "ai/boardercache.h"
 #include "main/memcard.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "sound/bxaudio.h"
 #include "ai/boarderhandler.h"

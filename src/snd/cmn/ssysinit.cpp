@@ -7,7 +7,6 @@
 #include "snddrv.h"
 
 extern int gotcaps;   // whether SNDSYS_getopts has set the defaults yet
-extern char* sndlibauthor; // the library's author string (SSX 3's sndlibauthor)
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);

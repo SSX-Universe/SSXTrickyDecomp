@@ -12,7 +12,7 @@
 #include "sound/bankmanager.h"
 #include "ai/boarderhandler.h"
 #include "main/memcard.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "object/railmannode.h"
 #include "main/lessonman.h"

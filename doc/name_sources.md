@@ -61,7 +61,7 @@ order is kept. The yaml's `.text` split follows that file: 174 files covering 6,
 count takes every `jal` target as a function start).
 
 - **Named (38).** The classes whose vtables sit in the file's `.rodata` all have one SSX 3 source file, so the
-  file takes that name (`input/ps2pad`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
+  file takes that name (`input/padcache`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
   files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`; joined again on 2026-12-24, see
   `doc/evidence/text_gap_borders.md`). One group, `render/ps2graphicsman`,
   holds the methods of four SSX 3 files that overlap. It takes the file with the most methods (110 of 136), and
@@ -127,7 +127,7 @@ link-order position agree.
 | Unit | Classes | Likely file | Evidence |
 | --- | --- | --- | --- |
 | `tu_0017CFE0` | cBxObjNode, cBxTypeObjNode, cBxSortObjNode, cBucketMan | SSX 3 `object/objnode.cpp` (Tricky's header is `bxobjnode.h`) | same classes and logic under `Bx` names |
-| `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/ps2pad` |
+| `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/padcache` |
 | `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
 | `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at gCourseResolver |
 | `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
@@ -200,7 +200,7 @@ Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marke
 functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
 probably its members, not a second class.
 
-Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
+Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0017AD10` (cPS2Device, beside `input/padcache`), `tu_00241BB8` (EA Huffman
 code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class, now `bx/asyncbigfile`),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 
@@ -587,6 +587,9 @@ writes (a list found at the part's own place would make it a file of its own):
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file
 with the same class and functions), "descriptive" is ours.
 
+`src/input/ps2pad.cpp` (0x17A420, `cPadDevice`) is `src/input/padcache.cpp` now, renamed by hand: SSX 3 has that class in `input/padcache`, and its
+`input/ps2pad` is the class of `tu_0017AD10`.
+
 | Placeholder | File | Name | Source |
 |---|---|---|---|
 | `tu_001000B8` | `src/ai/control/spincontrol` | real | SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl |
@@ -677,3 +680,47 @@ with the same class and functions), "descriptive" is ours.
 | `tu_002E1D80` | `src/snd/mix/supxaf` | descriptive | SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders |
 | `tu_002E3A5C` | `src/snd/mix/sflpf` | descriptive | SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders |
 | `tu_002E4510` | `src/snd/mix/sfrsf` | descriptive | SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show |
+| `tu_00170470` | `src/camera/campath` | descriptive | CamPath |
+| `tu_001714C0` | `src/camera/camregion` | descriptive | CamRegion |
+| `tu_001720C0` | `src/camera/camscene` | descriptive | CamScene |
+| `tu_001722E8` | `src/camera/camlook` | descriptive | tCamLook |
+| `tu_001731F8` | `src/camera/bxcamera` | descriptive | cBxCamera |
+| `unk_001790B0` | `src/camera/camstub` | descriptive | one empty function in front of the camera files without code; perhaps part of camera/camempty1 |
+| `tu_001790B8` | `src/camera/camempty1` | descriptive | a camera file without code: only the static initialiser of a header's colours is left |
+| `tu_00179138` | `src/camera/camempty2` | descriptive | as camera/camempty1 |
+| `tu_001791B8` | `src/camera/camempty3` | descriptive | as camera/camempty1 |
+| `tu_0017AD10` | `src/input/ps2pad` | real | SSX 3 input/ps2pad, whose cPS2PadDevice is this cPS2Device: the same libpad code, behind input/padcache as here |
+| `tu_0017B748` | `src/main/application` | descriptive | cApplication |
+| `tu_0017CC48` | `src/util/bxustr` | real | SSX 3 util/bxustr: the 16-bit string functions, usprintf and strtolower |
+| `tu_001820B0` | `src/main/main` | descriptive | main alone; SSX 3 has it in its bx/ps2main, here bx/ps2main is a file of its own |
+| `tu_001845A0` | `src/main/startscreensingle` | descriptive | cStartScreenSingle |
+| `tu_00186268` | `src/util/modelnamelist` | descriptive | cModelNameList |
+| `tu_001864F8` | `src/video/videomodule` | descriptive | cVideoModule |
+| `tu_00186BB0` | `src/util/debugmenu` | descriptive | cDebugMenu and the menus it opens |
+| `tu_00196128` | `src/ui/textblock` | descriptive | cTextBlock |
+| `tu_00196990` | `src/path/eventpath` | descriptive | cEventPath |
+| `tu_00196B18` | `src/path/pathempty1` | descriptive | a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left |
+| `tu_00196BE8` | `src/path/pathempty2` | descriptive | as path/pathempty1 |
+| `tu_00196C50` | `src/path/pathempty3` | descriptive | as path/pathempty1 |
+| `tu_00196CB8` | `src/path/pathempty4` | descriptive | as path/pathempty1 |
+| `tu_00196D88` | `src/path/pathempty5` | descriptive | as path/pathempty1 |
+| `tu_00196E58` | `src/path/pathempty6` | descriptive | as path/pathempty1 |
+| `tu_00198810` | `src/object/animobject` | real | SSX 3 object/animobject; cAnimObjectNode |
+| `tu_0019B0D0` | `src/render/2drender` | real | SSX 3 render/2drender: c2DRender has the same drawing functions |
+| `tu_0019C788` | `src/render/fontload` | descriptive | constructs, loads and frees a cFont; perhaps part of render/font |
+| `tu_001C08A8` | `src/render/bxps2intc` | real | SSX 3 render/bxps2intc: saveRegisters, restoreRegisters and vif1IntcHandler, behind render/bxps2ds as here |
+| `tu_001C7E90` | `src/render/bxshadow` | real | SSX 3 render/bxshadow; cPlayerShadow |
+| `tu_001CAEF8` | `src/visualfx/fxloader` | real | SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader |
+| `tu_001D50B0` | `src/render/particle` | real | SSX 3 render/particle; tParticleEmitter |
+| `tu_001D9BA8` | `src/render/recordempty` | descriptive | a file without code: only the static initialiser of a header's tOverlayRecord is left |
+| `tu_001EA408` | `src/visualfx/ps2lensfx` | real | SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here |
+| `tu_001F08D0` | `src/render/valuetimeline` | descriptive | cValueTimeline and the class built on it |
+| `tu_001F1520` | `src/render/picturecoords` | descriptive | sets the places of cPictureMan's pictures in their textures |
+| `tu_001F8C98` | `src/render/pictureman` | descriptive | cPictureMan |
+| `tu_001FB4E0` | `src/render/ps2screentint` | real | SSX 3 render/ps2screentint: the six Swizzle functions of cPS2TexMan |
+| `tu_001FECC8` | `src/visualfx/transitionman` | real | SSX 3 visualfx/transitionman; cTransitionMan |
+| `tu_001FF6F0` | `src/video/videostreamman` | descriptive | cVideoStreamMan and cVideoStream |
+| `tu_002010C8` | `src/animation/bdrload` | descriptive | cBdrLoad and cAsyncBdrLoad |
+| `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
+| `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
+| `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |

@@ -167,94 +167,90 @@ segments:
       - [0x6f6b0, cpp, camera/camdirector]  # descriptive
       - [0x6f870, cpp, _Unknown/tu_0016E870]
       - [0x6f8f0, cpp, camera/camdata]  # descriptive
-      - [0x71470, cpp, _Unknown/tu_00170470]
-      - [0x724c0, cpp, _Unknown/tu_001714C0]
-      - [0x730c0, cpp, _Unknown/tu_001720C0]
-      - [0x732e8, cpp, _Unknown/tu_001722E8]
-      - [0x741f8, cpp, _Unknown/tu_001731F8]
+      - [0x71470, cpp, camera/campath]  # descriptive
+      - [0x724c0, cpp, camera/camregion]  # descriptive
+      - [0x730c0, cpp, camera/camscene]  # descriptive
+      - [0x732e8, cpp, camera/camlook]  # descriptive
+      - [0x741f8, cpp, camera/bxcamera]  # descriptive
       - [0x791c0, cpp, camera/camcontrol]  # descriptive
-      - [0x7a0b0, cpp, _Unknown/unk_001790B0]
-      - [0x7a0b8, cpp, _Unknown/tu_001790B8]
-      - [0x7a138, cpp, _Unknown/tu_00179138]
-      - [0x7a1b8, cpp, _Unknown/tu_001791B8]
+      - [0x7a0b0, cpp, camera/camstub]  # descriptive
+      - [0x7a0b8, cpp, camera/camempty1]  # descriptive
+      - [0x7a138, cpp, camera/camempty2]  # descriptive
+      - [0x7a1b8, cpp, camera/camempty3]  # descriptive
       - [0x7a238, cpp, _Unknown/tu_00179238]
       - [0x7a860, cpp, input/input]
-      - [0x7b420, cpp, input/ps2pad]
-      - [0x7bc40, cpp, _Unknown/tu_0017AD10]
-      - [0x7c748, cpp, _Unknown/tu_0017B748]
+      - [0x7b420, cpp, input/padcache]
+      - [0x7bc40, cpp, input/ps2pad]
+      - [0x7c748, cpp, main/application]  # descriptive
       - [0x7d530, cpp, bx/appman]
-      - [0x7dc48, cpp, _Unknown/tu_0017CC48]
+      - [0x7dc48, cpp, util/bxustr]
       - [0x7df50, cpp, bx/bxobjnode]  # descriptive
       - [0x7f0f8, cpp, main/game]
-      - [0x830b0, cpp, _Unknown/tu_001820B0]
+      - [0x830b0, cpp, main/main]  # descriptive
       - [0x83170, cpp, bx/ps2main]
       - [0x83d08, cpp, main/loadscreens]
-      - [0x855a0, cpp, _Unknown/tu_001845A0]
-      - [0x869c0, cpp, _Unknown/tu_001859C0]
-      - [0x86b18, cpp, util/courseresolve]  # descriptive
-      - [0x871f0, cpp, _Unknown/tu_00186268]
-      - [0x874a0, cpp, _Unknown/tu_001864F8]
-      - [0x87bb0, cpp, _Unknown/tu_00186BB0]
-      - [0x89990, cpp, bx/core/logprint]
+      - [0x855a0, cpp, main/startscreensingle]  # descriptive
+      - [0x869c0, cpp, util/courseresolve]  # descriptive
+      - [0x871f0, cpp, util/modelnamelist]  # descriptive
+      - [0x874a0, cpp, video/videomodule]  # descriptive
+      - [0x87bb0, cpp, util/debugmenu]  # descriptive
       - [0x899b8, cpp, util/menu]
       - [0x8f850, cpp, replay/replay]
-      - [0x967b0, cpp, _Unknown/tu_00196128]
+      - [0x967b0, cpp, ui/textblock]  # descriptive
       - [0x97700, cpp, path/aipath]
-      - [0x97990, cpp, _Unknown/tu_00196990]
-      - [0x97b18, cpp, _Unknown/tu_00196B18]
-      - [0x97be8, cpp, _Unknown/tu_00196BE8]
-      - [0x97c50, cpp, _Unknown/tu_00196C50]
-      - [0x97cb8, cpp, _Unknown/tu_00196CB8]
-      - [0x97d88, cpp, _Unknown/tu_00196D88]
-      - [0x97e58, cpp, _Unknown/tu_00196E58]
+      - [0x97990, cpp, path/eventpath]  # descriptive
+      - [0x97b18, cpp, path/pathempty1]  # descriptive
+      - [0x97be8, cpp, path/pathempty2]  # descriptive
+      - [0x97c50, cpp, path/pathempty3]  # descriptive
+      - [0x97cb8, cpp, path/pathempty4]  # descriptive
+      - [0x97d88, cpp, path/pathempty5]  # descriptive
+      - [0x97e58, cpp, path/pathempty6]  # descriptive
       - [0x97f28, cpp, path/basepath]
       - [0x98da0, cpp, path/pathsys]
-      - [0x99810, cpp, _Unknown/tu_00198810]
-      - [0x9c0d0, cpp, _Unknown/tu_0019B0D0]
-      - [0x9d788, cpp, _Unknown/tu_0019C788]
+      - [0x99810, cpp, object/animobject]
+      - [0x9c0d0, cpp, render/2drender]
+      - [0x9d788, cpp, render/fontload]  # descriptive
       - [0x9d910, cpp, render/font]
-      - [0x9f7a0, cpp, _Unknown/tu_0019E7A0]
-      - [0x9f888, cpp, ui/hudoverlay]  # descriptive
+      - [0x9f7a0, cpp, ui/hudoverlay]  # descriptive
       - [0xa7ba0, cpp, ui/overlayman]  # descriptive
       - [0xc1340, cpp, render/bxps2ds]
-      - [0xc18a8, cpp, _Unknown/tu_001C08A8]
+      - [0xc18a8, cpp, render/bxps2intc]
       - [0xc1cd8, cpp, render/bxps2tex]
       - [0xc8290, cpp, _Unknown/tu_001C7290]
       - [0xc8810, cpp, object/objnodes]  # descriptive
-      - [0xc8e90, cpp, _Unknown/tu_001C7E90]
+      - [0xc8e90, cpp, render/bxshadow]
       - [0xc9db8, cpp, visualfx/snowfall]
       - [0xcab20, cpp, render/fogman]  # descriptive
-      - [0xcbef8, cpp, _Unknown/tu_001CAEF8]
+      - [0xcbef8, cpp, visualfx/fxloader]
       - [0xcc078, cpp, object/keyframeanim]
       - [0xccbc8, cpp, object/lensfx]  # descriptive
       - [0xcf0f0, cpp, render/lightman]
       - [0xcf490, cpp, main/memcard]
       - [0xd4b88, cpp, ui/mockupeditor]  # descriptive
-      - [0xd60b0, cpp, _Unknown/tu_001D50B0]
+      - [0xd60b0, cpp, render/particle]
       - [0xd9e30, cpp, render/particleman]  # descriptive
-      - [0xdaba8, cpp, _Unknown/tu_001D9BA8]
+      - [0xdaba8, cpp, render/recordempty]  # descriptive
       - [0xdabe0, cpp, render/ps2bezierman]
       - [0xdc9f0, cpp, render/ps2graphicsman]
-      - [0xeb408, cpp, _Unknown/tu_001EA408]
+      - [0xeb408, cpp, visualfx/ps2lensfx]
       - [0xec5d0, cpp, ui/replayoverlay]  # descriptive
-      - [0xf18d0, cpp, _Unknown/tu_001F08D0]
-      - [0xf2520, cpp, _Unknown/tu_001F1520]
-      - [0xf9c98, cpp, _Unknown/tu_001F8C98]
+      - [0xf18d0, cpp, render/valuetimeline]  # descriptive
+      - [0xf2520, cpp, render/picturecoords]  # descriptive
+      - [0xf9c98, cpp, render/pictureman]  # descriptive
       - [0xfb108, cpp, object/splinepathnode]  # descriptive
-      - [0xfc4e0, cpp, _Unknown/tu_001FB4E0]
-      - [0xffcc8, cpp, _Unknown/tu_001FECC8]
-      - [0x1006f0, cpp, _Unknown/tu_001FF6F0]
+      - [0xfc4e0, cpp, render/ps2screentint]
+      - [0xffcc8, cpp, visualfx/transitionman]
+      - [0x1006f0, cpp, video/videostreamman]  # descriptive
       - [0x101390, cpp, _Unknown/tu_00200390]
       - [0x1018f8, cpp, _Unknown/tu_002008F8]
-      - [0x1020c8, cpp, _Unknown/tu_002010C8]
-      - [0x103520, cpp, _Unknown/tu_00202520]
-      - [0x104e88, cpp, _Unknown/tu_00203E88]
-      - [0x104e98, cpp, _Unknown/tu_00203E98]
+      - [0x1020c8, cpp, animation/bdrload]  # descriptive
+      - [0x103520, cpp, animation/skelsequence]  # descriptive
+      - [0x104e88, cpp, animation/mdfmembank]  # descriptive
+      - [0x104e98, cpp, animation/boardermodel]  # descriptive
       - [0x1096d8, cpp, _Unknown/tu_002086D8]
       - [0x109950, cpp, sound/asyncsys]
       - [0x10ac18, cpp, sound/bankmanager]
       - [0x10b888, cpp, sound/bankmonitor]
-      - [0x10d538, cpp, _Unknown/tu_0020C538]
       - [0x10d560, cpp, sound/banksys]
       - [0x10e928, cpp, sound/bxaudio]  # descriptive
       - [0x11f8a0, cpp, sound/controller]
@@ -367,6 +363,7 @@ segments:
       - [0x1ccc88, cpp, realcore/file/cmn/locatbig]
       - [0x1cd2c0, cpp, realcore/file/ps2/filedev]
       - [0x1cd808, cpp, realcore/system/cmn/memfill]
+      - [0x1cd9a0, cpp, mem/memvars] # data only
       - [0x1cd9a0, cpp, mem/memalloc]
       - [0x1cdfc0, cpp, mem/memfree]
       - [0x1ce168, cpp, mem/memblock]
@@ -382,6 +379,8 @@ segments:
       - [0x1cfa98, cpp, realcore/system/cmn/mutex2]
       - [0x1cfbb8, cpp, realcore/system/cmn/systask]
       - [0x1cfe88, cpp, realcore/system/ps2/threads]
+      - [0x1d0550, cpp, realcore/file/cmn/filevars] # data only
+      - [0x1d0550, cpp, realcore/system/cmn/systemvars] # data only
       - [0x1d0550, cpp, realcore/system/ps2/inittmr]
       - [0x1d0ac0, cpp, realcore/system/cmn/timer]
       - [0x1d0c00, cpp, realcore/system/cmn/ssort]
@@ -558,20 +557,19 @@ segments:
       - [0x2362f0, .data, _Unknown/tu_0016B9A0]
       - [0x2363f0, .data, _Unknown/tu_0016BCB0]
       - [0x236718, .data, camera/camdata]
-      - [0x236724, .data, _Unknown/tu_001722E8]
-      - [0x236730, .data, _Unknown/tu_001731F8]
+      - [0x236724, .data, camera/camlook]
+      - [0x236730, .data, camera/bxcamera]
       - [0x2376a0, .data, camera/camcontrol]
       - [0x238798, data]
       - [0x238a90, .data, input/input]
-      - [0x238c08, .data, _Unknown/tu_0017AD10]
+      - [0x238c08, .data, input/ps2pad]
       - [0x238c58, .data, bx/appman]
       - [0x238c60, .data, bx/bxobjnode]
       - [0x238c70, .data, main/game]
-      - [0x238cb8, .data, _Unknown/tu_001859C0]
-      - [0x238ce8, .data, util/courseresolve]
-      - [0x238de8, .data, _Unknown/tu_00186BB0]
+      - [0x238cb8, .data, util/courseresolve]
+      - [0x238de8, .data, util/debugmenu]
       - [0x238e08, .data, util/menu]
-      - [0x238e48, .data, _Unknown/tu_00196128]
+      - [0x238e48, .data, ui/textblock]
       - [0x238e70, .data, path/basepath]
       - [0x238fb8, .data, path/pathsys]
       - [0x238fe8, data]
@@ -580,20 +578,20 @@ segments:
       - [0x2391e8, data]
       - [0x239230, .data, ui/overlayman]
       - [0x23e6c0, .data, render/bxps2ds]
-      - [0x23e7b0, .data, _Unknown/tu_001C08A8]
+      - [0x23e7b0, .data, render/bxps2intc]
       - [0x23e7d8, .data, _Unknown/tu_001C7290]
       - [0x23e810, .data, render/fogman]
-      - [0x23fdf0, .data, _Unknown/tu_001CAEF8]
+      - [0x23fdf0, .data, visualfx/fxloader]
       - [0x23ffb8, .data, render/lightman]
       - [0x23ffbc, .data, main/memcard]
       - [0x240010, .data, ui/mockupeditor]
       - [0x240018, .data, render/ps2graphicsman]
       - [0x2400b0, .data, ui/replayoverlay]
-      - [0x240398, .data, _Unknown/tu_001F08D0]
-      - [0x2403b8, .data, _Unknown/tu_001F8C98]
-      - [0x241b10, .data, _Unknown/tu_001FB4E0]
-      - [0x242318, .data, _Unknown/tu_002010C8]
-      - [0x242fc0, .data, _Unknown/tu_00203E98]
+      - [0x240398, .data, render/valuetimeline]
+      - [0x2403b8, .data, render/pictureman]
+      - [0x241b10, .data, render/ps2screentint]
+      - [0x242318, .data, animation/bdrload]
+      - [0x242fc0, .data, animation/boardermodel]
       - [0x243c40, .data, sound/asyncsys]
       - [0x243c48, .data, sound/banksys]
       - [0x244050, .data, sound/bxaudio]
@@ -731,41 +729,40 @@ segments:
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, camera/camdirector]
       - [0x281840, rodata]  # the literals and type names of units behind camera/camdirector, nothing reads them; which units isn't proved
-      - [0x2824b0, .rodata, _Unknown/tu_00170470]
+      - [0x2824b0, .rodata, camera/campath]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x282b10, .rodata, _Unknown/tu_001714C0]
+      - [0x282b10, .rodata, camera/camregion]
       - [0x283160, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x283170, .rodata, _Unknown/tu_001720C0]
-      - [0x2837b0, rodata]  # the literals and type names of a unit behind _Unknown/tu_001720C0, nothing reads them; which unit isn't proved
-      - [0x283df0, .rodata, _Unknown/tu_001731F8]
+      - [0x283170, .rodata, camera/camscene]
+      - [0x2837b0, rodata]  # the literals and type names of a unit behind camera/camscene, nothing reads them; which unit isn't proved
+      - [0x283df0, .rodata, camera/bxcamera]
       - [0x2847f0, rodata]
       - [0x284800, .rodata, camera/camcontrol]
       - [0x2850a0, rodata]
       - [0x2863f0, .rodata, input/input]
-      - [0x286790, .rodata, input/ps2pad]
-      - [0x2868e0, .rodata, _Unknown/tu_0017AD10]
-      - [0x286978, .rodata, _Unknown/tu_0017B748]
+      - [0x286790, .rodata, input/padcache]
+      - [0x2868e0, .rodata, input/ps2pad]
+      - [0x286978, .rodata, main/application]
       - [0x287398, .rodata, bx/appman]
       - [0x287450, .rodata, bx/bxobjnode]
       - [0x287700, .rodata, main/game]
-      - [0x2881a8, .rodata, _Unknown/tu_001820B0]
+      - [0x2881a8, .rodata, main/main]
       - [0x2881f8, .rodata, bx/ps2main]
       - [0x288540, .rodata, main/loadscreens]
-      - [0x2887c0, .rodata, _Unknown/tu_001845A0]
-      - [0x289000, .rodata, _Unknown/tu_001859C0]
-      - [0x2890c0, .rodata, util/courseresolve]
-      - [0x2894f0, .rodata, _Unknown/tu_00186268]
-      - [0x289548, .rodata, _Unknown/tu_001864F8]
+      - [0x2887c0, .rodata, main/startscreensingle]
+      - [0x289000, .rodata, util/courseresolve]
+      - [0x2894f0, .rodata, util/modelnamelist]
+      - [0x289548, .rodata, video/videomodule]
       - [0x289c20, rodata]  # 16 zero bytes, nothing reads them; a unit's literals begin behind them, their header isn't known
-      - [0x289c30, .rodata, _Unknown/tu_00186BB0]
+      - [0x289c30, .rodata, util/debugmenu]
       - [0x28a978, .rodata, util/menu]
       - [0x28b0a0, .rodata, replay/replay]
-      - [0x28bad0, .rodata, _Unknown/tu_00196128]
+      - [0x28bad0, .rodata, ui/textblock]
       - [0x28bbd8, .rodata, path/aipath]
-      - [0x28bc10, .rodata, _Unknown/tu_00196990]
+      - [0x28bc10, .rodata, path/eventpath]
       - [0x28d1e8, .rodata, path/basepath]
       - [0x28d298, .rodata, path/pathsys]
-      - [0x28d330, .rodata, _Unknown/tu_00198810]
+      - [0x28d330, .rodata, object/animobject]
       - [0x28d9d8, .rodata, render/font]
       - [0x28e020, .rodata, ui/hudoverlay]
       - [0x28f200, .rodata, ui/overlayman]
@@ -773,28 +770,28 @@ segments:
       - [0x291930, .rodata, render/bxps2tex]
       - [0x291ba8, rodata]  # 16 zero bytes, nothing reads them; a unit's literals begin behind them, their header isn't known
       - [0x291bb8, .rodata, object/objnodes]
-      - [0x292458, .rodata, _Unknown/tu_001C7E90]
+      - [0x292458, .rodata, render/bxshadow]
       - [0x2925b8, .rodata, visualfx/snowfall]
       - [0x2926a8, .rodata, render/fogman]
-      - [0x292860, .rodata, _Unknown/tu_001CAEF8]
+      - [0x292860, .rodata, visualfx/fxloader]
       - [0x292ae0, .rodata, object/keyframeanim]
       - [0x292bd8, .rodata, object/lensfx]
       - [0x292e20, .rodata, render/lightman]
       - [0x292ed0, .rodata, main/memcard]
       - [0x2934c0, .rodata, ui/mockupeditor]
-      - [0x293cf8, .rodata, _Unknown/tu_001D50B0]
+      - [0x293cf8, .rodata, render/particle]
       - [0x293d18, .rodata, render/particleman]
       - [0x293fb8, .rodata, render/ps2bezierman]
       - [0x294170, .rodata, render/ps2graphicsman]
-      - [0x294ea0, .rodata, _Unknown/tu_001EA408]
+      - [0x294ea0, .rodata, visualfx/ps2lensfx]
       - [0x294fd0, .rodata, ui/replayoverlay]
-      - [0x295b88, .rodata, _Unknown/tu_001F8C98]
+      - [0x295b88, .rodata, render/pictureman]
       - [0x29b6f8, .rodata, object/splinepathnode]
-      - [0x29bed8, .rodata, _Unknown/tu_001FF6F0]
+      - [0x29bed8, .rodata, video/videostreamman]
       - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
-      - [0x29c0e0, .rodata, _Unknown/tu_002010C8]
-      - [0x29f468, .rodata, _Unknown/tu_00202520]
-      - [0x29f4f0, .rodata, _Unknown/tu_00203E98]
+      - [0x29c0e0, .rodata, animation/bdrload]
+      - [0x29f468, .rodata, animation/skelsequence]
+      - [0x29f4f0, .rodata, animation/boardermodel]
       - [0x29f610, .rodata, sound/asyncsys]
       - [0x29f6b8, .rodata, sound/bankmanager]
       - [0x29f780, .rodata, sound/bankmonitor]
@@ -871,7 +868,7 @@ segments:
       - [0x2ba0c8, .rodata, realcore/system/cmn/abortmsg]
       - [0x2ba0f0, .rodata, realcore/system/cmn/printstr]
       - [0x2ba110, .rodata, realcore/system/ps2/threads]
-      - [0x2ba120, rodata]
+      - [0x2ba120, .rodata, realcore/system/cmn/ssort]
       - [0x2ba130, .rodata, snd/ps2/snddrv]
       - [0x2ba1e8, .rodata, sce/libdma/libdma]
       - [0x2ba200, .rodata, sce/libdev/devvu]
@@ -909,7 +906,7 @@ segments:
       - [0x2bc948, sdata, realcore/file/ps2/filesys]
       - [0x2bc960, sdata, realcore/file/cmn/locatbig]
       - [0x2bc968, sdata, realcore/file/ps2/filedev]
-      - [0x2bc978, sdata]
+      - [0x2bc978, sdata, mem/memvars] # data only
       - [0x2bc990, sdata, mem/memalloc]
       - [0x2bc998, sdata, mem/memclass]
       - [0x2bc9a8, sdata, mem/meminit]
@@ -918,11 +915,13 @@ segments:
       - [0x2bc9c8, sdata, realcore/system/cmn/printstr]
       - [0x2bca3c, sdata, realcore/system/cmn/systask]
       - [0x2bca48, sdata, realcore/system/ps2/threads]
-      - [0x2bca50, sdata]
-      - [0x2bca90, sdata]
+      - [0x2bca50, sdata, realcore/file/cmn/filevars] # data only
+      - [0x2bca68, sdata]
+      - [0x2bca8c, sdata, realcore/system/cmn/systemvars] # data only
       - [0x2bcab4, sdata, realcore/system/ps2/inittmr]
       - [0x2bcabc, sdata, realcore/system/cmn/timer]
-      - [0x2bcac8, sdata]
+      - [0x2bcac8, sdata, realcore/system/cmn/ssort]
+      - [0x2bcad0, sdata] # the padding behind the section, which ends at 0x3bbac9
 
 
       # -- SBSS (TODO!!! SPLIT!!!)

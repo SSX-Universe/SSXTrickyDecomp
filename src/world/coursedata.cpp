@@ -4,7 +4,7 @@
 #include "gamevecdelete.h"
 #include "intersect/tree.h"
 #include "bx/appman.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "ai/aistatehandler.h"
 #include "object/objunknown346488.h"
 #include "object/scriptnode.h"
@@ -57,9 +57,6 @@ struct tSpecularMap {
 
 #ifdef SKIP_ASM
 extern tSpecularMap D_00346F60[24]; // two for each course: garis and garie, snows and snowe, ...
-
-// Descriptive name: What an instance has when the course has no script file.
-extern tInstanceScripts gDefaultInstanceScripts; // what an instance has when the course has no script file
 
 // The head of a packed collision mesh; its faces, vertices and normals follow (descriptive name).
 struct tPackedMesh {
@@ -391,6 +388,8 @@ inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
 void loadCourseScripts(cCourseData* obj, const char* name)
 {
+    // Descriptive name: What an instance has when the course has no script file.
+    static tInstanceScripts gDefaultInstanceScripts;
     MEM_fill(&gDefaultInstanceScripts, 0, sizeof(tInstanceScripts));
     gDefaultInstanceScripts.Unknown00 = 1000.0f;
     gDefaultInstanceScripts.Unknown04 = 0.5f;

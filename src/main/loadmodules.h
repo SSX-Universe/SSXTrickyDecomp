@@ -6,11 +6,11 @@
 
 #include "common.h"
 #include "bx/asyncbigfile.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "bx/appman.h"
 #include "shape.h"
-#include "_Unknown/tu_0017CC48.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "util/bxustr.h"
+#include "render/pictureman.h"
 
 class cGraphicsMan;
 

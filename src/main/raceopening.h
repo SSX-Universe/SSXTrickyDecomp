@@ -86,8 +86,6 @@ struct tAIUnknown3CC028 {
     /* 0x6 */ short First;
     /* 0x8 */ short Count;
 };
-// Descriptive name: Where the variants of each race opening record start, how many there are, and their riders.
-extern tAIUnknown3CC028 gRaceRecordVariants[];
 
 // The other riders of a race's opening, RIDER_COUNT where there is none (descriptive name): retail copies the five as one.
 struct tRaceRivals {

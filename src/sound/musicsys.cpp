@@ -1,4 +1,5 @@
 #include "common.h"
+#include "abortmsg.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #include "bx/appman.h"
@@ -263,7 +264,6 @@ INCLUDE_ASM("sound/musicsys", pathxSND_create);
 extern const char* REALabortfilename; // the PATH library's source file name and line (its assert information)
 extern int REALabortlinenum;
 typedef void (*tPathHook)();
-extern tPathHook REALabortmessage;
 extern tPathHook D_00343130;
 extern tPathHook D_00343134;
 
@@ -287,7 +287,7 @@ void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown
     SYNCTASK_add(SND_update, 5, 100);
     REALabortfilename = "libs/pathxSND.c";
     REALabortlinenum = 381;
-    D_00343130 = REALabortmessage;
+    D_00343130 = (tPathHook)REALabortmessage;
     D_00343134 = (tPathHook)printf;
 }
 #endif
