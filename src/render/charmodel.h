@@ -30,9 +30,12 @@ public:
     /* 0x8 */ const char* Data;
 };
 
+// Descriptive names: the bones of all of a rider's parts together, and the board's among them.
+enum { kMaxBones = 50, kBoardMatrix = 19 };
+
 // One of the versions of a rider's model, for a distance.
 struct tCharModel {
-    tCharModel() : NumParts(0), Parts(0), Unknown4C(0), NumBlendedMatrices(0), Unknown4C60(1) {}
+    tCharModel() : NumParts(0), Parts(0), IsSetUp(0), NumBlendedMatrices(0), Unknown4C60(1) {}
     ~tCharModel();
     // Descriptive name: Adds a part to the character model.
     void addPart(const tMdfModelHeader* header, const void* data);
@@ -49,7 +52,7 @@ struct tCharModel {
     // Descriptive name: the part with an ID, 0 if the model has none.
     cBoarderModelPart* getPart(int id)
     {
-        int index = Unknown08[id];
+        int index = PartIndices[id];
         if (index < 0) {
             return 0;
         }
@@ -58,19 +61,19 @@ struct tCharModel {
 
     /* 0x00 */ int NumParts;
     /* 0x04 */ cBoarderModelPart* Parts;
-    /* 0x08 */ int Unknown08[17]; // the parts' numbers by their ID, -1 for none
-    /* 0x4C */ int Unknown4C;
+    /* 0x08 */ int PartIndices[NUM_MODEL_PARTS]; // where each tModelPartId is in Parts, -1 for none
+    /* 0x4C */ int IsSetUp; // whether the matrices below have been turned round
     /* 0x50 */ int NumBlendedMatrices;
     /* 0x0054 */ tMdfBlendedMatrix BlendedMatrices[256];
     /* 0x0C60 */ t4Matrix Unknown0C60[256];
     /* 0x4C60 */ int Unknown4C60;
-    /* 0x4C70 */ t4Matrix Unknown4C70[50];
+    /* 0x4C70 */ t4Matrix InverseStartMatrices[kMaxBones]; // see cBoarderModelPart
     /* 0x58F0 */ int Unknown58F0;
-    /* 0x58F4 */ cMdfMemBank* Unknown58F4; // the rider's two allocators: cBoarderModel's First and Second
-    /* 0x58F8 */ cMdfMemBank* Unknown58F8;
+    /* 0x58F4 */ cMdfMemBank* Bank; // the rider's two memory banks
+    /* 0x58F8 */ cMdfMemBank* BoardBank;
 };
 
-// Descriptive name: The bones' matrices of the model being drawn (50).
-extern t4Matrix gBoneMatrices[50];
+// Descriptive name: the bones' matrices of the model being drawn.
+extern t4Matrix gBoneMatrices[kMaxBones];
 
 #endif /* RENDER_CHARMODEL_H */

@@ -133,7 +133,7 @@ void cBoarderSkeleton::mixMorphs()
 
 INCLUDE_ASM("animation/skelsequence", mixJoints__16cBoarderSkeleton);
 #ifdef SKIP_ASM
-// SSX 3's t4Matrix::setRotation: the rotation by an angle about an axis.
+// Sets the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
     float s;
@@ -164,7 +164,7 @@ static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
     m.Rows[3].Vector.W = 1.0f;
 }
 
-// SSX 3's t4Matrix::rotate.
+// Rotates about an axis behind the matrix.
 static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 {
     t4Matrix rotation;
@@ -208,17 +208,17 @@ static inline t3Vector scale(const t3Vector& v, float factor)
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
 void cBoarderSkeleton::mixJoints()
 {
-    static float weights[22];
-    static t3Vector angles[22];
-    static t3Vector positions[22];
-    static float weights2[22];
-    static t3Vector angles2[22];
-    static t3Vector positions2[22];
-    static t3Vector position[22];
-    static t3Vector angle[22];
-    static t3Vector* targets[22];
-    static t3Vector* results[22];
-    static float amounts[22];
+    static float weights[kMaxJoints];
+    static t3Vector angles[kMaxJoints];
+    static t3Vector positions[kMaxJoints];
+    static float weights2[kMaxJoints];
+    static t3Vector angles2[kMaxJoints];
+    static t3Vector positions2[kMaxJoints];
+    static t3Vector position[kMaxJoints];
+    static t3Vector angle[kMaxJoints];
+    static t3Vector* targets[kMaxJoints];
+    static t3Vector* results[kMaxJoints];
+    static float amounts[kMaxJoints];
 
     int count;
     for (int i = 0; i < NumJoints; i++) {
@@ -231,10 +231,10 @@ void cBoarderSkeleton::mixJoints()
     for (int pass = 0; pass < 2; pass++) {
         for (int i = 0; i < NumAnims; i++) {
             int mask = AnimMasks[i];
-            if (pass == 0 && mask == 0xFFFFFFFF) {
+            if (pass == 0 && mask == ALL_JOINTS) {
                 continue;
             }
-            if (pass == 1 && mask != 0xFFFFFFFF) {
+            if (pass == 1 && mask != ALL_JOINTS) {
                 continue;
             }
             count = 0;
@@ -532,7 +532,7 @@ INCLUDE_ASM("animation/skelsequence", clear__13cSkelSequence);
 #ifdef SKIP_ASM
 void cSkelSequence::clear()
 {
-    GraftingMask = 0xFFFFFFFF;
+    GraftingMask = ALL_JOINTS;
     HasExpired = 0;
     Unknown28 = 0;
     FadeSpeed = 0.0f;

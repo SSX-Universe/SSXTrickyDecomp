@@ -46,7 +46,7 @@ INCLUDE_ASM("ai/boarderground", applyJumpPop__8cBoarderf);
 // Makes the rider jump, by how long the crouch lasted (SSX 3's cRider::applyJumpPop).
 void cBoarder::applyJumpPop(float minimum)
 {
-    float strength = Entry->Stats[9] * 0.78700274f * 0.003921569f + 0.09851468f;
+    float strength = Entry->Stats[kAbility_JumpPop] * 0.78700274f * 0.003921569f + 0.09851468f;
     float held = LaunchAmount - Crouch.X;
     float pop = held < 0.0f ? 0.0f : held;
     float speed = ~Velocity;
@@ -515,7 +515,7 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         landing = -landing;
     }
-    landing *= Entry->Stats[8] * -1.0374061f * 0.003921569f + 2.0408039f;
+    landing *= Entry->Stats[kAbility_Landing] * -1.0374061f * 0.003921569f + 2.0408039f;
     if (landing <= 2.6840878f && landing >= -2.9678249f) {
         return true;
     }
