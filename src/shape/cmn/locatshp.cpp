@@ -10,7 +10,7 @@ INCLUDE_ASM("shape/cmn/locatshp", SHAPE_locatez);
 // Compares the long name of each image, or its 4-character name when it has none.
 SHAPE* SHAPE_locatez(void* file, const char* name)
 {
-    int count = func_002C2660(file);
+    int count = SHAPE_count(file);
     for (int i = 0; i < count; i++) {
         char shortName[8];
         char* imageName = SHAPE_longname(static_cast<SHAPE*>(SHAPE_pointer(file, i)));

@@ -886,7 +886,7 @@ void cFE3D::Init()
         func_0026CF28(Inputs[i], 0);
     }
     markLoadStep("cFE3DInput[]");
-    gAnimBankMan.loadMode(0, 1, 0, 0);
+    gAnimBankMan.loadMode(kAnimBanks_FrontEnd, 1, 0, 0);
     markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);

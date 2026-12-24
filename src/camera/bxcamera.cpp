@@ -1237,17 +1237,17 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 }
                 break;
             case kCamActor_FirstCharacter:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
+            case kCamActor_FirstCharacter + RIDER_KAORI:
+            case kCamActor_FirstCharacter + RIDER_LUTHER:
+            case kCamActor_FirstCharacter + RIDER_MAC:
+            case kCamActor_FirstCharacter + RIDER_MOBY:
+            case kCamActor_FirstCharacter + RIDER_ZOE:
+            case kCamActor_FirstCharacter + RIDER_JP:
+            case kCamActor_FirstCharacter + RIDER_ELISE:
+            case kCamActor_FirstCharacter + RIDER_PSYMON:
+            case kCamActor_FirstCharacter + RIDER_SEEIAH:
+            case kCamActor_FirstCharacter + RIDER_BRODI:
+            case kCamActor_FirstCharacter + RIDER_MARISOL:
                 rider = riderOfCharacter(who - kCamActor_FirstCharacter);
                 break;
             }

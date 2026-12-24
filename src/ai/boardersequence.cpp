@@ -464,7 +464,7 @@ cAnimBankMan::cAnimBankMan()
 {
     InitAnimationNameHash();
     Unknown014 = 0;
-    Unknown010 = 4;
+    Mode = kAnimBanks_None;
     MEM_fill(Pending, 0, sizeof(Pending));
 }
 #endif
@@ -525,23 +525,23 @@ INCLUDE_ASM("ai/boardersequence", loadMode__12cAnimBankManiiPii);
 #ifdef SKIP_ASM
 void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
 {
-    if (Unknown010 == mode) {
+    if (Mode == mode) {
         return;
     }
     reset();
-    Unknown010 = mode;
+    Mode = mode;
     if (!immediate) {
         File.cAsyncBigFile::func_0023BE98(kAnimArchiveFilename, 0x10);
         Unknown014 = 1;
     }
     switch (mode) {
-    case 0:
+    case kAnimBanks_FrontEnd:
         func_00159140(immediate);
         break;
-    case 1:
+    case kAnimBanks_Race:
         loadRace(immediate);
         break;
-    case 2:
+    case kAnimBanks_Lesson:
         loadRaceBanks(immediate);
         break;
     }
@@ -591,7 +591,7 @@ void cAnimBankMan::reset()
         Entries[i].reset();
         Pending[i] = 0;
     }
-    Unknown010 = 4;
+    Mode = kAnimBanks_None;
     Unknown014 = 0;
     if (File.Unknown00) {
         file->cAsyncBigFile::func_0023BEA0();
