@@ -70,7 +70,7 @@ public:
     int getNumFrames() const { return Animations[0]->Frames->Count; }
     int func_0015AB50() const { return Unknown68; }
     int func_0015AB48() const { return Unknown64; }
-    // Descriptive name: inlined by updateFrames and in the rider's sequences (tu_0015F060).
+    // Descriptive name: inlined by updateFrames and in the rider's sequences (ai/boarderanim).
     bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
     // Descriptive name: whether the sequence has passed a mark.
     int isEventSet(int index) const { return (Flags74 >> index) & 1; }
