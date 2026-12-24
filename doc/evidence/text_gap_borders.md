@@ -167,7 +167,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 178DC8-178FA0 | `camera/camcontrol` (end) | class or vtable | `cCamControl`'s functions (0x178F50 here) lie on both sides and nowhere else | - |
 | 179068-1790B0 | `camera/camcontrol` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 17A208-17A420 | `input/input` (end) | class or vtable | `cInput`'s functions (0x17A3A0 here) lie on both sides and nowhere else | - |
-| 17ABC0-17AC40 | `input/ps2pad` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 17ABC0-17AC40 | `input/padcache` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 17AC40-17AD10 | `_Unknown/tu_0017AD10` (start) | class or vtable | `cPS2Device`'s functions (0x17AC40 here) lie on both sides and nowhere else | type info 0x17AB80; per-file copy of __builtin_delete 0x17AC00 end the file before it |
 | 17CC08-17CC48 | `bx/appman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 17CF50-17CFE0 | `bx/bxobjnode` (start) | class or vtable | cBxObjNode's constructors; rodata chunk 402 is the unit's | SSX 3's util/bxustr has the string functions 0x17CC48-0x17CF18 in this order (strlen, strcpy, strncpy, ..., strtolower); cBxObjNode's constructors follow |

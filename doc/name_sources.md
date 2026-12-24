@@ -61,7 +61,7 @@ order is kept. The yaml's `.text` split follows that file: 174 files covering 6,
 count takes every `jal` target as a function start).
 
 - **Named (38).** The classes whose vtables sit in the file's `.rodata` all have one SSX 3 source file, so the
-  file takes that name (`input/ps2pad`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
+  file takes that name (`input/padcache`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
   files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`; joined again on 2026-12-24, see
   `doc/evidence/text_gap_borders.md`). One group, `render/ps2graphicsman`,
   holds the methods of four SSX 3 files that overlap. It takes the file with the most methods (110 of 136), and
@@ -127,7 +127,7 @@ link-order position agree.
 | Unit | Classes | Likely file | Evidence |
 | --- | --- | --- | --- |
 | `tu_0017CFE0` | cBxObjNode, cBxTypeObjNode, cBxSortObjNode, cBucketMan | SSX 3 `object/objnode.cpp` (Tricky's header is `bxobjnode.h`) | same classes and logic under `Bx` names |
-| `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/ps2pad` |
+| `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/padcache` |
 | `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
 | `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at gCourseResolver |
 | `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
@@ -200,7 +200,7 @@ Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marke
 functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
 probably its members, not a second class.
 
-Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
+Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0017AD10` (cPS2Device, beside `input/padcache`), `tu_00241BB8` (EA Huffman
 code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class, now `bx/asyncbigfile`),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 
@@ -540,6 +540,9 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 
 Written by `tools/rename_unit.py` from its map, `doc/evidence/unit_names.tsv`. "real" is a file name with evidence (SSX 3 has a file
 with the same class and functions), "descriptive" is ours.
+
+`src/input/ps2pad.cpp` (0x17A420, `cPadDevice`) is `src/input/padcache.cpp` now, renamed by hand: SSX 3 has that class in `input/padcache`, and its
+`input/ps2pad` is the class of `tu_0017AD10`.
 
 | Placeholder | File | Name | Source |
 |---|---|---|---|

@@ -17,7 +17,7 @@ extern const tPadKey kPadKeys[14];
 
 // Frees a block from the memory pool (unnamed).
 
-INCLUDE_ASM("input/ps2pad", init__9cPadCache);
+INCLUDE_ASM("input/padcache", init__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::init()
 {
@@ -37,7 +37,7 @@ void cPadCache::init()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", purge__9cPadCache);
+INCLUDE_ASM("input/padcache", purge__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::purge()
 {
@@ -52,7 +52,7 @@ void cPadCache::purge()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", flush__9cPadCache);
+INCLUDE_ASM("input/padcache", flush__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::flush()
 {
@@ -60,7 +60,7 @@ void cPadCache::flush()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", ReadPads__9cPadCache);
+INCLUDE_ASM("input/padcache", ReadPads__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::ReadPads()
 {
@@ -74,7 +74,7 @@ void cPadCache::ReadPads()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", GetInputs__9cPadCache);
+INCLUDE_ASM("input/padcache", GetInputs__9cPadCache);
 #ifdef SKIP_ASM
 int cPadCache::GetInputs()
 {
@@ -92,7 +92,7 @@ int cPadCache::GetInputs()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", GetPad__9cPadCachei);
+INCLUDE_ASM("input/padcache", GetPad__9cPadCachei);
 #ifdef SKIP_ASM
 cPadDevice* cPadCache::GetPad(int pad)
 {
@@ -100,7 +100,7 @@ cPadDevice* cPadCache::GetPad(int pad)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", findKey__9cPadCachePi);
+INCLUDE_ASM("input/padcache", findKey__9cPadCachePi);
 #ifdef SKIP_ASM
 int cPadCache::findKey(int* pad)
 {
@@ -118,7 +118,7 @@ int cPadCache::findKey(int* pad)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getKey__9cPadCachei);
+INCLUDE_ASM("input/padcache", getKey__9cPadCachei);
 #ifdef SKIP_ASM
 int cPadCache::getKey(int pad)
 {
@@ -126,7 +126,7 @@ int cPadCache::getKey(int pad)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearAllVibrations__9cPadCache);
+INCLUDE_ASM("input/padcache", clearAllVibrations__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::clearAllVibrations()
 {
@@ -137,7 +137,7 @@ void cPadCache::clearAllVibrations()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", updateKey__10cPadDevice);
+INCLUDE_ASM("input/padcache", updateKey__10cPadDevice);
 #ifdef SKIP_ASM
 // Turns the pressed buttons into a key, with auto-repeat while it is held.
 void cPadDevice::updateKey()
@@ -169,7 +169,7 @@ void cPadDevice::updateKey()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", __10cPadDevice);
+INCLUDE_ASM("input/padcache", __10cPadDevice);
 #ifdef SKIP_ASM
 cPadDevice::cPadDevice()
 {
@@ -188,21 +188,21 @@ cPadDevice::cPadDevice()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setSmallMotor__10cPadDeviceii);
+INCLUDE_ASM("input/padcache", setSmallMotor__10cPadDeviceii);
 #ifdef SKIP_ASM
 void cPadDevice::setSmallMotor(int on, int frames)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setLargeMotor__10cPadDeviceif);
+INCLUDE_ASM("input/padcache", setLargeMotor__10cPadDeviceif);
 #ifdef SKIP_ASM
 void cPadDevice::setLargeMotor(int frames, float strength)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", hasPressure__10cPadDevicei);
+INCLUDE_ASM("input/padcache", hasPressure__10cPadDevicei);
 #ifdef SKIP_ASM
 int cPadDevice::hasPressure(int button)
 {
@@ -210,7 +210,7 @@ int cPadDevice::hasPressure(int button)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getPressure__10cPadDevicei);
+INCLUDE_ASM("input/padcache", getPressure__10cPadDevicei);
 #ifdef SKIP_ASM
 float cPadDevice::getPressure(int button)
 {
@@ -218,28 +218,28 @@ float cPadDevice::getPressure(int button)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setState__10cPadDeviceP15tPadDeviceState);
+INCLUDE_ASM("input/padcache", setState__10cPadDeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
 void cPadDevice::setState(tPadDeviceState* in)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getState__10cPadDeviceP15tPadDeviceState);
+INCLUDE_ASM("input/padcache", getState__10cPadDeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
 void cPadDevice::getState(tPadDeviceState* out)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setMotorsOn__10cPadDevicei);
+INCLUDE_ASM("input/padcache", setMotorsOn__10cPadDevicei);
 #ifdef SKIP_ASM
 void cPadDevice::setMotorsOn(int on)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", setKeyRepeat__10cPadDevicei);
+INCLUDE_ASM("input/padcache", setKeyRepeat__10cPadDevicei);
 #ifdef SKIP_ASM
 void cPadDevice::setKeyRepeat(int value)
 {
@@ -247,7 +247,7 @@ void cPadDevice::setKeyRepeat(int value)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearPressed__10cPadDevice);
+INCLUDE_ASM("input/padcache", clearPressed__10cPadDevice);
 #ifdef SKIP_ASM
 void cPadDevice::clearPressed()
 {
@@ -256,7 +256,7 @@ void cPadDevice::clearPressed()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearPressedButtons__10cPadDevicei);
+INCLUDE_ASM("input/padcache", clearPressedButtons__10cPadDevicei);
 #ifdef SKIP_ASM
 void cPadDevice::clearPressedButtons(int mask)
 {
@@ -264,7 +264,7 @@ void cPadDevice::clearPressedButtons(int mask)
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", clearKey__10cPadDevice);
+INCLUDE_ASM("input/padcache", clearKey__10cPadDevice);
 #ifdef SKIP_ASM
 void cPadDevice::clearKey()
 {
@@ -272,7 +272,7 @@ void cPadDevice::clearKey()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getKey__10cPadDevice);
+INCLUDE_ASM("input/padcache", getKey__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getKey()
 {
@@ -280,7 +280,7 @@ int cPadDevice::getKey()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getRightStickY__10cPadDevice);
+INCLUDE_ASM("input/padcache", getRightStickY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getRightStickY()
 {
@@ -288,7 +288,7 @@ float cPadDevice::getRightStickY()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getRightStickX__10cPadDevice);
+INCLUDE_ASM("input/padcache", getRightStickX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getRightStickX()
 {
@@ -296,7 +296,7 @@ float cPadDevice::getRightStickX()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getLeftStickY__10cPadDevice);
+INCLUDE_ASM("input/padcache", getLeftStickY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getLeftStickY()
 {
@@ -304,7 +304,7 @@ float cPadDevice::getLeftStickY()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getLeftStickX__10cPadDevice);
+INCLUDE_ASM("input/padcache", getLeftStickX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getLeftStickX()
 {
@@ -312,7 +312,7 @@ float cPadDevice::getLeftStickX()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getDirectionY__10cPadDevice);
+INCLUDE_ASM("input/padcache", getDirectionY__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getDirectionY()
 {
@@ -320,7 +320,7 @@ float cPadDevice::getDirectionY()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getDirectionX__10cPadDevice);
+INCLUDE_ASM("input/padcache", getDirectionX__10cPadDevice);
 #ifdef SKIP_ASM
 float cPadDevice::getDirectionX()
 {
@@ -328,7 +328,7 @@ float cPadDevice::getDirectionX()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getReleased__10cPadDevice);
+INCLUDE_ASM("input/padcache", getReleased__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getReleased()
 {
@@ -336,7 +336,7 @@ int cPadDevice::getReleased()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getPressed__10cPadDevice);
+INCLUDE_ASM("input/padcache", getPressed__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getPressed()
 {
@@ -344,7 +344,7 @@ int cPadDevice::getPressed()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", getHeld__10cPadDevice);
+INCLUDE_ASM("input/padcache", getHeld__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::getHeld()
 {
@@ -352,7 +352,7 @@ int cPadDevice::getHeld()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", isConnected__10cPadDevice);
+INCLUDE_ASM("input/padcache", isConnected__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::isConnected()
 {
@@ -360,7 +360,7 @@ int cPadDevice::isConnected()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB50__10cPadDevice);
+INCLUDE_ASM("input/padcache", func_0017AB50__10cPadDevice);
 #ifdef SKIP_ASM
 int cPadDevice::func_0017AB50()
 {
@@ -368,7 +368,7 @@ int cPadDevice::func_0017AB50()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", _$_10cPadDevice);
+INCLUDE_ASM("input/padcache", _$_10cPadDevice);
 #ifdef SKIP_ASM
 cPadDevice::~cPadDevice()
 {
@@ -394,10 +394,10 @@ extern const tPadKey kPadKeys[14] = {
     { 0x1000, 0x4C, 0x4C },
 };
 
-INCLUDE_RODATA("input/ps2pad", _vt$10cPadDevice);
+INCLUDE_RODATA("input/padcache", _vt$10cPadDevice);
 
-INCLUDE_ASM("input/ps2pad", __tf10cPadDevice);
+INCLUDE_ASM("input/padcache", __tf10cPadDevice);
 
-INCLUDE_ASM("input/ps2pad", func_0017ABC0);
+INCLUDE_ASM("input/padcache", func_0017ABC0);
 
-INCLUDE_ASM("input/ps2pad", func_0017AC00);
+INCLUDE_ASM("input/padcache", func_0017AC00);

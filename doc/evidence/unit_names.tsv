@@ -27,3 +27,5 @@ _Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads 
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
+# input/ps2pad (0x17A420) is input/padcache since 2026-12-24, renamed by hand (not a row: the tool would take every "ps2pad"). SSX 3 has
+# cPadDevice in input/padcache, and its input/ps2pad is the class behind _Unknown/tu_0017AD10.

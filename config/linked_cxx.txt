@@ -140,7 +140,7 @@ snd/mix/smixclip
 snd/mix/smixfilt
 snd/mix/smixfram
 snd/mix/smixhip
-input/ps2pad
+input/padcache
 path/pathsys
 sound/bankmonitor
 sound/bankmanager

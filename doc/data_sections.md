@@ -184,7 +184,7 @@ smaller, and listed here. With the list empty the build is the same as before.
   one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
   `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
-  next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
+  next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/padcache ends 8 bytes short
   of its entry without it).
 
 **What Tricky doesn't need of SSX 3's.** This compiler writes no `.gnu.linkonce` sections: inline copies (the
@@ -222,7 +222,7 @@ library units can both use it.
 
 **Linked: 182 units**, every one verified by the link:
 - 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
-  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
+  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/padcache` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - one of them keeps functions as asm: `ai/aggressionmanager` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
