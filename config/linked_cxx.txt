@@ -22,7 +22,7 @@ _Unknown/unk_002FB528
 bx/core/hashname
 _Unknown/tu_00203E88
 _Unknown/tu_0020C538
-_Unknown/tu_00228F88
+sound/speechsys
 _Unknown/tu_0022E4E0
 _Unknown/tu_002714C0
 _Unknown/unk_00106DC0

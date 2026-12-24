@@ -543,6 +543,8 @@ Borders proved by at least two signs in retail's own bytes. The names are in the
 |---|---|---|
 | 0x2BAB58-0x2BAC00 of `_Unknown/tu_002BAB58` | `video/ps2videoplayer` (its end) | one run of type names without a repeat (0x3B8D38-0x3B8E20) that the old border cut before `cVideoPlayer`; the file's one copy of `operator delete` (0x2BABC0) stands behind the base class's inline destructor and type info |
 | 0x2BAC00-0x2BAC78 of `_Unknown/tu_002BAB58` | `libgcc/ctors` (descriptive) | not EA's: the last entries of the linker's startup and exit lists. They register the exception-frame tables listed at 0x348678, directly before those lists, and are compiled without optimisation, with a frame pointer. It was taken for a static initialiser pair |
+| `_Unknown/tu_00227B00` (0x227B00-0x227B38) | `sound/speechsys` (its start) | `findSpeechBank` reads `gpSpeechSys` 0x343700 and `gPlayingOutSpeech` 0x343708, which stand in one run with speechsys's other variables and are used by nothing else; `sound/soundsys` before it ends with its copy of `operator delete` |
+| `_Unknown/tu_00228F88` (0x228F88-0x228FB0) | `sound/speechsys` (its end) | the file's copy of the inline `bxLogPrint`: each of the three files that call it has one behind its copies of `operator delete` (0x188990, 0x20C538, 0x228F88) |
 
 ## Units with a file name since 2026-12-24
 

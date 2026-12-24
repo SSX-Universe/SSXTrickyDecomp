@@ -1,5 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "bxlogprint.h"
+#include "gamevecdelete.h"
 #include "sound/bankmanager.h"
 #include "ai/boarder.h"
 #include "sound/speechsys.h"
@@ -13,6 +15,12 @@
 #include "stdio.h"
 #include "string.h"
 #include "sound/controller.h"
+
+cSoundSys* SoundSys = 0;
+const char* kpSpeechConfigFilename = "data/config/speech.inf";
+cSpeechSys* gpSpeechSys = 0;
+int gNumSpeechBanksLoaded = 0;
+int gPlayingOutSpeech = 0;
 
 INCLUDE_ASM("sound/speechsys", findSpeechBank__Fi);
 #ifdef SKIP_ASM
@@ -385,7 +393,6 @@ cSpeechSys::~cSpeechSys()
 
 INCLUDE_ASM("sound/speechsys", SPEECH_Init__10cSpeechSys);
 #ifdef SKIP_ASM
-void bxLogPrint(char* format, ...);
 
 void cSpeechSys::SPEECH_Init()
 {
@@ -575,7 +582,7 @@ int cSpeechSys::SPEECH_GetStreamHandle(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$findSpeechBank__Fi);
+INCLUDE_ASM("sound/speechsys", _GLOBAL_$I$SoundSys);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
@@ -585,48 +592,7 @@ INCLUDE_RODATA("sound/speechsys", _vt$10cSpeechSys);
 INCLUDE_ASM("sound/speechsys", __tf10cSpeechSys);
 
 INCLUDE_ASM("sound/speechsys", func_00228F08__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00228F08(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("sound/speechsys", func_00228F48__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00228F48(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "sound/speechsys.h"
-
-extern const char D_003A0398[];
-
-cSoundSys* SoundSys = 0;
-const char* kpSpeechConfigFilename = D_003A0398;
-cSpeechSys* gpSpeechSys = 0;
-int gNumSpeechBanksLoaded = 0;
-int gPlayingOutSpeech = 0;
+INCLUDE_ASM("sound/speechsys", func_00228F88__FPce);

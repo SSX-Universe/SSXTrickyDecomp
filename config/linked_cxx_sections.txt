@@ -617,3 +617,10 @@ visualfx/snowfall =__ti11cLoadModule 0x003BBB60
 visualfx/snowfall =__ti12cSnowFallMan 0x0040BA08
 visualfx/snowfall =__ti14cCourseResolve 0x0040ADA8
 visualfx/snowfall =__ti18SphereTreeBufCache 0x003BBB48
+sound/speechsys .bss 0x003D2AC8
+sound/speechsys =__ti10cSpeechSys 0x0040BC18
+sound/speechsys =__ti13cSoundManager 0x003BBB50
+sound/speechsys =__ti10cErrorMenu 0x0040AC88
+sound/speechsys =__ti13cBoarderCache 0x003BBB70
+sound/speechsys =__ti14cCourseResolve 0x0040ADA8
+sound/speechsys =__ti18SphereTreeBufCache 0x003BBB48
