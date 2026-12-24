@@ -123,9 +123,9 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     int samples = 0;
     for (int y = 0; y < sampleRect.H; y++) {
         for (int x = 0; x < sampleRect.W; x++) {
-            int px = sampleRect.X + x;
-            int py = sampleRect.Y + y;
-            if (px < box.X || px >= box.X + box.W || py < box.Y || py >= box.Y + box.H) {
+            int screenX = sampleRect.X + x;
+            int screenY = sampleRect.Y + y;
+            if (screenX < box.X || screenX >= box.X + box.W || screenY < box.Y || screenY >= box.Y + box.H) {
                 continue;
             }
             unsigned char* sample = &ZSamples[(y * sampleRect.W + x) * 3];

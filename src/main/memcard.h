@@ -209,8 +209,9 @@ public:
     virtual int callbackReadEnd() { return 0; }
     virtual void callbackReadFailed() {}
     virtual void UpdateLoadDone();
-    // Descriptive name: Draws the text in a box with a yes and a no.
-    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag) {}
+    // Descriptive name: draws a question in a box with its two answers. crossIsYes: the cross button is for yes, not for no.
+    virtual void drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no,
+                              int crossIsYes) {}
     // Descriptive name: draws the message for the wait before the list of memory card slots.
     virtual void drawDeviceWait();
     // Descriptive name: Draws the text in a box.
@@ -290,7 +291,7 @@ public:
     bool isManagerLoaded();
     bool isManagerSaved();
     static bool isSaveInProgress();
-    void readFile(int file, char* data, int size);
+    void readFile(int slot, char* data, int size);
     void readClose();
     void readSetSize(int size);
     void writeClose();

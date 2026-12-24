@@ -1349,11 +1349,11 @@ int cCourseRefMan::indexMaterialBlocks()
 {
     int count = Header->NumMaterialBlocks;
     void** out = MaterialBlocks;
-    int* data = Header->MaterialBlocks;
+    int* block = Header->MaterialBlocks;
     for (int i = 0; i < count; i++) {
-        *out = data;
+        *out = block;
         out++;
-        data += *data + 1;
+        block += *block + 1; // its length, then its entries
     }
     return 1;
 }
@@ -1365,11 +1365,11 @@ int cCourseRefMan::indexTextureFlips()
 {
     int count = Header->NumTextureFlips;
     void** out = TextureFlips;
-    int* data = Header->TextureFlips;
+    int* flip = Header->TextureFlips;
     for (int i = 0; i < count; i++) {
-        *out = data;
+        *out = flip;
         out++;
-        data += *data + 1;
+        flip += *flip + 1; // its length, then its entries
     }
     return 1;
 }

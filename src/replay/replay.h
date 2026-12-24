@@ -48,6 +48,7 @@ enum {
     kReplayTicksPerSecond = 60,
     kReplayTicksPerMinute = 60 * kReplayTicksPerSecond,
     kMaxReplayFrames = 16,
+    kMaxReplayPlayers = 4,
     kMaxPlayerHighlights = 10,
     kMaxCameraCuts = 128,
     kReplayMemory = 0xC9800, // bytes for the blocks of all the frames
@@ -186,7 +187,7 @@ struct tReplayManSaveHeader {
     /* 0x10 */ int RecordTick;
     /* 0x14 */ int EndRecordTick;
     /* 0x18 */ int Players;
-    /* 0x1C */ int NumHighlights[4]; // of each player
+    /* 0x1C */ int NumHighlights[kMaxReplayPlayers]; // of each player
     /* 0x2C */ int Player;
     /* 0x30 */ char Unknown30[0x14];
 };
@@ -217,12 +218,12 @@ enum tReplayWriteState {
 // Records a race and plays it back (SSX 3's name).
 class cReplay {
 public:
-    cReplay(int players, int count, int minutes);
+    cReplay(int riders, int players, int minutes);
     void init();
     void frameSync();
     void purge();
     cReplayFrame* allocReplayFrame();
-    void saveFrame(cReplayFrame* frame, int tick, int purge);
+    void saveFrame(cReplayFrame* frame, int tick, int purgeObjects);
     void update();
     void purgeIdleFrames(int all);
     void processInput();
@@ -320,26 +321,26 @@ public:
     void removeCache(cReplayCache* cache);
     // Descriptive name: ends the highlight being recorded, and takes in the ones that start inside it.
     void endHighlight();
-    cReplayFrame* saveReplayFrame(int tick, int purge);
+    cReplayFrame* saveReplayFrame(int tick, int purgeObjects);
     void startReplay(cHighlightPlaylist* playlist);
     // Descriptive name: keeps the state of the game in SaveFrame, to go back to after the replay.
     void saveGameState();
     // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
     // way round).
-    void restoreBucket(cBxReplayFrame* data, int bucket);
+    void restoreBucket(cBxReplayFrame* frame, int bucket);
     // Saves how many object nodes the bucket holds, then each node's state.
-    void saveBucket(cBxReplayFrame* data, int bucket);
+    void saveBucket(cBxReplayFrame* frame, int bucket);
     void restoreFrame(cReplayFrame* frame);
-    void restoreFrame(cBxReplayFrame* data);
+    void restoreFrame(cBxReplayFrame* frame);
     // Saves which instances are dead (bucket 0xD): their count, then each one's index in the reference table, and
     // makes them again (SSX 3's saveDeadBucket and restoreDeadBucket).
-    void saveDeadBucket(cBxReplayFrame* data);
-    void restoreDeadBucket(cBxReplayFrame* data);
+    void saveDeadBucket(cBxReplayFrame* frame);
+    void restoreDeadBucket(cBxReplayFrame* frame);
     // Gives the save buffers and clears what a save writes through (SSX 3's initSave, with allocSaveSpace inlined).
     void initSave();
     // Whether the AI should hold still for the current replay state (SSX 3's isPauseAI).
     bool isPauseAI() const;
-    void restoreObject(cBxReplayFrame* data, int bucket);
+    void restoreObject(cBxReplayFrame* frame, int bucket);
     // Makes the data the next to write, and adds it to the size and checksum of the save.
     void writeSetup(char* data, int size);
     // Copies as much of the data queued with writeSetup into the write block as still fits.
@@ -350,16 +351,16 @@ public:
     void prevFrame();
     void rewind();
     void lastFrame();
-    cReplayFrame* findFrame(unsigned int ticks);
+    cReplayFrame* findFrame(unsigned int tick);
     // Plays the replay on by a tick, or puts the game back to the state at the current tick.
     void stepFrame(int restore);
-    cReplayFrame* findNextFrame(unsigned int ticks);
-    cReplayFrame* findPrevFrame(unsigned int ticks);
+    cReplayFrame* findNextFrame(unsigned int tick);
+    cReplayFrame* findPrevFrame(unsigned int tick);
     void rewindFrame();
     // Descriptive name: whether one of the player's highlights starts at the frame.
     int isHighlightFrame(int player, cReplayFrame* frame);
     // Descriptive name: Finds the player's highlight that starts at a tick.
-    cHighlight* findHighlight(int player, unsigned int ticks);
+    cHighlight* findHighlight(int player, unsigned int tick);
     // Starts playing the auto replay (the one after a race), unless one is running.
     void startAutoReplay();
     // Ends the auto replay, if one is running, and the replay.
@@ -415,18 +416,18 @@ public:
     /* 0x50 */ int EndReplay;
     /* 0x54 */ int AutoReplay;
     /* 0x58 */ int FrameOverflow; // the last frame did not fit in its block
-    /* 0x5C */ cCameraTrack CameraTracks[4];
+    /* 0x5C */ cCameraTrack CameraTracks[kMaxReplayPlayers];
     /* 0x38EC */ cHighlightPlaylist AutoPlaylist; // of the auto replay
     /* 0x391C */ cHighlightPlaylist* Playlist; // the one being played, 0 for none
-    /* 0x3920 */ cHighlightRecorder* HighlightRecorders[4];
-    /* 0x3930 */ cReplayCache* Caches[4];
+    /* 0x3920 */ cHighlightRecorder* HighlightRecorders[kMaxReplayPlayers];
+    /* 0x3930 */ cReplayCache* Caches[kMaxReplayPlayers];
     /* 0x3940 */ int MaxHighlights[3]; // that a recorder may hold: in all, then by type (tHighlightType)
-    /* 0x394C */ int NumHighlights[4]; // how many of Highlights each player has
+    /* 0x394C */ int NumHighlights[kMaxReplayPlayers]; // how many of Highlights each player has
     /* 0x395C */ cHighlight* RecordingHighlight; // the one being recorded, 0 for none
     /* 0x3960 */ unsigned int RecordingStartTick; // the tick it was started at, kNoTick at first
     /* 0x3964 */ cHighlight* FreeHighlights; // the list of the free ones
-    /* 0x3968 */ cHighlight HighlightPool[4 * kMaxPlayerHighlights];
-    /* 0x3DC8 */ cHighlight* Highlights[4][kMaxPlayerHighlights]; // of each player, in tick order
+    /* 0x3968 */ cHighlight HighlightPool[kMaxReplayPlayers * kMaxPlayerHighlights];
+    /* 0x3DC8 */ cHighlight* Highlights[kMaxReplayPlayers][kMaxPlayerHighlights]; // of each player, in tick order
     /* 0x3E68 */ cReplayFrame Frames[kMaxReplayFrames];
     /* 0x40A8 */ char* WriteBlock; // the block handed to the memory card (SSX 3 name)
     /* 0x40AC */ char* WriteData; // where the next saved bytes go in it (SSX 3 name)

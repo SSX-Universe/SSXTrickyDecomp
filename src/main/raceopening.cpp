@@ -130,15 +130,15 @@ cRaceOpening::cRaceOpening()
         { 3, 1, 6, 7, 8, 9 },
         { 3, 1, 6, 7, 8, 9 },
     };
-    short counts[20] = { 4, 120, 48, 48, 4, 72, 72, 48, 43, 43, 22, 43, 43, 33, 43, 43, 43, 43, 43, 43 };
+    short runLengths[20] = { 4, 120, 48, 48, 4, 72, 72, 48, 43, 43, 22, 43, 43, 33, 43, 43, 43, 43, 43, 43 };
 
     int record = 0x1AD;
-    int count = 0;
+    int inRun = 0;
     int run = 0;
     for (int i = 0; i < 901; i++) {
-        count++;
-        if (counts[run] < count) {
-            count = 1;
+        inRun++;
+        if (runLengths[run] < inRun) {
+            inRun = 1;
             run++;
         }
         if (records[i] != record) {
@@ -239,14 +239,14 @@ int cRaceOpening::getScore(int rider, int course, int mode, int heat, const tRac
 
 INCLUDE_ASM("main/raceopening", getScoreWithRivals__12cRaceOpeningiiiiPCiiPC16tRaceOpeningRule);
 #ifdef SKIP_ASM
-int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int count,
+int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int otherCount,
                                      const tRaceOpeningRule* rule)
 {
     int score = getScore(rider, course, mode, heat, rule);
     if (score < 0) {
         return score;
     }
-    if (count == 0) {
+    if (otherCount == 0) {
         for (int i = 0; i < kNumRaceRivals; i++) {
             if (rule->Others[i] != RIDER_COUNT) {
                 return -1;
@@ -259,7 +259,7 @@ int cRaceOpening::getScoreWithRivals(int rider, int course, int mode, int heat, 
             int j = 0;
             while (others[j] != rule->Others[i]) {
                 j++;
-                if (j == count) {
+                if (j == otherCount) {
                     return -1;
                 }
             }
@@ -288,21 +288,21 @@ INCLUDE_ASM("main/raceopening", chooseRecord__12cRaceOpeningiiPC16tRaceOpeningRu
 void cRaceOpening::chooseRecord(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
                                 int mode, int heat)
 {
-    int found[20];
-    int best = 0;
-    int foundCount = 0;
+    int matches[20];
+    int bestScore = 0;
+    int numMatches = 0;
     for (int i = 0; i < count; i++) {
         int score = getScore(rider, course, mode, heat, &rules[i]);
-        if (score >= 0 && score >= best) {
-            if (score > best) {
-                best = score;
-                foundCount = 0;
+        if (score >= 0 && score >= bestScore) {
+            if (score > bestScore) {
+                bestScore = score;
+                numMatches = 0;
             }
-            found[foundCount++] = i;
+            matches[numMatches++] = i;
         }
     }
-    if (foundCount > 0) {
-        const tRaceOpeningRule* rule = &rules[found[BXrand() % foundCount]];
+    if (numMatches > 0) {
+        const tRaceOpeningRule* rule = &rules[matches[BXrand() % numMatches]];
         takeRivals(rule);
         Records[slot] = static_cast<tRaceRecord>(rule->Record);
         Views[slot] = static_cast<tRaceView>(rule->View);
@@ -414,23 +414,23 @@ INCLUDE_ASM("main/raceopening", chooseRecordWithRivals__12cRaceOpeningiiPC16tRac
 void cRaceOpening::chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course,
                                           int mode, int heat, const int* others, int otherCount)
 {
-    int found[20];
-    int best = 0;
-    int foundCount = 0;
+    int matches[20];
+    int bestScore = 0;
+    int numMatches = 0;
     Records[slot] = RACERECORD_NONE;
     Views[slot] = RACEVIEW_NONE;
     for (int i = 0; i < count; i++) {
         int score = getScoreWithRivals(rider, course, mode, heat, others, otherCount, &rules[i]);
-        if (score >= 0 && score >= best) {
-            if (score > best) {
-                best = score;
-                foundCount = 0;
+        if (score >= 0 && score >= bestScore) {
+            if (score > bestScore) {
+                bestScore = score;
+                numMatches = 0;
             }
-            found[foundCount++] = i;
+            matches[numMatches++] = i;
         }
     }
-    if (foundCount > 0) {
-        const tRaceOpeningRule* rule = &rules[found[BXrand() % foundCount]];
+    if (numMatches > 0) {
+        const tRaceOpeningRule* rule = &rules[matches[BXrand() % numMatches]];
         Records[slot] = static_cast<tRaceRecord>(rule->Record);
         Views[slot] = static_cast<tRaceView>(rule->View);
     }
@@ -518,36 +518,36 @@ void tRaceLoadList::setup(tRaceRoster* roster)
         for (int j = 0; j < kNumRaceLoadParts; j++) {
             Choices[i][j].Performer = roster->Modes[i].Parts[j].Performer;
             Choices[i][j].Sequence = roster->Modes[i].Parts[j].Sequence;
-            int count = 0;
-            for (; count < 1; count++) {
-                if (roster->Modes[i].Parts[j].Sounds[count] < 0) {
+            int numSounds = 0;
+            for (; numSounds < 1; numSounds++) {
+                if (roster->Modes[i].Parts[j].Sounds[numSounds] < 0) {
                     break;
                 }
             }
-            if (count == 0) {
+            if (numSounds == 0) {
                 Choices[i][j].Sound = -1;
             } else {
-                Choices[i][j].Sound = roster->Modes[i].Parts[j].Sounds[BXrand() % count];
+                Choices[i][j].Sound = roster->Modes[i].Parts[j].Sounds[BXrand() % numSounds];
             }
         }
     }
-    int count = 0;
+    int numBanks = 0;
     for (int i = 0; i < kNumRaceLoadModes; i++) {
         for (int j = 0; j < kNumRaceLoadParts; j++) {
             tRaceAnimBank animBank = roster->Modes[i].Parts[j].AnimBank;
             if (animBank != RACEANIMBANK_NONE) {
                 bool isNew = true;
-                for (int k = 0; k < count && isNew; k++) {
+                for (int k = 0; k < numBanks && isNew; k++) {
                     isNew = AnimBanks[k] != animBank;
                 }
                 if (isNew) {
-                    AnimBanks[count++] = animBank;
+                    AnimBanks[numBanks++] = animBank;
                 }
             }
         }
     }
-    if (count < kMaxRaceAnimBanks) {
-        AnimBanks[count] = RACEANIMBANK_NONE;
+    if (numBanks < kMaxRaceAnimBanks) {
+        AnimBanks[numBanks] = RACEANIMBANK_NONE;
     }
     Modes = roster->Modes;
 }
@@ -573,34 +573,34 @@ void tRaceLoadList::setMode(int mode)
 {
     int sounds[kNumRaceLoadParts];
     int frames[kNumRaceLoadParts];
-    int count = 0;
+    int numSounds = 0;
     Mode = static_cast<tRaceLoadModeId>(mode);
     for (int i = 0; i < kNumRaceLoadParts; i++) {
         if (Choices[mode][i].Sound >= 0) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
-            sounds[count] = Choices[mode][i].Sound;
-            frames[count] = rider->RiderAnim.getAnimSoundFrame(Choices[mode][i].Sequence);
-            if (frames[count] >= 0) {
-                count++;
+            sounds[numSounds] = Choices[mode][i].Sound;
+            frames[numSounds] = rider->RiderAnim.getAnimSoundFrame(Choices[mode][i].Sequence);
+            if (frames[numSounds] >= 0) {
+                numSounds++;
             }
         }
     }
     int earliest;
-    for (int i = 0; i < count; i++) {
-        int best = -1;
-        for (int j = 0; j < count; j++) {
+    for (int i = 0; i < numSounds; i++) {
+        int next = -1;
+        for (int j = 0; j < numSounds; j++) {
             if (sounds[j] != -1) {
-                if (best == -1 || frames[j] < earliest) {
-                    best = j;
+                if (next == -1 || frames[j] < earliest) {
+                    next = j;
                     earliest = frames[j];
                 }
             }
         }
-        Sounds[i] = sounds[best];
-        sounds[best] = -1;
+        Sounds[i] = sounds[next];
+        sounds[next] = -1;
     }
-    if (count < kNumRaceLoadParts) {
-        Sounds[count] = -1;
+    if (numSounds < kNumRaceLoadParts) {
+        Sounds[numSounds] = -1;
     }
 }
 #endif

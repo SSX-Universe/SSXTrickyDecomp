@@ -180,7 +180,7 @@ public:
     // Descriptive name: Draws the border of the load screen.
     void drawBorder(tSpinnerSlot* slots);
     // Descriptive name: Draws the spinning snowflake.
-    void drawFlake(float x, float value);
+    void drawFlake(float x, float angle);
     // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
     // Descriptive name: draws a panel of the loading screen: its picture, shadow and text.
     void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,

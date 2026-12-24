@@ -328,16 +328,16 @@ void cGameData::resetPlayerNames()
 
 INCLUDE_ASM("main/gamedata", getRecords__9cGameDataii);
 #ifdef SKIP_ASM
-tRecordTable* cGameData::getRecords(int which, int index)
+tRecordTable* cGameData::getRecords(int list, int course)
 {
-    if (which == kRecordList_Race) {
-        return &Options.CourseRecords[index].Race;
+    if (list == kRecordList_Race) {
+        return &Options.CourseRecords[course].Race;
     }
-    if (which == kRecordList_Showoff) {
-        return &Options.CourseRecords[index].Showoff;
+    if (list == kRecordList_Showoff) {
+        return &Options.CourseRecords[course].Showoff;
     }
-    if (which == kRecordList_TimedRace) {
-        return &Options.CourseRecords[index].TimedRace;
+    if (list == kRecordList_TimedRace) {
+        return &Options.CourseRecords[course].TimedRace;
     }
     return 0;
 }
@@ -941,35 +941,35 @@ INCLUDE_ASM("main/gamedata", getRankTextId__9cGameDatai);
 int cGameData::getRankTextId(int id)
 {
     tRiderProgress* progress = Slots[findSlot(id)].Progress;
-    int total = progress->RacePoints + progress->ShowoffPoints;
-    if (total >= kRankPoints_0) {
+    int points = progress->RacePoints + progress->ShowoffPoints;
+    if (points >= kRankPoints_0) {
         return kCharStatus0;
     }
-    if (total >= kRankPoints_1) {
+    if (points >= kRankPoints_1) {
         return kCharStatus1;
     }
-    if (total >= kRankPoints_2) {
+    if (points >= kRankPoints_2) {
         return kCharStatus2;
     }
-    if (total >= kRankPoints_3) {
+    if (points >= kRankPoints_3) {
         return kCharStatus3;
     }
-    if (total >= kRankPoints_4) {
+    if (points >= kRankPoints_4) {
         return kCharStatus4;
     }
-    if (total >= kRankPoints_5) {
+    if (points >= kRankPoints_5) {
         return kCharStatus5;
     }
-    if (total >= kRankPoints_6) {
+    if (points >= kRankPoints_6) {
         return kCharStatus6;
     }
-    if (total >= kRankPoints_7) {
+    if (points >= kRankPoints_7) {
         return kCharStatus7;
     }
-    if (total >= kRankPoints_8) {
+    if (points >= kRankPoints_8) {
         return kCharStatus8;
     }
-    if (total >= kRankPoints_9) {
+    if (points >= kRankPoints_9) {
         return kCharStatus9;
     }
     return 0;
@@ -990,35 +990,35 @@ INCLUDE_ASM("main/gamedata", getRank__9cGameDatai);
 int cGameData::getRank(int id)
 {
     tRiderProgress* progress = Slots[findSlot(id)].Progress;
-    int total = progress->RacePoints + progress->ShowoffPoints;
-    if (total >= kRankPoints_0) {
+    int points = progress->RacePoints + progress->ShowoffPoints;
+    if (points >= kRankPoints_0) {
         return 0;
     }
-    if (total >= kRankPoints_1) {
+    if (points >= kRankPoints_1) {
         return 1;
     }
-    if (total >= kRankPoints_2) {
+    if (points >= kRankPoints_2) {
         return 2;
     }
-    if (total >= kRankPoints_3) {
+    if (points >= kRankPoints_3) {
         return 3;
     }
-    if (total >= kRankPoints_4) {
+    if (points >= kRankPoints_4) {
         return 4;
     }
-    if (total >= kRankPoints_5) {
+    if (points >= kRankPoints_5) {
         return 5;
     }
-    if (total >= kRankPoints_6) {
+    if (points >= kRankPoints_6) {
         return 6;
     }
-    if (total >= kRankPoints_7) {
+    if (points >= kRankPoints_7) {
         return 7;
     }
-    if (total >= kRankPoints_8) {
+    if (points >= kRankPoints_8) {
         return 8;
     }
-    if (total >= kRankPoints_9) {
+    if (points >= kRankPoints_9) {
         return 9;
     }
     return 0;
@@ -1384,13 +1384,13 @@ void cGameData::setupEvent()
 
 INCLUDE_ASM("main/gamedata", resetRecord__9cGameDataP12tRiderRecordP11tRiderSetup);
 #ifdef SKIP_ASM
-void cGameData::resetRecord(tRiderRecord* src, tRiderSetup* out)
+void cGameData::resetRecord(tRiderRecord* record, tRiderSetup* setup)
 {
-    out->Rider = src->Rider;
-    out->IsGoofy = src->IsGoofy;
-    out->Unknown08 = src->Unknown30;
-    out->Board = 0;
-    out->Outfit = 0;
+    setup->Rider = record->Rider;
+    setup->IsGoofy = record->IsGoofy;
+    setup->Unknown08 = record->Unknown30;
+    setup->Board = 0;
+    setup->Outfit = 0;
 }
 #endif
 
@@ -1569,60 +1569,60 @@ void cGameData::setupRace()
     }
     // The start: a random order, but the first two rivals stand on either side of the first player.
     if (Roster.Count >= 2) {
-        tRiderId first = riders[0];
+        tRiderId firstPlayer = riders[0];
         tRiderId rider;
         int slot;
         for (int i = 0; i < Roster.Count; i++) {
             int j = BXrand() % Roster.Count;
             SWAP_PLACES(slots, riders, j, i, slot, rider);
         }
-        int place = 0;
-        while (place < Roster.Count && riders[place] != first) {
-            place++;
+        int playerPlace = 0;
+        while (playerPlace < Roster.Count && riders[playerPlace] != firstPlayer) {
+            playerPlace++;
         }
-        if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
+        if (Roster.Course == kVenueAlaska && (playerPlace == 2 || playerPlace == 3)) {
             // On Alaska the first player starts second instead of third or fourth.
-            SWAP_PLACES(slots, riders, 1, place, slot, rider);
-            place = 1;
+            SWAP_PLACES(slots, riders, 1, playerPlace, slot, rider);
+            playerPlace = 1;
         }
         if (rivals->Riders[0] != RIDER_COUNT) {
-            int other = -1;
-            for (int i = 0; i < Roster.Count && other == -1; i++) {
+            int rivalPlace = -1;
+            for (int i = 0; i < Roster.Count && rivalPlace == -1; i++) {
                 if (riders[i] == rivals->Riders[0]) {
-                    other = i;
+                    rivalPlace = i;
                 }
             }
-            if (other >= 0) {
-                if (place == 0) {
-                    if (other == 1) {
-                        other = 0;
+            if (rivalPlace >= 0) {
+                if (playerPlace == 0) {
+                    if (rivalPlace == 1) {
+                        rivalPlace = 0;
                     }
                     // Swaps the first two places, so that the rival fits in front of the player.
                     SWAP_PLACES(slots, riders, 0, 1, slot, rider);
-                    place = 1;
+                    playerPlace = 1;
                 }
                 // Puts the first rival right in front of the player.
-                SWAP_PLACES(slots, riders, place - 1, other, slot, rider);
+                SWAP_PLACES(slots, riders, playerPlace - 1, rivalPlace, slot, rider);
             }
         }
         if (rivals->Riders[1] != RIDER_COUNT) {
-            int other = -1;
-            for (int i = 0; i < Roster.Count && other == -1; i++) {
+            int rivalPlace = -1;
+            for (int i = 0; i < Roster.Count && rivalPlace == -1; i++) {
                 if (riders[i] == rivals->Riders[1]) {
-                    other = i;
+                    rivalPlace = i;
                 }
             }
-            if (other >= 0) {
-                if (place == Roster.Count - 1) {
-                    if (other == Roster.Count - 2) {
-                        other = place;
+            if (rivalPlace >= 0) {
+                if (playerPlace == Roster.Count - 1) {
+                    if (rivalPlace == Roster.Count - 2) {
+                        rivalPlace = playerPlace;
                     }
                     // Swaps the last two places, so that the rival fits behind the player.
-                    SWAP_PLACES(slots, riders, place, Roster.Count - 2, slot, rider);
-                    place = Roster.Count - 2;
+                    SWAP_PLACES(slots, riders, playerPlace, Roster.Count - 2, slot, rider);
+                    playerPlace = Roster.Count - 2;
                 }
                 // Puts the second rival right behind the player.
-                SWAP_PLACES(slots, riders, place + 1, other, slot, rider);
+                SWAP_PLACES(slots, riders, playerPlace + 1, rivalPlace, slot, rider);
             }
         }
     }

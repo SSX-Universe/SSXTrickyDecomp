@@ -175,7 +175,7 @@ public:
     // Descriptive name: how well a rule fits the race, -1 if it doesn't.
     int getScore(int rider, int course, int mode, int heat, const tRaceOpeningRule* rule);
     // Descriptive name: how well a rule fits the race and its other riders, -1 if it doesn't.
-    int getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int count,
+    int getScoreWithRivals(int rider, int course, int mode, int heat, const int* others, int otherCount,
                            const tRaceOpeningRule* rule);
     // Descriptive name: takes over the other riders a rule asks for.
     void takeRivals(const tRaceOpeningRule* rule);

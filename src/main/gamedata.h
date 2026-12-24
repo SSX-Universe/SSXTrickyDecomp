@@ -724,7 +724,7 @@ public:
     // Descriptive name: whether a course can be chosen in a mode.
     bool isCourseOpen(int mode, int course);
     // Descriptive name: one of a course's three tables of bests.
-    tRecordTable* getRecords(int which, int index);
+    tRecordTable* getRecords(int list, int course); // tRecordList
     // Descriptive name: fills the roster for a timed race: the players' riders with full boost.
     void setupTimedRace();
     // Descriptive name: fills the roster with the players' riders alone.

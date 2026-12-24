@@ -616,7 +616,7 @@ INCLUDE_ASM("main/raceprogress", checkQualified__13cWorldCircuit);
 #ifdef SKIP_ASM
 bool cWorldCircuit::checkQualified()
 {
-    bool result = Heat != kHeat_Final;
+    bool qualified = Heat != kHeat_Final;
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
@@ -628,7 +628,7 @@ bool cWorldCircuit::checkQualified()
             } else if (i == 2) {
                 StartBoost = kBoostLevelMedium / 2.0f;
             } else {
-                result = false;
+                qualified = false;
             }
         }
         if (i >= 3) {
@@ -638,7 +638,7 @@ bool cWorldCircuit::checkQualified()
     if (Heat == kHeat_Final && !gRivalChoices[Slot->Info->Rider].InRace) {
         saveRelations();
     }
-    return result;
+    return qualified;
 }
 #endif
 

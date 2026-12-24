@@ -23,6 +23,7 @@
 #include <stdio.h>
 #include "bx/bxutil.h"
 #include "render/bxps2tex.h"
+#include "render/picturefiles.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -193,10 +194,10 @@ int cFlakeSpinnerLoad::continueLoad()
         if (ASYNCFILE_getstatus(LoadHandle) != 1) {
             return 0;
         }
-        void* data;
-        ASYNCFILE_release(LoadHandle, &data, 0);
-        Flake.Id = cAppMan::TheAppMan->GraphicsMan->AddTexture(SHAPE_locate(data, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
-        REAL__MEM_free(data);
+        void* shapes;
+        ASYNCFILE_release(LoadHandle, &shapes, 0);
+        Flake.Id = cAppMan::TheAppMan->GraphicsMan->AddTexture(SHAPE_locate(shapes, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
+        REAL__MEM_free(shapes);
         LoadHandle = ASYNCFILE_load("data/fonts/title.sfn", 0);
         LoadStage = kFlakeLoad_TitleFont;
         break;
@@ -205,13 +206,13 @@ int cFlakeSpinnerLoad::continueLoad()
         if (ASYNCFILE_getstatus(LoadHandle) != 1) {
             return 0;
         }
-        void* data;
+        void* fontFile;
         cFont& font = TitleFont;
-        ASYNCFILE_release(LoadHandle, &data, 0);
-        font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
+        ASYNCFILE_release(LoadHandle, &fontFile, 0);
+        font.linkFont(reinterpret_cast<const char*>(fontFile), 0, 0);
         font.ScaleX = 1.25f;
         font.ScaleY = 1.0f;
-        REAL__MEM_free(data);
+        REAL__MEM_free(fontFile);
         LoadHandle = ASYNCFILE_load("data/fonts/menu.sfn", 0);
         LoadStage = kFlakeLoad_MenuFont;
         break;
@@ -220,13 +221,13 @@ int cFlakeSpinnerLoad::continueLoad()
         if (ASYNCFILE_getstatus(LoadHandle) != 1) {
             return 0;
         }
-        void* data;
+        void* fontFile;
         cFont& font = MenuFont;
-        ASYNCFILE_release(LoadHandle, &data, 0);
-        font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
+        ASYNCFILE_release(LoadHandle, &fontFile, 0);
+        font.linkFont(reinterpret_cast<const char*>(fontFile), 0, 0);
         font.ScaleX = 1.25f;
         font.ScaleY = 1.0f;
-        REAL__MEM_free(data);
+        REAL__MEM_free(fontFile);
         startLoad();
         LoadStage = kFlakeLoad_Pictures;
         break;
@@ -237,22 +238,22 @@ int cFlakeSpinnerLoad::continueLoad()
                 if (ASYNCFILE_getstatus(PictureHandle) != 1) {
                     return 0;
                 }
-                void* data = 0;
+                void* pictureFile = 0;
                 int size = 0;
                 bool owned = true;
-                ASYNCFILE_release(PictureHandle, &data, &size);
-                if (REAL__unpacksize(data)) {
+                ASYNCFILE_release(PictureHandle, &pictureFile, &size);
+                if (REAL__unpacksize(pictureFile)) {
                     owned = false;
-                    REAL__unpack_wrapper_(data, PictureBuffer);
-                    REAL__MEM_free(data);
-                    data = PictureBuffer;
+                    REAL__unpack_wrapper_(pictureFile, PictureBuffer);
+                    REAL__MEM_free(pictureFile);
+                    pictureFile = PictureBuffer;
                 }
                 LoadingPicture->Texture =
-                    cAppMan::TheAppMan->GraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)),
+                    cAppMan::TheAppMan->GraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(pictureFile, 0)),
                         LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
                 LoadingPicture->IsLoaded = 1;
                 if (owned) {
-                    REAL__MEM_free(data);
+                    REAL__MEM_free(pictureFile);
                 }
                 LoadingPicture = 0;
                 PictureHandle = 0;
@@ -319,10 +320,10 @@ INCLUDE_ASM("main/loadmodules", closePictures__17cFlakeSpinnerLoad);
 void cFlakeSpinnerLoad::closePictures()
 {
     if (PictureHandle) {
-        void* data = 0;
+        void* picture = 0;
         ASYNCFILE_cancel(PictureHandle);
-        ASYNCFILE_release(PictureHandle, &data, 0);
-        REAL__MEM_free(data);
+        ASYNCFILE_release(PictureHandle, &picture, 0);
+        REAL__MEM_free(picture);
         ArePicturesLoaded = 1;
     }
     if (PictureBuffer) {
@@ -387,11 +388,11 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float steps[10] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
     float heights[10] = {430.0f, 422.0f, 419.0f, 415.0f, 406.0f, 410.0f, 413.0f, 418.0f, 426.0f, 430.0f};
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
-    int count = progress > 10 ? 10 : progress;
+    int numReached = progress > 10 ? 10 : progress;
     float x = 120.0f;
     for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
-        if (i >= count) {
+        if (i >= numReached) {
             gShapeRenderer.setColour(0.38f, 1.0f, 1.0f, 1.0f);
         } else {
             gShapeRenderer.setColour(1.0f, 243.0f / 255.0f, 216.0f / 255.0f, 142.0f / 255.0f);
@@ -491,10 +492,10 @@ void cFlakeSpinnerLoad::render()
 
 INCLUDE_ASM("main/loadmodules", drawFlake__17cFlakeSpinnerLoadff);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawFlake(float x, float value)
+void cFlakeSpinnerLoad::drawFlake(float x, float angle)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    float width = fCos(value) * 45.0f;
+    float width = fCos(angle) * 45.0f;
     x -= 30.0f;
     x -= width * 0.5f;
     graphics->SetDrawLayer(10);
@@ -608,12 +609,12 @@ INCLUDE_ASM("main/loadmodules", finishLoad__10cFirstLoad);
 int cFirstLoad::finishLoad()
 {
     if (ASYNCFILE_getstatus(LoadHandle) == 1) {
-        void* data;
-        ASYNCFILE_release(LoadHandle, &data, 0);
+        void* shapes;
+        ASYNCFILE_release(LoadHandle, &shapes, 0);
         SplashTexture =
-            cAppMan::TheAppMan->GraphicsMan->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla",
+            cAppMan::TheAppMan->GraphicsMan->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(shapes, 0)), "spla",
                 GM_TEXTYPE_DYNAMIC);
-        REAL__MEM_free(data);
+        REAL__MEM_free(shapes);
         return 1;
     }
     return 0;
@@ -791,7 +792,7 @@ void c1PTrackLoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
     for (int i = 0; i < 3; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -1148,7 +1149,7 @@ void c2PTrackLoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -1428,7 +1429,7 @@ void c1PFELoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
 }
 #endif
@@ -1614,7 +1615,7 @@ void c2PFELoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
     for (int i = 0; i < 2; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -1840,7 +1841,7 @@ void cFELoadFromQuit::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
 }
 #endif
@@ -2006,7 +2007,7 @@ void cTrickTutorialLoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
 }
 #endif
@@ -2147,7 +2148,7 @@ void cRiderRankingLoad::startLoad()
 {
     gpBXAudio->LoadLoadingScreenBank();
     PictureMan->placeLoadingPictures();
-    PictureMan->loadLoadingPictures(0x2CC, 1);
+    PictureMan->loadLoadingPictures(kPictureFile_Loading, 1);
     HasTextures = false;
     for (int i = 0; i < 1; i++) {
         tLoadPicture* picture = &Pictures[i];
@@ -2194,10 +2195,10 @@ void cRiderRankingLoad::setupTexts()
     int board = 0;
     rider = gGameData.getRiderId(gGameData.getSlotId(0));
     const tPrize* prizes;
-    int count = getPrizes(prizes);
+    int numPrizes = getPrizes(prizes);
     // The loop tests this as well, but without the test here it doesn't match.
-    if (count > 0) {
-        for (int i = 0; i < count; i++) {
+    if (numPrizes > 0) {
+        for (int i = 0; i < numPrizes; i++) {
             if (prizes[i].Kind == PRIZE_KIND_BOARD) {
                 board = prizes[i].Index;
                 break;

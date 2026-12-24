@@ -6,6 +6,7 @@
 #include "ui/textblock.h"
 #include "bx/appman.h"
 #include "main/loadscreens.h"
+#include "render/picturefiles.h"
 #include "render/ps2graphicsman.h"
 #include "main/startscreensingle.h"
 #include "main/loadmodules.h"
@@ -48,7 +49,7 @@ void cStartScreen::Init()
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
     cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
-    cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
+    cAppMan::TheAppMan->Pictures->loadFrontEndPictures(kPictureFile_FrontEnd, 0);
     WarningAlpha = 0.01667f;
     WarningAlphaStep = 1.0f;
     HasLoadedSettings = 0;
@@ -283,26 +284,26 @@ INCLUDE_ASM("main/loadscreens", drawButtons__12cStartScreenii);
 // Doesn't match yet, see doc/problematic_functions.md.
 void cStartScreen::drawButtons(int buttons, int centred)
 {
-    int count = 0;
+    int numButtons = 0;
     float x;
     float y = kButtonsTop;
     float width = 0.0f;
 
     if (buttons & (kStartButton_Continue | kStartButton_ContinueNoSave)) {
-        count = 1;
+        numButtons = 1;
     }
     if (buttons & (kStartButton_Cancel | kStartButton_CancelManage | kStartButton_Format)) {
-        count++;
+        numButtons++;
     }
     if (buttons & (kStartButton_Retry | kStartButton_RetryCircle)) {
-        count++;
+        numButtons++;
     }
     if (centred) {
-        x = 320.0f - getButtonsWidth(count, buttons) * 0.5f;
+        x = 320.0f - getButtonsWidth(numButtons, buttons) * 0.5f;
     } else {
         x = 160.0f;
     }
-    if (count == 3) {
+    if (numButtons == 3) {
         if (buttons & kStartButton_Continue) {
             width += drawButton(x, kButtonsTop, kStartButton_Continue, appText(kOVContinue));
         } else {
@@ -330,7 +331,7 @@ void cStartScreen::drawButtons(int buttons, int centred)
         } else {
             drawButton(x, y, kStartButton_Format, appText(kOVFormat));
         }
-    } else if (count == 2) {
+    } else if (numButtons == 2) {
         if (buttons & kStartButton_Continue) {
             width += drawButton(x, kButtonsTop, kStartButton_Continue, appText(kOVContinue));
         } else {
@@ -352,7 +353,7 @@ void cStartScreen::drawButtons(int buttons, int centred)
         } else {
             drawButton(x, y, kStartButton_Format, appText(kOVFormat));
         }
-    } else if (count == 1) {
+    } else if (numButtons == 1) {
         if (buttons & kStartButton_Continue) {
             drawButton(x, kButtonsTop, kStartButton_Continue, appText(kOVContinue));
         }
