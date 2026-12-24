@@ -304,3 +304,4 @@ intersect/bxtree
 intersect/worldinttypes
 sound/icepick/worldtrigger
 render/pictureman
+fe/fe3dscene

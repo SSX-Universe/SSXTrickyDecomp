@@ -717,6 +717,13 @@ fe/fe3dmenu =__ti13cSoundManager 0x003BBB50
 fe/fe3dmenu =__ti22cListFE3DWMenuFormatOp 0x0040BE28
 fe/fe3dmenu =__ti36cListFE3DSetActiveDefaultStartDataOp 0x0040B4A8
 fe/fe3dmenu =__ti9cFE3DMenu 0x0040BE18
+fe/fe3dscene .bss 0x003D2DF8
+fe/fe3dscene =__ti10cFE3DScene 0x0040B4C8
+fe/fe3dscene =__ti11cGameModule 0x003BBB58
+fe/fe3dscene =__ti11cLoadModule 0x003BBB60
+fe/fe3dscene =__ti13cSoundManager 0x003BBB50
+fe/fe3dscene =__ti15cAIStateHandler 0x003BBB38
+fe/fe3dscene =__ti5cFE3D 0x0040BD68
 fe/fe3dscenelist .bss 0x003D2FD8
 fe/fe3dscenelist =__ti23cListFE3DFindHashNameOp 0x0040B558
 fe/fe3dsound .bss 0x003D2FF8
