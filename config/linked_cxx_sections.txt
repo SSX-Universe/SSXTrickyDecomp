@@ -19,6 +19,9 @@ _Unknown/tu_00196CB8 .bss 0x003CE0A8
 _Unknown/tu_00196D88 .bss 0x003CE118
 _Unknown/tu_00196E58 .bss 0x003CE188
 _Unknown/tu_001D9BA8 .bss 0x003D0EF0
+_Unknown/tu_00203E98 .bss 0x003D2958
+_Unknown/tu_00203E98 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00203E98 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0022A3C8 .bss 0x003D2AF8
 _Unknown/tu_00235F48 .bss 0x003D2C58
 input/ps2pad =__ti10cPadDevice 0x003BBBC8
