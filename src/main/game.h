@@ -1,9 +1,8 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
-// The inline functions of the game's class have out-of-line copies in main/game (SSX 3's main/game.h is
-// an interface header too).
-#pragma interface
+// No #pragma interface here (SSX 3's main/game.h has one): with it GCC would write restoreViews and useOneView, which end in
+// a call and so aren't taken in line, in front of main/game's code. Retail has them among cGame's other inline members.
 
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
@@ -190,9 +189,17 @@ public:
     // Descriptive name: the usual number of views.
     int getUsualNumViews() { return Unknown294; }
     // Descriptive name: gives the whole screen to one view.
-    void useOneView();
+    void useOneView()
+    {
+        Unknown298 = 1;
+        divideScreen(this);
+    }
     // Descriptive name: goes back to the usual number of views and divides the screen again.
-    void restoreViews();
+    void restoreViews()
+    {
+        Unknown298 = Unknown294;
+        divideScreen(this);
+    }
     // A view by its index and the view being drawn. Most of retail's uses add the index to the object before the array's
     // offset, which this gives and Views[index] written in place doesn't; the game's own createViews and resetViews
     // only match with Views[index].
