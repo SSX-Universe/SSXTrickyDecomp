@@ -210,3 +210,4 @@ realcore/system/cmn/printstr
 realcore/system/ps2/inittmr
 realcore/system/cmn/memfill
 realcore/file/ps2/filesys
+mem/memclass
