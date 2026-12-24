@@ -142,8 +142,7 @@ segments:
       - [0x39210, cpp, ai/computer]
       - [0x3b840, cpp, object/counternode]
       - [0x3c8c0, cpp, object/scriptnode]  # descriptive
-      - [0x3e6c0, cpp, _Unknown/tu_0013D6C0]
-      - [0x3f0b8, cpp, object/railmannode]
+      - [0x3e6c0, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
       - [0x50608, cpp, _Unknown/tu_0014F608]
       - [0x50a00, cpp, _Unknown/tu_0014FA00]

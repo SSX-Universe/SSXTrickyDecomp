@@ -130,7 +130,6 @@ struct tRailResource {
 };
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
 
-void func_00149198();
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd instance a random one
 
