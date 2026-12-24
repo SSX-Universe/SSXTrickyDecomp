@@ -7,6 +7,7 @@
 #include "sound/controller.h"
 #include "sound/bankmonitor.h"
 #include "sound/bankmanager.h"
+#include "ai/boarderhandler.h"
 #include "math/vector.h"
 
 class cBoarder;
