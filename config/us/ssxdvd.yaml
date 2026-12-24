@@ -620,7 +620,7 @@ segments:
       - [0x23da40, .data, ui/hudoverlay]
       - [0x23e6b0, data]
       - [0x23e6c0, .data, render/bxps2ds]
-      - [0x23e7b0, data]
+      - [0x23e7b0, .data, _Unknown/tu_001C08A8]
       - [0x23e7d8, .data, _Unknown/tu_001C7290]
       - [0x23e810, data, render/fogman]
       - [0x23fad0, .data, render/fogman]
