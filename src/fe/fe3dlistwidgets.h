@@ -115,7 +115,7 @@ public:
     virtual void setSize(const t4Vector& value);
     virtual void format();
 
-    // Descriptive name: puts a string into the first empty line.
+    // Descriptive name: puts a string into the bottom line, if that is empty.
     void addLine(int value);
     // Descriptive name: Moves every line up by one and empties the last.
     void scrollUp();
