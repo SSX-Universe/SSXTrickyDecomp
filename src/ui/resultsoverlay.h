@@ -31,9 +31,12 @@ enum { NAME_ENTRY_ROWS = 3, NAME_ENTRY_COLUMNS = 14 };
 extern char gNameEntryCharacters[NAME_ENTRY_ROWS][NAME_ENTRY_COLUMNS];
 // Descriptive name: a rider's line of the results. Size 0x78.
 struct tResultsRider {
-    /* 0x00 */ int Unknown00; // the player slot
-    /* 0x04 */ int Unknown04; // the first text group (column)
-    /* 0x08 */ char Unknown08[0x6E]; // a trick's name, from gGenTrickName
+    // Descriptive name: the player's slot.
+    /* 0x00 */ int Slot;
+    // Descriptive name: the first column with the rider's figures.
+    /* 0x04 */ int Column;
+    // Descriptive name: the name of the rider's best trick.
+    /* 0x08 */ char TrickName[0x6E];
 };
 // Descriptive name: The four riders the results screens show.
 extern tResultsRider gResultsRiders[4];
@@ -247,7 +250,8 @@ public:
     int setShowoffStats(tResultsRider* rider);
     // Descriptive name: writes a rider's figures in a freeride, returns the number of columns.
     int setFreerideStats(tResultsRider* rider, int line);
-    void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
+    // Descriptive name: writes the title and the name of a rider's best trick; align is 0 for left, 2 for right.
+    void drawBestTrick(tResultsRider* rider, float x, float y, float width, float height, int align);
     // Descriptive name: the results page of a freeride.
     void setupFreerideResults();
     // Descriptive name: the results page of a lesson.
@@ -256,20 +260,29 @@ public:
     void setMedalText();
 
     /* 0x00 */ // pointers to the virtual bases cResultsOverlay and cSaveOverlay
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10; // the number of lines the menu has once it can be used
+    // Descriptive name: whether the last race of the world circuit is done.
+    /* 0x08 */ int CircuitRacesDone;
+    // Descriptive name: whether the last showoff of the world circuit is done.
+    /* 0x0C */ int CircuitShowoffsDone;
+    // Descriptive name: the number of lines the menu has once it can be used.
+    /* 0x10 */ int NumUsableEntries;
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ unsigned short Unknown20[0x50];
+    // Descriptive name: the medal won, 0 for gold to 2 for bronze, 3 for none.
+    /* 0x1C */ int Medal;
+    // Descriptive name: the text below the table.
+    /* 0x20 */ unsigned short Message[0x50];
     /* 0xC0 */ int UnknownC0;
-    /* 0xC4 */ int UnknownC4;
-    /* 0xC8 */ bool UnknownC8;
+    // Descriptive name: whether the first three rows have a medal beside them.
+    /* 0xC4 */ int ShowsMedalList;
+    // Descriptive name: whether the results are a showoff's.
+    /* 0xC8 */ bool IsShowoff;
     /* 0xCC */ int UnknownCC;
-    /* 0xD0 */ int UnknownD0[4];
+    // Descriptive name: the slots of the players with the most points.
+    /* 0xD0 */ int Winners[4];
     /* 0xE0 */ char UnknownE0[8];
-    /* 0xE8 */ int UnknownE8; // the number of entries of UnknownD0
+    // Descriptive name: how many players have the most points, 0 if all of them do.
+    /* 0xE8 */ int NumWinners;
     /* 0xEC */ char UnknownEC[0x20];
 };
 
@@ -359,14 +372,22 @@ public:
     // Descriptive name: the page before a timed race.
     void setupNextTimedRace();
 
-    /* 0x054 */ unsigned short Unknown054[0x60];
-    /* 0x114 */ const unsigned short* Unknown114;
-    /* 0x118 */ unsigned short Unknown118[3][32];
-    /* 0x1D8 */ bool Unknown1D8;
-    /* 0x1DC */ float Unknown1DC;
-    /* 0x1E0 */ unsigned short Unknown1E0[20];
-    /* 0x208 */ unsigned short Unknown208[20];
-    /* 0x230 */ unsigned short Unknown230[20];
+    // Descriptive name: the text with the most points on the course so far.
+    /* 0x054 */ unsigned short PointsToBeat[0x60];
+    // Descriptive name: the text that says what to do in the race.
+    /* 0x114 */ const unsigned short* Goal;
+    // Descriptive name: the texts with the points for each medal.
+    /* 0x118 */ unsigned short MedalPoints[3][32];
+    // Descriptive name: whether the medals and their points are shown.
+    /* 0x1D8 */ bool ShowsMedals;
+    // Descriptive name: the x of the three pictures that explain the multipliers.
+    /* 0x1DC */ float LegendX;
+    // Descriptive name: the best time on the course as text.
+    /* 0x1E0 */ unsigned short TimeToBeat[20];
+    // Descriptive name: the name of the player with the best time.
+    /* 0x208 */ unsigned short RecordPlayer[20];
+    // Descriptive name: the name of the rider the best time was made with.
+    /* 0x230 */ unsigned short RecordRider[20];
 };
 
 // Size 0x39C.

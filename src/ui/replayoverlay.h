@@ -93,7 +93,8 @@ public:
     // Descriptive name: What the replay holds, filled by fillSaveInfo.
     /* 0x378 */ cReplaySaveInfo SaveInfo; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
-    /* 0x430 */ cHighlightPlaylist Unknown430; // the slots the replay is told to follow
+    // Descriptive name: the highlights the replay is told to follow.
+    /* 0x430 */ cHighlightPlaylist Playlist;
     // Descriptive name: How many ticks the view covers.
     /* 0x460 */ int ViewTicks; // how many ticks the close view covers
     // Descriptive name: The first tick of the view.

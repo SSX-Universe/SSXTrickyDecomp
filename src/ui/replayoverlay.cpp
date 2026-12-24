@@ -361,16 +361,16 @@ void cReplayControlOverlay::updateOverlay()
             } else if (pressed & 0x100000) {
                 if (Unknown4A8) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
-                            Unknown430.add(SaveInfo.Slots[i]);
+                            Playlist.add(SaveInfo.Slots[i]);
                         }
-                        if (Unknown430.count() > 0) {
-                            if (Unknown430.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
+                        if (Playlist.count() > 0) {
+                            if (Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
                                 command = 10;
-                                Unknown430.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
-                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                                Playlist.seekPrev(cAppMan::TheAppMan->Game->Replay->PlaybackTick);
+                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
                         } else {
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
@@ -384,15 +384,15 @@ void cReplayControlOverlay::updateOverlay()
             } else if (pressed & 0x80000) {
                 if (Unknown4A8) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
-                            Unknown430.add(SaveInfo.Slots[i]);
+                            Playlist.add(SaveInfo.Slots[i]);
                         }
-                        if (Unknown430.count() > 0) {
-                            if (Unknown430.seekNext(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
+                        if (Playlist.count() > 0) {
+                            if (Playlist.seekNext(cAppMan::TheAppMan->Game->Replay->PlaybackTick)) {
                                 playMoveSound();
                                 command = 9;
-                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                                cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                             }
                         } else {
                             cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
@@ -406,20 +406,20 @@ void cReplayControlOverlay::updateOverlay()
             } else if (pressed & 0x20000) {
                 if (Unknown4A8) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
-                        Unknown430.clear();
+                        Playlist.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
                             cHighlight* slot = SaveInfo.Slots[i];
                             int end = slot->Frame->FrameStartTick + slot->Unknown04;
                             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             if (end >= tick) {
-                                Unknown430.add(slot);
+                                Playlist.add(slot);
                             }
                         }
-                        if (Unknown430.count() > 0) {
+                        if (Playlist.count() > 0) {
                             playMoveSound();
                             command = 6;
-                            Unknown430.setCurrent(0);
-                            cAppMan::TheAppMan->Game->Replay->setPlaylist(&Unknown430);
+                            Playlist.setCurrent(0);
+                            cAppMan::TheAppMan->Game->Replay->setPlaylist(&Playlist);
                         }
                     } else {
                         command = 7;
@@ -428,7 +428,7 @@ void cReplayControlOverlay::updateOverlay()
                     }
                 }
             } else if (pressed & 0x40000) {
-                if (Unknown4A8 && Unknown430.count() > 0) {
+                if (Unknown4A8 && Playlist.count() > 0) {
                     cAppMan::TheAppMan->Game->Replay->setPlaylist(0);
                     if (!cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         playMoveSound();

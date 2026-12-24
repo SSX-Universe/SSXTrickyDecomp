@@ -28,7 +28,8 @@ public:
     // Descriptive name: Tells whether a message is up.
     bool hasMessage() const { return MessageLines[0] != 0; }
 
-    void func_001A8FA0(float x, float y, float time, float unknown);
+    // Descriptive name: writes how angry a rider is with a player as a coloured word; limit is not used.
+    void drawAnger(float x, float y, float anger, float limit);
     // Descriptive name: draws a percentage bar for a change from one value to another, with the new value and a word
     // for it.
     void drawChangeBar(float x, float y, float a, float b, float time);
@@ -121,14 +122,18 @@ public:
     /* 0x94 */ cUnknown1F10C0 Timeline;
     // Descriptive name: The two lines of the message that is shown, 0 for none.
     /* 0x328 */ const unsigned short* MessageLines[2];
-    /* 0x330 */ const unsigned short* Unknown330;
-    /* 0x334 */ const unsigned short* Unknown334;
-    /* 0x338 */ const unsigned short* Unknown338;
+    // Descriptive name: the text beside the X button, 0 for none.
+    /* 0x330 */ const unsigned short* AcceptPrompt;
+    // Descriptive name: the text beside the triangle, 0 for none.
+    /* 0x334 */ const unsigned short* CancelPrompt;
+    // Descriptive name: the text beside the square, 0 for none.
+    /* 0x338 */ const unsigned short* RefusePrompt;
     // Descriptive name: The width of the message's widest line.
     /* 0x33C */ float MessageWidth;
     // Descriptive name: The height of the message's box.
     /* 0x340 */ float MessageHeight;
-    /* 0x344 */ float Unknown344;
+    // Descriptive name: where the prompts start, from the message's left edge.
+    /* 0x344 */ float PromptsLeft;
 };
 
 #endif /* UI_BACKDROPOVERLAY_H */
