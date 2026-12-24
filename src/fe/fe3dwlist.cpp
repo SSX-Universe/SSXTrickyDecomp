@@ -35,7 +35,7 @@ void cFE3DWList::unknownSlot44()
     icon->func_002ADF30();
     icon->DrawLayer = 1;
     NextArrow = icon;
-    Alignment = 0;
+    Alignment = kAlignCentre;
 }
 #endif
 

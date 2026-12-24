@@ -358,3 +358,8 @@ fe/fe3dstatevideo
 intersect/intersect
 sound/ssxSpeech
 sound/streamsys
+ai/aiworld
+ai/boarderrender
+object/railmannode
+ai/boarder
+ai/ai

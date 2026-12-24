@@ -14,6 +14,7 @@
 #include "math/eamath.h"
 #include "object/scriptnode.h"
 #include "render/graphicsman.h"
+#include "util/surfprop.h"
 #endif
 
 #ifdef SKIP_ASM
@@ -96,7 +97,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
     int found = 0;
     if (hitParam >= 0.0f) {
         *height = info.Ipos.Vector.Z;
-        *surface = info.HitType == 0 ? info.Stype : 1;
+        *surface = info.HitType == 0 ? info.Stype : eST_Snow_Packed;
         if (normal) {
             *normal = info.Inorm;
         }
@@ -569,7 +570,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                         tInstanceRecord** models = node->Models;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = models[j];
-                            if (inst->UnknownEC->SurfaceType != -1 && (inst->m_iFlags & 0x20) &&
+                            if (inst->UnknownEC->SurfaceType != eST_Undefined && (inst->m_iFlags & 0x20) &&
                                 test->IsInBox(inst->m_fvMin, inst->m_fvMax)) {
                                 float t = instanceIntersect(table, test, &hit, inst);
                                 if (t >= 0.0f && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal) &&
@@ -616,7 +617,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                                             node->NumModelsInside;
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = node->Models[j];
-                            if ((inst->m_iFlags & 0x20) && inst->UnknownEC->SurfaceType == -1) {
+                            if ((inst->m_iFlags & 0x20) && inst->UnknownEC->SurfaceType == eST_Undefined) {
                                 if (inst->m_pActiveNode && inst->m_pActiveNode->func_0017DD78()) {
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
@@ -728,7 +729,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
             if (hit && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
                 info->Ipos = world * point;
                 info->Inorm = world * normal;
-                if (inst->UnknownEC->SurfaceType != -1) {
+                if (inst->UnknownEC->SurfaceType != eST_Undefined) {
                     if (mesh->Unknown10) {
                         info->HitType = tUnknown2E0_2;
                     } else {
@@ -738,7 +739,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
                     info->Inst = inst;
                 } else {
                     info->HitType = tUnknown2E0_1;
-                    info->Stype = -1;
+                    info->Stype = eST_Undefined;
                     info->Inst = inst;
                 }
                 info->SphTree = tree;

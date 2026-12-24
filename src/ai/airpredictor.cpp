@@ -7,6 +7,7 @@
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
 #include "ui/overlaycolours.h"
+#include "util/surfprop.h"
 #endif
 
 INCLUDE_ASM("ai/airpredictor", __13cAirPredictor);
@@ -107,7 +108,7 @@ void cAirPredictor::func_00123B10()
     GuessLandPosition = Rider->Position;
     GuessLandVelocity = Rider->Velocity;
     GuessLandNormal = Rider->GroundNormal;
-    GuessLandSurface = -1;
+    GuessLandSurface = eST_Undefined;
     ApexTimeLeft = 0.0f;
     TotalAirTime = 0.0f;
 }

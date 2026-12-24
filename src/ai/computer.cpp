@@ -161,8 +161,8 @@ void cComputer::getGateCmd(tComputerInput* input)
         input->Rail.Unknown0 = -31;
         return;
     }
-    if (Unknown238.X == Unknown238.Z || mDesiredSpeed == 0.0f) {
-        if (Unknown238.X > 0.0f) {
+    if (GateRock.X == GateRock.Z || mDesiredSpeed == 0.0f) {
+        if (GateRock.X > 0.0f) {
             mDesiredSpeed = -1.0f;
         } else {
             mDesiredSpeed = 1.0f;
@@ -291,7 +291,7 @@ void cComputer::getSpinCmd(tComputerInput* input)
             }
         }
         if (mSpinAxis != 0.0f) {
-            int half = BoardKind == 2 ? 360 : 180;
+            int half = BoardKind == kBoard_Alpine ? 360 : 180;
             int angle = static_cast<int>(SpinAngle * 57.295776f);
             if (angle < 0) {
                 angle = -angle;
@@ -393,7 +393,7 @@ INCLUDE_ASM("ai/computer", checkForPunching__9cComputerPi);
 // Whether another rider is close enough beside this one, and on which side.
 bool cComputer::checkForPunching(int* value)
 {
-    if (RiderAnim.getCurrentAnimCategory(1) == 21) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return false;
     }
     cGame* game = cAppMan::TheAppMan->Game;

@@ -96,7 +96,7 @@ void cFEStateMCOverlay::onCreateScreen()
     }
     enableButtons(0);
 
-    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, 2, 0);
+    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, kAlignLeft, 0);
     devices->Wrap = mWrapItems;
     devices->ID = 0;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(devices);
@@ -113,7 +113,7 @@ void cFEStateMCOverlay::onCreateScreen()
     devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     devices->Unknown160 = 0;
     devices->setPosition(0.0f, 140.0f, 0.0f, 1.0f);
-    devices->Alignment = 4;
+    devices->Alignment = kAlignTop;
     devices->format();
     devices->DrawLayer = 1;
     devices->setVisible(1);
@@ -123,9 +123,9 @@ void cFEStateMCOverlay::onCreateScreen()
     files->ID = 11;
     static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
     for (i = 0; i < 4; i++) {
-        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, 6, 6);
-        entry->EntryAlignment = 4;
-        entry->WidgetAlignment = 6;
+        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
+        entry->EntryAlignment = kAlignTop;
+        entry->WidgetAlignment = kAlignTop | kAlignLeft;
         entry->EntryBox = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
@@ -147,7 +147,7 @@ void cFEStateMCOverlay::onCreateScreen()
     files->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     files->Unknown160 = 0;
     files->setPosition(185.0f, 190.0f, 0.0f, 1.0f);
-    files->Alignment = 6;
+    files->Alignment = kAlignTop | kAlignLeft;
     files->format();
     files->DrawLayer = 1;
     files->setVisible(0);
@@ -286,10 +286,10 @@ int cFEStateMCOverlay::getInput()
         return 0x20;
     }
     if (isUpKey(&first->Unknown00) || isUpKey(&second->Unknown00)) {
-        return 0x20001;
+        return PAD_UP;
     }
     if (isDownKey(&first->Unknown00) || isDownKey(&second->Unknown00)) {
-        return 0x40002;
+        return PAD_DOWN;
     }
     return 0;
 }

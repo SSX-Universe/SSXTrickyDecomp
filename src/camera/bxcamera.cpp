@@ -271,14 +271,14 @@ void cBxCamera::setRider(cBoarder* rider)
     Targets[11].Boarder = 0;
     Targets[12].Boarder = 0;
     int next = 1;
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->getRider(i) != Targets[0].Boarder) {
             Targets[next++].Boarder = cAppMan::TheAppMan->Game->getRider(i);
         } else {
             if (i > 0) {
                 Targets[11].Boarder = cAppMan::TheAppMan->Game->getRider(i - 1);
             }
-            if (i < cAppMan::TheAppMan->Game->AI->getNumRiders() - 1) {
+            if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1) {
                 Targets[12].Boarder = cAppMan::TheAppMan->Game->getRider(i + 1);
             }
         }
@@ -375,7 +375,7 @@ INCLUDE_ASM("camera/bxcamera", getTargetRider__9cBxCamerai);
 int cBxCamera::getTargetRider(int target)
 {
     const tCamTarget& entry = Targets[target]; // looked up once, before the search: the match needs it
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (entry.Boarder == cAppMan::TheAppMan->Game->getRider(i)) {
             return i;
         }
@@ -398,7 +398,7 @@ void cBxCamera::updateTargets()
         Unknown828[i] = Targets[i];
     }
     UnknownEA8 = 1;
-    for (i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         Targets[i].update(Unknown004);
     }
     if (Targets[0].Boarder) {
@@ -1117,7 +1117,7 @@ void findLeaders(int* first, int* second, int* before, int* after)
     *second = -1;
     *before = -1;
     *after = -1;
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->getRider(i)->ViewIndex == 0) {
             *first = i;
         }
@@ -1128,7 +1128,7 @@ void findLeaders(int* first, int* second, int* before, int* after)
     if (*first > 0) {
         *before = *first - 1;
     }
-    if (*first < cAppMan::TheAppMan->Game->AI->getNumRiders() - 1) {
+    if (*first < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1) {
         *after = *first + 1;
     }
 }
@@ -1138,7 +1138,7 @@ void findLeaders(int* first, int* second, int* before, int* after)
 // Descriptive name: the index of the rider who is this character, or -1.
 static inline int riderOfCharacter(int character)
 {
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (cAppMan::TheAppMan->Game->getRider(i)->Entry->Rider == character) {
             return i;
         }
@@ -1221,7 +1221,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
     }
     int count = 0;
     cAI* ai = cAppMan::TheAppMan->Game->AI;
-    for (int i = 0; i < ai->getNumRiders(); i++) {
+    for (int i = 0; i < ai->NumberOfRidersAllocated; i++) {
         if (!used[i]) {
             others[count++] = i;
         }

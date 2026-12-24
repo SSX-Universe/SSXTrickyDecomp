@@ -398,7 +398,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
     gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
     gDefaultInstanceScripts.Flags |= 2;
     gDefaultInstanceScripts.Flags <<= 16;
-    gDefaultInstanceScripts.SurfaceType = -1;
+    gDefaultInstanceScripts.SurfaceType = eST_Undefined;
 
     int i;
     tInstanceRecord* inst;

@@ -22,7 +22,7 @@ INCLUDE_ASM("ai/control/spincontrol", update__18cNaturalAirControlRC11tControlCm
 #ifdef SKIP_ASM
 void cNaturalAirControl::update(const tControlCmd& cmd)
 {
-    int id = RiderAnim.getCurrentAnimID(0);
+    int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
     if (id == kAID_A_FALLRECOVER) {
         cBoarder* rider = this;
         rider->Crouch.set(1.0f);
@@ -36,7 +36,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
         cBoarder* rider = this;
         rider->Unknown1F0.clear();
     } else if (Brake.X == 0.0f && Lean.X == 0.0f && AnimLean.X == 0.0f &&
-               Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
+               PrewindSpin.X == 0.0f && PrewindFlip.X == 0.0f) {
         if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Crouch.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Crouch.X);
             if (AirPredictor.getUnknown44() > 0.35f) {
@@ -51,16 +51,16 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
     } else if (isPressed) {
         Lean.RateSlide(0.0f, 4.0f);
         AnimLean.RateSlide(0.0f, 4.0f);
-        Unknown220.RateSlide(0.0f, 4.0f);
-        Unknown22C.RateSlide(0.0f, 4.0f);
+        PrewindSpin.RateSlide(0.0f, 4.0f);
+        PrewindFlip.RateSlide(0.0f, 4.0f);
     } else if (Lean.Z == 0.0f) {
         Lean.RateSlide(0.0f, 4.0f);
         AnimLean.RateSlide(0.0f, 4.0f);
-        if (Unknown220.X != 0.0f && cmd.NaturalAirCmd.getUnknown14() == 0.0f) {
-            Unknown220.RateSlide(0.0f, 4.0f);
+        if (PrewindSpin.X != 0.0f && cmd.NaturalAirCmd.getUnknown14() == 0.0f) {
+            PrewindSpin.RateSlide(0.0f, 4.0f);
         }
-        if (Unknown22C.X != 0.0f && cmd.NaturalAirCmd.getUnknown20() == 0.0f) {
-            Unknown22C.RateSlide(0.0f, 4.0f);
+        if (PrewindFlip.X != 0.0f && cmd.NaturalAirCmd.getUnknown20() == 0.0f) {
+            PrewindFlip.RateSlide(0.0f, 4.0f);
         }
     } else {
         setupLean(cmd.NaturalAirCmd.getUnknown8());
@@ -140,9 +140,9 @@ void cSpinControl::gainFocus(int previous)
     Unknown5C = 0;
     Unknown64 = 0;
     Unknown60 = 0;
-    Unknown278 = 0.0f;
-    Unknown274 = 0.0f;
-    if (RiderAnim.getCurrentAnimCategory(0) == 0xB) {
+    AirAdjTargetFB = 0.0f;
+    AirAdjTargetLR = 0.0f;
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_SpinChange) {
         cSpinControlState::Unknown08 = 0;
     } else {
         cSpinControlState::Unknown08 = 2;
@@ -231,7 +231,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 cSpinControlState::Unknown24 = 0.0f;
             }
             cSpinControlState::Unknown28 = 0.0f;
-            int id = RiderAnim.getCurrentAnimID(0);
+            int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS) {
                 Unknown0C = 0.0f;
                 Unknown10 = 3.1415927f;
@@ -246,9 +246,9 @@ void cSpinControl::update(const tControlCmd& cmd)
             }
             Unknown54 = Unknown50 = 6.2831855f;
         } else {
-            int id = RiderAnim.getCurrentAnimID(0);
+            int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS) {
-                float progress = RiderAnim.getCurrentAnimFramePercent(0);
+                float progress = RiderAnim.getCurrentAnimFramePercent(kSEQR_Body);
                 float turn = (progress - Unknown0C) * 3.1415927f;
                 Unknown0C = progress;
                 if (IsRidingFakie) {
@@ -263,7 +263,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         }
         float angle = SpinAngle + Unknown10;
         float spinLeft = minradian(angle);
-        float off = EA::Math::fAbs(minradian(angle - Unknown274 * 2.0943952f));
+        float off = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * 2.0943952f));
         if (off < 0.6981317f) {
             spinLeft = -spinLeft;
         } else if (off > 2.443461f) {
@@ -276,7 +276,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             spinLeft -= 3.1415927f;
         }
         float flipLeft = minradian(FlipAngle);
-        if (EA::Math::fAbs(minradian(FlipAngle - Unknown278 * 2.0943952f)) < 0.6981317f) {
+        if (EA::Math::fAbs(minradian(FlipAngle - AirAdjTargetFB * 2.0943952f)) < 0.6981317f) {
             flipLeft = -flipLeft;
         } else if (cSpinControlState::Unknown20 > 0.0f) {
             if (flipLeft < 0.0f) {
@@ -311,11 +311,13 @@ void cSpinControl::update(const tControlCmd& cmd)
     keepRange(cSpinControlState::Unknown18, Unknown14, cSpinControlState::Unknown1C);
     keepRange(cSpinControlState::Unknown24, cSpinControlState::Unknown20, cSpinControlState::Unknown28);
     cSpinControlState::Unknown76C = bracket(cSpinControlState::Unknown18, cSpinControlState::Unknown76C, Unknown14);
-    cSpinControlState::Unknown770 = bracket(cSpinControlState::Unknown24, cSpinControlState::Unknown770, cSpinControlState::Unknown20);
+    cSpinControlState::Unknown770 = bracket(cSpinControlState::Unknown24, cSpinControlState::Unknown770,
+                                            cSpinControlState::Unknown20);
 
     switch (cSpinControlState::Unknown08) {
     case 0:
-        if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0) || RiderAnim.getCurrentAnimCategory(0) == 0xC) {
+        if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0) ||
+            RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_SpinCycle) {
             cSpinControlState::Unknown08 = 1;
         } else {
             func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
@@ -328,7 +330,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             break;
         }
         func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
-        int id = RiderAnim.getCurrentAnimID(0);
+        int id = RiderAnim.getCurrentAnimID(kSEQR_Body);
         if (id == kAID_A_OUTOFSPINBS || id == kAID_A_OUTOFSPINFS || id == kAID_A_FAKIETOAIR) {
             break;
         }
@@ -342,7 +344,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 return;
             }
             if (!Unknown5C) {
-                if (Unknown1F0.X == 0.0f && BoardKind != 2) {
+                if (Unknown1F0.X == 0.0f && BoardKind != kBoard_Alpine) {
                     t4Vector ahead = AirPredictor.GuessLandVelocity;
                     t4Vector up = AirPredictor.GuessLandNormal;
                     t4Vector forward = RiderMatrix.getYAxis();
@@ -367,8 +369,8 @@ void cSpinControl::update(const tControlCmd& cmd)
                         IsRidingFakie = !IsRidingFakie;
                         RiderAnim.changeHeadingOffset(3.1415927f);
                         RiderAnim.setHeadingOffset(IsRidingFakie ? 3.1415927f : 0.0f);
-                        RiderAnim.setUnknown014(IsRidingFakie);
-                        RiderAnim.play(kAID_A_FAKIETOAIR, 0, 5);
+                        RiderAnim.setIsFlipped(IsRidingFakie);
+                        RiderAnim.play(kAID_A_FAKIETOAIR, 0, PLAY_FROM_START);
                         Unknown64 ^= 1;
                         if (cSpinControlState::Unknown34 != 0.0f) {
                             getAirTurn(Unknown40, cSpinControlState::Unknown34);
@@ -397,25 +399,25 @@ void cSpinControl::update(const tControlCmd& cmd)
         if (Unknown5C) {
             float step = (Entry->Stats[2] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) * 1.3750083f * time;
             if (adjustSpin != 0.0f) {
-                float previous = Unknown274;
+                float previous = AirAdjTargetLR;
                 float value = rateslide(previous, adjustSpin, step);
-                Unknown274 = value;
+                AirAdjTargetLR = value;
                 SpinAngle += (value - previous) * 2.0943952f;
             }
             if (adjustFlip != 0.0f) {
                 if (Unknown60) {
                     adjustFlip = -adjustFlip;
                 }
-                float previous = Unknown278;
+                float previous = AirAdjTargetFB;
                 float value = rateslide(previous, -adjustFlip, step);
-                Unknown278 = value;
+                AirAdjTargetFB = value;
                 FlipAngle += (value - previous) * 2.0943952f;
             }
             func_00127D08();
         } else if (adjustSpin != 0.0f || adjustFlip != 0.0f) {
-            Unknown274 = 0.0f;
-            Unknown278 = 0.0f;
-            RiderAnim.play(kAID_AA_BWD, 0, 5);
+            AirAdjTargetLR = 0.0f;
+            AirAdjTargetFB = 0.0f;
+            RiderAnim.play(kAID_AA_BWD, 0, PLAY_FROM_START);
             func_00127D08();
             Unknown5C = 1;
             Unknown60 = isStill && EA::Math::fAbs(minradian(SpinAngle)) > 1.5707964f;
@@ -428,8 +430,8 @@ void cSpinControl::update(const tControlCmd& cmd)
     case 1:
         if (updateTweak(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
             Unknown1F0.RateSlide(0.0f, 3.3333333f);
-            Unknown274 = 0.0f;
-            Unknown278 = 0.0f;
+            AirAdjTargetLR = 0.0f;
+            AirAdjTargetFB = 0.0f;
         } else {
             func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
         }
@@ -480,23 +482,23 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
         } else {
             angle = EA::Math::fATan2(flip, spin);
         }
-        RiderAnim.func_0015F050();
+        RiderAnim.blendOutAll();
         if (angle > 2.3561945f || angle < -2.3561945f) {
-            RiderAnim.play(kAID_A_INTOSPINFS, 0, 5);
+            RiderAnim.play(kAID_A_INTOSPINFS, 0, PLAY_FROM_START);
         } else if (angle > 1.5707964f && angle < 3.1415927f) {
-            RiderAnim.play(kAID_A_INTOMISTYFS, 0, 5);
+            RiderAnim.play(kAID_A_INTOMISTYFS, 0, PLAY_FROM_START);
         } else if (angle > 0.7853982f && angle < 2.3561945f) {
-            RiderAnim.play(kAID_A_INTOFLIPFWD, 0, 5);
+            RiderAnim.play(kAID_A_INTOFLIPFWD, 0, PLAY_FROM_START);
         } else if (angle > 0.0f && angle < 1.5707964f) {
-            RiderAnim.play(kAID_A_INTOMISTYBS, 0, 5);
+            RiderAnim.play(kAID_A_INTOMISTYBS, 0, PLAY_FROM_START);
         } else if (angle > -0.7853982f && angle < 0.7853982f) {
-            RiderAnim.play(kAID_A_INTOSPINBS, 0, 5);
+            RiderAnim.play(kAID_A_INTOSPINBS, 0, PLAY_FROM_START);
         } else if (angle > -1.5707964f && angle < 0.0f) {
-            RiderAnim.play(kAID_A_INTORODEOBS, 0, 5);
+            RiderAnim.play(kAID_A_INTORODEOBS, 0, PLAY_FROM_START);
         } else if (angle > -2.3561945f && angle < -0.7853982f) {
-            RiderAnim.play(kAID_A_INTOFLIPBWD, 0, 5);
+            RiderAnim.play(kAID_A_INTOFLIPBWD, 0, PLAY_FROM_START);
         } else if (angle > -3.1415927f && angle < -1.5707964f) {
-            RiderAnim.play(kAID_A_INTORODEOFS, 0, 5);
+            RiderAnim.play(kAID_A_INTORODEOFS, 0, PLAY_FROM_START);
         }
         flagEventBoostPowerUp(RiderMetrix.evLateSpin(IsRidingFakie));
         setControlState(CS_Void);
@@ -511,74 +513,74 @@ INCLUDE_ASM("ai/control/spincontrol", func_00102800__12cSpinControl);
 #ifdef SKIP_ASM
 void cSpinControl::func_00102800()
 {
-    cAIUnknown46C0* animation = &RiderAnim;
+    cBoarderAnim* animation = &RiderAnim;
     animation->FrameRateFactor = Entry->Stats[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
-    switch (animation->getCurrentAnimID(0)) {
+    switch (animation->getCurrentAnimID(kSEQR_Body)) {
     case kAID_A_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTOMISTYBS:
-        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTOMISTYFS:
-        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTORODEOBS:
-        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTORODEOFS:
-        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTOSPINFS:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_FS_INTOFSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_FS_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_FS_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_BS_INTOFSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_BS_INTOFLIPFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_RSA_BS_INTOFLIPBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_A_FLIPCYCLEFWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START);
         break;
     case kAID_A_FLIPCYCLEBWD:
-        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START);
         break;
     case kAID_A_MISTYCYCLEBS:
-        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFMISTYBS, 0, PLAY_FROM_START);
         break;
     case kAID_A_MISTYCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFMISTYFS, 0, PLAY_FROM_START);
         break;
     case kAID_A_RODEOCYCLEBS:
-        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFRODEOBS, 0, PLAY_FROM_START);
         break;
     case kAID_A_RODEOCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFRODEOFS, 0, PLAY_FROM_START);
         break;
     case kAID_A_INTOSPINBS:
     case kAID_A_SPINCYCLEBS:
     case kAID_RSA_FS_INTOBSROT:
     case kAID_RSA_BS_INTOBSROT:
-        RiderAnim.play(kAID_A_OUTOFSPINBS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFSPINBS, 0, PLAY_FROM_START);
         break;
     case kAID_A_SPINCYCLEFS:
-        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, 5);
+        RiderAnim.play(kAID_A_OUTOFSPINFS, 0, PLAY_FROM_START);
         break;
     }
     RiderAnim.FrameRateFactor = 1.0f;
