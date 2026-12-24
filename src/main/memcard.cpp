@@ -435,8 +435,9 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
         mCheckDeviceTicks = 5;
     }
     if (mState == kMCOverlay_Save || mState == kMCOverlay_Load || mState == kMCOverlay_NoCardsError ||
-        mState == kMCOverlay_NoFreeBlocks || mState == kMCOverlay_DeleteConfirm || mState == kMCOverlay_OverwriteConfirm ||
-        mState == kMCOverlay_FormatConfirm || mState == kMCOverlay_DeleteFailed) {
+        mState == kMCOverlay_NoFreeBlocks || mState == kMCOverlay_DeleteConfirm ||
+        mState == kMCOverlay_OverwriteConfirm || mState == kMCOverlay_FormatConfirm ||
+        mState == kMCOverlay_DeleteFailed) {
         mCheckDeviceTicks--;
         if (!mCheckCard && mCheckDeviceTicks <= 0) {
             mpMemCard->CheckDevice(mSelectedDevice);

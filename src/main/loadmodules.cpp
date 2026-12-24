@@ -394,7 +394,7 @@ void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
     graphics->SetDrawLayer(5);
     float height = slots[3].ScaleY;
     drawPictureTiled(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
-    drawPictureTiled(&slots[3], -57.0f, -76.0f, 700.0f, height + height, 2, 6.0f, 1.0f);
+    drawPictureTiled(&slots[3], -57.0f, -76.0f, 700.0f, height + height, PICTURE_UPSIDE_DOWN, 6.0f, 1.0f);
 }
 #endif
 
@@ -473,13 +473,13 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x, y, 640.0f, 80.0f - height);
         gShapeRenderer.drawRect(x, y + 80.0f - height, 120.0f, height);
-        drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
-        drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
-        drawPictureScaled(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[23], x + right, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         x += 8.0f;
         y += 8.0f;
         gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
@@ -1162,7 +1162,7 @@ void c1PTrackLoad::renderPictures()
         float size = Timeline.getValue(7);
         if (getLoadTrack() != kVenueUntracked) {
             drawPictureScaled(&Slots[2], width * gGameData.getMapX(getLoadTrack()) + 320.0f,
-                          height * gGameData.getMapY(getLoadTrack()) + 0.0f, 0x60, size, size);
+                          height * gGameData.getMapY(getLoadTrack()) + 0.0f, PICTURE_CENTRED, size, size);
         }
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1196,10 +1196,10 @@ void c1PTrackLoad::renderTexts()
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
-    title.drawTyped(0, 0.8f, 395.0f, 30.0f, Texts[2], Timeline.getCount(5), 0, 1);
+    title.drawTyped(TEXT_LEFT, 0.8f, 395.0f, 30.0f, Texts[2], Timeline.getCount(5), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1217,22 +1217,23 @@ void c1PTrackLoad::renderTexts()
     Font0.righttext(460.0f, y, Texts[9], 1.16f);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
-        line.drawTypedWithCursor(0, 1.16f, 475.0f, 131.0f, Texts[18], Timeline.getCount(17), 0, Timeline.Step == 1);
+        line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, 131.0f, Texts[18], Timeline.getCount(17), 0,
+                                 Timeline.Step == 1);
     }
     y = 186.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[11], Timeline.getCount(9), 0, Timeline.Step == 3);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[11], Timeline.getCount(9), 0, Timeline.Step == 3);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[12], Timeline.getCount(10), 0, Timeline.Step == 4);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[12], Timeline.getCount(10), 0, Timeline.Step == 4);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(11), 0, Timeline.Step == 5);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(11), 0, Timeline.Step == 5);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(12), 0, Timeline.Step == 6);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(12), 0, Timeline.Step == 6);
     y += 39.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(14), 0, Timeline.Step == 7);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(14), 0, Timeline.Step == 7);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(15), 0, Timeline.Step == 8);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(15), 0, Timeline.Step == 8);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(16), 0, Timeline.Step == 9);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(16), 0, Timeline.Step == 9);
 }
 #endif
 
@@ -1689,7 +1690,7 @@ void c1PFELoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -1707,7 +1708,7 @@ void c1PFELoad::renderTexts()
     line.setFont(&Font0);
     line.setSound(1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
+    title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
@@ -1730,25 +1731,25 @@ void c1PFELoad::renderTexts()
     y += 26.0f;
     Font0.righttext(460.0f, y, Texts[12], 1.16f);
     y = 98.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(5), 0, Timeline.Step == 4);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(5), 0, Timeline.Step == 4);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(6), 0, Timeline.Step == 5);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(6), 0, Timeline.Step == 5);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(7), 0, Timeline.Step == 6);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(7), 0, Timeline.Step == 6);
     y += 40.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(8), 0, Timeline.Step == 7);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(8), 0, Timeline.Step == 7);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(9), 0, Timeline.Step == 8);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(9), 0, Timeline.Step == 8);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[18], Timeline.getCount(10), 0, Timeline.Step == 9);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[18], Timeline.getCount(10), 0, Timeline.Step == 9);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[19], Timeline.getCount(11), 0, Timeline.Step == 10);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[19], Timeline.getCount(11), 0, Timeline.Step == 10);
     y += 40.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[20], Timeline.getCount(12), 0, Timeline.Step == 11);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[20], Timeline.getCount(12), 0, Timeline.Step == 11);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[21], Timeline.getCount(13), 0, Timeline.Step == 12);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[21], Timeline.getCount(13), 0, Timeline.Step == 12);
     y += 26.0f;
-    line.drawTypedWithCursor(0, 1.16f, 475.0f, y, Texts[22], Timeline.getCount(14), 0, Timeline.Step == 13);
+    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[22], Timeline.getCount(14), 0, Timeline.Step == 13);
 }
 #endif
 
@@ -2114,7 +2115,7 @@ void cFELoadFromQuit::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -2248,7 +2249,7 @@ void cTrickTutorialLoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
+        drawPictureScaled(&Slots[20], 320.0f, 240.0f, PICTURE_CENTRED, 1.1f, 1.1f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -2461,7 +2462,7 @@ void cRiderRankingLoad::renderTexts()
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), kLOAD_world));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        title.drawTyped(0, 1.2f, 320.0f, 110.0f, Heading, Timeline.getCount(1), 0, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 320.0f, 110.0f, Heading, Timeline.getCount(1), 0, 1);
         cTextBlock message;
         message.setFont(&Font0);
         message.init();
@@ -2478,15 +2479,15 @@ void cRiderRankingLoad::renderTexts()
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, RankLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(0, 1.2f, 410.0f, 290.0f, RankName, Timeline.getCount(3), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 290.0f, RankName, Timeline.getCount(3), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 323.0f, BoardLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(0, 1.2f, 410.0f, 323.0f, BoardName, Timeline.getCount(4), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 323.0f, BoardName, Timeline.getCount(4), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 356.0f, BoardKindLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        title.drawTyped(0, 1.2f, 410.0f, 356.0f, BoardKindName, Timeline.getCount(5), 1, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 356.0f, BoardKindName, Timeline.getCount(5), 1, 1);
     }
 }
 #endif

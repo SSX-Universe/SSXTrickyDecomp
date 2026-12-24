@@ -18,7 +18,8 @@ class cBankManager;
 // by decompiled code are declared.
 class cMusicStream {
 public:
-    cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl, int bank);
+    cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
+                 int bank);
     ~cMusicStream();
     int GetHandle(); // the stream's handle in the player table
     int GetRandomBank(); // a random number below mNumBankData

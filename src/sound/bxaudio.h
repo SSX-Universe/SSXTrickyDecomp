@@ -121,8 +121,8 @@ struct tBoardProg {
     /* 0x4C */ int Value;
 };
 
-// The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
-// cBoarder::checkRailBoardCollisions, which loads and stores ints around its store (99.9% with an int).
+// The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred
+// from cBoarder::checkRailBoardCollisions, which loads and stores ints around its store (99.9% with an int).
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,

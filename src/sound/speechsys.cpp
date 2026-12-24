@@ -286,9 +286,9 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                             handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                                 mRadius);
                             if (handle >= 0) {
-                                gpSpeechSys->MONITOR_Create(otherTime,
-                                                           static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
-                                                           handle, 0, 0, 0);
+                                gpSpeechSys->MONITOR_Create(
+                                    otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
+                                    0, handle, 0, 0, 0);
                             }
                             return handle;
                         }
@@ -300,9 +300,9 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                         handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                             mRadius);
                         if (handle >= 0) {
-                            gpSpeechSys->MONITOR_Create(otherTime,
-                                                       static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
-                                                       handle, 0, 0, 0);
+                            gpSpeechSys->MONITOR_Create(
+                                otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
+                                0, handle, 0, 0, 0);
                         }
                         return handle;
                     }
@@ -317,9 +317,9 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                 }
                 handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
                 if (handle >= 0) {
-                    gpSpeechSys->MONITOR_Create(otherTime,
-                                               static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
-                                               handle, 0, 0, 0);
+                    gpSpeechSys->MONITOR_Create(
+                        otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
+                        0, handle, 0, 0, 0);
                 }
                 return handle;
             }

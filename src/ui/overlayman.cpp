@@ -1198,10 +1198,10 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
     gShapeRenderer.drawRect(innerX, PanelY + bottom + edgeY, innerWidth, innerHeight);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     graphics->SetDrawLayer(layer + 1);
-    drawPicture(PICTURE_PANEL_CORNER, left, PanelY + top, 2, scale, 1.0f);
-    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + top, 3, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, left, PanelY + top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
     drawPicture(PICTURE_PANEL_CORNER, left, PanelY + bottom, 0, scale, 1.0f);
-    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + bottom, 1, scale, 1.0f);
+    drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + bottom, PICTURE_MIRRORED, scale, 1.0f);
 }
 #endif
 
@@ -1370,7 +1370,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
         } else {
             pictureY = top + MenuFont->MaxCharHeight * scale * 0.5f;
         }
-        drawPictureScaled(getOverlayPicture(picture), left + -16.0f, pictureY, 0x60, 0.9f, 0.9f);
+        drawPictureScaled(getOverlayPicture(picture), left + -16.0f, pictureY, PICTURE_CENTRED, 0.9f, 0.9f);
     }
     for (int i = 0; i < count; i++) {
         if (i == selected) {
@@ -3376,7 +3376,8 @@ void cRaceResultsOverlay::renderBack()
                 if (BlinkOn) {
                     gShapeRenderer.scaleAlpha(0.7f);
                 }
-                cSaveOverlay::drawPicture(kMedalPictures[i], gResultsColumnPositions[0] - 5.0f, y, 8, 0.55f, 0.55f);
+                cSaveOverlay::drawPicture(kMedalPictures[i], gResultsColumnPositions[0] - 5.0f, y, PICTURE_FROM_RIGHT,
+                                          0.55f, 0.55f);
             }
             y += 37.0f;
         }
@@ -4422,8 +4423,8 @@ void cUnlockedOverlay::renderFront()
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     for (int row = 0; row < NumRows; row++) {
         if (gResultsText[0][row]) {
-            typed.drawTyped(0, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row], gResultsText[0][row],
-                Timeline.getCount(row + 1), 1, 1);
+            typed.drawTyped(TEXT_LEFT, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row],
+                            gResultsText[0][row], Timeline.getCount(row + 1), 1, 1);
         }
     }
     if (CircuitRacesDone || CircuitShowoffsDone) {
@@ -4576,7 +4577,7 @@ void cHiScoreRecordOverlay::renderBack()
         gShapeRenderer.scaleAlpha(TextAlpha * 0.2f);
     }
     drawPicture(PICTURE_LETTER_CURSOR, gNameEntryLeft + 1.0f + CursorColumn * kNameEntryCellWidth,
-                kNameEntryTop + CursorRow * kNameEntryCellHeight - 1.0f, 0x20, 1.12f, 1.1f);
+                kNameEntryTop + CursorRow * kNameEntryCellHeight - 1.0f, PICTURE_CENTRED_X, 1.12f, 1.1f);
     if (mode == kGameModePracticeTimedRace) {
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -4622,7 +4623,7 @@ void cHiScoreRecordOverlay::renderFront()
                 width = MenuFont->textExtent(appText(kHSButtonEnd), 0, 0.55f);
                 MenuFont->text(x - width * 0.5f, y + 4.0f, appText(kHSButtonEnd), 0.55f);
             } else if (text[0] == 'd') {
-                drawPicture(PICTURE_NAME_CURSOR, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
+                drawPicture(PICTURE_NAME_CURSOR, x - 5.0f, y + 3.0f, PICTURE_MIRRORED, 1.23f, 1.23f);
             } else {
                 width = MenuFont->textExtent(text, 0, 1.0f);
                 MenuFont->text(x - width * 0.5f, y, text, 1.0f);

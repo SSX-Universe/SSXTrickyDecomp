@@ -34,8 +34,8 @@ struct tOverlayPicture {
     /* 0x08 */ float Height;
 };
 
-// The race's overlays: the numbers showOverlay and hideOverlay take, the order cOverlayMan's constructor makes them in. The
-// names are those of their classes (cHUDOverlay and so on), which the RTTI gives.
+// The race's overlays: the numbers showOverlay and hideOverlay take, the order cOverlayMan's constructor makes them in.
+// The names are those of their classes (cHUDOverlay and so on), which the RTTI gives.
 enum tOverlayId {
     kOverlayHUD = 0,
     kOverlayRaceResults = 1,
@@ -170,11 +170,10 @@ public:
     bool pausesGame() const { return Flags && PausesGame; }
     // Descriptive name: Tells whether the overlay is shown.
     bool isShown() const { return Flags != 0; }
-    // Runs drawPictureScaled on a record of the application's 0x728 member.
     // Descriptive name: Draws the overlay picture with this index at a position and scale.
-    void drawPicture(int index, float a, float b, int arg, float c, float d)
+    void drawPicture(int index, float x, float y, int flags, float scaleX, float scaleY)
     {
-        drawPictureScaled(getOverlayPicture(index), a, b, arg, c, d);
+        drawPictureScaled(getOverlayPicture(index), x, y, flags, scaleX, scaleY);
     }
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack() {}

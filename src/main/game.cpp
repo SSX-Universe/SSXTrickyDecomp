@@ -151,8 +151,8 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(128, 64);
     PostAI = new ("PostAI", 0) cPostAI(kBucket_PostAI);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(kBucket_Effects);
-    if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace || AI->NumberOfPlayersAllocated >= 2 ||
-        AI->NumberOfRidersAllocated >= 3) {
+    if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace ||
+        AI->NumberOfPlayersAllocated >= 2 || AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
     } else {
         IsSnowing = frand(0.0f, 1.0f) < CourseConf->SnowChance;

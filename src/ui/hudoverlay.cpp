@@ -983,7 +983,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 shape = gHUDMeterParts[i].Picture;
                 scale *= rider->PointsScale;
             }
-            drawPicture(shape, x + gHUDMeterParts[i].X, y + gHUDMeterParts[i].Y, 0x60,
+            drawPicture(shape, x + gHUDMeterParts[i].X, y + gHUDMeterParts[i].Y, PICTURE_CENTRED,
                           scale * size, size);
         }
         graphics->SetDrawLayer(layer);
@@ -1126,9 +1126,9 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         float x = left + bar.X + track.X;
         float y = top + bar.Y + track.Y;
         if (layout == 0 || layout == 1) {
-            drawPicture(PICTURE_PROGRESS_BAR, x, y, 0x48, track.ScaleX, bar.ScaleY);
+            drawPicture(PICTURE_PROGRESS_BAR, x, y, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y, track.ScaleX, bar.ScaleY);
         } else {
-            drawPicture(PICTURE_PROGRESS_BAR_LEFT, x, y, 0x40, bar.ScaleX, bar.ScaleY);
+            drawPicture(PICTURE_PROGRESS_BAR_LEFT, x, y, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
         }
         for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
@@ -1149,16 +1149,18 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     if (other->Entry->SlotId >= 0) {
                         graphics->SetDrawLayer(9);
                         if (layout == 2) {
-                            drawPicture(PICTURE_PLAYER_RIGHT, x, y + offset, 0x40, bar.ScaleX, bar.ScaleY);
+                            drawPicture(PICTURE_PLAYER_RIGHT, x, y + offset, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
                         } else if (layout == 1) {
-                            drawPicture(PICTURE_PLAYER_LEFT, x, y + offset, 0x48, bar.ScaleX, bar.ScaleY);
+                            drawPicture(PICTURE_PLAYER_LEFT, x, y + offset, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y,
+                                        bar.ScaleX, bar.ScaleY);
                         }
                     } else {
                         graphics->SetDrawLayer(8);
                         if (layout == 0 || layout == 2) {
-                            drawPicture(PICTURE_RIDER_RIGHT, x, y + offset, 0x40, bar.ScaleX, bar.ScaleY);
+                            drawPicture(PICTURE_RIDER_RIGHT, x, y + offset, PICTURE_CENTRED_Y, bar.ScaleX, bar.ScaleY);
                         } else {
-                            drawPicture(PICTURE_RIDER_LEFT, x, y + offset, 0x48, bar.ScaleX, bar.ScaleY);
+                            drawPicture(PICTURE_RIDER_LEFT, x, y + offset, PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y,
+                                        bar.ScaleX, bar.ScaleY);
                         }
                     }
                 }
@@ -1202,14 +1204,14 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float markerY = top + bar.Y + track.Y + offset;
                 switch (layout) {
                 case 0:
-                    drawPicture(shape, markerX, markerY, 8, bar.ScaleX, bar.ScaleY);
-                    drawPicture(shape, markerX, markerY, 1, bar.ScaleX, bar.ScaleY);
+                    drawPicture(shape, markerX, markerY, PICTURE_FROM_RIGHT, bar.ScaleX, bar.ScaleY);
+                    drawPicture(shape, markerX, markerY, PICTURE_MIRRORED, bar.ScaleX, bar.ScaleY);
                     break;
                 case 1:
-                    drawPicture(shape, markerX, markerY, 8, bar.ScaleX, bar.ScaleY);
+                    drawPicture(shape, markerX, markerY, PICTURE_FROM_RIGHT, bar.ScaleX, bar.ScaleY);
                     break;
                 case 2:
-                    drawPicture(shape, markerX, markerY, 1, bar.ScaleX, bar.ScaleY);
+                    drawPicture(shape, markerX, markerY, PICTURE_MIRRORED, bar.ScaleX, bar.ScaleY);
                     break;
                 }
             }
@@ -1334,7 +1336,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(7);
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 gShapeRenderer.Colour.A = alpha;
-                drawPicture(PICTURE_TRICK_GOAL, x, y, 0x60, scale, scale);
+                drawPicture(PICTURE_TRICK_GOAL, x, y, PICTURE_CENTRED, scale, scale);
                 graphics->SetDrawLayer(layer);
             }
         }
@@ -1383,10 +1385,10 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
                     boxHeight * 0.37f;
                 y -= scale * 7.0f;
-                drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20,
-                    textWidth, 1.0f);
+                drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
+                                 PICTURE_CENTRED_X, textWidth, 1.0f);
                 drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth,
-                    boxHeight, 8);
+                    boxHeight, PICTURE_FROM_RIGHT);
                 drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth,
                     boxHeight, 0);
             } else {
@@ -1429,9 +1431,9 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                             boxHeight * 0.37f;
                         y -= scale * 7.0f;
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
-                            0x20);
+                            PICTURE_CENTRED_X);
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth,
-                            boxHeight, 8);
+                            boxHeight, PICTURE_FROM_RIGHT);
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y,
                             endWidth, boxHeight, 0);
                     }

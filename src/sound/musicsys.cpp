@@ -480,8 +480,8 @@ const char* kpMusicMapFilename = "data/config/musicmap.inf";
 INCLUDE_ASM("sound/musicsys", NewSongInstance__FPCcT0P8cMonitorScPfi);
 #ifdef SKIP_ASM
 // Descriptive name: Creates the stream object for a song.
-cMusicStream* NewSongInstance(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
-                            int bank)
+cMusicStream* NewSongInstance(const char* path, const char* name, cMonitor* monitor, signed char volume,
+                              float* volControl, int bank)
 {
     return new ("SongInstance", 0) cMusicStream(path, name, monitor, volume, volControl, bank);
 }

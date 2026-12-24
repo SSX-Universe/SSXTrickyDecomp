@@ -66,11 +66,11 @@ void cTextBlock::draw(int count, int cursor)
             if (cursor) {
                 cCursorTextPrinter text;
                 text.setFont(Font);
-                text.drawTypedWithCursor(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
+                text.drawTypedWithCursor(TEXT_LEFT, TextScale, x, y, Lines[i], n, HasShadow, 1);
             } else {
                 cTextPrinter text;
                 text.setFont(Font);
-                text.drawTyped(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
+                text.drawTyped(TEXT_LEFT, TextScale, x, y, Lines[i], n, HasShadow, 1);
             }
             if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
