@@ -253,7 +253,6 @@ segments:
       - [0x109950, cpp, sound/asyncsys]
       - [0x10ac18, cpp, sound/bankmanager]
       - [0x10b888, cpp, sound/bankmonitor]
-      - [0x10d538, cpp, _Unknown/tu_0020C538]
       - [0x10d560, cpp, sound/banksys]
       - [0x10e928, cpp, sound/bxaudio]  # descriptive
       - [0x11f8a0, cpp, sound/controller]
