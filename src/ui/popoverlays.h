@@ -37,7 +37,6 @@ public:
     /* 0x38 */ float Unknown38; // its alpha
 };
 
-extern int D_003CE368[]; // per view: a score
 
 // Size 0xA4.
 class cPopFinishOverlay : public cScreenOverlay {
@@ -137,7 +136,6 @@ public:
 extern int D_0037ED20; // the numbers of entries of the tables getRaceVenue, getShowoffVenue and getVenue read
 extern int D_0037ED24;
 extern int D_0037ED28;
-extern unsigned short D_003CE378[][0x28]; // the texts of the venue lines
 extern int D_0033D6B0[4]; // pictures
 
 // The screen that offers the next venue (RTTI name: the string "23cSelectNextVenueOverlay" in the type-info
@@ -165,7 +163,7 @@ public:
     // Descriptive name: The venue of each line.
     /* 0x440 */ tVenue Venues[13]; // the venues
     // Descriptive name: The text of each line.
-    /* 0x474 */ unsigned short* LineTexts[15]; // the text of each line, in D_003CE378
+    /* 0x474 */ unsigned short* LineTexts[15]; // the text of each line, in a static of onShow
     // Descriptive name: Whether each venue can be chosen.
     /* 0x4B0 */ bool VenueEnabled[13]; // nonzero: the venue can be chosen
     /* 0x4E4 */ char Unknown4E4[8];

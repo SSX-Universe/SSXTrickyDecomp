@@ -169,10 +169,12 @@ public:
     void* GetDrawStateMan();
     void OnGSInterrupt();  // counts GS interrupts; state 4 -> 5 after MinFlipWait of them
     void OnDMAInterrupt(); // state 1 -> 2, 3 -> 4
-    void RunDmaKickThread();
+    int RunDmaKickThread();
     void FlipDisplayBuffers(bool enable1, bool waitVsync);
     void PageFlip(bool flag);
-    static void RenderThreadEntry(void* arg); // the render thread's entry (arg is the manager)
+    // The render thread's entry (arg is the manager). It returns a value: retail makes no tail call here, as in every
+    // function that ends in `return call();`.
+    static int RenderThreadEntry(void* arg);
     void SetFixAlpha(unsigned char value, int selector);
 
     // Out-of-line copies of inline members (no vtable slot).

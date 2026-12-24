@@ -1144,3 +1144,5 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_14cFE3DIconEntry);
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf14cFE3DIconEntry);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293388);
+
+int D_00348028 = 0;

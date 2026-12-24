@@ -167,7 +167,6 @@ void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScript
 
 INCLUDE_ASM("object/scriptnode", runCommands__11cScriptNode);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
 void cScriptNode::runCommands()
 {
@@ -187,9 +186,6 @@ void cScriptNode::runCommands()
         if (result == 0) {
             Unknown3C += reinterpret_cast<tScriptCommand*>(Script->Commands + Unknown3C)->Size;
             Unknown38++;
-            if (Unknown38 < Script->NumCommands) {
-                return;
-            }
             break;
         }
         if (result == -1) {
@@ -198,6 +194,9 @@ void cScriptNode::runCommands()
         }
         Unknown3C += reinterpret_cast<tScriptCommand*>(Script->Commands + Unknown3C)->Size;
         Unknown38++;
+    }
+    if (Unknown38 < Script->NumCommands) {
+        return;
     }
     delete this;
 }

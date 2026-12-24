@@ -516,7 +516,7 @@ INCLUDE_ASM("intersect/tree", _$_18SphereTreeBufCache);
 
 INCLUDE_ASM("intersect/tree", __tf18SphereTreeBufCache);
 
-INCLUDE_RODATA("intersect/tree", D_003A40F8);
+INCLUDE_RODATA("intersect/tree", _vt$18SphereTreeBufCache);
 
 INCLUDE_ASM("intersect/tree", func_0023B588);
 

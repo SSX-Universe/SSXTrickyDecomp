@@ -393,146 +393,148 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
 
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 // Runs the current state: updates the device, notes what the selected slot can be used for, checks the card again when
 // the wait is over, then calls the state's update and draws it (func_001D3A80 and func_001D3A78 are the screen's own).
 void cMCOverlayManager::ManagerLoadSaveUpdate()
 {
-    if (mState != 1) {
-        Unknown10 = 0;
-        Unknown14 = 0;
-        Unknown18 = 0;
-        Unknown1C = 0;
-        if (mpMemCard->IsBusy() || (mState != 0x14 && mState != 0x22 && mState != 0x1B && mState != 0xC)) {
-            mpMemCard->Update();
-            if (mState == 7 || mState == 0x1C) {
-                Unknown1C = 1;
-                Unknown10 = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
-                Unknown14 = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
-                            mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
-                if (mState == 0x1C) {
-                    Unknown18 = 0;
-                } else {
-                    Unknown18 = mpMemCard->HasFileName(mFileCursor);
-                }
-            }
-            if (mpMemCard->CardChanged()) {
-                mDelete = true;
-                mpMemCard->ClearCardChanged();
-            }
-        }
-        if (mCheckCard && !mpMemCard->IsBusy()) {
-            mCheckCard = false;
-            mCheckDeviceTicks = 5;
-        }
-        if (mState == 7 || mState == 0x1C || mState == 4 || mState == 0x16 || mState == 0x17 || mState == 9 ||
-            mState == 0xA || mState == 0x1B) {
-            mCheckDeviceTicks--;
-            if (!mCheckCard && mCheckDeviceTicks <= 0) {
-                mpMemCard->CheckDevice(mSelectedDevice);
-                mCheckCard = true;
+    if (mState == 1) {
+        func_001D3A80();
+        func_001D3A78();
+        return;
+    }
+    Unknown10 = 0;
+    Unknown14 = 0;
+    Unknown18 = 0;
+    Unknown1C = 0;
+    if (mpMemCard->IsBusy() || (mState != 0x14 && mState != 0x22 && mState != 0x1B && mState != 0xC)) {
+        mpMemCard->Update();
+        if (mState == 7 || mState == 0x1C) {
+            Unknown1C = 1;
+            Unknown10 = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            Unknown14 = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+                        mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
+            if (mState == 0x1C) {
+                Unknown18 = 0;
+            } else {
+                Unknown18 = mpMemCard->HasFileName(mFileCursor);
             }
         }
-        switch (mState) {
-        case 2:
-            UpdateCheckCardsWait();
-            break;
-        case 3:
-            UpdateCheckCards();
-            break;
-        case 4:
-            UpdateNoCardsError();
-            break;
-        case 5:
-            UpdateCardInvalid();
-            break;
-        case 6:
-            UpdateReadingCard();
-            break;
-        case 0xA:
-            UpdateFormatConfirm();
-            break;
-        case 0xB:
-            UpdateFormatProgress();
-            break;
-        case 0xC:
-            func_001D02E8();
-            break;
-        case 0x13:
-            UpdateSaveDone();
-            break;
-        case 0x14:
-            func_001D0358();
-            break;
-        case 0x15:
-            func_001D0420();
-            break;
-        case 0x16:
-            UpdateNoFreeBlocks();
-            break;
-        case 0xD:
-            UpdatePreSaveFile();
-            break;
-        case 0xE:
-            UpdatePreSaveFileDelete();
-            break;
-        case 0xF:
-            UpdateCreateFile();
-            break;
-        case 0x10:
-            UpdateSaveFile();
-            break;
-        case 0x11:
-            UpdateSaveProgress();
-            break;
-        case 7:
-            UpdateSave();
-            break;
-        case 0x12:
-            UpdateSaveClosing();
-            break;
-        case 0x20:
-            UpdateLoadDoneWait();
-            break;
-        case 0x21:
-            UpdateLoadDone();
-            break;
-        case 0x22:
-            UpdateLoadFailed();
-            break;
-        case 0x1D:
-            UpdateLoadStart();
-            break;
-        case 0x1E:
-            UpdateLoadProgress();
-            break;
-        case 0x1C:
-            UpdateLoad();
-            break;
-        case 0x1F:
-            UpdateLoadClosing();
-            break;
-        case 0x17:
-            UpdateDeleteConfirm();
-            break;
-        case 0x18:
-            UpdateDeleteProgress();
-            break;
-        case 0x19:
-            UpdateDeleteDoneWait();
-            break;
-        case 0x1A:
-            UpdateDeleteDone();
-            break;
-        case 0x1B:
-            func_001D1A10();
-            break;
-        case 9:
-            UpdateOverwriteConfirm();
-            break;
+        if (mpMemCard->CardChanged()) {
+            mDelete = true;
+            mpMemCard->ClearCardChanged();
         }
+    }
+    if (mCheckCard && !mpMemCard->IsBusy()) {
+        mCheckCard = false;
+        mCheckDeviceTicks = 5;
+    }
+    if (mState == 7 || mState == 0x1C || mState == 4 || mState == 0x16 || mState == 0x17 || mState == 9 ||
+        mState == 0xA || mState == 0x1B) {
+        mCheckDeviceTicks--;
+        if (!mCheckCard && mCheckDeviceTicks <= 0) {
+            mpMemCard->CheckDevice(mSelectedDevice);
+            mCheckCard = true;
+        }
+    }
+    switch (mState) {
+    case 2:
+        UpdateCheckCardsWait();
+        break;
+    case 3:
+        UpdateCheckCards();
+        break;
+    case 4:
+        UpdateNoCardsError();
+        break;
+    case 5:
+        UpdateCardInvalid();
+        break;
+    case 6:
+        UpdateReadingCard();
+        break;
+    case 0xA:
+        UpdateFormatConfirm();
+        break;
+    case 0xB:
+        UpdateFormatProgress();
+        break;
+    case 0xC:
+        func_001D02E8();
+        break;
+    case 0x13:
+        UpdateSaveDone();
+        break;
+    case 0x14:
+        func_001D0358();
+        break;
+    case 0x15:
+        func_001D0420();
+        break;
+    case 0x16:
+        UpdateNoFreeBlocks();
+        break;
+    case 0xD:
+        UpdatePreSaveFile();
+        break;
+    case 0xE:
+        UpdatePreSaveFileDelete();
+        break;
+    case 0xF:
+        UpdateCreateFile();
+        break;
+    case 0x10:
+        UpdateSaveFile();
+        break;
+    case 0x11:
+        UpdateSaveProgress();
+        break;
+    case 7:
+        UpdateSave();
+        break;
+    case 0x12:
+        UpdateSaveClosing();
+        break;
+    case 0x20:
+        UpdateLoadDoneWait();
+        break;
+    case 0x21:
+        UpdateLoadDone();
+        break;
+    case 0x22:
+        UpdateLoadFailed();
+        break;
+    case 0x1D:
+        UpdateLoadStart();
+        break;
+    case 0x1E:
+        UpdateLoadProgress();
+        break;
+    case 0x1C:
+        UpdateLoad();
+        break;
+    case 0x1F:
+        UpdateLoadClosing();
+        break;
+    case 0x17:
+        UpdateDeleteConfirm();
+        break;
+    case 0x18:
+        UpdateDeleteProgress();
+        break;
+    case 0x19:
+        UpdateDeleteDoneWait();
+        break;
+    case 0x1A:
+        UpdateDeleteDone();
+        break;
+    case 0x1B:
+        func_001D1A10();
+        break;
+    case 9:
+        UpdateOverwriteConfirm();
+        break;
     }
     switch (mState) {
     case 0:
@@ -544,7 +546,8 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     case 0x1C:
     case 0x1F:
         func_001D3A80();
-        // fall through
+        func_001D3A78();
+        break;
     case 0xB:
     case 0x11:
     case 0x18:

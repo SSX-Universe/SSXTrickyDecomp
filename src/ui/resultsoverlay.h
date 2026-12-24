@@ -16,13 +16,23 @@
 // The classes derived from cResultsOverlay keep their data first (the virtual base cBackdropOverlay follows it, so
 // the object starts with the pointer to it) and have no vtable of their own: they override slots of cScreenOverlay.
 
+// The results screens' variables, which ui/overlayman.cpp defines. GCC writes those without a value in the order of their
+// first declarations, so this is retail's order (0x00338240 to 0x0033CA40).
+extern const unsigned short* D_00338240[10]; // the text of each kind of thing unlocked, for several
+extern const unsigned short* D_00338268[10]; // for one
+extern const unsigned short* D_00338290[3];
+// Descriptive name: The characters of the name entry by row and column.
+extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
+// Descriptive name: a rider's line of the results. Size 0x78.
+struct tResultsRider {
+    /* 0x00 */ int Unknown00; // the player slot
+    /* 0x04 */ int Unknown04; // the first text group (column)
+    /* 0x08 */ char Unknown08[0x6E]; // a trick's name, from gGenTrickName
+};
+// Descriptive name: The four riders the results screens show.
+extern tResultsRider gResultsRiders[4];
+extern const unsigned short* D_003384B0[3];
 extern const unsigned short* D_003384C0[3];
-extern float D_003385BC;
-// Descriptive name: The results screens' texts, by group and index, 64 characters each.
-extern unsigned short gResultsText[8][16][64];
-// Descriptive name: The heading of each results column.
-extern unsigned short gResultsHeadings[8][64];
-extern unsigned short D_0033C9C0[];
 // Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay). An enum and not an
 // int: retail moves the stores of these past the ones around them, which onShow__21cHiScoreRecordOverlayi shows.
 enum tResultsAlign {
@@ -44,10 +54,16 @@ enum tResultsColour {
 extern tResultsColour gResultsColumnColours[8];   // of each column
 // Descriptive name: The colour of each results row.
 extern tResultsColour gResultsRowColours[16];  // of each row
-// Descriptive name: The x of the edges between the results columns.
-extern float gResultsColumnPositions[];
 // Descriptive name: The 17 edges that the results rows lie between.
 extern float gResultsRowPositions[17];
+// Descriptive name: The x of the edges between the results columns.
+extern float gResultsColumnPositions[9];
+extern float D_003385BC;
+// Descriptive name: The results screens' texts, by group and index, 64 characters each.
+extern unsigned short gResultsText[8][16][64];
+// Descriptive name: The heading of each results column.
+extern unsigned short gResultsHeadings[8][64];
+extern unsigned short D_0033C9C0[64];
 
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
@@ -166,16 +182,6 @@ public:
 
 // The overlays derived from cResultsOverlay (RTTI names; the type-info functions call cResultsOverlay's).
 
-// Descriptive name: a rider's line of the results. Size 0x78.
-struct tResultsRider {
-    /* 0x00 */ int Unknown00; // the player slot
-    /* 0x04 */ int Unknown04; // the first text group (column)
-    /* 0x08 */ char Unknown08[0x6E]; // a trick's name, from gGenTrickName
-};
-
-extern const unsigned short* D_003384B0[3];
-// Descriptive name: The four riders the results screens show.
-extern tResultsRider gResultsRiders[4];
 extern const float D_00390810[]; // the x of the marker of each place
 extern const int D_00390828[3]; // the picture of each medal
 
@@ -208,7 +214,7 @@ public:
     void func_001B0BB8();
     int func_001B0998(tResultsRider* rider);
     int func_001B1278(tResultsRider* rider, int line);
-    void func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height);
+    void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
     void func_001B16F0();
     void func_001B1AA8();
     void func_001B1BA8();
@@ -260,8 +266,6 @@ extern float kNameEntryCellWidth; // the width of a character's cell
 extern float kNameEntryCellHeight; // its height
 // Descriptive name: The y of the name entry's first row.
 extern float kNameEntryTop; // the y of the first row
-// Descriptive name: The characters of the name entry by row and column.
-extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
 
 // The entry of a new record. The backdrop is at 0x118.
 class cHiScoreRecordOverlay : public cResultsOverlay {
@@ -295,7 +299,6 @@ public:
     /* 0x114 */ bool ReplaceName; // the next character replaces the name
 };
 
-extern const unsigned short* D_00338290[3];
 extern const int D_00390838[3]; // text ids
 extern const int D_00390848[3]; // the pictures of the medals
 
@@ -348,9 +351,6 @@ public:
     // Descriptive name: Draws the overlay's front layer.
     virtual void renderFront();
 };
-
-extern const unsigned short* D_00338268[10]; // the text of each kind, for one
-extern const unsigned short* D_00338240[10]; // for several
 
 // What the players unlocked in the race. The backdrop is at 0x268.
 class cUnlockedOverlay : public cResultsOverlay {

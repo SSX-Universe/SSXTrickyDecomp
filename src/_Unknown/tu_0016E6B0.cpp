@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "camera/camdirector.h"
@@ -22,3 +23,7 @@ INCLUDE_ASM("_Unknown/tu_0016E6B0", __tf11CamDirector);
 INCLUDE_ASM("_Unknown/tu_0016E6B0", _$_11CamDirector);
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E7C8);
+
+INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E7F0);
+
+INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E830__FPv);

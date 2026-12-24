@@ -52,7 +52,6 @@ void loadCrowdTextures();
 int checkAllClasses();
 void loadCourse(cObjUnknown346488* obj, int course);
 void clearCrowdTextures();
-t3Vector scaled(const t3Vector& v, float scale);
 void func_001C72E8(cGame* game);
 void freeCourse(cObjUnknown346488* obj, int arg);
 
@@ -381,7 +380,7 @@ void cGame::restartCameras()
 // length). Written in place it changes the stack layout: 781 of the 808 instructions then differ.
 static inline t3Vector projectedOnto(const t3Vector& v, const t3Vector& onto)
 {
-    return scaled(onto, v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z);
+    return (v.Vector.X * onto.Vector.X + v.Vector.Y * onto.Vector.Y + v.Vector.Z * onto.Vector.Z) * onto;
 }
 
 // SSX 3's t4Matrix constructor: the arguments fill the matrix a column at a time.
