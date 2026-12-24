@@ -855,7 +855,7 @@ segments:
       - [0x2a5258, .rodata, bx/blockman]
       - [0x2a5268, .rodata, util/bxmemcard]
       - [0x2a5290, .rodata, util/bxps2memcard]
-      - [0x2a5a00, rodata]
+      - [0x2a5a00, .rodata, _Unknown/tu_002401A0]
       - [0x2a5a30, .rodata, render/dmautil]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b30, .rodata, main/loadmodules]
