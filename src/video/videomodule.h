@@ -29,13 +29,13 @@ public:
 class cVideoLoadModule : public cLoadModule {
 public:
     virtual ~cVideoLoadModule() {}
-    virtual void unknownSlot1() {}
-    virtual int unknownSlot2() { return 1; }
-    virtual int unknownSlot3() { return 1; }
+    virtual void load() {}
+    virtual int continueLoad() { return 1; }
+    virtual int loseFocus() { return 1; }
     // Descriptive name: what the loading screen does as it is first shown.
     virtual void onShow() {}
-    virtual void unknownSlot5() {}
-    virtual void unknownSlot6() {}
+    virtual void update() {}
+    virtual void render() {}
 };
 
 #endif /* VIDEO_VIDEOMODULE_H */

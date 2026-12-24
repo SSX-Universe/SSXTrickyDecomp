@@ -1438,13 +1438,13 @@ cResultsOverlay::cResultsOverlay()
 
 INCLUDE_ASM("ui/overlayman", setRowLayout__15cResultsOverlayff);
 #ifdef SKIP_ASM
-// Lays out the 17 positions of gResultsRowPositions: the first from x, each next one a step further.
-void cResultsOverlay::setRowLayout(float x, float spacing)
+// Lays out the 17 positions of gResultsRowPositions: the first below y, each next one a step further down.
+void cResultsOverlay::setRowLayout(float y, float spacing)
 {
-    gResultsRowLeft = x;
-    float width = MenuFont->MaxCharHeight * 0.85f;
-    gResultsRowPositions[0] = x + width + 12.0f;
-    float step = width + spacing;
+    gResultsHeadingY = y;
+    float height = MenuFont->MaxCharHeight * 0.85f;
+    gResultsRowPositions[0] = y + height + 12.0f;
+    float step = height + spacing;
     int i = 1;
     do {
         gResultsRowPositions[i] = gResultsRowPositions[i - 1] + step;
@@ -1549,7 +1549,7 @@ void cResultsOverlay::renderFront()
             } else {
                 scale = 0.7f;
             }
-            TitleFont->textShadowed(scale, x, gResultsRowLeft + -8.0f + shift, gResultsHeadings[i]);
+            TitleFont->textShadowed(scale, x, gResultsHeadingY + -8.0f + shift, gResultsHeadings[i]);
         }
     }
     float scale = 0.85f;
@@ -1685,7 +1685,7 @@ void cPauseMenuOverlay::onShow(int arg)
             entry->Value = static_cast<int>(cAppMan::TheAppMan->func_0017B970() * 50.0f);
             break;
         case PAUSE_HUD_DETAIL:
-            entry->Value = func_0017F158(cAppMan::TheAppMan->Game);
+            entry->Value = getHUDDetail(cAppMan::TheAppMan->Game);
             break;
         case PAUSE_SPLIT_SCREEN:
             entry->Value = cAppMan::TheAppMan->Game->getSplitMode();
@@ -1771,7 +1771,7 @@ void cPauseMenuOverlay::updateOverlay()
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
                 gGameData.NextScreen = NEXT_FRONT_END;
-                cAppMan::TheAppMan->Game->Unknown54 = 1;
+                cAppMan::TheAppMan->Game->IsLeaving = 1;
             }
             SaveState = SAVE_NONE;
             ManagerLoseState();
@@ -1796,7 +1796,7 @@ void cPauseMenuOverlay::updateOverlay()
             }
             TitleText = kOVSaveSettings;
             ManagerGainState();
-            writeSetSize(0x27D4);
+            writeSetSize(sizeof(tGameOptions));
             writeSetFileType(1);
             ManagerStart();
             return;
@@ -1806,7 +1806,7 @@ void cPauseMenuOverlay::updateOverlay()
             gGameData.applyOptions();
             gGameData.clearAllNew();
             gGameData.NextScreen = NEXT_FRONT_END;
-            cAppMan::TheAppMan->Game->Unknown54 = 1;
+            cAppMan::TheAppMan->Game->IsLeaving = 1;
         } else {
             for (int i = 0; i < 4; i++) {
                 gGameData.clearNew(gGameData.getSlotId(i));
@@ -1863,7 +1863,7 @@ void cPauseMenuOverlay::popPage()
     PageDepth--;
     if (PageDepth < 0) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPauseMenu, -1);
-        if (cAppMan::TheAppMan->Game->Unknown54 != 1) {
+        if (cAppMan::TheAppMan->Game->IsLeaving != 1) {
             gpBXAudio->ResumeAudio();
             return;
         }
@@ -2304,7 +2304,7 @@ void cPauseMenuOverlay::updateOptionsPage()
             playConfirmSound();
             break;
         case PAUSE_HUD_DETAIL:
-            cAppMan::TheAppMan->Game->func_0017F168(entry->Value);
+            cAppMan::TheAppMan->Game->setHUDDetail(entry->Value);
             playConfirmSound();
             break;
         case PAUSE_SPLIT_SCREEN:
@@ -2392,7 +2392,7 @@ void cCountdownOverlay::renderBack()
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         return;
     }
-    if (func_0017F158(cAppMan::TheAppMan->Game) == 2) {
+    if (getHUDDetail(cAppMan::TheAppMan->Game) == 2) {
         return;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
@@ -3294,23 +3294,23 @@ void cRaceResultsOverlay::setupLessonResults()
 
 INCLUDE_ASM("ui/overlayman", setMedalText__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// Sets the text for the medal the rider has now against the one before the race (Unknown1C).
+// Says how the medal just won compares with the best one that the rider holds for this event.
 void cRaceResultsOverlay::setMedalText()
 {
-    const unsigned short* better = appText(kWonLesserMedal);
-    const unsigned short* worse = appText(kWonFirstMedal);
-    const unsigned short* best = appText(kWonGoldMedal);
+    const unsigned short* heldIsBetter = appText(kWonLesserMedal);
+    const unsigned short* won = appText(kWonFirstMedal);
+    const unsigned short* wonGold = appText(kWonGoldMedal);
     const unsigned short* none = appText(kWonNoMedal);
     tRaceRoster* roster = gGameData.getRoster();
-    int place = gGameData.getMedal(roster->Mode, roster->Course);
-    if (place == 3) {
+    int held = gGameData.getMedal(roster->Mode, roster->Course);
+    if (held == kMedalNone) {
         copyText(Message, none);
-    } else if (place < Medal) {
-        copyText(Message, better);
-    } else if (Medal == 0) {
-        copyText(Message, best);
+    } else if (held < Medal) {
+        copyText(Message, heldIsBetter);
+    } else if (Medal == kMedalGold) {
+        copyText(Message, wonGold);
     } else {
-        copyText(Message, worse);
+        copyText(Message, won);
     }
 }
 #endif
@@ -3584,7 +3584,7 @@ void cRaceResultsOverlay::updateOverlay()
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
                 gGameData.NextScreen = NEXT_FRONT_END;
-                cAppMan::TheAppMan->Game->Unknown54 = 1;
+                cAppMan::TheAppMan->Game->IsLeaving = 1;
             } else {
                 SaveState = SAVE_NONE;
             }
@@ -3606,7 +3606,7 @@ void cRaceResultsOverlay::updateOverlay()
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
-            writeSetSize(0x27D4);
+            writeSetSize(sizeof(tGameOptions));
             writeSetFileType(1);
             ManagerStart();
             return;
@@ -3614,7 +3614,7 @@ void cRaceResultsOverlay::updateOverlay()
         gGameData.applyOptions();
         gGameData.clearAllNew();
         gGameData.NextScreen = NEXT_FRONT_END;
-        cAppMan::TheAppMan->Game->Unknown54 = 1;
+        cAppMan::TheAppMan->Game->IsLeaving = 1;
     } else {
         int buttons = getPressed(-1);
         if (buttons == 0 || NumEntries <= 0) {
@@ -5061,21 +5061,21 @@ void cSaveOverlay::drawSaveScreen()
     float chooseY = row + row + y;
     float backY = row * 3.0f + y;
     float eraseY = row * 4.0f + y;
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown10 ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanSaveTo ? on : off);
     font->textShadowed(1.0f, x, chooseY, choose);
     chooseY += step;
     gShapeRenderer.setColour(cMCOverlayManager::Unknown1C ? on : off);
     font->textShadowed(1.0f, x, backY, back);
     backY += step;
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown18 ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
     font->textShadowed(1.0f, x, eraseY, erase);
     eraseY += step;
     x = 420.0f;
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown10 ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanSaveTo ? on : off);
     drawPicture(PICTURE_X, x, chooseY, 0, 1.0f, 1.0f);
     gShapeRenderer.setColour(on);
     drawPicture(PICTURE_TRIANGLE, x, backY, 0, 1.0f, 1.0f);
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown18 ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
     drawPicture(PICTURE_CIRCLE, x, eraseY, 0, 1.0f, 1.0f);
     if (mState != kMCOverlay_Save) {
         graphics->SetBlendMode(3);
@@ -5280,7 +5280,7 @@ INCLUDE_ASM("ui/overlayman", OnHighlightNextDevice__12cSaveOverlay);
 #ifdef SKIP_ASM
 void cSaveOverlay::OnHighlightNextDevice()
 {
-    if (mSelectedDevice < Unknown218 - 1) {
+    if (mSelectedDevice < mNumDevices - 1) {
         playMoveSound();
     }
     cMCOverlayManager::OnHighlightNextDevice();
@@ -5429,7 +5429,7 @@ void cPointDistributionOverlay::updateOverlay()
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
-            writeSetSize(0x27D4);
+            writeSetSize(sizeof(tGameOptions));
             writeSetFileType(1);
             ManagerStart();
         }
@@ -5477,7 +5477,7 @@ void cPointDistributionOverlay::updateOverlay()
             tRiderRecord* rider = &gRiderRecords[gGameData.getRiderId(gGameData.getSlotId(0))];
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
             gGameData.NextScreen = static_cast<tNextScreen>(NEXT_RIDER_SETUP | NEXT_VIDEO);
-            cAppMan::TheAppMan->Game->Unknown54 = 1;
+            cAppMan::TheAppMan->Game->IsLeaving = 1;
             char path[64];
             sprintf(path, "data/video/rr_%s.mpc", rider->Prefix);
             gGameData.setVideoPath(path);
@@ -5738,7 +5738,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
-            writeSetSize(0x27D4);
+            writeSetSize(sizeof(tGameOptions));
             writeSetFileType(1);
             ManagerStart();
         } else {
@@ -5778,7 +5778,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             gGameData.NextScreen = NEXT_RACE;
             gGameData.resetRivalRace();
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
-            cAppMan::TheAppMan->Game->Unknown54 = 1;
+            cAppMan::TheAppMan->Game->IsLeaving = 1;
             gGameData.HasNextEvent = 1;
         } else if (buttons & PAD_TRIANGLE) {
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlaySelectNextVenue, -1);
@@ -5966,7 +5966,7 @@ void cSelectNextEventOverlay::updateOverlay()
             SaveState = SAVE_RUNNING;
             TitleText = kOVSaveSettings;
             ManagerGainState();
-            writeSetSize(0x27D4);
+            writeSetSize(sizeof(tGameOptions));
             writeSetFileType(1);
             ManagerStart();
         } else {
@@ -6571,7 +6571,7 @@ tResultsColour gResultsColumnColours[8];
 tResultsColour gResultsRowColours[16];
 float gResultsRowPositions[17];
 float gResultsColumnPositions[9];
-float gResultsRowLeft;
+float gResultsHeadingY;
 unsigned short gResultsText[8][16][64];
 unsigned short gResultsHeadings[8][64];
 unsigned short gResultsTitle[64];

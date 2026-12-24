@@ -59,7 +59,7 @@ INCLUDE_ASM("bx/appman", startLoadModule__7cAppManP11cLoadModule);
 void cAppMan::startLoadModule(cLoadModule* module)
 {
     Module = module;
-    module->unknownSlot1();
+    module->load();
 }
 #endif
 
@@ -81,7 +81,7 @@ inline void cAppMan::runOneModule()
     Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
-        if (Quit || (!done && Module && Module->unknownSlot2())) {
+        if (Quit || (!done && Module && Module->continueLoad())) {
             done = 1;
         }
         if (done && ActiveModule->unknownSlot2()) {
@@ -174,7 +174,7 @@ void cAppMan::OnVBlankEnd()
         updateLoadModule();
         break;
     case 3:
-        if (Module->unknownSlot3()) {
+        if (Module->loseFocus()) {
             LoadState = 0;
         } else {
             updateLoadModule();
@@ -190,9 +190,9 @@ INCLUDE_ASM("bx/appman", updateLoadModule__7cAppMan);
 void cAppMan::updateLoadModule()
 {
     while (Pads->GetInputs()) {
-        Module->unknownSlot5();
+        Module->update();
     }
-    Module->unknownSlot6();
+    Module->render();
 }
 #endif
 

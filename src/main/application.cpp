@@ -51,7 +51,7 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
       mSpeechBigFile(0)
 {
     TextTable = 0;
-    Unknown54 = 0;
+    TextTableSize = 0;
     Unknown7C8 = 0;
     Unknown7C0 = true;
     Unknown7C4 = true;
@@ -60,13 +60,13 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
 }
 #endif
 
-INCLUDE_ASM("main/application", func_0017B848__12cApplicationi);
+INCLUDE_ASM("main/application", openCourseArchive__12cApplicationi);
 #ifdef SKIP_ASM
-void cApplication::func_0017B848(int index)
+void cApplication::openCourseArchive(int index)
 {
     char* path = Unknown64.getPath(index);
     if (func_002FD260(path)) {
-        Unknown698.open(path, 0x10);
+        CourseArchive.open(path, 0x10);
     }
 }
 #endif
@@ -104,13 +104,12 @@ float cApplication::func_0017B970()
 
 INCLUDE_ASM("main/application", setBrightness__12cApplicationf);
 #ifdef SKIP_ASM
-// Sets the brightness and marks the options as changed.
 void cApplication::setBrightness(float value)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GraphicsMan);
     tRGB scale = graphics->GetRGBScale();
     float low = 0.0f;
-    float brightness = value + 0.5f;
+    float brightness = value + 0.5f; // the option goes from 0 to 1, the filter from 0 to 2
     float high = 2.0f;
     if (brightness < low) {
         brightness = low;
@@ -119,11 +118,11 @@ void cApplication::setBrightness(float value)
     }
     graphics->FilterBrightness = brightness;
     graphics->SetRGBScale(tRGB(scale));
-    cGameData* table = &gGameData;
-    tGameOptions* options = &table->Options;
+    cGameData* gameData = &gGameData;
+    tGameOptions* options = &gameData->Options;
     if (value != options->Settings.Brightness) {
         options->Settings.Brightness = value;
-        table->HasUnsavedChanges = 1;
+        gameData->HasUnsavedChanges = 1;
     }
 }
 #endif
@@ -265,10 +264,10 @@ void cApplication::InitLocale()
     if (TextTable) {
         REAL__MEM_free(TextTable);
     }
-    Unknown54 = 0;
+    TextTableSize = 0;
     int size = FILE_size("data/lang/american.loc");
-    int length = Unknown54 < size ? size : Unknown54;
-    Unknown54 = length;
+    int length = TextTableSize < size ? size : TextTableSize;
+    TextTableSize = length;
     TextTable = REAL__MEM_alloc("locale2", length, 0);
 }
 #endif
@@ -301,10 +300,10 @@ void cApplication::AlsoInitLocale_(int language)
     Language = static_cast<tLanguage>(language);
     switch (language) {
     case 1:
-        FILE_loadat("data/lang/british.loc", TextTable, Unknown54);
+        FILE_loadat("data/lang/british.loc", TextTable, TextTableSize);
         break;
     case 0:
-        FILE_loadat("data/lang/american.loc", TextTable, Unknown54);
+        FILE_loadat("data/lang/american.loc", TextTable, TextTableSize);
         break;
     }
     func_0017C1D0(TextTable);
@@ -320,7 +319,7 @@ INCLUDE_ASM("main/application", _GLOBAL_$I$__12cApplicationP13cExecutionMan);
 
 INCLUDE_ASM("main/application", _$_11cPictureMan);
 
-INCLUDE_ASM("main/application", func_0017C2A0__12cApplication);
+INCLUDE_ASM("main/application", getBuildDate__12cApplication);
 
 INCLUDE_ASM("main/application", func_0017C2A8__12cApplication);
 
@@ -332,13 +331,13 @@ INCLUDE_ASM("main/application", func_0017C2C8__12cApplication);
 
 INCLUDE_ASM("main/application", func_0017C2D8__12cApplication);
 
-INCLUDE_ASM("main/application", func_0017C2E0__12cApplication);
+INCLUDE_ASM("main/application", closeCourseArchive__12cApplication);
 
-INCLUDE_ASM("main/application", func_0017C2E8__12cApplication);
+INCLUDE_ASM("main/application", getMenuFont__12cApplication);
 
-INCLUDE_ASM("main/application", func_0017C2F0__12cApplication);
+INCLUDE_ASM("main/application", getTitleFont__12cApplication);
 
-INCLUDE_ASM("main/application", func_0017C2F8__12cApplication);
+INCLUDE_ASM("main/application", getLanguage__12cApplication);
 
 INCLUDE_ASM("main/application", getTextTable__12cApplication);
 
@@ -346,7 +345,7 @@ INCLUDE_ASM("main/application", hasFE3D__12cApplication);
 
 INCLUDE_ASM("main/application", hasGame__12cApplication);
 
-INCLUDE_ASM("main/application", func_0017C328__12cApplication);
+INCLUDE_ASM("main/application", getTransitionMan__12cApplication);
 
 INCLUDE_ASM("main/application", getPictures__12cApplication);
 
@@ -360,11 +359,11 @@ INCLUDE_ASM("main/application", setGame__12cApplicationP5cGame);
 
 INCLUDE_ASM("main/application", setFE3D__12cApplicationP5cFE3D);
 
-INCLUDE_ASM("main/application", func_0017C360__12cApplicationi);
+INCLUDE_ASM("main/application", getModelId__12cApplicationi);
 
-INCLUDE_ASM("main/application", func_0017C380__12cApplicationi);
+INCLUDE_ASM("main/application", findModel__12cApplicationi);
 
-INCLUDE_ASM("main/application", func_0017C3A0__12cApplication);
+INCLUDE_ASM("main/application", getNumModels__12cApplication);
 
 INCLUDE_ASM("main/application", getModelName__12cApplicationi);
 

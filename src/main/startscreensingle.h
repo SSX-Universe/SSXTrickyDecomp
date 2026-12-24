@@ -3,8 +3,8 @@
 
 #include "main/loadscreens.h"
 
-// Descriptive names: the states of the start screen, after the message each one shows or the call it makes. 4 and 10 only
-// show that the card is being checked; nothing sets them.
+// Descriptive names: the states of the start screen, after the message each one shows or the call it makes. Nothing
+// sets the states 4 and 10, which only show that the card is being checked.
 enum tStartScreenState {
     kStart_Begin = 0,
     kStart_CheckCard = 1,
@@ -40,15 +40,15 @@ public:
     virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
-    virtual void unknownSlot7();
+    virtual void renderMessage();
     // Descriptive name: goes to a state of the start screen and sets the message it shows.
-    void setState(int state); // changes the state
+    void setState(int state);
 
-    /* 0x3CB4 */ int Unknown3CB4;
-    /* 0x3CB8 */ int Unknown3CB8;
-    /* 0x3CBC */ int Unknown3CBC;
-    /* 0x3CC0 */ int Unknown3CC0;
-    /* 0x3CC4 */ int Unknown3CC4; // a tStartScreenState
+    /* 0x3CB4 */ int NumSettingsFiles; // on the card
+    /* 0x3CB8 */ int NumReplayFiles;
+    /* 0x3CBC */ int SettingsSpace; // what the settings need on the card
+    /* 0x3CC0 */ int ReplaySpace; // what a replay needs
+    /* 0x3CC4 */ int State; // a tStartScreenState
 };
 
 // Descriptive name: makes the start screen.

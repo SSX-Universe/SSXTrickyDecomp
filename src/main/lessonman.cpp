@@ -1348,7 +1348,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonExitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonExitHandler::OnUpdate(cLessonMan& man)
 {
-    cAppMan::TheAppMan->Game->Unknown54 = 1;
+    cAppMan::TheAppMan->Game->IsLeaving = 1;
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLessonController, -1);
 }

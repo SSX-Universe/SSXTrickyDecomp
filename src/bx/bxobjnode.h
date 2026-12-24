@@ -43,9 +43,9 @@ public:
     /* 0xC */ int Size; // bytes written
 };
 
-// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the prefix are
-// SSX 3's (its numbers differ); the names are the classes', which are also the names of retail's allocations. The ones with
-// 0x100 are the animated objects.
+// The types of object node: what a script's command asks for and what a replay frame stores. The type's name and the
+// prefix are SSX 3's (its numbers differ); the names are the classes', which are also the names of retail's
+// allocations. The ones with 0x100 are the animated objects.
 enum tObjNodeType {
     ATYPE_ROLLER = 0,
     ATYPE_DEBOUNCE = 2,
@@ -162,6 +162,24 @@ public:
 
     /* 0x0 */ int NumBuckets;
     /* 0x4 */ tBucketHeader* Buckets;
+};
+
+// Descriptive names, after the nodes that cGame::Init and the scripts put into them: the buckets of a race. They are
+// updated in the order of kUpdateBuckets (main/game). The front end numbers its buckets differently.
+enum tGameBucket {
+    BUCKET_BACKGROUND = 0, // the terrain and the sky
+    BUCKET_MODELS = 1,
+    BUCKET_EFFECTS = 2,  // the snow, the particles and the movies on screens
+    BUCKET_SCRIPTED = 3, // the objects that scripts move; sorted
+    BUCKET_PRE_AI = 5,
+    BUCKET_LESSON = 6,
+    BUCKET_AI = 7,
+    BUCKET_RIDERS = 8,
+    BUCKET_CAMERAS = 9,
+    BUCKET_POST_AI = 11,
+    BUCKET_OVERLAYS = 12,
+    BUCKET_DEAD = 13, // the objects that a script took away (cDeadNode)
+    BUCKET_COUNT = 14
 };
 
 // The one bucket manager.

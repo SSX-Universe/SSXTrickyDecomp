@@ -1049,10 +1049,10 @@ void cBxCamera::updateScript()
                 break;
             }
             case 0x26:
-                cAppMan::TheAppMan->Game->Unknown4C = true;
+                cAppMan::TheAppMan->Game->OnlyUpdateCameras = true;
                 break;
             case 0x27:
-                cAppMan::TheAppMan->Game->Unknown4C = false;
+                cAppMan::TheAppMan->Game->OnlyUpdateCameras = false;
                 break;
             case 0x10:
             case 0x13:

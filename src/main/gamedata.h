@@ -270,6 +270,9 @@ struct tGameSettings {
     /* 0x68 */ int Language; // the language
 };
 
+// Descriptive name: the size of a replay's file.
+enum { kReplayFileSize = 0x80000 };
+
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
 // roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen
 // reads them through widgets.

@@ -1291,7 +1291,7 @@ void cEndRaceHandler::goOn(cAI& ai)
     if (gGameData.NextScreen == NEXT_RACE) {
         restartRace(cAppMan::TheAppMan->Game);
     } else {
-        cAppMan::TheAppMan->Game->Unknown54 = 1;
+        cAppMan::TheAppMan->Game->IsLeaving = 1;
     }
 }
 #endif
