@@ -18,8 +18,8 @@ cBankSys::cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cBankManager(MaxBanks, audioMode)
 {
     gBankSys = this;
-    mBank = new ("mBank", 0) int[4];
-    mPatch = new ("mPath", 0) int[4];
+    mBank = new ("mBank", 0) int[MAX_OPTS_LEVELS];
+    mPatch = new ("mPath", 0) int[MAX_OPTS_LEVELS];
 }
 #endif
 
@@ -76,8 +76,8 @@ int cBankSys::SFX_End()
                 delay->mCount--;
                 delayTime += delay->mTime;
                 vol = vol * delay->mFeedback / 100;
-                if (vol > 0x7F) {
-                    vol = 0x7F;
+                if (vol > 127) {
+                    vol = 127;
                 }
                 if (vol < 0) {
                     vol = 0;

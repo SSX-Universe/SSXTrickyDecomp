@@ -378,6 +378,29 @@ void cPS2MemCard::SetReadClose()
 
 INCLUDE_ASM("util/bxps2memcard", SetState__11cPS2MemCardi);
 #ifdef SKIP_ASM
+// Descriptive name: starts a call of the memory card library and keeps its answer; if it refuses, goes to another state.
+#define START_CARD_CALL(call, lastResult, refusedState) \
+    {                                                   \
+        int result = call;                              \
+        lastResult = result;                            \
+        if (result < 0) {                               \
+            SetState(refusedState);                     \
+        }                                               \
+    }
+
+// Descriptive name: the same for a call that opens or closes a file, after which there is no handle for now.
+#define START_CARD_FILE_CALL(call, lastResult, handle, refusedState) \
+    {                                                                \
+        int result = call;                                           \
+        lastResult = result;                                         \
+        if (result < 0) {                                            \
+            handle = -1;                                             \
+            SetState(refusedState);                                  \
+        } else {                                                     \
+            handle = -1;                                             \
+        }                                                            \
+    }
+
 // Starts what the state is for. If the library refuses at once, the next state is kMC_Error, or kMC_NextFile while the saves
 // are looked at.
 void cPS2MemCard::SetState(int state)
@@ -406,15 +429,10 @@ void cPS2MemCard::SetState(int state)
     case kMC_GetInfo:
         StartGetInfo();
         break;
-    case kMC_MakeDir: {
+    case kMC_MakeDir:
         WriteFailed = 0;
-        int result = sceMcMkdir(Device, 0, FilePath);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+        START_CARD_CALL(sceMcMkdir(Device, 0, FilePath), gLastMcSyncResult, kMC_Error);
         break;
-    }
     case kMC_CreateIconSys: {
         char* path = IconPath;
         sprintf(path, "%s/%s", FilePath, kIconSysName);
@@ -444,24 +462,12 @@ void cPS2MemCard::SetState(int state)
         libc__strcpy_newlib_(gMemCardIconSys.ListIcon, kMemCardIconFiles[0]);
         libc__strcpy_newlib_(gMemCardIconSys.CopyIcon, kMemCardIconFiles[1]);
         libc__strcpy_newlib_(gMemCardIconSys.DeleteIcon, kMemCardIconFiles[2]);
-        int result = sceMcWrite(FileHandle, &gMemCardIconSys, sizeof(gMemCardIconSys));
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+        START_CARD_CALL(sceMcWrite(FileHandle, &gMemCardIconSys, sizeof(gMemCardIconSys)), gLastMcSyncResult, kMC_Error);
         break;
     }
-    case kMC_CloseNewIconSys: {
-        int result = sceMcClose(FileHandle);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            FileHandle = -1;
-            SetState(kMC_Error);
-        } else {
-            FileHandle = -1;
-        }
+    case kMC_CloseNewIconSys:
+        START_CARD_FILE_CALL(sceMcClose(FileHandle), gLastMcSyncResult, FileHandle, kMC_Error);
         break;
-    }
     case kMC_LoadListIcon:
     case kMC_LoadCopyIcon:
     case kMC_LoadDeleteIcon: {
@@ -481,26 +487,14 @@ void cPS2MemCard::SetState(int state)
         int icon = State == kMC_CreateCopyIcon ? 1 : (State == kMC_CreateDeleteIcon ? 2 : 0);
         char* path = IconPath;
         sprintf(path, "/%s/%s", FileName, kMemCardIconFiles[icon]);
-        int result = sceMcOpen(Device, 0, path, SCE_RDWR | SCE_CREAT);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            FileHandle = -1;
-            SetState(kMC_Error);
-        } else {
-            FileHandle = -1;
-        }
+        START_CARD_FILE_CALL(sceMcOpen(Device, 0, path, SCE_RDWR | SCE_CREAT), gLastMcSyncResult, FileHandle, kMC_Error);
         break;
     }
     case kMC_WriteListIcon:
     case kMC_WriteCopyIcon:
-    case kMC_WriteDeleteIcon: {
-        int result = sceMcWrite(FileHandle, LoadBuffer, LoadSize);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+    case kMC_WriteDeleteIcon:
+        START_CARD_CALL(sceMcWrite(FileHandle, LoadBuffer, LoadSize), gLastMcSyncResult, kMC_Error);
         break;
-    }
     case kMC_CloseListIcon:
     case kMC_CloseCopyIcon:
     case kMC_CloseDeleteIcon: {
@@ -508,27 +502,12 @@ void cPS2MemCard::SetState(int state)
             REAL__MEM_free(LoadBuffer);
             LoadBuffer = 0;
         }
-        int result = sceMcClose(FileHandle);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            FileHandle = -1;
-            SetState(kMC_Error);
-        } else {
-            FileHandle = -1;
-        }
+        START_CARD_FILE_CALL(sceMcClose(FileHandle), gLastMcSyncResult, FileHandle, kMC_Error);
         break;
     }
-    case kMC_OpenForWrite: {
-        int result = sceMcOpen(Device, 0, FilePath, SCE_RDWR | SCE_CREAT);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            FileHandle = -1;
-            SetState(kMC_Error);
-        } else {
-            FileHandle = -1;
-        }
+    case kMC_OpenForWrite:
+        START_CARD_FILE_CALL(sceMcOpen(Device, 0, FilePath, SCE_RDWR | SCE_CREAT), gLastMcSyncResult, FileHandle, kMC_Error);
         break;
-    }
     case kMC_Write: {
         gLastMcSyncResult = sceMcWrite(FileHandle, TransferData, TransferSize);
         TransferData = 0;
@@ -540,14 +519,7 @@ void cPS2MemCard::SetState(int state)
     }
     case kMC_CloseWrite:
         if (FileHandle >= 0) {
-            int result = sceMcClose(FileHandle);
-            gLastMcSyncResult = result;
-            if (result < 0) {
-                FileHandle = -1;
-                SetState(kMC_Error);
-            } else {
-                FileHandle = -1;
-            }
+            START_CARD_FILE_CALL(sceMcClose(FileHandle), gLastMcSyncResult, FileHandle, kMC_Error);
         } else {
             SetState(kMC_WriteDone);
         }
@@ -572,58 +544,33 @@ void cPS2MemCard::SetState(int state)
     }
     case kMC_CloseRead:
         if (FileHandle >= 0) {
-            int result = sceMcClose(FileHandle);
-            gLastMcSyncResult = result;
-            if (result < 0) {
-                FileHandle = -1;
-                SetState(kMC_Error);
-            } else {
-                FileHandle = -1;
-            }
+            START_CARD_FILE_CALL(sceMcClose(FileHandle), gLastMcSyncResult, FileHandle, kMC_Error);
         } else {
             SetState(kMC_ReadDone);
         }
         break;
-    case kMC_DeleteSaveData: {
+    case kMC_DeleteSaveData:
         Devices[Device].Result = 0;
-        int result = sceMcDelete(Device, 0, FilePath);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+        START_CARD_CALL(sceMcDelete(Device, 0, FilePath), gLastMcSyncResult, kMC_Error);
         break;
-    }
     case kMC_DeleteListIcon:
     case kMC_DeleteCopyIcon:
     case kMC_DeleteDeleteIcon: {
         int icon = State == kMC_DeleteCopyIcon ? 1 : (State == kMC_DeleteDeleteIcon ? 2 : 0);
         char* path = IconPath;
         sprintf(path, "/%s/%s", FileName, kMemCardIconFiles[icon]);
-        int result = sceMcDelete(Device, 0, path);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+        START_CARD_CALL(sceMcDelete(Device, 0, path), gLastMcSyncResult, kMC_Error);
         break;
     }
     case kMC_DeleteIconSys: {
         char* path = IconPath;
         sprintf(path, "/%s/%s", FileName, kIconSysName);
-        int result = sceMcDelete(Device, 0, path);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+        START_CARD_CALL(sceMcDelete(Device, 0, path), gLastMcSyncResult, kMC_Error);
         break;
     }
-    case kMC_DeleteDir: {
-        int result = sceMcDelete(Device, 0, FileName);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_Error);
-        }
+    case kMC_DeleteDir:
+        START_CARD_CALL(sceMcDelete(Device, 0, FileName), gLastMcSyncResult, kMC_Error);
         break;
-    }
     case kMC_CheckFiles:
         for (FileSlot = 0; FileSlot < MaxFiles; FileSlot++) {
             if (HasFileName(FileSlot)) {
@@ -670,11 +617,7 @@ void cPS2MemCard::SetState(int state)
         char* name = Files[FileSlot].Name;
         sprintf(path, "/%s/%s", name, name);
         MEM_fill(entry, 0, sizeof(*entry));
-        int result = sceMcGetDir(Device, 0, path, 0, 1, entry);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_NextFile);
-        }
+        START_CARD_CALL(sceMcGetDir(Device, 0, path, 0, 1, entry), gLastMcSyncResult, kMC_NextFile);
         break;
     }
     case kMC_FindListIcon:
@@ -685,24 +628,12 @@ void cPS2MemCard::SetState(int state)
         tMemCardDirEntry* entry = &SaveEntry;
         sprintf(path, "/%s/%s", Files[FileSlot].Name, kMemCardIconFiles[icon]);
         MEM_fill(entry, 0, sizeof(*entry));
-        int result = sceMcGetDir(Device, 0, path, 0, 1, entry);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            SetState(kMC_NextFile);
-        }
+        START_CARD_CALL(sceMcGetDir(Device, 0, path, 0, 1, entry), gLastMcSyncResult, kMC_NextFile);
         break;
     }
-    case kMC_CloseBadIconSys: {
-        int result = sceMcClose(FileHandle);
-        gLastMcSyncResult = result;
-        if (result < 0) {
-            FileHandle = -1;
-            SetState(kMC_NextFile);
-        } else {
-            FileHandle = -1;
-        }
+    case kMC_CloseBadIconSys:
+        START_CARD_FILE_CALL(sceMcClose(FileHandle), gLastMcSyncResult, FileHandle, kMC_NextFile);
         break;
-    }
     case kMC_CloseAfterError:
     case kMC_WaitForInfo:
     case kMC_WaitForDir:

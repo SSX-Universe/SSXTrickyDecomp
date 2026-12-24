@@ -46,6 +46,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", update__18cFinishLineControlRC11tCon
 void cFinishLineControl::update(const tControlCmd& cmd)
 {
     FinishFrames++;
+    // After five seconds nothing is waited for any more.
     bool isLate = FinishFrames > 300;
     switch (FinishState) {
     case kFINISH_Brake:
@@ -71,6 +72,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
+            // Glad about a medal, a beaten time, a lesson's trick or a place in the first half.
             if (roster.Mode == kGameModeCircuitShowoff || roster.Mode == kGameModePracticeShowoff) {
                 if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == kMedalNone) {
                     scheduleBadReaction(1);

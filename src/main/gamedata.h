@@ -26,7 +26,8 @@ enum tBoardKind {
 
 // The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX
 // 3's words (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and
-// 14. kStatAttributes makes the four stats the player sees of them.
+// 14. kStatAttributes makes the four stats the player sees of them. Each is 0 to 255, and the code that uses one turns
+// it into a factor: ability * range / 255 + the least.
 enum tRiderAbility {
     kAbility_Acceleration = 0, // the pull to a surface's own speed, and less friction
     kAbility_AirAdjust = 2, // how fast the rider shifts in the air
@@ -191,6 +192,13 @@ struct tRiderBestTime {
     /* 0x04 */ tCourseId Track;
 };
 
+// Descriptive names, after the labels of the three times in the rider profile.
+enum tLongestTime {
+    kLongestTime_Air = 0,
+    kLongestTime_Grab = 1,
+    kLongestTime_Rail = 2
+};
+
 // Descriptive name: the bests of a rider, as the rider profile's fourth page shows them
 // (cFE3DStateRiderProfile::createBestsPage copies all 0x9C bytes). The comments are the ids of the labels there.
 struct tRiderBests {
@@ -198,10 +206,30 @@ struct tRiderBests {
     /* 0x08 */ tRiderBest MostWipeouts;
     /* 0x10 */ tRiderBest MostTricks;
     /* 0x18 */ tRiderBest MostUberTricks;
-    /* 0x20 */ tRiderBestTime LongestTimes[3]; // in the air, of a grab, on a rail
+    /* 0x20 */ tRiderBestTime LongestTimes[3]; // tLongestTime
     /* 0x38 */ unsigned int TimesRidden[13]; // by track; the largest is the favourite (0xC67)
     /* 0x6C */ tRiderBest MostTricksAtLevel[6]; // 0xC68 to 0xC6C, 0xDB2
 };
+
+// Descriptive names: what an array by tVenue holds, the pages of a trick book, and the boards and outfits of a rider.
+enum { kNumCourses = 13, kNumTrickBookPages = 6, kNumBoards = 12, kNumOutfits = 7 };
+
+// Descriptive names: the points of the world circuit, race and showoff together, that each rank needs. 0 is the highest.
+enum tRankPoints {
+    kRankPoints_0 = 240,
+    kRankPoints_1 = 200,
+    kRankPoints_2 = 160,
+    kRankPoints_3 = 120,
+    kRankPoints_4 = 90,
+    kRankPoints_5 = 60,
+    kRankPoints_6 = 35,
+    kRankPoints_7 = 20,
+    kRankPoints_8 = 5,
+    kRankPoints_9 = 0,
+};
+
+// Descriptive names: the outfit that the highest rank opens, and the board that the whole trick book opens.
+enum { kTopRankOutfit = 6, kTrickBookBoard = 11 };
 
 // Descriptive name: the trick book of a rider: 30 tricks on six pages of five. Each complete page opens something.
 class tTrickBook {
@@ -233,13 +261,13 @@ public:
     /* 0x0C */ unsigned char ScaledStats[4];
     /* 0x10 */ unsigned char Stats[4];
     /* 0x14 */ tTrickBook TrickBook;
-    /* 0x24 */ tCourseProgress Courses[13];
+    /* 0x24 */ tCourseProgress Courses[kNumCourses];
     /* 0x58 */ int OpenBoards;
     /* 0x5C */ int OpenOutfits;
     // Descriptive name: The rider's best results.
     /* 0x60 */ tRiderBests Bests;
-    /* 0xFC */ int BestRaceTimes[13]; // by track
-    /* 0x130 */ int BestShowoffScores[13]; // by track
+    /* 0xFC */ int BestRaceTimes[kNumCourses]; // by track
+    /* 0x130 */ int BestShowoffScores[kNumCourses]; // by track
     /* 0x164 */ tRivalProgress Rivals[12];
 };
 
@@ -292,6 +320,9 @@ struct tGameSettings {
 // Descriptive name: the size of a replay's file.
 enum { kReplayFileSize = 0x80000 };
 
+// Descriptive name: the same number as the version in a replay's header (kReplaySaveVersion).
+enum { kOptionsSaveVersion = 0x12300003 };
+
 // Descriptive name: the options and the progress that are saved (0x27D4 bytes, up to the roster). The options screen reads them
 // through widgets.
 class tGameOptions {
@@ -307,10 +338,10 @@ public:
     // Descriptive name: The settings of the options menus.
     /* 0x1650 */ tGameSettings Settings;
     // Descriptive name: the records of each course, three tables for each.
-    /* 0x16BC */ tCourseRecords CourseRecords[13];
+    /* 0x16BC */ tCourseRecords CourseRecords[kNumCourses];
     // Descriptive name: the checksum of the saved options, taken with this word zero.
     /* 0x27CC */ int Checksum;
-    /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
+    /* 0x27D0 */ int SaveVersion; // descriptive name: kOptionsSaveVersion once saved; nothing reads it
 };
 
 // The array at 0x320C of the table: the rest of the table is unknown.
@@ -525,7 +556,7 @@ struct tRiderStat {
 // Descriptive name: One record per rider, indexed by the rider's number.
 extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
-extern tBoardInfo gBoardInfo[][12];
+extern tBoardInfo gBoardInfo[][kNumBoards];
 
 // Two accessors for the tables above; that the original had them is an inference. Some uses only match through them, others only
 // with plain indexing.

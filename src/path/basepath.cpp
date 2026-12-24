@@ -11,9 +11,10 @@
 #include "ai/boarderstate.h"
 #include "math/eamath.h"
 
-// Descriptive name: The events getEventsInRange found.
-extern tPathEventNode* gEventsInRange[];
-extern int kEventTypeToUID[32]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
+// Descriptive names: the events that getEventsInRange found, and how many there is room for.
+enum { MAX_EVENTS_IN_RANGE = 50 };
+extern tPathEventNode* gEventsInRange[MAX_EVENTS_IN_RANGE];
+extern int kEventTypeToUID[PE_Num]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
@@ -25,23 +26,23 @@ int cPath::initPath(char* data)
     populateDataWithDefaults();
     int numBlocks;
     pathREAD_tInt32(&numBlocks, data);
-    data += 4;
+    data += sizeof(int);
     for (int i = 0; i < numBlocks; i++) {
         int type;
         int size;
         pathREAD_tInt32(&type, data);
-        data += 4;
+        data += sizeof(int);
         pathREAD_tInt32(&size, data);
-        data += 4;
+        data += sizeof(int);
         populateData(data, type, size);
         data += size;
     }
     int value;
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     NumNodes = value;
     pathREAD_tInt32(&value, data);
-    data += 4;
+    data += sizeof(int);
     NumEvents = value;
     pathREAD_t3Vector(&Start, data);
     data += sizeof(t3Vector);
@@ -79,18 +80,18 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
 {
     int uid;
     pathREAD_tInt32(&uid, data);
-    data += 4;
+    data += sizeof(int);
     node->Type = PE_Null;
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < PE_Num; i++) {
         if (kEventTypeToUID[i] == uid) {
             node->Type = static_cast<tPathEventType>(i);
             break;
         }
     }
     pathREAD_tInt32(&node->Arg, data);
-    data += 4;
+    data += sizeof(int);
     pathREAD_float(&node->ParamStart, data);
-    data += 4;
+    data += sizeof(float);
     pathREAD_float(&node->ParamEnd, data);
 }
 #endif
@@ -101,7 +102,7 @@ INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPf);
 float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance)
 {
     t4Vector cur(Start, 1.0f);
-    float bestDistSq = 1e37f;
+    float bestDistSq = 1e37f; // more than any distance
     float param = 0.0f;
     float distSq = 0.0f;
     float total = 0.0f;
@@ -132,10 +133,10 @@ INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP18tPathInt
 #ifdef SKIP_ASM
 // As intersectPath, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
-// it is more than 3000 units past where it started.
+// it is more than 30 m past where it started.
 float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last)
 {
-    float bestDistSq = 1e37f;
+    float bestDistSq = 1e37f; // more than any distance
     float param = 0.0f;
     float distSq = 0.0f;
     bool resume = last->NodeID >= 0;
@@ -147,7 +148,7 @@ float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* dista
         total = last->Param;
         i = last->NodeID;
         cur = static_cast<const t4Vector&>(last->Pos);
-        limit = total + 3000.0f;
+        limit = total + 3000.0f; // 30 m
     } else {
         i = 0;
         total = 0.0f;
@@ -390,10 +391,10 @@ INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
 
 // The data stands after the functions, so that the file's start function is named after a function.
 // The ID of each event type in the path data (SSX 3's kEventTypeToUID).
-int kEventTypeToUID[32] = {
+int kEventTypeToUID[PE_Num] = {
     -1, 0, 1, 2, 3, 4, 5, 6,
     7, 8, 9, 10, 11, 12, 13, 14,
     15, 16, 17, 18, 19, 20, 21, 22,
     23, 100, 101, 102, 103, 104, 105, 300
 };
-tPathEventNode* gEventsInRange[50] = { 0 };
+tPathEventNode* gEventsInRange[MAX_EVENTS_IN_RANGE] = { 0 };

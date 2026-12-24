@@ -47,7 +47,7 @@ INCLUDE_ASM("object/counternode", loseFocus__15cControllerNode);
 void cControllerNode::loseFocus()
 {
     Instance->m_iFlags &= INST_START_FLAGS;
-    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= Instance->m_iFlags >> INST_START_SHIFT;
     Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }
@@ -62,7 +62,7 @@ void cControllerNode::expire(const bool runscript)
         return;
     }
     Instance->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
-    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= Instance->m_iFlags >> INST_START_SHIFT;
     Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }
@@ -157,7 +157,7 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
             delete inst->m_pActiveNode;
         }
         inst->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
-        inst->m_iFlags = inst->m_iFlags | (inst->m_iFlags >> 16) | INST_DRAWN_BY_COURSE;
+        inst->m_iFlags = inst->m_iFlags | (inst->m_iFlags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
         break;
     case kMakeDead_Expire:
         if (inst->m_pActiveNode != 0) {
@@ -206,12 +206,12 @@ void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/counternode", __9cDeadNodeP15tInstanceRecordi);
 #ifdef SKIP_ASM
-cDeadNode::cDeadNode(tInstanceRecord* inst, int flag) : cControllerNode(kBucket_Dead, ATYPE_DEAD, inst)
+cDeadNode::cDeadNode(tInstanceRecord* inst, int stopped) : cControllerNode(kBucket_Dead, ATYPE_DEAD, inst)
 {
     Instance->m_iFlags &= ~INST_COLLISION;
     Instance->m_iFlags &= ~INST_DRAWN_BY_COURSE;
     Instance->m_iFlags |= INST_DRAWN_BY_NODE;
-    if (flag) {
+    if (stopped) {
         Instance->m_iFlags |= INST_STOPPED;
     }
 }
@@ -300,7 +300,7 @@ void cCounterNode::loseFocus()
 {
     if (Timeout >= 0) {
         Instance->m_iFlags &= INST_START_FLAGS;
-        Instance->m_iFlags |= Instance->m_iFlags >> 16;
+        Instance->m_iFlags |= Instance->m_iFlags >> INST_START_SHIFT;
         Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
         delete this;
     }
@@ -315,7 +315,7 @@ void cCounterNode::expire(const bool runscript)
         return;
     }
     Instance->m_iFlags &= INST_START_FLAGS | INST_GROUP_ACTIVE;
-    Instance->m_iFlags |= Instance->m_iFlags >> 16;
+    Instance->m_iFlags |= Instance->m_iFlags >> INST_START_SHIFT;
     Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     delete this;
 }

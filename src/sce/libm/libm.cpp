@@ -13,23 +13,23 @@ INCLUDE_ASM("sce/libm/libm", __ieee754_fmodf);
 
 INCLUDE_ASM("sce/libm/libm", __ieee754_logf);
 
-INCLUDE_ASM("sce/libm/libm", func_002F3108);
+INCLUDE_ASM("sce/libm/libm", __ieee754_rem_pio2f);
 
-INCLUDE_ASM("sce/libm/libm", func_002F34E8);
+INCLUDE_ASM("sce/libm/libm", __kernel_rem_pio2f);
 
-INCLUDE_ASM("sce/libm/libm", func_002F3E38);
+INCLUDE_ASM("sce/libm/libm", __kernel_tanf);
 
 INCLUDE_ASM("sce/libm/libm", matherr);
 
-INCLUDE_ASM("sce/libm/libm", func_002F40F8);
+INCLUDE_ASM("sce/libm/libm", fabsf);
 
-INCLUDE_ASM("sce/libm/libm", func_002F4118);
+INCLUDE_ASM("sce/libm/libm", floorf);
 
 INCLUDE_ASM("sce/libm/libm", isnanf);
 
-INCLUDE_ASM("sce/libm/libm", func_002F4228);
+INCLUDE_ASM("sce/libm/libm", scalbnf);
 
-INCLUDE_ASM("sce/libm/libm", func_002F4388);
+INCLUDE_ASM("sce/libm/libm", copysignf);
 
 INCLUDE_RODATA("sce/libm/libm", D_003B9AF0);
 

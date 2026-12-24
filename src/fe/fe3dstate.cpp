@@ -201,7 +201,16 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
 
 INCLUDE_ASM("fe/fe3dstate", createFrame__10cFE3DStateiii);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
+// Descriptive name: adds one half of a panel's edge or area to the panel. type is the icon's class.
+#define ADD_PANEL_PIECE(panel, type, name, icon, picture, x, y, height, brightness) \
+    icon = new (name, 0) type(this, panel);                                         \
+    icon->Texture = picture;                                                        \
+    icon->setPosition(x, y, 0.0f, 1.0f);                                            \
+    icon->setSize(320.0f, height, 0.0f, 0.0f);                                      \
+    icon->setColour(tARGB(1.0f, brightness, brightness, brightness));               \
+    panel->addToEnd(icon)
+
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DState::createFrame(int titleId, int commands, int duration)
 {
     float barHeight = getOverlayPicture(9)->Height;
@@ -238,30 +247,10 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         icon->DrawLayer = 2;
         group->addToEnd(icon);
     }
-    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
-    icon->Texture = kFEPicture_TopPanelLeft;
-    icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    group->addToEnd(icon);
-    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
-    icon->Texture = kFEPicture_TopPanelRight;
-    icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
-    icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    group->addToEnd(icon);
-    icon = new ("f3icn", 0) cFE3DIcon(this, group);
-    icon->Texture = kFEPicture_TopPanelEdgeLeft;
-    icon->setPosition(0.0f, sideHeight, 0.0f, 1.0f);
-    icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    group->addToEnd(icon);
-    icon = new ("f3icn", 0) cFE3DIcon(this, group);
-    icon->Texture = kFEPicture_TopPanelEdgeRight;
-    icon->setPosition(320.0f, sideHeight, 0.0f, 1.0f);
-    icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    group->addToEnd(icon);
+    ADD_PANEL_PIECE(group, cFE3DTiledIcon, "f3frmtl", icon, kFEPicture_TopPanelLeft, 0.0f, 0.0f, sideHeight, 1.0f);
+    ADD_PANEL_PIECE(group, cFE3DTiledIcon, "f3frmtl", icon, kFEPicture_TopPanelRight, 320.0f, 0.0f, sideHeight, 1.0f);
+    ADD_PANEL_PIECE(group, cFE3DIcon, "f3icn", icon, kFEPicture_TopPanelEdgeLeft, 0.0f, sideHeight, cornerHeight, 1.0f);
+    ADD_PANEL_PIECE(group, cFE3DIcon, "f3icn", icon, kFEPicture_TopPanelEdgeRight, 320.0f, sideHeight, cornerHeight, 1.0f);
     TitlePanel = group;
     cFE3DWGroup* panel = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     float panelHeight = sideHeight + barHeight;
@@ -277,18 +266,8 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     icon->setPosition(320.0f, cornerHeight, 0.0f, 1.0f);
     icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
-    icon = new ("f3icn", 0) cFE3DIcon(this, panel);
-    icon->Texture = kFEPicture_BottomPanelEdgeLeft;
-    icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-    icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
-    panel->addToEnd(icon);
-    icon = new ("f3icn", 0) cFE3DIcon(this, panel);
-    icon->Texture = kFEPicture_BottomPanelEdgeRight;
-    icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
-    icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
-    icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
-    panel->addToEnd(icon);
+    ADD_PANEL_PIECE(panel, cFE3DIcon, "f3icn", icon, kFEPicture_BottomPanelEdgeLeft, 0.0f, 0.0f, cornerHeight, 0.8f);
+    ADD_PANEL_PIECE(panel, cFE3DIcon, "f3icn", icon, kFEPicture_BottomPanelEdgeRight, 320.0f, 0.0f, cornerHeight, 0.8f);
     if (commands) {
         createButtons(commands, panel);
         Buttons->DrawLayer = 3;
@@ -310,6 +289,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     addWidgetToEnd(TitlePanel);
     addWidgetToEnd(BottomPanel);
 }
+#undef ADD_PANEL_PIECE
 #endif
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE5C8);
@@ -447,20 +427,24 @@ void cFE3DState::finishList()
 
 INCLUDE_ASM("fe/fe3dstate", startOpening__10cFE3DState);
 #ifdef SKIP_ASM
+// Descriptive name: moves the panels in, or out again when reversed is set.
+#define START_PANEL_TWEENS(reversed)           \
+    if (MenuPanel) {                           \
+        MenuPanel->TweenReversed = reversed;   \
+        MenuPanel->setActive(1);               \
+    }                                          \
+    if (TitlePanel) {                          \
+        TitlePanel->TweenReversed = reversed;  \
+        TitlePanel->setActive(1);              \
+    }                                          \
+    if (BottomPanel) {                         \
+        BottomPanel->TweenReversed = reversed; \
+        BottomPanel->setActive(1);             \
+    }
+
 void cFE3DState::startOpening()
 {
-    if (MenuPanel) {
-        MenuPanel->TweenReversed = 0;
-        MenuPanel->setActive(1);
-    }
-    if (TitlePanel) {
-        TitlePanel->TweenReversed = 0;
-        TitlePanel->setActive(1);
-    }
-    if (BottomPanel) {
-        BottomPanel->TweenReversed = 0;
-        BottomPanel->setActive(1);
-    }
+    START_PANEL_TWEENS(0);
     Phase = kPhase_Opening;
     if (BottomPanel || TitlePanel) {
         cAppMan::TheAppMan->FE3D->Sound->playPanelOpenSound();
@@ -487,18 +471,7 @@ void cFE3DState::startClosingBack()
     }
     }
     onStartClosingBack();
-    if (MenuPanel) {
-        MenuPanel->TweenReversed = 1;
-        MenuPanel->setActive(1);
-    }
-    if (TitlePanel) {
-        TitlePanel->TweenReversed = 1;
-        TitlePanel->setActive(1);
-    }
-    if (BottomPanel) {
-        BottomPanel->TweenReversed = 1;
-        BottomPanel->setActive(1);
-    }
+    START_PANEL_TWEENS(1);
     Phase = kPhase_ClosingBack;
     cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
@@ -522,21 +495,11 @@ void cFE3DState::startClosingForward()
         break;
     }
     }
-    if (MenuPanel) {
-        MenuPanel->TweenReversed = 1;
-        MenuPanel->setActive(1);
-    }
-    if (TitlePanel) {
-        TitlePanel->TweenReversed = 1;
-        TitlePanel->setActive(1);
-    }
-    if (BottomPanel) {
-        BottomPanel->TweenReversed = 1;
-        BottomPanel->setActive(1);
-    }
+    START_PANEL_TWEENS(1);
     Phase = kPhase_ClosingForward;
     cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
+#undef START_PANEL_TWEENS
 #endif
 
 INCLUDE_ASM("fe/fe3dstate", finishClosing__10cFE3DState);
@@ -622,9 +585,8 @@ void cFE3DState::updateTransition()
 
 INCLUDE_ASM("fe/fe3dstate", onGainFocus__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// Descriptive name: one of the pad records. An accessor inferred from the code alone: retail works out the element's
-// address before the call of isCtrlBitSet and reads the pointer after it, as when an inline returns a reference.
-// Indexing the array in cFE3DState::onGainFocus gives 71.3%.
+// Descriptive name: one of the pad records. An accessor inferred from the code: retail works out the element's address
+// before the call of isCtrlBitSet and reads the pointer after it.
 inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
 {
     return pads[index];
@@ -946,7 +908,7 @@ INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$kFrontEndTweenFrames);
 
 INCLUDE_ASM("fe/fe3dstate", isEntry__13cFE3DTextIcon);
 
-INCLUDE_ASM("fe/fe3dstate", func_00275D38__13cFE3DTextIcon);
+INCLUDE_ASM("fe/fe3dstate", isTextIcon__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__13cFE3DTextIcon);
 
@@ -992,7 +954,7 @@ INCLUDE_RODATA("fe/fe3dstate", _vt$10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", __tf13cFE3DTextIcon);
 
-INCLUDE_ASM("fe/fe3dstate", func_00275DB8__15cFE3DWTextEntry);
+INCLUDE_ASM("fe/fe3dstate", isTextEntry__15cFE3DWTextEntry);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__15cFE3DWTextEntry);
 

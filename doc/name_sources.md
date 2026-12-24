@@ -328,6 +328,10 @@ BSim-tier candidates, and the existing `REAL__*` names whose SSX 3 names differ 
 `REAL__CORE__MUTEX_init` is `MUTEX_create`, `REAL__MEM_alloc`/`free` are `MEM_alloc`/`_MEM_free`), which need their callers'
 declarations changed too.
 
+Names applied (2026-12-25): 124 functions of libgcc, newlib and libm that have no named counterpart in SSX 3 have the names
+of GCC and newlib, marked `recognised` in `config/us/symbol_addrs.txt`. They rest on the code: what it calls, its constants, the
+vtables and type strings that point to it, and its place among named neighbours. The mangled ones were checked with our compiler.
+
 Still to do:
 - The units after 0x2F6EB0 (the GCC exception code's tail, fp-bit, frame, new, tinfo, tinfo2, newlib libc and
   libkernl), which sit in asm gaps and small `tu_` units: the second table gives their boundaries.

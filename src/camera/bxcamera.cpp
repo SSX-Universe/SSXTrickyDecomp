@@ -42,7 +42,7 @@ extern int gHoldFrames;
 extern bool gFadeRunning;
 // Descriptive name: how long the view's fade has run.
 extern float gFadeTime;
-extern float D_00336600;
+extern float gUnusedFadeValue; // set with the two above; nothing reads it
 
 // Descriptive name: finds the riders of the two players, and those before and after player 1 in the list.
 void findSceneRiders(int* player1, int* player2, int* beforePlayer1, int* afterPlayer1);
@@ -137,7 +137,7 @@ cBxCamera::cBxCamera()
     gHoldFrames = 0;
     gFadeRunning = false;
     gFadeTime = 0.0f;
-    D_00336600 = 0.0f;
+    gUnusedFadeValue = 0.0f;
     resetToDefault();
 }
 #endif
@@ -186,11 +186,11 @@ void cBxCamera::reset()
     HasBlended = 0;
     HasMoved = 0;
     IsScripted = 0;
-    Unknown038 = false;
+    KeepsCamera = false;
     IsWaiting = 0;
     IsOnPath = 0;
     HasScene = 0;
-    Unknown420 = false;
+    HasUnusedValue = false;
     WaitsForNarrator = false;
     IsBlocked = 0;
     NumCallers = 0;
@@ -415,7 +415,7 @@ void cBxCamera::moveView()
         Shot.Unknown34 = CAMSHOT_UNSET;
     }
     if (!Restart && !WantedShot.Restart) {
-        if (!HasBlended || (WantedShot.Unknown38 && WantedShot.Unknown3C > 0)) {
+        if (!HasBlended || (WantedShot.HasPositionSmoothing && WantedShot.PositionSmoothing > 0)) {
             SmoothPosition = mixed(SmoothPosition, WantedShot.Position, 0.2f);
             target = SmoothPosition;
         } else {
@@ -593,7 +593,7 @@ cBxCamera* gpManualCamera = &gManualCamera;
 int gHoldFrames = 0;
 bool gFadeRunning = false;
 float gFadeTime = 0.0f;
-float D_00336600 = 0.0f;
+float gUnusedFadeValue = 0.0f;
 extern const char D_00382DE0[]; // empty
 tCamModeName kCameraModeNames[8] = {
     { kCameraMode_Reverse, "chase reverse" },
@@ -789,8 +789,8 @@ void cBxCamera::startScript(const char* name, int arg)
         stopScene();
         StillFrames = 0;
         WipeoutAmount = 0.0f;
-        Unknown038 = false;
-        Unknown420 = false;
+        KeepsCamera = false;
+        HasUnusedValue = false;
         WaitsForNarrator = false;
         IsScripted = 1;
         setScript(name);
@@ -836,9 +836,9 @@ void cBxCamera::stopScript(int arg)
     stopPath();
     IgnoresRegions = false;
     IsScripted = 0;
-    Unknown038 = false;
+    KeepsCamera = false;
     IsWaiting = 0;
-    Unknown420 = false;
+    HasUnusedValue = false;
     WaitsForNarrator = false;
 }
 #endif
@@ -880,7 +880,8 @@ void cBxCamera::updateScript()
         stopScript(1);
         return;
     }
-    bool moved = false;
+    // Carries out the cues up to now. The match needs the cue written out each time.
+    bool moved = false; // on to another cue in this frame
     while (director.Data->Cues[index].Start < current.Time) {
         int done = 0;
         if (WaitsForNarrator) {
@@ -900,25 +901,22 @@ void cBxCamera::updateScript()
                 useCamera(director.Data->Cues[index].Name);
                 break;
             case kCue_Blend:
-            case 0x1C:
+            case kCue_Blend2:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
-                                     current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 0, 0);
+                    current.Time, director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 0, 0);
                 break;
             case kCue_BlendValues:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
-                                     current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 0);
+                    current.Time, director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 0);
                 break;
             case kCue_BlendValuesLongWay:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
-                                     current.Time,
-                                     director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 1);
+                    current.Time, director.Data->Cues[index].End, director.Data->Cues[index].EaseMode, 1, 1);
                 break;
             case kCue_Path:
                 if (moved || (index == 0 && time == 0.0f)) {
                     startPath(director.Data->Cues[index].Name, director.Data->Cues[index].Speed,
-                                  director.Data->Cues[index].EaseMode);
+                        director.Data->Cues[index].EaseMode);
                     return;
                 }
                 break;
@@ -949,11 +947,11 @@ void cBxCamera::updateScript()
                 IsHolding = 1;
                 useCamera(Name);
                 return;
-            case 8:
-                Unknown038 = true;
+            case kCue_KeepCamera:
+                KeepsCamera = true;
                 break;
-            case 9:
-                Unknown038 = false;
+            case kCue_ReleaseCamera:
+                KeepsCamera = false;
                 break;
             case kCue_Restart:
                 restartView();
@@ -964,8 +962,8 @@ void cBxCamera::updateScript()
             case kCue_StopScene:
                 stopScene();
                 break;
-            case 0xC:
-                if (!Unknown038) {
+            case kCue_UseCamera:
+                if (!KeepsCamera) {
                     useCamera(Name);
                 }
                 break;
@@ -1002,14 +1000,14 @@ void cBxCamera::updateScript()
             case kCue_StartPreraceAmbience:
                 gpBXAudio->StartPreraceAmbience();
                 break;
-            case 0x16:
-                Unknown424 = director.Data->Cues[index].Chance;
-                Unknown420 = true;
+            case kCue_UnusedValue:
+                UnusedValue = director.Data->Cues[index].Chance;
+                HasUnusedValue = true;
                 break;
             case kCue_Fade:
                 gFadeRunning = true;
                 gFadeTime = 0.0f;
-                D_00336600 = 0.5f;
+                gUnusedFadeValue = 0.5f;
                 break;
             case kCue_Narrate:
                 if (!IsNarratorPlaying(gpBXAudio)) {
@@ -1043,6 +1041,7 @@ void cBxCamera::updateScript()
             case kCue_ResumeGame:
                 cAppMan::TheAppMan->Game->OnlyUpdateCameras = false;
                 break;
+            // These do nothing.
             case 0x10:
             case 0x13:
             case 0x14:
@@ -1068,6 +1067,7 @@ void cBxCamera::updateScript()
         if (index < director.Data->Count - 1) {
             index++;
         } else {
+            // The script has ended: back to the one that called it, behind the call.
             for (;;) {
                 if (NumCallers == 0) {
                     stopScript(0);
@@ -1170,6 +1170,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
     int afterPlayer1 = -1;
     findSceneRiders(&player1, &player2, &beforePlayer1, &afterPlayer1);
 
+    // The riders the scene names are used; the others are left for its places that any rider can take.
     int others[MAX_CAMERA_ACTORS];
     int used[MAX_CAMERA_ACTORS];
     for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
@@ -1187,7 +1188,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 used[beforePlayer1] = 1;
             } else if (who == kCamActor_AfterPlayer1 && afterPlayer1 != -1) {
                 used[afterPlayer1] = 1;
-            } else if (who < 26) {
+            } else if (who < NUM_CAMERA_TARGETS) {
                 if (who >= kCamActor_FirstCharacter) {
                     int found = riderOfCharacter(who - kCamActor_FirstCharacter);
                     if (found != -1) {
@@ -1205,6 +1206,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
         }
     }
 
+    // Gives each place its rider, and the rider its animation.
     int next = 0;
     for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
         if (scene.Data->Actors[i].IsUsed) {
@@ -1344,6 +1346,7 @@ void cBxCamera::update()
     int i = 0;
     updateTargets();
     if (HasTargets == 1 && !IgnoresRegions) {
+        // The regions of the three files: the first one that the target has entered or left, or is in, starts its script.
         int single = gReplayCameraOn;
         while (i < 3) {
             void** file;
@@ -1369,7 +1372,7 @@ void cBxCamera::update()
                         if (region.Data->NeedsLapsLeft && !boarder->LapsLeft) {
                             skip = 1;
                         }
-                        if (region.Data->Unknown172 && !boarder->isHoldingTrick()) {
+                        if (region.Data->NeedsTrick && !boarder->isHoldingTrick()) {
                             skip = 1;
                         }
                     }
@@ -1411,12 +1414,13 @@ void cBxCamera::update()
         return;
     }
 
+    // The further the wipeout goes on, the higher this rises; afterwards it goes back more slowly.
     int mode = Mode;
     if (mode != kCameraMode_Reverse && !gReplayCameraOn && Targets[0].Boarder &&
         Targets[0].Boarder->ControlState != CS_GetupFromSit) {
         if (!IsBlocked && (Targets[0].Boarder->getMotionState() == MS_Wipeout ||
-                            Targets[0].Boarder->getMotionState() == MS_WipeoutRecover)) {
-            WipeoutAmount += 0.029166667f;
+                           Targets[0].Boarder->getMotionState() == MS_WipeoutRecover)) {
+            WipeoutAmount += 1.75f / 60.0f;
             if (WipeoutAmount > 0.98f) {
                 WipeoutAmount = 0.98f;
             }
@@ -1431,6 +1435,7 @@ void cBxCamera::update()
         IsBlocked = 0;
     }
 
+    // The camera of the mode the player has chosen.
     const char* name = "replay cam";
     if (!gReplayCameraOn) {
         for (int i = 0; kCameraModeNames[i].Mode != kCameraMode_End; i++) {
@@ -1448,18 +1453,18 @@ void cBxCamera::update()
     case kCameraMode_ChaseOverHead:
         useCameraIfFree(name);
         break;
-    case kCameraMode_ManualTarget: {
+    case kCameraMode_ManualTarget:
         {
-        const tCamShot* shot = gpManualCamera->getSharedShot();
-        CamCamera camera("manual target");
-        tCamData* data = camera.getPosition();
-        tCamLook* look = camera.getLook();
-        data->setPosition(shot->Position.Vector.X, shot->Position.Vector.Y, shot->Position.Vector.Z);
-        look->setAngles(0.0f, 0.0f, 0.0f, shot->FieldOfView);
+            // Moves the camera of this name to the shared shot.
+            const tCamShot* shot = gpManualCamera->getSharedShot();
+            CamCamera camera("manual target");
+            tCamData* data = camera.getPosition();
+            tCamLook* look = camera.getLook();
+            data->setPosition(shot->Position.Vector.X, shot->Position.Vector.Y, shot->Position.Vector.Z);
+            look->setAngles(0.0f, 0.0f, 0.0f, shot->FieldOfView);
         }
         useCameraIfFree("manual target");
         break;
-    }
     case kCameraMode_Manual:
         useCameraIfFree("replay cam");
         break;

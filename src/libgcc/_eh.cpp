@@ -1,50 +1,51 @@
 #include "common.h"
+#include "cruntime.h"
 
 // The compiler's runtime, not EA's code: the core of the C++ runtime's exception handling. It stays assembly.
-INCLUDE_ASM("libgcc/_eh", func_002F44E0);
+INCLUDE_ASM("libgcc/_eh", __default_terminate);
 
 INCLUDE_ASM("libgcc/_eh", __terminate);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4518);
+INCLUDE_ASM("libgcc/_eh", __throw_type_match);
 
-void func_002F4548()
+void __empty()
 {
 }
 
-INCLUDE_ASM("libgcc/_eh", func_002F4550);
+INCLUDE_ASM("libgcc/_eh", new_eh_context);
 
-INCLUDE_ASM("libgcc/_eh", func_002F45A8);
+INCLUDE_ASM("libgcc/_eh", __get_eh_context);
 
-INCLUDE_ASM("libgcc/_eh", func_002F45D0);
+INCLUDE_ASM("libgcc/_eh", __get_eh_info);
 
-INCLUDE_ASM("libgcc/_eh", func_002F45F8);
+INCLUDE_ASM("libgcc/_eh", eh_context_initialize);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4620);
+INCLUDE_ASM("libgcc/_eh", eh_context_static);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4688);
+INCLUDE_ASM("libgcc/_eh", __get_dynamic_handler_chain);
 
-INCLUDE_ASM("libgcc/_eh", func_002F46B0);
+INCLUDE_ASM("libgcc/_eh", __sjthrow);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4988);
+INCLUDE_ASM("libgcc/_eh", __get_eh_table_version);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4990);
+INCLUDE_ASM("libgcc/_eh", __get_eh_table_language);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4998);
+INCLUDE_ASM("libgcc/_eh", old_find_exception_handler);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4A70);
+INCLUDE_ASM("libgcc/_eh", find_exception_handler);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4BB8);
+INCLUDE_ASM("libgcc/_eh", get_reg_addr);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4C40);
+INCLUDE_ASM("libgcc/_eh", copy_reg);
 
-INCLUDE_ASM("libgcc/_eh", func_002F4CC0);
+INCLUDE_ASM("libgcc/_eh", next_stack_level);
 
-void func_002F4D50()
+void __unwinding_cleanup()
 {
 }
 
-INCLUDE_ASM("libgcc/_eh", func_002F4D58);
+INCLUDE_ASM("libgcc/_eh", throw_helper);
 
-INCLUDE_ASM("libgcc/_eh", func_002F5088);
+INCLUDE_ASM("libgcc/_eh", __throw);
 
-INCLUDE_ASM("libgcc/_eh", func_002F5268);
+INCLUDE_ASM("libgcc/_eh", __rethrow);

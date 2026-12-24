@@ -890,34 +890,28 @@ int iSPCH_ChooseSentence(int* data)
                 mask = validParmsMask(rec, data);
             }
             result = 0;
-            if (i < n) {
-                while (true) {
-                    int index = order[i];
-                    int fits = 1;
-                    VoxSentence* sentence;
+            while (result == 0 && i < n) {
+                int index = order[i];
+                int fits = 1;
+                VoxSentence* sentence;
 
-                    if (index < 0 || index >= n) {
-                        return result;
-                    }
-                    sentence = sentenceAt(rec, index);
-                    if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
-                        fits = 0;
-                    }
-                    if (fits) {
-                        iSPCH_InitSentencePickInfo(&q);
-                        if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
-                            result = iSPCH_SentenceMakeChoice(&q, sentence, mode, filterLength);
-                            if (result != 0) {
-                                iSPCH_SaveChosenSentence(&q, channel, reinterpret_cast<int>(rec), sentence,
-                                                         index, data);
-                            }
+                if (index < 0 || index >= n) {
+                    return result;
+                }
+                sentence = sentenceAt(rec, index);
+                if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
+                    fits = 0;
+                }
+                if (fits) {
+                    iSPCH_InitSentencePickInfo(&q);
+                    if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
+                        result = iSPCH_SentenceMakeChoice(&q, sentence, mode, filterLength);
+                        if (result != 0) {
+                            iSPCH_SaveChosenSentence(&q, channel, reinterpret_cast<int>(rec), sentence, index, data);
                         }
                     }
-                    i++;
-                    if (result != 0 || i >= n) {
-                        break;
-                    }
                 }
+                i++;
             }
         }
     }

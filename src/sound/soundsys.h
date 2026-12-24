@@ -8,8 +8,12 @@ enum eSOUNDDEF_MODE {
     keSOUNDDEF_MODE_MONO = 0,
     keSOUNDDEF_MODE_STEREO = 1,
     keSOUNDDEF_MODE_DOLBYSURROUND = 2,
-    keSOUNDDEF_MODE_Num = 3,
+    keSOUNDDEF_MODE_DTS = 3, // descriptive name: four channels as DTS; SSX 3's enum ends before it
 };
+
+// Descriptive names, for the sound library: the pitch a sound was recorded at, as a multiplier with 12 bits after the
+// point, and the middle of the bend.
+enum { SOUND_PITCH_NORMAL = 0x1000, SOUND_BEND_NONE = 64 };
 
 // The result of cSoundSys::SetMode (SSX 3's PSP enum).
 enum eSOUNDMANAGER_SETMODE {
@@ -18,7 +22,7 @@ enum eSOUNDMANAGER_SETMODE {
     keSOUNDMANAGER_SETMODE_SUCCESS = 2,
 };
 
-// The platform's sound memory manager (cPS2SoundManager on the PS2). The slots that no decompiled code calls are placeholders.
+// The platform's sound memory manager (cPS2SoundManager on the PS2).
 class cSoundManager {
 public:
     virtual void Init(eSOUNDDEF_MODE mode) = 0;

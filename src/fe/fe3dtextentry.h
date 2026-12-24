@@ -6,7 +6,7 @@
 #include "realmem.h"
 
 // Descriptive file name. The entries with an icon, and the inline constructors of all four kinds of entry; they need both
-// headers above. The order of the constructors is that of their strings in retail's .rodata (0x003B3F80 in
+// headers above. The order of the constructors is that of their strings in retail's .rodata (of
 // fe/fe3dstates_options). They are inside SKIP_ASM, because the strings of an inline function reach .rodata even when
 // nothing calls it.
 
@@ -17,7 +17,8 @@ public:
     cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DWTextEntry() {}
     virtual int func_00275DC0() { return 1; }
-    virtual int func_00275DB8() { return 1; }
+    // Descriptive name: whether this is an entry with text.
+    virtual int isTextEntry() { return 1; }
     void setText(const unsigned short* text);
     void setText(const char* text);
     void setText(int id);
@@ -53,7 +54,8 @@ public:
     // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
     virtual int isIcon() { return 1; }
     virtual int func_00275DC0() { return 1; }
-    virtual int func_00275D38() { return 1; }
+    // Descriptive name: whether this is text with an icon.
+    virtual int isTextIcon() { return 1; }
     // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
     virtual int isEntry() { return 1; }
 };

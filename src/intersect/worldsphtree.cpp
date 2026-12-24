@@ -112,7 +112,7 @@ INCLUDE_ASM("intersect/worldsphtree", GetIdealParam__C13cWorldSphTree);
 #ifdef SKIP_ASM
 float cWorldSphTree::GetIdealParam() const
 {
-    return Precision != 0 ? st->GetRadius() * 2.0f : -1.0f;
+    return Precision != kIntPrecision_Low ? st->GetRadius() * 2.0f : -1.0f;
 }
 #endif
 

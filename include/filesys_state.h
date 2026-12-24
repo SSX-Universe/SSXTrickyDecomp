@@ -129,7 +129,10 @@ HANDLE_def* reservehandle();
 void freehandle(HANDLE_def* handle);
 void iFILE_perror(FILEOPERATION_def* fop);
 
+// Descriptive name: the slot of an operation's handle (a variable).
+#define OPERATION(op) gFileDevice.oplist[reinterpret_cast<OP_def*>(&(op))->sep.index]
+
 // Whether op (a variable) is a live operation's handle: its slot's handle has the same count.
-#define OPVALID(op) (((op) & 0xFFFFF) == (gFileDevice.oplist[reinterpret_cast<OP_def*>(&(op))->sep.index].op.id & 0xFFFFF))
+#define OPVALID(op) (((op) & 0xFFFFF) == (OPERATION(op).op.id & 0xFFFFF))
 
 #endif /* FILESYS_STATE_H */

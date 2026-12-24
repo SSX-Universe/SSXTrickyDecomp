@@ -29,16 +29,16 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
     ResolveDebugPrint("RESOLVING PS2 DATA HEADER");
     ResolveDebugPrint("Version %c.%c.%c", file->Version[0], file->Version[1], file->Version[2]);
     switch (file->Format) {
-    case 0:
+    case kResolveFormat_Generic:
         ResolveDebugPrint("Generic Format");
         break;
-    case 1:
+    case kResolveFormat_PS2:
         ResolveDebugPrint("PS2 Format");
         break;
-    case 2:
+    case kResolveFormat_XBox:
         ResolveDebugPrint("XBox Format");
         break;
-    case 3:
+    case kResolveFormat_NGC:
         ResolveDebugPrint("NGC Format");
         break;
     default:

@@ -12,6 +12,7 @@
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dstatevideo.h"
 #include "render/pictureman.h"
+#include "render/picturefiles.h"
 #include "realmem.h"
 #include "stdio.h"
 #ifdef SKIP_ASM
@@ -76,7 +77,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF520);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
     createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2,
@@ -781,6 +782,12 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6B8);
 
 INCLUDE_ASM("fe/fe3dstates_character", showPage__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
+// Descriptive name: a case of a switch over the riders that gives a variable the rider's value.
+#define PICK_FOR_RIDER(rider, variable, value) \
+    case rider:                                \
+        variable = value;                      \
+        break
+
 void cFE3DStateTrickBook::showPage(int index)
 {
     if (Page == index) {
@@ -791,47 +798,23 @@ void cFE3DStateTrickBook::showPage(int index)
     if (index >= 0 && index < kNumTrickPages) {
         int file;
         switch (gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum))) {
-        case RIDER_EDDIE:
-            file = 0x60;
-            break;
-        case RIDER_KAORI:
-            file = 0x108;
-            break;
-        case RIDER_LUTHER:
-            file = 0xD0;
-            break;
-        case RIDER_MAC:
-            file = 0x140;
-            break;
-        case RIDER_MOBY:
-            file = 0x178;
-            break;
-        case RIDER_ZOE:
-            file = 0x1B0;
-            break;
-        case RIDER_JP:
-            file = 0x98;
-            break;
-        case RIDER_ELISE:
-            file = 0x28;
-            break;
-        case RIDER_PSYMON:
-            file = 0x1E8;
-            break;
-        case RIDER_SEEIAH:
-            file = 0x220;
-            break;
-        case RIDER_BRODI:
-            file = 0x258;
-            break;
-        case RIDER_MARISOL:
-            file = 0x290;
-            break;
+        PICK_FOR_RIDER(RIDER_EDDIE, file, kPictureFile_TrickPagesEddie);
+        PICK_FOR_RIDER(RIDER_KAORI, file, kPictureFile_TrickPagesKaori);
+        PICK_FOR_RIDER(RIDER_LUTHER, file, kPictureFile_TrickPagesLuther);
+        PICK_FOR_RIDER(RIDER_MAC, file, kPictureFile_TrickPagesMac);
+        PICK_FOR_RIDER(RIDER_MOBY, file, kPictureFile_TrickPagesMoby);
+        PICK_FOR_RIDER(RIDER_ZOE, file, kPictureFile_TrickPagesZoe);
+        PICK_FOR_RIDER(RIDER_JP, file, kPictureFile_TrickPagesJP);
+        PICK_FOR_RIDER(RIDER_ELISE, file, kPictureFile_TrickPagesElise);
+        PICK_FOR_RIDER(RIDER_PSYMON, file, kPictureFile_TrickPagesPsymon);
+        PICK_FOR_RIDER(RIDER_SEEIAH, file, kPictureFile_TrickPagesSeeiah);
+        PICK_FOR_RIDER(RIDER_BRODI, file, kPictureFile_TrickPagesBrodi);
+        PICK_FOR_RIDER(RIDER_MARISOL, file, kPictureFile_TrickPagesMarisol);
         }
         static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickPagePictures(file + index, 1);
         Loading = kTrickBookLoad_Page;
-        int first = index * kTricksPerPage + 6;
-        Unknown5C = file + first;
+        int first = index * kTricksPerPage + kNumTrickPages; // the tricks' files follow the pages'
+        FirstTrickFile = file + first;
         NumTricks = kTricksPerPage;
         TrickPicture->Texture = kFEPicture_Plain;
         TrickPicture->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -853,11 +836,10 @@ void cFE3DStateTrickBook::showPage(int index)
 
 INCLUDE_ASM("fe/fe3dstates_character", showPageTotal__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
-void cFE3DStateTrickBook::showPageTotal(int count)
+void cFE3DStateTrickBook::showPageTotal(int page)
 {
-    tTrickBook* slot =
-        gGameData.getTrickBook(*gGameData.getSlotIdPointer(UserNum));
-    int total = slot->countDoneOnPage(count);
+    tTrickBook* trickBook = gGameData.getTrickBook(*gGameData.getSlotIdPointer(UserNum));
+    int total = trickBook->countDoneOnPage(page);
     t4Vector size;
     unsigned short text[56];
     formatText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kTT_numtricks), total,
@@ -872,6 +854,17 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6F0);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
+// Descriptive name: adds a piece of the frame around the trick's picture. All are the same picture, turned by its flags.
+#define ADD_FRAME_PIECE(icon, width, height, x, y, flags) \
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);        \
+    icon->DrawLayer = 5;                                  \
+    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));       \
+    icon->Texture = kFEPicture_TrickBookFrame;            \
+    icon->setSize(width, height, 0.0f, 0.0f);             \
+    icon->setPosition(x, y, 0.0f, 1.0f);                  \
+    icon->PictureFlags = flags;                           \
+    addWidgetToEnd(icon)
+
 void cFE3DStateTrickBook::onCreateScreen()
 {
     // The menu's entries.
@@ -971,70 +964,15 @@ void cFE3DStateTrickBook::onCreateScreen()
 
     // the frame's pieces are half as high as their picture
     float frameHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height * 0.5f;
-    cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_BOTTOM;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(320.0f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_FROM_BOTTOM;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(448.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(448.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(320.0f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_UPSIDE_DOWN;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(128.5f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 284.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 205.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
-    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
-    icon->DrawLayer = 5;
-    icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    icon->Texture = kFEPicture_TrickBookFrame;
-    icon->setSize(79.0f, frameHeight, 0.0f, 0.0f);
-    icon->setPosition(191.5f, 126.0f, 0.0f, 1.0f);
-    icon->PictureFlags = PICTURE_FROM_RIGHT | PICTURE_ON_SIDE;
-    addWidgetToEnd(icon);
+    cFE3DIcon* icon;
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 191.5f, 126.0f, PICTURE_MIRRORED | PICTURE_FROM_BOTTOM);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 320.0f, 126.0f, PICTURE_FROM_BOTTOM);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 448.5f, 126.0f, PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 448.5f, 205.0f, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 320.0f, 284.0f, PICTURE_UPSIDE_DOWN);
+    ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 191.5f, 284.0f, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 205.0f, PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
+    ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 126.0f, PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
     // the black bar behind the list is as high as its picture
@@ -1137,13 +1075,14 @@ void cFE3DStateTrickBook::onCreateScreen()
     }
     setFocusedWidget(0);
 }
+#undef ADD_FRAME_PIECE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", onUpdate__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::onUpdate()
 {
-    char character = *gGameData.getSlotIdPointer(UserNum);
+    char slotId = *gGameData.getSlotIdPointer(UserNum);
     if (Stream >= 0
         && static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getStreamStatus(Stream)) {
         static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
@@ -1160,13 +1099,13 @@ void cFE3DStateTrickBook::onUpdate()
         }
     } else if (Loading == kTrickBookLoad_Page) {
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-            tTrickBook* slot = gGameData.getTrickBook(character);
+            tTrickBook* trickBook = gGameData.getTrickBook(slotId);
             int first = Menu->Selected->ID * kTricksPerPage;
             for (int i = 0; i < NumTricks; i++) {
                 cFE3DIcon* entry = static_cast<cFE3DIcon*>(TrickList->getByIndex(i));
                 entry->setVisible(true);
                 entry->setActive(0);
-                if (slot->isDone(first + i)) {
+                if (trickBook->isDone(first + i)) {
                     entry->setEnabled(1);
                 } else {
                     entry->setEnabled(0);
@@ -1208,29 +1147,29 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     if (Portrait->Texture == kFEPicture_Plain) {
         int file;
         if (rider == RIDER_EDDIE) {
-            file = 5;
+            file = kPictureFile_TrickBookEddie;
         } else if (rider == RIDER_KAORI) {
-            file = 8;
+            file = kPictureFile_TrickBookKaori;
         } else if (rider == RIDER_LUTHER) {
-            file = 7;
+            file = kPictureFile_TrickBookLuther;
         } else if (rider == RIDER_MAC) {
-            file = 9;
+            file = kPictureFile_TrickBookMac;
         } else if (rider == RIDER_MOBY) {
-            file = 10;
+            file = kPictureFile_TrickBookMoby;
         } else if (rider == RIDER_ZOE) {
-            file = 11;
+            file = kPictureFile_TrickBookZoe;
         } else if (rider == RIDER_JP) {
-            file = 6;
+            file = kPictureFile_TrickBookJP;
         } else if (rider == RIDER_ELISE) {
-            file = 4;
+            file = kPictureFile_TrickBookElise;
         } else if (rider == RIDER_PSYMON) {
-            file = 12;
+            file = kPictureFile_TrickBookPsymon;
         } else if (rider == RIDER_SEEIAH) {
-            file = 13;
+            file = kPictureFile_TrickBookSeeiah;
         } else if (rider == RIDER_BRODI) {
-            file = 14;
+            file = kPictureFile_TrickBookBrodi;
         } else if (rider == RIDER_MARISOL) {
-            file = 15;
+            file = kPictureFile_TrickBookMarisol;
         }
         static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickBookPicture(file, 1);
         Loading = kTrickBookLoad_Portrait;
@@ -1459,42 +1398,18 @@ void cFE3DStateRiderProfile::createBiographyPage()
     float scale = 0.8f;
     int first = 0;
     switch (gGameData.getRiderId(character)) {
-    case RIDER_EDDIE:
-        first = kFEEddieShortBio1;
-        break;
-    case RIDER_KAORI:
-        first = kFEKaoriShortBio1;
-        break;
-    case RIDER_LUTHER:
-        first = kFELutherShortBio1;
-        break;
-    case RIDER_MAC:
-        first = kFEMacShortBio1;
-        break;
-    case RIDER_MOBY:
-        first = kFEMobyShortBio1;
-        break;
-    case RIDER_ZOE:
-        first = kFEZoeShortBio1;
-        break;
-    case RIDER_JP:
-        first = kFEJPShortBio1;
-        break;
-    case RIDER_ELISE:
-        first = kFEEliseShortBio1;
-        break;
-    case RIDER_PSYMON:
-        first = kFEPsymonShortBio1;
-        break;
-    case RIDER_SEEIAH:
-        first = kFESeeiahShortBio1;
-        break;
-    case RIDER_BRODI:
-        first = kFEBrodiShortBio1;
-        break;
-    case RIDER_MARISOL:
-        first = kFEMarisolShortBio1;
-        break;
+    PICK_FOR_RIDER(RIDER_EDDIE, first, kFEEddieShortBio1);
+    PICK_FOR_RIDER(RIDER_KAORI, first, kFEKaoriShortBio1);
+    PICK_FOR_RIDER(RIDER_LUTHER, first, kFELutherShortBio1);
+    PICK_FOR_RIDER(RIDER_MAC, first, kFEMacShortBio1);
+    PICK_FOR_RIDER(RIDER_MOBY, first, kFEMobyShortBio1);
+    PICK_FOR_RIDER(RIDER_ZOE, first, kFEZoeShortBio1);
+    PICK_FOR_RIDER(RIDER_JP, first, kFEJPShortBio1);
+    PICK_FOR_RIDER(RIDER_ELISE, first, kFEEliseShortBio1);
+    PICK_FOR_RIDER(RIDER_PSYMON, first, kFEPsymonShortBio1);
+    PICK_FOR_RIDER(RIDER_SEEIAH, first, kFESeeiahShortBio1);
+    PICK_FOR_RIDER(RIDER_BRODI, first, kFEBrodiShortBio1);
+    PICK_FOR_RIDER(RIDER_MARISOL, first, kFEMarisolShortBio1);
     }
     ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio1, first);
     ADD_BIOGRAPHY_LINE(menu, group, scale, kFEShortBio2, first + 1);
@@ -1525,11 +1440,33 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
 
 INCLUDE_ASM("fe/fe3dstates_character", createRecordsPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
+// Descriptive name: the text of one of the ranks a rider can have.
+#define PICK_RANK_TEXT(id, rank, number, textId) \
+    if (rank == number) {                        \
+        id = textId;                             \
+    }
+
+// Descriptive name: adds the title of a column to a page of the profile.
+#define ADD_COLUMN_TITLE(group, textId, x, y)                                                        \
+    {                                                                                                \
+        cFE3DWSingleLineText* title =                                                                \
+            new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont); \
+        title->setUnicodeStringByID(textId);                                                         \
+        title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));                                             \
+        title->setShadow(0);                                                                         \
+        title->setPosition(x, y, 0.0f, 1.0f);                                                        \
+        title->setTextScale(0.8f);                                                                   \
+        group->addToEnd(title);                                                                      \
+    }
+
 void cFE3DStateRiderProfile::createRecordsPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Status];
     char character = *gGameData.getSlotIdPointer(UserNum);
-    int tracks[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
+    int tracks[10] = {
+        kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
+        kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
+    };
     cFE3DMenu* times = new ("f3rdrraceMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
     cFE3DMenu* scores = new ("f3rdrShowoffMnu", 0) cFE3DMenu(this, group, kMenu_Vertical, kAlignLeft, 0);
     int rider = gGameData.getRiderId(character);
@@ -1635,49 +1572,12 @@ void cFE3DStateRiderProfile::createRecordsPage()
     scores->setAlignment(kAlignLeft);
     scores->setSpacing(6.0f);
     group->addToEnd(scores);
-    cFE3DWSingleLineText* title =
-        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusRace);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(320.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusTIme);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(320.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatsuMedal);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(390.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusShowoff);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(470.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatusPoints);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(470.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEStatsuMedal);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(540.0f, 125.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
+    ADD_COLUMN_TITLE(group, kFEStatusRace, 320.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusTIme, 320.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatsuMedal, 390.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusShowoff, 470.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEStatusPoints, 470.0f, 125.0f);
+    ADD_COLUMN_TITLE(group, kFEStatsuMedal, 540.0f, 125.0f);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
     cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->setOrientation(kMenu_Vertical);
@@ -1695,36 +1595,16 @@ void cFE3DStateRiderProfile::createRecordsPage()
         item->setUnfocusedColour(colour);
         item->setColour(colour);
         int id;
-        if (i == 0) {
-            id = kCharStatus0;
-        }
-        if (i == 1) {
-            id = kCharStatus1;
-        }
-        if (i == 2) {
-            id = kCharStatus2;
-        }
-        if (i == 3) {
-            id = kCharStatus3;
-        }
-        if (i == 4) {
-            id = kCharStatus4;
-        }
-        if (i == 5) {
-            id = kCharStatus5;
-        }
-        if (i == 6) {
-            id = kCharStatus6;
-        }
-        if (i == 7) {
-            id = kCharStatus7;
-        }
-        if (i == 8) {
-            id = kCharStatus8;
-        }
-        if (i == 9) {
-            id = kCharStatus9;
-        }
+        PICK_RANK_TEXT(id, i, 0, kCharStatus0);
+        PICK_RANK_TEXT(id, i, 1, kCharStatus1);
+        PICK_RANK_TEXT(id, i, 2, kCharStatus2);
+        PICK_RANK_TEXT(id, i, 3, kCharStatus3);
+        PICK_RANK_TEXT(id, i, 4, kCharStatus4);
+        PICK_RANK_TEXT(id, i, 5, kCharStatus5);
+        PICK_RANK_TEXT(id, i, 6, kCharStatus6);
+        PICK_RANK_TEXT(id, i, 7, kCharStatus7);
+        PICK_RANK_TEXT(id, i, 8, kCharStatus8);
+        PICK_RANK_TEXT(id, i, 9, kCharStatus9);
         item->ID = i;
         item->setShadow(0);
         item->setTextScale(0.7f);
@@ -1743,6 +1623,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
     group->addToEnd(list);
     RankList = list;
 }
+#undef PICK_RANK_TEXT
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", createInterviewPage__22cFE3DStateRiderProfile);
@@ -1809,6 +1690,13 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9C8);
 
 INCLUDE_ASM("fe/fe3dstates_character", createBackstoryPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
+// Descriptive name: a case of the switch over the riders: the first and last text of the rider's story.
+#define PICK_TEXTS_FOR_RIDER(first, last, rider, firstText, lastText) \
+    case rider:                                                       \
+        first = firstText;                                            \
+        last = lastText;                                              \
+        break
+
 void cFE3DStateRiderProfile::createBackstoryPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Backstory];
@@ -1819,54 +1707,18 @@ void cFE3DStateRiderProfile::createBackstoryPage()
     int first = 0;
     int last = 0;
     switch (index) {
-    case RIDER_EDDIE:
-        first = kBioEddieFirst;
-        last = kBioEddieLast;
-        break;
-    case RIDER_KAORI:
-        first = kBioKaoriFirst;
-        last = kBioKaoriLast;
-        break;
-    case RIDER_LUTHER:
-        first = kBioLutherFirst;
-        last = kBioLutherLast;
-        break;
-    case RIDER_MAC:
-        first = kBioMacFirst;
-        last = kBioMacLast;
-        break;
-    case RIDER_MOBY:
-        first = kBioMobyFirst;
-        last = kBioMobyLast;
-        break;
-    case RIDER_ZOE:
-        first = kBioZoeFirst;
-        last = kBioZoeLast;
-        break;
-    case RIDER_JP:
-        first = kBioJPFirst;
-        last = kBioJPLast;
-        break;
-    case RIDER_ELISE:
-        first = kBioEliseFirst;
-        last = kBioEliseLast;
-        break;
-    case RIDER_PSYMON:
-        first = kBioPsymonFirst;
-        last = kBioPsymonLast;
-        break;
-    case RIDER_SEEIAH:
-        first = kBioSeeiahFirst;
-        last = kBioSeeiahLast;
-        break;
-    case RIDER_BRODI:
-        first = kBioBrodiFirst;
-        last = kBioBrodiLast;
-        break;
-    case RIDER_MARISOL:
-        first = kBioMarisolFirst;
-        last = kBioMarisolLast;
-        break;
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_EDDIE, kBioEddieFirst, kBioEddieLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_KAORI, kBioKaoriFirst, kBioKaoriLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_LUTHER, kBioLutherFirst, kBioLutherLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MAC, kBioMacFirst, kBioMacLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MOBY, kBioMobyFirst, kBioMobyLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_ZOE, kBioZoeFirst, kBioZoeLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_JP, kBioJPFirst, kBioJPLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_ELISE, kBioEliseFirst, kBioEliseLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_PSYMON, kBioPsymonFirst, kBioPsymonLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_SEEIAH, kBioSeeiahFirst, kBioSeeiahLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_BRODI, kBioBrodiFirst, kBioBrodiLast);
+    PICK_TEXTS_FOR_RIDER(first, last, RIDER_MARISOL, kBioMarisolFirst, kBioMarisolLast);
     }
     first++;
     text->setFirstString(first);
@@ -1885,9 +1737,10 @@ void cFE3DStateRiderProfile::createBackstoryPage()
     group->addToEnd(text);
     group->setActive(1);
 }
+#undef PICK_TEXTS_FOR_RIDER
 #endif
 
-// Descriptive name: a track's record.
+// Descriptive name.
 inline const tVenueRecord& trackRecord(int track)
 {
     return gVenueRecords[track];
@@ -2009,23 +1862,11 @@ void cFE3DStateRiderProfile::createBestsPage()
         menu->setSpacing(3.0f);
         group->addToEnd(menu);
     }
-    cFE3DWSingleLineText* title =
-        new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEBestResults);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(375.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
-    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-    title->setUnicodeStringByID(kFEBestVenue);
-    title->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    title->setShadow(0);
-    title->setPosition(500.0f, 110.0f, 0.0f, 1.0f);
-    title->setTextScale(0.8f);
-    group->addToEnd(title);
+    ADD_COLUMN_TITLE(group, kFEBestResults, 375.0f, 110.0f);
+    ADD_COLUMN_TITLE(group, kFEBestVenue, 500.0f, 110.0f);
     group->setActive(1);
 }
+#undef ADD_COLUMN_TITLE
 #undef ADD_BEST_LINE
 #endif
 
@@ -2106,42 +1947,18 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
     if (PicturesLoaded == 0) {
         int file;
         switch (gGameData.getRiderId(character)) {
-        case RIDER_EDDIE:
-            file = 0x11;
-            break;
-        case RIDER_KAORI:
-            file = 0x14;
-            break;
-        case RIDER_LUTHER:
-            file = 0x13;
-            break;
-        case RIDER_MAC:
-            file = 0x15;
-            break;
-        case RIDER_MOBY:
-            file = 0x16;
-            break;
-        case RIDER_ZOE:
-            file = 0x17;
-            break;
-        case RIDER_JP:
-            file = 0x12;
-            break;
-        case RIDER_ELISE:
-            file = 0x10;
-            break;
-        case RIDER_PSYMON:
-            file = 0x18;
-            break;
-        case RIDER_SEEIAH:
-            file = 0x19;
-            break;
-        case RIDER_BRODI:
-            file = 0x1A;
-            break;
-        case RIDER_MARISOL:
-            file = 0x1B;
-            break;
+        PICK_FOR_RIDER(RIDER_EDDIE, file, kPictureFile_ProfileEddie);
+        PICK_FOR_RIDER(RIDER_KAORI, file, kPictureFile_ProfileKaori);
+        PICK_FOR_RIDER(RIDER_LUTHER, file, kPictureFile_ProfileLuther);
+        PICK_FOR_RIDER(RIDER_MAC, file, kPictureFile_ProfileMac);
+        PICK_FOR_RIDER(RIDER_MOBY, file, kPictureFile_ProfileMoby);
+        PICK_FOR_RIDER(RIDER_ZOE, file, kPictureFile_ProfileZoe);
+        PICK_FOR_RIDER(RIDER_JP, file, kPictureFile_ProfileJP);
+        PICK_FOR_RIDER(RIDER_ELISE, file, kPictureFile_ProfileElise);
+        PICK_FOR_RIDER(RIDER_PSYMON, file, kPictureFile_ProfilePsymon);
+        PICK_FOR_RIDER(RIDER_SEEIAH, file, kPictureFile_ProfileSeeiah);
+        PICK_FOR_RIDER(RIDER_BRODI, file, kPictureFile_ProfileBrodi);
+        PICK_FOR_RIDER(RIDER_MARISOL, file, kPictureFile_ProfileMarisol);
         }
         static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadProfilePictures(file, 0);
     }
@@ -2155,6 +1972,7 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
     RowMarker->setPosition(0.0f, position.Vector.Y + (size.Vector.Y - cell.Vector.Y) * 0.5f - 2.0f, 0.0f, 1.0f);
     cFE3DState::onGainFocus(other);
 }
+#undef PICK_FOR_RIDER
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", onSelect__22cFE3DStateRiderProfileP11cFE3DWidget);
@@ -2181,6 +1999,14 @@ void cFE3DStateRiderProfile::onBack(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", onSelectionChange__22cFE3DStateRiderProfileP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// Descriptive name: shows a page of the profile, with its help text and its picture of the rider.
+#define SHOW_PROFILE_PAGE(page, helpId, picture, brightness)              \
+    setTextByID(HelpText, helpId);                                        \
+    Portrait->setColour(tARGB(1.0f, brightness, brightness, brightness)); \
+    Portrait->Texture = picture;                                          \
+    PageGroups[page]->setVisible(true);                                   \
+    PageGroups[page]->setActive(1)
+
 void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::onSelectionChange(previous, next);
@@ -2200,43 +2026,24 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     }
     switch (next->ID) {
     case kProfilePage_Biography:
-        setTextByID(HelpText, kFEHelp_RiderBio);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileBiography;
-        PageGroups[kProfilePage_Biography]->setVisible(true);
-        PageGroups[kProfilePage_Biography]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Biography, kFEHelp_RiderBio, kFEPicture_ProfileBiography, 1.0f);
         break;
     case kProfilePage_Status:
-        setTextByID(HelpText, kFEHelp_RiderWCStatus);
-        Portrait->setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
-        Portrait->Texture = kFEPicture_ProfileStatus;
-        PageGroups[kProfilePage_Status]->setVisible(true);
-        PageGroups[kProfilePage_Status]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Status, kFEHelp_RiderWCStatus, kFEPicture_ProfileStatus, 0.5f);
         break;
     case kProfilePage_Interview:
-        setTextByID(HelpText, kFEHelp_RiderInterview);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileInterview;
-        PageGroups[kProfilePage_Interview]->setVisible(true);
-        PageGroups[kProfilePage_Interview]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Interview, kFEHelp_RiderInterview, kFEPicture_ProfileInterview, 1.0f);
         break;
     case kProfilePage_Backstory:
-        setTextByID(HelpText, kFEHelp_RiderBackstory);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileStatus;
-        PageGroups[kProfilePage_Backstory]->setVisible(true);
-        PageGroups[kProfilePage_Backstory]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Backstory, kFEHelp_RiderBackstory, kFEPicture_ProfileStatus, 1.0f);
         break;
     case kProfilePage_Bests:
-        setTextByID(HelpText, kFEHelp_RiderBest);
-        Portrait->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        Portrait->Texture = kFEPicture_ProfileBests;
-        PageGroups[kProfilePage_Bests]->setVisible(true);
-        PageGroups[kProfilePage_Bests]->setActive(1);
+        SHOW_PROFILE_PAGE(kProfilePage_Bests, kFEHelp_RiderBest, kFEPicture_ProfileBests, 1.0f);
         break;
     }
     HelpText->format();
 }
+#undef SHOW_PROFILE_PAGE
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__18cFE3DStateHintBook);
@@ -2288,7 +2095,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB58);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::onCreateScreen()
 {
     int player = UserNum;
@@ -2526,7 +2333,7 @@ void cFE3DStateCustomBody::onBack(cFE3DWidget* widget)
 {
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.getSlotIdPointer(player);
+    gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
     getChosenCharacter(scene, player)->setOutfit(PreviousOutfit);
     cFE3DState::onBack(widget);
 }

@@ -225,7 +225,7 @@ public:
 };
 
 // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
-// "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens). Not a
+// "% 12" in two functions of the select and accept screens that don't use the character. Not a
 // member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
 inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
 {

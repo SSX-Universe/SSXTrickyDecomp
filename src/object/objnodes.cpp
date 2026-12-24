@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers is the one that retail's .rodata shows.
+// The match needs the headers in this order.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #endif
@@ -30,14 +30,16 @@
 #include <stdio.h>
 #endif
 
-extern int gRenderBuckets[13]; // the buckets that are drawn, in order
+// Descriptive name: all buckets but the last one, kBucket_Dead.
+enum { NUM_DRAWN_BUCKETS = kNumBuckets - 1 };
+extern int gRenderBuckets[NUM_DRAWN_BUCKETS]; // the buckets that are drawn, in order
 
 INCLUDE_ASM("object/objnodes", renderBuckets__FP5cGame);
 #ifdef SKIP_ASM
 // Descriptive name: draws the nodes of the buckets, in the order of the table.
 void renderBuckets(cGame* game)
 {
-    for (int i = 0; i < 13; i++) {
+    for (int i = 0; i < NUM_DRAWN_BUCKETS; i++) {
         gBucketMan.renderBucket(gRenderBuckets[i]);
     }
 }
@@ -93,7 +95,7 @@ void renderGame(cGame* game)
                                          (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
-        int layer = graphics->GetDrawLayer();
+        int layer = graphics->GetDrawLayer(); // the sky is in layer 0, the terrain in 2, the nodes in 3
         graphics->SetDrawLayer(3);
         renderBuckets(game);
         graphics->SetDrawLayer(layer);
@@ -130,16 +132,16 @@ void cTerrainObjNode::render()
 {
     cGame* game = cAppMan::TheAppMan->Game;
     const cRenderView* view = &game->getCurrentView()->View;
-    float value = 30000.0f;
+    float farZ = 30000.0f;
     if (game != 0 || game->CourseConf != 0) {
         if (game->NumViews >= 2) {
-            value = game->CourseConf->SplitFarClip;
+            farZ = game->CourseConf->SplitFarClip;
         } else {
-            value = game->CourseConf->FarClip;
+            farZ = game->CourseConf->FarClip;
         }
     }
-    listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
-    clipGroups(&gCourseData, view, value);
+    listGroupsNear(&gCourseData, view, static_cast<int>(farZ - 1.0f) / 10000 + 1); // counts groups as 100 m wide
+    clipGroups(&gCourseData, view, farZ);
     renderPatches(&gCourseData);
 }
 #endif
@@ -169,7 +171,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
         i++;
-        if (i >= 12) {
+        if (i >= cCourseResolvers::kNumFiles) {
             index = -1;
             break;
         }
@@ -218,9 +220,11 @@ void cSkyBoxObjNode::render()
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets (tBucket) that are drawn, in order
+// The match needs the data behind the functions.
+int gRenderBuckets[NUM_DRAWN_BUCKETS] = {
+    kBucket_Background, kBucket_Models, kBucket_Effects, kBucket_Objects, kBucket_PreAI, kBucket_AI, kBucket_Riders,
+    kBucket_Emitters, kBucket_Cameras, 10, kBucket_PostAI, kBucket_Lesson, kBucket_Overlays,
+};
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$renderBuckets__FP5cGame);
 

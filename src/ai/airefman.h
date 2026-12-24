@@ -72,7 +72,7 @@ class cSplineSegment;
 struct tSplineRecord {
     /* 0x00 */ t3Vector mBoxMin; // the box around the spline
     /* 0x0C */ t3Vector mBoxMax;
-    /* 0x18 */ int m_iFlags; // bit 0: it can be hit
+    /* 0x18 */ int m_iFlags; // tRailFlags (object/railmannode.h); bit 0: it can be hit
     /* 0x1C */ int mNumSegments;
     /* 0x20 */ union {
         int StartSegmentIndex; // resolved to a pointer

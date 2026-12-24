@@ -4,8 +4,8 @@
 #include "ui/uidef.h"
 
 // Descriptive file name. No #pragma interface here: retail has the out-of-line copies of these functions in every object
-// file that uses the classes, not in one alone. The classes stand in the reverse of the copies' order (0x002AB1E0 to
-// 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
+// file that uses the classes, not in one alone. The classes stand in the reverse of the copies' order
+// (fe/fe3dstates_options has a complete set), because GCC writes the copies from the last class to the first.
 // More operators follow in fe/fe3dwgroup.h. In retail every file with cListOperator's type
 // name has those of all the operators here, in this order.
 

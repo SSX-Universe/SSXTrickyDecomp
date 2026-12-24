@@ -76,7 +76,7 @@ void cVideoModule::update()
     if (LoadStarted == 1) {
         return;
     }
-    if (gGameData.NextScreen & 0x3B) { // all but NEXT_RACE
+    if (gGameData.NextScreen & (NEXT_INTRO | NEXT_FRONT_END | NEXT_UNKNOWN_8 | NEXT_RIDER_SETUP | NEXT_VIDEO)) {
         if (gGameData.HasQuit == 1 || gGameData.Roster.Mode == kGameModeLesson ||
             gGameData.Roster.Mode == kGameModePracticeFreeride) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(0));

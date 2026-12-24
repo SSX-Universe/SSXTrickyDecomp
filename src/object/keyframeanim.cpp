@@ -26,9 +26,9 @@ void cAnimFrame::setAnimRecord(const tAnimRecord* record, float time)
     Vals[0] = record->StartValues[0];
     Vals[1] = record->StartValues[1];
     Vals[2] = record->StartValues[2];
-    Vals[3] = record->StartValues[3] * (EA::Math::kPi / 180.0f);
-    Vals[4] = record->StartValues[4] * (EA::Math::kPi / 180.0f);
-    Vals[5] = record->StartValues[5] * (EA::Math::kPi / 180.0f);
+    Vals[3] = deg2rad(record->StartValues[3]);
+    Vals[4] = deg2rad(record->StartValues[4]);
+    Vals[5] = deg2rad(record->StartValues[5]);
     update(time);
 }
 #endif
@@ -86,7 +86,7 @@ void cAnimFrame::update(float time)
     unsigned int bit = 1;
     float* val = Vals;
     int* seg = Seg;
-    for (int i = 0; i < 16; i++, bit <<= 1, val++) {
+    for (int i = 0; i < NUM_ANIM_CHANNELS; i++, bit <<= 1, val++) {
         if (AnimRecord->m_ChannelMask & bit) {
             cAnimChannel* current = *channel++;
             cAnimSegment* segment = current->getSegment(*seg);
@@ -139,8 +139,7 @@ void cMeshAnimFrame::update(float time)
 {
     cAnimFrame::update(time);
     t4Vector position(Vals[0], Vals[1], Vals[2], 1.0f);
-    t3Vector angles(-(Vals[3] * (EA::Math::kPi / 180.0f)), -(Vals[4] * (EA::Math::kPi / 180.0f)),
-            -(Vals[5] * (EA::Math::kPi / 180.0f)));
+    t3Vector angles(-deg2rad(Vals[3]), -deg2rad(Vals[4]), -deg2rad(Vals[5]));
     setFrameMatrix(FrameMatrix, position, angles);
 }
 #endif

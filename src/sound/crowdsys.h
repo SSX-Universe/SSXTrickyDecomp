@@ -7,8 +7,12 @@
 class cCrowdSys;
 class cSndPlayOpts;
 
-// The strengths of the crowd's reaction, 0 to 2 (SSX 3's name). The count also stands for none.
+// The strengths of the crowd's reaction (SSX 3's name). The count also stands for none. The others are descriptive
+// names.
 enum eCrowdIntensity {
+    keCrowdIntensity_Low = 0,
+    keCrowdIntensity_Medium = 1,
+    keCrowdIntensity_High = 2,
     keCrowdIntensity_Num = 3
 };
 
@@ -74,7 +78,7 @@ struct tCrowdInstance {
     // Descriptive name: Updates the sounds, level and pan of the crowd.
     void Update();
     // Descriptive name: Sets the volume of a crowd slot.
-    void SetSlotVolume(int slot, int value);
+    void SetSlotVolume(int slot, int volume);
     // Descriptive name: Puts a crowd sound into a free slot and returns its index.
     int AddSound(cSndPlayOpts& opts, int sound);
     // Descriptive name: Stops a crowd slot and frees it.
@@ -131,7 +135,7 @@ public:
     void CROWD_SplitHandle(int handle, int* instance, int* slot);
     void CROWD_Stop(int handle, float fadeTime);
     // Descriptive name: Sets the volume of the crowd sound with this handle.
-    void CROWD_SetVolume(int handle, int value);
+    void CROWD_SetVolume(int handle, int volume);
     // Descriptive name: Plays a crowd's cheer for a trick.
     void CROWD_PlayTrick(int intensity, int instance);
     // Descriptive name: Plays a crowd's reaction to a fall.

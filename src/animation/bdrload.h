@@ -45,16 +45,27 @@ struct tBoarderLoadFlags {
 // Descriptive names: the state of a load.
 enum tBdrLoadState { kBdrLoad_Free = 0, kBdrLoad_Loading = 1, kBdrLoad_Loaded = 2 };
 
+// Descriptive names: the files of a rider's models, and those of the textures.
+enum tBdrModelFile { kBdrModel_Body = 0, kBdrModel_Head = 1, kBdrModel_Board = 2, NUM_BDR_MODEL_FILES = 3 };
+enum tBdrTextureFile {
+    kBdrTexture_Head1 = 0,
+    kBdrTexture_Head2 = 1,
+    kBdrTexture_Suit1 = 2,
+    kBdrTexture_Suit2 = 3,
+    kBdrTexture_Board = 4,
+    NUM_BDR_TEXTURE_FILES = 5,
+};
+
 // Descriptive name: what is loaded for a rider.
 struct tBdrLoadSlot {
     /* 0x00 */ int State; // a tBdrLoadState
     /* 0x04 */ cBoarder* Boarder;
     /* 0x08 */ int ReplacesTextures; // the new textures go where the old ones are
     /* 0x0C */ tBoarderLoadFlags Flags;
-    /* 0x10 */ int ModelFiles[3]; // the requests for the body, the head and the board, -1 for none
-    /* 0x1C */ char* ModelData[3];
-    /* 0x28 */ int TextureFiles[5]; // two for the head, two for the suit and one for the board
-    /* 0x3C */ char* TextureData[5];
+    /* 0x10 */ int ModelFiles[NUM_BDR_MODEL_FILES]; // the requests, by tBdrModelFile; -1 for none
+    /* 0x1C */ char* ModelData[NUM_BDR_MODEL_FILES];
+    /* 0x28 */ int TextureFiles[NUM_BDR_TEXTURE_FILES]; // the same, by tBdrTextureFile
+    /* 0x3C */ char* TextureData[NUM_BDR_TEXTURE_FILES];
 };
 
 // Loads the models and textures of a rider.

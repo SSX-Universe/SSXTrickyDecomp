@@ -37,6 +37,7 @@ int cEventPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* 
 
 INCLUDE_ASM("path/eventpath", isForkInPath__10cEventPathff);
 #ifdef SKIP_ASM
+// A distance below zero stands for the start or the end of the path.
 bool cEventPath::isForkInPath(float l, float h)
 {
     float start = l < 0.0f ? 0.0f : BaseDistanceLeft - l;

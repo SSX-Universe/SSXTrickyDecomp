@@ -22,7 +22,7 @@ public:
     int GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS* status);
     float GetTime();
     float GetTimeRemaining();
-    bool IsBufferFilled(int count);
+    bool IsBufferFilled(int time); // whether that many ms are loaded
     bool IsCurrRequestedRead();
     bool Playing();
     void ReleaseHold();
@@ -44,7 +44,7 @@ public:
     /* 0x70 */ void* mFileHeader; // freed with REAL__MEM_free
     /* 0x74 */ int mBigHandle;
     /* 0x78 */ int mMemAllocType;
-    /* 0x7C */ int mQueuedTimeout; // the stream is purged once this passes 0x78
+    /* 0x7C */ int mQueuedTimeout; // the stream is purged once this passes 120
 };
 
 // The streaming system, the base of cSpeechSys. Only the members used by decompiled code are declared.
@@ -67,7 +67,7 @@ public:
     void STREAM_Purge(int stream); // stops the stream's playback
     float STREAM_TimeRemaining(int stream);
     float STREAM_RequestLength(int stream); // of the stream's current request
-    bool STREAM_IsBufferFilled(int stream, int count);
+    bool STREAM_IsBufferFilled(int stream, int time);
     bool STREAM_IsCurrRequestedRead(int stream);
     bool STREAM_IsRequestedDequeued(int request);
     bool STREAM_IsRequestedPlaying(int request);

@@ -99,13 +99,16 @@ public:
     /* 0x08 */ int* Indices;
 };
 
+// Descriptive names: the bits of tBoxOverlap::Axes when two boxes overlap on every axis, and how many boxes there can be.
+enum { OVERLAP_ALL_AXES = 7, MAX_BROAD_PHASE_BOXES = 256 };
+
 // How two boxes overlap.
 struct tBoxOverlap {
     unsigned int Axes : 3;  // one bit for each axis they overlap on
     unsigned int Pair : 13; // their pair's index in the pool when they overlap on all three
 };
 
-// The broad phase of up to 256 boxes.
+// The broad phase of up to MAX_BROAD_PHASE_BOXES boxes.
 class cOverlapMan {
 public:
     cOverlapMan();

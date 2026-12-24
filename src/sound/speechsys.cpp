@@ -222,13 +222,14 @@ cSpeechInstance::~cSpeechInstance()
 
 INCLUDE_ASM("sound/speechsys", IsReady__15cSpeechInstance);
 #ifdef SKIP_ASM
+// Ready when nothing is queued, or when the one sample that plays ends within half a second.
 int cSpeechInstance::IsReady()
 {
-    int state = gpSpeechSys->STREAM_Requests(mStream);
-    if (state == 0) {
+    int numRequests = gpSpeechSys->STREAM_Requests(mStream);
+    if (numRequests == 0) {
         return 1;
     }
-    if (state == 1) {
+    if (numRequests == 1) {
         if (gpSpeechSys->STREAM_Playing(mStream)) {
             if (static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mStream)) < 500) {
                 return 1;
@@ -242,10 +243,10 @@ int cSpeechInstance::IsReady()
 
 INCLUDE_ASM("sound/speechsys", Update__15cSpeechInstancei);
 #ifdef SKIP_ASM
-void cSpeechInstance::Update(int value)
+void cSpeechInstance::Update(int channel)
 {
     if (IsReady()) {
-        SPCH_Play(value);
+        SPCH_Play(channel);
     }
 }
 #endif
@@ -262,6 +263,15 @@ void cSpeechInstance::AddBank(const char* name, void* data)
 }
 #endif
 
+// Descriptive name: queues the sample held, and has it released after so many milliseconds.
+#define PLAY_LATER(handle, name, sample, releaseTime) \
+    handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius); \
+    if (handle >= 0) { \
+        gpSpeechSys->MONITOR_Create( \
+            releaseTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), \
+            0, handle, 0, 0, 0); \
+    }
+
 INCLUDE_ASM("sound/speechsys", FindBank__15cSpeechInstanceP13tSpeechSample);
 #ifdef SKIP_ASM
 int cSpeechInstance::FindBank(tSpeechSample* sample)
@@ -272,38 +282,26 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
             sprintf(name, "%s.dat", mBanks[i]->mName);
             int handle = -1;
             int length = static_cast<int>(gpSpeechSys->STREAM_RequestLength(mSyncStream));
-            int otherTime = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mSyncStream));
+            int releaseTime = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mSyncStream));
             int time = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mStream));
-            int difference = abs(time - otherTime);
+            int difference = abs(time - releaseTime);
             if (gpSpeechSys->STREAM_Requests(mStream) && mSync && mSyncStream != -1) {
                 if (gpSpeechSys->STREAM_Playing(mStream)) {
-                    if (otherTime > 300) {
+                    if (releaseTime > 300) {
                         if (difference >= 40) {
-                            if (otherTime - 30 < time) {
-                                otherTime += length;
+                            if (releaseTime - 30 < time) {
+                                releaseTime += length;
                             }
-                            otherTime -= 30;
-                            handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
-                                                                 mRadius);
-                            if (handle >= 0) {
-                                gpSpeechSys->MONITOR_Create(
-                                    otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
-                                    0, handle, 0, 0, 0);
-                            }
+                            releaseTime -= 30;
+                            PLAY_LATER(handle, name, sample, releaseTime)
                             return handle;
                         }
                         return gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, mHold, mPtr,
                                                            mRadius);
                     } else {
-                        otherTime -= 30;
-                        otherTime += length;
-                        handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
-                                                             mRadius);
-                        if (handle >= 0) {
-                            gpSpeechSys->MONITOR_Create(
-                                otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
-                                0, handle, 0, 0, 0);
-                        }
+                        releaseTime -= 30;
+                        releaseTime += length;
+                        PLAY_LATER(handle, name, sample, releaseTime)
                         return handle;
                     }
                 } else {
@@ -311,16 +309,11 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                                                        mRadius);
                 }
             } else if (mSync && mSyncStream != -1) {
-                otherTime -= 30;
-                if (otherTime < 300) {
-                    otherTime += length;
+                releaseTime -= 30;
+                if (releaseTime < 300) {
+                    releaseTime += length;
                 }
-                handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
-                if (handle >= 0) {
-                    gpSpeechSys->MONITOR_Create(
-                        otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
-                        0, handle, 0, 0, 0);
-                }
+                PLAY_LATER(handle, name, sample, releaseTime)
                 return handle;
             }
             return gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, mHold, mPtr, mRadius);
@@ -332,17 +325,17 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
 
 INCLUDE_ASM("sound/speechsys", SetSync__15cSpeechInstancei);
 #ifdef SKIP_ASM
-void cSpeechInstance::SetSync(int value)
+void cSpeechInstance::SetSync(int sync)
 {
-    mSync = value;
+    mSync = sync;
 }
 #endif
 
 INCLUDE_ASM("sound/speechsys", SetHold__15cSpeechInstancei);
 #ifdef SKIP_ASM
-void cSpeechInstance::SetHold(int value)
+void cSpeechInstance::SetHold(int hold)
 {
-    mHold = value;
+    mHold = hold;
 }
 #endif
 
@@ -373,8 +366,8 @@ cSpeechSys::cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     mBankMem = 0;
     mQueueSpeechCallback = 0;
     mCallbackIndex = -1;
-    mSpeechInstance = new ("mSpeechInstance", 0) cSpeechInstance*[2];
-    for (int i = 0; i < 2; i++) {
+    mSpeechInstance = new ("mSpeechInstance", 0) cSpeechInstance*[NUM_SPEECH_CHANNELS];
+    for (int i = 0; i < NUM_SPEECH_CHANNELS; i++) {
         mSpeechInstance[i] = 0;
     }
 }
@@ -396,13 +389,13 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Init__10cSpeechSys);
 
 void cSpeechSys::SPEECH_Init()
 {
-    int sampleDataRate = SPCH_GetSampleDataRate(0x5622, 0x10, 1);
+    int sampleDataRate = SPCH_GetSampleDataRate(22050, 16, 1);
     int random = SndRand();
     bxLogPrint("SPCH_Init: rNum=%d\n", random);
     SPCH_Init(findSpeechBank, random, sampleDataRate);
-    int size = SPCH_GetBankPtrMemSize(300);
+    int size = SPCH_GetBankPtrMemSize(MAX_SPEECH_BANKS);
     mBankMem = REAL__MEM_alloc("bank mem", size, 0);
-    SPCH_InitBankMem(300, mBankMem);
+    SPCH_InitBankMem(MAX_SPEECH_BANKS, mBankMem);
 }
 #endif
 
@@ -410,7 +403,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Deinit__10cSpeechSys);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_Deinit()
 {
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < NUM_SPEECH_CHANNELS; i++) {
         if (mSpeechInstance[i]) {
             delete mSpeechInstance[i];
         }
@@ -437,7 +430,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Update__10cSpeechSys);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_Update()
 {
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < NUM_SPEECH_CHANNELS; i++) {
         if (mSpeechInstance[i]) {
             mSpeechInstance[i]->Update(i);
         }
@@ -468,7 +461,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_FindBank__10cSpeechSysP13tSpeechSample);
 // Offers the sample to each channel until one takes it; returns what that channel did.
 int cSpeechSys::SPEECH_FindBank(tSpeechSample* sample)
 {
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < NUM_SPEECH_CHANNELS; i++) {
         if (mSpeechInstance[i]) {
             int result = mSpeechInstance[i]->FindBank(sample);
             if (result >= 0) {
@@ -485,20 +478,20 @@ int cSpeechSys::SPEECH_FindBank(tSpeechSample* sample)
 
 INCLUDE_ASM("sound/speechsys", SPEECH_SetSync__10cSpeechSysii);
 #ifdef SKIP_ASM
-void cSpeechSys::SPEECH_SetSync(int index, int value)
+void cSpeechSys::SPEECH_SetSync(int index, int sync)
 {
     if (mSpeechInstance[index]) {
-        mSpeechInstance[index]->SetSync(value);
+        mSpeechInstance[index]->SetSync(sync);
     }
 }
 #endif
 
 INCLUDE_ASM("sound/speechsys", SPEECH_SetHold__10cSpeechSysii);
 #ifdef SKIP_ASM
-void cSpeechSys::SPEECH_SetHold(int index, int value)
+void cSpeechSys::SPEECH_SetHold(int index, int hold)
 {
     if (mSpeechInstance[index]) {
-        mSpeechInstance[index]->SetHold(value);
+        mSpeechInstance[index]->SetHold(hold);
     }
 }
 #endif
