@@ -2503,17 +2503,17 @@ void cPopFinishOverlay::updateOverlay()
                         const tRaceRoster* roster = gGameData.getRoster();
                         if (roster->Count < 2) {
                             switch (getShowoffMedal(score, roster->Course)) {
-                            case 0:
+                            case kMedalGold:
                                 Entries[i].Place[0] = '1';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_GOLD;
                                 Entries[i].ShowsPlace = true;
                                 break;
-                            case 1:
+                            case kMedalSilver:
                                 Entries[i].Place[0] = '2';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_SILVER;
                                 Entries[i].ShowsPlace = true;
                                 break;
-                            case 2:
+                            case kMedalBronze:
                                 Entries[i].Place[0] = '3';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_BRONZE;
                                 Entries[i].ShowsPlace = true;
@@ -2546,13 +2546,13 @@ void cPopFinishOverlay::updateOverlay()
                     int medal = getRaceMedal(place);
                     Entries[i].Place[0] = place + '1';
                     switch (medal) {
-                    case 0:
+                    case kMedalGold:
                         Entries[i].MedalPicture = PICTURE_MEDAL_GOLD;
                         break;
-                    case 1:
+                    case kMedalSilver:
                         Entries[i].MedalPicture = PICTURE_MEDAL_SILVER;
                         break;
-                    case 2:
+                    case kMedalBronze:
                         Entries[i].MedalPicture = PICTURE_MEDAL_BRONZE;
                         break;
                     default:
@@ -5865,13 +5865,13 @@ void cSelectNextVenueOverlay::renderFront()
         for (int i = 0; i < NumVenues; i++) {
             unsigned short medal[16];
             switch (gGameData.getMedal(gGameData.Unknown3818, Venues[i])) {
-            case 0:
+            case kMedalGold:
                 copyText(medal, appText(kMEDAL_gold_camelcaps));
                 break;
-            case 1:
+            case kMedalSilver:
                 copyText(medal, appText(kMEDAL_silver_camelcaps));
                 break;
-            case 2:
+            case kMedalBronze:
                 copyText(medal, appText(kMEDAL_bronze_camelcaps));
                 break;
             default:

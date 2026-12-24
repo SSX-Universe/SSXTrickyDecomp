@@ -6,6 +6,9 @@
 #include "path/pathsys.h"
 #endif
 
+// Descriptive name: the extra block that an event path has in the path data.
+enum tEventPathBlock { kEventPathBlock_BaseDistanceLeft = 0 };
+
 INCLUDE_ASM("path/eventpath", populateDataWithDefaults__10cEventPath);
 #ifdef SKIP_ASM
 void cEventPath::populateDataWithDefaults()
@@ -18,7 +21,7 @@ INCLUDE_ASM("path/eventpath", populateData__10cEventPathPcii);
 #ifdef SKIP_ASM
 void cEventPath::populateData(char* p, int id, int size)
 {
-    if (!id) {
+    if (id == kEventPathBlock_BaseDistanceLeft) {
         pathREAD_float(&BaseDistanceLeft, p);
     }
 }
@@ -44,13 +47,10 @@ bool cEventPath::isForkInPath(float l, float h)
 
 INCLUDE_ASM("path/eventpath", _GLOBAL_$I$populateDataWithDefaults__10cEventPath);
 #ifdef SKIP_ASM
-// Descriptive name: a colour the file makes, unused here.
+// Descriptive names: colours that the file makes and doesn't use.
 static const t3Vector EventPathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector EventPathPurple = t3Vector(0.5f, 0.0f, 0.5f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector EventPathBlue = t3Vector(0.0f, 0.0f, 1.0f);
-// Descriptive name: a colour the file makes, unused here.
 static const t3Vector EventPathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 

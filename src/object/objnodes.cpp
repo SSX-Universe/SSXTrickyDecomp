@@ -68,16 +68,16 @@ void func_001C72E8(cGame* game)
     }
     float farZ = 30000.0f;
     if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
-        if (!(game->CourseConf->Unknown60 < farZ)) {
-            farZ = game->CourseConf->Unknown60;
+        if (!(game->CourseConf->FarClip < farZ)) {
+            farZ = game->CourseConf->FarClip;
         }
     } else if (cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_PreRace) {
-        farZ = game->CourseConf->Unknown60 < 30000.0f ? 30000.0f : game->CourseConf->Unknown60;
+        farZ = game->CourseConf->FarClip < 30000.0f ? 30000.0f : game->CourseConf->FarClip;
     } else if (game->CourseConf != 0) {
         if (game->NumViews >= 2) {
-            farZ = game->CourseConf->Unknown64;
+            farZ = game->CourseConf->SplitFarClip;
         } else {
-            farZ = game->CourseConf->Unknown60;
+            farZ = game->CourseConf->FarClip;
         }
     }
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
@@ -134,9 +134,9 @@ void cTerrainObjNode::render()
     float value = 30000.0f;
     if (game != 0 || game->CourseConf != 0) {
         if (game->NumViews >= 2) {
-            value = game->CourseConf->Unknown64;
+            value = game->CourseConf->SplitFarClip;
         } else {
-            value = game->CourseConf->Unknown60;
+            value = game->CourseConf->FarClip;
         }
     }
     listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
@@ -211,7 +211,7 @@ void cSkyBoxObjNode::render()
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->RenderModel(Data, Data->UnknownC, transform, &lights.Matrix0, 0, 0);
+    graphics->RenderModel(Data, Data->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);

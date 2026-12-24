@@ -80,7 +80,8 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSele
 // 98.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
-    createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2, kCommand_Select | kCommand_Previous | kCommand_Options);
+    createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2,
+                 kCommand_Select | kCommand_Previous | kCommand_Options);
     Menu->setSound(1, 0);
     Menu->setSound(0, 3);
     Menu->setSound(6, 3);
@@ -699,7 +700,8 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterAcce
 #ifdef SKIP_ASM
 void cFE3DStateCharacterAccept::onCreateScreen()
 {
-    createScreen(105.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2, kCommand_Select | kCommand_Previous | kCommand_Options);
+    createScreen(105.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2,
+                 kCommand_Select | kCommand_Previous | kCommand_Options);
     static const int ids[] = { kFEContinue };
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {

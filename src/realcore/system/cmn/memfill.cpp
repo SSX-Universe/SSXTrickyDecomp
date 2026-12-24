@@ -5,7 +5,6 @@
 #include "memvars.h"
 #include "realmemlib.h"
 #include "string.h"
-
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/memfill", MEM_fill);
@@ -82,17 +81,17 @@ void MEM_clear(void* dest, int count)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/memfill", func_002CC958);
+INCLUDE_ASM("realcore/system/cmn/memfill", MEM_allocsize);
 #ifdef SKIP_ASM
-void* func_002CC958(int size)
+void* MEM_allocsize(int size)
 {
     return REAL__MEM_alloc(gDefaultBlockName, size, mb_default);
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/memfill", func_002CC980);
+INCLUDE_ASM("realcore/system/cmn/memfill", MEM_free);
 #ifdef SKIP_ASM
-void func_002CC980(void* block)
+void MEM_free(void* block)
 {
     REAL__MEM_free(block);
 }

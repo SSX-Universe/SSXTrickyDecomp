@@ -244,10 +244,10 @@ void SNDI_mutexunlock(void);
 void SNDSYSI_timerservice(int hz);  // the library's timer service
 
 extern "C" {
-void func_00308C70(void* buffer, int count);                              // sceSifSetCmdBuffer
+void sceSifSetCmdBuffer(void* buffer, int count);
 void sceSifAddCmdHandler(int command, void (*handler)(void* packet, void* data), void* data);
-void func_00309088(int mode);                                             // sceSifInitRpc
-int func_003096F8(sceSifClientData* client, unsigned int id, int mode);   // sceSifBindRpc
+void sceSifInitRpc(int mode);
+int sceSifBindRpc(sceSifClientData* client, unsigned int id, int mode);
 void sceSifInitIopHeap(void);
 int ps2sdk__sceSifLoadModule(const char* path, int argc, const char* argv);
 int ChangeThreadPriority(int thread, int priority);

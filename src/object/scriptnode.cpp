@@ -153,7 +153,8 @@ void stopScript(int script)
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
 #ifdef SKIP_ASM
-cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start,
+                         const tScriptPose* end)
     : cBxSortObjNode(bucket, ATYPE_SCRIPT)
 {
     setRider(rider, start, end);
@@ -331,7 +332,7 @@ int cScriptNode::runCommand()
         reinterpret_cast<cBoarder*>(Rider)->flagEventAddPoints(command->Args[0].Integer);
         break;
     case kScript_RunScriptOnOther: {
-        cAIUnknownRefItem* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
+        tInstanceRecord* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
             const tScriptPose* end = Flag0D4 ? &End : 0;
@@ -377,10 +378,9 @@ int cScriptNode::runCommand()
         }
         break;
     case kScript_MoveRider: {
-        cAIUnknownRefItem* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
+        tInstanceRecord* other = gCourseData.Resolver.RefMan.getInstance(command->Args[0].Integer);
         if (other) {
-            reinterpret_cast<cBoarder*>(Rider)->putAtStart(
-                reinterpret_cast<tInstanceRecord*>(other)->m_fmTransform);
+            reinterpret_cast<cBoarder*>(Rider)->putAtStart(other->m_fmTransform);
         }
         break;
     }
@@ -593,7 +593,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
         saved[0] = -1;
     }
     data->write(reinterpret_cast<const char*>(saved), 8);
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
+    writeReplayInstance(data, Instance, data);
 }
 #endif
 

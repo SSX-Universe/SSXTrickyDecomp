@@ -1,17 +1,18 @@
 #ifndef AI_AIWORLD_H
 #define AI_AIWORLD_H
 
-// The inline members have out-of-line copies in ai/aiworld: it defines cAIWorld::update, the first virtual function that is not inline.
+// The inline members have out-of-line copies in ai/aiworld: it defines cAIWorld::update, the first virtual function that is not
+// inline.
 
 #include "ai/airefman.h"
 #include "object/objunknown346488.h"
 
 // Descriptive name: marks a group's instances as active without starting anything.
-void markGroupActive(cAIUnknownRefMan* man, void* object);
+void markGroupActive(cCourseRefMan* man, void* object);
 // Descriptive name: marks a group's instances as active and starts their scripts.
-void activateGroup(cAIUnknownRefMan* man, void* object);
+void activateGroup(cCourseRefMan* man, void* object);
 // Descriptive name: marks a group's instances as inactive and runs their end scripts.
-void deactivateGroup(cAIUnknownRefMan* man, void* object);
+void deactivateGroup(cCourseRefMan* man, void* object);
 
 class cAIWorld;
 
@@ -47,7 +48,8 @@ public:
     void dropAll();
     // Descriptive name: asks for a part of the course by its number.
     void request(int id);
-    // Descriptive name: forgets every loaded part of the course and puts its objects back as they were. A member: retail has it out
+    // Descriptive name: forgets every loaded part of the course and puts its objects back as they were. A member: retail has it
+    // out
     // of line only in ai/aiworld, although main/game calls it.
     void restartWorld() { resetWorld(this); }
 

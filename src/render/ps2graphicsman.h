@@ -128,7 +128,7 @@ public:
                              const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);
 
-    virtual void GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
+    virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs);
     virtual void SetShinyBoarder(bool shiny);
     // Descriptive name: has the patch manager forget its patches.
     virtual void clearPatches();

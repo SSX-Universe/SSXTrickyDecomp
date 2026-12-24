@@ -77,12 +77,12 @@ from splat's empty functions and are no evidence of a file.
 | 17CC48-17CF50 | `util/bxustr` | type info 0x17CBC8; per-file copy of __builtin_delete 0x17CC08 end the file before it | - |
 | 1859C0-1861F0 | `util/courseresolve` (joined 2026-12-24) | static initialiser 0x1858C0; type info 0x185968; an inline destructor 0x1859B8 end the file before it | - |
 | 18E850-18F020 | `replay/replay` (start; `_Unknown/tu_0018E850` until split pass 11) | static initialiser 0x18DE60; type info 0x18E798 (19); per-file copy of __builtin_delete 0x18E7D8 end the file before it | - |
-| 196B18-196BE8 | `path/pathempty1` | static initialiser 0x196A58; type info 0x196AC8 end the file before it | - |
-| 196BE8-196C50 | `path/pathempty2` | static initialiser 0x196B18 ends the file before it | - |
-| 196C50-196CB8 | `path/pathempty3` | static initialiser 0x196BE8 ends the file before it | - |
-| 196CB8-196D88 | `path/pathempty4` | static initialiser 0x196C50 ends the file before it | - |
-| 196D88-196E58 | `path/pathempty5` | static initialiser 0x196CB8 ends the file before it | - |
-| 196E58-196F28 | `path/pathempty6` | static initialiser 0x196D88 ends the file before it | - |
+| 196B18-196BE8 | `path/patheditor1` | static initialiser 0x196A58; type info 0x196AC8 end the file before it | - |
+| 196BE8-196C50 | `path/patheditor2` | static initialiser 0x196B18 ends the file before it | - |
+| 196C50-196CB8 | `path/patheditor3` | static initialiser 0x196BE8 ends the file before it | - |
+| 196CB8-196D88 | `path/patheditor4` | static initialiser 0x196C50 ends the file before it | - |
+| 196D88-196E58 | `path/patheditor5` | static initialiser 0x196CB8 ends the file before it | - |
+| 196E58-196F28 | `path/patheditor6` | static initialiser 0x196D88 ends the file before it | - |
 | 197DA0-1983D0 | `_Unknown/tu_00197DA0` | static initialiser 0x197C78; type info 0x197D30; per-file inline copy 0x197D70 end the file before it | `_Unknown/tu_001983D0` (0x197EF0 shares class cPathSys with it) |
 | 19B0D0-19C788 | `render/2drender` | type info 0x19B090 (9); per-file copy of __builtin_delete 0x19AED0 end the file before it | - |
 | 19C788-19C910 | `render/fontload` | static initialiser 0x19C778 ends the file before it | `render/font`: it calls operator delete and delete[] and has no copy, but one of the lists of four type names at 0x38C958 and 0x38C998 can be its own (joined and taken apart again on 2026-12-24) |
@@ -448,8 +448,8 @@ place. Two proofs each (2026-12-24, 0x170000-0x21FFFF):
 |---|---|---|---|
 | `camera/camlook` | 3827C0-382DE0 | 0x61C | place (the only list between `camera/camscene` and `camera/bxcamera`); compiled: CamAnimation before CamCamera, in no other list of retail |
 | `camera/camempty1`, `2`, `3` | 3840B0, 384720, 384D90 | 0x65C each | place; compiled: three equal lists for three equal files. `camera/camstub` and `input/inputmap` beside them write nothing |
-| `path/pathempty1`, `4`, `5` | 38AC58, 38B3D8, 38BAA0 | 0x65C, 0x6B4, 0x65C | place (six lists for six files); compiled, each with another order of the headers |
-| `path/pathempty3`, `6` | 38B308, 38C100 | 0xC0, 0xE8 | the same |
+| `path/patheditor1`, `4`, `5` | 38AC58, 38B3D8, 38BAA0 | 0x65C, 0x6B4, 0x65C | place (six lists for six files); compiled, each with another order of the headers |
+| `path/patheditor3`, `6` | 38B308, 38C100 | 0xC0, 0xE8 | the same |
 | `render/2drender` | 38C958-38C998 | 0x40 | list needed; place (two lists for this file and `render/fontload`) |
 | `render/particle` | 392CB8-392D18 | 0x60 | list needed; compiled: the four names and behind them the table of blend modes (static, 0x392CF8), together only here in retail |
 | `render/valuetimeline` | 394B08-394B48 | 0x40 | list needed; place (two lists for this file and `render/picturecoords`) |
@@ -458,5 +458,5 @@ place. Two proofs each (2026-12-24, 0x170000-0x21FFFF):
 | `visualfx/transitionman` | 39AE98-39AED8 | 0x40 | list needed; place (the only list between `render/ps2screentint` and `video/videostreamman`) |
 
 One proof (the place) only, so a plain `rodata` row with a comment: 0x386410 (`util/bxustr`), 0x38B2B8
-(`path/pathempty2`), 0x38C998 (`render/fontload`), 0x392F78 (`render/recordempty`), 0x394B48 (`render/picturecoords`).
+(`path/patheditor2`), 0x38C998 (`render/fontload`), 0x392F78 (`render/recordempty`), 0x394B48 (`render/picturecoords`).
 Their files read nothing that would need the names.

@@ -115,7 +115,7 @@ bool cBoarder::updateGround()
         SlipDir = !(Forward - (Forward * GroundNormal) * GroundNormal);
         DigDir = GroundNormal % SlipDir;
         Unknown2B0 = Forward;
-        HitType = tUnknown2E0_3;
+        HitType = kHITTYPE_NONE;
         return false;
     }
     if (SurfaceType != info.Stype) {
