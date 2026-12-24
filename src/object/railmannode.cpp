@@ -2368,7 +2368,7 @@ void loadCrowdTextures()
             }
         }
     }
-    for (int i = 0; i < gCourseData.Resolver.RefMan.getNumInstances(); i++) {
+    for (int i = 0; i < gCourseData.Resolver.getNumInstances(); i++) {
         tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(i));
         if (inst->m_Model->Unknown10 & 1) {
             tMaterialID* materials = inst->m_MaterialBlock->Materials;
