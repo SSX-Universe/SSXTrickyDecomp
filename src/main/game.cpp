@@ -13,6 +13,7 @@
 #include "sound/bankmanager.h"
 #include "main/lessonman.h"
 #include "render/ps2graphicsman.h"
+#include "video/videomodule.h"
 #include "visualfx/transitionman.h"
 #include "main/loadmodules.h"
 #include "ai/player.h"
@@ -59,18 +60,6 @@ void loadCourse(cCourseData* obj, int course);
 void clearCrowdTextures();
 void func_001C72E8(cGame* game);
 void freeCourse(cCourseData* obj, int arg);
-
-class cVideoLoadModule : public cLoadModule {
-public:
-    virtual ~cVideoLoadModule() {}
-    virtual void unknownSlot1() {}
-    virtual int unknownSlot2() { return 1; }
-    virtual int unknownSlot3() { return 1; }
-    // Descriptive name: what the loading screen does as it is first shown.
-    virtual void onShow() {}
-    virtual void unknownSlot5() {}
-    virtual void unknownSlot6() {}
-};
 
 // The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {

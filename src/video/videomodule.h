@@ -3,7 +3,8 @@
 #define VIDEO_VIDEOMODULE_H
 
 #include "bx/appman.h"
-#include "video/videoplayer.h"
+
+class cVideoPlayer;
 
 // The module that plays a video before a loading screen (RTTI name).  Size 0x114.
 class cVideoModule : public cGameModule {
@@ -22,6 +23,19 @@ public:
     /* 0x0C */ char Unknown0C[0x100];
     /* 0x10C */ int Unknown10C;
     /* 0x110 */ int Unknown110; // set once the next loading screen is up
+};
+
+// The loading module of a video (RTTI name): it is done at once.
+class cVideoLoadModule : public cLoadModule {
+public:
+    virtual ~cVideoLoadModule() {}
+    virtual void unknownSlot1() {}
+    virtual int unknownSlot2() { return 1; }
+    virtual int unknownSlot3() { return 1; }
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow() {}
+    virtual void unknownSlot5() {}
+    virtual void unknownSlot6() {}
 };
 
 #endif /* VIDEO_VIDEOMODULE_H */

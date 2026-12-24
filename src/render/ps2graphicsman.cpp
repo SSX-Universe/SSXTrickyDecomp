@@ -1518,7 +1518,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderM
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The display mode table (Tricky has one mode; SSX 3's has eight).
-extern tDisplayMode modes[];
+tDisplayMode modes[1] = { { "", 512, 448, 1, 0x31, 1 } };
 
 // Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
@@ -4467,9 +4467,3 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA358);
 INCLUDE_ASM("render/ps2graphicsman", func_001EA388);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA3C8);
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "render/ps2graphicsman.h"
-
-tDisplayMode modes[1] = { { "", 512, 448, 1, 0x31, 1 } };
-int D_0033F0AC = 0;

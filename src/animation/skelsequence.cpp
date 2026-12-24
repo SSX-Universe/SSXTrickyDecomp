@@ -6,12 +6,16 @@
 #include "math/matrix3.h"
 #include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "ai/skelsequencelist.h"
+#include "ai/animbank.h"
 #include "util/menu.h"
 #endif
 
 #include "math/eamath.h"
 
 #ifdef SKIP_ASM
+const tAnimKey kAnimIDInvalid = { 0xFFFF, 0xFFFF };
+
 // Descriptive name: the shortest turn from one set of angles to another.
 t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to);
 // Descriptive name: turns part of the way from one set of angles to another.

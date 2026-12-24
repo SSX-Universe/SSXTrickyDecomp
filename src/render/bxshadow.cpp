@@ -16,11 +16,9 @@ extern t3Vector D_003D0D90;
 
 // The bones and the corners of the board that the shadow has to cover.
 // Descriptive name: The bones a player's shadow has to cover.
-extern const int kShadowBones[6];
+static const int kShadowBones[6] = { 4, 8, 12, 15, 18, 0 };
 // Descriptive name: The corners of the board a player's shadow has to cover.
-extern const int kShadowBoardCorners[4];
-extern const float D_00391458; // the largest float
-extern const float D_0039145C; // and its negative
+static const int kShadowBoardCorners[4] = { 0, 1, 2, 3 };
 
 // The operators below are SSX 3's (t3vect's in the PSP build); retail has them in line here.
 static inline t3Vector operator-(const t3Vector& v) { return t3Vector(-v.Vector.X, -v.Vector.Y, -v.Vector.Z); }
@@ -79,12 +77,12 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjMat.Rows[1].w() = -trans.y();
     mProjMat.Rows[2].w() = -trans.z();
 
-    float minX = D_00391458;
-    float minY = D_00391458;
-    float minZ = D_00391458;
-    float maxX = D_0039145C;
-    float maxY = D_0039145C;
-    float maxZ = D_0039145C;
+    float minX = 3.40282347e+38f;
+    float minY = 3.40282347e+38f;
+    float minZ = 3.40282347e+38f;
+    float maxX = -3.40282347e+38f;
+    float maxY = -3.40282347e+38f;
+    float maxZ = -3.40282347e+38f;
     t4Vector p;
     int i;
     for (i = 0; i < 6; i++) {
@@ -249,13 +247,6 @@ INCLUDE_ASM("render/bxshadow", func_001C8D88);
 
 INCLUDE_RODATA("render/bxshadow", D_0039145C);
 
-// The bones the shadow projection reads.
-extern const int kShadowBones[6] = {
-    4, 8, 0xC, 0xF, 0x12, 0,
-};
+INCLUDE_RODATA("render/bxshadow", kShadowBones);
 
-// The board corners it uses.
-extern const int kShadowBoardCorners[4] = {
-    0, 1, 2, 3,
-};
-
+INCLUDE_RODATA("render/bxshadow", kShadowBoardCorners);

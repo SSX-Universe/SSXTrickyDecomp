@@ -55,3 +55,7 @@ gamesock/string_ GetLine__7CStringR7CStringb
 snd/cmn/smemman SNDMEMI_allocz__Fi
 util/huffread HUFF_decompress__FPUcT0
 fe/fe3dstatemcoverlay showMessage__17cFEStateMCOverlayPCUs
+render/bxps2tex SelectDrawState__16cPS2DrawStateMani
+render/bxps2tex WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl
+object/lensfx placeSun__14cLensFXObjNode
+object/lensfx placeHalos__14cLensFXObjNode
