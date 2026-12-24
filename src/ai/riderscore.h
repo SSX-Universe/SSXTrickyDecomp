@@ -28,6 +28,8 @@ public:
     // after them directly.
     float getUnknown08() const { return Unknown08; }
     int getUnknown40() const { return Unknown40; }
+    // In line in cBXAudio::func_0021B828, where one arm of a choice reads it through this.
+    float getUnknown44() const { return Unknown44; }
     void reset();
     void func_00123B10();
     // Descriptive name: moves the prediction's times on by a frame.
