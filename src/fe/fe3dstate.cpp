@@ -357,7 +357,7 @@ void cFE3DState::func_00274208(float y, int titleId, int mask)
     func_002720F8(titleId, mask, 30);
     func_00273F18(y, 30);
     func_00274000(Unknown38);
-    static_cast<cFE3DWGroup*>(Unknown38)->addToEnd(Unknown3C);
+    Unknown38->addToEnd(Unknown3C);
     enableButtons(mask);
 }
 #endif
@@ -369,7 +369,7 @@ void cFE3DState::func_00274278(float y, int titleId, int mask)
     func_002720F8(titleId, mask, 30);
     func_00273F18(y, 30);
     func_00274108(Unknown38);
-    static_cast<cFE3DWGroup*>(Unknown38)->addToEnd(Unknown3C);
+    Unknown38->addToEnd(Unknown3C);
     enableButtons(mask);
 }
 #endif
