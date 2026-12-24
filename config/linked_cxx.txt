@@ -314,3 +314,4 @@ main/courseresolve_common
 util/bxps2memcard
 fe/fe3danim
 fe/fe3dstatevideo
+intersect/intersect
