@@ -301,8 +301,13 @@ public:
     tEntryValue getHeadModelId(int rider, int index);
 };
 
-// Descriptive name: which of the three races against the rivals is next.
-enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST };
+// The heats of a circuit race, after the game's titles for them (kOvNextRaceQuarterFinal and on).
+enum tHeat {
+    kHeat_QuarterFinal = 0,
+    kHeat_SemiFinal = 1,
+    kHeat_Final = 2,
+    kHeat_None = 3 // a single event
+};
 
 // Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at 0x264EB0, ahead of
 // the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a store of another type.
@@ -357,7 +362,7 @@ public:
     /* 0x08 */ tRaceRoster* Roster;
     /* 0x0C */ tRaceResults* Results; // descriptive name
     /* 0x10 */ tPlayerSlot* Slot;
-    /* 0x14 */ tRivalRace Unknown14;
+    /* 0x14 */ tHeat Heat; // descriptive name
     /* 0x18 */ float Unknown18;
     /* 0x1C */ int Values[12];
 };
@@ -427,7 +432,7 @@ public:
     // Descriptive name: The first time in the course's records when the race is loaded, which the race's times are
     // compared with.
     /* 0x32C */ int TimeToBeat;
-    /* 0x330 */ int Unknown330; // two unsigned 16-bit halves in one word; the low one is tested first
+    /* 0x330 */ int Unknown330; // the tHeat in the low 16 bits, the place of the course in the circuit in the high ones
     // Descriptive name: The checksum of the roster, taken with this word zero.
     /* 0x334 */ int Checksum; // the checksum of the 0x920 bytes, taken with this word zero
     // Descriptive name: The difficulty chosen for a race, 0 to 2.
@@ -619,7 +624,7 @@ public:
     int func_001618E0();
     // Descriptive name: whether a player is in the slot.
     int isSlotUsed(int index);
-    // Descriptive name: the heat of the race, the low half of the roster's member at 0x330.
+    // Descriptive name: the heat of the race (a tHeat), the low half of the roster's member at 0x330.
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }

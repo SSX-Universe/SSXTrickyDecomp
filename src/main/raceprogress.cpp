@@ -165,7 +165,7 @@ INCLUDE_ASM("main/raceprogress", init__14tAIUnknown320CP11tPlayerSlot);
 void tAIUnknown320C::init(tPlayerSlot* slot)
 {
     Slot = slot;
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
     Options = gGameData.getOptions();
     Roster = &gGameData.Roster;
     Results = &gGameData.Unknown3264;
@@ -227,7 +227,7 @@ INCLUDE_ASM("main/raceprogress", resetRivalRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::resetRivalRace()
 {
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
 }
 #endif
 
@@ -235,7 +235,7 @@ INCLUDE_ASM("main/raceprogress", func_0016BCA8__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::func_0016BCA8()
 {
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
 }
 #endif
 
@@ -257,7 +257,7 @@ void tAIUnknown320C::func_0016BCB0()
     gPrize6Given = false;
     gNumPrizes = 0;
     if ((Roster->Mode != kGameModeCircuitRace && Roster->Mode != kGameModeCircuitShowoff) ||
-        (Roster->Mode == kGameModeCircuitRace && Unknown14 != RIVAL_RACE_LAST)) {
+        (Roster->Mode == kGameModeCircuitRace && Heat != kHeat_Final)) {
         givePrizes(0, 0, 3);
     } else {
         int old;
@@ -331,7 +331,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
             int other = entries[j].Rider;
             int id = entries[j].SlotId;
             if (id >= 0) {
-                if (Unknown14 != RIVAL_RACE_FIRST && Values[rider] >= 0) {
+                if (Heat != kHeat_QuarterFinal && Values[rider] >= 0) {
                     entry->Opinions[j].Anger = Values[rider];
                 } else {
                     entry->Opinions[j].Anger =
@@ -345,7 +345,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
             entries[i].Opinions[j].Relation = gpAggressionManager->getRelation(rider, other);
         }
     }
-    if (Unknown14 == RIVAL_RACE_FIRST) {
+    if (Heat == kHeat_QuarterFinal) {
         gpAggressionManager->coolRosterFirstRace(count, entries);
     } else {
         gpAggressionManager->coolRoster(count, entries);
@@ -393,14 +393,14 @@ tUnknown3260 tAIUnknown320C::nextRace()
 {
     if (Roster->Mode == kGameModeCircuitRace) {
         if (checkQualified()) {
-            Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
+            Heat = static_cast<tHeat>(Heat + 1);
             setupRace();
             return tUnknown3260_4;
         }
     } else {
         func_0016D0A8();
     }
-    Unknown14 = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
     return tUnknown3260_2;
 }
 #endif
@@ -637,7 +637,7 @@ INCLUDE_ASM("main/raceprogress", checkQualified__14tAIUnknown320C);
 #ifdef SKIP_ASM
 bool tAIUnknown320C::checkQualified()
 {
-    bool result = Unknown14 != RIVAL_RACE_LAST;
+    bool result = Heat != kHeat_Final;
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
@@ -655,7 +655,7 @@ bool tAIUnknown320C::checkQualified()
             gRivalChoices[rider].UnknownC = RIVAL_TAKEN;
         }
     }
-    if (Unknown14 == RIVAL_RACE_LAST && !gRivalChoices[Slot->Info->Rider].UnknownC) {
+    if (Heat == kHeat_Final && !gRivalChoices[Slot->Info->Rider].UnknownC) {
         saveRelations();
     }
     return result;
@@ -680,10 +680,10 @@ void tAIUnknown320C::setupShowoff()
     Roster->Count = 1;
     Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
     setupPlayer(Slot, &Roster->Entries[0]);
-    Unknown14 = RIVAL_RACE_LAST;
+    Heat = kHeat_Final;
     int index;
     findShowoffOrder(Roster->Course, &index);
-    Roster->Unknown330 = Unknown14 + (index << 16);
+    Roster->Unknown330 = Heat + (index << 16);
     gRaceOpening.reset();
     gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, 3);
     gRaceOpening.func_00168B88(Roster);
@@ -697,8 +697,8 @@ void tAIUnknown320C::setupRace()
     int index;
     findRaceOrder(Roster->Course, &index);
     Roster->Count = 6;
-    Roster->Unknown330 = Unknown14 + (index << 16);
-    if (Unknown14 == RIVAL_RACE_FIRST) {
+    Roster->Unknown330 = Heat + (index << 16);
+    if (Heat == kHeat_QuarterFinal) {
         tRaceRivals others[3];
         for (int i = 0; i < 3; i++) {
             gRaceOpening.reset();
@@ -728,7 +728,7 @@ void tAIUnknown320C::setupRace()
         }
     }
     gRaceOpening.reset();
-    gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, Unknown14);
+    gRaceOpening.func_00168720(Slot->Info->Rider, Roster->Course, Roster->Mode, Heat);
     tRaceRivals* rivals = gRaceOpening.getRivals();
     tRiderId riders[6];
     for (int i = 0; i < 6; i++) {
@@ -742,12 +742,12 @@ void tAIUnknown320C::setupRace()
     if (rivals->Riders[0] != RIDER_COUNT) {
         riders[place - 1] = rivals->Riders[0];
         gRivalChoices[rivals->Riders[0]].UnknownC = RIVAL_NO;
-        gRivalChoices[rivals->Riders[0]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[0]].Unknown0[Heat] = RIVAL_NO;
     }
     if (rivals->Riders[1] != RIDER_COUNT) {
         riders[place + 1] = rivals->Riders[1];
         gRivalChoices[rivals->Riders[1]].UnknownC = RIVAL_NO;
-        gRivalChoices[rivals->Riders[1]].Unknown0[Unknown14] = RIVAL_NO;
+        gRivalChoices[rivals->Riders[1]].Unknown0[Heat] = RIVAL_NO;
     }
     for (int i = 0; i < 5; i++) {
         if (i != 0 && i != 1) {
@@ -757,7 +757,7 @@ void tAIUnknown320C::setupRace()
                     if (riders[j] == RIDER_COUNT) {
                         riders[j] = rival;
                         gRivalChoices[rival].UnknownC = RIVAL_NO;
-                        gRivalChoices[rival].Unknown0[Unknown14] = RIVAL_NO;
+                        gRivalChoices[rival].Unknown0[Heat] = RIVAL_NO;
                         break;
                     }
                 }
@@ -766,7 +766,7 @@ void tAIUnknown320C::setupRace()
     }
     int weights[12];
     for (int i = 0; i < 12; i++) {
-        if (!gRivalChoices[i].UnknownC && gRivalChoices[i].Unknown0[Unknown14] == RIVAL_FREE) {
+        if (!gRivalChoices[i].UnknownC && gRivalChoices[i].Unknown0[Heat] == RIVAL_FREE) {
             weights[i] = BXrand() % 10000;
         } else {
             weights[i] = -1;

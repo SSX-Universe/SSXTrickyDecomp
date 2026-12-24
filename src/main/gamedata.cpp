@@ -1644,7 +1644,7 @@ INCLUDE_ASM("main/gamedata", setupSingle__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupSingle()
 {
-    Roster.Unknown330 = 3;
+    Roster.Unknown330 = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
@@ -1664,7 +1664,7 @@ INCLUDE_ASM("main/gamedata", setupPractice__9cGameData);
 // As setupSingle, but the rider starts with middling stats and none of his unlocked record.
 void cGameData::setupPractice()
 {
-    Roster.Unknown330 = 3;
+    Roster.Unknown330 = kHeat_None;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
             Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
@@ -1696,7 +1696,7 @@ void cGameData::setupRandomRoster()
     int riders[12];
     int keys[12];
     int i;
-    Roster.Unknown330 = 3;
+    Roster.Unknown330 = kHeat_None;
     Roster.Count = 6;
     for (i = 0; i < 12; i++) {
         riders[i] = i;
@@ -1720,7 +1720,7 @@ void cGameData::setupComputers()
     int riders[12];
     int keys[12];
     int i;
-    Roster.Unknown330 = 3;
+    Roster.Unknown330 = kHeat_None;
     Roster.Count = Options.Settings.Unknown16B0;
     for (i = 0; i < 12; i++) {
         riders[i] = i;
@@ -1746,7 +1746,7 @@ void cGameData::setupRace()
     tRiderProgress* extra = 0;
     int used = 0;
     int count = 0;
-    Roster.Unknown330 = 3;
+    Roster.Unknown330 = kHeat_None;
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
         slots[i] = -1;

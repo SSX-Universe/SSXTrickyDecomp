@@ -387,7 +387,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayRelations__FP8cBXAudioP8cBoarderi);
 // Descriptive name: has the announcer tell whom a rider likes or dislikes, or that there is nobody.
 void SayRelations(cBXAudio* audio, cBoarder* rider, int kind)
 {
-    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 0) {
+    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_QuarterFinal) {
         int track = GetTrackBit() | 0x400;
         const int speaker = GetSpeakerBit(rider->Entry->Speaker);
         const int language = GetSpeechLanguageMask(audio);
@@ -719,7 +719,7 @@ int SayRaceResult(cBXAudio* audio)
     const int language = GetSpeechLanguageMask(audio);
     const int record = GetResultBits(audio, id);
     addRaceResultEvent(position, known, language, record, 1);
-    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2) {
+    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final) {
         int medal = 0;
         switch (place) {
         case 0:
@@ -819,16 +819,16 @@ void cBXAudio::SayResultsScreen()
             }
         }
         if (found) {
-            int round = gGameData.getHeat();
+            int heat = gGameData.getHeat();
             int next = 1;
-            switch (round) {
-            case 0:
+            switch (heat) {
+            case kHeat_QuarterFinal:
                 next = 3;
                 break;
-            case 1:
+            case kHeat_SemiFinal:
                 next = 9;
                 break;
-            case 2:
+            case kHeat_Final:
                 next = 4;
                 break;
             }
@@ -843,7 +843,7 @@ void cBXAudio::SayResultsScreen()
                 }
             }
             int count = gGameData.Roster.Count / 2;
-            if (round == 2) {
+            if (heat == kHeat_Final) {
                 count = gGameData.Roster.Count;
             }
             int most = 2;
@@ -2108,20 +2108,20 @@ INCLUDE_RODATA("sound/ssxSpeech", jtbl_003A2CB0);
 
 INCLUDE_ASM("sound/ssxSpeech", SetRoundBits__FPiiii);
 #ifdef SKIP_ASM
-// Descriptive name: Works out the announcer's speech bits for the event type, round and track.
-void SetRoundBits(int* mask, int round, int place, int mode)
+// Descriptive name: Works out the announcer's speech bits for the heat, the course and the mode.
+void SetRoundBits(int* mask, int heat, int course, int mode)
 {
     switch (mode) {
     case kGameModeCircuitRace:
-        switch (round) {
-        case 0:
+        switch (heat) {
+        case kHeat_QuarterFinal:
             *mask = 2;
             break;
-        case 1:
+        case kHeat_SemiFinal:
             *mask = 4;
             break;
-        case 2:
-            if (place == 5) {
+        case kHeat_Final:
+            if (course == kVenueAlohaIceJam) {
                 *mask = 0x10;
             } else {
                 *mask = 8;
@@ -2136,7 +2136,7 @@ void SetRoundBits(int* mask, int round, int place, int mode)
         }
         break;
     case kGameModeCircuitShowoff:
-        if (place == 6) {
+        if (course == kVenuePipedream) {
             *mask = 0x40;
         } else {
             *mask = 0x20;
@@ -2404,13 +2404,13 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         int relation = gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider);
         int mood = 0;
         switch (relation) {
-        case 0:
+        case RELATION_NEUTRAL:
             mood = 1;
             break;
-        case 2:
+        case RELATION_RIVAL:
             mood = 2;
             break;
-        case 1:
+        case RELATION_FRIEND:
             mood = 4;
             break;
         }
@@ -2881,14 +2881,14 @@ int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
     int relation = gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider);
     int result = 0;
     switch (relation) {
-    case 0:
-    case 1:
+    case RELATION_NEUTRAL:
+    case RELATION_FRIEND:
         if ((rider->PissedOff && rider->PissedAIIndex == opponent->AIIndex) ||
             rider->Slots[opponent->AIIndex].Unknown10 > 60.0f) {
             result = 1;
         }
         break;
-    case 2:
+    case RELATION_RIVAL:
         result = 1;
         break;
     }

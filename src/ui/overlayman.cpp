@@ -2537,7 +2537,7 @@ void cPopFinishOverlay::updateOverlay()
                 case kGameModePracticeRace:
                 case kGameModeCircuitRace: {
                     if (gGameData.Roster.Mode == kGameModePracticeRace ||
-                        (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2)) {
+                        (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final)) {
                         Entries[i].ShowsPlace = true;
                     }
                     cBoarder* boarder =
@@ -2725,9 +2725,9 @@ INCLUDE_ASM("ui/overlayman", __19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
 cRaceResultsOverlay::cRaceResultsOverlay()
 {
-    gRaceResultsTitles[0] = appText(kOvQuarterFinalResults);
-    gRaceResultsTitles[1] = appText(kOvSemiFinalResults);
-    gRaceResultsTitles[2] = appText(kOvFinalResults);
+    gRaceResultsTitles[kHeat_QuarterFinal] = appText(kOvQuarterFinalResults);
+    gRaceResultsTitles[kHeat_SemiFinal] = appText(kOvSemiFinalResults);
+    gRaceResultsTitles[kHeat_Final] = appText(kOvFinalResults);
     for (int i = 0; i < 4; i++) {
         MEM_fill(gResultsRiders[i].TrickName, 0, sizeof gResultsRiders[i].TrickName);
         gResultsRiders[i].Slot = i;
@@ -2832,9 +2832,9 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
     tRaceRoster* roster = gGameData.getRoster();
     tRaceResults* results = gGameData.getResults();
     int i;
-    int type = gGameData.getHeat();
-    setTitle(gRaceResultsTitles[type]);
-    if (type == 2) {
+    int heat = gGameData.getHeat();
+    setTitle(gRaceResultsTitles[heat]);
+    if (heat == kHeat_Final) {
         ADD_MENU_LINE(RESULTS_CONTINUE, kOvOptionContinue);
         if (!gGameData.getPoints(gGameData.getSlotId(0))) {
             ADD_MENU_LINE(RESULTS_RESTART, kOvOptionRestart);
@@ -2860,7 +2860,7 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
             }
         }
         const unsigned short* message;
-        if (type == 0) {
+        if (heat == kHeat_QuarterFinal) {
             message = appText(kOvRaceQualifiedSemi);
         } else {
             message = appText(kOvRaceQualifiedFinal);
@@ -2868,7 +2868,7 @@ void cRaceResultsOverlay::setupCircuitRaceResults()
         if (lost) {
             copyText(Message, appText(kOvRaceEliminated));
         } else {
-            if (gGameData.getHeat() == 2) {
+            if (gGameData.getHeat() == kHeat_Final) {
                 if (gGameData.getPoints(gGameData.getSlotId(0)) > 0) {
                     ADD_MENU_LINE(RESULTS_CONTINUE, kOvOptionContinue);
                 } else {
@@ -3641,7 +3641,7 @@ void cRaceResultsOverlay::updateOverlay()
                         cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlaySelectNextEvent, -1);
                     }
                 } else if (gGameData.Roster.Mode == kGameModeCircuitRace) {
-                    if (gGameData.getHeat() == 2) {
+                    if (gGameData.getHeat() == kHeat_Final) {
                         if (gGameData.getPoints(gGameData.getSlotId(0)) > 0) {
                             cAppMan::TheAppMan->Game->OverlayMan->getSelectNextVenueOverlay()->setBackToResults(false);
                             cAppMan::TheAppMan->Game->OverlayMan->getSelectNextEventOverlay()->setBackToResults(false);
@@ -3806,9 +3806,9 @@ INCLUDE_ASM("ui/overlayman", __16cNextRaceOverlayi);
 #ifdef SKIP_ASM
 cNextRaceOverlay::cNextRaceOverlay()
 {
-    gNextRaceTitles[0] = appText(kOvNextRaceQuarterFinal);
-    gNextRaceTitles[1] = appText(kOvNextRaceSemiFinal);
-    gNextRaceTitles[2] = appText(kOvNextRaceFinal);
+    gNextRaceTitles[kHeat_QuarterFinal] = appText(kOvNextRaceQuarterFinal);
+    gNextRaceTitles[kHeat_SemiFinal] = appText(kOvNextRaceSemiFinal);
+    gNextRaceTitles[kHeat_Final] = appText(kOvNextRaceFinal);
     ShowsMedals = 0;
     for (int i = 0; i < 3; i++) {
         widenText(MedalPoints[i], "No points");
@@ -3887,9 +3887,9 @@ void cNextRaceOverlay::setupNextRace()
         setTitle(appText(kSingleEventRaceTitle));
         Goal = appText(kOVSERaceDesc);
     } else {
-        int index = gGameData.getHeat();
-        setTitle(gNextRaceTitles[index]);
-        Goal = appText(kNextRaceTexts[index]);
+        int heat = gGameData.getHeat();
+        setTitle(gNextRaceTitles[heat]);
+        Goal = appText(kNextRaceTexts[heat]);
     }
     int line = 0;
     NumRows = roster->Count - gGameData.countPlayers();

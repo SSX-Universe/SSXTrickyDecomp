@@ -691,12 +691,12 @@ void cComputer::initSkill()
 {
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModeCircuitRace) {
-        int round = roster->Unknown330 & 0xFFFF;
-        unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;
-        if (round == 0) {
+        int heat = roster->Unknown330 & 0xFFFF;
+        unsigned int event = static_cast<unsigned int>(roster->Unknown330) >> 16;
+        if (heat == kHeat_QuarterFinal) {
             Unknown874 = 0.40481392f;
             BaseAccuracy = 0.75485283f;
-        } else if (round == 1) {
+        } else if (heat == kHeat_SemiFinal) {
             Unknown874 = 0.7084023f;
             BaseAccuracy = 0.9092155f;
         } else {
@@ -706,7 +706,7 @@ void cComputer::initSkill()
         float scale = 1.0f;
         // Retail has all eight cases, with the same value: its jump table has eight equal entries, and with the labels
         // stacked on one body the compiler makes no table.
-        switch (heat) {
+        switch (event) {
         case 0:
             scale = 1.0f;
             break;

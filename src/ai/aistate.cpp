@@ -159,15 +159,15 @@ void cRaceHandler::func_00115100(cAI& ai)
             rider->LoCheckOffset = -length;
             if (mode == kGameModeCircuitRace) {
                 switch (static_cast<unsigned short>(gGameData.Roster.Unknown330)) {
-                case 0:
+                case kHeat_QuarterFinal:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;
                     break;
-                case 1:
+                case kHeat_SemiFinal:
                     finishScale = 0.5f;
                     gapScale = 0.39999962f;
                     break;
-                case 2:
+                case kHeat_Final:
                     finishScale = 0.0f;
                     gapScale = 0.35052386f;
                     break;
