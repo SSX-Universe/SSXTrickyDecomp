@@ -1034,7 +1034,7 @@ INCLUDE_ASM("main/memcard", UpdateSaveFile__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateSaveFile()
 {
-    mProgress = (float)mSavedSize / (float)mSize;
+    mProgress = static_cast<float>(mSavedSize) / static_cast<float>(mSize);
     SetState(kMCOverlay_SaveProgress);
 }
 #endif
@@ -1043,7 +1043,7 @@ INCLUDE_ASM("main/memcard", UpdateSaveProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateSaveProgress()
 {
-    mProgress = (float)mSavedSize / (float)mSize;
+    mProgress = static_cast<float>(mSavedSize) / static_cast<float>(mSize);
     mDisplayWaitTicks--;
     if (mpMemCard->DidErrorOccur()) {
         SetState(kMCOverlay_SaveFailed);
@@ -1244,7 +1244,7 @@ INCLUDE_ASM("main/memcard", UpdateLoadProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::UpdateLoadProgress()
 {
-    mProgress = (float)mpMemCard->GetDataSize() / (float)mSize;
+    mProgress = static_cast<float>(mpMemCard->GetDataSize()) / static_cast<float>(mSize);
     if (mpMemCard->DidErrorOccur()) {
         SetState(kMCOverlay_LoadFailed);
         callbackReadFailed();
