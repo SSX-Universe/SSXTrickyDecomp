@@ -281,6 +281,8 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
             char name[256];
             sprintf(name, "%s.dat", mBanks[i]->mName);
             int handle = -1;
+            // A stream that keeps time with another one is let go 30 ms before that one's piece ends, or one piece
+            // later if less than 300 ms are left or it is still busy itself then.
             int length = static_cast<int>(gpSpeechSys->STREAM_RequestLength(mSyncStream));
             int releaseTime = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mSyncStream));
             int time = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mStream));

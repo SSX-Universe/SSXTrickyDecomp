@@ -1158,6 +1158,9 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
 
 INCLUDE_ASM("render/ps2graphicsman", sendMatrices__15cPS2GraphicsManiPCPCUl);
 #ifdef SKIP_ASM
+// Descriptive name: the part of a VIF unpack code that puts one quadword at the end of VU1's memory.
+#define VIF_ONE_TO_LAST_QUADWORD ((1 << 16) | 0x3FF)
+
 void cPS2GraphicsMan::sendMatrices(int numMatrices, const unsigned long* const* matrices)
 {
     *VifPtr++ = DMA_CNT(numMatrices * 4 + 2);
@@ -1176,7 +1179,7 @@ void cPS2GraphicsMan::sendMatrices(int numMatrices, const unsigned long* const* 
         *VifPtr++ = *matrix++;
     }
     unsigned int program = reinterpret_cast<unsigned int>(D_70) >> 3;
-    *VifPtr++ = static_cast<unsigned long>(numMatrices) << 32 | VIF_UNPACK_S_32 | (1 << 16) | 0x3FF;
+    *VifPtr++ = static_cast<unsigned long>(numMatrices) << 32 | VIF_UNPACK_S_32 | VIF_ONE_TO_LAST_QUADWORD;
     *VifPtr++ = VIF_CODES(VIF_FLUSH, VIF_MSCAL(program));
 }
 #endif
@@ -1203,6 +1206,8 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
         material = part->Materials;
         float scale = part->Scale * 2560.0f;
         for (group = 0; group < part->Header->mNumMaterialGroups; group++) {
+            // The first texture is the material's own, the second one the reflection. The size of EnvMap is how strong
+            // the reflection is, its sign picks the picture; the shiny rider has a picture and a strength of its own.
             SetTexture(material->TextureId, 0);
             int texture;
             if (!mShinyBoarder) {
@@ -1239,6 +1244,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                 SetAlphaSort(GM_ALPHASORT_FIRST, 0);
             }
             if (material->Flags & MDF_MATERIAL_PLAIN) {
+                // Tracks that don't change their shape: the matrices of the bones they hang on, then their packet.
                 start = VifPtr;
                 for (int j = 0; j < material->NumTracks; j++) {
                     block = part->MatrixBlocks[firstBlock + j];
@@ -1255,6 +1261,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                 AddDMAToWorld(start, end, false);
             }
             if (material->Flags & MDF_MATERIAL_MORPH) {
+                // Tracks with morph targets, which each have a weight.
                 const float* weights = part->Skeleton->MorphWeights;
                 start = VifPtr;
                 for (int j = 0; j < material->NumTracks; j++) {
@@ -1265,6 +1272,9 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                     }
                     sendMatrices(morphBlock.Count, blendMatrices);
                     if (part->Skeleton->HasMorphWeights) {
+                        // The track's pieces go out in pairs, an odd last one with itself. After a piece comes its data
+                        // of the first target, then that of every other target with a weight that counts. At the end
+                        // the program draws them.
                         int numKeys = material->Tracks[j].NumKeys;
                         bool even = !(numKeys & 1);
                         if (!even) {
@@ -1277,7 +1287,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                             *VifPtr++ = 0;
                             *VifPtr++ = DMA_TAG(DMA_CALL(1), morph);
                             *VifPtr++ = 0;
-                            *VifPtr++ = VIF_CODES(0, VIF_UNPACK_V2_32 | (1 << 16) | 0x3FF);
+                            *VifPtr++ = VIF_CODES(0, VIF_UNPACK_V2_32 | VIF_ONE_TO_LAST_QUADWORD);
                             float* values = reinterpret_cast<float*>(VifPtr++);
                             values[0] = weights[0];
                             values[1] = scale;
@@ -1299,7 +1309,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                                 if (weights[w] > 0.01f) {
                                     *VifPtr++ = DMA_TAG(DMA_CALL(1), morph + w * size);
                                     *VifPtr++ = 0;
-                                    *VifPtr++ = VIF_CODES(0, VIF_UNPACK_V2_32 | (1 << 16) | 0x3FF);
+                                    *VifPtr++ = VIF_CODES(0, VIF_UNPACK_V2_32 | VIF_ONE_TO_LAST_QUADWORD);
                                     float* values = reinterpret_cast<float*>(VifPtr++);
                                     values[0] = weights[w];
                                     values[1] = scale;
@@ -1317,6 +1327,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                             *VifPtr++ = VIF_CODES(VIF_MSCAL(program), VIF_FLUSH);
                         }
                     } else {
+                        // Without weights the pieces are drawn one by one, as they are.
                         *VifPtr++ = DMA_TAG(DMA_CALL(0), material->Tracks[j].Keys[0].Packet);
                         *VifPtr++ = 0;
                         for (int k = 1; k < material->Tracks[j].NumKeys; k++) {
@@ -2571,6 +2582,7 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool showPicture, bool waitVsync)
         DisplayBufferPage = FrameBufferBase;
     }
 
+    // Waits until everything is drawn, and for the end of the picture if asked to.
     while (*D1_CHCR & DMA_BUSY) {
     }
     while (*D2_CHCR & DMA_BUSY) {
@@ -2715,6 +2727,7 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool showPicture, bool waitVsync)
         *p++ = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GREATER, 10, 0, 0, 0, 1, SCE_GS_DEPTH_GEQUAL);
         *p++ = SCE_GS_TEST_1;
     } else {
+        // The whole picture in one rectangle
         int top = 0x800 - (FrameHeight >> 1);
         int left = 0x800 - (FrameWidth >> 1);
         int leftX = left << 4;
@@ -3182,7 +3195,12 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
 
 INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
 #ifdef SKIP_ASM
-// Splits the strips into chunks of at most 0xDD quadwords, then totals the DMA packet quadwords of one buffer.
+// Descriptive names, in quadwords: the matrices that Render sends ahead of the first chunk, and the most a chunk takes
+// in VU1's memory.
+#define GRID_MATRIX_QWC 11
+#define GRID_CHUNK_MAX_QWC 221
+
+// Splits the strips into chunks that fit into VU1's memory, then totals the DMA packet quadwords of one buffer.
 int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 {
     int step = stripLen * 3 + 1;
@@ -3191,14 +3209,14 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
     Chunks[0].NumVertices = 0;
     do {
         if (NumChunks == 0) {
-            Chunks[NumChunks].Size = 12;
+            Chunks[NumChunks].Size = GRID_MATRIX_QWC + 1;
         } else {
             Chunks[NumChunks].Size = 1;
         }
         Chunks[NumChunks].Size += Chunks[NumChunks].NumStrips;
         Chunks[NumChunks].Size += Chunks[NumChunks].NumVertices * 3;
         int size = Chunks[NumChunks].Size + step;
-        if (size < 0xDE) {
+        if (size <= GRID_CHUNK_MAX_QWC) {
             Chunks[NumChunks].Size = size;
             numStrip--;
             Chunks[NumChunks].NumStrips++;
@@ -3214,7 +3232,8 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
     } while (numStrip > 0);
     BufferQwc = 1;
     for (int i = 0; i < NumChunks; i++) {
-        // Each array's size in quadwords, rounded up (bytes / 16 plus one for a remainder).
+        // The codes and the tag in front, then each array's size in quadwords, rounded up (bytes / 16 plus one for a
+        // remainder), with the codes of the next one.
         int total = 4;
         total += ((Chunks[i].NumStrips * 2) & 15 ? 1 : 0) + (Chunks[i].NumStrips * 2) / 16;
         total += 3;
@@ -3256,7 +3275,8 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     *p++ = DMA_CNT(BufferQwc - 3);
     *p++ = 0;
     for (int i = 0; i < NumChunks; i++) {
-        int base = i == 0 ? 0xB : 0;
+        // The chunk's place in VU1's memory; then the GIF tag its vertices are drawn with, and how many there are.
+        int base = i == 0 ? GRID_MATRIX_QWC : 0;
         *p++ = VIF_CODES(0, VIF_STCYCL(1, 1));
         *p++ = VIF_CODES(0, VIF_UNPACK(2, VIF_TOPS) | base);
         *p++ = SCE_GIF_SET_TAG(Chunks[i].NumVertices, 1, 1, prim, SCE_GIF_PACKED, nreg);
@@ -3264,6 +3284,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         *p++ = Chunks[i].NumStrips;
         *p++ = Chunks[i].NumVertices;
         *p++ = VIF_CODES(0, VIF_STCYCL(1, 1));
+        // The length of each strip, in quadwords: three for each vertex.
         *p++ = VIF_CODES(0, VifUnpackCode(base + 2, Chunks[i].NumStrips, 1, VIF_UNPACK_V2_8));
         unsigned char* lengths = reinterpret_cast<unsigned char*>(p);
         for (int j = 0; j < Chunks[i].NumStrips; j++) {
@@ -3273,12 +3294,14 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         int lengthQwords = (Chunks[i].NumStrips * 2) / 16;
         unsigned long* uvCode = p + ((Chunks[i].NumStrips * 2) & 15 ? lengthQwords + 1 : lengthQwords) * 2;
         qwc += (Chunks[i].NumStrips * 2) & 15 ? (Chunks[i].NumStrips * 2) / 16 + 1 : (Chunks[i].NumStrips * 2) / 16;
+        // A vertex is a quadword of UV, one of colour and one of position, so each array fills every third quadword.
         int colourBase = base + 1;
         int vertBase = base + 2;
         int offset = Chunks[i].NumStrips + 2;
         int uvAddr = base + offset;
         int colourAddr = colourBase + offset;
         int vertAddr = vertBase + offset;
+        // The UVs. The mask takes the values that the data doesn't have from the row.
         uvCode[0] = VIF_CODES(VIF_STMOD(0), VIF_STROW);
         uvCode[1] = 0;
         uvCode[2] = 0x0000100000001000; // the row: 1.0f and 1.0f in 4.12 fixed point
@@ -3291,6 +3314,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         unsigned long* colourCode = p + ((Chunks[i].NumVertices * 4) & 15 ? uvQwords + 1 : uvQwords) * 2;
         qwc += (Chunks[i].NumVertices * 4) & 15 ? (Chunks[i].NumVertices * 4) / 16 + 1
                                                 : (Chunks[i].NumVertices * 4) / 16;
+        // The colours, in the same way.
         colourCode[0] = VIF_CODES(VIF_STMOD(0), VIF_STROW);
         colourCode[1] = 0;
         colourCode[2] = 0x0000800000000000; // the row
@@ -3303,6 +3327,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         unsigned long* vertCode = p + ((Chunks[i].NumVertices * 6) & 15 ? colourQwords + 1 : colourQwords) * 2;
         qwc += (Chunks[i].NumVertices * 6) & 15 ? (Chunks[i].NumVertices * 6) / 16 + 1
                                                 : (Chunks[i].NumVertices * 6) / 16;
+        // The positions.
         vertCode[0] = VIF_CODES(0, VIF_STCYCL(3, 1));
         vertCode[1] = VIF_CODES(0, VifUnpackCode(vertAddr, Chunks[i].NumVertices, 1, VIF_UNPACK_V3_16_MASKED));
         p = vertCode + 2;
@@ -3311,6 +3336,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         unsigned long* callCode = p + ((Chunks[i].NumVertices * 6) & 15 ? vertQwords + 1 : vertQwords) * 2;
         qwc += (Chunks[i].NumVertices * 6) & 15 ? (Chunks[i].NumVertices * 6) / 16 + 1
                                                 : (Chunks[i].NumVertices * 6) / 16;
+        // The program: the first chunk's also reads the matrices.
         if (i == 0) {
             callCode[0] = 0;
             callCode[1] = VIF_CODES(0, VIF_MSCAL(first));
@@ -3320,6 +3346,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             callCode[1] = VIF_CODES(0, VIF_MSCAL(next));
             p = callCode + 2;
         }
+        // Tells the strips where their data goes; it is written there later.
         for (int j = 0; j < Chunks[i].NumStrips; j++) {
             int vertex = j * stripLen;
             strips[strip].cnt = stripLen;

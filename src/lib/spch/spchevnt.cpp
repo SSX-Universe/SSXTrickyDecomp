@@ -598,16 +598,16 @@ void SPCH_PlayLastEvent(int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_Play);
 #ifdef SKIP_ASM
-int SPCH_Play(int key)
+int SPCH_Play(int channel)
 {
     int result = 0;
 
     if (!gSPCHPlayStatus) {
         gSPCHPlayStatus = 1;
-        if (iSPCH_OneChosen(key)) {
-            result = iSPCH_PlayChosen(key);
-        } else if (SPCH_Choose(key)) {
-            result = iSPCH_PlayChosen(key);
+        if (iSPCH_OneChosen(channel)) {
+            result = iSPCH_PlayChosen(channel);
+        } else if (SPCH_Choose(channel)) {
+            result = iSPCH_PlayChosen(channel);
         }
     }
     gSPCHPlayStatus = 0;
