@@ -241,3 +241,4 @@ _Unknown/tu_001551C0
 _Unknown/tu_0017AD10
 _Unknown/tu_0015F060
 _Unknown/tu_001EA408
+main/loadscreens

@@ -491,6 +491,12 @@ intersect/aifwddiff =__ti8cBxCache 0x003BBC58
 intersect/riderspheretree =__ti11cGameModule 0x003BBB58
 intersect/riderspheretree =__ti11cLoadModule 0x003BBB60
 intersect/worldboarder =__ti13cWorldBoarder 0x0040BD28
+main/loadscreens .bss 0x003CDD28
+main/loadscreens =__ti10cBezierMan 0x003BBBE0
+main/loadscreens =__ti11cGameModule 0x003BBB58
+main/loadscreens =__ti11cLoadModule 0x003BBB60
+main/loadscreens =__ti12cStartScreen 0x0040B5E8
+main/loadscreens =__ti13cExecutionMan 0x003BBB88
 main/memcard .bss 0x003D0E20
 main/memcard =__ti10cErrorMenu 0x0040AC88
 main/memcard =__ti11cGameModule 0x003BBB58
