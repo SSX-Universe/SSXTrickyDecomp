@@ -122,7 +122,7 @@ void cSplineCursor::draw(const tUnknown1FA108* colour)
                 point = segment->Curve * point;
                 vertices[j].U = 0.0f;
                 vertices[j].V = 0.0f;
-                vertices[j].Unknown08 = 1.0f;
+                vertices[j].Q = 1.0f;
                 vertices[j].R = static_cast<int>(colour->Unknown04 * 128.0f);
                 vertices[j].G = static_cast<int>(colour->Unknown08 * 128.0f);
                 vertices[j].B = static_cast<int>(colour->Unknown0C * 128.0f);

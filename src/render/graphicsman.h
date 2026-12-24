@@ -362,8 +362,8 @@ public:
 struct tBxVertex {
     /* 0x00 */ float U;
     /* 0x04 */ float V;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
+    /* 0x08 */ float Q; // the texture's perspective, 1 for flat drawing
+    /* 0x0C */ float Pad;
     /* 0x10 */ unsigned int R;
     /* 0x14 */ unsigned int G;
     /* 0x18 */ unsigned int B;

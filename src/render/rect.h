@@ -2,7 +2,7 @@
 #ifndef RENDER_RECT_H
 #define RENDER_RECT_H
 
-// Apart from util/menu.h: main/loadscreens draws with render/unknown337fe8.h, which needs this, and doesn't have cErrorMenu's type name.
+// Apart from util/menu.h: main/loadscreens draws with render/2drender.h, which needs this, and doesn't have cErrorMenu's type name.
 
 // In pixels. SSX 3 made these floats; Tricky's code compares and copies them as ints.
 struct tRect {
