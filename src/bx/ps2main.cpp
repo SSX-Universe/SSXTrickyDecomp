@@ -36,8 +36,8 @@ INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
     c(save[i]), c(save[i + 1]), c(save[i + 2]), c(save[i + 3]), c(save[i + 4]), c(save[i + 5]), c(save[i + 6]),     \
         c(save[i + 7])
 
-// The interrupt handler that the execution manager installs: calls arg with the cause, keeping the FPU registers.
-int callWithFpuSaved(int cause, void* arg, void* addr)
+// The interrupt handler that the execution manager installs: calls function with the cause, keeping the FPU registers.
+int callWithFpuSaved(int cause, void* function, void* addr)
 {
     int save[32];
     asm volatile(FPR_SAVE(0, 0) FPR_SAVE(1, 1) FPR_SAVE(2, 2) FPR_SAVE(3, 3)
@@ -52,7 +52,7 @@ int callWithFpuSaved(int cause, void* arg, void* addr)
     asm volatile(FPR_SAVE(24, 0) FPR_SAVE(25, 1) FPR_SAVE(26, 2) FPR_SAVE(27, 3)
                  FPR_SAVE(28, 4) FPR_SAVE(29, 5) FPR_SAVE(30, 6) FPR_SAVE(31, 7)
                  : FPR_SLOTS("=m", 24) : : "$2");
-    reinterpret_cast<void (*)(int)>(reinterpret_cast<unsigned int>(arg))(cause);
+    reinterpret_cast<void (*)(int)>(reinterpret_cast<unsigned int>(function))(cause);
     asm volatile(FPR_LOAD(0, 0) FPR_LOAD(1, 1) FPR_LOAD(2, 2) FPR_LOAD(3, 3)
                  FPR_LOAD(4, 4) FPR_LOAD(5, 5) FPR_LOAD(6, 6) FPR_LOAD(7, 7)
                  : : FPR_SLOTS("m", 0) : "$2");
@@ -145,9 +145,9 @@ void cPS2ExecutionMan::_timerFunction()
 
 INCLUDE_ASM("bx/ps2main", _timerThreadFunc__16cPS2ExecutionManPv);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::_timerThreadFunc(void* arg)
+void cPS2ExecutionMan::_timerThreadFunc(void* executionMan)
 {
-    cPS2ExecutionMan* self = static_cast<cPS2ExecutionMan*>(arg);
+    cPS2ExecutionMan* self = static_cast<cPS2ExecutionMan*>(executionMan);
     for (;;) {
         WaitSema(self->TimerSema);
         cAppMan::TheAppMan->OnVBlankEnd();
@@ -202,18 +202,18 @@ void reportUsedMemory()
     if (!gPreHeapEnd) {
         return;
     }
-    unsigned int* p = gPreHeapEnd - 1;
-    for (; p >= gPreHeapStart; p--) {
-        if (*p != MARK_UNUSED) {
+    unsigned int* word = gPreHeapEnd - 1;
+    for (; word >= gPreHeapStart; word--) {
+        if (*word != MARK_UNUSED) {
             break;
         }
     }
-    debug_printf("Pre heap space used: %d\n", p - gPreHeapStart);
-    p = gPostHeapStart;
-    while (*p == MARK_UNUSED) {
-        p++;
+    debug_printf("Pre heap space used: %d\n", word - gPreHeapStart);
+    word = gPostHeapStart;
+    while (*word == MARK_UNUSED) {
+        word++;
     }
-    debug_printf("Post heap space used: %d\n", gPostHeapEnd - p);
+    debug_printf("Post heap space used: %d\n", gPostHeapEnd - word);
 }
 #endif
 

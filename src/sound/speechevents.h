@@ -507,12 +507,13 @@ int addTransitionStagingAreaEvent(int line, const int& language);
 // Descriptive name: queues whom a rider likes or dislikes. Lines: Staging_Area_01.
 int addRelationsEvent(const int& track, const int& others, const int& speaker, const int& language);
 // Descriptive name: queues the place in a race. Lines: End_Race_Placement_01.
-int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& resultBits,
     const int& choice5);
 // Named after its lines: End_Race_Repeat_Win_01. No caller found.
 int addRepeatWinEvent(const int& choice1, const int& choice2, const int& choice3);
 // Descriptive name: queues the medal of a race. Lines: End_Race_WC_01.
-int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& record, const int& choice5);
+int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
+                      const int& choice5);
 // Descriptive name: queues the rider who attacked the player most in the race. Lines: Tolerance_level_01.
 int addTopAttackerEvent(const int& rider, const int& language);
 // Descriptive name: queues a new record. Lines: Track_Record_01.
@@ -533,7 +534,7 @@ int addGameFinishEvent(const int& choice);
 // Named after its lines: Final_Showdown_01. No caller found.
 int addFinalShowdownEvent(const int& choice);
 // Descriptive name: queues the result of a showoff. Lines: End_Race_SO_01.
-int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& record,
+int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
     const int& choice5, const int& choice6);
 // Named after its lines: End_Race_Followup_01. No caller found.
 int addRaceFollowupEvent(const int& choice1, const int& choice2);

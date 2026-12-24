@@ -542,7 +542,7 @@ cHUDOverlay::cHUDOverlay()
 
 INCLUDE_ASM("ui/hudoverlay", onShow__11cHUDOverlayi);
 #ifdef SKIP_ASM
-void cHUDOverlay::onShow(int arg)
+void cHUDOverlay::onShow(int view)
 {
     findTrackMarkers();
 }
@@ -550,7 +550,7 @@ void cHUDOverlay::onShow(int arg)
 
 INCLUDE_ASM("ui/hudoverlay", onHide__11cHUDOverlayi);
 #ifdef SKIP_ASM
-void cHUDOverlay::onHide(int arg)
+void cHUDOverlay::onHide(int view)
 {
     findTrackMarkers();
 }
@@ -1684,8 +1684,8 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         }
     }
     if (ShownParts & HUD_TRICK_NAME) {
-        int flag;
-        const char* text = boarder->RiderMetrix.getShownTrickName(&flag);
+        int isRepeat;
+        const char* text = boarder->RiderMetrix.getShownTrickName(&isRepeat);
         const tHUDEntry& entry = *getEntry(HUD_AT_TRICK_NAME);
         tARGB colour(alpha, 1.0f, 221.0f / 255.0f, 0.0f);
         if (text) {
@@ -1731,10 +1731,10 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 const tHUDEntry& entry = *getEntry(HUD_AT_CHECKPOINT);
                 float time = event.Time / event.Duration * 2.0f;
                 if (time > 1.0f) {
-                    int value = event.getValue();
+                    int seconds = event.getValue();
                     time -= 1.0f;
                     gShapeRenderer.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 0.0f);
-                    formatText(text, appText(kHUD_numseconds), value);
+                    formatText(text, appText(kHUD_numseconds), seconds);
                     float x = left + entry.X;
                     float textWidth = font->textExtent(text, 0, entry.ScaleY);
                     font->textShadowed(entry.ScaleY, x - textWidth * 0.5f,
@@ -1909,11 +1909,11 @@ float cHUDOverlay::getBounceOffset(float time, float scale)
         return 0.0f;
     }
     float angle = time * EA::Math::kPi * 4.0f;
-    float size = (1.0f - time) * 0.5f;
-    if (size < 0.05f) {
+    float amplitude = (1.0f - time) * 0.5f;
+    if (amplitude < 0.05f) {
         return 0.0f;
     }
-    return fSin(angle) * size * scale;
+    return fSin(angle) * amplitude * scale;
 }
 #endif
 

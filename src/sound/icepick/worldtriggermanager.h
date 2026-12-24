@@ -125,9 +125,9 @@ public:
     bool FindSwapBank(int trigger, int& swapBank);
     void Reset();
     bool InUse() const { return m_bInUse; }
-    void SetInUse(bool value) { m_bInUse = value; }
+    void SetInUse(bool inUse) { m_bInUse = inUse; }
     bool Touched() const { return m_bTouch; }
-    void Touch(bool value) { m_bTouch = value; }
+    void Touch(bool touched) { m_bTouch = touched; }
     int GetAudioTrigger() const { return m_eAudioTrigger; }
 
     /* 0x00 */ bool m_bInUse;
@@ -136,14 +136,12 @@ public:
     /* 0x0C */ int m_eAudioTrigger;
     /* 0x10 */ float m_fVolume;
     /* 0x14 */ bool m_bPositional;
-    /* 0x18 */ char Unknown18[8];
     /* 0x20 */ t4Vector m_vPosition;
     /* 0x30 */ int m_iAudioHandle;
     /* 0x34 */ bool m_bTouch;
     /* 0x38 */ bool m_bCrowdTrigger;
     /* 0x3C */ int m_iViewPort;
     /* 0x40 */ int m_iSwapBank; // handle of the bank a swap trigger loads, -1 for none
-    /* 0x44 */ char Unknown44[0xC];
 };
 
 // Tracks which world sound triggers the camera is in. Size 0x4448 (SSX 3's is 0x344: Tricky's has a table of 0x4108

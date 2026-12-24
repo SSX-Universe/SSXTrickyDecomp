@@ -815,14 +815,14 @@ int addRelationsEvent(const int& track, const int& others, const int& speaker, c
 
 INCLUDE_ASM("sound/speechevents", addRaceResultEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& resultBits,
     const int& choice5)
 {
     BEGIN_SPEECH_EVENT(0x4008007);
     event[1] = position;
     event[2] = beatenRecord;
     event[3] = language;
-    event[4] = record;
+    event[4] = resultBits;
     event[5] = choice5;
     return iSPCH_AddEvent(event);
 }
@@ -842,13 +842,14 @@ int addRepeatWinEvent(const int& choice1, const int& choice2, const int& choice3
 
 INCLUDE_ASM("sound/speechevents", addRaceMedalEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& record, const int& choice5)
+int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
+                      const int& choice5)
 {
     BEGIN_SPEECH_EVENT(0x4008009);
     event[1] = medal;
     event[2] = choice2;
     event[3] = language;
-    event[4] = record;
+    event[4] = resultBits;
     event[5] = choice5;
     return iSPCH_AddEvent(event);
 }
@@ -957,14 +958,14 @@ int addFinalShowdownEvent(const int& choice)
 
 INCLUDE_ASM("sound/speechevents", addShowoffResultEvent__FRCiT0T0T0T0T0);
 #ifdef SKIP_ASM
-int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& record,
+int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
     const int& choice5, const int& choice6)
 {
     BEGIN_SPEECH_EVENT(0x4008013);
     event[1] = medal;
     event[2] = choice2;
     event[3] = language;
-    event[4] = record;
+    event[4] = resultBits;
     event[5] = choice5;
     event[6] = choice6;
     return iSPCH_AddEvent(event);
