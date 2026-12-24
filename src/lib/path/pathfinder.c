@@ -207,7 +207,7 @@ short PATHI_enternode(short current, short target, unsigned char selector)
 INCLUDE_ASM("lib/path/pathfinder", PATHI_routenode);
 #ifdef SKIP_ASM
 // Maps a node through the route list of node index: a list of (from, to) pairs.
-int PATHI_routenode(int index, int value)
+int PATHI_routenode(int index, int node)
 {
     PATHPROJECT* project;
     int list;
@@ -216,23 +216,24 @@ int PATHI_routenode(int index, int value)
     int* pairs;
     int i;
     if (index < 0) {
-        return value;
+        return node;
     }
     project = pfstate;
+    // getNode written out: with the function the code differs.
     list = ((PATHFINDNODE*)((int*)project->Map + project->NodeOffsets[index]))->Route;
     if (!list) {
-        return value;
+        return node;
     }
     start = project->RouteOffsets[list - 1];
     count = project->RouteOffsets[list] - start;
     pairs = (int*)project->Map + start;
     for (i = 0; i < count; i++) {
         int pair = pairs[i];
-        if (value == pair >> 16) {
-            value = pair & 0xFFFF;
+        if (node == pair >> 16) {
+            node = pair & 0xFFFF;
         }
     }
-    return value;
+    return node;
 }
 #endif
 
@@ -864,7 +865,7 @@ int PATH_addmapfile(char* pmap)
 INCLUDE_ASM("lib/path/pathfinder", PATH_createstream);
 #ifdef SKIP_ASM
 // Makes a track of a project that streams the file at path; the track goes at the start of mem. Returns the track's
-// handle, -13 when the track is taken, -18 when the library isn't ready, or the player's error.
+// handle, PATHERR_TRACKEXISTS, PATHERR_NOTREADY, or the player's error.
 int PATH_createstream(int project, int track, char* path, int latency, void* opts, int requests, int maxchunks,
                       char* mem, int size)
 {
@@ -876,48 +877,48 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
     if (PATHI_switchproject(project) >= 0) {
         result = PATHERR_TRACKEXISTS;
         if (pfstate->Tracks[track] == 0) {
-            PATHTRACK* self = (PATHTRACK*)mem;
+            PATHTRACK* newtrack = (PATHTRACK*)mem;
             PathLevel level;
             int used;
             int i;
             unsigned char* c;
 
             mem += sizeof(PATHTRACK);
-            self->Requests = (PATHREQUEST*)mem;
+            newtrack->Requests = (PATHREQUEST*)mem;
             mem += requests * sizeof(PATHREQUEST);
-            used = mem - (char*)self;
+            used = mem - (char*)newtrack;
             mem += 16 - used % 16;
-            size -= mem - (char*)self;
+            size -= mem - (char*)newtrack;
             for (i = 0; i < requests; i++) {
-                self->Requests[i].Request = -1;
-                self->Requests[i].Node = 0;
-                self->Requests[i].Part = 0;
+                newtrack->Requests[i].Request = -1;
+                newtrack->Requests[i].Node = 0;
+                newtrack->Requests[i].Part = 0;
             }
             level.Level = -1;
             level.Flags = 0;
             level.Node = -1;
-            self->Track = track;
-            self->Controller = pfstate->DefaultController;
-            self->Paused = 0;
-            self->Volume = volscale;
-            self->Latency = latency;
-            self->NextNode = 0;
-            self->NumRequests = requests;
-            self->Levels[0] = level;
-            self->Levels[0].Level = 127;
-            self->Levels[1] = level;
-            self->Levels[2] = level;
-            self->Part = 0;
-            self->Unknown07 = 0;
-            self->LoopCount = 0;
-            self->EndTime = 0;
-            self->PartLength = 0;
-            self->StartTime = 0;
-            self->Request = 0;
-            self->NextRequest = 0;
-            self->Event = -1;
-            self->LoopNode = -1;
-            libc__strcpy_newlib_(self->Path, path);
+            newtrack->Track = track;
+            newtrack->Controller = pfstate->DefaultController;
+            newtrack->Paused = 0;
+            newtrack->Volume = volscale;
+            newtrack->Latency = latency;
+            newtrack->NextNode = 0;
+            newtrack->NumRequests = requests;
+            newtrack->Levels[0] = level;
+            newtrack->Levels[0].Level = 127;
+            newtrack->Levels[1] = level;
+            newtrack->Levels[2] = level;
+            newtrack->Part = 0;
+            newtrack->Unknown07 = 0;
+            newtrack->LoopCount = 0;
+            newtrack->EndTime = 0;
+            newtrack->PartLength = 0;
+            newtrack->StartTime = 0;
+            newtrack->Request = 0;
+            newtrack->NextRequest = 0;
+            newtrack->Event = -1;
+            newtrack->LoopNode = -1;
+            libc__strcpy_newlib_(newtrack->Path, path);
             for (c = (unsigned char*)path + libc__strlen(path);
                  c >= (unsigned char*)path; c--) {
                 if (*c == '\\' || *c == '/' || *c == ':') {
@@ -925,23 +926,23 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                 }
             }
             c++;
-            sprintf(self->Name, "%-8s", c);
-            for (c = (unsigned char*)self->Name; *c != 0; c++) {
+            sprintf(newtrack->Name, "%-8s", c);
+            for (c = (unsigned char*)newtrack->Name; *c != 0; c++) {
                 if (*c == '.') {
                     *c = 0;
                 }
             }
-            pfstate->Tracks[track] = self;
+            pfstate->Tracks[track] = newtrack;
             if (PATH_numtracks(PATH_ALLPROJECTS) == 1) {
                 pathxSND_create((int (*)())PATHI_servicetask, PATHI_servicetimer,
                               (void (*)())PATH_shutdown);
             }
-            self->Sound = PATHI_createplayer(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
-            if (self->Sound < 0) {
+            newtrack->Sound = PATHI_createplayer(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
+            if (newtrack->Sound < 0) {
                 pfstate->Tracks[track] = 0;
-                result = self->Sound;
+                result = newtrack->Sound;
             } else {
-                self->Request = -1;
+                newtrack->Request = -1;
                 result = PROJECTBIT(project) + (1 << track);
             }
         }
@@ -966,7 +967,7 @@ int PATH_streammemsize(int count, int priority)
 INCLUDE_ASM("lib/path/pathfinder", PATH_setprojectparms);
 #ifdef SKIP_ASM
 // Sets the service periods of the projects a mask selects.
-void PATH_setprojectparms(unsigned int projects, int first, int second)
+void PATH_setprojectparms(unsigned int projects, int servicestep, int servicestepB)
 {
     int i;
     if (!inited || pflock >= 0) {
@@ -974,8 +975,8 @@ void PATH_setprojectparms(unsigned int projects, int first, int second)
     }
     for (i = 0; i < PATH_MAXPROJECTS; i++) {
         if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
-            pfstate->ServiceStep = first;
-            pfstate->ServiceStepB = second;
+            pfstate->ServiceStep = servicestep;
+            pfstate->ServiceStepB = servicestepB;
         }
     }
     pfstate = 0;
@@ -1010,7 +1011,7 @@ int PATH_getplayer(int trackhandle)
 
 INCLUDE_ASM("lib/path/pathfinder", PATH_status);
 #ifdef SKIP_ASM
-// Fills in what a track is playing. Returns its current request, -8 without a track, or the player's error.
+// Fills in what a track is playing. Returns its current request, PATHERR_NOTRACK, or the player's error.
 int PATH_status(int trackhandle, PATHSTATUS* psps)
 {
     int result = PATHERR_NOTRACK;

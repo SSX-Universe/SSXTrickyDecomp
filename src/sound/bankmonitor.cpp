@@ -168,9 +168,9 @@ void cBankMonitorInstance::SetStream(cStreamInstance* stream, const char* name, 
 
 INCLUDE_ASM("sound/bankmonitor", SetMIDI__20cBankMonitorInstancePci);
 #ifdef SKIP_ASM
-void cBankMonitorInstance::SetMIDI(char* data, int bank)
+void cBankMonitorInstance::SetMIDI(char* midiData, int bank)
 {
-    mRestartData = data;
+    mRestartData = midiData;
     mRestartPatch = bank;
 }
 #endif

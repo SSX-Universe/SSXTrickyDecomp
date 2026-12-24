@@ -189,6 +189,17 @@ void cGSPacket::setTest(int depthTest, int alphaTest, int reference, int context
 }
 #endif
 
+// Descriptive name: the tags in front of the list.
+#define ADD_LIST_TAGS(dmaTag, vifCode) \
+    { \
+        *Next++ = dmaTag; \
+        *Next++ = 0; \
+        *Next++ = 0; \
+        *Next++ = VIF_CODES(0, vifCode); \
+        *Next++ = SCE_GIF_SET_TAG(NumEntries, 1, 0, 0, SCE_GIF_PACKED, 1); \
+        *Next++ = GIF_ADDRESS_DATA; \
+    }
+
 INCLUDE_ASM("render/bxps2ds", closeList__9cGSPacketRPUli);
 #ifdef SKIP_ASM
 void cGSPacket::closeList(unsigned long*& chain, int type)
@@ -197,36 +208,21 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         return;
     }
     switch (type) {
-    case 0:
+    case kGSList_Call:
         Next = gGSPacketCall;
-        *Next++ = DMA_RET(NumEntries + 2);
-        *Next++ = 0;
-        *Next++ = 0;
-        *Next++ = VIF_CODES(0, VIF_DIRECT(NumEntries + 1));
-        *Next++ = SCE_GIF_SET_TAG(NumEntries, 1, 0, 0, SCE_GIF_PACKED, 1);
-        *Next++ = GIF_ADDRESS_DATA;
+        ADD_LIST_TAGS(DMA_RET(NumEntries + 2), VIF_DIRECT(NumEntries + 1));
         *chain++ = DMA_TAG(DMA_CALL(0), gGSPacketCall);
         *chain++ = 0;
         break;
-    case 1:
+    case kGSList_Direct:
         chain = Next;
         Next = Start;
-        *Next++ = DMA_CNT(NumEntries + 2);
-        *Next++ = 0;
-        *Next++ = 0;
-        *Next++ = VIF_CODES(0, VIF_DIRECT(NumEntries + 1));
-        *Next++ = SCE_GIF_SET_TAG(NumEntries, 1, 0, 0, SCE_GIF_PACKED, 1);
-        *Next++ = GIF_ADDRESS_DATA;
+        ADD_LIST_TAGS(DMA_CNT(NumEntries + 2), VIF_DIRECT(NumEntries + 1));
         break;
-    case 2:
+    case kGSList_Unpack:
         chain = Next;
         Next = Start;
-        *Next++ = DMA_CNT(NumEntries + 2);
-        *Next++ = 0;
-        *Next++ = 0;
-        *Next++ = VIF_CODES(0, VIF_UNPACK(NumEntries + 1, 0x3F2));
-        *Next++ = SCE_GIF_SET_TAG(NumEntries, 1, 0, 0, SCE_GIF_PACKED, 1);
-        *Next++ = GIF_ADDRESS_DATA;
+        ADD_LIST_TAGS(DMA_CNT(NumEntries + 2), VIF_UNPACK(NumEntries + 1, 0x3F2));
         break;
     }
 }

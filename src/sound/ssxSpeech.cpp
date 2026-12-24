@@ -54,35 +54,35 @@ enum tRemarkKind {
 
 // Descriptive name: The chance out of 1024 of each kind of line, for each of ten levels of talkativeness.
 static const int kLineChances[NUM_REMARKS][10] = {
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0, 0, 0xFF, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0, 0, 0, 0xFF, 0xFF, 0x200, 0x200, 0x200, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x200, 0x200, 0x200, 0, 0, 0, 0, 0 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
-    { 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400, 0x400 },
+    { 1024, 1024, 1024, 1024, 1024, 0, 0, 0, 0, 0 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 0, 0 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 512, 512, 512, 0, 0, 0, 0, 0 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 0, 0, 255, 255, 255, 512, 512, 512, 1024, 1024 },
+    { 1024, 1024, 512, 512, 512, 0, 0, 0, 0, 0 },
+    { 1024, 1024, 512, 512, 512, 0, 0, 0, 0, 0 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 0, 0, 0, 255, 255, 512, 512, 512, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 512, 512, 512, 0, 0, 0, 0, 0 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
+    { 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024 },
 };
 
 // Descriptive name: The points a trick needs for each kind of remark.
 static const int kTrickRemarkPoints[3] = {
-    0, 0xFA0, 0x2710,
+    0, 4000, 10000,
 };
 #endif
 
@@ -566,7 +566,7 @@ int GetResultBits(cBXAudio* audio, int id)
     tRaceResults* results = &gGameData.Results;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].SlotId == id) {
-            tRiderResult* rider = &results->Records[i];
+            tRiderResult* record = &results->Records[i];
             int quick = 0;
             int slow = 0;
             int resets = 0;
@@ -582,22 +582,22 @@ int GetResultBits(cBXAudio* audio, int id)
             COURSE_LIMITS(roster, kVenueBigAirDome, quick, 7715, slow, 23145, resets, 1, wipeouts, 2)
             COURSE_LIMITS(roster, kVenueMerquryCity, quick, 32000, slow, 96000, resets, 5, wipeouts, 10)
             COURSE_LIMITS(roster, kVenueUntracked, quick, 7715, slow, 23145, resets, 1, wipeouts, 2)
-            if (rider->SumTick <= quick) {
+            if (record->SumTick <= quick) {
                 result |= kSpeechResult_Quick;
             }
-            if (rider->SumTick >= slow) {
+            if (record->SumTick >= slow) {
                 result |= kSpeechResult_Slow;
             }
-            if (rider->NumResets >= resets) {
+            if (record->NumResets >= resets) {
                 result |= kSpeechResult_ManyResets;
             }
-            if (rider->NumWipeouts >= wipeouts) {
+            if (record->NumWipeouts >= wipeouts) {
                 result |= kSpeechResult_ManyWipeouts;
             }
-            if (rider->NumFrags == 0) {
+            if (record->NumFrags == 0) {
                 result |= kSpeechResult_NoKnockdowns;
             }
-            if (rider->NumFrags >= 2) {
+            if (record->NumFrags >= 2) {
                 result |= kSpeechResult_Knockdowns;
             }
             if (result == 0) {
@@ -664,8 +664,8 @@ int SayRaceResult(cBXAudio* audio)
     }
     beatenRecord |= 4;
     const int language = GetSpeechLanguageMask(audio);
-    const int record = GetResultBits(audio, id);
-    addRaceResultEvent(position, beatenRecord, language, record, 1);
+    const int resultBits = GetResultBits(audio, id);
+    addRaceResultEvent(position, beatenRecord, language, resultBits, 1);
     if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final) {
         int medal = 0;
         switch (place) {
@@ -682,7 +682,7 @@ int SayRaceResult(cBXAudio* audio)
             medal = kSpeechMedal_None;
             break;
         }
-        addRaceMedalEvent(medal, 2, language, record, 1);
+        addRaceMedalEvent(medal, 2, language, resultBits, 1);
     }
     audio->SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     audio->LinesSaid |= LINE_SAID_RESULT;
@@ -723,9 +723,9 @@ int SayShowoffResult(cBXAudio* audio)
         break;
     }
     const int language = GetSpeechLanguageMask(audio);
-    int record = GetResultBits(audio, id) & kSpeechResult_Showoff;
+    int resultBits = GetResultBits(audio, id) & kSpeechResult_Showoff;
     audio->ClearAndPurge(SPEECH_NARRATOR);
-    addShowoffResultEvent(medal, 3, language, record, 0x11, 1);
+    addShowoffResultEvent(medal, 3, language, resultBits, 0x11, 1);
     audio->SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     audio->LinesSaid |= LINE_SAID_RESULT;
     return 1;
@@ -745,11 +745,11 @@ void cBXAudio::SayResultsScreen()
         addSilenceEvent(2);
         SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     }
-    cGameData* table = &gGameData;
+    cGameData* gameData = &gGameData;
     const int language = GetSpeechLanguageMask(this);
     int kind = 2;
-    tRaceRoster* roster = table->getRoster();
-    tRaceResults* results = &table->Results;
+    tRaceRoster* roster = gameData->getRoster();
+    tRaceResults* results = &gameData->Results;
     if (roster->Mode == kGameModeCircuitRace) {
         int id = -1;
         int qualified = 0;
@@ -793,12 +793,12 @@ void cBXAudio::SayResultsScreen()
             if (heat == kHeat_Final) {
                 count = gGameData.Roster.Count;
             }
-            int most = 2;
+            int mostPoints = 2;
             for (int i = 0; i < count; i++) {
                 int entry = results->Order[i];
-                int value = results->Records[entry].AttackPoints[player];
-                if (value >= most) {
-                    most = value;
+                int points = results->Records[entry].AttackPoints[player];
+                if (points >= mostPoints) {
+                    mostPoints = points;
                     best = GetSpeakerBit(gGameData.Roster.Entries[entry].Rider);
                 }
             }
@@ -2372,7 +2372,7 @@ void cBXAudio::SayBigJump(cBoarder* rider, int isNaturalAir)
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, REMARK_BIG_JUMP) &&
-        !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
+        !(rider->Velocity.Vector.Z < 30.0f * 44.704f) && // 30 mph in cm/s
         rider == GetFocusRider(-1)) {
         addBigJumpEvent(isNaturalAir == 1 ? 2 : 1);
     }
@@ -2399,35 +2399,35 @@ INCLUDE_ASM("sound/ssxSpeech", SetRankingBits__FPiii);
 // Descriptive name: sets the bits for a change from the ranking previous to current.
 void SetRankingBits(int* mask, int previous, int current)
 {
-    previous++;
+    previous++; // counts from 1 from here on, current from 0
     switch (current) {
     case 0:
-        *mask = 1;
+        *mask = kSpeechRanking_First;
         if (previous == 6) {
-            *mask = 0x101;
+            *mask = kSpeechRanking_LastToFirst | kSpeechRanking_First;
         }
-        *mask |= 0x400000;
+        *mask |= kSpeechRanking_TopThree;
         break;
     case 1:
-        *mask = 2;
+        *mask = kSpeechRanking_Second;
         if (previous == 1) {
-            *mask = 0x22;
+            *mask = kSpeechRanking_FirstToSecond | kSpeechRanking_Second;
         }
-        *mask |= 0x400000;
+        *mask |= kSpeechRanking_TopThree;
         break;
     case 2:
-        *mask = 0x400004;
+        *mask = kSpeechRanking_TopThree | kSpeechRanking_Third;
         break;
     case 3:
-        *mask = 8;
+        *mask = kSpeechRanking_Fourth;
         break;
     case 4:
-        *mask = 0x2000;
+        *mask = kSpeechRanking_Fifth;
         break;
     case 5:
-        *mask = 0x4010;
+        *mask = kSpeechRanking_Last;
         if (previous == 1) {
-            *mask = 0x4090;
+            *mask = kSpeechRanking_Last | kSpeechRanking_FirstToLast;
         }
         break;
     default:
@@ -2439,27 +2439,27 @@ void SetRankingBits(int* mask, int previous, int current)
 
 INCLUDE_ASM("sound/ssxSpeech", GetRankSpeechParm__FP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: the speech parameter for a rider's rank.
+// Descriptive name: the speech bits for a rider's rank (0 to 9): one of 1, 2 and 4, and 8 for every rank.
 int GetRankSpeechParm(cBoarder* rider)
 {
-    int size;
+    int rankBits;
     if (rider->Entry->Rank >= 5) {
-        size = 9;
+        rankBits = 8 | 1;
     } else if (rider->Entry->Rank >= 2) {
-        size = 0xA;
+        rankBits = 8 | 2;
     } else {
-        size = 0xC;
+        rankBits = 8 | 4;
     }
-    return size;
+    return rankBits;
 }
 #endif
 
 INCLUDE_ASM("sound/ssxSpeech", SayRankingChange__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
 // Descriptive name: queues the line, a step of its own as in the original.
-static inline int sayRankingEvent(const int& player, const int& ranking, const int& size)
+static inline int sayRankingEvent(const int& player, const int& ranking, const int& rank)
 {
-    return addRankingEvent(player, ranking, size);
+    return addRankingEvent(player, ranking, rank);
 }
 
 void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
@@ -2662,29 +2662,29 @@ int GetRiderSpeakerBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
     case RIDER_EDDIE:
-        return 0x40;
+        return kSpeechCharacter_Eddie;
     case RIDER_KAORI:
-        return 0x10;
+        return kSpeechCharacter_Kaori;
     case RIDER_LUTHER:
-        return 0x20;
+        return kSpeechCharacter_Luther;
     case RIDER_MAC:
-        return 1;
+        return kSpeechCharacter_Mac;
     case RIDER_MOBY:
-        return 2;
+        return kSpeechCharacter_Moby;
     case RIDER_ZOE:
-        return 8;
+        return kSpeechCharacter_Zoe;
     case RIDER_JP:
-        return 0x400;
+        return kSpeechCharacter_JP;
     case RIDER_ELISE:
-        return 4;
+        return kSpeechCharacter_Elise;
     case RIDER_PSYMON:
-        return 0x100;
+        return kSpeechCharacter_Psymon;
     case RIDER_SEEIAH:
-        return 0x800;
+        return kSpeechCharacter_Seeiah;
     case RIDER_BRODI:
-        return 0x80;
+        return kSpeechCharacter_Brodi;
     case RIDER_MARISOL:
-        return 0x200;
+        return kSpeechCharacter_Marisol;
     default:
         return 0;
     }
@@ -2698,29 +2698,29 @@ int GetRiderSubjectBit(cBoarder* rider)
 {
     switch (rider->Entry->Speaker) {
     case RIDER_EDDIE:
-        return 0x40;
+        return kSpeechCharacter_Eddie;
     case RIDER_KAORI:
-        return 0x10;
+        return kSpeechCharacter_Kaori;
     case RIDER_LUTHER:
-        return 0x20;
+        return kSpeechCharacter_Luther;
     case RIDER_MAC:
-        return 1;
+        return kSpeechCharacter_Mac;
     case RIDER_MOBY:
-        return 2;
+        return kSpeechCharacter_Moby;
     case RIDER_ZOE:
-        return 8;
+        return kSpeechCharacter_Zoe;
     case RIDER_JP:
-        return 0x400;
+        return kSpeechCharacter_JP;
     case RIDER_ELISE:
-        return 4;
+        return kSpeechCharacter_Elise;
     case RIDER_PSYMON:
-        return 0x100;
+        return kSpeechCharacter_Psymon;
     case RIDER_SEEIAH:
-        return 0x800;
+        return kSpeechCharacter_Seeiah;
     case RIDER_BRODI:
-        return 0x80;
+        return kSpeechCharacter_Brodi;
     case RIDER_MARISOL:
-        return 0x200;
+        return kSpeechCharacter_Marisol;
     default:
         return 0;
     }
@@ -2770,8 +2770,9 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                 float cosine;
                 fSinCos(opponent->PathHeading, &sine, &cosine);
                 t3Vector direction(cosine, sine, 0.0f);
-                float speed = Dot(direction, rider->Velocity) - Dot(direction, opponent->Velocity);
-                if (speed > 15.0f * 44.704f && speed < 40.0f * 44.704f) {
+                float closingSpeed = Dot(direction, rider->Velocity) - Dot(direction, opponent->Velocity);
+                // Only if they pass each other neither too slowly nor too fast: by 15 to 40 mph, in cm/s.
+                if (closingSpeed > 15.0f * 44.704f && closingSpeed < 40.0f * 44.704f) {
                     if (riderFirst) {
                         int angry = IsAngryAt(this, rider, opponent);
                         int speaker = GetRiderSpeakerBit(rider);

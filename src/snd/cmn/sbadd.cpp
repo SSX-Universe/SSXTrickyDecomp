@@ -14,12 +14,12 @@
 INCLUDE_ASM("snd/cmn/sbadd", SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi);
 #ifdef SKIP_ASM
 // Hands each of a patch's user data blocks, last first, to every user-data client.
-void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event)
+void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int type)
 {
     while (patch->numuserdata > 0) {
         SNDUSERDATACBINFO info;
         patch->numuserdata--;
-        info.type = event;
+        info.type = type;
         info.pdata = patch->puserdata[patch->numuserdata];
         info.size = patch->userdatasize[patch->numuserdata];
         for (int i = 0; i < sndgs.numuserdataclients; i++) {
@@ -34,9 +34,9 @@ INCLUDE_ASM("snd/cmn/sbadd", SNDbankadd);
 // Adds a bank: takes a free banklist entry, copies the bank's IOP part and then its SPU part into newly allocated
 // memory 4 KB at a time, and sets up each patch for both. Returns 7, or 8 when the bank has neither part,
 // or SNDERR_NOMEMORY.
-int SNDbankadd(int* handle, void* data)
+int SNDbankadd(int* handle, void* bankfile)
 {
-    BANKVER5* header = static_cast<BANKVER5*>(data);
+    BANKVER5* header = static_cast<BANKVER5*>(bankfile);
     BANKLIST* bank;
     int iopcpusize = 0;
     int i; // the byte offset in the copy loops, then the patch index
@@ -65,7 +65,7 @@ int SNDbankadd(int* handle, void* data)
             if (size > LOADSIZE) {
                 size = LOADSIZE;
             }
-            transfer = SNDPLATFORM_download(RENDERMODE_IOPCPU, static_cast<char*>(data) + header->hdrsize + i,
+            transfer = SNDPLATFORM_download(RENDERMODE_IOPCPU, static_cast<char*>(bankfile) + header->hdrsize + i,
                                             bank->piopcpumem + i, size);
             while (SNDPLATFORM_downloadcomplete(transfer) == 0) {
             }
@@ -93,7 +93,7 @@ int SNDbankadd(int* handle, void* data)
             if (size > LOADSIZE) {
                 size = LOADSIZE;
             }
-            transfer = SNDPLATFORM_download(RENDERMODE_SPU, static_cast<char*>(data) + header->hdrsize + iopcpusize + i,
+            transfer = SNDPLATFORM_download(RENDERMODE_SPU, static_cast<char*>(bankfile) + header->hdrsize + iopcpusize + i,
                                             bank->pspumem + i, size);
             while (SNDPLATFORM_downloadcomplete(transfer) == 0) {
             }

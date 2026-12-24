@@ -86,9 +86,9 @@ enum tResultsOption {
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
     // Descriptive name: fills in the line.
-    void Set(int value, const unsigned short* text)
+    void Set(int id, const unsigned short* text)
     {
-        Id = value;
+        Id = id;
         Text = text;
     }
 
@@ -144,7 +144,7 @@ public:
     // Descriptive name: Returns the x position of a column.
     float getColumnX(int index) const { return gResultsColumnPositions[index]; }
     // Descriptive name: Sets the x position of a column.
-    void setColumnX(int index, float value) { gResultsColumnPositions[index] = value; }
+    void setColumnX(int index, float x) { gResultsColumnPositions[index] = x; }
     // Descriptive name: Returns the distance from a column to the next one.
     float getColumnWidth(int index) const
     {
@@ -158,7 +158,7 @@ public:
     // Descriptive name: Returns the alignment of a column.
     tResultsAlign getColumnAlign(int index) const { return gResultsColumnAlign[index]; }
     // Descriptive name: Sets the alignment of a column.
-    void setColumnAlign(int index, tResultsAlign value) { gResultsColumnAlign[index] = value; }
+    void setColumnAlign(int index, tResultsAlign align) { gResultsColumnAlign[index] = align; }
     // Descriptive name: Returns the title of the results screen.
     const unsigned short* getTitle() const { return gResultsTitle; }
     // Descriptive name: Returns the title of the results screen.
@@ -176,43 +176,43 @@ public:
     // Descriptive name: Sets the header text of a column.
     void setColumnHeader(int index, const unsigned short* text) { copyText(gResultsHeadings[index], text); }
     // Descriptive name: Returns the text of a cell of the results table.
-    const unsigned short* getColumnText(int group, int index) const { return gResultsText[group][index]; }
+    const unsigned short* getColumnText(int column, int row) const { return gResultsText[column][row]; }
     // Descriptive name: Returns the text of a cell of the results table.
-    unsigned short* getColumnText(int group, int index) { return gResultsText[group][index]; }
+    unsigned short* getColumnText(int column, int row) { return gResultsText[column][row]; }
     // Descriptive name: Copies a text into a cell of the results table.
-    void setColumnText(int group, int index, const char* text) { widenText(gResultsText[group][index], text); }
+    void setColumnText(int column, int row, const char* text) { widenText(gResultsText[column][row], text); }
     // Descriptive name: Copies a text into a cell of the results table.
-    void setColumnText(int group, int index, const unsigned short* text)
+    void setColumnText(int column, int row, const unsigned short* text)
     {
-        copyText(gResultsText[group][index], text);
+        copyText(gResultsText[column][row], text);
     }
     // These four format a number into a text of the table.
 #ifdef SKIP_ASM
     // Descriptive name: Writes a number into a cell of the results table.
-    void setColumnText(int group, int index, int value)
+    void setColumnText(int column, int row, int value)
     {
-        usprintf(gResultsText[group][index], "%d", value);
+        usprintf(gResultsText[column][row], "%d", value);
     }
     // Descriptive name: Writes a number and a suffix into a cell of the results table.
-    void setColumnText(int group, int index, int value, const char* suffix)
+    void setColumnText(int column, int row, int value, const char* suffix)
     {
-        usprintf(gResultsText[group][index], "%d%s", value, suffix);
+        usprintf(gResultsText[column][row], "%d%s", value, suffix);
     }
     // Descriptive name: Writes a number into a cell of the results table.
-    void setColumnText(int group, int index, float value)
+    void setColumnText(int column, int row, float value)
     {
-        usprintf(gResultsText[group][index], "%f", value);
+        usprintf(gResultsText[column][row], "%f", value);
     }
     // Descriptive name: Writes a number and a suffix into a cell of the results table.
-    void setColumnText(int group, int index, const char* suffix, float value)
+    void setColumnText(int column, int row, const char* suffix, float value)
     {
-        usprintf(gResultsText[group][index], "%f%s", value, suffix);
+        usprintf(gResultsText[column][row], "%f%s", value, suffix);
     }
 #else
-    void setColumnText(int group, int index, int value);
-    void setColumnText(int group, int index, int value, const char* suffix);
-    void setColumnText(int group, int index, float value);
-    void setColumnText(int group, int index, const char* suffix, float value);
+    void setColumnText(int column, int row, int value);
+    void setColumnText(int column, int row, int value, const char* suffix);
+    void setColumnText(int column, int row, float value);
+    void setColumnText(int column, int row, const char* suffix, float value);
 #endif
 };
 
@@ -238,9 +238,9 @@ public:
     // Descriptive name: called when a write failed; the replay overlay frees its buffers.
     virtual void callbackWriteFailed() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Draws the overlay's front layer.
@@ -301,7 +301,7 @@ public:
     cViewHiScoresOverlay();
     virtual ~cViewHiScoresOverlay() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Updates the overlay each frame.
@@ -323,9 +323,9 @@ public:
     cHiScoreRecordOverlay();
     virtual ~cHiScoreRecordOverlay() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Draws the overlay's front layer.
@@ -366,9 +366,9 @@ public:
     // Descriptive name: Returns the overlay itself if it's the next race overlay, else 0.
     virtual cNextRaceOverlay* getNextRaceOverlay() { return this; }
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Draws the overlay's front layer.
@@ -412,9 +412,9 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's front layer.
     virtual void renderFront();
 };
@@ -425,9 +425,9 @@ public:
     cUnlockedOverlay();
     virtual ~cUnlockedOverlay() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack();
     // Descriptive name: Draws the overlay's front layer.

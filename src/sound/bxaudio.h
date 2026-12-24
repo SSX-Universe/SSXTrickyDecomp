@@ -229,7 +229,7 @@ public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
     ~cBXAudio();
     // Descriptive name: sets the flag without which PlayScriptEvent does nothing.
-    void EnableScriptEvents(int value) { ScriptEventsOn = value; }
+    void EnableScriptEvents(int on) { ScriptEventsOn = on; }
     // Slot 1 of cSoundSys, kept in the primary vtable: sets the mode, remembers it when it was applied.
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual unsigned int SndRand() { return BXrand(); }
@@ -380,7 +380,7 @@ public:
     int getArcadeSFXSetting() { return mArcadeSFX; }
     int GetAudioMode() { return mAudioMode; }
     int GetAudioUpdateState() { return mAudioUpdateState; }
-    void SetRailSurface(int value) { RailSurface = static_cast<tRailSurface>(value); }
+    void SetRailSurface(int surface) { RailSurface = static_cast<tRailSurface>(surface); }
     // Descriptive name: lets the next trick's name be said.
     void allowTrickSpeech()
     {
@@ -388,13 +388,13 @@ public:
         TrickSpeechAccepted = 1;
     }
     // Descriptive name: sets the course's section whose music plays.
-    void setMusicSection(int value)
+    void setMusicSection(int section)
     {
-        MusicSection = value;
-        PhraseSection = value;
+        MusicSection = section;
+        PhraseSection = section;
     }
     // Descriptive name: sets the section whose inner part was reached.
-    void setMusicInnerSection(int value) { MusicInnerSection = value; }
+    void setMusicInnerSection(int section) { MusicInnerSection = section; }
     // Descriptive name: the course's section whose music plays.
     int getMusicSection() { return MusicSection; }
     // Descriptive name: turns the arcade sounds on or off (SSX 3's name).
@@ -545,7 +545,7 @@ public:
     // Descriptive name: has the announcer comment the start of a shortcut, path event 19 (0) or 20 (1).
     void SayShortcutStart(cBoarder* rider, int shortcut);
     // Descriptive name: has the announcer comment a shortcut that is done, path event 21.
-    void SayShortcutComplete(cBoarder* rider, int value);
+    void SayShortcutComplete(cBoarder* rider, int);
     // Called by the in-game overlays with the sound system object.
     // Descriptive name: Plays the menu's select sound.
     void PlayMenuSelect();
@@ -635,7 +635,7 @@ public:
     /* 0x38CC */ float mDuckStep;
     /* 0x38D0 */ float mDuckFinalValue;
     /* 0x38D4 */ float mDuckCurValue;
-    /* 0x38D8 */ void* Unknown38D8; // freed by StopAmbience
+    /* 0x38D8 */ void* AmbienceMem; // descriptive name; StopAmbience frees it, but nothing allocates it
     /* 0x38DC */ int NumBankNames;
     /* 0x38E0 */ char BankNames[MAX_AMBIENCE_BANKS][BANK_NAME_SIZE]; // the ambience banks' files
     /* 0x6AE0 */ int BankLoaded[MAX_AMBIENCE_BANKS]; // which of BankNames is in bank 6

@@ -62,7 +62,7 @@ void cFE3DGroup::destroyListNode()
 
 INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 #ifdef SKIP_ASM
-void cFE3DGroup::render(int value)
+void cFE3DGroup::render(int parentMatrix)
 {
     if (Visible) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -70,7 +70,7 @@ void cFE3DGroup::render(int value)
         graphics->SetDrawLayer(saved + DrawLayer);
         cFE3DMatrix matrix;
         static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
-        copyMatrix(&matrix, reinterpret_cast<const t4Matrix*>(value));
+        copyMatrix(&matrix, reinterpret_cast<const t4Matrix*>(parentMatrix));
         cListFE3DRenderOp op;
         op.Matrix = reinterpret_cast<int>(&matrix);
         List.traverseFlat(&op);

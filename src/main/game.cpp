@@ -83,6 +83,8 @@ static const tBlockPoolDesc blockPools[12] = {
     {192, 1024}, {60, 1408}, {40, 2048}, {1, 4096}, {1, 8192}, {1, 16384},
 };
 
+static const float kUpdatesPerSecond = 60.0f; // descriptive name
+
 // Descriptive name: a letter in upper case.
 static inline char upperCase(char c)
 {
@@ -119,6 +121,7 @@ void cGame::Init()
     AIWorld = new ("AIWorld", MEMF_ZERO) cAIWorld(kBucket_Effects);
     AI = new ("AI", MEMF_ZERO) cAI(kBucket_AI);
     PreAI = new ("PREAI", MEMF_ZERO) cPreAI(kBucket_PreAI);
+    // The lessons have no replay.
     int humans = 0;
     int count = gameData->Roster.Count;
     for (int i = 0; i < count; i++) {
@@ -151,6 +154,7 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(128, 64);
     PostAI = new ("PostAI", 0) cPostAI(kBucket_PostAI);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(kBucket_Effects);
+    // It only snows with one player and at most two riders, and never in a practice or circuit race.
     if (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModeCircuitRace ||
         AI->NumberOfPlayersAllocated >= 2 || AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
@@ -160,8 +164,8 @@ void cGame::Init()
     cSnowFallMan* snow = new ("SnowFallMan", 0) cSnowFallMan(kBucket_Effects);
     SnowDensity = frand(0.0f, 1.0f) * 0.15f + 0.05f;
     snow->setDensity(SnowDensity);
-    float slow = 5.0f + frand(0.0f, 1.0f);
-    snow->setRange(slow, 7.0f - frand(0.0f, 1.0f));
+    float rangeFirst = 5.0f + frand(0.0f, 1.0f);
+    snow->setRange(rangeFirst, 7.0f - frand(0.0f, 1.0f));
     cAppMan::TheAppMan->LoadStep = 5;
     cAppMan::TheAppMan->TitleFont->loadFont("data/fonts/title.sfn", 0);
     cAppMan::TheAppMan->TitleFont->ScaleY = 1.3f;
@@ -176,6 +180,7 @@ void cGame::Init()
     loadCourse(&gCourseData, CourseIndex);
     checkAllClasses();
     cAppMan::TheAppMan->LoadStep = 7;
+    // The songs of the course are kept under its name in capitals.
     char name[64];
     libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->ModelNames, CourseIndex));
     for (int i = 0; name[i]; i++) {
@@ -341,16 +346,16 @@ bool cGame::isFocusRider(int id)
         }
         return false;
     }
-    int best = 0;
+    int leader = 0;
     int bestRanking = 30000;
     for (int i = 0; i < NumViews; i++) {
         cBoarder* rider = getView(i)->Boarder;
         if (rider->RaceRanking < bestRanking) {
-            best = rider->AIIndex;
+            leader = rider->AIIndex;
             bestRanking = rider->RaceRanking;
         }
     }
-    return id == best;
+    return id == leader;
 }
 #endif
 
@@ -404,12 +409,14 @@ void cGame::updateViews()
 {
     for (int i = 0; i < NumViews; i++) {
         const tCamShot* shot = Views[i].Camera->getSharedShot();
+        // Where the camera looks: along -Y, turned by the pitch and the yaw.
         t3Vector forward(0.0f, -1.0f, 0.0f);
         t3Matrix rotation = t3Matrix::Identity;
         rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Yaw - EA::Math::kPi / 2.0f);
         rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot->Pitch);
         forward = rotation * forward;
 
+        // Up, with the roll, and made square to that. The two give the direction to the right.
         t3Vector up(0.0f, 0.0f, 1.0f);
         rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), shot->Roll);
         up = rotation * up;
@@ -418,6 +425,7 @@ void cGame::updateViews()
         t3Vector right;
         right = forward % up;
 
+        // The matrix into the camera's space: moves the camera to the origin and turns the axes.
         t3Vector position = shot->Position;
         t4Matrix basis;
         setMatrix(basis, right.Vector.X, up.Vector.X, forward.Vector.X, 0.0f, right.Vector.Y, up.Vector.Y,
@@ -462,7 +470,7 @@ void cGame::createViews()
         addPlayerCamera(CamControl, Views[i].Camera);
         if (i < AI->NumberOfPlayersAllocated) {
             // The views go to the players in the order of their slots.
-            int lowest = 4;
+            int lowest = kNumPlayerSlots;
             cBoarder* rider;
             for (int j = 0; j < AI->NumberOfPlayersAllocated; j++) {
                 int slot = gGameData.findSlot(AI->Players[j]->Entry->SlotId);
@@ -549,20 +557,20 @@ int cGame::getLeader()
 {
     int leader = -1;
     if (gGameData.Roster.Mode == kGameModeCircuitShowoff || gGameData.Roster.Mode == kGameModePracticeShowoff) {
-        float best = 0.0f;
+        float bestScore = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float score = getView(i)->Boarder->RiderMetrix.Totals.TotalPoints;
-            if (best < score || leader == -1) {
-                best = score;
+            if (bestScore < score || leader == -1) {
+                bestScore = score;
                 leader = i;
             }
         }
     } else {
-        float best = 0.0f;
+        float bestTime = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float time = getView(i)->Boarder->FinishTime;
-            if (time < best || leader == -1) {
-                best = time;
+            if (time < bestTime || leader == -1) {
+                bestTime = time;
                 leader = i;
             }
         }
@@ -691,6 +699,7 @@ void cGame::update()
         if (HasStartedNextLoad) {
             return;
         }
+        // The race is over: starts the loading screen for what comes next, once.
         cGameData* gameData = &gGameData;
         if (gameData->hasVideo()) {
             gameData->HasVideo = 0;
@@ -736,10 +745,11 @@ int cGame::render()
     if (!IsLeaving) {
         cAppMan::TheAppMan->TransitionMan->renderFade();
         renderGame(this);
-        gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / 60.0f);
+        gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / kUpdatesPerSecond);
         gWorldTriggerManager->Update();
         UpdatesSinceAudio = 0;
     } else {
+        // The race is being left: a black screen until the loading screen is there.
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1000.0f);
@@ -752,7 +762,7 @@ int cGame::render()
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
         gShapeRenderer.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
-        gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / 60.0f);
+        gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / kUpdatesPerSecond);
         UpdatesSinceAudio = 0;
     }
     return 1;
@@ -835,20 +845,21 @@ void cGame::updateGame()
     if (gMenuSystem.isActive()) {
         gMenuSystem.input();
     } else if (canPause()) {
-        bool found = false;
+        // Opens the pause menu, or that of the replay, when a player presses start or their pad is pulled out.
+        bool isUnplugged = false;
         int pad = 0;
         if (!Replay || !Replay->Loaded) {
             for (int i = 0; i < AI->NumberOfPlayersAllocated; i++) {
                 if (!AI->Players[i]->Input->Pad->isConnected()) {
                     pad = AI->Players[i]->Entry->SlotId;
-                    found = true;
+                    isUnplugged = true;
                     break;
                 }
             }
         }
-        if (found || (cAppMan::TheAppMan->Pads->findKey(&pad) == KEY_ENTER && AI->isPadInUse(pad))) {
+        if (isUnplugged || (cAppMan::TheAppMan->Pads->findKey(&pad) == KEY_ENTER && AI->isPadInUse(pad))) {
             if (cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->Flags) {
-                if (!found || (cAppMan::TheAppMan->Pads->findKey(&pad) == KEY_ENTER && AI->isPadInUse(pad))) {
+                if (!isUnplugged || (cAppMan::TheAppMan->Pads->findKey(&pad) == KEY_ENTER && AI->isPadInUse(pad))) {
                     cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->openMenu(pad);
                 }
             } else {

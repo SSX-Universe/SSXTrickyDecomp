@@ -21,7 +21,7 @@ int PATH_addmapfile(char* pmap);
 int PATH_createstream(int project, int track, char* path, int latency, void* opts, int requests, int maxchunks,
                       char* mem, int size);
 int PATH_streammemsize(int count, int priority);
-void PATH_setprojectparms(unsigned int projects, int first, int second);
+void PATH_setprojectparms(unsigned int projects, int servicestep, int servicestepB);
 int PATH_latency(int trackhandle, int latency);
 int PATH_getplayer(int trackhandle);
 int PATH_status(int trackhandle, PATHSTATUS* psps);

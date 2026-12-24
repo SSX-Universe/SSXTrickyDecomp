@@ -55,17 +55,17 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
 {
     Unload();
     SharedUnload();
-    char* data = 0;
+    char* bankData = 0;
     switch (mAllocLocation) {
     case keSoundMemLocation_Dynamic:
-        data = static_cast<char*>(FILE_loadz(pFilename, memflags));
-        if (!data) {
+        bankData = static_cast<char*>(FILE_loadz(pFilename, memflags));
+        if (!bankData) {
             return;
         }
         break;
     case keSoundMemLocation_Sound:
-        data = static_cast<char*>(FILE_loadz(pFilename, MEMF_FROMTOP));
-        if (!data) {
+        bankData = static_cast<char*>(FILE_loadz(pFilename, MEMF_FROMTOP));
+        if (!bankData) {
             return;
         }
         break;
@@ -73,20 +73,20 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         if (!FILE_loadatz(pFilename, mpMainMemData, mMainMemDataSize)) {
             return;
         }
-        data = mpMainMemData;
+        bankData = mpMainMemData;
         break;
     }
     if (mAllocLocation == keSoundMemLocation_Sound) {
         gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
-    switch (SNDbankadd(&mBankHandle, data)) {
+    switch (SNDbankadd(&mBankHandle, bankData)) {
     case SNDBANKADD_KEEPHEADER: {
         int size = SNDbankheadersize(mBankHandle);
         if (mAllocLocation == keSoundMemLocation_Sound) {
             SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {
-            mpMainMemData = data;
-            _MEM_resize(data, size);
+            mpMainMemData = bankData;
+            _MEM_resize(bankData, size);
             mMainMemDataSize = size;
         }
         mBankStatus = USED;
@@ -94,14 +94,14 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     }
     case SNDBANKADD_KEEPALL:
         if (mAllocLocation == keSoundMemLocation_Dynamic) {
-            mpMainMemData = data;
-            mMainMemDataSize = MEM_size(data);
+            mpMainMemData = bankData;
+            mMainMemDataSize = MEM_size(bankData);
         }
         mBankStatus = USED;
         break;
     default:
         if (mAllocLocation != keSoundMemLocation_Main) {
-            REAL__MEM_free(data);
+            REAL__MEM_free(bankData);
         }
         mBankStatus = EMPTY;
         break;

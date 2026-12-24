@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/menudrawing.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -35,7 +36,7 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
     Pictures[kDialogPicture_BottomLeft] = kFEPicture_TopDialogBottomLeft;
     Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
-    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    EdgeColour = COLOUR_WHITE;
     Colour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
 }
 #endif
@@ -112,7 +113,7 @@ void cFE3DDialog::placeInMiddle(float height)
     Pictures[kDialogPicture_BottomLeft] = kFEPicture_DialogBottomLeft;
     Pictures[kDialogPicture_BottomRight] = kFEPicture_DialogBottomRight;
     setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
-    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    EdgeColour = COLOUR_WHITE;
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, (480.0f - height) * 0.5f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, Pictures[kDialogPicture_BottomLeft]))->Height;
@@ -129,7 +130,7 @@ void cFE3DDialog::placeAtTop(float height)
     Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
     setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
-    EdgeColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    EdgeColour = COLOUR_WHITE;
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
@@ -138,13 +139,13 @@ void cFE3DDialog::placeAtTop(float height)
 
 INCLUDE_ASM("fe/fe3ddialog", render__11cFE3DDialogi);
 #ifdef SKIP_ASM
-void cFE3DDialog::render(int value)
+void cFE3DDialog::render(int matrix)
 {
     if (Visible) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + 1);
-        cFE3DWGroup::render(value);
+        cFE3DWGroup::render(matrix);
         graphics->SetDrawLayer(saved);
     }
 }

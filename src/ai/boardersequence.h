@@ -84,14 +84,14 @@ public:
     void setFrame(int index, float frame) { Frames[index] = frame < 0.0f ? 0.0f : frame; }
     // Goes to a part of the animation from 0 to 1.
     // Descriptive name: moves an animation to a part of its length, from 0 to 1.
-    void setProgress(int index, float part) { Frames[index] = part * (Animations[index]->Frames->Count - 1); }
+    void setProgress(int index, float progress) { Frames[index] = progress * (Animations[index]->Frames->Count - 1); }
     // Descriptive name: sets the weight of an animation.
     void setWeight(int index, float weight) { Weights[index] = weight; }
     // Descriptive name: sets the sequence's id.
     void setId(int id) { Id = id; }
     void setHasExpireRule(int value) { HasExpireRule = value; }
-    void setIsFlipped(bool value) { IsFlipped = value; }
-    void setHoldFrame(int value) { HoldFrame = value; }
+    void setIsFlipped(bool isFlipped) { IsFlipped = isFlipped; }
+    void setHoldFrame(int frame) { HoldFrame = frame; }
     void clearHoldFrame() { HoldFrame = -1; }
 
     /* 0x78 */ tSequenceAnim* Animations[3];

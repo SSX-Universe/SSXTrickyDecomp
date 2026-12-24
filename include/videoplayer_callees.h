@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 // SND stream calls (see snd.h).
-int SNDSTRM_overheadtap(int a, int b); // the memory a stream needs
+int SNDSTRM_overheadtap(int requests, int packets); // the memory a stream needs
 
 // Sony's MPEG library. The object isn't modelled beyond the picture's size.
 struct tMpeg {

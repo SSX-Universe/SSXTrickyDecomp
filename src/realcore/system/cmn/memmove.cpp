@@ -38,8 +38,8 @@ void MEM_bcopy(const void* source, void* dest, int count)
 
 INCLUDE_ASM("realcore/system/cmn/memmove", MEMSYS_validaddress);
 #ifdef SKIP_ASM
-int MEMSYS_validaddress(const void* data, int size, int flags)
+int MEMSYS_validaddress(const void* address, int size, int flags)
 {
-    return data != 0;
+    return address != 0;
 }
 #endif

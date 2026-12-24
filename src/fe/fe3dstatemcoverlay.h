@@ -97,9 +97,9 @@ public:
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
     // Descriptive name: shows a text, by its id, in the box, with the buttons that the flags (tDialogButton) name.
-    void showDialog(int id, bool visible, int flags);
+    void showDialog(int textId, bool visible, int buttons);
     // Descriptive name: shows a text in the box, with the buttons that the flags (tDialogButton) name.
-    void showDialog(const unsigned short* text, bool visible, int flags);
+    void showDialog(const unsigned short* text, bool visible, int buttons);
     virtual void OnHighlightNextFile();
     virtual void OnHighlightPrevFile();
     // Descriptive name: enables the buttons that can be used for the file under the cursor.

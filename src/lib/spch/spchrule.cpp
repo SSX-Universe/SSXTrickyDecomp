@@ -3,11 +3,6 @@
 #ifdef SKIP_ASM
 #include "spch_internal.h"
 
-// The start of a VoxEvent.
-struct RuleTable {
-    char Unknown00[6];
-    unsigned char numsentences;
-};
 #endif
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_SentenceUsesParm);
@@ -15,11 +10,11 @@ INCLUDE_ASM("lib/spch/spchrule", iSPCH_SentenceUsesParm);
 // Whether a sentence uses one of its event's parameters.
 int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id)
 {
-    int n = NUMPHRASES(sentence);
+    int numphrases = NUMPHRASES(sentence);
     int i = 0;
     int found = 0;
 
-    for (; i < n; i++) {
+    for (; i < numphrases; i++) {
         VoxPhrase* phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->phrases[i] * 4);
         int j;
 
@@ -40,17 +35,18 @@ int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id)
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleID);
 #ifdef SKIP_ASM
-int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
+// The id of one of an event's rules, or -1.
+int iSPCH_GetRuleID(VoxEvent* rec, unsigned int index)
 {
     int result = -1;
-    RuleValues entry;
-    unsigned char* base = reinterpret_cast<unsigned char*>(table) + (((table->numsentences * 2 + 3) & 0x3FC) + 0xC);
+    RuleValues rule;
+    RuleEntry* rules = eventRules(rec);
 
     if (index < 8) {
-        entry.id = reinterpret_cast<RuleEntry*>(base)[index].id;
-        entry.parm = reinterpret_cast<RuleEntry*>(base)[index].parm;
-        entry.kind = reinterpret_cast<RuleEntry*>(base)[index].kind;
-        result = entry.id;
+        rule.id = rules[index].id;
+        rule.parm = rules[index].parm;
+        rule.kind = rules[index].kind;
+        result = rule.id;
     }
     return result;
 }
@@ -59,10 +55,10 @@ int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_RuleSet);
 #ifdef SKIP_ASM
 // Reports the values of the rules the chosen sentence uses.
-void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
+void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
 {
     int datId;
-    int n;
+    int numrules;
     int i;
     VoxSentence* sentence;
     RuleEntry* rules;
@@ -71,10 +67,10 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
         return;
     }
     iSPCH_GetDatID(key, &datId);
-    n = rec->numrules;
-    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[which] * 4);
+    numrules = rec->numrules;
+    sentence = sentenceAt(rec, sentenceIndex);
     rules = eventRules(rec);
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < numrules; i++) {
         RuleValues rule;
 
         rule.id = rules[i].id;
@@ -82,6 +78,7 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
         rule.kind = rules[i].kind;
         int id = rule.id;
         int parm = rule.parm;
+        // The game is told of the rules of kind 0 and 3 only.
         switch (rule.kind) {
         case 0:
         case 3:
@@ -108,14 +105,14 @@ int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char
     unsigned char result = 0;
     unsigned char miss = 0;
     int parm;
-    int n;
+    int numrules;
     RuleEntry* rules;
 
     iSPCH_GetDatID(key, &datId);
-    n = rec->numrules;
+    numrules = rec->numrules;
     rules = eventRules(rec);
     for (parm = 1; parm <= SPCH_MAXPARMS; parm++) {
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < numrules; i++) {
             RuleValues rule;
             int value;
             int got = 0;
@@ -168,9 +165,9 @@ int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_TestRuleBits);
 #ifdef SKIP_ASM
 // Whether the rule bits are the ones a sentence needs; the ones in ignore don't matter.
-int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key)
+int iSPCH_TestRuleBits(unsigned char bits, unsigned char ignore, EventSpec* key)
 {
     int care = key->mask & ~ignore;
-    return ((key->value ^ value) & care) == 0;
+    return ((key->value ^ bits) & care) == 0;
 }
 #endif
