@@ -60,9 +60,18 @@ public:
     /* 0x10 */ int Unknown10;
 };
 
+// Descriptive names: what a rider does after the finish line.
+enum tFinishStep {
+    kFinishStep_Brake,
+    kFinishStep_Stop, // comes to rest
+    kFinishStep_Stand, // stands up from the ride
+    kFinishStep_React, // is glad or angry about the result
+    kFinishStep_Done
+};
+
 class cFinishLineControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08; // the step of the sequence after the finish
+    /* 0x08 */ int FinishStep; // descriptive name; a tFinishStep
     /* 0x0C */ int Unknown0C; // the frames since
 };
 
@@ -102,16 +111,26 @@ public:
     /* 0x08 */ int Unknown08;
 };
 
+// Descriptive names: the slide a turn on a rail ends in (eRailslideMode has the same in another order).
+enum tRailTurn { kRailTurn_None, kRailTurn_ToBS, kRailTurn_ToFS, kRailTurn_ToRiding, kRailTurn_ToFakie };
+
 class cRailSlideControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int RailTurn; // descriptive name; a tRailTurn
     /* 0x0C */ int Unknown0C; // the angle turned so far, in degrees
     /* 0x10 */ int Unknown10;
 };
 
+// Descriptive names: the steps of a spin in the air.
+enum tSpinStep {
+    kSpinStep_Start, // until the cycle animation or a tweak runs
+    kSpinStep_Cycle,
+    kSpinStep_Settle // nothing is held: the turn slows down to a clean angle
+};
+
 class cSpinControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int SpinStep; // descriptive name; a tSpinStep
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10;
     /* 0x14 */ float Unknown14;

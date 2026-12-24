@@ -27,7 +27,7 @@ public:
     cListNode* prev() { return Prev; }
     cListNode* next() { return Next; }
     // Descriptive name: Returns the node's ID.
-    int getTrickID() { return ID; }
+    int getID() { return ID; }
     // Descriptive name: Stores the node's ID.
     void setID(int id) { ID = id; }
     void setPrev(cListNode* pPrev) { Prev = pPrev; }
@@ -67,9 +67,8 @@ public:
     /* 0x20 */ // vtable pointer
 };
 
-// An unnamed class that is or holds one matrix and has a destructor. cFE3DGroup's slot 10 and render fill a
-// local one from t4Matrix::Identity and give its address to cListFE3DRenderOp. Size 0x40.
-// Its place in the file comes from retail: the copy of its destructor stands between those of cFE3DThing and cList.
+// The matrix that a group draws its things with; its real name isn't known. It stands here because retail has the copy of its
+// destructor between those of cFE3DThing and cList.
 class cUnknown270218 : public t4Matrix {
 public:
     ~cUnknown270218() {}
@@ -92,36 +91,36 @@ enum tTweenRepeat {
     kTweenRepeat_BackAndForth = 2
 };
 
-// Base of the front end's 3D things. Size 0xA0.
+// Base of the front end's 3D things: a place, a colour, and a tween that changes one of them over some frames.
 class cFE3DThing : public cListNode {
 public:
     cFE3DThing()
         : Active(0),
           Visible(true),
-          Unknown18(false),
-          Unknown1C(false),
+          TweenStarted(false),
+          HasTweenStart(false),
           TweenKind(kTween_None),
           TweenTime(0),
           TweenDuration(1),
-          Unknown2C(kTweenRepeat_Once),
+          TweenRepeat(kTweenRepeat_Once),
           TweenReversed(0),
-          Unknown40(0.0f, 0.0f, 0.0f, 0.0f),
-          Unknown50(0.0f, 0.0f, 0.0f, 0.0f),
+          TweenStart(0.0f, 0.0f, 0.0f, 0.0f),
+          TweenTarget(0.0f, 0.0f, 0.0f, 0.0f),
           Colour(1.0f, 1.0f, 1.0f, 1.0f),
           DrawLayer(0),
-          Unknown74(0)
+          HashName(0)
     {
         Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
         Rotation = t3Vector(0.0f, 0.0f, 0.0f);
     }
     virtual ~cFE3DThing() {}
-    // Descriptive name: Returns the flag that setActive (slot 3) stores.
+    // Descriptive name: Whether the thing is updated.
     int isActive() { return Active; }
-    // Descriptive name: Returns the flag that setVisible (slot 4) stores; the render functions test it.
+    // Descriptive name: Whether the thing is drawn.
     int isVisible() { return Visible; }
-    // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
+    // Descriptive name: Starts or stops the updates, and with them the tween.
     virtual void setActive(int value) { Active = value; }
-    // Descriptive name: Stores the visible flag that isVisible returns.
+    // Descriptive name: Shows or hides the thing.
     virtual void setVisible(bool value) { Visible = value; }
     virtual void setActiveDefaultStartData();
     virtual void skipActivity();
@@ -143,38 +142,39 @@ public:
     // Descriptive name: Stores the tween's duration in frames.
     void setTweenDuration(int value) { TweenDuration = value; }
     virtual void updateActivity() {}
-    virtual void unknownSlot9(const tARGB& value) { Colour = value; }
-    // Descriptive name: Builds a colour from four floats and passes it to the virtual setColour (slot 9).
-    void setColour(float x, float y, float z, float w) { unknownSlot9(tARGB(x, y, z, w)); }
-    // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
+    // Descriptive name: Sets the colour the thing is drawn with.
+    virtual void setColour(const tARGB& value) { Colour = value; }
+    void setColour(float alpha, float red, float green, float blue) { setColour(tARGB(alpha, red, green, blue)); }
+    // Descriptive name: Returns the colour, or copies it out.
     tARGB* getColour() { return &Colour; }
-    // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
     void getColour(tARGB* out) { *out = Colour; }
-    // Descriptive name: Returns 0x70, the layer offset.
+    // Descriptive name: Returns how many layers above the current one the thing is drawn.
     int getDrawLayer() { return DrawLayer; }
-    // Descriptive name: Stores 0x70, which every render function adds to the current graphics layer.
+    // Descriptive name: Sets how many layers above the current one the thing is drawn.
     void setDrawLayer(int value) { DrawLayer = value; }
 
-    void func_002ACBF8(int value) { Unknown74 = value; }
-    int func_002ACBF0() { return Unknown74; }
-    virtual void render(int value) {}
+    // Descriptive names: the hash of the name that findByHashName looks for.
+    void setHashName(int hash) { HashName = hash; }
+    int getHashName() { return HashName; }
+    // Draws the thing. The number is the address of the matrix to draw it with.
+    virtual void render(int matrix) {}
     virtual void renderText() {}
     virtual void update() { updateActivity(); }
     // Descriptive name: Returns a pointer to the position.
     t4Vector* getPositionPtr() { return &Position; }
-    // Descriptive name: Copies the position at 0x80 out.
+    // Descriptive name: Copies the position out.
     void getPosition(t4Vector* out) { *out = Position; }
-    // Descriptive name: Moves the thing by the difference to the wanted position, through offset (slot 13).
-    // It stands before the function that it calls: in retail this one is always in line and still calls the other one.
+    // Descriptive name: Moves the thing, and what it holds, to a position. This one stands before the function that it calls: in
+    // retail it is always in line and still calls the other one.
     void setPosition(float x, float y, float z, float w) { setPosition(t4Vector(x, y, z, w)); }
-    // Descriptive name: Moves the thing by the difference to the wanted position, through offset (slot 13).
     void setPosition(const t4Vector& value)
     {
         t4Vector offset = value - Position;
         offset[3] = 1.0f;
-        unknownSlot13(offset);
+        moveBy(offset);
     }
-    virtual void unknownSlot13(const t4Vector& value)
+    // Descriptive name: Moves the thing, and what it holds, by an offset.
+    virtual void moveBy(const t4Vector& value)
     {
         t4Vector offset = value;
         offset.Vector.W = 0.0f;
@@ -223,26 +223,30 @@ public:
     /* 0x10 */ int Active;
     // Descriptive name: Whether the thing is drawn.
     /* 0x14 */ bool Visible;
-    /* 0x18 */ bool Unknown18;
-    /* 0x1C */ bool Unknown1C;
+    // Descriptive name: Whether the tween's first frame has run.
+    /* 0x18 */ bool TweenStarted;
+    // Descriptive name: Whether the value that the tween starts from is given.
+    /* 0x1C */ bool HasTweenStart;
     // Descriptive name: What the tween changes, a tTweenKind.
     /* 0x20 */ int TweenKind;
-    // Descriptive name: The frames the move has run.
+    // Descriptive name: How many frames the tween has run.
     /* 0x24 */ int TweenTime;
-    // Descriptive name: The frames the move takes.
+    // Descriptive name: How many frames the tween takes.
     /* 0x28 */ int TweenDuration;
-    // What the tween does at its end, a tTweenRepeat.
-    /* 0x2C */ int Unknown2C;
-    // Descriptive name: Whether the move runs backwards.
+    // Descriptive name: What the tween does at its end, a tTweenRepeat.
+    /* 0x2C */ int TweenRepeat;
+    // Descriptive name: Whether the tween runs backwards.
     /* 0x30 */ int TweenReversed;
     /* 0x34 */ int Unknown34[3];
-    /* 0x40 */ t4Vector Unknown40;
-    /* 0x50 */ t4Vector Unknown50;
+    // Descriptive names: the values that the tween starts and ends with.
+    /* 0x40 */ t4Vector TweenStart;
+    /* 0x50 */ t4Vector TweenTarget;
     // Descriptive name: The colour the thing is drawn with, alpha first.
     /* 0x60 */ tARGB Colour;
     // Descriptive name: How many layers above the current one the thing is drawn.
     /* 0x70 */ int DrawLayer;
-    /* 0x74 */ int Unknown74;
+    // Descriptive name: The hash of the thing's name.
+    /* 0x74 */ int HashName;
     /* 0x78 */ int Unknown78[2];
     // Descriptive name: Where the thing is.
     /* 0x80 */ t4Vector Position;
@@ -253,12 +257,10 @@ public:
 
 struct t4Matrix;
 
-// Copies a matrix, eight bytes at a time (0x002ABC18).
 // Descriptive name: Copies a matrix.
 void copyMatrix(t4Matrix* out, const t4Matrix* in);
 
-// A member of an object the callers pass in a0 (not used here); the record index is the second argument.
-// Descriptive name: Returns the overlay picture with the index.
+// Descriptive name: Returns the overlay picture with the index. The object isn't used.
 void* getOverlay(void* object, int index);
 
 #endif /* UI_UIDEF_H */

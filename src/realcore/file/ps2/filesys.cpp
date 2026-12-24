@@ -8,9 +8,14 @@
 #include "realthread.h"
 #include "string.h"
 
-int func_002FD478(const char* a, const char* b, int length); // strncmp
+const char* hostroot = "cd:"; // the disc prefix, in spite of the name
 
-const char* hostroot = "cd:"; // the disc prefix
+#define BIGHEADERSIZE 0x800 // what is read of a big file first; descriptive name
+
+// Where to look for a file (type in the two functions that do it). Descriptive names.
+#define LOOKIN_DEVICE 1
+#define LOOKIN_ALLBIGS 2
+#define LOOKIN_ONEBIG 4 // the name says which
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
@@ -44,7 +49,7 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
     }
     if (gFileDevice.maxfileops == 0) {
         gFileDevice.maxfileops = ops;
-        gFileDevice.minpriority = 0xFF;
+        gFileDevice.minpriority = 255;
         gFileDevice.maxopen = handles;
         MUTEX_create(&gFileDevice.mutex);
         gFileDevice.oplist = static_cast<FILEOPERATION_def*>(buffer);
@@ -76,7 +81,7 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * (cdoptions.NameLength + 12) + 0x40;
+    return ops * sizeof(FILEOPERATION_def) + handles * sizeof(HANDLE_def) + names * (cdoptions.NameLength + 12) + 64;
 }
 #endif
 
@@ -86,7 +91,7 @@ int FILESYS_opstatus(int op)
 {
     OP_def* id = reinterpret_cast<OP_def*>(&op);
     if (id->sep.count != gFileDevice.oplist[id->sep.index].op.sep.count) {
-        return -3;
+        return FOPSTATUS_INVALID;
     }
     return gFileDevice.oplist[id->sep.index].status;
 }
@@ -115,7 +120,7 @@ void FILESYS_callbackop(int op, void (*callback)(int, int, void*))
 {
     FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     fop->callback = callback;
-    if (fop->status != 0) {
+    if (fop->status != FOPSTATUS_PENDING) {
         callback(op, fop->status, fop->userdata);
     }
 }
@@ -137,7 +142,7 @@ void FILESYS_priorityop(int op, int priority)
     MUTEX_lock(&gFileDevice.mutex);
     old = fop->priority;
     fop->priority = priority;
-    if (gFileDevice.numopsqueued >= 2 && fop != gFileDevice.exec && fop->status == 0 && old != priority) {
+    if (gFileDevice.numopsqueued >= 2 && fop != gFileDevice.exec && fop->status == FOPSTATUS_PENDING && old != priority) {
         prev = 0;
         for (cur = gFileDevice.opqhead; cur != 0 && cur != fop; cur = cur->next) {
             prev = cur;
@@ -183,20 +188,20 @@ void FILESYS_cancelop(int op)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 #ifdef SKIP_ASM
 // Waits for an operation to finish, running the synchronous tasks meanwhile.
-// Returns its status, or -3 if op is not (or stops being) a live operation.
+// Returns its status, or FOPSTATUS_INVALID if op is not (or stops being) a live operation.
 int FILESYS_waitop(int op)
 {
     FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     if (!OPVALID(op)) {
-        return -3;
+        return FOPSTATUS_INVALID;
     }
-    if (fop->status == 0) {
+    if (fop->status == FOPSTATUS_PENDING) {
         do {
             SYNCTASK_run(0);
             if (!OPVALID(op)) {
-                return -3;
+                return FOPSTATUS_INVALID;
             }
-        } while (fop->status == 0);
+        } while (fop->status == FOPSTATUS_PENDING);
     }
     return fop->status;
 }
@@ -205,16 +210,15 @@ int FILESYS_waitop(int op)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
 // Finishes an operation and returns its result: the handle for an open or addbig, the byte count for a read or
-// write, the value for a size or exist, else the status. A failed open or
-// addbig frees its handle.
+// write, the value for a size or exist, else the status. A failed open or addbig frees its handle.
 int FILESYS_completeop(int op)
 {
     FILEOPERATION_def* fop = &gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index];
     int result = 0;
     switch (fop->status) {
-    case 0:
+    case FOPSTATUS_PENDING:
         break;
-    case 1:
+    case FOPSTATUS_DONE:
         switch (fop->op.sep.type) {
         case FOPTYPE_open:
         case FOPTYPE_addbig:
@@ -235,8 +239,8 @@ int FILESYS_completeop(int op)
             break;
         }
         break;
-    case -1:
-    case -2:
+    case FOPSTATUS_CANCELLED:
+    case FOPSTATUS_FAILED:
         switch (fop->op.sep.type) {
         case FOPTYPE_open:
         case FOPTYPE_addbig:
@@ -262,10 +266,10 @@ int FILESYS_exists(const char* name, int priority, void* userdata)
     fop->priority = priority;
     fop->handle = reservehandle();
     if (fop->handle == 0) {
-        fop->error = 2;
+        fop->error = FOPERROR_NOHANDLES;
         iFILE_perror(fop);
     }
-    strncpy(fop->handle->name, name, 0x100);
+    strncpy(fop->handle->name, name, FILE_MAXNAME);
     iFILESYS_ExecCommand(fop);
     return fop->op.id;
 }
@@ -283,10 +287,10 @@ int FILESYS_open(const char* name, int mode, int priority, void* userdata)
     fop->priority = priority;
     fop->handle = reservehandle();
     if (fop->handle == 0) {
-        fop->error = 2;
+        fop->error = FOPERROR_NOHANDLES;
         iFILE_perror(fop);
     }
-    strncpy(fop->handle->name, name, 0x100);
+    strncpy(fop->handle->name, name, FILE_MAXNAME);
     iFILESYS_ExecCommand(fop);
     return fop->op.id;
 }
@@ -294,7 +298,7 @@ int FILESYS_open(const char* name, int mode, int priority, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 #ifdef SKIP_ASM
-// Queues a close. Closing an added big file's own handle fails with error 3 (FILESYS_delbig closes it).
+// Queues a close. Closing an added big file's own handle fails (FILESYS_delbig closes it).
 int FILESYS_close(int handle, int priority, void* userdata)
 {
     FILEOPERATION_def* fop = reserveop();
@@ -305,7 +309,7 @@ int FILESYS_close(int handle, int priority, void* userdata)
     fop->handle = reinterpret_cast<HANDLE_def*>(handle);
     while (big != 0) {
         if (big->handle == reinterpret_cast<HANDLE_def*>(handle)) {
-            fop->error = 3;
+            fop->error = FOPERROR_CLOSEBIG;
             iFILE_perror(fop);
             break;
         }
@@ -326,7 +330,7 @@ int FILESYS_read(int handle, int offset, void* data, int size, int priority, voi
     fop->userdata = userdata;
     fop->priority = priority;
     if (handle == 0) {
-        fop->error = 6;
+        fop->error = FOPERROR_NOHANDLE;
         iFILE_perror(fop);
     }
     fop->handle = reinterpret_cast<HANDLE_def*>(handle);
@@ -350,7 +354,7 @@ int FILESYS_write(int handle, int offset, void* data, int size, int priority, vo
     fop->op.sep.type = FOPTYPE_write;
     fop->userdata = userdata;
     if (handle == 0) {
-        fop->error = 6;
+        fop->error = FOPERROR_NOHANDLE;
         iFILE_perror(fop);
     }
     fop->handle = reinterpret_cast<HANDLE_def*>(handle);
@@ -374,9 +378,9 @@ int FILESYS_size(int handle, int priority, void* userdata)
     fop->priority = priority;
     if (handle != 0) {
         fop->value = reinterpret_cast<HANDLE_def*>(handle)->length;
-        fop->status = 1;
+        fop->status = FOPSTATUS_DONE;
     } else {
-        fop->error = 6;
+        fop->error = FOPERROR_NOHANDLE;
         iFILE_perror(fop);
     }
     return fop->op.id;
@@ -430,18 +434,18 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 #ifdef SKIP_ASM
-// The open of a big file finished: reads its header, or fails the addbig operation with error 4.
+// The open of a big file finished: reads its header, or fails the addbig operation.
 void iFILE_addbigopencallback(int op, int result, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = gFileDevice.oplist[reinterpret_cast<OP_def*>(&op)->sep.index].priority;
     int handle = FILESYS_completeop(op);
 
-    if (result != 1) {
-        big->fop->error = 4;
+    if (result != FOPSTATUS_DONE) {
+        big->fop->error = FOPERROR_BIGNOTFOUND;
         iFILESYS_ExecCommand(big->fop);
     } else {
-        op = FILESYS_read(handle, 0, big->header, 0x800, priority, big);
+        op = FILESYS_read(handle, 0, big->header, BIGHEADERSIZE, priority, big);
         FILESYS_callbackop(op, iFILE_addbigreadcallback);
     }
 }
@@ -460,7 +464,7 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
     fop->userdata = userdata;
     fop->priority = priority;
     while (big != 0) {
-        if (func_002FD478(name, big->handle->name, 0x100) == 0) {
+        if (libc__strncmp(name, big->handle->name, FILE_MAXNAME) == 0) {
             fop->handle = big->handle;
             iFILESYS_ExecCommand(fop);
             return reinterpret_cast<int>(fop);
@@ -469,9 +473,9 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
     }
     big = static_cast<FILEBIG_def*>(gFileAlloc(name, sizeof(FILEBIG_def), memFlags));
     big->fop = fop;
-    big->headersize = 0x800;
-    big->header = gFileAlloc("bigfile buf", 0x800, mb_default);
-    FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
+    big->headersize = BIGHEADERSIZE;
+    big->header = gFileAlloc("bigfile buf", BIGHEADERSIZE, mb_default);
+    FILESYS_callbackop(FILESYS_open(name, FILEMODE_READ, priority, big), iFILE_addbigopencallback);
     return fop->op.id;
 }
 #endif
@@ -488,8 +492,8 @@ void iFILE_delbigclosecallback(int op, int result, void* userdata)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 #ifdef SKIP_ASM
 // Removes an added big file: queues the close of its handle, and when the close finishes runs the delbig operation
-// (iFILE_delbigclosecallback). Fails with error 1 when a file inside it is open (status -2 too), when
-// handle is itself a member of a big file, and when it is not an added big file. Returns the delbig operation.
+// (iFILE_delbigclosecallback). Fails when a file inside it is open, when handle is itself a member of a big
+// file, and when it is not an added big file. Returns the delbig operation.
 int FILESYS_delbig(int handle, int priority, void* userdata)
 {
     FILEBIG_def* big = gFileDevice.bigfilelist;
@@ -501,12 +505,12 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     fop->userdata = userdata;
     fop->priority = priority;
     if (reinterpret_cast<HANDLE_def*>(handle)->bigoffset != 0) {
-        fop->error = 1;
+        fop->error = FOPERROR_BIGFILE;
     }
     for (i = 0; i < gFileDevice.maxopen; i++, file++) {
         if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == reinterpret_cast<HANDLE_def*>(handle)) {
-            fop->status = -2;
-            fop->error = 1;
+            fop->status = FOPSTATUS_FAILED;
+            fop->error = FOPERROR_BIGFILE;
             break;
         }
     }
@@ -515,7 +519,7 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
         big = big->next;
     }
     if (big == 0) {
-        fop->error = 1;
+        fop->error = FOPERROR_BIGFILE;
     }
     if (prevBig != 0) {
         prevBig->next = big->next;
@@ -533,7 +537,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 #ifdef SKIP_ASM
 // Runs atom(priority, data) with the file system's priority limit raised to priority, then restores
 // the limit and starts any operation that can now run.
-int FILESYS_atomic(int (*atom)(int priority, void* data), int arg1, int priority, void* data)
+int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data)
 {
     int oldLimit = gFileDevice.minpriority;
     int result;
@@ -563,21 +567,21 @@ void FILESYS_setcurrentpath(const char* path)
 {
     int length = func_002FD260(REAL_filedevice);
 
-    if (func_002FD478(path, hostroot, 3) == 0) {
-        if ((availablefilesystems & 3) == 2) {
+    if (libc__strncmp(path, hostroot, 3) == 0) {
+        if ((availablefilesystems & (FILESYSTEM_DISC | FILESYSTEM_HOST)) == FILESYSTEM_HOST) {
             return;
         }
-        currentfilesystem = 1;
+        currentfilesystem = FILESYSTEM_DISC;
         path += 3;
-    } else if (func_002FD478(path, REAL_filedevice, length) == 0) {
-        if (!(availablefilesystems & 2)) {
+    } else if (libc__strncmp(path, REAL_filedevice, length) == 0) {
+        if (!(availablefilesystems & FILESYSTEM_HOST)) {
             return;
         }
-        currentfilesystem = 2;
+        currentfilesystem = FILESYSTEM_HOST;
         path += length;
     }
     libc__strcpy_newlib_(currentdirectory, path);
-    if (currentdirectory[0xFF] == 0) {
+    if (currentdirectory[FILE_MAXNAME - 1] == 0) {
         int end = func_002FD260(currentdirectory);
         if (end > 0 && currentdirectory[end - 1] != '/') {
             libc__strcat(currentdirectory, "/");
@@ -588,10 +592,10 @@ void FILESYS_setcurrentpath(const char* path)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_getcurrentpath);
 #ifdef SKIP_ASM
-// Copies the current directory (at most 0x100 characters).
+// Copies the current directory (at most FILE_MAXNAME characters).
 void FILESYS_getcurrentpath(char* dest)
 {
-    strncpy(dest, currentdirectory, 0x100);
+    strncpy(dest, currentdirectory, FILE_MAXNAME);
 }
 #endif
 
@@ -644,34 +648,34 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
     switch (command->op.sep.type) {
     case FOPTYPE_open:
     case FOPTYPE_exist: {
-        char bigName[0x100];
-        char memberName[0x100];
+        char bigName[FILE_MAXNAME];
+        char memberName[FILE_MAXNAME];
         int offset;
         int size;
         int found;
         int type;
         FILEBIG_def* big;
         memberName[0] = 0;
-        if (func_002FCE78(command->handle->name, '|') != 0) {
+        if (libc__strchr(command->handle->name, '|') != 0) {
             if (command->handle->name[0] == '|') {
-                type = 2;
+                type = LOOKIN_ALLBIGS;
             } else {
-                int length = func_002FCE78(command->handle->name, '|') - command->handle->name;
-                type = 4;
+                int length = libc__strchr(command->handle->name, '|') - command->handle->name;
+                type = LOOKIN_ONEBIG;
                 bigName[0] = 0;
                 strncpy(bigName, command->handle->name, length);
                 bigName[length] = 0;
             }
-            libc__strcpy_newlib_(memberName, func_002FCE78(command->handle->name, '|') + 1);
+            libc__strcpy_newlib_(memberName, libc__strchr(command->handle->name, '|') + 1);
         } else {
-            type = 1;
+            type = LOOKIN_DEVICE;
             if (command->value & 1) {
-                type |= 2;
+                type |= LOOKIN_ALLBIGS;
                 libc__strcpy_newlib_(memberName, command->handle->name);
             }
         }
         found = 0;
-        if (type & 1) {
+        if (type & LOOKIN_DEVICE) {
             if (FILEDEV_open(command->handle->name, command->value, &command->handle->info.fh) != 0) {
                 found = 1;
                 if (static_cast<int>(command->op.sep.type) == FOPTYPE_exist) {
@@ -681,10 +685,10 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
                 }
             }
         }
-        if (!found && (type & 6)) {
+        if (!found && (type & (LOOKIN_ALLBIGS | LOOKIN_ONEBIG))) {
             big = gFileDevice.bigfilelist;
             while (big != 0 && !found) {
-                if ((type & 4) && libc__strcmp(big->handle->name, bigName) != 0) {
+                if ((type & LOOKIN_ONEBIG) && libc__strcmp(big->handle->name, bigName) != 0) {
                     big = big->next;
                     continue;
                 }
@@ -745,8 +749,8 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
 #ifdef SKIP_ASM
-// Finishes the running operation: sets its status (1, -2 on failure, -1 if cancelled), calls its callback and,
-// when no completion is still being handled, starts the next operation.
+// Finishes the running operation: sets its status, calls its callback and, when no completion is still being
+// handled, starts the next operation.
 void iFILESYS_CommandCompleteCallback(int success)
 {
     FILEOPERATION_def* fop;
@@ -755,9 +759,9 @@ void iFILESYS_CommandCompleteCallback(int success)
     fop = const_cast<FILEOPERATION_def*>(gFileDevice.exec);
     if (fop != 0) {
         if (fop->cancelled) {
-            fop->status = -1;
+            fop->status = FOPSTATUS_CANCELLED;
         } else {
-            fop->status = success ? 1 : -2;
+            fop->status = success ? FOPSTATUS_DONE : FOPSTATUS_FAILED;
         }
         gFileDevice.exec = 0;
         if (fop->callback != 0) {
@@ -771,7 +775,8 @@ void iFILESYS_CommandCompleteCallback(int success)
 }
 #endif
 
-void func_002CB828()
+// Empty in this build.
+void FILE_printinfo()
 {
 }
 
@@ -782,8 +787,8 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 // "|member" for any big file). Returns 1 if it was found.
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
 {
-    char bigName[0x100];
-    char memberName[0x100];
+    char bigName[FILE_MAXNAME];
+    char memberName[FILE_MAXNAME];
     int fd;
     int offset;
     int size;
@@ -792,24 +797,24 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
     FILEBIG_def* big;
     *length = 0;
     memberName[0] = 0;
-    if (func_002FCE78(fileName, '|') != 0) {
+    if (libc__strchr(fileName, '|') != 0) {
         if (fileName[0] == '|') {
-            type = 2;
+            type = LOOKIN_ALLBIGS;
         } else {
-            int prefix = func_002FCE78(fileName, '|') - fileName;
-            type = 4;
+            int prefix = libc__strchr(fileName, '|') - fileName;
+            type = LOOKIN_ONEBIG;
             strncpy(bigName, fileName, prefix);
             bigName[prefix] = 0;
         }
-        libc__strcpy_newlib_(memberName, func_002FCE78(fileName, '|') + 1);
+        libc__strcpy_newlib_(memberName, libc__strchr(fileName, '|') + 1);
     } else {
-        type = 1;
+        type = LOOKIN_DEVICE;
         if (flags & 1) {
-            type |= 2;
+            type |= LOOKIN_ALLBIGS;
             libc__strcpy_newlib_(memberName, fileName);
         }
     }
-    if (type & 1) {
+    if (type & LOOKIN_DEVICE) {
         if (FILEDEV_open(fileName, flags, &fd) != 0) {
             found = 1;
             *length = FILEDEV_getsize(fd);
@@ -819,10 +824,10 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
     if (found) {
         return found;
     }
-    if (type & 6) {
+    if (type & (LOOKIN_ALLBIGS | LOOKIN_ONEBIG)) {
         big = gFileDevice.bigfilelist;
         while (big != 0 && !found) {
-            if ((type & 4) && libc__strcmp(big->handle->name, bigName) != 0) {
+            if ((type & LOOKIN_ONEBIG) && libc__strcmp(big->handle->name, bigName) != 0) {
                 big = big->next;
                 continue;
             }
@@ -837,13 +842,14 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
 }
 #endif
 
+// Empty in this build.
 void iFILE_perror(FILEOPERATION_def* fop)
 {
 }
 
 INCLUDE_ASM("realcore/file/ps2/filesys", reserveop__Fv);
 #ifdef SKIP_ASM
-// Takes a free operation slot and gives it a new handle (PSP name and signature).
+// Takes a free operation slot and gives it a new handle.
 FILEOPERATION_def* reserveop()
 {
     int i;
@@ -861,7 +867,7 @@ FILEOPERATION_def* reserveop()
         }
     }
     MUTEX_unlock(&gFileDevice.mutex);
-    if (i == gFileDevice.maxfileops) {
+    if (i == gFileDevice.maxfileops) { // too many: stops here
         for (;;) {
         }
     }
@@ -882,7 +888,7 @@ void freeop(FILEOPERATION_def* op)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", reservehandle__Fv);
 #ifdef SKIP_ASM
-// Takes a free open-file slot (PSP name and signature).
+// Takes a free open-file slot.
 HANDLE_def* reservehandle()
 {
     int i;
@@ -895,7 +901,7 @@ HANDLE_def* reservehandle()
         }
     }
     MUTEX_unlock(&gFileDevice.mutex);
-    if (i == gFileDevice.maxopen) {
+    if (i == gFileDevice.maxopen) { // too many: stops here
         for (;;) {
         }
     }
@@ -914,10 +920,10 @@ void freehandle(HANDLE_def* handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC78);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setmemcallbacks);
 #ifdef SKIP_ASM
 // Sets the file library's allocator and its free.
-void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block))
+void FILESYS_setmemcallbacks(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block))
 {
     gFileAlloc = allocate;
     gFileFree = release;
@@ -928,7 +934,7 @@ void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int
 #include "filesys_state.h"
 
 FILE_FILEDEVICE gFileDevice = { 0 };
-char currentdirectory[0x100] = { 0 };
+char currentdirectory[FILE_MAXNAME] = { 0 };
 
 #ifdef SKIP_ASM
 #include "realmemlib.h"

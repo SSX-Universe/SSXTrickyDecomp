@@ -7,187 +7,168 @@
 class cBoarder;
 struct tCamDirectorCue;
 
-// The camera's classes. Their names come from the RTTI; the file's name is SSX 3's. The classes that derive from
-// cOfflineObject have implicit destructors: retail has a copy of each in several files, all just a jump to the base's.
-// The order of the classes is retail's: the type names in the files that include this header stand in the reverse of it.
-// CamRegion and CamDirector aren't among them and have headers of their own. So has CamAnimation, with a file name of
-// ours: four lists of retail's have it and cOfflineObject without the others, and in camera/camlook it comes before
-// CamCamera.
-// Only 37 of retail's files have those type names, so ai/ai.h doesn't include this header.
-// cBxCamera is in camera/bxcamera.h: in its own file its name stands apart from these, after the riders' classes.
+// What the camera files hold: a camera says where the view stands and what it looks at, a path goes through several cameras,
+// and a scene places riders. The order of the classes matters, see doc/data_sections.md.
 
-// Descriptive names. An enum, as retail copies the member out of its order among the ints (it doesn't alias with them)
-// and compares it as signed.
+// Not clear what for: the match needs an enum (descriptive names).
 enum tCamShotKind {
     CAM_SHOT_KIND_NONE = -1
 };
-// Descriptive names: whether parts of a shot are set. An enum, as the stores to these move across those to ints in
-// retail (placeShot). 0x54 has the same type: its store stays in order with that of 0x30 in blendCameras.
+// Whether parts of a shot are set: the match needs an enum (descriptive names).
 enum tCamShotValue {
-    CAMSHOTVALUE_0,
-    CAMSHOTVALUE_1
+    CAMSHOT_UNSET,
+    CAMSHOT_SET
 };
-// Where and how a camera looks (unnamed, 0x58 bytes).
+// Where and how a camera looks (descriptive name).
 struct tCamShot {
-    // Descriptive name: Where the camera is.
-    /* 0x00 */ t3Vector Position;
-    // Descriptive name: The camera's turn about the vertical axis, in radians.
-    /* 0x0C */ float Yaw;
-    // Descriptive name: How far the camera looks up or down, in radians.
-    /* 0x10 */ float Pitch;
-    // Descriptive name: The camera's turn about its own direction, in radians.
-    /* 0x14 */ float Roll;
-    /* 0x18 */ float Unknown18;
-    // Descriptive name: The distance of the near plane, at least 1.
-    /* 0x1C */ float NearPlane;
-    // Descriptive name: How far the view is whitened out.
-    /* 0x20 */ float Brightness;
-    /* 0x24 */ t3Vector Unknown24;
-    /* 0x30 */ tCamShotValue Unknown30; // whether 0x24 is set
+    /* 0x00 */ t3Vector Position; // where the camera is
+    /* 0x0C */ float Yaw; // the camera's turn about the vertical axis, in radians
+    /* 0x10 */ float Pitch; // how far the camera looks up or down, in radians
+    /* 0x14 */ float Roll; // the camera's turn about its own direction, in radians
+    /* 0x18 */ float FieldOfView; // in radians
+    /* 0x1C */ float NearPlane; // the distance of the near plane, at least 1
+    /* 0x20 */ float LastPicture; // how much of the last picture stays on the screen, 0 to 1
+    /* 0x24 */ t3Vector TargetDirection;
+    /* 0x30 */ tCamShotValue HasTargetDirection;
     /* 0x34 */ tCamShotValue Unknown34;
     /* 0x38 */ tCamShotValue Unknown38; // whether 0x3C is set
     /* 0x3C */ tCamShotKind Unknown3C;
     /* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set
     /* 0x44 */ float Unknown44;
-    /* 0x48 */ float Unknown48;
-    /* 0x4C */ float Unknown4C;
-    /* 0x50 */ float Unknown50;
-    /* 0x54 */ tCamShotValue Unknown54;
+    /* 0x48 */ float TurnFrames; // how many frames a turn takes, at least 1
+    /* 0x4C */ float PlaceYaw; // the turn of the camera's place about its target
+    /* 0x50 */ float PlacePitch; // and how far it is tipped
+    /* 0x54 */ tCamShotValue Restart; // whether the view jumps here instead of moving
 
     tCamShot()
     {
         Yaw = 0.0f;
         Pitch = 0.0f;
         Roll = 0.0f;
-        Unknown18 = 1.6f;
+        FieldOfView = 1.6f;
         NearPlane = 100.0f;
-        Brightness = 0.0f;
-        Unknown30 = CAMSHOTVALUE_0;
-        Unknown54 = CAMSHOTVALUE_0;
+        LastPicture = 0.0f;
+        HasTargetDirection = CAMSHOT_UNSET;
+        Restart = CAMSHOT_UNSET;
         Position = t3Vector(0.0f, 0.0f, 0.0f);
     }
 };
-// What a camera can follow (unnamed): a rider and a position.
+// The models that a place can be relative to (our names).
+enum tCamStageArea {
+    kCamStageArea_None = 0,
+    kCamStageArea_Start = 1,
+    kCamStageArea_Finish = 2,
+};
+
+// Descriptive name: what a camera can follow, a rider and a position.
 struct tCamTarget {
     tCamTarget() : Boarder(0), Direction(0.0f, 0.0f, 0.0f) {}
 
-    // Descriptive name: takes the rider's position and speed.
+    // Descriptive name: takes the rider's position and heading.
     void updatePosition();
-    // Descriptive name: follows the rider: position, speed and the direction he goes in, smoothed.
+    // Descriptive name: follows the rider: position, heading and the direction they go in, smoothed.
     void update(int restart);
 
     /* 0x00 */ cBoarder* Boarder;
-    /* 0x04 */ float Speed; // descriptive names
+    /* 0x04 */ float Heading; // the way the rider faces in the ground plane
     /* 0x08 */ t3Vector Direction; // of length 1, or 0
     /* 0x14 */ t3Vector Position;
 };
-// The second part of a camera's data, at 0x120 of it (unnamed).
-// Descriptive name: what a camera's look half holds; blendValues copies the whole of it.
+// What a camera looks at (our names).
 struct tCamLookValues {
-    /* 0x00 */ int Unknown00; // whether it looks at a target; the three angles below are the camera's own if not
+    /* 0x00 */ int LooksAtTarget; // if not, the three angles below are the camera's own
     /* 0x04 */ int Target; // descriptive name: an index into the targets
-    /* 0x08 */ t3vect Unknown08; // added to the point it looks at
-    /* 0x14 */ float Unknown14; // added to the shot's three angles
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20; // the shot's Unknown18
-    /* 0x24 */ float Unknown24; // the shot's Unknown48, at least 1
-    /* 0x28 */ float Unknown28; // divides the angle the camera leans by
-    /* 0x2C */ int Unknown2C; // whether the camera leans with the rider
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ int Bone; // descriptive name: the rider's bone it looks at, or -1 for his root, or -2 for his position
-    /* 0x38 */ int Unknown38; // whether Unknown20 depends on the distance
-    /* 0x3C */ float Unknown3C;
-    /* 0x40 */ int Unknown40; // whether it looks the other way
+    /* 0x08 */ t3vect Offset; // added to the point it looks at
+    /* 0x14 */ float Yaw; // added to the shot's three angles
+    /* 0x18 */ float Pitch;
+    /* 0x1C */ float Roll;
+    /* 0x20 */ float FieldOfView;
+    /* 0x24 */ float TurnFrames;
+    /* 0x28 */ float LeanDivisor; // divides the angle the camera leans by
+    /* 0x2C */ int LeansWithRider;
+    /* 0x30 */ int LooksAtBone;
+    /* 0x34 */ int Bone; // descriptive name: the rider's bone it looks at, -1 for the model's root, -2 for above the board
+    /* 0x38 */ int ZoomsWithDistance;
+    /* 0x3C */ float ZoomDistance; // the field of view is this over the distance and FieldOfView then
+    /* 0x40 */ int LooksBack;
 };
 
-// The second part of a camera's data, at 0x120 of it (unnamed).
+// Descriptive name: what a camera looks at, reached through a pointer.
 struct tCamLook {
     // Descriptive name: turns the shot to what the camera looks at.
-    void aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6);
-    void func_001730C0(float x, float y, float z, float value);
+    void aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sinceLanding, int leansFully, int dipsOnLanding,
+                 float yaw);
+    void setAngles(float yaw, float pitch, float roll, float fieldOfView); // descriptive name
     void func_001730D8();
 
-    /* 0x00 */ tCamLookValues Unknown00;
-    // Descriptive name: The values of the camera's aim in use.
-    /* 0x44 */ tCamLookValues* Values;
+    /* 0x00 */ tCamLookValues OwnValues;
+    /* 0x44 */ tCamLookValues* Values; // the values of the camera's aim in use
 };
 
-// Descriptive name: what a camera's position half holds; blendValues copies the whole of it.
+// Where a camera stands (our names).
 struct tCamDataValues {
-    // Descriptive name: Whether the camera follows a target.
     /* 0x000 */ int FollowsTarget; // whether the camera follows a target
-    // Descriptive name: Which target the camera follows.
-    /* 0x004 */ int Target; // which one
+    /* 0x004 */ int Target; // which target the camera follows
     /* 0x008 */ char Unknown008[8];
-    /* 0x010 */ int Unknown010; // whether it turns smoothly
-    /* 0x014 */ float Unknown014; // the part of the way it turns each frame, as a divisor
+    /* 0x010 */ int IsSmooth;
+    /* 0x014 */ float SmoothFrames; // how many frames a turn takes then
     /* 0x018 */ int Unknown018;
     /* 0x01C */ tCamShotKind Unknown01C; // the shot's 0x3C, when 0x18 is set
     /* 0x020 */ int Unknown020;
     /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
-    /* 0x028 */ int Unknown028; // whether it is the place of the bone it follows
-    // Descriptive name: The bone of the rider the camera follows, negative for other places of him.
-    /* 0x02C */ int Bone; // the bone of the rider; -1 and -2 for other places of him
-    /* 0x030 */ int Unknown030; // the stage area the position is relative to (stageAreaToWorld's which), 0 for none
+    /* 0x028 */ int FollowsBone;
+    /* 0x02C */ int Bone; // the rider's bone it follows, -1 for the board, -2 for the model's root
+    /* 0x030 */ int StageArea; // what the position is relative to, a tCamStageArea
     /* 0x034 */ char Unknown034[8];
-    /* 0x03C */ float Unknown03C; // the position: x
+    /* 0x03C */ float X; // the position
     /* 0x040 */ char Unknown040[0x28];
-    /* 0x068 */ float Unknown068; // y
+    /* 0x068 */ float Y;
     /* 0x06C */ char Unknown06C[0x28];
-    /* 0x094 */ float Unknown094; // z
+    /* 0x094 */ float Z;
     /* 0x098 */ char Unknown098[0x20];
-    // Descriptive name: The seconds left of the shake.
-    /* 0x0B8 */ float ShakeTime; // the seconds left of a shake
+    /* 0x0B8 */ float ShakeTime; // the seconds left of the shake
     /* 0x0BC */ char Unknown0BC[8];
-    // Descriptive name: How strong the shake is.
-    /* 0x0C4 */ float ShakeStrength; // how strong it is
-    /* 0x0C8 */ int Unknown0C8; // whether the camera stays behind the position
-    // Descriptive name: How far the camera stays behind its position.
-    /* 0x0CC */ float Distance; // how far
-    /* 0x0D0 */ float Unknown0D0; // how much farther, times the rider's Unknown130
-    /* 0x0D4 */ int Unknown0D4; // whether it turns with the target's direction
-    /* 0x0D8 */ int Unknown0D8; // whether it turns with the bone
-    // Descriptive name: The turn about the vertical axis.
-    /* 0x0DC */ float Yaw; // the turn about z
-    /* 0x0E0 */ int Unknown0E0;
+    /* 0x0C4 */ float ShakeStrength; // how strong the shake is
+    /* 0x0C8 */ int StaysBehind; // whether the camera keeps a distance from the position
+    /* 0x0CC */ float Distance; // how far the camera stays behind its position
+    /* 0x0D0 */ float BoostDistance; // how much farther, times the rider's BoostWarp
+    /* 0x0D4 */ int TurnsWithTarget;
+    /* 0x0D8 */ int TurnsWithBone;
+    /* 0x0DC */ float Yaw; // the turn about the vertical axis
+    /* 0x0E0 */ int MirrorsForGoofy;
     /* 0x0E4 */ char Unknown0E4[0x14];
-    /* 0x0F8 */ int Unknown0F8; // whether it takes the slope of the target's direction
-    /* 0x0FC */ int Unknown0FC; // whether it takes the bone's
-    // Descriptive name: The turn up or down.
-    /* 0x100 */ float Pitch; // the turn about x
+    /* 0x0F8 */ int TipsWithTarget; // whether it takes the slope of the target's direction
+    /* 0x0FC */ int TipsWithBone;
+    /* 0x100 */ float Pitch; // the turn up or down
     /* 0x104 */ char Unknown104[4];
-    /* 0x108 */ int Unknown108; // whether that one has limits
-    // Descriptive name: The least the pitch may be.
-    /* 0x10C */ float MinPitch;
-    // Descriptive name: The most the pitch may be.
-    /* 0x110 */ float MaxPitch;
-    /* 0x114 */ float Unknown114; // the divisor of the target's slope when it goes down
-    /* 0x118 */ float Unknown118; // and up
+    /* 0x108 */ int LimitsPitch;
+    /* 0x10C */ float MinPitch; // the least the pitch may be
+    /* 0x110 */ float MaxPitch; // the most the pitch may be
+    /* 0x114 */ float DownhillDivisor; // of the slope when the target goes down
+    /* 0x118 */ float UphillDivisor; // and up
 };
 
-// The first part of a camera's data (unnamed): it reaches its values through the pointer.
+// Descriptive name: where a camera stands, reached through a pointer.
 struct tCamData {
     // Descriptive name: sets how long and how strongly the camera shakes.
-    void setShake(float first, float second);
+    void setShake(float time, float strength);
     // Descriptive name: sets where the camera stands.
     void setPosition(float x, float y, float z);
     void func_001703B8();
     // Descriptive name: places the shot's camera: behind the target it follows, or where the file says.
-    int placeShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
+    int placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* angle);
 
-    /* 0x000 */ tCamDataValues Unknown000;
-    // Descriptive name: The values of the camera in use.
-    /* 0x11C */ tCamDataValues* Values;
+    /* 0x000 */ tCamDataValues OwnValues;
+    /* 0x11C */ tCamDataValues* Values; // the values of the camera in use
 };
-// The two parts a CamCamera points to (unnamed): setReplayCameraMode copies them one by one.
+// Descriptive name: a camera's record in a file.
 struct tCamDataPair : tCamData {
-    /* 0x120 */ tCamLook Unknown120;
-    /* 0x168 */ float Unknown168;
+    /* 0x120 */ tCamLook Look;
+    /* 0x168 */ float NearPlane;
     /* 0x16C */ char Unknown16C[4];
-    /* 0x170 */ int Unknown170;
+    /* 0x170 */ int StandsStill; // whether it keeps its place after three frames and only turns
 };
-// The camera of a name (RTTI name; vtable 0x37F558).
+// The camera of a name.
 class CamCamera : public cOfflineObject {
 public:
     CamCamera(const char* name);
@@ -201,13 +182,13 @@ public:
 };
 #include "camera/camanimation.h"
 
-// A camera path (unnamed): the names of the cameras it goes through.
+// Descriptive name: a camera path, the names of the cameras it goes through.
 struct tCamPathData {
     /* 0x000 */ char Names[20][15];
     /* 0x12C */ int Count;
-    /* 0x130 */ float Unknown130; // the speed, unless the path has its own
+    /* 0x130 */ float Speed; // unless the path has its own
 };
-// The camera path of a name (RTTI name; type-info function 0x171388, vtable 0x3814C0).
+// The camera path of a name.
 class CamPath : public cOfflineObject {
 public:
     CamPath() {}
@@ -223,42 +204,39 @@ public:
     // Descriptive name: moves along the path by a frame's distance and returns the shot there.
     tCamShot update(tCamTarget* targets, bool* ended);
 
-    // Descriptive name: The camera of the path it is at.
-    /* 0x04 */ int Index;      // the camera it is at
-    // Descriptive name: How far it is to the next camera, 0 to 1.
-    /* 0x08 */ float Amount;    // how far it is to the next one, 0 to 1
-    // Descriptive name: The last change of the amount.
-    /* 0x0C */ float LastStep;    // the last step of that
-    // Descriptive name: The position on the path.
-    /* 0x10 */ t3Vector Position; // the position
-    // Descriptive name: The speed, 0 for the path's own.
-    /* 0x1C */ float Speed;    // the speed, 0 for the path's own
-    // Descriptive name: Whether it speeds up at the start and slows down at the end, 0 to 3.
-    /* 0x20 */ int EaseMode;      // whether it speeds up at the start and slows down at the end (0 to 3)
+    /* 0x04 */ int Index; // the camera of the path it is at
+    /* 0x08 */ float Amount; // how far it is to the next camera, 0 to 1
+    /* 0x0C */ float LastStep; // the last change of the amount
+    /* 0x10 */ t3Vector Position; // the position on the path
+    /* 0x1C */ float Speed; // the speed, 0 for the path's own
+    /* 0x20 */ int EaseMode; // whether it speeds up at the start and slows down at the end, 0 to 3
     /* 0x24 */ tCamPathData* Data;
 };
+// Descriptive name.
+#define MAX_CAMERA_ACTORS 8
+
 // One of the riders a camera scene places (descriptive name).
 struct tCamSceneActor {
     /* 0x00 */ char Name[16]; // of its animation
-    /* 0x10 */ int Unknown10; // whether the entry is used
+    /* 0x10 */ int IsUsed;
     /* 0x14 */ int Who; // descriptive name: which rider it is
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C; // the stage area its position is relative to (stageAreaToWorld's which), 0 for none
+    /* 0x18 */ int IsPlaced; // whether the rider is put at the position
+    /* 0x1C */ int StageArea; // what the position is relative to, a tCamStageArea
     /* 0x20 */ t3vect Position;
     /* 0x2C */ float Angle;
 };
 
-// A camera file's record of kind 5 (unnamed).
+// Descriptive name: a scene's record in a file.
 struct tCamSceneData {
-    tCamSceneActor Actors[8];
+    tCamSceneActor Actors[MAX_CAMERA_ACTORS];
 };
 
-// The camera scene of a name (RTTI name; type-info function 0x1721E8, vtable 0x382180).
+// The camera scene of a name.
 class CamScene : public cOfflineObject {
 public:
     CamScene() {}
     CamScene(const char* name);
-    // Descriptive name: where one of the scene's riders stands, and which way he faces.
+    // Descriptive name: where one of the scene's riders stands, and which way they face.
     int getActorPosition(int index, t4Vector* position, float* angle);
 
     /* 0x4 */ int Unknown4;

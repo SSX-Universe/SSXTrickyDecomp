@@ -98,7 +98,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
     int found = 0;
     if (hitParam >= 0.0f) {
         *height = info.Ipos.Vector.Z;
-        *surface = info.HitType == 0 ? info.Stype : eST_Snow_Packed;
+        *surface = info.HitType == kHITTYPE_TERRAIN ? info.Stype : eST_Snow_Packed;
         if (normal) {
             *normal = info.Inorm;
         }
@@ -559,7 +559,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                                         info->Inst = 0;
                                         info->Stype = patch->m_eSurfaceType;
                                         info->SphTree = 0;
-                                        info->HitType = kHit_Surface;
+                                        info->HitType = kHITTYPE_TERRAIN;
                                         if (ideal < 0.0f) {
                                             return t;
                                         }
@@ -732,14 +732,14 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
                 info->Inorm = world * normal;
                 if (inst->UnknownEC->SurfaceType != eST_Undefined) {
                     if (mesh->Animation) {
-                        info->HitType = kHit_AnimatedSurface;
+                        info->HitType = kHITTYPE_ANIMATED;
                     } else {
-                        info->HitType = kHit_Surface;
+                        info->HitType = kHITTYPE_TERRAIN;
                     }
                     info->Stype = inst->UnknownEC->SurfaceType;
                     info->Inst = inst;
                 } else {
-                    info->HitType = kHit_Object;
+                    info->HitType = kHITTYPE_MODEL;
                     info->Stype = eST_Undefined;
                     info->Inst = inst;
                 }

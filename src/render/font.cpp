@@ -144,7 +144,8 @@ void cFont::downloadTexture(const SHAPE* shape)
     }
 
     TextureID =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;

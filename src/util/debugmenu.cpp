@@ -29,9 +29,8 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-// Descriptive name: The caption of the debug menu's second line.
-extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
-
+// Descriptive name: the caption of the debug menu's second line.
+extern char gDebugMenuCaption[];
 
 extern const tCFMEnumTag DisplayFormatNames[];
 extern const tCFMEnumTag StereoModeNames[];
@@ -238,7 +237,7 @@ INCLUDE_ASM("util/debugmenu", onCommand__16cGameOptionsMenuP9cMenuItemi);
 #ifdef SKIP_ASM
 tMIR cGameOptionsMenu::onCommand(cMenuItem* item, int command)
 {
-    if (item->ID == 2) {
+    if (item->ID == kGameItem_EndGame) {
         for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
             cAppMan::TheAppMan->Game->AI->Boarders[i]->doFinishEvent();
         }
@@ -253,7 +252,7 @@ INCLUDE_ASM("util/debugmenu", onChange__16cGameOptionsMenuP9cMenuItem);
 #ifdef SKIP_ASM
 void cGameOptionsMenu::onChange(cMenuItem* item)
 {
-    if (item->ID == 0) {
+    if (item->ID == kGameItem_AIPaused) {
         cAppMan::TheAppMan->Game->Unknown48 = AIPaused;
     }
 }
@@ -298,9 +297,9 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
 {
     switch (item->ID) {
     case kDebugItem_Exit:
-        gGameData.Unknown3704 = 1;
+        gGameData.HasQuit = 1;
         gGameData.applyOptions();
-        gGameData.Unknown3260 = tUnknown3260_2;
+        gGameData.NextScreen = NEXT_FRONT_END;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
         gGameData.clearAllNew();
         return MIR_PopMenu;
@@ -528,6 +527,4 @@ INCLUDE_ASM("util/debugmenu", _$_18cBezierOptionsMenu);
 // The copy of the inline function in bx/core/logprint.h.
 INCLUDE_ASM("util/debugmenu", bxLogPrint__FPce);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-char gDebugMenuCaption[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line
+char gDebugMenuCaption[] = "0123456789012345678901234567890";

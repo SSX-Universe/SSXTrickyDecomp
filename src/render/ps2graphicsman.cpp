@@ -241,7 +241,7 @@ void cPS2GraphicsMan::Init()
     FilterEnabled = true;
     FilterBrightness = 1.0f;
     SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
-    SetScreenBrightness(0.0f);
+    SetLastPictureWeight(0.0f);
     SetTVDisplayFormat(GM_FULLSCREEN);
     ModelSort = MODELSORT_DEPTH;
     SetDisplayMode(512, 448, 24, 24);
@@ -1746,27 +1746,27 @@ tRGB cPS2GraphicsMan::GetRGBScale()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", SetScreenBrightness__15cPS2GraphicsManf);
+INCLUDE_ASM("render/ps2graphicsman", SetLastPictureWeight__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::SetScreenBrightness(float brightness)
+void cPS2GraphicsMan::SetLastPictureWeight(float weight)
 {
     float low = 0.0f;
     float high = 1.0f;
     float level;
-    if (brightness < low) {
+    if (weight < low) {
         level = low;
-    } else if (high < brightness) {
+    } else if (high < weight) {
         level = high;
     } else {
-        level = brightness;
+        level = weight;
     }
     ScreenFade = static_cast<unsigned int>((1.0f - level) * 128.0f);
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", GetScreenBrightness__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", GetLastPictureWeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-float cPS2GraphicsMan::GetScreenBrightness()
+float cPS2GraphicsMan::GetLastPictureWeight()
 {
     return 1.0f - static_cast<float>(ScreenFade) * (1.0f / 128.0f);
 }
@@ -1798,24 +1798,24 @@ void cPS2GraphicsMan::PurgeTextures()
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockType);
 #ifdef SKIP_ASM
-// Makes a texture from a shape: 4 bit shapes take their palette from the image that follows them.
+// Makes a texture from a shape: 8 bit shapes take their palette from the image that follows them.
 int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType)
 {
-    int texelFormat = 0;
-    int clutFormat = 0;
+    int texelFormat = GM_TEXEL_ARGB8888;
+    int clutFormat = GM_CLUT_NONE;
     const char* clut = 0;
     switch (shape->type) {
-    case 2: {
-        texelFormat = 4;
+    case SHAPETYPE_8BIT: {
+        texelFormat = GM_TEXEL_INDEX8;
         clut = reinterpret_cast<const char*>(nextShape(shape) + 1);
-        clutFormat = 1;
+        clutFormat = GM_CLUT_ARGB8888;
         break;
     }
-    case 3:
-        texelFormat = 2;
+    case SHAPETYPE_16BIT:
+        texelFormat = GM_TEXEL_ARGB1555;
         break;
-    case 5:
-        texelFormat = 0;
+    case SHAPETYPE_32BIT:
+        texelFormat = GM_TEXEL_ARGB8888;
         break;
     }
     return AddTexture(reinterpret_cast<const char*>(shape + 1), name, shape->width, shape->height,

@@ -12,24 +12,25 @@
 // of the three kinds of value below apart.
 enum tBoardNumber { BOARDNUMBER_NONE = -1, BOARDNUMBER_COUNT = 144 };
 
-// descriptive name
-struct tRiderOption {
-    /* 0x00 */ tEntryValue Id;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+// Descriptive name: the numbers of an outfit's files.
+struct tRiderOutfit {
+    /* 0x00 */ tEntryValue SuitTexture;
+    /* 0x04 */ int HeadTexture;
+    /* 0x08 */ int BodyModel;
+    /* 0x0C */ int HeadModel;
 };
 
-// Descriptive name: Each rider's seven option records.
-static tRiderOption gRiderOptions[12][7];
+// Descriptive name: the files of each rider's seven outfits.
+static tRiderOutfit gRiderOutfits[RIDER_COUNT][7];
 // Descriptive name: The board numbers of each rider.
-static tBoardNumber gRiderBoardNumbers[12][12];
+static tBoardNumber gRiderBoardNumbers[RIDER_COUNT][12];
 // Descriptive name: whether the riders walk without a board; nothing sets it.
 extern bool gRidersWalk;
 extern bool D_003352A8;
 extern int gCheatMallora;
 extern int gCheatCharacters[1];
-extern bool gRiderOptionsPending; // set until the tables above are filled
+// Descriptive name: Set until the tables of the riders and their files are filled in..
+extern bool gRiderFilesPending; // set until the tables above are filled
 
 #endif
 
@@ -47,503 +48,143 @@ extern tStatSources kStatAttributes[4];
 #include "main/riderstats_data.inc"
 #include "main/textids.h"
 
-INCLUDE_ASM("main/riderstats", __14cUnknown169E38);
+INCLUDE_ASM("main/riderstats", __13cRosterFiller);
 #ifdef SKIP_ASM
-cUnknown169E38::cUnknown169E38()
+// Descriptive name: the files of a rider's outfit.
+#define SET_OUTFIT_FILES(rider, outfit, suitTexture, headTexture, bodyModel, headModel) \
+    gRiderOutfits[rider][outfit].SuitTexture = static_cast<tEntryValue>(suitTexture);   \
+    gRiderOutfits[rider][outfit].HeadTexture = (headTexture);                           \
+    gRiderOutfits[rider][outfit].BodyModel = (bodyModel);                               \
+    gRiderOutfits[rider][outfit].HeadModel = (headModel)
+
+// Descriptive names: the numbers of a rider's twelve boards, which follow those of the rider before.
+#define SET_BOARD_NUMBER(rider, board) \
+    gRiderBoardNumbers[rider][board] = static_cast<tBoardNumber>((rider) * 12 + (board))
+#define SET_BOARD_NUMBERS(rider) \
+    SET_BOARD_NUMBER(rider, 0); \
+    SET_BOARD_NUMBER(rider, 1); \
+    SET_BOARD_NUMBER(rider, 2); \
+    SET_BOARD_NUMBER(rider, 3); \
+    SET_BOARD_NUMBER(rider, 4); \
+    SET_BOARD_NUMBER(rider, 5); \
+    SET_BOARD_NUMBER(rider, 6); \
+    SET_BOARD_NUMBER(rider, 7); \
+    SET_BOARD_NUMBER(rider, 8); \
+    SET_BOARD_NUMBER(rider, 9); \
+    SET_BOARD_NUMBER(rider, 10); \
+    SET_BOARD_NUMBER(rider, 11)
+
+cRosterFiller::cRosterFiller()
 {
-    if (!gRiderOptionsPending) {
+    if (!gRiderFilesPending) {
         return;
     }
-    gRiderOptionsPending = false;
-    gRiderOptions[0][0].Id = static_cast<tEntryValue>(0);
-    gRiderOptions[0][0].Unknown04 = 0;
-    gRiderOptions[0][0].Unknown08 = 0;
-    gRiderOptions[0][0].Unknown0C = 0;
-    gRiderOptions[0][1].Id = static_cast<tEntryValue>(1);
-    gRiderOptions[0][1].Unknown04 = 0;
-    gRiderOptions[0][1].Unknown08 = 0;
-    gRiderOptions[0][1].Unknown0C = 0;
-    gRiderOptions[0][2].Id = static_cast<tEntryValue>(2);
-    gRiderOptions[0][2].Unknown04 = 0;
-    gRiderOptions[0][2].Unknown08 = 0;
-    gRiderOptions[0][2].Unknown0C = 0;
-    gRiderOptions[0][3].Id = static_cast<tEntryValue>(3);
-    gRiderOptions[0][3].Unknown04 = 0;
-    gRiderOptions[0][3].Unknown08 = 0;
-    gRiderOptions[0][3].Unknown0C = 0;
-    gRiderOptions[0][4].Id = static_cast<tEntryValue>(4);
-    gRiderOptions[0][4].Unknown04 = 0;
-    gRiderOptions[0][4].Unknown08 = 0;
-    gRiderOptions[0][4].Unknown0C = 0;
-    gRiderOptions[0][5].Id = static_cast<tEntryValue>(5);
-    gRiderOptions[0][5].Unknown04 = 0;
-    gRiderOptions[0][5].Unknown08 = 0;
-    gRiderOptions[0][5].Unknown0C = 0;
-    gRiderOptions[0][6].Id = static_cast<tEntryValue>(5);
-    gRiderOptions[0][6].Unknown04 = 0;
-    gRiderOptions[0][6].Unknown08 = 0;
-    gRiderOptions[0][6].Unknown0C = 0;
-    gRiderOptions[1][0].Id = static_cast<tEntryValue>(7);
-    gRiderOptions[1][0].Unknown04 = 1;
-    gRiderOptions[1][0].Unknown08 = 1;
-    gRiderOptions[1][0].Unknown0C = 1;
-    gRiderOptions[1][1].Id = static_cast<tEntryValue>(8);
-    gRiderOptions[1][1].Unknown04 = 1;
-    gRiderOptions[1][1].Unknown08 = 1;
-    gRiderOptions[1][1].Unknown0C = 1;
-    gRiderOptions[1][2].Id = static_cast<tEntryValue>(9);
-    gRiderOptions[1][2].Unknown04 = 1;
-    gRiderOptions[1][2].Unknown08 = 1;
-    gRiderOptions[1][2].Unknown0C = 1;
-    gRiderOptions[1][3].Id = static_cast<tEntryValue>(10);
-    gRiderOptions[1][3].Unknown04 = 1;
-    gRiderOptions[1][3].Unknown08 = 1;
-    gRiderOptions[1][3].Unknown0C = 1;
-    gRiderOptions[1][4].Id = static_cast<tEntryValue>(11);
-    gRiderOptions[1][4].Unknown04 = 1;
-    gRiderOptions[1][4].Unknown08 = 1;
-    gRiderOptions[1][4].Unknown0C = 1;
-    gRiderOptions[1][5].Id = static_cast<tEntryValue>(12);
-    gRiderOptions[1][5].Unknown04 = 1;
-    gRiderOptions[1][5].Unknown08 = 1;
-    gRiderOptions[1][5].Unknown0C = 1;
-    gRiderOptions[1][6].Id = static_cast<tEntryValue>(12);
-    gRiderOptions[1][6].Unknown04 = 1;
-    gRiderOptions[1][6].Unknown08 = 1;
-    gRiderOptions[1][6].Unknown0C = 1;
-    gRiderOptions[2][0].Id = static_cast<tEntryValue>(14);
-    gRiderOptions[2][0].Unknown04 = 2;
-    gRiderOptions[2][0].Unknown08 = 2;
-    gRiderOptions[2][0].Unknown0C = 2;
-    gRiderOptions[2][1].Id = static_cast<tEntryValue>(15);
-    gRiderOptions[2][1].Unknown04 = 2;
-    gRiderOptions[2][1].Unknown08 = 2;
-    gRiderOptions[2][1].Unknown0C = 2;
-    gRiderOptions[2][2].Id = static_cast<tEntryValue>(16);
-    gRiderOptions[2][2].Unknown04 = 2;
-    gRiderOptions[2][2].Unknown08 = 2;
-    gRiderOptions[2][2].Unknown0C = 2;
-    gRiderOptions[2][3].Id = static_cast<tEntryValue>(17);
-    gRiderOptions[2][3].Unknown04 = 2;
-    gRiderOptions[2][3].Unknown08 = 2;
-    gRiderOptions[2][3].Unknown0C = 2;
-    gRiderOptions[2][4].Id = static_cast<tEntryValue>(18);
-    gRiderOptions[2][4].Unknown04 = 2;
-    gRiderOptions[2][4].Unknown08 = 2;
-    gRiderOptions[2][4].Unknown0C = 2;
-    gRiderOptions[2][5].Id = static_cast<tEntryValue>(19);
-    gRiderOptions[2][5].Unknown04 = 2;
-    gRiderOptions[2][5].Unknown08 = 2;
-    gRiderOptions[2][5].Unknown0C = 2;
-    gRiderOptions[2][6].Id = static_cast<tEntryValue>(19);
-    gRiderOptions[2][6].Unknown04 = 2;
-    gRiderOptions[2][6].Unknown08 = 2;
-    gRiderOptions[2][6].Unknown0C = 2;
-    gRiderOptions[3][0].Id = static_cast<tEntryValue>(21);
-    gRiderOptions[3][0].Unknown04 = 3;
-    gRiderOptions[3][0].Unknown08 = 3;
-    gRiderOptions[3][0].Unknown0C = 3;
-    gRiderOptions[3][1].Id = static_cast<tEntryValue>(22);
-    gRiderOptions[3][1].Unknown04 = 3;
-    gRiderOptions[3][1].Unknown08 = 3;
-    gRiderOptions[3][1].Unknown0C = 3;
-    gRiderOptions[3][2].Id = static_cast<tEntryValue>(23);
-    gRiderOptions[3][2].Unknown04 = 3;
-    gRiderOptions[3][2].Unknown08 = 3;
-    gRiderOptions[3][2].Unknown0C = 3;
-    gRiderOptions[3][3].Id = static_cast<tEntryValue>(24);
-    gRiderOptions[3][3].Unknown04 = 3;
-    gRiderOptions[3][3].Unknown08 = 3;
-    gRiderOptions[3][3].Unknown0C = 3;
-    gRiderOptions[3][4].Id = static_cast<tEntryValue>(25);
-    gRiderOptions[3][4].Unknown04 = 3;
-    gRiderOptions[3][4].Unknown08 = 3;
-    gRiderOptions[3][4].Unknown0C = 3;
-    gRiderOptions[3][5].Id = static_cast<tEntryValue>(26);
-    gRiderOptions[3][5].Unknown04 = 3;
-    gRiderOptions[3][5].Unknown08 = 3;
-    gRiderOptions[3][5].Unknown0C = 3;
-    gRiderOptions[3][6].Id = static_cast<tEntryValue>(26);
-    gRiderOptions[3][6].Unknown04 = 3;
-    gRiderOptions[3][6].Unknown08 = 3;
-    gRiderOptions[3][6].Unknown0C = 3;
-    gRiderOptions[4][0].Id = static_cast<tEntryValue>(28);
-    gRiderOptions[4][0].Unknown04 = 4;
-    gRiderOptions[4][0].Unknown08 = 4;
-    gRiderOptions[4][0].Unknown0C = 4;
-    gRiderOptions[4][1].Id = static_cast<tEntryValue>(29);
-    gRiderOptions[4][1].Unknown04 = 4;
-    gRiderOptions[4][1].Unknown08 = 4;
-    gRiderOptions[4][1].Unknown0C = 4;
-    gRiderOptions[4][2].Id = static_cast<tEntryValue>(30);
-    gRiderOptions[4][2].Unknown04 = 4;
-    gRiderOptions[4][2].Unknown08 = 4;
-    gRiderOptions[4][2].Unknown0C = 4;
-    gRiderOptions[4][3].Id = static_cast<tEntryValue>(31);
-    gRiderOptions[4][3].Unknown04 = 4;
-    gRiderOptions[4][3].Unknown08 = 4;
-    gRiderOptions[4][3].Unknown0C = 4;
-    gRiderOptions[4][4].Id = static_cast<tEntryValue>(32);
-    gRiderOptions[4][4].Unknown04 = 4;
-    gRiderOptions[4][4].Unknown08 = 4;
-    gRiderOptions[4][4].Unknown0C = 4;
-    gRiderOptions[4][5].Id = static_cast<tEntryValue>(33);
-    gRiderOptions[4][5].Unknown04 = 4;
-    gRiderOptions[4][5].Unknown08 = 4;
-    gRiderOptions[4][5].Unknown0C = 4;
-    gRiderOptions[4][6].Id = static_cast<tEntryValue>(33);
-    gRiderOptions[4][6].Unknown04 = 4;
-    gRiderOptions[4][6].Unknown08 = 4;
-    gRiderOptions[4][6].Unknown0C = 4;
-    gRiderOptions[5][0].Id = static_cast<tEntryValue>(35);
-    gRiderOptions[5][0].Unknown04 = 5;
-    gRiderOptions[5][0].Unknown08 = 5;
-    gRiderOptions[5][0].Unknown0C = 5;
-    gRiderOptions[5][1].Id = static_cast<tEntryValue>(36);
-    gRiderOptions[5][1].Unknown04 = 5;
-    gRiderOptions[5][1].Unknown08 = 5;
-    gRiderOptions[5][1].Unknown0C = 5;
-    gRiderOptions[5][2].Id = static_cast<tEntryValue>(37);
-    gRiderOptions[5][2].Unknown04 = 5;
-    gRiderOptions[5][2].Unknown08 = 5;
-    gRiderOptions[5][2].Unknown0C = 5;
-    gRiderOptions[5][3].Id = static_cast<tEntryValue>(38);
-    gRiderOptions[5][3].Unknown04 = 5;
-    gRiderOptions[5][3].Unknown08 = 5;
-    gRiderOptions[5][3].Unknown0C = 5;
-    gRiderOptions[5][4].Id = static_cast<tEntryValue>(39);
-    gRiderOptions[5][4].Unknown04 = 5;
-    gRiderOptions[5][4].Unknown08 = 5;
-    gRiderOptions[5][4].Unknown0C = 5;
-    gRiderOptions[5][5].Id = static_cast<tEntryValue>(40);
-    gRiderOptions[5][5].Unknown04 = 5;
-    gRiderOptions[5][5].Unknown08 = 5;
-    gRiderOptions[5][5].Unknown0C = 5;
-    gRiderOptions[5][6].Id = static_cast<tEntryValue>(40);
-    gRiderOptions[5][6].Unknown04 = 5;
-    gRiderOptions[5][6].Unknown08 = 5;
-    gRiderOptions[5][6].Unknown0C = 5;
-    gRiderOptions[6][0].Id = static_cast<tEntryValue>(42);
-    gRiderOptions[6][0].Unknown04 = 6;
-    gRiderOptions[6][0].Unknown08 = 6;
-    gRiderOptions[6][0].Unknown0C = 6;
-    gRiderOptions[6][1].Id = static_cast<tEntryValue>(43);
-    gRiderOptions[6][1].Unknown04 = 6;
-    gRiderOptions[6][1].Unknown08 = 6;
-    gRiderOptions[6][1].Unknown0C = 6;
-    gRiderOptions[6][2].Id = static_cast<tEntryValue>(44);
-    gRiderOptions[6][2].Unknown04 = 6;
-    gRiderOptions[6][2].Unknown08 = 6;
-    gRiderOptions[6][2].Unknown0C = 6;
-    gRiderOptions[6][3].Id = static_cast<tEntryValue>(45);
-    gRiderOptions[6][3].Unknown04 = 6;
-    gRiderOptions[6][3].Unknown08 = 6;
-    gRiderOptions[6][3].Unknown0C = 6;
-    gRiderOptions[6][4].Id = static_cast<tEntryValue>(46);
-    gRiderOptions[6][4].Unknown04 = 6;
-    gRiderOptions[6][4].Unknown08 = 6;
-    gRiderOptions[6][4].Unknown0C = 6;
-    gRiderOptions[6][5].Id = static_cast<tEntryValue>(47);
-    gRiderOptions[6][5].Unknown04 = 6;
-    gRiderOptions[6][5].Unknown08 = 6;
-    gRiderOptions[6][5].Unknown0C = 6;
-    gRiderOptions[6][6].Id = static_cast<tEntryValue>(47);
-    gRiderOptions[6][6].Unknown04 = 6;
-    gRiderOptions[6][6].Unknown08 = 6;
-    gRiderOptions[6][6].Unknown0C = 6;
-    gRiderOptions[7][0].Id = static_cast<tEntryValue>(49);
-    gRiderOptions[7][0].Unknown04 = 7;
-    gRiderOptions[7][0].Unknown08 = 7;
-    gRiderOptions[7][0].Unknown0C = 7;
-    gRiderOptions[7][1].Id = static_cast<tEntryValue>(50);
-    gRiderOptions[7][1].Unknown04 = 7;
-    gRiderOptions[7][1].Unknown08 = 7;
-    gRiderOptions[7][1].Unknown0C = 7;
-    gRiderOptions[7][2].Id = static_cast<tEntryValue>(51);
-    gRiderOptions[7][2].Unknown04 = 7;
-    gRiderOptions[7][2].Unknown08 = 7;
-    gRiderOptions[7][2].Unknown0C = 7;
-    gRiderOptions[7][3].Id = static_cast<tEntryValue>(52);
-    gRiderOptions[7][3].Unknown04 = 7;
-    gRiderOptions[7][3].Unknown08 = 7;
-    gRiderOptions[7][3].Unknown0C = 7;
-    gRiderOptions[7][4].Id = static_cast<tEntryValue>(53);
-    gRiderOptions[7][4].Unknown04 = 7;
-    gRiderOptions[7][4].Unknown08 = 7;
-    gRiderOptions[7][4].Unknown0C = 7;
-    gRiderOptions[7][5].Id = static_cast<tEntryValue>(54);
-    gRiderOptions[7][5].Unknown04 = 7;
-    gRiderOptions[7][5].Unknown08 = 7;
-    gRiderOptions[7][5].Unknown0C = 7;
-    gRiderOptions[7][6].Id = static_cast<tEntryValue>(54);
-    gRiderOptions[7][6].Unknown04 = 7;
-    gRiderOptions[7][6].Unknown08 = 7;
-    gRiderOptions[7][6].Unknown0C = 7;
-    gRiderOptions[8][0].Id = static_cast<tEntryValue>(56);
-    gRiderOptions[8][0].Unknown04 = 8;
-    gRiderOptions[8][0].Unknown08 = 8;
-    gRiderOptions[8][0].Unknown0C = 8;
-    gRiderOptions[8][1].Id = static_cast<tEntryValue>(57);
-    gRiderOptions[8][1].Unknown04 = 8;
-    gRiderOptions[8][1].Unknown08 = 8;
-    gRiderOptions[8][1].Unknown0C = 8;
-    gRiderOptions[8][2].Id = static_cast<tEntryValue>(58);
-    gRiderOptions[8][2].Unknown04 = 8;
-    gRiderOptions[8][2].Unknown08 = 8;
-    gRiderOptions[8][2].Unknown0C = 8;
-    gRiderOptions[8][3].Id = static_cast<tEntryValue>(59);
-    gRiderOptions[8][3].Unknown04 = 8;
-    gRiderOptions[8][3].Unknown08 = 8;
-    gRiderOptions[8][3].Unknown0C = 8;
-    gRiderOptions[8][4].Id = static_cast<tEntryValue>(60);
-    gRiderOptions[8][4].Unknown04 = 8;
-    gRiderOptions[8][4].Unknown08 = 8;
-    gRiderOptions[8][4].Unknown0C = 8;
-    gRiderOptions[8][5].Id = static_cast<tEntryValue>(61);
-    gRiderOptions[8][5].Unknown04 = 8;
-    gRiderOptions[8][5].Unknown08 = 8;
-    gRiderOptions[8][5].Unknown0C = 8;
-    gRiderOptions[8][6].Id = static_cast<tEntryValue>(61);
-    gRiderOptions[8][6].Unknown04 = 8;
-    gRiderOptions[8][6].Unknown08 = 8;
-    gRiderOptions[8][6].Unknown0C = 8;
-    gRiderOptions[9][0].Id = static_cast<tEntryValue>(63);
-    gRiderOptions[9][0].Unknown04 = 9;
-    gRiderOptions[9][0].Unknown08 = 9;
-    gRiderOptions[9][0].Unknown0C = 9;
-    gRiderOptions[9][1].Id = static_cast<tEntryValue>(64);
-    gRiderOptions[9][1].Unknown04 = 9;
-    gRiderOptions[9][1].Unknown08 = 9;
-    gRiderOptions[9][1].Unknown0C = 9;
-    gRiderOptions[9][2].Id = static_cast<tEntryValue>(65);
-    gRiderOptions[9][2].Unknown04 = 9;
-    gRiderOptions[9][2].Unknown08 = 9;
-    gRiderOptions[9][2].Unknown0C = 9;
-    gRiderOptions[9][3].Id = static_cast<tEntryValue>(66);
-    gRiderOptions[9][3].Unknown04 = 9;
-    gRiderOptions[9][3].Unknown08 = 9;
-    gRiderOptions[9][3].Unknown0C = 9;
-    gRiderOptions[9][4].Id = static_cast<tEntryValue>(67);
-    gRiderOptions[9][4].Unknown04 = 9;
-    gRiderOptions[9][4].Unknown08 = 9;
-    gRiderOptions[9][4].Unknown0C = 9;
-    gRiderOptions[9][5].Id = static_cast<tEntryValue>(68);
-    gRiderOptions[9][5].Unknown04 = 9;
-    gRiderOptions[9][5].Unknown08 = 9;
-    gRiderOptions[9][5].Unknown0C = 9;
-    gRiderOptions[9][6].Id = static_cast<tEntryValue>(68);
-    gRiderOptions[9][6].Unknown04 = 9;
-    gRiderOptions[9][6].Unknown08 = 9;
-    gRiderOptions[9][6].Unknown0C = 9;
-    gRiderOptions[10][0].Id = static_cast<tEntryValue>(70);
-    gRiderOptions[10][0].Unknown04 = 10;
-    gRiderOptions[10][0].Unknown08 = 10;
-    gRiderOptions[10][0].Unknown0C = 10;
-    gRiderOptions[10][1].Id = static_cast<tEntryValue>(71);
-    gRiderOptions[10][1].Unknown04 = 10;
-    gRiderOptions[10][1].Unknown08 = 10;
-    gRiderOptions[10][1].Unknown0C = 10;
-    gRiderOptions[10][2].Id = static_cast<tEntryValue>(72);
-    gRiderOptions[10][2].Unknown04 = 10;
-    gRiderOptions[10][2].Unknown08 = 10;
-    gRiderOptions[10][2].Unknown0C = 10;
-    gRiderOptions[10][3].Id = static_cast<tEntryValue>(73);
-    gRiderOptions[10][3].Unknown04 = 10;
-    gRiderOptions[10][3].Unknown08 = 10;
-    gRiderOptions[10][3].Unknown0C = 10;
-    gRiderOptions[10][4].Id = static_cast<tEntryValue>(74);
-    gRiderOptions[10][4].Unknown04 = 10;
-    gRiderOptions[10][4].Unknown08 = 10;
-    gRiderOptions[10][4].Unknown0C = 10;
-    gRiderOptions[10][5].Id = static_cast<tEntryValue>(75);
-    gRiderOptions[10][5].Unknown04 = 10;
-    gRiderOptions[10][5].Unknown08 = 10;
-    gRiderOptions[10][5].Unknown0C = 10;
-    gRiderOptions[10][6].Id = static_cast<tEntryValue>(75);
-    gRiderOptions[10][6].Unknown04 = 10;
-    gRiderOptions[10][6].Unknown08 = 10;
-    gRiderOptions[10][6].Unknown0C = 10;
-    gRiderOptions[11][0].Id = static_cast<tEntryValue>(77);
-    gRiderOptions[11][0].Unknown04 = 11;
-    gRiderOptions[11][0].Unknown08 = 11;
-    gRiderOptions[11][0].Unknown0C = 11;
-    gRiderOptions[11][1].Id = static_cast<tEntryValue>(78);
-    gRiderOptions[11][1].Unknown04 = 11;
-    gRiderOptions[11][1].Unknown08 = 11;
-    gRiderOptions[11][1].Unknown0C = 11;
-    gRiderOptions[11][2].Id = static_cast<tEntryValue>(79);
-    gRiderOptions[11][2].Unknown04 = 11;
-    gRiderOptions[11][2].Unknown08 = 11;
-    gRiderOptions[11][2].Unknown0C = 11;
-    gRiderOptions[11][3].Id = static_cast<tEntryValue>(80);
-    gRiderOptions[11][3].Unknown04 = 11;
-    gRiderOptions[11][3].Unknown08 = 11;
-    gRiderOptions[11][3].Unknown0C = 11;
-    gRiderOptions[11][4].Id = static_cast<tEntryValue>(81);
-    gRiderOptions[11][4].Unknown04 = 11;
-    gRiderOptions[11][4].Unknown08 = 11;
-    gRiderOptions[11][4].Unknown0C = 11;
-    gRiderOptions[11][5].Id = static_cast<tEntryValue>(82);
-    gRiderOptions[11][5].Unknown04 = 11;
-    gRiderOptions[11][5].Unknown08 = 11;
-    gRiderOptions[11][5].Unknown0C = 11;
-    gRiderOptions[11][6].Id = static_cast<tEntryValue>(82);
-    gRiderOptions[11][6].Unknown04 = 11;
-    gRiderOptions[11][6].Unknown08 = 11;
-    gRiderOptions[11][6].Unknown0C = 11;
-    gRiderBoardNumbers[0][0] = static_cast<tBoardNumber>(0);
-    gRiderBoardNumbers[0][1] = static_cast<tBoardNumber>(1);
-    gRiderBoardNumbers[0][2] = static_cast<tBoardNumber>(2);
-    gRiderBoardNumbers[0][3] = static_cast<tBoardNumber>(3);
-    gRiderBoardNumbers[0][4] = static_cast<tBoardNumber>(4);
-    gRiderBoardNumbers[0][5] = static_cast<tBoardNumber>(5);
-    gRiderBoardNumbers[0][6] = static_cast<tBoardNumber>(6);
-    gRiderBoardNumbers[0][7] = static_cast<tBoardNumber>(7);
-    gRiderBoardNumbers[0][8] = static_cast<tBoardNumber>(8);
-    gRiderBoardNumbers[0][9] = static_cast<tBoardNumber>(9);
-    gRiderBoardNumbers[0][10] = static_cast<tBoardNumber>(10);
-    gRiderBoardNumbers[0][11] = static_cast<tBoardNumber>(11);
-    gRiderBoardNumbers[1][0] = static_cast<tBoardNumber>(12);
-    gRiderBoardNumbers[1][1] = static_cast<tBoardNumber>(13);
-    gRiderBoardNumbers[1][2] = static_cast<tBoardNumber>(14);
-    gRiderBoardNumbers[1][3] = static_cast<tBoardNumber>(15);
-    gRiderBoardNumbers[1][4] = static_cast<tBoardNumber>(16);
-    gRiderBoardNumbers[1][5] = static_cast<tBoardNumber>(17);
-    gRiderBoardNumbers[1][6] = static_cast<tBoardNumber>(18);
-    gRiderBoardNumbers[1][7] = static_cast<tBoardNumber>(19);
-    gRiderBoardNumbers[1][8] = static_cast<tBoardNumber>(20);
-    gRiderBoardNumbers[1][9] = static_cast<tBoardNumber>(21);
-    gRiderBoardNumbers[1][10] = static_cast<tBoardNumber>(22);
-    gRiderBoardNumbers[1][11] = static_cast<tBoardNumber>(23);
-    gRiderBoardNumbers[2][0] = static_cast<tBoardNumber>(24);
-    gRiderBoardNumbers[2][1] = static_cast<tBoardNumber>(25);
-    gRiderBoardNumbers[2][2] = static_cast<tBoardNumber>(26);
-    gRiderBoardNumbers[2][3] = static_cast<tBoardNumber>(27);
-    gRiderBoardNumbers[2][4] = static_cast<tBoardNumber>(28);
-    gRiderBoardNumbers[2][5] = static_cast<tBoardNumber>(29);
-    gRiderBoardNumbers[2][6] = static_cast<tBoardNumber>(30);
-    gRiderBoardNumbers[2][7] = static_cast<tBoardNumber>(31);
-    gRiderBoardNumbers[2][8] = static_cast<tBoardNumber>(32);
-    gRiderBoardNumbers[2][9] = static_cast<tBoardNumber>(33);
-    gRiderBoardNumbers[2][10] = static_cast<tBoardNumber>(34);
-    gRiderBoardNumbers[2][11] = static_cast<tBoardNumber>(35);
-    gRiderBoardNumbers[3][0] = static_cast<tBoardNumber>(36);
-    gRiderBoardNumbers[3][1] = static_cast<tBoardNumber>(37);
-    gRiderBoardNumbers[3][2] = static_cast<tBoardNumber>(38);
-    gRiderBoardNumbers[3][3] = static_cast<tBoardNumber>(39);
-    gRiderBoardNumbers[3][4] = static_cast<tBoardNumber>(40);
-    gRiderBoardNumbers[3][5] = static_cast<tBoardNumber>(41);
-    gRiderBoardNumbers[3][6] = static_cast<tBoardNumber>(42);
-    gRiderBoardNumbers[3][7] = static_cast<tBoardNumber>(43);
-    gRiderBoardNumbers[3][8] = static_cast<tBoardNumber>(44);
-    gRiderBoardNumbers[3][9] = static_cast<tBoardNumber>(45);
-    gRiderBoardNumbers[3][10] = static_cast<tBoardNumber>(46);
-    gRiderBoardNumbers[3][11] = static_cast<tBoardNumber>(47);
-    gRiderBoardNumbers[4][0] = static_cast<tBoardNumber>(48);
-    gRiderBoardNumbers[4][1] = static_cast<tBoardNumber>(49);
-    gRiderBoardNumbers[4][2] = static_cast<tBoardNumber>(50);
-    gRiderBoardNumbers[4][3] = static_cast<tBoardNumber>(51);
-    gRiderBoardNumbers[4][4] = static_cast<tBoardNumber>(52);
-    gRiderBoardNumbers[4][5] = static_cast<tBoardNumber>(53);
-    gRiderBoardNumbers[4][6] = static_cast<tBoardNumber>(54);
-    gRiderBoardNumbers[4][7] = static_cast<tBoardNumber>(55);
-    gRiderBoardNumbers[4][8] = static_cast<tBoardNumber>(56);
-    gRiderBoardNumbers[4][9] = static_cast<tBoardNumber>(57);
-    gRiderBoardNumbers[4][10] = static_cast<tBoardNumber>(58);
-    gRiderBoardNumbers[4][11] = static_cast<tBoardNumber>(59);
-    gRiderBoardNumbers[5][0] = static_cast<tBoardNumber>(60);
-    gRiderBoardNumbers[5][1] = static_cast<tBoardNumber>(61);
-    gRiderBoardNumbers[5][2] = static_cast<tBoardNumber>(62);
-    gRiderBoardNumbers[5][3] = static_cast<tBoardNumber>(63);
-    gRiderBoardNumbers[5][4] = static_cast<tBoardNumber>(64);
-    gRiderBoardNumbers[5][5] = static_cast<tBoardNumber>(65);
-    gRiderBoardNumbers[5][6] = static_cast<tBoardNumber>(66);
-    gRiderBoardNumbers[5][7] = static_cast<tBoardNumber>(67);
-    gRiderBoardNumbers[5][8] = static_cast<tBoardNumber>(68);
-    gRiderBoardNumbers[5][9] = static_cast<tBoardNumber>(69);
-    gRiderBoardNumbers[5][10] = static_cast<tBoardNumber>(70);
-    gRiderBoardNumbers[5][11] = static_cast<tBoardNumber>(71);
-    gRiderBoardNumbers[6][0] = static_cast<tBoardNumber>(72);
-    gRiderBoardNumbers[6][1] = static_cast<tBoardNumber>(73);
-    gRiderBoardNumbers[6][2] = static_cast<tBoardNumber>(74);
-    gRiderBoardNumbers[6][3] = static_cast<tBoardNumber>(75);
-    gRiderBoardNumbers[6][4] = static_cast<tBoardNumber>(76);
-    gRiderBoardNumbers[6][5] = static_cast<tBoardNumber>(77);
-    gRiderBoardNumbers[6][6] = static_cast<tBoardNumber>(78);
-    gRiderBoardNumbers[6][7] = static_cast<tBoardNumber>(79);
-    gRiderBoardNumbers[6][8] = static_cast<tBoardNumber>(80);
-    gRiderBoardNumbers[6][9] = static_cast<tBoardNumber>(81);
-    gRiderBoardNumbers[6][10] = static_cast<tBoardNumber>(82);
-    gRiderBoardNumbers[6][11] = static_cast<tBoardNumber>(83);
-    gRiderBoardNumbers[7][0] = static_cast<tBoardNumber>(84);
-    gRiderBoardNumbers[7][1] = static_cast<tBoardNumber>(85);
-    gRiderBoardNumbers[7][2] = static_cast<tBoardNumber>(86);
-    gRiderBoardNumbers[7][3] = static_cast<tBoardNumber>(87);
-    gRiderBoardNumbers[7][4] = static_cast<tBoardNumber>(88);
-    gRiderBoardNumbers[7][5] = static_cast<tBoardNumber>(89);
-    gRiderBoardNumbers[7][6] = static_cast<tBoardNumber>(90);
-    gRiderBoardNumbers[7][7] = static_cast<tBoardNumber>(91);
-    gRiderBoardNumbers[7][8] = static_cast<tBoardNumber>(92);
-    gRiderBoardNumbers[7][9] = static_cast<tBoardNumber>(93);
-    gRiderBoardNumbers[7][10] = static_cast<tBoardNumber>(94);
-    gRiderBoardNumbers[7][11] = static_cast<tBoardNumber>(95);
-    gRiderBoardNumbers[8][0] = static_cast<tBoardNumber>(96);
-    gRiderBoardNumbers[8][1] = static_cast<tBoardNumber>(97);
-    gRiderBoardNumbers[8][2] = static_cast<tBoardNumber>(98);
-    gRiderBoardNumbers[8][3] = static_cast<tBoardNumber>(99);
-    gRiderBoardNumbers[8][4] = static_cast<tBoardNumber>(100);
-    gRiderBoardNumbers[8][5] = static_cast<tBoardNumber>(101);
-    gRiderBoardNumbers[8][6] = static_cast<tBoardNumber>(102);
-    gRiderBoardNumbers[8][7] = static_cast<tBoardNumber>(103);
-    gRiderBoardNumbers[8][8] = static_cast<tBoardNumber>(104);
-    gRiderBoardNumbers[8][9] = static_cast<tBoardNumber>(105);
-    gRiderBoardNumbers[8][10] = static_cast<tBoardNumber>(106);
-    gRiderBoardNumbers[8][11] = static_cast<tBoardNumber>(107);
-    gRiderBoardNumbers[9][0] = static_cast<tBoardNumber>(108);
-    gRiderBoardNumbers[9][1] = static_cast<tBoardNumber>(109);
-    gRiderBoardNumbers[9][2] = static_cast<tBoardNumber>(110);
-    gRiderBoardNumbers[9][3] = static_cast<tBoardNumber>(111);
-    gRiderBoardNumbers[9][4] = static_cast<tBoardNumber>(112);
-    gRiderBoardNumbers[9][5] = static_cast<tBoardNumber>(113);
-    gRiderBoardNumbers[9][6] = static_cast<tBoardNumber>(114);
-    gRiderBoardNumbers[9][7] = static_cast<tBoardNumber>(115);
-    gRiderBoardNumbers[9][8] = static_cast<tBoardNumber>(116);
-    gRiderBoardNumbers[9][9] = static_cast<tBoardNumber>(117);
-    gRiderBoardNumbers[9][10] = static_cast<tBoardNumber>(118);
-    gRiderBoardNumbers[9][11] = static_cast<tBoardNumber>(119);
-    gRiderBoardNumbers[10][0] = static_cast<tBoardNumber>(120);
-    gRiderBoardNumbers[10][1] = static_cast<tBoardNumber>(121);
-    gRiderBoardNumbers[10][2] = static_cast<tBoardNumber>(122);
-    gRiderBoardNumbers[10][3] = static_cast<tBoardNumber>(123);
-    gRiderBoardNumbers[10][4] = static_cast<tBoardNumber>(124);
-    gRiderBoardNumbers[10][5] = static_cast<tBoardNumber>(125);
-    gRiderBoardNumbers[10][6] = static_cast<tBoardNumber>(126);
-    gRiderBoardNumbers[10][7] = static_cast<tBoardNumber>(127);
-    gRiderBoardNumbers[10][8] = static_cast<tBoardNumber>(128);
-    gRiderBoardNumbers[10][9] = static_cast<tBoardNumber>(129);
-    gRiderBoardNumbers[10][10] = static_cast<tBoardNumber>(130);
-    gRiderBoardNumbers[10][11] = static_cast<tBoardNumber>(131);
-    gRiderBoardNumbers[11][0] = static_cast<tBoardNumber>(132);
-    gRiderBoardNumbers[11][1] = static_cast<tBoardNumber>(133);
-    gRiderBoardNumbers[11][2] = static_cast<tBoardNumber>(134);
-    gRiderBoardNumbers[11][3] = static_cast<tBoardNumber>(135);
-    gRiderBoardNumbers[11][4] = static_cast<tBoardNumber>(136);
-    gRiderBoardNumbers[11][5] = static_cast<tBoardNumber>(137);
-    gRiderBoardNumbers[11][6] = static_cast<tBoardNumber>(138);
-    gRiderBoardNumbers[11][7] = static_cast<tBoardNumber>(139);
-    gRiderBoardNumbers[11][8] = static_cast<tBoardNumber>(140);
-    gRiderBoardNumbers[11][9] = static_cast<tBoardNumber>(141);
-    gRiderBoardNumbers[11][10] = static_cast<tBoardNumber>(142);
-    gRiderBoardNumbers[11][11] = static_cast<tBoardNumber>(143);
+    gRiderFilesPending = false;
+    SET_OUTFIT_FILES(RIDER_EDDIE, 0, 0, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 1, 1, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 2, 2, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 3, 3, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 4, 4, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 5, 5, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_EDDIE, 6, 5, 0, 0, 0);
+    SET_OUTFIT_FILES(RIDER_KAORI, 0, 7, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 1, 8, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 2, 9, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 3, 10, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 4, 11, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 5, 12, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_KAORI, 6, 12, 1, 1, 1);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 0, 14, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 1, 15, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 2, 16, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 3, 17, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 4, 18, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 5, 19, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_LUTHER, 6, 19, 2, 2, 2);
+    SET_OUTFIT_FILES(RIDER_MAC, 0, 21, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 1, 22, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 2, 23, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 3, 24, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 4, 25, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 5, 26, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MAC, 6, 26, 3, 3, 3);
+    SET_OUTFIT_FILES(RIDER_MOBY, 0, 28, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 1, 29, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 2, 30, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 3, 31, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 4, 32, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 5, 33, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_MOBY, 6, 33, 4, 4, 4);
+    SET_OUTFIT_FILES(RIDER_ZOE, 0, 35, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 1, 36, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 2, 37, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 3, 38, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 4, 39, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 5, 40, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_ZOE, 6, 40, 5, 5, 5);
+    SET_OUTFIT_FILES(RIDER_JP, 0, 42, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 1, 43, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 2, 44, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 3, 45, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 4, 46, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 5, 47, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_JP, 6, 47, 6, 6, 6);
+    SET_OUTFIT_FILES(RIDER_ELISE, 0, 49, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 1, 50, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 2, 51, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 3, 52, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 4, 53, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 5, 54, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_ELISE, 6, 54, 7, 7, 7);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 0, 56, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 1, 57, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 2, 58, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 3, 59, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 4, 60, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 5, 61, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_PSYMON, 6, 61, 8, 8, 8);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 0, 63, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 1, 64, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 2, 65, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 3, 66, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 4, 67, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 5, 68, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_SEEIAH, 6, 68, 9, 9, 9);
+    SET_OUTFIT_FILES(RIDER_BRODI, 0, 70, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 1, 71, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 2, 72, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 3, 73, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 4, 74, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 5, 75, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_BRODI, 6, 75, 10, 10, 10);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 0, 77, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 1, 78, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 2, 79, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 3, 80, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 4, 81, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 5, 82, 11, 11, 11);
+    SET_OUTFIT_FILES(RIDER_MARISOL, 6, 82, 11, 11, 11);
+    SET_BOARD_NUMBERS(RIDER_EDDIE);
+    SET_BOARD_NUMBERS(RIDER_KAORI);
+    SET_BOARD_NUMBERS(RIDER_LUTHER);
+    SET_BOARD_NUMBERS(RIDER_MAC);
+    SET_BOARD_NUMBERS(RIDER_MOBY);
+    SET_BOARD_NUMBERS(RIDER_ZOE);
+    SET_BOARD_NUMBERS(RIDER_JP);
+    SET_BOARD_NUMBERS(RIDER_ELISE);
+    SET_BOARD_NUMBERS(RIDER_PSYMON);
+    SET_BOARD_NUMBERS(RIDER_SEEIAH);
+    SET_BOARD_NUMBERS(RIDER_BRODI);
+    SET_BOARD_NUMBERS(RIDER_MARISOL);
     for (int i = 0; i < 1; i++) {
         gCheatCharacters[i] = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", _$_14cUnknown169E38);
+INCLUDE_ASM("main/riderstats", _$_13cRosterFiller);
 #ifdef SKIP_ASM
-cUnknown169E38::~cUnknown169E38()
+cRosterFiller::~cRosterFiller()
 {
 }
 #endif
@@ -562,83 +203,83 @@ void cGameData::toggleCharacterCheat(int index)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", setupPlayer__14cUnknown169E38P11tPlayerSlotP12tRosterEntry);
+INCLUDE_ASM("main/riderstats", setupPlayer__13cRosterFillerP11tPlayerSlotP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a player.
-void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
+void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
 {
-    tRiderSetup* info = slot->Info;
-    const tRiderRecord* record = &riderRecord(info->Rider);
-    const tBoardInfo* board = &riderBoard(info->Rider, info->Board);
-    tRiderProgress* extra = slot->Progress;
-    bool raised = false;
+    tRiderSetup* setup = slot->Info;
+    const tRiderRecord* record = &riderRecord(setup->Rider);
+    const tBoardInfo* board = &riderBoard(setup->Rider, setup->Board);
+    tRiderProgress* progress = slot->Progress;
+    bool isAtMost = false;
 
     libc__strcpy_newlib_(entry->Name, slot->Name);
-    entry->Rider = record->Unknown00;
-    entry->Unknown3C = record->Unknown00;
-    entry->Weight = record->Unknown20;
-    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
-    entry->Scale = record->Unknown24;
-    entry->Speaker = record->Unknown34;
-    entry->IsGoofy = info->Unknown04;
+    entry->Rider = record->Rider;
+    entry->AnimRider = record->Rider;
+    entry->Weight = record->Weight;
+    entry->TrickSet = static_cast<tEntryValue>(record->TrickSet);
+    entry->Scale = record->Scale;
+    entry->Speaker = record->Speaker;
+    entry->IsGoofy = setup->IsGoofy;
     entry->SlotId = slot->Id;
     entry->PadConfig = slot->PadConfig;
     entry->Slot = gGameData.findSlot(slot->Id);
-    entry->BoardKind = board->Unknown08;
+    entry->BoardKind = board->Kind;
     entry->Unknown67 = entry->Unknown66 = -1;
     if (gGameData.Roster.Mode == kGameModeLesson) {
-        entry->Unknown78 = false;
+        entry->WalksWithoutBoard = false;
         entry->Unknown7C = false;
     } else {
-        entry->Unknown78 = gRidersWalk;
+        entry->WalksWithoutBoard = gRidersWalk;
         entry->Unknown7C = D_003352A8;
     }
     entry->StartBoost = 0.0f;
-    entry->Unknown80 = static_cast<tEntryValue>(2);
+    entry->CheatCharacter = static_cast<tEntryValue>(2);
     entry->Rank = gGameData.getRank(slot->Id);
-    entry->Unknown4C = getSuitTextureId(record->Unknown00, info->Outfit);
-    entry->Unknown50 = getBodyModelId(record->Unknown00, info->Outfit);
-    entry->Unknown54 = getHeadTextureId(record->Unknown00, info->Outfit);
-    entry->Unknown58 = getHeadModelId(record->Unknown00, info->Outfit);
-    entry->Unknown48 = getBoardTextureId(record->Unknown00, info->Board);
+    entry->SuitTexture = getSuitTextureId(record->Rider, setup->Outfit);
+    entry->BodyModel = getBodyModelId(record->Rider, setup->Outfit);
+    entry->HeadTexture = getHeadTextureId(record->Rider, setup->Outfit);
+    entry->HeadModel = getHeadModelId(record->Rider, setup->Outfit);
+    entry->BoardTexture = getBoardTextureId(record->Rider, setup->Board);
     if (gCheatCharacters[0]) {
-        entry->Unknown80 = static_cast<tEntryValue>(0);
-        entry->Unknown50 = static_cast<tEntryValue>(12);
-        entry->Unknown54 = static_cast<tEntryValue>(12);
-        entry->Unknown4C = static_cast<tEntryValue>(0x54);
-        entry->Unknown58 = static_cast<tEntryValue>(12);
-        entry->Unknown48 = static_cast<tEntryValue>(0x91);
+        entry->CheatCharacter = static_cast<tEntryValue>(0);
+        entry->BodyModel = static_cast<tEntryValue>(12);
+        entry->HeadTexture = static_cast<tEntryValue>(12);
+        entry->SuitTexture = static_cast<tEntryValue>(84);
+        entry->HeadModel = static_cast<tEntryValue>(12);
+        entry->BoardTexture = static_cast<tEntryValue>(145);
         if (gGameData.Roster.Mode != kGameModeLesson) {
-            entry->Unknown3C = static_cast<tRiderId>(1);
+            entry->AnimRider = RIDER_KAORI;
             entry->Scale = 0.8f;
         }
     }
-    if (entry->Unknown80 != 2) {
-        raised = true;
+    if (entry->CheatCharacter != 2) {
+        isAtMost = true;
         entry->Speaker = 12;
     }
     if (gCheatMallora && entry->Rider == RIDER_ELISE) {
-        entry->Unknown4C = static_cast<tEntryValue>(0x55);
-        entry->Unknown48 = static_cast<tEntryValue>(0x90);
-        raised = true;
+        entry->SuitTexture = static_cast<tEntryValue>(85);
+        entry->BoardTexture = static_cast<tEntryValue>(144);
+        isAtMost = true;
     }
 
-    // The sixteen values: the rider's own, raised by the player's stats and the board.
+    // The sixteen abilities: the rider's own, isAtMost by the player's stats and the board.
     unsigned char stats[4];
-    MEM_copy(entry->Stats, record->Unknown0C, 16);
-    averageStats(stats, record->Unknown0C);
+    MEM_copy(entry->Stats, record->Stats, 16);
+    averageStats(stats, record->Stats);
     for (int i = 0; i < 4; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
         float amount;
         if (stats[i] == 100) {
             amount = 0.0f;
         } else {
-            amount = static_cast<float>(extra->ScaledStats[i] - stats[i]) / static_cast<float>(100 - stats[i]);
+            amount = static_cast<float>(progress->ScaledStats[i] - stats[i]) / static_cast<float>(100 - stats[i]);
         }
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
-            float value = record->Unknown0C[index];
-            if ((gCheatMaxAttrib || raised) && gGameData.getRoster()->Mode != kGameModeLesson) {
+            float value = record->Stats[index];
+            if ((gCheatMaxAttrib || isAtMost) && gGameData.getRoster()->Mode != kGameModeLesson) {
                 entry->Stats[index] = record->StatScale[i];
             } else {
                 entry->Stats[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
@@ -651,55 +292,55 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", setupComputer__14cUnknown169E38P12tRiderRecordP10tSlotValueP12tRosterEntry);
+INCLUDE_ASM("main/riderstats", setupComputer__13cRosterFillerP12tRiderRecordP14tRivalProgressP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a rider of the computer, with a random outfit and board.
-void cUnknown169E38::setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry)
+void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, tRosterEntry* entry)
 {
-    libc__strcpy_newlib_(entry->Name, record->Unknown04);
+    libc__strcpy_newlib_(entry->Name, record->Name);
     int outfit = BXrand() % 5;
     int board = BXrand() % 12;
-    entry->Rider = record->Unknown00;
-    entry->Unknown3C = record->Unknown00;
-    entry->Weight = record->Unknown20;
-    entry->Scale = record->Unknown24;
-    entry->IsGoofy = record->Unknown28;
-    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
-    entry->BoardKind = riderBoard(entry->Rider, board).Unknown08;
-    entry->Speaker = record->Unknown34;
+    entry->Rider = record->Rider;
+    entry->AnimRider = record->Rider;
+    entry->Weight = record->Weight;
+    entry->Scale = record->Scale;
+    entry->IsGoofy = record->IsGoofy;
+    entry->TrickSet = static_cast<tEntryValue>(record->TrickSet);
+    entry->BoardKind = riderBoard(entry->Rider, board).Kind;
+    entry->Speaker = record->Speaker;
     entry->SlotId = -1;
     entry->Unknown66 = -1;
     entry->Unknown67 = -1;
     entry->StartBoost = 0.0f;
     entry->Rank = 0;
-    entry->Unknown78 = false;
+    entry->WalksWithoutBoard = false;
     entry->Unknown7C = false;
     entry->PadConfig = -1;
     entry->Slot = -1;
-    entry->Unknown80 = static_cast<tEntryValue>(2);
-    entry->Unknown4C = getSuitTextureId(record->Unknown00, outfit);
-    entry->Unknown50 = getBodyModelId(record->Unknown00, outfit);
-    entry->Unknown54 = getHeadTextureId(record->Unknown00, outfit);
-    entry->Unknown58 = getHeadModelId(record->Unknown00, outfit);
-    entry->Unknown48 = getBoardTextureId(record->Unknown00, board);
-    MEM_copy(entry->Stats, record->Unknown0C, 16);
-    if (value) {
+    entry->CheatCharacter = static_cast<tEntryValue>(2);
+    entry->SuitTexture = getSuitTextureId(record->Rider, outfit);
+    entry->BodyModel = getBodyModelId(record->Rider, outfit);
+    entry->HeadTexture = getHeadTextureId(record->Rider, outfit);
+    entry->HeadModel = getHeadModelId(record->Rider, outfit);
+    entry->BoardTexture = getBoardTextureId(record->Rider, board);
+    MEM_copy(entry->Stats, record->Stats, 16);
+    if (rival) {
         unsigned char stats[4];
-        averageStats(stats, record->Unknown0C);
+        averageStats(stats, record->Stats);
         float bonus = 0.0f;
         for (int i = 0; i < 4; i++) {
             float amount;
             if (stats[i] == 100) {
                 amount = 0.0f;
             } else {
-                amount = value->Unknown00 * 0.25f / static_cast<float>(100 - stats[i]);
+                amount = rival->PointsWon * 0.25f / static_cast<float>(100 - stats[i]);
             }
             if (amount > 1.0f) {
                 amount = 1.0f;
             }
             for (int j = 0; j < kStatAttributes[i].Count; j++) {
                 int index = kStatAttributes[i].Indices[j];
-                float start = record->Unknown0C[index];
+                float start = record->Stats[index];
                 if (gCheatMaxAttrib) {
                     entry->Stats[index] = record->StatScale[i];
                 } else {
@@ -714,49 +355,49 @@ void cUnknown169E38::setupComputer(tRiderRecord* record, tSlotValue* value, tRos
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getBoardTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getBoardTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getBoardTextureId(int rider, int index)
+tEntryValue cRosterFiller::getBoardTextureId(int rider, int board)
 {
-    return static_cast<tEntryValue>(static_cast<int>(gRiderBoardNumbers[rider][index])); // no direct cast between enums
+    return static_cast<tEntryValue>(static_cast<int>(gRiderBoardNumbers[rider][board])); // no direct cast between enums
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getSuitTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getSuitTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getSuitTextureId(int rider, int index)
+tEntryValue cRosterFiller::getSuitTextureId(int rider, int outfit)
 {
-    return gRiderOptions[rider][index].Id;
+    return gRiderOutfits[rider][outfit].SuitTexture;
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getBodyModelId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getBodyModelId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getBodyModelId(int rider, int index)
+tEntryValue cRosterFiller::getBodyModelId(int rider, int outfit)
 {
-    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown08);
+    return static_cast<tEntryValue>(gRiderOutfits[rider][outfit].BodyModel);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getHeadTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getHeadTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getHeadTextureId(int rider, int index)
+tEntryValue cRosterFiller::getHeadTextureId(int rider, int outfit)
 {
-    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown04);
+    return static_cast<tEntryValue>(gRiderOutfits[rider][outfit].HeadTexture);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getHeadModelId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getHeadModelId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getHeadModelId(int rider, int index)
+tEntryValue cRosterFiller::getHeadModelId(int rider, int outfit)
 {
-    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown0C);
+    return static_cast<tEntryValue>(gRiderOutfits[rider][outfit].HeadModel);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", averageStats__14cUnknown169E38PUcPCUc);
+INCLUDE_ASM("main/riderstats", averageStats__13cRosterFillerPUcPCUc);
 #ifdef SKIP_ASM
-void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* values)
+void cRosterFiller::averageStats(unsigned char* out, const unsigned char* values)
 {
     for (int i = 0; i < 4; i++) {
         int count = kStatAttributes[i].Count;
@@ -769,142 +410,140 @@ void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* value
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B330__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getDifficultyText__9cGameDatai);
 #ifdef SKIP_ASM
-// Four texts of a course (unnamed), from the text table.
-const unsigned short* cGameData::func_0016B330(int course)
+const unsigned short* cGameData::getDifficultyText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_difficulty);
+        return appText(kGaribaldi_difficulty);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_difficulty);
+        return appText(kSnowdream_difficulty);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_difficulty);
+        return appText(kElysium_difficulty);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_difficulty);
+        return appText(kMesablanca_difficulty);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_difficulty);
+        return appText(kMerqueryCity_difficulty);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_difficulty);
+        return appText(kAlohaIcejam_difficulty);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_difficulty);
+        return appText(kPipedream_difficulty);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_difficulty);
+        return appText(kTokyoMegaplex_difficulty);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_difficulty);
+        return appText(kUntracked_difficulty);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_difficulty);
+        return appText(kAlaska_difficulty);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_difficulty);
+        return appText(kInvalid_difficulty);
     }
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B3F8__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getLocationText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B3F8(int course)
+const unsigned short* cGameData::getLocationText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_location);
+        return appText(kGaribaldi_location);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_location);
+        return appText(kSnowdream_location);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_location);
+        return appText(kElysium_location);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_location);
+        return appText(kMesablanca_location);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_location);
+        return appText(kMerqueryCity_location);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_location);
+        return appText(kAlohaIcejam_location);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_location);
+        return appText(kPipedream_location);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_location);
+        return appText(kTokyoMegaplex_location);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_location);
+        return appText(kUntracked_location);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_location);
+        return appText(kAlaska_location);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_location);
+        return appText(kInvalid_location);
     }
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B4C0__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getVerticalDropText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B4C0(int course)
+const unsigned short* cGameData::getVerticalDropText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_verticaldrop);
+        return appText(kGaribaldi_verticaldrop);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_verticaldrop);
+        return appText(kSnowdream_verticaldrop);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_verticaldrop);
+        return appText(kElysium_verticaldrop);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_verticaldrop);
+        return appText(kMesablanca_verticaldrop);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_verticaldrop);
+        return appText(kMerqueryCity_verticaldrop);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_verticaldrop);
+        return appText(kAlohaIcejam_verticaldrop);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_verticaldrop);
+        return appText(kPipedream_verticaldrop);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_verticaldrop);
+        return appText(kTokyoMegaplex_verticaldrop);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_verticaldrop);
+        return appText(kUntracked_verticaldrop);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_verticaldrop);
+        return appText(kAlaska_verticaldrop);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_verticaldrop);
+        return appText(kInvalid_verticaldrop);
     }
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B588__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getLengthText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B588(int course)
+const unsigned short* cGameData::getLengthText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kGaribaldi_length);
+        return appText(kGaribaldi_length);
     case kVenueSnowdream:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kSnowdream_length);
+        return appText(kSnowdream_length);
     case kVenueElysiumAlps:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kElysium_length);
+        return appText(kElysium_length);
     case kVenueMesablanca:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMesablanca_length);
+        return appText(kMesablanca_length);
     case kVenueMerquryCity:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMerqueryCity_length);
+        return appText(kMerqueryCity_length);
     case kVenueAlohaIceJam:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlohaIcejam_length);
+        return appText(kAlohaIcejam_length);
     case kVenuePipedream:
     case kVenueBigAirDome:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kPipedream_length);
+        return appText(kPipedream_length);
     case kVenueTokyoMegaplex:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTokyoMegaplex_length);
+        return appText(kTokyoMegaplex_length);
     case kVenueUntracked:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kUntracked_length);
+        return appText(kUntracked_length);
     case kVenueAlaska:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kAlaska_length);
+        return appText(kAlaska_length);
     case kVenueTrickTutorial:
     default:
-        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kInvalid_length);
+        return appText(kInvalid_length);
     }
 }
 #endif
 
 INCLUDE_ASM("main/riderstats", getTrackNameId__9cGameDatai);
 #ifdef SKIP_ASM
-// Three text ids and two factors of a course (unnamed).
 int cGameData::getTrackNameId(int course)
 {
     switch (course) {
@@ -936,9 +575,9 @@ int cGameData::getTrackNameId(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B6D8__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getMapX__9cGameDatai);
 #ifdef SKIP_ASM
-float cGameData::func_0016B6D8(int course)
+float cGameData::getMapX(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -967,9 +606,9 @@ float cGameData::func_0016B6D8(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B7B0__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getMapY__9cGameDatai);
 #ifdef SKIP_ASM
-float cGameData::func_0016B7B0(int course)
+float cGameData::getMapY(int course)
 {
     switch (course) {
     case kVenueGaribaldi:

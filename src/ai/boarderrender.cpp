@@ -154,7 +154,7 @@ void cAIUnknown3E0PartA320::addTrail(cBoarder* boarder, const t4Vector& position
                                           const t4Vector& b)
 {
     const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
-    if (boarder->HitType == kHit_AnimatedSurface || surface->Unknown58 < 0.02f || b.Vector.Z < 0.3f) {
+    if (boarder->HitType == kHITTYPE_ANIMATED || surface->StripOpacity < 0.02f || b.Vector.Z < 0.3f) {
         return;
     }
     float distance = ~(position - LastPosition);
@@ -178,7 +178,7 @@ void cAIUnknown3E0PartA320::addTrail(cBoarder* boarder, const t4Vector& position
     strip.Unknown320 = position + 5.0f * b;
     strip.Unknown330 = throwVelocity(boarder->Velocity - b * (boarder->Velocity * b), b);
     float size = frand(250.0f, 400.0f);
-    shapeArch(strip, size, b, up, side, frand(0.0f, 0.3f), surface->Unknown58 * 0.8f, 0.4f);
+    shapeArch(strip, size, b, up, side, frand(0.0f, 0.3f), surface->StripOpacity * 0.8f, 0.4f);
 }
 #endif
 
@@ -188,7 +188,7 @@ INCLUDE_ASM("ai/boarderrender", addLanding__21cAIUnknown3E0PartA320P8cBoarderf);
 void cAIUnknown3E0PartA320::addLanding(cBoarder* boarder, float amount)
 {
     const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
-    if (boarder->HitType == kHit_AnimatedSurface || surface->Unknown58 < 0.02f) {
+    if (boarder->HitType == kHITTYPE_ANIMATED || surface->StripOpacity < 0.02f) {
         return;
     }
     float speed = amount * -0.28114587f;
@@ -212,7 +212,7 @@ void cAIUnknown3E0PartA320::addLanding(cBoarder* boarder, float amount)
     strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
     strip.Unknown320 = boarder->SurfacePos + 3.0f * boarder->GroundNormal;
     strip.Unknown330 = throwVelocity(flat, boarder->GroundNormal);
-    shapeArch(strip, speed, boarder->GroundNormal, up, side, bracket(0.2f, ~flat / ~boarder->Velocity, 0.8f), surface->Unknown58 * 0.8f, 0.4f);
+    shapeArch(strip, speed, boarder->GroundNormal, up, side, bracket(0.2f, ~flat / ~boarder->Velocity, 0.8f), surface->StripOpacity * 0.8f, 0.4f);
 }
 #endif
 
@@ -223,9 +223,9 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
 {
     Unknown0010 *= 0.6666666f;
     float lean = EA::Math::fAbs(boarder->Brake.X); // named: the match needs it
-    if (boarder->HitType != kHit_AnimatedSurface && lean > 0.7f && boarder->MotionState == MS_Ground) {
+    if (boarder->HitType != kHITTYPE_ANIMATED && lean > 0.7f && boarder->MotionState == MS_Ground) {
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
-        if (NextStripTime <= 0.0f || surface->Unknown58 < 0.02f) {
+        if (NextStripTime <= 0.0f || surface->StripOpacity < 0.02f) {
             float speed = ~boarder->Velocity * 0.5396713f;
             if (speed > 71.93751f) {
                 if (speed > kStripMaxSpeed) {
@@ -251,7 +251,7 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
                 strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
                 strip.Unknown320 = boarder->SurfacePos;
                 strip.Unknown330 = flat;
-                shapeFan(strip, speed, normal, forward, side, across, 80.0f, surface->Unknown58 * 0.4f, 0.4f);
+                shapeFan(strip, speed, normal, forward, side, across, 80.0f, surface->StripOpacity * 0.4f, 0.4f);
                 NextStripTime += (1.0f - speed * (0.6f / kStripMaxSpeed)) * 0.25f + frand(0.0f, 0.08f);
             }
         } else {
@@ -404,7 +404,7 @@ void cAIUnknown3E0Part99B0::addTrail(cBoarder* boarder, const t4Vector& position
                                          const t4Vector& b)
 {
     Unknown0970.addTrail(boarder, position, a, b);
-    if (boarder->HitType != kHit_AnimatedSurface) {
+    if (boarder->HitType != kHITTYPE_ANIMATED) {
         if (Unknown0968 < 0.7f) {
             addParticle(boarder->Unknown5AE0->Unknown470, position, b, a, 0.1f);
         }
@@ -425,7 +425,7 @@ static inline int clampInt(int x, int lo, int hi)
 void cAIUnknown3E0Part99B0::addLanding(cBoarder* boarder, float speed)
 {
     Unknown0970.addLanding(boarder, speed);
-    if (boarder->HitType == kHit_AnimatedSurface) {
+    if (boarder->HitType == kHITTYPE_ANIMATED) {
         return;
     }
     const tBoarderRenderVector& light = boarder->Unknown5AE0->Unknown470;
@@ -479,7 +479,7 @@ void cAIUnknown3E0Part99B0::update(cBoarder* boarder)
 {
     Unknown0970.update(boarder);
     float speed = ~boarder->Velocity; // the rider's speed; named: the match needs it
-    if (boarder->HitType != kHit_AnimatedSurface && fabsf(boarder->Brake.X) > 0.7f &&
+    if (boarder->HitType != kHITTYPE_ANIMATED && fabsf(boarder->Brake.X) > 0.7f &&
         boarder->MotionState == MS_Ground && speed > 277.77777f) {
         Unknown096C = minFloat(Unknown096C + 0.05f, 1.0f);
     }
@@ -578,7 +578,7 @@ void cAIUnknown3E0Part0::update(cBoarder* boarder)
             break;
         }
     }
-    if (boarder->HitType == kHit_AnimatedSurface || boarder->MotionState != MS_Ground) {
+    if (boarder->HitType == kHITTYPE_ANIMATED || boarder->MotionState != MS_Ground) {
         return;
     }
     int surface = boarder->SurfaceType;
@@ -705,7 +705,7 @@ void cAIUnknown3E0PartB600::update(cBoarder* boarder)
     Unknown0010 = !(boarder->Velocity - (boarder->Velocity * boarder->GroundNormal) * boarder->GroundNormal);
     Unknown0020 = Unknown0010 % boarder->GroundNormal;
     Unknown0030 = boarder->GroundNormal;
-    if (boarder->HitType == kHit_AnimatedSurface || boarder->MotionState != MS_Ground ||
+    if (boarder->HitType == kHITTYPE_ANIMATED || boarder->MotionState != MS_Ground ||
         (boarder->SurfaceType != eST_Snow_Powder && boarder->SurfaceType != eST_Snow_DeepPowder)) {
         return;
     }
@@ -828,11 +828,11 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
     }
     const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
     const t4Vector& axis = boarder->BoardMatrix.getXAxis();
-    t4Vector edge = !((axis % boarder->GroundNormal) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->GroundNormal);
+    t4Vector edge = !((axis % boarder->GroundNormal) + (lean > 0.0f ? surface->StripTilt : -surface->StripTilt) * boarder->GroundNormal);
     t4Vector position = boarder->SurfacePos;
-    float push = surface->Unknown60 * ~boarder->Velocity * lean;
-    float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f :
-                   surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
+    float push = surface->StripPush * ~boarder->Velocity * lean;
+    float amount = surface->StripOpacity * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f :
+                   surface->StripOpacity * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
             Unknown0000 = false;
@@ -841,7 +841,7 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
         } else {
             Unknown0034 = push * (1.0f / 30.0f) + Unknown0034 * (29.0f / 30.0f);
             Unknown0040 = !(edge * (1.0f / 6.0f) + (5.0f / 6.0f) * Unknown0040);
-            if (boarder->MotionState != MS_Ground || boarder->HitType == kHit_AnimatedSurface) {
+            if (boarder->MotionState != MS_Ground || boarder->HitType == kHITTYPE_ANIMATED) {
                 amount = 0.0f;
             }
             Unknown0038 = amount * (1.0f / 3.0f) + Unknown0038 * 0.6666666f;
@@ -858,7 +858,7 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
                     Unknown0034, 0.0f);
             }
         }
-    } else if (boarder->MotionState == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->HitType != kHit_AnimatedSurface) {
+    } else if (boarder->MotionState == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->HitType != kHITTYPE_ANIMATED) {
         Unknown0040 = edge;
         Unknown0034 = 0.0f;
         Unknown0038 = amount;
@@ -1061,7 +1061,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
     float speed = ~boarder->Velocity;
     float rate = 0.0f; // particles a second
 
-    if (boarder->MotionState == MS_Ground && boarder->HitType != kHit_AnimatedSurface) {
+    if (boarder->MotionState == MS_Ground && boarder->HitType != kHITTYPE_ANIMATED) {
         if (boarder->SurfaceType == 9 || boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 ||
             boarder->SurfaceType == 19) {
             throwing = boarder->Velocity;
@@ -1094,16 +1094,16 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             sideSpeed = along;
             forwardSpeed = 0.0f;
             const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
-            rate *= surface->Unknown34;
-            minSize = surface->Unknown38 * 0.8f;
-            maxSize = surface->Unknown38 * 1.2f;
+            rate *= surface->SprayRate;
+            minSize = surface->SpraySize * 0.8f;
+            maxSize = surface->SpraySize * 1.2f;
             minLife = surface->SprayMinLife;
             maxLife = surface->SprayMaxLife;
             texture = surface->SprayTexture;
             opacity = surface->SprayOpacity;
-            grey = surface->Unknown48;
-            lighten = surface->Unknown4C;
-            blend = static_cast<tBoardSprayBlend>(surface->Unknown54);
+            grey = surface->SprayGrey;
+            lighten = surface->SprayLighten;
+            blend = static_cast<tBoardSprayBlend>(surface->SprayBlend);
         }
     } else if (boarder->MotionState == MS_Air) {
         if (Unknown0008 == 0) {
@@ -1515,7 +1515,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
     if (boarder->MotionState != MS_Ground && boarder->MotionState != MS_Wipeout && boarder->MotionState != MS_WipeoutRecover) {
         isMade = false;
     }
-    if (boarder->HitType == 2 || boarder->HitType == 3) {
+    if (boarder->HitType == kHITTYPE_ANIMATED || boarder->HitType == kHITTYPE_NONE) {
         isMade = false;
     }
     if (!isMade) {
@@ -2331,7 +2331,7 @@ void cBoarderRender::update()
         updateStreamers();
         if (Unknown3EC) {
             for (int i = 0; i < 2; i++) {
-                cAppMan::TheAppMan->Game->ParticleMan->getSettings(Unknown3F0[i])->Brightness = Unknown00C.X;
+                cAppMan::TheAppMan->Game->ParticleMan->getSettings(Unknown3F0[i])->Alpha = Unknown00C.X;
             }
             t4Vector back0;
             t4Vector front0;
@@ -2474,7 +2474,7 @@ void cBoarderHandler::renderEffects()
         getHandPoints(&newest);
         Unknown020.draw(&newest);
     }
-    if (Unknown200.isDrawable() && !Entry->Unknown78) {
+    if (Unknown200.isDrawable() && !Entry->WalksWithoutBoard) {
         tBoarderRenderMatrix newest;
         getBoardPoints(&newest);
         Unknown200.draw(&newest);
@@ -2513,7 +2513,7 @@ void cBoarderHandler::renderEffects()
     updateLOD();
     Model.copyBones();
     if (Entry->SlotId != -1) {
-        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.func_00167038(Entry->SlotId));
+        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.hasLastOutfit(Entry->SlotId));
     } else {
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }

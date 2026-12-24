@@ -9,7 +9,10 @@ int FILESYS_completeop(int operation);
 int REAL__unpack_wrapper_(const void* data, void* dest);
 int REAL__unpacksize_wrapper_(const void* data);
 #endif
-int func_002C9488(const void* a, const void* b);
+int fi_cmphash(const void* a, const void* b);
+
+// The mode of an open that only reads. Descriptive name.
+#define FILEMODE_READ 1
 
 int FILESYS_overhead(int handles, int names, int ops);
 int FILESYS_opstatus(int op);

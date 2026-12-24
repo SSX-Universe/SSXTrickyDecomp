@@ -127,16 +127,16 @@ struct tFE3DStateOptionsEntry {
 };
 
 // Descriptive name: says the line of the options and starts their music.
-void enterOptions(tFE3DUnknown70* manager);
+void enterOptions(tFE3DStage* stage);
 // Descriptive name: says the line of the controller options.
-void sayControllerOptionsLine(tFE3DUnknown70* manager);
+void sayControllerOptionsLine(tFE3DStage* stage);
 // Descriptive name: says the line of the credits.
-void sayCreditsLine(tFE3DUnknown70* manager);
+void sayCreditsLine(tFE3DStage* stage);
 // Descriptive name: says the line of the game options.
-void sayGameOptionsLine(tFE3DUnknown70* manager);
-void func_00262770(tFE3DUnknown70* manager);
+void sayGameOptionsLine(tFE3DStage* stage);
+void stopLine(tFE3DStage* stage);
 // Descriptive name: says the line of the sound options.
-void saySoundOptionsLine(tFE3DUnknown70* manager);
+void saySoundOptionsLine(tFE3DStage* stage);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
 // Descriptive name: The help text of each page of the options.
@@ -270,9 +270,9 @@ inline void setItemKeys(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->Unknown174 = 0x1A;
-        bar->Unknown16C = 0x19;
-        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->FilledPicture = 0x1A;
+        bar->EmptyPicture = 0x19;
+        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
@@ -287,9 +287,9 @@ inline void setSideItemKeys(cFE3DWidget* item)
 {
     if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
-        bar->Unknown174 = 0x1A;
-        bar->Unknown16C = 0x19;
-        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->FilledPicture = 0x1A;
+        bar->EmptyPicture = 0x19;
+        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {

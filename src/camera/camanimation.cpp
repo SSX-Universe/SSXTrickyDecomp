@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 #include "ai/aimanager.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "main/game.h"
@@ -19,7 +20,7 @@ INCLUDE_ASM("camera/camanimation", __12CamAnimationPCc);
 #include "ui/overlaycolours.h"
 CamAnimation::CamAnimation(const char* name)
 {
-    Animations = static_cast<tCamAnimationList*>(find(name, 1));
+    Animations = static_cast<tCamAnimationList*>(find(name, kCamFile_AnimationScript));
 }
 #endif
 
@@ -27,26 +28,26 @@ INCLUDE_ASM("camera/camanimation", __12CamAnimationPCcT1);
 #ifdef SKIP_ASM
 CamAnimation::CamAnimation(const char* name, const char* suffix)
 {
-    Animations = static_cast<tCamAnimationList*>(findOfNode(name, suffix, 1));
+    Animations = static_cast<tCamAnimationList*>(findOfNode(name, suffix, kCamFile_AnimationScript));
 }
 #endif
 
 INCLUDE_ASM("camera/camanimation", start__12CamAnimationibRC8t4Vectorf);
 #ifdef SKIP_ASM
-void CamAnimation::start(int rider, bool flag, const t4Vector& position, float value)
+void CamAnimation::start(int rider, bool isPlaced, const t4Vector& position, float angle)
 {
-    Unknown14 = flag;
+    IsPlaced = isPlaced;
     Position = position;
-    Unknown30 = value;
+    Angle = angle;
     Rider = rider;
     Index = 0;
     cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(rider);
     int animation;
     if (Animations && (animation = Animations->Ids[Index]) >= 0) {
-        Unknown10 = 1;
+        IsPlaying = 1;
         gRaceLoadList.playSequence(boarder, animation);
     } else {
-        Unknown10 = 0;
+        IsPlaying = 0;
     }
 }
 #endif
@@ -56,9 +57,9 @@ INCLUDE_ASM("camera/camanimation", update__12CamAnimation);
 void CamAnimation::update()
 {
     cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(Rider);
-    if (Unknown14) {
+    if (IsPlaced) {
         t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
-        boarder->putAt(Position, zero, 1, Unknown30, 0.0f);
+        boarder->putAt(Position, zero, 1, Angle, 0.0f);
     }
     if (boarder->RiderAnim.getCurrentAnimFramePercent(kSEQR_Body) >= 1.0f) {
         Index++;

@@ -891,7 +891,7 @@ void cHUDOverlay::renderBack()
     if (cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay()->isManagerActive()) {
         return;
     }
-    if (cAppMan::TheAppMan->Game->LessonMan && cAppMan::TheAppMan->Game->LessonMan->func_0014EF38()) {
+    if (cAppMan::TheAppMan->Game->LessonMan && cAppMan::TheAppMan->Game->LessonMan->isOffCourse()) {
         return;
     }
     float scaleX = 640.0f / cAppMan::TheAppMan->GraphicsMan->GetScreenWidth();
@@ -918,7 +918,7 @@ void cHUDOverlay::renderFront()
     if (cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay()->isManagerActive()) {
         return;
     }
-    if (cAppMan::TheAppMan->Game->LessonMan && cAppMan::TheAppMan->Game->LessonMan->func_0014EF38()) {
+    if (cAppMan::TheAppMan->Game->LessonMan && cAppMan::TheAppMan->Game->LessonMan->isOffCourse()) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;

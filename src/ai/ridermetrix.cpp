@@ -29,10 +29,12 @@ INCLUDE_ASM("ai/ridermetrix", gGenTrickName__FPcPC13tTrickNameDef);
 #ifdef SKIP_ASM
 void gGenTrickName(char* destBuf, const tTrickNameDef* name)
 {
-    sprintf(destBuf, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s", gStrTrickNameRail[name->rail], gStrTrickNameRailspin[name->railSpin],
-            gStrTrickNameTakeoff[name->takeoff], gStrTrickNameOrient[name->orient], gStrTrickNameSpin[name->spin], gStrTrickNameReps[name->reps],
-            gStrTrickNameFlip[name->flip], gStrTrickNameSpecial[name->special], gStrTrickNamePostspin[name->postSpin], gStrTrickNameGrab[name->grab],
-            gStrTrickNameTolate[name->toLate], gStrTrickNameGrab[name->lateGrab], gStrTrickNameLand[name->land], gStrTrickNameMonster[name->monster]);
+    sprintf(destBuf, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
+            gStrTrickNameRail[name->rail], gStrTrickNameRailspin[name->railSpin], gStrTrickNameTakeoff[name->takeoff],
+            gStrTrickNameOrient[name->orient], gStrTrickNameSpin[name->spin], gStrTrickNameReps[name->reps],
+            gStrTrickNameFlip[name->flip], gStrTrickNameSpecial[name->special], gStrTrickNamePostspin[name->postSpin],
+            gStrTrickNameGrab[name->grab], gStrTrickNameTolate[name->toLate], gStrTrickNameGrab[name->lateGrab],
+            gStrTrickNameLand[name->land], gStrTrickNameMonster[name->monster]);
 }
 #endif
 
@@ -1218,10 +1220,10 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
         return;
     }
     bool found = false;
-    tRiderSetup* info = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(id));
+    tTrickBook* info = gGameData.getTrickBook(id);
     if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
-                        &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Unknown4E8)->Name)) {
+                        &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Trick)->Name)) {
             cAppMan::TheAppMan->Game->LessonMan->markTrickDone();
         } else {
             cAppMan::TheAppMan->Game->LessonMan->onWrongTrick();
@@ -1231,10 +1233,10 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
     for (int i = 0; i < TRICKS_PER_RIDER; i++) {
         if (isSameTrick(trick, &getTrickDef(info->Rider, i)->Name)) {
             int bit = 1 << i;
-            if (!(info->Unknown08 & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
+            if (!(info->Done & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
                 found = true;
-                *gGameData.func_00163F50(Rider->Entry->SlotId) |= bit;
-                info->Unknown08 |= bit;
+                *gGameData.getNewTricks(Rider->Entry->SlotId) |= bit;
+                info->Done |= bit;
             }
         }
     }

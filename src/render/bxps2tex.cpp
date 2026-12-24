@@ -19,7 +19,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 #define LN_2 0.6931472f
 
@@ -157,12 +157,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     int l = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
     int k = 0;
-    if (func_002FD478(name, "wrld", 4) == 0) {
+    if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
         lcm = LodLCM;
         l = LodL;
         k = LodK;
-    } else if (func_002FD478(name, "plr", 3) == 0) {
+    } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
         lcm = LodLCM;
         l = LodL;
@@ -172,7 +172,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         NumLockedTextures++;
     }
     switch (texelFormat) {
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -198,7 +198,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -224,8 +224,8 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case 4: // 8 bit with a palette
-        if (clutFormat == 1) {
+    case GM_TEXEL_INDEX8:
+        if (clutFormat == GM_CLUT_ARGB8888) {
             strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
             LoadTextures[NumLoadTextures].Width = width;
             LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -275,7 +275,7 @@ INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
     switch (texelFormat) {
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -300,7 +300,7 @@ int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);

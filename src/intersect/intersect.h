@@ -13,12 +13,12 @@ class bxSphereTree;
 struct tBoarderRenderVector;
 struct tIntHint;
 
-// What an intersection test hit (descriptive names for the values).
+// What a line hit. The names are SSX 3's, but for ANIMATED, which is descriptive (SSX 3 has no such value).
 enum eHitType {
-    kHit_Surface = 0,         // the terrain, or an instance that a rider can ride on
-    kHit_Object = 1,          // an instance without a surface type
-    kHit_AnimatedSurface = 2, // a mesh that moves, of an instance with a surface type
-    kHit_None = 3,
+    kHITTYPE_TERRAIN = 0, // the terrain, or an instance with a surface type
+    kHITTYPE_MODEL = 1, // an instance without a surface type
+    kHITTYPE_ANIMATED = 2, // an animated mesh with a surface type
+    kHITTYPE_NONE = 3
 };
 
 // What an intersection hit (SSX 3 name; Tricky's is smaller). Size 0x40.

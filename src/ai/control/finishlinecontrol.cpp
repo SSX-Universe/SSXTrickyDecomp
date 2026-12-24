@@ -16,7 +16,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", isFinishWaitOver__18cFinishLineContr
 #ifdef SKIP_ASM
 int cFinishLineControl::isFinishWaitOver()
 {
-    return cFinishLineControlState::Unknown08 > 1 && Unknown0C > 0xF0;
+    return FinishStep > kFinishStep_Stop && Unknown0C > 240;
 }
 #endif
 
@@ -24,7 +24,7 @@ INCLUDE_ASM("ai/control/finishlinecontrol", isReactionDone__18cFinishLineControl
 #ifdef SKIP_ASM
 int cFinishLineControl::isReactionDone()
 {
-    return cFinishLineControlState::Unknown08 == 4;
+    return FinishStep == kFinishStep_Done;
 }
 #endif
 
@@ -33,9 +33,9 @@ INCLUDE_ASM("ai/control/finishlinecontrol", gainFocus__18cFinishLineControli);
 void cFinishLineControl::gainFocus(int previous)
 {
     if (~Velocity > 277.77777f) {
-        cFinishLineControlState::Unknown08 = 0;
+        FinishStep = kFinishStep_Brake;
     } else {
-        cFinishLineControlState::Unknown08 = 1;
+        FinishStep = kFinishStep_Stop;
     }
     Unknown0C = 0;
 }
@@ -47,26 +47,26 @@ void cFinishLineControl::update(const tControlCmd& cmd)
 {
     Unknown0C++;
     bool isLate = Unknown0C > 300;
-    switch (cFinishLineControlState::Unknown08) {
-    case 0:
+    switch (FinishStep) {
+    case kFinishStep_Brake:
         setupCrouchBrake(0.0f, 1.0f);
         if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < 277.77777f) {
             setupLean(0.0f);
-            cFinishLineControlState::Unknown08 = 1;
+            FinishStep = kFinishStep_Stop;
         }
         break;
-    case 1:
+    case kFinishStep_Stop:
         moveCrouch(0.0f);
         setupLean(0.0f);
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
             RiderAnim.play(kAID_R_CRUISE2FINISH, 0, PLAY_FROM_START);
-            cFinishLineControlState::Unknown08 = 2;
+            FinishStep = kFinishStep_Stand;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
-    case 2:
+    case kFinishStep_Stand:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || RiderAnim.isCurrentAnimEndFlag(kSEQR_Body)) {
             cGameData& data = gGameData;
@@ -84,7 +84,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             } else if (roster.Mode == kGameModeLesson) {
-                if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
+                if (cAppMan::TheAppMan->Game->LessonMan->TrickDone) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
@@ -102,15 +102,15 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             playBadReaction();
             RiderAnim.FrameRateFactor = 1.0f;
             setMotionState(MS_Static);
-            cFinishLineControlState::Unknown08 = 3;
+            FinishStep = kFinishStep_React;
         }
         break;
-    case 3:
+    case kFinishStep_React:
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
-            cFinishLineControlState::Unknown08 = 4;
+            FinishStep = kFinishStep_Done;
         }
         break;
-    case 4:
+    case kFinishStep_Done:
         break;
     }
 }
@@ -187,11 +187,11 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     if (cResetWaitControlState::Unknown08 > 0.8f) {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
         if (replay && replay->isPlayback() && gReplayCameraRider == AIIndex) {
-            if (gReplayCamera.isScriptPlaying() || gReplayCamera.Unknown03C) {
+            if (gReplayCamera.isScriptPlaying() || gReplayCamera.IsWaiting) {
                 gReplayCamera.stopScript(1);
             }
             if (cAppMan::TheAppMan->Game->Views[0].Camera->isScriptPlaying() ||
-                cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
+                cAppMan::TheAppMan->Game->Views[0].Camera->IsWaiting) {
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }

@@ -273,7 +273,7 @@ void cAI::func_00111108(int load, int restart)
             gAnimBankMan.reset();
             gRaceLoadList.setup(gGameData.getRoster());
             int count;
-            int* list = gRaceLoadList.getAnimations(&count);
+            int* list = gRaceLoadList.getAnimBanks(&count);
             gAnimBankMan.loadMode(kAnimBanks_Race, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
@@ -411,101 +411,101 @@ void cAI::rankRiders(int place)
             if (roster->Mode == kGameModeCircuitShowoff || roster->Mode == kGameModePracticeShowoff) {
                 if (roster->Mode == kGameModePracticeShowoff && roster->Course == kVenuePipedream) {
                     if (place == 0) {
-                        stats.Unknown7C = 800000;
+                        stats.TotalPoints = 800000;
                     } else if (place == 1) {
-                        stats.Unknown7C = 500000;
+                        stats.TotalPoints = 500000;
                     } else if (place == 2) {
-                        stats.Unknown7C = 250000;
+                        stats.TotalPoints = 250000;
                     } else {
-                        stats.Unknown7C = 0;
+                        stats.TotalPoints = 0;
                     }
                 } else {
                     if (gGameData.getRoster()->Course == kVenueGaribaldi) {
                         if (place == 0) {
-                            stats.Unknown7C = 55000;
+                            stats.TotalPoints = 55000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 40000;
+                            stats.TotalPoints = 40000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 25000;
+                            stats.TotalPoints = 25000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueSnowdream) {
                         if (place == 0) {
-                            stats.Unknown7C = 95000;
+                            stats.TotalPoints = 95000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 65000;
+                            stats.TotalPoints = 65000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 35000;
+                            stats.TotalPoints = 35000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueElysiumAlps) {
                         if (place == 0) {
-                            stats.Unknown7C = 225000;
+                            stats.TotalPoints = 225000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 150000;
+                            stats.TotalPoints = 150000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 75000;
+                            stats.TotalPoints = 75000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueMesablanca) {
                         if (place == 0) {
-                            stats.Unknown7C = 225000;
+                            stats.TotalPoints = 225000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 150000;
+                            stats.TotalPoints = 150000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 75000;
+                            stats.TotalPoints = 75000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueMerquryCity) {
                         if (place == 0) {
-                            stats.Unknown7C = 275000;
+                            stats.TotalPoints = 275000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 175000;
+                            stats.TotalPoints = 175000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 125000;
+                            stats.TotalPoints = 125000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueTokyoMegaplex) {
                         if (place == 0) {
-                            stats.Unknown7C = 350000;
+                            stats.TotalPoints = 350000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 225000;
+                            stats.TotalPoints = 225000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 100000;
+                            stats.TotalPoints = 100000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueAlohaIceJam) {
                         if (place == 0) {
-                            stats.Unknown7C = 175000;
+                            stats.TotalPoints = 175000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 115000;
+                            stats.TotalPoints = 115000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 75000;
+                            stats.TotalPoints = 75000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                     if (gGameData.getRoster()->Course == kVenueAlaska) {
                         if (place == 0) {
-                            stats.Unknown7C = 500000;
+                            stats.TotalPoints = 500000;
                         } else if (place == 1) {
-                            stats.Unknown7C = 300000;
+                            stats.TotalPoints = 300000;
                         } else if (place == 2) {
-                            stats.Unknown7C = 150000;
+                            stats.TotalPoints = 150000;
                         } else {
-                            stats.Unknown7C = 0;
+                            stats.TotalPoints = 0;
                         }
                     }
                 }
@@ -525,45 +525,45 @@ void cAI::rankRiders(int place)
             rider->FinishTime = 0;
         }
         int index = rider->Entry->Index;
-        results.Unknown18[index] = score;
+        results.FinishTimes[index] = score;
         results.Records[index] = stats;
         if (count == 1) {
             if (i == players[0]) {
-                results.Records[index].Unknown9C[0] = tUnknown9C_3;
-                results.Records[index].Unknown9C[1] = tUnknown9C_3;
+                results.Records[index].Relations[0] = RESULT_RELATION_SELF;
+                results.Records[index].Relations[1] = RESULT_RELATION_SELF;
             } else {
-                results.Records[index].Unknown9C[0] =
-                    static_cast<tUnknown9C>(Boarders[i]->Slots[players[0]].Relation);
-                results.Records[index].UnknownA4[0] = Boarders[i]->Slots[players[0]].Unknown14;
-                results.Records[index].UnknownAC[0] = Boarders[i]->Slots[players[0]].Unknown10;
-                results.Records[index].UnknownB4[0] = Boarders[i]->Slots[players[0]].Unknown1C;
-                results.Records[index].Unknown9C[1] = tUnknown9C_3;
+                results.Records[index].Relations[0] =
+                    static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
+                results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
+                results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
+                results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+                results.Records[index].Relations[1] = RESULT_RELATION_SELF;
             }
         } else if (i == players[0]) {
-            results.Records[index].Unknown9C[0] = tUnknown9C_3;
-            results.Records[index].Unknown9C[1] =
-                static_cast<tUnknown9C>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].UnknownA4[1] = Boarders[i]->Slots[players[1]].Unknown14;
-            results.Records[index].UnknownAC[1] = Boarders[i]->Slots[players[1]].Unknown10;
-            results.Records[index].UnknownB4[1] = Boarders[i]->Slots[players[1]].Unknown1C;
+            results.Records[index].Relations[0] = RESULT_RELATION_SELF;
+            results.Records[index].Relations[1] =
+                static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
+            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].Unknown14;
+            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Unknown10;
+            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].Unknown1C;
         } else if (i == players[1]) {
-            results.Records[index].Unknown9C[0] =
-                static_cast<tUnknown9C>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].UnknownA4[0] = Boarders[i]->Slots[players[0]].Unknown14;
-            results.Records[index].UnknownAC[0] = Boarders[i]->Slots[players[0]].Unknown10;
-            results.Records[index].UnknownB4[0] = Boarders[i]->Slots[players[0]].Unknown1C;
-            results.Records[index].Unknown9C[1] = tUnknown9C_3;
+            results.Records[index].Relations[0] =
+                static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
+            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
+            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
+            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+            results.Records[index].Relations[1] = RESULT_RELATION_SELF;
         } else {
-            results.Records[index].Unknown9C[0] =
-                static_cast<tUnknown9C>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].UnknownA4[0] = Boarders[i]->Slots[players[0]].Unknown14;
-            results.Records[index].UnknownAC[0] = Boarders[i]->Slots[players[0]].Unknown10;
-            results.Records[index].UnknownB4[0] = Boarders[i]->Slots[players[0]].Unknown1C;
-            results.Records[index].Unknown9C[1] =
-                static_cast<tUnknown9C>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].UnknownA4[1] = Boarders[i]->Slots[players[1]].Unknown14;
-            results.Records[index].UnknownAC[1] = Boarders[i]->Slots[players[1]].Unknown10;
-            results.Records[index].UnknownB4[1] = Boarders[i]->Slots[players[1]].Unknown1C;
+            results.Records[index].Relations[0] =
+                static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
+            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
+            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
+            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+            results.Records[index].Relations[1] =
+                static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
+            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].Unknown14;
+            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Unknown10;
+            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].Unknown1C;
         }
         if (gGameData.Roster.Mode != kGameModePracticeFreeride) {
             if (i == players[0]) {
@@ -579,7 +579,7 @@ void cAI::rankRiders(int place)
         switch (roster->Mode) {
         case kGameModePracticeShowoff:
         case kGameModeCircuitShowoff:
-            scores[i] = stats.Unknown7C;
+            scores[i] = stats.TotalPoints;
             break;
         case kGameModeLesson:
             scores[i] = i;
@@ -858,7 +858,7 @@ void cPreRaceHandler::OnGainState(cAI& ai)
         State = 2;
         for (int i = 0; i < gGameData.countPlayers(); i++) {
             tPlayerSlot* slot = reinterpret_cast<tPlayerSlot*>(gGameData.getSlotIdPointer(i));
-            gGameData.func_00167010(slot->Unknown1C.Unknown00, gGameData.Roster.Course);
+            gGameData.countRide(slot->Setup.Rider, gGameData.Roster.Course);
         }
         gWorldTriggerManager->MonitorTriggers(false, false);
     }
@@ -1287,8 +1287,8 @@ void cEndRaceHandler::goOn(cAI& ai)
     cAppMan::TheAppMan->Game->Replay->stopAutoReplay();
     cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
     cAppMan::TheAppMan->Game->getView(0)->Camera->startScript("PreLoad", 1);
-    gGameData.func_00163AB0();
-    if (gGameData.Unknown3260 == tUnknown3260_4) {
+    gGameData.chooseNextScreen();
+    if (gGameData.NextScreen == NEXT_RACE) {
         restartRace(cAppMan::TheAppMan->Game);
     } else {
         cAppMan::TheAppMan->Game->Unknown54 = 1;
@@ -1307,7 +1307,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     cAppMan::TheAppMan->Game->showLeaderFirst();
     cAppMan::TheAppMan->Game->useOneView();
     gGameData.endRace();
-    int player = gGameData.Roster.Unknown918;
+    int player = gGameData.Roster.OpeningEntry;
     Unknown04 = kEndRaceStep0;
     Unknown08 = kRaceLoadModeNone;
     Unknown0C = kRaceLoadModeNone;
@@ -1391,10 +1391,10 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     }
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModeCircuitRace) {
-        gGameData.func_00166FA0(gGameData.getRiderId(gGameData.getSlotId(0)),
+        gGameData.addRaceTime(gGameData.getRiderId(gGameData.getSlotId(0)),
             roster->Course, rider->FinishTime);
     } else if (roster->Mode == kGameModeCircuitShowoff) {
-        gGameData.func_00166FE0(gGameData.getRiderId(gGameData.getSlotId(0)),
+        gGameData.addShowoffScore(gGameData.getRiderId(gGameData.getSlotId(0)),
             roster->Course, rider->RiderMetrix.Totals.TotalPoints);
     }
     cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayHUD, -1);
@@ -1475,7 +1475,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
                 int count = 0;
                 tPrize* prizes = gPrizes;
                 for (int i = 0; i < gNumPrizes; i++) {
-                    if (prizes[i].Unknown04 != PRIZE_KIND_MEDAL) {
+                    if (prizes[i].Kind != PRIZE_KIND_MEDAL) {
                         count++;
                     }
                 }

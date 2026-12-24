@@ -14,7 +14,7 @@ public:
     virtual void destroyListNode();
     // Descriptive name: Returns the first node of the group's list.
     cListNode* first() { return List.first(); }
-    virtual void unknownSlot13(const t4Vector& value)
+    virtual void moveBy(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
         op.Offset = value;

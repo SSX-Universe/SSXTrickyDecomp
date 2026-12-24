@@ -79,7 +79,7 @@ two nops before `div.s` that retail doesn't have. `configure.py` compiles these 
 - no compiler nops before `div.s`.
 
 Retail follows them everywhere except in three EA library functions, which leave out 35 of the nops after `mtc1`/`mfc1`:
-`func_002CF7E0` (32), `MIXI_convertfloatto16` (2) and `DTSENC_decimatelfe` (1). No game function breaks a rule. A fourth step, for
+`savefloatregs` (32), `MIXI_convertfloatto16` (2) and `DTSENC_decimatelfe` (1). No game function breaks a rule. A fourth step, for
 the sound library only, keeps `as` from padding short loops; see "Compiler flags". It is chosen per library,
 from the counts in retail, never per function. These rules reproduce retail's instructions, not how its assembler worked.
 
