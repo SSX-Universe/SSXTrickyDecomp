@@ -789,7 +789,7 @@ segments:
       - [0x289c60, .rodata, _Unknown/tu_00186BB0]
       - [0x28a978, .rodata, util/menu]
       - [0x28b0a0, .rodata, replay/replay]
-      - [0x28baf0, .rodata, _Unknown/tu_00196128]
+      - [0x28bad0, .rodata, _Unknown/tu_00196128]
       - [0x28bbd8, .rodata, path/aipath]
       - [0x28bc10, .rodata, _Unknown/tu_00196990]
       - [0x28d1e8, .rodata, path/basepath]
