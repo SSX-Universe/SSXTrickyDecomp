@@ -234,9 +234,9 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     int spun = 0;
     float ahead = Forward * normal;
     if (ahead > 0.707107f) {
-        RiderAnim.play(0x244, 0, 5);
+        RiderAnim.play(kAID_B_BWD, 0, 5);
     } else if (ahead < -0.707107f) {
-        RiderAnim.play(0x245, 0, 5);
+        RiderAnim.play(kAID_B_FWD, 0, 5);
     } else {
         float speed = normal * Velocity;
         float side = Side * normal;
@@ -249,15 +249,15 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         if (side < 0.0f) {
             if (spun) {
                 Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-                RiderAnim.play(0x249, 0, 5);
+                RiderAnim.play(kAID_B_TS2, 0, 5);
             } else {
-                RiderAnim.play(0x247, 0, 5);
+                RiderAnim.play(kAID_B_TS, 0, 5);
             }
         } else if (spun) {
             Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-            RiderAnim.play(0x248, 0, 5);
+            RiderAnim.play(kAID_B_HS2, 0, 5);
         } else {
-            RiderAnim.play(0x246, 0, 5);
+            RiderAnim.play(kAID_B_HS, 0, 5);
         }
     }
     func_00235398(gpBXAudio, this, spun);

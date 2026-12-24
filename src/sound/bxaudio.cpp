@@ -433,8 +433,8 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 4:
         if (STREAM_Requests(2) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
-            if (gGameData.Roster.Course == 7 || gGameData.Roster.Course == 3 ||
-                gGameData.Roster.Course == 8 || gGameData.Roster.Course == 0xB) {
+            if (gGameData.Roster.Course == kVenueUntracked || gGameData.Roster.Course == kVenueMesablanca ||
+                gGameData.Roster.Course == kVenueTokyoMegaplex || gGameData.Roster.Course == kVenueAlaska) {
                 track = Unknown6E44++;
                 if (Unknown6E44 >= 16) {
                     Unknown6E44 = 8;
@@ -451,7 +451,7 @@ void cBXAudio::func_0020EE58(int a, float b)
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
-        } else if (gGameData.Roster.Course != 10) {
+        } else if (gGameData.Roster.Course != kVenueTrickTutorial) {
             float speed = GetFocusRider(-1)->BoostPowerBar * 1.5f;
             float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
@@ -969,20 +969,20 @@ void cBXAudio::InGameLoad()
     ASYNCSYS_Init(0, 0);
     SPEECH_CreateChannel(0, 0, "NARR", GetCurrAppliedVolumePtr(2), 2);
     switch (gGameData.Roster.Course) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case kVenueGaribaldi:
+    case kVenueSnowdream:
+    case kVenueElysiumAlps:
+    case kVenueMesablanca:
+    case kVenueMerquryCity:
+    case kVenueAlohaIceJam:
+    case kVenuePipedream:
+    case kVenueTokyoMegaplex:
+    case kVenueBigAirDome:
+    case kVenueTrickTutorial:
+    case kVenueAlaska:
         SPEECH_LoadConfig(0, "MC");
         break;
-    case 7:
+    case kVenueUntracked:
         break;
     }
     LoadBoardPrograms();
@@ -1834,8 +1834,8 @@ void cBXAudio::StartAmbience(int flag)
     STREAM_Create(2, GetCurrAppliedVolumePtr(1), 0x10, 0x37000);
     STREAM_SetBigFile(2, path);
     Unknown6E44 = 0;
-    if (gGameData.Roster.Course != 7 && gGameData.Roster.Course != 3 && gGameData.Roster.Course != 8 &&
-        gGameData.Roster.Course != 0xB) {
+    if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca &&
+        gGameData.Roster.Course != kVenueTokyoMegaplex && gGameData.Roster.Course != kVenueAlaska) {
         if (!flag) {
             STREAM_Queue(2, 1000, 0, 0);
             STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
@@ -2080,7 +2080,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
         return;
     }
-    if (gGameData.Roster.Course == 4 && sound == 0x7A) {
+    if (gGameData.Roster.Course == kVenueMerquryCity && sound == 0x7A) {
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
@@ -3113,7 +3113,7 @@ void cBXAudio::UpdateJumpFade()
     gWindFadesMusic = 0;
     if (!ReplayMode() && airTime > 1.5f) {
         int lowest = 0x10;
-        if (gGameData.Roster.Course == 7) {
+        if (gGameData.Roster.Course == kVenueUntracked) {
             lowest = 0x32;
         }
         cAirPredictor* jump = &rider->AirPredictor;
