@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "loadscreens.h"
+#include "main/memcard.h"
 #include "main/loadscreens.h"
 #include "main/startscreensingle.h"
 #include "ui/overlaydefaults.h"

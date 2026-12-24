@@ -16,6 +16,7 @@
 #include "ai/animbank.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
+#include "main/memcard.h"
 #include "main/startscreensingle.h"
 #include "render/lightman.h"
 #include "video/videomodule.h"

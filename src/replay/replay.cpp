@@ -3437,5 +3437,3 @@ extern const int D_0038AAC0[4] = {
     2, 5, 7, 8,
 };
 
-INCLUDE_RODATA("replay/replay", D_0038AAD0);
-
