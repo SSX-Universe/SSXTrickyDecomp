@@ -43,37 +43,7 @@ COMMON_CFLAGS = "-O2 -G0 -fomit-frame-pointer"
 LIBRARY_CFLAGS = "-fno-edge-lcm"
 LIBRARY_PREFIXES = ("lib/", "realcore/", "mem/", "shape/", "snd/", "sce/", "libgcc/")
 LIBRARY_UNKNOWN_UNITS = {
-    "_Unknown/tu_002BECA0",
-    "_Unknown/tu_002C2088",
-    "_Unknown/tu_002C34D8",
-    "_Unknown/tu_002C3730",
-    "_Unknown/tu_002CD798",
-    "_Unknown/tu_002D0A80",
-    "_Unknown/tu_002D2DB0",
-    "_Unknown/tu_002D65F0",
-    "_Unknown/tu_002DECAC",
-    "_Unknown/tu_002E12A0",
-    "_Unknown/tu_002E13F8",
-    "_Unknown/tu_002E1D80",
-    "_Unknown/tu_002E39D0",
-    "_Unknown/tu_002E3A5C",
-    "_Unknown/tu_002E3FE0",
-    "_Unknown/tu_002E4510",
-    "_Unknown/tu_002E4CA0",
-    "_Unknown/tu_002E5650",
-    "_Unknown/tu_002E62B0",
-    "_Unknown/tu_002E82F0",
-    "_Unknown/tu_002E9B98",
-    "_Unknown/tu_002E9C48",
-    "_Unknown/tu_002E9E70",
-    "_Unknown/tu_002EA570",
-    "_Unknown/tu_002EB630",
-    "_Unknown/tu_002F44E0",
-    "_Unknown/tu_002F67B0",
-    "_Unknown/tu_002F81E0",
-    "_Unknown/tu_002F8D68",
-    "_Unknown/tu_002F9AF0",
-    "_Unknown/unk_002FB528",
+    "libc/mlock",
 }
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 # Retail's game code was built with RTTI: its vtables point at the type-info functions the compiler writes. Only the
@@ -113,13 +83,11 @@ LIBRARY_GROUPS = [
         "compiler": "ee990721", "cflags": "",
     },
     {   # files, memory, system and shapes
-        "units": ("realcore/", "mem/", "shape/", "_Unknown/tu_002C2088", "_Unknown/tu_002C34D8", "_Unknown/tu_002C3730",
-                  "_Unknown/tu_002CD798"),
+        "units": ("realcore/", "mem/", "shape/"),
         "compiler": "sn", "cflags": "-G8 -fno-strength-reduce -funsigned-char", "asflags": "-G8", "loop_padding": True,
     },
     {   # sound
-        "units": ("snd/", "lib/path/", "_Unknown/tu_002BECA0", "_Unknown/tu_002D", "_Unknown/tu_002E0",
-                  "_Unknown/tu_002E1", "_Unknown/tu_002E3", "_Unknown/tu_002E4"),
+        "units": ("snd/", "lib/path/"),
         "compiler": "sn", "cflags": "", "loop_padding": False,
     },
 ]

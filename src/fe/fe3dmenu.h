@@ -1,7 +1,7 @@
 #ifndef FE_FE3DMENU_H
 #define FE_FE3DMENU_H
 
-#include "_Unknown/tu_0026CDC8.h"
+#include "fe/fe3dinput.h"
 #include "fe/fe3dstate.h"
 #include "math/vector.h"
 #include "ui/uilistops.h"

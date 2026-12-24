@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
-#include "_Unknown/tu_00257DC0.h"
+#include "intersect/intersect.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
 #include "intersect/worldline.h"

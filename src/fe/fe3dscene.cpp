@@ -24,7 +24,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "_Unknown/tu_002AB860.h"
+#include "fe/fe3dstatevideo.h"
 #include "ai/asyncbigfile.h"
 #include "animation/bdrload.h"
 #include "bx/blockman.h"

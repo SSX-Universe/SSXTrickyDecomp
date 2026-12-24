@@ -1,7 +1,7 @@
 #ifndef BX_APPMAN_H
 #define BX_APPMAN_H
 
-#include "_Unknown/tu_00256188.h"
+#include "render/vu0patch.h"
 #include "common.h"
 #include "input/padcache.h"
 #include "bx/asyncbigfile.h"

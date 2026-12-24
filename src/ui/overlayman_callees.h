@@ -18,7 +18,7 @@ class cLessonMan;
 class cGame;
 class cBXAudio;
 
-// Speech of the results and selection screens (_Unknown/tu_002307F0).
+// Speech of the results and selection screens (sound/ssxSpeech).
 
 int func_0017F158(cGame* game);
 // Descriptive name: Draws a number with the digit pictures.
