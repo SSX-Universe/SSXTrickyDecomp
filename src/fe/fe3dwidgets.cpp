@@ -368,10 +368,10 @@ void cFE3DProgressBar::renderText()
                           6.0f, Size.Vector.Y, 0);
         } else if (Direction == kBar_Left) {
             drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, 6.0f,
-                          Size.Vector.Y, 8);
+                          Size.Vector.Y, PICTURE_FROM_RIGHT);
         } else if (Direction == kBar_Up) {
             drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
-                          6.0f, 4);
+                          6.0f, PICTURE_FROM_BOTTOM);
         } else if (Direction == kBar_Down) {
             drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
                           Size.Vector.X, 6.0f, 0);
