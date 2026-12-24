@@ -28,3 +28,5 @@ snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
 _Unknown/tu_002E4510 func_002E45A0
 _Unknown/tu_002C3730 HUFF_decompress__FPCvPvi
+_Unknown/tu_00203E98 loadTextures__14cAIUnknown4838Pv
+_Unknown/tu_00203E98 func_00204638__FP14tUnknown204638f

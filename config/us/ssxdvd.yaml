@@ -259,7 +259,6 @@ segments:
       - [0x103520, cpp, _Unknown/tu_00202520]
       - [0x104e88, cpp, _Unknown/tu_00203E88]
       - [0x104e98, cpp, _Unknown/tu_00203E98]
-      - [0x1067a0, cpp, _Unknown/tu_002057A0]
       - [0x1096d8, cpp, _Unknown/tu_002086D8]
       - [0x109950, cpp, sound/asyncsys]
       - [0x10ac18, cpp, sound/bankmanager]
@@ -332,7 +331,6 @@ segments:
       - [0x16ab08, cpp, fe/fe3danim]  # descriptive
       - [0x16ddc8, cpp, _Unknown/tu_0026CDC8]
       - [0x16df60, cpp, _Unknown/tu_0026CF60]
-      - [0x16e1c0, cpp, _Unknown/tu_0026D1C0]
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
       - [0x170e50, cpp, _Unknown/tu_0026FE50]
       - [0x1712e0, cpp, _Unknown/tu_00270328]
@@ -611,7 +609,7 @@ segments:
       - [0x2403b8, .data, _Unknown/tu_001F8C98]
       - [0x241b10, .data, _Unknown/tu_001FB4E0]
       - [0x242318, .data, _Unknown/tu_002010C8]
-      - [0x242fc0, data]
+      - [0x242fc0, .data, _Unknown/tu_00203E98]
       - [0x243c40, .data, sound/asyncsys]
       - [0x243c48, .data, sound/banksys]
       - [0x244050, .data, sound/bxaudio]
@@ -626,7 +624,7 @@ segments:
       - [0x244998, .data, _Unknown/tu_002307F0]
       - [0x2449a0, data]
       - [0x244a50, .data, bx/asyncbigfile]
-      - [0x246e48, data]
+      - [0x246e48, .data, bx/blockman]
       - [0x246e58, data, bx/bxutil]
       - [0x246e88, .data, util/bxmemcard]
       - [0x246f40, .data, util/bxps2memcard]

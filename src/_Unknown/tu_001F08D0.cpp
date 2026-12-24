@@ -4,6 +4,7 @@
 #endif
 #ifdef SKIP_ASM
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "bx/appman.h"
 #include "main/loadmodules.h"
 #include "render/ps2graphicsman.h"
