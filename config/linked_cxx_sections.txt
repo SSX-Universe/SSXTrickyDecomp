@@ -68,6 +68,17 @@ _Unknown/tu_00179138 .bss 0x003CDC18
 _Unknown/tu_001791B8 .bss 0x003CDC48
 _Unknown/tu_001820B0 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_001820B0 =__ti11cLoadModule 0x003BBB60
+_Unknown/tu_00186BB0 .bss 0x003CDDE8
+_Unknown/tu_00186BB0 =__ti10cDebugMenu 0x0040B668
+_Unknown/tu_00186BB0 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00186BB0 =__ti11cLoadModule 0x003BBB60
+_Unknown/tu_00186BB0 =__ti13cSoundManager 0x003BBB50
+_Unknown/tu_00186BB0 =__ti15cAIStateHandler 0x003BBB38
+_Unknown/tu_00186BB0 =__ti15cResolutionMenu 0x0040B658
+_Unknown/tu_00186BB0 =__ti16cGameOptionsMenu 0x0040B628
+_Unknown/tu_00186BB0 =__ti16cSoundVolumeMenu 0x0040B638
+_Unknown/tu_00186BB0 =__ti18cBezierOptionsMenu 0x0040B618
+_Unknown/tu_00186BB0 =__ti18cRenderOptionsMenu 0x0040B648
 _Unknown/tu_00196990 .bss 0x003CDF78
 _Unknown/tu_00196990 =__ti10cEventPath 0x0040B788
 _Unknown/tu_00196B18 .bss 0x003CDFB8
