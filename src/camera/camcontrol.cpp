@@ -158,20 +158,20 @@ const char* getTrackName()
 
 INCLUDE_ASM("camera/camcontrol", loadCameraFiles__Fv);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 // Loads the camera data files for the current track, the common ones and the scripts.
 void loadCameraFiles()
 {
+    // Nothing reads it: retail copies the string to the stack and hands the string itself to sprintf.
     const char format[] = "data/camera/%s";
     char path[0x80];
     const char* name = getTrackName();
     if (name) {
-        sprintf(path, format, name);
+        sprintf(path, "data/camera/%s", name);
         loadCameraFile(&D_00336688, path);
     }
-    sprintf(path, format, getCommonName());
+    sprintf(path, "data/camera/%s", getCommonName());
     loadCameraFile(&D_00336690, path);
-    sprintf(path, format, getScriptsName());
+    sprintf(path, "data/camera/%s", getScriptsName());
     loadCameraFile(&D_00336698, path);
 }
 #endif

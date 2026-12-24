@@ -406,7 +406,7 @@ void cMockupEditor::render()
 {
     if (Count > 0 && Visible) {
         gShapeRenderer.Colour.A = 1.0f;
-        cAppMan::TheAppMan->MenuFont
+        cAppMan::TheAppMan->func_0017C2E8()
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -645,15 +645,14 @@ void cMockupEditor::func_001D4D78()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__13cMockupEditori);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
 void cMockupEditor::func_001D4DE8(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->MenuFont, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f),
-            0);
-        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->TitleFont, 70.0f, 150.0f, 1.3f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->func_0017C2E8(), 50.0f, 50.0f, 1.0f,
+                tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->func_0017C2F0(), 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->MenuFont, 70.0f, 200.0f, 1.0f,
+        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->func_0017C2E8(), 70.0f, 200.0f, 1.0f,
             tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
         addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }

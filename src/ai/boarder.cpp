@@ -784,7 +784,6 @@ struct tNearRider {
     /* 0x2C */ int Direction; // to which side the place was moved
 };
 
-// 98.4%, see doc/problematic_functions.md
 // Puts the rider at his place on the AI path, height above the ground and in the path's direction. With avoid, beside the
 // riders within 1,000 units: 200 to the side of each one's way.
 void cBoarder::putAtPath(float height, int avoid)
@@ -795,7 +794,9 @@ void cBoarder::putAtPath(float height, int avoid)
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
-        for (int i = 0; i < gGameData.Roster.Count; i++) {
+        // Set before the loop: retail keeps the roster's address in a register of its own.
+        tRaceRoster* roster = gGameData.getRoster();
+        for (int i = 0; i < roster->Count; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
             if (other != this && ~(other->Position - PathPos) < 1000.0f) {
                 riders[count].Rider = other;

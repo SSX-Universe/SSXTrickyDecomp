@@ -291,7 +291,7 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
     case 0:
         gGameData.Unknown3704 = 1;
         gGameData.applyOptions();
-        gGameData.Unknown3260 = 2;
+        gGameData.Unknown3260 = tUnknown3260_2;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
         gGameData.clearAllNew();
         return MIR_PopMenu;
