@@ -15,8 +15,8 @@ REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id);
 void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req);
 int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk);
 int parsechunks(STREAMHEADERtag* stream);
-void opencallback(int op, int result, void* data);
-void readcallback(int op, int result, void* data);
+void opencallback(int op, int result, void* userdata);
+void readcallback(int op, int result, void* userdata);
 void startnextrequest(STREAMHEADERtag* stream, int priority);
 #endif
 
@@ -252,9 +252,9 @@ int parsechunks(STREAMHEADERtag* stream)
 
 INCLUDE_ASM("realcore/file/cmn/stream", opencallback__FiiPv);
 #ifdef SKIP_ASM
-void opencallback(int op, int result, void* data)
+void opencallback(int op, int result, void* userdata)
 {
-    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(userdata);
     stream->fhandle = FILESYS_completeop(stream->fop);
     if (stream->fhandle != 0) {
         restartstream(stream, stream->priorityhigh);
@@ -264,12 +264,12 @@ void opencallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/stream", closecallback__FiiPv);
 #ifdef SKIP_ASM
-void opencallback(int op, int result, void* data);
+void opencallback(int op, int result, void* userdata);
 
 // The stream's file was closed: reopen it, and restart the stream once the open finishes.
-void closecallback(int op, int result, void* data)
+void closecallback(int op, int result, void* userdata)
 {
-    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(userdata);
     FILESYS_completeop(stream->fop);
     stream->fop = FILESYS_open(stream->fname, FILEMODE_READ, stream->priorityhigh, stream);
     if (stream->fop != 0) {
@@ -284,9 +284,9 @@ int parsechunks(STREAMHEADERtag* stream);
 void startnextrequest(STREAMHEADERtag* stream, int priority);
 
 // A read finished: account for the bytes, parse the chunks, then either read more or move to the next request.
-void readcallback(int op, int result, void* data)
+void readcallback(int op, int result, void* userdata)
 {
-    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(data);
+    STREAMHEADERtag* stream = static_cast<STREAMHEADERtag*>(userdata);
     REQUESTSTRUCTtag* req = stream->curreq;
     int size;
     int done;

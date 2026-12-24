@@ -51,7 +51,7 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Tells whether a message is up.
     bool hasMessage() const { return MessageLines[0] != 0; }
 
@@ -61,31 +61,31 @@ public:
     // for it.
     void drawChangeBar(float x, float y, float a, float b, float time);
     // Descriptive name: Draws the title of the screen.
-    void drawTitle(const unsigned short* text, int value, float y);
+    void drawTitle(const unsigned short* text, int layer, float y);
     // Descriptive name: Draws the backdrop with the given height on a draw layer.
-    void drawBackdrop(float value, int bits);
+    void drawBackdrop(float height, int layer);
     // Descriptive name: draws the parts of a box (tBoxPart). Of the frame nothing is left but its layer.
-    void drawBox(int flags, float x, float y, float width, float height);
+    void drawBox(int parts, float x, float y, float width, float height);
     // Descriptive name: Sets the message with its two lines and its prompts.
     void setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                     const unsigned short* prompt1, const unsigned short* prompt2);
     // Descriptive name: Draws the message set with setMessage and its prompts.
     void drawPromptMessage();
     // Draws a column of texts under a title (either may be missing). align: 1 right, 4 centred, 2 above y, 8 centred
-    // on y. The selected text (-1: none) is drawn in yellow, with the picture (-1: none) beside it; a text whose flag
-    // is 0 is grey. With animate set the selected text grows and shrinks.
+    // on y. The selected text (-1: none) is drawn in yellow, with the picture (-1: none) beside it; a text that isn't
+    // enabled is grey. With animate set the selected text grows and shrinks.
     // Descriptive name: Draws the lines of a menu and marks the selected one.
     void drawMenu(float x, float y, int align, const unsigned short* title, float scale,
-                  const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
-                  bool* flags);
+                  const unsigned short** texts, int count, int selected, int picture, int unused, int animate,
+                  bool* enabled);
     // Descriptive name: Returns the prompt that was chosen for the message and closes the message.
     int getMessageAnswer(int pad);
-    // Descriptive name: sets how the panel comes in.
-    void startPanelMove(int bits, float value);
+    // Descriptive name: sets how the panel comes in. The number is its full alpha with MOVE_FADE, the delay with MOVE_GROW.
+    void startPanelMove(int moves, float alphaOrDelay);
     // Descriptive name: sets how the text comes in.
-    void startTextMove(int bits, float value);
+    void startTextMove(int moves, float delay);
     // Descriptive name: sets how the title comes in.
-    void startTitleMove(int bits, float unknown);
+    void startTitleMove(int moves, float unused);
     // Descriptive name: moves and fades the panel on.
     void updatePanelMove();
     // Descriptive name: moves and fades the text on.

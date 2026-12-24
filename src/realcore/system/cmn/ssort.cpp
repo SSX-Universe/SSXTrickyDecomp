@@ -49,30 +49,30 @@ INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);
 // Sorts keys in descending order and moves order's values along with them (a shell sort).
 void SORT_shell(int count, int* keys, int* order)
 {
-    int k;
-    int h;
+    int gapindex;
+    int gap;
     int i;
-    for (k = 1; inctable[k] < count; k++) {
+    for (gapindex = 1; inctable[gapindex] < count; gapindex++) {
     }
     do {
-        k--;
-        h = inctable[k];
-        for (i = h; i < count; i++) {
+        gapindex--;
+        gap = inctable[gapindex];
+        for (i = gap; i < count; i++) {
             int key = keys[i];
             int value = order[i];
-            int j = i - h;
+            int j = i - gap;
             do {
                 if (keys[j] >= key) {
                     break;
                 }
-                keys[j + h] = keys[j];
-                order[j + h] = order[j];
-                j -= h;
+                keys[j + gap] = keys[j];
+                order[j + gap] = order[j];
+                j -= gap;
             } while (j >= 0);
-            keys[j + h] = key;
-            order[j + h] = value;
+            keys[j + gap] = key;
+            order[j + gap] = value;
         }
-    } while (h > 1);
+    } while (gap > 1);
 }
 #endif
 

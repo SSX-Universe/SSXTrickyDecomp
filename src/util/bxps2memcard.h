@@ -97,9 +97,13 @@ struct tMemCardFile {
 
 // An entry of a card's directory, as sceMcGetDir fills it in.
 struct tMemCardDirEntry {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Created[8];
+    /* 0x08 */ char Modified[8];
     /* 0x10 */ int Size;
-    /* 0x14 */ char Unknown14[0xC];
+    /* 0x14 */ unsigned short Attributes;
+    /* 0x16 */ unsigned short Reserved1;
+    /* 0x18 */ unsigned int Reserved2;
+    /* 0x1C */ unsigned int AppNumber; // of a PDA's program
     /* 0x20 */ char Name[0x20];
 };
 

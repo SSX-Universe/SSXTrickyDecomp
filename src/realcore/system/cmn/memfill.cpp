@@ -16,7 +16,7 @@ void MEM_fill(void* dest, unsigned int val, int count)
 {
     char* p = static_cast<char*>(dest);
     unsigned int w[2]; // val twice, read back as one doubleword
-    unsigned long d;
+    unsigned long doubleword;
     if (count > 0 && (reinterpret_cast<int>(p) & 1)) {
         *p = val;
         count--;
@@ -35,17 +35,17 @@ void MEM_fill(void* dest, unsigned int val, int count)
     if (count >= 64) {
         w[1] = val;
         w[0] = val;
-        d = *reinterpret_cast<unsigned long*>(w);
+        doubleword = *reinterpret_cast<unsigned long*>(w);
         do {
             unsigned long* block = reinterpret_cast<unsigned long*>(p);
-            block[0] = d;
-            block[1] = d;
-            block[2] = d;
-            block[3] = d;
-            block[4] = d;
-            block[5] = d;
-            block[6] = d;
-            block[7] = d;
+            block[0] = doubleword;
+            block[1] = doubleword;
+            block[2] = doubleword;
+            block[3] = doubleword;
+            block[4] = doubleword;
+            block[5] = doubleword;
+            block[6] = doubleword;
+            block[7] = doubleword;
             p += 64;
             count -= 64;
         } while (count >= 64);

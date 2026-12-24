@@ -36,16 +36,16 @@ static MUTEX mutex; // guards the requests
 REQUESTSTRUCTtag* locaterequest(int id);
 void releaserequest(REQUESTSTRUCTtag* req);
 int ASYNCFILE_cancel(int handle);
-void loadfilesizecallback(int op, int result, void* data);
+void loadfilesizecallback(int op, int result, void* userdata);
 REQUESTSTRUCTtag* request = 0; // the request array
 static int numrequests;        // the number of requests in it
 static REQUESTQUEUE freequeue;
 static int requestidcounter;   // counts the ids given out, in steps of 0x100
 
-void loadfileclosecallback(int op, int result, void* data);
-void loadfilereadcallback(int op, int result, void* data);
-void loadfileopencallback(int op, int result, void* data);
-void readfilereadcallback(int op, int result, void* data);
+void loadfileclosecallback(int op, int result, void* userdata);
+void loadfilereadcallback(int op, int result, void* userdata);
+void loadfileopencallback(int op, int result, void* userdata);
+void readfilereadcallback(int op, int result, void* userdata);
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", queueadd__FP12REQUESTQUEUEP16REQUESTSTRUCTtag);
@@ -151,9 +151,9 @@ void finishrequest(REQUESTSTRUCTtag* req)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
 #ifdef SKIP_ASM
-void loadfileclosecallback(int op, int result, void* data)
+void loadfileclosecallback(int op, int result, void* userdata)
 {
-    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(userdata);
     FILESYS_completeop(req->fop);
     finishrequest(req);
 }
@@ -163,9 +163,9 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilereadcallback__FiiPv);
 #ifdef SKIP_ASM
 // One block of a load has been read: queues the next block of at most FILEBLOCKSIZE bytes, or closes the file after a
 // short block or a cancel.
-void loadfilereadcallback(int op, int result, void* data)
+void loadfilereadcallback(int op, int result, void* userdata)
 {
-    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(userdata);
     int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;
@@ -189,9 +189,9 @@ void loadfilereadcallback(int op, int result, void* data)
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilesizecallback__FiiPv);
 #ifdef SKIP_ASM
 // The file's size is known: allocates the buffer (readsize held the memory type until now) and starts reading.
-void loadfilesizecallback(int op, int result, void* data)
+void loadfilesizecallback(int op, int result, void* userdata)
 {
-    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(userdata);
     int size = FILESYS_completeop(req->fop);
     if (req->cancelflag != 0) {
         req->fop = FILESYS_close(req->fhandle, ASYNCPRIORITY - 1, req);
@@ -216,9 +216,9 @@ void loadfilesizecallback(int op, int result, void* data)
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileopencallback__FiiPv);
 #ifdef SKIP_ASM
 // The file is open: a load into a new buffer asks for the size first, a load at an address starts reading.
-void loadfileopencallback(int op, int result, void* data)
+void loadfileopencallback(int op, int result, void* userdata)
 {
-    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(userdata);
     int handle = FILESYS_completeop(req->fop);
     req->fhandle = handle;
     if (handle == 0) {
@@ -246,9 +246,9 @@ void loadfileopencallback(int op, int result, void* data)
 INCLUDE_ASM("realcore/file/cmn/hlafile", readfilereadcallback__FiiPv);
 #ifdef SKIP_ASM
 // loadfilereadcallback for a read from a file that stays open (ASYNCFILE_read): finishes instead of closing.
-void readfilereadcallback(int op, int result, void* data)
+void readfilereadcallback(int op, int result, void* userdata)
 {
-    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(userdata);
     int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;

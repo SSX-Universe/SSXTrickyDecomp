@@ -60,8 +60,8 @@ void FILESYS_getcurrentpath(char* dest);
 void iFILESYS_CommandCompleteCallback(int success);
 
 // The unpacked size of packed data, from its header.
-int REAL__unpacksize(const void* data);
-int REAL__unpack(const void* data, void* dest);
+int REAL__unpacksize(const void* packed);
+int REAL__unpack(const void* packed, void* dest);
 // Load a whole file into memory from the file library's allocator. The z forms leave the request's abortflag 0.
 void* FILE_loadz(const char* name, int memFlags);
 void* FILE_loadsize(const char* name, int* size, int memFlags);
@@ -73,14 +73,14 @@ int FILE_loadatz(const char* name, void* address, int maxsize);
 int FILE_scatterload(int count, const char** names, void** results, int memFlags);
 int FILE_scatterloadz(int count, const char** names, void** results, int memFlags);
 void* FILE_loadbigheaderz(const char* name, int memFlags);
-int loadbigheaderatom(int priority, void* data);
+int loadbigheaderatom(int priority, void* request);
 int FILE_size(const char* name);
 int FILE_sizez(const char* name);
 // Write a whole file; return whether it worked.
 int FILE_save(const char* path, const char* data, int size);
 int FILE_savez(const char* path, const char* data, int size);
 // Runs func(priority, data) as one uninterrupted file operation and returns its result.
-int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data);
+int FILESYS_atomic(int (*atom)(int priority, void* request), int unused, int priority, void* request);
 void ASYNCFILE_init(int requests, int memtype);
 void ASYNCFILE_restore(void);
 int ASYNCFILE_loadat(const char* name, void* address, int maxsize);
@@ -89,19 +89,19 @@ void* FILE_loadpackz(const char* name, int memFlags);
 int FILE_loadpackatz(const char* name, void* buffer, int size);
 int FILE_unpacksize(const char* name);
 int FILE_unpacksizez(const char* name);
-int filesizeatom(int priority, void* data);
-int scatterloadatom(int priority, void* data);
+int filesizeatom(int priority, void* request);
+int scatterloadatom(int priority, void* request);
 
-int BIG_typeofheader(const void* data);
-int BIG_sizeofheader(const void* data);
-char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size);
-int BIG_locateoffset(const void* data, const char* name);
-void* BIG_pointer(const void* data, int index);
-void* BIG_locate(const void* data, const char* name);
-void* BIG_locatez(const void* data, const char* name);
-void BIG_locatemany(const void* data, char* names, void** addresses);
-int BIG_count(const void* data);
-char* BIG_name(const void* data, int index, char* buffer);
+int BIG_typeofheader(const void* archive);
+int BIG_sizeofheader(const void* archive);
+char* BIG_locateentryz(const void* archive, const char* name, int index, int* offset, int* size);
+int BIG_locateoffset(const void* archive, const char* name);
+void* BIG_pointer(const void* archive, int index);
+void* BIG_locate(const void* archive, const char* name);
+void* BIG_locatez(const void* archive, const char* name);
+void BIG_locatemany(const void* archive, char* names, void** addresses);
+int BIG_count(const void* archive);
+char* BIG_name(const void* archive, int index, char* buffer);
 
 // Descriptive names: the same as FILESYS_setcurrentpath and FILESYS_getcurrentpath.
 void FILEDEV_setcurrentpath(const char* path);
