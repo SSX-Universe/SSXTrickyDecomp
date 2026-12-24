@@ -1508,7 +1508,6 @@ cTexFlip::cTexFlip()
 
 INCLUDE_ASM("object/railmannode", init__8cTexFlipP15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 void cTexFlip::init(tInstanceRecord* inst, int texIndex)
 {
     Instance = inst;
@@ -1529,10 +1528,11 @@ void cTexFlip::init(tInstanceRecord* inst, int texIndex)
             tMaterialRecord* record = &MaterialBlock.MaterialRecords[i];
             MaterialBlock.Materials[i] = record;
             record->Unknown40 = material->Unknown40;
-            for (int j = 0; j < 3; j++) {
-                MaterialBlock.MaterialRecords[0].Unknown02[j] = -1;
+            for (int j = 1; j < 4; j++) {
+                // Retail clears the first record's, whichever material this is.
+                MaterialBlock.MaterialRecords[0].Textures[j] = -1;
             }
-            MaterialBlock.MaterialRecords[i].Texture = material->TextureFlip->Textures[TexIndex].Texture;
+            MaterialBlock.MaterialRecords[i].Textures[0] = material->TextureFlip->Textures[TexIndex].Texture;
         } else {
             MaterialBlock.Materials[i] = material;
         }
@@ -1567,7 +1567,7 @@ void cTexFlip::setupMaterialRecords()
     for (int i = 0; i < NumMaterials; i++) {
         tTextureFlipRecord* flip = Instance->m_MaterialBlock->Materials[i].m_pMaterial->TextureFlip;
         if (flip) {
-            MaterialBlock.MaterialRecords[i].Texture = flip->Textures[TexIndex].Texture;
+            MaterialBlock.MaterialRecords[i].Textures[0] = flip->Textures[TexIndex].Texture;
         }
     }
 }
@@ -2354,17 +2354,17 @@ void loadCrowdTextures()
     void* pack = FILE_loadpack("data/textures/crowd.ssh", 0x10);
     for (int i = 0; i < 16; i++) {
         tMaterialRecord* material = &gCrowdMaterials[i];
-        material->Texture = 0;
-        material->Unknown02[0] = -1;
-        material->Unknown02[1] = -1;
-        material->Unknown02[2] = -1;
+        material->Textures[0] = 0;
+        material->Textures[1] = -1;
+        material->Textures[2] = -1;
+        material->Textures[3] = -1;
         material->Unknown40 = 0x20001;
         if (pack) {
             char name[32];
             sprintf(name, "crowd%02d", i);
             const SHAPE* shape = reinterpret_cast<const SHAPE*>(SHAPE_pointer(pack, i));
             if (shape) {
-                material->Texture = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, name, GM_TEXTYPE_DYNAMIC);
+                material->Textures[0] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, name, GM_TEXTYPE_DYNAMIC);
             }
         }
     }
@@ -2376,7 +2376,7 @@ void loadCrowdTextures()
                 const tMaterialRecord* picture = &gCrowdMaterials[BXrand() & 15];
                 tMaterialRecord* material = materials[j].m_pMaterial;
                 material->Unknown40 = 0x20001;
-                material->Texture = picture->Texture;
+                material->Textures[0] = picture->Textures[0];
             }
         }
     }
@@ -2394,7 +2394,7 @@ void clearCrowdTextures()
 {
     gCrowdTexturesLoaded = 0;
     for (int i = 0; i < 16; i++) {
-        gCrowdMaterials[i].Texture = 0;
+        gCrowdMaterials[i].Textures[0] = 0;
     }
 }
 #endif
