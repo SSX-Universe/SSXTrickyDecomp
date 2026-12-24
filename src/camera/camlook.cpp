@@ -213,10 +213,7 @@ INCLUDE_ASM("camera/camlook", func_00173198);
 INCLUDE_ASM("camera/camlook", func_001731C8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
-// The C++ build defines them above the functions.
 float gLastTargetX = 0.0f;
 float gLastTargetY = 0.0f;
-#endif
 
 INCLUDE_RODATA("camera/camlook", D_003827C0);
