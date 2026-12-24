@@ -8,20 +8,22 @@ extern unsigned int (*gExtVecs[3])(void); // only the last is called, the clock;
 
 INCLUDE_ASM("lib/spch/spchsamp", iSPCH_InitSampleRequest);
 #ifdef SKIP_ASM
-void iSPCH_InitSampleRequest(SampleRequest* obj)
+void iSPCH_InitSampleRequest(SampleRequest* sample)
 {
-    obj->start = -1;
-    obj->length = 0;
-    obj->count = 0;
-    obj->ids[0] = 0xFF;
-    obj->ids[1] = 0xFF;
-    obj->ids[2] = 0xFF;
-    obj->ids[3] = 0xFF;
+    sample->start = -1;
+    sample->length = 0;
+    sample->count = 0;
+    sample->ids[0] = 0xFF;
+    sample->ids[1] = 0xFF;
+    sample->ids[2] = 0xFF;
+    sample->ids[3] = 0xFF;
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchsamp", iSPCH_GetSampleSizeData);
 #ifdef SKIP_ASM
+// Reads a sample's place, size and parameters from its bank's header. Its end is where the next sample with data of its
+// own starts. Returns 0 if the bank doesn't have it.
 int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
 {
     int result = 0;
@@ -31,7 +33,7 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
     iSPCH_InitSampleRequest(out);
     if (index < bank->width) {
         unsigned char* rec = bank->rows;
-        int n = bank->flags & 0xF;
+        int n = bank->flags & VOXBANK_NUMPARMS;
         int stride = n + 2;
 
         out->count = n;
