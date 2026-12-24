@@ -125,7 +125,7 @@ public:
     /* 0x28 */ float RightStickY;
     /* 0x2C */ int Key; // the key typed in this frame, 0 for none
     /* 0x30 */ int HeldKey;
-    /* 0x34 */ int RepeatCount; // frames until 8, when the held key repeats
+    /* 0x34 */ int RepeatCount; // frames since the held key last came; it comes again at KEY_REPEAT_FRAMES
     /* 0x38 */ // vtable pointer
 };
 
@@ -201,13 +201,13 @@ public:
     /* 0x68 */ unsigned char Pressures[16]; // one per button, in the order of ePadButton's bits
     /* 0x78 */ unsigned char SmallMotor; // the bytes sent to the pad: 0 or 1, and 0 to 255
     /* 0x79 */ unsigned char LargeMotor;
-    /* 0x7A */ char Unknown7A[6];
+    /* 0x7A */ unsigned char OtherMotors[4]; // the pad gets six bytes, but has only two motors
     // volatile: the main thread sets it, while PadReadImpl tests and clears it in the timer thread (see
     // cPadCache::CacheWritePos).
     /* 0x80 */ volatile int MotorsChanged; // the motor bytes need sending
     /* 0x84 */ int SmallMotorFrames; // the frames left, -1 for ever
     /* 0x88 */ int LargeMotorFrames;
-    /* 0x8C */ char Unknown8C[0xC0 - 0x8C];
+    /* 0x8C */ char Unknown8C[0xC0 - 0x8C]; // keeps the buffer on a multiple of 64
     /* 0xC0 */ char PadDMABuf[0x100]; // libpad's buffer
 };
 

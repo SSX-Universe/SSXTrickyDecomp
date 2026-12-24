@@ -43,14 +43,15 @@ public:
         HandlerContext = context;
     }
     virtual tCommHandler getHandler() { return Handler; }
-    virtual void setCallbacks(tCommStart start, void* first, tCommCallback step, void* second, tCommCallback end, void* third)
+    virtual void setCallbacks(tCommStart start, void* startContext, tCommCallback step, void* stepContext,
+                              tCommCallback end, void* endContext)
     {
         Start = start;
-        StartContext = first;
+        StartContext = startContext;
         Step = step;
-        StepContext = second;
+        StepContext = stepContext;
         End = end;
-        EndContext = third;
+        EndContext = endContext;
     }
     // Whether run has to go on, or else its result.
     virtual int isRunning(int* result)

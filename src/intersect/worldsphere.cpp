@@ -115,7 +115,7 @@ INCLUDE_ASM("intersect/worldsphere", GetIdealParam__C12cWorldSphere);
 #ifdef SKIP_ASM
 float cWorldSphere::GetIdealParam() const
 {
-    if (Precision != 0) {
+    if (Precision != kIntPrecision_Low) {
         return rad + rad;
     }
     return -1.0f;

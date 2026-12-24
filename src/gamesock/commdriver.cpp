@@ -37,7 +37,7 @@ INCLUDE_ASM("gamesock/commdriver", handleData__11CCommDriverPii);
 #ifdef SKIP_ASM
 int CCommDriver::handleData(int* data, int size)
 {
-    return Handler(data[0], data + 1, size - 4, HandlerContext);
+    return Handler(data[0], data + 1, size - sizeof(int), HandlerContext);
 }
 #endif
 

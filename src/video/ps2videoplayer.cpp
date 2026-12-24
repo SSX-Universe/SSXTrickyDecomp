@@ -19,7 +19,9 @@
 // Descriptive names, all of them.
 enum {
     kColumnWidth = 16, // a picture is drawn in columns of this width
-    kMaxMacroblocks = 1280, // of 16 by 16 pixels, in the largest picture
+    kScreenHeight = 448,
+    kMacroblockSize = 16 * 16 * 4, // 16 by 16 pixels of 4 bytes
+    kMaxMacroblocks = 1280, // in the largest picture
     kMpegBufferSize = 0x168800,
     kStreamBufferSize = 0x100000,
     kMaxInputs = 10, // that are read at a time
@@ -90,8 +92,8 @@ cPS2VideoPlayer::cPS2VideoPlayer()
     graphics->FilterEnabled = false;
     OldDisplayMode = graphics->GetDisplayMode();
     ScreenWidth = 512;
-    ScreenHeight = 448;
-    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", kColumnWidth * 448 * 3, 128, 0, 0));
+    ScreenHeight = kScreenHeight;
+    CopyBuffer = static_cast<unsigned char*>(_MEM_allocalign("Copy Buffer", kColumnWidth * kScreenHeight * 3, 128, 0, 0));
     int mode = graphics->GetDisplayMode(ScreenWidth, ScreenHeight, 24, 24);
     graphics->SetDisplayMode(mode);
     graphics->MinFlipWait = 1;
@@ -143,7 +145,7 @@ void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
     if (x < 0) {
         x = 0;
     }
-    int columns = pictureWidth >> 4;
+    int columns = pictureWidth >> 4; // of macroblocks
     int rows = pictureHeight >> 4;
     if (width >> 4 < columns) {
         columns = width >> 4;
@@ -151,17 +153,17 @@ void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
     for (int i = 0; i < columns; i++) {
         unsigned char* out = CopyBuffer;
         unsigned char* in = picture;
-        for (int j = 0; j < height * 16; j++) {
+        for (int j = 0; j < height * kColumnWidth; j++) {
             out[0] = in[0];
             out[1] = in[1];
             out[2] = in[2];
             in += 4;
             out += 3;
         }
-        graphics->UploadImage(x, 0, 16, height, reinterpret_cast<int>(CopyBuffer));
-        picture += rows * 0x400;
+        graphics->UploadImage(x, 0, kColumnWidth, height, reinterpret_cast<int>(CopyBuffer));
+        picture += rows * kMacroblockSize;
         SYNCTASK_run(0);
-        x += 16;
+        x += kColumnWidth;
     }
 }
 #endif
@@ -219,7 +221,7 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
         name = fallback;
     }
     MpegBuffer = REAL__MEM_alloc("mpegbuff", kMpegBufferSize, 0);
-    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", kMaxMacroblocks * 16 * 16 * 4, MEMF_CLASSALIGN));
+    PictureBuffer = static_cast<unsigned char*>(REAL__MEM_alloc("rgbbuff", kMaxMacroblocks * kMacroblockSize, MEMF_CLASSALIGN));
     StreamBuffer = REAL__MEM_alloc("streambuff", kStreamBufferSize, 0);
     ChunkBuffer = REAL__MEM_alloc("chunkbuff", 0x32000, MEMF_CLASSALIGN);
     ChunkBufferUncached = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(ChunkBuffer) & 0x0FFFFFFF) | 0x30000000);
@@ -230,7 +232,8 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
     sceMpegInit();
     sceMpegCreate(&Mpeg, MpegBuffer, kMpegBufferSize);
     sceMpegAddCallback(&Mpeg, MPEG_CB_NODATA, supplyDataCallback, this);
-    while (STREAM_gettable(Stream) < 0x64000 && STREAM_state(Stream) == STREAM_READING) {
+    // Starts once 400 KB of the film are there, or all that can be read.
+    while (STREAM_gettable(Stream) < 400 * 1024 && STREAM_state(Stream) == STREAM_READING) {
         SYNCTASK_run(0);
     }
     SNDplaysetdef(&PlayOptions);

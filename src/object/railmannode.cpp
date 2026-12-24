@@ -584,9 +584,9 @@ cRailNode::~cRailNode()
     Instance->m_iFlags |= Instance->m_iFlags >> INST_START_SHIFT;
     Instance->m_iFlags |= INST_DRAWN_BY_COURSE;
     if (StateRail != -1) {
-        tRailResource* rail = getRail(&gCourseData.Resolver.RefMan, StateRail);
-        unsigned int flags = rail->Flags;
-        rail->Flags = (flags & RAIL_START_FLAGS) | (flags >> RAIL_START_SHIFT);
+        tSplineRecord* rail = getRail(&gCourseData.Resolver.RefMan, StateRail);
+        unsigned int flags = rail->m_iFlags;
+        rail->m_iFlags = (flags & RAIL_START_FLAGS) | (flags >> RAIL_START_SHIFT);
     }
 }
 #endif
@@ -644,7 +644,7 @@ INCLUDE_ASM("object/railmannode", enableRail__9cRailNode);
 void cRailNode::enableRail()
 {
     if (StateRail != -1) {
-        getRail(&gCourseData.Resolver.RefMan, StateRail)->Flags |= RAIL_ON;
+        getRail(&gCourseData.Resolver.RefMan, StateRail)->m_iFlags |= RAIL_ON;
     }
 }
 #endif
@@ -654,7 +654,7 @@ INCLUDE_ASM("object/railmannode", disableRail__9cRailNode);
 void cRailNode::disableRail()
 {
     if (StateRail != -1) {
-        getRail(&gCourseData.Resolver.RefMan, StateRail)->Flags &= ~RAIL_ON;
+        getRail(&gCourseData.Resolver.RefMan, StateRail)->m_iFlags &= ~RAIL_ON;
     }
 }
 #endif
@@ -832,7 +832,7 @@ INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 // them along. Also notes on which side of the node they came in, for the boost at the end of the tube.
 void cLapBoostNode::update()
 {
-    int touched[6];
+    int touched[6]; // by the riders' indices
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         touched[i] = 0;
     }
@@ -1818,7 +1818,7 @@ void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
     if (GridMesh && pInst) {
         float force;
         if (ForceStep < 0.0f) {
-            force = ForceMax * 0.4f;
+            force = ForceMax * 0.4f; // the wave gets weaker from fence to fence
         } else {
             force = ForceMax * -0.4f;
         }
@@ -1956,6 +1956,7 @@ void cFenceNode::setupFence()
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
     }
+    // The vertices are kept with an x 250 times smaller, which the scale makes up for when it is drawn.
     DrawScale.Vector.X *= 250.0f;
     Flexibility /= DrawScale.Vector.X;
     for (int i = 0; i < 4; i++) {
@@ -2101,6 +2102,7 @@ void cFlagNode::setupFlag()
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
     }
+    // The vertices are kept with an x 250 times smaller, which the scale makes up for when it is drawn.
     DrawScale.Vector.X *= 250.0f;
     WaveHeight /= DrawScale.Vector.X;
     for (int i = 0; i < 4; i++) {
@@ -2465,7 +2467,7 @@ void cCrowdBoxNode::updateMaterials()
                 unsigned int random = BXrand();
                 Anims[i] = random & (NUM_CROWD_ANIMS - 1);
                 if (Excitement < MAX_CROWD_EXCITEMENT && (random & 0xFF) < kCrowdPauseChance[Excitement]) {
-                    AnimFrames[i] = -static_cast<int>(random & 0x3F);
+                    AnimFrames[i] = -static_cast<int>(random & 0x3F); // the frames below zero are the pause
                 }
             }
         }
@@ -3350,7 +3352,7 @@ void cMovieNode::openMovie()
         break;
     }
     libc__strcat(path, ".sss");
-    Stream = man->OpenFile(path, 128, 64, 1, 15);
+    Stream = man->OpenFile(path, 128, 64, 1, 15); // 128 by 64 pixels, looped, 15 frames a second
 }
 #endif
 
@@ -3425,9 +3427,9 @@ void cRailManNode::applyRailState(int index)
 {
     getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail);
     if (RailInfo[index].IsOn) {
-        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail)->Flags |= RAIL_ON;
+        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail)->m_iFlags |= RAIL_ON;
     } else {
-        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail)->Flags &= ~RAIL_ON;
+        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Rail)->m_iFlags &= ~RAIL_ON;
     }
 }
 #endif
@@ -3438,9 +3440,9 @@ cRailManNode::~cRailManNode()
 {
     for (int i = 0; i < MAX_SWITCHED_RAILS; i++) {
         if (RailInfo[i].Rail != -1) {
-            tRailResource* rail = getRail(&gCourseData.Resolver.RefMan, RailInfo[i].Rail);
-            unsigned int flags = rail->Flags;
-            rail->Flags = (flags & RAIL_START_FLAGS) | (flags >> RAIL_START_SHIFT);
+            tSplineRecord* rail = getRail(&gCourseData.Resolver.RefMan, RailInfo[i].Rail);
+            unsigned int flags = rail->m_iFlags;
+            rail->m_iFlags = (flags & RAIL_START_FLAGS) | (flags >> RAIL_START_SHIFT);
         }
     }
     ActiveNode = 0;

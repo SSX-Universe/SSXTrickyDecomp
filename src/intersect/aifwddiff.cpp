@@ -73,11 +73,16 @@ void cBxCache::ageHits()
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: the hits of a slot are counted up to here.
+enum { MAX_CACHE_HITS = 2000000000 };
+#endif
+
 INCLUDE_ASM("intersect/aifwddiff", takeSlot__8cBxCache);
 #ifdef SKIP_ASM
 char* cBxCache::takeSlot()
 {
-    int smallest = 2000000000;
+    int smallest = MAX_CACHE_HITS;
     tBxCacheSlot* slots = Slots;
     int best = 0;
     int i;
@@ -106,7 +111,7 @@ INCLUDE_ASM("intersect/aifwddiff", countHit__8cBxCachei);
 void cBxCache::countHit(int slot)
 {
     if (slot >= 0 && slot < NumSlots) {
-        if (Slots[slot].Hits <= 1999999999) {
+        if (Slots[slot].Hits < MAX_CACHE_HITS) {
             Slots[slot].Hits++;
         }
     }

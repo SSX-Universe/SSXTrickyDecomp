@@ -120,7 +120,7 @@ INCLUDE_ASM("intersect/worldboarder", GetIdealParam__C13cWorldBoarder);
 #ifdef SKIP_ASM
 float cWorldBoarder::GetIdealParam() const
 {
-    return Precision != 0 ? st->boundRad * 2.0f : -1.0f;
+    return Precision != kIntPrecision_Low ? st->boundRad * 2.0f : -1.0f;
 }
 #endif
 

@@ -95,7 +95,7 @@ void renderGame(cGame* game)
                                          (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
-        int layer = graphics->GetDrawLayer();
+        int layer = graphics->GetDrawLayer(); // the sky is in layer 0, the terrain in 2, the nodes in 3
         graphics->SetDrawLayer(3);
         renderBuckets(game);
         graphics->SetDrawLayer(layer);
@@ -140,7 +140,7 @@ void cTerrainObjNode::render()
             farZ = game->CourseConf->FarClip;
         }
     }
-    listGroupsNear(&gCourseData, view, static_cast<int>(farZ - 1.0f) / 10000 + 1);
+    listGroupsNear(&gCourseData, view, static_cast<int>(farZ - 1.0f) / 10000 + 1); // counts groups as 100 m wide
     clipGroups(&gCourseData, view, farZ);
     renderPatches(&gCourseData);
 }

@@ -11,8 +11,9 @@
 #include "ai/boarderstate.h"
 #include "math/eamath.h"
 
-// Descriptive name: The events getEventsInRange found.
-extern tPathEventNode* gEventsInRange[];
+// Descriptive names: the events that getEventsInRange found, and how many there is room for.
+enum { MAX_EVENTS_IN_RANGE = 50 };
+extern tPathEventNode* gEventsInRange[MAX_EVENTS_IN_RANGE];
 extern int kEventTypeToUID[PE_Num]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
@@ -101,7 +102,7 @@ INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPf);
 float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance)
 {
     t4Vector cur(Start, 1.0f);
-    float bestDistSq = 1e37f;
+    float bestDistSq = 1e37f; // more than any distance
     float param = 0.0f;
     float distSq = 0.0f;
     float total = 0.0f;
@@ -132,10 +133,10 @@ INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP18tPathInt
 #ifdef SKIP_ASM
 // As intersectPath, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
-// it is more than 3000 units past where it started.
+// it is more than 30 m past where it started.
 float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last)
 {
-    float bestDistSq = 1e37f;
+    float bestDistSq = 1e37f; // more than any distance
     float param = 0.0f;
     float distSq = 0.0f;
     bool resume = last->NodeID >= 0;
@@ -147,7 +148,7 @@ float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* dista
         total = last->Param;
         i = last->NodeID;
         cur = static_cast<const t4Vector&>(last->Pos);
-        limit = total + 3000.0f;
+        limit = total + 3000.0f; // 30 m
     } else {
         i = 0;
         total = 0.0f;
@@ -396,4 +397,4 @@ int kEventTypeToUID[PE_Num] = {
     15, 16, 17, 18, 19, 20, 21, 22,
     23, 100, 101, 102, 103, 104, 105, 300
 };
-tPathEventNode* gEventsInRange[50] = { 0 };
+tPathEventNode* gEventsInRange[MAX_EVENTS_IN_RANGE] = { 0 };

@@ -20,9 +20,9 @@ INCLUDE_ASM("input/padcache", init__9cPadCache);
 void cPadCache::init()
 {
     NumPads = 0;
-    Pads[NumPads] = new ("PS2joypad0", MEMF_CLASSALIGN) cPS2Device(0, 0, 1, 1);
+    Pads[NumPads] = new ("PS2joypad0", MEMF_CLASSALIGN) cPS2Device(0, 0, true, true);
     NumPads++;
-    Pads[NumPads] = new ("PS2joypad1", MEMF_CLASSALIGN) cPS2Device(1, 0, 1, 1);
+    Pads[NumPads] = new ("PS2joypad1", MEMF_CLASSALIGN) cPS2Device(1, 0, true, true);
     NumPads++;
     NumFrames = 8; // readings kept for the game
     InputSize = 0;

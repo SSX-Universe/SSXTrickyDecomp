@@ -78,8 +78,7 @@ public:
 };
 
 // Descriptive name: what a script gives to start one.
-struct tSplinePathData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tSplinePathData : tMakeNodeData {
     /* 0x0C */ int Path; // the path's index
     /* 0x10 */ int EndMode; // a tSplinePathEnd
     /* 0x14 */ int TurnMode; // a tSplinePathTurn
@@ -106,7 +105,7 @@ public:
     void updatePoses(t4Vector* direction);
     // Descriptive name: puts one copy at a distance along the path.
     void updatePose(int index, t4Vector* direction, float distance);
-    // Descriptive name: sets the speed by how far ahead of the last player the object is.
+    // Descriptive name: sets the speed so that the object keeps ahead of the leading player.
     void updateSpeed(t4Vector* direction);
     // Descriptive name: Sets the speed along the path.
     void setSpeed(float speed) { Speed = speed / 60.0f; } // in units a second

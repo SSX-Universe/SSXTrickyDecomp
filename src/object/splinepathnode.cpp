@@ -187,15 +187,15 @@ INCLUDE_ASM("object/splinepathnode", updateSpeed__15cSplinePathNodeP8t4Vector);
 #ifdef SKIP_ASM
 void cSplinePathNode::updateSpeed(t4Vector* direction)
 {
-    cPlayer* last = cAppMan::TheAppMan->Game->AI->Players[0];
+    cPlayer* leader = cAppMan::TheAppMan->Game->AI->Players[0];
     for (int i = 1; i < cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated; i++) {
         cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[i];
-        if (player->RaceRanking < last->RaceRanking) {
-            last = player;
+        if (player->RaceRanking < leader->RaceRanking) {
+            leader = player;
         }
     }
     float distance = Poses[0].Position * *direction;
-    float target = static_cast<const t4Vector&>(last->Position) * *direction + 6000.0f;
+    float target = static_cast<const t4Vector&>(leader->Position) * *direction + 6000.0f; // 60 m on
     Speed = (distance - target) / -10.0f;
 }
 #endif
