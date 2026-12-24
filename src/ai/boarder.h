@@ -23,6 +23,31 @@ struct tAIUnknown5760 {
     /* 0x00 */ t4Vector Rows[4];
 };
 
+// Descriptive names: a place and a velocity, or how fast the two change.
+struct tFlight {
+    tFlight() {}
+    tFlight(const t4Vector& place, const t4Vector& velocity) : Place(place), Velocity(velocity) {}
+    tFlight operator+(const tFlight& other) const { return tFlight(Place + other.Place, Velocity + other.Velocity); }
+    tFlight operator*(float scale) const { return tFlight(Place * scale, Velocity * scale); }
+    tFlight operator/(float divisor) const { return tFlight(Place / divisor, Velocity / divisor); }
+
+    /* 0x00 */ t4Vector Place;
+    /* 0x10 */ t4Vector Velocity;
+};
+
+// Descriptive name: the acceleration of the fall, weaker on the way up. An inline function, like getDrag: retail's copy of
+// cBoarder::getFlightChange (0x122C38) takes the velocity's address first.
+inline t4Vector getGravity(const t4Vector& velocity)
+{
+    return t4Vector(0.0f, 0.0f, velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f, 0.0f);
+}
+
+// Descriptive name: the drag, in the ground plane only.
+inline t4Vector getDrag(const t4Vector& velocity)
+{
+    return t4Vector(velocity.Vector.X * -0.20002478f, velocity.Vector.Y * -0.20002478f, 0.0f, 0.0f);
+}
+
 // A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
 // 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
 // 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader); the members of
@@ -85,6 +110,15 @@ public:
     // Descriptive name: the value between two others, by an amount out of 255.
     float mixByte(float from, float to, unsigned char amount) { return from + amount * (to - from) * (1.0f / 255.0f); }
     bool func_00122CE0(int type) { return type != 6 && type != 10; }
+    // Descriptive name: the change of a rider in the air. Drag on the horizontal velocity, and a weaker gravity while rising
+    // (what SSX 3's cAirPredictor::simOneTick does in one step). In line four times in predictFlight.
+    void getFlightChange(const tFlight& flight, tFlight& change)
+    {
+        t4Vector gravity = getGravity(flight.Velocity);
+        t4Vector drag = getDrag(flight.Velocity);
+        change.Place = flight.Velocity;
+        change.Velocity = gravity + drag;
+    }
     // Descriptive name: moves the rider's animations on by a frame.
     void updateAnimation();
     // Descriptive name: ends the rider's finished animations.

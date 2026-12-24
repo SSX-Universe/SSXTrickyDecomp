@@ -2713,36 +2713,7 @@ INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", _$_10cAirMotion);
 
-INCLUDE_ASM("ai/boarder", func_00122C38__FPvPC16tAIUnknownMotionP16tAIUnknownMotion);
-#ifdef SKIP_ASM
-// A position and a velocity, or how they change.
-struct tAIUnknownMotion {
-    /* 0x00 */ t4Vector Position;
-    /* 0x10 */ t4Vector Velocity;
-};
-
-// Descriptive name: the acceleration of the fall, weaker on the way up. An inline function, like getDrag: with either written
-// in place func_00122C38 drops from 100% to 57.8%.
-static inline t4Vector getGravity(const t4Vector& velocity)
-{
-    return t4Vector(0.0f, 0.0f, velocity.Vector.Z > 0.0f ? -850.2414f : -1900.8359f, 0.0f);
-}
-
-// Descriptive name: the drag, in the ground plane only.
-static inline t4Vector getDrag(const t4Vector& velocity)
-{
-    return t4Vector(velocity.Vector.X * -0.20002478f, velocity.Vector.Y * -0.20002478f, 0.0f, 0.0f);
-}
-
-// How a falling rider's position and velocity change: gravity and drag. Nothing calls it.
-void func_00122C38(void*, const tAIUnknownMotion* state, tAIUnknownMotion* change)
-{
-    t4Vector gravity = getGravity(state->Velocity);
-    t4Vector drag = getDrag(state->Velocity);
-    change->Position = state->Velocity;
-    change->Velocity = gravity + drag;
-}
-#endif
+INCLUDE_ASM("ai/boarder", getFlightChange__8cBoarderRC7tFlightR7tFlight);
 
 INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
 
