@@ -131,8 +131,6 @@ segments:
       - [0x17828, cpp, ai/boarder]  # descriptive
       - [0x24a88, cpp, _Unknown/tu_00123A88]
       - [0x24fc8, cpp, _Unknown/tu_00123FC8]
-      - [0x25dd0, cpp, _Unknown/tu_00124DD0]
-      - [0x26088, cpp, _Unknown/tu_00125088]
       - [0x27948, cpp, _Unknown/tu_00126948]
       - [0x27fc0, cpp, _Unknown/tu_00126FC0]
       - [0x28298, cpp, _Unknown/tu_00127298]
@@ -250,7 +248,6 @@ segments:
       - [0x101390, cpp, _Unknown/tu_00200390]
       - [0x1018f8, cpp, _Unknown/tu_002008F8]
       - [0x1020c8, cpp, _Unknown/tu_002010C8]
-      - [0x102b50, cpp, _Unknown/tu_00201B50]
       - [0x103520, cpp, _Unknown/tu_00202520]
       - [0x104e88, cpp, _Unknown/tu_00203E88]
       - [0x104e98, cpp, _Unknown/tu_00203E98]
@@ -705,7 +702,7 @@ segments:
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]
-      - [0x269528, .rodata, _Unknown/tu_00124DD0]
+      - [0x269528, .rodata, _Unknown/tu_00123FC8]
       - [0x269be0, .rodata, _Unknown/tu_00126FC0]
       - [0x26a3b0, .rodata, _Unknown/tu_00128470]
       - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
@@ -787,7 +784,6 @@ segments:
       - [0x29bed8, .rodata, _Unknown/tu_001FF6F0]
       - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
       - [0x29c0e0, .rodata, _Unknown/tu_002010C8]
-      - [0x29ee40, .rodata, _Unknown/tu_00201B50]
       - [0x29f468, .rodata, _Unknown/tu_00202520]
       - [0x29f4f0, .rodata, _Unknown/tu_00203E98]
       - [0x29f610, .rodata, sound/asyncsys]
