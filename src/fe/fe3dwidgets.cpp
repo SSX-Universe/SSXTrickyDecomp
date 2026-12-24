@@ -9,6 +9,7 @@
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dsound.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
 #include "render/bxps2tex.h"

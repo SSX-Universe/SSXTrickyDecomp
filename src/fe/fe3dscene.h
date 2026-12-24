@@ -4,7 +4,6 @@
 #include "math/vector.h"
 #include "bx/appman.h"
 #include "fe/fe3dstatebase.h"
-#include "fe/fe3dsound.h"
 
 // The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
 // cList). The application object keeps the module at 0x734. SSX 3 has no 3D front end, so the member and
@@ -13,6 +12,7 @@
 class cFE3DState;
 class tFE3DUnknown74;
 class cFE3DCharacter;
+class cFE3DSoundBase;
 class cFE3DCameraCombined;
 class cFE3DMovieGeometry;
 // The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.

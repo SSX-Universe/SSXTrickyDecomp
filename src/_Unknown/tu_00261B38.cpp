@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "fe/fe3dscene.h"
 #include "fe/fe3dstates_character.h"
+#include "fe/fe3dsound.h"
 
 extern char* D_003470C8[]; // a name for each character
 extern char* D_00347100[]; // another name for each character
