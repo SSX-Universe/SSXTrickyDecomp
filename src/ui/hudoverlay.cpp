@@ -46,7 +46,7 @@ inline cFont* getFont()
 INCLUDE_ASM("ui/hudoverlay", getScoreColour__FiP5tARGB);
 #ifdef SKIP_ASM
 // The colour for a score and its index: the last one whose points it reaches.
-// Descriptive name: the colour for a score..
+// Descriptive name: the colour for a score.
 int getScoreColour(int points, tARGB* colour)
 {
     int index = 0;
@@ -72,15 +72,15 @@ int getScoreColour(int points, tARGB* colour)
 }
 #endif
 
-INCLUDE_ASM("ui/hudoverlay", getScoreColourAt__FiP6tVec4F);
+INCLUDE_ASM("ui/hudoverlay", getScoreColourAt__FiP5tARGB);
 #ifdef SKIP_ASM
 // The colour at an index, its alpha first.
-void getScoreColourAt(int index, tVec4F* colour)
+void getScoreColourAt(int index, tARGB* colour)
 {
-    colour->X = kScoreColours[index].A;
-    colour->Y = kScoreColours[index].R;
-    colour->Z = kScoreColours[index].G;
-    colour->W = kScoreColours[index].B;
+    colour->A = kScoreColours[index].A;
+    colour->R = kScoreColours[index].R;
+    colour->G = kScoreColours[index].G;
+    colour->B = kScoreColours[index].B;
 }
 #endif
 

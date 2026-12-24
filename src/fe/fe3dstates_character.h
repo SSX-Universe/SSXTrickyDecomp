@@ -46,7 +46,7 @@ void enterCharacterSelect(tFE3DUnknown70* manager);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
 // Descriptive name: the colour of the scores at an index.
-void getScoreColourAt(int index, tVec4F* colour);
+void getScoreColourAt(int index, tARGB* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 
