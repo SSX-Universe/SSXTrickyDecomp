@@ -6521,9 +6521,9 @@ INCLUDE_ASM("ui/overlayman", _$_14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", __tf14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0250__11cOverlayMani);
+INCLUDE_ASM("ui/overlayman", setActivePad__11cOverlayMani);
 
-INCLUDE_ASM("ui/overlayman", func_001C0258__11cOverlayMan);
+INCLUDE_ASM("ui/overlayman", getActivePad__11cOverlayMan);
 
 INCLUDE_ASM("ui/overlayman", __tf11cOverlayMan);
 

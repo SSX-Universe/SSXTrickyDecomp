@@ -174,9 +174,12 @@ public:
     virtual cReplayOverlay* getReplayOverlay() { return this; }
     // Descriptive name: sets the overlay to show after this one.
     void setNextOverlay(int value) { NextOverlay = value; }
-    void func_001F0588() { playConfirmSound(); }
-    void func_001F0580() { playBackSound(); }
-    void func_001F0578() { playMoveSound(); }
+    // Descriptive name: the sound of a choice; nothing calls it.
+    void playConfirm() { playConfirmSound(); }
+    // Descriptive name: the sound of going back; nothing calls it.
+    void playBack() { playBackSound(); }
+    // Descriptive name: the sound of moving between lines; nothing calls it.
+    void playMove() { playMoveSound(); }
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput();
     virtual void callbackWriteEnd();

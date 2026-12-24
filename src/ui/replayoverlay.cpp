@@ -1573,11 +1573,11 @@ INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0560__9c2DRenderRC5tARGB);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0578__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playMove__14cReplayOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0580__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playBack__14cReplayOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0588__14cReplayOverlay);
+INCLUDE_ASM("ui/replayoverlay", playConfirm__14cReplayOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", setNextOverlay__14cReplayOverlayi);
 

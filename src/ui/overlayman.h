@@ -45,8 +45,10 @@ public:
     virtual void update();
     virtual void render();
 
-    int func_001C0258() { return ActivePad; }
-    void func_001C0250(int value) { ActivePad = value; }
+    // Descriptive name: the number of the pad that the overlays read.
+    int getActivePad() { return ActivePad; }
+    // Descriptive name: sets the pad that the overlays read.
+    void setActivePad(int value) { ActivePad = value; }
     // Descriptive name: Hides every overlay.
     void hideAll();
     // Descriptive name: whether a shown overlay keeps the pad from the riders.
