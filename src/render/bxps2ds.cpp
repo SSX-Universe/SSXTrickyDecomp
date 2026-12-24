@@ -1,4 +1,12 @@
 #include "common.h"
+#ifdef SKIP_ASM
+// Retail's type names at the end of .rodata (0x390890) show these headers, in this order.
+#include "bx/appman.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate_inline.h"
+#include "util/menu.h"
+#endif
 #include "render/bxps2tex.h"
 #ifdef SKIP_ASM
 

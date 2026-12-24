@@ -800,7 +800,6 @@ segments:
       - [0x28e020, .rodata, ui/hudoverlay]
       - [0x28f200, .rodata, ui/overlayman]
       - [0x291860, .rodata, render/bxps2ds]
-      - [0x291890, rodata]
       - [0x291930, .rodata, render/bxps2tex]
       - [0x291bf0, .rodata, object/objnodes]
       - [0x292458, .rodata, _Unknown/tu_001C7E90]

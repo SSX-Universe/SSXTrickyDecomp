@@ -51,6 +51,11 @@ public:
     static cLightMan* TheLightMan; // set by the constructor
 };
 
+// Only its type name is in retail, in 25 units: nothing makes one, so its functions aren't known. render/lightman has the name before
+// cLightMan's, so it was declared after it. That cLightMan is its base rests on the name.
+class cLightMan_Generic : public cLightMan {
+};
+
 // Fills the matrices from an ambient colour and three lights, each a direction and a colour. The colours are scaled by 128.
 void func_001CE140(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2);
