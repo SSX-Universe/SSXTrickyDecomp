@@ -39,6 +39,7 @@
 #include "realmem.h"
 #include "render/2drender.h"
 #include "ui/overlayrecord.h"
+#include "ui/medalpoints.h"
 #include "ui/menudrawing.h"
 
 #ifdef SKIP_ASM
@@ -2391,7 +2392,7 @@ void cCountdownOverlay::renderBack()
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         return;
     }
-    if (getHUDDetail(cAppMan::TheAppMan->Game) == 2) {
+    if (getHUDDetail(cAppMan::TheAppMan->Game) == HUD_DETAIL_LOW) {
         return;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
@@ -3892,14 +3893,6 @@ void cNextRaceOverlay::setupNextRace()
 
 INCLUDE_ASM("ui/overlayman", setupNextShowoff__16cNextRaceOverlay);
 #ifdef SKIP_ASM
-// Descriptive name: the points that the medals of a venue's showoff take.
-#define SET_MEDAL_POINTS(points, course, venue, gold, silver, bronze) \
-    if (course == venue) {                                            \
-        points[0] = gold;                                             \
-        points[1] = silver;                                           \
-        points[2] = bronze;                                           \
-    }
-
 void cNextRaceOverlay::setupNextShowoff()
 {
     const char* points[3];
@@ -3951,7 +3944,6 @@ void cNextRaceOverlay::setupNextShowoff()
         }
     }
 }
-#undef SET_MEDAL_POINTS
 #endif
 
 INCLUDE_ASM("ui/overlayman", setupNextTimedRace__16cNextRaceOverlay);

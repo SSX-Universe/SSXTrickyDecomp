@@ -1697,13 +1697,6 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9C8);
 
 INCLUDE_ASM("fe/fe3dstates_character", createBackstoryPage__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// Descriptive name: a case of the switch over the riders: the first and last text of the rider's story.
-#define PICK_TEXTS_FOR_RIDER(first, last, rider, firstText, lastText) \
-    case rider:                                                       \
-        first = firstText;                                            \
-        last = lastText;                                              \
-        break
-
 void cFE3DStateRiderProfile::createBackstoryPage()
 {
     cFE3DWGroup* group = PageGroups[kProfilePage_Backstory];
@@ -1744,7 +1737,6 @@ void cFE3DStateRiderProfile::createBackstoryPage()
     group->addToEnd(text);
     group->setActive(1);
 }
-#undef PICK_TEXTS_FOR_RIDER
 #endif
 
 // Descriptive name.

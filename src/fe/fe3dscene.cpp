@@ -135,19 +135,19 @@ void showCharactersAround(void* scene, int player, int current, int selected)
         &cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[module->PlayerChoices[index].getShown()])));
     if (thing) {
-        signalInstance(thing, 2, 0.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
     }
     thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kCharacterModelNames[selected])));
     if (thing) {
-        signalInstance(thing, 2, 1.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
         module->Characters[i]->setBright(0);
         thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
             bxStringHash(kPlatformModelNames[i])));
         if (thing) {
-            signalInstance(thing, 2, 0.0f);
+            signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
         }
     }
     module->Characters[selected]->setBright(1);
@@ -155,7 +155,7 @@ void showCharactersAround(void* scene, int player, int current, int selected)
     thing = static_cast<cFE3DThing*>(findByHashName(&cAppMan::TheAppMan->FE3D->Scene,
         bxStringHash(kPlatformModelNames[selected])));
     if (thing) {
-        signalInstance(thing, 2, 1.0f);
+        signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
     }
 }
 #endif
@@ -621,23 +621,23 @@ void tFE3DStage::showMedals(int show)
             if (cAppMan::TheAppMan->FE3D->Mode == kFEMode_WorldCircuit && show) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
                 case kMedalGold:
-                    signalInstance(thing, 2, 2.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 2.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 case kMedalSilver:
-                    signalInstance(thing, 2, 1.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 case kMedalBronze:
-                    signalInstance(thing, 2, 0.0f);
-                    signalInstance(thing, 4, 1.0f);
+                    signalInstance(thing, kTexFlipSignal_SetTexture, 0.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 1.0f);
                     break;
                 default:
-                    signalInstance(thing, 4, 0.0f);
+                    signalInstance(thing, kTexFlipSignal_Show, 0.0f);
                     break;
                 }
             } else {
-                signalInstance(thing, 4, 0.0f);
+                signalInstance(thing, kTexFlipSignal_Show, 0.0f);
             }
         }
     }
@@ -993,16 +993,16 @@ void cFE3D::Init()
     markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
     for (char i = 0; i < RIDER_COUNT; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], 2);
+        ADD_HIDDEN_MODEL(Scene, "f3MacMartyScrn", kCharacterModelNames[i], kTexFlipSignal_SetTexture);
     }
     {
         cFE3DGeometry geometry;
         geometry.setInstanceByName(kCharacterModelNames[12]);
-        signalInstance(&geometry, 4, 0.0f);
+        signalInstance(&geometry, kTexFlipSignal_Show, 0.0f);
         geometry.Visible = 0;
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], 2);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kPlatformModelNames[i], kTexFlipSignal_SetTexture);
     }
     for (int i = 0; i < 10; i++) {
         VenueMovies[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
@@ -1010,7 +1010,7 @@ void cFE3D::Init()
         Scene.addToEnd(VenueMovies[i]);
     }
     for (int i = 0; i < 10; i++) {
-        ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], 4);
+        ADD_HIDDEN_MODEL(Scene, "f3medal", kMedalModelNames[i], kTexFlipSignal_Show);
     }
     markLoadStep("FE FX/Geometry");
     if (!Sound) {

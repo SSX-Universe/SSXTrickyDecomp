@@ -64,6 +64,13 @@ inline void setTrickBookSounds(cFE3DMenu* menu)
 
 class cFE3DWTextEntry;
 
+// Descriptive name: a case of a switch over the riders: the first and last text of what a screen tells about them.
+#define PICK_TEXTS_FOR_RIDER(first, last, rider, firstText, lastText) \
+    case rider:                                                       \
+        first = firstText;                                            \
+        last = lastText;                                              \
+        break
+
 // Descriptive names: how many stats a rider has and how many ranks there are.
 enum {
     kNumStats = 4,

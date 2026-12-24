@@ -554,13 +554,6 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B24F0);
 
 INCLUDE_ASM("fe/fe3dstates_title", createRiderExtras__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
-// Descriptive name: a case of the switch over the riders: the first and last text of what the DVD tells about them.
-#define PICK_TEXTS_FOR_RIDER(first, last, rider, firstText, lastText) \
-    case rider:                                                       \
-        first = firstText;                                            \
-        last = lastText;                                              \
-        break
-
 // Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
 void cFE3DStateDVDContent::createRiderExtras(int id)
 {
@@ -660,7 +653,6 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
         widget = static_cast<cFE3DWidget*>(widget->Next);
     }
 }
-#undef PICK_TEXTS_FOR_RIDER
 #endif
 
 #define NUM_DVD_SONGS 21
@@ -2007,7 +1999,7 @@ void cFE3DStateVenueSel::enableUnlockedVenues()
         VenueEntries[i]->setEnabled(unlocked);
         // The venue's; read before the test, as in retail.
         cFE3DMovieGeometry* movie = cAppMan::TheAppMan->FE3D->VenueMovies[i];
-        signalInstance(movie, 2, unlocked ? 1.0f : 0.0f);
+        signalInstance(movie, kTexFlipSignal_SetTexture, unlocked ? 1.0f : 0.0f);
     }
 }
 #endif
