@@ -161,7 +161,7 @@ void cLensFXObjNode::placeHalos()
         halo->SampleRect.Y = bracket(0, halo->SampleRect.Y,
                                      Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - HALO_TEST_HEIGHT);
 
-        // How large the light is, and how far in front of it the depth is taken. Every halo has one of these flags: addHalos
+        // How large the halo is, and how far in front of it the depth is taken. Every halo has one of these flags: addHalos
         // adds no others.
         float radius;
         float depth;
@@ -240,6 +240,7 @@ void cLensFXObjNode::placeHalos()
         halo->Green = colour.Vector.Y;
         halo->Blue = colour.Vector.Z;
         halo->Fade = 1.0f;
+        // It fades over the farther half of the distance.
         float half = course->HaloDistance * 0.5f;
         if (half < halo->Distance) {
             halo->Fade = (half - (halo->Distance - half)) / half;

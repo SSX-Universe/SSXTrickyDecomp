@@ -39,7 +39,7 @@ INCLUDE_ASM("animation/boardermodel", create__11cMdfMemBanki);
 #ifdef SKIP_ASM
 void cMdfMemBank::create(int size)
 {
-    Size = size + 0x80;
+    Size = size + 128; // room to start at a multiple of 128
     Block = new ("MdfMemBank", 0) char[Size];
     reset();
 }
@@ -96,12 +96,13 @@ INCLUDE_ASM("animation/boardermodel", reset__16cBoarderTextures);
 void cBoarderTextures::reset()
 {
     NumTextures = 0;
-    MEM_fill(TextureIds, 0xFFFFFFFF, sizeof(TextureIds));
+    MEM_fill(TextureIds, -1, sizeof(TextureIds));
 }
 #endif
 
 INCLUDE_ASM("animation/boardermodel", createTextures__16cBoarderTextures);
 #ifdef SKIP_ASM
+// The textures are empty until a rider's files are loaded: 128 by 128 pixels, the suit 256 by 256.
 void cBoarderTextures::createTextures()
 {
     addName("head");
@@ -188,12 +189,12 @@ int cBoarderTextures::addName(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (libc__strncmp(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, kTextureNameLength) == 0) {
             return i;
         }
     }
-    MEM_copy(Names[NumTextures], name, 4);
-    Names[NumTextures][4] = 0;
+    MEM_copy(Names[NumTextures], name, kTextureNameLength);
+    Names[NumTextures][kTextureNameLength] = 0;
     return NumTextures++;
 }
 #endif
@@ -214,7 +215,7 @@ int cBoarderTextures::findTextureId(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (libc__strncmp(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, kTextureNameLength) == 0) {
             return TextureIds[i];
         }
     }
@@ -654,7 +655,7 @@ void cBoarderModelPart::resolveTextures(cBoarderTextures* textures)
         tMdfMaterial* materials = Materials;
 
         for (int i = 0; i < Header->mNumMaterialGroups; i++) {
-            if (libc__strncmp(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
+            if (libc__strncmp(Names[materials[i].TextureId].Names[0], "boot", kTextureNameLength) == 0) {
                 materials[i].Flags |= MDF_MATERIAL_BLENDED;
             }
             const tMaterialTextures* names = &Names[materials[i].TextureId];
@@ -757,6 +758,7 @@ INCLUDE_ASM("animation/boardermodel", poseWithIK__17cBoarderModelPartP8t4MatrixP
 void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0)
 {
     poseJoint(Matrices[0], *matrix, Skeleton->JointPositions[0], Skeleton->JointAngles[0]);
+    // The joints from 13 on are the hips, knees and feet.
     for (int i = 1; i < 13; i++) {
         poseJoint(Matrices[i], Matrices[Joints[i].ParentJoint], Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
     }
@@ -821,20 +823,21 @@ static inline float getBend(float first, float second)
     if (first + second <= 1.0f) {
         return 0.0f;
     }
-    float square = first * first;
-    float square2 = second * second;
-    float difference = square - square2;
-    float squares = square + square2;
-    float height = squares + squares - difference * difference - 1.0f;
+    // How far the joint between them is from the straight line.
+    float firstSquared = first * first;
+    float secondSquared = second * second;
+    float difference = firstSquared - secondSquared;
+    float sum = firstSquared + secondSquared;
+    float height = sum + sum - difference * difference - 1.0f;
     if (height < 0.0f) {
         return 0.0f;
     }
     height = EA::Math::fSqrt(height) * 0.5f;
-    float sine = height / first;
-    float sine2 = height / second;
-    sine = clamp(sine, -0.99999f, 0.99999f);
-    sine2 = clamp(sine2, -0.99999f, 0.99999f);
-    return EA::Math::fASin(sine) + EA::Math::fASin(sine2);
+    float firstSine = height / first;
+    float secondSine = height / second;
+    firstSine = clamp(firstSine, -0.99999f, 0.99999f);
+    secondSine = clamp(secondSine, -0.99999f, 0.99999f);
+    return EA::Math::fASin(firstSine) + EA::Math::fASin(secondSine);
 }
 
 // Descriptive name.
@@ -860,7 +863,7 @@ void cBoarderModelPart::solveTwoBoneIK(int first, int middle, int last, const t4
     float inverse = 1.0f / ~direction;
     direction *= inverse;
     float bend = getBend(getX(Joints[middle].StartPosition) * inverse, getX(Joints[last].StartPosition) * inverse);
-    if (bend < 0.2f) {
+    if (bend < 0.2f) { // the limb is never quite straight
         bend = 0.2f;
     }
     float sine;
@@ -871,6 +874,7 @@ void cBoarderModelPart::solveTwoBoneIK(int first, int middle, int last, const t4
     t4Vector reach(getX(Joints[middle].StartPosition) + cosine * getX(Joints[last].StartPosition),
                    sine * getX(Joints[last].StartPosition), 0.0f, 1.0f);
     t4Vector end = matrices[first] * reach;
+    // Turns the first bone from where the end is now towards the target.
     t4Vector current = !(end - origin);
     t4Vector axis = direction % current;
     float length = ~axis;
@@ -884,10 +888,10 @@ void cBoarderModelPart::solveTwoBoneIK(int first, int middle, int last, const t4
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", copyBones__17cBoarderModelPartPP17cBoarderModelPart);
+INCLUDE_ASM("animation/boardermodel", poseFromParts__17cBoarderModelPartPP17cBoarderModelPart);
 #ifdef SKIP_ASM
 // Poses every joint from its parent, which may be in another part.
-void cBoarderModelPart::copyBones(cBoarderModelPart** parts)
+void cBoarderModelPart::poseFromParts(cBoarderModelPart** parts)
 {
     for (int i = 0; i < Header->mNumBones; i++) {
         Matrices[i] = parts[Joints[i].ParentPartId]->Matrices[Joints[i].ParentJoint];
@@ -1143,6 +1147,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float modelScale)
                 }
             }
         }
+        // The matrices of the start pose, first from the parent's joint, then from the model.
         for (int j = 0; j < model->NumParts; j++) {
             cBoarderModelPart* part = &model->Parts[j];
             if (!part->IsScaled) {
@@ -1163,6 +1168,7 @@ void cBoarderModel::setupParts(t4Matrix* matrices, float modelScale)
                 }
             }
         }
+        // Turned round and scaled.
         if (model->IsSetUp == 0) {
             model->IsSetUp = 1;
             for (int j = 0; j < kMaxBones; j++) {
@@ -1203,6 +1209,7 @@ static inline cBoarderModelPart& getPartAt(tCharModel* model, int index)
     return model->Parts[index];
 }
 
+// Each bone's matrix takes a vertex from the start pose to where the joint is now. The start pose is that of the first model.
 void cBoarderModel::render(int index)
 {
     int partOffsets[32];
@@ -1261,6 +1268,7 @@ void cBoarderModel::renderShadow(cPlayerShadow* shadow, const tARGB& colour, con
 
 INCLUDE_ASM("animation/boardermodel", drawFullDetail__13cBoarderModeli);
 #ifdef SKIP_ASM
+// The same as render, but nothing is drawn for the other models.
 void cBoarderModel::drawFullDetail(int index)
 {
     if (index == 0) {
@@ -1352,12 +1360,12 @@ void cBoarderModel::poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, cons
 
 INCLUDE_ASM("animation/boardermodel", copyBones__13cBoarderModel);
 #ifdef SKIP_ASM
-// Poses the parts from the third on, whose joints hang on other parts'.
+// Poses the parts behind the board, whose joints hang on other parts'.
 void cBoarderModel::copyBones()
 {
-    for (int i = 2; i < kMaxParts; i++) {
+    for (int i = kModelPart_Board + 1; i < kMaxParts; i++) {
         if (Parts[i]) {
-            Parts[i]->copyBones(Parts);
+            Parts[i]->poseFromParts(Parts);
         }
     }
 }
@@ -1380,7 +1388,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
         const tMdfModelHeader* header = &ModelHeaders[i];
-        if (libc__strncasecmp(header->Name, name, 15) == 0) {
+        if (libc__strncasecmp(header->Name, name, sizeof(header->Name) - 1) == 0) {
             model->addPart(header, Data + header->DataOffset);
             return;
         }

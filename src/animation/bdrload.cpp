@@ -44,10 +44,10 @@ void cBdrLoad::createTextures(cBoarder* rider, int hasShadow)
 
 INCLUDE_ASM("animation/bdrload", addPart__8cBdrLoadPCcP10tCharModelP11cMdfArchive);
 #ifdef SKIP_ASM
-void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* file)
+void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* archive)
 {
-    if (name && file) {
-        file->addModelPart(name, model);
+    if (name && archive) {
+        archive->addModelPart(name, model);
     }
 }
 #endif
@@ -77,6 +77,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         head.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Head]));
         body.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Body]));
         board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Board]));
+        // A model for each version that was loaded.
         int count = 0;
         for (int i = 0; i < NUM_LODS; i++) {
             if (slot->Flags.Lods >> i & 1) {
@@ -86,6 +87,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         rider->Model.allocModels(count);
         for (int i = 0; i < count; i++) {
             int lod = lods[i];
+            // How many parts this version has.
             const char* boardName = kBoardModelParts[lod == LOD_SHADOW][entry->IsGoofy][entry->BoardKind];
             int numParts = 0;
             if (boardName) {
