@@ -154,8 +154,8 @@ void cAI::InitPlayers()
             Boarders[NumberOfRidersAllocated++] = Players[NumberOfPlayersAllocated++];
         }
     }
-    AsyncFile1.func_0023BE90("data/char/texps2.big", 0x10);
-    AsyncFile0.func_0023BE90("data/char/mdlps2.big", 0x10);
+    AsyncFile1.open("data/char/texps2.big", 0x10);
+    AsyncFile0.open("data/char/mdlps2.big", 0x10);
     Unknown124.setArchives(&AsyncFile0, 0, &AsyncFile1);
 }
 #endif
@@ -202,8 +202,8 @@ void cAI::shutdown()
         }
         Inputs[i] = 0;
     }
-    AsyncFile1.func_0023BEA0();
-    AsyncFile0.func_0023BEA0();
+    AsyncFile1.close();
+    AsyncFile0.close();
     gAnimBankMan.reset();
 }
 #endif
@@ -1148,8 +1148,8 @@ void cRaceHandler::OnUpdate(cAI& ai)
     for (int i = 0; i < ai.NumberOfRidersAllocated; i++) {
         ai.Boarders[i]->updateBoost();
     }
-    func_00115A80(ai);
-    func_00115100(ai);
+    UpdateGroupAI(ai);
+    UpdateRankingPlacement(ai);
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         ai.Unknown08 -= 1.0f / 60.0f;
         bool expired = ai.Unknown08 <= 0.0f;

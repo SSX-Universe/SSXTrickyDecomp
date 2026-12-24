@@ -98,7 +98,7 @@ public:
     // Descriptive name: The players' inputs, one for each player.
     /* 0x6C */ cInput* Inputs[4];
     /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Players)
-    /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (func_00115100)
+    /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (UpdateRankingPlacement)
     /* 0x84 */ int Unknown84; // a count too: Players holds NumberOfPlayersAllocated + Unknown84 (startReplayCamera)
     // a count (the array at 0xC4 and the table gGameData have this many entries)
     /* 0x88 */ int NumberOfRidersAllocated;

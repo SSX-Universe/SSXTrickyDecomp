@@ -141,7 +141,7 @@ void cGame::Init()
     CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
                      CourseConf->ScreenColour[2] / 255.0f);
-    func_00115DB8(AIWorld);
+    initWorld(AIWorld);
     AI->init();
     Unknown29C = false;
     createViews();
@@ -228,7 +228,7 @@ cGame::~cGame()
     cAppMan::TheAppMan->GraphicsMan->PurgeTextures();
     cAppMan::TheAppMan->LoadStep = 1;
     cAppMan::TheAppMan->GraphicsMan->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    func_00115DE8(AIWorld);
+    shutdownWorld(AIWorld);
     delete AIWorld;
     delete PreAI;
     AI->shutdown();

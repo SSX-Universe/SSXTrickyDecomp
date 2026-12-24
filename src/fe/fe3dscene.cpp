@@ -765,9 +765,9 @@ cFE3D::~cFE3D()
     freeCourse(&gCourseData, 1);
     delete Unknown18;
     Unknown18 = 0;
-    Unknown10->func_0023BEA0();
+    Unknown10->close();
     delete Unknown10;
-    Unknown14->func_0023BEA0();
+    Unknown14->close();
     delete Unknown14;
     delete Inputs[0];
     delete Inputs[1];
@@ -840,7 +840,7 @@ void cFE3D::gainFocus()
         }
         Characters[i]->setAnim(kCharacterAnim_Init);
     }
-    Unknown0C->func_0023BEA0();
+    Unknown0C->close();
     delete Unknown0C;
     Unknown0C = 0;
     for (int i = 0; i < 2; i++) {
@@ -927,9 +927,9 @@ void cFE3D::Init()
     Unknown18 = new ("f3biglod", 0) cAsyncBdrLoad;
     Unknown18->setWaitForDrawing(1);
     Unknown18->setArchives(Unknown0C, Unknown10, Unknown14);
-    Unknown14->func_0023BE90("data/char/texps2.big", 0);
-    Unknown10->func_0023BE90("data/char/brdps2.big", 0);
-    Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
+    Unknown14->open("data/char/texps2.big", 0);
+    Unknown10->open("data/char/brdps2.big", 0);
+    Unknown0C->open("data/char/mdlps2.big", 0x10);
     markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
     for (int i = 0; i < gGameData.countPlayers(); i++) {

@@ -8,54 +8,45 @@
 class cBoarder;
 class cBxReplayFrame;
 
-// The rider's crowd and score members. They have a header of their own because ai/ai.h is an interface header: the
-// destructors of these two are emitted by the unit that uses them, ai/boarder, after its constructor.
+// The rider's flight and score. They have a header of their own because ai/ai.h is an interface header: the destructors of
+// these two are written by the unit that uses them, ai/boarder, after its constructor.
 
-// The prediction of a rider's landing, at 0x57B0 of the rider (its size isn't known, 0x70 bytes reach the next one).
-// SSX 3's name: the members and the calls are the same, but Tricky does its startLaunchIntoAir and simStep in one
-// function, func_00123B10. Base from the size and marker in its first 8 bytes and its replay functions; retail has no
-// type info for this class.
+// Predicts where and when a rider lands. The names of the class, its members and its functions are SSX 3's, where nothing
+// else is said.
 class cAirPredictor : public cReplayRecordHeader {
 public:
     cAirPredictor();
     ~cAirPredictor() {}
-    // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
-    // object kept in a register: a direct store to the rider's member doesn't give that.
-    void setRider(cBoarder* rider) { Rider = rider; }
-    // Descriptive name: a copy, as cBxCamera::updateTargets has in line.
-    t3Vector getUnknown10() const { return asVector3(GuessLandPosition); }
-    // In line in resolve__14cWipeOutMotion, which reaches the two through a pointer to this object, and the members
-    // after them directly.
-    float getUnknown08() const { return AirTimeLeft; }
-    int getUnknown40() const { return GuessLandSurface; }
-    // Descriptive name. Every read of it from outside the class uses this: the audio's three (UpdateCrowdAnticipation,
-    // Lift and UpdateJumpFade, which needs it), SayJumpRemark and the rider's update. SSX 3's class has such
-    // getters for its air times (getCurrentAirTime, a PSP name).
-    float getUnknown44() const { return TotalAirTime; }
+    void setRider(cBoarder* rider) { Rider = rider; } // descriptive name
+    t3Vector getLandPosition() const { return asVector3(GuessLandPosition); }
+    float getAirTimeLeft() const { return AirTimeLeft; }
+    int getLandSurface() const { return GuessLandSurface; } // descriptive name
+    float getTotalAirTime() const { return TotalAirTime; }  // descriptive name
     void reset();
-    void func_00123B10();
-    // Descriptive name: moves the prediction's times on by a frame.
-    void updateTimes();
+    void startLaunchIntoAir();
+    void updateTimes(); // descriptive name: moves the times on by a frame
     void land();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
 
-    // Descriptive name: The seconds until he lands: the time of the whole flight less the time flown.
-    /* 0x08 */ float AirTimeLeft; // the time until he lands; read by the audio (cBXAudio::GetCrowdTrickLevel)
-    /* 0x10 */ t4Vector GuessLandPosition; // where he lands
-    /* 0x20 */ t4Vector GuessLandVelocity; // his velocity then; compared with where he faces
-    /* 0x30 */ t4Vector GuessLandNormal; // a direction: the rider's normal is this, tipped up (getAirTurn)
-    /* 0x40 */ int GuessLandSurface;      // a type
-    /* 0x44 */ float TotalAirTime; // the audio reads it at the rider's 0x57F4 (Lift)
-    /* 0x48 */ float ApexTime;
-    /* 0x4C */ float CurAirTime; // the audio fades the music over it and Unknown50 (UpdateJumpFade)
-    // Descriptive name: The seconds until the highest point of the flight, negative after it.
-    /* 0x50 */ float ApexTimeLeft;
+    // Descriptive name: how much of the object the replay keeps, everything before Rider.
+    enum { kStateSize = 0x60 };
+
+    // The times are in seconds, those of a flight from its start.
+    /* 0x08 */ float AirTimeLeft; // descriptive name
+    /* 0x10 */ t4Vector GuessLandPosition;
+    /* 0x20 */ t4Vector GuessLandVelocity;
+    /* 0x30 */ t4Vector GuessLandNormal;
+    /* 0x40 */ int GuessLandSurface; // the type of the surface
+    /* 0x44 */ float TotalAirTime;
+    /* 0x48 */ float ApexTime; // when the highest point comes
+    /* 0x4C */ float CurAirTime;
+    /* 0x50 */ float ApexTimeLeft; // descriptive name; negative after the highest point
     /* 0x54 */ char Unknown54[0xC];
-    // Descriptive name: The rider whose flight is predicted.
-    /* 0x60 */ cBoarder* Rider; // the rider
+    /* 0x60 */ cBoarder* Rider; // descriptive name
     /* 0x64 */ char Unknown64[0xC];
 };
+
 // What a rider's score events show on the HUD. The type's name and the prefix are SSX 3's, as are LosePoints, EarnPoints,
 // EarnRepeatPoints, Frag, Death, TrickName, CheckpointTime, TrickMultiplier, EarnComboPoints and EarnAirTimePoints (the same
 // events there, with other numbers). The rest are descriptive names. Nothing raises 14, which the HUD can draw.

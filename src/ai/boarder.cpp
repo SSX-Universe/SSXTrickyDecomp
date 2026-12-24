@@ -93,9 +93,9 @@ INCLUDE_ASM("ai/boarder", func_00116A88__8cBoarderi);
 void cBoarder::func_00116A88(int flag)
 {
     if (flag) {
-        Model.func_00123060(0x50910, 0x1388);
+        Model.createBanks(0x50910, 0x1388);
     } else {
-        Model.func_00123060(0x927C0, 0x4E20);
+        Model.createBanks(0x927C0, 0x4E20);
     }
 }
 #endif
@@ -1716,7 +1716,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         setMotionState(MS_Air);
         setControlState(CS_NaturalAir);
         RiderAnim.play(kAID_J_AIRT2S, 0, PLAY_FROM_START);
-        AirPredictor.func_00123B10();
+        AirPredictor.startLaunchIntoAir();
         Unknown1E8 = 3;
     } else {
         updateGround();
@@ -1833,7 +1833,7 @@ static inline int clamp(int x, int low, int high)
 }
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
-// cAIWorld::requestCellsAround has the first in line too.
+// cAIWorld::requestGroupsAround has the first in line too.
 static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
     x = clamp(x, 0, man.Table->TGroupWidth - 1);
@@ -2803,7 +2803,7 @@ INCLUDE_RODATA("ai/boarder", D_00367C60);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
-INCLUDE_ASM("ai/boarder", func_00123060__13cBoarderModelii);
+INCLUDE_ASM("ai/boarder", createBanks__13cBoarderModelii);
 
 INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
 
