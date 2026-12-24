@@ -679,6 +679,5 @@ INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5098__9c2DRenderffff);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
 int gMockupBlinkTimer = 0;

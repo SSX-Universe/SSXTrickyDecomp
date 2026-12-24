@@ -412,8 +412,7 @@ INCLUDE_ASM("ui/textblock", func_001966A8__FPv);
 
 INCLUDE_ASM("ui/textblock", func_001966E8__9c2DRenderffff);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
 
 // Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
 unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen

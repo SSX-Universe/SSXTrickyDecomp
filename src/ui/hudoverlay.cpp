@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "stdio.h"
-// In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations.
+// Keep the order of the includes (doc/decomp_workflow.md).
 #include "bx/appman.h"
 #ifdef SKIP_ASM
 #include "object/objunknown346488.h"
@@ -499,12 +499,15 @@ cHUDOverlay::cHUDOverlay()
     }
     int raceCourse = gGameData.getRoster()->getCourse();
     MediumParts = HUD_METER | HUD_UBER_ICON | HUD_UBER_LETTERS;
-    HighParts = 0x4002B9C0;
+    // Nothing reads 0x40.
+    HighParts = 0x40 | HUD_FAKIE | HUD_PROGRESS | HUD_SPEED | HUD_METER | HUD_UBER_ICON | HUD_UBER_LETTERS |
+                HUD_TRICK_NAME | HUD_TRICK_GOAL;
     ShownParts = 0;
     LowParts = 0;
     if (raceCourse == kVenueTokyoMegaplex) {
         MediumParts = HUD_LAPS_LEFT | HUD_METER | HUD_UBER_ICON | HUD_UBER_LETTERS;
-        HighParts = 0x4002BDC0;
+        HighParts = 0x40 | HUD_FAKIE | HUD_PROGRESS | HUD_LAPS_LEFT | HUD_SPEED | HUD_METER | HUD_UBER_ICON |
+                    HUD_UBER_LETTERS | HUD_TRICK_NAME | HUD_TRICK_GOAL;
     }
     if (gGameData.Roster.Count >= 2) {
         MediumParts |= HUD_PLACE;
@@ -529,8 +532,8 @@ cHUDOverlay::cHUDOverlay()
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
     case kGameModeTest:
-        MediumParts |= HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_CHECKPOINT | HUD_COMBO_BONUS | HUD_AIR_BONUS | HUD_KNOCKDOWN;
-        HighParts |= HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_CHECKPOINT | HUD_COMBO_BONUS | HUD_AIR_BONUS | HUD_KNOCKDOWN;
+        MediumParts |= HUD_RACE_PARTS;
+        HighParts |= HUD_RACE_PARTS;
         break;
     case kGameModePracticeTimedRace:
         MediumParts |= HUD_KNOCKDOWN | HUD_TIME_TO_BEAT;
@@ -540,17 +543,17 @@ cHUDOverlay::cHUDOverlay()
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        MediumParts |= HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_MULTIPLIER | HUD_CHECKPOINT | HUD_LAST_SECONDS | HUD_COMBO_BONUS | HUD_AIR_BONUS | HUD_KNOCKDOWN;
+        MediumParts |= HUD_SHOWOFF_PARTS;
         if (cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated + cAppMan::TheAppMan->Game->AI->Unknown84 == 2) {
-            HighParts |= HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_MULTIPLIER | HUD_CHECKPOINT | HUD_LAST_SECONDS | HUD_COMBO_BONUS | HUD_AIR_BONUS | HUD_KNOCKDOWN;
+            HighParts |= HUD_SHOWOFF_PARTS;
         } else {
-            HighParts |= HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_MULTIPLIER | HUD_CHECKPOINT | HUD_LAST_SECONDS | HUD_MEDAL | HUD_COMBO_BONUS | HUD_AIR_BONUS | HUD_KNOCKDOWN;
+            HighParts |= HUD_SHOWOFF_PARTS | HUD_MEDAL;
         }
         break;
     case kGameModeDemo:
-        LowParts = 0x80000;
-        MediumParts = 0x80000;
-        HighParts = 0x80000;
+        LowParts = HUD_DEMO;
+        MediumParts = HUD_DEMO;
+        HighParts = HUD_DEMO;
         break;
     }
     MediumParts |= HUD_TRICK_POINTS_BOX;
@@ -775,7 +778,8 @@ void cHUDOverlay::updateOverlay()
             }
             rider->Boost = rateslide(rider->Boost, boarder->BoostPowerBar, 0.3f * (1.0f / 60.0f));
             rider->TrickPower = rateslide(rider->TrickPower, score.getCurTrickPower(), 0.3f * (1.0f / 60.0f));
-            if (gGameData.getRoster()->getMode() == kGameModeLesson && cAppMan::TheAppMan->Game->LessonMan->isOnLastPage()) {
+            if (gGameData.getRoster()->getMode() == kGameModeLesson &&
+                cAppMan::TheAppMan->Game->LessonMan->isOnLastPage()) {
                 rider->Boost = boarder->BoostPowerBar;
                 if (boarder->UberStateSec >= 20.0f) {
                     for (int j = 0; j < 14; j++) {
@@ -847,7 +851,8 @@ void cHUDOverlay::updateOverlay()
             if (boarder->IsRidingFakie != boarder->Entry->IsGoofy) {
                 rider->IsFakie = true;
             }
-            if (gGameData.getRoster()->getMode() == kGameModePracticeShowoff || gGameData.getRoster()->getMode() == kGameModeCircuitShowoff) {
+            if (gGameData.getRoster()->getMode() == kGameModePracticeShowoff ||
+                gGameData.getRoster()->getMode() == kGameModeCircuitShowoff) {
                 const tRiderStats& totals = boarder->RiderMetrix.Totals;
                 if (rider->MedalBounceTime > 0.0f) {
                     rider->MedalBounceTime += 1.0f / 120.0f;
@@ -929,7 +934,7 @@ void cHUDOverlay::renderFront()
 
 INCLUDE_ASM("ui/hudoverlay", drawPictures__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 // Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
 void cHUDOverlay::drawPictures(int index, float top, float left, float width, float height)
 {
@@ -1966,8 +1971,7 @@ INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
 
 // Descriptive name: the 14 parts of the boost meter, from the bottom. The constructor sets the picture and the y again.
 tHUDMeterPart gHUDMeterParts[14] = {
@@ -2007,6 +2011,6 @@ tHUDLetter kHUDLetters[6] = {
     { HUD_AT_LETTER_Y, PICTURE_LETTER_Y_OFF, PICTURE_LETTER_Y },
 };
 
-// Without values, so that GCC writes them last. gHUDLayouts is in ui/overlayman.cpp.
+// The variables without values. gHUDLayouts is in ui/overlayman.cpp.
 cPadDevice* gOverlayInputPad;
 int gHUDLayout;

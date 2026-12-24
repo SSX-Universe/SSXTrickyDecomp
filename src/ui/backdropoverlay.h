@@ -1,17 +1,11 @@
 #ifndef UI_BACKDROPOVERLAY_H
 #define UI_BACKDROPOVERLAY_H
 
-// The base of most overlays of the unit `ui/overlayman` (RTTI name cBackdropOverlay: the string
-// "16cBackdropOverlay" in the type-info function at 0x1BFFC8, the one the vtable at 0x38FB78 points to; the
-// type-info functions of the two lesson overlays call it). Split from ui/overlayman.h because the base embeds an
-// object of the loading screens' header. As there, the inline functions have out-of-line copies in the unit.
+// The base of most overlays: a panel, a title and a text that slide and fade in, and a message with its prompts.
 
 #include "ui/overlayman.h"
 #include "main/loadmodules.h"
 
-// An overlay that slides and fades a picture in and out: the floats step by their speed each frame while the
-// flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
-// Size 0x348 (the overlays that have it as a virtual base allocate that much for it).
 // Descriptive name: The pulsing scale of a list's selected text.
 extern float gSelectedTextScale;
 // Descriptive name: How much the selected text's scale changes per draw.

@@ -29,7 +29,7 @@ enum tPauseOption {
 
 // Descriptive name: a line of a pause menu page. Size 0x18.
 struct tPauseMenuEntry {
-    // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
+    // Descriptive name: fills in the line.
     void Set(int id, int value, int count, int flag, const unsigned short* text)
     {
         Id = id;

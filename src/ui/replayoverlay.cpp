@@ -34,7 +34,6 @@
 #include "ui/textblock.h"
 #include "render/font.h"
 #include "render/2drender.h"
-// The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaypictures.h"
@@ -485,8 +484,7 @@ void cReplayControlOverlay::updateOverlay()
 
 #ifdef SKIP_ASM
 // Descriptive names: numPlayers is the number of players, and findPadPlayer sets the overlay's player to the one whose
-// pad the menus read, or leaves it alone when there is none. Written in place, the two onShow are at 94.5% and
-// 93.1%; with these they match.
+// pad the menus read, or leaves it alone when there is none.
 inline int numPlayers()
 {
     return cAppMan::TheAppMan->Game->AI->getNumPlayers();
@@ -1327,7 +1325,6 @@ void cReplayOverlay::setState(int state)
             }
             int view = gGameData.findSlot(
                 cAppMan::TheAppMan->Game->AI->Players[Player]->Entry->SlotId);
-            // The rider the view's camera follows, named for the match (98.1% without it).
             cBoarder* rider = (cAppMan::TheAppMan->Game->Views + view)->Camera->getRider();
             cAppMan::TheAppMan->Game->Views[0].Camera->setRider(rider);
             if (!cAppMan::TheAppMan->Game->Replay->EndReplay) {
@@ -1394,7 +1391,8 @@ INCLUDE_ASM("ui/replayoverlay", openMenu__14cReplayOverlayi);
 #ifdef SKIP_ASM
 void cReplayOverlay::openMenu(int pad)
 {
-    if (OverlayState == REPLAY_OVERLAY_PLAYING && (!gOverlayInputPad->Unknown04 || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
+    if (OverlayState == REPLAY_OVERLAY_PLAYING &&
+        (!gOverlayInputPad->Unknown04 || cAppMan::TheAppMan->Pads->GetPad(pad) == gOverlayInputPad)) {
         playConfirmSound();
         setState(REPLAY_OVERLAY_MENU);
     }
@@ -1474,7 +1472,7 @@ void cReplayOverlay::updateMenu()
 
 INCLUDE_ASM("ui/replayoverlay", updateQuitMessage__14cReplayOverlay);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cReplayOverlay::updateQuitMessage()
 {
     int pad = 0;

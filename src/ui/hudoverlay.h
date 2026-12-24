@@ -21,6 +21,7 @@ enum tHUDPart {
     HUD_UBER_LETTERS = 0x8000, // the six letters of TRICKY
     HUD_TRICK_POINTS = 0x10000, // the points of the trick that is being done
     HUD_TRICK_NAME = 0x20000,
+    HUD_DEMO = 0x80000, // the only bit set in the demo mode; nothing is drawn for it
     HUD_MULTIPLIER = 0x100000,
     HUD_CHECKPOINT = 0x400000, // the time bonus or the lead at a checkpoint
     HUD_LAST_SECONDS = 0x800000, // the count of the last ten seconds
@@ -31,6 +32,11 @@ enum tHUDPart {
     HUD_KNOCKDOWN = 0x10000000,
     HUD_TIME_TO_BEAT = 0x20000000,
     HUD_TRICK_GOAL = 0x40000000, // the sign for a trick goal that is met
+
+    // The parts that each kind of event adds.
+    HUD_RACE_PARTS = HUD_RACE_TIME | HUD_POINTS | HUD_TRICK_POINTS | HUD_CHECKPOINT | HUD_COMBO_BONUS | HUD_AIR_BONUS |
+                     HUD_KNOCKDOWN,
+    HUD_SHOWOFF_PARTS = HUD_RACE_PARTS | HUD_MULTIPLIER | HUD_LAST_SECONDS,
 };
 
 // Descriptive names: where the parts of the HUD are drawn (tHUDTable::Entries). Nothing draws at the other places.
@@ -98,7 +104,7 @@ struct tHUDEntry {
 // A colour of the scores and the points it starts at. Descriptive names.
 struct tScoreColour {
     /* 0x00 */ float Points;
-    // The channels, alpha first. Not a tARGB: that has a constructor, and retail stores the values in .data.
+    // The channels, alpha first. Not a tARGB: its constructor would set the table up when the game starts.
     /* 0x04 */ float A;
     /* 0x08 */ float R;
     /* 0x0C */ float G;
@@ -190,7 +196,7 @@ struct tHUDRider {
     /* 0x0DC */ float MarkerDistances[25]; // descriptive name: how far each of the overlay's markers is ahead
 };
 
-// RTTI and the vtable at 0x0038DA80 identify overrides of slots 0 and 12 through 16.
+// What a player sees during a race: place, points, speed, boost and the rest. The HUD of two players is split.
 class cHUDOverlay : public cScreenOverlay {
 public:
     cHUDOverlay();
@@ -221,7 +227,7 @@ public:
     // Descriptive name: an offset that swings and dies out.
     float getBounceOffset(float time, float scale);
 
-    // GCC writes the class's inline functions after the unit's static initialiser, the last one declared first.
+    // Keep the order of the inline functions (doc/decomp_workflow.md).
     // Descriptive name: Returns where a part of the display is drawn.
     tHUDEntry* getEntry(int index) { return &gHUDLayouts[gHUDLayout].Entries[index]; }
     // Descriptive name: Returns the layout of the display.

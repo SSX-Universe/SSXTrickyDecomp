@@ -3,11 +3,7 @@
 
 // The in-game screen overlays (RTTI names) and the manager that owns them. This is the header of the unit
 // `ui/overlayman` (the file's real name is unknown; SSX 3 has no such classes).
-// Inline functions have out-of-line copies in that unit, behind its static initialiser: retail has them at
-// 0x1C0018-0x1C01E8, the destructor last, in the reverse of the declaration order. The overlays' classes follow the same
-// rule, over the headers too, so their order here is the reverse of retail's: this header, ui/backdropoverlay.h,
-// ui/saveoverlay.h, ui/resultsoverlay.h, ui/pausemenuoverlay.h, ui/popoverlays.h. They have no interface pragma: with it
-// the destructors and the members that end in a call come at the start of the unit.
+// Keep the order of the classes and of their inline functions (doc/decomp_workflow.md).
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"

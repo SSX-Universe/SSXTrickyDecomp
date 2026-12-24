@@ -5,8 +5,7 @@
 #endif
 #include <stdio.h>
 #include <string.h>
-// In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations:
-// the application, the memory card, the overlays, the riders, the camera, the sound, the lessons and the front end.
+// Keep the order of the includes (doc/decomp_workflow.md).
 #include "ui/textblock.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
@@ -1229,8 +1228,9 @@ void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float h
 INCLUDE_ASM("ui/overlayman", setMessage__16cBackdropOverlayPCUsT1T1T1T1);
 #ifdef SKIP_ASM
 // Opens the dialogue and measures it.
-void cBackdropOverlay::setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
-                                     const unsigned short* prompt1, const unsigned short* prompt2)
+void cBackdropOverlay::setMessage(const unsigned short* line0, const unsigned short* line1,
+                                  const unsigned short* prompt0, const unsigned short* prompt1,
+                                  const unsigned short* prompt2)
 {
     MessageLines[0] = line0;
     MessageLines[1] = line1;
@@ -1512,7 +1512,7 @@ void cResultsOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/overlayman", renderFront__15cResultsOverlay);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cResultsOverlay::renderFront()
 {
     float top = (480.0f - PanelHeight) * 0.5f + getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
@@ -2103,8 +2103,7 @@ void cPauseMenuOverlay::drawOptionsPage()
     tPauseMenuPage* page = &Pages[1];
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     gShapeRenderer.scaleAlpha(TextAlpha);
-    // The column of the values, for five draws. Retail loads it again for each of two calls in one block, where it shares
-    // 135.0f and 0.55f: that points to a variable. 95.7% with 305.0f in every call.
+    // The column of the values.
     float x = 305.0f;
     float inset = 3.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -2809,7 +2808,7 @@ void cRaceResultsOverlay::onHide(int arg)
 
 INCLUDE_ASM("ui/overlayman", setupCircuitRaceResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cRaceResultsOverlay::setupCircuitRaceResults()
 {
     setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f,
@@ -3062,7 +3061,7 @@ int cRaceResultsOverlay::setShowoffStats(tResultsRider* rider)
 
 INCLUDE_ASM("ui/overlayman", setupShowoffResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cRaceResultsOverlay::setupShowoffResults()
 {
     tRaceRoster* roster = gGameData.getRoster();
@@ -3180,7 +3179,7 @@ void cRaceResultsOverlay::setupShowoffResults()
 
 INCLUDE_ASM("ui/overlayman", setFreerideStats__19cRaceResultsOverlayP13tResultsRideri);
 #ifdef SKIP_ASM
-// 84.9%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
 {
     int group = rider->Column;
@@ -3429,7 +3428,7 @@ void cRaceResultsOverlay::drawBestTrick(tResultsRider* rider, float x, float y, 
 
 INCLUDE_ASM("ui/overlayman", renderFront__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cRaceResultsOverlay::renderFront()
 {
     if (cBackdropOverlay::MessageLines[0]) {
@@ -4991,9 +4990,7 @@ void cSaveOverlay::drawCardWarning()
 
 INCLUDE_ASM("ui/overlayman", drawSaveScreen__12cSaveOverlay);
 #ifdef SKIP_ASM
-// y, step and x are each set again for the second part of the screen, as retail shows: 86.4 (the first line) and 288.0
-// are both in f24, 36.0 and -2.0 in f26, 448.0 and 420.0 in f25, each kept across calls, and 420.0 is loaded only before
-// the last text that uses 448.0. With a variable for each value: 99.5% (step), 99.6% (y), 96.8% (x, one more saved register).
+// y, step and x are each set again for the second part of the screen.
 void cSaveOverlay::drawSaveScreen()
 {
     drawBackdrop(420.0f, 5);
@@ -5091,8 +5088,9 @@ void cSaveOverlay::drawSaveScreen()
 
 INCLUDE_ASM("ui/overlayman", drawQuestion__12cSaveOverlayPCUsT1T1i);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
-void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no, int flag)
+// Does not match yet, see doc/problematic_functions.md
+void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes,
+                                const unsigned short* no, int flag)
 {
     drawBackdrop(300.0f, 0x10);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -5619,7 +5617,7 @@ void cPointDistributionOverlay::callbackWriteStart()
 
 INCLUDE_ASM("ui/overlayman", onShow__23cSelectNextVenueOverlayi);
 #ifdef SKIP_ASM
-// 91.4%, see doc/problematic_functions.md
+// Does not match yet, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::onShow(int arg)
 {
     // Descriptive name: the texts of the venue lines.
@@ -6559,10 +6557,7 @@ extern const int kNextRaceMedalPictures[3] = {
 
 INCLUDE_RODATA("ui/overlayman", D_00390858);
 
-// The file's variables without values. GCC writes these behind everything else, in the order of their first declarations
-// (ui/saveoverlay.h, ui/resultsoverlay.h, ui/hudoverlay.h, ui/popoverlays.h): retail has them behind the guard of a
-// static of renderFront__25cPointDistributionOverlay (0x00338228). Only ui/hudoverlay.cpp uses gHUDLayouts, but it lies
-// between two of this file's variables, so it's defined here.
+// The file's variables without values. Only ui/hudoverlay.cpp uses gHUDLayouts, but it lies between two of these.
 const unsigned short* gPauseOptionTexts[4];
 const unsigned short* gUnlockedTextsPlural[10];
 const unsigned short* gUnlockedTexts[10];

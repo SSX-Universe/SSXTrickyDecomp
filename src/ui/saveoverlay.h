@@ -42,8 +42,9 @@ public:
         gOverlayInputPad->Unknown2C = 0;
         return pressed;
     }
-    // Descriptive name: Draws the text in a box with a yes and a no.
-    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
+    // Descriptive name: draws a question in a box with its two answers.
+    virtual void drawQuestion(const unsigned short* title, const unsigned short* yes, const unsigned short* no,
+                              int flag);
     // Descriptive name: Draws the text in a box.
     virtual void drawMessage(const unsigned short* text);
     // Descriptive name: Draws the save screen.

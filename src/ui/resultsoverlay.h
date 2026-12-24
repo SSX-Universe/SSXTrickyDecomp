@@ -1,12 +1,9 @@
 #ifndef UI_RESULTSOVERLAY_H
 #define UI_RESULTSOVERLAY_H
 
-// The results screen of the unit `ui/overlayman` (RTTI name cResultsOverlay: the string "15cResultsOverlay" in the
-// type-info function at 0x1BFD70, which follows its destructor at 0x1BFC70; the destructor has an in-charge flag, so
-// cBackdropOverlay is a virtual base). Its inline members format and read the text and number
-// tables the results screens fill in (gResultsText and gResultsHeadings are 16-bit text, 0x80 bytes per entry, the first in
-// groups of 16; gResultsTitle is one more text; the others are number tables). Retail has out-of-line copies of them in
-// the unit, in the reverse of the declaration order.
+// The base of the results screens, with the tables of texts, places and colours that they fill in and that renderFront
+// draws: gResultsText by column and row, gResultsHeadings by column, and gResultsTitle.
+// Keep the order of the variables and of the inline functions (doc/decomp_workflow.md).
 
 #include "main/memcard.h"
 #include "main/gamedata.h"
@@ -17,8 +14,7 @@
 // The classes derived from cResultsOverlay keep their data first (the virtual base cBackdropOverlay follows it, so
 // the object starts with the pointer to it) and have no vtable of their own: they override slots of cScreenOverlay.
 
-// The results screens' variables, which ui/overlayman.cpp defines. GCC writes those without a value in the order of their
-// first declarations, so this is retail's order (0x00338240 to 0x0033CA40).
+// The results screens' variables, which ui/overlayman.cpp defines.
 // Descriptive name: The text for several things unlocked, for each kind.
 extern const unsigned short* gUnlockedTextsPlural[10];
 // Descriptive name: The text for one thing unlocked, for each kind.
@@ -44,8 +40,7 @@ extern tResultsRider gResultsRiders[4];
 extern const unsigned short* gRaceResultsTitles[3];
 // Descriptive name: The formats of the titles of the lists of records.
 extern const unsigned short* gHiScoreTitles[3];
-// Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay). An enum and not an
-// int: retail moves the stores of these past the ones around them, which onShow__21cHiScoreRecordOverlayi shows.
+// Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay).
 enum tResultsAlign {
     kResultsAlignLeft = 0,
     kResultsAlignCentre = 1,
@@ -53,8 +48,8 @@ enum tResultsAlign {
 };
 // Descriptive name: The alignment of each results column.
 extern tResultsAlign gResultsColumnAlign[8];
-// Descriptive names, from the colours renderFront of cResultsOverlay draws them in. The higher of a cell's row and column
-// counts. An enum and not an int: in onShow__20cViewHiScoresOverlayi the stores don't stop a load of an int.
+// Descriptive names, from the colours renderFront of cResultsOverlay draws them in. The higher of a
+// cell's row and column counts.
 enum tResultsColour {
     kResultsColourNone = -1, // white, like kResultsColourWhite
     kResultsColourYellow = 0,
@@ -90,7 +85,7 @@ enum tResultsOption {
 
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
-    // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
+    // Descriptive name: fills in the line.
     void Set(int value, const unsigned short* text)
     {
         Id = value;
@@ -141,7 +136,6 @@ public:
     /* 0x4C */ int FirstHeadingRight;
     // Descriptive name: whether the third heading is drawn smaller.
     /* 0x50 */ bool SmallThirdHeading;
-    // Inline members, declared in the reverse of their retail address order.
     // Descriptive name: returns the height of a row of the results.
     float getRowHeight(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
     // Descriptive name: sets the height of a row of the results, by the place of the next one.
@@ -151,9 +145,15 @@ public:
     // Descriptive name: Sets the x position of a column.
     void setColumnX(int index, float value) { gResultsColumnPositions[index] = value; }
     // Descriptive name: Returns the distance from a column to the next one.
-    float getColumnWidth(int index) const { return gResultsColumnPositions[index + 1] - gResultsColumnPositions[index]; }
+    float getColumnWidth(int index) const
+    {
+        return gResultsColumnPositions[index + 1] - gResultsColumnPositions[index];
+    }
     // Descriptive name: Sets the width of a column by placing the next one.
-    void setColumnWidth(int index, float delta) { gResultsColumnPositions[index + 1] = gResultsColumnPositions[index] + delta; }
+    void setColumnWidth(int index, float delta)
+    {
+        gResultsColumnPositions[index + 1] = gResultsColumnPositions[index] + delta;
+    }
     // Descriptive name: Returns the alignment of a column.
     tResultsAlign getColumnAlign(int index) const { return gResultsColumnAlign[index]; }
     // Descriptive name: Sets the alignment of a column.
@@ -185,9 +185,7 @@ public:
     {
         copyText(gResultsText[group][index], text);
     }
-    // These four format a number into a text of the table. Retail has their strings once for every file that includes the
-    // header (ui/hudoverlay and sound/ssxSpeech too). In the build made of retail's asm those copies are in the data
-    // already, so the bodies are left out there.
+    // These four format a number into a text of the table.
 #ifdef SKIP_ASM
     // Descriptive name: Writes a number into a cell of the results table.
     void setColumnText(int group, int index, int value)

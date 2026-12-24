@@ -1,8 +1,7 @@
 #ifndef UI_REPLAYOVERLAY_H
 #define UI_REPLAYOVERLAY_H
 
-// The two overlays of a replay. GCC writes the inline functions of both classes in ui/replayoverlay, after its static
-// initialiser, the last one declared first.
+// The two overlays of a replay. Keep the order of their inline functions (doc/decomp_workflow.md).
 
 #include "replay/replay.h"
 #include "ui/saveoverlay.h"
@@ -36,8 +35,7 @@ struct tButtonListText {
     /* 0x1C */ int DrawFlags; // drawPicture's, for the picture
 };
 
-// The replay's controls (RTTI name: the string "21cReplayControlOverlay" in the type-info function at 0x1F0808,
-// which calls cBackdropOverlay's). Its vtable is at 0x394338.
+// The replay's controls: the panel with the timeline, the camera's name and the list of the buttons.
 class cReplayControlOverlay : public cBackdropOverlay {
 public:
     cReplayControlOverlay();
@@ -72,7 +70,6 @@ public:
     // Descriptive name: Draws the help for the replay controls.
     void drawHelp();
 
-    // Declared in the reverse of the order retail keeps their copies in.
     // Descriptive name: draws the help in faint colours.
     void dim() { IsDimmed = true; }
     // Descriptive name: stops drawing the overlay.
@@ -168,8 +165,7 @@ enum tReplayMenuLine {
     REPLAY_MENU_CONTINUE
 };
 
-// The menu over a replay: save it, leave it or go back to it. RTTI at 0x1F0780 identifies the save overlay base. The
-// backdrop is a virtual base, at 0x44C.
+// The menu over a replay: save it, leave it or go back to it.
 class cReplayOverlay : public cSaveOverlay {
 public:
     cReplayOverlay();
