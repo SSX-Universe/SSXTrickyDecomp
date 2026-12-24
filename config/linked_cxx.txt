@@ -62,7 +62,8 @@ snd/mix/sfclip
 snd/mix/supf
 snd/mix/supmutlf
 realcore/codec/cmn/btreedecode
-_Unknown/tu_002D0A80
+snd/cmn/smemlmt
+snd/cmn/smemlargest
 _Unknown/tu_002D2DB0
 _Unknown/tu_002E39D0
 shape/cmn/locatshp

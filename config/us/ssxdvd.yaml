@@ -389,7 +389,8 @@ segments:
       - [0x1d1510, cpp, snd/cmn/ssysreal]
       - [0x1d15a0, cpp, snd/cmn/sserver]
       - [0x1d1968, cpp, snd/cmn/sclnt100]
-      - [0x1d1a80, cpp, _Unknown/tu_002D0A80]
+      - [0x1d1a80, cpp, snd/cmn/smemlmt]  # border based on SSX 3's file layout
+      - [0x1d1aa0, cpp, snd/cmn/smemlargest]  # border based on SSX 3's file layout
       - [0x1d1ac0, cpp, snd/cmn/smemman]
       - [0x1d1e98, cpp, snd/cmn/sbadd]
       - [0x1d2200, cpp, snd/cmn/sbremove]
