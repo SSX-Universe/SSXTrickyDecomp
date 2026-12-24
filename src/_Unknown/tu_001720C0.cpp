@@ -33,7 +33,7 @@ INCLUDE_ASM("_Unknown/tu_001720C0", _GLOBAL_$I$__8CamScenePCc);
 
 INCLUDE_RODATA("_Unknown/tu_001720C0", D_00382170);
 
-INCLUDE_RODATA("_Unknown/tu_001720C0", D_00382180);
+INCLUDE_RODATA("_Unknown/tu_001720C0", _vt$8CamScene);
 
 INCLUDE_ASM("_Unknown/tu_001720C0", __tf8CamScene);
 

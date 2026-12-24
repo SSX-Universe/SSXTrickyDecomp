@@ -2,10 +2,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "lessonman.h"
+#include "gamedelete.h"
 #endif
-#include "ai/aiworld.h"
-#include "main/lessonman.h"
+#include "input/input.h"
+#include "ai/aistatehandler.h"
 #include "_Unknown/tu_00169E38.h"
+#include "_Unknown/tu_00196128.h"
+#include "main/lessonman.h"
+#include "render/unknown337fe8.h"
+#include "ui/overlayrecord.h"
+#include "ai/aiworld.h"
 #include "render/font.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
@@ -16,15 +22,12 @@
 #include "camera/bxcamera.h"
 #include "replay/replay.h"
 #include "string.h"
-#include "input/input.h"
 #include "ai/player.h"
 #include "main/loadmodules.h"
 #include "filesys.h"
 #include "main/gamedata.h"
 #include "render/ps2graphicsman.h"
-#include "render/unknown337fe8.h"
 #include "ui/backdropoverlay.h"
-#include "_Unknown/tu_00196128.h"
 #include <stdio.h>
 
 #ifdef SKIP_ASM
@@ -1530,9 +1533,7 @@ tUnknown31DF88 D_0031DF88[14] = {
 float D_0031E068 = 1.0f;
 float D_0031E06C = 0.004f;
 
-void func_0014F508()
-{
-}
+INCLUDE_ASM("main/lessonman", func_0014F508__Fv);
 
 INCLUDE_ASM("main/lessonman", func_0014F510);
 

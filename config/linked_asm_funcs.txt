@@ -38,3 +38,6 @@ _Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
 _Unknown/tu_00157DA0 loadBank__16cAIUnknown3211A8ii
 _Unknown/tu_00128470 func_0012AE18__8cBoarderf
 camera/camcontrol loadCameraFiles__Fv
+_Unknown/tu_001731F8 getSharedShot__9cBxCamera
+_Unknown/tu_001731F8 startScene__9cBxCameraP15tCamDirectorCue
+_Unknown/tu_001731F8 stopScene__9cBxCamera

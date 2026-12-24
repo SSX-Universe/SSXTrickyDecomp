@@ -6,23 +6,32 @@ struct tCamModeName {
 };
 
 #ifdef SKIP_ASM
+// Retail's order: the type names at the end of .rodata and the inline functions at the end of .text stand in the reverse of it.
+#include "math/matrix.h"
+#include "camera/camera.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#include "ai/boarder.h"
+#include "sound/soundsys.h"
+#include "ai/boarderhandler.h"
+#include "camera/bxcamera.h"
+#include "bx/appman.h"
+#include "camera/camdirector.h"
+#include "camera/camregion.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+#include "main/memcard.h"
+#include "main/gamedata.h"
 #include "gamedelete.h"
 #include "ai/ai.h"
 #include "ai/aiworld.h"
 #include "bx/bxutil.h"
 #include "camera/camcontrol.h"
-#include "camera/camdirector.h"
-#include "camera/camregion.h"
 #include "object/scriptnode.h"
 #include "math/eamath.h"
-#include "math/matrix.h"
-#include "sound/bxaudio.h"
-#include "bx/appman.h"
-#include "main/gamedata.h"
 #include "replay/replay.h"
 #include "stdio.h"
 #include "string.h"
-#include "camera/bxcamera.h"
 #include "path/pathsys.h"
 
 #include "ui/overlaycolours.h"
@@ -236,11 +245,11 @@ const tCamShot* cBxCamera::getShot() { return &Unknown42C; }
 #ifdef SKIP_ASM
 // Descriptive name: the target of a rider's character, from 14 on, is that rider. Inlined in retail: with the loop written
 // in place in setRider and a break, the function falls to 67.8%.
-inline void cBxCamera::setCharacterTarget(int index)
+static inline void setCharacterTarget(cBxCamera* camera, int index)
 {
     for (int i = 14; i < 26; i++) {
         if (cAppMan::TheAppMan->Unknown730->getRider(index)->Unknown464->Unknown38 == i - 14) {
-            Unknown4E8[i].Boarder = cAppMan::TheAppMan->Unknown730->getRider(index);
+            camera->Unknown4E8[i].Boarder = cAppMan::TheAppMan->Unknown730->getRider(index);
             return;
         }
     }
@@ -274,7 +283,7 @@ void cBxCamera::setRider(cBoarder* rider)
                 Unknown4E8[12].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i + 1);
             }
         }
-        setCharacterTarget(i);
+        setCharacterTarget(this, i);
     }
 }
 #endif
@@ -598,7 +607,7 @@ void cBxCamera::useCamera(const char* name)
 }
 #endif
 
-// The first part of the unit's .data (doc/data_sections.md): in retail it lies before the guards of blendCameras' statics.
+// In retail's .data these come before the guards of blendCameras' statics.
 #include "camera/bxcamera.h"
 
 extern cBxCamera D_00335730;
@@ -607,22 +616,15 @@ int D_003365F4 = 0;
 bool D_003365F8 = false;
 float D_003365FC = 0.0f;
 float D_00336600 = 0.0f;
-extern const char D_00382E08[];
-extern const char D_00382E18[];
-extern const char D_00382E28[];
-extern const char D_00382E38[];
-extern const char D_00382E48[];
-extern const char D_00382E58[];
-extern const char D_00382E68[];
-extern const char D_00382DE0[];
+extern const char D_00382DE0[]; // empty
 tCamModeName D_00336608[8] = {
-    { 1, D_00382E08 },
-    { 2, D_00382E18 },
-    { 3, D_00382E28 },
-    { 4, D_00382E38 },
-    { 5, D_00382E48 },
-    { 6, D_00382E58 },
-    { 8, D_00382E68 },
+    { 1, "chase reverse" },
+    { 2, "chase board" },
+    { 3, "chase eyes" },
+    { 4, "chase near" },
+    { 5, "chase far" },
+    { 6, "chase over" },
+    { 8, "replay start" },
     { 13, D_00382DE0 },
 };
 
@@ -665,9 +667,6 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     return 0;
 }
 #endif
-// The guards of blendCameras's two statics.
-int D_00336648 = 0;
-int D_0033664C = 0;
 
 INCLUDE_ASM("_Unknown/tu_001731F8", blendValues__9cBxCameraPCcT1if);
 #ifdef SKIP_ASM
@@ -1172,6 +1171,10 @@ INCLUDE_RODATA("_Unknown/tu_001731F8", D_00382FA8);
 
 INCLUDE_RODATA("_Unknown/tu_001731F8", D_00382FB0);
 
+const char* kRiderAnimSuffix[14] = {
+    "eddie", "kaori", "luther", "mac", "moby", "zoe", "jp", "elise", "psymon", "seeiah", "brodi", "marisol", 0, 0,
+};
+
 INCLUDE_ASM("_Unknown/tu_001731F8", startScene__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
 // 79.7%, see doc/problematic_functions.md
@@ -1673,22 +1676,6 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00178150);
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00178180);
 
 // The rest of the unit's .data, at the end of the file.
-extern const char D_00382F58[];
-extern const char D_00382F60[];
-extern const char D_00382F68[];
-extern const char D_00382F70[];
-extern const char D_00382F78[];
-extern const char D_00382F80[];
-extern const char D_00382F88[];
-extern const char D_00382F90[];
-extern const char D_00382F98[];
-extern const char D_00382FA0[];
-extern const char D_00382FA8[];
-extern const char D_00382FB0[];
-const char* kRiderAnimSuffix[14] = {
-    D_00382F58, D_00382F60, D_00382F68, D_00382F70, D_00382F78, D_00382F80, D_00382F88, D_00382F90, D_00382F98,
-    D_00382FA0, D_00382FA8, D_00382FB0, 0, 0,
-};
 void* D_00336688 = 0;
 int D_0033668C = 0; // nothing refers to it, as 0x336694 and 0x33669C
 void* D_00336690 = 0;

@@ -204,19 +204,19 @@ public:
     // Descriptive name: the text with a number, in the game's language.
     const unsigned short* getText(int id);
 
-    // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68.
-    bool func_0014EF00() { return Unknown50C == 5; }
-    int func_0014EF10() { return 0; }
-    // Descriptive name: whether the player performs the lesson's trick now.
-    bool isPerforming() { return State == kLessonStatePerform; }
-    // Descriptive name: whether the lesson shows its trick now.
-    bool isPreviewing() { return State == kLessonStatePreview; }
+    // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68, the last one first.
+    int func_0014EF68() { return Unknown64; }
+    int func_0014EF60() { return Unknown4E8; }
     bool func_0014EF38()
     {
         return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
     }
-    int func_0014EF60() { return Unknown4E8; }
-    int func_0014EF68() { return Unknown64; }
+    // Descriptive name: whether the lesson shows its trick now.
+    bool isPreviewing() { return State == kLessonStatePreview; }
+    // Descriptive name: whether the player performs the lesson's trick now.
+    bool isPerforming() { return State == kLessonStatePerform; }
+    int func_0014EF10() { return 0; }
+    bool func_0014EF00() { return Unknown50C == 5; }
 
     /* 0x018 */ cLessonInitHandler InitHandler;
     /* 0x01C */ cLessonIntroHandler IntroHandler;

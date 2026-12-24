@@ -5,8 +5,8 @@
 #include "ai/ai.h"
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
-#include "camera/bxcamera.h"
 #include "sound/bxaudio.h"
+#include "camera/bxcamera.h"
 #include "input/input.h"
 #include "ai/computer.h"
 #include "ai/player.h"
@@ -1024,7 +1024,7 @@ INCLUDE_ASM("ai/ai", OnLoseState__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cPreRaceHandler::OnLoseState(cAI& ai)
 {
-    restoreViews(cAppMan::TheAppMan->Unknown730);
+    cAppMan::TheAppMan->Unknown730->restoreViews();
 }
 #endif
 

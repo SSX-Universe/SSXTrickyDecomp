@@ -1,7 +1,4 @@
 unit	function	address	kind	reason
-_Unknown/tu_001731F8	update__9cBxCamera	0x00336688	layout	D_00336688, 8 nearer in retail: our C++ build has the two guards of blendCameras's statics twice, once from the compiler at the start of .data and once as D_00336648 and D_0033664C, which the matching build needs there
-_Unknown/tu_001731F8	update__9cBxCamera	0x00336690	layout	D_00336690, see 0x00336688
-_Unknown/tu_001731F8	update__9cBxCamera	0x00336698	layout	D_00336698, see 0x00336688
 main/memcard	SetState__17cMCOverlayManageri	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places
 main/memcard	SettingsWriteStart__17cMCOverlayManager	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places
 main/memcard	WriteData__17cMCOverlayManagerPci	0x0033EFBC	layout	mSaveInProgress. Retail has cLightMan::TheLightMan (0x0033EFB8) before it. The C++ build defines mSaveInProgress at the top, since the static initialiser is named after it, and TheLightMan at the end of the file, so the two have changed places

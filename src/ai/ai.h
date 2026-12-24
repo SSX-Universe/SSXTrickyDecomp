@@ -66,10 +66,6 @@ class cBoarderHandler;
 #include "main/game.h"
 
 // Unnamed functions of the game's own code the AI calls.
-// Descriptive name: divides the screen between the views.
-void divideScreen(cGame* game);
-// Descriptive name: goes back to the usual number of views and divides the screen again.
-void restoreViews(cGame* game);
 // Descriptive name: forgets the rider's sprays, trails and streamers.
 void resetHandlerEffects(cBoarderHandler* object);
 // Descriptive name: the camera of a view, 0 if there is no such view.

@@ -3,6 +3,8 @@
 #include "string.h"
 #include <stdio.h>
 #ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "sound/bxaudio.h"
 #include "fe/fe3dstatemcoverlay.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dsound.h"
@@ -394,7 +396,6 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadEnd__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 int cFEStateMCOverlay::callbackReadEnd()
 {
     switch (mFileType) {
@@ -415,12 +416,12 @@ int cFEStateMCOverlay::callbackReadEnd()
     case 0: {
         char* data = static_cast<char*>(D_0032B390.Unknown36FC);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
+        data += sizeof(tAIUnknownRoster);
         int size = checkSum->Size;
         if (size <= 0) {
             return 0;
         }
         int sum = 0xDEADBEEF;
-        data += sizeof(tAIUnknownRoster);
         for (int i = 0; i < size; i++) {
             sum += *data++;
         }
