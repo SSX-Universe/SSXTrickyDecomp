@@ -292,14 +292,6 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
 | 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
 
-## Parts still separate
-
-An existing small unit lies between these and the rest of the range they belong to above. Their borders are not file
-borders. They become one unit only when it is certain which file the small unit belongs to.
-
-| Placeholder | Range | Belongs to the range |
-|---|---|---|
-
 ## Small units folded in
 
 An existing unit of splat's empty functions was folded in only where one unit's code lies on both sides of it and no
