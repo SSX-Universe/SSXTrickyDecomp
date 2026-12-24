@@ -261,3 +261,4 @@ ui/uidef
 _Unknown/tu_002AD250
 fe/fe3dwidgets
 main/loadmodules
+ai/aistate

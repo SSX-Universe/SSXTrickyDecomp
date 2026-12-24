@@ -34,7 +34,7 @@ from splat's empty functions and are no evidence of a file.
 | 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `ai/motion/railslidemotion` | static initialiser 0x10AFE8 ends the file before it | - |
 | 10C198-1108F0 | `ai/motion/wipeoutmotion` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
-| 115A30-115DB8 | `_Unknown/tu_00115A30` | none: it starts where the unit before ends | `_Unknown/tu_00115100` |
+| 115A30-115DB8 | `ai/aistate` | none: it starts where the unit before ends | `ai/aistate` |
 | 1166F0-116828 | `ai/boardersound` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
 | 123A88-123FC8 | `ai/airpredictor` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
 | 123FC8-126948 | `ai/boardercollide` (joined 2026-12-24) | static initialiser 0x123F48 ends the file before it | - |

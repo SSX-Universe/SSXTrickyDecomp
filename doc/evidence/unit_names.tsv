@@ -87,3 +87,5 @@ _Unknown/tu_00106668	ai/control/finishlinecontrol	real	SSX 3 has ai/control/fini
 _Unknown/tu_00106A00	ai/control/finishlinecontrol	real	SSX 3 has ai/control/finishlinecontrol with this class; joined
 _Unknown/tu_00108310	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
 _Unknown/tu_00108378	ai/motion/airmotion	real	SSX 3 has ai/motion/airmotion with this class; joined
+_Unknown/tu_00115100	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined
+_Unknown/tu_00115A30	ai/aistate	real	SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined

@@ -117,8 +117,7 @@ segments:
       - [0xc068, cpp, ai/motion/railslidemotion]
       - [0xd198, cpp, ai/motion/wipeoutmotion]
       - [0x118f0, cpp, ai/ai]
-      - [0x16100, cpp, _Unknown/tu_00115100]
-      - [0x16a30, cpp, _Unknown/tu_00115A30]
+      - [0x16100, cpp, ai/aistate]
       - [0x16db8, cpp, ai/aiworld]  # descriptive
       - [0x176f0, cpp, ai/boardersound]  # descriptive
       - [0x17828, cpp, ai/boarder]  # descriptive
@@ -692,7 +691,7 @@ segments:
       - [0x2647a8, .rodata, ai/motion/railslidemotion]
       - [0x264db0, .rodata, ai/motion/wipeoutmotion]
       - [0x265440, .rodata, ai/ai]
-      - [0x266050, .rodata, _Unknown/tu_00115100]
+      - [0x266050, .rodata, ai/aistate]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]
       - [0x269528, .rodata, ai/boardercollide]

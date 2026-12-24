@@ -636,3 +636,5 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
 | `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
+| `tu_00115100` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |
+| `tu_00115A30` | `src/ai/aistate` | real | SSX 3 has ai/aistate with cRaceHandler and cEndRaceHandler; joined |

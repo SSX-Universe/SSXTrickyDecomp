@@ -51,3 +51,4 @@ visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
 main/loadmodules setupTexts__9c1PFELoad
 main/loadmodules setupTexts__9c2PFELoad
+ai/aistate func_00115100__12cRaceHandlerR3cAI
