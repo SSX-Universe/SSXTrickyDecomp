@@ -29,6 +29,14 @@ struct tCamFileNode {
     /* 0x24 */ char Name[16];
 };
 
+// Descriptive name: loads a camera file (.cml) if there is one.
+void loadCameraFile(void** file, const char* path);
+// Descriptive name: gives a camera file's memory back. Retail's one copy (0x179068, camera/camcontrol) stands behind the
+// copies of camera/camera.h's classes. GCC writes copies in the reverse of the definitions, so this came before the classes.
+inline void freeCameraFile(void** file)
+{
+    operator delete(*file);
+}
 // Descriptive name: the hash of a name in a camera file.
 int getHash(const char* name, int length); // the hash of a name; length 0: all of it
 // Descriptive name: the address of an offset in a camera file.

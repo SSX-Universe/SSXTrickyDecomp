@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"

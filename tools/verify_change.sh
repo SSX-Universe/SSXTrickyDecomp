@@ -15,14 +15,16 @@
 #    address in a function that matches must be retail's (tools/check_addresses.py), but for the findings explained in
 #    doc/evidence/addresses_known.tsv, whose rows must all still occur. Every vtable
 #    must be retail's, slot by slot, but for the slots in doc/evidence/vtables_known.tsv, a list that can only shrink
-#    (tools/check_vtables.py), and a function with inline asm needs its row of evidence (tools/check_asm_rows.py);
+#    (tools/check_vtables.py), and a function with inline asm needs its row of evidence (tools/check_asm_rows.py). The rules
+#    that count the compiler's copies must reject every wrong pairing planted in these objects (tools/inline_copies.py
+#    --selftest, 20 seconds);
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
 # Where EA's library units can't be built (no SN compiler, see tools/cc/README.md), it says so and checks the
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
 # Where game code can't be compiled (no Wine or 991111b) or lib/spch can't (no 990721), it fails at once. The matching
 # build needs none of them: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no LOST-COPY, no unknown callee, no wrong jump table,
-# data value, address or vtable slot, no inline asm without evidence, and the link is OK.
+# data value, address or vtable slot, no inline asm without evidence, no wrong copy accepted, and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1
 T=$(mktemp -d)
@@ -74,6 +76,8 @@ VTABLES=0
 python3 tools/check_vtables.py --base "$BASE" || VTABLES=1
 ASMROWS=0
 python3 tools/check_asm_rows.py || ASMROWS=1
+COPIES=0
+python3 tools/inline_copies.py --selftest || COPIES=1
 configure
 LINK=$(ninja -j"${JOBS:-2}" 2>&1 | tail -1); echo "$LINK"
 grep -qE '^(DROP|LOST-MATCH|LOST-COPY)' "$T/lost.txt" && STATUS=1
@@ -84,6 +88,7 @@ grep -qE '^(DROP|LOST-MATCH|LOST-COPY)' "$T/lost.txt" && STATUS=1
 [ $ADDRESSES = 0 ] || { echo "FAIL: a matching function uses another address than retail, or they could not be checked"; STATUS=1; }
 [ $VTABLES = 0 ] || { echo "FAIL: a vtable has a wrong slot, or the list of known ones isn't right, or they could not be checked"; STATUS=1; }
 [ $ASMROWS = 0 ] || { echo "FAIL: a function with inline asm has no row in doc/evidence/handwritten_asm.tsv"; STATUS=1; }
+[ $COPIES = 0 ] || { echo "FAIL: tools/inline_copies.py accepts a wrong pairing, or its selftest could not run"; STATUS=1; }
 case "$LINK" in *"out/SLUS_203.26: OK"*) ;; *) echo "FAIL: the linked executable is not byte-identical"; STATUS=1;; esac
 [ "$UNBUILT" = 0 ] || NOTE=" (without the $UNBUILT EA library units, which were not built)"
 [ $STATUS = 0 ] && echo "PASS$NOTE" || echo "FAIL$NOTE"

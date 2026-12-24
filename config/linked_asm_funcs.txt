@@ -42,3 +42,7 @@ realcore/file/ps2/cdvd CDVD_readstep
 mem/memclass MEM_totalunused
 mem/memclass func_002CD620
 mem/memclass func_002CD6B0
+camera/camcontrol loadCameraFiles__Fv
+_Unknown/tu_001731F8 getSharedShot__9cBxCamera
+_Unknown/tu_001731F8 startScene__9cBxCameraP15tCamDirectorCue
+_Unknown/tu_001731F8 stopScene__9cBxCamera

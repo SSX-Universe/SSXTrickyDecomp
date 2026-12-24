@@ -19,7 +19,8 @@ sends every call to the first copy, the one that has the name.) A copy counts on
      An unproved start is enough if the end is proved and the unit before has no copies, no type info and no static
      initialiser in retail, and its object writes no copies either: then the copies are this file's wherever it starts;
   5. the unit's object writes neither more nor fewer copies than retail has in the unit. With one too many or too few, none
-     of the unit's copies count, because then a declaration or a border is wrong.
+     of the unit's copies count, because then a declaration or a border is wrong. Whatever retail has behind the unit's
+     static initialiser, or without one behind its last ordinary function, is such a copy, however small.
      A body written by hand for such a copy, under its address, counts as missing.
 Type-info functions have their own rule (tools/type_info.py), which claims them first.
 
@@ -184,6 +185,22 @@ def inlines(retail):
     return _inlines
 
 
+def tail(retail, left, obj):
+    """Where the part of the unit begins that GCC writes behind the ordinary functions: the address of the static initialiser,
+    or without one that of the last ordinary function we know: ours isn't weak, and nothing weak or type info is before it."""
+    places = sorted((symbol_address(retail, n), n) for n in left if symbol_address(retail, n) is not None)
+    start = max((a for a, n in places if n.startswith("_GLOBAL_$")), default=None)
+    if start is not None:
+        return start
+    weak = {c.name: c.weak for c in compiled(obj)}
+    for addr, name in places:
+        if weak.get(name) or addr in retail.functions:
+            break
+        if name in weak:
+            start = addr
+    return 1 << 32 if start is None else start
+
+
 def imbalance(retail, left, obj, found):
     """(our copies that retail doesn't have in the unit, retail's copies that ours doesn't write)."""
     own = [c for c in compiled(obj) if c.weak and c.name not in left]
@@ -195,6 +212,7 @@ def imbalance(retail, left, obj, found):
     places = sorted(symbol_address(retail, n) for n in found)
     first = max((a for a in fixed if a < places[0]), default=places[0])
     last = min((a for a in fixed if a > places[-1]), default=1 << 32)
+    behind = tail(retail, left, obj)
     missing = []
     for name, size in left.items():
         addr = symbol_address(retail, name)
@@ -210,7 +228,7 @@ def imbalance(retail, left, obj, found):
                 missing.append(name)
         elif placeholder(name) is None:
             continue
-        elif first < addr < last:                                    # nothing else lies among the copies
+        elif first < addr < last or addr > behind:                   # nothing else lies among the copies, or in the tail
             missing.append(name)
         elif size > 4 * TINY + 4 and any(not problems(retail, addr, size, o, c) for o, c in inlines(retail)):
             missing.append(name)
@@ -306,7 +324,7 @@ def selftest(retail):
             continue
         # A unit that lacks a copy is tested as if retail didn't have that copy either; the rule itself counts nothing there.
         _, missing = imbalance(retail, left, obj, found)
-        real += 0 if missing else len(found)
+        real += len(counted(retail, unit, left, obj, borders)[0])
         left = {n: size for n, size in left.items() if n not in missing}
         if counted(retail, unit, left, obj, borders)[0] != found:
             print(f"{unit}: not tested, because its copies don't fit retail's")

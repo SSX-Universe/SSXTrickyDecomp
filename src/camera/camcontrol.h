@@ -4,6 +4,12 @@
 #include "ai/ai.h"
 #include "bx/appman.h"
 
+class cBxCamera;
+
+extern int D_00337770; // the rider the replay camera follows
+extern int D_00337774; // whether the replay camera is on
+extern cBxCamera D_003368B0; // the replay camera
+
 // The camera control node (RTTI name). Only what decompiled code uses is declared.
 class cCamControl : public cBxObjNode {
 public:
@@ -11,6 +17,14 @@ public:
     virtual ~cCamControl();
     virtual void update();
     virtual void render();
+    // The next three have a copy only behind this unit's static initialiser, so they were inline here; in other files retail
+    // reads the variables themselves.
+    // Descriptive name: whether the replay camera is on.
+    static int isReplayCameraOn() { return D_00337774; }
+    // Descriptive name: the camera of the replay.
+    static cBxCamera* getReplayView() { return &D_003368B0; }
+    // Descriptive name: the rider the replay camera follows.
+    static int getReplayCameraRider() { return D_00337770; }
 };
 
 // The camera data files cCamControl loads (the three globals D_00336688/90/98 each hold a loaded file).
@@ -32,9 +46,5 @@ void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
 void setReplayCamera(float a, float b, float c, float d, int rider, int update);
 // Descriptive name: turns, moves or zooms the replay camera by a command.
 void moveReplayCamera(int command, float scale);
-
-void func_00179068(void** file);
-// Descriptive name: loads a camera file (.cml) if there is one.
-void loadCameraFile(void** dest, const char* path);
 
 #endif /* CAMERA_CAMCONTROL_H */

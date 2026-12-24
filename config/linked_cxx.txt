@@ -13,6 +13,7 @@ render/bxps2ds
 render/fogman
 util/courseresolve
 _Unknown/tu_0025EC60
+camera/camcontrol
 _Unknown/tu_002401A0
 _Unknown/tu_00250428
 _Unknown/tu_001F1520
@@ -212,3 +213,5 @@ realcore/system/cmn/memfill
 realcore/file/ps2/filesys
 mem/memclass
 realcore/system/ps2/threads
+_Unknown/tu_001731F8
+_Unknown/tu_0026CF60

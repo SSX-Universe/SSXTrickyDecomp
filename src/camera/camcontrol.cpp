@@ -1,30 +1,47 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#include "camera/camcontrol.h"
-#include "camera/camera.h"
-#include "ui/overlayman.h"
-#include "util/menu.h"
-#include "stdio.h"
-#include "ai/player.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#endif
+#include "_Unknown/tu_0016DF80.h"
+#include "camera/camera.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#include "ai/boarder.h"
+#include "sound/soundsys.h"
+#include "ai/boarderhandler.h"
+#include "camera/bxcamera.h"
+#include "ui/resultsoverlay.h"
+#include "ai/player.h"
+#include "camera/camdirector.h"
+#include "camera/camcontrol.h"
+#include <stdio.h>
+#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
 
 extern int D_0032DE88;
+
+#ifdef SKIP_ASM
+CamAnimation D_003366A0[8]; // of the riders a camera scene places
+int D_003368A0 = 7; // the mode of the replay camera
+cBxCamera D_003368B0; // the replay camera
+int D_00337770; // the rider the replay camera follows
+int D_00337774; // whether the replay camera is on
+int D_00337778;
+int D_0033777C; // whether the camera files must be loaded again
+int D_00337780; // how many cameras are in D_00337788
+cBxCamera* D_00337788[4]; // the players' cameras
+#else
+extern int D_003368A0;
+extern cBxCamera D_003368B0;
+extern int D_00337770;
+extern int D_00337774;
 extern int D_00337778;
 extern int D_0033777C;
 extern int D_00337780;
 extern cBxCamera* D_00337788[];
-extern int D_00337770;
-extern int D_00337774;
-
-#ifdef SKIP_ASM
-CamAnimation D_003366A0[8]; // of the riders a camera scene places
-cBxCamera D_003368B0;
-#else
-extern cBxCamera D_003368B0;
 #endif
 
 // A name for each camera mode, ended by mode 13.
@@ -35,7 +52,6 @@ struct tCameraModeName {
 extern tCameraModeName D_00336608[];
 
 float angleDifference(float angle, float centre);
-extern int D_003368A0;
 
 void func_001782D0();
 // Descriptive name: loads the camera data of the track, the common one and the scripts.
@@ -66,17 +82,11 @@ cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("camera/camcontrol", _$_11cCamControl);
 #ifdef SKIP_ASM
-// Gives a camera file's memory back.
-inline void func_00179068(void** file)
-{
-    operator delete(*file);
-}
-
 cCamControl::~cCamControl()
 {
-    func_00179068(&D_00336688);
-    func_00179068(&D_00336690);
-    func_00179068(&D_00336698);
+    freeCameraFile(&D_00336688);
+    freeCameraFile(&D_00336690);
+    freeCameraFile(&D_00336698);
 }
 #endif
 
@@ -378,32 +388,11 @@ INCLUDE_ASM("camera/camcontrol", _GLOBAL_$D$D_003366A0);
 
 INCLUDE_ASM("camera/camcontrol", _GLOBAL_$I$D_003366A0);
 
-INCLUDE_ASM("camera/camcontrol", getReplayCameraRider__Fv);
-#ifdef SKIP_ASM
-// Descriptive name: the rider the replay camera follows.
-int getReplayCameraRider()
-{
-    return D_00337770;
-}
-#endif
+INCLUDE_ASM("camera/camcontrol", getReplayCameraRider__11cCamControl);
 
-INCLUDE_ASM("camera/camcontrol", getReplayView__Fv);
-#ifdef SKIP_ASM
-// Descriptive name: the camera of the replay.
-cBxCamera* getReplayView()
-{
-    return &D_003368B0;
-}
-#endif
+INCLUDE_ASM("camera/camcontrol", getReplayView__11cCamControl);
 
-INCLUDE_ASM("camera/camcontrol", isReplayCameraOn__Fv);
-#ifdef SKIP_ASM
-// Descriptive name: whether the replay camera is on.
-int isReplayCameraOn()
-{
-    return D_00337774;
-}
-#endif
+INCLUDE_ASM("camera/camcontrol", isReplayCameraOn__11cCamControl);
 
 INCLUDE_RODATA("camera/camcontrol", _vt$11cCamControl);
 
@@ -419,6 +408,6 @@ INCLUDE_ASM("camera/camcontrol", func_00179000);
 
 INCLUDE_ASM("camera/camcontrol", func_00179028);
 
-INCLUDE_ASM("camera/camcontrol", func_00179068__FPPv);
+INCLUDE_ASM("camera/camcontrol", freeCameraFile__FPPv);
 
 INCLUDE_ASM("camera/camcontrol", func_00179070);

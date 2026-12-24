@@ -17,7 +17,7 @@
 #include "ui/overlayman_callees.h"
 #include "ai/ai.h"
 #include "ai/player.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "replay/replay.h"
 #include "_Unknown/tu_00196128.h"
 #include "render/ps2graphicsman.h"

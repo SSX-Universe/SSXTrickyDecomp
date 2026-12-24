@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "replay/replay.h"
 #include "ui/overlayman.h"
 #ifdef SKIP_ASM
