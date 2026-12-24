@@ -1,13 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00150670.h"
-#include "ai/ai.h"
-#include "input/padcache.h"
+#include "bx/bxobjnode.h"
 #include "object/broadphasebox.h"
-#include "replay/replay.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", __14cBroadPhaseBox);
+INCLUDE_ASM("object/broadphasebox", __14cBroadPhaseBox);
 #ifdef SKIP_ASM
 cBroadPhaseBox::cBroadPhaseBox()
 {
@@ -24,7 +21,7 @@ cBroadPhaseBox::cBroadPhaseBox()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", addPair__14cBroadPhaseBoxP15cBroadPhasePair);
+INCLUDE_ASM("object/broadphasebox", addPair__14cBroadPhaseBoxP15cBroadPhasePair);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::addPair(cBroadPhasePair* pair)
 {
@@ -41,7 +38,7 @@ void cBroadPhaseBox::addPair(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", removePair__14cBroadPhaseBoxP15cBroadPhasePair);
+INCLUDE_ASM("object/broadphasebox", removePair__14cBroadPhaseBoxP15cBroadPhasePair);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::removePair(cBroadPhasePair* pair)
 {
@@ -59,7 +56,7 @@ void cBroadPhaseBox::removePair(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t4vectT1);
+INCLUDE_ASM("object/broadphasebox", setBounds__14cBroadPhaseBoxPC6t4vectT1);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::setBounds(const t4vect* min, const t4vect* max)
 {
@@ -72,7 +69,7 @@ void cBroadPhaseBox::setBounds(const t4vect* min, const t4vect* max)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t3vectT1);
+INCLUDE_ASM("object/broadphasebox", setBounds__14cBroadPhaseBoxPC6t3vectT1);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::setBounds(const t3vect* min, const t3vect* max)
 {
@@ -85,7 +82,7 @@ void cBroadPhaseBox::setBounds(const t3vect* min, const t3vect* max)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", sortPairs__14cBroadPhaseBox);
+INCLUDE_ASM("object/broadphasebox", sortPairs__14cBroadPhaseBox);
 #ifdef SKIP_ASM
 void cBroadPhaseBox::sortPairs()
 {
@@ -120,55 +117,4 @@ void cBroadPhaseBox::sortPairs()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150A60);
-
-INCLUDE_ASM("_Unknown/tu_00150670", __10cPadRumbleP10cPadDevice);
-#ifdef SKIP_ASM
-cPadRumble::cPadRumble(cPadDevice* pad)
-{
-    Pad = pad;
-    Unknown4 = 0.0f;
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_00150670", addHit__10cPadRumbleRC8t4VectorT1);
-#ifdef SKIP_ASM
-// A hit against a surface: the faster it is, the longer the small motor runs.
-void cPadRumble::addHit(const t4Vector& velocity, const t4Vector& normal)
-{
-    float level = bracket(0.0f, velocity * normal * -1.3888888f, 2.0f);
-    if (level > 0.3f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
-        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
-    }
-    if (Unknown4 < level) {
-        Unknown4 = level;
-    }
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_00150670", addAmount__10cPadRumblef);
-#ifdef SKIP_ASM
-void cPadRumble::addAmount(float amount)
-{
-    if (amount > 0.5f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
-        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
-    }
-    Unknown4 = bracket(Unknown4, amount + 0.8f, 2.0f);
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_00150670", update__10cPadRumble);
-#ifdef SKIP_ASM
-void cPadRumble::update()
-{
-    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
-        Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
-        Unknown4 = Unknown4 * 0.98333335f - 0.025f;
-        if (Unknown4 <= 0.0f) {
-            Pad->setLargeMotor(-1, 0.0f);
-        }
-    } else {
-        Pad->setLargeMotor(-1, 0.0f);
-    }
-}
-#endif
+INCLUDE_ASM("object/broadphasebox", func_00150A60);

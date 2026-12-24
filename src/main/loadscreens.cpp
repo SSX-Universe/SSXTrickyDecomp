@@ -374,10 +374,11 @@ const unsigned short* cStartScreen::getText(int id)
 
 INCLUDE_ASM("main/loadscreens", createStartScreen__Fv);
 #ifdef SKIP_ASM
-// 84.4%, see doc/problematic_functions.md
 cStartScreenSingle* createStartScreen()
 {
-    cStartScreenSingle* screen = new ("cStartScreenSingle", 0) cStartScreenSingle;
+    // Starts at 0: retail goes on with a second copy of the new screen, which needs it.
+    cStartScreenSingle* screen = 0;
+    screen = new ("cStartScreenSingle", 0) cStartScreenSingle;
     screen->Unknown3CA4 = 0;
     return screen;
 }

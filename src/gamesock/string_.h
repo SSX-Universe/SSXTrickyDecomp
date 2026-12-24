@@ -125,6 +125,7 @@ public:
     virtual void unknownSlot1(unsigned int size);
     virtual char* unknownSlot2();
     virtual char* unknownSlot3(const CString& value);
+    char* func_002B9F90() { return Data; }
 
     /* 0x00 */ char* Data;
 };
