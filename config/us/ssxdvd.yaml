@@ -728,7 +728,9 @@ segments:
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, _Unknown/tu_0016E6B0]
       - [0x2824b0, .rodata, _Unknown/tu_00170470]
+      - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, _Unknown/tu_001714C0]
+      - [0x283160, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x283170, .rodata, _Unknown/tu_001720C0]
       - [0x283df0, .rodata, _Unknown/tu_001731F8]
       - [0x2847f0, rodata]

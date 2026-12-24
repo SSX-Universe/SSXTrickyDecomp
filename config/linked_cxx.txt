@@ -219,3 +219,14 @@ object/keyframeanim
 intersect/aifwddiff
 object/objnodes
 _Unknown/tu_00186BB0
+_Unknown/tu_0014FA00
+_Unknown/tu_0016DD68
+_Unknown/tu_0016E4C0
+_Unknown/tu_00170470
+_Unknown/tu_001714C0
+_Unknown/tu_001845A0
+_Unknown/tu_002010C8
+ai/computer
+path/basepath
+render/ps2bezierman
+visualfx/snowfall

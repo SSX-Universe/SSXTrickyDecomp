@@ -20,3 +20,5 @@ D_003A8540 = 0x003A8540;
 D_003A8548 = 0x003A8548;
 __ti9cSoundSys = 0x003BBC48;
 __ti13cSkelSequence = 0x0040BB48;
+__ti15cBoarderHandler = 0x0040AF68;
+__ti12cStartScreen = 0x0040B5E8;
