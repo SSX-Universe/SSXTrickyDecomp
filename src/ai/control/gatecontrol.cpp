@@ -62,7 +62,7 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
     setupBoostWarp(cmd.CruiseCmd.BoostHeld, cmd.CruiseCmd.BoostPressed);
     setupLean(cmd.CruiseCmd.getCruiseTurn());
     playPunchAnim(cmd.CruiseCmd.getShoveSide(), cmd.CruiseCmd.getShoveFwd());
-    if (cmd.CruiseCmd.Reset || !SurfaceType) {
+    if (cmd.CruiseCmd.Reset || SurfaceType == eST_Reset) {
         IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(kResetHeight);
     } else if (RiderAnim.getCurrentAnimID(kSEQR_Body) != kAID_G_GATE2BASE) {

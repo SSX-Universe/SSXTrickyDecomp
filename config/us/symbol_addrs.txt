@@ -7259,6 +7259,7 @@ _vt$8cMonitor = 0x0039FE68;
 __tf9cMusicSys = 0x00225ED0; // type:func
 func_00225F20__FPv = 0x00225F20; //type:func
 func_00225F60__FPv = 0x00225F60; //type:func
+nullSoundCallback__Fv = 0x00225FA0; //type:func descriptive
 __16cPS2SoundManager = 0x00225FA8; //type:func
 _$_16cPS2SoundManager = 0x00225FD8; //type:func
 Init__16cPS2SoundManager14eSOUNDDEF_MODE = 0x00226040; //type:func

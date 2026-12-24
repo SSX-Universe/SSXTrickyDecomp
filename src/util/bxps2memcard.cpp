@@ -66,7 +66,7 @@ INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::Init()
 {
-    TitleLineFeed = 0x16;
+    TitleLineFeed = 22;
     Device = 0;
     gMcInfoType = 0;
     gMcInfoFree = 0;
@@ -1170,7 +1170,7 @@ void cPS2MemCard::Update()
     case kMC_LoadListIcon:
     case kMC_LoadCopyIcon:
     case kMC_LoadDeleteIcon:
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(LoadHandle) != 1) { // still loading
             return;
         }
         LoadBuffer = 0;

@@ -337,7 +337,7 @@ void cBoarder::checkObjectCollisions()
         case ATYPE_ANIMDELTA:
         case ATYPE_ANIMCOMBO:
         case ATYPE_ANIMTEXFLIP:
-            if (inst->UnknownEC->SurfaceType == eST_Undefined) {
+            if (inst->Scripts->SurfaceType == eST_Undefined) {
                 tIntersectInfo info;
                 cWorldBoarder test(&SphereTree, true);
                 float depth = node->intersectInstance(&test, &info);
@@ -393,8 +393,8 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tCollideInfo& hit,
     if (ControlState == CS_ResetWait) {
         return;
     }
-    float mass = inst->UnknownEC->Mass;
-    float elastic = inst->UnknownEC->Elasticity;
+    float mass = inst->Scripts->Mass;
+    float elastic = inst->Scripts->Elasticity;
     if (mass == 0.0f) {
         doBump(info.Inorm, 1);
         return;
