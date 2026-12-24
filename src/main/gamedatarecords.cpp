@@ -247,5 +247,5 @@ INCLUDE_ASM("main/gamedatarecords", _GLOBAL_$D$freeReplayFile__9cGameData);
 INCLUDE_ASM("main/gamedatarecords", _GLOBAL_$I$freeReplayFile__9cGameData);
 #ifdef SKIP_ASM
 cGameData gGameData; // its constructor and the colours make the initialiser
-tAIUnknown32ECA0 gBeatenRecords[5] = { { 0 } };
+tHiScoreRecord gBeatenRecords[5] = { { 0 } };
 #endif

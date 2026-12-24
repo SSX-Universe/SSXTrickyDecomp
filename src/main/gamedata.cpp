@@ -17,8 +17,7 @@
 #include "ssort.h"
 #include <stdio.h>
 #include "ai/aggressionmanager.h"
-
-extern tRiderId kFrontEndRiderOrder[12]; // the riders in the order of the front end
+#include "main/raceprogress.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -38,7 +37,7 @@ void cGameData::init()
     resetOptions();
     setupStatPoints();
     ReplayPad = 0;
-    Unknown3260 = 1;
+    Unknown3260 = tUnknown3260_1;
 }
 #endif
 
@@ -535,7 +534,7 @@ void cGameData::resetOptions()
     Options.OpenRiders =
         (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) | (1 << kFrontEndRiderOrder[2]) | (
             1 << kFrontEndRiderOrder[3]);
-    Unknown3260 = 2;
+    Unknown3260 = tUnknown3260_2;
     Unknown36FC = 0;
     for (int i = 0; i < 12; i++) {
         for (int j = 0; j < 13; j++) {
@@ -766,7 +765,7 @@ void cGameData::func_00163AB0()
         if (Roster.Mode == 6) {
             Roster.Mode = kGameMode4;
         }
-        Unknown3260 = 2;
+        Unknown3260 = tUnknown3260_2;
     }
     setupStatPoints();
 }
@@ -1462,8 +1461,6 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-extern tAIUnknown32ECA0 gBeatenRecords[5]; // in main/gamedatarecords
-
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
 

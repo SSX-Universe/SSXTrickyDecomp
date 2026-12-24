@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "util/bxustr.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -25,7 +26,6 @@ void* getOverlay(void* object, int index);         // the overlay record of an i
 // drawPictureTiled with a colour for each corner.
 void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, const tVec4F& corner0,
                    const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3, float tilesX, float tilesY);
-unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.

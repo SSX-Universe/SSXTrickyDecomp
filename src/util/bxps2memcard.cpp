@@ -247,7 +247,8 @@ void cPS2MemCard::ClearCardChanged()
 }
 #endif
 
-INCLUDE_RODATA("util/bxps2memcard", D_003A4290);
+// The icon file names: list, copy and delete.
+char* kMemCardIconFiles[3] = { "ssx1.ico", "ssx1.ico", "ssx1.ico" };
 
 INCLUDE_RODATA("util/bxps2memcard", D_003A42A0);
 
@@ -1552,9 +1553,6 @@ INCLUDE_ASM("util/bxps2memcard", func_00240160);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-extern char D_003A4290[];
-// The icon file names: list, copy and delete.
-char* kMemCardIconFiles[3] = { D_003A4290, D_003A4290, D_003A4290 };
 int gMcInfoType = 0;
 int gMcInfoFree = 0;
 int gLastMcSyncResult = 0;

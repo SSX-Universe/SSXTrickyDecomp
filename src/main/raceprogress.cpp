@@ -12,6 +12,11 @@
 #include "render/graphicsman.h"
 #include "ui/overlaycolours.h"
 
+// How many venues the three tables have. Other files read them, so retail has them in front of the type names.
+extern const int kNumRaceVenues = 8;
+extern const int kNumShowoffVenues = 8;
+extern const int kNumVenues = 10;
+
 // Both tables are the file's own: retail has them behind the type names, where GCC writes constants no other file sees.
 // Descriptive name: The venue of each index.
 const tVenue kVenues[10] = {
@@ -33,7 +38,6 @@ extern tRivalChoice gRivalChoices[12];
 
 // Descriptive name: The points of each medal, and of none.
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
-extern int kFrontEndRiderOrder[12];
 
 // Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are
 // constants.
@@ -48,7 +52,7 @@ INCLUDE_ASM("main/raceprogress", getRaceVenue__Fi);
 #ifdef SKIP_ASM
 tVenue getRaceVenue(int index)
 {
-    if (index < 0 || index >= 8) {
+    if (index < 0 || index >= kNumRaceVenues) {
         return kVenueNone;
     }
     return kCourseOrder[index].Course;
@@ -59,7 +63,7 @@ INCLUDE_ASM("main/raceprogress", getShowoffVenue__Fi);
 #ifdef SKIP_ASM
 tVenue getShowoffVenue(int index)
 {
-    if (index < 0 || index >= 8) {
+    if (index < 0 || index >= kNumShowoffVenues) {
         return kVenueNone;
     }
     return kShowoffCourseOrder[index].Course;
@@ -70,15 +74,11 @@ INCLUDE_ASM("main/raceprogress", getVenue__Fi);
 #ifdef SKIP_ASM
 tVenue getVenue(int index)
 {
-    if (index < 0 || index >= 10) {
+    if (index < 0 || index >= kNumVenues) {
         return kVenueNone;
     }
     return kVenues[index];
 }
-
-const int kNumRaceVenues = 8;
-const int kNumShowoffVenues = 8;
-const int kNumVenues = 10;
 #endif
 
 INCLUDE_ASM("main/raceprogress", findRaceOrder__FiPi);
@@ -388,19 +388,19 @@ void tAIUnknown320C::saveRelations()
 
 INCLUDE_ASM("main/raceprogress", nextRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
-int tAIUnknown320C::nextRace()
+tUnknown3260 tAIUnknown320C::nextRace()
 {
     if (Roster->Mode == 4) {
         if (checkQualified()) {
             Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
             setupRace();
-            return 4;
+            return tUnknown3260_4;
         }
     } else {
         func_0016D0A8();
     }
     Unknown14 = RIVAL_RACE_FIRST;
-    return 2;
+    return tUnknown3260_2;
 }
 #endif
 
@@ -806,11 +806,15 @@ void tAIUnknown320C::setupRace()
 }
 #endif
 
-INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$getRaceVenue__Fi);
+INCLUDE_ASM("main/raceprogress", _GLOBAL_$I$kNumRaceVenues);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "main/raceprogress.h"
 
+tRiderId kFrontEndRiderOrder[12] = {
+    (tRiderId)3, (tRiderId)4, (tRiderId)7, (tRiderId)0, (tRiderId)10, (tRiderId)5,
+    (tRiderId)6, (tRiderId)1, (tRiderId)11, (tRiderId)8, (tRiderId)9, (tRiderId)2,
+};
 tCourseOrder kCourseOrder[8] = {
     { (tVenue)0, { 1, 2, 3 } },
     { (tVenue)1, { 1, 2, 3 } },

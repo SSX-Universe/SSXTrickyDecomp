@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "bx/core/hashname.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
@@ -22,10 +23,6 @@
 // The scripts a front-end camera can play.
 // Descriptive name: The scripts a front-end camera can play.
 extern tFE3DCameraScriptEntry kFrontEndCameraScripts[];
-
-#ifdef SKIP_ASM
-int bxStringHash(char* name);
-#endif
 
 INCLUDE_ASM("fe/fe3danim", setInstanceByName__13cFE3DGeometryPc);
 #ifdef SKIP_ASM
@@ -317,6 +314,164 @@ cFE3DCameraScripted::cFE3DCameraScripted()
     data.Reverse = 0;
     Unknown0B0 = new ("camnode", 0x40000000) cCameraNode(3, &data);
 }
+
+// In retail its strings follow the constructor's.
+tFE3DCameraScriptEntry kFrontEndCameraScripts[154] = {
+    { "fecam_modeSelectIntroShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_modeSelectIntroShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectWC_SEShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_modeSelectSE_WCShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_modeSelectPR_SEShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_modeSelectSE_WCShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectSE_PRShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectWC_SEShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectPR_SEShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectWC_charSelectShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectSE_charSelectShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectPR_charSelectShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectWC_charSelectJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectSE_charSelectJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_modeSelectPR_charSelectJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 176.0f, 192.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 0.0f, 16.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 16.0f, 32.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 32.0f, 48.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 48.0f, 64.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 64.0f, 80.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 80.0f, 96.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 96.0f, 112.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 112.0f, 128.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 128.0f, 144.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 144.0f, 160.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleRightShape", 160.0f, 176.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 176.0f, 192.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 0.0f, 16.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 16.0f, 32.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 32.0f, 48.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 48.0f, 64.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 64.0f, 80.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 80.0f, 96.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 96.0f, 112.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 112.0f, 128.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 128.0f, 144.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 144.0f, 160.0f, 30.0f, 0 },
+    { "fecam_charSelect_cycleLeftShape", 160.0f, 176.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMacShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectKaoriShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectPsymonShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectBrodiShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEddieShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEliseShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMarisolShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectSeeiahShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectLutherShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectJPShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectZoeShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMobyShape", 0.0f, 0.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMacShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectKaoriShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectPsymonShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectBrodiShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEddieShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEliseShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMarisolShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectSeeiahShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectLutherShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectZoeShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMobyShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMacShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectKaoriShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectPsymonShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectBrodiShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEddieShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectEliseShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMarisolShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectSeeiahShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectLutherShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectJPShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectZoeShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_selectMobyShape", -1.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardMacShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardKaoriShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardPsymonShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardBrodiShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardEddieShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardEliseShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardMarisolShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardSeeiahShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardLutherShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardZoeShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardMobyShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyBoardMacShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardKaoriShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardPsymonShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardBrodiShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardEddieShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardEliseShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardMarisolShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardSeeiahShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardLutherShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardJPShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardZoeShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyBoardMobyShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitMacShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitKaoriShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitPsymonShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitBrodiShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitEddieShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitEliseShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitMarisolShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitSeeiahShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitLutherShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitJPShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitZoeShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitMobyShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_charSelect_modifyOutfitMacShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitKaoriShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitPsymonShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitBrodiShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitEddieShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitEliseShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitMarisolShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitSeeiahShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitLutherShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitJPShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitZoeShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_charSelect_modifyOutfitMobyShape", 0.0f, -1.0f, 30.0f, 1 },
+    { "fecam_venueSelect_introShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 216.0f, 240.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 0.0f, 24.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 24.0f, 48.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 48.0f, 72.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 72.0f, 96.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 96.0f, 120.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 120.0f, 144.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 144.0f, 168.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 168.0f, 192.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleRightShape", 192.0f, 216.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 216.0f, 240.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 0.0f, 24.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 24.0f, 48.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 48.0f, 72.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 72.0f, 96.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 96.0f, 120.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 120.0f, 144.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 144.0f, 168.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 168.0f, 192.0f, 30.0f, 0 },
+    { "fecam_venueSelect_cycleLeftShape", 192.0f, 216.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseGariShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseSnowdreamShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseAlysiumShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseMesaBlancaShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseMercuryShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseAlohaShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_choosePipedreamShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseUntrackedShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseTokyoShape", 0.0f, -1.0f, 30.0f, 0 },
+    { "fecam_venueSelect_chooseAlaskaShape", 0.0f, -1.0f, 30.0f, 0 },
+};
 #endif
 
 INCLUDE_ASM("fe/fe3danim", rushScript__19cFE3DCameraScripted);
@@ -1293,226 +1448,3 @@ INCLUDE_ASM("fe/fe3danim", __13cFE3DGeometry);
 INCLUDE_ASM("fe/fe3danim", __tf13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", func_0026CD98);
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "fe/fe3danim.h"
-
-extern char D_003AA918[];
-extern char D_003AA940[];
-extern char D_003AA960[];
-extern char D_003AA980[];
-extern char D_003AA9A0[];
-extern char D_003AA9C0[];
-extern char D_003AA9E8[];
-extern char D_003AAA10[];
-extern char D_003AAA38[];
-extern char D_003AAA60[];
-extern char D_003AAA88[];
-extern char D_003AAAB0[];
-extern char D_003AAAD8[];
-extern char D_003AAAF8[];
-extern char D_003AAB18[];
-extern char D_003AAB40[];
-extern char D_003AAB68[];
-extern char D_003AAB90[];
-extern char D_003AABB8[];
-extern char D_003AABE0[];
-extern char D_003AAC08[];
-extern char D_003AAC30[];
-extern char D_003AAC58[];
-extern char D_003AAC78[];
-extern char D_003AAC98[];
-extern char D_003AACC0[];
-extern char D_003AACE8[];
-extern char D_003AAD10[];
-extern char D_003AAD38[];
-extern char D_003AAD60[];
-extern char D_003AAD88[];
-extern char D_003AADB0[];
-extern char D_003AADE0[];
-extern char D_003AAE08[];
-extern char D_003AAE30[];
-extern char D_003AAE58[];
-extern char D_003AAE80[];
-extern char D_003AAEA8[];
-extern char D_003AAED0[];
-extern char D_003AAEF8[];
-extern char D_003AAF28[];
-extern char D_003AAF50[];
-extern char D_003AAF78[];
-extern char D_003AAFA0[];
-extern char D_003AAFD0[];
-extern char D_003AB000[];
-extern char D_003AB030[];
-extern char D_003AB058[];
-extern char D_003AB080[];
-extern char D_003AB0A8[];
-extern char D_003AB0C8[];
-extern char D_003AB0F0[];
-extern char D_003AB118[];
-extern char D_003AB140[];
-extern char D_003AB168[];
-extern char D_003AB190[];
-extern char D_003AB1B8[];
-extern char D_003AB1E0[];
-extern char D_003AB208[];
-extern char D_003AB230[];
-extern char D_003AB258[];
-extern char D_003AB280[];
-
-tFE3DCameraScriptEntry kFrontEndCameraScripts[154] = {
-    { D_003AA918, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AA918, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA940, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AA960, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AA980, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AA960, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA9A0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA940, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA980, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA9C0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AA9E8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAA10, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAA38, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAA60, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAA88, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAAB0, 176.0f, 192.0f, 30.0f, 0 },
-    { D_003AAAB0, 0.0f, 16.0f, 30.0f, 0 },
-    { D_003AAAB0, 16.0f, 32.0f, 30.0f, 0 },
-    { D_003AAAB0, 32.0f, 48.0f, 30.0f, 0 },
-    { D_003AAAB0, 48.0f, 64.0f, 30.0f, 0 },
-    { D_003AAAB0, 64.0f, 80.0f, 30.0f, 0 },
-    { D_003AAAB0, 80.0f, 96.0f, 30.0f, 0 },
-    { D_003AAAB0, 96.0f, 112.0f, 30.0f, 0 },
-    { D_003AAAB0, 112.0f, 128.0f, 30.0f, 0 },
-    { D_003AAAB0, 128.0f, 144.0f, 30.0f, 0 },
-    { D_003AAAB0, 144.0f, 160.0f, 30.0f, 0 },
-    { D_003AAAB0, 160.0f, 176.0f, 30.0f, 0 },
-    { D_003AAAD8, 176.0f, 192.0f, 30.0f, 0 },
-    { D_003AAAD8, 0.0f, 16.0f, 30.0f, 0 },
-    { D_003AAAD8, 16.0f, 32.0f, 30.0f, 0 },
-    { D_003AAAD8, 32.0f, 48.0f, 30.0f, 0 },
-    { D_003AAAD8, 48.0f, 64.0f, 30.0f, 0 },
-    { D_003AAAD8, 64.0f, 80.0f, 30.0f, 0 },
-    { D_003AAAD8, 80.0f, 96.0f, 30.0f, 0 },
-    { D_003AAAD8, 96.0f, 112.0f, 30.0f, 0 },
-    { D_003AAAD8, 112.0f, 128.0f, 30.0f, 0 },
-    { D_003AAAD8, 128.0f, 144.0f, 30.0f, 0 },
-    { D_003AAAD8, 144.0f, 160.0f, 30.0f, 0 },
-    { D_003AAAD8, 160.0f, 176.0f, 30.0f, 0 },
-    { D_003AAAF8, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAB18, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAB40, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAB68, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAB90, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AABB8, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AABE0, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAC08, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAC30, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAC58, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAC78, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAC98, 0.0f, 0.0f, 30.0f, 0 },
-    { D_003AAAF8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB18, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB40, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB68, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB90, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AABB8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AABE0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC08, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC30, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC58, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC78, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC98, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAAF8, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB18, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB40, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB68, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAB90, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AABB8, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AABE0, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC08, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC30, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC58, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC78, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AAC98, -1.0f, -1.0f, 30.0f, 0 },
-    { D_003AACC0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AACE8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAD10, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAD38, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAD60, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAD88, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AADB0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AADE0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAE08, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAE30, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAE58, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAE80, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AACC0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AACE8, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAD10, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAD38, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAD60, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAD88, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AADB0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AADE0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAE08, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAE30, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAE58, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAE80, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAEA8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAED0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAEF8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAF28, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAF50, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAF78, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAFA0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAFD0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB000, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB030, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB058, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB080, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AAEA8, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAED0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAEF8, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAF28, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAF50, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAF78, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAFA0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AAFD0, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AB000, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AB030, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AB058, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AB080, 0.0f, -1.0f, 30.0f, 1 },
-    { D_003AB0A8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB0C8, 216.0f, 240.0f, 30.0f, 0 },
-    { D_003AB0C8, 0.0f, 24.0f, 30.0f, 0 },
-    { D_003AB0C8, 24.0f, 48.0f, 30.0f, 0 },
-    { D_003AB0C8, 48.0f, 72.0f, 30.0f, 0 },
-    { D_003AB0C8, 72.0f, 96.0f, 30.0f, 0 },
-    { D_003AB0C8, 96.0f, 120.0f, 30.0f, 0 },
-    { D_003AB0C8, 120.0f, 144.0f, 30.0f, 0 },
-    { D_003AB0C8, 144.0f, 168.0f, 30.0f, 0 },
-    { D_003AB0C8, 168.0f, 192.0f, 30.0f, 0 },
-    { D_003AB0C8, 192.0f, 216.0f, 30.0f, 0 },
-    { D_003AB0F0, 216.0f, 240.0f, 30.0f, 0 },
-    { D_003AB0F0, 0.0f, 24.0f, 30.0f, 0 },
-    { D_003AB0F0, 24.0f, 48.0f, 30.0f, 0 },
-    { D_003AB0F0, 48.0f, 72.0f, 30.0f, 0 },
-    { D_003AB0F0, 72.0f, 96.0f, 30.0f, 0 },
-    { D_003AB0F0, 96.0f, 120.0f, 30.0f, 0 },
-    { D_003AB0F0, 120.0f, 144.0f, 30.0f, 0 },
-    { D_003AB0F0, 144.0f, 168.0f, 30.0f, 0 },
-    { D_003AB0F0, 168.0f, 192.0f, 30.0f, 0 },
-    { D_003AB0F0, 192.0f, 216.0f, 30.0f, 0 },
-    { D_003AB118, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB140, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB168, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB190, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB1B8, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB1E0, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB208, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB230, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB258, 0.0f, -1.0f, 30.0f, 0 },
-    { D_003AB280, 0.0f, -1.0f, 30.0f, 0 },
-};

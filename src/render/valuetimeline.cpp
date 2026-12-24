@@ -3,10 +3,8 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-#include "ai/boarderhandler.h"
-#include "ai/ai.h"
 #include "bx/appman.h"
-#include "main/loadmodules.h"
+#include "render/valuetimeline.h"
 #include "render/graphicsman.h"
 
 float fSin(float angle); // a sine or cosine
@@ -280,3 +278,5 @@ INCLUDE_ASM("render/valuetimeline", func_001F14E0);
 // that a file defines, and retail's is named after a function.
 // How opaque the trail is, from its newest end.
 float kTrailFade[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };
+
+INCLUDE_RODATA("render/valuetimeline", D_00394B08);

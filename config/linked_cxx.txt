@@ -5,7 +5,6 @@ main/raceprogress
 util/huffwrite
 camera/camfile
 bx/bxutil
-_Unknown/tu_00179238
 render/bxps2ds
 render/fogman
 util/courseresolve
@@ -299,3 +298,10 @@ ai/player
 object/rollermodifier
 main/riderstats
 object/counternode
+input/inputmap
+util/surfprop
+render/vu0patch
+intersect/worldconf
+intersect/worldboarder
+main/courseresolve_ps2
+object/spline3d

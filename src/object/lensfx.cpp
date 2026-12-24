@@ -130,7 +130,6 @@ INCLUDE_ASM("object/lensfx", placeHalos__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's halos: the part of the z buffer their depth is tested in, two upright rectangles and one
 // that turns with the place on the screen. The last two grow towards the middle of the view.
-// 99.6%, see doc/problematic_functions.md
 void cLensFXObjNode::placeHalos()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -167,11 +166,12 @@ void cLensFXObjNode::placeHalos()
             break;
         }
 
-        // The depth is taken at a point a little nearer to the camera. Without a name for front it's 98.5%.
+        // The depth is taken at a point a little nearer to the camera.
         t3Vector toCamera(Views[Buffer][View].mViewMat.Rows[0].Vector.Z, Views[Buffer][View].mViewMat.Rows[1].Vector.Z,
                           Views[Buffer][View].mViewMat.Rows[2].Vector.Z);
         t4Vector front = position - t4Vector(toCamera * depth, 0.0f);
-        halo->Unknown20 = graphics->GetScreenCoord(front).z();
+        t4Vector screenFront = graphics->GetScreenCoord(front);
+        halo->Unknown20 = screenFront.z();
 
         t4Vector right = transformed(t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
         t4Vector above = transformed(t4Vector(0.0f, -1.0f, 0.0f, 0.0f), Views[Buffer][View].mViewMat);
@@ -512,6 +512,20 @@ float cLensFXObjNode::getIntensity()
 #endif
 
 INCLUDE_RODATA("object/lensfx", D_00391CFC);
+#ifdef SKIP_ASM
+const tLensRay kSunRays[37] = {
+    { 0.0f, 0.285714f }, { 0.261799f, 0.47619f }, { 0.453786f, 0.761905f }, { 0.541052f, 0.571429f },
+    { 0.698132f, 0.285714f }, { 0.959931f, 0.428571f }, { 1.169371f, 0.523809f }, { 1.343903f, 0.809524f },
+    { 1.413717f, 0.714286f }, { 1.518436f, 0.380952f }, { 1.745329f, 0.809524f }, { 1.815142f, 0.666667f },
+    { 1.937315f, 0.857143f }, { 1.989675f, 0.238095f }, { 2.268928f, 0.428571f }, { 2.478367f, 0.714286f },
+    { 2.583087f, 0.809524f }, { 2.6529f, 0.571429f }, { 2.80998f, 0.285714f }, { 3.071779f, 0.190476f },
+    { 3.368485f, 0.333333f }, { 3.612831f, 0.714286f }, { 3.717551f, 0.619048f }, { 3.857177f, 0.714286f },
+    { 3.961897f, 0.238095f }, { 4.24115f, 0.428571f }, { 4.450589f, 0.333333f }, { 4.694935f, 0.714286f },
+    { 4.799655f, 0.428571f }, { 5.009095f, 0.666667f }, { 5.131268f, 0.47619f }, { 5.323254f, 0.761905f },
+    { 5.410521f, 0.523809f }, { 5.585053f, 0.190476f }, { 5.881759f, 0.761905f }, { 5.969026f, 0.523809f },
+    { 6.143559f, 0.619048f },
+};
+#endif
 
 INCLUDE_ASM("object/lensfx", __tf14cLensFXObjNode);
 

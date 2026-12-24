@@ -6,6 +6,7 @@
 #include "math/matrix3.h"
 #include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "ai/animbank.h"
 #include "util/menu.h"
 #endif
 
@@ -170,16 +171,6 @@ static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     t4Matrix rotation;
     setRotation(rotation, axis, angle);
     m *= rotation;
-}
-
-// Descriptive name.
-static inline t3Vector operator*(const t3Matrix& m, const t3Vector& v)
-{
-    t3Vector r;
-    r.Vector.X = m.Matrix.M[0][0] * v.Vector.X + m.Matrix.M[1][0] * v.Vector.Y + m.Matrix.M[2][0] * v.Vector.Z;
-    r.Vector.Y = m.Matrix.M[0][1] * v.Vector.X + m.Matrix.M[1][1] * v.Vector.Y + m.Matrix.M[2][1] * v.Vector.Z;
-    r.Vector.Z = m.Matrix.M[0][2] * v.Vector.X + m.Matrix.M[1][2] * v.Vector.Y + m.Matrix.M[2][2] * v.Vector.Z;
-    return r;
 }
 
 // Descriptive names: the components, for writing and for reading. mixJoints matches only with them: retail keeps the
@@ -573,6 +564,9 @@ void cSkelSequence::unknownSlot0()
 INCLUDE_ASM("animation/skelsequence", __13cSkelSequence);
 
 INCLUDE_RODATA("animation/skelsequence", kAnimIDInvalid);
+#ifdef SKIP_ASM
+extern const tAnimKey kAnimIDInvalid = { 0xFFFF, 0xFFFF };
+#endif
 
 INCLUDE_RODATA("animation/skelsequence", D_0039E470);
 

@@ -1682,7 +1682,7 @@ void cFE3DStateOptions::showHelpText(cListNode* widget)
             setTextByID(HelpText, kOptionsPage3HelpTexts[id]);
             break;
         case 4:
-            setText(HelpText, D_003B42C8);
+            setText(HelpText, "");
             break;
         }
         HelpText->format();

@@ -30,6 +30,11 @@ tVenue getRaceVenue(int index); // entries of three tables, -1 when out of range
 tVenue getShowoffVenue(int index);
 // Descriptive name: the venue at a place in the list of all venues.
 tVenue getVenue(int index);
+
+// Descriptive name: The riders in the order the front end shows them.
+extern tRiderId kFrontEndRiderOrder[12];
+
+// The numbers of entries of the tables getRaceVenue, getShowoffVenue and getVenue read.
 // Descriptive name: How many venues getRaceVenue can give.
 extern const int kNumRaceVenues;
 // Descriptive name: How many venues getShowoffVenue can give.

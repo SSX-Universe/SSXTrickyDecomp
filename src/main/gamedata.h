@@ -293,6 +293,18 @@ public:
 // Descriptive name: which of the three races against the rivals is next.
 enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST };
 
+// Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at 0x264EB0, ahead of
+// the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a store of another type.
+enum tUnknown3260 {
+    tUnknown3260_0,
+    tUnknown3260_1 = 0x1,
+    tUnknown3260_2 = 0x2,
+    tUnknown3260_4 = 0x4,
+    tUnknown3260_8 = 0x8,
+    tUnknown3260_10 = 0x10,
+    tUnknown3260_20 = 0x20
+};
+
 class tAIUnknown320C : public cUnknown169E38 {
 public:
     tAIUnknown320C();
@@ -305,7 +317,7 @@ public:
     // Descriptive name: writes the kept relations to the player's save slot.
     void saveRelations();
     // Descriptive name: goes to the next heat when the player got through, otherwise back to the first.
-    int nextRace();
+    tUnknown3260 nextRace();
     void func_0016D0A8();
     // Descriptive name: whether the player got into the next heat, with a head start by his place.
     bool checkQualified();
@@ -757,7 +769,7 @@ public:
     /* 0x3258 */ int HasUnsavedChanges;
     // Descriptive name: The pad that controls a replay loaded from the memory card.
     /* 0x325C */ int ReplayPad;
-    /* 0x3260 */ int Unknown3260;
+    /* 0x3260 */ tUnknown3260 Unknown3260;
     /* 0x3264 */ tRaceResults Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
@@ -788,13 +800,15 @@ enum tRecordList {
 };
 
 // Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
-// negative rider. ui/resultsoverlay.h has the same struct as tHiScoreRecord. Size 0x10.
-struct tAIUnknown32ECA0 {
+// negative rider. Size 0x10.
+struct tHiScoreRecord {
     /* 0x0 */ int Rider;
     /* 0x4 */ tRecordList Kind; // the list it is in
     /* 0x8 */ tRecordTable* Part;
     /* 0xC */ tRecordEntry* Entry;
 };
+// Descriptive name: The records the riders of the race have beaten. In main/gamedatarecords.
+extern tHiScoreRecord gBeatenRecords[5];
 
 // A record of the table at 0x332F28 (0x1C bytes).
 // Descriptive name: A course's fixed data: its name and its files.

@@ -79,5 +79,7 @@ public:
 
 // Descriptive name: Draws lines, rectangles and triangles in one colour.
 extern cUnknown337FE8 gShapeRenderer;
+// Descriptive name: Whether the cursor of render/font's typed texts shows.
+extern int gTextCursorVisible;
 
 #endif /* RENDER_UNKNOWN337FE8_H */

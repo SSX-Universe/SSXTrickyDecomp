@@ -20,7 +20,7 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider);
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 // Descriptive name: The spins of which a hard bump gives a rider one at random.
-extern const float kBumpSpins[5] = {0.0f, 3.1415927f, -3.1415927f, 6.2831855f, -6.2831855f};
+extern const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
 #endif
 
 #ifdef SKIP_ASM
@@ -33,18 +33,6 @@ static inline float lerpByte(float from, float to, unsigned char amount)
 {
     return from + (to - from) * amount * (1.0f / 255.0f);
 }
-
-// Descriptive name: cWorldBoarder::func_00257C88, inlined in retail in checkTerrainCollision (written in place, the function
-// drops from a match to 98.4%); intersect/worldboarder has the out-of-line copy as a body of its own.
-static inline void setGround(cWorldBoarder& test, const t4Vector& normal)
-{
-    test.Unknown2D0 = 1;
-    test.Unknown2E0 = normal;
-}
-
-// Descriptive name: the same for cWorldBoarder::func_00257C80, inlined in retail in checkObjectCollisions (written in place, the
-// function drops from a match with 991111b to 99.8%).
-static inline void setKind(cWorldBoarder& test, int value) { test.Unknown2F0 = value; }
 #endif
 
 INCLUDE_ASM("ai/boardercollide", checkOpponentCollisions__8cBoarder);
@@ -293,7 +281,7 @@ void cBoarder::checkObjectCollisions()
     {
         tIntersectInfo info;
         cWorldBoarder test(&Unknown470, true);
-        setKind(test, 1);
+        test.setUnknown2F0(1);
         float depth = staticObjectIntersect(&gCourseData, &test, &info);
         if (depth >= 0.0f) {
             if (MotionState == 2) {
@@ -539,7 +527,7 @@ bool cBoarder::checkTerrainCollision()
 {
     tIntersectInfo info;
     cWorldBoarder test(&Unknown470, true);
-    setGround(test, GroundNormal);
+    test.setUnknown2E0(GroundNormal);
     float depth = terrainIntersect(&gCourseData, &test, &info, 0);
     if (depth > 0.0f) {
         float along = GroundNormal * info.Inorm;
