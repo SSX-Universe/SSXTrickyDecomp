@@ -37,15 +37,15 @@ from splat's empty functions and are no evidence of a file.
 | 108110-108310 | `ai/control/wipeoutcontrol` | static initialiser 0x108090 ends the file before it | - |
 | 108310-108378 | `ai/motion/airmotion` | static initialiser 0x108290 ends the file before it | `ai/motion/airmotion` |
 | 109858-10AFE0 | `ai/motion/groundmotion` | static initialiser 0x1096A8; per-file inline copy 0x109828 end the file before it | - |
-| 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
+| 10AFE0-10B068 | `ai/motion/motionempty` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `ai/motion/railslidemotion` | static initialiser 0x10AFE8 ends the file before it | - |
 | 10C198-1108F0 | `ai/motion/wipeoutmotion` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
-| 115A30-115DB8 | `_Unknown/tu_00115A30` | none: it starts where the unit before ends | `_Unknown/tu_00115100` |
+| 115A30-115DB8 | `ai/aistate` | none: it starts where the unit before ends | `ai/aistate` |
 | 1166F0-116828 | `ai/boardersound` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
 | 123A88-123FC8 | `ai/airpredictor` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
 | 123FC8-126948 | `ai/boardercollide` (joined 2026-12-24) | static initialiser 0x123F48 ends the file before it | - |
-| 126948-126FC0 | `_Unknown/tu_00126948` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `_Unknown/tu_00126FC0` |
-| 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
+| 126948-126FC0 | `ai/boardercontrol` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `ai/boardercontrol` |
+| 127298-128470 | `ai/boardercontrol` | none: it starts where the unit before ends | `ai/boardercontrol` |
 | 128470-12C0E8 | `ai/boarderground` | static initialiser 0x1283F0 ends the file before it | - |
 | 12C0E8-132648 | `ai/boarderrender` (start; `_Unknown/tu_0012C0E8` until the join of 2026-12-24) | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | - |
 | 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
@@ -60,10 +60,10 @@ from splat's empty functions and are no evidence of a file.
 | 167208-168360 | `ai/aggressionmanager` | static initialiser 0x167180 ends the file before it | - |
 | 16B9A0-16BCB0 | `main/raceprogress` | per-file copy of __builtin_delete 0x16B960 ends the file before it | `main/raceprogress` (0x16BBA0 shares class tAIUnknown320C with it) |
 | 16DD68-16DF80 | `camera/camcamera` | static initialiser 0x16DBE8; type info 0x16DCE8 (2); per-file copy of __builtin_delete 0x16DD28 end the file before it | - |
-| 16DF80-16E4C0 | `camera/camfile` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `camera/camfileload` |
-| 16E518-16E6B0 | `camera/offlineobject` | none: it starts where the unit before ends | `camera/camfileload` |
+| 16DF80-16E4C0 | `camera/camfile` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `camera/offlineobject` |
+| 16E518-16E6B0 | `camera/offlineobject` | none: it starts where the unit before ends | `camera/offlineobject` |
 | 16E6B0-16E870 | `camera/camdirector` | static initialiser 0x16E630 ends the file before it | - |
-| 16E870-16E8F0 | `_Unknown/tu_0016E870` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
+| 16E870-16E8F0 | `camera/camempty4` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
 | 16E8F0-170470 | `camera/camdata` | static initialiser 0x16E870 ends the file before it | - |
 | 170470-1714C0 | `camera/campath` | static initialiser 0x1703C0; per-file inline copy 0x170440 end the file before it | - |
 | 1714C0-1720C0 | `camera/camregion` | static initialiser 0x171308; type info 0x171410 (2); per-file copy of __builtin_delete 0x171480 end the file before it | - |
@@ -431,7 +431,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | Unit | Address | Why it stays |
 |---|---|---|
 | `ai/control/railslidecontrol` | 106DC0 | a border sign at its start |
-| `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
+| `ai/motion/staticmotion` | 10AFE0 | a border sign at its start |
 | `camera/camstub` | 1790B0 | a border sign at its start |
 
 ## .rodata without a reader
