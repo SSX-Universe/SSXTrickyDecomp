@@ -169,6 +169,9 @@ smaller, and listed here. With the list empty the build is the same as before.
   whose `__tf` is still asm), and the labels of the unit's asm files and the `D_`/`jtbl_` names in its source.
   Compiled code keeps literals, jump tables and static functions local, while asm still linked elsewhere uses those
   names. PROVIDE only defines a name nothing else defines, and the SHA-1 proves the address;
+- `INPUT(...)` names the linked objects in the order of their code. Inline copies are weak symbols, and the linker keeps the first
+  one it loads for every reference. Without the line a unit with a placed `.bss` loads first and its copies win: with
+  `_Unknown/tu_0025EC60` cCourseResolve's vtable then pointed at that unit's copies, and retail has util/courseresolve's;
 - the unit's `.text` and data are padded to 8 when the next yaml entry is 8-aligned, and its `.rodata` to 16 when the
   next entry is 16-aligned (retail's jump tables are 16-aligned in absolute address: input/ps2pad ends 8 bytes short
   of its entry without it).
@@ -176,7 +179,7 @@ smaller, and listed here. With the list empty the build is the same as before.
 **What Tricky doesn't need of SSX 3's.** This compiler writes no `.gnu.linkonce` sections: inline copies (the
 operator delete copies of include/gamedelete.h, `__tf` type-info functions, header inlines) are weak symbols in the
 unit's own `.text`, at the place retail has them, vtables are in its `.data`/`.rodata`, and type info objects are
-COMMON. So there is no linkonce placement, load order or `fix_linkonce_rel.py` (the assembler bug it corrects is in
+COMMON. So there is no linkonce placement or `fix_linkonce_rel.py` (the assembler bug it corrects is in
 linkonce sections only). There is no `.lit4` (the game is `-G0`) and no unity file. `_gp` was already set.
 abs_align.py and split_sdata.py aren't ported: no linked unit needed them.
 
@@ -196,6 +199,8 @@ library units can both use it.
    fully matching unit): it compares the compiled sections with the unit's yaml ranges.
 3. `python3 tools/unit_link_place.py --write <unit>`: learns from retail's code (through tools/check_bytes.py) the
    addresses of the object's COMMON symbols and `.bss`, and prints names for `config/linked_cxx_symbols.txt`.
+   A type info object used only by the rows in the unit's `.rodata` is reported as "no reference from a compiled
+   function"; its address is in retail's `.rodata` at the same place (17 of them in `_Unknown/tu_0025EC60`).
    `python3 tools/unit_link_carve.py <unit>` finds where retail holds the compiled `.rodata`/`.data`; `--write` gives
    the unit its own entry when that place is an unnamed piece. Make the new entry dotted (`.rodata`): splat refuses
    an undotted entry named after a unit with a source file (rodata migration). After any yaml change delete `asm/`

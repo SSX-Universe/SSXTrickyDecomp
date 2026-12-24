@@ -831,8 +831,9 @@ def place_linked_cxx_sections():
       of its source), the symbol files and config/linked_cxx_symbols.txt: compiled code keeps string literals, jump
       tables and static functions local, and asm still linked elsewhere uses those names. PROVIDE only defines a
       symbol no object defines; the SHA-1 proves the address.
-    This compiler writes no .gnu.linkonce sections (inline copies are weak symbols in .text), so SSX 3's linkonce
-    placement and load order have nothing to do here."""
+    - INPUT() names the units' objects in the order of their code. Inline copies are weak symbols in .text, and the linker
+      keeps the first one it loads for all references; without the line, the INFO sections above would load their units first.
+    This compiler writes no .gnu.linkonce sections, so SSX 3's linkonce placement has nothing to do here."""
     if not LINKED_CXX_UNITS:
         return
     ld = ROOT / LD_PATH
@@ -853,12 +854,14 @@ def place_linked_cxx_sections():
                 else:
                     placed.setdefault(f[0], {})[f[1]] = int(f[2], 16)
     fixed = []
+    loaded = []
     for unit in LINKED_CXX_UNITS:
         u = re.escape(unit)
         m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
         if not m:
             sys.exit(f"config/linked_cxx.txt: {unit} has no .text line in {LD_PATH}")
         indent, obj = m.group(1), m.group(2)
+        loaded.append((text.index(m.group(0)), obj))
         undotted = re.compile(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", re.M)
         for section in sorted(set(undotted.findall(text))):
             if section in dotted.get(unit, ()):
@@ -875,6 +878,7 @@ def place_linked_cxx_sections():
     provides = "".join(f'PROVIDE("{name}" = 0x{addr:08X});\n' for name, addr in sorted(linked_cxx_asm_symbols().items())
                        if name not in assigned)
     provides += "".join(f'"{name}" = 0x{addr:08X};\n' for name, addr in sorted(assigned.items()))
+    provides += "INPUT(\n" + "".join(f"    {obj}\n" for _place, obj in sorted(loaded)) + ")\n"
     text = text.replace("SECTIONS\n{\n", provides + "SECTIONS\n{\n", 1)
     ld.write_text(text, encoding="utf-8")
 

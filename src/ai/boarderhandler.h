@@ -7,7 +7,7 @@
 
 #include "ai/ai.h"
 #include "ai/boardercmd.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicstypes.h"
 #include "math/quat.h"
 #include "object/rigidbody.h"
 

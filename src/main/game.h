@@ -9,7 +9,7 @@
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 #include "object/broadphasebox.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicstypes.h"
 #include "replay/recordheader.h"
 #include "util/menu.h"
 
