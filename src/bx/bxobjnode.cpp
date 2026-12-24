@@ -1,20 +1,13 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-// The order is retail's: its .rodata has the type names of these headers' classes, the last declared first.
-#include "gamedelete.h"
-#include "gamevecdelete.h"
 #include "bx/bxobjnode.h"
 #include "realmem.h"
-#include "bx/appman.h"
-#include "_Unknown/tu_00201B50.h"
-#include "ai/aistatehandler.h"
-#include "object/objunknown346488.h"
-#include "object/railmannode.h"
-#include "main/game.h"
-#include "ai/aimanager.h"
+#include "ai/ai.h"
+#ifdef SKIP_ASM
 #include "_Unknown/tu_00198810.h"
+#endif
 
+#ifdef SKIP_ASM
 // Their definitions: the bucket manager and the sort index counters.
 cBucketMan gBucketMan;
 unsigned int cBxSortObjNode::ObjNodeSortIndex;
@@ -507,10 +500,31 @@ INCLUDE_RODATA("bx/bxobjnode", D_00386698);
 
 INCLUDE_ASM("bx/bxobjnode", __tf10cBxObjNode);
 
-// The compiler writes these two from gamevecdelete.h and gamedelete.h.
 INCLUDE_ASM("bx/bxobjnode", func_0017DF70__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL (as func_001DB970 does).
+void func_0017DF70(void* block)
+{
+    if (isInPool(&gBlockMan, block)) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DFB0__FPv);
+#ifdef SKIP_ASM
+// The same code again.
+void func_0017DFB0(void* block)
+{
+    if (isInPool(&gBlockMan, block)) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", __tf19cBxTypeObjNodeState);
 

@@ -187,4 +187,3 @@ snd/mix/smixer
 _Unknown/tu_002D65F0
 _Unknown/tu_00203E98
 bx/blockman
-bx/bxobjnode
