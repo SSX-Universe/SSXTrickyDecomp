@@ -93,10 +93,12 @@ struct FILE_FILEDEVICE {
 
 extern FILE_FILEDEVICE gFileDevice;
 extern char currentdirectory[];      // the current directory
-extern const char* D_003BB94C; // the disc prefix, "cd:"
+extern const char* hostroot; // the disc prefix, "cd:"
 extern int opcount;         // the next operation's count, 1 to 0xFFFFF
-extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern int (*D_003BB95C)(void* block);                              // and its free
+// Descriptive name: the file library's allocator.
+extern void* (*gFileAlloc)(const char* name, int size, int flags);
+// Descriptive name: what the file library frees its blocks with.
+extern int (*gFileFree)(void* block);
 
 extern "C" {
 int FILESYS_initadr(int handles, int names, int ops, void* buffer);

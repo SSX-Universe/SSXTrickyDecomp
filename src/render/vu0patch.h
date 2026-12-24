@@ -16,9 +16,9 @@ public:
     // cApplication::Init, the only caller, that function drops to 93%.
     void open() { Channel = sceDmaGetChan(0); }
     // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: sends the first VU0 program by DMA.
-    void UploadProgramChainA(); // uploads the VU0 microprogram chain D_0031CAC0
+    void UploadProgramChainA(); // uploads the VU0 microprogram chain gVu0ProgramChainA
     // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: sends the second VU0 program by DMA.
-    void UploadProgramChainB(); // uploads the VU0 microprogram chain D_0031D1D0
+    void UploadProgramChainB(); // uploads the VU0 microprogram chain gVu0ProgramChainB
     // Loads a patch's four matrices into vf1-vf16 and starts the microprogram at VU0 address 0.
     // Descriptive name: SSX 3 (descriptive), render/vu0patch.h: loads the patch's basis matrices into the VU0
     // registers.

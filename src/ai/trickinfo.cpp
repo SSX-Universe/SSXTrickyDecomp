@@ -2,17 +2,20 @@
 #include "ai/trickname.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
+#include "ai/motionstates.h"
 #include "ai/trickinfo.h"
-#include "ai/ai.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "ui/resultsoverlay.h"
+#include "main/memcard.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
 #include "ai/player.h"
 #include "input/input.h"
 #include "render/font.h"
 #include "stdio.h"
 #include "string.h"
-#include "ui/overlayman.h"
-
 #endif
 
 // descriptive name
@@ -263,16 +266,6 @@ INCLUDE_ASM("ai/trickinfo", _GLOBAL_$I$setTrick__10cTrickInfoP6cInputii);
 INCLUDE_ASM("ai/trickinfo", func_00155040__FPvffiff);
 
 INCLUDE_ASM("ai/trickinfo", _$_14cGameTrickInfo);
-
-INCLUDE_RODATA("ai/trickinfo", D_0036FA80);
-
-INCLUDE_RODATA("ai/trickinfo", D_0036FA88);
-
-INCLUDE_RODATA("ai/trickinfo", D_0036FA90);
-
-INCLUDE_RODATA("ai/trickinfo", _vt$14cGameTrickInfo);
-
-INCLUDE_RODATA("ai/trickinfo", _vt$10cTrickInfo);
 
 INCLUDE_ASM("ai/trickinfo", __tf14cGameTrickInfo);
 

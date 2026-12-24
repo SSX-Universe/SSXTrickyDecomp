@@ -90,7 +90,8 @@ public:
     // Descriptive name: Blends the bone matrices of a model and draws it.
     void render(int index);
     void func_00207E50(int index);
-    void func_00208010(int index);
+    // Descriptive name: blends the bones' matrices and draws the most detailed model.
+    void drawFullDetail(int index);
     // Descriptive name: Gives the other parts the bone matrices of the parts they hang on.
     void copyBones();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
@@ -108,7 +109,8 @@ public:
     }
     // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
     int isLoaded() const { return Loaded; }
-    void func_00207198(t4Matrix* matrices, float value);
+    // Descriptive name: gives each part its skeleton and matrices.
+    void setupParts(t4Matrix* matrices, float value);
     // Descriptive name: Allocates this many character models from the first pool.
     void allocModels(int count); // makes that many models
     // Descriptive name: Sets the scale of the skeleton and of every model.

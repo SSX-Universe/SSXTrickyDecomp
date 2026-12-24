@@ -1,6 +1,5 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
-#include "ai/ai.h"
 #include "main/gamedata.h"
 #include "main/riderstats.h"
 
@@ -520,7 +519,7 @@ tStatSources kStatAttributes[4] = {
     { 3, { 6, 12, 15 } },
 };
 int gCheatUnlockAll = 0;
-bool D_003352A4 = false;
+bool gRidersWalk = false;
 bool D_003352A8 = false;
 int gCheatMaxAttrib = 0;
 // Descriptive name: Set by the Mallora cheat.

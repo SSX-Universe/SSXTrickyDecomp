@@ -367,7 +367,7 @@ int cScriptNode::runCommand()
         return 1;
     case 23:
         if (reinterpret_cast<cBoarder*>(Rider)->getViewCamera()) {
-            reinterpret_cast<cBoarder*>(Rider)->getViewCamera()->func_00177758(command->Args[1].Real,
+            reinterpret_cast<cBoarder*>(Rider)->getViewCamera()->startShake(command->Args[1].Real,
                                                                              command->Args[0].Real);
         }
         break;

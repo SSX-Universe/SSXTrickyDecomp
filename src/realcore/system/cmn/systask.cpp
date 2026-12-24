@@ -14,7 +14,8 @@ struct SYNCTASK {
 };
 
 static SYNCTASK systemtasksubs[16]; // the task table (SSX 3's systemtasksubs)
-int D_003BBA3C = 0;          // set once the table is cleared
+// Descriptive name: set once the task table is cleared.
+int gSystemTasksReady = 0;
 int reentry = 0;          // how many SYNCTASK_add calls are in progress (reentry)
 int lastsystemtask = 0;          // the tick of the last SYNCTASK_run (lastsystemtask)
 #endif
@@ -24,7 +25,7 @@ INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 void SYNCTASK_init(void)
 {
     MEM_fill(systemtasksubs, 0, sizeof(systemtasksubs));
-    D_003BBA3C = 1;
+    gSystemTasksReady = 1;
 }
 #endif
 

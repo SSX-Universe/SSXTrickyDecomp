@@ -333,3 +333,17 @@ intersect/bxtree
 intersect/worldinttypes
 sound/icepick/worldtrigger
 render/pictureman
+ai/control/spincontrol
+ai/control/cruisecontrol
+camera/camanimation
+ai/boardercollide
+ai/cmpturn
+ai/boardersound
+ai/airpredictor
+camera/camdata
+ai/trickinfo
+ai/trickdefs
+ai/player
+object/rollermodifier
+main/riderstats
+object/counternode

@@ -12,8 +12,10 @@
 
 #ifdef SKIP_ASM
 // The VU0 microprogram chains.
-extern char D_0031CAC0[];
-extern char D_0031D1D0[];
+// Descriptive name: the DMA chain with VU0's first microprograms.
+extern char gVu0ProgramChainA[];
+// Descriptive name: the DMA chain with VU0's second microprograms.
+extern char gVu0ProgramChainB[];
 #endif
 
 INCLUDE_ASM("render/vu0patch", UploadProgramChainA__17cPatchTessellator);
@@ -22,7 +24,7 @@ void cPatchTessellator::UploadProgramChainA()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
-    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(D_0031CAC0);
+    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(gVu0ProgramChainA);
     *reinterpret_cast<volatile unsigned int*>(0x10008020) = 0;
     *reinterpret_cast<volatile unsigned int*>(0x10008000) = 0x104;
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
@@ -37,7 +39,7 @@ void cPatchTessellator::UploadProgramChainB()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
-    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(D_0031D1D0);
+    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(gVu0ProgramChainB);
     *reinterpret_cast<volatile unsigned int*>(0x10008020) = 0;
     *reinterpret_cast<volatile unsigned int*>(0x10008000) = 0x104;
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
