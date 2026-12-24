@@ -1254,7 +1254,7 @@ void cReplayOverlay::onHide(int arg)
 {
     ManagerLoseState();
     if (!cAppMan::TheAppMan->Unknown730->Unknown40->EndReplay) {
-        restoreViews(cAppMan::TheAppMan->Unknown730);
+        cAppMan::TheAppMan->Unknown730->restoreViews();
     }
     cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->setRider(PreviousRider);
     cAppMan::TheAppMan->Unknown724->MinFlipWait = 1;

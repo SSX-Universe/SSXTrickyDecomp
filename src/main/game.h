@@ -165,13 +165,69 @@ public:
 class cCamControl;
 class cDebugMenu;
 
+class cGame;
+
+// Descriptive name: divides the screen between the views.
+void divideScreen(cGame* game);
+
 class cGame : private cGameState, public cGameModule {
 public:
     cGame();
     virtual ~cGame();
     virtual void Init(); // from the name cGame__Init
     virtual int unknownSlot2();
-    virtual int unknownSlot3();
+    virtual int unknownSlot3() { return Unknown0C; }
+    int func_00181DD8() { return Unknown10; }
+    void func_00181DD0(bool value) { Unknown48 = value; }
+    int func_00181DC8() { return Unknown74; }
+    float func_00181DC0() { return Unknown78; }
+    int func_00181DB8() { return Unknown68; }
+    void func_00181DA8() { Unknown4C = 1; }
+    void func_00181DA0() { Unknown4C = 0; }
+    cFont* func_00181D90() { return cAppMan::TheAppMan->Unknown5C; }
+    cFont* func_00181D80() { return cAppMan::TheAppMan->Unknown60; }
+    int getNumGameView() { return Unknown298; }
+    // Descriptive name: the usual number of views.
+    int getUsualNumViews() { return Unknown294; }
+    // Descriptive name: gives the whole screen to one view.
+    void useOneView();
+    // Descriptive name: goes back to the usual number of views and divides the screen again.
+    void restoreViews();
+    // A view by its index and the view being drawn. Most of retail's uses add the index to the object before the array's
+    // offset, which this gives and Views[index] written in place doesn't; the game's own createViews and resetViews
+    // only match with Views[index].
+    tGameView* func_00181D40(int index) { return &Views[index]; }
+    tGameView* func_00181D28() { return &Views[CurrentView]; }
+    // Descriptive name: the rider of the view being drawn.
+    cBoarder* getViewRider() { return func_00181D28()->Unknown14; }
+    // Descriptive name: the rider of a view.
+    cBoarder* getViewRider(int index) { return func_00181D40(index)->Unknown14; }
+    int getCurrentRenderViewNum() { return CurrentView; }
+    void func_00181CF0(bool value) { Unknown29C = value; }
+    cAIUnknownView* func_00181CE0(int index) { return &func_00181D40(index)->View; }
+    cAIUnknownView* func_00181CC8() { return &func_00181D28()->View; }
+    float func_00181CB0() { return func_00181D28()->View.Unknown54; }
+    float func_00181C98() { return func_00181D28()->View.Unknown58; }
+    void func_00181C80(float value) { func_00181D28()->View.Unknown58 = value; }
+    float func_00181C70(int index) { return func_00181D40(index)->View.Unknown50; }
+    float func_00181C58() { return func_00181D28()->View.Unknown50; }
+    // Descriptive name: the camera of a view.
+    cBxCamera* getViewCamera(int index) { return func_00181D40(index)->Unknown10; }
+    // Descriptive name: the camera of the view being drawn.
+    cBxCamera* getViewCamera() { return func_00181D28()->Unknown10; }
+    t4Matrix* func_00181C20(int index) { return &func_00181D40(index)->View.Matrix; }
+    // Descriptive name: the matrix of the view being drawn.
+    t4Matrix* getViewMatrix() { return &func_00181D28()->View.Matrix; }
+    // Descriptive name: a point through the matrix of a view.
+    t3Vector toView(const t3Vector& point, int index)
+    {
+        t4Vector result = func_00181D40(index)->View.Matrix * t4Vector(point, 1.0f);
+        return reinterpret_cast<t3Vector&>(result);
+    }
+    // Descriptive name: the matrix of a view.
+    t4Matrix* getViewMatrix(int index) { return &func_00181D40(index)->View.Matrix; }
+    // Descriptive name: the camera control of the game.
+    cCamControl* getCamControl() { return CamControl; }
     virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
@@ -210,51 +266,6 @@ public:
     void updateCameras();
     // Descriptive name: the rider with a number.
     cBoarder* getRider(int index);
-    // Descriptive name: the camera control of the game.
-    cCamControl* getCamControl();
-    // Descriptive name: the matrix of a view.
-    t4Matrix* getViewMatrix(int index);
-    // Descriptive name: a point through the matrix of a view.
-    t3Vector toView(const t3Vector& point, int index);
-    // Descriptive name: the matrix of the view being drawn.
-    t4Matrix* getViewMatrix();
-    t4Matrix* func_00181C20(int index);
-    // Descriptive name: the camera of the view being drawn.
-    cBxCamera* getViewCamera();
-    // Descriptive name: the camera of a view.
-    cBxCamera* getViewCamera(int index);
-    float func_00181C58();
-    float func_00181C70(int index);
-    void func_00181C80(float value);
-    float func_00181C98();
-    float func_00181CB0();
-    cAIUnknownView* func_00181CC8();
-    cAIUnknownView* func_00181CE0(int index);
-    void func_00181CF0(bool value);
-    int getCurrentRenderViewNum();
-    // Descriptive name: the rider of a view.
-    cBoarder* getViewRider(int index);
-    // Descriptive name: the rider of the view being drawn.
-    cBoarder* getViewRider();
-    // The view being drawn and a view by its index. Inline is an inference: most of retail's uses add the index to the
-    // object before the array's offset, which this gives and Views[index] written in place doesn't; the game's own
-    // createViews and resetViews only match with Views[index].
-    tGameView* func_00181D28() { return &Views[CurrentView]; }
-    tGameView* func_00181D40(int index) { return &Views[index]; }
-    // Descriptive name: gives the whole screen to one view.
-    void useOneView();
-    // Descriptive name: the usual number of views.
-    int getUsualNumViews();
-    int getNumGameView();
-    cFont* func_00181D80();
-    cFont* func_00181D90();
-    void func_00181DA0();
-    void func_00181DA8();
-    int func_00181DB8();
-    float func_00181DC0();
-    int func_00181DC8();
-    void func_00181DD0(bool value);
-    int func_00181DD8();
 
     /* 0x0C */ bool Unknown0C;
     /* 0x10 */ int Unknown10; // the course's index
