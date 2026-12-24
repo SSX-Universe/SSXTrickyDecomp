@@ -512,7 +512,8 @@ void cFE3DStateOptions::createSoundPage()
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);
-        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
+        cFE3DWList* item = new ("f3wlstArcadeSFX", 0)
+            cFE3DWList(this, menu, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
         setSideItemLook(item);
         entry->EntryAlignment = kAlignTop | kAlignRight;
         entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));

@@ -92,7 +92,8 @@ enum tMemoryOption {
 // Descriptive name: the ID of the entry that leaves a page.
 const unsigned int kOptionDone = 0xABCD1234;
 
-// Descriptive name: a text or picture of the controller page. The flags are ePictureFlags: which part of it stands at the position.
+// Descriptive name: a text or picture of the controller page. The flags are ePictureFlags: which part
+// of it stands at the position.
 struct tFE3DStateOptionsLayout {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;

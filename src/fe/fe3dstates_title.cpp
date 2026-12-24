@@ -133,13 +133,9 @@ INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DStateTitle::onLoseFocus(cFE3DState* other)
 {
-    cFE3DInput** record = cAppMan::TheAppMan->FE3D->Inputs;
-    int n = 1;
-    do {
-        (*record)->CheatsAllowed = 0;
-        n--;
-        record++;
-    } while (n >= 0);
+    for (int i = 0; i < 2; i++) {
+        cAppMan::TheAppMan->FE3D->Inputs[i]->CheatsAllowed = 0;
+    }
     RootGroup->setVisible(false);
     cFE3DState::onLoseFocus(other);
 }
@@ -265,7 +261,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         cFE3DIcon* icon = new ("f3dDVDBkgrnd", 0) cFE3DIcon(this, 0);
         icon->setSize(640.0f, 480.0f, 0.0f, 0.0f);
         icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
-        icon->setTexture(0x2F);
+        icon->setTexture(kFEPicture_DVDBackground);
         icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         tARGB colour(0.0f, 1.0f, 1.0f, 1.0f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
@@ -294,7 +290,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     {
         cFE3DIcon* icon = new ("f3DVDssxlogo", 0) cFE3DIcon(this, 0);
         icon->DrawLayer = 3;
-        icon->setTexture(0x30);
+        icon->setTexture(kFEPicture_DVDLogo);
         icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         icon->setSize(145.0f, 85.0f, 0.0f, 0.0f);
         icon->setPosition(15.0f, 10.0f, 0.0f, 1.0f);
@@ -391,7 +387,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         addWidgetToEnd(list);
     }
     MenuPicture = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
-    MenuPicture->setTexture(0x76);
+    MenuPicture->setTexture(kFEPicture_DVDElise);
     MenuPicture->DrawLayer = 2;
     MenuPicture->setSize(262.0f, 224.0f, 0.0f, 0.0f);
     MenuPicture->setPosition(355.0f, 124.0f, 0.0f, 1.0f);
@@ -405,7 +401,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     MenuPicture->setVisible(false);
     addWidgetToEnd(MenuPicture);
     RiderPicture = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
-    RiderPicture->setTexture(0x76);
+    RiderPicture->setTexture(kFEPicture_DVDElise);
     RiderPicture->DrawLayer = 2;
     RiderPicture->setSize(297.0f, 283.0f, 0.0f, 0.0f);
     RiderPicture->setPosition(349.0f, 133.0f, 0.0f, 1.0f);
@@ -605,7 +601,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     }
     tARGB colour(1.0f, 0.0f, 0.0f, 0.0f);
     t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
-    int previous = -1;
+    int afterHeading = -1; // -1 for the first line
     for (int i = first; i <= last; i++) {
         const unsigned short* text = LOCALE_getstr(getTextTable(), i);
         cFE3DWSingleLineText* line;
@@ -615,24 +611,24 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
             line = new ("f3DVDtxt", 0)
                 cFE3DWBufferedSingleLineText(this, list, cAppMan::TheAppMan->TitleFont);
             line->setUnicodeString(text + 1);
-            if (previous == 0) {
+            if (afterHeading == 0) {
                 position.Vector.Y += 25.0f;
-            } else if (previous == 1) {
+            } else if (afterHeading == 1) {
                 position.Vector.Y += 20.0f;
             }
-            previous = 1;
+            afterHeading = 1;
             colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
             scale = 0.6f;
             shadow = true;
         } else {
             line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->MenuFont);
             line->setUnicodeStringByID(i);
-            if (previous == 1) {
+            if (afterHeading == 1) {
                 position.Vector.Y += 20.0f;
-            } else if (previous == 0) {
+            } else if (afterHeading == 0) {
                 position.Vector.Y += 15.0f;
             }
-            previous = 0;
+            afterHeading = 0;
             colour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
             scale = 0.7f;
             shadow = false;
@@ -1221,43 +1217,43 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         switch (next->ID) {
         case RIDER_EDDIE:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceEddie);
-            NextRiderPicture = 0x71;
+            NextRiderPicture = kFEPicture_DVDEddie;
             break;
         case RIDER_LUTHER:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceLuther);
-            NextRiderPicture = 0x72;
+            NextRiderPicture = kFEPicture_DVDLuther;
             break;
         case RIDER_MAC:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMac);
-            NextRiderPicture = 0x73;
+            NextRiderPicture = kFEPicture_DVDMac;
             break;
         case RIDER_MOBY:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMoby);
-            NextRiderPicture = 0x74;
+            NextRiderPicture = kFEPicture_DVDMoby;
             break;
         case RIDER_ZOE:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceZoe);
-            NextRiderPicture = 0x75;
+            NextRiderPicture = kFEPicture_DVDZoe;
             break;
         case RIDER_ELISE:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceElise);
-            NextRiderPicture = 0x76;
+            NextRiderPicture = kFEPicture_DVDElise;
             break;
         case RIDER_PSYMON:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoicePsymon);
-            NextRiderPicture = 0x77;
+            NextRiderPicture = kFEPicture_DVDPsymon;
             break;
         case RIDER_SEEIAH:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceSeeiah);
-            NextRiderPicture = 0x78;
+            NextRiderPicture = kFEPicture_DVDSeeiah;
             break;
         case RIDER_BRODI:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceBrodi);
-            NextRiderPicture = 0x79;
+            NextRiderPicture = kFEPicture_DVDBrodi;
             break;
         case RIDER_MARISOL:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMarisol);
-            NextRiderPicture = 0x7a;
+            NextRiderPicture = kFEPicture_DVDMarisol;
             break;
         }
         reverseTween(RiderPicture);
@@ -1278,39 +1274,39 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         switch (next->ID) {
         case kDVDEntry_Characters:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDCharacters);
-            NextMenuPicture = 0x6b;
+            NextMenuPicture = kFEPicture_DVDCharacters;
             break;
         case kDVDEntry_Jukebox:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDJukebox);
-            NextMenuPicture = 0x6f;
+            NextMenuPicture = kFEPicture_DVDJukebox;
             break;
         case kDVDEntry_SSX:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDSSX);
-            NextMenuPicture = 0x68;
+            NextMenuPicture = kFEPicture_DVDSSX;
             break;
         case kDVDEntry_Audio:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDAudio);
-            NextMenuPicture = 0x6e;
+            NextMenuPicture = kFEPicture_DVDAudio;
             break;
         case kDVDEntry_Music:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDMusic);
-            NextMenuPicture = 0x6d;
+            NextMenuPicture = kFEPicture_DVDMusic;
             break;
         case kDVDEntry_Tricks:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTricks);
-            NextMenuPicture = 0x6a;
+            NextMenuPicture = kFEPicture_DVDTricks;
             break;
         case kDVDEntry_Voices:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDVoices);
-            NextMenuPicture = 0x6c;
+            NextMenuPicture = kFEPicture_DVDVoices;
             break;
         case kDVDEntry_Tracks:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTracks);
-            NextMenuPicture = 0x69;
+            NextMenuPicture = kFEPicture_DVDTracks;
             break;
         case kDVDEntry_Demos:
             cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDDemos);
-            NextMenuPicture = 0x70;
+            NextMenuPicture = kFEPicture_DVDDemos;
             break;
         }
         MenuPicture->setActive(1);
@@ -2288,13 +2284,13 @@ void cFE3DStateUserName::onCreateScreen()
     Letters->setSound(2, 13);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
-        icon->setSize(getOverlay(0x2A)->ScaleX * 1.1f, getOverlay(0x2A)->ScaleY * 1.1f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f, getOverlay(kFEPicture_LetterCursor)->ScaleY * 1.1f, 0.0f, 0.0f);
         tARGB colour(0.88f, 0.1f, 0.1f, 0.1f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
         colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
         icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(colour), 30, kTweenRepeat_BackAndForth);
         icon->setActive(1);
-        icon->setTexture(0x2A);
+        icon->setTexture(kFEPicture_LetterCursor);
         icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
         icon->DrawLayer = -1;
         Letters->setCursor(icon);
@@ -2318,17 +2314,17 @@ void cFE3DStateUserName::onCreateScreen()
         icon->DrawLayer = 1;
         group->addToEnd(icon);
         icon = new ("f3nameback2", 0) cFE3DIcon(this, group);
-        icon->setTexture(0x2C);
+        icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_FROM_RIGHT);
         icon->setPosition(197.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
         group->addToEnd(icon);
         icon = new ("f3nameback3", 0) cFE3DIcon(this, group);
-        icon->setTexture(0x2C);
+        icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_MIRRORED);
         icon->setPosition(442.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
@@ -2595,7 +2591,6 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029E890);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E8E0);
 
-// The unit's .data, at the end of the file (doc/data_sections.md).
 
 float kDVDSongTextScale = 0.8f;
 float kDVDRiderTextScale = 0.9f;
