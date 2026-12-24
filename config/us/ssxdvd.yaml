@@ -780,7 +780,7 @@ segments:
       - [0x293fb8, .rodata, render/ps2bezierman]
       - [0x294170, .rodata, render/ps2graphicsman]
       - [0x294ea0, .rodata, _Unknown/tu_001EA408]
-      - [0x295010, .rodata, ui/replayoverlay]
+      - [0x294fd0, .rodata, ui/replayoverlay]
       - [0x295b88, .rodata, _Unknown/tu_001F8C98]
       - [0x29b6f8, .rodata, object/splinepathnode]
       - [0x29bed8, .rodata, _Unknown/tu_001FF6F0]
