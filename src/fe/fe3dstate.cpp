@@ -13,7 +13,7 @@
 #endif
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "render/pictureman.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_0026CDC8.h"
 #include "_Unknown/tu_002B51D8.h"

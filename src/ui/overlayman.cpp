@@ -7,7 +7,7 @@
 #include <string.h>
 // In the order of the type names at the end of retail's .rodata, which is the reverse of the classes' declarations:
 // the application, the memory card, the overlays, the riders, the camera, the sound, the lessons and the front end.
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"
 #include "main/memcard.h"
@@ -28,7 +28,7 @@
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "render/pictureman.h"
 #include "ui/overlayman_callees.h"
 #include "math/eamath.h"
 #include "render/font.h"

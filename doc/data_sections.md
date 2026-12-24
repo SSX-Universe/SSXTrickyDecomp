@@ -86,7 +86,7 @@ come first in its `.rodata`, in the tables' order, before the functions' constan
 defined above the functions with string literals (`{ "Eddie", "Eddi", ... }`), so such a table owns its strings too and
 needs no `INCLUDE_RODATA`. The static initialiser keeps its name if the table is `static`; asm functions of the same
 unit still reach it by its `D_` label. A table that another unit reads must stay global, so it can only go in a unit
-without a static initialiser. Examples: `tu_001F8C98`, `ai/ridermetrix` (static), `main/riderstats`, `tu_002010C8` (global).
+without a static initialiser. Examples: `render/pictureman`, `ai/ridermetrix` (static), `main/riderstats`, `animation/bdrload` (global).
 
 `tools/undefined_data.py --data` (SSX 3's) lists the variables the C++ uses but nothing defines yet. SSX 3's
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
@@ -98,7 +98,7 @@ Things the second round (2026-12-24) added to the steps:
   inside `SKIP_ASM` moves out of it.
 - **A variable that the C++ build already defines above the functions** keeps that definition (the static
   initialiser may be named after it), and the definition at the end is inside `#ifndef SKIP_ASM`
-  (`main/memcard`, `_Unknown/tu_001722E8`).
+  (`main/memcard`, `camera/camlook`).
 - **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
@@ -236,9 +236,9 @@ The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x
 - Many files start with 16 zero bytes in front of "CircFIFOBuff" (camera/camcontrol's are 0x3837F0), from a header that isn't known.
   They are plain `rodata` rows.
 - 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
-  0x335718, and five units can own it by its place (camera/camcontrol to `_Unknown/tu_001791B8`).
+  0x335718, and five units can own it by its place (camera/camcontrol to `camera/camempty3`).
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
-tu_0019E7A0 (the start of ui/hudoverlay now). tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
+tu_0019E7A0 (the start of ui/hudoverlay now). video/videostreamman is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
 moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.

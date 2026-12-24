@@ -14,7 +14,7 @@
 #include "input/padcache.h"
 #include "math/vector.h"
 #include "ui/overlayman_callees.h"
-#include "_Unknown/tu_00196128.h"
+#include "ui/textblock.h"
 #include "render/bxps2tex.h"
 #include "ai/trickinfo.h"
 

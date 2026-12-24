@@ -579,3 +579,47 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |
 | `tu_0015ADA8` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
 | `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
+| `tu_00170470` | `src/camera/campath` | descriptive | CamPath |
+| `tu_001714C0` | `src/camera/camregion` | descriptive | CamRegion |
+| `tu_001720C0` | `src/camera/camscene` | descriptive | CamScene |
+| `tu_001722E8` | `src/camera/camlook` | descriptive | tCamLook |
+| `tu_001731F8` | `src/camera/bxcamera` | descriptive | cBxCamera |
+| `unk_001790B0` | `src/camera/camstub` | descriptive | one empty function in front of the camera files without code; perhaps part of camera/camempty1 |
+| `tu_001790B8` | `src/camera/camempty1` | descriptive | a camera file without code: only the static initialiser of a header's colours is left |
+| `tu_00179138` | `src/camera/camempty2` | descriptive | as camera/camempty1 |
+| `tu_001791B8` | `src/camera/camempty3` | descriptive | as camera/camempty1 |
+| `tu_0017AD10` | `src/input/ps2pad` | real | SSX 3 input/ps2pad, whose cPS2PadDevice is this cPS2Device: the same libpad code, behind input/padcache as here |
+| `tu_0017B748` | `src/main/application` | descriptive | cApplication |
+| `tu_0017CC48` | `src/util/bxustr` | real | SSX 3 util/bxustr: the 16-bit string functions, usprintf and strtolower |
+| `tu_001820B0` | `src/main/main` | descriptive | main alone; SSX 3 has it in its bx/ps2main, here bx/ps2main is a file of its own |
+| `tu_001845A0` | `src/main/startscreensingle` | descriptive | cStartScreenSingle |
+| `tu_00186268` | `src/util/modelnamelist` | descriptive | cModelNameList |
+| `tu_001864F8` | `src/video/videomodule` | descriptive | cVideoModule |
+| `tu_00186BB0` | `src/util/debugmenu` | descriptive | cDebugMenu and the menus it opens |
+| `tu_00196128` | `src/ui/textblock` | descriptive | cTextBlock |
+| `tu_00196990` | `src/path/eventpath` | descriptive | cEventPath |
+| `tu_00196B18` | `src/path/pathempty1` | descriptive | a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left |
+| `tu_00196BE8` | `src/path/pathempty2` | descriptive | as path/pathempty1 |
+| `tu_00196C50` | `src/path/pathempty3` | descriptive | as path/pathempty1 |
+| `tu_00196CB8` | `src/path/pathempty4` | descriptive | as path/pathempty1 |
+| `tu_00196D88` | `src/path/pathempty5` | descriptive | as path/pathempty1 |
+| `tu_00196E58` | `src/path/pathempty6` | descriptive | as path/pathempty1 |
+| `tu_00198810` | `src/object/animobject` | real | SSX 3 object/animobject; cAnimObjectNode |
+| `tu_0019B0D0` | `src/render/2drender` | real | SSX 3 render/2drender: c2DRender has the same drawing functions |
+| `tu_0019C788` | `src/render/fontload` | descriptive | constructs, loads and frees a cFont; perhaps part of render/font |
+| `tu_001C08A8` | `src/render/bxps2intc` | real | SSX 3 render/bxps2intc: saveRegisters, restoreRegisters and vif1IntcHandler, behind render/bxps2ds as here |
+| `tu_001C7E90` | `src/render/bxshadow` | real | SSX 3 render/bxshadow; cPlayerShadow |
+| `tu_001CAEF8` | `src/visualfx/fxloader` | real | SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader |
+| `tu_001D50B0` | `src/render/particle` | real | SSX 3 render/particle; tParticleEmitter |
+| `tu_001D9BA8` | `src/render/recordempty` | descriptive | a file without code: only the static initialiser of a header's tOverlayRecord is left |
+| `tu_001EA408` | `src/visualfx/ps2lensfx` | real | SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here |
+| `tu_001F08D0` | `src/render/valuetimeline` | descriptive | cValueTimeline and the class built on it |
+| `tu_001F1520` | `src/render/picturecoords` | descriptive | sets the places of cPictureMan's pictures in their textures |
+| `tu_001F8C98` | `src/render/pictureman` | descriptive | cPictureMan |
+| `tu_001FB4E0` | `src/render/ps2screentint` | real | SSX 3 render/ps2screentint: the six Swizzle functions of cPS2TexMan |
+| `tu_001FECC8` | `src/visualfx/transitionman` | real | SSX 3 visualfx/transitionman; cTransitionMan |
+| `tu_001FF6F0` | `src/video/videostreamman` | descriptive | cVideoStreamMan and cVideoStream |
+| `tu_002010C8` | `src/animation/bdrload` | descriptive | cBdrLoad and cAsyncBdrLoad |
+| `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
+| `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
+| `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
