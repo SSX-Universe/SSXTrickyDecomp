@@ -80,11 +80,7 @@ public:
         Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
     }
     int func_002B4CD8() { return Unknown12C.Text[0] == 0; }
-    void func_002B4CC8(float value)
-    {
-        cUnknown195FF0& text = Unknown12C;
-        text.setScale(value, text.Unknown14);
-    }
+    void func_002B4CC8(float value) { Unknown12C.setScale(value, Unknown12C.getLineHeight()); }
     void func_002B4CC0(float value) { Unknown12C.setLineHeight(value); }
     // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
     virtual int isText() { return 1; }
