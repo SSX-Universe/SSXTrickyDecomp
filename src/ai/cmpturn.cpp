@@ -165,8 +165,8 @@ void cComputer::attackTargetCruise(tComputerInput* input)
     } else {
         t4Vector dir = !static_cast<t4Vector&>(target->Velocity);
         t4Vector aim = static_cast<t4Vector&>(target->Position) + 300.0f * dir;
-        if (EA::Math::fAbs(angle) < 0.87266463f) {
-            if (EA::Math::fAbs(angle) < 0.2617994f) {
+        if (EA::Math::fAbs(angle) < deg2rad(50.0f)) {
+            if (EA::Math::fAbs(angle) < deg2rad(15.0f)) {
                 setupRecklessCrouch(input);
             } else {
                 setupCrouch(input);
