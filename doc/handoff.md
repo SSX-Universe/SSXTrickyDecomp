@@ -71,7 +71,8 @@ Run everything from the repo root, in WSL:
    - It runs `tools/check_jumptables.py` and `tools/check_data.py`, which fail when a matching function has a wrong `case`
      label or a wrong value in its own data. objdiff shows neither.
    - It runs `tools/check_addresses.py`, which fails when a matching function uses another address than retail: the wrong
-     global, field or callee.
+     global, field or callee, or its own data isn't what or where retail has it. The only exceptions are the rows of
+     `doc/evidence/addresses_known.tsv`, each with its reason; a row that no longer occurs fails too.
    - It links the executable, which must be byte-identical.
    - It prints PASS or FAIL. A FAIL must be fixed before committing.
    - If it lists "renamed, moved or gone" names, check that each one still matches under its new name.

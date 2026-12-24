@@ -11,16 +11,19 @@ instruction of obj/current and compares the result with the word in the retail e
 
 Run after `python3 configure.py -c --objects && ninja`. Exits non-zero if
   - an instruction gives another address than retail's, or
-  - one of the unit's own variables is at two addresses in retail.
-Listed and counted:
+  - one of the unit's own variables is at two addresses in retail, or
+  - a matching function has any of the findings below and doc/evidence/addresses_known.tsv has no row for it, or
+  - a row of that list no longer occurs. A row is the unit, the function, the address (of the instruction; for layout, retail's
+    of the variable), the kind of finding (word, unresolved, content, layout) and the reason, which somebody has checked.
+The findings below, and the partials, which are only listed:
   - an instruction without a relocation that isn't retail's word;
   - not resolved: a symbol without an address in config/us/*symbol_addrs.txt or in its name (D_, func_, jtbl_XXXXXXXX), or a
     relocation this doesn't know. A type_info object (__ti<class>) has the address that retail's type-info functions give it;
   - the unit's own data (strings, constants, tables, statics) has no address of its own, so what is there is compared with what
-    is at the address retail uses: the bytes a load reads, a whole string, at least one word. A difference is only listed,
-    because the base of an array can point before it. check_data.py, check_strings.py and check_jumptables.py compare whole
-    objects, and decide;
-  - .bss that is laid out differently: it has no content to compare, only the distances between its variables.
+    is at the address retail uses: the bytes a load reads, a whole string, at least one word. The base of an array can point
+    before it: that would be a reason for a row. check_data.py, check_strings.py and check_jumptables.py compare whole objects;
+  - the unit's own variables (.data, .sdata, .bss) that are laid out differently: .bss has no content to compare, and a zero is
+    found in many places, but the distances between the variables are retail's. Listed are those that don't fit most others.
   - partials: the addresses that differ in the instructions that are the same otherwise, by the offset in our code.
 """
 import json, os, re, struct, sys
@@ -33,11 +36,14 @@ import type_info
 from check_jumptables import Object, signed
 from check_strings import ELF, FILE_DELTA, GP, ROOT
 
+SHT_MIPS_REGINFO = 0x70000006
 R_26, R_HI16, R_LO16, R_GPREL16, R_LITERAL = 4, 5, 6, 7, 8
 NAMES = {R_26: "call", R_HI16: "%hi", R_LO16: "%lo", R_GPREL16: "%gp_rel", R_LITERAL: "%gp_rel"}
 PLACEHOLDER = re.compile(r"(?:(?:D|jtbl|lit)_|func_(?=[0-9A-F]{8}(?:__|$)))([0-9A-F]{8})(?:__\w*)?$")
 ADDRESS_FILES = ("config/us/symbol_addrs.txt", "config/us/eac_symbol_addrs.txt", "config/us/sdk_symbol_addrs.txt",
                  "config/undefined_syms_auto.txt", "config/undefined_funcs_auto.txt")
+KNOWN = os.path.join("doc", "evidence", "addresses_known.tsv")
+KINDS = ("word", "unresolved", "content", "layout")         # the findings that a row of KNOWN can explain
 _addresses = {}
 _type_objects = {}
 _retail_types = []
@@ -83,6 +89,7 @@ class Code:
                           if kind == 2 and size and 0 < s < 0xFF00]
         self.places = {}                    # (section, offset) -> (type, symbol index, addend)
         self.high_of = {}                   # (section, offset) of a %lo -> offset of its %hi
+        self.low_of = {}                    # (section, offset) of a %hi -> offset of a %lo of the same address
         for _, kind, _, _, off, size, _, target, _, _ in obj.headers:
             if kind == 9 and obj.headers[target][2] & 4:            # SHT_REL of an executable section
                 self._read(target, off, size)
@@ -91,6 +98,7 @@ class Code:
 
     def _read(self, target, off, size):
         waiting, high = defaultdict(list), {}
+        gp = next((struct.unpack_from("<I", self.obj.data, h[4] + 20)[0] for h in self.obj.headers if h[1] == SHT_MIPS_REGINFO), 0)
         for p in range(off, off + size, 8):
             offset, info = struct.unpack_from("<II", self.obj.data, p)
             kind, symbol = info & 0xFF, info >> 8
@@ -106,8 +114,9 @@ class Code:
                 self.places[target, offset] = kind, symbol, high.get(symbol, 0) + low
             elif kind == R_26:
                 self.places[target, offset] = kind, symbol, (word & 0x3FFFFFF) << 2
-            else:
-                self.places[target, offset] = kind, symbol, signed(word & 0xFFFF)
+            else:                                                   # to a section: the assembler took off its own $gp
+                local = kind in (R_GPREL16, R_LITERAL) and self.obj.symbols[symbol][3] == 3
+                self.places[target, offset] = kind, symbol, signed(word & 0xFFFF) + (gp if local else 0)
 
     def _pair_halves(self, section, start, size):
         """Give each %lo of a function its %hi. All of a unit's own data has one symbol, so a function that takes the addresses of
@@ -115,6 +124,7 @@ class Code:
         %hi's relocation before a %lo of its address, so _read knows a %hi's whole address). If there is none, because the code
         adds a field's offset to the %hi of another, it's the one the base register got last, or else the last one before."""
         highs = [i for i in range(start, start + size, 4) if self.places.get((section, i), (None,))[0] == R_HI16]
+        whole = {i: self.places[section, i] for i in highs}
         holds = {}                                  # register -> offset of the last `lui` with a %hi into it
         for offset in range(start, start + size, 4):
             kind, symbol, _ = self.places.get((section, offset), (None, None, None))
@@ -131,6 +141,15 @@ class Code:
                 place = held if held in same else ([i for i in same if i < offset] or same)[-1]
                 self.high_of[section, offset] = place
                 self.places[section, offset] = kind, symbol, ((self.obj.word(section, place) & 0xFFFF) << 16) + low
+        lows = {}                                   # a %hi can be there twice, and then only one of them is a %lo's
+        for offset in range(start, start + size, 4):
+            kind, symbol, addend = self.places.get((section, offset), (None, None, None))
+            if kind == R_LO16:
+                lows.setdefault((symbol, addend), []).append(offset)
+        for i, (_, symbol, addend) in whole.items():
+            same = lows.get((symbol, addend), [])
+            if same:
+                self.low_of[section, i] = next((o for o in same if self.high_of.get((section, o)) == i), same[0])
 
     def resolve(self, symbol, addend):
         """(address or None, text, (section, offset) when it is the unit's own unnamed data)"""
@@ -215,7 +234,15 @@ def check_function(code, place, base, retail, rows=None):
         address, text, own = code.resolve(symbol, addend)
         goal = retail_address(kind, theirs, high)
         if own:
-            found.append(("own", offset, text, (own, goal, kind)))
+            user = offset                                           # the instruction that uses the data
+            if kind == R_HI16:                                      # half an address: with the other half of the same one
+                low = code.low_of.get((section, start + offset), -1) - start
+                if theirs_at.get(low) is None:
+                    found.append(("unresolved", offset, f"%hi {text} without a %lo of the same address", None))
+                    continue
+                goal, user = retail_address(R_LO16, struct.unpack_from("<I", retail, base + theirs_at[low] - FILE_DELTA)[0],
+                                            theirs & 0xFFFF), low
+            found.append(("own", offset, text, (own, goal, user)))
         elif address is None:
             found.append(("unresolved", offset, f"{NAMES[kind]} {text}, retail 0x{goal:08X}", None))
         elif kind == R_26 and text.startswith("__tf") and retail_types().functions.get(goal) == text[4:]:
@@ -258,7 +285,8 @@ def same_content(code, place, there, word, retail):
 
 
 def check_unit(unit, retail, lists):
-    """Adds one unit's findings to lists; returns its numbers of (matching functions, relocations, references to own data)"""
+    """Adds one unit's findings to lists, as (title, [(text, function, address)]) by their kind; returns its numbers of (matching
+    functions, relocations, references to own data)"""
     obj = Object(unit["base_path"])
     places = {n: (s, v, size) for n, v, size, kind, s in obj.symbols if kind == 2 and size and 0 < s < 0xFF00}
     if not places:
@@ -276,47 +304,76 @@ def check_unit(unit, retail, lists):
         if not (match_rules.compare(left, r)[0] or proved.get(name) == []):
             base = named_address(name)
             found = check_function(code, places[name], base, retail, paired_rows(left, r)) if base else []
-            lines = [f"+0x{offset:X}: {text}" for kind, offset, text, _ in found if kind == "wrong"]
+            lines = [(f"+0x{offset:X}: {text}", name, None) for kind, offset, text, _ in found if kind == "wrong"]
             if lines:
                 lists["partial"].append((f"{unit['name']}: {name}", lines))
             continue
         functions += 1
         where, base = f"{unit['name']}: {name}", named_address(name)
         if base is None:
-            lists["unresolved"].append((where, ["the function's own address isn't known"]))
+            lists["unresolved"].append((where, [("the function's own address isn't known", name, None)]))
             continue
         section, start, size = places[name]
         references += sum((section, start + i) in code.places for i in range(0, size, 4))
         lines = defaultdict(list)
         for kind, offset, text, detail in check_function(code, places[name], base, retail):
             if kind == "own":
-                place, there, half = detail
+                place, there, user = detail
                 own += 1
-                if half == R_HI16:                  # half an address: its %lo has the whole one
-                    continue
                 met[place].add((there, name))
-                same = same_content(code, place, there, obj.word(section, start + offset), retail)
+                same = same_content(code, place, there, obj.word(section, start + user), retail)
                 if same:
                     continue
                 kind = "unresolved" if same is None else "content"
                 text += f", retail 0x{there:08X}" + (" (can't be read)" if same is None else "")
-            lines[kind].append(f"0x{base + offset:08X} (+0x{offset:X}): {text}")
+            lines[kind].append((f"0x{base + offset:08X} (+0x{offset:X}): {text}", name, base + offset))
         for kind, found in lines.items():
             lists[kind].append((where, found))
 
-    distances = defaultdict(lambda: defaultdict(set))
+    distances = defaultdict(lambda: defaultdict(list))
     for (section, offset), seen in sorted(met.items()):
         kind, flags = obj.headers[section][1:3]
-        shown = [f"0x{address:08X} in {name}" for address, name in sorted(seen)]
         if len({address for address, _ in seen}) > 1:           # retail can have the same constant twice, not a variable
             where = f"{unit['name']}: own data, section {section}+0x{offset:X}"
-            lists["twice" if flags & 1 else "content"].append((where, shown))
-        elif kind == 8:
-            distances[section][min(seen)[0] - offset].add(f"+0x{offset:X} is {shown[0]}")
+            lists["twice" if flags & 1 else "content"].append(
+                (where, [(f"0x{address:08X} in {name}", name, address) for address, name in sorted(seen)]))
+        elif flags & 1:
+            distances[section][min(seen)[0] - offset].append((offset, sorted(seen)))
     for section, found in distances.items():
-        if len(found) > 1:
-            lists["layout"].append((f"{unit['name']}: section {section}", sorted(set().union(*found.values()))))
+        most = max(map(len, found.values()))
+        usual = [distance for distance, variables in found.items() if len(variables) == most]
+        lines = []
+        for distance, variables in found.items():
+            if len(found) > 1 and usual != [distance]:
+                place = "" if len(usual) > 1 else ", 0x{:08X} by the distance of most others"
+                lines += [(f"+0x{offset:X} is 0x{address:08X} in {name}" + place.format(usual[0] + offset), name, address)
+                          for offset, seen in variables for address, name in seen]
+        if lines:
+            lists["layout"].append((f"{unit['name']}: section {section}", lines))
     return functions, references, own
+
+
+def read_known():
+    """({(unit, function, address or None, kind)}, [what is wrong with the list]) from KNOWN"""
+    rows, bad = set(), []
+    for number, line in enumerate(open(KNOWN, encoding="utf-8").read().splitlines()[1:], 2):
+        cells = [c.strip() for c in line.split("\t")]
+        if len(cells) != 5 or not all(cells) or cells[3] not in KINDS or not re.fullmatch(r"-|0x[0-9A-Fa-f]{8}", cells[2]):
+            bad.append(f"{KNOWN}:{number}: a row is unit, function, address (0x%08X, or -), one of {'/'.join(KINDS)}, reason")
+            continue
+        row = cells[0], cells[1], None if cells[2] == "-" else int(cells[2], 16), cells[3]
+        if row in rows:
+            bad.append(f"{KNOWN}:{number}: twice in the list")
+        rows.add(row)
+    return rows, bad
+
+
+def split_known(lists, known):
+    """({(unit, function, address, kind)} of the findings that the list explains, the same of those that fail)"""
+    found = {(where.split(": ")[0], name, address, kind) for kind, entries in lists.items() if kind != "partial"
+             for where, lines in entries for _, name, address in lines}
+    explained = {f for f in found if f in known and f[3] in KINDS}
+    return explained, found - explained
 
 
 def main():
@@ -324,7 +381,8 @@ def main():
     args = sys.argv[1:]
     if any(a.startswith("-") for a in args):
         sys.exit(__doc__)
-    units = {u["name"]: u for u in match_rules.buildable(json.load(open("objdiff.json"))["units"]) if "base_path" in u}
+    every = json.load(open("objdiff.json"))["units"]
+    units = {u["name"]: u for u in match_rules.buildable(every) if "base_path" in u}
     if set(args) - set(units):
         sys.exit("no such unit: " + ", ".join(sorted(set(args) - set(units))))
     chosen = [units[name] for name in args or units]
@@ -336,22 +394,33 @@ def main():
     titles = {"wrong": "WRONG ADDRESS in matching functions:", "twice": "WRONG: one variable of ours, two addresses in retail:",
               "partial": "Different addresses in partials (their rows may be paired wrongly):",
               "word": "Other differences from retail's words:", "unresolved": "Not resolved:",
-              "content": "Own data that isn't what retail has there (check by hand):",
-              "layout": "Own .bss that is laid out differently (check by hand):"}
+              "content": "Own data that isn't what retail has there:",
+              "layout": "Own variables that are laid out differently:"}
     lists = {kind: [] for kind in titles}
     functions, references, own = (sum(n) for n in zip((0, 0, 0), *(check_unit(u, retail, lists) for u in chosen)))
+    known, bad = read_known()
+    explained, failing = split_known(lists, known)
     for kind, title in titles.items():
         if lists[kind]:
             print(title)
         for where, lines in lists[kind]:
-            print("\n".join([f"  {where}"] + [f"    {line}" for line in lines]))
+            print(f"  {where}")
+            for text, name, address in lines:
+                print(f"    {text}" + (" (known)" if (where.split(": ")[0], name, address, kind) in explained else ""))
+    skipped = {u["name"] for u in every} - set(units)           # not built here (no SN compiler)
+    gone = [k for k in known - explained if (k[0] in args if args else k[0] not in skipped)]
+    for unit, name, address, kind in sorted(gone, key=str):
+        bad.append(f"no longer occurs, take it out of {KNOWN}: {unit} {name} {f'0x{address:08X}' if address else '-'} {kind}")
+    for line in bad:
+        print(line)
     count = {kind: sum(len(lines) for _, lines in found) for kind, found in lists.items()}
     print(f"{functions} matching functions, {references} relocated instructions, {own} of them to the units' own data")
     print(f"{count['wrong']} wrong address(es) in {len(lists['wrong'])} function(s), {len(lists['twice'])} variable(s) at two "
           f"addresses; {count['unresolved']} not resolved, {count['word']} other different word(s)")
-    print(f"check by hand: {count['content']} own data, {len(lists['layout'])} .bss section(s), {count['partial']} address(es) in "
-          f"{len(lists['partial'])} partial(s)")
-    return 1 if lists["wrong"] or lists["twice"] else 0
+    print(f"{count['content']} different own data, {count['layout']} own variable(s) elsewhere; {count['partial']} address(es) in "
+          f"{len(lists['partial'])} partial(s), only listed")
+    print(f"{len(failing)} finding(s) fail, {len(explained)} known with a reason, {len(bad)} problem(s) with the list")
+    return 1 if failing or bad else 0
 
 
 if __name__ == "__main__":

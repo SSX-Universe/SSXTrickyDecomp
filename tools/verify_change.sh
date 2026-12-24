@@ -12,7 +12,8 @@
 # 3. checks that every function the compiled objects call exists (tools/check_callees.py), while they are complete,
 #    and that no function that matches has a wrong switch jump table (tools/check_jumptables.py) or a wrong value in its own
 #    data (tools/check_data.py): objdiff doesn't compare those. Differences in partials are only listed. Every
-#    address in a function that matches must be retail's (tools/check_addresses.py). Every vtable
+#    address in a function that matches must be retail's (tools/check_addresses.py), but for the findings explained in
+#    doc/evidence/addresses_known.tsv, whose rows must all still occur. Every vtable
 #    must be retail's, slot by slot, but for the slots in doc/evidence/vtables_known.tsv, a list that can only shrink
 #    (tools/check_vtables.py), and a function with inline asm needs its row of evidence (tools/check_asm_rows.py);
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
