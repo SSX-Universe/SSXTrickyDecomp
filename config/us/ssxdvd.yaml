@@ -146,7 +146,7 @@ segments:
       - [0x51670, cpp, object/broadphasebox]  # descriptive
       - [0x51a70, cpp, ai/player]
       - [0x547d0, cpp, object/rollermodifier]
-      - [0x55578, cpp, ai/trickdefs]  # descriptive
+      - [0x55580, cpp, ai/trickdefs]  # descriptive
       - [0x55688, cpp, ai/trickinfo]  # descriptive
       - [0x561c0, cpp, ai/ridermetrix]
       - [0x58d58, cpp, ai/boardersequence]  # descriptive

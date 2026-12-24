@@ -221,7 +221,7 @@ library units can both use it.
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
 **Linked: 182 units**, every one verified by the link:
-- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
+- 54 game units, among them `main/raceprogress`, `render/bxps2ds` (0x11C),
   `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - one of them keeps functions as asm: `ai/aggressionmanager` (2);
