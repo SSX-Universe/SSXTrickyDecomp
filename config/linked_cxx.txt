@@ -252,3 +252,16 @@ fe/fe3dwidgets
 main/loadmodules
 fe/fe3dmenu
 _Unknown/tu_0026FE50
+sound/controller
+sound/crowdsys
+sound/midisys
+render/dmautil
+intersect/worldsphtree
+fe/fe3dcharacter
+lib/spch/spchdata
+shape/cmn/cluttype
+realcore/system/cmn/memcopy
+snd/cmn/sdata
+_Unknown/tu_002E4CA0
+sound/icepick/worldsound
+sound/icepick/worldtriggermanager
