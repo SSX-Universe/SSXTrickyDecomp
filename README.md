@@ -141,13 +141,8 @@ note and lets the commit through.
 - `doc/manager_brief.md`: for whoever runs the project: state, open decisions, process and tooling.
 - `doc/name_sources.md`: where names come from and how far to trust each source.
 
-## Credits and licence
+## License
 
-This project was started from [ssxdecomp/ssxtricky](https://github.com/ssxdecomp/ssxtricky), which set up the
-build, the compiler and the first names. That project is separate and has its own rules for contributions;
-work from this repository is not offered to it.
-
-The project's own source code, tools and documentation are licensed under the GNU General Public License
-v3.0; see `LICENSE`. The files inherited from the upstream project were published there without a licence
-file. The licence covers this repository's contents only. SSX Tricky itself, its code, assets
-and trademarks belong to Electronic Arts, and nothing here grants any right to them.
+The code in this repository is released under the [GNU General Public License v3.0](LICENSE). It doesn't cover
+SSX Tricky itself: the game's executable, disc data and assets belong to Electronic Arts, and none of them are
+included here.
