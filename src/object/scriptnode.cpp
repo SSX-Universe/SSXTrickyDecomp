@@ -188,7 +188,7 @@ INCLUDE_ASM("object/scriptnode", onInstanceCollide__FP15tInstanceRecordP8cBoarde
 // Starts the collision script of an instance, or tells the node that drives it about the collision.
 void onInstanceCollide(tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
-    if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->func_0013B7D0()) {
+    if (inst->m_pActiveNode == 0 || inst->m_pActiveNode->isIdle()) {
         int script = getWScriptHeaderId(&gCourseData, inst, kInstanceScript_OnCollide);
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, inst, rider, start, end);
@@ -409,12 +409,12 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
         if (node->ObjNodeType == ATYPE_DEAD) {
             return;
         }
-        if (node->func_0013B7D0()) {
-            if (node->func_0017DD88(command->Args[0].Integer)) {
-                node->func_0013B7C0();
+        if (node->isIdle()) {
+            if (node->isType(command->Args[0].Integer)) {
+                node->wakeUp();
                 return;
             }
-        } else if (node->func_0017DD88(command->Args[0].Integer)) {
+        } else if (node->isType(command->Args[0].Integer)) {
             return;
         }
         if (command->Args[0].Integer == ATYPE_MESHANIM) {

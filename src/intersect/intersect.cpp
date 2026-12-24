@@ -619,7 +619,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = node->Models[j];
                             if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->UnknownEC->SurfaceType == eST_Undefined) {
-                                if (inst->m_pActiveNode && inst->m_pActiveNode->func_0017DD78()) {
+                                if (inst->m_pActiveNode && inst->m_pActiveNode->isAnimObject()) {
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
                                     t4Vector boxMax =
@@ -683,7 +683,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
     t4Matrix matrices[24];
     bool animated = false;
     if (inst->m_pActiveNode) {
-        animated = inst->m_pActiveNode->func_0017DD78();
+        animated = inst->m_pActiveNode->isAnimObject();
     }
     int frame = 0;
     int collideMesh = 0;

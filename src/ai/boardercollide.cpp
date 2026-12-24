@@ -303,13 +303,13 @@ void cBoarder::checkObjectCollisions()
     while (pair) {
         int index = pair->getOtherIndex(&BroadPhaseBox);
         cControllerNode* node = static_cast<cControllerNode*>(pair->Boxes[index]->Owner);
-        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->func_0017DD98());
+        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(node->getInstance());
         switch (node->ObjNodeType) {
         case ATYPE_ROLLER: {
             cRollerNode* roller = static_cast<cRollerNode*>(node);
             t4Vector overlap;
             t4Vector position;
-            if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, overlap, position)) {
+            if (roller->SphTree.IsRiderTreeCollision(&Unknown470, overlap, position)) {
                 tCollideInfo hit;
                 hit.Pos = position;
                 hit.Direct = !Velocity;
@@ -325,7 +325,8 @@ void cBoarder::checkObjectCollisions()
                     float inverse = 1.0f;
                     float impulse = closing /
                                     (hit.Reflect *
-                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f) + roller->getInvM() + inverse / getMass());
+                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f)
+                                         + roller->getInvM() + inverse / getMass());
                     t4Vector force = impulse * hit.Reflect;
                     roller->applyImpulse(r, force);
                     roller->startRolling(this);

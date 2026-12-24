@@ -73,7 +73,7 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
     BoxMax.Vector.Y = high;
     BoxMax.Vector.Z = high;
     if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & INST_SOLID)) {
-        Instance->m_pActiveNode->func_0013B760();
+        Instance->m_pActiveNode->makeBounds();
     }
     Instance->m_iFlags &= ~(INST_DRAWN_BY_COURSE | INST_DRAWN_BY_NODE);
 }
@@ -254,7 +254,7 @@ void cSplinePathNode::render()
             rotateMatrix(transform, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.Y);
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
-            if (Instance->m_pActiveNode && Instance->m_pActiveNode->func_0017DD78()) {
+            if (Instance->m_pActiveNode && Instance->m_pActiveNode->isAnimObject()) {
                 func_0017D1C8(*Instance->m_pActiveNode).drawInstance(&transform, 0);
             } else {
                 tLightMats lights;

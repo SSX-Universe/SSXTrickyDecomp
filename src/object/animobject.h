@@ -102,7 +102,7 @@ public:
     void setBoundsPose(const t4Vector& center, const t3Vector& rotation);
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual tAnimObjectBounds* getBounds();
-    virtual int func_0013B7B0() { return Bounds != 0; } // whether it has bounds
+    virtual int hasBounds() { return Bounds != 0; } // whether it has bounds
     // Descriptive name: takes the place and rotation a spline path gives its instance.
     virtual void setPosition(const t4Vector& center, const t3Vector& rotation)
     {
@@ -114,7 +114,7 @@ public:
     bool isInView();
     // Descriptive name: makes the frames of the meshes that have an animation.
     void createFrames(); // makes the frames of the meshes that have an animation
-    virtual void func_0013B760(); // makes the bounds
+    virtual void makeBounds(); // makes the bounds
 
     /* 0x5C */ int FrameCount;
     /* 0x60 */ cMeshAnimFrame* Frames;

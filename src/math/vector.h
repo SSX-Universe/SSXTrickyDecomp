@@ -379,7 +379,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
     return result;
 }
 
-// Here because of the copies in ai/motion/wipeoutmotion (0x110860-0x1108D0): GCC writes them in the reverse order of the definitions.
+// The match needs it here: ai/motion/wipeoutmotion has copies, written in the reverse order of the definitions.
 inline tquat::tquat() {}
 
 inline t4Vector operator/(const t4Vector& a, float divisor)

@@ -425,13 +425,13 @@ void cWipeOutMotion::hitNode(cControllerNode* node)
         float speed = Body.pointVelocity(info.Ipos) * info.Inorm;
         if (speed < 0.0f) {
             Body.rigidImpact(0.9f, 0.0f, info.Ipos, info.Inorm);
-            if (node->func_0013B7D0()) {
+            if (node->isIdle()) {
                 tCollideInfo collide;
                 collide.Pos = info.Ipos;
                 collide.Direct = info.Inorm;
                 collide.Reflect = info.Inorm;
                 collide.Vel = ~Body.Vel;
-                node->func_0013B770(&collide, &info);
+                node->bump(&collide, &info);
             }
         }
     }
@@ -445,7 +445,7 @@ void cWipeOutMotion::hitRoller(cRollerNode* roller)
 {
     t4Vector normal;
     t4Vector point;
-    if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, normal, point)) {
+    if (roller->SphTree.IsRiderTreeCollision(&Unknown470, normal, point)) {
         t4Vector direction = !normal;
         t4Vector mine = Body.pointVelocity(point);
         t4Vector its = roller->pointVelocity(point);

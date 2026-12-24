@@ -27,7 +27,7 @@ void renderModels(cCourseData* obj)
     graphics->SetPixelTest(0, 2, 0.01f);
     graphics->SetBlendMode(3);
     for (int i = 0; i < 128; i++) {
-        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
+        gUVScrollModelUses[i].Drawn = kUVScrollNotDrawn;
     }
     for (int i = 0; i < MAX_GROUPS_IN_VIEW; i++) {
         tPS2TGroup* group = obj->GroupsInView.getGroup(i);

@@ -68,7 +68,10 @@ enum tInstanceFlags {
     INST_CAN_BE_HIT = 0x20,     // the intersection tests skip an instance without it
     INST_HIT_BY_NODE = 0x40,    // set in place of it when the node looks for the hits; never read
     INST_SOLID = 0x80,          // it pushes back a rider who hits it
+    INST_COLLISION = 0xF0,      // all the bits about hits
     INST_GROUP_ACTIVE = 0x100,  // its group is near a rider
+    INST_FIRST_FENCE = 0x200,   // the wave of a hit fence doesn't go past it
+    INST_LAST_FENCE = 0x400,
     INST_STOPPED = 0x800,       // its emitters give nothing, and its spline path ends
     INST_START_FLAGS = 0xFFFF0000, // the high half
 };

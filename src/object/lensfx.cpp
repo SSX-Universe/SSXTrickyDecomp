@@ -138,9 +138,11 @@ void cLensFXObjNode::placeHalos()
         halo->TestBox.X = static_cast<int>(halo->Centre.x() - 8.0f);
         halo->TestBox.Y = static_cast<int>(halo->Centre.y() - 4.0f);
         halo->SampleRect = halo->TestBox;
-        halo->SampleRect.X = bracket(0, halo->SampleRect.X, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
+        halo->SampleRect.X = bracket(0, halo->SampleRect.X,
+                                         Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.W - 16);
         // The limit of y is taken from the rectangle's X. It should be Y: a mistake of the game.
-        halo->SampleRect.Y = bracket(0, halo->SampleRect.Y, Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
+        halo->SampleRect.Y = bracket(0, halo->SampleRect.Y,
+                                         Views[Buffer][View].mViewRect.X + Views[Buffer][View].mViewRect.H - 8);
 
         // All three kinds have one of these flags (addHalos adds no others).
         float radius;

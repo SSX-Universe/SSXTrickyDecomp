@@ -600,8 +600,8 @@ void activateGroup(cCourseRefMan* man, void* object)
                 tInstanceRecord* inst = *refs;
                 inst->m_iFlags |= 0x100;
                 if (inst->m_pActiveNode) {
-                    if (inst->m_pActiveNode->func_0013B7D0() && inst->m_pActiveNode->func_0013B7B8()) {
-                        inst->m_pActiveNode->func_0013B7C0();
+                    if (inst->m_pActiveNode->isIdle() && inst->m_pActiveNode->canWakeUp()) {
+                        inst->m_pActiveNode->wakeUp();
                     }
                 } else {
                     int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, kInstanceScript_OnFocus);

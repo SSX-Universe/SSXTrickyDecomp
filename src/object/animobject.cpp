@@ -106,7 +106,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cController
     int hasBounds;
     data->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
-        cAnimObjectNode::func_0013B760();
+        cAnimObjectNode::makeBounds();
         data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
         data->read(reinterpret_cast<char*>(&Bounds->Rotation), sizeof(t3Vector));
     }
@@ -284,7 +284,7 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
         }
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (func_0013B7B0() || (model->Flags & 2)) {
+    if (hasBounds() || (model->Flags & 2)) {
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
@@ -360,10 +360,10 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_RODATA("object/animobject", D_0038C338);
 
-INCLUDE_ASM("object/animobject", func_0013B760__15cAnimObjectNode);
+INCLUDE_ASM("object/animobject", makeBounds__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
-void cAnimObjectNode::func_0013B760()
+void cAnimObjectNode::makeBounds()
 {
     Bounds = new ("AnimOverlapInfo", 0x40000000) tAnimObjectBounds;
     t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
@@ -588,7 +588,7 @@ INCLUDE_ASM("object/animobject", loseFocus__14cAnimComboNode);
 void cAnimComboNode::loseFocus()
 {
     if (AnimComplete2) {
-        func_0013B7C8();
+        goIdle();
     } else {
         int flags = Instance->m_iFlags & INST_START_FLAGS;
         Instance->m_iFlags = flags | (flags >> 16) | INST_DRAWN_BY_COURSE;
@@ -757,7 +757,7 @@ INCLUDE_ASM("object/animobject", getFrameCount__15cAnimObjectNode);
 
 INCLUDE_ASM("object/animobject", setPosition__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 
-INCLUDE_ASM("object/animobject", func_0013B7B0__15cAnimObjectNode);
+INCLUDE_ASM("object/animobject", hasBounds__15cAnimObjectNode);
 
 INCLUDE_RODATA("object/animobject", D_0038C7D0);
 

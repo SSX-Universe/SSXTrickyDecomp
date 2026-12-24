@@ -7,11 +7,10 @@
 #include "object/animrecord.h"
 #include "replay/recordheader.h"
 
-// Small methods over the segment and channel records (no data of their own).
+// Small methods over the segment and channel records.
 class cAnimSegment : public tSegmentRecord {
 public:
-    // The segment's cubic at time, which is held inside the segment. SSX 3's returns the value; Tricky's stores it in
-    // each branch (returned, cAnimFrame::update drops from a match to 92.2%).
+    // The segment's cubic at time, which is held inside the segment. The match needs it stored in each branch.
     void getValue(const float time, float& value) const
     {
         if (time < m_fStart) {
@@ -33,7 +32,10 @@ public:
     cAnimSegment* nextSegment(int& seg, const float time);
 };
 
-// What an animation frame saves to the replay (RTTI name). Size 0x8C.
+// A frame of an animation. Only the header and Seg go to the replay; the values are worked out again.
+// Descriptive name: the size of that part.
+#define ANIM_FRAME_REPLAY_SIZE (sizeof(cReplayRecordHeader) + 16 * sizeof(int))
+
 class cAnimFrameState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int Seg[16]; // each active channel's current segment
@@ -41,12 +43,10 @@ public:
     /* 0x4C */ float Vals[16];
 };
 
-// The current values of one keyframed animation (names from the SSX 3 decomp, which has the PSP names). Size
-// 0x90 with the vtable pointer, which sits after the members (GCC 2.x layout).
+// The values of one animation at a time.
 class cAnimFrame : private cAnimFrameState {
 public:
-    // The base is private in retail's type info; the derived classes, the camera nodes and the front end read the last
-    // two, and cMeshAnimFrame writes the header.
+    // For the derived classes, the camera nodes and the front end.
     using cAnimFrameState::StateSize;
     using cAnimFrameState::StateMarker;
     using cAnimFrameState::AnimRecord;
@@ -57,7 +57,7 @@ public:
     virtual ~cAnimFrame() {}
     virtual void update(float time);
     void init();
-    // SSX 3 name; Tricky's also updates the animation to time.
+    // Takes another animation and brings it to a time.
     void setAnimRecord(const tAnimRecord* record, float time);
 };
 
@@ -66,13 +66,13 @@ class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame() { init(); }
     cMeshAnimFrame(const tAnimRecord* record, float time);
-    void transform(const t4Matrix& matrix); // PSP name
+    void transform(const t4Matrix& matrix);
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);
     virtual ~cMeshAnimFrame() {}
     virtual void update(float time);
     void init() { FrameMatrix = t4Matrix::Identity; }
-    const t4Matrix& getFrameMatrix() const { return FrameMatrix; } // PSP name
+    const t4Matrix& getFrameMatrix() const { return FrameMatrix; }
 
     /* 0x90 */ t4Matrix FrameMatrix;
 };
@@ -80,11 +80,11 @@ public:
 // A keyframed camera animation.
 class cCamAnimFrame : public cAnimFrame {
 public:
-    cCamAnimFrame() {} // inlined in the camera nodes, as in SSX 3
+    cCamAnimFrame() {}
     cCamAnimFrame(const tAnimRecord* record, float time);
     virtual ~cCamAnimFrame() {}
     virtual void update(float time);
-    // The time is ignored (the PSP build's linkonce version does the same).
+    // The time is not used.
     void setAnimRecord(tAnimRecord* record, float time) { AnimRecord = record; }
     void getPosition(t4Vector& position) const { position = t4Vector(Vals[0], Vals[1], Vals[2], 1.0f); } // channels 0-2
     void getAngles(t3Vector& angles) const { angles = t3Vector(Vals[3], Vals[4], Vals[5]); } // channels 3-5

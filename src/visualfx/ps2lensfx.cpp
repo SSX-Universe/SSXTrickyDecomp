@@ -81,7 +81,8 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     FinishPacket[3] = SCE_GS_FINISH;
     ReadPacket[0] = SCE_GIF_SET_TAG(4, 1, 0, 0, SCE_GIF_PACKED, 1);
     ReadPacket[1] = GIF_ADDRESS_DATA;
-    ReadPacket[2] = SCE_GS_SET_BITBLTBUF(static_cast<unsigned int>(graphics->ZBufferPage << 5), static_cast<int>(mode->FrameWidth) >> 6,
+    ReadPacket[2] = SCE_GS_SET_BITBLTBUF(static_cast<unsigned int>(graphics->ZBufferPage << 5),
+                                         static_cast<int>(mode->FrameWidth) >> 6,
                                          static_cast<unsigned int>(mode->ZPSM), 0, 0, static_cast<unsigned int>(mode->ZPSM));
     ReadPacket[3] = SCE_GS_BITBLTBUF;
     ReadPacket[4] = SCE_GS_SET_TRXPOS(sampleRect.X, sampleRect.Y, 0, 0);
