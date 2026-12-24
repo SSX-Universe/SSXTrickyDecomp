@@ -187,38 +187,26 @@ void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-extern const char D_003BB9C8[];
-extern const char D_003BB9D0[];
-extern const char D_003BB9D8[];
-extern const char D_003BB9E0[];
-extern const char D_003BB9E8[];
-extern const char D_003B90F0[];
-extern const char D_003B9100[];
-extern const char D_003BB9F0[];
-extern const char D_003BB9F8[];
-extern const char D_003BBA00[];
-extern const char D_003BBA08[];
-extern const char D_003BBA10[];
-extern const char D_003BBA18[];
-extern const char D_003BBA20[];
-extern const char D_003BBA28[];
-extern const char D_003BBA30[];
 // The channels (SSX 3's PRINTchannellist), 16 of them named.
 PRINTCHANNELINFO PRINTchannellist[64] = {
-    { D_003BB9C8, 1, 1 },
-    { D_003BB9D0, 0, 1 },
-    { D_003BB9D8, 1, 1 },
-    { D_003BB9E0, 0, 1 },
-    { D_003BB9E8, 0, 1 },
-    { D_003B90F0, 0, 1 },
-    { D_003B9100, 0, 1 },
-    { D_003BB9F0, 0, 1 },
-    { D_003BB9F8, 0, 1 },
-    { D_003BBA00, 0, 1 },
-    { D_003BBA08, 0, 1 },
-    { D_003BBA10, 0, 1 },
-    { D_003BBA18, 0, 1 },
-    { D_003BBA20, 0, 1 },
-    { D_003BBA28, 0, 1 },
-    { D_003BBA30, 0, 1 }
+    { "all", 1, 1 },
+    { "real", 0, 1 },
+    { "alert", 1, 1 },
+    { "general", 0, 1 },
+    { "memory", 0, 1 },
+    { "connection", 0, 1 },
+    { "graphics", 0, 1 },
+    { "file", 0, 1 },
+    { "input", 0, 1 },
+    { "system", 0, 1 },
+    { "3d", 0, 1 },
+    { "font", 0, 1 },
+    { "codec", 0, 1 },
+    { "math", 0, 1 },
+    { "eagl", 0, 1 },
+    { "capture", 0, 1 }
 };
+
+#ifdef SKIP_ASM
+int PRINTinitialized = 0;
+#endif

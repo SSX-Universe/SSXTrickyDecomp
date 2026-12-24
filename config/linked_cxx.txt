@@ -206,3 +206,4 @@ mem/memalloc
 _Unknown/tu_002CD798
 mem/memvalid
 realcore/system/cmn/abortmsg
+realcore/system/cmn/printstr
