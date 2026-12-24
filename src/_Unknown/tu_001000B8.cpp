@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
-#ifdef SKIP_ASM
 #include "ai/ai.h"
+#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 

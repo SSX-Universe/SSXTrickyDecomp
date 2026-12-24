@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #ifdef SKIP_ASM
 #include "ai/aiworld.h"
 #include "math/eamath.h"
