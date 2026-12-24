@@ -10,6 +10,7 @@
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
+#include "fe/fe3dlistwidgets.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "_Unknown/tu_0026CDC8.h"
@@ -46,7 +47,10 @@ extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
 // The characters a name can hold, in the order the name entry cycles through them.
-extern const char D_003B7F58[];
+#ifdef SKIP_ASM
+// Descriptive name: The characters a name can hold.
+static const char kNameEntryCharacters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+#endif
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B6780);
 
@@ -897,7 +901,7 @@ INCLUDE_ASM("fe/fe3dwidgets", getSelectedChar__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
 char cFE3DWNameEntry::getSelectedChar()
 {
-    return D_003B7F58[CurrentCell];
+    return kNameEntryCharacters[CurrentCell];
 }
 #endif
 
@@ -906,7 +910,7 @@ INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 void cFE3DWNameEntry::selectChar(char value)
 {
     for (int i = 0; i < 0x2A; i++) {
-        if (D_003B7F58[i] == value) {
+        if (kNameEntryCharacters[i] == value) {
             CurrentCell = i;
         }
     }
@@ -953,7 +957,7 @@ void cFE3DWNameEntry::renderText()
         float x = (i % NumColumns) * kNameEntryCellSize * TextScale + position.Vector.X;
         float y = (i / NumColumns) * kNameEntryRowHeight * TextScale + position.Vector.Y;
         char text[2];
-        text[0] = D_003B7F58[i];
+        text[0] = kNameEntryCharacters[i];
         text[1] = 0;
         if (i == CurrentCell && Focused) {
             if (Unknown11C) {
@@ -2118,8 +2122,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B5180);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
 
-// The characters of the on-screen keyboard.
-extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F58);
 
 float kNameEntryRowHeight = 25.0f; // the height of a row of the name entry
 float kNameEntryLastCellScale = 0.8f;

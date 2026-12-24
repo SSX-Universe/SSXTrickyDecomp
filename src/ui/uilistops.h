@@ -6,7 +6,7 @@
 // Descriptive file name. No #pragma interface here: retail has the out-of-line copies of these functions in every object
 // file that uses the classes, not in one alone. The classes stand in the reverse of the copies' order (0x002AB1E0 to
 // 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
-// The operators for widgets follow in fe/fe3dstatebase.h and fe/fe3dwgroup.h. In retail every file with cListOperator's type
+// More operators follow in fe/fe3dwgroup.h. In retail every file with cListOperator's type
 // name has those of all the operators here, in this order.
 
 // Finds the thing with a hashed name. Size 0x8.
@@ -83,6 +83,25 @@ public:
     virtual void* onListNode(cListNode* pNode)
     {
         static_cast<cFE3DThing*>(pNode)->resetActivity();
+        return 0;
+    }
+};
+
+class cListFE3DUpdateActivityOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        static_cast<cFE3DThing*>(pNode)->updateActivity();
+        return 0;
+    }
+};
+
+// An operator the menu runs over its entries (fe/fe3dmenu).
+class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        static_cast<cFE3DThing*>(pNode)->setActiveDefaultStartData();
         return 0;
     }
 };
