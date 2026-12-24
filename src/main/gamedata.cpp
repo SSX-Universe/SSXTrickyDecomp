@@ -288,12 +288,12 @@ void cGameData::resetOptions()
         Options.RiderProgress[i].Bests.MostUberTricks.Value = 0;
         Options.RiderProgress[i].Bests.MostUberTricks.Track = COURSE_NONE;
         // A loop over the three times doesn't match.
-        Options.RiderProgress[i].Bests.LongestTimes[0].Value = 0.0f;
-        Options.RiderProgress[i].Bests.LongestTimes[0].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.LongestTimes[1].Value = 0.0f;
-        Options.RiderProgress[i].Bests.LongestTimes[1].Track = COURSE_NONE;
-        Options.RiderProgress[i].Bests.LongestTimes[2].Value = 0.0f;
-        Options.RiderProgress[i].Bests.LongestTimes[2].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Air].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Air].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Grab].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Grab].Track = COURSE_NONE;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Rail].Value = 0.0f;
+        Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Rail].Track = COURSE_NONE;
     }
     takeSoundOptions();
     applyOptions();
@@ -1642,7 +1642,7 @@ void cGameData::setupRace()
             while (j < 4) {
                 if (j != slot && Slots[j].Id >= 0 && Slots[j].Info->Rider == rider &&
                     Slots[j].Info->Outfit == Slots[slot].Info->Outfit) {
-                    Slots[slot].Info->Outfit = (Slots[j].Info->Outfit + 1) % 7;
+                    Slots[slot].Info->Outfit = (Slots[j].Info->Outfit + 1) % kNumOutfits;
                 } else {
                     j++;
                 }
