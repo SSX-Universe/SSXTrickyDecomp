@@ -239,7 +239,7 @@ camera/camdirector
 _Unknown/tu_001720C0
 ai/ridermetrix
 _Unknown/tu_0017AD10
-_Unknown/tu_0015F060
+ai/boarderanim
 _Unknown/tu_001EA408
 main/loadscreens
 _Unknown/tu_00270328

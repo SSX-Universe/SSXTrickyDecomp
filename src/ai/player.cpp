@@ -577,7 +577,7 @@ void cPlayer::setInput(cInput* input)
 
 INCLUDE_ASM("ai/player", updateSpeedScale__7cPlayer);
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as in tu_0015F060.cpp and ai/computer.cpp.
+// Descriptive name: a value kept inside a range, as in ai/boarderanim.cpp and ai/computer.cpp.
 static inline float clamp(float value, float low, float high)
 {
     return value < low ? low : (value > high ? high : value);
