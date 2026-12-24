@@ -34,9 +34,9 @@ void gGenTrickName(char* destBuf, const tTrickNameDef* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", __14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", __12cRiderMetrix);
 #ifdef SKIP_ASM
-cAIUnknown5820::cAIUnknown5820()
+cRiderMetrix::cRiderMetrix()
 {
     Rider = 0;
     reset();
@@ -44,18 +44,18 @@ cAIUnknown5820::cAIUnknown5820()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPower__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPower__12cRiderMetrix);
 #ifdef SKIP_ASM
-float cAIUnknown5820::getCurTrickPower()
+float cRiderMetrix::getCurTrickPower()
 {
     float value = Score * 0.6786545f;
     return value < 0.0f ? 0.0f : value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPointsWithMult__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPointsWithMult__12cRiderMetrix);
 #ifdef SKIP_ASM
-int cAIUnknown5820::getCurTrickPointsWithMult()
+int cRiderMetrix::getCurTrickPointsWithMult()
 {
     float value = Multiplier * Score * 0.6786545f;
     if (value < 0.0f) {
@@ -66,9 +66,9 @@ int cAIUnknown5820::getCurTrickPointsWithMult()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPoints__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", getCurTrickPoints__12cRiderMetrix);
 #ifdef SKIP_ASM
-int cAIUnknown5820::getCurTrickPoints()
+int cRiderMetrix::getCurTrickPoints()
 {
     float value = Score * 0.6786545f;
     if (value < 0.0f) {
@@ -79,9 +79,9 @@ int cAIUnknown5820::getCurTrickPoints()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getShownTrickName__14cAIUnknown5820Pi);
+INCLUDE_ASM("_Unknown/tu_001551C0", getShownTrickName__12cRiderMetrixPi);
 #ifdef SKIP_ASM
-char* cAIUnknown5820::getShownTrickName(int* flag)
+char* cRiderMetrix::getShownTrickName(int* flag)
 {
     *flag = 0;
     tRiderScoreEvent* event = Events;
@@ -96,13 +96,13 @@ char* cAIUnknown5820::getShownTrickName(int* flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getTrickGrade__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", getTrickGrade__12cRiderMetrix);
 #ifdef SKIP_ASM
 // Grades the run's points from 0 (best) to 5 by the thresholds of the rider's roster entry.
-int cAIUnknown5820::getTrickGrade()
+int cRiderMetrix::getTrickGrade()
 {
     int points = getCurTrickPointsWithMult();
-    int step = Rider->Unknown464->Unknown74;
+    int step = Rider->Entry->Rank;
     if (step == 0 && points >= 50000) {
         return 0;
     }
@@ -257,12 +257,12 @@ int cAIUnknown5820::getTrickGrade()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", reset__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", reset__12cRiderMetrix);
 #ifdef SKIP_ASM
-void cAIUnknown5820::reset()
+void cRiderMetrix::reset()
 {
-    MEM_fill(&Unknown74, 0, sizeof(Unknown74));
-    Unknown74.Unknown70 = -1;
+    MEM_fill(&Totals, 0, sizeof(Totals));
+    Totals.BestTrickPoints = -1;
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++) {
         event->Type = 0;
@@ -271,64 +271,64 @@ void cAIUnknown5820::reset()
     MEM_fill(RecentTricks, 0, sizeof(RecentTricks));
     Unknown0C = 0;
     NextRecentTrick = 0;
-    Unknown2C = Multiplier = 1.0f;
+    CurGrabPowerPerTick = Multiplier = 1.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evReset__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", evReset__12cRiderMetrix);
 #ifdef SKIP_ASM
-float cAIUnknown5820::evReset()
+float cRiderMetrix::evReset()
 {
     int points = getCurTrickPointsWithMult();
     if (points > 0) {
         addHUDfx(1, points, 0, 1.5f);
     }
     resetCurTrick();
-    Unknown74.Unknown80 = 0;
-    Unknown74.Unknown18++;
+    Totals.Unknown80 = 0;
+    Totals.NumResets++;
     return -0.11997082f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evAddPoints__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evAddPoints__12cRiderMetrixi);
 #ifdef SKIP_ASM
-float cAIUnknown5820::evAddPoints(int points)
+float cRiderMetrix::evAddPoints(int points)
 {
-    Unknown74.AwardPoints += points;
+    Totals.AwardPoints += points;
     addHUDfx(6, points, 0, 2.5f);
     if (points == 500) {
-        Unknown74.Awards500++;
+        Totals.Awards500++;
     }
     if (points == 2000) {
-        Unknown74.Awards2000++;
+        Totals.Awards2000++;
     }
     if (points == 5000) {
-        Unknown74.Awards5000++;
+        Totals.Awards5000++;
     }
     return 0.04001183f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addTimeBonus__14cAIUnknown5820f);
+INCLUDE_ASM("_Unknown/tu_001551C0", addTimeBonus__12cRiderMetrixf);
 #ifdef SKIP_ASM
-void cAIUnknown5820::addTimeBonus(float arg)
+void cRiderMetrix::addTimeBonus(float arg)
 {
     addHUDfx(9, EA::Math::floatToInt(arg), 0, 2.5f);
     if (EA::Math::floatToInt(arg) == 1) {
-        Unknown74.Unknown30++;
+        Totals.Unknown30++;
     }
     if (EA::Math::floatToInt(arg) == 5) {
-        Unknown74.Unknown34++;
+        Totals.Unknown34++;
     }
     if (EA::Math::floatToInt(arg) == 10) {
-        Unknown74.Unknown38++;
+        Totals.Unknown38++;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00155C60__14cAIUnknown5820if);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00155C60__12cRiderMetrixif);
 #ifdef SKIP_ASM
-void cAIUnknown5820::func_00155C60(int flag, float value)
+void cRiderMetrix::func_00155C60(int flag, float value)
 {
     if (flag) {
         addHUDfx(11, EA::Math::floatToInt(value), 0, 2.5f);
@@ -338,9 +338,9 @@ void cAIUnknown5820::func_00155C60(int flag, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", showLapsLeft__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", showLapsLeft__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cAIUnknown5820::showLapsLeft(int value)
+void cRiderMetrix::showLapsLeft(int value)
 {
     if (value >= 2) {
         addHUDfx(13, value, 0, 2.5f);
@@ -348,25 +348,25 @@ void cAIUnknown5820::showLapsLeft(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00155CC8__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00155CC8__12cRiderMetrix);
 #ifdef SKIP_ASM
-void cAIUnknown5820::func_00155CC8()
+void cRiderMetrix::func_00155CC8()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evCollectMultiplier__14cAIUnknown5820f);
+INCLUDE_ASM("_Unknown/tu_001551C0", evCollectMultiplier__12cRiderMetrixf);
 #ifdef SKIP_ASM
-void cAIUnknown5820::evCollectMultiplier(float arg)
+void cRiderMetrix::evCollectMultiplier(float arg)
 {
     if (EA::Math::floatToInt(arg) == 2) {
-        Unknown74.Unknown3C++;
+        Totals.Unknown3C++;
     }
     if (EA::Math::floatToInt(arg) == 3) {
-        Unknown74.Unknown40++;
+        Totals.Unknown40++;
     }
     if (EA::Math::floatToInt(arg) == 5) {
-        Unknown74.Unknown44++;
+        Totals.Unknown44++;
     }
     if (arg > Multiplier) {
         addHUDfx(12, EA::Math::floatToInt(arg), 0, -1.0f);
@@ -375,27 +375,27 @@ void cAIUnknown5820::evCollectMultiplier(float arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evFrag__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", evFrag__12cRiderMetrix);
 #ifdef SKIP_ASM
-void cAIUnknown5820::evFrag()
+void cRiderMetrix::evFrag()
 {
-    Unknown74.Unknown48++;
+    Totals.NumFrags++;
     addHUDfx(4, 0, 0, 2.1f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addSpeed__14cAIUnknown5820f);
+INCLUDE_ASM("_Unknown/tu_001551C0", addSpeed__12cRiderMetrixf);
 #ifdef SKIP_ASM
-void cAIUnknown5820::addSpeed(float value)
+void cRiderMetrix::addSpeed(float value)
 {
-    Unknown74.Unknown68 += value * 0.036000002f;
-    Unknown74.Unknown6C += 1.0f;
+    Totals.SumSpeedKmh += value * 0.036000002f;
+    Totals.SumTick += 1.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evSpin__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evSpin__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cAIUnknown5820::evSpin(int angle)
+void cRiderMetrix::evSpin(int angle)
 {
     Angle30 = angle;
     int rounded = roundToHalfTurn(angle < 0 ? -angle : angle);
@@ -406,9 +406,9 @@ void cAIUnknown5820::evSpin(int angle)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evFlip__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evFlip__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cAIUnknown5820::evFlip(int angle)
+void cRiderMetrix::evFlip(int angle)
 {
     Angle34 = angle;
     int rounded = roundToHalfTurn(angle < 0 ? -angle : angle);
@@ -419,18 +419,18 @@ void cAIUnknown5820::evFlip(int angle)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evGrabHold__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evGrabHold__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // Scores the trick begun by the number of tricks already in the run and picks its multiplier.
-void cAIUnknown5820::evGrabHold(int type)
+void cRiderMetrix::evGrabHold(int type)
 {
     int count;
     for (count = 0; count < 3; count++) {
-        if (Unknown60[count] == 0) {
+        if (CurTrickGrabList[count] == 0) {
             break;
         }
     }
-    Unknown38 = 0;
+    CurGrabHoldTicks = 0;
     Score += (count + 1) * 0.04249751f;
     switch (type) {
     case 0x278:
@@ -448,34 +448,34 @@ void cAIUnknown5820::evGrabHold(int type)
     case 0x29C:
     case 0x29D:
     case 0x2A6:
-        Unknown2C = 2.0f;
+        CurGrabPowerPerTick = 2.0f;
         break;
     case 0x27B:
     case 0x291:
     case 0x296:
     case 0x2A8:
-        Unknown2C = 2.5f;
+        CurGrabPowerPerTick = 2.5f;
         break;
     case 0x27C:
     case 0x28E:
-        Unknown2C = 1.25f;
+        CurGrabPowerPerTick = 1.25f;
         break;
     case 0x27E:
     case 0x282:
     case 0x283:
     case 0x28C:
-        Unknown2C = 1.0f;
+        CurGrabPowerPerTick = 1.0f;
         break;
     case 0x27F:
     case 0x280:
     case 0x285:
     case 0x286:
     case 0x288:
-        Unknown2C = 1.5f;
+        CurGrabPowerPerTick = 1.5f;
         break;
     case 0x284:
     case 0x290:
-        Unknown2C = 1.75f;
+        CurGrabPowerPerTick = 1.75f;
         break;
     case 0x292:
     case 0x293:
@@ -488,22 +488,22 @@ void cAIUnknown5820::evGrabHold(int type)
     case 0x2A5:
     case 0x2A7:
     case 0x2A9:
-        Unknown2C = 4.0f;
+        CurGrabPowerPerTick = 4.0f;
         break;
     case 0x295:
     case 0x2AB:
-        Unknown2C = 5.0f;
+        CurGrabPowerPerTick = 5.0f;
         break;
     case 0x299:
     case 0x29A:
     case 0x29F:
     case 0x2A0:
     case 0x2A2:
-        Unknown2C = 3.0f;
+        CurGrabPowerPerTick = 3.0f;
         break;
     case 0x29E:
     case 0x2AA:
-        Unknown2C = 3.5f;
+        CurGrabPowerPerTick = 3.5f;
         break;
     case 0x2AC:
     case 0x2AD:
@@ -541,7 +541,7 @@ void cAIUnknown5820::evGrabHold(int type)
     case 0x2CD:
     case 0x2CE:
     case 0x2CF:
-        Unknown2C = 18.0f;
+        CurGrabPowerPerTick = 18.0f;
         break;
     case 0x2D0:
     case 0x2D1:
@@ -555,15 +555,15 @@ void cAIUnknown5820::evGrabHold(int type)
     case 0x2D9:
     case 0x2DA:
     case 0x2DB:
-        Unknown2C = 20.0f;
+        CurGrabPowerPerTick = 20.0f;
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", setGrabPower__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", setGrabPower__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cAIUnknown5820::setGrabPower(int type)
+void cRiderMetrix::setGrabPower(int type)
 {
     switch (type) {
     case 0x278:
@@ -581,34 +581,34 @@ void cAIUnknown5820::setGrabPower(int type)
     case 0x29C:
     case 0x29D:
     case 0x2A6:
-        Unknown2C = 2.0f;
+        CurGrabPowerPerTick = 2.0f;
         break;
     case 0x27B:
     case 0x291:
     case 0x296:
     case 0x2A8:
-        Unknown2C = 2.5f;
+        CurGrabPowerPerTick = 2.5f;
         break;
     case 0x27C:
     case 0x28E:
-        Unknown2C = 1.25f;
+        CurGrabPowerPerTick = 1.25f;
         break;
     case 0x27E:
     case 0x282:
     case 0x283:
     case 0x28C:
-        Unknown2C = 1.0f;
+        CurGrabPowerPerTick = 1.0f;
         break;
     case 0x27F:
     case 0x280:
     case 0x285:
     case 0x286:
     case 0x288:
-        Unknown2C = 1.5f;
+        CurGrabPowerPerTick = 1.5f;
         break;
     case 0x284:
     case 0x290:
-        Unknown2C = 1.75f;
+        CurGrabPowerPerTick = 1.75f;
         break;
     case 0x292:
     case 0x293:
@@ -621,22 +621,22 @@ void cAIUnknown5820::setGrabPower(int type)
     case 0x2A5:
     case 0x2A7:
     case 0x2A9:
-        Unknown2C = 4.0f;
+        CurGrabPowerPerTick = 4.0f;
         break;
     case 0x295:
     case 0x2AB:
-        Unknown2C = 5.0f;
+        CurGrabPowerPerTick = 5.0f;
         break;
     case 0x299:
     case 0x29A:
     case 0x29F:
     case 0x2A0:
     case 0x2A2:
-        Unknown2C = 3.0f;
+        CurGrabPowerPerTick = 3.0f;
         break;
     case 0x29E:
     case 0x2AA:
-        Unknown2C = 3.5f;
+        CurGrabPowerPerTick = 3.5f;
         break;
     case 0x2AC:
     case 0x2AD:
@@ -674,7 +674,7 @@ void cAIUnknown5820::setGrabPower(int type)
     case 0x2CD:
     case 0x2CE:
     case 0x2CF:
-        Unknown2C = 18.0f;
+        CurGrabPowerPerTick = 18.0f;
         break;
     case 0x2D0:
     case 0x2D1:
@@ -688,17 +688,17 @@ void cAIUnknown5820::setGrabPower(int type)
     case 0x2D9:
     case 0x2DA:
     case 0x2DB:
-        Unknown2C = 20.0f;
+        CurGrabPowerPerTick = 20.0f;
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evReleaseGrab__14cAIUnknown5820if);
+INCLUDE_ASM("_Unknown/tu_001551C0", evReleaseGrab__12cRiderMetrixif);
 #ifdef SKIP_ASM
-void cAIUnknown5820::evReleaseGrab(int type, float value)
+void cRiderMetrix::evReleaseGrab(int type, float value)
 {
-    if (Unknown38 >= 0) {
+    if (CurGrabHoldTicks >= 0) {
         int special = 0;
         int trick = 0;
         switch (type) {
@@ -1053,23 +1053,23 @@ void cAIUnknown5820::evReleaseGrab(int type, float value)
         }
         addGrab(trick);
         if (special) {
-            Unknown5C++;
+            CurTrickNumUbers++;
         } else {
-            Unknown58++;
+            CurTrickNumGrabs++;
         }
-        float time = Unknown38 * (1.0f / 60.0f);
-        Unknown50 += time;
-        Unknown54 = time < Unknown54 ? Unknown54 : time;
-        Score += value * 0.04500384f * Unknown2C;
-        Unknown38 = -1;
+        float time = CurGrabHoldTicks * (1.0f / 60.0f);
+        CurTrickTotalGrabHoldSec += time;
+        CurTrickMaxGrabHoldSec = time < CurTrickMaxGrabHoldSec ? CurTrickMaxGrabHoldSec : time;
+        Score += value * 0.04500384f * CurGrabPowerPerTick;
+        CurGrabHoldTicks = -1;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evLateSpin__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evLateSpin__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // Ends the run: scores the trick being made when it can be named, clears the run and starts its record afresh.
-float cAIUnknown5820::evLateSpin(int type)
+float cRiderMetrix::evLateSpin(int type)
 {
     tTrickNameDef trick;
     if (buildTrickName(&trick, 0, type, 0)) {
@@ -1080,36 +1080,36 @@ float cAIUnknown5820::evLateSpin(int type)
     Best48 = 0;
     Best4C = 0;
     Unknown40 = 0;
-    Unknown20 = 0;
-    Unknown38 = -1;
-    Unknown3C = -1;
-    MEM_fill(Unknown60, 0, sizeof(Unknown60));
+    InitTrickRailslideMode = 0;
+    CurGrabHoldTicks = -1;
+    CurTrickRailTicks = -1;
+    MEM_fill(CurTrickGrabList, 0, sizeof(CurTrickGrabList));
     evTakeoff(type, 0, 0, 1);
     return 0.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evTakeoff__14cAIUnknown5820iiii);
+INCLUDE_ASM("_Unknown/tu_001551C0", evTakeoff__12cRiderMetrixiiii);
 #ifdef SKIP_ASM
-float cAIUnknown5820::evTakeoff(int arg1, int rail, int arg3, int arg4)
+float cRiderMetrix::evTakeoff(int arg1, int rail, int arg3, int arg4)
 {
     if (func_00157C50()) {
         gpBXAudio->Unknown6E04 = 1;
         gpBXAudio->Unknown6E00 = 0;
     }
     float score = 0.0f;
-    if (Unknown20) {
+    if (InitTrickRailslideMode) {
         Angle30 = roundToHalfTurn(Angle30);
         int turns = Angle30 / 180;
         int spins = turns < 0 ? -turns : turns;
-        float time = Unknown3C * (1.0f / 60.0f);
-        Unknown74.Unknown0C++;
-        Unknown74.Unknown58 += time;
-        if (time > Unknown74.Unknown64) {
-            Unknown74.Unknown64 = time;
+        float time = CurTrickRailTicks * (1.0f / 60.0f);
+        Totals.NumRails++;
+        Totals.RailTime += time;
+        if (time > Totals.BiggestRailTime) {
+            Totals.BiggestRailTime = time;
         }
         if (time > 1.0f) {
-            Unknown74.Unknown80++;
+            Totals.Unknown80++;
         }
         tTrickNameDef trick;
         MEM_fill(&trick, 0, sizeof(trick));
@@ -1121,10 +1121,10 @@ float cAIUnknown5820::evTakeoff(int arg1, int rail, int arg3, int arg4)
         int points = getCurTrickPointsWithMult();
         if (points > 0) {
             addHUDfx(2, points, getCurTrickPoints(), 2.5f);
-            Unknown74.Unknown7C += points;
-            if (points > Unknown74.Unknown70) {
-                Unknown74.Unknown70 = points;
-                Unknown74.Unknown74 = trick;
+            Totals.TotalPoints += points;
+            if (points > Totals.BestTrickPoints) {
+                Totals.BestTrickPoints = points;
+                Totals.BestTrick = trick;
             }
         }
         resetCurTrick();
@@ -1134,21 +1134,21 @@ float cAIUnknown5820::evTakeoff(int arg1, int rail, int arg3, int arg4)
             Multiplier = 1.0f;
         }
     }
-    if (Unknown44 < 0) {
-        Unknown44 = 0;
+    if (CurTrickAirTicks < 0) {
+        CurTrickAirTicks = 0;
     }
-    Unknown10 = arg1;
+    InitTrickIsFakie = arg1;
     Unknown14 = arg3;
-    Unknown20 = rail;
+    InitTrickRailslideMode = rail;
     Unknown18 = arg4;
     Unknown1C = arg4 && getCurTrickPointsWithMult() > 0;
     return score;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00156898__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156898__12cRiderMetrix);
 #ifdef SKIP_ASM
-void cAIUnknown5820::func_00156898()
+void cRiderMetrix::func_00156898()
 {
     if (!Unknown40) {
         Unknown40 = 1;
@@ -1156,9 +1156,9 @@ void cAIUnknown5820::func_00156898()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getComboPoints__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", getComboPoints__12cRiderMetrixi);
 #ifdef SKIP_ASM
-int cAIUnknown5820::getComboPoints(int count)
+int cRiderMetrix::getComboPoints(int count)
 {
     switch (count) {
     case 0:
@@ -1176,9 +1176,9 @@ int cAIUnknown5820::getComboPoints(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getComboCount__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", getComboCount__12cRiderMetrixi);
 #ifdef SKIP_ASM
-int cAIUnknown5820::getComboCount(int points)
+int cRiderMetrix::getComboCount(int points)
 {
     switch (points) {
     case 4000:
@@ -1195,10 +1195,10 @@ int cAIUnknown5820::getComboCount(int points)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getAirTimeBonus__14cAIUnknown5820f);
+INCLUDE_ASM("_Unknown/tu_001551C0", getAirTimeBonus__12cRiderMetrixf);
 #ifdef SKIP_ASM
 // The bonus for a time: 1000 points for each second from the fourth.
-int cAIUnknown5820::getAirTimeBonus(float seconds)
+int cRiderMetrix::getAirTimeBonus(float seconds)
 {
     int points = 0;
     if (seconds >= 4.0f) {
@@ -1208,17 +1208,17 @@ int cAIUnknown5820::getAirTimeBonus(float seconds)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evLand__14cAIUnknown5820iii);
+INCLUDE_ASM("_Unknown/tu_001551C0", evLand__12cRiderMetrixiii);
 #ifdef SKIP_ASM
 // Ends a trick: names it, scores it and clears the state for the next one.
-float cAIUnknown5820::evLand(int rail, int arg2, int arg3)
+float cRiderMetrix::evLand(int rail, int arg2, int arg3)
 {
     tTrickNameDef trick;
     int repeats = 0;
     int named = buildTrickName(&trick, rail, arg2, arg3);
     if (named) {
-        Unknown74.Unknown80++;
-        if (Unknown20) {
+        Totals.Unknown80++;
+        if (InitTrickRailslideMode) {
             Score += 0.19997726f;
         }
         if (rail) {
@@ -1238,32 +1238,32 @@ float cAIUnknown5820::evLand(int rail, int arg2, int arg3)
             func_00155CC8();
         }
     }
-    if (Rider->Unknown418 >= 0) {
+    if (Rider->FinishTime >= 0) {
         resetCurTrick();
         Multiplier = 1.0f;
         return 0.0f;
     }
     int divisor = repeats + 1;
     float score = getCurTrickPower() / divisor;
-    Unknown74.Unknown00 += Angle30 < 0 ? -Angle30 : Angle30;
-    Unknown74.Unknown04 += Angle34 < 0 ? -Angle34 : Angle34;
-    Unknown74.Unknown54 += Unknown50;
-    Unknown74.Unknown08 += Unknown58;
-    Unknown74.Unknown14 += Unknown5C;
-    Unknown74.Unknown60 = Unknown54 < Unknown74.Unknown60 ? Unknown74.Unknown60 : Unknown54;
+    Totals.SpinDegs += Angle30 < 0 ? -Angle30 : Angle30;
+    Totals.FlipDegs += Angle34 < 0 ? -Angle34 : Angle34;
+    Totals.GrabTime += CurTrickTotalGrabHoldSec;
+    Totals.NumGrabs += CurTrickNumGrabs;
+    Totals.NumUberTricks += CurTrickNumUbers;
+    Totals.BiggestGrabTime = CurTrickMaxGrabHoldSec < Totals.BiggestGrabTime ? Totals.BiggestGrabTime : CurTrickMaxGrabHoldSec;
     int points = getCurTrickPointsWithMult() / divisor;
     if (trick.land != 3) {
-        if (Unknown74.Unknown80 >= 2) {
-            points += getComboPoints(Unknown74.Unknown80);
-            addHUDfx(15, getComboPoints(Unknown74.Unknown80), 0, 2.2f);
+        if (Totals.Unknown80 >= 2) {
+            points += getComboPoints(Totals.Unknown80);
+            addHUDfx(15, getComboPoints(Totals.Unknown80), 0, 2.2f);
         }
-        Unknown74.Unknown80 = 0;
+        Totals.Unknown80 = 0;
     }
-    float time = Unknown44 * (1.0f / 60.0f);
+    float time = CurTrickAirTicks * (1.0f / 60.0f);
     if (time > 0.0f) {
-        Unknown74.Unknown50 += time;
-        if (time > Unknown74.Unknown5C) {
-            Unknown74.Unknown5C = time;
+        Totals.AirTime += time;
+        if (time > Totals.BiggestAirTime) {
+            Totals.BiggestAirTime = time;
         }
         int bonus = getAirTimeBonus(time);
         if (bonus > 0) {
@@ -1277,40 +1277,40 @@ float cAIUnknown5820::evLand(int rail, int arg2, int arg3)
         } else {
             addHUDfx(2, points, getCurTrickPoints(), 2.5f);
         }
-        Unknown74.Unknown7C += points;
+        Totals.TotalPoints += points;
         int level = func_0019E7A0(points, 0);
         if (level >= 0) {
-            Unknown74.Unknown84[level]++;
+            Totals.TricksAtLevel[level]++;
         }
-        Unknown74.Unknown10++;
+        Totals.NumTricksLanded++;
     }
-    if (named && points > Unknown74.Unknown70) {
-        Unknown74.Unknown70 = points;
-        Unknown74.Unknown74 = trick;
+    if (named && points > Totals.BestTrickPoints) {
+        Totals.BestTrickPoints = points;
+        Totals.BestTrick = trick;
     }
     if (rail) {
-        int frames = Unknown3C;
+        int frames = CurTrickRailTicks;
         resetCurTrick();
-        Unknown3C = frames + 1;
+        CurTrickRailTicks = frames + 1;
     } else {
         resetCurTrick();
     }
-    Unknown20 = rail;
+    InitTrickRailslideMode = rail;
     Multiplier = 1.0f;
     return score;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", evWipeout__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", evWipeout__12cRiderMetrixi);
 #ifdef SKIP_ASM
-float cAIUnknown5820::evWipeout(int arg)
+float cRiderMetrix::evWipeout(int arg)
 {
-    Unknown74.Unknown80 = 0;
+    Totals.Unknown80 = 0;
     if (arg) {
-        Unknown74.Unknown4C++;
+        Totals.NumDeaths++;
         addHUDfx(5, 0, 0, 1.5f);
     } else {
-        Unknown74.Unknown1C++;
+        Totals.NumWipeouts++;
     }
     int points = getCurTrickPointsWithMult();
     if (points > 0) {
@@ -1321,20 +1321,20 @@ float cAIUnknown5820::evWipeout(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", update__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", update__12cRiderMetrix);
 #ifdef SKIP_ASM
 // One frame: advances the counters, scores the time in the air or on a rail and ends the events that are over.
-void cAIUnknown5820::update()
+void cRiderMetrix::update()
 {
-    if (Unknown44 >= 0) {
-        Unknown44++;
+    if (CurTrickAirTicks >= 0) {
+        CurTrickAirTicks++;
     }
-    if (Unknown38 >= 0) {
-        Unknown38++;
-        Score += Unknown2C * 0.00075006403f;
+    if (CurGrabHoldTicks >= 0) {
+        CurGrabHoldTicks++;
+        Score += CurGrabPowerPerTick * 0.00075006403f;
     }
-    if (Unknown3C >= 0) {
-        Unknown3C++;
+    if (CurTrickRailTicks >= 0) {
+        CurTrickRailTicks++;
         float speed = ~static_cast<t4Vector&>(Rider->Velocity);
         float scale = 1.0f;
         if (speed < 800.0f) {
@@ -1358,14 +1358,14 @@ void cAIUnknown5820::update()
         }
     }
     if (Unknown0C) {
-        Unknown74.Unknown7C = 0;
+        Totals.TotalPoints = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", resetCurTrick__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", resetCurTrick__12cRiderMetrix);
 #ifdef SKIP_ASM
-void cAIUnknown5820::resetCurTrick()
+void cRiderMetrix::resetCurTrick()
 {
     Angle30 = 0;
     Angle34 = 0;
@@ -1373,24 +1373,24 @@ void cAIUnknown5820::resetCurTrick()
     Best4C = 0;
     Score = 0.0f;
     Unknown40 = 0;
-    Unknown20 = 0;
-    Unknown50 = 0.0f;
-    Unknown54 = 0.0f;
-    Unknown58 = 0;
-    Unknown5C = 0;
-    Unknown38 = -1;
-    Unknown3C = -1;
-    Unknown44 = -1;
+    InitTrickRailslideMode = 0;
+    CurTrickTotalGrabHoldSec = 0.0f;
+    CurTrickMaxGrabHoldSec = 0.0f;
+    CurTrickNumGrabs = 0;
+    CurTrickNumUbers = 0;
+    CurGrabHoldTicks = -1;
+    CurTrickRailTicks = -1;
+    CurTrickAirTicks = -1;
     Multiplier = 1.0f;
-    MEM_fill(Unknown60, 0, sizeof(Unknown60));
+    MEM_fill(CurTrickGrabList, 0, sizeof(CurTrickGrabList));
     removeHUDfx(12);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addTrick__14cAIUnknown5820PC13tTrickNameDefi);
+INCLUDE_ASM("_Unknown/tu_001551C0", addTrick__12cRiderMetrixPC13tTrickNameDefi);
 #ifdef SKIP_ASM
 // Names a trick and announces it.
-void cAIUnknown5820::addTrick(const tTrickNameDef* trick, int arg)
+void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
 {
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
@@ -1409,10 +1409,10 @@ void cAIUnknown5820::addTrick(const tTrickNameDef* trick, int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", roundToHalfTurn__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", roundToHalfTurn__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // The angle rounded to the nearest half turn.
-int cAIUnknown5820::roundToHalfTurn(int angle)
+int cRiderMetrix::roundToHalfTurn(int angle)
 {
     int rest = angle % 180;
     if (rest < -90) {
@@ -1426,18 +1426,18 @@ int cAIUnknown5820::roundToHalfTurn(int angle)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addGrab__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", addGrab__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cAIUnknown5820::addGrab(int type)
+void cRiderMetrix::addGrab(int type)
 {
     for (int i = 0; i < 3; i++) {
-        if (Unknown60[i] == 0) {
-            Unknown60[i] = type;
+        if (CurTrickGrabList[i] == 0) {
+            CurTrickGrabList[i] = type;
             break;
         }
-        if (Unknown60[i] == type) {
-            if (i == 2 || Unknown60[i + 1] == 0) {
-                Unknown60[i] = type;
+        if (CurTrickGrabList[i] == type) {
+            if (i == 2 || CurTrickGrabList[i + 1] == 0) {
+                CurTrickGrabList[i] = type;
                 break;
             }
         }
@@ -1445,11 +1445,11 @@ void cAIUnknown5820::addGrab(int type)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addToHistory__14cAIUnknown5820PC13tTrickNameDef);
+INCLUDE_ASM("_Unknown/tu_001551C0", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 #ifdef SKIP_ASM
 // 82.8%, see doc/problematic_functions.md
 // How many of the last tricks were this one. The trick takes the place of the oldest.
-int cAIUnknown5820::addToHistory(const tTrickNameDef* trick)
+int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
 {
     int count = 0;
     for (int i = 0; i < 5; i++) {
@@ -1469,10 +1469,10 @@ int cAIUnknown5820::addToHistory(const tTrickNameDef* trick)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", removeHUDfx__14cAIUnknown5820i);
+INCLUDE_ASM("_Unknown/tu_001551C0", removeHUDfx__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // Ends the events of a type.
-void cAIUnknown5820::removeHUDfx(int type)
+void cRiderMetrix::removeHUDfx(int type)
 {
     for (int i = 0; i < 12; i++) {
         tRiderScoreEvent* event = &Events[i];
@@ -1483,10 +1483,10 @@ void cAIUnknown5820::removeHUDfx(int type)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", addHUDfx__14cAIUnknown5820iiif);
+INCLUDE_ASM("_Unknown/tu_001551C0", addHUDfx__12cRiderMetrixiiif);
 #ifdef SKIP_ASM
 // Shows an event: in the place of the last one of its kind, or in a free one.
-void cAIUnknown5820::addHUDfx(int type, int value, int arg, float duration)
+void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
 {
     int index = -1;
     float best = 1.0f;
@@ -1522,16 +1522,16 @@ void cAIUnknown5820::addHUDfx(int type, int value, int arg, float duration)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", buildTrickName__14cAIUnknown5820P13tTrickNameDefiii);
+INCLUDE_ASM("_Unknown/tu_001551C0", buildTrickName__12cRiderMetrixP13tTrickNameDefiii);
 #ifdef SKIP_ASM
 // Works out which trick was made; 0 if it was none.
-int cAIUnknown5820::buildTrickName(tTrickNameDef* trick, int arg2, int type, int arg4)
+int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int arg4)
 {
     MEM_fill(trick, 0, sizeof(*trick));
-    if (Unknown10) {
+    if (InitTrickIsFakie) {
         Angle30 = -Angle30;
     }
-    if (Unknown20 == 4) {
+    if (InitTrickRailslideMode == 4) {
         Angle34 = -Angle34;
     }
     Angle30 = roundToHalfTurn(Angle30);
@@ -1559,19 +1559,19 @@ int cAIUnknown5820::buildTrickName(tTrickNameDef* trick, int arg2, int type, int
     }
     int grabs;
     for (grabs = 0; grabs < 3; grabs++) {
-        if (Unknown60[grabs] == 0) {
+        if (CurTrickGrabList[grabs] == 0) {
             break;
         }
     }
-    if (Unknown20) {
-        if (Unknown10) {
+    if (InitTrickRailslideMode) {
+        if (InitTrickIsFakie) {
             trick->takeoff = 3;
         } else {
             trick->takeoff = 2;
         }
     } else if (Unknown18) {
         trick->takeoff = 4;
-    } else if (Unknown10) {
+    } else if (InitTrickIsFakie) {
         trick->takeoff = 1;
     }
     if (spinIndex < 21 && flipIndex < 7) {
@@ -1617,18 +1617,18 @@ int cAIUnknown5820::buildTrickName(tTrickNameDef* trick, int arg2, int type, int
     if (arg2) {
         trick->land = 3;
     } else if (trick->special == 0 && (reps == 0 || trick->postSpin != 0)) {
-        if (type && !Unknown10) {
+        if (type && !InitTrickIsFakie) {
             trick->land = 2;
         } else if (spins == 0 && flips == 0 && grabs > 0) {
             trick->land = 1;
         }
     }
     if (grabs > 0) {
-        trick->grab = Unknown60[0];
+        trick->grab = CurTrickGrabList[0];
         if (grabs >= 2) {
             trick->toLate = 1;
             if (grabs == 2) {
-                trick->lateGrab = Unknown60[1];
+                trick->lateGrab = CurTrickGrabList[1];
             } else {
                 trick->lateGrab = 0x65;
             }
@@ -1642,17 +1642,17 @@ int cAIUnknown5820::buildTrickName(tTrickNameDef* trick, int arg2, int type, int
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", getTrickName__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", getTrickName__12cRiderMetrix);
 #ifdef SKIP_ASM
-const char* cAIUnknown5820::getTrickName()
+const char* cRiderMetrix::getTrickName()
 {
     return LastTrickName;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", writeToReplayFrame__14cAIUnknown5820P14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_001551C0", writeToReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAIUnknown5820::writeToReplayFrame(cBxReplayFrame* frame)
+void cRiderMetrix::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateMarker = 0xDEADBF1F;
     StateSize = 0x24C;
@@ -1660,60 +1660,60 @@ void cAIUnknown5820::writeToReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", readFromReplayFrame__14cAIUnknown5820P14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_001551C0", readFromReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAIUnknown5820::readFromReplayFrame(cBxReplayFrame* frame)
+void cRiderMetrix::readFromReplayFrame(cBxReplayFrame* frame)
 {
     frame->read(reinterpret_cast<char*>(this), 0x24C);
     gGenTrickName(LastTrickName, &LastTrick);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", checkTrickGoals__14cAIUnknown5820PC13tTrickNameDef);
+INCLUDE_ASM("_Unknown/tu_001551C0", checkTrickGoals__12cRiderMetrixPC13tTrickNameDef);
 #ifdef SKIP_ASM
 // Checks the trick against the lesson's, or against the rider's list of tricks to do.
-void cAIUnknown5820::checkTrickGoals(const tTrickNameDef* trick)
+void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
 {
-    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (replay && replay->isPlayback()) {
         return;
     }
-    int id = Rider->Unknown464->Unknown65;
+    int id = Rider->Entry->SlotId;
     if (id < 0) {
         return;
     }
     bool found = false;
-    tAIUnknownSlotInfo* info = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(id));
-    if (cAppMan::TheAppMan->Unknown730->LessonMan) {
+    tRiderSetup* info = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(id));
+    if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
-                          &getTrickDef(info->Unknown00, cAppMan::TheAppMan->Unknown730->LessonMan->Unknown4E8)->Name)) {
-            cAppMan::TheAppMan->Unknown730->LessonMan->func_0014C2A8();
+                          &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Unknown4E8)->Name)) {
+            cAppMan::TheAppMan->Game->LessonMan->func_0014C2A8();
         } else {
-            cAppMan::TheAppMan->Unknown730->LessonMan->func_0014C2B8();
+            cAppMan::TheAppMan->Game->LessonMan->func_0014C2B8();
         }
         return;
     }
     for (int i = 0; i < 30; i++) {
-        if (isSameTrick(trick, &getTrickDef(info->Unknown00, i)->Name)) {
+        if (isSameTrick(trick, &getTrickDef(info->Rider, i)->Name)) {
             int bit = 1 << i;
             if (!(info->Unknown08 & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
                 found = true;
-                *D_0032B390.func_00163F50(Rider->Unknown464->Unknown65) |= bit;
+                *gGameData.func_00163F50(Rider->Entry->SlotId) |= bit;
                 info->Unknown08 |= bit;
             }
         }
     }
     if (found) {
         addHUDfx(17, 0, 0, 1.2f);
-        gpBXAudio->func_002190F0();
+        gpBXAudio->PlayTrickGoalSound();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", isSameTrick__14cAIUnknown5820PC13tTrickNameDefT1);
+INCLUDE_ASM("_Unknown/tu_001551C0", isSameTrick__12cRiderMetrixPC13tTrickNameDefT1);
 #ifdef SKIP_ASM
 // Whether two tricks are the same for a lesson: rail, takeoff, land, orient and toLate don't count.
-bool cAIUnknown5820::isSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
+bool cRiderMetrix::isSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
 {
     if (a->special == b->special && a->grab == b->grab && a->lateGrab == b->lateGrab && a->spin == b->spin
         && a->postSpin == b->postSpin && a->flip == b->flip && a->reps == b->reps) {
@@ -1723,11 +1723,11 @@ bool cAIUnknown5820::isSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C50__14cAIUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C50__12cRiderMetrix);
 #ifdef SKIP_ASM
-int cAIUnknown5820::func_00157C50()
+int cRiderMetrix::func_00157C50()
 {
-    return cAppMan::TheAppMan->Unknown730->func_0017F1F0(Rider->Unknown460) && Rider->Unknown418 < 0;
+    return cAppMan::TheAppMan->Game->isFocusRider(Rider->AIIndex) && Rider->FinishTime < 0;
 }
 #endif
 

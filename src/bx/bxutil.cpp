@@ -21,17 +21,17 @@ unsigned int BXrand()
 }
 #endif
 
-INCLUDE_ASM("bx/bxutil", func_0023D4C8__FUi);
+INCLUDE_ASM("bx/bxutil", seedAIRandom__FUi);
 #ifdef SKIP_ASM
-void func_0023D4C8(unsigned int seed)
+void seedAIRandom(unsigned int seed)
 {
     AIrandom.seed(seed);
 }
 #endif
 
-INCLUDE_ASM("bx/bxutil", func_0023D4D8__Fv);
+INCLUDE_ASM("bx/bxutil", _AIrand__Fv);
 #ifdef SKIP_ASM
-unsigned int func_0023D4D8()
+unsigned int _AIrand()
 {
     return AIrandom.random();
 }
@@ -47,7 +47,7 @@ float AIfrand(float lo, float hi)
         float f;
     } value;
 
-    value.i = (func_0023D4D8() & 0x7FFFFF) | 0x3F800000;
+    value.i = (_AIrand() & 0x7FFFFF) | 0x3F800000;
     return lo + (hi - lo) * (value.f - 1.0f);
 }
 #endif
@@ -61,17 +61,17 @@ float AIrangernd(float c, float r)
 }
 #endif
 
-INCLUDE_ASM("bx/bxutil", func_0023D5B0__FP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxutil", saveAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void func_0023D5B0(cBxReplayFrame* data)
+void saveAIRandom(cBxReplayFrame* data)
 {
     AIrandom.func_002401B0(data);
 }
 #endif
 
-INCLUDE_ASM("bx/bxutil", func_0023D5C0__FP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxutil", restoreAIRandom__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void func_0023D5C0(cBxReplayFrame* data)
+void restoreAIRandom(cBxReplayFrame* data)
 {
     AIrandom.func_002401C8(data);
 }

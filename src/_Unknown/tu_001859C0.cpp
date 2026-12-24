@@ -8,10 +8,10 @@ const char* kCourseFileNames[12] = {
     "pipe_sky", "untrack_sky", "megaple_sky", "bigair_sky", "trick_sky", "alaska_sky",
 };
 
-INCLUDE_ASM("_Unknown/tu_001859C0", init__21cCourseResolveUnknown);
+INCLUDE_ASM("_Unknown/tu_001859C0", init__16cCourseResolvers);
 #ifdef SKIP_ASM
 // Empties every resolver (slot 1) and forgets the loaded courses.
-void cCourseResolveUnknown::init()
+void cCourseResolvers::init()
 {
     for (int i = 0; i < 10; i++) {
         getResolver(i)->InitCopy_();
@@ -20,10 +20,10 @@ void cCourseResolveUnknown::init()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001859C0", freeAll__21cCourseResolveUnknown);
+INCLUDE_ASM("_Unknown/tu_001859C0", freeAll__16cCourseResolvers);
 #ifdef SKIP_ASM
 // Frees every loaded course, the last one first.
-void cCourseResolveUnknown::freeAll()
+void cCourseResolvers::freeAll()
 {
     for (int i = 9; i >= 0; i--) {
         free(i);
@@ -32,10 +32,10 @@ void cCourseResolveUnknown::freeAll()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001859C0", free__21cCourseResolveUnknowni);
+INCLUDE_ASM("_Unknown/tu_001859C0", free__16cCourseResolversi);
 #ifdef SKIP_ASM
 // Frees the data of one course.
-void cCourseResolveUnknown::free(int index)
+void cCourseResolvers::free(int index)
 {
     cCourseResolve* resolve = getResolver(index);
     delete[] reinterpret_cast<char*>(resolve->RefMan.Header);

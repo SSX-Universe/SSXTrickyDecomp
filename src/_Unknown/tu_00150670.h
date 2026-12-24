@@ -6,9 +6,9 @@
 class cPadDevice;
 
 // The pad rumble of a player (unnamed; SSX 3 keeps its two levels in cPlayer itself).
-class cUnknown150A70 {
+class cPadRumble {
 public:
-    cUnknown150A70(cPadDevice* pad);
+    cPadRumble(cPadDevice* pad);
     // Descriptive name: adds a hit to the rumble, by the speed into the surface.
     void addHit(const t4Vector& velocity, const t4Vector& normal); // a hit
     // Descriptive name: adds an amount to the rumble, up to 2.

@@ -7,24 +7,24 @@
 #include "bx/asyncbigfile.h"
 
 class cPS2GraphicsMan;
-class cAIUnknown72C;
+class cTransitionMan;
 class cGame;
 class cFE3D;
 class cFont;
-class cUnknown1F8C98;
+class cPictureMan;
 
 // One model in the application's list. Size 0x84.
-struct tAIUnknown64Entry {
+struct tModelNameEntry {
     /* 0x00 */ char Path[0x40]; // "data/models/%s.big"
     /* 0x40 */ char Name[0x40];
     /* 0x80 */ int Unknown80;
 };
 
 // What the application keeps at 0x64 (unnamed): the list of the models' names. Size 0x634.
-class cAIUnknown64 {
+class cModelNameList {
 public:
-    cAIUnknown64();
-    ~cAIUnknown64();
+    cModelNameList();
+    ~cModelNameList();
     // Descriptive name: empties the list.
     void clear();
     // Descriptive name: the number of the entry with this name, or how many entries there are.
@@ -39,10 +39,10 @@ public:
     int getId(int index);
 
     /* 0x000 */ int Unknown000; // how many entries are filled in
-    /* 0x004 */ tAIUnknown64Entry Unknown004[12];
+    /* 0x004 */ tModelNameEntry Unknown004[12];
 };
 // Descriptive name: the name of a model in the list.
-const char* getModelEntryName(cAIUnknown64* list, int index);
+const char* getModelEntryName(cModelNameList* list, int index);
 
 // The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
 // pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
@@ -111,23 +111,25 @@ public:
 
     /* 0x00 */ cGameModule* ActiveModule; // SSX 3 name: the module that is running
     /* 0x04 */ cLoadModule* Module; // the loading screen
-    /* 0x08 */ int Unknown08; // the loading screens test it against 8 and 9
+    // Descriptive name: How far the loading has got, counted from 0 to 10 for the loading screen.
+    /* 0x08 */ int LoadStep; // the loading screens test it against 8 and 9
     /* 0x0C */ volatile int LoadState; // SSX 3 name: set by the load thread (kLoadFinished = 2, kLoadEnd = 3)
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ bool Unknown20; // set to leave Run
+    /* 0x10 */ int TimerTick;
+    /* 0x14 */ int MaxUpdateSteps;
+    /* 0x18 */ float GameRate;
+    /* 0x1C */ float FracTick;
+    // Descriptive name: Set to leave the loop that runs the modules.
+    /* 0x20 */ bool Quit; // set to leave Run
     /* 0x24 */ cPadCache* Pads;
     /* 0x28 */ cExecutionMan* ExecutionMan;
     // vtable pointer at 0x2C
 };
 
 // The particle textures (unnamed; the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
-class cUnknown1CAEF8 {
+class cEffectsLoader {
 public:
-    cUnknown1CAEF8();
-    ~cUnknown1CAEF8() {}
+    cEffectsLoader();
+    ~cEffectsLoader() {}
 
     /* 0x00 */ int Textures[38];
 };
@@ -172,59 +174,72 @@ public:
     int func_0017C380(int value) { return Unknown64.findId(value); }
     int func_0017C360(int index) { return Unknown64.getId(index); }
     // Descriptive name: sets the front end.
-    void setFE3D(cFE3D* value) { Unknown734 = value; }
+    void setFE3D(cFE3D* value) { FE3D = value; }
     // Descriptive name: sets the race game.
-    void setGame(cGame* value) { Unknown730 = value; }
+    void setGame(cGame* value) { Game = value; }
     // Descriptive name: the race game, 0 if it isn't running.
-    cGame* getGame() { return Unknown730; }
+    cGame* getGame() { return Game; }
     // Descriptive name: the front end, 0 if it isn't running.
-    cFE3D* getFE3D() { return Unknown734; }
+    cFE3D* getFE3D() { return FE3D; }
     // Descriptive name: the graphics manager.
-    cPS2GraphicsMan* getGraphicsMan() { return Unknown724; }
+    cPS2GraphicsMan* getGraphicsMan() { return GraphicsMan; }
     // Descriptive name: the pictures that drawing code takes by index.
-    void* getPictures() { return Unknown728; }
-    cAIUnknown72C* func_0017C328() { return Unknown72C; }
+    void* getPictures() { return Pictures; }
+    cTransitionMan* func_0017C328() { return Unknown72C; }
     // Descriptive name: whether the race game is running.
-    bool hasGame() { return Unknown730 != 0; }
+    bool hasGame() { return Game != 0; }
     // Descriptive name: whether the front end is running.
-    bool hasFE3D() { return Unknown734 != 0; }
+    bool hasFE3D() { return FE3D != 0; }
     // Descriptive name: the text table.
-    void* getTextTable() { return Unknown50; }
-    int func_0017C2F8() { return Unknown58; }
-    cFont* func_0017C2F0() { return Unknown5C; }
-    cFont* func_0017C2E8() { return Unknown60; }
+    void* getTextTable() { return TextTable; }
+    int func_0017C2F8() { return Language; }
+    cFont* func_0017C2F0() { return TitleFont; }
+    cFont* func_0017C2E8() { return MenuFont; }
     void func_0017C2E0() { Unknown698.close(); }
     bool func_0017C2D8() { return Unknown7C0; }
     void func_0017C2C8() { Unknown7C0 = !Unknown7C0; }
     bool func_0017C2C0() { return Unknown7C4; }
     void func_0017C2B0() { Unknown7C4 = !Unknown7C4; }
     int func_0017C2A8() { return Unknown738; }
-    char* func_0017C2A0() { return Unknown740; }
+    char* func_0017C2A0() { return BuildDate; }
 
-    /* 0x030 */ cUnknown1CAEF8* Unknown30;
-    /* 0x034 */ int Unknown34; // the open archives: data/char/anm.big
-    /* 0x038 */ int Unknown38; // data/char/mdlps2.big
-    /* 0x03C */ int Unknown3C; // data/char/brdps2.big
-    /* 0x040 */ int Unknown40; // data/char/texps2.big
-    /* 0x044 */ int Unknown44; // data/audio/audio.big
-    /* 0x048 */ int Unknown48; // data/audio/music.big
-    /* 0x04C */ int Unknown4C; // data/audio/speech.big
-    /* 0x050 */ void* Unknown50; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
+    /* 0x030 */ cEffectsLoader* EffectsLoader;
+    // Descriptive name: The handle of the open archive of the animations, data/char/anm.big.
+    /* 0x034 */ int AnimBigFile; // the open archives: data/char/anm.big
+    // Descriptive name: The handle of the open archive of the characters' models, data/char/mdlps2.big.
+    /* 0x038 */ int CharModelBigFile; // data/char/mdlps2.big
+    // Descriptive name: The handle of the open archive of the boards' models, data/char/brdps2.big.
+    /* 0x03C */ int BoardModelBigFile; // data/char/brdps2.big
+    // Descriptive name: The handle of the open archive of the characters' textures, data/char/texps2.big.
+    /* 0x040 */ int CharTextureBigFile; // data/char/texps2.big
+    /* 0x044 */ int mAudioBigFile; // data/audio/audio.big
+    /* 0x048 */ int mMusicBigFile; // data/audio/music.big
+    /* 0x04C */ int mSpeechBigFile; // data/audio/speech.big
+    // Descriptive name: The table of the game's texts in the chosen language, read from the locale file.
+    /* 0x050 */ void* TextTable; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
-    /* 0x058 */ tLanguage Unknown58; // the language
-    /* 0x05C */ cFont* Unknown5C; // the title font
-    /* 0x060 */ cFont* Unknown60; // the menu font
-    /* 0x064 */ cAIUnknown64 Unknown64;
+    // Descriptive name: The language the game runs in.
+    /* 0x058 */ tLanguage Language; // the language
+    // Descriptive name: The font of the titles, data/fonts/title.sfn.
+    /* 0x05C */ cFont* TitleFont; // the title font
+    // Descriptive name: The font of the menus.
+    /* 0x060 */ cFont* MenuFont; // the menu font
+    /* 0x064 */ cModelNameList Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
-    /* 0x724 */ cPS2GraphicsMan* Unknown724;
-    /* 0x728 */ cUnknown1F8C98* Unknown728;
-    /* 0x72C */ cAIUnknown72C* Unknown72C;
-    /* 0x730 */ cGame* Unknown730; // the running game
-    /* 0x734 */ cFE3D* Unknown734; // the front end's 3D module
+    // Descriptive name: The graphics manager.
+    /* 0x724 */ cPS2GraphicsMan* GraphicsMan;
+    // Descriptive name: The pictures of the menus and the race display.
+    /* 0x728 */ cPictureMan* Pictures;
+    /* 0x72C */ cTransitionMan* Unknown72C;
+    /* 0x730 */ cGame* Game; // the running game
+    // Descriptive name: The front end's module while it runs, 0 otherwise.
+    /* 0x734 */ cFE3D* FE3D; // the front end's 3D module
     /* 0x738 */ int Unknown738;
-    /* 0x73C */ int Unknown73C; // which module CreateModule makes next
-    /* 0x740 */ char Unknown740[0x80]; // the build's date and time
+    // Descriptive name: Which module CreateModule makes next.
+    /* 0x73C */ int NextModule; // which module CreateModule makes next
+    // Descriptive name: The text with the build's date and time.
+    /* 0x740 */ char BuildDate[0x80]; // the build's date and time
     /* 0x7C0 */ bool Unknown7C0;
     /* 0x7C4 */ bool Unknown7C4;
     /* 0x7C8 */ int Unknown7C8;

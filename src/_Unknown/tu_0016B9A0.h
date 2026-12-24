@@ -11,7 +11,8 @@ struct tCourseOrder {
 };
 // Descriptive name: The courses in the order the results go through them (8 entries).
 extern tCourseOrder kCourseOrder[8];
-extern tCourseOrder D_00335370[8]; // the same for the other kind of race: the values are its scores
+// Descriptive name: The order of the courses in showoff, with the scores for the medals.
+extern tCourseOrder kShowoffCourseOrder[8]; // the same for the other kind of race: the values are its scores
 
 // The place of a course in one of the two; the last one's entry if it isn't in there.
 // Descriptive name: the race order's entry for a venue, and its place.

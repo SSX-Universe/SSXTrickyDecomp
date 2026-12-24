@@ -11,16 +11,18 @@
 #endif
 
 #ifdef SKIP_ASM
-t3Vector func_00202520(const t3Vector& from, const t3Vector& to);
-void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
+// Descriptive name: the shortest turn from one set of angles to another.
+t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to);
+// Descriptive name: turns part of the way from one set of angles to another.
+void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
 void fSinCos(float angle, float* sine, float* cosine);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202520__FRC8t3VectorT0);
+INCLUDE_ASM("_Unknown/tu_00202520", getShortestTurn__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The shortest turn from one set of angles to the other: straight, or by way of the same direction written with every angle
 // half a turn further and the second one reversed.
-t3Vector func_00202520(const t3Vector& from, const t3Vector& to)
+t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to)
 {
     t3Vector direct;
     t3Vector other;
@@ -38,13 +40,13 @@ t3Vector func_00202520(const t3Vector& from, const t3Vector& to)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202758__FRC8t3VectorT0R8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_00202520", blendAngles__FRC8t3VectorT0R8t3Vectorf);
 #ifdef SKIP_ASM
 // Turns part of the way.
-void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
+void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
     // The match needs the name (74.8% without).
-    t3Vector turn = func_00202520(from, to);
+    t3Vector turn = getShortestTurn(from, to);
     out = from + amount * turn;
 }
 #endif
@@ -55,80 +57,80 @@ INCLUDE_ASM("_Unknown/tu_00202520", blendArrays__FPP8t3VectorT0Pfi);
 void blendArrays(t3Vector** angles, t3Vector** targets, float* amounts, int count)
 {
     for (int i = 0; i < count; i++) {
-        func_00202758(*angles[i], *targets[i], *angles[i], amounts[i]);
+        blendAngles(*angles[i], *targets[i], *angles[i], amounts[i]);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", reset__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", reset__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Starts over: no animations, and the joints as the model has them.
-void cAIUnknown7C0::reset()
+void cBoarderSkeleton::reset()
 {
-    Unknown28C = 0;
+    NumAnims = 0;
     Unknown288 = 0;
-    if (Unknown388) {
-        for (int i = 0; i < Unknown38C; i++) {
-            Unknown000[i] = Unknown388[i].Unknown24;
-            Unknown108[i] = Unknown388[i].Unknown18;
+    if (Joints) {
+        for (int i = 0; i < NumJoints; i++) {
+            JointAngles[i] = Joints[i].Unknown24;
+            JointPositions[i] = Joints[i].Unknown18;
         }
     } else {
-        for (int i = 0; i < Unknown38C; i++) {
-            Unknown210[i] = 0.0f;
+        for (int i = 0; i < NumJoints; i++) {
+            MorphWeights[i] = 0.0f;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", addAnim__13cAIUnknown7C0P13tSequenceAnimfffbi);
+INCLUDE_ASM("_Unknown/tu_00202520", addAnim__16cBoarderSkeletonP13tSequenceAnimfffbi);
 #ifdef SKIP_ASM
 // Adds an animation to the ones that are mixed.
-void cAIUnknown7C0::addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count)
+void cBoarderSkeleton::addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count)
 {
-    if (Unknown28C < 10) {
-        Unknown2B8[Unknown28C] = frame;
-        Unknown2E0[Unknown28C] = weight;
-        Unknown308[Unknown28C] = value;
-        Unknown330[Unknown28C] = isMirrored;
-        Unknown358[Unknown28C] = count;
-        Unknown290[Unknown28C++] = anim;
+    if (NumAnims < 10) {
+        AnimFrames[NumAnims] = frame;
+        AnimWeights[NumAnims] = weight;
+        Unknown308[NumAnims] = value;
+        AnimMirrored[NumAnims] = isMirrored;
+        AnimMasks[NumAnims] = count;
+        Anims[NumAnims++] = anim;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202990__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixAnimations__16cBoarderSkeleton);
 #ifdef SKIP_ASM
-void cAIUnknown7C0::func_00202990()
+void cBoarderSkeleton::mixAnimations()
 {
-    if (!Unknown28C) {
+    if (!NumAnims) {
         return;
     }
-    if (Unknown388) {
-        func_00202B00();
+    if (Joints) {
+        mixJoints();
     } else {
-        func_002029D8();
+        mixMorphs();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_002029D8__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixMorphs__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Adds up the weights of the morph targets.
-void cAIUnknown7C0::func_002029D8()
+void cBoarderSkeleton::mixMorphs()
 {
-    for (int i = 0; i < Unknown28C; i++) {
-        Unknown290[i]->setupTracks(Unknown388, Unknown38C);
-        for (int j = 0; j < Unknown38C; j++) {
-            tSequenceAnim* anim = Unknown290[i];
+    for (int i = 0; i < NumAnims; i++) {
+        Anims[i]->setupTracks(Joints, NumJoints);
+        for (int j = 0; j < NumJoints; j++) {
+            tSequenceAnim* anim = Anims[i];
             tAnimTrack* track = reinterpret_cast<tAnimTrack*>(&anim->Unknown0A4[anim->Unknown02C[j]]);
-            Unknown210[j] += Unknown2E0[i] * track->getValue(Unknown2B8[i]);
+            MorphWeights[j] += AnimWeights[i] * track->getValue(AnimFrames[i]);
         }
     }
     Unknown288 = 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202B00__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixJoints__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Descriptive name: SSX 3's t4Matrix::setRotation, the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
@@ -179,7 +181,7 @@ static inline t3Vector operator*(const t3Matrix& m, const t3Vector& v)
     return r;
 }
 
-// Descriptive names: the components, for writing and for reading. func_00202B00 matches only with them: retail keeps the
+// Descriptive names: the components, for writing and for reading. mixJoints matches only with them: retail keeps the
 // address of every component it writes.
 static inline float& refX(t3Vector& v)
 {
@@ -214,7 +216,7 @@ static inline t3Vector scale(const t3Vector& v, float factor)
 
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
-void cAIUnknown7C0::func_00202B00()
+void cBoarderSkeleton::mixJoints()
 {
     static float weights[22];
     static t3Vector angles[22];
@@ -229,7 +231,7 @@ void cAIUnknown7C0::func_00202B00()
     static float amounts[22];
 
     int count;
-    for (int i = 0; i < Unknown38C; i++) {
+    for (int i = 0; i < NumJoints; i++) {
         weights[i] = 0.0f;
         weights2[i] = 0.0f;
     }
@@ -237,8 +239,8 @@ void cAIUnknown7C0::func_00202B00()
     t3Vector* sumAngles = angles;
     t3Vector* sumPositions = positions;
     for (int pass = 0; pass < 2; pass++) {
-        for (int i = 0; i < Unknown28C; i++) {
-            int mask = Unknown358[i];
+        for (int i = 0; i < NumAnims; i++) {
+            int mask = AnimMasks[i];
             if (pass == 0 && mask == 0xFFFFFFFF) {
                 continue;
             }
@@ -246,71 +248,71 @@ void cAIUnknown7C0::func_00202B00()
                 continue;
             }
             count = 0;
-            Unknown290[i]->setupTracks(Unknown388, Unknown38C);
-            for (int j = 0; j < Unknown38C; j++) {
+            Anims[i]->setupTracks(Joints, NumJoints);
+            for (int j = 0; j < NumJoints; j++) {
                 if (!((mask >> (j + Unknown390)) & 1)) {
                     continue;
                 }
                 if (weights[j] == 1.0f) {
                     continue;
                 }
-                int joint = Unknown330[i] ? Unknown388[j].Unknown16 : j;
-                int track = Unknown290[i]->Unknown02C[joint];
-                if (Unknown388[j].Flags & 5) {
-                    if (Unknown388[j].Flags & 1) {
-                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
-                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
-                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
-                        position[j] *= Unknown380;
+                int joint = AnimMirrored[i] ? Joints[j].Unknown16 : j;
+                int track = Anims[i]->Unknown02C[joint];
+                if (Joints[j].Flags & 5) {
+                    if (Joints[j].Flags & 1) {
+                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        position[j] *= Scale;
                     } else {
-                        position[j] = Unknown388[joint].Unknown18;
+                        position[j] = Joints[joint].Unknown18;
                     }
-                    if (Unknown388[j].Unknown10 == -1) {
+                    if (Joints[j].Unknown10 == -1) {
                         t4Matrix matrix = t4Matrix::Identity;
                         rotate(matrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown308[i]);
                         position[j] = as3Matrix(matrix) * position[j];
                     }
-                    if (Unknown330[i]) {
-                        refX(position[j]) = refX(position[j]) * getX(Unknown388[j].Unknown48);
-                        refY(position[j]) = refY(position[j]) * getY(Unknown388[j].Unknown48);
-                        refZ(position[j]) = refZ(position[j]) * getZ(Unknown388[j].Unknown48);
+                    if (AnimMirrored[i]) {
+                        refX(position[j]) = refX(position[j]) * getX(Joints[j].Unknown48);
+                        refY(position[j]) = refY(position[j]) * getY(Joints[j].Unknown48);
+                        refZ(position[j]) = refZ(position[j]) * getZ(Joints[j].Unknown48);
                     }
                 }
-                if (Unknown388[j].Flags & 0xA) {
-                    if (Unknown388[j].Flags & 2) {
-                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
-                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
-                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
+                if (Joints[j].Flags & 0xA) {
+                    if (Joints[j].Flags & 2) {
+                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
                     } else {
-                        angle[j] = Unknown388[joint].Unknown24;
+                        angle[j] = Joints[joint].Unknown24;
                     }
-                    if (Unknown388[j].Unknown10 == -1) {
+                    if (Joints[j].Unknown10 == -1) {
                         refZ(angle[j]) += Unknown308[i];
                     }
-                    if (Unknown330[i]) {
-                        refX(angle[j]) = getX(Unknown388[j].Unknown30) + refX(angle[j]) * getX(Unknown388[j].Unknown3C);
-                        refY(angle[j]) = getY(Unknown388[j].Unknown30) + refY(angle[j]) * getY(Unknown388[j].Unknown3C);
-                        refZ(angle[j]) = getZ(Unknown388[j].Unknown30) + refZ(angle[j]) * getZ(Unknown388[j].Unknown3C);
+                    if (AnimMirrored[i]) {
+                        refX(angle[j]) = getX(Joints[j].Unknown30) + refX(angle[j]) * getX(Joints[j].Unknown3C);
+                        refY(angle[j]) = getY(Joints[j].Unknown30) + refY(angle[j]) * getY(Joints[j].Unknown3C);
+                        refZ(angle[j]) = getZ(Joints[j].Unknown30) + refZ(angle[j]) * getZ(Joints[j].Unknown3C);
                     }
                 }
                 if (sums[j] == 0.0f) {
-                    sums[j] = Unknown2E0[i];
-                    if (Unknown388[j].Flags & 5) {
+                    sums[j] = AnimWeights[i];
+                    if (Joints[j].Flags & 5) {
                         sumPositions[j] = position[j];
                     }
-                    if (Unknown388[j].Flags & 0xA) {
+                    if (Joints[j].Flags & 0xA) {
                         sumAngles[j] = angle[j];
                     }
                 } else {
-                    float sum = Unknown2E0[i] + sums[j];
+                    float sum = AnimWeights[i] + sums[j];
                     float inverse = 1.0f / sum;
-                    float amount = Unknown2E0[i] * inverse;
+                    float amount = AnimWeights[i] * inverse;
                     float rest = sums[j] * inverse;
                     sums[j] = sum;
-                    if (Unknown388[j].Flags & 5) {
+                    if (Joints[j].Flags & 5) {
                         sumPositions[j] = scale(position[j], amount) + scale(sumPositions[j], rest);
                     }
-                    if (Unknown388[j].Flags & 0xA) {
+                    if (Joints[j].Flags & 0xA) {
                         targets[count] = &angle[j];
                         results[count] = &sumAngles[j];
                         amounts[count] = amount;
@@ -325,29 +327,29 @@ void cAIUnknown7C0::func_00202B00()
         sumPositions = positions2;
     }
     count = 0;
-    for (int i = 0; i < Unknown38C; i++) {
+    for (int i = 0; i < NumJoints; i++) {
         if (weights[i] == 1.0f) {
-            if (Unknown388[i].Flags & 5) {
-                Unknown108[i] = positions[i];
+            if (Joints[i].Flags & 5) {
+                JointPositions[i] = positions[i];
             }
-            if (Unknown388[i].Flags & 0xA) {
-                Unknown000[i] = angles[i];
+            if (Joints[i].Flags & 0xA) {
+                JointAngles[i] = angles[i];
             }
         } else if (weights[i] == 0.0f) {
-            if (Unknown388[i].Flags & 5) {
-                Unknown108[i] = positions2[i];
+            if (Joints[i].Flags & 5) {
+                JointPositions[i] = positions2[i];
             }
-            if (Unknown388[i].Flags & 0xA) {
-                Unknown000[i] = angles2[i];
+            if (Joints[i].Flags & 0xA) {
+                JointAngles[i] = angles2[i];
             }
         } else {
-            if (Unknown388[i].Flags & 5) {
-                Unknown108[i] = scale(positions[i], weights[i]) + scale(positions2[i], 1.0f - weights[i]);
+            if (Joints[i].Flags & 5) {
+                JointPositions[i] = scale(positions[i], weights[i]) + scale(positions2[i], 1.0f - weights[i]);
             }
-            if (Unknown388[i].Flags & 0xA) {
-                Unknown000[i] = angles2[i];
+            if (Joints[i].Flags & 0xA) {
+                JointAngles[i] = angles2[i];
                 targets[count] = &angles[i];
-                results[count] = &Unknown000[i];
+                results[count] = &JointAngles[i];
                 amounts[count] = weights[i];
                 count++;
             }
@@ -563,7 +565,7 @@ void cSkelSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00202520", __13cSkelSequence);
 
-INCLUDE_RODATA("_Unknown/tu_00202520", D_0039E468);
+INCLUDE_RODATA("_Unknown/tu_00202520", kAnimIDInvalid);
 
 INCLUDE_RODATA("_Unknown/tu_00202520", D_0039E470);
 

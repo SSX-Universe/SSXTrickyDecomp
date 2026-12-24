@@ -79,64 +79,64 @@ public:
 class cFE3DThing : public cListNode {
 public:
     cFE3DThing()
-        : Unknown10(0),
-          Unknown14(true),
+        : Active(0),
+          Visible(true),
           Unknown18(false),
           Unknown1C(false),
-          Unknown20(0),
-          Unknown24(0),
-          Unknown28(1),
+          TweenKind(0),
+          TweenTime(0),
+          TweenDuration(1),
           Unknown2C(0),
-          Unknown30(0),
+          TweenReversed(0),
           Unknown40(0.0f, 0.0f, 0.0f, 0.0f),
           Unknown50(0.0f, 0.0f, 0.0f, 0.0f),
-          Unknown60(1.0f, 1.0f, 1.0f, 1.0f),
-          Unknown70(0),
+          Colour(1.0f, 1.0f, 1.0f, 1.0f),
+          DrawLayer(0),
           Unknown74(0)
     {
-        Unknown80 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-        Unknown90 = t3Vector(0.0f, 0.0f, 0.0f);
+        Position = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        Rotation = t3Vector(0.0f, 0.0f, 0.0f);
     }
     virtual ~cFE3DThing() {}
     // Descriptive name: Returns the flag that setActive (slot 3) stores.
-    int isActive() { return Unknown10; }
+    int isActive() { return Active; }
     // Descriptive name: Returns the flag that setVisible (slot 4) stores; the render functions test it.
-    int isVisible() { return Unknown14; }
+    int isVisible() { return Visible; }
     // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
-    virtual void setActive(int value) { Unknown10 = value; }
+    virtual void setActive(int value) { Active = value; }
     // Descriptive name: Stores the visible flag that isVisible returns.
-    virtual void setVisible(bool value) { Unknown14 = value; }
+    virtual void setVisible(bool value) { Visible = value; }
     virtual void setActiveDefaultStartData();
     virtual void skipActivity();
     virtual void resetActivity();
     // Descriptive name: Whether the tween runs from its target to its start.
-    int isTweenReversed() { return Unknown30; }
+    int isTweenReversed() { return TweenReversed; }
     // Descriptive name: Stores whether the tween runs from its target to its start.
-    void setTweenReversed(int value) { Unknown30 = value; }
+    void setTweenReversed(int value) { TweenReversed = value; }
     // Descriptive name: Returns the kind of tween: position, size or colour.
-    int getTweenKind() { return Unknown20; }
+    int getTweenKind() { return TweenKind; }
     // Descriptive name: Stores the kind of tween: position, size or colour.
-    void setTweenKind(int value) { Unknown20 = value; }
+    void setTweenKind(int value) { TweenKind = value; }
     // Descriptive name: Returns the tween's current frame.
-    int getTweenTime() { return Unknown24; }
+    int getTweenTime() { return TweenTime; }
     // Descriptive name: Stores the tween's current frame.
-    void setTweenTime(int value) { Unknown24 = value; }
+    void setTweenTime(int value) { TweenTime = value; }
     // Descriptive name: Returns the tween's duration in frames.
-    int getTweenDuration() { return Unknown28; }
+    int getTweenDuration() { return TweenDuration; }
     // Descriptive name: Stores the tween's duration in frames.
-    void setTweenDuration(int value) { Unknown28 = value; }
+    void setTweenDuration(int value) { TweenDuration = value; }
     virtual void updateActivity() {}
-    virtual void unknownSlot9(const tVec4F& value) { Unknown60 = value; }
+    virtual void unknownSlot9(const tVec4F& value) { Colour = value; }
     // Descriptive name: Builds a colour from four floats and passes it to the virtual setColour (slot 9).
     void setColour(float x, float y, float z, float w) { unknownSlot9(tVec4F(x, y, z, w)); }
     // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
-    tVec4F* getColour() { return &Unknown60; }
+    tVec4F* getColour() { return &Colour; }
     // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
-    void getColour(tVec4F* out) { *out = Unknown60; }
+    void getColour(tVec4F* out) { *out = Colour; }
     // Descriptive name: Returns 0x70, the layer offset.
-    int getDrawLayer() { return Unknown70; }
+    int getDrawLayer() { return DrawLayer; }
     // Descriptive name: Stores 0x70, which every render function adds to the current graphics layer.
-    void setDrawLayer(int value) { Unknown70 = value; }
+    void setDrawLayer(int value) { DrawLayer = value; }
 
     void func_002ACBF8(int value) { Unknown74 = value; }
     int func_002ACBF0() { return Unknown74; }
@@ -144,16 +144,16 @@ public:
     virtual void renderText() {}
     virtual void update() { updateActivity(); }
     // Descriptive name: Returns a pointer to the position.
-    t4Vector* getPositionPtr() { return &Unknown80; }
+    t4Vector* getPositionPtr() { return &Position; }
     // Descriptive name: Copies the position at 0x80 out.
-    void getPosition(t4Vector* out) { *out = Unknown80; }
+    void getPosition(t4Vector* out) { *out = Position; }
     // Descriptive name: Moves the thing by the difference to the wanted position, through offset (slot 13).
     // It stands before the function that it calls: in retail this one is always in line and still calls the other one.
     void setPosition(float x, float y, float z, float w) { setPosition(t4Vector(x, y, z, w)); }
     // Descriptive name: Moves the thing by the difference to the wanted position, through offset (slot 13).
     void setPosition(const t4Vector& value)
     {
-        t4Vector offset = value - Unknown80;
+        t4Vector offset = value - Position;
         offset[3] = 1.0f;
         unknownSlot13(offset);
     }
@@ -161,16 +161,16 @@ public:
     {
         t4Vector offset = value;
         offset.Vector.W = 0.0f;
-        Unknown80 += offset;
+        Position += offset;
     }
     // Descriptive name: Returns a pointer to the rotation.
-    t3Vector* getRotationPtr() { return &Unknown90; }
+    t3Vector* getRotationPtr() { return &Rotation; }
     // Descriptive name: Copies the rotation out.
-    void getRotation(t3Vector* out) { *out = Unknown90; }
+    void getRotation(t3Vector* out) { *out = Rotation; }
     // Descriptive name: Stores the rotation from three floats.
     void setRotation(float x, float y, float z) { setRotation(t3Vector(x, y, z)); }
     // Descriptive name: Stores the rotation.
-    void setRotation(const t3Vector& value) { Unknown90 = value; }
+    void setRotation(const t3Vector& value) { Rotation = value; }
     virtual int unknownSlot14() { return 1; }
     // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
     virtual int isWidget() { return 0; }
@@ -204,24 +204,34 @@ public:
     virtual int isNameEntry() { return 0; }
     virtual int unknownSlot27() { return 0; }
 
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ bool Unknown14;
+    // Descriptive name: Whether the thing is updated.
+    /* 0x10 */ int Active;
+    // Descriptive name: Whether the thing is drawn.
+    /* 0x14 */ bool Visible;
     /* 0x18 */ bool Unknown18;
     /* 0x1C */ bool Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ int Unknown28;
+    // Descriptive name: Which way the thing moves between its two states.
+    /* 0x20 */ int TweenKind;
+    // Descriptive name: The frames the move has run.
+    /* 0x24 */ int TweenTime;
+    // Descriptive name: The frames the move takes.
+    /* 0x28 */ int TweenDuration;
     /* 0x2C */ int Unknown2C;
-    /* 0x30 */ int Unknown30;
+    // Descriptive name: Whether the move runs backwards.
+    /* 0x30 */ int TweenReversed;
     /* 0x34 */ int Unknown34[3];
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ t4Vector Unknown50;
-    /* 0x60 */ tVec4F Unknown60;
-    /* 0x70 */ int Unknown70;
+    // Descriptive name: The colour the thing is drawn with, alpha first.
+    /* 0x60 */ tVec4F Colour;
+    // Descriptive name: How many layers above the current one the thing is drawn.
+    /* 0x70 */ int DrawLayer;
     /* 0x74 */ int Unknown74;
     /* 0x78 */ int Unknown78[2];
-    /* 0x80 */ t4Vector Unknown80;
-    /* 0x90 */ t3Vector Unknown90;
+    // Descriptive name: Where the thing is.
+    /* 0x80 */ t4Vector Position;
+    // Descriptive name: The turns of the thing about the three axes.
+    /* 0x90 */ t3Vector Rotation;
     /* 0x9C */ int Unknown9C;
 };
 

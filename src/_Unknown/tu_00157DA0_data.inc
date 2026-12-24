@@ -1,7 +1,8 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
-// Names hashed into D_003BDB40.
-static char* D_003242A0[0x584] = {
+// Names hashed into gAnimationNameHashes.
+// Descriptive name: The names of the animations.
+static char* kAnimationNames[0x584] = {
     "bxA_FALLRECOVER", "bxA_FLIPCYCLEBWD", "bxA_FLIPCYCLEFWD", "bxA_MISTYCYCLEBS", "bxA_MISTYCYCLEFS",
     "bxA_RODEOCYCLEBS", "bxA_RODEOCYCLEFS", "bxA_SPINCYCLEBS", "bxA_SPINCYCLEFS", "bxA_INTOFLIPBWD", "bxA_INTOFLIPFWD",
     "bxA_INTOMISTYBS", "bxA_INTOMISTYFS", "bxA_INTORODEOBS", "bxA_INTORODEOFS", "bxA_INTOSPINBS", "bxA_INTOSPINFS",
@@ -224,7 +225,8 @@ static char* D_003242A0[0x584] = {
 };
 
 
-static const char* D_003258B0[446] = {
+// Descriptive name: The names of the animation banks.
+static const char* kAnimBankNames[446] = {
     "cmanim", "bxanim", "exanim", "franim", "feanim", "ed2anim", "lu2anim", "kr2anim", "mr2anim", "ps2anim", "br2anim",
     "jp2anim", "stg_com_1", "stg_com_2", "stg_com_3", "stg_com_4", "Mac_Vgari", "Mac_Vsnow", "Mac_Velys", "Mac_Vmesa",
     "Mac_Vmerc", "Mac_Vtoky", "Mac_Valoh", "Mac_Valas", "Mac_Vuntr", "Mac_Vpipe", "Edd_Vgari", "Edd_Vsnow", "Edd_Velys",

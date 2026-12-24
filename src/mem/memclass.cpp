@@ -16,11 +16,11 @@ void func_002CD250(void)
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD278);
+INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
 // Lays out a class over the memory: a low block holding the class, one free block and a high end block. Returns the
 // free block's size.
-int func_002CD278(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
+int MEMCLASS_create(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
                   int endmarks, int arg9, int names, int lock, int (*arg12)(void))
 {
     char buf[256];
@@ -90,10 +90,10 @@ int MEMCLASS_remove(int classID)
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD570);
+INCLUDE_ASM("mem/memclass", MEMCLASS_purge);
 #ifdef SKIP_ASM
 // Frees every block of a class but its end blocks.
-void func_002CD570(int classID)
+void MEMCLASS_purge(int classID)
 {
     MEMBLOCK* block = memclass[classID & 0xF]->bottomblock;
     while (block) {
@@ -105,10 +105,10 @@ void func_002CD570(int classID)
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD5D8);
+INCLUDE_ASM("mem/memclass", MEMCLASS_getfree);
 #ifdef SKIP_ASM
 // The first unused class id from 3 up.
-int func_002CD5D8(void)
+int MEMCLASS_getfree(void)
 {
     int i;
     for (i = 3; i < 16 && memclass[i] != 0; i++) {

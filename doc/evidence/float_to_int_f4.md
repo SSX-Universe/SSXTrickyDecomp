@@ -14,7 +14,7 @@ Source: every `cvt.w.s` in `asm/` (781 sites). Only the 511 followed by `mfc1` w
 
 **Mixed units ($f4 / other)**: _Unknown/tu_001C7E90 2/6, _Unknown/tu_001EA408 1/30, ai/boarder 2/6, bx/text_00127298 1/13, bx/text_001CC088 2/2, bx/text_00259030 10/2, render/bxps2tex 5/1, render/ps2graphicsman 20/62, snd/ps2/dtsencoder 2/5, sound/bxaudio 41/13, ui/hudoverlay 5/4, ui/overlayman 5/10
 
-**Functions that mix them ($f4 / other)**: func_001C9740 2/1, func_001EB0A8 1/16, render__21cAIUnknown3E0Part1C20 1/7, func_001CC190 2/2, func_0025A160 2/2, DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB 1/9, FlipDisplayBuffers__15cPS2GraphicsManbb 3/1, func_001DFF88 1/3, func_002D76D0 1/1, func_002D7F38 1/1, func_0020E730 1/1, drawPictures 1/1, func_001B1278 4/2
+**Functions that mix them ($f4 / other)**: func_001C9740 2/1, drawSun 1/16, render__21cAIUnknown3E0Part1C20 1/7, placeHalos 2/2, getLightsAt 2/2, DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB 1/9, FlipDisplayBuffers__15cPS2GraphicsManbb 3/1, DrawCharShadowModel 1/3, func_002D76D0 1/1, func_002D7F38 1/1, func_0020E730 1/1, drawPictures 1/1, func_001B1278 4/2
 
 ## 2. Is $f4 just the first free register?
 
@@ -30,19 +30,19 @@ Not found: no $f4 site has 0.5/-0.5 and a compare before it. What does precede i
 
 ## 4. Functions with `cvt.w.s $f4`
 
-Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__14cAIUnknown5820f and evCollectMultiplier__14cAIUnknown5820f match; func_001160F8__8cAIWorldRC6t4vect got lower.
+Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__12cRiderMetrixf and evCollectMultiplier__12cRiderMetrixf match; requestCellsAround__8cAIWorldRC6t4vect got lower.
 
 Partials (20):
 
 | unit | function | sites | now |
 |---|---|---|---|
-| _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__14cAIUnknown5820` | 1 | 79.8% |
-| _Unknown/tu_001551C0 | `getCurTrickPoints__14cAIUnknown5820` | 1 | 78.5% |
-| _Unknown/tu_001551C0 | `addTimeBonus__14cAIUnknown5820f` | 4 | 61.5% |
-| _Unknown/tu_001551C0 | `func_00155C60__14cAIUnknown5820if` | 2 | 48.8% |
-| _Unknown/tu_001551C0 | `evCollectMultiplier__14cAIUnknown5820f` | 4 | 69.5% |
+| _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__12cRiderMetrix` | 1 | 79.8% |
+| _Unknown/tu_001551C0 | `getCurTrickPoints__12cRiderMetrix` | 1 | 78.5% |
+| _Unknown/tu_001551C0 | `addTimeBonus__12cRiderMetrixf` | 4 | 61.5% |
+| _Unknown/tu_001551C0 | `func_00155C60__12cRiderMetrixif` | 2 | 48.8% |
+| _Unknown/tu_001551C0 | `evCollectMultiplier__12cRiderMetrixf` | 4 | 69.5% |
 | ai/ai | `OnUpdate__17cCountdownHandlerR3cAI` | 1 | 91.9% |
-| ai/aiworld | `func_001160F8__8cAIWorldRC6t4vect` | 2 | 57.1% |
+| ai/aiworld | `requestCellsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |
 | ai/boarder | `updateGridCell__8cBoarder` | 2 | 35.9% |
 | object/railmannode | `__10cBoostNodeiiP15tInstanceRecordP14tMakeBoostData` | 1 | 35.6% |
 | object/railmannode | `__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData` | 2 | 61.2% |
@@ -54,8 +54,8 @@ Partials (20):
 | object/railmannode | `signal__12cTexFlipNodeif` | 1 | 75.8% |
 | object/railmannode | `signal__20cUVScrollTexFlipNodeif` | 1 | 68.4% |
 | render/bxps2tex | `AddClearPacket__10cPS2TexManiRC5tARGBRPUl` | 4 | 25.8% |
-| sound/bxaudio | `func_0021A6F0__FP8cBoarder` | 1 | 98.8% |
-| sound/bxaudio | `func_0021A710__FP8cBoarder` | 1 | 85.8% |
+| sound/bxaudio | `GetDigForce__FP8cBoarder` | 1 | 98.8% |
+| sound/bxaudio | `GetLeanAmount__FP8cBoarder` | 1 | 85.8% |
 
 No C++ body yet (53):
 
@@ -68,21 +68,21 @@ No C++ body yet (53):
 | _Unknown/tu_00198810 | `func_0019A778` | 1 |
 | _Unknown/tu_00198810 | `signal__15cAnimObjectNodeif` | 1 |
 | _Unknown/tu_001C7E90 | `func_001C9740` | 2 |
-| _Unknown/tu_001EA408 | `func_001EB0A8` | 1 |
-| _Unknown/tu_002008F8 | `renderPatches__FP17cObjUnknown346488` | 4 |
-| _Unknown/tu_0025EC60 | `func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi` | 2 |
+| _Unknown/tu_001EA408 | `drawSun` | 1 |
+| _Unknown/tu_002008F8 | `renderPatches__FP11cCourseData` | 4 |
+| _Unknown/tu_0025EC60 | `listGroupsNear__FP11cCourseDataPC11cRenderViewi` | 2 |
 | bx/text_00127298 | `render__21cAIUnknown3E0Part1C20` | 1 |
 | bx/text_00194138 | `draw` | 2 |
 | bx/text_00194138 | `draw` | 2 |
-| bx/text_001CC088 | `func_001CC190` | 2 |
+| bx/text_001CC088 | `placeHalos` | 2 |
 | bx/text_00259030 | `getGroundHeight` | 2 |
 | bx/text_00259030 | `splineIntersect` | 2 |
-| bx/text_00259030 | `func_0025A160` | 2 |
+| bx/text_00259030 | `getLightsAt` | 2 |
 | bx/text_00259030 | `terrainIntersect` | 2 |
 | bx/text_00259030 | `staticObjectIntersect` | 2 |
-| fe/fe3dstates_character | `func_00285230` | 3 |
-| main/loadmodules | `func_0024A188` | 3 |
-| main/loadmodules | `func_0024BBD0` | 6 |
+| fe/fe3dstates_character | `createBestsPage` | 3 |
+| main/loadmodules | `setupTexts` | 3 |
+| main/loadmodules | `setupTexts` | 6 |
 | object/railmannode | `func_0013FDD0` | 2 |
 | object/railmannode | `func_001400D8` | 1 |
 | object/railmannode | `func_001430B8` | 1 |
@@ -94,12 +94,12 @@ No C++ body yet (53):
 | object/railmannode | `func_001478F0` | 1 |
 | render/bxps2tex | `UpdateLodSettings__10cPS2TexMan` | 1 |
 | render/ps2bezierman | `func_001D9F58` | 6 |
-| render/ps2bezierman | `func_001DA5C8` | 6 |
+| render/ps2bezierman | `drawQueued` | 6 |
 | render/ps2graphicsman | `DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB` | 1 |
 | render/ps2graphicsman | `FlipDisplayBuffers__15cPS2GraphicsManbb` | 3 |
 | render/ps2graphicsman | `func_001DC3E0` | 4 |
 | render/ps2graphicsman | `func_001DCE08` | 4 |
-| render/ps2graphicsman | `func_001DFF88` | 1 |
+| render/ps2graphicsman | `DrawCharShadowModel` | 1 |
 | render/ps2graphicsman | `GetScreenCoord` | 3 |
 | render/ps2graphicsman | `func_001E89C0` | 4 |
 | snd/ps2/dtsencoder | `func_002D76D0` | 1 |
@@ -107,9 +107,9 @@ No C++ body yet (53):
 | sound/bxaudio | `func_0020E730` | 1 |
 | sound/bxaudio | `func_0020EE58__8cBXAudioif` | 1 |
 | sound/bxaudio | `func_00216D58` | 16 |
-| sound/bxaudio | `func_002174F8` | 16 |
-| sound/bxaudio | `func_0021A6A8__FP8cBoarder` | 1 |
-| sound/bxaudio | `func_0021AE90__FP15tAudioUnknown50P8cBoarderPiT2` | 4 |
+| sound/bxaudio | `Lift` | 16 |
+| sound/bxaudio | `GetSlipSpeed__FP8cBoarder` | 1 |
+| sound/bxaudio | `RunBoardProgram__FP10tBoardProgP8cBoarderPiT2` | 4 |
 | ui/hudoverlay | `drawPictures` | 1 |
 | ui/hudoverlay | `updateOverlay__11cHUDOverlay` | 4 |
 | ui/overlayman | `func_001B0998` | 1 |

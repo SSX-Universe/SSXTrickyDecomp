@@ -11,10 +11,14 @@
 #include "realthread.h"
 #include "realtimer.h"
 
-extern unsigned int* D_003CDD14;
-extern unsigned int* D_003CDD18;
-extern unsigned int* D_003CDD1C;
-extern unsigned int* D_003CDD20;
+// Descriptive name: The end of the marked memory before the heap.
+extern unsigned int* gPreHeapEnd;
+// Descriptive name: The start of the marked memory before the heap.
+extern unsigned int* gPreHeapStart;
+// Descriptive name: The start of the marked memory after the heap.
+extern unsigned int* gPostHeapStart;
+// Descriptive name: The end of the marked memory after the heap.
+extern unsigned int* gPostHeapEnd;
 
 void debug_printf(const char* format, ...);
 
@@ -174,10 +178,10 @@ INCLUDE_ASM("bx/ps2main", markFreeMemory__FPUiT0T0);
 void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase)
 {
     unsigned int here[4];
-    D_003CDD14 = preHeapEnd;
-    D_003CDD18 = preHeapStart;
-    D_003CDD1C = stackBase;
-    D_003CDD20 = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned int>(here) | 0xFFFF);
+    gPreHeapEnd = preHeapEnd;
+    gPreHeapStart = preHeapStart;
+    gPostHeapStart = stackBase;
+    gPostHeapEnd = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned int>(here) | 0xFFFF);
     for (unsigned int* p = preHeapStart; p < preHeapEnd; p++) {
         *p = 0xDEAFC0ED;
     }
@@ -192,21 +196,21 @@ INCLUDE_ASM("bx/ps2main", reportUsedMemory__Fv);
 // Reports how much of both was used.
 void reportUsedMemory()
 {
-    if (!D_003CDD14) {
+    if (!gPreHeapEnd) {
         return;
     }
-    unsigned int* p = D_003CDD14 - 1;
-    for (; p >= D_003CDD18; p--) {
+    unsigned int* p = gPreHeapEnd - 1;
+    for (; p >= gPreHeapStart; p--) {
         if (*p != 0xDEAFC0ED) {
             break;
         }
     }
-    debug_printf("Pre heap space used: %d\n", p - D_003CDD18);
-    p = D_003CDD1C;
+    debug_printf("Pre heap space used: %d\n", p - gPreHeapStart);
+    p = gPostHeapStart;
     while (*p == 0xDEAFC0ED) {
         p++;
     }
-    debug_printf("Post heap space used: %d\n", D_003CDD20 - p);
+    debug_printf("Post heap space used: %d\n", gPostHeapEnd - p);
 }
 #endif
 
@@ -270,7 +274,7 @@ void bxInit()
     for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
         *p = 0xDEAFC0DE;
     }
-    func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
+    MEM_initadr(reinterpret_cast<void*>(heapStart), heapSize);
     markFreeMemory(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
                   reinterpret_cast<unsigned int*>(heapEnd));
     REAL__inittimer(0x3C);

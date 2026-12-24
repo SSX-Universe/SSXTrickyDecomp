@@ -272,7 +272,8 @@ struct tPose {
     tPose() {}
     tPose(const t4Matrix& m); // 0x002504F0
     tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
-    t4Matrix func_00250428() const; // as a matrix
+    // Descriptive name: returns the rotation and the position as a matrix.
+    t4Matrix toMatrix() const; // as a matrix
 
     /* 0x00 */ t4Vector P;
     /* 0x10 */ tquat Q;
@@ -305,7 +306,7 @@ inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
 // compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's have a
 // "memory" clobber; in Tricky GCC moves loads and stores across +, -, *, / and +=, -=, *= (cFE3DWidget's slot 8,
-// func_00236530, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
+// getMassProperties, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;

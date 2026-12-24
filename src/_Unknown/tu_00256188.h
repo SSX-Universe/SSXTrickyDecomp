@@ -5,12 +5,12 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 
-// The object at D_00346480 that cAIFwdDiffCache runs the VU0 patch tesselation through (unnamed class; the SSX 3
+// The object at gPatchTessellator that cAIFwdDiffCache runs the VU0 patch tesselation through (unnamed class; the SSX 3
 // decomp's tVu0Patch). The last three methods are EA's hand-written VU0 code.
-class cUnknown346480 {
+class cPatchTessellator {
 public:
-    cUnknown346480() : Channel(0) {}
-    ~cUnknown346480();
+    cPatchTessellator() : Channel(0) {}
+    ~cPatchTessellator();
     // Descriptive name: looks up the channel the patches are sent through. Inlined in retail: written in place in
     // cApplication::Init, the only caller, that function drops to 93%.
     void open() { Channel = sceDmaGetChan(0); }
@@ -31,6 +31,7 @@ public:
 
     /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
 };
-extern cUnknown346480 D_00346480;
+// Descriptive name: Runs the tessellation of patches on VU0.
+extern cPatchTessellator gPatchTessellator;
 
 #endif /* UNKNOWN_TU_00256188_H */

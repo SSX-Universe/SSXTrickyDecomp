@@ -7,9 +7,9 @@
 #include "object/broadphasebox.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", _$_12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", _$_11cOverlapMan);
 #ifdef SKIP_ASM
-cAIUnknown30::~cAIUnknown30()
+cOverlapMan::~cOverlapMan()
 {
     if (Overlaps) {
         delete[] Overlaps;
@@ -17,9 +17,9 @@ cAIUnknown30::~cAIUnknown30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", addBox__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", addBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
-int cAIUnknown30::addBox(cBroadPhaseBox* box)
+int cOverlapMan::addBox(cBroadPhaseBox* box)
 {
     for (int i = 0; i < 3; i++) { // retail has this empty loop too
     }
@@ -34,9 +34,9 @@ int cAIUnknown30::addBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", removeBox__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", removeBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
-void cAIUnknown30::removeBox(cBroadPhaseBox* box)
+void cOverlapMan::removeBox(cBroadPhaseBox* box)
 {
     int index = box->Index;
     int place = index - 1;
@@ -68,9 +68,9 @@ void cAIUnknown30::removeBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", removePair__12cAIUnknown30P15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_0014FA00", removePair__11cOverlapManP15cBroadPhasePair);
 #ifdef SKIP_ASM
-void cAIUnknown30::removePair(cBroadPhasePair* pair)
+void cOverlapMan::removePair(cBroadPhasePair* pair)
 {
     if (!pair->NextActive) {
         LastActive = pair->PreviousActive;
@@ -86,9 +86,9 @@ void cAIUnknown30::removePair(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", addPair__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", addPair__11cOverlapMan);
 #ifdef SKIP_ASM
-cBroadPhasePair* cAIUnknown30::addPair()
+cBroadPhasePair* cOverlapMan::addPair()
 {
     cBroadPhasePair* pair = Pool.allocate();
     if (!LastActive) {
@@ -106,9 +106,9 @@ cBroadPhasePair* cAIUnknown30::addPair()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortEdges__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortEdges__11cOverlapMan);
 #ifdef SKIP_ASM
-void cAIUnknown30::sortEdges()
+void cOverlapMan::sortEdges()
 {
     for (int i = 0; i < 3; i++) {
         sortAxis(i);
@@ -116,9 +116,9 @@ void cAIUnknown30::sortEdges()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", updateBox__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", updateBox__11cOverlapManP14cBroadPhaseBox);
 #ifdef SKIP_ASM
-void cAIUnknown30::updateBox(cBroadPhaseBox* box)
+void cOverlapMan::updateBox(cBroadPhaseBox* box)
 {
     for (int i = 0; i < 3; i++) {
         updateBoxAxis(i, box);
@@ -126,10 +126,10 @@ void cAIUnknown30::updateBox(cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortAxis__12cAIUnknown30i);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortAxis__11cOverlapMani);
 #ifdef SKIP_ASM
 // Sorts the edges along an axis: an insertion sort from the back.
-void cAIUnknown30::sortAxis(int axis)
+void cOverlapMan::sortAxis(int axis)
 {
     if (Edges[axis].Last) {
         tBroadPhaseEdge* previous;
@@ -146,11 +146,11 @@ void cAIUnknown30::sortAxis(int axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", updateBoxAxis__12cAIUnknown30iP14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", updateBoxAxis__11cOverlapManiP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 // Moves the two edges of a box on an axis to their new places: first those that make it larger, then those that make
 // it smaller.
-void cAIUnknown30::updateBoxAxis(int axis, cBroadPhaseBox* box)
+void cOverlapMan::updateBoxAxis(int axis, cBroadPhaseBox* box)
 {
     tBroadPhaseEdge* upper = &box->Upper[axis];
     tBroadPhaseEdge* lower = &box->Lower[axis];
@@ -181,9 +181,9 @@ void cAIUnknown30::updateBoxAxis(int axis, cBroadPhaseBox* box)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", changeOverlap__12cAIUnknown30iP15tBroadPhaseEdge);
+INCLUDE_ASM("_Unknown/tu_0014FA00", changeOverlap__11cOverlapManiP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
-void cAIUnknown30::changeOverlap(int axis, tBroadPhaseEdge* edge)
+void cOverlapMan::changeOverlap(int axis, tBroadPhaseEdge* edge)
 {
     tBoxOverlap* overlap = getOverlap(edge->Box->Index, edge->Next->Box->Index);
     bool overlapped = overlap->Axes == 7;
@@ -204,17 +204,17 @@ void cAIUnknown30::changeOverlap(int axis, tBroadPhaseEdge* edge)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlapIndex__12cAIUnknown30ii);
+INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlapIndex__11cOverlapManii);
 #ifdef SKIP_ASM
-int cAIUnknown30::getOverlapIndex(int first, int second)
+int cOverlapMan::getOverlapIndex(int first, int second)
 {
     return (Capacity - 1) * first - (first * first + first) / 2 + second - 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlap__12cAIUnknown30ii);
+INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlap__11cOverlapManii);
 #ifdef SKIP_ASM
-tBoxOverlap* cAIUnknown30::getOverlap(int a, int b)
+tBoxOverlap* cOverlapMan::getOverlap(int a, int b)
 {
     return Overlaps + (a < b ? getOverlapIndex(a, b) : getOverlapIndex(b, a));
 }
@@ -231,9 +231,9 @@ static inline unsigned long getPairKey(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", sortPairs__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortPairs__11cOverlapMan);
 #ifdef SKIP_ASM
-void cAIUnknown30::sortPairs()
+void cOverlapMan::sortPairs()
 {
     for (tBroadPhaseEdge* edge = Edges[0].First; edge; edge = edge->Next) {
         if (edge->IsLower) {

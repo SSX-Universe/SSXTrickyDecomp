@@ -26,52 +26,52 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveBrake(0.0f);
         Velocity *= 0.93f;
         if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
-            Unknown46C0.play(0x2EE, 0, 5);
+            RiderAnim.play(0x2EE, 0, 5);
             cFinishLineControlState::Unknown08 = 2;
             Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
     case 2:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-        if (isLate || Unknown46C0.isCurrentAnimEndFlag(0)) {
-            tAIUnknownTable& data = D_0032B390;
-            tAIUnknownRoster& roster = data.Roster;
-            if (roster.Unknown320 == 5 || roster.Unknown320 == 3) {
-                if (getShowoffMedal(Unknown5820.Unknown74.Unknown7C, roster.Unknown31C) == 3) {
+        if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
+            cGameData& data = gGameData;
+            tRaceRoster& roster = data.Roster;
+            if (roster.Mode == 5 || roster.Mode == 3) {
+                if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {
                     scheduleBadReaction(1);
                 } else {
                     scheduleGoodReaction(1, 0.0f);
                 }
-            } else if (roster.Unknown320 == 7) {
-                if (Unknown110 == 0 && static_cast<float>(Unknown418) < static_cast<float>(roster.Unknown32C)) {
+            } else if (roster.Mode == 7) {
+                if (RaceRanking == 0 && static_cast<float>(FinishTime) < static_cast<float>(roster.TimeToBeat)) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
                 }
-            } else if (roster.Unknown320 == 6) {
-                if (cAppMan::TheAppMan->Unknown730->LessonMan->Unknown64) {
+            } else if (roster.Mode == 6) {
+                if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
                 }
             } else {
-                if (Unknown110 < (data.Roster.Count + 1) / 2) {
+                if (RaceRanking < (data.Roster.Count + 1) / 2) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
                 }
             }
-            Unknown46C0.play(0x2EF, 0, 5);
-            Unknown46C0.Unknown018 = 0.5f;
+            RiderAnim.play(0x2EF, 0, 5);
+            RiderAnim.FrameRateFactor = 0.5f;
             playGoodReaction();
             playBadReaction();
-            Unknown46C0.Unknown018 = 1.0f;
+            RiderAnim.FrameRateFactor = 1.0f;
             setMotionState(4);
             cFinishLineControlState::Unknown08 = 3;
         }
         break;
     case 3:
-        if (Unknown46C0.getCurrentAnimCategory(1) == 8) {
+        if (RiderAnim.getCurrentAnimCategory(1) == 8) {
             cFinishLineControlState::Unknown08 = 4;
         }
         break;

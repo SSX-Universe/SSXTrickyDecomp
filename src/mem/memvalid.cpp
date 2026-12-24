@@ -17,7 +17,7 @@ int func_00252248(MEMBLOCK* block)
 {
     int valid = 0;
 
-    if (func_002CE2C0(block, sizeof(FREEBLOCK), 0) && (block->signature == 0x4246 || block->signature == 0x4253)) {
+    if (MEMSYS_validaddress(block, sizeof(FREEBLOCK), 0) && (block->signature == 0x4246 || block->signature == 0x4253)) {
         valid = 1;
     } else {
         gMemValidError = 1;

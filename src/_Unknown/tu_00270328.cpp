@@ -14,11 +14,11 @@
 
 static inline void updateScene()
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    cAppMan::TheAppMan->Unknown734->Scene.update();
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cAppMan::TheAppMan->FE3D->Scene.update();
     while (!graphics->IsRenderReady()) {
     }
-    cAppMan::TheAppMan->Unknown734->unknownSlot6();
+    cAppMan::TheAppMan->FE3D->unknownSlot6();
 }
 #endif
 
@@ -27,7 +27,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", __10cFE3DSoundi);
 cFE3DSound::cFE3DSound(int value)
     : Unknown04(value)
 {
-    gpBXAudio->func_0020F160(value);
+    gpBXAudio->FrontEndLoad(value);
 }
 #endif
 
@@ -35,15 +35,15 @@ INCLUDE_ASM("_Unknown/tu_00270328", _$_10cFE3DSound);
 #ifdef SKIP_ASM
 cFE3DSound::~cFE3DSound()
 {
-    gpBXAudio->func_0020F578();
+    gpBXAudio->FrontEndPurge();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002714B8__10cFE3DSoundi);
+INCLUDE_ASM("_Unknown/tu_00270328", sayLine__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002714B8(int value)
+void cFE3DSound::sayLine(int value)
 {
-    if (!cAppMan::TheAppMan->Unknown734 || !cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
+    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->func_00265AF8()) {
         gpBXAudio->SayFrontEndLine(value);
     }
 }
@@ -55,40 +55,40 @@ void cFE3DSound::func_002714B0(signed char value)
 {
     switch (value) {
     case 0:
-        func_002714B8(21);
+        sayLine(21);
         break;
     case 1:
-        func_002714B8(19);
+        sayLine(19);
         break;
     case 2:
-        func_002714B8(20);
+        sayLine(20);
         break;
     case 3:
-        func_002714B8(17);
+        sayLine(17);
         break;
     case 4:
-        func_002714B8(18);
+        sayLine(18);
         break;
     case 5:
-        func_002714B8(25);
+        sayLine(25);
         break;
     case 6:
-        func_002714B8(22);
+        sayLine(22);
         break;
     case 7:
-        func_002714B8(24);
+        sayLine(24);
         break;
     case 8:
-        func_002714B8(26);
+        sayLine(26);
         break;
     case 9:
-        func_002714B8(27);
+        sayLine(27);
         break;
     case 10:
-        func_002714B8(28);
+        sayLine(28);
         break;
     case 11:
-        func_002714B8(23);
+        sayLine(23);
         break;
     }
 }
@@ -108,58 +108,58 @@ void cFE3DSound::func_002714A0(signed char value)
 {
     switch (value) {
     case 0:
-        func_002714B8(48);
+        sayLine(48);
         break;
     case 1:
-        func_002714B8(49);
+        sayLine(49);
         break;
     case 2:
-        func_002714B8(50);
+        sayLine(50);
         break;
     case 3:
-        func_002714B8(51);
+        sayLine(51);
         break;
     case 4:
-        func_002714B8(52);
+        sayLine(52);
         break;
     case 5:
-        func_002714B8(54);
+        sayLine(54);
         break;
     case 6:
-        func_002714B8(57);
+        sayLine(57);
         break;
     case 7:
-        func_002714B8(56);
+        sayLine(56);
         break;
     case 8:
-        func_002714B8(53);
+        sayLine(53);
         break;
     case 11:
-        func_002714B8(55);
+        sayLine(55);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271498__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", fadeOutMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271498()
+void cFE3DSound::fadeOutMusic()
 {
-    gpBXAudio->func_0020F500();
+    gpBXAudio->fadeOutMusic();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271490__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", nextSong__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271490()
+void cFE3DSound::nextSong()
 {
     gpBXAudio->MUSIC_NextSong();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271488__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", prevSong__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271488()
+void cFE3DSound::prevSong()
 {
     gpBXAudio->MUSIC_PrevSong();
 }
@@ -173,9 +173,9 @@ void cFE3DSound::func_00271480()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271478__10cFE3DSoundi);
+INCLUDE_ASM("_Unknown/tu_00270328", playSound__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271478(int value)
+void cFE3DSound::playSound(int value)
 {
     switch (value) {
     case -1:
@@ -253,17 +253,17 @@ void cFE3DSound::func_00271478(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271470__10cFE3DSoundi);
+INCLUDE_ASM("_Unknown/tu_00270328", enableScriptEvents__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271470(int value)
+void cFE3DSound::enableScriptEvents(int value)
 {
     gpBXAudio->Unknown7DD0 = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271468__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", stopSpeech__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271468()
+void cFE3DSound::stopSpeech()
 {
     gpBXAudio->StopAISpeech();
 }
@@ -273,7 +273,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271460__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271460(int value)
 {
-    func_002714B8(-1);
+    sayLine(-1);
     if (!value) {
         gpBXAudio->func_0021C928();
     }
@@ -284,11 +284,11 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271458__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271458(int value)
 {
-    func_002714B8(-1);
+    sayLine(-1);
     if (value) {
         gpBXAudio->func_0021C808();
     } else {
-        func_00271468();
+        stopSpeech();
         gpBXAudio->func_0021C928();
     }
 }
@@ -298,7 +298,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271450__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271450(int value)
 {
-    func_002714B8(-1);
+    sayLine(-1);
     if (value) {
         gpBXAudio->func_0021C868();
     } else {
@@ -311,10 +311,10 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271448__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271448(int value)
 {
-    func_002714B8(-1);
+    sayLine(-1);
     if (value) {
         gpBXAudio->func_0021C8A8();
-        func_00271468();
+        stopSpeech();
     } else {
         gpBXAudio->func_0021C928();
     }
@@ -391,7 +391,7 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271400__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::func_00271400()
 {
-    func_002714B8(-1);
+    sayLine(-1);
     gpBXAudio->fadeOutSong();
     gpBXAudio->func_0021C930();
 }
@@ -413,108 +413,108 @@ void cFE3DSound::func_002713F0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713E8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", startJukebox__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713E8()
+void cFE3DSound::startJukebox()
 {
     gpBXAudio->StartJukebox();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713E0__10cFE3DSoundi);
+INCLUDE_ASM("_Unknown/tu_00270328", playJukeboxSong__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713E0(int value)
+void cFE3DSound::playJukeboxSong(int value)
 {
     gpBXAudio->StopJukeboxSong();
     gpBXAudio->PlayJukeboxSong(value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713D8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", stopJukeboxSong__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713D8()
+void cFE3DSound::stopJukeboxSong()
 {
     gpBXAudio->StopJukeboxSong();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713D0__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", isJukeboxSongDone__10cFE3DSound);
 #ifdef SKIP_ASM
-int cFE3DSound::func_002713D0()
+int cFE3DSound::isJukeboxSongDone()
 {
     return gpBXAudio->IsJukeboxSongDone();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713C8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", endJukebox__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713C8()
+void cFE3DSound::endJukebox()
 {
     gpBXAudio->EndJukebox();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713C0__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", pauseSound__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713C0()
+void cFE3DSound::pauseSound()
 {
-    gpBXAudio->func_0021E4F0();
+    gpBXAudio->PauseMusicAndSounds();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713B8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", resumeSound__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713B8()
+void cFE3DSound::resumeSound()
 {
-    gpBXAudio->func_0021E520();
+    gpBXAudio->ResumeMusicAndSounds();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713B0__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", startMenuMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713B0()
+void cFE3DSound::startMenuMusic()
 {
-    if (D_0032B390.getOptions()->Unknown169C != 0) {
-        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(D_0032B390.getOptions()->Unknown1668));
-        gpBXAudio->SetCurrVolume(0, D_0032B390.getOptions()->Unknown1650);
-        gpBXAudio->SetCurrVolume(1, D_0032B390.getOptions()->Unknown1654);
-        gpBXAudio->SetCurrVolume(2, D_0032B390.getOptions()->Unknown1658);
-        gpBXAudio->func_00212210(D_0032B390.getOptions()->Unknown165C);
-        gpBXAudio->SetCurrVolume(3, D_0032B390.getOptions()->Unknown1660);
-        gpBXAudio->SetCurrVolume(4, D_0032B390.getOptions()->Unknown1664);
-        gpBXAudio->func_00212270(D_0032B390.getOptions()->Unknown166C);
+    if (gGameData.getOptions()->Unknown169C != 0) {
+        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(gGameData.getOptions()->SoundMode));
+        gpBXAudio->SetCurrVolume(0, gGameData.getOptions()->MasterVolume);
+        gpBXAudio->SetCurrVolume(1, gGameData.getOptions()->MusicVolume);
+        gpBXAudio->SetCurrVolume(2, gGameData.getOptions()->PAVolume);
+        gpBXAudio->SetSpeechAmount(gGameData.getOptions()->Unknown165C);
+        gpBXAudio->SetCurrVolume(3, gGameData.getOptions()->SpeechVolume);
+        gpBXAudio->SetCurrVolume(4, gGameData.getOptions()->SFXVolume);
+        gpBXAudio->func_00212270(gGameData.getOptions()->Unknown166C);
     }
     gpBXAudio->StartMenuMusic();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713A8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", stopMusicAndSpeech__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713A8()
+void cFE3DSound::stopMusicAndSpeech()
 {
     gpBXAudio->StopMusicAndSpeech();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713A0__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", isMusicDone__10cFE3DSound);
 #ifdef SKIP_ASM
-int cFE3DSound::func_002713A0()
+int cFE3DSound::isMusicDone()
 {
-    return gpBXAudio->func_0020F510();
+    return gpBXAudio->isMusicDone();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271398__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getAudioMode__10cFE3DSound);
 #ifdef SKIP_ASM
-int cFE3DSound::func_00271398()
+int cFE3DSound::getAudioMode()
 {
     return gpBXAudio->Unknown3838;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271390__10cFE3DSoundi);
+INCLUDE_ASM("_Unknown/tu_00270328", setAudioMode__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271390(int mode)
+void cFE3DSound::setAudioMode(int mode)
 {
     if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) != keSOUNDMANAGER_SETMODE_RESTART) {
         return;
@@ -526,7 +526,7 @@ void cFE3DSound::func_00271390(int mode)
     float volume4 = gpBXAudio->GetCurrSetVolume(4);
     gpBXAudio->StopMusicAndSpeech();
     updateScene();
-    gpBXAudio->func_0020F578();
+    gpBXAudio->FrontEndPurge();
     updateScene();
     SSXAUDIO_DeInit();
     updateScene();
@@ -537,7 +537,7 @@ void cFE3DSound::func_00271390(int mode)
     gpBXAudio->SetCurrVolume(2, volume2);
     gpBXAudio->SetCurrVolume(3, volume3);
     gpBXAudio->SetCurrVolume(4, volume4);
-    gpBXAudio->func_0020F160(Unknown04);
+    gpBXAudio->FrontEndLoad(Unknown04);
     updateScene();
     gpBXAudio->StartMenuMusic();
     updateScene();
@@ -561,97 +561,97 @@ void cFE3DSound::setPreset(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271370__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getMasterVolume__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_00271370()
+float cFE3DSound::getMasterVolume()
 {
     return gpBXAudio->GetCurrSetVolume(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271368__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setMasterVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271368(float value)
+void cFE3DSound::setMasterVolume(float value)
 {
     gpBXAudio->SetCurrVolume(0, value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271358__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getMusicVolume__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_00271358()
+float cFE3DSound::getMusicVolume()
 {
     return gpBXAudio->GetCurrSetVolume(1);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271350__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setMusicVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271350(float value)
+void cFE3DSound::setMusicVolume(float value)
 {
     gpBXAudio->SetCurrVolume(1, value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271340__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getAnnouncerVolume__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_00271340()
+float cFE3DSound::getAnnouncerVolume()
 {
     return gpBXAudio->GetCurrSetVolume(2);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271338__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setAnnouncerVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271338(float value)
+void cFE3DSound::setAnnouncerVolume(float value)
 {
     gpBXAudio->SetCurrVolume(2, value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271328__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getSpeechAmount__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_00271328()
+float cFE3DSound::getSpeechAmount()
 {
     return gpBXAudio->Unknown383C;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271320__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setSpeechAmount__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271320(float value)
+void cFE3DSound::setSpeechAmount(float value)
 {
-    gpBXAudio->func_00212210(value);
+    gpBXAudio->SetSpeechAmount(value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271310__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getCharSpeechVolume__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_00271310()
+float cFE3DSound::getCharSpeechVolume()
 {
     return gpBXAudio->GetCurrSetVolume(3);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271308__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setCharSpeechVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271308(float value)
+void cFE3DSound::setCharSpeechVolume(float value)
 {
     gpBXAudio->SetCurrVolume(3, value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002712F8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", getSFXVolume__10cFE3DSound);
 #ifdef SKIP_ASM
-float cFE3DSound::func_002712F8()
+float cFE3DSound::getSFXVolume()
 {
     return gpBXAudio->GetCurrSetVolume(4);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002712F0__10cFE3DSoundf);
+INCLUDE_ASM("_Unknown/tu_00270328", setSFXVolume__10cFE3DSoundf);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002712F0(float value)
+void cFE3DSound::setSFXVolume(float value)
 {
     gpBXAudio->SetCurrVolume(4, value);
 }
@@ -689,57 +689,57 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_002712E0__14cFE3DSoundBasei);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_002712E8__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002712F0__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setSFXVolume__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002712F8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getSFXVolume__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271308__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setCharSpeechVolume__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271310__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getCharSpeechVolume__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271320__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setSpeechAmount__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271328__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getSpeechAmount__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271338__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setAnnouncerVolume__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271340__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getAnnouncerVolume__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271350__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setMusicVolume__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271358__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getMusicVolume__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271368__14cFE3DSoundBasef);
+INCLUDE_ASM("_Unknown/tu_00270328", setMasterVolume__14cFE3DSoundBasef);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271370__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getMasterVolume__14cFE3DSoundBase);
 
 INCLUDE_ASM("_Unknown/tu_00270328", setPreset__14cFE3DSoundBasei);
 
 INCLUDE_ASM("_Unknown/tu_00270328", getPreset__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271390__14cFE3DSoundBasei);
+INCLUDE_ASM("_Unknown/tu_00270328", setAudioMode__14cFE3DSoundBasei);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271398__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", getAudioMode__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713A0__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", isMusicDone__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713A8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", stopMusicAndSpeech__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713B0__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", startMenuMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713B8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", resumeSound__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713C0__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", pauseSound__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713C8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", endJukebox__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713D0__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", isJukeboxSongDone__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713D8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", stopJukeboxSong__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713E0__14cFE3DSoundBasei);
+INCLUDE_ASM("_Unknown/tu_00270328", playJukeboxSong__14cFE3DSoundBasei);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002713E8__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", startJukebox__14cFE3DSoundBase);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_002713F0__14cFE3DSoundBase);
 
@@ -771,19 +771,19 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_00271458__14cFE3DSoundBasei);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_00271460__14cFE3DSoundBasei);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271468__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", stopSpeech__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271470__14cFE3DSoundBasei);
+INCLUDE_ASM("_Unknown/tu_00270328", enableScriptEvents__14cFE3DSoundBasei);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271478__14cFE3DSoundBasei);
+INCLUDE_ASM("_Unknown/tu_00270328", playSound__14cFE3DSoundBasei);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_00271480__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271488__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", prevSong__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271490__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", nextSong__14cFE3DSoundBase);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271498__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00270328", fadeOutMusic__14cFE3DSoundBase);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_002714A0__14cFE3DSoundBaseSc);
 
@@ -791,6 +791,6 @@ INCLUDE_ASM("_Unknown/tu_00270328", func_002714A8__14cFE3DSoundBasei);
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_002714B0__14cFE3DSoundBaseSc);
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002714B8__14cFE3DSoundBasei);
+INCLUDE_ASM("_Unknown/tu_00270328", sayLine__14cFE3DSoundBasei);
 
 INCLUDE_RODATA("_Unknown/tu_00270328", _vt$14cFE3DSoundBase);

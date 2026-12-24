@@ -12,19 +12,23 @@ struct tPauseMenuEntry {
     // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
     void Set(int id, int value, int count, int flag, const unsigned short* text)
     {
-        Unknown00 = id;
-        Unknown0C = count;
-        Unknown08 = value;
-        Unknown14 = text;
+        Id = id;
+        NumValues = count;
+        Value = value;
+        Text = text;
         Unknown10 = flag;
     }
 
-    /* 0x00 */ int Unknown00;
+    // Descriptive name: Which option the line stands for.
+    /* 0x00 */ int Id;
     /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C; // the number of values (0: the line has none)
+    // Descriptive name: The value the option is set to.
+    /* 0x08 */ int Value;
+    // Descriptive name: The number of values the option can take, 0 when the line has none.
+    /* 0x0C */ int NumValues; // the number of values (0: the line has none)
     /* 0x10 */ bool Unknown10; // the value picks a text instead of filling a bar
-    /* 0x14 */ const unsigned short* Unknown14;
+    // Descriptive name: The text of the line.
+    /* 0x14 */ const unsigned short* Text;
 };
 
 // Descriptive name: a page of the pause menu. Size 0x138: the callbacks are pointers to members of the overlay.
@@ -53,7 +57,8 @@ public:
     virtual void callbackWriteStart() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
-    virtual void func_001D3AE0() {}
+    // Descriptive name: called when a write failed; the replay overlay frees its buffers.
+    virtual void callbackWriteFailed() {}
     // Descriptive name: Sets the overlay up when it's shown for a player.
     virtual void onShow(int arg);
     // Descriptive name: Draws the overlay's back layer.

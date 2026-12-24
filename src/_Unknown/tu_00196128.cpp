@@ -12,34 +12,35 @@
 
 // Adds src to the end of dest (a 16-bit strcat).
 void appendText(unsigned short* dest, const unsigned short* src);
-extern unsigned short D_00337E58[];
+// Descriptive name: A space as a wide string.
+extern unsigned short kWideSpace[];
 
 INCLUDE_RODATA("_Unknown/tu_00196128", D_0038AAD0);
 
-INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", __10cTextBlock);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
-cUnknown195FF0::cUnknown195FF0()
+cTextBlock::cTextBlock()
 {
     init();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", draw__10cTextBlockii);
 #ifdef SKIP_ASM
 // Draws the lines from Unknown1C on, up to count characters in all (-1: every one), with a blinking cursor after
 // each line if asked.
-void cUnknown195FF0::draw(int count, int cursor)
+void cTextBlock::draw(int count, int cursor)
 {
     int drawn = 0;
-    float y = Unknown08;
-    for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
-        float x = Unknown04;
-        if (Unknown20) {
-            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
-        } else if (Unknown24) {
-            x += Unknown0C - LineWidths[i];
+    float y = Y;
+    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+        float x = X;
+        if (Centred) {
+            x += Width * 0.5f - LineWidths[i] * 0.5f;
+        } else if (RightAligned) {
+            x += Width - LineWidths[i];
         } else if (i) {
             x += LineIndent;
         }
@@ -59,39 +60,39 @@ void cUnknown195FF0::draw(int count, int cursor)
                     drawn += n;
                 }
             }
-            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
-            D_00337FE8.scaleAlpha(AlphaScale);
+            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
+            gShapeRenderer.scaleAlpha(AlphaScale);
             if (cursor) {
-                cUnknown19E388 text;
-                text.func_0019E380(Unknown00);
-                text.func_0019E460(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                cCursorTextPrinter text;
+                text.setFont(Font);
+                text.drawTypedWithCursor(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
             } else {
-                cUnknown19DEC0 text;
-                text.func_0019E380(Unknown00);
-                text.func_0019DF90(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
+                cTextPrinter text;
+                text.setFont(Font);
+                text.drawTyped(0, TextScale, x, y, Lines[i], n, HasShadow, 1);
             }
-            if (i == Unknown1C) {
+            if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
-        y += Unknown14;
+        y += LineHeight;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", draw__10cTextBlock);
 #ifdef SKIP_ASM
 // Draws the lines from Unknown1C on through the font itself; one that starts with a tilde is drawn in red.
-void cUnknown195FF0::draw()
+void cTextBlock::draw()
 {
-    float y = Unknown08;
-    for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
-        float x = Unknown04;
-        if (Unknown20) {
-            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
-        } else if (Unknown24) {
-            x += Unknown0C - LineWidths[i];
+    float y = Y;
+    for (int i = FirstLine; i < 0x80 && Lines[i]; i++) {
+        float x = X;
+        if (Centred) {
+            x += Width * 0.5f - LineWidths[i] * 0.5f;
+        } else if (RightAligned) {
+            x += Width - LineWidths[i];
         } else if (i) {
             x += LineIndent;
         }
@@ -100,94 +101,94 @@ void cUnknown195FF0::draw()
             bool marked = *line == '~';
             const unsigned short* text = marked ? line + 1 : line;
             if (HasShadow) {
-                D_00337FE8.setColour(ShadowColour);
-                Unknown00->text(x + 2.0f, y + 2.0f, text, Unknown18);
+                gShapeRenderer.setColour(ShadowColour);
+                Font->text(x + 2.0f, y + 2.0f, text, TextScale);
             }
             if (marked) {
                 HeadingColour = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
-                D_00337FE8.setColour(HeadingColour);
+                gShapeRenderer.setColour(HeadingColour);
             } else {
-                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
+                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
             }
-            Unknown00->text(x, y, text, Unknown18);
-            if (i == Unknown1C) {
+            Font->text(x, y, text, TextScale);
+            if (i == FirstLine) {
                 FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
-        y += Unknown14;
+        y += LineHeight;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", drawCentred__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", drawCentred__10cTextBlockii);
 #ifdef SKIP_ASM
 // Draws the text in the middle of its box.
-void cUnknown195FF0::drawCentred(int count, int cursor)
+void cTextBlock::drawCentred(int count, int cursor)
 {
     if (getNumLines()) {
-        float y = Unknown08;
-        float x = Unknown04;
-        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
-        if (height < Unknown10) {
-            Unknown08 += (Unknown10 - height) * 0.5f;
+        float y = Y;
+        float x = X;
+        float height = LineHeight * (getNumLines() - 1) + Font->MaxCharHeight;
+        if (height < Height) {
+            Y += (Height - height) * 0.5f;
         }
         float width = getWidth();
-        if (!Unknown20 && !Unknown24 && width < Unknown0C) {
-            Unknown04 += (Unknown0C - width) * 0.5f;
+        if (!Centred && !RightAligned && width < Width) {
+            X += (Width - width) * 0.5f;
         }
         draw(count, cursor);
-        Unknown08 = y;
-        Unknown04 = x;
+        Y = y;
+        X = x;
     } else {
         draw(count, cursor);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", drawVCentred__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", drawVCentred__10cTextBlockii);
 #ifdef SKIP_ASM
 // Draws the text Unknown34 to the right, in the middle of its box from top to bottom.
-void cUnknown195FF0::drawVCentred(int count, int cursor)
+void cTextBlock::drawVCentred(int count, int cursor)
 {
     if (getNumLines()) {
-        float y = Unknown08;
-        float x = Unknown04;
-        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
-        if (height < Unknown10) {
-            Unknown08 += (Unknown10 - height) * 0.5f;
+        float y = Y;
+        float x = X;
+        float height = LineHeight * (getNumLines() - 1) + Font->MaxCharHeight;
+        if (height < Height) {
+            Y += (Height - height) * 0.5f;
         }
-        Unknown04 += Unknown34;
+        X += Unknown34;
         draw(count, cursor);
-        Unknown08 = y;
-        Unknown04 = x;
+        Y = y;
+        X = x;
     } else {
-        float x = Unknown04;
-        Unknown04 += Unknown34;
+        float x = X;
+        X += Unknown34;
         draw(count, cursor);
-        Unknown04 = x;
+        X = x;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", init__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", init__10cTextBlock);
 #ifdef SKIP_ASM
-void cUnknown195FF0::init()
+void cTextBlock::init()
 {
     SplitText[0] = 0;
     Text[0] = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
+    Centred = 0;
+    RightAligned = 0;
     TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     ShadowColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     HasShadow = 1;
-    Unknown04 = 0.0f;
-    Unknown08 = 0.0f;
-    Unknown0C = 100.0f;
-    Unknown10 = 100.0f;
+    X = 0.0f;
+    Y = 0.0f;
+    Width = 100.0f;
+    Height = 100.0f;
     setLineHeight(9.0f);
-    Unknown1C = 0;
-    Unknown18 = 1.0f;
+    FirstLine = 0;
+    TextScale = 1.0f;
     AlphaScale = 1.0f;
     LineIndent = 0.0f;
     Unknown34 = 0.0f;
@@ -197,10 +198,10 @@ void cUnknown195FF0::init()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", clearText__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", clearText__10cTextBlock);
 #ifdef SKIP_ASM
 // Empties the text.
-void cUnknown195FF0::clearText()
+void cTextBlock::clearText()
 {
     SplitText[0] = 0;
     Text[0] = 0;
@@ -210,50 +211,50 @@ void cUnknown195FF0::clearText()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", setFont__14cUnknown195FF0P5cFont);
+INCLUDE_ASM("_Unknown/tu_00196128", setFont__10cTextBlockP5cFont);
 #ifdef SKIP_ASM
 // Sets the font, with lines three units higher than its characters.
-void cUnknown195FF0::setFont(cFont* font)
+void cTextBlock::setFont(cFont* font)
 {
-    Unknown00 = font;
+    Font = font;
     setLineHeight(font->MaxCharHeight + 3.0f);
     wrapText(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", setRect__14cUnknown195FF0ffff);
+INCLUDE_ASM("_Unknown/tu_00196128", setRect__10cTextBlockffff);
 #ifdef SKIP_ASM
-void cUnknown195FF0::setRect(float x, float y, float width, float height)
+void cTextBlock::setRect(float x, float y, float width, float height)
 {
-    Unknown04 = x;
-    Unknown08 = y;
-    Unknown0C = width;
-    Unknown10 = height;
+    X = x;
+    Y = y;
+    Width = width;
+    Height = height;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCUs);
+INCLUDE_ASM("_Unknown/tu_00196128", addText__10cTextBlockPCUs);
 #ifdef SKIP_ASM
 // Adds to the text, after a space unless it ends with a backslash (which starts a new line).
-int cUnknown195FF0::addText(const unsigned short* text)
+int cTextBlock::addText(const unsigned short* text)
 {
     if (Text[0]) {
         if (Text[textLength(Text) - 1] != '\\') {
-            appendText(Text, D_00337E58);
+            appendText(Text, kWideSpace);
         }
         appendText(Text, text);
     } else {
         copyText(Text, text);
     }
-    Unknown1C = 0;
+    FirstLine = 0;
     return wrapText(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCc);
+INCLUDE_ASM("_Unknown/tu_00196128", addText__10cTextBlockPCc);
 #ifdef SKIP_ASM
 // Sets the text from a string of bytes; the copy has no room for the terminator.
-int cUnknown195FF0::addText(const char* text)
+int cTextBlock::addText(const char* text)
 {
     int length = func_002FD260(text);
     if (length <= 0) {
@@ -267,31 +268,31 @@ int cUnknown195FF0::addText(const char* text)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", setLineHeight__14cUnknown195FF0f);
+INCLUDE_ASM("_Unknown/tu_00196128", setLineHeight__10cTextBlockf);
 #ifdef SKIP_ASM
 // Sets the height of a line.
-void cUnknown195FF0::setLineHeight(float value)
+void cTextBlock::setLineHeight(float value)
 {
-    Unknown14 = value;
+    LineHeight = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", setScale__14cUnknown195FF0ff);
+INCLUDE_ASM("_Unknown/tu_00196128", setScale__10cTextBlockff);
 #ifdef SKIP_ASM
 // Sets the text's scale, and the height of a line as a part of the font's.
-void cUnknown195FF0::setScale(float scale, float height)
+void cTextBlock::setScale(float scale, float height)
 {
-    Unknown18 = scale;
-    setLineHeight((Unknown00->MaxCharHeight + 3.0f) * height);
+    TextScale = scale;
+    setLineHeight((Font->MaxCharHeight + 3.0f) * height);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", wrapText__14cUnknown195FF0i);
+INCLUDE_ASM("_Unknown/tu_00196128", wrapText__10cTextBlocki);
 #ifdef SKIP_ASM
 // Splits the text into lines that fit the box and gives how many there are.
-int cUnknown195FF0::wrapText(int value)
+int cTextBlock::wrapText(int value)
 {
-    Unknown1C = 0;
+    FirstLine = 0;
     for (int j = 0; j < 0x80; j++) {
         Lines[j] = 0;
     }
@@ -301,7 +302,7 @@ int cUnknown195FF0::wrapText(int value)
         unsigned short* start = p;
         unsigned short* space = p;
         bool end = false;
-        int width = Unknown0C;
+        int width = Width;
         for (int i = 0; !end && i < 0x80; p++) {
             end = *p == 0;
             bool newLine = *p == '\\';
@@ -309,7 +310,7 @@ int cUnknown195FF0::wrapText(int value)
             if (blank || end || newLine) {
                 unsigned short saved = *p;
                 *p = 0;
-                LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
+                LineWidths[i] = Font->textExtent(start, 0, TextScale);
                 float indent = 0.0f;
                 if (i) {
                     indent = LineIndent;
@@ -317,7 +318,7 @@ int cUnknown195FF0::wrapText(int value)
                 if (width < LineWidths[i] + indent || newLine) {
                     if (*space == ' ' && !newLine) {
                         *space = 0;
-                        LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
+                        LineWidths[i] = Font->textExtent(start, 0, TextScale);
                         Lines[i] = start;
                         i++;
                         space++;
@@ -327,7 +328,7 @@ int cUnknown195FF0::wrapText(int value)
                             p = space;
                         }
                         if (end && i < 0x80) {
-                            LineWidths[i] = Unknown00->textExtent(space, 0, Unknown18);
+                            LineWidths[i] = Font->textExtent(space, 0, TextScale);
                             Lines[i] = space;
                             i++;
                         }
@@ -351,9 +352,9 @@ int cUnknown195FF0::wrapText(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", getNumLines__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getNumLines__10cTextBlock);
 #ifdef SKIP_ASM
-int cUnknown195FF0::getNumLines()
+int cTextBlock::getNumLines()
 {
     int i;
     for (i = 0; i < 0x80 && Lines[i]; i++) {
@@ -362,10 +363,10 @@ int cUnknown195FF0::getNumLines()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", getWidth__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getWidth__10cTextBlock);
 #ifdef SKIP_ASM
 // The width of the longest line.
-int cUnknown195FF0::getWidth()
+int cTextBlock::getWidth()
 {
     int longest = 0;
     for (int i = 0; i < 0x80 && Lines[i]; i++) {
@@ -377,24 +378,24 @@ int cUnknown195FF0::getWidth()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", getHeight__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getHeight__10cTextBlock);
 #ifdef SKIP_ASM
 // The height of all the lines.
-int cUnknown195FF0::getHeight()
+int cTextBlock::getHeight()
 {
     int lines = getNumLines();
     if (lines) {
-        int height = Unknown14 * (lines - 1);
-        return height + Unknown00->MaxCharHeight * Unknown18;
+        int height = LineHeight * (lines - 1);
+        return height + Font->MaxCharHeight * TextScale;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", scrollUp__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", scrollUp__10cTextBlock);
 #ifdef SKIP_ASM
 // Drops the first line.
-void cUnknown195FF0::scrollUp()
+void cTextBlock::scrollUp()
 {
     for (int i = 1; i < 0x80; i++) {
         Lines[i - 1] = Lines[i];
@@ -402,7 +403,7 @@ void cUnknown195FF0::scrollUp()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", _GLOBAL_$I$__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", _GLOBAL_$I$__10cTextBlock);
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_00196690__14cUnknown337FE8RC5tARGB);
 
@@ -414,8 +415,9 @@ INCLUDE_ASM("_Unknown/tu_00196128", func_001966E8__14cUnknown337FE8ffff);
 // that a file defines, and retail's is named after a function.
 
 // Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
-unsigned short D_00337E48[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
-unsigned short D_00337E50[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
-unsigned short D_00337E58[] = { ' ', 0 };
+unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
+// Descriptive name: The character that starts a line the scrolling text leaves empty.
+unsigned short kBlankLineMark[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
+unsigned short kWideSpace[] = { ' ', 0 };
 unsigned short D_00337E60[] = { '\\', 0 };
 unsigned short D_00337E68[] = { 0 };

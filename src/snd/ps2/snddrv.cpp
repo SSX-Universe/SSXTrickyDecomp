@@ -200,7 +200,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_iopcall);
 int SNDDRV_iopcall(int number, void* source, int size)
 {
     if (size != 0) {
-        func_002DECAC(SndDrvPs2.Unknown000, source, size);
+        SNDI_memcpy(SndDrvPs2.Unknown000, source, size);
     }
     sceSifCallRpc(&SndDrvPs2.sifclient, number, 0, SndDrvPs2.Unknown000, size, SndDrvPs2.Unknown000, 4, 0, 0);
     return SndDrvPs2.Unknown000[0];
@@ -572,7 +572,7 @@ void SNDDRV_thread(void* arg)
                 SNDDRV_sprrestore();
             }
         } else if (sndgs.sso.set.outputchannels == 1) {
-            func_002DECAC(SndDrvPs2.pmixout[1], SndDrvPs2.pmixout[0], SndDrvPs2.framesamples << 1);
+            SNDI_memcpy(SndDrvPs2.pmixout[1], SndDrvPs2.pmixout[0], SndDrvPs2.framesamples << 1);
         }
         *SndDrvPs2.ppackethdr = sndgs.servertick;
         *SndDrvPs2.Unknown15C = sndgs.servertick;
@@ -716,7 +716,7 @@ int SNDPLATFORM_init()
             EE_READ_STATUS(status);
         } while (status & EE_STATUS_EIE);
         func_00308C70(snddrvsifhandlers, 0x10);
-        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, D_00403C10);
+        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, snddrvsifdata);
         EE_EI();
         do {
             if (func_003096F8(&SndDrvPs2.sifclient, 0x534E44, 0) < 0) {
@@ -1100,7 +1100,7 @@ void SNDDRV_setupiopfx(int type)
         } else {
             config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
         }
-        func_002DECAC(&SndDrvPs2.UnknownB1C[1], config,
+        SNDI_memcpy(&SndDrvPs2.UnknownB1C[1], config,
                       (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
     }
 }
@@ -1162,14 +1162,14 @@ void SNDDRV_initfx(int flags, int type)
                 sndmix.Unknown14 = 0;
                 sndmix.fxadd = 0;
             }
-            func_002E4EC0();
+            MIX_restorereverb();
         } else {
             if (type == 1) {
                 config = (SNDFXCONFIG*)bus->Unknown08;
             } else {
                 config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
             }
-            func_002E4CA0(sndgs.sso.set.outputrate, config);
+            MIX_initreverb(sndgs.sso.set.outputrate, config);
             sndmix.Unknown10 = func_002E0C10;
             sndmix.Unknown14 = func_002E0C40;
             sndmix.fxadd = func_002E0C90;
@@ -1271,7 +1271,7 @@ void SNDPLATFORM_set3dpos(int key)
     short rear[6];
     CHANPUB* chan = &sndgs.chan[key];
     SNDDRVVOICE* gains = &SndDrvPs2.Unknown338[key];
-    SNDDRVSOURCE* layout = D_00358BC8;
+    SNDDRVSOURCE* layout = sndspkrlayout0;
     int i;
     int j;
 
@@ -1292,13 +1292,13 @@ void SNDPLATFORM_set3dpos(int key)
         if (sndgs.sso.set.outputlfe) {
             gains->balances[sndgs.sso.set.outputchannels] = 0;
         }
-        func_002D68A8(chan->azimuth, gains->balances);
+        SNDI_aztospkrvol(chan->azimuth, gains->balances);
         if (chan->rendermode & 0x40) {
             SNDDRV_mirrorgains(chan->azimuth, &gains->balances[1], gains->balances, gains->Unknown10, gains->Unknown12);
             gains->Unknown10 = gains->balances[1];
             gains->Unknown12 = gains->balances[0];
         } else if (sndgs.sso.set.outputchannels == 5 && (chan->rendermode & 8)) {
-            func_002D68A8((unsigned short)(chan->azimuth - 0x8000), rear);
+            SNDI_aztospkrvol((unsigned short)(chan->azimuth - 0x8000), rear);
             gains->balances[4] = rear[2];
             gains->balances[1] = rear[3];
         }
@@ -1306,9 +1306,9 @@ void SNDPLATFORM_set3dpos(int key)
         if (sndgs.sso.set.outputchannels == 2) {
             if (chan->rendermode & 0x40) {
                 if (chan->numchan == 6) {
-                    layout = D_00358BF8;
+                    layout = sndspkrlayout3swapped;
                 } else if (chan->numchan == 4) {
-                    layout = D_00358C20;
+                    layout = sndspkrlayout5swapped;
                 }
             } else if (chan->numchan == 6) {
                 layout = sndspkrlayout3;
@@ -1323,7 +1323,7 @@ void SNDPLATFORM_set3dpos(int key)
                 }
                 SndDrvPs2.Unknown338[chan->voices[i]].balances[j] = 0x7FFF;
             } else {
-                func_002D68A8(chan->azimuthOffsets[i] + layout[i].azimuth,
+                SNDI_aztospkrvol(chan->azimuthOffsets[i] + layout[i].azimuth,
                               SndDrvPs2.Unknown338[chan->voices[i]].balances);
             }
             for (j = 0; j < sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe; j++) {
@@ -1973,19 +1973,19 @@ unsigned char snddrvdefaultfx[24] = {
 };
 int sndreverbmemsize[10] = { 16, 140992, 139072, 149568, 159712, 175584, 194240, 229440, 229440, 146432 };
 int snddrvfxchanges = 0;
-SNDDRVSOURCE D_00358BC8[6] = {
+SNDDRVSOURCE sndspkrlayout0[6] = {
     { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 },
 };
 SNDDRVSOURCE sndspkrlayout3[6] = {
     { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 0, 0 },
 };
-SNDDRVSOURCE D_00358BF8[6] = {
+SNDDRVSOURCE sndspkrlayout3swapped[6] = {
     { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 }, { 0, 0 },
 };
 SNDDRVSOURCE sndspkrlayout5[4] = {
     { -8192, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 },
 };
-SNDDRVSOURCE D_00358C20[4] = {
+SNDDRVSOURCE sndspkrlayout5swapped[4] = {
     { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
 };
 int snddrvlastdma = 0;

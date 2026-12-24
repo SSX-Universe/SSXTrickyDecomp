@@ -27,7 +27,7 @@ class cFont;
 class cVideoStreamMan;
 
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
-class cAIUnknown2C {
+class cCourseConf {
 public:
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
@@ -47,8 +47,10 @@ public:
     /* 0x3C */ float Unknown3C;
     /* 0x40 */ float Unknown40;
     /* 0x44 */ float Unknown44;
-    /* 0x48 */ int Unknown48[3]; // the colour the screen is cleared to, 0 to 255
-    /* 0x54 */ float Unknown54; // how likely it is to snow
+    // Descriptive name: The colour the screen is cleared to, 0 to 255.
+    /* 0x48 */ int ScreenColour[3]; // the colour the screen is cleared to, 0 to 255
+    // Descriptive name: How likely it is to snow on the course, 0 to 1.
+    /* 0x54 */ float SnowChance; // how likely it is to snow
     /* 0x58 */ float Unknown58;
     /* 0x5C */ float Unknown5C;
     /* 0x60 */ float Unknown60;
@@ -65,7 +67,7 @@ public:
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
 // The terrain and camera routines take the view starting 0x20 bytes into that record.
-class cAIUnknownView {
+class cRenderView {
 public:
     /* 0x00 */ t4Vector Position;
     /* 0x10 */ t4Matrix Matrix;
@@ -77,16 +79,18 @@ public:
 // descriptive name
 struct tGameView {
     /* 0x00 */ tRect Window; // descriptive name: the part of the screen it draws to, in pixels
-    /* 0x10 */ cBxCamera* Unknown10;
-    /* 0x14 */ cBoarder* Unknown14;
-    /* 0x20 */ cAIUnknownView View;
+    // Descriptive name: The camera of the view.
+    /* 0x10 */ cBxCamera* Camera;
+    // Descriptive name: The rider the view follows.
+    /* 0x14 */ cBoarder* Boarder;
+    /* 0x20 */ cRenderView View;
 
     tGameView() {}
     // Retail copies a view field by field, down to the members of View (resetViews, showLeaderFirst).
     tGameView(const tGameView& v) : Window(v.Window)
     {
-        Unknown10 = v.Unknown10;
-        Unknown14 = v.Unknown14;
+        Camera = v.Camera;
+        Boarder = v.Boarder;
         View.Position = v.View.Position;
         View.Matrix = v.View.Matrix;
         View.Unknown50 = v.View.Unknown50;
@@ -96,8 +100,8 @@ struct tGameView {
     tGameView& operator=(const tGameView& v)
     {
         Window = v.Window;
-        Unknown10 = v.Unknown10;
-        Unknown14 = v.Unknown14;
+        Camera = v.Camera;
+        Boarder = v.Boarder;
         View.Position = v.View.Position;
         View.Matrix = v.View.Matrix;
         View.Unknown50 = v.View.Unknown50;
@@ -112,7 +116,7 @@ class cGameState : public cReplayRecordHeader {
 };
 
 // One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
-struct tAIUnknown24 {
+struct tSurfData {
     /* 0x00 */ float Gravity; // the gravity (SSX 3's Gravity)
     /* 0x04 */ float Unknown04; // the three terms of the friction, by speed
     /* 0x08 */ float Unknown08;
@@ -148,18 +152,20 @@ struct tAIUnknown24 {
 // Two of its objects (unnamed): "SnowCache" at 0x24 and "WorldConf" at 0x28.
 class cAIUnknown24 {
 public:
-    void func_00256188();
+    // Descriptive name: fills in the values of each surface type.
+    void initSurfaces();
     void func_002575B0(); // empty
 
-    /* 0x000 */ tAIUnknown24 Unknown000[20]; // one for each surface type (descriptive)
+    /* 0x000 */ tSurfData SurfData[20]; // one for each surface type (descriptive)
 };
 
-class cAIUnknown28 {
+class cWorldConf {
 public:
-    void func_00257DC0();
+    // Descriptive name: fills in the values of each course.
+    void initConfigs();
     void func_00259028(); // empty
 
-    /* 0x000 */ cAIUnknown2C Configs[13]; // descriptive name: one per course
+    /* 0x000 */ cCourseConf Configs[13]; // descriptive name: one per course
 };
 
 class cCamControl;
@@ -177,16 +183,17 @@ public:
     virtual void Init(); // from the name cGame__Init
     virtual int unknownSlot2();
     virtual int unknownSlot3() { return Unknown0C; }
-    int func_00181DD8() { return Unknown10; }
-    void func_00181DD0(bool value) { Unknown48 = value; }
-    int func_00181DC8() { return Unknown74; }
-    float func_00181DC0() { return Unknown78; }
-    int func_00181DB8() { return Unknown68; }
+    int func_00181DD8() { return CourseIndex; }
+    // Descriptive name: sets the flag that isPaused tests first.
+    void setPaused(bool value) { Unknown48 = value; }
+    int func_00181DC8() { return IsSnowing; }
+    float func_00181DC0() { return SnowDensity; }
+    int func_00181DB8() { return LeaderView; }
     void func_00181DA8() { Unknown4C = 1; }
     void func_00181DA0() { Unknown4C = 0; }
-    cFont* func_00181D90() { return cAppMan::TheAppMan->Unknown5C; }
-    cFont* func_00181D80() { return cAppMan::TheAppMan->Unknown60; }
-    int getNumGameView() { return Unknown298; }
+    cFont* func_00181D90() { return cAppMan::TheAppMan->TitleFont; }
+    cFont* func_00181D80() { return cAppMan::TheAppMan->MenuFont; }
+    int getNumGameView() { return NumViews; }
     // Descriptive name: the usual number of views.
     int getUsualNumViews() { return Unknown294; }
     // Descriptive name: gives the whole screen to one view.
@@ -196,36 +203,38 @@ public:
     // A view by its index and the view being drawn. Most of retail's uses add the index to the object before the array's
     // offset, which this gives and Views[index] written in place doesn't; the game's own createViews and resetViews
     // only match with Views[index].
-    tGameView* func_00181D40(int index) { return &Views[index]; }
-    tGameView* func_00181D28() { return &Views[CurrentView]; }
+    // Descriptive name: returns a view by its index.
+    tGameView* getView(int index) { return &Views[index]; }
+    // Descriptive name: returns the view being drawn.
+    tGameView* getCurrentView() { return &Views[CurrentView]; }
     // Descriptive name: the rider of the view being drawn.
-    cBoarder* getViewRider() { return func_00181D28()->Unknown14; }
+    cBoarder* getViewRider() { return getCurrentView()->Boarder; }
     // Descriptive name: the rider of a view.
-    cBoarder* getViewRider(int index) { return func_00181D40(index)->Unknown14; }
+    cBoarder* getViewRider(int index) { return getView(index)->Boarder; }
     int getCurrentRenderViewNum() { return CurrentView; }
     void func_00181CF0(bool value) { Unknown29C = value; }
-    cAIUnknownView* func_00181CE0(int index) { return &func_00181D40(index)->View; }
-    cAIUnknownView* func_00181CC8() { return &func_00181D28()->View; }
-    float func_00181CB0() { return func_00181D28()->View.Unknown54; }
-    float func_00181C98() { return func_00181D28()->View.Unknown58; }
-    void func_00181C80(float value) { func_00181D28()->View.Unknown58 = value; }
-    float func_00181C70(int index) { return func_00181D40(index)->View.Unknown50; }
-    float func_00181C58() { return func_00181D28()->View.Unknown50; }
+    cRenderView* func_00181CE0(int index) { return &getView(index)->View; }
+    cRenderView* func_00181CC8() { return &getCurrentView()->View; }
+    float func_00181CB0() { return getCurrentView()->View.Unknown54; }
+    float func_00181C98() { return getCurrentView()->View.Unknown58; }
+    void func_00181C80(float value) { getCurrentView()->View.Unknown58 = value; }
+    float func_00181C70(int index) { return getView(index)->View.Unknown50; }
+    float func_00181C58() { return getCurrentView()->View.Unknown50; }
     // Descriptive name: the camera of a view.
-    cBxCamera* getViewCamera(int index) { return func_00181D40(index)->Unknown10; }
+    cBxCamera* getViewCamera(int index) { return getView(index)->Camera; }
     // Descriptive name: the camera of the view being drawn.
-    cBxCamera* getViewCamera() { return func_00181D28()->Unknown10; }
-    t4Matrix* func_00181C20(int index) { return &func_00181D40(index)->View.Matrix; }
+    cBxCamera* getViewCamera() { return getCurrentView()->Camera; }
+    t4Matrix* func_00181C20(int index) { return &getView(index)->View.Matrix; }
     // Descriptive name: the matrix of the view being drawn.
-    t4Matrix* getViewMatrix() { return &func_00181D28()->View.Matrix; }
+    t4Matrix* getViewMatrix() { return &getCurrentView()->View.Matrix; }
     // Descriptive name: a point through the matrix of a view.
     t3Vector toView(const t3Vector& point, int index)
     {
-        t4Vector result = func_00181D40(index)->View.Matrix * t4Vector(point, 1.0f);
+        t4Vector result = getView(index)->View.Matrix * t4Vector(point, 1.0f);
         return reinterpret_cast<t3Vector&>(result);
     }
     // Descriptive name: the matrix of a view.
-    t4Matrix* getViewMatrix(int index) { return &func_00181D40(index)->View.Matrix; }
+    t4Matrix* getViewMatrix(int index) { return &getView(index)->View.Matrix; }
     // Descriptive name: the camera control of the game.
     cCamControl* getCamControl() { return CamControl; }
     virtual void gainFocus();
@@ -233,7 +242,8 @@ public:
     virtual int unknownSlot6();
     // Descriptive name: starts the race again.
     void restart();
-    bool func_0017F1F0(int id); // whether the rider with this id is the one to follow
+    // Descriptive name: whether the rider with this id is the one to follow.
+    bool isFocusRider(int id); // whether the rider with this id is the one to follow
     // Descriptive name: makes the views with their cameras, one for each player of up to two.
     void createViews(); // makes the cameras
     // Descriptive name: deletes the views' cameras.
@@ -250,10 +260,13 @@ public:
     // Descriptive name: whether the game stands still: paused, in the debug menu, in a replay that stops the riders or
     // by an overlay.
     bool isPaused();
-    bool func_0017F0F8();
+    // Descriptive name: whether the game is paused or a menu is open.
+    bool isPausedOrInMenu();
     void func_0017F168(int value);
-    void func_0017F1A0(bool value);
-    bool func_0017F190();
+    // Descriptive name: sets how the screen is divided for two players.
+    void setSplitMode(bool value);
+    // Descriptive name: returns how the screen is divided for two players.
+    bool getSplitMode();
     // Descriptive name: makes the camera of every view start anew instead of moving smoothly.
     void restartCameras();
     // Descriptive name: fills in each view's place, matrix and field of view from its camera.
@@ -268,31 +281,39 @@ public:
     cBoarder* getRider(int index);
 
     /* 0x0C */ bool Unknown0C;
-    /* 0x10 */ int Unknown10; // the course's index
-    /* 0x14 */ cAIWorld* Unknown14;
+    // Descriptive name: The index of the course in the list of the models' names.
+    /* 0x10 */ int CourseIndex; // the course's index
+    /* 0x14 */ cAIWorld* AIWorld;
     /* 0x18 */ cPreAI* PreAI; // descriptive name
-    /* 0x1C */ cAI* Unknown1C; // the AI manager
+    /* 0x1C */ cAI* AI; // the AI manager
     /* 0x20 */ cPostAI* PostAI; // descriptive name
-    /* 0x24 */ cAIUnknown24* Unknown24;
-    /* 0x28 */ cAIUnknown28* Unknown28;
-    /* 0x2C */ cAIUnknown2C* Unknown2C;
-    /* 0x30 */ cAIUnknown30* Unknown30;
+    /* 0x24 */ cAIUnknown24* SnowCache;
+    /* 0x28 */ cWorldConf* WorldConf;
+    // Descriptive name: The entry of WorldConf for the course being ridden.
+    /* 0x2C */ cCourseConf* CourseConf;
+    /* 0x30 */ cOverlapMan* OverlapMan;
     /* 0x34 */ cLessonMan* LessonMan;
-    /* 0x38 */ cOverlayMan* Unknown38;
-    /* 0x3C */ void* Unknown3C; // what func_001EA408 makes
-    /* 0x40 */ cReplay* Unknown40; // the replay
+    // Descriptive name: The manager of the screen overlays.
+    /* 0x38 */ cOverlayMan* OverlayMan;
+    /* 0x3C */ void* Unknown3C; // what createLensFX makes
+    /* 0x40 */ cReplay* Replay; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ bool Unknown48; // set from the debug menu's AIPaused
     /* 0x4C */ bool Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ bool Unknown54;
     /* 0x58 */ bool Unknown58; // set once the loading screen has been made
-    /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
-    /* 0x68 */ int Unknown68; // the view showLeaderFirst swapped with the first
+    // Descriptive name: The colour the screen is cleared to.
+    /* 0x5C */ tRGB ClearColour; // the colour the screen is cleared to
+    // Descriptive name: The number of the view that showLeaderFirst swapped with the first, 0 for none.
+    /* 0x68 */ int LeaderView; // the view showLeaderFirst swapped with the first
     /* 0x6C */ int Unknown6C;
-    /* 0x70 */ float Unknown70;
-    /* 0x74 */ bool Unknown74; // whether snow falls (the debug menu)
-    /* 0x78 */ float Unknown78;
+    // Descriptive name: The smoothed number of frames drawn a second.
+    /* 0x70 */ float FrameRate;
+    // Descriptive name: Whether snow falls on this course.
+    /* 0x74 */ bool IsSnowing; // whether snow falls (the debug menu)
+    // Descriptive name: The density of the falling snow, chosen at random for the race.
+    /* 0x78 */ float SnowDensity;
     /* 0x7C */ char Unknown7C[4];
     /* 0x80 */ cParticleMan* ParticleMan;
     /* 0x84 */ cCamControl* CamControl; // descriptive name
@@ -300,7 +321,8 @@ public:
     /* 0x90 */ tGameView Views[4];
     /* 0x290 */ int CurrentView;
     /* 0x294 */ int Unknown294;
-    /* 0x298 */ int Unknown298;
+    // Descriptive name: The number of views drawn, one or two.
+    /* 0x298 */ int NumViews;
     /* 0x29C */ bool Unknown29C;
     /* 0x2A0 */ cDebugMenu* DebugMenu; // descriptive name
 };

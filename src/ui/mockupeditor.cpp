@@ -38,10 +38,10 @@ enum eMockupItemAlign {
 };
 
 // One item of the mockup editor: a string id's text, a text or a texture at a position. Size 0xD4.
-class cUnknown1D3BB0 {
+class cMockupItem {
 public:
-    cUnknown1D3BB0();
-    ~cUnknown1D3BB0();
+    cMockupItem();
+    ~cMockupItem();
     // Descriptive name: Empties the item.
     void clear();                 // clears it
     // Descriptive name: Draws the item and marks it when it's selected.
@@ -69,7 +69,7 @@ public:
     /* 0x2C */ tARGB Colour;
     /* 0x3C */ int TextId;
     /* 0x40 */ char Text[0x80];
-    /* 0xC0 */ int UnknownC0; // passed on to func_0014EED0
+    /* 0xC0 */ int UnknownC0; // passed on to drawPictureScaled
     /* 0xC4 */ int Record;    // the texture's record
     /* 0xC8 */ float ScaleX;
     /* 0xCC */ float ScaleY;
@@ -77,10 +77,10 @@ public:
 };
 
 // The mockup editor ("PRESS START TO EXIT MOCKUP EDITOR"): a list of items moved and scaled with the pad. Size 0x10A4.
-class cUnknown1D42F0 {
+class cMockupEditor {
 public:
-    cUnknown1D42F0();
-    ~cUnknown1D42F0();
+    cMockupEditor();
+    ~cMockupEditor();
     // Descriptive name: Empties the page.
     void clear(); // clears it
     // Descriptive name: Draws the items of the page.
@@ -99,7 +99,8 @@ public:
     void previousItem();                 // the previous item
     // Descriptive name: Handles the input of the editor.
     void update();                 // reads the pad
-    void func_001D4CE0(float x, float y); // sets Unknown109C and Unknown10A0
+    // Descriptive name: sets the editor's position.
+    void setPosition(float x, float y); // sets Unknown109C and Unknown10A0
     // Descriptive names: inline getters. Retail's hash order in update shows two more pseudos than plain reads.
     float getX() { return Unknown109C; }
     float getY() { return Unknown10A0; }
@@ -113,30 +114,30 @@ public:
 
     /* 0x0000 */ int Current;
     /* 0x0004 */ int Count;
-    /* 0x0008 */ cUnknown1D3BB0 Items[20];
+    /* 0x0008 */ cMockupItem Items[20];
     /* 0x1098 */ int Visible;
     /* 0x109C */ float Unknown109C;
     /* 0x10A0 */ float Unknown10A0;
 };
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", __11cMockupItem);
 #ifdef SKIP_ASM
-cUnknown1D3BB0::cUnknown1D3BB0()
+cMockupItem::cMockupItem()
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", _$_14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", _$_11cMockupItem);
 #ifdef SKIP_ASM
-cUnknown1D3BB0::~cUnknown1D3BB0()
+cMockupItem::~cMockupItem()
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", clear__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", clear__11cMockupItem);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::clear()
+void cMockupItem::clear()
 {
     strcpy(Name, "");
     Type = MOCKUPITEM_NONE;
@@ -154,12 +155,12 @@ void cUnknown1D3BB0::clear()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", render__14cUnknown1D3BB0i);
+INCLUDE_ASM("ui/mockupeditor", render__11cMockupItemi);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::render(int selected)
+void cMockupItem::render(int selected)
 {
-    cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x13);
-    D_00337FE8.setColour(Colour);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+    gShapeRenderer.setColour(Colour);
     float alpha = 1.0f;
     if (++gMockupBlinkTimer > 40) {
         gMockupBlinkTimer = 0;
@@ -167,18 +168,18 @@ void cUnknown1D3BB0::render(int selected)
     if (selected && gMockupBlinkTimer > 30) {
         alpha = 0.4f;
     }
-    D_00337FE8.Colour.A *= alpha;
+    gShapeRenderer.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, 1.0f, 1.0f);
         } else {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, ScaleX, ScaleY);
         }
     } else {
         char text[0x80];
         strcpy(text, "");
         if (Type == MOCKUPITEM_STRINGID) {
-            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), TextId));
+            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), TextId));
         } else if (Type == MOCKUPITEM_TEXT) {
             libc__strcpy_newlib_(text, Text);
         }
@@ -201,9 +202,9 @@ void cUnknown1D3BB0::render(int selected)
 
 INCLUDE_RODATA("ui/mockupeditor", D_003924E8);
 
-INCLUDE_ASM("ui/mockupeditor", increaseField__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", increaseField__11cMockupItem);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::increaseField()
+void cMockupItem::increaseField()
 {
     switch (Field) {
     case 0:
@@ -231,9 +232,9 @@ void cUnknown1D3BB0::increaseField()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", decreaseField__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", decreaseField__11cMockupItem);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::decreaseField()
+void cMockupItem::decreaseField()
 {
     switch (Field) {
     case 0:
@@ -261,9 +262,9 @@ void cUnknown1D3BB0::decreaseField()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", nextField__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", nextField__11cMockupItem);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::nextField()
+void cMockupItem::nextField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
@@ -299,9 +300,9 @@ void cUnknown1D3BB0::nextField()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", previousField__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", previousField__11cMockupItem);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::previousField()
+void cMockupItem::previousField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
@@ -337,48 +338,48 @@ void cUnknown1D3BB0::previousField()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", setField__14cUnknown1D3BB0i);
+INCLUDE_ASM("ui/mockupeditor", setField__11cMockupItemi);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::setField(int field)
+void cMockupItem::setField(int field)
 {
     Field = field;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D41C8__14cUnknown1D3BB0ff);
+INCLUDE_ASM("ui/mockupeditor", func_001D41C8__11cMockupItemff);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D41C8(float x, float y)
+void cMockupItem::func_001D41C8(float x, float y)
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D41D0__14cUnknown1D3BB0ff);
+INCLUDE_ASM("ui/mockupeditor", func_001D41D0__11cMockupItemff);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D41D0(float x, float y)
+void cMockupItem::func_001D41D0(float x, float y)
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", __13cMockupEditor);
 #ifdef SKIP_ASM
-cUnknown1D42F0::cUnknown1D42F0()
+cMockupEditor::cMockupEditor()
 {
-    func_001D4CE0(0.0f, 0.0f);
+    setPosition(0.0f, 0.0f);
     hide();
     clear();
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", _$_14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", _$_13cMockupEditor);
 #ifdef SKIP_ASM
-cUnknown1D42F0::~cUnknown1D42F0()
+cMockupEditor::~cMockupEditor()
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", clear__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", clear__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::clear()
+void cMockupEditor::clear()
 {
     Current = 0;
     Count = 0;
@@ -388,13 +389,13 @@ void cUnknown1D42F0::clear()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", render__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", render__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::render()
+void cMockupEditor::render()
 {
     if (Count > 0 && Visible) {
-        D_00337FE8.Colour.A = 1.0f;
-        cAppMan::TheAppMan->Unknown60
+        gShapeRenderer.Colour.A = 1.0f;
+        cAppMan::TheAppMan->MenuFont
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
@@ -407,10 +408,10 @@ void cUnknown1D42F0::render()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", addTexture__14cUnknown1D42F0PCciffffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addTexture__13cMockupEditorPCciffffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a texture.
-void cUnknown1D42F0::addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY,
+void cMockupEditor::addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY,
                                    tARGB colour, int arg)
 {
     Items[Count].Type = MOCKUPITEM_TEXTURE;
@@ -426,10 +427,10 @@ void cUnknown1D42F0::addTexture(const char* name, int record, float x, float y, 
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", addStringId__14cUnknown1D42F0PCciP5cFontfffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addStringId__13cMockupEditorPCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a string id's text.
-void cUnknown1D42F0::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
+void cMockupEditor::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
                                    tARGB colour,
                                    int align)
 {
@@ -446,10 +447,10 @@ void cUnknown1D42F0::addStringId(const char* name, int textId, cFont* font, floa
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", addText__14cUnknown1D42F0PCcT1P5cFontfffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addText__13cMockupEditorPCcT1P5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a text.
-void cUnknown1D42F0::addText(const char* name, const char* text, cFont* font, float x, float y, float scale,
+void cMockupEditor::addText(const char* name, const char* text, cFont* font, float x, float y, float scale,
                                    tARGB colour, int align)
 {
     Items[Count].Type = MOCKUPITEM_TEXT;
@@ -465,9 +466,9 @@ void cUnknown1D42F0::addText(const char* name, const char* text, cFont* font, fl
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", nextItem__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", nextItem__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::nextItem()
+void cMockupEditor::nextItem()
 {
     if (Count != 0) {
         Current++;
@@ -478,9 +479,9 @@ void cUnknown1D42F0::nextItem()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", previousItem__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", previousItem__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::previousItem()
+void cMockupEditor::previousItem()
 {
     if (Count != 0) {
         Current--;
@@ -491,9 +492,9 @@ void cUnknown1D42F0::previousItem()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", update__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", update__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::update()
+void cMockupEditor::update()
 {
     cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(0);
     int held = pad->Unknown10;
@@ -586,34 +587,34 @@ void cUnknown1D42F0::update()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4CE0__14cUnknown1D42F0ff);
+INCLUDE_ASM("ui/mockupeditor", setPosition__13cMockupEditorff);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4CE0(float x, float y)
+void cMockupEditor::setPosition(float x, float y)
 {
     Unknown109C = x;
     Unknown10A0 = y;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", show__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", show__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::show()
+void cMockupEditor::show()
 {
     Visible = 1;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", hide__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", hide__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::hide()
+void cMockupEditor::hide()
 {
     Visible = 0;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4D08__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", func_001D4D08__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4D08()
+void cMockupEditor::func_001D4D08()
 {
     for (int i = 0; i < Count; i++) {
         Items[i].func_001D41C8(getX(), getY());
@@ -621,9 +622,9 @@ void cUnknown1D42F0::func_001D4D08()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4D78__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", func_001D4D78__13cMockupEditor);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4D78()
+void cMockupEditor::func_001D4D78()
 {
     for (int i = 0; i < Count; i++) {
         Items[i].func_001D41D0(getX(), getY());
@@ -631,22 +632,22 @@ void cUnknown1D42F0::func_001D4D78()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
+INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__13cMockupEditori);
 #ifdef SKIP_ASM
 // 97.1%, see doc/problematic_functions.md
-void cUnknown1D42F0::func_001D4DE8(int page)
+void cMockupEditor::func_001D4DE8(int page)
 {
     if (page == 0) {
-        addText("test text", "tuvwxyz", cAppMan::TheAppMan->Unknown60, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
-        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->Unknown5C, 70.0f, 150.0f, 1.3f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->MenuFont, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->TitleFont, 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->Unknown60, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->MenuFont, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
         addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", _GLOBAL_$I$__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", _GLOBAL_$I$__11cMockupItem);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5028__14cUnknown337FE8RC5tARGB);
 

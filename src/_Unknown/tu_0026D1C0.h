@@ -33,7 +33,8 @@ public:
 };
 
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
-extern tFE3DUnknown74 D_00347E10;
+// Descriptive name: The message in which a widget is sent a key.
+extern tFE3DUnknown74 gKeyMessage;
 
 // Descriptive name: Whether the pad is connected.
 int isPadConnected(tFE3DUnknown74* record);

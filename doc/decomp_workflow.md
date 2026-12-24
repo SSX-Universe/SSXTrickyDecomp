@@ -287,9 +287,9 @@ More levers that matched partials here:
   `setupSingle`) makes splat drop the label and the link fails.
 - `LOCALE_getstr` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
-- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is an inline accessor returning the
-  member's address: `D_0032B390.getOptions()` (`main/gamedata.h`, `return &Options;`). `&D_0032B390.Options` folds the 8
-  into the `%lo`. Code outside `tAIUnknownTable` always reads the block through the accessor; the class's own methods
+- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`gGameData + 8`) is an inline accessor returning the
+  member's address: `gGameData.getOptions()` (`main/gamedata.h`, `return &Options;`). `&gGameData.Options` folds the 8
+  into the `%lo`. Code outside `cGameData` always reads the block through the accessor; the class's own methods
   use `Options` directly (the accessor there breaks three matches: `applyOptions`, `getRecords`, `resetRider`).
 - `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
@@ -309,7 +309,7 @@ More levers that matched partials here:
   `tRGB` (SSX 3's name), not the four-float `tARGB` in render/bxps2tex.h.
 - Many leftover `func_` members are vtable overrides: check the class's rows in doc/evidence/vtables_ntsc.tsv first.
 - A method defined inline in a `#pragma interface` header class wasn't inlined into another class's code in the same
-  unit (`cUnknown195FF0::setScale`); open lead for `func_002B4CC8` and `func_002B4E60`.
+  unit (`cTextBlock::setScale`); open lead for `func_002B4CC8` and `setAlign`.
 - Read a jump table's case order from its `jtbl_*` in rodata (label addresses), not from the case values.
 - `lb` against retail's `lbu` in the FE factory functions: retail inlines the base accessors
   `getUserNum`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is
@@ -391,7 +391,7 @@ conditions turned around. If a library function doesn't match as C++, try it as 
 
 Library files are C++ unless a function in them matches only as C, measured with the unit's own compiler and flags. Then
 the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is two files:
-`_Unknown/tu_002D65F0.c` (`func_002D6618`, 98.1% as C++ from the same body), `snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
+`_Unknown/tu_002D65F0.c` (`SNDI_precalcaztospkrvol`, 98.1% as C++ from the same body), `snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
 (`iSNDdivu64` matches as both), and `_Unknown/tu_002BECA0.c` (EA PathFinder), where `PATH_event` and `PATHI_servicetask`
 match only as C (36 of 39 functions, against 34 as C++). Their loops assign one element of an array of structs to
 another: C adds the offset to the base, C++ the base to the offset. A C file is compiled with the same flags minus the

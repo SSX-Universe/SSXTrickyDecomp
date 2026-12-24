@@ -7,7 +7,7 @@ INCLUDE_ASM("_Unknown/tu_00106500", gainFocus__18cLessonWaitControli);
 #include "ui/overlaycolours.h"
 void cLessonWaitControl::gainFocus(int previous)
 {
-    Unknown46C0.play(0x1FF, 0, 5);
+    RiderAnim.play(0x1FF, 0, 5);
     cLessonWaitControlState::Unknown08 = 0;
 }
 #endif

@@ -258,4 +258,5 @@ tRiderSequenceInfo gRiderSequenceInfo[767] = {
     { 4, KIND_NONE, 2, 0, 0, 7, 0 }, { 4, KIND_NONE, 2, 0, 0, 7, 0 }, { 4, KIND_NONE, 2, 0, 0, 7, 0 },
     { 4, KIND_NONE, 2, 0, 0, 7, 0 }, { 4, KIND_NONE, 3, 0, 0, 7, 0 }
 };
-int D_0032B38C = 0;
+// Descriptive name: Set once the map of the riders' sequences is filled.
+int gAnimMapReady = 0;

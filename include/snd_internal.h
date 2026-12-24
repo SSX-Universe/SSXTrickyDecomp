@@ -508,7 +508,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type);
 int SNDI_fxrestore(int flags, int value, int first, int second, int third);
 int SNDI_fxbuslevel(int flags, int value);
-void func_002DECAC(void* dest, const void* src, int size); // copies memory
+void SNDI_memcpy(void* dest, const void* src, int size); // copies memory
 int SNDPKTPLAY_overhead(int packets);
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
                       void (*pframesfunc)(int chan, int frames, void* clientdata), void* pclientdata, void* mem,
@@ -520,8 +520,8 @@ int SNDPKTPLAY_purge(int chan, int first, int last);
 int SNDPKTPLAY_stop(int chan);
 int SNDPKTPLAY_destroy(int chan);
 int func_002D65F0(int level);
-void func_002D6618(void);
-void func_002D68A8(int azimuth, short* volumes);
+void SNDI_precalcaztospkrvol(void);
+void SNDI_aztospkrvol(int azimuth, short* volumes);
 int SNDPKTPLAY_framesoutstanding(int index);
 int SNDPKTPLAY_hardwareframesoutstanding(int index);
 int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start);

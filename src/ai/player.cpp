@@ -27,9 +27,9 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 {
     ReplayCache = 0;
     Unknown87C = 0;
-    if (cAppMan::TheAppMan->Unknown730->Unknown40) {
-        ReplayCache = cAppMan::TheAppMan->Unknown730->Unknown40->addCache();
-        Unknown87C = cAppMan::TheAppMan->Unknown730->Unknown40->addSnapShot(cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C);
+    if (cAppMan::TheAppMan->Game->Replay) {
+        ReplayCache = cAppMan::TheAppMan->Game->Replay->addCache();
+        Unknown87C = cAppMan::TheAppMan->Game->Replay->addSnapShot(cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated);
     }
     Unknown41C = tUnknown41C_1;
 }
@@ -40,12 +40,12 @@ INCLUDE_ASM("ai/player", _$_7cPlayer);
 cPlayer::~cPlayer()
 {
     if (ReplayCache) {
-        cAppMan::TheAppMan->Unknown730->Unknown40->removeCache(ReplayCache);
+        cAppMan::TheAppMan->Game->Replay->removeCache(ReplayCache);
     }
     if (Unknown87C) {
-        cAppMan::TheAppMan->Unknown730->Unknown40->removeSnapShot(Unknown87C);
+        cAppMan::TheAppMan->Game->Replay->removeSnapShot(Unknown87C);
     }
-    delete Unknown874;
+    delete Vibration;
 }
 #endif
 
@@ -126,19 +126,19 @@ void cPlayer::getControlCmd(tComputerInput* input)
     tBoarderInputRecord* record = reinterpret_cast<tBoarderInputRecord*>(func_00122FC8());
     if (record) {
         MEM_fill(record, 0, sizeof(tBoarderInputRecord));
-        record->Unknown0 = Unknown428;
-        record->Unknown4 = Unknown424;
-    } else if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77A8() &&
-               (!cAppMan::TheAppMan->Unknown730->Unknown40 || !cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay)) {
-        if (Unknown428 == CS_Spin) {
+        record->Unknown0 = ControlState;
+        record->Unknown4 = MotionState;
+    } else if (cAppMan::TheAppMan->Game->OverlayMan->isInputBlocked() &&
+               (!cAppMan::TheAppMan->Game->Replay || !cAppMan::TheAppMan->Game->Replay->AutoReplay)) {
+        if (ControlState == CS_Spin) {
             input->Spin.Unknown0 = 0x1A;
         }
         return;
     }
-    if (cAppMan::TheAppMan->Unknown730->LessonMan) {
-        cAppMan::TheAppMan->Unknown730->LessonMan->showPose();
+    if (cAppMan::TheAppMan->Game->LessonMan) {
+        cAppMan::TheAppMan->Game->LessonMan->showPose();
     }
-    switch (Unknown428) {
+    switch (ControlState) {
     case CS_Void:
         break;
     case CS_Bump:
@@ -151,250 +151,250 @@ void cPlayer::getControlCmd(tComputerInput* input)
     case CS_GetupFromSit: {
         float scale = 31.0f;
         updateSpeedScale();
-        input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(4) * scale);
-        input->Air.Unknown1 = Unknown870->isExactPressed(0x1B);
-        input->Air.Unknown2 = Unknown870->isExact(0x1B);
-        input->Air.Unknown0 = Unknown870->isExactPressed(0x25);
-        input->Air.Unknown3 = Unknown870->isAny(0x1D);
-        input->Air.Unknown4 = Unknown870->isAnyPressed(0x1D);
-        input->Air.Unknown17 = static_cast<int>(Unknown870->getAxis(0) * scale);
-        input->Air.Unknown11 = static_cast<int>(Unknown870->getAxis(1) * scale);
-        if (Unknown870->isExact(0x26)) {
+        input->Air.Unknown5 = static_cast<int>(Input->getAxis(4) * scale);
+        input->Air.Unknown1 = Input->isExactPressed(0x1B);
+        input->Air.Unknown2 = Input->isExact(0x1B);
+        input->Air.Unknown0 = Input->isExactPressed(0x25);
+        input->Air.Unknown3 = Input->isAny(0x1D);
+        input->Air.Unknown4 = Input->isAnyPressed(0x1D);
+        input->Air.Unknown17 = static_cast<int>(Input->getAxis(0) * scale);
+        input->Air.Unknown11 = static_cast<int>(Input->getAxis(1) * scale);
+        if (Input->isExact(0x26)) {
             input->Air.Unknown23 = axisDirection(-1.0f);
-        } else if (Unknown870->isExact(0x27)) {
+        } else if (Input->isExact(0x27)) {
             input->Air.Unknown23 = axisDirection(1.0f);
         } else {
-            input->Air.Unknown23 = axisDirection(Unknown870->getAxis(5));
+            input->Air.Unknown23 = axisDirection(Input->getAxis(5));
         }
-        input->Air.Unknown25 = axisDirection(Unknown870->getAxis(6));
+        input->Air.Unknown25 = axisDirection(Input->getAxis(6));
         cPlayerState::Unknown08 = 0x1A;
         break;
     }
     case CS_Railslide: {
         float scale = 31.0f;
         updateSpeedScale();
-        input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(4) * scale);
-        input->Air.Unknown11 = static_cast<int>(Unknown870->getAxis(1) * scale);
-        input->Air.Unknown17 = static_cast<int>(Unknown870->getAxis(7) * scale);
-        input->Air.Unknown1 = Unknown870->isExactPressed(0x1B);
-        input->Air.Unknown2 = Unknown870->isExact(0x1B);
-        input->Air.Unknown0 = Unknown870->isExactPressed(0x25);
-        input->Air.Unknown3 = Unknown870->isAny(0x22);
-        input->Air.Unknown4 = Unknown870->isAny(0x1D);
+        input->Air.Unknown5 = static_cast<int>(Input->getAxis(4) * scale);
+        input->Air.Unknown11 = static_cast<int>(Input->getAxis(1) * scale);
+        input->Air.Unknown17 = static_cast<int>(Input->getAxis(7) * scale);
+        input->Air.Unknown1 = Input->isExactPressed(0x1B);
+        input->Air.Unknown2 = Input->isExact(0x1B);
+        input->Air.Unknown0 = Input->isExactPressed(0x25);
+        input->Air.Unknown3 = Input->isAny(0x22);
+        input->Air.Unknown4 = Input->isAny(0x1D);
         break;
     }
     case CS_Prewind: {
         float scale = 31.0f;
-        input->Air.Unknown17 = static_cast<int>(Unknown870->getAxis(12) * scale);
-        input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(13) * scale);
-        input->Air.Unknown11 = static_cast<int>(Unknown870->getAxis(14) * scale);
-        input->Air.Unknown0 = Unknown870->isExactPressed(0x25);
-        input->Air.Unknown1 = Unknown870->isExact(0x1B);
-        input->Air.Unknown2 = Unknown870->isExact(0x1C);
-        input->Air.Unknown3 = Unknown870->isAny(0x1D);
-        input->Air.Unknown4 = Unknown870->isAny(0x23);
+        input->Air.Unknown17 = static_cast<int>(Input->getAxis(12) * scale);
+        input->Air.Unknown5 = static_cast<int>(Input->getAxis(13) * scale);
+        input->Air.Unknown11 = static_cast<int>(Input->getAxis(14) * scale);
+        input->Air.Unknown0 = Input->isExactPressed(0x25);
+        input->Air.Unknown1 = Input->isExact(0x1B);
+        input->Air.Unknown2 = Input->isExact(0x1C);
+        input->Air.Unknown3 = Input->isAny(0x1D);
+        input->Air.Unknown4 = Input->isAny(0x23);
         break;
     }
     case CS_Jump:
-        input->Air.Unknown1 = Unknown870->isExact(0x1B);
-        input->Air.Unknown0 = Unknown870->isExactPressed(0x25);
+        input->Air.Unknown1 = Input->isExact(0x1B);
+        input->Air.Unknown0 = Input->isExactPressed(0x25);
         break;
     case CS_Spin:
-        input->Spin.Unknown8 = Unknown870->isExactPressed(0x25);
-        input->Spin.Unknown9 = Unknown870->isAny(0x20);
-        input->Spin.Unknown10 = Unknown870->isAny(0x21);
-        input->Spin.Unknown12 = axisDirection(Unknown870->getAxis(2));
-        input->Spin.Unknown14 = axisDirection(Unknown870->getAxis(3));
-        input->Spin.Unknown16 = axisDirection(Unknown870->getAxis(8));
-        input->Spin.Unknown18 = axisDirection(Unknown870->getAxis(9));
-        input->Spin.Unknown20 = axisDirection(Unknown870->getAxis(10));
-        input->Spin.Unknown22 = axisDirection(Unknown870->getAxis(11));
+        input->Spin.Unknown8 = Input->isExactPressed(0x25);
+        input->Spin.Unknown9 = Input->isAny(0x20);
+        input->Spin.Unknown10 = Input->isAny(0x21);
+        input->Spin.Unknown12 = axisDirection(Input->getAxis(2));
+        input->Spin.Unknown14 = axisDirection(Input->getAxis(3));
+        input->Spin.Unknown16 = axisDirection(Input->getAxis(8));
+        input->Spin.Unknown18 = axisDirection(Input->getAxis(9));
+        input->Spin.Unknown20 = axisDirection(Input->getAxis(10));
+        input->Spin.Unknown22 = axisDirection(Input->getAxis(11));
         input->Spin.Unknown0 = 0x1A;
-        input->Spin.Unknown11 = Unknown870->isExact(0x24);
-        if (Unknown870->isExact(0x26)) {
+        input->Spin.Unknown11 = Input->isExact(0x24);
+        if (Input->isExact(0x26)) {
             input->Spin.Unknown24 = axisDirection(-1.0f);
-        } else if (Unknown870->isExact(0x27)) {
+        } else if (Input->isExact(0x27)) {
             input->Spin.Unknown24 = axisDirection(1.0f);
         } else {
-            input->Spin.Unknown24 = axisDirection(Unknown870->getAxis(5));
+            input->Spin.Unknown24 = axisDirection(Input->getAxis(5));
         }
-        input->Spin.Unknown26 = axisDirection(Unknown870->getAxis(6));
+        input->Spin.Unknown26 = axisDirection(Input->getAxis(6));
         if (!input->Spin.Unknown11) {
-            if (Unknown870->isExact(0)) {
+            if (Input->isExact(0)) {
                 input->Spin.Unknown0 = 0;
             }
-            if (Unknown870->isExact(1)) {
+            if (Input->isExact(1)) {
                 input->Spin.Unknown0 = 1;
             }
-            if (Unknown870->isExact(2)) {
+            if (Input->isExact(2)) {
                 input->Spin.Unknown0 = 2;
             }
-            if (Unknown870->isExact(3)) {
+            if (Input->isExact(3)) {
                 input->Spin.Unknown0 = 3;
             }
-            if (Unknown870->isExact(4)) {
+            if (Input->isExact(4)) {
                 input->Spin.Unknown0 = 4;
             }
-            if (Unknown870->isExact(5)) {
+            if (Input->isExact(5)) {
                 input->Spin.Unknown0 = 5;
             }
-            if (Unknown870->isExact(6)) {
+            if (Input->isExact(6)) {
                 input->Spin.Unknown0 = 6;
             }
-            if (Unknown870->isExact(7)) {
+            if (Input->isExact(7)) {
                 input->Spin.Unknown0 = 7;
             }
-            if (Unknown870->isExact(8)) {
+            if (Input->isExact(8)) {
                 input->Spin.Unknown0 = 8;
             }
-            if (Unknown870->isExact(9)) {
+            if (Input->isExact(9)) {
                 input->Spin.Unknown0 = 9;
             }
-            if (Unknown870->isExact(10)) {
+            if (Input->isExact(10)) {
                 input->Spin.Unknown0 = 10;
             }
-            if (Unknown870->isExact(11)) {
+            if (Input->isExact(11)) {
                 input->Spin.Unknown0 = 11;
             }
-            if (Unknown870->isExact(12)) {
+            if (Input->isExact(12)) {
                 input->Spin.Unknown0 = 12;
             }
-            if (Unknown870->isExact(13)) {
+            if (Input->isExact(13)) {
                 input->Spin.Unknown0 = 13;
             }
-            if (Unknown870->isExact(14)) {
+            if (Input->isExact(14)) {
                 input->Spin.Unknown0 = 14;
             }
-            if (Unknown870->isExact(15)) {
+            if (Input->isExact(15)) {
                 input->Spin.Unknown0 = 15;
             }
-            if (Unknown870->isExact(16)) {
+            if (Input->isExact(16)) {
                 input->Spin.Unknown0 = 16;
             }
-            if (Unknown870->isExact(17)) {
+            if (Input->isExact(17)) {
                 input->Spin.Unknown0 = 17;
             }
-            if (Unknown870->isExact(18)) {
+            if (Input->isExact(18)) {
                 input->Spin.Unknown0 = 18;
             }
-            if (Unknown870->isExact(19)) {
+            if (Input->isExact(19)) {
                 input->Spin.Unknown0 = 19;
             }
-            if (Unknown870->isExact(20)) {
+            if (Input->isExact(20)) {
                 input->Spin.Unknown0 = 20;
             }
-            if (Unknown870->isExact(21)) {
+            if (Input->isExact(21)) {
                 input->Spin.Unknown0 = 21;
             }
-            if (Unknown870->isExact(22)) {
+            if (Input->isExact(22)) {
                 input->Spin.Unknown0 = 22;
             }
-            if (Unknown870->isExact(23)) {
+            if (Input->isExact(23)) {
                 input->Spin.Unknown0 = 23;
             }
-            if (Unknown870->isExact(24)) {
+            if (Input->isExact(24)) {
                 input->Spin.Unknown0 = 24;
             }
-            if (Unknown870->isExact(25)) {
+            if (Input->isExact(25)) {
                 input->Spin.Unknown0 = 25;
             }
         }
         break;
     case CS_NaturalAir: {
         float scale = 31.0f;
-        input->Prewind.Unknown1 = Unknown870->isExactPressed(0x25);
-        input->Prewind.Unknown8 = static_cast<int>(Unknown870->getAxis(4) * scale);
-        input->Prewind.Unknown14 = static_cast<int>(Unknown870->getAxis(13) * scale);
-        input->Prewind.Unknown20 = static_cast<int>(Unknown870->getAxis(14) * scale);
-        input->Prewind.Unknown2 = static_cast<int>(Unknown870->getAxis(1) * scale);
-        if (Unknown870->isExact(0x26)) {
+        input->Prewind.Unknown1 = Input->isExactPressed(0x25);
+        input->Prewind.Unknown8 = static_cast<int>(Input->getAxis(4) * scale);
+        input->Prewind.Unknown14 = static_cast<int>(Input->getAxis(13) * scale);
+        input->Prewind.Unknown20 = static_cast<int>(Input->getAxis(14) * scale);
+        input->Prewind.Unknown2 = static_cast<int>(Input->getAxis(1) * scale);
+        if (Input->isExact(0x26)) {
             input->Prewind.Unknown26 = axisDirection(-1.0f);
-        } else if (Unknown870->isExact(0x27)) {
+        } else if (Input->isExact(0x27)) {
             input->Prewind.Unknown26 = axisDirection(1.0f);
         } else {
-            input->Prewind.Unknown26 = axisDirection(Unknown870->getAxis(5));
+            input->Prewind.Unknown26 = axisDirection(Input->getAxis(5));
         }
-        input->Prewind.Unknown28 = axisDirection(Unknown870->getAxis(6));
+        input->Prewind.Unknown28 = axisDirection(Input->getAxis(6));
         cPlayerState::Unknown08 = 0x1A;
-        if (Unknown870->isExact(0x24)) {
+        if (Input->isExact(0x24)) {
             input->Prewind.Unknown0 = 1;
         } else {
-            if (Unknown870->isExact(0)) {
+            if (Input->isExact(0)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(1)) {
+            if (Input->isExact(1)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(2)) {
+            if (Input->isExact(2)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(3)) {
+            if (Input->isExact(3)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(4)) {
+            if (Input->isExact(4)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(5)) {
+            if (Input->isExact(5)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(6)) {
+            if (Input->isExact(6)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(7)) {
+            if (Input->isExact(7)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(8)) {
+            if (Input->isExact(8)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(9)) {
+            if (Input->isExact(9)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(10)) {
+            if (Input->isExact(10)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(11)) {
+            if (Input->isExact(11)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(12)) {
+            if (Input->isExact(12)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(13)) {
+            if (Input->isExact(13)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(14)) {
+            if (Input->isExact(14)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(15)) {
+            if (Input->isExact(15)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(16)) {
+            if (Input->isExact(16)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(17)) {
+            if (Input->isExact(17)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(18)) {
+            if (Input->isExact(18)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(19)) {
+            if (Input->isExact(19)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(20)) {
+            if (Input->isExact(20)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(21)) {
+            if (Input->isExact(21)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(22)) {
+            if (Input->isExact(22)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(23)) {
+            if (Input->isExact(23)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(24)) {
+            if (Input->isExact(24)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (Unknown870->isExact(25)) {
+            if (Input->isExact(25)) {
                 input->Prewind.Unknown0 = 1;
             }
         }
@@ -402,28 +402,28 @@ void cPlayer::getControlCmd(tComputerInput* input)
     }
     case CS_Wipeout: {
         float scale = 31.0f;
-        input->Ground.Unknown1 = static_cast<int>(Unknown870->getAxis(10) * scale);
-        input->Ground.Unknown7 = static_cast<int>(Unknown870->getAxis(11) * scale);
-        input->Ground.Unknown0 = Unknown870->isExactPressed(0x25);
+        input->Ground.Unknown1 = static_cast<int>(Input->getAxis(10) * scale);
+        input->Ground.Unknown7 = static_cast<int>(Input->getAxis(11) * scale);
+        input->Ground.Unknown0 = Input->isExactPressed(0x25);
         break;
     }
     case CS_WipeoutRecover:
-        input->Ground.Unknown0 = Unknown870->isExactPressed(0x25);
+        input->Ground.Unknown0 = Input->isExactPressed(0x25);
         break;
     case CS_GateAnticipate:
     case CS_GateLaunch:
     case CS_SitAndWait:
-        input->Rail.Unknown0 = static_cast<int>(Unknown870->getAxis(15) * 31.0f);
+        input->Rail.Unknown0 = static_cast<int>(Input->getAxis(15) * 31.0f);
         break;
     case CS_LessonWait:
-        input->Ground.Unknown0 = Unknown870->isAnyPressed(0x28);
+        input->Ground.Unknown0 = Input->isAnyPressed(0x28);
         break;
     case CS_ResetWait:
         break;
     }
-    if (cAppMan::TheAppMan->Unknown730->LessonMan) {
-        cAppMan::TheAppMan->Unknown730->LessonMan->func_0014B8A8(input);
-        cAppMan::TheAppMan->Unknown730->LessonMan->restorePad();
+    if (cAppMan::TheAppMan->Game->LessonMan) {
+        cAppMan::TheAppMan->Game->LessonMan->stepTrickInput(input);
+        cAppMan::TheAppMan->Game->LessonMan->restorePad();
     }
     if (ReplayCache && !ReplayCache->updateControlCmd(*reinterpret_cast<tControlCmd*>(input))) {
         return;
@@ -431,7 +431,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
     if (record) {
         record->Unknown8 = *input;
     }
-    if (Unknown428 == CS_Spin) {
+    if (ControlState == CS_Spin) {
         if (input->Spin.Unknown11) {
             if (cPlayerState::Unknown08 == 0x1A) {
                 cPlayerState::Unknown08 = func_0011D3D8();
@@ -454,64 +454,64 @@ void cPlayer::setInput(cInput* input)
 {
     int buttons[] = { 0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
                       0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0 };
-    cInputParserUnknown parser;
+    cPadConfigParser parser;
 
-    Unknown870 = input;
-    if (parser.loadFile(Unknown464->Unknown6C)) {
-        int (*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
+    Input = input;
+    if (parser.loadFile(Entry->PadConfig)) {
+        int (*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
-            Unknown870->setButtons(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
+            Input->setButtons(row[i][0], parser.getBoolGrabFirst(i), parser.getBoolGrabSecond(i));
         }
-        Unknown870->setButtons(27, parser.func_0017A018(0), parser.func_0017A028(0));
-        Unknown870->setButtons(28, parser.func_0017A018(1), parser.func_0017A028(1));
-        Unknown870->setButtons(29, parser.func_0017A018(2), parser.func_0017A028(2));
-        Unknown870->setButtons(30, parser.func_0017A018(3), parser.func_0017A028(3));
-        Unknown870->setButtons(31, parser.func_0017A018(4), parser.func_0017A028(4));
-        Unknown870->setButtons(32, parser.func_0017A018(5), parser.func_0017A028(5));
-        Unknown870->setButtons(33, parser.func_0017A018(6), parser.func_0017A028(6));
-        Unknown870->setButtons(34, parser.func_0017A018(7), parser.func_0017A028(7));
-        Unknown870->setButtons(35, parser.func_0017A018(8), parser.func_0017A028(8));
-        Unknown870->setButtons(36, parser.func_0017A018(9), parser.func_0017A028(9));
-        Unknown870->setButtons(37, parser.func_0017A018(10), parser.func_0017A028(10));
-        Unknown870->setButtons(38, parser.func_0017A018(11), parser.func_0017A028(11));
-        Unknown870->setButtons(39, parser.func_0017A018(12), parser.func_0017A028(12));
-        Unknown870->setButtons(40, parser.func_0017A018(13), parser.func_0017A028(13));
-        Unknown870->setAxis(0, parser.func_0017A108(0), parser.func_0017A118(0));
-        Unknown870->setAxis(1, parser.func_0017A108(1), parser.func_0017A118(1));
-        Unknown870->setAxis(2, parser.func_0017A108(2), parser.func_0017A118(2));
-        Unknown870->setAxis(3, parser.func_0017A108(3), parser.func_0017A118(3));
-        Unknown870->setAxis(4, parser.func_0017A108(4), parser.func_0017A118(4));
-        Unknown870->setAxis(5, parser.func_0017A108(5), parser.func_0017A118(5));
-        Unknown870->setAxis(6, parser.func_0017A108(6), parser.func_0017A118(6));
-        Unknown870->setAxis(7, parser.func_0017A108(7), parser.func_0017A118(7));
-        Unknown870->setAxis(8, parser.func_0017A108(8), parser.func_0017A118(8));
-        Unknown870->setAxis(9, parser.func_0017A108(9), parser.func_0017A118(9));
-        Unknown870->setAxis(10, parser.func_0017A108(10), parser.func_0017A118(10));
-        Unknown870->setAxis(11, parser.func_0017A108(11), parser.func_0017A118(11));
-        Unknown870->setAxis(12, parser.func_0017A108(12), parser.func_0017A118(12));
-        Unknown870->setAxis(13, parser.func_0017A108(13), parser.func_0017A118(13));
-        Unknown870->setAxis(14, parser.func_0017A108(14), parser.func_0017A118(14));
-        Unknown870->setAxis(15, parser.func_0017A108(15), parser.func_0017A118(15));
-        row = kTrickInputs[Unknown464->Unknown5C][riderBoard(Unknown464->Unknown38, 0).Unknown08];
+        Input->setButtons(27, parser.getBoolFirst(0), parser.getBoolSecond(0));
+        Input->setButtons(28, parser.getBoolFirst(1), parser.getBoolSecond(1));
+        Input->setButtons(29, parser.getBoolFirst(2), parser.getBoolSecond(2));
+        Input->setButtons(30, parser.getBoolFirst(3), parser.getBoolSecond(3));
+        Input->setButtons(31, parser.getBoolFirst(4), parser.getBoolSecond(4));
+        Input->setButtons(32, parser.getBoolFirst(5), parser.getBoolSecond(5));
+        Input->setButtons(33, parser.getBoolFirst(6), parser.getBoolSecond(6));
+        Input->setButtons(34, parser.getBoolFirst(7), parser.getBoolSecond(7));
+        Input->setButtons(35, parser.getBoolFirst(8), parser.getBoolSecond(8));
+        Input->setButtons(36, parser.getBoolFirst(9), parser.getBoolSecond(9));
+        Input->setButtons(37, parser.getBoolFirst(10), parser.getBoolSecond(10));
+        Input->setButtons(38, parser.getBoolFirst(11), parser.getBoolSecond(11));
+        Input->setButtons(39, parser.getBoolFirst(12), parser.getBoolSecond(12));
+        Input->setButtons(40, parser.getBoolFirst(13), parser.getBoolSecond(13));
+        Input->setAxis(0, parser.getAnalogFirst(0), parser.getAnalogSecond(0));
+        Input->setAxis(1, parser.getAnalogFirst(1), parser.getAnalogSecond(1));
+        Input->setAxis(2, parser.getAnalogFirst(2), parser.getAnalogSecond(2));
+        Input->setAxis(3, parser.getAnalogFirst(3), parser.getAnalogSecond(3));
+        Input->setAxis(4, parser.getAnalogFirst(4), parser.getAnalogSecond(4));
+        Input->setAxis(5, parser.getAnalogFirst(5), parser.getAnalogSecond(5));
+        Input->setAxis(6, parser.getAnalogFirst(6), parser.getAnalogSecond(6));
+        Input->setAxis(7, parser.getAnalogFirst(7), parser.getAnalogSecond(7));
+        Input->setAxis(8, parser.getAnalogFirst(8), parser.getAnalogSecond(8));
+        Input->setAxis(9, parser.getAnalogFirst(9), parser.getAnalogSecond(9));
+        Input->setAxis(10, parser.getAnalogFirst(10), parser.getAnalogSecond(10));
+        Input->setAxis(11, parser.getAnalogFirst(11), parser.getAnalogSecond(11));
+        Input->setAxis(12, parser.getAnalogFirst(12), parser.getAnalogSecond(12));
+        Input->setAxis(13, parser.getAnalogFirst(13), parser.getAnalogSecond(13));
+        Input->setAxis(14, parser.getAnalogFirst(14), parser.getAnalogSecond(14));
+        Input->setAxis(15, parser.getAnalogFirst(15), parser.getAnalogSecond(15));
+        row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Unknown08];
         for (int j = 0; buttons[j] != 0; j++) {
-            Unknown870->func_00179850(row[j][0], parser.func_0017A128(j));
+            Input->func_00179850(row[j][0], parser.getBoolGrabFirst(j));
         }
-        Unknown870->func_00179850(27, parser.func_0017A018(0));
-        Unknown870->func_00179850(28, parser.func_0017A018(1));
-        Unknown870->func_00179850(29, parser.func_0017A018(2));
-        Unknown870->func_00179850(30, parser.func_0017A018(3));
-        Unknown870->func_00179850(31, parser.func_0017A018(4));
-        Unknown870->func_00179850(32, parser.func_0017A018(5));
-        Unknown870->func_00179850(33, parser.func_0017A018(6));
-        Unknown870->func_00179850(34, parser.func_0017A018(7));
-        Unknown870->func_00179850(35, parser.func_0017A018(8));
-        Unknown870->func_00179850(36, parser.func_0017A018(9));
-        Unknown870->func_00179850(37, parser.func_0017A018(10));
-        Unknown870->func_00179850(38, parser.func_0017A018(11));
-        Unknown870->func_00179850(39, parser.func_0017A018(12));
-        Unknown870->func_00179850(40, parser.func_0017A018(13));
+        Input->func_00179850(27, parser.getBoolFirst(0));
+        Input->func_00179850(28, parser.getBoolFirst(1));
+        Input->func_00179850(29, parser.getBoolFirst(2));
+        Input->func_00179850(30, parser.getBoolFirst(3));
+        Input->func_00179850(31, parser.getBoolFirst(4));
+        Input->func_00179850(32, parser.getBoolFirst(5));
+        Input->func_00179850(33, parser.getBoolFirst(6));
+        Input->func_00179850(34, parser.getBoolFirst(7));
+        Input->func_00179850(35, parser.getBoolFirst(8));
+        Input->func_00179850(36, parser.getBoolFirst(9));
+        Input->func_00179850(37, parser.getBoolFirst(10));
+        Input->func_00179850(38, parser.getBoolFirst(11));
+        Input->func_00179850(39, parser.getBoolFirst(12));
+        Input->func_00179850(40, parser.getBoolFirst(13));
     }
-    Unknown874 = new ("Vibration", 0) cUnknown150A70(Unknown870->Pad);
+    Vibration = new ("Vibration", 0) cPadRumble(Input->Pad);
 }
 #endif
 
@@ -527,10 +527,10 @@ void cPlayer::updateSpeedScale()
 {
     float scale = 1.0f;
     if (Unknown100 >= 0) {
-        tAIUnknownSlot& slot = Slots[Unknown100];
+        tOpponentInfo& slot = Slots[Unknown100];
         float amount = slot.XYDist * fCos(slot.Theta - PathHeading + 3.1415927f);
-        if (amount < Unknown104) {
-            scale += (amount - Unknown104) / Unknown104;
+        if (amount < LoCheckOffset) {
+            scale += (amount - LoCheckOffset) / LoCheckOffset;
             scale *= 1.0940528f;
         }
     }
@@ -544,7 +544,7 @@ bool cPlayer::isEventAhead(int type, float distance)
 {
     tPathEventNode** events;
     int typeMask = 0;
-    int count = AIPath->getEventsInRange(Unknown340, PathParam + distance, &events,
+    int count = AIPath->getEventsInRange(PrevPathParam, PathParam + distance, &events,
                                                        &typeMask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == type) {
@@ -560,10 +560,10 @@ INCLUDE_ASM("ai/player", rumbleOnHit__7cPlayerRC8t4VectorT1T1);
 void cPlayer::rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
     cBoarder::rumbleOnHit(position, a, b);
-    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback()) {
+    if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         return;
     }
-    Unknown874->addHit(a, b);
+    Vibration->addHit(a, b);
 }
 #endif
 
@@ -571,9 +571,9 @@ INCLUDE_ASM("ai/player", rumble__7cPlayerf);
 #ifdef SKIP_ASM
 void cPlayer::rumble(float amount)
 {
-    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (!replay || !replay->isPlayback()) {
-        Unknown874->addAmount(amount);
+        Vibration->addAmount(amount);
     }
 }
 #endif
@@ -583,9 +583,9 @@ INCLUDE_ASM("ai/player", update__7cPlayer);
 void cPlayer::update()
 {
     cBoarder::update();
-    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (!replay || !replay->isPlayback()) {
-        Unknown874->update();
+        Vibration->update();
     }
 }
 #endif

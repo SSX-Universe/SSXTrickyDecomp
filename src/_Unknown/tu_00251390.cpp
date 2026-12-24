@@ -29,9 +29,9 @@ void tAIUnknownRef80::getPos(float distance, t4vect* position, t4vect* direction
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", init__14cUnknown2514C0i);
+INCLUDE_ASM("_Unknown/tu_00251390", init__13cSplineCursori);
 #ifdef SKIP_ASM
-void cUnknown2514C0::init(int index)
+void cSplineCursor::init(int index)
 {
     Index = index;
     Segment = gCourseData.Resolver.RefMan.getSpline(index)->Segment;
@@ -39,10 +39,10 @@ void cUnknown2514C0::init(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", findSegmentForward__14cUnknown2514C0f);
+INCLUDE_ASM("_Unknown/tu_00251390", findSegmentForward__13cSplineCursorf);
 #ifdef SKIP_ASM
 // Goes forward to the segment that holds the distance.
-tAIUnknownRef80* cUnknown2514C0::findSegmentForward(float distance)
+tAIUnknownRef80* cSplineCursor::findSegmentForward(float distance)
 {
     while (Segment->Unknown54Segment != 0) {
         if (Segment->Start <= distance && distance < Segment->Start + Segment->Length) {
@@ -54,10 +54,10 @@ tAIUnknownRef80* cUnknown2514C0::findSegmentForward(float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", findSegmentBackward__14cUnknown2514C0f);
+INCLUDE_ASM("_Unknown/tu_00251390", findSegmentBackward__13cSplineCursorf);
 #ifdef SKIP_ASM
 // Goes back to the segment that holds the distance.
-tAIUnknownRef80* cUnknown2514C0::findSegmentBackward(float distance)
+tAIUnknownRef80* cSplineCursor::findSegmentBackward(float distance)
 {
     while (Segment->Unknown50Segment != 0) {
         if (Segment->Start <= distance && distance < Segment->Start + Segment->Length) {
@@ -69,10 +69,10 @@ tAIUnknownRef80* cUnknown2514C0::findSegmentBackward(float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", getPos__14cUnknown2514C0P6t4vectT1f);
+INCLUDE_ASM("_Unknown/tu_00251390", getPos__13cSplineCursorP6t4vectT1f);
 #ifdef SKIP_ASM
 // The point and direction at a distance along the whole path, which starts again at its end.
-void cUnknown2514C0::getPos(t4vect* position, t4vect* direction, float distance)
+void cSplineCursor::getPos(t4vect* position, t4vect* direction, float distance)
 {
     while (Length <= distance) {
         distance -= Length;
@@ -86,26 +86,26 @@ void cUnknown2514C0::getPos(t4vect* position, t4vect* direction, float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", isVisible__14cUnknown2514C0);
+INCLUDE_ASM("_Unknown/tu_00251390", isVisible__13cSplineCursor);
 #ifdef SKIP_ASM
 // Is any of the path's box in view?
-int cUnknown2514C0::isVisible()
+int cSplineCursor::isVisible()
 {
     tAIUnknownRef28* spline = gCourseData.Resolver.RefMan.getSpline(getIndex());
     // Retail makes the smallest corner first, which needs the names (21.1% without).
     t4Vector min(spline->BoundMin, 1.0f);
     t4Vector max(spline->BoundMax, 1.0f);
-    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", draw__14cUnknown2514C0PC14tUnknown1FA108);
+INCLUDE_ASM("_Unknown/tu_00251390", draw__13cSplineCursorPC14tUnknown1FA108);
 #ifdef SKIP_ASM
 // Draws each segment in view as a strip of ten points.
-void cUnknown2514C0::draw(const tUnknown1FA108* colour)
+void cSplineCursor::draw(const tUnknown1FA108* colour)
 {
     int numSegments = Segment->Spline->NumSegments;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tAIUnknownRef80* segment = Segment->Spline->Segment;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
@@ -137,10 +137,10 @@ void cUnknown2514C0::draw(const tUnknown1FA108* colour)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", calcLength__14cUnknown2514C0);
+INCLUDE_ASM("_Unknown/tu_00251390", calcLength__13cSplineCursor);
 #ifdef SKIP_ASM
 // The length of the whole path.
-float cUnknown2514C0::calcLength()
+float cSplineCursor::calcLength()
 {
     float length = 0.0f;
     tAIUnknownRef28* spline = Segment->Spline;
@@ -153,9 +153,9 @@ float cUnknown2514C0::calcLength()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", writeToReplayFrame__14cUnknown2514C0P14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00251390", writeToReplayFrame__13cSplineCursorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cUnknown2514C0::writeToReplayFrame(cBxReplayFrame* data)
+void cSplineCursor::writeToReplayFrame(cBxReplayFrame* data)
 {
     StateMarker = 0xDEADBF1A;
     StateSize = 0xC;
@@ -166,9 +166,9 @@ void cUnknown2514C0::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", readFromReplayFrame__14cUnknown2514C0P14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00251390", readFromReplayFrame__13cSplineCursorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cUnknown2514C0::readFromReplayFrame(cBxReplayFrame* data)
+void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
 {
     int offset;
     data->read(reinterpret_cast<char*>(this), 0xC);
@@ -183,7 +183,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", isVisible__C15tAIUnknownRef80);
 // Is any of the segment's box in view? Retail passes the smallest corner twice.
 int tAIUnknownRef80::isVisible() const
 {
-    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(t4Vector(BoundMin, 1.0f), t4Vector(BoundMin, 1.0f)) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(BoundMin, 1.0f), t4Vector(BoundMin, 1.0f)) != 1;
 }
 #endif
 
