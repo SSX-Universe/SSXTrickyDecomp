@@ -1466,7 +1466,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
     if (Unknown04 == kEndRaceStep8 && !cAppMan::TheAppMan->Game->Replay->AutoReplay) {
         cReplayOverlay* overlay
             = reinterpret_cast<cReplayOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay());
-        if (!overlay->cBackdropOverlay::Unknown18) {
+        if (!overlay->cBackdropOverlay::WasShown) {
             cAppMan::TheAppMan->TransitionMan->startRestore(1.0f);
             ai.stopScriptSpeech();
             if (gBeatenRecords[0].Rider >= 0) {

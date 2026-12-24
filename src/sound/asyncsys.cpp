@@ -15,8 +15,8 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 // waiting requests are dropped too. Then the next load is started.
 void cAsyncSys::DoCancel(bool bAll)
 {
-    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out like the
-    // inline Pop of the other three, which gives 95.7% here.
+    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out
+    // like the inline Pop of the other three, which gives 95.7% here.
     int userHandle = -1;
     {
         cCircBuffer* queue = &mUserHandle;
@@ -164,8 +164,8 @@ void cAsyncSys::ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLoc
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 #ifdef SKIP_ASM
-// Cancels every request of userHandle: the running one through ASYNCSYS_CancelCurrent, the waiting ones by cycling the queues
-// once and dropping their entries.
+// Cancels every request of userHandle: the running one through ASYNCSYS_CancelCurrent, the waiting ones by cycling the
+// queues once and dropping their entries.
 void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
 {
     if (mBusy && mUserHandle.Peek() == userHandle) {

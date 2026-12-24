@@ -30,8 +30,8 @@ class cFont;
 class t4Vector;
 
 const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id); // the text of a string id
-// Descriptive name: copies a 16-bit text.
-unsigned short* copyText(unsigned short* dest, const unsigned short* src); // copies a 16-bit string, returns dest
+// Descriptive name: copies a 16-bit text and returns dest.
+unsigned short* copyText(unsigned short* dest, const unsigned short* src);
 // Descriptive name: appText. The text of a string id from the application's table.
 inline const unsigned short* appText(int id)
 {

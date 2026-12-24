@@ -655,8 +655,8 @@ void cReplayControlOverlay::renderBack()
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             }
             graphics->SetDrawLayer(0xC);
-            drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, 2, scale, 1.0f);
-            drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, 3, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
+            drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
         }
         graphics->SetDrawLayer(0xD);
         if (!PanelMoving) {
@@ -668,14 +668,15 @@ void cReplayControlOverlay::renderBack()
             }
             graphics->SetDrawLayer(0xE);
             gShapeRenderer.setColour(shadow);
-            drawPicture(PICTURE_DPAD, PanelRight - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
+            drawPicture(PICTURE_DPAD, PanelRight - width - 42.0f, PanelTop - 43.0f, PICTURE_CENTRED, 1.0f, 1.0f);
             graphics->SetDrawLayer(0xF);
             if (PanelSize == MaxPanelSize) {
                 gShapeRenderer.setColour(white);
-                drawPicture(PICTURE_DPAD_DOWN, PanelRight - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_DOWN, PanelRight - width - 42.0f, PanelTop - 33.0f, PICTURE_CENTRED, 1.0f,
+                            1.0f);
             } else {
                 gShapeRenderer.setColour(white);
-                drawPicture(PICTURE_DPAD_UP, PanelRight - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
+                drawPicture(PICTURE_DPAD_UP, PanelRight - width - 41.0f, PanelTop - 52.0f, PICTURE_CENTRED, 1.0f, 1.0f);
             }
         }
         graphics->SetDrawLayer(0xD);
@@ -1063,15 +1064,15 @@ void cReplayControlOverlay::drawShortHelp()
     }
     float y0 = PanelTop + 35.0f;
     float y1 = PanelTop + 83.0f;
-    drawPicture(PICTURE_X, pictureX0, y0, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_START, pictureX0, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_SELECT, pictureX1, y0 - 1.0f, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_DPAD_LEFT, pictureX1 - 10.0f, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_DPAD_RIGHT, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_RSHIFT2, pictureX2, y0 + 1.0f, 0x60, 1.0f, 1.0f);
-    drawPicture(PICTURE_LSHIFT2, pictureX2, y1 + 1.0f, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_X, pictureX0, y0, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_START, pictureX0, y1, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_SELECT, pictureX1, y0 - 1.0f, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_LEFT, pictureX1 - 10.0f, y1, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD_RIGHT, pictureX1 + 10.0f, y1, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_RSHIFT2, pictureX2, y0 + 1.0f, PICTURE_CENTRED, 1.0f, 1.0f);
+    drawPicture(PICTURE_LSHIFT2, pictureX2, y1 + 1.0f, PICTURE_CENTRED, 1.0f, 1.0f);
     gShapeRenderer.setColour(shadow);
-    drawPicture(PICTURE_DPAD, pictureX1, y1, 0x60, 1.0f, 1.0f);
+    drawPicture(PICTURE_DPAD, pictureX1, y1, PICTURE_CENTRED, 1.0f, 1.0f);
     gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
@@ -1138,7 +1139,7 @@ void cReplayControlOverlay::drawHelp()
     for (i = 0; i < 13; i++) {
         graphics->SetDrawLayer(0xE);
         drawPicture(kReplayHelpPictures[i].Picture, centre + kReplayHelpPictures[i].X, top + kReplayHelpPictures[i].Y,
-            0x60, 1.0f, 1.0f);
+            PICTURE_CENTRED, 1.0f, 1.0f);
     }
     graphics->SetDrawLayer(0xD);
     graphics->SetBlendMode(3);
@@ -1170,7 +1171,7 @@ void cReplayControlOverlay::drawHelp()
                 x = centre + kReplayHelpTexts[i].X - 2.0f;
                 y = top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * scale * 0.4f;
                 end = x - kReplayHelpTexts[i].Length;
-                drawPicture(PICTURE_PLAIN, x, y, 8, kReplayHelpTexts[i].Length, 3.0f);
+                drawPicture(PICTURE_PLAIN, x, y, PICTURE_FROM_RIGHT, kReplayHelpTexts[i].Length, 3.0f);
                 if (kReplayHelpTexts[i].Picture != -1) {
                     float width = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
                     tOverlayPicture* picture =
@@ -1216,12 +1217,12 @@ void cReplayControlOverlay::drawHelp()
                 if (kReplayHelpTexts[i].Drop < 0.0f) {
                     y += kReplayHelpTexts[i].Drop;
                     if (kReplayHelpTexts[i].Align == BUTTON_TEXT_UP_TO_X) {
-                        drawPicture(PICTURE_PLAIN, end - 3.0f, y, 0x11, drop, 3.0f);
+                        drawPicture(PICTURE_PLAIN, end - 3.0f, y, PICTURE_MIRRORED | PICTURE_ON_SIDE, drop, 3.0f);
                     } else {
-                        drawPicture(PICTURE_PLAIN, end, y, 0x10, drop, 3.0f);
+                        drawPicture(PICTURE_PLAIN, end, y, PICTURE_ON_SIDE, drop, 3.0f);
                     }
                 } else {
-                    drawPicture(PICTURE_PLAIN, end, y, 0x10, drop, 3.0f);
+                    drawPicture(PICTURE_PLAIN, end, y, PICTURE_ON_SIDE, drop, 3.0f);
                 }
             }
         }

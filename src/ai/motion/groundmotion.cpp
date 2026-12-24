@@ -24,7 +24,7 @@ void cGroundMotion::gainFocus(int previous)
 {
     RailslideMode = kRSM_None;
     Unknown08 = 0.0f;
-    gpBXAudio->func_00218B68(this);
+    gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
 

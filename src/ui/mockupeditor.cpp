@@ -110,7 +110,7 @@ public:
                     int drawFlags);
     // Descriptive name: Adds an item with a text from the text table to the page.
     void addStringId(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
-                       int align);
+                     int align);
     // Descriptive name: Adds a text item to the page.
     void addText(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
@@ -453,8 +453,8 @@ void cMockupEditor::addTexture(const char* name, int record, float x, float y, f
 INCLUDE_ASM("ui/mockupeditor", addStringId__13cMockupEditorPCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 void cMockupEditor::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
-                                   tARGB colour,
-                                   int align)
+                                tARGB colour,
+                                int align)
 {
     Items[Count].Type = MOCKUPITEM_STRINGID;
     libc__strcpy_newlib_(Items[Count].Name, name);

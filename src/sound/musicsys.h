@@ -18,7 +18,8 @@ class cBankManager;
 // by decompiled code are declared.
 class cMusicStream {
 public:
-    cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl, int bank);
+    cMusicStream(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
+                 int bank);
     ~cMusicStream();
     int GetHandle(); // the stream's handle in the player table
     int GetRandomBank(); // a random number below mNumBankData
@@ -113,14 +114,14 @@ public:
     void playDVDContentMusic();
     // Descriptive name: Fades the song out over four seconds.
     void fadeOutSong();
-    // Descriptive name: Remembers the rider and starts the beat monitor, unless it's running already.
-    void startBeatTracking(cBoarder* rider); // starts the beat monitor (unnamed)
+    // Descriptive name: remembers the rider and starts the beat monitor, unless it's running already.
+    void startBeatTracking(cBoarder* rider);
     // Descriptive name: Counts the active songs before CurrentSong, which is its place in the active list.
     int getCurrentSongIndex();
     void MUSIC_Play(const char* name, int bank, float* volControl); // plays a song by name (SSX 3's name)
     void MUSIC_Start(const char* name, int bank); // (SSX 3's name)
-    // Descriptive name: Stops the beat monitor if it was started for a rider.
-    void stopBeatTracking(); // stops the beat monitor if one runs (unnamed)
+    // Descriptive name: stops the beat monitor if it was started for a rider.
+    void stopBeatTracking();
     // Descriptive name: Resumes the song that is playing.
     void MUSIC_Resume();
     // Descriptive name: Sets the PATH control value of the song that is playing.
@@ -231,8 +232,8 @@ struct tPathSlot {
 };
 // Descriptive name: The music system's 24 PATH slots.
 extern tPathSlot gPathSlots[24];
-// Descriptive name: Returns the first of the 24 PATH sound slots with no handle.
-int FindFreePathSlot(); // the first free slot, or 24
+// Descriptive name: the first of the 24 PATH sound slots with no handle, or 24.
+int FindFreePathSlot();
 
 extern float gMusicScaling; // the music volume scale (defined in sound/bxaudio)
 
