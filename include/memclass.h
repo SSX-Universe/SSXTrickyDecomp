@@ -68,7 +68,7 @@ int func_002CD620(void);
 int func_002CD6B0(int classID);
 int MEM_totalunused(void);
 
-// Setting up and removing the classes (tu_002CD798.cpp).
+// Setting up and removing the classes (mem/meminit.cpp).
 void* libc__malloc(unsigned int size);
 int MEM_initadr(void* memory, int size);
 int func_002CD820(int size);

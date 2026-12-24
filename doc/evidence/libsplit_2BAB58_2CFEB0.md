@@ -268,7 +268,10 @@ FILESYS_null; 2CC120 BIG_locatemany; 2CBC78 FILESYS_setmemcallbacks.
   SHAPE_depth/size/getoffset/clone here, PATH apparently two objects instead of eight, no strconv, no crc/validadr
   in system (they may exist as tiny functions I did not match).
 - Tricky-only code: the 0x47FB codec (2C34D8, 2C3540), the radix sort (2CFC00), the "streaming shape" unpack
-  (2C2088, UnpackStreamingShape), and the video-player operator delete + static ctor/dtor pair (2BABC0-2BAC78).
+  (2C2088, UnpackStreamingShape), and the video-player operator delete (2BABC0) and the toolchain's start-up pair (2BAC00-2BAC78).
+
+Correction (2026-12-24): 2BAC00-2BAC78, called a static constructor and destructor pair above, is `libgcc/ctors`: it registers
+the exception-frame tables of the C++ runtime. The video player ends at 2BAC00. See "Files from 0x220000 up" in doc/name_sources.md.
 - libc__memset/libc__memcpy in symbol_addrs are really EA MEM_fill / MEM_copy.
 - Tricky shape files appear alphabetical (cluttype, locatshp, shplongname, shpsubs, shptype, unpackf), SSX 3's yaml
   order is not.

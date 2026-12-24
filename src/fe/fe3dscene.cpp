@@ -24,7 +24,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "_Unknown/tu_002AB860.h"
+#include "fe/fe3dstatevideo.h"
 #include "ai/asyncbigfile.h"
 #include "animation/bdrload.h"
 #include "bx/blockman.h"
@@ -828,7 +828,7 @@ void cFE3D::gainFocus()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tGameOptions* options = gGameData.getOptions();
     if (options != 0) {
-        graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->DisplayFormat));
+        graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->Settings.DisplayFormat));
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->UploadTextures();
@@ -1167,7 +1167,7 @@ void cFE3D::func_002657A8()
         gGameData.Roster.Count = NumPlayers;
         break;
     default:
-        gGameData.Roster.Count = gGameData.Options.Unknown16B0;
+        gGameData.Roster.Count = gGameData.Options.Settings.Unknown16B0;
         break;
     }
     gGameData.setupRoster();

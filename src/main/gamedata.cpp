@@ -100,38 +100,38 @@ int cGameData::takeSoundOptions()
 {
     if (gpBXAudio) {
         float volume = gpBXAudio->GetCurrSetVolume(0);
-        if (volume != Options.MasterVolume) {
-            Options.MasterVolume = volume;
+        if (volume != Options.Settings.MasterVolume) {
+            Options.Settings.MasterVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(1);
-        if (volume != Options.MusicVolume) {
-            Options.MusicVolume = volume;
+        if (volume != Options.Settings.MusicVolume) {
+            Options.Settings.MusicVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(2);
-        if (volume != Options.PAVolume) {
-            Options.PAVolume = volume;
+        if (volume != Options.Settings.PAVolume) {
+            Options.Settings.PAVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->Unknown383C;
-        if (volume != Options.Unknown165C) {
-            Options.Unknown165C = volume;
+        if (volume != Options.Settings.Unknown165C) {
+            Options.Settings.Unknown165C = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(3);
-        if (volume != Options.SpeechVolume) {
-            Options.SpeechVolume = volume;
+        if (volume != Options.Settings.CharVolume) {
+            Options.Settings.CharVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(4);
-        if (volume != Options.SFXVolume) {
-            Options.SFXVolume = volume;
+        if (volume != Options.Settings.SFXVolume) {
+            Options.Settings.SFXVolume = volume;
             HasUnsavedChanges = 1;
         }
         int mode = gpBXAudio->func_0021E690();
-        if (mode != Options.Unknown166C) {
-            Options.Unknown166C = mode;
+        if (mode != Options.Settings.Unknown166C) {
+            Options.Settings.Unknown166C = mode;
             HasUnsavedChanges = 1;
         }
     }
@@ -146,13 +146,13 @@ void cGameData::applyOptions()
     if (gpBXAudio == 0) {
         HasUnsavedChanges = 0;
     } else {
-        gpBXAudio->SetCurrVolume(0, Options.MasterVolume);
-        gpBXAudio->SetCurrVolume(1, Options.MusicVolume);
-        gpBXAudio->SetCurrVolume(2, Options.PAVolume);
-        gpBXAudio->SetCurrVolume(3, Options.SpeechVolume);
-        gpBXAudio->SetCurrVolume(4, Options.SFXVolume);
-        gpBXAudio->SetSpeechAmount(Options.Unknown165C);
-        gpBXAudio->func_00212270(Options.Unknown166C);
+        gpBXAudio->SetCurrVolume(0, Options.Settings.MasterVolume);
+        gpBXAudio->SetCurrVolume(1, Options.Settings.MusicVolume);
+        gpBXAudio->SetCurrVolume(2, Options.Settings.PAVolume);
+        gpBXAudio->SetCurrVolume(3, Options.Settings.CharVolume);
+        gpBXAudio->SetCurrVolume(4, Options.Settings.SFXVolume);
+        gpBXAudio->SetSpeechAmount(Options.Settings.Unknown165C);
+        gpBXAudio->func_00212270(Options.Settings.Unknown166C);
         HasUnsavedChanges = 0;
     }
     setupStatPoints();
@@ -165,24 +165,24 @@ INCLUDE_ASM("main/gamedata", resetOptions__9cGameData);
 void cGameData::resetOptions()
 {
     MEM_fill(&Options, 0, sizeof(Options));
-    Options.SoundMode = 2;
-    Options.Player1Vibration = 1;
-    Options.Player2Vibration = 1;
-    Options.UseMph = 1;
-    Options.FullReplayControls = 1;
-    Options.Unknown169C = 1;
-    Options.Cameras[0] = 1;
-    Options.Cameras[1] = 1;
-    Options.Brightness = 0.5f;
-    Options.Unknown16B0 = 6;
-    Options.Language = 5;
-    Options.DisplayFormat = 0;
-    Options.Unknown1680 = 0;
-    Options.Unknown1694 = 0;
-    Options.Unknown1698 = 0;
-    Options.Unknown16A8 = 0;
+    Options.Settings.SoundMode = 2;
+    Options.Settings.Player1Vibration = 1;
+    Options.Settings.Player2Vibration = 1;
+    Options.Settings.UseMph = 1;
+    Options.Settings.FullReplayControls = 1;
+    Options.Settings.Unknown169C = 1;
+    Options.Settings.Cameras[0] = 1;
+    Options.Settings.Cameras[1] = 1;
+    Options.Settings.Brightness = 0.5f;
+    Options.Settings.Unknown16B0 = 6;
+    Options.Settings.Language = 5;
+    Options.Settings.DisplayFormat = 0;
+    Options.Settings.Unknown1680 = 0;
+    Options.Settings.Unknown1694 = 0;
+    Options.Settings.Unknown1698 = 0;
+    Options.Settings.Unknown16A8 = 0;
     for (int i = 0; i < 4; i++) {
-        Options.PadConfigs[i] = 0;
+        Options.Settings.PadConfigs[i] = 0;
     }
     resetPlayerNames();
     for (int i = 0; i < 4; i++) {
@@ -672,7 +672,7 @@ void cGameData::setupSlot(int slot, int id, int rider)
     }
     Slots[slot].Info = reinterpret_cast<tRiderSetup*>(&Slots[slot].Unknown1C);
     Slots[slot].Progress = &Options.RiderProgress[rider];
-    Slots[slot].PadConfig = Options.PadConfigs[id];
+    Slots[slot].PadConfig = Options.Settings.PadConfigs[id];
     Slots[slot].Name = Options.PlayerNames[slot];
     Slots[slot].Unknown10 = 0;
     Unknown320C.init(&Slots[slot]);
@@ -1651,7 +1651,7 @@ void cGameData::setupSingle()
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].PadConfig = Options.PadConfigs[Slots[i].Id];
+            Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
             setupPlayer(&Slots[i], &Roster.Entries[0]);
             Roster.Count = 1;
             break;
@@ -1671,7 +1671,7 @@ void cGameData::setupPractice()
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].PadConfig = Options.PadConfigs[Slots[i].Id];
+            Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
             int saved = Slots[i].Info->Board;
             Slots[i].Info->Board = 0;
             tRiderProgress extra = *Slots[i].Progress;
@@ -1725,7 +1725,7 @@ void cGameData::setupComputers()
     int keys[12];
     int i;
     Roster.Unknown330 = 3;
-    Roster.Count = Options.Unknown16B0;
+    Roster.Count = Options.Settings.Unknown16B0;
     for (i = 0; i < 12; i++) {
         riders[i] = i;
         keys[i] = BXrand();
@@ -1929,7 +1929,7 @@ void cGameData::setupRace()
                     j++;
                 }
             }
-            Slots[slot].PadConfig = Options.PadConfigs[Slots[slot].Id];
+            Slots[slot].PadConfig = Options.Settings.PadConfigs[Slots[slot].Id];
             setupPlayer(&Slots[slot], &Roster.Entries[i]);
             Slots[slot].Info->Outfit = outfit;
         }

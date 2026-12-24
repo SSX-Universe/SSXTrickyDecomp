@@ -250,21 +250,19 @@ segments:
       - [0x126fa0, cpp, sound/ps2soundman]
       - [0x127848, cpp, sound/sndplayopts]
       - [0x128960, cpp, sound/soundsys]
-      - [0x128b00, cpp, _Unknown/tu_00227B00]
-      - [0x128b38, cpp, sound/speechsys]
-      - [0x129f88, cpp, _Unknown/tu_00228F88]
+      - [0x128b00, cpp, sound/speechsys]
       - [0x129fb0, cpp, sound/streamsys]
-      - [0x12b3c8, cpp, _Unknown/tu_0022A3C8]
+      - [0x12b3c8, cpp, sound/icepick/icepick_init]  # descriptive
       - [0x12b470, cpp, sound/icepick/worldsound]
       - [0x12c370, cpp, sound/icepick/worldtrigger]
       - [0x12ce18, cpp, sound/icepick/worldtriggermanager]
-      - [0x12f4e0, cpp, _Unknown/tu_0022E4E0]
-      - [0x12f550, cpp, _Unknown/tu_0022E550]
-      - [0x12f6a8, cpp, _Unknown/tu_0022E6A8]
-      - [0x1317f0, cpp, _Unknown/tu_002307F0]
-      - [0x136f48, cpp, _Unknown/tu_00235F48]
+      - [0x12f4e0, cpp, sound/speechevents_fe]  # descriptive
+      - [0x12f550, cpp, sound/fespeech]  # descriptive
+      - [0x12f6a8, cpp, sound/speechevents]  # descriptive
+      - [0x1317f0, cpp, sound/ssxSpeech]
+      - [0x136f48, cpp, intersect/rider_init]  # descriptive
       - [0x136fc8, cpp, intersect/riderspheretree]
-      - [0x139af0, cpp, _Unknown/tu_00238AF0]
+      - [0x139af0, cpp, intersect/spheretreebufcache]  # descriptive
       - [0x13a1c8, cpp, intersect/bxtree]
       - [0x13a960, cpp, intersect/tree]
       - [0x13c5f8, cpp, intersect/treedef]
@@ -273,54 +271,51 @@ segments:
       - [0x13e498, cpp, bx/bxutil]
       - [0x13e628, cpp, util/bxmemcard]
       - [0x13e908, cpp, util/bxps2memcard]
-      - [0x1411a0, cpp, _Unknown/tu_002401A0]
+      - [0x1411a0, cpp, bx/random]  # descriptive
       - [0x1413a8, cpp, render/dmautil]
       - [0x141e80, cpp, bx/core/hashname]
       - [0x141ef8, cpp, util/huffread]
       - [0x142e48, cpp, util/huffwrite]
       - [0x144b88, cpp, main/loadmodules]  # descriptive
-      - [0x151428, cpp, _Unknown/tu_00250428]
-      - [0x152390, cpp, _Unknown/tu_00251390]
+      - [0x151428, cpp, bx/math3d]
+      - [0x152390, cpp, object/spline3d]
       - [0x152ba0, cpp, intersect/aifwddiff]
       - [0x1531e8, cpp, main/courseresolve_common]  # descriptive
       - [0x1565a8, cpp, main/courseresolve_ps2]  # descriptive
-      - [0x157188, cpp, _Unknown/tu_00256188]
+      - [0x157188, cpp, render/vu0patch]  # descriptive
       - [0x158810, cpp, intersect/worldboarder]  # descriptive
-      - [0x158dc0, cpp, _Unknown/tu_00257DC0]
+      - [0x158dc0, cpp, intersect/intersect]  # descriptive
       - [0x15d7c8, cpp, intersect/worldinttypes]
-      - [0x15e7f0, cpp, _Unknown/tu_0025D7F0]
-      - [0x15e948, cpp, intersect/worldline]
-      - [0x15fc60, cpp, _Unknown/tu_0025EC60]
-      - [0x162120, cpp, _Unknown/tu_00261120]
-      - [0x1621b0, cpp, intersect/worldsphere]
+      - [0x15e7f0, cpp, intersect/worldline]
+      - [0x15fc60, cpp, world/coursedata]  # descriptive
+      - [0x162120, cpp, intersect/worldsphere]
       - [0x162638, cpp, intersect/worldsphtree]
       - [0x162b38, cpp, fe/fe3dscene]  # descriptive
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
-      - [0x168f58, cpp, _Unknown/tu_00268940]
+      - [0x168f58, cpp, fe/fe3ddialog]  # descriptive
       - [0x16aa70, cpp, fe/fe3danim]  # descriptive
-      - [0x16ddc8, cpp, _Unknown/tu_0026CDC8]
-      - [0x16df60, cpp, _Unknown/tu_0026CF60]
+      - [0x16ddc8, cpp, fe/fe3dinput]  # descriptive
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
-      - [0x170e50, cpp, _Unknown/tu_0026FE50]
-      - [0x1712e0, cpp, _Unknown/tu_00270328]
-      - [0x1724c0, cpp, _Unknown/tu_002714C0]
+      - [0x170e50, cpp, fe/fe3dscenelist]  # descriptive
+      - [0x1712e0, cpp, fe/fe3dsound]  # descriptive
+      - [0x1724c0, cpp, fe/flagindex]  # descriptive
       - [0x1725c8, cpp, fe/fe3dstate]  # descriptive
       - [0x177be8, cpp, fe/fe3dstates_character]  # descriptive
       - [0x190260, cpp, fe/fe3dstatemcoverlay]  # descriptive
       - [0x194390, cpp, fe/fe3dstates_title]  # descriptive
       - [0x19f920, cpp, fe/fe3dstates_options]  # descriptive
-      - [0x1ac860, cpp, _Unknown/tu_002AB860]
+      - [0x1ac860, cpp, fe/fe3dstatevideo]  # descriptive
       - [0x1acc18, cpp, ui/uidef]
-      - [0x1ae250, cpp, _Unknown/tu_002AD250]
+      - [0x1ae250, cpp, fe/fe3dwidget]  # descriptive
       - [0x1aece8, cpp, fe/fe3dwidgets]  # descriptive
-      - [0x1b61d8, cpp, _Unknown/tu_002B51D8]
-      - [0x1b7ae0, cpp, _Unknown/tu_002B6AE0]
-      - [0x1b8118, cpp, _Unknown/tu_002B7118]
-      - [0x1b81d0, cpp, _Unknown/tu_002B71D0]
-      - [0x1b89f8, cpp, _Unknown/tu_002B79F8]
+      - [0x1b61d8, cpp, fe/fe3dwlist]  # descriptive
+      - [0x1b7ae0, cpp, gamesock/commdriver]  # descriptive
+      - [0x1b8180, cpp, gamesock/checksum]  # descriptive
+      - [0x1b81d0, cpp, gamesock/deci2copydatacommdriver]  # descriptive
+      - [0x1b8a08, cpp, gamesock/deci2packetlink]  # descriptive
       - [0x1b8ef0, cpp, gamesock/string_]
-      - [0x1bafd8, cpp, _Unknown/tu_002B9FD8]
-      - [0x1bbb58, cpp, _Unknown/tu_002BAB58]
+      - [0x1bafd8, cpp, video/ps2videoplayer]  # descriptive
+      - [0x1bbc00, cpp, libgcc/ctors]  # descriptive
       - [0x1bbc78, cpp, lib/spch/spchrslv]
       - [0x1bbdc0, cpp, lib/spch/spchinit]
       - [0x1bc060, cpp, lib/spch/spchbank]
@@ -331,9 +326,9 @@ segments:
       - [0x1bf678, cpp, lib/spch/spchrand]
       - [0x1bfa20, cpp, lib/spch/spchsamp]
       - [0x1bfbe8, cpp, lib/path/pathdebug]
-      - [0x1bfca0, c, _Unknown/tu_002BECA0] # C: matches only as C (measured)
+      - [0x1bfca0, c, lib/path/pathfinder]  # descriptive; C: matches only as C (measured)
       - [0x1c3040, cpp, shape/cmn/cluttype]
-      - [0x1c3088, cpp, _Unknown/tu_002C2088]
+      - [0x1c3088, cpp, shape/cmn/unpackstream]  # descriptive
       - [0x1c3528, cpp, shape/cmn/locatshp]
       - [0x1c3610, cpp, shape/cmn/shplongname]
       - [0x1c366c, cpp, shape/cmn/shpsubs]
@@ -341,8 +336,8 @@ segments:
       - [0x1c37c8, cpp, shape/cmn/unpackf]
       - [0x1c3de0, cpp, realcore/codec/cmn/unpack]
       - [0x1c41b0, cpp, realcore/codec/cmn/refdecode]
-      - [0x1c44d8, cpp, _Unknown/tu_002C34D8]
-      - [0x1c4730, cpp, _Unknown/tu_002C3730]
+      - [0x1c44d8, cpp, realcore/codec/cmn/btreedecode]  # descriptive
+      - [0x1c4730, cpp, realcore/codec/cmn/huffdecode]  # descriptive
       - [0x1c5478, cpp, realcore/std/cmn/ustrspf]
       - [0x1c5ed8, cpp, realcore/std/cmn/locale]
       - [0x1c62f8, cpp, realcore/std/cmn/ustrcore]
@@ -361,7 +356,7 @@ segments:
       - [0x1cdfc0, cpp, mem/memfree]
       - [0x1ce168, cpp, mem/memblock]
       - [0x1ce250, cpp, mem/memclass]
-      - [0x1ce798, cpp, _Unknown/tu_002CD798]
+      - [0x1ce798, cpp, mem/meminit]
       - [0x1ce990, cpp, mem/resize]
       - [0x1cec60, cpp, mem/memvalid]
       - [0x1cf114, cpp, realcore/system/cmn/memcopy]  # descriptive
@@ -381,7 +376,8 @@ segments:
       - [0x1d1510, cpp, snd/cmn/ssysreal]
       - [0x1d15a0, cpp, snd/cmn/sserver]
       - [0x1d1968, cpp, snd/cmn/sclnt100]
-      - [0x1d1a80, cpp, _Unknown/tu_002D0A80]
+      - [0x1d1a80, cpp, snd/cmn/smemlmt]  # border based on SSX 3's file layout
+      - [0x1d1aa0, cpp, snd/cmn/smemlargest]  # border based on SSX 3's file layout
       - [0x1d1ac0, cpp, snd/cmn/smemman]
       - [0x1d1e98, cpp, snd/cmn/sbadd]
       - [0x1d2200, cpp, snd/cmn/sbremove]
@@ -397,7 +393,8 @@ segments:
       - [0x1d3b08, cpp, snd/cmn/sststat]
       - [0x1d3c10, cpp, snd/cmn/sstrstat]
       - [0x1d3d50, cpp, snd/cmn/ssthold]
-      - [0x1d3db0, cpp, _Unknown/tu_002D2DB0]
+      - [0x1d3db0, cpp, snd/cmn/sstqreqi]  # border based on SSX 3's file layout
+      - [0x1d3dd8, cpp, snd/cmn/sstcrtap]  # border based on SSX 3's file layout
       - [0x1d3e10, cpp, snd/cmn/sstvol]
       - [0x1d3e50, cpp, snd/cmn/sstautov]
       - [0x1d3eb8, cpp, snd/cmn/sst3dpos]
@@ -432,13 +429,13 @@ segments:
       - [0x1d6410, cpp, snd/cmn/stpparse]
       - [0x1d6960, cpp, snd/cmn/stagpat]
       - [0x1d70b0, cpp, snd/cmn/spat2hdr]
-      - [0x1d75f0, c, _Unknown/tu_002D65F0] # C: matches only as C (measured)
+      - [0x1d75f0, c, snd/cmn/satospkr] # C: matches only as C (measured)
       - [0x1d7910, cpp, snd/cmn/spantoaz]
       - [0x1d7928, cpp, snd/cmn/srandom]
       - [0x1d7a18, cpp, snd/cmn/sbend]
       - [0x1d7ad0, cpp, snd/ps2/dtsencoder]
       - [0x1db8d8, cpp, snd/ps2/snddrv]
-      - [0x1dfcac, cpp, _Unknown/tu_002DECAC]
+      - [0x1dfcac, cpp, snd/ps2/smemcpy]  # descriptive
       - [0x1dfdc0, cpp, snd/cmn/ssysserv]
       - [0x1dff00, cpp, snd/cmn/srender]
       - [0x1dffe8, c, snd/cmn/smath64] # C: matches only as C (measured)
@@ -450,13 +447,14 @@ segments:
       - [0x1e0f90, cpp, snd/cmn/srrange]
       - [0x1e0fe8, cpp, snd/cmn/sgettag]
       - [0x1e10e0, cpp, snd/mix/smixer]
+      - [0x1e1c10, cpp, snd/mix/smixfx]  # descriptive
       - [0x1e2030, cpp, snd/mix/smixfram]
       - [0x1e2078, cpp, snd/mix/smixptch]
       - [0x1e2138, cpp, snd/mix/smixclip]
       - [0x1e21e8, cpp, snd/mix/smixhip]
-      - [0x1e22a0, cpp, _Unknown/tu_002E12A0]
+      - [0x1e22a0, cpp, snd/mix/smixlowp]
       - [0x1e2360, cpp, snd/mix/smixfilt]
-      - [0x1e23f8, cpp, _Unknown/tu_002E13F8]
+      - [0x1e2480, cpp, snd/mix/sfilter]  # border based on SSX 3's file layout
       - [0x1e2530, cpp, snd/mix/sinit16]
       - [0x1e2578, cpp, snd/mix/sinitxa]
       - [0x1e25c0, cpp, snd/mix/sinitut]
@@ -465,60 +463,62 @@ segments:
       - [0x1e29e8, cpp, snd/mix/supf]
       - [0x1e2af0, cpp, snd/mix/suplf]
       - [0x1e2be8, cpp, snd/mix/suppf]
-      - [0x1e2d80, cpp, _Unknown/tu_002E1D80]
+      - [0x1e2d80, cpp, snd/mix/supxaf]  # descriptive
       - [0x1e3b98, cpp, snd/extern/coda/cmn/mtdecf]
       - [0x1e4620, cpp, snd/extern/coda/ps2/lpcsynthesis]
-      - [0x1e49d0, cpp, _Unknown/tu_002E39D0]
-      - [0x1e4a5c, cpp, _Unknown/tu_002E3A5C]
+      - [0x1e49d0, cpp, snd/mix/sfft16]
+      - [0x1e4a5c, cpp, snd/mix/sflpf]  # descriptive
       - [0x1e4e40, cpp, snd/cmn/SNDI_sin]
       - [0x1e4f10, cpp, snd/cmn/SNDI_cos]
-      - [0x1e4fe0, cpp, _Unknown/tu_002E3FE0]
+      - [0x1e4fe0, cpp, snd/mix/sfhpffir8]
       - [0x1e5300, cpp, snd/mix/sfclip]
-      - [0x1e5510, cpp, _Unknown/tu_002E4510]
+      - [0x1e5510, cpp, snd/mix/sfrsf]  # descriptive
       - [0x1e5bd8, cpp, snd/cmn/SNDI_findprime]
-      - [0x1e5ca0, cpp, _Unknown/tu_002E4CA0]
+      - [0x1e5ca0, cpp, snd/mix/sfxrevc]
       - [0x1e6218, cpp, snd/ps2/snddrv_tail]
       - [0x1e6490, cpp, snd/cmn/spktctoh]
       - [0x1e6528, cpp, snd/cmn/sgetdata]
       - [0x1e65b0, cpp, sce/libgraph/graph002]
-      - [0x1e6650, cpp, _Unknown/tu_002E5650]
+      - [0x1e6650, cpp, sce/libgraph/graph012]  # descriptive
       - [0x1e66e0, cpp, sce/libgraph/graph001]
       - [0x1e6800, cpp, sce/libdma/libdma]
-      - [0x1e72b0, cpp, _Unknown/tu_002E62B0]
+      - [0x1e72b0, cpp, sce/libdev/devvu]  # descriptive
       - [0x1e7c18, cpp, sce/libdev/devvif0]
       - [0x1e7f48, cpp, sce/libpad/libpad]  # descriptive
-      - [0x1e92f0, cpp, _Unknown/tu_002E82F0]
+      - [0x1e92f0, cpp, sce/libcdvd/cdvd001]  # descriptive
       - [0x1ea728, cpp, sce/libcdvd/cdvd005]
       - [0x1ea908, cpp, sce/libcdvd/cdvd009]
-      - [0x1eab98, cpp, _Unknown/tu_002E9B98]
-      - [0x1eac48, cpp, _Unknown/tu_002E9C48]
+      - [0x1eab98, cpp, sce/libcdvd/sceCdStop]  # descriptive
+      - [0x1eac48, cpp, sce/libcdvd/sceCdGetDiskType]
       - [0x1eace0, cpp, sce/libcdvd/cdvd015]
       - [0x1ead78, cpp, sce/libcdvd/cdvd039]
-      - [0x1eae70, cpp, _Unknown/tu_002E9E70]
+      - [0x1eae70, cpp, sce/libmpeg/mpeg]  # descriptive
       - [0x1eb4b8, cpp, sce/libmpeg/alalc]
-      - [0x1eb570, cpp, _Unknown/tu_002EA570]
+      - [0x1eb570, cpp, sce/libmpeg/picture]  # descriptive
       - [0x1eba40, cpp, sce/libmpeg/init]
       - [0x1ec5d0, cpp, sce/libmpeg/defhandler]
-      - [0x1ec630, cpp, _Unknown/tu_002EB630]
+      - [0x1ec630, cpp, sce/libmpeg/decode]  # descriptive
       - [0x1f1ab8, cpp, sce/libipu/libipu]
       - [0x1f1e28, cpp, sce/libipu/ipuinit]
       - [0x1f20c8, cpp, sce/libmc/libmc]  # descriptive
       - [0x1f3880, cpp, sce/libm/libm]  # descriptive
-      - [0x1f54c0, cpp, libgcc/_main]
-      - [0x1f54e0, cpp, _Unknown/tu_002F44E0]
+      - [0x1f53b8, cpp, libgcc/_main]
+      - [0x1f54e0, cpp, libgcc/_eh]  # descriptive
+      - [0x1f6450, cpp, libgcc/_exit]  # descriptive
       - [0x1f6480, cpp, libgcc/_muldi3]
       - [0x1f64e0, cpp, libgcc/_pure]
       - [0x1f64e8, cpp, libgcc/_udivdi3]
       - [0x1f6ab8, cpp, libgcc/dp-bit]
-      - [0x1f77b0, cpp, _Unknown/tu_002F67B0]
-      - { type: asm, start: 0x1f7eb0, name: bx/text_002F6EB0 }
-      - [0x1f91e0, cpp, _Unknown/tu_002F81E0]
-      - { type: asm, start: 0x1f9bc8, name: bx/text_002F8BC8 }
-      - [0x1f9d68, cpp, _Unknown/tu_002F8D68]
-      - { type: asm, start: 0x1fa438, name: bx/text_002F9438 }
-      - [0x1faaf0, cpp, _Unknown/tu_002F9AF0]
+      - [0x1f77b0, cpp, libgcc/exception]  # descriptive
+      - [0x1f7f08, cpp, libgcc/fp-bit]  # descriptive
+      - [0x1f8ae8, cpp, libgcc/frame]  # descriptive
+      - [0x1f9b18, cpp, libgcc/new]  # descriptive
+      - [0x1f9bc8, cpp, libgcc/opnew]  # descriptive
+      - [0x1f9cf0, cpp, libgcc/opvnew]  # descriptive
+      - [0x1f9d68, cpp, libgcc/tinfo]  # descriptive
+      - [0x1fa438, cpp, libgcc/tinfo2]  # descriptive
       - { type: asm, start: 0x1fb1b8, name: bx/text_002FA1B8 }
-      - [0x1fc528, cpp, _Unknown/unk_002FB528]
+      - [0x1fc528, cpp, libc/mlock]  # descriptive
       - { type: asm, start: 0x1fc538, name: bx/text_002FB538 }
 
       # -- end of text
@@ -588,9 +588,9 @@ segments:
       - [0x244130, .data, sound/musicsys]
       - [0x2446f8, .data, sound/speechsys]
       - [0x24470c, .data, sound/icepick/worldtriggermanager]
-      - [0x244710, .data, _Unknown/tu_0022E550]
-      - [0x244998, .data, _Unknown/tu_002307F0]
-      - [0x2449a0, .data, _Unknown/tu_00238AF0]
+      - [0x244710, .data, sound/fespeech]
+      - [0x244998, .data, sound/ssxSpeech]
+      - [0x2449a0, .data, intersect/spheretreebufcache]
       - [0x2449d0, .data, intersect/treedef]
       - [0x244a50, .data, bx/asyncbigfile]
       - [0x246e48, .data, bx/blockman]
@@ -598,21 +598,21 @@ segments:
       - [0x246e88, .data, util/bxmemcard]
       - [0x246f40, .data, util/bxps2memcard]
       - [0x2473d8, .data, main/loadmodules]
-      - [0x247410, .data, _Unknown/tu_00250428]
+      - [0x247410, .data, bx/math3d]
       - [0x247480, data, intersect/worldline]
-      - [0x247488, .data, _Unknown/tu_0025EC60]
+      - [0x247488, .data, world/coursedata]
       - [0x248080, .data, fe/fe3dscene]
       - [0x248208, .data, fe/fe3danim]
-      - [0x248e10, .data, _Unknown/tu_0026CF60]
+      - [0x248e10, .data, fe/fe3dinput]
       - [0x248f20, .data, fe/fe3dstate]
       - [0x249020, .data, fe/fe3dstates_character]
       - [0x249028, .data, fe/fe3dstatemcoverlay]
       - [0x249030, .data, fe/fe3dstates_title]
       - [0x2491d0, .data, fe/fe3dstates_options]
       - [0x249468, .data, fe/fe3dwidgets]
-      - [0x249470, .data, _Unknown/tu_002B7118]
-      - [0x249670, .data, _Unknown/tu_002B79F8]
-      - [0x249678, data, _Unknown/tu_002BAB58]
+      - [0x249470, .data, gamesock/checksum]
+      - [0x249670, .data, gamesock/deci2packetlink]
+      - [0x249678, data, libgcc/ctors]
       - [0x249698, data] # the linker's startup and exit lists
       - [0x2498fc, .data, lib/spch/spchevnt]
       - [0x249904, data]
@@ -620,7 +620,7 @@ segments:
       - [0x249dc0, data]
       - [0x249dc8, .data, lib/spch/spchdata] # data only (FIFA 2005's spchdata.o)
       - [0x24a528, .data, lib/spch/spchrand]
-      - [0x24a5c8, .data, _Unknown/tu_002BECA0]
+      - [0x24a5c8, .data, lib/path/pathfinder]
       - [0x24ad40, .data, realcore/file/ps2/cdvd]
       - [0x24fec0, .data, realcore/file/ps2/filesys]
       - [0x24fff8, .data, mem/memclass]
@@ -640,35 +640,39 @@ segments:
       - [0x252288, .data, snd/cmn/sclcptch]
       - [0x252388, .data, snd/cmn/stpparse]
       - [0x252390, .data, snd/cmn/stagpat]
-      - [0x252398, .data, _Unknown/tu_002D65F0]
+      - [0x252398, .data, snd/cmn/satospkr]
       - [0x252998, .data, snd/cmn/spantoaz]
       - [0x252a98, .data, snd/cmn/srandom]
       - [0x252b00, .data, snd/ps2/dtsencoder]
       - [0x254180, .data, snd/ps2/snddrv]
       - [0x259c38, .data, snd/cmn/spktplay]
       - [0x259cb8, data]
-      - [0x259ec0, .data, snd/mix/smixer]
-      - [0x25b700, .data, _Unknown/tu_002E1D80]
+      - [0x259ec0, .data, snd/mix/smixfx]
+      - [0x25b700, .data, snd/mix/supxaf]
       - [0x25b710, .data, snd/extern/coda/cmn/mtdecf]
-      - [0x25bb98, .data, _Unknown/tu_002E4CA0]
+      - [0x25bb98, .data, snd/mix/sfxrevc]
       - [0x25bd34, data]
       - [0x25bd40, data, sce/libgraph/graph002]
       - [0x25bd70, data, sce/libgraph/graph001]
       - [0x25bd80, data, sce/libdma/libdma]
       - [0x25be40, data, sce/libpad/libpad]
-      - [0x25be90, data, _Unknown/tu_002E82F0]
+      - [0x25be90, data, sce/libcdvd/cdvd001]
       - [0x25bf00, data]
       - [0x25cf80, data, sce/libcdvd/cdvd005]
       - [0x25d050, data]
-      - [0x25d910, data, _Unknown/tu_002E9E70]
+      - [0x25d910, data, sce/libmpeg/mpeg]
       - [0x25da48, data]
       - [0x25e320, data, sce/libipu/ipuinit]
       - [0x25e3a0, data, sce/libmc/libmc]
-      - [0x25e3a8, data]
-      - [0x25e3b0, data, _Unknown/tu_002F44E0]
-      - [0x25e9a8, data]
-      - [0x25f200, data, _Unknown/tu_002F9AF0]
-      - [0x25f288, data]
+      - [0x25e3a8, data, libgcc/_main]
+      - [0x25e3ac, data, libgcc/_eh]
+      - [0x25e9a4, data, libgcc/exception]
+      - [0x25ed3c, data, libgcc/new]
+      - [0x25ede0, data, libgcc/opnew]
+      - [0x25ee34, data, libgcc/opvnew]
+      - [0x25ee7c, data, libgcc/tinfo]
+      - [0x25f200, data, libgcc/tinfo2]
+      - [0x25f704, data]
 
       # --- .vudata
       - { type: databin, vram: 0x35f6d0, start: 0x2606d0, name: vudata }
@@ -802,18 +806,18 @@ segments:
       - [0x2a1888, .rodata, sound/icepick/worldsound]
       - [0x2a1950, .rodata, sound/icepick/worldtrigger]
       - [0x2a1a00, .rodata, sound/icepick/worldtriggermanager]
-      - [0x2a2fa0, .rodata, _Unknown/tu_0022E550]
-      - [0x2a35c0, .rodata, _Unknown/tu_002307F0]
-      - [0x2a48f8, .rodata, _Unknown/tu_00235F48]
+      - [0x2a2fa0, .rodata, sound/fespeech]
+      - [0x2a35c0, .rodata, sound/ssxSpeech]
+      - [0x2a48f8, .rodata, intersect/rider_init]
       - [0x2a4f68, .rodata, intersect/riderspheretree]
-      - [0x2a4ff0, .rodata, _Unknown/tu_00238AF0]
+      - [0x2a4ff0, .rodata, intersect/spheretreebufcache]
       - [0x2a5018, .rodata, intersect/bxtree]
       - [0x2a50b8, .rodata, intersect/tree]
       - [0x2a5108, .rodata, bx/asyncbigfile]
       - [0x2a5258, .rodata, bx/blockman]
       - [0x2a5268, .rodata, util/bxmemcard]
       - [0x2a5290, .rodata, util/bxps2memcard]
-      - [0x2a5a00, .rodata, _Unknown/tu_002401A0]
+      - [0x2a5a00, .rodata, bx/random]
       - [0x2a5a30, .rodata, render/dmautil]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b20, .rodata, main/loadmodules]
@@ -822,39 +826,36 @@ segments:
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]
       - [0x2a87d8, .rodata, intersect/worldboarder]
-      - [0x2a88d8, .rodata, _Unknown/tu_00257DC0]
+      - [0x2a88d8, .rodata, intersect/intersect]
       - [0x2a89f8, .rodata, intersect/worldinttypes]
-      - [0x2a8aa8, .rodata, _Unknown/tu_0025D7F0]
-      - [0x2a8b00, .rodata, intersect/worldline]
-      - [0x2a8b50, .rodata, _Unknown/tu_0025EC60]
-      - [0x2a9550, .rodata, _Unknown/tu_00261120]
-      - [0x2a95a8, .rodata, intersect/worldsphere]
+      - [0x2a8aa8, .rodata, intersect/worldline]
+      - [0x2a8b50, .rodata, world/coursedata]
+      - [0x2a9550, .rodata, intersect/worldsphere]
       - [0x2a95f8, .rodata, intersect/worldsphtree]
       - [0x2a96b0, .rodata, fe/fe3dscene]
       - [0x2aa9d8, .rodata, fe/fe3dcharacter]
-      - [0x2aad00, .rodata, _Unknown/tu_00268940]
+      - [0x2aad00, .rodata, fe/fe3ddialog]
       - [0x2ab900, .rodata, fe/fe3danim]
-      - [0x2ad528, .rodata, _Unknown/tu_0026CF60]
+      - [0x2ad528, .rodata, fe/fe3dinput]
       - [0x2add08, .rodata, fe/fe3dmenu]
-      - [0x2ae778, .rodata, _Unknown/tu_0026FE50]
-      - [0x2ae900, .rodata, _Unknown/tu_00270328]
+      - [0x2ae730, .rodata, fe/fe3dscenelist]
+      - [0x2ae900, .rodata, fe/fe3dsound]
       - [0x2af4d0, .rodata, fe/fe3dstate]
       - [0x2b04b0, .rodata, fe/fe3dstates_character]
       - [0x2b20c0, .rodata, fe/fe3dstatemcoverlay]
       - [0x2b30a0, .rodata, fe/fe3dstates_title]
       - [0x2b4f70, .rodata, fe/fe3dstates_options]
-      - [0x2b6000, .rodata, _Unknown/tu_002AB860]
+      - [0x2b6000, .rodata, fe/fe3dstatevideo]
       - [0x2b6890, .rodata, ui/uidef]
-      - [0x2b6db0, .rodata, _Unknown/tu_002AD250]
+      - [0x2b6db0, .rodata, fe/fe3dwidget]
       - [0x2b7780, .rodata, fe/fe3dwidgets]
-      - [0x2b8f88, .rodata, _Unknown/tu_002B51D8]
-      - [0x2b99a0, .rodata, _Unknown/tu_002B6AE0]
-      - [0x2b9a40, .rodata, _Unknown/tu_002B71D0]
+      - [0x2b8f88, .rodata, fe/fe3dwlist]
+      - [0x2b99a0, .rodata, gamesock/commdriver]
+      - [0x2b9a40, .rodata, gamesock/deci2copydatacommdriver]
       - [0x2b9b58, .rodata, gamesock/string_]
-      - [0x2b9c80, .rodata, _Unknown/tu_002B9FD8]
-      - [0x2b9dd8, .rodata, _Unknown/tu_002BAB58]
+      - [0x2b9c80, .rodata, video/ps2videoplayer]
       - [0x2b9e20, .rodata, lib/spch/spchrule]
-      - [0x2b9e38, .rodata, _Unknown/tu_002BECA0]
+      - [0x2b9e38, .rodata, lib/path/pathfinder]
       - [0x2b9e80, .rodata, shape/cmn/cluttype]
       - [0x2b9ed0, .rodata, realcore/std/cmn/ustrspf]
       - [0x2ba028, .rodata, realcore/file/cmn/hlafile]
@@ -865,34 +866,34 @@ segments:
       - [0x2ba120, .rodata, realcore/system/cmn/ssort]
       - [0x2ba130, .rodata, snd/ps2/snddrv]
       - [0x2ba1e8, .rodata, sce/libdma/libdma]
-      - [0x2ba200, .rodata, _Unknown/tu_002E62B0]
+      - [0x2ba200, .rodata, sce/libdev/devvu]
       - [0x2ba238, .rodata, sce/libpad/libpad]
       - [0x2ba360, rodata]
-      - [0x2ba390, .rodata, _Unknown/tu_002E82F0]
+      - [0x2ba390, .rodata, sce/libcdvd/cdvd001]
       - [0x2ba560, .rodata, sce/libcdvd/cdvd005]
       - [0x2ba588, .rodata, sce/libcdvd/cdvd039]
-      - [0x2ba5d0, .rodata, _Unknown/tu_002E9E70]
+      - [0x2ba5d0, .rodata, sce/libmpeg/mpeg]
       - [0x2ba5f8, .rodata, sce/libmpeg/alalc]
-      - [0x2ba618, .rodata, _Unknown/tu_002EA570]
+      - [0x2ba618, .rodata, sce/libmpeg/picture]
       - [0x2ba678, .rodata, sce/libmpeg/init]
       - [0x2ba708, .rodata, sce/libmpeg/defhandler]
-      - [0x2ba7c0, .rodata, _Unknown/tu_002EB630]
+      - [0x2ba7c0, .rodata, sce/libmpeg/decode]
       - [0x2baa70, .rodata, sce/libmc/libmc]
       - [0x2baad8, .rodata, sce/libm/libm]
       - [0x2bafb0, .rodata, libgcc/_udivdi3]
-      - [0x2bb0b0, .rodata, _Unknown/tu_002F67B0]
-      - [0x2bb0f0, rodata]
-      - [0x2bb100, .rodata, _Unknown/tu_002F81E0]
-      - [0x2bb240, .rodata, _Unknown/tu_002F8D68]
-      - [0x2bb350, .rodata, _Unknown/tu_002F9AF0]
+      - [0x2bb0b0, .rodata, libgcc/exception]
+      - [0x2bb100, .rodata, libgcc/frame]
+      - [0x2bb1d0, .rodata, libgcc/new]
+      - [0x2bb240, .rodata, libgcc/tinfo]
+      - [0x2bb350, .rodata, libgcc/tinfo2]
       - [0x2bb4f0, rodata]
 
       - { type: gcc_except_table, vram: 0x3bb800, start: 0x2bc800, name: gcc_except_table }
 
       # -- SDATA
-      - [0x2bc900, sdata, _Unknown/tu_00250428]
+      - [0x2bc900, sdata, bx/math3d]
       - [0x2bc910, sdata]
-      - [0x2bc918, sdata, _Unknown/tu_002C2088]
+      - [0x2bc918, sdata, shape/cmn/unpackstream]
       - [0x2bc928, sdata, realcore/codec/cmn/unpack]
       - [0x2bc92c, sdata, realcore/file/cmn/hlafile]
       - [0x2bc930, sdata, realcore/file/cmn/hlsfile]
@@ -903,7 +904,7 @@ segments:
       - [0x2bc978, sdata, mem/memvars] # data only
       - [0x2bc990, sdata, mem/memalloc]
       - [0x2bc998, sdata, mem/memclass]
-      - [0x2bc9a8, sdata, _Unknown/tu_002CD798]
+      - [0x2bc9a8, sdata, mem/meminit]
       - [0x2bc9ac, sdata, mem/memvalid]
       - [0x2bc9b0, sdata, realcore/system/cmn/abortmsg]
       - [0x2bc9c8, sdata, realcore/system/cmn/printstr]

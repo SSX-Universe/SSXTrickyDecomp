@@ -101,32 +101,32 @@ from splat's empty functions and are no evidence of a file.
 | 225A90-225FA0 | `_Unknown/tu_00225A90` | none: it starts where the unit before ends | `sound/musicsys` |
 | 227B00-227B38 | `_Unknown/tu_00227B00` | type info 0x227A80 (2); per-file copy of __builtin_delete 0x227AC0 end the file before it | `sound/speechsys` |
 | 228F88-228FB0 | `_Unknown/tu_00228F88` | static initialiser 0x228E38; type info 0x228EB8; per-file copy of __builtin_delete 0x228F48 end the file before it | `sound/streamsys` |
-| 22A3C8-22A470 | `_Unknown/tu_0022A3C8` | type info 0x22A2F8; per-file copy of __builtin_delete 0x22A388 end the file before it | - |
+| 22A3C8-22A470 | `sound/icepick/icepick_init` | type info 0x22A2F8; per-file copy of __builtin_delete 0x22A388 end the file before it | - |
 | 22A470-22A6D8 | `_Unknown/tu_0022A470` | static initialiser 0x22A3C8 ends the file before it | `_Unknown/tu_0022A6D8` |
-| 22E4E0-22E550 | `_Unknown/tu_0022E4E0` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `_Unknown/tu_0022E550` (not proved) |
-| 22E5A8-22E6A8 | `_Unknown/tu_0022E550` (`_Unknown/tu_0022E5A8` until split pass 11) | none: it starts where the unit before ends | - |
-| 22E6A8-2307F0 | `_Unknown/tu_0022E6A8` | static initialiser 0x22E628 ends the file before it | `_Unknown/tu_002307F0` |
-| 2356A0-235D58 | `_Unknown/tu_002307F0` (`_Unknown/tu_002356A0` until split pass 11) | none: it starts where the unit before ends | - |
-| 235F48-235FC8 | `_Unknown/tu_00235F48` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
+| 22E4E0-22E550 | `sound/speechevents_fe` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `sound/fespeech` (not proved) |
+| 22E5A8-22E6A8 | `sound/fespeech` (`_Unknown/tu_0022E5A8` until split pass 11) | none: it starts where the unit before ends | - |
+| 22E6A8-2307F0 | `sound/speechevents` | static initialiser 0x22E628 ends the file before it | `sound/ssxSpeech` |
+| 2356A0-235D58 | `sound/ssxSpeech` (`_Unknown/tu_002356A0` until split pass 11) | none: it starts where the unit before ends | - |
+| 235F48-235FC8 | `intersect/rider_init` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
 | 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
 | 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
 | 2391C8-239960 | `intersect/bxtree` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
 | 239960-23B520 | `_Unknown/tu_00239960` | type info 0x2398E0; per-file inline copy 0x239930 end the file before it | `_Unknown/tu_0023B520` |
-| 250420-251390 | `_Unknown/tu_00250428` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
-| 251390-251BA0 | `_Unknown/tu_00251390` | static initialiser 0x251238; per-file inline copy 0x2512C0 end the file before it | - |
-| 256188-257810 | `_Unknown/tu_00256188` | type info 0x256138 ends the file before it | - |
-| 257DC0-25C7C8 | `_Unknown/tu_00257DC0` | type info 0x257D00; per-file copy of __builtin_delete 0x257D80 end the file before it | `intersect/worldinttypes` |
+| 250420-251390 | `bx/math3d` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
+| 251390-251BA0 | `object/spline3d` | static initialiser 0x251238; per-file inline copy 0x2512C0 end the file before it | - |
+| 256188-257810 | `render/vu0patch` | type info 0x256138 ends the file before it | - |
+| 257DC0-25C7C8 | `intersect/intersect` | type info 0x257D00; per-file copy of __builtin_delete 0x257D80 end the file before it | `intersect/worldinttypes` |
 | 25D7F0-25D948 | `_Unknown/tu_0025D7F0` | type info 0x25D7B0 ends the file before it | `intersect/worldline` |
-| 25EC60-261120 | `_Unknown/tu_0025EC60` | type info 0x25EBE0; per-file inline copy 0x25EC30 end the file before it | - |
+| 25EC60-261120 | `world/coursedata` | type info 0x25EBE0; per-file inline copy 0x25EC30 end the file before it | - |
 | 261120-2611B0 | `_Unknown/tu_00261120` | static initialiser 0x260EA8; type info 0x261060 (2); per-file copy of __builtin_delete 0x2610E0 end the file before it | `intersect/worldsphere` |
 | 261B38-262960 | `fe/fe3dscene` (start) | type info 0x261AA8; per-file copy of __builtin_delete 0x261AF8 end the file before it | joined with `fe/fe3dscene`, see below |
 | 269A70-269B08 | `fe/fe3danim` (start) | static initialiser 0x268C38; type info 0x269A20 (13); per-file copy of __builtin_delete 0x2695C8 end the file before it | joined with `fe/fe3danim`, see below |
 | 26CDC8-26CF60 | `_Unknown/tu_0026CDC8` | type info 0x26CD48; per-file inline copy 0x26CD98 end the file before it | `_Unknown/tu_0026CF60` |
 | 26D1C0-26D3B8 | `_Unknown/tu_0026CF60` (end; `_Unknown/tu_0026D1C0` until the join of 2026-12-24) | end of file | the static initialiser 0x26D260 and the copies 0x26D348, 0x26D358 and 0x26D378 end the file | - |
-| 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
-| 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00270328`; `fe/fe3dstate` |
-| 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
-| 2B79F8-2B7EF0 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (which starts at 0x2B7EF0, class CString, since split pass 9) |
+| 26FE50-270038 | `fe/fe3dscenelist` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
+| 2714C0-2715C8 | `fe/flagindex` | none: it starts where the unit before ends | `fe/fe3dsound`; `fe/fe3dstate` |
+| 2B7118-2B71D0 | `gamesock/checksum` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `gamesock/deci2copydatacommdriver` |
+| 2B79F8-2B7EF0 | `gamesock/deci2packetlink` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (which starts at 0x2B7EF0, class CString, since split pass 9) |
 
 ## `bx/appman` divided at 0x17C530
 
@@ -244,7 +244,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 229AE8-22A3C8 | `sound/streamsys` (end) | class or vtable | `cStreamSys`'s functions (0x22A2F8 here) lie on both sides and nowhere else | - |
 | 22BD68-22BE18 | `sound/icepick/worldtrigger` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser | - |
 | 22E4A0-22E4E0 | `sound/icepick/worldtriggermanager` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
-| 235DC8-235F48 | `_Unknown/tu_002307F0` (end; `_Unknown/tu_00235D58` until split pass 11) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
+| 235DC8-235F48 | `sound/ssxSpeech` (end; `_Unknown/tu_00235D58` until split pass 11) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
 | 23D088-23D148 | `_Unknown/tu_0023B520` (end) | class or vtable | `cAsyncBigFile`'s functions (0x23D088 here) lie on both sides and nowhere else | - |
 | 23D148-23D160 | `bx/blockman` (start) | class; per-file copies | `cBlockMan`'s constructor stands right before its `init`; the type info of `cAsyncBigFile` (0x23D088) and two per-file copies of operator delete (0x23D0C8, 0x23D108) end the file before it | - |
 | 23D738-23D908 | `util/bxmemcard` (end) | SSX 3 order | SSX 3's util/bxmemcard order: DeleteInstance, asciiToShiftJIS, shiftJISToAscii | - |
@@ -264,30 +264,30 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 261AA8-261B38 | `intersect/worldsphtree` (end) | class or vtable | `cWorldSphTree`'s functions (0x261AA8 here) lie on both sides and nowhere else | - |
 | 265DD8-265ED0 | `fe/fe3dscene` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 267F08-267F58 | `fe/fe3dcharacter` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
-| 267F58-268940 | `_Unknown/tu_00268940` (start) | class or vtable | `cFE3DDialog`'s functions (0x267F58 here) lie on both sides and nowhere else | static initialiser 0x267D88; type info 0x267EC8 (2); per-file copy of __builtin_delete 0x267F18 end the file before it |
-| 269338-269388 | `_Unknown/tu_00268940` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 267F58-268940 | `fe/fe3ddialog` (start) | class or vtable | `cFE3DDialog`'s functions (0x267F58 here) lie on both sides and nowhere else | static initialiser 0x267D88; type info 0x267EC8 (2); per-file copy of __builtin_delete 0x267F18 end the file before it |
+| 269338-269388 | `fe/fe3ddialog` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
 | 269A20-269A70 | `_Unknown/tu_00269388` (end) | class or vtable | `cListFE3DOffsetOp`'s functions (0x269A20 here) lie on both sides and nowhere else | - |
 | 26CC58-26CDC8 | `fe/fe3danim` (end) | class or vtable | `cFE3DGeometry`'s functions (0x26CD48 here) lie on both sides and nowhere else | - |
 | 26D3B8-26D658 | `fe/fe3dmenu` (start) | class or vtable | `cFE3DMenu`'s functions (0x26D3B8 here) lie on both sides and nowhere else | static initialiser 0x26D260; per-file copy of __builtin_delete 0x26D378 end the file before it |
 | 26FA20-26FAA0 | `fe/fe3dmenu` (end) | class or vtable | `cFE3DMenu`'s functions (0x26FA20 here) lie on both sides and nowhere else | - |
-| 2702A0-2702E0 | `_Unknown/tu_0026FE50` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
-| 2702E0-270328 | `_Unknown/tu_00270328` (start) | class or vtable | rodata chunk 722 at 0x2702E0 | static initialiser 0x26FFD0; type info 0x270260 (5); per-file copy of __builtin_delete 0x2702A0 end the file before it |
-| 271140-271238 | `_Unknown/tu_00270328` | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
+| 2702A0-2702E0 | `fe/fe3dscenelist` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 2702E0-270328 | `fe/fe3dsound` (start) | class or vtable | rodata chunk 722 at 0x2702E0 | static initialiser 0x26FFD0; type info 0x270260 (5); per-file copy of __builtin_delete 0x2702A0 end the file before it |
+| 271140-271238 | `fe/fe3dsound` | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
 | 2764B8-2766B8 | `fe/fe3dstate` (end) | class or vtable | `cFE3DState`'s functions (0x2764E0 here) lie on both sides and nowhere else | - |
 | 276BE8-276C70 | `fe/fe3dstates_character` (start) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x276BE8 here) lie on both sides and nowhere else | type info 0x276BA8 (12); per-file copy of __builtin_delete 0x276590 end the file before it |
 | 28E5E8-28EB40 | `fe/fe3dstates_character` (end) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x28E5E8 here) lie on both sides and nowhere else | - |
 | 293338-293388 | `fe/fe3dstatemcoverlay` (end) | class or vtable | `cFE3DIconEntry`'s functions (0x293338 here) lie on both sides and nowhere else | - |
 | 29DCA8-29E200 | `fe/fe3dstates_title` (end) | class or vtable | `cFE3DStateTitle`'s functions (0x29DCA8 here) lie on both sides and nowhere else | - |
-| 2ABBC8-2ABC18 | `_Unknown/tu_002AB860` (end) | class or vtable | `cFE3DStateVideo`'s functions (0x2ABBC8 here) lie on both sides and nowhere else | - |
+| 2ABBC8-2ABC18 | `fe/fe3dstatevideo` (end) | class or vtable | `cFE3DStateVideo`'s functions (0x2ABBC8 here) lie on both sides and nowhere else | - |
 | 2ABC18-2ABC70 | `ui/uidef` (start) | class or vtable | `cFE3DGroup`'s functions (0x2ABC60 here) lie on both sides and nowhere else | type info 0x2ABBC8 ends the file before it |
-| 2ADAC0-2ADCE8 | `_Unknown/tu_002AD250` (end) | class or vtable | `cFE3DWidget`'s functions (0x2ADC68 here) lie on both sides and nowhere else | - |
+| 2ADAC0-2ADCE8 | `fe/fe3dwidget` (end) | class or vtable | `cFE3DWidget`'s functions (0x2ADC68 here) lie on both sides and nowhere else | - |
 | 2B4F20-2B51D8 | `fe/fe3dwidgets` (end) | class or vtable | `cFE3DWText`'s functions (0x2B50E0 here) lie on both sides and nowhere else | - |
-| 2B6880-2B69B0 | `_Unknown/tu_002B51D8` (end) | class or vtable | `cFE3DWList`'s functions (0x2B6928 here) lie on both sides and nowhere else | - |
-| 2B6A70-2B6AE0 | `_Unknown/tu_002B51D8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
-| 2B70C0-2B7118 | `_Unknown/tu_002B6AE0` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
-| 2B79A0-2B79F8 | `_Unknown/tu_002B71D0` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
+| 2B6880-2B69B0 | `fe/fe3dwlist` (end) | class or vtable | `cFE3DWList`'s functions (0x2B6928 here) lie on both sides and nowhere else | - |
+| 2B6A70-2B6AE0 | `fe/fe3dwlist` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 2B70C0-2B7118 | `gamesock/commdriver` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
+| 2B79A0-2B79F8 | `gamesock/deci2copydatacommdriver` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
 | 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
-| 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
+| 2BAB08-2BAB58 | `video/ps2videoplayer` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
 
 ## Small units folded in
 
@@ -324,10 +324,10 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_001C09C8` | 1C09C8 | `render/bxps2intc` |
 | `_Unknown/tu_001EA318` | 1EA318 | `render/ps2graphicsman` |
 | `_Unknown/unk_001FF698` | 1FF698 | `visualfx/transitionman` |
-| `_Unknown/unk_00235778` | 235778 | `_Unknown/tu_002307F0` |
-| `_Unknown/unk_002575B0` | 2575B0 | `_Unknown/tu_00256188` |
-| `_Unknown/unk_00259028` | 259028 | `_Unknown/tu_00257DC0` |
-| `_Unknown/unk_002B7BF8` | 2B7BF8 | `_Unknown/tu_002B79F8` |
+| `_Unknown/unk_00235778` | 235778 | `sound/ssxSpeech` |
+| `_Unknown/unk_002575B0` | 2575B0 | `render/vu0patch` |
+| `_Unknown/unk_00259028` | 259028 | `intersect/intersect` |
+| `_Unknown/unk_002B7BF8` | 2B7BF8 | `gamesock/deci2packetlink` |
 
 ### Copies of inline functions
 
@@ -340,7 +340,7 @@ code, so the file ends where the small unit ended.
 
 | Small unit | Range | Now in | Static initialiser of that file | Sign that the small unit isn't a file of its own |
 |---|---|---|---|---|
-| `_Unknown/tu_00269388` | 269388-269A70 | `_Unknown/tu_00268940` | 268C38 | `cListFE3DOffsetOp`'s and `cFE3DWGroup`'s copies, used by `cFE3DDialog`; its end, `__tf17cListFE3DOffsetOp`, is the last function of our object |
+| `_Unknown/tu_00269388` | 269388-269A70 | `fe/fe3ddialog` | 268C38 | `cListFE3DOffsetOp`'s and `cFE3DWGroup`'s copies, used by `cFE3DDialog`; its end, `__tf17cListFE3DOffsetOp`, is the last function of our object |
 | `_Unknown/tu_0026FAA0` | 26FAA0-26FE50 | `fe/fe3dmenu` | 26F1F8 | the operators' copies, used by `cFE3DMenu`; its end, `__tf17cListFE3DOffsetOp`, is the last function of our object |
 | `_Unknown/tu_002766B8` | 2766B8-276BE8 | `fe/fe3dstate` | 275C88 | the operators' type info, used by `cFE3DWGroup`'s copies before it; its end, `__tf13cListOperator`, is the last function of our object |
 | `_Unknown/tu_0028EB40` | 28EB40-28F260 | `fe/fe3dstates_character` | 28DF58 | as above |
@@ -372,14 +372,14 @@ only what GCC writes at the end of a file.
 | 1CBB38-1CBBC8 | `object/keyframeanim` | the name strings of its type info (cAnimFrameState 0x391BA8, cReplayRecordHeader 0x391BC0) follow cAnimFrame's (0x391B90, used by 0x1CBAA0 of the unit) with only that class's base table between | type info 0x1CBB88 ends the file, after the copy of operator delete 0x1CBAF8 |
 | 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
 | 265E50-265ED0 | `fe/fe3dscene` | the name string of its type info (cGameModule, 0x3A97A0) stands in one run with cFE3DScene's (0x3A9580, used by 0x265DD8 of the unit), 24 strings without a repeat | the copy of operator delete 0x265E90 ends the file |
-| 2B69B0-2B6AE0 | `_Unknown/tu_002B51D8` | the name strings of its type info (cListFE3DOffsetOp 0x3B86B0, cListOperator 0x3B8760) stand in one run with cFE3DWList's (0x3B81C8, used by 0x2B6928 of the unit), 51 strings and their base tables without a repeat | the copy of operator delete 0x2B6AA0 ends the file |
+| 2B69B0-2B6AE0 | `fe/fe3dwlist` | the name strings of its type info (cListFE3DOffsetOp 0x3B86B0, cListOperator 0x3B8760) stand in one run with cFE3DWList's (0x3B81C8, used by 0x2B6928 of the unit), 51 strings and their base tables without a repeat | the copy of operator delete 0x2B6AA0 ends the file |
 | 16DF00-16DF80 | `camera/camcamera` | the name string of its type info (cOfflineObject, 0x37F988) follows CamCamera's (0x37F978, used by 0x16DE80 of the unit) directly | the copy of operator delete 0x16DF40 ends the file |
 | 171410-1714C0 | `camera/campath` | the name string of its type info (cOfflineObject, 0x381900) stands in one run with CamPath's (0x3818D0, used by 0x171388 of the unit), 4 strings with nothing between | the copy of operator delete 0x171480 ends the file |
 | 171FE0-1720C0 | `camera/camregion` | the name string of its type info (cOfflineObject, 0x381F60) stands in one run with CamRegion's (0x381B30, used by 0x171F60 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x172080 ends the file |
 | 172268-1722E8 | `camera/camscene` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
 | 177F00-1781C0 | `camera/bxcamera` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
-| 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
-| 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
+| 270038-2702E0 | `fe/fe3dscenelist` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
+| 238DD0-2391C8 | `intersect/spheretreebufcache` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `video/videomodule` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
 | 114C00-115100 | `ai/ai` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
 | 112848-115100 | `ai/ai` | one file, joined with the owner's agreement: cAI's inline functions, constructor and type info stand behind the static initialiser 0x114948, and the compiler writes them only in the file with the class's first virtual function that isn't inline (cAI::update, 0x1126F0); 0x1108F0-0x115100 has only this one initialiser and no other end of a file; ai/ai calls operator delete, and the copy is at 0x114F80 | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
@@ -406,7 +406,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | 1731F8-1781C0 | `camera/bxcamera` | `camera/bxcamera`, `_Unknown/tu_00175450` | tCamTarget::update (first unit) calls t3Vector's division by a float (6 copies in retail), product by parts (10) and scaling (13), and the first unit has no copy; the next ones are 0x1780E8, 0x178120 and 0x178150 at the end of the second unit, whose own code calls none of them. cBxCamera's functions stand in both. In .data the guards of the two statics of blendCameras (first unit) are 0x336648 and 0x33664C, between the mode names and the riders' suffixes that only the second unit uses | the copy of operator delete 0x178180 ends the file |
 | 1781C0-1790B0 | `camera/camcontrol` | `camera/camcontrol`, `_Unknown/tu_00178FA0` | One list of type names without a repeat runs over the old .rodata border 0x383E80: cCamControl 0x3839B8 (used by 0x178F50 of the first unit), CamAnimation 0x383E80 and cOfflineObject 0x383EA0 (0x178FA0 and 0x179028 of the second); the next list starts at 0x3840B0. func_00179068 of the second unit is called only by cCamControl's destructor (0x178268, 0x178274, 0x178280), and retail has no other copy of it. Compiled, the first unit writes the functions of the second itself behind its static initialiser: type info of CamAnimation, three destructors, type info of cOfflineObject, func_00179068 and operator delete, each with retail's length. Against it: nothing |
 | 17E0F8-1820B0 | `main/game` | `_Unknown/tu_0017E0F8`, `_Unknown/unk_00181AB8`, `_Unknown/tu_00181AD0` | cGame's functions stand in both units, with three empty functions between them. The first unit calls cGameModule's destructor and cLoadModule's type info, which GCC writes into every object that needs them, and has no copy; the next ones are 0x181EB0 and 0x181E70 in the last unit. The name string of cReplayEndRaceHandler (0x386E90, used by 0x181A68, first unit) and that of cSelectLessonHandler (0x386EA8, used by 0x181AD0, last unit) adjoin in one run of 10 strings without a repeat. The only static initialiser is 0x181908 (first unit), the only copy of operator delete 0x181FB0 (last unit) | type info 0x182070 ends the file; main (0x1820B0) is an ordinary function of the next one |
-| 25EC60-261120 | `_Unknown/tu_0025EC60` | `_Unknown/tu_0025EC60`, `_Unknown/tu_0025EDF0`, `_Unknown/tu_00260B18`, `_Unknown/tu_00260FE0`, `_Unknown/tu_00261030` | One list of type names runs through the three old .rodata rows (0x3A7D58-0x3A8528); the strings behind it (0x3A8528-0x3A8550) are read only by loadCourse, the first function of the second unit. The initialiser 0x260EA8 builds gCourseData, whose .data (0x346488) lies before loadCourse's table (0x346F60). func_00260FE0 is a copy of cCourseResolve's type info function and reads a name out of the middle of the list. Compiled as one file, .rodata has retail's size and order and every function but the three partials retail's bytes. |
+| 25EC60-261120 | `world/coursedata` | `world/coursedata`, `_Unknown/tu_0025EDF0`, `_Unknown/tu_00260B18`, `_Unknown/tu_00260FE0`, `_Unknown/tu_00261030` | One list of type names runs through the three old .rodata rows (0x3A7D58-0x3A8528); the strings behind it (0x3A8528-0x3A8550) are read only by loadCourse, the first function of the second unit. The initialiser 0x260EA8 builds gCourseData, whose .data (0x346488) lies before loadCourse's table (0x346F60). func_00260FE0 is a copy of cCourseResolve's type info function and reads a name out of the middle of the list. Compiled as one file, .rodata has retail's size and order and every function but the three partials retail's bytes. |
 | 13D6C0-14AAA0 | `object/railmannode` | `_Unknown/tu_0013D6C0`, `object/railmannode` | Its constructors (0x13DB88, 0x13E064, first unit) are the only callers of cBroadPhaseBox::func_00123098 in the two units, and retail has 2 copies of it: 0x123098 in ai/boarder and 0x149EE8 at the end of the second unit. cRollerNode's functions stand on both sides of 0x13E0B8: its constructors, launch and Collision before, its destructor and the rest after, its vtable, type info and inline members in the second unit. The constructor calls t3Vector's scaling (0x13D97C, 13 copies in retail) and t4Vector's += (0x13DA0C), Collision t4Vector's product with a float (0x13DDB8, 34 copies), which GCC writes into every object that needs them; the first unit has no copy, and the next ones are 0x14A008, 0x14A038 and 0x149FD8 at the end of the second. The first unit has no static initialiser, type info or .rodata of its own; the file before it has its initialiser at 0x13D4B8 and its type info up to 0x13D6C0, and the next initialiser is 0x149198 in the second unit. One list of type names follows object/scriptnode's | the type info and copies up to 0x14AAA0 end the file |
 | 261B38-265ED0 | `fe/fe3dscene` | `_Unknown/tu_00261B38`, `fe/fe3dscene` | One .data block (0x347080-0x347201): the tables that the first unit's functions read (0x3470C8, 0x347100, 0x347180) alternate with ones that only the second's read (0x3470B8, 0x347130, 0x347158, 0x3471D0, 0x3471F8-0x347200). In .rodata the constant 0x3A8AF0, which the first unit never reads, stands between the name strings of two of the tables, and the strings of the second unit's first function follow them. closeEntry (0x261E98) stands in the first unit, openEntry and the class's other functions in the second. The first unit has no static initialiser. Compiled as one file, .data has retail's bytes | the copies behind the static initialiser 0x265B10 |
 | 1864A0-186BB0 | `video/videomodule` | `video/videomodule`, `_Unknown/unk_00186BA8` | cGameModule's vtable in the unit's .rodata holds the empty gainFocus (0x388A34), so the file writes a copy of that inline function, and the unit has none. 0x186BA8 is that empty function, directly behind the file's copy of operator delete, and nothing in retail refers to it (see `fe/fe3dscene` above). Our object writes the copy at the same place | the last of its copies |

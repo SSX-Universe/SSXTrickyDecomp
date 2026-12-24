@@ -3,7 +3,7 @@
 
 class cVideoPlayer {
 public:
-    virtual ~cVideoPlayer();
+    virtual ~cVideoPlayer() {}
     virtual void unknownSlot1(const char* name, int value) = 0;
     virtual void unknownSlot2() = 0;
     virtual void unknownSlot3(int value) = 0;

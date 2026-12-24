@@ -1,7 +1,7 @@
 #ifndef PATHI_H
 #define PATHI_H
 
-// EA PathFinder's internals (lib/path/pathdebug and _Unknown/tu_002BECA0), an older version of the library in SSX 3's
+// EA PathFinder's internals (lib/path/pathdebug and lib/path/pathfinder), an older version of the library in SSX 3's
 // src/lib/path. Struct and member names are SSX 3's where the use agrees; the PATHI_ names too.
 
 #include "path.h"

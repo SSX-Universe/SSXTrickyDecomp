@@ -3,11 +3,11 @@
 
 #include "math/vector.h"
 #include "bx/appman.h"
-#include "ui/uilistops.h"
+#include "fe/fe3dscenelist.h"
 
-// The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
-// cList). The application object keeps the module at 0x734. SSX 3 has no 3D front end, so the member and
-// virtual names are placeholders; the class names, bases and slot counts come from the RTTI.
+// The front end's 3D module (RTTI cFE3D, derived from cGameModule). The application object keeps the module at 0x734.
+// SSX 3 has no 3D front end, so the member and virtual names are placeholders; the class names, bases and slot counts
+// come from the RTTI.
 
 class cFE3DState;
 class tFE3DUnknown74;
@@ -15,20 +15,6 @@ class cFE3DCharacter;
 class cFE3DSoundBase;
 class cFE3DCameraCombined;
 class cFE3DMovieGeometry;
-// The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.
-class cFE3DScene : public cList {
-public:
-    virtual ~cFE3DScene() {}
-    // Descriptive name: Destroys everything in the scene.
-    void destroyThings();
-    // Descriptive name: Draws the scene's things, starting from the identity matrix.
-    void render(); // draws the things
-    // Descriptive name: Draws the text of the scene's things.
-    void renderText(); // draws their text
-    // Descriptive name: Updates the scene's things.
-    void update(); // updates them
-};
-
 // Two bytes of the module's table at 0x7C.
 struct tFE3DSceneEntry {
     tFE3DSceneEntry()

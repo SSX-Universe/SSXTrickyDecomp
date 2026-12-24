@@ -43,7 +43,7 @@ struct tSphTreeInfo {
 // the destructor. The method names are SSX 3's, which has them in SphereTree.
 class SphereTreeBufCache {
 public:
-    void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth); // in _Unknown/tu_00238AF0
+    void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth); // in intersect/spheretreebufcache
     void purgeCache(); // frees what initCache allocates
     virtual ~SphereTreeBufCache() {}
     // The tree's unpacked bits, from the cache or unpacked into it.

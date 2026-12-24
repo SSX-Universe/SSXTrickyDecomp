@@ -1,5 +1,5 @@
 #include "common.h"
-#include "_Unknown/tu_002307F0.h"
+#include "sound/ssxSpeech.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
 #include "bx/bxutil.h"
