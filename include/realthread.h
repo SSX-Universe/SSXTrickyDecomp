@@ -12,18 +12,25 @@ struct tSemaLock {
 extern tSemaLock gSemaOwners[256]; // by semaphore id; the kernel has 256
 
 extern "C" {
-int func_002CF468(void);
-int func_002CF4B0(int sema);
-void func_002CF4D0(int sema);
-void func_002CF550(int sema);
-void func_002CF598(void (*callback)(void));
-void func_002CF608(void (*callback)(void));
+// Descriptive name: creates a semaphore for use as a mutex.
+int createThreadLock(void);
+// Descriptive name: deletes the semaphore of a mutex.
+int deleteThreadLock(int sema);
+// Descriptive name: takes a mutex; its owner may take it again.
+void takeThreadLock(int sema);
+// Descriptive name: releases one lock of a mutex.
+void releaseThreadLock(int sema);
+// Descriptive name: adds a function that the timer interrupt calls.
+void addTimerCallback(void (*callback)(void));
+// Descriptive name: removes a function that the timer interrupt calls.
+void removeTimerCallback(void (*callback)(void));
 // Runs the exit functions, last one first, and forgets them. REAL_exit then stops the program with a break.
 void REAL_restore(void);
 void REAL_exit(void);
 void REAL_addexit(void (*func)(void));
 void REAL_removeexit(void (*func)(void));
-int func_002CF408(int sema);
+// Descriptive name: signals a semaphore.
+int signalSemaphore(int sema);
 
 // EA realcore threads (names from SSX 3, whose THREAD is smaller). Size 0x1C.
 struct THREAD {
@@ -53,16 +60,22 @@ int THREAD_testexit(THREAD* thread);
 // Waits until that call returns 0; returns 1.
 int THREAD_waitexit(THREAD* thread);
 // Descriptive name: THREAD_exit (SSX 3 leaves it unnamed).
-// Ends the calling thread. A synchronous task (func_002CEE88) frees its stack.
+// Ends the calling thread. A synchronous task (freeEndedStack) frees its stack.
 void THREAD_exit(void);
-int func_002CEE88(void);
+// Descriptive name: frees the stack of the thread that ended.
+int freeEndedStack(void);
 // The timer callback that wakes the threads whose sleep is over.
-void func_002CF068(void);
+// Descriptive name: wakes the threads whose sleep is over.
+void wakeSleepers(void);
 // A semaphore that starts at 0, and calls that pass on to the kernel's.
-int func_002CF3C0(void);
-int func_002CF3E8(int sema);
-int func_002CF428(int sema);
-int func_002CF448(int sema);
+// Descriptive name: creates a semaphore that starts at 0.
+int createSemaphore(void);
+// Descriptive name: deletes a semaphore.
+int deleteSemaphore(int sema);
+// Descriptive name: waits for a semaphore.
+int waitSemaphore(int sema);
+// Descriptive name: polls a semaphore.
+int pollSemaphore(int sema);
 // Gives up the processor for ms milliseconds, or with 0 just lets other threads of the same priority run.
 void THREAD_yield(int ms);
 void THREAD_yieldticks(int ticks);

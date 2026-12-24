@@ -48,7 +48,7 @@ cFE3DState* cFE3DStateTitle::createNextState()
         state = new ("f3stmodesel", 0) cFE3DStateModeSelect;
     } else if (selection == 1) {
         state = new ("f3stdvd", 0) cFE3DStateDVDContent;
-        scene->Sound->func_00271408();
+        scene->Sound->playDVDContentMusic();
         scene->Sound->func_00271440();
     }
     return state;
@@ -115,7 +115,7 @@ void cFE3DStateTitle::onGainFocus(cFE3DState* other)
     for (int i = 0; i < 2; i++) {
         cAppMan::TheAppMan->FE3D->Inputs[i]->Unknown38 = 1;
     }
-    func_00262438(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterTitle(&cAppMan::TheAppMan->FE3D->Unknown70);
     Menu->setVisible(1);
     Unknown54->setVisible(1);
     Unknown58->setVisible(1);
@@ -157,7 +157,7 @@ void cFE3DStateTitle::onClosedForward()
 {
     RootGroup->setVisible(0);
     if (getUnknown3C(this)->Selected->ID == 0) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262A68();
+        cAppMan::TheAppMan->FE3D->Unknown70.leaveTitle();
     }
 }
 #endif
@@ -1123,7 +1123,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateDVDContentP10cFE3DSt
 void cFE3DStateDVDContent::onGainFocus(cFE3DState* other)
 {
     if (other->getStateType() != 0xC) {
-        func_00262508(&cAppMan::TheAppMan->FE3D->Unknown70);
+        enterDVDContent(&cAppMan::TheAppMan->FE3D->Unknown70);
         loadDVDPictures(cAppMan::TheAppMan->Pictures, 2, 1);
     }
     cFE3DState::onGainFocus(other);
@@ -1492,7 +1492,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateModeSelectP10cFE3DSt
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
 {
-    func_002623D8(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterModeSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
         switch (gGameData.Roster.Mode) {
@@ -1530,7 +1530,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onOpened()
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.func_00262CD8();
+    cAppMan::TheAppMan->FE3D->Unknown70.stopTitle();
 }
 #endif
 
@@ -1540,7 +1540,7 @@ void cFE3DStateModeSelect::onClosedForward()
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 2 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262AD0();
+        cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
     }
 }
 #endif
@@ -1556,21 +1556,21 @@ void cFE3DStateModeSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         case 2:
             scene->UnknownF0 = 2;
             camera->goToPlace(3);
-            func_00262890(&scene->Unknown70);
+            showWorldCircuitMode(&scene->Unknown70);
             break;
         case 1:
             scene->UnknownF0 = 0;
             camera->goToPlace(5);
-            func_00262840(&scene->Unknown70);
+            showSingleEventMode(&scene->Unknown70);
             break;
         case 0:
             scene->UnknownF0 = 1;
             camera->goToPlace(4);
-            func_002627F0(&scene->Unknown70);
+            showPracticeMode(&scene->Unknown70);
             break;
         }
     } else {
-        func_00262840(&scene->Unknown70);
+        showSingleEventMode(&scene->Unknown70);
         scene->UnknownF0 = 0;
     }
     showHelpText(next);
@@ -1676,7 +1676,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onOpened()
 {
-    func_002623F0(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterNumPlayers(&cAppMan::TheAppMan->FE3D->Unknown70);
 }
 #endif
 
@@ -1684,7 +1684,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onClosedForward()
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.func_00262AD0();
+    cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
 }
 #endif
 
@@ -1695,9 +1695,9 @@ void cFE3DStateNumPlayers::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         if (next->ID == 0) {
-            func_002628E0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayOnePlayerLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         } else {
-            func_00262920(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayTwoPlayersLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         }
     }
     showHelpText(next);
@@ -1846,7 +1846,7 @@ void cFE3DStateEventSel::onGainFocus(cFE3DState* other)
     if (other && other->getStateType() == 1) {
         BackFade = 0;
     }
-    func_00262388(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterEventSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
     showHelpText(getUnknown3C(this)->Selected);
 }
@@ -1869,7 +1869,7 @@ void cFE3DStateEventSel::onClosedForward()
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262AD0();
+        cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
     }
 }
 #endif
@@ -1890,19 +1890,19 @@ void cFE3DStateEventSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
     if (previous) {
         switch (next->ID) {
         case 1:
-            func_002620E0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayFreerideLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         case 2:
-            func_00262060(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         case 3:
-            func_002620A0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayShowoffLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         case 4:
-            func_00262120(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayLessonLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         case 0:
-            func_00262160(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayTimedRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         }
     }
@@ -1989,7 +1989,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__22cFE3DStateDifficultSelP10cFE3D
 #ifdef SKIP_ASM
 void cFE3DStateDifficultSel::onGainFocus(cFE3DState* other)
 {
-    func_00262338(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterDifficultySelect(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
     showHelpText(getUnknown3C(this)->Selected);
 }
@@ -2004,15 +2004,15 @@ void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         int id = next->ID;
         switch (id) {
         case 0:
-            cAppMan::TheAppMan->FE3D->Unknown70.func_002631B0();
+            cAppMan::TheAppMan->FE3D->Unknown70.sayEasyLine();
             gGameData.Roster.Difficulty = 0;
             break;
         case 1:
-            cAppMan::TheAppMan->FE3D->Unknown70.func_002631F0();
+            cAppMan::TheAppMan->FE3D->Unknown70.sayMediumLine();
             gGameData.Roster.Difficulty = id;
             break;
         case 2:
-            cAppMan::TheAppMan->FE3D->Unknown70.func_00263230();
+            cAppMan::TheAppMan->FE3D->Unknown70.sayHardLine();
             gGameData.Roster.Difficulty = id;
             break;
         }
@@ -2044,8 +2044,8 @@ INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateVenueSel);
 cFE3DState* cFE3DStateVenueSel::createNextState()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.Roster.Course = static_cast<tVenue>(D_003A8AF0[getUnknown3C(this)->Selected->ID]);
-    scene->func_002657A8();
+    gGameData.Roster.Course = static_cast<tVenue>(kFrontEndVenueOrder[getUnknown3C(this)->Selected->ID]);
+    scene->startRace();
     return 0;
 }
 #endif
@@ -2055,7 +2055,7 @@ INCLUDE_ASM("fe/fe3dstates_title", enableUnlockedVenues__18cFE3DStateVenueSel);
 void cFE3DStateVenueSel::enableUnlockedVenues()
 {
     for (int i = 0; i < 10; i++) {
-        int unlocked = gGameData.isCourseOpen(gGameData.getRoster()->Mode, D_003A8AF0[i]);
+        int unlocked = gGameData.isCourseOpen(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i]);
         Unknown54[i]->setEnabled(unlocked);
         // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
         cFE3DMovieGeometry* movie = cAppMan::TheAppMan->FE3D->VenueMovies[i];
@@ -2080,7 +2080,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     menu->Wrap = 1;
     for (int i = 0; i < 10; i++) {
-        tVenueRecord* record = &gVenueRecords[D_003A8AF0[i]];
+        tVenueRecord* record = &gVenueRecords[kFrontEndVenueOrder[i]];
         const char* name = record->Unknown04;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
@@ -2115,7 +2115,7 @@ void cFE3DStateVenueSel::onGainFocus(cFE3DState* other)
     if (selected) {
         cAppMan::TheAppMan->FE3D->Unknown70.showVenueMovie(selected->ID, selected->Enabled);
     }
-    func_002624B8(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterVenueSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
 }
 #endif
 
@@ -2177,9 +2177,9 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029C010__18cFE3DStateVenueSelP11cFE3DWi
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 {
-    int track = D_003A8AF0[widget->ID];
+    int track = kFrontEndVenueOrder[widget->ID];
     if (widget->Enabled) {
-        setTextByID(HelpText, gGameData.func_0016B8E0(track));
+        setTextByID(HelpText, gGameData.getVenueHelpTextId(track));
         return;
     }
     unsigned short text[300];
@@ -2187,29 +2187,29 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
         if (gGameData.isCourseOpen(1, 6)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE7));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.func_0016B860(6)));
+            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(6)));
         }
     } else if (track == 7) {
         if (gGameData.isCourseOpen(1, 7)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE8));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.func_0016B860(7)));
+            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(7)));
         }
     } else {
         switch (gGameData.Roster.Mode) {
         case 1:
         case 7:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.func_0016B860(track)),
+            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0xD31));
             break;
         case 2:
         case 4:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.func_0016B860(track)),
+            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0x31));
             break;
         case 3:
         case 5:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.func_0016B860(track)),
+            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0x32));
             break;
         case 0:

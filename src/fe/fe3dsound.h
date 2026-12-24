@@ -9,9 +9,11 @@ public:
     virtual ~cFE3DSoundBase() {}
     // Descriptive name: says a front end line (SayFrontEndLine).
     virtual void sayLine(int value) {} // slot 1
-    virtual void func_002714B0(signed char value) {} // slot 2
+    // Descriptive name: says the line of a character.
+    virtual void sayCharacterName(signed char value) {} // slot 2
     virtual void func_002714A8(int value) {} // slot 3
-    virtual void func_002714A0(signed char value) {} // slot 4
+    // Descriptive name: says the line of a venue.
+    virtual void sayVenueName(signed char value) {} // slot 4
     // Descriptive name: fades the music out over a second.
     virtual void fadeOutMusic() {} // slot 5
     // Descriptive name: goes to the next song.
@@ -31,15 +33,23 @@ public:
     virtual void func_00271448(int value) {} // slot 15
     virtual void func_00271440() {} // slot 16
     virtual void func_00271438() {} // slot 17
-    virtual void func_00271430() {} // slot 18
-    virtual void func_00271428() {} // slot 19
-    virtual void func_00271420() {} // slot 20
-    virtual void func_00271418() {} // slot 21
-    virtual void func_00271410() {} // slot 22
-    virtual void func_00271408() {} // slot 23
+    // Descriptive name: resumes the music with the title screen's part.
+    virtual void playTitleMusic() {} // slot 18
+    // Descriptive name: goes to the part of the music for the choice of the mode.
+    virtual void playModeSelectMusic() {} // slot 19
+    // Descriptive name: goes to the part of the music for the character screens.
+    virtual void playCharacterMusic() {} // slot 20
+    // Descriptive name: goes to the part of the music for the event and venue screens.
+    virtual void playEventMusic() {} // slot 21
+    // Descriptive name: goes to the options' part of the music.
+    virtual void playOptionsMusic() {} // slot 22
+    // Descriptive name: goes to the part of the music for the DVD content.
+    virtual void playDVDContentMusic() {} // slot 23
     virtual void func_00271400() {} // slot 24
-    virtual void func_002713F8() {} // slot 25
-    virtual void func_002713F0() {} // slot 26
+    // Descriptive name: plays the sound of the panels that close.
+    virtual void playPanelCloseSound() {} // slot 25
+    // Descriptive name: plays the sound of the panels that open.
+    virtual void playPanelOpenSound() {} // slot 26
     // Descriptive name: starts the jukebox.
     virtual void startJukebox() {} // slot 27
     // Descriptive name: plays a song of the jukebox.
@@ -102,9 +112,11 @@ public:
     virtual ~cFE3DSound();
     // Descriptive name: says a front end line (SayFrontEndLine).
     virtual void sayLine(int value); // slot 1
-    virtual void func_002714B0(signed char value); // slot 2
+    // Descriptive name: says the line of a character.
+    virtual void sayCharacterName(signed char value); // slot 2
     virtual void func_002714A8(int value); // slot 3
-    virtual void func_002714A0(signed char value); // slot 4
+    // Descriptive name: says the line of a venue.
+    virtual void sayVenueName(signed char value); // slot 4
     // Descriptive name: fades the music out over a second.
     virtual void fadeOutMusic(); // slot 5
     // Descriptive name: goes to the next song.
@@ -124,15 +136,23 @@ public:
     virtual void func_00271448(int value); // slot 15
     virtual void func_00271440(); // slot 16
     virtual void func_00271438(); // slot 17
-    virtual void func_00271430(); // slot 18
-    virtual void func_00271428(); // slot 19
-    virtual void func_00271420(); // slot 20
-    virtual void func_00271418(); // slot 21
-    virtual void func_00271410(); // slot 22
-    virtual void func_00271408(); // slot 23
+    // Descriptive name: resumes the music with the title screen's part.
+    virtual void playTitleMusic(); // slot 18
+    // Descriptive name: goes to the part of the music for the choice of the mode.
+    virtual void playModeSelectMusic(); // slot 19
+    // Descriptive name: goes to the part of the music for the character screens.
+    virtual void playCharacterMusic(); // slot 20
+    // Descriptive name: goes to the part of the music for the event and venue screens.
+    virtual void playEventMusic(); // slot 21
+    // Descriptive name: goes to the options' part of the music.
+    virtual void playOptionsMusic(); // slot 22
+    // Descriptive name: goes to the part of the music for the DVD content.
+    virtual void playDVDContentMusic(); // slot 23
     virtual void func_00271400(); // slot 24
-    virtual void func_002713F8(); // slot 25
-    virtual void func_002713F0(); // slot 26
+    // Descriptive name: plays the sound of the panels that close.
+    virtual void playPanelCloseSound(); // slot 25
+    // Descriptive name: plays the sound of the panels that open.
+    virtual void playPanelOpenSound(); // slot 26
     // Descriptive name: starts the jukebox.
     virtual void startJukebox(); // slot 27
     // Descriptive name: plays a song of the jukebox.

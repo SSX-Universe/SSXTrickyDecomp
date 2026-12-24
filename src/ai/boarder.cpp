@@ -909,7 +909,7 @@ void cBoarder::putAtPath(float height, int avoid)
     }
     putAt(PathPos, direction, 0, heading, height);
     if (ViewIndex >= 0) {
-        cAppMan::TheAppMan->Game->getView(ViewIndex)->Camera->func_00173A60();
+        cAppMan::TheAppMan->Game->getView(ViewIndex)->Camera->restartActiveView();
     }
 }
 #endif
@@ -1051,7 +1051,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 cAppMan::TheAppMan->Game->LessonMan->func_0014D928(event->Arg);
             }
             if (event->Type == 0xA) {
-                cAppMan::TheAppMan->Game->LessonMan->func_0014D930();
+                cAppMan::TheAppMan->Game->LessonMan->onFinishLine();
             }
             return;
         }
@@ -1925,13 +1925,13 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D998__8cBoarder);
+INCLUDE_ASM("ai/boarder", hasFinishedWaiting__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011D998()
+int cBoarder::hasFinishedWaiting()
 {
     int result = 0;
     if (FinishTime >= 0 && ControlState == CS_FinishLine) {
-        result = Unknown5AE0->func_001065C8() != 0;
+        result = Unknown5AE0->isFinishWaitOver() != 0;
     }
     return result;
 }
@@ -1943,7 +1943,7 @@ int cBoarder::func_0011D9E0()
 {
     int result = 0;
     if (FinishTime >= 0) {
-        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Unknown5AE0->func_001065F0())) {
+        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Unknown5AE0->isReactionDone())) {
             result = 1;
         }
     }

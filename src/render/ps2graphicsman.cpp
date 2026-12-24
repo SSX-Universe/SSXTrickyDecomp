@@ -1516,7 +1516,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderM
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The display mode table (Tricky has one mode; SSX 3's has eight).
-extern tDisplayMode modes[];
+tDisplayMode modes[1] = { { "", 512, 448, 1, 0x31, 1 } };
 
 // Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
@@ -1602,8 +1602,10 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
 #ifdef SKIP_ASM
-extern unsigned int D_003BBA6C; // the display's width and height
-extern unsigned int D_003BBA70;
+// Descriptive name: the width of the display mode's frame.
+extern unsigned int gFrameWidth;
+// Descriptive name: the height of the display mode's frame.
+extern unsigned int gFrameHeight;
 
 bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat,
                                        unsigned int zFormat, short resetMode, short interlace, short fieldMode)
@@ -1616,8 +1618,8 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int fra
     Unknown6C4 = 0;
     FrameWidth = frameWidth;
     FrameHeight = frameHeight;
-    D_003BBA6C = frameWidth;
-    D_003BBA70 = frameHeight;
+    gFrameWidth = frameWidth;
+    gFrameHeight = frameHeight;
     Interlace = interlace;
     FieldMode = fieldMode;
     OutputMode = 2;
@@ -4470,9 +4472,3 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA358);
 INCLUDE_ASM("render/ps2graphicsman", func_001EA388);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA3C8);
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "render/ps2graphicsman.h"
-
-tDisplayMode modes[1] = { { "", 512, 448, 1, 0x31, 1 } };
-int D_0033F0AC = 0;

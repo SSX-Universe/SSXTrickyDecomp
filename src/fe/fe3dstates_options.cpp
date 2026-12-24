@@ -1140,7 +1140,7 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
         if (other->getStateType() == 0xD) {
             skipTransition();
         } else {
-            func_00262608(&cAppMan::TheAppMan->FE3D->Unknown70);
+            enterOptions(&cAppMan::TheAppMan->FE3D->Unknown70);
         }
         func_002A9350(Pages[1].Menu->Selected);
     }
@@ -1510,11 +1510,11 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
         setFocusedWidget(menu);
         switch (Page) {
         case 0:
-            func_002627B0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            saySoundOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             keepSoundSettings();
             break;
         case 1: {
-            func_00262670(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayControllerOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             keepControllerSettings();
             cListNode* selection = menu->Selected;
             if (selection->ID == 0xABCD1234) {
@@ -1524,12 +1524,12 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             break;
         }
         case 2:
-            func_002626F0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayGameOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             keepGameSettings();
             break;
         case 4:
             Pages[4].Group->setActive(1);
-            func_002626B0(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayCreditsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             static_cast<cFE3DWidget*>(getButton(2))->setEnabled(0);
             break;
         case 3:

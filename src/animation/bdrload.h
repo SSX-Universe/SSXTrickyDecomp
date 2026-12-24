@@ -10,10 +10,12 @@ struct tCharModel;
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
 // Descriptive name: Which of a rider's files to load.
 struct tBoarderLoadFlags {
-    void func_00201A38(); // the preset cFE3DCharacter::startLoad loads with
+    // Descriptive name: everything in one level of detail.
+    void setForFrontEnd(); // the preset cFE3DCharacter::startLoad loads with
     void func_00201A58(); // this one and the next three are the same: everything but Unknown13
     void func_00201A78();
-    void func_00201A98();
+    // Descriptive name: everything in all levels of detail.
+    void setForRace();
     void func_00201AB8();
     void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
     void func_00201B10(); // only the board's third and fourth files
@@ -56,12 +58,14 @@ public:
     // Descriptive name: Creates the textures of the boarder.
     void createTextures(cBoarder* rider, int arg);
     // Adds the file's part with this name to the model, if there are both.
-    void func_00201118(const char* name, tCharModel* model, cMdfArchive* file);
+    // Descriptive name: adds a part to the model by its name, if there are both.
+    void addPart(const char* name, tCharModel* model, cMdfArchive* file);
     // Descriptive name: Builds the boarder from the loaded files.
     void buildBoarder(tBdrLoadSlot* slot); // gives the loaded data to the rider
     // Loads the files that flags asks for now, gives them to the rider and frees them. It is among this class's functions,
     // before cAsyncBdrLoad's, and uses its object only to call buildBoarder.
-    void func_00201788(int wait);
+    // Descriptive name: sets whether to wait for the drawing before a rider's models change.
+    void setWaitForDrawing(int wait);
     // Descriptive name: Loads the boarder's files and builds him before it returns.
     void loadBoarder(cBoarder* rider, int arg, tBoarderLoadFlags flags);
 
@@ -74,7 +78,8 @@ class cAsyncBdrLoad : public cBdrLoad {
 public:
     cAsyncBdrLoad();
     virtual ~cAsyncBdrLoad();
-    void func_00201C10(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards);
+    // Descriptive name: sets the archives that the files come from.
+    void setArchives(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards);
     // Descriptive name: Cancels the load in a slot.
     void cancel(int index); // frees a slot
     // Descriptive name: Tells whether the files of a slot are loaded.

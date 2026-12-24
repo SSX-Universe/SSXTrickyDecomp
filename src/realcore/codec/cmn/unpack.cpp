@@ -5,7 +5,8 @@
 #include "filesys_internal.h"
 #include "refpack.h"
 
-int (*D_003BB928)(const void* data, void* dest) = 0; // an optional decoder for types 0x1E and 0x9E
+// Descriptive name: an optional decoder for the packed types 0x1E and 0x9E.
+int (*gCustomDecoder)(const void* data, void* dest) = 0;
 #endif
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpack);
@@ -32,8 +33,8 @@ int REAL__unpack(const void* data, void* dest)
             break;
         case 0x1E:
         case 0x9E:
-            if (D_003BB928 != 0) {
-                size = D_003BB928(data, dest);
+            if (gCustomDecoder != 0) {
+                size = gCustomDecoder(data, dest);
             }
             break;
         case 0x30:
@@ -73,7 +74,7 @@ int REAL__unpacksize(const void* data)
     if (header[1] == 0xFB) {
         switch (header[0] & 0xFE) {
         case 0x1E:
-            if (D_003BB928 == 0) {
+            if (gCustomDecoder == 0) {
                 break;
             }
             // Falls through: the size is stored as for 0x10.
@@ -87,7 +88,7 @@ int REAL__unpacksize(const void* data)
             size = getm(header + 2, 3);
             break;
         case 0x9E:
-            if (D_003BB928 == 0) {
+            if (gCustomDecoder == 0) {
                 break;
             }
             // Falls through: the size is stored as for 0x90.

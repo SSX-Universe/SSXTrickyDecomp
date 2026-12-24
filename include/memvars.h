@@ -5,6 +5,7 @@
 extern int mb_default; // the default memory flags (SSX 3's mb_default)
 // Descriptive name: The memory block that the default heap was made from.
 extern void* gDefaultHeap;
-extern const char* D_003BB98C; // the default block name
+// Descriptive name: the name of a block that is allocated without one.
+extern const char* gDefaultBlockName;
 
 #endif /* MEMVARS_H */

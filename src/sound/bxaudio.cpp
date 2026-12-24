@@ -539,7 +539,7 @@ void cBXAudio::StartMenuMusic()
     } else {
         MUSIC_Play("MENU", 0xC, GetCurrAppliedVolumePtr(1));
     }
-    func_00225380(0);
+    sendUrgentEvent(0);
     MUSIC_Pause();
     Unknown6E68 = 10;
     STREAM_Update();
@@ -1870,7 +1870,7 @@ void cBXAudio::PlayReplayMusic()
 {
     int count = getCurrentSongIndex() + 8;
     MUSIC_Play(0, count, GetCurrAppliedVolumePtr(1));
-    func_00225380(0);
+    sendUrgentEvent(0);
     SetControl(0x50);
 }
 #endif
