@@ -1,0 +1,128 @@
+// Descriptive file name. The rider's skeletons and models, apart from ai/ai.h: retail has files that use these but have no type
+// name of the rider's states or of the AI manager (_Unknown/tu_00203E98).
+#ifndef AI_BOARDERMODEL_H
+#define AI_BOARDERMODEL_H
+
+#include "math/vector.h"
+#include "math/matrix.h"
+#include "ai/animbank.h"
+#include "realmem.h"
+#include "_Unknown/tu_00203E98.h"
+
+class cPlayerShadow;
+class tSequenceAnim;
+struct tARGB;
+struct tCharModel;
+
+// One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
+class cAIUnknown7C0 {
+public:
+    // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
+    t3Vector getUnknown108() const { return Unknown108[0]; }
+
+    cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
+    // Descriptive name: Removes all animations from the blend.
+    void reset();
+    // Descriptive name: Adds an animation with its weight to the blend.
+    void addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count);
+    void func_00202990();
+    void func_002029D8();
+    void func_00202B00();
+    // Descriptive name.
+    int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
+    t3Vector getMiddle() const { return Unknown108[0]; } // descriptive name
+
+    // Descriptive name: Clears the joints' angles.
+    void clearJointAngles() { MEM_fill(Unknown000, 0, sizeof(Unknown000)); }
+
+    /* 0x000 */ t3Vector Unknown000[22]; // the joints' angles
+    /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions; the first is the middle of the rider's turns
+    /* 0x210 */ float Unknown210[30];    // the morph targets' weights
+    /* 0x288 */ int Unknown288;          // set once the weights are filled
+    /* 0x28C */ int Unknown28C; // the count of the animations
+    /* 0x290 */ tSequenceAnim* Unknown290[10];
+    /* 0x2B8 */ float Unknown2B8[10];
+    /* 0x2E0 */ float Unknown2E0[10];
+    /* 0x308 */ float Unknown308[10];
+    /* 0x330 */ bool Unknown330[10];
+    /* 0x358 */ int Unknown358[10];
+    /* 0x380 */ float Unknown380;
+    /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
+    /* 0x388 */ tAnimJoint* Unknown388; // the joints; 0 for a skeleton with weights only
+    /* 0x38C */ int Unknown38C;         // how many joints or weights there are
+    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cAIUnknown46C0's Unknown01C
+};
+
+// What the rider keeps at 0x79C: a pair of timers first (0x3F24 bytes, up to the next member).
+class cAIUnknown79C {
+public:
+    cAIUnknown79C();
+    ~cAIUnknown79C();
+    void func_002070A8();
+    // Descriptive name: Draws the model's shadow with the player's shadow projection.
+    void renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
+    // Descriptive name: Poses the bones of the board part.
+    void poseBoard(t4Matrix* matrix);
+    // Descriptive name: Poses the bones of the body part.
+    void poseBody(t4Matrix* matrix);
+    // Descriptive name: Poses the bones of the body part with two limbs solved to reach two points.
+    void poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
+    // Descriptive name: Works out the matrix of a hot spot on a part.
+    t4Vector transformHotSpot(int part, int index, t4Matrix* matrices);
+    // Descriptive name: Blends the bone matrices of a model and draws it.
+    void render(int index);
+    void func_00207E50(int index);
+    void func_00208010(int index);
+    // Descriptive name: Gives the other parts the bone matrices of the parts they hang on.
+    void copyBones();
+    // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
+    // Descriptive name. Retail has it in line in cAIUnknown46C0::setupAnimation: with the member read in place that is 93.9%.
+    int getNumSkeletons() const { return Unknown20; }
+    cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
+    // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
+    // of the skeleton's bones in cAIUnknown46C0's Unknown01C.
+    int getMask(int index, int bit) const
+    {
+        if (index < 0) {
+            return 0;
+        }
+        return 1 << ((Unknown24 + index)->Unknown390 + bit);
+    }
+    // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
+    int isLoaded() const { return Unknown3F14; }
+    void func_00207198(t4Matrix* matrices, float value);
+    // Descriptive name: Allocates this many character models from the first pool.
+    void allocModels(int count); // makes that many models
+    // Descriptive name: Sets the scale of the skeleton and of every model.
+    void setScale(float value);
+    // Descriptive name: Adds the texture names of every model to the texture list.
+    void addTextureNames(cAIUnknown4838* textures);
+    // Descriptive name: Finds the texture ids of every model.
+    void resolveTextures(cAIUnknown4838* textures);
+    // Descriptive names: the rider loader has both inlined (without them its code differs).
+    tCharModel* getModels() { return Unknown3F18; }
+    void setLoaded(int loaded) { Unknown3F14 = loaded; }
+    t4Matrix* getBoneMatrices() { return Unknown3D80; }
+    cAIUnknown7C0* getSkeletons() { return Unknown24; }
+
+    void func_00123060(int first, int second)
+    {
+        First.create(first);
+        Second.create(second);
+    }
+
+    /* 0x00 */ cAIUnknown79CTimer First;
+    /* 0x10 */ cAIUnknown79CTimer Second;
+    /* 0x0020 */ int Unknown20; // the count of Unknown24
+    /* 0x0024 */ cAIUnknown7C0 Unknown24[17];
+    /* 0x3CF8 */ cUnknown205018* Unknown3CF8[17]; // the parts by their ID, 0 for the ones he doesn't have
+    /* 0x3D3C */ int Unknown3D3C[17]; // which of Unknown24 each part is posed with, by its ID, -1 for none
+    /* 0x3D80 */ t4Matrix* Unknown3D80; // the bones' matrices
+    /* 0x3D84 */ char Unknown3D84[0x190];
+    /* 0x3F14 */ int Unknown3F14;
+    /* 0x3F18 */ tCharModel* Unknown3F18; // the models, most detailed first
+    /* 0x3F1C */ int Unknown3F1C;         // how many there are
+    /* 0x3F20 */ tCharModel* Unknown3F20; // the shadow's
+};
+
+#endif /* AI_BOARDERMODEL_H */

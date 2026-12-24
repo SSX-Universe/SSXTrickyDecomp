@@ -1,19 +1,7 @@
 #include "common.h"
-#ifdef SKIP_ASM
 #include "intersect/tree.h"
+#ifdef SKIP_ASM
 #include "realmem.h"
-
-// The buffers and big buffers of the cache, the tree each holds, how many there are and the next to use (SSX 3's
-// buffers, bufID, bufNum, bufPtr, bigBuffers, bigBufID, bigBufNum, bigBufPtr and bigBufDepth).
-extern unsigned char** D_003439A0;
-extern int* D_003439A4;
-extern int D_003439A8;
-extern int D_003439AC;
-extern unsigned char** D_003439B0;
-extern int* D_003439B4;
-extern int D_003439B8;
-extern int D_003439BC;
-extern int D_003439C0;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00238AF0", initCache__18SphereTreeBufCacheiiii);
@@ -21,7 +9,7 @@ INCLUDE_ASM("_Unknown/tu_00238AF0", initCache__18SphereTreeBufCacheiiii);
 // Allocates the node buffers shared by the trees: each holds every node of a tree down to the given depth (SSX 3 name).
 void SphereTreeBufCache::initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth)
 {
-    D_003439C0 = bigDepth;
+    bigBufDepth = bigDepth;
     int size = 0;
     int bigSize = 0;
     int i;
@@ -31,34 +19,34 @@ void SphereTreeBufCache::initCache(int numBuffers, int depth, int numBigBuffers,
         levelSize *= 8;
     }
     levelSize = 1;
-    for (i = 0; i <= D_003439C0; i++) {
+    for (i = 0; i <= bigBufDepth; i++) {
         bigSize += levelSize;
         levelSize *= 8;
     }
-    D_003439A0 = 0;
-    D_003439A4 = 0;
-    D_003439B0 = 0;
-    D_003439B4 = 0;
+    buffers = 0;
+    bufID = 0;
+    bigBuffers = 0;
+    bigBufID = 0;
     if (numBuffers != 0) {
-        D_003439A0 = new ("SphereTreeCache", 0) unsigned char*[numBuffers];
-        D_003439A4 = new ("SphereTreeCache", 0) int[numBuffers];
+        buffers = new ("SphereTreeCache", 0) unsigned char*[numBuffers];
+        bufID = new ("SphereTreeCache", 0) int[numBuffers];
     }
     if (numBigBuffers != 0) {
-        D_003439B0 = new ("SphereTreeCache", 0) unsigned char*[numBigBuffers];
-        D_003439B4 = new ("SphereTreeCache", 0) int[numBigBuffers];
+        bigBuffers = new ("SphereTreeCache", 0) unsigned char*[numBigBuffers];
+        bigBufID = new ("SphereTreeCache", 0) int[numBigBuffers];
     }
     for (i = 0; i < numBuffers; i++) {
-        D_003439A0[i] = new ("SphereTreeCache", 0) unsigned char[size];
-        D_003439A4[i] = -1;
+        buffers[i] = new ("SphereTreeCache", 0) unsigned char[size];
+        bufID[i] = -1;
     }
     for (i = 0; i < numBigBuffers; i++) {
-        D_003439B0[i] = new ("SphereTreeCache", 0) unsigned char[bigSize];
-        D_003439B4[i] = -1;
+        bigBuffers[i] = new ("SphereTreeCache", 0) unsigned char[bigSize];
+        bigBufID[i] = -1;
     }
-    D_003439A8 = numBuffers;
-    D_003439AC = 0;
-    D_003439B8 = numBigBuffers;
-    D_003439BC = 0;
+    bufNum = numBuffers;
+    bufPtr = 0;
+    bigBufNum = numBigBuffers;
+    bigBufPtr = 0;
 }
 #endif
 
@@ -66,31 +54,31 @@ INCLUDE_ASM("_Unknown/tu_00238AF0", purgeCache__18SphereTreeBufCache);
 #ifdef SKIP_ASM
 void SphereTreeBufCache::purgeCache()
 {
-    if (D_003439A0) {
-        for (int i = 0; i < D_003439A8; i++) {
-            if (D_003439A0[i]) {
-                delete[] D_003439A0[i];
+    if (buffers) {
+        for (int i = 0; i < bufNum; i++) {
+            if (buffers[i]) {
+                delete[] buffers[i];
             }
         }
-        delete[] D_003439A0;
-        D_003439A0 = 0;
+        delete[] buffers;
+        buffers = 0;
     }
-    if (D_003439A4) {
-        delete[] D_003439A4;
-        D_003439A4 = 0;
+    if (bufID) {
+        delete[] bufID;
+        bufID = 0;
     }
-    if (D_003439B0) {
-        for (int i = 0; i < D_003439B8; i++) {
-            if (D_003439B0[i]) {
-                delete[] D_003439B0[i];
+    if (bigBuffers) {
+        for (int i = 0; i < bigBufNum; i++) {
+            if (bigBuffers[i]) {
+                delete[] bigBuffers[i];
             }
         }
-        delete[] D_003439B0;
-        D_003439B0 = 0;
+        delete[] bigBuffers;
+        bigBuffers = 0;
     }
-    if (D_003439B4) {
-        delete[] D_003439B4;
-        D_003439B4 = 0;
+    if (bigBufID) {
+        delete[] bigBufID;
+        bigBufID = 0;
     }
 }
 #endif
@@ -103,38 +91,38 @@ unsigned char* SphereTreeBufCache::AllocBuf(tSphTreeInfo* info)
 {
     int treeID = info->treeID;
     int* last = &info->lastBufID;
-    if (info->depth < D_003439C0) {
-        if (D_003439A4[*last] == treeID) {
-            return D_003439A0[*last];
+    if (info->depth < bigBufDepth) {
+        if (bufID[*last] == treeID) {
+            return buffers[*last];
         }
-        for (int i = 0; i < D_003439A8; i++) {
-            if (D_003439A4[i] == treeID) {
+        for (int i = 0; i < bufNum; i++) {
+            if (bufID[i] == treeID) {
                 *last = i;
-                return D_003439A0[i];
+                return buffers[i];
             }
         }
-        sphTreeUnRLE(D_003439A0[D_003439AC], info->cmpTree);
-        D_003439A4[D_003439AC] = treeID;
-        *last = D_003439AC;
-        D_003439AC++;
-        D_003439AC %= D_003439A8;
-        return D_003439A0[*last];
+        sphTreeUnRLE(buffers[bufPtr], info->cmpTree);
+        bufID[bufPtr] = treeID;
+        *last = bufPtr;
+        bufPtr++;
+        bufPtr %= bufNum;
+        return buffers[*last];
     } else {
-        if (D_003439B4[*last] == treeID) {
-            return D_003439B0[*last];
+        if (bigBufID[*last] == treeID) {
+            return bigBuffers[*last];
         }
-        for (int i = 0; i < D_003439B8; i++) {
-            if (D_003439B4[i] == treeID) {
+        for (int i = 0; i < bigBufNum; i++) {
+            if (bigBufID[i] == treeID) {
                 *last = i;
-                return D_003439B0[i];
+                return bigBuffers[i];
             }
         }
-        sphTreeUnRLE(D_003439B0[D_003439BC], info->cmpTree);
-        D_003439B4[D_003439BC] = treeID;
-        *last = D_003439BC;
-        D_003439BC++;
-        D_003439BC %= D_003439B8;
-        return D_003439B0[*last];
+        sphTreeUnRLE(bigBuffers[bigBufPtr], info->cmpTree);
+        bigBufID[bigBufPtr] = treeID;
+        *last = bigBufPtr;
+        bigBufPtr++;
+        bigBufPtr %= bigBufNum;
+        return bigBuffers[*last];
     }
 }
 #endif
@@ -156,3 +144,14 @@ void func_00239188(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+unsigned char** SphereTreeBufCache::buffers = 0;
+int* SphereTreeBufCache::bufID = 0;
+int SphereTreeBufCache::bufNum = 0;
+int SphereTreeBufCache::bufPtr = 0;
+unsigned char** SphereTreeBufCache::bigBuffers = 0;
+int* SphereTreeBufCache::bigBufID = 0;
+int SphereTreeBufCache::bigBufNum = 0;
+int SphereTreeBufCache::bigBufPtr = 0;
+int SphereTreeBufCache::bigBufDepth = 0;

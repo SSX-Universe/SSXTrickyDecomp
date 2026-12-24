@@ -66,22 +66,6 @@ public:
     /* 0x20 */ // vtable pointer
 };
 
-// Four floats without the 16-byte alignment of t4Vector (retail copies one with ldl/ldr/sdl/sdr).
-struct tVec4F {
-    tVec4F() {}
-    tVec4F(float x, float y, float z, float w)
-        : X(x),
-          Y(y),
-          Z(z),
-          W(w)
-    {
-    }
-    float X;
-    float Y;
-    float Z;
-    float W;
-};
-
 // Base of the front end's 3D things. Size 0xA0. The slot numbers follow doc/evidence/vtables_ntsc.tsv (slots 1 and
 // 2 are cListNode's).
 class cFE3DThing : public cListNode {
