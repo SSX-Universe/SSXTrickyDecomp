@@ -101,27 +101,29 @@ public:
     cControllerNode(const int bucket, cBxReplayFrame* data);
     virtual ~cControllerNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    // Slot 10, 0x0013B7A8. It returns the instance; the base declares an int.
-    virtual int func_0017DD98();
     // Slots 11-26 are new.
-    virtual int func_0013B7D0();
-    virtual void func_0013B7C8();
-    virtual void func_0013B7C0();
-    virtual int func_0013B7B8();
-    virtual int func_0013B7B0();
-    virtual void func_0013B7A0();
-    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-    virtual void func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit); // something rolled into it
-    virtual void func_0013B768();
-    virtual void func_0013B760();
+    virtual int func_0013B7D0() { return 0; }
+    virtual void func_0013B7C8() {}
+    virtual void func_0013B7C0() {}
+    virtual int func_0013B7B8() { return 1; }
+    virtual int func_0013B7B0() { return 0; }
+    // Slot 10, 0x0013B7A8. It returns the instance; the base declares an int. Declared here for its place in the unit.
+    virtual int func_0017DD98() { return reinterpret_cast<int>(Instance); }
+    virtual void func_0013B7A0() {}
+    virtual void onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end) {}
+    // Something rolled into it.
+    virtual void func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit) { func_0013B7C0(); }
+    virtual void func_0013B768() {}
+    virtual void func_0013B760() {}
     virtual void expire(const bool runscript);
     virtual void loseFocus();
     virtual void signal(int signal, float arg);
-    // Descriptive name: takes the place and rotation a spline path gives its instance.
-    virtual void setPosition(const t4Vector& center, const t3Vector& value);
-    virtual void func_0013B750();
+    // Descriptive name: takes the place and rotation a spline path gives its instance. Nothing here; cAnimObjectNode
+    // overrides it.
+    virtual void setPosition(const t4Vector& position, const t3Vector& rotation) {}
+    virtual void func_0013B750() {}
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
-    virtual struct tAnimObjectBounds* getBounds(); // the bounds of an animated object; 0 here
+    virtual struct tAnimObjectBounds* getBounds() { return 0; }
     void runCollideScript(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void makeThisDead();
     void setActiveNode(tInstanceRecord* inst);
@@ -138,9 +140,9 @@ class cDeadNode : public cControllerNode {
 public:
     cDeadNode(tInstanceRecord* inst, int flag);
     virtual ~cDeadNode();
-    virtual void expire(const bool runscript);
-    virtual void loseFocus();
-    virtual void signal(int signal, float arg);
+    virtual void expire(const bool runscript) {}
+    virtual void loseFocus() {}
+    virtual void signal(int signal, float arg) {}
 };
 
 class cRestoreNode : public cControllerNode {
@@ -148,8 +150,8 @@ public:
     cRestoreNode(tInstanceRecord* inst);
     cRestoreNode(int bucket, cBxReplayFrame* data);
     virtual ~cRestoreNode();
-    virtual void expire(const bool runscript);
-    virtual void signal(int signal, float arg);
+    virtual void expire(const bool runscript) {}
+    virtual void signal(int signal, float arg) {}
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 
@@ -174,7 +176,7 @@ struct tMakeCounterData {
 // retail layout has the controller node first (vtable pointer at 8) and the state at 0x2C.
 class cCounterNode : public cControllerNode, private cCounterNodeState {
 public:
-    virtual ~cCounterNode();
+    virtual ~cCounterNode() {}
     cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data);
     virtual void update();
     cCounterNode(const int bucket, cBxReplayFrame* data);
