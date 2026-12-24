@@ -914,7 +914,8 @@ segments:
       - [0x2bca50, sdata]
       - [0x2bca90, sdata]
       - [0x2bcab4, sdata, realcore/system/ps2/inittmr]
-      - [0x2bcabc, sdata]
+      - [0x2bcabc, sdata, realcore/system/cmn/timer]
+      - [0x2bcac8, sdata]
 
 
       # -- SBSS (TODO!!! SPLIT!!!)

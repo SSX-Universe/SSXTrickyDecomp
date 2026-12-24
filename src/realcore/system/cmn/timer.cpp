@@ -5,9 +5,9 @@
 #include "synctask.h"
 
 // Descriptive name: SSX 3 (descriptive): timertimeout at 0x00450DE8.
-extern int timertimeout; // the tick the timeout ends at (SSX 3's timertimeout)
+int timertimeout = 0; // the tick the timeout ends at (SSX 3's timertimeout)
 // Descriptive name: SSX 3 (descriptive): timerlastelapsed at 0x00450DEC.
-extern int timerlastelapsed; // the tick of the last TIMER_elapsedticks call (timerlastelapsed)
+int timerlastelapsed = 0; // the tick of the last TIMER_elapsedticks call (timerlastelapsed)
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_gettick);
