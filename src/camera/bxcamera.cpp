@@ -1258,7 +1258,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                     rider = others[next++];
                 }
                 break;
-            case 14:
+            case kCamActor_FirstCharacter:
             case 15:
             case 16:
             case 17:
@@ -1487,10 +1487,10 @@ void cBxCamera::update()
         useCameraIfFree("manual target");
         break;
     }
-    case 8:
+    case kCameraMode_Manual:
         useCameraIfFree("replay cam");
         break;
-    case 7:
+    case kCameraMode_Demo:
     case 9:
     default:
         useCameraIfFree("chase far");

@@ -331,10 +331,10 @@ void cBoarder::checkObjectCollisions()
             }
             break;
         }
-        case 0x100:
-        case 0x101:
-        case 0x102:
-        case 0x103:
+        case ATYPE_ANIMOBJECT:
+        case ATYPE_ANIMDELTA:
+        case ATYPE_ANIMCOMBO:
+        case ATYPE_ANIMTEXFLIP:
             if (inst->UnknownEC->SurfaceType == eST_Undefined) {
                 tIntersectInfo info;
                 cWorldBoarder test(&Unknown470, true);

@@ -1497,7 +1497,7 @@ void cFE3DStateOptions::onValueChange(const int* message)
         }
         break;
     }
-    case 2:
+    case kOptionsPage_Game:
         if (message[0] == kGameOption_Brightness) {
             cAppMan::TheAppMan->setBrightness(getMessageFloat(message));
         }
@@ -1529,16 +1529,16 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             func_002A9350(selection);
             break;
         }
-        case 2:
+        case kOptionsPage_Game:
             sayGameOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             keepGameSettings();
             break;
-        case 4:
+        case kOptionsPage_Credits:
             Pages[kOptionsPage_Credits].Group->setActive(1);
             sayCreditsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             static_cast<cFE3DWidget*>(getButton(kCommand_Select))->setEnabled(0);
             break;
-        case 3:
+        case kOptionsPage_MemoryCard:
             func_00262770(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         }
