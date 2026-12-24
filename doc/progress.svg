@@ -16,30 +16,30 @@
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated 2026-12-24</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">91.81%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">92.03%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="86" width="543.5" height="18" rx="4" class="done"/>
-  <rect x="567.5" y="86" width="48.1" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">1,825,012 of 1,987,832 bytes of code matched (functions in split source files)</text>
+  <rect x="24" y="86" width="544.8" height="18" rx="4" class="done"/>
+  <rect x="568.8" y="86" width="47.1" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">1,829,460 of 1,987,832 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">98.21%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">98.47%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="581.4" height="18" rx="4" class="done"/>
-  <rect x="605.4" y="146" width="8.9" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">8,133 of 8,281 functions matched · 125 partial</text>
+  <rect x="24" y="146" width="582.9" height="18" rx="4" class="done"/>
+  <rect x="606.9" y="146" width="8.6" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">8,154 of 8,281 functions matched · 120 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">98.09%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">97.76%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="580.7" height="18" rx="4" class="done"/>
-  <rect x="604.7" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">607,808 of 619,661 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
+  <rect x="24" y="206" width="578.7" height="18" rx="4" class="done"/>
+  <rect x="602.7" y="206" width="0.0" height="18" class="partial"/>
+  <text x="24" y="238" class="detail">605,752 of 619,661 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
   <text x="24" y="270" class="section">Names</text>
   <text x="24" y="292" class="label">Function names</text>
   <text x="616" y="292" class="pct" text-anchor="end">80.94%</text>
   <rect x="24" y="302" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="302" width="287.0" height="18" rx="4" class="done"/>
   <rect x="311.0" y="302" width="192.2" height="18" class="created"/>
-  <text x="24" y="334" class="detail">6,703 of 8,281 functions named · 4,014 original (green) · 2,689 created (blue)</text>
+  <text x="24" y="334" class="detail">6,703 of 8,281 functions named · 4,015 original (green) · 2,688 created (blue)</text>
   <text x="24" y="352" class="label">Variable names</text>
   <text x="616" y="352" class="pct" text-anchor="end">45.70%</text>
   <rect x="24" y="362" width="592" height="18" rx="4" class="track"/>
@@ -47,9 +47,9 @@
   <rect x="164.1" y="362" width="130.5" height="18" class="created"/>
   <text x="24" y="394" class="detail">819 of 1,792 variables named · 424 original (green) · 395 created (blue)</text>
   <text x="24" y="412" class="label">Files</text>
-  <text x="616" y="412" class="pct" text-anchor="end">67.44%</text>
+  <text x="616" y="412" class="pct" text-anchor="end">68.56%</text>
   <rect x="24" y="422" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="422" width="318.8" height="18" rx="4" class="done"/>
-  <rect x="342.8" y="422" width="80.5" height="18" class="created"/>
-  <text x="24" y="454" class="detail">390 source files · 210 real names (green) · 53 descriptive (blue) · 127 placeholders</text>
+  <rect x="24" y="422" width="320.4" height="18" rx="4" class="done"/>
+  <rect x="344.4" y="422" width="85.4" height="18" class="created"/>
+  <text x="24" y="454" class="detail">388 source files · 210 real names (green) · 56 descriptive (blue) · 122 placeholders</text>
 </svg>

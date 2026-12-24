@@ -600,11 +600,6 @@ void cFE3DWEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", getExtent__11cFE3DWEntryP8t4VectorT1);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
-// Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
-inline void lower(float& corner, const float& value) { corner = value < corner ? value : corner; }
-inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
-
 // The corners of the entry: its box and both widgets.
 void cFE3DWEntry::getExtent(t4Vector* min, t4Vector* max)
 {
@@ -612,36 +607,35 @@ void cFE3DWEntry::getExtent(t4Vector* min, t4Vector* max)
     *max = *min + EntryBox;
     t4Vector low = *max;
     t4Vector high;
-    float edge; // the right or the lower edge of the second widget
     Entry->getExtent(&low, &high);
-    lower(min->Vector.X, low.Vector.X);
-    lower(min->Vector.Y, low.Vector.Y);
-    lower(min->Vector.Z, low.Vector.Z);
-    raise(max->Vector.X, high.Vector.X);
-    raise(max->Vector.Y, high.Vector.Y);
-    raise(max->Vector.Z, high.Vector.Z);
+    min->x() = low.x() < min->x() ? low.x() : min->x();
+    min->y() = low.y() < min->y() ? low.y() : min->y();
+    min->z() = low.z() < min->z() ? low.z() : min->z();
+    max->x() = max->x() < high.x() ? high.x() : max->x();
+    max->y() = max->y() < high.y() ? high.y() : max->y();
+    max->z() = max->z() < high.z() ? high.z() : max->z();
     if (Widget) {
         if (WidgetBox.Vector.X != 0) {
-            edge = WidgetBox.Vector.X;
+            float right = WidgetBox.Vector.X;
             if (EntryBox.Vector.X == 0) {
-                edge += max->Vector.X;
+                right += max->Vector.X;
             } else {
-                edge += Position.Vector.X + EntryBox.Vector.X;
+                right += Position.Vector.X + EntryBox.Vector.X;
             }
-            edge += Spacing;
-            raise(max->Vector.X, edge);
+            right += Spacing;
+            max->x() = max->x() < right ? right : max->x();
         }
         if (WidgetBox.Vector.Y != 0) {
-            edge = Position.Vector.Y + WidgetBox.Vector.Y;
-            raise(max->Vector.Y, edge);
+            float bottom = Position.Vector.Y + WidgetBox.Vector.Y;
+            max->y() = max->y() < bottom ? bottom : max->y();
         }
         Widget->getExtent(&low, &high);
-        lower(min->Vector.X, low.Vector.X);
-        lower(min->Vector.Y, low.Vector.Y);
-        lower(min->Vector.Z, low.Vector.Z);
-        raise(max->Vector.X, high.Vector.X);
-        raise(max->Vector.Y, high.Vector.Y);
-        raise(max->Vector.Z, high.Vector.Z);
+        min->x() = low.x() < min->x() ? low.x() : min->x();
+        min->y() = low.y() < min->y() ? low.y() : min->y();
+        min->z() = low.z() < min->z() ? low.z() : min->z();
+        max->x() = max->x() < high.x() ? high.x() : max->x();
+        max->y() = max->y() < high.y() ? high.y() : max->y();
+        max->z() = max->z() < high.z() ? high.z() : max->z();
     }
 }
 #endif

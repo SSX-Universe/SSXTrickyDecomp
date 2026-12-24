@@ -571,3 +571,8 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
+| `tu_0014F608` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
+| `tu_0014FA00` | `src/intersect/overlapman` | descriptive | cOverlapMan and its pools; SSX 3 has intersect/overlaplist; joined |
+| `tu_00150670` | `src/object/broadphasebox` | descriptive | cBroadPhaseBox; the second half (cPadRumble) is in `src/ai/player` |
+| `tu_0015ADA8` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
+| `tu_0015F060` | `src/ai/boarderanim` | descriptive | the animation of a boarder; ai/boarderanim.h had the name already; SSX 3 has ai/rideranim; joined |
