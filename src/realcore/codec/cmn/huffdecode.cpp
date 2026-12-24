@@ -93,7 +93,6 @@
 
 INCLUDE_ASM("realcore/codec/cmn/huffdecode", HUFF_decompress__FPCvPvi);
 #ifdef SKIP_ASM
-// the 16-bit fetch above the quick decode.
 // Unpacks a 30fb to 35fb file, or one with 4-byte sizes (bit 15 of the type), and returns the unpacked size. The code
 // tables are only read when tables is set; REAL__unpack always sets it.
 int HUFF_decompress(const void* src, void* dest, int tables)
@@ -136,7 +135,7 @@ int HUFF_decompress(const void* src, void* dest, int tables)
 
             SQgetbits(type, 16);
 
-            if (type & 0x8000) { // 4-byte sizes
+            if (type & (PACKTYPE_SIZE4<<8)) { // 4-byte sizes
                 if (type & 0x100) { // skip the packed size
                     SQgetbits(v, 16);
                     SQgetbits(v, 16);
@@ -403,14 +402,14 @@ int HUFF_decompress(const void* src, void* dest, int tables)
                 int i;
                 int nextchar;
 
-                if (type==0x32fb) { // deltaed?
+                if (type==(PACKTYPE_HUFFDELTA<<8|PACK_SECONDBYTE)) { // deltaed?
                     i = 0;
                     qd = unpackbuf;
                     while (qd<unpackbuf+ulen) {
                         i += *qd;
                         *qd++ = i;
                     }
-                } else if (type==0x34fb) { // accelerated?
+                } else if (type==(PACKTYPE_HUFFDELTA2<<8|PACK_SECONDBYTE)) { // accelerated?
 
                     i = 0;
                     nextchar = 0;

@@ -40,7 +40,7 @@ int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
             seq->status = SEQSTATUS_PLAYING;
             seq->azimuth = opts->azimuth;
             seq->pitchmult = opts->pitchmult;
-            for (int j = 0; j < MIDI_NUMSEQS; j++) {
+            for (int j = 0; j < MIDI_NUMCHANNELS; j++) {
                 SNDMIDICHAN* smc = &seq->smc[j];
                 smc->azimuth10 = 0;
                 smc->vol = 127;

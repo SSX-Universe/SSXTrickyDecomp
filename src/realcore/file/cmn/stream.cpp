@@ -197,7 +197,7 @@ int parsechunks(STREAMHEADERtag* stream)
     int cancelled;
 
     while (stream->dataend - stream->datatail >= static_cast<int>(sizeof(STREAMCHUNKHDR))
-           && ((size = (chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail))->size) & 0xFF000000) == 0
+           && ((size = (chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail))->size) & STREAMCHUNK_TAP) == 0
            && stream->datatail + size <= stream->dataend) {
         if (chunk->type == req->endtype) {
             int offset = reinterpret_cast<int>(stream->datatail) & 0x3F;
@@ -813,8 +813,8 @@ void STREAM_cancelrequest(int handle, int request)
                     if (chunk->type == STREAMCHUNK_WRAP) {
                         chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
                     } else {
-                        int size = chunk->size & 0xFFFFFF;
-                        if ((chunk->size & 0xFF000000) == mask) {
+                        int size = chunk->size & STREAMCHUNK_SIZE;
+                        if ((chunk->size & STREAMCHUNK_TAP) == mask) {
                             MUTEX_lock(&stream->mutex);
                             tap->gettable -= size;
                             MUTEX_unlock(&stream->mutex);
@@ -873,7 +873,7 @@ void STREAM_kill(int handle)
         if (chunk->type == STREAMCHUNK_WRAP) {
             chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
         } else {
-            size = chunk->size & 0xFFFFFF;
+            size = chunk->size & STREAMCHUNK_SIZE;
             chunk->type = STREAMCHUNK_FREE;
             chunk->size = size;
             chunk = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + size);
@@ -916,7 +916,7 @@ unsigned char* STREAM_get(int handle)
         return 0;
     }
     chunk = reinterpret_cast<STREAMCHUNKHDR*>(tap->getptr);
-    size = chunk->size & 0xFFFFFF;
+    size = chunk->size & STREAMCHUNK_SIZE;
     chunk->size = size;
     MUTEX_lock(&stream->mutex);
     left = tap->gettable - size;
@@ -924,11 +924,11 @@ unsigned char* STREAM_get(int handle)
     MUTEX_unlock(&stream->mutex);
     if (left > 0) {
         next = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(chunk) + size);
-        while ((next->size & 0xFF000000) != (tap->tapnum << 24)) {
+        while ((next->size & STREAMCHUNK_TAP) != (tap->tapnum << 24)) {
             if (next->type == STREAMCHUNK_WRAP) {
                 next = reinterpret_cast<STREAMCHUNKHDR*>(stream->bufferstart);
             } else {
-                size = next->size & 0xFFFFFF;
+                size = next->size & STREAMCHUNK_SIZE;
                 next = reinterpret_cast<STREAMCHUNKHDR*>(reinterpret_cast<char*>(next) + size);
             }
         }

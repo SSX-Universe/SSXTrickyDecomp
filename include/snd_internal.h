@@ -505,6 +505,7 @@ typedef struct SNDSTREAMCHANNEL {
 } SNDSTREAMCHANNEL;
 
 #define MIDI_NUMSEQS 16
+#define MIDI_NUMCHANNELS 16 // descriptive name
 #define MIDI_NUMPARTIALS 24
 
 // SNDSEQINSTANCE::status, and what SNDseqstatus returns. Descriptive names.
@@ -541,7 +542,7 @@ typedef struct SNDSEQINSTANCE {
     /* 0x29 */ char pad[3];
     /* 0x2C */ short bhandle;
     /* 0x2E */ short drumbhandle; // negative: channel 9 uses bhandle too
-    /* 0x30 */ SNDMIDICHAN smc[16];
+    /* 0x30 */ SNDMIDICHAN smc[MIDI_NUMCHANNELS];
 } SNDSEQINSTANCE;
 
 // A note a sequence is playing.

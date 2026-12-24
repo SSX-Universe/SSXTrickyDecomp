@@ -435,6 +435,7 @@ int iSPCH_ChooseEvent(int channel)
             int found = 0;
 
             if ((rec->flags >> VOXEVENT_FOLLOW) & 1) {
+                // The follow list is behind the sentences, the rules and the context data.
                 unsigned char* p = reinterpret_cast<unsigned char*>(rec) + (((rec->numsentences * 2 + 3) & 0xFFFFFFFC) + 0xC);
                 p += (rec->numrules * 3 + 3) & ~3;
 

@@ -40,6 +40,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
         if (mem->mutex) {
             takeThreadLock(mem->mutex);
         }
+        // What to align to, and the bytes the block needs with its header and the class's extra bytes.
         int alignmask = mem->defaultalign - 1;
         int blockmask;
         if (align == 0) {
@@ -57,6 +58,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             length = 8;
         }
         int need = length + header;
+        // Find a free block: the largest one, or the first one that is big enough.
         FREEBLOCK* head = &mem->freehead;
         FREEBLOCK* block;
         if (flags & MEMF_LARGEST) {
@@ -105,6 +107,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             block = walk->signature != MEMSIG_SENTINEL ? walk : 0;
         }
         if (block) {
+            // Take it out of the free list and place the aligned data in it, at its start or at its end.
             FREEBLOCK* prevfree = block->prevfree;
             FREEBLOCK* nextfree = block->nextfree;
             MEMBLOCK* rest = 0;

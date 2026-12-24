@@ -497,10 +497,12 @@ void SNDDRV_initpacketbuffer(void)
     memset(SndDrvPs2.ppacketbuf, 0, PACKETBUFSIZE);
     length = samples = (sndgs.sso.set.outputrate << 9) / 48000;
     SndDrvPs2.packetbufused = 0;
+    // The header, with its size filled in at the end
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf) = PACKET_HEADER;
     SndDrvPs2.packetbufused += 4;
     SndDrvPs2.ppackethdr = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     SndDrvPs2.packetbufused += 0xC;
+    // The commands to the SPU's voices, behind the size of the table
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_VOICES;
     SndDrvPs2.packetbufused += 4;
     size = reinterpret_cast<int*>(packetalloc(4));
@@ -511,6 +513,7 @@ void SNDDRV_initpacketbuffer(void)
         SndDrvPs2.packetbufused++;
         (*size)++;
     }
+    // The mix that goes to the IOP's effects
     if (sndgs.sso.set.routemaincpufxtoiopcpu) {
         *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_FXSEND;
         SndDrvPs2.packetbufused += 4;
@@ -518,6 +521,7 @@ void SNDDRV_initpacketbuffer(void)
         MIX_setfxdest(reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused));
         SndDrvPs2.packetbufused += samples * 4;
     }
+    // The mixed output, one channel after the other
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_PCM;
     SndDrvPs2.packetbufused += 4;
     pcmSize = reinterpret_cast<unsigned short*>(packetalloc(0xC));
@@ -542,6 +546,7 @@ void SNDDRV_initpacketbuffer(void)
         SndDrvPs2.pdtsout = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;
         SndDrvPs2.packetbufused += DTS_OUTPUTSIZE;
     }
+    // The tail, which holds the same tick as the header
     *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = PACKET_TAIL;
     SndDrvPs2.packetbufused += 4;
     SndDrvPs2.ppackettail = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);

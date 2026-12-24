@@ -37,23 +37,25 @@ void MEM_fill(void* dest, unsigned int val, int count)
         w[0] = val;
         d = *reinterpret_cast<unsigned long*>(w);
         do {
-            reinterpret_cast<unsigned long*>(p)[0] = d;
-            reinterpret_cast<unsigned long*>(p)[1] = d;
-            reinterpret_cast<unsigned long*>(p)[2] = d;
-            reinterpret_cast<unsigned long*>(p)[3] = d;
-            reinterpret_cast<unsigned long*>(p)[4] = d;
-            reinterpret_cast<unsigned long*>(p)[5] = d;
-            reinterpret_cast<unsigned long*>(p)[6] = d;
-            reinterpret_cast<unsigned long*>(p)[7] = d;
+            unsigned long* block = reinterpret_cast<unsigned long*>(p);
+            block[0] = d;
+            block[1] = d;
+            block[2] = d;
+            block[3] = d;
+            block[4] = d;
+            block[5] = d;
+            block[6] = d;
+            block[7] = d;
             p += 64;
             count -= 64;
         } while (count >= 64);
     }
     while (count >= 16) {
-        reinterpret_cast<unsigned int*>(p)[0] = val;
-        reinterpret_cast<unsigned int*>(p)[1] = val;
-        reinterpret_cast<unsigned int*>(p)[2] = val;
-        reinterpret_cast<unsigned int*>(p)[3] = val;
+        unsigned int* block = reinterpret_cast<unsigned int*>(p);
+        block[0] = val;
+        block[1] = val;
+        block[2] = val;
+        block[3] = val;
         p += 16;
         count -= 16;
     }

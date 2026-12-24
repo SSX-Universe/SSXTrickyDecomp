@@ -89,6 +89,8 @@ public:
 // A menu: a list of items with one focused (SSX 3's names).
 class cMenu {
 public:
+    enum { kMaxItems = 64 }; // descriptive name
+
     cMenu();
     virtual ~cMenu();
     virtual tMIR input();
@@ -119,7 +121,7 @@ public:
     /* 0x008 */ int NumItems;
     /* 0x00C */ int FocusItem;
     /* 0x010 */ int TopItem;
-    /* 0x014 */ cMenuItem* Items[64];
+    /* 0x014 */ cMenuItem* Items[kMaxItems];
     /* 0x114 */ // vtable pointer
 };
 

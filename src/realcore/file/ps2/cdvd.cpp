@@ -92,7 +92,7 @@ void CDVD_scandir(int sector, int sectors)
             }
             break;
         }
-        if (record->Flags & 2) {
+        if (record->Flags & CDRECORD_DIRECTORY) {
             memcpy(name, record->Name, record->NameLength);
             name[record->NameLength] = '/';
             name[record->NameLength + 1] = 0;
@@ -335,7 +335,7 @@ int CDVD_recoverread(void)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_checkread);
 #ifdef SKIP_ASM
-// The synchronous task: does a read that failed (flags 2 and 4) again.
+// The synchronous task: does a read that failed again.
 int CDVD_checkread(void)
 {
     if ((gDiscState.Flags & (CDREAD_BUSY | CDREAD_FAILED)) == (CDREAD_BUSY | CDREAD_FAILED)) {
