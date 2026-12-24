@@ -15,6 +15,7 @@
 #endif
 #include "string.h"
 #include <stdio.h>
+#include "ui/menucolours.h"
 #ifdef SKIP_ASM
 #include "fe/fe3dmenu.h"
 #include "main/gamedata.h"
@@ -112,7 +113,7 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = id++;
-        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(COLOUR_YELLOW);
         widget->setDisabledFocusedColour(tARGB(0.7f, 0.953f, 0.729f, 0.106f));
         devices->addEntry(widget);
     }
@@ -138,13 +139,13 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         sprintf(text, "%d", i + 1);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
-        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(COLOUR_YELLOW);
         entry->setEntry(widget);
         widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = i + kMemCard_FirstFile;
-        widget->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(COLOUR_YELLOW);
         entry->setWidget(widget);
         files->addEntry(entry);
         if (mFileType != kMCFileType_Replay) {
@@ -193,14 +194,14 @@ void cFEStateMCOverlay::onCreateScreen()
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic1");
     icon->ID = kMemCard_FirstButton;
     icon->DrawLayer = 1;
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(COLOUR_WHITE);
     Dialog->addToEnd(icon);
     icon = new ("cFE3DIconText", MEMF_FROMTOP) cFE3DIconText(this, Dialog, cAppMan::TheAppMan->MenuFont);
     icon->setPosition(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     static_cast<cFE3DWSingleLineText*>(icon->Widget)->setAsciiString("ic2");
     icon->ID = kMemCard_SecondButton;
     icon->DrawLayer = 1;
-    icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    icon->setColour(COLOUR_WHITE);
     Dialog->addToEnd(icon);
 
     Message = new ("cFE3DWText", MEMF_FROMTOP)
@@ -805,12 +806,12 @@ void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int
     first->getSize(&firstSize);
     if (second->Visible) {
         first->setPosition(320.0f - (firstSize.Vector.X + 50.0f), boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
-        first->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        second->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        first->setColour(COLOUR_WHITE);
+        second->setColour(COLOUR_WHITE);
         second->getSize(&secondSize);
         second->setPosition(370.0f, boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     } else {
-        first->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        first->setColour(COLOUR_WHITE);
         first->setPosition(320.0f - firstSize.Vector.X * 0.5f, boxPosition.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
     }
     enableFileButtons(0);

@@ -22,6 +22,7 @@
 #include "realmem.h"
 #include "render/graphicsman.h"
 #include "stdio.h"
+#include "ui/menucolours.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -78,7 +79,7 @@ void cFE3DStateTitle::onCreateScreen()
     }
     HelpLine = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
     HelpLine->setUnicodeStringByID(kFE_TitleScreen);
-    HelpLine->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    HelpLine->setColour(COLOUR_WHITE);
     HelpLine->setTextScale(0.8f);
     HelpLine->setShadow(1);
     {
@@ -89,7 +90,7 @@ void cFE3DStateTitle::onCreateScreen()
     addWidgetToEnd(HelpLine);
     Copyright = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->MenuFont);
     Copyright->setUnicodeStringByID(kFECopyright);
-    Copyright->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Copyright->setColour(COLOUR_WHITE);
     Copyright->setTextScale(0.8f);
     Copyright->setShadow(1);
     {
@@ -274,23 +275,23 @@ void cFE3DStateDVDContent::onCreateScreen()
         icon->setSize(640.0f, 480.0f, 0.0f, 0.0f);
         icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
         icon->setTexture(kFEPicture_DVDBackground);
-        icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->setColour(COLOUR_WHITE);
         tARGB colour(0.0f, 1.0f, 1.0f, 1.0f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
-        colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        colour = COLOUR_WHITE;
         icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(colour), kFrontEndTweenFrames, kTweenRepeat_Loop);
         addWidgetToEnd(icon);
     }
     createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
     cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
-    entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    entry->Entry->setColour(COLOUR_WHITE);
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
     entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));
-    entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    entry->Entry->setColour(COLOUR_WHITE);
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
     entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Previous));
-    entry->Entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    entry->Entry->setColour(COLOUR_WHITE);
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
     enableButtons(kCommand_Select | kCommand_Previous);
     {
@@ -302,7 +303,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         cFE3DIcon* icon = new ("f3DVDssxlogo", 0) cFE3DIcon(this, 0);
         icon->DrawLayer = 3;
         icon->setTexture(kFEPicture_DVDLogo);
-        icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->setColour(COLOUR_WHITE);
         icon->setSize(145.0f, 85.0f, 0.0f, 0.0f);
         icon->setPosition(15.0f, 10.0f, 0.0f, 1.0f);
         addWidgetToEnd(icon);
@@ -311,7 +312,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     TitleShadow = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->TitleFont);
     static_cast<cFE3DWSingleLineText*>(Title->Entry)->setUnicodeStringByID(kFEDVDJukebox);
     static_cast<cFE3DWSingleLineText*>(Title->Entry)->setTextScale(kTitleTextScale);
-    Title->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Title->setColour(COLOUR_WHITE);
     static_cast<cFE3DWSingleLineText*>(Title->Entry)->setShadow(0);
     Title->EntryAlignment = kAlignTop | kAlignRight;
     static_cast<cFE3DWSingleLineText*>(TitleShadow->Entry)->setUnicodeStringByID(kFEDVDJukebox);
@@ -463,7 +464,7 @@ void cFE3DStateDVDContent::onCreateScreen()
         PlayingIcon = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
         PlayingIcon->setTexture(kFEPicture_DVDPlaying);
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
-        PlayingIcon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        PlayingIcon->setColour(COLOUR_WHITE);
         PlayingIcon->setActive(1);
         PlayingIcon->setPictureFlags(PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_CENTRED_Y);
         PlayingIcon->DrawLayer = 3;
@@ -598,7 +599,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
                 position.Vector.Y += 20.0f;
             }
             afterHeading = 1;
-            colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+            colour = COLOUR_WHITE;
             scale = 0.6f;
             shadow = true;
         } else {
@@ -610,7 +611,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
                 position.Vector.Y += 15.0f;
             }
             afterHeading = 0;
-            colour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+            colour = COLOUR_BLACK;
             scale = 0.7f;
             shadow = false;
         }
@@ -761,8 +762,8 @@ void cFE3DStateDVDContent::createJukebox()
     SongArtist->EntryAlignment = kAlignBottom | kAlignRight;
     SongTitle->WidgetAlignment = kAlignBottom | kAlignLeft;
     SongArtist->WidgetAlignment = kAlignBottom | kAlignLeft;
-    SongTitle->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    SongArtist->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    SongTitle->setColour(COLOUR_BLACK);
+    SongArtist->setColour(COLOUR_BLACK);
     static_cast<cFE3DWSingleLineText*>(SongTitle->Entry)->setShadow(0);
     static_cast<cFE3DWSingleLineText*>(SongTitle->Entry)->setTextScale(scale);
     static_cast<cFE3DWSingleLineText*>(SongArtist->Entry)->setShadow(0);
@@ -770,14 +771,14 @@ void cFE3DStateDVDContent::createJukebox()
     cFE3DWSingleLineText* text = new ("f3DVDPlayTitle", 0)
         cFE3DWSingleLineText(this, SongTitle, cAppMan::TheAppMan->MenuFont);
     text->setShadow(0);
-    text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    text->setColour(COLOUR_BLACK);
     text->setAsciiString("");
     text->setTextScale(scale);
     SongTitle->setWidget(text);
     text = new ("f3DVDPlayArtist", 0)
         cFE3DWSingleLineText(this, SongArtist, cAppMan::TheAppMan->MenuFont);
     text->setShadow(0);
-    text->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    text->setColour(COLOUR_BLACK);
     text->setAsciiString("");
     text->setTextScale(scale);
     SongArtist->setWidget(text);
@@ -1565,9 +1566,9 @@ void cFE3DStateNumPlayers::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
-        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(COLOUR_YELLOW);
+        item->setUnfocusedColour(COLOUR_WHITE);
+        item->setColour(COLOUR_WHITE);
         item->ID = i;
         menu->addEntry(item);
     }
@@ -1751,9 +1752,9 @@ void cFE3DStateEventSel::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[events[i]]);
-        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(COLOUR_YELLOW);
+        item->setUnfocusedColour(COLOUR_WHITE);
+        item->setColour(COLOUR_WHITE);
         item->ID = events[i];
         menu->addEntry(item);
     }
@@ -1902,9 +1903,9 @@ void cFE3DStateDifficultSel::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(ids[i]);
-        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(COLOUR_YELLOW);
+        item->setUnfocusedColour(COLOUR_WHITE);
+        item->setColour(COLOUR_WHITE);
         item->ID = i;
         menu->addEntry(item);
     }
@@ -2196,8 +2197,8 @@ void cFE3DStateUserName::onCreateScreen()
     item->setUnicodeStringByID(kFEUserName);
     menu->addEntry(item);
     Letters = new ("f3namEntry", 0) cFE3DWNameEntry(this, 0, 14);
-    Letters->setFocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    Letters->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    Letters->setFocusedColour(COLOUR_WHITE);
+    Letters->setUnfocusedColour(COLOUR_WHITE);
     Letters->selectChar('e');
     {
         t4Vector size;
@@ -2214,7 +2215,7 @@ void cFE3DStateUserName::onCreateScreen()
             getOverlayPicture(kFEPicture_LetterCursor)->Height * 1.1f, 0.0f, 0.0f);
         tARGB colour(0.88f, 0.1f, 0.1f, 0.1f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
-        colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        colour = COLOUR_WHITE;
         icon->setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(colour), 30, kTweenRepeat_BackAndForth);
         icon->setActive(1);
         icon->setTexture(kFEPicture_LetterCursor);
@@ -2227,7 +2228,7 @@ void cFE3DStateUserName::onCreateScreen()
         cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);
     NameText->setAsciiString(Name);
     NameText->setTextScale(0.7f);
-    NameText->setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    NameText->setColour(COLOUR_YELLOW);
     NameText->DrawLayer = 2;
     NameText->setShadow(0);
     NameText->setPosition(320.0f, 100.0f, 0.0f, 1.0f);

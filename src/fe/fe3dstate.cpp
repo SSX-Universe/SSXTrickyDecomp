@@ -22,6 +22,7 @@
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
+#include "ui/menucolours.h"
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -184,7 +185,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Buttons, cAppMan::TheAppMan->MenuFont);
                 entry->setRightIcon(kCommandIcons[i].Picture, kCommandIcons[i].TextID);
                 entry->ID = kCommandIcons[i].ID;
-                entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                entry->setColour(COLOUR_WHITE);
                 static_cast<cFE3DWSingleLineText*>(entry->Entry)->Shadow = 1;
                 Buttons->addEntry(entry);
                 commands &= ~kCommandIcons[i].ID;
@@ -221,7 +222,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     cFE3DIcon* icon;
     {
         cFE3DWSingleLineText* title = new ("f3wtxt", 0) cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
-        title->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title->setColour(COLOUR_WHITE);
         title->TextScale = 1.0f;
         title->setUnicodeStringByID(titleId);
         title->setPosition(20.0f, 20.0f, 0.0f, 1.0f);
@@ -275,7 +276,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     }
     BottomPanel = panel;
     HelpText = new ("f3hlptxt", 0) cFE3DWText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
-    HelpText->setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    HelpText->setColour(COLOUR_YELLOW);
     static_cast<cFE3DWText*>(HelpText)->setShadow(1);
     HelpText->setPosition(20.0f, 37.0f, 0.0f, 1.0f);
     HelpText->DrawLayer = 3;

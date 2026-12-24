@@ -7,6 +7,7 @@
 #include "fe/fe3dlistwidgets.h"
 #include "fe/fe3dstate.h"
 #include "main/gamedata.h"
+#include "ui/menucolours.h"
 
 // The options screen (RTTI name): a menu of five pages, each with a menu of its own.
 
@@ -292,9 +293,9 @@ inline void setItemLook(cFE3DWidget* item)
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->FilledPicture = kFEPicture_OptionBarFilled;
         bar->EmptyPicture = kFEPicture_OptionBarEmpty;
-        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->EmptyColour = COLOUR_WHITE;
+        bar->StartColour = COLOUR_WHITE;
+        bar->EndColour = COLOUR_WHITE;
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->setSound(kMenuSound_Circle, kFESound_None);
@@ -309,9 +310,9 @@ inline void setLeftItemLook(cFE3DWidget* item)
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->FilledPicture = kFEPicture_OptionBarFilled;
         bar->EmptyPicture = kFEPicture_OptionBarEmpty;
-        bar->EmptyColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->EmptyColour = COLOUR_WHITE;
+        bar->StartColour = COLOUR_WHITE;
+        bar->EndColour = COLOUR_WHITE;
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Alignment = kAlignLeft;

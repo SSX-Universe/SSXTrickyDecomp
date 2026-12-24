@@ -23,6 +23,7 @@
 #include "render/graphicsman.h"
 #include <string.h>
 #include "render/ps2screentint.h"
+#include "ui/menucolours.h"
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.
@@ -155,7 +156,7 @@ void cFE3DWEntry::setLeftIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->setColour(COLOUR_WHITE);
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Widget);
     Spacing = 5.0f;
     line->setUnicodeStringByID(text);
@@ -185,7 +186,7 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->setColour(COLOUR_WHITE);
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Entry);
     line->setUnicodeStringByID(text);
     line->TextScale = 0.7f;

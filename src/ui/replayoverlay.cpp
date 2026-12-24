@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/textids.h"
+#include "ui/menucolours.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "ai/motionstates.h"
@@ -659,7 +660,7 @@ void cReplayControlOverlay::renderBack()
                 drawPicture(PICTURE_PLAIN, PanelLeft, PanelTop, 0, PanelWidth, 480.0f - PanelTop);
                 drawPicture(PICTURE_PLAIN, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f,
                     height - bottomEdge - topEdge);
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(COLOUR_WHITE);
             }
             graphics->SetDrawLayer(0xC);
             drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, PICTURE_UPSIDE_DOWN, scale, 1.0f);

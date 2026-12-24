@@ -26,6 +26,7 @@
 #include "fe/fe3dwlist.h"
 #include "render/pictureman.h"
 #include "main/gamedata.h"
+#include "ui/menucolours.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -413,9 +414,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
         itemType* item = newItem;                                                                                    \
         setLook(item);                                                                                               \
         entry->EntryAlignment = kAlignTop | kAlignRight;                                                             \
-        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                    \
-        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                \
-        entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                             \
+        entry->setUnfocusedColour(COLOUR_WHITE);                                                                     \
+        entry->setFocusedColour(COLOUR_YELLOW);                                                                      \
+        entry->setColour(COLOUR_WHITE);                                                                              \
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(textId);                              \
         entry->ID = optionId;                                                                                        \
         entry->setWidget(item);                                                                                      \
@@ -437,9 +438,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createSoundPage__17cFE3DStateOptions);
     {                                                                                                                \
         cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->MenuFont);      \
         static_cast<cFE3DWSingleLineText*>(done->Entry)->setUnicodeStringByID(kFEOptionsDone);                       \
-        done->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                     \
-        done->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                 \
-        done->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                              \
+        done->setUnfocusedColour(COLOUR_WHITE);                                                                      \
+        done->setFocusedColour(COLOUR_YELLOW);                                                                       \
+        done->setColour(COLOUR_WHITE);                                                                               \
         done->EntryAlignment = kAlignTop | kAlignRight;                                                              \
         done->ID = kOptionDone;                                                                                      \
         menu->addEntry(done);                                                                                        \
@@ -533,9 +534,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
         list->setSound(kMenuSound_Select, kFESound_None);                                                            \
         list->Alignment = kAlignLeft;                                                                                \
         entry->EntryAlignment = kAlignTop | kAlignRight;                                                             \
-        entry->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                    \
-        entry->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                \
-        entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                             \
+        entry->setUnfocusedColour(COLOUR_WHITE);                                                                     \
+        entry->setFocusedColour(COLOUR_YELLOW);                                                                      \
+        entry->setColour(COLOUR_WHITE);                                                                              \
         static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(textId);                              \
         entry->ID = optionId;                                                                                        \
         entry->setWidget(list);                                                                                      \
@@ -685,9 +686,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createMemoryCardPage__17cFE3DStateOptions);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->MenuFont);                     \
     item->ID = optionId;                                                                                             \
     item->setUnicodeStringByID(textId);                                                                              \
-    item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                         \
-    item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));                                                     \
-    item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));                                                                  \
+    item->setUnfocusedColour(COLOUR_WHITE);                                                                          \
+    item->setFocusedColour(COLOUR_YELLOW);                                                                           \
+    item->setColour(COLOUR_WHITE);                                                                                   \
     menu->addEntry(item)
 
 // Does not match yet, see doc/problematic_functions.md
@@ -713,8 +714,8 @@ void cFE3DStateOptions::createCreditsPage()
         cFE3DScrollingText(this, menu, cAppMan::TheAppMan->MenuFont);
     text->setFirstString(kCreditsLineFirst);
     text->setLastString(kCreditsLineLast);
-    text->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    text->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    text->setFocusedColour(COLOUR_YELLOW);
+    text->setUnfocusedColour(COLOUR_WHITE);
     text->setSize(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
     menu->addEntry(text);
     menu->format();
@@ -764,9 +765,9 @@ void cFE3DStateOptions::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
         item->setUnicodeStringByID(Pages[i].TitleID);
-        item->setFocusedColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        item->setUnfocusedColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        item->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(COLOUR_YELLOW);
+        item->setUnfocusedColour(COLOUR_WHITE);
+        item->setColour(COLOUR_WHITE);
         item->ID = i;
         menu->addEntry(item);
 

@@ -39,6 +39,7 @@
 #include "realmem.h"
 #include "render/2drender.h"
 #include "ui/overlayrecord.h"
+#include "ui/menucolours.h"
 
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
@@ -1039,7 +1040,7 @@ void cBackdropOverlay::drawAnger(float x, float y, float anger, float limit)
         gShapeRenderer.setColour(tARGB(1.0f, 0.1f, 1.0f, 0.1f));
         MenuFont->textShadowed(0.9f, x, y, appText(kAggression_Level2_c));
     } else if (anger <= 60.0f) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         MenuFont->textShadowed(0.9f, x, y, appText(kOvAggressionNeutral));
     } else if (anger <= 80.0f) {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
@@ -1063,7 +1064,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
     tARGB less(1.0f, 0.1f, 0.7f, 0.1f);
     int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer();
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
-    gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    gShapeRenderer.setColour(COLOUR_BLACK);
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
     gShapeRenderer.drawRect(x, y, 70.0f, 13.0f);
     gShapeRenderer.setColour(base);
@@ -1082,7 +1083,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
     }
     gShapeRenderer.drawRect(x + width, y, difference * 70.0f / 100.0f, 13.0f);
     if (gGameData.countPlayers() == 1) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         char text[16];
         if (difference > 0.0f) {
             sprintf(text, "+%2.f", difference);
@@ -1094,7 +1095,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
         libc__strcat(text, " =");
         MenuFont->textRight(0.65f, x + 70.0f + 80.0f, y, text);
     }
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     char text[16];
     sprintf(text, "%2.f", to);
     libc__strcat(text, "%%");
@@ -1107,7 +1108,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
         gShapeRenderer.setColour(tARGB(1.0f, 0.1f, 1.0f, 0.1f));
         MenuFont->textCentred(0.65f, x + 35.0f, y - 13.0f, appText(kAggression_Level2_c));
     } else if (to <= 60.0f) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         MenuFont->textCentred(0.65f, x + 35.0f, y - 13.0f, appText(kOvAggressionNeutral));
     } else if (to <= 80.0f) {
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
@@ -1118,10 +1119,10 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
     }
     if (gGameData.countPlayers() == 1) {
         if (difference < 0.0f) {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+            gShapeRenderer.setColour(COLOUR_GREEN);
             drawPicture(PICTURE_ARROW_LEFT, x - 20.0f - time, y, 0, 0.6f, 0.6f);
         } else if (difference > 0.0f) {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+            gShapeRenderer.setColour(COLOUR_RED);
             drawPicture(PICTURE_ARROW_RIGHT, x + 70.0f + 6.0f + time, y, 0, 0.6f, 0.6f);
         }
     }
@@ -1146,14 +1147,14 @@ void cBackdropOverlay::drawTitle(const unsigned short* text, int layer, float y)
     graphics->SetDepthMask(0);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     graphics->SetDrawLayer(layer);
     float width = TitleFont->textExtent(text, 0, scale) + inset + 10.0f;
     drawPicture(PICTURE_TITLE_LEFT, TitleX - shift, TitleY + y, 0, scaleX, scaleY);
     float edge = getOverlayPicture(PICTURE_TITLE_LEFT)->Width * scaleX;
     drawPicture(PICTURE_TITLE_MIDDLE, TitleX - shift + edge, TitleY + y, 0, width, scaleY);
     drawPicture(PICTURE_TITLE_RIGHT, TitleX - shift + edge + width, TitleY + y, 0, scaleX, scaleY);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     graphics->SetDrawLayer(layer + 2);
     TitleFont->textShadowed(scale, TitleX + edge - shift + inset, TitleY + y + 7.0f, text);
 }
@@ -1197,7 +1198,7 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
     float innerHeight = corner - edgeY - insetY;
     gShapeRenderer.drawRect(innerX, PanelY + top + insetY, innerWidth, innerHeight);
     gShapeRenderer.drawRect(innerX, PanelY + bottom + edgeY, innerWidth, innerHeight);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     graphics->SetDrawLayer(layer + 1);
     drawPicture(PICTURE_PANEL_CORNER, left, PanelY + top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
     drawPicture(PICTURE_PANEL_CORNER, middle, PanelY + top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
@@ -1354,13 +1355,13 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
     if (title) {
         float titleX = left + width * 0.5f;
         titleX -= MenuFont->textExtent(title, 0, 1.2f) * 0.5f;
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         MenuFont->textShadowed(1.2f, titleX, top, title);
         top += MenuFont->MaxCharHeight * 1.2f + 9.0f;
     }
     if (picture >= 0) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         float pictureY;
         if (selected >= 0) {
@@ -1372,7 +1373,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
     }
     for (int i = 0; i < count; i++) {
         if (i == selected) {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
             float height = MenuFont->MaxCharHeight * scale;
             float offset = (height * gSelectedTextScale - height) * 0.5f;
             if (!flags[i]) {
@@ -1381,7 +1382,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
             gShapeRenderer.scaleAlpha(TextAlpha);
             MenuFont->textShadowed(scale * gSelectedTextScale, left, top - offset, texts[i]);
         } else {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             if (!flags[i]) {
                 gShapeRenderer.setColour(tARGB(1.0f, 0.4f, 0.4f, 0.4f));
             }
@@ -1480,7 +1481,7 @@ void cResultsOverlay::drawColumnDivider()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(5);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     if (gGameData.Roster.Mode == kGameModePracticeShowoff) {
@@ -1513,7 +1514,7 @@ void cResultsOverlay::renderFront()
 {
     float top = (480.0f - PanelHeight) * 0.5f + getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(7);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     float titleScale = 1.0f;
     if (SmallTitle) {
@@ -1535,7 +1536,7 @@ void cResultsOverlay::renderFront()
                 x = (gResultsColumnPositions[i + 1] + gResultsColumnPositions[i] -
                      TitleFont->textExtent(gResultsHeadings[i], 0, 0.7f)) * 0.5f;
             }
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
             gShapeRenderer.scaleAlpha(TextAlpha);
             float shift = 0.0f;
             float scale;
@@ -1555,7 +1556,7 @@ void cResultsOverlay::renderFront()
     for (int row = 0; row < NumRows; row++) {
         for (int column = 0; column < NumColumns; column++) {
             bool plain = false;
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             gShapeRenderer.scaleAlpha(TextAlpha);
             if (gResultsRowColours[row] != kResultsColourNone || gResultsColumnColours[column] != kResultsColourNone) {
                 tResultsColour colour = gResultsColumnColours[column];
@@ -1564,7 +1565,7 @@ void cResultsOverlay::renderFront()
                 }
                 switch (colour) {
                 case kResultsColourYellow:
-                    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+                    gShapeRenderer.setColour(COLOUR_YELLOW);
                     gShapeRenderer.scaleAlpha(TextAlpha);
                     break;
                 case kResultsColourOrange:
@@ -1573,7 +1574,7 @@ void cResultsOverlay::renderFront()
                     break;
                 case kResultsColourWhite:
                     plain = true;
-                    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                    gShapeRenderer.setColour(COLOUR_WHITE);
                     gShapeRenderer.scaleAlpha(TextAlpha);
                     break;
                 }
@@ -1910,16 +1911,16 @@ void cPauseMenuOverlay::drawMainPage()
         int rider = gGameData.getRiderId(id);
         drawMenu(233.0f, top + 95.0f, 8, 0, 0.92f, texts, page->NumLines, page->SelectedLine, -1, 1, 0, enabled);
         drawTitle(page->Title, 0x10, top + -8.0f);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
         unsigned short title[16];
         formatText(title, appText(kPauseTrickChapter), level + 1);
         TitleFont->textCentred(0.9f, 320.0f, 242.0f, title);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         unsigned short number[32];
         formatText(number, appText(kTT_whichtrick), TrickBookPage + 1);
         TitleFont->textCentred(0.76f, 550.0f, 245.0f, number);
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         char name[0x100];
         gGenTrickName(name, &getTrickDef(rider, TrickBookPage)->Name);
         if (static_cast<unsigned int>(libc__strlen(name)) < 50) {
@@ -1930,7 +1931,7 @@ void cPauseMenuOverlay::drawMainPage()
         cPlayer* player = cAppMan::TheAppMan->Game->AI->getPlayerByPad(id);
         TrickInfo.setTrick(player->Input, rider, TrickBookPage);
         TrickInfo.draw(player->Input, 320.0f, 303.0f);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         if (getFirstOfPage(level) < TrickBookPage) {
             drawPicture(PICTURE_ARROW_LEFT, 30.0f, 282.0f, 0, 1.0f, 1.0f);
         }
@@ -2099,7 +2100,7 @@ INCLUDE_ASM("ui/overlayman", drawOptionsPage__17cPauseMenuOverlay);
 void cPauseMenuOverlay::drawOptionsPage()
 {
     tPauseMenuPage* page = &Pages[kPausePage_Options];
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     // The column of the values.
     float x = 305.0f;
@@ -2117,14 +2118,14 @@ void cPauseMenuOverlay::drawOptionsPage()
         tPauseMenuEntry* entry = &page->Entries[i];
         float width = 135.0f;
         if (i == page->SelectedLine) {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
         } else {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
         }
         gShapeRenderer.scaleAlpha(TextAlpha);
         MenuFont->textRight(0.8f, 264.0f, y, entry->Text);
         MenuFont->textRight(0.8f, 270.0f, y, ":");
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         switch (entry->Id) {
         case PAUSE_HUD_DETAIL:
@@ -2159,7 +2160,7 @@ void cPauseMenuOverlay::drawOptionsPage()
         // a bar for a value that isn't one of several texts
         if (!entry->IsChoice) {
             float filled = static_cast<float>(entry->Value) / entry->NumValues;
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             graphics->SetDrawLayer(0x10);
             drawPicture(PICTURE_BAR_EMPTY, x, y + inset, 0, 135.0f / barWidth, 0.55f);
             graphics->SetDrawLayer(0x11);
@@ -2168,7 +2169,7 @@ void cPauseMenuOverlay::drawOptionsPage()
         }
         // the arrows on both sides of the selected line's value
         if (i == page->SelectedLine) {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
             gShapeRenderer.scaleAlpha(TextAlpha);
             drawPicture(PICTURE_ARROW_LEFT, 282.0f, y + 1.0f, 0, 0.8f, 0.8f);
             drawPicture(PICTURE_ARROW_RIGHT, width + 305.0f + 5.0f, y + 1.0f, 0, 0.8f, 0.8f);
@@ -2584,7 +2585,7 @@ void cPopFinishOverlay::renderBack()
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetDrawLayer(0xD);
     if (Entries[view].ShowsPlace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         if (Entries[view].MedalPicture != -1) {
             float y = 217.0f;
@@ -2609,7 +2610,7 @@ void cPopFinishOverlay::renderFront()
     }
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModePracticeTimedRace && Entries[view].ShowsTime) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         if (Entries[view].Alpha != 0.0f) {
             cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(7);
@@ -2619,7 +2620,7 @@ void cPopFinishOverlay::renderFront()
             reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(view)->Boarder)->getRaceTime();
         unsigned short score[24];
         formatSignedTime(times[view], score);
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         TitleFont->textRight(1.05f, 305.0f, 220.0f, score);
         gGameData.getRecords(kRecordList_TimedRace, roster->Course);
@@ -2627,20 +2628,20 @@ void cPopFinishOverlay::renderFront()
         unsigned short text[24];
         formatSignedTime(difference, text);
         if (difference >= 0) {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+            gShapeRenderer.setColour(COLOUR_RED);
             unsigned short plus[24];
             usprintf(plus, "+%s", text);
             gShapeRenderer.scaleAlpha(Entries[view].Alpha);
             TitleFont->textShadowed(0.90000004f, 335.0f, 223.0f, plus);
         } else {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+            gShapeRenderer.setColour(COLOUR_GREEN);
             gShapeRenderer.scaleAlpha(Entries[view].Alpha);
             TitleFont->textShadowed(0.90000004f, 335.0f, 223.0f, text);
         }
         return;
     }
     if (!Entries[view].ShowsPlace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getCurrentView()->Boarder);
         if (boarder->FinishTime <= 0) {
@@ -2650,7 +2651,7 @@ void cPopFinishOverlay::renderFront()
         }
     } else if (Entries[view].Place[0]) {
         unsigned short text[24];
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         int suffix;
         switch (Entries[view].Place[0]) {
@@ -2675,7 +2676,7 @@ void cPopFinishOverlay::renderFront()
         TitleFont->textShadowed(scale, 175.0f, 225.0f, text);
     }
     if (Entries[view].ResultText[0]) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         TitleFont->textCentred(1.0f, 320.0f, 185.0f, Entries[view].ResultText);
     }
@@ -3329,7 +3330,7 @@ void cRaceResultsOverlay::renderBack()
             drawColumnDivider();
             if (NumWinners) {
                 graphics->SetDrawLayer(7);
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(COLOUR_WHITE);
                 if (BlinkOn) {
                     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
                 } else {
@@ -3343,7 +3344,7 @@ void cRaceResultsOverlay::renderBack()
         }
         if (Medal != 3) {
             graphics->SetDrawLayer(7);
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             if (BlinkOn) {
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             } else {
@@ -3356,7 +3357,7 @@ void cRaceResultsOverlay::renderBack()
         float y = 130.0f;
         for (int i = 0; i < 3; i++) {
             if (Medal == i) {
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(COLOUR_WHITE);
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
                 if (BlinkOn) {
                     gShapeRenderer.scaleAlpha(0.7f);
@@ -3398,7 +3399,7 @@ void cRaceResultsOverlay::drawBestTrick(tResultsRider* rider, float x, float y, 
         titleLeft = left;
     }
     float top = y + TitleFont->MaxCharHeight * 0.66f + 6.0f;
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
     if (IsShowoff && gGameData.Roster.Count == 1) {
         TitleFont->textShadowed(0.66f, titleLeft - 25.0f, y, title);
@@ -3427,7 +3428,7 @@ void cRaceResultsOverlay::renderFront()
     cResultsOverlay::renderFront();
     tRaceResults* results = gGameData.getResults();
     tRaceRoster* roster = gGameData.getRoster();
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
     if (IsShowoff) {
         if (roster->Count == 1) {
@@ -3441,7 +3442,7 @@ void cRaceResultsOverlay::renderFront()
         }
     }
     if (roster->Mode == kGameModePracticeFreeride) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
         if (roster->Count == 1) {
             TitleFont->textShadowed(0.7f, 192.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
@@ -3451,7 +3452,7 @@ void cRaceResultsOverlay::renderFront()
         }
     }
     if (roster->Mode == kGameModeCircuitRace || roster->Mode == kGameModePracticeRace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
         if (gGameData.countPlayers() == 2) {
             TitleFont->textShadowed(0.65f, gResultsColumnPositions[2] + 35.0f, gResultsRowPositions[0] - 45.0f,
@@ -3476,17 +3477,17 @@ void cRaceResultsOverlay::renderFront()
                     drawChangeBar(gResultsColumnPositions[3], gResultsRowPositions[i] + 3.0f,
                         results->Records[entry].AngerBefore[1], results->Records[entry].AngerAfter[1], time);
                 }
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(COLOUR_WHITE);
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             } else {
-                gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+                gShapeRenderer.setColour(COLOUR_YELLOW);
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             }
         }
     }
     if (roster->Mode == kGameModePracticeTimedRace) {
         int i = 0;
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
         TitleFont->textShadowed(0.76f, 40.0f, 175.0f, appText(kOvTitleName));
         TitleFont->textShadowed(0.76f, 200.0f, 175.0f, appText(kOvTitleWith));
@@ -3494,7 +3495,7 @@ void cRaceResultsOverlay::renderFront()
         TitleFont->textShadowed(0.76f, 430.0f, 175.0f, appText(kOvTitleDifference));
         int differences[2] = { -1, -1 };
         for (; i < gGameData.countPlayers(); i++) {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             float y = i * 25.0f + 200.0f;
             int entry = gGameData.Results.Order[i];
@@ -3506,9 +3507,9 @@ void cRaceResultsOverlay::renderFront()
             MenuFont->textShadowed(0.92f, 320.0f, y, text);
             differences[i] = time - gGameData.Roster.TimeToBeat;
             if (differences[i] < 0) {
-                gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+                gShapeRenderer.setColour(COLOUR_GREEN);
             } else {
-                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+                gShapeRenderer.setColour(COLOUR_RED);
             }
             gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
             unsigned short difference[16];
@@ -3519,7 +3520,7 @@ void cRaceResultsOverlay::renderFront()
         message.setFont(MenuFont);
         message.init();
         message.setScale(0.8f, 0.8f);
-        message.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+        message.TextColour = COLOUR_YELLOW;
         message.AlphaScale = cBackdropOverlay::TextAlpha;
         message.setRect(115.0f, 300.0f, 340.0f, 60.0f);
         if (differences[0] < 0 || (gGameData.countPlayers() == 2 && differences[1] < 0)) {
@@ -3536,7 +3537,7 @@ void cRaceResultsOverlay::renderFront()
         cTextBlock message;
         message.setFont(MenuFont);
         message.init();
-        message.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+        message.TextColour = COLOUR_YELLOW;
         message.AlphaScale = cBackdropOverlay::TextAlpha;
         message.setScale(0.8f, 0.8f);
         if (ShowsMedalList || IsShowoff) {
@@ -3971,13 +3972,13 @@ void cNextRaceOverlay::renderBack()
     cBackdropOverlay::PanelAlpha = 0.8f;
     if (mode == kGameModeCircuitShowoff || mode == kGameModePracticeShowoff) {
         drawHeader(460.0f);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(TextAlpha);
         drawPicture(PICTURE_MULTIPLIER, LegendX, 150.0f, 0, 2.0f, 2.0f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
         gShapeRenderer.scaleAlpha(TextAlpha);
         drawPicture(PICTURE_MULTIPLIER, LegendX, 215.0f, 0, 2.0f, 2.0f);
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(COLOUR_RED);
         gShapeRenderer.scaleAlpha(TextAlpha);
         drawPicture(PICTURE_MULTIPLIER, LegendX, 280.0f, 0, 2.0f, 2.0f);
     } else if (mode == kGameModePracticeTimedRace) {
@@ -4003,7 +4004,7 @@ void cNextRaceOverlay::renderBack()
         }
     }
     if (ShowsMedals) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         float y = 189.0f;
         for (int i = 0; i < 3; i++) {
@@ -4023,7 +4024,7 @@ void cNextRaceOverlay::renderFront()
     float top = (480.0f - PanelHeight) * 0.5f + getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
     int mode = roster->Mode;
     if (mode == kGameModePracticeTimedRace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.Colour.A = TextAlpha;
         TitleFont->textShadowed(0.8f, 117.0f, top + 90.0f,
             reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(0))));
@@ -4035,7 +4036,7 @@ void cNextRaceOverlay::renderFront()
             TitleFont->textShadowed(0.85f, 330.0f, top + 120.0f,
                 (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(1)))->Name);
         }
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.Colour.A = TextAlpha;
         if (cAppMan::TheAppMan->Language == kLanguageGerman) {
             TitleFont->textShadowed(0.75f, 47.0f, top + 170.0f, appText(kOvTimeToBeatColon));
@@ -4044,7 +4045,7 @@ void cNextRaceOverlay::renderFront()
         }
         TitleFont->textShadowed(0.75f, 345.0f, top + 170.0f, appText(kOvByColon));
         TitleFont->textShadowed(0.75f, 480.0f, top + 170.0f, appText(kOvWithColon));
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.Colour.A = TextAlpha;
         MenuFont->textShadowed(0.92f, 117.0f, top + 200.0f, TimeToBeat);
         MenuFont->textShadowed(0.92f, 345.0f, top + 200.0f, RecordPlayer);
@@ -4054,7 +4055,7 @@ void cNextRaceOverlay::renderFront()
         SmallTitle = 1;
     }
     if (mode == kGameModeCircuitRace || mode == kGameModePracticeRace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(TextAlpha);
         TitleFont->textShadowed(0.76f, gResultsColumnPositions[0], gResultsRowPositions[0] - 48.0f,
             appText(kOVTitleRiders));
@@ -4076,7 +4077,7 @@ void cNextRaceOverlay::renderFront()
     }
     cResultsOverlay::renderFront();
     if (PointsToBeat[0] && mode != kGameModePracticeTimedRace) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(TextAlpha);
         TitleFont->textShadowed(0.7f, 116.0f, 118.0f, PointsToBeat);
     }
@@ -4084,7 +4085,7 @@ void cNextRaceOverlay::renderFront()
     text.setFont(MenuFont);
     text.init();
     text.setScale(0.88f, 0.88f);
-    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = COLOUR_YELLOW;
     text.AlphaScale = TextAlpha;
     if (mode == kGameModeCircuitShowoff || mode == kGameModePracticeShowoff) {
         text.setRect(116.0f, 346.0f, 380.0f, 100.0f);
@@ -4101,7 +4102,7 @@ void cNextRaceOverlay::renderFront()
         const unsigned short* line0 = appText(kShowoffLegendMult2);
         const unsigned short* line1 = appText(kShowoffLegendMult3);
         const unsigned short* line2 = appText(kShowoffLegendMult5);
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         float x = LegendX + 60.0f;
         if (cAppMan::TheAppMan->Language == kLanguageGerman) {
@@ -4112,7 +4113,7 @@ void cNextRaceOverlay::renderFront()
         MenuFont->textShadowed(scale, x, 300.0f, line2);
     }
     if (ShowsMedals) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         float y = 194.0f;
         for (int i = 0; i < 3; i++) {
@@ -4344,13 +4345,13 @@ void cUnlockedOverlay::renderBack()
             if (Timeline.Step == i + 1) {
                 if (LinePictures[i] > 0) {
                     last = false;
-                    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                    gShapeRenderer.setColour(COLOUR_WHITE);
                     drawPicture(LinePictures[i], 44.0f, 160.0f, 0, 1.0f, 1.0f);
                 }
             }
         }
         if (Timeline.Step && last && LinePictures[i - 1] > 0) {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             drawPicture(LinePictures[i - 1], 44.0f, 160.0f, 0, 1.0f, 1.0f);
         }
     }
@@ -4362,7 +4363,7 @@ INCLUDE_ASM("ui/overlayman", renderFront__16cUnlockedOverlay);
 void cUnlockedOverlay::renderFront()
 {
     float y = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 5.0f;
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.scaleAlpha(TextAlpha);
     for (int i = 0; i < 4; i++) {
         if (PlayerNames[i]) {
@@ -4378,7 +4379,7 @@ void cUnlockedOverlay::renderFront()
     cTextPrinter typed;
     typed.setFont(MenuFont);
     typed.setSound(1);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     for (int row = 0; row < NumRows; row++) {
         if (gResultsText[0][row]) {
             typed.drawTyped(TEXT_LEFT, 0.85f, gResultsColumnPositions[0], gResultsRowPositions[row],
@@ -4389,7 +4390,7 @@ void cUnlockedOverlay::renderFront()
         cTextBlock text;
         text.setFont(MenuFont);
         text.init();
-        text.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        text.TextColour = COLOUR_WHITE;
         text.setScale(0.85f, 0.85f);
         text.setRect(65.0f, 330.0f, 450.0f, 100.0f);
         if (CircuitRacesDone) {
@@ -4528,7 +4529,7 @@ void cHiScoreRecordOverlay::renderBack()
     text[0] = gNameEntryCharacters[CursorRow][CursorColumn];
     text[1] = 0;
     MenuFont->textExtent(text, 0, 1.0f); // the original doesn't use the width
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     if (BlinkOn) {
         gShapeRenderer.scaleAlpha(TextAlpha * 0.5f);
     } else {
@@ -4538,7 +4539,7 @@ void cHiScoreRecordOverlay::renderBack()
                 kNameEntryTop + CursorRow * kNameEntryCellHeight - 1.0f, PICTURE_CENTRED_X, 1.12f, 1.1f);
     if (mode == kGameModePracticeTimedRace) {
         graphics->SetTexture(-1, 0);
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(0.3f);
         gShapeRenderer.drawRect(213.0f, 287.0f, 200.0f, 25.0f);
     } else {
@@ -4567,7 +4568,7 @@ void cHiScoreRecordOverlay::renderFront()
     cResultsOverlay::renderFront();
     char text[2];
     memset(text, 0, sizeof(text));
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     float y = kNameEntryTop;
     for (int row = 0; row < NAME_ENTRY_ROWS; row++) {
@@ -4597,7 +4598,7 @@ void cHiScoreRecordOverlay::renderFront()
         cTextBlock title;
         title.setFont(TitleFont);
         title.init();
-        title.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+        title.TextColour = COLOUR_YELLOW;
         title.setShadow(1);
         title.setAlign(1);
         title.AlphaScale = TextAlpha;
@@ -4613,7 +4614,7 @@ void cHiScoreRecordOverlay::renderFront()
         TitleFont->textRight(0.65f, 300.0f, 190.0f, appText(kHiScoreYourTime));
         TitleFont->textRight(0.65f, 300.0f, 210.0f, appText(kHiScoreOldTime));
         TitleFont->textRight(0.65f, 300.0f, 230.0f, appText(kHiScoreDifference));
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.Colour.A = TextAlpha;
         unsigned short time[24];
         formatRaceTime(records->Entries[0].Value, time);
@@ -4623,25 +4624,25 @@ void cHiScoreRecordOverlay::renderFront()
         MenuFont->textRight(0.9f, 400.0f, 210.0f, best);
         unsigned short difference[24];
         formatSignedTime(records->Entries[0].Value - roster->TimeToBeat, difference);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+        gShapeRenderer.setColour(COLOUR_GREEN);
         gShapeRenderer.Colour.A = TextAlpha;
         MenuFont->textRight(0.9f, 400.0f, 230.0f, difference);
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.Colour.A = TextAlpha;
         TitleFont->textCentred(0.7f, 320.0f, 260.0f, appText(kHSNameEntryMessageLine2));
         if (Name[0]) {
             cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
             gShapeRenderer.scaleAlpha(TextAlpha);
             MenuFont->textCentred(1.0f, 320.0f, 290.0f, Name);
         }
     } else if (Name[0]) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(TextAlpha);
         MenuFont->textShadowed(0.85f, gResultsColumnPositions[1], NameY, Name);
     }
     if (cAppMan::TheAppMan->Game->AI->IsLoading == 0) {
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(TextAlpha);
         const unsigned short* prompt = appText(kHSButtonSelect);
         if (CursorRow == NAME_ENTRY_ROWS - 1 && CursorColumn == NAME_ENTRY_COLUMNS - 1) {
@@ -4655,7 +4656,7 @@ void cHiScoreRecordOverlay::renderFront()
         }
         drawMenu(600.0f, promptY, 3, 0, 0.73f, &prompt, 1, -1, PICTURE_X, 1, 0, &enabled);
     }
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.scaleAlpha(TextAlpha);
     if (mode != kGameModePracticeTimedRace) {
         TitleFont->textCentred(0.7f, 320.0f, 256.0f, appText(kHSNameEntryMessageLine1));
@@ -5175,7 +5176,7 @@ void cSaveOverlay::drawDeviceSelect()
         }
         GetDeviceDisplayString(i, name, 0x100);
         if (mDevices[i].bPluggedIn && mDevices[i].bValid) {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
         } else {
             gShapeRenderer.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         }
@@ -5438,31 +5439,31 @@ void cPointDistributionOverlay::renderFront()
         drawBackdrop(300.0f, 12);
         cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0xF);
         int level = gGameData.getRankTextId(gGameData.getSlotId(0));
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         MenuFont->textCentred(0.9f, 320.0f, 165.0f, appText(kRiderRank_congrats));
         MenuFont->textCentred(0.9f, 320.0f, 200.0f, appText(kRiderRank_gonefrom));
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         MenuFont->textCentred(1.2f, 320.0f, 230.0f, appText(level + 1));
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         MenuFont->textCentred(0.9f, 320.0f, 265.0f, appText(kRiderRank_goneto));
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         MenuFont->textCentred(1.2f, 320.0f, 295.0f, appText(level));
-        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(COLOUR_WHITE);
         MenuFont->textRight(0.87f, 600.0f, 323.0f, appText(kOVLoading));
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     drawBackdrop(460.0f, 12);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     TitleFont->textShadowed(0.77f, 115.0f, 48.0f, appText(kPDistTitle));
     graphics->SetDrawLayer(0xF);
     cFE3DProgressBar bar(0, 0);
     bar.setEmptyPicture(0x44);
     bar.setFilledPicture(0x42);
     bar.setEndPicture(0x43);
-    bar.setStartColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    bar.setEndColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    bar.setLimitColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+    bar.setStartColour(COLOUR_WHITE);
+    bar.setEndColour(COLOUR_WHITE);
+    bar.setLimitColour(COLOUR_RED);
     float height = 10.0f;
     int points = gGameData.getPoints(gGameData.getSlotId(0));
     static int firstPoints = points;
@@ -5473,7 +5474,7 @@ void cPointDistributionOverlay::renderFront()
     bar.setValue(points);
     bar.setPosition(335.0f, 244.0f, 0.0f, 1.0f);
     bar.renderText();
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     MenuFont->textRight(0.88f, 328.0f, 240.0f, appText(kPDistPointsLeft));
     tRiderStat stats[4];
     gGameData.getStats(gGameData.getSlotId(0), stats);
@@ -5481,11 +5482,11 @@ void cPointDistributionOverlay::renderFront()
     for (int i = 0; i < 4; i++) {
         const unsigned short* title = appText(gStatTitleIds[i]);
         if (SelectedStat == i) {
-            gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            gShapeRenderer.setColour(COLOUR_YELLOW);
             drawPicture(PICTURE_ARROW_LEFT, 182.0f, y - 3.0f, 0, 0.68f, 0.68f);
             drawPicture(PICTURE_ARROW_RIGHT, 455.0f, y - 3.0f, 0, 0.68f, 0.68f);
         } else {
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
         }
         MenuFont->textRight(0.88f, 177.0f, y - 5.0f, title);
         bar.setWidth(stats[i].Total * 5.0f);
@@ -5506,12 +5507,12 @@ void cPointDistributionOverlay::renderFront()
     libc__strcpy_newlib_(name, rider->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
     TitleFont->textCentred(1.3f, 320.0f, 113.0f, name);
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     TitleFont->textCentred(0.88f, 320.0f, 75.0f, appText(kOVPointsCongratulations));
     cTextBlock help;
     help.setFont(MenuFont);
     help.init();
-    help.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    help.TextColour = COLOUR_WHITE;
     help.setShadow(1);
     help.AlphaScale = TextAlpha;
     help.setScale(0.9f, 0.9f);
@@ -5528,7 +5529,7 @@ void cPointDistributionOverlay::renderFront()
         cTextBlock left;
         left.setFont(MenuFont);
         left.init();
-        left.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        left.TextColour = COLOUR_WHITE;
         left.AlphaScale = TextAlpha;
         left.setScale(0.8f, 0.8f);
         left.setRect(115.0f, 370.0f, 400.0f, 50.0f);
@@ -5742,14 +5743,14 @@ void cSelectNextVenueOverlay::renderFront()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
     drawBackdrop(460.0f, 0xE);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f;
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     top += 7.0f;
     TitleFont->textShadowed(1.0f, 116.0f, top, appText(kOVNextVenue));
     cTextBlock text;
     text.setFont(TitleFont);
     text.init();
-    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = COLOUR_YELLOW;
     text.AlphaScale = TextAlpha;
     text.setScale(0.62f, 0.62f);
     text.setRect(134.0f, top + 40.0f, 390.0f, 150.0f);
@@ -5789,7 +5790,7 @@ void cSelectNextVenueOverlay::renderFront()
     drawMenu(600.0f - MenuFont->textExtent(appText(kPauseBack), 0, 0.73f), 430.0f, 2, 0, 0.73f, &prompt, 1, -1,
         PICTURE_TRIANGLE, 1, 0, &enabled);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(COLOUR_YELLOW);
         MenuFont->textShadowed(0.9f, 450.0f, 148.0f, appText(kOvCurrentMedalCaps));
         for (int i = 0; i < NumVenues; i++) {
             unsigned short medal[16];
@@ -5807,7 +5808,7 @@ void cSelectNextVenueOverlay::renderFront()
                 copyText(medal, appText(kMEDAL_none_camelcaps));
                 break;
             }
-            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(COLOUR_WHITE);
             if (!VenueEnabled[i]) {
                 gShapeRenderer.setColour(tARGB(1.0f, 0.4f, 0.4f, 0.4f));
             }
@@ -6002,14 +6003,14 @@ void cSelectNextEventOverlay::renderFront()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
     drawBackdrop(300.0f, 0xE);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 90.0f;
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     top += 7.0f;
     TitleFont->textShadowed(1.0f, 116.0f, top, appText(kOVNextEvent));
     cTextBlock text;
     text.setFont(TitleFont);
     text.init();
-    text.TextColour = tARGB(1.0f, 0.953f, 0.729f, 0.106f);
+    text.TextColour = COLOUR_YELLOW;
     text.AlphaScale = TextAlpha;
     text.setScale(0.62f, 0.62f);
     text.setRect(134.0f, top + 32.0f, 390.0f, 150.0f);
@@ -6102,10 +6103,10 @@ void cHelpRaceOverlay::renderFront()
     } else if (cAppMan::TheAppMan->Language == kLanguageFrench) {
         left = 115.0f;
     }
-    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(COLOUR_YELLOW);
     gShapeRenderer.Colour.A = TextAlpha;
     TitleFont->textCentred(0.91f, 320.0f, 105.0f, appText(kNextRaceHelpTitle));
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.Colour.A = TextAlpha;
     MenuFont->textShadowed(0.9f, left, 170.0f, appText(kNextRaceHelpLine1));
     MenuFont->textShadowed(0.9f, left, 220.0f, appText(kNextRaceHelpLine2));
@@ -6123,7 +6124,7 @@ void cHelpRaceOverlay::renderFront()
     const unsigned short* prompt = appText(kOVContinue);
     bool enabled = true;
     drawMenu(600.0f, bottom, 3, 0, 0.73f, &prompt, 1, 0, PICTURE_X, 1, 1, &enabled);
-    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.Colour.A = TextAlpha;
     drawPicture(PICTURE_RSHIFT2, left + 8.0f + width, 262.0f, 0, 1.0f, 1.0f);
     drawPicture(PICTURE_SQUARE, left + 10.0f + lastWidth, 320.0f, 0, 1.0f, 1.0f);
