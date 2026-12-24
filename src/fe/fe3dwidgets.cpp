@@ -7,7 +7,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
@@ -18,14 +18,11 @@
 #include "bx/appman.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
+#include "main/textids.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include <string.h>
-
-void* getOverlay(void* object, int index);         // the overlay record of an icon
-// drawPictureTiled with a colour for each corner.
-void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, const tVec4F& corner0,
-                   const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3, float tilesX, float tilesY);
+#include "render/ps2screentint.h"
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.
@@ -41,8 +38,6 @@ static tVec4F kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
 extern float kNameEntryRowHeight;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
 extern float kNameEntryLastCellScale; // the scale of its last cell's text
-extern unsigned short kHeadingMark[]; // '~': starts a heading of the scrolling text
-extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling text leaves empty
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
@@ -969,7 +964,7 @@ void cFE3DWNameEntry::renderText()
             float scale = TextScale * kNameEntryLastCellScale;
             float textY = y + font->MaxCharHeight * (TextScale - kNameEntryLastCellScale) * 0.5f;
             font->textCentred(scale, x, textY,
-                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x112));
+                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kHSButtonEnd));
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;

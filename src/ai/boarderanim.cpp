@@ -2972,7 +2972,7 @@ INCLUDE_ASM("ai/boarderanim", func_00161360__14cAIUnknown46C0P16cBoarderSequence
 int cAIUnknown46C0::func_00161360(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    return play(0x202, 0, 5);
+    return play(kAID_R_FAKIECRUISE, 0, 5);
 }
 #endif
 
@@ -2984,7 +2984,7 @@ int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
     cBoarder* rider = Rider;
     rider->Brake.clear();
     rider->Crouch.clear();
-    return play(0x1FF, 0, 5);
+    return play(kAID_RL_BASECYCLEFAST, 0, 5);
 }
 #endif
 
@@ -3090,48 +3090,48 @@ int cAIUnknown46C0::func_00161400(cBoarderSequence* sequence)
     Layers[0].func_00203BD8(sequence);
     switch (id) {
     case 0x226:
-        id = play(0x22E, 0, 5);
+        id = play(kAID_A_FLIPCYCLEBWD, 0, 5);
         break;
     case 0x228:
-        id = play(0x230, 0, 5);
+        id = play(kAID_A_MISTYCYCLEBS, 0, 5);
         break;
     case 0x229:
-        id = play(0x231, 0, 5);
+        id = play(kAID_A_MISTYCYCLEFS, 0, 5);
         break;
     case 0x22A:
-        id = play(0x232, 0, 5);
+        id = play(kAID_A_RODEOCYCLEBS, 0, 5);
         break;
     case 0x22B:
-        id = play(0x233, 0, 5);
+        id = play(kAID_A_RODEOCYCLEFS, 0, 5);
         break;
     case 0x22C:
-        id = play(0x234, 0, 5);
+        id = play(kAID_A_SPINCYCLEBS, 0, 5);
         break;
     case 0x22D:
-        id = play(0x235, 0, 5);
+        id = play(kAID_A_SPINCYCLEFS, 0, 5);
         break;
     case 0x271:
-        id = play(0x234, 0, 5);
+        id = play(kAID_A_SPINCYCLEBS, 0, 5);
         break;
     case 0x270:
-        id = play(0x235, 0, 5);
+        id = play(kAID_A_SPINCYCLEFS, 0, 5);
         break;
     case 0x273:
-        id = play(0x22E, 0, 5);
+        id = play(kAID_A_FLIPCYCLEBWD, 0, 5);
         break;
     case 0x275:
-        id = play(0x234, 0, 5);
+        id = play(kAID_A_SPINCYCLEBS, 0, 5);
         break;
     case 0x274:
-        id = play(0x235, 0, 5);
+        id = play(kAID_A_SPINCYCLEFS, 0, 5);
         break;
     case 0x227:
     case 0x272:
     case 0x276:
-        id = play(0x22F, 0, 5);
+        id = play(kAID_A_FLIPCYCLEFWD, 0, 5);
         break;
     case 0x277:
-        id = play(0x22F, 0, 5);
+        id = play(kAID_A_FLIPCYCLEFWD, 0, 5);
         break;
     }
     return id;
@@ -3143,7 +3143,7 @@ INCLUDE_ASM("ai/boarderanim", func_00161528__14cAIUnknown46C0P16cBoarderSequence
 int cAIUnknown46C0::func_00161528(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    return play(0x223, 0, 5);
+    return play(kAID_J_AIRT2S, 0, 5);
 }
 #endif
 
@@ -3152,7 +3152,7 @@ INCLUDE_ASM("ai/boarderanim", func_00161568__14cAIUnknown46C0P16cBoarderSequence
 int cAIUnknown46C0::func_00161568(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    return play(0x2DF, 0, 5);
+    return play(kAID_CC_CRUNCHCYCLE, 0, 5);
 }
 #endif
 
@@ -3161,7 +3161,7 @@ INCLUDE_ASM("ai/boarderanim", func_001615A8__14cAIUnknown46C0P16cBoarderSequence
 int cAIUnknown46C0::func_001615A8(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    return play(0x2DE, 0, 5);
+    return play(kAID_F_FALLINGCYCLE, 0, 5);
 }
 #endif
 
@@ -3171,9 +3171,9 @@ int cAIUnknown46C0::func_001615E8(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
     if (Rider->BoardKind == 2) {
-        return play(0x202, 0, 5);
+        return play(kAID_R_FAKIECRUISE, 0, 5);
     }
-    return play(0x1FF, 0, 5);
+    return play(kAID_RL_BASECYCLEFAST, 0, 5);
 }
 #endif
 

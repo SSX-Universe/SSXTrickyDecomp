@@ -2,6 +2,7 @@
 #include "filevars.h"
 #include "filesys_internal.h"
 #include "string.h"
+#include "filesys_state.h"
 
 #ifdef SKIP_ASM
 // The host read FILEDEV_readreq queues for FILEDEV_readexec (SSX 3's gReadRequest).
@@ -21,7 +22,6 @@ const char* CDdevicename = "cd:"; // the disc prefix (CDdevicename)
 int hostreadfd = -1;         // the host file FILEDEV_readexec last read (hostreadfd)
 // Descriptive name: SSX 3 (descriptive): hostreadpos at 0x00450C4C.
 int hostreadpos = 0;         // and where its read position is (hostreadpos)
-extern char currentdirectory[];      // the current directory (currentdirectory)
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 

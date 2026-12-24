@@ -8,13 +8,12 @@
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 
-// Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
-// Descriptive name: What a rider thinks of another one at the start.
+// Descriptive names: how a rider gets on with another one of the race (cAggressionManager's tAggressionRelation).
 struct tOpinion {
-    /* 0x0 */ signed char Unknown0;
-    /* 0x1 */ unsigned char Unknown1;
-    /* 0x2 */ unsigned int Unknown2 : 8;
-    /* 0x3 */ unsigned char Unknown3;
+    /* 0x0 */ signed char Anger; // 0 to 100
+    /* 0x1 */ unsigned char MaxAnger;
+    /* 0x2 */ unsigned int AngerLimit : 8;
+    /* 0x3 */ unsigned char Relation; // a tRelation
 };
 
 // Which of three kinds a board is (descriptive name; the values are only numbered).
@@ -24,7 +23,7 @@ enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 // Descriptive name: One rider of the race as he was set up.
 class tRosterEntry {
 public:
-    // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
+    // Descriptive name: the rider the entry is for. Weak evidence: only coolRoster and coolRosterFirstRace, the same loop
     // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
     tRiderId getRider() const { return Rider; }
 
@@ -147,7 +146,7 @@ public:
 // descriptive name
 struct tSlotValue {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Anger; // descriptive name: how angry the rider is at the player
 };
 
 
@@ -283,11 +282,16 @@ public:
     void setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry);
     // Descriptive name: makes the four shown stats, each the average of some of the rider's values.
     void averageStats(unsigned char* out, const unsigned char* values);
-    tEntryValue func_0016B1D0(int rider, int index);
-    tEntryValue func_0016B1F8(int rider, int index);
-    tEntryValue func_0016B220(int rider, int index);
-    tEntryValue func_0016B248(int rider, int index);
-    tEntryValue func_0016B270(int rider, int index);
+    // Descriptive name: the texture file of a rider's board.
+    tEntryValue getBoardTextureId(int rider, int index);
+    // Descriptive name: the suit and boot texture files of a rider's outfit.
+    tEntryValue getSuitTextureId(int rider, int index);
+    // Descriptive name: the body model file of a rider's outfit.
+    tEntryValue getBodyModelId(int rider, int index);
+    // Descriptive name: the head texture files of a rider's outfit.
+    tEntryValue getHeadTextureId(int rider, int index);
+    // Descriptive name: the head model file of a rider's outfit.
+    tEntryValue getHeadModelId(int rider, int index);
 };
 
 // Descriptive name: which of the three races against the rivals is next.
@@ -370,19 +374,20 @@ enum tVenue {
     kVenueFe = 12
 };
 
-// Descriptive names: the game's modes (isCourseOpen has a mask of venues for each). An enum for the same reason; the
-// constants are only numbered, as nothing names the modes.
+// The game's modes. The names are from the game's own table, kGameModeNames (fe/fe3dstate.cpp), only their spelling is
+// ours. Nothing in the game reads the table, but what the code does for each mode fits its name there, such as the
+// pictures of getModePictureName. An enum for the same reason as tVenue; the enum's own name is descriptive.
 enum tGameMode {
-    kGameMode0 = 0,
-    kGameMode1 = 1,
-    kGameMode2 = 2,
-    kGameMode3 = 3,
-    kGameMode4 = 4,
-    kGameMode5 = 5,
-    kGameMode6 = 6,
-    kGameMode7 = 7,
-    kGameMode8 = 8,
-    kGameMode9 = 9
+    kGameModePracticeKnockdown = 0,
+    kGameModePracticeFreeride = 1,
+    kGameModePracticeRace = 2,
+    kGameModePracticeShowoff = 3,
+    kGameModeCircuitRace = 4,
+    kGameModeCircuitShowoff = 5,
+    kGameModeLesson = 6,
+    kGameModePracticeTimedRace = 7,
+    kGameModeDemo = 8,
+    kGameModeTest = 9
 };
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
@@ -604,8 +609,8 @@ public:
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
-    // 96.9% when it is written in place).
+    // Descriptive name: the results. Retail forms this address first and indexes from it (setShowoffStats of
+    // cRaceResultsOverlay: 96.9% when it is written in place).
     tRaceResults* getResults() { return &Unknown3264; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();
@@ -683,16 +688,26 @@ public:
     void setBoard(int id, int value);
     void func_00164EF8(int id, int value);
     void func_00164F78(int id, bool value);
-    int func_00164AC8(int id);
-    int func_00164B60(int id);
-    int func_00164BF8(int id);
-    int func_00164C90(int id);
-    int func_00164D28(int id);
-    int func_00164B10(int id, int value);
-    int func_00164BA8(int id, int value);
-    int func_00164C40(int id, int value);
-    int func_00164CD8(int id, int value);
-    int func_00164D70(int id, int value);
+    // Descriptive name: the texture file of the board that a player chose.
+    int getSlotBoardTextureId(int id);
+    // Descriptive name: the suit texture files of the outfit that a player chose.
+    int getSlotSuitTextureId(int id);
+    // Descriptive name: the body model file of the outfit that a player chose.
+    int getSlotBodyModelId(int id);
+    // Descriptive name: the head texture files of the outfit that a player chose.
+    int getSlotHeadTextureId(int id);
+    // Descriptive name: the head model file of the outfit that a player chose.
+    int getSlotHeadModelId(int id);
+    // Descriptive name: the texture file of another board of a player's rider.
+    int getSlotBoardTextureId(int id, int value);
+    // Descriptive name: the suit texture files of another outfit of a player's rider.
+    int getSlotSuitTextureId(int id, int value);
+    // Descriptive name: the body model file of another outfit of a player's rider.
+    int getSlotBodyModelId(int id, int value);
+    // Descriptive name: the head texture files of another outfit of a player's rider.
+    int getSlotHeadTextureId(int id, int value);
+    // Descriptive name: the head model file of another outfit of a player's rider.
+    int getSlotHeadModelId(int id, int value);
     const unsigned short* func_0016B330(int course);
     const unsigned short* func_0016B3F8(int course);
     const unsigned short* func_0016B4C0(int course);
@@ -701,8 +716,10 @@ public:
     int getTrackNameId(int track); // the text id of a track
     float func_0016B6D8(int course);
     float func_0016B7B0(int course);
-    int func_0016B860(int course);
-    int func_0016B8E0(int course);
+    // Descriptive name: the help text of a venue that isn't open yet.
+    int getLockedVenueTextId(int course);
+    // Descriptive name: the help text of a venue that is open.
+    int getVenueHelpTextId(int course);
     // Descriptive name: flips one character cheat and clears the others.
     void toggleCharacterCheat(int index);
     // Descriptive name: which player is in a slot.

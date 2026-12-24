@@ -26,13 +26,15 @@ class cSelectNextVenueOverlay;
 class cNextRaceOverlay;
 class cHelpRaceOverlay;
 // Descriptive name: The pad of the overlay that read the input last.
-extern cPadDevice* gOverlayInputPad; // the pad of the overlay that read the input last
+extern cPadDevice* gOverlayInputPad;
 
 // Descriptive name: what getOverlayPicture returns, a picture of the application's 0x728 member.
 struct tOverlayPicture {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ float Unknown04; // its width
-    /* 0x08 */ float Unknown08; // its height
+    // Descriptive name: its width.
+    /* 0x04 */ float Width;
+    // Descriptive name: its height.
+    /* 0x08 */ float Height;
 };
 
 // Keeps 19 overlays (the retail constructor, 0x700 bytes, makes them in this order: the HUD, ..., the
@@ -46,8 +48,8 @@ public:
     virtual void update();
     virtual void render();
 
-    int func_001C0258() { return Unknown0C; }
-    void func_001C0250(int value) { Unknown0C = value; }
+    int func_001C0258() { return ActivePad; }
+    void func_001C0250(int value) { ActivePad = value; }
     // Descriptive name: Hides every overlay.
     void hideAll();
     // Descriptive name: whether a shown overlay keeps the pad from the riders.
@@ -88,7 +90,8 @@ public:
     cSelectNextVenueOverlay* getSelectNextVenueOverlay();
 
     /* 0x08 */ // vtable pointer
-    /* 0x0C */ int Unknown0C;
+    // Descriptive name: the number of the pad the overlays listen to.
+    /* 0x0C */ int ActivePad;
     /* 0x10 */ cScreenOverlay* Items[19];
 };
 
@@ -134,13 +137,13 @@ public:
     // it is shown.
     void setBlocking(bool a, bool b)
     {
-        Unknown10 = a;
-        Unknown14 = b;
+        BlocksInput = a;
+        PausesGame = b;
     }
     // Descriptive name: whether the overlay is shown and keeps the pad from the riders.
-    bool blocksInput() const { return Flags && Unknown10; }
+    bool blocksInput() const { return Flags && BlocksInput; }
     // Descriptive name: whether the overlay is shown and pauses the game.
-    bool pausesGame() const { return Flags && Unknown14; }
+    bool pausesGame() const { return Flags && PausesGame; }
     // Descriptive name: Tells whether the overlay is shown.
     bool isShown() const { return Flags != 0; }
     // Runs drawPictureScaled on a record of the application's 0x728 member.
@@ -162,19 +165,21 @@ public:
     // Descriptive name: whether the overlay is shown and hidden for each view by itself.
     virtual bool isPerView() { return false; }
     // Descriptive name: Returns the overlay picture with this index.
-    void* getOverlayPicture(int index) { return getPicture(Pictures, index); }
+    tOverlayPicture* getOverlayPicture(int index) { return static_cast<tOverlayPicture*>(getPicture(Pictures, index)); }
     int func_001C0018() const { return Unknown18; }
 
     // Descriptive name: Plays the menu's select sound.
     void playSelectSound();
-    void func_001A8638();
+    // Descriptive name: the sound of a point that is moved.
+    void playPointSound();
     // Descriptive name: Plays the menu's move sound.
     void playMoveSound();
     // Descriptive name: Plays the menu's back sound.
     void playBackSound();
     // Descriptive name: plays the menu's select sound.
     void playConfirmSound();
-    void func_001A8678();
+    // Descriptive name: the sound of a point that can't be moved.
+    void playRefusedSound();
     // Descriptive name: Returns the buttons that were just pressed on a pad.
     int getPressed(int pad);
     // Descriptive name: Returns the buttons that were just pressed on a pad, repeated while held.
@@ -184,23 +189,36 @@ public:
     // Descriptive name: Hides the overlay for a player.
     void hide(int arg);
     // Descriptive name: draws the back of the overlay if it is shown in the current view.
-    void renderBackForView(); // draws the overlay (slot 12) for the current view
+    void renderBackForView();
     // Descriptive name: draws the front of the overlay if it is shown in the current view.
-    void renderFrontForView(); // the same for slot 13
+    void renderFrontForView();
 
     // Descriptive name: The application's pictures.
-    /* 0x00 */ void* Pictures; // the application's 0x728
-    /* 0x04 */ cFont* Unknown04; // the application's menu font
-    /* 0x08 */ cFont* Unknown08; // the application's title font
+    /* 0x00 */ void* Pictures;
+    // Descriptive name: the font of the menus.
+    /* 0x04 */ cFont* MenuFont;
+    // Descriptive name: the font of the titles.
+    /* 0x08 */ cFont* TitleFont;
     /* 0x0C */ int Flags;
-    /* 0x10 */ bool Unknown10;
-    /* 0x14 */ bool Unknown14;
+    // Descriptive name: whether the overlay keeps the pad from the riders while it is shown.
+    /* 0x10 */ bool BlocksInput;
+    // Descriptive name: whether the overlay pauses the game while it is shown.
+    /* 0x14 */ bool PausesGame;
     /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
+    // Descriptive name: how many frames the same buttons have been held.
+    /* 0x1C */ int HeldFrames;
+    // Descriptive name: the buttons that are held, for the repeat.
+    /* 0x20 */ int HeldButtons;
     // Descriptive name: The flags saveFlags kept for restoreFlags.
-    /* 0x24 */ int SavedFlags; // Flags saved by saveFlags
+    /* 0x24 */ int SavedFlags;
     /* 0x28 */ // vtable pointer
 };
+
+// Writes a time in hundredths of a second as text, with a minus sign for a negative one.
+// Descriptive name: writes a time in hundredths of a second as text, with a minus sign for a negative one.
+void formatSignedTime(int time, unsigned short* out);
+
+// Writes a time in hundredths of a second as text: a fixed text for 50000, another for a negative time.
+void formatRaceTime(int time, unsigned short* out);
 
 #endif /* UI_OVERLAYMAN_H */

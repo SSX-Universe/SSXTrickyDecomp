@@ -20,9 +20,8 @@
 #include "object/scriptnode.h"
 #include "sound/soundsys.h"
 #include "sound/asyncsys.h"
-
-void func_00106DC0(cBoarder* rider); // empty (ai/control/railslidecontrol)
-t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
+#include "ai/boarderground.h"
+#include "ai/control/railslidecontrol.h"
 #endif
 
 INCLUDE_ASM("ai/boarderground", func_00128470__8cBoarder);
@@ -331,8 +330,8 @@ void cBoarder::func_00129628()
         RiderMatrix.setOffset(RiderMatrix.getOffset() + before - after);
     }
     int sequence = RiderAnim.getCurrentAnimID(0);
-    if ((ControlState != CS_Void || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB &&
-        RiderAnim.getCurrentAnimCategory(0) != 0x10) {
+    if ((ControlState != CS_Void || sequence == kAID_G_GATESTART) && sequence != kAID_T_EXPERIMENT &&
+        sequence != kAID_TW_EXPERIMENT && RiderAnim.getCurrentAnimCategory(0) != 0x10) {
         t4Vector place = center;
         if (MotionState == 2 || MotionState == 4) {
             place += DampGroundNormal * KneeOffset * Entry->Scale;

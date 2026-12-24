@@ -11,6 +11,7 @@
 #ifdef SKIP_ASM
 // The static initialiser at the end of the file is for the header's colours.
 #include "ui/overlaycolours.h"
+#include "sound/icepick/worldtrigger.h"
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);

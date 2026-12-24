@@ -7,6 +7,7 @@
 #include "realmem.h"
 #include "libmc.h"
 #include "main/loadmodules.h"
+#include "main/textids.h"
 #include "ui/overlayman_callees.h"
 #include <stdio.h>
 #include <string.h>
@@ -40,8 +41,6 @@ extern float kMemCardIconLightDir[3][4]; // light directions
 extern float kMemCardIconLightColour[3][4]; // light colours
 // Descriptive name: SSX 3 (descriptive): kMemCardIconAmbient at 0x00445AA0.
 extern float kMemCardIconAmbient[4]; // ambient light
-
-char* narrowText(char* dest, const unsigned short* src);
 
 // Descriptive name: SSX 3 (descriptive): kSaveFileSizes at 0x00487450.
 // Static like the name below it: retail has both at the very end of the file's .rodata, where the compiler puts such constants.
@@ -887,19 +886,19 @@ INCLUDE_ASM("util/bxps2memcard", GetStatus__11cPS2MemCardiPUs);
 void cPS2MemCard::GetStatus(int device, unsigned short* text)
 {
     if (!Devices[device].Formatted) {
-        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D0));
+        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnFormatted));
         return;
     }
     switch (Devices[device].Result) {
     case -2:
-        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D0));
+        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnFormatted));
         break;
     case 0: {
         int space = GetFreeSpace(device);
         if (space < 0) {
             space = 0;
         }
-        formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x138), space);
+        formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kMemFree), space);
         break;
     }
     default:
@@ -1275,17 +1274,17 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
     if (State >= 5 && State <= 16) {
         widenText(buffer, "");
     } else if (!IsAvailable()) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
     } else if (!IsFormatted()) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1CF));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVUnAvailable));
     } else if (Files[slot].Broken) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x148));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVBrokenData));
     } else if (Files[slot].Unknown04) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x148));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVBrokenData));
     } else if (Files[slot].Disabled) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x18B));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVNoFreeSpace));
     } else if (!HasFileName(slot)) {
-        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
     } else {
         widenText(buffer, Files[slot].Title);
     }
@@ -1348,7 +1347,7 @@ void cPS2MemCard::GetDeviceName(int device, unsigned short* name, int size)
 {
     if (device < 2) {
         if (device >= 0) {
-            copyText(name, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEB1));
+            copyText(name, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVMemDeviceTitle));
         }
     }
 }

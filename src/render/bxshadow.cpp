@@ -10,15 +10,12 @@
 #include "math/vector.h"
 #include "render/bxshadow.h"
 
-extern t3Vector D_003D0D70;
-extern t3Vector D_003D0D80;
-extern t3Vector D_003D0D90;
 
 // The bones and the corners of the board that the shadow has to cover.
 // Descriptive name: The bones a player's shadow has to cover.
-extern const int kShadowBones[6];
+static const int kShadowBones[6] = { 4, 8, 12, 15, 18, 0 };
 // Descriptive name: The corners of the board a player's shadow has to cover.
-extern const int kShadowBoardCorners[4];
+static const int kShadowBoardCorners[4] = { 0, 1, 2, 3 };
 
 // The operators below are SSX 3's (t3vect's in the PSP build); retail has them in line here.
 static inline bool operator==(const t3Vector& a, const t3Vector& b)
@@ -245,13 +242,6 @@ INCLUDE_ASM("render/bxshadow", func_001C8D88);
 
 INCLUDE_RODATA("render/bxshadow", D_0039145C);
 
-// The bones the shadow projection reads.
-extern const int kShadowBones[6] = {
-    4, 8, 0xC, 0xF, 0x12, 0,
-};
+INCLUDE_RODATA("render/bxshadow", kShadowBones);
 
-// The board corners it uses.
-extern const int kShadowBoardCorners[4] = {
-    0, 1, 2, 3,
-};
-
+INCLUDE_RODATA("render/bxshadow", kShadowBoardCorners);

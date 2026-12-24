@@ -51,9 +51,9 @@ void cFE3DSound::sayLine(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_002714B0__10cFE3DSoundSc);
+INCLUDE_ASM("fe/fe3dsound", sayCharacterName__10cFE3DSoundSc);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002714B0(signed char value)
+void cFE3DSound::sayCharacterName(signed char value)
 {
     switch (value) {
     case 0:
@@ -104,9 +104,9 @@ void cFE3DSound::func_002714A8(int)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_002714A0__10cFE3DSoundSc);
+INCLUDE_ASM("fe/fe3dsound", sayVenueName__10cFE3DSoundSc);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002714A0(signed char value)
+void cFE3DSound::sayVenueName(signed char value)
 {
     switch (value) {
     case 0:
@@ -339,53 +339,53 @@ void cFE3DSound::func_00271438()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271430__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playTitleMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271430()
+void cFE3DSound::playTitleMusic()
 {
     gpBXAudio->MUSIC_Resume();
-    gpBXAudio->func_00225A90();
+    gpBXAudio->playTitleMusic();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271428__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playModeSelectMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271428()
+void cFE3DSound::playModeSelectMusic()
 {
-    gpBXAudio->func_00225AC8();
+    gpBXAudio->playModeSelectMusic();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271420__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playCharacterMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271420()
+void cFE3DSound::playCharacterMusic()
 {
-    gpBXAudio->func_00225B10();
+    gpBXAudio->playCharacterMusic();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271418__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playEventMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271418()
+void cFE3DSound::playEventMusic()
 {
-    gpBXAudio->func_00225B58();
+    gpBXAudio->playEventMusic();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271410__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playOptionsMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271410()
+void cFE3DSound::playOptionsMusic()
 {
     gpBXAudio->func_0021C960();
-    gpBXAudio->func_00225BA0();
+    gpBXAudio->playOptionsMusic();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_00271408__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playDVDContentMusic__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_00271408()
+void cFE3DSound::playDVDContentMusic()
 {
-    gpBXAudio->func_00225BE8();
+    gpBXAudio->playDVDContentMusic();
 }
 #endif
 
@@ -399,19 +399,19 @@ void cFE3DSound::func_00271400()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_002713F8__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playPanelCloseSound__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713F8()
+void cFE3DSound::playPanelCloseSound()
 {
-    gpBXAudio->func_002128D8();
+    gpBXAudio->PlayPanelClose();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dsound", func_002713F0__10cFE3DSound);
+INCLUDE_ASM("fe/fe3dsound", playPanelOpenSound__10cFE3DSound);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002713F0()
+void cFE3DSound::playPanelOpenSound()
 {
-    gpBXAudio->func_00212960();
+    gpBXAudio->PlayPanelOpen();
 }
 #endif
 
@@ -743,23 +743,23 @@ INCLUDE_ASM("fe/fe3dsound", playJukeboxSong__14cFE3DSoundBasei);
 
 INCLUDE_ASM("fe/fe3dsound", startJukebox__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_002713F0__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playPanelOpenSound__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_002713F8__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playPanelCloseSound__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", func_00271400__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271408__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playDVDContentMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271410__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playOptionsMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271418__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playEventMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271420__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playCharacterMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271428__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playModeSelectMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_00271430__14cFE3DSoundBase);
+INCLUDE_ASM("fe/fe3dsound", playTitleMusic__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", func_00271438__14cFE3DSoundBase);
 
@@ -787,11 +787,11 @@ INCLUDE_ASM("fe/fe3dsound", nextSong__14cFE3DSoundBase);
 
 INCLUDE_ASM("fe/fe3dsound", fadeOutMusic__14cFE3DSoundBase);
 
-INCLUDE_ASM("fe/fe3dsound", func_002714A0__14cFE3DSoundBaseSc);
+INCLUDE_ASM("fe/fe3dsound", sayVenueName__14cFE3DSoundBaseSc);
 
 INCLUDE_ASM("fe/fe3dsound", func_002714A8__14cFE3DSoundBasei);
 
-INCLUDE_ASM("fe/fe3dsound", func_002714B0__14cFE3DSoundBaseSc);
+INCLUDE_ASM("fe/fe3dsound", sayCharacterName__14cFE3DSoundBaseSc);
 
 INCLUDE_ASM("fe/fe3dsound", sayLine__14cFE3DSoundBasei);
 

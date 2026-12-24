@@ -1,13 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ui/overlaycolours.h"
-#include "intersect/intersect.h"
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "intersect/intersect.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "math/matrix3.h"
 #include "object/objunknown346488.h"
+#include "ui/overlaycolours.h"
 
 // Descriptive name: Where the camera shake is in the offsets for x.
 extern int gCameraShakeIndexX;
@@ -38,9 +40,9 @@ static inline bool operator!=(const t3Vector& a, const t3Vector& b)
 }
 #endif
 
-INCLUDE_ASM("camera/camdata", func_0016E8F0__8tCamDataff);
+INCLUDE_ASM("camera/camdata", setShake__8tCamDataff);
 #ifdef SKIP_ASM
-void tCamData::func_0016E8F0(float first, float second)
+void tCamData::setShake(float first, float second)
 {
     Values->ShakeTime = first;
     Values->ShakeStrength = second;
@@ -304,7 +306,7 @@ void tCamData::func_001703B8()
 }
 #endif
 
-INCLUDE_ASM("camera/camdata", _GLOBAL_$I$func_0016E8F0__8tCamDataff);
+INCLUDE_ASM("camera/camdata", _GLOBAL_$I$setShake__8tCamDataff);
 
 INCLUDE_ASM("camera/camdata", func_00170440);
 

@@ -14,8 +14,8 @@
 #include "math/eamath.h"
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
+#include "bx/bxutil.h"
 
-unsigned int _AIrand(); // a random number
 
 // Descriptive name: whether a roll of 0 to 99, less 16, comes out below a rider's skill.
 static inline bool rollSkill(int skill)
@@ -470,7 +470,7 @@ INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 #ifdef SKIP_ASM
 bool cComputer::checkForAttack(int index)
 {
-    if (gGameData.Roster.Mode == 0) {
+    if (gGameData.Roster.Mode == kGameModePracticeKnockdown) {
         return true;
     }
     bool ret = false;
@@ -539,7 +539,7 @@ bool cComputer::checkForReset()
         mWanderTime++;
     } else if (MotionState == MS_Railslide && mBadHeadingTime > 0) {
         return true;
-    } else if (gGameData.Roster.Mode == 0) {
+    } else if (gGameData.Roster.Mode == kGameModePracticeKnockdown) {
         if (PathDistXY < 1500.0f) {
             mWanderTime = 0;
         } else {
@@ -690,7 +690,7 @@ INCLUDE_ASM("ai/computer", initSkill__9cComputer);
 void cComputer::initSkill()
 {
     tRaceRoster* roster = gGameData.getRoster();
-    if (roster->Mode == 4) {
+    if (roster->Mode == kGameModeCircuitRace) {
         int round = roster->Unknown330 & 0xFFFF;
         unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;
         if (round == 0) {
@@ -734,7 +734,7 @@ void cComputer::initSkill()
         }
         Unknown874 *= scale;
         BaseAccuracy *= scale;
-    } else if (roster->Mode == 2) {
+    } else if (roster->Mode == kGameModePracticeRace) {
         if (roster->Difficulty == 0) {
             Unknown874 = 0.27413622f;
             BaseAccuracy = 0.6069216f;

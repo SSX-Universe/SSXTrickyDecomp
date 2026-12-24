@@ -52,4 +52,9 @@ void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector*
 // Descriptive name: puts a light's brightness in place of the lowest of four if it is higher.
 int replaceDimmestLight(float* values, const tBoarderRenderVector* colour);
 
+// The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
+// Descriptive name: works out the ambient light and the three brightest lights at a point.
+void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient, tBoarderRenderVector* colours,
+                 tBoarderRenderVector* directions);
+
 #endif /* INTERSECT_INTERSECT_H */

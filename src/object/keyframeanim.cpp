@@ -7,8 +7,6 @@
 #include "bx/bxobjnode.h"
 #include "realmem.h"
 #include "string.h"
-
-void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);

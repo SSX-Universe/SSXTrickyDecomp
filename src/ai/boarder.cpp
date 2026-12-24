@@ -24,19 +24,12 @@ static tRGB BoarderPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB BoarderBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
+#include "world/coursedata.h"
 #endif
 
 union tComputerInput {
     unsigned int Word;
 };
-
-// An unnamed table: three groups of 15 records of four words for each of the entries' TrickSet.
-bool isResetPermitted(cAIPath* arg, float value);
-
-void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch);
-// Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
-// they are given to a replay frame.
-// The controls' own functions the handler dispatches to by state, with the control object they work on.
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
@@ -149,10 +142,10 @@ void cBoarder::initAlways()
         Slots[i].PunchTick = 0;
         Slots[i].XYDist = 1e10f;
         Slots[i].Theta = 0.0f;
-        Slots[i].Unknown14 = Slots[i].Unknown10 = Entry->Opinions[i].Unknown0;
-        Slots[i].Unknown11 = Entry->Opinions[i].Unknown1;
-        Slots[i].AngerLimit = Entry->Opinions[i].Unknown2;
-        Slots[i].Relation = Entry->Opinions[i].Unknown3;
+        Slots[i].Unknown14 = Slots[i].Unknown10 = Entry->Opinions[i].Anger;
+        Slots[i].Unknown11 = Entry->Opinions[i].MaxAnger;
+        Slots[i].AngerLimit = Entry->Opinions[i].AngerLimit;
+        Slots[i].Relation = Entry->Opinions[i].Relation;
         Slots[i].Annoyance = 0;
         Slots[i].NumBumps = 0;
         Slots[i].NumHardBumps = 0;
@@ -189,7 +182,7 @@ void cBoarder::initAlways()
     Unknown37C = 0.0f;
     IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     FinishTime = -1;
-    if (roster->Course == 8) {
+    if (roster->Course == kVenueTokyoMegaplex) {
         for (int i = 0; i < gPaths.NumTrackPaths; i++) {
             cEventPath* path = &gPaths.TrackPaths[i];
             tPathEventNode* event = path->findEvent(13);
@@ -204,7 +197,7 @@ void cBoarder::initAlways()
     }
     updateTrackPath();
     TotalPathDistance = DistanceLeft;
-    if (roster->Course == 8) {
+    if (roster->Course == kVenueTokyoMegaplex) {
         TotalPathDistance += gPaths.getMainPath()->BaseDistanceLeft * 3.0f;
     }
     Unknown20 = 0;
@@ -730,7 +723,7 @@ void cBoarder::resetToPath(float time)
         gpBXAudio->PlayFinishLine(this);
     }
     tRaceRoster* roster = gGameData.getRoster();
-    if (roster->Mode == 0) {
+    if (roster->Mode == kGameModePracticeKnockdown) {
         if (gGameData.Roster.Count >= 2) {
             float sum = -DistanceLeft;
             for (int i = 0; i < roster->Count; i++) {
@@ -739,8 +732,9 @@ void cBoarder::resetToPath(float time)
             startReset(sum / (roster->Count - 1), time);
             return;
         }
-    } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != 8 &&
-               (roster->Mode == 2 || roster->Mode == 7 || roster->Mode == 4)) {
+    } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != kVenueTokyoMegaplex &&
+               (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModePracticeTimedRace ||
+                roster->Mode == kGameModeCircuitRace)) {
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
@@ -916,7 +910,7 @@ void cBoarder::putAtPath(float height, int avoid)
     }
     putAt(PathPos, direction, 0, heading, height);
     if (ViewIndex >= 0) {
-        cAppMan::TheAppMan->Game->getView(ViewIndex)->Camera->func_00173A60();
+        cAppMan::TheAppMan->Game->getView(ViewIndex)->Camera->restartActiveView();
     }
 }
 #endif
@@ -1058,7 +1052,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                 cAppMan::TheAppMan->Game->LessonMan->func_0014D928(event->Arg);
             }
             if (event->Type == 0xA) {
-                cAppMan::TheAppMan->Game->LessonMan->func_0014D930();
+                cAppMan::TheAppMan->Game->LessonMan->onFinishLine();
             }
             return;
         }
@@ -1070,13 +1064,13 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             LapsLeft--;
         }
         if (event->Type == 0xC && FinishTime < 0) {
-            gpBXAudio->func_00233EE0(this);
+            gpBXAudio->SayCheckpoint(this);
             flagEventPathCheckpoint(event->Arg);
         }
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
             if (event->Type == 0xC) {
-                gpBXAudio->func_00233EE0(this);
-                gpBXAudio->func_00233BA0(this, PrevRanking, RaceRanking);
+                gpBXAudio->SayCheckpoint(this);
+                gpBXAudio->SayRankingChange(this, PrevRanking, RaceRanking);
                 PrevRanking = RaceRanking;
             }
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
@@ -1122,21 +1116,21 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     }
     if (event->Type == 0xE) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(0);
+            gpBXAudio->RequestTunnelAmbience(0);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x17) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(1);
+            gpBXAudio->RequestTunnelAmbience(1);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x18) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(2);
+            gpBXAudio->RequestTunnelAmbience(2);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
@@ -1209,7 +1203,7 @@ static inline t4Matrix* getMatrices(cBoarderModelPart* bones)
 void cBoarder::putAtGate(int countdown)
 {
     initAlways();
-    RiderAnim.play(0x1FF, 0, 5);
+    RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, 5);
     RiderAnim.updateAnimation(1.0f);
     t4Matrix matrix;
     matrix = t4Matrix::Identity;
@@ -1225,11 +1219,11 @@ void cBoarder::putAtGate(int countdown)
     IsRidingFakie = Entry->IsGoofy;
     setDirection(&RiderAnim, IsRidingFakie, IsRidingFakie ? 3.1415927f : 0.0f);
     if (countdown) {
-        RiderAnim.play(0x1FC, 0, 5);
+        RiderAnim.play(kAID_G_GATESTART, 0, 5);
         Unknown238.clear();
         KneeOffset = getStartGateKneeOffset();
     } else {
-        RiderAnim.play(0, 0, 5);
+        RiderAnim.play(kAID_SG_FREERIDEAMBIENT, 0, 5);
         KneeOffset = 0.0f;
     }
     if (Entry->Unknown3C == 2 || Entry->Unknown3C == 0xB) {
@@ -1278,7 +1272,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
         }
         gpBXAudio->MaxPowerEvent(this);
         if (previous <= 0.0f) {
-            gpBXAudio->func_0021C610(this);
+            gpBXAudio->StartUberBeat(this);
         }
     }
 }
@@ -1715,7 +1709,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     } else if (height > 0.0f) {
         setMotionState(1);
         setControlState(CS_NaturalAir);
-        RiderAnim.play(0x223, 0, 5);
+        RiderAnim.play(kAID_J_AIRT2S, 0, 5);
         AirPredictor.func_00123B10();
         Unknown1E8 = 3;
     } else {
@@ -1932,13 +1926,13 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D998__8cBoarder);
+INCLUDE_ASM("ai/boarder", hasFinishedWaiting__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011D998()
+int cBoarder::hasFinishedWaiting()
 {
     int result = 0;
     if (FinishTime >= 0 && ControlState == CS_FinishLine) {
-        result = Unknown5AE0->func_001065C8() != 0;
+        result = Unknown5AE0->isFinishWaitOver() != 0;
     }
     return result;
 }
@@ -1950,7 +1944,7 @@ int cBoarder::func_0011D9E0()
 {
     int result = 0;
     if (FinishTime >= 0) {
-        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Unknown5AE0->func_001065F0())) {
+        if (ControlState == CS_Void || (ControlState == CS_FinishLine && Unknown5AE0->isReactionDone())) {
             result = 1;
         }
     }
@@ -1964,7 +1958,8 @@ void cBoarder::doFinishEvent()
 {
     if (FinishTime < 0) {
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
-        if ((gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) && FinishTime == 0) {
+        if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
+            FinishTime == 0) {
             RiderMetrix.Unknown0C = 1;
         }
         if (ViewIndex >= 0) {
@@ -2049,8 +2044,8 @@ INCLUDE_ASM("ai/boarder", flagEventAddPoints__8cBoarderi);
 void cBoarder::flagEventAddPoints(int points)
 {
     switch (gGameData.Roster.Mode) {
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         flagEventBoostPowerUp(RiderMetrix.evAddPoints(points));
         break;
     }
@@ -2061,7 +2056,7 @@ INCLUDE_ASM("ai/boarder", flagEventTrickMultiplier__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTrickMultiplier(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (MotionState == 1 || MotionState == 3) {
             RiderMetrix.evCollectMultiplier(value);
         }
@@ -2076,7 +2071,7 @@ INCLUDE_ASM("ai/boarder", flagEventPathCheckpoint__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventPathCheckpoint(int amount)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (FinishTime >= 0) {
             debug_printf("Check Point past finish\n");
             return;
@@ -2091,11 +2086,11 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         float value = amount;
         RiderMetrix.func_00155C60(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
-    } else if (gGameData.Roster.Mode == 2 || gGameData.Roster.Mode == 4) {
+    } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
         RiderMetrix.func_00155C60(0, points);
     }
-    gpBXAudio->func_00233EE0(this);
+    gpBXAudio->SayCheckpoint(this);
 }
 #endif
 
@@ -2103,7 +2098,7 @@ INCLUDE_ASM("ai/boarder", flagEventTimeBonus__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTimeBonus(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         RiderMetrix.addTimeBonus(value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     }
@@ -2132,7 +2127,7 @@ INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E958(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         flagEventBoostPowerUp(value);
     }
 }
@@ -2142,7 +2137,7 @@ INCLUDE_ASM("ai/boarder", recordWipeout__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::recordWipeout()
 {
-    RiderMetrix.evWipeout(gGameData.Roster.Mode == 0);
+    RiderMetrix.evWipeout(gGameData.Roster.Mode == kGameModePracticeKnockdown);
 }
 #endif
 
@@ -2295,7 +2290,7 @@ void cBoarder::startAnger(cBoarder* other)
         PissedOffType = kContactLight;
         Slots[PissedAIIndex].Unknown1C += 1;
     }
-    if (Slots[PissedAIIndex].Relation == 1) {
+    if (Slots[PissedAIIndex].Relation == RELATION_FRIEND) {
         PissedOffType = kContactLight;
     }
     Slots[PissedAIIndex].Unknown10 += 0xF;

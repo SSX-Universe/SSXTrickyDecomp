@@ -23,4 +23,7 @@ public:
     /* 0xD0 */ tSphTreeInfo staticInfo;
 };
 
+// An assertion's function in a release build: callers pass the condition.
+void func_002391C8(bool condition);
+
 #endif /* INTERSECT_BXTREE_H */

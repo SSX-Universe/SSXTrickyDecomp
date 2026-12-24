@@ -18,6 +18,8 @@
 #include <stdio.h>
 #include "ai/aggressionmanager.h"
 #include "main/raceprogress.h"
+#include "main/gamedatarecords.h"
+#include "main/textids.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -610,34 +612,34 @@ INCLUDE_ASM("main/gamedata", getRankName__9cGameDatai);
 const unsigned short* cGameData::getRankName(int n)
 {
     if (n == 0) {
-        return getText(0x17);
+        return getText(kCharStatus0);
     }
     if (n == 1) {
-        return getText(0x18);
+        return getText(kCharStatus1);
     }
     if (n == 2) {
-        return getText(0x19);
+        return getText(kCharStatus2);
     }
     if (n == 3) {
-        return getText(0x1A);
+        return getText(kCharStatus3);
     }
     if (n == 4) {
-        return getText(0x1B);
+        return getText(kCharStatus4);
     }
     if (n == 5) {
-        return getText(0x1C);
+        return getText(kCharStatus5);
     }
     if (n == 6) {
-        return getText(0x1D);
+        return getText(kCharStatus6);
     }
     if (n == 7) {
-        return getText(0x1E);
+        return getText(kCharStatus7);
     }
     if (n == 8) {
-        return getText(0x1F);
+        return getText(kCharStatus8);
     }
     if (n == 9) {
-        return getText(0x20);
+        return getText(kCharStatus9);
     }
     return 0;
 }
@@ -726,8 +728,8 @@ INCLUDE_ASM("main/gamedata", setupRoster__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::setupRoster()
 {
-    if (Roster.Course == 10) {
-        Roster.Mode = kGameMode6;
+    if (Roster.Course == kVenueTrickTutorial) {
+        Roster.Mode = kGameModeLesson;
     }
     setupEvent();
     int i;
@@ -759,11 +761,11 @@ INCLUDE_ASM("main/gamedata", func_00163AB0__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::func_00163AB0()
 {
-    if (Roster.Mode == 4 || Roster.Mode == 5) {
+    if (Roster.Mode == kGameModeCircuitRace || Roster.Mode == kGameModeCircuitShowoff) {
         Unknown3260 = Unknown320C.nextRace();
     } else {
-        if (Roster.Mode == 6) {
-            Roster.Mode = kGameMode4;
+        if (Roster.Mode == kGameModeLesson) {
+            Roster.Mode = kGameModeCircuitRace;
         }
         Unknown3260 = tUnknown3260_2;
     }
@@ -807,7 +809,7 @@ bool cGameData::isCourseOpen(int mode, int index)
         if (Slots[0].Id < 0) {
             return 0;
         }
-        if (mode == 4) {
+        if (mode == kGameModeCircuitRace) {
             return Slots[0].Progress->Unknown24[index].C;
         }
         return Slots[0].Progress->Unknown24[index].D;
@@ -863,7 +865,7 @@ INCLUDE_ASM("main/gamedata", isSingleEvent__9cGameData);
 int cGameData::isSingleEvent()
 {
     int mode = Roster.Mode;
-    return mode != 6 && mode != 4 && mode != 5;
+    return mode != kGameModeLesson && mode != kGameModeCircuitRace && mode != kGameModeCircuitShowoff;
 }
 #endif
 
@@ -874,10 +876,10 @@ int cGameData::getMedal(int mode, int index)
     if (Slots[0].Id < 0) {
         return 3;
     }
-    if (mode == 4) {
+    if (mode == kGameModeCircuitRace) {
         return Slots[0].Progress->Unknown24[index].B;
     }
-    if (mode != 5) {
+    if (mode != kGameModeCircuitShowoff) {
         return 3;
     }
     return Slots[0].Progress->Unknown24[index].A;
@@ -1174,34 +1176,34 @@ int cGameData::getRankTextId(int id)
     tRiderProgress* extra = Slots[findSlot(id)].Progress;
     int total = extra->Unknown04 + extra->Unknown08;
     if (total >= 240) {
-        return 0x17;
+        return kCharStatus0;
     }
     if (total >= 200) {
-        return 0x18;
+        return kCharStatus1;
     }
     if (total >= 160) {
-        return 0x19;
+        return kCharStatus2;
     }
     if (total >= 120) {
-        return 0x1A;
+        return kCharStatus3;
     }
     if (total >= 90) {
-        return 0x1B;
+        return kCharStatus4;
     }
     if (total >= 60) {
-        return 0x1C;
+        return kCharStatus5;
     }
     if (total >= 35) {
-        return 0x1D;
+        return kCharStatus6;
     }
     if (total >= 20) {
-        return 0x1E;
+        return kCharStatus7;
     }
     if (total >= 5) {
-        return 0x1F;
+        return kCharStatus8;
     }
     if (total >= 0) {
-        return 0x20;
+        return kCharStatus9;
     }
     return 0;
 }
@@ -1310,88 +1312,88 @@ char* cGameData::setPlayerName(int id, const char* name)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164AC8__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164AC8(int id)
+int cGameData::getSlotBoardTextureId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B1D0(info->Rider, info->Board);
+    return getBoardTextureId(info->Rider, info->Board);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164B10__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164B10(int id, int value)
+int cGameData::getSlotBoardTextureId(int id, int value)
 {
-    return func_0016B1D0(Slots[findSlot(id)].Info->Rider, value);
+    return getBoardTextureId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164B60__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164B60(int id)
-{
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B1F8(info->Rider, info->Outfit);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164BA8__9cGameDataii);
-#ifdef SKIP_ASM
-int cGameData::func_00164BA8(int id, int value)
-{
-    return func_0016B1F8(Slots[findSlot(id)].Info->Rider, value);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164BF8__9cGameDatai);
-#ifdef SKIP_ASM
-int cGameData::func_00164BF8(int id)
+int cGameData::getSlotSuitTextureId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B220(info->Rider, info->Outfit);
+    return getSuitTextureId(info->Rider, info->Outfit);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164C40__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164C40(int id, int value)
+int cGameData::getSlotSuitTextureId(int id, int value)
 {
-    return func_0016B220(Slots[findSlot(id)].Info->Rider, value);
+    return getSuitTextureId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164C90__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164C90(int id)
-{
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B248(info->Rider, info->Outfit);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164CD8__9cGameDataii);
-#ifdef SKIP_ASM
-int cGameData::func_00164CD8(int id, int value)
-{
-    return func_0016B248(Slots[findSlot(id)].Info->Rider, value);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164D28__9cGameDatai);
-#ifdef SKIP_ASM
-int cGameData::func_00164D28(int id)
+int cGameData::getSlotBodyModelId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B270(info->Rider, info->Outfit);
+    return getBodyModelId(info->Rider, info->Outfit);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164D70__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164D70(int id, int value)
+int cGameData::getSlotBodyModelId(int id, int value)
 {
-    return func_0016B270(Slots[findSlot(id)].Info->Rider, value);
+    return getBodyModelId(Slots[findSlot(id)].Info->Rider, value);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDatai);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadTextureId(int id)
+{
+    tRiderSetup* info = Slots[findSlot(id)].Info;
+    return getHeadTextureId(info->Rider, info->Outfit);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDataii);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadTextureId(int id, int value)
+{
+    return getHeadTextureId(Slots[findSlot(id)].Info->Rider, value);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDatai);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadModelId(int id)
+{
+    tRiderSetup* info = Slots[findSlot(id)].Info;
+    return getHeadModelId(info->Rider, info->Outfit);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDataii);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadModelId(int id, int value)
+{
+    return getHeadModelId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
@@ -1461,14 +1463,11 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-// Puts an entry in the list where its value belongs; 0 when it isn't good enough.
-tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
-
 // Ends a race: enters the riders of the players in the course's record lists.
 void cGameData::endRace()
 {
     int i;
-    if (Roster.Mode == 3 || Roster.Mode == 5) {
+    if (Roster.Mode == kGameModePracticeShowoff || Roster.Mode == kGameModeCircuitShowoff) {
         for (i = 0; i < Roster.Count; i++) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
             if (Roster.Entries[i].SlotId >= 0 && rider->FinishTime <= 0) {
@@ -1491,8 +1490,8 @@ void cGameData::endRace()
     tRecordEntry entry;
     tCourseRecords* record = &Options.CourseRecords[Roster.Course];
     switch (Roster.Mode) {
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         for (i = 0; i < Roster.Count; i++) {
             int index = Unknown3264.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
@@ -1512,8 +1511,8 @@ void cGameData::endRace()
             }
         }
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         for (i = 0; i < Roster.Count; i++) {
             int index = Unknown3264.Order[i];
             tRosterEntry* rider = &Roster.Entries[index];
@@ -1532,7 +1531,7 @@ void cGameData::endRace()
             }
         }
         break;
-    case 7: {
+    case kGameModePracticeTimedRace: {
         int index = Unknown3264.Order[0];
         tRosterEntry* rider = &Roster.Entries[index];
         int slot = findSlot(rider->SlotId);
@@ -1596,30 +1595,30 @@ void cGameData::setupEvent()
 {
     MEM_fill(&Unknown3264, 0, sizeof(Unknown3264));
     switch (Roster.Mode) {
-    case 4:
-    case 5:
+    case kGameModeCircuitRace:
+    case kGameModeCircuitShowoff:
         Unknown320C.setup();
         break;
-    case 2:
+    case kGameModePracticeRace:
         setupRace();
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         func_00166450();
         break;
-    case 6:
+    case kGameModeLesson:
         setupPractice();
         break;
-    case 8:
+    case kGameModeDemo:
         setupRandomRoster();
         break;
-    case 9:
+    case kGameModeTest:
         setupComputers();
         break;
-    case 0:
+    case kGameModePracticeKnockdown:
         Roster.Count = 6;
         setupRace();
         break;
-    case 3:
+    case kGameModePracticeShowoff:
         setupVersus();
         break;
     default:
@@ -1819,7 +1818,7 @@ void cGameData::setupRace()
         while (place < Roster.Count && riders[place] != first) {
             place++;
         }
-        if (Roster.Course == 11 && (place == 2 || place == 3)) {
+        if (Roster.Course == kVenueAlaska && (place == 2 || place == 3)) {
             {
                 slot = slots[1];
                 rider = riders[1];
@@ -2048,7 +2047,7 @@ void cGameData::resetProgress(int index)
     }
     for (int i = 0; i < 12; i++) {
         extra->Values[i].Unknown00 = 0;
-        extra->Values[i].Unknown04 = gpAggressionManager->func_00167DA0(i, index);
+        extra->Values[i].Anger = gpAggressionManager->getStartAnger(i, index);
     }
     HasUnsavedChanges = 1;
 }

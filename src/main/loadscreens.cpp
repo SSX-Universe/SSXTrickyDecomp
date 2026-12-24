@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "main/memcard.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/textblock.h"
 #include "bx/appman.h"
 #include "main/loadscreens.h"
@@ -13,6 +13,7 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlayman.h"
 #include "main/gamedata.h"
+#include "main/textids.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"
@@ -69,7 +70,7 @@ int cStartScreen::unknownSlot2()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        gShapeRenderer.Unknown10 = 0.01f;
+        gShapeRenderer.Depth = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -107,7 +108,7 @@ int cStartScreen::unknownSlot6()
     graphics->IdentityView();
     graphics->SetPixelTest(2, 0, 0.08f);
     graphics->SetDrawLayer(6);
-    gShapeRenderer.Unknown10 = 0.01f;
+    gShapeRenderer.Depth = 0.01f;
     graphics->SetBlendMode(3);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -161,7 +162,7 @@ void cStartScreen::func_00183660()
     cTextBlock* box = &Text;
     box->setRect(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->clearText();
-    box->addText(appText(0x15E));
+    box->addText(appText(kOVDontRemoveCard));
     box->setLineHeight(box->LineHeight + 4.0f);
     box->setCentred(true);
     cAppMan::TheAppMan->GraphicsMan->SetBlendMode(3);
@@ -178,46 +179,46 @@ float cStartScreen::getButtonsWidth(int count, int buttons)
 
     if (count == 3) {
         if (buttons & 1) {
-            width = Picture.textExtent(appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
         } else {
-            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
         }
-        width += Picture.textExtent(appText(0x1BA), 0, 1.0f);
+        width += Picture.textExtent(appText(kOVRetry), 0, 1.0f);
         if (buttons & 0x10) {
-            width += Picture.textExtent(appText(0x154), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVCancel), 0, 1.0f);
         } else if (buttons & 8) {
-            width += Picture.textExtent(appText(0xC9B), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
         } else {
-            width += Picture.textExtent(appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width = Picture.textExtent(appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
         } else {
-            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
         }
         if (buttons & 4) {
-            width += Picture.textExtent(appText(0x1BA), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVRetry), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width += Picture.textExtent(appText(0x154), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVCancel), 0, 1.0f);
         } else if (buttons & 8) {
-            width += Picture.textExtent(appText(0xC9B), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
         } else {
-            width += Picture.textExtent(appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
         }
     } else if (count == 1) {
         if (buttons & 2) {
-            width = Picture.textExtent(appText(0xC9A), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
         } else if (buttons & 1) {
-            width = Picture.textExtent(appText(0x155), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
         } else if (buttons & 8) {
-            width = Picture.textExtent(appText(0xC9B), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width = Picture.textExtent(appText(0x154), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVCancel), 0, 1.0f);
         } else if (buttons & 4) {
-            width = Picture.textExtent(appText(0x1BA), 0, 1.0f);
+            width = Picture.textExtent(appText(kOVRetry), 0, 1.0f);
         } else {
-            width += Picture.textExtent(appText(0x162), 0, 1.0f);
+            width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
         }
     }
     width += count * 35.0f;
@@ -281,9 +282,9 @@ void cStartScreen::drawButtons(int buttons, int centred)
     }
     if (count == 3) {
         if (buttons & 1) {
-            width += drawButton(x, 340.0f, 1, appText(0x155));
+            width += drawButton(x, 340.0f, 1, appText(kOVContinue));
         } else {
-            width += drawButton(x, 340.0f, 2, appText(0xC9A));
+            width += drawButton(x, 340.0f, 2, appText(kOVContinueNoSave));
         }
         if (centred) {
             x += width;
@@ -291,9 +292,9 @@ void cStartScreen::drawButtons(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            width += drawButton(x, y, 4, appText(0x1BA));
+            width += drawButton(x, y, 4, appText(kOVRetry));
         } else {
-            width += drawButton(x, y, 0x20, appText(0x1BA));
+            width += drawButton(x, y, 0x20, appText(kOVRetry));
         }
         if (centred) {
             x += width;
@@ -301,17 +302,17 @@ void cStartScreen::drawButtons(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 0x10) {
-            drawButton(x, y, 0x10, appText(0x154));
+            drawButton(x, y, 0x10, appText(kOVCancel));
         } else if (buttons & 8) {
-            drawButton(x, y, 8, appText(0xC9B));
+            drawButton(x, y, 8, appText(kOVCancelManage));
         } else {
-            drawButton(x, y, 0x40, appText(0x162));
+            drawButton(x, y, 0x40, appText(kOVFormat));
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width += drawButton(x, 340.0f, 1, appText(0x155));
+            width += drawButton(x, 340.0f, 1, appText(kOVContinue));
         } else {
-            width += drawButton(x, 340.0f, 1, appText(0xC9A));
+            width += drawButton(x, 340.0f, 1, appText(kOVContinueNoSave));
         }
         if (centred) {
             x += width;
@@ -319,30 +320,30 @@ void cStartScreen::drawButtons(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            drawButton(x, y, 4, appText(0x1BA));
+            drawButton(x, y, 4, appText(kOVRetry));
         } else if (buttons & 0x20) {
-            drawButton(x, y, 0x20, appText(0x1BA));
+            drawButton(x, y, 0x20, appText(kOVRetry));
         } else if (buttons & 0x10) {
-            drawButton(x, y, 0x10, appText(0x154));
+            drawButton(x, y, 0x10, appText(kOVCancel));
         } else if (buttons & 8) {
-            drawButton(x, y, 8, appText(0xC9B));
+            drawButton(x, y, 8, appText(kOVCancelManage));
         } else {
-            drawButton(x, y, 0x40, appText(0x162));
+            drawButton(x, y, 0x40, appText(kOVFormat));
         }
     } else if (count == 1) {
         if (buttons & 1) {
-            drawButton(x, 340.0f, 1, appText(0x155));
+            drawButton(x, 340.0f, 1, appText(kOVContinue));
         }
         if (buttons & 2) {
-            drawButton(x, 340.0f, 2, appText(0xC9A));
+            drawButton(x, 340.0f, 2, appText(kOVContinueNoSave));
         } else if (buttons & 8) {
-            drawButton(x, 340.0f, 8, appText(0xC9B));
+            drawButton(x, 340.0f, 8, appText(kOVCancelManage));
         } else if (buttons & 0x10) {
-            drawButton(x, 340.0f, 0x10, appText(0x154));
+            drawButton(x, 340.0f, 0x10, appText(kOVCancel));
         } else if (buttons & 4) {
-            drawButton(x, 340.0f, 4, appText(0x1BA));
+            drawButton(x, 340.0f, 4, appText(kOVRetry));
         } else {
-            drawButton(x, 340.0f, 0x40, appText(0x162));
+            drawButton(x, 340.0f, 0x40, appText(kOVFormat));
         }
     }
 }
@@ -409,7 +410,7 @@ INCLUDE_ASM("main/loadscreens", func_001844C8);
 
 INCLUDE_ASM("main/loadscreens", func_00184508__FPvi);
 
-INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/loadscreens", func_00184528__9c2DRenderRC4tRGB);
 
 INCLUDE_ASM("main/loadscreens", func_00184538__FPv);
 

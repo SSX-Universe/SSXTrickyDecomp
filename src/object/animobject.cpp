@@ -2,17 +2,23 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #pragma implementation "animobject.h"
-// ai/ai.h isn't included: retail's name strings of this unit have none of the rider's motions, controls and states.
-#include "object/animobject.h"
-#include "object/railmannode.h"
-#include "object/scriptnode.h"
 #include "bx/appman.h"
+#include "util/courseresolve.h"
 #include "main/game.h"
+#include "intersect/tree.h"
+#include "animation/bdrload.h"
+#include "ai/aistatehandler.h"
+#include "object/railmannode.h"
+#include "object/animobject.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
+#include "object/scriptnode.h"
 #include "realmem.h"
 #include "render/lightman.h"
 #include "render/graphicsman.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
+#include "intersect/intersect.h"
 #include "ui/overlaycolours.h"
 
 // Here because the constructors have it in line.

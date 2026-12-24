@@ -1,10 +1,11 @@
 #include "common.h"
-#include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "ai/boarderhandler.h"
 #include "bx/bxobjnode.h"
 #include "intersect/intersect.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
-#ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 

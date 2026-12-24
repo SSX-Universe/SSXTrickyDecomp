@@ -6,15 +6,13 @@
 #include "ui/resultsoverlay.h"
 #endif
 #include "math/eamath.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "util/bxustr.h"
 #include "ui/textblock.h"
 #include "realmem.h"
 #include "ui/overlayman_callees.h"
 #include "string.h"
 
-// Adds src to the end of dest (a 16-bit strcat).
-void appendText(unsigned short* dest, const unsigned short* src);
 // Descriptive name: A space as a wide string.
 extern unsigned short kWideSpace[];
 
@@ -408,11 +406,11 @@ void cTextBlock::scrollUp()
 
 INCLUDE_ASM("ui/textblock", _GLOBAL_$I$__10cTextBlock);
 
-INCLUDE_ASM("ui/textblock", func_00196690__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/textblock", func_00196690__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/textblock", func_001966A8__FPv);
 
-INCLUDE_ASM("ui/textblock", func_001966E8__14cUnknown337FE8ffff);
+INCLUDE_ASM("ui/textblock", func_001966E8__9c2DRenderffff);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
@@ -422,5 +420,7 @@ unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question 
 // Descriptive name: The character that starts a line the scrolling text leaves empty.
 unsigned short kBlankLineMark[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
 unsigned short kWideSpace[] = { ' ', 0 };
-unsigned short D_00337E60[] = { '\\', 0 };
-unsigned short D_00337E68[] = { 0 };
+// Descriptive name: a backslash as a wide string; nothing refers to it.
+unsigned short kWideBackslash[] = { '\\', 0 };
+// Descriptive name: the empty wide string; nothing refers to it.
+unsigned short kWideEmptyString[] = { 0 };

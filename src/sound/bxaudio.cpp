@@ -29,6 +29,7 @@
 // The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+#include "sound/ssxSpeech.h"
 #endif
 
 // The volume controls' scale factors (unnamed).
@@ -53,11 +54,8 @@ extern float gIntroDuckLevel;
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 // Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
 int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
-void SayEventStart(cBXAudio* audio); // unnamed
-void FreeNarratorBreakpoints(cBXAudio* audio); // unnamed
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
@@ -262,7 +260,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
             *beatIndex = 0;
             Unknown3710 = 0;
         } else {
-            func_0021C6C0();
+            StopUberBeat();
         }
     }
     if (*beatIndex < beats) {
@@ -422,7 +420,7 @@ void cBXAudio::func_0020EE58(int a, float b)
         return;
     }
     UpdateJumpFade();
-    func_0021C6D0();
+    UpdateUberBeat();
     StartTunnelAmbience();
     switch (Unknown6E34) {
     case 2:
@@ -435,8 +433,8 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 4:
         if (STREAM_Requests(2) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
-            if (gGameData.Roster.Course == 7 || gGameData.Roster.Course == 3 ||
-                gGameData.Roster.Course == 8 || gGameData.Roster.Course == 0xB) {
+            if (gGameData.Roster.Course == kVenueUntracked || gGameData.Roster.Course == kVenueMesablanca ||
+                gGameData.Roster.Course == kVenueTokyoMegaplex || gGameData.Roster.Course == kVenueAlaska) {
                 track = Unknown6E44++;
                 if (Unknown6E44 >= 16) {
                     Unknown6E44 = 8;
@@ -453,7 +451,7 @@ void cBXAudio::func_0020EE58(int a, float b)
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
-        } else if (gGameData.Roster.Course != 10) {
+        } else if (gGameData.Roster.Course != kVenueTrickTutorial) {
             float speed = GetFocusRider(-1)->BoostPowerBar * 1.5f;
             float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
@@ -541,7 +539,7 @@ void cBXAudio::StartMenuMusic()
     } else {
         MUSIC_Play("MENU", 0xC, GetCurrAppliedVolumePtr(1));
     }
-    func_00225380(0);
+    sendUrgentEvent(0);
     MUSIC_Pause();
     Unknown6E68 = 10;
     STREAM_Update();
@@ -971,20 +969,20 @@ void cBXAudio::InGameLoad()
     ASYNCSYS_Init(0, 0);
     SPEECH_CreateChannel(0, 0, "NARR", GetCurrAppliedVolumePtr(2), 2);
     switch (gGameData.Roster.Course) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case kVenueGaribaldi:
+    case kVenueSnowdream:
+    case kVenueElysiumAlps:
+    case kVenueMesablanca:
+    case kVenueMerquryCity:
+    case kVenueAlohaIceJam:
+    case kVenuePipedream:
+    case kVenueTokyoMegaplex:
+    case kVenueBigAirDome:
+    case kVenueTrickTutorial:
+    case kVenueAlaska:
         SPEECH_LoadConfig(0, "MC");
         break;
-    case 7:
+    case kVenueUntracked:
         break;
     }
     LoadBoardPrograms();
@@ -1064,7 +1062,7 @@ void cBXAudio::InGameInit()
     ResumeAudio();
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         SetAudioUpdateState(6);
-    } else if (gGameData.Roster.Mode == 6) {
+    } else if (gGameData.Roster.Mode == kGameModeLesson) {
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
             MUSIC_NextSong();
@@ -1182,7 +1180,7 @@ void cBXAudio::RestartEvent()
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
     ResumeAudio();
-    if (gGameData.Roster.Mode != 6) {
+    if (gGameData.Roster.Mode != kGameModeLesson) {
         MUSIC_Stop();
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
@@ -1192,8 +1190,8 @@ void cBXAudio::RestartEvent()
         MUSIC_Pause();
     }
     switch (gGameData.Roster.Mode) {
-    case 4:
-    case 5:
+    case kGameModeCircuitRace:
+    case kGameModeCircuitShowoff:
         SetAudioUpdateState(2);
         StartAmbience(1);
         break;
@@ -1520,9 +1518,9 @@ void cBXAudio::func_00212680()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002128D8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPanelClose__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002128D8()
+void cBXAudio::PlayPanelClose()
 {
     if (Unknown3714) {
         SNDSYS_entercritical();
@@ -1536,9 +1534,9 @@ void cBXAudio::func_002128D8()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212960__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPanelOpen__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00212960()
+void cBXAudio::PlayPanelOpen()
 {
     if (Unknown3714 || Unknown7454) {
         SNDSYS_entercritical();
@@ -1626,9 +1624,9 @@ void cBXAudio::PlayMenuSelect()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00213B38__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPointMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00213B38()
+void cBXAudio::PlayPointMove()
 {
     SFX_Begin(0, 0x7C);
     OPTS_VolControl(GetCurrAppliedVolumePtr(4));
@@ -1657,9 +1655,9 @@ void cBXAudio::PlayMenuBack()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002141D0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPointRefused__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_002141D0()
+void cBXAudio::PlayPointRefused()
 {
     SNDSYS_entercritical();
     int over = SNDover(Unknown6E48) != 0;
@@ -1673,9 +1671,9 @@ void cBXAudio::func_002141D0()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00214428__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayReplayPanelMove__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00214428()
+void cBXAudio::PlayReplayPanelMove()
 {
     SFX_Begin(0, 0x7D);
     OPTS_VolControl(GetCurrAppliedVolumePtr(4));
@@ -1683,9 +1681,9 @@ void cBXAudio::func_00214428()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00214650__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayReplayCameraChange__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00214650()
+void cBXAudio::PlayReplayCameraChange()
 {
     SFX_Begin(0, 0x7F);
     OPTS_VolControl(GetCurrAppliedVolumePtr(4));
@@ -1759,9 +1757,9 @@ void cBXAudio::UnloadLoadingScreenBank()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00214DD0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayTextTyping__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_00214DD0()
+void cBXAudio::PlayTextTyping()
 {
     SFX_Play2D(13, 16);
 }
@@ -1836,8 +1834,8 @@ void cBXAudio::StartAmbience(int flag)
     STREAM_Create(2, GetCurrAppliedVolumePtr(1), 0x10, 0x37000);
     STREAM_SetBigFile(2, path);
     Unknown6E44 = 0;
-    if (gGameData.Roster.Course != 7 && gGameData.Roster.Course != 3 && gGameData.Roster.Course != 8 &&
-        gGameData.Roster.Course != 0xB) {
+    if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca &&
+        gGameData.Roster.Course != kVenueTokyoMegaplex && gGameData.Roster.Course != kVenueAlaska) {
         if (!flag) {
             STREAM_Queue(2, 1000, 0, 0);
             STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
@@ -1872,7 +1870,7 @@ void cBXAudio::PlayReplayMusic()
 {
     int count = getCurrentSongIndex() + 8;
     MUSIC_Play(0, count, GetCurrAppliedVolumePtr(1));
-    func_00225380(0);
+    sendUrgentEvent(0);
     SetControl(0x50);
 }
 #endif
@@ -1886,7 +1884,7 @@ void cBXAudio::StartEvent()
     SetAudioUpdateState(6);
     StopAllRiderSounds();
     StopAmbience();
-    if (gGameData.Roster.Mode == 6) {
+    if (gGameData.Roster.Mode == kGameModeLesson) {
         SetControl(BXrand() % 100);
     } else {
         if (ReplayMode()) {
@@ -2082,7 +2080,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
         return;
     }
-    if (gGameData.Roster.Course == 4 && sound == 0x7A) {
+    if (gGameData.Roster.Course == kVenueMerquryCity && sound == 0x7A) {
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
@@ -2540,7 +2538,7 @@ void cBXAudio::TurboDeny(cBoarder* rider)
         SFX_Begin(0, 0x6C);
         OPTS_VolControl(GetCurrAppliedVolumePtr(4));
         SFX_End();
-        func_00233E78(rider);
+        SayTurboDeny(rider);
     }
 }
 #endif
@@ -2600,9 +2598,9 @@ void cBXAudio::PlayTimeBonusSound(float value)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021A210__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayPointsCount__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021A210()
+void cBXAudio::PlayPointsCount()
 {
     SNDSYS_entercritical();
     int over = SNDover(Unknown742C) != 0;
@@ -2833,7 +2831,6 @@ tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const cha
 
 INCLUDE_ASM("sound/bxaudio", RunBoardProgram__FP10tBoardProgP8cBoarderPiT2);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // Descriptive name: reads the int emitInt wrote.
 static inline int readInt(tBoardProg* program)
 {
@@ -2859,7 +2856,6 @@ static inline int pop(tBoardProg* program)
 // Runs a surface's sound program (CompileBoardProgram compiles it) for the rider, giving the volume and the bend.
 void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* bend)
 {
-    int value;
     int done = 0;
     program->CodePos = 0;
     program->StackDepth = 0;
@@ -2916,16 +2912,14 @@ void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* bend)
             program->Value = -program->Value;
             break;
         case 11:
-            value = program->Value;
-            if (value < 0) {
-                program->Value = -value;
+            if (program->Value < 0) {
+                program->Value = -program->Value;
             }
             break;
         case 12: {
-            value = program->Value;
             int low = readInt(program);
             int high = readInt(program);
-            program->Value = BXAUDIO_CLAMP(value, low, high);
+            program->Value = BXAUDIO_CLAMP(program->Value, low, high);
             break;
         }
         case 13:
@@ -3115,7 +3109,7 @@ void cBXAudio::UpdateJumpFade()
     gWindFadesMusic = 0;
     if (!ReplayMode() && airTime > 1.5f) {
         int lowest = 0x10;
-        if (gGameData.Roster.Course == 7) {
+        if (gGameData.Roster.Course == kVenueUntracked) {
             lowest = 0x32;
         }
         cAirPredictor* jump = &rider->AirPredictor;
@@ -3470,17 +3464,17 @@ void cBXAudio::LoadAmbienceNames(const char* path)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C5F0__8cBXAudioiii);
+INCLUDE_ASM("sound/bxaudio", ScaleByRatio__8cBXAudioiii);
 #ifdef SKIP_ASM
-int cBXAudio::func_0021C5F0(int a, int b, int c)
+int cBXAudio::ScaleByRatio(int a, int b, int c)
 {
     return a * c / b;
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C610__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", StartUberBeat__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C610(cBoarder* rider)
+void cBXAudio::StartUberBeat(cBoarder* rider)
 {
     if (Unknown3844 && mSongInstance && Unknown3700) {
         if (ReplayMode()) {
@@ -3494,37 +3488,37 @@ void cBXAudio::func_0021C610(cBoarder* rider)
                 Unknown6E84 = 0x5A;
             }
             startBeatTracking(rider);
-            func_002337C8(rider);
+            SayUberStart(rider);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C6C0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", StopUberBeat__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C6C0()
+void cBXAudio::StopUberBeat()
 {
     Unknown6E7C = 0;
     stopBeatTracking();
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021C6D0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", UpdateUberBeat__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021C6D0()
+void cBXAudio::UpdateUberBeat()
 {
     if (Unknown3708 != 0) {
         int done = Unknown6E7C->UberStateSec <= 0.0f;
         if (done != 0) {
-            func_0021C6C0();
+            StopUberBeat();
         }
     }
     if (Unknown6E80 == 0) {
         return;
     }
     if (Unknown6E90 != 0 && Unknown6E94 < Unknown6E80->RiderMetrix.Totals.NumUberTricks) {
-        func_0021C6C0();
-        func_0021E248();
+        StopUberBeat();
+        PlayUberLanded();
         Unknown6E94 = Unknown6E80->RiderMetrix.Totals.NumUberTricks;
         Unknown6E88 = 0;
         Unknown6E90 = 0;
@@ -3532,14 +3526,14 @@ void cBXAudio::func_0021C6D0()
         Unknown6E80 = 0;
     }
     if (Unknown6E88 != 0 && Unknown6E80->UberStateSec <= 0.0f) {
-        func_0021DFE8();
+        PlayUberExpired();
         Unknown6E8C = 0;
         Unknown6E88 = 0;
         Unknown6E80 = 0;
     }
     if (Unknown6E8C != 0 && Unknown6E80->UberStateSec < 2.7f) {
-        func_0021C6C0();
-        func_0021DDC0();
+        StopUberBeat();
+        PlayUberEnding();
         Unknown6E8C = 0;
     }
 }
@@ -3597,7 +3591,7 @@ void cBXAudio::func_0021C960()
     func_00212680();
     if (Unknown3714 == 0) {
         Unknown7454 = 1;
-        func_00212960();
+        PlayPanelOpen();
     }
 }
 #endif
@@ -3760,9 +3754,9 @@ void cBXAudio::EndJukebox()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021D0B0__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", RequestTunnelAmbience__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021D0B0(int value)
+void cBXAudio::RequestTunnelAmbience(int value)
 {
     Unknown7428 = value;
     Unknown7420 = 1;
@@ -3866,7 +3860,7 @@ void cBXAudio::MaxPowerEvent(cBoarder* rider)
         if (rider->FinishTime < 0) {
             cBoarder* focus = GetFocusRider(-1);
             if (focus == rider) {
-                func_0021C6D0();
+                UpdateUberBeat();
                 Unknown6E80 = focus;
                 Unknown6E94 = focus->RiderMetrix.Totals.NumUberTricks;
                 MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
@@ -3884,9 +3878,9 @@ void cBXAudio::MaxPowerEvent(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021DDC0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayUberEnding__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021DDC0()
+void cBXAudio::PlayUberEnding()
 {
     SFX_Begin(5, 1);
     OPTS_VolControl(GetCurrAppliedVolumePtr(6));
@@ -3894,9 +3888,9 @@ void cBXAudio::func_0021DDC0()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021DFE8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayUberExpired__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021DFE8()
+void cBXAudio::PlayUberExpired()
 {
     SNDSYS_entercritical();
     int over = SNDover(Unknown7458) != 0;
@@ -3910,9 +3904,9 @@ void cBXAudio::func_0021DFE8()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E248__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PlayUberLanded__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021E248()
+void cBXAudio::PlayUberLanded()
 {
     SNDSYS_entercritical();
     int over = SNDover(Unknown7458) != 0;

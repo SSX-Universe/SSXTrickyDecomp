@@ -50,16 +50,18 @@ public:
     void updateScene();
     // Descriptive name: starts a script of the camera.
     void startScript(const char* name, int arg);
-    int func_00175E50();
+    // Descriptive name: whether a script holds the camera.
+    int isScriptPlaying();
     // Descriptive name: puts the view at the start of the course's first path.
     void setAtStart();
-    void func_00173A60();
+    // Descriptive name: starts the view anew, of the replay camera when it is on.
+    void restartActiveView();
     // Descriptive name: resets the camera, with the second of the player's views.
     void resetToDefault();
     // Descriptive name: resets the camera and keeps the view the player chose.
     void reset();
     // Descriptive name: the shot to draw with, the shared camera's if that is in use.
-    const tCamShot* getSharedShot(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    const tCamShot* getSharedShot(); // the shot at 0x42C, of the camera at 0x3368B0 when gReplayCameraOn is set
     // Descriptive name: this camera's own shot.
     const tCamShot* getShot();
     // Descriptive name: the number of the present view among the player's four.
@@ -74,7 +76,8 @@ public:
     int getTargetRider(int target);
     // Descriptive name: sets the mode.
     void setMode(int mode);
-    void func_001776F0(int value);
+    // Descriptive name: goes to the view through the rider's eyes, or back to the mode before it.
+    void setEyesView(int value);
     // Descriptive name: keeps the targets of the last frame and makes the targets follow their riders.
     void updateTargets();
     // Descriptive name: moves the view towards where the camera wants it, or puts it there.
@@ -83,7 +86,8 @@ public:
     void updateCamera(const char* name);
     // Descriptive name: works out how dark the view is during a fade.
     void updateFade();
-    void func_00174C58(CamCamera& camera);
+    // Descriptive name: takes the near plane of the camera and moves the fade on.
+    void finishShot(CamCamera& camera);
     // Descriptive name: uses a camera unless a script or a path has the view.
     void useCameraIfFree(const char* name);
     // Descriptive name: moves the view from one camera to another.
@@ -98,7 +102,8 @@ public:
     void updatePath();
     // Descriptive name: goes to the next or the previous mode the player can choose.
     void changeMode(int back);
-    void func_00177758(float first, float second);
+    // Descriptive name: shakes the camera for a time, by a part of its distance.
+    void startShake(float first, float second);
 
     /* 0x000 */ int Unknown000; // the player's choice, 0 to 3
     /* 0x004 */ int Unknown004;
@@ -147,6 +152,7 @@ struct tCamModeName {
     int Mode;
     const char* Name;
 };
-extern tCamModeName D_00336608[8];
+// Descriptive name: the camera of each camera mode.
+extern tCamModeName kCameraModeNames[8];
 
 #endif /* CAMERA_BXCAMERA_H */

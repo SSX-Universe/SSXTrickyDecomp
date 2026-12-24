@@ -7,7 +7,25 @@ class tRaceRoster;
 // Descriptive names, both: retail's code shows that these are enums, as setupPlayer and setupComputer load them ahead of
 // earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
 // alias. The constants aren't known; those here only give the range of the values that occur.
-enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into gRiderRecords; RIDER_COUNT also stands for none
+// A rider's number, an index into gRiderRecords, which has the names. RIDER_COUNT also stands for none.
+enum tRiderId {
+    RIDER_NONE = -1,
+    RIDER_EDDIE,
+    RIDER_KAORI,
+    RIDER_LUTHER,
+    RIDER_MAC,
+    RIDER_MOBY,
+    RIDER_ZOE,
+    RIDER_JP,
+    RIDER_ELISE,
+    RIDER_PSYMON,
+    RIDER_SEEIAH,
+    RIDER_BRODI,
+    RIDER_MARISOL,
+    RIDER_COUNT
+};
+// Descriptive names: what a rider is to another one. Each has one friend and one rival.
+enum tRelation { RELATION_NEUTRAL, RELATION_FRIEND, RELATION_RIVAL };
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
 // Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how the opening is shown.
 // Enums rather than ints: retail keeps the roster's ints in registers across the stores of these.

@@ -39,7 +39,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
     do {
         retry = 0;
         if (mem->mutex) {
-            func_002CF4D0(mem->mutex);
+            takeThreadLock(mem->mutex);
         }
         int alignmask = mem->defaultalign - 1;
         int blockmask;
@@ -159,7 +159,7 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             retry = MEM_allocfailcallback(name, size, flags);
         }
         if (mem->mutex) {
-            func_002CF550(mem->mutex);
+            releaseThreadLock(mem->mutex);
         }
     } while (retry == 1);
     return result;

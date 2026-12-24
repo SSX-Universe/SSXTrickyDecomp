@@ -6,6 +6,7 @@
 #include "math/matrix3.h"
 #include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "ai/skelsequencelist.h"
 #include "ai/animbank.h"
 #include "util/menu.h"
 #endif
@@ -13,11 +14,12 @@
 #include "math/eamath.h"
 
 #ifdef SKIP_ASM
+const tAnimKey kAnimIDInvalid = { 0xFFFF, 0xFFFF };
+
 // Descriptive name: the shortest turn from one set of angles to another.
 t3Vector getShortestTurn(const t3Vector& from, const t3Vector& to);
 // Descriptive name: turns part of the way from one set of angles to another.
 void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
-void fSinCos(float angle, float* sine, float* cosine);
 #endif
 
 INCLUDE_ASM("animation/skelsequence", getShortestTurn__FRC8t3VectorT0);
@@ -564,9 +566,6 @@ void cSkelSequence::unknownSlot0()
 INCLUDE_ASM("animation/skelsequence", __13cSkelSequence);
 
 INCLUDE_RODATA("animation/skelsequence", kAnimIDInvalid);
-#ifdef SKIP_ASM
-extern const tAnimKey kAnimIDInvalid = { 0xFFFF, 0xFFFF };
-#endif
 
 INCLUDE_RODATA("animation/skelsequence", D_0039E470);
 

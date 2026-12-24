@@ -105,8 +105,10 @@ public:
     // Plays a sound three times, at 250, 500 and 750 ms.
     // Descriptive name: plays a sound three times, at 250, 500 and 750 ms, when a trick goal is done.
     void PlayTrickGoalSound();
-    void func_0021C610(cBoarder* rider);
-    void func_002337C8(cBoarder* rider);
+    // Descriptive name: starts to follow the beat, for a full boost bar.
+    void StartUberBeat(cBoarder* rider);
+    // Descriptive name: says the line for a full boost bar.
+    void SayUberStart(cBoarder* rider);
     virtual void Unknown_2(); // empty
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // SSX 3's name
     // Descriptive name: ends the music's change a second after a music event, unless another one has begun.
@@ -142,11 +144,16 @@ public:
     // Take the rider the sound system object was called for.
     void func_00218318(cBoarder* rider);
     void func_00218B68(cBoarder* rider);
-    void func_0021C6C0();
-    void func_0021C6D0();
-    void func_0021DDC0();
-    void func_0021DFE8();
-    void func_0021E248();
+    // Descriptive name: stops to follow the beat.
+    void StopUberBeat();
+    // Descriptive name: ends the beat and plays the sounds when the uber state runs out or its trick is landed.
+    void UpdateUberBeat();
+    // Descriptive name: the sound of the last seconds of the uber state.
+    void PlayUberEnding();
+    // Descriptive name: the sound of an uber state that has run out.
+    void PlayUberExpired();
+    // Descriptive name: the sound of an uber trick that is landed.
+    void PlayUberLanded();
     void MaxPowerEvent(cBoarder* rider);
     void InGameDeInit();
     void func_0020EE58(int a, float b); // unnamed
@@ -224,10 +231,12 @@ public:
     void func_002123F8();
     void func_00212428();
     void func_002129F8(int value);
-    void func_00214DD0();
+    // Descriptive name: the sound of a text that is typed out.
+    void PlayTextTyping();
     void PlayPauseSound();
     void CountdownBeep();
-    void func_0021A210();
+    // Descriptive name: the tick of the points that count up.
+    void PlayPointsCount();
     void func_0021C930();
     void func_0021C868();
     void func_0021C8A8();
@@ -280,12 +289,16 @@ public:
     void EndJukebox();
     // Descriptive name: Tells whether the song of the jukebox has ended.
     int IsJukeboxSongDone();
-    void func_0021D0B0(int value);
-    int func_0021C5F0(int a, int b, int c);
+    // Descriptive name: asks for the ambience of a kind of tunnel, which StartTunnelAmbience starts.
+    void RequestTunnelAmbience(int value);
+    // Descriptive name: a times c over b.
+    int ScaleByRatio(int a, int b, int c);
     void func_0021C960();
     void func_00212680();
-    void func_002128D8();
-    void func_00212960();
+    // Descriptive name: the sound of a panel that closes.
+    void PlayPanelClose();
+    // Descriptive name: the sound of a panel that opens.
+    void PlayPanelOpen();
     // Called from the AI and the lessons with the sound system object.
     // Descriptive name: Stops the AI speech.
     void StopAISpeech();
@@ -309,7 +322,8 @@ public:
     // Sounds of a rider (called by the rider with the sound system object).
     void TurboOn(cBoarder* rider, int flag);
     void TurboDeny(cBoarder* rider);
-    void func_00233EE0(cBoarder* rider);
+    // Descriptive name: counts the rider's checkpoints and says the line for one.
+    void SayCheckpoint(cBoarder* rider);
     // The announcer (in sound/ssxSpeech).
     // Descriptive name: Plays the narrator's line for the point distribution screen.
     void SayPointDistribution(int index);
@@ -324,7 +338,8 @@ public:
     // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.
     void SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points);
     void func_00233740(cBoarder* rider);
-    void func_00233BA0(cBoarder* rider, int previous, int current);
+    // Descriptive name: says the player's change of the ranking.
+    void SayRankingChange(cBoarder* rider, int previous, int current);
     // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
     void SayTimeUp();
     void func_00234558(cBoarder* rider, int value);
@@ -332,14 +347,18 @@ public:
     // Called by the in-game overlays with the sound system object.
     // Descriptive name: Plays the menu's select sound.
     void PlayMenuSelect();
-    void func_00213B38();
-    void func_00214428();
-    void func_00214650();
+    // Descriptive name: the sound of a point that is moved.
+    void PlayPointMove();
+    // Descriptive name: the sound of the replay panel's move.
+    void PlayReplayPanelMove();
+    // Descriptive name: the sound for the replay's next camera.
+    void PlayReplayCameraChange();
     // Descriptive name: Plays the menu's move sound.
     void PlayMenuMove();
     // Descriptive name: Plays the menu's back sound.
     void PlayMenuBack();
-    void func_002141D0();
+    // Descriptive name: the sound of a point that can't be moved.
+    void PlayPointRefused();
     void RestartEvent();
     void InGameInit();
     // Descriptive name: opens the stream of the ambience file listed for the current track, and queues its first
@@ -393,7 +412,8 @@ public:
     void PlayVolumeTick(int which);
     void func_00216D58(cBoarder* rider);
     void Lift(cBoarder* rider, int a2);
-    void func_00233E78(cBoarder* rider);
+    // Descriptive name: says the line for a boost that is refused.
+    void SayTurboDeny(cBoarder* rider);
 
     /* 0x3830 */ bool Unknown3830;
     /* 0x3834 */ int mPreset; // SSX 3's name

@@ -21,4 +21,7 @@ public:
     /* 0x88 */ int Handle;
 };
 
+// Descriptive name: Clears the table of 100 big-file requests.
+void clearAsyncBigFileRequests();
+
 #endif /* BX_ASYNCBIGFILE_H */

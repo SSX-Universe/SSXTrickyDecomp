@@ -8,9 +8,10 @@
 #include "render/ps2drawstate.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include <string.h>
+#include "render/ps2screentint.h"
 
 // The orders of the 4 and 8 bit texture swizzles (SSX 3's kSwizzle4Order, kSwizzle8Order, and the block and column orders
 // of each).
@@ -411,7 +412,7 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
         }
     }
     if (flags & 0x10) {
-        gShapeRenderer.func_0019BDF8(drawX, drawY, height, width, top, left, right, bottom);
+        gShapeRenderer.drawRotRect(drawX, drawY, height, width, top, left, right, bottom);
     } else {
         gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, top, left, right, bottom);
     }
@@ -484,7 +485,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         }
     }
     if (flags & 0x10) {
-        gShapeRenderer.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left,
+        gShapeRenderer.drawRotRect(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left,
             right, bottom);
     } else {
         gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top,
@@ -546,11 +547,11 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             tileX = drawX;
             if (flags & 0x10) {
                 for (j = 0; j < columns; j++) {
-                    gShapeRenderer.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                    gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                     tileX += tileWidth;
                 }
                 if (columns != tilesX) {
-                    gShapeRenderer.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
+                    gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
                                              top + (bottom - top) * (tilesX - columns));
                 }
             } else {
@@ -572,11 +573,11 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             left += (right - left) * (1.0f - (tilesY - rows));
             tileHeight = drawY + height - tileY;
             for (j = 0; j < columns; j++) {
-                gShapeRenderer.func_0019BDF8(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                 tileX += tileWidth;
             }
             if (columns != tilesX) {
-                gShapeRenderer.func_0019BDF8(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
+                gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left, right,
                                          top + (bottom - top) * (tilesX - columns));
             }
         } else {
@@ -696,7 +697,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom,
+                    gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, tileHeight, leftBottom, leftTop, rightBottom,
                         rightTop, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
@@ -705,7 +706,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop,
+                    gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, tileHeight, leftBottom, leftTop,
                         rightBottom, rightTop, top, left, right,
                                              top + (bottom - top) * (tilesX - columns));
                 }
@@ -760,7 +761,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                gShapeRenderer.func_0019BF90(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom,
+                gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, lastHeight, leftBottom, leftTop, rightBottom,
                     rightTop, top, lastLeft, right, bottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
@@ -769,7 +770,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                gShapeRenderer.func_0019BF90(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop,
+                gShapeRenderer.drawRotRect(tileX, tileY, drawX + width - tileX, lastHeight, leftBottom, leftTop,
                     rightBottom, rightTop, top, lastLeft, right,
                                          top + (bottom - top) * (tilesX - columns));
             }

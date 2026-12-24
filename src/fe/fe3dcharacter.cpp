@@ -87,11 +87,11 @@ void cFE3DCharacter::fillEntry()
     const tBoardInfo* board = &gBoardInfo[Rider][Board];
     Entry->IsGoofy = static_cast<tEntryValue>(0);
     Entry->BoardKind = board->Unknown08;
-    Entry->Unknown48 = gGameData.func_0016B1D0(Rider, Board);
-    Entry->Unknown50 = gGameData.func_0016B220(Rider, 0);
-    Entry->Unknown4C = gGameData.func_0016B1F8(Rider, Body);
-    Entry->Unknown58 = gGameData.func_0016B270(Rider, 0);
-    Entry->Unknown54 = gGameData.func_0016B248(Rider, 0);
+    Entry->Unknown48 = gGameData.getBoardTextureId(Rider, Board);
+    Entry->Unknown50 = gGameData.getBodyModelId(Rider, 0);
+    Entry->Unknown4C = gGameData.getSuitTextureId(Rider, Body);
+    Entry->Unknown58 = gGameData.getHeadModelId(Rider, 0);
+    Entry->Unknown54 = gGameData.getHeadTextureId(Rider, 0);
     const tRiderRecord* rider = &gRiderRecords[Rider];
     Entry->Rider = rider->Unknown00;
     Entry->Scale = rider->Unknown24;
@@ -106,7 +106,7 @@ void cFE3DCharacter::startLoad()
 {
     fillEntry();
     tBoarderLoadFlags flags;
-    flags.func_00201A38();
+    flags.setForFrontEnd();
     Boarder->setEntry(Rider, Entry);
     Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
     Unknown0A0 = 3;
@@ -137,8 +137,6 @@ int cFE3DCharacter::func_002663E8()
 
 INCLUDE_ASM("fe/fe3dcharacter", render__14cFE3DCharacteri);
 #ifdef SKIP_ASM
-void fSinCos(float angle, float* sine, float* cosine);
-
 // Turns the matrix into the rotation by the angle about the axis (SSX 3's t4Matrix::setRotation).
 inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
@@ -242,7 +240,7 @@ void cFE3DCharacter::render(int value)
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
         graphics->SetBlendMode(1);
-        Boarder->Model.func_00208010(0);
+        Boarder->Model.drawFullDetail(0);
         graphics->SetDepthMask(1);
         graphics->SetBlendMode(3);
         Lights.Ambient.X = red;
@@ -252,7 +250,7 @@ void cFE3DCharacter::render(int value)
                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
         graphics->SetLightMats(lights);
         graphics->SetDepthMask(0);
-        Boarder->Model.func_00208010(0);
+        Boarder->Model.drawFullDetail(0);
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(1, 2, 0.08f);
         graphics->PopDrawState();
@@ -301,7 +299,7 @@ void cFE3DCharacter::update()
                 Boarder->RiderAnim.play(0x2F9, 0, 5);
                 break;
             case 1:
-                switch (cAppMan::TheAppMan->FE3D->func_00265758()) {
+                switch (cAppMan::TheAppMan->FE3D->getNextAnimVariant()) {
                 case 0:
                     Boarder->RiderAnim.play(0x2FA, 0, 5);
                     break;

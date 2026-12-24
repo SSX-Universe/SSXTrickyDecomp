@@ -9,8 +9,6 @@
 #include "ui/overlaycolours.h"
 #endif
 
-void fSinCos(float angle, float* sine, float* cosine);
-float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM
 // Descriptive name: The rider's collision spheres tested while on the ground.
 unsigned int kGroundSphereMask = 3;
@@ -99,7 +97,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
         if (pathFactor >= 0.0f) {
             along += pathFactor * attribute * accel;
         }
-        if (RiderAnim.getCurrentAnimID(0) == 0x221) {
+        if (RiderAnim.getCurrentAnimID(0) == kAID_J_2GO) {
             start += attribute * 0.2f * accel;
         }
         force += start < along ? along : start;

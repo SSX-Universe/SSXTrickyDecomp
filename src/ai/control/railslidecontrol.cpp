@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "ai/boarderhandler.h"
 #include "ui/overlaycolours.h"
+#include "ai/control/railslidecontrol.h"
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", func_00106DC0__FP8cBoarder);
@@ -51,7 +52,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(1.5707964f);
             RiderAnim.setHeadingOffset(1.5707964f);
         }
-        RiderAnim.play(0x257, 0, 5);
+        RiderAnim.play(kAID_RS_BSANTIC, 0, 5);
     } else if (RailslideMode == 3) {
         if (BoardKind == 2 && Entry->IsGoofy) {
             if (!IsRidingFakie) {
@@ -74,7 +75,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(-1.5707964f);
             RiderAnim.setHeadingOffset(-1.5707964f);
         }
-        RiderAnim.play(0x256, 0, 5);
+        RiderAnim.play(kAID_RS_FSANTIC, 0, 5);
     } else if (RailslideMode == 2) {
         if (BoardKind == 2) {
             if (Entry->IsGoofy) {
@@ -95,7 +96,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(3.1415927f);
             RiderAnim.setHeadingOffset(3.1415927f);
         }
-        RiderAnim.play(0x255, 0, 5);
+        RiderAnim.play(kAID_RS_FAKIE, 0, 5);
     } else {
         if (BoardKind == 2 && Entry->IsGoofy) {
             if (!IsRidingFakie) {
@@ -108,7 +109,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(3.1415927f);
             RiderAnim.setHeadingOffset(0.0f);
         }
-        RiderAnim.play(0x254, 0, 5);
+        RiderAnim.play(kAID_RS_CYCLEBASE, 0, 5);
     }
     func_00106DC0(this);
 }
@@ -169,7 +170,7 @@ void cRailSlideControl::updateTurn()
         break;
     case 3:
         RailslideMode = tUnknown1DC_1;
-        RiderAnim.play(0x254, 0, 5);
+        RiderAnim.play(kAID_RS_CYCLEBASE, 0, 5);
         break;
     case 4:
         if (BoardKind == 2) {
@@ -183,15 +184,15 @@ void cRailSlideControl::updateTurn()
             RiderAnim.Unknown014 = 1;
         }
         RailslideMode = tUnknown1DC_2;
-        RiderAnim.play(0x255, 0, 5);
+        RiderAnim.play(kAID_RS_FAKIE, 0, 5);
         break;
     case 2:
         RailslideMode = tUnknown1DC_3;
-        RiderAnim.play(0x256, 0, 5);
+        RiderAnim.play(kAID_RS_FSANTIC, 0, 5);
         break;
     case 1:
         RailslideMode = tUnknown1DC_4;
-        RiderAnim.play(0x257, 0, 5);
+        RiderAnim.play(kAID_RS_BSANTIC, 0, 5);
         break;
     }
     func_00106DC0(this);
@@ -218,7 +219,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(-1.5707964f);
             }
-            RiderAnim.play(0x258, 0, 5);
+            RiderAnim.play(kAID_RSR_REG2FS, 0, 5);
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 2:
@@ -231,7 +232,7 @@ void cRailSlideControl::turnOnRail(int arg)
                 RiderAnim.changeIsFlipped(0);
                 RiderAnim.setHeadingOffset(1.5707964f);
             }
-            RiderAnim.play(0x25B, 0, 5);
+            RiderAnim.play(kAID_RSR_FAKIE2BS, 0, 5);
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 3:
@@ -240,7 +241,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(3.1415927f);
             }
-            RiderAnim.play(0x25D, 0, 5);
+            RiderAnim.play(kAID_RSR_FS2FAKIE, 0, 5);
             cRailSlideControlState::Unknown08 = 4;
             break;
         case 4:
@@ -249,7 +250,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(0.0f);
             }
-            RiderAnim.play(0x25E, 0, 5);
+            RiderAnim.play(kAID_RSR_BS2REG, 0, 5);
             cRailSlideControlState::Unknown08 = 3;
             break;
         }
@@ -265,7 +266,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(1.5707964f);
             }
-            RiderAnim.play(0x25A, 0, 5);
+            RiderAnim.play(kAID_RSR_REG2BS, 0, 5);
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 2:
@@ -278,7 +279,7 @@ void cRailSlideControl::turnOnRail(int arg)
                 RiderAnim.changeIsFlipped(0);
                 RiderAnim.setHeadingOffset(-1.5707964f);
             }
-            RiderAnim.play(0x259, 0, 5);
+            RiderAnim.play(kAID_RSR_FAKIE2FS, 0, 5);
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 3:
@@ -287,7 +288,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(0.0f);
             }
-            RiderAnim.play(0x25C, 0, 5);
+            RiderAnim.play(kAID_RSR_FS2REG, 0, 5);
             cRailSlideControlState::Unknown08 = 3;
             break;
         case 4:
@@ -296,7 +297,7 @@ void cRailSlideControl::turnOnRail(int arg)
             } else {
                 RiderAnim.setHeadingOffset(3.1415927f);
             }
-            RiderAnim.play(0x25F, 0, 5);
+            RiderAnim.play(kAID_RSR_BS2FAKIE, 0, 5);
             cRailSlideControlState::Unknown08 = 4;
             break;
         }

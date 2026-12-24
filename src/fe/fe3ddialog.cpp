@@ -11,12 +11,11 @@
 #include "render/graphicsman.h"
 #include "ui/overlayman_callees.h"
 #include "render/bxps2tex.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "realmem.h"
-void* getOverlay(void* object, int index); // the overlay record of an icon
 #endif
 
 INCLUDE_RODATA("fe/fe3ddialog", D_003A9D00);
@@ -180,7 +179,7 @@ void cFE3DDialog::update()
 
 INCLUDE_ASM("fe/fe3ddialog", _GLOBAL_$I$__11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3ddialog", func_00268CE0__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("fe/fe3ddialog", func_00268CE0__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("fe/fe3ddialog", isDialog__11cFE3DDialog);
 

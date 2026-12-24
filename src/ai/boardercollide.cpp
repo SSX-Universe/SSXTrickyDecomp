@@ -1,4 +1,5 @@
 #include "common.h"
+#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "intersect/intersect.h"
@@ -8,20 +9,17 @@
 #include "object/objunknown346488.h"
 #include "object/railmannode.h"
 #include "object/scriptnode.h"
+#include "main/memcard.h"
 #include "sound/bxaudio.h"
-#ifdef SKIP_ASM
+#include "main/lessonman.h"
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
+
+// Descriptive name: The spins of which a hard bump gives a rider one at random.
+extern const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
 #endif
 
-unsigned int _AIrand(); // a random number
-void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void func_00233CB8(cBXAudio* audio, cBoarder* rider);
-void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
-void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
-
 #ifdef SKIP_ASM
-// Descriptive name: The spins of which a hard bump gives a rider one at random.
-extern const float kBumpSpins[5];
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
 static inline int getTick() { return cAppMan::TheAppMan->Game->AI->Tick; }
 
@@ -57,12 +55,12 @@ void cBoarder::checkOpponentCollisions()
             theirs = &other->Slots[AIIndex];
             mine = &Slots[other->AIIndex];
             if (Unknown470.IsRiderCollision(other->Unknown470, direction, position)) {
-                if (func_0011D998()) {
-                    if (!other->func_0011D998()) {
+                if (hasFinishedWaiting()) {
+                    if (!other->hasFinishedWaiting()) {
                         other->moveFromCollision(direction);
                         other->Position += direction;
                     }
-                } else if (other->func_0011D998()) {
+                } else if (other->hasFinishedWaiting()) {
                     moveFromCollision(-1.0f * direction);
                     Position -= direction;
                 } else {
@@ -77,10 +75,10 @@ void cBoarder::checkOpponentCollisions()
                     theirs->CollideTick = getTick();
                     mass = getMass();
                     otherMass = other->getMass();
-                    if (func_0011D998()) {
+                    if (hasFinishedWaiting()) {
                         mass = 1e30f;
                     }
-                    if (other->func_0011D998()) {
+                    if (other->hasFinishedWaiting()) {
                         otherMass = 1e30f;
                     }
                     normal = !direction;
@@ -147,7 +145,7 @@ void cBoarder::checkOpponentCollisions()
                         other->recordWipeout();
                     }
                     gpBXAudio->Punch(this, other);
-                    func_00233CB8(gpBXAudio, other);
+                    SayPunch(gpBXAudio, other);
                     mine->NumKnockdowns++;
                     theirs->PunchTick = getTick();
                     mine->PunchTick = getTick();
@@ -239,9 +237,9 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     int spun = 0;
     float ahead = Forward * normal;
     if (ahead > 0.707107f) {
-        RiderAnim.play(0x244, 0, 5);
+        RiderAnim.play(kAID_B_BWD, 0, 5);
     } else if (ahead < -0.707107f) {
-        RiderAnim.play(0x245, 0, 5);
+        RiderAnim.play(kAID_B_FWD, 0, 5);
     } else {
         float speed = normal * Velocity;
         float side = Side * normal;
@@ -254,27 +252,20 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         if (side < 0.0f) {
             if (spun) {
                 Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-                RiderAnim.play(0x249, 0, 5);
+                RiderAnim.play(kAID_B_TS2, 0, 5);
             } else {
-                RiderAnim.play(0x247, 0, 5);
+                RiderAnim.play(kAID_B_TS, 0, 5);
             }
         } else if (spun) {
             Unknown5AE0->setSpin(kBumpSpins[_AIrand() % 5], 0.0f);
-            RiderAnim.play(0x248, 0, 5);
+            RiderAnim.play(kAID_B_HS2, 0, 5);
         } else {
-            RiderAnim.play(0x246, 0, 5);
+            RiderAnim.play(kAID_B_HS, 0, 5);
         }
     }
     func_00235398(gpBXAudio, this, spun);
     setControlState(CS_Bump);
 }
-#endif
-
-INCLUDE_RODATA("ai/boardercollide", D_00368528);
-
-INCLUDE_RODATA("ai/boardercollide", kBumpSpins);
-#ifdef SKIP_ASM
-const float kBumpSpins[5] = { 0.0f, 3.14159265f, -3.14159265f, 2.0f * 3.14159265f, -2.0f * 3.14159265f };
 #endif
 
 INCLUDE_ASM("ai/boardercollide", checkObjectCollisions__8cBoarder);
@@ -625,7 +616,7 @@ void cBoarder::moveFromCollision(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("ai/boardercollide", _GLOBAL_$I$checkOpponentCollisions__8cBoarder);
+INCLUDE_ASM("ai/boardercollide", _GLOBAL_$I$kBumpSpins);
 
 INCLUDE_ASM("ai/boardercollide", func_00126908);
 

@@ -9,7 +9,7 @@
 #include "main/memcard.h"
 #include "sound/bxaudio.h"
 #include "animation/bdrload.h"
-#include "camera/camera.h"
+#include "camera/camanimation.h"
 #include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
@@ -37,10 +37,10 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "string.h"
+#include "main/application.h"
 #endif
 
 void func_0017C1D0(void* text);
-void clearAsyncBigFileRequests();
 
 INCLUDE_RODATA("main/application", D_00385978);
 
@@ -179,7 +179,7 @@ cGameModule* cApplication::CreateModule()
         gGameData.Roster.Course = gGameData.Unknown3814;
         gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.Unknown3818);
         gGameData.Roster.Count = gGameData.Unknown381C;
-        if (gGameData.Roster.Mode == 7) {
+        if (gGameData.Roster.Mode == kGameModePracticeTimedRace) {
             gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.Roster.Course)->Entries[0].Value;
         } else {
             gGameData.Roster.TimeToBeat = 0;

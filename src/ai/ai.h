@@ -74,7 +74,6 @@ cBxCamera* getCamera(int id);
 void restartRace(cGame* game);
 
 // Unnamed globals the AI code reads.
-void debug_printf(const char* format, ...); // the game's own printf
 // Descriptive name: What a race has to load: animations, sounds and views.
 extern tRaceLoadList gRaceLoadList;
 

@@ -6,6 +6,8 @@
 #include "math/vector.h"
 #include "render/mdfblendedmatrix.h"
 
+class cBoarderModel;
+
 struct SHAPE;
 class cBoarderSkeleton;
 
@@ -86,7 +88,8 @@ struct tVertexRuns {
 // These walk a packet's tags, scale its vertices and return the tag after it (unnamed).
 tDmaTag* func_00204638(tDmaTag* packet, float scale);
 tDmaTag* func_00204810(tDmaTag* tag, float scale);
-tDmaTag* func_002049B0(tDmaTag* tag, float scale, int count);
+// Descriptive name: scales the vertices of a track's packet.
+tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count);
 tDmaTag* func_00204B80(tDmaTag* packet, float scale);
 tDmaTag* func_00204CB8(tDmaTag* packet, float scale);
 tDmaTag* func_00204E00(tDmaTag* packet, float scale);
@@ -210,5 +213,9 @@ public:
     /* 0x40 */ cMdfMemBank* Unknown40;
     /* 0x44 */ cMdfMemBank* Unknown44;
 };
+
+// Drops what the parts with ID 1 loaded, and all that is in the second block.
+// Descriptive name: Drops the board parts of every model and empties the second pool.
+void resetBoards(cBoarderModel* model);
 
 #endif /* ANIMATION_BOARDERMODEL_H */

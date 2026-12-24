@@ -16,8 +16,8 @@
 // These two add part of the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "main/riderstats.h"
 
-extern int gCheatMallora;
 // Descriptive name: The buttons of the cheat that unlocks everything.
 extern int kUnlockAllCode[12];
 // Descriptive name: The buttons of the cheat that gives full attributes.

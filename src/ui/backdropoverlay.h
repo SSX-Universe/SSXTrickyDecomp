@@ -13,9 +13,9 @@
 // flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
 // Size 0x348 (the overlays that have it as a virtual base allocate that much for it).
 // Descriptive name: The pulsing scale of a list's selected text.
-extern float gSelectedTextScale; // the scale of the selected text of a list
+extern float gSelectedTextScale;
 // Descriptive name: How much the selected text's scale changes per draw.
-extern float gSelectedTextScaleStep; // its change per draw
+extern float gSelectedTextScaleStep;
 
 class cBackdropOverlay : public cScreenOverlay {
 public:
@@ -52,37 +52,53 @@ public:
                   bool* flags);
     // Descriptive name: Returns the prompt that was chosen for the message and closes the message.
     int getMessageAnswer(int pad);
-    void func_001A89B0(int bits, float value);
-    void func_001A8AD8(int bits, float value);
-    void func_001A8B70(int bits, float unknown);
-    void func_001A8C50();
-    void func_001A8E10();
-    void func_001A8F28();
+    // Descriptive name: sets how the panel comes in.
+    void startPanelMove(int bits, float value);
+    // Descriptive name: sets how the text comes in.
+    void startTextMove(int bits, float value);
+    // Descriptive name: sets how the title comes in.
+    void startTitleMove(int bits, float unknown);
+    // Descriptive name: moves and fades the panel on.
+    void updatePanelMove();
+    // Descriptive name: moves and fades the text on.
+    void updateTextMove();
+    // Descriptive name: moves the title on.
+    void updateTitleMove();
 
     // Descriptive name: The height the panel is drawn with, growing while it opens.
     /* 0x2C */ float PanelHeight;
     // Descriptive name: How much the panel's height grows each frame.
     /* 0x30 */ float PanelHeightStep;
-    /* 0x34 */ float Unknown34;
-    /* 0x38 */ float Unknown38;
-    /* 0x3C */ float Unknown3C;
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ float Unknown44;
-    /* 0x48 */ float Unknown48;
-    /* 0x4C */ float Unknown4C;
-    /* 0x50 */ float Unknown50;
+    // Descriptive name: the height the panel grows to.
+    /* 0x34 */ float PanelFullHeight;
+    // Descriptive name: how far the panel is from its place sideways while it slides in.
+    /* 0x38 */ float PanelX;
+    // Descriptive name: how far the panel slides sideways each frame.
+    /* 0x3C */ float PanelStepX;
+    // Descriptive name: how much PanelStepX changes each frame, so that the panel slows down.
+    /* 0x40 */ float PanelStepChangeX;
+    // Descriptive name: the step the panel slows down to.
+    /* 0x44 */ float PanelLastStepX;
+    // Descriptive name: how far the panel is from its place up or down while it slides in.
+    /* 0x48 */ float PanelY;
+    // Descriptive name: how far the panel slides up or down each frame.
+    /* 0x4C */ float PanelStepY;
+    // Descriptive name: the alpha of the panel.
+    /* 0x50 */ float PanelAlpha;
     // Descriptive name: How much the panel's alpha grows each frame.
     /* 0x54 */ float PanelAlphaStep;
     // Descriptive name: The alpha the panel fades in to.
     /* 0x58 */ float PanelFullAlpha;
-    /* 0x5C */ float Unknown5C;
+    // Descriptive name: the frames to wait before the panel grows.
+    /* 0x5C */ float PanelDelay;
     // Descriptive name: Which ways the panel comes in: bits for fading, sliding and growing.
     /* 0x60 */ int PanelFlags;
     // Descriptive name: How far the text is from its place sideways while it slides in.
     /* 0x64 */ float TextX;
     // Descriptive name: How far the text slides sideways each frame.
     /* 0x68 */ float TextStepX;
-    /* 0x6C */ float Unknown6C;
+    // Descriptive name: how much TextStepX changes each frame.
+    /* 0x6C */ float TextStepChangeX;
     // Descriptive name: The alpha that scales the text's colours while it fades in.
     /* 0x70 */ float TextAlpha;
     // Descriptive name: How much the text's alpha grows each frame.
@@ -101,16 +117,17 @@ public:
     /* 0x8C */ float TitleStepY;
     // Descriptive name: Which ways the title comes in: bits for sliding sideways and down.
     /* 0x90 */ int TitleFlags;
-    /* 0x94 */ cUnknown1F10C0 Unknown94;
+    // Descriptive name: the steps in which the lines and numbers appear.
+    /* 0x94 */ cUnknown1F10C0 Timeline;
     // Descriptive name: The two lines of the message that is shown, 0 for none.
     /* 0x328 */ const unsigned short* MessageLines[2];
     /* 0x330 */ const unsigned short* Unknown330;
     /* 0x334 */ const unsigned short* Unknown334;
     /* 0x338 */ const unsigned short* Unknown338;
     // Descriptive name: The width of the message's widest line.
-    /* 0x33C */ float MessageWidth; // the width of the widest line
+    /* 0x33C */ float MessageWidth;
     // Descriptive name: The height of the message's box.
-    /* 0x340 */ float MessageHeight; // the height
+    /* 0x340 */ float MessageHeight;
     /* 0x344 */ float Unknown344;
 };
 

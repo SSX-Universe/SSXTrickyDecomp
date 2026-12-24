@@ -1,13 +1,18 @@
 #include "common.h"
-#include "object/counternode.h"
 #ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "object/objunknown346488.h"
+#include "ai/boardercache.h"
+#include "object/counternode.h"
 #include "intersect/intersect.h"
 #include "intersect/worldinttypes.h"
+#include "object/railmannode.h"
 #include "object/scriptnode.h"
 #include "realmem.h"
 #include "ui/overlaycolours.h"
+#include "replay/replay.h"
 
-cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
 #endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);
@@ -140,8 +145,6 @@ void cControllerNode::makeThisDead()
     new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
 }
 #endif
-
-INCLUDE_RODATA("object/counternode", D_0036B0A8);
 
 INCLUDE_ASM("object/counternode", makeDead__FP15tInstanceRecordPC13tMakeDeadData);
 #ifdef SKIP_ASM
@@ -391,21 +394,11 @@ INCLUDE_ASM("object/counternode", _GLOBAL_$I$__15cControllerNodeiiP15tInstanceRe
 
 INCLUDE_ASM("object/counternode", _$_12cCounterNode);
 
-INCLUDE_RODATA("object/counternode", _vt$12cCounterNode);
-
-INCLUDE_RODATA("object/counternode", _vt$12cRestoreNode);
-
-INCLUDE_RODATA("object/counternode", _vt$9cDeadNode);
-
-INCLUDE_RODATA("object/counternode", _vt$15cControllerNode);
-
 INCLUDE_ASM("object/counternode", __tf12cCounterNode);
 
 INCLUDE_ASM("object/counternode", signal__12cRestoreNodeif);
 
 INCLUDE_ASM("object/counternode", expire__12cRestoreNodeb);
-
-INCLUDE_RODATA("object/counternode", D_0036B488);
 
 INCLUDE_ASM("object/counternode", __tf12cRestoreNode);
 
@@ -414,8 +407,6 @@ INCLUDE_ASM("object/counternode", signal__9cDeadNodeif);
 INCLUDE_ASM("object/counternode", loseFocus__9cDeadNode);
 
 INCLUDE_ASM("object/counternode", expire__9cDeadNodeb);
-
-INCLUDE_RODATA("object/counternode", D_0036B4A8);
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
 
@@ -448,8 +439,6 @@ INCLUDE_ASM("object/counternode", func_0013B7C8__15cControllerNode);
 INCLUDE_ASM("object/counternode", func_0013B7D0__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", __tf15cControllerNode);
-
-INCLUDE_RODATA("object/counternode", D_0036B4D8);
 
 INCLUDE_ASM("object/counternode", __tf17cCounterNodeState);
 

@@ -76,10 +76,14 @@ bool isResetPermitted(cAIPath* path, float dist)
 
 INCLUDE_ASM("path/aipath", _GLOBAL_$I$populateDataWithDefaults__7cAIPath);
 #ifdef SKIP_ASM
-static const t3Vector D_003CDF68 = t3Vector(1.0f, 0.0f, 1.0f);
-static const t3Vector D_003CDF58 = t3Vector(0.5f, 0.0f, 0.5f);
-static const t3Vector D_003CDF48 = t3Vector(0.0f, 0.0f, 1.0f);
-static const t3Vector D_003CDF38 = t3Vector(0.0f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector AIPathMagenta = t3Vector(1.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector AIPathPurple = t3Vector(0.5f, 0.0f, 0.5f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector AIPathBlue = t3Vector(0.0f, 0.0f, 1.0f);
+// Descriptive name: a colour the file makes, unused here.
+static const t3Vector AIPathDarkBlue = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/aipath", getIsResetPath__C7cAIPath);

@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "render/graphicsman.h"
 #include "video/videomodule.h"
+#include "video/videoplayer.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "realmem.h"
@@ -76,7 +77,8 @@ void cVideoModule::unknownSlot5()
         return;
     }
     if (gGameData.Unknown3260 & 0x3B) {
-        if (gGameData.Unknown3704 == 1 || gGameData.Roster.Mode == 6 || gGameData.Roster.Mode == 1) {
+        if (gGameData.Unknown3704 == 1 || gGameData.Roster.Mode == kGameModeLesson ||
+            gGameData.Roster.Mode == kGameModePracticeFreeride) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (gGameData.Unknown370C == 1) {
             cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
@@ -88,7 +90,7 @@ void cVideoModule::unknownSlot5()
     } else if (gGameData.Unknown3710 == 1) {
         cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
     } else if (gGameData.countPlayers() == 1) {
-        if (gGameData.Roster.Course == 10) {
+        if (gGameData.Roster.Course == kVenueTrickTutorial) {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
         } else {
             cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);

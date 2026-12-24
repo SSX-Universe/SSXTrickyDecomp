@@ -6,6 +6,8 @@
 #include "object/objunknown346488.h"
 #include "util/courseresolve.h"
 
+class cGame;
+
 // The object the terrain node draws through (unnamed; a global at 0x346488).
 class cRenderView;
 // Descriptive name: Renders the models of the world.
@@ -51,5 +53,8 @@ public:
 
     /* 0x0C */ tModelRecord* Data;
 };
+
+// Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
+void func_001C72E8(cGame* game);
 
 #endif /* OBJECT_OBJNODES_H */

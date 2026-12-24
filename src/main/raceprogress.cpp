@@ -111,7 +111,7 @@ INCLUDE_ASM("main/raceprogress", getShowoffMedal__Fii);
 #ifdef SKIP_ASM
 int getShowoffMedal(int score, int course)
 {
-    if (course == 6) {
+    if (course == kVenuePipedream) {
         if (score >= 800000) {
             return 0;
         }
@@ -179,11 +179,11 @@ INCLUDE_ASM("main/raceprogress", isLastCourse__14tAIUnknown320C);
 bool tAIUnknown320C::isLastCourse()
 {
     int index;
-    if (Roster->Mode == 4) {
+    if (Roster->Mode == kGameModeCircuitRace) {
         findRaceOrder(Roster->Course, &index);
         return index == 7;
     }
-    if (Roster->Mode == 5) {
+    if (Roster->Mode == kGameModeCircuitShowoff) {
         findShowoffOrder(Roster->Course, &index);
         return index == 7;
     }
@@ -215,7 +215,7 @@ void tAIUnknown320C::setup()
         Values[i] = -1;
     }
     Unknown18 = 0.0f;
-    if (Roster->Mode == 4) {
+    if (Roster->Mode == kGameModeCircuitRace) {
         setupRace();
     } else {
         setupShowoff();
@@ -256,12 +256,13 @@ void tAIUnknown320C::func_0016BCB0()
     gPrize7Given = false;
     gPrize6Given = false;
     gNumPrizes = 0;
-    if ((Roster->Mode != 4 && Roster->Mode != 5) || (Roster->Mode == 4 && Unknown14 != RIVAL_RACE_LAST)) {
+    if ((Roster->Mode != kGameModeCircuitRace && Roster->Mode != kGameModeCircuitShowoff) ||
+        (Roster->Mode == kGameModeCircuitRace && Unknown14 != RIVAL_RACE_LAST)) {
         givePrizes(0, 0, 3);
     } else {
         int old;
         int medal = 3;
-        if (Roster->Mode == 5) {
+        if (Roster->Mode == kGameModeCircuitShowoff) {
             old = Slot->Progress->Unknown24[Roster->Course].A;
             medal = getShowoffMedal(Results->Records[0].Unknown7C, Roster->Course);
         } else {
@@ -276,7 +277,7 @@ void tAIUnknown320C::func_0016BCB0()
         int gain = kMedalPoints[medal] - kMedalPoints[old];
         int before = Slot->Progress->Unknown04 + Slot->Progress->Unknown08;
         if (medal < old) {
-            if (Roster->Mode == 5) {
+            if (Roster->Mode == kGameModeCircuitShowoff) {
                 int course = Roster->Course;
                 Slot->Progress->Unknown08 += gain;
                 Slot->Progress->Unknown24[course].A = medal;
@@ -331,23 +332,23 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
             int id = entries[j].SlotId;
             if (id >= 0) {
                 if (Unknown14 != RIVAL_RACE_FIRST && Values[rider] >= 0) {
-                    entry->Opinions[j].Unknown0 = Values[rider];
+                    entry->Opinions[j].Anger = Values[rider];
                 } else {
-                    entry->Opinions[j].Unknown0 =
-                        slots[gGameData.findSlot(id)].Progress->Values[rider].Unknown04;
+                    entry->Opinions[j].Anger =
+                        slots[gGameData.findSlot(id)].Progress->Values[rider].Anger;
                 }
             } else {
-                entry->Opinions[j].Unknown0 = gpAggressionManager->func_00167DA0(rider, other);
+                entry->Opinions[j].Anger = gpAggressionManager->getStartAnger(rider, other);
             }
-            entries[i].Opinions[j].Unknown1 = gpAggressionManager->func_00167DE0(rider, other);
-            entries[i].Opinions[j].Unknown2 = gpAggressionManager->func_00167DC0(rider, other);
-            entries[i].Opinions[j].Unknown3 = gpAggressionManager->getRelation(rider, other);
+            entries[i].Opinions[j].MaxAnger = gpAggressionManager->getMaxAnger(rider, other);
+            entries[i].Opinions[j].AngerLimit = gpAggressionManager->getAngerLimit(rider, other);
+            entries[i].Opinions[j].Relation = gpAggressionManager->getRelation(rider, other);
         }
     }
     if (Unknown14 == RIVAL_RACE_FIRST) {
-        gpAggressionManager->func_00168180(count, entries);
+        gpAggressionManager->coolRosterFirstRace(count, entries);
     } else {
-        gpAggressionManager->func_00168028(count, entries);
+        gpAggressionManager->coolRoster(count, entries);
     }
 }
 #endif
@@ -380,7 +381,7 @@ void tAIUnknown320C::saveRelations()
     int index = gGameData.findSlot(Slot->Id);
     for (int i = 0; i < 12; i++) {
         if (Values[i] >= 0) {
-            gGameData.Slots[index].Progress->Values[i].Unknown04 = Values[i];
+            gGameData.Slots[index].Progress->Values[i].Anger = Values[i];
         }
     }
 }
@@ -390,7 +391,7 @@ INCLUDE_ASM("main/raceprogress", nextRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
 tUnknown3260 tAIUnknown320C::nextRace()
 {
-    if (Roster->Mode == 4) {
+    if (Roster->Mode == kGameModeCircuitRace) {
         if (checkQualified()) {
             Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
             setupRace();
@@ -509,7 +510,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
     }
     int rider = Slot->Info->Rider;
     int course = Roster->Course;
-    if (Roster->Mode == 4) {
+    if (Roster->Mode == kGameModeCircuitRace) {
         int index;
         findRaceOrder(course, &index);
         if (index < 7) {
@@ -734,7 +735,7 @@ void tAIUnknown320C::setupRace()
         riders[i] = RIDER_COUNT;
     }
     int place = (BXrand() & 3) + 1;
-    if (Roster->Course == 11 && (place == 2 || place == 3)) {
+    if (Roster->Course == kVenueAlaska && (place == 2 || place == 3)) {
         place = 1;
     }
     riders[place] = Slot->Info->Rider;

@@ -3,7 +3,7 @@
 #include "visualfx/transitionman.h"
 #include "bx/appman.h"
 #include "render/graphicsman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #endif
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionMan);
@@ -116,7 +116,7 @@ void cTransitionMan::renderFade()
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetBlendMode(Unknown78);
         graphics->SetTexture(-1, 0);
-        gShapeRenderer.func_0018DF60(Alpha, Colour);
+        gShapeRenderer.setColour(Alpha, Colour);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->PopDrawState();
         graphics->PopView();
@@ -279,8 +279,8 @@ void cTransitionMan::stop()
 }
 #endif
 
-INCLUDE_ASM("visualfx/transitionman", func_001FF6C8__14cUnknown337FE8G4tRGBf);
+INCLUDE_ASM("visualfx/transitionman", func_001FF6C8__9c2DRenderG4tRGBf);
 
-INCLUDE_ASM("visualfx/transitionman", func_001FF6D8__14cUnknown337FE8ffff);
+INCLUDE_ASM("visualfx/transitionman", func_001FF6D8__9c2DRenderffff);
 
 INCLUDE_RODATA("visualfx/transitionman", D_0039AE98);

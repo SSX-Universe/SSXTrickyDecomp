@@ -24,29 +24,47 @@ inline cFE3DMenu* getUnknown3C(cFE3DState* state)
 // Functions of other units that the screens call.
 // Descriptive name: Sends a signal to the instance's node, if there is one.
 void signalInstance(cFE3DThing* thing, int index, float value);
-void func_00262920(tFE3DUnknown70* manager);
-void func_002628E0(tFE3DUnknown70* manager);
-void func_002623F0(tFE3DUnknown70* manager);
-void func_00262438(tFE3DUnknown70* manager);
+// Descriptive name: says the line of two players.
+void sayTwoPlayersLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of one player.
+void sayOnePlayerLine(tFE3DUnknown70* manager);
+// Descriptive name: ends the title and says the line of the number of players.
+void enterNumPlayers(tFE3DUnknown70* manager);
+// Descriptive name: moves the camera to the title and starts its music.
+void enterTitle(tFE3DUnknown70* manager);
 void func_00262548(tFE3DUnknown70* manager);
 void func_00262588(tFE3DUnknown70* manager);
 void func_002625C8(tFE3DUnknown70* manager);
-void func_002623D8(tFE3DUnknown70* manager);
-void func_00262508(tFE3DUnknown70* manager);
-void func_00262388(tFE3DUnknown70* manager);
-void func_002624B8(tFE3DUnknown70* manager);
-void func_002620E0(tFE3DUnknown70* manager);
-void func_00262060(tFE3DUnknown70* manager);
-void func_002620A0(tFE3DUnknown70* manager);
-void func_00262120(tFE3DUnknown70* manager);
-void func_00262160(tFE3DUnknown70* manager);
-void func_002627F0(tFE3DUnknown70* manager);
-void func_00262840(tFE3DUnknown70* manager);
-void func_00262890(tFE3DUnknown70* manager);
+// Descriptive name: moves the camera to the choice of the mode.
+void enterModeSelect(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the DVD content.
+void enterDVDContent(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the events and starts their music.
+void enterEventSelect(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the venues and starts the event music.
+void enterVenueSelect(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the free ride.
+void sayFreerideLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the race.
+void sayRaceLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the showoff.
+void sayShowoffLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the lessons.
+void sayLessonLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the timed race.
+void sayTimedRaceLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the practice and opens its scene.
+void showPracticeMode(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the single event and opens its scene.
+void showSingleEventMode(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the world circuit and opens its scene.
+void showWorldCircuitMode(tFE3DUnknown70* manager);
 // Descriptive name: loads the file for setDVDPictures, at once or in the background.
 void loadDVDPictures(void* application, int a, int b);
-void func_00262338(tFE3DUnknown70* manager);
-extern const char D_003A8AF0[10];
+// Descriptive name: says the line of the difficulty and starts the event music.
+void enterDifficultySelect(tFE3DUnknown70* manager);
+// Descriptive name: the venue at each place of the front end's lists.
+extern const char kFrontEndVenueOrder[10];
 class cGameData;
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;

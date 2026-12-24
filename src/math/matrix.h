@@ -1,6 +1,7 @@
 #ifndef MATH_MATRIX_H
 #define MATH_MATRIX_H
 
+#include "bx/math3d.h"
 #include "math/vector.h"
 
 // A 4x4 matrix of four rows, 16-byte aligned. Size 0x40. Only what decompiled code uses is declared.
@@ -350,8 +351,6 @@ inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
                     v.Vector.X * m.Rows[3].Vector.X + v.Vector.Y * m.Rows[3].Vector.Y +
                         v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
 }
-
-void fSinCos(float angle, float* sine, float* cosine);
 
 inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
 {

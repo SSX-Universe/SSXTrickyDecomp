@@ -201,10 +201,13 @@ public:
     // A member, as it reads State, which is in a private base.
     // Descriptive name: draws the lesson's part of an overlay.
     void drawOverlay(cScreenOverlay* overlay);
-    void func_0014C2A8();
-    void func_0014C2B8();
+    // Descriptive name: notes that the lesson's trick was done.
+    void markTrickDone();
+    // Descriptive name: called when another trick than the lesson's was done; does nothing.
+    void onWrongTrick();
     void func_0014D928(int arg); // empty
-    void func_0014D930();
+    // Descriptive name: notes that the rider crossed the finish line.
+    void onFinishLine();
     // Descriptive name: sets the choices for the end of the preview.
     void setupPreviewEndMenu();
     // Descriptive name: sets the choices for the end of the practice.
@@ -215,8 +218,10 @@ public:
     const unsigned short* getText(int id);
 
     // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68, the last one first.
-    int func_0014EF68() { return Unknown64; }
-    int func_0014EF60() { return Unknown4E8; }
+    // Descriptive name: whether the lesson's trick was done.
+    int isTrickDone() { return Unknown64; }
+    // Descriptive name: the number of the lesson's trick.
+    int getSelectedTrick() { return Unknown4E8; }
     bool func_0014EF38()
     {
         return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
@@ -226,7 +231,8 @@ public:
     // Descriptive name: whether the player performs the lesson's trick now.
     bool isPerforming() { return State == kLessonStatePerform; }
     int func_0014EF10() { return 0; }
-    bool func_0014EF00() { return Unknown50C == 5; }
+    // Descriptive name: whether the trick book shows its last page.
+    bool isOnLastPage() { return Unknown50C == 5; }
 
     /* 0x018 */ cLessonInitHandler InitHandler;
     /* 0x01C */ cLessonIntroHandler IntroHandler;

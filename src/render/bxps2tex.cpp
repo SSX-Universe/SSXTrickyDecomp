@@ -1,12 +1,13 @@
-#include "math/eamath.h"
-#include "math.h"
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 #include "util/menu.h"
 #include "main/game.h"
 #endif
+#include "math/eamath.h"
+#include "math.h"
 #include "render/bxps2tex.h"
 #include "render/ps2drawstateman.h"
 #include "render/dmautil.h"
@@ -14,6 +15,7 @@
 #include "sort.h"
 #include "eekernel.h"
 #include "memmove.h"
+#include "bx/bxutil.h"
 #include "realmem.h"
 
 int func_002FD478(const char* a, const char* b, int length);
@@ -2759,7 +2761,8 @@ INCLUDE_RODATA("render/bxps2tex", _vt$13tPS2DrawState);
 
 INCLUDE_ASM("render/bxps2tex", getSortKey__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
-int cPS2DrawStateMan::getSortKey()
+// Inline: retail has it behind the vtable of tPS2DrawState, with the file's other copies.
+inline int cPS2DrawStateMan::getSortKey()
 {
     int depth = 19 - CurrentDrawState->State.Unknown0F;
     int mode;
@@ -2830,19 +2833,3 @@ INCLUDE_RODATA("render/bxps2tex", D_00390B10);
 INCLUDE_ASM("render/bxps2tex", __tf13tPS2DrawState);
 
 INCLUDE_ASM("render/bxps2tex", func_001C7250__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001C7250(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

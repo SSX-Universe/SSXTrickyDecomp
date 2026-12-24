@@ -23,11 +23,10 @@
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
 #include "ui/overlayrecord.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-char* narrowText(char* dest, const unsigned short* src); // narrows a string
 // Descriptive name: Counts the frames of the selected mock-up item's blinking, 0 to 40.
 extern int gMockupBlinkTimer; // counts the frames of the selected item's blinking, 0 to 40
 
@@ -662,13 +661,13 @@ void cMockupEditor::func_001D4DE8(int page)
 
 INCLUDE_ASM("ui/mockupeditor", _GLOBAL_$I$__11cMockupItem);
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5028__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/mockupeditor", func_001D5028__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5040__FPvffiff);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
 
-INCLUDE_ASM("ui/mockupeditor", func_001D5098__14cUnknown337FE8ffff);
+INCLUDE_ASM("ui/mockupeditor", func_001D5098__9c2DRenderffff);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
