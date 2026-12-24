@@ -8,9 +8,10 @@ INCLUDE_ASM("snd/cmn/spantoaz", SNDI_pantoazimuth__Fi);
 #ifdef SKIP_ASM
 extern unsigned short sndpantoazimuthtab[];
 
-int SNDI_pantoazimuth(int index)
+// Turns a pan from 0 (left) through 64 to 127 (right) into an azimuth.
+int SNDI_pantoazimuth(int pan)
 {
-    return sndpantoazimuthtab[index];
+    return sndpantoazimuthtab[pan];
 }
 #endif
 

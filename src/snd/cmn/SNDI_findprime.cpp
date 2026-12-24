@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/SNDI_findprime", SNDI_cheapsqrt__Fi);
 #ifdef SKIP_ASM
+// The square root, rounded down, by trying every number.
 int SNDI_cheapsqrt(int value)
 {
     int root = 0;
@@ -26,6 +27,7 @@ int SNDI_cheapsqrt(int value)
 
 INCLUDE_ASM("snd/cmn/SNDI_findprime", SNDI_findprime__Fii);
 #ifdef SKIP_ASM
+// The first prime from the number of frames that time milliseconds take, for a reverb's delay line.
 int SNDI_findprime(int rate, int time)
 {
     int value = time * rate / 1000;

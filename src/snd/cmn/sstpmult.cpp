@@ -11,7 +11,7 @@ int SNDSTRM_pitchmult(int handle, int pitch)
     SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     stream->po.pitchmult = pitch;
     SNDpitchmult(stream->shandle, pitch);

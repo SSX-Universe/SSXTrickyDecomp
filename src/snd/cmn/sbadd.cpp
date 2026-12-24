@@ -7,6 +7,10 @@
 #include "snddrv.h"
 #endif
 
+#ifdef SKIP_ASM
+#define LOADSIZE 0x1000 // descriptive name: what goes to sound memory at a time
+#endif
+
 INCLUDE_ASM("snd/cmn/sbadd", SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi);
 #ifdef SKIP_ASM
 // Hands each of a patch's user data blocks, last first, to every user-data client.
@@ -28,8 +32,8 @@ void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event)
 INCLUDE_ASM("snd/cmn/sbadd", SNDbankadd);
 #ifdef SKIP_ASM
 // Adds a bank: takes a free banklist entry, copies the bank's IOP part and then its SPU part into newly allocated
-// memory 0x1000 bytes at a time, and sets up each patch for both. Returns 7, or 8 when the bank has neither part,
-// or -6 when the memory cannot be allocated.
+// memory 4 KB at a time, and sets up each patch for both. Returns 7, or 8 when the bank has neither part,
+// or SNDERR_NOMEMORY.
 int SNDbankadd(int* handle, void* data)
 {
     BANKVER5* header = static_cast<BANKVER5*>(data);
@@ -45,23 +49,24 @@ int SNDbankadd(int* handle, void* data)
     bank = &sndgs.banklist[*handle];
     bank->locked = 1;
     bank->phdr = header;
-    bank->Unknown04 = 0;
+    bank->piopcpumem = 0;
     if (header->ver == 5) {
         iopcpusize = header->iopcpusize;
     }
     if (iopcpusize != 0) {
-        bank->Unknown04 = static_cast<char*>(SNDPLATFORM_memalloc(0x100, iopcpusize + 0x40));
-        if (bank->Unknown04 == 0) {
+        bank->piopcpumem = static_cast<char*>(SNDPLATFORM_memalloc(RENDERMODE_IOPCPU, iopcpusize + 64));
+        if (bank->piopcpumem == 0) {
             bank->phdr = 0;
             bank->locked = 0;
-            return -6;
+            return SNDERR_NOMEMORY;
         }
-        for (i = 0; i < iopcpusize; i += 0x1000) {
+        for (i = 0; i < iopcpusize; i += LOADSIZE) {
             size = iopcpusize - i;
-            if (size > 0x1000) {
-                size = 0x1000;
+            if (size > LOADSIZE) {
+                size = LOADSIZE;
             }
-            transfer = SNDPLATFORM_download(0x100, static_cast<char*>(data) + header->hdrsize + i, bank->Unknown04 + i, size);
+            transfer = SNDPLATFORM_download(RENDERMODE_IOPCPU, static_cast<char*>(data) + header->hdrsize + i,
+                                            bank->piopcpumem + i, size);
             while (SNDPLATFORM_downloadcomplete(transfer) == 0) {
             }
         }
@@ -69,25 +74,27 @@ int SNDbankadd(int* handle, void* data)
         for (i = 0; i < header->numpatches; i++) {
             if (header->patch[i] != 0) {
                 SNDBANKI_asyncresolvepatch(
-                    0x100, reinterpret_cast<TAGGEDPATCH*>(reinterpret_cast<char*>(&header->patch[i]) + header->patch[i]),
-                    bank->Unknown04, &state);
+                    RENDERMODE_IOPCPU,
+                    reinterpret_cast<TAGGEDPATCH*>(reinterpret_cast<char*>(&header->patch[i]) + header->patch[i]),
+                    bank->piopcpumem, &state);
             }
         }
     }
-    bank->Unknown08 = 0;
+    bank->pspumem = 0;
     if (header->spusize != 0) {
-        bank->Unknown08 = static_cast<char*>(SNDPLATFORM_memalloc(8, header->spusize + 0x30));
-        if (bank->Unknown08 == 0) {
+        bank->pspumem = static_cast<char*>(SNDPLATFORM_memalloc(RENDERMODE_SPU, header->spusize + 48));
+        if (bank->pspumem == 0) {
             bank->phdr = 0;
             bank->locked = 0;
-            return -6;
+            return SNDERR_NOMEMORY;
         }
-        for (i = 0; i < header->spusize; i += 0x1000) {
+        for (i = 0; i < header->spusize; i += LOADSIZE) {
             size = header->spusize - i;
-            if (size > 0x1000) {
-                size = 0x1000;
+            if (size > LOADSIZE) {
+                size = LOADSIZE;
             }
-            transfer = SNDPLATFORM_download(8, static_cast<char*>(data) + header->hdrsize + iopcpusize + i, bank->Unknown08 + i, size);
+            transfer = SNDPLATFORM_download(RENDERMODE_SPU, static_cast<char*>(data) + header->hdrsize + iopcpusize + i,
+                                            bank->pspumem + i, size);
             while (SNDPLATFORM_downloadcomplete(transfer) == 0) {
             }
         }
@@ -95,8 +102,9 @@ int SNDbankadd(int* handle, void* data)
         for (i = 0; i < header->numpatches; i++) {
             if (header->patch[i] != 0) {
                 SNDBANKI_asyncresolvepatch(
-                    8, reinterpret_cast<TAGGEDPATCH*>(reinterpret_cast<char*>(&header->patch[i]) + header->patch[i]),
-                    bank->Unknown08, &state);
+                    RENDERMODE_SPU,
+                    reinterpret_cast<TAGGEDPATCH*>(reinterpret_cast<char*>(&header->patch[i]) + header->patch[i]),
+                    bank->pspumem, &state);
             }
         }
     }

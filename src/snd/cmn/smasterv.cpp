@@ -15,7 +15,7 @@ int SNDmastervol(int volume)
     for (i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
 
-        if (chan->status == 1 && chan->handle >= 0) {
+        if (chan->status == CHANSTATUS_PLAYING && chan->handle >= 0) {
             iSNDcalcvol(i);
             SNDPLATFORM_setvol(i);
         }

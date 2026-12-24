@@ -46,7 +46,7 @@ int SFILTER_unpackxaf(void* pstate, int framestoup, short* psrc, short* pdst, in
             frames = left;
         }
         pups->xa.frames = frames;
-        pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+        pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
         pups->decode(&pups->xa);
         pups->curframe += frames;
         pups->curframe -= pups->xa.frames;
@@ -92,18 +92,18 @@ void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip)
     pups->xa.sample1 = 0;
     pups->xa.sample2 = 0;
     pupip->unpackgetframe = SFILTER_unpackgetframexaf;
-    pups->decode = func_002E28C8;
+    pups->decode = SNDI_decodexa;
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supxaf", func_002E1FF0);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalfloop);
 #ifdef SKIP_ASM
 // SFILTER_unpackxalf once the sustain loop has been reached: goes back to the block with the sustain start at the end
 // of the loop, restoring the history saved there.
-int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
+int SFILTER_unpackxalfloop(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
     UNPACKXALFSTATE* pups = static_cast<UNPACKXALFSTATE*>(pstate);
-    short block[30];
+    short block[XA_BLOCKFRAMES + 2];
     short* psaved;
     short* pframe;
     int frames;
@@ -114,36 +114,36 @@ int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int re
     pups->xa.pdst = pdst;
     while (framestoup > 0) {
         if (pups->bufframes != 0) {
-            frames = func_002E2848(pups->bufframes, pups->buf, framestoup, &pups->xa.pdst);
+            frames = SFILTER_takeframes(pups->bufframes, pups->buf, framestoup, &pups->xa.pdst);
             framestoup -= frames;
             pups->bufframes -= frames;
-        } else if (pups->curframe + 27 < pups->sustainend) {
-            pups->xa.frames = 28;
-            pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
-            framestoup -= 28;
+        } else if (pups->curframe + XA_BLOCKFRAMES - 1 < pups->sustainend) {
+            pups->xa.frames = XA_BLOCKFRAMES;
+            pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
+            framestoup -= XA_BLOCKFRAMES;
             pups->decode(&pups->xa);
-            pups->curframe += 28;
+            pups->curframe += XA_BLOCKFRAMES;
         } else {
             psaved = pups->xa.pdst;
-            pups->xa.frames = 28;
-            pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+            pups->xa.frames = XA_BLOCKFRAMES;
+            pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
             pups->xa.pdst = pups->buf;
             pups->decode(&pups->xa);
-            pups->curframe += 28;
-            kept = 28 - (pups->curframe - pups->sustainend);
+            pups->curframe += XA_BLOCKFRAMES;
+            kept = XA_BLOCKFRAMES - (pups->curframe - pups->sustainend);
             pups->bufframes = kept + 1;
             pups->xa.sample1 = pups->sustainstarts1;
             pups->xa.sample2 = pups->sustainstarts2;
-            pups->curframe = pups->sustainstart / 28 * 28;
-            if (pups->sustainstart % 28 != 0) {
-                pups->xa.frames = 28;
-                pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+            pups->curframe = pups->sustainstart / XA_BLOCKFRAMES * XA_BLOCKFRAMES;
+            if (pups->sustainstart % XA_BLOCKFRAMES != 0) {
+                pups->xa.frames = XA_BLOCKFRAMES;
+                pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
                 pframe = block + 2;
                 pups->xa.pdst = pframe;
                 pups->decode(&pups->xa);
-                pups->curframe += 28;
+                pups->curframe += XA_BLOCKFRAMES;
                 over = pups->curframe - pups->sustainstart;
-                pframe = &block[30 - over];
+                pframe = &block[XA_BLOCKFRAMES + 2 - over];
                 for (i = 0; i < over; i++) {
                     pups->buf[pups->bufframes] = *pframe++;
                     pups->bufframes++;
@@ -165,7 +165,7 @@ int func_002E1FF0(void* pstate, int framestoup, short* psrc, short* pdst, int re
 
 INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxalf);
 #ifdef SKIP_ASM
-// Decodes a looped EA-XA sample up to the block with the sustain start, whose history it saves; func_002E1FF0 then
+// Decodes a looped EA-XA sample up to the block with the sustain start, whose history it saves; SFILTER_unpackxalfloop then
 // takes over.
 int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
@@ -192,7 +192,7 @@ int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, i
         }
         framestoup -= pups->bufframes;
         left = pups->sustainstart - pups->curframe;
-        left -= 27;
+        left -= XA_BLOCKFRAMES - 1;
         if (framestoup < left) {
             frames = framestoup;
         } else {
@@ -202,7 +202,7 @@ int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, i
             frames = 0;
         }
         pups->xa.frames = frames;
-        pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+        pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
         pups->decode(&pups->xa);
         pups->curframe += frames;
         pups->curframe -= pups->xa.frames;
@@ -214,10 +214,10 @@ int SFILTER_unpackxalf(void* pstate, int framestoup, short* psrc, short* pdst, i
         pups->bufframes = i;
         pups->xa.pdst -= i;
         left = pups->sustainstart - pups->curframe;
-        if (left < 28) {
+        if (left < XA_BLOCKFRAMES) {
             pups->sustainstarts1 = pups->xa.sample1;
             pups->sustainstarts2 = pups->xa.sample2;
-            pups->sfn.filterfn = func_002E1FF0;
+            pups->sfn.filterfn = SFILTER_unpackxalfloop;
             if (framestoup > 0) {
                 pups->sfn.filterfn(pups, framestoup, psrc, pups->xa.pdst, pups->sfn.requester);
                 return 1;
@@ -251,7 +251,7 @@ void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
     pups->bufframes = 0;
     pups->xa.sample1 = 0;
     pups->xa.sample2 = 0;
-    pups->decode = func_002E28C8;
+    pups->decode = SNDI_decodexa;
     pupip->unpackgetframe = SFILTER_unpackgetframexalf;
 }
 #endif
@@ -275,31 +275,31 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
     }
     while (framestoup > 0) {
         if (pups->bufframes != 0) {
-            frames = func_002E2848(pups->bufframes, pups->buf, framestoup, &pups->xa.pdst);
+            frames = SFILTER_takeframes(pups->bufframes, pups->buf, framestoup, &pups->xa.pdst);
             framestoup -= frames;
             pups->bufframes -= frames;
             pups->prevframesunpacked += frames;
-        } else if (pups->curframe + 27 < pups->totalframes) {
-            frames = (pups->totalframes - pups->curframe) / 28 * 28;
+        } else if (pups->curframe + XA_BLOCKFRAMES - 1 < pups->totalframes) {
+            frames = (pups->totalframes - pups->curframe) / XA_BLOCKFRAMES * XA_BLOCKFRAMES;
             if (framestoup < frames) {
-                frames = (framestoup + 27) / 28 * 28;
+                frames = (framestoup + XA_BLOCKFRAMES - 1) / XA_BLOCKFRAMES * XA_BLOCKFRAMES;
             }
             pups->xa.frames = frames;
-            pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+            pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
             framestoup -= frames;
             pups->decode(&pups->xa);
             pups->curframe += frames;
             pups->prevframesunpacked += frames;
         } else {
             if (pups->curframe < pups->totalframes) {
-                pups->xa.frames = 28;
-                pups->xa.psrc = pups->psample + pups->curframe * 15 / 28;
+                pups->xa.frames = XA_BLOCKFRAMES;
+                pups->xa.psrc = pups->psample + pups->curframe * XA_BLOCKBYTES / XA_BLOCKFRAMES;
                 pups->decode(&pups->xa);
-                pups->curframe += 28;
+                pups->curframe += XA_BLOCKFRAMES;
                 over = pups->curframe - pups->totalframes;
-                framestoup -= 28 - over;
+                framestoup -= XA_BLOCKFRAMES - over;
                 pups->xa.pdst -= over;
-                pups->prevframesunpacked += 28 - over;
+                pups->prevframesunpacked += XA_BLOCKFRAMES - over;
             }
             pups->psample = static_cast<unsigned char*>(
                 SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &pups->totalframes, &continuation));
@@ -310,7 +310,7 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
                 pups->curframe = 0;
             } else if (framestoup > 0) {
                 if (pups->prevframesunpacked != 0) {
-                    memset(pups->xa.pdst, 0, framestoup * 2);
+                    memset(pups->xa.pdst, 0, framestoup * sizeof(short));
                 }
                 pups->xa.pdst += framestoup;
                 framestoup = 0;
@@ -320,7 +320,7 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
     pups->xa.pdst += framestoup;
     if (framestoup < 0) {
         framestoup = -framestoup;
-        SNDI_memcpy(&pups->buf[pups->bufframes], pups->xa.pdst, framestoup * 2);
+        SNDI_memcpy(&pups->buf[pups->bufframes], pups->xa.pdst, framestoup * sizeof(short));
         pups->bufframes += framestoup;
         pups->prevframesunpacked -= framestoup;
     }
@@ -344,15 +344,15 @@ void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip)
     pups->prevframesunpacked = 0;
     pups->xa.sample1 = 0;
     pups->xa.sample2 = 0;
-    pups->decode = func_002E28C8;
+    pups->decode = SNDI_decodexa;
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supxaf", func_002E2848);
+INCLUDE_ASM("snd/mix/supxaf", SFILTER_takeframes);
 #ifdef SKIP_ASM
 // Moves up to want frames from the start of a buffer to *ppdst, advancing it, and the rest of the buffer down to its
 // start. Returns the number moved out.
-int func_002E2848(int have, short* pbuf, int want, short** ppdst)
+int SFILTER_takeframes(int have, short* pbuf, int want, short** ppdst)
 {
     short* pdst = *ppdst;
     int i;
@@ -375,14 +375,13 @@ int func_002E2848(int have, short* pbuf, int want, short** ppdst)
 #endif
 
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
-INCLUDE_ASM("snd/mix/supxaf", func_002E28C8);
+INCLUDE_ASM("snd/mix/supxaf", SNDI_decodexa);
 #ifdef SKIP_ASM
-// Descriptive name: The predictors of the ADPCM decoder, two coefficients for each type.
-extern int kXaPredictors[]; // the predictors: two 16-bit coefficients for each of the types
+extern int kXaPredictors[]; // descriptive name
 
 // Decodes EA-XA blocks, 28 samples in 15 bytes, until the frames asked for are done: a block's first byte has the
 // predictor and the shift, and each other one two samples. The last two samples and the pointers are kept in pxa.
-void func_002E28C8(XADECODE* pxa)
+void SNDI_decodexa(XADECODE* pxa)
 {
     int left;
 

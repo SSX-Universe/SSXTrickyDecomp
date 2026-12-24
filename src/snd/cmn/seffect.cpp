@@ -6,23 +6,22 @@
 
 INCLUDE_ASM("snd/cmn/seffect", SNDI_fxrestore);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
-// Sets an effect bus up: stores the effect's three settings, resets it in the driver, then sets the levels that the
-// flags select (all without any). An effect of 0 turns the bus off.
-int SNDI_fxrestore(int flags, int value, int first, int second, int third)
+// Sets an effect bus up: stores the effect's type and parameters, resets it in the driver, then sets the levels that the
+// flags select (all without any). FXTYPE_NONE turns the bus off.
+int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
 {
-    SNDFXBUS* bus = &sndgs.fxbus[flags & ~0xF8];
+    SNDFXBUS* bus = &sndgs.fxbus[flags & ~FXFLAG_ALL];
     int result;
 
-    if ((flags & 0xF8) == 0) {
-        flags |= 0xF8;
+    if ((flags & FXFLAG_ALL) == 0) {
+        flags |= FXFLAG_ALL;
     }
-    if (first == 0) {
+    if (type == FXTYPE_NONE) {
         value = 0;
     }
-    bus->Unknown00 = first;
-    bus->Unknown08 = second;
-    bus->Unknown0C = third;
+    bus->type = type;
+    bus->param1 = param1;
+    bus->param2 = param2;
     SNDDRV_resetfx(flags);
     if (sndgs.installed) {
         SNDSYS_entercritical();
@@ -37,27 +36,26 @@ int SNDI_fxrestore(int flags, int value, int first, int second, int third)
 
 INCLUDE_ASM("snd/cmn/seffect", SNDI_fxbuslevel);
 #ifdef SKIP_ASM
-// Sets the levels of an effect bus that the flags 0x10, 0x20 and 0x40 select (all of them without any), and applies
-// them to every channel.
+// Sets the levels of an effect bus that the flags select (all of them without any), and applies them to every channel.
 int SNDI_fxbuslevel(int flags, int value)
 {
-    int bus = flags & ~0xF8;
+    int bus = flags & ~FXFLAG_ALL;
     int result;
     int i;
 
-    if ((flags & 0xF8) == 0) {
-        flags |= 0xF8;
+    if ((flags & FXFLAG_ALL) == 0) {
+        flags |= FXFLAG_ALL;
     }
-    if (flags & 0x10) {
-        sndgs.fxbus[bus].Unknown05 = value;
+    if (flags & FXFLAG_MAINCPU) {
+        sndgs.fxbus[bus].maincpulevel = value;
     }
-    if (flags & 0x20) {
-        sndgs.fxbus[bus].Unknown06 = value;
+    if (flags & FXFLAG_IOPCPU) {
+        sndgs.fxbus[bus].iopcpulevel = value;
     }
-    if (flags & 0x40) {
-        sndgs.fxbus[bus].Unknown04 = value;
+    if (flags & FXFLAG_SPU) {
+        sndgs.fxbus[bus].spulevel = value;
     }
-    result = func_002DD3F0(flags, value);
+    result = SNDDRV_setfxbuslevel(flags, value);
     if (result < 0) {
         return result;
     }

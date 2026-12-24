@@ -65,7 +65,7 @@ INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 void cFE3DGroup::render(int value)
 {
     if (Visible) {
-        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + DrawLayer);
         cUnknown270218 matrix;
@@ -84,7 +84,7 @@ INCLUDE_ASM("ui/uidef", renderText__10cFE3DGroup);
 void cFE3DGroup::renderText()
 {
     if (Visible) {
-        cGraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int saved = graphics->GetDrawLayer();
         graphics->SetDrawLayer(saved + DrawLayer);
         cListFE3DRenderTextOp op;
@@ -316,21 +316,21 @@ void cFE3DThing::setActiveDefaultStartData()
 {
     if (Unknown1C == 0) {
         switch (TweenKind) {
-        case 1:
-        case 2:
+        case kTween_Position:
+        case kTween_Offset:
             setTweenStart(TweenKind, Position);
             break;
-        case 3:
+        case kTween_Size:
         case 6:
             setTweenStart(TweenKind, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
             break;
-        case 4:
+        case kTween_Scale:
             setTweenStart(TweenKind, t4Vector(1.0f, 1.0f, 1.0f, 0.0f));
             break;
-        case 5:
+        case kTween_Colour:
             setTweenStart(TweenKind, reinterpret_cast<const t4Vector&>(Colour));
             break;
-        case 0:
+        case kTween_None:
             break;
         }
     }
@@ -339,17 +339,17 @@ void cFE3DThing::setActiveDefaultStartData()
 
 INCLUDE_ASM("ui/uidef", setTweenStart__10cFE3DThingiRC8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DThing::setTweenStart(int index, const t4Vector& value)
+void cFE3DThing::setTweenStart(int kind, const t4Vector& value)
 {
-    switch (index) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    switch (kind) {
+    case kTween_Position:
+    case kTween_Offset:
+    case kTween_Size:
+    case kTween_Scale:
     case 6:
         Unknown40 = value;
         break;
-    case 5:
+    case kTween_Colour:
         reinterpret_cast<tARGB&>(Unknown40) = reinterpret_cast<const tARGB&>(value);
         break;
     default:
@@ -361,17 +361,17 @@ void cFE3DThing::setTweenStart(int index, const t4Vector& value)
 
 INCLUDE_ASM("ui/uidef", setTween__10cFE3DThingiRC8t4Vectorii);
 #ifdef SKIP_ASM
-void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int loop)
+void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int repeat)
 {
     switch (kind) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case kTween_Position:
+    case kTween_Offset:
+    case kTween_Size:
+    case kTween_Scale:
     case 6:
         Unknown50 = target;
         break;
-    case 5:
+    case kTween_Colour:
         reinterpret_cast<tARGB&>(Unknown50) = reinterpret_cast<const tARGB&>(target);
         break;
     default:
@@ -379,7 +379,7 @@ void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int lo
     }
     TweenKind = kind;
     TweenDuration = duration;
-    Unknown2C = loop;
+    Unknown2C = repeat;
     TweenTime = 0;
     TweenReversed = 0;
     Unknown18 = 0;
@@ -390,7 +390,7 @@ INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DThing::skipActivity()
 {
-    if (Active != 0 && Unknown2C == 0) {
+    if (Active && Unknown2C == kTweenRepeat_Once) {
         TweenTime = TweenDuration;
         updateActivity();
     }
@@ -409,11 +409,10 @@ void cFE3DThing::resetActivity()
 
 INCLUDE_ASM("ui/uidef", getOverlay__FPvi);
 #ifdef SKIP_ASM
-// A member of an object the callers pass in a0 (not used here); the record index is the second argument.
-// Descriptive name: Returns the overlay picture with the index.
+// Descriptive name: Returns the overlay picture with the index. The first argument is not used.
 void* getOverlay(void* object, int index)
 {
-    return getPicture(static_cast<cApplication*>(cAppMan::TheAppMan)->Pictures, index);
+    return getPicture(cAppMan::TheAppMan->Pictures, index);
 }
 #endif
 

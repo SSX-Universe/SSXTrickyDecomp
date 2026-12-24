@@ -8,14 +8,14 @@
 
 INCLUDE_ASM("snd/cmn/sbnkuse", SNDbankinuse);
 #ifdef SKIP_ASM
-// 1 while any sound from the bank is still playing, 0 when none is, -8 when bank isn't a usable bank.
+// 1 while any sound from the bank is still playing, 0 when none is, SNDERR_BADPARAM when bank isn't a usable bank.
 int SNDbankinuse(int bank)
 {
     int inuse = 0;
     int i;
 
     if (SNDBANKI_valid(bank) != 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     SNDSYS_entercritical();
     for (i = 0; i < sndgs.voicestotal; i++) {

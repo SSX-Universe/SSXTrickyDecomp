@@ -617,7 +617,7 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         raised = true;
         entry->Speaker = 12;
     }
-    if (gCheatMallora && entry->Rider == 7) {
+    if (gCheatMallora && entry->Rider == RIDER_ELISE) {
         entry->Unknown4C = static_cast<tEntryValue>(0x55);
         entry->Unknown48 = static_cast<tEntryValue>(0x90);
         raised = true;

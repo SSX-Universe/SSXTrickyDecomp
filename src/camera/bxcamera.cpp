@@ -1022,14 +1022,14 @@ void cBxCamera::updateScript()
             case kCue_WaitForNarrator:
                 WaitsForNarrator = true;
                 break;
-            case 0x29:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 0);
+            case kCue_SayNoRelations:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_None);
                 break;
-            case 0x2A:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 2);
+            case kCue_SayFriends:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_Friends);
                 break;
-            case 0x2B:
-                SayRelations(gpBXAudio, Targets[0].Boarder, 1);
+            case kCue_SayRivals:
+                SayRelations(gpBXAudio, Targets[0].Boarder, kSayRelations_Rivals);
                 break;
             case kCue_ScriptByNumber: {
                 char name[32];

@@ -5,11 +5,11 @@
 #include "snd_internal.h"
 #endif
 
-INCLUDE_ASM("snd/mix/sfhpffir8", func_002E3FE0);
+INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_calcHPFFIR8);
 #ifdef SKIP_ASM
 // Works out the high-pass filter's coefficients for a cutoff frequency: a Hamming-windowed sinc, turned into a high
 // pass and scaled to unity gain at half the rate.
-void func_002E3FE0(HPFSTATE* phps, int frequency, int rate)
+void SFILTER_calcHPFFIR8(HPFSTATE* phps, int frequency, int rate)
 {
     short i;
     int order;
@@ -27,7 +27,7 @@ void func_002E3FE0(HPFSTATE* phps, int frequency, int rate)
         angle = (float)i * 3.1415927f;
         phps->fir.coef[order - i] = SNDI_sin(phps->fir.cutoff * angle) / angle;
     }
-    angle = 0.7853982f;
+    angle = 3.1415927f / 4.0f;
     sum = 0.0f;
     for (i = 0; i <= order; i++) {
         phps->fir.coef[i] *= -(0.54f - 0.46f * SNDI_cos(angle * (float)i));
@@ -54,16 +54,16 @@ INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_modifyHPFFIR8);
 void SFILTER_modifyHPFFIR8(HPFSTATE* phps, int frequency, int rate)
 {
     phps->fir.gain = 1.0f;
-    func_002E3FE0(phps, frequency, rate);
+    SFILTER_calcHPFFIR8(phps, frequency, rate);
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfhpffir8", func_002E4260);
+INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_modifyHPFFIR8gain);
 #ifdef SKIP_ASM
-void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain)
+void SFILTER_modifyHPFFIR8gain(HPFSTATE* phps, int frequency, int rate, float gain)
 {
     phps->fir.gain = gain;
-    func_002E3FE0(phps, frequency, rate);
+    SFILTER_calcHPFFIR8(phps, frequency, rate);
 }
 #endif
 

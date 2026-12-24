@@ -15,18 +15,18 @@
 
 INCLUDE_ASM("sound/speechevents", addTrickNameEvent__FRCiT0T0T0T0iiT0);
 #ifdef SKIP_ASM
-int addTrickNameEvent(const int& choice1, const int& choice2, const int& choice3, const int& choice4,
-    const int& choice5, int choice6, int choice7, const int& choice8)
+int addTrickNameEvent(const int& spin, const int& rail, const int& flip, const int& offAxisFlip,
+    const int& flipCount, int grabLine, int specialLine, const int& side)
 {
     BEGIN_SPEECH_EVENT(0x100200F);
-    event[1] = choice1;
-    event[2] = choice2;
-    event[3] = choice3;
-    event[4] = choice4;
-    event[5] = choice5;
-    event[6] = choice6;
-    event[7] = choice7;
-    event[8] = choice8;
+    event[1] = spin;
+    event[2] = rail;
+    event[3] = flip;
+    event[4] = offAxisFlip;
+    event[5] = flipCount;
+    event[6] = grabLine;
+    event[7] = specialLine;
+    event[8] = side;
     return iSPCH_AddEvent(event);
 }
 #endif
