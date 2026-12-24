@@ -24,6 +24,8 @@ extern int gTextCursorVisible; // whether the cursor shows
 extern int gTextCursorTimer; // counts down to the cursor's next change
 #endif
 
+INCLUDE_RODATA("render/font", D_0038C9D8);
+
 INCLUDE_ASM("render/font", linkFont__5cFontPCcii);
 #ifdef SKIP_ASM
 // Copies the file's glyph table, adding advance to every glyph's, then downloads its texture.
