@@ -449,7 +449,7 @@ cHUDOverlay::cHUDOverlay()
     gHUDLayouts[2].Entries[52] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
     int course = gGameData.getRoster()->getCourse();
     int mode = gGameData.getRoster()->getMode();
-    if (mode == 3 && course == 6) {
+    if (mode == kGameModePracticeShowoff && course == 6) {
         Unknown0F8[0] = 800000;
         Unknown0F8[1] = 500000;
         Unknown0F8[2] = 250000;
@@ -509,35 +509,35 @@ cHUDOverlay::cHUDOverlay()
         Unknown10C |= 0x300;
     }
     int raceMode = gGameData.getRoster()->getMode();
-    if (raceMode == 6) {
+    if (raceMode == kGameModeLesson) {
         Unknown108 &= ~0x40000000;
         Unknown10C &= ~0x40000000;
     }
     switch (raceMode) {
-    case 0:
+    case kGameModePracticeKnockdown:
         break;
-    case 1:
-    case 6:
+    case kGameModePracticeFreeride:
+    case kGameModeLesson:
         Unknown110 &= ~0x300;
         Unknown108 &= ~0x300;
         Unknown10C &= ~0x300;
         Unknown108 |= 0x10000000;
         Unknown10C |= 0x10000000;
         break;
-    case 2:
-    case 4:
-    case 9:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
+    case kGameModeTest:
         Unknown108 |= 0x1C410009;
         Unknown10C |= 0x1C410009;
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         Unknown108 |= 0x30000000;
         Unknown10C |= 0x30000000;
         Unknown108 &= ~0x100;
         Unknown10C &= ~0x100;
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         Unknown108 |= 0x1CD10009;
         if (cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated + cAppMan::TheAppMan->Game->AI->Unknown84 == 2) {
             Unknown10C |= 0x1CD10009;
@@ -545,7 +545,7 @@ cHUDOverlay::cHUDOverlay()
             Unknown10C |= 0x1DD10009;
         }
         break;
-    case 8:
+    case kGameModeDemo:
         Unknown110 = 0x80000;
         Unknown108 = 0x80000;
         Unknown10C = 0x80000;
@@ -713,14 +713,14 @@ void cHUDOverlay::updateOverlay()
         return;
     }
     switch (gGameData.Roster.Mode) {
-    case 1:
-    case 2:
-    case 4:
-    case 6:
-    case 7:
+    case kGameModePracticeFreeride:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
+    case kGameModeLesson:
+    case kGameModePracticeTimedRace:
         break;
-    case 3:
-    case 5: {
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff: {
         int last = EA::Math::floatToInt(Unknown614);
         int time = EA::Math::floatToInt(cAppMan::TheAppMan->Game->AI->Unknown08);
         if (time >= 1 && time <= 10 && time == last - 1) {
@@ -764,7 +764,7 @@ void cHUDOverlay::updateOverlay()
                 rider->Unknown008 = score.getCurTrickPoints();
                 if (Unknown104 & 0x10000) {
                     if (rider->Unknown004 % 100 < EA::Math::floatToInt(previous) % 100) {
-                        gpBXAudio->func_0021A210();
+                        gpBXAudio->PlayPointsCount();
                     }
                 }
             } else {
@@ -1714,7 +1714,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 titleFont->textCentred(entry.ScaleX, left + entry.X, top + titleY, appText(0xDF2));
             }
             cPauseMenuOverlay* overlay = cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay();
-            cGameTrickInfo* info = overlay->func_001BE848();
+            cGameTrickInfo* info = overlay->getTrickInfo();
             info->setTrick(player->Input, boarder->Entry->Rider, trick);
             gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
             info->draw(player->Input, left + width * 0.5f, top + trickY);

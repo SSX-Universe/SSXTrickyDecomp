@@ -1987,7 +1987,7 @@ void cVisualAnger::update(cBoarder* boarder)
     int mode = gGameData.getRoster()->getMode();
     Unknown050[0].IsShown = 0;
     Unknown050[1].IsShown = 0;
-    if (mode != 4 && mode != 2) {
+    if (mode != kGameModeCircuitRace && mode != kGameModePracticeRace) {
         return;
     }
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback()) {

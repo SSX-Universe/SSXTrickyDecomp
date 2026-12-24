@@ -723,7 +723,7 @@ void cBoarder::resetToPath(float time)
         gpBXAudio->PlayFinishLine(this);
     }
     tRaceRoster* roster = gGameData.getRoster();
-    if (roster->Mode == 0) {
+    if (roster->Mode == kGameModePracticeKnockdown) {
         if (gGameData.Roster.Count >= 2) {
             float sum = -DistanceLeft;
             for (int i = 0; i < roster->Count; i++) {
@@ -733,7 +733,8 @@ void cBoarder::resetToPath(float time)
             return;
         }
     } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != 8 &&
-               (roster->Mode == 2 || roster->Mode == 7 || roster->Mode == 4)) {
+               (roster->Mode == kGameModePracticeRace || roster->Mode == kGameModePracticeTimedRace ||
+                roster->Mode == kGameModeCircuitRace)) {
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
         for (int i = 0; i < roster->getCount(); i++) {
@@ -1063,13 +1064,13 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             LapsLeft--;
         }
         if (event->Type == 0xC && FinishTime < 0) {
-            gpBXAudio->func_00233EE0(this);
+            gpBXAudio->SayCheckpoint(this);
             flagEventPathCheckpoint(event->Arg);
         }
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
             if (event->Type == 0xC) {
-                gpBXAudio->func_00233EE0(this);
-                gpBXAudio->func_00233BA0(this, PrevRanking, RaceRanking);
+                gpBXAudio->SayCheckpoint(this);
+                gpBXAudio->SayRankingChange(this, PrevRanking, RaceRanking);
                 PrevRanking = RaceRanking;
             }
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
@@ -1115,21 +1116,21 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     }
     if (event->Type == 0xE) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(0);
+            gpBXAudio->RequestTunnelAmbience(0);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x17) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(1);
+            gpBXAudio->RequestTunnelAmbience(1);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x18) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->func_0021D0B0(2);
+            gpBXAudio->RequestTunnelAmbience(2);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
@@ -1271,7 +1272,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
         }
         gpBXAudio->MaxPowerEvent(this);
         if (previous <= 0.0f) {
-            gpBXAudio->func_0021C610(this);
+            gpBXAudio->StartUberBeat(this);
         }
     }
 }
@@ -1957,7 +1958,8 @@ void cBoarder::doFinishEvent()
 {
     if (FinishTime < 0) {
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
-        if ((gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) && FinishTime == 0) {
+        if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
+            FinishTime == 0) {
             RiderMetrix.Unknown0C = 1;
         }
         if (ViewIndex >= 0) {
@@ -2042,8 +2044,8 @@ INCLUDE_ASM("ai/boarder", flagEventAddPoints__8cBoarderi);
 void cBoarder::flagEventAddPoints(int points)
 {
     switch (gGameData.Roster.Mode) {
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         flagEventBoostPowerUp(RiderMetrix.evAddPoints(points));
         break;
     }
@@ -2054,7 +2056,7 @@ INCLUDE_ASM("ai/boarder", flagEventTrickMultiplier__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTrickMultiplier(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (MotionState == 1 || MotionState == 3) {
             RiderMetrix.evCollectMultiplier(value);
         }
@@ -2069,7 +2071,7 @@ INCLUDE_ASM("ai/boarder", flagEventPathCheckpoint__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventPathCheckpoint(int amount)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (FinishTime >= 0) {
             debug_printf("Check Point past finish\n");
             return;
@@ -2084,11 +2086,11 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         float value = amount;
         RiderMetrix.func_00155C60(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
-    } else if (gGameData.Roster.Mode == 2 || gGameData.Roster.Mode == 4) {
+    } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
         RiderMetrix.func_00155C60(0, points);
     }
-    gpBXAudio->func_00233EE0(this);
+    gpBXAudio->SayCheckpoint(this);
 }
 #endif
 
@@ -2096,7 +2098,7 @@ INCLUDE_ASM("ai/boarder", flagEventTimeBonus__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTimeBonus(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         RiderMetrix.addTimeBonus(value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     }
@@ -2125,7 +2127,7 @@ INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E958(float value)
 {
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         flagEventBoostPowerUp(value);
     }
 }
@@ -2135,7 +2137,7 @@ INCLUDE_ASM("ai/boarder", recordWipeout__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::recordWipeout()
 {
-    RiderMetrix.evWipeout(gGameData.Roster.Mode == 0);
+    RiderMetrix.evWipeout(gGameData.Roster.Mode == kGameModePracticeKnockdown);
 }
 #endif
 

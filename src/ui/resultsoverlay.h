@@ -222,15 +222,23 @@ public:
     virtual void renderFront();
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
-    void func_001AF950();
-    void func_001B0188();
-    void func_001B07F8();
-    void func_001B0BB8();
-    int func_001B0998(tResultsRider* rider);
-    int func_001B1278(tResultsRider* rider, int line);
+    // Descriptive name: the results page of a circuit's race.
+    void setupCircuitRaceResults();
+    // Descriptive name: the results page of a single race.
+    void setupRaceResults();
+    // Descriptive name: the results page of a timed race.
+    void setupTimedRaceResults();
+    // Descriptive name: the results page of a showoff.
+    void setupShowoffResults();
+    // Descriptive name: writes a rider's figures in a showoff, returns the number of columns.
+    int setShowoffStats(tResultsRider* rider);
+    // Descriptive name: writes a rider's figures in a freeride, returns the number of columns.
+    int setFreerideStats(tResultsRider* rider, int line);
     void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
-    void func_001B16F0();
-    void func_001B1AA8();
+    // Descriptive name: the results page of a freeride.
+    void setupFreerideResults();
+    // Descriptive name: the results page of a lesson.
+    void setupLessonResults();
     // Descriptive name: sets the text for the medal the rider has now against the one before the race.
     void setMedalText();
 
@@ -329,9 +337,12 @@ public:
     virtual void renderFront();
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
-    void func_001B4250();
-    void func_001B44C0();
-    void func_001B4890();
+    // Descriptive name: the page before a race.
+    void setupNextRace();
+    // Descriptive name: the page before a showoff.
+    void setupNextShowoff();
+    // Descriptive name: the page before a timed race.
+    void setupNextTimedRace();
 
     /* 0x054 */ unsigned short Unknown054[0x60];
     /* 0x114 */ const unsigned short* Unknown114;

@@ -630,7 +630,7 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
         gShapeRenderer.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
     if (count > 0 && length >= count && Unknown04) {
-        gpBXAudio->func_00214DD0();
+        gpBXAudio->PlayTextTyping();
     }
 }
 #endif

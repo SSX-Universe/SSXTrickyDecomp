@@ -1093,7 +1093,7 @@ void cFE3D::unknownSlot5()
         if (Unknown06 == 1) {
             if (gGameData.Unknown3710 == 1) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
-            } else if (gGameData.Roster.Mode == 6) {
+            } else if (gGameData.Roster.Mode == kGameModeLesson) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
             } else if (NumPlayers == 2) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
@@ -1158,14 +1158,14 @@ void cFE3D::startRace()
 {
     gGameData.Roster.TimeToBeat = 0;
     switch (gGameData.getRoster()->Mode) {
-    case 1:
+    case kGameModePracticeFreeride:
         gGameData.Roster.Count = NumPlayers;
         break;
-    case 6:
+    case kGameModeLesson:
         gGameData.Roster.Count = 1;
         gGameData.Roster.Course = kVenueTrickTutorial;
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
         gGameData.Roster.Count = NumPlayers;
         break;

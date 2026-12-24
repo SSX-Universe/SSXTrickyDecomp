@@ -260,7 +260,7 @@ void loadCourse(cCourseData* obj, int course)
         name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
     }
     markLoadStep("InitMap2");
-    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         sprintf(pathFile, "|data/models/%s%s", name, kShowoffPathExtension);
     } else {
         sprintf(pathFile, "|data/models/%s%s", name, kPathExtension);
@@ -630,7 +630,7 @@ void markGroupActive(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** inst = inode->Models;
             int count = inode->NumModelsInside;
-            if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
+            if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++) {
