@@ -20,7 +20,6 @@ public:
     void func_00265BB8() { Unknown44 = -1; }
     void func_0026D1C0(int value);
     void func_0026D1C8();
-    void func_0026D348();
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
