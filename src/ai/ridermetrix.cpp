@@ -1401,7 +1401,7 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
         if (arg && gGameData.Roster.Mode != kGameModeLesson) {
-            func_002333E0(gpBXAudio, Rider);
+            SayRepeatedTrick(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
         }
@@ -1524,7 +1524,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     Events[index].set(type, value, arg, duration);
-    func_00233220(gpBXAudio, Rider, type, value);
+    SayScoreEvent(gpBXAudio, Rider, type, value);
 }
 #endif
 

@@ -66,18 +66,18 @@ int func_0022E838(const int& choice1, const int& choice2, const int& choice3, co
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022E8C0__Fv);
+INCLUDE_ASM("sound/speechevents", addRepeatedTrickEvent__Fv);
 #ifdef SKIP_ASM
-int func_0022E8C0()
+int addRepeatedTrickEvent()
 {
     BEGIN_SPEECH_EVENT(0x100201A);
     return iSPCH_AddEvent(event);
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022E8F8__FRCiT0T0T0);
+INCLUDE_ASM("sound/speechevents", addTrickRemarkEvent__FRCiT0T0T0);
 #ifdef SKIP_ASM
-int func_0022E8F8(const int& choice1, const int& choice2, const int& choice3, const int& choice4)
+int addTrickRemarkEvent(const int& choice1, const int& choice2, const int& choice3, const int& choice4)
 {
     BEGIN_SPEECH_EVENT(0x100201C);
     event[1] = choice1;
@@ -109,9 +109,9 @@ int addRoundEvent(const int& eventKind, const int& kind, const int& round)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EA30__FRCiT0T0);
+INCLUDE_ASM("sound/speechevents", addFirstRoundEvent__FRCiT0T0);
 #ifdef SKIP_ASM
-int func_0022EA30(const int& eventKind, const int& track, const int& kind)
+int addFirstRoundEvent(const int& eventKind, const int& track, const int& kind)
 {
     BEGIN_SPEECH_EVENT(0x1002020);
     event[1] = eventKind;
@@ -188,9 +188,9 @@ int addBigJumpEvent(const int& choice)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022EC90__FRCi);
+INCLUDE_ASM("sound/speechevents", addComboEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022EC90(const int& choice)
+int addComboEvent(const int& choice)
 {
     BEGIN_SPEECH_EVENT(0x1002031);
     event[1] = choice;
@@ -328,9 +328,9 @@ int addUberTrickEvent()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F0D8__FRCi);
+INCLUDE_ASM("sound/speechevents", addScoreLineEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F0D8(const int& choice)
+int addScoreLineEvent(const int& choice)
 {
     BEGIN_SPEECH_EVENT(0x100204E);
     event[1] = choice;
@@ -385,9 +385,9 @@ int func_0022F238()
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F270__FRCi);
+INCLUDE_ASM("sound/speechevents", addShowoffRemarkEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F270(const int& choice)
+int addShowoffRemarkEvent(const int& choice)
 {
     BEGIN_SPEECH_EVENT(0x1002054);
     event[1] = choice;
@@ -490,9 +490,9 @@ int func_0022F570(const int& choice1, const int& choice2)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F5D0__FRCi);
+INCLUDE_ASM("sound/speechevents", addBumpedEvent__FRCi);
 #ifdef SKIP_ASM
-int func_0022F5D0(const int& speaker)
+int addBumpedEvent(const int& speaker)
 {
     BEGIN_SPEECH_EVENT(0x3006022);
     event[1] = speaker;
@@ -500,9 +500,9 @@ int func_0022F5D0(const int& speaker)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F620__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addHurtEvent__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F620(const int& speaker, const int& line)
+int addHurtEvent(const int& speaker, const int& line)
 {
     BEGIN_SPEECH_EVENT(0x3006023);
     event[1] = speaker;
@@ -511,9 +511,9 @@ int func_0022F620(const int& speaker, const int& line)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_0022F680__FRCiT0);
+INCLUDE_ASM("sound/speechevents", addHurtEvent2__FRCiT0);
 #ifdef SKIP_ASM
-int func_0022F680(const int& speaker, const int& line)
+int addHurtEvent2(const int& speaker, const int& line)
 {
     BEGIN_SPEECH_EVENT(0x3006024);
     event[1] = speaker;
@@ -982,9 +982,9 @@ int func_002305B0(const int& choice1, const int& choice2)
 }
 #endif
 
-INCLUDE_ASM("sound/speechevents", func_00230610__FRCi);
+INCLUDE_ASM("sound/speechevents", addNarratorLine5000Event__FRCi);
 #ifdef SKIP_ASM
-int func_00230610(const int& choice)
+int addNarratorLine5000Event(const int& choice)
 {
     BEGIN_SPEECH_EVENT(0x4008015);
     event[1] = choice;

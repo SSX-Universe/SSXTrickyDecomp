@@ -33,10 +33,11 @@ extern void (*gMusicShutdownCallback)(); // called at shutdown
 extern float gMusicScaling; // the music volume scale
 extern cMusicSys* gMusicSys;
 
-INCLUDE_ASM("sound/musicsys", func_00222F88__FPce);
+INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
 #ifdef SKIP_ASM
 // A print that is compiled out.
-void func_00222F88(char* format, ...)
+// Descriptive name: a debug print, switched off..
+void PathDebugPrint(char* format, ...)
 {
 }
 #endif
@@ -199,7 +200,7 @@ void pathxSND_close(int index)
     slot->Handle = -1;
     slot->Stream = -1;
     slot->Request = -1;
-    slot->Unknown0C = -1;
+    slot->Patch = -1;
     slot->Pending = -1;
     slot->IsBank = 0;
     slot->Name[0] = 0;
@@ -277,7 +278,7 @@ void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown
         gPathSlots[i].Handle = -1;
         gPathSlots[i].Stream = -1;
         gPathSlots[i].Request = -1;
-        gPathSlots[i].Unknown0C = -1;
+        gPathSlots[i].Patch = -1;
         gPathSlots[i].Pending = -1;
         gPathSlots[i].IsBank = 0;
         gPathSlots[i].Name[0] = 0;
@@ -333,13 +334,13 @@ int pathxSND_getposition(int index, int* currentTime, int* timeToEnd)
         return -8;
     }
     if (slot->IsBank) {
-        if (gPathSlots[index].Unknown0C < 0) {
+        if (gPathSlots[index].Patch < 0) {
             return -8;
         }
         unsigned short format[8]; // the sample rate first
         char info[0x70];
         tPatchInfo patch;
-        result = SNDBANK_patchinfo(slot->Handle, gPathSlots[index].Unknown0C, format, info, &patch.Samples);
+        result = SNDBANK_patchinfo(slot->Handle, gPathSlots[index].Patch, format, info, &patch.Samples);
         if (result >= 0) {
             SNDSYS_entercritical();
             *timeToEnd = SNDtimeremaining(gPathSlots[index].Stream);
@@ -381,9 +382,9 @@ int pathxSND_play(int index, int priority, const char* name, unsigned int key, s
         pathxSND_setvolume(index, volume);
     }
     if (gPathSlots[index].IsBank) {
-        gPathSlots[index].Unknown0C = key + patch - 1;
+        gPathSlots[index].Patch = key + patch - 1;
         SNDSYS_entercritical();
-        result = SNDBANK_play(gPathSlots[index].Handle, gPathSlots[index].Unknown0C, &gPathSlots[index].Opts);
+        result = SNDBANK_play(gPathSlots[index].Handle, gPathSlots[index].Patch, &gPathSlots[index].Opts);
         SNDSYS_leavecritical();
         gPathSlots[index].Stream = result;
     } else {
@@ -1204,8 +1205,8 @@ void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
         float timeLeft = stream->GetTimeToNextBeat();
         int beat = stream->GetCurrentBeat() + 1;
         int offset = stream->pickPhraseOffset(PhraseSection, BeatTracking);
-        MONITOR_Create(static_cast<int>(timeLeft), static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback), mSongInstance, offset, beat,
-                       static_cast<int>(beatLength), 0);
+        MONITOR_Create(static_cast<int>(timeLeft), static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback),
+                       mSongInstance, offset, beat, static_cast<int>(beatLength), 0);
     }
 }
 #endif
@@ -1390,22 +1391,22 @@ char* cMusicSys::getPlayedSongPath(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$func_00222F88__FPce);
+INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$PathDebugPrint__FPce);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225E00__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getFrontEndPart__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E08__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", IsSongPlaying__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E10__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", setPhraseSection__9cMusicSysi);
 
-INCLUDE_ASM("sound/musicsys", func_00225E18__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getPhraseSection__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E20__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", clearBeatRestart__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E28__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getBeatRestart__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", getBeatRider__9cMusicSys);
 

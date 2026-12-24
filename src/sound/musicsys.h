@@ -177,12 +177,18 @@ public:
     int isBeatTracking() { return BeatTracking; }
     // Descriptive name: Returns the rider the beat monitor was started for.
     cBoarder* getBeatRider() { return BeatRider; }
-    int func_00225E28() { return BeatRestart; }
-    void func_00225E20() { BeatRestart = 0; }
-    int func_00225E18() { return PhraseSection; }
-    void func_00225E10(int value) { PhraseSection = value; }
-    int func_00225E08() { return mSongPlaying; }
-    int func_00225E00() { return FrontEndPart; }
+    // Descriptive name: whether the beat's phrase starts again..
+    int getBeatRestart() { return BeatRestart; }
+    // Descriptive name: forgets that the beat's phrase was to start again..
+    void clearBeatRestart() { BeatRestart = 0; }
+    // Descriptive name: the course's section the beats are picked for..
+    int getPhraseSection() { return PhraseSection; }
+    // Descriptive name: sets the course's section the beats are picked for..
+    void setPhraseSection(int value) { PhraseSection = value; }
+    // Descriptive name: whether a song is playing (SSX 3's name)..
+    int IsSongPlaying() { return mSongPlaying; }
+    // Descriptive name: the part of the front end's song that plays..
+    int getFrontEndPart() { return FrontEndPart; }
     // Unnamed.
     // Descriptive name: the loop bank file of the song with this index among the marked ones.
     char* getPlayedSongPath(int index); // a played song's loop bank file
@@ -216,7 +222,7 @@ struct tPathSlot {
     /* 0x00 */ int Handle;          // the SND stream, or -1
     /* 0x04 */ int Stream;          // the bank player's stream
     /* 0x08 */ int Request;         // the stream's current request
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int Patch; // descriptive name: the bank's patch that plays, or -1
     /* 0x10 */ int Pending;
     /* 0x14 */ unsigned short SavedPitch; // the pitch to restore after a pause
     /* 0x16 */ signed char IsBank;  // set when the slot plays a bank sound rather than a stream

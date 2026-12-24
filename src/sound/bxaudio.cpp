@@ -412,16 +412,16 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0020EE58__8cBXAudioif);
+INCLUDE_ASM("sound/bxaudio", UpdateAudio__8cBXAudioif);
 #ifdef SKIP_ASM
 // The audio system's update: the ducking for a playing stream, the tunnel and wind sounds, then the state's own work.
-void cBXAudio::func_0020EE58(int a, float b)
+void cBXAudio::UpdateAudio(int inGame, float seconds)
 {
-    Update(b);
-    if (a == 0) {
+    Update(seconds);
+    if (!inGame) {
         return;
     }
-    if (mDuckStream != 4) {
+    if (mDuckStream != SOUND_STREAM_NONE) {
         if (STREAM_Playing(mDuckStream)) {
             if (mStreamIsDucked == 0) {
                 DuckVolume(GetVolumeControl(mDuckStream), mDuckScale, 1.0f);
@@ -528,7 +528,7 @@ void cBXAudio::FrontEndLoad(int character)
     }
     SPEECH_Init();
     SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "FE", GetCurrAppliedVolumePtr(keVolumeControl_PA), -1);
-    func_00228B88(0, 0);
+    SPEECH_SetSync(0, 0);
     ASYNCSYS_Init(0, 0);
 }
 #endif
@@ -981,10 +981,12 @@ void cBXAudio::InGameLoad()
         i--;
     }
     SPEECH_Init();
-    SPEECH_CreateChannel(SPEECH_CHARACTER, SOUND_STREAM_CHARACTER, "CHARSPCH", GetCurrAppliedVolumePtr(keVolumeControl_Character), -1);
+    SPEECH_CreateChannel(SPEECH_CHARACTER, SOUND_STREAM_CHARACTER, "CHARSPCH",
+                         GetCurrAppliedVolumePtr(keVolumeControl_Character), -1);
     SPEECH_LoadConfig(SPEECH_CHARACTER, "ANIM");
     ASYNCSYS_Init(0, 0);
-    SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "NARR", GetCurrAppliedVolumePtr(keVolumeControl_PA), 2);
+    SPEECH_CreateChannel(SPEECH_NARRATOR, SOUND_STREAM_NARRATOR, "NARR",
+                         GetCurrAppliedVolumePtr(keVolumeControl_PA), 2);
     switch (gGameData.Roster.Course) {
     case kVenueGaribaldi:
     case kVenueSnowdream:
@@ -1136,7 +1138,7 @@ void cBXAudio::InGameDeInit()
     if (MenuSoundHandle >= 0) {
         while (BANKMONITOR_GetHandle(MenuSoundHandle, MONITOR_BANK) != 0) {
             SYNCTASK_run(0);
-            func_0020EE58(1, 1.0f / 60.0f);
+            UpdateAudio(1, 1.0f / 60.0f);
         }
     }
     int bank = 0;
@@ -1851,7 +1853,8 @@ void cBXAudio::StartAmbience(int flag)
     STREAM_Create(SOUND_STREAM_AMBIENCE, GetCurrAppliedVolumePtr(keVolumeControl_Music), 0x10, 0x37000);
     STREAM_SetBigFile(SOUND_STREAM_AMBIENCE, path);
     NextAmbiencePiece = 0;
-    if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca && gGameData.Roster.Course != kVenueTokyoMegaplex &&
+    if (gGameData.Roster.Course != kVenueUntracked && gGameData.Roster.Course != kVenueMesablanca &&
+        gGameData.Roster.Course != kVenueTokyoMegaplex &&
         gGameData.Roster.Course != kVenueAlaska) {
         if (!flag) {
             STREAM_Queue(SOUND_STREAM_AMBIENCE, 1000, 0, 0);
@@ -1872,7 +1875,7 @@ INCLUDE_ASM("sound/bxaudio", StopAmbience__8cBXAudio);
 void cBXAudio::StopAmbience()
 {
     STREAM_Destroy(SOUND_STREAM_AMBIENCE);
-    func_00228B88(0, 0);
+    SPEECH_SetSync(0, 0);
     if (Unknown38D8) {
         REAL__MEM_free(Unknown38D8);
     }
@@ -2463,12 +2466,12 @@ INCLUDE_ASM("sound/bxaudio", PlayTrickGoalSound__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PlayTrickGoalSound()
 {
-    MONITOR_Create(250, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
-                   0x7F, 0);
-    MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
-                   0x7F, 0);
-    MONITOR_Create(750, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F,
-                   0x7F, 0);
+    MONITOR_Create(250, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
+                   GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F, 0x7F, 0);
+    MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
+                   GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F, 0x7F, 0);
+    MONITOR_Create(750, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
+                   GetCurrAppliedVolumePtr(keVolumeControl_SFX), 0, 0x5F, 0x7F, 0);
 }
 #endif
 
@@ -3971,9 +3974,9 @@ void cBXAudio::ResumeMusicAndSounds()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E528__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", CheerFinish__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021E528(cBoarder* rider)
+void cBXAudio::CheerFinish(cBoarder* rider)
 {
     if (rider == GetFocusRider(rider->ViewIndex)) {
         gpBXAudio->CROWD_PlayTrick(2, ReplayMode() ? 0 : rider->ViewIndex);

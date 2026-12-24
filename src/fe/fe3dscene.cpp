@@ -1102,8 +1102,8 @@ void cFE3D::unknownSlot5()
             }
             Unknown06 = 2;
         }
-        gpBXAudio->func_0020EE58(0, 0.02f);
-        gpBXAudio->func_0020EE58(0, 0.02f);
+        gpBXAudio->UpdateAudio(0, 0.02f);
+        gpBXAudio->UpdateAudio(0, 0.02f);
         return;
     }
     for (int i = 0; i < 2; i++) {
@@ -1130,7 +1130,7 @@ void cFE3D::unknownSlot5()
         }
     }
     StateStack.update();
-    gpBXAudio->func_0020EE58(0, 0.02f);
+    gpBXAudio->UpdateAudio(0, 0.02f);
 }
 #endif
 

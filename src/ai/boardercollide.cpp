@@ -263,7 +263,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
             RiderAnim.play(kAID_B_HS, 0, 5);
         }
     }
-    func_00235398(gpBXAudio, this, spun);
+    SayBumped(gpBXAudio, this, spun);
     setControlState(CS_Bump);
 }
 #endif

@@ -176,7 +176,8 @@ public:
     void RiderMusicEvent(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     // Descriptive name: has MusicEventCallback handle a music event after a second.
     void DelayMusicEvent(int* event); // starts MusicEventCallback after a second for the event whose number event holds
-    void func_0021E528(cBoarder* rider);
+    // Descriptive name: has the crowd cheer the rider who finishes..
+    void CheerFinish(cBoarder* rider);
     void DuckToStream(int mode, float value);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
     void PlayMultiplierSound(float value);
@@ -215,7 +216,8 @@ public:
     void PlayUberLanded();
     void MaxPowerEvent(cBoarder* rider);
     void InGameDeInit();
-    void func_0020EE58(int a, float b); // unnamed
+    // Descriptive name: the audio system's update for a frame..
+    void UpdateAudio(int inGame, float seconds);
     // Descriptive name: Loads the song names of the jukebox.
     void LoadJukeboxNames(const char* path);
     // Descriptive name: reads the names of the banks that LoadAmbienceBank loads.
