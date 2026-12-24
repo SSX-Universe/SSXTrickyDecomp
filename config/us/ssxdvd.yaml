@@ -773,7 +773,7 @@ segments:
       - [0x292ae0, .rodata, object/keyframeanim]
       - [0x292bd8, .rodata, object/lensfx]
       - [0x292e20, .rodata, render/lightman]
-      - [0x292ef0, .rodata, main/memcard]
+      - [0x292ed0, .rodata, main/memcard]
       - [0x2934e8, .rodata, ui/mockupeditor]
       - [0x293cf8, .rodata, _Unknown/tu_001D50B0]
       - [0x293d18, .rodata, render/particleman]

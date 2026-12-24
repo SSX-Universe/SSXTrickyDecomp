@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
+#include "ui/resultsoverlay.h"
 #include "main/memcard.h"
 #endif
 #include "realmem.h"
@@ -187,6 +188,8 @@ void cMCOverlayManager::setTitleString(int file)
     copyText(mActiveTitleString, fullTitle);
 }
 #endif
+
+INCLUDE_RODATA("main/memcard", D_00391ED0);
 
 INCLUDE_RODATA("main/memcard", D_00391EF0);
 
