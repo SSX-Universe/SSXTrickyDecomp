@@ -179,7 +179,7 @@ cGameModule* cApplication::CreateModule()
         gGameData.Roster.Course = gGameData.Unknown3814;
         gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.Unknown3818);
         gGameData.Roster.Count = gGameData.Unknown381C;
-        if (gGameData.Roster.Mode == 7) {
+        if (gGameData.Roster.Mode == kGameModePracticeTimedRace) {
             gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.Roster.Course)->Entries[0].Value;
         } else {
             gGameData.Roster.TimeToBeat = 0;

@@ -1496,17 +1496,17 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
     cFE3DState::onGainFocus(other);
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
         switch (gGameData.Roster.Mode) {
-        case 1:
-        case 6:
+        case kGameModePracticeFreeride:
+        case kGameModeLesson:
             static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
             break;
-        case 2:
-        case 3:
-        case 7:
+        case kGameModePracticeRace:
+        case kGameModePracticeShowoff:
+        case kGameModePracticeTimedRace:
             static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(1);
             break;
-        case 4:
-        case 5:
+        case kGameModeCircuitRace:
+        case kGameModeCircuitShowoff:
             static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(2);
             break;
         }
@@ -1738,13 +1738,13 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     switch (getUnknown3C(this)->Selected->ID) {
     case 1:
         scene->Sound->sayLine(10);
-        gGameData.Roster.Mode = kGameMode1;
+        gGameData.Roster.Mode = kGameModePracticeFreeride;
         scene->UnknownF0 = 4;
         state = scene->createNumPlayers(this);
         break;
     case 0:
         scene->Sound->sayLine(12);
-        gGameData.Roster.Mode = kGameMode7;
+        gGameData.Roster.Mode = kGameModePracticeTimedRace;
         scene->UnknownF0 = 0;
         break;
     case 2:
@@ -1753,11 +1753,11 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            gGameData.Roster.Mode = kGameMode2;
+            gGameData.Roster.Mode = kGameModePracticeRace;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
         case 2:
-            gGameData.Roster.Mode = kGameMode4;
+            gGameData.Roster.Mode = kGameModeCircuitRace;
             break;
         }
         break;
@@ -1767,16 +1767,16 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            gGameData.Roster.Mode = kGameMode3;
+            gGameData.Roster.Mode = kGameModePracticeShowoff;
             break;
         case 2:
-            gGameData.Roster.Mode = kGameMode5;
+            gGameData.Roster.Mode = kGameModeCircuitShowoff;
             break;
         }
         break;
     case 4:
         scene->Sound->sayLine(11);
-        gGameData.Roster.Mode = kGameMode6;
+        gGameData.Roster.Mode = kGameModeLesson;
         scene->UnknownF0 = 3;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
@@ -2184,38 +2184,38 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
     }
     unsigned short text[300];
     if (track == 6) {
-        if (gGameData.isCourseOpen(1, 6)) {
+        if (gGameData.isCourseOpen(kGameModePracticeFreeride, 6)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE7));
         } else {
             copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(6)));
         }
     } else if (track == 7) {
-        if (gGameData.isCourseOpen(1, 7)) {
+        if (gGameData.isCourseOpen(kGameModePracticeFreeride, 7)) {
             copyText(text, LOCALE_getstr(getTextTable(), 0xDE8));
         } else {
             copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(7)));
         }
     } else {
         switch (gGameData.Roster.Mode) {
-        case 1:
-        case 7:
+        case kGameModePracticeFreeride:
+        case kGameModePracticeTimedRace:
             formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0xD31));
             break;
-        case 2:
-        case 4:
+        case kGameModePracticeRace:
+        case kGameModeCircuitRace:
             formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0x31));
             break;
-        case 3:
-        case 5:
+        case kGameModePracticeShowoff:
+        case kGameModeCircuitShowoff:
             formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
                           LOCALE_getstr(getTextTable(), 0x32));
             break;
-        case 0:
-        case 6:
-        case 8:
-        case 9:
+        case kGameModePracticeKnockdown:
+        case kGameModeLesson:
+        case kGameModeDemo:
+        case kGameModeTest:
         default:
             return;
         }

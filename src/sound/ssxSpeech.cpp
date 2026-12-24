@@ -336,7 +336,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayRelations__FP8cBXAudioP8cBoarderi);
 // Descriptive name: has the announcer tell whom a rider likes or dislikes, or that there is nobody.
 void SayRelations(cBXAudio* audio, cBoarder* rider, int kind)
 {
-    if (gGameData.Roster.Mode == 4 && gGameData.getHeat() == 0) {
+    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 0) {
         int track = GetTrackBit() | 0x400;
         const int speaker = GetSpeakerBit(rider->Entry->Speaker);
         const int language = GetSpeechLanguageMask(audio);
@@ -489,14 +489,14 @@ int SayEventResult(cBXAudio* audio)
         return 0;
     }
     switch (gGameData.Roster.Mode) {
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         return SayRaceResult(audio);
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         return SayShowoffResult(audio);
-    case 6:
-    case 7:
+    case kGameModeLesson:
+    case kGameModePracticeTimedRace:
     default:
         return 0;
     }
@@ -668,7 +668,7 @@ int SayRaceResult(cBXAudio* audio)
     const int language = GetSpeechLanguageMask(audio);
     const int record = GetResultBits(audio, id);
     addRaceResultEvent(position, known, language, record, 1);
-    if (gGameData.Roster.Mode == 4 && gGameData.getHeat() == 2) {
+    if (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == 2) {
         int medal = 0;
         switch (place) {
         case 0:
@@ -752,7 +752,7 @@ void cBXAudio::SayResultsScreen()
     int kind = 2;
     tRaceRoster* roster = table->getRoster();
     tRaceResults* results = &table->Unknown3264;
-    if (roster->Mode == 4) {
+    if (roster->Mode == kGameModeCircuitRace) {
         int id = -1;
         int found = 0;
         for (int i = 0; i < gGameData.Roster.Count; i++) {
@@ -813,7 +813,7 @@ void cBXAudio::SayResultsScreen()
                 SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
             }
         }
-    } else if (roster->Mode == 5) {
+    } else if (roster->Mode == kGameModeCircuitShowoff) {
         // 0 to 2 are the medals, 3 is none. The match needs the named result (98.3% with the call in the test).
         bool medal = getShowoffMedal(results->Records[0].Unknown7C, roster->Course) != 3;
         if (medal) {
@@ -833,7 +833,8 @@ void cBXAudio::SayNextRace()
 {
     SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     tRaceRoster* roster = gGameData.getRoster();
-    if ((roster->Mode == 4 || roster->Mode == 2) && gGameData.countPlayers() < 2) {
+    if ((roster->Mode == kGameModeCircuitRace || roster->Mode == kGameModePracticeRace) &&
+        gGameData.countPlayers() < 2) {
         if (!SPEECH_IsReady(0)) {
             func_00230610(2);
             SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
@@ -889,23 +890,23 @@ void cBXAudio::SayNewRecord(int seconds)
         int event = 1;
         int which = 1;
         switch (gGameData.Roster.Mode) {
-        case 3:
-        case 5:
+        case kGameModePracticeShowoff:
+        case kGameModeCircuitShowoff:
             event |= 0x10;
             if (seconds < 10) {
                 which = 5;
             }
             break;
-        case 4:
+        case kGameModeCircuitRace:
             event |= 2;
-        case 2:
+        case kGameModePracticeRace:
             event |= 8;
             if (seconds < 5) {
                 which = 3;
             }
             break;
-        case 6:
-        case 7:
+        case kGameModeLesson:
+        case kGameModePracticeTimedRace:
             break;
         }
         addNewRecordEvent(event, which, language);
@@ -2042,7 +2043,8 @@ void cBXAudio::SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points)
                 }
             }
         }
-        if (ShouldSay(this, 0x10) && (gGameData.Roster.Mode == 5 || gGameData.Roster.Mode == 3)) {
+        if (ShouldSay(this, 0x10) &&
+            (gGameData.Roster.Mode == kGameModeCircuitShowoff || gGameData.Roster.Mode == kGameModePracticeShowoff)) {
             func_0022F270(1);
         }
     }
@@ -2057,7 +2059,7 @@ INCLUDE_ASM("sound/ssxSpeech", SetRoundBits__FPiiii);
 void SetRoundBits(int* mask, int round, int place, int mode)
 {
     switch (mode) {
-    case 4:
+    case kGameModeCircuitRace:
         switch (round) {
         case 0:
             *mask = 2;
@@ -2076,26 +2078,26 @@ void SetRoundBits(int* mask, int round, int place, int mode)
             *mask = 0;
             break;
         }
-        if (mode == 4) {
+        if (mode == kGameModeCircuitRace) {
             *mask |= 0x200;
         }
         break;
-    case 5:
+    case kGameModeCircuitShowoff:
         if (place == 6) {
             *mask = 0x40;
         } else {
             *mask = 0x20;
         }
-        if (mode == 5) {
+        if (mode == kGameModeCircuitShowoff) {
             *mask |= 0x400;
         }
         break;
-    case 2:
-    case 3:
-    case 7:
+    case kGameModePracticeRace:
+    case kGameModePracticeShowoff:
+    case kGameModePracticeTimedRace:
         *mask = 2;
         break;
-    case 6:
+    case kGameModeLesson:
     default:
         *mask = 0;
         break;
@@ -2108,7 +2110,8 @@ INCLUDE_ASM("sound/ssxSpeech", func_00233220__FP8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
 void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value)
 {
-    if (rider && rider->FinishTime < 0 && gGameData.Roster.Mode != 6 && gGameData.Roster.Mode != 1 &&
+    if (rider && rider->FinishTime < 0 && gGameData.Roster.Mode != kGameModeLesson &&
+        gGameData.Roster.Mode != kGameModePracticeFreeride &&
         rider == audio->GetFocusRider(-1) && !audio->ReplayMode() && ShouldSay(audio, 3)) {
         int event = 0;
         switch (kind) {
@@ -2173,7 +2176,7 @@ void func_002333E0(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 4) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !audio->ReplayMode()) {
         func_0022E8C0();
     }
@@ -2186,7 +2189,7 @@ void SayUberTrick(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 0x17) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !audio->ReplayMode()) {
         addUberTrickEvent();
     }
@@ -2203,33 +2206,33 @@ void SayEventStart(cBXAudio* audio)
         return;
     }
     tRaceRoster* roster = gGameData.getRoster();
-    if (roster->Mode != 6 && !audio->ReplayMode()) {
+    if (roster->Mode != kGameModeLesson && !audio->ReplayMode()) {
         int round;
         int event;
         int track;
         int kind;
         switch (roster->Mode) {
-        case 2:
+        case kGameModePracticeRace:
             event = 2;
             kind = 1;
             break;
-        case 7:
+        case kGameModePracticeTimedRace:
             event = 2;
             kind = 1;
             break;
-        case 3:
+        case kGameModePracticeShowoff:
             event = 2;
             kind = 2;
             break;
-        case 4:
+        case kGameModeCircuitRace:
             event = 4;
             kind = 1;
             break;
-        case 5:
+        case kGameModeCircuitShowoff:
             event = 4;
             kind = 2;
             break;
-        case 6:
+        case kGameModeLesson:
         default:
             event = 0;
             kind = 0;
@@ -2291,7 +2294,7 @@ void cBXAudio::SayRiderAngry(cBoarder* rider, cBoarder* opponent)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0x11) &&
         opponent->Unknown41C == 1) {
         addRiderAngryEvent();
@@ -2305,7 +2308,7 @@ void cBXAudio::func_00233740(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0x12) &&
         rider == GetFocusRider(-1)) {
         func_0022F2F8();
@@ -2326,7 +2329,7 @@ void cBXAudio::SayUberStart(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0x13) &&
         rider == GetFocusRider(-1) &&
         rider->RiderMetrix.Totals.NumUberTricks < 6) {
@@ -2342,7 +2345,7 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (opponent->FinishTime < 0 &&
         !audio->ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(audio, 0x14) &&
         rider == audio->GetFocusRider(-1)) {
         int relation = gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider);
@@ -2369,7 +2372,7 @@ void cBXAudio::SayBigJump(cBoarder* rider, int which)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0x15) &&
         !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
         rider == GetFocusRider(-1)) {
@@ -2384,7 +2387,7 @@ void cBXAudio::SayFinishLine(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         rider == GetFocusRider(-1) &&
         Unknown6E50 &&
         ShouldSay(this, 0x16)) {
@@ -2465,7 +2468,7 @@ void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(this, 6) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !ReplayMode() &&
         cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated >= 2 &&
         rider == GetFocusRider(-1)) {
@@ -2494,7 +2497,7 @@ void SayPunch(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 7) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !audio->ReplayMode() &&
         rider == audio->GetFocusRider(-1)) {
         sayPunchEvent();
@@ -2508,11 +2511,12 @@ void cBXAudio::SayWipeout(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
         tRaceRoster* roster = gGameData.getRoster();
-        if (roster->Mode != 6 && rider == GetFocusRider(-1)) {
+        if (roster->Mode != kGameModeLesson && rider == GetFocusRider(-1)) {
             if (ShouldSay(this, 8)) {
                 addWipeoutEvent(GetRankSpeechParm(rider));
             }
-            if (ShouldSay(this, 0x10) && (roster->Mode == 5 || roster->Mode == 3)) {
+            if (ShouldSay(this, 0x10) &&
+                (roster->Mode == kGameModeCircuitShowoff || roster->Mode == kGameModePracticeShowoff)) {
                 func_0022F270(2);
             }
         }
@@ -2526,7 +2530,7 @@ void cBXAudio::SayTurboUse(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(this, 9) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !ReplayMode()) {
         addTurboUseEvent(1);
     }
@@ -2539,7 +2543,7 @@ void cBXAudio::SayTurboDeny(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(this, 0xA) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !ReplayMode()) {
         addTurboDenyEvent(2);
     }
@@ -2552,10 +2556,10 @@ void cBXAudio::SayCheckpoint(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
         tRaceRoster* roster = gGameData.getRoster();
-        if (roster->Mode != 6 && rider->Unknown41C == 1) {
+        if (roster->Mode != kGameModeLesson && rider->Unknown41C == 1) {
             Unknown6E6C[rider->ViewIndex]++;
-            if (rider == GetFocusRider(-1) && ShouldSay(this, 0xB) && roster->Mode >= 2 &&
-                roster->Mode < 6) {
+            if (rider == GetFocusRider(-1) && ShouldSay(this, 0xB) && roster->Mode >= kGameModePracticeRace &&
+                roster->Mode < kGameModeLesson) {
                 addCheckpointEvent(1, (1 << (Unknown6E6C[rider->ViewIndex] + 1)) | 1);
             }
         }
@@ -2569,7 +2573,7 @@ void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         ShouldSay(audio, 0xC) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !audio->ReplayMode()) {
         addTenSecondsLeftEvent();
     }
@@ -2581,7 +2585,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayTimeUp__8cBXAudio);
 void cBXAudio::SayTimeUp()
 {
     if (ShouldSay(this, 0xD) &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         !ReplayMode()) {
         addTimeUpEvent();
     }
@@ -2621,7 +2625,7 @@ void cBXAudio::func_00234558(cBoarder* rider, int which)
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Unknown41C == 1 &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0xE)) {
         int parameter = 0;
         switch (which) {
@@ -2645,7 +2649,7 @@ void cBXAudio::func_00234610(cBoarder* rider, int)
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Unknown41C == 1 &&
-        gGameData.Roster.Mode != 6 &&
+        gGameData.Roster.Mode != kGameModeLesson &&
         ShouldSay(this, 0xF)) {
         func_0022F238();
     }

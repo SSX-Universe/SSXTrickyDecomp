@@ -1064,7 +1064,7 @@ void cBXAudio::InGameInit()
     ResumeAudio();
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         SetAudioUpdateState(6);
-    } else if (gGameData.Roster.Mode == 6) {
+    } else if (gGameData.Roster.Mode == kGameModeLesson) {
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
             MUSIC_NextSong();
@@ -1182,7 +1182,7 @@ void cBXAudio::RestartEvent()
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
     ResumeAudio();
-    if (gGameData.Roster.Mode != 6) {
+    if (gGameData.Roster.Mode != kGameModeLesson) {
         MUSIC_Stop();
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
@@ -1192,8 +1192,8 @@ void cBXAudio::RestartEvent()
         MUSIC_Pause();
     }
     switch (gGameData.Roster.Mode) {
-    case 4:
-    case 5:
+    case kGameModeCircuitRace:
+    case kGameModeCircuitShowoff:
         SetAudioUpdateState(2);
         StartAmbience(1);
         break;
@@ -1886,7 +1886,7 @@ void cBXAudio::StartEvent()
     SetAudioUpdateState(6);
     StopAllRiderSounds();
     StopAmbience();
-    if (gGameData.Roster.Mode == 6) {
+    if (gGameData.Roster.Mode == kGameModeLesson) {
         SetControl(BXrand() % 100);
     } else {
         if (ReplayMode()) {

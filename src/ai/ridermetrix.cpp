@@ -1400,7 +1400,7 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
-        if (arg && gGameData.Roster.Mode != 6) {
+        if (arg && gGameData.Roster.Mode != kGameModeLesson) {
             func_002333E0(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
