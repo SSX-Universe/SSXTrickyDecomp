@@ -11,7 +11,7 @@ INCLUDE_ASM("_Unknown/tu_0013D6C0", __11cRollerNodeiP15tInstanceRecordP8cBoarder
 // Turns an instance into a loose roller: takes a copy of its collision tree, sets up the rigid body about the tree's
 // centre of mass, and sends it off with the velocity asked for or, without one, with the rider's hit (SSX 3's
 // cRollerModifier constructor).
-// 97.8%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                          const tScriptPose* end, tMakeRollerData* data)
     : cControllerNode(bucket, 0, inst)
