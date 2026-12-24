@@ -173,7 +173,7 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float u, float v, 
     const t4Matrix& mat1 = patch->m_fBm1;
     const t4Matrix& mat2 = patch->m_fBm2;
     const t4Matrix& mat3 = patch->m_fBm3;
-    t4Vector surface;
+    t4Vector surface; // the point at u and v
     t4Matrix rows;
     t4Vector vPowers;
     vPowers.Vector.W = 1.0f;
@@ -203,6 +203,7 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float u, float v, 
     uSlope.Vector.Z = 1.0f;
     uSlope.Vector.Y = 2.0f * u;
     uSlope.Vector.X = 3.0f * u * u;
+    // The surface's slope along v, and along u.
     float dvx = vSlope * SubPatchColumn(rows, 0);
     float dvy = vSlope * SubPatchColumn(rows, 1);
     float dvz = vSlope * SubPatchColumn(rows, 2);

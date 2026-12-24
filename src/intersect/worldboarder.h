@@ -9,7 +9,6 @@ struct tBoarderSphere {
 
     /* 0x00 */ t4Vector Center;
     /* 0x10 */ float Radius;
-    /* 0x14 */ int Unknown14[3];
 };
 
 // Descriptive name.
@@ -52,7 +51,6 @@ public:
     /* 0x20 */ float boundRad;
     /* 0x24 */ unsigned int sphMask; // a bit for each active sphere
     /* 0x28 */ int Count;
-    /* 0x2C */ int Unknown2C;
     /* 0x30 */ tBoarderSphere Spheres[NUM_BOARDER_SPHERES];
 };
 
@@ -85,11 +83,9 @@ public:
 
     /* 0x50 */ cBoarderSphereTree* st;
     /* 0x54 */ cBoarderSphereTree* origSt;
-    /* 0x58 */ char Unknown58[8];
     /* 0x60 */ cBoarderSphereTree localTree;
     // Descriptive names, from here on.
     /* 0x2D0 */ int HasIgnoredNormal;
-    /* 0x2D4 */ char Unknown2D4[0xC];
     /* 0x2E0 */ t4Vector IgnoredNormal; // surfaces that face about this way don't count: the ground a rider stands on
     /* 0x2F0 */ int FrontOnly;          // hit triangles only when the rider's middle is in front of them
 };

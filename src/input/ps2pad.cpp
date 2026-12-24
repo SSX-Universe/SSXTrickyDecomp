@@ -357,11 +357,12 @@ void cPS2Device::setMotorsOn(int on)
 
 INCLUDE_ASM("input/ps2pad", hasPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-// START, SELECT and the sticks' buttons have none. As one condition it doesn't match.
+// The buttons without: START and SELECT, the bits 7 and 8, and the sticks' buttons, 14 and 15. As one condition it doesn't
+// match.
 int cPS2Device::hasPressure(int button)
 {
     int ok = 0;
-    if (HasPressure && (unsigned int)button < 14 && button != 7) {
+    if (HasPressure && static_cast<unsigned int>(button) < 14 && button != 7) {
         ok = button != 8;
     }
     return ok;

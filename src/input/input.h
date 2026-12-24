@@ -166,7 +166,7 @@ public:
     /* 0x004 */ unsigned int Buttons[kIS_Num]; // PAD_NONE: the control has none
     /* 0x0A8 */ int Masks[kIS_Num]; // the buttons that isExact looks at
     /* 0x14C */ tAxis Axes[kISAxis_Num];
-    /* 0x1CC */ int ShownButtons[kIS_Num]; // for the rider's own kind of board, whichever he rides
+    /* 0x1CC */ int ShownButtons[kIS_Num]; // for the rider's own kind of board, whichever they ride
     /* 0x270 */ // vtable pointer
 };
 
@@ -228,7 +228,7 @@ public:
     /* 0x08 */ int NumBools;
     /* 0x0C */ int NumBoolGrabs;
     /* 0x10 */ int NumAnalogs;
-    /* 0x14 */ tInputPair Bools[14];
+    /* 0x14 */ tInputPair Bools[kIS_Num - kIS_Antic];
     /* 0x84 */ tInputPair BoolGrabs[15];
     /* 0xFC */ cInput::tAxis Analogs[kISAxis_Num];
 };

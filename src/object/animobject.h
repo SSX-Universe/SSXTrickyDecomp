@@ -15,20 +15,11 @@ enum tAnimObjectType {
     kAnimObject_BackAndForth = 2,
 };
 
-// Descriptive names: the signals that the animated nodes know.
-enum tAnimSignal {
-    kAnimSignal_Delay = 1,   // wait for some seconds
-    kAnimSignal_Advance = 2, // play some more frames (cAnimDeltaNode)
-    kAnimSignal_Combo = 3,   // go over to the second animation (cAnimComboNode)
-    kAnimSignal_SetTime = 4, // go to a frame
-};
-
 // Descriptive name: the only direction that the nodes ask for.
 enum { kAnimDir_Backwards = 4 };
 
 // What a script asks for to animate an object.
-struct tAnimObjectData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tAnimObjectData : tMakeNodeData {
     /* 0x0C */ int Type; // a tAnimObjectType
     /* 0x10 */ float FromTime; // times are in 30ths of a second, below zero for the animation's own
     /* 0x14 */ float ToTime;

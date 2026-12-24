@@ -109,8 +109,8 @@ struct tPackedModels {
 };
 // What the file gives a rail (descriptive name). Size 8.
 struct tRailScript {
-    /* 0x0 */ unsigned int Flags; // the high half is what it starts with
-    /* 0x4 */ int Unknown4;
+    /* 0x0 */ unsigned int Flags; // tRailFlags; the high half is what it starts with
+    /* 0x4 */ int SurfaceType;
 };
 // Descriptive names: when each script of an instance runs.
 enum tInstanceScriptEvent {
@@ -246,7 +246,6 @@ public:
     /* 0xE0 */ tScriptData* Script;
     /* 0xE4 */ tInstanceRecord* Instance; // the instance the script runs on, 0 for none
     /* 0xE8 */ cBoarder* Rider;
-    /* 0xEC */ int Unknown0EC;
 };
 
 #endif /* OBJECT_SCRIPTNODE_H */

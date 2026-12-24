@@ -19,7 +19,7 @@
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as in tu_0025EDF0.
+// Descriptive name: a value kept inside a range.
 inline int clampCell(int value, int low, int high)
 {
     return value < low ? low : high < value ? high : value;
@@ -197,6 +197,7 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                     }
                                     lastp = nextp;
                                 }
+                                // Where the search starts and ends for each of the chords.
                                 const float minx[5] = {0.0f, 0.0f, 0.0f, 0.25f, 0.25f};
                                 const float maxx[5] = {0.75f, 0.75f, 1.0f, 1.0f, 1.0f};
                                 x0 = minx[closest];
@@ -259,7 +260,7 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
 INCLUDE_ASM("intersect/intersect", keepBrightestLights__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRenderVector);
 #ifdef SKIP_ASM
 void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
-                   const tBoarderRenderVector* colour)
+                         const tBoarderRenderVector* colour)
 {
     float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
     if (values[0] < value) {

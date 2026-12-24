@@ -448,10 +448,10 @@ void loadCourseScripts(cCourseData* obj, const char* name)
 
     int numRails = obj->Scripts->NumRails;
     for (i = 0; i < numRails; i++) {
-        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.RefMan.getSpline(i));
+        tSplineRecord* rail = obj->Resolver.RefMan.getSpline(i);
         tRailScript script = obj->Scripts->Rails[i];
-        rail->Unknown24 = script.Unknown4;
-        rail->Flags = (script.Flags & RAIL_START_FLAGS) | (script.Flags >> RAIL_START_SHIFT);
+        rail->m_eSurfaceType = script.SurfaceType;
+        rail->m_iFlags = (script.Flags & RAIL_START_FLAGS) | (script.Flags >> RAIL_START_SHIFT);
     }
 
     int numLists = obj->Scripts->NumSphereTreeLists;
@@ -835,9 +835,9 @@ int func_002609A8()
 
 INCLUDE_ASM("world/coursedata", getRail__FP13cCourseRefMani);
 #ifdef SKIP_ASM
-tRailResource* getRail(cCourseRefMan* man, int id)
+tSplineRecord* getRail(cCourseRefMan* man, int id)
 {
-    return reinterpret_cast<tRailResource*>(man->getSpline(id));
+    return man->getSpline(id);
 }
 #endif
 

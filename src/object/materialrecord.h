@@ -21,13 +21,13 @@ struct tTextureList {
     /* 0x4 */ int Textures[1];
 };
 
-// A material. Size 0x48.
 // Bits of tMaterialRecord::Flags (our names).
 enum eMaterialFlags {
     MATERIAL_BLENDED = 0x20000, // drawn after what isn't blended
     MATERIAL_SORTED = 0x40000, // blended, and sorted by its distance
 };
 
+// A material. Size 0x48.
 struct tMaterialRecord {
     // The first is the one drawn, the others are -1. One array: cTexFlip::init clears them with a loop from 1 to 3.
     /* 0x00 */ short Textures[4];
