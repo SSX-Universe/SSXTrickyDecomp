@@ -815,12 +815,12 @@ int addRelationsEvent(const int& track, const int& others, const int& speaker, c
 
 INCLUDE_ASM("sound/speechevents", addRaceResultEvent__FRCiT0T0T0T0);
 #ifdef SKIP_ASM
-int addRaceResultEvent(const int& position, const int& choice2, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
     const int& choice5)
 {
     BEGIN_SPEECH_EVENT(0x4008007);
     event[1] = position;
-    event[2] = choice2;
+    event[2] = beatenRecord;
     event[3] = language;
     event[4] = record;
     event[5] = choice5;
@@ -879,11 +879,11 @@ int addNewRecordEvent(const int& eventKind, const int& list, const int& language
 
 INCLUDE_ASM("sound/speechevents", addNextLevelEvent__FRCiT0T0T0);
 #ifdef SKIP_ASM
-int addNextLevelEvent(const int& choice1, const int& choice2, const int& language, const int& choice4)
+int addNextLevelEvent(const int& choice1, const int& next, const int& language, const int& choice4)
 {
     BEGIN_SPEECH_EVENT(0x400800C);
     event[1] = choice1;
-    event[2] = choice2;
+    event[2] = next;
     event[3] = language;
     event[4] = choice4;
     return iSPCH_AddEvent(event);

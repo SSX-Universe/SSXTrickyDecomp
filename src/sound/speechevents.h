@@ -110,6 +110,51 @@ enum tSpeechRelation {
     kSpeechRelation_Friend = 0x4,
 };
 
+// How a rider did in a race (GetResultBits). Each has the bit 0x100 or 0x200 too; what those two pick isn't known.
+enum tSpeechResult {
+    kSpeechResult_NoKnockdowns = 0x101,
+    kSpeechResult_Knockdowns = 0x202, // two or more
+    kSpeechResult_Quick = 0x10C,
+    kSpeechResult_Slow = 0x230,
+    kSpeechResult_ManyResets = 0x240,
+    kSpeechResult_ManyWipeouts = 0x280,
+    kSpeechResult_Nothing = 0x300, // none of the others
+    kSpeechResult_Showoff = 0x3C0, // the bits that count in a showoff
+};
+
+// The course an event's introduction names; not tSpeechTrack's bits.
+enum tSpeechIntroTrack {
+    kSpeechIntroTrack_Snowdream = 0x1,
+    kSpeechIntroTrack_ElysiumAlps = 0x2,
+    kSpeechIntroTrack_Mesablanca = 0x4,
+    kSpeechIntroTrack_MerquryCity = 0x8,
+    kSpeechIntroTrack_TokyoMegaplex = 0x10,
+    kSpeechIntroTrack_AlohaIceJam = 0x20,
+    kSpeechIntroTrack_Pipedream = 0x40,
+    kSpeechIntroTrack_Untracked = 0x80,
+    kSpeechIntroTrack_Garibaldi = 0x400,
+    kSpeechIntroTrack_Alaska = 0x800,
+};
+
+// What a player who got through a round of a circuit goes on to.
+enum tSpeechNext {
+    kSpeechNext_Any = 0x1,
+    kSpeechNext_SemiFinal = 0x2,
+    kSpeechNext_NextEvent = 0x4, // after the final, or a medal in a showoff
+    kSpeechNext_Final = 0x8,
+};
+
+// Who speaks after one rider hits another, and how: the one who hit, or the victim.
+enum tSpeechBump {
+    kSpeechBump_AngryHard = 0x1,
+    kSpeechBump_Hard = 0x2,
+    kSpeechBump_AngryVictim = 0x4,
+    kSpeechBump_Victim = 0x8,
+    kSpeechBump_Soft = 0x10,
+    kSpeechBump_AngrySoft = 0x20,
+    kSpeechBump_Any = 0x40,
+};
+
 // The parts of a trick's name, as bits. Each is named after the part in ai/trickname.h that sets it.
 enum tSpeechSpin {
     kSpeechSpin_None = 0x1,
@@ -448,7 +493,7 @@ int addTransitionStagingAreaEvent(int line, const int& language);
 // Descriptive name: queues whom a rider likes or dislikes. Lines: Staging_Area_01.
 int addRelationsEvent(const int& track, const int& others, const int& speaker, const int& language);
 // Descriptive name: queues the place in a race. Lines: End_Race_Placement_01.
-int addRaceResultEvent(const int& position, const int& choice2, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
     const int& choice5);
 // Named after its lines: End_Race_Repeat_Win_01. No caller found.
 int addRepeatWinEvent(const int& choice1, const int& choice2, const int& choice3);
@@ -460,7 +505,7 @@ int addTopAttackerEvent(const int& rider, const int& language);
 int addNewRecordEvent(const int& eventKind, const int& list, const int& language);
 // Descriptive name: queues a line for the results of a circuit's race or showoff. Named after its lines:
 // Proceed_Next_Level_01.
-int addNextLevelEvent(const int& choice1, const int& choice2, const int& language, const int& choice4);
+int addNextLevelEvent(const int& choice1, const int& next, const int& language, const int& choice4);
 // Descriptive name: queues a track that is now open. Lines: Unlock_Venue_01.
 int addTrackUnlockedEvent(const int& track, const int& language);
 // Named after its lines: Championship_Win_01. No caller found.

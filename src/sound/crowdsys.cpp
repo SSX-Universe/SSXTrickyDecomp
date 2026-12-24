@@ -117,8 +117,8 @@ void tCrowdInstance::Update()
     if (mNumCrowdObjects == 0) {
         return;
     }
-    int k = 0;
-    int bonus = 0;
+    int next = 0;
+    int rest = 0;
     t4Vector mean(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector entryPos[MAX_CROWD_AMBIENCES];
     int entryMax[MAX_CROWD_AMBIENCES];
@@ -135,35 +135,35 @@ void tCrowdInstance::Update()
     tCrowdSlot* slot;
     tCrowdEntry* entry;
     do {
-        slot = &mCrowdObjectsInfo[k];
+        slot = &mCrowdObjectsInfo[next];
         entry = slot->pInfo;
-        k++;
+        next++;
         if (slot->pCrowdObjectPos != 0) {
             break;
         }
-    } while (k < MAX_CROWD_OBJECTS);
+    } while (next < MAX_CROWD_OBJECTS);
     mean = *slot->pCrowdObjectPos;
-    int best = slot->mVolume;
+    int loudest = slot->mVolume;
     entryPos[entry->mIndex] = mean;
     entryMax[entry->mIndex] = slot->mVolume;
     for (i = 1; i < mNumCrowdObjects; i++) {
         do {
-            slot = &mCrowdObjectsInfo[k];
+            slot = &mCrowdObjectsInfo[next];
             entry = slot->pInfo;
-            k++;
+            next++;
             if (slot->pCrowdObjectPos != 0) {
                 break;
             }
-        } while (k < MAX_CROWD_OBJECTS);
-        float weight = static_cast<float>(slot->mVolume) / static_cast<float>(best + slot->mVolume);
+        } while (next < MAX_CROWD_OBJECTS);
+        float weight = static_cast<float>(slot->mVolume) / static_cast<float>(loudest + slot->mVolume);
         mean.x() += (slot->pCrowdObjectPos->x() - mean.x()) * weight;
         mean.y() += (slot->pCrowdObjectPos->y() - mean.y()) * weight;
         mean.z() += (slot->pCrowdObjectPos->z() - mean.z()) * weight;
-        if (best < slot->mVolume) {
-            bonus += best >> 2;
-            best = slot->mVolume;
+        if (loudest < slot->mVolume) {
+            rest += loudest >> 2;
+            loudest = slot->mVolume;
         } else {
-            bonus += slot->mVolume >> 2;
+            rest += slot->mVolume >> 2;
         }
         if (mNumCrowdAmbience >= 2) {
             weight = static_cast<float>(slot->mVolume) / static_cast<float>(entryMax[entry->mIndex] + slot->mVolume);
@@ -178,7 +178,7 @@ void tCrowdInstance::Update()
             }
         }
     }
-    best += bonus;
+    loudest += rest;
     if (mNumCrowdAmbience == 1) {
         if (entry->handle >= 0) {
             entry->mPosition = mean;
@@ -186,7 +186,7 @@ void tCrowdInstance::Update()
             if (voice == 0) {
                 gpCrowdSys->SFX_Begin(mBank, entry->sampleID);
                 gpCrowdSys->OPTS_Position(&entry->mPosition);
-                gpCrowdSys->OPTS_Vol(best);
+                gpCrowdSys->OPTS_Vol(loudest);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
                 gpCrowdSys->OPTS_ExternalVol(true);
                 gpCrowdSys->OPTS_Callback(static_cast<tSndPlayCallback>(&cCrowdSys::UpdateSwellCallback));
@@ -195,7 +195,7 @@ void tCrowdInstance::Update()
                 gpCrowdSys->OPTS_Viewport(mViewPort);
                 entry->handle = gpCrowdSys->SFX_End();
             } else {
-                voice->UpdateVol(best);
+                voice->UpdateVol(loudest);
             }
         }
     } else {
@@ -234,7 +234,7 @@ void tCrowdInstance::Update()
             if (data) {
                 gpCrowdSys->MIDI_Open(mBank, data);
                 gpCrowdSys->OPTS_Position(&mPosition);
-                gpCrowdSys->OPTS_Vol(best * volume >> 12);
+                gpCrowdSys->OPTS_Vol(loudest * volume >> 12);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
                 gpCrowdSys->OPTS_ExternalVol(true);
                 gpCrowdSys->OPTS_Viewport(mViewPort);
@@ -251,15 +251,15 @@ void tCrowdInstance::Update()
             StopSwell();
             mLevel = 0;
         } else {
-            int cheerVolume = best;
+            int cheerVolume = loudest;
             if (mState == CROWD_ANTICIPATE_PLAYING) {
                 voice->PitchUpdate(pitch);
-                cheerVolume = best * volume >> 12;
+                cheerVolume = loudest * volume >> 12;
             }
             voice->UpdateVol(cheerVolume);
         }
     }
-    mVolume = best;
+    mVolume = loudest;
     mPosition = mean;
 }
 #endif

@@ -13,6 +13,9 @@
 
 INCLUDE_RODATA("sound/streamsys", D_003A0560);
 
+// Descriptive names: how many requests a stream can have waiting, and how many packets of sound it holds.
+enum { kStreamRequests = 8, kStreamPackets = 300 };
+
 INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
 #ifdef SKIP_ASM
 cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
@@ -27,9 +30,9 @@ cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
     if (mVolumeScale) {
         opts->OPTS_ScaleVol(*mVolumeScale);
     }
-    int bytes = SNDSTRM_overhead(8, 300) + size;
+    int bytes = SNDSTRM_overhead(kStreamRequests, kStreamPackets) + size;
     mBuffer = new ("Stream", memflags) char[bytes];
-    mHandle = SNDSTRM_create(opts->OPTS_Current(), 8, 300, mBuffer, bytes);
+    mHandle = SNDSTRM_create(opts->OPTS_Current(), kStreamRequests, kStreamPackets, mBuffer, bytes);
 }
 #endif
 

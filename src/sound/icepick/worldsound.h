@@ -50,6 +50,24 @@ struct tAudioVolumeAmbient : public tAudioVolume {
     /* 0x14 */ float m_fRadius;
 };
 
+// Descriptive name: moves cursor from a volume record of this type to the next one. Used by the three functions that go
+// through an instance's records.
+#define SKIP_AUDIO_VOLUME(cursor, type) \
+    switch (type) { \
+    case kAUDIO_VOLUME_SPHERE: \
+        cursor += sizeof(tAudioVolumeSphere); \
+        break; \
+    case kAUDIO_VOLUME_ELLIPSE: \
+        cursor += sizeof(tAudioVolumeEllipse); \
+        break; \
+    case kAUDIO_VOLUME_CONE: \
+        cursor += sizeof(tAudioVolumeCone); \
+        break; \
+    case kAUDIO_VOLUME_AMBIENT: \
+        cursor += sizeof(tAudioVolumeAmbient); \
+        break; \
+    }
+
 // What tInstanceAudio points to (SSX 3 has a word more in front; the name is SSX 3's).
 struct tInstanceAudioData {
     /* 0x0 */ int CollisionTrigger; // descriptive name: the tAudioTrigger of a collision with the instance

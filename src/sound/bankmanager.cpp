@@ -80,7 +80,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
     switch (SNDbankadd(&mBankHandle, data)) {
-    case 7: {
+    case SNDBANKADD_KEEPHEADER: {
         int size = SNDbankheadersize(mBankHandle);
         if (mAllocLocation == keSoundMemLocation_Sound) {
             SNDbankheadercopy(mpMainMemData, mBankHandle);
@@ -92,7 +92,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         mBankStatus = USED;
         break;
     }
-    case 8:
+    case SNDBANKADD_KEEPALL:
         if (mAllocLocation == keSoundMemLocation_Dynamic) {
             mpMainMemData = data;
             mMainMemDataSize = MEM_size(data);

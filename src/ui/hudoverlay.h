@@ -84,6 +84,36 @@ enum tHUDPlace {
     HUD_AT_TRICK_GOAL = 52,
 };
 
+// Descriptive names: the tables of gHUDLayouts. The screen is one view, or two side by side.
+enum tHUDLayout {
+    HUD_LAYOUT_FULL = 0,
+    HUD_LAYOUT_LEFT = 1,
+    HUD_LAYOUT_RIGHT = 2,
+};
+
+// Descriptive names: the draw layers of the HUD.
+enum tHUDLayer {
+    HUD_LAYER_PICTURES = 6,
+    HUD_LAYER_TEXT = 7,
+    HUD_LAYER_MARKERS = 7,
+    HUD_LAYER_TRICK_GOAL = 7,
+    HUD_LAYER_METER = 8,
+    HUD_LAYER_RIDERS = 8, // the computer's, on the bar with the progress
+    HUD_LAYER_PLAYERS = 9,
+    HUD_LAYER_PROGRESS_BAR = 10,
+};
+
+// Descriptive names: the medal so far in a showoff (tHUDRider::Medal). Not in tMedal's order.
+enum tHUDMedal {
+    kHUDMedal_None = 0,
+    kHUDMedal_Bronze = 1,
+    kHUDMedal_Silver = 2,
+    kHUDMedal_Gold = 3,
+};
+
+// Descriptive names: how many parts the boost meter has, and how many marks the bar with the progress can have.
+enum { NUM_HUD_METER_PARTS = 14, MAX_HUD_MARKERS = 25 };
+
 // Descriptive names: the marks on the bar with the riders' progress (cHUDOverlay::MarkerTypes).
 enum tHUDMarker {
     MARKER_NONE = -1,
@@ -96,7 +126,7 @@ enum tHUDMarker {
 struct tHUDEntry {
     /* 0x00 */ float X;
     /* 0x04 */ float Y;
-    /* 0x08 */ int Flags;
+    /* 0x08 */ int Flags; // ePictureFlags
     /* 0x0C */ float ScaleX;
     /* 0x10 */ float ScaleY;
 };
@@ -154,7 +184,7 @@ struct tHUDRider {
     // Descriptive name: the points of the trick that is being done.
     /* 0x008 */ int TrickPoints;
     // Descriptive name: the parts of the boost meter.
-    /* 0x00C */ tHUDMeterPartState MeterParts[14];
+    /* 0x00C */ tHUDMeterPartState MeterParts[NUM_HUD_METER_PARTS];
     // Descriptive name: the boost that the meter shows; it follows the rider's.
     /* 0x07C */ float Boost;
     // Descriptive name: the boost that the trick will give, as the meter shows it.
@@ -167,7 +197,7 @@ struct tHUDRider {
     /* 0x08C */ bool IsFast;
     // Descriptive name: how far the bounce of the speed is, 0 to 1.
     /* 0x090 */ float SpeedBounceTime;
-    // Descriptive name: the medal so far, 0 for none to 3 for gold.
+    // Descriptive name: the medal so far (tHUDMedal).
     /* 0x094 */ int Medal;
     // Descriptive name: how far the bounce of a new medal is, 0 to 1.
     /* 0x098 */ float MedalBounceTime;
@@ -193,7 +223,8 @@ struct tHUDRider {
     /* 0x0C0 */ bool ShowsUberLetters;
     // Descriptive name: how far each rider is behind this one.
     /* 0x0C4 */ float RiderDistances[6];
-    /* 0x0DC */ float MarkerDistances[25]; // descriptive name: how far each of the overlay's markers is ahead
+    // Descriptive name: how far each of the overlay's markers is ahead.
+    /* 0x0DC */ float MarkerDistances[MAX_HUD_MARKERS];
 };
 
 // What a player sees during a race: place, points, speed, boost and the rest. The HUD of two players is split.
@@ -236,8 +267,8 @@ public:
     void setLayout(int index) { gHUDLayout = index; }
 
     /* 0x02C */ int NumMarkers;
-    /* 0x030 */ float MarkerPositions[25];
-    /* 0x094 */ int MarkerTypes[25];
+    /* 0x030 */ float MarkerPositions[MAX_HUD_MARKERS];
+    /* 0x094 */ int MarkerTypes[MAX_HUD_MARKERS];
     // Descriptive name: the points for gold, silver and bronze on this course.
     /* 0x0F8 */ int MedalPoints[3];
     // Descriptive name: the parts that are shown now, one bit for each (tHUDPart).
@@ -253,8 +284,7 @@ public:
     /* 0x614 */ float LastTime;
 };
 
-// The colour for a score and its index: the last one whose points it reaches.
-// Descriptive name.
+// Descriptive name: the colour for a score, and its index: the last one whose points it reaches.
 int getScoreColour(int points, tARGB* colour);
 
 #endif
