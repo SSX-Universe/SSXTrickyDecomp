@@ -984,7 +984,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 scale *= rider->PointsScale;
             }
             drawPicture(shape, x + gHUDMeterParts[i].X, y + gHUDMeterParts[i].Y, PICTURE_CENTRED,
-                          scale * size, size);
+                        scale * size, size);
         }
         graphics->SetDrawLayer(layer);
         gShapeRenderer.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
@@ -1046,10 +1046,10 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 const tHUDEntry& entry = *getEntry(kHUDLetters[i].Entry);
                 if (i < count) {
                     drawPicture(kHUDLetters[i].OnShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
-                                  entry.ScaleX, entry.ScaleY);
+                                entry.ScaleX, entry.ScaleY);
                 } else {
                     drawPicture(kHUDLetters[i].OffShape, entryX + entry.X, entryY + entry.Y, entry.Flags,
-                                  entry.ScaleX, entry.ScaleY);
+                                entry.ScaleX, entry.ScaleY);
                 }
             }
         } else {
@@ -1485,7 +1485,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float part = time - seconds;
                 gShapeRenderer.setColour(part * alpha, 230.0f / 255.0f, 24.0f / 255.0f, 24.0f / 255.0f);
                 drawNumber(this, seconds, entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX + (1.0f - part),
-                              0.0f);
+                           0.0f);
             }
         }
     }

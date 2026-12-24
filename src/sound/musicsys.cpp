@@ -20,16 +20,16 @@
 #include "sound/soundsys.h"
 #include "math/vector.h"
 
-// Descriptive name: Allocates a buffer the size of the file, reads the bank file into it and returns it.
-void* LoadPathBank(const char* file); // reads a file into a new block
-// Descriptive name: Calls the PATH library's timer hook.
-int SND_update(); // the library timer callback
+// Descriptive name: reads a file into a new buffer of its size.
+void* LoadPathBank(const char* file);
+// Descriptive name: calls the PATH library's timer hook.
+int SND_update();
 // Descriptive name: the PATH library's update, which SND_update runs.
 extern int (*gpSndUpdateHook)();
-// Descriptive name: The callback the sound library calls at 100 Hz for the music.
-extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
-// Descriptive name: Called once when the music system shuts down.
-extern void (*gMusicShutdownCallback)(); // called at shutdown
+// Descriptive name: the callback the sound library calls at 100 Hz for the music.
+extern void (*gMusic100HzCallback)();
+// Descriptive name: called once when the music system shuts down.
+extern void (*gMusicShutdownCallback)();
 extern cMusicSys* gMusicSys;
 
 INCLUDE_ASM("sound/musicsys", PathDebugPrint__FPce);
@@ -805,8 +805,8 @@ INCLUDE_RODATA("sound/musicsys", D_003A0068);
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// Descriptive name: SSX 3 (descriptive): kpMusicConfigFilename at 0x004A37E8.
-extern const char* kpMusicConfigFilename; // data/config/music.inf
+// Descriptive name: the path of data/config/music.inf, as SSX 3's kpMusicConfigFilename.
+extern const char* kpMusicConfigFilename;
 
 cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cStreamSys(MaxBanks, numStreams, audioMode), mParser(kpMusicConfigFilename, 0)
@@ -863,8 +863,8 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", SetSectionSongs__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the music map's .INF file.
-extern const char* kpMusicMapFilename; // data/config/music.inf
+// Descriptive name: the path of data/config/music.inf, which also maps the songs to the courses' sections.
+extern const char* kpMusicMapFilename;
 
 void cMusicSys::SetSectionSongs(const char* section)
 {

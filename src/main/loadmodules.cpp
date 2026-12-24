@@ -1482,9 +1482,9 @@ void c2PTrackLoad::drawFadingLine(float x, float y, float w, float h)
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     w *= 0.5f;
     gShapeRenderer.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
-                             tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+                            tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     gShapeRenderer.drawRect(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
-                             tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+                            tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
 }
 #endif
 

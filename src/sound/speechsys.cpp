@@ -115,8 +115,8 @@ cSpeechInstance::cSpeechInstance(int index, int stream, const char* section, flo
 
 INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceiPCc);
 #ifdef SKIP_ASM
-// Descriptive name: SSX 3 (descriptive): kpSpeechConfigFilename at 0x004A37B0.
-extern const char* kpSpeechConfigFilename; // the speech config file
+// Descriptive name: the path of the speech's config file, as SSX 3's kpSpeechConfigFilename.
+extern const char* kpSpeechConfigFilename;
 
 // Reads the section's file names, and loads its headers file and banks.
 void cSpeechInstance::LoadConfig(int index, const char* section)
@@ -284,7 +284,7 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                             }
                             otherTime -= 30;
                             handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
-                                                                mRadius);
+                                                                 mRadius);
                             if (handle >= 0) {
                                 gpSpeechSys->MONITOR_Create(
                                     otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
@@ -293,12 +293,12 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                             return handle;
                         }
                         return gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, mHold, mPtr,
-                                                          mRadius);
+                                                           mRadius);
                     } else {
                         otherTime -= 30;
                         otherTime += length;
                         handle = gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
-                                                            mRadius);
+                                                             mRadius);
                         if (handle >= 0) {
                             gpSpeechSys->MONITOR_Create(
                                 otherTime, static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback),
@@ -308,7 +308,7 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                     }
                 } else {
                     return gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, mHold, mPtr,
-                                                      mRadius);
+                                                       mRadius);
                 }
             } else if (mSync && mSyncStream != -1) {
                 otherTime -= 30;

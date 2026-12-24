@@ -410,7 +410,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     mCanDelete = 0;
     mCanCancel = 0;
     if (mpMemCard->IsBusy() || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed &&
-                                 mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
+                                mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
         mpMemCard->Update();
         if (mState == kMCOverlay_Save || mState == kMCOverlay_Load) {
             mCanCancel = 1;

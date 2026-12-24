@@ -11,9 +11,9 @@
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
 // Descriptive name: copies "REP", the replays' part of a file name.
-void copyReplayFileName(char* dest, int size); // copies "REP" (the replay file name part)
+void copyReplayFileName(char* dest, int size);
 // Descriptive name: copies "SET", the settings' part of a file name.
-void copySettingsFileName(char* dest, int size); // copies "SET" (the settings file name part)
+void copySettingsFileName(char* dest, int size);
 
 class cMemCard {
 public:

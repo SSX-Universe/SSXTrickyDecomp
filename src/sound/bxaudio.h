@@ -185,11 +185,11 @@ public:
     virtual void Unknown_2(); // empty
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // SSX 3's name
     // Descriptive name: ends the music's change a second after a music event, unless another one has begun.
-    int MusicEventCallback(cMonitorInstance* Inst); // monitor callback
-    // Descriptive name: changes the music as a rider goes into or out of an event of his path.
-    void RiderMusicEvent(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
+    int MusicEventCallback(cMonitorInstance* Inst);
+    // Descriptive name: changes the music as a rider goes into or out of an event of their path.
+    void RiderMusicEvent(cBoarder* rider, int* event, int start);
     // Descriptive name: has MusicEventCallback handle a music event after a second.
-    void DelayMusicEvent(int* event); // starts MusicEventCallback after a second for the event whose number event holds
+    void DelayMusicEvent(int* event);
     // Descriptive name: has the crowd cheer the rider who finishes.
     void CheerFinish(cBoarder* rider);
     void DuckToStream(int mode, float value);
@@ -372,7 +372,7 @@ public:
     // Which of four levels the focus rider's trick value gives (0-2), or 3.
     virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume); // leaves the pitch and the volume alone
     // Descriptive name: starts the check that reminds the player to use the turbo, after three seconds.
-    void StartTurboUseCheck(cBoarder* rider); // starts the turbo check after 3 s
+    void StartTurboUseCheck(cBoarder* rider);
     void BeginAllRiderSound();
     void StopAllRiderSounds();
     void PrevPreset();
@@ -408,8 +408,8 @@ public:
     void InitScriptSpeech();
     // Descriptive name: Requests a character script's line ahead of time and holds it.
     void QueueScriptLine(int value);
-    // Descriptive name: Loads the breakpoints of the narrator's sentences.
-    void LoadNarratorBreakpoints(const char* name); // reads the narrator's lines, sound/ssxSpeech
+    // Descriptive name: loads the breakpoints of the narrator's sentences.
+    void LoadNarratorBreakpoints(const char* name);
     // Descriptive name: Stops the narrator's speech.
     void StopNarrator();
     // Descriptive name: Plays the narrator's line for a point in a lesson, some of them only once.
@@ -601,8 +601,8 @@ public:
 // Descriptive name: Sends the announcer's speech event for ten seconds left in a showoff.
 void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider);
 
-// Descriptive name: The pointer to the game's cBXAudio object.
-extern cBXAudio* gpBXAudio; // the audio system object
+// Descriptive name: the pointer to the game's cBXAudio object.
+extern cBXAudio* gpBXAudio;
 
 // Creates the audio system object (gpBXAudio) in a speaker mode, if it doesn't exist (SSX 3's name).
 void SSXAUDIO_Init(int mode);

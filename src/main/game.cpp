@@ -140,7 +140,7 @@ void cGame::Init()
     WorldConf->initConfigs();
     CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
-                     CourseConf->ScreenColour[2] / 255.0f);
+                       CourseConf->ScreenColour[2] / 255.0f);
     func_00115DB8(AIWorld);
     AI->init();
     SideBySide = false;

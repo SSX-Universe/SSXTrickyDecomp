@@ -122,7 +122,7 @@ public:
     int TriggerToPatch(int trigger, int& bank, int& patch, int viewport);
     bool CrowdTrigger(int trigger);
     // Descriptive name: finds the bank a swap trigger plays, by its file's name.
-    bool FindSwapBank(int trigger, int& swapBank); // starts loading a swap trigger's bank
+    bool FindSwapBank(int trigger, int& swapBank);
     void Reset();
     bool InUse() const { return m_bInUse; }
     void SetInUse(bool value) { m_bInUse = value; }

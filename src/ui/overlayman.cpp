@@ -64,8 +64,8 @@ float kNameEntryCellWidth = 23.0f;
 float kNameEntryCellHeight = 22.0f;
 float D_00338220 = 35.0f;
 float kNameEntryTop = 316.0f;
-// Descriptive name: The x of the name entry's first column.
-static float gNameEntryLeft = D_00338220 + 131.0f; // the x of the first column
+// Descriptive name: the x of the name entry's first column.
+static float gNameEntryLeft = D_00338220 + 131.0f;
 #endif
 
 INCLUDE_ASM("ui/overlayman", formatRaceTime__FiPUs);
@@ -2440,7 +2440,7 @@ void cPopAsyncLoadOverlay::renderBack()
     gShapeRenderer.Colour.G = 1.0f;
     gShapeRenderer.Colour.B = 1.0f;
     font->textShadowed(1.0f, width, 440.0f,
-                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
+                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
     fSin(Frames * (1.0f / 120.0f) * EA::Math::kPi);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;

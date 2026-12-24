@@ -41,13 +41,13 @@ extern float gPASpchScaling;
 extern float gJukeboxScaling;
 // Descriptive name: Scales the volume that the sound settings call uber.
 extern float gUberScaling;
-// Descriptive name: The path of the sound levels' .INF file.
-extern const char* kpAudioConfigFilename; // paths of sound .INF files
+// Descriptive name: the path of the sound levels' .INF file.
+extern const char* kpAudioConfigFilename;
 extern const char* kpSoundBankConfigFilename;
 // Descriptive name: Set while the wind of a long jump fades the music.
 extern int gWindFadesMusic;
-// Descriptive name: The application tick of the last punch sound.
-extern int gLastPunchSoundTick; // the app's tick (TimerTick) of the last punch sound
+// Descriptive name: the application tick of the last punch sound.
+extern int gLastPunchSoundTick;
 // Descriptive name: The level the music goes down to during the introduction.
 extern float gIntroDuckLevel;
 // The board sound's language, as data/config/snow.inf explains it: a small assembler with one value and a stack.
@@ -71,10 +71,10 @@ enum tSoundSurface {
 // unnamed
 tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
-// Descriptive name: the size of the rider's speed along his slip direction, as a whole number.
-int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
+// Descriptive name: the size of the rider's speed along their slip direction, as a whole number.
+int GetSlipSpeed(cBoarder* rider);
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
-void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch); // unnamed
+void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch);
 
 // Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
 // Descriptive name: frees the sound programs of the boards.
@@ -192,8 +192,8 @@ void SSXAUDIO_DeInit()
 
 INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the jukebox's .INF file.
-extern const char* kpJukeboxConfigFilename; // the volume scale factors' .INF file
+// Descriptive name: the path of the jukebox's .INF file.
+extern const char* kpJukeboxConfigFilename;
 
 cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cController(MaxBanks, numStreams, audioMode),
@@ -912,8 +912,8 @@ INCLUDE_RODATA("sound/bxaudio", D_0039EB60);
 
 INCLUDE_ASM("sound/bxaudio", LoadBoardPrograms__8cBXAudio);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the board sound programs' .inf file.
-extern const char* kpBoardSoundFilename; // the board sound programs' .INF file
+// Descriptive name: the path of the board sound programs' .inf file.
+extern const char* kpBoardSoundFilename;
 
 // Loads the programs of the glide, AI glide and carve sounds for each of the ten surfaces.
 void cBXAudio::LoadBoardPrograms()
@@ -956,8 +956,8 @@ void cBXAudio::LoadBoardPrograms()
 INCLUDE_ASM("sound/bxaudio", InGameLoad__8cBXAudio);
 #ifdef SKIP_ASM
 // 98.7%, see doc/problematic_functions.md
-// Descriptive name: SSX 3 (descriptive): kpCrowdConfigFilename at 0x004A3558.
-extern const char* kpCrowdConfigFilename; // paths of sound .INF files
+// Descriptive name: the path of the crowd sounds' .INF file, as SSX 3's kpCrowdConfigFilename.
+extern const char* kpCrowdConfigFilename;
 // Descriptive name: The path of the crowd chants' .INF file.
 extern const char* kpChantConfigFilename;
 
@@ -1828,8 +1828,8 @@ void cBXAudio::EndPreraceAmbience()
 
 INCLUDE_ASM("sound/bxaudio", StartAmbience__8cBXAudioi);
 #ifdef SKIP_ASM
-// Descriptive name: The path of the track ambience .inf file.
-extern const char* kpTrackAmbienceFilename; // the track ambience .INF file
+// Descriptive name: the path of the track ambience .inf file.
+extern const char* kpTrackAmbienceFilename;
 
 // Descriptive name: a letter in lower case.
 static inline char toLower(char c)
@@ -3133,8 +3133,8 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", UpdateJumpFade__8cBXAudio);
 #ifdef SKIP_ASM
-// Descriptive name: Whether the wind faded the music in the last update.
-extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
+// Descriptive name: gWindFadesMusic as it was in the last update.
+extern int gWindFadedMusic;
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
 void cBXAudio::UpdateJumpFade()
