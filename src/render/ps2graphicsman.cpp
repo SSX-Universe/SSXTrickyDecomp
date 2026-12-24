@@ -1330,7 +1330,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
                         blendMatrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
                     }
                     sendMatrices(morphBlock.Count, blendMatrices);
-                    if (part->Skeleton->Unknown288) {
+                    if (part->Skeleton->HasMorphWeights) {
                         int numKeys = material->Tracks[j].NumKeys;
                         bool even = !(numKeys & 1);
                         if (!even) {

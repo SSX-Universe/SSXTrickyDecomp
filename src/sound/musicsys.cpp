@@ -812,9 +812,9 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cStreamSys(MaxBanks, numStreams, audioMode), mParser(kpMusicConfigFilename, 0)
 {
     mNumSongs = 0;
-    NumMarkedSongs = 0;
+    NumActiveSongs = 0;
     CurrentSong = 0;
-    PlayedSongMask = 0;
+    ActiveSongMask = 0;
     mSongInstance = 0;
     mSongPlaying = 0;
     PhraseSection = 0;
@@ -835,7 +835,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
         if (stricmp_(section, "GLOBAL") == 0) {
             continue;
         }
-        PlayedSongMask |= 1 << mNumSongs;
+        ActiveSongMask |= 1 << mNumSongs;
         libc__strcpy_newlib_(SongNames[mNumSongs], section);
         while (!mParser.IsEOF()) {
             if (stricmp_(mParser.GetName(), "LOOPDATA") == 0) {
@@ -869,8 +869,8 @@ extern const char* kpMusicMapFilename; // data/config/music.inf
 void cMusicSys::SetSectionSongs(const char* section)
 {
     FileParser file(kpMusicMapFilename, 0x10);
-    PlayedSongMask = 0;
-    NumMarkedSongs = 0;
+    ActiveSongMask = 0;
+    NumActiveSongs = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         while (!file.IsEOF() && getNumActiveSongs() < 4) {
@@ -879,17 +879,17 @@ void cMusicSys::SetSectionSongs(const char* section)
                 file.AssignString("SONG", song);
                 for (int i = 0; i < mNumSongs; i++) {
                     if (libc__strstr(SongNames[i], song)) {
-                        PlayedSongMask |= 1 << i;
-                        NumMarkedSongs++;
+                        ActiveSongMask |= 1 << i;
+                        NumActiveSongs++;
                         break;
                     }
                 }
             }
         }
     }
-    if (PlayedSongMask == 0) {
-        PlayedSongMask = 1;
-        NumMarkedSongs++;
+    if (ActiveSongMask == 0) {
+        ActiveSongMask = 1;
+        NumActiveSongs++;
     }
     CurrentSong = -1;
     MUSIC_NextSong();
@@ -1074,7 +1074,7 @@ INCLUDE_ASM("sound/musicsys", getNumActiveSongs__9cMusicSys);
 int cMusicSys::getNumActiveSongs()
 {
     int count = 0;
-    unsigned int mask = PlayedSongMask;
+    unsigned int mask = ActiveSongMask;
     while (mask) {
         count += mask & 1;
         mask >>= 1;
@@ -1102,7 +1102,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_PrevSong__9cMusicSys);
 void cMusicSys::MUSIC_PrevSong()
 {
     int last = mNumSongs - 1;
-    int mask = PlayedSongMask;
+    int mask = ActiveSongMask;
     int song = CurrentSong;
     do {
         CurrentSong = song - 1;
@@ -1119,7 +1119,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_NextSong__9cMusicSys);
 void cMusicSys::MUSIC_NextSong()
 {
     int count = mNumSongs;
-    int mask = PlayedSongMask;
+    int mask = ActiveSongMask;
     int song = CurrentSong;
     do {
         CurrentSong = song + 1;
@@ -1365,22 +1365,22 @@ int cMusicSys::getCurrentSongIndex()
 {
     int count = 0;
     for (int i = 0; i < CurrentSong; i++) {
-        count += (PlayedSongMask >> i) & 1;
+        count += (ActiveSongMask >> i) & 1;
     }
     return count;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", getPlayedSongPath__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", getActiveSongPath__9cMusicSysi);
 #ifdef SKIP_ASM
-// The loop bank file of the played song with this index among the played ones; -1 gives the first song's.
-char* cMusicSys::getPlayedSongPath(int index)
+// The loop bank file of the song with this index among the active ones; -1 gives the first song's.
+char* cMusicSys::getActiveSongPath(int index)
 {
     int song = 0;
-    int played = -1;
-    while (played != index && song < mNumSongs) {
-        played += (PlayedSongMask >> song) & 1;
-        if (played != index) {
+    int active = -1;
+    while (active != index && song < mNumSongs) {
+        active += (ActiveSongMask >> song) & 1;
+        if (active != index) {
             song++;
         }
     }
@@ -1417,7 +1417,7 @@ INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", getNumMarkedSongs__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getActiveSongCount__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
 

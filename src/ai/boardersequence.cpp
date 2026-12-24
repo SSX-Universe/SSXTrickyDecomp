@@ -16,10 +16,32 @@
 #include "ui/overlaycolours.h"
 #include <stdio.h>
 
-// Descriptive name: The bank and number of each animation.
-static tAnimKey gAnimationKeys[0x584];
-// Descriptive name: The hashes of the animations' names.
-static int gAnimationNameHashes[0x584];
+// Descriptive names, as in ai/animbank.h. How many animations kAnimationNames has:
+enum { kNumAnimations = 1412 };
+
+// The names of the banks that are loaded by number, after the files of kAnimBankNames.
+enum tAnimBankId {
+    kAnimBank_Common = 0,
+    kAnimBank_BX = 1, // one for each kind of board
+    kAnimBank_Alpine = 2,
+    kAnimBank_Freestyle = 3,
+    kAnimBank_FrontEnd = 4,
+    kAnimBank_Eddie = 5, // some of the riders have one of their own
+    kAnimBank_Luther = 6,
+    kAnimBank_Kaori = 7,
+    kAnimBank_Marisol = 8,
+    kAnimBank_Psymon = 9,
+    kAnimBank_Brodi = 10,
+    kAnimBank_JP = 11,
+    kAnimBank_AlpineUber = 410, // the first of twelve, one for each rider; so are the next two
+    kAnimBank_BXUber = 422,
+    kAnimBank_FreestyleUber = 434
+};
+
+// The bank and number of each animation.
+static tAnimKey gAnimationKeys[kNumAnimations];
+// The hashes of the animations' names.
+static int gAnimationNameHashes[kNumAnimations];
 
 char kAnimArchiveFilename[] = "data/char/anm.big"; // the archive of the animations
 cAnimBankMan gAnimBankMan; // its constructor and the colours make the initialiser
@@ -89,13 +111,26 @@ void tAnimMemBank::reset()
 
 INCLUDE_ASM("ai/boardersequence", getValue__10tAnimTrackf);
 #ifdef SKIP_ASM
-// Descriptive names, as below: what a track starts with, and each part of a track of type 5. The tracks aren't aligned, so
-// it is put together from bytes.
+// How a track, or a part of one, is stored.
+enum tTrackType {
+    kTrack_Constant = 0, // a number
+    kTrack_Line = 1,     // two numbers
+    kTrack_Parabola = 2, // three numbers
+    kTrack_Cubic = 3,    // four numbers
+    kTrack_Floats = 4,   // a float for each frame
+    kTrack_Parts = 5,    // a track made of parts of the other types
+    kTrack_Bytes = 6,    // two numbers, base and scale, and a byte for each frame
+    kTrack_Shorts = 7    // the same with halfwords
+};
+enum { kTrackHeaderSize = 2, kTrackNumberSize = 3 };
+
+// What a track starts with, and each part of a kTrack_Parts track. The tracks aren't aligned, so it is put together from
+// bytes.
 union tTrackHeader {
     unsigned short Value;
     struct {
         unsigned short Type : 4;
-        short Length : 12;
+        short Length : 12; // in frames; for kTrack_Parts, the number of parts
     } Bits;
     struct {
         unsigned short Byte0 : 8;
@@ -117,10 +152,10 @@ float tAnimTrack::getValue(float time)
     tTrackHeader header;
     tTrackHeader part;
     header = fetchHeader(data);
-    if (header.Bits.Type != 5) {
+    if (header.Bits.Type != kTrack_Parts) {
         return getSegmentValue(data, time);
     }
-    data += 2;
+    data += kTrackHeaderSize;
     for (signed char i = 0; i < header.Bits.Length; i++) {
         part = fetchHeader(data);
         int frames = part.Bits.Length;
@@ -129,30 +164,30 @@ float tAnimTrack::getValue(float time)
         }
         int size = 0;
         switch (part.Bits.Type) {
-        case 0:
-            size = 5;
+        case kTrack_Constant:
+            size = kTrackHeaderSize + kTrackNumberSize;
             break;
-        case 1:
-            size = 8;
+        case kTrack_Line:
+            size = kTrackHeaderSize + 2 * kTrackNumberSize;
             break;
-        case 2:
-            size = 11;
+        case kTrack_Parabola:
+            size = kTrackHeaderSize + 3 * kTrackNumberSize;
             break;
-        case 3:
-            size = 14;
+        case kTrack_Cubic:
+            size = kTrackHeaderSize + 4 * kTrackNumberSize;
             break;
-        case 4:
-            size = frames * 4 + 2;
+        case kTrack_Floats:
+            size = frames * 4 + kTrackHeaderSize;
             break;
-        case 6:
-            size = frames + 8;
+        case kTrack_Bytes:
+            size = frames + (kTrackHeaderSize + 2 * kTrackNumberSize);
             break;
-        case 7:
-            size = frames * 2 + 8;
+        case kTrack_Shorts:
+            size = frames * 2 + (kTrackHeaderSize + 2 * kTrackNumberSize);
             break;
         }
         data += size;
-        time -= part.Bits.Length - 1;
+        time -= part.Bits.Length - 1; // the last frame of a part is the first of the next
     }
     return 0.0f;
 }
@@ -160,9 +195,7 @@ float tAnimTrack::getValue(float time)
 
 INCLUDE_ASM("ai/boardersequence", getSegmentValue__10tAnimTrackPCUcf);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
-// Descriptive names: the tracks aren't aligned, so their numbers are put together from bytes. A float's lowest byte
-// is left out and taken as 0x80. Retail repeats the same code for each of the numbers getSegmentValue reads.
+// A number of a track. Most are kept in three bytes: the lowest one is left out and taken as 0x80.
 union tTrackFloat {
     float Value;
     struct {
@@ -173,7 +206,6 @@ union tTrackFloat {
     } Bytes;
 };
 
-// Descriptive name: a float kept in three bytes.
 static inline float fetchFloat24(const unsigned char* data)
 {
     tTrackFloat number;
@@ -184,7 +216,6 @@ static inline float fetchFloat24(const unsigned char* data)
     return number.Value;
 }
 
-// Descriptive name: a float at any alignment.
 static inline float fetchFloat(const unsigned char* data)
 {
     tTrackFloat number;
@@ -203,51 +234,51 @@ union tTrackShort {
     } Bytes;
 };
 
-// The value of a track that is stored one way, at a time: a constant, a line, a parabola or a cubic; a table of
-// bytes, halfwords or floats to interpolate in.
+// The value at a time: that of a polynomial, or one between two values of a table. Partial: see
+// doc/problematic_functions.md.
 float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
 {
     int type = fetchHeader(data).Bits.Type;
     float value = 0.0f;
-    data += 2;
+    data += kTrackHeaderSize;
     switch (type) {
-    case 0:
+    case kTrack_Constant:
         value = fetchFloat24(data);
         break;
-    case 1: {
+    case kTrack_Line: {
         float a = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float b = fetchFloat24(data);
         value = time * a + b;
         break;
     }
-    case 2: {
+    case kTrack_Parabola: {
         float a = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float b = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float c = fetchFloat24(data);
         value = time * (time * a + b) + c;
         break;
     }
-    case 3: {
+    case kTrack_Cubic: {
         float a = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float b = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float c = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float d = fetchFloat24(data);
         value = time * (time * (time * a + b) + c) + d;
         break;
     }
-    case 6: {
+    case kTrack_Bytes: {
         int index = static_cast<int>(time);
         float part = time - index;
         float base = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float scale = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         const unsigned char* values = data + index;
         float first = values[0];
         if (part == 0.0f) {
@@ -257,13 +288,13 @@ float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
         }
         break;
     }
-    case 7: {
+    case kTrack_Shorts: {
         int index = static_cast<int>(time);
         float part = time - index;
         float base = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         float scale = fetchFloat24(data);
-        data += 3;
+        data += kTrackNumberSize;
         data += index * 2;
         tTrackShort number;
         number.Bytes.Byte0 = data[0];
@@ -277,7 +308,7 @@ float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
         }
         break;
     }
-    case 4: {
+    case kTrack_Floats: {
         int index = static_cast<int>(time);
         float part = time - index;
         data += index * 4;
@@ -305,12 +336,12 @@ void tAnimBankEntry::getPosition(int anim, t4Vector& position)
     if (frames->ChildCount) {
         frames++;
     }
-    int* offsets = reinterpret_cast<int*>(First) + frames->Unknown04;
-    track.Data = Second + *offsets++;
+    int* offsets = reinterpret_cast<int*>(TrackOffsets) + frames->FirstTrack;
+    track.Data = TrackData + *offsets++;
     out[0] = track.getValue(0.0f);
-    track.Data = Second + *offsets++;
+    track.Data = TrackData + *offsets++;
     out[1] = track.getValue(0.0f);
-    track.Data = Second + *offsets++;
+    track.Data = TrackData + *offsets++;
     out[2] = track.getValue(0.0f);
     out[3] = 0.0f;
 }
@@ -329,23 +360,23 @@ float tAnimBankEntry::getMarkTime(int anim, int mark)
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", getSoundMark__14tAnimBankEntryii);
+INCLUDE_ASM("ai/boardersequence", getSoundFrame__14tAnimBankEntryii);
 #ifdef SKIP_ASM
-int tAnimBankEntry::getSoundMark(int anim, int index)
+int tAnimBankEntry::getSoundFrame(int anim, int index)
 {
-    int value = Records[anim].SoundFrames[index];
-    return value == 0xFFFF ? -1 : value;
+    int frame = Records[anim].SoundFrames[index];
+    return frame == tSequenceFrames::kNone ? -1 : frame;
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", setSoundMark__14tAnimBankEntryiii);
+INCLUDE_ASM("ai/boardersequence", setSound__14tAnimBankEntryiii);
 #ifdef SKIP_ASM
-void tAnimBankEntry::setSoundMark(int anim, int index, int value)
+void tAnimBankEntry::setSound(int anim, int index, int sound)
 {
-    if (value == -1) {
-        Records[anim].SoundFrames[index] = 0xFFFF;
+    if (sound == -1) {
+        Records[anim].SoundFrames[index] = tSequenceFrames::kNone;
     } else {
-        Records[anim].Sounds[index] = value;
+        Records[anim].Sounds[index] = sound;
     }
 }
 #endif
@@ -355,7 +386,7 @@ INCLUDE_ASM("ai/boardersequence", createAnim__14tAnimBankEntryi);
 tSequenceAnim* tAnimBankEntry::createAnim(int anim)
 {
     tSequenceAnim* result = new ("SkelAnim", 0xC0000000) tSequenceAnim;
-    result->setData(&Records[anim], First, Second);
+    result->setData(&Records[anim], TrackOffsets, TrackData);
     return result;
 }
 #endif
@@ -419,8 +450,8 @@ void tAnimBankEntry::reset()
 {
     Records = 0;
     Request = -1;
-    First = 0;
-    Second = 0;
+    TrackOffsets = 0;
+    TrackData = 0;
     Header = 0;
 }
 #endif
@@ -435,7 +466,7 @@ void tAnimBankEntry::mapNames(tAnimKey* key)
             key->Anim = i;
             int hash = Records[i].NameHash;
             if (hash) {
-                for (int j = 0; j < 0x584; j++) {
+                for (int j = 0; j < kNumAnimations; j++) {
                     if (hash == gAnimationNameHashes[j]) {
                         gAnimationKeys[j] = *key;
                         break;
@@ -453,8 +484,8 @@ void tAnimBankEntry::setData(char* data)
 {
     Header = reinterpret_cast<tAnimFileHeader*>(data);
     Records = reinterpret_cast<tSequenceFrames*>(Header + 1);
-    First = data + Header->FirstOffset;
-    Second = data + Header->SecondOffset;
+    TrackOffsets = data + Header->TrackOffsets;
+    TrackData = data + Header->TrackData;
 }
 #endif
 
@@ -463,7 +494,7 @@ INCLUDE_ASM("ai/boardersequence", __12cAnimBankMan);
 cAnimBankMan::cAnimBankMan()
 {
     InitAnimationNameHash();
-    Unknown014 = 0;
+    IsLoading = 0;
     Mode = kAnimBanks_None;
     MEM_fill(Pending, 0, sizeof(Pending));
 }
@@ -475,9 +506,8 @@ void cAnimBankMan::purge()
 {
     Bank.purge();
     tAnimBankEntry* entry = Entries;
-    for (int i = 0; i < 0x1BE; i++) {
+    for (int i = 0; i < kNumBanks; i++, entry++) {
         entry->Bank = 0;
-        entry++;
     }
 }
 #endif
@@ -488,9 +518,8 @@ void cAnimBankMan::init(int size)
 {
     Bank.init(size);
     tAnimBankEntry* entry = Entries;
-    for (int i = 0; i < 0x1BE; i++) {
+    for (int i = 0; i < kNumBanks; i++, entry++) {
         entry->Bank = &Bank;
-        entry++;
     }
 }
 #endif
@@ -531,18 +560,18 @@ void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
     reset();
     Mode = mode;
     if (!immediate) {
-        File.cAsyncBigFile::func_0023BE98(kAnimArchiveFilename, 0x10);
-        Unknown014 = 1;
+        File.cAsyncBigFile::openAsync(kAnimArchiveFilename, 0x10);
+        IsLoading = 1;
     }
     switch (mode) {
     case kAnimBanks_FrontEnd:
-        func_00159140(immediate);
+        loadFrontEnd(immediate);
         break;
     case kAnimBanks_Race:
         loadRace(immediate);
         break;
     case kAnimBanks_Lesson:
-        loadRaceBanks(immediate);
+        loadLesson(immediate);
         break;
     }
     for (int i = 0; i < count; i++) {
@@ -556,14 +585,13 @@ void cAnimBankMan::loadMode(int mode, int immediate, int* list, int count)
 
 INCLUDE_ASM("ai/boardersequence", isLoaded__12cAnimBankMan);
 #ifdef SKIP_ASM
-// Whether every animation asked for has been loaded.
 int cAnimBankMan::isLoaded()
 {
-    if (!Unknown014) {
+    if (!IsLoading) {
         return 1;
     }
     int done = 1;
-    for (int i = 0; i < 0x1BE; i++) {
+    for (int i = 0; i < kNumBanks; i++) {
         if (Pending[i]) {
             if (Entries[i].updateLoad(&File)) {
                 Pending[i] = 0;
@@ -573,8 +601,8 @@ int cAnimBankMan::isLoaded()
         }
     }
     if (done) {
-        File.func_0023BEA0();
-        Unknown014 = 0;
+        File.close();
+        IsLoading = 0;
         mapNames();
     }
     return done;
@@ -587,16 +615,16 @@ void cAnimBankMan::reset()
 {
     cAsyncBigFile* file = &File;
     Bank.reset();
-    for (int i = 0; i < 0x1BE; i++) {
+    for (int i = 0; i < kNumBanks; i++) {
         Entries[i].reset();
         Pending[i] = 0;
     }
     Mode = kAnimBanks_None;
-    Unknown014 = 0;
-    if (File.Unknown00) {
-        file->cAsyncBigFile::func_0023BEA0();
+    IsLoading = 0;
+    if (File.IsOpen) {
+        file->cAsyncBigFile::close();
     }
-    for (int j = 0; j < 0x584; j++) {
+    for (int j = 0; j < kNumAnimations; j++) {
         tAnimKey key = kAnimIDInvalid;
         gAnimationKeys[j].Bank = key.Bank;
         gAnimationKeys[j].Anim = key.Anim;
@@ -604,160 +632,94 @@ void cAnimBankMan::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", func_00159140__12cAnimBankMani);
+INCLUDE_ASM("ai/boardersequence", loadFrontEnd__12cAnimBankMani);
 #ifdef SKIP_ASM
-void cAnimBankMan::func_00159140(int immediate)
+void cAnimBankMan::loadFrontEnd(int immediate)
 {
-    loadBank(4, immediate);
+    loadBank(kAnimBank_FrontEnd, immediate);
 }
 #endif
 
 INCLUDE_ASM("ai/boardersequence", loadRace__12cAnimBankMani);
 #ifdef SKIP_ASM
-// Loads the animation banks a race needs: eleven that are always needed, then one for each different pair of a rider
-// and a board type (BoardKind) among the players.
+// Loads a rider's banks of uber tricks for one kind of board; the banks are in the order of their files.
+#define LOAD_UBER_BANKS(kind, first)                                                                   \
+    if (board == kind && rider == RIDER_EDDIE) {                                                       \
+        loadBank(first + 0, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_ELISE) {                                                       \
+        loadBank(first + 1, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_MAC) {                                                         \
+        loadBank(first + 2, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_JP) {                                                          \
+        loadBank(first + 3, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_ZOE) {                                                         \
+        loadBank(first + 4, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_MOBY) {                                                        \
+        loadBank(first + 5, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_LUTHER) {                                                      \
+        loadBank(first + 6, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_KAORI) {                                                       \
+        loadBank(first + 7, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_PSYMON) {                                                      \
+        loadBank(first + 8, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_SEEIAH) {                                                      \
+        loadBank(first + 9, immediate);                                                                \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_BRODI) {                                                       \
+        loadBank(first + 10, immediate);                                                               \
+    }                                                                                                  \
+    if (board == kind && rider == RIDER_MARISOL) {                                                     \
+        loadBank(first + 11, immediate);                                                               \
+    }
+
+// Loads the banks a race needs: those that are always needed, then one for each different pair of a rider and a kind of board
+// among the riders.
 void cAnimBankMan::loadRace(int immediate)
 {
-    loadBank(0, immediate);
-    loadBank(7, immediate);
-    loadBank(5, immediate);
-    loadBank(6, immediate);
-    loadBank(8, immediate);
-    loadBank(9, immediate);
-    loadBank(10, immediate);
-    loadBank(11, immediate);
-    loadBank(1, immediate);
-    loadBank(2, immediate);
-    loadBank(3, immediate);
+    loadBank(kAnimBank_Common, immediate);
+    loadBank(kAnimBank_Kaori, immediate);
+    loadBank(kAnimBank_Eddie, immediate);
+    loadBank(kAnimBank_Luther, immediate);
+    loadBank(kAnimBank_Marisol, immediate);
+    loadBank(kAnimBank_Psymon, immediate);
+    loadBank(kAnimBank_Brodi, immediate);
+    loadBank(kAnimBank_JP, immediate);
+    loadBank(kAnimBank_BX, immediate);
+    loadBank(kAnimBank_Alpine, immediate);
+    loadBank(kAnimBank_Freestyle, immediate);
     for (int i = 0; i < gGameData.getRoster()->Count; i++) {
         if (gGameData.getRoster()->Entries[i].SlotId >= 0) {
             int rider = gGameData.getRoster()->Entries[i].Rider;
-            int style = gGameData.getRoster()->Entries[i].BoardKind;
+            int board = gGameData.getRoster()->Entries[i].BoardKind;
             bool seen = false;
             for (int j = 0; j < i && !seen; j++) {
                 if (gGameData.getRoster()->Entries[j].SlotId >= 0) {
                     seen = gGameData.getRoster()->Entries[j].Rider == rider &&
-                        gGameData.getRoster()->Entries[j].BoardKind == style;
+                        gGameData.getRoster()->Entries[j].BoardKind == board;
                 }
             }
             if (!seen) {
-                if (style == 2 && rider == 0) {
-                    loadBank(410, immediate);
-                }
-                if (style == 2 && rider == 7) {
-                    loadBank(411, immediate);
-                }
-                if (style == 2 && rider == 3) {
-                    loadBank(412, immediate);
-                }
-                if (style == 2 && rider == 6) {
-                    loadBank(413, immediate);
-                }
-                if (style == 2 && rider == 5) {
-                    loadBank(414, immediate);
-                }
-                if (style == 2 && rider == 4) {
-                    loadBank(415, immediate);
-                }
-                if (style == 2 && rider == 2) {
-                    loadBank(416, immediate);
-                }
-                if (style == 2 && rider == 1) {
-                    loadBank(417, immediate);
-                }
-                if (style == 2 && rider == 8) {
-                    loadBank(418, immediate);
-                }
-                if (style == 2 && rider == 9) {
-                    loadBank(419, immediate);
-                }
-                if (style == 2 && rider == 10) {
-                    loadBank(420, immediate);
-                }
-                if (style == 2 && rider == 11) {
-                    loadBank(421, immediate);
-                }
-                if (style == 0 && rider == 0) {
-                    loadBank(422, immediate);
-                }
-                if (style == 0 && rider == 7) {
-                    loadBank(423, immediate);
-                }
-                if (style == 0 && rider == 3) {
-                    loadBank(424, immediate);
-                }
-                if (style == 0 && rider == 6) {
-                    loadBank(425, immediate);
-                }
-                if (style == 0 && rider == 5) {
-                    loadBank(426, immediate);
-                }
-                if (style == 0 && rider == 4) {
-                    loadBank(427, immediate);
-                }
-                if (style == 0 && rider == 2) {
-                    loadBank(428, immediate);
-                }
-                if (style == 0 && rider == 1) {
-                    loadBank(429, immediate);
-                }
-                if (style == 0 && rider == 8) {
-                    loadBank(430, immediate);
-                }
-                if (style == 0 && rider == 9) {
-                    loadBank(431, immediate);
-                }
-                if (style == 0 && rider == 10) {
-                    loadBank(432, immediate);
-                }
-                if (style == 0 && rider == 11) {
-                    loadBank(433, immediate);
-                }
-                if (style == 1 && rider == 0) {
-                    loadBank(434, immediate);
-                }
-                if (style == 1 && rider == 7) {
-                    loadBank(435, immediate);
-                }
-                if (style == 1 && rider == 3) {
-                    loadBank(436, immediate);
-                }
-                if (style == 1 && rider == 6) {
-                    loadBank(437, immediate);
-                }
-                if (style == 1 && rider == 5) {
-                    loadBank(438, immediate);
-                }
-                if (style == 1 && rider == 4) {
-                    loadBank(439, immediate);
-                }
-                if (style == 1 && rider == 2) {
-                    loadBank(440, immediate);
-                }
-                if (style == 1 && rider == 1) {
-                    loadBank(441, immediate);
-                }
-                if (style == 1 && rider == 8) {
-                    loadBank(442, immediate);
-                }
-                if (style == 1 && rider == 9) {
-                    loadBank(443, immediate);
-                }
-                if (style == 1 && rider == 10) {
-                    loadBank(444, immediate);
-                }
-                if (style == 1 && rider == 11) {
-                    loadBank(445, immediate);
-                }
+                LOAD_UBER_BANKS(kBoard_Alpine, kAnimBank_AlpineUber)
+                LOAD_UBER_BANKS(kBoard_BX, kAnimBank_BXUber)
+                LOAD_UBER_BANKS(kBoard_Freestyle, kAnimBank_FreestyleUber)
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boardersequence", loadRaceBanks__12cAnimBankMani);
+INCLUDE_ASM("ai/boardersequence", loadLesson__12cAnimBankMani);
 #ifdef SKIP_ASM
-void cAnimBankMan::loadRaceBanks(int immediate)
+void cAnimBankMan::loadLesson(int immediate)
 {
     loadRace(immediate);
 }
@@ -765,7 +727,7 @@ void cAnimBankMan::loadRaceBanks(int immediate)
 
 INCLUDE_ASM("ai/boardersequence", loadBank__12cAnimBankManii);
 #ifdef SKIP_ASM
-// 88.8%, see doc/problematic_functions.md
+// Partial: see doc/problematic_functions.md.
 void cAnimBankMan::loadBank(int index, int immediate)
 {
     if (immediate) {
@@ -782,7 +744,7 @@ INCLUDE_ASM("ai/boardersequence", mapNames__12cAnimBankMan);
 void cAnimBankMan::mapNames()
 {
     tAnimKey key;
-    for (int i = 0; i < 0x1BE; i++) {
+    for (int i = 0; i < kNumBanks; i++) {
         key.Bank = i;
         Entries[i].mapNames(&key);
     }
@@ -793,7 +755,7 @@ INCLUDE_ASM("ai/boardersequence", InitAnimationNameHash__12cAnimBankMan);
 #ifdef SKIP_ASM
 void cAnimBankMan::InitAnimationNameHash()
 {
-    for (int i = 0; i < 0x584; i++) {
+    for (int i = 0; i < kNumAnimations; i++) {
         gAnimationNameHashes[i] = bxStringHash(kAnimationNames[i]);
     }
 }
@@ -803,9 +765,9 @@ INCLUDE_ASM("ai/boardersequence", __13tSequenceAnim);
 #ifdef SKIP_ASM
 tSequenceAnim::tSequenceAnim()
 {
-    char** value = Unknown0A4;
-    for (int i = 127; i != -1; i--) {
-        *value++ = 0;
+    char** track = Tracks;
+    for (int i = 127; i != -1; i--) { // the match needs the count down
+        *track++ = 0;
     }
     Frames = 0;
     BankIndex = 0;
@@ -816,15 +778,15 @@ tSequenceAnim::tSequenceAnim()
 
 INCLUDE_ASM("ai/boardersequence", setData__13tSequenceAnimP15tSequenceFramesPcT2);
 #ifdef SKIP_ASM
-void tSequenceAnim::setData(tSequenceFrames* frames, char* first, char* second)
+void tSequenceAnim::setData(tSequenceFrames* frames, char* trackOffsets, char* trackData)
 {
     Frames = frames;
     if (frames->ChildCount) {
-        First = 0;
-        Second = 0;
+        TrackOffsets = 0;
+        TrackData = 0;
     } else {
-        First = first;
-        Second = second;
+        TrackOffsets = trackOffsets;
+        TrackData = trackData;
     }
 }
 #endif
@@ -833,44 +795,44 @@ INCLUDE_ASM("ai/boardersequence", setupTracks__13tSequenceAnimPC10tAnimJointi);
 #ifdef SKIP_ASM
 void tSequenceAnim::setupTracks(const tAnimJoint* joints, int count)
 {
-    if (First && Second) {
+    if (TrackOffsets && TrackData) {
         int track = 0;
-        int* offsets = reinterpret_cast<int*>(First) + Frames->Unknown04;
+        int* offsets = reinterpret_cast<int*>(TrackOffsets) + Frames->FirstTrack;
         for (int i = 0; i < count; i++) {
-            Unknown02C[i] = track;
+            JointTracks[i] = track;
             if (!joints) {
-                // Not an index: retail adds the index first, then the array, at each store.
-                *(Unknown0A4 + track) = Second + *offsets;
+                // Not Tracks[track]: the code adds the index before the array's address.
+                *(Tracks + track) = TrackData + *offsets;
                 track++;
                 offsets++;
             } else {
                 int flags = joints[i].Flags;
-                if (flags & 1) {
-                    *(Unknown0A4 + track) = Second + *offsets;
+                if (flags & kJoint_PositionTracks) {
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
-                    *(Unknown0A4 + track) = Second + *offsets;
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
-                    *(Unknown0A4 + track) = Second + *offsets;
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
                 }
-                if (flags & 2) {
-                    *(Unknown0A4 + track) = Second + *offsets;
+                if (flags & kJoint_AngleTracks) {
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
-                    *(Unknown0A4 + track) = Second + *offsets;
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
-                    *(Unknown0A4 + track) = Second + *offsets;
+                    *(Tracks + track) = TrackData + *offsets;
                     track++;
                     offsets++;
                 }
             }
         }
-        First = 0;
-        Second = 0;
+        TrackOffsets = 0;
+        TrackData = 0;
     }
 }
 #endif
@@ -922,7 +884,7 @@ void cBoarderSequence::setAnimID(int index, int animation)
 {
     tAnimKey key = gAnimationKeys[animation];
     if (key == kAnimIDInvalid) {
-        for (int i = 0; i < 0x584; i++) {
+        for (int i = 0; i < kNumAnimations; i++) {
             if (gAnimationKeys[i] != kAnimIDInvalid) {
                 key = gAnimationKeys[i];
                 break;
@@ -976,7 +938,7 @@ INCLUDE_ASM("ai/boardersequence", getProgress__16cBoarderSequence);
 float cBoarderSequence::getProgress()
 {
     float last = Animations[0]->Frames->Count - 1;
-    float frame = Frames[0]; // read before the test, as in retail; 90.2% without the name
+    float frame = Frames[0]; // read before the test; the match needs the name
     if (last == 0.0f) {
         last = 1.0f;
     }
@@ -1061,7 +1023,7 @@ void cBoarderSequence::updateFrames(float delta)
         float high = after < before ? before : after;
         for (int j = 0; j < 4; j++) {
             int value = Animations[i]->Frames->Marks[j];
-            if (value != 0xFFFF) {
+            if (value != tSequenceFrames::kNone) {
                 float mark = value;
                 if (mark < high) {
                     MarksPassed |= 1 << j;
@@ -1073,7 +1035,7 @@ void cBoarderSequence::updateFrames(float delta)
         }
         for (int j = 0; j < 4; j++) {
             int value = Animations[i]->Frames->SoundFrames[j];
-            if (value != 0xFFFF) {
+            if (value != tSequenceFrames::kNone) {
                 float mark = value;
                 if (mark < high) {
                     SoundsPassed |= 1 << j;
@@ -1114,7 +1076,7 @@ INCLUDE_ASM("ai/boardersequence", setFadeOutFrame__16cBoarderSequencei);
 void cBoarderSequence::setFadeOutFrame(int frames)
 {
     if (!frames) {
-        FadeOutFrame = 0xFFFFFFF;
+        FadeOutFrame = 0xFFFFFFF; // never
         FadeOutSpeed = -1.0f;
     } else {
         FadeOutFrame = Animations[0]->Frames->Count - 1 - frames;

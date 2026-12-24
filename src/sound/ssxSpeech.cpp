@@ -3019,7 +3019,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayJumpRemark__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::SayJumpRemark(cBoarder* rider, int which)
 {
-    if (rider->FinishTime < 0 && !(rider->AirPredictor.getUnknown44() < 3.0f) &&
+    if (rider->FinishTime < 0 && !(rider->AirPredictor.getTotalAirTime() < 3.0f) &&
         (rider->Driver == kDriver_Player || GetFocusRider(-1) == rider) && rider->FinishTime < 0 &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);

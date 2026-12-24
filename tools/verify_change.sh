@@ -2,7 +2,7 @@
 # Gate for a change: nothing that matched may stop matching, and the full build must stay byte-identical.
 #
 # usage: tools/verify_change.sh [base]      (repo root; base = the commit you started from, default HEAD)
-# JOBS=<n> sets how many compiles run at once (default 2: other worktrees build too)
+# JOBS=<n> sets how many compiles, and how many of the checks, run at once (default 2: other worktrees build too)
 #
 # 0. stops at once if a declaration differs from the definition of the same thing (tools/declarations.py: file, line and the
 #    header it belongs in), or if that tool misses one of the wrong declarations its self-test plants. Two seconds;
@@ -19,7 +19,7 @@
 #    must be retail's, slot by slot, but for the slots in doc/evidence/vtables_known.tsv, a list that can only shrink
 #    (tools/check_vtables.py), and a function with inline asm needs its row of evidence (tools/check_asm_rows.py). The rules
 #    that count the compiler's copies must reject every wrong pairing planted in these objects (tools/inline_copies.py
-#    --selftest, 20 seconds);
+#    --selftest);
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
 # Where EA's library units can't be built (no SN compiler, see tools/cc/README.md), it says so and checks the
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
@@ -74,20 +74,34 @@ LOST=0
 python3 tools/funcs_lost.py "$T/base.md" "$REPORT" "$T/base_symbols.txt" config/us/symbol_addrs.txt \
     > "$T/lost.txt" || LOST=1       # no pipe: it would hide a crash
 cat "$T/lost.txt"
+# The checks of step 3 only read the build, so JOBS of them run at once, the slowest first. Each has its own files for what it
+# prints and for its exit code, and all of them have ended before the first is shown. inline_copies.py comes behind them,
+# because it starts JOBS processes itself.
+CHECK='out=$0/$2 base=$1 tool=$3; shift 3; [ "$1" != --base ] || set -- --base "$base"
+    python3 "tools/$tool" "$@" > "$out.out" 2> "$out.err"; echo $? > "$out.code"'
+printf '%s\n' "addresses check_addresses.py" "data check_data.py" "vtables check_vtables.py --base" \
+    "jumptables check_jumptables.py" "callees check_callees.py" "asm_rows check_asm_rows.py" |
+    xargs -L 1 -P "${JOBS:-2}" sh -c "$CHECK" "$T" "$BASE"
+sh -c "$CHECK" "$T" "$BASE" copies inline_copies.py --selftest
+show() {        # without an exit code it never ended: that fails too
+    cat "$T/$1.out"
+    cat "$T/$1.err" >&2
+    [ "$(cat "$T/$1.code")" = 0 ]
+}
 CALLEES=0
-python3 tools/check_callees.py || CALLEES=1
+show callees || CALLEES=1
 TABLES=0
-python3 tools/check_jumptables.py || TABLES=1
+show jumptables || TABLES=1
 VALUES=0
-python3 tools/check_data.py || VALUES=1
+show data || VALUES=1
 ADDRESSES=0
-python3 tools/check_addresses.py || ADDRESSES=1
+show addresses || ADDRESSES=1
 VTABLES=0
-python3 tools/check_vtables.py --base "$BASE" || VTABLES=1
+show vtables || VTABLES=1
 ASMROWS=0
-python3 tools/check_asm_rows.py || ASMROWS=1
+show asm_rows || ASMROWS=1
 COPIES=0
-python3 tools/inline_copies.py --selftest || COPIES=1
+show copies || COPIES=1
 configure
 LINK=$(ninja -j"${JOBS:-2}" 2>&1 | tail -1); echo "$LINK"
 grep -qE '^(DROP|LOST-MATCH|LOST-COPY)' "$T/lost.txt" && STATUS=1

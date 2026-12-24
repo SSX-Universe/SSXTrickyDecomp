@@ -73,8 +73,10 @@ public:
 
 class cRaceHandler : public cAIStateHandler {
 public:
-    void func_00115100(cAI& ai);
-    void func_00115A80(cAI& ai);
+    // Both names are SSX 3's, where the functions belong to cAI: puts the riders into their places, and works out how far apart
+    // they are.
+    void UpdateRankingPlacement(cAI& ai);
+    void UpdateGroupAI(cAI& ai);
     virtual void OnGainState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 };
