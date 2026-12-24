@@ -142,10 +142,10 @@ public:
 
     // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse order.
     // Descriptive name: the name of a model by its index.
-    const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
-    int func_0017C3A0() { return Unknown64.NumEntries; }
-    int func_0017C380(int value) { return Unknown64.findId(value); }
-    int func_0017C360(int index) { return Unknown64.getId(index); }
+    const char* getModelName(int index) { return getModelEntryName(&ModelNames, index); }
+    int func_0017C3A0() { return ModelNames.NumEntries; }
+    int func_0017C380(int value) { return ModelNames.findId(value); }
+    int func_0017C360(int index) { return ModelNames.getId(index); }
     // Descriptive name: sets the front end.
     void setFE3D(cFE3D* value) { FE3D = value; }
     // Descriptive name: sets the race game.
@@ -198,7 +198,7 @@ public:
     /* 0x05C */ cFont* TitleFont; // the title font
     // Descriptive name: The font of the menus.
     /* 0x060 */ cFont* MenuFont; // the menu font
-    /* 0x064 */ cModelNameList Unknown64;
+    /* 0x064 */ cModelNameList ModelNames; // descriptive name
     /* 0x698 */ cUnknown23BB70 Unknown698;
     // Descriptive name: The graphics manager.
     /* 0x724 */ cGraphicsMan* GraphicsMan;

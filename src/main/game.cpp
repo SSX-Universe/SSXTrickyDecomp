@@ -134,7 +134,7 @@ void cGame::Init()
     SnowCache = new ("SnowCache", 0x80000000) cSurfPropCache;
     SnowCache->init();
     OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
-    CourseIndex = cAppMan::TheAppMan->Unknown64.findId(roster->Course);
+    CourseIndex = cAppMan::TheAppMan->ModelNames.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
     WorldConf = new ("WorldConf", 0x80000000) cWorldConf;
     WorldConf->initConfigs();
@@ -177,7 +177,7 @@ void cGame::Init()
     checkAllClasses();
     cAppMan::TheAppMan->LoadStep = 7;
     char name[0x40];
-    libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->Unknown64, CourseIndex));
+    libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->ModelNames, CourseIndex));
     for (int i = 0; name[i]; i++) {
         name[i] = upperCase(name[i]);
     }
