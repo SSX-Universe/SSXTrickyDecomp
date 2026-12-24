@@ -1,19 +1,26 @@
 #ifndef FE_FE3DWLIST_H
 #define FE_FE3DWLIST_H
 
-
 #include "fe/fe3dmenu.h"
 
+// Descriptive name: how a list shows its entries.
+enum tListStyle {
+    kListStyle_Plain = 1,  // all of them, like a menu
+    kListStyle_Single = 2, // only the selected one
+    kListStyle_Cursor = 3, // all of them, with a widget that moves to the selected one
+    kListStyle_Scroll = 4  // a few of them, which move past the selected one in the middle
+};
+
+// A menu that can show its entries in other ways (RTTI name). Size 0x1A4 or more.
 class cFE3DWList : public cFE3DMenu {
 public:
     cFE3DWList()
-        : cFE3DMenu(0, 0, 1, kAlignLeft, 0)
+        : cFE3DMenu(0, 0, kMenu_Vertical, kAlignLeft, 0)
     {
     }
-    // Retail's constructor; it takes the kind of list before the menu's three values.
-    cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int kind, int unknown150, int unknown154, int unknown158)
-        : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
-          ListKind(kind),
+    cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int style, int orientation, int alignment, int wrap)
+        : cFE3DMenu(state, parent, orientation, alignment, wrap),
+          ListKind(style),
           Unknown194(0),
           FirstShown(0),
           LastShown(0),
@@ -21,13 +28,13 @@ public:
     {
     }
     virtual ~cFE3DWList() { destroyListNode(); }
-    // Descriptive name: Returns the list's style.
+    // Descriptive name: Returns the list's style, a tListStyle.
     int getStyle() { return ListKind; }
-    // Descriptive name: Stores the list's style.
-    void setStyle(int value)
+    // Descriptive name: Stores the list's style, a tListStyle.
+    void setStyle(int style)
     {
-        ListKind = value;
-        FlipInput = value == 4;
+        ListKind = style;
+        FlipInput = style == kListStyle_Scroll;
     }
     virtual void render(int value);
     virtual void renderText();
@@ -45,7 +52,8 @@ public:
     virtual void selectPrevious();
     // Descriptive name: sets how many entries are shown.
     void setNumShown(int value) { NumShown = value; }
-    virtual void unknownSlot44(); // func_002B51D8: builds the two arrow icons
+    // Makes it a list that shows a single entry between two arrows.
+    virtual void unknownSlot44();
     // Descriptive name: moves the list, or its cursor, to a new selection.
     void moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction);
     // Descriptive name: returns how far the cursor is from the middle of the selected entry.
@@ -106,24 +114,24 @@ public:
             }
             Selected = widget;
         }
-        if (ListKind == 2) {
+        if (ListKind == kListStyle_Single) {
             moveToSelection(static_cast<cFE3DWidget*>(entries.first()), Selected, 1);
-        } else if (ListKind != 1 && Selected != previous) {
+        } else if (ListKind != kListStyle_Plain && Selected != previous) {
             moveToSelection(previous, Selected, 1);
         }
     }
     // Descriptive name: Whether this is a list; only cFE3DWList returns 1.
     virtual int isList() { return 1; }
 
-    // Descriptive name: The kind of list, 1 to 4.
-    /* 0x190 */ int ListKind; // the kind of list, 1 to 4
-    /* 0x194 */ cFE3DWidget* Unknown194;
+    // Descriptive name: The list's style, a tListStyle.
+    /* 0x190 */ int ListKind;
+    /* 0x194 */ cFE3DWidget* Unknown194; // the cursor, or 0
     // Descriptive name: The first entry shown.
-    /* 0x198 */ cListNode* FirstShown; // the first entry shown
+    /* 0x198 */ cListNode* FirstShown;
     // Descriptive name: The last entry shown.
-    /* 0x19C */ cListNode* LastShown; // the last entry shown
+    /* 0x19C */ cListNode* LastShown;
     // Descriptive name: How many entries are shown.
-    /* 0x1A0 */ int NumShown; // how many entries are shown
+    /* 0x1A0 */ int NumShown;
 };
 
 #endif /* FE_FE3DWLIST_H */
