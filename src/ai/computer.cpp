@@ -59,7 +59,7 @@ void cComputer::Init()
     initSkill();
     mTargetID = -1;
     mAccuracy = BaseAccuracy;
-    CurrentHandler = D_0031D318[1];
+    CurrentHandler = mCruiseLogic[1];
     HandlerIndex = 1;
 }
 #endif
