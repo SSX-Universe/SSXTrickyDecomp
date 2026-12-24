@@ -1,33 +1,40 @@
 #ifndef LIBMC_H
 #define LIBMC_H
 
-// Sony's memory card library (libmc, C). Only what decompiled code calls is declared, under the executable's
-// symbol names; the SDK code itself stays asm. Argument lists are from the callers, not from the SDK headers.
-
+// Declares what the game uses of Sony's memory card library, whose code stays asm. The executable has no names for these
+// functions: the library's own ones were given to them by their arguments and by what cPS2MemCard does with the results.
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// Used like sceMcOpen(port, slot, name, mode).
-int func_002F1428(int port, int slot, const char* name, int mode);
-// Used like sceMcMkdir(port, slot, name).
-int func_002F1560(int port, int slot, const char* name);
-// Used like sceMcClose(file).
-int func_002F1598(int file);
-// Used like sceMcRead(file, buffer, size).
-int func_002F17B8(int file, void* buffer, int size);
-// Used like sceMcWrite(file, buffer, size).
-int func_002F18D8(int file, const void* buffer, int size);
-// Used like sceMcSync(mode, &cmd, &result).
-int func_002F1AC8(int mode, int* cmd, int* result);
-// Used like sceMcGetInfo(port, slot, &type, &free, &format).
-int func_002F1C00(int port, int slot, int* type, int* free, int* format);
-// Used like sceMcGetDir(port, slot, name, mode, maxEntries, table).
-int func_002F1D88(int port, int slot, const char* name, unsigned int mode, int maxEntries, void* table);
-// Used like sceMcFormat(port, slot).
-int func_002F20B8(int port, int slot);
-// Used like sceMcDelete(port, slot, name).
-int func_002F2180(int port, int slot, const char* name);
+// How sceMcOpen opens a file.
+enum {
+    SCE_RDONLY = 0x1,
+    SCE_RDWR = 0x3,
+    SCE_CREAT = 0x200,
+};
+// What sceMcSync gives as the result of a call, if it failed.
+enum {
+    sceMcResChangedCard = -1,
+    sceMcResNoFormat = -2,
+    sceMcResNoEntry = -4,
+};
+// The kind of card from sceMcGetInfo.
+enum {
+    sceMcTypePS2 = 2,
+};
+
+// Each of these only starts something; sceMcSync tells when it is done.
+int sceMcOpen(int port, int slot, const char* name, int mode);
+int sceMcClose(int file);
+int sceMcRead(int file, void* buffer, int size);
+int sceMcWrite(int file, const void* buffer, int size);
+int sceMcMkdir(int port, int slot, const char* name);
+int sceMcDelete(int port, int slot, const char* name);
+int sceMcFormat(int port, int slot);
+int sceMcGetDir(int port, int slot, const char* name, unsigned int mode, int maxEntries, void* table);
+int sceMcGetInfo(int port, int slot, int* type, int* free, int* format);
+int sceMcSync(int wait, int* function, int* result); // wait 0: until it is done
 
 #ifdef __cplusplus
 }

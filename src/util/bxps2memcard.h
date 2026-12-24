@@ -3,41 +3,107 @@
 
 #include "main/memcard.h"
 
-// cPS2MemCard's libmc results (the SSX 3 decomp's descriptive names; no source names).
-// Descriptive name: SSX 3 (descriptive): gMcInfoType at 0x004A3938.
-extern int gMcInfoType; // gMcInfoType: the card type from the last sceMcGetInfo
-// Descriptive name: SSX 3 (descriptive): gMcInfoFree at 0x004A393C.
-extern int gMcInfoFree; // gMcInfoFree: its free space
-// Descriptive name: SSX 3 (descriptive): gLastMcSyncResult at 0x004A3940.
-extern int gLastMcSyncResult; // gLastMcSyncResult: the result of the last libmc call
-// Descriptive name: SSX 3 (descriptive): gMcInfoFormat at 0x004A3944.
-extern int gMcInfoFormat; // gMcInfoFormat: its format flag
+// Descriptive names, as SSX 3 has them: what the memory card library last answered.
+extern int gMcInfoType; // the kind of card
+extern int gMcInfoFree; // its free space
+extern int gLastMcSyncResult;
+extern int gMcInfoFormat; // whether it is formatted
 
-// A device's slot in cPS2MemCard. Size 0x14; no source name (the SSX 3 decomp's field names).
+// Descriptive name: the results of our own, beside the library's (cPS2MemCard::GetResult).
+enum {
+    kMCResult_CardError = -10, // the library's own errors of the card's hardware all become this one
+    kMCResult_ShortRead = -10001, // less was read than asked for
+    kMCResult_WrongCard = -10002, // not a PS2 memory card
+};
+
+// Descriptive name: what cPS2MemCard is doing. SetState starts it, Update waits for its end and goes on.
+enum tMemCardState {
+    kMC_Idle = 0, // nothing to do
+    kMC_Error = 1, // a call failed: closes the file
+    kMC_CloseAfterError = 2,
+    kMC_CheckDevice = 3,
+    kMC_CheckDeviceWait = 4,
+    kMC_GetDir = 5, // lists the saves on the card, 6 to 16
+    kMC_GetDirWait = 6,
+    kMC_FirstFile = 7, // looks at each save: is it whole?
+    kMC_OpenIconSys = 8,
+    kMC_CloseIconSys = 9,
+    kMC_ReadIconSys = 10,
+    kMC_FindSaveFile = 11,
+    kMC_FindListIcon = 12,
+    kMC_FindCopyIcon = 13,
+    kMC_FindDeleteIcon = 14,
+    kMC_CloseBadIconSys = 15,
+    kMC_NextFile = 16,
+    kMC_Format = 17, // formats the card
+    kMC_FormatWait = 18,
+    kMC_Delete = 19, // deletes a save, 54 to 59
+    kMC_Create = 20, // makes a save's folder and its icon, 36 to 43
+    kMC_Write = 21, // writes a save, 22 to 25 and 52
+    kMC_WriteOpen = 22,
+    kMC_WriteData = 23,
+    kMC_WriteClose = 24,
+    kMC_WriteDone = 25,
+    kMC_Read = 27, // reads a save, 28 to 31 and 53
+    kMC_ReadOpen = 28,
+    kMC_ReadData = 29,
+    kMC_ReadClose = 30,
+    kMC_ReadDone = 31,
+    kMC_Lookup = 34, // looks for a save
+    kMC_LookupWait = 35,
+    kMC_CreateDir = 36,
+    kMC_CreateIconSys = 37,
+    kMC_WriteIconSys = 38,
+    kMC_CloseNewIconSys = 39,
+    kMC_LoadListIcon = 40,
+    kMC_CreateListIcon = 41,
+    kMC_WriteListIcon = 42,
+    kMC_CloseListIcon = 43,
+    kMC_LoadCopyIcon = 44, // 44 to 51: for icons of their own, not used
+    kMC_CreateCopyIcon = 45,
+    kMC_WriteCopyIcon = 46,
+    kMC_CloseCopyIcon = 47,
+    kMC_LoadDeleteIcon = 48,
+    kMC_CreateDeleteIcon = 49,
+    kMC_WriteDeleteIcon = 50,
+    kMC_CloseDeleteIcon = 51,
+    kMC_WriteWaiting = 52, // open, for more data or the end
+    kMC_ReadWaiting = 53, // the same for reading
+    kMC_DeleteSaveFile = 54,
+    kMC_DeleteListIcon = 55,
+    kMC_DeleteCopyIcon = 56,
+    kMC_DeleteDeleteIcon = 57,
+    kMC_DeleteIconSys = 58,
+    kMC_DeleteDir = 59,
+};
+
+// A slot for a card (SSX 3's member names).
 struct tMemCardDevice {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Type; // the kind of card (descriptive)
     /* 0x04 */ int FreeSpace;
-    /* 0x08 */ int Result; // the last libmc result for the device
+    /* 0x08 */ int Result; // what the library last answered for it
     /* 0x0C */ int Formatted;
     /* 0x10 */ int Changed;
 };
 
-// A save file's entry in cPS2MemCard. Size 0x70 (0x78 in SSX 3, which keeps a date); no source name.
+// A save on the card (SSX 3's member names).
 struct tMemCardFile {
-    /* 0x00 */ bool Broken;
-    /* 0x04 */ bool Unknown04; // also counts as broken
-    /* 0x08 */ bool Disabled;
+    /* 0x00 */ bool Broken; // the save itself can't be read or has the wrong size
+    /* 0x04 */ bool Bad; // the same for its icon or icon.sys (descriptive)
+    /* 0x08 */ bool Disabled; // an empty place that there is no room for
     /* 0x0C */ char Name[0x40];
     /* 0x4C */ char Title[0x24];
 };
 
-// A libmc directory entry, filled by sceMcGetDir. Size 0x40.
+// An entry of a card's directory, as sceMcGetDir fills it in.
 struct tMemCardDirEntry {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Size;
+    /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ char Name[0x20];
 };
 
-// The PS2 memory card device. Only the members used by decompiled code are declared.
+// The PS2 memory card.
 class cPS2MemCard : public cMemCard {
 public:
     cPS2MemCard();
@@ -104,7 +170,7 @@ public:
     virtual bool DidErrorOccur();
     virtual void RequestDeleteSlot(int slot);
 
-    // Descriptive names (the SSX 3 decomp's) for what the card state machine starts.
+    // Descriptive names, as SSX 3 has them.
     void StartGetSaveDir();
     void DisableFullSlots();
     void StartDeleteLookup();
@@ -127,7 +193,7 @@ public:
     void GetStatus(int device, unsigned short* text);
     void GetFileSlotName(int slot, char* name);
 
-    /* 0x04 */ int State;
+    /* 0x04 */ int State; // tMemCardState
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int TitleLineFeed;
     /* 0x10 */ int Device; // the current device
@@ -155,15 +221,13 @@ public:
     /* 0x174 */ tMemCardDevice Devices[2];
     /* 0x19C */ tMemCardFile Files[4];
     /* 0x35C */ char Unknown35C[0x24];
-    /* 0x380 */ char Unknown380[0x10]; // a libmc directory entry, filled by sceMcGetDir
-    /* 0x390 */ int FileSize;
-    /* 0x394 */ char Unknown394[0x2C];
+    /* 0x380 */ tMemCardDirEntry SaveEntry; // the file that was last looked for (descriptive)
     /* 0x3C0 */ tMemCardDirEntry DirEntries[4];
     /* 0x4C0 */ char mSourceIconPath[0x20];
     /* 0x4E0 */ char Unknown4E0[0x20];
 };
 
-// String conversions (SSX 3's util/bxmemcard; the first argument is unused).
+// Turn a text into Shift-JIS and back (util/bxmemcard). Nothing uses the first argument.
 void AsciiToShiftJIS(void*, unsigned short* dest, const char* src);
 void ShiftJISToAscii(void*, char* dest, const short* src);
 

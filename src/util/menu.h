@@ -13,7 +13,7 @@ class cMenuSys;
 class cFont;
 struct tCFMEnumTag;
 
-// Result of cMenuItem::input and cMenu::input.
+// What a menu does after its input (SSX 3's names).
 enum tMIR {
     MIR_Null = 0,
     MIR_PopMenu = 1,
@@ -22,8 +22,7 @@ enum tMIR {
     MIR_PrevItem = 4,
 };
 
-// The key a menu acts on (type and enumerator names from SSX 3, matched by what each key does; the values are Tricky's, PC
-// key codes). Other codes occur too.
+// The key a menu acts on (SSX 3's names). The values are those of ePadKey, which has more of them.
 enum tMenuKeys {
     kMenuKeyNull = 0,
     kMenuKeyBack = 8, // backspace: pops the menu
@@ -35,6 +34,12 @@ enum tMenuKeys {
     kMenuKeyDown = 0x5000,
 };
 
+// Descriptive name: the bits of cMenuItem::Flags.
+enum {
+    kMenuItemActive = 1, // shown
+    kMenuItemLocked = 8, // takes no input
+};
+
 // Where the focus came from when an item gains it.
 enum tMIGainFocus {
     MIGF_FromAbove = 0,
@@ -44,9 +49,7 @@ enum tMIGainFocus {
 
 // The classes are in retail's order: util/menu writes their inline members in the reverse of it.
 
-// One line of a menu. The vtable pointer sits after the members (GCC 2.x layout). Only what decompiled code
-// uses is declared; the virtual order follows the retail calls (canHaveFocus +0x18, gainFocus +0x30, loseFocus
-// +0x38) and the SSX 3 decomp's cMenuItem.
+// One line of a menu (SSX 3's names).
 class cMenuItem {
 public:
     cMenuItem(int id);
@@ -58,18 +61,16 @@ public:
     virtual void gainFocus(tMIGainFocus whence);
     virtual void loseFocus();
 
-    // The items draw their caption and values with these (names from the SSX 3 decomp's cMenuItem).
+    // The items measure and draw their caption and values with these.
     tRect textPreRender(const char* left, const char* center, const char* right);
     void textRender(tRect rect, const char* left, const char* center, const char* right);
     void textRender(tRect rect, const char* left, const char* center, const char* right, tRGB boxColour,
                     tRGB textColour);
 
-    // Flags bit 0: active, bit 3: locked (input is ignored).
     int isActive();
     void activate(int active);
     int isLocked();
     void lock(int locked);
-    // Names from the SSX 3 decomp's cMenuItem.
     cFont* getFont(); // inline, behind cMenuSys
     void setID(int id) { ID = id; }
     int getID() { return ID; }
@@ -85,12 +86,10 @@ public:
     /* 0x0C */ // vtable pointer
 };
 
-// A menu: a list of items with one focused. Only what decompiled code uses is declared.
+// A menu: a list of items with one focused (SSX 3's names).
 class cMenu {
 public:
     cMenu();
-    // Virtual slots in the order of the retail vtable (doc/evidence/vtables_ntsc.tsv); the layout follows the
-    // SSX 3 decomp's cMenu, whose first seven virtuals are the same.
     virtual ~cMenu();
     virtual tMIR input();
     virtual tMIR onCommand(cMenuItem* item, int command);
@@ -99,10 +98,10 @@ public:
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
 
-    void addItem(cMenuItem* p, int pos);
+    void addItem(cMenuItem* p, int pos); // pos -1: at the end
     void remItem(int index);
     void remAllItems();
-    void setFocus(int item);
+    void setFocus(int item); // -1: the last
     void checkFocus();
     int getFocus();
     cMenuItem* getFocusItem();
@@ -110,13 +109,12 @@ public:
     cMenuSys* getMenuSys() { return MenuSys; }
     void nextFocus();
     void prevFocus();
-    // Names from the SSX 3 decomp's cMenu.
     void preRender();
     void postRender();
     void renderUpArrow(const tRect& rect);
     void renderDownArrow(const tRect& rect);
 
-    /* 0x000 */ int Unknown000; // the graphics manager's draw layer, kept while the menu draws
+    /* 0x000 */ int SavedDrawLayer; // the layer to go back to after drawing (descriptive)
     /* 0x004 */ cMenuSys* MenuSys;
     /* 0x008 */ int NumItems;
     /* 0x00C */ int FocusItem;
@@ -150,7 +148,7 @@ public:
     /* 0x00 */ int MenuDepth;
     /* 0x04 */ cMenu* MenuStack[10];
     /* 0x2C */ int ActivePad;
-    /* 0x30 */ tMenuKeys Key; // SSX 3's type
+    /* 0x30 */ tMenuKeys Key;
     /* 0x34 */ int Active;
     /* 0x38 */ cFont* Font; // descriptive name
 };
@@ -296,8 +294,7 @@ public:
     /* 0x2C */ int* Mirror;  // a second int that follows the value
 };
 
-// Edits a float between Min and Max; the shown value is Value * ValueScale + ValueOffset. The members after
-// ValueOffset are only known from the constructor and the input code, which is not decompiled.
+// Edits a float between Min and Max; the shown value is Value * ValueScale + ValueOffset.
 class cFloatMenuItem : public cMenuItem {
 public:
     cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap);
@@ -345,8 +342,7 @@ public:
     /* 0x30 */ float* Mirror;     // a second float that follows the value
 };
 
-// A line that edits a text buffer. Only the constructors and init are decompiled; input, preRender and render are
-// still asm.
+// A line that edits a text.
 class cStringMenuItem : public cMenuItem {
 public:
     cStringMenuItem(int id);
@@ -359,7 +355,7 @@ public:
     /* 0x10 */ const char* Caption;
     /* 0x14 */ char* Text;
     /* 0x18 */ int Size;
-    /* 0x1C */ int Unknown1C;
+    /* 0x1C */ int Cursor; // the character being edited (descriptive)
 };
 
 // Edits one channel of a tRGB colour.
@@ -387,8 +383,7 @@ public:
     /* 0x118 */ cExpandMenuItem* Item;
 };
 
-// An item that opens in place into a list of child items. Adds two virtuals after cMenuItem's: onCommand
-// (vtable +0x40) and onChange (+0x48).
+// An item that opens in place into a list of child items.
 class cExpandMenuItem : public cMenuItem {
 public:
     cExpandMenuItem();
@@ -435,7 +430,7 @@ public:
     /* 0x554 */ cColorMenuItem Green;
     /* 0x574 */ cColorMenuItem Blue;
     /* 0x594 */ cRGBTitleMenuItem Title;
-    /* 0x5AC */ tRGB* Unknown5AC;  // a second colour that input() keeps equal to Color
+    /* 0x5AC */ tRGB* Mirror; // a second colour that follows the value (descriptive)
 };
 
 // The error message box: the message, a gap and an "ok" item.
@@ -449,8 +444,7 @@ public:
     /* 0x144 */ cPopMenuItem Ok;
 };
 
-// Descriptive name: The menu system that the debug menu runs in.
-extern cMenuSys gMenuSystem; // the menu system
-
+// Descriptive name: the menu system that the debug menu runs in.
+extern cMenuSys gMenuSystem;
 
 #endif /* UTIL_MENU_H */
