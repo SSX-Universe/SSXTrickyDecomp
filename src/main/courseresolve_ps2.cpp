@@ -1,8 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-#include "object/objunknown346488.h"
-#include "main/courseresolve_ps2.h"
+#include "util/courseresolve.h"
 #endif
 #include "render/dmautil.h"
 

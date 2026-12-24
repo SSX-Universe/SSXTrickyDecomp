@@ -135,7 +135,6 @@ void cVideoStream::recreateStream()
 
 INCLUDE_ASM("video/videostreamman", Update__12cVideoStream);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 void cVideoStream::Update()
 {
     if (!FileOpen || Ended) {
@@ -148,6 +147,9 @@ void cVideoStream::Update()
     unsigned char* chunk = STREAM_get(Stream);
     if (chunk) {
         LastFrameTick = UpdateTicks;
+        // Nothing reads it: retail copies the chunk's first word to the stack.
+        int header[2];
+        header[0] = *reinterpret_cast<int*>(chunk);
         DecompressStreamChunk(chunk + 8);
         STREAM_release(Stream, chunk);
     }

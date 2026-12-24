@@ -1764,7 +1764,7 @@ void cPauseMenuOverlay::updateOverlay()
                 gGameData.Unknown3704 = true;
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
-                gGameData.Unknown3260 = 2;
+                gGameData.Unknown3260 = tUnknown3260_2;
                 cAppMan::TheAppMan->Game->Unknown54 = 1;
             }
             Unknown430 = 0;
@@ -1799,7 +1799,7 @@ void cPauseMenuOverlay::updateOverlay()
             gGameData.Unknown3704 = true;
             gGameData.applyOptions();
             gGameData.clearAllNew();
-            gGameData.Unknown3260 = 2;
+            gGameData.Unknown3260 = tUnknown3260_2;
             cAppMan::TheAppMan->Game->Unknown54 = 1;
         } else {
             for (int i = 0; i < 4; i++) {
@@ -3622,7 +3622,7 @@ void cRaceResultsOverlay::updateOverlay()
             if (isManagerSaved()) {
                 gGameData.applyOptions();
                 gGameData.clearAllNew();
-                gGameData.Unknown3260 = 2;
+                gGameData.Unknown3260 = tUnknown3260_2;
                 cAppMan::TheAppMan->Game->Unknown54 = 1;
             } else {
                 Unknown430 = 0;
@@ -3652,7 +3652,7 @@ void cRaceResultsOverlay::updateOverlay()
         }
         gGameData.applyOptions();
         gGameData.clearAllNew();
-        gGameData.Unknown3260 = 2;
+        gGameData.Unknown3260 = tUnknown3260_2;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
     } else {
         int buttons = getPressed(-1);
@@ -5523,7 +5523,7 @@ void cPointDistributionOverlay::updateOverlay()
             gGameData.getRank(gGameData.getSlotId(0));
             tRiderRecord* rider = &gRiderRecords[gGameData.getRiderId(gGameData.getSlotId(0))];
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = 0x30;
+            gGameData.Unknown3260 = static_cast<tUnknown3260>(tUnknown3260_10 | tUnknown3260_20);
             cAppMan::TheAppMan->Game->Unknown54 = 1;
             char path[64];
             sprintf(path, "data/video/rr_%s.mpc", rider->Prefix);
@@ -5822,7 +5822,7 @@ void cSelectNextVenueOverlay::updateOverlay()
             }
         } else if ((buttons & 0x800) && SelectedLine < NumLines - 2 && VenueEnabled[SelectedLine]) {
             gGameData.Unknown3814 = Venues[SelectedLine];
-            gGameData.Unknown3260 = 4;
+            gGameData.Unknown3260 = tUnknown3260_4;
             gGameData.resetRivalRace();
             cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0x10, -1);
             cAppMan::TheAppMan->Game->Unknown54 = 1;
@@ -5840,7 +5840,7 @@ void cSelectNextVenueOverlay::updateOverlay()
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0x10, -1);
         gGameData.applyOptions();
         cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-        gGameData.Unknown3260 = 2;
+        gGameData.Unknown3260 = tUnknown3260_2;
     }
 }
 #endif
@@ -6089,11 +6089,11 @@ void cSelectNextEventOverlay::updateOverlay()
         if (SelectedLine == 3) {
             gGameData.applyOptions();
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = 0x10;
+            gGameData.Unknown3260 = tUnknown3260_10;
         } else if (SelectedLine == 4) {
             gGameData.applyOptions();
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
-            gGameData.Unknown3260 = 2;
+            gGameData.Unknown3260 = tUnknown3260_2;
         } else {
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(0x10, -1);
         }

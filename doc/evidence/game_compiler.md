@@ -51,11 +51,30 @@ one that leaned the other way (3 of 12 sites). Its source has improved since, an
 code for it.
 
 991111b has the 32 VU0 registers built in, which shifts its internal register numbers by 32 and changes the order of its GCSE
-hash tables. That this causes the 14 differences is inferred. A Windows-style `qsort` and 53-bit floating point, tried in the
+hash tables. Measured on 2026-12-24, see below. A Windows-style `qsort` and 53-bit floating point, tried in the
 native build, changed nothing. The VU0 support itself doesn't show in retail: the common VU0 code there repeats fixed
 sequences with fixed registers, which looks like inline asm.
 
 This supports a compiler that gives the same output as 991111b. SN shipped that one for Windows.
+
+### The register numbers, measured
+
+- `qsort` and Wine are not the cause: 991111b's `cc1plus.exe` imports from `KERNEL32.dll` only, so its C library is linked in.
+- The first pseudo register is 85 in the native 991111 and 117 in 991111b. A test copy of the native 991111 was patched so that
+  every function starts with 32 unused pseudo registers (`gen_reg_rtx` called 32 times after `init_function_start`). On 8 of 9 test
+  functions it gives as many different words as 991111b, among them the five that match with 991111b but not with the native
+  build. The exception is `getSegmentValue__10tAnimTrackPCUcf` (5 words off with 991111b, 15 with both native ones), so the two
+  builds differ in at least one more thing.
+- The same patch with every even number from 0 to 130, and with 29 to 35, was run on four functions that only match with 991111b:
+  `_$_15cBoarderHandler`, `averageStats__14cUnknown169E38PUcPCUc`, `Update__12cPS2GridMeshP8t3Vector` and
+  `LoadBoardPrograms__8cBXAudio`. Only 31 and 32 keep all four.
+- No number fixes more than one of five partials that hang on hash order. `onCreateScreen__21cFE3DStateCustomBoard` matches with
+  0 to 12, which includes the native build, and is 8 words off from 14 on. As those numbers lose at least two of the four
+  matches, this is most likely a coincidence. `onCreateScreen__20cFE3DStateDVDContent`,
+  `drawTrickMenu__FP10cLessonManP14cScreenOverlay` and `func_002C2088` don't change at all, `Init__5cFE3D` only between 27 and 31.
+- Of the 121 functions in `doc/problematic_functions.md`, three have another number of different words with the native 991111:
+  `onCreateScreen__21cFE3DStateCustomBoard`, `getSegmentValue__10tAnimTrackPCUcf` and `FlipDisplayBuffers__15cPS2GraphicsManbb`
+  (183 with 991111b, 181 with the native one).
 
 ## The preprocessor and the assembler
 

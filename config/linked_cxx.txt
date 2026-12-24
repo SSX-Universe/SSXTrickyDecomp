@@ -264,6 +264,12 @@ ui/uidef
 fe/fe3dwidget
 fe/fe3dwidgets
 main/loadmodules
+util/surfprop
+render/vu0patch
+intersect/worldconf
+intersect/worldboarder
+main/courseresolve_ps2
+object/spline3d
 fe/fe3dmenu
 fe/fe3dscenelist
 sound/controller

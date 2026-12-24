@@ -69,9 +69,9 @@ public:
     virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
                           float* param) const;
     // The last slot: cWorldIntersectType has no virtual destructor.
-    virtual ~cWorldBoarder();
-    void func_00257C80(int value);
-    void func_00257C88(const t4Vector& vector);
+    virtual ~cWorldBoarder() {}
+    // Descriptive names. boardercollide's and wipeoutmotion's calls are expanded in line in retail; this class's file has
+    // the out-of-line copies (0x257C80, 0x257C88), which nothing calls.
     void setUnknown2E0(const t4Vector& vector)
     {
         Unknown2D0 = 1;

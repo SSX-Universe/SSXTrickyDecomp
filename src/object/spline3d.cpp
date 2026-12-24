@@ -188,3 +188,5 @@ int tAIUnknownRef80::isVisible() const
 #endif
 
 INCLUDE_ASM("object/spline3d", _GLOBAL_$I$getPos__C15tAIUnknownRef80fP6t4vectT2);
+
+INCLUDE_RODATA("object/spline3d", D_003A5CE0);

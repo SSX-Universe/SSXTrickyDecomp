@@ -3421,7 +3421,6 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 
 INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripPc);
 #ifdef SKIP_ASM
-// 91.89%, see doc/problematic_functions.md
 // A VIF UNPACK code: VU address, element count, FLG bit (address relative to TOPS) and the command byte, as the
 // high word (SSX 3's).
 static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)
@@ -3438,6 +3437,8 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     MEM_fill(mem, 0, BufferQwc << 4);
     unsigned long* p = reinterpret_cast<unsigned long*>(mem);
     int strip = 0;
+    // The packet's quadwords. Nothing reads them: of each sum retail still works out `size & 15`.
+    int qwc = 0;
     unsigned long nreg = 3;
     unsigned long prim = 0x5C;
     unsigned long regs = 0x412;
@@ -3461,6 +3462,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         }
         int lengthQwords = (Chunks[i].NumStrips * 2) / 16;
         unsigned long* uvCode = p + ((Chunks[i].NumStrips * 2) & 15 ? lengthQwords + 1 : lengthQwords) * 2;
+        qwc += (Chunks[i].NumStrips * 2) & 15 ? (Chunks[i].NumStrips * 2) / 16 + 1 : (Chunks[i].NumStrips * 2) / 16;
         int colourBase = base + 1;
         int vertBase = base + 2;
         int offset = Chunks[i].NumStrips + 2;
@@ -3477,6 +3479,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         short* uvs = reinterpret_cast<short*>(p);
         int uvQwords = (Chunks[i].NumVertices * 4) / 16;
         unsigned long* colourCode = p + ((Chunks[i].NumVertices * 4) & 15 ? uvQwords + 1 : uvQwords) * 2;
+        qwc += (Chunks[i].NumVertices * 4) & 15 ? (Chunks[i].NumVertices * 4) / 16 + 1 : (Chunks[i].NumVertices * 4) / 16;
         colourCode[0] = 0x3000000005000000;
         colourCode[1] = 0;
         colourCode[2] = 0x0000800000000000;
@@ -3488,12 +3491,14 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         short* colours = reinterpret_cast<short*>(p);
         int colourQwords = (Chunks[i].NumVertices * 6) / 16;
         unsigned long* vertCode = p + ((Chunks[i].NumVertices * 6) & 15 ? colourQwords + 1 : colourQwords) * 2;
+        qwc += (Chunks[i].NumVertices * 6) & 15 ? (Chunks[i].NumVertices * 6) / 16 + 1 : (Chunks[i].NumVertices * 6) / 16;
         vertCode[0] = 0x0100010300000000;
         vertCode[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Chunks[i].NumVertices, 1, 0x79000000)) << 32;
         p = vertCode + 2;
         short* verts = reinterpret_cast<short*>(p);
         int vertQwords = (Chunks[i].NumVertices * 6) / 16;
         unsigned long* callCode = p + ((Chunks[i].NumVertices * 6) & 15 ? vertQwords + 1 : vertQwords) * 2;
+        qwc += (Chunks[i].NumVertices * 6) & 15 ? (Chunks[i].NumVertices * 6) / 16 + 1 : (Chunks[i].NumVertices * 6) / 16;
         if (i == 0) {
             callCode[0] = 0;
             callCode[1] = static_cast<unsigned long>(first | 0x14000000) << 32;

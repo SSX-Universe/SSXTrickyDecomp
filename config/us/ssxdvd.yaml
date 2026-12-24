@@ -286,9 +286,11 @@ segments:
       - [0x152ba0, cpp, intersect/aifwddiff]
       - [0x1531e8, cpp, main/courseresolve_common]  # descriptive
       - [0x1565a8, cpp, main/courseresolve_ps2]  # descriptive
-      - [0x157188, cpp, render/vu0patch]  # descriptive
+      - [0x157188, cpp, util/surfprop]
+      - [0x1585b8, cpp, render/vu0patch]
       - [0x158810, cpp, intersect/worldboarder]  # descriptive
-      - [0x158dc0, cpp, intersect/intersect]  # descriptive
+      - [0x158dc0, cpp, intersect/worldconf]  # descriptive
+      - [0x15a030, cpp, intersect/intersect]
       - [0x15d7c8, cpp, intersect/worldinttypes]
       - [0x15e7f0, cpp, intersect/worldline]
       - [0x15fc60, cpp, world/coursedata]  # descriptive
@@ -826,11 +828,15 @@ segments:
       - [0x2a5a30, .rodata, render/dmautil]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b20, .rodata, main/loadmodules]
-      - [0x2a6ce0, rodata]  # type names (and one "CircFIFOBuff") of five files whose code isn't assigned yet; each repeats names of the one before
+      - [0x2a6ce0, .rodata, object/spline3d]
+      - [0x2a6d60, rodata]  # the type names of three files that have no code of their own (0x3A5D60, 0x3A5E38, 0x3A6498)
       - [0x2a74e8, .rodata, intersect/aifwddiff]
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]
+      - [0x2a8788, .rodata, util/surfprop]
+      - [0x2a8798, .rodata, render/vu0patch]
       - [0x2a87d8, .rodata, intersect/worldboarder]
+      - [0x2a88c8, .rodata, intersect/worldconf]
       - [0x2a88d8, .rodata, intersect/intersect]
       - [0x2a89f8, .rodata, intersect/worldinttypes]
       - [0x2a8aa8, .rodata, intersect/worldline]
