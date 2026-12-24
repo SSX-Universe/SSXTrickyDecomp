@@ -14,53 +14,53 @@ struct t3Matrix {
     // The nine elements column by column (SSX 3's constructor).
     t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
     {
-        M[0][0] = m00;
-        M[1][0] = m10;
-        M[2][0] = m20;
-        M[0][1] = m01;
-        M[1][1] = m11;
-        M[2][1] = m21;
-        M[0][2] = m02;
-        M[1][2] = m12;
-        M[2][2] = m22;
+        Matrix.M[0][0] = m00;
+        Matrix.M[1][0] = m10;
+        Matrix.M[2][0] = m20;
+        Matrix.M[0][1] = m01;
+        Matrix.M[1][1] = m11;
+        Matrix.M[2][1] = m21;
+        Matrix.M[0][2] = m02;
+        Matrix.M[1][2] = m12;
+        Matrix.M[2][2] = m22;
     }
     // The product in the order (a * b) * v = b * (a * v).
     t3Matrix operator*(const t3Matrix& o) const
     {
         t3Matrix r;
-        r.M[0][0] = M[0][0] * o.M[0][0] + M[1][0] * o.M[0][1] + M[2][0] * o.M[0][2];
-        r.M[1][0] = M[0][0] * o.M[1][0] + M[1][0] * o.M[1][1] + M[2][0] * o.M[1][2];
-        r.M[2][0] = M[0][0] * o.M[2][0] + M[1][0] * o.M[2][1] + M[2][0] * o.M[2][2];
-        r.M[0][1] = M[0][1] * o.M[0][0] + M[1][1] * o.M[0][1] + M[2][1] * o.M[0][2];
-        r.M[1][1] = M[0][1] * o.M[1][0] + M[1][1] * o.M[1][1] + M[2][1] * o.M[1][2];
-        r.M[2][1] = M[0][1] * o.M[2][0] + M[1][1] * o.M[2][1] + M[2][1] * o.M[2][2];
-        r.M[0][2] = M[0][2] * o.M[0][0] + M[1][2] * o.M[0][1] + M[2][2] * o.M[0][2];
-        r.M[1][2] = M[0][2] * o.M[1][0] + M[1][2] * o.M[1][1] + M[2][2] * o.M[1][2];
-        r.M[2][2] = M[0][2] * o.M[2][0] + M[1][2] * o.M[2][1] + M[2][2] * o.M[2][2];
+        r.Matrix.M[0][0] = Matrix.M[0][0] * o.Matrix.M[0][0] + Matrix.M[1][0] * o.Matrix.M[0][1] + Matrix.M[2][0] * o.Matrix.M[0][2];
+        r.Matrix.M[1][0] = Matrix.M[0][0] * o.Matrix.M[1][0] + Matrix.M[1][0] * o.Matrix.M[1][1] + Matrix.M[2][0] * o.Matrix.M[1][2];
+        r.Matrix.M[2][0] = Matrix.M[0][0] * o.Matrix.M[2][0] + Matrix.M[1][0] * o.Matrix.M[2][1] + Matrix.M[2][0] * o.Matrix.M[2][2];
+        r.Matrix.M[0][1] = Matrix.M[0][1] * o.Matrix.M[0][0] + Matrix.M[1][1] * o.Matrix.M[0][1] + Matrix.M[2][1] * o.Matrix.M[0][2];
+        r.Matrix.M[1][1] = Matrix.M[0][1] * o.Matrix.M[1][0] + Matrix.M[1][1] * o.Matrix.M[1][1] + Matrix.M[2][1] * o.Matrix.M[1][2];
+        r.Matrix.M[2][1] = Matrix.M[0][1] * o.Matrix.M[2][0] + Matrix.M[1][1] * o.Matrix.M[2][1] + Matrix.M[2][1] * o.Matrix.M[2][2];
+        r.Matrix.M[0][2] = Matrix.M[0][2] * o.Matrix.M[0][0] + Matrix.M[1][2] * o.Matrix.M[0][1] + Matrix.M[2][2] * o.Matrix.M[0][2];
+        r.Matrix.M[1][2] = Matrix.M[0][2] * o.Matrix.M[1][0] + Matrix.M[1][2] * o.Matrix.M[1][1] + Matrix.M[2][2] * o.Matrix.M[1][2];
+        r.Matrix.M[2][2] = Matrix.M[0][2] * o.Matrix.M[2][0] + Matrix.M[1][2] * o.Matrix.M[2][1] + Matrix.M[2][2] * o.Matrix.M[2][2];
         return r;
     }
     // Multiplies in place: *this = *this * o (SSX 3's name and body, like the four below).
     t3Matrix& operator*=(const t3Matrix& o)
     {
         t3Matrix t = *this;
-        M[0][0] = t.M[0][0] * o.M[0][0] + t.M[1][0] * o.M[0][1] + t.M[2][0] * o.M[0][2];
-        M[1][0] = t.M[0][0] * o.M[1][0] + t.M[1][0] * o.M[1][1] + t.M[2][0] * o.M[1][2];
-        M[2][0] = t.M[0][0] * o.M[2][0] + t.M[1][0] * o.M[2][1] + t.M[2][0] * o.M[2][2];
-        M[0][1] = t.M[0][1] * o.M[0][0] + t.M[1][1] * o.M[0][1] + t.M[2][1] * o.M[0][2];
-        M[1][1] = t.M[0][1] * o.M[1][0] + t.M[1][1] * o.M[1][1] + t.M[2][1] * o.M[1][2];
-        M[2][1] = t.M[0][1] * o.M[2][0] + t.M[1][1] * o.M[2][1] + t.M[2][1] * o.M[2][2];
-        M[0][2] = t.M[0][2] * o.M[0][0] + t.M[1][2] * o.M[0][1] + t.M[2][2] * o.M[0][2];
-        M[1][2] = t.M[0][2] * o.M[1][0] + t.M[1][2] * o.M[1][1] + t.M[2][2] * o.M[1][2];
-        M[2][2] = t.M[0][2] * o.M[2][0] + t.M[1][2] * o.M[2][1] + t.M[2][2] * o.M[2][2];
+        Matrix.M[0][0] = t.Matrix.M[0][0] * o.Matrix.M[0][0] + t.Matrix.M[1][0] * o.Matrix.M[0][1] + t.Matrix.M[2][0] * o.Matrix.M[0][2];
+        Matrix.M[1][0] = t.Matrix.M[0][0] * o.Matrix.M[1][0] + t.Matrix.M[1][0] * o.Matrix.M[1][1] + t.Matrix.M[2][0] * o.Matrix.M[1][2];
+        Matrix.M[2][0] = t.Matrix.M[0][0] * o.Matrix.M[2][0] + t.Matrix.M[1][0] * o.Matrix.M[2][1] + t.Matrix.M[2][0] * o.Matrix.M[2][2];
+        Matrix.M[0][1] = t.Matrix.M[0][1] * o.Matrix.M[0][0] + t.Matrix.M[1][1] * o.Matrix.M[0][1] + t.Matrix.M[2][1] * o.Matrix.M[0][2];
+        Matrix.M[1][1] = t.Matrix.M[0][1] * o.Matrix.M[1][0] + t.Matrix.M[1][1] * o.Matrix.M[1][1] + t.Matrix.M[2][1] * o.Matrix.M[1][2];
+        Matrix.M[2][1] = t.Matrix.M[0][1] * o.Matrix.M[2][0] + t.Matrix.M[1][1] * o.Matrix.M[2][1] + t.Matrix.M[2][1] * o.Matrix.M[2][2];
+        Matrix.M[0][2] = t.Matrix.M[0][2] * o.Matrix.M[0][0] + t.Matrix.M[1][2] * o.Matrix.M[0][1] + t.Matrix.M[2][2] * o.Matrix.M[0][2];
+        Matrix.M[1][2] = t.Matrix.M[0][2] * o.Matrix.M[1][0] + t.Matrix.M[1][2] * o.Matrix.M[1][1] + t.Matrix.M[2][2] * o.Matrix.M[1][2];
+        Matrix.M[2][2] = t.Matrix.M[0][2] * o.Matrix.M[2][0] + t.Matrix.M[1][2] * o.Matrix.M[2][1] + t.Matrix.M[2][2] * o.Matrix.M[2][2];
         return *this;
     }
     // The matrix times v (SSX 3's).
     t3Vector operator*(const t3Vector& v) const
     {
         t3Vector r;
-        r.Vector.X = M[0][0] * v.Vector.X + M[1][0] * v.Vector.Y + M[2][0] * v.Vector.Z;
-        r.Vector.Y = M[0][1] * v.Vector.X + M[1][1] * v.Vector.Y + M[2][1] * v.Vector.Z;
-        r.Vector.Z = M[0][2] * v.Vector.X + M[1][2] * v.Vector.Y + M[2][2] * v.Vector.Z;
+        r.Vector.X = Matrix.M[0][0] * v.Vector.X + Matrix.M[1][0] * v.Vector.Y + Matrix.M[2][0] * v.Vector.Z;
+        r.Vector.Y = Matrix.M[0][1] * v.Vector.X + Matrix.M[1][1] * v.Vector.Y + Matrix.M[2][1] * v.Vector.Z;
+        r.Vector.Z = Matrix.M[0][2] * v.Vector.X + Matrix.M[1][2] * v.Vector.Y + Matrix.M[2][2] * v.Vector.Z;
         return r;
     }
     // Rotation by angle radians about axis.
@@ -76,15 +76,15 @@ struct t3Matrix {
         float sx = s * axis.Vector.X;
         float sy = s * axis.Vector.Y;
         float sz = s * axis.Vector.Z;
-        M[0][0] = tx * axis.Vector.X + c;
-        M[1][0] = tx * axis.Vector.Y + sz;
-        M[2][0] = tx * axis.Vector.Z - sy;
-        M[0][1] = ty * axis.Vector.X - sz;
-        M[1][1] = ty * axis.Vector.Y + c;
-        M[2][1] = ty * axis.Vector.Z + sx;
-        M[0][2] = tz * axis.Vector.X + sy;
-        M[1][2] = tz * axis.Vector.Y - sx;
-        M[2][2] = tz * axis.Vector.Z + c;
+        Matrix.M[0][0] = tx * axis.Vector.X + c;
+        Matrix.M[1][0] = tx * axis.Vector.Y + sz;
+        Matrix.M[2][0] = tx * axis.Vector.Z - sy;
+        Matrix.M[0][1] = ty * axis.Vector.X - sz;
+        Matrix.M[1][1] = ty * axis.Vector.Y + c;
+        Matrix.M[2][1] = ty * axis.Vector.Z + sx;
+        Matrix.M[0][2] = tz * axis.Vector.X + sy;
+        Matrix.M[1][2] = tz * axis.Vector.Y - sx;
+        Matrix.M[2][2] = tz * axis.Vector.Z + c;
     }
     void rotate(const t3Vector& axis, float angle)
     {
@@ -96,52 +96,52 @@ struct t3Matrix {
     t4Vector operator*(const t4Vector& v) const
     {
         t4Vector r;
-        r.Vector.X = M[0][0] * v.Vector.X + M[1][0] * v.Vector.Y + M[2][0] * v.Vector.Z;
-        r.Vector.Y = M[0][1] * v.Vector.X + M[1][1] * v.Vector.Y + M[2][1] * v.Vector.Z;
-        r.Vector.Z = M[0][2] * v.Vector.X + M[1][2] * v.Vector.Y + M[2][2] * v.Vector.Z;
+        r.Vector.X = Matrix.M[0][0] * v.Vector.X + Matrix.M[1][0] * v.Vector.Y + Matrix.M[2][0] * v.Vector.Z;
+        r.Vector.Y = Matrix.M[0][1] * v.Vector.X + Matrix.M[1][1] * v.Vector.Y + Matrix.M[2][1] * v.Vector.Z;
+        r.Vector.Z = Matrix.M[0][2] * v.Vector.X + Matrix.M[1][2] * v.Vector.Y + Matrix.M[2][2] * v.Vector.Z;
         r.Vector.W = v.Vector.W;
         return r;
     }
     // Swaps rows and columns (PSP name).
     void transpose()
     {
-        float t = M[0][1];
-        M[0][1] = M[1][0];
-        M[1][0] = t;
-        t = M[0][2];
-        M[0][2] = M[2][0];
-        M[2][0] = t;
-        t = M[1][2];
-        M[1][2] = M[2][1];
-        M[2][1] = t;
+        float t = Matrix.M[0][1];
+        Matrix.M[0][1] = Matrix.M[1][0];
+        Matrix.M[1][0] = t;
+        t = Matrix.M[0][2];
+        Matrix.M[0][2] = Matrix.M[2][0];
+        Matrix.M[2][0] = t;
+        t = Matrix.M[1][2];
+        Matrix.M[1][2] = Matrix.M[2][1];
+        Matrix.M[2][1] = t;
     }
 
     t3Matrix operator*(float scale) const
     {
         t3Matrix r;
-        r.M[0][0] = M[0][0] * scale;
-        r.M[0][1] = M[0][1] * scale;
-        r.M[0][2] = M[0][2] * scale;
-        r.M[1][0] = M[1][0] * scale;
-        r.M[1][1] = M[1][1] * scale;
-        r.M[1][2] = M[1][2] * scale;
-        r.M[2][0] = M[2][0] * scale;
-        r.M[2][1] = M[2][1] * scale;
-        r.M[2][2] = M[2][2] * scale;
+        r.Matrix.M[0][0] = Matrix.M[0][0] * scale;
+        r.Matrix.M[0][1] = Matrix.M[0][1] * scale;
+        r.Matrix.M[0][2] = Matrix.M[0][2] * scale;
+        r.Matrix.M[1][0] = Matrix.M[1][0] * scale;
+        r.Matrix.M[1][1] = Matrix.M[1][1] * scale;
+        r.Matrix.M[1][2] = Matrix.M[1][2] * scale;
+        r.Matrix.M[2][0] = Matrix.M[2][0] * scale;
+        r.Matrix.M[2][1] = Matrix.M[2][1] * scale;
+        r.Matrix.M[2][2] = Matrix.M[2][2] * scale;
         return r;
     }
     // PSP name.
     t3Matrix& operator*=(float scale)
     {
-        M[0][0] *= scale;
-        M[0][1] *= scale;
-        M[0][2] *= scale;
-        M[1][0] *= scale;
-        M[1][1] *= scale;
-        M[1][2] *= scale;
-        M[2][0] *= scale;
-        M[2][1] *= scale;
-        M[2][2] *= scale;
+        Matrix.M[0][0] *= scale;
+        Matrix.M[0][1] *= scale;
+        Matrix.M[0][2] *= scale;
+        Matrix.M[1][0] *= scale;
+        Matrix.M[1][1] *= scale;
+        Matrix.M[1][2] *= scale;
+        Matrix.M[2][0] *= scale;
+        Matrix.M[2][1] *= scale;
+        Matrix.M[2][2] *= scale;
         return *this;
     }
     // Replaces the matrix with its inverse: the adjugate over the determinant (SSX 3's). Returns the matrix:
@@ -149,37 +149,51 @@ struct t3Matrix {
     t3Matrix& invert()
     {
         t3Matrix adj;
-        adj.M[0][0] = M[1][1] * M[2][2] - M[1][2] * M[2][1];
-        adj.M[0][1] = M[2][1] * M[0][2] - M[2][2] * M[0][1];
-        adj.M[0][2] = M[0][1] * M[1][2] - M[0][2] * M[1][1];
-        adj.M[1][0] = M[2][0] * M[1][2] - M[2][2] * M[1][0];
-        adj.M[1][1] = M[0][0] * M[2][2] - M[0][2] * M[2][0];
-        adj.M[1][2] = M[1][0] * M[0][2] - M[1][2] * M[0][0];
-        adj.M[2][0] = M[1][0] * M[2][1] - M[1][1] * M[2][0];
-        adj.M[2][1] = M[2][0] * M[0][1] - M[2][1] * M[0][0];
-        adj.M[2][2] = M[0][0] * M[1][1] - M[0][1] * M[1][0];
-        float det = M[0][0] * adj.M[0][0] + M[1][0] * adj.M[0][1] + M[2][0] * adj.M[0][2];
+        adj.Matrix.M[0][0] = Matrix.M[1][1] * Matrix.M[2][2] - Matrix.M[1][2] * Matrix.M[2][1];
+        adj.Matrix.M[0][1] = Matrix.M[2][1] * Matrix.M[0][2] - Matrix.M[2][2] * Matrix.M[0][1];
+        adj.Matrix.M[0][2] = Matrix.M[0][1] * Matrix.M[1][2] - Matrix.M[0][2] * Matrix.M[1][1];
+        adj.Matrix.M[1][0] = Matrix.M[2][0] * Matrix.M[1][2] - Matrix.M[2][2] * Matrix.M[1][0];
+        adj.Matrix.M[1][1] = Matrix.M[0][0] * Matrix.M[2][2] - Matrix.M[0][2] * Matrix.M[2][0];
+        adj.Matrix.M[1][2] = Matrix.M[1][0] * Matrix.M[0][2] - Matrix.M[1][2] * Matrix.M[0][0];
+        adj.Matrix.M[2][0] = Matrix.M[1][0] * Matrix.M[2][1] - Matrix.M[1][1] * Matrix.M[2][0];
+        adj.Matrix.M[2][1] = Matrix.M[2][0] * Matrix.M[0][1] - Matrix.M[2][1] * Matrix.M[0][0];
+        adj.Matrix.M[2][2] = Matrix.M[0][0] * Matrix.M[1][1] - Matrix.M[0][1] * Matrix.M[1][0];
+        float det = Matrix.M[0][0] * adj.Matrix.M[0][0] + Matrix.M[1][0] * adj.Matrix.M[0][1] + Matrix.M[2][0] * adj.Matrix.M[0][2];
         det = 1.0f / det;
         *this = adj * det;
         return *this;
     }
 
-    /* 0x00 */ float M[3][3];
+    // PSP names (t3mat's anonymous union, as t3vect's and t4vect's): the elements by row and column, the nine in a row,
+    // and the rows as vectors.
+    union {
+        /* 0x00 */ struct {
+            float M[3][3];
+        } Matrix;
+        /* 0x00 */ struct {
+            float M[9];
+        } Array;
+        /* 0x00 */ struct {
+            t3vect XAxis;
+            t3vect YAxis;
+            t3vect ZAxis;
+        } Rows;
+    };
 };
 
 // The rotation part of a 4x4 matrix (t4Matrix::as3Matrix in the SSX 3 decomp).
 static inline t3Matrix as3Matrix(const t4Matrix& m)
 {
     t3Matrix r;
-    r.M[0][0] = m.Rows[0].Vector.X;
-    r.M[0][1] = m.Rows[0].Vector.Y;
-    r.M[0][2] = m.Rows[0].Vector.Z;
-    r.M[1][0] = m.Rows[1].Vector.X;
-    r.M[1][1] = m.Rows[1].Vector.Y;
-    r.M[1][2] = m.Rows[1].Vector.Z;
-    r.M[2][0] = m.Rows[2].Vector.X;
-    r.M[2][1] = m.Rows[2].Vector.Y;
-    r.M[2][2] = m.Rows[2].Vector.Z;
+    r.Matrix.M[0][0] = m.Rows[0].Vector.X;
+    r.Matrix.M[0][1] = m.Rows[0].Vector.Y;
+    r.Matrix.M[0][2] = m.Rows[0].Vector.Z;
+    r.Matrix.M[1][0] = m.Rows[1].Vector.X;
+    r.Matrix.M[1][1] = m.Rows[1].Vector.Y;
+    r.Matrix.M[1][2] = m.Rows[1].Vector.Z;
+    r.Matrix.M[2][0] = m.Rows[2].Vector.X;
+    r.Matrix.M[2][1] = m.Rows[2].Vector.Y;
+    r.Matrix.M[2][2] = m.Rows[2].Vector.Z;
     return r;
 }
 

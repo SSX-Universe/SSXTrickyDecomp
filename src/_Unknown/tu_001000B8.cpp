@@ -36,7 +36,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
                Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
         if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Unknown208.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Unknown208.X);
-            if (AirPredictor.Unknown44 > 0.35f) {
+            if (AirPredictor.getUnknown44() > 0.35f) {
                 playJumpAnim();
             }
             cSpinControl& spin = *Unknown5AE0;
@@ -628,25 +628,10 @@ void cSpinControl::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_001000B8", _GLOBAL_$I$gainFocus__18cNaturalAirControli);
 
+// Retail's copy of multiplyQuats (math/quat.h).
 INCLUDE_ASM("_Unknown/tu_001000B8", multiplyQuats__FRC5tquatT0);
-#ifdef SKIP_ASM
-tquat multiplyQuats(const tquat& a, const tquat& b)
-{
-    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
-            a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
-            a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
-    return q;
-}
-#endif
 
 // A copy of the inline operator (math/vector.h).
 INCLUDE_ASM("_Unknown/tu_001000B8", __ml__FRC8t4Vectorf);
 
 INCLUDE_ASM("_Unknown/tu_001000B8", scaled__FRC8t3Vectorf);
-#ifdef SKIP_ASM
-t3Vector scaled(const t3Vector& v, float scale)
-{
-    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
-}
-#endif

@@ -189,3 +189,5 @@ int vif1IntcHandler(int cause)
     return 1;
 }
 #endif
+
+cPS2IntC gPS2IntC;

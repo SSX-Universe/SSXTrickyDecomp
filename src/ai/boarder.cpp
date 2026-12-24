@@ -2824,13 +2824,6 @@ INCLUDE_RODATA("ai/boarder", D_00367C60);
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
 INCLUDE_ASM("ai/boarder", func_00123060__13cAIUnknown79Cii);
-#ifdef SKIP_ASM
-void cAIUnknown79C::func_00123060(int first, int second)
-{
-    First.create(first);
-    Second.create(second);
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
 

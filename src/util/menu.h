@@ -4,7 +4,7 @@
 // No #pragma interface here: in retail the units that include this header end with cErrorMenu's type name.
 
 #include "common.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicstypes.h"
 
 class cMenu;
 class cMenuItem;

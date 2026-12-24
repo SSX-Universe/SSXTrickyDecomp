@@ -10,7 +10,6 @@
 
 float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
 int stageAreaToWorld(int which, t4Vector* position, float* angle);
-t3Vector scaled(const t3Vector& v, float scale); // every component times scale
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001714C0", __9CamRegionPCc);
@@ -93,7 +92,7 @@ int CamRegion::isInside(tCamTarget* targets)
         if (!(EA::Math::fAbs(amount) <= 1.0f)) {
             return 0;
         }
-        offset = offset - scaled(axis, amount);
+        offset = offset - amount * axis;
         if (~offset < Data->Unknown150) {
             return isInState(targets);
         }

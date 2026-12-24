@@ -276,15 +276,15 @@ static inline void rotate(t4Matrix& matrix, const t4Vector& axis, float angle)
 // Descriptive name: replaces the turn of a matrix and leaves its place.
 static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
 {
-    matrix.Rows[0].Vector.X = rotation.M[0][0];
-    matrix.Rows[0].Vector.Y = rotation.M[0][1];
-    matrix.Rows[0].Vector.Z = rotation.M[0][2];
-    matrix.Rows[1].Vector.X = rotation.M[1][0];
-    matrix.Rows[1].Vector.Y = rotation.M[1][1];
-    matrix.Rows[1].Vector.Z = rotation.M[1][2];
-    matrix.Rows[2].Vector.X = rotation.M[2][0];
-    matrix.Rows[2].Vector.Y = rotation.M[2][1];
-    matrix.Rows[2].Vector.Z = rotation.M[2][2];
+    matrix.Rows[0].Vector.X = rotation.Matrix.M[0][0];
+    matrix.Rows[0].Vector.Y = rotation.Matrix.M[0][1];
+    matrix.Rows[0].Vector.Z = rotation.Matrix.M[0][2];
+    matrix.Rows[1].Vector.X = rotation.Matrix.M[1][0];
+    matrix.Rows[1].Vector.Y = rotation.Matrix.M[1][1];
+    matrix.Rows[1].Vector.Z = rotation.Matrix.M[1][2];
+    matrix.Rows[2].Vector.X = rotation.Matrix.M[2][0];
+    matrix.Rows[2].Vector.Y = rotation.Matrix.M[2][1];
+    matrix.Rows[2].Vector.Z = rotation.Matrix.M[2][2];
 }
 
 // Makes the rider's matrix from his rotation and place, places the board and the feet with it, and finds the four
@@ -428,7 +428,7 @@ void cBoarder::func_0012AE18(float)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderR8t4VectorT1fi);
+INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderfR8t4VectorT2i);
 #ifdef SKIP_ASM
 // Descriptive names: a place and a velocity, or how fast the two change.
 struct tFlight {
@@ -458,7 +458,7 @@ static inline void getChange(const tFlight& flight, tFlight& change)
 
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
-void cBoarder::predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine)
+void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine)
 {
     Unknown1C4 = 3347.22217f;
     float step = time;

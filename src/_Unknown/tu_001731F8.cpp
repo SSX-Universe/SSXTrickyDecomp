@@ -59,11 +59,6 @@ static inline t3Vector divided(const t3Vector& v, float scale)
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 
-// Every component times scale, a real function in retail.
-t3Vector scaled(const t3Vector& v, float scale);
-
-static inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
-
 // Descriptive name. An inline function, as update reads the member again for its second comparison.
 static inline eControlState riderUnknown428(const cBoarder* boarder) { return boarder->Unknown428; }
 
@@ -71,7 +66,7 @@ static inline eControlState riderUnknown428(const cBoarder* boarder) { return bo
 // in moveView, GCC keeps its result in registers, where retail reads it back.
 static inline t3Vector mixed(const t3Vector& a, const t3Vector& b, float amount)
 {
-    return scaled(a, 1.0f - amount) + scaled(b, amount);
+    return (1.0f - amount) * a + amount * b;
 }
 
 static tRGB CameraMagenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names
@@ -670,10 +665,9 @@ int cBxCamera::blendCameras(const char* from, const char* to, float amount)
     return 0;
 }
 #endif
-#ifndef SKIP_ASM
-int D_00336648 = 0; // the guards of its two statics, which the compiler makes itself in the C++ build
+// The guards of blendCameras's two statics.
+int D_00336648 = 0;
 int D_0033664C = 0;
-#endif
 
 INCLUDE_ASM("_Unknown/tu_001731F8", blendValues__9cBxCameraPCcT1if);
 #ifdef SKIP_ASM

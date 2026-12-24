@@ -346,13 +346,20 @@ void cStartScreen::drawButtons(int buttons, int centred)
 
 INCLUDE_ASM("main/loadscreens", getText__12cStartScreeni);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// Descriptive name: a text without the quotation mark in front of it. An inline function: with the test written in place getText
+// drops from 100% to 97.1%.
+static inline unsigned short* skipQuote(unsigned short* text)
+{
+    if (*text == '"') {
+        return text + 1;
+    }
+    return text;
+}
+
 const unsigned short* cStartScreen::getText(int id)
 {
     unsigned short* text = const_cast<unsigned short*>(appText(id));
-    if (*text == '"') {
-        text++;
-    }
+    text = skipQuote(text);
     int length = textLength(text);
     if (length && text[length - 1] == '"') {
         text[length - 1] = 0;
