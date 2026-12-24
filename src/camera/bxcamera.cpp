@@ -1037,10 +1037,10 @@ void cBxCamera::updateScript()
                 restartScript(name);
                 break;
             }
-            case 0x26:
+            case kCue_PauseGame:
                 cAppMan::TheAppMan->Game->OnlyUpdateCameras = true;
                 break;
-            case 0x27:
+            case kCue_ResumeGame:
                 cAppMan::TheAppMan->Game->OnlyUpdateCameras = false;
                 break;
             case 0x10:

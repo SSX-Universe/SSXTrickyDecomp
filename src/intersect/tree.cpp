@@ -152,10 +152,10 @@ void SphereTree::addOffset(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("intersect/tree", func_00239D60__10SphereTreeRC8t4Matrix);
+INCLUDE_ASM("intersect/tree", TransformAbs__10SphereTreeRC8t4Matrix);
 #ifdef SKIP_ASM
 // Like TransformRel, but from the starting axes and the root centre.
-void SphereTree::func_00239D60(const t4Matrix& matrix)
+void SphereTree::TransformAbs(const t4Matrix& matrix)
 {
     func_002391C8(treeInfo != 0);
     for (int i = 0; i < 4; i++) {

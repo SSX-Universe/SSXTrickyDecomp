@@ -21,7 +21,6 @@
 #include "intersect/intersect.h"
 #include "ui/overlaycolours.h"
 
-// Here because the constructors have it in line.
 inline void cAnimObjectNode::createFrames()
 {
     tModelRecord* model = Instance->m_Model;
@@ -66,7 +65,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     AnimType = data->Type;
     FromTime = data->FromTime < 0.0f ? 0.0f : data->FromTime;
     ToTime = data->ToTime < 0.0f ? model->AnimTime : data->ToTime;
-    Unknown18 = EA::Math::floatToInt(data->Unknown20 * 60.0f);
+    ScriptInterval = EA::Math::floatToInt(data->ScriptInterval * 60.0f);
     FromTime /= 30.0f;
     ToTime /= 30.0f;
     float time = FromTime;
@@ -79,10 +78,10 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     } else {
         AnimSpeed = data->Speed / 30.0f * (1.0f / 60.0f);
     }
-    if (data->Dir == 4) {
+    if (data->Dir == kAnimDir_Backwards) {
         AnimSpeed = -AnimSpeed;
     }
-    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
     createFrames();
     if (flag) {
         cAnimObjectNode::cacheFrame();
@@ -91,9 +90,9 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     AnimActive = 1;
     AnimComplete = 0;
     if (start) {
-        Unknown1C = Unknown18;
+        ScriptDelay = ScriptInterval;
     } else {
-        Unknown1C = 0;
+        ScriptDelay = 0;
     }
 }
 #endif
@@ -107,9 +106,9 @@ cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cController
     int hasBounds;
     data->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
-        cAnimObjectNode::func_0013B760();
+        cAnimObjectNode::makeBounds();
         data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
-        data->read(reinterpret_cast<char*>(&Bounds->UnknownC8), sizeof(t3Vector));
+        data->read(reinterpret_cast<char*>(&Bounds->Rotation), sizeof(t3Vector));
     }
     createFrames();
     if (FrameCount) {
@@ -135,14 +134,14 @@ cAnimObjectNode::~cAnimObjectNode()
 }
 #endif
 
-INCLUDE_ASM("object/animobject", onCollide__15cAnimObjectNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/animobject", onCollide__15cAnimObjectNodeP8cBoarderPC12tCollideInfoPC14tIntersectInfo);
 #ifdef SKIP_ASM
-// Runs the instance's script, unless it ran less than Unknown18 ticks ago.
-void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+// Runs the instance's script, unless it ran a short time ago.
+void cAnimObjectNode::onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end)
 {
-    if (Unknown1C == 0) {
-        int script = getWScriptHeaderId(&gCourseData, Instance, 1);
-        Unknown1C = Unknown18;
+    if (ScriptDelay == 0) {
+        int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
+        ScriptDelay = ScriptInterval;
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
         }
@@ -161,12 +160,12 @@ void cAnimObjectNode::updateBounds()
 }
 #endif
 
-INCLUDE_ASM("object/animobject", func_00199030__15cAnimObjectNode);
+INCLUDE_ASM("object/animobject", countScriptDelay__15cAnimObjectNode);
 #ifdef SKIP_ASM
-void cAnimObjectNode::func_00199030()
+void cAnimObjectNode::countScriptDelay()
 {
-    if (Unknown18 >= 0 && Unknown1C > 0) {
-        Unknown1C--;
+    if (ScriptInterval >= 0 && ScriptDelay > 0) {
+        ScriptDelay--;
     }
 }
 #endif
@@ -178,35 +177,35 @@ void cAnimObjectNode::update()
     if (Bounds) {
         updateBounds();
     }
-    func_00199030();
+    countScriptDelay();
     if (!AnimComplete) {
         if (AnimActive) {
             if (Delay <= 0.0f) {
                 CurrTime += AnimSpeed;
                 if (AnimSpeed >= 0.0f) {
                     if (CurrTime >= ToTime) {
-                        if (AnimType == 2) {
+                        if (AnimType == kAnimObject_BackAndForth) {
                             AnimSpeed = -AnimSpeed;
                             CurrTime = ToTime - (CurrTime - ToTime);
-                        } else if (AnimType == 1) {
+                        } else if (AnimType == kAnimObject_Again) {
                             CurrTime = FromTime + (CurrTime - ToTime);
                         } else {
                             CurrTime = ToTime;
                         }
-                        if (AnimType == 0) {
+                        if (AnimType == kAnimObject_Once) {
                             AnimComplete = 1;
                         }
                     }
                 } else if (CurrTime <= FromTime) {
-                    if (AnimType == 2) {
+                    if (AnimType == kAnimObject_BackAndForth) {
                         AnimSpeed = -AnimSpeed;
                         CurrTime = FromTime + (FromTime - CurrTime);
-                    } else if (AnimType == 1) {
+                    } else if (AnimType == kAnimObject_Again) {
                         CurrTime = ToTime - (FromTime - CurrTime);
                     } else {
                         CurrTime = FromTime;
                     }
-                    if (AnimType == 0) {
+                    if (AnimType == kAnimObject_Once) {
                         AnimComplete = 1;
                     }
                 }
@@ -227,8 +226,8 @@ INCLUDE_ASM("object/animobject", loseFocus__15cAnimObjectNode);
 #ifdef SKIP_ASM
 void cAnimObjectNode::loseFocus()
 {
-    int flags = Instance->m_iFlags & 0xFFFF0000;
-    Instance->m_iFlags = flags | (flags >> 16) | 2;
+    int flags = Instance->m_iFlags & INST_START_FLAGS;
+    Instance->m_iFlags = flags | (flags >> 16) | INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
@@ -249,7 +248,7 @@ INCLUDE_ASM("object/animobject", render__15cAnimObjectNode);
 #ifdef SKIP_ASM
 void cAnimObjectNode::render()
 {
-    if (Instance->m_iFlags & 4) {
+    if (Instance->m_iFlags & INST_DRAWN_BY_NODE) {
         drawInstance(&Instance->m_fmTransform, 1);
     }
 }
@@ -285,7 +284,7 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
         }
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (func_0013B7B0() || (model->Flags & 2)) {
+    if (hasBounds() || (model->Flags & 2)) {
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
@@ -312,9 +311,9 @@ INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
 #ifdef SKIP_ASM
 void cAnimObjectNode::signal(int signal, float arg)
 {
-    if (signal == 1) {
+    if (signal == kAnimSignal_Delay) {
         Delay = EA::Math::floatToInt(arg * 60.0f);
-    } else if (signal == 4) {
+    } else if (signal == kAnimSignal_SetTime) {
         float time = arg / 30.0f;
         if (time >= FromTime && time <= ToTime) {
             CurrTime = time;
@@ -349,7 +348,7 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
     data->write(reinterpret_cast<const char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
         data->write(reinterpret_cast<const char*>(&Bounds->Center), sizeof(t4Vector));
-        data->write(reinterpret_cast<const char*>(&Bounds->UnknownC8), sizeof(t3Vector));
+        data->write(reinterpret_cast<const char*>(&Bounds->Rotation), sizeof(t3Vector));
     }
     if (FrameCount > 0) {
         for (int i = 0; i < FrameCount; i++) {
@@ -361,10 +360,10 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_RODATA("object/animobject", D_0038C338);
 
-INCLUDE_ASM("object/animobject", func_0013B760__15cAnimObjectNode);
+INCLUDE_ASM("object/animobject", makeBounds__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
-void cAnimObjectNode::func_0013B760()
+void cAnimObjectNode::makeBounds()
 {
     Bounds = new ("AnimOverlapInfo", 0x40000000) tAnimObjectBounds;
     t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
@@ -389,24 +388,24 @@ void cAnimObjectNode::func_0013B760()
         extent = EA::Math::fAbs(max.Vector.Z);
     }
     Bounds->Center = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Bounds->UnknownC8 = asVector3(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+    Bounds->Rotation = asVector3(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
     Bounds->Extent = t4Vector(extent, extent, extent, 0.0f);
     Bounds->Min = Instance->getPosition() + t4Vector(-extent, -extent, -extent, 0.0f);
     Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
     Bounds->Box.setOwner(this);
     Bounds->Box.setBounds(&Bounds->Min, &Bounds->Max);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&Bounds->Box);
-    Instance->m_iFlags &= ~0x60u;
+    Instance->m_iFlags &= ~(INST_CAN_BE_HIT | INST_HIT_BY_NODE);
 }
 #endif
 
-INCLUDE_ASM("object/animobject", func_00199CC8__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
+INCLUDE_ASM("object/animobject", setBoundsPose__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
-void cAnimObjectNode::func_00199CC8(const t4Vector& center, const t3Vector& value)
+void cAnimObjectNode::setBoundsPose(const t4Vector& center, const t3Vector& rotation)
 {
     if (Bounds) {
         Bounds->Center = center;
-        Bounds->UnknownC8 = value;
+        Bounds->Rotation = rotation;
     }
 }
 #endif
@@ -442,7 +441,7 @@ INCLUDE_ASM("object/animobject", update__14cAnimDeltaNode);
 void cAnimDeltaNode::update()
 {
     if (AnimComplete) {
-        func_00199030();
+        countScriptDelay();
         return;
     }
     if (Delta >= 0.0f) {
@@ -459,7 +458,7 @@ void cAnimDeltaNode::update()
             AnimActive = 0;
         }
     } else {
-        func_00199030();
+        countScriptDelay();
         if (Delay > 0) {
             Delay--;
         }
@@ -474,7 +473,7 @@ INCLUDE_ASM("object/animobject", signal__14cAnimDeltaNodeif);
 #ifdef SKIP_ASM
 void cAnimDeltaNode::signal(int signal, float arg)
 {
-    if (signal == 2) {
+    if (signal == kAnimSignal_Advance) {
         Delta += arg / 30.0f;
     } else {
         cAnimObjectNode::signal(signal, arg);
@@ -538,11 +537,11 @@ INCLUDE_ASM("object/animobject", update__14cAnimComboNode);
 void cAnimComboNode::update()
 {
     if (AnimComplete2) {
-        func_00199030();
+        countScriptDelay();
         return;
     }
     if (AnimActive2) {
-        func_00199030();
+        countScriptDelay();
         CurrTime2 += AnimSpeed2;
         if (CurrTime2 >= ToTime2) {
             CurrTime2 = ToTime2;
@@ -562,7 +561,7 @@ INCLUDE_ASM("object/animobject", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
 void cAnimComboNode::signal(int signal, float arg)
 {
-    if (signal == 3) {
+    if (signal == kAnimSignal_Combo) {
         if (!AnimActive2 && !AnimComplete2) {
             if (FrameCount > 0) {
                 int frame = 0;
@@ -589,10 +588,10 @@ INCLUDE_ASM("object/animobject", loseFocus__14cAnimComboNode);
 void cAnimComboNode::loseFocus()
 {
     if (AnimComplete2) {
-        func_0013B7C8();
+        goIdle();
     } else {
-        int flags = Instance->m_iFlags & 0xFFFF0000;
-        Instance->m_iFlags = flags | (flags >> 16) | 2;
+        int flags = Instance->m_iFlags & INST_START_FLAGS;
+        Instance->m_iFlags = flags | (flags >> 16) | INST_DRAWN_BY_COURSE;
         delete this;
     }
 }
@@ -697,7 +696,7 @@ INCLUDE_ASM("object/animobject", render__16cAnimTexFlipNode);
 #ifdef SKIP_ASM
 void cAnimTexFlipNode::render()
 {
-    if (Instance->m_iFlags & 4) {
+    if (Instance->m_iFlags & INST_DRAWN_BY_NODE) {
         drawInstance(&Instance->m_fmTransform, 1);
     }
 }
@@ -758,7 +757,7 @@ INCLUDE_ASM("object/animobject", getFrameCount__15cAnimObjectNode);
 
 INCLUDE_ASM("object/animobject", setPosition__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 
-INCLUDE_ASM("object/animobject", func_0013B7B0__15cAnimObjectNode);
+INCLUDE_ASM("object/animobject", hasBounds__15cAnimObjectNode);
 
 INCLUDE_RODATA("object/animobject", D_0038C7D0);
 

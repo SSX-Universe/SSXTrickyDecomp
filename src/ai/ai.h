@@ -15,7 +15,7 @@ class cPlayerShadow;
 struct tARGB;
 class cGraphicsMan;
 union tComputerInput;
-struct tAIUnknownWipeOut;
+struct tCollideInfo;
 struct tCharModel;
 
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts

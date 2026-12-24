@@ -734,7 +734,7 @@ int cGame::render()
     }
     if (!IsLeaving) {
         cAppMan::TheAppMan->TransitionMan->renderFade();
-        func_001C72E8(this);
+        renderGame(this);
         gpBXAudio->UpdateAudio(1, UpdatesSinceAudio / 60.0f);
         gWorldTriggerManager->Update();
         UpdatesSinceAudio = 0;

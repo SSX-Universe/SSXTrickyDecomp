@@ -99,10 +99,10 @@ int cSplineCursor::isVisible()
 }
 #endif
 
-INCLUDE_ASM("object/spline3d", draw__13cSplineCursorPC14tUnknown1FA108);
+INCLUDE_ASM("object/spline3d", draw__13cSplineCursorPC5tARGB);
 #ifdef SKIP_ASM
 // Draws each segment in view as a strip of ten points.
-void cSplineCursor::draw(const tUnknown1FA108* colour)
+void cSplineCursor::draw(const tARGB* colour)
 {
     int numSegments = Segment->mpSpline->mNumSegments;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -123,10 +123,10 @@ void cSplineCursor::draw(const tUnknown1FA108* colour)
                 vertices[j].U = 0.0f;
                 vertices[j].V = 0.0f;
                 vertices[j].Q = 1.0f;
-                vertices[j].R = static_cast<int>(colour->Unknown04 * 128.0f);
-                vertices[j].G = static_cast<int>(colour->Unknown08 * 128.0f);
-                vertices[j].B = static_cast<int>(colour->Unknown0C * 128.0f);
-                vertices[j].A = static_cast<int>(colour->Unknown00 * 128.0f);
+                vertices[j].R = static_cast<int>(colour->R * 128.0f);
+                vertices[j].G = static_cast<int>(colour->G * 128.0f);
+                vertices[j].B = static_cast<int>(colour->B * 128.0f);
+                vertices[j].A = static_cast<int>(colour->A * 128.0f);
                 vertices[j].Position = point;
                 t += 1.0f / 9.0f;
             }
