@@ -36,7 +36,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
                Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
         if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Unknown208.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Unknown208.X);
-            if (AirPredictor.Unknown44 > 0.35f) {
+            if (AirPredictor.getUnknown44() > 0.35f) {
                 playJumpAnim();
             }
             cSpinControl& spin = *Unknown5AE0;

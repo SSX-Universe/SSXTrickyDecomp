@@ -1,10 +1,8 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
-// The inline constructors have out-of-line copies in ai/aistate.
-#pragma interface
-
 #include "math/vector.h"
+#include "realmem.h"
 #include "ai/animbank.h"
 #include "path/pathsys.h"
 #include "ai/skelsequence.h"
@@ -81,8 +79,6 @@ public:
     // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
     t3Vector getUnknown108() const { return Unknown108[0]; }
 
-    // Descriptive name: Clears the joints' angles.
-    void clearJointAngles();
     cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
     // Descriptive name: Removes all animations from the blend.
     void reset();
@@ -94,6 +90,9 @@ public:
     // Descriptive name.
     int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
     t3Vector getMiddle() const { return Unknown108[0]; } // descriptive name
+
+    // Descriptive name: Clears the joints' angles.
+    void clearJointAngles() { MEM_fill(Unknown000, 0, sizeof(Unknown000)); }
 
     /* 0x000 */ t3Vector Unknown000[22]; // the joints' angles
     /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions; the first is the middle of the rider's turns
@@ -118,7 +117,6 @@ class cAIUnknown79C {
 public:
     cAIUnknown79C();
     ~cAIUnknown79C();
-    void func_00123060(int first, int second);
     void func_002070A8();
     // Descriptive name: Draws the model's shadow with the player's shadow projection.
     void renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
@@ -165,6 +163,12 @@ public:
     void setLoaded(int loaded) { Unknown3F14 = loaded; }
     t4Matrix* getBoneMatrices() { return Unknown3D80; }
     cAIUnknown7C0* getSkeletons() { return Unknown24; }
+
+    void func_00123060(int first, int second)
+    {
+        First.create(first);
+        Second.create(second);
+    }
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
@@ -292,8 +296,6 @@ public:
 };
 // Descriptive name: One record per venue, indexed by tVenue.
 extern tAIUnknownRecord gVenueRecords[];
-// Descriptive name: keeps how each rider feels about the player at the end of a race.
-void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
 // marker 0xDEADBEF1 when written).
