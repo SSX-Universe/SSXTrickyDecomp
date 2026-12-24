@@ -74,10 +74,10 @@ INCLUDE_ASM("ui/overlayman", formatRaceTime__FiPUs);
 void formatRaceTime(int time, unsigned short* out)
 {
     if (time == 50000) {
-        formatText(out, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvDidNotFinish));
+        formatText(out, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOvDidNotFinish));
     } else if (time < 0) {
         formatText(out,
-            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvNotApplicable));
+            LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOvNotApplicable));
     } else if (time > 359999) {
         widenText(out, "59:59.99");
     } else {
@@ -1472,7 +1472,7 @@ void cResultsOverlay::drawHeader(float y)
     gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
     gShapeRenderer.scaleAlpha(TextAlpha);
     top += 7.0f;
-    cUnknownTextTable* texts = static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
+    const void* texts = cAppMan::TheAppMan->TextTable;
     TitleFont->textShadowed(0.78f, 116.0f, top,
         LOCALE_getstr(texts, gGameData.getTrackNameId(gGameData.Roster.Course)));
 }
@@ -2433,14 +2433,14 @@ void cPopAsyncLoadOverlay::renderBack()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
     cFont* font = cAppMan::TheAppMan->MenuFont;
     float width = 600.0f -
-        font->textExtent(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading), 0,
+        font->textExtent(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVLoading), 0,
         1.0f);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;
     gShapeRenderer.Colour.G = 1.0f;
     gShapeRenderer.Colour.B = 1.0f;
     font->textShadowed(1.0f, width, 440.0f,
-                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading));
+                       LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVLoading));
     fSin(Frames * (1.0f / 120.0f) * EA::Math::kPi);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;
@@ -4216,9 +4216,9 @@ cUnlockedOverlay::cUnlockedOverlay()
 INCLUDE_ASM("ui/overlayman", addUnlockLine__16cUnlockedOverlayii);
 #ifdef SKIP_ASM
 // Descriptive name: the game's text table. An inline of its own, as the table has to be read before the text's id.
-inline cUnknownTextTable* textTable()
+inline const void* textTable()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
+    return cAppMan::TheAppMan->TextTable;
 }
 
 // Several things of a kind get one line with their number, a single one is named.
@@ -4974,9 +4974,9 @@ void cSaveOverlay::drawCardWarning()
 {
     const unsigned short* message;
     if (mpMemCard->IsRemovable()) {
-        message = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVDontRemoveCard);
+        message = LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVDontRemoveCard);
     } else {
-        message = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVDontTurnOffPower);
+        message = LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVDontTurnOffPower);
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
     cTextBlock text;
@@ -6134,7 +6134,7 @@ void cHelpRaceOverlay::onShow(int arg)
     clear();
     SelectedEntry = 0;
     NumEntries = 0;
-    Entries[0].Text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvOptionContinue);
+    Entries[0].Text = LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOvOptionContinue);
     Entries[0].Id = 0;
 }
 #endif

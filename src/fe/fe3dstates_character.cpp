@@ -860,7 +860,7 @@ void cFE3DStateTrickBook::showPageTotal(int count)
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
-    formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kTT_numtricks), total,
+    formatText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kTT_numtricks), total,
         NumTricks);
     TotalText->setUnicodeString(text);
     TotalText->getSize(&size);

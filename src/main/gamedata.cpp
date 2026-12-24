@@ -24,7 +24,7 @@
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    return LOCALE_getstr(cAppMan::TheAppMan->TextTable, id);
 }
 #endif
 
@@ -948,7 +948,7 @@ INCLUDE_ASM("main/gamedata", getRankText__9cGameDatai);
 #ifdef SKIP_ASM
 const unsigned short* cGameData::getRankText(int id)
 {
-    cUnknownTextTable* table = static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
+    const void* table = cAppMan::TheAppMan->TextTable;
     return LOCALE_getstr(table, getRankTextId(id));
 }
 #endif

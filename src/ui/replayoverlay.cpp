@@ -54,7 +54,7 @@ INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::cReplayControlOverlay()
 {
-    copyText(Title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVReplayTitle));
+    copyText(Title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVReplayTitle));
     MessageFont = cAppMan::TheAppMan->MenuFont;
     TitleFont = cAppMan::TheAppMan->TitleFont;
     tRect extent;

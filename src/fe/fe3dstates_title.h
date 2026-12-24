@@ -60,12 +60,11 @@ void enterDifficultySelect(tFE3DStage* stage);
 // Descriptive name: the venue at each place of the front end's lists.
 extern const char kFrontEndVenueOrder[10];
 class cGameData;
-class cUnknownTextTable;
 class cFE3DWList;
 // Descriptive name: the game's texts.
-inline cUnknownTextTable* getTextTable()
+inline const void* getTextTable()
 {
-    return static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
+    return cAppMan::TheAppMan->TextTable;
 }
 // Descriptive name: turns the tween of a visible thing round, so that it goes away.
 inline void reverseTween(cFE3DThing* thing)

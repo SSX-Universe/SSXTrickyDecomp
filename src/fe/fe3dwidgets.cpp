@@ -964,7 +964,7 @@ void cFE3DWNameEntry::renderText()
             float scale = TextScale * kNameEntryLastCellScale;
             float textY = y + font->MaxCharHeight * (TextScale - kNameEntryLastCellScale) * 0.5f;
             font->textCentred(scale, x, textY,
-                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kHSButtonEnd));
+                          LOCALE_getstr(cAppMan::TheAppMan->TextTable, kHSButtonEnd));
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
@@ -1176,7 +1176,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__10cFE3DWTexti);
 #ifdef SKIP_ASM
 void cFE3DWText::setUnicodeStringByID(int id)
 {
-    setUnicodeStringPrivate(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id));
+    setUnicodeStringPrivate(LOCALE_getstr(cAppMan::TheAppMan->TextTable, id));
     TextID = id;
     IsUnicode = 1;
 }
@@ -1296,7 +1296,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__20cFE3DWSingleLineTexti);
 #ifdef SKIP_ASM
 void cFE3DWSingleLineText::setUnicodeStringByID(int id)
 {
-    Text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    Text = LOCALE_getstr(cAppMan::TheAppMan->TextTable, id);
     TextID = id;
     IsWideText = 1;
 }
@@ -1616,7 +1616,7 @@ void cFE3DScrollingText::renderText()
     graphics->SetDrawLayer(saved + DrawLayer);
     for (int i = 0; i < NumLines; i++) {
         if (Lines[i] != -1 &&
-            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+            *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                 Lines[i]) != kBlankLineMark[0]) {
             float alpha = 1.0f;
             if (i == 0) {
@@ -1633,10 +1633,10 @@ void cFE3DScrollingText::renderText()
                 alpha = 1.0f - alpha;
             }
             int heading =
-                *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                *LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                     Lines[i]) == kHeadingMark[0];
             const unsigned short* text =
-                LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Lines[i]);
+                LOCALE_getstr(cAppMan::TheAppMan->TextTable, Lines[i]);
             if (heading) {
                 font = Font;
                 text++;

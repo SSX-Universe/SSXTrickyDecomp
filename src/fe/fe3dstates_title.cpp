@@ -603,7 +603,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
     int afterHeading = -1; // -1 for the first line
     for (int i = first; i <= last; i++) {
-        const unsigned short* text = LOCALE_getstr(getTextTable(), i);
+        const unsigned short* text = LOCALE_getstr(cAppMan::TheAppMan->TextTable, i);
         cFE3DWSingleLineText* line;
         float scale;
         bool shadow;
@@ -2194,30 +2194,35 @@ void cFE3DStateVenueSel::showHelpText(cFE3DWidget* widget)
         if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenuePipedream)) {
             copyText(text, LOCALE_getstr(getTextTable(), kFEHelp_PipeDreamUnlocked));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenuePipedream)));
+            copyText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenuePipedream)));
         }
     } else if (track == kVenueUntracked) {
         if (gGameData.isCourseOpen(kGameModePracticeFreeride, kVenueUntracked)) {
             copyText(text, LOCALE_getstr(getTextTable(), kFEHelp_UntrackedUnlocked));
         } else {
-            copyText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenueUntracked)));
+            copyText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(kVenueUntracked)));
         }
     } else {
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModePracticeTimedRace:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kSTRRaceOrShowoff));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kSTRRaceOrShowoff));
             break;
         case kGameModePracticeRace:
         case kGameModeCircuitRace:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kEventRace));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kEventRace));
             break;
         case kGameModePracticeShowoff:
         case kGameModeCircuitShowoff:
-            formatText(text, LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
-                          LOCALE_getstr(getTextTable(), kEventShowOff));
+            formatText(text,
+                LOCALE_getstr(getTextTable(), gGameData.getLockedVenueTextId(track)),
+                LOCALE_getstr(getTextTable(), kEventShowOff));
             break;
         case kGameModePracticeKnockdown:
         case kGameModeLesson:

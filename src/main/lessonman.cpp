@@ -111,7 +111,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
     InputFile = 0;
-    InputFile = new ("inputbig", 0) cUnknown23BB70;
+    InputFile = new ("inputbig", 0) cBigFile;
     InputFile->open(path, 0);
     cInput* input = player->Input;
     input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);

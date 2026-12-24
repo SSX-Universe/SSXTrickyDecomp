@@ -9,8 +9,7 @@
 #include "bx/appman.h"
 #include "main/gamedata.h"
 #include "render/bxps2tex.h"
-
-class cUnknownTextTable;
+#include "reallocale.h"
 
 class cScreenOverlay;
 class cGameData;
@@ -29,13 +28,12 @@ void drawWrappedText(const char* text, float x, float y, float width, float scal
 class cFont;
 class t4Vector;
 
-const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id); // the text of a string id
 // Descriptive name: copies a 16-bit text and returns dest.
 unsigned short* copyText(unsigned short* dest, const unsigned short* src);
 // Descriptive name: appText. The text of a string id from the application's table.
 inline const unsigned short* appText(int id)
 {
-    return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
+    return LOCALE_getstr(cAppMan::TheAppMan->TextTable, id);
 }
 // Descriptive name: sprintf with a 16-bit text and a 16-bit format.
 void formatText(unsigned short* out, const unsigned short* format, ...);

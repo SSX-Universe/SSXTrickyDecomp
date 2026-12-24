@@ -4,7 +4,6 @@
 #include "cdvd_internal.h"
 #include "reallocale.h"
 
-class cUnknownTextTable;
 
 // Descriptive name: a little-endian number of the given width.
 static inline unsigned int getLittleEndian(const void* src, int bytes)
@@ -84,7 +83,7 @@ int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index)
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_getstr__FP17cUnknownTextTablei);
+INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_getstr);
 #ifdef SKIP_ASM
 // Descriptive name: a language's string by its number, 0 if it has no such string.
 static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, int id)
@@ -98,17 +97,16 @@ static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, i
 
 // The string of an id in the current language, or 0 when it is out of range. A file with an
 // index maps the id through it first.
-const unsigned short* LOCALE_getstr(cUnknownTextTable* table, int id)
+const unsigned short* LOCALE_getstr(const void* data, int id)
 {
-    const char* data = reinterpret_cast<const char*>(table);
-    const LOCALE_HEADER* header = reinterpret_cast<const LOCALE_HEADER*>(table);
+    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(data);
 
     if (getLittleEndian(&header->flags, 4) & LOCALEF_INDEX) {
         id = getstringidbyindex(
-            id, reinterpret_cast<const LOCALE_INDEX*>(data + getLittleEndian(&header->chunksize, 4)));
+            id, reinterpret_cast<const LOCALE_INDEX*>(static_cast<const char*>(data) + getLittleEndian(&header->chunksize, 4)));
     }
     const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
-        data + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
+        static_cast<const char*>(data) + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
     return getstring(language, id);
 }
 #endif

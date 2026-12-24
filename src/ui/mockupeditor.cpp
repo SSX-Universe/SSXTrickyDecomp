@@ -201,7 +201,7 @@ void cMockupItem::render(int selected)
         char text[0x80];
         strcpy(text, "");
         if (Type == MOCKUPITEM_STRINGID) {
-            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), TextId));
+            narrowText(text, LOCALE_getstr(cAppMan::TheAppMan->TextTable, TextId));
         } else if (Type == MOCKUPITEM_TEXT) {
             libc__strcpy_newlib_(text, Text);
         }

@@ -50,25 +50,25 @@ void onFileLoaded(int handle);
 void finishBigFileRequest(int handle, void* data, int result);
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", __14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", __8cBigFile);
 #ifdef SKIP_ASM
-cUnknown23BB70::cUnknown23BB70()
+cBigFile::cBigFile()
 {
     reset();
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", _$_14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", _$_8cBigFile);
 #ifdef SKIP_ASM
-cUnknown23BB70::~cUnknown23BB70()
+cBigFile::~cBigFile()
 {
     close();
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", reset__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", reset__8cBigFile);
 #ifdef SKIP_ASM
-void cUnknown23BB70::reset()
+void cBigFile::reset()
 {
     Handle = -1;
     MEM_fill(Name, 0, sizeof(Name));
@@ -76,10 +76,10 @@ void cUnknown23BB70::reset()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", open__14cUnknown23BB70PCci);
+INCLUDE_ASM("bx/asyncbigfile", open__8cBigFilePCci);
 #ifdef SKIP_ASM
 // Mounts the archive if it exists, with the file library's memory flags set for the call.
-bool cUnknown23BB70::open(const char* path, int flags)
+bool cBigFile::open(const char* path, int flags)
 {
     libc__strcpy_newlib_(Name, path);
     int oldFlags = mb_default;
@@ -93,9 +93,9 @@ bool cUnknown23BB70::open(const char* path, int flags)
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", close__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", close__8cBigFile);
 #ifdef SKIP_ASM
-bool cUnknown23BB70::close()
+bool cBigFile::close()
 {
     bool closed = false;
     if (Mounted) {

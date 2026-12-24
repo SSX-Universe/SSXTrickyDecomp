@@ -679,7 +679,7 @@ void cFEStateMCOverlay::SetState(int state)
             if (mState == kMCOverlay_Load) {
                 if (mpMemCard->IsFileSlotDisabled(i)) {
                     copyText(title,
-                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
+                        LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty));
                 } else {
                     mpMemCard->GetTitleString(i, title);
                 }
@@ -731,7 +731,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", showDialog__17cFEStateMCOverlayibi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::showDialog(int id, bool visible, int flags)
 {
-    showDialog(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id), visible, flags);
+    showDialog(LOCALE_getstr(cAppMan::TheAppMan->TextTable, id), visible, flags);
 }
 #endif
 
@@ -911,7 +911,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", showMessage__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::showMessage(int id)
 {
-    showMessage(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id));
+    showMessage(LOCALE_getstr(cAppMan::TheAppMan->TextTable, id));
 }
 #endif
 
@@ -988,8 +988,8 @@ void cFEStateMCOverlay::updateFileButtons()
             return;
         }
     }
-    if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty),
-               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty)) * 2) ==
+    if (memcmp(title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty),
+               textLength(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty)) * 2) ==
                0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
@@ -1000,8 +1000,8 @@ void cFEStateMCOverlay::updateFileButtons()
         if (second) {
             second->setEnabled(0);
         }
-    } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVBrokenData),
-                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+    } else if (memcmp(title, LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVBrokenData),
+                      textLength(LOCALE_getstr(cAppMan::TheAppMan->TextTable,
                       kOVBrokenData)) * 2) == 0) {
         first->setEnabled(0);
         if (second) {
@@ -1061,7 +1061,7 @@ void cFEStateMCOverlay::clearFileList()
     do {
         cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i));
         static_cast<cFE3DWSingleLineText*>(entry->Widget)
-            ->setUnicodeString(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVEmpty));
+            ->setUnicodeString(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVEmpty));
         if (mFileType == kMCFileType_Settings) {
             break;
         }

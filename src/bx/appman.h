@@ -205,7 +205,7 @@ public:
     /* 0x048 */ int mMusicBigFile; // data/audio/music.big
     /* 0x04C */ int mSpeechBigFile; // data/audio/speech.big
     // Descriptive name: The table of the game's texts in the chosen language, read from the locale file.
-    /* 0x050 */ void* TextTable; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
+    /* 0x050 */ void* TextTable; // a buffer the locale file is read into (LOCALE_HEADER)
     /* 0x054 */ int TextTableSize; // the size of the buffer, which only grows
     // Descriptive name: The language the game runs in.
     /* 0x058 */ tLanguage Language; // the language
@@ -214,7 +214,7 @@ public:
     // Descriptive name: The font of the menus.
     /* 0x060 */ cFont* MenuFont; // the menu font
     /* 0x064 */ cModelNameList Unknown64;
-    /* 0x698 */ cUnknown23BB70 CourseArchive; // open while the course loads
+    /* 0x698 */ cBigFile CourseArchive; // open while the course loads
     // Descriptive name: The graphics manager.
     /* 0x724 */ cGraphicsMan* GraphicsMan;
     // Descriptive name: The pictures of the menus and the race display.

@@ -29,7 +29,7 @@ INCLUDE_ASM("fe/fe3dscenelist", render__10cFE3DScene);
 #ifdef SKIP_ASM
 void cFE3DScene::render()
 {
-    cUnknown270218 matrix;
+    cFE3DMatrix matrix;
     static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
     cListFE3DRenderOp op;
     op.Matrix = reinterpret_cast<int>(&matrix);
@@ -83,7 +83,7 @@ INCLUDE_ASM("fe/fe3dscenelist", __tf23cListFE3DFindHashNameOp);
 
 INCLUDE_ASM("fe/fe3dscenelist", _$_23cListFE3DFindHashNameOp);
 
-INCLUDE_ASM("fe/fe3dscenelist", _$_14cUnknown270218);
+INCLUDE_ASM("fe/fe3dscenelist", _$_11cFE3DMatrix);
 
 INCLUDE_ASM("fe/fe3dscenelist", func_00270238);
 
