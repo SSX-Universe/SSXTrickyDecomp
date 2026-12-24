@@ -39,6 +39,8 @@ extern tMenuCommand kCommandIcons[17];
 
 extern const char D_003AE5C8[]; // an empty string
 
+INCLUDE_RODATA("fe/fe3dstate", D_003AE4D0);
+
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE510);
