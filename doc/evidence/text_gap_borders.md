@@ -301,7 +301,6 @@ borders. They become one unit only when it is certain which file the small unit 
 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
-| `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
 | `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
 
 ## Small units folded in
@@ -410,6 +409,7 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 | 108378-109858 | `_Unknown/tu_00108378` | `_Unknown/tu_00108378`, `_Unknown/tu_00109308` | cAirMotion::resolve (0x108378, first unit) calls the product of two quaternions (5 copies in retail) and t3Vector's scaling (13 copies) and the first unit has no copy; the next ones are 0x109728 and 0x109828, at the end of the second unit, whose own code calls neither. Both units hold only cAirMotion's functions, and the only static initialiser is 0x1096A8 | the copies 0x109728 to 0x109828 behind the static initialiser end the file |
 | 1CBBC8-1CE490 | `render/lightman` | `_Unknown/tu_001CBDB8`, `render/lightman` | cLensFXObjNode::func_001CC190 (first unit) calls t3Vector's division by a float (6 copies in retail) and product by parts (10 copies) and the first unit has no copy; the next ones are 0x1CE088 and 0x1CE0C0 in the second unit, whose own code calls neither. cLensFXObjNode's functions stand in both, its type info 0x1CE008 in the second | the copy of operator delete 0x1CE450 ends the file; cMemCard's code follows from 0x1CE490 |
 | 202520-203E88 | `_Unknown/tu_00202520` | `_Unknown/tu_00202520`, `_Unknown/tu_00203A40` | func_00202758 and func_00202B00 (first unit) call t3Vector's scaling (13 copies in retail) and the first unit has no copy; the next one is 0x203DC8 in the second unit, whose own code doesn't call it. No static initialiser and nothing else that GCC writes at the end of a file stands between | type info 0x203DF8 and the copies up to 0x203E88 end the file |
+| 16E6B0-16E870 | `_Unknown/tu_0016E6B0` | `_Unknown/tu_0016E6B0`, `_Unknown/tu_0016E7F0`, `_Unknown/tu_0016E830` | CamDirector's destructor (0x16E7C0, first unit) calls operator delete, which GCC writes into every object that needs it, and the first unit has no copy; the next one is 0x16E830, the whole third unit. The second unit is the type info of cOfflineObject, CamDirector's base, and its name string (0x380640) stands in one run with CamDirector's (0x380210, used by 0x16E770): 39 strings and their base tables without a repeat | the copy of operator delete 0x16E830 ends the file; tCamData's code follows from 0x16E870 |
 
 ## Small units kept
 
@@ -417,7 +417,6 @@ in the `jal` says nothing about the file. The owner agreed to these joins on 202
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
