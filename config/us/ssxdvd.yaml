@@ -151,8 +151,7 @@ segments:
       - [0x6e990, cpp, camera/camanimation]  # descriptive
       - [0x6ed68, cpp, camera/camcamera]  # descriptive
       - [0x6ef80, cpp, camera/camfile]  # descriptive
-      - [0x6f4c0, cpp, camera/camfileload]  # descriptive
-      - [0x6f518, cpp, camera/offlineobject]  # descriptive
+      - [0x6f4c0, cpp, camera/offlineobject]  # descriptive
       - [0x6f6b0, cpp, camera/camdirector]  # descriptive
       - [0x6f870, cpp, _Unknown/tu_0016E870]
       - [0x6f8f0, cpp, camera/camdata]  # descriptive
@@ -717,7 +716,7 @@ segments:
       - [0x27fe60, .rodata, camera/camanimation]
       - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x280b98, .rodata, camera/camfileload]
+      - [0x280b98, .rodata, camera/offlineobject]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x2811f0, .rodata, camera/camdirector]
       - [0x281840, rodata]  # the literals and type names of units behind camera/camdirector, nothing reads them; which units isn't proved

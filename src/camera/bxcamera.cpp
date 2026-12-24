@@ -27,6 +27,7 @@ struct tCamModeName {
 #include "ai/aiworld.h"
 #include "bx/bxutil.h"
 #include "camera/camcontrol.h"
+#include "camera/camfile.h"
 #include "object/scriptnode.h"
 #include "math/eamath.h"
 #include "replay/replay.h"

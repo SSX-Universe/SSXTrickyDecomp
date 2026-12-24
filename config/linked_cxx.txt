@@ -198,7 +198,7 @@ intersect/aifwddiff
 object/objnodes
 intersect/overlapman
 camera/camcamera
-camera/camfileload
+camera/offlineobject
 ai/computer
 path/basepath
 render/ps2bezierman

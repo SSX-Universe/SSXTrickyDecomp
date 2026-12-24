@@ -569,7 +569,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_0016D990` | `src/camera/camanimation` | descriptive | CamAnimation |
 | `tu_0016DD68` | `src/camera/camcamera` | descriptive | CamCamera |
 | `tu_0016DF80` | `src/camera/camfile` | descriptive | finds the records of the camera files |
-| `tu_0016E4C0` | `src/camera/camfileload` | descriptive | the one function that loads a camera file |
 | `tu_0016E518` | `src/camera/offlineobject` | descriptive | cOfflineObject |
 | `tu_0016E6B0` | `src/camera/camdirector` | descriptive | CamDirector |
 | `tu_0016E8F0` | `src/camera/camdata` | descriptive | tCamData |
@@ -644,3 +643,4 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00126948` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
 | `tu_00126FC0` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
 | `tu_00127298` | `src/ai/boardercontrol` | descriptive | cBoarder's control of the rider: lean, crouch, brake and jump; SSX 3 has setupLean and setupCrouchBrake in ai/ridercontrol; joined |
+| `tu_0016E4C0` | `src/camera/offlineobject` | descriptive | reads a camera file and finds cOfflineObject's records in it; joined |

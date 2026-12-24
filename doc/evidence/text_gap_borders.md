@@ -54,8 +54,8 @@ from splat's empty functions and are no evidence of a file.
 | 167208-168360 | `ai/aggressionmanager` | static initialiser 0x167180 ends the file before it | - |
 | 16B9A0-16BCB0 | `main/raceprogress` | per-file copy of __builtin_delete 0x16B960 ends the file before it | `main/raceprogress` (0x16BBA0 shares class tAIUnknown320C with it) |
 | 16DD68-16DF80 | `camera/camcamera` | static initialiser 0x16DBE8; type info 0x16DCE8 (2); per-file copy of __builtin_delete 0x16DD28 end the file before it | - |
-| 16DF80-16E4C0 | `camera/camfile` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `camera/camfileload` |
-| 16E518-16E6B0 | `camera/offlineobject` | none: it starts where the unit before ends | `camera/camfileload` |
+| 16DF80-16E4C0 | `camera/camfile` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `camera/offlineobject` |
+| 16E518-16E6B0 | `camera/offlineobject` | none: it starts where the unit before ends | `camera/offlineobject` |
 | 16E6B0-16E870 | `camera/camdirector` | static initialiser 0x16E630 ends the file before it | - |
 | 16E870-16E8F0 | `_Unknown/tu_0016E870` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
 | 16E8F0-170470 | `camera/camdata` | static initialiser 0x16E870 ends the file before it | - |

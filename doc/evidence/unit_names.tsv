@@ -23,7 +23,7 @@ _Unknown/tu_00169E38	main/riderstats	descriptive	sets up the riders and their st
 _Unknown/tu_0016D990	camera/camanimation	descriptive	CamAnimation
 _Unknown/tu_0016DD68	camera/camcamera	descriptive	CamCamera
 _Unknown/tu_0016DF80	camera/camfile	descriptive	finds the records of the camera files
-_Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads a camera file
+_Unknown/tu_0016E4C0	camera/offlineobject	descriptive	reads a camera file and finds cOfflineObject's records in it; joined
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
