@@ -27,6 +27,17 @@ enum eVolumeControl {
     keVolumeControl_Num = 7
 };
 
+// The sound presets, after the options menu's texts (kFETastyMix and on); the debug menu has a table of them too.
+enum tSoundPreset {
+    kSoundPreset_TastyMix = 0,
+    kSoundPreset_NoSpeech = 1,
+    kSoundPreset_NoMusic = 2,
+    kSoundPreset_SFXOnly = 3,
+    kSoundPreset_MusicOnly = 4,
+    kSoundPreset_NoSound = 5,
+    kSoundPreset_Count = 6,
+};
+
 // Descriptive name: the sound banks. Up to TRICKY they have the words of data/config/banks.inf (TRACK is its "BANK").
 enum tSoundBank {
     SOUND_BANK_MAIN = 0,

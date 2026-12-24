@@ -650,7 +650,7 @@ void cGame::func_00180C70()
     if (Replay) {
         gGameData.loadReplay();
         if (Replay->Loaded) {
-            gAnimBankMan.loadMode(1, 1, 0, 0);
+            gAnimBankMan.loadMode(kAnimBanks_Race, 1, 0, 0);
         }
     }
 }
