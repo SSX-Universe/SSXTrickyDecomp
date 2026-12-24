@@ -82,7 +82,8 @@ int ShouldSay(cBXAudio* audio, int kind);
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
 // Descriptive name: the sound and the line for a speed boost.
 void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider);
-void func_00234308(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: the sound and the line for the boost of script command 18.
+void PlayBoostIcon(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Adds the sample handle of a character script's speech to its queue.
 void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.

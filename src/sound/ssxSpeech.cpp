@@ -43,13 +43,13 @@ int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the announcer's kinds of remarks, the rows of kLineChances. 19 to 22 are types of path events.
+// Descriptive name: the announcer's kinds of remarks, the rows of kLineChances.
 enum tRemarkKind {
     REMARK_TRICK_SMALL, REMARK_TRICK_GOOD, REMARK_TRICK_BIG, REMARK_SCORE_EVENT, REMARK_REPEATED_TRICK,
     REMARK_EVENT_START, REMARK_RANKING_CHANGE, REMARK_PUNCH, REMARK_WIPEOUT, REMARK_TURBO_USE,
-    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_PATH_EVENT_19_OR_20,
-    REMARK_PATH_EVENT_21, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_EVENT_22, REMARK_UBER_START,
-    REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_FINISH_LINE, REMARK_UBER_TRICK, NUM_REMARKS
+    REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_SHORTCUT_START,
+    REMARK_SHORTCUT_COMPLETE, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_BIG_JUMP, REMARK_UBER_START,
+    REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_RESET, REMARK_UBER_TRICK, NUM_REMARKS
 };
 
 // Descriptive name: The chance out of 1024 of each kind of line, for each of ten levels of talkativeness.
@@ -832,7 +832,7 @@ void cBXAudio::SayResultsScreen()
                 next = 4;
                 break;
             }
-            addResultsLineEvent(0xB, next, language, kind);
+            addNextLevelEvent(0xB, next, language, kind);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
             int best = 0;
             int player = 0;
@@ -868,7 +868,7 @@ void cBXAudio::SayResultsScreen()
         // The match needs the named result (98.3% with the call in the test).
         bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != kMedalNone;
         if (medal) {
-            addResultsLineEvent(0x11, 4, language, kind);
+            addNextLevelEvent(0x11, 4, language, kind);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
         }
     }
@@ -2355,16 +2355,16 @@ void cBXAudio::SayRiderAngry(cBoarder* rider, cBoarder* opponent)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayPathEvent22__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayPathBigJump__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::SayPathEvent22(cBoarder* rider)
+void cBXAudio::SayPathBigJump(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
-        ShouldSay(this, REMARK_PATH_EVENT_22) &&
+        ShouldSay(this, REMARK_PATH_BIG_JUMP) &&
         rider == GetFocusRider(-1)) {
-        addPathEvent22Event();
+        addPathBigJumpEvent();
     }
 }
 #endif
@@ -2434,17 +2434,17 @@ void cBXAudio::SayBigJump(cBoarder* rider, int isNaturalAir)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayFinishLine__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", SayReset__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::SayFinishLine(cBoarder* rider)
+void cBXAudio::SayReset(cBoarder* rider)
 {
     if (rider->FinishTime < 0 &&
         !ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
         rider == GetFocusRider(-1) &&
         MusicSection &&
-        ShouldSay(this, REMARK_FINISH_LINE)) {
-        addFinishLineEvent();
+        ShouldSay(this, REMARK_RESET)) {
+        addResetEvent();
     }
 }
 #endif
@@ -2659,28 +2659,28 @@ void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_00234308__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/ssxSpeech", PlayBoostIcon__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00234308(cBXAudio* audio, cBoarder* rider)
+void PlayBoostIcon(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Driver == kDriver_Player) {
         audio->SFX_Begin(SOUND_BANK_MAIN, 0x72);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(keVolumeControl_SFX));
         audio->SFX_End();
-        func_0022EED8(1);
+        addBoostIconEvent(1);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayPathEvent19Or20__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/ssxSpeech", SayShortcutStart__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::SayPathEvent19Or20(cBoarder* rider, int which)
+void cBXAudio::SayShortcutStart(cBoarder* rider, int which)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
-        ShouldSay(this, REMARK_PATH_EVENT_19_OR_20)) {
+        ShouldSay(this, REMARK_SHORTCUT_START)) {
         int parameter = 0;
         switch (which) {
         case 1:
@@ -2691,21 +2691,21 @@ void cBXAudio::SayPathEvent19Or20(cBoarder* rider, int which)
             parameter |= 1;
             break;
         }
-        addPathEvent19Or20Event(parameter);
+        addShortcutStartEvent(parameter);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayPathEvent21__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/ssxSpeech", SayShortcutComplete__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void cBXAudio::SayPathEvent21(cBoarder* rider, int)
+void cBXAudio::SayShortcutComplete(cBoarder* rider, int)
 {
     if (!ReplayMode() &&
         rider->FinishTime < 0 &&
         rider->Driver == kDriver_Player &&
         gGameData.Roster.Mode != kGameModeLesson &&
-        ShouldSay(this, REMARK_PATH_EVENT_21)) {
-        addPathEvent21Event();
+        ShouldSay(this, REMARK_SHORTCUT_COMPLETE)) {
+        addShortcutCompleteEvent();
     }
 }
 #endif

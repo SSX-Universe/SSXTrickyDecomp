@@ -67,7 +67,7 @@ enum tRaceBankSound {
     kRaceSound_TurboHigh = 0x78, // by how full the boost bar is
     kRaceSound_TurboMiddle = 0x79,
     kRaceSound_TurboLow = 0x7A,
-    kRaceSound_FinishLine = 0x7B,
+    kRaceSound_Reset = 0x7B,
     kRaceSound_PointMove = 0x7C,
     kRaceSound_ReplayPanelMove = 0x7D,
     kRaceSound_Pause = 0x7E,
@@ -2526,12 +2526,12 @@ void cBXAudio::FadeRiderSound(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", PlayFinishLine__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", PlayReset__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void cBXAudio::PlayFinishLine(cBoarder* rider)
+void cBXAudio::PlayReset(cBoarder* rider)
 {
-    SayFinishLine(rider);
-    SFX_Begin(SOUND_BANK_MAIN, kRaceSound_FinishLine);
+    SayReset(rider);
+    SFX_Begin(SOUND_BANK_MAIN, kRaceSound_Reset);
     OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX));
     SFX_End();
     STREAM_Purge(SOUND_STREAM_CHARACTER);

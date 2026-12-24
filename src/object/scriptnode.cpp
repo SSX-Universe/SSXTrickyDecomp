@@ -363,7 +363,7 @@ int cScriptNode::runCommand()
         break;
     case 18:
         Rider->func_0011E930(command->Args[0].Real);
-        func_00234308(gpBXAudio, Rider);
+        PlayBoostIcon(gpBXAudio, Rider);
         break;
     case kScript_RunScript:
         if (command->Args[0].Integer >= 0) {

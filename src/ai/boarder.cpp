@@ -726,7 +726,7 @@ void cBoarder::resetToPath(float time)
         return;
     }
     if (Driver == kDriver_Player) {
-        gpBXAudio->PlayFinishLine(this);
+        gpBXAudio->PlayReset(this);
     }
     tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == kGameModePracticeKnockdown) {
@@ -1094,16 +1094,16 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
                     }
                     break;
                 case 19:
-                    gpBXAudio->SayPathEvent19Or20(this, 0);
+                    gpBXAudio->SayShortcutStart(this, 0);
                     break;
                 case 20:
-                    gpBXAudio->SayPathEvent19Or20(this, 1);
+                    gpBXAudio->SayShortcutStart(this, 1);
                     break;
                 case 21:
-                    gpBXAudio->SayPathEvent21(this, 0);
+                    gpBXAudio->SayShortcutComplete(this, 0);
                     break;
                 case 22:
-                    gpBXAudio->SayPathEvent22(this);
+                    gpBXAudio->SayPathBigJump(this);
                     break;
                 case PE_FinishLine:
                     if (LapsLeft == 0) {

@@ -435,16 +435,16 @@ public:
     void SayUnlocked();
     // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.
     void SayTrick(cBoarder* rider, const tTrickNameDef* trick, int points);
-    // Descriptive name: has the announcer comment path event 22.
-    void SayPathEvent22(cBoarder* rider);
+    // Descriptive name: has the announcer comment a big jump of the path, path event 22.
+    void SayPathBigJump(cBoarder* rider);
     // Descriptive name: says the player's change of the ranking.
     void SayRankingChange(cBoarder* rider, int previous, int current);
     // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
     void SayTimeUp();
-    // Descriptive name: has the announcer comment path event 19 (0) or 20 (1).
-    void SayPathEvent19Or20(cBoarder* rider, int value);
-    // Descriptive name: has the announcer comment path event 21.
-    void SayPathEvent21(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment the start of a shortcut, path event 19 (0) or 20 (1).
+    void SayShortcutStart(cBoarder* rider, int value);
+    // Descriptive name: has the announcer comment a shortcut that is done, path event 21.
+    void SayShortcutComplete(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
     // Descriptive name: Plays the menu's select sound.
     void PlayMenuSelect();
@@ -501,10 +501,10 @@ public:
     void SayWipeout(cBoarder* rider);
     // Descriptive name: Lets one of two riders speak when one passes the other.
     void PositionChangeSpeech(cBoarder* rider, cBoarder* other);
-    // Descriptive name: Plays the sounds for the finish line.
-    void PlayFinishLine(cBoarder* rider);
-    // Descriptive name: Sends the announcer's speech event for the focused player crossing the finish line.
-    void SayFinishLine(cBoarder* rider);
+    // Descriptive name: the sound and the line for a player who is put back on the path.
+    void PlayReset(cBoarder* rider);
+    // Descriptive name: has the announcer comment that the rider is put back on the path.
+    void SayReset(cBoarder* rider);
     // Descriptive name: has the announcer comment a fast take-off for a long jump.
     void SayBigJump(cBoarder* rider, int isNaturalAir);
     // Descriptive name: the rider's own remark on a long jump.
