@@ -2666,7 +2666,6 @@ void cAIUnknown46C0::updateAirSwitch(cBoarderSequence* sequence)
 
 INCLUDE_ASM("ai/boarderanim", updateAirTurn__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 void cAIUnknown46C0::updateAirTurn(cBoarderSequence* sequence)
 {
     float x = Rider->Unknown27C;
@@ -2680,7 +2679,7 @@ void cAIUnknown46C0::updateAirTurn(cBoarderSequence* sequence)
         return;
     }
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
-    float rest;
+    float rest = 0.0f; // retail loads this 0 before the first test
     if (angle >= 1.5707964f) {
         rest = angle - 1.5707964f;
         sequence->setAnimID(0, kAirDirectionAnims[style][0]);
@@ -2819,7 +2818,6 @@ void cAIUnknown46C0::onUpdateASYNC_GATEROCK(cBoarderSequence* sequence)
 
 INCLUDE_ASM("ai/boarderanim", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
     float x = Rider->Unknown220.X;
@@ -2838,7 +2836,7 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
         return;
     }
     float angle = Rider->IsRidingFakie ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
-    float rest;
+    float rest = 0.0f; // retail loads this 0 before the first test
     if (angle >= 2.3561945f) {
         rest = angle - 2.3561945f;
         sequence->setAnimID(0, kPrewindAnims[style][2][index]);
