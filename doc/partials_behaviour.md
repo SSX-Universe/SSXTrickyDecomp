@@ -1,8 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea9e3e12, 102 partials; the code of none of them has changed since 99fffdc9 but
-for the offsets of a few texts.
+all the same. The PC port runs these versions. State: c88c3ff7, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
@@ -84,7 +83,7 @@ places and percentages over.
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |
 | sound/ssxSpeech | `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi` | 0x00232498 | 98.51% | same | by hand | 0x00232540 / +CC: 1 or 2 is chosen with movn instead of a branch, from the same test (points below 4000); two constants are kept in registers whose old values aren't used any more |
 | bx/asyncbigfile | `requestFile__13cAsyncBigFilePCciii` | 0x0023C210 | 99.86% | same | script |  |
-| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
+| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24, 0x0023D8A4 / +3C: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |
@@ -141,7 +140,7 @@ places and percentages over.
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
 | snd/mix/smixptch | `MIX_setpitch` | 0x002E1078 | 92.50% | same | script, by hand |  |
-| snd/mix/sfrsf | `func_002E45A0` | 0x002E45A0 | 99.73% | same | script |  |
+| snd/mix/sfrsf | `SFILTER_rsflinear` | 0x002E45A0 | 99.73% | same | script |  |
 
 ## Where the script stops
 
@@ -165,6 +164,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `SayLessonLine__8cBXAudioi`: 00231494 stores differ; 002314A8 stores differ
 - `SayNextRace__8cBXAudio`: 00232174 condition
 - `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi`: 00232540 retail has a branch on lt
+- `shiftJISToAscii__Fi`: 0023D88C r2 at the end; 0023D8A4 condition
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
