@@ -7,10 +7,10 @@ INCLUDE_ASM("libgcc/new", __nw__FUiPv);
 
 INCLUDE_ASM("libgcc/new", __vn__FUiPv);
 
-INCLUDE_ASM("libgcc/new", func_002F8B38);
+INCLUDE_ASM("libgcc/new", what__C9bad_alloc);
 
 INCLUDE_RODATA("libgcc/new", _vt$9bad_alloc);
 
 INCLUDE_ASM("libgcc/new", __tf9bad_alloc);
 
-INCLUDE_ASM("libgcc/new", func_002F8B98);
+INCLUDE_ASM("libgcc/new", _$_9bad_alloc);

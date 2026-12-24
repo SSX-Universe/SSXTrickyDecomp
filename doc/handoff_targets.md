@@ -486,8 +486,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `sce/libdma/libdma` | `func_002E6290` | 0x1c |
 | `sce/libdma/libdma` | `sceDmaGetChan` | 0x28 |
 | `sce/libgraph/graph001` | `sceGsGetGParam` | 0xc |
-| `sce/libm/libm` | `func_002F40F8` | 0x1c |
-| `sce/libm/libm` | `func_002F4388` | 0x30 |
+| `sce/libm/libm` | `fabsf` | 0x1c |
+| `sce/libm/libm` | `copysignf` | 0x30 |
 | `sce/libm/libm` | `isnanf` | 0x24 |
 | `sce/libm/libm` | `matherr` | 0x24 |
 | `sce/libmc/libmc` | `func_002F1280` | 0x30 |
