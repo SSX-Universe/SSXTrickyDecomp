@@ -86,6 +86,8 @@ def collect(units):
             if left.get("kind") != "SYMBOL_FUNCTION" or not name or name.endswith(".NON_MATCHING"):
                 continue
             size = int(left.get("size") or 0)
+            if not size:           # a branch target inside hand-written asm: `alabel` marks it as a function, without a size
+                continue
             r = right.get(name)
             # check_func.py --unit only looks at functions the C++ defines (they have instructions)
             if name in proved and r is None and not proved[name]:          # a copy of a type-info function
