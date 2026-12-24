@@ -61,27 +61,27 @@ INCLUDE_ASM("object/rollermodifier", rigidImpact__10cRigidBodyffRC8t4VectorT3);
 // speed round, scaled by elastic.
 void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN)
 {
-    t4Vector r = hitP - Pose.P;
-    t4Vector v = pointVelocity(hitP);
-    float vn = v * hitN;
+    t4Vector arm = hitP - Pose.P;
+    t4Vector velocity = pointVelocity(hitP);
+    float normalSpeed = velocity * hitN;
     if (friction != 0.0f) {
-        t4Vector vt = v - vn * hitN;
-        float lv = ~vt;
-        t4Vector vtn = vt / lv;
-        float t = vtn * ((getInvMOI() * (r % vtn)) % r);
-        float impulse = -friction * lv / (getInvM() + t);
-        t4Vector f = impulse * vtn;
-        applyImpulse(r, f);
-        v = pointVelocity(hitP);
-        vn = v * hitN;
-        if (vn > 0.0f) {
+        t4Vector slide = velocity - normalSpeed * hitN;
+        float slideSpeed = ~slide;
+        t4Vector slideDirection = slide / slideSpeed;
+        float turn = slideDirection * ((getInvMOI() * (arm % slideDirection)) % arm);
+        float impulse = -friction * slideSpeed / (getInvM() + turn);
+        t4Vector force = impulse * slideDirection;
+        applyImpulse(arm, force);
+        velocity = pointVelocity(hitP);
+        normalSpeed = velocity * hitN;
+        if (normalSpeed > 0.0f) {
             return;
         }
     }
-    float t = hitN * ((getInvMOI() * (r % hitN)) % r);
-    float impulse = -(elastic + 1.0f) * vn / (getInvM() + t);
+    float turn = hitN * ((getInvMOI() * (arm % hitN)) % arm);
+    float impulse = -(elastic + 1.0f) * normalSpeed / (getInvM() + turn);
     t4Vector force = impulse * hitN;
-    applyImpulse(r, force);
+    applyImpulse(arm, force);
 }
 #endif
 

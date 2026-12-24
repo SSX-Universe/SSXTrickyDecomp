@@ -82,24 +82,24 @@ INCLUDE_ASM("intersect/aifwddiff", takeSlot__8cBxCache);
 #ifdef SKIP_ASM
 char* cBxCache::takeSlot()
 {
-    int smallest = MAX_CACHE_HITS;
+    int fewestHits = MAX_CACHE_HITS;
     tBxCacheSlot* slots = Slots;
-    int best = 0;
+    int leastUsed = 0;
     int i;
     tBxCacheSlot* slot = slots;
     for (i = 0; i < NumSlots; i++) {
-        int sum = slot->LastHits + slot->Hits;
-        if (sum <= 0) {
+        int hits = slot->LastHits + slot->Hits;
+        if (hits <= 0) {
             break;
         }
-        if (sum < smallest) {
-            smallest = sum;
-            best = i;
+        if (hits < fewestHits) {
+            fewestHits = hits;
+            leastUsed = i;
         }
         slot++;
     }
     if (i >= NumSlots) {
-        i = best;
+        i = leastUsed;
     }
     slots[i].Hits = 2;
     return i * SlotSize + Data;

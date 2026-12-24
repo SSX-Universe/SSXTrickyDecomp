@@ -129,7 +129,7 @@ public:
     void placeHalos();
     // Descriptive name: works out where the sun of the current view is on the screen.
     void placeSun();
-    static void _drawFrameCallBack(void* data);
+    static void _drawFrameCallBack(void* lensFX);
     // Descriptive name: tests which suns and halos of the ready buffer can be seen, and draws them.
     void drawReadyBuffer();
     // Descriptive name: sets how strong all lens effects are, from 0 to 1.
@@ -153,7 +153,8 @@ public:
     /* 0x2FD4 */ float RayAlpha;
     /* 0x2FD8 */ float Intensity; // 0 to 1
 };
-// Descriptive name: makes the object that draws the lens effects, this platform's kind (visualfx/ps2lensfx).
+// Descriptive name: makes the object that draws the lens effects, this platform's kind (visualfx/ps2lensfx). flags are
+// those of new.
 cLensFXObjNode* createLensFX(int bucket, int flags);
 
 #endif /* OBJECT_LENSFX_H */

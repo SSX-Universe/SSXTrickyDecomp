@@ -66,6 +66,7 @@ public:
     virtual void makeBounds() {}
     virtual void expire(const bool runscript);
     virtual void loseFocus();
+    // The numbers are in object/nodesignals.h; what arg is depends on the signal: a time, a speed, a texture and so on.
     virtual void signal(int signal, float arg);
     // Descriptive name: takes the place and rotation a spline path gives its instance. Nothing here; cAnimObjectNode
     // overrides it.

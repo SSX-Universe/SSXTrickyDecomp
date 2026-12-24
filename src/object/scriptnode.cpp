@@ -134,14 +134,14 @@ INCLUDE_ASM("object/scriptnode", stopScript__Fi);
 #ifdef SKIP_ASM
 void stopScript(int script)
 {
-    tScriptData* data = getNamedScript(&gCourseData, script);
-    if (data) {
+    tScriptData* wanted = getNamedScript(&gCourseData, script);
+    if (wanted) {
         cBxObjNode* node = gBucketMan.first(kBucket_Objects);
         while (node) {
             cBxTypeObjNode* typed = static_cast<cBxTypeObjNode*>(node);
             if (isNodeType(typed, ATYPE_SCRIPT)) {
                 cScriptNode* scriptNode = static_cast<cScriptNode*>(typed);
-                if (scriptNode->Script == data) {
+                if (scriptNode->Script == wanted) {
                     delete scriptNode;
                     return;
                 }

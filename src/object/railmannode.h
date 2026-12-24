@@ -339,7 +339,7 @@ class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
     virtual ~cTubeEndBoostNode() {}
     // Descriptive name: sets how a rider entered the tube.
-    static void setTubeEnd(int index, int value) { gTubeEnds[index] = value; }
+    static void setTubeEnd(int riderIndex, int end) { gTubeEnds[riderIndex] = end; }
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     virtual void boostStart();
@@ -436,7 +436,7 @@ public:
     void findModelSlot();
     void render();
     // Descriptive name: draws the instance with its scrolled UVs and a texture flip's materials.
-    void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag);
+    void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int unused);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
     // Descriptive name: empties the table of the scrolled models.

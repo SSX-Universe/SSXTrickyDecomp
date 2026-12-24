@@ -14,9 +14,9 @@ public:
     // Reads the tree from data; returns the number of bytes read (0 if data is null).
     int Load(unsigned char* data, int treeID);
     // Whether a boarder's collision spheres touch the tree.
-    bool IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& overlap, t4Vector& ipos);
     bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                              t4Vector& hitPos, t4Vector& hitNorm);
+                              t4Vector& overlap, t4Vector& ipos);
     void Draw();
     void drawLeaves(int depth, const t4Vector& center, int level, int node);
 

@@ -84,16 +84,16 @@ void cAnimFrame::update(float time)
 {
     cAnimChannel** channel = reinterpret_cast<cAnimChannel**>(AnimRecord->m_pChannels);
     unsigned int bit = 1;
-    float* val = Vals;
+    float* channelValue = Vals;
     int* seg = Seg;
-    for (int i = 0; i < NUM_ANIM_CHANNELS; i++, bit <<= 1, val++) {
+    for (int i = 0; i < NUM_ANIM_CHANNELS; i++, bit <<= 1, channelValue++) {
         if (AnimRecord->m_ChannelMask & bit) {
             cAnimChannel* current = *channel++;
             cAnimSegment* segment = current->getSegment(*seg);
             if (!segment->checkTime(time)) {
                 segment = current->nextSegment(*seg, time);
             }
-            segment->getValue(time, *val);
+            segment->getValue(time, *channelValue);
             seg++;
         }
     }

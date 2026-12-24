@@ -340,18 +340,18 @@ void cRollerNode::collideRoller(cRollerNode* other)
     t4Vector point;
     if (SphTree.IsTreeCollision(other->SphTree, away, point)) {
         t4Vector normal = !away;
-        t4Vector v = pointVelocity(point);
-        t4Vector otherV = other->pointVelocity(point);
-        float vn = (v - otherV) * normal;
-        if (vn < 0.0f) {
-            t4Vector r = point - Pose.P;
-            t4Vector otherR = point - other->Pose.P;
+        t4Vector velocity = pointVelocity(point);
+        t4Vector otherVelocity = other->pointVelocity(point);
+        float normalSpeed = (velocity - otherVelocity) * normal;
+        if (normalSpeed < 0.0f) {
+            t4Vector arm = point - Pose.P;
+            t4Vector otherArm = point - other->Pose.P;
             float elastic = (ContactElastic + other->ContactElastic) * 0.5f;
-            float turn = normal * ((getInvMOI() * (r % normal)) % r);
-            float otherTurn = normal * ((other->getInvMOI() * (otherR % normal)) % otherR);
-            t4Vector force = -(elastic + 1.0f) * vn / (getInvM() + other->getInvM() + turn + otherTurn) * normal;
-            applyImpulse(r, force);
-            other->applyImpulse(otherR, -1.0f * force);
+            float turn = normal * ((getInvMOI() * (arm % normal)) % arm);
+            float otherTurn = normal * ((other->getInvMOI() * (otherArm % normal)) % otherArm);
+            t4Vector force = -(elastic + 1.0f) * normalSpeed / (getInvM() + other->getInvM() + turn + otherTurn) * normal;
+            applyImpulse(arm, force);
+            other->applyImpulse(otherArm, -1.0f * force);
             other->startRolling(0);
         }
     }
@@ -1415,7 +1415,7 @@ void cUVScrollNode::render()
 INCLUDE_ASM("object/railmannode", renderTexFlip__13cUVScrollNodeP27tTexFlipMaterialBlockRecordi);
 #ifdef SKIP_ASM
 // The same with a texture flip's materials, and only when the instance is in view.
-void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag)
+void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int unused)
 {
     const tModelRecord* model = Instance->m_Model;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;

@@ -82,8 +82,8 @@ struct tVertexRuns {
 // was found, except for scaleTrackVertices.
 tDmaTag* scaleVerticesAfter4And6(tDmaTag* packet, float scale);
 tDmaTag* scaleVerticesAfter8And6(tDmaTag* tag, float scale);
-// Descriptive name: scales the vertices of a track's packet.
-tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int count);
+// Descriptive name: scales the vertices of a track's packet and steps over the tags behind them.
+tDmaTag* scaleTrackVertices(tDmaTag* tag, float scale, int numTagsToSkip);
 tDmaTag* scaleVerticesOfRuns(tDmaTag* packet, float scale);
 tDmaTag* scaleOnlyVertices(tDmaTag* packet, float scale);
 tDmaTag* scaleVerticesOfWholeRuns(tDmaTag* packet, float scale);
@@ -109,7 +109,7 @@ enum eMdfMaterialFlags {
 
 struct tMdfMaterial {
     // Descriptive name: Scales the vertices of every key of the material's morph tracks.
-    void scaleTracks(int unused, int count, float scale);
+    void scaleTracks(int unused, int numTagsToSkip, float scale);
 
     /* 0x00 */ int Flags; // eMdfMaterialFlags
     /* 0x04 */ int TextureId; // an index of Names until resolveTextures changes it to a texture id
@@ -191,10 +191,10 @@ public:
     void poseChildren(int parent, t4Matrix* matrix);
     // Descriptive name: turns one of the part's hot spots by the matrix of its bone.
     t4Vector transformHotSpot(int index, t4Matrix* matrices);
-    // Descriptive name: Poses the bones from the matrix, with the two legs or arms solved to reach two points.
-    void poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
-    // Descriptive name: Bends a two-bone chain so that its end reaches a target.
-    void solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices);
+    // Descriptive name: Poses the bones from the matrix, with the two legs bent so that the feet reach two points.
+    void poseWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0);
+    // Descriptive name: Bends a chain of two bones, given by its three joints, so that the last one reaches a target.
+    void solveTwoBoneIK(int first, int middle, int last, const t4Vector* target, t4Matrix* matrices);
     // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
     void copyBones(cBoarderModelPart** parts);
 
@@ -217,7 +217,7 @@ public:
     /* 0x44 */ cMdfMemBank* BoardBank; // for the board, which can be changed alone
 };
 
-// Descriptive name: Drops the board parts of every model and empties the second pool.
+// Descriptive name: Drops the board parts of every model and empties their memory bank.
 void resetBoards(cBoarderModel* model);
 
 #endif /* ANIMATION_BOARDERMODEL_H */

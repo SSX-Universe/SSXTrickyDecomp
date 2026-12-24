@@ -226,8 +226,8 @@ INCLUDE_ASM("object/animobject", loseFocus__15cAnimObjectNode);
 #ifdef SKIP_ASM
 void cAnimObjectNode::loseFocus()
 {
-    int flags = Instance->m_iFlags & INST_START_FLAGS;
-    Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
+    int startFlags = Instance->m_iFlags & INST_START_FLAGS;
+    Instance->m_iFlags = startFlags | (startFlags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
@@ -590,8 +590,8 @@ void cAnimComboNode::loseFocus()
     if (AnimComplete2) {
         goIdle();
     } else {
-        int flags = Instance->m_iFlags & INST_START_FLAGS;
-        Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
+        int startFlags = Instance->m_iFlags & INST_START_FLAGS;
+        Instance->m_iFlags = startFlags | (startFlags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
         delete this;
     }
 }

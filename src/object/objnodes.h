@@ -15,8 +15,8 @@ void renderModels(cCourseData* obj);
 void renderPatches(cCourseData* obj);
 // Descriptive name: lists the groups around the view.
 void listGroupsNear(cCourseData* obj, const cRenderView* view, int count);
-// Descriptive name: works out which of the listed groups and their nodes are in view.
-void clipGroups(cCourseData* obj, const cRenderView* view, float value);
+// Descriptive name: works out which of the listed groups and their nodes are in view. It doesn't read farZ.
+void clipGroups(cCourseData* obj, const cRenderView* view, float farZ);
 
 class cModelNameList;
 
