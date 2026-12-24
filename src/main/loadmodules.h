@@ -128,6 +128,20 @@ enum tFlakeLoadStage {
     kFlakeLoad_Finish = 4,    // whatever the screen's own finishLoad waits for
 };
 
+// Descriptive names: the pictures of tSpinnerSlot arrays the screens draw. The others of the 28 aren't known.
+enum tSpinnerSlotId {
+    kSlot_Circuit = 0,       // beside the title "World Circuit"
+    kSlot_Map = 1,           // the mountain with the courses
+    kSlot_MapMarker = 2,     // where the course is on it
+    kSlot_Border = 3,        // the strip along the top and the bottom
+    kSlot_ProgressIcons = 6, // ten, one for each step of the load
+    kSlot_FrontEnd = 16,     // the picture on the way to the front end
+    kSlot_Tutorial = 20,     // the pad of the trick tutorial
+    kSlot_BackdropLast = 23, // the piece that ends the backdrop on the right
+    kSlot_BackdropStep = 24, // the piece at each of its two steps
+    kNumSpinnerSlots = 28
+};
+
 // The base of the loading screens. Its own load runs first, a step each frame, while the screen is black; then it is
 // shown while the next module loads. Size 0x40C.
 class cFlakeSpinnerLoad : public cLoadModule {
@@ -170,8 +184,8 @@ public:
 
     /* 0x004 */ cPictureMan* PictureMan;
     /* 0x008 */ int LoadHandle; // the file that is loading
-    /* 0x00C */ cFont Font0; // data/fonts/menu.sfn
-    /* 0x048 */ cFont Font1; // data/fonts/title.sfn
+    /* 0x00C */ cFont MenuFont; // data/fonts/menu.sfn
+    /* 0x048 */ cFont TitleFont; // data/fonts/title.sfn
     /* 0x084 */ char Unknown84[0x4];
     /* 0x088 */ float Seconds; // how long the screen has been up
     // Volatile: cAppMan::OnVBlankEnd steps and draws the screen while the game loads.
@@ -209,6 +223,21 @@ public:
 // The loading screen before a one-player track (RTTI c1PTrackLoad, vtable 0x3A5278).
 class c1PTrackLoad : public cFlakeSpinnerLoad {
 public:
+    // Descriptive names: the texts of the screen. A label stands to the left of its value.
+    enum tText {
+        kText_Title, kText_Mode, kText_Track, kText_DifficultyLabel, kText_LocationLabel, kText_VerticalDropLabel,
+        kText_LengthLabel, kText_RiderLabel, kText_RankLabel, kText_ChapterLabel, kText_MedalLabel, kText_Difficulty,
+        kText_Location, kText_VerticalDrop, kText_Length, kText_Rider, kText_Rank, kText_Chapter, kText_Medal,
+        kNumTexts,
+    };
+    // Descriptive names: the records of Timeline, one for each part that appears.
+    enum tTiming {
+        kTiming_Title = 1, kTiming_CircuitPicture = 2, kTiming_ModePanel = 4, kTiming_Track = 5, kTiming_Map = 6,
+        kTiming_MapMarker = 7, kTiming_TrackPanel = 8, kTiming_Difficulty = 9, kTiming_Location = 10,
+        kTiming_VerticalDrop = 11, kTiming_Length = 12, kTiming_RiderPanel = 13, kTiming_Rider = 14,
+        kTiming_Rank = 15, kTiming_Chapter = 16, kTiming_Medal = 17,
+    };
+
     c1PTrackLoad();
     virtual ~c1PTrackLoad();
     virtual int loseFocus();
@@ -223,8 +252,8 @@ public:
     void setupTexts();
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
-    /* 0x6A0 */ unsigned short Texts[19][0x1E];
-    /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
+    /* 0xB14 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xE24 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xE28 */ tLoadPicture Pictures[3];
 };
@@ -232,6 +261,13 @@ public:
 // The loading screen before a two-player track (RTTI c2PTrackLoad, vtable 0x3A5218).
 class c2PTrackLoad : public cFlakeSpinnerLoad {
 public:
+    // Descriptive names: the texts of the screen. 0 and 1 are the two players.
+    enum tText {
+        kText_Title, kText_Mode, kText_RankLabel, kText_EdgingLabel, kText_SpeedLabel, kText_StabilityLabel,
+        kText_TricksLabel, kText_ChapterLabel, kText_Rider0, kText_Rider1, kText_Rank0, kText_Rank1, kText_Chapter0,
+        kText_Chapter1, kNumTexts,
+    };
+
     c2PTrackLoad();
     virtual ~c2PTrackLoad();
     virtual int loseFocus();
@@ -249,14 +285,29 @@ public:
 
     /* 0x40C */ bool HasTextures; // whether the textures of Slots are there
     /* 0x410 */ cValueSequence Timeline; // when each text is written
-    /* 0x6A4 */ unsigned short Texts[14][0x1E];
-    /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6A4 */ unsigned short Texts[kNumTexts][0x1E];
+    /* 0x9EC */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xCFC */ tLoadPicture Pictures[2];
 };
 
 // The loading screen of the one-player front end (RTTI c1PFELoad, vtable 0x3A51B8).
 class c1PFELoad : public cFlakeSpinnerLoad {
 public:
+    // Descriptive names: the texts of the screen. A label stands to the left of its value.
+    enum tText {
+        kText_Title, kText_Mode, kText_Track, kText_RiderLabel, kText_RankLabel, kText_ChapterLabel,
+        kText_KnockdownsLabel, kText_WipeoutsLabel, kText_TricksLabel, kText_UberTricksLabel, kText_LongestAirLabel,
+        kText_LongestGrabLabel, kText_LongestRailLabel, kText_Rider, kText_Rank, kText_Chapter, kText_Knockdowns,
+        kText_Wipeouts, kText_Tricks, kText_UberTricks, kText_LongestAir, kText_LongestGrab, kText_LongestRail,
+        kNumTexts,
+    };
+    // Descriptive names: the records of Timeline, one for each text that is written.
+    enum tTiming {
+        kTiming_Title = 1, kTiming_Mode = 2, kTiming_Track = 3, kTiming_Rider = 5, kTiming_Chapter = 6,
+        kTiming_Rank = 7, kTiming_Knockdowns = 8, kTiming_Wipeouts = 9, kTiming_Tricks = 10, kTiming_UberTricks = 11,
+        kTiming_LongestAir = 12, kTiming_LongestGrab = 13, kTiming_LongestRail = 14,
+    };
+
     c1PFELoad();
     virtual ~c1PFELoad();
     virtual void onShow();
@@ -270,14 +321,25 @@ public:
     void setupTexts();
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
-    /* 0x6A0 */ unsigned short Texts[23][0x1E];
-    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
+    /* 0xC04 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xF14 */ bool HasTextures; // whether the textures of Slots are there
 };
 
 // The loading screen of the two-player front end (RTTI c2PFELoad, vtable 0x3A5158).
 class c2PFELoad : public cFlakeSpinnerLoad {
 public:
+    // Descriptive names: the texts of the screen. The second player's values follow those of the first in the same order.
+    enum tText {
+        kText_Title, kText_Mode, kText_Track, kText_RiderLabel, kText_RankLabel, kText_ChapterLabel, kText_KnockdownsLabel,
+        kText_WipeoutsLabel, kText_TricksLabel, kText_UberTricksLabel, kText_LongestAirLabel, kText_LongestGrabLabel,
+        kText_LongestRailLabel,
+        kText_Rider, kText_Rank, kText_Chapter, kText_Knockdowns, kText_Wipeouts, kText_Tricks, kText_UberTricks,
+        kText_LongestAir, kText_LongestGrab, kText_LongestRail,
+        kNumPlayerTexts = 10,
+        kNumTexts = kText_Rider + 2 * kNumPlayerTexts
+    };
+
     c2PFELoad();
     virtual ~c2PFELoad();
     virtual int loseFocus();
@@ -292,8 +354,8 @@ public:
     void setupTexts();
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
-    /* 0x6A0 */ unsigned short Texts[33][0x1E];
-    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6A0 */ unsigned short Texts[kNumTexts][0x1E];
+    /* 0xE5C */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x116C */ bool HasTextures; // whether the textures of Slots are there
     /* 0x1170 */ tLoadPicture Pictures[2];
 };
@@ -317,7 +379,7 @@ public:
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ cTextBlock HintBox;
     /* 0x1B4C */ unsigned int Hint; // which hint is shown, from 0 (kHint00_title)
-    /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x1B50 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x1E60 */ bool HasTextures; // whether the textures of Slots are there
     /* 0x1E64 */ int AnyHint; // 0: a rider of the two lowest ranks gets one of four hints
 };
@@ -339,7 +401,7 @@ public:
 
     /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
-    /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x6DC */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0x9EC */ bool HasTextures; // whether the textures of Slots are there
 };
 
@@ -367,7 +429,7 @@ public:
     /* 0x98E */ unsigned short BoardName[35];
     /* 0x9D4 */ unsigned short BoardKindLabel[35];
     /* 0xA1A */ unsigned short BoardKindName[35];
-    /* 0xA60 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xA60 */ tSpinnerSlot Slots[kNumSpinnerSlots]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xD70 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xD74 */ tLoadPicture Pictures[1];
 };

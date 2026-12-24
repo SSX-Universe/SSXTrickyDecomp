@@ -28,6 +28,14 @@ static inline const unsigned short* getText(int id)
 bool cMCOverlayManager::mSaveInProgress = false;
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: what an update adds to mFlash, about 1/60.
+static const float kFlashStep = 0.01667f;
+
+// Descriptive name: whether the card's files can be read.
+#define IS_READABLE(card) ((card)->IsFormatted() && (card)->IsEncodingCorrect() && !(card)->IsDamaged())
+#endif
+
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
 #ifdef SKIP_ASM
 cMCOverlayManager::cMCOverlayManager()
@@ -52,7 +60,7 @@ cMCOverlayManager::cMCOverlayManager()
     mMaxFiles = 0;
     mWrapItems = 0;
     mFlash = 1.0f;
-    mFlashStep = 0.01667f;
+    mFlashStep = kFlashStep;
     mNumDevices = -1;
     MEM_fill(mDevices, 0, sizeof(mDevices));
     mSelectedDevice = 0;
@@ -210,7 +218,7 @@ void cMCOverlayManager::SetState(int state)
         mFileCursor = 0;
         mDisplayWaitTicks = 180;
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         break;
     case kMCOverlay_CheckCards:
         mFileCursor = 0;
@@ -222,14 +230,14 @@ void cMCOverlayManager::SetState(int state)
         mDelete = false;
         mDisplayWaitTicks = 90;
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         mpMemCard->GetDir(mMatch);
         break;
     case kMCOverlay_FormatProgress:
         mSaveInProgress = true;
         mpMemCard->Format();
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         mDisplayWaitTicks = 120;
         break;
     case kMCOverlay_PreSaveFile:
@@ -271,7 +279,7 @@ void cMCOverlayManager::SetState(int state)
         break;
     case kMCOverlay_LoadStart:
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         mDisplayWaitTicks = 120;
         mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
         mLoadedSize = 131;
@@ -295,7 +303,7 @@ void cMCOverlayManager::SetState(int state)
     case kMCOverlay_FormatConfirm:
     case kMCOverlay_DeleteConfirm:
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         break;
     case kMCOverlay_FormatFailed:
     case kMCOverlay_SaveFailed:
@@ -323,7 +331,7 @@ void cMCOverlayManager::SetAction(int action)
         break;
     case kMCOVAction_DeviceSelect:
         mFlash = 1.0f;
-        mFlashStep = 0.01667f;
+        mFlashStep = kFlashStep;
         mDisplayWaitTicks = 60;
         break;
     }
@@ -337,7 +345,7 @@ void cMCOverlayManager::ManagerGainState()
     mpMemCard = cMemCard::CreateInstance();
     mFlash = 1.0f;
     mStackDepth = 0;
-    mFlashStep = 0.01667f;
+    mFlashStep = kFlashStep;
 }
 #endif
 
@@ -397,7 +405,7 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
 #ifdef SKIP_ASM
 // Runs the current state: updates the device, notes what the selected slot can be used for, checks the card again when
-// the wait is over, then calls the state's update and draws it (func_001D3A80 and func_001D3A78 are the screen's own).
+// the wait is over, then calls the state's update. func_001D3A80 and func_001D3A78 are empty here and in every screen.
 void cMCOverlayManager::ManagerLoadSaveUpdate()
 {
     if (mState == kMCOverlay_Done) {
@@ -416,7 +424,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
             mCanCancel = 1;
             mCanSaveTo = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
                          !mpMemCard->IsFileSlotDisabled(mFileCursor);
-            mCanLoadFrom = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+            mCanLoadFrom = IS_READABLE(mpMemCard) &&
                             mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
                             !mpMemCard->IsFileSlotDisabled(mFileCursor);
             if (mState == kMCOverlay_Load) {
@@ -733,13 +741,13 @@ void cMCOverlayManager::UpdateCheckCards()
                 SetState(kMCOverlay_NoCardsError);
             }
         } else if (mSave) {
-            if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
+            if (!IS_READABLE(mpMemCard)) {
                 SetState(kMCOverlay_Save);
             } else {
                 SetState(kMCOverlay_ReadingCard);
             }
         } else {
-            if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+            if (IS_READABLE(mpMemCard)) {
                 SetState(kMCOverlay_ReadingCard);
             } else {
                 SetState(kMCOverlay_Load);
@@ -786,7 +794,7 @@ void cMCOverlayManager::CheckForCard(bool proceed)
         } else if (mState != kMCOverlay_NoCardsError) {
             SetState(kMCOverlay_NoCardsError);
         }
-    } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+    } else if (IS_READABLE(mpMemCard)) {
         if (proceed) {
             SetState(kMCOverlay_ReadingCard);
         }
@@ -814,7 +822,7 @@ void cMCOverlayManager::UpdateCardInvalid()
             if (!mpMemCard->IsInvalid()) {
                 SetState(kMCOverlay_NoCardsError);
             }
-        } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+        } else if (IS_READABLE(mpMemCard)) {
             SetState(kMCOverlay_ReadingCard);
         } else if (mSave) {
             SetState(kMCOverlay_Save);
@@ -839,12 +847,12 @@ void cMCOverlayManager::UpdateReadingCard()
 {
     if (mDisplayWaitTicks-- <= 0) {
         if (!mpMemCard->IsBusy()) {
-            if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+            if (mDelete && IS_READABLE(mpMemCard)) {
                 SetState(kMCOverlay_ReadingCard);
             } else if (mSave) {
                 if (!mpMemCard->IsAvailable() || mpMemCard->IsInvalid()) {
                     SetState(kMCOverlay_NoCardsError);
-                } else if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+                } else if (IS_READABLE(mpMemCard) &&
                            mpMemCard->GetNumFiles() == 0 && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
                     SetState(kMCOverlay_NoFreeBlocks);
                 } else {
@@ -1080,21 +1088,20 @@ void cMCOverlayManager::UpdateSave()
             SetState(kMCOverlay_CardInvalid);
             return;
         }
-        if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+        if (mDelete && IS_READABLE(mpMemCard)) {
             SetState(kMCOverlay_ReadingCard);
             return;
         }
-        if (mpMemCard->GetNumFiles() == 0 && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() &&
-            !mpMemCard->IsDamaged() && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
+        if (mpMemCard->GetNumFiles() == 0 && IS_READABLE(mpMemCard) && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
             SetState(kMCOverlay_NoFreeBlocks);
             return;
         }
         if (gSavePressed) {
             gSavePressed = 0;
             mFlash = 1.0f;
-            mFlashStep = 0.01667f;
+            mFlashStep = kFlashStep;
             if (mCanSaveTo) {
-                if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+                if (IS_READABLE(mpMemCard)) {
                     if (!mpMemCard->HasFileName(mFileCursor) &&
                         mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
                         SetState(kMCOverlay_SaveTooBig);
@@ -1279,7 +1286,7 @@ void cMCOverlayManager::UpdateLoad()
             SetState(kMCOverlay_CardInvalid);
             return;
         }
-        if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+        if (mDelete && IS_READABLE(mpMemCard)) {
             SetState(kMCOverlay_ReadingCard);
             return;
         }

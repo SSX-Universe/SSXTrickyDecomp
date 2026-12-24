@@ -56,6 +56,16 @@ INCLUDE_ASM("main/riderstats", __13cRosterFiller);
     gRiderOutfits[rider][outfit].BodyModel = (bodyModel);                               \
     gRiderOutfits[rider][outfit].HeadModel = (headModel)
 
+// Descriptive name: the files of a rider's seven outfits. Each has a suit of its own, but the last one has the sixth's.
+#define SET_RIDER_FILES(rider)                                        \
+    SET_OUTFIT_FILES(rider, 0, (rider) * 7 + 0, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 1, (rider) * 7 + 1, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 2, (rider) * 7 + 2, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 3, (rider) * 7 + 3, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 4, (rider) * 7 + 4, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 5, (rider) * 7 + 5, rider, rider, rider); \
+    SET_OUTFIT_FILES(rider, 6, (rider) * 7 + 5, rider, rider, rider)
+
 // Descriptive names: the numbers of a rider's twelve boards, which follow those of the rider before.
 #define SET_BOARD_NUMBER(rider, board) \
     gRiderBoardNumbers[rider][board] = static_cast<tBoardNumber>((rider) * 12 + (board))
@@ -79,90 +89,18 @@ cRosterFiller::cRosterFiller()
         return;
     }
     gRiderFilesPending = false;
-    SET_OUTFIT_FILES(RIDER_EDDIE, 0, 0, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 1, 1, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 2, 2, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 3, 3, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 4, 4, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 5, 5, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_EDDIE, 6, 5, 0, 0, 0);
-    SET_OUTFIT_FILES(RIDER_KAORI, 0, 7, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 1, 8, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 2, 9, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 3, 10, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 4, 11, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 5, 12, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_KAORI, 6, 12, 1, 1, 1);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 0, 14, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 1, 15, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 2, 16, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 3, 17, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 4, 18, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 5, 19, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_LUTHER, 6, 19, 2, 2, 2);
-    SET_OUTFIT_FILES(RIDER_MAC, 0, 21, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 1, 22, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 2, 23, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 3, 24, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 4, 25, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 5, 26, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MAC, 6, 26, 3, 3, 3);
-    SET_OUTFIT_FILES(RIDER_MOBY, 0, 28, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 1, 29, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 2, 30, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 3, 31, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 4, 32, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 5, 33, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_MOBY, 6, 33, 4, 4, 4);
-    SET_OUTFIT_FILES(RIDER_ZOE, 0, 35, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 1, 36, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 2, 37, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 3, 38, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 4, 39, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 5, 40, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_ZOE, 6, 40, 5, 5, 5);
-    SET_OUTFIT_FILES(RIDER_JP, 0, 42, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 1, 43, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 2, 44, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 3, 45, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 4, 46, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 5, 47, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_JP, 6, 47, 6, 6, 6);
-    SET_OUTFIT_FILES(RIDER_ELISE, 0, 49, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 1, 50, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 2, 51, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 3, 52, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 4, 53, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 5, 54, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_ELISE, 6, 54, 7, 7, 7);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 0, 56, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 1, 57, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 2, 58, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 3, 59, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 4, 60, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 5, 61, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_PSYMON, 6, 61, 8, 8, 8);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 0, 63, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 1, 64, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 2, 65, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 3, 66, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 4, 67, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 5, 68, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_SEEIAH, 6, 68, 9, 9, 9);
-    SET_OUTFIT_FILES(RIDER_BRODI, 0, 70, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 1, 71, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 2, 72, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 3, 73, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 4, 74, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 5, 75, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_BRODI, 6, 75, 10, 10, 10);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 0, 77, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 1, 78, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 2, 79, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 3, 80, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 4, 81, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 5, 82, 11, 11, 11);
-    SET_OUTFIT_FILES(RIDER_MARISOL, 6, 82, 11, 11, 11);
+    SET_RIDER_FILES(RIDER_EDDIE);
+    SET_RIDER_FILES(RIDER_KAORI);
+    SET_RIDER_FILES(RIDER_LUTHER);
+    SET_RIDER_FILES(RIDER_MAC);
+    SET_RIDER_FILES(RIDER_MOBY);
+    SET_RIDER_FILES(RIDER_ZOE);
+    SET_RIDER_FILES(RIDER_JP);
+    SET_RIDER_FILES(RIDER_ELISE);
+    SET_RIDER_FILES(RIDER_PSYMON);
+    SET_RIDER_FILES(RIDER_SEEIAH);
+    SET_RIDER_FILES(RIDER_BRODI);
+    SET_RIDER_FILES(RIDER_MARISOL);
     SET_BOARD_NUMBERS(RIDER_EDDIE);
     SET_BOARD_NUMBERS(RIDER_KAORI);
     SET_BOARD_NUMBERS(RIDER_LUTHER);
@@ -211,7 +149,7 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     const tRiderRecord* record = &riderRecord(setup->Rider);
     const tBoardInfo* board = &riderBoard(setup->Rider, setup->Board);
     tRiderProgress* progress = slot->Progress;
-    bool isAtMost = false;
+    bool hasFullStats = false;
 
     libc__strcpy_newlib_(entry->Name, slot->Name);
     entry->Rider = record->Rider;
@@ -234,7 +172,7 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         entry->Unknown7C = D_003352A8;
     }
     entry->StartBoost = 0.0f;
-    entry->CheatCharacter = static_cast<tEntryValue>(2);
+    entry->CheatCharacter = CHEAT_CHARACTER_NONE;
     entry->Rank = gGameData.getRank(slot->Id);
     entry->SuitTexture = getSuitTextureId(record->Rider, setup->Outfit);
     entry->BodyModel = getBodyModelId(record->Rider, setup->Outfit);
@@ -242,30 +180,30 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     entry->HeadModel = getHeadModelId(record->Rider, setup->Outfit);
     entry->BoardTexture = getBoardTextureId(record->Rider, setup->Board);
     if (gCheatCharacters[0]) {
-        entry->CheatCharacter = static_cast<tEntryValue>(0);
-        entry->BodyModel = static_cast<tEntryValue>(12);
-        entry->HeadTexture = static_cast<tEntryValue>(12);
-        entry->SuitTexture = static_cast<tEntryValue>(84);
-        entry->HeadModel = static_cast<tEntryValue>(12);
-        entry->BoardTexture = static_cast<tEntryValue>(145);
+        entry->CheatCharacter = CHEAT_CHARACTER_HIDDEN;
+        entry->BodyModel = BODY_FILE_HIDDEN;
+        entry->HeadTexture = HEAD_FILE_HIDDEN;
+        entry->SuitTexture = SUIT_FILE_HIDDEN;
+        entry->HeadModel = HEAD_FILE_HIDDEN;
+        entry->BoardTexture = BOARD_FILE_HIDDEN;
         if (gGameData.Roster.Mode != kGameModeLesson) {
             entry->AnimRider = RIDER_KAORI;
             entry->Scale = 0.8f;
         }
     }
-    if (entry->CheatCharacter != 2) {
-        isAtMost = true;
+    if (entry->CheatCharacter != CHEAT_CHARACTER_NONE) {
+        hasFullStats = true;
         entry->Speaker = 12;
     }
     if (gCheatMallora && entry->Rider == RIDER_ELISE) {
-        entry->SuitTexture = static_cast<tEntryValue>(85);
-        entry->BoardTexture = static_cast<tEntryValue>(144);
-        isAtMost = true;
+        entry->SuitTexture = SUIT_FILE_MALLORA;
+        entry->BoardTexture = BOARD_FILE_MALLORA;
+        hasFullStats = true;
     }
 
-    // The sixteen abilities: the rider's own, isAtMost by the player's stats and the board.
+    // The sixteen abilities: the rider's own, raised by the player's stats and the board.
     unsigned char stats[4];
-    MEM_copy(entry->Stats, record->Stats, 16);
+    MEM_copy(entry->Stats, record->Stats, kNumAbilities);
     averageStats(stats, record->Stats);
     for (int i = 0; i < 4; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
@@ -278,13 +216,14 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
             float value = record->Stats[index];
-            if ((gCheatMaxAttrib || isAtMost) && gGameData.getRoster()->Mode != kGameModeLesson) {
+            if ((gCheatMaxAttrib || hasFullStats) && gGameData.getRoster()->Mode != kGameModeLesson) {
                 entry->Stats[index] = record->StatScale[i];
             } else {
                 entry->Stats[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
             }
         }
     }
+    // From 0 to 100 into 0 to 255.
     for (int k = 0; k < kNumAbilities; k++) {
         entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }
@@ -298,7 +237,7 @@ void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, t
 {
     libc__strcpy_newlib_(entry->Name, record->Name);
     int outfit = BXrand() % 5;
-    int board = BXrand() % 12;
+    int board = BXrand() % kNumBoards;
     entry->Rider = record->Rider;
     entry->AnimRider = record->Rider;
     entry->Weight = record->Weight;
@@ -316,13 +255,13 @@ void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, t
     entry->Unknown7C = false;
     entry->PadConfig = -1;
     entry->Slot = -1;
-    entry->CheatCharacter = static_cast<tEntryValue>(2);
+    entry->CheatCharacter = CHEAT_CHARACTER_NONE;
     entry->SuitTexture = getSuitTextureId(record->Rider, outfit);
     entry->BodyModel = getBodyModelId(record->Rider, outfit);
     entry->HeadTexture = getHeadTextureId(record->Rider, outfit);
     entry->HeadModel = getHeadModelId(record->Rider, outfit);
     entry->BoardTexture = getBoardTextureId(record->Rider, board);
-    MEM_copy(entry->Stats, record->Stats, 16);
+    MEM_copy(entry->Stats, record->Stats, kNumAbilities);
     if (rival) {
         unsigned char stats[4];
         averageStats(stats, record->Stats);
@@ -348,6 +287,7 @@ void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* rival, t
             }
         }
     }
+    // From 0 to 100 into 0 to 255.
     for (int k = 0; k < kNumAbilities; k++) {
         entry->Stats[k] = EA::Math::floatToInt(entry->Stats[k]) * 255 / 100;
     }

@@ -405,50 +405,46 @@ tNextScreen cWorldCircuit::nextRace()
 
 INCLUDE_ASM("main/raceprogress", addPrizes__13cWorldCircuitiii);
 #ifdef SKIP_ASM
+// Descriptive names: a page of the trick book opens the outfit after its own number. The first notes it as a prize, the
+// second opens it.
+#define LIST_PAGE_OUTFIT(player, book, page, progress, completePages) \
+    if ((book)->isPageComplete(page)) {                               \
+        completePages++;                                              \
+        if (!((progress)->OpenOutfits & (1 << ((page) + 1)))) {       \
+            ADD_PRIZE(player, PRIZE_KIND_OUTFIT, (page) + 1);         \
+        }                                                             \
+    }
+#define OPEN_PAGE_OUTFIT(book, page, progress, completePages)   \
+    if ((book)->isPageComplete(page)) {                         \
+        completePages++;                                        \
+        if (!((progress)->OpenOutfits & (1 << ((page) + 1)))) { \
+            (progress)->OpenOutfits |= 1 << ((page) + 1);       \
+        }                                                       \
+    }
+
+// Descriptive name: whether the points went from below a limit to it or past it.
+#define IS_REACHED(limit, oldPoints, newPoints) ((newPoints) >= (limit) && (oldPoints) < (limit))
+
+// Lists what the race has given and opens it. The trick books count for every player, the rest for the circuit's own.
 void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
 {
     if (medal != kMedalNone) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_MEDAL, medal);
     }
-    // Each page of the trick book opens an outfit, and the whole book the last board. First the prizes are listed...
+    // Each of the trick book's first five pages opens an outfit, and the whole book a board. First these prizes are listed.
     for (int i = 0; i < 4; i++) {
         if (gGameData.isSlotUsed(i)) {
             int completePages = 0;
             tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
             tTrickBook* trickBook = &progress->TrickBook;
-            if (trickBook->isPageComplete(0)) {
+            LIST_PAGE_OUTFIT(i, trickBook, 0, progress, completePages);
+            LIST_PAGE_OUTFIT(i, trickBook, 1, progress, completePages);
+            LIST_PAGE_OUTFIT(i, trickBook, 2, progress, completePages);
+            LIST_PAGE_OUTFIT(i, trickBook, 3, progress, completePages);
+            LIST_PAGE_OUTFIT(i, trickBook, 4, progress, completePages);
+            if (trickBook->isPageComplete(kNumTrickBookPages - 1)) {
                 completePages++;
-                if (!(progress->OpenOutfits & (1 << 1))) {
-                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 1);
-                }
-            }
-            if (trickBook->isPageComplete(1)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 2))) {
-                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 2);
-                }
-            }
-            if (trickBook->isPageComplete(2)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 3))) {
-                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 3);
-                }
-            }
-            if (trickBook->isPageComplete(3)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 4))) {
-                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 4);
-                }
-            }
-            if (trickBook->isPageComplete(4)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 5))) {
-                    ADD_PRIZE(i, PRIZE_KIND_OUTFIT, 5);
-                }
-            }
-            if (trickBook->isPageComplete(5)) {
-                completePages++;
-                if (completePages == 6 && !progress->TrickBook.IsComplete) {
+                if (completePages == kNumTrickBookPages && !progress->TrickBook.IsComplete) {
                     ADD_PRIZE(i, PRIZE_KIND_TRICK_BOOK_COMPLETED, gGameData.getRiderId(gGameData.getSlotId(i)));
                 }
             }
@@ -458,48 +454,23 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
             }
         }
     }
-    // ... then they are opened.
+    // Then what they stand for is opened.
     for (int i = 0; i < 4; i++) {
         if (gGameData.isSlotUsed(i)) {
             int completePages = 0;
             tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
             tTrickBook* trickBook = &progress->TrickBook;
-            if (trickBook->isPageComplete(0)) {
+            OPEN_PAGE_OUTFIT(trickBook, 0, progress, completePages);
+            OPEN_PAGE_OUTFIT(trickBook, 1, progress, completePages);
+            OPEN_PAGE_OUTFIT(trickBook, 2, progress, completePages);
+            OPEN_PAGE_OUTFIT(trickBook, 3, progress, completePages);
+            OPEN_PAGE_OUTFIT(trickBook, 4, progress, completePages);
+            if (trickBook->isPageComplete(kNumTrickBookPages - 1)) {
                 completePages++;
-                if (!(progress->OpenOutfits & (1 << 1))) {
-                    progress->OpenOutfits |= 1 << 1;
-                }
-            }
-            if (trickBook->isPageComplete(1)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 2))) {
-                    progress->OpenOutfits |= 1 << 2;
-                }
-            }
-            if (trickBook->isPageComplete(2)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 3))) {
-                    progress->OpenOutfits |= 1 << 3;
-                }
-            }
-            if (trickBook->isPageComplete(3)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 4))) {
-                    progress->OpenOutfits |= 1 << 4;
-                }
-            }
-            if (trickBook->isPageComplete(4)) {
-                completePages++;
-                if (!(progress->OpenOutfits & (1 << 5))) {
-                    progress->OpenOutfits |= 1 << 5;
-                }
-            }
-            if (trickBook->isPageComplete(5)) {
-                completePages++;
-                if (completePages == 6) {
+                if (completePages == kNumTrickBookPages) {
                     progress->TrickBook.IsComplete = 1;
-                    if (!(Slot->Progress->OpenBoards & (1 << 11))) {
-                        Slot->Progress->OpenBoards |= 1 << 11;
+                    if (!(Slot->Progress->OpenBoards & (1 << kTrickBookBoard))) {
+                        Slot->Progress->OpenBoards |= 1 << kTrickBookBoard;
                     }
                 }
             }
@@ -508,12 +479,13 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
     if (oldPoints == newPoints) {
         return;
     }
+    // New points: the next course opens, in the list of the race's kind.
     int rider = Slot->Info->Rider;
     int course = Roster->Course;
     if (Roster->Mode == kGameModeCircuitRace) {
         int index;
         findRaceOrder(course, &index);
-        if (index < 7) {
+        if (index < kNumRaceVenues - 1) {
             course = kCourseOrder[index + 1].Course;
             if (!((Options->OpenCourses >> course) & 1)) {
                 Options->OpenCourses |= 1 << course;
@@ -527,7 +499,7 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
     } else {
         int index;
         findShowoffOrder(course, &index);
-        if (index < 7) {
+        if (index < kNumShowoffVenues - 1) {
             course = kShowoffCourseOrder[index + 1].Course;
             if (!((Options->OpenCourses >> course) & 1)) {
                 Options->OpenCourses |= 1 << course;
@@ -539,7 +511,8 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
             }
         }
     }
-    int last = kCourseOrder[7].Course;
+    // A medal on the last course opens Untracked in a race and Pipedream in a showoff.
+    int last = kCourseOrder[kNumRaceVenues - 1].Course;
     if (Slot->Progress->Courses[last].RaceMedal < kMedalNone) {
         int opened = kVenueUntracked;
         if (!((Options->OpenCourses >> opened) & 1)) {
@@ -556,6 +529,7 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
             gPipedreamOpened = true;
         }
     }
+    // A gold medal opens the next rider.
     if (medal == kMedalGold) {
         for (int i = 0; i < RIDER_COUNT; i++) {
             int opened = kFrontEndRiderOrder[i];
@@ -566,7 +540,8 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
             }
         }
     }
-    for (int i = 0; i < RIDER_COUNT; i++) {
+    // The points open the rider's boards.
+    for (int i = 0; i < kNumBoards; i++) {
         if (newPoints >= riderBoard(rider, i).PointsToOpen) {
             if (!((Slot->Progress->OpenBoards >> i) & 1)) {
                 Slot->Progress->OpenBoards |= 1 << i;
@@ -574,42 +549,43 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
             }
         }
     }
+    // The rank that the new points reach, if any.
     int rank = -1;
-    if (newPoints >= 240 && oldPoints < 240) {
+    if (IS_REACHED(kRankPoints_0, oldPoints, newPoints)) {
         rank = 0;
     }
-    if (newPoints >= 200 && oldPoints < 200) {
+    if (IS_REACHED(kRankPoints_1, oldPoints, newPoints)) {
         rank = 1;
     }
-    if (newPoints >= 160 && oldPoints < 160) {
+    if (IS_REACHED(kRankPoints_2, oldPoints, newPoints)) {
         rank = 2;
     }
-    if (newPoints >= 120 && oldPoints < 120) {
+    if (IS_REACHED(kRankPoints_3, oldPoints, newPoints)) {
         rank = 3;
     }
-    if (newPoints >= 90 && oldPoints < 90) {
+    if (IS_REACHED(kRankPoints_4, oldPoints, newPoints)) {
         rank = 4;
     }
-    if (newPoints >= 60 && oldPoints < 60) {
+    if (IS_REACHED(kRankPoints_5, oldPoints, newPoints)) {
         rank = 5;
     }
-    if (newPoints >= 35 && oldPoints < 35) {
+    if (IS_REACHED(kRankPoints_6, oldPoints, newPoints)) {
         rank = 6;
     }
-    if (newPoints >= 20 && oldPoints < 20) {
+    if (IS_REACHED(kRankPoints_7, oldPoints, newPoints)) {
         rank = 7;
     }
-    if (newPoints >= 5 && oldPoints < 5) {
+    if (IS_REACHED(kRankPoints_8, oldPoints, newPoints)) {
         rank = 8;
     }
-    if (newPoints >= 0 && oldPoints < 0) {
+    if (IS_REACHED(kRankPoints_9, oldPoints, newPoints)) {
         rank = 9;
     }
     if (rank >= 0) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_STATUS_LEVEL, rank);
         gGameData.HasNewRank = true;
         if (rank == 0) {
-            Slot->Progress->OpenOutfits |= 1 << 6;
+            Slot->Progress->OpenOutfits |= 1 << kTopRankOutfit;
         }
     }
 }
@@ -641,12 +617,13 @@ bool cWorldCircuit::checkQualified()
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
+            // The first starts in the middle of the bar's top level, the second at the medium one, the third halfway to it.
             if (i == 0) {
-                StartBoost = 0.83299613f;
+                StartBoost = (kBoostLevelHigh + 1.0f) / 2.0f;
             } else if (i == 1) {
-                StartBoost = 0.33362994f;
+                StartBoost = kBoostLevelMedium;
             } else if (i == 2) {
-                StartBoost = 0.16681497f;
+                StartBoost = kBoostLevelMedium / 2.0f;
             } else {
                 result = false;
             }
@@ -698,6 +675,7 @@ void cWorldCircuit::setupRace()
     findRaceOrder(Roster->Course, &index);
     Roster->Count = 6;
     Roster->HeatAndCourse = Heat + (index << 16);
+    // Before the first heat: the riders that a heat's opening asks for can't be picked at random, there or in an earlier heat.
     if (Heat == kHeat_QuarterFinal) {
         tRaceRivals heatRivals[3];
         for (int i = 0; i < 3; i++) {
@@ -734,6 +712,7 @@ void cWorldCircuit::setupRace()
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
     }
+    // The player starts between the first two rivals, and never third or fourth on Alaska.
     int place = (BXrand() & 3) + 1;
     if (Roster->Course == kVenueAlaska && (place == 2 || place == 3)) {
         place = 1;
@@ -764,6 +743,7 @@ void cWorldCircuit::setupRace()
             }
         }
     }
+    // The rest at random: each rider still free draws a number, and the highest ride.
     int weights[RIDER_COUNT];
     for (int i = 0; i < RIDER_COUNT; i++) {
         if (!gRivalChoices[i].InRace && gRivalChoices[i].InHeats[Heat] == RIVAL_FREE) {

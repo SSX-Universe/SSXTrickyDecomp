@@ -203,6 +203,26 @@ struct tRiderBests {
     /* 0x6C */ tRiderBest MostTricksAtLevel[6]; // 0xC68 to 0xC6C, 0xDB2
 };
 
+// Descriptive names: what an array by tVenue holds, the pages of a trick book, and the boards of a rider.
+enum { kNumCourses = 13, kNumTrickBookPages = 6, kNumBoards = 12 };
+
+// Descriptive names: the points of the world circuit, race and showoff together, that each rank needs. 0 is the highest.
+enum tRankPoints {
+    kRankPoints_0 = 240,
+    kRankPoints_1 = 200,
+    kRankPoints_2 = 160,
+    kRankPoints_3 = 120,
+    kRankPoints_4 = 90,
+    kRankPoints_5 = 60,
+    kRankPoints_6 = 35,
+    kRankPoints_7 = 20,
+    kRankPoints_8 = 5,
+    kRankPoints_9 = 0,
+};
+
+// Descriptive names: the outfit that the highest rank opens, and the board that the whole trick book opens.
+enum { kTopRankOutfit = 6, kTrickBookBoard = 11 };
+
 // Descriptive name: the trick book of a rider: 30 tricks on six pages of five. Each complete page opens something.
 class tTrickBook {
 public:
@@ -233,13 +253,13 @@ public:
     /* 0x0C */ unsigned char ScaledStats[4];
     /* 0x10 */ unsigned char Stats[4];
     /* 0x14 */ tTrickBook TrickBook;
-    /* 0x24 */ tCourseProgress Courses[13];
+    /* 0x24 */ tCourseProgress Courses[kNumCourses];
     /* 0x58 */ int OpenBoards;
     /* 0x5C */ int OpenOutfits;
     // Descriptive name: The rider's best results.
     /* 0x60 */ tRiderBests Bests;
-    /* 0xFC */ int BestRaceTimes[13]; // by track
-    /* 0x130 */ int BestShowoffScores[13]; // by track
+    /* 0xFC */ int BestRaceTimes[kNumCourses]; // by track
+    /* 0x130 */ int BestShowoffScores[kNumCourses]; // by track
     /* 0x164 */ tRivalProgress Rivals[12];
 };
 
@@ -307,7 +327,7 @@ public:
     // Descriptive name: The settings of the options menus.
     /* 0x1650 */ tGameSettings Settings;
     // Descriptive name: the records of each course, three tables for each.
-    /* 0x16BC */ tCourseRecords CourseRecords[13];
+    /* 0x16BC */ tCourseRecords CourseRecords[kNumCourses];
     // Descriptive name: the checksum of the saved options, taken with this word zero.
     /* 0x27CC */ int Checksum;
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
@@ -525,7 +545,7 @@ struct tRiderStat {
 // Descriptive name: One record per rider, indexed by the rider's number.
 extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
-extern tBoardInfo gBoardInfo[][12];
+extern tBoardInfo gBoardInfo[][kNumBoards];
 
 // Two accessors for the tables above; that the original had them is an inference. Some uses only match through them, others only
 // with plain indexing.

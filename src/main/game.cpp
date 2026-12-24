@@ -138,7 +138,7 @@ void cGame::Init()
     cAppMan::TheAppMan->LoadStep = 3;
     WorldConf = new ("WorldConf", MEMF_ZERO) cWorldConf;
     WorldConf->initConfigs();
-    CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
+    CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, kNumCourses - 1)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
                        CourseConf->ScreenColour[2] / 255.0f);
     initWorld(AIWorld);

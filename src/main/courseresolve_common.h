@@ -23,6 +23,9 @@ struct tPS2ParticleMesh;
 struct tPS2Camera;
 struct tMaterialRecord;
 
+// Descriptive names: tResolveFile::Format, after the texts that ResolveDataHeader prints for each.
+enum tResolveFormat { kResolveFormat_Generic = 0, kResolveFormat_PS2 = 1, kResolveFormat_XBox = 2, kResolveFormat_NGC = 3 };
+
 // Descriptive name: an offset from base as a pointer. The members of the course's file hold offsets until they are
 // resolved.
 template <class T>
