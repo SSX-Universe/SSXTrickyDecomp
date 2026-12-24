@@ -15,7 +15,6 @@ struct tPadButtonName {
     const char* Name;
     int Mask;
 };
-// Descriptive name: The controller settings file's button names and their masks (47 entries).
 extern tPadButtonName kPadButtonNames[47];
 
 // C string functions (unnamed).

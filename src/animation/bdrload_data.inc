@@ -297,9 +297,3 @@ const char* kBoardTextureFilenames[146] = {
 };
 // Descriptive name: The path of the board models' file.
 const char* kpBoardModelFilename = "|data/char/board.mpf";
-int D_00341F9C = 0;
-int D_00341FA0 = 0;
-int D_00341FA4 = 0;
-int D_00341FA8 = 0;
-int D_00341FAC = 0;
-int D_00341FB0[4] = { 0 };

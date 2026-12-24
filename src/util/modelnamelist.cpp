@@ -3,7 +3,7 @@
 #include "gamedelete.h"
 #include "object/objunknown346488.h"
 #include "main/gamedata.h"
-#include "bx/appman.h"
+#include "util/modelnamelist.h"
 #include "stdio.h"
 #include "string.h"
 #include "realmem.h"

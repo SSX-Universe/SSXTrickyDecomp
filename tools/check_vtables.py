@@ -100,8 +100,8 @@ def compiled_tables(unit, obj):
         entries, at = [], value
         while (section, at) not in starts or at == value:
             pointer = obj.pointers.get(section, {}).get(at + 4)
-            if pointer is None and at != value:
-                break
+            if at != value and (pointer is None or at in obj.relocations.get(section, {})):
+                break       # the first word of a slot is two offsets; a jump table behind the vtable has pointers there too
             place = obj.relocations.get(section, {}).get(at + 4)
             target = (data.function(*place[1:]) if place else None) or (pointer[0] if pointer else "")
             low = obj.word(section, at)
