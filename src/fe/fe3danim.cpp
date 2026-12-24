@@ -320,7 +320,7 @@ cFE3DCameraScripted::cFE3DCameraScripted()
 }
 
 // In retail its strings follow the constructor's.
-tFE3DCameraScriptEntry kFrontEndCameraScripts[154] = {
+tFE3DCameraScriptEntry kFrontEndCameraScripts[kNumFECam] = {
     { "fecam_modeSelectIntroShape", 0.0f, 0.0f, 30.0f, 0 },
     { "fecam_modeSelectIntroShape", 0.0f, -1.0f, 30.0f, 0 },
     { "fecam_modeSelectWC_SEShape", 0.0f, 0.0f, 30.0f, 0 },
@@ -744,85 +744,85 @@ void cFE3DCameraCombined::func_0026B4E8(char index)
 {
     if (index == (Unknown184 + 1) % 12) {
         switch (index) {
-        case 0:
-            startScript(0xf);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Mac);
             break;
-        case 1:
-            startScript(0x10);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Kaori);
             break;
-        case 2:
-            startScript(0x11);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Psymon);
             break;
-        case 3:
-            startScript(0x12);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Brodi);
             break;
-        case 4:
-            startScript(0x13);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Eddie);
             break;
-        case 5:
-            startScript(0x14);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Elise);
             break;
-        case 6:
-            startScript(0x15);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Marisol);
             break;
-        case 7:
-            startScript(0x16);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Seeiah);
             break;
-        case 8:
-            startScript(0x17);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Luther);
             break;
-        case 9:
-            startScript(0x18);
+        case kCharacterPlace_JP:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_JP);
             break;
-        case 10:
-            startScript(0x19);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Zoe);
             break;
-        case 11:
-            startScript(0x1a);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_CharacterCycleRight + kCharacterPlace_Moby);
             break;
         }
     } else {
         switch (index) {
-        case 0:
-            startScript(0x1b);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_CharacterCycleLeft);
             break;
-        case 1:
-            startScript(0x26);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_CharacterCycleLeft + 11);
             break;
-        case 2:
-            startScript(0x25);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_CharacterCycleLeft + 10);
             break;
-        case 3:
-            startScript(0x24);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_CharacterCycleLeft + 9);
             break;
-        case 4:
-            startScript(0x23);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_CharacterCycleLeft + 8);
             break;
-        case 5:
-            startScript(0x22);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_CharacterCycleLeft + 7);
             break;
-        case 6:
-            startScript(0x21);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_CharacterCycleLeft + 6);
             break;
-        case 7:
-            startScript(0x20);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_CharacterCycleLeft + 5);
             break;
-        case 8:
-            startScript(0x1f);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_CharacterCycleLeft + 4);
             break;
-        case 9:
-            startScript(0x1e);
+        case kCharacterPlace_JP:
+            startScript(kFECam_CharacterCycleLeft + 3);
             break;
-        case 10:
-            startScript(0x1d);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_CharacterCycleLeft + 2);
             break;
-        case 11:
-            startScript(0x1c);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_CharacterCycleLeft + 1);
             break;
         }
     }
     Unknown184 = index;
-    Unknown180 = 7;
+    Unknown180 = kFECamPlace_CharacterCycle;
 }
 #endif
 
@@ -831,45 +831,45 @@ INCLUDE_ASM("fe/fe3danim", func_0026B760__19cFE3DCameraCombinedc);
 void cFE3DCameraCombined::func_0026B760(char index)
 {
     switch (index) {
-    case 0:
-        startScript(0x27);
+    case kCharacterPlace_Mac:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Mac);
         break;
-    case 1:
-        startScript(0x28);
+    case kCharacterPlace_Kaori:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Kaori);
         break;
-    case 2:
-        startScript(0x29);
+    case kCharacterPlace_Psymon:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Psymon);
         break;
-    case 3:
-        startScript(0x2a);
+    case kCharacterPlace_Brodi:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Brodi);
         break;
-    case 4:
-        startScript(0x2b);
+    case kCharacterPlace_Eddie:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Eddie);
         break;
-    case 5:
-        startScript(0x2c);
+    case kCharacterPlace_Elise:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Elise);
         break;
-    case 6:
-        startScript(0x2d);
+    case kCharacterPlace_Marisol:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Marisol);
         break;
-    case 7:
-        startScript(0x2e);
+    case kCharacterPlace_Seeiah:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Seeiah);
         break;
-    case 8:
-        startScript(0x2f);
+    case kCharacterPlace_Luther:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Luther);
         break;
-    case 9:
-        startScript(0x30);
+    case kCharacterPlace_JP:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_JP);
         break;
-    case 10:
-        startScript(0x31);
+    case kCharacterPlace_Zoe:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Zoe);
         break;
-    case 11:
-        startScript(0x32);
+    case kCharacterPlace_Moby:
+        startScript(kFECam_CharacterSelectStart + kCharacterPlace_Moby);
         break;
     }
     Unknown184 = index;
-    Unknown180 = 8;
+    Unknown180 = kFECamPlace_CharacterSelectStart;
 }
 #endif
 
@@ -878,45 +878,45 @@ INCLUDE_ASM("fe/fe3danim", func_0026B8A8__19cFE3DCameraCombinedc);
 void cFE3DCameraCombined::func_0026B8A8(char index)
 {
     switch (index) {
-    case 0:
-        startScript(0x33);
+    case kCharacterPlace_Mac:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Mac);
         break;
-    case 1:
-        startScript(0x34);
+    case kCharacterPlace_Kaori:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Kaori);
         break;
-    case 2:
-        startScript(0x35);
+    case kCharacterPlace_Psymon:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Psymon);
         break;
-    case 3:
-        startScript(0x36);
+    case kCharacterPlace_Brodi:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Brodi);
         break;
-    case 4:
-        startScript(0x37);
+    case kCharacterPlace_Eddie:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Eddie);
         break;
-    case 5:
-        startScript(0x38);
+    case kCharacterPlace_Elise:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Elise);
         break;
-    case 6:
-        startScript(0x39);
+    case kCharacterPlace_Marisol:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Marisol);
         break;
-    case 7:
-        startScript(0x3a);
+    case kCharacterPlace_Seeiah:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Seeiah);
         break;
-    case 8:
-        startScript(0x3b);
+    case kCharacterPlace_Luther:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Luther);
         break;
-    case 9:
-        startScript(0x3c);
+    case kCharacterPlace_JP:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_JP);
         break;
-    case 10:
-        startScript(0x3d);
+    case kCharacterPlace_Zoe:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Zoe);
         break;
-    case 11:
-        startScript(0x3e);
+    case kCharacterPlace_Moby:
+        startScript(kFECam_CharacterSelect + kCharacterPlace_Moby);
         break;
     }
     Unknown184 = index;
-    Unknown180 = 9;
+    Unknown180 = kFECamPlace_CharacterChosen;
 }
 #endif
 
@@ -925,45 +925,45 @@ INCLUDE_ASM("fe/fe3danim", func_0026B9F0__19cFE3DCameraCombinedc);
 void cFE3DCameraCombined::func_0026B9F0(char index)
 {
     switch (index) {
-    case 0:
-        startScript(0x3f);
+    case kCharacterPlace_Mac:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Mac);
         break;
-    case 1:
-        startScript(0x40);
+    case kCharacterPlace_Kaori:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Kaori);
         break;
-    case 2:
-        startScript(0x41);
+    case kCharacterPlace_Psymon:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Psymon);
         break;
-    case 3:
-        startScript(0x42);
+    case kCharacterPlace_Brodi:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Brodi);
         break;
-    case 4:
-        startScript(0x43);
+    case kCharacterPlace_Eddie:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Eddie);
         break;
-    case 5:
-        startScript(0x44);
+    case kCharacterPlace_Elise:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Elise);
         break;
-    case 6:
-        startScript(0x45);
+    case kCharacterPlace_Marisol:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Marisol);
         break;
-    case 7:
-        startScript(0x46);
+    case kCharacterPlace_Seeiah:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Seeiah);
         break;
-    case 8:
-        startScript(0x47);
+    case kCharacterPlace_Luther:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Luther);
         break;
-    case 9:
-        startScript(0x48);
+    case kCharacterPlace_JP:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_JP);
         break;
-    case 10:
-        startScript(0x49);
+    case kCharacterPlace_Zoe:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Zoe);
         break;
-    case 11:
-        startScript(0x4a);
+    case kCharacterPlace_Moby:
+        startScript(kFECam_CharacterSelectEnd + kCharacterPlace_Moby);
         break;
     }
     Unknown184 = index;
-    Unknown180 = 10;
+    Unknown180 = kFECamPlace_CharacterModify;
 }
 #endif
 
@@ -973,80 +973,80 @@ void cFE3DCameraCombined::moveForBoard(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
-        case 0:
-            startScript(0x4b);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Mac);
             break;
-        case 1:
-            startScript(0x4c);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Kaori);
             break;
-        case 2:
-            startScript(0x4d);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Psymon);
             break;
-        case 3:
-            startScript(0x4e);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Brodi);
             break;
-        case 4:
-            startScript(0x4f);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Eddie);
             break;
-        case 5:
-            startScript(0x50);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Elise);
             break;
-        case 6:
-            startScript(0x51);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Marisol);
             break;
-        case 7:
-            startScript(0x52);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Seeiah);
             break;
-        case 8:
-            startScript(0x53);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Luther);
             break;
-        case 9:
-            startScript(0x54);
+        case kCharacterPlace_JP:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_JP);
             break;
-        case 10:
-            startScript(0x55);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Zoe);
             break;
-        case 11:
-            startScript(0x56);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_ModifyBoard + kCharacterPlace_Moby);
             break;
         }
     } else {
         switch (Unknown184) {
-        case 0:
-            startScript(0x57);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Mac);
             break;
-        case 1:
-            startScript(0x58);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Kaori);
             break;
-        case 2:
-            startScript(0x59);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Psymon);
             break;
-        case 3:
-            startScript(0x5a);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Brodi);
             break;
-        case 4:
-            startScript(0x5b);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Eddie);
             break;
-        case 5:
-            startScript(0x5c);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Elise);
             break;
-        case 6:
-            startScript(0x5d);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Marisol);
             break;
-        case 7:
-            startScript(0x5e);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Seeiah);
             break;
-        case 8:
-            startScript(0x5f);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Luther);
             break;
-        case 9:
-            startScript(0x60);
+        case kCharacterPlace_JP:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_JP);
             break;
-        case 10:
-            startScript(0x61);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Zoe);
             break;
-        case 11:
-            startScript(0x62);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_ModifyBoardBack + kCharacterPlace_Moby);
             break;
         }
     }
@@ -1059,80 +1059,80 @@ void cFE3DCameraCombined::moveForBody(int flag)
 {
     if (flag == 0) {
         switch (Unknown184) {
-        case 0:
-            startScript(0x63);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Mac);
             break;
-        case 1:
-            startScript(0x64);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Kaori);
             break;
-        case 2:
-            startScript(0x65);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Psymon);
             break;
-        case 3:
-            startScript(0x66);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Brodi);
             break;
-        case 4:
-            startScript(0x67);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Eddie);
             break;
-        case 5:
-            startScript(0x68);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Elise);
             break;
-        case 6:
-            startScript(0x69);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Marisol);
             break;
-        case 7:
-            startScript(0x6a);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Seeiah);
             break;
-        case 8:
-            startScript(0x6b);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Luther);
             break;
-        case 9:
-            startScript(0x6c);
+        case kCharacterPlace_JP:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_JP);
             break;
-        case 10:
-            startScript(0x6d);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Zoe);
             break;
-        case 11:
-            startScript(0x6e);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_ModifyOutfit + kCharacterPlace_Moby);
             break;
         }
     } else {
         switch (Unknown184) {
-        case 0:
-            startScript(0x6f);
+        case kCharacterPlace_Mac:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Mac);
             break;
-        case 1:
-            startScript(0x70);
+        case kCharacterPlace_Kaori:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Kaori);
             break;
-        case 2:
-            startScript(0x71);
+        case kCharacterPlace_Psymon:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Psymon);
             break;
-        case 3:
-            startScript(0x72);
+        case kCharacterPlace_Brodi:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Brodi);
             break;
-        case 4:
-            startScript(0x73);
+        case kCharacterPlace_Eddie:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Eddie);
             break;
-        case 5:
-            startScript(0x74);
+        case kCharacterPlace_Elise:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Elise);
             break;
-        case 6:
-            startScript(0x75);
+        case kCharacterPlace_Marisol:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Marisol);
             break;
-        case 7:
-            startScript(0x76);
+        case kCharacterPlace_Seeiah:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Seeiah);
             break;
-        case 8:
-            startScript(0x77);
+        case kCharacterPlace_Luther:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Luther);
             break;
-        case 9:
-            startScript(0x78);
+        case kCharacterPlace_JP:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_JP);
             break;
-        case 10:
-            startScript(0x79);
+        case kCharacterPlace_Zoe:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Zoe);
             break;
-        case 11:
-            startScript(0x7a);
+        case kCharacterPlace_Moby:
+            startScript(kFECam_ModifyOutfitBack + kCharacterPlace_Moby);
             break;
         }
     }
@@ -1150,77 +1150,77 @@ int cFE3DCameraCombined::goToPlace(int value)
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int result = 0;
     switch (value) {
-    case 1:
+    case kFECamPlace_Title:
         result = previous != 0;
-        startScript(0);
+        startScript(kFECam_ModeSelectIntroStart);
         break;
-    case 2:
-        if (previous == 1) {
-            startScript(1);
+    case kFECamPlace_ModeSelect:
+        if (previous == kFECamPlace_Title) {
+            startScript(kFECam_ModeSelectIntro);
         } else {
             switch (scene->UnknownF0) {
-            case 1:
-            case 3:
-            case 4:
-                startScript(4);
-                value = 4;
+            case kFEMode_Practice:
+            case kFEMode_TrickTutorial:
+            case kFEMode_FreeRide:
+                startScript(kFECam_Practice);
+                value = kFECamPlace_Practice;
                 break;
-            case 0:
-                startScript(3);
-                value = 5;
+            case kFEMode_SingleEvent:
+                startScript(kFECam_SingleEvent);
+                value = kFECamPlace_SingleEvent;
                 break;
-            case 2:
-                startScript(2);
-                value = 3;
+            case kFEMode_WorldCircuit:
+                startScript(kFECam_WorldCircuit);
+                value = kFECamPlace_WorldCircuit;
                 break;
             }
         }
         break;
-    case 5:
+    case kFECamPlace_SingleEvent:
         switch (Unknown180) {
-        case 4:
-            startScript(8);
+        case kFECamPlace_Practice:
+            startScript(kFECam_PracticeToSingleEvent);
             break;
-        case 3:
-            startScript(7);
+        case kFECamPlace_WorldCircuit:
+            startScript(kFECam_WorldCircuitToSingleEvent);
             break;
         }
         break;
-    case 3:
-        startScript(5);
+    case kFECamPlace_WorldCircuit:
+        startScript(kFECam_SingleEventToWorldCircuit);
         break;
-    case 4:
-        startScript(6);
+    case kFECamPlace_Practice:
+        startScript(kFECam_SingleEventToPractice);
         break;
-    case 6:
+    case kFECamPlace_CharacterSelect:
         switch (scene->UnknownF0) {
-        case 1:
-        case 3:
-        case 4:
+        case kFEMode_Practice:
+        case kFEMode_TrickTutorial:
+        case kFEMode_FreeRide:
             if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(0xE);
+                startScript(kFECam_PracticeToCharactersJP);
             } else {
-                startScript(0xB);
+                startScript(kFECam_PracticeToCharacters);
             }
             break;
-        case 0:
+        case kFEMode_SingleEvent:
             if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(0xD);
+                startScript(kFECam_SingleEventToCharactersJP);
             } else {
-                startScript(0xA);
+                startScript(kFECam_SingleEventToCharacters);
             }
             break;
-        case 2:
+        case kFEMode_WorldCircuit:
             if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(0xC);
+                startScript(kFECam_WorldCircuitToCharactersJP);
             } else {
-                startScript(9);
+                startScript(kFECam_WorldCircuitToCharacters);
             }
             break;
         }
         break;
-    case 11:
-        startScript(0x7B);
+    case kFECamPlace_VenueSelect:
+        startScript(kFECam_VenueIntro);
         Unknown185 = 0;
         break;
     }
@@ -1235,34 +1235,34 @@ void cFE3DCameraCombined::func_0026C090(char index)
 {
     switch (index) {
     case 0:
-        startScript(0x86);
+        startScript(kFECam_VenueCycleLeft);
         break;
     case 1:
-        startScript(0x8f);
+        startScript(kFECam_VenueCycleLeft + 9);
         break;
     case 2:
-        startScript(0x8e);
+        startScript(kFECam_VenueCycleLeft + 8);
         break;
     case 3:
-        startScript(0x8d);
+        startScript(kFECam_VenueCycleLeft + 7);
         break;
     case 4:
-        startScript(0x8c);
+        startScript(kFECam_VenueCycleLeft + 6);
         break;
     case 5:
-        startScript(0x8b);
+        startScript(kFECam_VenueCycleLeft + 5);
         break;
     case 6:
-        startScript(0x8a);
+        startScript(kFECam_VenueCycleLeft + 4);
         break;
     case 7:
-        startScript(0x89);
+        startScript(kFECam_VenueCycleLeft + 3);
         break;
     case 8:
-        startScript(0x88);
+        startScript(kFECam_VenueCycleLeft + 2);
         break;
     case 9:
-        startScript(0x87);
+        startScript(kFECam_VenueCycleLeft + 1);
         break;
     }
     Unknown185 = index;
@@ -1275,34 +1275,34 @@ void cFE3DCameraCombined::func_0026C1A8(char index)
 {
     switch (index) {
     case 0:
-        startScript(0x7c);
+        startScript(kFECam_VenueCycleRight);
         break;
     case 1:
-        startScript(0x7d);
+        startScript(kFECam_VenueCycleRight + 1);
         break;
     case 2:
-        startScript(0x7e);
+        startScript(kFECam_VenueCycleRight + 2);
         break;
     case 3:
-        startScript(0x7f);
+        startScript(kFECam_VenueCycleRight + 3);
         break;
     case 4:
-        startScript(0x80);
+        startScript(kFECam_VenueCycleRight + 4);
         break;
     case 5:
-        startScript(0x81);
+        startScript(kFECam_VenueCycleRight + 5);
         break;
     case 6:
-        startScript(0x82);
+        startScript(kFECam_VenueCycleRight + 6);
         break;
     case 7:
-        startScript(0x83);
+        startScript(kFECam_VenueCycleRight + 7);
         break;
     case 8:
-        startScript(0x84);
+        startScript(kFECam_VenueCycleRight + 8);
         break;
     case 9:
-        startScript(0x85);
+        startScript(kFECam_VenueCycleRight + 9);
         break;
     }
     Unknown185 = index;
@@ -1315,34 +1315,34 @@ void cFE3DCameraCombined::func_0026C2C0(char index)
 {
     switch (Unknown185) {
     case 0:
-        startScript(0x90);
+        startScript(kFECam_VenueChoose);
         break;
     case 1:
-        startScript(0x91);
+        startScript(kFECam_VenueChoose + 1);
         break;
     case 2:
-        startScript(0x92);
+        startScript(kFECam_VenueChoose + 2);
         break;
     case 3:
-        startScript(0x93);
+        startScript(kFECam_VenueChoose + 3);
         break;
     case 4:
-        startScript(0x94);
+        startScript(kFECam_VenueChoose + 4);
         break;
     case 5:
-        startScript(0x95);
+        startScript(kFECam_VenueChoose + 5);
         break;
     case 6:
-        startScript(0x96);
+        startScript(kFECam_VenueChoose + 6);
         break;
     case 7:
-        startScript(0x97);
+        startScript(kFECam_VenueChoose + 7);
         break;
     case 8:
-        startScript(0x98);
+        startScript(kFECam_VenueChoose + 8);
         break;
     case 9:
-        startScript(0x99);
+        startScript(kFECam_VenueChoose + 9);
         break;
     }
 }

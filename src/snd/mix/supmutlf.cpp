@@ -12,7 +12,7 @@ INCLUDE_ASM("snd/mix/supmutlf", SFILTER_unpackmtpf);
 // packet the rest is cleared once anything played. Returns the frames produced since the last report.
 int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKMTPFSTATE* pups = (UNPACKMTPFSTATE*)pstate;
+    UNPACKMTPFSTATE* pups = static_cast<UNPACKMTPFSTATE*>(pstate);
     int continuation;
     unsigned char* psample;
     int frames;
@@ -23,8 +23,8 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
     }
     while (framestoup > 0) {
         if (pups->curframe >= pups->totalframes) {
-            psample = (unsigned char*)SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &pups->totalframes,
-                                                      &continuation);
+            psample = static_cast<unsigned char*>(
+                SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &pups->totalframes, &continuation));
             pups->psample = psample;
             pups->curframe = 0;
             if (psample == 0) {
@@ -54,7 +54,8 @@ int SFILTER_unpackmtpf(void* pstate, int framestoup, short* psrc, short* pdst, i
         if (pups->bufframes < frames) {
             frames = pups->bufframes;
         }
-        pups->ft16s.sfn.filterfn(&pups->ft16s, frames, (short*)&pups->mutstate.data[432 - pups->bufframes], pdst, 0);
+        pups->ft16s.sfn.filterfn(&pups->ft16s, frames,
+                                 reinterpret_cast<short*>(&pups->mutstate.data[432 - pups->bufframes]), pdst, 0);
         framestoup -= frames;
         pdst += frames;
         pups->curframe += frames;
@@ -69,7 +70,7 @@ INCLUDE_ASM("snd/mix/supmutlf", SFILTER_unpackmtpfinit);
 #ifdef SKIP_ASM
 void SFILTER_unpackmtpfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    UNPACKMTPFSTATE* pups = (UNPACKMTPFSTATE*)pstate;
+    UNPACKMTPFSTATE* pups = static_cast<UNPACKMTPFSTATE*>(pstate);
 
     pups->sfn.filterfn = SFILTER_unpackmtpf;
     pups->packetinstancehandle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(pupip->voice));

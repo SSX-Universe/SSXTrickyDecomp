@@ -232,7 +232,8 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
             tagPtr += qwc * 2;
             break;
         case 3: // REF
-            *tagPtr = ((unsigned long)(unsigned int)((char*)chain + addr) << 32) | (*tagPtr & 0xFFFFFFFF);
+            *tagPtr = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(reinterpret_cast<char*>(chain) + addr)) << 32) |
+                      (*tagPtr & 0xFFFFFFFF);
             tagPtr += 2;
             break;
         case 6: // RET
@@ -264,7 +265,7 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
     unsigned long tag;
 
     while (done == 0) {
-        tag = *(unsigned long*)src;
+        tag = *reinterpret_cast<unsigned long*>(src);
         int id = (int)(tag >> 28) & 7;
         int addr = (long)tag >> 32;
         int qwc = (int)tag & 0xFFFF;
@@ -287,25 +288,25 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
         }
         case 3:
             if (addr == addrA) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
                 src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programA | 0x14000000) << 32;
+                *reinterpret_cast<unsigned long*>(dst) = (unsigned long)(programA | 0x14000000) << 32;
                 dst += 8;
             } else if (addr == addrB) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
                 src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programB | 0x14000000) << 32;
+                *reinterpret_cast<unsigned long*>(dst) = (unsigned long)(programB | 0x14000000) << 32;
                 dst += 8;
             } else if (addr == addrC) {
-                *(unsigned long*)dst = 0x3000000005000001;
+                *reinterpret_cast<unsigned long*>(dst) = 0x3000000005000001;
                 count++;
                 src += 0x10;
                 dst += 8;
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
             }
             break;
@@ -320,8 +321,8 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
         }
     }
 
-    tag = *(unsigned long*)buf;
-    *(unsigned long*)buf = (tag & 0xFFFF0000) | (count & 0xFFFF);
+    tag = *reinterpret_cast<unsigned long*>(buf);
+    *reinterpret_cast<unsigned long*>(buf) = (tag & 0xFFFF0000) | (count & 0xFFFF);
 }
 #endif
 
@@ -339,13 +340,13 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
     char* dst = buf;
     int count = 0;
     // Opens the first block: its header, then the payload, as the ref to addrC does below for the next one.
-    unsigned long* hdr = (unsigned long*)dst;
+    unsigned long* hdr = reinterpret_cast<unsigned long*>(dst);
     dst += 0x10;
     int done = 0;
     unsigned long tag;
 
     while (done == 0) {
-        tag = *(unsigned long*)src;
+        tag = *reinterpret_cast<unsigned long*>(src);
         int id = (int)(tag >> 28) & 7;
         int addr = (long)tag >> 32;
         int qwc = (int)tag & 0xFFFF;
@@ -368,29 +369,30 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
         }
         case 3:
             if (addr == addrA) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
                 src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programA | 0x14000000) << 32;
+                *reinterpret_cast<unsigned long*>(dst) = (unsigned long)(programA | 0x14000000) << 32;
                 dst += 8;
             } else if (addr == addrB) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
                 src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programB | 0x14000000) << 32;
+                *reinterpret_cast<unsigned long*>(dst) = (unsigned long)(programB | 0x14000000) << 32;
                 dst += 8;
             } else if (addr == addrC) {
                 hdr[0] = count | 0x10000000;
                 hdr[1] = 0;
                 count = 0;
-                *(unsigned long*)dst = ((unsigned long)(int)(buf + addr) << 32) | *(unsigned int*)src;
+                *reinterpret_cast<unsigned long*>(dst) = (static_cast<unsigned long>(reinterpret_cast<int>(buf + addr)) << 32) |
+                                        *reinterpret_cast<unsigned int*>(src);
                 src += 0x10;
                 dst += 8;
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
-                hdr = (unsigned long*)dst;
+                hdr = reinterpret_cast<unsigned long*>(dst);
                 dst += 0x10;
             }
             break;

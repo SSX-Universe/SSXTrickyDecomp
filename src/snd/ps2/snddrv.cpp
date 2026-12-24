@@ -1,6 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "eeregs.h"
 #include "snddrv.h"
 #include "string.h"
 
@@ -136,7 +137,7 @@ void SNDDRV_vu0restore(void* buf)
                          :
                          : "r"(buf)
                          : "$8", "$9", "memory");
-    SNDDRV_vu0setmacflags(((int*)buf)[0x80]);
+    SNDDRV_vu0setmacflags(static_cast<int*>(buf)[0x80]);
     __asm__ __volatile__(".set push\n"
                          ".set noreorder\n"
                          "daddu      $8, %0, $0\n"
@@ -179,15 +180,15 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprsave);
 // Saves the scratchpad's work area and the DMA channel registers.
 void SNDDRV_sprsave(void)
 {
-    SndDrvPs2.UnknownB3C[0] = *(volatile int*)0x1000D010;
-    SndDrvPs2.UnknownB3C[1] = *(volatile int*)0x1000D080;
-    SndDrvPs2.UnknownB3C[2] = *(volatile int*)0x1000D020;
-    SndDrvPs2.UnknownB3C[3] = *(volatile int*)0x1000D410;
-    SndDrvPs2.UnknownB3C[4] = *(volatile int*)0x1000D430;
-    SndDrvPs2.UnknownB3C[5] = *(volatile int*)0x1000D480;
-    SndDrvPs2.UnknownB3C[6] = *(volatile int*)0x1000D420;
-    SNDDRV_dmafromspr(sndgs.sso.set.fastramaddr, (int)SndDrvPs2.pscratchsave, SndDrvPs2.fastramsize >> 4,
-                      0x10000);
+    SndDrvPs2.UnknownB3C[0] = *D8_MADR;
+    SndDrvPs2.UnknownB3C[1] = *D8_SADR;
+    SndDrvPs2.UnknownB3C[2] = *D8_QWC;
+    SndDrvPs2.UnknownB3C[3] = *D9_MADR;
+    SndDrvPs2.UnknownB3C[4] = *D9_TADR;
+    SndDrvPs2.UnknownB3C[5] = *D9_SADR;
+    SndDrvPs2.UnknownB3C[6] = *D9_QWC;
+    SNDDRV_dmafromspr(sndgs.sso.set.fastramaddr, reinterpret_cast<int>(SndDrvPs2.pscratchsave),
+                      SndDrvPs2.fastramsize >> 4, 0x10000);
 }
 #endif
 
@@ -196,14 +197,15 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprrestore);
 // Puts back what SNDDRV_sprsave saved.
 void SNDDRV_sprrestore(void)
 {
-    SNDDRV_dmatospr((int)SndDrvPs2.pscratchsave, sndgs.sso.set.fastramaddr, SndDrvPs2.fastramsize >> 4, 0x10000);
-    *(volatile int*)0x1000D010 = SndDrvPs2.UnknownB3C[0];
-    *(volatile int*)0x1000D080 = SndDrvPs2.UnknownB3C[1];
-    *(volatile int*)0x1000D020 = SndDrvPs2.UnknownB3C[2];
-    *(volatile int*)0x1000D410 = SndDrvPs2.UnknownB3C[3];
-    *(volatile int*)0x1000D430 = SndDrvPs2.UnknownB3C[4];
-    *(volatile int*)0x1000D480 = SndDrvPs2.UnknownB3C[5];
-    *(volatile int*)0x1000D420 = SndDrvPs2.UnknownB3C[6];
+    SNDDRV_dmatospr(reinterpret_cast<int>(SndDrvPs2.pscratchsave), sndgs.sso.set.fastramaddr,
+                    SndDrvPs2.fastramsize >> 4, 0x10000);
+    *D8_MADR = SndDrvPs2.UnknownB3C[0];
+    *D8_SADR = SndDrvPs2.UnknownB3C[1];
+    *D8_QWC = SndDrvPs2.UnknownB3C[2];
+    *D9_MADR = SndDrvPs2.UnknownB3C[3];
+    *D9_TADR = SndDrvPs2.UnknownB3C[4];
+    *D9_SADR = SndDrvPs2.UnknownB3C[5];
+    *D9_QWC = SndDrvPs2.UnknownB3C[6];
 }
 #endif
 
@@ -440,7 +442,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sifcmdhandler);
 // sound thread.
 void SNDDRV_sifcmdhandler(void* packet, void* data)
 {
-    SNDDRVSIFCMD* message = (SNDDRVSIFCMD*)packet;
+    SNDDRVSIFCMD* message = static_cast<SNDDRVSIFCMD*>(packet);
 
     switch (message->Unknown10) {
     case 2:
@@ -494,18 +496,18 @@ void SNDDRV_initpacketbuffer(void)
     int channels;
     int i;
 
-    SndDrvPs2.ppacketbuf = (char*)((int)snddrvcmdbuffer | 0x20000000);
+    SndDrvPs2.ppacketbuf = reinterpret_cast<char*>(reinterpret_cast<int>(snddrvcmdbuffer) | 0x20000000);
     memset(SndDrvPs2.ppacketbuf, 0, 0x2C00);
     length = samples = (sndgs.sso.set.outputrate << 9) / 48000;
     SndDrvPs2.packetbufused = 0;
-    *(int*)SndDrvPs2.ppacketbuf = 0;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf) = 0;
     SndDrvPs2.packetbufused += 4;
-    SndDrvPs2.ppackethdr = (unsigned int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.ppackethdr = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     SndDrvPs2.packetbufused += 0xC;
-    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 3;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 3;
     SndDrvPs2.packetbufused += 4;
-    size = (int*)packetalloc(4);
-    SndDrvPs2.pvoicetable = (SNDVOICETABLE*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    size = reinterpret_cast<int*>(packetalloc(4));
+    SndDrvPs2.pvoicetable = reinterpret_cast<SNDVOICETABLE*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     *size = sizeof(SNDVOICETABLE);
     SndDrvPs2.packetbufused += sizeof(SNDVOICETABLE);
     while (SndDrvPs2.packetbufused & 0xF) {
@@ -513,45 +515,45 @@ void SNDDRV_initpacketbuffer(void)
         (*size)++;
     }
     if (sndgs.sso.set.routemaincpufxtoiopcpu) {
-        *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 2;
+        *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 2;
         SndDrvPs2.packetbufused += 4;
         packetalloc(0xC);
-        MIX_setfxdest((int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused));
+        MIX_setfxdest(reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused));
         SndDrvPs2.packetbufused += samples * 4;
     }
-    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 1;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 1;
     SndDrvPs2.packetbufused += 4;
-    pcmSize = (unsigned short*)packetalloc(0xC);
+    pcmSize = reinterpret_cast<unsigned short*>(packetalloc(0xC));
     channels = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
     for (i = 0; i < channels; i++) {
-        SndDrvPs2.pmixout[i] = (short*)(SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + i * length * 2));
+        SndDrvPs2.pmixout[i] = reinterpret_cast<short*>(SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + i * length * 2));
     }
     *pcmSize = length * ((sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) << 1);
     if (sndgs.sso.set.outputchannels == 1) {
-        SndDrvPs2.pmixout[1] = (short*)(SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + samples * 2));
+        SndDrvPs2.pmixout[1] = reinterpret_cast<short*>(SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + samples * 2));
         *pcmSize += samples * 2;
     }
     SndDrvPs2.packetbufused += *pcmSize;
-    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 4;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 4;
     SndDrvPs2.packetbufused += 4;
-    SndDrvPs2.UnknownB1C = (int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.UnknownB1C = reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     SndDrvPs2.packetbufused += 0x2C;
     if (sndgs.sso.set.outputspdifmode & 2) {
-        *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 5;
+        *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 5;
         SndDrvPs2.packetbufused += 4;
         // The DTS block is a 0xC-byte header and 0x800 bytes of output.
         packetalloc(0xC);
         SndDrvPs2.pdtsout = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;
         SndDrvPs2.packetbufused += 0x800;
     }
-    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 6;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 6;
     SndDrvPs2.packetbufused += 4;
-    SndDrvPs2.Unknown15C = (unsigned int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.Unknown15C = reinterpret_cast<unsigned int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     SndDrvPs2.packetbufused += 0xC;
-    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 7;
+    *reinterpret_cast<int*>(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 7;
     SndDrvPs2.packetbufused += 0x10;
     SndDrvPs2.ppackethdr[1] = SndDrvPs2.packetbufused;
-    SndDrvPs2.transfer.data = (unsigned int)snddrvcmdbuffer;
+    SndDrvPs2.transfer.data = reinterpret_cast<unsigned int>(snddrvcmdbuffer);
     SndDrvPs2.transfer.mode = 0;
     SndDrvPs2.transfer.size = SndDrvPs2.packetbufused;
 }
@@ -579,7 +581,7 @@ void SNDDRV_thread(void* arg)
                 SNDDRV_sprsave();
             }
             SNDDRV_vu0save(snddrvvu0save);
-            snddtsencode((int*)SndDrvPs2.UnknownAF8, (int)SndDrvPs2.pdtsout, SndDrvPs2.pdtswork);
+            snddtsencode(SndDrvPs2.UnknownAF8, reinterpret_cast<int>(SndDrvPs2.pdtsout), SndDrvPs2.pdtswork);
             SNDDRV_vu0restore(snddrvvu0save);
             if (SndDrvPs2.fastramsize != 0) {
                 SNDDRV_sprrestore();
@@ -619,7 +621,7 @@ int SNDPLATFORM_init()
 
     SndDrvPs2.fastramsize = 0;
     SNDSYS_entercritical();
-    SndDrvPs2.psegments = (SNDDRVSEGMENT*)SNDMEMI_allocz(sndgs.sso.set.maxbanks * 4);
+    SndDrvPs2.psegments = static_cast<SNDDRVSEGMENT*>(SNDMEMI_allocz(sndgs.sso.set.maxbanks * 4));
     if (sndgs.sso.set.outputrate == 24000) {
         SndDrvPs2.framesamples = 0x100;
     } else if (sndgs.sso.set.outputrate == 36000) {
@@ -635,11 +637,11 @@ int SNDPLATFORM_init()
             snddtsgetsizes(1, sndgs.sso.set.dtsquality, &stateSize, &workSize);
         }
         if (sndgs.sso.set.fastramaddr != 0 && workSize < sndgs.sso.set.fastramsize) {
-            SndDrvPs2.pdtsstate = (char*)SNDMEMI_allocz(stateSize);
-            SndDrvPs2.pdtswork = (char*)sndgs.sso.set.fastramaddr;
+            SndDrvPs2.pdtsstate = static_cast<char*>(SNDMEMI_allocz(stateSize));
+            SndDrvPs2.pdtswork = reinterpret_cast<char*>(sndgs.sso.set.fastramaddr);
             SndDrvPs2.fastramsize = workSize;
         } else {
-            SndDrvPs2.pdtsstate = (char*)SNDMEMI_allocz(stateSize + workSize);
+            SndDrvPs2.pdtsstate = static_cast<char*>(SNDMEMI_allocz(stateSize + workSize));
             SndDrvPs2.pdtswork = SndDrvPs2.pdtsstate + stateSize;
         }
         if (sndgs.sso.set.outputchannels == 5) {
@@ -648,7 +650,7 @@ int SNDPLATFORM_init()
             snddtsinit(1, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
         }
         size = (sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) << 10;
-        SndDrvPs2.UnknownAF4 = (char*)SNDMEMI_allocz(size);
+        SndDrvPs2.UnknownAF4 = static_cast<char*>(SNDMEMI_allocz(size));
         memset(SndDrvPs2.UnknownAF4, 0, size);
         if (sndgs.sso.set.outputchannels == 4) {
             SndDrvPs2.UnknownAF8[1] = SndDrvPs2.UnknownAF4;
@@ -681,15 +683,19 @@ int SNDPLATFORM_init()
     }
     if (sndgs.sso.set.loadiopmodules != 0 && snddrvbound == 0) {
         path[0] = 0;
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)"libsd.irx");
+        SNDDRV_strcat(reinterpret_cast<unsigned char*>(path),
+                      reinterpret_cast<const unsigned char*>(sndgs.sso.set.iopmodulepath));
+        SNDDRV_strcat(reinterpret_cast<unsigned char*>(path),
+                      reinterpret_cast<const unsigned char*>("libsd.irx"));
         if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 &&
             ps2sdk__sceSifLoadModule("host0:/usr/local/sce/iop/modules/libsd.irx", 0, 0) < 0) {
             return -1;
         }
         path[0] = 0;
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)"snddrv.irx");
+        SNDDRV_strcat(reinterpret_cast<unsigned char*>(path),
+                      reinterpret_cast<const unsigned char*>(sndgs.sso.set.iopmodulepath));
+        SNDDRV_strcat(reinterpret_cast<unsigned char*>(path),
+                      reinterpret_cast<const unsigned char*>("snddrv.irx"));
         if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 &&
             ps2sdk__sceSifLoadModule("host0:snddrv.irx", 0, 0) < 0) {
             return -1;
@@ -1111,7 +1117,7 @@ void SNDDRV_setupiopfx(int type)
         SndDrvPs2.UnknownB1C[1] = 0;
     } else {
         if (type == 1) {
-            config = (SNDFXCONFIG*)bus->Unknown08;
+            config = reinterpret_cast<SNDFXCONFIG*>(bus->Unknown08);
         } else {
             config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
         }
@@ -1180,7 +1186,7 @@ void SNDDRV_initfx(int flags, int type)
             MIX_restorereverb();
         } else {
             if (type == 1) {
-                config = (SNDFXCONFIG*)bus->Unknown08;
+                config = reinterpret_cast<SNDFXCONFIG*>(bus->Unknown08);
             } else {
                 config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
             }
@@ -1362,7 +1368,7 @@ int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start
     if (*start == 0) {
         *start = patch->sampleoffset[0];
     }
-    *patch->paudioramaddr = (int)mem + (patch->sampleoffset[0] - *start);
+    *patch->paudioramaddr = reinterpret_cast<int>(mem) + (patch->sampleoffset[0] - *start);
     return 0;
 }
 #endif
@@ -1410,8 +1416,8 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int ti
     } else {
         for (i = 0; i < chan->numchan; i++) {
             MIX_playinit(chan->voices[i] - VOICES_BEFORE_MIXER, patch->samplerep, 1,
-                         (char*)bank + patch->sampleoffset[i], 0, chan->numchan, chan->frames, patch->sustainstart,
-                         patch->sustainend, i);
+                         static_cast<char*>(bank) + patch->sampleoffset[i], 0, chan->numchan, chan->frames,
+                         patch->sustainstart, patch->sustainend, i);
         }
         SNDPLATFORM_setpitch(chan->voices[0]);
         SNDPLATFORM_set3dpos(chan->voices[0]);
@@ -1432,7 +1438,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_download);
 #ifdef SKIP_ASM
 int SNDPLATFORM_download(int type, void* src, void* dst, int size)
 {
-    return SNDDRV_queuedownload(type, (int)src, (int)dst, size, 10);
+    return SNDDRV_queuedownload(type, reinterpret_cast<int>(src), reinterpret_cast<int>(dst), size, 10);
 }
 #endif
 
@@ -1517,7 +1523,7 @@ void SNDDRV_startnexttransfer(int inInterrupt)
         }
     }
     chosen = &SndDrvPs2.transfers[(signed char)SndDrvPs2.nexttransfer];
-    sendBlockToIop(chosen->src, (unsigned int)SndDrvPs2.Unknown328[0].Unknown4, chosen->size, inInterrupt);
+    sendBlockToIop(chosen->src, reinterpret_cast<unsigned int>(SndDrvPs2.Unknown328[0].Unknown4), chosen->size, inInterrupt);
     SndDrvPs2.transferactive = 1;
     request.size = sizeof(SNDDRVREQUEST);
     request.Unknown10 = 1;
@@ -1673,7 +1679,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sendblock);
 // Sends a block to the IOP once the last transfer is done.
 void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
 {
-    sendBlockToIop((unsigned int)data, (unsigned int)addr, size, inInterrupt);
+    sendBlockToIop(reinterpret_cast<unsigned int>(data), reinterpret_cast<unsigned int>(addr), size, inInterrupt);
 }
 #endif
 
@@ -1694,15 +1700,15 @@ void SNDDRV_dmatospr(int a, int b, int count, int flags)
     int status;
 
     do {
-        status = *(volatile int*)0x1000D400;
+        status = *D9_CHCR;
     } while (status & 0x100);
-    *(volatile int*)0x1000D410 = a;
-    *(volatile int*)0x1000D480 = b;
-    *(volatile int*)0x1000D420 = count;
-    *(volatile int*)0x1000D400 = 0x100;
+    *D9_MADR = a;
+    *D9_SADR = b;
+    *D9_QWC = count;
+    *D9_CHCR = 0x100;
     if (flags & 0x10000) {
         do {
-            status = *(volatile int*)0x1000D400;
+            status = *D9_CHCR;
         } while (status & 0x100);
     }
 }
@@ -1716,15 +1722,15 @@ void SNDDRV_dmafromspr(int a, int b, int count, int flags)
     int status;
 
     do {
-        status = *(volatile int*)0x1000D000;
+        status = *D8_CHCR;
     } while (status & 0x100);
-    *(volatile int*)0x1000D010 = b;
-    *(volatile int*)0x1000D080 = a;
-    *(volatile int*)0x1000D020 = count;
-    *(volatile int*)0x1000D000 = 0x100;
+    *D8_MADR = b;
+    *D8_SADR = a;
+    *D8_QWC = count;
+    *D8_CHCR = 0x100;
     if (flags & 0x10000) {
         do {
-            status = *(volatile int*)0x1000D000;
+            status = *D8_CHCR;
         } while (status & 0x100);
     }
 }
@@ -1799,7 +1805,7 @@ void* SNDPLATFORM_memalloc(int type, int size)
                 segment->start = start;
                 segment->size = size;
                 SndDrvPs2.numsegments++;
-                return (void*)(start << 6);
+                return reinterpret_cast<void*>(start << 6);
             }
         }
         previous = &SndDrvPs2.psegments[i - 1];
@@ -1814,7 +1820,7 @@ void* SNDPLATFORM_memalloc(int type, int size)
     segment->start = start;
     segment->size = size;
     SndDrvPs2.numsegments++;
-    return (void*)(start << 6);
+    return reinterpret_cast<void*>(start << 6);
 }
 #endif
 
@@ -1830,7 +1836,7 @@ int SNDPLATFORM_memfree(int type, void* mem)
     if (type == 0x100) {
         return sceSifFreeSysMemory(mem);
     }
-    address = (unsigned int)mem >> 6;
+    address = reinterpret_cast<unsigned int>(mem) >> 6;
     for (i = 0; i < SndDrvPs2.numsegments; i++) {
         SNDDRVSEGMENT* segment = &SndDrvPs2.psegments[i];
 
@@ -1972,7 +1978,7 @@ SNDPLATFORMSTATE SndDrvPs2 __attribute__((aligned(64))) = { { 0 } };
 // The DTS encoder's functions, which DTSENC_install sets.
 int (*snddtsgetsizes)(int, int, int*, int*) __attribute__((aligned(64))) = 0;
 int (*snddtsinit)(int, int, char*) = 0;
-int (*snddtsencode)(int*, int, char*) = 0;
+int (*snddtsencode)(char**, int, char*) = 0;
 char snddrvvu0save[0x210] __attribute__((aligned(16))) = { 0 };
 char snddrvthreadstack[0x2000] __attribute__((aligned(16))) = { 0 };
 int snddrvthreadid = 0;

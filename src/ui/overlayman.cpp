@@ -5043,7 +5043,7 @@ void cSaveOverlay::drawSaveScreen()
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
     tARGB selected(1.0f, 1.0f, 0.8203125f, 0.0f);
     tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
-    if (mState != 7) {
+    if (mState != kMCOverlay_Save) {
         on = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
         selected = tARGB(0.4f, 1.0f, 0.8203125f, 0.0f);
         bar = tARGB(0.4f, 0.15625f, 0.29296875f, 0.78125f);
@@ -5089,7 +5089,7 @@ void cSaveOverlay::drawSaveScreen()
         usprintf(line, "%d", i + 1);
         font->textShadowed(1.0f, 640.0f * 0.32f, y, line);
         font->textShadowed(1.0f, 640.0f * 0.37f, y, title);
-        if (mFileType == 1) {
+        if (mFileType == kMCFileType_Settings) {
             break;
         }
         y += step;
@@ -5121,7 +5121,7 @@ void cSaveOverlay::drawSaveScreen()
     drawPicture(0x73, x, backY, 0, 1.0f, 1.0f);
     gShapeRenderer.setColour(cMCOverlayManager::Unknown18 ? on : off);
     drawPicture(0x72, x, eraseY, 0, 1.0f, 1.0f);
-    if (mState != 7) {
+    if (mState != kMCOverlay_Save) {
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.0f, 0.0f, 0.0f);
@@ -5694,40 +5694,40 @@ void cSelectNextVenueOverlay::onShow(int arg)
     }
     for (int i = 0; i < NumVenues; i++) {
         switch (Venues[i]) {
-        case 0:
+        case kVenueGaribaldi:
             VenuePictures[i] = 0x45;
             break;
-        case 1:
+        case kVenueSnowdream:
             VenuePictures[i] = 0x46;
             break;
-        case 2:
+        case kVenueElysiumAlps:
             VenuePictures[i] = 0x47;
             break;
-        case 3:
+        case kVenueMesablanca:
             VenuePictures[i] = 0x48;
             break;
-        case 4:
+        case kVenueMerquryCity:
             VenuePictures[i] = 0x49;
             break;
-        case 5:
+        case kVenueAlohaIceJam:
             VenuePictures[i] = 0x4A;
             break;
-        case 6:
+        case kVenuePipedream:
             VenuePictures[i] = 0x4B;
             break;
-        case 7:
+        case kVenueUntracked:
             VenuePictures[i] = 0x4C;
             break;
-        case 8:
+        case kVenueTokyoMegaplex:
             VenuePictures[i] = 0x4D;
             break;
-        case 9:
+        case kVenueBigAirDome:
             VenuePictures[i] = 0x4E;
             break;
-        case 10:
+        case kVenueTrickTutorial:
             VenuePictures[i] = 0x4F;
             break;
-        case 11:
+        case kVenueAlaska:
             VenuePictures[i] = 0x50;
             break;
         }

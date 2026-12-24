@@ -9,7 +9,7 @@ INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16);
 // Converts floats to 16-bit samples; pulls the frames from the input node first, passing on a result of 0 or less.
 int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
-    FT16STATE* ps = (FT16STATE*)pstate;
+    FT16STATE* ps = static_cast<FT16STATE*>(pstate);
     int framesIn;
 
     if (ps->sfn.pfnnext != 0) {
@@ -18,7 +18,7 @@ int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int request
             return framesIn;
         }
     }
-    func_002E3A5C(frames, (float*)psrc, pdst);
+    func_002E3A5C(frames, reinterpret_cast<float*>(psrc), pdst);
     return frames;
 }
 #endif

@@ -19,7 +19,7 @@ void MIX_setpitch(int voice, int pitch)
     psmv = &sndmix.smv[voice];
     if (psmv->prss == 0) {
         int method;
-        psmv->prss = (RSFSTATE*)SNDMEMI_allocz(sizeof(RSFSTATE));
+        psmv->prss = static_cast<RSFSTATE*>(SNDMEMI_allocz(sizeof(RSFSTATE)));
         method = sndmix.resamplequality > 0x18;
         psmv->prss->sfn.restorefn = 0;
         psmv->prss->sfn.priority = 0xA0;
