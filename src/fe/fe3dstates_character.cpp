@@ -49,7 +49,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__25cFE3DStateCharacterSel
 cFE3DState* cFE3DStateCharacterSelect::createNextState()
 {
     cFE3DState* next;
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit) {
+    if (cAppMan::TheAppMan->FE3D->Mode == kFEMode_WorldCircuit) {
         next = new ("f3stcharmod", 0) cFE3DStateUserName;
         static_cast<cFE3DStateUserName*>(next)->Unknown6C = 1;
     } else {
@@ -215,17 +215,17 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int selected;
-    if (scene->func_00265AF8()) {
+    if (scene->isBackFromRace()) {
         selected = scene->findCharacterPlace(gGameData.getRiderId(*gGameData.getSlotIdPointer(player)));
     } else {
-        selected = (scene->Unknown7C + player)->Unknown1;
+        selected = (scene->PlayerChoices + player)->Shown;
     }
     Menu->setSelectedByIndex(selected);
     showCharactersAround(scene, player, scene->NumPlayers, selected);
     showStats(Menu->Selected);
     cFE3DCameraCombined* camera = scene->Camera;
     cListNode* entry = Menu->Selected;
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         camera->func_0026B8A8(entry->ID);
     } else {
         camera->func_0026B760(entry->ID);
@@ -237,18 +237,18 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
         getChosenCharacter(scene, player);
     }
     for (int i = 0; i < 12; i++) {
-        if (cAppMan::TheAppMan->FE3D->func_00265AF8() && i == selected) {
+        if (cAppMan::TheAppMan->FE3D->isBackFromRace() && i == selected) {
             scene->Characters[i]->setAnim(kCharacterAnim_Transition);
         } else {
             scene->Characters[i]->setAnim(kCharacterAnim_Init);
         }
     }
     scene->Sound->enableScriptEvents(1);
-    if (!cAppMan::TheAppMan->FE3D->func_00265AF8()) {
-        enterCharacterSelect(&scene->Unknown70);
+    if (!cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+        enterCharacterSelect(&scene->Stage);
     }
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         finishClosing();
     }
 }
@@ -400,7 +400,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onStartClosingBack__25cFE3DStateCharacter
 void cFE3DStateCharacterSelect::onStartClosingBack()
 {
     if (UserNum == 0) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262C20();
+        cAppMan::TheAppMan->FE3D->Stage.returnToModeSelect();
     }
 }
 #endif
@@ -422,10 +422,10 @@ void cFE3DStateCharacterSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWi
     if (previous) {
         int id = next->ID;
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
-        tFE3DUnknown70* manager = &scene->Unknown70;
+        tFE3DStage* stage = &scene->Stage;
         showCharactersAround(scene, UserNum, scene->NumPlayers, id);
         showStats(next);
-        sayCharacter(manager, cAppMan::TheAppMan->FE3D->getCharacterAt(next->ID));
+        sayCharacter(stage, cAppMan::TheAppMan->FE3D->getCharacterAt(next->ID));
         scene->Camera->func_0026B4E8(id);
     }
 }
@@ -487,9 +487,9 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
     int id = Menu->Selected->ID;
     if (id == kModifyEntry_Continue) {
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 == kFEMode_FreeRide) {
+            if (scene->Mode == kFEMode_FreeRide) {
                 next = new ("f3stvenuesel", 0) cFE3DStateVenueSel;
-            } else if (scene->UnknownF0 == kFEMode_TrickTutorial) {
+            } else if (scene->Mode == kFEMode_TrickTutorial) {
                 scene->Sound->stopSpeech();
                 cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
                 scene->startRace();
@@ -582,15 +582,15 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterModifyP
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
 {
-    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_TrickTutorial
+    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->Mode == kFEMode_TrickTutorial
         && static_cast<cFE3DStateTrickBook*>(other)->UnknownF4 == 0) {
         cAppMan::TheAppMan->FE3D->startRace();
         return;
     }
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    enterCharacterModify(&scene->Unknown70);
+    enterCharacterModify(&scene->Stage);
     char player = UserNum;
-    char character = (scene->Unknown7C + player)->Unknown1;
+    char character = (scene->PlayerChoices + player)->Shown;
     showCharactersAround(cAppMan::TheAppMan->FE3D, player, scene->NumPlayers, character);
     scene->Camera->func_0026B9F0(character);
     if (other) {
@@ -614,9 +614,9 @@ void cFE3DStateCharacterModify::onClosedForward()
     if (Menu->Selected->ID == 0) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 != kFEMode_TrickTutorial) {
+            if (scene->Mode != kFEMode_TrickTutorial) {
                 scene->Sound->enableScriptEvents(0);
-                cAppMan::TheAppMan->FE3D->Unknown70.func_00262B78();
+                cAppMan::TheAppMan->FE3D->Stage.openVenueSelect();
             }
         }
     }
@@ -645,23 +645,23 @@ void cFE3DStateCharacterModify::onSelectionChange(cFE3DWidget* previous, cFE3DWi
     switch (next->ID) {
     case kModifyEntry_Outfit:
         setTextByID(HelpText, kFEHelp_ModifyOutfit);
-        sayCustomBodyLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayCustomBodyLine(&cAppMan::TheAppMan->FE3D->Stage);
         break;
     case kModifyEntry_Board:
         setTextByID(HelpText, kFEHelp_ModifyBoard);
-        sayCustomBoardLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayCustomBoardLine(&cAppMan::TheAppMan->FE3D->Stage);
         break;
     case kModifyEntry_RiderProfile:
         setTextByID(HelpText, kFEHelp_RiderProfile);
-        sayRiderProfileLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayRiderProfileLine(&cAppMan::TheAppMan->FE3D->Stage);
         break;
     case kModifyEntry_TrickBook:
         setTextByID(HelpText, kFEHelp_TrickBook);
-        sayTrickBookLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayTrickBookLine(&cAppMan::TheAppMan->FE3D->Stage);
         break;
     case kModifyEntry_UserName:
         setTextByID(HelpText, kFEHelp_UserName);
-        sayUserNameLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayUserNameLine(&cAppMan::TheAppMan->FE3D->Stage);
         break;
     case kModifyEntry_Continue:
         cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
@@ -720,7 +720,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterAcceptP
 void cFE3DStateCharacterAccept::onGainFocus(cFE3DState* other)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    enterCharacterAccept(&scene->Unknown70);
+    enterCharacterAccept(&scene->Stage);
     scene->Sound->enableScriptEvents(1);
     showHelpText(Menu->Selected);
     cFE3DState::onGainFocus(other);
@@ -1387,7 +1387,7 @@ void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
     }
     gGameData.Roster.Mode = kGameModeLesson;
     cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
-    cAppMan::TheAppMan->FE3D->UnknownF0 = kFEMode_TrickTutorial;
+    cAppMan::TheAppMan->FE3D->Mode = kFEMode_TrickTutorial;
     startClosingBack();
     skipTransition();
 }
@@ -2987,7 +2987,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__21cFE3DStateCustomBoardP10cF
 void cFE3DStateCustomBoard::onGainFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->FE3D->Camera->moveForBoard(0);
-    enterCustomBoard(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterCustomBoard(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
 }
 #endif
@@ -3126,7 +3126,7 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
     Menu->setSelectedByIndex(character->getBody());
     showBodyText(Menu->Selected);
     cAppMan::TheAppMan->FE3D->Camera->moveForBody(0);
-    enterCustomBody(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterCustomBody(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
 }
 #endif

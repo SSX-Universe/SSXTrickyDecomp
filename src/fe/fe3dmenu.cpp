@@ -294,11 +294,11 @@ void cFE3DMenu::placeAfter(cFE3DWidget* entry, cFE3DWidget* other)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC10cFE3DInput);
 #ifdef SKIP_ASM
-int cFE3DMenu::onInput(const tFE3DUnknown74* message)
+int cFE3DMenu::onInput(const cFE3DInput* message)
 {
-    if (!message->Unknown00) {
+    if (!message->Key) {
         return 0;
     }
     if (Active && State) {
@@ -313,11 +313,11 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
     if (Selected->Enabled && !Selected->Static && Selected->onInput(message)) {
         return 1;
     }
-    if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
+    if ((isLeftKey(&message->Key) && isHorizontal()) || (isUpKey(&message->Key) && isVertical())) {
         selectPrevious();
         return 1;
     }
-    if ((isRightKey(&message->Unknown00) && isHorizontal()) || (isDownKey(&message->Unknown00) && isVertical())) {
+    if ((isRightKey(&message->Key) && isHorizontal()) || (isDownKey(&message->Key) && isVertical())) {
         selectNext();
         return 1;
     }
@@ -350,7 +350,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isKeyC(&message->Unknown00)) {
+    if (isCircleKey(&message->Key)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {
@@ -362,7 +362,7 @@ int cFE3DMenu::onInput(const tFE3DUnknown74* message)
         if (State && !Selected->Static) {
             State->onKeyC(Selected);
         }
-    } else if (isKeyA(message)) {
+    } else if (isSquareKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {

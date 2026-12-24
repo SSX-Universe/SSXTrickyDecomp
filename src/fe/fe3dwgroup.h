@@ -29,7 +29,7 @@ public:
         return 0;
     }
 
-    /* 0x4 */ const tFE3DUnknown74* Unknown4; // the key that is pressed
+    /* 0x4 */ const cFE3DInput* Unknown4; // the key that is pressed
 };
 
 // Descriptive name: lowers a limit to a smaller value. Only an inline like this and the next one matches.
@@ -136,7 +136,7 @@ public:
             updateActivity();
         }
     }
-    virtual int onInput(const tFE3DUnknown74* message)
+    virtual int onInput(const cFE3DInput* message)
     {
         if (Static) {
             return 0;

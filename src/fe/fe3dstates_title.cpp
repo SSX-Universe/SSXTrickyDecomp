@@ -115,14 +115,14 @@ void cFE3DStateTitle::onGainFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->FE3D->Video = 0;
     for (int i = 0; i < 2; i++) {
-        cAppMan::TheAppMan->FE3D->Inputs[i]->Unknown38 = 1;
+        cAppMan::TheAppMan->FE3D->Inputs[i]->CheatsAllowed = 1;
     }
-    enterTitle(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterTitle(&cAppMan::TheAppMan->FE3D->Stage);
     Menu->setVisible(1);
     Unknown54->setVisible(1);
     Unknown58->setVisible(1);
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
         finishClosing();
     }
@@ -133,10 +133,10 @@ INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DStateTitle::onLoseFocus(cFE3DState* other)
 {
-    tFE3DUnknown74** record = cAppMan::TheAppMan->FE3D->Inputs;
+    cFE3DInput** record = cAppMan::TheAppMan->FE3D->Inputs;
     int n = 1;
     do {
-        (*record)->Unknown38 = 0;
+        (*record)->CheatsAllowed = 0;
         n--;
         record++;
     } while (n >= 0);
@@ -159,7 +159,7 @@ void cFE3DStateTitle::onClosedForward()
 {
     RootGroup->setVisible(0);
     if (getUnknown3C(this)->Selected->ID == 0) {
-        cAppMan::TheAppMan->FE3D->Unknown70.leaveTitle();
+        cAppMan::TheAppMan->FE3D->Stage.leaveTitle();
     }
 }
 #endif
@@ -934,12 +934,12 @@ void cFE3DStateDVDContent::onUpdate()
                         UnknownA8 = kDVDStep_ShowRiders;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
                         loadDVDPictures(cAppMan::TheAppMan->Pictures, 3, 1);
-                        func_00262548(&cAppMan::TheAppMan->FE3D->Unknown70);
+                        sayDVDVoicesLine(&cAppMan::TheAppMan->FE3D->Stage);
                     } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == kDVDEntry_Jukebox) {
                         UnknownA8 = kDVDStep_ShowJukebox;
                         Unknown94 = static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
-                        func_00262588(&cAppMan::TheAppMan->FE3D->Unknown70);
+                        sayDVDJukeboxLine(&cAppMan::TheAppMan->FE3D->Stage);
                         static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
                         static_cast<cFE3DWidget*>(
@@ -948,7 +948,7 @@ void cFE3DStateDVDContent::onUpdate()
                     } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == kDVDEntry_Demos) {
                         UnknownA8 = kDVDStep_ShowDemos;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
-                        func_002625C8(&cAppMan::TheAppMan->FE3D->Unknown70);
+                        sayDVDDemosLine(&cAppMan::TheAppMan->FE3D->Stage);
                     }
                     Unknown80[0]->setVisible(0);
                     Unknown80[1]->setVisible(0);
@@ -1128,7 +1128,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateDVDContentP10cFE3DSt
 void cFE3DStateDVDContent::onGainFocus(cFE3DState* other)
 {
     if (other->getStateType() != 0xC) {
-        enterDVDContent(&cAppMan::TheAppMan->FE3D->Unknown70);
+        enterDVDContent(&cAppMan::TheAppMan->FE3D->Stage);
         loadDVDPictures(cAppMan::TheAppMan->Pictures, 2, 1);
     }
     cFE3DState::onGainFocus(other);
@@ -1497,9 +1497,9 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateModeSelectP10cFE3DSt
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
 {
-    enterModeSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterModeSelect(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModeLesson:
@@ -1527,7 +1527,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onStartClosingBack()
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.func_00262BD0();
+    cAppMan::TheAppMan->FE3D->Stage.returnToTitle();
 }
 #endif
 
@@ -1535,7 +1535,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onOpened()
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.stopTitle();
+    cAppMan::TheAppMan->FE3D->Stage.stopTitle();
 }
 #endif
 
@@ -1545,7 +1545,7 @@ void cFE3DStateModeSelect::onClosedForward()
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 2 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
+        cAppMan::TheAppMan->FE3D->Stage.openCharacterSelect();
     }
 }
 #endif
@@ -1559,24 +1559,24 @@ void cFE3DStateModeSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         cFE3DCameraCombined* camera = scene->Camera;
         switch (next->ID) {
         case kModeSelect_WorldCircuit:
-            scene->UnknownF0 = kFEMode_WorldCircuit;
+            scene->Mode = kFEMode_WorldCircuit;
             camera->goToPlace(kFECamPlace_WorldCircuit);
-            showWorldCircuitMode(&scene->Unknown70);
+            showWorldCircuitMode(&scene->Stage);
             break;
         case kModeSelect_SingleEvent:
-            scene->UnknownF0 = kFEMode_SingleEvent;
+            scene->Mode = kFEMode_SingleEvent;
             camera->goToPlace(kFECamPlace_SingleEvent);
-            showSingleEventMode(&scene->Unknown70);
+            showSingleEventMode(&scene->Stage);
             break;
         case kModeSelect_Practice:
-            scene->UnknownF0 = kFEMode_Practice;
+            scene->Mode = kFEMode_Practice;
             camera->goToPlace(kFECamPlace_Practice);
-            showPracticeMode(&scene->Unknown70);
+            showPracticeMode(&scene->Stage);
             break;
         }
     } else {
-        showSingleEventMode(&scene->Unknown70);
-        scene->UnknownF0 = kFEMode_SingleEvent;
+        showSingleEventMode(&scene->Stage);
+        scene->Mode = kFEMode_SingleEvent;
     }
     showHelpText(next);
     cFE3DState::onSelectionChange(previous, next);
@@ -1663,7 +1663,7 @@ void cFE3DStateNumPlayers::onGainFocus(cFE3DState* other)
     cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     cFE3DState::onGainFocus(other);
     ForwardFade = 1;
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         if (gGameData.countPlayers() == 1) {
             static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
         } else {
@@ -1681,7 +1681,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onOpened()
 {
-    enterNumPlayers(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterNumPlayers(&cAppMan::TheAppMan->FE3D->Stage);
 }
 #endif
 
@@ -1689,7 +1689,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onClosedForward()
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
+    cAppMan::TheAppMan->FE3D->Stage.openCharacterSelect();
 }
 #endif
 
@@ -1700,9 +1700,9 @@ void cFE3DStateNumPlayers::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         if (next->ID == 0) {
-            sayOnePlayerLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayOnePlayerLine(&cAppMan::TheAppMan->FE3D->Stage);
         } else {
-            sayTwoPlayersLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayTwoPlayersLine(&cAppMan::TheAppMan->FE3D->Stage);
         }
     }
     showHelpText(next);
@@ -1738,19 +1738,19 @@ INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateEventSel);
 cFE3DState* cFE3DStateEventSel::createNextState()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    int mode = scene->UnknownF0;
+    int mode = scene->Mode;
     cFE3DState* state = 0;
     switch (getUnknown3C(this)->Selected->ID) {
     case kFEEvent_FreeRide:
         scene->Sound->sayLine(kFELine_FreeRide);
         gGameData.Roster.Mode = kGameModePracticeFreeride;
-        scene->UnknownF0 = kFEMode_FreeRide;
+        scene->Mode = kFEMode_FreeRide;
         state = scene->createNumPlayers(this);
         break;
     case kFEEvent_TimeChallenge:
         scene->Sound->sayLine(kFELine_TimeChallenge);
         gGameData.Roster.Mode = kGameModePracticeTimedRace;
-        scene->UnknownF0 = kFEMode_SingleEvent;
+        scene->Mode = kFEMode_SingleEvent;
         break;
     case kFEEvent_Race:
         scene->Sound->sayLine(kFELine_Race);
@@ -1782,7 +1782,7 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     case kFEEvent_TrickTutorial:
         scene->Sound->sayLine(kFELine_TrickTutorial);
         gGameData.Roster.Mode = kGameModeLesson;
-        scene->UnknownF0 = kFEMode_TrickTutorial;
+        scene->Mode = kFEMode_TrickTutorial;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
         break;
@@ -1805,7 +1805,7 @@ void cFE3DStateEventSel::onCreateScreen()
     static const int events2[] = { kFEEvent_Race, kFEEvent_ShowOff };
     const int* events = 0;
     unsigned int count = 0;
-    switch (scene->UnknownF0) {
+    switch (scene->Mode) {
     case kFEMode_SingleEvent:
         events = events0;
         count = 3;
@@ -1851,7 +1851,7 @@ void cFE3DStateEventSel::onGainFocus(cFE3DState* other)
     if (other && other->getStateType() == 1) {
         BackFade = 0;
     }
-    enterEventSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterEventSelect(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
     showHelpText(getUnknown3C(this)->Selected);
 }
@@ -1861,9 +1861,9 @@ INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
 void cFE3DStateEventSel::onStartClosingBack()
 {
-    int state = cAppMan::TheAppMan->FE3D->UnknownF0;
+    int state = cAppMan::TheAppMan->FE3D->Mode;
     if (state == 0 || state == 2) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262C60();
+        cAppMan::TheAppMan->FE3D->Stage.returnToCharacterSelect();
     }
 }
 #endif
@@ -1874,7 +1874,7 @@ void cFE3DStateEventSel::onClosedForward()
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Unknown70.openCharacterSelect();
+        cAppMan::TheAppMan->FE3D->Stage.openCharacterSelect();
     }
 }
 #endif
@@ -1895,19 +1895,19 @@ void cFE3DStateEventSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
     if (previous) {
         switch (next->ID) {
         case kFEEvent_FreeRide:
-            sayFreerideLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayFreerideLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         case kFEEvent_Race:
-            sayRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayRaceLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         case kFEEvent_ShowOff:
-            sayShowoffLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayShowoffLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         case kFEEvent_TrickTutorial:
-            sayLessonLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayLessonLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         case kFEEvent_TimeChallenge:
-            sayTimedRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayTimedRaceLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         }
     }
@@ -1994,7 +1994,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__22cFE3DStateDifficultSelP10cFE3D
 #ifdef SKIP_ASM
 void cFE3DStateDifficultSel::onGainFocus(cFE3DState* other)
 {
-    enterDifficultySelect(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterDifficultySelect(&cAppMan::TheAppMan->FE3D->Stage);
     cFE3DState::onGainFocus(other);
     showHelpText(getUnknown3C(this)->Selected);
 }
@@ -2009,15 +2009,15 @@ void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         int id = next->ID;
         switch (id) {
         case kDifficultyEasy:
-            cAppMan::TheAppMan->FE3D->Unknown70.sayEasyLine();
+            cAppMan::TheAppMan->FE3D->Stage.sayEasyLine();
             gGameData.Roster.Difficulty = kDifficultyEasy;
             break;
         case kDifficultyMedium:
-            cAppMan::TheAppMan->FE3D->Unknown70.sayMediumLine();
+            cAppMan::TheAppMan->FE3D->Stage.sayMediumLine();
             gGameData.Roster.Difficulty = id;
             break;
         case kDifficultyHard:
-            cAppMan::TheAppMan->FE3D->Unknown70.sayHardLine();
+            cAppMan::TheAppMan->FE3D->Stage.sayHardLine();
             gGameData.Roster.Difficulty = id;
             break;
         }
@@ -2108,7 +2108,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateVenueSelP10cFE3DStat
 void cFE3DStateVenueSel::onGainFocus(cFE3DState* other)
 {
     enableUnlockedVenues();
-    cAppMan::TheAppMan->FE3D->Unknown70.showMedals(1);
+    cAppMan::TheAppMan->FE3D->Stage.showMedals(1);
     if (other && other->getStateType() == 6) {
         BackFade = 1;
     } else {
@@ -2118,9 +2118,9 @@ void cFE3DStateVenueSel::onGainFocus(cFE3DState* other)
     func_0029C010(static_cast<cFE3DMenu*>(Menu)->Selected);
     cFE3DWidget* selected = static_cast<cFE3DMenu*>(Menu)->Selected;
     if (selected) {
-        cAppMan::TheAppMan->FE3D->Unknown70.showVenueMovie(selected->ID, selected->Enabled);
+        cAppMan::TheAppMan->FE3D->Stage.showVenueMovie(selected->ID, selected->Enabled);
     }
-    enterVenueSelect(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterVenueSelect(&cAppMan::TheAppMan->FE3D->Stage);
 }
 #endif
 
@@ -2128,9 +2128,9 @@ INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__18cFE3DStateVenueSelP10cFE3DStat
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::onLoseFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->FE3D->Unknown70.showMedals(0);
+    cAppMan::TheAppMan->FE3D->Stage.showMedals(0);
     for (int i = 0; i < 10; i++) {
-        cAppMan::TheAppMan->FE3D->Unknown70.showVenueMovie(-1, 0);
+        cAppMan::TheAppMan->FE3D->Stage.showVenueMovie(-1, 0);
     }
     cFE3DState::onLoseFocus(other);
 }
@@ -2140,8 +2140,8 @@ INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::onStartClosingBack()
 {
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_FreeRide) {
-        cAppMan::TheAppMan->FE3D->Unknown70.func_00262C60();
+    if (cAppMan::TheAppMan->FE3D->Mode == kFEMode_FreeRide) {
+        cAppMan::TheAppMan->FE3D->Stage.returnToCharacterSelect();
     }
 }
 #endif
@@ -2171,7 +2171,7 @@ void cFE3DStateVenueSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
             camera->func_0026C090(id);
         }
     }
-    cAppMan::TheAppMan->FE3D->Unknown70.showVenueMovie(next->ID, next->Enabled);
+    cAppMan::TheAppMan->FE3D->Stage.showVenueMovie(next->ID, next->Enabled);
     func_0029C010(next);
 }
 #endif
@@ -2234,7 +2234,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateVenueSelP11cFE3DWidget)
 void cFE3DStateVenueSel::onSelect(cFE3DWidget* widget)
 {
     cAppMan::TheAppMan->FE3D->Camera->func_0026C2C0(widget->ID);
-    cAppMan::TheAppMan->FE3D->Unknown70.openEntry(widget->ID);
+    cAppMan::TheAppMan->FE3D->Stage.openVenue(widget->ID);
     startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
     cFE3DState::onSelect(widget);
 }
@@ -2346,7 +2346,7 @@ void cFE3DStateUserName::onGainFocus(cFE3DState* other)
     Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Position.Vector.Y, 0.0f, 1.0f);
     Unknown68 = 1;
     cFE3DState::onGainFocus(other);
-    if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
+    if (cAppMan::TheAppMan->FE3D->isBackFromRace()) {
         finishClosing();
     }
 }

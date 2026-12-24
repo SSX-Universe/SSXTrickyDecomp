@@ -547,7 +547,7 @@ void cFE3DState::finishClosing()
 {
     if (Phase == 1) {
         cFE3DStateStack* states = &cAppMan::TheAppMan->FE3D->StateStack;
-        states->Unknown00.last();
+        states->OpenStates.last();
         states->pop();
     } else {
         NextState = createNextState();
@@ -627,7 +627,7 @@ INCLUDE_ASM("fe/fe3dstate", onGainFocus__10cFE3DStateP10cFE3DState);
 // Descriptive name: one of the pad records. An accessor inferred from the code alone: retail works out the element's
 // address before the call of isCtrlBitSet and reads the pointer after it, as when an inline returns a reference.
 // Indexing the array in cFE3DState::onGainFocus gives 71.3%.
-inline tFE3DUnknown74*& getPad(tFE3DUnknown74** pads, int index)
+inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
 {
     return pads[index];
 }
@@ -639,7 +639,7 @@ void cFE3DState::onGainFocus(cFE3DState* other)
     RootGroup->setVisible(1);
     startOpening();
     for (int i = 0; i < 2; i++) {
-        getPad(cAppMan::TheAppMan->FE3D->Inputs, i)->Unknown3C = isCtrlBitSet(i);
+        getPad(cAppMan::TheAppMan->FE3D->Inputs, i)->InputAllowed = isCtrlBitSet(i);
     }
 }
 #endif
@@ -713,7 +713,7 @@ void cFE3DState::onUpdate()
     if (isOpen() && (scene->Camera == 0 || scene->Camera->isFinished())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
-            if (OptionsAllowed && isKeyA(scene->Inputs[i])) {
+            if (OptionsAllowed && isSquareKey(scene->Inputs[i])) {
                 ForwardFade = 0;
                 startClosingForward();
                 RootGroup->skipActivity();
@@ -726,10 +726,10 @@ void cFE3DState::onUpdate()
                 handled = FocusedWidget->onInput(scene->Inputs[i]);
             }
             bool pressed = false;
-            if (scene->Inputs[i]->Unknown3C) {
+            if (scene->Inputs[i]->InputAllowed) {
                 pressed = isPadConnected(scene->Inputs[i]) != 0;
             }
-            if (pressed && scene->Inputs[i]->Unknown00 && handled == 0 && FocusedWidget) {
+            if (pressed && scene->Inputs[i]->Key && handled == 0 && FocusedWidget) {
                 scene->ActivePad = i + 1;
                 handled = FocusedWidget->onInput(scene->Inputs[i]);
             }
@@ -870,8 +870,8 @@ INCLUDE_ASM("fe/fe3dstate", _$_15cFE3DStateStack);
 #ifdef SKIP_ASM
 cFE3DStateStack::~cFE3DStateStack()
 {
-    Unknown00.destroyList();
-    Unknown24.destroyList();
+    OpenStates.destroyList();
+    ClosedStates.destroyList();
 }
 #endif
 
@@ -879,7 +879,7 @@ INCLUDE_ASM("fe/fe3dstate", formatStates__15cFE3DStateStack);
 #ifdef SKIP_ASM
 void cFE3DStateStack::formatStates()
 {
-    for (cListNode* node = Unknown00.first(); !node->isSentinel(); node = node->Next) {
+    for (cListNode* node = OpenStates.first(); !node->isSentinel(); node = node->Next) {
         static_cast<cFE3DState*>(node)->formatWidgets();
     }
 }
@@ -889,11 +889,11 @@ INCLUDE_ASM("fe/fe3dstate", update__15cFE3DStateStack);
 #ifdef SKIP_ASM
 void cFE3DStateStack::update()
 {
-    cFE3DState* state = static_cast<cFE3DState*>(Unknown00.last());
+    cFE3DState* state = static_cast<cFE3DState*>(OpenStates.last());
     if (state) {
         state->onUpdate();
     }
-    Unknown24.destroyList();
+    ClosedStates.destroyList();
 }
 #endif
 
@@ -901,11 +901,11 @@ INCLUDE_ASM("fe/fe3dstate", push__15cFE3DStateStackP10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DStateStack::push(cFE3DState* state)
 {
-    cFE3DState* previous = static_cast<cFE3DState*>(Unknown00.last());
+    cFE3DState* previous = static_cast<cFE3DState*>(OpenStates.last());
     if (previous) {
         previous->onLoseFocus(state);
     }
-    Unknown00.addToEnd(state);
+    OpenStates.addToEnd(state);
     state->onGainFocus(previous);
 }
 #endif
@@ -914,9 +914,9 @@ INCLUDE_ASM("fe/fe3dstate", removeTop__15cFE3DStateStack);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateStack::removeTop()
 {
-    cFE3DState* state = static_cast<cFE3DState*>(Unknown00.last());
+    cFE3DState* state = static_cast<cFE3DState*>(OpenStates.last());
     state->removeFromList();
-    cFE3DState* next = static_cast<cFE3DState*>(Unknown00.last());
+    cFE3DState* next = static_cast<cFE3DState*>(OpenStates.last());
     state->onLoseFocus(next);
     if (next) {
         next->onGainFocus(state);
@@ -931,7 +931,7 @@ void cFE3DStateStack::pop()
 {
     cFE3DState* state = removeTop();
     state->onDestroyScreen();
-    Unknown24.addToEnd(state);
+    ClosedStates.addToEnd(state);
 }
 #endif
 
@@ -939,8 +939,8 @@ INCLUDE_ASM("fe/fe3dstate", destroyStates__15cFE3DStateStack);
 #ifdef SKIP_ASM
 void cFE3DStateStack::destroyStates()
 {
-    Unknown00.destroyList();
-    Unknown24.destroyList();
+    OpenStates.destroyList();
+    ClosedStates.destroyList();
 }
 #endif
 

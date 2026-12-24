@@ -18,7 +18,7 @@ public:
     virtual ~cFE3DWListBox() { destroyListNode(); }
     virtual void destroyListNode();
     virtual void renderText();
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     virtual void unknownSlot37(t4Vector* out);
 
     // Descriptive name: Adds an entry to the list box and selects the first one.
@@ -53,7 +53,7 @@ public:
     int getNumColumns() { return NumColumns; }
     // Descriptive name: Stores the number of columns of characters.
     void setNumColumns(int value) { NumColumns = value; }
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     virtual void unknownSlot37(t4Vector* out);
 
     // Descriptive name: Returns the selected character.
@@ -107,7 +107,7 @@ public:
     virtual ~cFE3DScrollingText() {}
     virtual void renderText();
     virtual void update();
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Returns the text's font.
     cFont* getFont() { return Font; }
     virtual void unknownSlot38(const t4Vector& value);

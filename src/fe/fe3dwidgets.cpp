@@ -420,18 +420,18 @@ void cFE3DProgressBar::renderText()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", onInput__16cFE3DProgressBarPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidgets", onInput__16cFE3DProgressBarPC10cFE3DInput);
 #ifdef SKIP_ASM
 // Changes the value when a key along the bar is pressed, lights up the arrow at that end and tells the screen.
-int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
+int cFE3DProgressBar::onInput(const cFE3DInput* message)
 {
-    if (Static || !message->Unknown00) {
+    if (Static || !message->Key) {
         return 0;
     }
-    if ((Direction == kBar_Right && isRightKey(&message->Unknown00))
-        || (Direction == kBar_Left && isLeftKey(&message->Unknown00))
-        || (Direction == kBar_Up && isUpKey(&message->Unknown00))
-        || (Direction == kBar_Down && isDownKey(&message->Unknown00))) {
+    if ((Direction == kBar_Right && isRightKey(&message->Key))
+        || (Direction == kBar_Left && isLeftKey(&message->Key))
+        || (Direction == kBar_Up && isUpKey(&message->Key))
+        || (Direction == kBar_Down && isDownKey(&message->Key))) {
         increase();
         if (IncreaseArrow) {
             IncreaseArrow->setActive(1);
@@ -441,10 +441,10 @@ int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if ((Direction == kBar_Right && isLeftKey(&message->Unknown00))
-        || (Direction == kBar_Left && isRightKey(&message->Unknown00))
-        || (Direction == kBar_Up && isDownKey(&message->Unknown00))
-        || (Direction == kBar_Down && isUpKey(&message->Unknown00))) {
+    if ((Direction == kBar_Right && isLeftKey(&message->Key))
+        || (Direction == kBar_Left && isRightKey(&message->Key))
+        || (Direction == kBar_Up && isDownKey(&message->Key))
+        || (Direction == kBar_Down && isUpKey(&message->Key))) {
         decrease();
         if (DecreaseArrow) {
             DecreaseArrow->setActive(1);
@@ -566,9 +566,9 @@ void cFE3DWEntry::setEnabled(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", onInput__11cFE3DWEntryPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidgets", onInput__11cFE3DWEntryPC10cFE3DInput);
 #ifdef SKIP_ASM
-int cFE3DWEntry::onInput(const tFE3DUnknown74* message)
+int cFE3DWEntry::onInput(const cFE3DInput* message)
 {
     if (Widget) {
         return Widget->onInput(message);
@@ -806,13 +806,13 @@ int cFE3DWListBox::getSelectedIndex()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", onInput__13cFE3DWListBoxPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidgets", onInput__13cFE3DWListBoxPC10cFE3DInput);
 #ifdef SKIP_ASM
 // Moves the selection through the list, wrapping round at the ends.
-int cFE3DWListBox::onInput(const tFE3DUnknown74* message)
+int cFE3DWListBox::onInput(const cFE3DInput* message)
 {
     if (Selected) {
-        if (isLeftKey(&message->Unknown00)) {
+        if (isLeftKey(&message->Key)) {
             Selected->setFocus(0);
             Selected = static_cast<cFE3DWidget*>(Selected->Prev);
             if (Selected->isSentinel()) {
@@ -824,7 +824,7 @@ int cFE3DWListBox::onInput(const tFE3DUnknown74* message)
             }
             return 1;
         }
-        if (isRightKey(&message->Unknown00)) {
+        if (isRightKey(&message->Key)) {
             Selected->setFocus(0);
             Selected = static_cast<cFE3DWidget*>(Selected->Next);
             if (Selected->isSentinel()) {
@@ -978,18 +978,18 @@ void cFE3DWNameEntry::renderText()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", onInput__15cFE3DWNameEntryPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidgets", onInput__15cFE3DWNameEntryPC10cFE3DInput);
 #ifdef SKIP_ASM
 // Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons.
-int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
+int cFE3DWNameEntry::onInput(const cFE3DInput* message)
 {
     if (message->Index != cAppMan::TheAppMan->FE3D->ActivePad - 1) {
         return 0;
     }
-    if (!message->Unknown00) {
+    if (!message->Key) {
         return 0;
     }
-    if (isLeftKey(&message->Unknown00)) {
+    if (isLeftKey(&message->Key)) {
         if (NumColumns > 1) {
             if (CurrentCell % NumColumns == 0) {
                 CurrentCell += NumColumns - 1;
@@ -1005,7 +1005,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isRightKey(&message->Unknown00)) {
+    if (isRightKey(&message->Key)) {
         if (NumColumns > 1) {
             int column = CurrentCell % NumColumns;
             if (column == NumColumns - 1) {
@@ -1024,7 +1024,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isUpKey(&message->Unknown00)) {
+    if (isUpKey(&message->Key)) {
         int count = kNumNameEntryCharacters;
         if ((count + NumColumns - 1) / NumColumns > 1) {
             if (CurrentCell / NumColumns == 0) {
@@ -1045,7 +1045,7 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isDownKey(&message->Unknown00)) {
+    if (isDownKey(&message->Key)) {
         int rows = (NumColumns + kNumNameEntryCharacters - 1) / NumColumns;
         if (rows > 1) {
             if (CurrentCell / NumColumns < rows - 1) {
@@ -1702,11 +1702,11 @@ void cFE3DScrollingText::update()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", onInput__18cFE3DScrollingTextPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidgets", onInput__18cFE3DScrollingTextPC10cFE3DInput);
 #ifdef SKIP_ASM
-int cFE3DScrollingText::onInput(const tFE3DUnknown74* message)
+int cFE3DScrollingText::onInput(const cFE3DInput* message)
 {
-    if (isUpKey(&message->Unknown00)) {
+    if (isUpKey(&message->Key)) {
         if (Direction == kScroll_Up) {
             setSpeed(Speed + 0.1f);
         } else {
@@ -1714,7 +1714,7 @@ int cFE3DScrollingText::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if (isDownKey(&message->Unknown00)) {
+    if (isDownKey(&message->Key)) {
         if (Direction == kScroll_Down) {
             setSpeed(Speed + 0.1f);
         } else {

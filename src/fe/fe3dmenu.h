@@ -40,7 +40,7 @@ public:
     char getSound(int action) { return Sounds[action]; }
     // Descriptive name: Stores the sound of an action, a tMenuSound.
     void setSound(int action, char sound) { Sounds[action] = sound; }
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Returns the entry with the ID.
     cListNode* getEntryByID(int id) { return List.getByID(id); }
     virtual void getExtent(t4Vector* min, t4Vector* max);

@@ -253,31 +253,31 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", getInput__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 int cFEStateMCOverlay::getInput()
 {
-    tFE3DUnknown74* first = cAppMan::TheAppMan->FE3D->Inputs[0];
-    tFE3DUnknown74* second = cAppMan::TheAppMan->FE3D->Inputs[1];
+    cFE3DInput* first = cAppMan::TheAppMan->FE3D->Inputs[0];
+    cFE3DInput* second = cAppMan::TheAppMan->FE3D->Inputs[1];
     if (mAction == kMCOVAction_LoadSave) {
         switch (mState) {
         case kMCOverlay_OverwriteConfirm:
-            if (isEnterKey(&first->Unknown00) || isEnterKey(&second->Unknown00)) {
+            if (isEnterKey(&first->Key) || isEnterKey(&second->Key)) {
                 return 0;
             }
             break;
         case kMCOverlay_Save:
         case kMCOverlay_DeleteConfirm:
         case kMCOverlay_Load:
-            if (isKeyC(&first->Unknown00) || isKeyC(&second->Unknown00)) {
+            if (isCircleKey(&first->Key) || isCircleKey(&second->Key)) {
                 return 0x40;
             }
             break;
         case kMCOverlay_FormatConfirm:
             if (isBackKey(first) || isBackKey(second)) {
-                if (isEscapeKey(&first->Unknown00) || isEscapeKey(&second->Unknown00)) {
+                if (isEscapeKey(&first->Key) || isEscapeKey(&second->Key)) {
                     return 0;
                 }
                 return 0x20;
             }
             if (isSelectKey(first) || isSelectKey(second)) {
-                if (isEnterKey(&first->Unknown00) || isEnterKey(&second->Unknown00)) {
+                if (isEnterKey(&first->Key) || isEnterKey(&second->Key)) {
                     return 0;
                 }
                 return 0x800;
@@ -291,10 +291,10 @@ int cFEStateMCOverlay::getInput()
     if (isBackKey(first) || isBackKey(second)) {
         return 0x20;
     }
-    if (isUpKey(&first->Unknown00) || isUpKey(&second->Unknown00)) {
+    if (isUpKey(&first->Key) || isUpKey(&second->Key)) {
         return PAD_UP;
     }
-    if (isDownKey(&first->Unknown00) || isDownKey(&second->Unknown00)) {
+    if (isDownKey(&first->Key) || isDownKey(&second->Key)) {
         return PAD_DOWN;
     }
     return 0;
@@ -703,7 +703,7 @@ void cFEStateMCOverlay::SetState(int state)
         finishClosing();
         if (Unknown498) {
             gGameData.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
-            cAppMan::TheAppMan->FE3D->Unknown06 = 1;
+            cAppMan::TheAppMan->FE3D->Leaving = 1;
         } else if (Unknown49C) {
             cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
             tRGB scale = graphics->GetRGBScale();

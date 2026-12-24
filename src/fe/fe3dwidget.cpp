@@ -182,7 +182,7 @@ INCLUDE_ASM("fe/fe3dwidget", getParent__11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidget", sendInput__11cFE3DWidgetii);
 
-INCLUDE_ASM("fe/fe3dwidget", onInput__11cFE3DWidgetPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dwidget", onInput__11cFE3DWidgetPC10cFE3DInput);
 
 INCLUDE_ASM("fe/fe3dwidget", _$_11cFE3DWidget);
 

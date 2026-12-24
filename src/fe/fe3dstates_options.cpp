@@ -1141,7 +1141,7 @@ INCLUDE_ASM("fe/fe3dstates_options", onGainFocus__17cFE3DStateOptionsP10cFE3DSta
 #ifdef SKIP_ASM
 void cFE3DStateOptions::onGainFocus(cFE3DState* other)
 {
-    if (cAppMan::TheAppMan->FE3D->Unknown06 == 0) {
+    if (cAppMan::TheAppMan->FE3D->Leaving == 0) {
         cFE3DState::onGainFocus(other);
         if (Page != kOptionsPage_None) {
             Pages[Page].Group->setVisible(1);
@@ -1150,7 +1150,7 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
         if (other->getStateType() == 0xD) {
             skipTransition();
         } else {
-            enterOptions(&cAppMan::TheAppMan->FE3D->Unknown70);
+            enterOptions(&cAppMan::TheAppMan->FE3D->Stage);
         }
         func_002A9350(Pages[kOptionsPage_Controller].Menu->Selected);
     }
@@ -1289,13 +1289,13 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
         break;
     case kControllerOption_VibrationOn:
         if (next->Parent->ID == kControllerOption_Vibration1P) {
-            cAppMan::TheAppMan->FE3D->Inputs[0]->func_0026D1C0(1);
-            cAppMan::TheAppMan->FE3D->Inputs[0]->func_0026D1C8();
-            cAppMan::TheAppMan->FE3D->Inputs[0]->func_0026D1C0(0);
+            cAppMan::TheAppMan->FE3D->Inputs[0]->setVibration(1);
+            cAppMan::TheAppMan->FE3D->Inputs[0]->vibrate();
+            cAppMan::TheAppMan->FE3D->Inputs[0]->setVibration(0);
         } else {
-            cAppMan::TheAppMan->FE3D->Inputs[1]->func_0026D1C0(1);
-            cAppMan::TheAppMan->FE3D->Inputs[1]->func_0026D1C8();
-            cAppMan::TheAppMan->FE3D->Inputs[1]->func_0026D1C0(0);
+            cAppMan::TheAppMan->FE3D->Inputs[1]->setVibration(1);
+            cAppMan::TheAppMan->FE3D->Inputs[1]->vibrate();
+            cAppMan::TheAppMan->FE3D->Inputs[1]->setVibration(0);
         }
         break;
     case kControllerOption_Default:
@@ -1521,11 +1521,11 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
         setFocusedWidget(menu);
         switch (Page) {
         case kOptionsPage_Sound:
-            saySoundOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            saySoundOptionsLine(&cAppMan::TheAppMan->FE3D->Stage);
             keepSoundSettings();
             break;
         case kOptionsPage_Controller: {
-            sayControllerOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayControllerOptionsLine(&cAppMan::TheAppMan->FE3D->Stage);
             keepControllerSettings();
             cListNode* selection = menu->Selected;
             if (selection->ID == kOptionDone) {
@@ -1535,16 +1535,16 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             break;
         }
         case kOptionsPage_Game:
-            sayGameOptionsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayGameOptionsLine(&cAppMan::TheAppMan->FE3D->Stage);
             keepGameSettings();
             break;
         case kOptionsPage_Credits:
             Pages[kOptionsPage_Credits].Group->setActive(1);
-            sayCreditsLine(&cAppMan::TheAppMan->FE3D->Unknown70);
+            sayCreditsLine(&cAppMan::TheAppMan->FE3D->Stage);
             static_cast<cFE3DWidget*>(getButton(kCommand_Select))->setEnabled(0);
             break;
         case kOptionsPage_MemoryCard:
-            func_00262770(&cAppMan::TheAppMan->FE3D->Unknown70);
+            stopLine(&cAppMan::TheAppMan->FE3D->Stage);
             break;
         }
         Menu->setVisible(0);

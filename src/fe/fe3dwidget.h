@@ -41,13 +41,13 @@ public:
     virtual void setActiveDefaultStartData();
     virtual void resetActivity();
     virtual void updateActivity();
-    virtual int onInput(const tFE3DUnknown74* message) { return 0; }
+    virtual int onInput(const cFE3DInput* message) { return 0; }
     // Descriptive name: Passes a made-up input message to the widget's own onInput slot.
-    void sendInput(int type, int value)
+    void sendInput(int key, int pad)
     {
-        gKeyMessage.Unknown00 = type;
-        gKeyMessage.Index = value;
-        gKeyMessage.Unknown3C = 1;
+        gKeyMessage.Key = key;
+        gKeyMessage.Index = pad;
+        gKeyMessage.InputAllowed = 1;
         onInput(&gKeyMessage);
     }
     // Descriptive name: Returns the widget at 0xF0 that owns this one.

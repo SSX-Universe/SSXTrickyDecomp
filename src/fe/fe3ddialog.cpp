@@ -223,7 +223,7 @@ INCLUDE_ASM("fe/fe3ddialog", resetActivity__11cFE3DWGroup);
 
 INCLUDE_ASM("fe/fe3ddialog", skipActivity__11cFE3DWGroup);
 
-INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3ddialog", onInput__11cFE3DWGroupPC10cFE3DInput);
 
 INCLUDE_ASM("fe/fe3ddialog", update__11cFE3DWGroup);
 

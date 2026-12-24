@@ -307,7 +307,7 @@ public:
     void setIncreaseArrow(cFE3DWidget* value) { IncreaseArrow = value; }
     virtual void renderText();
     cFE3DProgressBar() {}
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     cFE3DProgressBar(cFE3DState* state, cFE3DWidget* parent)
         : cFE3DWidget(state, parent),
           StartColour(1.0f, 1.0f, 1.0f, 0.0f),
@@ -477,7 +477,7 @@ public:
         }
         Entry = value;
     }
-    virtual int onInput(const tFE3DUnknown74* message);
+    virtual int onInput(const cFE3DInput* message);
     // Descriptive name: Stores the focus flag and updates the colour.
     virtual void setFocus(int value);
     // Descriptive name: Stores the enabled flag and updates the colour.
