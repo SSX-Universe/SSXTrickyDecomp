@@ -442,9 +442,10 @@ void cUnknown337FE8::func_001966E8(float a, float r, float g, float b)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// A space.
 
-// Three wide strings. Nothing refers to the last two.
+// Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
+unsigned short D_00337E48[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen
+unsigned short D_00337E50[] = { '-', 0 }; // starts a line that the scrolling text leaves empty
 unsigned short D_00337E58[] = { ' ', 0 };
 unsigned short D_00337E60[] = { '\\', 0 };
 unsigned short D_00337E68[] = { 0 };
