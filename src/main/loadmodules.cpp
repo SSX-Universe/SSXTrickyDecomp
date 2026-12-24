@@ -25,7 +25,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #endif
 
 
@@ -627,18 +627,18 @@ INCLUDE_ASM("main/loadmodules", getModePictureName__FiPc);
 void getModePictureName(int mode, char* file)
 {
     switch (mode) {
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         sprintf(file, "ldmoderace%s", ".ssh");
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         sprintf(file, "ldmodeshowoff%s", ".ssh");
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         sprintf(file, "ldmodetimec%s", ".ssh");
         break;
-    case 1:
+    case kGameModePracticeFreeride:
         sprintf(file, "ldmodefreeride%s", ".ssh");
         break;
     }
@@ -661,34 +661,34 @@ INCLUDE_ASM("main/loadmodules", getTrackPictureName__FiPc);
 void getTrackPictureName(int track, char* file)
 {
     switch (track) {
-    case 0:
+    case kVenueGaribaldi:
         sprintf(file, "ldtrackgari%s", ".ssh");
         break;
-    case 1:
+    case kVenueSnowdream:
         sprintf(file, "ldtracksnow%s", ".ssh");
         break;
-    case 2:
+    case kVenueElysiumAlps:
         sprintf(file, "ldtrackelys%s", ".ssh");
         break;
-    case 3:
+    case kVenueMesablanca:
         sprintf(file, "ldtrackmesa%s", ".ssh");
         break;
-    case 4:
+    case kVenueMerquryCity:
         sprintf(file, "ldtrackmerq%s", ".ssh");
         break;
-    case 5:
+    case kVenueAlohaIceJam:
         sprintf(file, "ldtrackaloh%s", ".ssh");
         break;
-    case 6:
+    case kVenuePipedream:
         sprintf(file, "ldtrackpipe%s", ".ssh");
         break;
-    case 7:
+    case kVenueUntracked:
         sprintf(file, "ldtrackuntr%s", ".ssh");
         break;
-    case 8:
+    case kVenueTokyoMegaplex:
         sprintf(file, "ldtracktoky%s", ".ssh");
         break;
-    case 11:
+    case kVenueAlaska:
         sprintf(file, "ldtrackalas%s", ".ssh");
         break;
     }
@@ -1004,35 +1004,35 @@ void c1PTrackLoad::setupTexts()
         mode = gGameData.Unknown3818;
     }
     switch (mode) {
-    case 1:
-    case 6:
+    case kGameModePracticeFreeride:
+    case kGameModeLesson:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2B));
         break;
-    case 2:
-    case 3:
-    case 7:
+    case kGameModePracticeRace:
+    case kGameModePracticeShowoff:
+    case kGameModePracticeTimedRace:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE71));
         break;
-    case 8:
-    case 9:
+    case kGameModeDemo:
+    case kGameModeTest:
         return;
     default:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2F));
         break;
     }
     switch (mode) {
-    case 6:
+    case kGameModeLesson:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
         break;
     default:
@@ -1166,14 +1166,14 @@ void c1PTrackLoad::unknownSlot7()
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
-        if (getLoadTrack() != 7) {
+        if (getLoadTrack() != kVenueUntracked) {
             drawPictureScaled(&Slots[2], width * gGameData.func_0016B6D8(getLoadTrack()) + 320.0f,
                           height * gGameData.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         gShapeRenderer.Colour.A *= Unknown40C.getValue(2);
-        if (mode == 4 || mode == 5) {
+        if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
             drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         }
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
@@ -1196,7 +1196,7 @@ void c1PTrackLoad::unknownSlot8()
     title.setSound(1);
     line.setFont(&Font0);
     line.setSound(1);
-    if (mode == 4 || mode == 5) {
+    if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
@@ -1221,7 +1221,7 @@ void c1PTrackLoad::unknownSlot8()
     Font0.righttext(460.0f, y, Texts[8], 1.16f);
     y += 26.0f;
     Font0.righttext(460.0f, y, Texts[9], 1.16f);
-    if (mode == 4 || mode == 5) {
+    if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
         line.drawTypedWithCursor(0, 1.16f, 475.0f, 131.0f, Texts[18], Unknown40C.getCount(17), 0, Unknown40C.Step == 1);
     }
@@ -1325,35 +1325,35 @@ void c2PTrackLoad::setupTexts()
     gTwoPlayerLoadTexts[2] = 0xE83;
     gTwoPlayerLoadTexts[3] = 0xE84;
     switch (mode) {
-    case 1:
-    case 6:
+    case kGameModePracticeFreeride:
+    case kGameModeLesson:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2B));
         break;
-    case 2:
-    case 3:
-    case 7:
+    case kGameModePracticeRace:
+    case kGameModePracticeShowoff:
+    case kGameModePracticeTimedRace:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE71));
         break;
-    case 8:
-    case 9:
+    case kGameModeDemo:
+    case kGameModeTest:
         return;
     default:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE2F));
         break;
     }
     switch (mode) {
-    case 6:
+    case kGameModeLesson:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
         break;
     default:
@@ -1503,8 +1503,8 @@ void c2PTrackLoad::unknownSlot8()
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(6);
     switch (mode) {
-    case 8:
-    case 9:
+    case kGameModeDemo:
+    case kGameModeTest:
         break;
     default:
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1593,32 +1593,32 @@ void c1PFELoad::setupTexts()
     int rider = gGameData.getRiderId(gGameData.getSlotId(0));
     tRiderResult* record = getRecord(0);
     switch (getMode(&gGameData.Roster)) {
-    case 1:
+    case kGameModePracticeFreeride:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
-    case 2:
-    case 3:
-    case 7:
+    case kGameModePracticeRace:
+    case kGameModePracticeShowoff:
+    case kGameModePracticeTimedRace:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
         break;
-    case 4:
-    case 5:
+    case kGameModeCircuitRace:
+    case kGameModeCircuitShowoff:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7F));
         break;
     }
     switch (gGameData.Roster.Mode) {
-    case 6:
+    case kGameModeLesson:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE72));
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
         break;
     default:
@@ -1849,28 +1849,28 @@ void c2PFELoad::setupTexts()
     tRiderResult* record0 = getRecord(0);
     tRiderResult* record1 = getRecord(1);
     switch (getMode(&gGameData.Roster)) {
-    case 1:
+    case kGameModePracticeFreeride:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
-    case 2:
-    case 3:
-    case 7:
+    case kGameModePracticeRace:
+    case kGameModePracticeShowoff:
+    case kGameModePracticeTimedRace:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
         break;
     }
     switch (gGameData.Roster.Mode) {
-    case 6:
+    case kGameModeLesson:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
-    case 2:
-    case 4:
+    case kGameModePracticeRace:
+    case kGameModeCircuitRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
         break;
-    case 7:
+    case kGameModePracticeTimedRace:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2C));
         break;
-    case 3:
-    case 5:
+    case kGameModePracticeShowoff:
+    case kGameModeCircuitShowoff:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2D));
         break;
     default:
@@ -2499,7 +2499,7 @@ void cRiderRankingLoad::unknownSlot8()
 
 INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$formatLoadTime__FiPUs);
 
-INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("main/loadmodules", func_00250000__9c2DRenderRC5tARGB);
 
 INCLUDE_RODATA("main/loadmodules", _vt$17cRiderRankingLoad);
 

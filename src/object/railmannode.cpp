@@ -3308,39 +3308,39 @@ void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Game->VideoStreamMan;
     char path[0x40];
-    int track = clampTrack(gGameData.Roster.Course, 0, 12);
+    int track = clampTrack(gGameData.Roster.Course, 0, kVenueFe);
     switch (track) {
-    case 0:
+    case kVenueGaribaldi:
         strcpy(path, "data/video/jgari");
         break;
-    case 1:
+    case kVenueSnowdream:
         strcpy(path, "data/video/jsnow");
         break;
-    case 2:
+    case kVenueElysiumAlps:
         strcpy(path, "data/video/jelysium");
         break;
-    case 3:
+    case kVenueMesablanca:
         strcpy(path, "data/video/jmesa");
         break;
-    case 4:
+    case kVenueMerquryCity:
         strcpy(path, "data/video/jmerquer");
         break;
-    case 5:
+    case kVenueAlohaIceJam:
         strcpy(path, "data/video/jaloha");
         break;
-    case 6:
+    case kVenuePipedream:
         strcpy(path, "data/video/jpipe");
         break;
-    case 8:
+    case kVenueTokyoMegaplex:
         strcpy(path, "data/video/jmegaple");
         break;
-    case 11:
+    case kVenueAlaska:
         strcpy(path, "data/video/jalaska");
         break;
-    case 7:
-    case 9:
-    case 10:
-    case 12:
+    case kVenueUntracked:
+    case kVenueBigAirDome:
+    case kVenueTrickTutorial:
+    case kVenueFe:
     default:
         strcpy(path, "data/video/jumbo");
         break;

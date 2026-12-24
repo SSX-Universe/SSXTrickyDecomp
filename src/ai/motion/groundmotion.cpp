@@ -97,7 +97,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
         if (pathFactor >= 0.0f) {
             along += pathFactor * attribute * accel;
         }
-        if (RiderAnim.getCurrentAnimID(0) == 0x221) {
+        if (RiderAnim.getCurrentAnimID(0) == kAID_J_2GO) {
             start += attribute * 0.2f * accel;
         }
         force += start < along ? along : start;

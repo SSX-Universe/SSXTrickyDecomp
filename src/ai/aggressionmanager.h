@@ -19,7 +19,8 @@ class cAggressionManager {
 public:
     // Descriptive name: sets how the twelve riders get on with each other at the start.
     void initRelations(); // fills the table
-    int func_00167DA0(int index, int rider);
+    // Descriptive name: the opinion one rider starts with of another, its lowest value.
+    int getBaseOpinion(int index, int rider);
     int func_00167DC0(int first, int second);
     int func_00167DE0(int first, int second);
     // Descriptive name: what kind of relation a rider has with another: 1 or 2 for a special one.

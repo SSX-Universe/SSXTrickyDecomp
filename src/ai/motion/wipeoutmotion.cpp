@@ -60,7 +60,7 @@ void cWipeOutMotion::resolve()
     float time = TimeWarp * (1.0f / 60.0f);
     Unknown0C += time;
     int animation = RiderAnim.getCurrentAnimID(0);
-    if (animation == 0x2DC || animation == 0x2DD) {
+    if (animation == kAID_CC_BUTTSLIDE || animation == kAID_CC_FACESLIDE) {
         Unknown10 += time;
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float along = GroundNormal.Vector.Z * surface->Gravity;
@@ -73,7 +73,7 @@ void cWipeOutMotion::resolve()
         SnowOffset -= offset;
         Velocity -= GroundNormal * (Velocity * GroundNormal);
         if (!findGround() || GroundNormal.Vector.Z < 0.3f || !isSafeSurface(SurfaceType)) {
-            RiderAnim.play(0x2DE, 0, 5);
+            RiderAnim.play(kAID_F_FALLINGCYCLE, 0, 5);
             WipeOut.Unknown00 = Position;
             WipeOut.Unknown10 = GroundNormal;
             WipeOut.Velocity = GroundNormal;
@@ -81,7 +81,7 @@ void cWipeOutMotion::resolve()
             setupBody();
         }
         t4Vector side = GroundNormal % Forward;
-        if (animation == 0x2DD) {
+        if (animation == kAID_CC_FACESLIDE) {
             side = -1.0f * side;
         }
         float sine = ~side;
@@ -130,7 +130,8 @@ void cWipeOutMotion::resolve()
         } else {
             SurfaceType = 10;
         }
-        if ((Unknown10 == 0.0f && animation == 0x2DF) || animation == 0x2DE || animation == 0x2E0) {
+        if ((Unknown10 == 0.0f && animation == kAID_CC_CRUNCHCYCLE) || animation == kAID_F_FALLINGCYCLE ||
+            animation == kAID_CT_CRUNCH2STRETCH) {
             playFallAnim();
             AirPredictor.land();
         }
@@ -138,8 +139,8 @@ void cWipeOutMotion::resolve()
         Unknown10 += time;
     } else {
         if (Unknown08 > 0.1f) {
-            if (animation == 0x2DF) {
-                RiderAnim.play(0x2E0, 0, 5);
+            if (animation == kAID_CC_CRUNCHCYCLE) {
+                RiderAnim.play(kAID_CT_CRUNCH2STRETCH, 0, 5);
                 AirPredictor.func_00123B10();
             } else {
                 AirPredictor.updateTimes();
@@ -162,7 +163,7 @@ void cWipeOutMotion::resolve()
                     float spin = ~Body.getW();
                     if (facing > 0.9f && spin < 4.0f) {
                         Unknown1F0.clear();
-                        RiderAnim.play(0x224, 0, 5);
+                        RiderAnim.play(kAID_A_FALLRECOVER, 0, 5);
                         setMotionState(1);
                         setControlState(CS_NaturalAir);
                         return;
@@ -183,9 +184,9 @@ void cWipeOutMotion::resolve()
         gpBXAudio->WipeoutSlideStart(this);
         if (GroundNormal.Vector.Z > 0.34906584f) {
             if (up > 0.75f) {
-                RiderAnim.play(0x2DC, 0, 5);
+                RiderAnim.play(kAID_CC_BUTTSLIDE, 0, 5);
             } else if (up < -0.75f) {
-                RiderAnim.play(0x2DD, 0, 5);
+                RiderAnim.play(kAID_CC_FACESLIDE, 0, 5);
             } else {
                 t4Vector torque = Forward % GroundNormal;
                 torque *= time * (up < 0.0f ? -400000.0f : 400000.0f) * Body.getM();
@@ -199,9 +200,9 @@ void cWipeOutMotion::resolve()
         if (EA::Math::fAbs(toPath * Forward) > 0.8f && Up * GroundNormal > 0.85f && updateGround()
             && isSafeSurface(SurfaceType)) {
             if (RiderAnim.getCurrentAnimCategory(0) == 0x11) {
-                RiderAnim.play(0x250, 0, 5);
+                RiderAnim.play(kAID_CT_CRUNCH2BASE, 0, 5);
             } else {
-                RiderAnim.play(0x251, 0, 5);
+                RiderAnim.play(kAID_CT_STRETCH2BASE, 0, 5);
             }
             setMotionState(2);
             setControlState(CS_Cruise);
@@ -218,9 +219,9 @@ void cWipeOutMotion::resolve()
     if (Unknown10 >= 3.0f || Unknown0C > 7.0f) {
         if (FinishTime >= 0) {
             if (Forward * GroundNormal > 0.0f) {
-                RiderAnim.play(0x2DC, 0, 5);
+                RiderAnim.play(kAID_CC_BUTTSLIDE, 0, 5);
             } else {
-                RiderAnim.play(0x2DD, 0, 5);
+                RiderAnim.play(kAID_CC_FACESLIDE, 0, 5);
             }
             playGetUpAnim();
         } else {
@@ -475,10 +476,10 @@ void cWipeOutMotion::playGetUpAnim()
     t4Vector ahead = !(IntersectPos - Position);
     float side = Up * ahead;
     float front = Side * ahead;
-    if (RiderAnim.getCurrentAnimID(0) == 0x2DD) {
+    if (RiderAnim.getCurrentAnimID(0) == kAID_CC_FACESLIDE) {
         rotateOrientation(Side, 1.5707964f);
         if (side > limit) {
-            RiderAnim.play(0x24E, 0, 5);
+            RiderAnim.play(kAID_GU_FROMFACEFWD, 0, 5);
         } else if (front > limit) {
             if (Entry->IsGoofy && BoardKind == 2) {
                 rotateOrientation(Up, 1.5707964f);
@@ -490,27 +491,27 @@ void cWipeOutMotion::playGetUpAnim()
                 IsRidingFakie = 1;
             }
             if (BoardKind == 2) {
-                RiderAnim.play(0x253, 0, 5);
+                RiderAnim.play(kAID_GU_FROMFACERIGHT2FAKIE, 0, 5);
             } else {
                 RiderAnim.setUnknown014(1);
-                RiderAnim.play(0x24F, 0, 5);
+                RiderAnim.play(kAID_GU_FROMFACERIGHT, 0, 5);
             }
         } else if (side < -limit) {
             rotateOrientation(Up, 3.1415927f);
-            RiderAnim.play(0x24D, 0, 5);
+            RiderAnim.play(kAID_GU_FROMFACEBWD, 0, 5);
         } else {
             if (Entry->IsGoofy && BoardKind == 2) {
                 rotateOrientation(Up, -1.5707964f);
             } else {
                 rotateOrientation(Up, 1.5707964f);
             }
-            RiderAnim.play(0x24F, 0, 5);
+            RiderAnim.play(kAID_GU_FROMFACERIGHT, 0, 5);
         }
     } else {
         rotateOrientation(Side, -1.5707964f);
         if (side > limit) {
             rotateOrientation(Up, 3.1415927f);
-            RiderAnim.play(0x24A, 0, 5);
+            RiderAnim.play(kAID_CT_ROLLBWD2BASE, 0, 5);
         } else if (front > limit) {
             if (Entry->IsGoofy && BoardKind == 2) {
                 rotateOrientation(Up, 1.5707964f);
@@ -522,20 +523,20 @@ void cWipeOutMotion::playGetUpAnim()
                 IsRidingFakie = 1;
             }
             if (BoardKind == 2) {
-                RiderAnim.play(0x252, 0, 5);
+                RiderAnim.play(kAID_GU_FROMBUTTRIGHT2FAKIE, 0, 5);
             } else {
                 RiderAnim.setUnknown014(1);
-                RiderAnim.play(0x24C, 0, 5);
+                RiderAnim.play(kAID_GU_FROMBUTTRIGHT, 0, 5);
             }
         } else if (side < -limit) {
-            RiderAnim.play(0x24B, 0, 5);
+            RiderAnim.play(kAID_GU_FROMBUTTFWD, 0, 5);
         } else {
             if (Entry->IsGoofy && BoardKind == 2) {
                 rotateOrientation(Up, -1.5707964f);
             } else {
                 rotateOrientation(Up, 1.5707964f);
             }
-            RiderAnim.play(0x24C, 0, 5);
+            RiderAnim.play(kAID_GU_FROMBUTTRIGHT, 0, 5);
         }
     }
     t4Vector moved = RiderAnim.getCurrentAnimPosition(0);
@@ -555,49 +556,49 @@ void cWipeOutMotion::playFallAnim()
     gpBXAudio->WipeoutHit(this);
     if (along < -0.7f) {
         if (lying) {
-            RiderAnim.play(0x2E4, 0, 5);
+            RiderAnim.play(kAID_CI_HEAD, 0, 5);
         } else {
-            RiderAnim.play(0x2EB, 0, 5);
+            RiderAnim.play(kAID_I_HEAD, 0, 5);
         }
         return;
     }
     if (along > 0.7f) {
         if (lying) {
-            RiderAnim.play(0x2E3, 0, 5);
+            RiderAnim.play(kAID_CI_FEET, 0, 5);
         } else {
-            RiderAnim.play(0x2EA, 0, 5);
+            RiderAnim.play(kAID_I_FEET, 0, 5);
         }
         return;
     }
     along = Side * GroundNormal;
     if (along > 0.7f) {
         if (lying) {
-            RiderAnim.play(0x2E5, 0, 5);
+            RiderAnim.play(kAID_CI_LEFT, 0, 5);
         } else {
-            RiderAnim.play(0x2EC, 0, 5);
+            RiderAnim.play(kAID_I_LEFT, 0, 5);
         }
         return;
     }
     if (along < -0.7f) {
         if (lying) {
-            RiderAnim.play(0x2E6, 0, 5);
+            RiderAnim.play(kAID_CI_RIGHT, 0, 5);
         } else {
-            RiderAnim.play(0x2ED, 0, 5);
+            RiderAnim.play(kAID_I_RIGHT, 0, 5);
         }
         return;
     }
     along = Forward * GroundNormal;
     if (along > 0.0f) {
         if (lying) {
-            RiderAnim.play(0x2E1, 0, 5);
+            RiderAnim.play(kAID_CI_BUTT, 0, 5);
         } else {
-            RiderAnim.play(0x2E8, 0, 5);
+            RiderAnim.play(kAID_I_BUTT, 0, 5);
         }
     } else {
         if (lying) {
-            RiderAnim.play(0x2E2, 0, 5);
+            RiderAnim.play(kAID_CI_FACE, 0, 5);
         } else {
-            RiderAnim.play(0x2E9, 0, 5);
+            RiderAnim.play(kAID_I_FACE, 0, 5);
         }
     }
 }

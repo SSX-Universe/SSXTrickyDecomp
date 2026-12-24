@@ -8,7 +8,7 @@
 #include "render/font.h"
 #include "stdio.h"
 #include "ui/textblock.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "realmem.h"
 #include "string.h"
 
@@ -1723,7 +1723,7 @@ void drawBox(tRect rect, tRGB colour, int)
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(3);
     gShapeRenderer.setColour(0.8f, colour);
-    gShapeRenderer.func_0018DF38(rect);
+    gShapeRenderer.drawRect(rect);
     tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
                bracket(0.0f, colour.B * 1.4f, 1.0f));
     gShapeRenderer.setColour(0.8f, light);
@@ -1968,7 +1968,7 @@ void cRGBTitleMenuItem::render(tRect rect)
     gShapeRenderer.setColour(*Color);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    gShapeRenderer.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
+    gShapeRenderer.drawRect(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
 }
 #endif
 
@@ -1976,9 +1976,9 @@ INCLUDE_ASM("util/menu", _GLOBAL_$D$__9cMenuItemi);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$__9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
+INCLUDE_ASM("util/menu", drawRect__9c2DRenderRC5tRect);
 
-INCLUDE_ASM("util/menu", setColour__14cUnknown337FE8fG4tRGB);
+INCLUDE_ASM("util/menu", setColour__9c2DRenderfG4tRGB);
 
 INCLUDE_ASM("util/menu", func_0018DF70);
 
@@ -2150,9 +2150,9 @@ INCLUDE_ASM("util/menu", __tf9cMenuItem);
 
 INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
 
-INCLUDE_ASM("util/menu", func_0018E818__14cUnknown337FE8ffff);
+INCLUDE_ASM("util/menu", func_0018E818__9c2DRenderffff);
 
-INCLUDE_ASM("util/menu", func_0018E830__14cUnknown337FE8fff);
+INCLUDE_ASM("util/menu", func_0018E830__9c2DRenderfff);
 
 INCLUDE_RODATA("util/menu", D_0038A070);
 
