@@ -309,12 +309,11 @@ def units():
             yield u["name"], {c.name: c.size for c in compiled(target)}, Object(base)
 
 
-def selftest(retail):
-    """Plants wrong pairings in the units of the list; none of the changed copies may be counted."""
+def selftest_unit(retail, unit, left, obj, all_units, borders):
+    """Plants wrong pairings in one unit of the list; none of the changed copies may be counted.
+    -> (the lines to print, {what was planted: how often}, how many were counted, how many copies count, [copies])"""
     import copy
-    import match_rules
-    planted, wrong, real, everything = {}, 0, 0, []
-    borders = proved_units()
+    planted, wrong, real, everything, lines = {}, 0, 0, [], []
 
     def expect(what, unit, names, left, obj, limits=borders, alone=False):
         """None of names may be counted. alone: ask only for the pairing, without the rules about the whole unit."""
@@ -323,7 +322,7 @@ def selftest(retail):
         got = pairs(retail, left, obj) if alone else counted(retail, unit, left, obj, limits)[0]
         if set(got) & set(names):
             wrong += 1
-            print(f"NOT REJECTED: {unit} {', '.join(sorted(set(got) & set(names))[:3])} ({what})")
+            lines.append(f"NOT REJECTED: {unit} {', '.join(sorted(set(got) & set(names))[:3])} ({what})")
 
     def altered(obj, copy_, **change):
         """obj with one symbol's size, binding, name or place changed, or with one word changed."""
@@ -371,68 +370,81 @@ def selftest(retail):
         new.data = bytes(d + name.encode() + b"\0")
         return new
 
-    all_units = list(units())
-    for unit, left, obj in all_units:
-        found = pairs(retail, left, obj) if unit in borders else {}
-        if not found:
-            continue
-        # A unit that lacks a copy is tested as if retail didn't have that copy either; the rule itself counts nothing there.
-        _, missing = imbalance(retail, left, obj, found)
-        real += len(counted(retail, unit, left, obj, borders)[0])
-        left = {n: size for n, size in left.items() if n not in missing}
-        if counted(retail, unit, left, obj, borders)[0] != found:
-            print(f"{unit}: not tested, because its copies don't fit retail's")
-            continue
-        by_name = {c.name: c for c in compiled(obj)}
-        everything += [(unit, name) for name in found]
-        order = sorted((n for n in left if symbol_address(retail, n) is not None), key=lambda n: symbol_address(retail, n))
-        for name, own in found.items():
-            c = by_name[own]
-            plain = next((o for o in range(0, c.size, 4) if (c.sec, c.value + o) not in obj.relocs), None)
-            if plain is not None:
-                expect("one instruction", unit, [name], left, altered(obj, c, word=plain), alone=True)
-            expect("not an inline copy", unit, [name], left, altered(obj, c, strong=True), alone=True)
-            expect("a missing copy", unit, found, left, altered(obj, c, size=0))
-            if any(n.startswith("_GLOBAL_$") for n in by_name):
-                expect("a body written by hand", unit, found, left, altered(obj, c, strong=True, name=name, value=0))
-            expect("a surplus copy", unit, found, {n: z for n, z in left.items() if n != name}, obj)
-            for (sec, at), (kind, target) in obj.relocs.items():
-                if sec == c.sec and c.value <= at < c.value + c.size and kind in (R_MIPS_26, R_MIPS_LO16) and target[3] != 3:
-                    other = copy.copy(obj)
-                    other.relocs = {k: (v[0], ("nothing",) + v[1][1:]) if v[1] == target and k[0] == sec and
-                                    c.value <= k[1] < c.value + c.size else v for k, v in obj.relocs.items()}
-                    expect("another operand", unit, [name], left, other, alone=True)
-                    break
-            # References to what the copy's own file defines: section plus offset, without a name.
-            for (sec, at), (kind, target) in obj.relocs.items():
-                if sec != c.sec or not c.value <= at < c.value + c.size or target[3] != 3:
-                    continue
-                place = obj.word(sec, at)
-                if kind == R_MIPS_LO16 and own_symbol(retail, obj, target[4], target[1] + s16(place & 0xFFFF), 1) is not None:
-                    expect("another place in our own data", unit, [name], left, altered(obj, c, word=at - c.value), alone=True)
-                    for variable in our_globals(obj, target[4], 1):
-                        there = variable.value <= target[1] + s16(place & 0xFFFF) < variable.value + variable.size
-                        if there:
-                            stranger = next(n for n, a in sorted(retail.syms.items()) if n.startswith("g") and
-                                            a > 0x330000 and a != symbol_address(retail, variable.name))
-                            expect("another variable of our own", unit, [name], left, renamed(obj, variable, stranger), alone=True)
-                elif kind == R_MIPS_26 and own_symbol(retail, obj, target[4], target[1] + ((place & 0x3FFFFFF) << 2), 2) is not None:
-                    for function in our_globals(obj, target[4], 2):
-                        if function.value != target[1] + ((place & 0x3FFFFFF) << 2):
-                            expect("a jump to another function of our own", unit, [name], left,
-                                   altered(obj, c, jump=(at - c.value, function.value - target[1])), alone=True)
-            if c.size <= 4 * TINY:
-                expect("a tiny body alone", unit, [name], {name: left[name]}, obj, alone=True)
-                i = order.index(name)
-                near = {n: left[n] for n in order[max(0, i - 1):i + 2]}
-                if all(left[n] <= 4 * TINY and n in found for n in near):
-                    expect("tiny bodies among themselves", unit, [name], near, obj, alone=True)
-        start, end = borders[unit]
-        expect("another range than the evidence's", unit, found, left, obj, {unit: (start, end + 8)})
-        expect("a unit without evidence", unit, found, left, obj, {})
-        for other, other_left, _ in all_units[::40]:
-            if other != unit:
-                expect("copies in another unit", other, found, other_left, obj, alone=True)
+    found = pairs(retail, left, obj)
+    if not found:
+        return lines, planted, wrong, real, everything
+    # A unit that lacks a copy is tested as if retail didn't have that copy either; the rule itself counts nothing there.
+    _, missing = imbalance(retail, left, obj, found)
+    real += len(counted(retail, unit, left, obj, borders)[0])
+    left = {n: size for n, size in left.items() if n not in missing}
+    if counted(retail, unit, left, obj, borders)[0] != found:
+        lines.append(f"{unit}: not tested, because its copies don't fit retail's")
+        return lines, planted, wrong, real, everything
+    by_name = {c.name: c for c in compiled(obj)}
+    everything += [(unit, name) for name in found]
+    order = sorted((n for n in left if symbol_address(retail, n) is not None), key=lambda n: symbol_address(retail, n))
+    for name, own in found.items():
+        c = by_name[own]
+        plain = next((o for o in range(0, c.size, 4) if (c.sec, c.value + o) not in obj.relocs), None)
+        if plain is not None:
+            expect("one instruction", unit, [name], left, altered(obj, c, word=plain), alone=True)
+        expect("not an inline copy", unit, [name], left, altered(obj, c, strong=True), alone=True)
+        expect("a missing copy", unit, found, left, altered(obj, c, size=0))
+        if any(n.startswith("_GLOBAL_$") for n in by_name):
+            expect("a body written by hand", unit, found, left, altered(obj, c, strong=True, name=name, value=0))
+        expect("a surplus copy", unit, found, {n: z for n, z in left.items() if n != name}, obj)
+        for (sec, at), (kind, target) in obj.relocs.items():
+            if sec == c.sec and c.value <= at < c.value + c.size and kind in (R_MIPS_26, R_MIPS_LO16) and target[3] != 3:
+                other = copy.copy(obj)
+                other.relocs = {k: (v[0], ("nothing",) + v[1][1:]) if v[1] == target and k[0] == sec and
+                                c.value <= k[1] < c.value + c.size else v for k, v in obj.relocs.items()}
+                expect("another operand", unit, [name], left, other, alone=True)
+                break
+        # References to what the copy's own file defines: section plus offset, without a name.
+        for (sec, at), (kind, target) in obj.relocs.items():
+            if sec != c.sec or not c.value <= at < c.value + c.size or target[3] != 3:
+                continue
+            place = obj.word(sec, at)
+            if kind == R_MIPS_LO16 and own_symbol(retail, obj, target[4], target[1] + s16(place & 0xFFFF), 1) is not None:
+                expect("another place in our own data", unit, [name], left, altered(obj, c, word=at - c.value), alone=True)
+                for variable in our_globals(obj, target[4], 1):
+                    there = variable.value <= target[1] + s16(place & 0xFFFF) < variable.value + variable.size
+                    if there:
+                        stranger = next(n for n, a in sorted(retail.syms.items()) if n.startswith("g") and
+                                        a > 0x330000 and a != symbol_address(retail, variable.name))
+                        expect("another variable of our own", unit, [name], left, renamed(obj, variable, stranger), alone=True)
+            elif kind == R_MIPS_26 and own_symbol(retail, obj, target[4], target[1] + ((place & 0x3FFFFFF) << 2), 2) is not None:
+                for function in our_globals(obj, target[4], 2):
+                    if function.value != target[1] + ((place & 0x3FFFFFF) << 2):
+                        expect("a jump to another function of our own", unit, [name], left,
+                               altered(obj, c, jump=(at - c.value, function.value - target[1])), alone=True)
+        if c.size <= 4 * TINY:
+            expect("a tiny body alone", unit, [name], {name: left[name]}, obj, alone=True)
+            i = order.index(name)
+            near = {n: left[n] for n in order[max(0, i - 1):i + 2]}
+            if all(left[n] <= 4 * TINY and n in found for n in near):
+                expect("tiny bodies among themselves", unit, [name], near, obj, alone=True)
+    start, end = borders[unit]
+    expect("another range than the evidence's", unit, found, left, obj, {unit: (start, end + 8)})
+    expect("a unit without evidence", unit, found, left, obj, {})
+    for other, other_left, _ in all_units[::40]:
+        if other != unit:
+            expect("copies in another unit", other, found, other_left, obj, alone=True)
+    return lines, planted, wrong, real, everything
+
+
+def selftest(retail):
+    """selftest_unit for every unit of the list, and what concerns all of them together"""
+    import match_rules
+    import processes
+    planted, wrong, real, everything = {}, 0, 0, []
+    all_units, borders = list(units()), proved_units()
+    for lines, tried, missed, count, names in processes.results(
+            lambda u: selftest_unit(retail, *u, all_units, borders), [u for u in all_units if u[0] in borders]):
+        print("".join(line + "\n" for line in lines), end="")
+        for what, n in tried.items():
+            planted[what] = planted.get(what, 0) + n
+        wrong, real, everything = wrong + missed, real + count, everything + names
     if len({name for _, name in everything}) != len(everything):
         wrong += 1
         print("NOT REJECTED: two units count one address")

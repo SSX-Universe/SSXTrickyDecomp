@@ -576,7 +576,7 @@ void tRaceLoadList::setMode(int mode)
         if (Choices[mode][i].Sound >= 0) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
             sounds[count] = Choices[mode][i].Sound;
-            frames[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Sequence);
+            frames[count] = rider->RiderAnim.getAnimSoundFrame(Choices[mode][i].Sequence);
             if (frames[count] >= 0) {
                 count++;
             }
@@ -640,7 +640,7 @@ void tRaceLoadList::playSequence(cBoarder* rider, int performer)
     for (int i = 0; i < 6; i++) {
         if (Choices[Mode][i].Performer == performer) {
             if (Choices[Mode][i].Sound >= 0) {
-                rider->RiderAnim.setAnimMark(Choices[Mode][i].Sequence, Choices[Mode][i].Sound);
+                rider->RiderAnim.setAnimSound(Choices[Mode][i].Sequence, Choices[Mode][i].Sound);
             }
             resetSequences(&rider->RiderAnim);
             rider->RiderAnim.play(Choices[Mode][i].Sequence, 0, PLAY_FROM_START);

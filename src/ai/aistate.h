@@ -21,8 +21,7 @@ enum tAIState {
     AIS_ReplayEndRace = 11
 };
 
-// The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
-// marker 0xDEADBEF1 when written).
+// The part of cAI that the replay saves (RTTI name).
 class cAIState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float Unknown08;

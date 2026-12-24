@@ -385,7 +385,7 @@ void cBxCamera::updateTargets()
     }
     if (Targets[0].Boarder) {
         Targets[8].Boarder = Targets[0].Boarder;
-        Targets[8].Position = Targets[0].Boarder->AirPredictor.getUnknown10();
+        Targets[8].Position = Targets[0].Boarder->AirPredictor.getLandPosition();
     }
     for (i = 0; i < 16; i++) {
         Targets[10 + i].updatePosition();

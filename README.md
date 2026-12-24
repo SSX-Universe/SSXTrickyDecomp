@@ -116,6 +116,7 @@ you are deliberately mid-change, and `-c` to re-split from scratch after changin
 | `tools/rtti_extract.py`, `tools/rtti_verify.py`, `tools/rtti_symbols.py` | recover classes, vtables and file markers from the game's RTTI, check them, and write the names into the symbol list |
 | `tools/check_func.py`, `tools/rename_symbol.py`, `tools/worker_setup.sh` | diff a decompiled function against retail with objdiff, give a function its mangled name, prepare a worktree (`doc/decomp_workflow.md`) |
 | `tools/partials_check.py` | whether a partial does the same as retail although its code differs; results in `doc/partials_behaviour.md`; `--list` names what changed since |
+| `tools/processes.py` | shares the work of a check among `JOBS` processes (`tools/partials_check.py`, `tools/inline_copies.py --selftest`) |
 | `tools/matching_report.py`, `tools/progress.py` | write `MATCHING.md` and `doc/progress.svg` / print the headline numbers (see Progress report) |
 | `tools/not_counted.py` | which code the progress figures leave out: Sony's SDK, the compiler's runtime and the C library, all kept as assembly |
 | `tools/tu_bounds.py` | find source-file bounds in `.text` from the RTTI markers and name them; writes `doc/evidence/tu_bounds_ntsc.tsv` |

@@ -764,9 +764,9 @@ cFE3D::~cFE3D()
     freeCourse(&gCourseData, 1);
     delete BoarderLoader;
     BoarderLoader = 0;
-    BoardFiles->func_0023BEA0();
+    BoardFiles->close();
     delete BoardFiles;
-    TextureFiles->func_0023BEA0();
+    TextureFiles->close();
     delete TextureFiles;
     delete Inputs[0];
     delete Inputs[1];
@@ -839,7 +839,7 @@ void cFE3D::gainFocus()
         }
         Characters[i]->setAnim(kCharacterAnim_Init);
     }
-    ModelFiles->func_0023BEA0();
+    ModelFiles->close();
     delete ModelFiles;
     ModelFiles = 0;
     for (int i = 0; i < 2; i++) {
@@ -926,9 +926,9 @@ void cFE3D::Init()
     BoarderLoader = new ("f3biglod", 0) cAsyncBdrLoad;
     BoarderLoader->setWaitForDrawing(1);
     BoarderLoader->setArchives(ModelFiles, BoardFiles, TextureFiles);
-    TextureFiles->func_0023BE90("data/char/texps2.big", 0);
-    BoardFiles->func_0023BE90("data/char/brdps2.big", 0);
-    ModelFiles->func_0023BE90("data/char/mdlps2.big", 0x10);
+    TextureFiles->open("data/char/texps2.big", 0);
+    BoardFiles->open("data/char/brdps2.big", 0);
+    ModelFiles->open("data/char/mdlps2.big", 0x10);
     markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
     for (int i = 0; i < gGameData.countPlayers(); i++) {

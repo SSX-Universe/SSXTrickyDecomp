@@ -253,12 +253,13 @@ public:
     {
         return !(vector + t4Vector(0.0f, 0.0f, vector.Vector.Z * 0.5f, 0.0f));
     }
-    virtual void func_00122D90(int) {}
-    virtual void func_00122D88(float) {}
-    virtual void func_00122D80(float) {}
+    // Descriptive names: mark a highlight for the replay, and how good it is; only a player does it.
+    virtual void beginHighlight(int type) {}
+    virtual void setTrickScore(float score) {}
+    virtual void setWipeoutScore(float score) {}
     virtual void func_00122D78() {}
-    virtual void func_00122D70() {}
-    virtual void func_00122D68() {}
+    virtual void endHighlight() {}
+    virtual void clearHighlights() {}
     virtual void func_00122D60() {}
     // Descriptive name: whether the board's sounds are silent.
     int getBoardSoundsMuted() { return BoardSoundsMuted; }

@@ -40,7 +40,7 @@ places and percentages over.
 
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
-| ai/aistate | `func_00115100__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
+| ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
 | ai/boarderground | `func_0012AE18__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
 | ai/boarderrender | `shapeFan__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
 | ai/boarderrender | `addParticle__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |

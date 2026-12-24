@@ -56,7 +56,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
             moveBrake(0.0f);
             if (Brake.X == 0.0f) {
                 setControlState(CS_Prewind);
-                func_00122D90(1);
+                beginHighlight(kHighlight_Trick);
                 return;
             }
         } else if (Crouch.X > 0.0f && EA::Math::fAbs(Lean.X) < 0.2f && Brake.X == 0.0f &&
@@ -419,7 +419,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__16cLandHardControli);
 #ifdef SKIP_ASM
 void cLandHardControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
     cBoarder* rider = this;
     rider->Crouch.clear();
     rider->Brake.clear();
@@ -500,7 +500,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__18cLandNormalControli);
 #ifdef SKIP_ASM
 void cLandNormalControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
 }
 #endif
 

@@ -8,14 +8,14 @@ INCLUDE_ASM("gamesock/deci2packetlink", __16cDeci2PacketLinki);
 cDeci2PacketLink::cDeci2PacketLink(int size)
 {
     BufferSize = size + sizeof(tCommPacket);
-    Driver.unknownSlot9(func_002B7B10, 0);
+    Driver.setHandler(acceptData, 0);
     gCommPacketBuffer = new char[BufferSize];
 }
 #endif
 
-INCLUDE_ASM("gamesock/deci2packetlink", func_002B7B10__16cDeci2PacketLinkiPviT2);
+INCLUDE_ASM("gamesock/deci2packetlink", acceptData__16cDeci2PacketLinkiPviT2);
 #ifdef SKIP_ASM
-int cDeci2PacketLink::func_002B7B10(int, void*, int, void*)
+int cDeci2PacketLink::acceptData(int, void*, int, void*)
 {
     return 1;
 }
@@ -38,35 +38,34 @@ int cDeci2PacketLink::isOpen()
 
 INCLUDE_ASM("gamesock/deci2packetlink", open__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 int cDeci2PacketLink::open()
 {
-    Driver.unknownSlot11(func_002B7BE0, this, func_002B7BE8, this, func_002B7BF0, this);
-    Driver.unknownSlot1();
+    Driver.setCallbacks(onStart, this, onStep, this, onEnd, this);
+    Driver.open();
     Open = 1;
     return 1;
 }
 #endif
 
-INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BE0__16cDeci2PacketLinkP11CCommDriveriPv);
+INCLUDE_ASM("gamesock/deci2packetlink", onStart__16cDeci2PacketLinkP11CCommDriveriPv);
 #ifdef SKIP_ASM
-int cDeci2PacketLink::func_002B7BE0(CCommDriver*, int, void*)
+int cDeci2PacketLink::onStart(CCommDriver*, int, void*)
 {
     return 1;
 }
 #endif
 
-INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BE8__16cDeci2PacketLinkP11CCommDriverPv);
+INCLUDE_ASM("gamesock/deci2packetlink", onStep__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
-int cDeci2PacketLink::func_002B7BE8(CCommDriver*, void*)
+int cDeci2PacketLink::onStep(CCommDriver*, void*)
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("gamesock/deci2packetlink", func_002B7BF0__16cDeci2PacketLinkP11CCommDriverPv);
+INCLUDE_ASM("gamesock/deci2packetlink", onEnd__16cDeci2PacketLinkP11CCommDriverPv);
 #ifdef SKIP_ASM
-int cDeci2PacketLink::func_002B7BF0(CCommDriver*, void*)
+int cDeci2PacketLink::onEnd(CCommDriver*, void*)
 {
     return 1;
 }
@@ -87,11 +86,11 @@ int cDeci2PacketLink::func_002B7C00()
 }
 #endif
 
-INCLUDE_ASM("gamesock/deci2packetlink", func_002B7C08__16cDeci2PacketLink);
+INCLUDE_ASM("gamesock/deci2packetlink", waitForStatus__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-int cDeci2PacketLink::func_002B7C08()
+int cDeci2PacketLink::waitForStatus()
 {
-    return Driver.unknownSlot6();
+    return Driver.waitForStatus();
 }
 #endif
 
@@ -107,7 +106,7 @@ INCLUDE_ASM("gamesock/deci2packetlink", setHandler__16cDeci2PacketLinkPFP11tComm
 #ifdef SKIP_ASM
 void cDeci2PacketLink::setHandler(tCommPacketHandler handler, int kind)
 {
-    if (kind < 2) {
+    if (kind < NUMPACKETKINDS) {
         Handlers[kind] = handler;
     }
 }
@@ -115,7 +114,6 @@ void cDeci2PacketLink::setHandler(tCommPacketHandler handler, int kind)
 
 INCLUDE_ASM("gamesock/deci2packetlink", sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
 // Sends a packet, and waits for the answer if it needs one.
 int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size)
 {
@@ -124,10 +122,10 @@ int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size
     packet->Size = size;
     memcpy(buffer, packet, sizeof(tCommPacket));
     memcpy(buffer + sizeof(tCommPacket), data, size);
-    Driver.unknownSlot2(buffer, size + sizeof(tCommPacket));
+    Driver.send(buffer, size + sizeof(tCommPacket));
     int answer;
     if (packet->NeedsAnswer) {
-        answer = Driver.unknownSlot6();
+        answer = Driver.waitForStatus();
     } else {
         answer = 1;
     }
@@ -137,7 +135,6 @@ int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size
 
 INCLUDE_ASM("gamesock/deci2packetlink", receivePacket__16cDeci2PacketLinkP11tCommPacketPv);
 #ifdef SKIP_ASM
-// Takes the packet that is waiting, and answers whether its checksum is right if it needs an answer.
 int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
 {
     if (!Driver.receivePacket(reinterpret_cast<tDeci2Packet*>(gCommPacketBuffer))) {
@@ -150,9 +147,9 @@ int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
     memcpy(data, gCommPacketBuffer + sizeof(tCommPacket), packet->Size);
     if (packet->NeedsAnswer) {
         if (computeChecksum(data, packet->Size) == packet->Checksum) {
-            Driver.unknownSlot5(0);
+            Driver.sendStatus(0);
         } else {
-            Driver.unknownSlot5(1);
+            Driver.sendStatus(1);
         }
     }
     return 1;
@@ -173,13 +170,12 @@ int cDeci2PacketLink::poll()
 
 INCLUDE_ASM("gamesock/deci2packetlink", handlePacket__16cDeci2PacketLink);
 #ifdef SKIP_ASM
-// Takes a packet and calls the handler of its kind.
 int cDeci2PacketLink::handlePacket()
 {
     char* data = gCommPacketBuffer + sizeof(tCommPacket);
     receivePacket(reinterpret_cast<tCommPacket*>(gCommPacketBuffer), data);
     tCommPacket* packet = reinterpret_cast<tCommPacket*>(gCommPacketBuffer);
-    if (packet->Kind < 2 && Handlers[packet->Kind]) {
+    if (packet->Kind < NUMPACKETKINDS && Handlers[packet->Kind]) {
         Handlers[packet->Kind](packet, data);
     }
     return 1;

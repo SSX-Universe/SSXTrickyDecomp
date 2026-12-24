@@ -115,7 +115,7 @@ public:
 // Descriptive name: The loaded course's shared data that the world nodes read.
 extern cCourseData gCourseData;
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestCellsAround and three
+// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestGroupsAround and three
 // functions of intersect/intersect have them in line.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
