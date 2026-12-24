@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "math/eamath.h"
 #include "sound/bxaudio.h"
 

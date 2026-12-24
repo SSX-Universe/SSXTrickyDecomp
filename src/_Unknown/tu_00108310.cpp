@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "sound/bxaudio.h"
 
 INCLUDE_ASM("_Unknown/tu_00108310", gainFocus__10cAirMotioni);

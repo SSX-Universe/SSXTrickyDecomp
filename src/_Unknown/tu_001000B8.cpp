@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_001000B8", gainFocus__18cNaturalAirControli);
 #ifdef SKIP_ASM

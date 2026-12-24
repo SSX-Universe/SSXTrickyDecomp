@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "sound/bxaudio.h"
 #ifdef SKIP_ASM
 #include "math/quat.h"

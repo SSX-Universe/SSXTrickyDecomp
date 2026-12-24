@@ -5,6 +5,7 @@
 // and its parts (_Unknown/tu_0012C0E8 and on).
 
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "math/vector.h"
 #include "math/vector2.h"
 #include "render/bxps2tex.h"

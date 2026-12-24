@@ -10,9 +10,11 @@
 #include "ai/riderscore.h"
 #include "intersect/worldboarder.h"
 #include "path/pathsys.h"
+#include "object/broadphasebox.h"
 #include "ai/boardercache.h"
 
 class cBoarderHandler;
+class cBxCamera;
 union tComputerInput;
 struct tAIUnknownWipeOut;
 

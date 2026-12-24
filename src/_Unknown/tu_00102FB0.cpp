@@ -1,6 +1,7 @@
 #include "common.h"
 #include "_Unknown/tu_002307F0.h"
 #include "ai/boarderhandler.h"
+#include "ai/ai.h"
 #include "bx/bxutil.h"
 
 INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__14cCruiseControli);
