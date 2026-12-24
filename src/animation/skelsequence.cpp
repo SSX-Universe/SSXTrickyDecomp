@@ -372,7 +372,7 @@ INCLUDE_ASM("animation/skelsequence", writeToReplayFrame__13cSkelSequenceP14cBxR
 void cSkelSequence::writeToReplayFrame(cBxReplayFrame* data)
 {
     StateSize = sizeof(cSkelSequenceState);
-    StateMarker = 0xDEADBF18;
+    StateMarker = kStateMarker_SkelSequence;
     data->write(reinterpret_cast<const char*>(this), sizeof(cSkelSequenceState));
 }
 #endif

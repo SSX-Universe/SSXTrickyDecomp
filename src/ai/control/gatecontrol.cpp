@@ -138,7 +138,7 @@ INCLUDE_ASM("ai/control/gatecontrol", writeToReplayFrame__22cGateAnticipateContr
 void cGateAnticipateControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cGateAnticipateControlState& state = *this;
-    state.StateMarker = 0xDEADBF08;
+    state.StateMarker = kStateMarker_GateAnticipateControl;
     state.StateSize = sizeof(cGateAnticipateControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cGateAnticipateControlState));
 }

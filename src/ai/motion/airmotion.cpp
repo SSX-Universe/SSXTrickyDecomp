@@ -269,7 +269,7 @@ void cAirMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cAirMotionState* state = this;
     state->StateSize = sizeof(cAirMotionState);
-    state->StateMarker = 0xDEADBEF0;
+    state->StateMarker = kStateMarker_AirMotion;
     frame->write(reinterpret_cast<const char*>(state), sizeof(cAirMotionState));
 }
 #endif

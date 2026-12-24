@@ -765,7 +765,7 @@ void cComputer::writeToReplayFrame(cBxReplayFrame* data)
     cBoarderHandler::writeToReplayFrame(data);
     cComputerState* state = this;
     state->StateSize = sizeof(cComputerState);
-    state->StateMarker = 0xDEADBEFD;
+    state->StateMarker = kStateMarker_Computer;
     data->write(reinterpret_cast<const char*>(state), sizeof(cComputerState));
 }
 #endif

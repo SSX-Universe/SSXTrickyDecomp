@@ -513,7 +513,7 @@ void cPlayer::writeToReplayFrame(cBxReplayFrame* data)
     cBoarderHandler::writeToReplayFrame(data);
     cPlayerState* state = this;
     state->StateSize = sizeof(cPlayerState);
-    state->StateMarker = 0xDEADBF11;
+    state->StateMarker = kStateMarker_Player;
     data->write(reinterpret_cast<const char*>(state), sizeof(cPlayerState));
 }
 #endif

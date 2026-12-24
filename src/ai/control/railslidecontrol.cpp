@@ -326,7 +326,7 @@ INCLUDE_ASM("ai/control/railslidecontrol", writeToReplayFrame__17cRailSlideContr
 void cRailSlideControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cRailSlideControlState& state = *this;
-    state.StateMarker = 0xDEADBF14;
+    state.StateMarker = kStateMarker_RailSlideControl;
     state.StateSize = sizeof(cRailSlideControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cRailSlideControlState));
 }

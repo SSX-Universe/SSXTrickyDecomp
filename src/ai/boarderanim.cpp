@@ -1481,7 +1481,7 @@ INCLUDE_ASM("ai/boarderanim", writeToReplayFrame__12cBoarderAnimP14cBxReplayFram
 void cBoarderAnim::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = kStateSize;
-    StateMarker = 0xDEADBEF6;
+    StateMarker = kStateMarker_BoarderAnim;
     frame->write(reinterpret_cast<const char*>(this), kStateSize);
     for (int i = 0; i < kSEQR_Num; i++) {
         Layers[i].writeToReplayFrame(frame);

@@ -157,7 +157,7 @@ INCLUDE_ASM("object/spline3d", writeToReplayFrame__13cSplineCursorP14cBxReplayFr
 #ifdef SKIP_ASM
 void cSplineCursor::writeToReplayFrame(cBxReplayFrame* data)
 {
-    StateMarker = 0xDEADBF1A;
+    StateMarker = kStateMarker_SplineCursor;
     StateSize = 0xC;
     data->write(reinterpret_cast<const char*>(this), 0xC);
     // The segment is saved as its offset from the splines.

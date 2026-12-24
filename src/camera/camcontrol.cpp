@@ -322,7 +322,7 @@ INCLUDE_ASM("camera/camcontrol", moveReplayCamera__Fif);
 #ifdef SKIP_ASM
 void moveReplayCamera(int command, float scale)
 {
-    float turnStep = scale * 0.034906585f;
+    float turnStep = scale * deg2rad(2.0f);
     float distanceStep = scale * 5.0f;
     float zoomStep = scale * 0.0055555557f;
     float yaw;

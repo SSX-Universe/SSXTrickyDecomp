@@ -1192,7 +1192,7 @@ INCLUDE_ASM("ai/ridermetrix", writeToReplayFrame__12cRiderMetrixP14cBxReplayFram
 #ifdef SKIP_ASM
 void cRiderMetrix::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    StateMarker = 0xDEADBF1F;
+    StateMarker = kStateMarker_RiderMetrix;
     StateSize = kStateSize;
     frame->write(reinterpret_cast<const char*>(this), kStateSize);
 }

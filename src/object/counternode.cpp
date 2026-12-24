@@ -383,7 +383,7 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cCounterNodeState* state = this;
     state->StateSize = sizeof(cCounterNodeState);
-    state->StateMarker = 0xDEADBEFE;
+    state->StateMarker = kStateMarker_CounterNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCounterNodeState));
 }
 #endif

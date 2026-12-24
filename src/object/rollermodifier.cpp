@@ -33,8 +33,8 @@ void cRigidBody::updateImplicit()
     Vel = InvM * Momentum;
     AngVel = t4Vector(asVector3(InvMOI * AngMomentum), 0.0f);
     float spin = ~AngVel;
-    if (spin > 7.5f * 3.14159265f) {
-        float scale = 7.5f * 3.14159265f / spin;
+    if (spin > 7.5f * EA::Math::kPi) {
+        float scale = 7.5f * EA::Math::kPi / spin;
         AngVel *= scale;
         AngMomentum *= scale;
     }
@@ -102,7 +102,7 @@ INCLUDE_ASM("object/rollermodifier", writeToReplayFrame__10cRigidBodyP14cBxRepla
 void cRigidBody::writeToReplayFrame(cBxReplayFrame* data)
 {
     StateSize = sizeof(cRigidBodyState);
-    StateMarker = 0xDEADBF17;
+    StateMarker = kStateMarker_RigidBody;
     data->write(reinterpret_cast<char*>(static_cast<cRigidBodyState*>(this)), sizeof(cRigidBodyState));
 }
 #endif

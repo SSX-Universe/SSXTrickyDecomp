@@ -41,7 +41,7 @@ inline void cScriptNodeState::write(cBxReplayFrame* data)
 {
     makeRelative(End);
     StateSize = sizeof(cScriptNodeState);
-    StateMarker = 0xDEADBF01;
+    StateMarker = kStateMarker_ScriptNode;
     data->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
     makeAbsolute(End);
 }
@@ -309,7 +309,7 @@ int cScriptNode::runCommand()
                         return -1;
                     }
                 } else if (command->Args[1].Integer == 1) {
-                    if (speed < command->Args[2].Real * 27.777777f) {
+                    if (speed < kph2cps(command->Args[2].Real)) {
                         return -1;
                     }
                 }

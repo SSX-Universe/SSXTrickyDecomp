@@ -390,7 +390,7 @@ void cRollerNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cRollerNodeState* state = this;
     state->StateSize = sizeof(cRollerNodeState);
-    state->StateMarker = 0xDEADBF05;
+    state->StateMarker = kStateMarker_RollerNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
     cRigidBody::writeToReplayFrame(data);
 }
@@ -537,7 +537,7 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cTimerNodeState* state = this;
     state->StateSize = sizeof(cTimerNodeState);
-    state->StateMarker = 0xDEADBF21;
+    state->StateMarker = kStateMarker_TimerNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTimerNodeState));
 }
 #endif
@@ -666,7 +666,7 @@ void cRailNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cRailNodeState* state = this;
     state->StateSize = sizeof(cRailNodeState);
-    state->StateMarker = 0xDEADBF13;
+    state->StateMarker = kStateMarker_RailNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cRailNodeState));
 }
 #endif
@@ -784,7 +784,7 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cBoostNodeState* state = this;
     state->StateSize = sizeof(cBoostNodeState);
-    state->StateMarker = 0xDEADBEFA;
+    state->StateMarker = kStateMarker_BoostNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBoostNodeState));
 }
 #endif
@@ -937,7 +937,7 @@ void cLapBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cLapBoostNodeState* state = this;
     state->StateSize = sizeof(cLapBoostNodeState);
-    state->StateMarker = 0xDEADBF0D;
+    state->StateMarker = kStateMarker_LapBoostNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cLapBoostNodeState));
 }
 #endif
@@ -1028,7 +1028,7 @@ void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     cBoostNode::writeToReplayFrame(data);
     cRandomBoostNodeState* state = this;
     state->StateSize = sizeof(cRandomBoostNodeState);
-    state->StateMarker = 0xDEADBF16;
+    state->StateMarker = kStateMarker_RandomBoostNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cRandomBoostNodeState));
 }
 #endif
@@ -1109,7 +1109,7 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     cBoostNode::writeToReplayFrame(data);
     cTubeEndBoostNodeState* state = this;
     state->StateSize = sizeof(cTubeEndBoostNodeState);
-    state->StateMarker = 0xDEADBF29;
+    state->StateMarker = kStateMarker_TubeEndBoostNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTubeEndBoostNodeState));
     data->write(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
 }
@@ -1212,7 +1212,7 @@ void cZBoostNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cZBoostNodeState* state = this;
     state->StateSize = sizeof(cZBoostNodeState);
-    state->StateMarker = 0xDEADBF26;
+    state->StateMarker = kStateMarker_ZBoostNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cZBoostNodeState));
 }
 #endif
@@ -1483,7 +1483,7 @@ void cUVScrollNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cUVScrollNodeState* state = this;
     state->StateSize = sizeof(cUVScrollNodeState);
-    state->StateMarker = 0xDEADBF22;
+    state->StateMarker = kStateMarker_UVScrollNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollNodeState));
     writeReplayNodeData(data, reinterpret_cast<char*>(ScrollData), data);
 }
@@ -1741,7 +1741,7 @@ void cTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cTexFlipNodeState* state = this;
     state->StateSize = sizeof(cTexFlipNodeState);
-    state->StateMarker = 0xDEADBF1D;
+    state->StateMarker = kStateMarker_TexFlipNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTexFlipNodeState));
 }
 #endif
@@ -2040,7 +2040,7 @@ void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
     writeReplayNodeData(data, reinterpret_cast<char*>(FenceData), data);
     cFenceNodeState* state = this;
     state->StateSize = sizeof(cFenceNodeState);
-    state->StateMarker = 0xDEADBF03;
+    state->StateMarker = kStateMarker_FenceNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cFenceNodeState));
 }
 #endif
@@ -2202,7 +2202,7 @@ void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
     writeReplayNodeData(data, reinterpret_cast<char*>(FlagData), data);
     cFlagNodeState* state = this;
     state->StateSize = sizeof(cFlagNodeState);
-    state->StateMarker = 0xDEADBF04;
+    state->StateMarker = kStateMarker_FlagNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cFlagNodeState));
 }
 #endif
@@ -2334,7 +2334,7 @@ void cCrackedNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cCrackedNodeState* state = this;
     state->StateSize = sizeof(cCrackedNodeState);
-    state->StateMarker = 0xDEADBEFF;
+    state->StateMarker = kStateMarker_CrackedNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCrackedNodeState));
 }
 #endif
@@ -2506,7 +2506,7 @@ void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cCrowdBoxNodeState* state = this;
     state->StateSize = sizeof(cCrowdBoxNodeState);
-    state->StateMarker = 0xDEADBF00;
+    state->StateMarker = kStateMarker_CrowdBoxNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCrowdBoxNodeState));
 }
 #endif
@@ -2637,7 +2637,7 @@ void cUVScrollTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
     cUVScrollNode::writeToReplayFrame(data);
     cUVScrollTexFlipNodeState* state = this;
     state->StateSize = sizeof(cUVScrollTexFlipNodeState);
-    state->StateMarker = 0xDEADBF23;
+    state->StateMarker = kStateMarker_UVScrollTexFlipNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollTexFlipNodeState));
 }
 #endif
@@ -2860,7 +2860,7 @@ void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cMeshAnimNodeState* state = this;
     state->StateSize = sizeof(cMeshAnimNodeState);
-    state->StateMarker = 0xDEADBF10;
+    state->StateMarker = kStateMarker_MeshAnimNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cMeshAnimNodeState));
 }
 #endif
@@ -2947,7 +2947,7 @@ void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* data)
     cControllerNode::writeToReplayFrame(data);
     cTrickTriggerNodeState* state = this;
     state->StateSize = sizeof(cTrickTriggerNodeState);
-    state->StateMarker = 0xDEADBF20;
+    state->StateMarker = kStateMarker_TrickTriggerNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cTrickTriggerNodeState));
 }
 #endif
@@ -3274,7 +3274,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     cBxTypeObjNode::writeToReplayFrame(data);
     cCollideEmitterNodeState* state = this;
     state->StateSize = sizeof(cCollideEmitterNodeState);
-    state->StateMarker = 0xDEADBF28;
+    state->StateMarker = kStateMarker_CollideEmitterNode;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
     writeReplayInstance(data, Instance, data);
     writeReplayEmitterData(data, reinterpret_cast<char*>(ParticleData), data);

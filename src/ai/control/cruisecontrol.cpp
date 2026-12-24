@@ -188,7 +188,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", writeToReplayFrame__14cCruiseControlP14c
 void cCruiseControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cCruiseControlState& state = *this;
-    state.StateMarker = 0xDEADBF07;
+    state.StateMarker = kStateMarker_CruiseControl;
     state.StateSize = sizeof(cCruiseControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cCruiseControlState));
 }
@@ -311,7 +311,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", writeToReplayFrame__12cBumpControlP14cBx
 void cBumpControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cBumpControlState& state = *this;
-    state.StateMarker = 0xDEADBF06;
+    state.StateMarker = kStateMarker_BumpControl;
     state.StateSize = sizeof(cBumpControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cBumpControlState));
 }
@@ -525,7 +525,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", writeToReplayFrame__18cLandNormalControl
 void cLandNormalControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cLandNormalControlState& state = *this;
-    state.StateMarker = 0xDEADBF0C;
+    state.StateMarker = kStateMarker_LandNormalControl;
     state.StateSize = sizeof(cLandNormalControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cLandNormalControlState));
 }
@@ -688,7 +688,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", writeToReplayFrame__15cPrewindControlP14
 void cPrewindControl::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cPrewindControlState& state = *this;
-    state.StateMarker = 0xDEADBF12;
+    state.StateMarker = kStateMarker_PrewindControl;
     state.StateSize = sizeof(cPrewindControlState);
     frame->write(reinterpret_cast<const char*>(&state), sizeof(cPrewindControlState));
 }
