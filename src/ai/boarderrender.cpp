@@ -1360,46 +1360,15 @@ INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$update__21cAIUnknown3E0Part8020P8cBoa
 
 INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
 
-INCLUDE_ASM("ai/boarderrender", getLightDirection__15cBoarderHandleri);
-#ifdef SKIP_ASM
-tBoarderRenderVector* cBoarderHandler::getLightDirection(int index)
-{
-    return &Unknown440[index];
-}
-#endif
+INCLUDE_ASM("ai/boarderrender", getLightDirection__14cBoarderRenderi);
 
-INCLUDE_ASM("ai/boarderrender", getLightColour__15cBoarderHandleri);
-#ifdef SKIP_ASM
-tBoarderRenderVector* cBoarderHandler::getLightColour(int index)
-{
-    return &Unknown410[index];
-}
-#endif
+INCLUDE_ASM("ai/boarderrender", getLightColour__14cBoarderRenderi);
 
-INCLUDE_ASM("ai/boarderrender", getAmbient__15cBoarderHandler);
-#ifdef SKIP_ASM
-tBoarderRenderVector* cBoarderHandler::getAmbient()
-{
-    return &Unknown400;
-}
-#endif
+INCLUDE_ASM("ai/boarderrender", getAmbient__14cBoarderRender);
 
-INCLUDE_ASM("ai/boarderrender", getTotalLight__15cBoarderHandler);
-#ifdef SKIP_ASM
-tBoarderRenderVector* cBoarderHandler::getTotalLight()
-{
-    return &Unknown470;
-}
-#endif
+INCLUDE_ASM("ai/boarderrender", getTotalLight__14cBoarderRender);
 
-INCLUDE_ASM("ai/boarderrender", clearStreamers__15cBoarderHandler);
-#ifdef SKIP_ASM
-void cBoarderHandler::clearStreamers()
-{
-    Unknown020.clear();
-    Unknown200.clear();
-}
-#endif
+INCLUDE_ASM("ai/boarderrender", clearStreamers__14cBoarderRender);
 
 INCLUDE_RODATA("ai/boarderrender", _vt$14cBoarderRender$8cBoarder);
 

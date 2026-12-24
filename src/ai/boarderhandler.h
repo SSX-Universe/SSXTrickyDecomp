@@ -246,6 +246,21 @@ public:
     // Descriptive name: the four points of the board's streamer.
     void getBoardPoints(tBoarderRenderMatrix* out);
 
+    // Descriptive name: clears both streamers.
+    void clearStreamers()
+    {
+        Unknown020.clear();
+        Unknown200.clear();
+    }
+    // Descriptive name: the sum of the lights at the rider.
+    tBoarderRenderVector* getTotalLight() { return &Unknown470; }
+    // Descriptive name: the ambient colour at the rider.
+    tBoarderRenderVector* getAmbient() { return &Unknown400; }
+    // Descriptive name: the colour of one of the rider's lights.
+    tBoarderRenderVector* getLightColour(int index) { return &Unknown410[index]; }
+    // Descriptive name: the direction of one of the rider's lights.
+    tBoarderRenderVector* getLightDirection(int index) { return &Unknown440[index]; }
+
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int Unknown004;
     /* 0x008 */ cPlayerShadow* Unknown008; // the shadow (0x180 bytes)
@@ -631,16 +646,6 @@ public:
     void addTrail(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     // Descriptive name: hands a landing to the rider's sprays.
     void addLanding(float speed);
-    // Descriptive name: the direction of one of the rider's lights.
-    tBoarderRenderVector* getLightDirection(int index);
-    // Descriptive name: the colour of one of the rider's lights.
-    tBoarderRenderVector* getLightColour(int index);
-    // Descriptive name: the ambient colour at the rider.
-    tBoarderRenderVector* getAmbient();
-    // Descriptive name: the sum of the lights at the rider.
-    tBoarderRenderVector* getTotalLight();
-    // Descriptive name: clears both streamers.
-    void clearStreamers();
 };
 
 void func_00106DC0(cBoarder* rider); // empty
