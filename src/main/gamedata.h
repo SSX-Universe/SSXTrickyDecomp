@@ -24,9 +24,9 @@ enum tBoardKind {
     kBoard_Alpine = 2,
 };
 
-// The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX 3's words
-// (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and 14.
-// kStatAttributes makes the four stats the player sees of them.
+// The indices of tRosterEntry::Stats. Acceleration, Braking, Collision, Edging, Landing, Speed, Spin and Trick are SSX
+// 3's words (cBEStatInterface's getters, which the same functions call); the others are descriptive. Nothing uses 1 and
+// 14. kStatAttributes makes the four stats the player sees of them.
 enum tRiderAbility {
     kAbility_Acceleration = 0, // the pull to a surface's own speed, and less friction
     kAbility_AirAdjust = 2, // how fast the rider shifts in the air
@@ -674,7 +674,8 @@ public:
     void addRaceTime(int rider, int course, int time);
     // Descriptive name: keeps a score of a rider on a course if it is the best.
     void addShowoffScore(int rider, int course, int score);
-    void func_00163AA8();
+    // Descriptive name: only calls setupRoster. No caller found.
+    void setupRosterOnly();
     // Descriptive name: returns the address of a slot's id.
     char* getSlotIdPointer(int index);
     // Descriptive name: sets which player is in a slot.

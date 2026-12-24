@@ -1571,7 +1571,7 @@ INCLUDE_ASM("main/courseresolve_common", getMaterials__21cCourseResolve_Common);
 
 INCLUDE_ASM("main/courseresolve_common", getNumLights__21cCourseResolve_Common);
 
-INCLUDE_ASM("main/courseresolve_common", func_00255458__21cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", getLightCount__21cCourseResolve_Common);
 
 INCLUDE_ASM("main/courseresolve_common", getLights__21cCourseResolve_Common);
 

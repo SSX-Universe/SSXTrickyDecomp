@@ -40,7 +40,7 @@
 #include "main/application.h"
 #endif
 
-void func_0017C1D0(void* text);
+void onTextLoaded(void* text);
 
 INCLUDE_RODATA("main/application", D_00385978);
 
@@ -307,12 +307,12 @@ void cApplication::AlsoInitLocale_(int language)
         FILE_loadat("data/lang/american.loc", TextTable, TextTableSize);
         break;
     }
-    func_0017C1D0(TextTable);
+    onTextLoaded(TextTable);
     gGameData.Options.Settings.Language = language;
 }
 #endif
 
-void func_0017C1D0(void*)
+void onTextLoaded(void*)
 {
 }
 

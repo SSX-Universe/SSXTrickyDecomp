@@ -200,8 +200,8 @@ public:
 };
 
 class cCourseResolve_PS2;
-// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Gives a status: 4 without a file, 6 for
-// more than 4000 models.
+// Descriptive name: resolves the DMA data of all the models, after the file is resolved. Gives a status: 4 without a
+// file, 6 for more than 4000 models.
 int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file);
 // Descriptive name: the same for some models (prints "RESOLVING MODELS DMA").
 int ResolveModelsDMA(cCourseResolve_PS2* resolve, int count, tModelRecord* models);
@@ -215,7 +215,8 @@ int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags);
 int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags);
 // The debug output of the resolver: compiled out in retail, the call keeps its arguments in the frame.
 void ResolveDebugPrint(const char* format, ...);
-void func_00256100(const char* format, ...);
+// Descriptive name: does nothing, like ResolveDebugPrint. No caller found.
+void ResolveDebugPrint2(const char* format, ...);
 
 // Descriptive name: Returns the particle model with the index, 0 if there is none.
 tPS2ParticleModel* getParticleModel(cCourseRefMan* man, int index);

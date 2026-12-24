@@ -415,7 +415,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `main/courseresolve_common` | `getNumMaterials__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `getMaterials__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `func_00255448__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255458__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getLightCount__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `getLights__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `getNumParticleInstances__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `getParticleInstances__16cAIUnknownRefMan` | 0xc |

@@ -340,9 +340,9 @@ int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context,
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00256100__FPCce);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveDebugPrint2__FPCce);
 #ifdef SKIP_ASM
-void func_00256100(const char* format, ...)
+void ResolveDebugPrint2(const char* format, ...)
 {
 }
 #endif

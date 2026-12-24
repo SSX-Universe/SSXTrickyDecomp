@@ -1399,7 +1399,7 @@ int cBoarderAnim::play(int id, int offset, int start)
     int layer = gRiderSequenceInfo[id].SequencerID;
     tSkelSequenceList* list = &Layers[layer];
     CurrentAnimID[layer] = startSequence(list->newSequence(), list, id, offset, start);
-    gpBXAudio->func_00235778(getCurrentAnimCategory(layer));
+    gpBXAudio->OnAnimStarted(getCurrentAnimCategory(layer));
     return CurrentAnimID[layer];
 }
 #endif
