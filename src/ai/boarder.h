@@ -1,39 +1,32 @@
 // Descriptive file name (the real one isn't known).
-// Included by ai/ai.h, after the types that the rider's members need. The rider's type info and inline functions are in ai/boarder
-// in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
+// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
 // and those with a class derived from cBoarder have copies of its functions.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
 
-#include "object/objunknown346488.h"
+#include "ai/boardermodel.h"
+#include "ai/boarderanim.h"
+#include "ai/boarderstate.h"
+#include "ai/riderscore.h"
+#include "intersect/worldboarder.h"
+#include "path/pathsys.h"
+#include "object/broadphasebox.h"
+#include "ai/boardercache.h"
 
-// A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
-// 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
-// 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader); the members of
-// both are listed here as the rider's own for now.
-class cBoarderCache {
-public:
-    virtual ~cBoarderCache() {}
-    virtual void func_00122FF0() {}
-    virtual void func_00122FE8() {}
-    virtual void func_00122FE0() {}
-    virtual void func_00122FD8() {}
-    virtual int func_00122FD0() { return 0; }
-    virtual int func_00122FC8() { return 0; }
-};
-
-// Descriptive name: a row of a matrix by value. Retail has the copy in line in functions 0x11A098 and 0x136C48.
-inline t4Vector getRow(const t4Matrix& matrix, int row)
-{
-    t4Vector v = matrix.Rows[row];
-    return v;
-}
+class cBoarderHandler;
+class cBxCamera;
+union tComputerInput;
+struct tAIUnknownWipeOut;
 
 // A matrix of the rider at 0x5760, unnamed: his constructor runs one for each of its rows. Size 0x40.
 struct tAIUnknown5760 {
     /* 0x00 */ t4Vector Rows[4];
 };
 
+// A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
+// 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
+// 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader); the members of
+// both are listed here as the rider's own for now.
 class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
@@ -119,7 +112,8 @@ public:
     // Descriptive name: adds how far a hit's normal turned from the last one, and keeps it.
     void addNormalDivergence(const t4Vector& vector);
     // Descriptive name: flies a place and a velocity on for a time, as a rider in the air.
-    void predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine);
+    // The order of the parameters comes from the order in which retail loads the registers in cAirPredictor.
+    void predictFlight(float time, t4Vector& position, t4Vector& velocity, int fine);
     void moveFromCollision(const t4Vector& offset);
     // Descriptive name: finds the surface under the board, with its type and normal.
     bool updateGround(); // whether there is ground under the board
