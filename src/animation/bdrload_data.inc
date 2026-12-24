@@ -1,7 +1,4 @@
-// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
-// come before the functions' constants.
-// The names of the riders' model parts, by level of detail.
-// Descriptive name: The names of the riders' model parts, by model, level of detail and part.
+// Descriptive name: the parts of each body model, for each tModelLod.
 static const char* kRiderModelParts[13][4][3] = {
     {
         { "Body3000", 0, 0 }, { "Body1500", 0, 0 }, { "Body750", 0, 0 },
@@ -56,7 +53,7 @@ static const char* kRiderModelParts[13][4][3] = {
         { "BodyShdw750", "KaoriPackShdw750", 0 }
     }
 };
-// Descriptive name: The names of the parts of each head model, for each level of detail.
+// Descriptive name: the parts of each head model, for each tModelLod.
 static const char* kHeadModelParts[13][4][5] = {
     {
         { "Goggles3000", "EddieHair3000", "Head3000", "Face3000", "Eyes3000" },
@@ -119,8 +116,8 @@ static const char* kHeadModelParts[13][4][5] = {
         { 0, 0, "HeadShdw750", 0, 0 }
     }
 };
-// Descriptive name: The names of the riders' head parts, one table for the shadow.
-static const char* kRiderHeadParts[2][2][3] = {
+// Descriptive name: the board models, the second table for the shadow: by the stance (normal, goofy) and the tBoardKind.
+static const char* kBoardModelParts[2][2][3] = {
     {
         { "Bx", "Fr", "Al" },
         { "BxGoofy", "FrGoofy", "AlGoofy" }
@@ -144,9 +141,8 @@ const char* kHeadModelFilenames[14] = {
     "|data/char/psymon_head.mpf", "|data/char/seeiah_head.mpf", "|data/char/brodi_head.mpf",
     "|data/char/marisol_head.mpf", "|data/char/zz_mmm_head.mpf", 0,
 };
-// The files of the board and character models.
-// Descriptive name: The two files of each board model (86 entries).
-tHeadTextureFiles kSuitTextureFilenames[86] = {
+// Descriptive name: the two texture files of each suit.
+tTextureFilePair kSuitTextureFilenames[86] = {
     { "|data/char/eddie1_suit.ssh", "|data/char/eddie1_boot.ssh" },
     { "|data/char/eddie2_suit.ssh", "|data/char/eddie2_boot.ssh" },
     { "|data/char/eddie3_suit.ssh", "|data/char/eddie3_boot.ssh" },
@@ -231,8 +227,8 @@ tHeadTextureFiles kSuitTextureFilenames[86] = {
     { "|data/char/mmm1_suit.ssh", "|data/char/mmm1_boot.ssh" },
     { "|data/char/mallora_suit.ssh", "|data/char/elise1_boot.ssh" }
 };
-// Descriptive name: The two files of each head's textures, head and helmet.
-tHeadTextureFiles kHeadTextureFilenames[13] = {
+// Descriptive name: the two texture files of each head, the second for the helmet.
+tTextureFilePair kHeadTextureFilenames[13] = {
     { "|data/char/eddie_head.ssh", "|data/char/eddie_helm.ssh" },
     { "|data/char/kaori_head.ssh", "|data/char/kaori_helm.ssh" },
     { "|data/char/luther_head.ssh", "|data/char/luther_helm.ssh" },
