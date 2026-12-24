@@ -185,7 +185,6 @@ _Unknown/tu_002D65F0
 _Unknown/tu_001FF6F0
 sound/sndplayopts
 sound/monitor
-_Unknown/tu_0019C788
 _Unknown/tu_00203E98
 bx/blockman
 intersect/treedef

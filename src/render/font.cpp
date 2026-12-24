@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "filesys.h"
 #include "render/font.h"
 #include "_Unknown/tu_0017CC48.h"
 #include "bx/appman.h"
@@ -23,6 +24,62 @@ void narrowTextPart(char* out, const unsigned short* text, int count); // the sa
 extern int gTextCursorVisible; // whether the cursor shows
 // Descriptive name: Counts down the frames to the text cursor's next change.
 extern int gTextCursorTimer; // counts down to the cursor's next change
+#endif
+
+INCLUDE_ASM("render/font", __5cFonti);
+#ifdef SKIP_ASM
+cFont::cFont(int memFlags)
+{
+    MemFlags = memFlags;
+    TextureID = -1;
+    Glyphs = 0;
+    ScaleY = ScaleX = 1.0f;
+    Unknown20 = 0;
+    Unknown24 = 0;
+}
+#endif
+
+INCLUDE_ASM("render/font", __5cFontPCci);
+#ifdef SKIP_ASM
+cFont::cFont(const char* fileName, int memFlags)
+{
+    Glyphs = 0;
+    Unknown20 = 0;
+    Unknown24 = 0;
+    TextureID = -1;
+    ScaleY = ScaleX = 1.0f;
+    loadFont(fileName, 0);
+}
+#endif
+
+INCLUDE_ASM("render/font", _$_5cFont);
+#ifdef SKIP_ASM
+cFont::~cFont()
+{
+    purge();
+}
+#endif
+
+INCLUDE_ASM("render/font", loadFont__5cFontPCci);
+#ifdef SKIP_ASM
+void cFont::loadFont(const char* fileName, int memFlags)
+{
+    MemFlags = memFlags;
+    char* data = static_cast<char*>(REAL__loadfileadr_(fileName, memFlags ? 0 : 0x10));
+    linkFont(data, 0, 0);
+    delete[] data;
+    ScaleY = ScaleX = 1.0f;
+}
+#endif
+
+INCLUDE_ASM("render/font", purge__5cFont);
+#ifdef SKIP_ASM
+void cFont::purge()
+{
+    delete[] Glyphs;
+    Glyphs = 0;
+    NumGlyphs = 0;
+}
 #endif
 
 INCLUDE_RODATA("render/font", D_0038C9D8);
@@ -639,7 +696,7 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
 }
 #endif
 
-INCLUDE_ASM("render/font", _GLOBAL_$I$linkFont__5cFontPCcii);
+INCLUDE_ASM("render/font", _GLOBAL_$I$__5cFonti);
 
 INCLUDE_ASM("render/font", func_0019E720__FPv);
 
