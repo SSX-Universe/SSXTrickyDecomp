@@ -9,7 +9,6 @@
 class cStartScreenSingle : public cStartScreen {
 public:
     cStartScreenSingle() { Unknown3CA4 = 0; }
-    virtual ~cStartScreenSingle();
     virtual void func_00182068();
     virtual void unknownSlot5();
     virtual int unknownSlot6();

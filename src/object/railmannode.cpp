@@ -3599,7 +3599,7 @@ INCLUDE_ASM("object/railmannode", func_00149EE8__FPvP6t4vect);
 #ifdef SKIP_ASM
 void func_00149EE8(void* box, t4vect* bounds)
 {
-    func_001507E8(box, bounds, bounds + 1);
+    static_cast<cBroadPhaseBox*>(box)->setBounds(bounds, bounds + 1);
 }
 #endif
 

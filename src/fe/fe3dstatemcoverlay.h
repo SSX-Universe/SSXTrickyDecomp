@@ -22,9 +22,9 @@ public:
     virtual int getInput();
     virtual void func_001D3AE0();
     virtual void func_001D3AD0();
-    // Descriptive name: Draws the screen that lists the memory card slots.
-    virtual void drawDeviceSelect();
-    virtual void func_001D3A88();
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 13; }
+    int func_00293220() { return Unknown480; }
     virtual int callbackReadUpdate(int remaining);
     virtual int callbackReadEnd();
     virtual void func_001D3A58();
@@ -69,9 +69,9 @@ public:
     void func_00292D80();
     // Descriptive name: Called with the other state when this one becomes the top of the stack.
     virtual void onGainFocus(cFE3DState* other);
-    int func_00293220();
-    // Descriptive name: Returns the number of the kind of screen.
-    virtual int getStateType();
+    virtual void func_001D3A88() {}
+    // Descriptive name: Draws the screen that lists the memory card slots.
+    virtual void drawDeviceSelect() {}
 
     /* 0x480 */ int Unknown480;
     /* 0x484 */ int Unknown484;

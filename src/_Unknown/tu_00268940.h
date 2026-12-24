@@ -3,9 +3,6 @@
 
 #include "fe/fe3dstate.h"
 
-// The out-of-line copies of the dialog's inline functions are in the .cpp, after its static initialiser.
-#pragma interface
-
 // A dialog box (RTTI name; the type information at 0x268DE8 gives the widget group as its base). Size 0x170.
 // Its inline functions stand in the reverse of retail's order (0x00268CF8 on), which is how GCC writes them.
 class cFE3DDialog : public cFE3DWGroup {

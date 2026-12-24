@@ -37,7 +37,6 @@ void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind);
 int IsNarratorPlaying(cBXAudio* audio);
 
 int bxStringHash(char* name);
-t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector); // the product
 
 float angleDifference(float angle, float centre);
 float hermite(float from, float to, float fromSlope, float toSlope, float amount);
@@ -979,28 +978,6 @@ int stageAreaToWorld(int which, t4Vector* position, float* angle)
 }
 #endif
 
-#ifdef SKIP_ASM
-// Inverts a matrix whose first three rows are a rotation: the rotation's transpose, and the offset through it (SSX 3's
-// t4Matrix::transposeInverse, a PSP name).
-static inline void transposeInverse(t4Matrix& matrix)
-{
-    float swap = matrix.Rows[0].Vector.Y;
-    matrix.Rows[0].Vector.Y = matrix.Rows[1].Vector.X;
-    matrix.Rows[1].Vector.X = swap;
-    swap = matrix.Rows[0].Vector.Z;
-    matrix.Rows[0].Vector.Z = matrix.Rows[2].Vector.X;
-    matrix.Rows[2].Vector.X = swap;
-    swap = matrix.Rows[1].Vector.Z;
-    matrix.Rows[1].Vector.Z = matrix.Rows[2].Vector.Y;
-    matrix.Rows[2].Vector.Y = swap;
-    t4Vector origin = -1.0f * matrix.getOffset();
-    origin.Vector.W = 0.0f;
-    origin = func_00178078(matrix, origin);
-    origin.Vector.W = 1.0f;
-    matrix.Rows[3] = origin;
-}
-#endif
-
 INCLUDE_ASM("_Unknown/tu_00175450", worldToStageArea__FiP8t4VectorPf);
 #ifdef SKIP_ASM
 // The other way round: takes a position from the course's frame to the model's.
@@ -1012,7 +989,7 @@ int worldToStageArea(int which, t4Vector* position, float* angle)
         const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
         if (matrix) {
             t4Matrix inverse = *matrix;
-            transposeInverse(inverse);
+            inverse.transposeInverse();
             *position = inverse * *position;
             t4Vector direction = *matrix * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
             position->Vector.W = 0.0f;
@@ -1093,7 +1070,7 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00178010);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00178038);
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00178078__FRC8t4MatrixRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00175450", __ml__FRC8t4MatrixRC8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_001780B8);
 

@@ -17,7 +17,6 @@ int func_002FD398(const char* a, const char* b, int length); // like strncmp
 inline void* operator new(unsigned int, void* where) { return where; }
 void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
-t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector);
 t4Vector operator*(float scale, const t4Vector& vector);
 
 // The matrix of a position and three angles (radians).
@@ -417,26 +416,6 @@ void resetBoards(cAIUnknown79C* model)
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00207198__13cAIUnknown79CP8t4Matrixf);
 #ifdef SKIP_ASM
-// Descriptive name: swaps the rotation's rows and columns and turns the position back through it, which undoes a matrix
-// without scale.
-static inline void invertRigid(t4Matrix& matrix)
-{
-    float swap = matrix.Rows[0].Vector.Y;
-    matrix.Rows[0].Vector.Y = matrix.Rows[1].Vector.X;
-    matrix.Rows[1].Vector.X = swap;
-    swap = matrix.Rows[0].Vector.Z;
-    matrix.Rows[0].Vector.Z = matrix.Rows[2].Vector.X;
-    matrix.Rows[2].Vector.X = swap;
-    swap = matrix.Rows[1].Vector.Z;
-    matrix.Rows[1].Vector.Z = matrix.Rows[2].Vector.Y;
-    matrix.Rows[2].Vector.Y = swap;
-    t4Vector position = -1.0f * matrix.getOffset();
-    position.Vector.W = 0.0f;
-    position = func_00178078(matrix, position);
-    position.Vector.W = 1.0f;
-    matrix.setOffset(position);
-}
-
 // Descriptive names: what func_00207198 sets in a skeleton and in a part. They take the array's elements by reference;
 // retail's order of the addresses shows it, and it differs from that of getSkeleton and &array[i].
 static inline void setChild(cAIUnknown7C0& skeleton, int id)
@@ -522,13 +501,13 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
         if (model->Unknown4C == 0) {
             model->Unknown4C = 1;
             for (int j = 0; j < 50; j++) {
-                invertRigid(model->Unknown4C70[j]);
+                model->Unknown4C70[j].transposeInverse();
                 t4Matrix scale = t4Matrix::Identity;
                 scale = scale.scale(t4Vector(value, value, value, 1.0f));
                 model->Unknown4C70[j] = model->Unknown4C70[j] * scale;
             }
         } else {
-            invertRigid(model->Unknown4C70[19]);
+            model->Unknown4C70[19].transposeInverse();
             t4Matrix scale = t4Matrix::Identity;
             scale = scale.scale(t4Vector(value, value, value, 1.0f));
             model->Unknown4C70[19] = model->Unknown4C70[19] * scale;

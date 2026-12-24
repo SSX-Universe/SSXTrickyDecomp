@@ -287,8 +287,33 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
+    // Inverts a matrix whose first three rows are a rotation: the rotation's transpose, and the offset through it (PSP name:
+    // `void t4mat::transposeInverse()`, in the debug build's type information).
+    inline void transposeInverse();
+
     static const t4Matrix Identity; // PSP name
 };
+
+inline t4Vector operator*(const t4Matrix& m, const t4Vector& v);
+// Defined before the operator it uses, so that GCC keeps a real call to that one, as retail has in all three units that use
+// this (the first copy of the operator is 0x178078).
+inline void t4Matrix::transposeInverse()
+{
+    float swap = Rows[0].Vector.Y;
+    Rows[0].Vector.Y = Rows[1].Vector.X;
+    Rows[1].Vector.X = swap;
+    swap = Rows[0].Vector.Z;
+    Rows[0].Vector.Z = Rows[2].Vector.X;
+    Rows[2].Vector.X = swap;
+    swap = Rows[1].Vector.Z;
+    Rows[1].Vector.Z = Rows[2].Vector.Y;
+    Rows[2].Vector.Y = swap;
+    t4Vector position = -1.0f * getOffset();
+    position.Vector.W = 0.0f;
+    position = *this * position;
+    position.Vector.W = 1.0f;
+    setOffset(position);
+}
 
 // A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w. SSX 3's loads the vector before the
 // matrix; all of Tricky's load it after.

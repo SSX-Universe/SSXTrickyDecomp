@@ -8,14 +8,12 @@
 #include "bx/appman.h"
 #include "fe/fe3dsound.h"
 
-// Out-of-line copies of the inline members are in fe/fe3dscene (#pragma implementation in the .cpp).
-#pragma interface
-
 // The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
 // cList). The application object keeps the module at 0x734. SSX 3 has no 3D front end, so the member and
 // virtual names are placeholders; the class names, bases and slot counts come from the RTTI.
 
 class cFE3DState;
+class tFE3DUnknown74;
 // The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.
 class cFE3DScene : public cList {
 public:
@@ -29,41 +27,6 @@ public:
     // Descriptive name: Updates the scene's things.
     void update(); // updates them
 };
-
-// A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
-// (-1 when unset) and an int at 0x3C that the screens fill in.
-class tFE3DUnknown74 {
-public:
-    tFE3DUnknown74(int index)
-        : Unknown00(0),
-          Unknown34(0),
-          Unknown38(1),
-          Unknown3C(1),
-          Index(index),
-          Unknown48(0),
-          Unknown4C(0)
-    {
-        func_00265BB8();
-    }
-    ~tFE3DUnknown74();
-    void func_00265BB8();
-    void func_0026D1C0(int value);
-    void func_0026D1C8();
-    void func_0026D348();
-
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
-    /* 0x34 */ char Unknown34;
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
-    /* 0x40 */ int Index;
-    /* 0x44 */ char Unknown44;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-};
-// Descriptive name: Whether the pad is connected.
-int isPadConnected(tFE3DUnknown74* record);
-int CheatMatchHelper(const int* buttons, const int* code);
 
 // Two bytes of the module's table at 0x7C.
 struct tFE3DSceneEntry {
@@ -92,7 +55,7 @@ struct tFE3DUnknown70 {
         Unknown00 = 3;
         Unknown01 = -1;
     }
-    ~tFE3DUnknown70();
+    ~tFE3DUnknown70() {}
     // Descriptive name: Fires the closing event of the entry that openEntry opened.
     void closeEntry();
     void func_00262960(char value);
@@ -156,12 +119,13 @@ public:
 
 class cFE3D : public cGameModule {
 public:
-    cFE3D();
+    cFE3D() {}
     cFE3D(int flag);
     virtual ~cFE3D();
     virtual void Init();
     virtual int unknownSlot2();
-    virtual int unknownSlot3();
+    // Descriptive name: Returns the number of players in the front end.
+    char getNumPlayers() { return Unknown04; }
     virtual void func_00182068();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
@@ -179,31 +143,27 @@ public:
     int findCharacterPlace(char value);
     cFE3DState* func_00265970(cFE3DState* caller);
     cFE3DState* func_00265A58(cFE3DState* caller);
-    void func_00265BE8();
-    int func_00265BF0();
-    void func_00265BF8(int value);
-    char func_00265C00(int index);
-    // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
-    // "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens).
-    cFE3DCharacter* getCharacter(int player) { return Unknown20[(Unknown7C + player)->Unknown1 % 12]; }
-    // Inlined in cFE3DStateCharacterSelect::onSelect; the copy at 0x00265C10 comes from the .cpp.
+    // Descriptive name: Returns the pad that gave the last input, counted from 1.
+    char getActivePad() { return Unknown05; }
+    // Descriptive name: Stores the pad that gave the last input, counted from 1.
+    void setActivePad(char value) { Unknown05 = value; }
+    void func_00265C78() { Unknown06 = 1; }
+    char func_00265C70() { return Unknown06; }
+    virtual int unknownSlot3() { return Unknown08; }
+    void func_00265C58(const t4Vector& value) { Unknown60 = value; }
+    t4Vector* func_00265C50() { return &Unknown60; }
+    // Descriptive name: Whether two pads are connected.
+    bool hasTwoPads() { return getNumPads() >= 2; }
+    void func_00265C20() {}
     void func_00265C10(int index, char value)
     {
         tFE3DSceneEntry& entry = Unknown7C[index];
         entry.Unknown0 = value;
     }
-    t4Vector* func_00265C50();
-    void func_00265C58(const t4Vector& value);
-    char func_00265C70();
-    void func_00265C78();
-    // Descriptive name: Stores the pad that gave the last input, counted from 1.
-    void setActivePad(char value);
-    // Descriptive name: Returns the pad that gave the last input, counted from 1.
-    char getActivePad();
-    // Descriptive name: Returns the number of players in the front end.
-    char getNumPlayers();
-    // Descriptive name: Whether two pads are connected.
-    bool hasTwoPads();
+    char func_00265C00(int index) { return (index + Unknown7C)->Unknown0; }
+    void func_00265BF8(int value) { UnknownF0 = value; }
+    int func_00265BF0() { return UnknownF0; }
+    void func_00265BE8() { UnknownF4 = 0; }
 
     /* 0x04 */ char Unknown04;
     /* 0x05 */ char Unknown05;
@@ -231,10 +191,12 @@ public:
     /* 0x124 */ cVideoStreamMan* Unknown124;
 };
 
-// The title screens inline this test; retail also has an out-of-line copy in fe/fe3dscene.
-inline bool cFE3D::hasTwoPads()
+// Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
+// "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens). Not a
+// member: fe/fe3dscene has a copy of every inline member of cFE3D and none of this.
+inline cFE3DCharacter* getChosenCharacter(cFE3D* scene, int player)
 {
-    return getNumPads() >= 2;
+    return scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
 }
 
 #endif /* FE_FE3DSCENE_H */

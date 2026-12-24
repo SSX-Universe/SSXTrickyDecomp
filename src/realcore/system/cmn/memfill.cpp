@@ -2,7 +2,7 @@
 
 #ifdef SKIP_ASM
 #include "memfill.h"
-#include "realmem.h"
+#include "realmemlib.h"
 #include "string.h"
 
 extern int mb_default;         // the default memory flags

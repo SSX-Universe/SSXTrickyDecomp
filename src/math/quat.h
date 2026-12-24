@@ -108,6 +108,16 @@ inline tquat& identity(tquat& q)
     return q;
 }
 
+// Defined after the function that uses it, so that GCC keeps a real call there, as retail has.
+inline tquat& tquat::set(float w, float x, float y, float z)
+{
+    W = w;
+    X = x;
+    Y = y;
+    Z = z;
+    return *this;
+}
+
 // Descriptive name: multiplyQuats in line.
 inline tquat multiply(const tquat& a, const tquat& b)
 {

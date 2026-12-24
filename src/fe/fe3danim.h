@@ -1,8 +1,6 @@
 #ifndef FE_FE3DANIM_H
 #define FE_FE3DANIM_H
 
-#pragma interface
-
 #include "bx/bxobjnode.h"
 #include "ui/uidef.h"
 #include "math/vector.h"
@@ -14,172 +12,9 @@ struct tInstanceRecord;
 // The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
 // the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
 // Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
-// out-of-line copies in the unit (`#pragma implementation` in its .cpp), in declaration order.
+// out-of-line copies in the unit; GCC writes the classes and their inline functions in the reverse of the order here.
 
 // An animation that drives another thing. Size 0xB0. The time (0xA0) steps by the rate (0xA8) in slot 12; the
-// rate is the reciprocal of the length (0xA4) in frames.
-class cFE3DAnim : public cFE3DThing {
-public:
-    cFE3DAnim()
-        : Unknown0A0(0.0f),
-          Unknown0A4(0.0f),
-          Unknown0A8(0.0f),
-          Unknown0AC(0)
-    {
-    }
-    virtual ~cFE3DAnim() {}
-    virtual void update();
-
-    // Descriptive name: Works out the progress per frame from the duration.
-    void updateStep();
-    // Descriptive name: Stores the thing that the animation moves.
-    void setTarget(cFE3DThing* value) { Unknown0AC = value; }
-    // Descriptive name: Stores how far the animation is.
-    void setProgress(float value) { Unknown0A0 = value; }
-    // Descriptive name: Returns how far the animation is.
-    float getProgress() { return Unknown0A0; }
-    // Descriptive name: Stores the animation's duration.
-    void setDuration(float value) { Unknown0A4 = value; }
-
-    /* 0xA0 */ float Unknown0A0;
-    /* 0xA4 */ float Unknown0A4;
-    /* 0xA8 */ float Unknown0A8;
-    /* 0xAC */ cFE3DThing* Unknown0AC; // the thing the animation moves; the animation itself when 0
-};
-
-// Moves its target between two positions. Size 0xD0.
-class cFE3DAnimTranslate : public cFE3DAnim {
-public:
-    cFE3DAnimTranslate() {}
-    virtual ~cFE3DAnimTranslate() {}
-    virtual void render(int value);
-
-    // Descriptive name: Stores the positions that the animation moves between.
-    void setRange(const t4Vector& from, const t4Vector& to)
-    {
-        Unknown0B0 = from;
-        Unknown0C0 = to;
-    }
-
-    /* 0xB0 */ t4Vector Unknown0B0;
-    /* 0xC0 */ t4Vector Unknown0C0;
-};
-
-// Turns its target between two rotations. Size 0xD0.
-class cFE3DAnimRotate : public cFE3DAnim {
-public:
-    cFE3DAnimRotate() {}
-    virtual ~cFE3DAnimRotate() {}
-    virtual void render(int value);
-    virtual void update();
-
-    // Descriptive name: Stores the rotations that the animation moves between.
-    void setRange(const t3Vector& from, const t3Vector& to)
-    {
-        Unknown0B0 = from;
-        Unknown0BC = to;
-    }
-
-    /* 0xB0 */ t3Vector Unknown0B0;
-    /* 0xBC */ t3Vector Unknown0BC;
-};
-
-// An entry of the table of camera scripts (0x00347208). Size 0x14.
-struct tFE3DCameraScriptEntry {
-    /* 0x00 */ char* Name;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ char Unknown10;
-};
-
-// Base of the cameras: the field of view and the near and far planes. Size 0xB0 (29 slots; slot 28 is new).
-class cFE3DCamera : public cFE3DThing {
-public:
-    cFE3DCamera();
-    virtual ~cFE3DCamera() { destroyListNode(); }
-    virtual void render(int value);
-    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
-    virtual int isFinished() { return 1; }
-
-    // Descriptive name: Collects the course's patch groups in view and draws them.
-    void drawWorld(const cAIUnknownView* view);
-    // Descriptive name: Sets the distance of the far plane.
-    void setFarPlane(float value) { Unknown0A8 = value; }
-    // Descriptive name: Returns the distance of the far plane.
-    float getFarPlane() { return Unknown0A8; }
-    // Descriptive name: Sets the distance of the near plane.
-    void setNearPlane(float value) { Unknown0A4 = value; }
-    // Descriptive name: Returns the distance of the near plane.
-    float getNearPlane() { return Unknown0A4; }
-    // Descriptive name: Sets the field of view.
-    void setFieldOfView(float value) { Unknown0A0 = value; }
-    // Descriptive name: Returns the field of view.
-    float getFieldOfView() { return Unknown0A0; }
-
-    /* 0xA0 */ float Unknown0A0; // field of view (a quarter of pi at first)
-    /* 0xA4 */ float Unknown0A4; // near plane (20.0)
-    /* 0xA8 */ float Unknown0A8; // far plane (20000.0)
-};
-
-// A camera that plays a script. Size 0xC0.
-class cFE3DCameraScripted : public cFE3DCamera {
-public:
-    cFE3DCameraScripted();
-    virtual ~cFE3DCameraScripted() { destroyListNode(); }
-    virtual void destroyListNode();
-    virtual void render(int value);
-    virtual void update();
-    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
-    virtual int isFinished() { return Unknown0B8; }
-
-    // Descriptive name: Makes the camera script run 100 times faster, so it ends at once.
-    void rushScript();
-    // Descriptive name: Starts the camera script with the index, unless it is the current one.
-    void startScript(int index);
-    // Descriptive name: Returns the index of the current camera script.
-    int getScript() { return Unknown0B4; }
-
-    /* 0xB0 */ cCameraNode* Unknown0B0;
-    /* 0xB4 */ int Unknown0B4;
-    /* 0xB8 */ int Unknown0B8;
-};
-
-// A camera that holds a scripted camera (at 0xC0) and forwards to the one it is using. Size 0x190.
-class cFE3DCameraCombined : public cFE3DCamera {
-public:
-    cFE3DCameraCombined();
-    virtual ~cFE3DCameraCombined() { destroyListNode(); }
-    virtual void render(int value);
-    virtual void update();
-    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
-    virtual int isFinished();
-
-    void func_0026B4E8(char index);
-    void func_0026B760(char index);
-    void func_0026B8A8(char index);
-    void func_0026B9F0(char index);
-    void func_0026BB38(int flag);
-    void func_0026BCB8(int flag);
-    int func_0026BE38(int value);
-    void func_0026C090(char index);
-    void func_0026C1A8(char index);
-    void func_0026C2C0(char index); // doesn't read it, but its caller passes one
-    // Descriptive name: Switches to the scripted camera and starts a camera script.
-    void startScript(int index);
-    char func_0026C428() { return Unknown185; }
-    // Descriptive name: Makes the scripted camera's script end at once.
-    void rushScript() { Scripted.rushScript(); }
-    // Descriptive name: Whether the scripted camera is the current one.
-    int isScripted() { return Current == &Scripted; }
-
-    /* 0xB0 */ cFE3DCamera* Current;
-    /* 0xC0 */ cFE3DCameraScripted Scripted;
-    /* 0x180 */ int Unknown180;
-    /* 0x184 */ char Unknown184;
-    /* 0x185 */ char Unknown185;
-};
-
 // A thing that draws a model. Size 0xB0.
 class cFE3DGeometry : public cFE3DThing {
 public:
@@ -208,6 +43,169 @@ public:
     void closeMovie();
 
     /* 0xB0 */ int Unknown0B0;
+};
+
+// rate is the reciprocal of the length (0xA4) in frames.
+class cFE3DAnim : public cFE3DThing {
+public:
+    cFE3DAnim()
+        : Unknown0A0(0.0f),
+          Unknown0A4(0.0f),
+          Unknown0A8(0.0f),
+          Unknown0AC(0)
+    {
+    }
+    virtual ~cFE3DAnim() {}
+    virtual void update();
+
+    // Descriptive name: Works out the progress per frame from the duration.
+    void updateStep();
+    // Descriptive name: Stores the animation's duration.
+    void setDuration(float value) { Unknown0A4 = value; }
+    // Descriptive name: Returns how far the animation is.
+    float getProgress() { return Unknown0A0; }
+    // Descriptive name: Stores how far the animation is.
+    void setProgress(float value) { Unknown0A0 = value; }
+    // Descriptive name: Stores the thing that the animation moves.
+    void setTarget(cFE3DThing* value) { Unknown0AC = value; }
+
+    /* 0xA0 */ float Unknown0A0;
+    /* 0xA4 */ float Unknown0A4;
+    /* 0xA8 */ float Unknown0A8;
+    /* 0xAC */ cFE3DThing* Unknown0AC; // the thing the animation moves; the animation itself when 0
+};
+
+// Turns its target between two rotations. Size 0xD0.
+class cFE3DAnimRotate : public cFE3DAnim {
+public:
+    cFE3DAnimRotate() {}
+    virtual ~cFE3DAnimRotate() {}
+    virtual void render(int value);
+    virtual void update();
+
+    // Descriptive name: Stores the rotations that the animation moves between.
+    void setRange(const t3Vector& from, const t3Vector& to)
+    {
+        Unknown0B0 = from;
+        Unknown0BC = to;
+    }
+
+    /* 0xB0 */ t3Vector Unknown0B0;
+    /* 0xBC */ t3Vector Unknown0BC;
+};
+
+// Moves its target between two positions. Size 0xD0.
+class cFE3DAnimTranslate : public cFE3DAnim {
+public:
+    cFE3DAnimTranslate() {}
+    virtual ~cFE3DAnimTranslate() {}
+    virtual void render(int value);
+
+    // Descriptive name: Stores the positions that the animation moves between.
+    void setRange(const t4Vector& from, const t4Vector& to)
+    {
+        Unknown0B0 = from;
+        Unknown0C0 = to;
+    }
+
+    /* 0xB0 */ t4Vector Unknown0B0;
+    /* 0xC0 */ t4Vector Unknown0C0;
+};
+
+// An entry of the table of camera scripts (0x00347208). Size 0x14.
+struct tFE3DCameraScriptEntry {
+    /* 0x00 */ char* Name;
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ char Unknown10;
+};
+
+// Base of the cameras: the field of view and the near and far planes. Size 0xB0 (29 slots; slot 28 is new).
+class cFE3DCamera : public cFE3DThing {
+public:
+    cFE3DCamera();
+    virtual ~cFE3DCamera() { destroyListNode(); }
+    virtual void render(int value);
+    // Descriptive name: Returns the field of view.
+    float getFieldOfView() { return Unknown0A0; }
+
+    // Descriptive name: Collects the course's patch groups in view and draws them.
+    void drawWorld(const cAIUnknownView* view);
+    // Descriptive name: Sets the field of view.
+    void setFieldOfView(float value) { Unknown0A0 = value; }
+    // Descriptive name: Returns the distance of the near plane.
+    float getNearPlane() { return Unknown0A4; }
+    // Descriptive name: Sets the distance of the near plane.
+    void setNearPlane(float value) { Unknown0A4 = value; }
+    // Descriptive name: Returns the distance of the far plane.
+    float getFarPlane() { return Unknown0A8; }
+    // Descriptive name: Sets the distance of the far plane.
+    void setFarPlane(float value) { Unknown0A8 = value; }
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return 1; }
+
+    /* 0xA0 */ float Unknown0A0; // field of view (a quarter of pi at first)
+    /* 0xA4 */ float Unknown0A4; // near plane (20.0)
+    /* 0xA8 */ float Unknown0A8; // far plane (20000.0)
+};
+
+// A camera that plays a script. Size 0xC0.
+class cFE3DCameraScripted : public cFE3DCamera {
+public:
+    cFE3DCameraScripted();
+    virtual ~cFE3DCameraScripted() { destroyListNode(); }
+    virtual void destroyListNode();
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Returns the index of the current camera script.
+    int getScript() { return Unknown0B4; }
+
+    // Descriptive name: Makes the camera script run 100 times faster, so it ends at once.
+    void rushScript();
+    // Descriptive name: Starts the camera script with the index, unless it is the current one.
+    void startScript(int index);
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return Unknown0B8; }
+
+    /* 0xB0 */ cCameraNode* Unknown0B0;
+    /* 0xB4 */ int Unknown0B4;
+    /* 0xB8 */ int Unknown0B8;
+};
+
+// A camera that holds a scripted camera (at 0xC0) and forwards to the one it is using. Size 0x190.
+class cFE3DCameraCombined : public cFE3DCamera {
+public:
+    cFE3DCameraCombined();
+    virtual ~cFE3DCameraCombined() { destroyListNode(); }
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished();
+
+    void func_0026B4E8(char index);
+    void func_0026B760(char index);
+    void func_0026B8A8(char index);
+    void func_0026B9F0(char index);
+    void func_0026BB38(int flag);
+    void func_0026BCB8(int flag);
+    int func_0026BE38(int value);
+    void func_0026C090(char index);
+    void func_0026C1A8(char index);
+    void func_0026C2C0(char index); // doesn't read it, but its caller passes one
+    // Descriptive name: Switches to the scripted camera and starts a camera script.
+    void startScript(int index);
+    // Descriptive name: Whether the scripted camera is the current one.
+    int isScripted() { return Current == &Scripted; }
+    // Descriptive name: Makes the scripted camera's script end at once.
+    void rushScript() { Scripted.rushScript(); }
+    char func_0026C428() { return Unknown185; }
+
+    /* 0xB0 */ cFE3DCamera* Current;
+    /* 0xC0 */ cFE3DCameraScripted Scripted;
+    /* 0x180 */ int Unknown180;
+    /* 0x184 */ char Unknown184;
+    /* 0x185 */ char Unknown185;
 };
 
 #endif /* FE_FE3DANIM_H */

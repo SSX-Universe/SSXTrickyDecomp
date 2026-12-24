@@ -3,9 +3,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "fe3dstatebase.h"
-#endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
@@ -209,7 +206,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
         title->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         title->Unknown118 = 1.0f;
         title->setUnicodeStringByID(titleId);
-        title->setPosition(t4Vector(20.0f, 20.0f, 0.0f, 1.0f));
+        title->setPosition(20.0f, 20.0f, 0.0f, 1.0f);
         title->Unknown70 = 5;
         group->addToEnd(title);
         t4Vector size;
@@ -218,7 +215,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
         icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
         icon->Unknown110 = 0x21;
         icon->Unknown114 = 4;
-        icon->setPosition(t4Vector(0.0f, bottom, 0.0f, 1.0f));
+        icon->setPosition(0.0f, bottom, 0.0f, 1.0f);
         icon->setSize(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
         icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
         icon->Unknown70 = 2;
@@ -226,7 +223,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
         icon->Unknown110 = 0x20;
         icon->Unknown114 = 4;
-        icon->setPosition(t4Vector(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f));
+        icon->setPosition(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f);
         icon->setSize(getOverlay(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
         icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
         icon->Unknown70 = 2;
@@ -234,25 +231,25 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     }
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
     icon->Unknown110 = 0xD;
-    icon->setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
     icon->Unknown110 = 0xE;
-    icon->setPosition(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
     icon->Unknown110 = 5;
-    icon->setPosition(t4Vector(0.0f, sideHeight, 0.0f, 1.0f));
+    icon->setPosition(0.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
     icon->Unknown110 = 6;
-    icon->setPosition(t4Vector(320.0f, sideHeight, 0.0f, 1.0f));
+    icon->setPosition(320.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
@@ -262,24 +259,24 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
     icon->Unknown110 = 0xB;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(0.0f, cornerHeight, 0.0f, 1.0f));
+    icon->setPosition(0.0f, cornerHeight, 0.0f, 1.0f);
     icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
     icon->Unknown110 = 0xC;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
-    icon->setPosition(t4Vector(320.0f, cornerHeight, 0.0f, 1.0f));
+    icon->setPosition(320.0f, cornerHeight, 0.0f, 1.0f);
     icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
     icon->Unknown110 = 7;
-    icon->setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
     icon->Unknown110 = 8;
-    icon->setPosition(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
@@ -292,7 +289,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     Unknown4C = new ("f3hlptxt", 0) cFE3DWText(this, Unknown44, cAppMan::TheAppMan->Unknown60);
     Unknown4C->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     static_cast<cFE3DWText*>(Unknown4C)->setShadow(1);
-    Unknown4C->setPosition(t4Vector(20.0f, 37.0f, 0.0f, 1.0f));
+    Unknown4C->setPosition(20.0f, 37.0f, 0.0f, 1.0f);
     Unknown4C->Unknown70 = 3;
     Unknown4C->setSize(480.0f, 40.0f, 0.0f, 0.0f);
     setText(Unknown4C, D_003AE5C8);
@@ -331,7 +328,7 @@ void cFE3DState::func_00274000(cFE3DWidget* parent)
     list->unknownSlot44();
     Unknown3C->Unknown144 = 1;
     Unknown3C->Unknown158 = 0;
-    Unknown3C->setPosition(t4Vector(320.0f, 63.0f, 0.0f, 1.0f));
+    Unknown3C->setPosition(320.0f, 63.0f, 0.0f, 1.0f);
     Unknown3C->Unknown70 = 1;
 }
 #endif
@@ -348,7 +345,7 @@ void cFE3DState::func_00274108(cFE3DWidget* parent)
     list->Unknown15C = 4.0f;
     list->Unknown13C = 0;
     list->Unknown154 = 0;
-    list->setPosition(t4Vector(320.0f, 93.0f, 0.0f, 1.0f));
+    list->setPosition(320.0f, 93.0f, 0.0f, 1.0f);
     Unknown3C->Unknown70 = 1;
 }
 #endif
@@ -391,8 +388,8 @@ void cFE3DState::func_002742E8()
                       + (Unknown3C->Unknown170.Vector.Y - size.Vector.Y) * 0.5f + 2.0f;
             t4Vector left(138.0f, y, 0.0f, 0.0f);
             t4Vector right(485.0f, y, 0.0f, 0.0f);
-            placeThing(Unknown3C->Unknown148, left);
-            placeThing(Unknown3C->Unknown14C, right);
+            Unknown3C->Unknown148->setPosition(left);
+            Unknown3C->Unknown14C->setPosition(right);
         }
         if (Unknown3C->isVertical()) {
             t4Vector from(1.0f, 1.0f, 1.0f, 1.0f);
@@ -414,20 +411,20 @@ void cFE3DState::func_002742E8()
     if (Unknown38) {
         t4Vector size;
         Unknown38->unknownSlot37(&size);
-        getMenuPanel()->setPosition(t4Vector(0.0f, -size.Vector.Y, 0.0f, 1.0f));
+        getMenuPanel()->setPosition(0.0f, -size.Vector.Y, 0.0f, 1.0f);
     }
     if (Unknown40) {
         t4Vector min;
         t4Vector max;
         Unknown40->getExtent(&min, &max);
-        getTitlePanel()->setPosition(t4Vector(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f));
+        getTitlePanel()->setPosition(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f);
         Unknown40->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, 0);
         Unknown40->setActive(0);
     }
     if (Unknown44) {
         func_002755E8(getOverlay(7)->ScaleY + 40.0f + 35.0f);
-        t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
-        Unknown44->setPosition(min);
+        Unknown44->setPosition(0.0f, 480.0f, 0.0f, 1.0f);
+        t4Vector min;
         t4Vector max;
         Unknown44->getExtent(&min, &max);
         t4Vector position(0.0f, 480.0f - (max.Vector.Y - min.Vector.Y), 0.0f, 1.0f);
@@ -555,7 +552,7 @@ INCLUDE_ASM("fe/fe3dstate", skipTransition__10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DState::skipTransition()
 {
-    if (isUnknown10(2) || isUnknown10(5)) {
+    if (isOpen() || isDone()) {
         return;
     }
     if (Unknown10 == 0) {
@@ -574,7 +571,7 @@ INCLUDE_ASM("fe/fe3dstate", updateTransition__10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DState::updateTransition()
 {
-    if (isUnknown10(2) || isUnknown10(5)) {
+    if (isOpen() || isDone()) {
         return;
     }
     bool busy = false;
@@ -679,7 +676,7 @@ void cFE3DState::formatWidgets()
         second->unknownSlot37(&secondSize);
         first->unknownSlot37(&firstSize);
         second->setSize(firstSize.Vector.X + 20.0f, secondSize.Vector.Y, 0.0f, 0.0f);
-        third->setPosition(t4Vector(firstSize.Vector.X + 20.0f, third->Unknown80.Vector.Y, 0.0f, 1.0f));
+        third->setPosition(firstSize.Vector.X + 20.0f, third->Unknown80.Vector.Y, 0.0f, 1.0f);
     }
 }
 #endif
@@ -702,7 +699,7 @@ void cFE3DState::onUpdate()
             }
         }
     }
-    if (isUnknown10(2) && (scene->Unknown50 == 0 || scene->Unknown50->isFinished())) {
+    if (isOpen() && (scene->Unknown50 == 0 || scene->Unknown50->isFinished())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
             if (Unknown18 && isKeyA(scene->Unknown74[i])) {
@@ -726,7 +723,7 @@ void cFE3DState::onUpdate()
                 handled = Unknown30->onInput(scene->Unknown74[i]);
             }
         }
-    } else if (isUnknown10(5)) {
+    } else if (isDone()) {
         if (Unknown14) {
             scene->UnknownA8.push(Unknown14);
             Unknown14 = 0;
@@ -811,7 +808,7 @@ void cFE3DState::setTitle(int id)
         float height = getOverlay(0x21)->ScaleY;
         bar->setSize(width, height, 0.0f, 0.0f);
         cFE3DWidget* end = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(2));
-        end->setPosition(t4Vector(size.Vector.X + 20.0f, end->Unknown80.Vector.Y, 0.0f, 1.0f));
+        end->setPosition(size.Vector.X + 20.0f, end->Unknown80.Vector.Y, 0.0f, 1.0f);
     }
 }
 #endif
@@ -935,7 +932,7 @@ void cFE3DUnknown2759F0::destroyStates()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$addWidgetToFront__10cFE3DStateP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$D_003AE51C);
 
 INCLUDE_ASM("fe/fe3dstate", isEntry__13cFE3DTextIcon);
 

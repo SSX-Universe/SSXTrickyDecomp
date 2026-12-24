@@ -1,8 +1,6 @@
-#ifdef SKIP_ASM
-#pragma implementation "uidef.h"
-#endif
 #include "ui/uidef.h"
 #include "ui/uilistops.h"
+#include "ui/fe3dgroup.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
 #include "render/ps2graphicsman.h"
@@ -414,53 +412,14 @@ void* getOverlay(void* object, int index)
 INCLUDE_ASM("ui/uidef", _GLOBAL_$I$copyMatrix__FP8t4MatrixPC8t4Matrix);
 
 INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DGroup);
-#ifdef SKIP_ASM
-void cFE3DGroup::resetActivity()
-{
-    cListFE3DResetActivityOp op;
-    List.traverseFlat(&op);
-    cFE3DThing::resetActivity();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DGroup);
-#ifdef SKIP_ASM
-void cFE3DGroup::skipActivity()
-{
-    cListFE3DSkipActivityOp op;
-    List.traverseFlat(&op);
-    cFE3DThing::skipActivity();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DGroupRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot13(const t4Vector& value)
-{
-    cListFE3DOffsetOp op;
-    op.Offset = value;
-    List.traverseFlat(&op);
-    t4Vector offset = value;
-    offset.Vector.W = 0.0f;
-    Unknown80 += offset;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", first__10cFE3DGroup);
-#ifdef SKIP_ASM
-cListNode* cFE3DGroup::first()
-{
-    return List.first();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", _$_10cFE3DGroup);
-#ifdef SKIP_ASM
-cFE3DGroup::~cFE3DGroup()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __10cFE3DGroup);
 
@@ -517,124 +476,34 @@ INCLUDE_ASM("ui/uidef", func_002ACA10);
 #endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot27__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::unknownSlot27()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isNameEntry__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isNameEntry()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isColouredText__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isColouredText()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isText__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isText()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isProgressBar__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isProgressBar()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isEntry__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isEntry()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isGroup__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isGroup()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isTiledIcon__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isTiledIcon()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isIcon__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isIcon()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isMenu__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isMenu()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isList__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isList()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isDialog__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isDialog()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isWidget__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::isWidget()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot14__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::unknownSlot14()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setRotation__10cFE3DThingRC8t3Vector);
-#ifdef SKIP_ASM
-void cFE3DThing::setRotation(const t3Vector& value)
-{
-    Unknown90 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setRotation__10cFE3DThingfff);
 
@@ -643,24 +512,8 @@ INCLUDE_ASM("ui/uidef", getRotation__10cFE3DThingP8t3Vector);
 INCLUDE_ASM("ui/uidef", getRotationPtr__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DThingRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DThing::unknownSlot13(const t4Vector& value)
-{
-    t4Vector offset = value;
-    offset.Vector.W = 0.0f;
-    Unknown80 += offset;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setPosition__10cFE3DThingRC8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DThing::setPosition(const t4Vector& value)
-{
-    t4Vector offset(value - Unknown80);
-    offset.Vector.W = 1.0f;
-    unknownSlot13(offset);
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setPosition__10cFE3DThingffff);
 
@@ -669,20 +522,10 @@ INCLUDE_ASM("ui/uidef", getPosition__10cFE3DThingP8t4Vector);
 INCLUDE_ASM("ui/uidef", getPositionPtr__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", update__10cFE3DThing);
-#ifdef SKIP_ASM
-void cFE3DThing::update()
-{
-    updateActivity();
-}
-#endif
 
-void cFE3DThing::renderText()
-{
-}
+INCLUDE_ASM("ui/uidef", renderText__10cFE3DThing);
 
-void cFE3DThing::render(int value)
-{
-}
+INCLUDE_ASM("ui/uidef", render__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", func_002ACBF0__10cFE3DThing);
 
@@ -699,16 +542,8 @@ INCLUDE_ASM("ui/uidef", getColour__10cFE3DThing);
 INCLUDE_ASM("ui/uidef", setColour__10cFE3DThingffff);
 
 INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DThing::unknownSlot9(const tVec4F& value)
-{
-    Unknown60 = value;
-}
-#endif
 
-void cFE3DThing::updateActivity()
-{
-}
+INCLUDE_ASM("ui/uidef", updateActivity__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", setTweenDuration__10cFE3DThingi);
 
@@ -727,31 +562,14 @@ INCLUDE_ASM("ui/uidef", setTweenReversed__10cFE3DThingi);
 INCLUDE_ASM("ui/uidef", isTweenReversed__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", setVisible__10cFE3DThingb);
-#ifdef SKIP_ASM
-void cFE3DThing::setVisible(bool value)
-{
-    Unknown14 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setActive__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::setActive(int value)
-{
-    Unknown10 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", isVisible__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", isActive__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", _$_10cFE3DThing);
-#ifdef SKIP_ASM
-cFE3DThing::~cFE3DThing()
-{
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __10cFE3DThing);
 
@@ -760,77 +578,24 @@ INCLUDE_ASM("ui/uidef", __tf10cFE3DThing);
 INCLUDE_ASM("ui/uidef", func_002ACE58);
 
 INCLUDE_ASM("ui/uidef", _$_5cList);
-#ifdef SKIP_ASM
-cList::~cList()
-{
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __tf5cList);
 
 INCLUDE_ASM("ui/uidef", destroyListNode__9cListNode);
-#ifdef SKIP_ASM
-void cListNode::destroyListNode()
-{
-    removeFromList();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setNext__9cListNodeP9cListNode);
-#ifdef SKIP_ASM
-void cListNode::setNext(cListNode* pNext)
-{
-    Next = pNext;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setPrev__9cListNodeP9cListNode);
-#ifdef SKIP_ASM
-void cListNode::setPrev(cListNode* pPrev)
-{
-    Prev = pPrev;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", setID__9cListNodei);
-#ifdef SKIP_ASM
-void cListNode::setID(int id)
-{
-    ID = id;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", getTrickID__9cListNode);
-#ifdef SKIP_ASM
-int cListNode::getTrickID()
-{
-    return ID;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", next__9cListNode);
-#ifdef SKIP_ASM
-cListNode* cListNode::next()
-{
-    return Next;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", prev__9cListNode);
-#ifdef SKIP_ASM
-cListNode* cListNode::prev()
-{
-    return Prev;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", _$_9cListNode);
-#ifdef SKIP_ASM
-cListNode::~cListNode()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __9cListNode);
 

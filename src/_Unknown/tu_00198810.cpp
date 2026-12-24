@@ -386,7 +386,7 @@ void cAnimObjectNode::func_0013B760()
     Bounds->Min = Instance->getPosition() + t4Vector(-extent, -extent, -extent, 0.0f);
     Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
     Bounds->Box.setOwner(this);
-    func_001507E8(&Bounds->Box, &Bounds->Min, &Bounds->Max);
+    Bounds->Box.setBounds(&Bounds->Min, &Bounds->Max);
     cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Bounds->Box);
     Instance->m_iFlags &= ~0x60u;
 }

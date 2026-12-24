@@ -201,7 +201,7 @@ extern char snddrvvu0save[];            // where the sound thread saves VU0
 // Descriptive name: SSX 3 (descriptive): snddrvcmdbuffer at 0x00512B80.
 extern char snddrvcmdbuffer[];            // the packet buffer
 // Descriptive name: The effect settings used for every effect type but 1.
-extern SNDFXCONFIG snddrvdefaultfx;       // the settings of any effect type but 1
+extern unsigned char snddrvdefaultfx[24]; // the settings (a SNDFXCONFIG with four delays) of any effect type but 1
 // Descriptive name: SSX 3 (descriptive): sndreverbmemsize at 0x0044DD48.
 extern int sndreverbmemsize[10];           // the memory each reverb mode takes
 // Descriptive name: Counts the effect changes.
@@ -215,6 +215,7 @@ extern SNDDRVSOURCE sndspkrlayout5[4];   // four channels on two speakers
 extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
 // Descriptive name: SSX 3 (descriptive): snddrvlastdma at 0x0044E178.
 extern int snddrvlastdma;               // the last SIF transfer
+extern char* sndlibauthor;             // the library's author string (SSX 3's sndlibauthor)
 // Descriptive name: SSX 3 (descriptive): snddrvmutexparam at 0x0050ACE0.
 extern struct SemaParam snddrvmutexparam;  // the mutex's parameters
 

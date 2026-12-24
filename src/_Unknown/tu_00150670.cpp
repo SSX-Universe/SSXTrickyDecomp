@@ -59,7 +59,18 @@ void cBroadPhaseBox::removePair(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_001507E8__FPvP6t4vectT1);
+INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t4vectT1);
+#ifdef SKIP_ASM
+void cBroadPhaseBox::setBounds(const t4vect* min, const t4vect* max)
+{
+    Lower[0].Coord = &min->Vector.X;
+    Upper[0].Coord = &max->Vector.X;
+    Lower[1].Coord = &min->Vector.Y;
+    Upper[1].Coord = &max->Vector.Y;
+    Lower[2].Coord = &min->Vector.Z;
+    Upper[2].Coord = &max->Vector.Z;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t3vectT1);
 #ifdef SKIP_ASM

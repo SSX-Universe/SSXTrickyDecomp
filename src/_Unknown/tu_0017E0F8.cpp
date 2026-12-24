@@ -377,16 +377,6 @@ void cGame::restartCameras()
 #endif
 
 #ifdef SKIP_ASM
-// The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
-static inline t3vect operator!(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto, which divides by onto's
 // length). Written in place it changes the stack layout: 781 of the 808 instructions then differ.
 static inline t3Vector projectedOnto(const t3Vector& v, const t3Vector& onto)

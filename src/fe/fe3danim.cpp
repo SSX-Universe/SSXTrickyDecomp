@@ -1,9 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "math/eamath.h"
-#ifdef SKIP_ASM
-#pragma implementation "fe3danim.h"
-#endif
 #include "fe/fe3danim.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
@@ -1168,7 +1165,7 @@ void cFE3DCameraCombined::startScript(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$_$_9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$render__13cFE3DGeometryi);
 
 INCLUDE_ASM("fe/fe3danim", func_0026C428__19cFE3DCameraCombined);
 

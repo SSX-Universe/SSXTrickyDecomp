@@ -1098,7 +1098,7 @@ void SNDDRV_setupiopfx(int type)
         if (type == 1) {
             config = (SNDFXCONFIG*)bus->Unknown08;
         } else {
-            config = &snddrvdefaultfx;
+            config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
         }
         func_002DECAC(&SndDrvPs2.UnknownB1C[1], config,
                       (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
@@ -1167,7 +1167,7 @@ void SNDDRV_initfx(int flags, int type)
             if (type == 1) {
                 config = (SNDFXCONFIG*)bus->Unknown08;
             } else {
-                config = &snddrvdefaultfx;
+                config = reinterpret_cast<SNDFXCONFIG*>(snddrvdefaultfx);
             }
             func_002E4CA0(sndgs.sso.set.outputrate, config);
             sndmix.Unknown10 = func_002E0C10;
@@ -1964,6 +1964,33 @@ char snddrvvu0save[0x210] __attribute__((aligned(16))) = { 0 };
 char snddrvthreadstack[0x2000] __attribute__((aligned(16))) = { 0 };
 int snddrvthreadid = 0;
 char snddrvcmdbuffer[0x2C00] __attribute__((aligned(64))) = { 0 };
+unsigned char snddrvdefaultfx[24] = {
+    'F', 'X', 0x00, 0x00, 0x04, 0x00, 0x00, 0xFA,
+    0x00, 0x64, 0x40, 0x00,
+    0x00, 0x46, 0x40, 0x5F,
+    0x00, 0x31, 0x4C, 0x00,
+    0x00, 0x22, 0x4C, 0x5F,
+};
+int sndreverbmemsize[10] = { 16, 140992, 139072, 149568, 159712, 175584, 194240, 229440, 229440, 146432 };
+int snddrvfxchanges = 0;
+SNDDRVSOURCE D_00358BC8[6] = {
+    { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 },
+};
+SNDDRVSOURCE sndspkrlayout3[6] = {
+    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 0, 0 },
+};
+SNDDRVSOURCE D_00358BF8[6] = {
+    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 }, { 0, 0 },
+};
+SNDDRVSOURCE sndspkrlayout5[4] = {
+    { -8192, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 },
+};
+SNDDRVSOURCE D_00358C20[4] = {
+    { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
+};
+int snddrvlastdma = 0;
+extern char D_003B91A0[];
+char* sndlibauthor = D_003B91A0;
 
 INCLUDE_RODATA("snd/ps2/snddrv", D_003B91A0);
 
