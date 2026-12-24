@@ -21,10 +21,9 @@ INCLUDE_RODATA("fe/fe3dwlist", D_003B7F88);
 
 INCLUDE_ASM("fe/fe3dwlist", unknownSlot44__10cFE3DWList);
 #ifdef SKIP_ASM
-// Makes the two arrow icons.
 void cFE3DWList::unknownSlot44()
 {
-    ListKind = 2;
+    ListKind = kListStyle_Single;
     FlipInput = 0;
     Spacing = 15.0f;
     cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(State, this);
@@ -41,23 +40,21 @@ void cFE3DWList::unknownSlot44()
 
 INCLUDE_ASM("fe/fe3dwlist", moveToSelection__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
-// Descriptive name: whether Unknown150 is 1. In line: retail's code has the form of cFE3DMenu's method at 0x0026F790 (the
-// same test of its own member at 0x150) where that one is in line in func_0026E150.
-static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == 1; }
+// Descriptive name: whether the list runs down. Only an inline matches where the list tests this.
+static inline bool isColumn(const cFE3DWList& list) { return list.Orientation == kMenu_Vertical; }
 
-// Moves the list to a new selection.
 void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
     switch (ListKind) {
-    case 2: {
+    case kListStyle_Single: {
         t4Vector position = Position;
         t4Vector size;
         current->unknownSlot37(&size);
         if (Unknown170.Vector.X != 0) {
-            if (Orientation == 0) {
-                if (Alignment & 1) {
+            if (Orientation == kMenu_Horizontal) {
+                if (Alignment & kAlignRight) {
                     position.Vector.X += Unknown170.Vector.X - size.Vector.X;
-                } else if (!(Alignment & 3)) {
+                } else if (!(Alignment & (kAlignLeft | kAlignRight))) {
                     position.Vector.X += (Unknown170.Vector.X - size.Vector.X) * 0.5f;
                 }
             } else {
@@ -68,7 +65,7 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
             if (isColumn(*this)) {
                 if ((Alignment >> 3) & 1) {
                     position.Vector.Y += Unknown170.Vector.Y - size.Vector.Y;
-                } else if (!(Alignment & 0xC)) {
+                } else if (!(Alignment & (kAlignTop | kAlignBottom))) {
                     position.Vector.Y += (Unknown170.Vector.Y - size.Vector.Y) * 0.5f;
                 }
             } else {
@@ -80,14 +77,14 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
         current->unknownSlot13(offset);
         break;
     }
-    case 1:
+    case kListStyle_Plain:
         break;
-    case 3: {
+    case kListStyle_Cursor: {
         t4Vector offset = getCursorOffset();
         Unknown194->unknownSlot13(offset);
         break;
     }
-    case 4: {
+    case kListStyle_Scroll: {
         cListNode* first;
         cListNode* last;
         if ((direction == 1 && !FlipInput) || (direction == -1 && FlipInput)) {
@@ -120,7 +117,6 @@ void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, in
 
 INCLUDE_ASM("fe/fe3dwlist", getCursorOffset__10cFE3DWList);
 #ifdef SKIP_ASM
-// How far the widget at Unknown194 is from being centred on the selected entry.
 t4Vector cFE3DWList::getCursorOffset()
 {
     cFE3DWidget* widget = Selected;
@@ -157,9 +153,9 @@ void cFE3DWList::render(int value)
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     switch (ListKind) {
-    case 1:
+    case kListStyle_Plain:
         break;
-    case 2:
+    case kListStyle_Single:
         if (Selected) {
             Selected->render(value);
         }
@@ -172,7 +168,7 @@ void cFE3DWList::render(int value)
             }
         }
         break;
-    case 4: {
+    case kListStyle_Scroll: {
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             static_cast<cFE3DThing*>(node)->render(value);
@@ -212,7 +208,7 @@ void cFE3DWList::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    if (ListKind == 2) {
+    if (ListKind == kListStyle_Single) {
         if (Selected) {
             Selected->renderText();
         }
@@ -224,7 +220,7 @@ void cFE3DWList::renderText()
                 NextArrow->renderText();
             }
         }
-    } else if (ListKind == 4) {
+    } else if (ListKind == kListStyle_Scroll) {
         cListNode* node = FirstShown;
         for (int i = 0; i < NumShown; i++) {
             static_cast<cFE3DThing*>(node)->renderText();
@@ -277,11 +273,11 @@ void cFE3DWList::selectPrevious()
 
 INCLUDE_ASM("fe/fe3dwlist", format__10cFE3DWList);
 #ifdef SKIP_ASM
-// Lays the entries out; a type 4 list first turns so that its selection sits in the middle.
+// Lays the entries out. A scrolling list is turned for this, so that the selected entry gets to the middle.
 void cFE3DWList::format()
 {
     switch (ListKind) {
-    case 4: {
+    case kListStyle_Scroll: {
         if (NumShown <= 0) {
             NumShown = List.size();
         }
@@ -307,7 +303,7 @@ void cFE3DWList::format()
         placeArrows();
         break;
     }
-    case 2: {
+    case kListStyle_Single: {
         cFE3DWidget* widget = Selected;
         cFE3DMenu::format();
         if (widget) {
@@ -352,7 +348,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
     out->y() = 0;
     out->z() = 0;
     switch (ListKind) {
-    case 2: {
+    case kListStyle_Single: {
         cFE3DWidget* widget = Selected;
         t4Vector size(0, 0, 0, 0);
         if (!widget) {
@@ -373,12 +369,12 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         *out = size;
         break;
     }
-    case 1:
-    case 3:
+    case kListStyle_Plain:
+    case kListStyle_Cursor:
         cFE3DMenu::unknownSlot37(out);
         break;
-    case 4: {
-        if (Orientation == 0) {
+    case kListStyle_Scroll: {
+        if (Orientation == kMenu_Horizontal) {
             out->y() = Unknown170.Vector.Y;
         } else {
             out->x() = Unknown170.Vector.X;
@@ -389,7 +385,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
             if (widget->Visible) {
                 t4Vector size;
                 widget->unknownSlot37(&size);
-                if (Orientation == 0) {
+                if (Orientation == kMenu_Horizontal) {
                     if (Unknown170.Vector.X != 0) {
                         out->x() += Unknown170.Vector.X + Spacing;
                     } else {
@@ -417,7 +413,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                 break;
             }
         }
-        if (Orientation == 0) {
+        if (Orientation == kMenu_Horizontal) {
             out->x() -= Spacing;
         } else {
             out->y() -= Spacing;

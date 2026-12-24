@@ -32,19 +32,18 @@
 // Descriptive name: The colour an icon's tween starts from.
 static tARGB kIconTweenStart(1.0f, 0.8f, 0.1f, 0.1f);
 // Descriptive name: The colour an icon's tween ends at, white.
-static tARGB kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
+static tARGB kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f);
 #endif
 // Descriptive name: The height of a row of the front end's name entry.
 extern float kNameEntryRowHeight;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
-extern float kNameEntryLastCellScale; // the scale of its last cell's text
+extern float kNameEntryLastCellScale;
 
-// Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
-// The characters a name can hold, in the order the name entry cycles through them.
 #ifdef SKIP_ASM
-// Descriptive name: The characters a name can hold.
+// Descriptive name: The characters a name can hold; 'd' stands for deleting one and 'e' for the end.
 static const char kNameEntryCharacters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+enum { kNumNameEntryCharacters = sizeof(kNameEntryCharacters) - 1 };
 #endif
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B6780);
@@ -79,14 +78,13 @@ void cFE3DIcon::setIcon(float x, float y, int value)
 
 INCLUDE_ASM("fe/fe3dwidgets", showPulsing__9cFE3DIconiiff);
 #ifdef SKIP_ASM
-// Shows an icon at a size and starts its colour pulsing.
 void cFE3DIcon::showPulsing(int icon, int duration, float x, float y)
 {
     unknownSlot38(t4Vector(x, y, 0, 0));
     Texture = icon;
     unknownSlot9(kIconTweenEnd);
-    setTweenStart(5, reinterpret_cast<const t4Vector&>(kIconTweenStart));
-    setTween(5, reinterpret_cast<const t4Vector&>(kIconTweenEnd), duration, 0);
+    setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(kIconTweenStart));
+    setTween(kTween_Colour, reinterpret_cast<const t4Vector&>(kIconTweenEnd), duration, kTweenRepeat_Once);
     setActive(0);
     Unknown114 = 0;
 }
@@ -96,7 +94,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF18__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF18()
 {
-    showPulsing(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -104,7 +102,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF30__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF30()
 {
-    showPulsing(4, 0xF, 18.0f, 18.0f);
+    showPulsing(4, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -112,7 +110,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF48__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF48()
 {
-    showPulsing(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 15, 18.0f, 18.0f);
     Unknown114 = 0x11;
 }
 #endif
@@ -121,7 +119,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002ADF88__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::func_002ADF88()
 {
-    showPulsing(3, 0xF, 18.0f, 18.0f);
+    showPulsing(3, 15, 18.0f, 18.0f);
     Unknown114 = 0x10;
 }
 #endif
@@ -203,8 +201,7 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: moves a widget to a place, through its slot 13. Retail has it in line here and in cFE3DWEntry's slot 39;
-// cFE3DThing::setPosition does the same but is called.
+// Descriptive name: moves a widget to a place, together with all that belongs to it.
 inline void moveWidget(cFE3DWidget* widget, const t4Vector& place)
 {
     t4Vector offset = place - widget->Position;
@@ -215,7 +212,7 @@ inline void moveWidget(cFE3DWidget* widget, const t4Vector& place)
 
 INCLUDE_ASM("fe/fe3dwidgets", placeArrows__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// Shows the two arrow widgets at the ends of the bar, each only while the value can still move that way.
+// Puts the two arrows at the ends of the bar and shows each while the value can still go that way.
 void cFE3DProgressBar::placeArrows()
 {
     if (!DecreaseArrow && !IncreaseArrow) {
@@ -231,16 +228,16 @@ void cFE3DProgressBar::placeArrows()
             t4Vector size;
             DecreaseArrow->unknownSlot37(&size);
             t4Vector place = Position;
-            if (Direction == 1) {
+            if (Direction == kBar_Left) {
                 place.Vector.X += Size.Vector.X + 5.0f;
                 place.Vector.Y = y - size.Vector.Y * 0.5f;
-            } else if (Direction == 0) {
+            } else if (Direction == kBar_Right) {
                 place.Vector.X -= size.Vector.X + 5.0f;
                 place.Vector.Y = y - size.Vector.Y * 0.5f;
-            } else if (Direction == 2) {
+            } else if (Direction == kBar_Up) {
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y += Size.Vector.Y + 5.0f;
-            } else if (Direction == 3) {
+            } else if (Direction == kBar_Down) {
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y -= size.Vector.Y + 5.0f;
             }
@@ -255,16 +252,16 @@ void cFE3DProgressBar::placeArrows()
             t4Vector size;
             IncreaseArrow->unknownSlot37(&size);
             t4Vector place = Position;
-            if (Direction == 1) {
+            if (Direction == kBar_Left) {
                 place.Vector.X -= size.Vector.X + 5.0f;
                 place.Vector.Y = y - size.Vector.Y * 0.5f;
-            } else if (Direction == 0) {
+            } else if (Direction == kBar_Right) {
                 place.Vector.X += Size.Vector.X + 5.0f;
                 place.Vector.Y = y - size.Vector.Y * 0.5f;
-            } else if (Direction == 2) {
+            } else if (Direction == kBar_Up) {
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y -= size.Vector.Y + 5.0f;
-            } else if (Direction == 3) {
+            } else if (Direction == kBar_Down) {
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y += Size.Vector.Y + 5.0f;
             }
@@ -278,7 +275,7 @@ INCLUDE_ASM("fe/fe3dwidgets", increase__16cFE3DProgressBar);
 #ifdef SKIP_ASM
 float cFE3DProgressBar::increase()
 {
-    Value = Value + Step;
+    Value += Step;
     if (UpperLimit < Value && UpperLimit != -9999.0f) {
         Value = UpperLimit;
     } else if (Value > Maximum) {
@@ -293,7 +290,7 @@ INCLUDE_ASM("fe/fe3dwidgets", decrease__16cFE3DProgressBar);
 #ifdef SKIP_ASM
 float cFE3DProgressBar::decrease()
 {
-    Value = Value - Step;
+    Value -= Step;
     if (Value < LowerLimit && LowerLimit != -9999.0f) {
         Value = LowerLimit;
     } else if (Value < Minimum) {
@@ -306,8 +303,7 @@ float cFE3DProgressBar::decrease()
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// Draws the bar: the empty part, the end mark, the part up to UpperLimit when that is above the value, the filled part
-// in a colour between the two of the ends, and the arrows when the widget is active.
+// Draws the empty bar, its end, the part up to the upper limit if the value is below that, the filled part and the arrows.
 void cFE3DProgressBar::renderText()
 {
     if (!Visible) {
@@ -332,29 +328,29 @@ void cFE3DProgressBar::renderText()
     float width;
     float height;
     switch (Direction) {
-    case 0:
-    case 1:
+    case kBar_Right:
+    case kBar_Left:
         corner0 = corner2 = StartColour;
         corner1 = corner3 = colour;
         height = Size.Vector.Y;
         x = Position.Vector.X;
         y = Position.Vector.Y;
         width = value * Size.Vector.X / range;
-        if (Direction == 1) {
+        if (Direction == kBar_Left) {
             x += Size.Vector.X;
             flags = 1;
             width = -width;
         }
         break;
-    case 2:
-    case 3:
+    case kBar_Up:
+    case kBar_Down:
         corner2 = corner3 = StartColour;
         corner0 = corner1 = colour;
         width = Size.Vector.X;
         x = Position.Vector.X;
         y = Position.Vector.Y;
         height = value * Size.Vector.Y / range;
-        if (Direction == 2) {
+        if (Direction == kBar_Up) {
             y += Size.Vector.Y;
             flags = 2;
             height = -height;
@@ -367,16 +363,16 @@ void cFE3DProgressBar::renderText()
     drawPictureTiled(getOverlay(this, Unknown16C), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
-        if (Direction == 0) {
+        if (Direction == kBar_Right) {
             drawPictureSized(getOverlay(this, Unknown170), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
                           6.0f, Size.Vector.Y, 0);
-        } else if (Direction == 1) {
+        } else if (Direction == kBar_Left) {
             drawPictureSized(getOverlay(this, Unknown170), Position.Vector.X, Position.Vector.Y, 6.0f,
                           Size.Vector.Y, 8);
-        } else if (Direction == 2) {
+        } else if (Direction == kBar_Up) {
             drawPictureSized(getOverlay(this, Unknown170), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                           6.0f, 4);
-        } else if (Direction == 3) {
+        } else if (Direction == kBar_Down) {
             drawPictureSized(getOverlay(this, Unknown170), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
                           Size.Vector.X, 6.0f, 0);
         }
@@ -386,26 +382,26 @@ void cFE3DProgressBar::renderText()
         float part = (UpperLimit - Minimum) / range;
         gShapeRenderer.setColour(Unknown140);
         switch (Direction) {
-        case 0:
+        case kBar_Right:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, part * Size.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
-        case 1:
+        case kBar_Left:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, -part * Size.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
-        case 2:
+        case kBar_Up:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, width, -part * Size.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
-        case 3:
+        case kBar_Down:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, width, part * Size.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         }
         graphics->SetDrawLayer(saved + DrawLayer + 2);
     }
-    if (Direction == 0 || Direction == 1) {
+    if (Direction == kBar_Right || Direction == kBar_Left) {
         drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, corner0, corner1, corner2, corner3,
                       value / range * Unknown180, Unknown184);
     } else {
@@ -426,14 +422,16 @@ void cFE3DProgressBar::renderText()
 
 INCLUDE_ASM("fe/fe3dwidgets", onInput__16cFE3DProgressBarPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-// Moves the bar when the message is the direction it grows or shrinks in, and tells the widget at that end and the state.
+// Changes the value when a key along the bar is pressed, lights up the arrow at that end and tells the screen.
 int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
 {
     if (Static || !message->Unknown00) {
         return 0;
     }
-    if ((Direction == 0 && isRightKey(&message->Unknown00)) || (Direction == 1 && isLeftKey(&message->Unknown00)) ||
-        (Direction == 2 && isUpKey(&message->Unknown00)) || (Direction == 3 && isDownKey(&message->Unknown00))) {
+    if ((Direction == kBar_Right && isRightKey(&message->Unknown00))
+        || (Direction == kBar_Left && isLeftKey(&message->Unknown00))
+        || (Direction == kBar_Up && isUpKey(&message->Unknown00))
+        || (Direction == kBar_Down && isDownKey(&message->Unknown00))) {
         increase();
         if (IncreaseArrow) {
             IncreaseArrow->setActive(1);
@@ -443,8 +441,10 @@ int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
         }
         return 1;
     }
-    if ((Direction == 0 && isLeftKey(&message->Unknown00)) || (Direction == 1 && isRightKey(&message->Unknown00)) ||
-        (Direction == 2 && isDownKey(&message->Unknown00)) || (Direction == 3 && isUpKey(&message->Unknown00))) {
+    if ((Direction == kBar_Right && isLeftKey(&message->Unknown00))
+        || (Direction == kBar_Left && isRightKey(&message->Unknown00))
+        || (Direction == kBar_Up && isDownKey(&message->Unknown00))
+        || (Direction == kBar_Down && isUpKey(&message->Unknown00))) {
         decrease();
         if (DecreaseArrow) {
             DecreaseArrow->setActive(1);
@@ -650,18 +650,18 @@ void cFE3DWEntry::unknownSlot37(t4Vector* out)
         size.Vector.Y = EntryBox.Vector.Y;
     }
     if (EntryBox.Vector.X == 0) {
-        if ((EntryAlignment >> 1) & 1) {
+        if (isEntryAlignedLeft()) {
             out->x() = size.Vector.X;
-        } else if (!(EntryAlignment & 3)) {
+        } else if (isEntryCentredHorizontally()) {
             out->x() = size.Vector.X * 0.5f;
         }
     } else {
         out->x() = EntryBox.Vector.X;
     }
     if (EntryBox.Vector.Y == 0) {
-        if ((EntryAlignment >> 2) & 1) {
+        if (isEntryAlignedTop()) {
             out->y() = size.Vector.Y;
-        } else if (!(EntryAlignment & 0xC)) {
+        } else if (isEntryCentredVertically()) {
             out->y() = size.Vector.Y * 0.5f;
         }
     } else {
@@ -672,18 +672,18 @@ void cFE3DWEntry::unknownSlot37(t4Vector* out)
         t4Vector other;
         Widget->unknownSlot37(&other);
         if (WidgetBox.Vector.X == 0) {
-            if ((WidgetAlignment >> 1) & 1) {
+            if (isWidgetAlignedLeft()) {
                 out->x() += other.Vector.X;
-            } else if (!(WidgetAlignment & 3)) {
+            } else if (isWidgetCentredHorizontally()) {
                 out->x() += other.Vector.X * 0.5f;
             }
         } else {
             out->x() += WidgetBox.Vector.X;
         }
         if (WidgetBox.Vector.Y == 0) {
-            if ((WidgetAlignment >> 2) & 1) {
+            if (isWidgetAlignedTop()) {
                 out->y() = other.Vector.Y < out->y() ? out->y() : other.Vector.Y;
-            } else if (!(WidgetAlignment & 0xC)) {
+            } else if (isWidgetCentredVertically()) {
                 float half = other.Vector.Y * 0.5f;
                 out->y() = half < out->y() ? out->y() : half;
             }
@@ -704,16 +704,16 @@ void cFE3DWEntry::format()
     t4Vector target;
     Entry->format();
     Entry->unknownSlot37(&size);
-    if ((EntryAlignment >> 1) & 1) {
+    if (isEntryAlignedLeft()) {
         target.x() = position.Vector.X;
-    } else if (EntryAlignment & 1) {
+    } else if (isEntryAlignedRight()) {
         target.x() = position.Vector.X + EntryBox.Vector.X - size.Vector.X;
     } else {
         target.x() = position.Vector.X + (EntryBox.Vector.X - size.Vector.X) * 0.5f;
     }
-    if ((EntryAlignment >> 2) & 1) {
+    if (isEntryAlignedTop()) {
         target.y() = position.Vector.Y;
-    } else if ((EntryAlignment >> 3) & 1) {
+    } else if (isEntryAlignedBottom()) {
         target.y() = position.Vector.Y + EntryBox.Vector.Y - size.Vector.Y;
     } else {
         target.y() = position.Vector.Y + (EntryBox.Vector.Y - size.Vector.Y) * 0.5f;
@@ -723,9 +723,9 @@ void cFE3DWEntry::format()
     if (Widget) {
         Widget->format();
         if (EntryBox.Vector.X == 0) {
-            if ((EntryAlignment >> 1) & 1) {
+            if (isEntryAlignedLeft()) {
                 position.x() += size.Vector.X;
-            } else if ((EntryAlignment & 3) == 0) {
+            } else if (isEntryCentredHorizontally()) {
                 position.x() += size.Vector.X * 0.5f;
             }
         } else {
@@ -734,16 +734,16 @@ void cFE3DWEntry::format()
         position.x() += Spacing;
         t4Vector other;
         Widget->unknownSlot37(&other);
-        if ((WidgetAlignment >> 1) & 1) {
+        if (isWidgetAlignedLeft()) {
             target.x() = position.Vector.X;
-        } else if (WidgetAlignment & 1) {
+        } else if (isWidgetAlignedRight()) {
             target.x() = position.Vector.X + WidgetBox.Vector.X - other.Vector.X;
         } else {
             target.x() = position.Vector.X + (WidgetBox.Vector.X - other.Vector.X) * 0.5f;
         }
-        if ((WidgetAlignment >> 2) & 1) {
+        if (isWidgetAlignedTop()) {
             target.y() = position.Vector.Y;
-        } else if ((WidgetAlignment >> 3) & 1) {
+        } else if (isWidgetAlignedBottom()) {
             target.y() = position.Vector.Y + WidgetBox.Vector.Y - other.Vector.Y;
         } else {
             target.y() = position.Vector.Y + (WidgetBox.Vector.Y - other.Vector.Y) * 0.5f;
@@ -790,8 +790,8 @@ INCLUDE_ASM("fe/fe3dwidgets", addEntry__13cFE3DWListBoxP9cListNode);
 #ifdef SKIP_ASM
 void cFE3DWListBox::addEntry(cListNode* node)
 {
-    Unknown114.addToEnd(node);
-    Selected = static_cast<cFE3DWidget*>(Unknown114.first());
+    List.addToEnd(node);
+    Selected = static_cast<cFE3DWidget*>(List.first());
 }
 #endif
 
@@ -816,7 +816,7 @@ int cFE3DWListBox::onInput(const tFE3DUnknown74* message)
             Selected->setFocus(0);
             Selected = static_cast<cFE3DWidget*>(Selected->Prev);
             if (Selected->isSentinel()) {
-                Selected = static_cast<cFE3DWidget*>(Unknown114.last());
+                Selected = static_cast<cFE3DWidget*>(List.last());
             }
             Selected->setFocus(1);
             if (State) {
@@ -828,7 +828,7 @@ int cFE3DWListBox::onInput(const tFE3DUnknown74* message)
             Selected->setFocus(0);
             Selected = static_cast<cFE3DWidget*>(Selected->Next);
             if (Selected->isSentinel()) {
-                Selected = static_cast<cFE3DWidget*>(Unknown114.first());
+                Selected = static_cast<cFE3DWidget*>(List.first());
             }
             Selected->setFocus(1);
             if (State) {
@@ -845,7 +845,7 @@ INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__13cFE3DWListBox);
 #ifdef SKIP_ASM
 void cFE3DWListBox::destroyListNode()
 {
-    Unknown114.destroyList();
+    List.destroyList();
     Selected = 0;
     cFE3DWidget::destroyListNode();
 }
@@ -881,7 +881,7 @@ INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntry);
 cFE3DWNameEntry::cFE3DWNameEntry()
 {
     for (int i = 0; i < 3; i++) {
-        Unknown120[i] = -1;
+        Sounds[i] = -1;
     }
 }
 #endif
@@ -898,7 +898,7 @@ INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 #ifdef SKIP_ASM
 void cFE3DWNameEntry::selectChar(char value)
 {
-    for (int i = 0; i < 0x2A; i++) {
+    for (int i = 0; i < kNumNameEntryCharacters; i++) {
         if (kNameEntryCharacters[i] == value) {
             CurrentCell = i;
         }
@@ -912,7 +912,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__15cFE3DWNameEntryP8t4Vector);
 void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
 {
     int columns = NumColumns;
-    int rows = (columns + 41) / columns;
+    int rows = (columns + kNumNameEntryCharacters - 1) / columns;
     out->x() = columns * kNameEntryCellSize * TextScale - kNameEntryCellSize * 0.5f * TextScale;
     out->y() = rows * kNameEntryRowHeight * TextScale;
 }
@@ -922,9 +922,9 @@ INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
 void cFE3DWNameEntry::destroyListNode()
 {
-    if (Unknown11C) {
-        delete Unknown11C;
-        Unknown11C = 0;
+    if (Cursor) {
+        delete Cursor;
+        Cursor = 0;
     }
 }
 #endif
@@ -942,18 +942,18 @@ void cFE3DWNameEntry::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     t4Vector position = Position;
-    for (int i = 0; i < 42; i++) {
+    for (int i = 0; i < kNumNameEntryCharacters; i++) {
         float x = (i % NumColumns) * kNameEntryCellSize * TextScale + position.Vector.X;
         float y = (i / NumColumns) * kNameEntryRowHeight * TextScale + position.Vector.Y;
         char text[2];
         text[0] = kNameEntryCharacters[i];
         text[1] = 0;
         if (i == CurrentCell && Focused) {
-            if (Unknown11C) {
+            if (Cursor) {
                 cFont* font = cAppMan::TheAppMan->MenuFont;
                 float cursorY = y + font->MaxCharHeight * TextScale * 0.5f + 2.0f;
-                Unknown11C->setPosition(x + 1.0f, cursorY, 0.0f, 1.0f);
-                Unknown11C->renderText();
+                Cursor->setPosition(x + 1.0f, cursorY, 0.0f, 1.0f);
+                Cursor->renderText();
             }
             gShapeRenderer.setColour(FocusedColour);
         } else {
@@ -980,8 +980,7 @@ void cFE3DWNameEntry::renderText()
 
 INCLUDE_ASM("fe/fe3dwidgets", onInput__15cFE3DWNameEntryPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-// Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
-// sound number in Unknown120.
+// Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons.
 int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
 {
     if (message->Index != cAppMan::TheAppMan->FE3D->ActivePad - 1) {
@@ -994,15 +993,15 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
         if (NumColumns > 1) {
             if (CurrentCell % NumColumns == 0) {
                 CurrentCell += NumColumns - 1;
-                if (CurrentCell > 41) {
-                    CurrentCell = 41;
+                if (CurrentCell > kNumNameEntryCharacters - 1) {
+                    CurrentCell = kNumNameEntryCharacters - 1;
                 }
             } else {
                 CurrentCell--;
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return 1;
     }
@@ -1014,19 +1013,19 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
                 if (CurrentCell < 0) {
                     CurrentCell = 0;
                 }
-            } else if (CurrentCell == 41) {
+            } else if (CurrentCell == kNumNameEntryCharacters - 1) {
                 CurrentCell = CurrentCell - column;
             } else {
                 CurrentCell++;
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return 1;
     }
     if (isUpKey(&message->Unknown00)) {
-        int count = 42;
+        int count = kNumNameEntryCharacters;
         if ((count + NumColumns - 1) / NumColumns > 1) {
             if (CurrentCell / NumColumns == 0) {
                 int column = CurrentCell % NumColumns;
@@ -1042,38 +1041,38 @@ int cFE3DWNameEntry::onInput(const tFE3DUnknown74* message)
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return 1;
     }
     if (isDownKey(&message->Unknown00)) {
-        int rows = (NumColumns + 41) / NumColumns;
+        int rows = (NumColumns + kNumNameEntryCharacters - 1) / NumColumns;
         if (rows > 1) {
             if (CurrentCell / NumColumns < rows - 1) {
                 CurrentCell += NumColumns;
-                if (CurrentCell > 41) {
-                    CurrentCell = 41;
+                if (CurrentCell > kNumNameEntryCharacters - 1) {
+                    CurrentCell = kNumNameEntryCharacters - 1;
                 }
             } else {
                 CurrentCell %= NumColumns;
             }
         }
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[0]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[0]);
         }
         return 1;
     }
     if (isSelectKey(message)) {
         State->onSelect(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[1]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[1]);
         }
         return 1;
     }
     if (isBackKey(message)) {
         State->onBack(this);
         if (cAppMan::TheAppMan->FE3D) {
-            cAppMan::TheAppMan->FE3D->Sound->playSound(Unknown120[2]);
+            cAppMan::TheAppMan->FE3D->Sound->playSound(Sounds[2]);
         }
         return 1;
     }
@@ -1141,7 +1140,6 @@ void cFE3DWText::setUnicodeString(const unsigned short* text)
 
 INCLUDE_ASM("fe/fe3dwidgets", setTextByID__FP11cFE3DWidgeti);
 #ifdef SKIP_ASM
-// Sets a text widget's text from a string id.
 void setTextByID(cFE3DWidget* widget, int id)
 {
     cFE3DWText* text = static_cast<cFE3DWText*>(widget);
@@ -1154,7 +1152,6 @@ void setTextByID(cFE3DWidget* widget, int id)
 
 INCLUDE_ASM("fe/fe3dwidgets", setText__FP11cFE3DWidgetPCc);
 #ifdef SKIP_ASM
-// Sets a text widget's text from a string.
 void setText(cFE3DWidget* widget, const char* string)
 {
     cFE3DWText* text = static_cast<cFE3DWText*>(widget);
@@ -1220,7 +1217,7 @@ INCLUDE_ASM("fe/fe3dwidgets", format__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
 void cFE3DWSingleLineText::format()
 {
-    if (IsWideText != 0 && TextID >= 0) {
+    if (IsWideText && TextID >= 0) {
         setUnicodeStringByID(TextID);
     }
 }
@@ -1319,8 +1316,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeString__28cFE3DWBufferedSingleLineTextPC
 #ifdef SKIP_ASM
 void cFE3DWBufferedSingleLineText::setUnicodeString(const unsigned short* text)
 {
-    copyText(Unknown130, text);
-    cFE3DWSingleLineText::setUnicodeString(Unknown130);
+    copyText(Buffer, text);
+    cFE3DWSingleLineText::setUnicodeString(Buffer);
 }
 #endif
 
@@ -1328,7 +1325,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__28cFE3DWBufferedSingleLineTe
 #ifdef SKIP_ASM
 void cFE3DWBufferedSingleLineText::setUnicodeStringByID(int id)
 {
-    Unknown130[0] = 0;
+    Buffer[0] = 0;
     cFE3DWSingleLineText::setUnicodeStringByID(id);
 }
 #endif
@@ -1337,8 +1334,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setAsciiString__28cFE3DWBufferedSingleLineTextPCc)
 #ifdef SKIP_ASM
 void cFE3DWBufferedSingleLineText::setAsciiString(const char* text)
 {
-    libc__strcpy_newlib_(reinterpret_cast<char*>(Unknown130), text);
-    cFE3DWSingleLineText::setAsciiString(reinterpret_cast<char*>(Unknown130));
+    libc__strcpy_newlib_(reinterpret_cast<char*>(Buffer), text);
+    cFE3DWSingleLineText::setAsciiString(reinterpret_cast<char*>(Buffer));
 }
 #endif
 
@@ -1346,9 +1343,9 @@ INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DWColouredTextP10cFE3DStateP11cFE3DWidgetP
 #ifdef SKIP_ASM
 cFE3DWColouredText::cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DWSingleLineText(state, parent, font)
-    , Unknown130(1.0f, 0.953f, 0.729f, 0.106f)
+    , FirstWordColour(1.0f, 0.953f, 0.729f, 0.106f)
 {
-    Unknown140 = 0;
+    FirstWordLength = 0;
 }
 #endif
 
@@ -1359,7 +1356,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
+// Draws the first word in its own colour and the rest in the widget's.
 void cFE3DWColouredText::renderText()
 {
     if (!Visible) {
@@ -1369,12 +1366,12 @@ void cFE3DWColouredText::renderText()
     int saved = graphics->GetDrawLayer();
     float x = Position.Vector.X;
     graphics->SetDrawLayer(saved + DrawLayer);
-    if (Unknown140 > 0) {
-        gShapeRenderer.setColour(Unknown130);
+    if (FirstWordLength > 0) {
+        gShapeRenderer.setColour(FirstWordColour);
         if (IsWideText) {
             unsigned short buffer[256];
-            copyTextPart(buffer, static_cast<const unsigned short*>(Text), Unknown140);
-            buffer[Unknown140] = 0;
+            copyTextPart(buffer, static_cast<const unsigned short*>(Text), FirstWordLength);
+            buffer[FirstWordLength] = 0;
             if (Shadow) {
                 Font->textShadowed(TextScale, x, Position.Vector.Y, buffer);
             } else {
@@ -1383,8 +1380,8 @@ void cFE3DWColouredText::renderText()
             x += Font->textExtent(buffer, 0, TextScale);
         } else {
             char buffer[256];
-            strncpy(buffer, static_cast<const char*>(Text), Unknown140);
-            buffer[Unknown140] = 0;
+            strncpy(buffer, static_cast<const char*>(Text), FirstWordLength);
+            buffer[FirstWordLength] = 0;
             if (Shadow) {
                 Font->textShadowed(TextScale, x, Position.Vector.Y, buffer);
             } else {
@@ -1394,17 +1391,17 @@ void cFE3DWColouredText::renderText()
         }
         gShapeRenderer.setColour(Colour);
     } else {
-        gShapeRenderer.setColour(Unknown130);
+        gShapeRenderer.setColour(FirstWordColour);
     }
     if (IsWideText) {
-        const unsigned short* text = static_cast<const unsigned short*>(Text) + Unknown140 + 1;
+        const unsigned short* text = static_cast<const unsigned short*>(Text) + FirstWordLength + 1;
         if (Shadow) {
             Font->textShadowed(TextScale, x, Position.Vector.Y, text);
         } else {
             Font->text(x, Position.Vector.Y, text, TextScale);
         }
     } else {
-        const char* text = static_cast<const char*>(Text) + Unknown140 + 1;
+        const char* text = static_cast<const char*>(Text) + FirstWordLength + 1;
         if (Shadow) {
             Font->textShadowed(TextScale, x, Position.Vector.Y, text);
         } else {
@@ -1428,7 +1425,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__18cFE3DWColouredTextP8t4Vector);
 void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 {
     cFE3DWSingleLineText::unknownSlot37(out);
-    if (Unknown140 > 0) {
+    if (FirstWordLength > 0) {
         int width = Font->textExtent(" ", 0, TextScale);
         out->Vector.X -= width;
     }
@@ -1437,29 +1434,29 @@ void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 
 INCLUDE_ASM("fe/fe3dwidgets", findFirstSpace__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// Sets Unknown140 to the index of the first space in the text, or -1.
+// Stores how long the first word is, or -1 if there is no space.
 void cFE3DWColouredText::findFirstSpace()
 {
-    Unknown140 = -1;
+    FirstWordLength = -1;
     if (isEmpty()) {
         return;
     }
     if (IsWideText) {
         for (const unsigned short* p = static_cast<const unsigned short*>(Text); *p != 0; p++) {
-            Unknown140++;
+            FirstWordLength++;
             if (*p == ' ') {
                 return;
             }
         }
     } else {
         for (const char* p = static_cast<const char*>(Text); *p != 0; p++) {
-            Unknown140++;
+            FirstWordLength++;
             if (*p == ' ') {
                 return;
             }
         }
     }
-    Unknown140 = -1;
+    FirstWordLength = -1;
 }
 #endif
 
@@ -1473,15 +1470,15 @@ cFE3DScrollingText::cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, c
       NextString(0),
       FirstString(0),
       LastString(0),
-      Direction(0),
-      Unknown1A4(0.0f),
+      Direction(kScroll_Up),
+      Offset(0.0f),
       Speed(0.3f),
       LineSpacing(3.0f),
-      Unknown1B0(10),
-      Unknown1B4(0),
-      Unknown1B8(1)
+      NumLines(10),
+      TextShadow(0),
+      HeadingShadow(1)
 {
-    MEM_fill(Unknown110, 0xFFFFFFFF, sizeof(Unknown110));
+    MEM_fill(Lines, 0xFFFFFFFF, sizeof(Lines));
     clearLines();
 }
 #endif
@@ -1490,7 +1487,7 @@ INCLUDE_ASM("fe/fe3dwidgets", format__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::format()
 {
-    Unknown1B0 = Size.Vector.Y / (Font->MaxCharHeight * TextScale + LineSpacing);
+    NumLines = Size.Vector.Y / (Font->MaxCharHeight * TextScale + LineSpacing);
     NextString = FirstString;
     clearLines();
 }
@@ -1500,9 +1497,9 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B1DA0__18cFE3DScrollingTexti);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::func_002B1DA0(int value)
 {
-    for (int i = Unknown1B0 - 1; i >= 0; i++) {
-        if (Unknown110[i] == -1) {
-            Unknown110[i] = value;
+    for (int i = NumLines - 1; i >= 0; i++) {
+        if (Lines[i] == -1) {
+            Lines[i] = value;
             return;
         }
     }
@@ -1513,10 +1510,10 @@ INCLUDE_ASM("fe/fe3dwidgets", scrollUp__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::scrollUp()
 {
-    for (int i = 1; i < Unknown1B0; i++) {
-        Unknown110[i - 1] = Unknown110[i];
+    for (int i = 1; i < NumLines; i++) {
+        Lines[i - 1] = Lines[i];
     }
-    Unknown110[Unknown1B0 - 1] = -1;
+    Lines[NumLines - 1] = -1;
 }
 #endif
 
@@ -1524,10 +1521,10 @@ INCLUDE_ASM("fe/fe3dwidgets", scrollDown__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::scrollDown()
 {
-    for (int i = Unknown1B0 - 1; i > 0; i--) {
-        Unknown110[i] = Unknown110[i - 1];
+    for (int i = NumLines - 1; i > 0; i--) {
+        Lines[i] = Lines[i - 1];
     }
-    Unknown110[0] = -1;
+    Lines[0] = -1;
 }
 #endif
 
@@ -1536,8 +1533,8 @@ INCLUDE_ASM("fe/fe3dwidgets", countLines__18cFE3DScrollingText);
 int cFE3DScrollingText::countLines()
 {
     int count = 0;
-    for (int i = 0; i < Unknown1B0; i++) {
-        if (Unknown110[i] != -1) {
+    for (int i = 0; i < NumLines; i++) {
+        if (Lines[i] != -1) {
             count++;
         }
     }
@@ -1549,9 +1546,9 @@ INCLUDE_ASM("fe/fe3dwidgets", addNextLine__18cFE3DScrollingText);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::addNextLine()
 {
-    if (countLines() < Unknown1B0 && NextString >= FirstString && NextString <= LastString) {
+    if (countLines() < NumLines && NextString >= FirstString && NextString <= LastString) {
         int index = NextString;
-        if (Direction == 0) {
+        if (Direction == kScroll_Up) {
             NextString = index + 1;
             func_002B1DA0(index);
         } else {
@@ -1560,7 +1557,7 @@ void cFE3DScrollingText::addNextLine()
         }
     }
     if (countLines() == 0) {
-        NextString = Direction == 0 ? FirstString : LastString;
+        NextString = Direction == kScroll_Up ? FirstString : LastString;
         clearLines();
     }
 }
@@ -1571,11 +1568,11 @@ INCLUDE_ASM("fe/fe3dwidgets", clearLines__18cFE3DScrollingText);
 void cFE3DScrollingText::clearLines()
 {
     int i = 0;
-    if (Unknown1B0 > 0) {
+    if (NumLines > 0) {
         do {
-            Unknown110[i] = -1;
+            Lines[i] = -1;
             i++;
-        } while (i < Unknown1B0);
+        } while (i < NumLines);
     }
 }
 #endif
@@ -1598,7 +1595,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__18cFE3DScrollingTextRC8t4Vector);
 #ifdef SKIP_ASM
 void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 {
-    Unknown1B0 = value.Vector.Y / (Font->MaxCharHeight * TextScale + LineSpacing);
+    NumLines = value.Vector.Y / (Font->MaxCharHeight * TextScale + LineSpacing);
     Size = value;
 }
 #endif
@@ -1613,33 +1610,33 @@ void cFE3DScrollingText::renderText()
     }
     cFont* font = Font;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    float y = Position.Vector.Y - Unknown1A4;
+    float y = Position.Vector.Y - Offset;
     float step = font->MaxCharHeight * TextScale + LineSpacing;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    for (int i = 0; i < Unknown1B0; i++) {
-        if (Unknown110[i] != -1 &&
+    for (int i = 0; i < NumLines; i++) {
+        if (Lines[i] != -1 &&
             *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
-                Unknown110[i]) != kBlankLineMark[0]) {
+                Lines[i]) != kBlankLineMark[0]) {
             float alpha = 1.0f;
             if (i == 0) {
-                alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
-            } else if (i + 1 == Unknown1B0) {
-                alpha = EA::Math::fAbs(Unknown1A4) / font->MaxCharHeight;
+                alpha = 1.0f - EA::Math::fAbs(Offset) / step;
+            } else if (i + 1 == NumLines) {
+                alpha = EA::Math::fAbs(Offset) / font->MaxCharHeight;
             }
             if (alpha < 0.0f) {
                 alpha = 0.0f;
             } else if (alpha >= 1.0f) {
                 alpha = 1.0f;
             }
-            if (Direction == 1) {
+            if (Direction == kScroll_Down) {
                 alpha = 1.0f - alpha;
             }
             int heading =
                 *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
-                    Unknown110[i]) == kHeadingMark[0];
+                    Lines[i]) == kHeadingMark[0];
             const unsigned short* text =
-                LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Unknown110[i]);
+                LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Lines[i]);
             if (heading) {
                 font = Font;
                 text++;
@@ -1654,7 +1651,7 @@ void cFE3DScrollingText::renderText()
                 tARGB colour = FocusedColour;
                 colour.A = alpha;
                 gShapeRenderer.setColour(colour);
-                if (Unknown1B8) {
+                if (HeadingShadow) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {
                     font->text(x, y, text, TextScale);
@@ -1663,7 +1660,7 @@ void cFE3DScrollingText::renderText()
                 tARGB colour = UnfocusedColour;
                 colour.A = alpha;
                 gShapeRenderer.setColour(colour);
-                if (Unknown1B4) {
+                if (TextShadow) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {
                     font->text(x, y, text, TextScale);
@@ -1681,22 +1678,22 @@ INCLUDE_ASM("fe/fe3dwidgets", update__18cFE3DScrollingText);
 void cFE3DScrollingText::update()
 {
     if (Visible) {
-        if (Direction == 0) {
-            Unknown1A4 = Unknown1A4 + Speed;
+        if (Direction == kScroll_Up) {
+            Offset = Offset + Speed;
         } else {
-            Unknown1A4 = Unknown1A4 - Speed;
+            Offset = Offset - Speed;
         }
         float step = Font->MaxCharHeight * TextScale + LineSpacing;
-        if (step < EA::Math::fAbs(Unknown1A4)) {
-            if (Direction == 0) {
+        if (step < EA::Math::fAbs(Offset)) {
+            if (Direction == kScroll_Up) {
                 scrollUp();
             } else {
                 scrollDown();
             }
-            if (Unknown1A4 > 0.0f) {
-                Unknown1A4 = Unknown1A4 - step;
+            if (Offset > 0.0f) {
+                Offset = Offset - step;
             } else {
-                Unknown1A4 = Unknown1A4 + step;
+                Offset = Offset + step;
             }
             addNextLine();
         }
@@ -1710,7 +1707,7 @@ INCLUDE_ASM("fe/fe3dwidgets", onInput__18cFE3DScrollingTextPC14tFE3DUnknown74);
 int cFE3DScrollingText::onInput(const tFE3DUnknown74* message)
 {
     if (isUpKey(&message->Unknown00)) {
-        if (Direction == 0) {
+        if (Direction == kScroll_Up) {
             setSpeed(Speed + 0.1f);
         } else {
             setSpeed(Speed - 0.1f);
@@ -1718,7 +1715,7 @@ int cFE3DScrollingText::onInput(const tFE3DUnknown74* message)
         return 1;
     }
     if (isDownKey(&message->Unknown00)) {
-        if (Direction == 1) {
+        if (Direction == kScroll_Down) {
             setSpeed(Speed + 0.1f);
         } else {
             setSpeed(Speed - 0.1f);
@@ -2113,5 +2110,5 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
 
 INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F58);
 
-float kNameEntryRowHeight = 25.0f; // the height of a row of the name entry
+float kNameEntryRowHeight = 25.0f;
 float kNameEntryLastCellScale = 0.8f;

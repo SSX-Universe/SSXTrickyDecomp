@@ -1,8 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
 #include "fe/fe3dscenelist.h"
 // This one adds the static initialiser retail has.
 #include "ui/overlaydefaults.h"
@@ -11,8 +9,6 @@
 
 INCLUDE_ASM("fe/fe3dscenelist", findByHashName__FP5cListUi);
 #ifdef SKIP_ASM
-// Finds a thing by the hash of its name.
-// Descriptive name: Finds a thing in a list by the hash of its name.
 cListNode* findByHashName(cList* list, unsigned int hash)
 {
     cListFE3DFindHashNameOp op;
