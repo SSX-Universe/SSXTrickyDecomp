@@ -3,14 +3,19 @@
 
 // EA's shape (texture) library. The structs are EA's (PSP debug info).
 
-// Descriptive names: the type of an image by the bits of a pixel (SHAPE_type).
-enum tShapeType {
-    SHAPE_TYPE_4BIT = 1,
-    SHAPE_TYPE_8BIT = 2,
-    SHAPE_TYPE_16BIT = 3,
-    SHAPE_TYPE_24BIT = 4,
-    SHAPE_TYPE_32BIT = 5
-};
+// SHAPE::type. Descriptive names.
+#define SHAPETYPE_4BIT 0x01 // with a palette
+#define SHAPETYPE_8BIT 0x02 // with a palette
+#define SHAPETYPE_16BIT 0x03 // 1555
+#define SHAPETYPE_24BIT 0x04
+#define SHAPETYPE_32BIT 0x05
+#define SHAPETYPE_CLUT16 0x20 // a palette of 16-bit colours
+#define SHAPETYPE_CLUT32 0x21
+#define SHAPETYPE_DXT1 0x60
+#define SHAPETYPE_DXT3 0x61
+#define SHAPETYPE_DXT5 0x62
+#define SHAPETYPE_LONGNAME 0x70 // not an image: its name
+#define SHAPETYPE_PACKED 0x80 // bit: the data after the header is packed (REAL__unpack)
 
 // One image's header, or a block attached to it.
 struct SHAPE {
@@ -43,7 +48,7 @@ struct SHAPEFILE {
     /* 0x10 */ SHAPETABLEENTRY tbl[1]; // num of them
 };
 
-// Inline in retail too (SSX 3's shape.h).
+// The image that entry index of the directory points to, without a check of the index.
 inline void* INLINESHAPE_pointer(void* file, int index)
 {
     return static_cast<char*>(file) + static_cast<SHAPEFILE*>(file)->tbl[index].offset;
@@ -62,12 +67,14 @@ inline const SHAPE* nextShape(const SHAPE* shape)
 void* SHAPE_pointer(void* file, int index);
 
 extern "C" {
-int func_002C2B80(const unsigned char* src);
-int func_002C2BB8(const unsigned char* src);
-int func_002C2660(const void* file); // the number of images (hand-written asm)
+// The unpacked size of packed DXT data, and whether it is in the one format that S3_decompress is told of (100, or 0).
+// Descriptive names.
+int S3_unpacksize(const unsigned char* src);
+int S3_format(const unsigned char* src);
+int SHAPE_count(const void* file); // the number of images (hand-written asm); after SSX 3's INLINESHAPE_count
 // Copies the 4-character name of image index into name and returns name (hand-written asm).
 char* SHAPE_name(void* file, int index, char* name);
-// The long name stored in a block of type 0x70, or 0.
+// The long name, from the block that has it (SHAPETYPE_LONGNAME), or 0.
 char* SHAPE_longname(const SHAPE* shape);
 // The image of that name, or 0.
 SHAPE* SHAPE_locatez(void* file, const char* name);

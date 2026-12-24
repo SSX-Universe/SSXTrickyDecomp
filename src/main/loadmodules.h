@@ -186,7 +186,7 @@ public:
     /* 0x170 */ tLoadPicture* Unknown170;
     // Descriptive name: How many pictures there are.
     /* 0x174 */ unsigned char NumPictures; // how many pictures
-    /* 0x178 */ cUnknown1F10C0 Unknown178;
+    /* 0x178 */ cValueSequence Unknown178;
 };
 
 // The first loading screen (RTTI cFirstLoad, vtable 0x3A52D8): the splash picture. Size 0x410.
@@ -219,7 +219,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Texts[19][0x1E];
     /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xE24 */ bool UnknownE24; // whether the textures of the pictures are there
@@ -246,7 +246,7 @@ public:
     void setupTexts(); // writes the texts and sets their timings
 
     /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
-    /* 0x410 */ cUnknown1F10C0 Unknown410;
+    /* 0x410 */ cValueSequence Unknown410;
     /* 0x6A4 */ unsigned short Texts[14][0x1E];
     /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xCFC */ tLoadPicture Pictures[2];
@@ -268,7 +268,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Texts[23][0x1E];
     /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
@@ -291,7 +291,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Texts[33][0x1E];
     /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
@@ -314,7 +314,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ cTextBlock Unknown6DC;
     /* 0x1B4C */ unsigned int Unknown1B4C; // which of the texts from 0xCFF on is shown
@@ -339,7 +339,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x9EC */ bool Unknown9EC; // whether the textures of the pictures are there
@@ -361,7 +361,7 @@ public:
     // Descriptive name: writes the texts of the loading screen and sets their timings.
     void setupTexts(); // writes the texts and sets their timings
 
-    /* 0x40C */ cUnknown1F10C0 Unknown40C;
+    /* 0x40C */ cValueSequence Unknown40C;
     /* 0x6A0 */ unsigned short Text0[20];
     /* 0x6C8 */ unsigned short Text1[250];
     /* 0x8BC */ unsigned short Text2[35];

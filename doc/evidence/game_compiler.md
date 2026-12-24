@@ -71,7 +71,7 @@ This supports a compiler that gives the same output as 991111b. SN shipped that 
 - No number fixes more than one of five partials that hang on hash order. `onCreateScreen__21cFE3DStateCustomBoard` matches with
   0 to 12, which includes the native build, and is 8 words off from 14 on. As those numbers lose at least two of the four
   matches, this is most likely a coincidence. `onCreateScreen__20cFE3DStateDVDContent`,
-  `drawTrickMenu__FP10cLessonManP14cScreenOverlay` and `func_002C2088` don't change at all, `Init__5cFE3D` only between 27 and 31.
+  `drawTrickMenu__FP10cLessonManP14cScreenOverlay` and `unpackMipmaps` don't change at all, `Init__5cFE3D` only between 27 and 31.
 - Of the 121 functions in `doc/problematic_functions.md`, three have another number of different words with the native 991111:
   `onCreateScreen__21cFE3DStateCustomBoard`, `getSegmentValue__10tAnimTrackPCUcf` and `FlipDisplayBuffers__15cPS2GraphicsManbb`
   (183 with 991111b, 181 with the native one).

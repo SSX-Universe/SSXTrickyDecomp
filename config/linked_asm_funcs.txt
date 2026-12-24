@@ -42,7 +42,7 @@ world/coursedata markGroupActive__FP16cAIUnknownRefManPv
 world/coursedata getGroupPatch__FP16cAIUnknownRefManiii
 snd/mix/sfrsf SFILTER_rsflinear
 realcore/codec/cmn/huffdecode HUFF_decompress__FPCvPvi
-shape/cmn/unpackstream func_002C2088
+shape/cmn/unpackstream unpackMipmaps
 gamesock/string_ GetLine__7CStringR7CStringb
 snd/cmn/smemman SNDMEMI_allocz__Fi
 util/huffread HUFF_decompress__FPUcT0

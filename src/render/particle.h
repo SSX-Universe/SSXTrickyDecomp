@@ -5,7 +5,7 @@
 
 class cBxReplayFrame;
 
-// A particle effect's parameters (SSX 3's tParticleData, which adds three members at the end; PSP names). Size 0xCC.
+// A particle effect's parameters.
 struct tParticleData {
     /* 0x00 */ int NumParticles;
     /* 0x04 */ int NumBlur;
@@ -60,9 +60,8 @@ struct tParticleData {
     /* 0xC8 */ int BlendMode;
 };
 
-// The parameters and seeds of one static particle emitter, as the graphics manager draws it: slot 74 copies its 20
-// quadwords into the packet. The layout and the names are SSX 3's (render/particle.h), whose version has one more
-// quadword (SizeFinalDelta and three unused floats). Size 0x140.
+// The parameters and seeds of one static particle emitter, as VU1 draws it: RenderParticleEmitter copies it
+// into the packet whole.
 struct tParticleEmitter {
     void init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force, float damp);
     void randomize();
@@ -80,7 +79,7 @@ struct tParticleEmitter {
                    float duration);
     void setTime(float time);
     void step(float time);
-    static float nextRand(float& seed); // returns the new seed (left in $f0)
+    static float nextRand(float& seed);
     void stepContinous(float time);
     void calcBoundBox(tBoundBox& box);
 
@@ -121,16 +120,15 @@ struct tParticleEmitter {
     /* 0x130 */ t4Vector LowerUV;
 };
 
-// The same effect is embedded at the end of all three emitter types. Only the fields used
-// by signal handling and replay are known.
-// descriptive name
+// Descriptive name: the particles that an emitter node of the course plays.
 class tNodeEffect {
 public:
     tNodeEffect();
     ~tNodeEffect();
     // Descriptive name: Sets up the particle effect at a matrix from its data.
-    void init(const t4Matrix& transform, const tParticleData* data); // sets the effect up
-    void func_001D8AC8(float value);
+    void init(const t4Matrix& transform, const tParticleData* data);
+    // How long it plays on; 0 stops it without changing its duration.
+    void setTime(float duration);
     // Descriptive name: Steps the emitter by one 60th of a second, until its time is over.
     void update();
     // Descriptive name: Draws the emitter's particles if its box is in view.
@@ -138,8 +136,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
 
-    /* 0x000 */ float Unknown00;
-    /* 0x004 */ int TextureId; // this and BlendMode are SSX 3's names (cStaticEmitter)
+    /* 0x000 */ float Duration; // the seconds left, negative plays forever
+    /* 0x004 */ int TextureId;
     /* 0x008 */ int BlendMode;
     /* 0x00C */ char Unknown0C[4];
     /* 0x010 */ tParticleEmitter Emitter;

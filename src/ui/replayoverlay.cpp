@@ -1525,7 +1525,7 @@ void cReplayOverlay::callbackWriteStart()
     cAppMan::TheAppMan->Game->Replay->initSave();
     tRaceRoster* roster = gGameData.getRoster();
     roster->Checksum = 0;
-    roster->Checksum = func_002CE04C(roster, sizeof(tRaceRoster));
+    roster->Checksum = MEM_checksum(roster, sizeof(tRaceRoster));
     getProductCode(product, 0x10);
     if (mFileType == 0) {
         copyReplayFileName(type, 8);

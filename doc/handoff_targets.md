@@ -773,7 +773,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/hudoverlay` | `cHUDOverlay::drawPictures(int, float, float, float, float)` | 99.4% |
 | `_Unknown/tu_0010B068` | `cRailSlideMotion::resolve` | 99.4% |
 | `_Unknown/tu_001537D0` | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | 99.3% |
-| `_Unknown/tu_002C2088` | `func_002C2088` | 99.3% |
+| `_Unknown/tu_002C2088` | `unpackMipmaps` | 99.3% |
 | `object/scriptnode` | `cScriptNode::runCommands` | 99.3% |
 | `sound/bxaudio` | `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | 99.3% |
 | `_Unknown/tu_001FB4E0` | `drawPictureTiled(void *, float, float, float, float, int, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &)` | 99.3% |
@@ -851,7 +851,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ai/boarder` | `cBoarder::updateLeanAnim` | 97.2% |
 | `ui/overlayman` | `cResultsOverlay::renderFront` | 97.2% |
 | `_Unknown/tu_00123A88` | `cAirPredictor::func_00123B10` | 97.2% |
-| `mem/memclass` | `func_002CD620` | 97.2% |
+| `mem/memclass` | `MEM_largestunused` | 97.2% |
 | `object/splinepathnode` | `cSplinePathNode::updatePose(int, t4Vector *, float)` | 97.2% |
 | `_Unknown/tu_00128470` | `cBoarder::func_0012AE18(float)` | 97.2% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::startSequence(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | 97.2% |
@@ -861,7 +861,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `main/loadscreens` | `cStartScreen::getText(int)` | 97.1% |
 | `lib/spch/spchpick` | `iSPCH_SentenceMakeChoice` | 97.1% |
 | `_Unknown/tu_0018E850` | `cReplay::cReplay(int, int, int)` | 97.1% |
-| `mem/memclass` | `func_002CD6B0` | 97.1% |
+| `mem/memclass` | `MEMCLASS_largestunused` | 97.1% |
 | `ui/mockupeditor` | `cMockupEditor::func_001D4DE8(int)` | 97.1% |
 | `ai/boarder` | `cBoarder::initAlways` | 97.0% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::DrawCharShadowModel(int, int, cBoarderModel const *, tARGB const &)` | 96.9% |

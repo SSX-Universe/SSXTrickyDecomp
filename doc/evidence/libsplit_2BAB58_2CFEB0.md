@@ -60,7 +60,7 @@ unit's first/last functions; medium = unit identified but a boundary could be 1-
 | 2CD250 | 2CD798 | mem/memclass | mem/memclass (2516F0) | 2CD250 memset(0x34EFF8,0,64) = func_002516F0 (0x28 = 0x28, .80); MEMCLASS_create .82, remove .87, purge .81, getfree .84, MEM_largestunused .98, MEM_totalunused .95 | high |
 | 2CD798 | 2CD990 | mem/meminit + memfind (+ memcontain, memlink?) | mem/meminit, memfind, memcontain, memlink, memprint | 2CD798 = MEM_initadr (printf-like debug call, 0x88 vs 0x48), 2CD8B0 = loop over class table (MEM_find-like). Cannot separate more | low |
 | 2CD990 | 2CDC60 | mem/resize | mem/resize (252648) | MEM_tailsize 1.00 (0x20), 2CD9B0 MEM_size (8 = 8), _MEM_resize .94 (0x248 vs 0x244) | high |
-| 2CDC60 | 2CE114 | mem/memvalid (+ memstd / MEM_validate tail) | mem/memvalid (252248) | 2CDC60 = func_00252248 .92 (0x68 = 0x68), checksentinel .76, 2CDDC0 checks block magic 'BS'/'BF' | medium |
+| 2CDC60 | 2CE114 | mem/memvalid (+ memstd / MEM_validate tail) | mem/memvalid (252248) | 2CDC60 = checkfreelink .92 (0x68 = 0x68), checksentinel .76, 2CDDC0 checks block magic 'BS'/'BF' | medium |
 | 2CE114 | 2CE228 | realcore/system/cmn/memcopy (MEM_copy; no SSX 3 file, it is inside memfill there) | memfill (3E6574 MEM_copy) | 2CE114 (named libc__memcpy) seq .91 vs MEM_copy, size 0x110 vs 0xE8. Tricky has MEM_fill and MEM_copy in separate objects | medium |
 | 2CE228 | 2CE2C8 | realcore/system/cmn/memmove | realcore/system/cmn/memmove (3E6188) | MEM_move .88 (0x70 = 0x70), MEM_bcopy .78 (0x28 vs 0x24), 2CE2C0 tiny stub (MEM_clear?) | high |
 | 2CE2C8 | 2CE3C0 | realcore/system/cmn/abortmsg | realcore/system/cmn/abortmsg (3E60E8) | SYSTEM_abortmessage .71 (0xE0 vs 0xA0), plus 2CE3A8/2CE3B8 stubs | medium |
@@ -219,7 +219,7 @@ the SSX 3 symbol table: take them verbatim). `seq` is the mnemonic ratio.
 2CD738 func_002CD738 MEM_totalunused (ssx3 251B50, ratio 0.95, size 0x58/0x60)
 2CD990 func_002CD990 MEM_tailsize (ssx3 252960, ratio 1.00, size 0x20/0x20)
 2CDA18 func_002CDA18 _MEM_resize (ssx3 252718, ratio 0.94, size 0x248/0x248)
-2CDC60 func_002CDC60 func_00252248 (ssx3 252248, ratio 0.92, size 0x68/0x68)
+2CDC60 func_002CDC60 checkfreelink (ssx3 252248, ratio 0.92, size 0x68/0x68)
 2CE114 libc__memcpy MEM_copy (ssx3 3E6574, ratio 0.91, size 0x114/0xE8)
 2CE228 func_002CE228 MEM_move (ssx3 3E6188, ratio 0.88, size 0x70/0x70)
 2CE3C0 func_002CE3C0 PRINT_movedevice__F11PRINTDEVICEi (ssx3 3E5A78, ratio 1.00, size 0x30/0x30)

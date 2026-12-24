@@ -124,8 +124,20 @@
 #define DMA_CALL(quadwords) (0x50000000 | (quadwords))
 #define DMA_RET(quadwords) (0x60000000 | (quadwords))
 #define DMA_END(quadwords) (0x70000000 | (quadwords))
-// Both words of a tag with an address.
-#define DMA_TAG(tag, address) (((unsigned long)(unsigned int)(address) << 32) | (tag))
+// The number in bits 28 to 30 of a tag.
+enum eDmaTagId {
+    DMA_ID_REFE = 0,
+    DMA_ID_CNT = 1,
+    DMA_ID_NEXT = 2,
+    DMA_ID_REF = 3,
+    DMA_ID_REFS = 4,
+    DMA_ID_CALL = 5,
+    DMA_ID_RET = 6,
+    DMA_ID_END = 7,
+};
+// Both words of a tag with an address: a pointer, or for DMA_TAG_NUMBER an address that is kept as a number.
+#define DMA_TAG(tag, pointer) DMA_TAG_NUMBER(tag, reinterpret_cast<unsigned int>(pointer))
+#define DMA_TAG_NUMBER(tag, address) ((static_cast<unsigned long>(static_cast<unsigned int>(address)) << 32) | (tag))
 
 // VIF codes. DIRECT sends quadwords on to the GIF, UNPACK writes them to VU1's memory; the FLUSH ones wait for VU1 (FLUSHE),
 // for the GIF too (FLUSH), and for both and the third GIF path (FLUSHA).

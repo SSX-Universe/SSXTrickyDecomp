@@ -4,6 +4,9 @@
 
 #ifdef SKIP_ASM
 #include "snd_internal.h"
+
+#define SUBFRAME 108 // samples; descriptive name
+
 namespace Snd {
 extern unsigned int bitmask[9];           // the bit masks by count
 extern float coeff_table[64];             // the reflection coefficient values
@@ -69,8 +72,8 @@ void Snd::readsamples(UTALKSTATE_CODA* state, int voiced, float* sample)
                 index += 2;
             } else if (code >= 2) {
                 run = getbits(state, 6) + 7;
-                if (index + run * 2 > 108) {
-                    run = (108 - index) >> 1;
+                if (index + run * 2 > SUBFRAME) {
+                    run = (SUBFRAME - index) >> 1;
                 }
                 for (i = 0; i < run; i++) {
                     sample[index] = 0.0f;
@@ -88,9 +91,9 @@ void Snd::readsamples(UTALKSTATE_CODA* state, int voiced, float* sample)
                 }
                 index += 2;
             }
-        } while (index < 108);
+        } while (index < SUBFRAME);
     } else {
-        for (i = 0; i < 108; i += 2) {
+        for (i = 0; i < SUBFRAME; i += 2) {
             index = state->shiftreg & 3;
             if (index == 1) {
                 sample[i] = -2.0f;
@@ -114,7 +117,7 @@ void Snd::interpolate(float* sample)
 {
     int i;
 
-    for (i = 0x6A; i >= 0; i -= 2) {
+    for (i = SUBFRAME - 2; i >= 0; i -= 2) {
         sample[0] = (sample[-1] + sample[1]) * 0.597385943f + (sample[-3] + sample[3]) * -0.114591561f +
                     (sample[-5] + sample[5]) * 0.0180326793f;
         sample += 2;
@@ -173,18 +176,18 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", initmut__3SndPUcPQ23Snd15UTALKSTATE_CO
 // and adaptive codebook.
 void Snd::initmut(unsigned char* data, UTALKSTATE_CODA* state)
 {
-    float gainStep;
+    float gainstep;
     int i;
 
     state->shiftreg = *data;
     state->bitcount = 8;
     state->dataptr = data + 1;
     getbits(state, 1);
-    state->voicing_threshold = 0x20 - getbits(state, 4);
+    state->voicing_threshold = 32 - getbits(state, 4);
     state->stepval[0] = (float)(getbits(state, 4) + 1) * 8.0f;
-    gainStep = (float)getbits(state, 6) * 0.001f + 1.04f;
+    gainstep = (float)getbits(state, 6) * 0.001f + 1.04f;
     for (i = 1; i < 64; i++) {
-        state->stepval[i] = state->stepval[i - 1] * gainStep;
+        state->stepval[i] = state->stepval[i - 1] * gainstep;
     }
     for (i = 0; i < 12; i++) {
         state->coeff[i] = 0;
@@ -198,7 +201,9 @@ void Snd::initmut(unsigned char* data, UTALKSTATE_CODA* state)
 
 INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", decodemut__3SndPQ23Snd15UTALKSTATE_CODA);
 #ifdef SKIP_ASM
-// Decodes one MicroTalk frame (432 samples) in 4 subframes.
+// Decodes one MicroTalk frame (432 samples) in 4 subframes. Each is a part of the last three subframes again, at the pitch
+// that the frame gives, plus the new samples that readsamples decodes: every other one, the ones between are interpolated
+// or 0. The reflection coefficients move to the frame's new ones in four steps, over its first 36 samples.
 void Snd::decodemut(UTALKSTATE_CODA* state)
 {
     float sample[118];
@@ -224,14 +229,14 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
         delta[j] = (coeff_table[getbits(state, 5) + 16] - state->coeff[j]) * 0.25f;
     }
     for (i = 0; i < 4; i++) {
-        offset = (i + 2) * 108 - getbits(state, 8);
+        offset = (i + 2) * SUBFRAME - getbits(state, 8);
         hgain = (float)getbits(state, 4) * 0.06666667f;
         sgain = state->stepval[getbits(state, 6)];
         imaging = getbits(state, 1);
         subwin = getbits(state, 1);
         readsamples(state, voiced, &sample[5 + imaging]);
         if (subwin) {
-            for (j = 0; j < 108; j += 2) {
+            for (j = 0; j < SUBFRAME; j += 2) {
                 sample[j + 6 - imaging] = 0.0f;
             }
         } else {
@@ -244,13 +249,13 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
             interpolate(sample + 6 - imaging);
             sgain *= 0.5f;
         }
-        base = i * 108;
-        for (j = 0; j < 108; j++) {
+        base = i * SUBFRAME;
+        for (j = 0; j < SUBFRAME; j++) {
             state->data[base + j] = hgain * state->history[offset + j] + sgain * sample[5 + j];
         }
     }
 
-    SNDI_memcpy(state->history, &state->data[108], sizeof(state->history));
+    SNDI_memcpy(state->history, &state->data[SUBFRAME], sizeof(state->history));
 
     for (j = 0; j < 12; j++) {
         state->coeff[j] += delta[j];
@@ -273,10 +278,10 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// The bit masks by count (SSX 3's bitmask).
+// The bit masks by count.
 namespace Snd {
 unsigned int bitmask[9] = { 0x0, 0x1, 0x3, 0x7, 0xF, 0x1F, 0x3F, 0x7F, 0xFF };
-// The reflection coefficient values (SSX 3's coeff_table).
+// The reflection coefficient values.
 float coeff_table[64] = {
     0.0f, -0.996776f, -0.990327f, -0.983879f,
     -0.977431f, -0.970982f, -0.964534f, -0.958085f,
@@ -295,7 +300,7 @@ float coeff_table[64] = {
     0.951637f, 0.958085f, 0.964534f, 0.970982f,
     0.977431f, 0.983879f, 0.990327f, 0.996776f
 };
-// The code for the next 8 bits, by table (SSX 3's index_table).
+// The code for the next 8 bits, by table.
 unsigned char index_table[2][256] = {
     {
         4, 6, 5, 9, 4, 6, 5, 13, 4, 6, 5, 10, 4, 6, 5, 17,
@@ -334,7 +339,7 @@ unsigned char index_table[2][256] = {
         4, 11, 7, 15, 4, 12, 8, 20, 4, 11, 7, 16, 4, 12, 8, 3
     }
 };
-// The codes (SSX 3's decode_table).
+// The codes.
 DECODETABLEENTRY decode_table[29] = {
     { 1, 8, 0.0f },
     { 1, 7, 0.0f },

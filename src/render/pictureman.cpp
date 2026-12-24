@@ -1,6 +1,5 @@
 #include "common.h"
 
-// A texture file and the flags it is loaded with.
 // Descriptive name: A texture file and the flags it is loaded with.
 struct tTextureFile {
     const char* Path;
@@ -17,10 +16,8 @@ struct tTextureFile {
 #include "realmem.h"
 #include "realstream.h"
 #include "render/graphicsman.h"
-
 #endif
 
-// A picture and the name of its shape.
 // Descriptive name: A picture and the name of its shape.
 struct tPictureShape {
     int Index;
@@ -29,7 +26,7 @@ struct tPictureShape {
 
 #ifdef SKIP_ASM
 // Descriptive name: The picture a negative index gives.
-static tOverlayRecord gNoPicture; // the picture a negative index gives
+static tOverlayRecord gNoPicture;
 
 void loadDVDPictures(void* pictures, int file, int async);
 #endif
@@ -393,7 +390,7 @@ void cPictureMan::setTrickPagePictures(void* shapes)
     for (int i = 0; i < 30; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, kReloadedPictures[i].Name);
         if (shape) {
-            cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(Unknown1610[kReloadedPictures[i].Index].TextureId,
+            cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(SparePictures[kReloadedPictures[i].Index].TextureId,
                 shape);
         }
     }
@@ -491,7 +488,7 @@ void cPictureMan::loadFrontEndPictures(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 0;
+        LoadingSet = PICTURES_FRONT_END;
     }
 }
 #endif
@@ -507,7 +504,7 @@ void cPictureMan::loadOverlayPictures(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 1;
+        LoadingSet = PICTURES_OVERLAY;
     }
 }
 #endif
@@ -523,7 +520,7 @@ void cPictureMan::loadLoadingPictures(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 2;
+        LoadingSet = PICTURES_LOADING;
     }
 }
 #endif
@@ -539,7 +536,7 @@ void cPictureMan::loadTrickPagePictures(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 3;
+        LoadingSet = PICTURES_TRICK_PAGE;
     }
 }
 #endif
@@ -555,7 +552,7 @@ void cPictureMan::loadTrickBookPicture(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 4;
+        LoadingSet = PICTURES_TRICK_BOOK;
     }
 }
 #endif
@@ -571,7 +568,7 @@ void cPictureMan::loadProfilePictures(int file, int async)
         REAL__MEM_free(shapes);
     } else {
         LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        Unknown0000 = 5;
+        LoadingSet = PICTURES_PROFILE;
     }
 }
 #endif
@@ -588,15 +585,14 @@ void loadDVDPictures(void* pictures, int file, int async)
         REAL__MEM_free(shapes);
     } else {
         self->LoadHandle = ASYNCFILE_load(entry->Path, entry->Flags);
-        self->Unknown0000 = 6;
+        self->LoadingSet = PICTURES_DVD;
     }
 }
 #endif
 
 INCLUDE_ASM("render/pictureman", finishPictureLoad__FPv);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
-// Finishes a load started with `async`; returns 1 when nothing is left to load.
+// Does not match yet, see doc/problematic_functions.md.
 int finishPictureLoad(void* pictures)
 {
     cPictureMan* self = static_cast<cPictureMan*>(pictures);
@@ -607,19 +603,19 @@ int finishPictureLoad(void* pictures)
         }
         void* shapes;
         ASYNCFILE_release(self->LoadHandle, &shapes, 0);
-        if (self->Unknown0000 == 0) {
+        if (self->LoadingSet == PICTURES_FRONT_END) {
             self->setFrontEndPictures(shapes);
-        } else if (self->Unknown0000 == 1) {
+        } else if (self->LoadingSet == PICTURES_OVERLAY) {
             self->setOverlayPictures(shapes);
-        } else if (self->Unknown0000 == 2) {
+        } else if (self->LoadingSet == PICTURES_LOADING) {
             self->setLoadingPictures(shapes);
-        } else if (self->Unknown0000 == 3) {
+        } else if (self->LoadingSet == PICTURES_TRICK_PAGE) {
             self->setTrickPagePictures(shapes);
-        } else if (self->Unknown0000 == 4) {
+        } else if (self->LoadingSet == PICTURES_TRICK_BOOK) {
             self->setTrickBookPicture(shapes);
-        } else if (self->Unknown0000 == 5) {
+        } else if (self->LoadingSet == PICTURES_PROFILE) {
             self->setProfilePictures(shapes);
-        } else if (self->Unknown0000 == 6) {
+        } else if (self->LoadingSet == PICTURES_DVD) {
             self->setDVDPictures(shapes);
         }
         REAL__MEM_free(shapes);
@@ -640,9 +636,9 @@ void* getPicture(void* base, int index)
 }
 #endif
 
-INCLUDE_ASM("render/pictureman", func_001F9E78__11cPictureMani);
+INCLUDE_ASM("render/pictureman", getSparePicture__11cPictureMani);
 #ifdef SKIP_ASM
-tOverlayRecord* cPictureMan::func_001F9E78(int index)
+tOverlayRecord* cPictureMan::getSparePicture(int index)
 {
     return &Pictures[124 + index];
 }
@@ -708,9 +704,9 @@ INCLUDE_ASM("render/pictureman", createSpareTextures__11cPictureMan);
 #ifdef SKIP_ASM
 void cPictureMan::createSpareTextures()
 {
-    char* data = new ("dummy", 0x10) char[0x4000];
+    char* data = new ("dummy", 0x10) char[128 * 128];
     for (int i = 0; i < 10; i++) {
-        Unknown1610[i].TextureId =
+        SparePictures[i].TextureId =
             cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,
                 GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     }

@@ -232,7 +232,7 @@ void cPS2GraphicsMan::Init()
     mDrawStateMan->Init();
     mBezierMan = new ("BEZ MAN", 0) cPS2BezierMan;
     mBezierMan->Init();
-    gPS2IntC.func_001C0920();
+    gPS2IntC.init();
     SetDefaultDrawState();
     DitherEnable = 1;
     long dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
@@ -267,7 +267,7 @@ void cPS2GraphicsMan::Purge()
     delete mTexMan;
     mDrawStateMan->Purge();
     delete mDrawStateMan;
-    gPS2IntC.func_001C0958();
+    gPS2IntC.purge();
 }
 #endif
 
@@ -1805,16 +1805,16 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
     int clutFormat = GM_CLUT_NONE;
     const char* clut = 0;
     switch (shape->type) {
-    case SHAPE_TYPE_8BIT: {
+    case SHAPETYPE_8BIT: {
         texelFormat = GM_TEXEL_INDEX8;
         clut = reinterpret_cast<const char*>(nextShape(shape) + 1);
         clutFormat = GM_CLUT_ARGB8888;
         break;
     }
-    case SHAPE_TYPE_16BIT:
+    case SHAPETYPE_16BIT:
         texelFormat = GM_TEXEL_ARGB1555;
         break;
-    case SHAPE_TYPE_32BIT:
+    case SHAPETYPE_32BIT:
         texelFormat = GM_TEXEL_ARGB8888;
         break;
     }
