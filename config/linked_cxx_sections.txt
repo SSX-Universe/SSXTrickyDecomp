@@ -48,3 +48,6 @@ sound/ps2soundman =__ti13cSoundManager 0x003BBB50
 sound/ps2soundman =__ti16cPS2SoundManager 0x0040BBF8
 sound/soundsys =__ti13cSoundManager 0x003BBB50
 sound/soundsys =__ti9cSoundSys 0x003BBC48
+util/courseresolve =__ti11cGameModule 0x003BBB58
+util/courseresolve =__ti11cLoadModule 0x003BBB60
+util/courseresolve =__ti14cCourseResolve 0x0040ADA8

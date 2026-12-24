@@ -173,9 +173,9 @@ static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 static inline t3Vector operator*(const t3Matrix& m, const t3Vector& v)
 {
     t3Vector r;
-    r.Vector.X = m.M[0][0] * v.Vector.X + m.M[1][0] * v.Vector.Y + m.M[2][0] * v.Vector.Z;
-    r.Vector.Y = m.M[0][1] * v.Vector.X + m.M[1][1] * v.Vector.Y + m.M[2][1] * v.Vector.Z;
-    r.Vector.Z = m.M[0][2] * v.Vector.X + m.M[1][2] * v.Vector.Y + m.M[2][2] * v.Vector.Z;
+    r.Vector.X = m.Matrix.M[0][0] * v.Vector.X + m.Matrix.M[1][0] * v.Vector.Y + m.Matrix.M[2][0] * v.Vector.Z;
+    r.Vector.Y = m.Matrix.M[0][1] * v.Vector.X + m.Matrix.M[1][1] * v.Vector.Y + m.Matrix.M[2][1] * v.Vector.Z;
+    r.Vector.Z = m.Matrix.M[0][2] * v.Vector.X + m.Matrix.M[1][2] * v.Vector.Y + m.Matrix.M[2][2] * v.Vector.Z;
     return r;
 }
 

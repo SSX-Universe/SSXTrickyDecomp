@@ -249,7 +249,7 @@ t4Vector cWipeOutMotion::setupMass()
     t4Vector centre;
     t3Matrix moi;
     float mass;
-    func_00236530(&Unknown470, mass, centre, moi.M[0]);
+    func_00236530(&Unknown470, mass, centre, moi.Array.M);
     moi *= 1.2f;
     t3Matrix inverse = moi;
     inverse.invert();
@@ -307,7 +307,6 @@ void cWipeOutMotion::stepBody(float time, tIntersectInfo* info)
 
 INCLUDE_ASM("_Unknown/tu_0010C198", resolveBody__14cWipeOutMotionfP14tIntersectInfo);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // Descriptive name: The rider's collision spheres tested while lying down.
 extern int kLyingSphereMask; // the spheres to test while he lies
 

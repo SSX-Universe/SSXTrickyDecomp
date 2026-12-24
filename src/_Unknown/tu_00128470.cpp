@@ -276,15 +276,15 @@ static inline void rotate(t4Matrix& matrix, const t4Vector& axis, float angle)
 // Descriptive name: replaces the turn of a matrix and leaves its place.
 static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
 {
-    matrix.Rows[0].Vector.X = rotation.M[0][0];
-    matrix.Rows[0].Vector.Y = rotation.M[0][1];
-    matrix.Rows[0].Vector.Z = rotation.M[0][2];
-    matrix.Rows[1].Vector.X = rotation.M[1][0];
-    matrix.Rows[1].Vector.Y = rotation.M[1][1];
-    matrix.Rows[1].Vector.Z = rotation.M[1][2];
-    matrix.Rows[2].Vector.X = rotation.M[2][0];
-    matrix.Rows[2].Vector.Y = rotation.M[2][1];
-    matrix.Rows[2].Vector.Z = rotation.M[2][2];
+    matrix.Rows[0].Vector.X = rotation.Matrix.M[0][0];
+    matrix.Rows[0].Vector.Y = rotation.Matrix.M[0][1];
+    matrix.Rows[0].Vector.Z = rotation.Matrix.M[0][2];
+    matrix.Rows[1].Vector.X = rotation.Matrix.M[1][0];
+    matrix.Rows[1].Vector.Y = rotation.Matrix.M[1][1];
+    matrix.Rows[1].Vector.Z = rotation.Matrix.M[1][2];
+    matrix.Rows[2].Vector.X = rotation.Matrix.M[2][0];
+    matrix.Rows[2].Vector.Y = rotation.Matrix.M[2][1];
+    matrix.Rows[2].Vector.Z = rotation.Matrix.M[2][2];
 }
 
 // Makes the rider's matrix from his rotation and place, places the board and the feet with it, and finds the four

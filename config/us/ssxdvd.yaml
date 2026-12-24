@@ -596,7 +596,7 @@ segments:
       - [0x238c60, data]
       - [0x238c70, .data, _Unknown/tu_0017E0F8]
       - [0x238cb8, .data, _Unknown/tu_001859C0]
-      - [0x238ce8, data]
+      - [0x238ce8, .data, util/courseresolve]
       - [0x238de8, .data, _Unknown/tu_00186BB0]
       - [0x238e08, data]
       - [0x238e58, .data, _Unknown/tu_00196128]
