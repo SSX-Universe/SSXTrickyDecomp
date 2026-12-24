@@ -54,9 +54,7 @@ inline char* contextData(UnkEventRec* rec)
 // Descriptive name: a sentence of an event.
 inline VoxSentence* sentenceAt(UnkEventRec* rec, int i)
 {
-    unsigned short* offsets = rec->index;
-
-    return reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + offsets[i] * 4);
+    return reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[i] * 4);
 }
 
 // One bit per event value that fits what the event's context data asks for.
@@ -839,7 +837,7 @@ int func_002BDDF0(unsigned int word, unsigned int v, int j)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
+// 95.0%, see doc/problematic_functions.md
 int iSPCH_ChooseSentence(int* data)
 {
     unsigned char order[100];
