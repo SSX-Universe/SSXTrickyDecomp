@@ -14,7 +14,7 @@ void MIX_setlowpass(int voice, float ratio)
 
     if (ratio < 1.0f) {
         if (psmv->plps == 0) {
-            psmv->plps = (LPFRCSTATE*)SNDMEMI_allocz(sizeof(LPFRCSTATE));
+            psmv->plps = static_cast<LPFRCSTATE*>(SNDMEMI_allocz(sizeof(LPFRCSTATE)));
             psmv->plps->sfn.restorefn = 0;
             psmv->plps->sfn.priority = 0x28;
             SFILTER_createLPFRC(psmv->plps);
