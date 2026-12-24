@@ -1,5 +1,5 @@
 // Descriptive file name. The sequences that move a rider, apart from ai/ai.h because ai/boarder.h needs them: retail has files
-// that see the rider but not the AI manager (_Unknown/tu_00166840, by the type names in its .rodata).
+// that see the rider but not the AI manager (main/gamedatarecords, by the type names in its .rodata).
 #ifndef AI_BOARDERANIM_H
 #define AI_BOARDERANIM_H
 

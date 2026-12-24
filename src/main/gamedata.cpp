@@ -2,17 +2,22 @@
 #include "common.h"
 #include "main/gamedata.h"
 #include "realmem.h"
-#include "ai/ai.h"
-#include "bx/appman.h"
+#ifdef SKIP_ASM
+#include "ai/motionstates.h"
 #include "sound/bxaudio.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
+#include "bx/appman.h"
+#include "ai/ai.h"
+#include "main/lessonman.h"
+#include "camera/camera.h"
 #include "ui/overlayman_callees.h"
 #include "string.h"
 #include "bx/bxutil.h"
 #include "ssort.h"
 #include <stdio.h>
-
-#ifdef SKIP_ASM
 #include "ai/aggressionmanager.h"
+
 extern tRiderId kFrontEndRiderOrder[12]; // the riders in the order of the front end
 
 // Descriptive name: the locale text with this id.
@@ -21,8 +26,6 @@ static inline const unsigned short* getText(int id)
     return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), id);
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379D20);
 
 INCLUDE_ASM("main/gamedata", init__9cGameData);
 #ifdef SKIP_ASM
@@ -97,38 +100,38 @@ int cGameData::takeSoundOptions()
 {
     if (gpBXAudio) {
         float volume = gpBXAudio->GetCurrSetVolume(0);
-        if (volume != Options.MasterVolume) {
-            Options.MasterVolume = volume;
+        if (volume != Options.Settings.MasterVolume) {
+            Options.Settings.MasterVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(1);
-        if (volume != Options.MusicVolume) {
-            Options.MusicVolume = volume;
+        if (volume != Options.Settings.MusicVolume) {
+            Options.Settings.MusicVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(2);
-        if (volume != Options.PAVolume) {
-            Options.PAVolume = volume;
+        if (volume != Options.Settings.PAVolume) {
+            Options.Settings.PAVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->Unknown383C;
-        if (volume != Options.Unknown165C) {
-            Options.Unknown165C = volume;
+        if (volume != Options.Settings.Unknown165C) {
+            Options.Settings.Unknown165C = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(3);
-        if (volume != Options.SpeechVolume) {
-            Options.SpeechVolume = volume;
+        if (volume != Options.Settings.CharVolume) {
+            Options.Settings.CharVolume = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(4);
-        if (volume != Options.SFXVolume) {
-            Options.SFXVolume = volume;
+        if (volume != Options.Settings.SFXVolume) {
+            Options.Settings.SFXVolume = volume;
             HasUnsavedChanges = 1;
         }
         int mode = gpBXAudio->func_0021E690();
-        if (mode != Options.Unknown166C) {
-            Options.Unknown166C = mode;
+        if (mode != Options.Settings.Unknown166C) {
+            Options.Settings.Unknown166C = mode;
             HasUnsavedChanges = 1;
         }
     }
@@ -143,20 +146,18 @@ void cGameData::applyOptions()
     if (gpBXAudio == 0) {
         HasUnsavedChanges = 0;
     } else {
-        gpBXAudio->SetCurrVolume(0, Options.MasterVolume);
-        gpBXAudio->SetCurrVolume(1, Options.MusicVolume);
-        gpBXAudio->SetCurrVolume(2, Options.PAVolume);
-        gpBXAudio->SetCurrVolume(3, Options.SpeechVolume);
-        gpBXAudio->SetCurrVolume(4, Options.SFXVolume);
-        gpBXAudio->SetSpeechAmount(Options.Unknown165C);
-        gpBXAudio->func_00212270(Options.Unknown166C);
+        gpBXAudio->SetCurrVolume(0, Options.Settings.MasterVolume);
+        gpBXAudio->SetCurrVolume(1, Options.Settings.MusicVolume);
+        gpBXAudio->SetCurrVolume(2, Options.Settings.PAVolume);
+        gpBXAudio->SetCurrVolume(3, Options.Settings.CharVolume);
+        gpBXAudio->SetCurrVolume(4, Options.Settings.SFXVolume);
+        gpBXAudio->SetSpeechAmount(Options.Settings.Unknown165C);
+        gpBXAudio->func_00212270(Options.Settings.Unknown166C);
         HasUnsavedChanges = 0;
     }
     setupStatPoints();
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379D58);
 
 INCLUDE_ASM("main/gamedata", resetOptions__9cGameData);
 #ifdef SKIP_ASM
@@ -164,24 +165,24 @@ INCLUDE_ASM("main/gamedata", resetOptions__9cGameData);
 void cGameData::resetOptions()
 {
     MEM_fill(&Options, 0, sizeof(Options));
-    Options.SoundMode = 2;
-    Options.Player1Vibration = 1;
-    Options.Player2Vibration = 1;
-    Options.UseMph = 1;
-    Options.FullReplayControls = 1;
-    Options.Unknown169C = 1;
-    Options.Cameras[0] = 1;
-    Options.Cameras[1] = 1;
-    Options.Brightness = 0.5f;
-    Options.Unknown16B0 = 6;
-    Options.Language = 5;
-    Options.DisplayFormat = 0;
-    Options.Unknown1680 = 0;
-    Options.Unknown1694 = 0;
-    Options.Unknown1698 = 0;
-    Options.Unknown16A8 = 0;
+    Options.Settings.SoundMode = 2;
+    Options.Settings.Player1Vibration = 1;
+    Options.Settings.Player2Vibration = 1;
+    Options.Settings.UseMph = 1;
+    Options.Settings.FullReplayControls = 1;
+    Options.Settings.Unknown169C = 1;
+    Options.Settings.Cameras[0] = 1;
+    Options.Settings.Cameras[1] = 1;
+    Options.Settings.Brightness = 0.5f;
+    Options.Settings.Unknown16B0 = 6;
+    Options.Settings.Language = 5;
+    Options.Settings.DisplayFormat = 0;
+    Options.Settings.Unknown1680 = 0;
+    Options.Settings.Unknown1694 = 0;
+    Options.Settings.Unknown1698 = 0;
+    Options.Settings.Unknown16A8 = 0;
     for (int i = 0; i < 4; i++) {
-        Options.PadConfigs[i] = 0;
+        Options.Settings.PadConfigs[i] = 0;
     }
     resetPlayerNames();
     for (int i = 0; i < 4; i++) {
@@ -566,104 +567,6 @@ void cGameData::resetOptions()
 }
 #endif
 
-INCLUDE_RODATA("main/gamedata", D_00379D88);
-
-INCLUDE_RODATA("main/gamedata", D_00379D90);
-
-INCLUDE_RODATA("main/gamedata", D_00379D98);
-
-INCLUDE_RODATA("main/gamedata", D_00379DA0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DB0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DB8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DC0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DC8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DD0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DE0);
-
-INCLUDE_RODATA("main/gamedata", D_00379DE8);
-
-INCLUDE_RODATA("main/gamedata", D_00379DF8);
-
-INCLUDE_RODATA("main/gamedata", D_00379E00);
-
-INCLUDE_RODATA("main/gamedata", D_00379E08);
-
-INCLUDE_RODATA("main/gamedata", D_00379E10);
-
-INCLUDE_RODATA("main/gamedata", D_00379E20);
-
-INCLUDE_RODATA("main/gamedata", D_00379E28);
-
-INCLUDE_RODATA("main/gamedata", D_00379E30);
-
-INCLUDE_RODATA("main/gamedata", D_00379E40);
-
-INCLUDE_RODATA("main/gamedata", D_00379E48);
-
-INCLUDE_RODATA("main/gamedata", D_00379E50);
-
-INCLUDE_RODATA("main/gamedata", D_00379E58);
-
-INCLUDE_RODATA("main/gamedata", D_00379E60);
-
-INCLUDE_RODATA("main/gamedata", D_00379E68);
-
-INCLUDE_RODATA("main/gamedata", D_00379E70);
-
-INCLUDE_RODATA("main/gamedata", D_00379E78);
-
-INCLUDE_RODATA("main/gamedata", D_00379E80);
-
-INCLUDE_RODATA("main/gamedata", D_00379E88);
-
-INCLUDE_RODATA("main/gamedata", D_00379E90);
-
-INCLUDE_RODATA("main/gamedata", D_00379E98);
-
-INCLUDE_RODATA("main/gamedata", D_00379EA0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EB0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EB8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EC8);
-
-INCLUDE_RODATA("main/gamedata", D_00379ED0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EE0);
-
-INCLUDE_RODATA("main/gamedata", D_00379EE8);
-
-INCLUDE_RODATA("main/gamedata", D_00379EF8);
-
-INCLUDE_RODATA("main/gamedata", D_00379F00);
-
-INCLUDE_RODATA("main/gamedata", D_00379F10);
-
-INCLUDE_RODATA("main/gamedata", D_00379F18);
-
-INCLUDE_RODATA("main/gamedata", D_00379F20);
-
-INCLUDE_RODATA("main/gamedata", D_00379F30);
-
-INCLUDE_RODATA("main/gamedata", D_00379F38);
-
-INCLUDE_RODATA("main/gamedata", D_00379F40);
-
-INCLUDE_RODATA("main/gamedata", D_00379F48);
-
-INCLUDE_RODATA("main/gamedata", D_00379F58);
-
 INCLUDE_ASM("main/gamedata", resetPlayerNames__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::resetPlayerNames()
@@ -769,7 +672,7 @@ void cGameData::setupSlot(int slot, int id, int rider)
     }
     Slots[slot].Info = reinterpret_cast<tRiderSetup*>(&Slots[slot].Unknown1C);
     Slots[slot].Progress = &Options.RiderProgress[rider];
-    Slots[slot].PadConfig = Options.PadConfigs[id];
+    Slots[slot].PadConfig = Options.Settings.PadConfigs[id];
     Slots[slot].Name = Options.PlayerNames[slot];
     Slots[slot].Unknown10 = 0;
     Unknown320C.init(&Slots[slot]);
@@ -1093,10 +996,6 @@ int getPageSize(int count)
     return 5;
 }
 #endif
-
-INCLUDE_RODATA("main/gamedata", D_00379FA8);
-
-INCLUDE_RODATA("main/gamedata", D_00379FD0);
 
 INCLUDE_ASM("main/gamedata", getFirstOfPage__Fi);
 #ifdef SKIP_ASM
@@ -1563,7 +1462,7 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-extern tAIUnknown32ECA0 gBeatenRecords[5]; // in _Unknown/tu_00166840
+extern tAIUnknown32ECA0 gBeatenRecords[5]; // in main/gamedatarecords
 
 // Puts an entry in the list where its value belongs; 0 when it isn't good enough.
 tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
@@ -1752,7 +1651,7 @@ void cGameData::setupSingle()
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].PadConfig = Options.PadConfigs[Slots[i].Id];
+            Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
             setupPlayer(&Slots[i], &Roster.Entries[0]);
             Roster.Count = 1;
             break;
@@ -1772,7 +1671,7 @@ void cGameData::setupPractice()
     Roster.Unknown330 = 3;
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            Slots[i].PadConfig = Options.PadConfigs[Slots[i].Id];
+            Slots[i].PadConfig = Options.Settings.PadConfigs[Slots[i].Id];
             int saved = Slots[i].Info->Board;
             Slots[i].Info->Board = 0;
             tRiderProgress extra = *Slots[i].Progress;
@@ -1826,7 +1725,7 @@ void cGameData::setupComputers()
     int keys[12];
     int i;
     Roster.Unknown330 = 3;
-    Roster.Count = Options.Unknown16B0;
+    Roster.Count = Options.Settings.Unknown16B0;
     for (i = 0; i < 12; i++) {
         riders[i] = i;
         keys[i] = BXrand();
@@ -2030,7 +1929,7 @@ void cGameData::setupRace()
                     j++;
                 }
             }
-            Slots[slot].PadConfig = Options.PadConfigs[Slots[slot].Id];
+            Slots[slot].PadConfig = Options.Settings.PadConfigs[Slots[slot].Id];
             setupPlayer(&Slots[slot], &Roster.Entries[i]);
             Slots[slot].Info->Outfit = outfit;
         }

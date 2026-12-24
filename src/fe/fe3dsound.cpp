@@ -476,15 +476,15 @@ INCLUDE_ASM("fe/fe3dsound", startMenuMusic__10cFE3DSound);
 #ifdef SKIP_ASM
 void cFE3DSound::startMenuMusic()
 {
-    if (gGameData.getOptions()->Unknown169C != 0) {
-        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(gGameData.getOptions()->SoundMode));
-        gpBXAudio->SetCurrVolume(0, gGameData.getOptions()->MasterVolume);
-        gpBXAudio->SetCurrVolume(1, gGameData.getOptions()->MusicVolume);
-        gpBXAudio->SetCurrVolume(2, gGameData.getOptions()->PAVolume);
-        gpBXAudio->SetSpeechAmount(gGameData.getOptions()->Unknown165C);
-        gpBXAudio->SetCurrVolume(3, gGameData.getOptions()->SpeechVolume);
-        gpBXAudio->SetCurrVolume(4, gGameData.getOptions()->SFXVolume);
-        gpBXAudio->func_00212270(gGameData.getOptions()->Unknown166C);
+    if (gGameData.getOptions()->Settings.Unknown169C != 0) {
+        gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(gGameData.getOptions()->Settings.SoundMode));
+        gpBXAudio->SetCurrVolume(0, gGameData.getOptions()->Settings.MasterVolume);
+        gpBXAudio->SetCurrVolume(1, gGameData.getOptions()->Settings.MusicVolume);
+        gpBXAudio->SetCurrVolume(2, gGameData.getOptions()->Settings.PAVolume);
+        gpBXAudio->SetSpeechAmount(gGameData.getOptions()->Settings.Unknown165C);
+        gpBXAudio->SetCurrVolume(3, gGameData.getOptions()->Settings.CharVolume);
+        gpBXAudio->SetCurrVolume(4, gGameData.getOptions()->Settings.SFXVolume);
+        gpBXAudio->func_00212270(gGameData.getOptions()->Settings.Unknown166C);
     }
     gpBXAudio->StartMenuMusic();
 }

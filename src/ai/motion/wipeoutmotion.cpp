@@ -1,17 +1,22 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "main/game.h"
 #include "ai/boarderhandler.h"
 #include "ai/ai.h"
-#include "sound/bxaudio.h"
-#ifdef SKIP_ASM
-#include "math/quat.h"
-#include "object/scriptnode.h"
-#include "object/objunknown346488.h"
 #include "object/railmannode.h"
+#include "object/scriptnode.h"
+#include "sound/bxaudio.h"
+#include "main/lessonman.h"
+#include "math/quat.h"
+#include "object/objunknown346488.h"
 #include "intersect/worldboarder.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#endif
 
+#ifdef SKIP_ASM
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif

@@ -9,7 +9,6 @@
 #include "input/input.h"
 #include "ai/trickinfo.h"
 #include "bx/asyncbigfile.h"
-#include "ui/overlayman_callees.h"
 #include "string.h"
 
 class cLessonMan;
@@ -75,6 +74,9 @@ public:
     virtual void OnLoseState(cLessonMan& man) {}
     virtual void OnUpdate(cLessonMan& man) = 0;
 };
+
+// Behind the handler: retail declares cLessonStateHandler before bx/appman.h's classes, which this header brings.
+#include "ui/overlayman_callees.h"
 
 class cLessonInitHandler : public cLessonStateHandler {
 public:
