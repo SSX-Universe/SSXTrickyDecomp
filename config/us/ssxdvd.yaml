@@ -129,8 +129,6 @@ segments:
       - [0xc068, cpp, _Unknown/tu_0010B068]
       - [0xd198, cpp, _Unknown/tu_0010C198]
       - [0x118f0, cpp, ai/ai]
-      - [0x13848, cpp, _Unknown/tu_00112848]
-      - [0x13b88, cpp, ai/aistate]
       - [0x16100, cpp, _Unknown/tu_00115100]
       - [0x16a30, cpp, _Unknown/tu_00115A30]
       - [0x16db8, cpp, ai/aiworld]  # descriptive
@@ -734,7 +732,6 @@ segments:
       - [0x262a10, .rodata, _Unknown/tu_00107628]
       - [0x2635b8, .rodata, _Unknown/tu_00108378]
       - [0x265488, .rodata, ai/ai]
-      - [0x265620, .rodata, ai/aistate]
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]

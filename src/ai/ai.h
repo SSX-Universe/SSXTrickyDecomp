@@ -1,7 +1,7 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
-// The inline constructors have out-of-line copies in ai/aistate.
+// The inline constructors have out-of-line copies in ai/ai.
 #pragma interface
 
 #include "math/vector.h"

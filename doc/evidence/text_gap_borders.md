@@ -37,7 +37,6 @@ from splat's empty functions and are no evidence of a file.
 | 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
 | 10B068-10C198 | `_Unknown/tu_0010B068` | static initialiser 0x10AFE8 ends the file before it | - |
 | 10C198-1108F0 | `_Unknown/tu_0010C198` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
-| 112848-112B88 | `_Unknown/tu_00112848` | none: it starts where the unit before ends | `ai/ai;`; `ai/aistate` |
 | 115A30-115DB8 | `_Unknown/tu_00115A30` | none: it starts where the unit before ends | `_Unknown/tu_00115100` |
 | 1166F0-116828 | `_Unknown/tu_001166F0` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
 | 123A88-123FC8 | `_Unknown/tu_00123A88` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
@@ -149,8 +148,8 @@ The start of a part that joins the unit after it has its own sign, given in the 
 
 | Range | Unit | Kind | Sign that it is one file | Sign for the start |
 |---|---|---|---|---|
-| 114B20-114C00 | `ai/aistate` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/aistate and 0x114C00) | - |
-| 1150B0-115100 | `ai/aistate` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 114B20-114C00 | `ai/ai` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/ai and 0x114C00) | - |
+| 1150B0-115100 | `ai/ai` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
 | 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
 | 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
 | 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
@@ -399,7 +398,8 @@ only what GCC writes at the end of a file.
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
-| 114C00-115100 | `ai/aistate` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+| 114C00-115100 | `ai/ai` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
+| 112848-115100 | `ai/ai` | one file, joined with the owner's agreement: cAI's inline functions, constructor and type info stand behind the static initialiser 0x114948, and the compiler writes them only in the file with the class's first virtual function that isn't inline (cAI::update, 0x1126F0); 0x1108F0-0x115100 has only this one initialiser and no other end of a file; ai/ai calls operator delete, and the copy is at 0x114F80 | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
 
 ## Small units kept
 
