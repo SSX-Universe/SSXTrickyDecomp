@@ -1537,7 +1537,7 @@ int cRiderMetrix::buildTrickName(tTrickNameDef* trick, int arg2, int type, int a
     if (InitTrickIsFakie) {
         Angle30 = -Angle30;
     }
-    if (InitTrickRailslideMode == 4) {
+    if (InitTrickRailslideMode == kRSM_BS) {
         Angle34 = -Angle34;
     }
     Angle30 = roundToHalfTurn(Angle30);

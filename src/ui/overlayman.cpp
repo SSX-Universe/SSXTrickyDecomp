@@ -4769,7 +4769,7 @@ void cHiScoreRecordOverlay::updateOverlay()
                 int count = gNumPrizes;
                 const tPrize* prizes = gPrizes;
                 for (int i = 0; i < count; i++) {
-                    if (prizes[i].Kind != 7) {
+                    if (prizes[i].Kind != PRIZE_KIND_MEDAL) {
                         unlocked++;
                     }
                 }

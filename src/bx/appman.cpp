@@ -33,7 +33,7 @@ INCLUDE_ASM("bx/appman", Run__7cAppManiPPc);
 int cAppMan::Run(int argc, char** argv)
 {
     Module = 0;
-    LoadState = 0;
+    LoadState = kLoadIdle;
     Quit = false;
     ExecutionMan->init();
     Init(argc, argv);
@@ -128,8 +128,8 @@ INCLUDE_ASM("bx/appman", endLoadModule__7cAppMan);
 void cAppMan::endLoadModule()
 {
     if (Module) {
-        LoadState = 3;
-        while (LoadState == 3) {
+        LoadState = kLoadEnd;
+        while (LoadState == kLoadEnd) {
             ExecutionMan->wait();
         }
         delete Module;
@@ -143,7 +143,7 @@ INCLUDE_ASM("bx/appman", showLoadModule__7cAppMan);
 void cAppMan::showLoadModule()
 {
     Module->onShow();
-    LoadState = 2;
+    LoadState = kLoadFinished;
 }
 #endif
 
@@ -163,19 +163,19 @@ void cAppMan::OnVBlankEnd()
         }
     }
     switch (LoadState) {
-    case 0:
+    case kLoadIdle:
         break;
-    case 1:
+    case kLoadActive:
         Module->onShow();
-        LoadState = 2;
+        LoadState = kLoadFinished;
         updateLoadModule();
         break;
-    case 2:
+    case kLoadFinished:
         updateLoadModule();
         break;
-    case 3:
+    case kLoadEnd:
         if (Module->unknownSlot3()) {
-            LoadState = 0;
+            LoadState = kLoadIdle;
         } else {
             updateLoadModule();
         }

@@ -7,6 +7,14 @@
 #include "math/vector.h"
 #include "math/vu0micro.h"
 class cAsyncBigFile;
+// Descriptive names: how far a request is.
+enum tBigFileStatus {
+    kBigFile_Free = 0, // the place in the list isn't used
+    kBigFile_Waiting = 1,
+    kBigFile_Loading = 2,
+    kBigFile_Loaded = 3
+};
+
 // descriptive name
 struct tBigFileRequest {
     /* 0x00 */ cAsyncBigFile* Owner;
@@ -189,9 +197,9 @@ INCLUDE_ASM("bx/asyncbigfile", finishBigFileRequest__FiPvi);
 void finishBigFileRequest(int handle, void* data, int size)
 {
     for (int i = 0; i < 100; i++) {
-        if (gBigFileRequests[i].Status == 2 && gBigFileRequests[i].Handle == handle) {
+        if (gBigFileRequests[i].Status == kBigFile_Loading && gBigFileRequests[i].Handle == handle) {
             gBigFileRequests[i].Handle = 0;
-            gBigFileRequests[i].Status = 3;
+            gBigFileRequests[i].Status = kBigFile_Loaded;
             gBigFileRequests[i].Size = size;
             gBigFileRequests[i].Data = static_cast<char*>(data);
             gBigFileRequests[i].Handle = 0;
@@ -239,11 +247,11 @@ void cAsyncBigFile::startPendingLoads()
         return;
     }
     for (int i = 0; i < 100; i++) {
-        if (gBigFileRequests[i].Status == 1 && gBigFileRequests[i].Owner == this) {
+        if (gBigFileRequests[i].Status == kBigFile_Waiting && gBigFileRequests[i].Owner == this) {
             gBigFileRequests[i].Handle = 0;
-            gBigFileRequests[i].Status = 2;
+            gBigFileRequests[i].Status = kBigFile_Loading;
             gBigFileRequests[i].Handle = startLoad(gBigFileRequests[i].Path, gBigFileRequests[i].Flags);
-            if (gBigFileRequests[i].Status == 3) {
+            if (gBigFileRequests[i].Status == kBigFile_Loaded) {
                 return;
             }
             if (Unknown0C) {
@@ -274,7 +282,7 @@ int cAsyncBigFile::getNumPending()
 {
     int count = 0;
     for (int i = 0; i < 100; i++) {
-        if (gBigFileRequests[i].Status != 0 && gBigFileRequests[i].Status != 3) {
+        if (gBigFileRequests[i].Status != kBigFile_Free && gBigFileRequests[i].Status != kBigFile_Loaded) {
             count++;
         }
     }
@@ -291,21 +299,21 @@ int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int ca
     char name[0x80];
     getArchivePath(name, path);
     for (int i = 0; i < 100; i++) {
-        if (gBigFileRequests[i].Status != 0 && libc__strcmp(name, gBigFileRequests[i].Path) == 0) {
+        if (gBigFileRequests[i].Status != kBigFile_Free && libc__strcmp(name, gBigFileRequests[i].Path) == 0) {
             gBigFileRequests[i].RefCount++;
             return i;
         }
     }
     int index = -1;
     for (int i = 0; i < 100; i++) {
-        if (gBigFileRequests[i].Status == 0) {
+        if (gBigFileRequests[i].Status == kBigFile_Free) {
             index = i;
             gBigFileRequests[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
             gBigFileRequests[i].Owner = this;
             gBigFileRequests[i].Size = 0;
             gBigFileRequests[i].Flags = flags;
             gBigFileRequests[i].CallbackData = callbackData;
-            gBigFileRequests[i].Status = 1;
+            gBigFileRequests[i].Status = kBigFile_Waiting;
             gBigFileRequests[i].Handle = 0;
             gBigFileRequests[i].Buffer = 0;
             gBigFileRequests[i].RefCount = 1;
@@ -322,7 +330,7 @@ INCLUDE_ASM("bx/asyncbigfile", isLoaded__13cAsyncBigFilei);
 #ifdef SKIP_ASM
 bool cAsyncBigFile::isLoaded(int index)
 {
-    return gBigFileRequests[index].Status == 3;
+    return gBigFileRequests[index].Status == kBigFile_Loaded;
 }
 #endif
 
@@ -407,7 +415,7 @@ void cAsyncBigFile::releaseFile(int index)
 {
     if (--gBigFileRequests[index].RefCount <= 0) {
         takeThreadLock(gBigFileMutex);
-        if (gBigFileRequests[index].Status == 2) {
+        if (gBigFileRequests[index].Status == kBigFile_Loading) {
             cancelLoad(&gBigFileRequests[index]);
         }
         if (gBigFileRequests[index].Data) {

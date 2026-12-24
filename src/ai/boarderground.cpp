@@ -531,7 +531,7 @@ void cBoarder::func_0012BEE0()
         setControlState(CS_Void);
     }
     func_00106DC0(this);
-    if (RailslideMode == 3 || RailslideMode == 4) {
+    if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy != 0) {
             RiderAnim.setHeadingOffset(EA::Math::kPi);
         } else {

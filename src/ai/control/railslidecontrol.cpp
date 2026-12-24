@@ -25,13 +25,13 @@ void cRailSlideControl::gainFocus(int previous)
     Unknown1F0.RateSlide(0.0f, 3.3333333f);
     RiderAnim.blendOutAll();
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
-        if (RailslideMode == 2) {
+        if (RailslideMode == kRSM_Fakie) {
             RailslideMode = kRSM_Riding;
-        } else if (RailslideMode == 1) {
+        } else if (RailslideMode == kRSM_Riding) {
             RailslideMode = kRSM_Fakie;
         }
     }
-    if (RailslideMode == 4) {
+    if (RailslideMode == kRSM_BS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
@@ -54,7 +54,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.setHeadingOffset(EA::Math::kPi / 2.0f);
         }
         RiderAnim.play(kAID_RS_BSANTIC, 0, PLAY_FROM_START);
-    } else if (RailslideMode == 3) {
+    } else if (RailslideMode == kRSM_FS) {
         if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
@@ -77,7 +77,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.setHeadingOffset(-EA::Math::kPi / 2.0f);
         }
         RiderAnim.play(kAID_RS_FSANTIC, 0, PLAY_FROM_START);
-    } else if (RailslideMode == 2) {
+    } else if (RailslideMode == kRSM_Fakie) {
         if (BoardKind == kBoard_Alpine) {
             if (Entry->IsGoofy) {
                 if (IsRidingFakie) {

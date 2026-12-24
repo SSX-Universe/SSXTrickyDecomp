@@ -573,7 +573,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", update__15cPrewindControlRC11tControlCmd
 #ifdef SKIP_ASM
 void cPrewindControl::update(const tControlCmd& cmd)
 {
-    if (RailslideMode == 0 && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || FinishTime >= 0)) {
+    if (RailslideMode == kRSM_None && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || FinishTime >= 0)) {
         PrewindSpin.RateSlide(0.0f, 2.000505f);
         PrewindFlip.RateSlide(0.0f, 2.000505f);
         cPrewindControlState::Unknown08 = 1;
