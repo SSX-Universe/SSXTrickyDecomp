@@ -9,7 +9,7 @@
 #include "main/riderstats.h"
 #include "ui/textblock.h"
 #include "main/lessonman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include "ai/aiworld.h"
 #include "render/font.h"
@@ -402,7 +402,7 @@ void cLessonMan::render()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->SetBlendMode(0);
-    gShapeRenderer.Unknown10 = 0.15f;
+    gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(0);
     graphics->SetPixelTest(2, 2, 0.08f);
     if (State == kLessonStatePreview || State == kLessonStatePerform) {
@@ -1428,7 +1428,7 @@ INCLUDE_ASM("main/lessonman", _GLOBAL_$I$__10cLessonManP13cAsyncBdrLoadi);
 
 INCLUDE_ASM("main/lessonman", drawPictureScaled__FPvffiff);
 
-INCLUDE_ASM("main/lessonman", setColour__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("main/lessonman", setColour__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("main/lessonman", isOnLastPage__10cLessonMan);
 
@@ -1559,4 +1559,4 @@ INCLUDE_ASM("main/lessonman", func_0014F570);
 
 INCLUDE_ASM("main/lessonman", __tf15cLessonManState);
 
-INCLUDE_ASM("main/lessonman", setColour__14cUnknown337FE8ffff);
+INCLUDE_ASM("main/lessonman", setColour__9c2DRenderffff);

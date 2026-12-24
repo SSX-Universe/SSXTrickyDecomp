@@ -7,7 +7,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"

@@ -30,7 +30,7 @@
 #include "object/objnodes.h"
 #include "render/font.h"
 #include "render/fogman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "realmem.h"
 #include "replay/replay.h"
 #include "sound/bxaudio.h"
@@ -748,7 +748,7 @@ int cGame::unknownSlot6()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        gShapeRenderer.Unknown10 = 0.01f;
+        gShapeRenderer.Depth = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -885,7 +885,7 @@ INCLUDE_ASM("main/game", func_001818C0__Fv);
 void func_001818C0()
 {
     cAppMan::TheAppMan->GraphicsMan->IdentityView();
-    gShapeRenderer.Unknown10 = 0.002f;
+    gShapeRenderer.Depth = 0.002f;
 }
 #endif
 
@@ -911,7 +911,7 @@ INCLUDE_RODATA("main/game", _vt$5cGame);
 
 INCLUDE_ASM("main/game", __tf16cVideoLoadModule);
 
-INCLUDE_ASM("main/game", setColour__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/game", setColour__9c2DRenderRC4tRGB);
 
 INCLUDE_ASM("main/game", func_00181A58__Fv);
 
@@ -1025,7 +1025,7 @@ INCLUDE_RODATA("main/game", _vt$11cGameModule);
 
 INCLUDE_ASM("main/game", __tf10cGameState);
 
-INCLUDE_ASM("main/game", setColour__14cUnknown337FE8fff);
+INCLUDE_ASM("main/game", setColour__9c2DRenderfff);
 
 INCLUDE_ASM("main/game", onShow__11cLoadModule);
 

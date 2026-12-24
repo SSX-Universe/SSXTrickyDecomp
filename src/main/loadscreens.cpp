@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "main/memcard.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/textblock.h"
 #include "bx/appman.h"
 #include "main/loadscreens.h"
@@ -70,7 +70,7 @@ int cStartScreen::unknownSlot2()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        gShapeRenderer.Unknown10 = 0.01f;
+        gShapeRenderer.Depth = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -108,7 +108,7 @@ int cStartScreen::unknownSlot6()
     graphics->IdentityView();
     graphics->SetPixelTest(2, 0, 0.08f);
     graphics->SetDrawLayer(6);
-    gShapeRenderer.Unknown10 = 0.01f;
+    gShapeRenderer.Depth = 0.01f;
     graphics->SetBlendMode(3);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
@@ -410,7 +410,7 @@ INCLUDE_ASM("main/loadscreens", func_001844C8);
 
 INCLUDE_ASM("main/loadscreens", func_00184508__FPvi);
 
-INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/loadscreens", func_00184528__9c2DRenderRC4tRGB);
 
 INCLUDE_ASM("main/loadscreens", func_00184538__FPv);
 
