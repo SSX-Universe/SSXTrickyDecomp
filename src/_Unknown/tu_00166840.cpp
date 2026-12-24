@@ -217,15 +217,15 @@ void cGameData::setSinglePad(int pad)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        D_0032B390.clearSlot(i);
+        gGameData.clearSlot(i);
     }
-    D_0032B390.setupSlot(0, pad, 0);
-    for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
-        if (D_0032B390.getRoster()->Entries[i].SlotId == pad) {
+    gGameData.setupSlot(0, pad, 0);
+    for (i = 0; i < gGameData.getRoster()->Count; i++) {
+        if (gGameData.getRoster()->Entries[i].SlotId == pad) {
             break;
         }
     }
-    if (i >= D_0032B390.getRoster()->Count) {
+    if (i >= gGameData.getRoster()->Count) {
         int pads[2];
         pads[0] = pad;
         pads[1] = 0;
@@ -233,9 +233,9 @@ void cGameData::setSinglePad(int pad)
             pads[1] = 1;
         }
         int next = 0;
-        for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
-            if (D_0032B390.getRoster()->Entries[i].SlotId != -1) {
-                D_0032B390.getRoster()->Entries[i].SlotId = pads[next++];
+        for (i = 0; i < gGameData.getRoster()->Count; i++) {
+            if (gGameData.getRoster()->Entries[i].SlotId != -1) {
+                gGameData.getRoster()->Entries[i].SlotId = pads[next++];
             }
         }
     }
@@ -246,6 +246,6 @@ INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$freeReplayFile__9cGameData);
 
 INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$freeReplayFile__9cGameData);
 #ifdef SKIP_ASM
-cGameData D_0032B390; // its constructor and the colours make the initialiser
+cGameData gGameData; // its constructor and the colours make the initialiser
 tAIUnknown32ECA0 gBeatenRecords[5] = { { 0 } };
 #endif

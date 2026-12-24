@@ -33,7 +33,7 @@ void renderModels(cCourseData* obj)
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Unknown38INodes[j];
             int count;
-            if (D_0032B390.getRoster()->Mode == 3 || D_0032B390.getRoster()->Mode == 5) {
+            if (gGameData.getRoster()->Mode == 3 || gGameData.getRoster()->Mode == 5) {
                 count = inode->NumModelsAndGemsInside;
             } else {
                 count = inode->NumModelsInside;

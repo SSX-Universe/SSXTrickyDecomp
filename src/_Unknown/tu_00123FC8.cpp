@@ -147,7 +147,7 @@ void cBoarder::checkOpponentCollisions()
                 mass = getMass();
                 otherMass = other->getMass();
                 normal = !(other->Position - Position);
-                if (!D_0032B390.Roster.getMode()) {
+                if (!gGameData.Roster.getMode()) {
                     impulse = 250.59537f;
                 }
                 t4Vector push = 6.6016498f * normal;
@@ -206,7 +206,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         hardness = 0.0f;
     }
     float limit = 733.9661f;
-    if (!D_0032B390.Roster.Mode) {
+    if (!gGameData.Roster.Mode) {
         limit = 530.50287f;
     }
     if (limit < hardness || MotionState == 3) {

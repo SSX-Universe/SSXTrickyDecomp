@@ -109,7 +109,7 @@ These come from the project owner, and breaking them gets the work reverted.
   - same-value reassignments or dead stores;
   - read-backs;
   - casts that only steer code generation;
-  - **locals or temporaries that exist only to change register allocation.** For example, `Table* t = &D_0032B390; Options* o = &t->Options;` written to force a pointer into a register is banned; write `&D_0032B390.Options`. A value that is named and used only once may stay if its name says something true that a reader would miss (`doc/styleguide.md`, "Code layout", has the rule);
+  - **locals or temporaries that exist only to change register allocation.** For example, `Table* t = &gGameData; Options* o = &t->Options;` written to force a pointer into a register is banned; write `&gGameData.Options`. A value that is named and used only once may stay if its name says something true that a reader would miss (`doc/styleguide.md`, "Code layout", has the rule);
   - If only a trick like that would make it match, keep the natural version as a partial and note the trick as a lead in `doc/problematic_functions.md`.
 - **Statement order** may differ from the most natural order only when that order is what makes the function match.
 - **Names come from evidence**:

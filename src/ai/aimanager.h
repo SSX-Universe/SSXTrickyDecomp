@@ -103,7 +103,7 @@ public:
     /* 0x7C */ int NumberOfPlayersAllocated; // a count (of Players)
     /* 0x80 */ int NumberOfComputersAllocated; // the number of computer riders (func_00115100)
     /* 0x84 */ int Unknown84; // a count too: Players holds NumberOfPlayersAllocated + Unknown84 (startReplayCamera)
-    // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
+    // a count (the array at 0xC4 and the table gGameData have this many entries)
     /* 0x88 */ int NumberOfRidersAllocated;
     /* 0x8C */ cPlayer* Players[4];
     /* 0x9C */ cComputer* Computers[6];

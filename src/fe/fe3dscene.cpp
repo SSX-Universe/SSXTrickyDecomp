@@ -608,7 +608,7 @@ void tFE3DUnknown70::showMedals(int flag)
             findByHashName(&cAppMan::TheAppMan->FE3D->Scene, bxStringHash(kMedalModelNames[i])));
         if (thing) {
             if (cAppMan::TheAppMan->FE3D->UnknownF0 == 2 && flag) {
-                switch (D_0032B390.getMedal(D_0032B390.getRoster()->Mode, D_003A8AF0[i])) {
+                switch (gGameData.getMedal(gGameData.getRoster()->Mode, D_003A8AF0[i])) {
                 case 0:
                     signalInstance(thing, 2, 2.0f);
                     signalInstance(thing, 4, 1.0f);
@@ -727,13 +727,13 @@ cFE3D::cFE3D(int flag)
     UnknownF4 = 0;
     cAppMan::TheAppMan->LoadStep = 0;
     Video = 0;
-    D_0032B390.Unknown3710 = 0;
+    gGameData.Unknown3710 = 0;
     if (flag) {
-        D_0032B390.Unknown3260 = 1;
+        gGameData.Unknown3260 = 1;
     }
     gAnimBankMan.init(0x7D3E8);
     Unknown08 = 0;
-    NumPlayers = D_0032B390.countPlayers();
+    NumPlayers = gGameData.countPlayers();
     setNumPlayers(NumPlayers);
 }
 #endif
@@ -780,12 +780,12 @@ void cFE3D::setNumPlayers(char value)
 {
     if (value < NumPlayers) {
         for (int i = value; i < NumPlayers; i++) {
-            D_0032B390.clearSlot(i);
+            gGameData.clearSlot(i);
         }
     } else if (NumPlayers < value) {
         char count = value - static_cast<unsigned char>(NumPlayers);
         for (int i = 0; i < count; i++) {
-            D_0032B390.setupSlot(NumPlayers + i, NumPlayers + i, 0);
+            gGameData.setupSlot(NumPlayers + i, NumPlayers + i, 0);
         }
     }
     NumPlayers = value;
@@ -813,7 +813,7 @@ INCLUDE_ASM("fe/fe3dscene", gainFocus__5cFE3D);
 void cFE3D::gainFocus()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     if (options != 0) {
         graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->DisplayFormat));
     }
@@ -833,7 +833,7 @@ void cFE3D::gainFocus()
     for (int i = 0; i < 2; i++) {
         Inputs[i]->Unknown4C = 10;
     }
-    if (D_0032B390.Unknown3260 == 1) {
+    if (gGameData.Unknown3260 == 1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
         intro->func_002ABB50(gpStartState);
@@ -844,7 +844,7 @@ void cFE3D::gainFocus()
         static_cast<cFE3DStateVideo*>(Video)->func_002ABB50(intro);
         Video->onCreateScreen();
         StateStack.push(Video);
-        D_0032B390.Unknown3260 = 2;
+        gGameData.Unknown3260 = 2;
     } else {
         StateStack.push(gpStartState);
     }
@@ -903,15 +903,15 @@ void cFE3D::Init()
     Unknown10->func_0023BE90("data/char/brdps2.big", 0);
     Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
     cAppMan::TheAppMan->LoadStep = 6;
-    for (int i = 0; i < D_0032B390.countPlayers(); i++) {
-        char* slot = D_0032B390.getSlotIdPointer(i);
+    for (int i = 0; i < gGameData.countPlayers(); i++) {
+        char* slot = gGameData.getSlotIdPointer(i);
         if (slot != 0 && *slot >= 0) {
             Inputs[*slot]->Unknown44 = i;
-            Unknown7C[i].setUnknown1(findCharacterPlace(D_0032B390.getRiderId(*slot)));
+            Unknown7C[i].setUnknown1(findCharacterPlace(gGameData.getRiderId(*slot)));
         }
     }
-    if (D_0032B390.countPlayers() == 0) {
-        D_0032B390.setupSlot(0, 0, cAppMan::TheAppMan->FE3D->getCharacterAt(4));
+    if (gGameData.countPlayers() == 0) {
+        gGameData.setupSlot(0, 0, cAppMan::TheAppMan->FE3D->getCharacterAt(4));
         setNumPlayers(1);
     }
     for (int i = 0; i < 12; i++) {
@@ -991,7 +991,7 @@ void cFE3D::Init()
         Sound->startMenuMusic();
     }
     cAppMan::TheAppMan->LoadStep = 9;
-    switch (D_0032B390.Unknown3260) {
+    switch (gGameData.Unknown3260) {
     case 16:
         startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
@@ -1049,7 +1049,7 @@ int cFE3D::unknownSlot6()
         graphics->IdentityView();
         graphics->SetBlendMode(3);
         graphics->SetPixelTest(2, 2, 0.08f);
-        D_00337FE8.Unknown10 = 2.0f;
+        gShapeRenderer.Unknown10 = 2.0f;
         graphics->SetAlphaSort(1, 0);
         Scene.renderText();
         graphics->SetAlphaSort(saved, 0);
@@ -1075,9 +1075,9 @@ void cFE3D::unknownSlot5()
     VideoStreams->update();
     if (Unknown06 != 0) {
         if (Unknown06 == 1) {
-            if (D_0032B390.Unknown3710 == 1) {
+            if (gGameData.Unknown3710 == 1) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
-            } else if (D_0032B390.Roster.Mode == 6) {
+            } else if (gGameData.Roster.Mode == 6) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
             } else if (NumPlayers == 2) {
                 cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
@@ -1140,24 +1140,24 @@ INCLUDE_ASM("fe/fe3dscene", func_002657A8__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::func_002657A8()
 {
-    D_0032B390.Roster.TimeToBeat = 0;
-    switch (D_0032B390.getRoster()->Mode) {
+    gGameData.Roster.TimeToBeat = 0;
+    switch (gGameData.getRoster()->Mode) {
     case 1:
-        D_0032B390.Roster.Count = NumPlayers;
+        gGameData.Roster.Count = NumPlayers;
         break;
     case 6:
-        D_0032B390.Roster.Count = 1;
-        D_0032B390.Roster.Course = kVenueTrickTutorial;
+        gGameData.Roster.Count = 1;
+        gGameData.Roster.Course = kVenueTrickTutorial;
         break;
     case 7:
-        D_0032B390.Roster.TimeToBeat = D_0032B390.getRecords(2, D_0032B390.getRoster()->Course)->Entries[0].Value;
-        D_0032B390.Roster.Count = NumPlayers;
+        gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
+        gGameData.Roster.Count = NumPlayers;
         break;
     default:
-        D_0032B390.Roster.Count = D_0032B390.Options.Unknown16B0;
+        gGameData.Roster.Count = gGameData.Options.Unknown16B0;
         break;
     }
-    D_0032B390.setupRoster();
+    gGameData.setupRoster();
     Unknown06 = 1;
 }
 #endif
@@ -1227,7 +1227,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00265AF8__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::func_00265AF8()
 {
-    return (D_0032B390.Unknown3260 & 3) == 0;
+    return (gGameData.Unknown3260 & 3) == 0;
 }
 #endif
 

@@ -631,15 +631,15 @@ void cAnimBankMan::loadRace(int immediate)
     loadBank(1, immediate);
     loadBank(2, immediate);
     loadBank(3, immediate);
-    for (int i = 0; i < D_0032B390.getRoster()->Count; i++) {
-        if (D_0032B390.getRoster()->Entries[i].SlotId >= 0) {
-            int rider = D_0032B390.getRoster()->Entries[i].Rider;
-            int style = D_0032B390.getRoster()->Entries[i].BoardKind;
+    for (int i = 0; i < gGameData.getRoster()->Count; i++) {
+        if (gGameData.getRoster()->Entries[i].SlotId >= 0) {
+            int rider = gGameData.getRoster()->Entries[i].Rider;
+            int style = gGameData.getRoster()->Entries[i].BoardKind;
             bool seen = false;
             for (int j = 0; j < i && !seen; j++) {
-                if (D_0032B390.getRoster()->Entries[j].SlotId >= 0) {
-                    seen = D_0032B390.getRoster()->Entries[j].Rider == rider &&
-                        D_0032B390.getRoster()->Entries[j].BoardKind == style;
+                if (gGameData.getRoster()->Entries[j].SlotId >= 0) {
+                    seen = gGameData.getRoster()->Entries[j].Rider == rider &&
+                        gGameData.getRoster()->Entries[j].BoardKind == style;
                 }
             }
             if (!seen) {

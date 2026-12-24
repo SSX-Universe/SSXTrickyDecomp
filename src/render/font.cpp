@@ -168,7 +168,7 @@ void cFont::text(float x, float y, const char* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
 }
 #endif
 
@@ -185,7 +185,7 @@ void cFont::text(float x, float y, const unsigned short* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
 }
 #endif
 
@@ -238,18 +238,18 @@ void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
     vsprintf(buffer, format, args);
 
     int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
-    tARGB colour = D_00337FE8.Colour;
-    D_00337FE8.Colour.R = 0.0f;
-    D_00337FE8.Colour.G = 0.0f;
-    D_00337FE8.Colour.B = 0.0f;
+    tARGB colour = gShapeRenderer.Colour;
+    gShapeRenderer.Colour.R = 0.0f;
+    gShapeRenderer.Colour.G = 0.0f;
+    gShapeRenderer.Colour.B = 0.0f;
     if (layer < 0) {
         layer = 0;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
-    D_00337FE8.Colour.R = colour.R;
-    D_00337FE8.Colour.G = colour.G;
-    D_00337FE8.Colour.B = colour.B;
+    gShapeRenderer.Colour.R = colour.R;
+    gShapeRenderer.Colour.G = colour.G;
+    gShapeRenderer.Colour.B = colour.B;
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
@@ -265,18 +265,18 @@ void cFont::textShadowed(float scale, float x, float y, const unsigned short* fo
     USTR_vsprintf(buffer, format, args);
 
     int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer() - 1;
-    tARGB colour = D_00337FE8.Colour;
-    D_00337FE8.Colour.R = 0.0f;
-    D_00337FE8.Colour.G = 0.0f;
-    D_00337FE8.Colour.B = 0.0f;
+    tARGB colour = gShapeRenderer.Colour;
+    gShapeRenderer.Colour.R = 0.0f;
+    gShapeRenderer.Colour.G = 0.0f;
+    gShapeRenderer.Colour.B = 0.0f;
     if (layer < 0) {
         layer = 0;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
-    D_00337FE8.Colour.R = colour.R;
-    D_00337FE8.Colour.G = colour.G;
-    D_00337FE8.Colour.B = colour.B;
+    gShapeRenderer.Colour.R = colour.R;
+    gShapeRenderer.Colour.G = colour.G;
+    gShapeRenderer.Colour.B = colour.B;
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
@@ -472,7 +472,7 @@ INCLUDE_ASM("render/font", drawTyped__12cTextPrinterifffPCUsiii);
 void cTextPrinter::drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count,
                                    int shadow, int unknown)
 {
-    float alpha = D_00337FE8.Colour.A;
+    float alpha = gShapeRenderer.Colour.A;
     if (count == -1) {
         switch (align) {
         case 0:
@@ -535,7 +535,7 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
     if (count > 0 && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
-    D_00337FE8.Colour.A *= 0.5f;
+    gShapeRenderer.Colour.A *= 0.5f;
     text = next;
     switch (align) {
     case 0:
@@ -561,7 +561,7 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
         break;
     }
     Unknown00->textExtent(text, 0, scale);
-    D_00337FE8.Colour.A = alpha;
+    gShapeRenderer.Colour.A = alpha;
 }
 #endif
 
@@ -628,7 +628,7 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
     float height = Unknown00->MaxCharHeight * scale;
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     if (gTextCursorVisible && cursor) {
-        D_00337FE8.drawRect(x + width + 3.0f, y, 10.0f, height);
+        gShapeRenderer.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
     if (count > 0 && length >= count && Unknown04) {
         gpBXAudio->func_00214DD0();

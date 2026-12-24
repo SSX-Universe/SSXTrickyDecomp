@@ -171,7 +171,7 @@ void cBoarder::initAlways()
     GridCell = -1;
     PrevGridCell = -1;
     PrevRanking = -1;
-    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = gGameData.getRoster();
     RaceRanking = 0;
     TimeWarp = 1.0f;
     BoostWarp = 0.0f;
@@ -729,9 +729,9 @@ void cBoarder::resetToPath(float time)
     if (Unknown41C == 1) {
         gpBXAudio->PlayFinishLine(this);
     }
-    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == 0) {
-        if (D_0032B390.Roster.Count >= 2) {
+        if (gGameData.Roster.Count >= 2) {
             float sum = -DistanceLeft;
             for (int i = 0; i < roster->Count; i++) {
                 sum += cAppMan::TheAppMan->Game->getRider(i)->DistanceLeft;
@@ -739,7 +739,7 @@ void cBoarder::resetToPath(float time)
             startReset(sum / (roster->Count - 1), time);
             return;
         }
-    } else if (D_0032B390.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != 8 &&
+    } else if (gGameData.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Course != 8 &&
                (roster->Mode == 2 || roster->Mode == 7 || roster->Mode == 4)) {
         int place = RaceRanking >= roster->Count - 1 ? RaceRanking - 1 : RaceRanking + 1;
         float speed = 0.0f;
@@ -802,7 +802,7 @@ void cBoarder::putAtPath(float height, int avoid)
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
-        for (int i = 0; i < D_0032B390.Roster.Count; i++) {
+        for (int i = 0; i < gGameData.Roster.Count; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
             if (other != this && ~(other->Position - PathPos) < 1000.0f) {
                 riders[count].Rider = other;
@@ -1963,7 +1963,7 @@ void cBoarder::doFinishEvent()
 {
     if (FinishTime < 0) {
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
-        if ((D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) && FinishTime == 0) {
+        if ((gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) && FinishTime == 0) {
             RiderMetrix.Unknown0C = 1;
         }
         if (ViewIndex >= 0) {
@@ -2047,7 +2047,7 @@ INCLUDE_ASM("ai/boarder", flagEventAddPoints__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventAddPoints(int points)
 {
-    switch (D_0032B390.Roster.Mode) {
+    switch (gGameData.Roster.Mode) {
     case 3:
     case 5:
         flagEventBoostPowerUp(RiderMetrix.evAddPoints(points));
@@ -2060,7 +2060,7 @@ INCLUDE_ASM("ai/boarder", flagEventTrickMultiplier__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTrickMultiplier(float value)
 {
-    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
         if (MotionState == 1 || MotionState == 3) {
             RiderMetrix.evCollectMultiplier(value);
         }
@@ -2075,7 +2075,7 @@ INCLUDE_ASM("ai/boarder", flagEventPathCheckpoint__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::flagEventPathCheckpoint(int amount)
 {
-    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
         if (FinishTime >= 0) {
             debug_printf("Check Point past finish\n");
             return;
@@ -2090,7 +2090,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         float value = amount;
         RiderMetrix.func_00155C60(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
-    } else if (D_0032B390.Roster.Mode == 2 || D_0032B390.Roster.Mode == 4) {
+    } else if (gGameData.Roster.Mode == 2 || gGameData.Roster.Mode == 4) {
         int points = getLead();
         RiderMetrix.func_00155C60(0, points);
     }
@@ -2102,7 +2102,7 @@ INCLUDE_ASM("ai/boarder", flagEventTimeBonus__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::flagEventTimeBonus(float value)
 {
-    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
         RiderMetrix.addTimeBonus(value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     }
@@ -2131,7 +2131,7 @@ INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E958(float value)
 {
-    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
         flagEventBoostPowerUp(value);
     }
 }
@@ -2141,7 +2141,7 @@ INCLUDE_ASM("ai/boarder", recordWipeout__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::recordWipeout()
 {
-    RiderMetrix.evWipeout(D_0032B390.Roster.Mode == 0);
+    RiderMetrix.evWipeout(gGameData.Roster.Mode == 0);
 }
 #endif
 
@@ -2414,7 +2414,7 @@ INCLUDE_ASM("ai/boarder", isRecord__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::isRecord()
 {
-    tRecordTable* part = D_0032B390.getRecords(0, D_0032B390.Roster.Course);
+    tRecordTable* part = gGameData.getRecords(0, gGameData.Roster.Course);
     return estimateFinishTime() < part->Entries[part->Count - 1].Value;
 }
 #endif

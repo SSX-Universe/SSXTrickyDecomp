@@ -81,7 +81,7 @@ INCLUDE_ASM("main/game", __5cGame);
 cGame::cGame()
 {
     Unknown0C = false;
-    D_0032B390.Unknown3708 = 0;
+    gGameData.Unknown3708 = 0;
 }
 #endif
 
@@ -108,7 +108,7 @@ void cGame::Init()
 {
     cAppMan::TheAppMan->LoadStep = 0;
     cAppMan::TheAppMan->Game = this;
-    cGameData* table = &D_0032B390;
+    cGameData* table = &gGameData;
     tRaceRoster* roster = &table->Roster;
     gPatchTessellator.UploadProgramChainB();
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
@@ -149,7 +149,7 @@ void cGame::Init()
     cAppMan::TheAppMan->LoadStep = 3;
     WorldConf = new ("WorldConf", 0x80000000) cWorldConf;
     WorldConf->initConfigs();
-    CourseConf = &WorldConf->Configs[bracket(0, D_0032B390.Roster.Course, 12)];
+    CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
                      CourseConf->ScreenColour[2] / 255.0f);
     func_00115DB8(AIWorld);
@@ -301,7 +301,7 @@ INCLUDE_ASM("main/game", func_0017F158__FP5cGame);
 #ifdef SKIP_ASM
 int func_0017F158(cGame* game)
 {
-    return D_0032B390.getOptions()->Unknown16A8;
+    return gGameData.getOptions()->Unknown16A8;
 }
 #endif
 
@@ -309,9 +309,9 @@ INCLUDE_ASM("main/game", func_0017F168__5cGamei);
 #ifdef SKIP_ASM
 void cGame::func_0017F168(int value)
 {
-    if (value != D_0032B390.getOptions()->Unknown16A8) {
-        D_0032B390.getOptions()->Unknown16A8 = value;
-        D_0032B390.HasUnsavedChanges = 1;
+    if (value != gGameData.getOptions()->Unknown16A8) {
+        gGameData.getOptions()->Unknown16A8 = value;
+        gGameData.HasUnsavedChanges = 1;
     }
 }
 #endif
@@ -320,7 +320,7 @@ INCLUDE_ASM("main/game", getSplitMode__5cGame);
 #ifdef SKIP_ASM
 bool cGame::getSplitMode()
 {
-    return D_0032B390.getOptions()->Unknown1680 != 0;
+    return gGameData.getOptions()->Unknown1680 != 0;
 }
 #endif
 
@@ -330,9 +330,9 @@ void cGame::setSplitMode(bool value)
 {
     Unknown29C = !value;
     divideScreen(this);
-    if (value != D_0032B390.getOptions()->Unknown1680) {
-        D_0032B390.getOptions()->Unknown1680 = value;
-        D_0032B390.HasUnsavedChanges = 1;
+    if (value != gGameData.getOptions()->Unknown1680) {
+        gGameData.getOptions()->Unknown1680 = value;
+        gGameData.HasUnsavedChanges = 1;
     }
 }
 #endif
@@ -464,9 +464,9 @@ void cGame::createViews()
     for (int i = 0; i < NumViews; i++) {
         Views[i].Camera = new ("Camera", 0x80000000) cBxCamera;
         if (i == 0) {
-            Views[0].Camera->setView(D_0032B390.Options.Cameras[0]);
+            Views[0].Camera->setView(gGameData.Options.Cameras[0]);
         } else if (i == 1) {
-            Views[1].Camera->setView(D_0032B390.Options.Cameras[1]);
+            Views[1].Camera->setView(gGameData.Options.Cameras[1]);
         }
         func_001782A8(CamControl, Views[i].Camera);
         if (i < AI->getNumPlayers()) {
@@ -474,7 +474,7 @@ void cGame::createViews()
             cBoarder* rider;
             // getNumPlayers() here would cost the match (98.2%).
             for (int j = 0; j < AI->NumberOfPlayersAllocated; j++) {
-                int place = D_0032B390.findSlot(AI->Players[j]->Entry->SlotId);
+                int place = gGameData.findSlot(AI->Players[j]->Entry->SlotId);
                 if (place < lowest && last < place) {
                     rider = AI->Players[j];
                     lowest = place;
@@ -557,7 +557,7 @@ INCLUDE_ASM("main/game", getLeader__5cGame);
 int cGame::getLeader()
 {
     int leader = -1;
-    if (D_0032B390.Roster.Mode == 5 || D_0032B390.Roster.Mode == 3) {
+    if (gGameData.Roster.Mode == 5 || gGameData.Roster.Mode == 3) {
         float best = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float score = getView(i)->Boarder->RiderMetrix.Totals.TotalPoints;
@@ -615,7 +615,7 @@ void cGame::restart()
     gWorldTriggerManager->Reset();
     gpBXAudio->RestartEvent();
     cAppMan::TheAppMan->Pads->flush();
-    cGameData* table = &D_0032B390;
+    cGameData* table = &gGameData;
     tRaceRoster* roster = &table->Roster;
     if (roster->Mode == 7) {
         table->Roster.TimeToBeat = table->getRecords(2, roster->Course)->Entries[0].Value;
@@ -656,7 +656,7 @@ void cGame::func_00180C70()
     AI->func_00111108(1, 0);
     resetWorld(AIWorld);
     if (Replay) {
-        D_0032B390.loadReplay();
+        gGameData.loadReplay();
         if (Replay->Loaded) {
             gAnimBankMan.loadMode(1, 1, 0, 0);
         }
@@ -673,7 +673,7 @@ void cGame::gainFocus()
     gWorldTriggerManager->Reset();
     gpBXAudio->InGameInit();
     if (Replay && Replay->Loaded) {
-        OverlayMan->setPad(D_0032B390.ReplayPad);
+        OverlayMan->setPad(gGameData.ReplayPad);
         OverlayMan->showOverlay(9, -1);
         OverlayMan->getReplayOverlay()->setState(1);
     }
@@ -700,7 +700,7 @@ void cGame::unknownSlot5()
         if (Unknown58) {
             return;
         }
-        cGameData* table = &D_0032B390;
+        cGameData* table = &gGameData;
         if (reinterpret_cast<tRiderSetup*>(table)->func_00163F08()) {
             table->Unknown0004 = 0;
             cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
@@ -755,11 +755,11 @@ int cGame::unknownSlot6()
         graphics->IdentityView();
         graphics->SetPixelTest(2, 0, 0.08f);
         graphics->SetDrawLayer(6);
-        D_00337FE8.Unknown10 = 0.01f;
+        gShapeRenderer.Unknown10 = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
-        D_00337FE8.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
+        gShapeRenderer.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
         gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
         Unknown50 = 0;
@@ -892,7 +892,7 @@ INCLUDE_ASM("main/game", func_001818C0__Fv);
 void func_001818C0()
 {
     cAppMan::TheAppMan->GraphicsMan->IdentityView();
-    D_00337FE8.Unknown10 = 0.002f;
+    gShapeRenderer.Unknown10 = 0.002f;
 }
 #endif
 

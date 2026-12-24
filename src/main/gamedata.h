@@ -4,7 +4,7 @@
 #include "_Unknown/tu_00168360.h"
 #include "ai/trickname.h"
 
-// The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders
+// The game-data table at gGameData (unnamed; the code that works on it is `main/gamedata`): the riders
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 
@@ -200,7 +200,7 @@ public:
 };
 
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
-// roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
+// roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen
 // reads them through widgets.
 // Descriptive name: The options and the progress that are saved.
 class tGameOptions {
@@ -767,7 +767,8 @@ public:
     /* 0x3890 */ int MaxStats[4][4];
     /* 0x38D0 */ int MinStats[4][4];
 };
-extern cGameData D_0032B390;
+// Descriptive name: The game's data: options, roster, player slots and records.
+extern cGameData gGameData;
 
 // Descriptive names. The three record lists of a course (tCourseRecords). An enum: with an int here the stores into the
 // list below come in another order than retail's.

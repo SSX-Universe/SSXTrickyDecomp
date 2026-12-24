@@ -583,10 +583,10 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     entry->IsGoofy = info->Unknown04;
     entry->SlotId = slot->Id;
     entry->PadConfig = slot->PadConfig;
-    entry->Slot = D_0032B390.findSlot(slot->Id);
+    entry->Slot = gGameData.findSlot(slot->Id);
     entry->BoardKind = board->Unknown08;
     entry->Unknown67 = entry->Unknown66 = -1;
-    if (D_0032B390.Roster.Mode == 6) {
+    if (gGameData.Roster.Mode == 6) {
         entry->Unknown78 = false;
         entry->Unknown7C = false;
     } else {
@@ -595,7 +595,7 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     }
     entry->StartBoost = 0.0f;
     entry->Unknown80 = static_cast<tEntryValue>(2);
-    entry->Rank = D_0032B390.getRank(slot->Id);
+    entry->Rank = gGameData.getRank(slot->Id);
     entry->Unknown4C = func_0016B1F8(record->Unknown00, info->Outfit);
     entry->Unknown50 = func_0016B220(record->Unknown00, info->Outfit);
     entry->Unknown54 = func_0016B248(record->Unknown00, info->Outfit);
@@ -608,7 +608,7 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         entry->Unknown4C = static_cast<tEntryValue>(0x54);
         entry->Unknown58 = static_cast<tEntryValue>(12);
         entry->Unknown48 = static_cast<tEntryValue>(0x91);
-        if (D_0032B390.Roster.Mode != 6) {
+        if (gGameData.Roster.Mode != 6) {
             entry->Unknown3C = static_cast<tRiderId>(1);
             entry->Scale = 0.8f;
         }
@@ -638,7 +638,7 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
             float value = record->Unknown0C[index];
-            if ((gCheatMaxAttrib || raised) && D_0032B390.getRoster()->Mode != 6) {
+            if ((gCheatMaxAttrib || raised) && gGameData.getRoster()->Mode != 6) {
                 entry->Stats[index] = record->StatScale[i];
             } else {
                 entry->Stats[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);

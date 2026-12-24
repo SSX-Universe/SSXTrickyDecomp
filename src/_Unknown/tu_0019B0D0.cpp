@@ -643,5 +643,5 @@ void cUnknown337FE8::drawTriangle(float x1, float y1, float x2, float y2, float 
 
 INCLUDE_ASM("_Unknown/tu_0019B0D0", _GLOBAL_$I$__14cUnknown337FE8);
 #ifdef SKIP_ASM
-cUnknown337FE8 D_00337FE8;
+cUnknown337FE8 gShapeRenderer;
 #endif

@@ -128,7 +128,7 @@ public:
 
     /* 0x000 */ int Count;
     /* 0x004 */ int Current;
-    /* 0x008 */ tCameraCut Default; // used while D_0032B390.Options.Unknown16B4 is clear
+    /* 0x008 */ tCameraCut Default; // used while gGameData.Options.Unknown16B4 is clear
     /* 0x024 */ tCameraCut Entries[0x80];
 };
 // A running count and byte sum of the data written to a saved replay (SSX 3's tWriteCheckSum).

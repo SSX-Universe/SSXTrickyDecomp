@@ -412,8 +412,8 @@ cHUDOverlay::cHUDOverlay()
     gHUDLayouts[2].Entries[49] = (tHUDEntry){445.0f, 140.0f, 0x60, 1.0f, 1.0f};
     gHUDLayouts[2].Entries[50] = (tHUDEntry){515.0f, 140.0f, 0x60, 1.0f, 1.0f};
     gHUDLayouts[2].Entries[52] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
-    int course = D_0032B390.getRoster()->getCourse();
-    int mode = D_0032B390.getRoster()->getMode();
+    int course = gGameData.getRoster()->getCourse();
+    int mode = gGameData.getRoster()->getMode();
     if (mode == 3 && course == 6) {
         Unknown0F8[0] = 800000;
         Unknown0F8[1] = 500000;
@@ -460,7 +460,7 @@ cHUDOverlay::cHUDOverlay()
             Unknown0F8[2] = 150000;
         }
     }
-    int raceCourse = D_0032B390.getRoster()->getCourse();
+    int raceCourse = gGameData.getRoster()->getCourse();
     Unknown108 = 0xB000;
     Unknown10C = 0x4002B9C0;
     Unknown104 = 0;
@@ -469,11 +469,11 @@ cHUDOverlay::cHUDOverlay()
         Unknown108 = 0xB400;
         Unknown10C = 0x4002BDC0;
     }
-    if (D_0032B390.Roster.Count >= 2) {
+    if (gGameData.Roster.Count >= 2) {
         Unknown108 |= 0x200;
         Unknown10C |= 0x300;
     }
-    int raceMode = D_0032B390.getRoster()->getMode();
+    int raceMode = gGameData.getRoster()->getMode();
     if (raceMode == 6) {
         Unknown108 &= ~0x40000000;
         Unknown10C &= ~0x40000000;
@@ -557,7 +557,7 @@ void cHUDOverlay::findTrackMarkers()
         for (int j = 0; j < path->NumEvents; j++, event++) {
             switch (event->Type) {
             case 12:
-                if (D_0032B390.Roster.Course == 8) {
+                if (gGameData.Roster.Course == 8) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 0; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
@@ -577,7 +577,7 @@ void cHUDOverlay::findTrackMarkers()
                 }
                 break;
             case 13:
-                if (D_0032B390.Roster.Course == 8) {
+                if (gGameData.Roster.Course == 8) {
                     float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 1; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
@@ -678,7 +678,7 @@ void cHUDOverlay::updateOverlay()
         cScreenOverlay::updateOverlay();
         return;
     }
-    switch (D_0032B390.Roster.Mode) {
+    switch (gGameData.Roster.Mode) {
     case 1:
     case 2:
     case 4:
@@ -739,7 +739,7 @@ void cHUDOverlay::updateOverlay()
             }
             rider->Unknown07C = rateslide(rider->Unknown07C, boarder->BoostPowerBar, 0.3f * (1.0f / 60.0f));
             rider->Unknown080 = rateslide(rider->Unknown080, score.getCurTrickPower(), 0.3f * (1.0f / 60.0f));
-            if (D_0032B390.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->func_0014EF00()) {
+            if (gGameData.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->func_0014EF00()) {
                 rider->Unknown07C = boarder->BoostPowerBar;
                 if (boarder->UberStateSec >= 20.0f) {
                     for (int j = 0; j < 14; j++) {
@@ -810,7 +810,7 @@ void cHUDOverlay::updateOverlay()
             if (boarder->IsRidingFakie != boarder->Entry->IsGoofy) {
                 rider->Unknown0A4 = true;
             }
-            if (D_0032B390.getRoster()->getMode() == 3 || D_0032B390.getRoster()->getMode() == 5) {
+            if (gGameData.getRoster()->getMode() == 3 || gGameData.getRoster()->getMode() == 5) {
                 if (rider->Unknown098 > 0.0f) {
                     rider->Unknown098 += 1.0f / 120.0f;
                     if (rider->Unknown098 > 1.0f) {
@@ -912,7 +912,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         if (medal) {
             int shape = medal + 0x26;
             const tHUDEntry& entry = *getEntry(36);
-            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
             float scale = entry.ScaleX + getBounceOffset(rider->Unknown098, 0.7f);
             drawPicture(shape, left + entry.X, top + entry.Y, entry.Flags, scale, scale);
         }
@@ -932,7 +932,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             float size = rider->Unknown00C[i].Unknown0;
             float scale = meter.ScaleX;
             int shape = 0x15;
-            D_00337FE8.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
             if (rider->Unknown00C[i].Unknown4) {
                 last = i;
                 shape = gHUDNumberScales[i].Unknown08;
@@ -942,7 +942,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                           scale * size, size);
         }
         graphics->SetDrawLayer(layer);
-        D_00337FE8.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(meterAlpha, 1.0f, 1.0f, 1.0f);
         {
             const tHUDEntry& part = *getEntry(15);
             drawPicture(0x17, x + part.X, y + part.Y, part.Flags, part.ScaleX, part.ScaleY);
@@ -975,14 +975,14 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 } else if (spin < -1.0f) {
                     spin = -(spin + 2.0f);
                 }
-                D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-                D_00337FE8.Colour.A *= meterAlpha;
+                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.Colour.A *= meterAlpha;
                 drawPicture(0x25, entryX, entryY - rider->Unknown0AC, entry.Flags, entry.ScaleX * spin, entry.ScaleY);
             } else {
                 rider->Unknown0B0 = 1.0f;
                 rider->Unknown0AC = 0.0f;
-                D_00337FE8.setColour(tARGB(0.7f, 1.0f, 1.0f, 1.0f));
-                D_00337FE8.Colour.A *= meterAlpha;
+                gShapeRenderer.setColour(tARGB(0.7f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.Colour.A *= meterAlpha;
                 drawPicture(0x26, entryX, entryY - rider->Unknown0AC, entry.Flags, entry.ScaleX, entry.ScaleY);
             }
         }
@@ -992,8 +992,8 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             rider->Unknown0C0 = true;
             float entryX = x + first.X + second.X;
             float entryY = y + first.Y + second.Y - rider->Unknown0AC;
-            D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-            D_00337FE8.Colour.A *= alpha;
+            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.Colour.A *= alpha;
             int count = boarder->RiderMetrix.Totals.NumUberTricks;
             for (int i = 0; i < 6; i++) {
                 const tHUDEntry& entry = *getEntry(kHUDLetters[i].Entry);
@@ -1017,11 +1017,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 int layer = graphics->GetDrawLayer();
                 graphics->SetDrawLayer(8);
                 if (gHUDNumberScales[last].Unknown08 == 0x12) {
-                    D_00337FE8.setColour(1.0f, 246.0f / 255.0f, 56.0f / 255.0f, 36.0f / 255.0f);
+                    gShapeRenderer.setColour(1.0f, 246.0f / 255.0f, 56.0f / 255.0f, 36.0f / 255.0f);
                 } else if (gHUDNumberScales[last].Unknown08 == 0x13) {
-                    D_00337FE8.setColour(1.0f, 243.0f / 255.0f, 168.0f / 255.0f, 16.0f / 255.0f);
+                    gShapeRenderer.setColour(1.0f, 243.0f / 255.0f, 168.0f / 255.0f, 16.0f / 255.0f);
                 } else {
-                    D_00337FE8.setColour(1.0f, 251.0f / 255.0f, 251.0f / 255.0f, 86.0f / 255.0f);
+                    gShapeRenderer.setColour(1.0f, 251.0f / 255.0f, 251.0f / 255.0f, 86.0f / 255.0f);
                 }
                 switch (frame) {
                 case 5:
@@ -1059,7 +1059,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     }
     if (Unknown104 & 0x80) {
         const tHUDEntry& entry = *getEntry(12);
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         if (rider->Unknown0A4) {
             drawPicture(0x18, left + entry.X, top + entry.Y, entry.Flags, entry.ScaleX, entry.ScaleY);
         }
@@ -1070,7 +1070,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         const tHUDEntry& bar = *getEntry(7);
         const tHUDEntry& track = *getEntry(8);
         graphics->SetDrawLayer(10);
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         float x = left + bar.X + track.X;
         float y = top + bar.Y + track.Y;
         if (layout == 0 || layout == 1) {
@@ -1093,7 +1093,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     } else {
                         fade = (1.0f - fade) * alpha;
                     }
-                    D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                    gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                     if (other->Entry->SlotId >= 0) {
                         graphics->SetDrawLayer(9);
                         if (layout == 2) {
@@ -1130,7 +1130,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 } else {
                     fade = (1.0f - fade) * alpha;
                 }
-                D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                 int shape = 0;
                 switch (MarkerTypes[i]) {
                 case 1:
@@ -1164,7 +1164,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         }
         graphics->SetPixelTest(1, 0, 0.08f);
         graphics->SetDrawLayer(layer);
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         const tHUDEntry& end = *getEntry(9);
         if (end.ScaleX > 0.0f) {
             const tHUDEntry& otherEnd = *getEntry(11);
@@ -1210,7 +1210,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 }
                 sprintf(points, "+%d", event.getValue());
                 float x = left + textX;
-                D_00337FE8.setColour(fade, 0.953f, 0.729f, 0.106f);
+                gShapeRenderer.setColour(fade, 0.953f, 0.729f, 0.106f);
                 getFont()->textCentred(size, x, top + nameY - shift, name);
                 getFont()->textCentred(size, x - 15.0f, top + pointsY - shift, points);
             }
@@ -1241,7 +1241,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 narrowText(name, appText(0xE94));
                 sprintf(points, "+%d", event.getValue());
                 float x = left + textX;
-                D_00337FE8.setColour(fade, 0.953f, 0.729f, 0.106f);
+                gShapeRenderer.setColour(fade, 0.953f, 0.729f, 0.106f);
                 getFont()->textCentred(size, x, top + nameY - shift, name);
                 getFont()->textCentred(size, x - 15.0f, top + pointsY - shift, points);
             }
@@ -1263,7 +1263,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     }
                     float x = left + textX;
                     float y = top + textY;
-                    D_00337FE8.setColour((1.0f - event.Time / event.Duration) * alpha, 0.953f, 0.729f, 0.106f);
+                    gShapeRenderer.setColour((1.0f - event.Time / event.Duration) * alpha, 0.953f, 0.729f, 0.106f);
                     getFont()->textCentred(scale, x, y, appText(0xE93));
                 }
             }
@@ -1278,8 +1278,8 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float scale = entry.ScaleX;
                 int layer = graphics->GetDrawLayer();
                 graphics->SetDrawLayer(7);
-                D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-                D_00337FE8.Colour.A = alpha;
+                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.Colour.A = alpha;
                 drawPicture(0x35, x, y, 0x60, scale, scale);
                 graphics->SetDrawLayer(layer);
             }
@@ -1320,11 +1320,11 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     }
                 }
                 scale += rider->Unknown0B8;
-                D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+                gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 graphics->SetDrawLayer(layer + 2);
                 float textWidth = drawNumber(this, rider->Unknown008, entry.Flags, x, y, scale, 0.0f);
                 graphics->SetDrawLayer(layer);
-                D_00337FE8.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
+                gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                 float endWidth = static_cast<tOverlayRecord*>(getOverlayPicture(0x38))->ScaleX + boxHeight * 0.37f;
                 y -= scale * 7.0f;
@@ -1332,7 +1332,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
                 drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
             } else {
-                D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+                gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 drawNumber(this, rider->Unknown008, entry.Flags, left + entry.X, top + entry.Y, scale, 0.0f);
             }
         } else {
@@ -1351,9 +1351,9 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     float y = top + entry.Y + (target.Y - entry.Y) * path;
                     float fade = (1.0f - time) * alpha;
                     if (event.getType() == 3) {
-                        D_00337FE8.setColour(fade, 1.0f, 0.5f, 0.5f);
+                        gShapeRenderer.setColour(fade, 1.0f, 0.5f, 0.5f);
                     } else {
-                        D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                        gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                     }
                     int layer = graphics->GetDrawLayer();
                     if (Unknown104 & 0x2000000) {
@@ -1364,7 +1364,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         tARGB colour;
                         graphics->SetDrawLayer(layer);
                         func_0019E7A0(event.Unknown10, &colour);
-                        D_00337FE8.setColour(fade * colour.A, colour.R, colour.G, colour.B);
+                        gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth = static_cast<tOverlayRecord*>(getOverlayPicture(0x38))->ScaleX + boxHeight * 0.37f;
                         y -= scale * 7.0f;
@@ -1374,7 +1374,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     }
                 } else if (event.getType() == 1) {
                     float time = event.Time / event.Duration;
-                    D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
+                    gShapeRenderer.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
                     drawNumber(this, event.getValue(), entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX, time);
                 } else if (event.getType() == 14) {
                     float time = event.Time / event.Duration;
@@ -1382,7 +1382,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     float scale = target.ScaleX + time * 0.75f;
                     float x = left + target.X;
                     float y = top + target.Y;
-                    D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
+                    gShapeRenderer.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
                     getFont()->textCentred(scale, x, y, appText(0xE41));
                 }
             }
@@ -1397,7 +1397,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float x = left + entry.X;
                 float y = top + entry.Y;
                 if (time < 1.0f) {
-                    D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 1.0f);
+                    gShapeRenderer.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 1.0f);
                     getFont()->textCentred(entry.ScaleX, x, y, appText(0xE59));
                 }
             } else if (event.Type == 10) {
@@ -1405,7 +1405,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float x = left + entry.X;
                 float y = top + entry.Y;
                 if (time < 1.0f) {
-                    D_00337FE8.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
+                    gShapeRenderer.setColour((1.0f - time) * alpha, 1.0f, 1.0f, 1.0f);
                     getFont()->textCentred(entry.ScaleX, x, y, appText(0xE40));
                 }
             }
@@ -1418,7 +1418,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 const tHUDEntry& entry = *getEntry(40);
                 int seconds = EA::Math::floatToInt(time);
                 float part = time - seconds;
-                D_00337FE8.setColour(part * alpha, 230.0f / 255.0f, 24.0f / 255.0f, 24.0f / 255.0f);
+                gShapeRenderer.setColour(part * alpha, 230.0f / 255.0f, 24.0f / 255.0f, 24.0f / 255.0f);
                 drawNumber(this, seconds, entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX + (1.0f - part),
                               0.0f);
             }
@@ -1453,9 +1453,9 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         int suffixes[4] = {0xE44, 0xE54, 0xE58, 0xE45};
         int place = position + 1;
         if (position == 0) {
-            D_00337FE8.setColour(alpha, 243.0f / 255.0f, 186.0f / 255.0f, 27.0f / 255.0f);
+            gShapeRenderer.setColour(alpha, 243.0f / 255.0f, 186.0f / 255.0f, 27.0f / 255.0f);
         } else {
-            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         }
         drawNumber(this, place, entry.Flags, left + entry.X, top + entry.Y, entry.ScaleX, 0.0f);
         float x = left + suffix.X;
@@ -1483,7 +1483,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 tRect extent;
                 unsigned short text[24];
                 formatRaceTime(time, text);
-                D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                 if (entry.Flags & 0x60) {
                     font->textExtent(text, &extent, entry.ScaleX);
                     float x = left + entry.X;
@@ -1504,7 +1504,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (Unknown104 & 0x20000000) {
         const tHUDEntry& entry = *getEntry(51);
         if (entry.ScaleX > 0.0f && (layout == 0 || layout == 1)) {
-            int target = D_0032B390.Roster.TimeToBeat;
+            int target = gGameData.Roster.TimeToBeat;
             cBoarder* first = cAppMan::TheAppMan->Game->Views[0].Boarder;
             cBoarder* second = cAppMan::TheAppMan->Game->Views[1].Boarder;
             bool finished = first->FinishTime >= 0;
@@ -1531,9 +1531,9 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 tRect extent;
                 formatSignedTime(target, text);
                 if (seconds > 0.0f) {
-                    D_00337FE8.setColour(fade, 0.0f, 0.85f, 0.0f);
+                    gShapeRenderer.setColour(fade, 0.0f, 0.85f, 0.0f);
                 } else {
-                    D_00337FE8.setColour(fade, 0.9f, 0.1f, 0.1f);
+                    gShapeRenderer.setColour(fade, 0.9f, 0.1f, 0.1f);
                 }
                 if (entry.Flags & 0x60) {
                     font->textExtent(text, &extent, scale);
@@ -1557,7 +1557,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         char speedText[16];
         char unit[16];
         float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
-        if (D_0032B390.Options.UseMph) {
+        if (gGameData.Options.UseMph) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");
         } else {
@@ -1571,7 +1571,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         float x = left + entry.X;
         float y = top + entry.Y;
         float unitHeight = lineHeight * (entry.ScaleY + bounce);
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         font->textShadowed(scale, x - textWidth, y - lineHeight * scale, speedText);
         font->textShadowed(entry.ScaleY + bounce, x, y - unitHeight, unit);
     }
@@ -1581,7 +1581,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         text[1] = '0' + cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
         text[2] = 0;
         const tHUDEntry& entry = *getEntry(3);
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         font->textShadowed(entry.ScaleX, left + entry.X, top + entry.Y, text);
     }
     if (Unknown104 & 0x400) {
@@ -1600,7 +1600,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     formatText(text, appText(0x116), event.getValue() - 1);
                 }
                 float textWidth = font->textExtent(text, 0, scale);
-                D_00337FE8.setColour(fade, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
+                gShapeRenderer.setColour(fade, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
                 font->textShadowed(scale, left + entry.X - textWidth * 0.5f, top + entry.Y, text);
                 break;
             }
@@ -1616,9 +1616,9 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             x -= font->textExtent(text, 0, scale);
         }
         if (rider->Unknown084 != 1.0f) {
-            D_00337FE8.setColour(alpha, 0.0f, 1.0f, 0.0f);
+            gShapeRenderer.setColour(alpha, 0.0f, 1.0f, 0.0f);
         } else {
-            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         }
         font->textShadowed(scale, x, top + entry.Y, text);
     }
@@ -1629,11 +1629,11 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             if (event.Type == 12) {
                 const tHUDEntry& entry = *getEntry(31);
                 if (event.getValue() == 2) {
-                    D_00337FE8.setColour(alpha, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
+                    gShapeRenderer.setColour(alpha, 1.0f, 224.0f / 255.0f, 35.0f / 255.0f);
                 } else if (event.getValue() == 3) {
-                    D_00337FE8.setColour(alpha, 1.0f, 120.0f / 255.0f, 10.0f / 255.0f);
+                    gShapeRenderer.setColour(alpha, 1.0f, 120.0f / 255.0f, 10.0f / 255.0f);
                 } else if (event.getValue() == 5) {
-                    D_00337FE8.setColour(alpha, 253.0f / 255.0f, 0.0f, 0.0f);
+                    gShapeRenderer.setColour(alpha, 253.0f / 255.0f, 0.0f, 0.0f);
                 }
                 char text[4];
                 text[0] = 'X';
@@ -1654,7 +1654,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             drawWrappedText(text, left + entry.X, top + height - entry.Y, width * 0.4f, entry.ScaleX, colour,
                 entry.Flags);
         } else if (!cAppMan::TheAppMan->Game->LessonMan && boarder->UberStateSec > 0.0f &&
-                   D_0032B390.getRank(boarder->Entry->SlotId) >= 8 && boarder->FinishTime < 0) {
+                   gGameData.getRank(boarder->Entry->SlotId) >= 8 && boarder->FinishTime < 0) {
             cPlayer* player = cAppMan::TheAppMan->Game->AI->getPlayerByPad(boarder->Entry->SlotId);
             float part = boarder->UberStateSec / 5.0f;
             if (part > 1.0f) {
@@ -1673,14 +1673,14 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             }
             int trick = boarder->Unknown28 + 0x19;
             if (cAppMan::TheAppMan->Game->AI->Tick & 0x20) {
-                D_00337FE8.setColour(titleColour);
+                gShapeRenderer.setColour(titleColour);
                 cFont* titleFont = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);
                 titleFont->textCentred(entry.ScaleX, left + entry.X, top + titleY, appText(0xDF2));
             }
             cPauseMenuOverlay* overlay = cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay();
             cGameTrickInfo* info = overlay->func_001BE848();
             info->setTrick(player->Input, boarder->Entry->Rider, trick);
-            D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
             info->draw(player->Input, left + width * 0.5f, top + trickY);
         }
     }
@@ -1695,7 +1695,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 if (time > 1.0f) {
                     int value = event.getValue();
                     time -= 1.0f;
-                    D_00337FE8.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 0.0f);
+                    gShapeRenderer.setColour((1.0f - time) * alpha, 0.0f, 1.0f, 0.0f);
                     formatText(text, appText(0xE29), value);
                     float x = left + entry.X;
                     float textWidth = font->textExtent(text, 0, entry.ScaleY);
@@ -1709,11 +1709,11 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     time -= 1.0f;
                     float fade = (1.0f - time) * alpha;
                     if (event.getValue() < 0) {
-                        D_00337FE8.setColour(fade, 1.0f, 0.0f, 0.0f);
+                        gShapeRenderer.setColour(fade, 1.0f, 0.0f, 0.0f);
                         text[0] = '-';
                         formatRaceTime(-event.getValue(), text + 1);
                     } else {
-                        D_00337FE8.setColour(fade, 0.0f, 1.0f, 0.0f);
+                        gShapeRenderer.setColour(fade, 0.0f, 1.0f, 0.0f);
                         text[0] = '+';
                         formatRaceTime(event.getValue(), text + 1);
                     }
@@ -1726,7 +1726,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         }
     }
     if (Unknown104 & 0x100) {
-        D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
         const tHUDEntry& bar = *getEntry(7);
         const tHUDEntry& track = *getEntry(8);
         for (int i = 0; i < NumMarkers; i++) {
@@ -1750,7 +1750,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 float x = left + bar.X + track.X;
                 float scale = 0.5f;
                 float y = bar.Y + track.Y - lineHeight * scale;
-                D_00337FE8.setColour(fade, 1.0f, 1.0f, 1.0f);
+                gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
                 switch (MarkerTypes[i]) {
                 case 0:
                 case 1:
@@ -1810,7 +1810,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 usprintf(points, "%d", Unknown0F8[2]);
                 break;
             }
-            D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
             if (rider->Unknown098 != 0.0f) {
                 float bounce = getBounceOffset(rider->Unknown098, 0.7f);
                 float nameScale = entry.ScaleX + bounce;
@@ -1832,7 +1832,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             float textWidth = errorFont->textExtent(appText(0x1B8), 0, scale);
             float x = left + width * 0.5f - textWidth * 0.5f;
             float y = top + height - 30.0f;
-            D_00337FE8.setColour(alpha, 1.0f, 198.0f / 255.0f, 0.0f);
+            gShapeRenderer.setColour(alpha, 1.0f, 198.0f / 255.0f, 0.0f);
             errorFont->textShadowed(scale, x, y, appText(0x1B8));
         }
     }

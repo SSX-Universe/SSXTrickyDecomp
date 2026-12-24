@@ -57,7 +57,7 @@ void cFE3DIcon::renderText()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     drawPictureSized(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, Unknown114);
     graphics->SetDrawLayer(saved);
@@ -134,7 +134,7 @@ void cFE3DTiledIcon::renderText()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     drawPictureTiled(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, Unknown114, TileU, TileV);
     graphics->SetDrawLayer(saved);
@@ -361,7 +361,7 @@ void cFE3DProgressBar::renderText()
     default:
         return;
     }
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
     drawPictureTiled(getOverlay(this, Unknown16C), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
@@ -382,7 +382,7 @@ void cFE3DProgressBar::renderText()
     graphics->SetDrawLayer(saved + DrawLayer + 1);
     if (Value < UpperLimit && UpperLimit != -9999.0f) {
         float part = (UpperLimit - Minimum) / range;
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown140));
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown140));
         switch (Direction) {
         case 0:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, part * Size.Vector.X, height, 0,
@@ -959,9 +959,9 @@ void cFE3DWNameEntry::renderText()
                 Unknown11C->setPosition(x + 1.0f, cursorY, 0.0f, 1.0f);
                 Unknown11C->renderText();
             }
-            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(FocusedColour));
+            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(FocusedColour));
         } else {
-            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(UnfocusedColour));
+            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(UnfocusedColour));
         }
         if (text[0] == 'e') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
@@ -1240,7 +1240,7 @@ void cFE3DWSingleLineText::renderText()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     if (IsWideText) {
         if (Shadow) {
             Font->textShadowed(TextScale, Position.Vector.X, Position.Vector.Y,
@@ -1374,7 +1374,7 @@ void cFE3DWColouredText::renderText()
     float x = Position.Vector.X;
     graphics->SetDrawLayer(saved + DrawLayer);
     if (Unknown140 > 0) {
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
         if (IsWideText) {
             unsigned short buffer[256];
             copyTextPart(buffer, static_cast<const unsigned short*>(Text), Unknown140);
@@ -1396,9 +1396,9 @@ void cFE3DWColouredText::renderText()
             }
             x += Font->textExtent(buffer, 0, TextScale);
         }
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Colour));
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     } else {
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
     }
     if (IsWideText) {
         const unsigned short* text = static_cast<const unsigned short*>(Text) + Unknown140 + 1;
@@ -1657,7 +1657,7 @@ void cFE3DScrollingText::renderText()
             if (heading) {
                 tVec4F colour = FocusedColour;
                 colour.X = alpha;
-                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(colour));
+                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B8) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {
@@ -1666,7 +1666,7 @@ void cFE3DScrollingText::renderText()
             } else {
                 tVec4F colour = UnfocusedColour;
                 colour.X = alpha;
-                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(colour));
+                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B4) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {

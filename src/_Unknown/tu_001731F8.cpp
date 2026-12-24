@@ -1319,7 +1319,7 @@ void cBxCamera::stopScene()
     if (Unknown210) {
         for (int i = 0; i < 8; i++) {
             if ((Resources + i)->Unknown10) {
-                for (int j = 0; j < D_0032B390.getRoster()->Count; j++) {
+                for (int j = 0; j < gGameData.getRoster()->Count; j++) {
                     cAppMan::TheAppMan->Game->getRider(j)->RiderAnim.reset();
                 }
                 (Resources + i)->Unknown10 = 0;

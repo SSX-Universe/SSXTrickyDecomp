@@ -42,7 +42,7 @@ void cFE3DDialog::drawBox()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
-    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
     float half = EdgeHeight * 0.5f;
     float overlap = EdgeHeight * 0.16667f;
     float inset = Size.Vector.X * 0.5f * 0.35938f;
@@ -71,7 +71,7 @@ void cFE3DDialog::drawBox()
             drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
-        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
+        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
         width = Size.Vector.X * 0.5f;
         height = EdgeHeight;
         if (func_00268DB0()) {

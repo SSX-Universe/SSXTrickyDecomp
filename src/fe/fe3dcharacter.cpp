@@ -57,8 +57,8 @@ INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 #ifdef SKIP_ASM
 void cFE3DCharacter::applyLooks(int value)
 {
-    D_0032B390.setBoard(value, Board);
-    D_0032B390.setBody(value, Body);
+    gGameData.setBoard(value, Board);
+    gGameData.setBody(value, Body);
 }
 #endif
 
@@ -87,11 +87,11 @@ void cFE3DCharacter::fillEntry()
     const tBoardInfo* board = &gBoardInfo[Rider][Board];
     Entry->IsGoofy = static_cast<tEntryValue>(0);
     Entry->BoardKind = board->Unknown08;
-    Entry->Unknown48 = D_0032B390.func_0016B1D0(Rider, Board);
-    Entry->Unknown50 = D_0032B390.func_0016B220(Rider, 0);
-    Entry->Unknown4C = D_0032B390.func_0016B1F8(Rider, Body);
-    Entry->Unknown58 = D_0032B390.func_0016B270(Rider, 0);
-    Entry->Unknown54 = D_0032B390.func_0016B248(Rider, 0);
+    Entry->Unknown48 = gGameData.func_0016B1D0(Rider, Board);
+    Entry->Unknown50 = gGameData.func_0016B220(Rider, 0);
+    Entry->Unknown4C = gGameData.func_0016B1F8(Rider, Body);
+    Entry->Unknown58 = gGameData.func_0016B270(Rider, 0);
+    Entry->Unknown54 = gGameData.func_0016B248(Rider, 0);
     const tRiderRecord* rider = &gRiderRecords[Rider];
     Entry->Rider = rider->Unknown00;
     Entry->Scale = rider->Unknown24;
@@ -461,7 +461,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
 {
     int result = 0;
-    if ((bit == D_0032B390.getBody(id) && Rider == D_0032B390.getRiderId(id)) || !D_0032B390.hasBody(first, bit)) {
+    if ((bit == gGameData.getBody(id) && Rider == gGameData.getRiderId(id)) || !gGameData.hasBody(first, bit)) {
         result = 1;
     }
     return result;
@@ -473,8 +473,8 @@ INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 int cFE3DCharacter::isSameBody(char first, char id, char bit)
 {
     int result = 0;
-    if (bit == D_0032B390.getBody(id)) {
-        result = Rider == D_0032B390.getRiderId(id);
+    if (bit == gGameData.getBody(id)) {
+        result = Rider == gGameData.getRiderId(id);
     }
     return result;
 }
@@ -485,24 +485,24 @@ INCLUDE_ASM("fe/fe3dcharacter", findFreeBody__14cFE3DCharacterccc);
 char cFE3DCharacter::findFreeBody(char player, char bit, char step)
 {
     char result = bit;
-    char first = *D_0032B390.getSlotIdPointer(player);
+    char first = *gGameData.getSlotIdPointer(player);
     if (player > 0) {
         int taken = 0;
         for (char i = 0; i < player; i++) {
-            if (Rider == D_0032B390.getRiderId(*D_0032B390.getSlotIdPointer(i))) {
+            if (Rider == gGameData.getRiderId(*gGameData.getSlotIdPointer(i))) {
                 taken = 1;
             }
         }
         if (taken) {
             result = 0;
             for (char j = 0; j < player; j++) {
-                if (isSameBody(first, *D_0032B390.getSlotIdPointer(j), 0)) {
+                if (isSameBody(first, *gGameData.getSlotIdPointer(j), 0)) {
                     result = (step + 7) % 7;
                     break;
                 }
             }
         }
-    } else if (!D_0032B390.hasBody(first, bit)) {
+    } else if (!gGameData.hasBody(first, bit)) {
         result = 0;
     }
     return result;
@@ -513,17 +513,17 @@ INCLUDE_ASM("fe/fe3dcharacter", takeLooks__14cFE3DCharacterc);
 #ifdef SKIP_ASM
 void cFE3DCharacter::takeLooks(char value)
 {
-    char id = *D_0032B390.getSlotIdPointer(value);
+    char id = *gGameData.getSlotIdPointer(value);
     char first = 0;
     char second = 0;
-    if (Rider == D_0032B390.getRiderId(id)) {
-        first = D_0032B390.getBoard(id);
-        second = D_0032B390.getBody(id);
+    if (Rider == gGameData.getRiderId(id)) {
+        first = gGameData.getBoard(id);
+        second = gGameData.getBody(id);
     }
-    if (!D_0032B390.hasBoard(id, first)) {
+    if (!gGameData.hasBoard(id, first)) {
         first = 0;
     }
-    second = findFreeBody(value, D_0032B390.hasBody(id, second) ? second : 0, 1);
+    second = findFreeBody(value, gGameData.hasBody(id, second) ? second : 0, 1);
     setBoard(first);
     setBody(second);
 }
@@ -555,7 +555,7 @@ INCLUDE_ASM("fe/fe3dcharacter", hasBoard__14cFE3DCharacteric);
 #ifdef SKIP_ASM
 int cFE3DCharacter::hasBoard(int player, char bit)
 {
-    return D_0032B390.hasBoard(*D_0032B390.getSlotIdPointer(player), bit);
+    return gGameData.hasBoard(*gGameData.getSlotIdPointer(player), bit);
 }
 #endif
 
@@ -563,15 +563,15 @@ INCLUDE_ASM("fe/fe3dcharacter", canUseBody__14cFE3DCharacteric);
 #ifdef SKIP_ASM
 int cFE3DCharacter::canUseBody(int player, char bit)
 {
-    char first = *D_0032B390.getSlotIdPointer(player);
+    char first = *gGameData.getSlotIdPointer(player);
     if (player > 0) {
         for (char i = 0; i < player; i++) {
-            if (isBodyBlocked(first, *D_0032B390.getSlotIdPointer(i), bit)) {
+            if (isBodyBlocked(first, *gGameData.getSlotIdPointer(i), bit)) {
                 return 0;
             }
         }
     }
-    return D_0032B390.hasBody(first, bit);
+    return gGameData.hasBody(first, bit);
 }
 #endif
 

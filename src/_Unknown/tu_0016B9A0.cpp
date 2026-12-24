@@ -125,9 +125,9 @@ void tAIUnknown320C::init(tPlayerSlot* slot)
 {
     Slot = slot;
     Unknown14 = RIVAL_RACE_FIRST;
-    Options = D_0032B390.getOptions();
-    Roster = &D_0032B390.Roster;
-    Results = &D_0032B390.Unknown3264;
+    Options = gGameData.getOptions();
+    Roster = &gGameData.Roster;
+    Results = &gGameData.Unknown3264;
     Unknown18 = 0.0f;
 }
 #endif

@@ -204,7 +204,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applySoundOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applySoundOptions()
 {
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[0].Menu->List;
     cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -258,7 +258,7 @@ INCLUDE_ASM("fe/fe3dstates_options", showControllerOptions__17cFE3DStateOptions)
 #ifdef SKIP_ASM
 void cFE3DStateOptions::showControllerOptions()
 {
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[1].Menu->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Player1Vibration);
     static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Player2Vibration);
@@ -271,7 +271,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applyControllerOptions__17cFE3DStateOptions
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applyControllerOptions()
 {
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[1].Menu->List;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -306,7 +306,7 @@ INCLUDE_ASM("fe/fe3dstates_options", showGameOptions__17cFE3DStateOptions);
 // 94.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::showGameOptions()
 {
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[2].Menu->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->UseMph);
     static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->DisplayFormat);
@@ -325,7 +325,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applyGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applyGameOptions()
 {
-    tGameOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[2].Menu->List;
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFE3DMenu* menu;
@@ -339,21 +339,21 @@ void cFE3DStateOptions::applyGameOptions()
     switch (menu->Selected->ID) {
     case 9:
         options->DisplayFormat = 0;
-        setDisplayFormat(&D_0032B390, 0);
+        setDisplayFormat(&gGameData, 0);
         options->Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case 10:
         options->DisplayFormat = 1;
-        setDisplayFormat(&D_0032B390, 1);
+        setDisplayFormat(&gGameData, 1);
         options->Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case 11:
         options->DisplayFormat = 1;
-        setDisplayFormat(&D_0032B390, 2);
+        setDisplayFormat(&gGameData, 2);
         options->Unknown1680 = 0;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
@@ -1303,50 +1303,50 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
     case 6:
         break;
     case 7:
-        D_0032B390.Options.UseMph = 1;
+        gGameData.Options.UseMph = 1;
         break;
     case 8:
-        D_0032B390.Options.UseMph = 0;
+        gGameData.Options.UseMph = 0;
         break;
     case 9: {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        D_0032B390.Options.DisplayFormat = 0;
+        gGameData.Options.DisplayFormat = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 10: {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        D_0032B390.Options.DisplayFormat = 1;
+        gGameData.Options.DisplayFormat = 1;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 11: {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        D_0032B390.Options.DisplayFormat = 2;
+        gGameData.Options.DisplayFormat = 2;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 12:
-        D_0032B390.Options.Unknown169C = 1;
+        gGameData.Options.Unknown169C = 1;
         break;
     case 13:
-        D_0032B390.Options.Unknown169C = 0;
+        gGameData.Options.Unknown169C = 0;
         break;
     case 14:
-        D_0032B390.Options.FullReplayControls = 0;
+        gGameData.Options.FullReplayControls = 0;
         break;
     case 15:
-        D_0032B390.Options.FullReplayControls = 1;
+        gGameData.Options.FullReplayControls = 1;
         break;
     case 16:
     case 17:
     case 18:
     case 19:
     case 20:
-        D_0032B390.Options.Unknown16B0 = next->ID - 14;
+        gGameData.Options.Unknown16B0 = next->ID - 14;
         break;
     }
 }

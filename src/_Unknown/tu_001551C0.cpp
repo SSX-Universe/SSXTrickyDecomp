@@ -1396,7 +1396,7 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     LastTrick = *trick;
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
-        if (arg && D_0032B390.Roster.Mode != 6) {
+        if (arg && gGameData.Roster.Mode != 6) {
             func_002333E0(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
@@ -1684,7 +1684,7 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
         return;
     }
     bool found = false;
-    tRiderSetup* info = reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(id));
+    tRiderSetup* info = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(id));
     if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
                           &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Unknown4E8)->Name)) {
@@ -1699,7 +1699,7 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
             int bit = 1 << i;
             if (!(info->Unknown08 & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
                 found = true;
-                *D_0032B390.func_00163F50(Rider->Entry->SlotId) |= bit;
+                *gGameData.func_00163F50(Rider->Entry->SlotId) |= bit;
                 info->Unknown08 |= bit;
             }
         }

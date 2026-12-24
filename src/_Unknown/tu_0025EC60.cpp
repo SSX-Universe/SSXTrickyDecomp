@@ -176,7 +176,7 @@ void loadCourse(cCourseData* obj, int course)
     if (course == -1) {
         numSlots = 1;
     } else {
-        switch (D_0032B390.Roster.Course) {
+        switch (gGameData.Roster.Course) {
         case 1:
         case 6:
         case 7:
@@ -196,7 +196,7 @@ void loadCourse(cCourseData* obj, int course)
     markLoadStep("InitMap1");
     cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->GraphicsMan;
     int map;
-    switch (course == -1 ? 12 : D_0032B390.Roster.Course) {
+    switch (course == -1 ? 12 : gGameData.Roster.Course) {
     case 0:
         map = 0;
         break;
@@ -260,7 +260,7 @@ void loadCourse(cCourseData* obj, int course)
         name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
     }
     markLoadStep("InitMap2");
-    if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+    if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
         sprintf(pathFile, "|data/models/%s%s", name, kShowoffPathExtension);
     } else {
         sprintf(pathFile, "|data/models/%s%s", name, kPathExtension);
@@ -301,7 +301,7 @@ void loadCourse(cCourseData* obj, int course)
     markLoadStep("InitMap11");
     gCourseResolver.init();
     if (course != -1) {
-        gCourseResolver.loadCourse(D_0032B390.Roster.Course);
+        gCourseResolver.loadCourse(gGameData.Roster.Course);
     }
     markLoadStep("InitMap12");
     cLightMan::TheLightMan->Init(file->NumLights);
@@ -593,7 +593,7 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
@@ -628,7 +628,7 @@ void markGroupActive(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** inst = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032B390.Roster.Mode == 3 || D_0032B390.Roster.Mode == 5) {
+            if (gGameData.Roster.Mode == 3 || gGameData.Roster.Mode == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++) {
@@ -650,7 +650,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032B390.Roster.getMode() == 3 || D_0032B390.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {

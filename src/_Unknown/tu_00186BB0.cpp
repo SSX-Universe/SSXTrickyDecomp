@@ -270,7 +270,7 @@ cDebugMenu::cDebugMenu()
     addItem(&NameItem, -1);
     addItem(&Space, -1);
     addItem(&ReturnItem, -1);
-    if (cAppMan::TheAppMan->Game->Replay && D_0032B390.Roster.Mode != 6) {
+    if (cAppMan::TheAppMan->Game->Replay && gGameData.Roster.Mode != 6) {
         addItem(&ReplayItem, -1);
     }
     addItem(&RestartItem, -1);
@@ -292,11 +292,11 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
 {
     switch (item->ID) {
     case 0:
-        D_0032B390.Unknown3704 = 1;
-        D_0032B390.applyOptions();
-        D_0032B390.Unknown3260 = 2;
+        gGameData.Unknown3704 = 1;
+        gGameData.applyOptions();
+        gGameData.Unknown3260 = 2;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
-        D_0032B390.clearAllNew();
+        gGameData.clearAllNew();
         return MIR_PopMenu;
     case 1:
         cAppMan::TheAppMan->Game->restart();

@@ -508,7 +508,7 @@ INCLUDE_ASM("ui/replayoverlay", onShow__21cReplayControlOverlayi);
 void cReplayControlOverlay::onShow(int arg)
 {
     Player = 0;
-    Unknown4A8 = D_0032B390.Options.FullReplayControls == 1;
+    Unknown4A8 = gGameData.Options.FullReplayControls == 1;
     findPadPlayer(this);
     int player = Player;
     if (!cAppMan::TheAppMan->Game->Replay->Loaded) {
@@ -628,14 +628,14 @@ void cReplayControlOverlay::renderBack()
             float sideEdge = half * 0.455f;
             graphics->SetDrawLayer(0xA);
             if (Unknown49C) {
-                D_00337FE8.setColour(0.8f, 0.1f, 0.1f, 0.1f);
+                gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
                 drawPicture(-5, 0.0f, 0.0f, 0, 640.0f, 480.0f);
-                D_00337FE8.setColour(0.5f, 0.5f, 0.5f, 0.5f);
+                gShapeRenderer.setColour(0.5f, 0.5f, 0.5f, 0.5f);
             } else {
-                D_00337FE8.setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+                gShapeRenderer.setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
                 drawPicture(-5, PanelLeft, PanelTop, 0, Unknown364, 480.0f - PanelTop);
                 drawPicture(-5, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f, height - bottomEdge - topEdge);
-                D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+                gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             }
             graphics->SetDrawLayer(0xC);
             drawPicture(0x37, -20.0f, top, 2, scale, 1.0f);
@@ -650,14 +650,14 @@ void cReplayControlOverlay::renderBack()
                 width = MessageFont->textExtent(appText(0x16B), 0, 1.0f);
             }
             graphics->SetDrawLayer(0xE);
-            D_00337FE8.setColour(shadow);
+            gShapeRenderer.setColour(shadow);
             drawPicture(0x61, Unknown360 - width - 42.0f, PanelTop - 43.0f, 0x60, 1.0f, 1.0f);
             graphics->SetDrawLayer(0xF);
             if (Unknown488 == Unknown48C) {
-                D_00337FE8.setColour(white);
+                gShapeRenderer.setColour(white);
                 drawPicture(0x65, Unknown360 - width - 42.0f, PanelTop - 33.0f, 0x60, 1.0f, 1.0f);
             } else {
-                D_00337FE8.setColour(white);
+                gShapeRenderer.setColour(white);
                 drawPicture(0x64, Unknown360 - width - 41.0f, PanelTop - 52.0f, 0x60, 1.0f, 1.0f);
             }
         }
@@ -727,10 +727,10 @@ void cReplayControlOverlay::drawStateText()
                 text = 0x14D;
                 break;
             }
-            D_00337FE8.setColour(white);
+            gShapeRenderer.setColour(white);
             float scale = 0.63f;
             float top = PanelTop + -47.0f;
-            D_00337FE8.setColour(yellow);
+            gShapeRenderer.setColour(yellow);
             graphics->SetDrawLayer(0x11);
             if (text == -1) {
                 Unknown34C->textShadowed(scale, 20.0f, top, "Artist");
@@ -743,26 +743,26 @@ void cReplayControlOverlay::drawStateText()
             float d;
             int rider = 0;
             getReplayCamera(&a, &b, &c, &d, &rider);
-            const char* name = D_0032B390.getRoster()->Entries[rider].Name;
+            const char* name = gGameData.getRoster()->Entries[rider].Name;
             Unknown34C->textExtent(name, 0, scale);
             Unknown34C->textCentred(scale, 320.0f, top, name);
         }
         if (Marking) {
-            D_00337FE8.setColour(red);
+            gShapeRenderer.setColour(red);
             float x = PanelLeft + Unknown364 - 71.0f;
             float y = PanelTop - 28.0f;
             cFont* font = cAppMan::TheAppMan->MenuFont;
             font->textShadowed(0.9f, x, y, appText(0xDEC));
         }
         if (MessageAlpha > 0.0f) {
-            D_00337FE8.setColour(MessageAlpha, 1.0f, 1.0f, 1.0f);
+            gShapeRenderer.setColour(MessageAlpha, 1.0f, 1.0f, 1.0f);
             float width = MessageFont->textExtent(appText(MessageText), 0, 1.0f);
             float x = PanelLeft + (Unknown360 - PanelLeft) * 0.5f - width * 0.5f;
             float y = PanelTop + -2.0f;
             MessageFont->textShadowed(1.0f, x, y, appText(MessageText));
         }
         if (!PanelMoving) {
-            D_00337FE8.setColour(yellow);
+            gShapeRenderer.setColour(yellow);
             if (Unknown488 == Unknown48C) {
                 float x = Unknown360 - 20.0f;
                 float y = PanelTop - 49.0f;
@@ -823,10 +823,10 @@ void cReplayControlOverlay::drawTimelineMarks()
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
         float left = Unknown36C * 0.8f + 15.0f - 179.2f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawBox(1, Unknown36C * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.setColour(yellow);
+        gShapeRenderer.setColour(yellow);
         for (i = 0; i < SaveInfo.SlotCount; i++) {
             int start = SaveInfo.Slots[i]->Frame->FrameStartTick;
             int end = start + SaveInfo.Slots[i]->Unknown04;
@@ -844,7 +844,7 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
         }
         if (Unknown4A8 && Marking) {
-            D_00337FE8.setColour(marked);
+            gShapeRenderer.setColour(marked);
             int from = first < MarkStartTick ? MarkStartTick : first;
             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
             int to = first + ViewTicks;
@@ -864,18 +864,18 @@ void cReplayControlOverlay::drawTimelineMarks()
                 if (tick >= first) {
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput() &&
                         tick == cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
-                        D_00337FE8.setColour(cyan);
+                        gShapeRenderer.setColour(cyan);
                     } else {
-                        D_00337FE8.setColour(0.8f, 1.0f, 0.0f, 0.0f);
+                        gShapeRenderer.setColour(0.8f, 1.0f, 0.0f, 0.0f);
                     }
                     float x = static_cast<int>(left + static_cast<float>(tick - first) / ViewTicks * 328.4f);
-                    D_00337FE8.drawLine(x, y - (half + 6.0f), x, y - half);
-                    D_00337FE8.drawLine(x + 1.0f, y - (half + 6.0f), x + 1.0f, y - half);
-                    D_00337FE8.drawRect(x - 1.0f, y - (half + 6.0f + 4.0f), 4.0f, 4.0f);
+                    gShapeRenderer.drawLine(x, y - (half + 6.0f), x, y - half);
+                    gShapeRenderer.drawLine(x + 1.0f, y - (half + 6.0f), x + 1.0f, y - half);
+                    gShapeRenderer.drawRect(x - 1.0f, y - (half + 6.0f + 4.0f), 4.0f, 4.0f);
                 }
             }
         }
-        D_00337FE8.setColour(grey);
+        gShapeRenderer.setColour(grey);
         for (i = 0; i < SaveInfo.FrameCount; i++) {
             int tick = SaveInfo.FrameTicks[i];
             if (first + ViewTicks < tick) {
@@ -883,18 +883,18 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
             if (tick >= first) {
                 float x = left + static_cast<float>(tick - first) / ViewTicks * 328.4f;
-                D_00337FE8.drawLine(x, y - half, x, y + half);
-                D_00337FE8.drawLine(x + 1.0f, y - half, x + 1.0f, y + half);
+                gShapeRenderer.drawLine(x, y - half, x, y + half);
+                gShapeRenderer.drawLine(x + 1.0f, y - half, x + 1.0f, y + half);
             }
         }
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawBox(2, Unknown36C * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         if (now >= first && now <= first + ViewTicks) {
             float x = left + (static_cast<float>(now) - static_cast<float>(first)) / ViewTicks * 328.4f;
             if (atSlot) {
-                D_00337FE8.setColour(cyan);
+                gShapeRenderer.setColour(cyan);
             } else {
-                D_00337FE8.setColour(red);
+                gShapeRenderer.setColour(red);
             }
             x -= 2.0f;
             y -= half + 2.0f;
@@ -939,7 +939,7 @@ void cReplayControlOverlay::drawTimeline()
         float left = Unknown36C * 0.8f - 204.8f;
         float y = PanelTop * (448.0f / 480.0f) + 26.046511f;
         graphics->SetBlendMode(3);
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawBox(1, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
         if (Unknown4A8) {
@@ -947,18 +947,18 @@ void cReplayControlOverlay::drawTimeline()
                 int tick = SaveInfo.Unknown74->getTick(i);
                 if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput() &&
                     tick == cAppMan::TheAppMan->Game->Replay->PlaybackTick) {
-                    D_00337FE8.setColour(cyan);
+                    gShapeRenderer.setColour(cyan);
                 } else {
-                    D_00337FE8.setColour(0.8f, 1.0f, 0.0f, 0.0f);
+                    gShapeRenderer.setColour(0.8f, 1.0f, 0.0f, 0.0f);
                 }
                 float x = left + tick / total * 409.6f;
-                D_00337FE8.drawLine(x, y - 6.0f, x, y);
+                gShapeRenderer.drawLine(x, y - 6.0f, x, y);
                 x += 1.0f;
-                D_00337FE8.drawLine(x, y - 6.0f, x, y);
+                gShapeRenderer.drawLine(x, y - 6.0f, x, y);
             }
         }
         float progress = now / total;
-        D_00337FE8.setColour(yellow);
+        gShapeRenderer.setColour(yellow);
         bool atSlot = false;
         for (int i = 0; i < SaveInfo.SlotCount; i++) {
             float start = SaveInfo.Slots[i]->Frame->FrameStartTick;
@@ -973,16 +973,16 @@ void cReplayControlOverlay::drawTimeline()
             }
         }
         if (Unknown4A8 && Marking) {
-            D_00337FE8.setColour(marked);
+            gShapeRenderer.setColour(marked);
             int length = cAppMan::TheAppMan->Game->Replay->PlaybackTick - MarkStartTick;
             drawBox(1, left + MarkStartTick / total * 409.6f, y, length / total * 409.6f, 9.0f);
         }
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawBox(2, left, y, 409.6f, 9.0f);
         if (atSlot) {
-            D_00337FE8.setColour(cyan);
+            gShapeRenderer.setColour(cyan);
         } else {
-            D_00337FE8.setColour(red);
+            gShapeRenderer.setColour(red);
         }
         float offset = progress * 409.6f;
         float scale = 5.0f / static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown04;
@@ -1032,7 +1032,7 @@ void cReplayControlOverlay::drawShortHelp()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0xE);
     graphics->SetBlendMode(3);
-    D_00337FE8.setColour(white);
+    gShapeRenderer.setColour(white);
     float shift = MessageFont->MaxCharHeight * 0.5f;
     if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
         shift -= 1.0f;
@@ -1051,9 +1051,9 @@ void cReplayControlOverlay::drawShortHelp()
     drawPicture(0x63, pictureX1 + 10.0f, y1, 0x60, 1.0f, 1.0f);
     drawPicture(0x71, pictureX2, y0 + 1.0f, 0x60, 1.0f, 1.0f);
     drawPicture(0x6F, pictureX2, y1 + 1.0f, 0x60, 1.0f, 1.0f);
-    D_00337FE8.setColour(shadow);
+    gShapeRenderer.setColour(shadow);
     drawPicture(0x61, pictureX1, y1, 0x60, 1.0f, 1.0f);
-    D_00337FE8.setColour(white);
+    gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
     graphics->SetDrawLayer(0xD);
@@ -1108,7 +1108,7 @@ void cReplayControlOverlay::drawHelp()
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0xD);
     graphics->SetBlendMode(3);
-    D_00337FE8.setColour(pictureColour);
+    gShapeRenderer.setColour(pictureColour);
     float top = PanelTop + 70.0f;
     if (cAppMan::TheAppMan->Language == kLanguageGerman) {
         scale = 0.7605f;
@@ -1130,13 +1130,13 @@ void cReplayControlOverlay::drawHelp()
         } else if (kReplayHelpTexts[i].Align == 1) {
             offset = 0.0f;
         }
-        D_00337FE8.setColour(textColour);
+        gShapeRenderer.setColour(textColour);
         float x = centre + kReplayHelpTexts[i].X - offset;
         float y = top + kReplayHelpTexts[i].Y;
         MessageFont->textShadowed(scale, x, y, appText(kReplayHelpTexts[i].Text));
     }
     graphics->SetBlendMode(3);
-    D_00337FE8.setColour(lineColour);
+    gShapeRenderer.setColour(lineColour);
     for (i = 0; i < 18; i++) {
         if (kReplayHelpTexts[i].Length > 0.0f) {
             float x;
@@ -1302,7 +1302,7 @@ void cReplayOverlay::setState(int state)
             startReplayCamera(1, Player);
             cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             if (cAppMan::TheAppMan->Game->Replay->Loaded) {
-                if (!D_0032B390.Options.FullReplayControls) {
+                if (!gGameData.Options.FullReplayControls) {
                     cAppMan::TheAppMan->Game->Replay->updateCameraCut(0);
                 }
                 cAppMan::TheAppMan->Game->Replay->applyCamera();
@@ -1310,7 +1310,7 @@ void cReplayOverlay::setState(int state)
                 cAppMan::TheAppMan->Game->Replay->applyCamera();
                 cAppMan::TheAppMan->Game->Replay->startReplay(0);
             }
-            int view = D_0032B390.findSlot(
+            int view = gGameData.findSlot(
                 cAppMan::TheAppMan->Game->AI->Players[Player]->Entry->SlotId);
             // The rider the view's camera follows, named for the match (98.1% without it).
             cBoarder* rider = (cAppMan::TheAppMan->Game->Views + view)->Camera->getRider();
@@ -1504,7 +1504,7 @@ void cReplayOverlay::callbackWriteStart()
     char product[0x10];
     char type[0x10];
     cAppMan::TheAppMan->Game->Replay->initSave();
-    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = gGameData.getRoster();
     roster->Checksum = 0;
     roster->Checksum = func_002CE04C(roster, sizeof(tRaceRoster));
     getProductCode(product, 0x10);

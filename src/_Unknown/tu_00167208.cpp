@@ -677,7 +677,7 @@ void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSl
             int second = entries[j].Rider;
             if (entries[j].SlotId >= 0) {
                 entries[i].Opinions[j].Unknown0 =
-                    slots[D_0032B390.findSlot(entries[j].SlotId)].Progress->Values[first].Unknown04;
+                    slots[gGameData.findSlot(entries[j].SlotId)].Progress->Values[first].Unknown04;
             } else {
                 entries[i].Opinions[j].Unknown0 = func_00167DA0(first, second);
             }

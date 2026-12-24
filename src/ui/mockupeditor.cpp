@@ -161,7 +161,7 @@ INCLUDE_ASM("ui/mockupeditor", render__11cMockupItemi);
 void cMockupItem::render(int selected)
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
-    D_00337FE8.setColour(Colour);
+    gShapeRenderer.setColour(Colour);
     float alpha = 1.0f;
     if (++gMockupBlinkTimer > 40) {
         gMockupBlinkTimer = 0;
@@ -169,7 +169,7 @@ void cMockupItem::render(int selected)
     if (selected && gMockupBlinkTimer > 30) {
         alpha = 0.4f;
     }
-    D_00337FE8.Colour.A *= alpha;
+    gShapeRenderer.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
             drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, UnknownC0, 1.0f, 1.0f);
@@ -395,7 +395,7 @@ INCLUDE_ASM("ui/mockupeditor", render__13cMockupEditor);
 void cMockupEditor::render()
 {
     if (Count > 0 && Visible) {
-        D_00337FE8.Colour.A = 1.0f;
+        gShapeRenderer.Colour.A = 1.0f;
         cAppMan::TheAppMan->MenuFont
             ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {

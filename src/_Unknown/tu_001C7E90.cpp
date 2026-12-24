@@ -215,7 +215,7 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", __13cPlayerShadow);
 cPlayerShadow::cPlayerShadow()
 {
     mLockTexture = -1;
-    if (D_0032B390.Roster.Count == 1) {
+    if (gGameData.Roster.Count == 1) {
         mShadowTexWidth = 0x100;
         mShadowTexHeight = 0x100;
     } else {

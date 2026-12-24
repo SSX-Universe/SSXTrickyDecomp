@@ -77,7 +77,7 @@ INCLUDE_ASM("ai/computer", getSkill__9cComputer);
 #ifdef SKIP_ASM
 float cComputer::getSkill()
 {
-    if (!D_0032B390.Roster.Difficulty) {
+    if (!gGameData.Roster.Difficulty) {
         return 0.0f;
     }
     if (mAccuracy != 1.0f) {
@@ -467,7 +467,7 @@ INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 #ifdef SKIP_ASM
 bool cComputer::checkForAttack(int index)
 {
-    if (D_0032B390.Roster.Mode == 0) {
+    if (gGameData.Roster.Mode == 0) {
         return true;
     }
     bool ret = false;
@@ -536,7 +536,7 @@ bool cComputer::checkForReset()
         mWanderTime++;
     } else if (MotionState == MS_Railslide && mBadHeadingTime > 0) {
         return true;
-    } else if (D_0032B390.Roster.Mode == 0) {
+    } else if (gGameData.Roster.Mode == 0) {
         if (PathDistXY < 1500.0f) {
             mWanderTime = 0;
         } else {
@@ -686,7 +686,7 @@ INCLUDE_ASM("ai/computer", initSkill__9cComputer);
 // The rider's two skill factors for the mode, the round and the difficulty.
 void cComputer::initSkill()
 {
-    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = gGameData.getRoster();
     if (roster->Mode == 4) {
         int round = roster->Unknown330 & 0xFFFF;
         unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;

@@ -45,14 +45,14 @@ inline const char* getRiderName(int rider)
 // Descriptive name: getLevel.
 inline int getLevel(int pad)
 {
-    return reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(pad)))->countCompletePages();
+    return reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(gGameData.getSlotId(pad)))->countCompletePages();
 }
 
 // What a rider did in the race.
 // Descriptive name: getRecord.
 inline tRiderResult* getRecord(int pad)
 {
-    return D_0032B390.getResults()->getRecord(D_0032B390.findEntry(pad));
+    return gGameData.getResults()->getRecord(gGameData.findEntry(pad));
 }
 
 // The roster's mode.
@@ -329,18 +329,18 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = D_0032B390.Options.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Language == 3; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
-            D_00337FE8.Colour.A = 0.38f;
-            D_00337FE8.Colour.R = 1.0f;
-            D_00337FE8.Colour.G = 1.0f;
-            D_00337FE8.Colour.B = 1.0f;
+            gShapeRenderer.Colour.A = 0.38f;
+            gShapeRenderer.Colour.R = 1.0f;
+            gShapeRenderer.Colour.G = 1.0f;
+            gShapeRenderer.Colour.B = 1.0f;
         } else {
-            D_00337FE8.Colour.A = 1.0f;
-            D_00337FE8.Colour.R = 243.0f / 255.0f;
-            D_00337FE8.Colour.G = 216.0f / 255.0f;
-            D_00337FE8.Colour.B = 142.0f / 255.0f;
+            gShapeRenderer.Colour.A = 1.0f;
+            gShapeRenderer.Colour.R = 243.0f / 255.0f;
+            gShapeRenderer.Colour.G = 216.0f / 255.0f;
+            gShapeRenderer.Colour.B = 142.0f / 255.0f;
         }
         drawPictureScaled(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
     }
@@ -355,18 +355,18 @@ void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, flo
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFont& font = Font1;
-    D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    gShapeRenderer.Colour.A *= shade;
     graphics->SetDrawLayer(context);
     graphics->SetTexture(texture, 0);
-    D_00337FE8.drawRect(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.drawRect(x + 3.0f, y + 3.0f, 254.0f, 79.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.Colour.A *= shade;
     graphics->SetDrawLayer(context + 1);
-    D_00337FE8.drawRect(x, y, 254.0f, 79.0f);
+    gShapeRenderer.drawRect(x, y, 254.0f, 79.0f);
     graphics->SetDrawLayer(context + 3);
-    D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.Colour.A *= shade;
+    gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    gShapeRenderer.Colour.A *= shade;
     float scaleX = font.ScaleX;
     float scaleY = font.ScaleY;
     font.ScaleX = 1.27f;
@@ -389,7 +389,7 @@ void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
     white.R = 1.0f;
     white.G = 1.0f;
     white.B = 1.0f;
-    D_00337FE8.setColour(white);
+    gShapeRenderer.setColour(white);
     graphics->SetDrawLayer(5);
     float height = slots[3].ScaleY;
     drawPictureTiled(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
@@ -416,7 +416,7 @@ void cFlakeSpinnerLoad::unknownSlot6()
         unknownSlot7();
         unknownSlot8();
         graphics->SetDrawLayer(9);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         if (UnknownB4 == 4) {
             Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), 0x175));
         }
@@ -424,8 +424,8 @@ void cFlakeSpinnerLoad::unknownSlot6()
             graphics->SetDrawLayer(19);
             graphics->SetTexture(-1, 0);
             const tFloat4& colour = FadingIn ? UnknownA4 : Unknown94;
-            D_00337FE8.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
-            D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+            gShapeRenderer.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
+            gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         }
         graphics->PopView();
         graphics->PopViewport();
@@ -444,10 +444,10 @@ void cFlakeSpinnerLoad::drawFlake(float x, float value)
     x -= 30.0f;
     x -= width * 0.5f;
     graphics->SetDrawLayer(10);
-    D_00337FE8.Colour.A = 1.0f;
-    D_00337FE8.Colour.R = 1.0f;
-    D_00337FE8.Colour.G = 1.0f;
-    D_00337FE8.Colour.B = 1.0f;
+    gShapeRenderer.Colour.A = 1.0f;
+    gShapeRenderer.Colour.R = 1.0f;
+    gShapeRenderer.Colour.G = 1.0f;
+    gShapeRenderer.Colour.B = 1.0f;
     drawPictureSized(&Slot, x, 420.5f, width, 45.0f, 0);
 }
 #endif
@@ -462,51 +462,51 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
     float right = 640.0f - width;
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(4);
-    D_00337FE8.setColour(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
-    D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+    gShapeRenderer.setColour(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
+    gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
     graphics->SetDrawLayer(6);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float x = 0.0f;
     float y = 0.0f;
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y, 640.0f, 80.0f - height);
-        D_00337FE8.drawRect(x, y + 80.0f - height, 120.0f, height);
+        gShapeRenderer.drawRect(x, y, 640.0f, 80.0f - height);
+        gShapeRenderer.drawRect(x, y + 80.0f - height, 120.0f, height);
         drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
+        gShapeRenderer.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
         drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
+        gShapeRenderer.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
         drawPictureScaled(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
         x += 8.0f;
         y += 8.0f;
-        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+        gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
     x = 0.0f;
     y = 0.0f;
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y + 400.0f, 120.0f, height);
+        gShapeRenderer.drawRect(x, y + 400.0f, 120.0f, height);
         drawPictureScaled(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
+        gShapeRenderer.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
         drawPictureScaled(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
+        gShapeRenderer.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
         drawPictureScaled(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
+        gShapeRenderer.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
         x += 8.0f;
         y -= 8.0f;
-        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+        gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
     }
-    D_00337FE8.setColour(0.3f, 1.0f, 1.0f, 1.0f);
+    gShapeRenderer.setColour(0.3f, 1.0f, 1.0f, 1.0f);
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(7);
     for (int i = 1; i < 4; i++) {
-        D_00337FE8.drawRect(0.0f, Unknown178.getValue(i), 640.0f, 1.0f);
+        gShapeRenderer.drawRect(0.0f, Unknown178.getValue(i), 640.0f, 1.0f);
     }
 }
 #endif
@@ -516,9 +516,9 @@ INCLUDE_ASM("main/loadmodules", getLoadTrack__17cFlakeSpinnerLoad);
 // The track that is loading.
 int cFlakeSpinnerLoad::getLoadTrack()
 {
-    int track = D_0032B390.Roster.Course;
-    if (D_0032B390.Unknown3708 == 1) {
-        track = D_0032B390.Unknown3814;
+    int track = gGameData.Roster.Course;
+    if (gGameData.Unknown3708 == 1) {
+        track = gGameData.Unknown3814;
     }
     return track;
 }
@@ -582,9 +582,9 @@ void cFirstLoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         graphics->SetTextureClamp(1, 0);
-        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetTextureClamp(0, 0);
     }
 }
@@ -748,10 +748,10 @@ void c1PTrackLoad::unknownSlot9()
         picture->init();
         switch (i) {
         case 0:
-            if (D_0032B390.Unknown3708 == 1) {
-                getModePictureName(D_0032B390.Unknown3818, picture->File);
+            if (gGameData.Unknown3708 == 1) {
+                getModePictureName(gGameData.Unknown3818, picture->File);
             } else {
-                getModePictureName(getMode(&D_0032B390.Roster), picture->File);
+                getModePictureName(getMode(&gGameData.Roster), picture->File);
             }
             strcpy(picture->Name, "ldmo");
             break;
@@ -760,7 +760,7 @@ void c1PTrackLoad::unknownSlot9()
             strcpy(picture->Name, "ldtr");
             break;
         case 2:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldri");
             break;
         }
@@ -993,9 +993,9 @@ INCLUDE_ASM("main/loadmodules", setupTexts__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::setupTexts()
 {
-    int mode = D_0032B390.Roster.Mode;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     switch (mode) {
     case 1:
@@ -1033,8 +1033,8 @@ void c1PTrackLoad::setupTexts()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(getLoadTrack())));
-    int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(getLoadTrack())));
+    int rider = gGameData.getRiderId(gGameData.getSlotId(0));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x11D));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x11F));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x124));
@@ -1043,19 +1043,19 @@ void c1PTrackLoad::setupTexts()
     copyText(Texts[8], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[9], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[10], LOCALE_getstr(getTexts(), 0x11C));
-    copyText(Texts[11], D_0032B390.func_0016B330(getLoadTrack()));
-    copyText(Texts[12], D_0032B390.func_0016B3F8(getLoadTrack()));
-    copyText(Texts[13], D_0032B390.func_0016B4C0(getLoadTrack()));
-    copyText(Texts[14], D_0032B390.func_0016B588(getLoadTrack()));
+    copyText(Texts[11], gGameData.func_0016B330(getLoadTrack()));
+    copyText(Texts[12], gGameData.func_0016B3F8(getLoadTrack()));
+    copyText(Texts[13], gGameData.func_0016B4C0(getLoadTrack()));
+    copyText(Texts[14], gGameData.func_0016B588(getLoadTrack()));
     widenText(Texts[15], getRiderName(rider));
-    copyText(Texts[16], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[16], gGameData.getRankText(gGameData.getSlotId(0)));
     int level = getLevel(0);
     if (level == 6) {
         formatText(Texts[17], LOCALE_getstr(getTexts(), 0xC9E));
     } else {
         usprintf(Texts[17], "%d", level + 1);
     }
-    switch (D_0032B390.getMedal(mode, getLoadTrack())) {
+    switch (gGameData.getMedal(mode, getLoadTrack())) {
     case 0:
         copyText(Texts[18], LOCALE_getstr(getTexts(), 0x12F));
         break;
@@ -1126,9 +1126,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot7__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::unknownSlot7()
 {
-    int mode = D_0032B390.Roster.Mode;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     float scale = 80.0f / Slots[1].ScaleY;
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1152,21 +1152,21 @@ void c1PTrackLoad::unknownSlot7()
             }
         }
         graphics->SetDrawLayer(8);
-        D_00337FE8.setColour(1.0f, 0.45f, 0.45f, 0.45f);
-        D_00337FE8.Colour.A *= Unknown40C.getValue(6);
+        gShapeRenderer.setColour(1.0f, 0.45f, 0.45f, 0.45f);
+        gShapeRenderer.Colour.A *= Unknown40C.getValue(6);
         drawPictureScaled(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
         float width = Slots[1].ScaleX * 1.8f;
         float height = Slots[1].ScaleY * scale;
         graphics->SetDrawLayer(9);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
         if (getLoadTrack() != 7) {
-            drawPictureScaled(&Slots[2], width * D_0032B390.func_0016B6D8(getLoadTrack()) + 320.0f,
-                          height * D_0032B390.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
+            drawPictureScaled(&Slots[2], width * gGameData.func_0016B6D8(getLoadTrack()) + 320.0f,
+                          height * gGameData.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
         graphics->SetDrawLayer(8);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        D_00337FE8.Colour.A *= Unknown40C.getValue(2);
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.Colour.A *= Unknown40C.getValue(2);
         if (mode == 4 || mode == 5) {
             drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         }
@@ -1179,9 +1179,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::unknownSlot8()
 {
-    int mode = D_0032B390.Roster.Mode;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(10);
     cTextPrinter title;
@@ -1191,16 +1191,16 @@ void c1PTrackLoad::unknownSlot8()
     line.setFont(&Font0);
     line.setSound(1);
     if (mode == 4 || mode == 5) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
     } else {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
     }
-    D_00337FE8.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
     title.drawTyped(0, 0.8f, 395.0f, 30.0f, Texts[2], Unknown40C.getCount(5), 0, 1);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
     y += 26.0f;
@@ -1270,11 +1270,11 @@ void c2PTrackLoad::unknownSlot9()
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(1)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(1)), picture->File);
             strcpy(picture->Name, "ldr2");
             break;
         }
@@ -1310,9 +1310,9 @@ INCLUDE_ASM("main/loadmodules", setupTexts__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::setupTexts()
 {
-    int mode = D_0032B390.Roster.Mode;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     gTwoPlayerLoadTexts[0] = 0xE81;
     gTwoPlayerLoadTexts[1] = 0xE82;
@@ -1354,8 +1354,8 @@ void c2PTrackLoad::setupTexts()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
+    int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
+    int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
     widenText(Texts[8], getRiderName(rider0));
     widenText(Texts[9], getRiderName(rider1));
     copyText(Texts[2], LOCALE_getstr(getTexts(), 0x120));
@@ -1364,8 +1364,8 @@ void c2PTrackLoad::setupTexts()
     copyText(Texts[4], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[1]));
     copyText(Texts[5], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[2]));
     copyText(Texts[6], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[3]));
-    copyText(Texts[10], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
-    copyText(Texts[11], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
+    copyText(Texts[10], gGameData.getRankText(gGameData.getSlotId(0)));
+    copyText(Texts[11], gGameData.getRankText(gGameData.getSlotId(1)));
     int level0 = getLevel(0);
     int level1 = getLevel(1);
     if (level0 == 6) {
@@ -1425,8 +1425,8 @@ void c2PTrackLoad::unknownSlot7()
         bar.setEndColour(tVec4F(1.0f, 1.0f, 0.471f, 0.039f));
         bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
         tRiderStat stats[2][4];
-        D_0032B390.getStats(D_0032B390.getSlotId(0), stats[0]);
-        D_0032B390.getStats(D_0032B390.getSlotId(1), stats[1]);
+        gGameData.getStats(gGameData.getSlotId(0), stats[0]);
+        gGameData.getStats(gGameData.getSlotId(1), stats[1]);
         bar.setHeight(10.0f);
         float y = 237.0f;
         for (int i = 0; i < 4; i++) {
@@ -1480,9 +1480,9 @@ void c2PTrackLoad::drawFadingLine(float x, float y, float w, float h)
 {
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     w *= 0.5f;
-    D_00337FE8.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
+    gShapeRenderer.drawRect(x - w, y, w, h, tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f),
                              tARGB(0.0f, 0.0f, 0.0f, 0.0f), tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-    D_00337FE8.drawRect(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
+    gShapeRenderer.drawRect(x, y, w, h, tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f),
                              tARGB(1.0f, 0.0f, 0.0f, 0.0f), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
 }
 #endif
@@ -1491,9 +1491,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::unknownSlot8()
 {
-    int mode = D_0032B390.Roster.Mode;
-    if (D_0032B390.Unknown3708 == 1) {
-        mode = D_0032B390.Unknown3818;
+    int mode = gGameData.Roster.Mode;
+    if (gGameData.Unknown3708 == 1) {
+        mode = gGameData.Unknown3818;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(6);
     switch (mode) {
@@ -1501,10 +1501,10 @@ void c2PTrackLoad::unknownSlot8()
     case 9:
         break;
     default:
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
         Font1.textExtent(Texts[0], 0, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         drawFadingLine(320.0f, 197.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
         drawFadingLine(320.0f, 227.0f, 600.0f, 2.0f);
@@ -1515,7 +1515,7 @@ void c2PTrackLoad::unknownSlot8()
         drawFadingLine(320.0f, 317.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 325.0f, Texts[7], 0.7f);
         drawFadingLine(320.0f, 347.0f, 600.0f, 2.0f);
-        D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+        gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
         Font0.centertext(140.0f, 205.0f, Texts[10], 1.0f);
         Font0.centertext(140.0f, 325.0f, Texts[12], 1.0f);
         Font0.centertext(490.0f, 205.0f, Texts[11], 1.0f);
@@ -1584,9 +1584,9 @@ INCLUDE_ASM("main/loadmodules", setupTexts__9c1PFELoad);
 // 98.8%, see doc/problematic_functions.md
 void c1PFELoad::setupTexts()
 {
-    int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
+    int rider = gGameData.getRiderId(gGameData.getSlotId(0));
     tRiderResult* record = getRecord(0);
-    switch (getMode(&D_0032B390.Roster)) {
+    switch (getMode(&gGameData.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
@@ -1600,7 +1600,7 @@ void c1PFELoad::setupTexts()
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7F));
         break;
     }
-    switch (D_0032B390.Roster.Mode) {
+    switch (gGameData.Roster.Mode) {
     case 6:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
@@ -1619,7 +1619,7 @@ void c1PFELoad::setupTexts()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(D_0032B390.Roster.Course)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
@@ -1631,7 +1631,7 @@ void c1PFELoad::setupTexts()
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
     widenText(Texts[13], getRiderName(rider));
-    copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
         formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1688,7 +1688,7 @@ void c1PFELoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -1706,9 +1706,9 @@ void c1PFELoad::unknownSlot8()
     title.setSound(1);
     line.setFont(&Font0);
     line.setSound(1);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     title.drawTyped(0, 1.2f, 30.0f, 30.0f, Texts[0], Unknown40C.getCount(1), 0, 1);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
     Font0.righttext(460.0f, y, Texts[3], 1.16f);
     y += 26.0f;
@@ -1786,11 +1786,11 @@ void c2PFELoad::unknownSlot9()
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(1)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(1)), picture->File);
             strcpy(picture->Name, "ldr2");
             break;
         }
@@ -1838,11 +1838,11 @@ INCLUDE_ASM("main/loadmodules", setupTexts__9c2PFELoad);
 // 99.5%, see doc/problematic_functions.md
 void c2PFELoad::setupTexts()
 {
-    int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
+    int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
+    int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
     tRiderResult* record0 = getRecord(0);
     tRiderResult* record1 = getRecord(1);
-    switch (getMode(&D_0032B390.Roster)) {
+    switch (getMode(&gGameData.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
         break;
@@ -1852,7 +1852,7 @@ void c2PFELoad::setupTexts()
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7E));
         break;
     }
-    switch (D_0032B390.Roster.Mode) {
+    switch (gGameData.Roster.Mode) {
     case 6:
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2E));
         break;
@@ -1871,7 +1871,7 @@ void c2PFELoad::setupTexts()
         copyText(Texts[1], LOCALE_getstr(getTexts(), 0xE2A));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), D_0032B390.getTrackNameId(D_0032B390.Roster.Course)));
+    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
     copyText(Texts[3], LOCALE_getstr(getTexts(), 0x121));
     copyText(Texts[4], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[5], LOCALE_getstr(getTexts(), 0x123));
@@ -1883,7 +1883,7 @@ void c2PFELoad::setupTexts()
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
     widenText(Texts[13], getRiderName(rider0));
-    copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
         formatText(Texts[15], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1898,7 +1898,7 @@ void c2PFELoad::setupTexts()
     formatLoadTime(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
     formatLoadTime(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
     widenText(Texts[23], getRiderName(rider1));
-    copyText(Texts[24], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
+    copyText(Texts[24], gGameData.getRankText(gGameData.getSlotId(1)));
     int level1 = getLevel(1);
     if (level1 == 6) {
         formatText(Texts[25], LOCALE_getstr(getTexts(), 0xC9E));
@@ -1939,7 +1939,7 @@ void c2PFELoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         for (int i = 0; i < 2; i++) {
             tLoadPicture* picture = &Pictures[i];
             if (picture->Unknown00 == 1) {
@@ -1963,9 +1963,9 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__9c2PFELoad);
 void c2PFELoad::unknownSlot8()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     Font1.textCentred(1.2f, 320.0f, 30.0f, Texts[0]);
-    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 202.0f;
     Font0.centertext(320.0f, y, Texts[4], 1.16f);
     y += 26.0f;
@@ -2070,7 +2070,7 @@ void cFELoadFromQuit::setupTexts()
             Unknown1B4C = BXrand() % 19;
         } while (Unknown1B4C == 17);
     } else {
-        int track = D_0032B390.getRankTextId(D_0032B390.getSlotId(0));
+        int track = gGameData.getRankTextId(gGameData.getSlotId(0));
         if (track == 31 || track == 32) {
             do {
                 Unknown1B4C = BXrand() % 19;
@@ -2113,7 +2113,7 @@ void cFELoadFromQuit::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -2134,14 +2134,14 @@ void cFELoadFromQuit::unknownSlot8()
         line.setSound(1);
     }
     if (UnknownB4 == 4) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
         float left = 620.0f - Font0.textExtent(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
         if (left < 320.0f) {
             x = left;
         }
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 1.2f);
         cTextBlock& message = Unknown6DC;
         message.setFont(&Font0);
@@ -2153,7 +2153,7 @@ void cFELoadFromQuit::unknownSlot8()
         message.addText(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00));
         message.wrapText(0);
         message.HasShadow = 0;
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         message.draw(-1, 0);
     }
 }
@@ -2247,7 +2247,7 @@ void cTrickTutorialLoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawPictureScaled(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -2260,15 +2260,15 @@ void cTrickTutorialLoad::unknownSlot8()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     if (Unknown9EC) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        if (D_0032B390.Options.PadConfigs[0] == 0) {
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        if (gGameData.Options.PadConfigs[0] == 0) {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD28), 1.0f);
         } else {
             Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), 0xD29), 1.0f);
         }
-        if (D_0032B390.Options.PadConfigs[0] == 0) {
+        if (gGameData.Options.PadConfigs[0] == 0) {
             Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), 0xC7C), 1.0f);
             Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), 0xC7D), 1.0f);
             Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), 0xC7E), 1.0f);
@@ -2334,7 +2334,7 @@ void cRiderRankingLoad::unknownSlot9()
         picture->init();
         switch (i) {
         case 0:
-            getRiderPictureName(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), picture->File);
+            getRiderPictureName(gGameData.getRiderId(gGameData.getSlotId(0)), picture->File);
             strcpy(picture->Name, "ldr1");
             break;
         }
@@ -2372,7 +2372,7 @@ void cRiderRankingLoad::setupTexts()
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
     int rider;
     int board = 0;
-    rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
+    rider = gGameData.getRiderId(gGameData.getSlotId(0));
     const tPrize* prizes;
     int count = getPrizes(prizes);
     // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
@@ -2387,7 +2387,7 @@ void cRiderRankingLoad::setupTexts()
     copyText(Text0, LOCALE_getstr(getTexts(), 0xD2A));
     copyText(Text1, LOCALE_getstr(getTexts(), 0xD2B));
     copyText(Text2, LOCALE_getstr(getTexts(), 0xD2C));
-    copyText(Text3, D_0032B390.getRankText(D_0032B390.getSlotId(0)));
+    copyText(Text3, gGameData.getRankText(gGameData.getSlotId(0)));
     copyText(Text4, LOCALE_getstr(getTexts(), 0xD2D));
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(Text5, info->Unknown00);
@@ -2433,7 +2433,7 @@ void cRiderRankingLoad::unknownSlot7()
         white.R = 1.0f;
         white.G = 1.0f;
         white.B = 1.0f;
-        D_00337FE8.setColour(white);
+        gShapeRenderer.setColour(white);
         drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->Unknown00 == 1) {
@@ -2457,10 +2457,10 @@ void cRiderRankingLoad::unknownSlot8()
     line.setSound(1);
     if (UnknownB4 == 4) {
         graphics->SetDrawLayer(10);
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), 0xE73));
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         title.drawTyped(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
         cTextBlock message;
         message.setFont(&Font0);
@@ -2475,17 +2475,17 @@ void cRiderRankingLoad::unknownSlot8()
         message.wrapText(0);
         message.HasShadow = 0;
         message.draw(Unknown40C.getCount(2), 0);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, Text2, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(0, 1.2f, 410.0f, 290.0f, Text3, Unknown40C.getCount(3), 1, 1);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 323.0f, Text4, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(0, 1.2f, 410.0f, 323.0f, Text5, Unknown40C.getCount(4), 1, 1);
-        D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 356.0f, Text6, 1.2f);
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(0, 1.2f, 410.0f, 356.0f, Text7, Unknown40C.getCount(5), 1, 1);
     }
 }

@@ -67,8 +67,8 @@ void renderPatches(cCourseData* obj)
     camera.Vector.W = farLevel;
 
     graphics->clearPatches();
-    if (D_0032B390.Roster.Mode != 3) {
-        skip = D_0032B390.Roster.Mode != 5;
+    if (gGameData.Roster.Mode != 3) {
+        skip = gGameData.Roster.Mode != 5;
     }
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {

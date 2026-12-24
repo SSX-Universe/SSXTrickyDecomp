@@ -79,7 +79,7 @@ void readPad(tFE3DUnknown74* record)
                 if (CheatMatchHelper(record->Unknown04, kCharacterCodes[i])) {
                     debug_printf("Cheat:  character %d\n", i);
                     found = 1;
-                    D_0032B390.toggleCharacterCheat(i);
+                    gGameData.toggleCharacterCheat(i);
                     break;
                 }
             }

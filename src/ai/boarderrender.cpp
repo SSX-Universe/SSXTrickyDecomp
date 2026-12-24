@@ -1984,7 +1984,7 @@ INCLUDE_ASM("ai/boarderrender", update__12cVisualAngerP8cBoarder);
 // Works out what the display above another rider shows: how much he has against each player.
 void cVisualAnger::update(cBoarder* boarder)
 {
-    int mode = D_0032B390.getRoster()->getMode();
+    int mode = gGameData.getRoster()->getMode();
     Unknown050[0].IsShown = 0;
     Unknown050[1].IsShown = 0;
     if (mode != 4 && mode != 2) {
@@ -2000,11 +2000,11 @@ void cVisualAnger::update(cBoarder* boarder)
     int players[2];
     if (cAppMan::TheAppMan->Game->NumViews >= 2 && ai->NumberOfPlayersAllocated >= 2) {
         Unknown040 = 2;
-        players[0] = D_0032B390.findEntry(0);
-        players[1] = D_0032B390.findEntry(1);
+        players[0] = gGameData.findEntry(0);
+        players[1] = gGameData.findEntry(1);
     } else {
         Unknown040 = 1;
-        players[0] = D_0032B390.findEntry(0);
+        players[0] = gGameData.findEntry(0);
     }
     for (int i = 0; i < Unknown040; i++) {
         Unknown050[i].IsShown = 1;
@@ -2081,7 +2081,7 @@ void cVisualAnger::render()
     tGameView* gameView = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
     cBoarder* viewer = gameView->Camera->getRider();
     int i = 1;
-    if (viewer->AIIndex == D_0032B390.findEntry(0)) {
+    if (viewer->AIIndex == gGameData.findEntry(0)) {
         i = 0;
     }
     if (!Unknown050[i].IsShown || (!Unknown050[i].Unknown6C && !Unknown050[i].Unknown5C)) {
@@ -2515,7 +2515,7 @@ void cBoarderHandler::renderEffects()
     updateLOD();
     Model.copyBones();
     if (Entry->SlotId != -1) {
-        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(D_0032B390.func_00167038(Entry->SlotId));
+        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.func_00167038(Entry->SlotId));
     } else {
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }

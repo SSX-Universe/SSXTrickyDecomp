@@ -3314,7 +3314,7 @@ void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Game->VideoStreamMan;
     char path[0x40];
-    int track = clampTrack(D_0032B390.Roster.Course, 0, 12);
+    int track = clampTrack(gGameData.Roster.Course, 0, 12);
     switch (track) {
     case 0:
         strcpy(path, "data/video/jgari");

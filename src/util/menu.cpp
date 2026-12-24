@@ -1722,17 +1722,17 @@ void drawBox(tRect rect, tRGB colour, int)
     graphics->SetDrawLayer(0xB);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(3);
-    D_00337FE8.func_0018DF60(0.8f, colour);
-    D_00337FE8.func_0018DF38(rect);
+    gShapeRenderer.func_0018DF60(0.8f, colour);
+    gShapeRenderer.func_0018DF38(rect);
     tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
                bracket(0.0f, colour.B * 1.4f, 1.0f));
-    D_00337FE8.func_0018DF60(0.8f, light);
-    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
-    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
+    gShapeRenderer.func_0018DF60(0.8f, light);
+    gShapeRenderer.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
+    gShapeRenderer.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
     tRGB dark(colour.R * 0.7f, colour.G * 0.7f, colour.B * 0.7f);
-    D_00337FE8.func_0018DF60(0.8f, dark);
-    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
-    D_00337FE8.drawLine(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    gShapeRenderer.func_0018DF60(0.8f, dark);
+    gShapeRenderer.drawLine(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    gShapeRenderer.drawLine(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
     graphics->SetDrawLayer(0xC);
 }
 #endif
@@ -1762,11 +1762,11 @@ void cMenu::renderUpArrow(const tRect& rect)
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    D_00337FE8.setColour(kItemTextColour);
-    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
-    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
-    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
-    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + 3.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 5.0f);
+    gShapeRenderer.setColour(kItemTextColour);
+    gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
+    gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
+    gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
+    gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + 3.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 5.0f);
 }
 #endif
 
@@ -1778,11 +1778,11 @@ void cMenu::renderDownArrow(const tRect& rect)
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    D_00337FE8.setColour(kItemTextColour);
-    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
-    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
-    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
-    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f, rect.X + rect.W - 4.0f, rect.Y + 5.0f);
+    gShapeRenderer.setColour(kItemTextColour);
+    gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
+    gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
+    gShapeRenderer.drawLine(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
+    gShapeRenderer.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f, rect.X + rect.W - 4.0f, rect.Y + 5.0f);
 }
 #endif
 
@@ -1822,7 +1822,7 @@ void cMenuItem::textRender(tRect rect, const char* caption, const char* value, c
                            tRGB textColour)
 {
     drawBox(rect, boxColour, 1);
-    D_00337FE8.setColour(textColour);
+    gShapeRenderer.setColour(textColour);
     if (caption) {
         Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, caption, 1.0f);
     }
@@ -1876,7 +1876,7 @@ void cStringMenuItem::render(tRect rect)
 
     drawBox(rect, focused ? kFocusItemBoxColour : kItemBoxColour, 1);
     tRGB textColour = focused ? kFocusItemTextColour : kItemTextColour;
-    D_00337FE8.setColour(textColour);
+    gShapeRenderer.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, Caption, 1.0f);
     int width = TEXT_WIDTH(Text);
     Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, Text, 1.0f);
@@ -1890,9 +1890,9 @@ void cStringMenuItem::render(tRect rect)
     int right = left + 2 >? TEXT_WIDTH(Text);
     Text[Unknown1C + 1] = saved;
     if (focused) {
-        D_00337FE8.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
+        gShapeRenderer.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
                                  static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 5.0f);
-        D_00337FE8.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
+        gShapeRenderer.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
                                  static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 6.0f);
     }
 }
@@ -1922,7 +1922,7 @@ void cColorMenuItem::render(tRect rect)
     int barX = rect.X + rect.W - 0xC0;
     int valueX = barX - 0x14;
     tRGB textColour = this == Menu->getFocusItem() ? kFocusItemTextColour : kItemTextColour;
-    D_00337FE8.setColour(textColour);
+    gShapeRenderer.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, kChannelNames[Adjust], 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
@@ -1939,10 +1939,10 @@ void cColorMenuItem::render(tRect rect)
     to[Adjust] = 1.0f;
     tARGB left(1.0f, from.R, from.G, from.B);
     tARGB right(1.0f, to.R, to.G, to.B);
-    D_00337FE8.drawRect(bar.X, bar.Y, bar.W, bar.H, left, right, right, left);
+    gShapeRenderer.drawRect(bar.X, bar.Y, bar.W, bar.H, left, right, right, left);
     float marker = static_cast<int>(bar.X + bar.W * (*Color)[Adjust]);
-    D_00337FE8.drawLine(marker, bar.Y - 2.0f, marker - 5.0f, bar.Y - 7.0f);
-    D_00337FE8.drawLine(marker, bar.Y - 2.0f, marker + 5.0f, bar.Y - 7.0f);
+    gShapeRenderer.drawLine(marker, bar.Y - 2.0f, marker - 5.0f, bar.Y - 7.0f);
+    gShapeRenderer.drawLine(marker, bar.Y - 2.0f, marker + 5.0f, bar.Y - 7.0f);
 }
 #endif
 
@@ -1965,10 +1965,10 @@ void cRGBTitleMenuItem::render(tRect rect)
 {
     textRender(rect, Caption, 0, 0);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    D_00337FE8.setColour(*Color);
+    gShapeRenderer.setColour(*Color);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    D_00337FE8.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
+    gShapeRenderer.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
 }
 #endif
 

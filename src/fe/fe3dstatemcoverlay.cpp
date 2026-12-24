@@ -340,7 +340,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackLoadStart__17cFEStateMCOverlay);
 void cFEStateMCOverlay::callbackLoadStart()
 {
     if (!mFileType) {
-        D_0032B390.allocReplayFile();
+        gGameData.allocReplayFile();
     }
 }
 #endif
@@ -355,7 +355,7 @@ void cFEStateMCOverlay::callbackReadStart()
         readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
         break;
     case 0: {
-        void* block = D_0032B390.Unknown36FC;
+        void* block = gGameData.Unknown36FC;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
         readFile(mFileCursor, static_cast<char*>(block), sizeof(tRaceRoster));
@@ -405,7 +405,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
             return 0;
         }
-        cGameData* table = &D_0032B390;
+        cGameData* table = &gGameData;
         tGameOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
         cAppMan::TheAppMan->FE3D->Sound->setAudioMode(options->SoundMode);
@@ -414,7 +414,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         break;
     }
     case 0: {
-        char* data = static_cast<char*>(D_0032B390.Unknown36FC);
+        char* data = static_cast<char*>(gGameData.Unknown36FC);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
         int size = checkSum->Size;
@@ -428,8 +428,8 @@ int cFEStateMCOverlay::callbackReadEnd()
         if (sum != checkSum->CheckSum) {
             return 0;
         }
-        D_0032B390.ReplayPad = cAppMan::TheAppMan->FE3D->ActivePad - 1;
-        D_0032B390.useReplayRoster();
+        gGameData.ReplayPad = cAppMan::TheAppMan->FE3D->ActivePad - 1;
+        gGameData.useReplayRoster();
         Unknown498 = 1;
         break;
     }
@@ -443,7 +443,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadFailed__17cFEStateMCOverlay);
 void cFEStateMCOverlay::callbackReadFailed()
 {
     if (!mFileType) {
-        D_0032B390.freeReplayFile();
+        gGameData.freeReplayFile();
     }
 }
 #endif
@@ -485,7 +485,7 @@ void cFEStateMCOverlay::callbackWriteEnd()
     case 0:
         break;
     case 1:
-        D_0032B390.applyOptions();
+        gGameData.applyOptions();
         break;
     }
 }
@@ -689,12 +689,12 @@ void cFEStateMCOverlay::SetState(int state)
         startClosingBack();
         finishClosing();
         if (Unknown498) {
-            D_0032B390.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
+            gGameData.setSinglePad(cAppMan::TheAppMan->FE3D->ActivePad - 1);
             cAppMan::TheAppMan->FE3D->Unknown06 = 1;
         } else if (Unknown49C) {
             cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
             tRGB scale = graphics->GetRGBScale();
-            float brightness = D_0032B390.Options.Brightness + 0.5f;
+            float brightness = gGameData.Options.Brightness + 0.5f;
             // cPS2GraphicsMan::SetFilterBrightness, inlined in retail
             float low = 0.0f;
             float high = 2.0f;
@@ -706,7 +706,7 @@ void cFEStateMCOverlay::SetState(int state)
             graphics->FilterBrightness = brightness;
             graphics->SetRGBScale(tRGB(scale.R, scale.G, scale.B));
             cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
-                static_cast<GMDisplayFormat>(D_0032B390.Options.DisplayFormat));
+                static_cast<GMDisplayFormat>(gGameData.Options.DisplayFormat));
             cAppMan::TheAppMan->FE3D->StateStack.formatStates();
         }
         break;

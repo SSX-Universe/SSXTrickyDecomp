@@ -156,7 +156,7 @@ void cStartScreenSingle::unknownSlot5()
                     setState(0x12);
                     break;
                 }
-                cGameData* table = &D_0032B390;
+                cGameData* table = &gGameData;
                 MEM_copy(&table->Options, &Options, sizeof(Options));
                 int mode = Options.SoundMode;
                 if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
@@ -180,7 +180,7 @@ void cStartScreenSingle::unknownSlot5()
                 cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
                     static_cast<GMDisplayFormat>(Options.DisplayFormat));
             } else {
-                D_0032B390.Options.Unknown169C = 0;
+                gGameData.Options.Unknown169C = 0;
             }
             setState(7);
         }

@@ -88,7 +88,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B970__12cApplication);
 
 float cApplication::func_0017B970()
 {
-    return D_0032B390.Options.Brightness;
+    return gGameData.Options.Brightness;
 }
 #endif
 
@@ -109,7 +109,7 @@ void cApplication::setBrightness(float value)
     }
     graphics->FilterBrightness = brightness;
     graphics->SetRGBScale(tRGB(scale));
-    cGameData* table = &D_0032B390;
+    cGameData* table = &gGameData;
     tGameOptions* options = &table->Options;
     if (value != options->Brightness) {
         options->Brightness = value;
@@ -136,11 +136,11 @@ void cApplication::Init(int, char**)
     InitLocale();
     Unknown738 = 0;
     AlsoInitLocale_(0);
-    D_0032B390.init();
-    SSXAUDIO_Init(D_0032B390.Options.SoundMode);
+    gGameData.init();
+    SSXAUDIO_Init(gGameData.Options.SoundMode);
     WORLDTRIGGERMANAGER_Init();
-    D_0032B390.takeSoundOptions();
-    D_0032B390.applyOptions();
+    gGameData.takeSoundOptions();
+    gGameData.applyOptions();
     NextModule = 0;
 }
 #endif
@@ -158,23 +158,23 @@ cGameModule* cApplication::CreateModule()
         InitOnce();
         return new ("FrontEnd", 0x80000000) cFE3D(1);
     case 2:
-        if (D_0032B390.Unknown3260 & 0x20) {
-            D_0032B390.Unknown3260 &= ~0x20;
-            return new ("VideoPlayer Module", 0x80000000) cVideoModule(D_0032B390.Unknown3714, 1);
+        if (gGameData.Unknown3260 & 0x20) {
+            gGameData.Unknown3260 &= ~0x20;
+            return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.Unknown3714, 1);
         }
-        if (D_0032B390.Unknown3260 & 0x3B) {
+        if (gGameData.Unknown3260 & 0x3B) {
             NextModule = 3;
             return new ("FrontEnd", 0x80000000) cFE3D(0);
         }
-        D_0032B390.Roster.Course = D_0032B390.Unknown3814;
-        D_0032B390.Roster.Mode = static_cast<tGameMode>(D_0032B390.Unknown3818);
-        D_0032B390.Roster.Count = D_0032B390.Unknown381C;
-        if (D_0032B390.Roster.Mode == 7) {
-            D_0032B390.Roster.TimeToBeat = D_0032B390.getRecords(2, D_0032B390.Roster.Course)->Entries[0].Value;
+        gGameData.Roster.Course = gGameData.Unknown3814;
+        gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.Unknown3818);
+        gGameData.Roster.Count = gGameData.Unknown381C;
+        if (gGameData.Roster.Mode == 7) {
+            gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.Roster.Course)->Entries[0].Value;
         } else {
-            D_0032B390.Roster.TimeToBeat = 0;
+            gGameData.Roster.TimeToBeat = 0;
         }
-        D_0032B390.setupRoster();
+        gGameData.setupRoster();
         return new ("Game", 0x80000000) cGame;
     case 3:
         NextModule = 2;
@@ -299,7 +299,7 @@ void cApplication::AlsoInitLocale_(int language)
         break;
     }
     func_0017C1D0(TextTable);
-    D_0032B390.Options.Language = language;
+    gGameData.Options.Language = language;
 }
 #endif
 

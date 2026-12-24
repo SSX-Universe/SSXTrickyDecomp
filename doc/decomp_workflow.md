@@ -287,8 +287,8 @@ More levers that matched partials here:
   `setupSingle`) makes splat drop the label and the link fails.
 - `LOCALE_getstr` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
-- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is an inline accessor returning the
-  member's address: `D_0032B390.getOptions()` (`main/gamedata.h`, `return &Options;`). `&D_0032B390.Options` folds the 8
+- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`gGameData + 8`) is an inline accessor returning the
+  member's address: `gGameData.getOptions()` (`main/gamedata.h`, `return &Options;`). `&gGameData.Options` folds the 8
   into the `%lo`. Code outside `cGameData` always reads the block through the accessor; the class's own methods
   use `Options` directly (the accessor there breaks three matches: `applyOptions`, `getRecords`, `resetRider`).
 - `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.

@@ -34,7 +34,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
     case 2:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
-            cGameData& data = D_0032B390;
+            cGameData& data = gGameData;
             tRaceRoster& roster = data.Roster;
             if (roster.Mode == 5 || roster.Mode == 3) {
                 if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {

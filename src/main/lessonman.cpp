@@ -399,7 +399,7 @@ void cLessonMan::render()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->SetBlendMode(0);
-    D_00337FE8.Unknown10 = 0.15f;
+    gShapeRenderer.Unknown10 = 0.15f;
     graphics->SetDepthMask(0);
     graphics->SetPixelTest(2, 2, 0.08f);
     if (State == kLessonStatePreview || State == kLessonStatePerform) {
@@ -418,20 +418,20 @@ void cLessonMan::drawController()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(8);
-    D_00337FE8.Colour.A = 1.0f;
-    D_00337FE8.Colour.R = 1.0f;
-    D_00337FE8.Colour.G = 1.0f;
-    D_00337FE8.Colour.B = 1.0f;
+    gShapeRenderer.Colour.A = 1.0f;
+    gShapeRenderer.Colour.R = 1.0f;
+    gShapeRenderer.Colour.G = 1.0f;
+    gShapeRenderer.Colour.B = 1.0f;
     drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, 0x60), UnknownA0, UnknownA4, 0, 1.0f, 1.0f);
     if (TrickList->Current <= 120) {
         return;
     }
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     graphics->SetDrawLayer(9);
-    D_00337FE8.Colour.A = 1.0f;
-    D_00337FE8.Colour.R = 1.0f;
-    D_00337FE8.Colour.G = 1.0f;
-    D_00337FE8.Colour.B = 1.0f;
+    gShapeRenderer.Colour.A = 1.0f;
+    gShapeRenderer.Colour.R = 1.0f;
+    gShapeRenderer.Colour.G = 1.0f;
+    gShapeRenderer.Colour.B = 1.0f;
     tLessonTrick trick = TrickList->Tricks[TrickList->Current - 1];
     int buttons = 0;
     int i;
@@ -517,11 +517,11 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         graphics->SetDrawLayer(8);
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.Colour.A = 0.8f;
-        D_00337FE8.Colour.R = 0.1f;
-        D_00337FE8.Colour.G = 0.1f;
-        D_00337FE8.Colour.B = 0.1f;
-        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
+        gShapeRenderer.Colour.A = 0.8f;
+        gShapeRenderer.Colour.R = 0.1f;
+        gShapeRenderer.Colour.G = 0.1f;
+        gShapeRenderer.Colour.B = 0.1f;
+        gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->SetDrawLayer(9);
         static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())
             ->drawPromptMessage();
@@ -560,7 +560,7 @@ INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 // Draws the trick menu: the page's five pictures with the chosen one framed, and the trick's name and buttons.
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
-    cGameData& data = D_0032B390; // retail takes its address here, before the first call
+    cGameData& data = gGameData; // retail takes its address here, before the first call
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(6);
@@ -568,20 +568,20 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     formatText(title,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA8),
         riderRecord(man->Unknown510).Unknown04);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     overlay->Unknown08->textCentred(1.04f, 320.0f, 65.0f, title);
     tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(data.func_00163F18(data.getSlotId(0)));
     if (slot->countCompletePages() >= man->Unknown50C) {
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     } else {
-        D_00337FE8.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
     }
     unsigned short page[0x10];
     formatText(page,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xE6A), man->Unknown50C + 1);
     float pageWidth = overlay->Unknown08->textExtent(page, 0, 1.12f);
     overlay->Unknown08->textShadowed(1.12f, 212.0f, 110.0f, page);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     unsigned short number[0x20];
     formatText(number,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7), man->Unknown4E8 + 1);
@@ -606,32 +606,32 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     }
     for (int i = 0; i < 5; i++) {
         if (slot->isDone(man->UnknownB8 + i)) {
-            D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         } else {
-            D_00337FE8.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+            gShapeRenderer.setColour(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         }
         graphics->SetDrawLayer(6);
         graphics->SetTexture(man->Unknown470[man->UnknownB8 + i], 0);
         if (i == man->UnknownB4) {
-            D_00337FE8.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
+            gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
         } else {
-            D_00337FE8.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, 215.0f, widths[i], heights[i]);
+            gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, 215.0f, widths[i], heights[i]);
         }
     }
     graphics->SetTexture(-1, 0);
     float thickness = 4.0f;
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     float left = centres[man->UnknownB4] * 640.0f - widths[man->UnknownB4] * 0.5f;
     float right = centres[man->UnknownB4] * 640.0f + widths[man->UnknownB4] * 0.5f;
     float bottom = y + heights[man->UnknownB4];
     float half = thickness * 0.5f;
     if (man->UnknownB0) {
-        D_00337FE8.drawRect(left - half, y - half, widths[man->UnknownB4] + thickness, thickness);
-        D_00337FE8.drawRect(left - half, y - half, thickness, heights[man->UnknownB4] + thickness);
-        D_00337FE8.drawRect(right - half, y - half, thickness, heights[man->UnknownB4] + thickness);
-        D_00337FE8.drawRect(left - half, bottom - half, widths[man->UnknownB4] + thickness, thickness);
+        gShapeRenderer.drawRect(left - half, y - half, widths[man->UnknownB4] + thickness, thickness);
+        gShapeRenderer.drawRect(left - half, y - half, thickness, heights[man->UnknownB4] + thickness);
+        gShapeRenderer.drawRect(right - half, y - half, thickness, heights[man->UnknownB4] + thickness);
+        gShapeRenderer.drawRect(left - half, bottom - half, widths[man->UnknownB4] + thickness, thickness);
     }
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     float scale = gLessonTextScale * 1.2f;
     if (man->UnknownB0 == 0) {
         if (man->Unknown50C > 0) {
@@ -650,18 +650,18 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     }
     char name[0x100];
     gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
         overlay->Unknown04->textCentred(0.9f, 314.0f, 187.0f, name);
     } else {
         overlay->Unknown04->textCentred(0.765f, 314.0f, 189.0f, name);
     }
-    D_00337FE8.setColour(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
     if (slot->isDone(man->Unknown4E8)) {
         overlay->Unknown04->textCentred(0.8f, 320.0f, 345.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC93));
     }
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     man->drawTrick(320.0f, 307.19998f);
     if (man->UnknownB0 == 2) {
         man->drawMenu(1);
@@ -670,13 +670,13 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     }
     if (man->UnknownB0) {
         float y = (man->Unknown53C + 480.0f) * 0.5f - 40.0f - 23.0f;
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         overlay->drawPicture(0x73, 40.0f, y, 0, 1.0f, 1.0f);
-        D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         overlay->Unknown04->textShadowed(0.73f, 64.0f, y + 4.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D7));
     }
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (man->UnknownB0 == 0) {
         overlay->Unknown04->textCentred(0.73f, 320.0f, 399.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xDD9));
@@ -708,9 +708,9 @@ void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[0x10];
     formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
         man->Unknown4E8 + 1);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 155.0f, title);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     drawWrappedText(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     man->drawMenu(1);
 }
@@ -724,14 +724,14 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
     cRiderMetrix* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
     char name[0x100];
     libc__strcpy_newlib_(name, score->getTrickName());
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(0.8f, 320.0f, 165.0f,
                                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
                                       0xEBB));
     if (libc__strcmp(name, D_0036E3E0)) {
         drawWrappedText(score->getTrickName(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
-        D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text =
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), man->UnknownAC);
         overlay->Unknown04->textCentred(0.9f, 320.0f, 215.0f, text);
@@ -765,9 +765,9 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[0x10];
     formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
         man->Unknown4E8 + 1);
-    D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->textCentred(1.0f, 320.0f, 135.0f, title);
-    D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     drawWrappedText(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     text.wrapText(0);
     text.draw(-1, 0);

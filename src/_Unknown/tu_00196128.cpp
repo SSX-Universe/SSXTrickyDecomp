@@ -60,8 +60,8 @@ void cTextBlock::draw(int count, int cursor)
                     drawn += n;
                 }
             }
-            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
-            D_00337FE8.scaleAlpha(AlphaScale);
+            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
+            gShapeRenderer.scaleAlpha(AlphaScale);
             if (cursor) {
                 cCursorTextPrinter text;
                 text.setFont(Font);
@@ -101,14 +101,14 @@ void cTextBlock::draw()
             bool marked = *line == '~';
             const unsigned short* text = marked ? line + 1 : line;
             if (HasShadow) {
-                D_00337FE8.setColour(ShadowColour);
+                gShapeRenderer.setColour(ShadowColour);
                 Font->text(x + 2.0f, y + 2.0f, text, TextScale);
             }
             if (marked) {
                 HeadingColour = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
-                D_00337FE8.setColour(HeadingColour);
+                gShapeRenderer.setColour(HeadingColour);
             } else {
-                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
+                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
             }
             Font->text(x, y, text, TextScale);
             if (i == FirstLine) {

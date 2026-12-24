@@ -997,7 +997,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
 {
     float best = 1.0e20f;
     float ideal = test->GetIdealParam();
-    bool noGems = D_0032B390.Roster.Mode != 3 && D_0032B390.Roster.Mode != 5;
+    bool noGems = gGameData.Roster.Mode != 3 && gGameData.Roster.Mode != 5;
     const t4Vector& center = test->boxCenter;
     tIntersectInfo hit;
     int minX;
@@ -1090,7 +1090,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                 for (int i = 0; i < numINodes; i++) {
                     tPS2INode* node = &group->Unknown38INodes[i];
                     if (!node->isEmpty() && test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
-                        const tRaceRoster* roster = D_0032B390.getRoster();
+                        const tRaceRoster* roster = gGameData.getRoster();
                         int numModels = roster->Mode == 3 || roster->Mode == 5 ?
                                             node->NumModelsAndGemsInside :
                                             node->NumModelsInside;

@@ -42,7 +42,7 @@ inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
 {
     addPrizes(before, after, medal);
     if (gNumPrizes) {
-        D_0032B390.HasUnsavedChanges = 1;
+        gGameData.HasUnsavedChanges = 1;
     }
 }
 
@@ -129,7 +129,7 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
                     entry->Opinions[j].Unknown0 = Values[rider];
                 } else {
                     entry->Opinions[j].Unknown0 =
-                        slots[D_0032B390.findSlot(id)].Progress->Values[rider].Unknown04;
+                        slots[gGameData.findSlot(id)].Progress->Values[rider].Unknown04;
                 }
             } else {
                 entry->Opinions[j].Unknown0 = gpAggressionManager->func_00167DA0(rider, other);
@@ -159,7 +159,7 @@ void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries)
             found = i;
         }
     }
-    D_0032B390.findSlot(entries[found].SlotId);
+    gGameData.findSlot(entries[found].SlotId);
     for (i = 0; i < count; i++) {
         if (i != found) {
             out->Values[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[found].Unknown10;
@@ -172,10 +172,10 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", saveRelations__14tAIUnknown320C);
 #ifdef SKIP_ASM
 void tAIUnknown320C::saveRelations()
 {
-    int index = D_0032B390.findSlot(Slot->Id);
+    int index = gGameData.findSlot(Slot->Id);
     for (int i = 0; i < 12; i++) {
         if (Values[i] >= 0) {
-            D_0032B390.Slots[index].Progress->Values[i].Unknown04 = Values[i];
+            gGameData.Slots[index].Progress->Values[i].Unknown04 = Values[i];
         }
     }
 }
@@ -207,9 +207,9 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
         ADD_PRIZE(Slot->Id, PRIZE_KIND_7, medal);
     }
     for (int i = 0; i < 4; i++) {
-        if (D_0032B390.isSlotUsed(i)) {
+        if (gGameData.isSlotUsed(i)) {
             int complete = 0;
-            tRiderProgress* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
+            tRiderProgress* extra = gGameData.getProgress(gGameData.getSlotId(i));
             tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
             if (progress->isPageComplete(0)) {
                 complete++;
@@ -244,19 +244,19 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
             if (progress->isPageComplete(5)) {
                 complete++;
                 if (complete == 6 && !extra->Unknown20) {
-                    ADD_PRIZE(i, PRIZE_KIND_8, D_0032B390.getRiderId(D_0032B390.getSlotId(i)));
+                    ADD_PRIZE(i, PRIZE_KIND_8, gGameData.getRiderId(gGameData.getSlotId(i)));
                 }
             }
-            int count = D_0032B390.countNew(D_0032B390.getSlotId(i));
+            int count = gGameData.countNew(gGameData.getSlotId(i));
             if (count > 0) {
                 ADD_PRIZE(i, PRIZE_KIND_9, count);
             }
         }
     }
     for (int i = 0; i < 4; i++) {
-        if (D_0032B390.isSlotUsed(i)) {
+        if (gGameData.isSlotUsed(i)) {
             int complete = 0;
-            tRiderProgress* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
+            tRiderProgress* extra = gGameData.getProgress(gGameData.getSlotId(i));
             tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
             if (progress->isPageComplete(0)) {
                 complete++;
@@ -401,7 +401,7 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
     }
     if (level >= 0) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_6, level);
-        D_0032B390.Unknown370C = true;
+        gGameData.Unknown370C = true;
         if (level == 0) {
             Slot->Progress->Unknown5C |= 0x40;
         }

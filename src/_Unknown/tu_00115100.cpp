@@ -33,7 +33,7 @@ void cRaceHandler::func_00115100(cAI& ai)
     if (ai.NumberOfRidersAllocated < 2 || !ai.NumberOfPlayersAllocated) {
         return;
     }
-    int mode = D_0032B390.Roster.Mode;
+    int mode = gGameData.Roster.Mode;
     int i;
     for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
         const tRiderStats& score = ai.Boarders[i]->RiderMetrix.Totals;
@@ -118,7 +118,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         float gap = 0.0f;
         float finishScale = 1.0f;
         float gapScale = 1.0f;
-        switch (D_0032B390.Roster.Course) {
+        switch (gGameData.Roster.Course) {
         case 0:
             finish = 140005.72f;
             gap = 1532.3651f;
@@ -165,7 +165,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             rider->HiCheckOffset = length;
             rider->LoCheckOffset = -length;
             if (mode == 4) {
-                switch (static_cast<unsigned short>(D_0032B390.Roster.Unknown330)) {
+                switch (static_cast<unsigned short>(gGameData.Roster.Unknown330)) {
                 case 0:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;
@@ -180,7 +180,7 @@ void cRaceHandler::func_00115100(cAI& ai)
                     break;
                 }
             } else {
-                switch (D_0032B390.Roster.Difficulty) {
+                switch (gGameData.Roster.Difficulty) {
                 case 0:
                     finishScale = 1.0f;
                     gapScale = 0.600729f;

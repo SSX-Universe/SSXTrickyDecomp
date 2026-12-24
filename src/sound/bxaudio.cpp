@@ -325,7 +325,7 @@ float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opt
     pos.Vector.Z += -100.0f;
     pos.Vector.Y += 25.0f;
     pos *= 0.01f;
-    if (D_0032B390.Options.SoundMode == 0) {
+    if (gGameData.Options.SoundMode == 0) {
         opts->azimuth = 0;
         opts->elevation = 0;
     } else {
@@ -429,8 +429,8 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 4:
         if (STREAM_Requests(2) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
-            if (D_0032B390.Roster.Course == 7 || D_0032B390.Roster.Course == 3 ||
-                D_0032B390.Roster.Course == 8 || D_0032B390.Roster.Course == 0xB) {
+            if (gGameData.Roster.Course == 7 || gGameData.Roster.Course == 3 ||
+                gGameData.Roster.Course == 8 || gGameData.Roster.Course == 0xB) {
                 track = Unknown6E44++;
                 if (Unknown6E44 >= 16) {
                     Unknown6E44 = 8;
@@ -447,7 +447,7 @@ void cBXAudio::func_0020EE58(int a, float b)
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
             SetControl(level);
-        } else if (D_0032B390.Roster.Course != 10) {
+        } else if (gGameData.Roster.Course != 10) {
             float speed = GetFocusRider(-1)->BoostPowerBar * 1.5f;
             float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
             SetControl(EA::Math::floatToInt(level * 99.0f));
@@ -964,7 +964,7 @@ void cBXAudio::InGameLoad()
     SPEECH_LoadConfig(1, "ANIM");
     ASYNCSYS_Init(0, 0);
     SPEECH_CreateChannel(0, 0, "NARR", GetCurrAppliedVolumePtr(2), 2);
-    switch (D_0032B390.Roster.Course) {
+    switch (gGameData.Roster.Course) {
     case 0:
     case 1:
     case 2:
@@ -1058,7 +1058,7 @@ void cBXAudio::InGameInit()
     ResumeAudio();
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         SetAudioUpdateState(6);
-    } else if (D_0032B390.Roster.Mode == 6) {
+    } else if (gGameData.Roster.Mode == 6) {
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
             MUSIC_NextSong();
@@ -1176,7 +1176,7 @@ void cBXAudio::RestartEvent()
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
     ResumeAudio();
-    if (D_0032B390.Roster.Mode != 6) {
+    if (gGameData.Roster.Mode != 6) {
         MUSIC_Stop();
         int count = (SndRand() & 0x7FFF) * 21 / 0x7FFF;
         for (int i = 0; i < count; i++) {
@@ -1185,7 +1185,7 @@ void cBXAudio::RestartEvent()
         PlayReplayMusic();
         MUSIC_Pause();
     }
-    switch (D_0032B390.Roster.Mode) {
+    switch (gGameData.Roster.Mode) {
     case 4:
     case 5:
         SetAudioUpdateState(2);
@@ -1830,8 +1830,8 @@ void cBXAudio::StartAmbience(int flag)
     STREAM_Create(2, GetCurrAppliedVolumePtr(1), 0x10, 0x37000);
     STREAM_SetBigFile(2, path);
     Unknown6E44 = 0;
-    if (D_0032B390.Roster.Course != 7 && D_0032B390.Roster.Course != 3 && D_0032B390.Roster.Course != 8 &&
-        D_0032B390.Roster.Course != 0xB) {
+    if (gGameData.Roster.Course != 7 && gGameData.Roster.Course != 3 && gGameData.Roster.Course != 8 &&
+        gGameData.Roster.Course != 0xB) {
         if (!flag) {
             STREAM_Queue(2, 1000, 0, 0);
             STREAM_Queue(2, 1000, (SndRand() & 0x7FFF) * 3 / 0x7FFF + 1, 0);
@@ -1880,7 +1880,7 @@ void cBXAudio::StartEvent()
     SetAudioUpdateState(6);
     StopAllRiderSounds();
     StopAmbience();
-    if (D_0032B390.Roster.Mode == 6) {
+    if (gGameData.Roster.Mode == 6) {
         SetControl(BXrand() % 100);
     } else {
         if (ReplayMode()) {
@@ -2076,7 +2076,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
         return;
     }
-    if (D_0032B390.Roster.Course == 4 && sound == 0x7A) {
+    if (gGameData.Roster.Course == 4 && sound == 0x7A) {
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
@@ -3109,7 +3109,7 @@ void cBXAudio::UpdateJumpFade()
     gWindFadesMusic = 0;
     if (!ReplayMode() && airTime > 1.5f) {
         int lowest = 0x10;
-        if (D_0032B390.Roster.Course == 7) {
+        if (gGameData.Roster.Course == 7) {
             lowest = 0x32;
         }
         cAirPredictor* jump = &rider->AirPredictor;
