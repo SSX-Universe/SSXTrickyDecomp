@@ -110,8 +110,15 @@ INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$D$D_00347E10);
 
 INCLUDE_ASM("_Unknown/tu_0026CF60", _GLOBAL_$I$D_00347E10);
 
-// Retail's copy of the inline func_00265BB8.
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026D348__14tFE3DUnknown74);
+#ifdef SKIP_ASM
+// Retail's copy of the inline func_00265BB8. The compiler writes one too; this stays until the file's start is proved
+// (_Unknown/tu_0026CDC8 may belong to it), because only then the copy counts (tools/inline_copies.py).
+void tFE3DUnknown74::func_0026D348()
+{
+    Unknown44 = -1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026D358);
 
