@@ -61,15 +61,41 @@ typedef struct ENVELOPE {
     /* 0x4 */ int targetvol;
 } ENVELOPE;
 
-// One effect bus record.
+// How a sound is played: CHANPUB, SNDIPATCHHEADER and SNDSAMPLEATTR's rendermode has a processor's bit, which is also the
+// kind of memory that its samples are in, and one for the speakers. Descriptive names; the numbers are the bank format's.
+#define RENDERMODE_MAINCPU 0x4 // the software mixer
+#define RENDERMODE_SPU 0x8
+#define RENDERMODE_PAN 0x20
+#define RENDERMODE_SURROUND 0x40 // two speakers, with the channels behind the listener out of phase
+#define RENDERMODE_IOPCPU 0x100
+
+// An azimuth from degrees: clockwise from the front, 0x10000 to the circle. Descriptive name.
+#define AZIMUTH(degrees) ((degrees) * 0x10000 / 360)
+
+// SNDSYSSET::outputspdifmode. Descriptive names.
+#define SPDIF_PCM 1 // two channels
+#define SPDIF_DTS 2 // four, or five and the subwoofer
+
+// The flags of the effect functions: a bus's number and the kinds of voices whose effect is meant, all without any.
+// Descriptive names.
+#define FXFLAG_MAINCPU 0x10
+#define FXFLAG_IOPCPU 0x20
+#define FXFLAG_SPU 0x40
+#define FXFLAG_ALL 0xF8
+
+// SNDFXBUS::type; the higher ones are the SPU's reverbs (SNDDRV_reverbmode). Descriptive names.
+#define FXTYPE_NONE 0
+#define FXTYPE_CUSTOM 1 // param1 points to the settings
+
+// One effect bus record. The members' names are descriptive.
 typedef struct SNDFXBUS {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ signed char Unknown04; // three levels
-    /* 0x5 */ signed char Unknown05;
-    /* 0x6 */ signed char Unknown06;
+    /* 0x0 */ int type;
+    /* 0x4 */ signed char spulevel; // for each kind of voice, 127 for full
+    /* 0x5 */ signed char maincpulevel;
+    /* 0x6 */ signed char iopcpulevel;
     /* 0x7 */ char Unknown07;
-    /* 0x8 */ int Unknown08; // the settings of effect type 1, or the reverb delay
-    /* 0xC */ int Unknown0C; // the reverb feedback
+    /* 0x8 */ int param1; // the reverb's delay, or the SNDFXCONFIG of FXTYPE_CUSTOM
+    /* 0xC */ int param2; // the reverb's feedback
 } SNDFXBUS;
 
 typedef struct CHANPUB {
@@ -105,11 +131,12 @@ typedef struct CHANPUB {
     /* 0x4E */ signed char curenvelope;
     /* 0x4F */ signed char releaseenvelope;
     /* 0x50 */ unsigned short azimuthOffsets[6];
-    /* 0x5C */ signed char Unknown5C[1];    // the patch's fx level, per fx bus
-    /* 0x5D */ signed char progfxlevel[1];  // per fx bus
-    /* 0x5E */ signed char Unknown5E[1];    // the levels SNDI_calcfxlevel works out, per fx bus
-    /* 0x5F */ signed char Unknown5F[1];
-    /* 0x60 */ signed char Unknown60[1];
+    /* 0x5C */ signed char builtinfxlevel[1]; // descriptive: the patch's level, per fx bus
+    /* 0x5D */ signed char progfxlevel[1];    // per fx bus
+    // Descriptive: what SNDI_calcfxlevel works out for each kind of voice, per fx bus.
+    /* 0x5E */ signed char spufxlevel[1];
+    /* 0x5F */ signed char maincpufxlevel[1];
+    /* 0x60 */ signed char iopcpufxlevel[1];
     /* 0x61 */ unsigned char vollfolength;
     /* 0x62 */ unsigned char pitchlfolength;
     /* 0x63 */ unsigned char curvollfoentry;
@@ -520,7 +547,7 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);
 void SNDSTRMI_service(void);
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size, int tap, int fromtap);
 int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type);
-int SNDI_fxrestore(int flags, int value, int first, int second, int third);
+int SNDI_fxrestore(int flags, int value, int type, int param1, int param2);
 int SNDI_fxbuslevel(int flags, int value);
 void SNDI_memcpy(void* dest, const void* src, int size); // copies memory
 int SNDPKTPLAY_overhead(int packets);
@@ -539,7 +566,7 @@ void SNDI_aztospkrvol(int azimuth, short* volumes);
 int SNDPKTPLAY_framesoutstanding(int index);
 int SNDPKTPLAY_hardwareframesoutstanding(int index);
 int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start);
-int func_002DE4A8(void);
+int SNDDRV_transferspace(void); // descriptive name
 int SNDSYS_inited(void);
 int SNDMEMI_percentused(void);
 void SNDSYS_service(void);

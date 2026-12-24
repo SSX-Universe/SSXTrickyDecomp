@@ -3,6 +3,10 @@
 
 // The sound library's DTS encoder (snd/ps2/dtsencoder). The function names are SSX 3's.
 
+// The encoder's modes. Descriptive names.
+#define DTS_4_0 1 // four channels
+#define DTS_5_1 2 // five and the subwoofer
+
 // One word of the filter history. A struct, not a bare float: DTSENC_init clears it without rereading snddtsbitpos, which
 // the compiler only does for a store it knows is to a struct. Size 0x4.
 struct tDtsHistory { // descriptive name
@@ -17,7 +21,7 @@ struct tChannel {
 
 // The encoder state (snddtsbitpos points at it). Size 0x98.
 struct tDtsState { // descriptive name
-    /* 0x00 */ unsigned char Unknown00; // the mode (1: 4 channels, 2: 5.1)
+    /* 0x00 */ unsigned char Unknown00; // the mode (DTS_...)
     /* 0x01 */ unsigned char Unknown01; // the number of channels
     /* 0x02 */ char Unknown02[2];
     /* 0x04 */ unsigned short Unknown04; // the filter length (0xE0, 0x160 or 0x1E0 by quality)

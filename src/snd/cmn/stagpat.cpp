@@ -114,7 +114,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
             chan->progpitch = options->pitchmult;
             chan->detunepitch = 0;
             iSNDcalcpitch(voice);
-            chan->Unknown5C[0] = patch->fxlevel0;
+            chan->builtinfxlevel[0] = patch->fxlevel0;
             chan->progfxlevel[0] = fxlevel;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);

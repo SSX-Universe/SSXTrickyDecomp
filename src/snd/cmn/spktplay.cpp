@@ -140,7 +140,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
             chan->numenvelopes = 1;
             chan->curenvelope = 0;
             chan->releaseenvelope = 0;
-            chan->Unknown5C[0] = attr->fxlevel0;
+            chan->builtinfxlevel[0] = attr->fxlevel0;
             chan->progfxlevel[0] = options->fxlevel0;
             chan->bendrange = attr->bendrange * 100;
             chan->patchkey = 0;
