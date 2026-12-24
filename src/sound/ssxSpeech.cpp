@@ -49,7 +49,7 @@ enum tRemarkKind {
     REMARK_EVENT_START, REMARK_RANKING_CHANGE, REMARK_PUNCH, REMARK_WIPEOUT, REMARK_TURBO_USE,
     REMARK_TURBO_DENY, REMARK_CHECKPOINT, REMARK_TEN_SECONDS, REMARK_TIME_UP, REMARK_SHORTCUT_START,
     REMARK_SHORTCUT_COMPLETE, REMARK_SHOWOFF_REMARK, REMARK_RIDER_ANGRY, REMARK_PATH_BIG_JUMP, REMARK_UBER_START,
-    REMARK_RIDER_COLLISION, REMARK_BIG_JUMP, REMARK_RESET, REMARK_UBER_TRICK, NUM_REMARKS
+    REMARK_KNOCKDOWN, REMARK_BIG_JUMP, REMARK_RESET, REMARK_UBER_TRICK, NUM_REMARKS
 };
 
 // Descriptive name: The chance out of 1024 of each kind of line, for each of ten levels of talkativeness.
@@ -310,25 +310,24 @@ void FreeNarratorBreakpoints(cBXAudio* audio)
 
 INCLUDE_ASM("sound/ssxSpeech", AddNarratorLine__FP8cBXAudioi);
 #ifdef SKIP_ASM
-// Speaks a numbered sentence: each thousand is another kind.
-// Descriptive name: Sends the narrator event for a line number and requests its speech.
+// Descriptive name: speaks a numbered sentence. Each thousand is another kind, but the fifth is only silence.
 void AddNarratorLine(cBXAudio* audio, int line)
 {
     if (line >= 1000) {
         const int language = GetSpeechLanguageMask(audio);
         if (line < 2000) {
-            addNarratorLine1000Event(line - 1000, language);
+            addLocationEvent(line - 1000, language);
         } else if (line < 3000) {
-            addNarratorLine2000Event(line - 2000, language);
+            addTransitionLocationEvent(line - 2000, language);
         } else if (line < 4000) {
-            addNarratorLine3000Event(line - 3000, language);
+            addLocationMomentsEvent(line - 3000, language);
         } else if (line < 5000) {
-            addNarratorLine4000Event(line - 4000, language);
+            addTransitionStagingAreaEvent(line - 4000, language);
         } else if (line < 6000) {
             int which = 1 << (line - 5001);
-            addNarratorLine5000Event(which);
+            addSilenceEvent(which);
         } else if (line < 7000) {
-            addNarratorLine6000Event(line - 6000, language);
+            addTransitionStartgateEvent(line - 6000, language);
         }
         audio->SPEECH_SetRequest(SPEECH_NARRATOR, 0, StoreNarratorHandle, 1, 0.0f);
     }
@@ -511,18 +510,18 @@ void cBXAudio::SayLessonLine(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayPointDistribution__8cBXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", SayPlayerRank__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::SayPointDistribution(int index)
+void cBXAudio::SayPlayerRank(int rank)
 {
-    int which = kPointDistributionBits[index];
-    addPointDistributionEvent(which, GetSpeechLanguageMask(this));
+    int which = kPlayerRankBits[rank];
+    addPlayerRankEvent(which, GetSpeechLanguageMask(this));
     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
 }
 #endif
 
 // Which entry each index takes.
-extern const int kPointDistributionBits[10] = {
+extern const int kPlayerRankBits[10] = {
     1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200,
 };
 
@@ -795,7 +794,7 @@ void cBXAudio::SayResultsScreen()
     }
     LinesSaid |= LINE_SAID_RESULTS_SCREEN;
     if (SayEventResult(this)) {
-        addNarratorLine5000Event(2);
+        addSilenceEvent(2);
         SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     }
     cGameData* table = &gGameData;
@@ -857,7 +856,7 @@ void cBXAudio::SayResultsScreen()
             }
             if (best) {
                 if (!SPEECH_IsReady(SPEECH_NARRATOR)) {
-                    addNarratorLine5000Event(2);
+                    addSilenceEvent(2);
                     SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
                 }
                 addTopAttackerEvent(best, language);
@@ -888,7 +887,7 @@ void cBXAudio::SayNextRace()
     if ((roster->Mode == kGameModeCircuitRace || roster->Mode == kGameModePracticeRace) &&
         gGameData.countPlayers() < 2) {
         if (!SPEECH_IsReady(SPEECH_NARRATOR)) {
-            addNarratorLine5000Event(2);
+            addSilenceEvent(2);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
         }
         const int language = GetSpeechLanguageMask(this);
@@ -972,7 +971,7 @@ INCLUDE_ASM("sound/ssxSpeech", SayUnlocked__8cBXAudio);
 void cBXAudio::SayUnlocked()
 {
     if (SayEventResult(this)) {
-        addNarratorLine5000Event(2);
+        addSilenceEvent(2);
         SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);
     }
     const int language = GetSpeechLanguageMask(this);
@@ -2391,15 +2390,15 @@ void cBXAudio::SayUberStart(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", SayRiderCollision__FP8cBXAudioP8cBoarderT1);
+INCLUDE_ASM("sound/ssxSpeech", SayKnockdown__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
-// Descriptive name: has the announcer comment that the focused rider ran into another, by how the two get on.
-void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
+// Descriptive name: has the announcer comment that the focused rider was knocked down, by how the two get on.
+void SayKnockdown(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (opponent->FinishTime < 0 &&
         !audio->ReplayMode() &&
         gGameData.Roster.Mode != kGameModeLesson &&
-        ShouldSay(audio, REMARK_RIDER_COLLISION) &&
+        ShouldSay(audio, REMARK_KNOCKDOWN) &&
         rider == audio->GetFocusRider(-1)) {
         int relation = gpAggressionManager->getRelation(rider->Entry->Rider, opponent->Entry->Rider);
         int relationBit = 0;
@@ -2414,7 +2413,7 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
             relationBit = kSpeechRelation_Friend;
             break;
         }
-        addRiderCollisionEvent(relationBit);
+        addKnockdownEvent(relationBit);
     }
 }
 #endif

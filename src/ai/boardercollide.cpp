@@ -205,7 +205,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t
         flagEventWipeout(hit);
         flagEventKnockdown(other);
         PlayBumpSpeech(gpBXAudio, other, this, other->RiderAnim.getCurrentAnimCategory(kSEQR_Graft) != kANCAT_Punch, 1);
-        SayRiderCollision(gpBXAudio, this, other);
+        SayKnockdown(gpBXAudio, this, other);
         return true;
     }
     if (hardness > 167.31738f) {

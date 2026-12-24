@@ -423,8 +423,8 @@ public:
     // Descriptive name: counts the rider's checkpoints and says the line for one.
     void SayCheckpoint(cBoarder* rider);
     // The announcer (in sound/ssxSpeech).
-    // Descriptive name: Plays the narrator's line for the point distribution screen.
-    void SayPointDistribution(int index);
+    // Descriptive name: has the narrator say the player's rank.
+    void SayPlayerRank(int rank);
     // Descriptive name: Plays the narrator's lines for the race results screen once.
     void SayResultsScreen();
     // Descriptive name: Plays the narrator's lines for the next race screen.
