@@ -51,7 +51,7 @@ inline bool cAnimObjectNode::isInView()
 {
     t4Vector min(Instance->m_fvMin, 1.0f);
     t4Vector max(Instance->m_fvMax, 1.0f);
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
 }
 #endif
 
@@ -144,7 +144,7 @@ void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, c
         int script = getWScriptHeaderId(&gCourseData, Instance, 1);
         Unknown1C = Unknown18;
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, rider, start, end);
         }
     }
 }

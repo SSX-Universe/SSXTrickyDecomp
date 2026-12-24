@@ -322,7 +322,7 @@ void cRollerNode::startRolling(cBoarder* rider)
         StateUnknown08 = Vel * BodyUnknown50 + AngVel * BodyUnknown60;
         int script = getWScriptHeaderId(&gCourseData, Instance, 1);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             func_0013B7C0();
         }
@@ -365,7 +365,7 @@ INCLUDE_ASM("object/railmannode", render__11cRollerNode);
 void cRollerNode::render()
 {
     if (Instance->m_iFlags & 4) {
-        if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(Unknown2A0, Unknown2B0) == 1) {
+        if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(Unknown2A0, Unknown2B0) == GM_CLIPCODE_OUTSIDE) {
             return;
         }
         tLightMats lights;
@@ -485,7 +485,7 @@ void cTimerNode::update()
     if (StateUnknown0C <= 0) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         }
         expire(false);
     }
@@ -1432,7 +1432,8 @@ void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int fl
             scroll = 0;
         }
     }
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         graphics->RenderModel(model,
                               reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, scroll);
@@ -1574,7 +1575,8 @@ INCLUDE_ASM("object/railmannode", render__8cTexFlip);
 void cTexFlip::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         setupMaterialRecords();
         graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
@@ -1834,7 +1836,7 @@ void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
                 }
             }
         } else if (EA::Math::fAbs(force) >= 0.25f) {
-            new ("Fence", 0x40000000) cFenceNode(3, pInst, FenceData, bNext, force);
+            new ("Fence", 0x40000000) cFenceNode(kBucket_Objects, pInst, FenceData, bNext, force);
         }
     }
 }
@@ -2018,7 +2020,7 @@ INCLUDE_ASM("object/railmannode", render__10cFenceNode);
 void cFenceNode::render()
 {
     if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
-        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
@@ -2180,7 +2182,7 @@ INCLUDE_ASM("object/railmannode", render__9cFlagNode);
 void cFlagNode::render()
 {
     if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
-        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
@@ -2248,7 +2250,7 @@ void cCrackedNode::update()
     if (StateUnknown10 <= 0.0f) {
         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             makeThisDead();
         }
@@ -2491,7 +2493,8 @@ INCLUDE_ASM("object/railmannode", render__13cCrowdBoxNode);
 void cCrowdBoxNode::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
+    if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+            t4Vector(Instance->m_fvMax, 1.0f)) != GM_CLIPCODE_OUTSIDE) {
         graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, 0);
@@ -2818,7 +2821,8 @@ void cMeshAnimNode::render()
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!WasInView) {
-        if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+        if (graphics->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+                t4Vector(Instance->m_fvMax, 1.0f)) == GM_CLIPCODE_OUTSIDE) {
             return;
         }
     }
@@ -2921,7 +2925,7 @@ void cTrickTriggerNode::update()
                     if (rider->RiderMetrix.Totals.TotalPoints - StateUnknown10 >= StateUnknown0C) {
                         int script = getWScriptHeaderId(&gCourseData, Instance, 4);
                         if (script != -1) {
-                            new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
+                            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
                             Unknown4C = 0;
                             return;
                         }
@@ -3451,7 +3455,7 @@ INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeii);
 void cRailManNode::addRail(int id, int enable)
 {
     if (ActiveNode == 0) {
-        new ("RailMan", 0x40000000) cRailManNode(3);
+        new ("RailMan", 0x40000000) cRailManNode(kBucket_Objects);
     }
     int slot = -1;
     for (int i = 0; i < 128; i++) {

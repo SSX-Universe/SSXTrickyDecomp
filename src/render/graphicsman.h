@@ -95,6 +95,13 @@ enum eGMSecondTexture {
     GM_SECOND_ADD_FIXED = 5,
 };
 
+// What ClipBoxToView and the like say of a box (SSX 3's names, which has them in visualfx/lensfx.h).
+enum GMClipCodes {
+    GM_CLIPCODE_INSIDE = 0,
+    GM_CLIPCODE_OUTSIDE = 1,
+    GM_CLIPCODE_CROSSING = 2
+};
+
 // SetPixelTest's two tests: what a pixel's depth and alpha must be to be drawn (our names).
 enum eGMDepthTest {
     GM_DEPTHTEST_GREATER = 0, // nearer than what is there
