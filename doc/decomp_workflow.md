@@ -423,8 +423,10 @@ from C++ instead of asm will need `-frtti` there too. EA's libraries have no typ
     see data that is only declared `extern`, vtables, data no compiled function refers to, or extra elements at the
     end of an unnamed retail array.
   - `python3 tools/check_addresses.py [unit]`: the final address of every global, field and call, against the one in
-    retail's instruction. It lists what it can't resolve; give such a symbol its address in `symbol_addrs.txt`.
-    Differences in partials are only listed.
+    retail's instruction. Everything it lists for a matching function fails, also what it can't resolve (give such a
+    symbol its address in `symbol_addrs.txt`), own data with other content and own variables laid out differently, unless
+    `doc/evidence/addresses_known.tsv` has a row with the reason why it's right. Only add one for a reason you have
+    checked. A row that no longer occurs fails too: take it out. Differences in partials are only listed.
 - One commit per batch of functions, message naming the unit and the functions matched.
 
 ## Regenerating MATCHING.md and the progress graphic
