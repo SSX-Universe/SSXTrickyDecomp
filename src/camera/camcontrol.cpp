@@ -134,28 +134,28 @@ INCLUDE_ASM("camera/camcontrol", getTrackName__Fv);
 const char* getTrackName()
 {
     switch (gGameData.Roster.Course) {
-    case 11:
+    case kVenueAlaska:
         return "alaska";
-    case 1:
+    case kVenueSnowdream:
         return "snowdrea";
-    case 3:
+    case kVenueMesablanca:
         return "mesablan";
-    case 2:
+    case kVenueElysiumAlps:
         return "elysium";
-    case 8:
+    case kVenueTokyoMegaplex:
         return "tokyo";
-    case 5:
+    case kVenueAlohaIceJam:
         return "aloha";
-    case 7:
+    case kVenueUntracked:
         return "untracke";
-    case 4:
+    case kVenueMerquryCity:
         return "merqury";
-    case 6:
-    case 9:
+    case kVenuePipedream:
+    case kVenueBigAirDome:
         return "pipedrea";
-    case 10:
+    case kVenueTrickTutorial:
         return "trick";
-    case 0:
+    case kVenueGaribaldi:
         return "garibald";
     }
     return 0;

@@ -112,39 +112,39 @@ void cRaceHandler::func_00115100(cAI& ai)
         float finishScale = 1.0f;
         float gapScale = 1.0f;
         switch (gGameData.Roster.Course) {
-        case 0:
+        case kVenueGaribaldi:
             finish = 140005.72f;
             gap = 1532.3651f;
             break;
-        case 1:
+        case kVenueSnowdream:
             finish = 125085.09f;
             gap = 907.67194f;
             break;
-        case 2:
+        case kVenueElysiumAlps:
             finish = 159083.5f;
             gap = 421.18005f;
             break;
-        case 3:
+        case kVenueMesablanca:
             finish = 138040.55f;
             gap = -504.2323f;
             break;
-        case 4:
+        case kVenueMerquryCity:
             finish = 142028.88f;
             gap = 503.4722f;
             break;
-        case 5:
+        case kVenueAlohaIceJam:
             finish = 131061.625f;
             gap = 46.695477f;
             break;
-        case 6:
-        case 7:
+        case kVenuePipedream:
+        case kVenueUntracked:
             finish = gap = 0.0f;
             break;
-        case 8:
+        case kVenueTokyoMegaplex:
             finish = 40011.445f;
             gap = 0.0f;
             break;
-        case 11:
+        case kVenueAlaska:
             finish = 160036.53f;
             gap = 0.0f;
             break;

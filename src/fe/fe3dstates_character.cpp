@@ -1771,8 +1771,8 @@ void cFE3DStateRiderProfile::createRecordsPage()
         time->WidgetAlignment = 6;
         time->EntryBox = t4Vector(70.0f, 0.0f, 0.0f, 0.0f);
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setShadow(0);
-        if (track == 6 || track == 7) {
-            if (track == 6) {
+        if (track == kVenuePipedream || track == kVenueUntracked) {
+            if (track == kVenuePipedream) {
                 name->setEnabled(gGameData.isCourseOpen(kGameModePracticeShowoff, track));
             } else {
                 name->setEnabled(gGameData.isCourseOpen(kGameModePracticeFreeride, track));
@@ -1810,7 +1810,7 @@ void cFE3DStateRiderProfile::createRecordsPage()
         }
         static_cast<cFE3DWSingleLineText*>(time->Entry)->setTextScale(0.8f);
         time->Entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-        if (!(track == 6 || track == 7)) {
+        if (!(track == kVenuePipedream || track == kVenueUntracked)) {
             cFE3DTextIcon* score =
                 new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
             switch (gGameData.getMedal(kGameModeCircuitShowoff, track)) {

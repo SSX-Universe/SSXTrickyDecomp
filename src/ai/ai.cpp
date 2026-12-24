@@ -759,7 +759,7 @@ INCLUDE_ASM("ai/ai", hasCountdown__3cAI);
 int cAI::hasCountdown()
 {
     tRaceRoster* roster = gGameData.getRoster();
-    if (roster->Course == 7) {
+    if (roster->Course == kVenueUntracked) {
         return 0;
     }
     int mode = roster->Mode;

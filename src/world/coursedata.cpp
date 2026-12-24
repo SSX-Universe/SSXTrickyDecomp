@@ -176,18 +176,18 @@ void loadCourse(cCourseData* obj, int course)
         numSlots = 1;
     } else {
         switch (gGameData.Roster.Course) {
-        case 1:
-        case 6:
-        case 7:
-        case 8:
-        case 10:
+        case kVenueSnowdream:
+        case kVenuePipedream:
+        case kVenueUntracked:
+        case kVenueTokyoMegaplex:
+        case kVenueTrickTutorial:
             numSlots = 80;
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 9:
+        case kVenueElysiumAlps:
+        case kVenueMesablanca:
+        case kVenueMerquryCity:
+        case kVenueAlohaIceJam:
+        case kVenueBigAirDome:
             break;
         }
     }
@@ -195,42 +195,42 @@ void loadCourse(cCourseData* obj, int course)
     markLoadStep("InitMap1");
     cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     int map;
-    switch (course == -1 ? 12 : gGameData.Roster.Course) {
-    case 0:
+    switch (course == -1 ? kVenueFe : gGameData.Roster.Course) {
+    case kVenueGaribaldi:
         map = 0;
         break;
-    case 1:
+    case kVenueSnowdream:
         map = 1;
         break;
-    case 2:
+    case kVenueElysiumAlps:
         map = 2;
         break;
-    case 3:
+    case kVenueMesablanca:
         map = 3;
         break;
-    case 4:
+    case kVenueMerquryCity:
         map = 4;
         break;
-    case 5:
+    case kVenueAlohaIceJam:
         map = 5;
         break;
-    case 6:
+    case kVenuePipedream:
         map = 6;
         break;
-    case 7:
+    case kVenueUntracked:
         map = 7;
         break;
-    case 8:
+    case kVenueTokyoMegaplex:
         map = 8;
         break;
-    case 10:
+    case kVenueTrickTutorial:
         map = 9;
         break;
-    case 11:
+    case kVenueAlaska:
         map = 10;
         break;
-    case 9:
-    case 12:
+    case kVenueBigAirDome:
+    case kVenueFe:
     default:
         map = 11;
         break;
