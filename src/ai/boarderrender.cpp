@@ -2472,7 +2472,7 @@ void cBoarderHandler::renderEffects()
         getHandPoints(&newest);
         Unknown020.draw(&newest);
     }
-    if (Unknown200.isDrawable() && !Entry->Unknown78) {
+    if (Unknown200.isDrawable() && !Entry->WalksWithoutBoard) {
         tBoarderRenderMatrix newest;
         getBoardPoints(&newest);
         Unknown200.draw(&newest);
@@ -2511,7 +2511,7 @@ void cBoarderHandler::renderEffects()
     updateLOD();
     Model.copyBones();
     if (Entry->SlotId != -1) {
-        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.func_00167038(Entry->SlotId));
+        cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.hasLastOutfit(Entry->SlotId));
     } else {
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }

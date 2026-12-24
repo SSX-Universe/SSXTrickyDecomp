@@ -2,7 +2,7 @@
 #include "main/raceopening.h"
 
 // The animations of a part (unnamed). Size 0x8.
-struct tAIUnknown37CD70 {
+struct tSequenceAnimation {
     /* 0x0 */ unsigned short Id;
     /* 0x2 */ unsigned short Animation;
     /* 0x4 */ int Others[1];
@@ -21,7 +21,7 @@ struct tAIUnknown37CD70 {
 cRaceOpening gRaceOpening;
 tRaceLoadList gRaceLoadList;
 // Descriptive name: Where the variants of each race opening record start, how many there are, and their riders.
-static tAIUnknown3CC028 gRaceRecordVariants[428];
+static tRaceRecordVariants gRaceRecordVariants[428];
 #endif
 
 #include "main/raceopening_data.inc"
@@ -176,9 +176,9 @@ INCLUDE_RODATA("main/raceopening", D_0037B260);
 
 INCLUDE_RODATA("main/raceopening", D_0037B2D8);
 
-INCLUDE_ASM("main/raceopening", func_00168720__12cRaceOpeningiiii);
+INCLUDE_ASM("main/raceopening", chooseForRace__12cRaceOpeningiiii);
 #ifdef SKIP_ASM
-void cRaceOpening::func_00168720(int rider, int course, int mode, int arg)
+void cRaceOpening::chooseForRace(int rider, int course, int mode, int arg)
 {
     reset();
     Rider = rider;
@@ -200,25 +200,25 @@ int cRaceOpening::getScore(int rider, int course, int mode, int arg, const tRace
     } else if (rule->Rider != 12) {
         return -1;
     }
-    if (rule->Unknown1 != 13 && rule->Unknown1 == course) {
+    if (rule->Course != 13 && rule->Course == course) {
         score++;
-    } else if (rule->Unknown1 == 14) {
+    } else if (rule->Course == 14) {
         score++;
-    } else if (rule->Unknown1 != 13) {
+    } else if (rule->Course != 13) {
         return -1;
     }
-    if (rule->Unknown2 != 10 && rule->Unknown2 == mode) {
+    if (rule->Mode != 10 && rule->Mode == mode) {
         score++;
-    } else if (rule->Unknown2 == 11) {
+    } else if (rule->Mode == 11) {
         score++;
-    } else if (rule->Unknown2 != 10) {
+    } else if (rule->Mode != 10) {
         return -1;
     }
-    if (rule->Unknown3 != 3 && rule->Unknown3 == arg) {
+    if (rule->Heat != 3 && rule->Heat == arg) {
         score++;
-    } else if (rule->Unknown3 == 4) {
+    } else if (rule->Heat == 4) {
         score++;
-    } else if (rule->Unknown3 != 3) {
+    } else if (rule->Heat != 3) {
         return -1;
     }
     return score;
@@ -306,9 +306,9 @@ tRaceRivals* cRaceOpening::getRivals()
 }
 #endif
 
-INCLUDE_ASM("main/raceopening", func_00168B88__12cRaceOpeningP11tRaceRoster);
+INCLUDE_ASM("main/raceopening", chooseForRoster__12cRaceOpeningP11tRaceRoster);
 #ifdef SKIP_ASM
-void cRaceOpening::func_00168B88(tRaceRoster* roster)
+void cRaceOpening::chooseForRoster(tRaceRoster* roster)
 {
     bool present = true;
     for (int i = 0; i < 5 && present; i++) {
@@ -328,7 +328,7 @@ void cRaceOpening::func_00168B88(tRaceRoster* roster)
     int same = 0;
     int players = 0;
     for (int i = 0, otherCount = 0; i < roster->Count; i++) {
-        if (roster->Entries[i].Unknown80 != 2 && special < 0) {
+        if (roster->Entries[i].CheatCharacter != 2 && special < 0) {
             special = i;
         }
         if (roster->Entries[i].Rider == Rider && entry < 0) {
@@ -346,7 +346,7 @@ void cRaceOpening::func_00168B88(tRaceRoster* roster)
     if (special >= 0) {
         entry = special;
     }
-    int arg = roster->Unknown330 & 0xFFFF;
+    int arg = roster->HeatAndCourse & 0xFFFF;
     if (special < 0 && same < 2) {
         if (!present) {
             chooseRecordWithRivals(0, 9, kOpeningRules0, Rider, roster->Course, roster->Mode, arg, others,
@@ -414,7 +414,7 @@ void cRaceOpening::func_00168B88(tRaceRoster* roster)
         chooseRecordWithRivals(2, 159, kOpeningRules2, 12, roster->Course, roster->Mode, arg, others,
                       roster->Count - 1);
     }
-    roster->Unknown918 = entry;
+    roster->OpeningEntry = entry;
     roster->Unknown91C = 0;
     setupRoster(roster, -1);
 }
@@ -457,15 +457,15 @@ void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
         roster->Modes[i].View = Views[i];
         if (Records[i] == RACERECORD_NONE) {
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = RACEPERFORMER_NONE;
-                roster->Modes[i].Parts[j].Unknown4 = RACESEQUENCE_NONE;
-                roster->Modes[i].Parts[j].Unknown8 = RACEANIMATION_NONE;
+                roster->Modes[i].Parts[j].Performer = RACEPERFORMER_NONE;
+                roster->Modes[i].Parts[j].Sequence = RACESEQUENCE_NONE;
+                roster->Modes[i].Parts[j].Animation = RACEANIMATION_NONE;
                 for (int k = 0; k < 1; k++) {
-                    roster->Modes[i].Parts[j].UnknownC[k] = -1;
+                    roster->Modes[i].Parts[j].Sounds[k] = -1;
                 }
             }
         } else {
-            tAIUnknown3CC028* record = &gRaceRecordVariants[Records[i]];
+            tRaceRecordVariants* record = &gRaceRecordVariants[Records[i]];
             int choice = BXrand() % record->Count;
             int index = record->First + choice;
             if (variant >= 0) {
@@ -474,15 +474,15 @@ void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
             }
             Variants[i] = choice;
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = static_cast<tRacePerformer>(record->Riders[j]);
+                roster->Modes[i].Parts[j].Performer = static_cast<tRacePerformer>(record->Riders[j]);
                 tRaceSequence sequence = static_cast<tRaceSequence>(kRaceVariantSequences[index][j]);
-                roster->Modes[i].Parts[j].Unknown4 = sequence;
+                roster->Modes[i].Parts[j].Sequence = sequence;
                 for (int k = 0; k < 500; k++) {
                     if (kRaceSequenceAnims[k].Id == sequence) {
-                        roster->Modes[i].Parts[j].Unknown8 =
+                        roster->Modes[i].Parts[j].Animation =
                             static_cast<tRaceAnimation>(kRaceSequenceAnims[k].Animation);
                         for (int n = 0; n < 1; n++) {
-                            roster->Modes[i].Parts[j].UnknownC[n] = kRaceSequenceAnims[k].Others[n];
+                            roster->Modes[i].Parts[j].Sounds[n] = kRaceSequenceAnims[k].Others[n];
                         }
                         break;
                     }
@@ -528,25 +528,25 @@ void tRaceLoadList::setup(tRaceRoster* roster)
 {
     for (int i = 0; i < 15; i++) {
         for (int j = 0; j < 6; j++) {
-            Choices[i][j].Unknown0 = roster->Modes[i].Parts[j].Unknown0;
-            Choices[i][j].Unknown4 = roster->Modes[i].Parts[j].Unknown4;
+            Choices[i][j].Performer = roster->Modes[i].Parts[j].Performer;
+            Choices[i][j].Sequence = roster->Modes[i].Parts[j].Sequence;
             int count = 0;
             for (; count < 1; count++) {
-                if (roster->Modes[i].Parts[j].UnknownC[count] < 0) {
+                if (roster->Modes[i].Parts[j].Sounds[count] < 0) {
                     break;
                 }
             }
             if (count == 0) {
-                Choices[i][j].Unknown8 = -1;
+                Choices[i][j].Sound = -1;
             } else {
-                Choices[i][j].Unknown8 = roster->Modes[i].Parts[j].UnknownC[BXrand() % count];
+                Choices[i][j].Sound = roster->Modes[i].Parts[j].Sounds[BXrand() % count];
             }
         }
     }
     int count = 0;
     for (int i = 0; i < 15; i++) {
         for (int j = 0; j < 6; j++) {
-            tRaceAnimation animation = roster->Modes[i].Parts[j].Unknown8;
+            tRaceAnimation animation = roster->Modes[i].Parts[j].Animation;
             if (animation != RACEANIMATION_NONE) {
                 bool isNew = true;
                 for (int k = 0; k < count && isNew; k++) {
@@ -588,10 +588,10 @@ void tRaceLoadList::setMode(int mode)
     int count = 0;
     Mode = static_cast<tRaceModeId>(mode);
     for (int i = 0; i < 6; i++) {
-        if (Choices[mode][i].Unknown8 >= 0) {
+        if (Choices[mode][i].Sound >= 0) {
             cBoarder* rider = cAppMan::TheAppMan->Game->getRider(0);
-            animations[count] = Choices[mode][i].Unknown8;
-            lengths[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Unknown4);
+            animations[count] = Choices[mode][i].Sound;
+            lengths[count] = rider->RiderAnim.getAnimMark(Choices[mode][i].Sequence);
             if (lengths[count] >= 0) {
                 count++;
             }
@@ -653,12 +653,12 @@ static inline void resetSequences(cBoarderAnim* sequences)
 void tRaceLoadList::playSequence(cBoarder* rider, int animation)
 {
     for (int i = 0; i < 6; i++) {
-        if (Choices[Mode][i].Unknown0 == animation) {
-            if (Choices[Mode][i].Unknown8 >= 0) {
-                rider->RiderAnim.setAnimMark(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
+        if (Choices[Mode][i].Performer == animation) {
+            if (Choices[Mode][i].Sound >= 0) {
+                rider->RiderAnim.setAnimMark(Choices[Mode][i].Sequence, Choices[Mode][i].Sound);
             }
             resetSequences(&rider->RiderAnim);
-            rider->RiderAnim.play(Choices[Mode][i].Unknown4, 0, PLAY_FROM_START);
+            rider->RiderAnim.play(Choices[Mode][i].Sequence, 0, PLAY_FROM_START);
             break;
         }
     }

@@ -168,17 +168,17 @@ cGameModule* cApplication::CreateModule()
         InitOnce();
         return new ("FrontEnd", 0x80000000) cFE3D(1);
     case 2:
-        if (gGameData.Unknown3260 & tUnknown3260_20) {
-            gGameData.Unknown3260 = static_cast<tUnknown3260>(gGameData.Unknown3260 & ~tUnknown3260_20);
-            return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.Unknown3714, 1);
+        if (gGameData.NextScreen & NEXT_VIDEO) {
+            gGameData.NextScreen = static_cast<tNextScreen>(gGameData.NextScreen & ~NEXT_VIDEO);
+            return new ("VideoPlayer Module", 0x80000000) cVideoModule(gGameData.VideoPath, 1);
         }
-        if (gGameData.Unknown3260 & 0x3B) {
+        if (gGameData.NextScreen & 0x3B) {
             NextModule = 3;
             return new ("FrontEnd", 0x80000000) cFE3D(0);
         }
-        gGameData.Roster.Course = gGameData.Unknown3814;
-        gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.Unknown3818);
-        gGameData.Roster.Count = gGameData.Unknown381C;
+        gGameData.Roster.Course = gGameData.NextCourse;
+        gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.NextMode);
+        gGameData.Roster.Count = gGameData.NextCount;
         if (gGameData.Roster.Mode == kGameModePracticeTimedRace) {
             gGameData.Roster.TimeToBeat = gGameData.getRecords(kRecordList_TimedRace, gGameData.Roster.Course)->Entries[0].Value;
         } else {

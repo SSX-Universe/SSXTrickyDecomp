@@ -561,7 +561,7 @@ int GetResultBits(cBXAudio* audio, int id)
 {
     int result = 0;
     tRaceRoster* roster = gGameData.getRoster();
-    tRaceResults* results = &gGameData.Unknown3264;
+    tRaceResults* results = &gGameData.Results;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].SlotId == id) {
             tRiderResult* rider = &results->Records[i];
@@ -635,22 +635,22 @@ int GetResultBits(cBXAudio* audio, int id)
                 first = 1;
                 second = 2;
             }
-            if (rider->Unknown6C <= low) {
+            if (rider->SumTick <= low) {
                 result |= 0x10C;
             }
-            if (rider->Unknown6C >= high) {
+            if (rider->SumTick >= high) {
                 result |= 0x230;
             }
-            if (rider->Unknown18 >= first) {
+            if (rider->NumResets >= first) {
                 result |= 0x240;
             }
-            if (rider->Unknown1C >= second) {
+            if (rider->NumWipeouts >= second) {
                 result |= 0x280;
             }
-            if (rider->Unknown48 == 0) {
+            if (rider->NumFrags == 0) {
                 result |= 0x101;
             }
-            if (rider->Unknown48 >= 2) {
+            if (rider->NumFrags >= 2) {
                 result |= 0x202;
             }
             if (result == 0) {
@@ -676,7 +676,7 @@ int SayRaceResult(cBXAudio* audio)
     int place = -1;
     int id = -1;
     tRaceRoster* roster = gGameData.getRoster();
-    tRaceResults* results = &gGameData.Unknown3264;
+    tRaceResults* results = &gGameData.Results;
     for (int i = 0; i < roster->Count; i++) {
         int current = roster->Entries[results->Order[i]].SlotId;
         if (current >= 0) {
@@ -759,7 +759,7 @@ int SayShowoffResult(cBXAudio* audio)
         return 0;
     }
     int id = roster->Entries[0].SlotId;
-    int place = getShowoffMedal(gGameData.Unknown3264.Records[0].Unknown7C, roster->Course);
+    int place = getShowoffMedal(gGameData.Results.Records[0].TotalPoints, roster->Course);
     int medal = 0;
     switch (place) {
     case 0:
@@ -802,7 +802,7 @@ void cBXAudio::SayResultsScreen()
     const int language = GetSpeechLanguageMask(this);
     int kind = 2;
     tRaceRoster* roster = table->getRoster();
-    tRaceResults* results = &table->Unknown3264;
+    tRaceResults* results = &table->Results;
     if (roster->Mode == kGameModeCircuitRace) {
         int id = -1;
         int found = 0;
@@ -849,7 +849,7 @@ void cBXAudio::SayResultsScreen()
             int most = 2;
             for (int i = 0; i < count; i++) {
                 int entry = results->Order[i];
-                int value = results->Records[entry].UnknownB4[player];
+                int value = results->Records[entry].AttackPoints[player];
                 if (value >= most) {
                     most = value;
                     best = GetSpeakerBit(gGameData.Roster.Entries[entry].Rider);
@@ -866,7 +866,7 @@ void cBXAudio::SayResultsScreen()
         }
     } else if (roster->Mode == kGameModeCircuitShowoff) {
         // 0 to 2 are the medals, 3 is none. The match needs the named result (98.3% with the call in the test).
-        bool medal = getShowoffMedal(results->Records[0].Unknown7C, roster->Course) != 3;
+        bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != 3;
         if (medal) {
             func_00230240(0x11, 4, language, kind);
             SPEECH_SetRequest(SPEECH_NARRATOR, 0, 0, 0, 0.0f);

@@ -1232,7 +1232,7 @@ void cBoarder::putAtGate(int countdown)
         RiderAnim.play(kAID_SG_FREERIDEAMBIENT, 0, PLAY_FROM_START);
         KneeOffset = 0.0f;
     }
-    if (Entry->Unknown3C == RIDER_LUTHER || Entry->Unknown3C == RIDER_MARISOL) {
+    if (Entry->AnimRider == RIDER_LUTHER || Entry->AnimRider == RIDER_MARISOL) {
         RiderAnim.play(kAID_CYCLEFWD, 0, PLAY_FROM_START);
     } else {
         RiderAnim.play(kAID_CYCLESTILL, 0, PLAY_FROM_START);
@@ -1872,7 +1872,7 @@ void cBoarder::updateHairAnim()
     int id;
     if (speed < 138.88889f) {
         id = kAID_CYCLESTILL;
-        if (Entry->Unknown3C == RIDER_LUTHER || Entry->Unknown3C == RIDER_MARISOL) {
+        if (Entry->AnimRider == RIDER_LUTHER || Entry->AnimRider == RIDER_MARISOL) {
             int current = RiderAnim.getCurrentAnimID(kSEQR_Body);
             if (current == kAID_SG_FREERIDEAMBIENT || current == kAID_SG_FREERIDEGU || current == kAID_G_GATE2BASE ||
                 current == kAID_G_GATESTART) {

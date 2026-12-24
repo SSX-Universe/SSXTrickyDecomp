@@ -289,9 +289,9 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
 {
     switch (item->ID) {
     case 0:
-        gGameData.Unknown3704 = 1;
+        gGameData.HasQuit = 1;
         gGameData.applyOptions();
-        gGameData.Unknown3260 = tUnknown3260_2;
+        gGameData.NextScreen = NEXT_FRONT_END;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
         gGameData.clearAllNew();
         return MIR_PopMenu;

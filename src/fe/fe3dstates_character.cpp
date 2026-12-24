@@ -68,7 +68,7 @@ void cFE3DStateCharacterSelect::updateLocks()
 {
     for (int i = 0; i < 12; i++) {
         int character = cAppMan::TheAppMan->FE3D->getCharacterAt(i);
-        CharacterItems[i]->setEnabled(reinterpret_cast<tRiderSetup*>(&gGameData)->func_00163B10(character));
+        CharacterItems[i]->setEnabled(gGameData.isRiderOpen(character));
     }
 }
 #endif
@@ -96,7 +96,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
             cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
         CharacterItems[i] = item;
         item->setTextScale(kMenuTextScale);
-        item->setAsciiString(riderRecord(character).Unknown04);
+        item->setAsciiString(riderRecord(character).Name);
         item->ID = i;
         menu->addEntry(item);
         RiderRecords[i] = &riderRecord(character);
@@ -279,11 +279,11 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
         for (int i = 0; i < 4; i++) {
             StatBars[i]->setWidth(stats[i].Total * 5.0f);
             StatBars[i]->setMaximum(stats[i].Total);
-            StatBars[i]->setValue(stats[i].Unknown04);
+            StatBars[i]->setValue(stats[i].Current);
             StatBars[i]->func_002B37E8(stats[i].Total, 1.0f);
-            StatBars[i]->setUpperLimit(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
+            StatBars[i]->setUpperLimit(static_cast<float>(stats[i].Current) + static_cast<float>(stats[i].BoardBonus));
             char text[16];
-            sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
+            sprintf(text, "%d/%d", stats[i].Current + stats[i].BoardBonus, stats[i].Total);
             StatTexts[i]->setAsciiString(text);
         }
         int level = gGameData.getRank(id);
@@ -341,7 +341,7 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
     }
     HelpText->format();
     int kind;
-    switch (riderBoard(character, 0).Unknown08) {
+    switch (riderBoard(character, 0).Kind) {
     case kBoard_BX:
     default:
         kind = kCharBoardBX;
@@ -724,8 +724,8 @@ void cFE3DStateCharacterAccept::onGainFocus(cFE3DState* other)
     scene->Sound->enableScriptEvents(1);
     showHelpText(Menu->Selected);
     cFE3DState::onGainFocus(other);
-    if (gGameData.Unknown3260 == tUnknown3260_10) {
-        gGameData.Unknown3260 = tUnknown3260_2;
+    if (gGameData.NextScreen == NEXT_RIDER_SETUP) {
+        gGameData.NextScreen = NEXT_FRONT_END;
     }
 }
 #endif
@@ -855,8 +855,8 @@ INCLUDE_ASM("fe/fe3dstates_character", showPageTotal__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::showPageTotal(int count)
 {
-    tRiderSetup* slot =
-        reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(*gGameData.getSlotIdPointer(UserNum)));
+    tTrickBook* slot =
+        gGameData.getTrickBook(*gGameData.getSlotIdPointer(UserNum));
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
@@ -930,7 +930,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     name->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     name->DrawLayer = 3;
     int rider = gGameData.getRiderId(character); // the rider's entry in the rider table
-    name->setAsciiString(riderRecord(rider).Unknown04);
+    name->setAsciiString(riderRecord(rider).Name);
     {
         t4Vector iconSize;
         t4Vector nameSize;
@@ -1160,7 +1160,7 @@ void cFE3DStateTrickBook::onUpdate()
         }
     } else if (Unknown54 == 1) {
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-            tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(character));
+            tTrickBook* slot = gGameData.getTrickBook(character);
             int first = Menu->Selected->ID * 5;
             for (int i = 0; i < Unknown58; i++) {
                 cFE3DIcon* entry = static_cast<cFE3DIcon*>(Unknown104->getByIndex(i));
@@ -1240,7 +1240,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     char path[0x100];
     sprintf(path, "data/video/tb/tb_%s.big", riderRecord(rider).Prefix);
     Unknown68.open(path, 0x10);
-    int level = reinterpret_cast<tRiderSetup*>(gGameData.func_00163F18(character))->countCompletePages();
+    int level = gGameData.getTrickBook(character)->countCompletePages();
     for (int i = 0; i < 6; i++) {
         if (i <= level) {
             static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(1);
@@ -1809,10 +1809,10 @@ void cFE3DStateRiderProfile::createRecordsPage()
                 time->Widget->setVisible(0);
                 break;
             }
-            if (gGameData.Options.RiderProgress[rider].UnknownFC[track] <= 0) {
+            if (gGameData.Options.RiderProgress[rider].BestRaceTimes[track] <= 0) {
                 widenText(BestTimeTexts[track], "---");
             } else {
-                formatRaceTime(gGameData.Options.RiderProgress[rider].UnknownFC[track], BestTimeTexts[track]);
+                formatRaceTime(gGameData.Options.RiderProgress[rider].BestRaceTimes[track], BestTimeTexts[track]);
             }
             time->setText(BestTimeTexts[track]);
             name->setEnabled(1);
@@ -1841,10 +1841,10 @@ void cFE3DStateRiderProfile::createRecordsPage()
             score->WidgetAlignment = kAlignTop | kAlignLeft;
             score->EntryBox = t4Vector(70.0f, 0.0f, 0.0f, 0.0f);
             static_cast<cFE3DWSingleLineText*>(score->Entry)->setShadow(0);
-            if (gGameData.Options.RiderProgress[rider].Unknown130[track] <= 0) {
+            if (gGameData.Options.RiderProgress[rider].BestShowoffScores[track] <= 0) {
                 strcpy(BestScoreTexts[track], "---");
             } else {
-                sprintf(BestScoreTexts[track], "%d", gGameData.Options.RiderProgress[rider].Unknown130[track]);
+                sprintf(BestScoreTexts[track], "%d", gGameData.Options.RiderProgress[rider].BestShowoffScores[track]);
             }
             score->setText(BestScoreTexts[track]);
             static_cast<cFE3DWSingleLineText*>(score->Entry)->setTextScale(0.8f);
@@ -2158,12 +2158,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest1);
-            if (bests.Unknown00[0].Value <= 0) {
+            if (bests.MostFrags.Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[0].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown00[0].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostFrags.Value);
+                venue->setAsciiString(trackRecord(bests.MostFrags.Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2193,12 +2193,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest2);
-            if (bests.Unknown00[1].Value <= 0) {
+            if (bests.MostWipeouts.Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[1].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown00[1].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostWipeouts.Value);
+                venue->setAsciiString(trackRecord(bests.MostWipeouts.Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2228,12 +2228,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest3);
-            if (bests.Unknown00[2].Value <= 0) {
+            if (bests.MostTricks.Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[2].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown00[2].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricks.Value);
+                venue->setAsciiString(trackRecord(bests.MostTricks.Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2263,12 +2263,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest9);
-            if (bests.Unknown6C[0].Value <= 0) {
+            if (bests.MostTricksAtLevel[0].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[0].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[0].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[0].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[0].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2298,12 +2298,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest10);
-            if (bests.Unknown6C[1].Value <= 0) {
+            if (bests.MostTricksAtLevel[1].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[1].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[1].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[1].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[1].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2333,12 +2333,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest11);
-            if (bests.Unknown6C[2].Value <= 0) {
+            if (bests.MostTricksAtLevel[2].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[2].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[2].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[2].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[2].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2368,12 +2368,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest12);
-            if (bests.Unknown6C[3].Value <= 0) {
+            if (bests.MostTricksAtLevel[3].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[3].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[3].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[3].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[3].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2403,12 +2403,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest13);
-            if (bests.Unknown6C[4].Value <= 0) {
+            if (bests.MostTricksAtLevel[4].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[4].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[4].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[4].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[4].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2438,12 +2438,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest14);
-            if (bests.Unknown6C[5].Value <= 0) {
+            if (bests.MostTricksAtLevel[5].Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown6C[5].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown6C[5].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostTricksAtLevel[5].Value);
+                venue->setAsciiString(trackRecord(bests.MostTricksAtLevel[5].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2473,12 +2473,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest4);
-            if (bests.Unknown00[3].Value <= 0) {
+            if (bests.MostUberTricks.Value <= 0) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                usprintf(gProfileLineTexts[line], "%d", bests.Unknown00[3].Value);
-                venue->setAsciiString(trackRecord(bests.Unknown00[3].Track).Unknown04);
+                usprintf(gProfileLineTexts[line], "%d", bests.MostUberTricks.Value);
+                venue->setAsciiString(trackRecord(bests.MostUberTricks.Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2508,12 +2508,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest5);
-            if (bests.Unknown20[0].Value <= 0.0f) {
+            if (bests.LongestTimes[0].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[0].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.Unknown20[0].Track).Unknown04);
+                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[0].Value * 100.0f), gProfileLineTexts[line]);
+                venue->setAsciiString(trackRecord(bests.LongestTimes[0].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2543,12 +2543,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest6);
-            if (bests.Unknown20[1].Value <= 0.0f) {
+            if (bests.LongestTimes[1].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[1].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.Unknown20[1].Track).Unknown04);
+                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[1].Value * 100.0f), gProfileLineTexts[line]);
+                venue->setAsciiString(trackRecord(bests.LongestTimes[1].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2578,12 +2578,12 @@ void cFE3DStateRiderProfile::createBestsPage()
             value->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             venue->unknownSlot9(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setUnicodeStringByID(kFEBest7);
-            if (bests.Unknown20[2].Value <= 0.0f) {
+            if (bests.LongestTimes[2].Value <= 0.0f) {
                 widenText(gProfileLineTexts[line], "-");
                 venue->setAsciiString("---");
             } else {
-                formatRaceTime(EA::Math::floatToInt(bests.Unknown20[2].Value * 100.0f), gProfileLineTexts[line]);
-                venue->setAsciiString(trackRecord(bests.Unknown20[2].Track).Unknown04);
+                formatRaceTime(EA::Math::floatToInt(bests.LongestTimes[2].Value * 100.0f), gProfileLineTexts[line]);
+                venue->setAsciiString(trackRecord(bests.LongestTimes[2].Track).Name);
             }
             value->setText(gProfileLineTexts[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
@@ -2611,13 +2611,13 @@ void cFE3DStateRiderProfile::createBestsPage()
         int favourite = 13;
         unsigned int most = 0;
         for (int i = 0; i < 13; i++) {
-            if (bests.Unknown38[i] > most) {
-                most = bests.Unknown38[i];
+            if (bests.TimesRidden[i] > most) {
+                most = bests.TimesRidden[i];
                 favourite = i;
             }
         }
         if (favourite != 13) {
-            sprintf(gProfileVenueText, "%s (%d)", trackRecord(favourite).Unknown04, most);
+            sprintf(gProfileVenueText, "%s (%d)", trackRecord(favourite).Name, most);
             venue->setAsciiString(gProfileVenueText);
         } else {
             venue->setAsciiString("---");
@@ -2922,7 +2922,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
         item->ID = i;
         item->setTextScale(kMenuTextScale);
         menu->addEntry(item);
-        item->setAsciiString(riderBoard(character->getRider(), i).Unknown00);
+        item->setAsciiString(riderBoard(character->getRider(), i).Name);
         item->setEnabled(character->hasBoard(player, i));
     }
     Unknown8C = new ("f3BoardattribGrp", 0) cFE3DWGroup(this, BottomPanel);
@@ -3050,11 +3050,11 @@ void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
         for (int i = 0; i < 4; i++) {
             Unknown68[i]->setWidth(stats[i].Total * 5.0f);
             Unknown68[i]->setMaximum(stats[i].Total);
-            Unknown68[i]->setValue(stats[i].Unknown04);
+            Unknown68[i]->setValue(stats[i].Current);
             Unknown68[i]->func_002B37E8(stats[i].Total, 1.0f);
-            Unknown68[i]->setUpperLimit(static_cast<float>(stats[i].Unknown04) + static_cast<float>(stats[i].BoardBonus));
+            Unknown68[i]->setUpperLimit(static_cast<float>(stats[i].Current) + static_cast<float>(stats[i].BoardBonus));
             char text[16];
-            sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
+            sprintf(text, "%d/%d", stats[i].Current + stats[i].BoardBonus, stats[i].Total);
             Unknown78[i]->setAsciiString(text);
         }
         Unknown8C->setVisible(1);
@@ -3072,7 +3072,7 @@ void cFE3DStateCustomBoard::showBoard(cFE3DWidget* widget)
     HelpText->format();
     int index = gGameData.getRiderId(character);
     int kind;
-    switch (riderBoard(index, board).Unknown08) {
+    switch (riderBoard(index, board).Kind) {
     case kBoard_BX:
     default:
         kind = kCharBoardBX;

@@ -43,8 +43,8 @@ extern const int kNumShowoffVenues;
 extern const int kNumVenues;
 
 // Descriptive name: Set when prize 6 was given.
-extern bool gPrize6Given;
+extern bool gPipedreamOpened;
 // Descriptive name: Set when prize 7 was given.
-extern bool gPrize7Given;
+extern bool gUntrackedOpened;
 
 #endif /* MAIN_RACEPROGRESS_H */

@@ -86,17 +86,17 @@ void cFE3DCharacter::fillEntry()
 {
     const tBoardInfo* board = &gBoardInfo[Rider][Board];
     Entry->IsGoofy = static_cast<tEntryValue>(0);
-    Entry->BoardKind = board->Unknown08;
-    Entry->Unknown48 = gGameData.getBoardTextureId(Rider, Board);
-    Entry->Unknown50 = gGameData.getBodyModelId(Rider, 0);
-    Entry->Unknown4C = gGameData.getSuitTextureId(Rider, Body);
-    Entry->Unknown58 = gGameData.getHeadModelId(Rider, 0);
-    Entry->Unknown54 = gGameData.getHeadTextureId(Rider, 0);
+    Entry->BoardKind = board->Kind;
+    Entry->BoardTexture = gGameData.getBoardTextureId(Rider, Board);
+    Entry->BodyModel = gGameData.getBodyModelId(Rider, 0);
+    Entry->SuitTexture = gGameData.getSuitTextureId(Rider, Body);
+    Entry->HeadModel = gGameData.getHeadModelId(Rider, 0);
+    Entry->HeadTexture = gGameData.getHeadTextureId(Rider, 0);
     const tRiderRecord* rider = &gRiderRecords[Rider];
-    Entry->Rider = rider->Unknown00;
-    Entry->Scale = rider->Unknown24;
-    Entry->Unknown3C = rider->Unknown00;
-    Entry->Speaker = rider->Unknown34;
+    Entry->Rider = rider->Rider;
+    Entry->Scale = rider->Scale;
+    Entry->AnimRider = rider->Rider;
+    Entry->Speaker = rider->Speaker;
 }
 #endif
 

@@ -47,9 +47,9 @@ extern tStatSources kStatAttributes[4];
 #include "main/riderstats_data.inc"
 #include "main/textids.h"
 
-INCLUDE_ASM("main/riderstats", __14cUnknown169E38);
+INCLUDE_ASM("main/riderstats", __13cRosterFiller);
 #ifdef SKIP_ASM
-cUnknown169E38::cUnknown169E38()
+cRosterFiller::cRosterFiller()
 {
     if (!gRiderOptionsPending) {
         return;
@@ -541,9 +541,9 @@ cUnknown169E38::cUnknown169E38()
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", _$_14cUnknown169E38);
+INCLUDE_ASM("main/riderstats", _$_13cRosterFiller);
 #ifdef SKIP_ASM
-cUnknown169E38::~cUnknown169E38()
+cRosterFiller::~cRosterFiller()
 {
 }
 #endif
@@ -562,10 +562,10 @@ void cGameData::toggleCharacterCheat(int index)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", setupPlayer__14cUnknown169E38P11tPlayerSlotP12tRosterEntry);
+INCLUDE_ASM("main/riderstats", setupPlayer__13cRosterFillerP11tPlayerSlotP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a player.
-void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
+void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
 {
     tRiderSetup* info = slot->Info;
     const tRiderRecord* record = &riderRecord(info->Rider);
@@ -574,59 +574,59 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
     bool raised = false;
 
     libc__strcpy_newlib_(entry->Name, slot->Name);
-    entry->Rider = record->Unknown00;
-    entry->Unknown3C = record->Unknown00;
-    entry->Weight = record->Unknown20;
-    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
-    entry->Scale = record->Unknown24;
-    entry->Speaker = record->Unknown34;
-    entry->IsGoofy = info->Unknown04;
+    entry->Rider = record->Rider;
+    entry->AnimRider = record->Rider;
+    entry->Weight = record->Weight;
+    entry->TrickSet = static_cast<tEntryValue>(record->TrickSet);
+    entry->Scale = record->Scale;
+    entry->Speaker = record->Speaker;
+    entry->IsGoofy = info->IsGoofy;
     entry->SlotId = slot->Id;
     entry->PadConfig = slot->PadConfig;
     entry->Slot = gGameData.findSlot(slot->Id);
-    entry->BoardKind = board->Unknown08;
+    entry->BoardKind = board->Kind;
     entry->Unknown67 = entry->Unknown66 = -1;
     if (gGameData.Roster.Mode == kGameModeLesson) {
-        entry->Unknown78 = false;
+        entry->WalksWithoutBoard = false;
         entry->Unknown7C = false;
     } else {
-        entry->Unknown78 = gRidersWalk;
+        entry->WalksWithoutBoard = gRidersWalk;
         entry->Unknown7C = D_003352A8;
     }
     entry->StartBoost = 0.0f;
-    entry->Unknown80 = static_cast<tEntryValue>(2);
+    entry->CheatCharacter = static_cast<tEntryValue>(2);
     entry->Rank = gGameData.getRank(slot->Id);
-    entry->Unknown4C = getSuitTextureId(record->Unknown00, info->Outfit);
-    entry->Unknown50 = getBodyModelId(record->Unknown00, info->Outfit);
-    entry->Unknown54 = getHeadTextureId(record->Unknown00, info->Outfit);
-    entry->Unknown58 = getHeadModelId(record->Unknown00, info->Outfit);
-    entry->Unknown48 = getBoardTextureId(record->Unknown00, info->Board);
+    entry->SuitTexture = getSuitTextureId(record->Rider, info->Outfit);
+    entry->BodyModel = getBodyModelId(record->Rider, info->Outfit);
+    entry->HeadTexture = getHeadTextureId(record->Rider, info->Outfit);
+    entry->HeadModel = getHeadModelId(record->Rider, info->Outfit);
+    entry->BoardTexture = getBoardTextureId(record->Rider, info->Board);
     if (gCheatCharacters[0]) {
-        entry->Unknown80 = static_cast<tEntryValue>(0);
-        entry->Unknown50 = static_cast<tEntryValue>(12);
-        entry->Unknown54 = static_cast<tEntryValue>(12);
-        entry->Unknown4C = static_cast<tEntryValue>(0x54);
-        entry->Unknown58 = static_cast<tEntryValue>(12);
-        entry->Unknown48 = static_cast<tEntryValue>(0x91);
+        entry->CheatCharacter = static_cast<tEntryValue>(0);
+        entry->BodyModel = static_cast<tEntryValue>(12);
+        entry->HeadTexture = static_cast<tEntryValue>(12);
+        entry->SuitTexture = static_cast<tEntryValue>(0x54);
+        entry->HeadModel = static_cast<tEntryValue>(12);
+        entry->BoardTexture = static_cast<tEntryValue>(0x91);
         if (gGameData.Roster.Mode != kGameModeLesson) {
-            entry->Unknown3C = static_cast<tRiderId>(1);
+            entry->AnimRider = static_cast<tRiderId>(1);
             entry->Scale = 0.8f;
         }
     }
-    if (entry->Unknown80 != 2) {
+    if (entry->CheatCharacter != 2) {
         raised = true;
         entry->Speaker = 12;
     }
     if (gCheatMallora && entry->Rider == 7) {
-        entry->Unknown4C = static_cast<tEntryValue>(0x55);
-        entry->Unknown48 = static_cast<tEntryValue>(0x90);
+        entry->SuitTexture = static_cast<tEntryValue>(0x55);
+        entry->BoardTexture = static_cast<tEntryValue>(0x90);
         raised = true;
     }
 
     // The sixteen values: the rider's own, raised by the player's stats and the board.
     unsigned char stats[4];
-    MEM_copy(entry->Stats, record->Unknown0C, 16);
-    averageStats(stats, record->Unknown0C);
+    MEM_copy(entry->Stats, record->Stats, 16);
+    averageStats(stats, record->Stats);
     for (int i = 0; i < 4; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
         float amount;
@@ -637,7 +637,7 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         }
         for (int j = 0; j < kStatAttributes[i].Count; j++) {
             int index = kStatAttributes[i].Indices[j];
-            float value = record->Unknown0C[index];
+            float value = record->Stats[index];
             if ((gCheatMaxAttrib || raised) && gGameData.getRoster()->Mode != kGameModeLesson) {
                 entry->Stats[index] = record->StatScale[i];
             } else {
@@ -651,55 +651,55 @@ void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", setupComputer__14cUnknown169E38P12tRiderRecordP10tSlotValueP12tRosterEntry);
+INCLUDE_ASM("main/riderstats", setupComputer__13cRosterFillerP12tRiderRecordP14tRivalProgressP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a rider of the computer, with a random outfit and board.
-void cUnknown169E38::setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry)
+void cRosterFiller::setupComputer(tRiderRecord* record, tRivalProgress* value, tRosterEntry* entry)
 {
-    libc__strcpy_newlib_(entry->Name, record->Unknown04);
+    libc__strcpy_newlib_(entry->Name, record->Name);
     int outfit = BXrand() % 5;
     int board = BXrand() % 12;
-    entry->Rider = record->Unknown00;
-    entry->Unknown3C = record->Unknown00;
-    entry->Weight = record->Unknown20;
-    entry->Scale = record->Unknown24;
-    entry->IsGoofy = record->Unknown28;
-    entry->TrickSet = static_cast<tEntryValue>(record->Unknown2C);
-    entry->BoardKind = riderBoard(entry->Rider, board).Unknown08;
-    entry->Speaker = record->Unknown34;
+    entry->Rider = record->Rider;
+    entry->AnimRider = record->Rider;
+    entry->Weight = record->Weight;
+    entry->Scale = record->Scale;
+    entry->IsGoofy = record->IsGoofy;
+    entry->TrickSet = static_cast<tEntryValue>(record->TrickSet);
+    entry->BoardKind = riderBoard(entry->Rider, board).Kind;
+    entry->Speaker = record->Speaker;
     entry->SlotId = -1;
     entry->Unknown66 = -1;
     entry->Unknown67 = -1;
     entry->StartBoost = 0.0f;
     entry->Rank = 0;
-    entry->Unknown78 = false;
+    entry->WalksWithoutBoard = false;
     entry->Unknown7C = false;
     entry->PadConfig = -1;
     entry->Slot = -1;
-    entry->Unknown80 = static_cast<tEntryValue>(2);
-    entry->Unknown4C = getSuitTextureId(record->Unknown00, outfit);
-    entry->Unknown50 = getBodyModelId(record->Unknown00, outfit);
-    entry->Unknown54 = getHeadTextureId(record->Unknown00, outfit);
-    entry->Unknown58 = getHeadModelId(record->Unknown00, outfit);
-    entry->Unknown48 = getBoardTextureId(record->Unknown00, board);
-    MEM_copy(entry->Stats, record->Unknown0C, 16);
+    entry->CheatCharacter = static_cast<tEntryValue>(2);
+    entry->SuitTexture = getSuitTextureId(record->Rider, outfit);
+    entry->BodyModel = getBodyModelId(record->Rider, outfit);
+    entry->HeadTexture = getHeadTextureId(record->Rider, outfit);
+    entry->HeadModel = getHeadModelId(record->Rider, outfit);
+    entry->BoardTexture = getBoardTextureId(record->Rider, board);
+    MEM_copy(entry->Stats, record->Stats, 16);
     if (value) {
         unsigned char stats[4];
-        averageStats(stats, record->Unknown0C);
+        averageStats(stats, record->Stats);
         float bonus = 0.0f;
         for (int i = 0; i < 4; i++) {
             float amount;
             if (stats[i] == 100) {
                 amount = 0.0f;
             } else {
-                amount = value->Unknown00 * 0.25f / static_cast<float>(100 - stats[i]);
+                amount = value->PointsWon * 0.25f / static_cast<float>(100 - stats[i]);
             }
             if (amount > 1.0f) {
                 amount = 1.0f;
             }
             for (int j = 0; j < kStatAttributes[i].Count; j++) {
                 int index = kStatAttributes[i].Indices[j];
-                float start = record->Unknown0C[index];
+                float start = record->Stats[index];
                 if (gCheatMaxAttrib) {
                     entry->Stats[index] = record->StatScale[i];
                 } else {
@@ -714,49 +714,49 @@ void cUnknown169E38::setupComputer(tRiderRecord* record, tSlotValue* value, tRos
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getBoardTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getBoardTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getBoardTextureId(int rider, int index)
+tEntryValue cRosterFiller::getBoardTextureId(int rider, int index)
 {
     return static_cast<tEntryValue>(static_cast<int>(gRiderBoardNumbers[rider][index])); // no direct cast between enums
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getSuitTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getSuitTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getSuitTextureId(int rider, int index)
+tEntryValue cRosterFiller::getSuitTextureId(int rider, int index)
 {
     return gRiderOptions[rider][index].Id;
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getBodyModelId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getBodyModelId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getBodyModelId(int rider, int index)
+tEntryValue cRosterFiller::getBodyModelId(int rider, int index)
 {
     return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown08);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getHeadTextureId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getHeadTextureId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getHeadTextureId(int rider, int index)
+tEntryValue cRosterFiller::getHeadTextureId(int rider, int index)
 {
     return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown04);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", getHeadModelId__14cUnknown169E38ii);
+INCLUDE_ASM("main/riderstats", getHeadModelId__13cRosterFillerii);
 #ifdef SKIP_ASM
-tEntryValue cUnknown169E38::getHeadModelId(int rider, int index)
+tEntryValue cRosterFiller::getHeadModelId(int rider, int index)
 {
     return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown0C);
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", averageStats__14cUnknown169E38PUcPCUc);
+INCLUDE_ASM("main/riderstats", averageStats__13cRosterFillerPUcPCUc);
 #ifdef SKIP_ASM
-void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* values)
+void cRosterFiller::averageStats(unsigned char* out, const unsigned char* values)
 {
     for (int i = 0; i < 4; i++) {
         int count = kStatAttributes[i].Count;
@@ -769,10 +769,10 @@ void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* value
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B330__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getDifficultyText__9cGameDatai);
 #ifdef SKIP_ASM
 // Four texts of a course (unnamed), from the text table.
-const unsigned short* cGameData::func_0016B330(int course)
+const unsigned short* cGameData::getDifficultyText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -803,9 +803,9 @@ const unsigned short* cGameData::func_0016B330(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B3F8__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getLocationText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B3F8(int course)
+const unsigned short* cGameData::getLocationText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -836,9 +836,9 @@ const unsigned short* cGameData::func_0016B3F8(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B4C0__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getVerticalDropText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B4C0(int course)
+const unsigned short* cGameData::getVerticalDropText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -869,9 +869,9 @@ const unsigned short* cGameData::func_0016B4C0(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B588__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getLengthText__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* cGameData::func_0016B588(int course)
+const unsigned short* cGameData::getLengthText(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -936,9 +936,9 @@ int cGameData::getTrackNameId(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B6D8__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getMapX__9cGameDatai);
 #ifdef SKIP_ASM
-float cGameData::func_0016B6D8(int course)
+float cGameData::getMapX(int course)
 {
     switch (course) {
     case kVenueGaribaldi:
@@ -967,9 +967,9 @@ float cGameData::func_0016B6D8(int course)
 }
 #endif
 
-INCLUDE_ASM("main/riderstats", func_0016B7B0__9cGameDatai);
+INCLUDE_ASM("main/riderstats", getMapY__9cGameDatai);
 #ifdef SKIP_ASM
-float cGameData::func_0016B7B0(int course)
+float cGameData::getMapY(int course)
 {
     switch (course) {
     case kVenueGaribaldi:

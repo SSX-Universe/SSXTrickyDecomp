@@ -308,9 +308,9 @@ void cFE3DStateOptions::showGameOptions()
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.UseMph);
     static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.DisplayFormat);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.Unknown169C == 0);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.AutoLoad == 0);
     static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.FullReplayControls);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Settings.Unknown16B0 - 2);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Settings.MaxBoarders - 2);
     static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(cAppMan::TheAppMan->func_0017B970());
 }
 #endif
@@ -338,30 +338,30 @@ void cFE3DStateOptions::applyGameOptions()
     case kGameOption_WideScreenOff:
         options->Settings.DisplayFormat = 0;
         setDisplayFormat(&gGameData, 0);
-        options->Settings.Unknown1680 = 0;
+        options->Settings.SplitMode = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case kGameOption_WideScreen169:
         options->Settings.DisplayFormat = 1;
         setDisplayFormat(&gGameData, 1);
-        options->Settings.Unknown1680 = 0;
+        options->Settings.SplitMode = 0;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     case kGameOption_WideScreenAnamorphic:
         options->Settings.DisplayFormat = 1;
         setDisplayFormat(&gGameData, 2);
-        options->Settings.Unknown1680 = 0;
+        options->Settings.SplitMode = 0;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad));
     if (menu->Selected->ID == kGameOption_AutoLoadOn) {
-        options->Settings.Unknown169C = 1;
+        options->Settings.AutoLoad = 1;
     } else {
-        options->Settings.Unknown169C = 0;
+        options->Settings.AutoLoad = 0;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode));
     if (menu->Selected->ID == kGameOption_ReplayAdvanced) {
@@ -372,19 +372,19 @@ void cFE3DStateOptions::applyGameOptions()
     menu = static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders));
     switch (menu->Selected->ID) {
     case kGameOption_Boarders2:
-        options->Settings.Unknown16B0 = 2;
+        options->Settings.MaxBoarders = 2;
         break;
     case kGameOption_Boarders3:
-        options->Settings.Unknown16B0 = 3;
+        options->Settings.MaxBoarders = 3;
         break;
     case kGameOption_Boarders4:
-        options->Settings.Unknown16B0 = 4;
+        options->Settings.MaxBoarders = 4;
         break;
     case kGameOption_Boarders5:
-        options->Settings.Unknown16B0 = 5;
+        options->Settings.MaxBoarders = 5;
         break;
     case kGameOption_Boarders6:
-        options->Settings.Unknown16B0 = 6;
+        options->Settings.MaxBoarders = 6;
         break;
     }
     cAppMan::TheAppMan->setBrightness(static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->Value);
@@ -1348,10 +1348,10 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
         break;
     }
     case kGameOption_AutoLoadOn:
-        gGameData.Options.Settings.Unknown169C = 1;
+        gGameData.Options.Settings.AutoLoad = 1;
         break;
     case kGameOption_AutoLoadOff:
-        gGameData.Options.Settings.Unknown169C = 0;
+        gGameData.Options.Settings.AutoLoad = 0;
         break;
     case kGameOption_ReplayNormal:
         gGameData.Options.Settings.FullReplayControls = 0;
@@ -1364,7 +1364,7 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
     case kGameOption_Boarders4:
     case kGameOption_Boarders5:
     case kGameOption_Boarders6:
-        gGameData.Options.Settings.Unknown16B0 = next->ID - kGameOption_Boarders2 + 2;
+        gGameData.Options.Settings.MaxBoarders = next->ID - kGameOption_Boarders2 + 2;
         break;
     }
 }

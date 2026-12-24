@@ -33,9 +33,9 @@ int cModelNameList::fill()
     Unknown000 = 0;
     for (int i = 0; i < 13; i++) {
         if (i != 12) {
-            libc__strcpy_newlib_(Unknown004[Unknown000].Name, gVenueRecords[i].Unknown10);
-            sprintf(Unknown004[Unknown000].Path, "data/models/%s.big", gVenueRecords[i].Unknown14);
-            Unknown004[Unknown000].Unknown80 = gVenueRecords[i].Unknown00;
+            libc__strcpy_newlib_(Unknown004[Unknown000].Name, gVenueRecords[i].ShortName);
+            sprintf(Unknown004[Unknown000].Path, "data/models/%s.big", gVenueRecords[i].ModelFile);
+            Unknown004[Unknown000].Unknown80 = gVenueRecords[i].Venue;
             Unknown000++;
         }
     }

@@ -565,7 +565,7 @@ void cPlayer::setInput(cInput* input)
         Input->setAxis(13, parser.getAnalogFirst(13), parser.getAnalogSecond(13));
         Input->setAxis(14, parser.getAnalogFirst(14), parser.getAnalogSecond(14));
         Input->setAxis(15, parser.getAnalogFirst(15), parser.getAnalogSecond(15));
-        row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Unknown08];
+        row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Kind];
         for (int j = 0; buttons[j] != 0; j++) {
             Input->func_00179850(row[j][0], parser.getBoolGrabFirst(j));
         }
