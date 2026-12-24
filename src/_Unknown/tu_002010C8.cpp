@@ -7,9 +7,12 @@ struct tUnknown341CE8 {
 };
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
 #include "_Unknown/tu_00201B50.h"
+#include "ai/boarderhandler.h"
 #include "_Unknown/tu_001C7E90.h"
-#include "ai/ai.h"
 #include "filesys_internal.h"
 #include "main/gamedata.h"
 #include "realmem.h"

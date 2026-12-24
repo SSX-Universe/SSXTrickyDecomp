@@ -2,16 +2,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "_Unknown/tu_00201B50.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dcharacter.h"
 #endif
 #include "ai/boardermodel.h"
-#include "_Unknown/tu_00201B50.h"
-#include "fe/fe3dcharacter.h"
-#include "ai/ai.h"
 #include "realmem.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
-#include "bx/appman.h"
-#include "fe/fe3dscene.h"
 #include "ui/overlayman_callees.h"
 #include "render/lightman.h"
 #ifdef SKIP_ASM

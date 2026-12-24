@@ -2,17 +2,17 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "fe/fe3dstates_character.h"
+#include "video/videostreamman.h"
 #include "fe/fe3dsound.h"
-#include "fe/fe3dstates_title.h"
 #include "fe/fe3dtextentry.h"
+#endif
+#include "fe/fe3dstates_title.h"
 #include "_Unknown/tu_002AB860.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "realmem.h"
 #include "stdio.h"
-#include "video/videostreamman.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"

@@ -710,4 +710,18 @@ struct tAIUnknown32ECA0 {
     /* 0xC */ tAIUnknownCourseEntry* Entry;
 };
 
+// A record of the table at 0x332F28 (0x1C bytes).
+class tAIUnknownRecord {
+public:
+    /* 0x00 */ int Unknown00; // the id cAIUnknown64 finds the model by
+    /* 0x04 */ const char* Unknown04; // the name the venue screen shows
+    /* 0x08 */ const char* Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ const char* Unknown10; // a string read by setTitleString
+    /* 0x14 */ const char* Unknown14; // the model's file name
+    /* 0x18 */ int Unknown18;
+};
+// Descriptive name: One record per venue, indexed by tVenue.
+extern tAIUnknownRecord gVenueRecords[];
+
 #endif /* MAIN_GAMEDATA_H */

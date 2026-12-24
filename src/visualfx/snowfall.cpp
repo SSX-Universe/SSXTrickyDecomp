@@ -1,13 +1,14 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ai/ai.h"
+#include "visualfx/snowfall.h"
 #include "bx/appman.h"
+#include "ai/boarder.h"
+#include "main/game.h"
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
-#include "visualfx/snowfall.h"
 
 extern t3Vector D_003D0DA0;
 extern t3Vector D_003D0DB0;

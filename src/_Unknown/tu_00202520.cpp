@@ -2,13 +2,14 @@
 #pragma implementation "skelsequence.h"
 #endif
 #include "common.h"
-
-#include "ai/ai.h"
-#include "math/eamath.h"
-#include "math/matrix3.h"
 #ifdef SKIP_ASM
+#include "math/matrix3.h"
+#include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "util/menu.h"
 #endif
+
+#include "math/eamath.h"
 
 #ifdef SKIP_ASM
 t3Vector func_00202520(const t3Vector& from, const t3Vector& to);

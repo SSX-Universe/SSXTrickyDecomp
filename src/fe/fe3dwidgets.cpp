@@ -2,21 +2,21 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
+#include "fe/fe3dwidgets.h"
 #endif
 #include "fe/fe3dstate.h"
-#include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_0026CDC8.h"
-#include "ai/ai.h"
 #include "bx/appman.h"
-#include "fe/fe3dscene.h"
-#include "fe/fe3dsound.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
-#include "ui/overlayrecord.h"
 #include <string.h>
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon

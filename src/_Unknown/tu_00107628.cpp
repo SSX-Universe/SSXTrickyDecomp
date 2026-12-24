@@ -1,6 +1,10 @@
 #include "common.h"
-#include "ai/ai.h"
+#ifdef SKIP_ASM
+#include "ai/boarderhandler.h"
+#include "bx/appman.h"
+#endif
 
+class cBoarder;
 void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
 
 INCLUDE_ASM("_Unknown/tu_00107628", updateTurn__17cRailSlideControl);

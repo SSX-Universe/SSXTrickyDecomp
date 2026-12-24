@@ -1,11 +1,13 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "object/objunknown346488.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
 #endif
 #include "filesys.h"
 #include "filesys_internal.h"
 #include "realmem.h"
-#include "ai/aiworld.h"
 #include "sound/icepick/worldsound.h"
 #include "math/eamath.h"
 

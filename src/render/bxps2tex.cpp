@@ -1,17 +1,21 @@
 #include "math/eamath.h"
 #include "math.h"
 #include "common.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
 #include "render/ps2drawstate_inline.h"
+#include "util/menu.h"
+#include "main/game.h"
+#endif
 #include "render/bxps2tex.h"
 #include "render/dmautil.h"
-#include "render/ps2bezierman.h"
 #include "string.h"
 #include "sort.h"
 #include "eekernel.h"
 #include "memmove.h"
 #include "realmem.h"
-#include "bx/appman.h"
-#include "ai/ai.h"
 
 int func_002FD478(const char* a, const char* b, int length);
 
