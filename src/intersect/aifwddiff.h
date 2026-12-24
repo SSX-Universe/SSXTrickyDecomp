@@ -1,6 +1,9 @@
 #ifndef INTERSECT_AIFWDDIFF_H
 #define INTERSECT_AIFWDDIFF_H
 
+// The inline functions have out-of-line copies in intersect/aifwddiff (#pragma implementation in the .cpp).
+#pragma interface
+
 #include "common.h"
 #include "math/vector.h"
 
@@ -45,10 +48,10 @@ public:
     char* takeSlot();
     // Descriptive name: Adds a hit to a slot, up to a limit.
     void countHit(int slot);
-    // Descriptive name: Returns the number of slots.
-    int getNumSlots();
     // Descriptive name: Returns the slots' data.
-    char* getData();
+    char* getData() { return Data; }
+    // Descriptive name: Returns the number of slots.
+    int getNumSlots() { return NumSlots; }
 
     /* 0x00 */ int NumSlots;
     /* 0x04 */ int SlotSize;
@@ -65,10 +68,10 @@ public:
     void Init(int count);
     void GetFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff);
     void InitializeCache(tAIFwdDiff* diff);
-    // Descriptive name: Returns the entry to reuse next, as a tAIFwdDiff.
-    tAIFwdDiff* takeDiff();
     // Descriptive name: Returns the cache's entries.
-    tAIFwdDiff* getDiffs();
+    tAIFwdDiff* getDiffs() { return reinterpret_cast<tAIFwdDiff*>(Data); }
+    // Descriptive name: Returns the entry to reuse next, as a tAIFwdDiff.
+    tAIFwdDiff* takeDiff() { return reinterpret_cast<tAIFwdDiff*>(takeSlot()); }
 };
 
 #endif /* INTERSECT_AIFWDDIFF_H */

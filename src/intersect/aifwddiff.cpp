@@ -1,4 +1,5 @@
 #ifdef SKIP_ASM
+#pragma implementation "aifwddiff.h"
 #include "gamevecdelete.h"
 #endif
 #include "intersect/aifwddiff.h"
@@ -192,20 +193,8 @@ void cAIFwdDiffCache::InitializeCache(tAIFwdDiff* diff)
 #endif
 
 INCLUDE_ASM("intersect/aifwddiff", takeDiff__15cAIFwdDiffCache);
-#ifdef SKIP_ASM
-tAIFwdDiff* cAIFwdDiffCache::takeDiff()
-{
-    return reinterpret_cast<tAIFwdDiff*>(takeSlot());
-}
-#endif
 
 INCLUDE_ASM("intersect/aifwddiff", getDiffs__15cAIFwdDiffCache);
-#ifdef SKIP_ASM
-tAIFwdDiff* cAIFwdDiffCache::getDiffs()
-{
-    return reinterpret_cast<tAIFwdDiff*>(Data);
-}
-#endif
 
 INCLUDE_RODATA("intersect/aifwddiff", _vt$15cAIFwdDiffCache);
 
@@ -214,20 +203,8 @@ INCLUDE_RODATA("intersect/aifwddiff", _vt$8cBxCache);
 INCLUDE_ASM("intersect/aifwddiff", __tf15cAIFwdDiffCache);
 
 INCLUDE_ASM("intersect/aifwddiff", getNumSlots__8cBxCache);
-#ifdef SKIP_ASM
-int cBxCache::getNumSlots()
-{
-    return NumSlots;
-}
-#endif
 
 INCLUDE_ASM("intersect/aifwddiff", getData__8cBxCache);
-#ifdef SKIP_ASM
-char* cBxCache::getData()
-{
-    return Data;
-}
-#endif
 
 INCLUDE_ASM("intersect/aifwddiff", __tf8cBxCache);
 
