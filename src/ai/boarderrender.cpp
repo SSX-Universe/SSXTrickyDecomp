@@ -971,16 +971,6 @@ t3Vector scaled(const t3Vector& v, float scale);
 // `scale * vector` in line over `vector * scale` (0x00102F80), as math/vector.h has it for t4Vector.
 static inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 
-// Descriptive name: the vector scaled to unit length, or itself when it has none.
-static inline t3vect normalized(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
 {
@@ -1015,7 +1005,7 @@ void cBoarderRender::update()
             t3Vector direction0;
             foot0 = asVector3(bones[12].getOffset());
             toe0 = asVector3(bones[11].getOffset());
-            direction0 = normalized(foot0 - toe0);
+            direction0 = !(foot0 - toe0);
             settings.Position = t4Vector(foot0 + 3.0679526f * direction0, 1.0f);
             Unknown3F0[0] = cAppMan::TheAppMan->Unknown730->ParticleMan->addSlot(&settings);
 
@@ -1024,7 +1014,7 @@ void cBoarderRender::update()
             t3Vector direction1;
             foot1 = asVector3(bones[8].getOffset());
             toe1 = asVector3(bones[7].getOffset());
-            direction1 = normalized(foot1 - toe1);
+            direction1 = !(foot1 - toe1);
             settings.Position = t4Vector(foot1 + 3.0679526f * direction1, 1.0f);
             Unknown3F0[1] = cAppMan::TheAppMan->Unknown730->ParticleMan->addSlot(&settings);
         }

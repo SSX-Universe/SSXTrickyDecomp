@@ -7,16 +7,6 @@
 
 t3Vector scaled(const t3Vector& v, float scale); // v times scale
 
-// The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
-static inline t3vect operator!(const t3vect& v)
-{
-    float length = ~v;
-    if (length != 0.0f) {
-        return v / length;
-    }
-    return v;
-}
-
 // The component of v along the unit vector onto (after SSX 3's t4Vector::projectedOnto).
 static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 {
@@ -140,8 +130,8 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg
             int motion = rider->Unknown424;
             if ((Unknown44->Unknown2C || arg4 == 1) && motion != 1 && motion != 3 && motion != 5 && motion != 6) {
                 t3Vector up = asVector3(rider->GroundNormal);
-                t3vect direction = !(target - position);
-                t3vect tipped = !(up - projectedOnto(up, direction));
+                t3Vector direction = !(target - position);
+                t3Vector tipped = !(up - projectedOnto(up, direction));
                 t3Vector level(0.0f, 0.0f, 1.0f);
                 level = !(level - projectedOnto(level, direction));
                 float cosine = dot(level, tipped);
