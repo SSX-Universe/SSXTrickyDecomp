@@ -623,7 +623,7 @@ void cGame::restart()
         Unknown40->reset();
     }
     Unknown1C->restart();
-    restartWorld(Unknown14);
+    Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
     gpBXAudio->func_00211B58();
     cAppMan::TheAppMan->Pads->func_0017A658();
@@ -653,7 +653,7 @@ void func_00180B58(cGame* game)
         game->LessonMan->reset();
     }
     game->Unknown1C->func_00111560();
-    restartWorld(game->Unknown14);
+    game->Unknown14->restartWorld();
     gWorldTriggerManager->Reset();
     gpBXAudio->func_00211B58();
     cAppMan::TheAppMan->Pads->func_0017A658();
