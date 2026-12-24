@@ -31,8 +31,8 @@ public:
     // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
     virtual int getInput()
     {
-        int pressed = gOverlayInputPad->Unknown10 & ~gOverlayInputPad->Unknown0C;
-        gOverlayInputPad->Unknown2C = 0;
+        int pressed = gOverlayInputPad->Buttons & ~gOverlayInputPad->LastButtons;
+        gOverlayInputPad->Key = 0;
         return pressed;
     }
     // Descriptive name: Draws the text in a box with a yes and a no.

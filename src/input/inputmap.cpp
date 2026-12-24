@@ -5,68 +5,69 @@
 
 INCLUDE_ASM("input/inputmap", setDefaults__6cInputP10cPadDevice);
 #ifdef SKIP_ASM
-// Sets up the default controls on a pad.
+// The grabs get no buttons here; cPlayer::setInput gives them theirs from a button map file.
 void cInput::setDefaults(cPadDevice* pad)
 {
     Pad = pad;
-    pad->Unknown2C = 0;
-    pad->Unknown0C |= pad->Unknown10;
-    setButtons(0, 0xFFFFFFFF, 0);
-    setButtons(1, 0xFFFFFFFF, 0);
-    setButtons(2, 0xFFFFFFFF, 0);
-    setButtons(3, 0xFFFFFFFF, 0);
-    setButtons(4, 0xFFFFFFFF, 0);
-    setButtons(5, 0xFFFFFFFF, 0);
-    setButtons(6, 0xFFFFFFFF, 0);
-    setButtons(7, 0xFFFFFFFF, 0);
-    setButtons(8, 0xFFFFFFFF, 0);
-    setButtons(9, 0xFFFFFFFF, 0);
-    setButtons(10, 0xFFFFFFFF, 0);
-    setButtons(11, 0xFFFFFFFF, 0);
-    setButtons(12, 0xFFFFFFFF, 0);
-    setButtons(13, 0xFFFFFFFF, 0);
-    setButtons(14, 0xFFFFFFFF, 0);
-    setButtons(15, 0xFFFFFFFF, 0);
-    setButtons(16, 0xFFFFFFFF, 0);
-    setButtons(17, 0xFFFFFFFF, 0);
-    setButtons(18, 0xFFFFFFFF, 0);
-    setButtons(19, 0xFFFFFFFF, 0);
-    setButtons(20, 0xFFFFFFFF, 0);
-    setButtons(21, 0xFFFFFFFF, 0);
-    setButtons(22, 0xFFFFFFFF, 0);
-    setButtons(23, 0xFFFFFFFF, 0);
-    setButtons(24, 0xFFFFFFFF, 0);
-    setButtons(25, 0xFFFFFFFF, 0);
-    setButtons(27, 0x800, 0);
-    setButtons(28, 0xFFFFFFFF, 0);
-    setButtons(29, 0x40, 0);
-    setButtons(30, 0x20, 0);
-    setButtons(31, 0x800, 0);
-    setButtons(32, 0x10, 0);
-    setButtons(33, 0xFFFFFFFF, 0);
-    setButtons(34, 0xFFFFFFFF, 0);
-    setButtons(35, 0xFFFFFFFF, 0);
-    setButtons(36, 0xFFFFFFFF, 0);
-    setButtons(37, 0x100, 0);
-    setButtons(38, 0xFFFFFFFF, 0);
-    setButtons(39, 0xFFFFFFFF, 0);
-    setButtons(40, 0x40, 0);
-    setAxis(0, 0x20020, 1);
-    setAxis(1, 0x10010, 0);
-    setAxis(2, 0x1001, 1);
-    setAxis(3, 0x8008, 1);
-    setAxis(4, 0x1001, 0);
-    setAxis(5, 0x40, 0);
-    setAxis(6, 0x200, 0);
-    setAxis(7, 0, 0);
-    setAxis(8, 0, 0);
-    setAxis(9, 0, 0);
-    setAxis(10, 0x1001, 0);
-    setAxis(11, 0x8008, 0);
-    setAxis(12, 0, 0);
-    setAxis(13, 0x1001, 1);
-    setAxis(14, 0x8008, 1);
-    setAxis(15, 0x8008, 0);
+    pad->Key = 0;
+    pad->LastButtons |= pad->Buttons; // nothing held counts as just pressed
+
+    setButtons(kIS_CanadianBacon, PAD_NONE, 0);
+    setButtons(kIS_ChickenSalad, PAD_NONE, 0);
+    setButtons(kIS_Crail, PAD_NONE, 0);
+    setButtons(kIS_Cross, PAD_NONE, 0);
+    setButtons(kIS_Experimental, PAD_NONE, 0);
+    setButtons(kIS_FlyingSquirrel, PAD_NONE, 0);
+    setButtons(kIS_Indy, PAD_NONE, 0);
+    setButtons(kIS_Iguana, PAD_NONE, 0);
+    setButtons(kIS_Japan, PAD_NONE, 0);
+    setButtons(kIS_Lein, PAD_NONE, 0);
+    setButtons(kIS_Melancholy, PAD_NONE, 0);
+    setButtons(kIS_Method, PAD_NONE, 0);
+    setButtons(kIS_Mute, PAD_NONE, 0);
+    setButtons(kIS_Nosegrab, PAD_NONE, 0);
+    setButtons(kIS_Nuclear, PAD_NONE, 0);
+    setButtons(kIS_RoastBeef, PAD_NONE, 0);
+    setButtons(kIS_Rocket, PAD_NONE, 0);
+    setButtons(kIS_Seatbelt, PAD_NONE, 0);
+    setButtons(kIS_Skunk, PAD_NONE, 0);
+    setButtons(kIS_Slob, PAD_NONE, 0);
+    setButtons(kIS_Spaghetti, PAD_NONE, 0);
+    setButtons(kIS_Stiffy, PAD_NONE, 0);
+    setButtons(kIS_Stalefish, PAD_NONE, 0);
+    setButtons(kIS_Stalemaskey, PAD_NONE, 0);
+    setButtons(kIS_SwissCheese, PAD_NONE, 0);
+    setButtons(kIS_Tailgrab, PAD_NONE, 0);
+    setButtons(kIS_Antic, PAD_X, 0);
+    setButtons(kIS_AnticAbort, PAD_NONE, 0);
+    setButtons(kIS_Boost, PAD_CIRCLE, 0);
+    setButtons(kIS_CameraToggle, PAD_TRIANGLE, 0);
+    setButtons(kIS_CameraReverse, PAD_X, 0);
+    setButtons(kIS_Tweak, PAD_SQUARE, 0);
+    setButtons(kIS_LateSpinMode, PAD_NONE, 0);
+    setButtons(kIS_RailSpinMode, PAD_NONE, 0);
+    setButtons(kIS_PrewindTurnMode, PAD_NONE, 0);
+    setButtons(kIS_RandomGrab, PAD_NONE, 0);
+    setButtons(kIS_Reset, PAD_SELECT, 0);
+    setButtons(kIS_ShoveLeft, PAD_NONE, 0);
+    setButtons(kIS_ShoveRight, PAD_NONE, 0);
+    setButtons(kIS_LessonWait, PAD_CIRCLE, 0);
+    setAxis(kISAxis_Brake, ANALOG_PAD_NEG_Y | ANALOG_JOY_L_NEG_Y, true);
+    setAxis(kISAxis_Crouch, ANALOG_PAD_POS_Y | ANALOG_JOY_L_POS_Y, false);
+    setAxis(kISAxis_Spin, ANALOG_PAD_X | ANALOG_JOY_L_X, true);
+    setAxis(kISAxis_Flip, ANALOG_PAD_Y | ANALOG_JOY_L_Y, true);
+    setAxis(kISAxis_Turn, ANALOG_PAD_X | ANALOG_JOY_L_X, false);
+    setAxis(kISAxis_ShoveSide, ANALOG_JOY_R_X, false);
+    setAxis(kISAxis_ShoveFwd, ANALOG_JOY_R_Y, false);
+    setAxis(kISAxis_RailSpin, ANALOG_NULL, false);
+    setAxis(kISAxis_LateSpin, ANALOG_NULL, false);
+    setAxis(kISAxis_LateFlip, ANALOG_NULL, false);
+    setAxis(kISAxis_AirTurn, ANALOG_PAD_X | ANALOG_JOY_L_X, false);
+    setAxis(kISAxis_AirTilt, ANALOG_PAD_Y | ANALOG_JOY_L_Y, false);
+    setAxis(kISAxis_PrewindTurn, ANALOG_NULL, false);
+    setAxis(kISAxis_PrewindSpin, ANALOG_PAD_X | ANALOG_JOY_L_X, true);
+    setAxis(kISAxis_PrewindFlip, ANALOG_PAD_Y | ANALOG_JOY_L_Y, true);
+    setAxis(kISAxis_GateRock, ANALOG_PAD_Y | ANALOG_JOY_L_Y, false);
 }
 #endif
 
@@ -112,26 +113,26 @@ float cInput::getAxis(int index)
 
 INCLUDE_ASM("input/inputmap", setButtons__6cInputiUii);
 #ifdef SKIP_ASM
-void cInput::setButtons(int index, unsigned int value, int others)
+void cInput::setButtons(int index, unsigned int buttons, int others)
 {
-    Values[index] = value;
-    Masks[index] = others | value;
+    Buttons[index] = buttons;
+    Masks[index] = others | buttons;
 }
 #endif
 
 INCLUDE_ASM("input/inputmap", setAxis__6cInputiii);
 #ifdef SKIP_ASM
-void cInput::setAxis(int index, int flags, int inverted)
+void cInput::setAxis(int index, int inputs, int inverted)
 {
     Axes[index].Inverted = inverted;
-    Axes[index].Flags = flags;
+    Axes[index].Inputs = inputs;
 }
 #endif
 
-INCLUDE_ASM("input/inputmap", func_00179850__6cInputii);
+INCLUDE_ASM("input/inputmap", setShownButtons__6cInputii);
 #ifdef SKIP_ASM
-void cInput::func_00179850(int index, int value)
+void cInput::setShownButtons(int index, int buttons)
 {
-    Unknown1CC[index] = value;
+    ShownButtons[index] = buttons;
 }
 #endif

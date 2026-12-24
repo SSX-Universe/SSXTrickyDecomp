@@ -714,12 +714,12 @@ int cScreenOverlay::getPressed(int pad)
         }
     }
     cPadDevice* device = cAppMan::TheAppMan->Pads->GetPad(pad);
-    int pressed = device->Unknown10 & ~device->Unknown0C;
+    int pressed = device->Buttons & ~device->LastButtons;
     if (pressed) {
         HeldFrames = 0;
         HeldButtons = 0;
     }
-    device->Unknown0C |= device->Unknown10 & pressed;
+    device->LastButtons |= device->Buttons & pressed;
     gOverlayInputPad = device;
     return pressed;
 }
@@ -737,7 +737,7 @@ int cScreenOverlay::getPressedRepeat(int pad)
         if (cAppMan::TheAppMan->Pads->NumPads > 0) {
             do {
                 if (cAppMan::TheAppMan->Game->AI->isPadInUse(i)) {
-                    buttons = cAppMan::TheAppMan->Pads->GetPad(i)->Unknown10;
+                    buttons = cAppMan::TheAppMan->Pads->GetPad(i)->Buttons;
                     if (buttons != 0) {
                         pad = i;
                         if (buttons == HeldButtons) {
@@ -755,7 +755,7 @@ int cScreenOverlay::getPressedRepeat(int pad)
         }
     }
     cPadDevice* device = cAppMan::TheAppMan->Pads->GetPad(pad);
-    buttons = device->Unknown10;
+    buttons = device->Buttons;
     if (buttons != 0 && buttons == HeldButtons) {
         HeldFrames = HeldFrames + 1;
         if (HeldFrames > 60) {
