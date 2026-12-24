@@ -44,9 +44,9 @@ public:
     // on y. The selected text (-1: none) is drawn in yellow, with the picture (-1: none) beside it; a text whose flag
     // is 0 is grey. With animate set the selected text grows and shrinks.
     // Descriptive name: Draws the lines of a menu and marks the selected one.
-    void drawMenu(int align, float x, float y, const unsigned short* title, float scale,
-                       const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
-                       bool* flags);
+    void drawMenu(float x, float y, int align, const unsigned short* title, float scale,
+                  const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
+                  bool* flags);
     // Descriptive name: Returns the prompt that was chosen for the message and closes the message.
     int getMessageAnswer(int pad);
     void func_001A89B0(int bits, float value);

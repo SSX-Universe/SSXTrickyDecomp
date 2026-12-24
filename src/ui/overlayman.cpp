@@ -1286,11 +1286,11 @@ void cBackdropOverlay::onShow(int arg)
 {
 }
 
-INCLUDE_ASM("ui/overlayman", drawMenu__16cBackdropOverlayiffPCUsfPPCUsiiiiiPb);
+INCLUDE_ASM("ui/overlayman", drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb);
 #ifdef SKIP_ASM
-void cBackdropOverlay::drawMenu(int align, float x, float y, const unsigned short* title, float scale,
-                                     const unsigned short** texts, int count, int selected, int picture, int arg,
-                                     int animate, bool* flags)
+void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned short* title, float scale,
+                                const unsigned short** texts, int count, int selected, int picture, int arg,
+                                int animate, bool* flags)
 {
     float left = x;
     float top = y;
@@ -1594,7 +1594,8 @@ void cResultsOverlay::renderFront()
             texts[i] = Entries[i].Unknown04;
             enabled[i] = true;
         }
-        drawMenu(3, 600.0f, (Unknown2C + 480.0f) * 0.5f - 40.0f, 0, 0.73f, texts, Unknown34, Unknown38, 0x74, 1, 1, enabled);
+        drawMenu(600.0f, (Unknown2C + 480.0f) * 0.5f - 40.0f, 3, 0, 0.73f, texts, Unknown34, Unknown38, 0x74, 1, 1,
+                 enabled);
     }
 }
 #endif
@@ -1709,7 +1710,7 @@ void cPauseMenuOverlay::renderBack()
     const unsigned short* prompt = appText(0x1D7);
     bool enabled = true;
     if (cBackdropOverlay::Unknown34 == Unknown2C) {
-        drawMenu(3, 600.0f, y, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
+        drawMenu(600.0f, y, 3, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
     }
 }
 #endif
@@ -1884,7 +1885,7 @@ void cPauseMenuOverlay::drawMainPage()
             level = 5;
         }
         int rider = D_0032B390.getRiderId(id);
-        drawMenu(8, 233.0f, top + 95.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, -1, 1, 0, enabled);
+        drawMenu(233.0f, top + 95.0f, 8, 0, 0.92f, texts, page->Unknown018, page->Unknown014, -1, 1, 0, enabled);
         drawTitle(page->Unknown10C, 0x10, top + -8.0f);
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Unknown08->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Unknown04);
@@ -1918,7 +1919,7 @@ void cPauseMenuOverlay::drawMainPage()
             Unknown04->textCentred(0.8f, 320.0f, 330.0f, appText(0xC93));
         }
     } else {
-        drawMenu(8, 233.0f, 240.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, 0x74, 1, 1, enabled);
+        drawMenu(233.0f, 240.0f, 8, 0, 0.92f, texts, page->Unknown018, page->Unknown014, 0x74, 1, 1, enabled);
         drawTitle(page->Unknown10C, 0x10, top + -8.0f);
     }
 }
@@ -3386,9 +3387,9 @@ void cRaceResultsOverlay::renderBack()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff);
+INCLUDE_ASM("ui/overlayman", func_001B2158__19cRaceResultsOverlayP13tResultsRiderffffi);
 #ifdef SKIP_ASM
-void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height)
+void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align)
 {
     cUnknown195FF0 text;
     const unsigned short* title = appText(0x1F9);
@@ -3428,7 +3429,7 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
 
 INCLUDE_ASM("ui/overlayman", renderFront__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cRaceResultsOverlay::renderFront()
 {
     if (cBackdropOverlay::Unknown328[0]) {
@@ -3447,14 +3448,14 @@ void cRaceResultsOverlay::renderFront()
         if (roster->Count == 1) {
             cScreenOverlay::Unknown08->textShadowed(0.7f, 226.0f, 122.0f,
                                                      roster->Entries[D_0032B390.findEntry(0)].Name);
-            func_001B2158(&gResultsRiders[0], 0, 191.0f, 293.0f, 322.0f, 90.0f);
+            func_001B2158(&gResultsRiders[0], 191.0f, 293.0f, 322.0f, 90.0f, 0);
         } else {
             cScreenOverlay::Unknown08->textShadowed(0.64f, 78.0f, 122.0f,
                                                      roster->Entries[D_0032B390.findEntry(0)].Name);
             cScreenOverlay::Unknown08->textShadowed(0.64f, 363.0f, 122.0f,
                                                      roster->Entries[D_0032B390.findEntry(1)].Name);
-            func_001B2158(&gResultsRiders[0], 2, 108.0f, 273.0f, 165.0f, 90.0f);
-            func_001B2158(&gResultsRiders[1], 0, 303.0f, 273.0f, 165.0f, 90.0f);
+            func_001B2158(&gResultsRiders[0], 108.0f, 273.0f, 165.0f, 90.0f, 2);
+            func_001B2158(&gResultsRiders[1], 303.0f, 273.0f, 165.0f, 90.0f, 0);
         }
     }
     if (roster->Unknown320 == 1) {
@@ -3788,7 +3789,7 @@ void cViewHiScoresOverlay::renderBack()
     drawHeader(460.0f);
     const unsigned short* text = appText(0x1D7);
     bool flag = true;
-    drawMenu(3, 600.0f, 430.0f, 0, 0.73f, &text, 1, -1, 0x73, 1, 1, &flag);
+    drawMenu(600.0f, 430.0f, 3, 0, 0.73f, &text, 1, -1, 0x73, 1, 1, &flag);
 }
 #endif
 
@@ -4451,8 +4452,8 @@ void cUnlockedOverlay::renderFront()
             texts[i] = Entries[i].Unknown04;
             enabled[i] = true;
         }
-        drawMenu(3, 600.0f, (Unknown2C + 480.0f) * 0.5f - 40.0f, 0, 0.73f, texts, cResultsOverlay::Unknown34,
-                      cResultsOverlay::Unknown38, 0x74, 1, 1, enabled);
+        drawMenu(600.0f, (Unknown2C + 480.0f) * 0.5f - 40.0f, 3, 0, 0.73f, texts, cResultsOverlay::Unknown34,
+                 cResultsOverlay::Unknown38, 0x74, 1, 1, enabled);
     }
 }
 #endif
@@ -4693,7 +4694,7 @@ void cHiScoreRecordOverlay::renderFront()
         if (mode == 7) {
             height = 405.0f;
         }
-        drawMenu(3, 600.0f, height, 0, 0.73f, &prompt, 1, -1, 0x74, 1, 0, &enabled);
+        drawMenu(600.0f, height, 3, 0, 0.73f, &prompt, 1, -1, 0x74, 1, 0, &enabled);
     }
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     D_00337FE8.scaleAlpha(Unknown70);
@@ -5586,7 +5587,7 @@ void cPointDistributionOverlay::renderFront()
     if (points == 0) {
         const unsigned short* prompt = appText(0x113);
         bool enabled = true;
-        drawMenu(3, 600.0f, 430.0f, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 0, &enabled);
+        drawMenu(600.0f, 430.0f, 3, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 0, &enabled);
     } else {
         appText(0x197);
         cUnknown195FF0 left;
@@ -5795,7 +5796,6 @@ void cSelectNextVenueOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/overlayman", renderFront__23cSelectNextVenueOverlay);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cSelectNextVenueOverlay::renderFront()
 {
     if (Unknown328[0]) {
@@ -5838,14 +5838,18 @@ void cSelectNextVenueOverlay::renderFront()
     text.addText(message);
     text.draw(-1, 0);
     float y = 170.0f;
-    drawMenu(4, 320.0f, y, 0, 0.92f, const_cast<const unsigned short**>(LineTexts), NumLines, SelectedLine, 0x74, 1, 1, VenueEnabled);
-    if (SelectedLine < NumVenues && VenueEnabled[SelectedLine]) {
-        drawPicture(VenuePictures[SelectedLine], 116.0f, y, 0, 1.0f, 1.0f);
+    drawMenu(320.0f, y, 4, 0, 0.92f, const_cast<const unsigned short**>(LineTexts), NumLines, SelectedLine, 0x74, 1,
+             1, VenueEnabled);
+    if (SelectedLine < NumVenues) {
+        int picture = VenuePictures[SelectedLine];
+        if (VenueEnabled[SelectedLine]) {
+            drawPicture(picture, 116.0f, y, 0, 1.0f, 1.0f);
+        }
     }
     const unsigned short* prompt = appText(0x1D7);
     bool enabled = true;
-    drawMenu(2, 600.0f - Unknown04->textExtent(appText(0x1D7), 0, 0.73f), 430.0f, 0, 0.73f, &prompt, 1, -1, 0x73,
-                  1, 0, &enabled);
+    drawMenu(600.0f - Unknown04->textExtent(appText(0x1D7), 0, 0.73f), 430.0f, 2, 0, 0.73f, &prompt, 1, -1, 0x73, 1,
+             0, &enabled);
     if (mode == 4 || mode == 5) {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Unknown04->textShadowed(0.9f, 450.0f, 148.0f, appText(0x156));
@@ -6087,9 +6091,9 @@ void cSelectNextEventOverlay::renderFront()
     bool enabled = true;
     float x = 600.0f - Unknown04->textExtent(appText(0x1D7), 0, 0.73f);
     if (Unknown464) {
-        drawMenu(2, x, 350.0f, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
+        drawMenu(x, 350.0f, 2, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
     }
-    drawMenu(4, 320.0f, 240.0f, 0, 0.92f, LineTexts, 5, SelectedLine, 0x74, 1, 1, LineEnabled);
+    drawMenu(320.0f, 240.0f, 4, 0, 0.92f, LineTexts, 5, SelectedLine, 0x74, 1, 1, LineEnabled);
 }
 #endif
 
@@ -6179,7 +6183,7 @@ void cHelpRaceOverlay::renderFront()
     float bottom = (Unknown2C + 480.0f) * 0.5f - 40.0f;
     const unsigned short* prompt = appText(0x155);
     bool enabled = true;
-    drawMenu(3, 600.0f, bottom, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 1, &enabled);
+    drawMenu(600.0f, bottom, 3, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 1, &enabled);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.Colour.A = Unknown70;
     drawPicture(0x71, left + 8.0f + width, 262.0f, 0, 1.0f, 1.0f);

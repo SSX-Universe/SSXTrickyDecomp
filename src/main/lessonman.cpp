@@ -773,7 +773,8 @@ void cLessonMan::drawMenu(int arg)
     }
     cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x10);
     float y = (Unknown53C + 480.0f) * 0.5f - 40.0f;
-    static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->drawMenu(3, 600.0f, y, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, Unknown84);
+    static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48())->drawMenu(
+        600.0f, y, 3, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, Unknown84);
 }
 #endif
 
