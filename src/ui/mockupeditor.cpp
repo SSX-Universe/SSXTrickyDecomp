@@ -521,88 +521,88 @@ void cMockupEditor::update()
     int held = pad->Unknown10;
     int pressed = held & ~pad->Unknown0C;
     if (!Visible) {
-        if (!(held & 0x400) || !(pressed & 0x100)) {
+        if (!(held & PAD_RSHIFT) || !(pressed & PAD_SELECT)) {
             return;
         }
         show();
     }
     int steps = 1;
-    if (held & 0x200) {
+    if (held & PAD_LSHIFT) {
         steps = 3;
     }
-    if (held & 0x1000) {
+    if (held & PAD_LSHIFT2) {
         steps += 8;
     }
-    if (!(held & 0x2400)) {
-        if (pressed & 2) {
+    if (!(held & (PAD_RSHIFT | PAD_RSHIFT2))) {
+        if (pressed & PAD_DPAD_DOWN) {
             Items[Current].setField(MOCKUPFIELD_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 1) {
+        if (pressed & PAD_DPAD_UP) {
             Items[Current].setField(MOCKUPFIELD_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
-        if (pressed & 4) {
+        if (pressed & PAD_DPAD_RIGHT) {
             Items[Current].setField(MOCKUPFIELD_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 8) {
+        if (pressed & PAD_DPAD_LEFT) {
             Items[Current].setField(MOCKUPFIELD_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
     }
-    if (held & 0x400) {
-        if (pressed & 2) {
+    if (held & PAD_RSHIFT) {
+        if (pressed & PAD_DPAD_DOWN) {
             Items[Current].setField(MOCKUPFIELD_SCALE_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 1) {
+        if (pressed & PAD_DPAD_UP) {
             Items[Current].setField(MOCKUPFIELD_SCALE_Y);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
-        if (pressed & 4) {
+        if (pressed & PAD_DPAD_RIGHT) {
             Items[Current].setField(MOCKUPFIELD_SCALE_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].increaseField();
             }
         }
-        if (pressed & 8) {
+        if (pressed & PAD_DPAD_LEFT) {
             Items[Current].setField(MOCKUPFIELD_SCALE_X);
             for (int i = 0; i < steps; i++) {
                 Items[Current].decreaseField();
             }
         }
     }
-    if (held & 0x2000) {
-        if (pressed & 4) {
+    if (held & PAD_RSHIFT2) {
+        if (pressed & PAD_DPAD_RIGHT) {
             nextItem();
         }
-        if (pressed & 8) {
+        if (pressed & PAD_DPAD_LEFT) {
             previousItem();
         }
     }
-    if (pressed & 0x10) {
+    if (pressed & PAD_SQUARE) {
         func_001D4D08();
     }
-    if (pressed & 0x40) {
+    if (pressed & PAD_CIRCLE) {
         Items[Current].func_001D41C8(getX(), getY());
     }
-    if (pressed & 0x20) {
+    if (pressed & PAD_TRIANGLE) {
         func_001D4D78();
     }
-    if (pressed & 0x80) {
+    if (pressed & PAD_START) {
         hide();
     }
 }

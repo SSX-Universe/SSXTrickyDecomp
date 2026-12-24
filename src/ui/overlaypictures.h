@@ -4,6 +4,7 @@
 // Descriptive file name. The numbers of the overlays' pictures (cScreenOverlay::getOverlayPicture).
 // Descriptive names, from the text or the button that each picture is drawn for; the others stay numbers in the code.
 enum tOverlayPictureId {
+    PICTURE_PLAIN = -5, // an area of one colour, its scales are its size
     PICTURE_PLAYER_RIGHT = 0x1,
     PICTURE_PROGRESS_BAR_LEFT = 0x2,
     PICTURE_PROGRESS_BAR = 0x3,
@@ -47,6 +48,7 @@ enum tOverlayPictureId {
     PICTURE_ARROW_RIGHT = 0x2C,
     PICTURE_MULTIPLIER = 0x2E,
     PICTURE_ARROWS = 0x2F, // left and right
+    PICTURE_NAME_CURSOR = 0x32, // turned round, it is the key that deletes a letter
     PICTURE_TRICK_GOAL = 0x35,
     PICTURE_LETTER_CURSOR = 0x36,
     PICTURE_PANEL_CORNER = 0x37,

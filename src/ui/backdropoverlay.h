@@ -11,6 +11,31 @@ extern float gSelectedTextScale;
 // Descriptive name: How much the selected text's scale changes per draw.
 extern float gSelectedTextScaleStep;
 
+// Descriptive names: how the panel and the text come in (PanelFlags, TextFlags). The text only fades or comes from the
+// sides.
+enum tOverlayMove {
+    MOVE_NONE = 0x1,
+    MOVE_FADE = 0x2,
+    MOVE_FROM_RIGHT = 0x4,
+    MOVE_FROM_LEFT = 0x8,
+    MOVE_FROM_TOP = 0x10,
+    MOVE_FROM_BOTTOM = 0x20,
+    MOVE_GROW = 0x40
+};
+
+// Descriptive names: how the title comes in (TitleFlags).
+enum tTitleMove {
+    TITLE_MOVE_NONE = 0x1,
+    TITLE_MOVE_FROM_LEFT = 0x2,
+    TITLE_MOVE_FROM_TOP = 0x4
+};
+
+// Descriptive names: the parts that drawBox draws.
+enum tBoxPart {
+    BOX_FILLING = 0x1,
+    BOX_FRAME = 0x2
+};
+
 // Descriptive names: the prompts of a message, as getMessageAnswer gives them.
 enum tMessageAnswer {
     ANSWER_NONE,
@@ -39,7 +64,7 @@ public:
     void drawTitle(const unsigned short* text, int value, float y);
     // Descriptive name: Draws the backdrop with the given height on a draw layer.
     void drawBackdrop(float value, int bits);
-    // Descriptive name: draws a box: its filling (bit 0) and its frame (bit 1).
+    // Descriptive name: draws the parts of a box (tBoxPart). Of the frame nothing is left but its layer.
     void drawBox(int flags, float x, float y, float width, float height);
     // Descriptive name: Sets the message with its two lines and its prompts.
     void setMessage(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
