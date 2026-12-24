@@ -237,7 +237,7 @@ cOverlayMan::cOverlayMan(int bucket)
     Items[17]->setBlocking(true, false);
     Items[18] = new ("Overlays", 0) cHelpRaceOverlay;
     Items[18]->setBlocking(false, false);
-    cAppMan::TheAppMan->Pictures->func_001F4440();
+    cAppMan::TheAppMan->Pictures->placeOverlayPictures();
     if (gGameData.Roster.Mode == kGameModeLesson) {
         cAppMan::TheAppMan->Pictures->loadOverlayPictures(0x2CA, 0);
     } else {
@@ -997,8 +997,8 @@ void cBackdropOverlay::updateTextMove()
             TextStepChangeX = 0.0f;
         }
     }
-    MenuFont->Unknown20 = TextX;
-    TitleFont->Unknown20 = TextX;
+    MenuFont->ShiftX = TextX;
+    TitleFont->ShiftX = TextX;
 }
 #endif
 

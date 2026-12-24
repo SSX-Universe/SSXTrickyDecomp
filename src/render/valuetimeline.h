@@ -42,65 +42,63 @@ struct tBoarderRenderMatrix {
     /* 0x30 */ t4Vector Row3;
 };
 
-// The rings of up to seven matrices at 0x20 and 0x200 of the rider's drawing side. Size 0x1E0.
-// descriptive name
+// Descriptive name.
+#define TRAIL_LENGTH 7
+
+// Descriptive name: the trail behind a rider, a ring of the last seven places.
 struct tBoarderRenderRecord {
     tBoarderRenderRecord()
     {
-        Unknown1C4 = 0;
-        Unknown1C0 = 0;
+        Count = 0;
+        NextSlot = 0;
     }
     void clear()
     {
-        Unknown1C4 = 0;
-        Unknown1C0 = 0;
+        Count = 0;
+        NextSlot = 0;
     }
     // Descriptive name: draws the trail as two strips.
-    void draw(tBoarderRenderMatrix* newest); // draws it
-    bool isDrawable() const { return Unknown1C4 >= 2; } // descriptive name
-    tBoarderRenderMatrix* next() { return &Matrices[Unknown1C0]; }
+    void draw(tBoarderRenderMatrix* newest);
+    bool isDrawable() const { return Count >= 2; } // descriptive name
+    tBoarderRenderMatrix* next() { return &Matrices[NextSlot]; }
     void add()
     {
-        Unknown1C0 = (Unknown1C0 + 1) % 7;
-        if (Unknown1C4 < 7) {
-            Unknown1C4++;
+        NextSlot = (NextSlot + 1) % TRAIL_LENGTH;
+        if (Count < TRAIL_LENGTH) {
+            Count++;
         }
     }
     void remove()
     {
-        if (Unknown1C4 > 0) {
-            Unknown1C4--;
+        if (Count > 0) {
+            Count--;
         }
     }
 
-    /* 0x000 */ tBoarderRenderMatrix Matrices[7];
-    /* 0x1C0 */ int Unknown1C0; // the slot the next matrix goes to
-    /* 0x1C4 */ int Unknown1C4; // the number of matrices in use
-    /* 0x1C8 */ tBoarderRenderVector Unknown1C8; // the colour, alpha first
+    /* 0x000 */ tBoarderRenderMatrix Matrices[TRAIL_LENGTH];
+    /* 0x1C0 */ int NextSlot; // the slot the next matrix goes to
+    /* 0x1C4 */ int Count; // the number of matrices in use
+    /* 0x1C8 */ tBoarderRenderVector Colour; // alpha first
     /* 0x1D8 */ char Unknown1D8[8];
 };
 
-// Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
-// their names; named after the address of their constructor).
-// How a record of the object below turns its count into a value (descriptive names).
-// Descriptive name: How a value changes over time.
+// How a value changes over time (our names).
 enum eValueTimelineType {
-    RECORDTYPE_UP = 0,
-    RECORDTYPE_DOWN = 1,
-    RECORDTYPE_WAVE = 2, // a sine wave
-    RECORDTYPE_LINE = 3, // from one value to the other, then stays
+    TIMELINE_UP = 0,
+    TIMELINE_DOWN = 1,
+    TIMELINE_WAVE = 2, // a sine wave
+    TIMELINE_LINE = 3, // from one value to the other, then stays
 };
 
-// One value that changes over time (named after the address of its constructor). Size 0x20.
-// Descriptive name: One value that changes over time.
+// Descriptive name: one value that changes over time.
 class cValueTimeline {
 public:
     cValueTimeline();
     ~cValueTimeline();
     // Descriptive name: Advances the counter and tells whether it has reached its end.
-    bool update(); // steps it; true once its count has reached the end
+    bool update();
     // Descriptive name: Returns the counter's current value.
-    float getValue(); // its value
+    float getValue();
 
     /* 0x00 */ int Id; // -1 when free
     /* 0x04 */ int Start; // the step it starts in
@@ -112,30 +110,33 @@ public:
     /* 0x1C */ eValueTimelineType Type;
 };
 
-// Size 0x294: an object that takes its parameters in six ints (addRecord) and is stepped each frame.
-class cUnknown1F10C0 {
+// Descriptive name.
+#define MAX_VALUE_TIMELINES 20
+
+// Descriptive name: values that change over time in steps. A step starts its values and is over when all of them are.
+class cValueSequence {
 public:
-    cUnknown1F10C0();
-    ~cUnknown1F10C0();
+    cValueSequence();
+    ~cValueSequence();
     // Descriptive name: Adds a record.
-    void addRecord(int a, int b, int c, int d, int e, int f);
+    void addRecord(int id, int start, int rate, int type, int base, int end);
     // Descriptive name: updates the records of the present step.
-    void update(); // update
+    void update();
     // Descriptive name: Empties the records.
-    void reset(); // removes every record
+    void reset();
     // Descriptive name: goes on to the next step once every record of this one is over.
-    void advanceStep(); // goes to the next step once every record of this one is over
+    void advanceStep();
     // Descriptive name: Returns the count of the record with this id.
-    int getCount(int id); // the word at 0x14 of the record with that id, 0 if there is none
+    int getCount(int id); // 0 if there is none
     // Descriptive name: Returns the value of the record with this id.
-    float getValue(int id); // the value of the record with that id, 0 if there is none
+    float getValue(int id); // 0 if there is none
 
     /* 0x000 */ int Step;
     /* 0x004 */ int NumActive; // the records of this step that are not over
     /* 0x008 */ int NumRecords;
     /* 0x00C */ int Finished;
     /* 0x010 */ int LastStep;
-    /* 0x014 */ cValueTimeline Records[20];
+    /* 0x014 */ cValueTimeline Records[MAX_VALUE_TIMELINES];
 };
 
 #endif /* RENDER_VALUETIMELINE_H */

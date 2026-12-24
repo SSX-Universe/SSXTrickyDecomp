@@ -118,7 +118,7 @@ public:
     // Descriptive name: Which ways the title comes in: bits for sliding sideways and down.
     /* 0x90 */ int TitleFlags;
     // Descriptive name: the steps in which the lines and numbers appear.
-    /* 0x94 */ cUnknown1F10C0 Timeline;
+    /* 0x94 */ cValueSequence Timeline;
     // Descriptive name: The two lines of the message that is shown, 0 for none.
     /* 0x328 */ const unsigned short* MessageLines[2];
     /* 0x330 */ const unsigned short* Unknown330;

@@ -232,7 +232,7 @@ void cPS2GraphicsMan::Init()
     mDrawStateMan->Init();
     mBezierMan = new ("BEZ MAN", 0) cPS2BezierMan;
     mBezierMan->Init();
-    gPS2IntC.func_001C0920();
+    gPS2IntC.init();
     SetDefaultDrawState();
     DitherEnable = 1;
     long dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
@@ -267,7 +267,7 @@ void cPS2GraphicsMan::Purge()
     delete mTexMan;
     mDrawStateMan->Purge();
     delete mDrawStateMan;
-    gPS2IntC.func_001C0958();
+    gPS2IntC.purge();
 }
 #endif
 

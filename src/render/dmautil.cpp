@@ -5,8 +5,9 @@
 #include "render/dmautil.h"
 #include "string.h"
 #include "eeregs.h"
+#include "render/gsregs.h"
 
-// VU1 microprogram entry points.
+// Entry points of VU1 programs.
 extern char D_130[];
 extern char D_1E0[];
 
@@ -15,20 +16,20 @@ INCLUDE_ASM("render/dmautil", sendGifDma__FPvii);
 void sendGifDma(void* data, int qwc, int flags)
 {
     unsigned int madr = reinterpret_cast<unsigned int>(data);
-    if (flags & 4) {
-        while (*D2_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D2_CHCR & DMA_BUSY) {
         }
     }
     *GIF_MODE = 0;
-    if (madr > 0x6FFFFFFF) {
-        *D2_MADR = (madr & 0x3FF0) | 0x80000000;
+    if (madr >= SCRATCHPAD) {
+        *D2_MADR = SCRATCHPAD_DMA(madr);
     } else {
         *D2_MADR = madr;
     }
     *D2_QWC = qwc;
     *D2_CHCR = 0x101;
-    if (flags & 2) {
-        while (*D2_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D2_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -38,19 +39,19 @@ INCLUDE_ASM("render/dmautil", sendVif0Dma__FUiii);
 #ifdef SKIP_ASM
 void sendVif0Dma(unsigned int madr, int qwc, int flags)
 {
-    if (flags & 4) {
-        while (*D0_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D0_CHCR & DMA_BUSY) {
         }
     }
-    if (madr > 0x6FFFFFFF) {
-        *D0_MADR = (madr & 0x3FF0) | 0x80000000;
+    if (madr >= SCRATCHPAD) {
+        *D0_MADR = SCRATCHPAD_DMA(madr);
     } else {
         *D0_MADR = madr;
     }
     *D0_QWC = qwc;
     *D0_CHCR = 0x100;
-    if (flags & 2) {
-        while (*D0_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D0_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -60,19 +61,19 @@ INCLUDE_ASM("render/dmautil", dmaSendVif1Normal__FUiii);
 #ifdef SKIP_ASM
 void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
 {
-    if (flags & 4) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
-    if (madr > 0x6FFFFFFF) {
-        *D1_MADR = (madr & 0x3FF0) | 0x80000000;
+    if (madr >= SCRATCHPAD) {
+        *D1_MADR = SCRATCHPAD_DMA(madr);
     } else {
         *D1_MADR = madr;
     }
     *D1_QWC = qwc;
     *D1_CHCR = 0x101;
-    if (flags & 2) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -82,19 +83,19 @@ INCLUDE_ASM("render/dmautil", dmaRecvVif1Normal__FUiii);
 #ifdef SKIP_ASM
 void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
 {
-    if (flags & 4) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
-    if (madr > 0x6FFFFFFF) {
-        *D1_MADR = (madr & 0x3FF0) | 0x80000000;
+    if (madr >= SCRATCHPAD) {
+        *D1_MADR = SCRATCHPAD_DMA(madr);
     } else {
         *D1_MADR = madr;
     }
     *D1_QWC = qwc;
     *D1_CHCR = 0x100;
-    if (flags & 2) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -104,16 +105,16 @@ INCLUDE_ASM("render/dmautil", dmaToScratchpad__FPvT0ii);
 #ifdef SKIP_ASM
 void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
 {
-    if (flags & 4) {
-        while (*D9_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D9_CHCR & DMA_BUSY) {
         }
     }
     *D9_MADR = reinterpret_cast<unsigned int>(madr);
     *D9_SADR = reinterpret_cast<unsigned int>(sadr);
     *D9_QWC = qwc;
     *D9_CHCR = 0x100;
-    if (flags & 2) {
-        while (*D9_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D9_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -123,16 +124,16 @@ INCLUDE_ASM("render/dmautil", dmaFromScratchpad__FPvT0ii);
 #ifdef SKIP_ASM
 void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
 {
-    if (flags & 4) {
-        while (*D8_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D8_CHCR & DMA_BUSY) {
         }
     }
     *D8_MADR = reinterpret_cast<unsigned int>(madr);
     *D8_SADR = reinterpret_cast<unsigned int>(sadr);
     *D8_QWC = qwc;
     *D8_CHCR = 0x100;
-    if (flags & 2) {
-        while (*D8_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D8_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -142,23 +143,23 @@ INCLUDE_ASM("render/dmautil", sendVif1Chain__FPvi);
 #ifdef SKIP_ASM
 void sendVif1Chain(void* data, int flags)
 {
-    if (flags & 4) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
-    if (reinterpret_cast<unsigned int>(data) > 0x6FFFFFFF) {
-        *D1_TADR = (reinterpret_cast<unsigned int>(data) & 0x3FF0) | 0x80000000;
+    if (reinterpret_cast<unsigned int>(data) >= SCRATCHPAD) {
+        *D1_TADR = SCRATCHPAD_DMA(reinterpret_cast<unsigned int>(data));
     } else {
         *D1_TADR = reinterpret_cast<unsigned int>(data);
     }
     *D1_QWC = 0;
-    if (flags & 1) {
+    if (flags & DMA_SEND_TAGS) {
         *D1_CHCR = 0x145;
     } else {
         *D1_CHCR = 0x105;
     }
-    if (flags & 2) {
-        while (*D1_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D1_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -168,23 +169,23 @@ INCLUDE_ASM("render/dmautil", sendGifChain__FPvi);
 #ifdef SKIP_ASM
 void sendGifChain(void* data, int flags)
 {
-    if (flags & 4) {
-        while (*D2_CHCR & 0x100) {
+    if (flags & DMA_WAIT_IDLE) {
+        while (*D2_CHCR & DMA_BUSY) {
         }
     }
     *GIF_MODE = 0;
-    if (reinterpret_cast<unsigned int>(data) > 0x6FFFFFFF) {
-        *D2_TADR = (reinterpret_cast<unsigned int>(data) & 0x3FF0) | 0x80000000;
+    if (reinterpret_cast<unsigned int>(data) >= SCRATCHPAD) {
+        *D2_TADR = SCRATCHPAD_DMA(reinterpret_cast<unsigned int>(data));
     } else {
         *D2_TADR = reinterpret_cast<unsigned int>(data);
     }
-    if (flags & 1) {
+    if (flags & DMA_SEND_TAGS) {
         *D2_CHCR = 0x144;
     } else {
         *D2_CHCR = 0x104;
     }
-    if (flags & 2) {
-        while (*D2_CHCR & 0x100) {
+    if (flags & DMA_WAIT_END) {
+        while (*D2_CHCR & DMA_BUSY) {
         }
     }
 }
@@ -207,7 +208,7 @@ void setDmaEnable(int enable)
 INCLUDE_ASM("render/dmautil", RebaseChainRefs__FPUl);
 #ifdef SKIP_ASM
 // Walks a DMA chain and rebases every REF tag's address onto the chain start, returning the address after the RET
-// tag's data . Tag ids 0, 2, 4, 5 and 7 don't advance, so a chain with one never ends.
+// tag's data. The other tags don't advance, so a chain with one never ends.
 unsigned long* RebaseChainRefs(unsigned long* chain)
 {
     unsigned long* tagPtr = chain;
@@ -216,26 +217,26 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
 
     do {
         tag = *tagPtr;
-        int id = (int)(tag >> 28) & 7;
-        int addr = (long)tag >> 32;
-        int qwc = (int)tag & 0xFFFF;
+        int id = static_cast<int>(tag >> 28) & 7;
+        int addr = static_cast<long>(tag) >> 32;
+        int qwc = static_cast<int>(tag) & 0xFFFF;
 
         switch (id) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
-        case 7:
+        case DMA_ID_REFE:
+        case DMA_ID_NEXT:
+        case DMA_ID_REFS:
+        case DMA_ID_CALL:
+        case DMA_ID_END:
             break;
-        case 1: // CNT
+        case DMA_ID_CNT:
             tagPtr += 2;
             tagPtr += qwc * 2;
             break;
-        case 3: // REF
-            *tagPtr = ((unsigned long)(unsigned int)((char*)chain + addr) << 32) | (*tagPtr & 0xFFFFFFFF);
+        case DMA_ID_REF:
+            *tagPtr = DMA_TAG(*tagPtr & 0xFFFFFFFF, reinterpret_cast<char*>(chain) + addr);
             tagPtr += 2;
             break;
-        case 6: // RET
+        case DMA_ID_RET:
             tagPtr += 2;
             tagPtr += qwc * 2;
             done = 1;
@@ -248,7 +249,7 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
 
 INCLUDE_ASM("render/dmautil", FlattenChain__Fiiii);
 #ifdef SKIP_ASM
-// Flattens a DMA chain in place into one block (SSX 3's FlattenChain): copies the cnt payloads after the first
+// Flattens a DMA chain in place into one block: copies the cnt payloads after the first
 // quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
 // addrC into a fixed quadword, copies the ret tag and its data last and writes the quadword count into the first tag.
 // Other tag ids do not advance the walk (such a chain never ends).
@@ -257,77 +258,77 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
     char* buf = reinterpret_cast<char*>(data);
     unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;
     unsigned int programB = reinterpret_cast<unsigned int>(D_1E0) >> 3;
-    char* dst = buf + 0x10;
+    char* dst = buf + 16;
     char* src = buf;
     int count = 0;
     int done = 0;
     unsigned long tag;
 
     while (done == 0) {
-        tag = *(unsigned long*)src;
-        int id = (int)(tag >> 28) & 7;
-        int addr = (long)tag >> 32;
-        int qwc = (int)tag & 0xFFFF;
+        tag = *reinterpret_cast<unsigned long*>(src);
+        int id = static_cast<int>(tag >> 28) & 7;
+        int addr = static_cast<long>(tag) >> 32;
+        int qwc = static_cast<int>(tag) & 0xFFFF;
 
         switch (id) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
-        case 7:
+        case DMA_ID_REFE:
+        case DMA_ID_NEXT:
+        case DMA_ID_REFS:
+        case DMA_ID_CALL:
+        case DMA_ID_END:
             break;
-        case 1: {
-            int size = qwc << 4;
-            src += 0x10;
+        case DMA_ID_CNT: {
+            int size = qwc * 16;
+            src += 16;
             MEM_copy(dst, src, size);
             src += size;
             dst += size;
             count += qwc;
             break;
         }
-        case 3:
+        case DMA_ID_REF:
             if (addr == addrA) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
-                src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programA | 0x14000000) << 32;
+                src += 16;
+                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programA));
                 dst += 8;
             } else if (addr == addrB) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
-                src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programB | 0x14000000) << 32;
+                src += 16;
+                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programB));
                 dst += 8;
             } else if (addr == addrC) {
-                *(unsigned long*)dst = 0x3000000005000001;
+                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(VIF_STMOD(1), VIF_STROW);
                 count++;
-                src += 0x10;
+                src += 16;
                 dst += 8;
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
             }
             break;
-        case 6:
-            MEM_copy(dst, src, (qwc + 1) * 0x10);
-            src += 0x10;
-            dst += 0x10;
-            src += qwc * 0x10;
-            dst += qwc * 0x10;
+        case DMA_ID_RET:
+            MEM_copy(dst, src, (qwc + 1) * 16);
+            src += 16;
+            dst += 16;
+            src += qwc * 16;
+            dst += qwc * 16;
             done = 1;
             break;
         }
     }
 
-    tag = *(unsigned long*)buf;
-    *(unsigned long*)buf = (tag & 0xFFFF0000) | (count & 0xFFFF);
+    tag = *reinterpret_cast<unsigned long*>(buf);
+    *reinterpret_cast<unsigned long*>(buf) = (tag & 0xFFFF0000) | (count & 0xFFFF);
 }
 #endif
 
 INCLUDE_ASM("render/dmautil", PackChainCntBlocks__Fiiii);
 #ifdef SKIP_ASM
-// Rewrites a DMA chain in place as cnt blocks (SSX 3's PackChainCntBlocks): copies the cnt payloads, turns the ref
+// Rewrites a DMA chain in place as cnt blocks: copies the cnt payloads, turns the ref
 // tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
 // (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the tag with its data.
 void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
@@ -339,72 +340,73 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
     char* dst = buf;
     int count = 0;
     // Opens the first block: its header, then the payload, as the ref to addrC does below for the next one.
-    unsigned long* hdr = (unsigned long*)dst;
-    dst += 0x10;
+    unsigned long* hdr = reinterpret_cast<unsigned long*>(dst);
+    dst += 16;
     int done = 0;
     unsigned long tag;
 
     while (done == 0) {
-        tag = *(unsigned long*)src;
-        int id = (int)(tag >> 28) & 7;
-        int addr = (long)tag >> 32;
-        int qwc = (int)tag & 0xFFFF;
+        tag = *reinterpret_cast<unsigned long*>(src);
+        int id = static_cast<int>(tag >> 28) & 7;
+        int addr = static_cast<long>(tag) >> 32;
+        int qwc = static_cast<int>(tag) & 0xFFFF;
 
         switch (id) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
-        case 7:
+        case DMA_ID_REFE:
+        case DMA_ID_NEXT:
+        case DMA_ID_REFS:
+        case DMA_ID_CALL:
+        case DMA_ID_END:
             break;
-        case 1: {
-            int size = qwc << 4;
-            MEM_copy(dst, src + 0x10, size);
-            src += 0x10;
+        case DMA_ID_CNT: {
+            int size = qwc * 16;
+            MEM_copy(dst, src + 16, size);
+            src += 16;
             src += size;
             dst += size;
             count += qwc;
             break;
         }
-        case 3:
+        case DMA_ID_REF:
             if (addr == addrA) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
-                src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programA | 0x14000000) << 32;
+                src += 16;
+                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programA));
                 dst += 8;
             } else if (addr == addrB) {
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
                 count++;
-                src += 0x10;
-                *(unsigned long*)dst = (unsigned long)(programB | 0x14000000) << 32;
+                src += 16;
+                *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(0, VIF_MSCAL(programB));
                 dst += 8;
             } else if (addr == addrC) {
-                hdr[0] = count | 0x10000000;
+                hdr[0] = DMA_CNT(count);
                 hdr[1] = 0;
                 count = 0;
-                *(unsigned long*)dst = ((unsigned long)(int)(buf + addr) << 32) | *(unsigned int*)src;
-                src += 0x10;
+                *reinterpret_cast<unsigned long*>(dst) = (static_cast<unsigned long>(reinterpret_cast<int>(buf + addr)) << 32) |
+                    *reinterpret_cast<unsigned int*>(src);
+                src += 16;
                 dst += 8;
-                *(unsigned long*)dst = 0;
+                *reinterpret_cast<unsigned long*>(dst) = 0;
                 dst += 8;
-                hdr = (unsigned long*)dst;
-                dst += 0x10;
+                hdr = reinterpret_cast<unsigned long*>(dst);
+                dst += 16;
             }
             break;
-        case 6:
+        case DMA_ID_RET:
             if (count > 0) {
-                hdr[0] = count | 0x10000000;
+                hdr[0] = DMA_CNT(count);
                 hdr[1] = 0;
                 count = 0;
             }
-            MEM_copy(dst, src, (qwc + 1) * 0x10);
-            src += 0x10;
-            dst += 0x10;
-            src += qwc * 0x10;
-            dst += qwc * 0x10;
+            MEM_copy(dst, src, (qwc + 1) * 16);
+            src += 16;
+            dst += 16;
+            src += qwc * 16;
+            dst += qwc * 16;
             done = 1;
             break;
         }

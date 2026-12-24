@@ -2241,7 +2241,7 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 #ifdef SKIP_ASM
 cBoarderRender::cBoarderRender()
 {
-    Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
+    Unknown200.Colour = tBoarderRenderVector(0.0f, VisualAngerColour);
     Unknown3E0 = new ("BoardSpray", 0) cBoardSpray;
     Unknown008 = new ("BoaderShadow", 0) cPlayerShadow;
     Unknown3E4 = new ("PlayerIndicator", 0) cPlayerIndicator;
@@ -2402,13 +2402,13 @@ void cBoarderRender::updateStreamers()
     if (cAppMan::TheAppMan->Game->AI->Tick % 3 == 0) {
         if (BoostWarp > 0.0f || SpeedBoostSec > 0.0f) {
             if (SpeedBoostSec > 0.0f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (BoostWarp > 0.66599226f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (BoostWarp > 0.333629936f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayOrange);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayOrange);
             } else {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayYellow);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayYellow);
             }
             getHandPoints(Unknown020.next());
             Unknown020.add();
