@@ -29,6 +29,21 @@ enum tReplayState {
     kReplayEnd = 13,
 };
 
+// Descriptive names: what the replay's controls ask for.
+enum tReplayCommand {
+    kReplayCmd_None = 0, // plays the next tick
+    kReplayCmd_First = 1,
+    kReplayCmd_Last = 2,
+    kReplayCmd_PreviousFrame = 3,
+    kReplayCmd_NextFrame = 4,
+    kReplayCmd_StepTick = 5,
+    kReplayCmd_TogglePause = 6,
+    kReplayCmd_Pause = 7,
+    kReplayCmd_MarkHighlight = 8, // plays on while a highlight is marked
+    kReplayCmd_NextHighlight = 9,
+    kReplayCmd_PreviousHighlight = 10
+};
+
 class cCameraTrack;
 
 // What fillSaveInfo fills in about the replay. Size 0x78.
@@ -367,7 +382,7 @@ public:
     }
     // Descriptive name: The player the replay follows.
     /* 0x24 */ int Player;
-    /* 0x28 */ int Cmd;
+    /* 0x28 */ int Cmd; // a tReplayCommand
     /* 0x2C */ unsigned int RecordTick;
     /* 0x30 */ unsigned int EndRecordTick;
     /* 0x34 */ unsigned int PlaybackTick;

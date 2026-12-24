@@ -473,7 +473,7 @@ void cStartScreenSingle::unknownSlot7()
         } else {
             copyText(text, appText(kOVFormatFailed));
         }
-        drawText(text, 0x22, 0);
+        drawText(text, kPrompt_ContinueNoSave | kPrompt_RetryCircle, 0);
         break;
     case kStart_FormatComplete:
         drawText(getText(kOVFormatComplete), 0, 1);
@@ -487,23 +487,23 @@ void cStartScreenSingle::unknownSlot7()
     case kStart_CardError:
         box->setCentred(true);
         usprintf(text, "%s\\%s", getText(kOVMCError), getText(kOVMCWantToStart));
-        drawText(text, 5, 1);
+        drawText(text, kPrompt_Continue | kPrompt_Retry, 1);
         break;
     case kStart_SettingsCorrupt:
         box->setCentred(true);
         usprintf(text, "%s\\%s", getText(kOVMCGameCorrupt), getText(kOVMCWantToStart));
-        drawText(text, 5, 1);
+        drawText(text, kPrompt_Continue | kPrompt_Retry, 1);
         break;
     case kStart_NoSettingsSpace:
         box->setCentred(true);
         formatText(text, getText(kOVMCNoGameSpace), Unknown14BC);
         usprintf(message, "%s\\%s", text, getText(kOVMCWantToStart));
-        drawText(message, 5, 1);
+        drawText(message, kPrompt_Continue | kPrompt_Retry, 1);
         break;
     case kStart_ReplayCorrupt:
         box->setCentred(true);
         usprintf(text, "%s\\%s", appText(kOVMCReplayCorrupt), getText(kOVMCWantToStart));
-        drawText(text, 5, 1);
+        drawText(text, kPrompt_Continue | kPrompt_Retry, 1);
         break;
     case kStart_NoReplaySpace:
         box->setCentred(true);
@@ -514,7 +514,7 @@ void cStartScreenSingle::unknownSlot7()
             formatText(number, getText(kOVMCThereAreReplays), Unknown14C0);
             usprintf(message, "%s\\%s\\%s", text, number, getText(kOVMCWantToStart));
         }
-        drawText(message, 5, 1);
+        drawText(message, kPrompt_Continue | kPrompt_Retry, 1);
         break;
     case kStart_CheckFreeEntries:
         if (!Unknown3CB4 && !Unknown3CB8) {

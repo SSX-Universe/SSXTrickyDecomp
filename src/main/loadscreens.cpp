@@ -178,44 +178,44 @@ float cStartScreen::getButtonsWidth(int count, int buttons)
     float width = 0.0f;
 
     if (count == 3) {
-        if (buttons & 1) {
+        if (buttons & kPrompt_Continue) {
             width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
         } else {
             width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
         }
         width += Picture.textExtent(appText(kOVRetry), 0, 1.0f);
-        if (buttons & 0x10) {
+        if (buttons & kPrompt_Cancel) {
             width += Picture.textExtent(appText(kOVCancel), 0, 1.0f);
-        } else if (buttons & 8) {
+        } else if (buttons & kPrompt_CancelManage) {
             width += Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
         } else {
             width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
         }
     } else if (count == 2) {
-        if (buttons & 1) {
+        if (buttons & kPrompt_Continue) {
             width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
         } else {
             width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
         }
-        if (buttons & 4) {
+        if (buttons & kPrompt_Retry) {
             width += Picture.textExtent(appText(kOVRetry), 0, 1.0f);
-        } else if (buttons & 0x10) {
+        } else if (buttons & kPrompt_Cancel) {
             width += Picture.textExtent(appText(kOVCancel), 0, 1.0f);
-        } else if (buttons & 8) {
+        } else if (buttons & kPrompt_CancelManage) {
             width += Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
         } else {
             width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
         }
     } else if (count == 1) {
-        if (buttons & 2) {
+        if (buttons & kPrompt_ContinueNoSave) {
             width = Picture.textExtent(appText(kOVContinueNoSave), 0, 1.0f);
-        } else if (buttons & 1) {
+        } else if (buttons & kPrompt_Continue) {
             width = Picture.textExtent(appText(kOVContinue), 0, 1.0f);
-        } else if (buttons & 8) {
+        } else if (buttons & kPrompt_CancelManage) {
             width = Picture.textExtent(appText(kOVCancelManage), 0, 1.0f);
-        } else if (buttons & 0x10) {
+        } else if (buttons & kPrompt_Cancel) {
             width = Picture.textExtent(appText(kOVCancel), 0, 1.0f);
-        } else if (buttons & 4) {
+        } else if (buttons & kPrompt_Retry) {
             width = Picture.textExtent(appText(kOVRetry), 0, 1.0f);
         } else {
             width += Picture.textExtent(appText(kOVFormat), 0, 1.0f);
@@ -233,19 +233,19 @@ float cStartScreen::drawButton(float x, float y, int button, const unsigned shor
     int icon;
 
     switch (button) {
-    case 1:
-    case 2:
+    case kPrompt_Continue:
+    case kPrompt_ContinueNoSave:
         icon = 0x51;
         break;
-    case 0x20:
+    case kPrompt_RetryCircle:
         icon = 0x4F;
         break;
-    case 4:
-    case 8:
-    case 0x10:
+    case kPrompt_Retry:
+    case kPrompt_CancelManage:
+    case kPrompt_Cancel:
         icon = 0x50;
         break;
-    case 0x40:
+    case kPrompt_Format:
         icon = 0x52;
         break;
     }
@@ -266,13 +266,13 @@ void cStartScreen::drawButtons(int buttons, int centred)
     float y = 340.0f;
     float width = 0.0f;
 
-    if (buttons & 3) {
+    if (buttons & (kPrompt_Continue | kPrompt_ContinueNoSave)) {
         count = 1;
     }
-    if (buttons & 0x58) {
+    if (buttons & (kPrompt_CancelManage | kPrompt_Cancel | kPrompt_Format)) {
         count++;
     }
-    if (buttons & 0x24) {
+    if (buttons & (kPrompt_Retry | kPrompt_RetryCircle)) {
         count++;
     }
     if (centred) {
@@ -281,69 +281,69 @@ void cStartScreen::drawButtons(int buttons, int centred)
         x = 160.0f;
     }
     if (count == 3) {
-        if (buttons & 1) {
-            width += drawButton(x, 340.0f, 1, appText(kOVContinue));
+        if (buttons & kPrompt_Continue) {
+            width += drawButton(x, 340.0f, kPrompt_Continue, appText(kOVContinue));
         } else {
-            width += drawButton(x, 340.0f, 2, appText(kOVContinueNoSave));
+            width += drawButton(x, 340.0f, kPrompt_ContinueNoSave, appText(kOVContinueNoSave));
         }
         if (centred) {
             x += width;
         } else {
             y += 30.0f;
         }
-        if (buttons & 4) {
-            width += drawButton(x, y, 4, appText(kOVRetry));
+        if (buttons & kPrompt_Retry) {
+            width += drawButton(x, y, kPrompt_Retry, appText(kOVRetry));
         } else {
-            width += drawButton(x, y, 0x20, appText(kOVRetry));
+            width += drawButton(x, y, kPrompt_RetryCircle, appText(kOVRetry));
         }
         if (centred) {
             x += width;
         } else {
             y += 30.0f;
         }
-        if (buttons & 0x10) {
-            drawButton(x, y, 0x10, appText(kOVCancel));
-        } else if (buttons & 8) {
-            drawButton(x, y, 8, appText(kOVCancelManage));
+        if (buttons & kPrompt_Cancel) {
+            drawButton(x, y, kPrompt_Cancel, appText(kOVCancel));
+        } else if (buttons & kPrompt_CancelManage) {
+            drawButton(x, y, kPrompt_CancelManage, appText(kOVCancelManage));
         } else {
-            drawButton(x, y, 0x40, appText(kOVFormat));
+            drawButton(x, y, kPrompt_Format, appText(kOVFormat));
         }
     } else if (count == 2) {
-        if (buttons & 1) {
-            width += drawButton(x, 340.0f, 1, appText(kOVContinue));
+        if (buttons & kPrompt_Continue) {
+            width += drawButton(x, 340.0f, kPrompt_Continue, appText(kOVContinue));
         } else {
-            width += drawButton(x, 340.0f, 1, appText(kOVContinueNoSave));
+            width += drawButton(x, 340.0f, kPrompt_Continue, appText(kOVContinueNoSave));
         }
         if (centred) {
             x += width;
         } else {
             y += 30.0f;
         }
-        if (buttons & 4) {
-            drawButton(x, y, 4, appText(kOVRetry));
-        } else if (buttons & 0x20) {
-            drawButton(x, y, 0x20, appText(kOVRetry));
-        } else if (buttons & 0x10) {
-            drawButton(x, y, 0x10, appText(kOVCancel));
-        } else if (buttons & 8) {
-            drawButton(x, y, 8, appText(kOVCancelManage));
+        if (buttons & kPrompt_Retry) {
+            drawButton(x, y, kPrompt_Retry, appText(kOVRetry));
+        } else if (buttons & kPrompt_RetryCircle) {
+            drawButton(x, y, kPrompt_RetryCircle, appText(kOVRetry));
+        } else if (buttons & kPrompt_Cancel) {
+            drawButton(x, y, kPrompt_Cancel, appText(kOVCancel));
+        } else if (buttons & kPrompt_CancelManage) {
+            drawButton(x, y, kPrompt_CancelManage, appText(kOVCancelManage));
         } else {
-            drawButton(x, y, 0x40, appText(kOVFormat));
+            drawButton(x, y, kPrompt_Format, appText(kOVFormat));
         }
     } else if (count == 1) {
-        if (buttons & 1) {
-            drawButton(x, 340.0f, 1, appText(kOVContinue));
+        if (buttons & kPrompt_Continue) {
+            drawButton(x, 340.0f, kPrompt_Continue, appText(kOVContinue));
         }
-        if (buttons & 2) {
-            drawButton(x, 340.0f, 2, appText(kOVContinueNoSave));
-        } else if (buttons & 8) {
-            drawButton(x, 340.0f, 8, appText(kOVCancelManage));
-        } else if (buttons & 0x10) {
-            drawButton(x, 340.0f, 0x10, appText(kOVCancel));
-        } else if (buttons & 4) {
-            drawButton(x, 340.0f, 4, appText(kOVRetry));
+        if (buttons & kPrompt_ContinueNoSave) {
+            drawButton(x, 340.0f, kPrompt_ContinueNoSave, appText(kOVContinueNoSave));
+        } else if (buttons & kPrompt_CancelManage) {
+            drawButton(x, 340.0f, kPrompt_CancelManage, appText(kOVCancelManage));
+        } else if (buttons & kPrompt_Cancel) {
+            drawButton(x, 340.0f, kPrompt_Cancel, appText(kOVCancel));
+        } else if (buttons & kPrompt_Retry) {
+            drawButton(x, 340.0f, kPrompt_Retry, appText(kOVRetry));
         } else {
-            drawButton(x, 340.0f, 0x40, appText(kOVFormat));
+            drawButton(x, 340.0f, kPrompt_Format, appText(kOVFormat));
         }
     }
 }

@@ -483,10 +483,10 @@ void cMenuSys::input()
     }
     if (MenuDepth != 0) {
         switch (MenuStack[MenuDepth - 1]->input()) {
-        case 1:
+        case MIR_PopMenu:
             popMenu();
             break;
-        case 2:
+        case MIR_ExitMenu:
             while (MenuDepth != 0) {
                 popMenu();
             }

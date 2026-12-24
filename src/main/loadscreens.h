@@ -7,6 +7,17 @@
 
 class cMemCard;
 
+// Descriptive names: the prompts under a text of the start screen, after their texts. They are combined as bits.
+enum tStartPrompt {
+    kPrompt_Continue = 1,
+    kPrompt_ContinueNoSave = 2,
+    kPrompt_Retry = 4, // triangle or select
+    kPrompt_CancelManage = 8,
+    kPrompt_Cancel = 0x10,
+    kPrompt_RetryCircle = 0x20, // circle
+    kPrompt_Format = 0x40
+};
+
 // cStartScreenSingle allocates 0x3CC8 bytes. Its base destructor destroys the text and picture.
 class cStartScreen : public cGameModule {
 public:
