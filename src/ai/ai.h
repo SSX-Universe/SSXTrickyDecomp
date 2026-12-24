@@ -1,9 +1,6 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
-// The inline constructors have out-of-line copies in ai/ai.
-#pragma interface
-
 #include "math/vector.h"
 #include "ai/animbank.h"
 #include "path/pathsys.h"
@@ -292,8 +289,6 @@ public:
 };
 // Descriptive name: One record per venue, indexed by tVenue.
 extern tAIUnknownRecord gVenueRecords[];
-// Descriptive name: keeps how each rider feels about the player at the end of a race.
-void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
 // marker 0xDEADBEF1 when written).

@@ -1,5 +1,4 @@
-// Descriptive file name. The handlers aren't in ai/ai.h because that's an interface header (#pragma interface): the unit
-// that implements it emits the vtable of every class in it, and retail has none for cAIStateHandler itself.
+// Descriptive file name.
 #ifndef AI_AISTATEHANDLER_H
 #define AI_AISTATEHANDLER_H
 
@@ -27,14 +26,14 @@ public:
     /* 0x4 */ int State; // the step of the sequence
 };
 
-class cStartRaceHandler : public cAIStateHandler {
+class cCountdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 };
 
-class cCountdownHandler : public cAIStateHandler {
+class cStartRaceHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai);
@@ -130,9 +129,9 @@ public:
 };
 class cSelectLessonHandler : public cAIStateHandler {
 public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
+    virtual void OnGainState(cAI& ai) {}
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai) {}
 };
 class cEndLessonHandler : public cAIStateHandler {
 public:
@@ -141,8 +140,8 @@ public:
 };
 class cReplayEndRaceHandler : public cAIStateHandler {
 public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
+    virtual void OnGainState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai) {}
 };
 
 #endif /* AI_AISTATEHANDLER_H */

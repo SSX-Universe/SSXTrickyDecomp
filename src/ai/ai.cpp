@@ -1,6 +1,5 @@
 #ifdef SKIP_ASM
-#pragma implementation "ai.h"
-#pragma implementation "aimanager.h"
+#include "gamedelete.h"
 #endif
 #include "common.h"
 #include "ai/ai.h"
@@ -197,7 +196,6 @@ void cAI::shutdown()
 }
 #endif
 
-
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 #ifdef SKIP_ASM
 void func_0023D4C8(unsigned int seed);
@@ -289,7 +287,6 @@ void cAI::restart()
 }
 #endif
 
-
 INCLUDE_ASM("ai/ai", func_00111560__3cAI);
 #ifdef SKIP_ASM
 void cAI::func_00111560()
@@ -321,7 +318,6 @@ void cAI::func_00111560()
     func_00111108(1, 1);
 }
 #endif
-
 
 INCLUDE_ASM("ai/ai", startRace__3cAI);
 #ifdef SKIP_ASM
@@ -1600,7 +1596,7 @@ cPlayer* cAI::getPlayerByPad(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", _GLOBAL_$I$_$_6cPreAI);
+INCLUDE_ASM("ai/ai", _GLOBAL_$I$init__3cAI);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -1660,11 +1656,6 @@ INCLUDE_ASM("ai/ai", __3cAIi);
 INCLUDE_ASM("ai/ai", __tf3cAI);
 
 INCLUDE_ASM("ai/ai", _$_3cAI);
-#ifdef SKIP_ASM
-cAI::~cAI()
-{
-}
-#endif
 
 INCLUDE_RODATA("ai/ai", D_00364930);
 
@@ -1687,30 +1678,8 @@ INCLUDE_ASM("ai/ai", OnLoseState__15cAIStateHandlerR3cAI);
 INCLUDE_ASM("ai/ai", __tf15cAIStateHandler);
 
 INCLUDE_ASM("ai/ai", keepRiderRelations__15tAIUnknownTable);
-#ifdef SKIP_ASM
-void tAIUnknownTable::keepRiderRelations()
-{
-    keepRelations(&Unknown320C, Roster.Count, Roster.Entries);
-}
-#endif
 
 INCLUDE_ASM("ai/ai", __builtin_delete);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it came from there, otherwise to REAL.
-void operator delete(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("ai/ai", _vt$21cReplayEndRaceHandler);
 
@@ -1718,32 +1687,16 @@ INCLUDE_RODATA("ai/ai", _vt$20cSelectLessonHandler);
 
 INCLUDE_ASM("ai/ai", __tf8cAIState);
 
-void cReplayEndRaceHandler::OnUpdate(cAI& ai)
-{
-}
+INCLUDE_ASM("ai/ai", OnUpdate__21cReplayEndRaceHandlerR3cAI);
 
 INCLUDE_ASM("ai/ai", OnGainState__21cReplayEndRaceHandlerR3cAI);
-#ifdef SKIP_ASM
-void cReplayEndRaceHandler::OnGainState(cAI& ai)
-{
-}
-#endif
 
 INCLUDE_ASM("ai/ai", func_00115048);
 
-void cSelectLessonHandler::OnUpdate(cAI& ai)
-{
-}
+INCLUDE_ASM("ai/ai", OnUpdate__20cSelectLessonHandlerR3cAI);
 
-void cSelectLessonHandler::OnLoseState(cAI& ai)
-{
-}
+INCLUDE_ASM("ai/ai", OnLoseState__20cSelectLessonHandlerR3cAI);
 
 INCLUDE_ASM("ai/ai", OnGainState__20cSelectLessonHandlerR3cAI);
-#ifdef SKIP_ASM
-void cSelectLessonHandler::OnGainState(cAI& ai)
-{
-}
-#endif
 
 INCLUDE_ASM("ai/ai", __tf20cSelectLessonHandler);
