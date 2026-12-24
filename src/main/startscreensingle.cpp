@@ -158,7 +158,7 @@ void cStartScreenSingle::unknownSlot5()
             if (Options.Settings.Unknown169C) {
                 int checksum = Options.Checksum;
                 Options.Checksum = 0;
-                if (func_002CE04C(&Options, sizeof(Options)) != checksum) {
+                if (MEM_checksum(&Options, sizeof(Options)) != checksum) {
                     setState(kStart_SettingsCorrupt);
                     break;
                 }

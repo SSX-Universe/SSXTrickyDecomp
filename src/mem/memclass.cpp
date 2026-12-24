@@ -5,12 +5,11 @@
 #include "memvars.h"
 #include "realthread.h"
 #include "stdio.h"
-
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD250);
+INCLUDE_ASM("mem/memclass", MEMCLASS_init);
 #ifdef SKIP_ASM
-void func_002CD250(void)
+void MEMCLASS_init(void)
 {
     MEM_fill(memclass, 0, sizeof(memclass));
 }
@@ -26,32 +25,32 @@ int MEMCLASS_create(int classID, const char* name, void* memory, int size, int m
     char buf[256];
     int flags = classID;
     if (endmarks) {
-        flags |= 0x200;
+        flags |= MEMF_ENDMARK;
     }
     if (names) {
-        flags |= 0x100;
+        flags |= MEMF_NAME;
     }
     MEMBLOCK* bottom = static_cast<MEMBLOCK*>(memory);
     MEMCLASS* mem = reinterpret_cast<MEMCLASS*>(bottom + 1);
+    // The free block's data starts at a multiple of alignment.
+    char* start = reinterpret_cast<char*>(bottom) + (infosize + sizeof(MEMBLOCK) + sizeof(MEMCLASS));
     MEMBLOCK* block = reinterpret_cast<MEMBLOCK*>(
-        ((reinterpret_cast<int>(reinterpret_cast<char*>(bottom) + (infosize + 0x54)) + 0x30 + (alignment - 1)) &
-         -alignment) -
-        0x10);
-    MEMBLOCK* top = reinterpret_cast<MEMBLOCK*>(reinterpret_cast<char*>(bottom) + size - (infosize + 0x30));
+        ((reinterpret_cast<int>(start) + 48 + (alignment - 1)) & -alignment) - MEMBLOCKSIZE);
+    MEMBLOCK* top = reinterpret_cast<MEMBLOCK*>(reinterpret_cast<char*>(bottom) + size - (infosize + 48));
     sprintf(buf, "%s LOW", name);
-    MEM_initblock(bottom, buf, sizeof(MEMCLASS), infosize, flags | 0x8000, 0, block);
+    MEM_initblock(bottom, buf, sizeof(MEMCLASS), infosize, flags | MEMTYPE_SENTINEL, 0, block);
     MEM_initblock(block, 0, reinterpret_cast<char*>(top) - reinterpret_cast<char*>(block) - sizeof(MEMBLOCK), infosize,
                   flags, bottom, top);
     sprintf(buf, "%s HIGH", name);
-    MEM_initblock(top, buf, 0, infosize, flags | 0x8010, block, 0);
-    memclass[classID & 0xF] = mem;
+    MEM_initblock(top, buf, 0, infosize, flags | MEMTYPE_SENTINEL | MEMF_FROMTOP, block, 0);
+    memclass[classID & MEMF_CLASS] = mem;
     MEM_fill(mem, 0, sizeof(MEMCLASS));
     libc__strcpy_newlib_(mem->name, name);
     mem->bottomblock = bottom;
     mem->topblock = top;
-    mem->bottomblock->signature = 0x4253;
-    mem->topblock->signature = 0x4253;
-    mem->freehead.signature = 0x4253;
+    mem->bottomblock->signature = MEMSIG_SENTINEL;
+    mem->topblock->signature = MEMSIG_SENTINEL;
+    mem->freehead.signature = MEMSIG_SENTINEL;
     mem->freehead.nextfree = &mem->freehead;
     mem->freehead.prevfree = &mem->freehead;
     mem->freehead.size = 0x7FFFFFFF;
@@ -76,7 +75,7 @@ int MEMCLASS_remove(int classID)
 {
     MEMCLASS* mem;
     int result = 0;
-    classID &= 0xF;
+    classID &= MEMF_CLASS;
     mem = memclass[classID];
     if (mem) {
         if (mem->mutex) {
@@ -95,9 +94,9 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_purge);
 // Frees every block of a class but its end blocks.
 void MEMCLASS_purge(int classID)
 {
-    MEMBLOCK* block = memclass[classID & 0xF]->bottomblock;
+    MEMBLOCK* block = memclass[classID & MEMF_CLASS]->bottomblock;
     while (block) {
-        if (!(block->type & 0x8000)) {
+        if (!(block->type & MEMTYPE_SENTINEL)) {
             REAL__MEM_free(block + 1);
         }
         block = block->next;
@@ -111,28 +110,28 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_getfree);
 int MEMCLASS_getfree(void)
 {
     int i;
-    for (i = 3; i < 16 && memclass[i] != 0; i++) {
+    for (i = 3; i < NUMMEMCLASSES && memclass[i] != 0; i++) {
     }
     return i;
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD620);
+INCLUDE_ASM("mem/memclass", MEM_largestunused);
 #ifdef SKIP_ASM
-// The size of the default class's largest free block with its header, or 0. The list's head (signature 0x4253) has
-// the largest size of all, so it ends the walk.
-int func_002CD620(void)
+// The size of the default class's largest free block with its header, or 0. The list's head has the largest
+// size of all, so it ends the walk.
+int MEM_largestunused(void)
 {
-    FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[mb_default & MEMF_CLASS]->freehead.nextfree;
     FREEBLOCK* found = 0;
     int largest = 0;
     for (;;) {
-        if (block->size - 16 > largest) {
-            if (block->signature == 0x4253) {
+        if (block->size - MEMBLOCKSIZE > largest) {
+            if (block->signature == MEMSIG_SENTINEL) {
                 break;
             }
             found = block;
-            largest = found->size - 16;
+            largest = found->size - MEMBLOCKSIZE;
         }
         block = block->nextfree;
     }
@@ -140,28 +139,28 @@ int func_002CD620(void)
     if (found) {
         size = found->size;
     }
-    // Empty as in SSX 3's copy of this function: retail has a nop before the return.
+    // Matches only with this: a macro that is empty in this build, as in SSX 3.
     do {
     } while (0);
     return size;
 }
 #endif
 
-INCLUDE_ASM("mem/memclass", func_002CD6B0);
+INCLUDE_ASM("mem/memclass", MEMCLASS_largestunused);
 #ifdef SKIP_ASM
-// func_002CD620 for the class of classID.
-int func_002CD6B0(int classID)
+// The same for a class.
+int MEMCLASS_largestunused(int classID)
 {
-    FREEBLOCK* block = memclass[classID & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[classID & MEMF_CLASS]->freehead.nextfree;
     FREEBLOCK* found = 0;
     int largest = 0;
     for (;;) {
-        if (block->size - 16 > largest) {
-            if (block->signature == 0x4253) {
+        if (block->size - MEMBLOCKSIZE > largest) {
+            if (block->signature == MEMSIG_SENTINEL) {
                 break;
             }
             found = block;
-            largest = found->size - 16;
+            largest = found->size - MEMBLOCKSIZE;
         }
         block = block->nextfree;
     }
@@ -169,7 +168,7 @@ int func_002CD6B0(int classID)
     if (found) {
         size = found->size;
     }
-    // Empty as in SSX 3's copy of this function: retail has a nop before the return.
+    // Matches only with this: a macro that is empty in this build, as in SSX 3.
     do {
     } while (0);
     return size;
@@ -181,13 +180,13 @@ INCLUDE_ASM("mem/memclass", MEM_totalunused);
 // The total free memory of the default class.
 int MEM_totalunused(void)
 {
-    FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[mb_default & MEMF_CLASS]->freehead.nextfree;
     int total;
-    for (total = 0; block->signature != 0x4253; block = block->nextfree) {
-        // Empty as in SSX 3's copy of this function: retail has a nop in the loop.
+    for (total = 0; block->signature != MEMSIG_SENTINEL; block = block->nextfree) {
+        // Matches only with this: a macro that is empty in this build, as in SSX 3.
         do {
         } while (0);
-        total += block->size - 16;
+        total += block->size - MEMBLOCKSIZE;
     }
     return total;
 }
@@ -204,4 +203,4 @@ int func_002CD790(void)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "memclass.h"
 
-MEMCLASS* memclass[16] = { 0 };
+MEMCLASS* memclass[NUMMEMCLASSES] = { 0 };

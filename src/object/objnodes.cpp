@@ -80,7 +80,7 @@ void func_001C72E8(cGame* game)
             farZ = game->CourseConf->Unknown60;
         }
     }
-    graphics->SetTextureClamp(0, 0);
+    graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     if (game->NumViews >= 2) {
         graphics->ModelSort = MODELSORT_NONE;
     } else {
@@ -93,7 +93,7 @@ void func_001C72E8(cGame* game)
         graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
                                          (game->Views + game->CurrentView)->View.Unknown54, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
-        graphics->SetBlendMode(0);
+        graphics->SetBlendMode(GM_BLEND_OPAQUE);
         int layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(3);
         renderBuckets(game);
@@ -208,13 +208,13 @@ void cSkyBoxObjNode::render()
     setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0);
-    graphics->SetTextureClamp(1, 0);
+    graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
-    graphics->SetPixelTest(2, 0, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
     graphics->RenderModel(Data, Data->UnknownC, transform, &lights.Matrix0, 0, 0);
-    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
-    graphics->SetTextureClamp(0, 0);
+    graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     graphics->SetDrawLayer(previous);
 }
 #endif

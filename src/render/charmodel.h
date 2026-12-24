@@ -6,12 +6,11 @@
 #include "render/mdfblendedmatrix.h"
 #include "animation/boardermodel.h"
 
-// A rider's model as the graphics manager draws it. The tMdf types are SSX 3's (its archive's layouts are a little
-// different); the others and the members without an SSX 3 name are descriptive.
+// A rider's model as the graphics manager draws it. Names that don't start with tMdf, cMdf or m are descriptive.
 
 struct tCharModel;
 
-// The start of a rider's model file (SSX 3's names and layout, from the PSP build).
+// The start of a rider's model file.
 struct tMdfArchive {
     /* 0x0 */ int mCookie;
     /* 0x4 */ short mNumModels;
@@ -19,20 +18,19 @@ struct tMdfArchive {
     /* 0x8 */ int mBodyOffset;
 };
 
-// A loaded model file (SSX 3's names; there the class also keeps the file at 0x0).
+// A loaded model file.
 class cMdfArchive {
 public:
     void linkArchive(const tMdfArchive* archive);
     // Descriptive name: Finds the model by name in the archive and adds it to a character model.
-    void addModelPart(const char* name, tCharModel* model); // adds the part with this name to the model
+    void addModelPart(const char* name, tCharModel* model);
 
     /* 0x0 */ const tMdfArchive* ArchiveHeader;
     /* 0x4 */ const tMdfModelHeader* ModelHeaders;
     /* 0x8 */ const char* Data;
 };
 
-// Size 0x5900: the code at 0x00207238 steps through cBoarderModel::Models with it. Only what decompiled code uses is
-// declared.
+// One of the versions of a rider's model, for a distance.
 struct tCharModel {
     tCharModel() : NumParts(0), Parts(0), Unknown4C(0), NumBlendedMatrices(0), Unknown4C60(1) {}
     ~tCharModel();
@@ -41,7 +39,7 @@ struct tCharModel {
     // Descriptive name: Gives equal blended matrices of the parts one shared index.
     void mergeBlendedMatrices();
     // Descriptive name: Allocates the parts of the character model.
-    void allocParts(int numParts); // makes the parts, which are empty
+    void allocParts(int numParts);
     // Descriptive name: Sets the scale of every part.
     void setScale(float scale);
     // Descriptive name: Adds the texture names of every part to the texture list.
@@ -73,6 +71,6 @@ struct tCharModel {
 };
 
 // Descriptive name: The bones' matrices of the model being drawn (50).
-extern t4Matrix gBoneMatrices[50]; // the bones' matrices of the model that is drawn
+extern t4Matrix gBoneMatrices[50];
 
 #endif /* RENDER_CHARMODEL_H */

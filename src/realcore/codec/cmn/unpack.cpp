@@ -11,8 +11,8 @@ int (*gCustomDecoder)(const void* data, void* dest) = 0;
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpack);
 #ifdef SKIP_ASM
-// Unpacks packed data into dest and returns the unpacked size, or 0 for a type it doesn't know. The first byte picks
-// the decoder.
+// Unpacks packed data into dest and returns the unpacked size, or 0 for a type it doesn't know. The first byte picks the
+// decoder; its bit 0x80 means a size of 4 bytes, not 3.
 int REAL__unpack(const void* data, void* dest)
 {
     const unsigned char* header = static_cast<const unsigned char*>(data);
@@ -29,7 +29,7 @@ int REAL__unpack(const void* data, void* dest)
         case 0x98:
         case 0x9A:
         case 0x9C:
-            size = func_002C2D18(data, dest, 1);
+            size = S3_decompress(data, dest, 1);
             break;
         case 0x1E:
         case 0x9E:
@@ -47,7 +47,7 @@ int REAL__unpack(const void* data, void* dest)
             break;
         case 0x46:
         case 0xC6:
-            size = func_002C3540(data, dest, 1);
+            size = BTREE_decompress(data, dest, 1);
             break;
         }
     }

@@ -4,8 +4,8 @@
 // return of its own after an inline block, so it is defined here as top-level assembly.
 INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_pointer__FPvi);
 #ifdef SKIP_ASM
-// Returns the shape a directory entry of a shape file points to, or 0 when index is not below the entry count. Its
-// declaration is in shape.h. SSX 3's version (src/shape/cmn/shpsubs.cpp) is the same code.
+// Returns the shape a directory entry of a shape file points to, or 0 when index is not below the entry count.
+// The declaration is in shape.h.
 __asm__(".text\n"
         ".align 2\n"
         ".globl SHAPE_pointer__FPvi\n"
@@ -34,7 +34,7 @@ __asm__(".text\n"
 INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_name);
 #ifdef SKIP_ASM
 // Copies the 4-character name of an image into name (4 zero bytes when index is not below the entry count) and returns
-// name. SSX 3's version is the same code.
+// name.
 __asm__(".text\n"
         ".align 2\n"
         ".globl SHAPE_name\n"

@@ -7,7 +7,7 @@
 
 INCLUDE_ASM("shape/cmn/unpackf", s3DecodeRow);
 #ifdef SKIP_ASM
-// Turns a 565 colour into 1555 (red and blue swapped, top bit set); 0 stays 0. SSX 3's unpackf.cpp has it too.
+// Turns a 565 colour into 1555 (red and blue swapped, top bit set); 0 stays 0. Descriptive name.
 static inline unsigned short convertColour(unsigned short c)
 {
     if (c != 0) {
@@ -17,6 +17,8 @@ static inline unsigned short convertColour(unsigned short c)
     return c;
 }
 
+// Decodes 4x4 pixels: two 565 colours, two mixed from them (or one and nothing), then 2 bits a pixel that pick one of the
+// four. 0 means no pixel, so a black that isn't is made nearly black.
 void s3DecodeRow(unsigned short* dst, int stride, const unsigned char* src)
 {
     unsigned short palette[4];
@@ -31,8 +33,10 @@ void s3DecodeRow(unsigned short* dst, int stride, const unsigned char* src)
         int g1 = c1 & 0x7E0;
         int b0 = c0 & 0x1F;
         int b1 = c1 & 0x1F;
-        palette[2] = (((r0 * 5 + r1 * 3) >> 3) & 0xF800) | (((g0 * 5 + g1 * 3) >> 3) & 0x7E0) | (((b0 * 5 + b1 * 3) >> 3) & 0x1F);
-        palette[3] = (((r0 * 3 + r1 * 5) >> 3) & 0xF800) | (((g0 * 3 + g1 * 5) >> 3) & 0x7E0) | (((b0 * 3 + b1 * 5) >> 3) & 0x1F);
+        palette[2] = (((r0 * 5 + r1 * 3) >> 3) & 0xF800) | (((g0 * 5 + g1 * 3) >> 3) & 0x7E0) |
+                     (((b0 * 5 + b1 * 3) >> 3) & 0x1F);
+        palette[3] = (((r0 * 3 + r1 * 5) >> 3) & 0xF800) | (((g0 * 3 + g1 * 5) >> 3) & 0x7E0) |
+                     (((b0 * 3 + b1 * 5) >> 3) & 0x1F);
     } else {
         palette[2] = ((((c0 & 0xF800u) + (c1 & 0xF800u)) >> 1) & 0xF800) | ((((c0 & 0x7E0u) + (c1 & 0x7E0u)) >> 1) & 0x7E0) |
                      (((c0 & 0x1Fu) + (c1 & 0x1Fu)) >> 1);
@@ -75,17 +79,17 @@ void s3DecodeRow(unsigned short* dst, int stride, const unsigned char* src)
 }
 #endif
 
-INCLUDE_ASM("shape/cmn/unpackf", func_002C2B80);
+INCLUDE_ASM("shape/cmn/unpackf", S3_unpacksize);
 #ifdef SKIP_ASM
-int func_002C2B80(const unsigned char* src)
+int S3_unpacksize(const unsigned char* src)
 {
     return getm(src + 2, 3);
 }
 #endif
 
-INCLUDE_ASM("shape/cmn/unpackf", func_002C2BB8);
+INCLUDE_ASM("shape/cmn/unpackf", S3_format);
 #ifdef SKIP_ASM
-int func_002C2BB8(const unsigned char* src)
+int S3_format(const unsigned char* src)
 {
     return getm(src, 2) == 0x1AFB ? 100 : 0;
 }
@@ -93,7 +97,8 @@ int func_002C2BB8(const unsigned char* src)
 
 INCLUDE_ASM("shape/cmn/unpackf", ShapeUnpack);
 #ifdef SKIP_ASM
-// Formats 3 and 5 have 8 bytes of alpha before each colour block; it is skipped.
+// Decodes DXT blocks (format 1, 3 or 5) until size bytes are written. Formats 3 and 5 have 8 bytes of alpha before each
+// colour block; it is skipped.
 void ShapeUnpack(const unsigned char* src, unsigned short* dst, int width, int size, int format)
 {
     if (format == 3 || format == 5) {
@@ -118,16 +123,17 @@ void ShapeUnpack(const unsigned char* src, unsigned short* dst, int width, int s
 }
 #endif
 
-INCLUDE_ASM("shape/cmn/unpackf", func_002C2D18);
+INCLUDE_ASM("shape/cmn/unpackf", S3_decompress);
 #ifdef SKIP_ASM
-// Unpacks a DXT shape (nothing is written when unpack is 0). Returns its unpacked size.
-int func_002C2D18(const void* data, void* dest, int unpack)
+// Unpacks DXT data with a pack header: its type, the size in 3 bytes, a byte and the width. Writes nothing when unpack is
+// 0. Returns the unpacked size.
+int S3_decompress(const void* data, void* dest, int unpack)
 {
     const unsigned char* src = static_cast<const unsigned char*>(data);
     int size = getm(src + 2, 3);
     int width = getm(src + 6, 2);
     if (unpack) {
-        int format = func_002C2BB8(src);
+        int format = S3_format(src);
         ShapeUnpack(src + 8, static_cast<unsigned short*>(dest), width, size, format);
     }
     return size;

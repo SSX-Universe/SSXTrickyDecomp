@@ -886,7 +886,7 @@ void cFE3D::Init()
         func_0026CF28(Inputs[i], 0);
     }
     markLoadStep("cFE3DInput[]");
-    gAnimBankMan.loadMode(0, 1, 0, 0);
+    gAnimBankMan.loadMode(kAnimBanks_FrontEnd, 1, 0, 0);
     markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
@@ -915,7 +915,7 @@ void cFE3D::Init()
     markLoadStep("FE World");
     cAppMan::TheAppMan->LoadStep = 5;
     new ("FogMan", 0) cFogObjMan(4);
-    cAppMan::TheAppMan->Pictures->func_001F1580();
+    cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     markLoadStep("Init FE Shapes");
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
     markLoadStep("Load FE ShapeFile");

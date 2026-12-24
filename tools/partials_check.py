@@ -18,6 +18,12 @@ blocks don't matter. At a loop, only what was equal in both versions every time 
                                                --all: matching ones too; --on: goes on where a condition differs
     tools/partials_check.py --selftest[=7]     changes single instructions of matching functions and checks that each is found;
                                                another number chooses others
+    tools/partials_check.py --list [unit]      compares the run with doc/partials_behaviour.md and prints only what changed: partials
+                                               that are new, gone or match now, another percentage, another place or kind of
+                                               difference than the list says. Exits with 1 if a function differs in a way that
+                                               isn't in the list
+    tools/partials_check.py --list=write       the same, and then takes the percentages and places over into the list. The rows and
+                                               their remarks stay hand work: read the new places first
 Run after `./configure.py -c --objects && ninja`.
 
 SAME is a proof, but for what it takes for granted, printed with it when it was needed:
@@ -1490,7 +1496,7 @@ def compare(unit, obj, name, retail):
             best = problems, [level] if level != "strict" and checker.used_types else [], slots, checker
         if not problems:
             break
-    if len(sys.argv) > 2 and best[3].assumed:
+    if len(sys.argv) > 2 and best[3].assumed and not any(a.startswith("--list") for a in sys.argv):
         print("    taken to be different places:")
         for pair in sorted({" | ".join(sorted(show(int(q), 3) for q in pair)) for pair in best[3].assumed}):
             print("      " + pair[:200])
@@ -1622,6 +1628,79 @@ def selftest(chosen, retail):
     print("%d wrong instructions in %d functions, %d not noticed" % (tried, used, missed))
 
 
+def stops(problems):
+    """What the list keeps of a function's differences: {retail's address: [kind]}. Our offsets move with every change, these don't"""
+    found = {}
+    for q in problems:
+        place, kind = (0, q) if isinstance(q, str) else (q[0], q[2])
+        kind = re.sub(r"[:,(\[].*", "", kind, flags=re.S).strip()
+        found.setdefault(place, set()).add(re.sub(r"^perhaps argument (\w+)$", r"\1?", kind))
+    return {a: sorted(k) for a, k in sorted(found.items())}
+
+
+def stops_text(found):
+    return "; ".join("%08X %s" % (a, ", ".join(k)) for a, k in found.items())
+
+
+class List:
+    """doc/partials_behaviour.md"""
+    ROW = re.compile(r"\| (\S+) \| `([^`]+)` \| 0x([0-9A-F]{8}) \| ([\d.]+)% \|")
+    STOP = re.compile(r"- `([^`]+)`: (.*)")
+
+    def __init__(self):
+        self.lines = open(LIST).read().split("\n")
+        self.rows, self.places = {}, {}
+        for line in self.lines:
+            m, n = self.ROW.match(line), self.STOP.match(line)
+            if m:
+                self.rows[m.group(1), m.group(2)] = m.group(4)
+            elif n:
+                self.places[n.group(1)] = n.group(2)
+        self.now, self.unread = {}, 0
+
+    def compare(self, unit, name, percent, problems):
+        """Prints what is another way than in the list"""
+        now, title = stops_text(stops(problems)), "%s %s: " % (unit, name)
+        self.now[unit, name] = "%.2f" % percent, now
+        before = self.places.get(name, "")
+        if (unit, name) not in self.rows:
+            print("NEW     " + title + "%.2f%%, %s" % (percent, now or "the same"))
+            self.unread += bool(now)
+        elif before != now:
+            old, new = (dict((w[:8], w[9:]) for w in t.split("; ") if w) for t in (before, now))
+            more = ["now %s %s" % (a, k) for a, k in new.items() if old.get(a) != k]
+            less = ["no longer %s %s" % (a, k) for a, k in old.items() if a not in new]
+            print(("READ    " if more else "FEWER   ") + title + "; ".join(more + less))
+            self.unread += bool(more)
+        listed = self.rows.get((unit, name))
+        if listed and listed != "%.2f" % percent:
+            print("PERCENT " + title + "%s%% -> %.2f%%" % (listed, percent))
+
+    def finish(self, units):
+        for unit, name in self.rows:
+            if unit in units and (unit, name) not in self.now:
+                print("GONE    %s %s: matches now, or has another name or unit" % (unit, name))
+        print("%d in the list, %d compared, %d to read" % (len(self.rows), len(self.now), self.unread))
+
+    def write(self):
+        places = {**self.places, **{name: text for (_, name), (_, text) in self.now.items()}}
+        out = []
+        for line in self.lines:
+            m = self.ROW.match(line)
+            if m and m.groups()[:2] in self.now:
+                line = line.replace("| %s%% |" % m.group(4), "| %s%% |" % self.now[m.groups()[:2]][0], 1)
+            if not self.STOP.match(line):
+                out.append(line)
+            if line == PLACES:
+                out += ["- `%s`: %s" % (name, places[name]) for _, name in {**self.rows, **self.now} if places.get(name)]
+        with open(LIST, "w") as f:
+            f.write("\n".join(out))
+
+
+LIST = "doc/partials_behaviour.md"
+PLACES = "<!-- written by tools/partials_check.py --list=write -->"
+
+
 def main():
     os.chdir(ROOT)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -1633,6 +1712,7 @@ def main():
     if any(a.startswith("--selftest") for a in sys.argv):
         return selftest(chosen, retail)
     total = same = 0
+    known = List() if any(a.startswith("--list") for a in sys.argv) else None
     for unit, name, matched, percent in partials(chosen):
         if matched and "--all" not in sys.argv and len(args) < 2 or len(args) > 1 and name != args[1]:
             continue
@@ -1644,14 +1724,23 @@ def main():
                 raise
             problems, notes = ["%s: %s" % (type(e).__name__, e)], []
         same += not problems
+        if known:
+            known.compare(unit["name"], name, percent, problems)
+            sys.stdout.flush()
+            continue
         print("%-6s %6.2f%%  %s %s%s" % ("SAME" if not problems else "DIFFER", percent, unit["name"], name, "  [%s]" % "; ".join(notes) if notes else ""))
         for q in problems[:limit]:
             print("    " + (q if isinstance(q, str) else "%08X / +%X: %s" % (q[0], q[1] - 0x01000000, q[2]))[:900 if len(args) < 2 else 20000])
         if len(problems) > limit:
             print("    and %d more" % (len(problems) - limit))
         sys.stdout.flush()
+    if known:
+        known.finish({u["name"] for u in chosen})
+        if "--list=write" in sys.argv:
+            known.write()
+        return known.unread > 0
     print("%d function(s), %d the same" % (total, same))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

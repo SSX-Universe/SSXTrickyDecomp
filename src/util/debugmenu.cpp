@@ -29,44 +29,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-// Descriptive names: the items of each menu, as onChange and onCommand get them.
-enum {
-    kRenderItem_SnowFall = 0,
-    kRenderItem_SplitScreen = 1,
-    kRenderItem_Brightness = 2,
-    kRenderItem_DisplayFormat = 3,
-};
-enum {
-    kBezierItem_WireMode = 0,
-    kBezierItem_LightMaps = 1,
-    kBezierItem_Shadows = 2,
-    kBezierItem_NearLOD = 3,
-    kBezierItem_FarLOD = 4,
-};
-enum {
-    kGameItem_AIPaused = 0,
-    kGameItem_EndRank = 1,
-    kGameItem_EndGame = 2,
-};
-enum {
-    kSoundItem_MusicVolume = 0,
-    kSoundItem_SFXVolume = 1,
-    kSoundItem_PAVolume = 2,
-    kSoundItem_SpeechVolume = 4,
-    kSoundItem_DSPVolume = 5,
-    kSoundItem_BassVolume = 6,
-    kSoundItem_MasterVolume = 7,
-    kSoundItem_StereoMode = 8,
-    kSoundItem_Preset = 9,
-    kSoundItem_Language = 10,
-    kSoundItem_Song = 11,
-};
-enum {
-    kDebugItem_Exit = 0,
-    kDebugItem_Restart = 1,
-    kDebugItem_Replay = 2,
-};
-
 // Descriptive name: the caption of the debug menu's second line.
 extern char gDebugMenuCaption[];
 
@@ -204,7 +166,8 @@ INCLUDE_RODATA("util/debugmenu", D_00388D48);
 INCLUDE_ASM("util/debugmenu", __18cBezierOptionsMenu);
 #ifdef SKIP_ASM
 cBezierOptionsMenu::cBezierOptionsMenu()
-    : Title("Bezier Options"), Space(10), WireModeItem(kBezierItem_WireMode, &WireMode, "Wire Frame", "On", "Off"),
+    : Title("Bezier Options"), Space(10),
+      WireModeItem(kBezierItem_WireMode, &WireMode, "Wire Frame", "On", "Off"),
       LightMapsItem(kBezierItem_LightMaps, &LightMaps, "Light Maps", "On", "Off"),
       ShadowsItem(kBezierItem_Shadows, &Shadows, "Shadows", "On", "Off"),
       NearLODItem(kBezierItem_NearLOD, &NearLOD, 1000.0f, 3000.0f, "Near LOD"),
@@ -254,8 +217,10 @@ INCLUDE_RODATA("util/debugmenu", D_00388DB8);
 INCLUDE_ASM("util/debugmenu", __16cGameOptionsMenu);
 #ifdef SKIP_ASM
 cGameOptionsMenu::cGameOptionsMenu()
-    : Title("Game Options"), Space(10), AIPausedItem(kGameItem_AIPaused, &AIPaused, "AI Paused:", "On", "Off"),
-      EndRankItem(kGameItem_EndRank, &EndRank, 1, 6, "End Race: User Rank"), EndGameItem(kGameItem_EndGame, "Force End Game", 0)
+    : Title("Game Options"), Space(10),
+      AIPausedItem(kGameItem_AIPaused, &AIPaused, "AI Paused:", "On", "Off"),
+      EndRankItem(kGameItem_EndRank, &EndRank, 1, 6, "End Race: User Rank"),
+      EndGameItem(kGameItem_EndGame, "Force End Game", 0)
 {
     AIPaused = cAppMan::TheAppMan->Game->isPaused();
     EndRank = 1;
@@ -297,9 +262,12 @@ INCLUDE_ASM("util/debugmenu", __10cDebugMenu);
 #ifdef SKIP_ASM
 cDebugMenu::cDebugMenu()
     : Title("BX Debug Menu"), NameItem(gDebugMenuCaption), Space(10), ReturnItem("Return To Race"),
-      ReplayItem(kDebugItem_Replay, "Instant Replay", 0), RestartItem(kDebugItem_Restart, "Restart Race", 0),
+      ReplayItem(kDebugItem_Replay, "Instant Replay", 0),
+      RestartItem(kDebugItem_Restart, "Restart Race", 0),
       RenderItem(&RenderMenu, "Render Options"),
-      GameItem(&GameMenu, "Game Options"), SoundItem(&SoundMenu, "Sound Options"), ExitItem(kDebugItem_Exit, "Exit the Game", 0)
+      GameItem(&GameMenu, "Game Options"),
+      SoundItem(&SoundMenu, "Sound Options"),
+      ExitItem(kDebugItem_Exit, "Exit the Game", 0)
 {
     sprintf(gDebugMenuCaption, "BX");
     NameItem.setCaption(gDebugMenuCaption);
@@ -414,19 +382,19 @@ const tCFMEnumTag StereoModeNames[] = { // descriptive name
     { "3D", 2 },
 };
 const tCFMEnumTag LanguageNames[] = { // descriptive name
-    { "American", 0 },
-    { "British", 1 },
-    { "German", 2 },
-    { "French", 3 },
-    { "Japanese", 4 },
+    { "American", kLanguageAmerican },
+    { "British", kLanguageBritish },
+    { "German", kLanguageGerman },
+    { "French", kLanguageFrench },
+    { "Japanese", kLanguageJapanese },
 };
 const tCFMEnumTag PresetNames[] = { // descriptive name
-    { "Tasty Mix", 0 },
-    { "Music/SFX Only", 1 },
-    { "Speech/SFX Only", 2 },
-    { "SFX Only", 3 },
-    { "Music Only", 4 },
-    { "No Sound", 5 },
+    { "Tasty Mix", kSoundPreset_TastyMix },
+    { "Music/SFX Only", kSoundPreset_NoSpeech },
+    { "Speech/SFX Only", kSoundPreset_NoMusic },
+    { "SFX Only", kSoundPreset_SFXOnly },
+    { "Music Only", kSoundPreset_MusicOnly },
+    { "No Sound", kSoundPreset_NoSound },
 };
 
 cSoundVolumeMenu::cSoundVolumeMenu()
@@ -438,7 +406,7 @@ cSoundVolumeMenu::cSoundVolumeMenu()
       BassVolumeItem(kSoundItem_BassVolume, &BassVolume, 0, 11, "Bass Volume"),
       MasterVolumeItem(kSoundItem_MasterVolume, &MasterVolume, 0, 11, "Master Volume"),
       StereoModeItem(kSoundItem_StereoMode, &StereoMode, "Stereo Mode", 3, StereoModeNames),
-      PresetItem(kSoundItem_Preset, &Preset, "Presets", 6, PresetNames),
+      PresetItem(kSoundItem_Preset, &Preset, "Presets", kSoundPreset_Count, PresetNames),
       LanguageItem(kSoundItem_Language, &Language, "Language", 5, LanguageNames),
       SongItem(kSoundItem_Song)
 {

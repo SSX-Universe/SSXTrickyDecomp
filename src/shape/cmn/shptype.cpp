@@ -6,34 +6,35 @@
 
 INCLUDE_ASM("shape/cmn/shptype", SHAPE_type);
 #ifdef SKIP_ASM
+// The type for a pixel format: the bits a pixel, or the bits of each colour as decimal digits. 4444 isn't supported.
 int SHAPE_type(int format)
 {
     int type = 0;
     switch (format) {
     case 4:
-        type = 1;
+        type = SHAPETYPE_4BIT;
         break;
     case 8:
-        type = 2;
+        type = SHAPETYPE_8BIT;
         break;
-    case 0xF:
-        type = 3;
+    case 15:
+        type = SHAPETYPE_16BIT;
         break;
-    case 0x10:
-    case 0x22B:
-    case 0x235:
-    case 0x613:
-        type = 3;
+    case 16:
+    case 555:
+    case 565:
+    case 1555:
+        type = SHAPETYPE_16BIT;
         break;
-    case 0x18:
-    case 0x378:
-        type = 4;
+    case 24:
+    case 888:
+        type = SHAPETYPE_24BIT;
         break;
-    case 0x20:
-    case 0x22B8:
-        type = 5;
+    case 32:
+    case 8888:
+        type = SHAPETYPE_32BIT;
         break;
-    case 0x115C:
+    case 4444:
         break;
     }
     return type;
