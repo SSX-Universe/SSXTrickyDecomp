@@ -11,11 +11,29 @@
 // Descriptive names, after what each is drawn for: the front end's pictures (cFE3DIcon::Texture). The others stay numbers.
 enum tFrontEndPicture {
     kFEPicture_Plain = -5, // an area of one colour
+    // The two panels of a screen are drawn in halves: an edge, and the area next to it.
+    kFEPicture_TopPanelEdgeLeft = 0x05,
+    kFEPicture_TopPanelEdgeRight = 0x06,
+    kFEPicture_BottomPanelEdgeLeft = 0x07,
+    kFEPicture_BottomPanelEdgeRight = 0x08,
+    kFEPicture_BottomPanelLeft = 0x0B,
+    kFEPicture_BottomPanelRight = 0x0C,
+    kFEPicture_TopPanelLeft = 0x0D,
+    kFEPicture_TopPanelRight = 0x0E,
+    // The edges of a dialog at the top of the screen, and of one in its middle.
+    kFEPicture_TopDialogBottomLeft = 0x11,
+    kFEPicture_TopDialogBottomRight = 0x12,
+    kFEPicture_DialogBottomLeft = 0x15,
+    kFEPicture_DialogBottomRight = 0x16,
+    kFEPicture_DialogTopLeft = 0x17,
+    kFEPicture_DialogTopRight = 0x18,
     kFEPicture_RankReached = 0x1B,
     kFEPicture_Rank = 0x1C, // one the rider still has to reach
     kFEPicture_BarFilled = 0x1D,
     kFEPicture_BarEnd = 0x1E,
     kFEPicture_BarEmpty = 0x1F,
+    kFEPicture_TitleEnd = 0x20, // the right end of the bar behind a screen's title
+    kFEPicture_TitleBar = 0x21,
     kFEPicture_ProfileEdge = 0x28,
     kFEPicture_TrickBookFrame = 0x29,
     kFEPicture_LetterCursor = 0x2A,
@@ -29,6 +47,7 @@ enum tFrontEndPicture {
     kFEPicture_MedalBronze = 0x38,
     kFEPicture_MedalSilver = 0x39,
     kFEPicture_MedalGold = 0x3A,
+    kFEPicture_DeleteKey = 0x3B, // of the name entry
     kFEPicture_TrickBookTile = 0x3C,
     kFEPicture_Controller = 0x3D,
     kFEPicture_Circle = 79,

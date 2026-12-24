@@ -366,7 +366,7 @@ INCLUDE_ASM("render/ps2screentint", drawPictureSized__FPvffffi);
 // Draws a picture; flags are ePictureFlags.
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
-    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
@@ -423,7 +423,7 @@ INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC5tARGBT6T6T6);
 void drawPicture(void* object, float x, float y, int flags, float width, float height, const tARGB& colour0,
                    const tARGB& colour1, const tARGB& colour2, const tARGB& colour3)
 {
-    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
@@ -497,7 +497,7 @@ INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiff);
 // drawPictureSized's.
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
-    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
@@ -600,7 +600,7 @@ INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiRC5tARGBT6T6T6ff);
 void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tARGB& colour0,
                    const tARGB& colour1, const tARGB& colour2, const tARGB& colour3, float tilesX, float tilesY)
 {
-    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
@@ -807,7 +807,7 @@ INCLUDE_ASM("render/ps2screentint", drawPictureRotated__FPvfffiff);
 // Descriptive name: Draws an overlay picture turned by an angle.
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
-    tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
+    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(record->TextureId, 0);
     float drawX = x;
@@ -854,7 +854,7 @@ void drawPictureRotated(void* object, float angle, float x, float y, int flags, 
 #endif
 
 #ifdef SKIP_ASM
-static tOverlayRecord D_003D20F0; // nothing refers to it
+static tOverlayPicture D_003D20F0; // nothing refers to it
 #endif
 
 INCLUDE_ASM("render/ps2screentint", _GLOBAL_$I$Swizzle4Block__10cPS2TexManPUcT1);

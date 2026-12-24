@@ -634,14 +634,14 @@ void cFE3DStateOptions::createControllerPage()
     cFE3DWGroup* page = Pages[kOptionsPage_Controller].Group;
     cFE3DMenu* menu = Pages[kOptionsPage_Controller].Menu;
     if (!gControllerPagePlaced) {
-        gControllerPageLeft = (640.0f - getOverlay(kFEPicture_Controller)->ScaleX * 0.8f) * 0.5f;
+        gControllerPageLeft = (640.0f - getOverlayPicture(kFEPicture_Controller)->Width * 0.8f) * 0.5f;
         gControllerPagePlaced = 1;
     }
     for (int i = 0; i < 3; i++) {
         cFE3DIcon* icon = new ("f3CtrlIcon", 0) cFE3DIcon(this, 0);
         int picture = kControllerPagePictures[i].ID;
-        float width = getOverlay(picture)->ScaleX * 0.8f;
-        float height = getOverlay(picture)->ScaleY * 0.8f;
+        float width = getOverlayPicture(picture)->Width * 0.8f;
+        float height = getOverlayPicture(picture)->Height * 0.8f;
         icon->Texture = picture;
         icon->setSize(width, height, 0.0f, 0.0f);
         icon->setPosition(gControllerPageLeft + kControllerPagePictures[i].X,

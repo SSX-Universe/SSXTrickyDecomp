@@ -64,19 +64,19 @@ public:
     void loadProfilePictures(int file, int async);
 
     // Descriptive name: one of the pictures whose textures are replaced later.
-    tOverlayRecord* getSparePicture(int index);
+    tOverlayPicture* getSparePicture(int index);
     // Descriptive name: Copies one picture's record to another.
     void copyPicture(int to, int from);
     // Descriptive name: sets a picture by its index.
-    void setPicture(int index, const tOverlayRecord& picture);
+    void setPicture(int index, const tOverlayPicture& picture);
     // Descriptive name: makes the textures that are filled from files later.
     void createSpareTextures();
 
     /* 0x0000 */ int LoadingSet; // which pictures the file being loaded is for
     /* 0x0004 */ int LoadHandle; // the handle of the file being loaded, 0 for none
-    /* 0x0008 */ tOverlayRecord Pictures[200];
+    /* 0x0008 */ tOverlayPicture Pictures[200];
     /* 0x15E8 */ int TextureIds[10]; // texture ids of the current file
-    /* 0x1610 */ tOverlayRecord* SparePictures; // ten of Pictures, whose textures are replaced later
+    /* 0x1610 */ tOverlayPicture* SparePictures; // ten of Pictures, whose textures are replaced later
 };
 
 // Descriptive name: finishes a load in the background; 1 when nothing is left to load.

@@ -25,15 +25,6 @@ class cHelpRaceOverlay;
 // Descriptive name: The pad of the overlay that read the input last.
 extern cPadDevice* gOverlayInputPad;
 
-// Descriptive name: what getOverlayPicture returns, a picture of the application's 0x728 member.
-struct tOverlayPicture {
-    /* 0x00 */ int Unknown00;
-    // Descriptive name: its width.
-    /* 0x04 */ float Width;
-    // Descriptive name: its height.
-    /* 0x08 */ float Height;
-};
-
 // The race's overlays: the numbers showOverlay and hideOverlay take, the order cOverlayMan's constructor makes them in.
 // The names are those of their classes (cHUDOverlay and so on), which the RTTI gives.
 enum tOverlayId {

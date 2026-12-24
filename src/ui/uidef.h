@@ -287,6 +287,6 @@ struct t4Matrix;
 void copyMatrix(t4Matrix* out, const t4Matrix* in);
 
 // Descriptive name: Returns the overlay picture with the index. The object isn't used.
-void* getOverlay(void* object, int index);
+void* getOverlayPicture(void* object, int index);
 
 #endif /* UI_UIDEF_H */

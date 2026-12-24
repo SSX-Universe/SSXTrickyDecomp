@@ -1426,7 +1426,7 @@ cResultsOverlay::cResultsOverlay()
     gHiScoreTitles[2] = appText(kHSCatMultiRaceTime);
     BlinkOn = 0;
     BlinkTicks = 0;
-    Unknown44 = 0;
+    FirstColumnIsPlace = 0;
     SmallTitle = 0;
     FirstHeadingRight = 0;
     SmallThirdHeading = 0;
@@ -1593,7 +1593,7 @@ void cResultsOverlay::renderFront()
                     x = gResultsColumnPositions[column];
                     break;
                 }
-                if (column == 0 && Unknown44 == 1) {
+                if (column == 0 && FirstColumnIsPlace == 1) {
                     font->textShadowed(scale, x, gResultsRowPositions[row], gResultsText[0][row]);
                 } else if (plain) {
                     font->textShadowed(scale, x, gResultsRowPositions[row], gResultsText[column][row]);
@@ -2709,7 +2709,7 @@ cRaceResultsOverlay::cRaceResultsOverlay()
         MEM_fill(gResultsRiders[i].TrickName, 0, sizeof gResultsRiders[i].TrickName);
         gResultsRiders[i].Slot = i;
     }
-    Unknown44 = 1;
+    FirstColumnIsPlace = 1;
 }
 #endif
 
@@ -3042,7 +3042,7 @@ INCLUDE_ASM("ui/overlayman", setupShowoffResults__19cRaceResultsOverlay);
 void cRaceResultsOverlay::setupShowoffResults()
 {
     tRaceRoster* roster = gGameData.getRoster();
-    cResultsOverlay::Unknown44 = 0;
+    cResultsOverlay::FirstColumnIsPlace = 0;
     Unknown14 = 363.0f;
     Unknown18 = 320.0f;
     IsShowoff = true;
@@ -3201,7 +3201,7 @@ INCLUDE_ASM("ui/overlayman", setupFreerideResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::setupFreerideResults()
 {
-    cResultsOverlay::Unknown44 = 0;
+    cResultsOverlay::FirstColumnIsPlace = 0;
     setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f,
         3.0f);
     int i;
@@ -3255,7 +3255,7 @@ INCLUDE_ASM("ui/overlayman", setupLessonResults__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::setupLessonResults()
 {
-    Unknown44 = 0;
+    FirstColumnIsPlace = 0;
     setRowLayout(142.0f, 3.0f);
     setColumnX(0, 131.0f);
     setColumnX(1, 400.0f);
@@ -3680,7 +3680,7 @@ INCLUDE_ASM("ui/overlayman", __20cViewHiScoresOverlayi);
 #ifdef SKIP_ASM
 cViewHiScoresOverlay::cViewHiScoresOverlay()
 {
-    Unknown44 = 1;
+    FirstColumnIsPlace = 1;
 }
 #endif
 
@@ -4461,7 +4461,7 @@ cHiScoreRecordOverlay::cHiScoreRecordOverlay()
     const char characters[] = NAME_ENTRY_CHARACTERS;
     MEM_fill(gNameEntryCharacters, 0, sizeof(characters) - 1);
     strncpy(gNameEntryCharacters[0], NAME_ENTRY_CHARACTERS, sizeof(characters) - 1);
-    cResultsOverlay::Unknown44 = 1;
+    cResultsOverlay::FirstColumnIsPlace = 1;
 }
 #endif
 
@@ -4804,7 +4804,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
             if (ReplaceName) {
                 libc__strcpy_newlib_(Name, entry->Name);
                 const unsigned short* format = appText(kHSNameEntryMessage);
-                formatText(Unknown070, format, Name);
+                formatText(NameMessage, format, Name);
             }
         } else {
             gResultsRowColours[i] = kResultsColourNone;

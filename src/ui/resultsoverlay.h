@@ -129,7 +129,8 @@ public:
     /* 0x3C */ int BlinkOn;
     // Descriptive name: the frames since the blinking started over.
     /* 0x40 */ int BlinkTicks;
-    /* 0x44 */ int Unknown44;
+    // Descriptive name: whether the first column has the places or ranks, not the names.
+    /* 0x44 */ int FirstColumnIsPlace;
     // Descriptive name: whether the title is drawn smaller.
     /* 0x48 */ int SmallTitle;
     // Descriptive name: whether the first heading is at the right of its column.
@@ -344,7 +345,8 @@ public:
     /* 0x060 */ int NameLength;
     // Descriptive name: The name typed.
     /* 0x064 */ char Name[0xC];
-    /* 0x070 */ unsigned short Unknown070[0x50];
+    // Descriptive name: the message of the name entry, with the rider's last name in it.
+    /* 0x070 */ unsigned short NameMessage[0x50];
     // Descriptive name: the index of the next beaten record.
     /* 0x110 */ int NextRecord;
     // Descriptive name: Whether the next character replaces the name.

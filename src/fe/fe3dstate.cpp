@@ -204,10 +204,10 @@ INCLUDE_ASM("fe/fe3dstate", createFrame__10cFE3DStateiii);
 // 96.3%, see doc/problematic_functions.md
 void cFE3DState::createFrame(int titleId, int commands, int duration)
 {
-    float barHeight = getOverlay(9)->ScaleY;
-    float cornerHeight = getOverlay(5)->ScaleY;
-    float sideHeight = getOverlay(13)->ScaleY;
-    getOverlay(5);
+    float barHeight = getOverlayPicture(9)->Height;
+    float cornerHeight = getOverlayPicture(kFEPicture_TopPanelEdgeLeft)->Height;
+    float sideHeight = getOverlayPicture(kFEPicture_TopPanelLeft)->Height;
+    getOverlayPicture(kFEPicture_TopPanelEdgeLeft);
     cFE3DWGroup* group = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     cFE3DIcon* icon;
     {
@@ -222,7 +222,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         title->getSize(&size);
         float bottom = size.Vector.Y + 20.0f + 7.0f;
         icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
-        icon->Texture = 0x21;
+        icon->Texture = kFEPicture_TitleBar;
         icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(0.0f, bottom, 0.0f, 1.0f);
         icon->setSize(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
@@ -230,34 +230,34 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         icon->DrawLayer = 2;
         group->addToEnd(icon);
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
-        icon->Texture = 0x20;
+        icon->Texture = kFEPicture_TitleEnd;
         icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f);
-        icon->setSize(getOverlay(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_TitleEnd)->Width, bottom - 0.0f, 0.0f, 0.0f);
         icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
         icon->DrawLayer = 2;
         group->addToEnd(icon);
     }
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
-    icon->Texture = 0xD;
+    icon->Texture = kFEPicture_TopPanelLeft;
     icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
-    icon->Texture = 0xE;
+    icon->Texture = kFEPicture_TopPanelRight;
     icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, sideHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
-    icon->Texture = 5;
+    icon->Texture = kFEPicture_TopPanelEdgeLeft;
     icon->setPosition(0.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     group->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, group);
-    icon->Texture = 6;
+    icon->Texture = kFEPicture_TopPanelEdgeRight;
     icon->setPosition(320.0f, sideHeight, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -266,25 +266,25 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     cFE3DWGroup* panel = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     float panelHeight = sideHeight + barHeight;
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
-    icon->Texture = 0xB;
+    icon->Texture = kFEPicture_BottomPanelLeft;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
     icon->setPosition(0.0f, cornerHeight, 0.0f, 1.0f);
     icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
-    icon->Texture = 0xC;
+    icon->Texture = kFEPicture_BottomPanelRight;
     icon->setSize(320.0f, panelHeight, 0.0f, 0.0f);
     icon->setPosition(320.0f, cornerHeight, 0.0f, 1.0f);
     icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
-    icon->Texture = 7;
+    icon->Texture = kFEPicture_BottomPanelEdgeLeft;
     icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
     panel->addToEnd(icon);
     icon = new ("f3icn", 0) cFE3DIcon(this, panel);
-    icon->Texture = 8;
+    icon->Texture = kFEPicture_BottomPanelEdgeRight;
     icon->setPosition(320.0f, 0.0f, 0.0f, 1.0f);
     icon->setSize(320.0f, cornerHeight, 0.0f, 0.0f);
     icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
@@ -431,7 +431,7 @@ void cFE3DState::finishList()
         TitlePanel->setActive(0);
     }
     if (BottomPanel) {
-        resizePanel(getOverlay(7)->ScaleY + 40.0f + 35.0f);
+        resizePanel(getOverlayPicture(kFEPicture_BottomPanelEdgeLeft)->Height + 40.0f + 35.0f);
         BottomPanel->setPosition(0.0f, 480.0f, 0.0f, 1.0f);
         t4Vector min;
         t4Vector max;
@@ -786,8 +786,8 @@ void cFE3DState::resizePanel(float y)
 {
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(BottomPanel)->List.getByIndex(3))->getSize(&size);
-    float top = getOverlay(5)->ScaleY;
-    float tileHeight = getOverlay(15)->ScaleY;
+    float top = getOverlayPicture(kFEPicture_TopPanelEdgeLeft)->Height;
+    float tileHeight = getOverlayPicture(15)->Height;
     float height = y - top - 0.0f;
     if (height > 0.0f) {
         cFE3DTiledIcon* icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(BottomPanel)->List.getByIndex(0));
@@ -815,7 +815,7 @@ void cFE3DState::setTitle(int id)
         text->getSize(&size);
         cFE3DWidget* bar = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(1));
         float width = size.Vector.X + 20.0f;
-        float height = getOverlay(0x21)->ScaleY;
+        float height = getOverlayPicture(kFEPicture_TitleBar)->Height;
         bar->setSize(width, height, 0.0f, 0.0f);
         cFE3DWidget* end = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(2));
         end->setPosition(size.Vector.X + 20.0f, end->Position.Vector.Y, 0.0f, 1.0f);
@@ -856,11 +856,11 @@ void cFE3DState::onSelect(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", getOverlay__10cFE3DStatei);
+INCLUDE_ASM("fe/fe3dstate", getOverlayPicture__10cFE3DStatei);
 #ifdef SKIP_ASM
-tOverlayRecord* cFE3DState::getOverlay(int index)
+tOverlayPicture* cFE3DState::getOverlayPicture(int index)
 {
-    return static_cast<tOverlayRecord*>(getPicture(cAppMan::TheAppMan->Pictures, index));
+    return static_cast<tOverlayPicture*>(getPicture(cAppMan::TheAppMan->Pictures, index));
 }
 #endif
 

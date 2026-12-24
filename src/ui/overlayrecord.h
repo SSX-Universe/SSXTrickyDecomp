@@ -1,19 +1,21 @@
 #ifndef UI_OVERLAYRECORD_H
 #define UI_OVERLAYRECORD_H
 
-struct tOverlayRecord {
+// Descriptive name: a picture that the overlays and the front end draw: a part of a texture, and its size.
+struct tOverlayPicture {
     // The default values are the ones the files' static initialisers store (see ui/overlaydefaults.h).
-    tOverlayRecord(int unknown00 = -1, float scaleX = 1.0f, float scaleY = 1.0f, float unknown0C = 0.0f,
-                   float unknown10 = 0.0f, float unknown14 = 1.0f, float unknown18 = 1.0f)
-        : TextureId(unknown00), ScaleX(scaleX), ScaleY(scaleY), TexTop(unknown0C), TexLeft(unknown10),
-          TexRight(unknown14), TexBottom(unknown18)
+    tOverlayPicture(int textureId = -1, float width = 1.0f, float height = 1.0f, float texTop = 0.0f, float texLeft = 0.0f,
+                    float texRight = 1.0f, float texBottom = 1.0f)
+        : TextureId(textureId), Width(width), Height(height), TexTop(texTop), TexLeft(texLeft), TexRight(texRight),
+          TexBottom(texBottom)
     {
     }
 
     // Descriptive name: The id of the texture the picture is taken from, -1 for none.
     /* 0x00 */ int TextureId;
-    /* 0x04 */ float ScaleX;
-    /* 0x08 */ float ScaleY;
+    // Descriptive names: the size the picture is drawn at when it is not scaled.
+    /* 0x04 */ float Width;
+    /* 0x08 */ float Height;
     // Descriptive name: The texture coordinate of the picture's top edge.
     /* 0x0C */ float TexTop;
     // Descriptive name: The texture coordinate of the picture's left edge.
@@ -37,15 +39,15 @@ enum ePictureFlags {
 };
 
 // Descriptive name: Draws an overlay picture at a size.
-void drawPictureSized(void* record, float x, float y, float width, float height, int flags);
+void drawPictureSized(void* picture, float x, float y, float width, float height, int flags);
 
-// Descriptive name: draws a picture record at a place, scaled.
-inline void drawPictureScaled(void* record, float x, float y, int flags, float scaleX, float scaleY)
+// Descriptive name: draws an overlay picture at a place, scaled.
+inline void drawPictureScaled(void* picture, float x, float y, int flags, float scaleX, float scaleY)
 {
-    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    drawPictureSized(record, x, y, entry->ScaleX * scaleX, entry->ScaleY * scaleY, flags);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
+    drawPictureSized(picture, x, y, entry->Width * scaleX, entry->Height * scaleY, flags);
 }
 // Descriptive name: Draws an overlay picture as tiles.
-void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tilesX, float tilesY);
+void drawPictureTiled(void* picture, float x, float y, float width, float height, int flags, float tilesX, float tilesY);
 
 #endif

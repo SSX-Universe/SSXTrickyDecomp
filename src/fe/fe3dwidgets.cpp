@@ -59,7 +59,7 @@ void cFE3DIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(Colour);
-    drawPictureSized(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureSized(getOverlayPicture(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, PictureFlags);
     graphics->SetDrawLayer(saved);
 }
@@ -135,7 +135,7 @@ void cFE3DTiledIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(Colour);
-    drawPictureTiled(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureTiled(getOverlayPicture(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, PictureFlags, TileU, TileV);
     graphics->SetDrawLayer(saved);
 }
@@ -146,8 +146,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setLeftIcon__11cFE3DWEntryii);
 void cFE3DWEntry::setLeftIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Entry);
-    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
+    float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
+    float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
     if (width > 17.0f) {
         width = 17.0f;
     }
@@ -176,8 +176,8 @@ INCLUDE_ASM("fe/fe3dwidgets", setRightIcon__11cFE3DWEntryii);
 void cFE3DWEntry::setRightIcon(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Widget);
-    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
+    float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
+    float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
     if (width > 17.0f) {
         width = 17.0f;
     }
@@ -360,20 +360,20 @@ void cFE3DProgressBar::renderText()
         return;
     }
     gShapeRenderer.setColour(EmptyColour);
-    drawPictureTiled(getOverlay(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+    drawPictureTiled(getOverlayPicture(this, EmptyPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, flags, EmptyTileU, EmptyTileV);
     if (EndPicture >= 0) {
         if (Direction == kBar_Right) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X + Size.Vector.X, Position.Vector.Y,
                           6.0f, Size.Vector.Y, 0);
         } else if (Direction == kBar_Left) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y, 6.0f,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, 6.0f,
                           Size.Vector.Y, 8);
         } else if (Direction == kBar_Up) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                           6.0f, 4);
         } else if (Direction == kBar_Down) {
-            drawPictureSized(getOverlay(this, EndPicture), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
+            drawPictureSized(getOverlayPicture(this, EndPicture), Position.Vector.X, Position.Vector.Y + Size.Vector.Y,
                           Size.Vector.X, 6.0f, 0);
         }
     }
@@ -383,29 +383,29 @@ void cFE3DProgressBar::renderText()
         gShapeRenderer.setColour(LimitColour);
         switch (Direction) {
         case kBar_Right:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, part * Size.Vector.X, height, 0,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, part * Size.Vector.X, height, 0,
                           part * FilledTileU, FilledTileV);
             break;
         case kBar_Left:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, -part * Size.Vector.X, height, 0,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, -part * Size.Vector.X, height, 0,
                           part * FilledTileU, FilledTileV);
             break;
         case kBar_Up:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, -part * Size.Vector.Y, 0, FilledTileU,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, -part * Size.Vector.Y, 0, FilledTileU,
                           part * FilledTileV);
             break;
         case kBar_Down:
-            drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, part * Size.Vector.Y, 0, FilledTileU,
+            drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, part * Size.Vector.Y, 0, FilledTileU,
                           part * FilledTileV);
             break;
         }
         graphics->SetDrawLayer(saved + DrawLayer + 2);
     }
     if (Direction == kBar_Right || Direction == kBar_Left) {
-        drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+        drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
                       value / range * FilledTileU, FilledTileV);
     } else {
-        drawPictureTiled(getOverlay(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
+        drawPictureTiled(getOverlayPicture(this, FilledPicture), x, y, width, height, 0, corner0, corner1, corner2, corner3,
                       FilledTileU, value / range * FilledTileV);
     }
     if (Focused) {
@@ -968,8 +968,8 @@ void cFE3DWNameEntry::renderText()
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
-            float iconY = y + height - static_cast<tOverlayRecord*>(getOverlay(this, 0x3B))->ScaleY;
-            drawPictureScaled(getOverlay(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
+            float iconY = y + height - static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_DeleteKey))->Height;
+            drawPictureScaled(getOverlayPicture(this, kFEPicture_DeleteKey), x, iconY, 0x20, 1.0f, 1.0f);
         } else {
             cAppMan::TheAppMan->MenuFont->textCentred(TextScale, x, y, text);
         }

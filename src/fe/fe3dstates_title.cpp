@@ -326,8 +326,8 @@ void cFE3DStateDVDContent::onCreateScreen()
             icon->setTexture(pictures[i]);
             icon->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
             icon->DrawLayer = 2;
-            float width = getOverlay(pictures[i])->ScaleX;
-            float height = getOverlay(pictures[i])->ScaleY;
+            float width = getOverlayPicture(pictures[i])->Width;
+            float height = getOverlayPicture(pictures[i])->Height;
             t4Vector small(width * 0.5f, height * 0.5f, 0.0f, 0.0f);
             t4Vector big(width, height, 0.0f, 0.0f);
             if (i & 1) {
@@ -415,8 +415,8 @@ void cFE3DStateDVDContent::onCreateScreen()
     addWidgetToEnd(RiderPicture);
     Marker = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
     {
-        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDArrow)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDArrow)->Height;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < 5; i++) {
@@ -437,8 +437,8 @@ void cFE3DStateDVDContent::onCreateScreen()
     Marker->DrawLayer = 3;
     addWidgetToEnd(Marker);
     {
-        float width = getOverlay(kFEPicture_DVDArrow)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDArrow)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDArrow)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDArrow)->Height;
         tARGB from(1.0f, 1.0f, 0.0f, 0.0f);
         tARGB to(1.0f, 1.0f, 1.0f, 1.0f);
         JukeboxArrow = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
@@ -453,8 +453,8 @@ void cFE3DStateDVDContent::onCreateScreen()
         addWidgetToEnd(JukeboxArrow);
     }
     {
-        float width = getOverlay(kFEPicture_DVDPlaying)->ScaleX;
-        float height = getOverlay(kFEPicture_DVDPlaying)->ScaleY;
+        float width = getOverlayPicture(kFEPicture_DVDPlaying)->Width;
+        float height = getOverlayPicture(kFEPicture_DVDPlaying)->Height;
         PlayingIcon = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
         PlayingIcon->setTexture(kFEPicture_DVDPlaying);
         PlayingIcon->setSize(width, height, 0.0f, 0.0f);
@@ -2288,8 +2288,8 @@ void cFE3DStateUserName::onCreateScreen()
     Letters->setSound(2, kFESound_LetterChosen);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Letters);
-        icon->setSize(getOverlay(kFEPicture_LetterCursor)->ScaleX * 1.1f,
-            getOverlay(kFEPicture_LetterCursor)->ScaleY * 1.1f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_LetterCursor)->Width * 1.1f,
+            getOverlayPicture(kFEPicture_LetterCursor)->Height * 1.1f, 0.0f, 0.0f);
         tARGB colour(0.88f, 0.1f, 0.1f, 0.1f);
         icon->setTweenStart(kTween_Colour, reinterpret_cast<const t4Vector&>(colour));
         colour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
@@ -2321,7 +2321,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon = new ("f3nameback2", 0) cFE3DIcon(this, group);
         icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_NameEdge)->Width, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_FROM_RIGHT);
         icon->setPosition(197.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;
@@ -2329,7 +2329,7 @@ void cFE3DStateUserName::onCreateScreen()
         icon = new ("f3nameback3", 0) cFE3DIcon(this, group);
         icon->setTexture(kFEPicture_NameEdge);
         icon->setColour(tARGB(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->setSize(getOverlay(kFEPicture_NameEdge)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlayPicture(kFEPicture_NameEdge)->Width, 30.0f, 0.0f, 0.0f);
         icon->setPictureFlags(PICTURE_MIRRORED);
         icon->setPosition(442.5f, 94.0f, 0.0f, 1.0f);
         icon->DrawLayer = 1;

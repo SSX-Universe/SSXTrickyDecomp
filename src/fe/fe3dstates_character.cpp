@@ -143,8 +143,8 @@ void cFE3DStateCharacterSelect::onCreateScreen()
         group->addToEnd(value);
     }
     cFE3DWGroup* group = StatGroup;
-    float width = getOverlay(kFEPicture_Rank)->ScaleX;
-    float height = getOverlay(kFEPicture_Rank)->ScaleY;
+    float width = getOverlayPicture(kFEPicture_Rank)->Width;
+    float height = getOverlayPicture(kFEPicture_Rank)->Height;
     cFE3DWSingleLineText* status = new ("f3charstatus", 0)
         cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->MenuFont);
     status->setShadow(1);
@@ -188,7 +188,7 @@ void cFE3DStateCharacterSelect::onCreateScreen()
     current->setTexture(kFEPicture_Plain);
     RankMarker = current;
     current->setPosition(250.0f, 73.0f, 0.0f, 1.0f);
-    RankMarker->setSize(3.0f, getOverlay(kFEPicture_RankReached)->ScaleY + 9.0f, 0.0f, 0.0f);
+    RankMarker->setSize(3.0f, getOverlayPicture(kFEPicture_RankReached)->Height + 9.0f, 0.0f, 0.0f);
     RankMarker->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     RankMarker->setPictureFlags(PICTURE_CENTRED_X | PICTURE_CENTRED_Y);
     RankMarker->setVisible(false);
@@ -941,8 +941,8 @@ void cFE3DStateTrickBook::onCreateScreen()
     }
     addWidgetToEnd(name);
     // the grid behind the trick's name
-    float gridWidth = getOverlay(kFEPicture_TrickNameBack)->ScaleX;
-    float gridHeight = getOverlay(kFEPicture_TrickNameBack)->ScaleY;
+    float gridWidth = getOverlayPicture(kFEPicture_TrickNameBack)->Width;
+    float gridHeight = getOverlayPicture(kFEPicture_TrickNameBack)->Height;
     cFE3DIcon* grid = new ("f3icngrd", 0) cFE3DIcon(this, 0);
     grid->Texture = kFEPicture_TrickNameBack;
     TrickNameBack = grid;
@@ -970,7 +970,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     addWidgetToEnd(TrickPicture);
 
     // the frame's pieces are half as high as their picture
-    float frameHeight = getOverlay(kFEPicture_TrickBookFrame)->ScaleY * 0.5f;
+    float frameHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height * 0.5f;
     cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
     icon->DrawLayer = 5;
     icon->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1038,7 +1038,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
     // the black bar behind the list is as high as its picture
-    float barHeight = getOverlay(kFEPicture_TrickBookFrame)->ScaleY;
+    float barHeight = getOverlayPicture(kFEPicture_TrickBookFrame)->Height;
     cFE3DIcon* back = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
     back->Texture = kFEPicture_TrickBookFrame;
     back->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
@@ -1312,11 +1312,11 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
         if (Stream < 0) {
             Stream =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->OpenFile(path, 128, 128, 1, 15);
-            tOverlayRecord picture = *getOverlay(kFEPicture_TrickVideo);
+            tOverlayPicture picture = *getOverlayPicture(kFEPicture_TrickVideo);
             picture.TextureId =
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->GetGsMemoryHandle(Stream);
-            picture.ScaleX = 128.0f;
-            picture.ScaleY = 128.0f;
+            picture.Width = 128.0f;
+            picture.Height = 128.0f;
             static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->setPicture(kFEPicture_TrickVideo, picture);
             TrickPicture->Texture = kFEPicture_TrickVideo;
         }
@@ -1406,11 +1406,11 @@ void cFE3DStateRiderProfile::createPages()
     Portrait = portrait;
     cFE3DTiledIcon* edge = new ("f3dtldIconEdge", 0) cFE3DTiledIcon(this, 0);
     edge->Texture = kFEPicture_ProfileEdge;
-    edge->setSize(getOverlay(kFEPicture_ProfileEdge)->ScaleX, 364.0f, 0.0f, 0.0f);
+    edge->setSize(getOverlayPicture(kFEPicture_ProfileEdge)->Width, 364.0f, 0.0f, 0.0f);
     edge->setColour(tARGB(1.0f, 0.3912f, 0.5265f, 0.5191f));
-    edge->setPosition(180.0f - getOverlay(kFEPicture_ProfileEdge)->ScaleX, 58.0f, 0.0f, 1.0f);
+    edge->setPosition(180.0f - getOverlayPicture(kFEPicture_ProfileEdge)->Width, 58.0f, 0.0f, 1.0f);
     edge->DrawLayer = 3;
-    edge->setTileUV(1.0f, 480.0f / getOverlay(kFEPicture_ProfileEdge)->ScaleY);
+    edge->setTileUV(1.0f, 480.0f / getOverlayPicture(kFEPicture_ProfileEdge)->Height);
     addWidgetToEnd(edge);
     cFE3DIcon* bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
     bar->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));

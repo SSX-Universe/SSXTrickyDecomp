@@ -407,10 +407,10 @@ void cFE3DThing::resetActivity()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", getOverlay__FPvi);
+INCLUDE_ASM("ui/uidef", getOverlayPicture__FPvi);
 #ifdef SKIP_ASM
 // Descriptive name: Returns the overlay picture with the index. The first argument is not used.
-void* getOverlay(void* object, int index)
+void* getOverlayPicture(void* object, int index)
 {
     return getPicture(cAppMan::TheAppMan->Pictures, index);
 }

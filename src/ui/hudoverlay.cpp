@@ -1382,7 +1382,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
-                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                float endWidth = static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
                     boxHeight * 0.37f;
                 y -= scale * 7.0f;
                 drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
@@ -1427,7 +1427,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
-                            static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                            static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
                             boxHeight * 0.37f;
                         y -= scale * 7.0f;
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
