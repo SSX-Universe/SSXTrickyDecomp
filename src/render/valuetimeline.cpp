@@ -8,10 +8,9 @@
 #include "render/graphicsman.h"
 
 // Descriptive name: How opaque the trail is, from its newest end.
-extern float kTrailFade[8]; // how opaque the trail is, from its newest end
+extern float kTrailFade[8];
 
-// Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first. An inline
-// function because retail raises the count before it uses the vertex's address (92.6% with the statements in place).
+// Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first.
 inline void setVertex(tBxVertex& vertex, const tBoarderRenderVector& colour, const t4Vector& position)
 {
     vertex.R = static_cast<int>(colour.Values[1] * 128.0f);
@@ -27,7 +26,7 @@ INCLUDE_ASM("render/valuetimeline", draw__20tBoarderRenderRecordP20tBoarderRende
 // Draws the trail as two strips, each from the newest matrix back through the ring.
 void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
-    tBoarderRenderVector colour = Unknown1C8;
+    tBoarderRenderVector colour = Colour;
     tBxVertex vertices[16];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (cAppMan::TheAppMan->EffectsLoader) {
@@ -35,48 +34,48 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
     } else {
         graphics->SetTexture(-1, 0);
     }
-    graphics->SetPixelTest(0, 0, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
     graphics->SetDepthMask(1);
-    graphics->SetBlendMode(3);
-    graphics->SetAlphaSort(2, 0);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
+    graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
 
     int count = 0;
-    const float* fade = &kTrailFade[7 - Unknown1C4];
+    const float* fade = &kTrailFade[TRAIL_LENGTH - Count];
     colour.Values[0] = fade[0];
     setVertex(vertices[count++], colour, newest->Row0);
-    setVertex(vertices[count++], Unknown1C8, newest->Row1);
-    int slot = Unknown1C0 - 1;
-    for (int i = 0; i < Unknown1C4; i++) {
+    setVertex(vertices[count++], Colour, newest->Row1);
+    int slot = NextSlot - 1;
+    for (int i = 0; i < Count; i++) {
         colour.Values[0] = fade[i];
         if (slot < 0) {
-            slot = 6;
+            slot = TRAIL_LENGTH - 1;
         }
         setVertex(vertices[count++], colour, Matrices[slot].Row0);
-        setVertex(vertices[count++], Unknown1C8, Matrices[slot].Row1);
+        setVertex(vertices[count++], Colour, Matrices[slot].Row1);
         slot--;
     }
     graphics->DrawMenuStrip(count, vertices, 0);
 
     count = 0;
-    fade = &kTrailFade[7 - Unknown1C4];
+    fade = &kTrailFade[TRAIL_LENGTH - Count];
     colour.Values[0] = fade[0];
     setVertex(vertices[count++], colour, newest->Row2);
-    setVertex(vertices[count++], Unknown1C8, newest->Row3);
-    int secondSlot = Unknown1C0 - 1;
-    for (int i = 0; i < Unknown1C4; i++) {
+    setVertex(vertices[count++], Colour, newest->Row3);
+    int secondSlot = NextSlot - 1;
+    for (int i = 0; i < Count; i++) {
         colour.Values[0] = fade[i];
         if (secondSlot < 0) {
-            secondSlot = 6;
+            secondSlot = TRAIL_LENGTH - 1;
         }
         setVertex(vertices[count++], colour, Matrices[secondSlot].Row2);
-        setVertex(vertices[count++], Unknown1C8, Matrices[secondSlot].Row3);
+        setVertex(vertices[count++], Colour, Matrices[secondSlot].Row3);
         secondSlot--;
     }
     graphics->DrawMenuStrip(count, vertices, 0);
 
-    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
-    graphics->SetAlphaSort(0, 0);
+    graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
 }
 #endif
 
@@ -105,7 +104,7 @@ bool cValueTimeline::update()
     } else if (Rate > 0.0f) {
         count = static_cast<int>(1.0f / Rate);
     }
-    if (Type == RECORDTYPE_WAVE || Type == RECORDTYPE_LINE) {
+    if (Type == TIMELINE_WAVE || Type == TIMELINE_LINE) {
         count = 1;
     }
     for (int i = 0; i < count; i++) {
@@ -120,25 +119,25 @@ INCLUDE_ASM("render/valuetimeline", getValue__14cValueTimeline);
 float cValueTimeline::getValue()
 {
     switch (Type) {
-    case RECORDTYPE_UP:
+    case TIMELINE_UP:
         return static_cast<float>(Base + Count);
-    case RECORDTYPE_DOWN:
+    case TIMELINE_DOWN:
         return static_cast<float>(Base - Count);
-    case RECORDTYPE_WAVE: {
+    case TIMELINE_WAVE: {
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
-        float wave = fSin(static_cast<float>(Count) / Rate * 6.28318f); // the sine, from -1 to 1
+        float wave = fSin(static_cast<float>(Count) / Rate * 6.28318f);
         float middle = (end + base) * 0.5f;
-        float level = middle + wave * (end - middle); // worked out before the test of Count, as in retail
+        float level = middle + wave * (end - middle);
         if (Count == 0) {
             return 0.0f;
         }
         return level;
     }
-    case RECORDTYPE_LINE: {
+    case TIMELINE_LINE: {
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
-        float range = end - base; // without the names wave and range the function is 61.3%
+        float range = end - base;
         float part = static_cast<float>(Count) / Rate;
         if (static_cast<float>(Count) > Rate) {
             part = 1.0f;
@@ -150,25 +149,24 @@ float cValueTimeline::getValue()
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", __14cUnknown1F10C0);
+INCLUDE_ASM("render/valuetimeline", __14cValueSequence);
 #ifdef SKIP_ASM
-cUnknown1F10C0::cUnknown1F10C0()
+cValueSequence::cValueSequence()
 {
     reset();
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", _$_14cUnknown1F10C0);
+INCLUDE_ASM("render/valuetimeline", _$_14cValueSequence);
 #ifdef SKIP_ASM
-cUnknown1F10C0::~cUnknown1F10C0()
+cValueSequence::~cValueSequence()
 {
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", addRecord__14cUnknown1F10C0iiiiii);
+INCLUDE_ASM("render/valuetimeline", addRecord__14cValueSequenceiiiiii);
 #ifdef SKIP_ASM
-// Adds a record.
-void cUnknown1F10C0::addRecord(int id, int start, int rate, int type, int base, int end)
+void cValueSequence::addRecord(int id, int start, int rate, int type, int base, int end)
 {
     Finished = 0;
     Records[NumRecords].Id = id;
@@ -184,16 +182,16 @@ void cUnknown1F10C0::addRecord(int id, int start, int rate, int type, int base, 
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", reset__14cUnknown1F10C0);
+INCLUDE_ASM("render/valuetimeline", reset__14cValueSequence);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::reset()
+void cValueSequence::reset()
 {
     Finished = 1;
     NumRecords = 0;
     Step = 0;
     LastStep = 0;
     NumActive = 0;
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < MAX_VALUE_TIMELINES; i++) {
         Records[i].Id = -1;
         Records[i].Start = 0;
         Records[i].Frames = 0;
@@ -204,16 +202,16 @@ void cUnknown1F10C0::reset()
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", update__14cUnknown1F10C0);
+INCLUDE_ASM("render/valuetimeline", update__14cValueSequence);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::update()
+void cValueSequence::update()
 {
     for (int i = 0; i < NumRecords; i++) {
-        if (Records[i].Type == RECORDTYPE_WAVE) {
+        if (Records[i].Type == TIMELINE_WAVE) {
             if (Step >= Records[i].Start) {
                 Records[i].update();
             }
-        } else if (Records[i].Type == RECORDTYPE_LINE) {
+        } else if (Records[i].Type == TIMELINE_LINE) {
             if (Step >= Records[i].Start) {
                 Records[i].update();
             }
@@ -227,14 +225,14 @@ void cUnknown1F10C0::update()
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", advanceStep__14cUnknown1F10C0);
+INCLUDE_ASM("render/valuetimeline", advanceStep__14cValueSequence);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::advanceStep()
+void cValueSequence::advanceStep()
 {
     if (NumActive == 0 && !Finished) {
         Step++;
-        for (int i = 0; i < 20; i++) {
-            if (Records[i].Start == Step && !(Records[i].Type == RECORDTYPE_WAVE || Records[i].Type == RECORDTYPE_LINE)) {
+        for (int i = 0; i < MAX_VALUE_TIMELINES; i++) {
+            if (Records[i].Start == Step && !(Records[i].Type == TIMELINE_WAVE || Records[i].Type == TIMELINE_LINE)) {
                 NumActive++;
             }
         }
@@ -245,11 +243,11 @@ void cUnknown1F10C0::advanceStep()
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", getCount__14cUnknown1F10C0i);
+INCLUDE_ASM("render/valuetimeline", getCount__14cValueSequencei);
 #ifdef SKIP_ASM
-int cUnknown1F10C0::getCount(int id)
+int cValueSequence::getCount(int id)
 {
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < MAX_VALUE_TIMELINES; i++) {
         if (Records[i].Id == id) {
             return Records[i].Count;
         }
@@ -258,11 +256,11 @@ int cUnknown1F10C0::getCount(int id)
 }
 #endif
 
-INCLUDE_ASM("render/valuetimeline", getValue__14cUnknown1F10C0i);
+INCLUDE_ASM("render/valuetimeline", getValue__14cValueSequencei);
 #ifdef SKIP_ASM
-float cUnknown1F10C0::getValue(int id)
+float cValueSequence::getValue(int id)
 {
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < MAX_VALUE_TIMELINES; i++) {
         if (Records[i].Id == id) {
             return Records[i].getValue();
         }
@@ -273,8 +271,6 @@ float cUnknown1F10C0::getValue(int id)
 
 INCLUDE_ASM("render/valuetimeline", func_001F14E0);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
 // How opaque the trail is, from its newest end.
 float kTrailFade[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };
 

@@ -88,6 +88,9 @@ enum tAngerLevel {
     kAnger_High = 2
 };
 
+// Descriptive names: why the anger goes down: time ran out or he has a new target, or he got back at the other rider.
+enum tAngerCooling { kAngerCooling_GaveUp, kAngerCooling_HardBump, kAngerCooling_Knockdown };
+
 struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.
     void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }

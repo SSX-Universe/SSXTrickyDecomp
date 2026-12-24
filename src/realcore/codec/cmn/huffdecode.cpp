@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "refpack.h"
 
-// EA Canada's Huffman decoder (SSX 3's util/huffread.cpp, an older version here). The bit reader's macros are SSX 3's.
+// EA Canada's Huffman decoder, an older version of util/huffread.cpp's. The macros are its bit reader.
 #define GET16BITS() \
     bitsunshifted =  qs[0] | (bitsunshifted << 8);\
     bitsunshifted =  qs[1] | (bitsunshifted << 8);\
@@ -93,7 +93,6 @@
 
 INCLUDE_ASM("realcore/codec/cmn/huffdecode", HUFF_decompress__FPCvPvi);
 #ifdef SKIP_ASM
-// Partial (96.4%, SN compiler): EA enters the decode loop in the middle (its source has a goto there), which moves
 // the 16-bit fetch above the quick decode.
 // Unpacks a 30fb to 35fb file, or one with 4-byte sizes (bit 15 of the type), and returns the unpacked size. The code
 // tables are only read when tables is set; REAL__unpack always sets it.

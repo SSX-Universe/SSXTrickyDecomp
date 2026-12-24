@@ -242,7 +242,7 @@ cOverlayMan::cOverlayMan(int bucket)
     Items[kOverlaySelectNextEvent]->setBlocking(true, false);
     Items[kOverlayHelpRace] = new ("Overlays", 0) cHelpRaceOverlay;
     Items[kOverlayHelpRace]->setBlocking(false, false);
-    cAppMan::TheAppMan->Pictures->func_001F4440();
+    cAppMan::TheAppMan->Pictures->placeOverlayPictures();
     if (gGameData.Roster.Mode == kGameModeLesson) {
         cAppMan::TheAppMan->Pictures->loadOverlayPictures(0x2CA, 0);
     } else {
@@ -1002,8 +1002,8 @@ void cBackdropOverlay::updateTextMove()
             TextStepChangeX = 0.0f;
         }
     }
-    MenuFont->Unknown20 = TextX;
-    TitleFont->Unknown20 = TextX;
+    MenuFont->ShiftX = TextX;
+    TitleFont->ShiftX = TextX;
 }
 #endif
 
@@ -2503,17 +2503,17 @@ void cPopFinishOverlay::updateOverlay()
                         const tRaceRoster* roster = gGameData.getRoster();
                         if (roster->Count < 2) {
                             switch (getShowoffMedal(score, roster->Course)) {
-                            case 0:
+                            case kMedalGold:
                                 Entries[i].Place[0] = '1';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_GOLD;
                                 Entries[i].ShowsPlace = true;
                                 break;
-                            case 1:
+                            case kMedalSilver:
                                 Entries[i].Place[0] = '2';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_SILVER;
                                 Entries[i].ShowsPlace = true;
                                 break;
-                            case 2:
+                            case kMedalBronze:
                                 Entries[i].Place[0] = '3';
                                 Entries[i].MedalPicture = PICTURE_MEDAL_BRONZE;
                                 Entries[i].ShowsPlace = true;
@@ -2546,13 +2546,13 @@ void cPopFinishOverlay::updateOverlay()
                     int medal = getRaceMedal(place);
                     Entries[i].Place[0] = place + '1';
                     switch (medal) {
-                    case 0:
+                    case kMedalGold:
                         Entries[i].MedalPicture = PICTURE_MEDAL_GOLD;
                         break;
-                    case 1:
+                    case kMedalSilver:
                         Entries[i].MedalPicture = PICTURE_MEDAL_SILVER;
                         break;
-                    case 2:
+                    case kMedalBronze:
                         Entries[i].MedalPicture = PICTURE_MEDAL_BRONZE;
                         break;
                     default:
@@ -5624,14 +5624,14 @@ void cSelectNextVenueOverlay::onShow(int arg)
     static unsigned short texts[13][0x28];
     cBackdropOverlay::onShow(arg);
     SelectedLine = 0;
-    int kind = gGameData.NextMode;
-    if (kind == PRIZE_KIND_SSX_COURSE) {
+    int mode = gGameData.NextMode;
+    if (mode == kGameModePracticeFreeride) {
         NumVenues = kNumVenues;
         NumLines = kNumVenues + 2;
         for (int i = 0; i < kNumVenues; i++) {
             Venues[i] = getVenue(i);
         }
-    } else if (kind == PRIZE_KIND_BOARD || kind == PRIZE_KIND_COURSE || kind == PRIZE_KIND_MEDAL) {
+    } else if (mode == kGameModeCircuitRace || mode == kGameModePracticeRace || mode == kGameModePracticeTimedRace) {
         NumVenues = kNumRaceVenues;
         NumLines = kNumRaceVenues + 2;
         for (int i = 0; i < kNumRaceVenues; i++) {
@@ -5644,7 +5644,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
             Venues[i] = getShowoffVenue(i);
         }
     }
-    if (kind == PRIZE_KIND_CHARACTER) {
+    if (mode == kGameModePracticeShowoff) {
         NumLines++;
         NumVenues++;
         Venues[kNumShowoffVenues] = kVenuePipedream;
@@ -5865,13 +5865,13 @@ void cSelectNextVenueOverlay::renderFront()
         for (int i = 0; i < NumVenues; i++) {
             unsigned short medal[16];
             switch (gGameData.getMedal(gGameData.NextMode, Venues[i])) {
-            case 0:
+            case kMedalGold:
                 copyText(medal, appText(kMEDAL_gold_camelcaps));
                 break;
-            case 1:
+            case kMedalSilver:
                 copyText(medal, appText(kMEDAL_silver_camelcaps));
                 break;
-            case 2:
+            case kMedalBronze:
                 copyText(medal, appText(kMEDAL_bronze_camelcaps));
                 break;
             default:

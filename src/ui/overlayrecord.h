@@ -24,7 +24,17 @@ struct tOverlayRecord {
     /* 0x18 */ float TexBottom;
 };
 
-// Draw a picture record; the second repeats the picture.
+// How a picture is drawn, as bits (our names).
+enum ePictureFlags {
+    PICTURE_MIRRORED = 1,
+    PICTURE_UPSIDE_DOWN = 2,
+    PICTURE_FROM_BOTTOM = 4, // y is its bottom edge
+    PICTURE_FROM_RIGHT = 8, // x is its right edge
+    PICTURE_ON_SIDE = 0x10,
+    PICTURE_CENTRED_X = 0x20,
+    PICTURE_CENTRED_Y = 0x40,
+};
+
 // Descriptive name: Draws an overlay picture at a size.
 void drawPictureSized(void* record, float x, float y, float width, float height, int flags);
 

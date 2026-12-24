@@ -113,7 +113,7 @@ void cTransitionMan::renderFade()
         graphics->IdentityView();
         graphics->SetDrawLayer(0x13);
         graphics->SetDepthMask(1);
-        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetBlendMode(Unknown78);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(Alpha, Colour);

@@ -256,7 +256,7 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     unsigned short texture = kNoTexture;
     unsigned short lightMap = kNoTexture;
     gfxMan->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
-    gfxMan->SetSecondTextureMode(1, 1);
+    gfxMan->SetSecondTextureMode(GM_SECOND_INVERT, 1);
     gfxMan->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     gfxMan->SetTextureClamp(GM_CLAMP_NONE, 1);
     for (int i = 0; i < PATCHLIST_MIXED; i++) {
@@ -376,9 +376,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                     writePatch(packet, 4, entry, list, program);
                     vifPtr = packet + 18;
                     end = packet + 16;
-                    gfxMan->SetSecondTextureMode(1, 1);
+                    gfxMan->SetSecondTextureMode(GM_SECOND_INVERT, 1);
                     gfxMan->AddDMAToWorld(packet, end, false);
-                    gfxMan->SetSecondTextureMode(2, 1);
+                    gfxMan->SetSecondTextureMode(GM_SECOND_SUBTRACT, 1);
                     second = entry->FirstProgram + 2;
                     for (j = 0; j < numHits; j++) {
                         packet = vifPtr;
@@ -448,9 +448,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                 writePatch(packet, 6, entry, list, program);
                 vifPtr = packet + 20;
                 end = packet + 18;
-                gfxMan->SetSecondTextureMode(1, 1);
+                gfxMan->SetSecondTextureMode(GM_SECOND_INVERT, 1);
                 gfxMan->AddDMAToWorld(packet, end, false);
-                gfxMan->SetSecondTextureMode(2, 1);
+                gfxMan->SetSecondTextureMode(GM_SECOND_SUBTRACT, 1);
                 second = entry->FirstProgram + 2;
                 for (j = 0; j < numHits; j++) {
                     packet = vifPtr;

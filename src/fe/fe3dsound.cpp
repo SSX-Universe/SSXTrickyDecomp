@@ -231,25 +231,25 @@ void cFE3DSound::playSound(int value)
         gpBXAudio->PlayVolumeSample(-1);
         break;
     case kFESound_MasterVolume:
-        gpBXAudio->PlayVolumeSample(0);
+        gpBXAudio->PlayVolumeSample(keVolumeControl_Master);
         break;
     case kFESound_MCSpeechVolume:
-        gpBXAudio->PlayVolumeSample(2);
+        gpBXAudio->PlayVolumeSample(keVolumeControl_PA);
         break;
     case 20:
         gpBXAudio->func_00212680();
         break;
     case kFESound_CharacterSpeechVolume:
-        gpBXAudio->PlayVolumeSample(3);
+        gpBXAudio->PlayVolumeSample(keVolumeControl_Character);
         break;
     case kFESound_SFXVolume:
-        gpBXAudio->PlayVolumeSample(4);
+        gpBXAudio->PlayVolumeSample(keVolumeControl_SFX);
         break;
     case kFESound_ArcadeSFX:
         gpBXAudio->func_00212680();
         break;
     case 24:
-        gpBXAudio->PlayVolumeSample(1);
+        gpBXAudio->PlayVolumeSample(keVolumeControl_Music);
         break;
     }
 }

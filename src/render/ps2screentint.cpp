@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers is the one that retail's .rodata shows.
 #include "bx/appman.h"
 #include "render/ps2bezierman.h"
 #include "render/lightmangeneric.h"
@@ -13,19 +12,18 @@
 #include <string.h>
 #include "render/ps2screentint.h"
 
-// The orders of the 4 and 8 bit texture swizzles (SSX 3's kSwizzle4Order, kSwizzle8Order, and the block and column orders
-// of each).
-// Descriptive name: SSX 3 (descriptive): kSwizzle4Order at 0x0044B9E0.
+// Where the texels and blocks of a 4 or 8 bit texture go when it is swizzled, so that it can be sent as 32 bit data.
+// Descriptive name.
 extern unsigned int kSwizzle4Order[256];
-// Descriptive name: SSX 3 (descriptive): kSwizzle8Order at 0x0044BDE0.
+// Descriptive name.
 extern unsigned int kSwizzle8Order[128];
-// Descriptive name: SSX 3 (descriptive): kSwizzleBlockOrderA at 0x0044BFE0.
+// Descriptive name.
 extern unsigned int kSwizzleBlockOrderA[32];
-// Descriptive name: SSX 3 (descriptive): kSwizzleColumnOrderA at 0x0044C060.
+// Descriptive name.
 extern unsigned int kSwizzleColumnOrderA[32];
-// Descriptive name: SSX 3 (descriptive): kSwizzleBlockOrderB at 0x0044C0E0.
+// Descriptive name.
 extern unsigned int kSwizzleBlockOrderB[32];
-// Descriptive name: SSX 3 (descriptive): kSwizzleColumnOrderB at 0x0044C160.
+// Descriptive name.
 extern unsigned int kSwizzleColumnOrderB[32];
 
 inline tARGB operator*(const tARGB& a, float scale)
@@ -52,7 +50,7 @@ inline tARGB operator+(const tARGB& a, const tARGB& b)
 INCLUDE_ASM("render/ps2screentint", Swizzle4Block__10cPS2TexManPUcT1);
 #ifdef SKIP_ASM
 // Swizzles four 64-byte blocks of 4-bit texels through the kSwizzle4Order nibble order (the odd blocks use its
-// second half), two nibbles per output byte (unnamed).
+// second half), two nibbles per output byte.
 int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 {
     unsigned int n = 0;
@@ -85,7 +83,7 @@ int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 
 INCLUDE_ASM("render/ps2screentint", Swizzle8Block__10cPS2TexManPUcT1);
 #ifdef SKIP_ASM
-// Swizzles four 64-byte blocks through the kSwizzle8Order byte order (the odd blocks use its second half) (unnamed).
+// Swizzles four 64-byte blocks through the kSwizzle8Order byte order (the odd blocks use its second half).
 int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
 {
     int n = 0;
@@ -104,7 +102,7 @@ int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
 
 INCLUDE_ASM("render/ps2screentint", Swizzle4Tile__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
-// A row of a swizzle block, copied whole (no source name).
+// A row of a swizzle block, copied whole.
 struct tSwizzleRow16 {
     unsigned char b[16];
 };
@@ -114,7 +112,7 @@ struct tTexRow32 {
 };
 
 // Rearranges a 4-bit texture tile block by block: block (x, y) of the source goes through Swizzle4Block and lands in
-// the slot the two tables give (unnamed). The row pitches are fixed (0x40 in, 0x100 out).
+// the slot the two tables give. The row pitches are fixed (0x40 in, 0x100 out).
 int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned char* dst)
 {
     int slotX[32];
@@ -165,7 +163,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
 INCLUDE_ASM("render/ps2screentint", Swizzle8Tile__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
 // Rearranges an 8-bit texture tile block by block: block (x, y) of the source goes through Swizzle8Block and lands in
-// the slot the two tables give (unnamed). The row pitches are fixed (0x80 in, 0x100 out).
+// the slot the two tables give. The row pitches are fixed (0x80 in, 0x100 out).
 int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned char* dst)
 {
     int slotX[32];
@@ -215,7 +213,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
 
 INCLUDE_ASM("render/ps2screentint", Swizzle4__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
-// Rearranges a whole 4-bit texture in 128x128 tiles through Swizzle4Tile (unnamed; no caller). Returns -1 when a
+// Rearranges a whole 4-bit texture in 128x128 tiles through Swizzle4Tile (nothing calls it). Returns -1 when a
 // side is not a power of two up to 1024.
 int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned char* dst)
 {
@@ -290,7 +288,7 @@ int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned cha
 
 INCLUDE_ASM("render/ps2screentint", Swizzle8__10cPS2TexManiiPcT3);
 #ifdef SKIP_ASM
-// Rearranges a whole 8-bit texture in 128x64 tiles through Swizzle8Tile (unnamed). Returns -1 when a side is
+// Rearranges a whole 8-bit texture in 128x64 tiles through Swizzle8Tile. Returns -1 when a side is
 // not a power of two up to 1024.
 int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
 {
@@ -365,8 +363,7 @@ int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
 
 INCLUDE_ASM("render/ps2screentint", drawPictureSized__FPvffffi);
 #ifdef SKIP_ASM
-// Draws a texture's rectangle. The flags: 1 mirrors it, 2 turns it upside down, 4 and 8 put (x, y) at the bottom and at
-// the right, 0x10 turns it on its side, 0x20 and 0x40 centre it.
+// Draws a picture; flags are ePictureFlags.
 void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
@@ -380,38 +377,38 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    if (flags & 1) {
+    if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
     }
-    if (flags & 2) {
+    if (flags & PICTURE_UPSIDE_DOWN) {
         top = bottom;
         bottom = oldTop;
     }
-    if (flags & 4) {
-        drawY -= (flags & 0x10) ? width : height;
+    if (flags & PICTURE_FROM_BOTTOM) {
+        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
     }
-    if (flags & 8) {
-        drawX -= (flags & 0x10) ? height : width;
+    if (flags & PICTURE_FROM_RIGHT) {
+        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
     }
-    if (flags & 0x60) {
-        if (flags & 0x10) {
-            if (flags & 0x20) {
+    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
+        if (flags & PICTURE_ON_SIDE) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= height * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= width * 0.5f;
             }
         } else {
-            if (flags & 0x20) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= width * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= height * 0.5f;
             }
         }
     }
-    if (flags & 0x10) {
+    if (flags & PICTURE_ON_SIDE) {
         gShapeRenderer.drawRotRect(drawX, drawY, height, width, top, left, right, bottom);
     } else {
         gShapeRenderer.drawTexturedRect(drawX, drawY, width, height, top, left, right, bottom);
@@ -441,7 +438,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
     tARGB topRight = colour1;
     tARGB bottomLeft = colour2;
     tARGB bottomRight = colour3;
-    if (flags & 1) {
+    if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
         tARGB colour = topLeft;
@@ -451,7 +448,7 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         bottomLeft = bottomRight;
         bottomRight = colour;
     }
-    if (flags & 2) {
+    if (flags & PICTURE_UPSIDE_DOWN) {
         top = bottom;
         bottom = oldTop;
         tARGB colour = topLeft;
@@ -461,30 +458,30 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
         topRight = bottomRight;
         bottomRight = colour;
     }
-    if (flags & 4) {
-        drawY -= (flags & 0x10) ? width : height;
+    if (flags & PICTURE_FROM_BOTTOM) {
+        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
     }
-    if (flags & 8) {
-        drawX -= (flags & 0x10) ? height : width;
+    if (flags & PICTURE_FROM_RIGHT) {
+        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
     }
-    if (flags & 0x60) {
-        if (flags & 0x10) {
-            if (flags & 0x20) {
+    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
+        if (flags & PICTURE_ON_SIDE) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= height * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= width * 0.5f;
             }
         } else {
-            if (flags & 0x20) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= width * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= height * 0.5f;
             }
         }
     }
-    if (flags & 0x10) {
+    if (flags & PICTURE_ON_SIDE) {
         gShapeRenderer.drawRotRect(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left,
             right, bottom);
     } else {
@@ -516,24 +513,24 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     }
     float tileWidth = width / tilesX;
     float tileHeight = height / tilesY;
-    if (flags & 1) {
+    if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
     }
-    if (flags & 2) {
+    if (flags & PICTURE_UPSIDE_DOWN) {
         top = bottom;
         bottom = oldTop;
     }
-    if (flags & 4) {
+    if (flags & PICTURE_FROM_BOTTOM) {
         drawY -= height;
     }
-    if (flags & 8) {
+    if (flags & PICTURE_FROM_RIGHT) {
         drawX -= width;
     }
-    if (flags & 0x20) {
+    if (flags & PICTURE_CENTRED_X) {
         drawX -= width * 0.5f;
     }
-    if (flags & 0x40) {
+    if (flags & PICTURE_CENTRED_Y) {
         drawY -= height * 0.5f;
     }
     int rows = static_cast<int>(tilesY);
@@ -545,7 +542,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     if (rows) {
         for (i = 0; i < rows; i++) {
             tileX = drawX;
-            if (flags & 0x10) {
+            if (flags & PICTURE_ON_SIDE) {
                 for (j = 0; j < columns; j++) {
                     gShapeRenderer.drawRotRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                     tileX += tileWidth;
@@ -569,7 +566,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     }
     if (rows != tilesY) {
         tileX = drawX;
-        if (flags & 0x10) {
+        if (flags & PICTURE_ON_SIDE) {
             left += (right - left) * (1.0f - (tilesY - rows));
             tileHeight = drawY + height - tileY;
             for (j = 0; j < columns; j++) {
@@ -623,7 +620,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
     }
     float tileWidth = width / tilesX;
     float tileHeight = height / tilesY;
-    if (flags & 1) {
+    if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
         tARGB colour = topLeft;
@@ -633,7 +630,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
         bottomLeft = bottomRight;
         bottomRight = colour;
     }
-    if (flags & 2) {
+    if (flags & PICTURE_UPSIDE_DOWN) {
         top = bottom;
         bottom = oldTop;
         tARGB colour = topLeft;
@@ -643,23 +640,23 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
         topRight = bottomRight;
         bottomRight = colour;
     }
-    if (flags & 0x10) {
+    if (flags & PICTURE_ON_SIDE) {
         tARGB colour = topLeft;
         topLeft = topRight;
         topRight = bottomRight;
         bottomRight = bottomLeft;
         bottomLeft = colour;
     }
-    if (flags & 4) {
+    if (flags & PICTURE_FROM_BOTTOM) {
         drawY -= height;
     }
-    if (flags & 8) {
+    if (flags & PICTURE_FROM_RIGHT) {
         drawX -= width;
     }
-    if (flags & 0x20) {
+    if (flags & PICTURE_CENTRED_X) {
         drawX -= width * 0.5f;
     }
-    if (flags & 0x40) {
+    if (flags & PICTURE_CENTRED_Y) {
         drawY -= height * 0.5f;
     }
     int rows = static_cast<int>(tilesY);
@@ -685,7 +682,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
             tARGB rightTop;
             tARGB rightBottom;
             tileX = drawX;
-            if (flags & 0x10) {
+            if (flags & PICTURE_ON_SIDE) {
                 leftTop = rowLeft;
                 leftBottom = nextLeft;
                 for (int j = 0; j < columns; j++) {
@@ -749,7 +746,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
         tARGB leftBottom = bottomLeft;
         tARGB rightBottom = bottomRight;
         tileX = drawX;
-        if (flags & 0x10) {
+        if (flags & PICTURE_ON_SIDE) {
             float lastLeft = left + (right - left) * (1.0f - (tilesY - rows));
             float lastHeight = drawY + height - tileY;
             for (int j = 0; j < columns; j++) {
@@ -821,33 +818,33 @@ void drawPictureRotated(void* object, float angle, float x, float y, int flags, 
     float right = record->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    if (flags & 1) {
+    if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
     }
-    if (flags & 2) {
+    if (flags & PICTURE_UPSIDE_DOWN) {
         top = bottom;
         bottom = oldTop;
     }
-    if (flags & 4) {
-        drawY -= (flags & 0x10) ? width : height;
+    if (flags & PICTURE_FROM_BOTTOM) {
+        drawY -= (flags & PICTURE_ON_SIDE) ? width : height;
     }
-    if (flags & 8) {
-        drawX -= (flags & 0x10) ? height : width;
+    if (flags & PICTURE_FROM_RIGHT) {
+        drawX -= (flags & PICTURE_ON_SIDE) ? height : width;
     }
-    if (flags & 0x60) {
-        if (flags & 0x10) {
-            if (flags & 0x20) {
+    if (flags & (PICTURE_CENTRED_X | PICTURE_CENTRED_Y)) {
+        if (flags & PICTURE_ON_SIDE) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= height * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= width * 0.5f;
             }
         } else {
-            if (flags & 0x20) {
+            if (flags & PICTURE_CENTRED_X) {
                 drawX -= width * 0.5f;
             }
-            if (flags & 0x40) {
+            if (flags & PICTURE_CENTRED_Y) {
                 drawY -= height * 0.5f;
             }
         }
@@ -862,8 +859,6 @@ static tOverlayRecord D_003D20F0; // nothing refers to it
 
 INCLUDE_ASM("render/ps2screentint", _GLOBAL_$I$Swizzle4Block__10cPS2TexManPUcT1);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
 unsigned int kSwizzle4Order[256] = {
     0x00, 0x44, 0x08, 0x4C, 0x10, 0x54, 0x18, 0x5C,
     0x01, 0x45, 0x09, 0x4D, 0x11, 0x55, 0x19, 0x5D,

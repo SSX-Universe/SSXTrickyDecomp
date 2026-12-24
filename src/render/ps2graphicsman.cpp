@@ -232,7 +232,7 @@ void cPS2GraphicsMan::Init()
     mDrawStateMan->Init();
     mBezierMan = new ("BEZ MAN", 0) cPS2BezierMan;
     mBezierMan->Init();
-    gPS2IntC.func_001C0920();
+    gPS2IntC.init();
     SetDefaultDrawState();
     DitherEnable = 1;
     long dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
@@ -267,7 +267,7 @@ void cPS2GraphicsMan::Purge()
     delete mTexMan;
     mDrawStateMan->Purge();
     delete mDrawStateMan;
-    gPS2IntC.func_001C0958();
+    gPS2IntC.purge();
 }
 #endif
 
@@ -1798,24 +1798,24 @@ void cPS2GraphicsMan::PurgeTextures()
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockType);
 #ifdef SKIP_ASM
-// Makes a texture from a shape: 4 bit shapes take their palette from the image that follows them.
+// Makes a texture from a shape: 8 bit shapes take their palette from the image that follows them.
 int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType)
 {
-    int texelFormat = 0;
-    int clutFormat = 0;
+    int texelFormat = GM_TEXEL_ARGB8888;
+    int clutFormat = GM_CLUT_NONE;
     const char* clut = 0;
     switch (shape->type) {
-    case 2: {
-        texelFormat = 4;
+    case SHAPETYPE_8BIT: {
+        texelFormat = GM_TEXEL_INDEX8;
         clut = reinterpret_cast<const char*>(nextShape(shape) + 1);
-        clutFormat = 1;
+        clutFormat = GM_CLUT_ARGB8888;
         break;
     }
-    case 3:
-        texelFormat = 2;
+    case SHAPETYPE_16BIT:
+        texelFormat = GM_TEXEL_ARGB1555;
         break;
-    case 5:
-        texelFormat = 0;
+    case SHAPETYPE_32BIT:
+        texelFormat = GM_TEXEL_ARGB8888;
         break;
     }
     return AddTexture(reinterpret_cast<const char*>(shape + 1), name, shape->width, shape->height,

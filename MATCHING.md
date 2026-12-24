@@ -1972,10 +1972,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `cRandom::func_002401B0(cBxReplayFrame *)` | Matching | 100.00% | 24 |
 | `cRandom::func_002401C8(cBxReplayFrame *)` | Matching | 100.00% | 24 |
-| `func_00240370()` | Matching | 100.00% | 56 |
 | `cRandom::init` | Matching | 100.00% | 16 |
 | `cRandom::random` | Matching | 100.00% | 224 |
 | `cRandom::seed(unsigned int)` | Matching | 100.00% | 176 |
+| `waitGifDma()` | Matching | 100.00% | 56 |
 
 ### `camera/bxcamera` (descriptive)
 
@@ -5659,11 +5659,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_infosize` | Matching | 100.00% | 96 |
 | `REAL__MEM_alloc` | Matching | 100.00% | 40 |
 | `_MEM_allocalign` | Matching | 100.00% | 32 |
 | `_MEM_allocaligna` | Matching | 100.00% | 1360 |
 | `_MEM_allocz` | Matching | 100.00% | 40 |
-| `func_002CC9A0` | Matching | 100.00% | 96 |
 
 ### `mem/memblock`
 
@@ -5681,12 +5681,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `MEMCLASS_create` | Matching | 100.00% | 648 |
 | `MEMCLASS_getfree` | Matching | 100.00% | 72 |
+| `MEMCLASS_init` | Matching | 100.00% | 40 |
+| `MEMCLASS_largestunused` | Matching | 100.00% | 136 |
 | `MEMCLASS_purge` | Matching | 100.00% | 104 |
 | `MEMCLASS_remove` | Matching | 100.00% | 112 |
+| `MEM_largestunused` | Matching | 100.00% | 144 |
 | `MEM_totalunused` | Matching | 100.00% | 88 |
-| `func_002CD250` | Matching | 100.00% | 40 |
-| `func_002CD620` | Matching | 100.00% | 144 |
-| `func_002CD6B0` | Matching | 100.00% | 136 |
 | `func_002CD790` | Matching | 100.00% | 8 |
 
 ### `mem/memfree`
@@ -5703,10 +5703,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_init` | Matching | 100.00% | 32 |
 | `MEM_initadr` | Matching | 100.00% | 136 |
-| `func_002CD820` | Matching | 100.00% | 112 |
-| `func_002CD890` | Matching | 100.00% | 32 |
-| `func_002CD8B0` | Matching | 100.00% | 224 |
+| `MEM_initsize` | Matching | 100.00% | 112 |
+| `MEM_restore` | Matching | 100.00% | 224 |
 
 ### `mem/memvalid`
 
@@ -5714,13 +5714,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_checksum(const void*, int)` | Matching (hand-written asm) | 100.00% | 200 |
 | `checkAllClasses()` | Matching | 100.00% | 116 |
-| `func_00252248` | Matching | 100.00% | 104 |
-| `func_002CDCC8` | Matching | 100.00% | 248 |
-| `func_002CDDC0` | Matching | 100.00% | 176 |
-| `func_002CDE70` | Matching | 100.00% | 152 |
-| `func_002CDF08` | Matching | 100.00% | 208 |
-| `func_002CE04C(const void*, int)` | Matching (hand-written asm) | 100.00% | 200 |
+| `checkclass` | Matching | 100.00% | 208 |
+| `checkfreelink` | Matching | 100.00% | 104 |
+| `checkfreelist` | Matching | 100.00% | 152 |
+| `checklinks` | Matching | 100.00% | 176 |
+| `checksentinel` | Matching | 100.00% | 248 |
 
 ### `mem/resize`
 
@@ -5728,11 +5728,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_name` | Matching | 100.00% | 88 |
 | `MEM_size` | Matching | 100.00% | 8 |
 | `MEM_tailsize` | Matching | 100.00% | 32 |
+| `MEM_type` | Matching | 100.00% | 8 |
 | `_MEM_resize` | Matching | 100.00% | 584 |
-| `func_002CD9B8` | Matching | 100.00% | 88 |
-| `func_002CDA10` | Matching | 100.00% | 8 |
 
 ### `object/animobject`
 
@@ -6470,8 +6470,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C34D8` | Matching | 100.00% | 104 |
-| `func_002C3540` | Matching | 100.00% | 496 |
+| `BTREE_chase` | Matching | 100.00% | 104 |
+| `BTREE_decompress` | Matching | 100.00% | 496 |
 
 ### `realcore/codec/cmn/huffdecode` (descriptive)
 
@@ -6977,12 +6977,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2IntC::func_001C08A8` | Matching | 100.00% | 72 |
-| `cPS2IntC::func_001C08F0` | Matching | 100.00% | 48 |
-| `cPS2IntC::func_001C0920` | Matching | 100.00% | 56 |
-| `cPS2IntC::func_001C0958` | Matching | 100.00% | 56 |
-| `cPS2IntC::func_001C0990` | Matching | 100.00% | 56 |
+| `cPS2IntC::addHandlers` | Matching | 100.00% | 72 |
 | `cPS2IntC::func_001C09C8` | Matching | 100.00% | 8 |
+| `cPS2IntC::init` | Matching | 100.00% | 56 |
+| `cPS2IntC::purge` | Matching | 100.00% | 56 |
+| `cPS2IntC::removeHandlers` | Matching | 100.00% | 48 |
+| `cPS2IntC::resetCounters` | Matching | 100.00% | 56 |
 | `restoreRegisters(const unsigned long*)` | Matching (hand-written asm) | 100.00% | 272 |
 | `saveRegisters(unsigned long*)` | Matching (hand-written asm) | 100.00% | 400 |
 | `vif1IntcHandler(int)` | Matching | 100.00% | 104 |
@@ -7097,13 +7097,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001CAE48` | Matching (inline copy) | 100.00% | 48 |
 | `func_001CAE78` | Matching (inline copy) | 100.00% | 64 |
 | `func_001CAEB8` | Matching (inline copy) | 100.00% | 64 |
+| `cFogVolume::init(tPS2ParticleModel *)` | Matching | 100.00% | 8 |
+| `cPS2FogVolume::init(tPS2ParticleModel *)` | Matching | 100.00% | 496 |
 | `cFogObjMan::render` | Matching | 100.00% | 1392 |
-| `cFogVolume::unknownSlot1(tPS2ParticleModel *)` | Matching | 100.00% | 8 |
-| `cPS2FogVolume::unknownSlot1(tPS2ParticleModel *)` | Matching | 100.00% | 496 |
+| `cFogVolume::render(t4Matrix const &, int, float)` | Matching | 100.00% | 8 |
+| `cPS2FogVolume::render(t4Matrix const &, int, float)` | Matching | 100.00% | 1928 |
 | `cFogVolume::unknownSlot2` | Matching | 100.00% | 8 |
 | `cPS2FogVolume::unknownSlot2` | Matching | 100.00% | 8 |
-| `cFogVolume::unknownSlot3(t4Matrix const &, int, float)` | Matching | 100.00% | 8 |
-| `cPS2FogVolume::unknownSlot3(t4Matrix const &, int, float)` | Matching | 100.00% | 1928 |
 | `cFogObjMan::update` | Matching | 100.00% | 8 |
 
 ### `render/font`
@@ -7186,7 +7186,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tNodeEffect::~tNodeEffect(void)` | Matching | 100.00% | 32 |
 | `tNodeEffect::tNodeEffect(void)` | Matching | 100.00% | 8 |
 | `tParticleEmitter::calcBoundBox(tBoundBox &)` | Matching | 100.00% | 10536 |
-| `tNodeEffect::func_001D8AC8(float)` | Matching | 100.00% | 56 |
 | `func_001D8DC0` | Matching (inline copy) | 100.00% | 48 |
 | `func_001D8DF0(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `tNodeEffect::init(t4Matrix const &, tParticleData const *)` | Matching | 100.00% | 1592 |
@@ -7203,6 +7202,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tParticleEmitter::setPlane(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 200 |
 | `tParticleEmitter::setPoint(t4Vector const &)` | Matching | 100.00% | 72 |
 | `tParticleEmitter::setSize(float, float)` | Matching | 100.00% | 24 |
+| `tNodeEffect::setTime(float)` | Matching | 100.00% | 56 |
 | `tParticleEmitter::setTime(float)` | Matching | 100.00% | 16 |
 | `tParticleEmitter::setVelocity(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 336 |
 | `tParticleEmitter::setVelocity(t4Vector const &, float)` | Matching | 100.00% | 544 |
@@ -7240,10 +7240,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPictureMan::func_001F1520` | Matching | 100.00% | 96 |
-| `cPictureMan::func_001F1580` | Matching | 100.00% | 11968 |
-| `cPictureMan::func_001F4440` | Matching | 100.00% | 15080 |
-| `cPictureMan::func_001F7F28` | Matching | 100.00% | 3440 |
+| `cPictureMan::clearPictures` | Matching | 100.00% | 96 |
+| `cPictureMan::placeFrontEndPictures` | Matching | 100.00% | 11968 |
+| `cPictureMan::placeLoadingPictures` | Matching | 100.00% | 3440 |
+| `cPictureMan::placeOverlayPictures` | Matching | 100.00% | 15080 |
 
 ### `render/pictureman` (descriptive)
 
@@ -7254,9 +7254,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `global constructors keyed to cPictureMan::setFrontEndPictures(void *)` | Matching | 100.00% | 56 |
 | `cPictureMan::copyPicture(int, int)` | Matching | 100.00% | 88 |
 | `cPictureMan::createSpareTextures` | Matching | 100.00% | 344 |
-| `cPictureMan::func_001F9E78(int)` | Matching | 100.00% | 24 |
 | `func_001FA0C8` | Matching (inline copy) | 100.00% | 64 |
 | `getPicture(void*, int)` | Matching | 100.00% | 40 |
+| `cPictureMan::getSparePicture(int)` | Matching | 100.00% | 24 |
 | `loadDVDPictures(void*, int, int)` | Matching | 100.00% | 136 |
 | `cPictureMan::loadFrontEndPictures(int, int)` | Matching | 100.00% | 136 |
 | `cPictureMan::loadLoadingPictures(int, int)` | Matching | 100.00% | 136 |
@@ -7561,19 +7561,19 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUnknown1F10C0::~cUnknown1F10C0(void)` | Matching | 100.00% | 152 |
+| `cValueSequence::~cValueSequence(void)` | Matching | 100.00% | 152 |
 | `cValueTimeline::~cValueTimeline(void)` | Matching | 100.00% | 32 |
-| `cUnknown1F10C0::cUnknown1F10C0(void)` | Matching | 100.00% | 104 |
+| `cValueSequence::cValueSequence(void)` | Matching | 100.00% | 104 |
 | `cValueTimeline::cValueTimeline(void)` | Matching | 100.00% | 8 |
-| `cUnknown1F10C0::addRecord(int, int, int, int, int, int)` | Matching | 100.00% | 152 |
-| `cUnknown1F10C0::advanceStep` | Matching | 100.00% | 152 |
+| `cValueSequence::addRecord(int, int, int, int, int, int)` | Matching | 100.00% | 152 |
+| `cValueSequence::advanceStep` | Matching | 100.00% | 152 |
 | `tBoarderRenderRecord::draw(tBoarderRenderMatrix *)` | Matching | 100.00% | 1416 |
 | `func_001F14E0` | Matching (inline copy) | 100.00% | 64 |
-| `cUnknown1F10C0::getCount(int)` | Matching | 100.00% | 64 |
-| `cUnknown1F10C0::getValue(int)` | Matching | 100.00% | 88 |
+| `cValueSequence::getCount(int)` | Matching | 100.00% | 64 |
+| `cValueSequence::getValue(int)` | Matching | 100.00% | 88 |
 | `cValueTimeline::getValue` | Matching | 100.00% | 376 |
-| `cUnknown1F10C0::reset` | Matching | 100.00% | 120 |
-| `cUnknown1F10C0::update` | Matching | 100.00% | 224 |
+| `cValueSequence::reset` | Matching | 100.00% | 120 |
+| `cValueSequence::update` | Matching | 100.00% | 224 |
 | `cValueTimeline::update` | Matching | 100.00% | 200 |
 
 ### `render/vu0patch`
@@ -7799,8 +7799,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SHAPE_count` | Matching (hand-written asm) | 100.00% | 12 |
 | `SHAPE_longname` | Matching | 100.00% | 80 |
-| `func_002C2660` | Matching (hand-written asm) | 100.00% | 12 |
 
 ### `shape/cmn/shpsubs`
 
@@ -7825,10 +7825,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `S3_decompress` | Matching | 100.00% | 200 |
+| `S3_format` | Matching | 100.00% | 64 |
+| `S3_unpacksize` | Matching | 100.00% | 56 |
 | `ShapeUnpack` | Matching | 100.00% | 288 |
-| `func_002C2B80` | Matching | 100.00% | 56 |
-| `func_002C2BB8` | Matching | 100.00% | 64 |
-| `func_002C2D18` | Matching | 100.00% | 200 |
 | `s3DecodeRow` | Matching | 100.00% | 952 |
 
 ### `shape/cmn/unpackstream` (descriptive)
@@ -7838,7 +7838,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `UnpackStreamingShape` | Matching | 100.00% | 528 |
-| `func_002C2088` | Partial | 99.30% | 656 |
+| `unpackMipmaps` | Partial | 99.30% | 656 |
 
 ### `snd/cmn/SNDI_cos`
 

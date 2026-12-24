@@ -449,8 +449,8 @@ void cGameData::saveRecords()
     }
     for (i = 0; i < RIDER_COUNT; i++) {
         if (players[i] != 4) {
-            if (func_002CE04C(&Options.Records[i], sizeof(tRiderSetup))
-                != func_002CE04C(records[i], sizeof(tRiderSetup))) {
+            if (MEM_checksum(&Options.Records[i], sizeof(tRiderSetup))
+                != MEM_checksum(records[i], sizeof(tRiderSetup))) {
                 Options.Records[i] = *records[i];
                 HasUnsavedChanges = true;
             }

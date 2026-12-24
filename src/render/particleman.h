@@ -4,8 +4,7 @@
 #include "bx/bxobjnode.h"
 #include "math/vector.h"
 
-// The allocation labelled "dynamic particles" holds 250 linked records of 0x80 bytes.
-// Descriptive names, the members' too, from what updateSlot does with them.
+// Descriptive names, the members' too: one particle of an emitter that moves.
 struct tDynamicParticle {
     /* 0x00 */ tDynamicParticle* Prev;
     /* 0x04 */ tDynamicParticle* Next;
@@ -20,7 +19,7 @@ struct tDynamicParticle {
     /* 0x70 */ t4Vector ColourStep;
 };
 
-// Descriptive names, as above. Size 0xE0.
+// Descriptive names: how an emitter makes its particles. A member with an R at its end is how much the one before varies.
 struct tParticleSettings {
     /* 0x00 */ float Count; // the particles made in a tick, and how much that varies
     /* 0x04 */ float CountR;
@@ -44,7 +43,7 @@ struct tParticleSettings {
     /* 0xD0 */ float Brightness;
 };
 
-// descriptive name
+// Descriptive name: an emitter and its particles.
 struct tParticleSlot {
     /* 0x00 */ int Active;
     /* 0x04 */ tDynamicParticle* Head;
@@ -53,6 +52,11 @@ struct tParticleSlot {
     /* 0x10 */ tParticleSettings Settings;
 };
 
+// Descriptive names.
+#define MAX_PARTICLE_SLOTS 12
+#define MAX_DYNAMIC_PARTICLES 250
+
+// The emitters that move, and their particles.
 class cParticleMan : public cBxObjNode {
 public:
     cParticleMan(int bucket);
@@ -71,11 +75,11 @@ public:
     int updateSlot(int index, const t4Vector& position, const t4Vector& velocity);
     // Descriptive name: Draws the particles of an emitter slot.
     int renderSlot(int index);
-    virtual void update(); // slot 1 of retail's table (0x00392D30)
+    virtual void update();
     virtual void render();
 
     /* 0x00C */ int ActiveSlots;
-    /* 0x010 */ tParticleSlot Slots[12];
+    /* 0x010 */ tParticleSlot Slots[MAX_PARTICLE_SLOTS];
     /* 0xB50 */ tDynamicParticle* Pool;
     /* 0xB54 */ int FreeCount;
     /* 0xB58 */ tDynamicParticle* FreeList;

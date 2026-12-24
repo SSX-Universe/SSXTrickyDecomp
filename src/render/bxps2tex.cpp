@@ -19,7 +19,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 #define LN_2 0.6931472f
 
@@ -44,10 +44,10 @@ int func_002FD478(const char* a, const char* b, int length);
     }
 
 // Descriptive name: a DMA tag with an address, alone in its quadword.
-#define ADD_DMA_TAG(packet, tag, address) \
+#define ADD_DMA_TAG(packet, tag) \
     { \
         unsigned long* p = packet; \
-        *p++ = DMA_TAG(tag, address); \
+        *p++ = tag; \
         p[0] = 0; \
         packet = p + 1; \
     }
@@ -157,12 +157,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     int l = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
     int k = 0;
-    if (func_002FD478(name, "wrld", 4) == 0) {
+    if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
         lcm = LodLCM;
         l = LodL;
         k = LodK;
-    } else if (func_002FD478(name, "plr", 3) == 0) {
+    } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
         lcm = LodLCM;
         l = LodL;
@@ -172,7 +172,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         NumLockedTextures++;
     }
     switch (texelFormat) {
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -198,7 +198,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -224,8 +224,8 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case 4: // 8 bit with a palette
-        if (clutFormat == 1) {
+    case GM_TEXEL_INDEX8:
+        if (clutFormat == GM_CLUT_ARGB8888) {
             strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
             LoadTextures[NumLoadTextures].Width = width;
             LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -275,7 +275,7 @@ INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
     switch (texelFormat) {
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -300,7 +300,7 @@ int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -1712,7 +1712,7 @@ unsigned long* cPS2DrawStateMan::BuildChain(unsigned long*& chain)
             SetupDrawState(node, node->ViewState, node->Window, chain);
             node->ChainEnd[0] = DMA_RET(0);
             node->ChainEnd[1] = 0;
-            *chain++ = DMA_TAG(DMA_CALL(0), node->ChainStart);
+            *chain++ = DMA_TAG_NUMBER(DMA_CALL(0), node->ChainStart);
             *chain++ = 0;
         }
     }
@@ -2077,7 +2077,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[26] = GIF_ST_RGBAQ_XYZF;
             packet = p + 27;
             cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_REF(34), bezier->Tables[PATCHLIST_4X4]);
+            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(34), bezier->Tables[PATCHLIST_4X4]));
             break;
         }
         case 1: {
@@ -2120,7 +2120,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[26] = GIF_ST_RGBAQ_XYZF;
             packet = p + 27;
             cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_REF(54), bezier->Tables[PATCHLIST_6X6]);
+            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(54), bezier->Tables[PATCHLIST_6X6]));
             break;
         }
         case 1: {
@@ -2163,7 +2163,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[26] = GIF_ST_RGBAQ_XYZF;
             packet = p + 27;
             cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_REF(82), bezier->Tables[PATCHLIST_8X8]);
+            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(82), bezier->Tables[PATCHLIST_8X8]));
             break;
         }
         case 1: {
@@ -2206,7 +2206,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[26] = GIF_ST_RGBAQ_XYZF;
             packet = p + 27;
             cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(cAppMan::TheAppMan->GraphicsMan->GetBezierMan());
-            ADD_DMA_TAG(packet, DMA_REF(54), bezier->Tables[PATCHLIST_MIXED]);
+            ADD_DMA_TAG(packet, DMA_TAG(DMA_REF(54), bezier->Tables[PATCHLIST_MIXED]));
             break;
         }
         case 1: {
@@ -2388,7 +2388,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
             packet = q + 5;
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
@@ -2417,13 +2417,13 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             q[4] = reinterpret_cast<const unsigned long*>(&world)[5];
             packet = q + 5;
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
         case 2:
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
@@ -2446,18 +2446,18 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[10] = GIF_ST_RGBAQ_XYZF;
             packet = p + 11;
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }
         case 1:
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         case 2:
             if (microprogram) {
-                ADD_DMA_TAG(packet, DMA_CALL(0), microprogram);
+                ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));
             }
             break;
         }

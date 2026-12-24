@@ -6,6 +6,44 @@
 // The game's debug menu and the menus it opens. The class names are from RTTI, the member names are descriptive (from
 // the items' captions).
 
+// Descriptive names, after the captions: the entries of the debug menus.
+enum tRenderMenuItem {
+    kRenderItem_SnowFall = 0,
+    kRenderItem_SplitScreen = 1,
+    kRenderItem_Brightness = 2,
+    kRenderItem_DisplayFormat = 3,
+};
+enum tBezierMenuItem {
+    kBezierItem_WireMode = 0,
+    kBezierItem_LightMaps = 1,
+    kBezierItem_Shadows = 2,
+    kBezierItem_NearLOD = 3,
+    kBezierItem_FarLOD = 4,
+};
+enum tGameMenuItem {
+    kGameItem_AIPaused = 0,
+    kGameItem_EndRank = 1,
+    kGameItem_EndGame = 2,
+};
+enum tDebugMenuItem {
+    kDebugItem_Exit = 0,
+    kDebugItem_Restart = 1,
+    kDebugItem_Replay = 2,
+};
+enum tSoundMenuItem {
+    kSoundItem_MusicVolume = 0,
+    kSoundItem_SFXVolume = 1,
+    kSoundItem_PAVolume = 2,
+    kSoundItem_SpeechVolume = 4,
+    kSoundItem_DSPVolume = 5,
+    kSoundItem_BassVolume = 6,
+    kSoundItem_MasterVolume = 7,
+    kSoundItem_StereoMode = 8,
+    kSoundItem_Preset = 9,
+    kSoundItem_Language = 10,
+    kSoundItem_Song = 11,
+};
+
 // The settings of the patch renderer.  Size 0x22C.
 class cBezierOptionsMenu : public cMenu {
 public:

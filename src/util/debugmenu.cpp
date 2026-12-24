@@ -103,10 +103,10 @@ const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
 
 cRenderOptionsMenu::cRenderOptionsMenu()
     : Title("Render Options"), Space(10), BezierItem(&BezierMenu, "Bezier Options"),
-      SnowFallItem(0, &SnowFall, "Snow fall:", "On", "Off"),
-      SplitScreenItem(1, &SplitScreen, "Split Screen Mode:", "Horz", "Vert"),
-      BrightnessItem(2, &Brightness, 0.5f, 2.0f, "Screen Brightness:"),
-      DisplayFormatItem(3, &DisplayFormat, "Display Mode", 3, DisplayFormatNames),
+      SnowFallItem(kRenderItem_SnowFall, &SnowFall, "Snow fall:", "On", "Off"),
+      SplitScreenItem(kRenderItem_SplitScreen, &SplitScreen, "Split Screen Mode:", "Horz", "Vert"),
+      BrightnessItem(kRenderItem_Brightness, &Brightness, 0.5f, 2.0f, "Screen Brightness:"),
+      DisplayFormatItem(kRenderItem_DisplayFormat, &DisplayFormat, "Display Mode", 3, DisplayFormatNames),
       ResolutionItem(&ResolutionMenu, "Resolution")
 {
     SnowFall = cAppMan::TheAppMan->Game->IsSnowing;
@@ -131,17 +131,17 @@ INCLUDE_ASM("util/debugmenu", onChange__18cRenderOptionsMenuP9cMenuItem);
 void cRenderOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
-    case 0:
+    case kRenderItem_SnowFall:
         cAppMan::TheAppMan->Game->IsSnowing = SnowFall;
         break;
-    case 1:
+    case kRenderItem_SplitScreen:
         cAppMan::TheAppMan->Game->Unknown29C = SplitScreen;
         divideScreen(cAppMan::TheAppMan->Game);
         break;
-    case 2:
+    case kRenderItem_Brightness:
         cAppMan::TheAppMan->setBrightness(Brightness);
         break;
-    case 3:
+    case kRenderItem_DisplayFormat:
         cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
         break;
     }
@@ -167,9 +167,12 @@ INCLUDE_RODATA("util/debugmenu", D_00388D48);
 INCLUDE_ASM("util/debugmenu", __18cBezierOptionsMenu);
 #ifdef SKIP_ASM
 cBezierOptionsMenu::cBezierOptionsMenu()
-    : Title("Bezier Options"), Space(10), WireModeItem(0, &WireMode, "Wire Frame", "On", "Off"),
-      LightMapsItem(1, &LightMaps, "Light Maps", "On", "Off"), ShadowsItem(2, &Shadows, "Shadows", "On", "Off"),
-      NearLODItem(3, &NearLOD, 1000.0f, 3000.0f, "Near LOD"), FarLODItem(4, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
+    : Title("Bezier Options"), Space(10),
+      WireModeItem(kBezierItem_WireMode, &WireMode, "Wire Frame", "On", "Off"),
+      LightMapsItem(kBezierItem_LightMaps, &LightMaps, "Light Maps", "On", "Off"),
+      ShadowsItem(kBezierItem_Shadows, &Shadows, "Shadows", "On", "Off"),
+      NearLODItem(kBezierItem_NearLOD, &NearLOD, 1000.0f, 3000.0f, "Near LOD"),
+      FarLODItem(kBezierItem_FarLOD, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
 {
     WireMode = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->IsWireModeEnabled();
     LightMaps = cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->IsLightMapsEnabled();
@@ -191,19 +194,19 @@ INCLUDE_ASM("util/debugmenu", onChange__18cBezierOptionsMenuP9cMenuItem);
 void cBezierOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
-    case 0:
+    case kBezierItem_WireMode:
         cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableWireMode(WireMode);
         break;
-    case 1:
+    case kBezierItem_LightMaps:
         cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableLightMaps(LightMaps);
         break;
-    case 2:
+    case kBezierItem_Shadows:
         cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->EnableShadows(Shadows);
         break;
-    case 3:
+    case kBezierItem_NearLOD:
         cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->SetNearLOD(NearLOD);
         break;
-    case 4:
+    case kBezierItem_FarLOD:
         cAppMan::TheAppMan->GraphicsMan->GetBezierMan()->SetFarLOD(FarLOD);
         break;
     }
@@ -215,8 +218,10 @@ INCLUDE_RODATA("util/debugmenu", D_00388DB8);
 INCLUDE_ASM("util/debugmenu", __16cGameOptionsMenu);
 #ifdef SKIP_ASM
 cGameOptionsMenu::cGameOptionsMenu()
-    : Title("Game Options"), Space(10), AIPausedItem(0, &AIPaused, "AI Paused:", "On", "Off"),
-      EndRankItem(1, &EndRank, 1, 6, "End Race: User Rank"), EndGameItem(2, "Force End Game", 0)
+    : Title("Game Options"), Space(10),
+      AIPausedItem(kGameItem_AIPaused, &AIPaused, "AI Paused:", "On", "Off"),
+      EndRankItem(kGameItem_EndRank, &EndRank, 1, 6, "End Race: User Rank"),
+      EndGameItem(kGameItem_EndGame, "Force End Game", 0)
 {
     AIPaused = cAppMan::TheAppMan->Game->isPaused();
     EndRank = 1;
@@ -258,8 +263,12 @@ INCLUDE_ASM("util/debugmenu", __10cDebugMenu);
 #ifdef SKIP_ASM
 cDebugMenu::cDebugMenu()
     : Title("BX Debug Menu"), NameItem(gDebugMenuCaption), Space(10), ReturnItem("Return To Race"),
-      ReplayItem(2, "Instant Replay", 0), RestartItem(1, "Restart Race", 0), RenderItem(&RenderMenu, "Render Options"),
-      GameItem(&GameMenu, "Game Options"), SoundItem(&SoundMenu, "Sound Options"), ExitItem(0, "Exit the Game", 0)
+      ReplayItem(kDebugItem_Replay, "Instant Replay", 0),
+      RestartItem(kDebugItem_Restart, "Restart Race", 0),
+      RenderItem(&RenderMenu, "Render Options"),
+      GameItem(&GameMenu, "Game Options"),
+      SoundItem(&SoundMenu, "Sound Options"),
+      ExitItem(kDebugItem_Exit, "Exit the Game", 0)
 {
     sprintf(gDebugMenuCaption, "BX");
     NameItem.setCaption(gDebugMenuCaption);
@@ -288,17 +297,17 @@ INCLUDE_ASM("util/debugmenu", onCommand__10cDebugMenuP9cMenuItemi);
 tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
 {
     switch (item->ID) {
-    case 0:
+    case kDebugItem_Exit:
         gGameData.HasQuit = 1;
         gGameData.applyOptions();
         gGameData.NextScreen = NEXT_FRONT_END;
         cAppMan::TheAppMan->Game->Unknown54 = 1;
         gGameData.clearAllNew();
         return MIR_PopMenu;
-    case 1:
+    case kDebugItem_Restart:
         cAppMan::TheAppMan->Game->restart();
         return MIR_PopMenu;
-    case 2:
+    case kDebugItem_Replay:
         gMenuSystem.activate(0);
         cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayReplay, -1);
         cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->setState(1);
@@ -374,36 +383,39 @@ const tCFMEnumTag StereoModeNames[] = { // descriptive name
     { "3D", 2 },
 };
 const tCFMEnumTag LanguageNames[] = { // descriptive name
-    { "American", 0 },
-    { "British", 1 },
-    { "German", 2 },
-    { "French", 3 },
-    { "Japanese", 4 },
+    { "American", kLanguageAmerican },
+    { "British", kLanguageBritish },
+    { "German", kLanguageGerman },
+    { "French", kLanguageFrench },
+    { "Japanese", kLanguageJapanese },
 };
 const tCFMEnumTag PresetNames[] = { // descriptive name
-    { "Tasty Mix", 0 },
-    { "Music/SFX Only", 1 },
-    { "Speech/SFX Only", 2 },
-    { "SFX Only", 3 },
-    { "Music Only", 4 },
-    { "No Sound", 5 },
+    { "Tasty Mix", kSoundPreset_TastyMix },
+    { "Music/SFX Only", kSoundPreset_NoSpeech },
+    { "Speech/SFX Only", kSoundPreset_NoMusic },
+    { "SFX Only", kSoundPreset_SFXOnly },
+    { "Music Only", kSoundPreset_MusicOnly },
+    { "No Sound", kSoundPreset_NoSound },
 };
 
 cSoundVolumeMenu::cSoundVolumeMenu()
-    : MusicVolumeItem(0, &MusicVolume, 0, 11, "Music Volume"), SFXVolumeItem(1, &SFXVolume, 0, 11, "SFX Volume"),
-      PAVolumeItem(2, &PAVolume, 0, 11, "PA Volume"),
-      SpeechVolumeItem(4, &SpeechVolume, 0, 11, "Character Speech Volume"),
-      DSPVolumeItem(5, &DSPVolume, 0, 11, "DSP Volume"), BassVolumeItem(6, &BassVolume, 0, 11, "Bass Volume"),
-      MasterVolumeItem(7, &MasterVolume, 0, 11, "Master Volume"),
-      StereoModeItem(8, &StereoMode, "Stereo Mode", 3, StereoModeNames),
-      PresetItem(9, &Preset, "Presets", 6, PresetNames), LanguageItem(10, &Language, "Language", 5, LanguageNames),
-      SongItem(11)
+    : MusicVolumeItem(kSoundItem_MusicVolume, &MusicVolume, 0, 11, "Music Volume"),
+      SFXVolumeItem(kSoundItem_SFXVolume, &SFXVolume, 0, 11, "SFX Volume"),
+      PAVolumeItem(kSoundItem_PAVolume, &PAVolume, 0, 11, "PA Volume"),
+      SpeechVolumeItem(kSoundItem_SpeechVolume, &SpeechVolume, 0, 11, "Character Speech Volume"),
+      DSPVolumeItem(kSoundItem_DSPVolume, &DSPVolume, 0, 11, "DSP Volume"),
+      BassVolumeItem(kSoundItem_BassVolume, &BassVolume, 0, 11, "Bass Volume"),
+      MasterVolumeItem(kSoundItem_MasterVolume, &MasterVolume, 0, 11, "Master Volume"),
+      StereoModeItem(kSoundItem_StereoMode, &StereoMode, "Stereo Mode", 3, StereoModeNames),
+      PresetItem(kSoundItem_Preset, &Preset, "Presets", kSoundPreset_Count, PresetNames),
+      LanguageItem(kSoundItem_Language, &Language, "Language", 5, LanguageNames),
+      SongItem(kSoundItem_Song)
 {
     Preset = gpBXAudio->mPreset;
-    MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
-    MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
-    SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
-    PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
+    MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master));
+    MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music));
+    SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX));
+    PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA));
     setupSongs();
     addItem(&MasterVolumeItem, -1);
     addItem(&MusicVolumeItem, -1);
@@ -446,26 +458,26 @@ INCLUDE_ASM("util/debugmenu", onChange__16cSoundVolumeMenuP9cMenuItem);
 void cSoundVolumeMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
-    case 7:
-        gpBXAudio->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
+    case kSoundItem_MasterVolume:
+        gpBXAudio->SetCurrVolume(keVolumeControl_Master, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
         break;
-    case 0:
-        gpBXAudio->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
+    case kSoundItem_MusicVolume:
+        gpBXAudio->SetCurrVolume(keVolumeControl_Music, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
         break;
-    case 1:
-        gpBXAudio->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
+    case kSoundItem_SFXVolume:
+        gpBXAudio->SetCurrVolume(keVolumeControl_SFX, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
         break;
-    case 2:
-        gpBXAudio->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
+    case kSoundItem_PAVolume:
+        gpBXAudio->SetCurrVolume(keVolumeControl_PA, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
         break;
-    case 9:
+    case kSoundItem_Preset:
         gpBXAudio->SetPreset(Preset);
-        MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
-        MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
-        SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
-        PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
+        MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master));
+        MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music));
+        SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX));
+        PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA));
         break;
-    case 11:
+    case kSoundItem_Song:
         gpBXAudio->MUSIC_SelectSong(Song);
         gpBXAudio->PlayReplayMusic();
         break;

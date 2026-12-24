@@ -201,7 +201,6 @@ public:
     void setState(int state);
     // Descriptive name: opens the menu while the replay plays, if the pad is the one that the menus read or that one is
     // unplugged.
-    // Descriptive name: opens the menu of the replay..
     void openMenu(int pad);
     // Descriptive name: Handles the input in the replay menu.
     void updateMenu();

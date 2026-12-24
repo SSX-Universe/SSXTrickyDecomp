@@ -264,7 +264,7 @@ void cAI::func_00111108(int load, int restart)
     }
     if (isLessonMode()) {
         if (load && !restart) {
-            gAnimBankMan.loadMode(2, 1, 0, 0);
+            gAnimBankMan.loadMode(kAnimBanks_Lesson, 1, 0, 0);
         }
         setAIState(AIS_LoadLesson);
     } else {
@@ -274,7 +274,7 @@ void cAI::func_00111108(int load, int restart)
             gRaceLoadList.setup(gGameData.getRoster());
             int count;
             int* list = gRaceLoadList.getAnimBanks(&count);
-            gAnimBankMan.loadMode(1, restart ^ 1, list, count);
+            gAnimBankMan.loadMode(kAnimBanks_Race, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
     }

@@ -5,18 +5,41 @@
 #include "realmemlib.h"
 #include "string.h"
 
+#define NUMMEMCLASSES 16
+
+// The low 16 bits of the flags of an allocation: the class id, how to look for a free block, and what follows the data. A
+// block keeps them in MEMBLOCK::type, and MEMCLASS::flags has the ones that all blocks of a class get. Descriptive names.
+#define MEMF_CLASS 0xF
+#define MEMF_FROMTOP 0x10      // from the highest free block down
+#define MEMF_LARGEST 0x20      // the largest free block, not the first that is big enough
+#define MEMF_CLASSALIGN 0x40   // aligned to MEMCLASS::align, not to its defaultalign
+#define MEMF_NAME 0x100        // the block's name
+#define MEMF_ENDMARK 0x200     // the mark "BEND", which checksentinel looks for
+#define MEMF_ENDVALUE 0x800    // 4 bytes at 12 after the data, set to 0
+#define MEMTYPE_FREE 0x4000    // only in a block: it is in the free list
+#define MEMTYPE_SENTINEL 0x8000 // only in a block: one of the two at the ends of the class's memory
+
+// What a block starts with, as text the second byte first ("MB"). Descriptive names.
+#define MEMSIG_BLOCK 0x424D    // "BM", in use
+#define MEMSIG_FREE 0x4246     // "BF", in the free list
+#define MEMSIG_USED 0x424F     // "BO", just taken out of the free list
+#define MEMSIG_SENTINEL 0x4253 // "BS", an end block, or the free list's head
+
 // The header in front of every block a memory class hands out. Size 0x10.
 struct MEMBLOCK {
-    /* 0x0 */ unsigned short signature; // 0x424D ("MB"), 0x424F while its state changes, 0x4253 for the two end blocks
-    /* 0x2 */ unsigned short type;      // the class id and the allocation flags; 0x4000 free, 0x8000 an end block
+    /* 0x0 */ unsigned short signature; // MEMSIG_...
+    /* 0x2 */ unsigned short type;      // the class id and the flags, MEMF_... and MEMTYPE_...
     /* 0x4 */ int size;
     /* 0x8 */ MEMBLOCK* next;
     /* 0xC */ MEMBLOCK* prev;
 };
 
+// sizeof(MEMBLOCK) as an int: with the unsigned one, a size below it would count as a huge one. Descriptive name.
+#define MEMBLOCKSIZE 16
+
 // A free block: a block header followed by the free list links. Size 0x18.
 struct FREEBLOCK {
-    /* 0x00 */ unsigned short signature; // 0x4246 ("FB")
+    /* 0x00 */ unsigned short signature; // MEMSIG_FREE
     /* 0x02 */ unsigned short type;
     /* 0x04 */ int size;
     /* 0x08 */ MEMBLOCK* next;
@@ -40,54 +63,54 @@ struct MEMCLASS {
     /* 0x40 */ void* freeadr;          // freed when the class is removed at exit
 };
 
-// The memory classes by class id (SSX 3's memclass).
-extern MEMCLASS* memclass[16];
+// The memory classes by class id.
+extern MEMCLASS* memclass[NUMMEMCLASSES];
 
 extern "C" {
 // Writes a block's header, end mark and name; returns the length of it all.
 int MEM_initblock(MEMBLOCK* block, const char* name, int size, int infosize, int type, MEMBLOCK* prev, MEMBLOCK* next);
-// The bytes the class of flags adds after a block's data, its name included.
-int func_002CC9A0(const char* name, int flags);
+// The bytes the class of flags adds after a block's data, its name included. Descriptive name.
+int MEM_infosize(const char* name, int flags);
 // Changes the size of a block in place, as far as the free memory after it allows. Returns data.
 void* _MEM_resize(void* data, int size);
 // The name stored after a block's data, or 0.
-const char* func_002CD9B8(void* data);
+const char* MEM_name(void* data);
 
-void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6);
+void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6); // arg6 isn't used
 // Allocate a named block: with an alignment and an offset, and with neither.
 void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags);
 void* _MEM_allocz(const char* name, int size, int flags);
 
-void func_002CD250(void); // clears the class table
+void MEMCLASS_init(void); // clears the class table; descriptive name
 int MEMCLASS_create(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
                   int endmarks, int arg9, int names, int lock, int (*arg12)(void));
 int MEMCLASS_remove(int classID);
 void MEMCLASS_purge(int classID);
 int MEMCLASS_getfree(void);
-int func_002CD620(void);
-int func_002CD6B0(int classID);
+int MEM_largestunused(void);
+int MEMCLASS_largestunused(int classID); // descriptive name
 int MEM_totalunused(void);
 
 // Setting up and removing the classes (mem/meminit.cpp).
 void* libc__malloc(unsigned int size);
 int MEM_initadr(void* memory, int size);
-int func_002CD820(int size);
-int func_002CD890(void);
-void func_002CD8B0(void);
+// Descriptive names.
+int MEM_initsize(int size);
+int MEM_init(void);
+void MEM_restore(void);
 
-// Heap checks (memvalid.cpp).
-int func_00252248(MEMBLOCK* block);
-int func_002CDCC8(MEMBLOCK* block);
-int func_002CDDC0(MEMBLOCK* block);
-int func_002CDE70(FREEBLOCK* block);
-int func_002CDF08(int classID);
+// Heap checks (memvalid.cpp). Only checksentinel has SSX 3's name, the others are descriptive.
+int checksentinel(MEMBLOCK* block);
+int checkfreelink(MEMBLOCK* block);
+int checklinks(MEMBLOCK* block);
+int checkfreelist(FREEBLOCK* block);
+int checkclass(int classID);
 }
 
-// Descriptive name: Checks every memory class and returns whether all are valid.
+// Checks every memory class and returns whether all are valid. Descriptive name.
 int checkAllClasses(void);
 
-// Links a block into its class's free list, which is kept in address order, searching from the nearer end
-// (SSX 3's name; inlined in retail).
+// Links a block into its class's free list, which is kept in address order, searching from the nearer end.
 inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
 {
     FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
@@ -112,8 +135,8 @@ inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
     free->prevfree = prev;
     prev->nextfree = free;
     next->prevfree = free;
-    free->signature = 0x4246;
-    free->type |= 0x4000;
+    free->signature = MEMSIG_FREE;
+    free->type |= MEMTYPE_FREE;
 }
 
 #endif /* MEMCLASS_H */

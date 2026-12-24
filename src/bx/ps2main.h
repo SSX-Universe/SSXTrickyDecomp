@@ -16,9 +16,9 @@ struct sceCdCLOCK {
 };
 
 extern "C" {
-void func_00309088(int mode); // sceSifInitRpc
+void sceSifInitRpc(int mode);
 int sceCdInit(int mode);
-int func_002E9660(int media); // sets the media mode
+int sceCdMmode(int media);
 int sceCdReadClock(sceCdCLOCK* clock);
 int ps2sdk__sceSifRebootIop(const char* image);
 int ps2sdk__sceSifSyncIop();
