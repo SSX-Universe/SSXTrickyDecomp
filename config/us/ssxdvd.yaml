@@ -824,7 +824,7 @@ segments:
       - [0x2a1a00, .rodata, sound/icepick/worldtriggermanager]
       - [0x2a2fa0, .rodata, _Unknown/tu_0022E550]
       - [0x2a35c0, .rodata, _Unknown/tu_002307F0]
-      - [0x2a48f8, rodata]
+      - [0x2a48f8, .rodata, _Unknown/tu_00235F48]
       - [0x2a4f68, .rodata, intersect/riderspheretree]
       - [0x2a4ff0, .rodata, _Unknown/tu_00238AF0]
       - [0x2a5018, .rodata, intersect/bxtree]
