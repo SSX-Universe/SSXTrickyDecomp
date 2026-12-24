@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 #include "main/game.h"
 #include "object/objunknown346488.h"
+#include "input/input.h"
 #include "intersect/worldboarder.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
@@ -18,9 +19,9 @@ void cAirMotion::gainFocus(int previous)
 {
     AirPredictor.startLaunchIntoAir();
     cBoarder* rider = this;
-    rider->Unknown1E4 = 0x1A;
-    rider->Unknown1E8 = 0;
-    rider->Unknown1EC = 0;
+    rider->CurGrab = kIS_NoGrab;
+    rider->TweakState = kTweak_None;
+    rider->GrabHoldTicks = 0;
     gpBXAudio->Lift(rider, rider->ControlState == CS_NaturalAir);
 }
 #endif
@@ -30,8 +31,8 @@ INCLUDE_ASM("ai/motion/airmotion", loseFocus__10cAirMotioni);
 void cAirMotion::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown13C = 0;
-    rider->Unknown138 = 0.0f;
+    rider->HasTrickBoost = 0;
+    rider->TrickBoostSec = 0.0f;
 }
 #endif
 
@@ -59,7 +60,7 @@ void cAirMotion::resolve()
     t4Vector start = base + -100.0f * up;
     t4Vector end = base + 200.0f * up;
     cWorldLine line(start, end, 0.5f, kIntPrecision_Med);
-    float depth = terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430));
+    float depth = terrainIntersect(&gCourseData, &line, &info, &GroundHint);
     if (depth >= 0.0f) {
         GroundNormal = info.Inorm;
         closing = GroundNormal * Velocity;
@@ -93,8 +94,8 @@ void cAirMotion::resolve()
     if (inAir) {
         checkRailBoardCollisions();
         checkObjectCollisions();
-        Unknown470.setSphMask(0xCF);
-        cWorldBoarder test(&Unknown470, false);
+        SphereTree.setSphMask(0xCF);
+        cWorldBoarder test(&SphereTree, false);
         float hit = terrainIntersect(&gCourseData, &test, &info, 0);
         if (hit > 0.0f) {
             t4Vector push = 1.1f * info.Inorm * hit;
@@ -122,21 +123,21 @@ void cAirMotion::resolve()
                     }
                     Velocity -= closing * info.Inorm;
                 } else {
-                    tAIUnknownWipeOut wipeOut;
-                    wipeOut.Unknown00 = info.Ipos;
-                    wipeOut.Unknown10 = !Velocity;
-                    wipeOut.Velocity = info.Inorm;
-                    wipeOut.Unknown30 = closing;
+                    tCollideInfo wipeOut;
+                    wipeOut.Pos = info.Ipos;
+                    wipeOut.Direct = !Velocity;
+                    wipeOut.Reflect = info.Inorm;
+                    wipeOut.Vel = closing;
                     rumbleOnHit(info.Ipos, Velocity, info.Inorm);
                     flagEventWipeout(wipeOut);
                     flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
                 }
             }
         }
-        Unknown470.sphMask = 0xFFFFFFFF;
+        SphereTree.sphMask = 0xFFFFFFFF;
     } else {
         AirPredictor.land();
-        Unknown5AE0->cLandNormalControl::func_001049A0(closing);
+        Handler->cLandNormalControl::func_001049A0(closing);
         // The factor is 0xBA3CBE63, one step from -0.00072 (-1 over 50 km/h in cm/s), which gives 0xBA3CBE62.
         rumble(closing * -0.00072000007f);
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_LandBobble) {
@@ -166,22 +167,22 @@ void cAirMotion::resolve()
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
                 setTrickScore(2.0f);
                 scheduleGoodReaction(1, 100.0f);
-                if (func_0011F430() && tricks < 6) {
+                if (hasAllUberTricks() && tricks < 6) {
                     SayUberTrick(gpBXAudio, this);
                 }
-                Unknown28 = (Unknown28 + 1) % 4;
+                NextUberTrick = (NextUberTrick + 1) % 4;
             } else if (points > levels[Entry->Rank]) {
                 scheduleGoodReaction(1, points);
             }
-            Unknown5AE0->addLanding(closing);
+            Handler->addLanding(closing);
             gpBXAudio->Land(this, points);
         } else {
             LastLandSpeed = -closing;
-            tAIUnknownWipeOut wipeOut;
-            wipeOut.Unknown00 = info.Ipos;
-            wipeOut.Unknown10 = !Velocity;
-            wipeOut.Velocity = info.Inorm;
-            wipeOut.Unknown30 = closing;
+            tCollideInfo wipeOut;
+            wipeOut.Pos = info.Ipos;
+            wipeOut.Direct = !Velocity;
+            wipeOut.Reflect = info.Inorm;
+            wipeOut.Vel = closing;
             rumbleOnHit(info.Ipos, Velocity, info.Inorm);
             flagEventWipeout(wipeOut);
             flagEventBoostPowerUp(RiderMetrix.evWipeout(0));

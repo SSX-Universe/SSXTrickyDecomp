@@ -2805,13 +2805,13 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                 riderTalks = 1;
             } else if (gpAggressionManager->getRelation(rider->Entry->Rider,
                 opponent->Entry->Rider) == RELATION_FRIEND ||
-                (rider->Slots[opponent->AIIndex].Unknown10 > 60.0f && rider->Slots[opponent->AIIndex].Unknown1C > 0)) {
+                (rider->Slots[opponent->AIIndex].Anger > 60.0f && rider->Slots[opponent->AIIndex].AttackPoints > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Driver == kDriver_Player || opponent == focus) {
                 opponentTalks = 1;
             } else if (gpAggressionManager->getRelation(opponent->Entry->Rider,
-                rider->Entry->Rider) == RELATION_FRIEND || opponent->Slots[rider->AIIndex].Unknown10 > 60.0f) {
+                rider->Entry->Rider) == RELATION_FRIEND || opponent->Slots[rider->AIIndex].Anger > 60.0f) {
                 opponentTalks = 1;
             }
             if (opponentTalks || riderTalks) {
@@ -2884,7 +2884,7 @@ int IsAngryAt(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
     case RELATION_NEUTRAL:
     case RELATION_FRIEND:
         if ((rider->PissedOff && rider->PissedAIIndex == opponent->AIIndex) ||
-            rider->Slots[opponent->AIIndex].Unknown10 > 60.0f) {
+            rider->Slots[opponent->AIIndex].Anger > 60.0f) {
             result = 1;
         }
         break;

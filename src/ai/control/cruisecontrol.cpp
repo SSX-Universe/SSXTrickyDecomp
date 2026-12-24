@@ -44,7 +44,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
     } else if (cmd.CruiseCmd.Unknown1) {
         Unknown10 = 1;
     }
-    cPrewindControl& prewind = *Unknown5AE0;
+    cPrewindControl& prewind = *Handler;
     int unknown = prewind.getUnknown08();
     if (unknown && !Unknown10) {
         prewind.setUnknown08(0);
@@ -65,14 +65,14 @@ void cCruiseControl::update(const tControlCmd& cmd)
             RiderAnim.play(kAID_J_2GO, 0, PLAY_FROM_START);
         }
     }
-    func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
+    playPunchAnim(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
     playGoodReaction();
     playBadReaction();
     func_00103660();
     lookBehind();
     playLeanAnim();
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -226,7 +226,7 @@ void cChangeFakieControl::gainFocus(int previous)
     cBoarderAnim* animation = &rider->RiderAnim;
     animation->setHeadingOffset(heading);
     rider->Lean.X = -rider->Lean.X;
-    rider->Unknown244.X = -rider->Unknown244.X;
+    rider->LeanOffset.X = -rider->LeanOffset.X;
     rider->AnimLean.RateSlide(0.0f, 2.0f);
     if (rider->BoardKind == kBoard_Alpine) {
         if (isFakie != rider->Entry->IsGoofy) {
@@ -258,7 +258,7 @@ void cChangeFakieControl::update(const tControlCmd& cmd)
     setupLean(cmd.CruiseCmd.getUnknown5());
     moveCrouch(cmd.CruiseCmd.getUnknown11());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -287,7 +287,7 @@ void cBumpControl::update(const tControlCmd& cmd)
 {
     setupLean(cmd.CruiseCmd.getUnknown5());
     setupCrouchBrake(0.0f, cmd.CruiseCmd.getUnknown17());
-    func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
+    playPunchAnim(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Bump) {
         float angle = cBumpControlState::Unknown08 * RiderAnim.getCurrentAnimFramePercent(kSEQR_Body);
         rotateOrientation(Up, Unknown0C - angle);
@@ -298,7 +298,7 @@ void cBumpControl::update(const tControlCmd& cmd)
         setControlState(CS_Cruise);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -368,7 +368,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
         setControlState(CS_Cruise);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -396,7 +396,7 @@ void cJumpControl::update(const tControlCmd& cmd)
         setupLean(0.0f);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -449,7 +449,7 @@ void cLandHardControl::update(const tControlCmd& cmd)
     }
     setupCrouchBrake(0.0f, cmd.CruiseCmd.getUnknown17());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -529,7 +529,7 @@ void cLandNormalControl::update(const tControlCmd& cmd)
             8.333334f);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }
@@ -584,7 +584,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         }
     } else if (!cmd.CruiseCmd.Unknown1) {
         Crouch.RateSlide(0.0f, 13.333333f);
-        Unknown1C8 = Crouch.X;
+        LaunchAmount = Crouch.X;
         float spin = EA::Math::fAbs(PrewindSpin.X);
         float flip = EA::Math::fAbs(PrewindFlip.X);
         if (spin < 0.2f) {
@@ -625,7 +625,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         }
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
 }

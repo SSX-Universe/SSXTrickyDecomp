@@ -9,25 +9,21 @@
 #include "util/menu.h"
 #include "intersect/tree.h"
 
-// The course data the world nodes read (unnamed global gCourseData): the sky box, models, terrain, script and fog nodes
-// all go through it. Only what decompiled code uses is declared.
-
 struct t4Matrix;
 struct tCourseScripts;
-struct tInstanceRecord; // object/counternode.h
-struct tLightMats;      // render/ps2graphicsman.h
+struct tInstanceRecord;
+struct tLightMats;
 struct tPS2INode;
 struct tPS2TGroup;
 class bxSphereTree;
-struct tInstanceRecord;
 
-// The collision trees of one model (unnamed). Size 0x8.
+// Descriptive name: the collision trees of one model.
 struct tModelTrees {
     /* 0x0 */ bxSphereTree* Trees;
     /* 0x4 */ int Count;
 };
 
-// An entry of the table at 0x20 (unnamed): an array of collision meshes.
+// Descriptive name: the collision meshes of one model.
 struct tPolyModelMesh;
 struct tPolyModelMeshList {
     tPolyModelMeshList()
@@ -40,27 +36,25 @@ struct tPolyModelMeshList {
     /* 0x4 */ int Count;
 };
 
-// Descriptive name: the most terrain groups a course can have.
-enum { kMaxTerrainGroups = 162 };
+enum { MAX_GROUPS_IN_VIEW = 162 };
 
-// A list of up to 162 terrain groups (the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
-// Descriptive name: A list of the terrain's patch groups.
+// Descriptive name: a list of the terrain's patch groups.
 class cPatchGroupList {
 public:
     cPatchGroupList();
     ~cPatchGroupList() {}
     // Descriptive name: Empties the list of patch groups.
-    void clear(); // empties it
+    void clear();
     // Descriptive name: Returns the patch group with the index.
     tPS2TGroup* getGroup(int index);
     // Descriptive name: Adds a patch group to the list.
-    void addGroup(tPS2TGroup* group); // adds one
+    void addGroup(tPS2TGroup* group);
 
-    /* 0x000 */ tPS2TGroup* Groups[kMaxTerrainGroups];
+    /* 0x000 */ tPS2TGroup* Groups[MAX_GROUPS_IN_VIEW]; // 0 behind the last one
     /* 0x288 */ int Count;
 };
 
-// An entry of the table at 0x18 (unnamed): an array of sphere trees.
+// Descriptive name: the sphere trees of one model.
 class bxSphereTree;
 struct tSphereTreeList {
     tSphereTreeList()
@@ -82,41 +76,37 @@ public:
     cCourseData();
     ~cCourseData();
 
-    // The node of the grid the point is in, or 0; x and y are set to its cell, counted over the whole course.
-    // Descriptive name: Returns the patch node under a position and its column and row.
+    // Descriptive name: the node of the grid that a point is in, or 0. x and y get its cell, counted over the whole course.
     tPS2INode* getINodeAt(const t4Vector& position, int* x, int* y);
     // Descriptive name: Returns the patch node in a column and row of the whole course, 0 outside.
     tPS2INode* getINode(int x, int y);
     tSphereTreeList* getSphereTreeInfo(const tInstanceRecord* inst);
-    // The group's node at x and y, which are relative to the group's centre and kept inside the group.
-    // Descriptive name: Returns the node of a patch group that holds a point given relative to the group's centre.
+    // Descriptive name: a group's node at a point given from the group's centre. A point outside gives the nearest one.
     tPS2INode* getINodeInGroup(const tPS2TGroup* group, float x, float y);
     // Descriptive name: looks a patch up in the forward difference cache.
-    void getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff); // looks the patch up in FwdDiffCache
+    void getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff);
     // Descriptive name: Empties the list of patch groups to draw.
-    void clearGroups(); // empties the list at 0x3C
+    void clearGroups();
     // Descriptive name: Adds a patch group to the list to draw.
-    void addGroup(tPS2TGroup* group); // adds to it
+    void addGroup(tPS2TGroup* group);
 
-    // The resolver (its tables are in RefMan).
     /* 0x00 */ cCourseResolve Resolver;
-    /* 0x14 */ tCourseScripts* Scripts; // also subtracted from a script pointer when it is saved
-    /* 0x18 */ tSphereTreeList* SphereTrees; // also subtracted from the pointer in a pose
-    /* 0x1C */ bxSphereTree* AllSphereTrees; // the trees the entries of SphereTrees share out (descriptive name)
+    /* 0x14 */ tCourseScripts* Scripts;
+    /* 0x18 */ tSphereTreeList* SphereTrees;
+    /* 0x1C */ bxSphereTree* AllSphereTrees; // the trees that the entries of SphereTrees share out
     /* 0x20 */ tPolyModelMeshList* PolyModelMeshes;
-    /* 0x24 */ tPolyModelMesh* AllPolyModelMeshes; // the same for PolyModelMeshes (descriptive name)
-    /* 0x28 */ cAIFwdDiffCache FwdDiffCache; // descriptive name
-    /* 0x3C */ cPatchGroupList Unknown3C; // the groups in view
+    /* 0x24 */ tPolyModelMesh* AllPolyModelMeshes; // the same for PolyModelMeshes
+    /* 0x28 */ cAIFwdDiffCache FwdDiffCache;
+    /* 0x3C */ cPatchGroupList GroupsInView; // the groups in view
     /* 0x2C8 */ int Unknown2C8[512]; // -1 when the course is loaded and when it is freed
     /* 0xAC8 */ int UnknownAC8; // 0 when the course is loaded
     /* 0xACC */ char UnknownACC[4];
-    /* 0xAD0 */ cWorldSound* WorldSound; // descriptive name
+    /* 0xAD0 */ cWorldSound* WorldSound;
 };
-// Descriptive name: The loaded course's shared data that the world nodes read.
+// Descriptive name: the loaded course.
 extern cCourseData gCourseData;
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::requestGroupsAround and three
-// functions of intersect/intersect have them in line.
+// The columns and rows of terrain groups a test can touch. Descriptive names.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
     minX = 0x7FFFFFFF;

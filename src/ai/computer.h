@@ -74,7 +74,7 @@ public:
 
 class cComputer : public cBoarderHandler, public cComputerState {
 public:
-    typedef void (cComputer::*Handler)(tComputerInput*);
+    typedef void (cComputer::*CruiseLogic)(tComputerInput*);
     cComputer(const int bucket);
     float calcTurn(const t4vect& target);
     void Init();
@@ -117,9 +117,9 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void setCruiseLogic(int index);
 
-    static Handler mCruiseLogic[];
+    static CruiseLogic mCruiseLogic[];
 
-    /* 0x8A0 */ Handler CurrentHandler;
+    /* 0x8A0 */ CruiseLogic CurrentHandler;
 };
 
 // Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.

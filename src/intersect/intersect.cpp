@@ -53,11 +53,11 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
 inline bxSphereTree* getMeshTree(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->SphereTrees[inst->UnknownEC->Unknown12].Trees[mesh];
+    return &table->SphereTrees[inst->UnknownEC->ModelIndex].Trees[mesh];
 }
 inline const tPolyModelMesh* getMeshPolyModel(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
-    return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
+    return &table->PolyModelMeshes[inst->UnknownEC->ModelIndex].Meshes[mesh];
 }
 
 #endif
@@ -619,7 +619,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                         for (int j = 0; j < numModels; j++) {
                             tInstanceRecord* inst = node->Models[j];
                             if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->UnknownEC->SurfaceType == eST_Undefined) {
-                                if (inst->m_pActiveNode && inst->m_pActiveNode->func_0017DD78()) {
+                                if (inst->m_pActiveNode && inst->m_pActiveNode->isAnimObject()) {
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
                                     t4Vector boxMax =
@@ -683,7 +683,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
     t4Matrix matrices[24];
     bool animated = false;
     if (inst->m_pActiveNode) {
-        animated = inst->m_pActiveNode->func_0017DD78();
+        animated = inst->m_pActiveNode->isAnimObject();
     }
     int frame = 0;
     int collideMesh = 0;
@@ -765,7 +765,7 @@ bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* in
         return true;
     }
     if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & INST_SOLID) &&
-        info->Inst->UnknownEC->Unknown00 != 0.0f) {
+        info->Inst->UnknownEC->Mass != 0.0f) {
         return true;
     }
     return false;

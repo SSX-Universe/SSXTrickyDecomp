@@ -142,13 +142,13 @@ void cAI::InitPlayers()
         tRosterEntry* entry = &roster->Entries[i];
         if (entry->SlotId < 0) {
             Computers[NumberOfComputersAllocated] = new ("Computer", 0x80000000) cComputer(kBucket_Riders);
-            Computers[NumberOfComputersAllocated]->func_00116A88(0);
+            Computers[NumberOfComputersAllocated]->createModelBanks(0);
             Computers[NumberOfComputersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Boarders[NumberOfRidersAllocated++] = Computers[NumberOfComputersAllocated++];
         } else {
             Inputs[NumberOfPlayersAllocated]->setDefaults(cAppMan::TheAppMan->Pads->GetPad(entry->SlotId));
             Players[NumberOfPlayersAllocated] = new ("Player", 0x80000000) cPlayer(kBucket_Riders);
-            Players[NumberOfPlayersAllocated]->func_00116A88(0);
+            Players[NumberOfPlayersAllocated]->createModelBanks(0);
             Players[NumberOfPlayersAllocated]->setEntry(NumberOfRidersAllocated, entry);
             Players[NumberOfPlayersAllocated]->setInput(Inputs[NumberOfPlayersAllocated]);
             Boarders[NumberOfRidersAllocated++] = Players[NumberOfPlayersAllocated++];
@@ -225,7 +225,7 @@ void cAI::func_00111108(int load, int restart)
     AIStateName = 0;
     if (load) {
         for (int i = 0; i < roster->Count; i++) {
-            Boarders[i]->func_00116A18(1);
+            Boarders[i]->dropModel(1);
         }
         if (restart) {
             Unknown4FC = -2;
@@ -322,7 +322,7 @@ void cAI::restartRiders()
             Players[numHuman]->setEntry(i, entry);
             Boarders[i] = Players[numHuman++];
         }
-        gBucketMan.add(Boarders[i]->Unknown5AE0, kBucket_Riders);
+        gBucketMan.add(Boarders[i]->Handler, kBucket_Riders);
     }
     func_00111108(1, 1);
 }
@@ -534,36 +534,36 @@ void cAI::rankRiders(int place)
             } else {
                 results.Records[index].Relations[0] =
                     static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-                results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
-                results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
-                results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+                results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
+                results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
+                results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
                 results.Records[index].Relations[1] = RESULT_RELATION_SELF;
             }
         } else if (i == players[0]) {
             results.Records[index].Relations[0] = RESULT_RELATION_SELF;
             results.Records[index].Relations[1] =
                 static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].Unknown14;
-            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Unknown10;
-            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].Unknown1C;
+            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].StartAnger;
+            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Anger;
+            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].AttackPoints;
         } else if (i == players[1]) {
             results.Records[index].Relations[0] =
                 static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
-            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
-            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
+            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
+            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
             results.Records[index].Relations[1] = RESULT_RELATION_SELF;
         } else {
             results.Records[index].Relations[0] =
                 static_cast<tResultRelation>(Boarders[i]->Slots[players[0]].Relation);
-            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].Unknown14;
-            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Unknown10;
-            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].Unknown1C;
+            results.Records[index].AngerBefore[0] = Boarders[i]->Slots[players[0]].StartAnger;
+            results.Records[index].AngerAfter[0] = Boarders[i]->Slots[players[0]].Anger;
+            results.Records[index].AttackPoints[0] = Boarders[i]->Slots[players[0]].AttackPoints;
             results.Records[index].Relations[1] =
                 static_cast<tResultRelation>(Boarders[i]->Slots[players[1]].Relation);
-            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].Unknown14;
-            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Unknown10;
-            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].Unknown1C;
+            results.Records[index].AngerBefore[1] = Boarders[i]->Slots[players[1]].StartAnger;
+            results.Records[index].AngerAfter[1] = Boarders[i]->Slots[players[1]].Anger;
+            results.Records[index].AttackPoints[1] = Boarders[i]->Slots[players[1]].AttackPoints;
         }
         if (gGameData.Roster.Mode != kGameModePracticeFreeride) {
             if (i == players[0]) {
@@ -1317,12 +1317,12 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     int other = 0;
     for (int i = 0; i < gGameData.Roster.Count; i++) {
         if (i != player) {
-            if (ai.Boarders[i]->Slots[player].Unknown1C > most) {
-                most = ai.Boarders[i]->Slots[player].Unknown1C;
+            if (ai.Boarders[i]->Slots[player].AttackPoints > most) {
+                most = ai.Boarders[i]->Slots[player].AttackPoints;
                 by = other;
                 to = -1;
-            } else if (ai.Boarders[player]->Slots[i].Unknown1C > most) {
-                most = ai.Boarders[player]->Slots[i].Unknown1C;
+            } else if (ai.Boarders[player]->Slots[i].AttackPoints > most) {
+                most = ai.Boarders[player]->Slots[i].AttackPoints;
                 by = -1;
                 to = other;
             }
@@ -1545,7 +1545,7 @@ void cPostAI::update()
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             boarder->updateAnimation();
             if (boarder->Model.Loaded) {
-                boarder->func_00129628();
+                boarder->updateSkeleton();
             }
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;
@@ -1566,7 +1566,7 @@ void cPostAI::poseRiders()
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             if (boarder->Model.Loaded) {
                 boarder->RiderAnim.setupAnimation();
-                boarder->func_00129628();
+                boarder->updateSkeleton();
             }
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;

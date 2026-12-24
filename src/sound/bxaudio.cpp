@@ -2356,7 +2356,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
         vol = 0;
     }
     int patch;
-    if (rider->Unknown310 == 3 || rider->Unknown310 == 4) {
+    if (rider->WipeoutSurfaceType == 3 || rider->WipeoutSurfaceType == 4) {
         patch = 0x40;
     } else {
         patch = (SndRand() & 0x7FFF) * 3 / 0x7FFF + 0x30;

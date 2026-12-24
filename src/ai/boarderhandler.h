@@ -46,11 +46,11 @@ public:
     // Descriptive name: clears both streamers.
     void clearStreamers()
     {
-        Unknown020.clear();
-        Unknown200.clear();
+        HandStreamer.clear();
+        BoardStreamer.clear();
     }
     // Descriptive name: the sum of the lights at the rider.
-    tBoarderRenderVector* getTotalLight() { return &Unknown470; }
+    tBoarderRenderVector* getTotalLight() { return &TotalLight; }
     // Descriptive name: the ambient colour at the rider.
     tBoarderRenderVector* getAmbient() { return &Ambient; }
     // Descriptive name: the colour of one of the rider's lights.
@@ -59,25 +59,25 @@ public:
     tBoarderRenderVector* getLightDirection(int index) { return &LightDirections[index]; }
 
     /* 0x000 */ // cBoarder virtual base pointer
-    /* 0x004 */ int Unknown004;
-    /* 0x008 */ cPlayerShadow* Unknown008; // the shadow (0x180 bytes)
-    /* 0x00C */ tBoarderValue Unknown00C;
-    /* 0x020 */ tBoarderRenderRecord Unknown020;
-    /* 0x200 */ tBoarderRenderRecord Unknown200;
-    /* 0x3E0 */ cBoardSpray* Unknown3E0; // the rider's effects (0xC360 bytes)
-    /* 0x3E4 */ cPlayerIndicator* Unknown3E4; // the player's indicator (0x260 bytes)
-    /* 0x3E8 */ cVisualAnger* Unknown3E8; // 0x150 bytes
-    /* 0x3EC */ int Unknown3EC; // set while the two particle systems below run
-    /* 0x3F0 */ int Unknown3F0[2]; // the ids of the two particle systems, by side
-    /* 0x3F8 */ int Unknown3F8;
-    /* 0x3FC */ int Unknown3FC;
+    /* 0x004 */ int HasShadow; // whether this frame has drawn the shadow already
+    /* 0x008 */ cPlayerShadow* Shadow;
+    /* 0x00C */ tBoarderValue HandGlow; // how brightly the hands glow while HasTrickBoost is set
+    /* 0x020 */ tBoarderRenderRecord HandStreamer; // from the hands, with the boost
+    /* 0x200 */ tBoarderRenderRecord BoardStreamer; // from the board, while it spins
+    /* 0x3E0 */ cBoardSpray* Spray;
+    /* 0x3E4 */ cPlayerIndicator* Indicator; // over a player, for the other one
+    /* 0x3E8 */ cVisualAnger* VisualAnger; // over a computer rider
+    /* 0x3EC */ int HasHandParticles;
+    /* 0x3F0 */ int HandParticles[2]; // their numbers in the particle manager
+    /* 0x3F8 */ int ModelLOD; // 0 is the finest
+    /* 0x3FC */ int Unknown3FC; // also a level of detail; nothing uses it
     // Descriptive name: The ambient light on the rider.
     /* 0x400 */ tBoarderRenderVector Ambient;
     // Descriptive name: The colours of the three lights on the rider.
     /* 0x410 */ tBoarderRenderVector LightColours[3];
     // Descriptive name: The directions of the three lights on the rider.
     /* 0x440 */ tBoarderRenderVector LightDirections[3];
-    /* 0x470 */ tBoarderRenderVector Unknown470;
+    /* 0x470 */ tBoarderRenderVector TotalLight; // their sum
 };
 
 // Descriptive name: a vector times scale. With the product written in place, cGroundMotion::resolve (94.7%) and
@@ -457,12 +457,12 @@ public:
 // The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
 inline void cBoarder::setMotionState(int arg)
 {
-    Unknown5AE0->_setMotionState(arg);
+    Handler->_setMotionState(arg);
 }
 
 inline void cBoarder::setControlState(eControlState state)
 {
-    Unknown5AE0->_setControlState(state);
+    Handler->_setControlState(state);
 }
 
 // Descriptive name: What a surface's gravity is divided by for the force of the snow.

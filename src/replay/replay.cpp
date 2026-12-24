@@ -638,7 +638,7 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
     if (numobj.Count > 0) {
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // The instance that the controller node drives.
-            int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
+            int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->getInstance())
                 - gCourseData.Resolver.getInstances();
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
@@ -3025,7 +3025,7 @@ bool cReplay::load(char** data)
     State = kPlaybackLoad;
     Cmd = kReplayCmd_FirstFrame;
     for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
-        cAppMan::TheAppMan->Game->getRider(i)->Unknown5AE0->updateLights();
+        cAppMan::TheAppMan->Game->getRider(i)->Handler->updateLights();
     }
     return true;
 }

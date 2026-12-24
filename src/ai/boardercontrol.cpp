@@ -108,15 +108,15 @@ INCLUDE_ASM("ai/boardercontrol", leavePrewind__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::leavePrewind()
 {
-    func_0012BEE0();
+    endRailslide();
     switch (RiderAnim.getCurrentAnimID(kSEQR_Body)) {
     case kAID_J_TAKEOFF:
-        Unknown1F0.set(1.0f - Crouch.X);
+        AirCycle.set(1.0f - Crouch.X);
         // fall through
     case kAID_RSJ_BSTAKEOFF:
     case kAID_RSJ_FSTAKEOFF: {
         playJumpAnim();
-        cSpinControlState& spin = *Unknown5AE0;
+        cSpinControlState& spin = *Handler;
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
@@ -133,7 +133,7 @@ void cBoarder::leavePrewind()
         if (IsRidingFakie != 0) {
             flip = -flip;
         }
-        cSpinControlState& spin = *Unknown5AE0;
+        cSpinControlState& spin = *Handler;
         spin.Unknown76C = turn;
         spin.Unknown770 = flip;
         spin.Unknown58 = 0;
@@ -236,24 +236,24 @@ void cBoarder::playJumpAnim()
 
 INCLUDE_ASM("ai/boardercontrol", updateTweak__8cBoarderbi);
 #ifdef SKIP_ASM
-// Starts, holds or ends a tweak in the air; 0x1A is none. Returns whether the trick goes on.
+// Starts, holds or ends a grab and its tweak in the air. Returns whether the trick goes on.
 bool cBoarder::updateTweak(bool start, int tweak)
 {
-    if (Unknown1E8 == 3) {
+    if (TweakState == kTweak_Dropped) {
         if (!(Velocity.Vector.Z > 0.0f)) {
             return false;
         }
-        Unknown1E8 = 0;
+        TweakState = kTweak_None;
     }
-    if (Unknown1E4 != 0x1A) {
+    if (CurGrab != kIS_NoGrab) {
         if (RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
-            if (Unknown1EC == 0) {
+            if (GrabHoldTicks == 0) {
                 RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(kSEQR_Body));
             }
-            Unknown1EC++;
+            GrabHoldTicks++;
             gpBXAudio->func_00218E20(this);
         }
-        if (Unknown1E8 == 4 && RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber &&
+        if (TweakState == kTweak_Uber && RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber &&
             !RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body)) {
             if (RiderAnim.isCurrentAnimEventJustSet(1, kSEQR_Body)) {
                 float time = RiderAnim.getCurrentAnimDuration(kSEQR_Body);
@@ -261,10 +261,10 @@ bool cBoarder::updateTweak(bool start, int tweak)
             }
             return true;
         }
-        if (start == (Unknown1E8 != 0) && Unknown1E4 == tweak) {
+        if (start == (TweakState != kTweak_None) && CurGrab == tweak) {
             return true;
         }
-        if (Unknown1E4 != tweak || Unknown1E8 != 0) {
+        if (CurGrab != tweak || TweakState != kTweak_None) {
             gpBXAudio->FadeRiderSound(this);
             if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
                 RiderAnim.stopKind(kANCAT_Tweak);
@@ -278,9 +278,9 @@ bool cBoarder::updateTweak(bool start, int tweak)
                 }
                 RiderAnim.stopKind(kANCAT_Grab);
             }
-            Unknown1E8 = 0;
-            Unknown1EC = 0;
-            Unknown1E4 = 0x1A;
+            TweakState = kTweak_None;
+            GrabHoldTicks = 0;
+            CurGrab = kIS_NoGrab;
             RiderAnim.blendOutAll();
         } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab &&
                    RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
@@ -292,11 +292,11 @@ bool cBoarder::updateTweak(bool start, int tweak)
                         RiderAnim.setFrameRateFactor(1.0f);
                         RiderAnim.play(row[i][3], 0, PLAY_FROM_START);
                         RiderMetrix.setGrabPower(row[i][3]);
-                        Unknown1E8 = 4;
+                        TweakState = kTweak_Uber;
                     } else {
                         RiderAnim.play(row[i][2], 0, PLAY_FROM_START);
                         RiderMetrix.setGrabPower(row[i][2]);
-                        Unknown1E8 = 1;
+                        TweakState = kTweak_Held;
                         gpBXAudio->Tweak(this);
                     }
                     break;
@@ -304,7 +304,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
             }
             RiderAnim.setFrameRateFactor(1.0f);
         }
-    } else if (tweak != 0x1A) {
+    } else if (tweak != kIS_NoGrab) {
         int ready = 1;
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
             RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
@@ -327,9 +327,9 @@ bool cBoarder::updateTweak(bool start, int tweak)
                 row++;
             }
             RiderAnim.setFrameRateFactor(1.0f);
-            Unknown1E4 = tweak;
-            Unknown1E8 = 0;
-            Unknown1EC = 0;
+            CurGrab = tweak;
+            TweakState = kTweak_None;
+            GrabHoldTicks = 0;
             return true;
         }
     }
@@ -351,10 +351,10 @@ bool cBoarder::updateTweak(bool start, int tweak)
 }
 #endif
 
-INCLUDE_ASM("ai/boardercontrol", func_00127918__8cBoarderff);
+INCLUDE_ASM("ai/boardercontrol", playPunchAnim__8cBoarderff);
 #ifdef SKIP_ASM
 // Plays the animation that fits the direction (x, y).
-void cBoarder::func_00127918(float x, float y)
+void cBoarder::playPunchAnim(float x, float y)
 {
     if (x == 0.0f && y == 0.0f) {
         return;
@@ -368,24 +368,24 @@ void cBoarder::func_00127918(float x, float y)
                                 Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
                                 Model.getMask(index, 8) | Model.getMask(index, 1) | Model.getMask(index, 2));
     float angle = EA::Math::fATan2(x, y);
-    Unknown1E0 = angle;
+    PunchAngle = angle;
     float size = EA::Math::fAbs(angle);
     if (size < 0.52359879f) {
         RiderAnim.play(kAID_R_COMBATFWD, 0, PLAY_FROM_START);
     } else if (size > 2.6179938f) {
         RiderAnim.play(kAID_R_COMBATBWD, 0, PLAY_FROM_START);
     } else if (angle > 0.0f) {
-        RiderAnim.play(IsRidingFakie != 0 ? 0x205 : 0x206, 0, PLAY_FROM_START);
+        RiderAnim.play(IsRidingFakie != 0 ? kAID_R_PUSHTS : kAID_R_ELBOWHS, 0, PLAY_FROM_START);
     } else {
-        RiderAnim.play(IsRidingFakie != 0 ? 0x206 : 0x205, 0, PLAY_FROM_START);
+        RiderAnim.play(IsRidingFakie != 0 ? kAID_R_ELBOWHS : kAID_R_PUSHTS, 0, PLAY_FROM_START);
     }
     RiderAnim.clearGraftingMask();
 }
 #endif
 
-INCLUDE_ASM("ai/boardercontrol", func_00127D08__8cBoarder);
+INCLUDE_ASM("ai/boardercontrol", playLandBobble__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_00127D08()
+void cBoarder::playLandBobble()
 {
     int index = Model.PartSkeletons[0];
     unsigned int mask = Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
@@ -438,7 +438,7 @@ void cBoarder::playGoodReaction()
                                         Model.getMask(index, 8) | Model.getMask(index, 2));
                 RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
-                SayGoodReaction(gpBXAudio, this, Unknown34);
+                SayGoodReaction(gpBXAudio, this, GoodReactionAmount);
             }
             GoodReactionTick = -1;
         }

@@ -285,7 +285,7 @@ void cComputer::getSpinCmd(tComputerInput* input)
             }
             angle %= 360;
             if (angle < 5 || angle > 340) {
-                if (time < 2.0f * EA::Math::kPi / __builtin_fabsf(Unknown5AE0->Unknown770)) {
+                if (time < 2.0f * EA::Math::kPi / __builtin_fabsf(Handler->Unknown770)) {
                     mFlipAxis = 0.0f;
                 }
             }
@@ -298,7 +298,7 @@ void cComputer::getSpinCmd(tComputerInput* input)
             }
             angle %= half;
             if (angle > half - 20 || angle < 5) {
-                if (time < half * (EA::Math::kPi / 180.0f) / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
+                if (time < half * (EA::Math::kPi / 180.0f) / EA::Math::fAbs(Handler->Unknown76C)) {
                     mSpinAxis = 0.0f;
                 }
             }
@@ -479,7 +479,7 @@ bool cComputer::checkForAttack(int index)
         case kAnger_Low:
             break;
         case kAnger_Medium:
-            if (Unknown128 == 0) {
+            if (HasGivenUpAnger == 0) {
                 ret = true;
             }
             break;
@@ -496,7 +496,7 @@ INCLUDE_ASM("ai/computer", isFarBehind__9cComputer);
 #ifdef SKIP_ASM
 int cComputer::isFarBehind()
 {
-    int index = Unknown100;
+    int index = CheckID;
     if (index >= 0) {
         tOpponentInfo* slot = &Slots[index];
         if (slot->XYDist * fCos(slot->Theta - PathHeading + EA::Math::kPi) < LoCheckOffset) {
@@ -511,7 +511,7 @@ INCLUDE_ASM("ai/computer", isFarAhead__9cComputer);
 #ifdef SKIP_ASM
 int cComputer::isFarAhead()
 {
-    int index = Unknown100;
+    int index = CheckID;
     if (index >= 0) {
         tOpponentInfo* slot = &Slots[index];
         if (slot->XYDist * fCos(slot->Theta - PathHeading + EA::Math::kPi) > HiCheckOffset) {
@@ -647,7 +647,7 @@ INCLUDE_ASM("ai/computer", setupWarp__9cComputer);
 // How fast the rider should go for how far ahead the rider he follows is.
 float cComputer::setupWarp()
 {
-    int index = Unknown100;
+    int index = CheckID;
     if (index < 0) {
         return 1.0f;
     }
@@ -672,7 +672,7 @@ void cComputer::updateSkill()
 {
     cGame* game = cAppMan::TheAppMan->Game;
     if (game->AI->Tick % 60 == 0) {
-        int index = Unknown100;
+        int index = CheckID;
         if (index < 0) {
             mAccuracy = BaseAccuracy;
         } else if (game->getRider(index)->RaceRanking < RaceRanking) {

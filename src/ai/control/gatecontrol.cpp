@@ -61,9 +61,9 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
 {
     setupBoostWarp(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     setupLean(cmd.CruiseCmd.getUnknown5());
-    func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
+    playPunchAnim(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
-        Unknown304 = !cmd.CruiseCmd.Reset;
+        IsResetFree = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     } else if (RiderAnim.getCurrentAnimID(kSEQR_Body) != kAID_G_GATE2BASE) {
         setMotionState(MS_Ground);
@@ -122,12 +122,12 @@ INCLUDE_ASM("ai/control/gatecontrol", loseFocus__22cGateAnticipateControli);
 void cGateAnticipateControl::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown1C8 = 555.55554f;
+    rider->LaunchAmount = 555.55554f;
     if (rider->GateRock.Z < 0.5f && HeldAtExtremeSec < 1.0f / 150.0f) {
-        rider->Unknown1C8 = (CurThrustMax - CurThrustMin) * 2024.8037f * (1.0f - rider->GateRock.X) /
+        rider->LaunchAmount = (CurThrustMax - CurThrustMin) * 2024.8037f * (1.0f - rider->GateRock.X) /
             (HeldAtExtremeSec + 1.0f);
-        if (rider->Unknown1C8 < 555.55554f) {
-            rider->Unknown1C8 = 555.55554f;
+        if (rider->LaunchAmount < 555.55554f) {
+            rider->LaunchAmount = 555.55554f;
         }
     }
 }
@@ -168,7 +168,7 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
     GateRock.update();
     if (~Velocity == 0.0f) {
         if (GateRock.X >= RiderAnim.getCurrentAnimMarkTime(2, kSEQR_Body)) {
-            Velocity = Forward * ((Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
+            Velocity = Forward * ((Entry->Stats[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * LaunchAmount);
             setMotionState(MS_Ground);
         }
     }

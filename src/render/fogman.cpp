@@ -124,7 +124,7 @@ INCLUDE_ASM("render/fogman", render__10cFogObjMan);
 // Descriptive name: a group of the course's list. The match needs it.
 static inline tPS2TGroup* groupInView(cCourseData& course, int i)
 {
-    return course.Unknown3C.getGroup(i);
+    return course.GroupsInView.getGroup(i);
 }
 // Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. The
 // match needs it.

@@ -263,7 +263,7 @@ void cGroundMotion::resolve()
         }
         float turn = speed * 2.0029847e-05f * speed * time;
         float rate = 1.0f < turn ? 1.0f : turn;
-        float across = EA::Math::fAbs(Velocity * Unknown2B0) / speed;
+        float across = EA::Math::fAbs(Velocity * DownHill) / speed;
         float headSpeed = speed / 555.55554f;
         headSpeed = 1.0f < headSpeed ? 1.0f : headSpeed;
         float head = headSpeed * (0.5f - across) * 40.0f;
@@ -282,9 +282,9 @@ void cGroundMotion::resolve()
         rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
         rotateOrientation(GroundNormal, rate);
     }
-    Unknown470.sphMask = kGroundSphereMask;
+    SphereTree.sphMask = kGroundSphereMask;
     int hit = checkTerrainCollision();
-    Unknown470.sphMask = 0xFFFFFFFF;
+    SphereTree.sphMask = 0xFFFFFFFF;
     int onGround = updateGround();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
@@ -298,16 +298,16 @@ void cGroundMotion::resolve()
         }
     }
     if (!hit && (!onGround || surface->AirHeight < SnowOffset)) {
-        func_00128470();
+        leaveGround();
         return;
     }
     bool safe = SurfaceType != 6 && SurfaceType != 0xA;
     if (!safe) {
-        tAIUnknownWipeOut wipeOut;
-        wipeOut.Unknown00 = Position;
-        wipeOut.Unknown10 = !Velocity;
-        wipeOut.Velocity = GroundNormal;
-        wipeOut.Unknown30 = GroundNormal * Velocity;
+        tCollideInfo wipeOut;
+        wipeOut.Pos = Position;
+        wipeOut.Direct = !Velocity;
+        wipeOut.Reflect = GroundNormal;
+        wipeOut.Vel = GroundNormal * Velocity;
         rumbleOnHit(Position, Velocity, GroundNormal);
         flagEventWipeout(wipeOut);
         flagEventBoostPowerUp(RiderMetrix.evWipeout(0));

@@ -1505,7 +1505,7 @@ INCLUDE_ASM("ai/boarderanim", updateAirCycle__12cBoarderAnimP16cBoarderSequence)
 #ifdef SKIP_ASM
 void cBoarderAnim::updateAirCycle(cBoarderSequence* sequence)
 {
-    float progress = Rider->Unknown1F0.X;
+    float progress = Rider->AirCycle.X;
     sequence->setAnimID(0, kAirCycleAnims[Rider->BoardKind]);
     sequence->setWeight(0, 1.0f);
     sequence->setCount(1);
