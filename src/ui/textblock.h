@@ -108,7 +108,7 @@ public:
     // Descriptive name: Multiplies the alpha.
     /* 0x38 */ float AlphaScale; // multiplies the alpha
     // Descriptive name: The text's colour.
-    /* 0x3C */ tVec4F TextColour; // the colour (cFE3DWText slot 9 sets it)
+    /* 0x3C */ tARGB TextColour; // the colour (cFE3DWText slot 9 sets it)
     // Descriptive name: The colour of a line that starts with a tilde.
     /* 0x4C */ tARGB HeadingColour; // the colour of a line that starts with a tilde
     // Descriptive name: The shadow's colour.

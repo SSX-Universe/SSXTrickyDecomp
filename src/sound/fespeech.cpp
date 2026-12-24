@@ -31,21 +31,21 @@ int GetSpeechLanguageMask()
 }
 #endif
 
-// The first two parameters of a line's event.
-struct tUnknown343710 {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
+// Descriptive name: the first two parameters of a line's event, both masks.
+struct tFrontEndLine {
+    /* 0x0 */ int Sentence;
+    /* 0x4 */ int Choice;
 };
 // Descriptive name: The sentence and the choice of each line the announcer says in the menus.
-extern tUnknown343710 kFrontEndLines[];
+extern tFrontEndLine kFrontEndLines[];
 
 INCLUDE_ASM("sound/fespeech", SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
 // Descriptive name: sayLine. Retail copies the three values to the stack before the call, as parameters by value do
 // (60.8% with the call written in place).
-static inline void sayLine(int a, int b, int language)
+static inline void sayLine(int sentence, int choice, int language)
 {
-    AddSpeechEvent0(a, b, language);
+    AddSpeechEvent0(sentence, choice, language);
 }
 
 // Stops the announcer and says a line of kFrontEndLines, unless line is -1.
@@ -54,7 +54,7 @@ void cBXAudio::SayFrontEndLine(int line)
     ClearAndPurge(0);
     if (line != -1) {
         // Pointer arithmetic for retail's address order (93.0% with an index).
-        sayLine((kFrontEndLines + line)->Unknown0, (kFrontEndLines + line)->Unknown4, GetSpeechLanguageMask());
+        sayLine((kFrontEndLines + line)->Sentence, (kFrontEndLines + line)->Choice, GetSpeechLanguageMask());
         SPEECH_Update();
     }
 }
@@ -63,7 +63,7 @@ void cBXAudio::SayFrontEndLine(int line)
 INCLUDE_ASM("sound/fespeech", _GLOBAL_$I$GetSpeechLanguageMask__Fv);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tUnknown343710 kFrontEndLines[81] = {
+tFrontEndLine kFrontEndLines[81] = {
     { 0x1, 0x20000000 }, { 0x1, 0x1 }, { 0x1, 0x2 }, { 0x2, 0x20000000 },
     { 0x2, 0x1 }, { 0x2, 0x2 }, { 0x2, 0x4 }, { 0x4, 0x20000000 },
     { 0x4, 0x1 }, { 0x4, 0x2 }, { 0x4, 0x4 }, { 0x4, 0x8 },

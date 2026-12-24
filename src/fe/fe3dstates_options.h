@@ -272,9 +272,9 @@ inline void setItemKeys(cFE3DWidget* item)
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
-        bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->StartColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->EndColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->setSound(4, -1);
@@ -289,9 +289,9 @@ inline void setSideItemKeys(cFE3DWidget* item)
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
-        bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->StartColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        bar->EndColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown130 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->StartColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->EndColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Alignment = kAlignLeft;

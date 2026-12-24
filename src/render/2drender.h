@@ -4,8 +4,6 @@
 #include "render/bxps2tex.h"
 #include "render/rect.h"
 
-struct tVec4F;
-
 // Draws lines, triangles and rectangles on the screen (SSX 3's name for the class that does this).
 class c2DRender {
 public:
@@ -47,16 +45,16 @@ public:
     void drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                   const tARGB& bottomLeft, const tARGB& bottomRight);
     void drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
-    // The colours of the corners are alpha, red, green and blue in X, Y, Z and W.
-    void drawTexturedRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                          const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom);
+    // With a colour for each corner.
+    void drawTexturedRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+                          const tARGB& bottomLeft, const tARGB& bottomRight, float top, float left, float right, float bottom);
     // Turned about the rectangle's middle.
     void drawRotatedRect(float angle, float x, float y, float w, float h);
     void drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right, float bottom);
     // An upright rectangle with the texture on its side: the texture's right edge is at the top.
     void drawRotRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
-    void drawRotRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
-                     const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom);
+    void drawRotRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+                     const tARGB& bottomLeft, const tARGB& bottomRight, float top, float left, float right, float bottom);
     void drawRect(const tRect& rect) { drawRect(rect.X, rect.Y, rect.W, rect.H); }
 
     /* 0x00 */ tARGB Colour; // descriptive name

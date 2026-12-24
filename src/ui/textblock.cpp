@@ -61,7 +61,7 @@ void cTextBlock::draw(int count, int cursor)
                     drawn += n;
                 }
             }
-            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
+            gShapeRenderer.setColour(TextColour);
             gShapeRenderer.scaleAlpha(AlphaScale);
             if (cursor) {
                 cCursorTextPrinter text;
@@ -109,7 +109,7 @@ void cTextBlock::draw()
                 HeadingColour = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
                 gShapeRenderer.setColour(HeadingColour);
             } else {
-                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(TextColour));
+                gShapeRenderer.setColour(TextColour);
             }
             Font->text(x, y, text, TextScale);
             if (i == FirstLine) {
@@ -180,7 +180,7 @@ void cTextBlock::init()
     Text[0] = 0;
     Centred = 0;
     RightAligned = 0;
-    TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     ShadowColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     HasShadow = 1;
     X = 0.0f;
