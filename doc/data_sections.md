@@ -218,7 +218,7 @@ library units can both use it.
 - one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
 tu_0019E7A0, tu_0019C788. tu_001FF6F0 (with `Update__12cVideoStream` as asm) has retail's code; its `.rodata` row is 8
 bytes longer than the compiled section with its padding.
 
