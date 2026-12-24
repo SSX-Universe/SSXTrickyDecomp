@@ -710,7 +710,7 @@ segments:
       - [0x26d390, .rodata, object/railmannode]
       - [0x26f3e0, .rodata, main/lessonman]
       - [0x270028, .rodata, _Unknown/tu_0014F608]
-      - [0x2700c0, .rodata, ai/player]
+      - [0x2700a0, .rodata, ai/player]
       - [0x270a50, .rodata, _Unknown/tu_00154688]
       - [0x271180, .rodata, _Unknown/tu_001551C0]
       - [0x272790, .rodata, _Unknown/tu_00157DA0]

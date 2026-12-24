@@ -6,11 +6,12 @@
 #include "bx/appman.h"
 #include "ai/boarder.h"
 #include "ai/boarderhandler.h"
-#include "main/memcard.h"
+#include "ui/resultsoverlay.h"
 #include "ai/player.h"
 #include "ai/aimanager.h"
 #include "main/game.h"
 #include "main/lessonman.h"
+#include "main/memcard.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "_Unknown/tu_00169E38.h"
@@ -53,6 +54,8 @@ cPlayer::~cPlayer()
     delete Vibration;
 }
 #endif
+
+INCLUDE_RODATA("ai/player", D_0036F0A0);
 
 INCLUDE_ASM("ai/player", getControlCmd__7cPlayerP14tComputerInput);
 #ifdef SKIP_ASM
