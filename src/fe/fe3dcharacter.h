@@ -38,7 +38,7 @@ class cFE3DCharacter : public cFE3DThing {
 public:
     cFE3DCharacter(int rider);
     virtual ~cFE3DCharacter();
-    virtual void render(int value);
+    virtual void render(int parentMatrix);
     virtual void update();
 
     // Descriptive name: gives the board and the outfit shown to the player.

@@ -36,7 +36,7 @@ public:
         Style = style;
         FlipInput = style == kListStyle_Scroll;
     }
-    virtual void render(int value);
+    virtual void render(int matrix);
     virtual void renderText();
     virtual void update();
     // Descriptive name: returns the widget that is moved to the selected entry.

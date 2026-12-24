@@ -18,7 +18,7 @@ class cFE3DDialog : public cFE3DWGroup {
 public:
     cFE3DDialog(cFE3DState* state, cFE3DWidget* parent);
     virtual ~cFE3DDialog() {}
-    virtual void render(int value);
+    virtual void render(int matrix);
     virtual void renderText();
     virtual void update();
     // Descriptive name: Draws the dialog's box from its overlay pieces.

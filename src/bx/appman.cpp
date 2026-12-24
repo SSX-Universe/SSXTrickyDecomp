@@ -151,9 +151,9 @@ INCLUDE_ASM("bx/appman", OnVBlankEnd__7cAppMan);
 void cAppMan::OnVBlankEnd()
 {
     TimerTick++;
-    int before = static_cast<int>(FracTick);
+    int lastTick = static_cast<int>(FracTick);
     FracTick += GameRate;
-    int frames = static_cast<int>(FracTick) - before;
+    int frames = static_cast<int>(FracTick) - lastTick;
     FracTick -= static_cast<float>(frames);
     if (Pads) {
         while (frames--) {

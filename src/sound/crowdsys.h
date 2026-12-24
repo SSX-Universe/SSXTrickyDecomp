@@ -30,7 +30,7 @@ enum tCrowdAnticipation {
     CROWD_ANTICIPATE_PLAYING
 };
 
-// A list of up to five loaded files, one of which is picked at random (SSX 3's tCrowdFileList). Size 0x18.
+// A list of up to five loaded MIDI files, one of which is picked at random (SSX 3's tCrowdFileList). Size 0x18.
 struct tCrowdFileList {
     tCrowdFileList();
     ~tCrowdFileList();
@@ -58,10 +58,8 @@ struct tCrowdEntry {
     /* 0x00 */ int sampleID;   // the sound id it plays, -1 when free
     /* 0x04 */ int handle;     // the bank monitor handle, -1 when stopped
     /* 0x08 */ int numObjects; // how many slots use it
-    /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ t4Vector mPosition;
     /* 0x20 */ int mIndex; // which of the instance's three entries this is
-    /* 0x24 */ char Unknown24[0xC];
 };
 
 // One of an instance's fifteen sound slots (SSX 3's names). Size 0xC.
@@ -99,12 +97,10 @@ struct tCrowdInstance {
     void UpdateSwell(cBankMonitorInstance* monitor, float delta);
 
     /* 0x000 */ int mViewPort;
-    /* 0x004 */ char Unknown004[0xC];
     /* 0x010 */ t4Vector mPosition; // the crowd's position vector, given to the play options
     /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[MAX_CROWD_OBJECTS];
     /* 0x0D4 */ int mNumCrowdObjects;
     /* 0x0D8 */ int mBank;
-    /* 0x0DC */ char Unknown0DC[0x4];
     /* 0x0E0 */ tCrowdEntry mCrowdAmbientInfo[MAX_CROWD_AMBIENCES];
     /* 0x170 */ int mNumCrowdAmbience;
     /* 0x174 */ int mHandle;

@@ -44,11 +44,11 @@ inline int Pop(cCircBuffer* buffer) // removes and returns the oldest entry, or 
     if (buffer->Head == buffer->Tail) {
         return -1;
     }
-    int value = buffer->Array[buffer->Tail];
+    int oldest = buffer->Array[buffer->Tail];
     if (++buffer->Tail >= buffer->ArraySize) {
         buffer->Tail = 0;
     }
-    return value;
+    return oldest;
 }
 
 // The dot product of a direction and the first three components of a t4vect.
@@ -99,7 +99,7 @@ void SayRepeatedTrick(cBXAudio* audio, cBoarder* rider);
 void SayUberTrick(cBXAudio* audio, cBoarder* rider);
 
 // Descriptive name: the rider's remark for a good reaction, stronger from 0.65 up.
-void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
+void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float amount);
 
 // Descriptive name: the rider's remark for a bad reaction.
 void SayBadReaction(cBXAudio* audio, cBoarder* rider);

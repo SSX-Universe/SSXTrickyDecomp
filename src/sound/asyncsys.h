@@ -62,11 +62,11 @@ public:
         if (Empty()) {
             return -1;
         }
-        int value = Array[Tail];
+        int oldest = Array[Tail];
         if (++Tail >= ArraySize) {
             Tail = 0;
         }
-        return value;
+        return oldest;
     }
 
     void Clear() { Tail = Head; }
