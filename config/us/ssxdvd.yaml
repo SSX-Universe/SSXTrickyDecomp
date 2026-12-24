@@ -469,6 +469,7 @@ segments:
       - [0x1d5978, cpp, snd/cmn/sseqavol]
       - [0x1d5a08, cpp, snd/cmn/sseqstat]
       - [0x1d5a60, cpp, snd/cmn/splysdef]
+      - [0x1d5ab0, cpp, snd/cmn/sdata] # data only
       - [0x1d5ab0, cpp, snd/cmn/salloc]
       - [0x1d6148, cpp, snd/cmn/slib]
       - [0x1d61f8, cpp, snd/cmn/sclcptch]
@@ -685,8 +686,7 @@ segments:
       - [0x251760, .data, snd/cmn/ssysinit]
       - [0x251768, .data, snd/cmn/sst]
       - [0x2517e8, .data, snd/cmn/smidi]
-      - [0x251fb8, data]
-      - [0x252210, data, snd/cmn/smemman]
+      - [0x251fb8, .data, snd/cmn/sdata] # data only (the PSP debug info's sdata.c)
       - [0x252270, .data, snd/cmn/salloc]
       - [0x252288, .data, snd/cmn/sclcptch]
       - [0x252388, .data, snd/cmn/stpparse]

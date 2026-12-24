@@ -12,3 +12,9 @@ each needs other evidence. In the yaml such a unit has a code row of size 0 at t
 - In retail they lie together between spchpick's data and spchrand's, without a gap that alignment doesn't explain. Functions of
   seven of the library's files use them.
 - lib/spch/spchinit had four of them (0x348DD0-0x348DF0) before. They lie in the middle, and other files use them as well.
+
+## snd/cmn/sdata: 0x350FB8-0x351270
+
+- The PSP debug build of SSX On Tour has `library/cmn/sdata.c` in its debug info, and the only variable the debug info gives for
+  it is `sndgs`. The linker map has the object too (`sdata.c.obj`, `.text` of size 0).
+- In retail `sndgs` lies between smidi's data (sndms) and salloc's, and 82 functions of 38 files use it.
