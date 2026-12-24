@@ -29,3 +29,5 @@ __ti10cFE3DThing = 0x0040BF88;
 __ti9cCrowdSys = 0x0040BBB8;
 __ti10cSpeechSys = 0x0040BC18;
 __ti8cBankSys = 0x0040BB88;
+__ti11cFE3DWEntry = 0x0040C058;
+__ti10cFE3DState = 0x0040BE48;

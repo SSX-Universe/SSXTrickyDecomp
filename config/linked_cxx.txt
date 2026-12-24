@@ -266,3 +266,7 @@ snd/cmn/sdata
 _Unknown/tu_002E4CA0
 sound/icepick/worldsound
 sound/icepick/worldtriggermanager
+gamesock/string_
+snd/cmn/smemman
+util/huffread
+fe/fe3dstatemcoverlay
