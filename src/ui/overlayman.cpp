@@ -23,6 +23,7 @@
 #include "render/font.h"
 #include "util/menu.h"
 #include "sound/bxaudio.h"
+#include "fe/fe3dtextentry.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
@@ -6381,36 +6382,12 @@ INCLUDE_ASM("ui/overlayman", _$_19cRaceResultsOverlay);
 INCLUDE_ASM("ui/overlayman", __tf19cRaceResultsOverlay);
 
 INCLUDE_ASM("ui/overlayman", setColumnText__15cResultsOverlayiiPCcf);
-#ifdef SKIP_ASM
-void cResultsOverlay::setColumnText(int group, int index, const char* suffix, float value)
-{
-    usprintf(gResultsText[group][index], "%f%s", value, suffix);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", setColumnText__15cResultsOverlayiif);
-#ifdef SKIP_ASM
-void cResultsOverlay::setColumnText(int group, int index, float value)
-{
-    usprintf(gResultsText[group][index], "%f", value);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", setColumnText__15cResultsOverlayiiiPCc);
-#ifdef SKIP_ASM
-void cResultsOverlay::setColumnText(int group, int index, int value, const char* suffix)
-{
-    usprintf(gResultsText[group][index], "%d%s", value, suffix);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", setColumnText__15cResultsOverlayiii);
-#ifdef SKIP_ASM
-void cResultsOverlay::setColumnText(int group, int index, int value)
-{
-    usprintf(gResultsText[group][index], "%d", value);
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", setColumnText__15cResultsOverlayiiPCUs);
 
