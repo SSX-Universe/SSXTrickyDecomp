@@ -21,7 +21,7 @@ extern tRivalChoice gRivalChoices[12];
 
 // Descriptive name: The points of each medal.
 extern const int kMedalPoints[4]; // the points for each medal, and none
-extern int kFrontEndRiderOrder[12];
+#include "main/gamelists.h"
 
 int getRaceMedal(int place);
 

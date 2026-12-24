@@ -283,5 +283,4 @@ data_reloc_check.py does.
 
 - **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
-- **More tables in unnamed `.rodata` pieces** (`kNumRaceVenues`-`kNumVenues`, `kAnimIDInvalid`): find the owner first.
 - **Data bar.** `tools/matching_report.py` counts the bytes of owned `.data`/`.rodata`/`.sdata` entries.

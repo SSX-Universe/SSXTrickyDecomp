@@ -13,7 +13,7 @@
 
 #ifdef SKIP_ASM
 #include "ai/aggressionmanager.h"
-extern tRiderId kFrontEndRiderOrder[12]; // the riders in the order of the front end
+#include "main/gamelists.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)

@@ -39,3 +39,12 @@ each needs other evidence. In the yaml such a unit has a code row of size 0 at t
 - gDefaultHeap is used by _Unknown/tu_002CD798 only, whose own `.sdata` is at 0x3BB9A8, so it is in a file that shares it.
 - The name is from other EA games' symbol tables, which list a `memvars.cpp` (SSX 3's `config/file_evidence.txt`). That this is
   the file is likely, not proved: by its place it could also be realcore/system/cmn/memfill's.
+
+## main/gamelists: `.data` 0x3352C0-0x3352F0, `.rodata` 0x37ED20-0x37EE18
+
+- kFrontEndRiderOrder and the three numbers of venues (8, 8 and 10) lie between main/riderstats and _Unknown/tu_0016B9A0 in both
+  sections. The code of those two touches, so the file between them has none.
+- Behind the numbers comes a second list of type names, from cReplayEndRaceHandler to cCourseResolve. The compiler writes one list
+  per object. main/riderstats' own ends right before (cExecutionMan, 0x37ED10), and _Unknown/tu_0016B9A0's `.rodata` is kVenues only.
+- With the headers of cBoarderCache, cAppMan, cBdrLoad and cAIStateHandler our object gives exactly these 0xF8 bytes, and it is linked.
+- The name is descriptive.

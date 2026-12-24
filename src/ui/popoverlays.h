@@ -6,6 +6,7 @@
 #include "ui/backdropoverlay.h"
 #include "ui/overlayman.h"
 #include "ui/saveoverlay.h"
+#include "main/gamelists.h"
 
 // The countdown before a race. Size 0x38.
 class cCountdownOverlay : public cScreenOverlay {
@@ -134,12 +135,6 @@ public:
     /* 0x448 */ float TimeLeft; // the time left once Unknown444 is set
 };
 
-// Descriptive name: How many venues getRaceVenue can give.
-extern int kNumRaceVenues; // the numbers of entries of the tables getRaceVenue, getShowoffVenue and getVenue read
-// Descriptive name: How many venues getShowoffVenue can give.
-extern int kNumShowoffVenues;
-// Descriptive name: How many venues getVenue can give.
-extern int kNumVenues;
 // Descriptive name: The text ids of the four stats' titles.
 extern int gStatTitleIds[4]; // pictures
 

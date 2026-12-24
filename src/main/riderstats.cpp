@@ -1061,9 +1061,3 @@ int cGameData::func_0016B8E0(int course)
 INCLUDE_ASM("main/riderstats", func_0016B960__FPv);
 
 INCLUDE_RODATA("main/riderstats", D_0037ECE0);
-
-INCLUDE_RODATA("main/riderstats", kNumRaceVenues);
-
-INCLUDE_RODATA("main/riderstats", kNumShowoffVenues);
-
-INCLUDE_RODATA("main/riderstats", kNumVenues);

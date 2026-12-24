@@ -6,6 +6,7 @@
 #include "math/matrix3.h"
 #include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "ai/animbank.h"
 #include "util/menu.h"
 #endif
 
@@ -573,6 +574,9 @@ void cSkelSequence::unknownSlot0()
 INCLUDE_ASM("_Unknown/tu_00202520", __13cSkelSequence);
 
 INCLUDE_RODATA("_Unknown/tu_00202520", kAnimIDInvalid);
+#ifdef SKIP_ASM
+extern const tAnimKey kAnimIDInvalid = { 0xFFFF, 0xFFFF };
+#endif
 
 INCLUDE_RODATA("_Unknown/tu_00202520", D_0039E470);
 

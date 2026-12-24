@@ -157,6 +157,7 @@ segments:
       - [0x68208, cpp, ai/aggressionmanager]  # descriptive
       - [0x69360, cpp, main/raceopening]  # descriptive
       - [0x6ae38, cpp, main/riderstats]  # descriptive
+      - [0x6c9a0, cpp, main/gamelists] # data only
       - [0x6c9a0, cpp, _Unknown/tu_0016B9A0]
       - [0x6ccb0, cpp, _Unknown/tu_0016BCB0]
       - [0x6e990, cpp, camera/camanimation]  # descriptive
@@ -557,7 +558,7 @@ segments:
       - [0x22c390, .data, _Unknown/tu_00166840]
       - [0x22fcf0, .data, main/raceopening]
       - [0x232ea8, .data, main/riderstats]
-      - [0x2362c0, data]
+      - [0x2362c0, data, main/gamelists]
       - [0x2362f0, .data, _Unknown/tu_0016B9A0]
       - [0x2363f0, .data, _Unknown/tu_0016BCB0]
       - [0x236718, .data, camera/camdata]
@@ -721,6 +722,7 @@ segments:
       - [0x27b748, .rodata, _Unknown/tu_00166840]
       - [0x27b7d8, .rodata, main/raceopening]
       - [0x27ed10, .rodata, main/riderstats]
+      - [0x27fd20, rodata, main/gamelists]
       - [0x27fe18, .rodata, _Unknown/tu_0016B9A0]
       - [0x27fe40, .rodata, _Unknown/tu_0016BCB0]
       - [0x27fe60, .rodata, camera/camanimation]
