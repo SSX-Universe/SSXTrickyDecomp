@@ -14,7 +14,7 @@ class cListFE3DFindHashNameOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        return static_cast<cFE3DThing*>(pNode)->Unknown74 == Hash ? pNode : 0;
+        return static_cast<cFE3DThing*>(pNode)->HashName == Hash ? pNode : 0;
     }
 
     /* 0x04 */ int Hash;
@@ -29,11 +29,11 @@ class cListFE3DRenderOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->render(Unknown4);
+        static_cast<cFE3DThing*>(pNode)->render(Matrix);
         return 0;
     }
 
-    /* 0x4 */ int Unknown4; // the address of the matrix to draw with; cFE3DThing's slot 10 takes it as an int
+    /* 0x4 */ int Matrix; // the address of the matrix to draw with
 };
 
 class cListFE3DRenderTextOp : public cListOperator {
@@ -62,7 +62,7 @@ class cListFE3DOffsetOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot13(Offset);
+        static_cast<cFE3DThing*>(pNode)->moveBy(Offset);
         return 0;
     }
 
