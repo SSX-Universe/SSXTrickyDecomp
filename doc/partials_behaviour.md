@@ -1,8 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea9e3e12, 102 partials; the code of none of them has changed since 99fffdc9 but
-for the offsets of a few texts.
+all the same. The PC port runs these versions. State: c88c3ff7, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
@@ -84,15 +83,15 @@ places and percentages over.
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |
 | sound/ssxSpeech | `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi` | 0x00232498 | 98.51% | same | by hand | 0x00232540 / +CC: 1 or 2 is chosen with movn instead of a branch, from the same test (points below 4000); two constants are kept in registers whose old values aren't used any more |
 | bx/asyncbigfile | `requestFile__13cAsyncBigFilePCciii` | 0x0023C210 | 99.86% | same | script |  |
-| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
+| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24, 0x0023D8A4 / +3C: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |
 | intersect/intersect | `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2` | 0x0025A160 | 99.09% | same | by hand | 0x0025A3C8 / +268: stores to different stack slots in another order; a minimum is chosen with movz instead of movn |
 | intersect/worldinttypes | `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | 0x0025C7C8 | 98.81% | same | by hand | 0x0025CFD0 / +804, 0x0025D000 / +834: two addresses in the object are worked out behind the two paths instead of on each; same addresses, same floats compared |
 | world/coursedata | `loadCourse__FP11cCourseDatai` | 0x0025EDF0 | 98.34% | same | by hand | 0x0025F3C4 / +5CC: stack slots of the path buffers swapped throughout; the last loop keeps its pointer in another register |
-| world/coursedata | `markGroupActive__FP16cAIUnknownRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
-| world/coursedata | `getGroupPatch__FP16cAIUnknownRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
+| world/coursedata | `markGroupActive__FP13cCourseRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
+| world/coursedata | `getGroupPatch__FP13cCourseRefManiii` | 0x00260CB8 | 83.06% | same | script, by hand |  |
 | fe/fe3dstate | `createFrame__10cFE3DStateiii` | 0x002720F8 | 96.38% | same | script | a float and an integer access are taken not to overlap |
 | fe/fe3dstates_character | `onCreateScreen__25cFE3DStateCharacterSelect` | 0x00276E28 | 98.76% | same | by hand | 0x00276FE0 / +1B4, 0x00277DE4 / +FBC: a left-over register at virtual calls |
 | fe/fe3dstates_character | `onCreateScreen__21cFE3DStateCustomBoard` | 0x0028C718 | 99.86% | same | script | new widgets and the function's own locals are taken for different places; locals at other places in the frame (0x38 in ours is 0x40, 0x40 in ours is 0x38 in retail) |
@@ -136,12 +135,12 @@ places and percentages over.
 | snd/ps2/dtsencoder | `DTSENC_bandpeaks` | 0x002DA510 | 95.59% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_quantize10bit` | 0x002DA694 | 93.55% | same | script |  |
 | snd/ps2/snddrv | `SNDPLATFORM_init__Fv` | 0x002DBC10 | 98.31% | same | by hand | 0x002DC1B8 / +5A8: a byte is loaded again instead of kept; nothing writes it in between |
-| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 87.86% | same | script, by hand |  |
+| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 84.76% | same | script, by hand |  |
 | snd/ps2/snddrv | `SNDPLATFORM_memalloc` | 0x002DE640 | 69.40% | same | by hand | 0x002DE744 / +F4, 0x002DE83C / +22C: the entry's byte offset is counted along with the index instead of worked out from it; the stores into the new entry stand on two paths in ours; same loads and stores on each path |
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
 | snd/mix/smixptch | `MIX_setpitch` | 0x002E1078 | 92.50% | same | script, by hand |  |
-| snd/mix/sfrsf | `func_002E45A0` | 0x002E45A0 | 99.73% | same | script |  |
+| snd/mix/sfrsf | `SFILTER_rsflinear` | 0x002E45A0 | 99.73% | same | script |  |
 
 ## Where the script stops
 
@@ -165,10 +164,11 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `SayLessonLine__8cBXAudioi`: 00231494 stores differ; 002314A8 stores differ
 - `SayNextRace__8cBXAudio`: 00232174 condition
 - `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi`: 00232540 retail has a branch on lt
+- `shiftJISToAscii__Fi`: 0023D88C r2 at the end; 0023D8A4 condition
 - `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
-- `markGroupActive__FP16cAIUnknownRefManPv`: 00260084 condition; 002600F4 condition
+- `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition
 - `onCreateScreen__25cFE3DStateCharacterSelect`: 00276FE0 r6?; 00277DE4 r6?
 - `CDeci2CopyDataDriver__DeciHandler`: 002B76F4 r2 at the end
 - `iSPCH_ChooseSentence`: 002BDEAC stores differ; 002BE010 condition; 002BE084 condition; 002BE134 stores before this point differed already
