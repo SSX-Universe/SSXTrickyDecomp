@@ -587,3 +587,5 @@ with the same class and functions), "descriptive" is ours.
 | `tu_001065C8` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
 | `tu_00106668` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
 | `tu_00106A00` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00108310` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
+| `tu_00108378` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |

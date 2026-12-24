@@ -111,8 +111,7 @@ segments:
       - [0x75c8, cpp, ai/control/finishlinecontrol]
       - [0x7dc0, cpp, ai/control/railslidecontrol]
       - [0x9110, cpp, ai/control/wipeoutcontrol]
-      - [0x9310, cpp, _Unknown/tu_00108310]
-      - [0x9378, cpp, _Unknown/tu_00108378]
+      - [0x9310, cpp, ai/motion/airmotion]
       - [0xa858, cpp, ai/motion/groundmotion]
       - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
       - [0xbfe8, cpp, _Unknown/tu_0010AFE8]
@@ -535,7 +534,8 @@ segments:
 
 
       # --- .data
-      - [0x21e300, data, ai/motion/groundmotion]
+      - [0x21e300, .data, ai/motion/groundmotion]
+      - [0x21e30c, .data, ai/motion/railslidemotion]
       - [0x21e310, .data, ai/motion/wipeoutmotion]
       - [0x21e318, .data, ai/cmpturn]
       - [0x21e338, .data, object/railmannode]
@@ -687,7 +687,11 @@ segments:
       - [0x262350, .rodata, ai/control/finishlinecontrol]
       - [0x262a10, .rodata, ai/control/railslidecontrol]
       - [0x262fd0, .rodata, ai/control/wipeoutcontrol]
-      - [0x2635b8, .rodata, _Unknown/tu_00108378]
+      - [0x2635b8, .rodata, ai/motion/airmotion]
+      - [0x263be8, .rodata, ai/motion/groundmotion]
+      - [0x264200, .rodata, _Unknown/unk_0010AFE0]
+      - [0x2647a8, .rodata, ai/motion/railslidemotion]
+      - [0x264db0, .rodata, ai/motion/wipeoutmotion]
       - [0x265440, .rodata, ai/ai]
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]

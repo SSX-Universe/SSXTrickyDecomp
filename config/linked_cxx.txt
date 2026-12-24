@@ -249,3 +249,8 @@ _Unknown/tu_002B51D8
 main/gamedata
 ai/control/wipeoutcontrol
 ai/control/finishlinecontrol
+ai/motion/airmotion
+_Unknown/unk_0010AFE0
+ai/motion/wipeoutmotion
+ai/motion/groundmotion
+ai/motion/railslidemotion
