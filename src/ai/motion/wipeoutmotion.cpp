@@ -42,7 +42,7 @@ void cWipeOutMotion::gainFocus(int previous)
     rider->AnimLean.RateSlide(0.0f, 2.0f);
     rider->Unknown244.RateSlide(0.0f, 2.0f);
     rider->Unknown1F0.RateSlide(0.0f, 2.0f);
-    gpBXAudio->func_00218318(rider);
+    gpBXAudio->MuteBoardSounds(rider);
 }
 #endif
 
@@ -237,7 +237,7 @@ void cWipeOutMotion::loseFocus(int next)
 {
     gpBXAudio->WipeoutSlideEnd(this);
     if (next != 6) {
-        gpBXAudio->func_00218B68(this);
+        gpBXAudio->UnmuteBoardSounds(this);
     }
     func_00122D70();
 }
@@ -697,7 +697,7 @@ void cWipeOutRecoverMotion::loseFocus(int next)
 {
     updateGround();
     Unknown08 = 0;
-    gpBXAudio->func_00218B68(this);
+    gpBXAudio->UnmuteBoardSounds(this);
 }
 #endif
 

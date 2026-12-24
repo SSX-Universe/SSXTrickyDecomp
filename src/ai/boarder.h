@@ -260,11 +260,16 @@ public:
     virtual void func_00122D70() {}
     virtual void func_00122D68() {}
     virtual void func_00122D60() {}
-    int func_00122D58() { return Unknown5AE4; }
-    void func_00122D50(int value) { mWipeoutSlideHandle = value; }
-    int func_00122D48() { return mWipeoutSlideHandle; }
-    void func_00122D40(int value) { Unknown5AEC = value; }
-    int func_00122D38() { return Unknown5AEC; }
+    // Descriptive name: whether the board's sounds are silent.
+    int getBoardSoundsMuted() { return BoardSoundsMuted; }
+    // Descriptive name: sets the handle of the sound of sliding.
+    void setWipeoutSlideHandle(int value) { mWipeoutSlideHandle = value; }
+    // Descriptive name: the handle of the sound of sliding.
+    int getWipeoutSlideHandle() { return mWipeoutSlideHandle; }
+    // Descriptive name: sets the volume of the sound of sliding.
+    void setWipeoutSlideVol(int value) { WipeoutSlideVol = value; }
+    // Descriptive name: the volume of the sound of sliding.
+    int getWipeoutSlideVol() { return WipeoutSlideVol; }
     // Descriptive name: the value between two others, by an amount out of 255.
     float mixByte(float from, float to, unsigned char amount) { return from + amount * (to - from) * (1.0f / 255.0f); }
     bool func_00122CE0(int type) { return type != 6 && type != 10; }
@@ -351,8 +356,10 @@ public:
     void setEntry(int count, tRosterEntry* entry);
     float getTotalPathDistance();
     bool func_0011F430();
-    void func_0011F440(int value);
-    int func_0011F468();
+    // Descriptive name: silences the board's sounds, or lets them come back over five steps.
+    void setBoardSoundsMuted(int value);
+    // Descriptive name: the steps left until the board's sounds are at their full volume; takes one off.
+    int takeBoardSoundStep();
     // Descriptive name: shortens the rider's speed boost to a time, if it is longer.
     void limitSpeedBoost(float value);
     void func_0011E930(float value);
@@ -458,11 +465,11 @@ public:
     /* 0x6E0 */ t4vect Unknown6E0[2]; // the corners the box at 0x700 is set to
     // Descriptive name: The rider's box in the broad phase of the collisions.
     /* 0x700 */ cBroadPhaseBox BroadPhaseBox; // its edges follow Unknown6E0
-    // the motion type the sound last started with (cBXAudio::BeginRiderSound, MotionState's value)
-    /* 0x788 */ int Unknown788;
-    /* 0x78C */ int Unknown78C; // the same
-    /* 0x790 */ int Unknown790; // the surface type the sound last started with
-    /* 0x794 */ int Unknown794; // the same
+    // Descriptive names: what cBXAudio last chose the board's sounds for.
+    /* 0x788 */ int SoundMotionState; // a MotionState
+    /* 0x78C */ int Unknown78C; // set with it, never read
+    /* 0x790 */ int GlideSurface; // the kind of surface of the gliding sound
+    /* 0x794 */ int CarveSurface; // and of the carving sound
     /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
     // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
     /* 0x79C */ cBoarderModel Model;
@@ -481,10 +488,10 @@ public:
     /* 0x57B0 */ cAirPredictor AirPredictor;
     /* 0x5820 */ cRiderMetrix RiderMetrix;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
-    /* 0x5AE4 */ int Unknown5AE4;
+    /* 0x5AE4 */ int BoardSoundsMuted; // set while wiped out
     /* 0x5AE8 */ int mWipeoutSlideHandle;
-    /* 0x5AEC */ int Unknown5AEC;
-    /* 0x5AF0 */ int Unknown5AF0;
+    /* 0x5AEC */ int WipeoutSlideVol; // of the sound with mWipeoutSlideHandle, 0 to 127
+    /* 0x5AF0 */ int BoardSoundSteps; // from 5 to 0 as the board's sounds come back: they are divided by it
     /* 0x5AF4 */ char Unknown5AF4[0xC];
 };
 

@@ -370,7 +370,7 @@ public:
     /* 0x010 */ int mCanSaveTo; // what the selected slot can be used for
     /* 0x014 */ int mCanLoadFrom;
     /* 0x018 */ int mCanDelete;
-    /* 0x01C */ int Unknown1C;
+    /* 0x01C */ int mCanCancel;
     /* 0x020 */ bool mSaved;
     /* 0x024 */ int mSavedSize;
     /* 0x028 */ int mLoadedSize;

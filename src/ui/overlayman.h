@@ -190,7 +190,8 @@ public:
     virtual bool isPerView() { return false; }
     // Descriptive name: Returns the overlay picture with this index.
     tOverlayPicture* getOverlayPicture(int index) { return static_cast<tOverlayPicture*>(getPicture(Pictures, index)); }
-    int func_001C0018() const { return Unknown18; }
+    // Descriptive name: whether show was called last, and not hide.
+    int wasShown() const { return WasShown; }
 
     // Descriptive name: Plays the menu's select sound.
     void playSelectSound();
@@ -228,7 +229,7 @@ public:
     /* 0x10 */ bool BlocksInput;
     // Descriptive name: whether the overlay pauses the game while it is shown.
     /* 0x14 */ bool PausesGame;
-    /* 0x18 */ int Unknown18;
+    /* 0x18 */ int WasShown; // descriptive name: set by show and cleared by hide, for whichever view
     // Descriptive name: how many frames the same buttons have been held.
     /* 0x1C */ int HeldFrames;
     // Descriptive name: the buttons that are held, for the repeat.

@@ -44,7 +44,7 @@ cMCOverlayManager::cMCOverlayManager()
     mCanSaveTo = 0;
     mCanLoadFrom = 0;
     mCanDelete = 0;
-    Unknown1C = 0;
+    mCanCancel = 0;
     mSize = 0;
     mLoadedSize = 0;
     mSavedSize = 0;
@@ -408,17 +408,17 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
     mCanSaveTo = 0;
     mCanLoadFrom = 0;
     mCanDelete = 0;
-    Unknown1C = 0;
+    mCanCancel = 0;
     if (mpMemCard->IsBusy() || (mState != kMCOverlay_SaveFailed && mState != kMCOverlay_LoadFailed &&
                                  mState != kMCOverlay_DeleteFailed && mState != kMCOverlay_FormatFailed)) {
         mpMemCard->Update();
         if (mState == kMCOverlay_Save || mState == kMCOverlay_Load) {
-            Unknown1C = 1;
+            mCanCancel = 1;
             mCanSaveTo = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
+                         !mpMemCard->IsFileSlotDisabled(mFileCursor);
             mCanLoadFrom = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
-                        mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
-                        !mpMemCard->IsFileSlotDisabled(mFileCursor);
+                            mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
             if (mState == kMCOverlay_Load) {
                 mCanDelete = 0;
             } else {

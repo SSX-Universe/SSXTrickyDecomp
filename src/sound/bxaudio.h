@@ -215,9 +215,10 @@ public:
     void BeginGlide(cBoarder* rider, int snow);
     void BeginCarve(cBoarder* rider, int snow);
     void WipeoutSlideEnd(cBoarder* rider);
-    // Take the rider the sound system object was called for.
-    void func_00218318(cBoarder* rider);
-    void func_00218B68(cBoarder* rider);
+    // Descriptive name: silences the sounds of a rider's board while they are wiped out.
+    void MuteBoardSounds(cBoarder* rider);
+    // Descriptive name: lets the sounds of a rider's board come back.
+    void UnmuteBoardSounds(cBoarder* rider);
     // Descriptive name: stops to follow the beat.
     void StopUberBeat();
     // Descriptive name: ends the beat and plays the sounds when the uber state runs out or its trick is landed.
@@ -278,8 +279,9 @@ public:
     // Descriptive name: returns the amount of announcer speech.
     float GetSpeechAmount() { return SpeechAmount; }
     // Descriptive name: whether the arcade sounds are on.
-    int GetArcadeSFX() { return func_0021E688(); }
-    int func_0021E688() { return mArcadeSFX; }
+    int GetArcadeSFX() { return getArcadeSFXSetting(); }
+    // Descriptive name: whether the arcade sounds are on; GetArcadeSFX gives the same.
+    int getArcadeSFXSetting() { return mArcadeSFX; }
     int GetAudioMode() { return mAudioMode; }
     int GetAudioUpdateState() { return mAudioUpdateState; }
     void SetRailSurface(int value) { RailSurface = static_cast<tRailSurface>(value); }
@@ -301,7 +303,8 @@ public:
     int getMusicSection() { return MusicSection; }
     // Descriptive name: turns the arcade sounds on or off (SSX 3's name).
     void SetArcadeSFX(int value);
-    void func_00212278(int value);
+    // Descriptive name: turns the arcade sounds on or off for SetArcadeSFX.
+    void setArcadeSFXSetting(int value);
     // Descriptive name: goes on with the track's ambience until the start.
     void StartPreraceAmbience();
     void SetAudioUpdateState(int value);
@@ -309,12 +312,14 @@ public:
     void StopJukeboxSong();
     // Descriptive name: resumes what PauseMusicAndSounds paused.
     void ResumeMusicAndSounds();
-    // Each plays one sound of bank 0 (or the bank given) on volume control 5 through slot 12.
-    void func_00212348();
-    void func_00212388();
+    // Descriptive name: the sound of going back in the front end.
+    void PlayFrontEndBack();
+    // Descriptive name: the sound of an entry that can't be chosen in the front end.
+    void PlayFrontEndRefused();
     void func_002123C8();
     void func_002123F8();
-    void func_00212428();
+    // Descriptive name: the sound of moving in the character screens' menu.
+    void PlayCharacterMove();
     // Descriptive name: plays a sound at the volume setting being changed.
     void PlayVolumeSample(int value);
     // Descriptive name: the sound of a text that is typed out.
@@ -326,10 +331,12 @@ public:
     void func_0021C930();
     // Descriptive name: the sound of moving to the character screens.
     void PlayCharacterTransition();
-    void func_0021C8A8();
+    // Descriptive name: the sound of moving to the venue screens.
+    void PlayVenueTransition();
     // Descriptive name: the sound of moving to the DVD content.
     void PlayDVDContentTransition();
-    void func_00212300();
+    // Descriptive name: the sound of choosing an entry in the front end.
+    void PlayFrontEndSelect();
     // Descriptive name: Clears the table of used sound banks.
     void ClearBankUse();
     // Descriptive name: fades the music out over a second.
@@ -384,7 +391,8 @@ public:
     int ScaleByRatio(int a, int b, int c);
     // Descriptive name: the sound of moving to the options.
     void PlayOptionsTransition();
-    void func_00212680();
+    // Descriptive name: the sound of moving in a menu of the front end.
+    void PlayFrontEndMove();
     // Descriptive name: the sound of a panel that closes.
     void PlayPanelClose();
     // Descriptive name: the sound of a panel that opens.
@@ -500,7 +508,8 @@ public:
     void SayJumpRemark(cBoarder* rider, int a2);
     // Descriptive name: plays the menu's tick at the volume setting being changed.
     void PlayVolumeTick(int which);
-    void func_00216D58(cBoarder* rider);
+    // Descriptive name: the surface's sound for the player's landing.
+    void PlayLandingSurface(cBoarder* rider);
     void Lift(cBoarder* rider, int a2);
     // Descriptive name: says the line for a boost that is refused.
     void SayTurboDeny(cBoarder* rider);
@@ -560,8 +569,8 @@ public:
     /* 0x7424 */ int TunnelSoundHandle;
     /* 0x7428 */ int TunnelSoundKind; // 0 a tunnel, 1 a small river, 2 a sound of bank 2
     /* 0x742C */ int PointsCountHandle;
-    /* 0x7430 */ int Unknown7430;
-    /* 0x7434 */ int Unknown7434;
+    /* 0x7430 */ int CharacterMoveHandle;
+    /* 0x7434 */ int FrontEndMoveHandle;
     /* 0x7438 */ int PanelSoundHandle;
     /* 0x743C */ int mDuckStream;
     /* 0x7440 */ float mDuckScale;

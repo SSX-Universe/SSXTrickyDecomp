@@ -483,7 +483,7 @@ cScreenOverlay::cScreenOverlay()
     Pictures = cAppMan::TheAppMan->Pictures;
     TitleFont = cAppMan::TheAppMan->TitleFont;
     Flags = 0;
-    Unknown18 = 0;
+    WasShown = 0;
 }
 #endif
 
@@ -501,7 +501,7 @@ void cScreenOverlay::show(int arg)
         onShow(arg);
     }
     Flags |= bit;
-    Unknown18 = 1;
+    WasShown = 1;
 }
 #endif
 
@@ -522,7 +522,7 @@ void cScreenOverlay::hide(int arg)
             onHide(arg);
         }
     }
-    Unknown18 = 0;
+    WasShown = 0;
 }
 #endif
 
@@ -5064,7 +5064,7 @@ void cSaveOverlay::drawSaveScreen()
     gShapeRenderer.setColour(cMCOverlayManager::mCanSaveTo ? on : off);
     font->textShadowed(1.0f, x, chooseY, choose);
     chooseY += step;
-    gShapeRenderer.setColour(cMCOverlayManager::Unknown1C ? on : off);
+    gShapeRenderer.setColour(cMCOverlayManager::mCanCancel ? on : off);
     font->textShadowed(1.0f, x, backY, back);
     backY += step;
     gShapeRenderer.setColour(cMCOverlayManager::mCanDelete ? on : off);
@@ -6467,7 +6467,7 @@ INCLUDE_RODATA("ui/overlayman", D_00390548);
 
 INCLUDE_ASM("ui/overlayman", __tf16cBackdropOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0018__C14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", wasShown__C14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", getOverlayPicture__14cScreenOverlayi);
 

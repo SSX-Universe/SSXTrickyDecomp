@@ -183,40 +183,40 @@ void cFE3DSound::playSound(int sound)
     case -1:
         break;
     case 0:
-        gpBXAudio->func_00212428();
+        gpBXAudio->PlayCharacterMove();
         break;
     case 1:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case 2:
-        gpBXAudio->func_00212348();
+        gpBXAudio->PlayFrontEndBack();
         break;
     case 3:
-        gpBXAudio->func_00212388();
+        gpBXAudio->PlayFrontEndRefused();
         break;
     case 4:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case 5:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case 6:
-        gpBXAudio->func_00212348();
+        gpBXAudio->PlayFrontEndBack();
         break;
     case 7:
-        gpBXAudio->func_00212388();
+        gpBXAudio->PlayFrontEndRefused();
         break;
     case 8:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case 9:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case 10:
-        gpBXAudio->func_00212348();
+        gpBXAudio->PlayFrontEndBack();
         break;
     case 11:
-        gpBXAudio->func_00212388();
+        gpBXAudio->PlayFrontEndRefused();
         break;
     case 12:
         gpBXAudio->func_002123C8();
@@ -225,7 +225,7 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->func_002123F8();
         break;
     case 15:
-        gpBXAudio->func_00212300();
+        gpBXAudio->PlayFrontEndSelect();
         break;
     case kFESound_SoundPreset:
         gpBXAudio->PlayVolumeSample(-1);
@@ -237,7 +237,7 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->PlayVolumeSample(keVolumeControl_PA);
         break;
     case 20:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case kFESound_CharacterSpeechVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Character);
@@ -246,7 +246,7 @@ void cFE3DSound::playSound(int sound)
         gpBXAudio->PlayVolumeSample(keVolumeControl_SFX);
         break;
     case kFESound_ArcadeSFX:
-        gpBXAudio->func_00212680();
+        gpBXAudio->PlayFrontEndMove();
         break;
     case 24:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Music);
@@ -315,7 +315,7 @@ void cFE3DSound::playVenueTransition(int on)
 {
     sayLine(kFELine_None);
     if (on) {
-        gpBXAudio->func_0021C8A8();
+        gpBXAudio->PlayVenueTransition();
         stopSpeech();
     } else {
         gpBXAudio->func_0021C928();

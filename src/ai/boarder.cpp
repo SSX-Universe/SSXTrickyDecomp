@@ -53,8 +53,8 @@ cBoarder::cBoarder()
     mWipeoutSlideHandle = -1;
     Unknown3C = 0;
     FadeAlpha = 0;
-    Unknown5AE4 = 0;
-    Unknown5AF0 = 0;
+    BoardSoundsMuted = 0;
+    BoardSoundSteps = 0;
 }
 #endif
 
@@ -2457,25 +2457,25 @@ bool cBoarder::func_0011F430()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F440__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setBoardSoundsMuted__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::func_0011F440(int value)
+void cBoarder::setBoardSoundsMuted(int value)
 {
-    if (Unknown5AE4 != value) {
-        Unknown5AE4 = value;
+    if (BoardSoundsMuted != value) {
+        BoardSoundsMuted = value;
         if (!value) {
-            Unknown5AF0 = 5;
+            BoardSoundSteps = 5;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F468__8cBoarder);
+INCLUDE_ASM("ai/boarder", takeBoardSoundStep__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011F468()
+int cBoarder::takeBoardSoundStep()
 {
-    if (Unknown5AF0 > 0) {
-        return Unknown5AF0--;
+    if (BoardSoundSteps > 0) {
+        return BoardSoundSteps--;
     }
     return 0;
 }
@@ -2725,15 +2725,15 @@ INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", mixByte__8cBoarderffUc);
 
-INCLUDE_ASM("ai/boarder", func_00122D38__8cBoarder);
+INCLUDE_ASM("ai/boarder", getWipeoutSlideVol__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D40__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setWipeoutSlideVol__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00122D48__8cBoarder);
+INCLUDE_ASM("ai/boarder", getWipeoutSlideHandle__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D50__8cBoarderi);
+INCLUDE_ASM("ai/boarder", setWipeoutSlideHandle__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
+INCLUDE_ASM("ai/boarder", getBoardSoundsMuted__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
