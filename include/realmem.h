@@ -10,11 +10,11 @@ extern "C" {
 // The pool the game's own allocator hands blocks out of (gBlockMan, a cBlockMan: bx/blockman.h).
 struct tMemPool;
 
-// Allocates from the pool (unnamed in the pool's header; 0x0023D3B0).
+// Allocates from the pool. Returns 0 when it has no block left that is big enough. Descriptive name.
 void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6);
 
-// Returns a block to the pool (unnamed; 0x0023D420).
-void func_0023D420(struct tMemPool* pool, void* block);
+// Returns a block to the pool. Descriptive name.
+void MemPool_Free(struct tMemPool* pool, void* block);
 
 #ifdef __cplusplus
 }

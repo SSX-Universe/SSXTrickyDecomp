@@ -6,24 +6,18 @@
 #include "math/matrix3.h"
 #include "math/quat.h"
 
-float fSin(float x);
-
 const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
 
-// The coefficients of the arc sine's polynomial, for fASin and fATan (SSX 3 has the same values). They are in small data:
-// retail reads them relative to $gp, which the game's -G0 only does for a variable placed there.
-// Descriptive name: The coefficients of the arc tangent's polynomial.
-float kArcTanCoefficients[4] __attribute__((section(".sdata"))) =
+// The coefficients of the arc sine's polynomial, for fASin and fATan. In small data, as in retail. Descriptive name.
+float kASinCoeff[4] __attribute__((section(".sdata"))) =
     { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
 INCLUDE_ASM("bx/math3d", toMatrix__C5tPose);
 #ifdef SKIP_ASM
-// The rotation as a matrix, moved to the position. It uses g++'s named return value (`return m` in the header): retail
-// fills the returned matrix in place. A local returned by value is copied, and the sixteen-element constructor orders
-// the code differently (33.7%).
+// The rotation as a matrix, moved to the position. `return m` is g++'s named return value: retail fills the matrix in place.
 t4Matrix tPose::toMatrix() const return m
 {
     float x2 = Q.X + Q.X;
@@ -59,8 +53,7 @@ t4Matrix tPose::toMatrix() const return m
 
 INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
 #ifdef SKIP_ASM
-// The rotation as a quaternion: from the trace when positive, otherwise from the largest diagonal term (SSX 3's
-// matrixToQuat, which stands in a function of its own there).
+// The rotation as a quaternion: from the trace when positive, otherwise from the largest diagonal term.
 tPose::tPose(const t4Matrix& m)
 {
     P = t4Vector(m.Rows[3].Vector.X, m.Rows[3].Vector.Y, m.Rows[3].Vector.Z, m.Rows[3].Vector.W);
@@ -150,7 +143,7 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
 INCLUDE_ASM("bx/math3d", slerp__FRC5tquatT0f);
 #ifdef SKIP_ASM
 // Spherical interpolation from one quaternion (t = 0) to another (t = 1) along the shorter arc; nearly parallel ones
-// fall back to a linear blend. SSX 3's tquat::slerp.
+// fall back to a linear blend.
 tquat slerp(const tquat& from, const tquat& to, float t)
 {
     float dot = from.X * to.X + from.Y * to.Y + from.Z * to.Z
@@ -190,9 +183,8 @@ tquat slerp(const tquat& from, const tquat& to, float t)
 
 INCLUDE_ASM("bx/math3d", fSinCos__FfPfT1);
 #ifdef SKIP_ASM
-// The sine and cosine of an angle (SSX 3's EA::Math::fSinCos, which takes references): the quarter-turn reduction of
-// fSin, then the sine polynomial once. The cosine is sqrt(1 - sine^2), and the quadrant picks which is which
-// and their signs.
+// The quarter-turn reduction of fSin, then the sine polynomial once. The cosine is sqrt(1 - sine^2), and the quadrant
+// picks which is which and their signs.
 void fSinCos(float angle, float* sine, float* cosine)
 {
     float turns = angle * (2.0f / EA::Math::kPi);
@@ -237,7 +229,7 @@ void fSinCos(float angle, float* sine, float* cosine)
 
 INCLUDE_ASM("bx/math3d", fSin__Ff);
 #ifdef SKIP_ASM
-// The sine (SSX 3's EA::Math::fSin). Reduces to the nearest quarter turn, then uses a Taylor polynomial: the cosine's
+// Reduces to the nearest quarter turn, then uses a Taylor polynomial: the cosine's
 // for odd quadrants, the sine's for even ones.
 float fSin(float x)
 {
@@ -247,8 +239,7 @@ float fSin(float x)
     } else {
         turns += 0.5f;
     }
-    // Truncates in the FPU, keeping both the integer and its float (inline asm in SSX 3 too: the three instructions
-    // stand together and reuse the register).
+    // Truncates in the FPU, keeping both the integer and its float.
     int quadrant;
     asm("cvt.w.s %0, %0\n\t"
         "mfc1 %1, %0\n\t"
@@ -279,7 +270,7 @@ float fSin(float x)
 
 INCLUDE_ASM("bx/math3d", fCos__Ff);
 #ifdef SKIP_ASM
-// The cosine (SSX 3's EA::Math::fCos): fSin's reduction, one quadrant on.
+// fSin's reduction, one quadrant on.
 float fCos(float x)
 {
     float turns = x * (2.0f / EA::Math::kPi);
@@ -318,31 +309,31 @@ float fCos(float x)
 
 INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
 #ifdef SKIP_ASM
-// SSX 3's name and body: beyond 1/sqrt(2) in magnitude it works from sqrt(1 - x*x) and measures from a quarter turn.
+// Beyond 1/sqrt(2) in magnitude it works from sqrt(1 - x*x) and measures from a quarter turn.
 float EA::Math::fASin(float x)
 {
     if (x < -0.70710677f) {
-        float c0 = kArcTanCoefficients[0];
-        float c1 = kArcTanCoefficients[1];
-        float c2 = kArcTanCoefficients[2];
-        float c3 = kArcTanCoefficients[3];
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 0.70710677f) {
-        float c0 = kArcTanCoefficients[0];
-        float c1 = kArcTanCoefficients[1];
-        float c2 = kArcTanCoefficients[2];
-        float c3 = kArcTanCoefficients[3];
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = kArcTanCoefficients[0];
-    float c1 = kArcTanCoefficients[1];
-    float c2 = kArcTanCoefficients[2];
-    float c3 = kArcTanCoefficients[3];
+    float c0 = kASinCoeff[0];
+    float c1 = kASinCoeff[1];
+    float c2 = kASinCoeff[2];
+    float c3 = kASinCoeff[3];
     float t = x * x;
     return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
 }
@@ -350,32 +341,32 @@ float EA::Math::fASin(float x)
 
 INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 #ifdef SKIP_ASM
-// SSX 3's name and body: the arc sine of x / sqrt(1 + x*x). Beyond 1 in magnitude it works from the complement,
+// The arc sine of x / sqrt(1 + x*x). Beyond 1 in magnitude it works from the complement,
 // 1 / sqrt(1 + x*x), and measures from a quarter turn.
 float EA::Math::fATan(float x)
 {
     if (x < -1.0f) {
-        float c0 = kArcTanCoefficients[0];
-        float c1 = kArcTanCoefficients[1];
-        float c2 = kArcTanCoefficients[2];
-        float c3 = kArcTanCoefficients[3];
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 1.0f) {
-        float c0 = kArcTanCoefficients[0];
-        float c1 = kArcTanCoefficients[1];
-        float c2 = kArcTanCoefficients[2];
-        float c3 = kArcTanCoefficients[3];
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = kArcTanCoefficients[0];
-    float c1 = kArcTanCoefficients[1];
-    float c2 = kArcTanCoefficients[2];
-    float c3 = kArcTanCoefficients[3];
+    float c0 = kASinCoeff[0];
+    float c1 = kASinCoeff[1];
+    float c2 = kASinCoeff[2];
+    float c3 = kASinCoeff[3];
     float x2 = x * x;
     float t = x2 / (x2 + 1.0f);
     float root = fSqrt(t);

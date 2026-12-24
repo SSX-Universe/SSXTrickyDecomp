@@ -9,7 +9,7 @@ void* memcpy(void* dest, const void* src, unsigned int size);
 int memcmp(const void* a, const void* b, unsigned int size);
 void* memmove(void* dest, const void* src, unsigned int size);
 int atoi(const char* text);
-double func_002FA210(const char* text); // atof
+double libc__atof(const char* text);
 int vsprintf(char* dest, const char* format, char* args);
 void* libc__malloc(unsigned int size);
 void* libc__realloc(void* data, unsigned int size);

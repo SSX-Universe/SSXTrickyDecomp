@@ -266,7 +266,7 @@ void loadCourse(cCourseData* obj, int course)
     sprintf(audioFile, "|data/models/%s%s", name, kAudioExtension);
     markLoadStep("InitMap3");
     // The light maps' name has at most eight characters.
-    if (func_002FD260(name) < 7) {
+    if (libc__strlen(name) < 7) {
         sprintf(lightmapName, "%s_L", name);
     } else {
         sprintf(lightmapName, "%s", name);

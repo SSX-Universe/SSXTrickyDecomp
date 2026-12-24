@@ -72,7 +72,7 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
     out[0] = 0;
     device = currentfilesystem;
     if (libc__strchr(path, ':') != 0) {
-        int length = func_002FD260(REAL_filedevice);
+        int length = libc__strlen(REAL_filedevice);
         if (libc__strncmp(path, CDdevicename, 3) == 0) {
             device = FILESYSTEM_DISC;
             path += 3;

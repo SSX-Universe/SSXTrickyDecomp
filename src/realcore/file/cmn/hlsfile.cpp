@@ -371,7 +371,7 @@ int FILE_save(const char* path, const char* data, int size)
     char name[FILE_MAXNAME];
     int file;
     name[0] = 0;
-    if (libc__strncmp(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+    if (libc__strncmp(path, REAL_filedevice, libc__strlen(REAL_filedevice))) {
         libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);
@@ -400,7 +400,7 @@ int FILE_savez(const char* path, const char* data, int size)
     char name[FILE_MAXNAME];
     int file;
     name[0] = 0;
-    if (libc__strncmp(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+    if (libc__strncmp(path, REAL_filedevice, libc__strlen(REAL_filedevice))) {
         libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);

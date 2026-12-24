@@ -45,7 +45,7 @@ INCLUDE_ASM("fe/fe3dsound", sayLine__10cFE3DSoundi);
 #ifdef SKIP_ASM
 void cFE3DSound::sayLine(int line)
 {
-    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->isBackFromRace()) {
+    if (!cAppMan::TheAppMan->FE3D || !cAppMan::TheAppMan->FE3D->goesToRiderSetup()) {
         gpBXAudio->SayFrontEndLine(line);
     }
 }
@@ -180,30 +180,30 @@ INCLUDE_ASM("fe/fe3dsound", playSound__10cFE3DSoundi);
 void cFE3DSound::playSound(int sound)
 {
     switch (sound) {
-    case -1:
+    case kFESound_None:
         break;
-    case 0:
+    case kFESound_StageMove:
         gpBXAudio->PlayCharacterMove();
         break;
-    case 1:
+    case kFESound_StageSelect:
         gpBXAudio->PlayFrontEndSelect();
         break;
-    case 2:
+    case kFESound_StageBack:
         gpBXAudio->PlayFrontEndBack();
         break;
-    case 3:
+    case kFESound_StageRefused:
         gpBXAudio->PlayFrontEndRefused();
         break;
-    case 4:
+    case kFESound_Move:
         gpBXAudio->PlayFrontEndMove();
         break;
-    case 5:
+    case kFESound_Select:
         gpBXAudio->PlayFrontEndSelect();
         break;
-    case 6:
+    case kFESound_Back:
         gpBXAudio->PlayFrontEndBack();
         break;
-    case 7:
+    case kFESound_Refused:
         gpBXAudio->PlayFrontEndRefused();
         break;
     case 8:
@@ -218,10 +218,10 @@ void cFE3DSound::playSound(int sound)
     case 11:
         gpBXAudio->PlayFrontEndRefused();
         break;
-    case 12:
+    case kFESound_LetterMove:
         gpBXAudio->func_002123C8();
         break;
-    case 13:
+    case kFESound_LetterChosen:
         gpBXAudio->func_002123F8();
         break;
     case 15:
@@ -248,7 +248,7 @@ void cFE3DSound::playSound(int sound)
     case kFESound_ArcadeSFX:
         gpBXAudio->PlayFrontEndMove();
         break;
-    case 24:
+    case kFESound_MusicVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_Music);
         break;
     }

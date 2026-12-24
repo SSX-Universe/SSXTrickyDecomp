@@ -8,6 +8,56 @@
 
 // The front end's widgets. The class names come from the RTTI, the other names are descriptive.
 
+// Descriptive names, after what each is drawn for: the front end's pictures (cFE3DIcon::Texture). The others stay numbers.
+enum tFrontEndPicture {
+    kFEPicture_Plain = -5, // an area of one colour
+    kFEPicture_RankReached = 0x1B,
+    kFEPicture_Rank = 0x1C, // one the rider still has to reach
+    kFEPicture_BarFilled = 0x1D,
+    kFEPicture_BarEnd = 0x1E,
+    kFEPicture_BarEmpty = 0x1F,
+    kFEPicture_ProfileEdge = 0x28,
+    kFEPicture_TrickBookFrame = 0x29,
+    kFEPicture_LetterCursor = 0x2A,
+    kFEPicture_TrickNameBack = 0x2B,
+    kFEPicture_NameEdge = 0x2C, // an end of the bar behind the name that is typed
+    kFEPicture_TrickCursor = 0x2E,
+    kFEPicture_DVDBackground = 0x2F,
+    kFEPicture_DVDLogo = 0x30,
+    kFEPicture_DVDArrow = 0x35,
+    kFEPicture_DVDPlaying = 0x37,
+    kFEPicture_MedalBronze = 0x38,
+    kFEPicture_MedalSilver = 0x39,
+    kFEPicture_MedalGold = 0x3A,
+    kFEPicture_TrickBookTile = 0x3C,
+    kFEPicture_Controller = 0x3D,
+    kFEPicture_Circle = 79,
+    kFEPicture_Triangle = 80,
+    kFEPicture_Cross = 81,
+    kFEPicture_Square = 82,
+    // The DVD screen's: one for each entry of its menu, then one for each rider whose voice is known.
+    kFEPicture_DVDSSX = 0x68,
+    kFEPicture_DVDTracks = 0x69,
+    kFEPicture_DVDTricks = 0x6A,
+    kFEPicture_DVDCharacters = 0x6B,
+    kFEPicture_DVDVoices = 0x6C,
+    kFEPicture_DVDMusic = 0x6D,
+    kFEPicture_DVDAudio = 0x6E,
+    kFEPicture_DVDJukebox = 0x6F,
+    kFEPicture_DVDDemos = 0x70,
+    kFEPicture_DVDEddie = 0x71,
+    kFEPicture_DVDLuther = 0x72,
+    kFEPicture_DVDMac = 0x73,
+    kFEPicture_DVDMoby = 0x74,
+    kFEPicture_DVDZoe = 0x75,
+    kFEPicture_DVDElise = 0x76,
+    kFEPicture_DVDPsymon = 0x77,
+    kFEPicture_DVDSeeiah = 0x78,
+    kFEPicture_DVDBrodi = 0x79,
+    kFEPicture_DVDMarisol = 0x7A,
+    kFEPicture_TrickVideo = 0x7B, // the picture that the trick book's movies are drawn into
+};
+
 // A widget that draws a text that is broken into lines. Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:

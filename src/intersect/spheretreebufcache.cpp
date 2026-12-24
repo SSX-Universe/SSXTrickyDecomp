@@ -138,7 +138,7 @@ void func_00239188(void* block)
         inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&gBlockMan, block);
+        MemPool_Free(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

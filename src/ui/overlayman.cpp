@@ -1925,7 +1925,7 @@ void cPauseMenuOverlay::drawMainPage()
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         char name[0x100];
         gGenTrickName(name, &getTrickDef(rider, TrickBookPage)->Name);
-        if (static_cast<unsigned int>(func_002FD260(name)) < 50) {
+        if (static_cast<unsigned int>(libc__strlen(name)) < 50) {
             MenuFont->textCentred(0.8f, 320.0f, 273.0f, name);
         } else {
             MenuFont->textCentred(0.8f * 0.87f, 320.0f, 275.0f, name);
@@ -4584,7 +4584,7 @@ void cHiScoreRecordOverlay::renderBack()
         gShapeRenderer.scaleAlpha(0.3f);
         gShapeRenderer.drawRect(213.0f, 287.0f, 200.0f, 25.0f);
     } else {
-        int length = func_002FD260(Name);
+        int length = libc__strlen(Name);
         Name[length] = '.';
         Name[length + 1] = 0;
         MenuFont->textExtent(Name, 0, 0.85f);
@@ -4856,7 +4856,7 @@ bool cHiScoreRecordOverlay::showNextRecord()
     }
     CursorRow = NAME_ENTRY_ROWS - 1;
     CursorColumn = NAME_ENTRY_COLUMNS - 1;
-    NameLength = func_002FD260(Name);
+    NameLength = libc__strlen(Name);
     NextRecord++;
     return true;
 }
@@ -5702,7 +5702,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
     for (int i = 0; i < NumVenues; i++) {
         const tVenueRecord* record = &gVenueRecords[Venues[i]];
         widenText(LineTexts[i], record->Name);
-        float length = static_cast<unsigned int>(func_002FD260(record->Name));
+        float length = static_cast<unsigned int>(libc__strlen(record->Name));
         if (width < length) {
             width = length;
         }
