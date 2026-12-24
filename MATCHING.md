@@ -18,11 +18,11 @@ Snapshot as of 2026-12-24.
 
 Of the matching functions, 485 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 106 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
-**Copies the compiler wrote:** another 446 of the matching functions (21,848 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
+**Copies the compiler wrote:** another 450 of the matching functions (22,104 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,169 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,165 matching functions written as C++ by hand.
 
 Code matched: 1,823,172 of 1,987,832 bytes (91.72%).
 
@@ -4325,7 +4325,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `bxInitExecution()` | Matching | 100.00% | 104 |
 | `bxInit()` | Matching | 100.00% | 848 |
 | `callWithFpuSaved(int, void *, void *)` | Matching | 100.00% | 680 |
-| `func_00182CC8(void*)` | Matching | 100.00% | 64 |
+| `func_00182CC8(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `cPS2ExecutionMan::init` | Matching | 100.00% | 328 |
 | `markFreeMemory(unsigned int *, unsigned int *, unsigned int *)` | Matching | 100.00% | 168 |
 | `cPS2ExecutionMan::purge` | Matching | 100.00% | 88 |
@@ -4846,7 +4846,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DState::startOpening` | Matching | 100.00% | 200 |
 | `cFE3DState::updateTransition` | Matching | 100.00% | 376 |
 | `cFE3DStateStack::update` | Matching | 100.00% | 72 |
-| `cFE3DState::createFrame(int, int, int)` | Partial | 96.38% | 7712 |
+| `cFE3DState::createFrame(int, int, int)` | Partial | 96.31% | 7712 |
 
 ### `fe/fe3dstatemcoverlay` (descriptive)
 
@@ -6711,8 +6711,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cTrickTutorialLoad::unknownSlot9` | Matching | 100.00% | 72 |
 | `c1PFELoad::unknownSlot9` | Matching | 100.00% | 72 |
 | `c2PFELoad::unknownSlot9` | Matching | 100.00% | 392 |
-| `c2PFELoad::setupTexts` | Partial | 99.52% | 1704 |
-| `c1PFELoad::setupTexts` | Partial | 98.85% | 1960 |
+| `c2PFELoad::setupTexts` | Partial | 99.59% | 1704 |
+| `c1PFELoad::setupTexts` | Partial | 98.93% | 1960 |
 
 ### `main/loadscreens`
 
@@ -8103,8 +8103,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cTextPrinter::drawTyped(int, char const *, float, float, float, int, int)` | Matching | 100.00% | 160 |
 | `cTextPrinter::drawTyped(int, float, float, float, unsigned short const *, int, int, int)` | Matching | 100.00% | 1008 |
 | `cFont::findChar(int) const` | Matching | 100.00% | 152 |
-| `func_0019E720(void*)` | Matching | 100.00% | 64 |
-| `func_0019E760(void*)` | Matching | 100.00% | 64 |
+| `func_0019E720(void*)` | Matching (inline copy) | 100.00% | 64 |
+| `func_0019E760(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `cFont::linkFont(char const *, int, int)` | Matching | 100.00% | 768 |
 | `cFont::righttext(float, float, unsigned short const *, float)` | Matching | 100.00% | 128 |
 | `cFont::righttext(float, float, char const *, float)` | Matching | 100.00% | 104 |
@@ -9718,7 +9718,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `global constructors keyed to cBankSys::cBankSys(int, eSOUNDDEF_MODE)` | Matching | 100.00% | 128 |
 | `cBankSys::cBankSys(int, eSOUNDDEF_MODE)` | Matching | 100.00% | 176 |
 | `cBankSys type_info function` | Matching | 100.00% | 80 |
-| `func_0020D8E8(void*)` | Matching | 100.00% | 64 |
+| `func_0020D8E8(void*)` | Matching (inline copy) | 100.00% | 64 |
 
 ### `sound/bxaudio` (descriptive)
 
@@ -10526,7 +10526,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMockupEditor::setPosition(float, float)` | Matching | 100.00% | 16 |
 | `cMockupEditor::show` | Matching | 100.00% | 16 |
 | `cMockupEditor::update` | Matching | 100.00% | 1264 |
-| `cMockupEditor::func_001D4DE8(int)` | Partial | 97.06% | 408 |
+| `cMockupEditor::func_001D4DE8(int)` | Partial | 97.65% | 408 |
 
 ### `ui/overlayman` (descriptive)
 
