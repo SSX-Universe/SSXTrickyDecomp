@@ -1,7 +1,7 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
-// The inline functions of the game's class have out-of-line copies in _Unknown/tu_00181AD0 (SSX 3's main/game.h is
+// The inline functions of the game's class have out-of-line copies in main/game (SSX 3's main/game.h is
 // an interface header too).
 #pragma interface
 

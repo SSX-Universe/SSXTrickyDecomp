@@ -45,7 +45,7 @@ public:
     // Descriptive name: asks for a part of the course by its number.
     void request(int id);
     // Descriptive name: forgets every loaded part of the course and puts its objects back as they were. A member: retail has it out
-    // of line only in ai/aiworld, although _Unknown/tu_0017E0F8 calls it.
+    // of line only in ai/aiworld, although main/game calls it.
     void restartWorld() { resetWorld(this); }
 
     /* 0x00C */ tAIWorldEntry Entries[0x6C];
