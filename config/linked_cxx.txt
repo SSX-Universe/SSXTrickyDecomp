@@ -219,7 +219,7 @@ object/keyframeanim
 intersect/aifwddiff
 object/objnodes
 _Unknown/tu_00186BB0
-_Unknown/tu_0014FA00
+intersect/overlapman
 camera/camcamera
 camera/camfileload
 _Unknown/tu_00170470
@@ -239,9 +239,10 @@ camera/camdirector
 _Unknown/tu_001720C0
 ai/ridermetrix
 _Unknown/tu_0017AD10
-_Unknown/tu_0015F060
+ai/boarderanim
 _Unknown/tu_001EA408
 main/loadscreens
 _Unknown/tu_00270328
 _Unknown/tu_00268940
 _Unknown/tu_002B51D8
+object/broadphasebox
