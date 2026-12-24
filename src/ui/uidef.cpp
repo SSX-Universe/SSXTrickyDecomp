@@ -447,7 +447,7 @@ INCLUDE_ASM("ui/uidef", func_002AC868);
 
 INCLUDE_ASM("ui/uidef", func_002AC870);
 
-INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DUpdateOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AC878);
 
 INCLUDE_RODATA("ui/uidef", D_003B5C28);
 
@@ -459,13 +459,13 @@ INCLUDE_ASM("ui/uidef", func_002AC8A8);
 
 INCLUDE_ASM("ui/uidef", func_002AC8F8);
 
-INCLUDE_ASM("ui/uidef", onListNode__21cListFE3DRenderTextOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AC900);
 
 INCLUDE_ASM("ui/uidef", func_002AC930);
 
 INCLUDE_ASM("ui/uidef", func_002AC980);
 
-INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DRenderOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AC988);
 
 INCLUDE_ASM("ui/uidef", func_002AC9C0);
 
@@ -603,14 +603,14 @@ INCLUDE_ASM("ui/uidef", func_002AD048);
 
 INCLUDE_ASM("ui/uidef", func_002AD088);
 
-INCLUDE_ASM("ui/uidef", onListNode__24cListFE3DResetActivityOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AD0C8);
 
 INCLUDE_ASM("ui/uidef", func_002AD0F8);
 
-INCLUDE_ASM("ui/uidef", onListNode__23cListFE3DSkipActivityOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AD148);
 
 INCLUDE_ASM("ui/uidef", func_002AD178);
 
-INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DOffsetOpP9cListNode);
+INCLUDE_ASM("ui/uidef", func_002AD1C8);
 
 INCLUDE_ASM("ui/uidef", func_002AD200);

@@ -54,7 +54,6 @@ int cPS2Device::GetInputBufferSize()
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", PadReadImpl__10cPS2DevicePv);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 // Steps the pad's set-up once and, when it is ready, reads the pad (if a buffer is given) and runs the motors.
 void cPS2Device::PadReadImpl(void* buffer)
 {
