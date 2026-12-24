@@ -613,3 +613,4 @@ cSoundSys* SoundSys = 0;
 const char* kpSpeechConfigFilename = D_003A0398;
 cSpeechSys* gpSpeechSys = 0;
 int gNumSpeechBanksLoaded = 0;
+int gPlayingOutSpeech = 0;

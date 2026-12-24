@@ -630,7 +630,7 @@ segments:
       - [0x244128, .data, sound/monitor]
       - [0x244130, .data, sound/musicsys]
       - [0x2446f8, .data, sound/speechsys]
-      - [0x244708, data]
+      - [0x24470c, .data, sound/icepick/worldtriggermanager]
       - [0x244710, .data, _Unknown/tu_0022E5A8]
       - [0x244998, .data, _Unknown/tu_002307F0]
       - [0x2449a0, data]
