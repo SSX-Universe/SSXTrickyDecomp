@@ -7,6 +7,7 @@
 #include "fe/fe3dscene.h"
 #include "sound/soundsys.h"
 #include "ai/boarderhandler.h"
+#include "fe/fe3dsound.h"
 #include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 #include "main/gamedata.h"

@@ -15,7 +15,9 @@ sends every call to the first copy, the one that has the name.) A copy counts on
      TINY instructions, which many functions share, never count on their own: they must stand in an unbroken run of
      neighbours, on both sides, with a longer copy or a named function. match_rules.claim_copy stops the report if an
      address is ever counted twice;
-  4. the unit's borders are proved: doc/evidence/inline_copy_units.tsv lists such units with their range and the evidence;
+  4. the unit's borders are proved: doc/evidence/inline_copy_units.tsv lists such units with their range and the evidence.
+     An unproved start is enough if the end is proved and the unit before has no copies, no type info and no static
+     initialiser in retail, and its object writes no copies either: then the copies are this file's wherever it starts;
   5. the unit's object writes neither more nor fewer copies than retail has in the unit. With one too many or too few, none
      of the unit's copies count, because then a declaration or a border is wrong.
      A body written by hand for such a copy, under its address, counts as missing.

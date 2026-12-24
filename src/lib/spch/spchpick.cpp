@@ -1,12 +1,6 @@
 #include "common.h"
 
-#ifdef SKIP_ASM
 #include "spch_internal.h"
-
-struct UnkSlotRef {
-    short slot;
-    short sub;
-};
 
 struct ChoiceEntry {
     short a, b, c, d;
@@ -26,6 +20,12 @@ struct ChoiceState {
     int w8;
     ChoiceEntry entries[48];
     ChoiceRecord records[8];
+};
+
+#ifdef SKIP_ASM
+struct UnkSlotRef {
+    short slot;
+    short sub;
 };
 
 extern int multiple[8];
@@ -947,3 +947,10 @@ void func_002BE208(int value)
     gPreLoadTicks = value;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+
+// The largest weight that each range of iSPCH_DecodeWeight's encoding holds (SSX 3 name). Nothing reads it.
+int gWeightRangeLimit[8] = { 32, 126, 504, 2016, 8064, 32256, 129024, 516096 };
+int multiple[8] = { 1, 4, 16, 64, 256, 1024, 4096, 16384 };
+ChoiceState gChosenKey = { 0 };

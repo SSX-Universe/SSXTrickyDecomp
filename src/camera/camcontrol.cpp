@@ -7,6 +7,7 @@
 #include "stdio.h"
 #include "ai/player.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
@@ -65,6 +66,12 @@ cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("camera/camcontrol", _$_11cCamControl);
 #ifdef SKIP_ASM
+// Gives a camera file's memory back.
+inline void func_00179068(void** file)
+{
+    operator delete(*file);
+}
+
 cCamControl::~cCamControl()
 {
     func_00179068(&D_00336688);
@@ -401,3 +408,17 @@ int isReplayCameraOn()
 INCLUDE_RODATA("camera/camcontrol", _vt$11cCamControl);
 
 INCLUDE_ASM("camera/camcontrol", __tf11cCamControl);
+
+INCLUDE_ASM("camera/camcontrol", func_00178FA0);
+
+INCLUDE_ASM("camera/camcontrol", func_00178FF0);
+
+INCLUDE_ASM("camera/camcontrol", func_00178FF8);
+
+INCLUDE_ASM("camera/camcontrol", func_00179000);
+
+INCLUDE_ASM("camera/camcontrol", func_00179028);
+
+INCLUDE_ASM("camera/camcontrol", func_00179068__FPPv);
+
+INCLUDE_ASM("camera/camcontrol", func_00179070);

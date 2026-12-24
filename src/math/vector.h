@@ -117,6 +117,11 @@ inline t3Vector t3vect::operator!() const
     }
     return static_cast<const t3Vector&>(*this);
 }
+inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
+// a += b. Defined before the operator, so that GCC keeps a real call there, as retail's copies have (the first is 0x1108D0).
+// It stands before scaled, because its copies stand behind scaled's (0x1108A0, 0x14A008).
+inline void func_001108D0(t4Vector& a, const t4Vector& b) { a += b; }
+
 // Descriptive name: v times scale. Defined after the operator that uses it, as t4Vector's below, so GCC keeps real calls to it;
 // retail has a copy at the end of the files that call it (the first at 0x102F80).
 inline t3Vector scaled(const t3Vector& v, float scale);
@@ -219,7 +224,6 @@ struct tquat {
     }
     // Descriptive name: sets the four parts of the rotation.
     inline tquat& set(float w, float x, float y, float z);
-    tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
     tquat& operator=(const tquat& q)
     {
         X = q.X;
@@ -283,7 +287,6 @@ struct tPose {
 // cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and setupBody
 // calls both for its tPose.
 inline t4Vector::t4Vector() {}
-inline tquat::tquat() {}
 
 // The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
 // compiler does that when an inline function returns the reference, but not with a cast in place.
@@ -379,6 +382,9 @@ inline t4Vector operator*(const t4Vector& a, float scale)
         : "o"(a), "f"(scale));
     return result;
 }
+
+// Here because of the copies in tu_0010C198 (0x110860-0x1108D0): GCC writes them in the reverse order of the definitions.
+inline tquat::tquat() {}
 
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {

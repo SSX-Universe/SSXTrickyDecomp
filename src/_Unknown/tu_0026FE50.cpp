@@ -83,12 +83,6 @@ INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270150);
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_002701A0);
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", onListNode__23cListFE3DFindHashNameOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DFindHashNameOp::onListNode(cListNode* pNode)
-{
-    return static_cast<cFE3DThing*>(pNode)->Unknown74 == Hash ? pNode : 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", __tf23cListFE3DFindHashNameOp);
 

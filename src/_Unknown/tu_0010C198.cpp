@@ -389,8 +389,8 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             gpBXAudio->CollisionSound(this, inst);
         }
     }
-    for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->Next[pair->isSecond(&Unknown700)]) {
-        int other = !pair->isSecond(&Unknown700);
+    for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->getNext(&Unknown700)) {
+        int other = pair->getOtherIndex(&Unknown700);
         cBxSortObjNode* node = pair->Boxes[other]->Owner;
         switch (node->ObjNodeType) {
         case 0:
@@ -755,20 +755,8 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("_Unknown/tu_0010C198", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110830__10cRigidBodyRC8t4Vector);
-#ifdef SKIP_ASM
-void cRigidBody::func_00110830(const t4Vector& offset)
-{
-    func_001108D0(Pose.P, offset);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", isSecond__15cBroadPhasePairP14cBroadPhaseBox);
-#ifdef SKIP_ASM
-int cBroadPhasePair::isSecond(cBroadPhaseBox* box)
-{
-    return Boxes[1] == box;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110848);
 
@@ -782,7 +770,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
-INCLUDE_ASM("_Unknown/tu_0010C198", addTo__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_0010C198", __apl__FR8t4VectorRC8t4Vector);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
