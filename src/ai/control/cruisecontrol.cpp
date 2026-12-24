@@ -12,11 +12,6 @@
 #include "math/eamath.h"
 #endif
 
-#ifdef SKIP_ASM
-// Descriptive name: the mask of one of the rider's bones, for an animation that moves only some of them.
-#define boneMask(bone) Model.getMask(Model.PartSkeletons[0], bone)
-#endif
-
 INCLUDE_ASM("ai/control/cruisecontrol", gainFocus__14cCruiseControli);
 #ifdef SKIP_ASM
 void cCruiseControl::gainFocus(int previous)
@@ -683,7 +678,7 @@ void cPrewindControl::slidePrewind(float target, int flip, tBoarderValue* value,
         target = -target;
     }
     value->RateSlide(target, rate * EA::Math::fAbs(target - value->X) *
-                                 (Entry->Stats[10] * 0.32901537f * (1.0f / 255.0f) + 0.8124317f));
+                                 (Entry->Stats[kAbility_Prewind] * 0.32901537f * (1.0f / 255.0f) + 0.8124317f));
 }
 #endif
 

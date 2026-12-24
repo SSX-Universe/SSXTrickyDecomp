@@ -296,7 +296,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             FlipStepLimit = EA::Math::fAbs(flipLeft);
         }
         float flipStep = bracket(-FlipStepLimit, flipLeft, FlipStepLimit);
-        float rate = (Entry->Stats[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f) * 150.53665f;
+        float rate = (Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f) * 150.53665f;
         SpinSpeed = rate * spinStep * time;
         FlipSpeed = rate * flipStep * time;
     } else {
@@ -306,7 +306,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         FlipSpeed = rateslide(FlipSpeed, flip, time * 75.0f);
     }
 
-    float damping = Entry->Stats[12] * 0.002014339f * (1.0f / 255.0f) + 0.9930117f;
+    float damping = Entry->Stats[kAbility_Spin] * 0.002014339f * (1.0f / 255.0f) + 0.9930117f;
     MinSpinSpeed *= damping;
     MaxSpinSpeed *= damping;
     MaxFlipSpeed *= damping;
@@ -398,7 +398,7 @@ void cSpinControl::update(const tControlCmd& cmd)
         float adjustSpin = cmd.SpinCmd.getAirTurn();
         float adjustFlip = cmd.SpinCmd.getAirTilt();
         if (IsAirAdjusting) {
-            float step = (Entry->Stats[2] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) * 1.3750083f * time;
+            float step = (Entry->Stats[kAbility_AirAdjust] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) * 1.3750083f * time;
             if (adjustSpin != 0.0f) {
                 float previous = AirAdjTargetLR;
                 float value = rateslide(previous, adjustSpin, step);
@@ -468,7 +468,7 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
         if (IsRidingFakie) {
             flip = -flip;
         }
-        float rate = Entry->Stats[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+        float rate = Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
         float spinRate = rate * spin * 5.2530804f;
         float flipRate = rate * flip * 5.2530804f;
         if (IsRidingFakie) {
@@ -515,7 +515,7 @@ INCLUDE_ASM("ai/control/spincontrol", playOutOfSpinAnim__12cSpinControl);
 void cSpinControl::playOutOfSpinAnim()
 {
     cBoarderAnim* animation = &RiderAnim;
-    animation->FrameRateFactor = Entry->Stats[12] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+    animation->FrameRateFactor = Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
     switch (animation->getCurrentAnimID(kSEQR_Body)) {
     case kAID_A_INTOFLIPFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
     case kAID_A_INTOFLIPBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;

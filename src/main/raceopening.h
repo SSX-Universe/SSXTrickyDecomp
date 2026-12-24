@@ -31,12 +31,32 @@ enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
 // Enums rather than ints: retail keeps the roster's ints in registers across the stores of these.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
-// Descriptive names: which opening is shown, who a part of an opening is played by, a key into kRaceSequenceAssets, and
-// the bank of the animation it gives.
-enum tRaceModeId { RACEMODE_NONE = 16 };
+// Descriptive names: who a part of an opening is played by, a key into kRaceSequenceAssets, and the bank of the
+// animation it gives.
 enum tRacePerformer { RACEPERFORMER_NONE = 13 };
 enum tRaceSequence { RACESEQUENCE_NONE = 0x300 };
 enum tRaceAnimBank { RACEANIMBANK_NONE = 0x1BF };
+
+// A mode of tRaceLoadList, which says what camera animation and riders to load. Descriptive names, after the views that the
+// tables of raceopening_data.inc give each (kRaceViewNames). The rivals are counted in the order of the roster.
+enum tRaceLoadModeId {
+    kRaceLoadMode_Loaded = 0, // RaceLoaded, FreeLoaded, ShowLoaded
+    kRaceLoadMode_Course = 1, // STG_VEN_1, STG_COM_1, PIPE_VEN; our reading of VEN, not certain
+    kRaceLoadMode_Gate = 2, // GAT_6COM_1, GAT_SO, CRD_1
+    kRaceLoadMode_Win = 3, // FL_WIN_1 and on
+    kRaceLoadMode_Lose = 4, // FL_LOS_1 and on
+    kRaceLoadMode_PlayerVsRival0 = 5, // inferred from FL_USR_VS_EDD and on: the table for these has no view
+    kRaceLoadMode_PlayerVsRival1 = 6,
+    kRaceLoadMode_PlayerVsRival2 = 7,
+    kRaceLoadMode_PlayerVsRival3 = 8,
+    kRaceLoadMode_PlayerVsRival4 = 9,
+    kRaceLoadMode_RivalVsPlayer0 = 10, // FL_EDD_VS_USR and on
+    kRaceLoadMode_RivalVsPlayer1 = 11,
+    kRaceLoadMode_RivalVsPlayer2 = 12,
+    kRaceLoadMode_RivalVsPlayer3 = 13,
+    kRaceLoadMode_RivalVsPlayer4 = 14,
+    kRaceLoadMode_None = 0x10
+};
 
 // One of the six parts of a race's opening (descriptive name). Size 0x10.
 struct tRaceLoadPart {
@@ -79,7 +99,7 @@ public:
     // Descriptive name: starts the sequence of the mode's part that the rider plays.
     void playSequence(cBoarder* rider, int performer);
 
-    /* 0x000 */ tRaceModeId Mode;
+    /* 0x000 */ tRaceLoadModeId Mode;
     /* 0x004 */ tRaceLoadChoice Choices[15][6]; // descriptive name
     /* 0x43C */ tRaceLoadMode* Modes;
     /* 0x440 */ int Sounds[6];

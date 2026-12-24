@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TU_00201B50_H
-#define UNKNOWN_TU_00201B50_H
+#ifndef ANIMATION_BDRLOAD_H
+#define ANIMATION_BDRLOAD_H
 
 #include "ai/asyncbigfile.h"
 
@@ -7,96 +7,98 @@ class cBoarder;
 class cMdfArchive;
 struct tCharModel;
 
-// Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
-// Descriptive name: Which of a rider's files to load.
+// Descriptive names: the versions of a rider's model: one for each distance and one for the shadow.
+enum tModelLod { LOD_HIGH = 0, LOD_MEDIUM = 1, LOD_LOW = 2, LOD_SHADOW = 3, NUM_LODS = 4 };
+#define ALL_LODS ((1 << NUM_LODS) - 1)
+
+// Descriptive name: which of a rider's files to load.
 struct tBoarderLoadFlags {
-    // Descriptive name: everything in one level of detail.
-    void setForFrontEnd(); // the preset cFE3DCharacter::startLoad loads with
-    void func_00201A58(); // this one and the next three are the same: everything but Unknown13
+    // Descriptive name: everything, the models only in the most detailed version.
+    void setForFrontEnd();
+    // Everything in all versions, like setForRace.
+    void func_00201A58();
     void func_00201A78();
-    // Descriptive name: everything in all levels of detail.
+    // Descriptive name: everything in all versions.
     void setForRace();
-    void func_00201AB8();
-    void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
-    void func_00201B10(); // only the board's third and fourth files
+    void func_00201AB8(); // the same again
+    // Descriptive name: another board.
+    void setForNewBoard();
+    void func_00201B10(); // only another suit
 
-    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in startLoad,
-    // finishLoad and cBdrLoad's two, as inline accessors do.
-    unsigned int has8() const { return Unknown8; }
-    unsigned int has9() const { return Unknown9; }
-    unsigned int has10() const { return Unknown10; }
-    unsigned int has11() const { return Unknown11; }
-    unsigned int has12() const { return Unknown12; }
+    // Descriptive names. The match needs them.
+    unsigned int hasRiderModels() const { return RiderModels; }
+    unsigned int hasBoardModel() const { return BoardModel; }
+    unsigned int hasBoardTexture() const { return BoardTexture; }
+    unsigned int hasSuitTextures() const { return SuitTextures; }
+    unsigned int hasHeadTextures() const { return HeadTextures; }
 
-    unsigned char Unknown0; // a bit per level of detail, 0xF for all
-    unsigned int Unknown8 : 1; // the character's first two files
-    unsigned int Unknown9 : 1; // the character's third file
-    unsigned int Unknown10 : 1; // the board's last file
-    unsigned int Unknown11 : 1; // the board's third and fourth files
-    unsigned int Unknown12 : 1; // the board's first two files
-    unsigned int Unknown13 : 1;
+    unsigned char Lods; // a bit for each tModelLod
+    unsigned int RiderModels : 1; // the body and the head
+    unsigned int BoardModel : 1;
+    unsigned int BoardTexture : 1;
+    unsigned int SuitTextures : 1;
+    unsigned int HeadTextures : 1;
+    unsigned int KeepsAnimation : 1; // the rider's animation goes on when the models change
     unsigned int Unknown14 : 18;
 };
 
-// Descriptive name: what is loaded for a rider: three files of the character and five of the board. Size 0x50.
+// Descriptive names: the state of a load.
+enum tBdrLoadState { kBdrLoad_Free = 0, kBdrLoad_Loading = 1, kBdrLoad_Loaded = 2 };
+
+// Descriptive name: what is loaded for a rider.
 struct tBdrLoadSlot {
-    /* 0x00 */ int State; // 0 free, 1 loading, 2 loaded
+    /* 0x00 */ int State; // a tBdrLoadState
     /* 0x04 */ cBoarder* Boarder;
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int ReplacesTextures; // the new textures go where the old ones are
     /* 0x0C */ tBoarderLoadFlags Flags;
-    /* 0x10 */ int CharacterFiles[3]; // indices of the requests, -1 for none
-    /* 0x1C */ char* CharacterData[3];
-    /* 0x28 */ int BoardFiles[5];
-    /* 0x3C */ char* BoardData[5];
+    /* 0x10 */ int ModelFiles[3]; // the requests for the body, the head and the board, -1 for none
+    /* 0x1C */ char* ModelData[3];
+    /* 0x28 */ int TextureFiles[5]; // two for the head, two for the suit and one for the board
+    /* 0x3C */ char* TextureData[5];
 };
 
-// Loads the models and textures of a rider (RTTI name). Size 0x8.
+// Loads the models and textures of a rider.
 class cBdrLoad {
 public:
-    cBdrLoad() { Unknown00 = 0; }
+    cBdrLoad() { WaitsForDrawing = 0; }
     virtual ~cBdrLoad() {}
-    // Descriptive name: Creates the textures of the boarder.
-    void createTextures(cBoarder* rider, int arg);
-    // Adds the file's part with this name to the model, if there are both.
+    // Descriptive name: makes room for the textures of a rider.
+    void createTextures(cBoarder* rider, int hasShadow);
     // Descriptive name: adds a part to the model by its name, if there are both.
     void addPart(const char* name, tCharModel* model, cMdfArchive* file);
-    // Descriptive name: Builds the boarder from the loaded files.
-    void buildBoarder(tBdrLoadSlot* slot); // gives the loaded data to the rider
-    // Loads the files that flags asks for now, gives them to the rider and frees them. It is among this class's functions,
-    // before cAsyncBdrLoad's, and uses its object only to call buildBoarder.
+    // Descriptive name: gives a rider what was loaded.
+    void buildBoarder(tBdrLoadSlot* slot);
     // Descriptive name: sets whether to wait for the drawing before a rider's models change.
     void setWaitForDrawing(int wait);
-    // Descriptive name: Loads the boarder's files and builds him before it returns.
-    void loadBoarder(cBoarder* rider, int arg, tBoarderLoadFlags flags);
+    // Descriptive name: loads a rider's files, gives them to the rider and only then returns.
+    void loadBoarder(cBoarder* rider, int replacesTextures, tBoarderLoadFlags flags);
 
-    /* 0x00 */ int Unknown00; // whether to wait for the drawing to finish before a rider's models change
+    /* 0x00 */ int WaitsForDrawing; // whether to wait for the end of the drawing before the models change
     /* 0x04 */ // vtable pointer
 };
 
-// The asynchronous one (RTTI name). Size 0x3D4.
+// The same, but the game goes on while the files load.
 class cAsyncBdrLoad : public cBdrLoad {
 public:
     cAsyncBdrLoad();
     virtual ~cAsyncBdrLoad();
     // Descriptive name: sets the archives that the files come from.
-    void setArchives(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards);
-    // Descriptive name: Cancels the load in a slot.
-    void cancel(int index); // frees a slot
-    // Descriptive name: Tells whether the files of a slot are loaded.
-    bool isLoaded(int index); // whether a slot's files are loaded
-    // Descriptive name: Starts to load a boarder's files and returns the slot.
-    // starts loading; returns the slot, or -1 when none is free
-    int startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags);
-    // Descriptive name: Builds the boarder from the loaded files of a slot.
-    void finishLoad(int index); // uses what was loaded
+    void setArchives(cAsyncBigFile* models, cAsyncBigFile* boardModels, cAsyncBigFile* textures);
+    // Descriptive name: gives up the files of a slot.
+    void cancel(int index);
+    // Descriptive name: tells whether the files of a slot are loaded.
+    bool isLoaded(int index);
+    // Descriptive name: starts to load a rider's files and returns the slot, -1 when none is free.
+    int startLoad(cBoarder* rider, int replacesTextures, tBoarderLoadFlags flags);
+    // Descriptive name: gives the rider the loaded files of a slot.
+    void finishLoad(int index);
 
-    // Descriptive name: The archive of the character's files.
-    /* 0x08 */ cAsyncBigFile* CharacterArchive; // the character's files
-    // Descriptive name: The archive the third character file comes from, or 0.
-    /* 0x0C */ cAsyncBigFile* BodyArchive; // where the third of them comes from, or 0
-    // Descriptive name: The archive of the board's files.
-    /* 0x10 */ cAsyncBigFile* BoardArchive; // the board's files
-    /* 0x14 */ tBdrLoadSlot Slots[12];
+    enum { kNumSlots = 12 };
+
+    /* 0x08 */ cAsyncBigFile* ModelArchive; // the riders' models
+    /* 0x0C */ cAsyncBigFile* BoardModelArchive; // brdps2.big, 0 when the board is in ModelArchive too
+    /* 0x10 */ cAsyncBigFile* TextureArchive; // texps2.big
+    /* 0x14 */ tBdrLoadSlot Slots[kNumSlots];
 };
 
-#endif /* UNKNOWN_TU_00201B50_H */
+#endif /* ANIMATION_BDRLOAD_H */

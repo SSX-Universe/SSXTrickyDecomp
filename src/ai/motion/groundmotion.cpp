@@ -89,8 +89,9 @@ float cGroundMotion::getBoostForce(const tSurfData* surface)
     float accel = kph2cps(surface->AutoBoostSpeed) - ~Velocity;
     accel = least(accel, kph2cps(40.0f));
     if (accel > 0.0f) {
-        float attribute = BoardKind == kBoard_Alpine ? Entry->Stats[0] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
-                                          : Entry->Stats[0] * 0.27690744f * (1.0f / 255.0f) + 0.7380923f;
+        float attribute = BoardKind == kBoard_Alpine
+            ? Entry->Stats[kAbility_Acceleration] * 0.3049984f * (1.0f / 255.0f) + 1.2049915f
+            : Entry->Stats[kAbility_Acceleration] * 0.27690744f * (1.0f / 255.0f) + 0.7380923f;
         float along = 0.0f;
         float start = 0.0f;
         if (pathFactor >= 0.0f) {
@@ -112,10 +113,10 @@ float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, flo
 {
     grip = grip < 1.0f ? 1.0f : grip;
     float speed = EA::Math::fAbs(slipSpeed) * 0.001f;
-    float fast = Entry->Stats[11] * -0.29035342f * (1.0f / 255.0f) + 1.2848105f;
-    float brake = Entry->Stats[3] * 0.9181778f * (1.0f / 255.0f) + 0.6150995f;
-    float slow = BoardKind == kBoard_Alpine ? Entry->Stats[0] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
-                                 : Entry->Stats[0] * -0.30845523f * (1.0f / 255.0f) + 1.0649822f;
+    float fast = Entry->Stats[kAbility_Speed] * -0.29035342f * (1.0f / 255.0f) + 1.2848105f;
+    float brake = Entry->Stats[kAbility_Braking] * 0.9181778f * (1.0f / 255.0f) + 0.6150995f;
+    float slow = BoardKind == kBoard_Alpine ? Entry->Stats[kAbility_Acceleration] * -0.30197912f * (1.0f / 255.0f) + 0.70764244f
+                                 : Entry->Stats[kAbility_Acceleration] * -0.30845523f * (1.0f / 255.0f) + 1.0649822f;
     if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
         float scale = BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;
         fast *= scale;
@@ -150,7 +151,7 @@ float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float sl
     }
     float edge = EA::Math::fAbs(lean) * 1.0001484f + 0.0f;
     speed *= edge < 1.0f ? 1.0f : edge;
-    float attribute = Entry->Stats[5] * 1.1412175f * (1.0f / 255.0f) + 0.001f;
+    float attribute = Entry->Stats[kAbility_Edging] * 1.1412175f * (1.0f / 255.0f) + 0.001f;
     speed *= -surface->Dig;
     if (IsRidingFakie != Entry->IsGoofy && BoardKind != kBoard_Freestyle) {
         attribute *= BoardKind == kBoard_BX ? 0.84998363f : 0.69987833f;

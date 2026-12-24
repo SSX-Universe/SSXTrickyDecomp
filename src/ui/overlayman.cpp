@@ -5363,7 +5363,7 @@ void cPointDistributionOverlay::onShow(int arg)
     gGameData.setVideoPath("");
     gGameData.HasVideo = 0;
     if (gGameData.HasNewRank == 1) {
-        gpBXAudio->SayPointDistribution(gGameData.getRank(gGameData.getSlotId(0)));
+        gpBXAudio->SayPlayerRank(gGameData.getRank(gGameData.getSlotId(0)));
     }
 }
 #endif

@@ -405,8 +405,10 @@ void cAI::rankRiders(int place)
             int times[6] = {30000, 32000, 34000, 36000, 38000, 40000};
             tRaceRoster* roster = gGameData.getRoster();
             if (roster->Mode == kGameModeCircuitShowoff || roster->Mode == kGameModePracticeShowoff) {
+                // The points of the first, second and third place and of all others, by the course. The first three are its
+                // limits for the gold, silver and bronze medal.
                 if (roster->Mode == kGameModePracticeShowoff && roster->Course == kVenuePipedream) {
-                    if (place == 0) { // as below
+                    if (place == 0) {
                         stats.TotalPoints = 800000;
                     } else if (place == 1) {
                         stats.TotalPoints = 500000;
@@ -416,8 +418,6 @@ void cAI::rankRiders(int place)
                         stats.TotalPoints = 0;
                     }
                 } else {
-                    // The points of the first, second and third place and of all others; the first three are the course's limits
-                    // for the gold, silver and bronze medal.
                     if (gGameData.getRoster()->Course == kVenueGaribaldi) {
                         if (place == 0) {
                             stats.TotalPoints = 55000;
@@ -1075,7 +1075,7 @@ void cCountdownHandler::OnGainState(cAI& ai)
         restartScript("StartCountdown");
         ai.startModeScripts();
         if (!ai.isLessonMode()) {
-            ai.EventTimer = -300.0f; // five seconds of 60 ticks
+            ai.EventTimer = -300.0f; // goes up by 2 a tick, with a beep every 60
             cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayCountdown, -1);
         }
     }

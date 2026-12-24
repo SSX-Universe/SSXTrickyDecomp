@@ -49,15 +49,15 @@ void cBoarder::setupRailBalance(float value)
 INCLUDE_ASM("ai/boardercontrol", setupCrouchBrake__8cBoarderff);
 #ifdef SKIP_ASM
 // SSX 3's cRider::setupCrouchBrake: one of the two must be back at zero before the other moves.
-void cBoarder::setupCrouchBrake(float first, float second)
+void cBoarder::setupCrouchBrake(float crouch, float brake)
 {
-    if (first > 0.0f && Brake.X != 0.0f) {
+    if (crouch > 0.0f && Brake.X != 0.0f) {
         Brake.RateSlide(0.0f, 5.0353317f);
-    } else if (second != 0.0f && Crouch.X > 0.0f) {
+    } else if (brake != 0.0f && Crouch.X > 0.0f) {
         Crouch.RateSlide(0.0f, 5.0024881f);
     } else {
-        moveCrouch(first);
-        moveBrake(second);
+        moveCrouch(crouch);
+        moveBrake(brake);
     }
 }
 #endif
@@ -124,13 +124,13 @@ void cBoarder::leavePrewind()
         break;
     }
     default: {
-        float amount = (Entry->Stats[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float amount = (Entry->Stats[kAbility_Spin] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
         float turn = amount * PrewindSpin.X;
         float flip = amount * (2.0f / 3.0f) * PrewindFlip.X;
         if (BoardKind == kBoard_Alpine) {
             turn *= 2.0f / 3.0f;
         }
-        if (IsRidingFakie != 0) {
+        if (IsRidingFakie) {
             flip = -flip;
         }
         cSpinControlState& spin = *Handler;
@@ -236,8 +236,9 @@ void cBoarder::playJumpAnim()
 
 INCLUDE_ASM("ai/boardercontrol", updateTweak__8cBoarderbi);
 #ifdef SKIP_ASM
-// Starts, holds or ends a grab and its tweak in the air. Returns whether the trick goes on.
-bool cBoarder::updateTweak(bool start, int tweak)
+// Starts, holds or ends a grab and its tweak in the air: grab is the one the player holds, kIS_NoGrab for none. Returns whether
+// the trick goes on.
+bool cBoarder::updateTweak(bool isTweaking, int grab)
 {
     if (TweakState == kTweak_Dropped) {
         if (!(Velocity.Vector.Z > 0.0f)) {
@@ -261,10 +262,10 @@ bool cBoarder::updateTweak(bool start, int tweak)
             }
             return true;
         }
-        if (start == (TweakState != kTweak_None) && CurGrab == tweak) {
+        if (isTweaking == (TweakState != kTweak_None) && CurGrab == grab) {
             return true;
         }
-        if (CurGrab != tweak || TweakState != kTweak_None) {
+        if (CurGrab != grab || TweakState != kTweak_None) {
             gpBXAudio->FadeRiderSound(this);
             if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
                 RiderAnim.stopKind(kANCAT_Tweak);
@@ -284,18 +285,18 @@ bool cBoarder::updateTweak(bool start, int tweak)
             RiderAnim.blendOutAll();
         } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab &&
                    RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
-            int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
-            for (int i = 0; i < 15; i++) {
-                if (row[i][1] == RiderAnim.getCurrentAnimID(kSEQR_Body)) {
-                    if (UberStateSec > 0.0f && row[i][3] != kAID_Invalid) {
+            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
+            int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
+            for (int i = 0; i < kNumTrickRows; i++) {
+                if (row[i][kTrickCol_Grab] == RiderAnim.getCurrentAnimID(kSEQR_Body)) {
+                    if (UberStateSec > 0.0f && row[i][kTrickCol_Uber] != kAID_Invalid) {
                         RiderAnim.setFrameRateFactor(1.0f);
-                        RiderAnim.play(row[i][3], 0, PLAY_FROM_START);
-                        RiderMetrix.setGrabPower(row[i][3]);
+                        RiderAnim.play(row[i][kTrickCol_Uber], 0, PLAY_FROM_START);
+                        RiderMetrix.setGrabPower(row[i][kTrickCol_Uber]);
                         TweakState = kTweak_Uber;
                     } else {
-                        RiderAnim.play(row[i][2], 0, PLAY_FROM_START);
-                        RiderMetrix.setGrabPower(row[i][2]);
+                        RiderAnim.play(row[i][kTrickCol_Tweak], 0, PLAY_FROM_START);
+                        RiderMetrix.setGrabPower(row[i][kTrickCol_Tweak]);
                         TweakState = kTweak_Held;
                         gpBXAudio->Tweak(this);
                     }
@@ -304,7 +305,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
             }
             RiderAnim.setFrameRateFactor(1.0f);
         }
-    } else if (tweak != kIS_NoGrab) {
+    } else if (grab != kIS_NoGrab) {
         int ready = 1;
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
             RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
@@ -316,18 +317,18 @@ bool cBoarder::updateTweak(bool start, int tweak)
             ready = RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body);
         }
         if (ready) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[6] * 0.805783391f * 0.003921569f + 0.782120347f);
+            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
             RiderAnim.blendOutAll();
-            int(*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
-            for (int i = 0; i < 15; i++) {
-                if ((*row)[0] == tweak) {
-                    RiderAnim.play((*row)[1], 0, PLAY_FROM_START);
+            int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
+            for (int i = 0; i < kNumTrickRows; i++) {
+                if ((*row)[kTrickCol_Input] == grab) {
+                    RiderAnim.play((*row)[kTrickCol_Grab], 0, PLAY_FROM_START);
                     break;
                 }
                 row++;
             }
             RiderAnim.setFrameRateFactor(1.0f);
-            CurGrab = tweak;
+            CurGrab = grab;
             TweakState = kTweak_None;
             GrabHoldTicks = 0;
             return true;
@@ -362,22 +363,19 @@ void cBoarder::playPunchAnim(float x, float y)
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return;
     }
-    int index = Model.PartSkeletons[0];
-    RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
-                                Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
-                                Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
-                                Model.getMask(index, 8) | Model.getMask(index, 1) | Model.getMask(index, 2));
+    RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) | boneMask(12) |
+                              boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(1) | boneMask(2));
     float angle = EA::Math::fATan2(x, y);
     PunchAngle = angle;
     float size = EA::Math::fAbs(angle);
-    if (size < 0.52359879f) {
+    if (size < EA::Math::kPi / 6.0f) {
         RiderAnim.play(kAID_R_COMBATFWD, 0, PLAY_FROM_START);
-    } else if (size > 2.6179938f) {
+    } else if (size > EA::Math::kPi - EA::Math::kPi / 6.0f) {
         RiderAnim.play(kAID_R_COMBATBWD, 0, PLAY_FROM_START);
     } else if (angle > 0.0f) {
-        RiderAnim.play(IsRidingFakie != 0 ? kAID_R_PUSHTS : kAID_R_ELBOWHS, 0, PLAY_FROM_START);
+        RiderAnim.play(IsRidingFakie ? kAID_R_PUSHTS : kAID_R_ELBOWHS, 0, PLAY_FROM_START);
     } else {
-        RiderAnim.play(IsRidingFakie != 0 ? kAID_R_ELBOWHS : kAID_R_PUSHTS, 0, PLAY_FROM_START);
+        RiderAnim.play(IsRidingFakie ? kAID_R_ELBOWHS : kAID_R_PUSHTS, 0, PLAY_FROM_START);
     }
     RiderAnim.clearGraftingMask();
 }
@@ -387,9 +385,7 @@ INCLUDE_ASM("ai/boardercontrol", playLandBobble__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playLandBobble()
 {
-    int index = Model.PartSkeletons[0];
-    unsigned int mask = Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
-                        Model.getMask(index, 6) | Model.getMask(index, 7) | Model.getMask(index, 8);
+    unsigned int mask = boneMask(10) | boneMask(11) | boneMask(12) | boneMask(6) | boneMask(7) | boneMask(8);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
         RiderAnim.setGraftingMask(mask);
         RiderAnim.play(kAID_A_LANDBOBBLE, 0, PLAY_FROM_START);
@@ -406,12 +402,9 @@ void cBoarder::playBadReaction()
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None &&
             (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_RL_BASECYCLEFAST ||
              RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_FL_FINISHCYCLE)) {
-            if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 360) {
-                int index = Model.PartSkeletons[0];
-                RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
-                                        Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
-                                        Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
-                                        Model.getMask(index, 8) | Model.getMask(index, 2));
+            if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 6 * 60) {
+                RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
+                                          boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(2));
                 RiderAnim.play(kAID_RR_NEG, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
             }
@@ -430,12 +423,9 @@ void cBoarder::playGoodReaction()
 {
     if (GoodReactionTick >= 0) {
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
-            if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 360) {
-                int index = Model.PartSkeletons[0];
-                RiderAnim.setGraftingMask(Model.getMask(index, 3) | Model.getMask(index, 4) | Model.getMask(index, 9) |
-                                        Model.getMask(index, 10) | Model.getMask(index, 11) | Model.getMask(index, 12) |
-                                        Model.getMask(index, 5) | Model.getMask(index, 6) | Model.getMask(index, 7) |
-                                        Model.getMask(index, 8) | Model.getMask(index, 2));
+            if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 6 * 60) {
+                RiderAnim.setGraftingMask(boneMask(3) | boneMask(4) | boneMask(9) | boneMask(10) | boneMask(11) |
+                                          boneMask(12) | boneMask(5) | boneMask(6) | boneMask(7) | boneMask(8) | boneMask(2));
                 RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, GoodReactionAmount);

@@ -1450,7 +1450,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderM
         const cBoarderModelPart* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
         for (int j = 0; j < part->Header->mNumBones; j++) {
-            gBoneMatrices[numBones + j] = part->Unknown08[j] * bones[numBones + j];
+            gBoneMatrices[numBones + j] = part->InverseStartMatrices[j] * bones[numBones + j];
         }
         numBones += part->Header->mNumBones;
     }
