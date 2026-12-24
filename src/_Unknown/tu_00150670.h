@@ -5,7 +5,8 @@
 
 class cPadDevice;
 
-// The pad rumble of a player (unnamed; SSX 3 keeps its two levels in cPlayer itself).
+// The pad rumble of a player (SSX 3 keeps its two levels in cPlayer itself).
+// Descriptive name: The pad rumble of a player.
 class cPadRumble {
 public:
     cPadRumble(cPadDevice* pad);

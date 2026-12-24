@@ -665,7 +665,8 @@ void cFEStateMCOverlay::SetState(int state)
             cFE3DWidget* line = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i))->Widget;
             if (mState == 28) {
                 if (mpMemCard->IsFileSlotDisabled(i)) {
-                    copyText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
+                    copyText(title,
+                        LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F));
                 } else {
                     mpMemCard->GetTitleString(i, title);
                 }
@@ -704,7 +705,8 @@ void cFEStateMCOverlay::SetState(int state)
             }
             graphics->FilterBrightness = brightness;
             graphics->SetRGBScale(tRGB(scale.R, scale.G, scale.B));
-            cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(gGameData.Options.DisplayFormat));
+            cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
+                static_cast<GMDisplayFormat>(gGameData.Options.DisplayFormat));
             cAppMan::TheAppMan->FE3D->StateStack.formatStates();
         }
         break;
@@ -974,7 +976,8 @@ void cFEStateMCOverlay::updateFileButtons()
         }
     }
     if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F),
-               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F)) * 2) == 0
+               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x15F)) * 2) ==
+               0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
             first->setEnabled(1);
@@ -985,7 +988,8 @@ void cFEStateMCOverlay::updateFileButtons()
             second->setEnabled(0);
         }
     } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x148),
-                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x148)) * 2) == 0) {
+                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                      0x148)) * 2) == 0) {
         first->setEnabled(0);
         if (second) {
             second->setEnabled(1);

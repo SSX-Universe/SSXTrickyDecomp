@@ -33,7 +33,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern tRaceRoster D_0032DB6C;
 // Descriptive name: makes a texture of every image in a shape file.
 int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
 // Descriptive name: loads the course's textures and puts them into the materials and patches.
@@ -594,7 +593,7 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032DB6C.Mode == 3 || D_0032DB6C.Mode == 5) {
+            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
@@ -651,7 +650,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (D_0032DB6C.Mode == 3 || D_0032DB6C.Mode == 5) {
+            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {

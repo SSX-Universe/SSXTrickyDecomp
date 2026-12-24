@@ -143,6 +143,7 @@ public:
 // The rider's surface type; retail's stores of it don't alias the ints beside it, so it is an enum.
 enum tAIUnknownSurface { tAIUnknownSurface_0, tAIUnknownSurface_19 = 19 };
 
+// Descriptive name: A record of the board's trail: its two edges.
 struct tBoardTrailRecord {
     tBoardTrailRecord() {}
 
@@ -159,6 +160,7 @@ struct tBoardTrailRecord {
 };
 
 // The trail: a ring of up to 100 records.
+// Descriptive name: The trail the board leaves in the snow.
 class cBoardTrailRing {
 public:
     // Descriptive name: fades the oldest records.
@@ -348,7 +350,7 @@ public:
     /* 0x0D58 */ char Unknown0D58[8];
 };
 
-// The effects object at 0x3E0 of cBoarderRender (unnamed; its allocation is called "BoardSpray"). Size 0xC360.
+// The effects object at 0x3E0 of cBoarderRender (its allocation is called "BoardSpray"). Size 0xC360.
 class cBoardSpray {
 public:
     // Descriptive name: updates all sprays and trails of the rider.

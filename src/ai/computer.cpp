@@ -32,7 +32,6 @@ static inline float clamp(float value, float low, float high)
     return value < low ? low : (value > high ? high : value);
 }
 
-extern int D_0032DEA4;
 #endif
 
 INCLUDE_ASM("ai/computer", __9cComputerii);
@@ -60,7 +59,7 @@ void cComputer::Init()
     initSkill();
     mTargetID = -1;
     mAccuracy = BaseAccuracy;
-    CurrentHandler = D_0031D318[1];
+    CurrentHandler = mCruiseLogic[1];
     HandlerIndex = 1;
 }
 #endif
@@ -78,7 +77,7 @@ INCLUDE_ASM("ai/computer", getSkill__9cComputer);
 #ifdef SKIP_ASM
 float cComputer::getSkill()
 {
-    if (!D_0032DEA4) {
+    if (!gGameData.Roster.Difficulty) {
         return 0.0f;
     }
     if (mAccuracy != 1.0f) {
@@ -468,7 +467,7 @@ INCLUDE_ASM("ai/computer", checkForAttack__9cComputeri);
 #ifdef SKIP_ASM
 bool cComputer::checkForAttack(int index)
 {
-    if (D_0032DE8C == 0) {
+    if (gGameData.Roster.Mode == 0) {
         return true;
     }
     bool ret = false;
@@ -537,7 +536,7 @@ bool cComputer::checkForReset()
         mWanderTime++;
     } else if (MotionState == MS_Railslide && mBadHeadingTime > 0) {
         return true;
-    } else if (D_0032DE8C == 0) {
+    } else if (gGameData.Roster.Mode == 0) {
         if (PathDistXY < 1500.0f) {
             mWanderTime = 0;
         } else {

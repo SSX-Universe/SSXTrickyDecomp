@@ -25,6 +25,7 @@
 #endif
 
 // The menu commands a screen can show, by the ID of their entry. Size 0xC.
+// Descriptive name: A command a screen's menu can show.
 struct tMenuCommand {
     /* 0x0 */ int ID;
     /* 0x4 */ int Unknown4; // -1 or a texture's number; two commands can share one
@@ -802,7 +803,8 @@ void cFE3DState::setTitle(int id)
 {
     if (TitlePanel) {
         t4Vector size;
-        cFE3DWSingleLineText* text = static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(0));
+        cFE3DWSingleLineText* text =
+            static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(0));
         text->setUnicodeStringByID(id);
         text->unknownSlot37(&size);
         cFE3DWidget* bar = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(TitlePanel)->List.getByIndex(1));

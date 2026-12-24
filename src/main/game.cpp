@@ -42,12 +42,6 @@ extern int kPausedUpdateBuckets[3];
 // Descriptive name: The buckets the game merges.
 extern int kMergeBuckets[1];
 
-extern int D_0032CA40; // gGameData.Options.Unknown16A8
-extern int D_0032CA18; // gGameData.Options.Unknown1680
-extern float D_00337FF8; // gShapeRenderer.Unknown10
-extern int D_0032E5EC; // gGameData.Slots
-extern int D_0032CA38; // gGameData.Options.Unknown16A0
-extern int D_0032CA3C;
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
@@ -470,9 +464,9 @@ void cGame::createViews()
     for (int i = 0; i < NumViews; i++) {
         Views[i].Camera = new ("Camera", 0x80000000) cBxCamera;
         if (i == 0) {
-            Views[0].Camera->setView(D_0032CA38);
+            Views[0].Camera->setView(gGameData.Options.Cameras[0]);
         } else if (i == 1) {
-            Views[1].Camera->setView(D_0032CA3C);
+            Views[1].Camera->setView(gGameData.Options.Cameras[1]);
         }
         func_001782A8(CamControl, Views[i].Camera);
         if (i < AI->getNumPlayers()) {
@@ -563,7 +557,7 @@ INCLUDE_ASM("main/game", getLeader__5cGame);
 int cGame::getLeader()
 {
     int leader = -1;
-    if (D_0032DE8C == 5 || D_0032DE8C == 3) {
+    if (gGameData.Roster.Mode == 5 || gGameData.Roster.Mode == 3) {
         float best = 0.0f;
         for (int i = 0; i < NumViews; i++) {
             float score = getView(i)->Boarder->RiderMetrix.Totals.TotalPoints;
@@ -679,7 +673,7 @@ void cGame::gainFocus()
     gWorldTriggerManager->Reset();
     gpBXAudio->InGameInit();
     if (Replay && Replay->Loaded) {
-        OverlayMan->setPad(D_0032E5EC);
+        OverlayMan->setPad(gGameData.ReplayPad);
         OverlayMan->showOverlay(9, -1);
         OverlayMan->getReplayOverlay()->setState(1);
     }
@@ -898,7 +892,7 @@ INCLUDE_ASM("main/game", func_001818C0__Fv);
 void func_001818C0()
 {
     cAppMan::TheAppMan->GraphicsMan->IdentityView();
-    D_00337FF8 = 0.002f;
+    gShapeRenderer.Unknown10 = 0.002f;
 }
 #endif
 

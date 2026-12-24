@@ -191,7 +191,8 @@ int cFlakeSpinnerLoad::unknownSlot2()
                     data = Unknown16C;
                 }
                 LoadingPicture->Texture =
-                    cAppMan::TheAppMan->GraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
+                    cAppMan::TheAppMan->GraphicsMan->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)),
+                        LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
                 LoadingPicture->Unknown00 = 1;
                 if (owned) {
                     REAL__MEM_free(data);
@@ -328,7 +329,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = D_0032CA50 == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Language == 3; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;
@@ -348,7 +349,8 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
 
 INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
+void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text,
+    float shade,
                                       float size, int context)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -558,7 +560,9 @@ int cFirstLoad::unknownSlot10()
     if (ASYNCFILE_getstatus(Unknown08) == 1) {
         void* data;
         ASYNCFILE_release(Unknown08, &data, 0);
-        Unknown40C = cAppMan::TheAppMan->GraphicsMan->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
+        Unknown40C =
+            cAppMan::TheAppMan->GraphicsMan->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla",
+                GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         return 1;
     }

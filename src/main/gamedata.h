@@ -9,6 +9,7 @@
 // decompiled code uses is declared.
 
 // Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
+// Descriptive name: What a rider thinks of another one at the start.
 struct tOpinion {
     /* 0x0 */ signed char Unknown0;
     /* 0x1 */ unsigned char Unknown1;
@@ -20,6 +21,7 @@ struct tOpinion {
 enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 
 // An entry of the roster: 0x84 bytes at 0x27E0.
+// Descriptive name: One rider of the race as he was set up.
 class tRosterEntry {
 public:
     // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
@@ -71,6 +73,7 @@ public:
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
+// Descriptive name: A rider's fixed data: his name, his abilities and his weight.
 class tRiderRecord {
 public:
     /* 0x00 */ tRiderId Unknown00;
@@ -100,7 +103,8 @@ public:
 };
 
 // A record of 0x150 bytes: three parts of 0x70.
-// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
+// An entry of a part of the course table: 0x14 bytes, the word at 0x10 is a distance.
+// Descriptive name: One line of a course's table of records.
 class tRecordEntry {
 public:
     // Descriptive name: The name of the player who holds the record.
@@ -110,7 +114,8 @@ public:
     // Descriptive name: The record itself: a time or a number of points.
     /* 0x10 */ int Value;
 };
-// A part of the course table's record (unnamed, 0x70 bytes: tCourseRecords's A, B and C).
+// A part of the course table's record (0x70 bytes: tCourseRecords's A, B and C).
+// Descriptive name: A course's table of five records of one kind.
 class tRecordTable {
 public:
     // Descriptive name: sets up a course's table of bests with random riders and no values.
@@ -121,6 +126,7 @@ public:
     /* 0x68 */ int Unknown68;
     /* 0x6C */ bool Unknown6C; // the values are times
 };
+// Descriptive name: A course's three tables of records.
 class tCourseRecords {
 public:
     /* 0x00 */ tRecordTable A;
@@ -144,7 +150,6 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
-extern int D_0032DE88; // the current track number
 
 // Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints around
 // them in another order than for ints.
@@ -162,8 +167,8 @@ struct tRiderBestTime {
     /* 0x04 */ tCourseId Track;
 };
 
-// Descriptive name: the bests of a rider, as the rider profile's fourth page shows them (cFE3DStateRiderProfile::createBestsPage
-// copies all 0x9C bytes). The comments are the ids of the labels there.
+// Descriptive name: the bests of a rider, as the rider profile's fourth page shows them
+// (cFE3DStateRiderProfile::createBestsPage copies all 0x9C bytes). The comments are the ids of the labels there.
 struct tRiderBests {
     /* 0x00 */ tRiderBest Unknown00[4]; // 0xC60, 0xC61, 0xC62, 0xC63
     /* 0x20 */ tRiderBestTime Unknown20[3]; // 0xC64, 0xC65, 0xC66
@@ -172,6 +177,7 @@ struct tRiderBests {
 };
 
 // What a slot's pointer at 0x18 leads to.
+// Descriptive name: What has been won and unlocked with a rider.
 class tRiderProgress {
 public:
     /* 0x00 */ int ScaledPoints;
@@ -196,6 +202,7 @@ public:
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
 // roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen
 // reads them through widgets.
+// Descriptive name: The options and the progress that are saved.
 class tGameOptions {
 public:
     // Descriptive name: The courses that are open, one bit each.
@@ -218,7 +225,7 @@ public:
     // Descriptive name: The volume of the sound effects.
     /* 0x1664 */ float SFXVolume;
     // Descriptive name: The sound mode the audio is set to.
-    /* 0x1668 */ int SoundMode;
+    /* 0x1668 */ int SoundMode; // 0: sounds aren't placed around the listener
     /* 0x166C */ int Unknown166C;
     // Descriptive name: Whether the first player's pad vibrates.
     /* 0x1670 */ int Player1Vibration;
@@ -357,10 +364,10 @@ enum tGameMode {
     kGameMode8 = 8,
     kGameMode9 = 9
 };
-extern tGameMode D_0032DE8C; // the current mode: gGameData.Roster.Unknown320
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
+// Descriptive name: The race's riders, course and mode.
 class tRaceRoster {
 public:
     // Descriptive names; inline in the HUD's constructor.
@@ -392,6 +399,7 @@ public:
 };
 
 // What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
+// Descriptive name: The rider, outfit and board a player chose.
 class tRiderSetup {
 public:
     int func_00163F08();
@@ -418,6 +426,7 @@ public:
 };
 
 // One of the four slots at 0x30FC (0x44 bytes each).
+// Descriptive name: What a player has set up.
 class tPlayerSlot {
 public:
     /* 0x00 */ char Id; // -1: the slot is free
@@ -490,7 +499,8 @@ int getFirstOfPage(int count);
 // inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
 enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
 
-// One of the six records in the table's results (unnamed). Size 0xBC.
+// One of the six records in the table's results. Size 0xBC.
+// Descriptive name: What one rider did in the race.
 struct tRiderResult {
     /* 0x00 */ int Unknown00; // shown divided by 180
     /* 0x04 */ int Unknown04; // shown divided by 360
@@ -522,7 +532,8 @@ struct tRiderResult {
     /* 0xB4 */ int UnknownB4[2]; // one per player
 };
 
-// The results of a race at 0x3264 of the table (unnamed). Size 0x498.
+// The results of a race at 0x3264 of the table. Size 0x498.
+// Descriptive name: The results of a race.
 struct tRaceResults {
     // Descriptive name: a rider's record.
     tRiderResult* getRecord(int index) { return &Records[index]; }
@@ -537,6 +548,7 @@ struct tRaceResults {
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
 void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries);
 
+// Descriptive name: The game's options, players, roster and results.
 class cGameData : public cUnknown169E38 {
 public:
     cGameData();
@@ -720,8 +732,8 @@ public:
     void setupStatPoints();
     // Used by other classes; cGameData's own methods read Options directly.
     tGameOptions* getOptions() { return &Options; } // descriptive name
-    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage of
-    // cFE3DStateRiderProfile), as a method that returns them by value does.
+    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
+    // of cFE3DStateRiderProfile), as a method that returns them by value does.
     tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }
 
     // Descriptive name: keeps how each rider feels about the player at the end of a race.
@@ -746,7 +758,7 @@ public:
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x100];
     /* 0x3814 */ tVenue Unknown3814; // a track
-    /* 0x3818 */ tGameMode Unknown3818; // a mode, as Unknown320 of the roster
+    /* 0x3818 */ tGameMode Unknown3818; // a mode, as Mode of the roster
     /* 0x381C */ int Unknown381C;
     /* 0x3820 */ int PointScale[4];
     /* 0x3830 */ int AvailablePoints[4];

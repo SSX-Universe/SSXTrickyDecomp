@@ -77,8 +77,8 @@ void restartRace(cGame* game);
 void debug_printf(const char* format, ...); // the game's own printf
 // Descriptive name: What a race has to load: animations, sounds and views.
 extern tRaceLoadList gRaceLoadList;
-extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
+// Descriptive name: A course's fixed data: its name and its files.
 class tVenueRecord {
 public:
     /* 0x00 */ int Unknown00; // the id cModelNameList finds the model by

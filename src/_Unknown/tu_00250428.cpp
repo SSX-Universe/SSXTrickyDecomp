@@ -15,7 +15,8 @@ const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f
 // The coefficients of the arc sine's polynomial, for fASin and fATan (SSX 3 has the same values). They are in small data:
 // retail reads them relative to $gp, which the game's -G0 only does for a variable placed there.
 // Descriptive name: The coefficients of the arc tangent's polynomial.
-float kArcTanCoefficients[4] __attribute__((section(".sdata"))) = { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
+float kArcTanCoefficients[4] __attribute__((section(".sdata"))) =
+    { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", toMatrix__C5tPose);

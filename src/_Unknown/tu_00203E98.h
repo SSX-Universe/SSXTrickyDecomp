@@ -9,8 +9,8 @@
 struct SHAPE;
 class cBoarderSkeleton;
 
-// A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its allocation; the
-// class itself is unnamed). The rider keeps a pair of them at 0x79C.
+// A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its
+// allocation). The rider keeps a pair of them at 0x79C.
 class cMdfMemBank {
 public:
     cMdfMemBank();
@@ -28,8 +28,9 @@ public:
     /* 0x0C */ int Size;
 };
 
-// What a rider keeps at 0x4838 (unnamed, 0x228 bytes up to the matrix at 0x4A60): the four-letter names of its
+// What a rider keeps at 0x4838 (0x228 bytes up to the matrix at 0x4A60): the four-letter names of its
 // textures and the ids the graphics manager gave them.
+// Descriptive name: The names and ids of a rider's textures.
 class cBoarderTextures {
 public:
     cBoarderTextures();
@@ -61,18 +62,21 @@ public:
 
 // A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the
 // packet, and the high 32 an address) in the quadword it fills. Unnamed.
+// Descriptive name: A DMA tag of a model's packet.
 struct tDmaTag {
     /* 0x0 */ unsigned long Tag;
     /* 0x8 */ unsigned long Unknown8;
 };
-// A run of vertices of a packet (unnamed).
+// A run of vertices of a packet.
+// Descriptive name: A run of vertices of a packet.
 struct tVertexRun {
     /* 0x0 */ int NumVertices;
     /* 0x4 */ int Unknown4; // the vertices func_00204B80 and func_00204E00 scale
     /* 0x8 */ int Unknown8; // the vertices func_00204B80 steps over
     /* 0xC */ int UnknownC;
 };
-// The runs at the start of a packet's data (unnamed).
+// The runs at the start of a packet's data.
+// Descriptive name: The runs of vertices at the start of a packet's data.
 struct tVertexRuns {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int NumRuns;
@@ -116,7 +120,8 @@ struct tMpfMatrixBlock {
     /* 0x4 */ int* Ids;
 };
 
-// The texture names of a material (unnamed).
+// The texture names of a material.
+// Descriptive name: The texture names of a material.
 struct tMaterialTextures {
     /* 0x00 */ char Names[5][4];
     /* 0x14 */ float Unknown14;
@@ -153,7 +158,8 @@ struct tMdfModelHeader {
     /* 0x4A */ signed char mPartId; // 1 when the model goes in the second memory block
     /* 0x4B */ char Unknown4B[5];
 };
-// A model of a rider (unnamed).
+// A model of a rider.
+// Descriptive name: One part of a rider's model.
 class cBoarderModelPart {
 public:
     cBoarderModelPart(cMdfMemBank* first, cMdfMemBank* second)

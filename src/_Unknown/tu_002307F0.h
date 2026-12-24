@@ -12,6 +12,7 @@
 
 // A line that is spoken as several sentences: its number, then the numbers of the sentences (-1 queues a pause), ended
 // by a zero. Size 0x7C.
+// Descriptive name: A line that is spoken as several sentences.
 struct tSpokenSequence {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04[30];
@@ -66,7 +67,8 @@ extern float gRiderHearingRadius; // how near a camera must be for a rider to be
 // Descriptive name: The bit that says each point distribution line.
 extern const int kPointDistributionBits[10];
 // Descriptive name: The chance out of 1024 of each kind of line, for each level of talkativeness.
-extern const int kLineChances[24][10]; // the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
+// the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
+extern const int kLineChances[24][10];
 // Descriptive name: The points a trick needs for each kind of remark.
 extern const int kTrickRemarkPoints[3]; // the points a trick needs for each kind of remark
 // Descriptive name: The path of the narrator's script file.

@@ -31,4 +31,9 @@ tVenue getShowoffVenue(int index);
 // Descriptive name: the venue at a place in the list of all venues.
 tVenue getVenue(int index);
 
+// Descriptive name: Set when prize 6 was given.
+extern bool gPrize6Given;
+// Descriptive name: Set when prize 7 was given.
+extern bool gPrize7Given;
+
 #endif /* UNKNOWN_TU_0016B9A0_H */

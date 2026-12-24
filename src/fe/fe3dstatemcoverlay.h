@@ -114,6 +114,5 @@ inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 }
 
 extern int D_00348028;
-extern const int kFrontEndTweenFrames;
 
 #endif

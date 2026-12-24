@@ -37,9 +37,6 @@ struct tAnimTexFlipData : tAnimObjectData {
 
 // render/lightman's functions for a model's lights. Column i of the first matrix is light i's direction, and the last
 // row of the second, which has their colours, is the ambient colour.
-void setLightMats(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
-                   const t4Vector* colour2);
 // Descriptive name: turns the lights' directions into a model's space.
 void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 

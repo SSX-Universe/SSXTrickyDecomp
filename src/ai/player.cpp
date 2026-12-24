@@ -18,7 +18,7 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-// The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
+// The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
 #endif
 
 INCLUDE_ASM("ai/player", __7cPlayerii);
@@ -29,7 +29,8 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
     Unknown87C = 0;
     if (cAppMan::TheAppMan->Game->Replay) {
         ReplayCache = cAppMan::TheAppMan->Game->Replay->addCache();
-        Unknown87C = cAppMan::TheAppMan->Game->Replay->addSnapShot(cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated);
+        Unknown87C =
+            cAppMan::TheAppMan->Game->Replay->addSnapShot(cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated);
     }
     Unknown41C = tUnknown41C_1;
 }
@@ -108,8 +109,8 @@ union tComputerInput {
 
 // Descriptive name: the control state and input of one frame, for whoever asks the rider for them. Size 0xC.
 struct tBoarderInputRecord {
-    /* 0x0 */ eControlState Unknown0; // the rider's Unknown428
-    /* 0x4 */ eMotionState Unknown4; // the rider's Unknown424
+    /* 0x0 */ eControlState Unknown0; // the rider's ControlState
+    /* 0x4 */ eMotionState Unknown4; // the rider's MotionState
     /* 0x8 */ tComputerInput Unknown8;
 };
 

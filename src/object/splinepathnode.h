@@ -28,6 +28,7 @@ struct tUnknown1FA108 {
 // A position on one of the course's spline paths (unnamed; its functions are at 0x2514C0). The first three members are
 // what is written to the replay.
 struct tAIUnknownRef80;
+// Descriptive name: A place on a spline that can be moved along it.
 class cSplineCursor {
 public:
     cSplineCursor() { Segment = 0; }

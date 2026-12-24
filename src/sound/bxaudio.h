@@ -29,7 +29,7 @@ enum eAudioUnknown3844 {
     AUDIO_UNKNOWN3844_1
 };
 
-// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by RunBoardProgram, which sets
+// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes): read by RunBoardProgram, which sets
 // a rider's sound volume and pitch from it.
 struct tBoardProg {
     tBoardProg() : Code(0), CodePos(0), StackDepth(0) {}

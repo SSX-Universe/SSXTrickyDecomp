@@ -9,7 +9,8 @@
 class tPS2DrawState {
 public:
     // Descriptive name: sets every field to its default.
-    virtual void setDefaults(); // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline, render/ps2drawstate_inline.h)
+    // resets every field to its default, 0xFFFF the two at 8 and 0xA (inline, render/ps2drawstate_inline.h)
+    virtual void setDefaults();
     /* 0x00 */ unsigned long* Unknown00; // the packet that sets the shader up, 0 for none
     /* 0x04 */ unsigned short Unknown04;
     /* 0x06 */ int Unknown06 : 16;

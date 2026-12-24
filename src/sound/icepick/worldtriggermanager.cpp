@@ -120,7 +120,8 @@ void cWorldTriggerInstance::Update()
             int status = -1;
             m_bCrowdTrigger = false;
             if (bank == 6) {
-                cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
+                cBoarder* rider =
+                    reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(m_iViewPort)->Boarder);
                 if (rider != gpBXAudio->GetFocusRider(-1)) {
                     Reset();
                     return;

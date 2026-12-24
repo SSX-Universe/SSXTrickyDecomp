@@ -39,7 +39,6 @@ void startReplayCamera(int a, int b);
 void setReplayCameraMode(int value);
 int getReplayCameraMode();
 // Set while the replay keeps more than one camera setting per player (unnamed).
-extern int D_0032CA4C;
 void startFade();
 // The camera's saved offsets and rider.
 void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
@@ -451,7 +450,8 @@ void cReplay::saveFrame(cReplayFrame* frame, int ticks, int purge)
     saveAIRandom(frame);
     frame->FrameStartTick = ticks;
     for (int i = 0; i < 4; i++) {
-        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node; node = gBucketMan.next(node, kReplayBuckets[i])) {
+        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
+            node = gBucketMan.next(node, kReplayBuckets[i])) {
             node->writeToReplayFrame(frame);
         }
     }
@@ -508,7 +508,8 @@ void cReplay::restoreFrame(cBxReplayFrame* data)
     data->readRewind();
     restoreAIRandom(data);
     for (int i = 0; i < 4; i++) {
-        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node; node = gBucketMan.next(node, kReplayBuckets[i])) {
+        for (cBxObjNode* node = gBucketMan.first(kReplayBuckets[i]); node;
+            node = gBucketMan.next(node, kReplayBuckets[i])) {
             node->readFromReplayFrame(data);
         }
     }
@@ -1228,7 +1229,7 @@ cReplayFrame* cReplay::getFrameBeforeLast()
 
 INCLUDE_ASM("replay/replay", processInput__7cReplay);
 #ifdef SKIP_ASM
-// Carries out the command given in Unknown28, or plays the next tick.
+// Carries out the command given in Cmd, or plays the next tick.
 void cReplay::processInput()
 {
     switch (Cmd) {
@@ -3083,7 +3084,7 @@ INCLUDE_ASM("replay/replay", getLastTick__12cCameraTrack);
 // The tick of the last entry, or 0.
 unsigned int cCameraTrack::getLastTick()
 {
-    if (D_0032CA4C && Count > 0) {
+    if (gGameData.Options.FullReplayControls && Count > 0) {
         return Entries[Count - 1].Tick;
     }
     return 0;
@@ -3192,7 +3193,7 @@ void cCameraTrack::updateCut(unsigned int tick)
     float a, b, c, d;
     int rider;
     getReplayCamera(&a, &b, &c, &d, &rider);
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         for (int i = Count - 1; i >= 0; i--) {
             if (!(tick < Entries[i].Tick)) {
                 Entries[i].Mode = getReplayCameraMode();
@@ -3220,7 +3221,7 @@ INCLUDE_ASM("replay/replay", hasRoom__12cCameraTrack);
 // Whether there is room for another entry.
 int cCameraTrack::hasRoom()
 {
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         return Count < 0x80;
     }
     return 0;
@@ -3232,7 +3233,7 @@ INCLUDE_ASM("replay/replay", removeCut__12cCameraTrackUi);
 // Removes the first entry at the tick or after it, except entry 0.
 int cCameraTrack::removeCut(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         for (int i = 1; i < Count; i++) {
             if (!(Entries[i].Tick < tick)) {
                 for (int j = i; j < Count - 1; j++) {
@@ -3252,7 +3253,7 @@ INCLUDE_ASM("replay/replay", seek__12cCameraTrackUi);
 // Makes the last entry that is not after the tick the current one.
 void cCameraTrack::seek(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         for (int i = Count - 1; i >= 0; i--) {
             if (!(tick < Entries[i].Tick)) {
                 Current = i;
@@ -3271,7 +3272,7 @@ INCLUDE_ASM("replay/replay", advance__12cCameraTrackUi);
 // Moves to the next entry once its tick is reached.
 int cCameraTrack::advance(unsigned int tick)
 {
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         if (Count <= 0 || Current + 1 >= Count) {
             return 0;
         }
@@ -3288,7 +3289,7 @@ INCLUDE_ASM("replay/replay", getTick__12cCameraTracki);
 #ifdef SKIP_ASM
 unsigned int cCameraTrack::getTick(int index)
 {
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         return Entries[index].Tick;
     }
     return 0;
@@ -3301,7 +3302,7 @@ INCLUDE_ASM("replay/replay", applyCamera__12cCameraTrack);
 void cCameraTrack::applyCamera()
 {
     tCameraCut* entry = &Default;
-    if (D_0032CA4C) {
+    if (gGameData.Options.FullReplayControls) {
         entry = &Entries[Current];
     }
     setReplayCameraMode(entry->Mode);

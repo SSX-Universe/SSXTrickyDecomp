@@ -3,7 +3,8 @@
 #include "_Unknown/tu_001F8C98.h"
 
 // The places of the pictures in their textures: size, then the coordinates of two corners in texels of a 256 x 256 texture. A
-// swapped pair mirrors the picture. The texture ids stay -1 until setFrontEndPictures and its neighbours load the files.
+// swapped pair mirrors the picture. The texture ids stay -1 until setFrontEndPictures and its neighbours load the
+// files.
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1520__11cPictureMan);
@@ -259,41 +260,61 @@ void cPictureMan::func_001F4440()
     Pictures[97] = tOverlayRecord(-1, 35.0f, 35.0f, 193.5f / 256.0f, 0.5f / 256.0f, 34.5f / 256.0f, 227.5f / 256.0f);
     Pictures[98] = tOverlayRecord(-1, 13.0f, 13.0f, 180.5f / 256.0f, 144.5f / 256.0f, 132.5f / 256.0f, 192.5f / 256.0f);
     Pictures[99] = tOverlayRecord(-1, 13.0f, 13.0f, 180.5f / 256.0f, 132.5f / 256.0f, 144.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[100] = tOverlayRecord(-1, 12.0f, 14.0f, 179.5f / 256.0f, 117.5f / 256.0f, 128.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[101] = tOverlayRecord(-1, 12.0f, 14.0f, 192.5f / 256.0f, 117.5f / 256.0f, 128.5f / 256.0f, 179.5f / 256.0f);
+    Pictures[100] =
+        tOverlayRecord(-1, 12.0f, 14.0f, 179.5f / 256.0f, 117.5f / 256.0f, 128.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[101] =
+        tOverlayRecord(-1, 12.0f, 14.0f, 192.5f / 256.0f, 117.5f / 256.0f, 128.5f / 256.0f, 179.5f / 256.0f);
     Pictures[102] = tOverlayRecord(-1, 24.0f, 35.0f, 193.5f / 256.0f, 36.5f / 256.0f, 59.5f / 256.0f, 227.5f / 256.0f);
     Pictures[103] = tOverlayRecord(-1, 24.0f, 35.0f, 193.5f / 256.0f, 59.5f / 256.0f, 36.5f / 256.0f, 227.5f / 256.0f);
     Pictures[104] = tOverlayRecord(-1, 24.0f, 35.0f, 227.5f / 256.0f, 36.5f / 256.0f, 59.5f / 256.0f, 193.5f / 256.0f);
     Pictures[105] = tOverlayRecord(-1, 24.0f, 35.0f, 227.5f / 256.0f, 59.5f / 256.0f, 36.5f / 256.0f, 193.5f / 256.0f);
-    Pictures[106] = tOverlayRecord(-1, 15.0f, 10.0f, 193.5f / 256.0f, 163.5f / 256.0f, 177.5f / 256.0f, 202.5f / 256.0f);
-    Pictures[107] = tOverlayRecord(-1, 17.0f, 12.0f, 196.5f / 256.0f, 144.5f / 256.0f, 160.5f / 256.0f, 207.5f / 256.0f);
+    Pictures[106] =
+        tOverlayRecord(-1, 15.0f, 10.0f, 193.5f / 256.0f, 163.5f / 256.0f, 177.5f / 256.0f, 202.5f / 256.0f);
+    Pictures[107] =
+        tOverlayRecord(-1, 17.0f, 12.0f, 196.5f / 256.0f, 144.5f / 256.0f, 160.5f / 256.0f, 207.5f / 256.0f);
     Pictures[108] = tOverlayRecord(-1, 35.0f, 35.0f, 155.5f / 256.0f, 82.5f / 256.0f, 116.5f / 256.0f, 189.5f / 256.0f);
     Pictures[109] = tOverlayRecord(-1, 35.0f, 35.0f, 155.5f / 256.0f, 82.5f / 256.0f, 116.5f / 256.0f, 189.5f / 256.0f);
-    Pictures[110] = tOverlayRecord(-1, 28.0f, 15.0f, 152.5f / 256.0f, 200.5f / 256.0f, 227.5f / 256.0f, 166.5f / 256.0f);
-    Pictures[111] = tOverlayRecord(-1, 28.0f, 32.0f, 167.5f / 256.0f, 200.5f / 256.0f, 227.5f / 256.0f, 198.5f / 256.0f);
-    Pictures[112] = tOverlayRecord(-1, 28.0f, 15.0f, 152.5f / 256.0f, 228.5f / 256.0f, 255.5f / 256.0f, 166.5f / 256.0f);
-    Pictures[113] = tOverlayRecord(-1, 28.0f, 32.0f, 167.5f / 256.0f, 228.5f / 256.0f, 255.5f / 256.0f, 198.5f / 256.0f);
-    Pictures[114] = tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 120.5f / 256.0f, 139.5f / 256.0f, 171.5f / 256.0f);
-    Pictures[115] = tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 180.5f / 256.0f, 199.5f / 256.0f, 171.5f / 256.0f);
-    Pictures[116] = tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 160.5f / 256.0f, 179.5f / 256.0f, 171.5f / 256.0f);
-    Pictures[117] = tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 140.5f / 256.0f, 159.5f / 256.0f, 171.5f / 256.0f);
+    Pictures[110] =
+        tOverlayRecord(-1, 28.0f, 15.0f, 152.5f / 256.0f, 200.5f / 256.0f, 227.5f / 256.0f, 166.5f / 256.0f);
+    Pictures[111] =
+        tOverlayRecord(-1, 28.0f, 32.0f, 167.5f / 256.0f, 200.5f / 256.0f, 227.5f / 256.0f, 198.5f / 256.0f);
+    Pictures[112] =
+        tOverlayRecord(-1, 28.0f, 15.0f, 152.5f / 256.0f, 228.5f / 256.0f, 255.5f / 256.0f, 166.5f / 256.0f);
+    Pictures[113] =
+        tOverlayRecord(-1, 28.0f, 32.0f, 167.5f / 256.0f, 228.5f / 256.0f, 255.5f / 256.0f, 198.5f / 256.0f);
+    Pictures[114] =
+        tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 120.5f / 256.0f, 139.5f / 256.0f, 171.5f / 256.0f);
+    Pictures[115] =
+        tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 180.5f / 256.0f, 199.5f / 256.0f, 171.5f / 256.0f);
+    Pictures[116] =
+        tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 160.5f / 256.0f, 179.5f / 256.0f, 171.5f / 256.0f);
+    Pictures[117] =
+        tOverlayRecord(-1, 20.0f, 20.0f, 152.5f / 256.0f, 140.5f / 256.0f, 159.5f / 256.0f, 171.5f / 256.0f);
     Pictures[118] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 4.5f / 256.0f, 37.5f / 256.0f, 188.5f / 256.0f);
     Pictures[119] = tOverlayRecord(-1, 19.0f, 16.0f, 194.5f / 256.0f, 116.5f / 256.0f, 98.5f / 256.0f, 209.5f / 256.0f);
     Pictures[120] = tOverlayRecord(-1, 19.0f, 16.0f, 194.5f / 256.0f, 98.5f / 256.0f, 116.5f / 256.0f, 209.5f / 256.0f);
     Pictures[121] = tOverlayRecord(-1, 16.0f, 19.0f, 192.5f / 256.0f, 78.5f / 256.0f, 93.5f / 256.0f, 210.5f / 256.0f);
     Pictures[122] = tOverlayRecord(-1, 16.0f, 19.0f, 210.5f / 256.0f, 78.5f / 256.0f, 93.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[123] = tOverlayRecord(-1, 16.0f, 11.0f, 182.5f / 256.0f, 162.5f / 256.0f, 177.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[124] = tOverlayRecord(-1, 16.0f, 12.0f, 181.5f / 256.0f, 145.5f / 256.0f, 160.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[123] =
+        tOverlayRecord(-1, 16.0f, 11.0f, 182.5f / 256.0f, 162.5f / 256.0f, 177.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[124] =
+        tOverlayRecord(-1, 16.0f, 12.0f, 181.5f / 256.0f, 145.5f / 256.0f, 160.5f / 256.0f, 192.5f / 256.0f);
     Pictures[125] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 4.5f / 256.0f, 37.5f / 256.0f, 188.5f / 256.0f);
     Pictures[126] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 4.5f / 256.0f, 37.5f / 256.0f, 188.5f / 256.0f);
     Pictures[127] = tOverlayRecord(-1, 30.0f, 8.0f, 213.5f / 256.0f, 255.5f / 256.0f, 226.5f / 256.0f, 220.5f / 256.0f);
-    Pictures[128] = tOverlayRecord(-1, 33.0f, 10.0f, 200.5f / 256.0f, 255.5f / 256.0f, 223.5f / 256.0f, 209.5f / 256.0f);
+    Pictures[128] =
+        tOverlayRecord(-1, 33.0f, 10.0f, 200.5f / 256.0f, 255.5f / 256.0f, 223.5f / 256.0f, 209.5f / 256.0f);
     Pictures[129] = tOverlayRecord(-1, 30.0f, 8.0f, 213.5f / 256.0f, 226.5f / 256.0f, 255.5f / 256.0f, 220.5f / 256.0f);
-    Pictures[130] = tOverlayRecord(-1, 33.0f, 10.0f, 200.5f / 256.0f, 223.5f / 256.0f, 255.5f / 256.0f, 209.5f / 256.0f);
-    Pictures[131] = tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[132] = tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[133] = tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
-    Pictures[134] = tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[130] =
+        tOverlayRecord(-1, 33.0f, 10.0f, 200.5f / 256.0f, 223.5f / 256.0f, 255.5f / 256.0f, 209.5f / 256.0f);
+    Pictures[131] =
+        tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[132] =
+        tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[133] =
+        tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
+    Pictures[134] =
+        tOverlayRecord(-1, 19.0f, 19.0f, 174.5f / 256.0f, 180.5f / 256.0f, 198.5f / 256.0f, 192.5f / 256.0f);
     Pictures[135] = tOverlayRecord(-1, 34.0f, 34.0f, 156.5f / 256.0f, 43.5f / 256.0f, 76.5f / 256.0f, 189.5f / 256.0f);
     Pictures[136] = tOverlayRecord(-1, 34.0f, 34.0f, 189.5f / 256.0f, 43.5f / 256.0f, 76.5f / 256.0f, 156.5f / 256.0f);
     Pictures[137] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 37.5f / 256.0f, 4.5f / 256.0f, 188.5f / 256.0f);

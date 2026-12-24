@@ -98,7 +98,8 @@ void cAIWorld::update()
     int count = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
     int useCamera = 0;
     for (i = 0; i < count; i++) {
-        if (cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell != cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
+        if (cAppMan::TheAppMan->Game->AI->Boarders[i]->PrevGridCell !=
+            cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
             break;
         }
         if (cAppMan::TheAppMan->Game->AI->CurrentAIState < 2) {
@@ -112,7 +113,8 @@ void cAIWorld::update()
             requestCellsAround(cAppMan::TheAppMan->Game->AI->Boarders[i]->Position);
         }
         if (useCamera) {
-            requestCellsAround(t4Vector(cAppMan::TheAppMan->Game->Views[0].Camera->getSharedShot()->Position, 1.0f));
+            requestCellsAround(t4Vector(cAppMan::TheAppMan->Game->Views[0].Camera->getSharedShot()->Position,
+                1.0f));
         }
         func_001162F8();
     }

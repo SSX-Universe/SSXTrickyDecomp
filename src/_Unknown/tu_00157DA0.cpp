@@ -617,7 +617,7 @@ void cAnimBankMan::func_00159140(int immediate)
 INCLUDE_ASM("_Unknown/tu_00157DA0", loadRace__12cAnimBankMani);
 #ifdef SKIP_ASM
 // Loads the animation banks a race needs: eleven that are always needed, then one for each different pair of a rider
-// and a board type (Unknown44) among the players.
+// and a board type (BoardKind) among the players.
 void cAnimBankMan::loadRace(int immediate)
 {
     loadBank(0, immediate);
@@ -638,7 +638,8 @@ void cAnimBankMan::loadRace(int immediate)
             bool seen = false;
             for (int j = 0; j < i && !seen; j++) {
                 if (gGameData.getRoster()->Entries[j].SlotId >= 0) {
-                    seen = gGameData.getRoster()->Entries[j].Rider == rider && gGameData.getRoster()->Entries[j].BoardKind == style;
+                    seen = gGameData.getRoster()->Entries[j].Rider == rider &&
+                        gGameData.getRoster()->Entries[j].BoardKind == style;
                 }
             }
             if (!seen) {

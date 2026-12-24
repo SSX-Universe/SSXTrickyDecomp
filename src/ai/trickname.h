@@ -21,6 +21,7 @@ struct tTrickNameDef {
 };
 
 // A trick of the lessons (an entry of the table gTrickKeys). Size 0x1C.
+// Descriptive name: A trick of the lessons, an entry of gTrickKeys.
 struct tTrickKey {
     /* 0x00 */ tTrickNameDef Name;
     /* 0x08 */ char Unknown08[0x14];

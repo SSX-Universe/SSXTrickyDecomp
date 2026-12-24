@@ -847,10 +847,12 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
                     addParticle(boarder->Unknown5AE0->Unknown470, false);
                     Unknown0010 = position;
                 }
-                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
+                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity,
+                    Unknown0034, Unknown0038);
             } else {
                 Unknown0000 = false;
-                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
+                placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity,
+                    Unknown0034, 0.0f);
             }
         }
     } else if (boarder->MotionState == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->HitType != tUnknown2E0_2) {
@@ -862,7 +864,8 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
         placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, 0.0f);
         Unknown0010 = position;
         addParticle(boarder->Unknown5AE0->Unknown470, false);
-        placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034, Unknown0038);
+        placeNewest(position, flipped(axis, boarder->IsRidingFakie), Unknown0040, boarder->Velocity, Unknown0034,
+            Unknown0038);
         Unknown0000 = true;
     }
 }
@@ -1213,7 +1216,8 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             } else {
                 Unknown0040[index].Unknown000.setPlane(position, up * 15.0f, side * 90.0f);
             }
-            Unknown0040[index].Unknown000.setVelocity((spread * 0.05f) * boarder->Up + (spread * -0.1f) * boarder->Forward,
+            Unknown0040[index].Unknown000.setVelocity((spread * 0.05f) * boarder->Up
+                + (spread * -0.1f) * boarder->Forward,
                                 upSpread * boarder->Side, (spread * 0.2f) * boarder->Forward,
                                 (spread * 0.2f) * boarder->Up);
             Unknown0040[index].Unknown000.stopMotion();
@@ -1319,10 +1323,6 @@ float cBoardTrailRing::getLight(cBoarderHandler* handler, const t4Vector& direct
 #endif
 
 #ifdef SKIP_ASM
-// Fills the light matrices from seven vectors (render/lightman).
-void setLightMats(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
-                   const t4Vector* e, const t4Vector* f, const t4Vector* g);
-
 // Descriptive helper: a vector against the matrix's rows, one component each (in line in render).
 inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
 {
@@ -1347,7 +1347,7 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 // Descriptive name: func_00122E48 in line.
 static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
 
-// The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
+// The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
 class cPlayerIndicator {
 public:
     cPlayerIndicator();
@@ -1372,6 +1372,7 @@ public:
     /* 0x254 */ tBoarderValue Unknown254;
 };
 
+// Descriptive name: What the display above another rider shows for one player.
 struct tVisualAngerEntry {
     tVisualAngerEntry() {}
 
@@ -1402,7 +1403,7 @@ static inline t4Vector blend(const t4Vector& a, const t4Vector& b, float amount)
     return a + amount * (b - a);
 }
 
-// The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
+// The object at 0x3E8 of cBoarderRender (its allocation is called "VisualAnger").
 class cVisualAnger {
 public:
     cVisualAnger();
@@ -2481,7 +2482,8 @@ void cBoarderHandler::renderEffects()
         Unknown200.draw(&newest);
     }
     Unknown3E0->render();
-    if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 && getUnknown41C(this) == 1) {
+    if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 &&
+        getUnknown41C(this) == 1) {
         tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
         if (view->Camera->getRider() != static_cast<cBoarder*>(this)) {
             Unknown3E4->render();
@@ -2518,7 +2520,10 @@ void cBoarderHandler::renderEffects()
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }
     tLightMats lights;
-    setLightMats(&lights, reinterpret_cast<const t4Vector*>(&Ambient), reinterpret_cast<const t4Vector*>(&LightDirections[0]), reinterpret_cast<const t4Vector*>(&LightColours[0]), reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]), reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
+    setLightMats(&lights, reinterpret_cast<const t4Vector*>(&Ambient),
+        reinterpret_cast<const t4Vector*>(&LightDirections[0]), reinterpret_cast<const t4Vector*>(&LightColours[0]),
+        reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]),
+        reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
     graphics->SetViewportZBias(-35.02286f, Position);
     if (Unknown448 < 0.95f) {
         graphics->SetLightMats(lights);

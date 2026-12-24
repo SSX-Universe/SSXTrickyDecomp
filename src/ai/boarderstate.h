@@ -9,7 +9,7 @@
 #include "math/quat.h"
 #include "math/vector.h"
 
-// Where a search along a path ended (cPath::intersectPath), unnamed. Size 0x20.
+// Where a search along a path ended (cPath::intersectPath). Size 0x20.
 struct tPathIntersectInfo {
     /* 0x00 */ t4vect Pos;
     /* 0x10 */ float Param;
@@ -17,10 +17,11 @@ struct tPathIntersectInfo {
     /* 0x18 */ char Unknown18[8];
 };
 
-// Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
+// Who steers a rider: the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
 // inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
 // Which way a rider is on a rail: 1 to 4 by the angle to it (checkRailBoardCollisions), 0 when he isn't on one. An enum, as retail's
 // order of loads and stores in updateLean needs a type of its own; with an int it is 97.5%.
+// Descriptive name: Which way a rider is on a rail.
 enum tRailslideKind { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
 
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
@@ -51,8 +52,9 @@ public:
     /* 0x1C */ int Unknown1C;
 };
 
-// What the rider keeps at 0x430 (unnamed, 0x18 bytes): three halfwords and the object the game finds from them
+// What the rider keeps at 0x430 (0x18 bytes): three halfwords and the object the game finds from them
 // (getGroupPatch, in the table gCourseData), which the replay reader looks up again when it restores the rider.
+// Descriptive name: The cell of the course's grid a rider is in.
 class tGridCell {
 public:
     // Descriptive name. In line in function 0x116AB8, which stores through a pointer to this object.
@@ -181,7 +183,7 @@ class cBoarderState : public cReplayRecordHeader {
 public:
     // No constructor is declared: retail's cBoarder constructor calls the compiler's own instead of having it in line.
     // Descriptive name: The density of the snow that falls around the rider.
-    /* 0x008 */ float SnowDensity; // the time the rider was reset
+    /* 0x008 */ float SnowDensity; // the density of the snow falling around the rider
     /* 0x00C */ float BoostPowerBar;
     /* 0x010 */ int Unknown20;
     /* 0x014 */ float UberStateSec;
@@ -197,7 +199,7 @@ public:
     /* 0x0F0 */ int Unknown100;
     /* 0x0F4 */ float LoCheckOffset; // cComputer compares how far another rider is ahead with it
     /* 0x0F8 */ float HiCheckOffset; // the same, the upper one of the two
-    /* 0x0FC */ int PrevRanking; // the Unknown110 the audio was last told
+    /* 0x0FC */ int PrevRanking; // the RaceRanking the audio was last told
     /* 0x100 */ int RaceRanking;
     // Descriptive name: The laps he still has to ride, 0 on a course without laps.
     /* 0x104 */ int LapsLeft;
@@ -229,7 +231,7 @@ public:
     // Descriptive name: The rider's up axis, the rotation applied to the z axis.
     /* 0x190 */ t4Vector Up;
     // Descriptive name: The angle of the rider's forward direction in the ground plane, in radians.
-    /* 0x1A0 */ float Heading; // the angle of Unknown180 in the ground plane; passed to cBoarder::putAt
+    /* 0x1A0 */ float Heading; // the angle of Forward in the ground plane; passed to cBoarder::putAt
     /* 0x1A4 */ bool IsRidingFakie;
     /* 0x1A8 */ bool IsGoofyStance;
     /* 0x1AC */ float SnowOffset;
@@ -314,7 +316,7 @@ public:
     tBoardKind getUnknown420() const { return BoardKind; }
     /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ eControlState ControlState;
-    // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other
+    // Descriptive name. An inline, as retail compares MotionState with two numbers one after the other
     // (update), which GCC makes a range test for the member itself.
     int getUnknown424() const { return MotionState; }
     // Descriptive name: The cell of the course's grid he was in before.

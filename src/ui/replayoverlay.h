@@ -11,6 +11,7 @@ class cBoarder;
 class cFont;
 
 // A picture of the full button list, from the list's middle. Size 0xC.
+// Descriptive name: A picture of the full button list.
 struct tButtonListPicture {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
@@ -18,6 +19,7 @@ struct tButtonListPicture {
 };
 
 // A text of the full button list, with the lines from it to its button. Size 0x20.
+// Descriptive name: A text of the full button list with the lines to its button.
 struct tButtonListText {
     /* 0x00 */ float X;
     /* 0x04 */ float Y;

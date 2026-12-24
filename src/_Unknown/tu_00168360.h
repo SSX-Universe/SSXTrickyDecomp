@@ -9,12 +9,12 @@ class tRaceRoster;
 // alias. The constants aren't known; those here only give the range of the values that occur.
 enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into gRiderRecords; RIDER_COUNT also stands for none
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
-// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how the opening is shown. Enums rather
-// than ints: retail keeps the roster's ints in registers across the stores of these.
+// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how the opening is shown.
+// Enums rather than ints: retail keeps the roster's ints in registers across the stores of these.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
-// Descriptive names: which opening is shown, who a part of an opening is played by, a key into kRaceSequenceAnims, and the
-// animation it gives.
+// Descriptive names: which opening is shown, who a part of an opening is played by, a key into kRaceSequenceAnims, and
+// the animation it gives.
 enum tRaceModeId { RACEMODE_NONE = 16 };
 enum tRacePerformer { RACEPERFORMER_NONE = 13 };
 enum tRaceSequence { RACESEQUENCE_NONE = 0x300 };
@@ -68,7 +68,8 @@ public:
     /* 0x458 */ tRaceAnimation Animations[90];
 };
 
-// An entry of the tables at 0x37B390-0x37CD6C (unnamed): what the race must be for its record to be picked. Size 0xC.
+// An entry of the tables at 0x37B390-0x37CD6C: what the race must be for its record to be picked. Size 0xC.
+// Descriptive name: What the race must be for a record of the opening to be picked.
 struct tRaceOpeningRule {
     /* 0x0 */ unsigned char Rider; // 12 = not checked, 13 = any (counts as a match)
     /* 0x1 */ unsigned char Unknown1; // 13 = not checked, 14 = any
@@ -93,7 +94,8 @@ struct tRaceRivals {
     /* 0x00 */ tRiderId Riders[5];
 };
 
-// The object at 0x32ECF0 that picks the records of a race's opening (unnamed). Size 0xD0.
+// The object at 0x32ECF0 that picks the records of a race's opening. Size 0xD0.
+// Descriptive name: What picks the records of a race's opening.
 class cRaceOpening {
 public:
     cRaceOpening();
@@ -114,7 +116,8 @@ public:
     tRaceRivals* getRivals();
     void func_00168B88(tRaceRoster* roster);
     // Descriptive name: picks one of the rules that fit the race and its other riders best for a slot.
-    void chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course, int mode, int arg,
+    void chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course, int mode,
+        int arg,
                        const int* others, int otherCount);
     // Descriptive name: writes the chosen records' views and parts to the roster.
     void setupRoster(tRaceRoster* roster, int variant);
