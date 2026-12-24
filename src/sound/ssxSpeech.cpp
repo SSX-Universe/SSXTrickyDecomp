@@ -935,7 +935,7 @@ void cBXAudio::SayNextRace()
 
 INCLUDE_ASM("sound/ssxSpeech", SayNewRecord__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::SayNewRecord(int seconds)
+void cBXAudio::SayNewRecord(int place)
 {
     if (!SayEventResult(this)) {
         const int language = GetSpeechLanguageMask(this);
@@ -945,7 +945,7 @@ void cBXAudio::SayNewRecord(int seconds)
         case kGameModePracticeShowoff:
         case kGameModeCircuitShowoff:
             event |= 0x10;
-            if (seconds < 10) {
+            if (place < 10) {
                 which = 5;
             }
             break;
@@ -953,7 +953,7 @@ void cBXAudio::SayNewRecord(int seconds)
             event |= 2;
         case kGameModePracticeRace:
             event |= 8;
-            if (seconds < 5) {
+            if (place < 5) {
                 which = 3;
             }
             break;
@@ -2115,16 +2115,16 @@ void SetRoundBits(int* mask, int heat, int course, int mode)
     case kGameModeCircuitRace:
         switch (heat) {
         case kHeat_QuarterFinal:
-            *mask = 2;
+            *mask = kSpeechRound_First;
             break;
         case kHeat_SemiFinal:
-            *mask = 4;
+            *mask = kSpeechRound_SemiFinal;
             break;
         case kHeat_Final:
             if (course == kVenueAlohaIceJam) {
-                *mask = 0x10;
+                *mask = kSpeechRound_FinalAlohaIceJam;
             } else {
-                *mask = 8;
+                *mask = kSpeechRound_Final;
             }
             break;
         default:
@@ -2132,30 +2132,30 @@ void SetRoundBits(int* mask, int heat, int course, int mode)
             break;
         }
         if (mode == kGameModeCircuitRace) {
-            *mask |= 0x200;
+            *mask |= kSpeechRound_CircuitRace;
         }
         break;
     case kGameModeCircuitShowoff:
         if (course == kVenuePipedream) {
-            *mask = 0x40;
+            *mask = kSpeechRound_ShowoffPipedream;
         } else {
-            *mask = 0x20;
+            *mask = kSpeechRound_Showoff;
         }
         if (mode == kGameModeCircuitShowoff) {
-            *mask |= 0x400;
+            *mask |= kSpeechRound_CircuitShowoff;
         }
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        *mask = 2;
+        *mask = kSpeechRound_First;
         break;
     case kGameModeLesson:
     default:
         *mask = 0;
         break;
     }
-    *mask |= 1;
+    *mask |= kSpeechRound_Any;
 }
 #endif
 
@@ -2171,24 +2171,24 @@ void SayScoreEvent(cBXAudio* audio, cBoarder* rider, int type, int value)
         case kHFX_TrickMultiplier:
             switch (value) {
             case 2:
-                event |= 8;
+                event |= kSpeechScore_Times2;
                 break;
             case 3:
-                event |= 0x10;
+                event |= kSpeechScore_Times3;
                 break;
             case 5:
-                event |= 0x20;
+                event |= kSpeechScore_Times5;
                 break;
             }
             break;
         case kHFX_CheckpointTime:
-            event |= 4;
+            event |= kSpeechScore_CheckpointTime;
             break;
         case kHFX_EarnAirTimePoints:
-            event |= 1;
+            event |= kSpeechScore_AirTime;
             break;
         case kHFX_Frag:
-            event |= 0x40;
+            event |= kSpeechScore_Knockdown;
             break;
         case kHFX_None:
         case kHFX_LosePoints:
@@ -2266,24 +2266,24 @@ void SayEventStart(cBXAudio* audio)
         int kind;
         switch (roster->Mode) {
         case kGameModePracticeRace:
-            event = 2;
-            kind = 1;
+            event = kSpeechEvent_Single;
+            kind = kSpeechEventType_Race;
             break;
         case kGameModePracticeTimedRace:
-            event = 2;
-            kind = 1;
+            event = kSpeechEvent_Single;
+            kind = kSpeechEventType_Race;
             break;
         case kGameModePracticeShowoff:
-            event = 2;
-            kind = 2;
+            event = kSpeechEvent_Single;
+            kind = kSpeechEventType_Showoff;
             break;
         case kGameModeCircuitRace:
-            event = 4;
-            kind = 1;
+            event = kSpeechEvent_Circuit;
+            kind = kSpeechEventType_Race;
             break;
         case kGameModeCircuitShowoff:
-            event = 4;
-            kind = 2;
+            event = kSpeechEvent_Circuit;
+            kind = kSpeechEventType_Showoff;
             break;
         case kGameModeLesson:
         default:
@@ -2291,7 +2291,7 @@ void SayEventStart(cBXAudio* audio)
             kind = 0;
             break;
         }
-        event |= 1;
+        event |= kSpeechEvent_Any;
         switch (gGameData.getRoster()->Course) {
         case kVenueGaribaldi:
             track = 0x400;
@@ -2332,7 +2332,7 @@ void SayEventStart(cBXAudio* audio)
         SetRoundBits(&round, gGameData.getHeat(), gGameData.getRoster()->Course,
                       gGameData.getRoster()->Mode);
         addEventIntroEvent(event, track, kind);
-        if (round & 2) {
+        if (round & kSpeechRound_First) {
             addFirstRoundEvent(event, track, kind);
         } else {
             addRoundEvent(event, kind, round);
@@ -2405,13 +2405,13 @@ void SayRiderCollision(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         int mood = 0;
         switch (relation) {
         case RELATION_NEUTRAL:
-            mood = 1;
+            mood = kSpeechRelation_Neutral;
             break;
         case RELATION_RIVAL:
-            mood = 2;
+            mood = kSpeechRelation_Rival;
             break;
         case RELATION_FRIEND:
-            mood = 4;
+            mood = kSpeechRelation_Friend;
             break;
         }
         addRiderCollisionEvent(mood);
