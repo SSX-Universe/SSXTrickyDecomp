@@ -16,8 +16,10 @@ For each row it
   - marks a descriptive name with `# descriptive` on the unit's code row in ssxdvd.yaml;
   - adds the unit to the table in doc/name_sources.md.
 It stops before changing anything if a target file exists, if two units would have the same file name (obj/current has one
-directory), or if a unit is unknown. It can run again, and on another branch with the same map: a unit that has its new name
+directory), or if a unit is unknown. Several old units may have the same new one only if they are joined already: the new
+file exists and the old ones don't. It can run again, and on another branch with the same map: a unit that has its new name
 already is not moved, only the old name is replaced where a merge brought it back.
+It ends with an error if any #pragma implementation or interface in the tree names a folder (GCC matches the bare file name only).
 Afterwards: ./configure.py -c --objects && ninja, and the full check (tools/verify_change.sh). Code and data don't change.
 """
 import re
@@ -28,7 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 YAML = "config/us/ssxdvd.yaml"
 NAMES = "doc/name_sources.md"
-LIVE_DOCS = ("doc/data_sections.md", "doc/decomp_workflow.md", "doc/problematic_functions.md", "doc/styleguide.md")
+LIVE_DOCS = ("doc/data_sections.md", "doc/decomp_workflow.md", "doc/problematic_functions.md", "doc/styleguide.md",
+             "doc/evidence/text_gap_borders.md")
 SKIP = ("doc/evidence/split_proposals_2026-12-24.tsv",)       # says what the units were called when it was written
 HEADING = "## Units with a file name since 2026-12-24"
 INTRO = f"""{HEADING}
@@ -74,7 +77,8 @@ def plan(rows):
     moves, problems = [], []
     olds, news = [r[0] for r in rows], [r[1] for r in rows]
     for name in olds + news:
-        if (olds + news).count(name) > 1:
+        joined = name in news and name not in olds and source(name) and not any(source(o) for o, n, _, _ in rows if n == name)
+        if (olds + news).count(name) > 1 and not joined:
             problems.append(f"{name} is in the map more than once")
     stems = {}
     for f in git("ls-files", "src/*.c", "src/*.cpp").split():
@@ -120,6 +124,17 @@ def live_files():
     return out + [f for f in LIVE_DOCS if (ROOT / f).exists()]
 
 
+def pragmas_with_a_path():
+    """The #pragma implementation and interface lines that name a folder. GCC compares the bare file name only."""
+    out = []
+    for f in live_files():
+        if Path(f).suffix in (".c", ".cpp", ".h", ".inc"):
+            for n, line in enumerate((ROOT / f).read_text(encoding="utf-8", errors="surrogateescape").split("\n"), 1):
+                if re.match(r'\s*#\s*pragma\s+(?:implementation|interface)\s+"[^"]*/', line):
+                    out.append(f"{f}:{n}: {line.strip()}")
+    return out
+
+
 def main():
     args = sys.argv[1:]
     check = "--check" in args
@@ -145,6 +160,8 @@ def main():
         before = text
         for pat, stem, new in patterns:
             if stem in text:
+                # GCC compares the bare file name in this line: with a folder the class's copies vanish from the object.
+                text = re.sub(rf'^(#pragma (?:implementation|interface) "){re.escape(stem)}(?=\.h")', rf"\g<1>{new.rsplit('/', 1)[1]}", text, flags=re.M)
                 text = pat.sub(lambda m: ("src/" if m.group(0).startswith("src/") else "") + new, text)
         for old, new, _, _ in rows:
             if f == f"src/{new}.h":
@@ -170,6 +187,9 @@ def main():
             end = text.index("\n", end) + 1
         names.write_text(text[:end] + "\n".join(lines) + "\n" + text[end:], encoding="utf-8")
     print(f"{len(moves)} files moved, {changed} files name the units, {len(lines)} rows for {NAMES}" + (" (nothing written)" if check else ""))
+    bad = pragmas_with_a_path()
+    if bad:
+        sys.exit("a #pragma implementation or interface must name the bare file, GCC ignores it with a folder:\n  " + "\n  ".join(bad))
 
 
 if __name__ == "__main__":

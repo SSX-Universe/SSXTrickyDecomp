@@ -166,7 +166,7 @@ public:
 // Descriptive name: stores the TV display format in the options.
 inline void setDisplayFormat(cGameData* table, int format)
 {
-    table->Options.DisplayFormat = format;
+    table->Options.Settings.DisplayFormat = format;
 }
 // Descriptive name: sets the arrows shown beside the selected item.
 inline void setMenuArrows(cFE3DMenu* menu, cFE3DWidget* left, cFE3DWidget* right)

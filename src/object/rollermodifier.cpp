@@ -119,3 +119,5 @@ INCLUDE_ASM("object/rollermodifier", _GLOBAL_$I$__10cRigidBody);
 INCLUDE_ASM("object/rollermodifier", func_00154540);
 
 INCLUDE_ASM("object/rollermodifier", func_00154548);
+
+INCLUDE_ASM("object/rollermodifier", func_00154578);

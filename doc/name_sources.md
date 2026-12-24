@@ -606,7 +606,6 @@ with the same class and functions), "descriptive" is ours.
 |---|---|---|---|
 | `tu_001000B8` | `src/ai/control/spincontrol` | real | SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl |
 | `tu_00102FB0` | `src/ai/control/cruisecontrol` | real | SSX 3 ai/control/cruisecontrol, after the first of its eight control classes |
-| `tu_00105BC0` | `src/ai/control/sitcontrol` | descriptive | cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol |
 | `tu_00105DC0` | `src/ai/control/gatecontrol` | real | SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl |
 | `tu_00106500` | `src/ai/control/lessonwaitcontrol` | descriptive | cLessonWaitControl |
 | `tu_00108110` | `src/ai/control/wipeoutcontrol` | real | SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl |
@@ -692,6 +691,19 @@ with the same class and functions), "descriptive" is ours.
 | `tu_002E1D80` | `src/snd/mix/supxaf` | descriptive | SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders |
 | `tu_002E3A5C` | `src/snd/mix/sflpf` | descriptive | SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders |
 | `tu_002E4510` | `src/snd/mix/sfrsf` | descriptive | SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show |
+| `tu_00161720` | `src/main/gamedatactor` | descriptive | the constructor and destructor of cGameData, and a comparison; not proven to be in main/gamedata |
+| `tu_00166840` | `src/main/gamedatarecords` | descriptive | cGameData: the record tables, the replay roster and gGameData itself; not proven to be in main/gamedata |
+| `tu_0016B9A0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `tu_0016BCB0` | `src/main/raceprogress` | descriptive | the order of the courses, the medals and how far the player is in the race events; joined |
+| `unk_00106DC0` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00106DC8` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107628` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_00107730` | `src/ai/control/railslidecontrol` | real | SSX 3 has ai/control/railslidecontrol with this class; joined |
+| `tu_001065C8` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106668` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00106A00` | `src/ai/control/finishlinecontrol` | real | SSX 3 has ai/control/finishlinecontrol with this class; joined |
+| `tu_00108310` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
+| `tu_00108378` | `src/ai/motion/airmotion` | real | SSX 3 has ai/motion/airmotion with this class; joined |
 | `tu_00170470` | `src/camera/campath` | descriptive | CamPath |
 | `tu_001714C0` | `src/camera/camregion` | descriptive | CamRegion |
 | `tu_001720C0` | `src/camera/camscene` | descriptive | CamScene |
@@ -736,3 +748,6 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
 | `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
+| `tu_00105BC0` | `src/ai/control/gatecontrol` | real | joined with tu_00105DC0; SSX 3 has both in ai/control/gatecontrol |
+| `tu_00256188` | `src/render/vu0patch` | real | SSX 3 render/vu0patch (cPatchTessellator); the first two functions are util/surfprop, from 0x256188 |
+| `tu_00257DC0` | `src/intersect/intersect` | real | SSX 3 intersect/intersect, the intersection tests; the first two functions are intersect/worldconf, from 0x257DC0 |

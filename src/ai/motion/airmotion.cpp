@@ -1,18 +1,44 @@
 #include "common.h"
-#include "ai/boarderhandler.h"
-#include "ai/ai.h"
 #ifdef SKIP_ASM
+#include "ai/boarderhandler.h"
 #include "sound/bxaudio.h"
+#include "bx/appman.h"
+#include "main/game.h"
 #include "object/objunknown346488.h"
 #include "intersect/worldboarder.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"
+#endif
 
+INCLUDE_ASM("ai/motion/airmotion", gainFocus__10cAirMotioni);
+#ifdef SKIP_ASM
+void cAirMotion::gainFocus(int previous)
+{
+    AirPredictor.func_00123B10();
+    cBoarder* rider = this;
+    rider->Unknown1E4 = 0x1A;
+    rider->Unknown1E8 = 0;
+    rider->Unknown1EC = 0;
+    gpBXAudio->Lift(rider, rider->ControlState == CS_NaturalAir);
+}
+#endif
+
+INCLUDE_ASM("ai/motion/airmotion", loseFocus__10cAirMotioni);
+#ifdef SKIP_ASM
+void cAirMotion::loseFocus(int next)
+{
+    cBoarder* rider = this;
+    rider->Unknown13C = 0;
+    rider->Unknown138 = 0.0f;
+}
+#endif
+
+#ifdef SKIP_ASM
 void func_00233448(cBXAudio* audio, cBoarder* rider);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00108378", resolve__10cAirMotion);
+INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
 #ifdef SKIP_ASM
 // Moves the rider one frame through the air, and lets him land, knock against something or fall.
 void cAirMotion::resolve()
@@ -168,16 +194,12 @@ void cAirMotion::resolve()
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_00108378", D_003625B8);
-
-INCLUDE_RODATA("_Unknown/tu_00108378", D_003625C8);
-
 #ifdef SKIP_ASM
 // As in ai/boarderrender.cpp: with the product written in place, playLandAnim keeps -1 in a saved register (96.1%).
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00108378", playLandAnim__10cAirMotionfff);
+INCLUDE_ASM("ai/motion/airmotion", playLandAnim__10cAirMotionfff);
 #ifdef SKIP_ASM
 // Starts the landing: picks the animation by how far the rider is turned and leans, and how fast he falls.
 void cAirMotion::playLandAnim(float turn, float lean, float fall)
@@ -243,7 +265,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00108378", writeToReplayFrame__10cAirMotionP14cBxReplayFrame);
+INCLUDE_ASM("ai/motion/airmotion", writeToReplayFrame__10cAirMotionP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cAirMotion::writeToReplayFrame(cBxReplayFrame* frame)
 {
@@ -254,7 +276,7 @@ void cAirMotion::writeToReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00108378", readFromReplayFrame__10cAirMotionP14cBxReplayFrame);
+INCLUDE_ASM("ai/motion/airmotion", readFromReplayFrame__10cAirMotionP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cAirMotion::readFromReplayFrame(cBxReplayFrame* frame)
 {
@@ -262,10 +284,10 @@ void cAirMotion::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00108378", _GLOBAL_$I$resolve__10cAirMotion);
+INCLUDE_ASM("ai/motion/airmotion", _GLOBAL_$I$gainFocus__10cAirMotioni);
 
-INCLUDE_ASM("_Unknown/tu_00108378", func_00109728);
+INCLUDE_ASM("ai/motion/airmotion", func_00109728);
 
-INCLUDE_ASM("_Unknown/tu_00108378", func_001097F8);
+INCLUDE_ASM("ai/motion/airmotion", func_001097F8);
 
-INCLUDE_ASM("_Unknown/tu_00108378", func_00109828);
+INCLUDE_ASM("ai/motion/airmotion", func_00109828);
