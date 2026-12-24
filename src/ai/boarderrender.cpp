@@ -38,7 +38,7 @@ static const float kStripMaxSpeed = 608.3426f;
 // Descriptive name: the velocity of thrown snow, from the rider's along the snow and the snow's normal.
 static inline t4Vector throwVelocity(const t4Vector& flat, const t4Vector& normal)
 {
-    static const float kMaxSpeed = 833.33333f;
+    static const float kMaxSpeed = 833.33333f; // 30 km/h
     float speed = ~flat * 0.7f;
     if (speed > kMaxSpeed) {
         return (kMaxSpeed / speed) * flat + (kMaxSpeed * 0.07f) * normal;
@@ -481,7 +481,7 @@ void cSnowBursts::update(cBoarder* boarder)
     Strips.update(boarder);
     float speed = ~boarder->Velocity; // the rider's speed; named: the match needs it
     if (boarder->HitType != kHITTYPE_ANIMATED && fabsf(boarder->Brake.X) > 0.7f &&
-        boarder->MotionState == MS_Ground && speed > 277.77777f) {
+        boarder->MotionState == MS_Ground && speed > kph2cps(10)) {
         Strength = minFloat(Strength + 0.05f, 1.0f);
     }
     if (Strength > 0.0f) {
@@ -731,6 +731,7 @@ void cPowderPuffs::update(cBoarder* boarder)
         particle.Texture = BXrand() & 3;
         particle.MaxAlpha = 0.1699688f;
         particle.FadeInTime = 0.0f;
+        // The two numbers are 35 km/h.
         particle.Life = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
         particle.MinSize = frand(0.8f, 1.2f) * 18.493296f;
         particle.EndSize = frand(0.8f, 1.2f) * 113.950874f;
@@ -1114,7 +1115,7 @@ void cBoardEmitters::update(cBoarder* boarder)
             AirRate *= 0.94666666f;
         }
         IsInAir = 1;
-        float share = speed / 277.77777f;
+        float share = speed / kph2cps(10);
         rate = AirRate * (share > 1.0f ? 1.0f : share);
         throwing = boarder->Velocity;
         texture = FXTEX_SWP2;
@@ -1211,8 +1212,8 @@ void cBoardEmitters::update(cBoarder* boarder)
                 NumEmitters--;
             }
             int index = (OldestEmitter + NumEmitters++) % kMaxEmitters;
-            float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
-            float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
+            float spread = widening * (speed < kph2cps(60) ? speed : kph2cps(60));
+            float upSpread = spread * 0.35f < kph2cps(40) ? spread * 0.35f : kph2cps(40);
             Emitters[index].Emitter.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
             Emitters[index].Emitter.randomize();
             Emitters[index].Emitter.setSize(0.75f, 1.25f);
@@ -1594,7 +1595,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
     }
     float speed = ~boarder->Velocity;
     if (distance > 110.141884f || ramp == 0.0f ||
-        (speed > 138.88889f && (EA::Math::fAbs(width - LastWidth) > 10.0799465f || move * LastDirection < 0.99604887f))) {
+        (speed > kph2cps(5) && (EA::Math::fAbs(width - LastWidth) > 10.0799465f || move * LastDirection < 0.99604887f))) {
         t4Vector offset = half(width, side);
         t4Vector centre = above(boarder);
         LastPosition = boarder->SurfacePos;
