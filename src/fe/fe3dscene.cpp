@@ -44,6 +44,7 @@
 #include "video/videostreamman.h"
 #include "render/2drender.h"
 #include "object/lensfx.h"
+#include "util/loadstep.h"
 
 
 void clearLightMats(tLightMats* mats);
@@ -51,8 +52,6 @@ void clearLightMats(tLightMats* mats);
 void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void loadCourse(cCourseData* object, int course);
-// Descriptive name: The pools of memory blocks the front end uses.
-extern const tBlockPoolDesc kFrontEndBlockPools[4];
 void freeCourse(cCourseData* object, int flag);
 #endif
 
@@ -827,6 +826,7 @@ INCLUDE_ASM("fe/fe3dscene", gainFocus__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::gainFocus()
 {
+    markLoadStep("gainFocus Marker"); // its place isn't shown, only that it comes before the names of the videos
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tGameOptions* options = gGameData.getOptions();
     if (options != 0) {
@@ -869,22 +869,32 @@ void cFE3D::gainFocus()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
+// Descriptive name: The pools of memory blocks the front end uses.
+extern const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
+
+// The names of the steps are in retail's strings, in this order and behind the strings of the step each one names. For a step
+// without strings of its own only the order of the names is known.
 void cFE3D::Init()
 {
     int flags = mb_default;
     mb_default = 0x10;
     cAppMan::TheAppMan->FE3D = this;
     static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
+    markLoadStep("gBlockMan");
     gBucketMan.init(14);
+    markLoadStep("gBucketMan");
     for (int i = 0; i < 2; i++) {
         Inputs[i] = new ("fe3dinput", 0) tFE3DUnknown74(i);
         func_0026CF28(Inputs[i], 0);
     }
+    markLoadStep("cFE3DInput[]");
     gAnimBankMan.loadMode(0, 1, 0, 0);
+    markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
     cAppMan::TheAppMan->loadEffects();
     createLensFX(1, 0);
+    markLoadStep("cLensFXObjNode");
     VideoStreams = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     VideoStreams->CreateVideoStream(128, 128);
     VideoStreams->CreateVideoStream(128, 128);
@@ -894,6 +904,7 @@ void cFE3D::Init()
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->loadFont("data/fonts/menu.sfn", 0);
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleX = 1.8f;
     reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleY = 1.4f;
+    markLoadStep("FE Fonts");
     cAppMan::TheAppMan->LoadStep = 4;
     Unknown1C = new ("f3trkbig", 0x10) cUnknown23BB70;
     Unknown1C->open("data/models/ssxfe.big", 0x10);
@@ -901,12 +912,17 @@ void cFE3D::Init()
     Unknown1C->close();
     delete Unknown1C;
     Unknown1C = 0;
+    markLoadStep("InitMapExit");
     restartScript("FEStartScript");
+    markLoadStep("FE World");
     cAppMan::TheAppMan->LoadStep = 5;
     new ("FogMan", 0) cFogObjMan(4);
     cAppMan::TheAppMan->Pictures->func_001F1580();
+    markLoadStep("Init FE Shapes");
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
+    markLoadStep("Load FE ShapeFile");
     cAppMan::TheAppMan->Pictures->createSpareTextures();
+    markLoadStep("Trick Book");
     Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
     Unknown10 = new ("f3bigbrd", 0) cMemoryBigFile;
     Unknown14 = new ("f3bigtex", 0) cAsyncBigFile;
@@ -916,6 +932,7 @@ void cFE3D::Init()
     Unknown14->func_0023BE90("data/char/texps2.big", 0);
     Unknown10->func_0023BE90("data/char/brdps2.big", 0);
     Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
+    markLoadStep("Char Big Files");
     cAppMan::TheAppMan->LoadStep = 6;
     for (int i = 0; i < gGameData.countPlayers(); i++) {
         char* slot = gGameData.getSlotIdPointer(i);
@@ -932,9 +949,11 @@ void cFE3D::Init()
         Characters[i] = new ("f3char", 0) cFE3DCharacter(cAppMan::TheAppMan->getFE3D()->getCharacterAt(i));
         Characters[i]->takeLooks(0);
     }
+    markLoadStep("cFE3DCharacter");
     cAppMan::TheAppMan->LoadStep = 7;
     Camera = new ("f3caman", 0) cFE3DCameraCombined;
     Scene.addToEnd(Camera);
+    markLoadStep("FE Cameras");
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
     characters->Unknown74 = bxStringHash("char grp");
     characters->setActive(1);
@@ -963,6 +982,7 @@ void cFE3D::Init()
         Characters[i]->Unknown0B8 = i;
         group->addToEnd(Characters[i]);
     }
+    markLoadStep("FE Group");
     cAppMan::TheAppMan->LoadStep = 8;
     for (char i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
@@ -999,11 +1019,13 @@ void cFE3D::Init()
         signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }
+    markLoadStep("FE FX/Geometry");
     if (Sound == 0) {
         gFrontEndSoundSet ^= 1;
         Sound = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(gFrontEndSoundSet));
         Sound->startMenuMusic();
     }
+    markLoadStep("FE Audio");
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.Unknown3260) {
     case tUnknown3260_10:
@@ -1017,11 +1039,10 @@ void cFE3D::Init()
         break;
     }
     gpStartState->onCreateScreen();
+    markLoadStep("FE Entry State");
     mb_default = flags;
     cAppMan::TheAppMan->LoadStep = 10;
 }
-
-const tBlockPoolDesc kFrontEndBlockPools[4] = { { 10, 0x80 }, { 10, 0x200 }, { 200, 0x400 }, { 32, 0x800 } };
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
@@ -1166,7 +1187,8 @@ void cFE3D::startRace()
         gGameData.Roster.Course = kVenueTrickTutorial;
         break;
     case kGameModePracticeTimedRace:
-        gGameData.Roster.TimeToBeat = gGameData.getRecords(2, gGameData.getRoster()->Course)->Entries[0].Value;
+        gGameData.Roster.TimeToBeat =
+            gGameData.getRecords(kRecordList_TimedRace, gGameData.getRoster()->Course)->Entries[0].Value;
         gGameData.Roster.Count = NumPlayers;
         break;
     default:

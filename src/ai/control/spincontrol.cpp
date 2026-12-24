@@ -344,7 +344,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 return;
             }
             if (!Unknown5C) {
-                if (Unknown1F0.X == 0.0f && BoardKind != 2) {
+                if (Unknown1F0.X == 0.0f && BoardKind != kBoard_Alpine) {
                     t4Vector ahead = AirPredictor.GuessLandVelocity;
                     t4Vector up = AirPredictor.GuessLandNormal;
                     t4Vector forward = RiderMatrix.getYAxis();

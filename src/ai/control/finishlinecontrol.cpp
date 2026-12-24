@@ -101,7 +101,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             playGoodReaction();
             playBadReaction();
             RiderAnim.FrameRateFactor = 1.0f;
-            setMotionState(4);
+            setMotionState(MS_Static);
             cFinishLineControlState::Unknown08 = 3;
         }
         break;
@@ -156,7 +156,7 @@ void cResetWaitControl::loseFocus(int next)
     rider->Unknown448 = 1.0f;
     rider->FadeAlpha = 0.0f;
     if (rider->ViewIndex >= 0) {
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0xC, rider->ViewIndex);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayBlackFade, rider->ViewIndex);
     }
 }
 #endif
@@ -179,7 +179,7 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     Unknown448 = bracket(0.0f, level, 1.0f);
     if (cResetWaitControlState::Unknown08 > 0.2f) {
         if (ViewIndex >= 0) {
-            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(0xC, ViewIndex);
+            cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayBlackFade, ViewIndex);
         }
         float alpha = 1.0f - (0.5f - cResetWaitControlState::Unknown08) / 0.3f;
         FadeAlpha = bracket(0.0f, alpha, 1.0f);

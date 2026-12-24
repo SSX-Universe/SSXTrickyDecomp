@@ -210,7 +210,7 @@ void startReplayCamera(int on, int player)
     gReplayCameraRider = 0;
     if (on) {
         cAI* ai = cAppMan::TheAppMan->Game->AI;
-        if (player >= ai->getNumPlayers() + ai->Unknown84) {
+        if (player >= ai->NumberOfPlayersAllocated + ai->Unknown84) {
             player = 0;
         }
         setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Players[player]->AIIndex, 0);
@@ -360,7 +360,7 @@ void moveReplayCamera(int command, float scale)
         break;
     case 4:
         rider++;
-        if (rider >= cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
+        if (rider >= cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
             rider = 0;
         }
         gReplayCamera.restartView();
@@ -369,7 +369,7 @@ void moveReplayCamera(int command, float scale)
     case 5:
         rider--;
         if (rider < 0) {
-            rider = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated - 1;
+            rider = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1;
         }
         gReplayCamera.restartView();
         gPlayerCameras[0]->restartView();

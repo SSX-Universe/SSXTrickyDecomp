@@ -96,7 +96,7 @@ void cFogObjMan::createVolumes()
     }
     NumVolumes = gCourseData.Resolver.RefMan.Header->NumParticleModels;
     for (int i = 0; i < NumVolumes; i++) {
-        tPS2ParticleModel* data = getParticleModel(&gCourseData, i);
+        tPS2ParticleModel* data = getParticleModel(&gCourseData.Resolver.RefMan, i);
         data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
         data->Volume->unknownSlot1(data);
     }

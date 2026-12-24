@@ -22,6 +22,7 @@
 #include "main/game.h"
 #include "object/objunknown346488.h"
 #include "render/bxshadow.h"
+#include "main/memcard.h"
 
 #endif
 
@@ -581,7 +582,7 @@ void cAIUnknown3E0Part0::update(cBoarder* boarder)
     }
     int surface = boarder->SurfaceType;
     t4Vector position = getRow(boarder->BoardMatrix, 3);
-    bool isPowder = surface == 3 || surface == 4;
+    bool isPowder = surface == eST_Snow_Powder || surface == eST_Snow_DeepPowder;
     if (!isPowder && !(EA::Math::fAbs(boarder->Lean.X) > 0.2f)) {
         return;
     }
@@ -704,7 +705,7 @@ void cAIUnknown3E0PartB600::update(cBoarder* boarder)
     Unknown0020 = Unknown0010 % boarder->GroundNormal;
     Unknown0030 = boarder->GroundNormal;
     if (boarder->HitType == tUnknown2E0_2 || boarder->MotionState != MS_Ground ||
-        (boarder->SurfaceType != 3 && boarder->SurfaceType != 4)) {
+        (boarder->SurfaceType != eST_Snow_Powder && boarder->SurfaceType != eST_Snow_DeepPowder)) {
         return;
     }
     float speed = ~boarder->Velocity;
@@ -1059,7 +1060,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
     float rate = 0.0f; // particles a second
 
     if (boarder->MotionState == MS_Ground && boarder->HitType != tUnknown2E0_2) {
-        if (boarder->SurfaceType == 9 || boarder->SurfaceType == 13 || boarder->SurfaceType == 18 ||
+        if (boarder->SurfaceType == 9 || boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 ||
             boarder->SurfaceType == 19) {
             throwing = boarder->Velocity;
             texture = 13;
@@ -1115,7 +1116,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
         texture = 13;
     } else if (boarder->MotionState == MS_Railslide) {
         Unknown0008 = 0;
-        if (boarder->SurfaceType == 13 || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
+        if (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
             rate = 0.0f;
         } else {
             rate = 30.0f;
@@ -1179,7 +1180,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
 
     int onRail = boarder->MotionState == MS_Railslide; // whether the sparks come off a rail
     if ((boarder->MotionState == MS_Ground || onRail) &&
-        (boarder->SurfaceType == 13 || boarder->SurfaceType == 18 || boarder->SurfaceType == 19 ||
+        (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19 ||
          boarder->SurfaceType == 9)) {
         t4Vector position = boarder->SurfacePos + 0.02f * boarder->Velocity;
         if (onRail) {
@@ -1476,20 +1477,20 @@ void cBoardTrailRing::update(cBoarder* boarder)
     float textureScale = 0.0f;
     bool isMade;
     switch (boarder->SurfaceType) {
-    case 1:
-    case 2:
+    case eST_Snow_Packed:
+    case eST_Snow_Loose:
     case 8:
     case 15:
     case 16:
         textureScale = 0.02855919f;
         isMade = true;
         break;
-    case 5:
+    case eST_Ice_Surface:
         textureScale = 0.19974777f;
         isMade = true;
         break;
-    case 3:
-    case 4:
+    case eST_Snow_Powder:
+    case eST_Snow_DeepPowder:
         textureScale = 0.016661247f;
         isMade = true;
         break;
@@ -1499,9 +1500,9 @@ void cBoardTrailRing::update(cBoarder* boarder)
     case 9:
     case 10:
     case 11:
-    case 12:
-    case 13:
-    case 14:
+    case eST_Wood_Surface:
+    case eST_Metal_Surface:
+    case eST_Glass_Surface:
     case 17:
     case 18:
     case 19:
@@ -1509,7 +1510,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
         isMade = false;
         break;
     }
-    if (boarder->MotionState != 2 && boarder->MotionState != 5 && boarder->MotionState != 6) {
+    if (boarder->MotionState != MS_Ground && boarder->MotionState != MS_Wipeout && boarder->MotionState != MS_WipeoutRecover) {
         isMade = false;
     }
     if (boarder->HitType == 2 || boarder->HitType == 3) {
@@ -1544,7 +1545,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector leftFront;
     t4Vector leftBack;
     t4Vector rightBack;
-    if (boarder->MotionState == 2) {
+    if (boarder->MotionState == MS_Ground) {
         rightFront = boarder->Unknown5760.Rows[0];
         leftFront = boarder->Unknown5760.Rows[1];
         leftBack = boarder->Unknown5760.Rows[2];
@@ -2563,7 +2564,7 @@ void cBoarderHandler::renderEffects()
             graphics->LockFrameToTexture(Unknown008->GetShadowLockTID());
             graphics->ShadowClearLockTexture(Unknown008->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
-            if (MotionState == 2) {
+            if (MotionState == MS_Ground) {
                 height = SnowOffset >= 0.0f ? 0.0f : SnowOffset < -5.0f ? -5.0f : SnowOffset;
             }
             float shade = 0.3f - height / -5.0f * 0.3f;

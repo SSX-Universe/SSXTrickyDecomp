@@ -1,11 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "object/objunknown346488.h"
+#include "gamevecdelete.h"
 #include "bx/appman.h"
-#include "fe/fe3dscene.h"
-#include "camera/camera.h"
-#include "ai/boarder.h"
-#include "sound/bankmanager.h"
 #include "sound/streamsys.h"
 #endif
 #include "filesys.h"
@@ -640,40 +636,5 @@ INCLUDE_RODATA("sound/streamsys", _vt$10cStreamSys);
 INCLUDE_ASM("sound/streamsys", __tf10cStreamSys);
 
 INCLUDE_ASM("sound/streamsys", func_0022A348__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0022A348(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("sound/streamsys", func_0022A388__FPv);
-#ifdef SKIP_ASM
-// The same again.
-void func_0022A388(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
-
-INCLUDE_RODATA("sound/streamsys", D_003A0824);
-

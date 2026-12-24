@@ -2020,7 +2020,7 @@ INCLUDE_ASM("ai/boarderanim", expireSwitch__12cBoarderAnimP16cBoarderSequence);
 int cBoarderAnim::expireSwitch(cBoarderSequence* sequence)
 {
     Layers[kSEQR_Body].expire(sequence);
-    if (Rider->BoardKind == 2) {
+    if (Rider->BoardKind == kBoard_Alpine) {
         return play(kAID_R_FAKIECRUISE, 0, PLAY_FROM_START);
     }
     return play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);

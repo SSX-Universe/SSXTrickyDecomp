@@ -345,7 +345,7 @@ void cReplayControlOverlay::updateOverlay()
                 cAppMan::TheAppMan->Game->Replay->updateCameraCut(
                     cAppMan::TheAppMan->Game->Replay->PlaybackTick);
             } else if (pressed & 0xC) {
-                if (cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated >= 2) {
+                if (cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated >= 2) {
                     playMoveSound();
                     cAppMan::TheAppMan->Game->Replay->applyCamera();
                     if (pressed & 4) {
@@ -488,7 +488,7 @@ void cReplayControlOverlay::updateOverlay()
 // 93.1%; with these they match.
 inline int numPlayers()
 {
-    return cAppMan::TheAppMan->Game->AI->getNumPlayers();
+    return cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated;
 }
 
 inline void findPadPlayer(cReplayControlOverlay* overlay)

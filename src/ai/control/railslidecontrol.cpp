@@ -23,7 +23,7 @@ void cRailSlideControl::gainFocus(int previous)
     Unknown10 = 0;
     Unknown1F0.RateSlide(0.0f, 3.3333333f);
     RiderAnim.blendOutAll();
-    if (BoardKind == 2 && Entry->IsGoofy) {
+    if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
         if (RailslideMode == 2) {
             RailslideMode = kRSM_Riding;
         } else if (RailslideMode == 1) {
@@ -31,7 +31,7 @@ void cRailSlideControl::gainFocus(int previous)
         }
     }
     if (RailslideMode == 4) {
-        if (BoardKind == 2 && Entry->IsGoofy) {
+        if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
                 RiderAnim.changeHeadingOffset(3.1415927f);
@@ -40,7 +40,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(1.5707964f);
             RiderAnim.setHeadingOffset(-1.5707964f);
         } else {
-            if (BoardKind == 2) {
+            if (BoardKind == kBoard_Alpine) {
                 if (IsRidingFakie) {
                     changeFakie();
                     RiderAnim.changeHeadingOffset(3.1415927f);
@@ -54,7 +54,7 @@ void cRailSlideControl::gainFocus(int previous)
         }
         RiderAnim.play(kAID_RS_BSANTIC, 0, PLAY_FROM_START);
     } else if (RailslideMode == 3) {
-        if (BoardKind == 2 && Entry->IsGoofy) {
+        if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
                 RiderAnim.changeHeadingOffset(3.1415927f);
@@ -63,7 +63,7 @@ void cRailSlideControl::gainFocus(int previous)
             RiderAnim.changeHeadingOffset(-1.5707964f);
             RiderAnim.setHeadingOffset(1.5707964f);
         } else {
-            if (BoardKind == 2) {
+            if (BoardKind == kBoard_Alpine) {
                 if (IsRidingFakie) {
                     changeFakie();
                     RiderAnim.changeHeadingOffset(3.1415927f);
@@ -77,7 +77,7 @@ void cRailSlideControl::gainFocus(int previous)
         }
         RiderAnim.play(kAID_RS_FSANTIC, 0, PLAY_FROM_START);
     } else if (RailslideMode == 2) {
-        if (BoardKind == 2) {
+        if (BoardKind == kBoard_Alpine) {
             if (Entry->IsGoofy) {
                 if (IsRidingFakie) {
                     changeFakie();
@@ -98,7 +98,7 @@ void cRailSlideControl::gainFocus(int previous)
         }
         RiderAnim.play(kAID_RS_FAKIE, 0, PLAY_FROM_START);
     } else {
-        if (BoardKind == 2 && Entry->IsGoofy) {
+        if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
             if (!IsRidingFakie) {
                 changeFakie();
                 RiderAnim.changeHeadingOffset(3.1415927f);
@@ -173,7 +173,7 @@ void cRailSlideControl::updateTurn()
         RiderAnim.play(kAID_RS_CYCLEBASE, 0, PLAY_FROM_START);
         break;
     case 4:
-        if (BoardKind == 2) {
+        if (BoardKind == kBoard_Alpine) {
             if (Entry->IsGoofy) {
                 IsRidingFakie = 0;
             } else {
@@ -204,7 +204,7 @@ INCLUDE_ASM("ai/control/railslidecontrol", turnOnRail__17cRailSlideControli);
 #ifdef SKIP_ASM
 void cRailSlideControl::turnOnRail(int arg)
 {
-    if (BoardKind == 2 && Entry->IsGoofy) {
+    if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
         arg ^= 1;
     }
     if (arg) {
@@ -214,7 +214,7 @@ void cRailSlideControl::turnOnRail(int arg)
         func_00106DC0(this);
         switch (RailslideMode) {
         case 1:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(1.5707964f);
             } else {
                 RiderAnim.setHeadingOffset(-1.5707964f);
@@ -223,7 +223,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 2:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 IsRidingFakie = 1;
                 RiderAnim.setHeadingOffset(-1.5707964f);
             } else {
@@ -236,7 +236,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 3:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(0.0f);
             } else {
                 RiderAnim.setHeadingOffset(3.1415927f);
@@ -245,7 +245,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 4;
             break;
         case 4:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(3.1415927f);
             } else {
                 RiderAnim.setHeadingOffset(0.0f);
@@ -261,7 +261,7 @@ void cRailSlideControl::turnOnRail(int arg)
         func_00106DC0(this);
         switch (RailslideMode) {
         case 1:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(-1.5707964f);
             } else {
                 RiderAnim.setHeadingOffset(1.5707964f);
@@ -270,7 +270,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 1;
             break;
         case 2:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 IsRidingFakie = 1;
                 RiderAnim.setHeadingOffset(1.5707964f);
             } else {
@@ -283,7 +283,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 2;
             break;
         case 3:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(3.1415927f);
             } else {
                 RiderAnim.setHeadingOffset(0.0f);
@@ -292,7 +292,7 @@ void cRailSlideControl::turnOnRail(int arg)
             cRailSlideControlState::Unknown08 = 3;
             break;
         case 4:
-            if (BoardKind == 2 && Entry->IsGoofy) {
+            if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
                 RiderAnim.setHeadingOffset(0.0f);
             } else {
                 RiderAnim.setHeadingOffset(3.1415927f);

@@ -643,7 +643,7 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // Slot 10 gives the instance a controller node drives.
             int id = reinterpret_cast<tInstanceRecord*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
-                - gCourseData.Resolver.RefMan.getInstances();
+                - gCourseData.Resolver.getInstances();
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
     }
@@ -684,8 +684,8 @@ void cReplay::stepFrame(int arg)
             }
         }
         restoreFrame(PlaybackFrame);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(7, -1);
-        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(4, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPopFinish, -1);
+        cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayCountdown, -1);
         cAppMan::TheAppMan->Game->AI->resetAllEffects();
         if (AutoReplay && Playlist) {
             int index = Unknown38EC.getCurrent()->Player;
@@ -2017,7 +2017,7 @@ void writeReplayInstance(cBxReplayFrame* unused, tInstanceRecord* item, cBxRepla
 {
     int id = -1;
     if (item) {
-        id = item - gCourseData.Resolver.RefMan.getInstances();
+        id = item - gCourseData.Resolver.getInstances();
     }
     data->write(reinterpret_cast<const char*>(&id), 4);
 }
@@ -2029,7 +2029,7 @@ void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, tInstanceReco
 {
     tReplayRefRecord record;
     if (item) {
-        record.Id = item - gCourseData.Resolver.RefMan.getInstances();
+        record.Id = item - gCourseData.Resolver.getInstances();
         record.Valid = item->m_pActiveNode == node;
         record.Flags = item->m_iFlags;
     } else {

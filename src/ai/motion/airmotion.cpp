@@ -42,7 +42,7 @@ void cAirMotion::resolve()
 {
     predictFlight(TimeWarp * (1.0f / 60.0f), Position, Velocity, 0);
     AirPredictor.updateTimes();
-    if (AirPredictor.GuessLandSurface != -1) {
+    if (AirPredictor.GuessLandSurface != eST_Undefined) {
         if (SurfaceType != AirPredictor.GuessLandSurface) {
             SurfaceType = AirPredictor.GuessLandSurface;
             Unknown29C = 0x80000001;
@@ -204,7 +204,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
     bool backwards = 1.5707964f < EA::Math::fAbs(turn);
     bool leaning = lean < -0.7853982f;
     bool hard = fall < -2777.1052f;
-    setMotionState(2);
+    setMotionState(MS_Ground);
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
         cBoarder* rider = this;
         rider->Crouch.set(1.0f);
@@ -213,7 +213,7 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
         rider->AnimLean.clear();
         rider->RiderAnim.play(kAID_RL_BASECYCLEFAST, 0, PLAY_FROM_START);
         setControlState(CS_LandNormal);
-    } else if (BoardKind == 2) {
+    } else if (BoardKind == kBoard_Alpine) {
         if (backwards) {
             IsRidingFakie = !IsRidingFakie;
             float direction = IsRidingFakie ? 3.1415927f : 0.0f;

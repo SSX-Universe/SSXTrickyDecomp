@@ -4,14 +4,11 @@
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 
-// The inline accessors of cCourseRefMan have out-of-line copies in main/courseresolve_common.
-#pragma interface
-
 // The tables of a loaded course. Every cross reference in the file is an index or an offset until
 // cCourseResolve_Common has turned it into a pointer.
 
-struct tInstanceRecord; // object/counternode.h
-struct tLightRecord;    // render/lightman.h
+struct tInstanceRecord; // object/instancerecord.h
+struct tLightRecord;    // render/lightrecord.h
 struct tMaterialRecord; // object/materialrecord.h
 struct tPatchRecord;    // intersect/patchrecord.h
 struct tPS2Camera;      // from here on main/courseresolve_ps2.h
@@ -309,82 +306,6 @@ public:
     // Descriptive name: Looks a hash up in the patches, instances, lights, splines and cameras, and returns the object
     // and its kind.
     int findObjectByHash(unsigned int key, int* type);
-
-    // Descriptive name: Stores the course file's header.
-    void setHeader(tResolveFile* header) { Header = header; }
-    // Descriptive name: Stores the table of patch groups.
-    void setTable(tPS2TGroupData* table) { Table = table; }
-    // Descriptive name: Returns the texture flip with the index.
-    void* getTextureFlip(int index) { return TextureFlips[index]; }
-    // Descriptive name: Returns the table of pointers to the texture flips.
-    void** getTextureFlips() { return TextureFlips; }
-    // Descriptive name: Stores the table of pointers to the texture flips.
-    void setTextureFlips(void** ptrs) { TextureFlips = ptrs; }
-    // Descriptive name: Returns the material block with the index.
-    void* getMaterialBlock(int index) { return MaterialBlocks[index]; }
-    // Descriptive name: Returns the table of pointers to the material blocks.
-    void** getMaterialBlocks() { return MaterialBlocks; }
-    // Descriptive name: Stores the table of pointers to the material blocks.
-    void setMaterialBlocks(void** ptrs) { MaterialBlocks = ptrs; }
-    // Descriptive name: Returns the header's number of cameras.
-    int getNumCameras() { return Header->NumCameras; }
-    // Descriptive name: Returns where the header's cameras start.
-    int getCameraData() { return Header->CamerasOffset; }
-    // Descriptive name: Returns the header's number of spline segments.
-    int getNumSplineSegments() { return Header->NumSplineSegments; }
-    // Descriptive name: Returns the header's spline segments.
-    cSplineSegment* getSplineSegments() { return Header->SplineSegments; }
-    // Descriptive name: Returns the header's number of splines.
-    int getNumSplines() { return Header->NumSplines; }
-    // Descriptive name: Returns the header's splines.
-    tSplineRecord* getSplines() { return Header->Splines; }
-    // Descriptive name: Returns the header's number of material blocks.
-    int getNumMaterialBlocks() { return Header->NumMaterialBlocks; }
-    // Descriptive name: Returns where the header's texture flips start.
-    int* getTextureFlipData() { return Header->TextureFlips; }
-    // Descriptive name: Returns where the header's material blocks start.
-    int* getMaterialBlockData() { return Header->MaterialBlocks; }
-    // Descriptive name: Returns the header's number of materials.
-    int getNumMaterials() { return Header->NumMaterials; }
-    // Descriptive name: Returns the header's materials.
-    tMaterialRecord* getMaterials() { return Header->Materials; }
-    // Descriptive name: Returns the header's number of lights.
-    int getNumLights() { return Header->NumLights; }
-    int func_00255458() { return Header->NumLights; }
-    // Descriptive name: Returns the header's lights.
-    tLightRecord* getLights() { return Header->Lights; }
-    // Descriptive name: Returns the header's number of particle instances.
-    int getNumParticleInstances() { return Header->NumParticleInstances; }
-    // Descriptive name: Returns the header's particle instances.
-    tParticleInstanceRecord* getParticleInstances() { return Header->ParticleInstances; }
-    // Descriptive name: Returns the header's number of particle models.
-    int getNumParticleModels() { return Header->NumParticleModels; }
-    // Descriptive name: Returns where the header's particle models start.
-    int getParticleModelData() { return Header->ParticleModelsOffset; }
-    // Descriptive name: Returns the header's number of instances.
-    int getNumInstances() { return Header->NumInstances; }
-    // Descriptive name: Returns the header's instances.
-    tInstanceRecord* getInstances() { return Header->Instances; }
-    // Descriptive name: Returns the header's number of models.
-    int getNumModels() { return Header->NumModels; }
-    // Descriptive name: Returns where the header's models start.
-    int getModelData() { return Header->ModelsOffset; }
-    // Descriptive name: Returns the header's number of patches.
-    int getNumPatches() { return Header->NumPatches; }
-    // Descriptive name: Returns the header's patches.
-    tPatchRecord* getPatches() { return Header->Patches; }
-    // Descriptive name: Returns the header's number of player starts.
-    int getNumPlayerStarts() { return Header->NumPlayerStarts; }
-    // Descriptive name: Returns the header's player starts.
-    tPlayerStartRecord* getPlayerStarts() { return Header->PlayerStarts; }
-    // Descriptive name: Returns the table's patch groups.
-    tPS2TGroupRef* getGroups() { return Table->TGroups; }
-    // Descriptive name: Returns the table's entries.
-    tPS2TGroupEntry* getEntries() { return Table->TGroupEntries; }
-    // Descriptive name: Returns the course file's header.
-    tResolveFile* getHeader() { return Header; }
-    // Descriptive name: Returns the table of patch groups.
-    tPS2TGroupData* getTable() { return Table; }
 
     /* 0x00 */ tPS2TGroupData* Table;
     /* 0x04 */ tResolveFile* Header;

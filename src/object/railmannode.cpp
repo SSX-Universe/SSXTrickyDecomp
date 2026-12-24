@@ -1,34 +1,34 @@
 #include "common.h"
-#include "bx/core/hashname.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#endif
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "ai/aimanager.h"
 #include "object/railmannode.h"
+#include "ai/boardercache.h"
+#include "ai/boarderhandler.h"
+#include "object/scriptnode.h"
+#include "sound/bxaudio.h"
 #include "string.h"
-#include <stdio.h>
+#include "stdio.h"
 #include "filesys_internal.h"
 #include "ai/aiworld.h"
-
-#include "bx/appman.h"
 #include "realmem.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
-#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/airefman.h"
-#include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
 #include "render/lightman.h"
 #include "render/graphicsman.h"
-#include "object/scriptnode.h"
 #include "object/animobject.h"
 #include "intersect/intersect.h"
 #include "intersect/worldsphtree.h"
-#include "sound/bxaudio.h"
 #include "main/loadmodules.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
+#include "bx/core/hashname.h"
 #include "main/gamerender.h"
 
 // Descriptive name: How many collision emitters each rider has.
@@ -801,7 +801,7 @@ cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBo
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
     StateMaxSpeed = data->Unknown10 * 100.0f;
     StateDrag = data->Unknown0C;
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         StateUnknown28[i] = cAppMan::TheAppMan->Game->getRider(i)->LapsLeft;
         StateUnknown34[i] = 0;
     }
@@ -837,7 +837,7 @@ INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 void cLapBoostNode::update()
 {
     int touched[6];
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         touched[i] = 0;
     }
     for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->getNext(&Unknown70)) {
@@ -871,11 +871,11 @@ void cLapBoostNode::update()
             }
             gTubeEnds[rider->AIIndex] = type;
         }
-        if (rider->MotionState == 6) {
+        if (rider->MotionState == MS_WipeoutRecover) {
             static_cast<t4Vector&>(rider->Velocity) *= 0.95f;
             continue;
         }
-        if (rider->MotionState == 5) {
+        if (rider->MotionState == MS_Wipeout) {
             rider->Velocity.Vector.X *= 0.95f;
             rider->Velocity.Vector.Y *= 0.95f;
             // The rider's body while he wipes out.
@@ -902,7 +902,7 @@ void cLapBoostNode::update()
             }
         }
     }
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (touched[i] == 0) {
             StateUnknown34[i] = 0;
         }
@@ -1013,7 +1013,7 @@ INCLUDE_ASM("object/railmannode", boostEnd__16cRandomBoostNode);
 void cRandomBoostNode::boostEnd()
 {
     if (Time <= 0) {
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (StateUnknown80[i] == 0) {
                 (StateUnknown20 + i)->Vector.X = 1e10f;
             }
@@ -1094,7 +1094,7 @@ INCLUDE_ASM("object/railmannode", boostEnd__17cTubeEndBoostNode);
 void cTubeEndBoostNode::boostEnd()
 {
     if (Time <= 0) {
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (StateUnknownAC[i] == 0) {
                 (StateUnknown40 + i)->Vector.X = 1e10f;
             }
@@ -1172,7 +1172,7 @@ void cZBoostNode::update()
         }
         pair = pair->getNext(&Unknown70);
     }
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (StateUnknown34[i]) {
             cBoarder* rider = cAppMan::TheAppMan->Game->AI->Boarders[i];
             float height = rider->Position.Vector.Z;
@@ -1180,7 +1180,7 @@ void cZBoostNode::update()
                 if (StateUnknown2C - height < StateUnknown30) {
                     rider->Position.Vector.Z = StateUnknown2C;
                 } else {
-                    if (rider->MotionState == 5) {
+                    if (rider->MotionState == MS_Wipeout) {
                         rider->putAt(t4Vector(rider->Position), t4Vector(rider->Velocity), 0,
                                              rider->Heading, 0.0f);
                     }
@@ -2362,7 +2362,7 @@ void loadCrowdTextures()
             }
         }
     }
-    for (int i = 0; i < gCourseData.Resolver.RefMan.getNumInstances(); i++) {
+    for (int i = 0; i < gCourseData.Resolver.getNumInstances(); i++) {
         tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(i));
         if (inst->m_Model->Unknown10 & 1) {
             tMaterialID* materials = inst->m_MaterialBlock->Materials;
@@ -2438,7 +2438,7 @@ void cCrowdBoxNode::update()
         StateUnknown10 = 7;
         if (cAppMan::TheAppMan->Game->AI->CurrentAIState != 1) {
             StateUnknown10 = 0;
-            for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+            for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
                 cBoarder* rider = cAppMan::TheAppMan->Game->AI->Boarders[i];
                 if (rider->Unknown41C == 1) {
                     if (~(static_cast<t4Vector&>(rider->Position) - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
@@ -2914,7 +2914,7 @@ void cTrickTriggerNode::update()
             if (owner->ObjNodeType == 0x3EF) {
                 cBoarder* rider = static_cast<cBoarderHandler*>(owner);
                 if (rider == Unknown4C) {
-                    if (rider->MotionState == 1) {
+                    if (rider->MotionState == MS_Air) {
                         return;
                     }
                     if (rider->RiderMetrix.Totals.TotalPoints - StateUnknown10 >= StateUnknown0C) {

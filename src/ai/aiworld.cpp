@@ -310,7 +310,7 @@ INCLUDE_ASM("ai/aiworld", _$_8cAIWorld);
 
 INCLUDE_ASM("ai/aiworld", __8cAIWorldi);
 
-INCLUDE_RODATA("ai/aiworld", D_00365770);
+INCLUDE_RODATA("ai/aiworld", D_00365788);
 
 INCLUDE_RODATA("ai/aiworld", D_00365798);
 

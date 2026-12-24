@@ -395,7 +395,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
 {
     int replay = ReplayMode();
     if (replay || viewport == -1) {
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (replay) {
                 cGame* game = cAppMan::TheAppMan->Game;
                 if (game->Replay->isCameraTarget(game->getRider(i))) {
@@ -463,7 +463,7 @@ void cBXAudio::UpdateAudio(int inGame, float seconds)
     case PRECOUNT_UPDATE:
         break;
     case INGAME_UPDATE: {
-        int numRiders = cAppMan::TheAppMan->Game->AI->getNumRiders();
+        int numRiders = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
         if (numRiders >= 2) {
             int level = 99 - (GetFocusRider(-1)->RaceRanking - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
@@ -649,7 +649,7 @@ INCLUDE_ASM("sound/bxaudio", Surface__8cBXAudioP8cBoarder);
 int cBXAudio::Surface(cBoarder* rider)
 {
     int surface;
-    if (rider->MotionState == 3) {
+    if (rider->MotionState == MS_Railslide) {
         surface = RailSurface;
     } else {
         surface = rider->SurfaceType;
@@ -844,7 +844,7 @@ INCLUDE_ASM("sound/bxaudio", BeginAllRiderSound__8cBXAudio);
 void cBXAudio::BeginAllRiderSound()
 {
     StopAllRiderSounds();
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         BeginRiderSound(cAppMan::TheAppMan->Game->getRider(i));
     }
     mWindVolume = 0.0f;
@@ -1100,7 +1100,7 @@ void cBXAudio::InGameInit()
         SetAudioUpdateState(MUSIC_UPDATE);
     }
     SpeechAmountLimit = 10;
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cBoarder* rider = cAppMan::TheAppMan->Game->getRider(i);
         if (rider->Unknown41C == 1) {
             int value = rider->Entry->Rank;
@@ -1925,7 +1925,7 @@ void cBXAudio::UpdateCrowdAnticipation(int viewport)
 {
     CROWD_StopAnticipate(viewport);
     cBoarder* rider = GetFocusRider(viewport);
-    if (rider->MotionState == 1 && rider->AirPredictor.getUnknown44() > 2.0f) {
+    if (rider->MotionState == MS_Air && rider->AirPredictor.getUnknown44() > 2.0f) {
         CROWD_StartAnticipate(viewport);
     }
 }
@@ -2998,7 +2998,7 @@ void cBXAudio::HandleChatter(cBankMonitorInstance* Inst, float Time)
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int vol = 0;
     int pitch = 0x40;
-    if (rider->MotionState == 2) {
+    if (rider->MotionState == MS_Ground) {
         int speed = GetSlipSpeed(rider);
         vol = interpolateSoundCurve(5, speed);
         pitch = interpolateSoundCurve(6, speed);
@@ -3087,7 +3087,7 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
     cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
     int vol = 0;
     int pitch = 0x40;
-    if (rider->MotionState != 1) {
+    if (rider->MotionState != MS_Air) {
         int surface = Surface(rider);
         if (surface != rider->Unknown794) {
             rider->Unknown794 = surface;
@@ -3119,7 +3119,7 @@ extern int gWindFadedMusic; // gWindFadesMusic as it was in the last update
 void cBXAudio::UpdateJumpFade()
 {
     cBoarder* rider = GetFocusRider(-1);
-    float airTime = rider->MotionState == 1 ? rider->AirPredictor.getUnknown44() : 0.0f;
+    float airTime = rider->MotionState == MS_Air ? rider->AirPredictor.getUnknown44() : 0.0f;
     if (!BeatTracking) {
         BeatVolume = 0.0f;
     } else {
