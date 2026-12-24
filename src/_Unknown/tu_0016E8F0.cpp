@@ -258,12 +258,12 @@ int keepInView(t3Vector* position, const t3Vector* target, float distance)
             centre = asVector3(info.Ipos + 20.0f * info.Inorm);
         }
         line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
-        if (func_0025C690(&gCourseData, &line, &info)) {
+        if (hitsSolid(&gCourseData, &line, &info)) {
             t4Vector pastHit = from - info.Ipos; // the match needs the name: 97.9% without
             *position -= asVector3((pastHit * info.Inorm) * info.Inorm);
             from = t4Vector(*position, 1.0f);
             line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
-            if (func_0025C690(&gCourseData, &line, &info)) {
+            if (hitsSolid(&gCourseData, &line, &info)) {
                 *position = asVector3(info.Ipos);
                 from = t4Vector(*position, 1.0f);
             }

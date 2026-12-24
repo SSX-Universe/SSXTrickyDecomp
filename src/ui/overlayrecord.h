@@ -25,7 +25,8 @@ void drawPictureSized(void* record, float x, float y, float width, float height,
 
 // Draws a record at a place, scaled. Retail has a copy in every file that calls it: GCC doesn't inline a function that ends in
 // a call.
-inline void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
+// Descriptive name: draws a picture record at a place, scaled.
+inline void drawPictureScaled(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
     drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);

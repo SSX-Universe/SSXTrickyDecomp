@@ -346,23 +346,23 @@ void SFILTER_clipsetlevel(CLIPSTATE* state, int value);
 void func_002E3A5C(int frames, float* psrc, short* pdst); // floats to 16-bit samples
 void func_002E3B2C(int frames, int* psrc, short* pdst);   // mix buffer to 16-bit samples
 void func_002E3BB0(LPFRC* plpf, int frames, short* pdata);
-int func_002E3C00(void* pstate, int frames, short* psrc, short* pdst, int requester);
-void func_002E3C90(LPFRCSTATE* plps, float ratio);
-void func_002E3CC0(LPFRCSTATE* plps);
-void func_002E3CE8(FIRSTATE* pfir, int frames, short* psrc, short* pdst);
-void func_002E3E08(HPFSTATE* phps);
+int SFILTER_lpfRC(void* pstate, int frames, short* psrc, short* pdst, int requester);
+void SFILTER_modifyLPFRC(LPFRCSTATE* plps, float ratio);
+void SFILTER_createLPFRC(LPFRCSTATE* plps);
+void SNDI_fir8(FIRSTATE* pfir, int frames, short* psrc, short* pdst);
+void SFILTER_createHPFFIR8(HPFSTATE* phps);
 void func_002E3FE0(HPFSTATE* phps, int frequency, int rate);
-void func_002E4238(HPFSTATE* phps, int frequency, int rate);
+void SFILTER_modifyHPFFIR8(HPFSTATE* phps, int frequency, int rate);
 void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain);
-int func_002E4280(void* pstate, int frames, short* psrc, short* pdst, int requester);
+int SFILTER_hpfFIR8(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst);
 void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst);
 void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor);
 int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requester);
 void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method);
 int SFILTER_ft16(void* pstate, int frames, short* psrc, short* pdst, int requester);
-void func_002E4CA0(int rate, SNDFXCONFIG* config);
-void func_002E4EC0(void);
+void MIX_initreverb(int rate, SNDFXCONFIG* config);
+void MIX_restorereverb(void);
 void func_002E4F18(int frames, int* psrc, int* pdst); // adds psrc to pdst
 void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst);
 }

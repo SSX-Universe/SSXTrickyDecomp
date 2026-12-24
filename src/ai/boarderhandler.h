@@ -77,7 +77,8 @@ struct tBoarderRenderRecord {
         Unknown1C4 = 0;
         Unknown1C0 = 0;
     }
-    void func_001F08D0(tBoarderRenderMatrix* newest); // draws it
+    // Descriptive name: draws the trail as two strips.
+    void draw(tBoarderRenderMatrix* newest); // draws it
     bool isDrawable() const { return Unknown1C4 >= 2; } // descriptive name
     tBoarderRenderMatrix* next() { return &Matrices[Unknown1C0]; }
     void add()

@@ -8,7 +8,7 @@
 #include "object/objunknown346488.h"
 #include "ui/overlaycolours.h"
 
-tquat func_00250A48(const tquat& from, const tquat& to, float amount);
+tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010B068", gainFocus__16cRailSlideMotioni);
@@ -156,7 +156,7 @@ void cRailSlideMotion::resolve()
             rotation.prerotateto(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), leanUp);
             t4Vector ahead(0.0f, 1.0f, 0.0f, 0.0f);
             rotation.prerotateto(rotation.xform(ahead), info.Inorm);
-            Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
+            Unknown170 = slerp(Unknown170, rotation, 1.0f / 12.0f);
             updateOrientationImplicit();
         } else {
             // Push the rider off the rail, away from it.

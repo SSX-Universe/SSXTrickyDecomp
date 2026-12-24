@@ -143,11 +143,11 @@ public:
     bool pausesGame() const { return Flags && Unknown14; }
     // Descriptive name: Tells whether the overlay is shown.
     bool isShown() const { return Flags != 0; }
-    // Runs func_0014EED0 on a record of the application's 0x728 member.
+    // Runs drawPictureScaled on a record of the application's 0x728 member.
     // Descriptive name: Draws the overlay picture with this index at a position and scale.
     void drawPicture(int index, float a, float b, int arg, float c, float d)
     {
-        func_0014EED0(getOverlayPicture(index), a, b, arg, c, d);
+        drawPictureScaled(getOverlayPicture(index), a, b, arg, c, d);
     }
     // Descriptive name: Draws the overlay's back layer.
     virtual void renderBack() {}

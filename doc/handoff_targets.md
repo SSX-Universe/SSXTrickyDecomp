@@ -782,10 +782,10 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `_Unknown/tu_0015ADA8` | `initAnimMap()` | 99.2% |
 | `_Unknown/tu_002401A0` | `PackChainCntBlocks(int, int, int, int)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::createControllerPage` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |
 | `replay/replay` | `cReplay::load(char **)` | 99.0% |
@@ -840,7 +840,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `snd/ps2/dtsencoder` | `DTSENC_window8` | 97.6% |
 | `_Unknown/tu_00203E98` | `cAIUnknown4838::loadTextures(void *)` | 97.6% |
 | `_Unknown/tu_001731F8` | `cBxCamera::moveView` | 97.5% |
-| `_Unknown/tu_001F8C98` | `func_001F9D28(void*)` | 97.5% |
+| `_Unknown/tu_001F8C98` | `finishPictureLoad(void*)` | 97.5% |
 | `_Unknown/tu_0017E0F8` | `cGame::Init` | 97.4% |
 | `fe/fe3dstates_character` | `cFE3DStateRiderProfile::onGainFocus(cFE3DState *)` | 97.4% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::SetViewportOrthographic(float, float, float, float, float, float)` | 97.4% |

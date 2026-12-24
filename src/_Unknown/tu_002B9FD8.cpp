@@ -25,7 +25,8 @@ public:
 
     // Descriptive name: Throws away what a stream still holds.
     void drainStream(int stream);
-    void func_002BA290(tMpeg* mpeg, unsigned char* picture);
+    // Descriptive name: draws a decoded picture in columns of 16 pixels.
+    void drawPicture(tMpeg* mpeg, unsigned char* picture);
     // Descriptive name: Gives the decoder the next chunk of the stream.
     int supplyData(tMpeg* mpeg, void* data);
     // Descriptive name: Destroys the streams and the decoder and frees the buffers.
@@ -128,11 +129,11 @@ void cPS2VideoPlayer::drainStream(int stream)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA290__15cPS2VideoPlayerP5tMpegPUc);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", drawPicture__15cPS2VideoPlayerP5tMpegPUc);
 #ifdef SKIP_ASM
 // 85.1%, see doc/problematic_functions.md
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
-void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
+void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int width = mpeg->Width;
@@ -289,7 +290,7 @@ void cPS2VideoPlayer::unknownSlot3(int value)
     if (AudioRequest < 0) {
         drainStream(AudioTap);
     }
-    func_002BA290(&Unknown68, PictureBuffer);
+    drawPicture(&Unknown68, PictureBuffer);
     while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
         SYNCTASK_run(0);
     }

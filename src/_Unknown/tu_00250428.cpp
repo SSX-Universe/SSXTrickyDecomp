@@ -19,12 +19,12 @@ float kArcTanCoefficients[4] __attribute__((section(".sdata"))) =
     { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
+INCLUDE_ASM("_Unknown/tu_00250428", toMatrix__C5tPose);
 #ifdef SKIP_ASM
 // The rotation as a matrix, moved to the position. It uses g++'s named return value (`return m` in the header): retail
 // fills the returned matrix in place. A local returned by value is copied, and the sixteen-element constructor orders
 // the code differently (33.7%).
-t4Matrix tPose::func_00250428() const return m
+t4Matrix tPose::toMatrix() const return m
 {
     float x2 = Q.X + Q.X;
     float y2 = Q.Y + Q.Y;
@@ -147,11 +147,11 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00250A48__FRC5tquatT0f);
+INCLUDE_ASM("_Unknown/tu_00250428", slerp__FRC5tquatT0f);
 #ifdef SKIP_ASM
 // Spherical interpolation from one quaternion (t = 0) to another (t = 1) along the shorter arc; nearly parallel ones
 // fall back to a linear blend. SSX 3's tquat::slerp.
-tquat func_00250A48(const tquat& from, const tquat& to, float t)
+tquat slerp(const tquat& from, const tquat& to, float t)
 {
     float dot = from.X * to.X + from.Y * to.Y + from.Z * to.Z
         + from.W * to.W;

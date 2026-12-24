@@ -274,7 +274,7 @@ void bxInit()
     for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
         *p = 0xDEAFC0DE;
     }
-    func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
+    MEM_initadr(reinterpret_cast<void*>(heapStart), heapSize);
     markFreeMemory(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
                   reinterpret_cast<unsigned int*>(heapEnd));
     REAL__inittimer(0x3C);

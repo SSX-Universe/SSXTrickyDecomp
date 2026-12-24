@@ -497,7 +497,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - Unnamed callees still to be given a signature before more of the unit can be written: `runCollideScript` (called with
   only `this`; takes more arguments), the `cPS2GraphicsMan` slots 69, 79 and 80 (`DeleteGridMesh`, the
   `ClipBoundBox`/render pair; their signatures are in `render/ps2graphicsman.h` as `()`), and `cGame::Unknown44`
-  (the movie manager, `releaseStream`/`func_002001C8`).
+  (the movie manager, `releaseStream`/`getMaterial`).
 - The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
   and `src/math`; `setTexIndex`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `setupFlag`
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
@@ -525,7 +525,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   `removeBox` (remove).
 - `cGame::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
   RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `releaseStream` (release a
-  slot) and `func_002001C8` (a slot's graphics memory) are mangled and declared in `video/videostreamman.h`.
+  slot) and `getMaterial` (a slot's graphics memory) are mangled and declared in `video/videostreamman.h`.
 - Renamed: 0x140590 `__10cBoostNodeiP14cBxReplayFrame`, 0x140630 `_$_10cBoostNode`, 0x140498 the data constructor,
   0x140A98/0x140B38 `cLapBoostNode` constructor/destructor, 0x141BE0/0x141C80 `cZBoostNode`, 0x141AF0 its data
   constructor, 0x1479D0/0x147A80 `cTrickTriggerNode` constructor/destructor, 0x148CC8 `_$_10cMovieNode`, 0x141208,

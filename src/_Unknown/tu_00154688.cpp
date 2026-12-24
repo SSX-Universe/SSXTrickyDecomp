@@ -242,7 +242,7 @@ void cGameTrickInfo::drawIcon(float* x, int index, float y)
 {
     float dx = kTrickTextPictures[index].OffsetX;
     y += kTrickTextPictures[index].OffsetY;
-    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, kTrickTextPictures[index].RecordIndex),
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, kTrickTextPictures[index].RecordIndex),
                   *x + dx, y, 0, 1.0f, 1.0f);
     *x += kTrickTextPictures[index].Advance;
 }

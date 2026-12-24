@@ -248,7 +248,7 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
         }
     }
 
-    func_002DECAC(state->history, &state->data[108], sizeof(state->history));
+    SNDI_memcpy(state->history, &state->data[108], sizeof(state->history));
 
     for (j = 0; j < 12; j++) {
         state->coeff[j] += delta[j];

@@ -889,7 +889,7 @@ INCLUDE_ASM("ui/overlayman", updateOverlay__16cBackdropOverlay);
 #ifdef SKIP_ASM
 void cBackdropOverlay::updateOverlay()
 {
-    Unknown94.func_001F12D0();
+    Unknown94.update();
     if (Unknown60 != 1) {
         func_001A8C50();
     }
@@ -1362,7 +1362,7 @@ void cBackdropOverlay::drawMenu(float x, float y, int align, const unsigned shor
         } else {
             pictureY = top + Unknown04->MaxCharHeight * scale * 0.5f;
         }
-        func_0014EED0(getOverlayPicture(picture), left + -16.0f, pictureY, 0x60, 0.9f, 0.9f);
+        drawPictureScaled(getOverlayPicture(picture), left + -16.0f, pictureY, 0x60, 0.9f, 0.9f);
     }
     for (int i = 0; i < count; i++) {
         if (i == selected) {

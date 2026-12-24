@@ -1139,7 +1139,7 @@ void cFE3DStateTrickBook::onUpdate()
         UnknownFC->Unknown110 = static_cast<cFE3DIcon*>(Unknown104->Unknown140)->Unknown110;
     }
     if (Unknown54 == 2) {
-        if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+        if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
             Unknown110->Unknown110 = 0x86;
             Unknown110->setActive(0);
             Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -1147,7 +1147,7 @@ void cFE3DStateTrickBook::onUpdate()
             func_0027A288(0);
         }
     } else if (Unknown54 == 1) {
-        if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+        if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
             tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(character));
             int first = Unknown3C->Unknown140->ID * 5;
             for (int i = 0; i < Unknown58; i++) {
@@ -2612,7 +2612,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onUpdate__22cFE3DStateRiderProfile);
 void cFE3DStateRiderProfile::onUpdate()
 {
     if (Unknown54 == 0) {
-        if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+        if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
             Unknown54 = 1;
         }
     }

@@ -234,7 +234,7 @@ void cFE3DCharacter::render(int value)
         }
         float red = Lights.Ambient.X;
         Lights.Ambient.X = 0.0f;
-        func_001CE140(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
+        setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
@@ -245,7 +245,7 @@ void cFE3DCharacter::render(int value)
         graphics->SetDepthMask(1);
         graphics->SetBlendMode(3);
         Lights.Ambient.X = red;
-        func_001CE140(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
+        setLightMats(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
                       reinterpret_cast<t4Vector*>(&Lights.Colors[2]));

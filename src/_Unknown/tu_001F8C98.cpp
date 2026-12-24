@@ -590,11 +590,11 @@ void loadDVDPictures(void* pictures, int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9D28__FPv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", finishPictureLoad__FPv);
 #ifdef SKIP_ASM
 // 97.5%, see doc/problematic_functions.md
 // Finishes a load started with `async`; returns 1 when nothing is left to load.
-int func_001F9D28(void* pictures)
+int finishPictureLoad(void* pictures)
 {
     cUnknown1F8C98* self = static_cast<cUnknown1F8C98*>(pictures);
     if (self->Unknown0004) {

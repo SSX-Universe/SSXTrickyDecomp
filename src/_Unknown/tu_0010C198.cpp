@@ -13,7 +13,7 @@
 #include "ui/overlaycolours.h"
 
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
-tquat func_00250A48(const tquat& from, const tquat& to, float amount);
+tquat slerp(const tquat& from, const tquat& to, float amount);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__14cWipeOutMotioni);
@@ -722,7 +722,7 @@ void cWipeOutRecoverMotion::resolve()
     t4Vector facing = IntersectPos - Position;
     facing = !(facing - GroundNormal * (facing * GroundNormal));
     rotation.prerotateto(rotation.xform(ahead), facing);
-    Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
+    Unknown170 = slerp(Unknown170, rotation, 1.0f / 12.0f);
     updateOrientationImplicit();
     Unknown470.sphMask = kGetUpSphereMask;
     checkObjectCollisions();

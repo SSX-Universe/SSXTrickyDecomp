@@ -13,10 +13,10 @@ int func_002D65F0(int level)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002D65F0", func_002D6618);
+INCLUDE_ASM("_Unknown/tu_002D65F0", SNDI_precalcaztospkrvol);
 #ifdef SKIP_ASM
 // Fills sndspeakervolumes: the two speakers around an azimuth share it by how close each one is.
-void func_002D6618(void)
+void SNDI_precalcaztospkrvol(void)
 {
     int az;
 
@@ -63,10 +63,10 @@ void func_002D6618(void)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002D65F0", func_002D68A8);
+INCLUDE_ASM("_Unknown/tu_002D65F0", SNDI_aztospkrvol);
 #ifdef SKIP_ASM
 // Each speaker's volume for an azimuth, scaled to 16 bits.
-void func_002D68A8(int azimuth, short* volumes)
+void SNDI_aztospkrvol(int azimuth, short* volumes)
 {
     int step = (azimuth & 0xFFFF) >> 8;
     int i;

@@ -12,9 +12,9 @@
 #include "render/ps2graphicsman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_00257DC0__12cAIUnknown28);
+INCLUDE_ASM("_Unknown/tu_00257DC0", initConfigs__12cAIUnknown28);
 #ifdef SKIP_ASM
-void cAIUnknown28::func_00257DC0()
+void cAIUnknown28::initConfigs()
 {
     tRGB colour;
     for (int i = 0; i < 13; i++) {
@@ -735,9 +735,9 @@ bool splineIntersect(cObjUnknown346488* table, const t4Vector& position, const t
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025A028__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRenderVector);
+INCLUDE_ASM("_Unknown/tu_00257DC0", keepBrightestLights__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRenderVector);
 #ifdef SKIP_ASM
-void func_0025A028(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
+void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
                    const tBoarderRenderVector* colour)
 {
     float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
@@ -767,7 +767,7 @@ void func_0025A028(float* values, tBoarderRenderVector* colours, t4Vector* direc
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025A160__FP17cObjUnknown346488PC6t4vectP20tBoarderRenderVectorT2T2);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getLightsAt__FP17cObjUnknown346488PC6t4vectP20tBoarderRenderVectorT2T2);
 #ifdef SKIP_ASM
 
 // Descriptive names (each is inlined twice or more below).
@@ -836,7 +836,7 @@ inline void addLight(tBoarderRenderVector& colour, const tAIUnknownRef5C* light,
 
 // 99.1%, see doc/problematic_functions.md
 // The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
-void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
+void getLightsAt(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions)
 {
     *ambient = tBoarderRenderVector(1.0f, 0.0f, 0.0f, 0.0f);
@@ -927,7 +927,7 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
                 if (tinted && !(light->Unknown04 & 0x200)) {
                     tintLight(colour, tint);
                 }
-                func_0025A028(values, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(values, colours, lightDirections, &direction, &colour);
                 break;
             }
             case 3:
@@ -945,7 +945,7 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
                     tintLight(colour, tint);
                 }
                 t4Vector direction = -1.0f * t4Vector(light->Unknown1C, 0.0f);
-                func_0025A028(values, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(values, colours, lightDirections, &direction, &colour);
                 break;
             }
             case 1: {
@@ -962,7 +962,7 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
                     if (tinted && !(light->Unknown04 & 0x200)) {
                         tintLight(colour, tint);
                     }
-                    func_0025A028(values, colours, lightDirections, &direction, &colour);
+                    keepBrightestLights(values, colours, lightDirections, &direction, &colour);
                 }
                 break;
             }
@@ -972,9 +972,9 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025AF70__FPfPC20tBoarderRenderVector);
+INCLUDE_ASM("_Unknown/tu_00257DC0", replaceDimmestLight__FPfPC20tBoarderRenderVector);
 #ifdef SKIP_ASM
-int func_0025AF70(float* values, const tBoarderRenderVector* colour)
+int replaceDimmestLight(float* values, const tBoarderRenderVector* colour)
 {
     float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
     int lowest = 0;
@@ -1024,7 +1024,7 @@ float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tInt
                             const tPatchRecord* patch = reinterpret_cast<const tPatchRecord*>(patches->Pointer);
                             if ((patch->Unknown1AC >= 0 || !noGems) && patch->Unknown1A8 != 0x11 &&
                                 test->IsInBox(patch->m_fvMin, patch->m_fvMax)) {
-                                gCourseData.func_0025C750(patch, &diff);
+                                gCourseData.getFwdDiff(patch, &diff);
                                 if (test->IsPatchInt(patch, diff, point, normal, t, hint)) {
                                     if (hint) {
                                         hint->Unknown10 = getGroupIndex(table, x, y);
@@ -1235,9 +1235,9 @@ float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIn
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025C690__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", hitsSolid__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-bool func_0025C690(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
+bool hitsSolid(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
     if (terrainIntersect(&gCourseData, test, info, 0) > 0.0f) {
         return true;
@@ -1250,9 +1250,9 @@ bool func_0025C690(cObjUnknown346488* table, cWorldIntersectType* test, tInterse
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025C750__17cObjUnknown346488PC12tPatchRecordPP10tAIFwdDiff);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getFwdDiff__17cObjUnknown346488PC12tPatchRecordPP10tAIFwdDiff);
 #ifdef SKIP_ASM
-void cObjUnknown346488::func_0025C750(const tPatchRecord* patch, tAIFwdDiff** diff)
+void cObjUnknown346488::getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff)
 {
     FwdDiffCache.GetFwdDiff(patch, diff);
 }

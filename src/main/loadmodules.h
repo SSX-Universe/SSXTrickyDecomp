@@ -67,10 +67,12 @@ public:
     ~cUnknown1F10C0();
     // Descriptive name: Adds a record.
     void addRecord(int a, int b, int c, int d, int e, int f);
-    void func_001F12D0(); // update
+    // Descriptive name: updates the records of the present step.
+    void update(); // update
     // Descriptive name: Empties the records.
     void reset(); // removes every record
-    void func_001F13B0(); // goes to the next step once every record of this one is over
+    // Descriptive name: goes on to the next step once every record of this one is over.
+    void advanceStep(); // goes to the next step once every record of this one is over
     // Descriptive name: Returns the count of the record with this id.
     int getCount(int id); // the word at 0x14 of the record with that id, 0 if there is none
     // Descriptive name: Returns the value of the record with this id.

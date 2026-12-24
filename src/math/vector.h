@@ -272,7 +272,8 @@ struct tPose {
     tPose() {}
     tPose(const t4Matrix& m); // 0x002504F0
     tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
-    t4Matrix func_00250428() const; // as a matrix
+    // Descriptive name: returns the rotation and the position as a matrix.
+    t4Matrix toMatrix() const; // as a matrix
 
     /* 0x00 */ t4Vector P;
     /* 0x10 */ tquat Q;

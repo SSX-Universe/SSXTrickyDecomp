@@ -33,9 +33,12 @@
 #include <stdio.h>
 #include <string.h>
 
-int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
-void func_002606F8(cAIUnknownRefMan* man, const char* name);
-void func_00260898(cAIUnknownRefMan* man, const char* name);
+// Descriptive name: makes a texture of every image in a shape file.
+int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
+// Descriptive name: loads the course's textures and puts them into the materials and patches.
+void loadCourseTextures(cAIUnknownRefMan* man, const char* name);
+// Descriptive name: loads the course's lightmaps and puts them into the patches.
+void loadLightmaps(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
 // Descriptive name: Loads a course's script file.
 void loadCourseScripts(cObjUnknown346488* obj, const char* name);
@@ -292,9 +295,9 @@ void loadCourse(cObjUnknown346488* obj, int course)
         func_00255DF0(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tPS2CourseData*>(file));
     }
     markLoadStep("InitMap9");
-    func_002606F8(&obj->Resolver.RefMan, textureFile);
+    loadCourseTextures(&obj->Resolver.RefMan, textureFile);
     markLoadStep("InitMap10");
-    func_00260898(&obj->Resolver.RefMan, lightmapFile);
+    loadLightmaps(&obj->Resolver.RefMan, lightmapFile);
     markLoadStep("InitMap11");
     gCourseResolver.init();
     if (course != -1) {
@@ -580,9 +583,9 @@ tScriptData* getWScriptScript(cObjUnknown346488* table, int script)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_0025FED0__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("_Unknown/tu_0025EC60", activateGroup__FP16cAIUnknownRefManPv);
 #ifdef SKIP_ASM
-void func_0025FED0(cAIUnknownRefMan* man, void* object)
+void activateGroup(cAIUnknownRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
     for (int i = 0; i < man->Table->NumINodes; i++) {
@@ -612,10 +615,10 @@ void func_0025FED0(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260060__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("_Unknown/tu_0025EC60", markGroupActive__FP16cAIUnknownRefManPv);
 #ifdef SKIP_ASM
 // 56.3%, see doc/problematic_functions.md
-void func_00260060(cAIUnknownRefMan* man, void* object)
+void markGroupActive(cAIUnknownRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
     cAIUnknownRefTable* table = man->Table;
@@ -637,9 +640,9 @@ void func_00260060(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260108__FP16cAIUnknownRefManPv);
+INCLUDE_ASM("_Unknown/tu_0025EC60", deactivateGroup__FP16cAIUnknownRefManPv);
 #ifdef SKIP_ASM
-void func_00260108(cAIUnknownRefMan* man, void* object)
+void deactivateGroup(cAIUnknownRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
     for (int i = 0; i < man->Table->NumINodes; i++) {
@@ -668,7 +671,7 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi);
+INCLUDE_ASM("_Unknown/tu_0025EC60", listGroupsNear__FP17cObjUnknown346488PC14cAIUnknownViewi);
 #ifdef SKIP_ASM
 // Descriptive name: a value kept inside a range.
 inline int clampCell(int value, int low, int high)
@@ -676,7 +679,7 @@ inline int clampCell(int value, int low, int high)
     return value < low ? low : high < value ? high : value;
 }
 
-void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count)
+void listGroupsNear(cObjUnknown346488* obj, const cAIUnknownView* view, int count)
 {
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
@@ -712,10 +715,10 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260458__FP17cObjUnknown346488PC14cAIUnknownViewf);
+INCLUDE_ASM("_Unknown/tu_0025EC60", clipGroups__FP17cObjUnknown346488PC14cAIUnknownViewf);
 #ifdef SKIP_ASM
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
-void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
+void clipGroups(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tPS2TGroup* group;
@@ -758,12 +761,12 @@ void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float val
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_002606F8__FP16cAIUnknownRefManPCc);
+INCLUDE_ASM("_Unknown/tu_0025EC60", loadCourseTextures__FP16cAIUnknownRefManPCc);
 #ifdef SKIP_ASM
-void func_002606F8(cAIUnknownRefMan* man, const char* name)
+void loadCourseTextures(cAIUnknownRefMan* man, const char* name)
 {
     int* textures;
-    func_002609D0(man, name, &textures);
+    loadShapeTextures(man, name, &textures);
     int count = man->Header->Unknown14;
     for (int i = 0; i < count; i++) {
         tAIUnknownRef48* material = man->getMaterial(i);
@@ -795,12 +798,12 @@ void func_002606F8(cAIUnknownRefMan* man, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260898__FP16cAIUnknownRefManPCc);
+INCLUDE_ASM("_Unknown/tu_0025EC60", loadLightmaps__FP16cAIUnknownRefManPCc);
 #ifdef SKIP_ASM
-void func_00260898(cAIUnknownRefMan* man, const char* name)
+void loadLightmaps(cAIUnknownRefMan* man, const char* name)
 {
     int* textures;
-    bool loaded = func_002609D0(man, name, &textures) != 0;
+    bool loaded = loadShapeTextures(man, name, &textures) != 0;
     int count = man->Header->Unknown08;
     for (int i = 0; i < count; i++) {
         tAIUnknownRef1C0* patch = man->getPatch(i);
@@ -832,18 +835,18 @@ int func_002609A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_002609B0__FP16cAIUnknownRefMani);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getRail__FP16cAIUnknownRefMani);
 #ifdef SKIP_ASM
-tRailResource* func_002609B0(cAIUnknownRefMan* man, int id)
+tRailResource* getRail(cAIUnknownRefMan* man, int id)
 {
     return reinterpret_cast<tRailResource*>(man->getSpline(id));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", func_002609D0__FP16cAIUnknownRefManPCcPPi);
+INCLUDE_ASM("_Unknown/tu_0025EC60", loadShapeTextures__FP16cAIUnknownRefManPCcPPi);
 #ifdef SKIP_ASM
 // Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
-int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures)
+int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures)
 {
     if (!FILE_exists(name)) {
         return 0;

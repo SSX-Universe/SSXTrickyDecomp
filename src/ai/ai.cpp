@@ -953,7 +953,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         }
     }
     if (State == 0xE) {
-        cAppMan::TheAppMan->Unknown72C->func_001FF4C8(1.0f);
+        cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
         int countdown = ai.hasCountdown();
         for (int i = 0; i < ai.Unknown88; i++) {
             ai.Boarders[i]->putAtGate(countdown);
@@ -1462,7 +1462,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         cReplayOverlay* overlay
             = reinterpret_cast<cReplayOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay());
         if (!overlay->cBackdropOverlay::Unknown18) {
-            cAppMan::TheAppMan->Unknown72C->func_001FF4C8(1.0f);
+            cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
             ai.stopScriptSpeech();
             if (gBeatenRecords >= 0) {
                 cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(2, -1);

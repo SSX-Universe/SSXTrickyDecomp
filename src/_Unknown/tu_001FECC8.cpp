@@ -183,9 +183,9 @@ void startSqueeze(cAIUnknown72C* obj, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF4C8__13cAIUnknown72Cf);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startRestore__13cAIUnknown72Cf);
 #ifdef SKIP_ASM
-void cAIUnknown72C::func_001FF4C8(float value)
+void cAIUnknown72C::startRestore(float value)
 {
     if (!Squeezed) {
         return;
@@ -212,10 +212,10 @@ void cAIUnknown72C::func_001FF4C8(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF590__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", setFullHeight__13cAIUnknown72C);
 #ifdef SKIP_ASM
 // Sets the player's picture at its full height, if it was squeezed.
-void cAIUnknown72C::func_001FF590()
+void cAIUnknown72C::setFullHeight()
 {
     if (Squeezed) {
         tTVDisplayFormat format = OldFormat;

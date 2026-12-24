@@ -289,10 +289,10 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
         t4Vector directions[3];
         t4Vector ambient;
         t4Vector position = getMatrixPosition(*transform);
-        func_0025A160(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+        getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
                       reinterpret_cast<tBoarderRenderVector*>(colours),
                       reinterpret_cast<tBoarderRenderVector*>(directions));
-        func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
+        setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         turnLightMats(&lights, transform);
         graphics->SetPixelTest(0, 2, 0.01f);

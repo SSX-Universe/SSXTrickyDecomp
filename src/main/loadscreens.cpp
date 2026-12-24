@@ -246,7 +246,7 @@ float cStartScreen::drawButton(float x, float y, int button, const unsigned shor
         icon = 0x52;
         break;
     }
-    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
     D_00337FE8.setColour(tRGB(1.0f, 1.0f, 1.0f));
     Picture.text(x + 35.0f, y, text, 1.0f);
     return Picture.textExtent(text, 0, 1.0f) + 60.0f;

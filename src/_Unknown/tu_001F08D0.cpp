@@ -25,10 +25,10 @@ inline void setVertex(tBxVertex& vertex, const tBoarderRenderVector& colour, con
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F08D0__20tBoarderRenderRecordP20tBoarderRenderMatrix);
+INCLUDE_ASM("_Unknown/tu_001F08D0", draw__20tBoarderRenderRecordP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
 // Draws the trail as two strips, each from the newest matrix back through the ring.
-void tBoarderRenderRecord::func_001F08D0(tBoarderRenderMatrix* newest)
+void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
     tBoarderRenderVector colour = Unknown1C8;
     tBxVertex vertices[16];
@@ -207,9 +207,9 @@ void cUnknown1F10C0::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F12D0__14cUnknown1F10C0);
+INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cUnknown1F10C0);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::func_001F12D0()
+void cUnknown1F10C0::update()
 {
     for (int i = 0; i < NumRecords; i++) {
         if (Records[i].Type == RECORDTYPE_WAVE) {
@@ -226,13 +226,13 @@ void cUnknown1F10C0::func_001F12D0()
             }
         }
     }
-    func_001F13B0();
+    advanceStep();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F13B0__14cUnknown1F10C0);
+INCLUDE_ASM("_Unknown/tu_001F08D0", advanceStep__14cUnknown1F10C0);
 #ifdef SKIP_ASM
-void cUnknown1F10C0::func_001F13B0()
+void cUnknown1F10C0::advanceStep()
 {
     if (NumActive == 0 && !Finished) {
         Step++;

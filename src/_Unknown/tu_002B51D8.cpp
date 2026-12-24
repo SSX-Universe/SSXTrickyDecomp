@@ -32,14 +32,14 @@ void cFE3DWList::unknownSlot44()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5668__10cFE3DWListP11cFE3DWidgetT1i);
+INCLUDE_ASM("_Unknown/tu_002B51D8", moveToSelection__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
 // Descriptive name: whether Unknown150 is 1. In line: retail's code has the form of cFE3DMenu's method at 0x0026F790 (the
 // same test of its own member at 0x150) where that one is in line in func_0026E150.
 static inline bool isColumn(const cFE3DWList& list) { return list.Unknown150 == 1; }
 
 // Moves the list to a new selection.
-void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction)
+void cFE3DWList::moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
     switch (ListKind) {
     case 2: {
@@ -76,7 +76,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
     case 1:
         break;
     case 3: {
-        t4Vector offset = func_002B5958();
+        t4Vector offset = getCursorOffset();
         Unknown194->unknownSlot13(offset);
         break;
     }
@@ -98,7 +98,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
         }
         FirstShown = first;
         LastShown = last;
-        t4Vector offset = -1.0f * func_002B5958();
+        t4Vector offset = -1.0f * getCursorOffset();
         cListFE3DOffsetOp op;
         op.Offset = offset;
         List.traverseFlat(&op);
@@ -111,10 +111,10 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5958__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", getCursorOffset__10cFE3DWList);
 #ifdef SKIP_ASM
 // How far the widget at Unknown194 is from being centred on the selected entry.
-t4Vector cFE3DWList::func_002B5958()
+t4Vector cFE3DWList::getCursorOffset()
 {
     cFE3DWidget* widget = Unknown140;
     t4Vector size;
@@ -251,7 +251,7 @@ void cFE3DWList::selectNext()
     cFE3DWidget* previous = Unknown140;
     cFE3DMenu::selectNext();
     if (previous != Unknown140) {
-        func_002B5668(previous, Unknown140, 1);
+        moveToSelection(previous, Unknown140, 1);
     }
 }
 #endif
@@ -263,7 +263,7 @@ void cFE3DWList::selectPrevious()
     cFE3DWidget* previous = Unknown140;
     cFE3DMenu::selectPrevious();
     if (previous != Unknown140) {
-        func_002B5668(previous, Unknown140, -1);
+        moveToSelection(previous, Unknown140, -1);
     }
 }
 #endif
@@ -313,7 +313,7 @@ void cFE3DWList::format()
         break;
     }
     if (Unknown194 && Unknown140) {
-        Unknown194->unknownSlot13(func_002B5958());
+        Unknown194->unknownSlot13(getCursorOffset());
     }
 }
 #endif
@@ -433,13 +433,13 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", setActiveDefaultStartData__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot13__10cFE3DWListRC8t4Vector);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B67F8__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", getNumShown__10cFE3DWList);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6800__10cFE3DWListi);
+INCLUDE_ASM("_Unknown/tu_002B51D8", setNumShown__10cFE3DWListi);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6808__10cFE3DWListP11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002B51D8", setCursor__10cFE3DWListP11cFE3DWidget);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6810__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", getCursor__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", setStyle__10cFE3DWListi);
 

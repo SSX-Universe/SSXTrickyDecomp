@@ -188,10 +188,10 @@ void cAIWorld::func_001162F8()
         n--;
         if (object) {
             if (e->Flag) {
-                func_0025FED0(&gCourseData.Resolver.RefMan, object);
+                activateGroup(&gCourseData.Resolver.RefMan, object);
                 e->Flag = 0;
             } else if (e->Count <= 0) {
-                func_00260108(&gCourseData.Resolver.RefMan, object);
+                deactivateGroup(&gCourseData.Resolver.RefMan, object);
                 e->Object = 0;
                 *slot = -1;
             }
@@ -213,7 +213,7 @@ void cAIWorld::dropAll()
         void* object = e->Object;
         n--;
         if (object) {
-            func_00260108(&gCourseData.Resolver.RefMan, object);
+            deactivateGroup(&gCourseData.Resolver.RefMan, object);
             e->Object = 0;
             *slot = -1;
         }
@@ -277,7 +277,7 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
             void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;
-            func_00260060(&man, object);
+            markGroupActive(&man, object);
             entry->Flag = 0;
         } else {
             entry->Object = 0;

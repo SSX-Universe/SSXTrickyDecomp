@@ -42,19 +42,26 @@ public:
     void clearKey();
     // Descriptive name: the present key.
     int getKey();
-    float func_0017AAE0();
-    float func_0017AAE8();
-    float func_0017AAF0();
-    float func_0017AAF8();
-    float func_0017AB00();
-    float func_0017AB08();
+    // Descriptive name: returns the right stick's vertical position, from -1 to 1.
+    float getRightStickY();
+    // Descriptive name: returns the right stick's horizontal position, from -1 to 1.
+    float getRightStickX();
+    // Descriptive name: returns the left stick's vertical position, from -1 to 1.
+    float getLeftStickY();
+    // Descriptive name: returns the left stick's horizontal position, from -1 to 1.
+    float getLeftStickX();
+    // Descriptive name: returns the vertical direction of the direction buttons, -1, 0 or 1.
+    float getDirectionY();
+    // Descriptive name: returns the horizontal direction of the direction buttons, -1, 0 or 1.
+    float getDirectionX();
     // Descriptive name: the buttons that just went up.
     int getReleased();
     // Descriptive name: the buttons that just went down.
     int getPressed();
     // Descriptive name: the buttons held.
     int getHeld();
-    int func_0017AB48();
+    // Descriptive name: whether the pad was connected when it was last read.
+    int isConnected();
     int func_0017AB50();
 
     /* 0x00 */ int Unknown00;

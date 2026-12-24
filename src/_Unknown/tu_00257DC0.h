@@ -41,11 +41,14 @@ float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test,
 // The nearest hit on one instance, or -1.
 float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst);
 // Whether anything solid is hit.
-bool func_0025C690(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info);
+// Descriptive name: whether a test hits the terrain or a solid object.
+bool hitsSolid(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info);
 // Keeps the three brightest lights: values, colours and directions are in rising order of brightness.
-void func_0025A028(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
+// Descriptive name: puts a light among the three brightest if it is brighter than one of them.
+void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
                    const tBoarderRenderVector* colour);
 // Puts a light's brightness in place of the lowest of four if it is higher: the index of it, or -1.
-int func_0025AF70(float* values, const tBoarderRenderVector* colour);
+// Descriptive name: puts a light's brightness in place of the lowest of four if it is higher.
+int replaceDimmestLight(float* values, const tBoarderRenderVector* colour);
 
 #endif /* UNKNOWN_TU_00257DC0_H */

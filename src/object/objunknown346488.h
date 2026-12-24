@@ -86,7 +86,8 @@ public:
     // The group's node at x and y, which are relative to the group's centre and kept inside the group.
     // Descriptive name: Returns the node of a patch group that holds a point given relative to the group's centre.
     tPS2INode* getINodeInGroup(const tPS2TGroup* group, float x, float y);
-    void func_0025C750(const tPatchRecord* patch, tAIFwdDiff** diff); // looks the patch up in FwdDiffCache
+    // Descriptive name: looks a patch up in the forward difference cache.
+    void getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff); // looks the patch up in FwdDiffCache
     // Descriptive name: Empties the list of patch groups to draw.
     void clearGroups(); // empties the list at 0x3C
     // Descriptive name: Adds a patch group to the list to draw.
@@ -151,7 +152,8 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
 }
 
 // The lights at a position: the ambient colour, and three colours and directions.
-void func_0025A160(cObjUnknown346488* object, const t4vect* position, struct tBoarderRenderVector* ambient,
+// Descriptive name: works out the ambient light and the three brightest lights at a point.
+void getLightsAt(cObjUnknown346488* object, const t4vect* position, struct tBoarderRenderVector* ambient,
                    struct tBoarderRenderVector* colours, struct tBoarderRenderVector* directions);
 
 // Draws an instance with a transform and lights of the caller's.

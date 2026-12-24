@@ -69,7 +69,7 @@ public:
     /* 0x2C */ tARGB Colour;
     /* 0x3C */ int TextId;
     /* 0x40 */ char Text[0x80];
-    /* 0xC0 */ int UnknownC0; // passed on to func_0014EED0
+    /* 0xC0 */ int UnknownC0; // passed on to drawPictureScaled
     /* 0xC4 */ int Record;    // the texture's record
     /* 0xC8 */ float ScaleX;
     /* 0xCC */ float ScaleY;
@@ -171,9 +171,9 @@ void cUnknown1D3BB0::render(int selected)
     D_00337FE8.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
         } else {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
         }
     } else {
         char text[0x80];

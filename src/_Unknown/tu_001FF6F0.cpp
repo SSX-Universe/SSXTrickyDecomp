@@ -53,7 +53,7 @@ cVideoStream::~cVideoStream()
     }
     STREAM_destroy(Stream);
     REAL__MEM_free(StreamBuffer);
-    func_001FF988();
+    freeFrameShape();
 }
 #endif
 
@@ -81,9 +81,9 @@ void cVideoStream::DecompressStreamChunk(unsigned char* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_001FF988__12cVideoStream);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", freeFrameShape__12cVideoStream);
 #ifdef SKIP_ASM
-void cVideoStream::func_001FF988()
+void cVideoStream::freeFrameShape()
 {
     REAL__MEM_free(FrameShape);
 }
@@ -123,9 +123,9 @@ void cVideoStream::Stop()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_001FFA38__12cVideoStream);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", recreateStream__12cVideoStream);
 #ifdef SKIP_ASM
-void cVideoStream::func_001FFA38()
+void cVideoStream::recreateStream()
 {
     Stop();
     STREAM_destroy(Stream);
@@ -295,15 +295,15 @@ int cVideoStreamMan::releaseStream(int slot)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002000F0__15cVideoStreamMani);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", resetStream__15cVideoStreamMani);
 #ifdef SKIP_ASM
-int cVideoStreamMan::func_002000F0(int slot)
+int cVideoStreamMan::resetStream(int slot)
 {
     if (Unknown1C[slot] > 0) {
         Unknown1C[slot]--;
     }
     if (Unknown1C[slot] == 0) {
-        Streams[slot]->func_001FFA38();
+        Streams[slot]->recreateStream();
     }
     return Unknown1C[slot];
 }
@@ -314,7 +314,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", resetAll__15cVideoStreamMan);
 void cVideoStreamMan::resetAll()
 {
     for (int i = 0; i < NumStreams; i++) {
-        func_002000F0(i);
+        resetStream(i);
     }
 }
 #endif
@@ -330,9 +330,9 @@ int cVideoStreamMan::GetGsMemoryHandle(int slot)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002001C8__15cVideoStreamMani);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", getMaterial__15cVideoStreamMani);
 #ifdef SKIP_ASM
-int cVideoStreamMan::func_002001C8(int slot)
+int cVideoStreamMan::getMaterial(int slot)
 {
     if (Unknown1C[slot] <= 0) {
         return 0;

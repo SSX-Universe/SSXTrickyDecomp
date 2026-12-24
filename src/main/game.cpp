@@ -143,12 +143,12 @@ void cGame::Init()
         Unknown40 = 0;
     }
     Unknown24 = new ("SnowCache", 0x80000000) cAIUnknown24;
-    Unknown24->func_00256188();
+    Unknown24->initSurfaces();
     Unknown30 = new ("OverlapMan", 0x80000000) cAIUnknown30;
     Unknown10 = cAppMan::TheAppMan->Unknown64.findId(roster->Unknown31C);
     cAppMan::TheAppMan->Unknown08 = 3;
     Unknown28 = new ("WorldConf", 0x80000000) cAIUnknown28;
-    Unknown28->func_00257DC0();
+    Unknown28->initConfigs();
     Unknown2C = &Unknown28->Configs[bracket(0, D_0032B390.Roster.Unknown31C, 12)];
     Unknown5C = tRGB(Unknown2C->Unknown48[0] / 255.0f, Unknown2C->Unknown48[1] / 255.0f,
                      Unknown2C->Unknown48[2] / 255.0f);

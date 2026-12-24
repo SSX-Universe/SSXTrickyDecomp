@@ -25,8 +25,8 @@ void cTerrainObjNode::render()
             value = game->Unknown2C->Unknown60;
         }
     }
-    func_00260278(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
-    func_00260458(&gCourseData, view, value);
+    listGroupsNear(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
+    clipGroups(&gCourseData, view, value);
     renderPatches(&gCourseData);
 }
 #endif
@@ -91,7 +91,7 @@ void cSkyBoxObjNode::render()
     t4Vector colour1(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector colour2(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
-    func_001CE140(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
+    setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
     graphics->SetDrawLayer(0);
     graphics->SetTextureClamp(1, 0);

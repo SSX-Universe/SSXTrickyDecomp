@@ -32,8 +32,10 @@ public:
     virtual void render(int value);
     virtual void renderText();
     virtual void update();
-    cFE3DWidget* func_002B6810() { return Unknown194; }
-    void func_002B6808(cFE3DWidget* value) { Unknown194 = value; }
+    // Descriptive name: returns the widget that is moved to the selected entry.
+    cFE3DWidget* getCursor() { return Unknown194; }
+    // Descriptive name: sets the widget that is moved to the selected entry.
+    void setCursor(cFE3DWidget* value) { Unknown194 = value; }
     virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void format();
@@ -41,11 +43,15 @@ public:
     virtual void selectNext();
     // Descriptive name: Selects the previous entry (cFE3DMenu and cFE3DWList only).
     virtual void selectPrevious();
-    void func_002B6800(int value) { NumShown = value; }
+    // Descriptive name: sets how many entries are shown.
+    void setNumShown(int value) { NumShown = value; }
     virtual void unknownSlot44(); // func_002B51D8: builds the two arrow icons
-    void func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction);
-    t4Vector func_002B5958();
-    int func_002B67F8() { return NumShown; }
+    // Descriptive name: moves the list, or its cursor, to a new selection.
+    void moveToSelection(cFE3DWidget* previous, cFE3DWidget* current, int direction);
+    // Descriptive name: returns how far the cursor is from the middle of the selected entry.
+    t4Vector getCursorOffset();
+    // Descriptive name: returns how many entries are shown.
+    int getNumShown() { return NumShown; }
     // Moves the list and everything in it.
     virtual void unknownSlot13(const t4Vector& value)
     {
@@ -101,9 +107,9 @@ public:
             Unknown140 = widget;
         }
         if (ListKind == 2) {
-            func_002B5668(static_cast<cFE3DWidget*>(entries.first()), Unknown140, 1);
+            moveToSelection(static_cast<cFE3DWidget*>(entries.first()), Unknown140, 1);
         } else if (ListKind != 1 && Unknown140 != previous) {
-            func_002B5668(previous, Unknown140, 1);
+            moveToSelection(previous, Unknown140, 1);
         }
     }
     // Descriptive name: Whether this is a list; only cFE3DWList returns 1.

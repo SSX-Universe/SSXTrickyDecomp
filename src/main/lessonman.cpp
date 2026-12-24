@@ -422,7 +422,7 @@ void cLessonMan::drawController()
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
-    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, 0x60), UnknownA0, UnknownA4, 0, 1.0f, 1.0f);
+    drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, 0x60), UnknownA0, UnknownA4, 0, 1.0f, 1.0f);
     if (TrickList->Current <= 120) {
         return;
     }
@@ -468,7 +468,7 @@ void cLessonMan::drawController()
         float x = UnknownA0 + kPadPictures[i].X;
         float y = UnknownA4 + kPadPictures[i].Y;
         if (buttons & kPadPictures[i].Buttons) {
-            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, kPadPictures[i].Picture), x, y, 0, 1.0f, 1.0f);
+            drawPictureScaled(getPicture(cAppMan::TheAppMan->Unknown728, kPadPictures[i].Picture), x, y, 0, 1.0f, 1.0f);
         }
     }
 }
@@ -1419,7 +1419,7 @@ const unsigned short* cLessonMan::getText(int id)
 
 INCLUDE_ASM("main/lessonman", _GLOBAL_$I$__10cLessonManP13cAsyncBdrLoadi);
 
-INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
+INCLUDE_ASM("main/lessonman", drawPictureScaled__FPvffiff);
 
 INCLUDE_ASM("main/lessonman", setColour__14cUnknown337FE8RC5tARGB);
 

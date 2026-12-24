@@ -280,49 +280,49 @@ int cPadDevice::getKey()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAE0__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getRightStickY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAE0()
+float cPadDevice::getRightStickY()
 {
     return Unknown28;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAE8__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getRightStickX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAE8()
+float cPadDevice::getRightStickX()
 {
     return Unknown24;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAF0__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getLeftStickY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAF0()
+float cPadDevice::getLeftStickY()
 {
     return Unknown20;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AAF8__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getLeftStickX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AAF8()
+float cPadDevice::getLeftStickX()
 {
     return Unknown1C;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB00__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getDirectionY__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AB00()
+float cPadDevice::getDirectionY()
 {
     return Unknown18;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB08__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", getDirectionX__10cPadDevice);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AB08()
+float cPadDevice::getDirectionX()
 {
     return Unknown14;
 }
@@ -352,9 +352,9 @@ int cPadDevice::getHeld()
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AB48__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", isConnected__10cPadDevice);
 #ifdef SKIP_ASM
-int cPadDevice::func_0017AB48()
+int cPadDevice::isConnected()
 {
     return Unknown04;
 }

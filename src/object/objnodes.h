@@ -12,8 +12,10 @@ class cAIUnknownView;
 void renderModels(cObjUnknown346488* obj);
 // Descriptive name: Renders the terrain patches.
 void renderPatches(cObjUnknown346488* obj);
-void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count);
-void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value);
+// Descriptive name: lists the groups around the view.
+void listGroupsNear(cObjUnknown346488* obj, const cAIUnknownView* view, int count);
+// Descriptive name: works out which of the listed groups and their nodes are in view.
+void clipGroups(cObjUnknown346488* obj, const cAIUnknownView* view, float value);
 
 class cAIUnknown64;
 

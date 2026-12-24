@@ -22,11 +22,11 @@ cLightMan::~cLightMan()
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CE140__FP10tLightMatsPC8t4VectorT1T1T1T1T1T1);
+INCLUDE_ASM("render/lightman", setLightMats__FP10tLightMatsPC8t4VectorT1T1T1T1T1T1);
 #ifdef SKIP_ASM
 // The directions are the columns of the first matrix, the colours the rows of the second; a colour's first component goes
 // last.
-void func_001CE140(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
+void setLightMats(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2)
 {
     mats->Matrix0.Rows[0].Vector.X = direction0->Vector.X;

@@ -1025,7 +1025,7 @@ void cFE3DStateDVDContent::onUpdate()
             if (Unknown94->Next->isSentinel()) {
                 switch (UnknownA8) {
                 case 1:
-                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+                    if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
                         setFocusedWidget(Unknown3C);
                     }
@@ -1063,7 +1063,7 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown94->Unknown30 = 0;
                     break;
                 case 3:
-                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+                    if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
                         Unknown94 = 0;
                         setFocusedWidget(Unknown68);
@@ -1073,7 +1073,7 @@ void cFE3DStateDVDContent::onUpdate()
                     }
                     break;
                 case 8:
-                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+                    if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
                         Unknown94 = 0;
                         setFocusedWidget(Unknown70);
@@ -1168,7 +1168,7 @@ void cFE3DStateDVDContent::onUpdate()
         }
     } else if (Unknown30 == Unknown68) {
         if (!Unknown78->Unknown14) {
-            if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+            if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
                 Unknown78->setVisible(1);
                 Unknown78->Unknown110 = UnknownAC;
                 Unknown78->setActive(1);
@@ -1183,7 +1183,7 @@ void cFE3DStateDVDContent::onUpdate()
         }
     } else if (Unknown30 == Unknown3C) {
         if (!Unknown7C->Unknown14) {
-            if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+            if (finishPictureLoad(cAppMan::TheAppMan->Unknown728)) {
                 Unknown7C->setVisible(1);
                 Unknown7C->Unknown110 = UnknownB0;
                 Unknown7C->setActive(1);
@@ -1244,7 +1244,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__20cFE3DStateDVDContentP10cFE3DSt
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::onLoseFocus(cFE3DState* other)
 {
-    func_001F9D28(cAppMan::TheAppMan->Unknown728);
+    finishPictureLoad(cAppMan::TheAppMan->Unknown728);
     cFE3DState::onLoseFocus(other);
 }
 #endif

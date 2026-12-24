@@ -973,7 +973,7 @@ void cFE3DWNameEntry::renderText()
             cFont* font = cAppMan::TheAppMan->Unknown60;
             float height = font->MaxCharHeight * Unknown118;
             float iconY = y + height - static_cast<tOverlayRecord*>(getOverlay(this, 0x3B))->ScaleY;
-            func_0014EED0(getOverlay(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
+            drawPictureScaled(getOverlay(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
         } else {
             cAppMan::TheAppMan->Unknown60->textCentred(Unknown118, x, y, text);
         }

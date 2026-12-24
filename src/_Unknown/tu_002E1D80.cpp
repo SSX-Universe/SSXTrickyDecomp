@@ -320,7 +320,7 @@ int SFILTER_unpackxapf(void* pstate, int framestoup, short* psrc, short* pdst, i
     pups->xa.pdst += framestoup;
     if (framestoup < 0) {
         framestoup = -framestoup;
-        func_002DECAC(&pups->buf[pups->bufframes], pups->xa.pdst, framestoup * 2);
+        SNDI_memcpy(&pups->buf[pups->bufframes], pups->xa.pdst, framestoup * 2);
         pups->bufframes += framestoup;
         pups->prevframesunpacked -= framestoup;
     }

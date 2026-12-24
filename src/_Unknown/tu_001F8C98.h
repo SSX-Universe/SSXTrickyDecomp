@@ -37,7 +37,7 @@ public:
     void setDVDPictures(void* shapes);
 
     // Load file `file` of the table and use it at once, or with `async` set only start loading it
-    // (func_001F9D28 finishes).
+    // (finishPictureLoad finishes).
     // Descriptive name: loads the file for setFrontEndPictures, at once or in the background.
     void loadFrontEndPictures(int file, int async);
     // Descriptive name: loads the file for setOverlayPictures, at once or in the background.
@@ -67,6 +67,7 @@ public:
 };
 
 // Finishes a load that was only started: 1 when nothing is left to load.
-int func_001F9D28(void* pictures);
+// Descriptive name: finishes a load in the background.
+int finishPictureLoad(void* pictures);
 
 #endif /* UNKNOWN_TU_001F8C98_H */

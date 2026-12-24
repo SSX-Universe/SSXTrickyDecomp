@@ -370,7 +370,7 @@ void func_002E0C90(int frames)
     SNDFXDELAY* pdelay;
 
     if (sndmix.Unknown1C != 0) {
-        func_002DECAC(sndmix.Unknown1C, sndfx.bus[0], frames * 4);
+        SNDI_memcpy(sndmix.Unknown1C, sndfx.bus[0], frames * 4);
         memset(sndfx.bus[0], 0, frames * 4);
         return;
     }
@@ -428,19 +428,19 @@ void func_002E0C90(int frames)
             if (sndmix.mc.Unknown4 != 0) {
                 func_002E4F18(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[2], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[2], frames * 4);
             }
         } else if (sndfxnumdelays[2] != 0) {
             if (sndmix.mc.Unknown4 != 0) {
                 func_002E4F18(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[1], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[1], frames * 4);
             }
         } else {
             if (sndmix.mc.Unknown4 != 0) {
                 func_002E4F18(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
             } else {
-                func_002DECAC(sndmix.pmixbuf[i], sndfx.bus[0], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[0], frames * 4);
             }
         }
     }

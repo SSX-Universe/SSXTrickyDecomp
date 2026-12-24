@@ -7,9 +7,12 @@
 #include "ai/airefman.h"
 #include "object/objunknown346488.h"
 
-void func_00260060(cAIUnknownRefMan* man, void* object);
-void func_0025FED0(cAIUnknownRefMan* man, void* object);
-void func_00260108(cAIUnknownRefMan* man, void* object);
+// Descriptive name: marks a group's instances as active without starting anything.
+void markGroupActive(cAIUnknownRefMan* man, void* object);
+// Descriptive name: marks a group's instances as active and starts their scripts.
+void activateGroup(cAIUnknownRefMan* man, void* object);
+// Descriptive name: marks a group's instances as inactive and runs their end scripts.
+void deactivateGroup(cAIUnknownRefMan* man, void* object);
 
 class cAIWorld;
 

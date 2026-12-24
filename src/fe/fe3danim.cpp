@@ -121,13 +121,14 @@ void cFE3DMovieGeometry::render(int value)
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + Unknown70);
         if (Unknown0B0 >= 0) {
-            int material = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->func_002001C8(Unknown0B0);
+            int material =
+                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->getMaterial(Unknown0B0);
             graphics->SetBlendMode(3);
             tLightMats lights;
             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
             t4Vector colour(0.0f, 0.0f, 0.0f, 0.0f);
-            func_001CE140(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
+            setLightMats(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
             graphics->RenderModel(Unknown0A0->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
                                   Unknown0A0->m_fmTransform, &lights.Matrix0, 0, 0);
         } else {
@@ -270,8 +271,8 @@ INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC14cAIUnknownView);
 #ifdef SKIP_ASM
 void cFE3DCamera::drawWorld(const cAIUnknownView* view)
 {
-    func_00260278(&gCourseData, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
-    func_00260458(&gCourseData, view, Unknown0A8);
+    listGroupsNear(&gCourseData, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
+    clipGroups(&gCourseData, view, Unknown0A8);
 }
 #endif
 

@@ -49,9 +49,9 @@ void func_002E3FE0(HPFSTATE* phps, int frequency, int rate)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E4238);
+INCLUDE_ASM("_Unknown/tu_002E3FE0", SFILTER_modifyHPFFIR8);
 #ifdef SKIP_ASM
-void func_002E4238(HPFSTATE* phps, int frequency, int rate)
+void SFILTER_modifyHPFFIR8(HPFSTATE* phps, int frequency, int rate)
 {
     phps->fir.gain = 1.0f;
     func_002E3FE0(phps, frequency, rate);
@@ -67,10 +67,10 @@ void func_002E4260(HPFSTATE* phps, int frequency, int rate, float gain)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E3FE0", func_002E4280);
+INCLUDE_ASM("_Unknown/tu_002E3FE0", SFILTER_hpfFIR8);
 #ifdef SKIP_ASM
 // The high-pass filter's process function.
-int func_002E4280(void* pstate, int frames, short* psrc, short* pdst, int requester)
+int SFILTER_hpfFIR8(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
     HPFSTATE* phps = (HPFSTATE*)pstate;
     int result;
@@ -81,7 +81,7 @@ int func_002E4280(void* pstate, int frames, short* psrc, short* pdst, int reques
             return result;
         }
     }
-    func_002E3CE8(&phps->fir, frames, psrc, pdst);
+    SNDI_fir8(&phps->fir, frames, psrc, pdst);
     return frames;
 }
 #endif

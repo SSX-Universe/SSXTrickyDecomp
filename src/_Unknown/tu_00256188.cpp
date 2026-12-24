@@ -9,9 +9,9 @@
 #include "realmem.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_00256188__12cAIUnknown24);
+INCLUDE_ASM("_Unknown/tu_00256188", initSurfaces__12cAIUnknown24);
 #ifdef SKIP_ASM
-void cAIUnknown24::func_00256188()
+void cAIUnknown24::initSurfaces()
 {
     for (int i = 0; i < 20; i++) {
         Unknown000[i].Gravity = 980.0f;
@@ -599,9 +599,9 @@ int cUnknown346480::GetVi1()
 cUnknown346480 gPatchTessellator;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$func_00256188__12cAIUnknown24);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$initSurfaces__12cAIUnknown24);
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$func_00256188__12cAIUnknown24);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$initSurfaces__12cAIUnknown24);
 
 INCLUDE_ASM("_Unknown/tu_00256188", _$_14cUnknown346480);
 #ifdef SKIP_ASM

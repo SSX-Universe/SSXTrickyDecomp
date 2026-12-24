@@ -34,7 +34,7 @@ extern int gNumCollideEmitters[];
 int bxStringHash(char* name);
 void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights); // draws it
 // The course's light at a point: an ambient colour, three colours and three directions.
-void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
+void getLightsAt(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 // render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
 void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
@@ -134,7 +134,7 @@ cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* data) : cControllerNo
     data->read(reinterpret_cast<char*>(static_cast<cRollerNodeState*>(this)), sizeof(cRollerNodeState));
     cRigidBody::readFromReplayFrame(data);
     Unknown150 = *gCourseData.getSphereTreeInfo(Instance)->Trees;
-    Unknown150.func_00239D60(getBodyPose().func_00250428());
+    Unknown150.func_00239D60(getBodyPose().toMatrix());
     Unknown2A0 = Unknown150.transCenter
                  - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
     Unknown2B0 = Unknown150.transCenter
@@ -218,7 +218,7 @@ void cRollerNode::update()
     stepMotion(1.0f / 60.0f, force, torque);
     updateMOI();
     updateImplicit();
-    Unknown150.func_00239D60(getBodyPose().func_00250428());
+    Unknown150.func_00239D60(getBodyPose().toMatrix());
     Unknown2A0 = Unknown150.transCenter
                  - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
     Unknown2B0 = Unknown150.transCenter
@@ -374,15 +374,15 @@ void cRollerNode::render()
             return;
         }
         tLightMats lights;
-        t4Matrix matrix = getBodyPose().func_00250428();
+        t4Matrix matrix = getBodyPose().toMatrix();
         t4Vector ambient;
         t4Vector colours[3];
         t4Vector directions[3];
         t4Vector position = getMatrixPosition(matrix);
-        func_0025A160(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+        getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
                       reinterpret_cast<tBoarderRenderVector*>(colours),
                       reinterpret_cast<tBoarderRenderVector*>(directions));
-        func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
+        setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         turnLightMats(&lights, &matrix);
         renderInstance(&gCourseData, Instance, &matrix, &lights);
@@ -591,7 +591,7 @@ cRailNode::~cRailNode()
     Instance->m_iFlags |= Instance->m_iFlags >> 16;
     Instance->m_iFlags |= 2;
     if (StateRail != -1) {
-        tRailResource* rail = func_002609B0(&gCourseData.Resolver.RefMan, StateRail);
+        tRailResource* rail = getRail(&gCourseData.Resolver.RefMan, StateRail);
         unsigned int flags = rail->Flags;
         rail->Flags = (flags & 0xFFFF0000) | (flags >> 16);
     }
@@ -651,7 +651,7 @@ INCLUDE_ASM("object/railmannode", enableRail__9cRailNode);
 void cRailNode::enableRail()
 {
     if (StateRail != -1) {
-        func_002609B0(&gCourseData.Resolver.RefMan, StateRail)->Flags |= 1;
+        getRail(&gCourseData.Resolver.RefMan, StateRail)->Flags |= 1;
     }
 }
 #endif
@@ -661,7 +661,7 @@ INCLUDE_ASM("object/railmannode", disableRail__9cRailNode);
 void cRailNode::disableRail()
 {
     if (StateRail != -1) {
-        func_002609B0(&gCourseData.Resolver.RefMan, StateRail)->Flags &= ~1;
+        getRail(&gCourseData.Resolver.RefMan, StateRail)->Flags &= ~1;
     }
 }
 #endif
@@ -2836,12 +2836,15 @@ void cMeshAnimNode::render()
         t4Vector ambient;
         if (Unknown6C0) {
             t4Vector position = getMatrixPosition(*Unknown6C0);
-            func_0025A160(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient), reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
         } else {
             t4Vector position = getMatrixPosition(Instance->m_fmTransform);
-            func_0025A160(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient), reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
         }
-        func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2], &colours[2]);
+        setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
+            &colours[2]);
         turnLightMats(&lights, &Instance->m_fmTransform);
         graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, &lights.Matrix0, matrices, 0);
     }
@@ -3369,7 +3372,7 @@ INCLUDE_ASM("object/railmannode", render__10cMovieNode);
 void cMovieNode::render()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    int material = cAppMan::TheAppMan->Unknown730->VideoStreamMan->func_002001C8(Unknown2C);
+    int material = cAppMan::TheAppMan->Unknown730->VideoStreamMan->getMaterial(Unknown2C);
     graphics->SetBlendMode(3);
     graphics->RenderModel(Instance->m_Model,
                           reinterpret_cast<const tMaterialBlockRecord*>(material), Instance->m_fmTransform,
@@ -3417,11 +3420,11 @@ INCLUDE_ASM("object/railmannode", applyRailState__12cRailManNodei);
 // Sets or clears the flag of the rail's resource that says whether the rail is on.
 void cRailManNode::applyRailState(int index)
 {
-    func_002609B0(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0);
+    getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0);
     if (RailInfo[index].Unknown2) {
-        func_002609B0(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0)->Flags |= 1;
+        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0)->Flags |= 1;
     } else {
-        func_002609B0(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0)->Flags &= ~1;
+        getRail(&gCourseData.Resolver.RefMan, RailInfo[index].Unknown0)->Flags &= ~1;
     }
 }
 #endif
@@ -3432,7 +3435,7 @@ cRailManNode::~cRailManNode()
 {
     for (int i = 0; i < 128; i++) {
         if (RailInfo[i].Unknown0 != -1) {
-            tRailResource* rail = func_002609B0(&gCourseData.Resolver.RefMan, RailInfo[i].Unknown0);
+            tRailResource* rail = getRail(&gCourseData.Resolver.RefMan, RailInfo[i].Unknown0);
             unsigned int flags = rail->Flags;
             rail->Flags = (flags & 0xFFFF0000) | (flags >> 16);
         }

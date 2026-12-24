@@ -315,7 +315,7 @@ void cFlakeSpinnerLoad::unknownSlot5()
             FadeAlpha = 0.0f;
         }
     }
-    Unknown178.func_001F12D0();
+    Unknown178.update();
 }
 #endif
 
@@ -341,7 +341,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
             D_00337FE8.Colour.G = 216.0f / 255.0f;
             D_00337FE8.Colour.B = 142.0f / 255.0f;
         }
-        func_0014EED0(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
+        drawPictureScaled(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
     }
 }
 #endif
@@ -471,13 +471,13 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x, y, 640.0f, 80.0f - height);
         D_00337FE8.drawRect(x, y + 80.0f - height, 120.0f, height);
-        func_0014EED0(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
-        func_0014EED0(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
-        func_0014EED0(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
+        drawPictureScaled(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
         x += 8.0f;
         y += 8.0f;
         D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
@@ -488,13 +488,13 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x, y + 400.0f, 120.0f, height);
-        func_0014EED0(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
-        func_0014EED0(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
-        func_0014EED0(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         D_00337FE8.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
         x += 8.0f;
@@ -977,7 +977,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c1PTrackLoad);
 #ifdef SKIP_ASM
 int c1PTrackLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownE24 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1112,7 +1112,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
         gpBXAudio->StopLoadingSound(1);
     }
@@ -1151,21 +1151,21 @@ void c1PTrackLoad::unknownSlot7()
         graphics->SetDrawLayer(8);
         D_00337FE8.setColour(1.0f, 0.45f, 0.45f, 0.45f);
         D_00337FE8.Colour.A *= Unknown40C.getValue(6);
-        func_0014EED0(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
+        drawPictureScaled(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
         float width = Slots[1].ScaleX * 1.8f;
         float height = Slots[1].ScaleY * scale;
         graphics->SetDrawLayer(9);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         float size = Unknown40C.getValue(7);
         if (getLoadTrack() != 7) {
-            func_0014EED0(&Slots[2], width * D_0032B390.func_0016B6D8(getLoadTrack()) + 320.0f,
+            drawPictureScaled(&Slots[2], width * D_0032B390.func_0016B6D8(getLoadTrack()) + 320.0f,
                           height * D_0032B390.func_0016B7B0(getLoadTrack()) + 0.0f, 0x60, size, size);
         }
         graphics->SetDrawLayer(8);
         D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A *= Unknown40C.getValue(2);
         if (mode == 4 || mode == 5) {
-            func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+            drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         }
         drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
     }
@@ -1284,7 +1284,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c2PTrackLoad);
 #ifdef SKIP_ASM
 int c2PTrackLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown40C = true;
         setSpinnerSlots(this, Unknown04);
         Unknown04->copyPicture(0xC7, 0x11);
@@ -1567,7 +1567,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c1PFELoad);
 #ifdef SKIP_ASM
 int c1PFELoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownF14 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1664,7 +1664,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__9c1PFELoad);
 void c1PFELoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
         gpBXAudio->StopLoadingSound(0);
     }
@@ -1686,7 +1686,7 @@ void c1PFELoad::unknownSlot7()
         white.G = 1.0f;
         white.B = 1.0f;
         D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
     }
 }
@@ -1800,7 +1800,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c2PFELoad);
 #ifdef SKIP_ASM
 int c2PFELoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown116C = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1917,7 +1917,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__9c2PFELoad);
 void c2PFELoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
         gpBXAudio->StopLoadingSound(0);
     }
@@ -2039,7 +2039,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 int cFELoadFromQuit::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown1E60 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2089,7 +2089,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
         gpBXAudio->StopLoadingSound(0);
     }
@@ -2111,7 +2111,7 @@ void cFELoadFromQuit::unknownSlot7()
         white.G = 1.0f;
         white.B = 1.0f;
         D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
     }
 }
@@ -2192,7 +2192,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 int cTrickTutorialLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         Unknown9EC = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2223,7 +2223,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__18cTrickTutorialLoad);
 void cTrickTutorialLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
         gpBXAudio->StopLoadingSound(1);
     }
@@ -2245,7 +2245,7 @@ void cTrickTutorialLoad::unknownSlot7()
         white.G = 1.0f;
         white.B = 1.0f;
         D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
+        drawPictureScaled(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->Unknown08);
     }
 }
@@ -2284,8 +2284,8 @@ void cTrickTutorialLoad::unknownSlot8()
             Font0.righttext(130.0f, 309.0f, LOCALE_getstr(getTexts(), 0xC83), 1.0f);
             Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), 0xC8E), 1.0f);
         }
-        func_0014EED0(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
-        func_0014EED0(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
+        drawPictureScaled(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
         Font0.text(190.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
         Font0.text(360.0f, 125.0f, LOCALE_getstr(getTexts(), 0xC8D), 1.0f);
         Font0.righttext(310.0f, 320.0f, LOCALE_getstr(getTexts(), 0xC8B), 1.0f);
@@ -2344,7 +2344,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 int cRiderRankingLoad::unknownSlot10()
 {
-    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && finishPictureLoad(Unknown04)) {
         UnknownD70 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2409,7 +2409,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
-    Unknown40C.func_001F12D0();
+    Unknown40C.update();
     if (cAppMan::TheAppMan->Unknown08 == 9) {
         gpBXAudio->StopLoadingSound(0);
     }
@@ -2431,7 +2431,7 @@ void cRiderRankingLoad::unknownSlot7()
         white.G = 1.0f;
         white.B = 1.0f;
         D_00337FE8.setColour(white);
-        func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+        drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->Unknown00 == 1) {
             drawPanel(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);

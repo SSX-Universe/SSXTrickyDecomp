@@ -2355,7 +2355,7 @@ void cBoarderRender::update()
 
 INCLUDE_ASM("ai/boarderrender", updateLights__14cBoarderRender);
 #ifdef SKIP_ASM
-void func_0025A160(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
+void getLightsAt(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
     tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
@@ -2364,7 +2364,7 @@ void cBoarderRender::updateLights()
     {
         t4vect line[2];
         line[0] = line[1] = Unknown4AA0.Rows[3];
-        func_0025A160(&gCourseData, line, &Unknown400, Unknown410, Unknown440);
+        getLightsAt(&gCourseData, line, &Unknown400, Unknown410, Unknown440);
     }
     cAIUnknown2C* world = cAppMan::TheAppMan->Unknown730->Unknown2C;
     t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
@@ -2469,12 +2469,12 @@ void cBoarderHandler::renderEffects()
     if (Unknown020.isDrawable()) {
         tBoarderRenderMatrix newest;
         getHandPoints(&newest);
-        Unknown020.func_001F08D0(&newest);
+        Unknown020.draw(&newest);
     }
     if (Unknown200.isDrawable() && !Unknown464->Unknown78) {
         tBoarderRenderMatrix newest;
         getBoardPoints(&newest);
-        Unknown200.func_001F08D0(&newest);
+        Unknown200.draw(&newest);
     }
     Unknown3E0->render();
     if (cAppMan::TheAppMan->Unknown730->Unknown298 >= 2 && cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C >= 2 && getUnknown41C(this) == 1) {
@@ -2514,7 +2514,10 @@ void cBoarderHandler::renderEffects()
         cAppMan::TheAppMan->Unknown724->SetShinyBoarder(false);
     }
     tLightMats lights;
-    func_001CE140(&lights, reinterpret_cast<const t4Vector*>(&Unknown400), reinterpret_cast<const t4Vector*>(&Unknown440[0]), reinterpret_cast<const t4Vector*>(&Unknown410[0]), reinterpret_cast<const t4Vector*>(&Unknown440[1]), reinterpret_cast<const t4Vector*>(&Unknown410[1]), reinterpret_cast<const t4Vector*>(&Unknown440[2]), reinterpret_cast<const t4Vector*>(&Unknown410[2]));
+    setLightMats(&lights, reinterpret_cast<const t4Vector*>(&Unknown400),
+        reinterpret_cast<const t4Vector*>(&Unknown440[0]), reinterpret_cast<const t4Vector*>(&Unknown410[0]),
+        reinterpret_cast<const t4Vector*>(&Unknown440[1]), reinterpret_cast<const t4Vector*>(&Unknown410[1]),
+        reinterpret_cast<const t4Vector*>(&Unknown440[2]), reinterpret_cast<const t4Vector*>(&Unknown410[2]));
     graphics->SetViewportZBias(-35.02286f, Position);
     if (Unknown448 < 0.95f) {
         graphics->SetLightMats(lights);

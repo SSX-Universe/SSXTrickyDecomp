@@ -14,7 +14,7 @@ Source: every `cvt.w.s` in `asm/` (781 sites). Only the 511 followed by `mfc1` w
 
 **Mixed units ($f4 / other)**: _Unknown/tu_001C7E90 2/6, _Unknown/tu_001EA408 1/30, ai/boarder 2/6, bx/text_00127298 1/13, bx/text_001CC088 2/2, bx/text_00259030 10/2, render/bxps2tex 5/1, render/ps2graphicsman 20/62, snd/ps2/dtsencoder 2/5, sound/bxaudio 41/13, ui/hudoverlay 5/4, ui/overlayman 5/10
 
-**Functions that mix them ($f4 / other)**: func_001C9740 2/1, drawSun 1/16, render__21cAIUnknown3E0Part1C20 1/7, placeHalos 2/2, func_0025A160 2/2, DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB 1/9, FlipDisplayBuffers__15cPS2GraphicsManbb 3/1, DrawCharShadowModel 1/3, func_002D76D0 1/1, func_002D7F38 1/1, func_0020E730 1/1, drawPictures 1/1, func_001B1278 4/2
+**Functions that mix them ($f4 / other)**: func_001C9740 2/1, drawSun 1/16, render__21cAIUnknown3E0Part1C20 1/7, placeHalos 2/2, getLightsAt 2/2, DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB 1/9, FlipDisplayBuffers__15cPS2GraphicsManbb 3/1, DrawCharShadowModel 1/3, func_002D76D0 1/1, func_002D7F38 1/1, func_0020E730 1/1, drawPictures 1/1, func_001B1278 4/2
 
 ## 2. Is $f4 just the first free register?
 
@@ -70,14 +70,14 @@ No C++ body yet (53):
 | _Unknown/tu_001C7E90 | `func_001C9740` | 2 |
 | _Unknown/tu_001EA408 | `drawSun` | 1 |
 | _Unknown/tu_002008F8 | `renderPatches__FP17cObjUnknown346488` | 4 |
-| _Unknown/tu_0025EC60 | `func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi` | 2 |
+| _Unknown/tu_0025EC60 | `listGroupsNear__FP17cObjUnknown346488PC14cAIUnknownViewi` | 2 |
 | bx/text_00127298 | `render__21cAIUnknown3E0Part1C20` | 1 |
 | bx/text_00194138 | `draw` | 2 |
 | bx/text_00194138 | `draw` | 2 |
 | bx/text_001CC088 | `placeHalos` | 2 |
 | bx/text_00259030 | `getGroundHeight` | 2 |
 | bx/text_00259030 | `splineIntersect` | 2 |
-| bx/text_00259030 | `func_0025A160` | 2 |
+| bx/text_00259030 | `getLightsAt` | 2 |
 | bx/text_00259030 | `terrainIntersect` | 2 |
 | bx/text_00259030 | `staticObjectIntersect` | 2 |
 | fe/fe3dstates_character | `createBestsPage` | 3 |

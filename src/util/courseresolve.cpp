@@ -12,7 +12,7 @@
 #include "realmem.h"
 
 extern const char D_003A7B58[]; // ".pbd"
-int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
+int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
 
 INCLUDE_ASM("util/courseresolve", loadCourse__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
@@ -138,7 +138,7 @@ INCLUDE_ASM("util/courseresolve", setTextures__21cCourseResolveUnknownP14cCourse
 void cCourseResolveUnknown::setTextures(cCourseResolve* resolve, const char* path)
 {
     int* textures;
-    if (!func_002609D0(reinterpret_cast<cAIUnknownRefMan*>(&gCourseData), path, &textures)) {
+    if (!loadShapeTextures(reinterpret_cast<cAIUnknownRefMan*>(&gCourseData), path, &textures)) {
         return;
     }
     cAIUnknownRefMan* man = reinterpret_cast<cAIUnknownRefMan*>(resolve);
