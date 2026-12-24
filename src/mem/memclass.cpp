@@ -2,10 +2,10 @@
 
 #ifdef SKIP_ASM
 #include "memclass.h"
+#include "memvars.h"
 #include "realthread.h"
 #include "stdio.h"
 
-extern int mb_default; // the default memory flags
 #endif
 
 INCLUDE_ASM("mem/memclass", func_002CD250);

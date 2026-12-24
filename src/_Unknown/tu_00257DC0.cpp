@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00257DC0.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 #include "ai/ai.h"
 #include "ai/boarderhandler.h"
 #include "intersect/worldline.h"

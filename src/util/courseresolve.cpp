@@ -14,6 +14,50 @@
 extern const char D_003A7B58[]; // ".pbd"
 int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
 
+// The sky models' file names, by file id.
+const char* kCourseFileNames[12] = {
+    "gari_sky", "snow_sky", "elysium_sky", "mesa_sky", "merquer_sky", "aloha_sky",
+    "pipe_sky", "untrack_sky", "megaple_sky", "bigair_sky", "trick_sky", "alaska_sky",
+};
+
+INCLUDE_ASM("util/courseresolve", init__16cCourseResolvers);
+#ifdef SKIP_ASM
+// Empties every resolver (slot 1) and forgets the loaded courses.
+void cCourseResolvers::init()
+{
+    for (int i = 0; i < 10; i++) {
+        getResolver(i)->InitCopy_();
+    }
+    setNumLoaded(0);
+}
+#endif
+
+INCLUDE_ASM("util/courseresolve", freeAll__16cCourseResolvers);
+#ifdef SKIP_ASM
+// Frees every loaded course, the last one first.
+void cCourseResolvers::freeAll()
+{
+    for (int i = 9; i >= 0; i--) {
+        free(i);
+    }
+    setNumLoaded(0);
+}
+#endif
+
+INCLUDE_ASM("util/courseresolve", free__16cCourseResolversi);
+#ifdef SKIP_ASM
+// Frees the data of one course.
+void cCourseResolvers::free(int index)
+{
+    cCourseResolve* resolve = getResolver(index);
+    delete[] reinterpret_cast<char*>(resolve->RefMan.Header);
+    resolve->InitCopy_();
+    if (index == getNumLoaded() - 1) {
+        setNumLoaded(getNumLoaded() - 1);
+    }
+}
+#endif
+
 INCLUDE_ASM("util/courseresolve", loadCourse__16cCourseResolversi);
 #ifdef SKIP_ASM
 // Loads the files of the course with this id into the slots.
@@ -175,13 +219,13 @@ void cCourseResolvers::setTextures(cCourseResolve* resolve, const char* path)
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$loadCourse__16cCourseResolversi);
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$kCourseFileNames);
 #ifdef SKIP_ASM
 // The global; the compiler writes its destructor call here and its constructor in the next function.
 cCourseResolvers gCourseResolver;
 #endif
 
-INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$loadCourse__16cCourseResolversi);
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$kCourseFileNames);
 
 INCLUDE_ASM("util/courseresolve", _$_16cCourseResolvers);
 

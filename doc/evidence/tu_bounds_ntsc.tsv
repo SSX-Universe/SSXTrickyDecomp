@@ -47,7 +47,7 @@ start	end	functions	file	named_by	weight	chunks	classes
 00178240	00178DC8	16			35	356	CamAnimation,cCamControl
 00178FA0	00179068	5			8	363	
 00179860	0017A208	20	input/input	classes	20	389	cInput
-0017A420	0017ABC0	36	input/ps2pad	classes	20	390	cPadDevice
+0017A420	0017ABC0	36	input/padcache	classes	20	390	cPadDevice
 0017AD10	0017B748	13			19	391	cPS2Device
 0017B748	0017CC08	57	bx/appman	classes	45	392,401	cAppMan,cApplication
 0017CFE0	0017E0F8	68			25	402,403	cBxSortObjNode

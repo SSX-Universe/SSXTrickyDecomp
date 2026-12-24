@@ -10,7 +10,7 @@
 #include "math/matrix.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
-#include "_Unknown/tu_00198810.h"
+#include "object/animobject.h"
 #include "ui/overlaycolours.h"
 
 // Four more colours of this file's own, and the order retail's initialiser sets them up in. Descriptive names.

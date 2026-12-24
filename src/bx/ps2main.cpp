@@ -15,13 +15,13 @@
 #include "realtimer.h"
 
 // Descriptive name: The end of the marked memory before the heap.
-extern unsigned int* gPreHeapEnd;
+static unsigned int* gPreHeapEnd;
 // Descriptive name: The start of the marked memory before the heap.
-extern unsigned int* gPreHeapStart;
+static unsigned int* gPreHeapStart;
 // Descriptive name: The start of the marked memory after the heap.
-extern unsigned int* gPostHeapStart;
+static unsigned int* gPostHeapStart;
 // Descriptive name: The end of the marked memory after the heap.
-extern unsigned int* gPostHeapEnd;
+static unsigned int* gPostHeapEnd;
 
 void debug_printf(const char* format, ...);
 

@@ -121,7 +121,7 @@ public:
     void AddUploadPacket(int textureId, unsigned long*& packet, int value);
     // Descriptive name: Adds the upload of a texture's palette.
     void AddClutUploadPacket(int textureId, unsigned long*& packet, int value);
-    // The texture swizzle (SSX 3's names), in _Unknown/tu_001FB4E0.
+    // The texture swizzle (SSX 3's names), in render/ps2screentint.
     int Swizzle4Block(unsigned char* src, unsigned char* dst);
     int Swizzle8Block(unsigned char* src, unsigned char* dst);
     int Swizzle4Tile(int width, int height, unsigned char* src, unsigned char* dst);

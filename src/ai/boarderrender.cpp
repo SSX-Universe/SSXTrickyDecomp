@@ -18,10 +18,10 @@
 #include "render/lightman.h"
 #include "render/graphicsman.h"
 #include "render/particleman.h"
-#include "_Unknown/tu_00203E98.h"
+#include "animation/boardermodel.h"
 #include "main/game.h"
 #include "object/objunknown346488.h"
-#include "_Unknown/tu_001C7E90.h"
+#include "render/bxshadow.h"
 
 #endif
 
