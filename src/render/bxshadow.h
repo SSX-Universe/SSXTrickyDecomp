@@ -4,8 +4,7 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 
-// The rider's shadow, with a frame texture of its own (SSX 3's cPlayerShadow, from render/bxshadow: the class, member and function names are SSX 3's). Tricky's
-// allocation calls it "BoaderShadow". Size 0x180.
+// The rider's shadow, with a frame texture of its own.
 class cPlayerShadow {
 public:
     cPlayerShadow();
@@ -13,7 +12,7 @@ public:
                                    const t4Matrix* skelMatrices, const t4Vector* boardCorners);
     void AddShadow(); // queues it with the graphics manager's patch manager
     void LockShadowTexture(); // makes its texture if it has none
-    int GetShadowLockTID() const { return mLockTexture; } // PSP name (from SSX 3)
+    int GetShadowLockTID() const { return mLockTexture; }
 
     /* 0x000 */ t3Vector mObjUp;
     /* 0x00C */ t3Vector mProjPos;

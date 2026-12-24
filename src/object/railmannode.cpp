@@ -2986,11 +2986,11 @@ void cEmitterNode::update()
         delete this;
         return;
     }
-    if (Effect.Unknown00 < 0.0f) {
+    if (Effect.Duration < 0.0f) {
         Effect.update();
     } else {
         Effect.update();
-        if (Effect.Unknown00 <= 0.0f) {
+        if (Effect.Duration <= 0.0f) {
             delete this;
         }
     }
@@ -3023,8 +3023,8 @@ cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParti
 {
     Unknown2C = data;
     Effect.init(inst->m_fmTransform, data);
-    if (Effect.Unknown00 < 0.0f) {
-        Effect.func_001D8AC8(0.0f);
+    if (Effect.Duration < 0.0f) {
+        Effect.setTime(0.0f);
     }
 }
 #endif
@@ -3049,12 +3049,12 @@ INCLUDE_ASM("object/railmannode", update__13cParticleNode);
 #ifdef SKIP_ASM
 void cParticleNode::update()
 {
-    if (Effect.Unknown00 < 0.0f) {
+    if (Effect.Duration < 0.0f) {
         Effect.update();
         return;
     }
     Effect.update();
-    if (Effect.Unknown00 <= 0.0f) {
+    if (Effect.Duration <= 0.0f) {
         expire(true);
     }
 }
@@ -3065,8 +3065,8 @@ INCLUDE_ASM("object/railmannode", signal__13cParticleNodeif);
 void cParticleNode::signal(int signal, float arg)
 {
     if (signal == 1) {
-        if (Effect.Unknown00 < 0.0f) {
-            Effect.func_001D8AC8(arg);
+        if (Effect.Duration < 0.0f) {
+            Effect.setTime(arg);
         }
     } else {
         cControllerNode::signal(signal, arg);
@@ -3252,7 +3252,7 @@ void cCollideEmitterNode::update()
         return;
     }
     Effect.update();
-    if (Effect.Unknown00 <= 0.0f) {
+    if (Effect.Duration <= 0.0f) {
         delete this;
     }
 }
@@ -3373,7 +3373,7 @@ void cMovieNode::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int material = cAppMan::TheAppMan->Game->VideoStreamMan->getMaterial(Unknown2C);
-    graphics->SetBlendMode(3);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->RenderModel(Instance->m_Model,
                           reinterpret_cast<const tMaterialBlockRecord*>(material), Instance->m_fmTransform,
                           &Instance->Unknown40, 0, 0);

@@ -10,8 +10,8 @@ cFont::cFont(int memFlags)
     TextureID = -1;
     Glyphs = 0;
     ScaleY = ScaleX = 1.0f;
-    Unknown20 = 0;
-    Unknown24 = 0;
+    ShiftX = 0;
+    ShiftY = 0;
 }
 #endif
 
@@ -20,8 +20,8 @@ INCLUDE_ASM("render/fontload", __5cFontPCci);
 cFont::cFont(const char* fileName, int memFlags)
 {
     Glyphs = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
+    ShiftX = 0;
+    ShiftY = 0;
     TextureID = -1;
     ScaleY = ScaleX = 1.0f;
     loadFont(fileName, 0);

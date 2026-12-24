@@ -7,9 +7,9 @@
 // files.
 #endif
 
-INCLUDE_ASM("render/picturecoords", func_001F1520__11cPictureMan);
+INCLUDE_ASM("render/picturecoords", clearPictures__11cPictureMan);
 #ifdef SKIP_ASM
-void cPictureMan::func_001F1520()
+void cPictureMan::clearPictures()
 {
     for (int i = 0; i < 200; i++) {
         Pictures[i].TextureId = -1;
@@ -17,14 +17,14 @@ void cPictureMan::func_001F1520()
     for (int i = 0; i < 10; i++) {
         TextureIds[i] = -1;
     }
-    Unknown1610 = 0;
+    SparePictures = 0;
 }
 #endif
 
-INCLUDE_ASM("render/picturecoords", func_001F1580__11cPictureMan);
+INCLUDE_ASM("render/picturecoords", placeFrontEndPictures__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the menus.
-void cPictureMan::func_001F1580()
+void cPictureMan::placeFrontEndPictures()
 {
     Pictures[3] = tOverlayRecord(-1, 24.0f, 29.0f, 140.5f / 256.0f, 170.5f / 256.0f, 193.5f / 256.0f, 168.5f / 256.0f);
     Pictures[4] = tOverlayRecord(-1, 24.0f, 29.0f, 140.5f / 256.0f, 193.5f / 256.0f, 170.5f / 256.0f, 168.5f / 256.0f);
@@ -128,9 +128,9 @@ void cPictureMan::func_001F1580()
     Pictures[102] = tOverlayRecord(-1, 255.0f, 255.0f, 0.5f / 256.0f, 255.5f / 256.0f, 0.5f / 256.0f, 255.5f / 256.0f);
     Pictures[103] = tOverlayRecord(-1, 255.0f, 255.0f, 0.5f / 256.0f, 0.5f / 256.0f, 255.5f / 256.0f, 255.5f / 256.0f);
     Pictures[123] = tOverlayRecord(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
-    Unknown1610 = &Pictures[124];
+    SparePictures = &Pictures[124];
     for (int i = 0; i < 10; i++) {
-        Unknown1610[i] = tOverlayRecord(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
+        SparePictures[i] = tOverlayRecord(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     }
     Pictures[134] = tOverlayRecord(-1, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f);
     Pictures[104] = tOverlayRecord(-1, 128.0f, 113.0f, 1.0f / 256.0f, 1.0f / 256.0f, 255.0f / 256.0f, 225.0f / 256.0f);
@@ -155,10 +155,10 @@ void cPictureMan::func_001F1580()
 }
 #endif
 
-INCLUDE_ASM("render/picturecoords", func_001F4440__11cPictureMan);
+INCLUDE_ASM("render/picturecoords", placeOverlayPictures__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the race display.
-void cPictureMan::func_001F4440()
+void cPictureMan::placeOverlayPictures()
 {
     Pictures[0] = tOverlayRecord(-1, 25.0f, 28.0f, 182.5f / 256.0f, 179.5f / 256.0f, 203.5f / 256.0f, 209.5f / 256.0f);
     Pictures[1] = tOverlayRecord(-1, 25.0f, 26.0f, 0.5f / 256.0f, 101.5f / 256.0f, 125.5f / 256.0f, 25.5f / 256.0f);
@@ -319,14 +319,14 @@ void cPictureMan::func_001F4440()
     Pictures[136] = tOverlayRecord(-1, 34.0f, 34.0f, 189.5f / 256.0f, 43.5f / 256.0f, 76.5f / 256.0f, 156.5f / 256.0f);
     Pictures[137] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 37.5f / 256.0f, 4.5f / 256.0f, 188.5f / 256.0f);
     Pictures[138] = tOverlayRecord(-1, 34.0f, 34.0f, 155.5f / 256.0f, 4.5f / 256.0f, 37.5f / 256.0f, 188.5f / 256.0f);
-    Unknown1610 = 0;
+    SparePictures = 0;
 }
 #endif
 
-INCLUDE_ASM("render/picturecoords", func_001F7F28__11cPictureMan);
+INCLUDE_ASM("render/picturecoords", placeLoadingPictures__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the loading screens.
-void cPictureMan::func_001F7F28()
+void cPictureMan::placeLoadingPictures()
 {
     Pictures[0] = tOverlayRecord(-1, 178.0f, 114.0f, 0.5f / 256.0f, 0.5f / 256.0f, 177.5f / 256.0f, 113.5f / 256.0f);
     Pictures[1] = tOverlayRecord(-1, 159.0f, 63.0f, 193.5f / 256.0f, 66.5f / 256.0f, 224.5f / 256.0f, 255.5f / 256.0f);
@@ -356,6 +356,6 @@ void cPictureMan::func_001F7F28()
     Pictures[25] = tOverlayRecord(-1, 9.0f, 11.0f, 152.5f / 256.0f, 247.5f / 256.0f, 239.5f / 256.0f, 162.5f / 256.0f);
     Pictures[26] = tOverlayRecord(-1, 1.0f, 11.0f, 152.5f / 256.0f, 248.5f / 256.0f, 248.5f / 256.0f, 162.5f / 256.0f);
     Pictures[27] = tOverlayRecord(-1, 7.0f, 11.0f, 152.5f / 256.0f, 255.5f / 256.0f, 249.5f / 256.0f, 162.5f / 256.0f);
-    Unknown1610 = 0;
+    SparePictures = 0;
 }
 #endif

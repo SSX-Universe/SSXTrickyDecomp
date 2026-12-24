@@ -40,17 +40,17 @@ void func_0026CF28(tFE3DUnknown74* record, int value);
 int isPadConnected(tFE3DUnknown74* record);
 int CheatMatchHelper(const int* buttons, const int* code);
 
-// Descriptive name: Whether the key is Enter ('\r').
+// Descriptive name: Whether the key is Enter.
 int isEnterKey(const int* message);
 // Descriptive name: Whether the key is Escape.
 int isEscapeKey(const int* message);
-// Descriptive name: Whether the pad's key selects ('d' or Enter).
+// Descriptive name: Whether the pad's key selects: X, or Enter on a keyboard.
 int isSelectKey(const tFE3DUnknown74* message);
-// Descriptive name: Whether the pad's key goes back ('b' or Escape).
+// Descriptive name: Whether the pad's key goes back: triangle, or Escape on a keyboard.
 int isBackKey(const tFE3DUnknown74* message);
-// Descriptive name: Whether the pad's key is 'a', which opens the options.
+// Descriptive name: Whether the pad's key is square, which opens the options.
 int isKeyA(const tFE3DUnknown74* message);
-// Descriptive name: Whether the key is 'c'.
+// Descriptive name: Whether the key is circle.
 int isKeyC(const int* message);
 // Descriptive name: Whether the key is up.
 int isUpKey(const int* message);
