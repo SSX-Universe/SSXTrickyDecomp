@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("libgcc/_pure", cxxabi____pure_virtual);
+INCLUDE_ASM("libgcc/_pure", __pure_virtual);
