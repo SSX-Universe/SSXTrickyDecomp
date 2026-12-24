@@ -9,7 +9,7 @@ struct tSemaLock {
     /* 0x4 */ int count;
 };
 // Descriptive name: The owner thread and lock count of each semaphore.
-extern tSemaLock gSemaOwners[]; // by semaphore id
+extern tSemaLock gSemaOwners[256]; // by semaphore id; the kernel has 256
 
 extern "C" {
 int func_002CF468(void);

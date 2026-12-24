@@ -5,7 +5,6 @@
 #include "common.h"
 #include "input/padcache.h"
 #include "bx/asyncbigfile.h"
-#include "ui/overlayrecord.h"
 
 class cPS2GraphicsMan;
 class cAIUnknown72C;

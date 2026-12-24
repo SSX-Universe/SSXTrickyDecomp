@@ -31,7 +31,9 @@ snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
 realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
 _Unknown/tu_002E4510 func_002E45A0
 _Unknown/tu_002C3730 HUFF_decompress__FPCvPvi
+_Unknown/tu_001FF6F0 Update__12cVideoStream
 _Unknown/tu_00203E98 loadTextures__14cAIUnknown4838Pv
 _Unknown/tu_00203E98 func_00204638__FP14tUnknown204638f
 _Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
 _Unknown/tu_00157DA0 loadBank__16cAIUnknown3211A8ii
+_Unknown/tu_00128470 func_0012AE18__8cBoarderf

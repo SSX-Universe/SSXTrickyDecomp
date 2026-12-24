@@ -20,7 +20,6 @@
 #include "video/videomodule.h"
 #include "sound/bxaudio.h"
 #include "sound/icepick/worldtriggermanager.h"
-#include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "string.h"

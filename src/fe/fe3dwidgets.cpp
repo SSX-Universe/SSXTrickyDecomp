@@ -2,6 +2,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "render/unknown337fe8.h"
+#include "ui/overlayrecord.h"
 #endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
@@ -9,6 +11,7 @@
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dsound.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
 #include "render/bxps2tex.h"
@@ -23,7 +26,6 @@ void drawPictureTiled(void* record, float x, float y, float width, float height,
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
-#include "render/unknown337fe8.h"
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -34,8 +36,8 @@ static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
 extern float D_00348468;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
 extern float kNameEntryLastCellScale; // the scale of its last cell's text
-extern unsigned short D_00337E48; // '~': starts a heading of the scrolling text
-extern unsigned short D_00337E50; // '-': starts a line that the scrolling text leaves empty
+extern unsigned short D_00337E48[]; // '~': starts a heading of the scrolling text
+extern unsigned short D_00337E50[]; // '-': starts a line that the scrolling text leaves empty
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
@@ -1618,7 +1620,7 @@ void cFE3DScrollingText::renderText()
     graphics->SetDrawLayer(saved + Unknown70);
     for (int i = 0; i < Unknown1B0; i++) {
         if (Unknown110[i] != -1 &&
-            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) != D_00337E50) {
+            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) != D_00337E50[0]) {
             float alpha = 1.0f;
             if (i == 0) {
                 alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
@@ -1633,7 +1635,7 @@ void cFE3DScrollingText::renderText()
             if (Unknown1A0 == 1) {
                 alpha = 1.0f - alpha;
             }
-            int heading = *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) == D_00337E48;
+            int heading = *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) == D_00337E48[0];
             const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]);
             if (heading) {
                 font = Unknown188;

@@ -107,8 +107,13 @@ Things the second round (2026-12-24) added to the steps:
 - **The checks pair `%hi`/`%lo`** of two of a file's own variables correctly since 2026-12-24, so `snd/ps2/snddrv`'s
   piece is whole. `gTextCursorVisible` (read by `render/font`) stays in asm for another reason: it isn't aligned to 8, so it
   can't start an object's `.data` and belongs to the piece of `D_00337FE8`, which has a constructor.
-- **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
-  `gExtVecs`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
+- **A label inside an object** must not be a variable in another unit's C++ (`tools/check_callees.py` finds it): name the element.
+  `lib/spch/spchsamp` calls `gExtVecs[2]`, which was `D_00348E00`. When the link reports such a label as undefined, the object
+  needs its `size:` in `symbol_addrs.txt`.
+- **Files that hold only data** (`lib/spch/spchdata`, `snd/cmn/sdata`) have a code row of size 0; their evidence is in
+  `doc/evidence/data_only_units.md`.
+- **A gap can show a border.** This compiler aligns a structure's variable to 4, so an unexplained step to 8 or more between two
+  variables is the start of another object.
 
 Not moved yet, and why:
 
@@ -118,8 +123,12 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `snd/cmn/smemman`: its piece is the middle of `sndgs`, the sound library's state.
-- `_Unknown/tu_002BAB58`, `_Unknown/tu_002E4CA0`: no decompiled code uses the piece, so its type isn't known.
+- `_Unknown/tu_002BAB58`: no decompiled code uses the piece, so its type isn't known.
+- `sndmix` (0x358CB8, 464 bytes): it isn't aligned to 64, and `snd/mix/smixer`'s effect state right behind it is, so they can't be
+  one object's. The functions of the effect (0x2E0C10 on) are probably a file of their own.
+- The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
+  a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
+- Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.
 
@@ -212,15 +221,14 @@ library units can both use it.
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
 **Linked: 182 units**, every one verified by the link:
-- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
-  (0x80), `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
+- 54 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C),
+  `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - one of them keeps functions as asm: `_Unknown/tu_00167208` (2);
 - 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
-Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
-tu_0019E7A0, tu_0019C788. tu_001FF6F0 (with `Update__12cVideoStream` as asm) has retail's code; its `.rodata` row is 8
-bytes longer than the compiled section with its padding.
+Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8,
+tu_0019E7A0. tu_001FF6F0 is linked, with `Update__12cVideoStream` as asm.
 
 The Data bar counts the undotted data entries of linked units: 409,908 to 410,020 bytes (63.19% to 63.20%). It
 moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA lines included.
@@ -238,6 +246,12 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
   `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
   worldinttypes, is in retail as a whole at the new addresses.
+- **16 zero bytes before "CircFIFOBuff".** 34 of retail's 84 copies of that string have them in front (0x38E220 in
+  ui/overlayman, for one). All 34 are in files with the type names of the camera classes (CamScene, CamPath, CamCamera),
+  against 3 of the other 50, so they come with the camera headers (camera/camera.h, or one included with it). They are
+  probably two constants of 8 bytes: ui/overlayman, main/lessonman and sound/bxaudio use the first as their `""`,
+  ui/mockupeditor the second. The function they belong to isn't known. These files keep that part of `.rodata` in asm
+  until it is found: no inline is made up for it.
 - **Function order.** In about 75 units retail has functions after the static initialiser that our compile writes before it, in
   source order. GCC writes the inline functions of a header there, when it has to write them at all, so they were inline in
   retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members

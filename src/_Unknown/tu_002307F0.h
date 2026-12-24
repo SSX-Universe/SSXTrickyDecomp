@@ -60,7 +60,6 @@ inline float Dot(const t3vect& a, const t4vect& b)
 void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void fSinCos(float angle, float* sine, float* cosine);
 
-extern int D_0032DE88; // the current track number
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
 extern const int D_003A2750[10];

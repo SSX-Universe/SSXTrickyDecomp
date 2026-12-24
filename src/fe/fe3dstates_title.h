@@ -42,8 +42,7 @@ void func_00262840(tFE3DUnknown70* manager);
 void func_00262890(tFE3DUnknown70* manager);
 void func_001F9CA0(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
-extern int D_0032DE88; // the current track number
-extern char D_003A8AF0[];
+extern const char D_003A8AF0[10];
 extern int D_0032DEA4;
 int func_001F9D28(void* application);
 class tAIUnknownTable;
@@ -88,7 +87,7 @@ extern float D_003481C4;
 extern float D_003481C8;
 extern float D_003481CC;
 extern const char* D_00348038[]; // their real names, or 0
-extern const unsigned short D_00337E48[]; // a tilde: what a question starts with
+extern unsigned short D_00337E48[]; // a tilde: what a question starts with
 extern const char* D_00348068[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.

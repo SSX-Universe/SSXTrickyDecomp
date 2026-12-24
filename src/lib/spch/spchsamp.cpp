@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "spch_internal.h"
 
-extern unsigned int (*D_00348E00)(void);
+extern unsigned int (*gExtVecs[3])(void); // only the last is called, the clock; the type of the others is a guess
 #endif
 
 INCLUDE_ASM("lib/spch/spchsamp", iSPCH_InitSampleRequest);
@@ -76,8 +76,8 @@ unsigned int func_002BEBB0(void)
 {
     unsigned int result = 0;
 
-    if (D_00348E00 != 0) {
-        result = D_00348E00();
+    if (gExtVecs[2] != 0) {
+        result = gExtVecs[2]();
     }
     return result;
 }

@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_002AB860.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dsound.h"
 #include "string.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
