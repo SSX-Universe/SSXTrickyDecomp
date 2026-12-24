@@ -448,3 +448,10 @@ util/menu =__ti17cRGBTitleMenuItem 0x0040B708
 util/menu =__ti19cExpandMenuItemMenu 0x0040B6B8
 util/menu =__ti5cMenu 0x003BBBF8
 util/menu =__ti9cMenuItem 0x003BBC00
+visualfx/snowfall .bss 0x003D0DA0
+visualfx/snowfall =__ti10cErrorMenu 0x0040AC88
+visualfx/snowfall =__ti11cGameModule 0x003BBB58
+visualfx/snowfall =__ti11cLoadModule 0x003BBB60
+visualfx/snowfall =__ti12cSnowFallMan 0x0040BA08
+visualfx/snowfall =__ti14cCourseResolve 0x0040ADA8
+visualfx/snowfall =__ti18SphereTreeBufCache 0x003BBB48

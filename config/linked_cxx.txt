@@ -229,3 +229,4 @@ _Unknown/tu_002010C8
 ai/computer
 path/basepath
 render/ps2bezierman
+visualfx/snowfall
