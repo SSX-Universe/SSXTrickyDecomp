@@ -233,4 +233,5 @@ visualfx/snowfall
 render/lightman
 main/memcard
 bx/ps2main
+render/font
 sound/banksys
