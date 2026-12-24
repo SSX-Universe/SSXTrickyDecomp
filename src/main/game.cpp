@@ -46,7 +46,6 @@ extern float D_00337FF8; // D_00337FE8.Unknown10
 extern int D_0032E5EC; // D_0032B390.Slots
 extern int D_0032CA38; // D_0032B390.Options.Unknown16A0
 extern int D_0032CA3C;
-void divideScreen(cGame* game);
 void func_001782A8(void* control, void* camera);
 void loadTrickDefs();
 void unloadTrickDefs();
@@ -944,161 +943,51 @@ INCLUDE_ASM("main/game", func_00181B20__Fv);
 INCLUDE_ASM("main/game", func_00181B28);
 
 INCLUDE_ASM("main/game", getCamControl__5cGame);
-#ifdef SKIP_ASM
-cCamControl* cGame::getCamControl()
-{
-    return CamControl;
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewMatrix__5cGamei);
-#ifdef SKIP_ASM
-t4Matrix* cGame::getViewMatrix(int index)
-{
-    return &func_00181D40(index)->View.Matrix;
-}
-#endif
 
 INCLUDE_ASM("main/game", toView__5cGameRC8t3Vectori);
-#ifdef SKIP_ASM
-// A point through the view's matrix.
-t3Vector cGame::toView(const t3Vector& point, int index)
-{
-    t4Vector result = func_00181D40(index)->View.Matrix * t4Vector(point, 1.0f);
-    return reinterpret_cast<t3Vector&>(result);
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewMatrix__5cGame);
-#ifdef SKIP_ASM
-t4Matrix* cGame::getViewMatrix()
-{
-    return &func_00181D28()->View.Matrix;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181C20__5cGamei);
-#ifdef SKIP_ASM
-t4Matrix* cGame::func_00181C20(int index)
-{
-    return &func_00181D40(index)->View.Matrix;
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewCamera__5cGame);
-#ifdef SKIP_ASM
-cBxCamera* cGame::getViewCamera()
-{
-    return func_00181D28()->Unknown10;
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewCamera__5cGamei);
-#ifdef SKIP_ASM
-cBxCamera* cGame::getViewCamera(int index)
-{
-    return func_00181D40(index)->Unknown10;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181C58__5cGame);
-#ifdef SKIP_ASM
-float cGame::func_00181C58()
-{
-    return func_00181D28()->View.Unknown50;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181C70__5cGamei);
-#ifdef SKIP_ASM
-float cGame::func_00181C70(int index)
-{
-    return func_00181D40(index)->View.Unknown50;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181C80__5cGamef);
-#ifdef SKIP_ASM
-void cGame::func_00181C80(float value)
-{
-    func_00181D28()->View.Unknown58 = value;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181C98__5cGame);
-#ifdef SKIP_ASM
-float cGame::func_00181C98()
-{
-    return func_00181D28()->View.Unknown58;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181CB0__5cGame);
-#ifdef SKIP_ASM
-float cGame::func_00181CB0()
-{
-    return func_00181D28()->View.Unknown54;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181CC8__5cGame);
-#ifdef SKIP_ASM
-cAIUnknownView* cGame::func_00181CC8()
-{
-    return &func_00181D28()->View;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181CE0__5cGamei);
-#ifdef SKIP_ASM
-cAIUnknownView* cGame::func_00181CE0(int index)
-{
-    return &func_00181D40(index)->View;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181CF0__5cGameb);
-#ifdef SKIP_ASM
-void cGame::func_00181CF0(bool value)
-{
-    Unknown29C = value;
-}
-#endif
 
 INCLUDE_ASM("main/game", getCurrentRenderViewNum__5cGame);
-#ifdef SKIP_ASM
-int cGame::getCurrentRenderViewNum()
-{
-    return CurrentView;
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewRider__5cGamei);
-#ifdef SKIP_ASM
-cBoarder* cGame::getViewRider(int index)
-{
-    return func_00181D40(index)->Unknown14;
-}
-#endif
 
 INCLUDE_ASM("main/game", getViewRider__5cGame);
-#ifdef SKIP_ASM
-cBoarder* cGame::getViewRider()
-{
-    return func_00181D28()->Unknown14;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181D28__5cGame);
 
 INCLUDE_ASM("main/game", func_00181D40__5cGamei);
 
-INCLUDE_ASM("main/game", restoreViews__FP5cGame);
+INCLUDE_ASM("main/game", restoreViews__5cGame);
 #ifdef SKIP_ASM
-void restoreViews(cGame* game)
+void cGame::restoreViews()
 {
-    game->Unknown298 = game->Unknown294;
-    divideScreen(game);
+    Unknown298 = Unknown294;
+    divideScreen(this);
 }
 #endif
 
@@ -1112,100 +1001,28 @@ void cGame::useOneView()
 #endif
 
 INCLUDE_ASM("main/game", getUsualNumViews__5cGame);
-#ifdef SKIP_ASM
-int cGame::getUsualNumViews()
-{
-    return Unknown294;
-}
-#endif
 
 INCLUDE_ASM("main/game", getNumGameView__5cGame);
-#ifdef SKIP_ASM
-int cGame::getNumGameView()
-{
-    return Unknown298;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181D80__5cGame);
-#ifdef SKIP_ASM
-cFont* cGame::func_00181D80()
-{
-    return cAppMan::TheAppMan->Unknown60;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181D90__5cGame);
-#ifdef SKIP_ASM
-cFont* cGame::func_00181D90()
-{
-    return cAppMan::TheAppMan->Unknown5C;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DA0__5cGame);
-#ifdef SKIP_ASM
-void cGame::func_00181DA0()
-{
-    Unknown4C = 0;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DA8__5cGame);
-#ifdef SKIP_ASM
-void cGame::func_00181DA8()
-{
-    Unknown4C = 1;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DB8__5cGame);
-#ifdef SKIP_ASM
-int cGame::func_00181DB8()
-{
-    return Unknown68;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DC0__5cGame);
-#ifdef SKIP_ASM
-float cGame::func_00181DC0()
-{
-    return Unknown78;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DC8__5cGame);
-#ifdef SKIP_ASM
-int cGame::func_00181DC8()
-{
-    return Unknown74;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DD0__5cGameb);
-#ifdef SKIP_ASM
-void cGame::func_00181DD0(bool value)
-{
-    Unknown48 = value;
-}
-#endif
 
 INCLUDE_ASM("main/game", func_00181DD8__5cGame);
-#ifdef SKIP_ASM
-int cGame::func_00181DD8()
-{
-    return Unknown10;
-}
-#endif
 
 INCLUDE_ASM("main/game", unknownSlot3__5cGame);
-#ifdef SKIP_ASM
-int cGame::unknownSlot3()
-{
-    return Unknown0C;
-}
-#endif
 
 INCLUDE_ASM("main/game", __tf5cGame);
 
