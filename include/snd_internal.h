@@ -395,7 +395,7 @@ typedef struct SNDMIDISTATE {
     /* 0x7C0 */ int lasthandle;
 } SNDMIDISTATE;
 
-extern SNDSTREAMCHANNEL* sndss[]; // the streams
+extern SNDSTREAMCHANNEL* sndss[32]; // the streams; SNDSYS_setopts allows 32
 extern SNDMIDISTATE sndms;
 extern int lastpartial; // the last partial a note was given
 
