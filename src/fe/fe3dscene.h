@@ -126,7 +126,7 @@ public:
     virtual int unknownSlot2();
     // Descriptive name: Returns the number of players in the front end.
     char getNumPlayers() { return Unknown04; }
-    virtual void func_00182068();
+    virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
 

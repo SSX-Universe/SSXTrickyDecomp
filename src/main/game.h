@@ -172,7 +172,7 @@ public:
     virtual void Init(); // from the name cGame__Init
     virtual int unknownSlot2();
     virtual int unknownSlot3();
-    virtual void func_00182068();
+    virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
     // Descriptive name: starts the race again.

@@ -65,7 +65,8 @@ public:
     virtual void unknownSlot1() {}
     virtual int unknownSlot2() { return 1; }
     virtual int unknownSlot3() { return 1; }
-    virtual void func_00182060() {}
+    // Descriptive name: what the loading screen does as it is first shown.
+    virtual void onShow() {}
     virtual void unknownSlot5() {}
     virtual void unknownSlot6() {}
 };
@@ -669,9 +670,9 @@ void cGame::func_00180C70()
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00182068__5cGame);
+INCLUDE_ASM("main/game", gainFocus__5cGame);
 #ifdef SKIP_ASM
-void cGame::func_00182068()
+void cGame::gainFocus()
 {
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
     cAppMan::TheAppMan->Unknown724->func_001E1090();
@@ -907,7 +908,7 @@ INCLUDE_ASM("main/game", unknownSlot6__16cVideoLoadModule);
 
 INCLUDE_ASM("main/game", unknownSlot5__16cVideoLoadModule);
 
-INCLUDE_ASM("main/game", func_00182060__16cVideoLoadModule);
+INCLUDE_ASM("main/game", onShow__16cVideoLoadModule);
 
 INCLUDE_ASM("main/game", unknownSlot3__16cVideoLoadModule);
 
@@ -1263,9 +1264,9 @@ void cUnknown337FE8::setColour(float r, float g, float b)
 }
 #endif
 
-INCLUDE_ASM("main/game", func_00182060__11cLoadModule);
+INCLUDE_ASM("main/game", onShow__11cLoadModule);
 
-INCLUDE_ASM("main/game", func_00182068__11cGameModule);
+INCLUDE_ASM("main/game", gainFocus__11cGameModule);
 
 INCLUDE_ASM("main/game", func_00182070);
 
