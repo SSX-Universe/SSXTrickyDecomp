@@ -49,7 +49,7 @@ struct tRailResource {
     /* 0x24 */ int Unknown24; // from the script file
 };
 // Descriptive name: returns a rail by its index.
-tRailResource* getRail(cAIUnknownRefMan* man, int id);
+tRailResource* getRail(cCourseRefMan* man, int id);
 
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures(); // loads the crowd's pictures and gives every crowd instance a random one

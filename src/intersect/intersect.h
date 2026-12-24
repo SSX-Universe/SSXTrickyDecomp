@@ -6,7 +6,7 @@
 
 // Tricky's versions of SSX 3's intersect/intersect.cpp: intersection tests against the whole course.
 
-class cAIUnknownRefItem;
+struct tInstanceRecord;
 class cCourseData;
 class cWorldIntersectType;
 class bxSphereTree;

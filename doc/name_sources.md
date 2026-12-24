@@ -153,7 +153,7 @@ link-order position agree.
 | `tu_0018F020` | the replay (`cReplay` at game+0x40, SSX 3's class: strings "Frame Block", "ReplayCache", "WriteBlock"; same state enumeration; members State, ShowError, ReplayError, Loaded, EndReplay, AutoReplay and the functions isPlayback, startRace, endReplay, startAutoReplay, stopAutoReplay, addCache, removeCache, writeSetup, writeBuffered, clearFrame carry SSX 3's names after the same job and the same tests were found in the asm) | SSX 3 `replay/replay`, `frame`, `frameptr`, `replaycache` (older layout: no vtable on the frame block, cache inline) | `src/replay/` |
 | `tu_00116828` | the rider `cBoarder` (0x5B00 bytes; bases `cBoarderCache` at 0, `cBoarderState` at 0x10; type-info 0x122EB0 names "8cBoarder") | SSX 3 `ai/rider.cpp` (`cRider`); `cBoarderCache` is not SSX 3's `cBeing` | `src/ai/` |
 | `tu_0029F720` | `cFE3DStateOptions` (0x29E920-0x2AAB58; the part before 0x29F720 has no unit yet), then weak copies of `cFE3DWGroup`/`cFE3DWTextEntry` inline code | none (SSX 3's options screens are the 2D `cFEStateOptions*`) | `src/fe/fe3dstates_options.h` |
-| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cAIUnknownRefMan`, the accessor class of `gCourseData` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
+| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cCourseRefMan`, the accessor class of `gCourseData` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
 | `tu_001A6BA0` | the in-game overlays: `cOverlayMan` (game+0x38, was `cAIUnknown38`), `cScreenOverlay` base (was `cAIUnknown38Item`), countdown/pop-finish/black-fade/lesson/... overlays. The lesson overlays' base is `cBackdropOverlay` (string `16cBackdropOverlay` in its type-info function 0x1BFFC8, vtable 0x38FB78, ctor 0x1A8900; both lesson `__tf` call it), and the pause, point-distribution, select-next-event and replay overlays derive from `cSaveOverlay` (`12cSaveOverlay`, `__tf` 0x1BFF08, bases `cBackdropOverlay` and `cMCOverlayManager`), neither named by `rtti_extract.py`. `cSaveOverlay` has `cBackdropOverlay` as a virtual base (pointer at 0x42C, backdrop at 0x438 standalone, after the derived data otherwise: 0x820 in the pause overlay). Two more classes found from `__tf` strings: `cSelectNextVenueOverlay` (`23cSelectNextVenueOverlay`, `__tf` 0x1BE088, derives from `cSaveOverlay`) and `cResultsOverlay` (`15cResultsOverlay`, `__tf` 0x1BFD70, base `cBackdropOverlay`) | none (SSX 3 has no overlay classes) | `src/ui/overlayman.h`, `src/ui/backdropoverlay.h`, `src/ui/saveoverlay.h` |
 
 ## Units renamed in the split pass (2026-12-19)
@@ -196,7 +196,7 @@ Headers moved with them: `tu_001A6BA0.h` is `ui/overlayman.h`, `tu_001A6BA0_less
 `tu_001A6BA0_callees.h` is `ui/overlayman_callees.h`, `tu_0014AAA0.h` is `main/lessonman.h`.
 
 Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marker's start; the 12 functions
-0x29E920-0x29F720 were an asm gap). `main/courseresolve_common` stays one file: the `cAIUnknownRefMan`
+0x29E920-0x29F720 were an asm gap). `main/courseresolve_common` stays one file: the `cCourseRefMan`
 functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
 probably its members, not a second class.
 
@@ -500,7 +500,7 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
   and `src/math`; `setTexIndex`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `setupFlag`
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
-- `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
+- `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, tInstanceRecord*, cBxReplayFrame*)`
   (what replay.cpp defines); `cScriptNode::Instance` has that type, and `scriptnode.h`/`railmannode.h` both include it.
 
 ### `object/railmannode` pass 3 (2026-12-19): shared blockers
@@ -803,3 +803,11 @@ The names are ours. What shows the meaning:
 `cLensFXObjNode` draws with (object/lensfx.cpp), the two far clips are the far planes of one and of several views
 (`func_001C72E8` in object/objnodes.cpp), the mip settings are TEX1's K and L (`cPS2TexMan::UpdateLodSettings`) and the last
 three are used by `cBoarderRender::updateLights`. `Unknown58` and `Unknown7C` are set but never read.
+
+## The records of a loaded course
+
+- `tResolveFile` and `tPS2TGroupData` (`src/ai/airefman.h`) take their member names from the debug strings that
+  `cCourseResolve_Common` prints for each value ("TGroup Width", "TGroup Heigth", "INode Wide" and so on).
+- `tInstanceRecord`, `tParticleInstanceRecord`, `tLightRecord`, `tSplineRecord` and `cSplineSegment` are SSX 3's names;
+  the records hold the same members in the same order.
+- `cCourseRefMan`, `tPS2TGroupEntry`, `tCourseHashTable` and `tCourseObjectKind` are descriptive names.

@@ -51,7 +51,7 @@ void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
     StateMarker = 0xDEADBEF2;
     StateSize = 0x48;
     data->write(reinterpret_cast<const char*>(this), 0x48);
-    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->Unknown6C;
+    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->ModelsOffset;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -63,7 +63,7 @@ void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(this), 0x48);
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->Unknown6C + offset);
+    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->ModelsOffset + offset);
 }
 #endif
 

@@ -147,16 +147,16 @@ void cLensFXObjNode::placeHalos()
         // All three kinds have one of these flags (addHalos adds no others).
         float radius;
         float depth;
-        switch (halo->Light->Unknown04 & 0x70) {
-        case 0x10:
+        switch (halo->Light->m_iFlags & LIGHT_ANY_HALO) {
+        case LIGHT_SMALL_HALO:
             radius = 100.73963f;
             depth = 300.0f;
             break;
-        case 0x20:
+        case LIGHT_MEDIUM_HALO:
             radius = 200.07841f;
             depth = 500.0f;
             break;
-        case 0x40:
+        case LIGHT_LARGE_HALO:
             radius = 500.0f;
             depth = 800.0f;
             break;

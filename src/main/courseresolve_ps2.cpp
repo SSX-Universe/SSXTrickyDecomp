@@ -57,15 +57,15 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
     ResolveDebugPrint("%-24s  %-6d", "Num Textures", file->NumTextures);
     ResolveDebugPrint("%-24s  %-6d", "Num Cameras", file->NumCameras);
     ResolveDebugPrint("%-24s  %-6d", "Light Map Size", file->LightMapSize);
-    ResolveDebugPrint("%-24s  %-6d", "Player Start Offset", file->PlayerStartOffset);
-    ResolveDebugPrint("%-24s  %-6d", "Patch Offset", file->PatchOffset);
+    ResolveDebugPrint("%-24s  %-6d", "Player Start Offset", reinterpret_cast<int>(file->PlayerStarts));
+    ResolveDebugPrint("%-24s  %-6d", "Patch Offset", reinterpret_cast<int>(file->Patches));
     ResolveDebugPrint("%-24s  %-6d", "Instance Offset", file->InstanceOffset);
     ResolveDebugPrint("%-24s  %-6d", "Material Offset", file->MaterialOffset);
     ResolveDebugPrint("%-24s  %-6d", "Material Blocks Offset", file->MaterialBlocksOffset);
-    ResolveDebugPrint("%-24s  %-6d", "Lights Offset", file->LightsOffset);
+    ResolveDebugPrint("%-24s  %-6d", "Lights Offset", reinterpret_cast<int>(file->Lights));
     ResolveDebugPrint("%-24s  %-6d", "Spline Offset", file->SplineOffset);
     ResolveDebugPrint("%-24s  %-6d", "Spline Segment Offset", file->SplineSegmentOffset);
-    ResolveDebugPrint("%-24s  %-6d", "Texture Flip Offset", file->TextureFlipOffset);
+    ResolveDebugPrint("%-24s  %-6d", "Texture Flip Offset", reinterpret_cast<int>(file->TextureFlips));
     ResolveDebugPrint("%-24s  %-6d", "Model Pointer Offset", reinterpret_cast<int>(file->ModelPointers));
     ResolveDebugPrint("%-24s  %-6d", "Models Offset", file->ModelsOffset);
     ResolveDebugPrint("%-32s  %-6d", "Particle Model Pointer Offset",
@@ -81,8 +81,8 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
         file->MaterialBlocksOffset += reinterpret_cast<int>(file);
         ResolveMaterialBlocks(file->NumMaterialBlocks, file->MaterialBlocks);
     }
-    if (file->TextureFlipOffset != 0) {
-        file->TextureFlipOffset += reinterpret_cast<int>(file);
+    if (file->TextureFlips != 0) {
+        file->TextureFlips = addOffset(file->TextureFlips, file);
     }
     RefMan.indexMaterialBlocks();
     RefMan.indexTextureFlips();
@@ -91,24 +91,23 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
     }
     if (file->ModelsOffset != 0) {
         file->ModelsOffset += reinterpret_cast<int>(file);
-        file->ModelPointers =
-            reinterpret_cast<int*>(reinterpret_cast<int>(file->ModelPointers) + reinterpret_cast<int>(file));
+        file->ModelPointers = addOffset(file->ModelPointers, file);
         file->Unknown84 += reinterpret_cast<int>(file);
-        ResolveModelPointers(file->NumModels, file->ModelPointers, file->ModelsOffset);
+        ResolveModelPointers(file->NumModels, reinterpret_cast<int*>(file->ModelPointers), file->ModelsOffset);
         ResolveModels(file->NumModels, file->Models);
     }
     if (file->ParticleModelsOffset != 0) {
         file->ParticleModelsOffset += reinterpret_cast<int>(file);
-        file->ParticleModelPointers =
-            reinterpret_cast<int*>(reinterpret_cast<int>(file->ParticleModelPointers) + reinterpret_cast<int>(file));
-        ResolveParticleModelPointers(file->NumParticleModels, file->ParticleModelPointers, file->ParticleModelsOffset);
+        file->ParticleModelPointers = addOffset(file->ParticleModelPointers, file);
+        ResolveParticleModelPointers(file->NumParticleModels, reinterpret_cast<int*>(file->ParticleModelPointers),
+                                     file->ParticleModelsOffset);
         ResolveParticleModels(file->NumParticleModels, file->ParticleModels);
     }
-    if (file->PlayerStartOffset != 0) {
-        file->PlayerStartOffset += reinterpret_cast<int>(file);
+    if (file->PlayerStarts != 0) {
+        file->PlayerStarts = addOffset(file->PlayerStarts, file);
     }
-    if (file->PatchOffset != 0) {
-        file->PatchOffset += reinterpret_cast<int>(file);
+    if (file->Patches != 0) {
+        file->Patches = addOffset(file->Patches, file);
     }
     if (file->InstanceOffset != 0) {
         file->InstanceOffset += reinterpret_cast<int>(file);
@@ -118,8 +117,8 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
         file->ParticleInstanceOffset += reinterpret_cast<int>(file);
         ResolveParticleInstances(file->NumParticleInstances, file->ParticleInstances);
     }
-    if (file->LightsOffset != 0) {
-        file->LightsOffset += reinterpret_cast<int>(file);
+    if (file->Lights != 0) {
+        file->Lights = addOffset(file->Lights, file);
     }
     if (file->SplineOffset != 0) {
         file->SplineOffset += reinterpret_cast<int>(file);
@@ -128,14 +127,13 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
         ResolveSplineSegments(file->NumSplineSegments, file->Splines, file->SplineSegments);
     }
     // Retail adds the address a second time.
-    if (file->TextureFlipOffset != 0) {
-        file->TextureFlipOffset += reinterpret_cast<int>(file);
+    if (file->TextureFlips != 0) {
+        file->TextureFlips = addOffset(file->TextureFlips, file);
     }
     if (file->CamerasOffset != 0) {
         file->CamerasOffset += reinterpret_cast<int>(file);
-        file->CameraPointers =
-            reinterpret_cast<int*>(reinterpret_cast<int>(file->CameraPointers) + reinterpret_cast<int>(file));
-        ResolveCameraPointers(file->NumCameras, file->CameraPointers, file->CamerasOffset);
+        file->CameraPointers = addOffset(file->CameraPointers, file);
+        ResolveCameraPointers(file->NumCameras, reinterpret_cast<int*>(file->CameraPointers), file->CamerasOffset);
         ResolveCameras(file->NumCameras, file->Cameras);
     }
     if (file->HashOffset != 0) {

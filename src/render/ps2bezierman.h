@@ -2,25 +2,12 @@
 #define RENDER_PS2BEZIERMAN_H
 
 #include "common.h"
+#include "intersect/patchrecord.h"
 #include "math/vector.h"
 #include "math/matrix.h"
 
 struct tPatchCacheRef;
 class cPS2GraphicsMan;
-
-// A patch of the course (SSX 3's name; the member names with a prefix are SSX 3's too). ai/airefman.h's tAIUnknownRef1C0
-// is the same record. Size 0x1C0.
-struct tPatchRecord {
-    /* 0x000 */ float m_fMapScale[4]; // its part of the light map: the start (0, 1) and the size (2)
-    /* 0x010 */ char Unknown010[0x140]; // the VIF data the patch programs run on starts at 0
-    /* 0x150 */ t3Vector m_fvMin;
-    /* 0x15C */ t3Vector m_fvMax;
-    /* 0x168 */ float Corners[4][4];
-    /* 0x1A8 */ char Unknown1A8[4];
-    /* 0x1AC */ int m_iFlags; // negative for patches drawn only in modes 3 and 5
-    /* 0x1B0 */ short m_sTextures[4]; // -1 for none
-    /* 0x1B8 */ char Unknown1B8[8];
-};
 
 // The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
 class cBezierMan {

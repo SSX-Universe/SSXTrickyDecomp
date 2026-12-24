@@ -10,6 +10,7 @@
 #include "math/eamath.h"
 #include "object/scriptnode.h"
 #include "render/graphicsman.h"
+#include "render/lightman.h"
 #endif
 
 #ifdef SKIP_ASM
@@ -23,12 +24,12 @@ inline int clampCell(int value, int low, int high)
 // course.
 inline int getGroupIndex(cCourseData* table, int x, int y)
 {
-    return clampCell(x, 0, table->Resolver.RefMan.Table->Unknown2C - 1) +
-           clampCell(y, 0, table->Resolver.RefMan.Table->Unknown30 - 1) * table->Resolver.RefMan.Table->Unknown2C;
+    return clampCell(x, 0, table->Resolver.RefMan.Table->TGroupWidth - 1) +
+           clampCell(y, 0, table->Resolver.RefMan.Table->TGroupHeigth - 1) * table->Resolver.RefMan.Table->TGroupWidth;
 }
 inline tPS2TGroup* getGroup(cCourseData* table, int x, int y)
 {
-    return static_cast<tPS2TGroup*>(table->Resolver.RefMan.Table->Objects[getGroupIndex(table, x, y)]);
+    return table->Resolver.RefMan.Table->TGroups[getGroupIndex(table, x, y)].Group;
 }
 
 // Descriptive name: a corner of a bounding box as a vector.
@@ -150,15 +151,15 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
             const tPS2TGroup* group = getGroup(table, x, y);
             if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, 300.0f)) {
                 for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumINodes; i++) {
-                    const tPS2INode* node = &group->Unknown38INodes[i];
+                    const tPS2INode* node = &group->Nodes[i];
                     if (!node->isEmpty() &&
                         isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
                         node->NumSplinesInside) {
                         for (int j = 0; j < node->NumSplinesInside; j++) {
-                            const tAIUnknownRef80* segment = node->Splines[j].Pointer;
-                            const tAIUnknownRef28* spline = segment->Spline;
+                            const cSplineSegment* segment = node->Splines[j].Pointer;
+                            const tSplineRecord* spline = segment->mpSpline;
                             if (!spline->isHidden() &&
-                                isNear(segment->BoundMin, segment->BoundMax, position, 300.0f)) {
+                                isNear(segment->mBoxMin, segment->mBoxMax, position, 300.0f)) {
                                 // The chord nearest the point, then a golden section search around it (SSX 3's
                                 // staticSplineSegmentIntersect).
                                 int k;
@@ -170,11 +171,11 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                 float x3 = 1.0f;
                                 t4Vector nextp;
                                 t4Vector chord;
-                                lastp = splineEval(segment->Curve, x0);
+                                lastp = splineEval(segment->mBasisMat, x0);
                                 float closestDist = ~(position - lastp);
                                 int closest = 0;
                                 for (k = 1; k < 5; k++) {
-                                    nextp = splineEval(segment->Curve, k * 0.25f);
+                                    nextp = splineEval(segment->mBasisMat, k * 0.25f);
                                     chord = nextp - lastp;
                                     float t = ((position - lastp) * chord) / (chord * chord);
                                     if (t < 0.0f) {
@@ -197,13 +198,13 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                 x3 = maxx[closest];
                                 float x1 = x0 + (x3 - x0) * kBottomSplit;
                                 float x2 = x0 + (x3 - x0) * kTopSplit;
-                                lastp = splineEval(segment->Curve, x0);
+                                lastp = splineEval(segment->mBasisMat, x0);
                                 dist0 = ~(lastp - position);
-                                lastp = splineEval(segment->Curve, x1);
+                                lastp = splineEval(segment->mBasisMat, x1);
                                 dist1 = ~(lastp - position);
-                                lastp = splineEval(segment->Curve, x2);
+                                lastp = splineEval(segment->mBasisMat, x2);
                                 dist2 = ~(lastp - position);
-                                lastp = splineEval(segment->Curve, x3);
+                                lastp = splineEval(segment->mBasisMat, x3);
                                 dist3 = ~(lastp - position);
                                 float lastd = dist2;
                                 float lastt = x2;
@@ -212,7 +213,7 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                         x0 = x1;
                                         x1 = x2;
                                         x2 = x1 * kTopSplit + x3 * kBottomSplit;
-                                        lastp = splineEval(segment->Curve, x2);
+                                        lastp = splineEval(segment->mBasisMat, x2);
                                         float probe = ~(lastp - position);
                                         dist0 = dist1;
                                         dist1 = dist2;
@@ -223,7 +224,7 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                         x3 = x2;
                                         x2 = x1;
                                         x1 = x2 * kTopSplit + x0 * kBottomSplit;
-                                        lastp = splineEval(segment->Curve, x1);
+                                        lastp = splineEval(segment->mBasisMat, x1);
                                         float probe = ~(lastp - position);
                                         dist3 = dist2;
                                         dist2 = dist1;
@@ -236,8 +237,8 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
                                     found = true;
                                     nearest = lastd;
                                     info->Ipos = lastp;
-                                    info->Inorm = !splineSlope(segment->Curve, lastt);
-                                    info->Stype = spline ? spline->Unknown24 : 0xD;
+                                    info->Inorm = !splineSlope(segment->mBasisMat, lastt);
+                                    info->Stype = spline ? spline->m_eSurfaceType : 0xD;
                                 }
                             }
                         }
@@ -286,9 +287,9 @@ INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP20tBoar
 #ifdef SKIP_ASM
 
 // Descriptive names (each is inlined twice or more below).
-inline float lightFalloff(int kind, float distance)
+inline float lightFalloff(int decayRate, float distance)
 {
-    switch (kind) {
+    switch (decayRate) {
     case 1:
         if (distance < 100.0f) {
             return 1.0f;
@@ -342,11 +343,11 @@ inline void tintLight(tBoarderRenderVector& colour, const tBoarderRenderVector& 
     colour.Values[2] *= tint.Values[2];
     colour.Values[3] *= tint.Values[3];
 }
-inline void addLight(tBoarderRenderVector& colour, const tAIUnknownRef5C* light, float scale)
+inline void addLight(tBoarderRenderVector& colour, const tLightRecord* light, float scale)
 {
-    colour.Values[1] += light->Unknown10.Vector.X * scale;
-    colour.Values[2] += light->Unknown10.Vector.Y * scale;
-    colour.Values[3] += light->Unknown10.Vector.Z * scale;
+    colour.Values[1] += light->Colour.Vector.X * scale;
+    colour.Values[2] += light->Colour.Vector.Y * scale;
+    colour.Values[3] += light->Colour.Vector.Z * scale;
 }
 
 // 99.1%, see doc/problematic_functions.md
@@ -366,19 +367,19 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
     const t4Vector& point = *static_cast<const t4Vector*>(position);
     float x = point.Vector.X;
     float y = point.Vector.Y;
-    int column = EA::Math::floatToInt((x - table->Resolver.RefMan.Table->Unknown04 + table->Resolver.RefMan.Table->Unknown28) /
-                                         table->Resolver.RefMan.Table->Unknown28) - 1;
-    int row = EA::Math::floatToInt((y - table->Resolver.RefMan.Table->Unknown08 + table->Resolver.RefMan.Table->Unknown28) /
-                                      table->Resolver.RefMan.Table->Unknown28) - 1;
+    int column = EA::Math::floatToInt((x - table->Resolver.RefMan.Table->BBoxMin[0] + table->Resolver.RefMan.Table->TGroupSize) /
+                                         table->Resolver.RefMan.Table->TGroupSize) - 1;
+    int row = EA::Math::floatToInt((y - table->Resolver.RefMan.Table->BBoxMin[1] + table->Resolver.RefMan.Table->TGroupSize) /
+                                      table->Resolver.RefMan.Table->TGroupSize) - 1;
     const tPS2TGroup* group = getGroup(table, column, row);
     if (!group) {
         return;
     }
     t3Vector centre = asVector3(
-        t4Vector(column * table->Resolver.RefMan.Table->Unknown28 + table->Resolver.RefMan.Table->Unknown28 * 0.5f +
-                     table->Resolver.RefMan.Table->Unknown04,
-                 row * table->Resolver.RefMan.Table->Unknown28 + table->Resolver.RefMan.Table->Unknown28 * 0.5f +
-                     table->Resolver.RefMan.Table->Unknown08,
+        t4Vector(column * table->Resolver.RefMan.Table->TGroupSize + table->Resolver.RefMan.Table->TGroupSize * 0.5f +
+                     table->Resolver.RefMan.Table->BBoxMin[0],
+                 row * table->Resolver.RefMan.Table->TGroupSize + table->Resolver.RefMan.Table->TGroupSize * 0.5f +
+                     table->Resolver.RefMan.Table->BBoxMin[1],
                  0.0f, 1.0f));
     const tPS2INode* node =
         table->getINodeInGroup(group, x - centre.Vector.X, y - centre.Vector.Y);
@@ -396,24 +397,24 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
         tint.Values[3] = black.Vector.Z;
     }
     for (i = 0; i < node->NumLightsCrossing; i++) {
-        const tAIUnknownRef5C* light = lights[i].Pointer;
-        if (light->Unknown04 & 0x100) {
-            switch (light->Unknown00) {
-            case 2: {
-                t4Vector direction = t4Vector(light->Unknown28, 1.0f) - point;
+        const tLightRecord* light = lights[i].Pointer;
+        if (light->m_iFlags & LIGHT_TINTS_OTHERS) {
+            switch (light->m_eLightType) {
+            case eNEWLight_Point: {
+                t4Vector direction = t4Vector(light->m_fvWorldPos, 1.0f) - point;
                 float distance = ~direction;
-                addLight(tint, light, lightFalloff(light->Unknown50, distance));
+                addLight(tint, light, lightFalloff(light->DecayRate, distance));
                 tinted = true;
                 break;
             }
-            case 1: {
-                t4Vector direction = t4Vector(light->Unknown28, 1.0f) - point;
+            case eNEWLight_Spot: {
+                t4Vector direction = t4Vector(light->m_fvWorldPos, 1.0f) - point;
                 float distance = ~direction;
                 direction /= distance;
-                float cosine = -(direction * t4Vector(light->Unknown1C, 0.0f));
-                if (light->Unknown4C < cosine) {
-                    float intensity = lightFalloff(light->Unknown50, distance);
-                    intensity *= power(cosine, static_cast<int>(light->Unknown54));
+                float cosine = -(direction * t4Vector(light->m_fvDirection, 0.0f));
+                if (light->SpotCosine < cosine) {
+                    float intensity = lightFalloff(light->DecayRate, distance);
+                    intensity *= power(cosine, static_cast<int>(light->SpotFalloff));
                     addLight(tint, light, intensity);
                     tinted = true;
                 }
@@ -428,53 +429,53 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
         tint.Values[3] = clampUnit(tint.Values[3] + 1.0f);
     }
     for (i = 0; i < node->NumLightsCrossing; i++) {
-        const tAIUnknownRef5C* light = lights[i].Pointer;
-        if (!(light->Unknown04 & 0x100)) {
-            switch (light->Unknown00) {
-            case 2: {
-                t4Vector direction = t4Vector(light->Unknown28, 1.0f) - point;
+        const tLightRecord* light = lights[i].Pointer;
+        if (!(light->m_iFlags & LIGHT_TINTS_OTHERS)) {
+            switch (light->m_eLightType) {
+            case eNEWLight_Point: {
+                t4Vector direction = t4Vector(light->m_fvWorldPos, 1.0f) - point;
                 float distance = ~direction;
                 direction /= distance;
-                float intensity = lightFalloff(light->Unknown50, distance);
-                tBoarderRenderVector colour(0.0f, light->Unknown10.Vector.X * intensity,
-                                            light->Unknown10.Vector.Y * intensity,
-                                            light->Unknown10.Vector.Z * intensity);
-                if (tinted && !(light->Unknown04 & 0x200)) {
+                float intensity = lightFalloff(light->DecayRate, distance);
+                tBoarderRenderVector colour(0.0f, light->Colour.Vector.X * intensity,
+                                            light->Colour.Vector.Y * intensity,
+                                            light->Colour.Vector.Z * intensity);
+                if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(colour, tint);
                 }
                 keepBrightestLights(values, colours, lightDirections, &direction, &colour);
                 break;
             }
-            case 3:
-                ambient->Values[1] += light->Unknown10.Vector.X;
-                ambient->Values[2] += light->Unknown10.Vector.Y;
-                ambient->Values[3] += light->Unknown10.Vector.Z;
-                if (tinted && !(light->Unknown04 & 0x200)) {
+            case eNEWLight_Ambient:
+                ambient->Values[1] += light->Colour.Vector.X;
+                ambient->Values[2] += light->Colour.Vector.Y;
+                ambient->Values[3] += light->Colour.Vector.Z;
+                if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(*ambient, tint);
                 }
                 break;
-            case 0: {
-                tBoarderRenderVector colour(0.0f, light->Unknown10.Vector.X, light->Unknown10.Vector.Y,
-                                            light->Unknown10.Vector.Z);
-                if (tinted && !(light->Unknown04 & 0x200)) {
+            case eNEWLight_Directional: {
+                tBoarderRenderVector colour(0.0f, light->Colour.Vector.X, light->Colour.Vector.Y,
+                                            light->Colour.Vector.Z);
+                if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(colour, tint);
                 }
-                t4Vector direction = -1.0f * t4Vector(light->Unknown1C, 0.0f);
+                t4Vector direction = -1.0f * t4Vector(light->m_fvDirection, 0.0f);
                 keepBrightestLights(values, colours, lightDirections, &direction, &colour);
                 break;
             }
-            case 1: {
-                t4Vector direction = t4Vector(light->Unknown28, 1.0f) - point;
+            case eNEWLight_Spot: {
+                t4Vector direction = t4Vector(light->m_fvWorldPos, 1.0f) - point;
                 float distance = ~direction;
                 direction /= distance;
-                float cosine = -(direction * t4Vector(light->Unknown1C, 0.0f));
-                if (light->Unknown4C < cosine) {
-                    float intensity = lightFalloff(light->Unknown50, distance);
-                    intensity *= power(cosine, static_cast<int>(light->Unknown54));
-                    tBoarderRenderVector colour(0.0f, intensity * light->Unknown10.Vector.X,
-                                                intensity * light->Unknown10.Vector.Y,
-                                                intensity * light->Unknown10.Vector.Z);
-                    if (tinted && !(light->Unknown04 & 0x200)) {
+                float cosine = -(direction * t4Vector(light->m_fvDirection, 0.0f));
+                if (light->SpotCosine < cosine) {
+                    float intensity = lightFalloff(light->DecayRate, distance);
+                    intensity *= power(cosine, static_cast<int>(light->SpotFalloff));
+                    tBoarderRenderVector colour(0.0f, intensity * light->Colour.Vector.X,
+                                                intensity * light->Colour.Vector.Y,
+                                                intensity * light->Colour.Vector.Z);
+                    if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                         tintLight(colour, tint);
                     }
                     keepBrightestLights(values, colours, lightDirections, &direction, &colour);
@@ -529,15 +530,15 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
         for (int y = minY; y <= maxY; y++) {
             tPS2TGroup* group = getGroup(table, x, y);
             if (group && test->IsInBox(asVector(group->BBoxMin), asVector(group->BBoxMax))) {
-                const tPS2INode* node = group->Unknown38INodes;
+                const tPS2INode* node = group->Nodes;
                 for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumINodes; i++, node++) {
                     int numModels = noGems ? node->NumModelsInside : node->NumModelsAndGemsInside;
                     if ((node->NumPatchesInside || numModels) &&
                         test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
                         const tPatchRef* patches = node->Patches;
                         for (int j = 0; j < node->NumPatchesInside; j++, patches++) {
-                            const tPatchRecord* patch = reinterpret_cast<const tPatchRecord*>(patches->Pointer);
-                            if ((patch->Unknown1AC >= 0 || !noGems) && patch->Unknown1A8 != 0x11 &&
+                            const tPatchRecord* patch = patches->Pointer;
+                            if ((patch->m_iFlags >= 0 || !noGems) && patch->m_eSurfaceType != 0x11 &&
                                 test->IsInBox(patch->m_fvMin, patch->m_fvMax)) {
                                 gCourseData.getFwdDiff(patch, &diff);
                                 if (test->IsPatchInt(patch, diff, point, normal, t, hint)) {
@@ -551,7 +552,7 @@ float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersect
                                         info->Ipos = point;
                                         info->Inorm = normal;
                                         info->Inst = 0;
-                                        info->Stype = patch->Unknown1A8;
+                                        info->Stype = patch->m_eSurfaceType;
                                         info->SphTree = 0;
                                         info->HitType = tUnknown2E0_0;
                                         if (ideal < 0.0f) {
@@ -603,7 +604,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
             tPS2TGroup* group = getGroup(table, x, y);
             if (group && test->IsInBox(asVector(group->BBoxMin), asVector(group->BBoxMax))) {
                 for (int i = 0; i < numINodes; i++) {
-                    tPS2INode* node = &group->Unknown38INodes[i];
+                    tPS2INode* node = &group->Nodes[i];
                     if (!node->isEmpty() && test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
                         const tRaceRoster* roster = gGameData.getRoster();
                         int numModels = roster->Mode == kGameModePracticeShowoff ||

@@ -5,9 +5,13 @@
 
 #include "common.h"
 #include "ai/airefman.h"
+#include "intersect/patchrecord.h"
 #include "main/courseresolve_ps2.h"
 #include "math/matrix.h"
+#include "object/counternode.h"
+#include "object/materialrecord.h"
 #include "render/fogman.h"
+#include "render/lightman.h"
 
 INCLUDE_ASM("main/courseresolve_common", __21cCourseResolve_Common);
 #ifdef SKIP_ASM
@@ -39,8 +43,8 @@ void cCourseResolve_Common::Init_()
 {
     RefMan.Table = 0;
     RefMan.Header = 0;
-    RefMan.Unknown08 = 0;
-    RefMan.Unknown0C = 0;
+    RefMan.MaterialBlocks = 0;
+    RefMan.TextureFlips = 0;
 }
 #endif
 
@@ -62,10 +66,10 @@ void* cCourseResolve_Common::getModel(int index)
     if (!RefMan.Header) {
         return 0;
     }
-    if (!RefMan.Header->Unknown68) {
+    if (!RefMan.Header->ModelPointers) {
         return 0;
     }
-    return RefMan.Header->Unknown68[index];
+    return RefMan.Header->ModelPointers[index];
 }
 #endif
 
@@ -79,10 +83,10 @@ tPS2ParticleModel* getParticleModel(cCourseData* data, int index)
     if (!data->Resolver.RefMan.Header) {
         return 0;
     }
-    if (!data->Resolver.RefMan.Header->Unknown70) {
+    if (!data->Resolver.RefMan.Header->ParticleModelPointers) {
         return 0;
     }
-    return static_cast<tPS2ParticleModel*>(data->Resolver.RefMan.Header->Unknown70[index]);
+    return static_cast<tPS2ParticleModel*>(data->Resolver.RefMan.Header->ParticleModelPointers[index]);
 }
 #endif
 
@@ -101,10 +105,10 @@ int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file
     if (file->NumModels > 4000) {
         return 6;
     }
-    RefMan.Table = reinterpret_cast<cPatchGroupTable*>(data);
-    RefMan.Header = reinterpret_cast<cAIUnknownRefHeader*>(file);
-    RefMan.Unknown08 = models;
-    RefMan.Unknown0C = pointers;
+    RefMan.Table = data;
+    RefMan.Header = file;
+    RefMan.MaterialBlocks = models;
+    RefMan.TextureFlips = pointers;
     if (ResolveDataHeader(file) != 0 && ResolveTGroupHeader(data, file) != 0) {
         return 0;
     }
@@ -124,9 +128,9 @@ int cCourseResolve_Common::ResolveGrouplessData_(tResolveFile* file)
     if (file->NumModels > 4000) {
         return 6;
     }
-    RefMan.Header = reinterpret_cast<cAIUnknownRefHeader*>(file);
-    RefMan.Unknown08 = models;
-    RefMan.Unknown0C = pointers;
+    RefMan.Header = file;
+    RefMan.MaterialBlocks = models;
+    RefMan.TextureFlips = pointers;
     return ResolveDataHeader(file) == 0;
 }
 #endif
@@ -155,9 +159,9 @@ int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFil
     ResolveDebugPrint("%-24s  %-6d", "INode Wide", data->INodeWide);
     ResolveDebugPrint("%-24s  %-6d", "INode Num", data->NumINodes);
     ResolveDebugPrint("%-24s  %-6d", "TGroup Entry Offset", reinterpret_cast<int>(data->TGroups));
-    ResolveDebugPrint("%-24s  %-6d", "TGroup Offset", data->TGroupOffset);
-    data->TGroups = reinterpret_cast<tPS2TGroupRef*>(reinterpret_cast<int>(data->TGroups) + reinterpret_cast<int>(data));
-    data->TGroupOffset += reinterpret_cast<int>(data);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Offset", reinterpret_cast<int>(data->TGroupEntries));
+    data->TGroups = addOffset(data->TGroups, data);
+    data->TGroupEntries = addOffset(data->TGroupEntries, data);
     if (ResolveTGroups(data) == 0) {
         ResolveDebugPrint("ERROR RESOLVING DATA HEADER ");
         return 0;
@@ -248,7 +252,7 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     ResolveDebugPrint("%-24s  %-6d", "Num Lights Inside", group->NumLightsInside);
     ResolveDebugPrint("%-24s  %-6d", "Num Lights Crossing", group->NumLightsInside);
     ResolveDebugPrint("%-24s  %-6d", "Num Elements", group->NumElements);
-    group->Unknown38 += reinterpret_cast<int>(group);
+    group->NodesOffset += reinterpret_cast<int>(group);
     if (group->PatchesOffset != 0) {
         group->PatchesOffset += reinterpret_cast<int>(group);
     }
@@ -427,16 +431,16 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
     ResolveDebugPrint("%-32s  %-6d", "Num Textures", file->NumTextures);
     ResolveDebugPrint("%-32s  %-6d", "Num Cameras", file->NumCameras);
     ResolveDebugPrint("%-32s  %-6d", "Light Map Size", file->LightMapSize);
-    ResolveDebugPrint("%-32s  %-6d", "Player Start Offset", file->PlayerStartOffset);
-    ResolveDebugPrint("%-32s  %-6d", "Patch Offset", file->PatchOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Player Start Offset", reinterpret_cast<int>(file->PlayerStarts));
+    ResolveDebugPrint("%-32s  %-6d", "Patch Offset", reinterpret_cast<int>(file->Patches));
     ResolveDebugPrint("%-32s  %-6d", "Instance Offset", file->InstanceOffset);
     ResolveDebugPrint("%-32s  %-6d", "Particle Instance Offset", file->ParticleInstanceOffset);
     ResolveDebugPrint("%-32s  %-6d", "Material Offset", file->MaterialOffset);
     ResolveDebugPrint("%-32s  %-6d", "Material Blocks Offset", file->MaterialBlocksOffset);
-    ResolveDebugPrint("%-32s  %-6d", "Lights Offset", file->LightsOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Lights Offset", reinterpret_cast<int>(file->Lights));
     ResolveDebugPrint("%-32s  %-6d", "Spline Offset", file->SplineOffset);
     ResolveDebugPrint("%-32s  %-6d", "Spline Segment Offset", file->SplineSegmentOffset);
-    ResolveDebugPrint("%-32s  %-6d", "Texture Flip Offset", file->TextureFlipOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Texture Flip Offset", reinterpret_cast<int>(file->TextureFlips));
     ResolveDebugPrint("%-32s  %-6d", "Model Pointer Offset", reinterpret_cast<int>(file->ModelPointers));
     ResolveDebugPrint("%-32s  %-6d", "Models Offset", file->ModelsOffset);
     ResolveDebugPrint("%-32s  %-6d", "Particle Model Pointer Offset", reinterpret_cast<int>(file->ParticleModelPointers));
@@ -451,8 +455,8 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
         file->MaterialBlocksOffset += reinterpret_cast<int>(file);
         ResolveMaterialBlocks(file->NumMaterialBlocks, file->MaterialBlocks);
     }
-    if (file->TextureFlipOffset != 0) {
-        file->TextureFlipOffset += reinterpret_cast<int>(file);
+    if (file->TextureFlips != 0) {
+        file->TextureFlips = addOffset(file->TextureFlips, file);
     }
     RefMan.indexMaterialBlocks();
     RefMan.indexTextureFlips();
@@ -461,21 +465,22 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
     }
     if (file->ModelsOffset != 0) {
         file->ModelsOffset += reinterpret_cast<int>(file);
-        file->ModelPointers = reinterpret_cast<int*>(reinterpret_cast<int>(file->ModelPointers) + reinterpret_cast<int>(file));
-        ResolveModelPointers(file->NumModels, file->ModelPointers, file->ModelsOffset);
+        file->ModelPointers = addOffset(file->ModelPointers, file);
+        ResolveModelPointers(file->NumModels, reinterpret_cast<int*>(file->ModelPointers), file->ModelsOffset);
         ResolveModels(file->NumModels, file->Models);
     }
     if (file->ParticleModelsOffset != 0) {
         file->ParticleModelsOffset += reinterpret_cast<int>(file);
-        file->ParticleModelPointers = reinterpret_cast<int*>(reinterpret_cast<int>(file->ParticleModelPointers) + reinterpret_cast<int>(file));
-        ResolveParticleModelPointers(file->NumParticleModels, file->ParticleModelPointers, file->ParticleModelsOffset);
+        file->ParticleModelPointers = addOffset(file->ParticleModelPointers, file);
+        ResolveParticleModelPointers(file->NumParticleModels, reinterpret_cast<int*>(file->ParticleModelPointers),
+                                     file->ParticleModelsOffset);
         ResolveParticleModels(file->NumParticleModels, file->ParticleModels);
     }
-    if (file->PlayerStartOffset != 0) {
-        file->PlayerStartOffset += reinterpret_cast<int>(file);
+    if (file->PlayerStarts != 0) {
+        file->PlayerStarts = addOffset(file->PlayerStarts, file);
     }
-    if (file->PatchOffset != 0) {
-        file->PatchOffset += reinterpret_cast<int>(file);
+    if (file->Patches != 0) {
+        file->Patches = addOffset(file->Patches, file);
     }
     if (file->InstanceOffset != 0) {
         file->InstanceOffset += reinterpret_cast<int>(file);
@@ -485,8 +490,8 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
         file->ParticleInstanceOffset += reinterpret_cast<int>(file);
         ResolveParticleInstances(file->NumParticleInstances, file->ParticleInstances);
     }
-    if (file->LightsOffset != 0) {
-        file->LightsOffset += reinterpret_cast<int>(file);
+    if (file->Lights != 0) {
+        file->Lights = addOffset(file->Lights, file);
     }
     if (file->SplineOffset != 0) {
         file->SplineOffset += reinterpret_cast<int>(file);
@@ -496,8 +501,8 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
     }
     if (file->CamerasOffset != 0) {
         file->CamerasOffset += reinterpret_cast<int>(file);
-        file->CameraPointers = reinterpret_cast<int*>(reinterpret_cast<int>(file->CameraPointers) + reinterpret_cast<int>(file));
-        ResolveCameraPointers(file->NumCameras, file->CameraPointers, file->CamerasOffset);
+        file->CameraPointers = addOffset(file->CameraPointers, file);
+        ResolveCameraPointers(file->NumCameras, reinterpret_cast<int*>(file->CameraPointers), file->CamerasOffset);
         ResolveCameras(file->NumCameras, file->Cameras);
     }
     if (file->HashOffset != 0) {
@@ -563,24 +568,24 @@ INCLUDE_RODATA("main/courseresolve_common", D_003A6B50);
 
 INCLUDE_RODATA("main/courseresolve_common", D_003A6B60);
 
-INCLUDE_ASM("main/courseresolve_common", ResolveInstances__21cCourseResolve_CommoniP17cAIUnknownRefItem);
+INCLUDE_ASM("main/courseresolve_common", ResolveInstances__21cCourseResolve_CommoniP15tInstanceRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveInstances(int count, cAIUnknownRefItem* instances)
+int cCourseResolve_Common::ResolveInstances(int count, tInstanceRecord* instances)
 {
     ResolveDebugPrint("### RESOLVING INSTANCES");
     for (int i = 0; i < count; i++) {
-        instances->Model = getModel(instances->ModelIndex);
-        instances->MaterialBlock = RefMan.Unknown08[instances->MaterialBlockIndex];
-        instances->UnknownF4 = 0;
-        if (instances->UnknownC4 < 0) {
-            instances->UnknownC4 = 0;
+        instances->m_Model = static_cast<tModelRecord*>(getModel(instances->m_iModel));
+        instances->m_MaterialBlock = static_cast<tMaterialBlockRecord*>(RefMan.MaterialBlocks[instances->m_iMaterialBlock]);
+        instances->Audio = 0;
+        if (instances->PrevInstanceIndex < 0) {
+            instances->PrevInstanceIndex = 0;
         } else {
-            instances->UnknownC4Item = RefMan.getInstance(instances->UnknownC4);
+            instances->PrevInstance = RefMan.getInstance(instances->PrevInstanceIndex);
         }
-        if (instances->UnknownC8 < 0) {
-            instances->UnknownC8 = 0;
+        if (instances->NextInstanceIndex < 0) {
+            instances->NextInstanceIndex = 0;
         } else {
-            instances->UnknownC8Item = RefMan.getInstance(instances->UnknownC8);
+            instances->NextInstance = RefMan.getInstance(instances->NextInstanceIndex);
         }
         instances++;
     }
@@ -588,9 +593,9 @@ int cCourseResolve_Common::ResolveInstances(int count, cAIUnknownRefItem* instan
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveParticleInstances__21cCourseResolve_CommoniP15tAIUnknownRef70);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleInstances__21cCourseResolve_CommoniP23tParticleInstanceRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveParticleInstances(int count, tAIUnknownRef70* instances)
+int cCourseResolve_Common::ResolveParticleInstances(int count, tParticleInstanceRecord* instances)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE INSTANCES");
     for (int i = 0; i < count; i++) {
@@ -645,7 +650,7 @@ int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
     ResolveDebugPrint("%-24s  %-6d", "Num Strips", model->NumStrips);
     ResolveDebugPrint("%-24s  %-6d", "Num Strip Verts", model->NumStripVerts);
     model->HierarchyOffset += reinterpret_cast<int>(model);
-    model->MaterialBlock = RefMan.Unknown08[model->MaterialBlockOffset];
+    model->MaterialBlock = RefMan.MaterialBlocks[model->MaterialBlockOffset];
     ResolveModelHierarchies(model->NumHierarchies, model->Hierarchies);
     return 1;
 }
@@ -892,37 +897,37 @@ int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveSplines__21cCourseResolve_CommoniP15tAIUnknownRef28P15tAIUnknownRef80);
+INCLUDE_ASM("main/courseresolve_common", ResolveSplines__21cCourseResolve_CommoniP13tSplineRecordP14cSplineSegment);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveSplines(int count, tAIUnknownRef28* splines, tAIUnknownRef80* segments)
+int cCourseResolve_Common::ResolveSplines(int count, tSplineRecord* splines, cSplineSegment* segments)
 {
     ResolveDebugPrint("### RESOLVING SPLINES");
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef28* spline = RefMan.getSpline(i);
-        spline->Segment = RefMan.getSplineSegment(spline->SegmentIndex);
+        tSplineRecord* spline = RefMan.getSpline(i);
+        spline->mpStartSegment = RefMan.getSplineSegment(spline->StartSegmentIndex);
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveSplineSegments__21cCourseResolve_CommoniP15tAIUnknownRef28P15tAIUnknownRef80);
+INCLUDE_ASM("main/courseresolve_common", ResolveSplineSegments__21cCourseResolve_CommoniP13tSplineRecordP14cSplineSegment);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveSplineSegments(int count, tAIUnknownRef28* splines, tAIUnknownRef80* segments)
+int cCourseResolve_Common::ResolveSplineSegments(int count, tSplineRecord* splines, cSplineSegment* segments)
 {
     ResolveDebugPrint("### RESOLVING SPLINE SEGMENTS");
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef80* segment = RefMan.getSplineSegment(i);
-        if (segment->Unknown50 != -1) {
-            segment->Unknown50Segment = RefMan.getSplineSegment(segment->Unknown50);
+        cSplineSegment* segment = RefMan.getSplineSegment(i);
+        if (segment->PreviousIndex != -1) {
+            segment->mpPrevious = RefMan.getSplineSegment(segment->PreviousIndex);
         } else {
-            segment->Unknown50Segment = 0;
+            segment->mpPrevious = 0;
         }
-        if (segment->Unknown54 != -1) {
-            segment->Unknown54Segment = RefMan.getSplineSegment(segment->Unknown54);
+        if (segment->NextIndex != -1) {
+            segment->mpNext = RefMan.getSplineSegment(segment->NextIndex);
         } else {
-            segment->Unknown54Segment = 0;
+            segment->mpNext = 0;
         }
-        segment->Spline = RefMan.getSpline(segment->SplineIndex);
+        segment->mpSpline = RefMan.getSpline(segment->SplineIndex);
     }
     return 1;
 }
@@ -983,9 +988,9 @@ int cCourseResolve_Common::ResolveCamera(tPS2Camera* camera)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveMaterials__21cCourseResolve_CommoniP12tPS2Material);
+INCLUDE_ASM("main/courseresolve_common", ResolveMaterials__21cCourseResolve_CommoniP15tMaterialRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
+int cCourseResolve_Common::ResolveMaterials(int count, tMaterialRecord* materials)
 {
     ResolveDebugPrint("### RESOLVING MATERIALS");
     for (int i = 0; i < count; i++, materials++) {
@@ -995,200 +1000,200 @@ int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveMaterial__21cCourseResolve_CommonP12tPS2Material);
+INCLUDE_ASM("main/courseresolve_common", ResolveMaterial__21cCourseResolve_CommonP15tMaterialRecord);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveMaterial(tPS2Material* material)
+int cCourseResolve_Common::ResolveMaterial(tMaterialRecord* material)
 {
-    if (material->Unknown44 == -1) {
-        material->Unknown44 = 0;
+    if (material->m_iTextureFlip == -1) {
+        material->m_iTextureFlip = 0;
     } else {
-        material->Unknown44Pointer = RefMan.Unknown0C[material->Unknown44];
+        material->TextureFlip = static_cast<tTextureFlipRecord*>(RefMan.TextureFlips[material->m_iTextureFlip]);
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", ResolveHashTable__21cCourseResolve_CommonP22tAIUnknownRefHashBlock);
+INCLUDE_ASM("main/courseresolve_common", ResolveHashTable__21cCourseResolve_CommonP16tCourseHashTable);
 #ifdef SKIP_ASM
-int cCourseResolve_Common::ResolveHashTable(tAIUnknownRefHashBlock* hash)
+int cCourseResolve_Common::ResolveHashTable(tCourseHashTable* hash)
 {
     ResolveDebugPrint("### RESOLVING HASH TABLE");
     ResolveDebugPrint("%-24s  %-6d", "Hash Length", hash->Length);
-    ResolveDebugPrint("%-24s  %-6d", "Num Patches", hash->Count04);
-    ResolveDebugPrint("%-24s  %-6d", "Num Instances", hash->Count0C);
-    ResolveDebugPrint("%-24s  %-6d", "Num Models", hash->Count14);
-    ResolveDebugPrint("%-24s  %-6d", "Num Lights", hash->Count1C);
-    ResolveDebugPrint("%-24s  %-6d", "Num Splines", hash->Count24);
-    ResolveDebugPrint("%-24s  %-6d", "Num Cameras", hash->Count2C);
+    ResolveDebugPrint("%-24s  %-6d", "Num Patches", hash->NumPatches);
+    ResolveDebugPrint("%-24s  %-6d", "Num Instances", hash->NumInstances);
+    ResolveDebugPrint("%-24s  %-6d", "Num Models", hash->NumModels);
+    ResolveDebugPrint("%-24s  %-6d", "Num Lights", hash->NumLights);
+    ResolveDebugPrint("%-24s  %-6d", "Num Splines", hash->NumSplines);
+    ResolveDebugPrint("%-24s  %-6d", "Num Cameras", hash->NumCameras);
     int i;
-    hash->Offset08 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count04; i++) {
-        hash->Hashes08[i].Value = reinterpret_cast<int>(RefMan.getPatch(hash->Hashes08[i].Value));
+    hash->PatchOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumPatches; i++) {
+        hash->PatchHashes[i].Value = reinterpret_cast<int>(RefMan.getPatch(hash->PatchHashes[i].Value));
     }
-    hash->Offset10 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count0C; i++) {
-        hash->Hashes10[i].Value = reinterpret_cast<int>(RefMan.getInstance(hash->Hashes10[i].Value));
+    hash->InstanceOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumInstances; i++) {
+        hash->InstanceHashes[i].Value = reinterpret_cast<int>(RefMan.getInstance(hash->InstanceHashes[i].Value));
     }
-    hash->Offset18 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count14; i++) {
-        hash->Hashes18[i].Value = reinterpret_cast<int>(getModel(hash->Hashes18[i].Value));
+    hash->ModelOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumModels; i++) {
+        hash->ModelHashes[i].Value = reinterpret_cast<int>(getModel(hash->ModelHashes[i].Value));
     }
-    hash->Offset20 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count1C; i++) {
-        hash->Hashes20[i].Value = reinterpret_cast<int>(RefMan.getLight(hash->Hashes20[i].Value));
+    hash->LightOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumLights; i++) {
+        hash->LightHashes[i].Value = reinterpret_cast<int>(RefMan.getLight(hash->LightHashes[i].Value));
     }
-    hash->Offset28 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count24; i++) {
-        hash->Hashes28[i].Value = reinterpret_cast<int>(RefMan.getSpline(hash->Hashes28[i].Value));
+    hash->SplineOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumSplines; i++) {
+        hash->SplineHashes[i].Value = reinterpret_cast<int>(RefMan.getSpline(hash->SplineHashes[i].Value));
     }
-    hash->Offset30 += reinterpret_cast<int>(hash);
-    for (i = 0; i < hash->Count2C; i++) {
-        hash->Hashes30[i].Value = reinterpret_cast<int>(RefMan.getCamera(hash->Hashes30[i].Value));
+    hash->CameraOffset += reinterpret_cast<int>(hash);
+    for (i = 0; i < hash->NumCameras; i++) {
+        hash->CameraHashes[i].Value = reinterpret_cast<int>(RefMan.getCamera(hash->CameraHashes[i].Value));
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getEntry__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getEntry__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRefEntry* cAIUnknownRefMan::getEntry(int index)
+tPS2TGroupEntry* cCourseRefMan::getEntry(int index)
 {
-    if (index >= Table->Count) {
+    if (index >= Table->NumTGroups) {
         return 0;
     }
-    return &Table->Entries[index];
+    return &Table->TGroupEntries[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getGroupSlot__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getGroupSlot__13cCourseRefMani);
 #ifdef SKIP_ASM
-void** cAIUnknownRefMan::getGroupSlot(int index)
+tPS2TGroupRef* cCourseRefMan::getGroupSlot(int index)
 {
-    if (index >= Table->Count) {
+    if (index >= Table->NumTGroups) {
         return 0;
     }
-    return &Table->Objects[index];
+    return &Table->TGroups[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getPlayerStart__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getPlayerStart__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef0C* cAIUnknownRefMan::getPlayerStart(int index)
+tPlayerStartRecord* cCourseRefMan::getPlayerStart(int index)
 {
-    if (index >= Header->Unknown04) {
+    if (index >= Header->NumPlayerStarts) {
         return 0;
     }
-    return &Header->Unknown40[index];
+    return &Header->PlayerStarts[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getPatch__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getPatch__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef1C0* cAIUnknownRefMan::getPatch(int index)
+tPatchRecord* cCourseRefMan::getPatch(int index)
 {
-    if (index >= Header->Unknown08) {
+    if (index >= Header->NumPatches) {
         return 0;
     }
-    return &Header->Unknown44[index];
+    return &Header->Patches[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getInstance__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getInstance__13cCourseRefMani);
 #ifdef SKIP_ASM
-cAIUnknownRefItem* cAIUnknownRefMan::getInstance(int index)
+tInstanceRecord* cCourseRefMan::getInstance(int index)
 {
-    if (index >= Header->Count) {
+    if (index >= Header->NumInstances) {
         return 0;
     }
-    return &Header->Items[index];
+    return &Header->Instances[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getParticleInstance__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getParticleInstance__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef70* cAIUnknownRefMan::getParticleInstance(int index)
+tParticleInstanceRecord* cCourseRefMan::getParticleInstance(int index)
 {
-    if (index >= Header->Unknown10) {
+    if (index >= Header->NumParticleInstances) {
         return 0;
     }
-    return &Header->Unknown4C[index];
+    return &Header->ParticleInstances[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getLight__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getLight__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef5C* cAIUnknownRefMan::getLight(int index)
+tLightRecord* cCourseRefMan::getLight(int index)
 {
-    if (index >= Header->Unknown1C) {
+    if (index >= Header->NumLights) {
         return 0;
     }
-    return &Header->Unknown58[index];
+    return &Header->Lights[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getFirstLight__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getFirstLight__13cCourseRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRef5C* cAIUnknownRefMan::getFirstLight()
+tLightRecord* cCourseRefMan::getFirstLight()
 {
-    if (Header->Unknown1C < 0) {
+    if (Header->NumLights < 0) {
         return 0;
     }
-    return Header->Unknown58;
+    return Header->Lights;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getSecondLight__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSecondLight__13cCourseRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRef5C* cAIUnknownRefMan::getSecondLight()
+tLightRecord* cCourseRefMan::getSecondLight()
 {
-    if (Header->Unknown1C <= 0) {
+    if (Header->NumLights <= 0) {
         return 0;
     }
-    return &Header->Unknown58[1];
+    return &Header->Lights[1];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getMaterial__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getMaterial__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef48* cAIUnknownRefMan::getMaterial(int index)
+tMaterialRecord* cCourseRefMan::getMaterial(int index)
 {
-    if (index >= Header->Unknown14) {
+    if (index >= Header->NumMaterials) {
         return 0;
     }
-    return &Header->Unknown50[index];
+    return &Header->Materials[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getSpline__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getSpline__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef28* cAIUnknownRefMan::getSpline(int index)
+tSplineRecord* cCourseRefMan::getSpline(int index)
 {
-    if (index >= Header->Unknown20) {
+    if (index >= Header->NumSplines) {
         return 0;
     }
-    return &Header->Unknown5C[index];
+    return &Header->Splines[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getSplineSegment__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getSplineSegment__13cCourseRefMani);
 #ifdef SKIP_ASM
-tAIUnknownRef80* cAIUnknownRefMan::getSplineSegment(int index)
+cSplineSegment* cCourseRefMan::getSplineSegment(int index)
 {
-    if (index >= Header->Unknown24) {
+    if (index >= Header->NumSplineSegments) {
         return 0;
     }
-    return &Header->Unknown60[index];
+    return &Header->SplineSegments[index];
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getCamera__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getCamera__13cCourseRefMani);
 #ifdef SKIP_ASM
-void* cAIUnknownRefMan::getCamera(int index)
+void* cCourseRefMan::getCamera(int index)
 {
     if (!Header) {
         return 0;
     }
-    void** table = Header->Unknown78;
+    void** table = Header->CameraPointers;
     if (!table) {
         return 0;
     }
@@ -1196,153 +1201,153 @@ void* cAIUnknownRefMan::getCamera(int index)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getHashTable__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getHashTable__13cCourseRefMan);
 #ifdef SKIP_ASM
-tAIUnknownRefHashBlock* cAIUnknownRefMan::getHashTable()
+tCourseHashTable* cCourseRefMan::getHashTable()
 {
-    return Header->HashBlock;
+    return Header->Hash;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumLightHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumLightHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumLightHashes()
+int cCourseRefMan::getNumLightHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count1C;
+        return getHashTable()->NumLights;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getLightHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getLightHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getLightHashes()
+tCourseHashEntry* cCourseRefMan::getLightHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes20;
+        return getHashTable()->LightHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumPatchHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumPatchHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumPatchHashes()
+int cCourseRefMan::getNumPatchHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count04;
+        return getHashTable()->NumPatches;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getPatchHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getPatchHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getPatchHashes()
+tCourseHashEntry* cCourseRefMan::getPatchHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes08;
+        return getHashTable()->PatchHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumModelHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumModelHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumModelHashes()
+int cCourseRefMan::getNumModelHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count14;
+        return getHashTable()->NumModels;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getModelHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getModelHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getModelHashes()
+tCourseHashEntry* cCourseRefMan::getModelHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes18;
+        return getHashTable()->ModelHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumInstanceHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumInstanceHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumInstanceHashes()
+int cCourseRefMan::getNumInstanceHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count0C;
+        return getHashTable()->NumInstances;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getInstanceHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getInstanceHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getInstanceHashes()
+tCourseHashEntry* cCourseRefMan::getInstanceHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes10;
+        return getHashTable()->InstanceHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumCameraHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumCameraHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumCameraHashes()
+int cCourseRefMan::getNumCameraHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count2C;
+        return getHashTable()->NumCameras;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getCameraHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getCameraHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getCameraHashes()
+tCourseHashEntry* cCourseRefMan::getCameraHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes30;
+        return getHashTable()->CameraHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getNumSplineHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumSplineHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::getNumSplineHashes()
+int cCourseRefMan::getNumSplineHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Count24;
+        return getHashTable()->NumSplines;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", getSplineHashes__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSplineHashes__13cCourseRefMan);
 #ifdef SKIP_ASM
-tCourseHashEntry* cAIUnknownRefMan::getSplineHashes()
+tCourseHashEntry* cCourseRefMan::getSplineHashes()
 {
     if (getHashTable()) {
-        return getHashTable()->Hashes28;
+        return getHashTable()->SplineHashes;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", indexMaterialBlocks__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", indexMaterialBlocks__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::indexMaterialBlocks()
+int cCourseRefMan::indexMaterialBlocks()
 {
-    int count = Header->Unknown18;
-    void** out = Unknown08;
-    int* data = Header->Unknown54;
+    int count = Header->NumMaterialBlocks;
+    void** out = MaterialBlocks;
+    int* data = Header->MaterialBlocks;
     for (int i = 0; i < count; i++) {
         *out = data;
         out++;
@@ -1352,13 +1357,13 @@ int cAIUnknownRefMan::indexMaterialBlocks()
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", indexTextureFlips__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", indexTextureFlips__13cCourseRefMan);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::indexTextureFlips()
+int cCourseRefMan::indexTextureFlips()
 {
-    int count = Header->Unknown28;
-    void** out = Unknown0C;
-    int* data = Header->Unknown64;
+    int count = Header->NumTextureFlips;
+    void** out = TextureFlips;
+    int* data = Header->TextureFlips;
     for (int i = 0; i < count; i++) {
         *out = data;
         out++;
@@ -1390,9 +1395,9 @@ int findHash(int low, int high, unsigned int key, tCourseHashEntry* table)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findLightByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findLightByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findLightByHash(unsigned int key)
+int cCourseRefMan::findLightByHash(unsigned int key)
 {
     if (!getLightHashes()) {
         return 0;
@@ -1405,9 +1410,9 @@ int cAIUnknownRefMan::findLightByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findPatchByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findPatchByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findPatchByHash(unsigned int key)
+int cCourseRefMan::findPatchByHash(unsigned int key)
 {
     if (!getPatchHashes()) {
         return 0;
@@ -1420,9 +1425,9 @@ int cAIUnknownRefMan::findPatchByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findModelByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findModelByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findModelByHash(unsigned int key)
+int cCourseRefMan::findModelByHash(unsigned int key)
 {
     if (!getModelHashes()) {
         return 0;
@@ -1435,9 +1440,9 @@ int cAIUnknownRefMan::findModelByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findInstanceByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findInstanceByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findInstanceByHash(unsigned int key)
+int cCourseRefMan::findInstanceByHash(unsigned int key)
 {
     if (!getInstanceHashes()) {
         return 0;
@@ -1450,9 +1455,9 @@ int cAIUnknownRefMan::findInstanceByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findCameraByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findCameraByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findCameraByHash(unsigned int key)
+int cCourseRefMan::findCameraByHash(unsigned int key)
 {
     if (!getCameraHashes()) {
         return 0;
@@ -1465,9 +1470,9 @@ int cAIUnknownRefMan::findCameraByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findSplineByHash__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", findSplineByHash__13cCourseRefManUi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findSplineByHash(unsigned int key)
+int cCourseRefMan::findSplineByHash(unsigned int key)
 {
     if (!getSplineHashes()) {
         return 0;
@@ -1480,40 +1485,40 @@ int cAIUnknownRefMan::findSplineByHash(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", findObjectByHash__16cAIUnknownRefManUiPi);
+INCLUDE_ASM("main/courseresolve_common", findObjectByHash__13cCourseRefManUiPi);
 #ifdef SKIP_ASM
-int cAIUnknownRefMan::findObjectByHash(unsigned int key, int* type)
+int cCourseRefMan::findObjectByHash(unsigned int key, int* type)
 {
     if (!getSplineHashes()) {
-        *type = -1;
+        *type = kCourseObject_None;
         return 0;
     }
     int result = findPatchByHash(key);
     if (result) {
-        *type = 1;
+        *type = kCourseObject_Patch;
         return result;
     }
     result = findInstanceByHash(key);
     if (result) {
-        *type = 2;
+        *type = kCourseObject_Instance;
         return result;
     }
     result = findLightByHash(key);
     if (result) {
-        *type = 4;
+        *type = kCourseObject_Light;
         return result;
     }
     result = findSplineByHash(key);
     if (result) {
-        *type = 5;
+        *type = kCourseObject_Spline;
         return result;
     }
     result = findCameraByHash(key);
     if (result) {
-        *type = 6;
+        *type = kCourseObject_Camera;
         return result;
     }
-    *type = -1;
+    *type = kCourseObject_None;
     return 0;
 }
 #endif
@@ -1526,81 +1531,81 @@ void ResolveDebugPrint(const char*, ...)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_common", setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader);
+INCLUDE_ASM("main/courseresolve_common", setHeader__13cCourseRefManP12tResolveFile);
 
-INCLUDE_ASM("main/courseresolve_common", setTable__16cAIUnknownRefManP16cPatchGroupTable);
+INCLUDE_ASM("main/courseresolve_common", setTable__13cCourseRefManP14tPS2TGroupData);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlip__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlip__13cCourseRefMani);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlips__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlips__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", setTextureFlips__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", setTextureFlips__13cCourseRefManPPv);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlock__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlock__13cCourseRefMani);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlocks__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlocks__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", setMaterialBlocks__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", setMaterialBlocks__13cCourseRefManPPv);
 
-INCLUDE_ASM("main/courseresolve_common", getNumCameras__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumCameras__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getCameraData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getCameraData__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumSplineSegments__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumSplineSegments__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getSplineSegments__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSplineSegments__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumSplines__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumSplines__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getSplines__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getSplines__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumMaterialBlocks__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumMaterialBlocks__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getTextureFlipData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTextureFlipData__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterialBlockData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterialBlockData__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumMaterials__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumMaterials__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getMaterials__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getMaterials__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", func_00255448__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumLights__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", func_00255458__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255458__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getLights__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getLights__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumParticleInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumParticleInstances__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getParticleInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getParticleInstances__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumParticleModels__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumParticleModels__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getParticleModelData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getParticleModelData__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumInstances__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getInstances__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getInstances__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumModels__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumModels__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getModelData__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getModelData__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumPatches__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumPatches__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getPatches__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getPatches__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getNumPlayerStarts__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getNumPlayerStarts__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getPlayerStarts__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getPlayerStarts__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getGroups__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getGroups__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getEntries__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getEntries__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getHeader__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getHeader__13cCourseRefMan);
 
-INCLUDE_ASM("main/courseresolve_common", getTable__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", getTable__13cCourseRefMan);
 
 INCLUDE_RODATA("main/courseresolve_common", _vt$21cCourseResolve_Common);
 

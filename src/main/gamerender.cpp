@@ -38,7 +38,7 @@ void renderModels(cCourseData* obj)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* inode = &group->Unknown38INodes[j];
+            tPS2INode* inode = &group->Nodes[j];
             int count;
             if (gGameData.getRoster()->Mode == kGameModePracticeShowoff ||
                 gGameData.getRoster()->Mode == kGameModeCircuitShowoff) {
@@ -98,12 +98,12 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* inode = &group->Unknown38INodes[j];
+            tPS2INode* inode = &group->Nodes[j];
             if (group->NodesInView >> j & 1) {
                 int count = inode->NumLightsInside;
                 for (int k = 0; k < count; k++) {
-                    tLightRecord* light = reinterpret_cast<tLightRecord**>(inode->LightsInsideOffset)[k];
-                    if (light->Unknown04 & 0x70) {
+                    tLightRecord* light = inode->LightsInside[k].Pointer;
+                    if (light->m_iFlags & LIGHT_ANY_HALO) {
                         t4Vector pos(light->m_fvWorldPos, 1.0f);
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
@@ -183,7 +183,7 @@ void renderPatches(cCourseData* obj)
             continue;
         }
         for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* node = &group->Unknown38INodes[j];
+            tPS2INode* node = &group->Nodes[j];
             if (node->NumPatchesInside == 0) {
                 continue;
             }

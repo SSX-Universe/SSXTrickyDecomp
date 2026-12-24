@@ -1937,10 +1937,10 @@ void cFenceNode::setupFence()
     ForceStep = 0.0f;
     PrevInstance = 0;
     if (!(Instance->m_iFlags & 0x400)) {
-        NextInstance = Instance->UnknownC8;
+        NextInstance = Instance->NextInstance;
     }
     if (!(Instance->m_iFlags & 0x200)) {
-        PrevInstance = Instance->UnknownC4;
+        PrevInstance = Instance->PrevInstance;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, 0x60000000);
@@ -2473,7 +2473,8 @@ void cCrowdBoxNode::updateMaterials()
     for (i = 0; i < StateUnknown08; i++) {
         for (int column = 0; column < StateUnknown0C; column++) {
             if (Unknown84[block] >= 0) {
-                Materials.setMaterial(block, &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][(Unknown84[block] + block) & 0xF]]);
+                Materials.setMaterial(block,
+                                      &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][(Unknown84[block] + block) & 0xF]]);
             } else {
                 Materials.setMaterial(block, &gCrowdMaterials[kCrowdAnimMaterials[UnknownC4[block]][0]]);
             }
@@ -3009,7 +3010,7 @@ INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cEmitterNodeP14cBxReplay
 void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxTypeObjNode::writeToReplayFrame(data);
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown18), data);
+    writeReplayInstance(data, Unknown18, data);
     func_00192FE8(data, reinterpret_cast<char*>(Unknown1C), data);
     Effect.writeToReplayFrame(data);
 }
@@ -3274,7 +3275,7 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cCollideEmitterNodeState);
     state->StateMarker = 0xDEADBF28;
     data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
-    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Unknown60), data);
+    writeReplayInstance(data, Unknown60, data);
     func_00192FE8(data, reinterpret_cast<char*>(Unknown64), data);
     Effect.writeToReplayFrame(data);
 }

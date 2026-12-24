@@ -73,8 +73,15 @@ struct tInstanceRecord {
         /* 0xC0 */ int m_iModel;
         /* 0xC0 */ tModelRecord* m_Model;
     };
-    /* 0xC4 */ tInstanceRecord* UnknownC4; // the previous fence
-    /* 0xC8 */ tInstanceRecord* UnknownC8; // the next fence
+    // Descriptive names: the fences on either side, for a fence. Indices or -1 until the course is resolved, then 0 for none.
+    union {
+        /* 0xC4 */ int PrevInstanceIndex;
+        /* 0xC4 */ tInstanceRecord* PrevInstance;
+    };
+    union {
+        /* 0xC8 */ int NextInstanceIndex;
+        /* 0xC8 */ tInstanceRecord* NextInstance;
+    };
     /* 0xCC */ t3Vector m_fvMin; // the bounding box
     /* 0xD8 */ t3Vector m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
