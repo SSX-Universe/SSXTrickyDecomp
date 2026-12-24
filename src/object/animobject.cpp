@@ -57,7 +57,7 @@ inline bool cAnimObjectNode::isInView()
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 #ifdef SKIP_ASM
 cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
-                                 int flag)
+                                 int cacheNow)
     : cControllerNode(bucket, type, instance)
 {
     tModelRecord* model = instance->m_Model;
@@ -83,7 +83,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
     createFrames();
-    if (flag) {
+    if (cacheNow) {
         cAnimObjectNode::cacheFrame();
     }
     Delay = 0;
@@ -227,7 +227,7 @@ INCLUDE_ASM("object/animobject", loseFocus__15cAnimObjectNode);
 void cAnimObjectNode::loseFocus()
 {
     int flags = Instance->m_iFlags & INST_START_FLAGS;
-    Instance->m_iFlags = flags | (flags >> 16) | INST_DRAWN_BY_COURSE;
+    Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
@@ -256,15 +256,15 @@ void cAnimObjectNode::render()
 
 INCLUDE_ASM("object/animobject", drawInstance__15cAnimObjectNodePC8t4Matrixi);
 #ifdef SKIP_ASM
-// Draws an instance with the node's frames as its meshes' matrices, when it is in view (or always when flag is 0).
-void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
+// Draws an instance with the node's frames as its meshes' matrices, when it is in view, or always without clip.
+void cAnimObjectNode::drawInstance(const t4Matrix* transform, int clip)
 {
-    if (flag && !isInView()) {
+    if (clip && !isInView()) {
         return;
     }
     tModelRecord* model = Instance->m_Model;
     tModelMesh* mesh = model->m_Meshes;
-    t4Matrix matrices[24];
+    t4Matrix matrices[MAX_MODEL_MESHES];
     int frame = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->Animation) {
@@ -284,9 +284,9 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
         }
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (hasBounds() || (model->Flags & 2)) {
+    if (hasBounds() || (model->Flags & MODEL_OWN_LIGHT)) {
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
-        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, Instance->LightMats, matrices, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     } else {
         tLightMats lights;
@@ -591,7 +591,7 @@ void cAnimComboNode::loseFocus()
         goIdle();
     } else {
         int flags = Instance->m_iFlags & INST_START_FLAGS;
-        Instance->m_iFlags = flags | (flags >> 16) | INST_DRAWN_BY_COURSE;
+        Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
         delete this;
     }
 }
@@ -704,10 +704,10 @@ void cAnimTexFlipNode::render()
 
 INCLUDE_ASM("object/animobject", drawInstance__16cAnimTexFlipNodePC8t4Matrixi);
 #ifdef SKIP_ASM
-void cAnimTexFlipNode::drawInstance(const t4Matrix* transform, int flag)
+void cAnimTexFlipNode::drawInstance(const t4Matrix* transform, int clip)
 {
     Flip.setupMaterialRecords();
-    cAnimObjectNode::drawInstance(transform, flag);
+    cAnimObjectNode::drawInstance(transform, clip);
 }
 #endif
 

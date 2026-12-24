@@ -10,6 +10,8 @@
 #include "math/vector.h"
 #include "render/graphicsman.h"
 
+// Descriptive name: the volume that the density counts the flakes of.
+static const float kDensityVolume = 1000000.0f;
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __12cSnowFallMani);
@@ -31,7 +33,7 @@ INCLUDE_ASM("visualfx/snowfall", initCells__12cSnowFallMan);
 #ifdef SKIP_ASM
 void cSnowFallMan::initCells()
 {
-    int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
+    int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / kDensityVolume));
     tSnowBoxData* cell = &Cells[0][0][0];
     for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->Count = count;
@@ -64,7 +66,7 @@ INCLUDE_ASM("visualfx/snowfall", setDensity__12cSnowFallManf);
 void cSnowFallMan::setDensity(float density)
 {
     Density = density;
-    int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
+    int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / kDensityVolume));
     tSnowBoxData* cell = &Cells[0][0][0];
     for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->Count = count;
@@ -147,6 +149,10 @@ void cSnowFallMan::drawBox(const t4Vector& corner, tSnowBoxData* cell)
 
 INCLUDE_ASM("visualfx/snowfall", drawBoxes__12cSnowFallManRC8t4Vectoriiiii);
 #ifdef SKIP_ASM
+// Descriptive names: the cube is halved this often until one box is left, and the snow ends so many boxes from the view.
+enum { kCellDepth = 4 };
+static const float kSnowDistance = 7.0f;
+
 // Descriptive name: the remainder, moved into [0, range).
 inline int wrapIndex(int value, int range)
 {
@@ -158,14 +164,14 @@ inline int wrapIndex(int value, int range)
 // faded out towards seven boxes away.
 void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int depth, int inside)
 {
-    if (depth == 4) {
+    if (depth == kCellDepth) {
         float half = CellSize * 0.5f;
         t4Vector corner = centre - t4Vector(half, half, half, 0.0f);
         tSnowBoxData* cell = &Cells[wrapIndex(x, 2)][wrapIndex(y, 2)][wrapIndex(z, 2)];
         cGame* game = cAppMan::TheAppMan->Game;
         tGameView* view = &game->Views[game->CurrentView];
         float distance = ~(corner - view->View.Position);
-        float limit = CellSize * 7.0f;
+        float limit = CellSize * kSnowDistance;
         if (distance < limit) {
             float alpha = Alpha;
             if (distance > limit - CellSize) {
@@ -175,11 +181,12 @@ void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int de
             drawBox(corner, cell);
         }
     } else {
-        int count = 1 << (3 - depth);
+        int count = 1 << (kCellDepth - 1 - depth); // the boxes along an edge of each eighth
         int high = count >> 1;
         int low = -((count + 1) >> 1);
         float half = CellSize * 0.5f * count;
         t4Vector extent(half, half, half, 0.0f);
+        // The eighths: bit 0 of i set is the low half along x, bit 1 along y and bit 2 along z.
         for (int i = 0; i < 8; i++) {
             t4Vector part = centre;
             part.x() += i & 1 ? -half : half;
@@ -191,10 +198,10 @@ void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int de
                 t4Vector max = part + extent;
                 int clip = cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max);
                 seen = 1;
-                if (clip == 1) {
+                if (clip == GM_CLIPCODE_OUTSIDE) {
                     continue;
                 }
-                if (clip) {
+                if (clip != GM_CLIPCODE_INSIDE) {
                     seen = 0;
                 }
             }
@@ -207,6 +214,12 @@ void cSnowFallMan::drawBoxes(const t4Vector& centre, int x, int y, int z, int de
 
 INCLUDE_ASM("visualfx/snowfall", render__12cSnowFallMan);
 #ifdef SKIP_ASM
+// Descriptive name: the cell that a position is in, rounded to the nearest.
+static inline int nearestCell(float position, float size)
+{
+    return static_cast<int>(EA::Math::fFloor(position / size + 0.5f));
+}
+
 // Draws the snow around the current view.
 void cSnowFallMan::render()
 {
@@ -220,25 +233,9 @@ void cSnowFallMan::render()
     }
     cRenderView* eye = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView].View;
     t4Vector position = eye->Position - Offset;
-    // The cell the view is in, rounded to the nearest. Doesn't match with fFloor.
-    float cell = position.Vector.X / CellSize + 0.5f;
-    float whole = EA::Math::fTrunc(cell);
-    if (cell < whole) {
-        whole -= 1.0f;
-    }
-    int x = static_cast<int>(whole);
-    cell = position.Vector.Y / CellSize + 0.5f;
-    whole = EA::Math::fTrunc(cell);
-    if (cell < whole) {
-        whole -= 1.0f;
-    }
-    int y = static_cast<int>(whole);
-    cell = position.Vector.Z / CellSize + 0.5f;
-    whole = EA::Math::fTrunc(cell);
-    if (cell < whole) {
-        whole -= 1.0f;
-    }
-    int z = static_cast<int>(whole);
+    int x = nearestCell(position.Vector.X, CellSize);
+    int y = nearestCell(position.Vector.Y, CellSize);
+    int z = nearestCell(position.Vector.Z, CellSize);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);

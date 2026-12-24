@@ -4,7 +4,6 @@
 // The nodes that move and change the instances of a course: a script makes one, and it drives its instance until it expires.
 
 #include "replay/recordheader.h"
-#include "math/vector2.h"
 #include "render/particle.h"
 #include "common.h"
 #include "math/matrix3.h"
@@ -24,39 +23,40 @@
 class cBoarder;
 class cGridMesh;
 
-// Descriptive names: what a script can tell the nodes (their signal methods), besides a tNodeSignal.
-enum tTimerSignal { kTimerSignal_SetTime = 1 };
-enum tRailSignal { kRailSignal_Off = 0, kRailSignal_On = 1 };
-enum tBoostSignal { kBoostSignal_Restart = 1 };
-enum tUVScrollSignal {
-    kUVScrollSignal_SetSpeedU = 1,
-    kUVScrollSignal_SetSpeedV = 2,
-    kUVScrollSignal_SetTimeOn = 3,
-    kUVScrollSignal_SetTimeOff = 4,
-    kUVScrollSignal_SetU = 5,
-    kUVScrollSignal_SetV = 6,
-};
-enum tTexFlipSignal {
-    kTexFlipSignal_SetSpeed = 1,
-    kTexFlipSignal_SetTexture = 2,
-    kTexFlipSignal_NextTexture = 3,
-    kTexFlipSignal_Show = 4,
-};
-enum tUVScrollTexFlipSignal {
-    kUVScrollTexFlipSignal_SetSpeed = 21,
-    kUVScrollTexFlipSignal_SetTexture = 22,
-    kUVScrollTexFlipSignal_NextTexture = 23,
-};
-enum tCrackedSignal { kCrackedSignal_SetLife = 1, kCrackedSignal_SetStrength = 2 };
-enum tParticleSignal { kParticleSignal_SetTime = 1 };
-
 // Descriptive names: how long a boost lasts. With any other type it goes on while a rider touches it.
 enum tBoostType { kBoost_Stays = 0, kBoost_Timed = 1 };
 
-// The words every script's node data starts with.
-struct tMakeNodeData {
-    /* 0x00 */ char Unknown00[0xC];
+// Descriptive name: ticks from one hit until an instance answers the next.
+enum { HIT_DELAY_TICKS = 30 };
+
+// Descriptive names: the grid that a fence or a flag is bent on, one row after the other.
+enum { GRID_COLUMNS = 8, GRID_ROWS = 2, GRID_VERTICES = GRID_COLUMNS * GRID_ROWS };
+
+// Descriptive name: ticks the wave of a hit fence takes to the next one.
+enum { FENCE_WAVE_TICKS = 4 };
+
+// Descriptive names: which part of a fence bends. Any other type bends only its first row.
+enum tFenceType { kFence_BothRows = 1 };
+
+// Descriptive names: what becomes of an instance whose meshes flew away. With any other type its node expires when their
+// time is up, and loseFocus leaves it dead.
+enum tMeshAnimType { kMeshAnim_ReturnsOnLoseFocus = 1 };
+
+// Descriptive names: the crowd's pictures, and how the people of a crowd box go through them.
+enum {
+    NUM_CROWD_TEXTURES = 16,
+    NUM_CROWD_ANIMS = 4,
+    NUM_CROWD_ANIM_FRAMES = 16,
+    MAX_CROWD_BLOCKS = 16, // people in one box
+    MAX_CROWD_EXCITEMENT = 7,
 };
+
+// Descriptive names: how many models with scrolling textures and how many switched rails are kept track of.
+enum { MAX_UV_SCROLL_MODELS = 128, MAX_SWITCHED_RAILS = 128 };
+
+// Descriptive names: bits of tSplineRecord::m_iFlags. The high half is what a rail starts with.
+enum tRailFlags { RAIL_ON = 0x1 }; // it can be ridden
+enum { RAIL_START_SHIFT = 16, RAIL_START_FLAGS = 0xFFFF0000 };
 
 // What a script asks for to make a particle or emitter node.
 struct tMakeParticleData : tMakeNodeData, tParticleData {
@@ -68,21 +68,15 @@ struct tRailInfo {
     /* 0x2 */ short IsOn;
 };
 
-// Descriptive name: a rail of the course. Size 0x28.
-struct tRailResource {
-    /* 0x00 */ char Unknown00[0x18];
-    /* 0x18 */ int Flags; // bit 0: it can be ridden; the high half is what it starts with
-    /* 0x1C */ char Unknown1C[8];
-    /* 0x24 */ int Unknown24; // from the script file
-};
-// Descriptive name: returns a rail by its index.
-tRailResource* getRail(cCourseRefMan* man, int id);
+struct tSplineRecord;
+// Descriptive name: returns a rail, one of the course's splines, by its index.
+tSplineRecord* getRail(cCourseRefMan* man, int id);
 
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures();
 
-// Descriptive name: the crowd's 16 materials, one per picture of data/textures/crowd.ssh.
-extern tMaterialRecord gCrowdMaterials[16];
+// Descriptive name: the crowd's materials, one per picture of data/textures/crowd.ssh.
+extern tMaterialRecord gCrowdMaterials[NUM_CROWD_TEXTURES];
 // Descriptive name: set while the crowd's textures are loaded.
 extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
@@ -104,17 +98,14 @@ public:
     /* 0x20 */ float StopContactSpeed;
     /* 0x24 */ float Life;
     /* 0x28 */ float HitFrequency;
-    /* 0x30 */ t4Vector StateUnknown30;
+    /* 0x30 */ t4Vector StateUnknown30; // always 0, and nothing reads it
     /* 0x40 */ t3Matrix InvBodyMOI;
-    /* 0x64 */ char StateUnknown64[0xC];
     /* 0x70 */ t4Vector COMOffset; // the centre of mass, from the instance's origin
     /* 0x80 */ int IsIdle; // it lies still
-    /* 0x84 */ char StateUnknown84[0xC];
 };
 
 // What a roller starts with to roll.
-struct tMakeRollerData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeRollerData : tMakeNodeData {
     /* 0x0C */ float Mass;
     /* 0x10 */ float Elast;
     /* 0x14 */ int Unknown14;
@@ -199,7 +190,6 @@ public:
 // What a script asks for to make a rail node.
 struct tMakeRailData : tMakeNodeData {
     /* 0x0C */ short Rail;
-    /* 0x0E */ char Unknown0E[2];
     /* 0x10 */ int Enable;
     /* 0x14 */ float Time; // seconds
 };
@@ -224,19 +214,16 @@ public:
 // What a boost node writes to the replay.
 class cBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector Boost; // the direction it pushes
     /* 0x20 */ float MaxSpeed; // no faster than this along the push
     /* 0x24 */ float Drag; // how fast it gets a rider there
     /* 0x28 */ int BoostTime; // timer ticks
     /* 0x2C */ int Time;
     /* 0x30 */ int Type; // a tBoostType
-    /* 0x34 */ char StateUnknown34[0xC];
 };
 
 // What a script asks for to make a boost node.
-struct tMakeBoostData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeBoostData : tMakeNodeData {
     /* 0x0C */ short Type;
     /* 0x10 */ float BoostTime;
     /* 0x14 */ float Drag;
@@ -264,7 +251,6 @@ public:
 
 class cLapBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector Boost; // the direction it pushes
     /* 0x20 */ float StateMaxSpeed;
     /* 0x24 */ float StateDrag;
@@ -299,14 +285,12 @@ public:
 // What a random boost node writes to the replay.
 class cRandomBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector OtherBoost; // the push lies between this one and Boost
     /* 0x20 */ t4Vector Directions[6]; // the one picked for each rider
     /* 0x80 */ char IsTouching[6]; // whether each rider is in the node
-    /* 0x86 */ char StateUnknown86[0xA];
 };
 
-// What a script asks for to make a random boost node .
+// What a script asks for to make a random boost node.
 struct tMakeRandomBoostData : tMakeBoostData {
     /* 0x28 */ float OtherBoostX;
     /* 0x2C */ float OtherBoostY;
@@ -338,12 +322,10 @@ extern int gTubeEnds[6];
 // What a tube-end boost node writes to the replay.
 class cTubeEndBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector EndBoosts[3]; // the push for each tTubeEnd
     /* 0x40 */ t4Vector Directions[6]; // each rider's
     /* 0xA0 */ float EndSpeeds[3];
     /* 0xAC */ char IsTouching[6]; // whether each rider is in the node
-    /* 0xB2 */ char StateUnknownB2[0xE];
 };
 
 // What a script asks for to make a tube-end boost node.
@@ -368,7 +350,6 @@ public:
 
 class cZBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector Boost; // the direction it pushes
     /* 0x20 */ float StateMaxSpeed;
     /* 0x24 */ float StateDrag;
@@ -376,12 +357,10 @@ public:
     /* 0x2C */ float Height; // where it lifts the riders to
     /* 0x30 */ float Tolerance; // from this far below on they are put at the height
     /* 0x34 */ char IsLifted[6]; // whether each rider is being lifted
-    /* 0x3A */ char StateUnknown3A[6];
 };
 
 // What a script asks for to make a Z boost node.
-struct tMakeZBoostData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeZBoostData : tMakeNodeData {
     /* 0x0C */ float Drag;
     /* 0x10 */ float MaxSpeed;
     /* 0x14 */ float BoostX;
@@ -415,8 +394,7 @@ public:
 };
 
 // What a script asks for to make a UV scroll node.
-struct tMakeUVScrollData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeUVScrollData : tMakeNodeData {
     /* 0x0C */ int Type; // a tUVScrollType
     /* 0x10 */ float ScrollU;
     /* 0x14 */ float ScrollV;
@@ -441,7 +419,7 @@ struct tUVScrollModelUse {
     /* 0x8 */ tUVScrollDrawn Drawn;
 };
 // Descriptive name: the models of the scroll nodes.
-extern tUVScrollModelUse gUVScrollModelUses[128];
+extern tUVScrollModelUse gUVScrollModelUses[MAX_UV_SCROLL_MODELS];
 
 // Scrolls the textures of an instance.
 class cUVScrollNode : public cControllerNode, private cUVScrollNodeState {
@@ -466,7 +444,7 @@ public:
     // Descriptive name: marks every scrolled model as not yet drawn this frame.
     static void clearUVScrollDrawn()
     {
-        for (int i = 0; i < 128; i++) {
+        for (int i = 0; i < MAX_UV_SCROLL_MODELS; i++) {
             gUVScrollModelUses[i].Drawn = kUVScrollNotDrawn;
         }
     }
@@ -521,8 +499,7 @@ enum tTexFlipType {
 };
 
 // What a script asks for to make a texture flip node.
-struct tMakeTexFlipData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeTexFlipData : tMakeNodeData {
     /* 0x0C */ int StartId; // below zero for a random one; -2 to pick them all at random
     /* 0x10 */ int Dir;
     /* 0x14 */ float Speed; // textures a second
@@ -578,7 +555,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x90 */ cTexFlip TexFlip;
-    /* 0x308 */ int Unknown308;
+    /* 0x308 */ int Unknown308; // only passed to renderTexFlip, which doesn't read it
     /* 0x30C */ char Unknown30C[0x24];
 };
 
@@ -615,12 +592,12 @@ public:
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x48 */ int Type; // from the script data
+    /* 0x48 */ int Type; // a tFenceType
     /* 0x4C */ float Flexibility;
     /* 0x50 */ tMakeFenceData* FenceData;
     /* 0x54 */ cGridMesh* GridMesh;
-    /* 0x58 */ t3Vector Verts[16]; // the grid's vertices
-    /* 0x118 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    /* 0x58 */ t3Vector Verts[GRID_VERTICES]; // the grid's vertices
+    /* 0x118 */ t2Vector GridUVs[GRID_VERTICES]; // the grid's texture coordinates
     /* 0x198 */ t3Vector GridNormal; // the grid's normal
     /* 0x1A4 */ t3Vector DrawScale; // the scale it is drawn with
     /* 0x1B0 */ tInstanceRecord* NextInstance;
@@ -661,8 +638,8 @@ public:
     /* 0x44 */ float Phase; // the wave's, 0 to 1
     /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
-    /* 0x50 */ t3Vector GridVertices[16]; // at rest
-    /* 0x110 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    /* 0x50 */ t3Vector GridVertices[GRID_VERTICES]; // at rest
+    /* 0x110 */ t2Vector GridUVs[GRID_VERTICES]; // the grid's texture coordinates
     /* 0x190 */ t3Vector DrawScale; // the scale it is drawn with
 };
 
@@ -700,8 +677,7 @@ public:
 };
 
 // What a script asks for to make a debounce node.
-struct tMakeDebounceData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeDebounceData : tMakeNodeData {
     /* 0x0C */ float Time;
 };
 
@@ -720,9 +696,9 @@ public:
 };
 
 // Descriptive name: the chance of 256 that a crowd block pauses, by how excited the crowd is.
-extern unsigned int kCrowdPauseChance[8];
+extern unsigned int kCrowdPauseChance[MAX_CROWD_EXCITEMENT + 1];
 // Descriptive name: the crowd materials of the four animations.
-extern int kCrowdAnimMaterials[4][16];
+extern int kCrowdAnimMaterials[NUM_CROWD_ANIMS][NUM_CROWD_ANIM_FRAMES];
 
 // Descriptive name: the materials the crowd is drawn with, one for each block.
 struct tCrowdBoxMaterialBlock {
@@ -730,7 +706,7 @@ struct tCrowdBoxMaterialBlock {
     void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; }
 
     /* 0x00 */ int NumMaterials;
-    /* 0x04 */ tMaterialRecord* Materials[16];
+    /* 0x04 */ tMaterialRecord* Materials[MAX_CROWD_BLOCKS];
 };
 
 class cCrowdBoxNodeState : public cReplayRecordHeader {
@@ -741,8 +717,8 @@ public:
 };
 
 // What a script asks for to make a crowd box node.
-struct tMakeCrowdBoxData {
-    /* 0x00 */ char Unknown00[0x10];
+struct tMakeCrowdBoxData : tMakeNodeData {
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ int NumRows;
     /* 0x14 */ int NumColumns;
 };
@@ -762,8 +738,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tCrowdBoxMaterialBlock Materials;
-    /* 0x84 */ int AnimFrames[16]; // where each block is in its animation; below zero while it pauses
-    /* 0xC4 */ int Anims[16]; // the animation of each block
+    /* 0x84 */ int AnimFrames[MAX_CROWD_BLOCKS]; // where each block is in its animation; below zero while it pauses
+    /* 0xC4 */ int Anims[MAX_CROWD_BLOCKS]; // the animation of each block
 };
 
 class cMeshAnimNodeState : public cReplayRecordHeader {
@@ -771,8 +747,7 @@ public:
     /* 0x08 */ int StateLife; // ticks left
 };
 // What a script asks for to throw an instance's meshes about.
-struct tMakeMeshAnimData {
-    /* 0x00 */ char Unknown00[0xC];
+struct tMakeMeshAnimData : tMakeNodeData {
     /* 0x0C */ int Type;
     /* 0x10 */ float Drag;
     /* 0x14 */ float Life; // seconds
@@ -797,15 +772,15 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void init();
 
-    /* 0x038 */ tquat Qrot[24]; // per-mesh rotations
-    /* 0x1C0 */ t4Vector Axis[24];
-    /* 0x340 */ float Angle[24];
+    /* 0x038 */ tquat Qrot[MAX_MODEL_MESHES]; // the rotation of each mesh
+    /* 0x1C0 */ t4Vector Axis[MAX_MODEL_MESHES]; // what it spins about
+    /* 0x340 */ float Angle[MAX_MODEL_MESHES]; // how far it spins each tick, in radians
     /* 0x3A0 */ t4Vector Disperse;
     /* 0x3B0 */ t4Vector InitVel;
-    /* 0x3C0 */ t4Vector Pos[24];
-    /* 0x540 */ t4Vector Vel[24];
-    /* 0x6C0 */ t4Matrix* Unknown6C0; // an array it frees; its first position is where the light is taken
-    /* 0x6C4 */ int Type;
+    /* 0x3C0 */ t4Vector Pos[MAX_MODEL_MESHES];
+    /* 0x540 */ t4Vector Vel[MAX_MODEL_MESHES]; // per tick
+    /* 0x6C0 */ t4Matrix* LightPlace; // where its light is taken, if not at the instance; always 0
+    /* 0x6C4 */ int Type; // a tMeshAnimType
     /* 0x6C8 */ float Drag;
     /* 0x6CC */ int MeshActive; // whether the meshes still move and draw
     /* 0x6D0 */ int WasInView; // set once it has been in view; always drawn from then on
@@ -885,7 +860,8 @@ struct tCameraNodeData {
 
 // What a script asks for to make a camera node.
 struct tMakeCameraHeader {
-    /* 0x00 */ char Unknown00[8];
+    /* 0x00 */ int CommandType; // as in tMakeNodeData
+    /* 0x04 */ int CommandSize;
 };
 struct tMakeCameraData : tMakeCameraHeader, tCameraNodeData {
 };
@@ -935,11 +911,9 @@ public:
 // What a collide emitter node writes to the replay.
 class cCollideEmitterNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector Position;
     /* 0x20 */ t4Vector Velocity;
     /* 0x30 */ int RiderIndex;
-    /* 0x34 */ char StateUnknown34[0xC];
 };
 
 // Particles where a rider hit an instance.
@@ -957,7 +931,6 @@ public:
 
     /* 0x60 */ tInstanceRecord* Instance;
     /* 0x64 */ tMakeParticleData* ParticleData;
-    /* 0x68 */ char Unknown68[8];
     /* 0x70 */ tNodeEffect Effect;
 };
 
@@ -987,7 +960,7 @@ public:
     void applyRailState(int index);
     static void addRail(int id, int enable);
 
-    /* 0x28 */ tRailInfo RailInfo[128];
+    /* 0x28 */ tRailInfo RailInfo[MAX_SWITCHED_RAILS];
 
     static cRailManNode* ActiveNode;
 };

@@ -9,8 +9,10 @@ struct tBoarderSphere {
 
     /* 0x00 */ t4Vector Center;
     /* 0x10 */ float Radius;
-    /* 0x14 */ int Unknown14[3];
 };
+
+// Descriptive name.
+enum { NUM_BOARDER_SPHERES = 18 };
 
 // The collision spheres of a boarder (SSX 3's cRiderSphereTree under Tricky's rename; the class has no RTTI, so the
 // name is a guess). Size 0x270.
@@ -21,7 +23,7 @@ public:
     ~cBoarderSphereTree();
     void setSphMask(unsigned int mask) { sphMask = mask; }
     cBoarderSphereTree& operator=(const cBoarderSphereTree& other);
-    // Descriptive name: Clears the 18 body spheres and sets their radii.
+    // Descriptive name: Clears the body spheres and sets their radii.
     void init(float size);
     // Descriptive name: Stores the pointer to the bone matrices.
     void setBones(t4Matrix* bones);
@@ -49,8 +51,7 @@ public:
     /* 0x20 */ float boundRad;
     /* 0x24 */ unsigned int sphMask; // a bit for each active sphere
     /* 0x28 */ int Count;
-    /* 0x2C */ int Unknown2C;
-    /* 0x30 */ tBoarderSphere Spheres[18];
+    /* 0x30 */ tBoarderSphere Spheres[NUM_BOARDER_SPHERES];
 };
 
 // A boarder's collision spheres as a world intersection shape (RTTI name; SSX 3's cWorldRider in
@@ -82,11 +83,9 @@ public:
 
     /* 0x50 */ cBoarderSphereTree* st;
     /* 0x54 */ cBoarderSphereTree* origSt;
-    /* 0x58 */ char Unknown58[8];
     /* 0x60 */ cBoarderSphereTree localTree;
     // Descriptive names, from here on.
     /* 0x2D0 */ int HasIgnoredNormal;
-    /* 0x2D4 */ char Unknown2D4[0xC];
     /* 0x2E0 */ t4Vector IgnoredNormal; // surfaces that face about this way don't count: the ground a rider stands on
     /* 0x2F0 */ int FrontOnly;          // hit triangles only when the rider's middle is in front of them
 };

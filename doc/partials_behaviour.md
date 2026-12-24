@@ -77,7 +77,7 @@ places and percentages over.
 | ui/replayoverlay | `updateQuitMessage__14cReplayOverlay` | 0x001F00C8 | 89.07% | same | by hand | 0x001F014C / +80: the search over the pads ends with a test of the index in ours, retail leaves directly; ours loads the number of pads once more, nothing changes it |
 | render/pictureman | `finishPictureLoad__FPv` | 0x001F9D28 | 97.47% | same | script |  |
 | animation/boardermodel | `loadTextures__16cBoarderTexturesPv` | 0x002042E8 | 97.60% | same | script |  |
-| animation/boardermodel | `func_00204638__FP7tDmaTagf` | 0x00204638 | 90.34% | same | script, by hand |  |
+| animation/boardermodel | `scaleVerticesAfter4And6__FP7tDmaTagf` | 0x00204638 | 90.34% | same | script, by hand |  |
 | sound/bxaudio | `InGameLoad__8cBXAudio` | 0x00211098 | 98.70% | same | script |  |
 | sound/ssxSpeech | `SayLessonLine__8cBXAudioi` | 0x00231398 | 92.60% | same | by hand | 0x00231494 / +E8: a local is set to 1 after GetSpeechLanguageMask instead of before it; the call doesn't get its address |
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |

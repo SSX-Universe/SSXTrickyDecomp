@@ -309,8 +309,7 @@ inline void t4Matrix::transposeInverse()
 }
 
 // A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w.
-// The compiler only gets the matrix's address, so it isn't told that the asm reads the matrix (an "m" input would tell it,
-// but DrawString3D doesn't match with one): check a caller that fills a local matrix just before.
+// The compiler isn't told that the asm reads the matrix, so check a caller that fills a local one just before.
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;

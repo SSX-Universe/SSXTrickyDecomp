@@ -16,6 +16,9 @@
 #include "ui/overlaycolours.h"
 #include "stdio.h"
 #include "string.h"
+
+// Descriptive names: the buttons that go on without the card's data, and those that look at the card again.
+enum { kContinueButtons = PAD_START | PAD_X, kRetryButtons = PAD_TRIANGLE | PAD_SELECT };
 #endif
 
 INCLUDE_ASM("main/startscreensingle", gainFocus__18cStartScreenSingle);
@@ -78,6 +81,7 @@ void cStartScreenSingle::update()
             MemCard->CheckDevice(0);
             return;
         }
+        // An error of the card shows its message, but for the states that deal with it on their own.
         if (State != kStart_CheckCard && State != kStart_NoSettingsSpace &&
             State != kStart_NoReplaySpace && State != kStart_SettingsCorrupt &&
             State != kStart_CheckFreeEntries && State != kStart_ReplayCorrupt &&
@@ -111,6 +115,7 @@ void cStartScreenSingle::update()
             }
         }
     }
+    // What each state waits for, and where it goes on.
     switch (State) {
     case kStart_Begin:
         setState(kStart_CheckCard);
@@ -165,7 +170,7 @@ void cStartScreenSingle::update()
                 cGameData* gameData = &gGameData;
                 MEM_copy(&gameData->Options, &Options, sizeof(Options));
                 int mode = Options.Settings.SoundMode;
-                if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
+                if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == keSOUNDMANAGER_SETMODE_RESTART) {
                     SSXAUDIO_DeInit();
                     SSXAUDIO_Init(mode);
                 }
@@ -239,7 +244,7 @@ void cStartScreenSingle::update()
         setState(kStart_CardChecked);
         break;
     case kStart_NotFormatted:
-        if (buttons & (PAD_START | PAD_X)) {
+        if (buttons & kContinueButtons) {
             StateTimer = 0;
         }
         if (StateTimer <= 0) {
@@ -269,7 +274,7 @@ void cStartScreenSingle::update()
         }
         break;
     case kStart_FormatFailed:
-        if (buttons & (PAD_START | PAD_X)) {
+        if (buttons & kContinueButtons) {
             setState(kStart_Done);
         } else if (buttons & PAD_CIRCLE) {
             setState(kStart_CheckCard);
@@ -281,7 +286,7 @@ void cStartScreenSingle::update()
         }
         break;
     case kStart_WrongEncoding:
-        if (buttons & (PAD_START | PAD_X)) {
+        if (buttons & kContinueButtons) {
             setState(kStart_Done);
         } else if (buttons & PAD_CIRCLE) {
             setState(kStart_CheckCard);
@@ -292,7 +297,7 @@ void cStartScreenSingle::update()
     case kStart_NoCard:
     case kStart_InvalidCard:
     case kStart_DamagedCard:
-        if (buttons & (PAD_START | PAD_X)) {
+        if (buttons & kContinueButtons) {
             StateTimer = 0;
         }
         if (StateTimer <= 0) {
@@ -303,24 +308,24 @@ void cStartScreenSingle::update()
         break;
     case kStart_SettingsCorrupt:
     case kStart_NoSettingsSpace:
-        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+        if (buttons & kRetryButtons) {
             setState(kStart_RecheckCard);
-        } else if (buttons & (PAD_START | PAD_X)) {
+        } else if (buttons & kContinueButtons) {
             setState(kStart_FindReplays);
         }
         break;
     case kStart_ReplayCorrupt:
     case kStart_NoReplaySpace:
-        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+        if (buttons & kRetryButtons) {
             setState(kStart_RecheckCard);
-        } else if (buttons & (PAD_START | PAD_X)) {
+        } else if (buttons & kContinueButtons) {
             setState(kStart_CheckFreeEntries);
         }
         break;
     case kStart_CardError:
-        if (buttons & (PAD_TRIANGLE | PAD_SELECT)) {
+        if (buttons & kRetryButtons) {
             setState(kStart_RecheckCard);
-        } else if (buttons & (PAD_START | PAD_X)) {
+        } else if (buttons & kContinueButtons) {
             setState(kStart_CheckFreeEntries);
         }
         break;
@@ -445,10 +450,10 @@ void cStartScreenSingle::renderMessage()
         }
     case kStart_Begin:
     case kStart_FindSettings:
-    case 4:
+    case 4: // not set by anything
     case kStart_OpenSettings:
     case kStart_FindReplays:
-    case 10:
+    case 10: // not set by anything
     case kStart_RecheckCard:
     case kStart_CardRechecked:
         box->setCentred(true);

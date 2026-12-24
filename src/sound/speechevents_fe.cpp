@@ -5,14 +5,14 @@
 
 INCLUDE_ASM("sound/speechevents_fe", AddSpeechEvent0__FRCiT0T0);
 #ifdef SKIP_ASM
-int AddSpeechEvent0(const int& a, const int& b, const int& c)
+int AddSpeechEvent0(const int& sentence, const int& choice, const int& language)
 {
     int event[20];
     memset(event, 0, sizeof(event));
     event[0] = 0;
-    event[1] = a;
-    event[2] = b;
-    event[3] = c;
+    event[1] = sentence;
+    event[2] = choice;
+    event[3] = language;
     return iSPCH_AddEvent(event);
 }
 #endif

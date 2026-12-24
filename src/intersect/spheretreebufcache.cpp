@@ -13,7 +13,7 @@ void SphereTreeBufCache::initCache(int numBuffers, int depth, int numBigBuffers,
     int size = 0;
     int bigSize = 0;
     int i;
-    int levelSize = 1;
+    int levelSize = 1; // the nodes of one level: each has eight children
     for (i = 0; i <= depth; i++) {
         size += levelSize;
         levelSize *= 8;

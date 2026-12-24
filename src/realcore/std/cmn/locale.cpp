@@ -45,7 +45,8 @@ int LOCALE_getstate(const void* data, unsigned int state)
 
 INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_setstate);
 #ifdef SKIP_ASM
-// Sets LOCALE_HEADER::languageid, unless skip is set.
+// Sets LOCALE_HEADER::languageid, unless skip is set. The loop writes the same two bytes once more, the low one first, as the
+// file has them.
 void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value)
 {
     if (!skip) {

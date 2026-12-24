@@ -45,7 +45,7 @@ struct tRGB {
         G = g;
         B = b;
     }
-    // Written out, as arguments passed by value don't match without it.
+    // Written out: the match needs it.
     tRGB(const tRGB& c)
     {
         R = c.R;

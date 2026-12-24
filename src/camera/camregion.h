@@ -18,7 +18,7 @@ struct tCamRegionData : tCamData {
     /* 0x168 */ int IsForDemo; // for the replay camera's demo mode
     /* 0x16C */ int IsAfterFinish; // only for a rider who has finished
     /* 0x170 */ short NeedsLapsLeft; // only for a rider with laps left
-    /* 0x172 */ short Unknown172;
+    /* 0x172 */ short NeedsTrick; // whether it only counts while the rider holds a trick
     /* 0x174 */ int IsCylinder; // a sphere if not
     /* 0x178 */ float Length;
     /* 0x17C */ float Yaw;

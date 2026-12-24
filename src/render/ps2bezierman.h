@@ -75,7 +75,7 @@ struct tPatchList {
     /* 0xC */ const unsigned int* Programs; // the VU1 addresses its passes start
 };
 
-// The PS2 patch renderer. Only the members used by decompiled code are declared.
+// The PS2 patch renderer.
 class cPS2BezierMan : public cBezierMan {
 public:
     // The programs' constants for each kind of patch.

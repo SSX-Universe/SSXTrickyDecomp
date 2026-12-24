@@ -11,22 +11,21 @@
 
 INCLUDE_ASM("sound/fespeech", GetSpeechLanguageMask__Fv);
 #ifdef SKIP_ASM
-// The bit that stands for the game's language in the announcer's sentences.
 // Descriptive name: Returns the speech bit of the game's language.
 int GetSpeechLanguageMask()
 {
     switch (cAppMan::TheAppMan->Language) {
     case kLanguageGerman:
-        return 2;
+        return kSpeechLanguage_German;
     case kLanguageAmerican:
     case kLanguageBritish:
-        return 1;
+        return kSpeechLanguage_English;
     case kLanguageFrench:
-        return 8;
+        return kSpeechLanguage_French;
     case kLanguageJapanese:
-        return 4;
+        return kSpeechLanguage_Japanese;
     default:
-        return 1;
+        return kSpeechLanguage_English;
     }
 }
 #endif
@@ -41,7 +40,7 @@ extern tFrontEndLine kFrontEndLines[];
 
 INCLUDE_ASM("sound/fespeech", SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
-// Descriptive name: says one of a sentence's lines. With the call written in place the callers don't match.
+// Descriptive name: says one of a sentence's lines.
 static inline void sayLine(int sentence, int choice, int language)
 {
     AddSpeechEvent0(sentence, choice, language);
@@ -50,9 +49,8 @@ static inline void sayLine(int sentence, int choice, int language)
 // Stops the announcer and says a line of kFrontEndLines, unless line is -1.
 void cBXAudio::SayFrontEndLine(int line)
 {
-    ClearAndPurge(0);
+    ClearAndPurge(SPEECH_NARRATOR);
     if (line != -1) {
-        // kFrontEndLines[line] doesn't match.
         sayLine((kFrontEndLines + line)->Sentence, (kFrontEndLines + line)->Choice, GetSpeechLanguageMask());
         SPEECH_Update();
     }
@@ -60,7 +58,7 @@ void cBXAudio::SayFrontEndLine(int line)
 #endif
 
 INCLUDE_ASM("sound/fespeech", _GLOBAL_$I$GetSpeechLanguageMask__Fv);
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// These stay after the functions: the static initialiser is named after the first global of the file.
 tFrontEndLine kFrontEndLines[81] = {
     { 0x1, 0x20000000 }, { 0x1, 0x1 }, { 0x1, 0x2 }, { 0x2, 0x20000000 },
     { 0x2, 0x1 }, { 0x2, 0x2 }, { 0x2, 0x4 }, { 0x4, 0x20000000 },

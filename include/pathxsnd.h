@@ -25,9 +25,9 @@ void pathxSND_destroy(void);
 // Descriptive name: Releases the hold on a stream slot's request.
 void pathxSND_releasehold(int index, int hold);
 // Descriptive name: Fades a PATH sound slot to a volume.
-int pathxSND_fade(int index, int value, int time); // fades a player's volume
+int pathxSND_fade(int index, int volume, int time); // fades a player's volume
 // Descriptive name: would set a slot's volume; does nothing.
-int pathxSND_setvolume(int index, int value);
+int pathxSND_setvolume(int index, int volume);
 // Descriptive name: Pauses or resumes a PATH sound slot through its pitch.
 int pathxSND_pause(int index, signed char pause);
 // Descriptive name: Stops a PATH sound slot.

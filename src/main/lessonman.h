@@ -12,6 +12,9 @@
 class cLessonMan;
 class cAsyncBdrLoad;
 
+// Descriptive name: how many lines a menu of the lesson can have.
+enum { kMaxLessonChoices = 7 };
+
 // What the lesson saves of a cInput (descriptive name): its three tables.
 struct tLessonControls {
     /* 0x000 */ unsigned int Buttons[kIS_Num];
@@ -286,8 +289,8 @@ public:
     /* 0x05C */ int NumChoices;
     /* 0x060 */ int SavedChoice; // the last choice on the level kLessonMenu_Action
     /* 0x064 */ int TrickDone; // the lesson's trick, or in practice any
-    /* 0x068 */ const unsigned short* Choices[7]; // strings of the menu
-    /* 0x084 */ bool ChoiceAllowed[7]; // a choice that isn't is grey
+    /* 0x068 */ const unsigned short* Choices[kMaxLessonChoices]; // strings of the menu
+    /* 0x084 */ bool ChoiceAllowed[kMaxLessonChoices]; // a choice that isn't is grey
     /* 0x0A0 */ float ControllerX; // where the controller is drawn
     /* 0x0A4 */ float ControllerY;
     /* 0x0A8 */ cBigFile* InputFile; // the archive with the recordings

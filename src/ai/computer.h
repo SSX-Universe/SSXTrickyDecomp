@@ -86,7 +86,7 @@ public:
     /* 0x8A0 */ CruiseLogic cruiseLogic;
 };
 
-// Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.
+// Descriptive name: chooses how the rider steers, by a number of mCruiseLogic.
 inline void cComputer::setCruiseLogic(int index)
 {
     cruiseLogic = mCruiseLogic[index];

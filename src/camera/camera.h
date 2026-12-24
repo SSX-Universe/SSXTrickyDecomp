@@ -10,7 +10,7 @@ struct tCamDirectorCue;
 // What the camera files hold: a camera says where the view stands and what it looks at, a path goes through several cameras,
 // and a scene places riders. The order of the classes matters, see doc/data_sections.md.
 
-// Not clear what for: the match needs an enum (descriptive names).
+// How a shot smooths its position: anything over 0 does. The match needs an enum (descriptive names).
 enum tCamShotKind {
     CAM_SHOT_KIND_NONE = -1
 };
@@ -18,6 +18,16 @@ enum tCamShotKind {
 enum tCamShotValue {
     CAMSHOT_UNSET,
     CAMSHOT_SET
+};
+// What a camera follows or looks at when it isn't one of the rider's bones (descriptive names). The two parts of a camera
+// count differently.
+enum tCamFollowPoint {
+    kCamFollow_Board = -1,
+    kCamFollow_Root = -2, // the model's root
+};
+enum tCamLookPoint {
+    kCamLook_Root = -1,
+    kCamLook_AboveBoard = -2,
 };
 // Where and how a camera looks (descriptive name).
 struct tCamShot {
@@ -30,10 +40,10 @@ struct tCamShot {
     /* 0x20 */ float LastPicture; // how much of the last picture stays on the screen, 0 to 1
     /* 0x24 */ t3Vector TargetDirection;
     /* 0x30 */ tCamShotValue HasTargetDirection;
-    /* 0x34 */ tCamShotValue Unknown34;
-    /* 0x38 */ tCamShotValue Unknown38; // whether 0x3C is set
-    /* 0x3C */ tCamShotKind Unknown3C;
-    /* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set
+    /* 0x34 */ tCamShotValue Unknown34; // nothing reads it
+    /* 0x38 */ tCamShotValue HasPositionSmoothing; // whether the next one is set
+    /* 0x3C */ tCamShotKind PositionSmoothing; // over 0, the position follows more slowly
+    /* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set; nothing reads the two
     /* 0x44 */ float Unknown44;
     /* 0x48 */ float TurnFrames; // how many frames a turn takes, at least 1
     /* 0x4C */ float PlaceYaw; // the turn of the camera's place about its target
@@ -87,7 +97,7 @@ struct tCamLookValues {
     /* 0x28 */ float LeanDivisor; // divides the angle the camera leans by
     /* 0x2C */ int LeansWithRider;
     /* 0x30 */ int LooksAtBone;
-    /* 0x34 */ int Bone; // descriptive name: the rider's bone it looks at, -1 for the model's root, -2 for above the board
+    /* 0x34 */ int Bone; // descriptive name: the rider's bone it looks at, or a tCamLookPoint
     /* 0x38 */ int ZoomsWithDistance;
     /* 0x3C */ float ZoomDistance; // the field of view is this over the distance and FieldOfView then
     /* 0x40 */ int LooksBack;
@@ -112,12 +122,12 @@ struct tCamDataValues {
     /* 0x008 */ char Unknown008[8];
     /* 0x010 */ int IsSmooth;
     /* 0x014 */ float SmoothFrames; // how many frames a turn takes then
-    /* 0x018 */ int Unknown018;
-    /* 0x01C */ tCamShotKind Unknown01C; // the shot's 0x3C, when 0x18 is set
+    /* 0x018 */ int HasPositionSmoothing;
+    /* 0x01C */ tCamShotKind PositionSmoothing; // the shot takes it, when it is set
     /* 0x020 */ int Unknown020;
     /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
     /* 0x028 */ int FollowsBone;
-    /* 0x02C */ int Bone; // the rider's bone it follows, -1 for the board, -2 for the model's root
+    /* 0x02C */ int Bone; // the rider's bone it follows, or a tCamFollowPoint
     /* 0x030 */ int StageArea; // what the position is relative to, a tCamStageArea
     /* 0x034 */ char Unknown034[8];
     /* 0x03C */ float X; // the position

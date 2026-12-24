@@ -11,6 +11,7 @@
 #include "render/bxps2tex.h"
 #include "render/ps2drawstateman.h"
 #include "render/gsregs.h"
+#include "eeregs.h"
 #include "render/dmautil.h"
 #include "string.h"
 #include "sort.h"
@@ -144,6 +145,36 @@ void cPS2TexMan::Purge()
 }
 #endif
 
+// Descriptive name: the name and the size of a texture.
+#define SET_TEXTURE_SIZE(texture, name, width, height) \
+    { \
+        strncpy(texture.Name, name, 8); \
+        texture.Width = width; \
+        texture.WidthLog2 = sizeLog2(width); \
+        texture.Height = height; \
+        texture.HeightLog2 = sizeLog2(height); \
+    }
+
+// Descriptive name: what a texture is and a copy of its texels, which starts at a multiple of 0x80. units: its size in blocks
+// of 256 bytes.
+#define SET_TEXELS(texture, format, kind, lcm, l, k, lockType, units, name, data, size) \
+    { \
+        texture.TexelFormat = format; \
+        texture.Kind = kind; \
+        texture.LodLCM = lcm; \
+        texture.LodL = l; \
+        texture.LodK = k; \
+        texture.LockType = lockType; \
+        texture.NumMipLevels = 0; \
+        texture.MipKind = MIP_NONE; \
+        texture.Swizzled = false; \
+        texture.Size = units; \
+        texture.DataMemory = new (name, LoadMemFlags) char[size + 0x7F]; \
+        texture.Data = reinterpret_cast<char*>( \
+            (reinterpret_cast<unsigned int>(texture.DataMemory) + 0x7F) & ~0x7F); \
+        MEM_copy(texture.Data, data, size); \
+    }
+
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcUiUiUiiT1T1i14eGMTexLockType);
 #ifdef SKIP_ASM
 // Descriptive name: the power of two a texture size is, or -1 (only sizes up to 512 are valid).
@@ -180,85 +211,35 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     }
     switch (texelFormat) {
     case GM_TEXEL_ARGB8888: {
-        strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
-        LoadTextures[NumLoadTextures].Width = width;
-        LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
-        LoadTextures[NumLoadTextures].Height = height;
-        LoadTextures[NumLoadTextures].HeightLog2 = sizeLog2(height);
+        SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
         int size = width * height * 4;
         int units = (size + 0xFF) / 256;
-        LoadTextures[NumLoadTextures].TexelFormat = SCE_GS_PSMCT32;
-        LoadTextures[NumLoadTextures].Kind = kind;
-        LoadTextures[NumLoadTextures].LodLCM = lcm;
-        LoadTextures[NumLoadTextures].LodL = l;
-        LoadTextures[NumLoadTextures].LodK = k;
-        LoadTextures[NumLoadTextures].LockType = lockType;
-        LoadTextures[NumLoadTextures].NumMipLevels = 0;
-        LoadTextures[NumLoadTextures].MipKind = MIP_NONE;
-        LoadTextures[NumLoadTextures].Swizzled = false;
-        LoadTextures[NumLoadTextures].Size = units;
-        LoadTextures[NumLoadTextures].DataMemory = new (name, LoadMemFlags) char[size + 0x7F];
-        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
-            (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].DataMemory) + 0x7F) & ~0x7F);
-        MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
+        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT32, kind, lcm, l, k, lockType, units, name, data, size);
         LoadTextures[NumLoadTextures].PaletteMemory = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
     case GM_TEXEL_ARGB1555: {
-        strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
-        LoadTextures[NumLoadTextures].Width = width;
-        LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
-        LoadTextures[NumLoadTextures].Height = height;
-        LoadTextures[NumLoadTextures].HeightLog2 = sizeLog2(height);
+        SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
         int size = width * height * 2;
         int units = (size + 0xFF) / 256;
-        LoadTextures[NumLoadTextures].TexelFormat = SCE_GS_PSMCT16;
-        LoadTextures[NumLoadTextures].Kind = kind;
-        LoadTextures[NumLoadTextures].LodLCM = lcm;
-        LoadTextures[NumLoadTextures].LodL = l;
-        LoadTextures[NumLoadTextures].LodK = k;
-        LoadTextures[NumLoadTextures].LockType = lockType;
-        LoadTextures[NumLoadTextures].NumMipLevels = 0;
-        LoadTextures[NumLoadTextures].MipKind = MIP_NONE;
-        LoadTextures[NumLoadTextures].Swizzled = false;
-        LoadTextures[NumLoadTextures].Size = units;
-        LoadTextures[NumLoadTextures].DataMemory = new (name, LoadMemFlags) char[size + 0x7F];
-        LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
-            (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].DataMemory) + 0x7F) & ~0x7F);
-        MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
+        SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMCT16, kind, lcm, l, k, lockType, units, name, data, size);
         LoadTextures[NumLoadTextures].PaletteMemory = 0;
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
     case GM_TEXEL_INDEX8:
         if (clutFormat == GM_CLUT_ARGB8888) {
-            strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
-            LoadTextures[NumLoadTextures].Width = width;
-            LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
-            LoadTextures[NumLoadTextures].Height = height;
-            LoadTextures[NumLoadTextures].HeightLog2 = sizeLog2(height);
+            SET_TEXTURE_SIZE(LoadTextures[NumLoadTextures], name, width, height);
             int size = width * height;
             int units = (size + 0xFF) / 256;
-            LoadTextures[NumLoadTextures].TexelFormat = SCE_GS_PSMT8;
-            LoadTextures[NumLoadTextures].Kind = kind;
-            LoadTextures[NumLoadTextures].LodLCM = lcm;
-            LoadTextures[NumLoadTextures].LodL = l;
-            LoadTextures[NumLoadTextures].LodK = k;
-            LoadTextures[NumLoadTextures].LockType = lockType;
-            LoadTextures[NumLoadTextures].NumMipLevels = 0;
-            LoadTextures[NumLoadTextures].MipKind = MIP_NONE;
-            LoadTextures[NumLoadTextures].Swizzled = false;
-            LoadTextures[NumLoadTextures].Size = units;
-            LoadTextures[NumLoadTextures].DataMemory = new (name, LoadMemFlags) char[size + 0x7F];
-            LoadTextures[NumLoadTextures].Data = reinterpret_cast<char*>(
-                (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].DataMemory) + 0x7F) & ~0x7F);
-            MEM_copy(LoadTextures[NumLoadTextures].Data, data, size);
+            SET_TEXELS(LoadTextures[NumLoadTextures], SCE_GS_PSMT8, kind, lcm, l, k, lockType, units, name, data, size);
             LoadTextures[NumLoadTextures].PaletteMemory = new (name, LoadMemFlags) char[0x47F];
             LoadTextures[NumLoadTextures].Palette = reinterpret_cast<char*>(
                 (reinterpret_cast<unsigned int>(LoadTextures[NumLoadTextures].PaletteMemory) + 0x7F) & ~0x7F);
             char* to = LoadTextures[NumLoadTextures].Palette;
             const char* from = clut;
+            // The GS wants the colours 8 to 15 and 16 to 23 of each 32 the other way round.
             for (int i = 0; i < 8; i++) {
                 MEM_copy(to, from, 0x20);
                 MEM_copy(to + 0x20, from + 0x40, 0x20);
@@ -448,6 +429,30 @@ INCLUDE_ASM("render/bxps2tex", layOutMemory__10cPS2TexManiiii);
 static char gTexPoolMemory[0x2000];
 // Descriptive name: room for the palette slots.
 static tPS2TexSlot gTexSlotList[MAX_TEXTURE_SLOTS];
+
+// Descriptive name: gives the blocks of the sizes that meet the condition their addresses, one behind the other.
+#define PLACE_BLOCKS(i, address, condition, scale) \
+    { \
+        for (i = 0; i < NumBlockSizes; i++) { \
+            if (condition) { \
+                for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) { \
+                    block->Address = address; \
+                    address += BlockSizes[i].Size * (scale); \
+                } \
+            } \
+        } \
+    }
+
+// Descriptive name: the address and the width, in 64 texels, of the texture whose mip levels are shown for one kind.
+#define SET_MIP_ADDRESS(index, kind) \
+    { \
+        if (index >= 0) { \
+            tPS2TexEntry* texture = &Textures[index]; \
+            tPS2TexBlock* block = &Blocks[texture->Block]; \
+            int width = texture->Width >> 6; \
+            MipAddresses[kind] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14; \
+        } \
+    }
 
 // Divides the GS memory up among the textures and uploads the locked ones. The memory is size units of 256 bytes from start
 // on. The 24 bit buffers from high8Start on don't use their high 8 bits, so 8 bit textures go there.
@@ -732,39 +737,11 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
 
     // Gives the blocks their addresses.
     int address = high8Start;
-    for (i = 0; i < NumBlockSizes; i++) {
-        if (BlockSizes[i].Flags & BLOCKS_IN_HIGH8) {
-            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
-                block->Address = address;
-                address += BlockSizes[i].Size * 4;
-            }
-        }
-    }
+    PLACE_BLOCKS(i, address, BlockSizes[i].Flags & BLOCKS_IN_HIGH8, 4);
     address = start;
-    for (i = 0; i < NumBlockSizes; i++) {
-        if (BlockSizes[i].Flags & BLOCKS_TARGET) {
-            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
-                block->Address = address;
-                address += BlockSizes[i].Size;
-            }
-        }
-    }
-    for (i = 0; i < NumBlockSizes; i++) {
-        if (BlockSizes[i].Flags & BLOCKS_LOCKED) {
-            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
-                block->Address = address;
-                address += BlockSizes[i].Size;
-            }
-        }
-    }
-    for (i = 0; i < NumBlockSizes; i++) {
-        if (!(BlockSizes[i].Flags & (BLOCKS_IN_HIGH8 | BLOCKS_LOCKED | BLOCKS_LOCKED_HIGH8 | BLOCKS_TARGET))) {
-            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
-                block->Address = address;
-                address += BlockSizes[i].Size;
-            }
-        }
-    }
+    PLACE_BLOCKS(i, address, BlockSizes[i].Flags & BLOCKS_TARGET, 1);
+    PLACE_BLOCKS(i, address, BlockSizes[i].Flags & BLOCKS_LOCKED, 1);
+    PLACE_BLOCKS(i, address, !(BlockSizes[i].Flags & (BLOCKS_IN_HIGH8 | BLOCKS_LOCKED | BLOCKS_LOCKED_HIGH8 | BLOCKS_TARGET)), 1);
 
     while (!cAppMan::TheAppMan->GraphicsMan->IsRenderIdle()) {
     }
@@ -865,24 +842,9 @@ void cPS2TexMan::layOutMemory(int start, int size, int high8Start, int high8Size
         }
     }
     if (cAppMan::TheAppMan->Game) {
-        if (MipTextureHigh8 >= 0) {
-            tPS2TexEntry* texture = &Textures[MipTextureHigh8];
-            tPS2TexBlock* block = &Blocks[texture->Block];
-            int width = texture->Width >> 6;
-            MipAddresses[0] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
-        }
-        if (MipTexture8Bit >= 0) {
-            tPS2TexEntry* texture = &Textures[MipTexture8Bit];
-            tPS2TexBlock* block = &Blocks[texture->Block];
-            int width = texture->Width >> 6;
-            MipAddresses[1] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
-        }
-        if (MipTexture32Bit >= 0) {
-            tPS2TexEntry* texture = &Textures[MipTexture32Bit];
-            tPS2TexBlock* block = &Blocks[texture->Block];
-            int width = texture->Width >> 6;
-            MipAddresses[2] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
-        }
+        SET_MIP_ADDRESS(MipTextureHigh8, 0);
+        SET_MIP_ADDRESS(MipTexture8Bit, 1);
+        SET_MIP_ADDRESS(MipTexture32Bit, 2);
         for (int i = 0; i < NumTextures; i++) {
             switch (Textures[i].Kind) {
             case GM_TEXTYPE_DYNAMIC:
@@ -1176,7 +1138,7 @@ int cPS2TexMan::EnsureResident(int textureId, int slot, unsigned long*& packet)
 // Descriptive name: a doubleword of the scratchpad, the fast memory that this packet is built in.
 static inline unsigned long& scratchpad(int index)
 {
-    return reinterpret_cast<unsigned long*>(0x70000000)[index];
+    return reinterpret_cast<unsigned long*>(SCRATCHPAD)[index];
 }
 
 INCLUDE_ASM("render/bxps2tex", UploadImage__10cPS2TexManii);
@@ -1234,7 +1196,7 @@ void cPS2TexMan::UploadImage(int textureId, int address)
     scratchpad(20) = 0;
     scratchpad(21) = SCE_GS_TEXFLUSH;
     FlushCache(0);
-    sendGifChain(reinterpret_cast<void*>(0x70000000), 6);
+    sendGifChain(reinterpret_cast<void*>(SCRATCHPAD), 6);
 }
 #endif
 
@@ -2004,6 +1966,21 @@ void cPS2DrawStateMan::WriteTest(int depthTest, int alphaTest, int context, floa
 }
 #endif
 
+// Descriptive name: the two GIF tags, in front of each of the program's buffers, that clipped triangles are sent with.
+#define SET_FAN_TAGS(p, at, fan) \
+    { \
+        p[at] = DMA_CNT(4); \
+        p[(at) + 1] = 0; \
+        p[(at) + 2] = 0; \
+        p[(at) + 3] = VIF_CODES(0, VIF_UNPACK(1, 0x3C8)); \
+        p[(at) + 4] = SCE_GIF_SET_TAG(0, 1, 1, fan, SCE_GIF_PACKED, 3); \
+        p[(at) + 5] = GIF_ST_RGBAQ_XYZF; \
+        p[(at) + 6] = 0; \
+        p[(at) + 7] = VIF_CODES(0, VIF_UNPACK(1, 0x3E4)); \
+        p[(at) + 8] = SCE_GIF_SET_TAG(0, 1, 1, fan, SCE_GIF_PACKED, 3); \
+        p[(at) + 9] = GIF_ST_RGBAQ_XYZF; \
+    }
+
 INCLUDE_ASM("render/bxps2tex", WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
 // Descriptive names: the shaders' VU1 programs, as DMA chains. Shader 9 uses shader 8's.
@@ -2171,16 +2148,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
             SET_VIEW_CONSTANTS(p, 5, constants);
-            p[17] = DMA_CNT(4);
-            p[18] = 0;
-            p[19] = 0;
-            p[20] = VIF_CODES(0, VIF_UNPACK(1, 0x3C8));
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = 0;
-            p[24] = VIF_CODES(0, VIF_UNPACK(1, 0x3E4));
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, FAN_TEXTURE_0, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
+            SET_FAN_TAGS(p, 17, FAN_TEXTURE_0);
             packet = p + 27;
             break;
         }
@@ -2258,16 +2226,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             p[3] = 0;
             p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
             SET_VIEW_CONSTANTS(p, 5, constants);
-            p[17] = DMA_CNT(4);
-            p[18] = 0;
-            p[19] = 0;
-            p[20] = VIF_CODES(0, VIF_UNPACK(1, 0x3C8));
-            p[21] = SCE_GIF_SET_TAG(0, 1, 1, OPAQUE_FAN, SCE_GIF_PACKED, 3);
-            p[22] = GIF_ST_RGBAQ_XYZF;
-            p[23] = 0;
-            p[24] = VIF_CODES(0, VIF_UNPACK(1, 0x3E4));
-            p[25] = SCE_GIF_SET_TAG(0, 1, 1, OPAQUE_FAN, SCE_GIF_PACKED, 3);
-            p[26] = GIF_ST_RGBAQ_XYZF;
+            SET_FAN_TAGS(p, 17, OPAQUE_FAN);
             p[27] = DMA_CNT(5);
             p[28] = 0;
             p[29] = 0;
@@ -2332,16 +2291,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             unsigned long* p = packet;
             *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader8Program);
             p[0] = 0;
-            p[1] = DMA_CNT(4);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(1, 0x3C8));
-            p[5] = SCE_GIF_SET_TAG(0, 1, 1, OPAQUE_FAN, SCE_GIF_PACKED, 3);
-            p[6] = GIF_ST_RGBAQ_XYZF;
-            p[7] = 0;
-            p[8] = VIF_CODES(0, VIF_UNPACK(1, 0x3E4));
-            p[9] = SCE_GIF_SET_TAG(0, 1, 1, OPAQUE_FAN, SCE_GIF_PACKED, 3);
-            p[10] = GIF_ST_RGBAQ_XYZF;
+            SET_FAN_TAGS(p, 1, OPAQUE_FAN);
             packet = p + 11;
             if (microprogram) {
                 ADD_DMA_TAG(packet, DMA_TAG_NUMBER(DMA_CALL(0), microprogram));

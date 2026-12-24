@@ -84,6 +84,8 @@ struct tPS2INode {
     }
 };
 
+enum { kNumINodes = 16 }; // descriptive name: of each texture group
+
 // A texture group of the course data (unnamed): its counts, the offsets of its lists and its 16 INodes.
 struct tPS2TGroup {
     /* 0x00 */ float BBoxMin[3];
@@ -127,7 +129,7 @@ struct tPS2TGroup {
         int ParticleInstancesOffset; // resolved to a pointer
         tParticleInstanceRef* ParticleInstances;
     };
-    /* 0x54 */ tPS2INode INodes[16];
+    /* 0x54 */ tPS2INode INodes[kNumINodes];
 };
 
 

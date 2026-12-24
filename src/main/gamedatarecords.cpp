@@ -155,17 +155,17 @@ void cGameData::updateRiderRecords(int rider, tRiderResult results, int course)
         Options.RiderProgress[rider].Bests.MostUberTricks.Value = results.NumUberTricks;
         Options.RiderProgress[rider].Bests.MostUberTricks.Track = static_cast<tCourseId>(course);
     }
-    if (Options.RiderProgress[rider].Bests.LongestTimes[0].Value < results.BiggestAirTime) {
-        Options.RiderProgress[rider].Bests.LongestTimes[0].Value = results.BiggestAirTime;
-        Options.RiderProgress[rider].Bests.LongestTimes[0].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Air].Value < results.BiggestAirTime) {
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Air].Value = results.BiggestAirTime;
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Air].Track = static_cast<tCourseId>(course);
     }
-    if (Options.RiderProgress[rider].Bests.LongestTimes[1].Value < results.BiggestGrabTime) {
-        Options.RiderProgress[rider].Bests.LongestTimes[1].Value = results.BiggestGrabTime;
-        Options.RiderProgress[rider].Bests.LongestTimes[1].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Grab].Value < results.BiggestGrabTime) {
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Grab].Value = results.BiggestGrabTime;
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Grab].Track = static_cast<tCourseId>(course);
     }
-    if (Options.RiderProgress[rider].Bests.LongestTimes[2].Value < results.BiggestRailTime) {
-        Options.RiderProgress[rider].Bests.LongestTimes[2].Value = results.BiggestRailTime;
-        Options.RiderProgress[rider].Bests.LongestTimes[2].Track = static_cast<tCourseId>(course);
+    if (Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Rail].Value < results.BiggestRailTime) {
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Rail].Value = results.BiggestRailTime;
+        Options.RiderProgress[rider].Bests.LongestTimes[kLongestTime_Rail].Track = static_cast<tCourseId>(course);
     }
     for (int i = 0; i < 6; i++) {
         if (results.TricksAtLevel[i] > Options.RiderProgress[rider].Bests.MostTricksAtLevel[i].Value) {
@@ -209,7 +209,7 @@ INCLUDE_ASM("main/gamedatarecords", hasLastOutfit__9cGameDatai);
 #ifdef SKIP_ASM
 bool cGameData::hasLastOutfit(int id)
 {
-    return getOutfit(id) == 6; // the last of the seven
+    return getOutfit(id) == kNumOutfits - 1;
 }
 #endif
 

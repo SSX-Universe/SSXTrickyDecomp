@@ -14,7 +14,7 @@ INCLUDE_ASM("path/aipath", populateDataWithDefaults__7cAIPath);
 #ifdef SKIP_ASM
 void cAIPath::populateDataWithDefaults()
 {
-    PathAttributes = 0x32;
+    PathAttributes = 50;
     IsResetPath = true;
 }
 #endif

@@ -50,13 +50,23 @@ struct tModelRecord {
         /* 0x0C */ int m_iMaterialBlock; // the block's number until the course is resolved
         /* 0x0C */ tMaterialBlockRecord* m_MaterialBlock;
     };
-    /* 0x10 */ int Flags; // bit 0: a crowd
+    /* 0x10 */ int Flags; // tModelFlags
     /* 0x14 */ float AnimTime; // the length of its animation in 30ths of a second
     /* 0x18 */ t3Vector Scale; // of the packed vertices
     /* 0x24 */ int NumContexts;
     /* 0x28 */ char Unknown28[4];
     /* 0x2C */ int NumStrips;
     /* 0x30 */ int NumStripVerts;
+};
+
+// Descriptive name: how many meshes the game has room for when it moves or draws a model's meshes one by one.
+enum { MAX_MODEL_MESHES = 24 };
+
+// Descriptive names: bits of tModelRecord::Flags.
+enum tModelFlags {
+    MODEL_CROWD = 0x1,        // its materials get the crowd's pictures
+    MODEL_OWN_LIGHT = 0x2,    // always drawn with its instance's LightMats, even while it moves
+    MODEL_SPLIT_CHAIN = 0x10, // the DMA chains of its meshes keep several blocks and aren't made into one
 };
 
 // Descriptive names: bits of tInstanceRecord::m_iFlags. The low half is the state while the course is
@@ -73,14 +83,15 @@ enum tInstanceFlags {
     INST_FIRST_FENCE = 0x200,   // the wave of a hit fence doesn't go past it
     INST_LAST_FENCE = 0x400,
     INST_STOPPED = 0x800,       // its emitters give nothing, and its spline path ends
+    INST_SPLIT_CHAIN = 0x2000,  // its model gets MODEL_SPLIT_CHAIN
+    INST_START_SHIFT = 16,      // moves the high half to the low one
     INST_START_FLAGS = 0xFFFF0000, // the high half
 };
 
 // An object of the course.
 struct tInstanceRecord {
     /* 0x00 */ t4Matrix m_fmTransform;
-    /* 0x40 */ t4Matrix Unknown40; // passed to the graphics manager as the model's animation matrices
-    /* 0x80 */ char Unknown80[0x40];
+    /* 0x40 */ t4Matrix LightMats[2]; // descriptive name: the light at its place, as the two matrices of tLightMats
     // An ID or offset in the file, a pointer once the course is resolved.
     union {
         /* 0xC0 */ int m_iModel;

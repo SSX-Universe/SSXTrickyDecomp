@@ -26,7 +26,20 @@ enum tRiderId {
 };
 // Descriptive names: what a rider is to another one. Each has one friend and one rival.
 enum tRelation { RELATION_NEUTRAL, RELATION_FRIEND, RELATION_RIVAL };
-enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
+enum tEntryValue {
+    ENTRY_VALUE_NONE = -1,
+    // CheatCharacter: the one hidden character, and no such character.
+    CHEAT_CHARACTER_HIDDEN = 0,
+    CHEAT_CHARACTER_NONE = 2,
+    // The files that the hidden character and the Mallora cheat use, after those of the twelve riders.
+    HEAD_FILE_HIDDEN = 12,
+    BODY_FILE_HIDDEN = 12,
+    SUIT_FILE_HIDDEN = 84,
+    SUIT_FILE_MALLORA = 85,
+    BOARD_FILE_MALLORA = 144,
+    BOARD_FILE_HIDDEN = 145,
+    ENTRY_VALUE_LAST = 0x91
+};
 // Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how it is shown. Enums, for the match.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
@@ -57,6 +70,15 @@ enum tRaceLoadModeId {
     kRaceLoadMode_None = 0x10
 };
 
+// Descriptive names: how many modes the roster keeps an opening for, the parts of each, the riders beside the player, and the
+// banks that all parts can need together.
+enum {
+    kNumRaceLoadModes = 15,
+    kNumRaceLoadParts = 6,
+    kNumRaceRivals = 5,
+    kMaxRaceAnimBanks = kNumRaceLoadModes * kNumRaceLoadParts
+};
+
 // One of the six parts of a race's opening (descriptive name). Size 0x10.
 struct tRaceLoadPart {
     /* 0x0 */ tRacePerformer Performer;
@@ -68,7 +90,7 @@ struct tRaceLoadPart {
 // descriptive name
 struct tRaceLoadMode {
     /* 0x00 */ tRaceView View;
-    /* 0x04 */ tRaceLoadPart Parts[6];
+    /* 0x04 */ tRaceLoadPart Parts[kNumRaceLoadParts];
 };
 
 // What tRaceLoadList keeps of a part (descriptive name). Size 0xC.
@@ -99,10 +121,10 @@ public:
     void playSequence(cBoarder* rider, int performer);
 
     /* 0x000 */ tRaceLoadModeId Mode;
-    /* 0x004 */ tRaceLoadChoice Choices[15][6]; // descriptive name
+    /* 0x004 */ tRaceLoadChoice Choices[kNumRaceLoadModes][kNumRaceLoadParts]; // descriptive name
     /* 0x43C */ tRaceLoadMode* Modes;
-    /* 0x440 */ int Sounds[6];
-    /* 0x458 */ tRaceAnimBank AnimBanks[90];
+    /* 0x440 */ int Sounds[kNumRaceLoadParts];
+    /* 0x458 */ tRaceAnimBank AnimBanks[kMaxRaceAnimBanks];
 };
 
 // Descriptive names: the values of a rule that suit every race. "Open" doesn't count, "any" counts as a match.
@@ -123,7 +145,7 @@ struct tRaceOpeningRule {
     /* 0x1 */ unsigned char Course;
     /* 0x2 */ unsigned char Mode;
     /* 0x3 */ unsigned char Heat;
-    /* 0x4 */ signed char Others[5]; // the riders that must be in the race too, RIDER_COUNT = none
+    /* 0x4 */ signed char Others[kNumRaceRivals]; // the riders that must be in the race too, RIDER_COUNT = none
     /* 0x9 */ unsigned int Record : 16; // a tRaceRecord
     /* 0xB */ unsigned int View : 8;
 };
@@ -131,14 +153,14 @@ struct tRaceOpeningRule {
 // Where the variants of a record are in kRaceVariantSequences, and the riders of its parts (descriptive name). Size
 // 0xA.
 struct tRaceRecordVariants {
-    /* 0x0 */ signed char Riders[6];
+    /* 0x0 */ signed char Riders[kNumRaceLoadParts];
     /* 0x6 */ short First;
     /* 0x8 */ short Count;
 };
 
 // Descriptive name: the other riders of a race's opening, RIDER_COUNT where there is none. A struct, for the match.
 struct tRaceRivals {
-    /* 0x00 */ tRiderId Riders[5];
+    /* 0x00 */ tRiderId Riders[kNumRaceRivals];
 };
 
 // Descriptive name: What picks the records of a race's opening. Size 0xD0.
@@ -170,9 +192,9 @@ public:
     void setupRoster(tRaceRoster* roster, int variant);
 
     /* 0x00 */ tRaceRivals Others;
-    /* 0x14 */ tRaceRecord Records[15];
-    /* 0x50 */ tRaceView Views[15];
-    /* 0x8C */ int Variants[15];
+    /* 0x14 */ tRaceRecord Records[kNumRaceLoadModes];
+    /* 0x50 */ tRaceView Views[kNumRaceLoadModes];
+    /* 0x8C */ int Variants[kNumRaceLoadModes];
     /* 0xC8 */ int Rider;
     /* 0xCC */ char UnknownCC[4];
 };

@@ -1,9 +1,10 @@
 #include "common.h"
+#include "cruntime.h"
 
-void func_002FB528()
+void __malloc_lock(void*)
 {
 }
 
-void func_002FB530()
+void __malloc_unlock(void*)
 {
 }

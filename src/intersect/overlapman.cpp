@@ -164,11 +164,12 @@ void tOverlapIndexPool::free(int index)
 
 INCLUDE_ASM("intersect/overlapman", __11cOverlapMan);
 #ifdef SKIP_ASM
-cOverlapMan::cOverlapMan() : Indices(256), Pool(256)
+cOverlapMan::cOverlapMan() : Indices(MAX_BROAD_PHASE_BOXES), Pool(MAX_BROAD_PHASE_BOXES)
 {
-    Capacity = 256;
-    Overlaps = new ("OverlapFlags", 0) tBoxOverlap[256 * 255 / 2];
-    MEM_fill(Overlaps, 0, 256 * 255 / 2 * sizeof(tBoxOverlap));
+    Capacity = MAX_BROAD_PHASE_BOXES;
+    // One for every two boxes.
+    Overlaps = new ("OverlapFlags", 0) tBoxOverlap[MAX_BROAD_PHASE_BOXES * (MAX_BROAD_PHASE_BOXES - 1) / 2];
+    MEM_fill(Overlaps, 0, MAX_BROAD_PHASE_BOXES * (MAX_BROAD_PHASE_BOXES - 1) / 2 * sizeof(tBoxOverlap));
 }
 #endif
 
@@ -207,7 +208,7 @@ void cOverlapMan::removeBox(cBroadPhaseBox* box)
     int place = index - 1;
     int step = Capacity - 2;
     for (int i = 0; i < index; i++) {
-        if (Overlaps[place].Axes == 7) {
+        if (Overlaps[place].Axes == OVERLAP_ALL_AXES) {
             cBroadPhasePair* pair = Pool.getPair(Overlaps[place].Pair);
             pair->getOther(box)->removePair(pair);
             removePair(Pool.getPair(Overlaps[place].Pair));
@@ -218,7 +219,7 @@ void cOverlapMan::removeBox(cBroadPhaseBox* box)
     }
     for (int i = index + 1; i < Capacity; i++) {
         place++;
-        if (Overlaps[place].Axes == 7) {
+        if (Overlaps[place].Axes == OVERLAP_ALL_AXES) {
             cBroadPhasePair* pair = Pool.getPair(Overlaps[place].Pair);
             pair->getOther(box)->removePair(pair);
             removePair(Pool.getPair(Overlaps[place].Pair));
@@ -351,14 +352,14 @@ INCLUDE_ASM("intersect/overlapman", changeOverlap__11cOverlapManiP15tBroadPhaseE
 void cOverlapMan::changeOverlap(int axis, tBroadPhaseEdge* edge)
 {
     tBoxOverlap* overlap = getOverlap(edge->Box->Index, edge->Next->Box->Index);
-    bool overlapped = overlap->Axes == 7;
+    bool overlapped = overlap->Axes == OVERLAP_ALL_AXES;
     overlap->Axes ^= 1 << axis;
     if (overlapped) {
         cBroadPhasePair* pair = Pool.getPair(overlap->Pair);
         pair->Boxes[0]->removePair(pair);
         pair->Boxes[1]->removePair(pair);
         removePair(pair);
-    } else if (overlap->Axes == 7) {
+    } else if (overlap->Axes == OVERLAP_ALL_AXES) {
         cBroadPhasePair* pair = addPair();
         overlap->Pair = Pool.getIndex(pair);
         pair->Boxes[0] = edge->Box;

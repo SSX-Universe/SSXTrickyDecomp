@@ -184,20 +184,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
         if (volumeMax.Vector.Z > max.Vector.Z) {
             max.Vector.Z = volumeMax.Vector.Z;
         }
-        switch (volume->m_eType) {
-        case kAUDIO_VOLUME_SPHERE:
-            cursor += sizeof(tAudioVolumeSphere);
-            break;
-        case kAUDIO_VOLUME_ELLIPSE:
-            cursor += sizeof(tAudioVolumeEllipse);
-            break;
-        case kAUDIO_VOLUME_CONE:
-            cursor += sizeof(tAudioVolumeCone);
-            break;
-        case kAUDIO_VOLUME_AMBIENT:
-            cursor += sizeof(tAudioVolumeAmbient);
-            break;
-        }
+        SKIP_AUDIO_VOLUME(cursor, volume->m_eType)
     }
 
     tInstanceRecord* instance = audio->Instance;
@@ -210,6 +197,15 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
 }
 #endif
 
+// Descriptive name: the box around a volume's sphere, for the three types of volume that have one.
+#define BOX_AROUND_SPHERE(volume, min, max) \
+    min.Vector.X = volume->m_f3pos[0] - volume->m_fRadius; \
+    min.Vector.Y = volume->m_f3pos[1] - volume->m_fRadius; \
+    min.Vector.Z = volume->m_f3pos[2] - volume->m_fRadius; \
+    max.Vector.X = volume->m_f3pos[0] + volume->m_fRadius; \
+    max.Vector.Y = volume->m_f3pos[1] + volume->m_fRadius; \
+    max.Vector.Z = volume->m_f3pos[2] + volume->m_fRadius;
+
 INCLUDE_ASM("sound/icepick/worldsound", CalcAudioVolumeBox__11cWorldSoundP12tAudioVolumeR8t3VectorT2);
 #ifdef SKIP_ASM
 // The box around one audio volume, relative to the instance.
@@ -218,12 +214,7 @@ void cWorldSound::CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vect
     switch (volume->m_eType) {
     case kAUDIO_VOLUME_SPHERE: {
         tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
-        min.Vector.X = sphere->m_f3pos[0] - sphere->m_fRadius;
-        min.Vector.Y = sphere->m_f3pos[1] - sphere->m_fRadius;
-        min.Vector.Z = sphere->m_f3pos[2] - sphere->m_fRadius;
-        max.Vector.X = sphere->m_f3pos[0] + sphere->m_fRadius;
-        max.Vector.Y = sphere->m_f3pos[1] + sphere->m_fRadius;
-        max.Vector.Z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        BOX_AROUND_SPHERE(sphere, min, max)
         break;
     }
     case kAUDIO_VOLUME_ELLIPSE: {
@@ -245,22 +236,12 @@ void cWorldSound::CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vect
     }
     case kAUDIO_VOLUME_CONE: {
         tAudioVolumeCone* cone = static_cast<tAudioVolumeCone*>(volume);
-        min.Vector.X = cone->m_f3pos[0] - cone->m_fRadius;
-        min.Vector.Y = cone->m_f3pos[1] - cone->m_fRadius;
-        min.Vector.Z = cone->m_f3pos[2] - cone->m_fRadius;
-        max.Vector.X = cone->m_f3pos[0] + cone->m_fRadius;
-        max.Vector.Y = cone->m_f3pos[1] + cone->m_fRadius;
-        max.Vector.Z = cone->m_f3pos[2] + cone->m_fRadius;
+        BOX_AROUND_SPHERE(cone, min, max)
         break;
     }
     case kAUDIO_VOLUME_AMBIENT: {
         tAudioVolumeAmbient* ambient = static_cast<tAudioVolumeAmbient*>(volume);
-        min.Vector.X = ambient->m_f3pos[0] - ambient->m_fRadius;
-        min.Vector.Y = ambient->m_f3pos[1] - ambient->m_fRadius;
-        min.Vector.Z = ambient->m_f3pos[2] - ambient->m_fRadius;
-        max.Vector.X = ambient->m_f3pos[0] + ambient->m_fRadius;
-        max.Vector.Y = ambient->m_f3pos[1] + ambient->m_fRadius;
-        max.Vector.Z = ambient->m_f3pos[2] + ambient->m_fRadius;
+        BOX_AROUND_SPHERE(ambient, min, max)
         break;
     }
     }

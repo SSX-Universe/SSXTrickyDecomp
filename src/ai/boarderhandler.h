@@ -70,7 +70,7 @@ public:
     /* 0x3EC */ int HasHandParticles;
     /* 0x3F0 */ int HandParticles[2]; // their numbers in the particle manager
     /* 0x3F8 */ int ModelLOD; // 0 is the finest
-    /* 0x3FC */ int Unknown3FC; // also a level of detail; nothing uses it
+    /* 0x3FC */ int SecondLOD; // descriptive name: the same, but never beyond 1; nothing uses it
     // Descriptive name: The ambient light on the rider.
     /* 0x400 */ tBoarderRenderVector Ambient;
     // Descriptive name: The colours of the three lights on the rider.
@@ -80,7 +80,7 @@ public:
     /* 0x470 */ tBoarderRenderVector TotalLight; // their sum
 };
 
-// Descriptive name: a vector times scale. Needed for the match of cGroundMotion::resolve and cRailSlideMotion::resolve.
+// Descriptive name: a vector times scale.
 inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
 
 // Handler offset 0x480 (motion state 1). Size 0x30.
@@ -436,7 +436,6 @@ public:
     virtual void render() { renderEffects(); }
     virtual void update()
     {
-        // Retail calls the rider's own update directly, not through the vtable.
         cBoarder::update();
     }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -457,7 +456,7 @@ public:
     void addLanding(float speed);
 };
 
-// The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
+// The rider's members that need the whole of cBoarderHandler.
 inline void cBoarder::setMotionState(int arg)
 {
     Handler->_setMotionState(arg);

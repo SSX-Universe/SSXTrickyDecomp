@@ -148,6 +148,8 @@ void startSqueeze(cTransitionMan* transitions, float time)
         transitions->OldFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat();
         transitions->Format = transitions->OldFormat;
     }
+    // The wide picture on a 4:3 screen is three quarters high, with an eighth left free above and below. What the format
+    // already does stays.
     switch (transitions->OldFormat.mDisplayFormat) {
     case GM_FULLSCREEN:
         transitions->YOffset.Target = 0.125f;

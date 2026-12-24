@@ -73,7 +73,7 @@ void* UnpackStreamingShape(void* data)
     if (shape->type & SHAPETYPE_PACKED) {
         unsigned int id = getm(shape + 1, 2);
 
-        if ((id == 0x18FB || id == 0x28FB) && shapeMipmaps(shape) != 0) {
+        if ((id == (PACKTYPE_S3_18 << 8 | PACK_SECONDBYTE) || id == 0x28FB) && shapeMipmaps(shape) != 0) {
             unpacked = unpackMipmaps(shape);
         } else {
             int size = REAL__unpacksize_wrapper_(shape + 1) + sizeof(SHAPE);

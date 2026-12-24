@@ -74,9 +74,9 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         cMdfArchive board;
         cMdfArchive head;
         int lods[NUM_LODS];
-        head.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[1]));
-        body.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[0]));
-        board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[2]));
+        head.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Head]));
+        body.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Body]));
+        board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Board]));
         int count = 0;
         for (int i = 0; i < NUM_LODS; i++) {
             if (slot->Flags.Lods >> i & 1) {
@@ -106,6 +106,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
             if (lod == LOD_SHADOW) {
                 setShadowModel(rider->Model, model);
             }
+            // The order of the parts in the model.
             addPart(kRiderModelParts[entry->BodyModel][lod][0], model, &body);
             addPart(boardName, model, &board);
             addPart(kHeadModelParts[entry->HeadModel][lod][2], model, &head);
@@ -120,7 +121,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         cMdfArchive board;
         int lods[NUM_LODS];
         int count = 0;
-        board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[2]));
+        board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Board]));
         for (int i = 0; i < NUM_LODS; i++) {
             if (slot->Flags.Lods >> i & 1) {
                 lods[count++] = i;
@@ -134,7 +135,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
     if (slot->Flags.hasSuitTextures() || slot->Flags.hasRiderModels() || slot->Flags.hasBoardModel()) {
         rider->Model.addTextureNames(textures);
         if (!slot->ReplacesTextures) {
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
                 if (slot->TextureData[i]) {
                     textures->loadTextures(slot->TextureData[i]);
                 }
@@ -143,7 +144,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                 rider->Handler->Shadow->LockShadowTexture();
             }
         } else {
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
                 if (slot->TextureData[i]) {
                     textures->updateTextures(slot->TextureData[i]);
                 }
@@ -179,33 +180,33 @@ void cBdrLoad::loadBoarder(cBoarder* rider, int replacesTextures, tBoarderLoadFl
     tBdrLoadSlot data;
     tBdrLoadSlot* slot = &data;
     MEM_copy(&slot->Flags, &flags, sizeof(flags));
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
         slot->ModelData[i] = 0;
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
         slot->TextureData[i] = 0;
     }
     if (flags.hasRiderModels()) {
-        slot->ModelData[0] = static_cast<char*>(FILE_loadpack(kBodyModelFilenames[entry->BodyModel], MEMF_FROMTOP));
-        slot->ModelData[1] = static_cast<char*>(FILE_loadpack(kHeadModelFilenames[entry->HeadModel], MEMF_FROMTOP));
+        slot->ModelData[kBdrModel_Body] = static_cast<char*>(FILE_loadpack(kBodyModelFilenames[entry->BodyModel], MEMF_FROMTOP));
+        slot->ModelData[kBdrModel_Head] = static_cast<char*>(FILE_loadpack(kHeadModelFilenames[entry->HeadModel], MEMF_FROMTOP));
     }
     if (flags.hasBoardModel()) {
-        slot->ModelData[2] = static_cast<char*>(FILE_loadpack(kpBoardModelFilename, MEMF_FROMTOP));
+        slot->ModelData[kBdrModel_Board] = static_cast<char*>(FILE_loadpack(kpBoardModelFilename, MEMF_FROMTOP));
     }
     if (flags.hasHeadTextures()) {
-        slot->TextureData[0] =
+        slot->TextureData[kBdrTexture_Head1] =
             static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].First, MEMF_FROMTOP));
-        slot->TextureData[1] =
+        slot->TextureData[kBdrTexture_Head2] =
             static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Second, MEMF_FROMTOP));
     }
     if (flags.hasSuitTextures()) {
-        slot->TextureData[2] =
+        slot->TextureData[kBdrTexture_Suit1] =
             static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].First, MEMF_FROMTOP));
-        slot->TextureData[3] =
+        slot->TextureData[kBdrTexture_Suit2] =
             static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Second, MEMF_FROMTOP));
     }
     if (flags.hasBoardTexture()) {
-        slot->TextureData[4] =
+        slot->TextureData[kBdrTexture_Board] =
             static_cast<char*>(FILE_loadpack(kBoardTextureFilenames[entry->BoardTexture], MEMF_FROMTOP));
     }
     slot->State = kBdrLoad_Loaded;
@@ -213,12 +214,12 @@ void cBdrLoad::loadBoarder(cBoarder* rider, int replacesTextures, tBoarderLoadFl
     slot->ReplacesTextures = replacesTextures;
     slot->Flags = flags;
     buildBoarder(slot);
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
         if (slot->ModelData[i]) {
             REAL__MEM_free(slot->ModelData[i]);
         }
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
         if (slot->TextureData[i]) {
             REAL__MEM_free(slot->TextureData[i]);
         }
@@ -361,16 +362,16 @@ INCLUDE_ASM("animation/bdrload", cancel__13cAsyncBdrLoadi);
 void cAsyncBdrLoad::cancel(int index)
 {
     tBdrLoadSlot* slot = &Slots[index];
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
         if (slot->ModelFiles[i] >= 0) {
-            if (BoardModelArchive && i == 2) {
-                BoardModelArchive->releaseFile(slot->ModelFiles[2]);
+            if (BoardModelArchive && i == kBdrModel_Board) {
+                BoardModelArchive->releaseFile(slot->ModelFiles[kBdrModel_Board]);
             } else {
                 ModelArchive->releaseFile(slot->ModelFiles[i]);
             }
         }
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
         if (slot->TextureFiles[i] >= 0) {
             TextureArchive->releaseFile(slot->TextureFiles[i]);
         }
@@ -386,10 +387,10 @@ bool cAsyncBdrLoad::isLoaded(int index)
     tBdrLoadSlot* slot = &Slots[index];
     if (slot->State == kBdrLoad_Loading) {
         bool loaded = true;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
             if (slot->ModelFiles[i] >= 0) {
-                if (BoardModelArchive && i == 2) {
-                    loaded = BoardModelArchive->isLoaded(slot->ModelFiles[2]);
+                if (BoardModelArchive && i == kBdrModel_Board) {
+                    loaded = BoardModelArchive->isLoaded(slot->ModelFiles[kBdrModel_Board]);
                 } else {
                     loaded = ModelArchive->isLoaded(slot->ModelFiles[i]);
                 }
@@ -399,7 +400,7 @@ bool cAsyncBdrLoad::isLoaded(int index)
             }
         }
         if (loaded) {
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
                 if (slot->TextureFiles[i] >= 0) {
                     loaded = TextureArchive->isLoaded(slot->TextureFiles[i]);
                     if (!loaded) {
@@ -430,39 +431,39 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int replacesTextures, tBoarderLoad
             slot->Boarder = rider;
             slot->ReplacesTextures = replacesTextures;
             slot->Flags = flags;
-            for (int j = 0; j < 3; j++) {
+            for (int j = 0; j < NUM_BDR_MODEL_FILES; j++) {
                 slot->ModelFiles[j] = -1;
             }
-            for (int j = 0; j < 5; j++) {
+            for (int j = 0; j < NUM_BDR_TEXTURE_FILES; j++) {
                 slot->TextureFiles[j] = -1;
             }
             if (flags.hasRiderModels()) {
-                slot->ModelFiles[0] =
+                slot->ModelFiles[kBdrModel_Body] =
                     ModelArchive->requestFile(kBodyModelFilenames[entry->BodyModel], MEMF_FROMTOP, 0, 0);
-                slot->ModelFiles[1] =
+                slot->ModelFiles[kBdrModel_Head] =
                     ModelArchive->requestFile(kHeadModelFilenames[entry->HeadModel], MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasBoardModel()) {
                 if (BoardModelArchive) {
-                    slot->ModelFiles[2] = BoardModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
+                    slot->ModelFiles[kBdrModel_Board] = BoardModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
                 } else {
-                    slot->ModelFiles[2] = ModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
+                    slot->ModelFiles[kBdrModel_Board] = ModelArchive->requestFile(kpBoardModelFilename, MEMF_FROMTOP, 0, 0);
                 }
             }
             if (flags.hasHeadTextures()) {
-                slot->TextureFiles[0] =
+                slot->TextureFiles[kBdrTexture_Head1] =
                     TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].First, MEMF_FROMTOP, 0, 0);
-                slot->TextureFiles[1] =
+                slot->TextureFiles[kBdrTexture_Head2] =
                     TextureArchive->requestFile(kHeadTextureFilenames[entry->HeadTexture].Second, MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasSuitTextures()) {
-                slot->TextureFiles[2] =
+                slot->TextureFiles[kBdrTexture_Suit1] =
                     TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].First, MEMF_FROMTOP, 0, 0);
-                slot->TextureFiles[3] =
+                slot->TextureFiles[kBdrTexture_Suit2] =
                     TextureArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].Second, MEMF_FROMTOP, 0, 0);
             }
             if (flags.hasBoardTexture()) {
-                slot->TextureFiles[4] =
+                slot->TextureFiles[kBdrTexture_Board] =
                     TextureArchive->requestFile(kBoardTextureFilenames[entry->BoardTexture], MEMF_FROMTOP, 0, 0);
             }
             return i;
@@ -478,10 +479,10 @@ void cAsyncBdrLoad::finishLoad(int index)
 {
     tBdrLoadSlot* slot = &Slots[index];
     cBoarder* rider = slot->Boarder;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
         if (slot->ModelFiles[i] >= 0) {
-            if (BoardModelArchive && i == 2) {
-                slot->ModelData[2] = BoardModelArchive->getFile(slot->ModelFiles[2], MEMF_FROMTOP);
+            if (BoardModelArchive && i == kBdrModel_Board) {
+                slot->ModelData[kBdrModel_Board] = BoardModelArchive->getFile(slot->ModelFiles[kBdrModel_Board], MEMF_FROMTOP);
             } else {
                 slot->ModelData[i] = ModelArchive->getFile(slot->ModelFiles[i], MEMF_FROMTOP);
             }
@@ -489,7 +490,7 @@ void cAsyncBdrLoad::finishLoad(int index)
             slot->ModelData[i] = 0;
         }
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NUM_BDR_TEXTURE_FILES; i++) {
         if (slot->TextureFiles[i] >= 0) {
             slot->TextureData[i] = TextureArchive->getFile(slot->TextureFiles[i], MEMF_FROMTOP);
         } else {

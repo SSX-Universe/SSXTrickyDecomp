@@ -77,7 +77,7 @@ public:
     bool isLessonMode();
 
     // Descriptive name (getEventTimer).
-    // The declaration order is the reverse of the copies' order in retail (0x114BA8-0x114BF8).
+    // The order of these declarations gives the order of their copies in ai/ai.
     tAIState getAIState() { return CurrentAIState; }
     // Descriptive name: returns the name of the current state.
     const char* getAIStateName() { return AIStateName; }

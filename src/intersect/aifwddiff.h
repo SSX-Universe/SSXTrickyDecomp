@@ -21,7 +21,6 @@ struct tAIFwdInfo {
 // 0x1CD0.
 struct tAIFwdDiff {
     /* 0x0000 */ const tPatchRecord* mPatch; // the patch it belongs to; 0 while free (SSX 3 keeps a key here)
-    /* 0x0004 */ char Unknown0004[0xC];
     /* 0x0010 */ t4Vector mVertex[10][10];
     /* 0x0650 */ tAIFwdInfo mInfo[9][9];
     /* 0x1A90 */ tAIFwdInfo mLowInfo[3][3];

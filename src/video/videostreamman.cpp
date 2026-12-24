@@ -192,7 +192,7 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
     int pixelSize;
     int size;
     switch (format) {
-    case STREAMSHAPE_4BIT:
+    case STREAMSHAPE_4BIT: // the original forgets the type here
         pixelSize = (width * height) >> 1;
         size = pixelSize + sizeof(SHAPE);
         break;

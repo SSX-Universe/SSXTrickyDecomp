@@ -141,11 +141,11 @@ public:
                                       int index);
 
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices);
-    virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
-        const unsigned long* vector,
-                               const unsigned long* vector2);
+    // The number of the bones and their matrices aren't used.
+    virtual void SetShadowCharMatrices(int numBones, int bones, const unsigned long* projection,
+                                       const unsigned long* scale, const unsigned long* translation);
 
-    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour);
+    virtual void DrawCharShadowModel(int withBoard, int unused, const cBoarderModel* model, const tARGB& colour);
     virtual void* getCurrentFrameCount();
     // blends each entry of table from the bones' matrices, into out or BlendedMats
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
@@ -166,7 +166,7 @@ public:
     // Descriptive names: how much of the last picture stays on the screen, 0 for none and 1 for a still picture.
     void SetLastPictureWeight(float weight);
     void SetDitherMatrix(const long* fields); // the 16 entries, row by row
-    bool UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // to the frame buffer
+    bool UploadImage(int x, int y, int width, int height, int source); // to the frame buffer
     void UploadImageRows(int src, int dbp, int w, int height, int dbw, int psm, int dsax, int dsay);
     bool ClipLineSegment(tBxVertex* vertices, t4Vector* points, int* codes);
     int GetBufferBlocks(int width, int height, int psm, int zpsm); // GS memory for the buffers, in blocks

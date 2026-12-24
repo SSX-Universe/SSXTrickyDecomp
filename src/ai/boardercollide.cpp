@@ -24,7 +24,7 @@ extern const float kBumpSpins[5] = { 0.0f, EA::Math::kPi, -EA::Math::kPi, 2.0f *
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
 static inline int getTick() { return cAppMan::TheAppMan->Game->AI->Tick; }
 
-// Descriptive name: a value between two by a byte of the roster entry. A function because the match needs it.
+// Descriptive name: a value between two by a byte of the roster entry.
 static inline float lerpByte(float from, float to, unsigned char amount)
 {
     return from + (to - from) * amount * (1.0f / 255.0f);

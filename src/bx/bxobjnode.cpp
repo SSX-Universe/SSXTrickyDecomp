@@ -407,7 +407,7 @@ void cBucketMan::setsortflag(int bucket)
 
 INCLUDE_ASM("bx/bxobjnode", limitBucket__10cBucketManii);
 #ifdef SKIP_ASM
-void cBucketMan::limitBucket(int bucket, int count)
+void cBucketMan::limitBucket(int bucket, int limit)
 {
     int numNodes;
     do {
@@ -421,12 +421,12 @@ void cBucketMan::limitBucket(int bucket, int count)
                 lowest = node;
             }
         }
-        if (numNodes < count) {
+        if (numNodes < limit) {
             return;
         }
         delete lowest;
         numNodes--;
-    } while (numNodes >= count);
+    } while (numNodes >= limit);
 }
 #endif
 

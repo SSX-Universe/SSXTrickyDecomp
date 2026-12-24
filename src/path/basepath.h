@@ -10,9 +10,8 @@
 #include "math/vector.h"
 
 // What happens at a point along a path. The type's name and most names are SSX 3's; the values are Tricky's own. The music
-// sections, Checkpoint, LessonEvent, FinishCheer, SmallRiver,
-// the shortcuts and BigJump are descriptive names.
-// The numbers left out have no known meaning.
+// sections, Checkpoint, LessonEvent, FinishCheer, the shortcuts, BigJump and SmallRiver are descriptive names. The numbers left
+// out have no known meaning.
 enum tPathEventType {
     PE_Null = 0,
     PE_MusicSection1 = 2,
@@ -40,6 +39,7 @@ enum tPathEventType {
     PE_DisableReset = 29,
     PE_ResetZoneEnd = 30,
     PE_Fork = 31,
+    PE_Num = 32
 };
 
 // An event on a path. Size 0x10.

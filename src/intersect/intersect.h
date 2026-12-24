@@ -31,7 +31,7 @@ bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* in
 // Descriptive name: puts a light among the three brightest if it is brighter than one of them. values, colours and
 // directions are in rising order of brightness.
 void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
-                   const tBoarderRenderVector* colour);
+                         const tBoarderRenderVector* colour);
 // Descriptive name: puts a light's brightness in place of the lowest of four if it is higher. Returns its index, or -1.
 int replaceDimmestLight(float* values, const tBoarderRenderVector* colour);
 

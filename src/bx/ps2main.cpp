@@ -258,6 +258,7 @@ void bxInit()
     sceCdCLOCK clock;
     sceCdReadClock(&clock);
     BXsrand(reinterpret_cast<unsigned int*>(&clock)[0] ^ (reinterpret_cast<unsigned int*>(&clock)[1] << 3));
+    // The clock counts in decimal digits of four bits each.
     debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n",
                  (clock.day & 0xF) + (clock.day >> 4) * 10,
                  (clock.month & 0xF) + (clock.month >> 4) * 10,
@@ -274,7 +275,8 @@ void bxInit()
     int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
     int heapEnd = heapStart + heapSize;
     debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
-    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
+    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd);
+         p++) {
         *p = MARK_HEAP;
     }
     MEM_initadr(reinterpret_cast<void*>(heapStart), heapSize);
