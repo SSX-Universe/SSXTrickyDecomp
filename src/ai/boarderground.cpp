@@ -120,9 +120,9 @@ bool cBoarder::updateGround()
     }
     if (SurfaceType != info.Stype) {
         SurfaceType = info.Stype;
-        Unknown29C = 0x80000001;
-    } else if (Unknown29C >= 0) {
-        Unknown29C = 0;
+        SurfaceChanged = 0x80000001;
+    } else if (SurfaceChanged >= 0) {
+        SurfaceChanged = 0;
     }
     GroundNormal = info.Inorm;
     SurfacePos = info.Ipos;

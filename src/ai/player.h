@@ -69,7 +69,7 @@ public:
             }
         }
     }
-    virtual void func_00122D70()
+    virtual void endHighlight()
     {
         if (Unknown87C) {
             Unknown87C->end();

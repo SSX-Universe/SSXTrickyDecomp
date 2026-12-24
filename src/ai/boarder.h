@@ -151,7 +151,7 @@ public:
     /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ float PowderDepth1G;
     /* 0x288 */ float PowderDepth3G;
-    /* 0x28C */ int Unknown29C;
+    /* 0x28C */ int SurfaceChanged; // descriptive name: 0x80000001 once SurfaceType has changed; nothing reads it
     /* 0x290 */ t4Vector GroundNormal;
     /* 0x2A0 */ t4Vector Unknown2B0;
     /* 0x2B0 */ t4Vector DampGroundNormal;
@@ -257,7 +257,8 @@ public:
     virtual void func_00122D88(float) {}
     virtual void func_00122D80(float) {}
     virtual void func_00122D78() {}
-    virtual void func_00122D70() {}
+    // Descriptive name: ends the highlight that is running, which only a player has.
+    virtual void endHighlight() {}
     virtual void func_00122D68() {}
     virtual void func_00122D60() {}
     int func_00122D58() { return Unknown5AE4; }

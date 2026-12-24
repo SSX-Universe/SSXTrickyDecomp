@@ -537,7 +537,7 @@ INCLUDE_ASM("ai/player", func_00153558__7cPlayeri);
 
 INCLUDE_ASM("ai/player", func_00122D68__7cPlayer);
 
-INCLUDE_ASM("ai/player", func_00122D70__7cPlayer);
+INCLUDE_ASM("ai/player", endHighlight__7cPlayer);
 
 INCLUDE_ASM("ai/player", func_00122D80__7cPlayerf);
 

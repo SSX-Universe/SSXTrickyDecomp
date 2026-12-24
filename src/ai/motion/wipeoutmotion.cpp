@@ -239,7 +239,7 @@ void cWipeOutMotion::loseFocus(int next)
     if (next != MS_WipeoutRecover) {
         gpBXAudio->func_00218B68(this);
     }
-    func_00122D70();
+    endHighlight();
 }
 #endif
 

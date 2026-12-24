@@ -414,7 +414,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__16cLandHardControli);
 #ifdef SKIP_ASM
 void cLandHardControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
     cBoarder* rider = this;
     rider->Crouch.clear();
     rider->Brake.clear();
@@ -490,7 +490,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", loseFocus__18cLandNormalControli);
 #ifdef SKIP_ASM
 void cLandNormalControl::loseFocus(int next)
 {
-    func_00122D70();
+    endHighlight();
 }
 #endif
 

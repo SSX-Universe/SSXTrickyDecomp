@@ -110,7 +110,7 @@ void cBoarder::initAlways()
     AirBounceyFactor = 0.0f;
     Unknown304 = 0;
     LeanAngle = 0;
-    Unknown29C = 0;
+    SurfaceChanged = 0;
     PrevEventMask = 0;
     EventMask = 0;
     Unknown284.set(1.0f);
@@ -1729,7 +1729,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown5AE0->cBoarderRender::Unknown020.clear();
     Unknown5AE0->setAborted(false);
     Unknown5AE0->cBoarderRender::Unknown200.clear();
-    func_00122D70();
+    endHighlight();
     if (flag && Model.Loaded) {
         func_00129628();
     }
@@ -2735,7 +2735,7 @@ INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D68__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00122D70__8cBoarder);
+INCLUDE_ASM("ai/boarder", endHighlight__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D78__8cBoarder);
 
