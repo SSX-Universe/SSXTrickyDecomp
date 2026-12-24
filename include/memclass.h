@@ -2,7 +2,8 @@
 #define MEMCLASS_H
 
 // The memory classes (heaps) of EA's REAL library (src/mem, plain C). Struct and member names are SSX 3's.
-#include "realmem.h"
+#include "realmemlib.h"
+#include "string.h"
 
 // The header in front of every block a memory class hands out. Size 0x10.
 struct MEMBLOCK {

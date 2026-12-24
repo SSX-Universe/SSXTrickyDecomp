@@ -10,7 +10,7 @@ extern tSleeper gSleepers[256];
 #ifdef SKIP_ASM
 #include "realthread.h"
 #include "eekernel.h"
-#include "realmem.h"
+#include "realmemlib.h"
 #include "realtimer.h"
 #include "synctask.h"
 

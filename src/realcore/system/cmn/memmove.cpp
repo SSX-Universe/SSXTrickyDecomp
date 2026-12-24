@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "memfill.h"
 #include "memmove.h"
-#include "realmem.h"
+#include "realmemlib.h"
 #include "string.h"
 #endif
 
