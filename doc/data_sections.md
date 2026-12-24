@@ -243,6 +243,11 @@ The last pieces of game data with constructors (2026-12-24): `render/fogman` (0x
   `camera/camera.h` writes. `config/linked_cxx_sections.txt` gives the object's `.rodata` the address 0x379D30, so the code
   finds everything behind the zeros at retail's place, and the binary holds retail's bytes. Once the inline is known: name the row
   `.rodata, main/gamedata` and take the unit's `.rodata` line out of the table.
+- `ai/ai` is linked the same way (row 0x364440, the object's `.rodata` at 0x364450): nothing reads what stands in front of its
+  zeros. That doesn't work for `object/scriptnode`, whose code reads the "Script" in front of them (0x36B600), nor for
+  `main/lessonman`, whose `""` is the zeros themselves (0x36E3E0). Both have retail's `.text` and list of type names.
+- A class whose first virtual function is defined in a unit has all its inline members written out there. An inline member of
+  ours without a copy in retail therefore isn't one of that class (cAI::getNumRiders was cApplication::getGame).
 - 0x337798 (the camera shake table, 756 bytes) stays a `data` row: only `camera/camdata` reads it, whose own `.data` is at
   0x335718, and five units can own it by its place (camera/camcontrol to `camera/camempty3`).
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0026CDC8 (part of `fe/fe3dinput` since),

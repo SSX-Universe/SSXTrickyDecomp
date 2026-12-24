@@ -3,6 +3,24 @@
 # `<unit> =<symbol> <address>`: the symbol is assigned outright (COMMON symbols such as the type info objects).
 # tools/unit_link_place.py --write <unit> finds them; only lines of linked units take effect.
 ai/aggressionmanager .bss 0x003CBFC8
+ai/ai .bss 0x003BBF70
+ai/ai .rodata 0x00364450
+ai/ai =__ti11cGameModule 0x003BBB58
+ai/ai =__ti11cLoadModule 0x003BBB60
+ai/ai =__ti12cRaceHandler 0x0040AEA8
+ai/ai =__ti13cSoundManager 0x003BBB50
+ai/ai =__ti15cAIStateHandler 0x003BBB38
+ai/ai =__ti15cEndRaceHandler 0x0040AEE8
+ai/ai =__ti15cPreRaceHandler 0x0040AF28
+ai/ai =__ti17cCountdownHandler 0x0040AED8
+ai/ai =__ti17cStartRaceHandler 0x0040AEB8
+ai/ai =__ti19cReplayRecordHeader 0x003BBB78
+ai/ai =__ti20cSelectLessonHandler 0x0040ACA8
+ai/ai =__ti21cReplayEndRaceHandler 0x0040AD08
+ai/ai =__ti3cAI 0x0040AEC8
+ai/ai =__ti6cPreAI 0x0040AF18
+ai/ai =__ti7cPostAI 0x0040AF08
+ai/ai =__ti8cAIState 0x0040AEF8
 ai/airpredictor .bss 0x003BC160
 ai/airpredictor =__ti10cErrorMenu 0x0040AC88
 ai/airpredictor =__ti11cGameModule 0x003BBB58
