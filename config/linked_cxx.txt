@@ -305,3 +305,8 @@ intersect/worldinttypes
 sound/icepick/worldtrigger
 render/pictureman
 fe/fe3dscene
+sound/musicsys
+bx/asyncbigfile
+fe/fe3dstates_character
+fe/fe3dstates_title
+fe/fe3dstates_options

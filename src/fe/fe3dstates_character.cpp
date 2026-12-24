@@ -4,6 +4,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "fe/fe3dstates_character.h"
+#include "video/videoplayer.h"
 #include "video/videostreamman.h"
 #include "fe/fe3dsound.h"
 #include "fe/fe3dtextentry.h"

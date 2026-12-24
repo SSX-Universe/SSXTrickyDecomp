@@ -5,6 +5,7 @@
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "sound/bxaudio.h"
+#include "video/videoplayer.h"
 #include "video/videostreamman.h"
 #include "render/ps2graphicsman.h"
 #include "fe/fe3dscene.h"
@@ -27,22 +28,6 @@
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
-#endif
-
-#ifdef SKIP_ASM
-// Descriptive name: fills a list with its two choices.
-inline void addListChoices(cFE3DState* state, cFE3DWList* list, int firstId, int firstTextId, int secondId, int secondTextId)
-{
-    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
-    text->ID = firstId;
-    text->setUnicodeStringByID(firstTextId);
-    list->addEntry(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
-    text->ID = secondId;
-    text->setUnicodeStringByID(secondTextId);
-    list->addEntry(text);
-    list->format();
-}
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", __17cFE3DStateOptions);
@@ -613,6 +598,22 @@ void cFE3DStateOptions::createSoundPage()
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B4070);
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B4080);
+
+#ifdef SKIP_ASM
+// Descriptive name: fills a list with its two choices.
+inline void addListChoices(cFE3DState* state, cFE3DWList* list, int firstId, int firstTextId, int secondId, int secondTextId)
+{
+    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
+    text->ID = firstId;
+    text->setUnicodeStringByID(firstTextId);
+    list->addEntry(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
+    text->ID = secondId;
+    text->setUnicodeStringByID(secondTextId);
+    list->addEntry(text);
+    list->format();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
