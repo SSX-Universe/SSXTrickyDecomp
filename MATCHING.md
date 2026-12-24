@@ -11,10 +11,10 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,960 | 91.32% |
-| Partial | 148 | 1.70% |
-| Not started | 609 | 6.99% |
-| **Total** | **8,717** | |
+| Matching | 7,956 | 96.02% |
+| Partial | 148 | 1.79% |
+| Not started | 182 | 2.20% |
+| **Total** | **8,286** | |
 
 Of the matching functions, 465 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 92 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
 
@@ -22,13 +22,13 @@ Of the matching functions, 465 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,231 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,227 matching functions written as C++ by hand.
 
-Code matched: 1,777,172 of 2,065,800 bytes (86.03%).
+Code matched: 1,777,140 of 1,987,832 bytes (89.40%).
 
-Not counted above: 485 functions (94,496 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 5 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps are parts of libgcc, libstdc++ and libc (see `doc/evidence/libsplit_2CFEB0_end.md`). They count once they are split into files.
+**Not counted:** code that EA didn't write and that stays assembly: 288 functions (61,200 bytes) of Sony's SDK and 143 functions (16,768 bytes) of the compiler's runtime and the C library, in 35 files (listed at the end), and 485 more functions (94,496 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out.
 
-**File names:** 218 of 463 source files have a real name, 37 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 208 are placeholders under `src/_Unknown/` (2,564 of the 8,717 functions, awaiting proper splits).
+**File names:** 200 of 428 source files have a real name, 34 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 194 are placeholders under `src/_Unknown/` (2,289 of the 8,286 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -333,8 +333,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002D0A80` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_002D2DB0` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_002E39D0` | placeholder | 2 | 0 | 0 | 2 |
-| `_Unknown/tu_002F44E0` | placeholder | 2 | 0 | 26 | 28 |
-| `_Unknown/unk_002FB528` | placeholder | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` |  | 2 | 0 | 0 | 2 |
 | `shape/cmn/shplongname` |  | 2 | 0 | 0 | 2 |
@@ -3927,63 +3925,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002E4F18` | Matching | 100.00% | 128 |
 | `func_002E4F98` | Matching | 100.00% | 640 |
 
-### `_Unknown/tu_002E5650` (placeholder)
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_002E62B0` (placeholder)
-
-0 matching, 0 partial, 28 not started (28 total)
-
-### `_Unknown/tu_002E82F0` (placeholder)
-
-0 matching, 0 partial, 21 not started (21 total)
-
-### `_Unknown/tu_002E9B98` (placeholder)
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_002E9C48` (placeholder)
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_002E9E70` (placeholder)
-
-0 matching, 0 partial, 25 not started (25 total)
-
-### `_Unknown/tu_002EA570` (placeholder)
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `_Unknown/tu_002EB630` (placeholder)
-
-0 matching, 0 partial, 69 not started (69 total)
-
-### `_Unknown/tu_002F44E0` (placeholder)
-
-2 matching, 0 partial, 26 not started (28 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F4548()` | Matching | 100.00% | 8 |
-| `func_002F4D50()` | Matching | 100.00% | 8 |
-
-### `_Unknown/tu_002F67B0` (placeholder)
-
-0 matching, 0 partial, 20 not started (20 total)
-
-### `_Unknown/tu_002F81E0` (placeholder)
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `_Unknown/tu_002F8D68` (placeholder)
-
-0 matching, 0 partial, 27 not started (27 total)
-
-### `_Unknown/tu_002F9AF0` (placeholder)
-
-0 matching, 0 partial, 31 not started (31 total)
-
 ### `_Unknown/unk_00106DC0` (placeholder)
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -4041,15 +3982,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00265ED0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/unk_002FB528` (placeholder)
-
-2 matching, 0 partial, 0 not started (2 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002FB528()` | Matching | 100.00% | 8 |
-| `func_002FB530()` | Matching | 100.00% | 8 |
 
 ### `ai/ai`
 
@@ -6502,26 +6434,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `iSPCH_GetSampleSizeData` | Matching | 100.00% | 360 |
 | `iSPCH_InitSampleRequest` | Matching | 100.00% | 40 |
 
-### `libgcc/_main`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `libgcc/_muldi3`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `libgcc/_pure`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `libgcc/_udivdi3`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `libgcc/dp-bit`
-
-0 matching, 0 partial, 15 not started (15 total)
-
 ### `main/courseresolve_common` (descriptive)
 
 114 matching, 0 partial, 0 not started (114 total)
@@ -8843,70 +8755,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxReplayFrame::writeRewind` | Matching | 100.00% | 16 |
 | `cReplay::writeSetup(char *, int)` | Matching | 100.00% | 96 |
 | `cBxReplayFrame::write(char const *, int)` | Matching | 100.00% | 144 |
-
-### `sce/libcdvd/cdvd005`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd009`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd015`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libcdvd/cdvd039`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libdev/devvif0`
-
-0 matching, 0 partial, 8 not started (8 total)
-
-### `sce/libdma/libdma`
-
-0 matching, 0 partial, 17 not started (17 total)
-
-### `sce/libgraph/graph001`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libgraph/graph002`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `sce/libipu/ipuinit`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `sce/libipu/libipu`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libm/libm` (descriptive)
-
-0 matching, 0 partial, 16 not started (16 total)
-
-### `sce/libmc/libmc` (descriptive)
-
-0 matching, 0 partial, 26 not started (26 total)
-
-### `sce/libmpeg/alalc`
-
-0 matching, 0 partial, 5 not started (5 total)
-
-### `sce/libmpeg/defhandler`
-
-0 matching, 0 partial, 6 not started (6 total)
-
-### `sce/libmpeg/init`
-
-0 matching, 0 partial, 15 not started (15 total)
-
-### `sce/libpad/libpad` (descriptive)
-
-0 matching, 0 partial, 30 not started (30 total)
 
 ### `shape/cmn/cluttype`
 
@@ -11708,4 +11556,158 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSnowFallMan::setRange(float, float)` | Matching | 100.00% | 72 |
 | `cSnowFallMan::setVelocity(t4Vector const &)` | Matching | 100.00% | 16 |
 | `cSnowFallMan::update` | Matching | 100.00% | 88 |
+
+## Not counted: Sony's SDK, the compiler's runtime and the C library
+
+These files aren't in any figure above.
+
+### `_Unknown/tu_002E5650` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E62B0` (placeholder)
+
+0 matching, 0 partial, 28 not started (28 total)
+
+### `_Unknown/tu_002E82F0` (placeholder)
+
+0 matching, 0 partial, 21 not started (21 total)
+
+### `_Unknown/tu_002E9B98` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E9C48` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E9E70` (placeholder)
+
+0 matching, 0 partial, 25 not started (25 total)
+
+### `_Unknown/tu_002EA570` (placeholder)
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `_Unknown/tu_002EB630` (placeholder)
+
+0 matching, 0 partial, 69 not started (69 total)
+
+### `_Unknown/tu_002F44E0` (placeholder)
+
+2 matching, 0 partial, 26 not started (28 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F4548()` | Matching | 100.00% | 8 |
+| `func_002F4D50()` | Matching | 100.00% | 8 |
+
+### `_Unknown/tu_002F67B0` (placeholder)
+
+0 matching, 0 partial, 20 not started (20 total)
+
+### `_Unknown/tu_002F81E0` (placeholder)
+
+0 matching, 0 partial, 16 not started (16 total)
+
+### `_Unknown/tu_002F8D68` (placeholder)
+
+0 matching, 0 partial, 27 not started (27 total)
+
+### `_Unknown/tu_002F9AF0` (placeholder)
+
+0 matching, 0 partial, 31 not started (31 total)
+
+### `_Unknown/unk_002FB528` (placeholder)
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002FB528()` | Matching | 100.00% | 8 |
+| `func_002FB530()` | Matching | 100.00% | 8 |
+
+### `libgcc/_main`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_muldi3`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_pure`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_udivdi3`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/dp-bit`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `sce/libcdvd/cdvd005`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd009`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd015`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd039`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libdev/devvif0`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `sce/libdma/libdma`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `sce/libgraph/graph001`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libgraph/graph002`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libipu/ipuinit`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libipu/libipu`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libm/libm` (descriptive)
+
+0 matching, 0 partial, 16 not started (16 total)
+
+### `sce/libmc/libmc` (descriptive)
+
+0 matching, 0 partial, 26 not started (26 total)
+
+### `sce/libmpeg/alalc`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libmpeg/defhandler`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `sce/libmpeg/init`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `sce/libpad/libpad` (descriptive)
+
+0 matching, 0 partial, 30 not started (30 total)
 
