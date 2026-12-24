@@ -3,9 +3,6 @@
 
 #include "render/graphicsman.h"
 
-// The game's debug print (0x0023D5D0).
-void debug_printf(const char* format, ...);
-
 // A list of GS register writes being built: each entry is a 64-bit value followed by its register number. The code is
 // in tu_001C03E8; the class and function names are the SSX 3 decomp's stand-ins
 // (render/bxps2ds.h), the members' are descriptive.

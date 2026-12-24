@@ -4,8 +4,6 @@
 #include "snd.h"
 #include "snd_internal.h"
 #include "synctask.h"
-
-extern int systaskadded; // whether SNDREAL_systemtask is added yet (SSX 3's systaskadded)
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysreal", SNDSYS_inited);

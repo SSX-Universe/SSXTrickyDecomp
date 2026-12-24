@@ -18,10 +18,6 @@
 #include "intersect/riderspheretree.h"
 #endif
 
-#ifdef SKIP_ASM
-tquat slerp(const tquat& from, const tquat& to, float amount);
-#endif
-
 INCLUDE_ASM("ai/motion/wipeoutmotion", gainFocus__14cWipeOutMotioni);
 #ifdef SKIP_ASM
 void cWipeOutMotion::gainFocus(int previous)

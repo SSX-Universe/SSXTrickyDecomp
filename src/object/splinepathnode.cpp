@@ -19,8 +19,6 @@ static tRGB PathMagenta = tRGB(1.0f, 0.0f, 1.0f);
 static tRGB PathPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
-
-void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);

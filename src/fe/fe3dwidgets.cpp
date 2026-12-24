@@ -37,8 +37,6 @@ static tVec4F kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
 extern float kNameEntryRowHeight;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
 extern float kNameEntryLastCellScale; // the scale of its last cell's text
-extern unsigned short kHeadingMark[]; // '~': starts a heading of the scrolling text
-extern unsigned short kBlankLineMark[]; // '-': starts a line that the scrolling text leaves empty
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 

@@ -538,8 +538,6 @@ inline void cBoarder::setControlState(eControlState state)
     Unknown5AE0->_setControlState(state);
 }
 
-void func_00106DC0(cBoarder* rider); // empty
-
 // Descriptive name: What a surface's gravity is divided by for the force of the snow.
 extern float kSnowForceDivisor;
 

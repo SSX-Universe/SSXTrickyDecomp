@@ -9,12 +9,6 @@
 #include "math/vector.h"
 #include "realmem.h"
 #include "ssort.h"
-
-bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
-                     t4Vector& inorm, float& param);
-
-// The eight starting axes (PSP name).
-extern const t4Vector gSphTreeAlignAxis[8];
 #endif
 
 INCLUDE_ASM("intersect/tree", sphTreeRLE__FPUcT0ii);

@@ -21,9 +21,7 @@
 #include "sound/soundsys.h"
 #include "sound/asyncsys.h"
 #include "ai/boarderground.h"
-
-void func_00106DC0(cBoarder* rider); // empty (ai/control/railslidecontrol)
-t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
+#include "ai/control/railslidecontrol.h"
 #endif
 
 INCLUDE_ASM("ai/boarderground", func_00128470__8cBoarder);

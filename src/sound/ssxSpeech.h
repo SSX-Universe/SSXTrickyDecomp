@@ -60,7 +60,6 @@ inline float Dot(const t3vect& a, const t4vect& b)
 
 // Descriptive name: one rider talks to another, if the player is close to both.
 void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void fSinCos(float angle, float* sine, float* cosine);
 
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
