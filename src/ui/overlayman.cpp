@@ -3,12 +3,6 @@
 #include "math/eamath.h"
 #include <stdio.h>
 #include <string.h>
-#ifdef SKIP_ASM
-#pragma implementation "overlayman.h"
-#pragma implementation "backdropoverlay.h"
-#pragma implementation "saveoverlay.h"
-#pragma implementation "resultsoverlay.h"
-#endif
 #include "ai/ai.h"
 #include "ai/player.h"
 #include "camera/camera.h"
@@ -20,6 +14,8 @@
 #include "ui/saveoverlay.h"
 #include "fe/fe3dwidgets.h"
 #include "ui/resultsoverlay.h"
+#include "ui/pausemenuoverlay.h"
+#include "ui/popoverlays.h"
 #include "ui/replayoverlay.h"
 #include "ui/hudoverlay.h"
 #include "_Unknown/tu_001F8C98.h"
@@ -760,9 +756,12 @@ int cScreenOverlay::getPressedRepeat(int pad)
 }
 #endif
 
+INCLUDE_ASM("ui/overlayman", updateOverlay__14cScreenOverlay);
+#ifdef SKIP_ASM
 void cScreenOverlay::updateOverlay()
 {
 }
+#endif
 
 INCLUDE_ASM("ui/overlayman", __16cBackdropOverlay);
 #ifdef SKIP_ASM
@@ -2421,6 +2420,11 @@ void cPopAsyncLoadOverlay::renderBack()
 #endif
 
 INCLUDE_ASM("ui/overlayman", renderFront__20cPopAsyncLoadOverlay);
+#ifdef SKIP_ASM
+void cPopAsyncLoadOverlay::renderFront()
+{
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", onShow__17cPopFinishOverlayi);
 #ifdef SKIP_ASM
@@ -4860,9 +4864,12 @@ void cLessonOverlay::renderBack()
 }
 #endif
 
+INCLUDE_ASM("ui/overlayman", renderBack__24cLessonControllerOverlay);
+#ifdef SKIP_ASM
 void cLessonControllerOverlay::renderBack()
 {
 }
+#endif
 
 INCLUDE_ASM("ui/overlayman", __12cSaveOverlayi);
 #ifdef SKIP_ASM
@@ -6179,7 +6186,7 @@ void cHelpRaceOverlay::renderFront()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$_$_14cScreenOverlay);
+INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$D_003381E8);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
@@ -6527,20 +6534,8 @@ INCLUDE_ASM("ui/overlayman", _$_14cScreenOverlay);
 INCLUDE_ASM("ui/overlayman", __tf14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001C0250__11cOverlayMani);
-#ifdef SKIP_ASM
-void cOverlayMan::func_001C0250(int value)
-{
-    Unknown0C = value;
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0258__11cOverlayMan);
-#ifdef SKIP_ASM
-int cOverlayMan::func_001C0258()
-{
-    return Unknown0C;
-}
-#endif
 
 INCLUDE_ASM("ui/overlayman", __tf11cOverlayMan);
 

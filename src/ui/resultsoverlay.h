@@ -6,8 +6,7 @@
 // cBackdropOverlay is a virtual base). Its inline members format and read the text and number
 // tables the results screens fill in (gResultsText and gResultsHeadings are 16-bit text, 0x80 bytes per entry, the first in
 // groups of 16; D_0033C9C0 is one more text; the others are number tables). Retail has out-of-line copies of them in
-// the unit (#pragma implementation in the .cpp), in the reverse of the declaration order.
-#pragma interface
+// the unit, in the reverse of the declaration order.
 
 #include "main/memcard.h"
 #include "ui/backdropoverlay.h"
@@ -146,161 +145,6 @@ public:
 };
 
 // The overlays derived from cResultsOverlay (RTTI names; the type-info functions call cResultsOverlay's).
-// Size 0x39C.
-class cHelpRaceOverlay : public cResultsOverlay {
-public:
-    cHelpRaceOverlay();
-    virtual ~cHelpRaceOverlay() {}
-    // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
-    virtual cHelpRaceOverlay* getHelpRaceOverlay() { return this; }
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-    // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay();
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
-    // Descriptive name: Draws the overlay's front layer.
-    virtual void renderFront();
-};
-
-extern const unsigned short* D_00338268[10]; // the text of each kind, for one
-extern const unsigned short* D_00338240[10]; // for several
-
-// What the players unlocked in the race. The backdrop is at 0x268.
-class cUnlockedOverlay : public cResultsOverlay {
-public:
-    cUnlockedOverlay();
-    virtual ~cUnlockedOverlay() {}
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-    // Descriptive name: Draws the overlay's front layer.
-    virtual void renderFront();
-    // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay();
-    void func_001B5BF8(int kind, int slot); // adds a line for what the player of the slot unlocked
-
-    // Descriptive name: How many of each kind each player slot unlocked.
-    /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked
-    // Descriptive name: The last unlocked thing of each kind, by player slot.
-    /* 0x0F4 */ int LastUnlocks[4][10]; // the last of each kind
-    // Descriptive name: Whether each player slot unlocked something.
-    /* 0x194 */ bool HasUnlocks[4]; // nonzero: the slot unlocked something
-    // Descriptive name: The number of text lines filled in, so the next one's index.
-    /* 0x1A4 */ int NumLines; // the next line
-    /* 0x1A8 */ int Unknown1A8;
-    /* 0x1AC */ int Unknown1AC;
-    /* 0x1B0 */ const char* Unknown1B0[4]; // the name getPlayerName gives for the slot
-    /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
-    // Descriptive name: The picture of each kind.
-    /* 0x1D0 */ int KindPictures[10]; // the picture of each kind
-    // Descriptive name: The picture of each line, -1 for none.
-    /* 0x1F8 */ int LinePictures[28]; // the picture of each line, -1 for none
-};
-
-// Size 0x39C.
-class cViewHiScoresOverlay : public cResultsOverlay {
-public:
-    cViewHiScoresOverlay();
-    virtual ~cViewHiScoresOverlay() {}
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-    // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay();
-};
-
-extern const unsigned short* D_00338290[3];
-extern const int D_00390838[3]; // text ids
-extern const int D_00390848[3]; // the pictures of the medals
-
-// What the next race needs. The backdrop is at 0x258.
-class cNextRaceOverlay : public cResultsOverlay {
-public:
-    cNextRaceOverlay();
-    virtual ~cNextRaceOverlay() {}
-    // Descriptive name: Returns the overlay itself if it's the next race overlay, else 0.
-    virtual cNextRaceOverlay* getNextRaceOverlay() { return this; }
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-    // Descriptive name: Draws the overlay's front layer.
-    virtual void renderFront();
-    // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay();
-    void func_001B4250();
-    void func_001B44C0();
-    void func_001B4890();
-
-    /* 0x054 */ unsigned short Unknown054[0x60];
-    /* 0x114 */ const unsigned short* Unknown114;
-    /* 0x118 */ unsigned short Unknown118[3][32];
-    /* 0x1D8 */ bool Unknown1D8;
-    /* 0x1DC */ float Unknown1DC;
-    /* 0x1E0 */ unsigned short Unknown1E0[20];
-    /* 0x208 */ unsigned short Unknown208[20];
-    /* 0x230 */ unsigned short Unknown230[20];
-};
-
-// A list of records a player got into (0x10 bytes).
-struct tHiScoreRecord {
-    /* 0x00 */ int Unknown00; // the player's pad, -1 ends the list
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ tAIUnknownCoursePart* Unknown08;
-    /* 0x0C */ tAIUnknownCourseEntry* Unknown0C; // the player's entry in it
-};
-extern tHiScoreRecord D_0032ECA0[];
-
-extern float D_00338214; // a counter from 0 to 30 for the animation of func_001A91C8
-// Descriptive name: The width of a character's cell in the name entry.
-extern float kNameEntryCellWidth; // the width of a character's cell
-// Descriptive name: The height of a character's cell in the name entry.
-extern float kNameEntryCellHeight; // its height
-// Descriptive name: The y of the name entry's first row.
-extern float kNameEntryTop; // the y of the first row
-// Descriptive name: The characters of the name entry by row and column.
-extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
-
-// The entry of a new record. The backdrop is at 0x118.
-class cHiScoreRecordOverlay : public cResultsOverlay {
-public:
-    cHiScoreRecordOverlay();
-    virtual ~cHiScoreRecordOverlay() {}
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-    // Descriptive name: Draws the overlay's front layer.
-    virtual void renderFront();
-    // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay();
-    int func_001B81B8();
-
-    /* 0x054 */ float Unknown054;
-    // Descriptive name: The row of the selected character.
-    /* 0x058 */ int CursorRow; // the row of the selected character
-    // Descriptive name: The column of the selected character.
-    /* 0x05C */ int CursorColumn; // its column
-    // Descriptive name: The length of the name typed.
-    /* 0x060 */ int NameLength; // the length of the name
-    // Descriptive name: The name typed.
-    /* 0x064 */ char Name[0xC]; // the name
-    /* 0x070 */ unsigned short Unknown070[0x50];
-    /* 0x110 */ int Unknown110;
-    // Descriptive name: Whether the next character replaces the name.
-    /* 0x114 */ bool ReplaceName; // the next character replaces the name
-};
 
 // Descriptive name: a rider's line of the results. Size 0x78.
 struct tResultsRider {
@@ -365,6 +209,162 @@ public:
     /* 0xE0 */ char UnknownE0[8];
     /* 0xE8 */ int UnknownE8; // the number of entries of UnknownD0
     /* 0xEC */ char UnknownEC[0x20];
+};
+
+// Size 0x39C.
+class cViewHiScoresOverlay : public cResultsOverlay {
+public:
+    cViewHiScoresOverlay();
+    virtual ~cViewHiScoresOverlay() {}
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+};
+
+// A list of records a player got into (0x10 bytes).
+struct tHiScoreRecord {
+    /* 0x00 */ int Unknown00; // the player's pad, -1 ends the list
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ tAIUnknownCoursePart* Unknown08;
+    /* 0x0C */ tAIUnknownCourseEntry* Unknown0C; // the player's entry in it
+};
+extern tHiScoreRecord D_0032ECA0[];
+
+extern float D_00338214; // a counter from 0 to 30 for the animation of func_001A91C8
+// Descriptive name: The width of a character's cell in the name entry.
+extern float kNameEntryCellWidth; // the width of a character's cell
+// Descriptive name: The height of a character's cell in the name entry.
+extern float kNameEntryCellHeight; // its height
+// Descriptive name: The y of the name entry's first row.
+extern float kNameEntryTop; // the y of the first row
+// Descriptive name: The characters of the name entry by row and column.
+extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
+
+// The entry of a new record. The backdrop is at 0x118.
+class cHiScoreRecordOverlay : public cResultsOverlay {
+public:
+    cHiScoreRecordOverlay();
+    virtual ~cHiScoreRecordOverlay() {}
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    int func_001B81B8();
+
+    /* 0x054 */ float Unknown054;
+    // Descriptive name: The row of the selected character.
+    /* 0x058 */ int CursorRow; // the row of the selected character
+    // Descriptive name: The column of the selected character.
+    /* 0x05C */ int CursorColumn; // its column
+    // Descriptive name: The length of the name typed.
+    /* 0x060 */ int NameLength; // the length of the name
+    // Descriptive name: The name typed.
+    /* 0x064 */ char Name[0xC]; // the name
+    /* 0x070 */ unsigned short Unknown070[0x50];
+    /* 0x110 */ int Unknown110;
+    // Descriptive name: Whether the next character replaces the name.
+    /* 0x114 */ bool ReplaceName; // the next character replaces the name
+};
+
+extern const unsigned short* D_00338290[3];
+extern const int D_00390838[3]; // text ids
+extern const int D_00390848[3]; // the pictures of the medals
+
+// What the next race needs. The backdrop is at 0x258.
+class cNextRaceOverlay : public cResultsOverlay {
+public:
+    cNextRaceOverlay();
+    virtual ~cNextRaceOverlay() {}
+    // Descriptive name: Returns the overlay itself if it's the next race overlay, else 0.
+    virtual cNextRaceOverlay* getNextRaceOverlay() { return this; }
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    void func_001B4250();
+    void func_001B44C0();
+    void func_001B4890();
+
+    /* 0x054 */ unsigned short Unknown054[0x60];
+    /* 0x114 */ const unsigned short* Unknown114;
+    /* 0x118 */ unsigned short Unknown118[3][32];
+    /* 0x1D8 */ bool Unknown1D8;
+    /* 0x1DC */ float Unknown1DC;
+    /* 0x1E0 */ unsigned short Unknown1E0[20];
+    /* 0x208 */ unsigned short Unknown208[20];
+    /* 0x230 */ unsigned short Unknown230[20];
+};
+
+// Size 0x39C.
+class cHelpRaceOverlay : public cResultsOverlay {
+public:
+    cHelpRaceOverlay();
+    virtual ~cHelpRaceOverlay() {}
+    // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
+    virtual cHelpRaceOverlay* getHelpRaceOverlay() { return this; }
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+};
+
+extern const unsigned short* D_00338268[10]; // the text of each kind, for one
+extern const unsigned short* D_00338240[10]; // for several
+
+// What the players unlocked in the race. The backdrop is at 0x268.
+class cUnlockedOverlay : public cResultsOverlay {
+public:
+    cUnlockedOverlay();
+    virtual ~cUnlockedOverlay() {}
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    void func_001B5BF8(int kind, int slot); // adds a line for what the player of the slot unlocked
+
+    // Descriptive name: How many of each kind each player slot unlocked.
+    /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked
+    // Descriptive name: The last unlocked thing of each kind, by player slot.
+    /* 0x0F4 */ int LastUnlocks[4][10]; // the last of each kind
+    // Descriptive name: Whether each player slot unlocked something.
+    /* 0x194 */ bool HasUnlocks[4]; // nonzero: the slot unlocked something
+    // Descriptive name: The number of text lines filled in, so the next one's index.
+    /* 0x1A4 */ int NumLines; // the next line
+    /* 0x1A8 */ int Unknown1A8;
+    /* 0x1AC */ int Unknown1AC;
+    /* 0x1B0 */ const char* Unknown1B0[4]; // the name getPlayerName gives for the slot
+    /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
+    // Descriptive name: The picture of each kind.
+    /* 0x1D0 */ int KindPictures[10]; // the picture of each kind
+    // Descriptive name: The picture of each line, -1 for none.
+    /* 0x1F8 */ int LinePictures[28]; // the picture of each line, -1 for none
 };
 
 #endif /* UI_RESULTSOVERLAY_H */

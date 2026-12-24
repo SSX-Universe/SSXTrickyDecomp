@@ -19,6 +19,7 @@
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
 #include "ui/resultsoverlay.h"
+#include "ui/pausemenuoverlay.h"
 #include "ui/saveoverlay.h"
 
 // Descriptive name: How each of the HUD's 14 numbers is drawn.

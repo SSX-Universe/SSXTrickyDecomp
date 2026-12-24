@@ -1,11 +1,10 @@
 #ifndef UI_BACKDROPOVERLAY_H
 #define UI_BACKDROPOVERLAY_H
 
-// The lesson overlays of the unit `ui/overlayman`, and their base (RTTI name cBackdropOverlay: the string
+// The base of most overlays of the unit `ui/overlayman` (RTTI name cBackdropOverlay: the string
 // "16cBackdropOverlay" in the type-info function at 0x1BFFC8, the one the vtable at 0x38FB78 points to; the
 // type-info functions of the two lesson overlays call it). Split from ui/overlayman.h because the base embeds an
 // object of the loading screens' header. As there, the inline functions have out-of-line copies in the unit.
-#pragma interface
 
 #include "ui/overlayman.h"
 #include "main/loadmodules.h"
@@ -91,24 +90,6 @@ public:
     /* 0x33C */ float Unknown33C; // the width of the widest line
     /* 0x340 */ float Unknown340; // the height
     /* 0x344 */ float Unknown344;
-};
-
-// Size 0x348.
-class cLessonOverlay : public cBackdropOverlay {
-public:
-    cLessonOverlay() {}
-    virtual ~cLessonOverlay() {}
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
-};
-
-// Size 0x348.
-class cLessonControllerOverlay : public cBackdropOverlay {
-public:
-    cLessonControllerOverlay() {}
-    virtual ~cLessonControllerOverlay() {}
-    // Descriptive name: Draws the overlay's back layer.
-    virtual void renderBack();
 };
 
 #endif /* UI_BACKDROPOVERLAY_H */

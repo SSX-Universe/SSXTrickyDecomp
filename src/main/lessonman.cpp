@@ -8,6 +8,7 @@
 #include "render/font.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
+#include "ui/pausemenuoverlay.h"
 #include "ui/saveoverlay.h"
 #include "util/menu.h"
 #include "bx/bxutil.h"
