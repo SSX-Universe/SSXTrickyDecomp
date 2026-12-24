@@ -9,7 +9,7 @@
 INCLUDE_ASM("snd/cmn/sbpatinf", SNDBANK_patchinfo);
 #ifdef SKIP_ASM
 // Reads a bank patch's sample format, attributes and description, then drops the attributes' timbre data copies that the
-// read made. 0, or -8 when the bank or patch isn't valid.
+// read made. 0, or SNDERR_BADPARAM when the bank or patch isn't valid.
 int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned int* samples)
 {
     SNDSAMPLEFORMAT* sampleformat = static_cast<SNDSAMPLEFORMAT*>(format);
@@ -18,11 +18,11 @@ int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned in
     int i;
 
     if (SNDBANKI_valid(bank) < 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     ppatch = SNDBANKI_getppatch(sndgs.banklist[bank].phdr, patch);
     if (ppatch == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     SNDSYS_entercritical();
     SNDI_patchtohdr(sndgs.banklist[bank].phdr, static_cast<TAGGEDPATCH*>(ppatch), sampleformat, attributes,

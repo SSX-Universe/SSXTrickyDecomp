@@ -6,10 +6,11 @@
 
 INCLUDE_ASM("snd/cmn/splysdef", SNDplaysetdef);
 #ifdef SKIP_ASM
+// Fills play options with the defaults: middle C, full volume and velocity, no bend, from the front.
 int SNDplaysetdef(SNDPLAYOPTS* opts)
 {
     opts->keynum = 60;
-    opts->pitchmult = 0x1000;
+    opts->pitchmult = 0x1000; // 1.0
     opts->timemult = 0x1000;
     opts->pad2 = 0;
     opts->tempomult = 0x1000;

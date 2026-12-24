@@ -12,7 +12,7 @@ int SNDSTRM_autovol(int handle, int fadetime, int volume)
     SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     stream->po.vol = volume;
     SNDautovol(stream->shandle, fadetime / 10, volume);

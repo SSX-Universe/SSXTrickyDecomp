@@ -13,7 +13,7 @@ int SNDSTRM_setgreedylevel(int handle, int value)
     SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (stream == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     STREAM_setgreedylevel(stream->streamhandle, value);
     return 0;

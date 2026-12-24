@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getmastervoice__Fi);
 #ifdef SKIP_ASM
+// The voice whose channel has the sound that a mixer voice is part of.
 int SNDDRV_getmastervoice(int voice)
 {
     CHANPUB* chan;
@@ -18,6 +19,7 @@ int SNDDRV_getmastervoice(int voice)
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getsamplechan__Fi);
 #ifdef SKIP_ASM
+// Which of a sound's channels a mixer voice plays.
 int SNDDRV_getsamplechan(int voice)
 {
     int index = voice + sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
@@ -74,12 +76,11 @@ int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowp
     CHANPUB* channel = &sndgs.chan[voice];
     int i;
 
-    if (!(channel->rendermode & 8)) {
-        if (channel->rendermode & 4) {
+    if (!(channel->rendermode & RENDERMODE_SPU)) {
+        if (channel->rendermode & RENDERMODE_MAINCPU) {
             for (i = 0; i < channel->numchan; i++) {
                 MIX_playinit(channel->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu),
-                             format->samplerep,
-                             0, 0, ptsdata[i], channel->numchan, channel->frames, -1, -1, i);
+                             format->samplerep, 0, 0, ptsdata[i], channel->numchan, channel->frames, -1, -1, i);
             }
             SNDPLATFORM_setpitch(channel->voices[0]);
             SNDPLATFORM_set3dpos(channel->voices[0]);

@@ -19,8 +19,8 @@ typedef struct BANKVER5 {
 
 typedef struct BANKLIST {
     /* 0x00 */ BANKVER5* phdr;
-    /* 0x04 */ char* Unknown04; // the bank's part in IOP memory
-    /* 0x08 */ char* Unknown08; // the bank's part in SPU memory
+    /* 0x04 */ char* piopcpumem; // descriptive: the bank's part in IOP memory
+    /* 0x08 */ char* pspumem;    // descriptive: the bank's part in SPU memory
     /* 0x0C */ signed char locked;
     /* 0x0D */ char Unknown0D[3];
 } BANKLIST;
@@ -31,6 +31,21 @@ typedef struct BANKLIST {
 #define SAMPLEREP_16BIT 8
 #define SAMPLEREP_8BIT 9
 #define SAMPLEREP_XA 10 // EA-XA ADPCM
+#define SAMPLEREP_MPEG 15
+
+// CHANPUB::status. Descriptive names.
+#define CHANSTATUS_FREE 0
+#define CHANSTATUS_PLAYING 1
+#define CHANSTATUS_ENDED 2 // the master of a multi-key patch, kept until the patch's other channels have ended
+
+// CHANPUB::priority: a packet player's channel, which no other sound may take. The others' are at most 100. Descriptive name.
+#define PRIORITY_NEVERTAKEN 101
+
+// SNDUSERDATACBINFO::type: what the user data comes with. Descriptive names.
+#define USERDATA_BANKADDED 0
+#define USERDATA_PATCHPLAYED 1
+#define USERDATA_BANKREMOVED 2
+#define USERDATA_STREAM 3
 
 typedef struct SNDMEMREC {
     /* 0x00 */ unsigned int addr;
@@ -48,7 +63,7 @@ typedef struct SNDMEMSTATE {
 
 // A user data block of a patch, as the user-data clients get it (the PSP debug info's type).
 typedef struct SNDUSERDATACBINFO {
-    /* 0x00 */ int type;
+    /* 0x00 */ int type; // USERDATA_...
     /* 0x04 */ void* pdata;
     /* 0x08 */ int size;
     /* 0x0C */ int shandle;
@@ -68,6 +83,8 @@ typedef struct ENVELOPE {
 #define RENDERMODE_PAN 0x20
 #define RENDERMODE_SURROUND 0x40 // two speakers, with the channels behind the listener out of phase
 #define RENDERMODE_IOPCPU 0x100
+#define RENDERMODE_PLAYERS 0x71C // every bit that says who plays it
+#define RENDERMODE_SPEAKERS 0xE0 // and every one for the speakers
 
 // An azimuth from degrees: clockwise from the front, 0x10000 to the circle. Descriptive name.
 #define AZIMUTH(degrees) ((degrees) * 0x10000 / 360)
@@ -141,7 +158,7 @@ typedef struct CHANPUB {
     /* 0x62 */ unsigned char pitchlfolength;
     /* 0x63 */ unsigned char curvollfoentry;
     /* 0x64 */ unsigned char curpitchlfoentry;
-    /* 0x65 */ signed char status;
+    /* 0x65 */ signed char status; // CHANSTATUS_...
     /* 0x66 */ unsigned short timemult;
     /* 0x68 */ ENVELOPE* paenvelope;
     /* 0x6C */ signed char* pvoltable;
@@ -163,7 +180,7 @@ typedef struct SNDGLOBALSTATE {
     /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ signed char mastervol;
-    /* 0x1DA */ unsigned char Unknown1DA; // set while the timer service runs
+    /* 0x1DA */ unsigned char inserver; // descriptive: set while the timer service runs
     /* 0x1DB */ volatile unsigned char incritical;
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
@@ -172,14 +189,14 @@ typedef struct SNDGLOBALSTATE {
     /* 0x1E0 */ short voicestotal;
     /* 0x1E2 */ char Unknown1E2[2];
     /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs
-    /* 0x1E8 */ void (*Unknown1E8)(void); // what the timer service calls, SNDSYSI_100hzserver unless set
+    /* 0x1E8 */ void (*server100hz)(void); // descriptive: what the timer service calls, SNDSYSI_100hzserver unless set
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
     /* 0x21C */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info);
-    /* 0x22C */ void (*Unknown22C)(void); // SNDSYS_restore calls it
+    /* 0x22C */ void (*aemsrestore)(void); // SNDSYS_restore calls the restore functions that are set
     /* 0x230 */ int (*bankremove)(int handle);
     /* 0x234 */ int (*midirestore)(void);
-    /* 0x238 */ void (*Unknown238)(void); // SNDSYS_restore calls it
+    /* 0x238 */ void (*aemsstreamrestore)(void);
     /* 0x23C */ int (*streamrestore)(void);
     /* 0x240 */ CHANPUB* chan;
     /* 0x244 */ BANKLIST* banklist;
@@ -190,8 +207,80 @@ typedef struct SNDGLOBALSTATE {
     /* 0x2A8 */ void (*profileleave)(void);
     /* 0x2AC */ volatile unsigned int servertick; // counts the timer service's runs
     /* 0x2B0 */ volatile short currenttimerhz; // the rate servertick counts at
-    /* 0x2B2 */ short Unknown2B2; // how often the timer service found the library in its critical section
+    /* 0x2B2 */ short numskipped; // descriptive: how often the timer service found the library in its critical section
 } SNDGLOBALSTATE;
+
+// The tags of a patch: a number, the size, then the value or the data. The common ones are below SNDTAG_PLATFORM. The names
+// are descriptive, after the members that get the values; the numbers are the bank format's.
+#define SNDTAG_VELMIN 1
+#define SNDTAG_VELMAX 2
+#define SNDTAG_KEYMIN 3
+#define SNDTAG_KEYMAX 4
+#define SNDTAG_PRIORITY 6
+#define SNDTAG_BASEKEY 7
+#define SNDTAG_RELEASEENVELOPE 8
+#define SNDTAG_NUMENVELOPES 9
+#define SNDTAG_BENDRANGE 10
+#define SNDTAG_PAN 12
+#define SNDTAG_RANDPAN 13
+#define SNDTAG_VOL 14
+#define SNDTAG_RANDVOL 15
+#define SNDTAG_DETUNE 16
+#define SNDTAG_RANDDETUNE 17
+#define SNDTAG_VOLTABLE 18
+#define SNDTAG_FXLEVEL 19
+#define SNDTAG_USERDATA 20
+#define SNDTAG_BENDTABLE 23
+#define SNDTAG_ENVELOPE 25
+#define SNDTAG_INITIALENVVOL 28
+#define SNDTAG_LFOVOL 29
+#define SNDTAG_LFOVOLLENGTH 30
+#define SNDTAG_LFOVOLRAND 31
+#define SNDTAG_LFOPITCH 32
+#define SNDTAG_LFOPITCHLENGTH 33
+#define SNDTAG_LFOPITCHDEPTH 34
+#define SNDTAG_LFOPITCHRAND 35
+#define SNDTAG_MASTERRANDDETUNE 36
+#define SNDTAG_PANMULT 37
+#define SNDTAG_PLATFORM 0x80
+#define SNDTAG_PLATFORMVER 0x80
+#define SNDTAG_CHANNELS 0x82
+#define SNDTAG_SAMPLERATE 0x84
+#define SNDTAG_TOTALFRAMES 0x85
+#define SNDTAG_SUSTAINSTART 0x86
+#define SNDTAG_SUSTAINEND 0x87
+#define SNDTAG_SAMPLE0 0x88 // each channel's samples
+#define SNDTAG_SAMPLE1 0x89
+#define SNDTAG_AUDIORAMADDR 0x8A // the samples' address once they are loaded
+#define SNDTAG_RENDERMODE 0x8C
+#define SNDTAG_SAMPLE2 0x94
+#define SNDTAG_SAMPLE3 0x95
+#define SNDTAG_TSDATA0 0x98 // each channel's time stretching data
+#define SNDTAG_TSDATA1 0x99
+#define SNDTAG_TSDATA2 0x9A
+#define SNDTAG_TSDATA3 0x9B
+#define SNDTAG_AZIMUTH0 0x9C // each channel's, added to the usual one
+#define SNDTAG_AZIMUTH1 0x9D
+#define SNDTAG_AZIMUTH2 0x9E
+#define SNDTAG_AZIMUTH3 0x9F
+#define SNDTAG_SAMPLEREP 0xA0
+#define SNDTAG_OLDRENDERMODES 0xA1 // an older version's, OLDRENDERMODE_...
+#define SNDTAG_SAMPLE4 0xA2
+#define SNDTAG_SAMPLE5 0xA3
+#define SNDTAG_TSDATA4 0xA4
+#define SNDTAG_TSDATA5 0xA5
+#define SNDTAG_AZIMUTH4 0xA6
+#define SNDTAG_AZIMUTH5 0xA7
+// These have no size and no value.
+#define SNDTAG_PADDING 0xFC
+#define SNDTAG_NEXTTIMBRE 0xFE
+#define SNDTAG_END 0xFF
+
+// SNDTAG_OLDRENDERMODES' bits
+#define OLDRENDERMODE_SPU 0x1
+#define OLDRENDERMODE_MAINCPU 0x2
+#define OLDRENDERMODE_SURROUND 0x40
+#define OLDRENDERMODE_PAN 0x80
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
 typedef struct SNDIPATCHHEADER {
@@ -251,7 +340,7 @@ typedef struct TAGGEDPATCH {
 typedef struct SNDSAMPLEFORMAT {
     /* 0x0 */ unsigned short samplerate;
     /* 0x2 */ unsigned char channels;
-    /* 0x3 */ unsigned char samplerep; // the codec
+    /* 0x3 */ unsigned char samplerep;
 } SNDSAMPLEFORMAT;
 
 typedef struct SNDSAMPLEDESC {
@@ -303,7 +392,7 @@ typedef struct SNDPACKETENTRY {
 } SNDPACKETENTRY;
 
 // A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too, but for
-// Unknown23, which it doesn't have.
+// pending, which it doesn't have.
 typedef struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // the bank sound playing the channel
     /* 0x04 */ volatile int lastpackethandle;
@@ -313,7 +402,7 @@ typedef struct SNDPACKETCHAN {
     /* 0x22 */ volatile signed char masterpacketchan;
     // Volatile as two threads use it. Game: SNDPKTPLAY_start and SNDPKTPLAY_submit set it (SYNCTASK_run, SNDSYS_service,
     // SNDSTRMI_service). Sound thread: SNDPKTPLAYI_get reads and clears it (SNDDRV_thread, MIX_audioslice).
-    /* 0x23 */ volatile unsigned char Unknown23; // cleared once the master channel has taken the last packet
+    /* 0x23 */ volatile unsigned char pending; // descriptive: the master channel has yet to take the last packet
     /* 0x24 */ volatile short releasepacket;
     /* 0x26 */ volatile short submitpacket;
     /* 0x28 */ volatile unsigned int totalframes;
@@ -338,41 +427,61 @@ typedef struct SNDFILTERDEF {
 } SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// Unknown08, 0C, 20 and 24 aren't in it. Two threads are NOT shown for them: all their direct uses are on the game's
-// thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the sound thread only moves them when
-// SNDSTRMI_removerequest copies whole requests. 08, 0C and 24 are volatile for one reason only, the match of
-// SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves empty (0x002D2858).
+// firstpacket, lastpacket, numchunks and totalchunks aren't in it and have descriptive names. Two threads are NOT shown for
+// them: all their direct uses are on the game's thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the
+// sound thread only moves them when SNDSTRMI_removerequest copies whole requests. All but numchunks are volatile for one
+// reason only, the match of SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves
+// empty (0x002D2858).
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
-    /* 0x08 */ volatile int Unknown08;        // the first packet submitted, -1 before that
-    /* 0x0C */ volatile int Unknown0C;        // the last one
+    /* 0x08 */ volatile int firstpacket;      // the first packet submitted, -1 before that
+    /* 0x0C */ volatile int lastpacket;       // the last one
     /* 0x10 */ volatile unsigned int avgdatarate; // bytes a second
     /* 0x14 */ volatile unsigned int currentframe;
     /* 0x18 */ volatile unsigned int totalframes;
     /* 0x1C */ volatile unsigned int outstandingframes;
-    /* 0x20 */ int Unknown20;           // the data chunks parsed
-    /* 0x24 */ volatile int Unknown24;  // the value of the request's SCCl chunk
+    /* 0x20 */ int numchunks;            // the data chunks parsed
+    /* 0x24 */ volatile int totalchunks; // how many there are, from the request's count chunk
     /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
     /* 0x2A */ unsigned char continuation;
 } SNDSTREAMREQUEST;
 
+// The chunks of a stream's file, each with its size after it.
+#define CHUNK_HEADER 0x6C484353 // "SCHl"
+#define CHUNK_COUNT 0x6C434353  // "SCCl"
+#define CHUNK_DATA 0x6C444353   // "SCDl"
+#define CHUNK_END 0x6C454353    // "SCEl"
+
+// SNDSTREAMCHANNEL::state. Descriptive names.
+#define STREAMSTATE_IDLE 0
+#define STREAMSTATE_PLAYING 1
+#define STREAMSTATE_RESTART 2 // the next request has another format: starts again once this one has played
+
+// What SNDSTRMI_queue queues. Descriptive names.
+#define STREAMSOURCE_FILE 0
+#define STREAMSOURCE_MEM 1
+#define STREAMSOURCE_REQUEST 2
+
+// The most bytes that times are worked out from: more, times 1000, wouldn't fit 32 bits. Descriptive name.
+#define STREAM_MAXTIMEDBYTES 4000000
+
 // A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
-// It has no counterpart of Unknown15, Unknown16 and Unknown17, so each has its evidence from retail's code: a signed
-// char loaded with lbu and a shift instead of lb is volatile.
+// It has no counterpart of prequests, maxrequests and numrequests (descriptive names); that these are volatile shows in
+// retail's code, where a signed char is loaded with lbu and a shift instead of lb.
 typedef struct SNDSTREAMCHANNEL {
-    /* 0x000 */ SNDSTREAMREQUEST* Unknown00;       // the requests, in the order they play
+    /* 0x000 */ SNDSTREAMREQUEST* prequests;       // the requests, in the order they play
     /* 0x004 */ int streamhandle;                  // the file stream, or its tap
     /* 0x008 */ volatile int shandle;              // the sound, -1 before it starts
     /* 0x00C */ volatile int packetinstancehandle; // the packet player
     /* 0x010 */ volatile int lastsndrequesthandle;
-    /* 0x014 */ volatile signed char state;     // 1 playing, 2 waiting to restart with a new format
+    /* 0x014 */ volatile signed char state;     // STREAMSTATE_...
     // lbu and a shift in both readers, SNDSTRMI_isheld and SNDSTRMI_queue
-    /* 0x015 */ volatile signed char Unknown15; // how many requests there is room for
+    /* 0x015 */ volatile signed char maxrequests; // how many requests there is room for
     // loaded again at 0x2D1A54, right after the store at 0x2D1A4C
-    /* 0x016 */ volatile signed char Unknown16; // how many there are
+    /* 0x016 */ volatile signed char numrequests; // how many there are
     // lbu and shifts, in SNDSTRMI_removerequest at 0x2D19AC
-    /* 0x017 */ volatile signed char Unknown17; // the index of the one being parsed
+    /* 0x017 */ volatile signed char parsingrequest; // the index of the one being parsed
     /* 0x018 */ volatile signed char fromtap;   // the file stream isn't this one's to destroy
     /* 0x019 */ char Unknown19[3];
     /* 0x01C */ SNDSAMPLEFORMAT cursf;
@@ -382,6 +491,16 @@ typedef struct SNDSTREAMCHANNEL {
     /* 0x0F4 */ SNDPLAYOPTS po;
     /* 0x10C */ SNDFILTERDEF filter[1];
 } SNDSTREAMCHANNEL;
+
+#define MIDI_NUMSEQS 16
+#define MIDI_NUMPARTIALS 24
+
+// SNDSEQINSTANCE::status, and what SNDseqstatus returns. Descriptive names.
+#define SEQSTATUS_FREE 0
+#define SEQSTATUS_STOPPED 2
+#define SEQSTATUS_PLAYING 3
+#define SEQSTATUS_PAUSED 5
+#define SEQSTATUS_FADING 6 // only returned
 
 // One MIDI channel of a sequence (PSP debug info, like the three structs after it).
 typedef struct SNDMIDICHAN {
@@ -406,7 +525,7 @@ typedef struct SNDSEQINSTANCE {
     /* 0x24 */ unsigned short tempo;
     /* 0x26 */ unsigned char numrepeats;
     /* 0x27 */ unsigned char nextevent; // ticks until it
-    /* 0x28 */ signed char status;      // 0 free, 2 stopped, 3 playing, 5 paused
+    /* 0x28 */ signed char status;      // SEQSTATUS_...
     /* 0x29 */ char pad[3];
     /* 0x2C */ short bhandle;
     /* 0x2E */ short drumbhandle; // negative: channel 9 uses bhandle too
@@ -424,8 +543,8 @@ typedef struct SNDMIDIPARTIAL {
 
 // The MIDI player's state.
 typedef struct SNDMIDISTATE {
-    /* 0x000 */ SNDSEQINSTANCE ssi[16];
-    /* 0x700 */ SNDMIDIPARTIAL smp[24];
+    /* 0x000 */ SNDSEQINSTANCE ssi[MIDI_NUMSEQS];
+    /* 0x700 */ SNDMIDIPARTIAL smp[MIDI_NUMPARTIALS];
     /* 0x7C0 */ int lasthandle;
 } SNDMIDISTATE;
 
@@ -460,13 +579,12 @@ static inline SNDGLOBALSTATE* getSndGlobals()
 }
 
 extern SNDPACKETCHAN* sndpps[32]; // the packet players' channels, one for each stream
-extern int lasthandle;              // the count in the high bytes of the last handle given out
-extern short sndvoicereserved[];          // the channels SNDVOICEI_alloc has picked so far
+extern int lasthandle; // the count in the high bytes of the last handle given out
+extern short sndvoicereserved[]; // the channels SNDVOICEI_alloc has picked so far
 extern unsigned char sndcents[];  // the fractional semitone steps iSNDdetunetolinear scales by
-extern unsigned char freekey;    // the last patch key SNDBANKI_findfreekey gave out
-extern signed char snddefaultenvelope[];    // the envelope of a patch that has none
-// Descriptive name: Each speaker's volume, by azimuth.
-extern signed char sndspeakervolumes[256][6]; // each speaker's volume by azimuth
+extern unsigned char freekey; // the last patch key SNDBANKI_findfreekey gave out
+extern signed char snddefaultenvelope[]; // the envelope of a patch that has none
+extern signed char sndspeakervolumes[256][6]; // descriptive name: each speaker's volume by azimuth
 extern unsigned int SNDIrandseed[6];  // the random number generator's state
 
 int SNDVOICEI_isreserved(int voice, int count);
@@ -539,9 +657,9 @@ void SNDSTRMI_removerequest(int request);
 void SNDSTRMI_releasecallback(void* frames, void* clientdata);
 void SNDSTRMI_framescallback(int chan, int frames, void* clientdata);
 int SNDSTRMI_parseheader(int handle, void* chunk);
-void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk); // a request's SCCl chunk
+void SNDSTRMI_parsecount(SNDSTREAMCHANNEL* stream, void* chunk); // descriptive name
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk);
-void func_002D2090(SNDSTREAMCHANNEL* stream, void* chunk); // a request's last chunk
+void SNDSTRMI_parseend(SNDSTREAMCHANNEL* stream, void* chunk); // descriptive name
 int SNDSTRMI_parsechunk(int handle, void* chunk);
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);
 void SNDSTRMI_service(void);
@@ -560,7 +678,7 @@ int SNDPKTPLAY_submitspace(int chan);
 int SNDPKTPLAY_purge(int chan, int first, int last);
 int SNDPKTPLAY_stop(int chan);
 int SNDPKTPLAY_destroy(int chan);
-int func_002D65F0(int level);
+int SNDI_curvelevel(int level); // descriptive name
 void SNDI_precalcaztospkrvol(void);
 void SNDI_aztospkrvol(int azimuth, short* volumes);
 int SNDPKTPLAY_framesoutstanding(int index);

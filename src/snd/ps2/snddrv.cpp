@@ -1842,7 +1842,7 @@ int SNDPLATFORM_memfree(int type, void* mem)
             return 0;
         }
     }
-    return -8;
+    return SNDERR_BADPARAM;
 }
 #endif
 
@@ -1857,7 +1857,7 @@ int SNDPLATFORM_memlimits(int low, int high)
     } else {
         low = (low + 63) >> 6;
         if (low < SPU_FIRSTUNIT) {
-            return -8;
+            return SNDERR_BADPARAM;
         }
         SndDrvPs2.memlimitlow = low;
     }
@@ -1866,7 +1866,7 @@ int SNDPLATFORM_memlimits(int low, int high)
     } else {
         high = (high + 63) >> 6;
         if (high > SPU_UNITS) {
-            return -8;
+            return SNDERR_BADPARAM;
         }
         SndDrvPs2.memlimithigh = high;
     }
