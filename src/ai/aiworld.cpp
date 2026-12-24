@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #endif
 #include "ai/aiworld.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 #include "object/objunknown346488.h"

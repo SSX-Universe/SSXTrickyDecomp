@@ -9,7 +9,7 @@
 #include "bx/bxutil.h"
 #include "math/matrix.h"
 #include "ai/boarder.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "math/eamath.h"
 
 #include "bx/appman.h"

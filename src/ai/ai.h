@@ -55,7 +55,7 @@ class cBoarder;
 class tAIUnknownEntry;
 #include "replay/replay.h"
 
-class cBxCamera; // camera/camera.h
+class cBxCamera; // camera/bxcamera.h
 class cBoarderHandler;
 
 #include "ai/boardermodel.h"

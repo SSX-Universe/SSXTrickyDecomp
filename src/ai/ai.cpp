@@ -5,7 +5,7 @@
 #include "ai/ai.h"
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "sound/bxaudio.h"
 #include "input/input.h"
 #include "ai/computer.h"

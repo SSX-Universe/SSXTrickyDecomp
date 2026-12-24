@@ -6,7 +6,7 @@
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "ai/player.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
 #include "bx/blockman.h"
