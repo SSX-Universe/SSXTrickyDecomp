@@ -128,8 +128,6 @@ int cAI::checkSkip()
 }
 #endif
 
-INCLUDE_RODATA("ai/ai", D_00364440);
-
 INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 #ifdef SKIP_ASM
 // Creates the pads' inputs, a player or a computer rider for each entry of the roster, and starts the models' loading.
@@ -1071,10 +1069,6 @@ void cStartRaceHandler::OnLoseState(cAI& ai)
 }
 #endif
 
-INCLUDE_RODATA("ai/ai", D_00364620);
-
-INCLUDE_RODATA("ai/ai", D_00364628);
-
 INCLUDE_ASM("ai/ai", OnGainState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
 void cCountdownHandler::OnGainState(cAI& ai)
@@ -1535,7 +1529,7 @@ INCLUDE_ASM("ai/ai", update__6cPreAI);
 #ifdef SKIP_ASM
 void cPreAI::update()
 {
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cAppMan::TheAppMan->Game->getRider(i)->expireAnimation();
     }
 }
@@ -1546,7 +1540,7 @@ INCLUDE_ASM("ai/ai", update__7cPostAI);
 void cPostAI::update()
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
+    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
         do {
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             boarder->updateAnimation();
@@ -1556,7 +1550,7 @@ void cPostAI::update()
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;
             i++;
-        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
+        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
     }
     cAppMan::TheAppMan->Game->AI->updateEyesView();
 }
@@ -1567,7 +1561,7 @@ INCLUDE_ASM("ai/ai", poseRiders__7cPostAI);
 void cPostAI::poseRiders()
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
+    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
         do {
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             if (boarder->Model.Loaded) {
@@ -1577,7 +1571,7 @@ void cPostAI::poseRiders()
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;
             i++;
-        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
+        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
     }
     cAppMan::TheAppMan->Game->OverlapMan->sortEdges();
     cAppMan::TheAppMan->Game->OverlapMan->sortPairs();
@@ -1624,22 +1618,6 @@ INCLUDE_ASM("ai/ai", _$_7cPostAI);
 
 INCLUDE_ASM("ai/ai", __7cPostAIi);
 
-INCLUDE_RODATA("ai/ai", _vt$7cPostAI);
-
-INCLUDE_RODATA("ai/ai", _vt$6cPreAI);
-
-INCLUDE_RODATA("ai/ai", _vt$3cAI);
-
-INCLUDE_RODATA("ai/ai", _vt$15cEndRaceHandler);
-
-INCLUDE_RODATA("ai/ai", _vt$12cRaceHandler);
-
-INCLUDE_RODATA("ai/ai", _vt$17cStartRaceHandler);
-
-INCLUDE_RODATA("ai/ai", _vt$17cCountdownHandler);
-
-INCLUDE_RODATA("ai/ai", _vt$15cPreRaceHandler);
-
 INCLUDE_ASM("ai/ai", __tf7cPostAI);
 
 INCLUDE_ASM("ai/ai", _$_6cPreAI);
@@ -1668,10 +1646,6 @@ INCLUDE_ASM("ai/ai", __tf3cAI);
 
 INCLUDE_ASM("ai/ai", _$_3cAI);
 
-INCLUDE_RODATA("ai/ai", D_00364930);
-
-INCLUDE_RODATA("ai/ai", D_00364940);
-
 INCLUDE_ASM("ai/ai", __tf15cEndRaceHandler);
 
 INCLUDE_ASM("ai/ai", __tf12cRaceHandler);
@@ -1679,8 +1653,6 @@ INCLUDE_ASM("ai/ai", __tf12cRaceHandler);
 INCLUDE_ASM("ai/ai", __tf17cStartRaceHandler);
 
 INCLUDE_ASM("ai/ai", __tf17cCountdownHandler);
-
-INCLUDE_RODATA("ai/ai", D_003649B0);
 
 INCLUDE_ASM("ai/ai", __tf15cPreRaceHandler);
 
@@ -1691,10 +1663,6 @@ INCLUDE_ASM("ai/ai", __tf15cAIStateHandler);
 INCLUDE_ASM("ai/ai", keepRiderRelations__9cGameData);
 
 INCLUDE_ASM("ai/ai", __builtin_delete);
-
-INCLUDE_RODATA("ai/ai", _vt$21cReplayEndRaceHandler);
-
-INCLUDE_RODATA("ai/ai", _vt$20cSelectLessonHandler);
 
 INCLUDE_ASM("ai/ai", __tf8cAIState);
 

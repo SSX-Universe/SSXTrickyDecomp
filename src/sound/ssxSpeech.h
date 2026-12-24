@@ -65,11 +65,6 @@ void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
 // Descriptive name: The bit that says each point distribution line.
 extern const int kPointDistributionBits[10];
-// Descriptive name: The chance out of 1024 of each kind of line, for each level of talkativeness.
-// the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
-extern const int kLineChances[24][10];
-// Descriptive name: The points a trick needs for each kind of remark.
-extern const int kTrickRemarkPoints[3]; // the points a trick needs for each kind of remark
 // Descriptive name: The path of the narrator's script file.
 extern const char* kpNarratorScriptFilename; // the narrator's script file
 

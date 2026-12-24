@@ -188,7 +188,7 @@ INCLUDE_ASM("object/splinepathnode", updateSpeed__15cSplinePathNodeP8t4Vector);
 void cSplinePathNode::updateSpeed(t4Vector* direction)
 {
     cPlayer* last = cAppMan::TheAppMan->Game->AI->Players[0];
-    for (int i = 1; i < cAppMan::TheAppMan->Game->AI->getNumPlayers(); i++) {
+    for (int i = 1; i < cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated; i++) {
         cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[i];
         if (player->RaceRanking < last->RaceRanking) {
             last = player;

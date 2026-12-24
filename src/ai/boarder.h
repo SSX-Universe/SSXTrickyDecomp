@@ -1,16 +1,17 @@
 // Descriptive file name (the real one isn't known).
-// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
+// The rider's type info and inline functions are in ai/boarder in the original. No #pragma interface here: in retail the units
+// that include this header have cBoarderCache's type name,
 // and those with a class derived from cBoarder have copies of its functions.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
 
-#include "ai/boardermodel.h"
 #include "ai/boarderanim.h"
 #include "ai/boarderstate.h"
 #include "ai/riderscore.h"
 #include "intersect/worldboarder.h"
 #include "path/pathsys.h"
 #include "object/broadphasebox.h"
+#include "ai/boardermodel.h"
 #include "ai/boardercache.h"
 
 class cBoarderHandler;
@@ -48,20 +49,177 @@ inline t4Vector getDrag(const t4Vector& velocity)
     return t4Vector(velocity.Vector.X * -0.20002478f, velocity.Vector.Y * -0.20002478f, 0.0f, 0.0f);
 }
 
-// A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
-// 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
-// 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader); the members of
-// both are listed here as the rider's own for now.
-class cBoarder : public cBoarderCache, public cBoarderState {
+// The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
+// rider (the state constructor 0x122F10 and the rider's own code reach its members as this+0x10+offset). Its
+// RTTI base is cReplayRecordHeader (size 0x450 and marker 0xDEADBEF8 when written). 0x460 bytes: the rider's own
+// members start at 0x470. The members keep the names of their offset in the rider (the offset
+// comment is the one in the state), as the units that read them through a cBoarder do.
+class cBoarderState : public cReplayRecordHeader {
 public:
-    // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
-    // written in place, they drop to 83.9% and 97.6%.
+    // No constructor is declared: retail's cBoarder constructor calls the compiler's own instead of having it in line.
+    // Descriptive name: the point a distance ahead of the rider, the way he moves.
     t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
-    // Descriptive name. Inline in resetToPath: in place it falls from 100% to 46.9%.
+    // Descriptive name.
     int getPlace() const { return RaceRanking; }
-    // SSX 3's name (cRider::getVelocity). Inline in resetToPath, with the same numbers.
+    // SSX 3's name (cRider::getVelocity).
     const t4Vector& getVelocity() const { return Velocity; }
 
+    // Descriptive name: The density of the snow that falls around the rider.
+    /* 0x008 */ float SnowDensity; // the density of the snow falling around the rider
+    /* 0x00C */ float BoostPowerBar;
+    /* 0x010 */ int Unknown20;
+    /* 0x014 */ float UberStateSec;
+    /* 0x018 */ int Unknown28;
+    // Descriptive name: The tick a good reaction was scheduled at, -1 for none.
+    /* 0x01C */ int GoodReactionTick;
+    // Descriptive name: The tick a bad reaction was scheduled at, -1 for none.
+    /* 0x020 */ int BadReactionTick;
+    /* 0x024 */ float Unknown34;
+    /* 0x028 */ int ViewIndex;
+    /* 0x02C */ int Unknown3C;
+    /* 0x030 */ tOpponentInfo Slots[6];
+    /* 0x0F0 */ int Unknown100;
+    /* 0x0F4 */ float LoCheckOffset; // cComputer compares how far another rider is ahead with it
+    /* 0x0F8 */ float HiCheckOffset; // the same, the upper one of the two
+    /* 0x0FC */ int PrevRanking; // the RaceRanking the audio was last told
+    /* 0x100 */ int RaceRanking;
+    // Descriptive name: The laps he still has to ride, 0 on a course without laps.
+    /* 0x104 */ int LapsLeft;
+    /* 0x108 */ bool PissedOff; // whether he is angry (startAnger)
+    // Descriptive name: The tick his anger at another rider last started or was renewed.
+    /* 0x10C */ int AngerStartTick;
+    /* 0x110 */ int PissedAIIndex; // the slot in use
+    /* 0x114 */ tContactStrength PissedOffType;
+    /* 0x118 */ bool Unknown128;
+    /* 0x11C */ float TimeWarp;
+    /* 0x120 */ float BoostWarp;
+    /* 0x124 */ float SpeedBoostSec;
+    /* 0x128 */ float Unknown138;
+    /* 0x12C */ int Unknown13C;
+    // Descriptive name: The rider's position.
+    /* 0x130 */ t4Vector Position; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
+    /* 0x140 */ t4Vector Velocity;
+    /* 0x150 */ float DigForce; // read by the audio (GetDigForce)
+    /* 0x154 */ float Unknown164;
+    /* 0x158 */ float Unknown168;
+    // Descriptive name: The cell of the course's grid he is in.
+    /* 0x15C */ int GridCell;
+    // Descriptive name: The quaternion that turns the rider, from which the three axes are made.
+    /* 0x160 */ tquat Rotation; // the rotation
+    // Descriptive name: The rider's forward axis, the rotation applied to the y axis.
+    /* 0x170 */ t4Vector Forward;
+    // Descriptive name: The rider's side axis, the rotation applied to the x axis.
+    /* 0x180 */ t4Vector Side;
+    // Descriptive name: The rider's up axis, the rotation applied to the z axis.
+    /* 0x190 */ t4Vector Up;
+    // Descriptive name: The angle of the rider's forward direction in the ground plane, in radians.
+    /* 0x1A0 */ float Heading; // the angle of Forward in the ground plane; passed to cBoarder::putAt
+    /* 0x1A4 */ bool IsRidingFakie;
+    /* 0x1A8 */ bool IsGoofyStance;
+    /* 0x1AC */ float SnowOffset;
+    /* 0x1B0 */ float KneeOffset;
+    /* 0x1B4 */ float TerminalVelocity; // the fastest the rider may go now
+    /* 0x1B8 */ float Unknown1C8;
+    /* 0x1BC */ float ChatterMag; // how far the board chatters (SSX 3's ChatterMag)
+    // Descriptive name: The spin's angle, in radians.
+    /* 0x1C0 */ float SpinAngle; // the spin's angle, in radians
+    // Descriptive name: The flip's angle, in radians.
+    /* 0x1C4 */ float FlipAngle; // the flip's
+    // Descriptive name: How far the rider leans, in radians.
+    /* 0x1C8 */ float LeanAngle; // how far the rider leans, in radians
+    /* 0x1CC */ eRailslideMode RailslideMode;
+    /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
+    /* 0x1D4 */ int Unknown1E4;
+    /* 0x1D8 */ int Unknown1E8;
+    /* 0x1DC */ int Unknown1EC;
+    /* 0x1E0 */ tBoarderValue Unknown1F0;
+    /* 0x1EC */ tBoarderValue Brake;
+    /* 0x1F8 */ tBoarderValue Crouch;
+    /* 0x204 */ tBoarderValue Lean; // X is scaled by 127 for audio (GetLeanAmount)
+    /* 0x210 */ tBoarderValue PrewindSpin;
+    /* 0x21C */ tBoarderValue PrewindFlip;
+    /* 0x228 */ tBoarderValue GateRock;
+    /* 0x234 */ tBoarderValue Unknown244;
+    /* 0x240 */ tBoarderValue Unknown250;
+    /* 0x24C */ tBoarderValue Unknown25C;
+    /* 0x258 */ tBoarderValue AnimLean;
+    /* 0x264 */ float AirAdjTargetLR; // what AirAdjRotLR goes to
+    /* 0x268 */ float AirAdjTargetFB; // what AirAdjRotFB goes to
+    /* 0x26C */ float AirAdjRotLR;
+    /* 0x270 */ float AirAdjRotFB;
+    /* 0x274 */ tBoarderValue Unknown284;
+    /* 0x280 */ int SurfaceType; // the rider's surface type (cBXAudio::Surface)
+    /* 0x284 */ float PowderDepth1G;
+    /* 0x288 */ float PowderDepth3G;
+    /* 0x28C */ int Unknown29C;
+    /* 0x290 */ t4Vector GroundNormal;
+    /* 0x2A0 */ t4Vector Unknown2B0;
+    /* 0x2B0 */ t4Vector DampGroundNormal;
+    /* 0x2C0 */ t4Vector SurfacePos;
+    // Descriptive name: The hit type the line under the board returned last.
+    /* 0x2D0 */ eHitType HitType;
+    /* 0x2D4 */ float NormalDivergence;
+    /* 0x2D8 */ char Unknown2E8[8];
+    /* 0x2E0 */ t4Vector LastImpactNormal;
+    /* 0x2F0 */ float AirBounceyFactor;
+    /* 0x2F4 */ int Unknown304;
+    /* 0x2F8 */ float Unknown308;
+    /* 0x2FC */ float Unknown30C;
+    /* 0x300 */ int Unknown310;
+    /* 0x304 */ char Unknown314[0xC];
+    /* 0x310 */ t4Vector SlipDir; // dotted with Unknown150 by the audio (GetSlipSpeed)
+    /* 0x320 */ t4Vector DigDir;
+    /* 0x330 */ float PrevPathParam;
+    /* 0x334 */ float PathParam;
+    /* 0x338 */ float PathDistXY; // how far Unknown140 is from the AI path
+    /* 0x33C */ char Unknown34C[4];
+    /* 0x340 */ t4Vector PathPos; // the nearest point on the AI path
+    /* 0x350 */ t4Vector IntersectPos;
+    /* 0x360 */ float PathHeading; // the direction from Unknown350 to Unknown360
+    /* 0x364 */ float DistanceLeft;
+    /* 0x368 */ float MinDistanceLeft; // the lowest Unknown374 so far
+    /* 0x36C */ float Unknown37C;
+    /* 0x370 */ float TotalPathDistance;
+    // Descriptive name: The path event types he was in on the frame before, one bit each.
+    /* 0x374 */ int PrevEventMask; // a mask of the event types the rider is in
+    // Descriptive name: The path event types he is in, one bit each, filled by getEventsInRange.
+    /* 0x378 */ int EventMask; // the mask cPath::getEventsInRange fills
+    /* 0x37C */ char Unknown38C[4];
+    /* 0x380 */ tPathIntersectInfo AIPathIntersect; // on the AI path
+    /* 0x3A0 */ tPathIntersectInfo TrackPathIntersect; // on the event path
+    /* 0x3C0 */ t3Matrix Unknown3D0; // two bones of the rider relative to the first one of 0x4498
+    /* 0x3E4 */ t3Matrix Unknown3F4;
+    // Descriptive name: The race time at the finish in hundredths of a second, negative until he has finished.
+    /* 0x408 */ int FinishTime;
+    /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
+    // Descriptive name: The kind of board he rides, taken from his roster entry.
+    /* 0x410 */ tBoardKind BoardKind;
+    // Descriptive name. Needed for the match of cBoarderAnim::onUpdateASYNC_RAIL.
+    tBoardKind getBoardKind() const { return BoardKind; }
+    /* 0x414 */ eMotionState MotionState; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
+    /* 0x418 */ eControlState ControlState;
+    // Descriptive name. An inline, as retail compares MotionState with two numbers one after the other
+    // (update), which GCC makes a range test for the member itself.
+    int getUnknown424() const { return MotionState; }
+    // Descriptive name: The cell of the course's grid he was in before.
+    /* 0x41C */ int PrevGridCell;
+    /* 0x420 */ tGridCell Unknown430;
+    /* 0x438 */ float Unknown448;
+    // Descriptive name: The alpha the black fade over his view is drawn with.
+    /* 0x43C */ float FadeAlpha; // the alpha cBlackFadeOverlay draws with
+    /* 0x440 */ t3Vector Unknown450;
+    /* 0x44C */ char Unknown45C[4];
+    /* 0x450 */ int AIIndex;
+    // Descriptive name: The rider's entry in the race's roster.
+    /* 0x454 */ tRosterEntry* Entry;
+    /* 0x458 */ char Unknown468[8];
+};
+
+// A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
+// 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
+// 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader).
+class cBoarder : public cBoarderCache, public cBoarderState {
+public:
     cBoarder();
     virtual ~cBoarder();
     virtual void update();
@@ -266,7 +424,7 @@ public:
     // Descriptive name: works out anew how the rider feels about another one from their contacts in the race.
     void updateRelation(cBoarder* other);
     // Descriptive name: picks now and then how the rider leans, from his speed and direction.
-    void updateLeanAnim();
+    void updateHairAnim();
     void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
     // Descriptive name: the rider's finish time, or before the finish an estimate from the distance he has done (near
     // estimateFinishTick of SSX 3).
@@ -308,7 +466,7 @@ public:
     /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
     // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
     /* 0x79C */ cBoarderModel Model;
-    /* 0x46C0 */ cAIUnknown46C0 RiderAnim;
+    /* 0x46C0 */ cBoarderAnim RiderAnim;
     /* 0x4838 */ cBoarderTextures Unknown4838;
     // Descriptive name: The matrix that places the board in the world.
     /* 0x4A60 */ t4Matrix BoardMatrix;

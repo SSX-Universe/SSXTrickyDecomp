@@ -60,7 +60,7 @@ void CamAnimation::update()
         t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
         boarder->putAt(Position, zero, 1, Unknown30, 0.0f);
     }
-    if (boarder->RiderAnim.getCurrentAnimFramePercent(0) >= 1.0f) {
+    if (boarder->RiderAnim.getCurrentAnimFramePercent(kSEQR_Body) >= 1.0f) {
         Index++;
         if (Animations->Ids[Index] < 0) {
             Index = 0;
@@ -75,7 +75,7 @@ INCLUDE_ASM("camera/camanimation", isDone__12CamAnimation);
 bool CamAnimation::isDone()
 {
     cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(Rider);
-    if (boarder && boarder->RiderAnim.getCurrentAnimFramePercent(0) < 1.0f) {
+    if (boarder && boarder->RiderAnim.getCurrentAnimFramePercent(kSEQR_Body) < 1.0f) {
         return false;
     }
     return true;

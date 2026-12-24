@@ -353,27 +353,10 @@ int cPadDevice::getHeld()
 #endif
 
 INCLUDE_ASM("input/padcache", isConnected__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::isConnected()
-{
-    return Unknown04;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", func_0017AB50__10cPadDevice);
-#ifdef SKIP_ASM
-int cPadDevice::func_0017AB50()
-{
-    return Unknown00;
-}
-#endif
 
 INCLUDE_ASM("input/padcache", _$_10cPadDevice);
-#ifdef SKIP_ASM
-cPadDevice::~cPadDevice()
-{
-}
-#endif
 
 
 // Pad button masks to the key they type, plain and with a shoulder button held (0x3600).

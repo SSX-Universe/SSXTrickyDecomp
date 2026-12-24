@@ -6,6 +6,7 @@
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "sound/bxaudio.h"
+#include "video/videoplayer.h"
 #include "video/videostreamman.h"
 #include "render/ps2graphicsman.h"
 #include "fe/fe3dscene.h"
@@ -28,22 +29,6 @@
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
-#endif
-
-#ifdef SKIP_ASM
-// Descriptive name: fills a list with its two choices.
-inline void addListChoices(cFE3DState* state, cFE3DWList* list, int firstId, int firstTextId, int secondId, int secondTextId)
-{
-    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
-    text->ID = firstId;
-    text->setUnicodeStringByID(firstTextId);
-    list->addEntry(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
-    text->ID = secondId;
-    text->setUnicodeStringByID(secondTextId);
-    list->addEntry(text);
-    list->format();
-}
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", __17cFE3DStateOptions);
@@ -273,10 +258,14 @@ void cFE3DStateOptions::showControllerOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.Player1Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.Player2Vibration);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.PadConfigs[0]);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.PadConfigs[1]);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P))
+        ->setSelectedByIndex(options->Settings.Player1Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration2P))
+        ->setSelectedByIndex(options->Settings.Player2Vibration);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller1P))
+        ->setSelectedByIndex(options->Settings.PadConfigs[0]);
+    static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller2P))
+        ->setSelectedByIndex(options->Settings.PadConfigs[1]);
 }
 #endif
 
@@ -287,26 +276,26 @@ void cFE3DStateOptions::applyControllerOptions()
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Controller].Menu->List;
     cFE3DMenu* menu;
-    menu = static_cast<cFE3DMenu*>(getItem(items, 0));
-    if (menu->Selected->ID == 5) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration1P));
+    if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player1Vibration = 1;
     } else {
         options->Settings.Player1Vibration = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 1));
-    if (menu->Selected->ID == 5) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Vibration2P));
+    if (menu->Selected->ID == kControllerOption_VibrationOn) {
         options->Settings.Player2Vibration = 1;
     } else {
         options->Settings.Player2Vibration = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 2));
-    if (menu->Selected->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller1P));
+    if (menu->Selected->ID == kControllerOption_Pro) {
         options->Settings.PadConfigs[0] = 1;
     } else {
         options->Settings.PadConfigs[0] = 0;
     }
-    menu = static_cast<cFE3DMenu*>(getItem(items, 3));
-    if (menu->Selected->ID == 7) {
+    menu = static_cast<cFE3DMenu*>(getItem(items, kControllerOption_Controller2P));
+    if (menu->Selected->ID == kControllerOption_Pro) {
         options->Settings.PadConfigs[1] = 1;
     } else {
         options->Settings.PadConfigs[1] = 0;
@@ -321,12 +310,12 @@ void cFE3DStateOptions::showGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[kOptionsPage_Game].Menu->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Settings.UseMph);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Settings.DisplayFormat);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Settings.Unknown169C == 0);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Settings.FullReplayControls);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Settings.Unknown16B0 - 2);
-    static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(cAppMan::TheAppMan->func_0017B970());
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_SpeedUnits))->setSelectedByIndex(options->Settings.UseMph);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_WideScreen))->setSelectedByIndex(options->Settings.DisplayFormat);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_AutoLoad))->setSelectedByIndex(options->Settings.Unknown169C == 0);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_ReplayMode))->setSelectedByIndex(options->Settings.FullReplayControls);
+    static_cast<cFE3DMenu*>(getItem(items, kGameOption_MaxBoarders))->setSelectedByIndex(options->Settings.Unknown16B0 - 2);
+    static_cast<cFE3DProgressBar*>(getItem(items, kGameOption_Brightness))->setValue(cAppMan::TheAppMan->func_0017B970());
 }
 #endif
 
@@ -618,6 +607,22 @@ void cFE3DStateOptions::createSoundPage()
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B4070);
 
 INCLUDE_RODATA("fe/fe3dstates_options", D_003B4080);
+
+#ifdef SKIP_ASM
+// Descriptive name: fills a list with its two choices.
+inline void addListChoices(cFE3DState* state, cFE3DWList* list, int firstId, int firstTextId, int secondId, int secondTextId)
+{
+    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
+    text->ID = firstId;
+    text->setUnicodeStringByID(firstTextId);
+    list->addEntry(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->MenuFont);
+    text->ID = secondId;
+    text->setUnicodeStringByID(secondTextId);
+    list->addEntry(text);
+    list->format();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -1524,7 +1529,7 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             keepControllerSettings();
             cListNode* selection = menu->Selected;
             if (selection->ID == kOptionDone) {
-                selection = menu->List.getByID(2);
+                selection = menu->List.getByID(kControllerOption_Controller1P);
             }
             func_002A9350(selection);
             break;

@@ -1,15 +1,20 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "intersect/intersect.h"
+#include "bx/appman.h"
+#include "object/objunknown346488.h"
+#include "animation/bdrload.h"
+#include "ai/aistatehandler.h"
+#include "object/railmannode.h"
 #include "object/animobject.h"
-#include "ai/ai.h"
-#include "ai/boarderhandler.h"
+#include "render/valuetimeline.h"
 #include "intersect/worldline.h"
 #include "main/courseresolve_ps2.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
 #include "object/scriptnode.h"
 #include "render/graphicsman.h"
+#include "util/surfprop.h"
 #endif
 
 #ifdef SKIP_ASM
@@ -775,21 +780,8 @@ void cCourseData::getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff)
 #endif
 
 INCLUDE_ASM("intersect/intersect", func_0025C758__FRC8t4MatrixRC8t4Vector);
-#ifdef SKIP_ASM
-// This unit's out-of-line copies of two of the vector operators.
-t4Vector func_0025C758(const t4Matrix& m, const t4Vector& v)
-{
-    return m * v;
-}
-#endif
 
 INCLUDE_ASM("intersect/intersect", func_0025C798__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-t4Vector func_0025C798(const t4Vector& v, float scale)
-{
-    return v * scale;
-}
-#endif
 
 INCLUDE_RODATA("intersect/intersect", D_003A78D8);
 

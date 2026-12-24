@@ -66,7 +66,7 @@ public:
     /* 0x388 */ tAnimJoint* Joints; // the joints; 0 for a skeleton with weights only
     // Descriptive name: The number of joints or weights.
     /* 0x38C */ int NumJoints;         // how many joints or weights there are
-    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cAIUnknown46C0's GraftingMask
+    /* 0x390 */ int Unknown390; // the number of its first joint's bit in cBoarderAnim's GraftingMask
 };
 
 // What the rider keeps at 0x79C: a pair of timers first (0x3F24 bytes, up to the next member).
@@ -95,11 +95,11 @@ public:
     // Descriptive name: Gives the other parts the bone matrices of the parts they hang on.
     void copyBones();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
-    // Descriptive name. Retail has it in line in cAIUnknown46C0::setupAnimation: with the member read in place that is 93.9%.
+    // Descriptive name. Retail has it in line in cBoarderAnim::setupAnimation: with the member read in place that is 93.9%.
     int getNumSkeletons() const { return NumSkeletons; }
     cBoarderSkeleton* getSkeleton(int index) { return &Skeletons[index]; }
     // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
-    // of the skeleton's bones in cAIUnknown46C0's GraftingMask.
+    // of the skeleton's bones in cBoarderAnim's GraftingMask.
     int getMask(int index, int bit) const
     {
         if (index < 0) {
