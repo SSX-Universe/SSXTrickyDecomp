@@ -25,7 +25,7 @@ INCLUDE_ASM("realcore/file/cmn/stream", validatehandle__FiPP15STREAMHEADERtagPP1
 // A stream handle is its tap's address; returns nonzero when the handle is bad.
 int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap)
 {
-    TAPSTRUCTtag* t = (TAPSTRUCTtag*)handle;
+    TAPSTRUCTtag* t = reinterpret_cast<TAPSTRUCTtag*>(handle);
     STREAMHEADERtag* s;
     if (t == 0) {
         return 1;
@@ -670,7 +670,7 @@ int STREAM_taphandle(int handle, int tapnum)
     if (tapnum <= 0 || stream->taps < tapnum) {
         return 0;
     }
-    return (int)&stream->tap[tapnum - 1];
+    return reinterpret_cast<int>(&stream->tap[tapnum - 1]);
 }
 #endif
 

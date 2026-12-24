@@ -113,7 +113,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest__FP16REQUESTSTRUCTtag);
 // Frees a cancelled request's buffer and returns the request to the free queue.
 void releaserequest(REQUESTSTRUCTtag* req)
 {
-    if (req->cancelflag != 0 && (unsigned int)req->loadaddr >= 2) {
+    if (req->cancelflag != 0 && req->loadaddr > (char*)1) {
         gFileFree(req->loadaddr);
     }
     req->fop = 0;

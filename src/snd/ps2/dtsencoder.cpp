@@ -24,8 +24,8 @@ void DTSENC_dmatospr(void* a, void* b, int count, int flags)
 {
     do {
     } while (*(volatile int*)0x1000D400 & 0x100);
-    *(volatile int*)0x1000D410 = (int)a;
-    *(volatile int*)0x1000D480 = (int)b;
+    *(volatile int*)0x1000D410 = reinterpret_cast<int>(a);
+    *(volatile int*)0x1000D480 = reinterpret_cast<int>(b);
     *(volatile int*)0x1000D420 = count;
     *(volatile int*)0x1000D400 = 0x100;
     if (flags & 0x10000) {
@@ -41,8 +41,8 @@ void DTSENC_dmafromspr(void* a, void* b, int count, int flags)
 {
     do {
     } while (*(volatile int*)0x1000D000 & 0x100);
-    *(volatile int*)0x1000D010 = (int)b;
-    *(volatile int*)0x1000D080 = (int)a;
+    *(volatile int*)0x1000D010 = reinterpret_cast<int>(b);
+    *(volatile int*)0x1000D080 = reinterpret_cast<int>(a);
     *(volatile int*)0x1000D020 = count;
     *(volatile int*)0x1000D000 = 0x100;
     if (flags & 0x10000) {
@@ -155,7 +155,7 @@ INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_encodelfe);
 // Encodes a frame of the LFE channel: 8 decimated samples
 // as 8-bit codes plus their scale-factor index. The peak magnitude picks the scale index, through the small table below
 // 4, otherwise from a log2 estimate taken from the float bits corrected against the scale-factor table.
-void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
+void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8)
 {
     float buf[8];
     float max;
@@ -167,7 +167,7 @@ void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
 
     max = 0.0f;
     min = 0.0f;
-    DTSENC_decimatelfe((short*)lfeInput, buf, snddtsbitpos->Unknown6C, snddtslfefilter);
+    DTSENC_decimatelfe(reinterpret_cast<short*>(lfeInput), buf, snddtsbitpos->Unknown6C, snddtslfefilter);
     for (i = 0; i < 8; i++) {
         if (max < buf[i]) {
             max = buf[i];
@@ -206,7 +206,8 @@ void DTSENC_filterblock(char* source, char* output, char* line)
     int i;
 
     if (snddtsstate->UnknownA3C) {
-        useDma = ((unsigned int)source & 0x70000000) != 0x70000000 && ((unsigned int)line & 0x70000000) != 0x70000000;
+        useDma = (reinterpret_cast<unsigned int>(source) & 0x70000000) != 0x70000000 &&
+                 (reinterpret_cast<unsigned int>(line) & 0x70000000) != 0x70000000;
     } else {
         useDma = 0;
     }
@@ -529,7 +530,7 @@ void DTSENC_quantize51(int ch)
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales51);
 #ifdef SKIP_ASM
 // Packs every channel's scale factor indices and then the low-frequency channel into the frame.
-void DTSENC_packscales51(int* inputs)
+void DTSENC_packscales51(char** inputs)
 {
     signed char values[8];
     signed char index;
@@ -645,7 +646,7 @@ int DTSENC_init(int mode, int rate, char* buf)
     int i;
     int j;
 
-    buf = (char *)((((int)buf - 1) | 0xF) + 1);
+    buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
     snddtsbitpos = (tDtsState*)buf;
     buf += 0x98;
     if (rate < 0) {
@@ -671,10 +672,10 @@ int DTSENC_init(int mode, int rate, char* buf)
     snddtsbitpos->Unknown00 = mode;
     for (i = 0; i < snddtsbitpos->Unknown01; i++) {
         tChannel* blk;
-        buf = (char *)((((int)buf - 1) | 0xF) + 1);
+        buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
         blk = (tChannel*)buf;
         snddtsbitpos->Unknown84[i] = blk;
-        buf = (char *)((((int)buf + 0x1C - 1) | 0xF) + 1);
+        buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) + 0x1C - 1) | 0xF) + 1);
         blk->Unknown00 = (tDtsHistory*)buf;
         buf += snddtsbitpos->Unknown04 * 4;
         for (j = 0; j < snddtsbitpos->Unknown04; j++) {
@@ -719,16 +720,16 @@ int DTSENC_init(int mode, int rate, char* buf)
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_encodeframe);
 #ifdef SKIP_ASM
 // Encodes one frame from the channels' input into an output buffer; returns -3 for a misaligned input or output.
-int DTSENC_encodeframe(int* data, int output, char* buf)
+int DTSENC_encodeframe(char** data, int output, char* buf)
 {
     int i;
 
     if (output & 1) {
         return -3;
     }
-    buf = (char *)((((int)buf - 1) | 0xF) + 1);
+    buf = reinterpret_cast<char*>(((reinterpret_cast<int>(buf) - 1) | 0xF) + 1);
     snddtsstate = (tDtsWork*)buf;
-    snddtsstate->UnknownA3C = ((int)buf & 0x70000000) == 0x70000000;
+    snddtsstate->UnknownA3C = (reinterpret_cast<int>(buf) & 0x70000000) == 0x70000000;
     if (snddtsstate->UnknownA3C) {
         buf += 0xA40;
         snddtsstate->UnknownA24 = buf;
@@ -765,16 +766,17 @@ int DTSENC_encodeframe(int* data, int output, char* buf)
         snddtsstate->UnknownA34 = (char*)snddtscos32;
         snddtsstate->UnknownA38 = (char*)snddtsbandlevels;
     }
-    if (snddtsbitpos->Unknown08 != (unsigned char*)output) {
-        snddtsbitpos->Unknown08 = (unsigned char*)output;
+    if (snddtsbitpos->Unknown08 != reinterpret_cast<unsigned char*>(output)) {
+        snddtsbitpos->Unknown08 = reinterpret_cast<unsigned char*>(output);
         snddtsbitpos->Unknown06 = 0;
         DTSENC_writeheader();
     }
     for (i = 0; i < snddtsbitpos->Unknown01; i++) {
-        if (data[i] & 0xF) {
+        if (reinterpret_cast<int>(data[i]) & 0xF) {
             return -3;
         }
-        DTSENC_filterblock((char*)data[i], (char*)snddtsstate, (char*)snddtsbitpos->Unknown84[i]->Unknown00);
+        DTSENC_filterblock(data[i], reinterpret_cast<char*>(snddtsstate),
+                           reinterpret_cast<char*>(snddtsbitpos->Unknown84[i]->Unknown00));
         if (snddtsbitpos->Unknown00 == 1) {
             DTSENC_quantize40(i);
         } else {

@@ -232,7 +232,8 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
             tagPtr += qwc * 2;
             break;
         case 3: // REF
-            *tagPtr = ((unsigned long)(unsigned int)((char*)chain + addr) << 32) | (*tagPtr & 0xFFFFFFFF);
+            *tagPtr = (static_cast<unsigned long>(reinterpret_cast<unsigned int>((char*)chain + addr)) << 32) |
+                      (*tagPtr & 0xFFFFFFFF);
             tagPtr += 2;
             break;
         case 6: // RET
@@ -385,7 +386,8 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
                 hdr[0] = count | 0x10000000;
                 hdr[1] = 0;
                 count = 0;
-                *(unsigned long*)dst = ((unsigned long)(int)(buf + addr) << 32) | *(unsigned int*)src;
+                *(unsigned long*)dst = (static_cast<unsigned long>(reinterpret_cast<int>(buf + addr)) << 32) |
+                                        *(unsigned int*)src;
                 src += 0x10;
                 dst += 8;
                 *(unsigned long*)dst = 0;

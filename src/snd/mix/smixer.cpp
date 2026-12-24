@@ -74,14 +74,14 @@ void MIX_create(MIXCONFIG* pmc)
     for (i = 0; i < 2; i++) {
         sndmix.punalignedtempbuf[i] = SNDMEMI_allocz(0x107E);
         sndmix.ptempbuf[i] = (short*)sndmix.punalignedtempbuf[i] + 2;
-        while ((unsigned int)sndmix.ptempbuf[i] & 0x3F) {
+        while (reinterpret_cast<unsigned int>(sndmix.ptempbuf[i]) & 0x3F) {
             sndmix.ptempbuf[i]++;
         }
     }
     for (i = 0; i < sndmix.mc.Unknown5; i++) {
         sndmix.punalignedmixbuf[i] = SNDMEMI_allocz(0x840);
         sndmix.pmixbuf[i] = (int*)sndmix.punalignedmixbuf[i];
-        while ((unsigned int)sndmix.pmixbuf[i] & 0x3F) {
+        while (reinterpret_cast<unsigned int>(sndmix.pmixbuf[i]) & 0x3F) {
             sndmix.pmixbuf[i]++;
         }
     }
