@@ -26,7 +26,20 @@ enum tRiderId {
 };
 // Descriptive names: what a rider is to another one. Each has one friend and one rival.
 enum tRelation { RELATION_NEUTRAL, RELATION_FRIEND, RELATION_RIVAL };
-enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
+enum tEntryValue {
+    ENTRY_VALUE_NONE = -1,
+    // CheatCharacter: the one hidden character, and no such character.
+    CHEAT_CHARACTER_HIDDEN = 0,
+    CHEAT_CHARACTER_NONE = 2,
+    // The files that the hidden character and the Mallora cheat use, after those of the twelve riders.
+    HEAD_FILE_HIDDEN = 12,
+    BODY_FILE_HIDDEN = 12,
+    SUIT_FILE_HIDDEN = 84,
+    SUIT_FILE_MALLORA = 85,
+    BOARD_FILE_MALLORA = 144,
+    BOARD_FILE_HIDDEN = 145,
+    ENTRY_VALUE_LAST = 0x91
+};
 // Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how it is shown. Enums, for the match.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };

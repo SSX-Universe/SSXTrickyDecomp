@@ -31,7 +31,7 @@
 
 
 #ifdef SKIP_ASM
-// Descriptive name: the table that LOCALE_getstr takes a text from.
+// Descriptive name: the table that LOCALE_getstr takes a text from. For ids that a call gives; appText doesn't match there.
 inline const void* getTexts()
 {
     return cAppMan::TheAppMan->TextTable;
@@ -56,6 +56,61 @@ inline tRiderResult* getRecord(int pad)
     return gGameData.getResults()->getRecord(gGameData.findEntry(pad));
 }
 
+// Descriptive name: writes the subheading that names the kind of event. A macro, as an inline function doesn't match.
+#define SET_MODE_TEXT(out, mode)                             \
+    switch (mode) {                                          \
+    case kGameModeLesson:                                    \
+        copyText((out), appText(kLOAD_tricksubheading));     \
+        break;                                               \
+    case kGameModePracticeRace:                              \
+    case kGameModeCircuitRace:                               \
+        copyText((out), appText(kLOAD_racesubheading));      \
+        break;                                               \
+    case kGameModePracticeTimedRace:                         \
+        copyText((out), appText(kLOAD_timedracesubheading)); \
+        break;                                               \
+    case kGameModePracticeShowoff:                           \
+    case kGameModeCircuitShowoff:                            \
+        copyText((out), appText(kLOAD_showoffsubheading));   \
+        break;                                               \
+    default:                                                 \
+        copyText((out), appText(kLOAD_freeridesubheading));  \
+        break;                                               \
+    }
+
+// Descriptive name: writes a player's results after a race into the texts from kText_Rider on. First is 0, or
+// kNumPlayerTexts for the second player.
+#define SET_RESULT_TEXTS(player, rider, record, first)                                                                \
+    {                                                                                                                 \
+        widenText(Texts[(first) + kText_Rider], getRiderName(rider));                                                 \
+        copyText(Texts[(first) + kText_Rank], gGameData.getRankText(gGameData.getSlotId(player)));                    \
+        int chapters = countChapters(player);                                                                         \
+        if (chapters == kNumTrickBookPages) {                                                                         \
+            formatText(Texts[(first) + kText_Chapter], appText(kTrickBookChapterCompleted));                          \
+        } else {                                                                                                      \
+            usprintf(Texts[(first) + kText_Chapter], "%d", chapters + 1);                                             \
+        }                                                                                                             \
+        usprintf(Texts[(first) + kText_Knockdowns], "%d", (record)->NumFrags);                                        \
+        usprintf(Texts[(first) + kText_Wipeouts], "%d", (record)->NumWipeouts);                                       \
+        usprintf(Texts[(first) + kText_Tricks], "%d", (record)->NumTricksLanded);                                     \
+        usprintf(Texts[(first) + kText_UberTricks], "%d", (record)->NumUberTricks);                                   \
+        formatLoadTime(EA::Math::floatToInt((record)->BiggestAirTime * 100.0f), Texts[(first) + kText_LongestAir]);   \
+        formatLoadTime(EA::Math::floatToInt((record)->BiggestGrabTime * 100.0f), Texts[(first) + kText_LongestGrab]); \
+        formatLoadTime(EA::Math::floatToInt((record)->BiggestRailTime * 100.0f), Texts[(first) + kText_LongestRail]); \
+    }
+
+// Descriptive names: where the rows of labels and values stand, and how large they are.
+static const float kLabelRight = 460.0f;
+static const float kValueLeft = 475.0f;
+static const float kRowTextScale = 1.16f;
+static const float kRowHeight = 26.0f;
+
+// Descriptive names: a row's label, and its value, which is written out letter by letter in its step of Timeline.
+#define DRAW_LABEL(y, name) MenuFont.righttext(kLabelRight, y, Texts[kText_##name##Label], kRowTextScale)
+#define DRAW_VALUE(line, y, name, step)                                                                                \
+    (line).drawTypedWithCursor(TEXT_LEFT, kRowTextScale, kValueLeft, y, Texts[kText_##name],                           \
+                               Timeline.getCount(kTiming_##name), 0, Timeline.Step == (step))
+
 // Descriptive name: the roster's mode.
 inline int getMode(const tRaceRoster* roster)
 {
@@ -73,9 +128,9 @@ INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 void formatLoadTime(int time, unsigned short* out)
 {
     if (time == 50000) {
-        formatText(out, LOCALE_getstr(getTexts(), kOvDidNotFinish));
+        formatText(out, appText(kOvDidNotFinish));
     } else if (time < 0) {
-        formatText(out, LOCALE_getstr(getTexts(), kOvNotApplicable));
+        formatText(out, appText(kOvNotApplicable));
     } else if (time > 359999) {
         widenText(out, "59:59.99");
     } else {
@@ -91,7 +146,7 @@ void formatLoadTime(int time, unsigned short* out)
 INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
-    : Font0(MEMF_FROMTOP), Font1(MEMF_FROMTOP), PictureHandle(0), LoadingPicture(0), PictureBuffer(0), PictureList(0),
+    : MenuFont(MEMF_FROMTOP), TitleFont(MEMF_FROMTOP), PictureHandle(0), LoadingPicture(0), PictureBuffer(0), PictureList(0),
       NumPictures(0),
       ArePicturesLoaded(1)
 {
@@ -113,8 +168,8 @@ INCLUDE_ASM("main/loadmodules", _$_17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
-    Font0.purge();
-    Font1.purge();
+    MenuFont.purge();
+    TitleFont.purge();
     cAppMan::TheAppMan->GraphicsMan->PurgeTextures();
 }
 #endif
@@ -151,7 +206,7 @@ int cFlakeSpinnerLoad::continueLoad()
             return 0;
         }
         void* data;
-        cFont& font = Font1;
+        cFont& font = TitleFont;
         ASYNCFILE_release(LoadHandle, &data, 0);
         font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
         font.ScaleX = 1.25f;
@@ -166,7 +221,7 @@ int cFlakeSpinnerLoad::continueLoad()
             return 0;
         }
         void* data;
-        cFont& font = Font0;
+        cFont& font = MenuFont;
         ASYNCFILE_release(LoadHandle, &data, 0);
         font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
         font.ScaleX = 1.25f;
@@ -338,7 +393,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
         } else {
             gShapeRenderer.setColour(1.0f, 243.0f / 255.0f, 216.0f / 255.0f, 142.0f / 255.0f);
         }
-        drawPictureScaled(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
+        drawPictureScaled(&slots[kSlot_ProgressIcons + i], x, heights[i], 0, 1.0f, scales[i]);
     }
 }
 #endif
@@ -350,7 +405,7 @@ void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, flo
                                       float size, int context)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    cFont& font = Font1;
+    cFont& font = TitleFont;
     gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
     gShapeRenderer.Colour.A *= shade;
     graphics->SetDrawLayer(context);
@@ -387,9 +442,9 @@ void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
     white.B = 1.0f;
     gShapeRenderer.setColour(white);
     graphics->SetDrawLayer(5);
-    float height = slots[3].ScaleY;
-    drawPictureTiled(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
-    drawPictureTiled(&slots[3], -57.0f, -76.0f, 700.0f, height + height, PICTURE_UPSIDE_DOWN, 6.0f, 1.0f);
+    float height = slots[kSlot_Border].ScaleY;
+    drawPictureTiled(&slots[kSlot_Border], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
+    drawPictureTiled(&slots[kSlot_Border], -57.0f, -76.0f, 700.0f, height + height, PICTURE_UPSIDE_DOWN, 6.0f, 1.0f);
 }
 #endif
 
@@ -414,7 +469,7 @@ void cFlakeSpinnerLoad::render()
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         if (LoadStage == kFlakeLoad_Finish) {
-            Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), kOVLoading));
+            MenuFont.textShadowed(1.0f, 28.0f, 430.0f, appText(kOVLoading));
         }
         if (FadeAlpha > 0.0f) {
             graphics->SetDrawLayer(19);
@@ -450,8 +505,8 @@ INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP12tSpinnerSlot
 void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    float width = slots[24].ScaleX;
-    float height = slots[24].ScaleY;
+    float width = slots[kSlot_BackdropStep].ScaleX;
+    float height = slots[kSlot_BackdropStep].ScaleY;
     float right = 640.0f - width;
     graphics->SetTexture(-1, 0);
     graphics->SetDrawLayer(4);
@@ -465,13 +520,13 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x, y, 640.0f, 80.0f - height);
         gShapeRenderer.drawRect(x, y + 80.0f - height, 120.0f, height);
-        drawPictureScaled(&slots[24], x + 120.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropStep], x + 120.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
-        drawPictureScaled(&slots[24], x + 520.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropStep], x + 520.0f, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
-        drawPictureScaled(&slots[23], x + right, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropLast], x + right, y + 80.0f - height, PICTURE_UPSIDE_DOWN, 1.0f, 1.0f);
         x += 8.0f;
         y += 8.0f;
         gShapeRenderer.setColour(0.4f, 0.0f, 0.0f, 0.0f);
@@ -482,13 +537,13 @@ void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
     for (int i = 0; i < 2; i++) {
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x, y + 400.0f, 120.0f, height);
-        drawPictureScaled(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropStep], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
-        drawPictureScaled(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropStep], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
-        drawPictureScaled(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
+        drawPictureScaled(&slots[kSlot_BackdropLast], x + right, y + 400.0f, 0, 1.0f, 1.0f);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.drawRect(x, y + 400.0f + height, 640.0f, 80.0f - height);
         x += 8.0f;
@@ -592,7 +647,7 @@ c1PTrackLoad::c1PTrackLoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -779,10 +834,10 @@ void c1PTrackLoad::startLoad()
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
-    SET_SLOT(0, 0, 1.0f, 227.0f, 1.0f, 355.0f, 178.0f, 114.0f);
-    SET_SLOT(1, 0, 387.0f, 511.0f, 133.0f, 449.0f, 159.0f, 63.0f);
-    SET_SLOT(2, 0, 11.0f, 71.0f, 441.0f, 505.0f, 33.0f, 31.0f);
-    SET_SLOT(3, 0, 299.0f, 511.0f, 1.0f, 129.0f, 65.0f, 107.0f);
+    SET_SLOT(kSlot_Circuit, 0, 1.0f, 227.0f, 1.0f, 355.0f, 178.0f, 114.0f);
+    SET_SLOT(kSlot_Map, 0, 387.0f, 511.0f, 133.0f, 449.0f, 159.0f, 63.0f);
+    SET_SLOT(kSlot_MapMarker, 0, 11.0f, 71.0f, 441.0f, 505.0f, 33.0f, 31.0f);
+    SET_SLOT(kSlot_Border, 0, 299.0f, 511.0f, 1.0f, 129.0f, 65.0f, 107.0f);
     SET_SLOT(4, 0, 309.0f, 347.0f, 245.0f, 281.0f, 19.0f, 20.0f);
     SET_SLOT(5, 0, 307.0f, 355.0f, 155.0f, 199.0f, 23.0f, 25.0f);
     SET_SLOT(6, 1, 323.0f, 375.0f, 13.0f, 89.0f, 39.0f, 27.0f);
@@ -795,15 +850,15 @@ static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
     SET_SLOT(13, 1, 391.0f, 489.0f, 213.0f, 291.0f, 40.0f, 50.0f);
     SET_SLOT(14, 1, 407.0f, 503.0f, 305.0f, 397.0f, 47.0f, 49.0f);
     SET_SLOT(15, 1, 411.0f, 497.0f, 419.0f, 485.0f, 34.0f, 44.0f);
-    SET_SLOT(16, 1, 5.0f, 311.0f, 3.0f, 513.0f, 256.0f, 154.0f);
+    SET_SLOT(kSlot_FrontEnd, 1, 5.0f, 311.0f, 3.0f, 513.0f, 256.0f, 154.0f);
     SET_SLOT(17, 0, 305.0f, 325.0f, 479.0f, 495.0f, 9.0f, 11.0f);
     SET_SLOT(18, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
     SET_SLOT(19, 0, 305.0f, 325.0f, 499.0f, 511.0f, 7.0f, 11.0f);
-    SET_SLOT(20, 2, 1.0f, 371.0f, 1.0f, 511.0f, 256.0f, 186.0f);
+    SET_SLOT(kSlot_Tutorial, 2, 1.0f, 371.0f, 1.0f, 511.0f, 256.0f, 186.0f);
     SET_SLOT(21, 0, 273.0f, 367.0f, 295.0f, 369.0f, 38.0f, 48.0f);
     SET_SLOT(22, 0, 285.0f, 359.0f, 371.0f, 465.0f, 48.0f, 38.0f);
-    SET_SLOT(23, 0, 229.0f, 275.0f, 451.0f, 497.0f, 24.0f, 24.0f);
-    SET_SLOT(24, 0, 229.0f, 275.0f, 397.0f, 443.0f, 24.0f, 24.0f);
+    SET_SLOT(kSlot_BackdropLast, 0, 229.0f, 275.0f, 451.0f, 497.0f, 24.0f, 24.0f);
+    SET_SLOT(kSlot_BackdropStep, 0, 229.0f, 275.0f, 397.0f, 443.0f, 24.0f, 24.0f);
     SET_SLOT(25, 0, 305.0f, 325.0f, 495.0f, 479.0f, 9.0f, 11.0f);
     SET_SLOT(26, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
     SET_SLOT(27, 0, 305.0f, 325.0f, 511.0f, 499.0f, 7.0f, 11.0f);
@@ -834,92 +889,74 @@ void c1PTrackLoad::setupTexts()
     switch (mode) {
     case kGameModePracticeFreeride:
     case kGameModeLesson:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_practice));
+        copyText(Texts[kText_Title], appText(kLOAD_practice));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_singleevent));
+        copyText(Texts[kText_Title], appText(kLOAD_singleevent));
         break;
     case kGameModeDemo:
     case kGameModeTest:
         return;
     default:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_worldcircuit));
+        copyText(Texts[kText_Title], appText(kLOAD_worldcircuit));
         break;
     }
-    switch (mode) {
-    case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
-        break;
-    case kGameModePracticeRace:
-    case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
-        break;
-    case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
-        break;
-    case kGameModePracticeShowoff:
-    case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
-        break;
-    default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
-        break;
-    }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(getLoadTrack())));
+    SET_MODE_TEXT(Texts[kText_Mode], mode);
+    copyText(Texts[kText_Track], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(getLoadTrack())));
     int rider = gGameData.getRiderId(gGameData.getSlotId(0));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_difficulty));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_location));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_verticaldrop));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_length));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_rider));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_ranking));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_currentmedal));
-    copyText(Texts[11], gGameData.getDifficultyText(getLoadTrack()));
-    copyText(Texts[12], gGameData.getLocationText(getLoadTrack()));
-    copyText(Texts[13], gGameData.getVerticalDropText(getLoadTrack()));
-    copyText(Texts[14], gGameData.getLengthText(getLoadTrack()));
-    widenText(Texts[15], getRiderName(rider));
-    copyText(Texts[16], gGameData.getRankText(gGameData.getSlotId(0)));
+    copyText(Texts[kText_DifficultyLabel], appText(kLOAD_difficulty));
+    copyText(Texts[kText_LocationLabel], appText(kLOAD_location));
+    copyText(Texts[kText_VerticalDropLabel], appText(kLOAD_verticaldrop));
+    copyText(Texts[kText_LengthLabel], appText(kLOAD_length));
+    copyText(Texts[kText_RiderLabel], appText(kLOAD_rider));
+    copyText(Texts[kText_RankLabel], appText(kLOAD_ranking));
+    copyText(Texts[kText_ChapterLabel], appText(kLOAD_trickchapter));
+    copyText(Texts[kText_MedalLabel], appText(kLOAD_currentmedal));
+    copyText(Texts[kText_Difficulty], gGameData.getDifficultyText(getLoadTrack()));
+    copyText(Texts[kText_Location], gGameData.getLocationText(getLoadTrack()));
+    copyText(Texts[kText_VerticalDrop], gGameData.getVerticalDropText(getLoadTrack()));
+    copyText(Texts[kText_Length], gGameData.getLengthText(getLoadTrack()));
+    widenText(Texts[kText_Rider], getRiderName(rider));
+    copyText(Texts[kText_Rank], gGameData.getRankText(gGameData.getSlotId(0)));
     int chapters = countChapters(0);
-    if (chapters == 6) {
-        formatText(Texts[17], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
+    if (chapters == kNumTrickBookPages) {
+        formatText(Texts[kText_Chapter], appText(kTrickBookChapterCompleted));
     } else {
-        usprintf(Texts[17], "%d", chapters + 1);
+        usprintf(Texts[kText_Chapter], "%d", chapters + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
     case kMedalGold:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
+        copyText(Texts[kText_Medal], appText(kMEDAL_gold_camelcaps));
         break;
     case kMedalSilver:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
+        copyText(Texts[kText_Medal], appText(kMEDAL_silver_camelcaps));
         break;
     case kMedalBronze:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
+        copyText(Texts[kText_Medal], appText(kMEDAL_bronze_camelcaps));
         break;
     default:
-        copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_none_camelcaps));
+        copyText(Texts[kText_Medal], appText(kMEDAL_none_camelcaps));
         break;
     }
-    Timeline.addRecord(1, 1, 2, TIMELINE_UP, 0, textLength(Texts[0]));
-    Timeline.addRecord(2, 1, 70, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(kTiming_Title, 1, 2, TIMELINE_UP, 0, textLength(Texts[kText_Title]));
+    Timeline.addRecord(kTiming_CircuitPicture, 1, 70, TIMELINE_LINE, 0, 1000);
     Timeline.addRecord(19, 1, 1, TIMELINE_UP, 0, 130);
-    Timeline.addRecord(4, 1, 70, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(17, 1, 2, TIMELINE_UP, 0, textLength(Texts[18]) + 60);
-    Timeline.addRecord(5, 2, 2, TIMELINE_UP, 0, textLength(Texts[2]));
-    Timeline.addRecord(6, 2, 60, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(7, 3, 50, TIMELINE_WAVE, 400, 1000);
-    Timeline.addRecord(8, 3, 70, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(9, 3, 2, TIMELINE_UP, 0, textLength(Texts[11]) + 20);
-    Timeline.addRecord(10, 4, 2, TIMELINE_UP, 0, textLength(Texts[12]) + 20);
-    Timeline.addRecord(11, 5, 2, TIMELINE_UP, 0, textLength(Texts[13]) + 20);
-    Timeline.addRecord(12, 6, 2, TIMELINE_UP, 0, textLength(Texts[14]) + 20);
-    Timeline.addRecord(13, 7, 50, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(14, 7, 2, TIMELINE_UP, 0, textLength(Texts[15]) + 20);
-    Timeline.addRecord(15, 8, 2, TIMELINE_UP, 0, textLength(Texts[16]) + 20);
-    Timeline.addRecord(16, 9, 2, TIMELINE_UP, 0, textLength(Texts[17]) + 20);
+    Timeline.addRecord(kTiming_ModePanel, 1, 70, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(kTiming_Medal, 1, 2, TIMELINE_UP, 0, textLength(Texts[kText_Medal]) + 60);
+    Timeline.addRecord(kTiming_Track, 2, 2, TIMELINE_UP, 0, textLength(Texts[kText_Track]));
+    Timeline.addRecord(kTiming_Map, 2, 60, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(kTiming_MapMarker, 3, 50, TIMELINE_WAVE, 400, 1000);
+    Timeline.addRecord(kTiming_TrackPanel, 3, 70, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(kTiming_Difficulty, 3, 2, TIMELINE_UP, 0, textLength(Texts[kText_Difficulty]) + 20);
+    Timeline.addRecord(kTiming_Location, 4, 2, TIMELINE_UP, 0, textLength(Texts[kText_Location]) + 20);
+    Timeline.addRecord(kTiming_VerticalDrop, 5, 2, TIMELINE_UP, 0, textLength(Texts[kText_VerticalDrop]) + 20);
+    Timeline.addRecord(kTiming_Length, 6, 2, TIMELINE_UP, 0, textLength(Texts[kText_Length]) + 20);
+    Timeline.addRecord(kTiming_RiderPanel, 7, 50, TIMELINE_LINE, 0, 1000);
+    Timeline.addRecord(kTiming_Rider, 7, 2, TIMELINE_UP, 0, textLength(Texts[kText_Rider]) + 20);
+    Timeline.addRecord(kTiming_Rank, 8, 2, TIMELINE_UP, 0, textLength(Texts[kText_Rank]) + 20);
+    Timeline.addRecord(kTiming_Chapter, 9, 2, TIMELINE_UP, 0, textLength(Texts[kText_Chapter]) + 20);
 }
 #endif
 
@@ -964,7 +1001,7 @@ void c1PTrackLoad::renderPictures()
     if (gGameData.HasNextEvent == 1) {
         mode = gGameData.NextMode;
     }
-    float scale = 80.0f / Slots[1].ScaleY;
+    float scale = 80.0f / Slots[kSlot_Map].ScaleY;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (HasTextures) {
         drawBackdrop(Slots);
@@ -974,35 +1011,36 @@ void c1PTrackLoad::renderPictures()
             if (picture->IsLoaded == 1) {
                 switch (i) {
                 case 0:
-                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Timeline.getValue(4), 208.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 100.0f, Texts[kText_Mode],
+                              Timeline.getValue(kTiming_ModePanel), 208.0f, 7);
                     break;
                 case 1:
-                    drawPanel(Slots, picture->Texture, 23.0f, 199.0f, 0, Timeline.getValue(8), 162.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 199.0f, 0, Timeline.getValue(kTiming_TrackPanel), 162.0f, 7);
                     break;
                 case 2:
-                    drawPanel(Slots, picture->Texture, 23.0f, 300.0f, 0, Timeline.getValue(13), 192.0f, 7);
+                    drawPanel(Slots, picture->Texture, 23.0f, 300.0f, 0, Timeline.getValue(kTiming_RiderPanel), 192.0f, 7);
                     break;
                 }
             }
         }
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(1.0f, 0.45f, 0.45f, 0.45f);
-        gShapeRenderer.Colour.A *= Timeline.getValue(6);
-        drawPictureScaled(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
-        float width = Slots[1].ScaleX * 1.8f;
-        float height = Slots[1].ScaleY * scale;
+        gShapeRenderer.Colour.A *= Timeline.getValue(kTiming_Map);
+        drawPictureScaled(&Slots[kSlot_Map], 320.0f, 0.0f, 0, 1.8f, scale);
+        float width = Slots[kSlot_Map].ScaleX * 1.8f;
+        float height = Slots[kSlot_Map].ScaleY * scale;
         graphics->SetDrawLayer(9);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        float size = Timeline.getValue(7);
+        float size = Timeline.getValue(kTiming_MapMarker);
         if (getLoadTrack() != kVenueUntracked) {
-            drawPictureScaled(&Slots[2], width * gGameData.getMapX(getLoadTrack()) + 320.0f,
+            drawPictureScaled(&Slots[kSlot_MapMarker], width * gGameData.getMapX(getLoadTrack()) + 320.0f,
                           height * gGameData.getMapY(getLoadTrack()) + 0.0f, PICTURE_CENTRED, size, size);
         }
         graphics->SetDrawLayer(8);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        gShapeRenderer.Colour.A *= Timeline.getValue(2);
+        gShapeRenderer.Colour.A *= Timeline.getValue(kTiming_CircuitPicture);
         if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-            drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+            drawPictureScaled(&Slots[kSlot_Circuit], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         }
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
@@ -1020,54 +1058,53 @@ void c1PTrackLoad::renderTexts()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(10);
     cTextPrinter title;
     cCursorTextPrinter line;
-    title.setFont(&Font1);
+    title.setFont(&TitleFont);
     title.setSound(1);
-    line.setFont(&Font0);
+    line.setFont(&MenuFont);
     line.setSound(1);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), kLOAD_world));
-        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
+        TitleFont.textShadowed(1.1f, 15.0f, 25.0f, appText(kLOAD_world));
+        TitleFont.textShadowed(1.1f, 46.0f, 54.0f, appText(kLOAD_circuit));
     } else {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
+        title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[kText_Title], Timeline.getCount(kTiming_Title), 0, 1);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
-    title.drawTyped(TEXT_LEFT, 0.8f, 395.0f, 30.0f, Texts[2], Timeline.getCount(5), 0, 1);
+    title.drawTyped(TEXT_LEFT, 0.8f, 395.0f, 30.0f, Texts[kText_Track], Timeline.getCount(kTiming_Track), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 186.0f;
-    Font0.righttext(460.0f, y, Texts[3], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[4], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[5], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[6], 1.16f);
+    DRAW_LABEL(y, Difficulty);
+    y += kRowHeight;
+    DRAW_LABEL(y, Location);
+    y += kRowHeight;
+    DRAW_LABEL(y, VerticalDrop);
+    y += kRowHeight;
+    DRAW_LABEL(y, Length);
     y += 39.0f;
-    Font0.righttext(460.0f, y, Texts[7], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[8], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[9], 1.16f);
+    DRAW_LABEL(y, Rider);
+    y += kRowHeight;
+    DRAW_LABEL(y, Rank);
+    y += kRowHeight;
+    DRAW_LABEL(y, Chapter);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-        Font0.righttext(460.0f, 131.0f, Texts[10], 1.16f);
-        line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, 131.0f, Texts[18], Timeline.getCount(17), 0,
-                                 Timeline.Step == 1);
+        DRAW_LABEL(131.0f, Medal);
+        DRAW_VALUE(line, 131.0f, Medal, 1);
     }
     y = 186.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[11], Timeline.getCount(9), 0, Timeline.Step == 3);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[12], Timeline.getCount(10), 0, Timeline.Step == 4);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(11), 0, Timeline.Step == 5);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(12), 0, Timeline.Step == 6);
+    DRAW_VALUE(line, y, Difficulty, 3);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Location, 4);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, VerticalDrop, 5);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Length, 6);
     y += 39.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(14), 0, Timeline.Step == 7);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(15), 0, Timeline.Step == 8);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(16), 0, Timeline.Step == 9);
+    DRAW_VALUE(line, y, Rider, 7);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Rank, 8);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Chapter, 9);
 }
 #endif
 
@@ -1077,7 +1114,7 @@ c2PTrackLoad::c2PTrackLoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -1156,62 +1193,44 @@ void c2PTrackLoad::setupTexts()
     switch (mode) {
     case kGameModePracticeFreeride:
     case kGameModeLesson:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_practice));
+        copyText(Texts[kText_Title], appText(kLOAD_practice));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_singleevent));
+        copyText(Texts[kText_Title], appText(kLOAD_singleevent));
         break;
     case kGameModeDemo:
     case kGameModeTest:
         return;
     default:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_worldcircuit));
+        copyText(Texts[kText_Title], appText(kLOAD_worldcircuit));
         break;
     }
-    switch (mode) {
-    case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
-        break;
-    case kGameModePracticeRace:
-    case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
-        break;
-    case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
-        break;
-    case kGameModePracticeShowoff:
-    case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
-        break;
-    default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
-        break;
-    }
+    SET_MODE_TEXT(Texts[kText_Mode], mode);
     int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
     int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
-    widenText(Texts[8], getRiderName(rider0));
-    widenText(Texts[9], getRiderName(rider1));
-    copyText(Texts[2], LOCALE_getstr(getTexts(), kLOAD_ranking));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[0]));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[1]));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[2]));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[3]));
-    copyText(Texts[10], gGameData.getRankText(gGameData.getSlotId(0)));
-    copyText(Texts[11], gGameData.getRankText(gGameData.getSlotId(1)));
+    widenText(Texts[kText_Rider0], getRiderName(rider0));
+    widenText(Texts[kText_Rider1], getRiderName(rider1));
+    copyText(Texts[kText_RankLabel], appText(kLOAD_ranking));
+    copyText(Texts[kText_ChapterLabel], appText(kLOAD_trickchapter));
+    copyText(Texts[kText_EdgingLabel], appText(gTwoPlayerLoadTexts[0]));
+    copyText(Texts[kText_SpeedLabel], appText(gTwoPlayerLoadTexts[1]));
+    copyText(Texts[kText_StabilityLabel], appText(gTwoPlayerLoadTexts[2]));
+    copyText(Texts[kText_TricksLabel], appText(gTwoPlayerLoadTexts[3]));
+    copyText(Texts[kText_Rank0], gGameData.getRankText(gGameData.getSlotId(0)));
+    copyText(Texts[kText_Rank1], gGameData.getRankText(gGameData.getSlotId(1)));
     int chapters0 = countChapters(0);
     int chapters1 = countChapters(1);
-    if (chapters0 == 6) {
-        formatText(Texts[12], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
+    if (chapters0 == kNumTrickBookPages) {
+        formatText(Texts[kText_Chapter0], appText(kTrickBookChapterCompleted));
     } else {
-        usprintf(Texts[12], "%d", chapters0 + 1);
+        usprintf(Texts[kText_Chapter0], "%d", chapters0 + 1);
     }
-    if (chapters1 == 6) {
-        formatText(Texts[13], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
+    if (chapters1 == kNumTrickBookPages) {
+        formatText(Texts[kText_Chapter1], appText(kTrickBookChapterCompleted));
     } else {
-        usprintf(Texts[13], "%d", chapters1 + 1);
+        usprintf(Texts[kText_Chapter1], "%d", chapters1 + 1);
     }
 }
 #endif
@@ -1337,24 +1356,24 @@ void c2PTrackLoad::renderTexts()
         break;
     default:
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
-        Font1.textExtent(Texts[0], 0, 1.2f);
+        TitleFont.text(30.0f, 30.0f, Texts[kText_Title], 1.2f);
+        TitleFont.textExtent(Texts[kText_Title], 0, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         drawFadingLine(320.0f, 197.0f, 600.0f, 2.0f);
-        Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
+        TitleFont.centertext(320.0f, 205.0f, Texts[kText_RankLabel], 0.7f);
         drawFadingLine(320.0f, 227.0f, 600.0f, 2.0f);
-        Font1.centertext(320.0f, 235.0f, Texts[3], 0.7f);
-        Font1.centertext(320.0f, 255.0f, Texts[4], 0.7f);
-        Font1.centertext(320.0f, 275.0f, Texts[5], 0.7f);
-        Font1.centertext(320.0f, 295.0f, Texts[6], 0.7f);
+        TitleFont.centertext(320.0f, 235.0f, Texts[kText_EdgingLabel], 0.7f);
+        TitleFont.centertext(320.0f, 255.0f, Texts[kText_SpeedLabel], 0.7f);
+        TitleFont.centertext(320.0f, 275.0f, Texts[kText_StabilityLabel], 0.7f);
+        TitleFont.centertext(320.0f, 295.0f, Texts[kText_TricksLabel], 0.7f);
         drawFadingLine(320.0f, 317.0f, 600.0f, 2.0f);
-        Font1.centertext(320.0f, 325.0f, Texts[7], 0.7f);
+        TitleFont.centertext(320.0f, 325.0f, Texts[kText_ChapterLabel], 0.7f);
         drawFadingLine(320.0f, 347.0f, 600.0f, 2.0f);
         gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
-        Font0.centertext(140.0f, 205.0f, Texts[10], 1.0f);
-        Font0.centertext(140.0f, 325.0f, Texts[12], 1.0f);
-        Font0.centertext(490.0f, 205.0f, Texts[11], 1.0f);
-        Font0.centertext(490.0f, 325.0f, Texts[13], 1.0f);
+        MenuFont.centertext(140.0f, 205.0f, Texts[kText_Rank0], 1.0f);
+        MenuFont.centertext(140.0f, 325.0f, Texts[kText_Chapter0], 1.0f);
+        MenuFont.centertext(490.0f, 205.0f, Texts[kText_Rank1], 1.0f);
+        MenuFont.centertext(490.0f, 325.0f, Texts[kText_Chapter1], 1.0f);
         break;
     }
 }
@@ -1366,7 +1385,7 @@ c1PFELoad::c1PFELoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -1423,77 +1442,45 @@ void c1PFELoad::setupTexts()
     tRiderResult* record = getRecord(0);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_FreerideSummary));
+        copyText(Texts[kText_Title], appText(kLOAD_FreerideSummary));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_SingleEventSummary));
+        copyText(Texts[kText_Title], appText(kLOAD_SingleEventSummary));
         break;
     case kGameModeCircuitRace:
     case kGameModeCircuitShowoff:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_WorldCircuitSummary));
+        copyText(Texts[kText_Title], appText(kLOAD_WorldCircuitSummary));
         break;
     }
-    switch (gGameData.Roster.Mode) {
-    case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
-        break;
-    case kGameModePracticeRace:
-    case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
-        break;
-    case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_timedracesubheading));
-        break;
-    case kGameModePracticeShowoff:
-    case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
-        break;
-    default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
-        break;
-    }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_rider));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_ranking));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_knockdowns));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_wipeouts));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_tricks));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_ubertricks));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_longestair));
-    copyText(Texts[11], LOCALE_getstr(getTexts(), kLOAD_longestgrab));
-    copyText(Texts[12], LOCALE_getstr(getTexts(), kLOAD_longestrail));
-    widenText(Texts[13], getRiderName(rider));
-    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
-    int chapters0 = countChapters(0);
-    if (chapters0 == 6) {
-        formatText(Texts[15], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
-    } else {
-        usprintf(Texts[15], "%d", chapters0 + 1);
-    }
-    usprintf(Texts[16], "%d", record->NumFrags);
-    usprintf(Texts[17], "%d", record->NumWipeouts);
-    usprintf(Texts[18], "%d", record->NumTricksLanded);
-    usprintf(Texts[19], "%d", record->NumUberTricks);
-    formatLoadTime(EA::Math::floatToInt(record->BiggestAirTime * 100.0f), Texts[20]);
-    formatLoadTime(EA::Math::floatToInt(record->BiggestGrabTime * 100.0f), Texts[21]);
-    formatLoadTime(EA::Math::floatToInt(record->BiggestRailTime * 100.0f), Texts[22]);
-    Timeline.addRecord(1, 1, 1, TIMELINE_UP, 0, textLength(Texts[0]));
-    Timeline.addRecord(2, 2, 1, TIMELINE_UP, 0, textLength(Texts[1]));
-    Timeline.addRecord(3, 3, 1, TIMELINE_UP, 0, textLength(Texts[2]));
+    SET_MODE_TEXT(Texts[kText_Mode], gGameData.Roster.Mode);
+    copyText(Texts[kText_Track], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
+    copyText(Texts[kText_RiderLabel], appText(kLOAD_rider));
+    copyText(Texts[kText_ChapterLabel], appText(kLOAD_trickchapter));
+    copyText(Texts[kText_RankLabel], appText(kLOAD_ranking));
+    copyText(Texts[kText_KnockdownsLabel], appText(kLOAD_knockdowns));
+    copyText(Texts[kText_WipeoutsLabel], appText(kLOAD_wipeouts));
+    copyText(Texts[kText_TricksLabel], appText(kLOAD_tricks));
+    copyText(Texts[kText_UberTricksLabel], appText(kLOAD_ubertricks));
+    copyText(Texts[kText_LongestAirLabel], appText(kLOAD_longestair));
+    copyText(Texts[kText_LongestGrabLabel], appText(kLOAD_longestgrab));
+    copyText(Texts[kText_LongestRailLabel], appText(kLOAD_longestrail));
+    SET_RESULT_TEXTS(0, rider, record, 0);
+    Timeline.addRecord(kTiming_Title, 1, 1, TIMELINE_UP, 0, textLength(Texts[kText_Title]));
+    Timeline.addRecord(kTiming_Mode, 2, 1, TIMELINE_UP, 0, textLength(Texts[kText_Mode]));
+    Timeline.addRecord(kTiming_Track, 3, 1, TIMELINE_UP, 0, textLength(Texts[kText_Track]));
     Timeline.addRecord(4, 4, 70, TIMELINE_LINE, 0, 1000);
-    Timeline.addRecord(5, 4, 1, TIMELINE_UP, 0, textLength(Texts[13]) + 8);
-    Timeline.addRecord(6, 5, 1, TIMELINE_UP, 0, textLength(Texts[15]) + 8);
-    Timeline.addRecord(7, 6, 1, TIMELINE_UP, 0, textLength(Texts[14]) + 8);
-    Timeline.addRecord(8, 7, 1, TIMELINE_UP, 0, textLength(Texts[16]) + 8);
-    Timeline.addRecord(9, 8, 1, TIMELINE_UP, 0, textLength(Texts[17]) + 8);
-    Timeline.addRecord(10, 9, 1, TIMELINE_UP, 0, textLength(Texts[18]) + 8);
-    Timeline.addRecord(11, 10, 1, TIMELINE_UP, 0, textLength(Texts[19]) + 8);
-    Timeline.addRecord(12, 11, 1, TIMELINE_UP, 0, textLength(Texts[20]) + 8);
-    Timeline.addRecord(13, 12, 1, TIMELINE_UP, 0, textLength(Texts[21]) + 8);
-    Timeline.addRecord(14, 13, 1, TIMELINE_UP, 0, textLength(Texts[22]) + 60);
+    Timeline.addRecord(kTiming_Rider, 4, 1, TIMELINE_UP, 0, textLength(Texts[kText_Rider]) + 8);
+    Timeline.addRecord(kTiming_Chapter, 5, 1, TIMELINE_UP, 0, textLength(Texts[kText_Chapter]) + 8);
+    Timeline.addRecord(kTiming_Rank, 6, 1, TIMELINE_UP, 0, textLength(Texts[kText_Rank]) + 8);
+    Timeline.addRecord(kTiming_Knockdowns, 7, 1, TIMELINE_UP, 0, textLength(Texts[kText_Knockdowns]) + 8);
+    Timeline.addRecord(kTiming_Wipeouts, 8, 1, TIMELINE_UP, 0, textLength(Texts[kText_Wipeouts]) + 8);
+    Timeline.addRecord(kTiming_Tricks, 9, 1, TIMELINE_UP, 0, textLength(Texts[kText_Tricks]) + 8);
+    Timeline.addRecord(kTiming_UberTricks, 10, 1, TIMELINE_UP, 0, textLength(Texts[kText_UberTricks]) + 8);
+    Timeline.addRecord(kTiming_LongestAir, 11, 1, TIMELINE_UP, 0, textLength(Texts[kText_LongestAir]) + 8);
+    Timeline.addRecord(kTiming_LongestGrab, 12, 1, TIMELINE_UP, 0, textLength(Texts[kText_LongestGrab]) + 8);
+    Timeline.addRecord(kTiming_LongestRail, 13, 1, TIMELINE_UP, 0, textLength(Texts[kText_LongestRail]) + 60);
 }
 #endif
 
@@ -1524,7 +1511,7 @@ void c1PFELoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[16], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[kSlot_FrontEnd], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -1537,53 +1524,53 @@ void c1PFELoad::renderTexts()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     cTextPrinter title;
     cCursorTextPrinter line;
-    title.setFont(&Font1);
+    title.setFont(&TitleFont);
     title.setSound(1);
-    line.setFont(&Font0);
+    line.setFont(&MenuFont);
     line.setSound(1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[0], Timeline.getCount(1), 0, 1);
+    title.drawTyped(TEXT_LEFT, 1.2f, 30.0f, 30.0f, Texts[kText_Title], Timeline.getCount(kTiming_Title), 0, 1);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 98.0f;
-    Font0.righttext(460.0f, y, Texts[3], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[5], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[4], 1.16f);
+    DRAW_LABEL(y, Rider);
+    y += kRowHeight;
+    DRAW_LABEL(y, Chapter);
+    y += kRowHeight;
+    DRAW_LABEL(y, Rank);
     y += 40.0f;
-    Font0.righttext(460.0f, y, Texts[6], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[7], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[8], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[9], 1.16f);
+    DRAW_LABEL(y, Knockdowns);
+    y += kRowHeight;
+    DRAW_LABEL(y, Wipeouts);
+    y += kRowHeight;
+    DRAW_LABEL(y, Tricks);
+    y += kRowHeight;
+    DRAW_LABEL(y, UberTricks);
     y += 40.0f;
-    Font0.righttext(460.0f, y, Texts[10], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[11], 1.16f);
-    y += 26.0f;
-    Font0.righttext(460.0f, y, Texts[12], 1.16f);
+    DRAW_LABEL(y, LongestAir);
+    y += kRowHeight;
+    DRAW_LABEL(y, LongestGrab);
+    y += kRowHeight;
+    DRAW_LABEL(y, LongestRail);
     y = 98.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[13], Timeline.getCount(5), 0, Timeline.Step == 4);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[15], Timeline.getCount(6), 0, Timeline.Step == 5);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[14], Timeline.getCount(7), 0, Timeline.Step == 6);
+    DRAW_VALUE(line, y, Rider, 4);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Chapter, 5);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Rank, 6);
     y += 40.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[16], Timeline.getCount(8), 0, Timeline.Step == 7);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[17], Timeline.getCount(9), 0, Timeline.Step == 8);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[18], Timeline.getCount(10), 0, Timeline.Step == 9);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[19], Timeline.getCount(11), 0, Timeline.Step == 10);
+    DRAW_VALUE(line, y, Knockdowns, 7);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Wipeouts, 8);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, Tricks, 9);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, UberTricks, 10);
     y += 40.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[20], Timeline.getCount(12), 0, Timeline.Step == 11);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[21], Timeline.getCount(13), 0, Timeline.Step == 12);
-    y += 26.0f;
-    line.drawTypedWithCursor(TEXT_LEFT, 1.16f, 475.0f, y, Texts[22], Timeline.getCount(14), 0, Timeline.Step == 13);
+    DRAW_VALUE(line, y, LongestAir, 11);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, LongestGrab, 12);
+    y += kRowHeight;
+    DRAW_VALUE(line, y, LongestRail, 13);
 }
 #endif
 
@@ -1593,7 +1580,7 @@ c2PFELoad::c2PFELoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -1679,74 +1666,46 @@ void c2PFELoad::setupTexts()
     tRiderResult* record1 = getRecord(1);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_FreerideSummary));
+        copyText(Texts[kText_Title], appText(kLOAD_FreerideSummary));
         break;
     case kGameModePracticeRace:
     case kGameModePracticeShowoff:
     case kGameModePracticeTimedRace:
-        copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_SingleEventSummary));
+        copyText(Texts[kText_Title], appText(kLOAD_SingleEventSummary));
         break;
     }
     switch (gGameData.Roster.Mode) {
     case kGameModeLesson:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_tricksubheading));
+        copyText(Texts[kText_Mode], appText(kLOAD_tricksubheading));
         break;
     case kGameModePracticeRace:
     case kGameModeCircuitRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
+        copyText(Texts[kText_Mode], appText(kLOAD_racesubheading));
         break;
     case kGameModePracticeTimedRace:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_racesubheading));
+        copyText(Texts[kText_Mode], appText(kLOAD_racesubheading));
         break;
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_showoffsubheading));
+        copyText(Texts[kText_Mode], appText(kLOAD_showoffsubheading));
         break;
     default:
-        copyText(Texts[1], LOCALE_getstr(getTexts(), kLOAD_freeridesubheading));
+        copyText(Texts[kText_Mode], appText(kLOAD_freeridesubheading));
         break;
     }
-    copyText(Texts[2], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
-    copyText(Texts[3], LOCALE_getstr(getTexts(), kLOAD_rider));
-    copyText(Texts[4], LOCALE_getstr(getTexts(), kLOAD_ranking));
-    copyText(Texts[5], LOCALE_getstr(getTexts(), kLOAD_trickchapter));
-    copyText(Texts[6], LOCALE_getstr(getTexts(), kLOAD_knockdowns));
-    copyText(Texts[7], LOCALE_getstr(getTexts(), kLOAD_wipeouts));
-    copyText(Texts[8], LOCALE_getstr(getTexts(), kLOAD_tricks));
-    copyText(Texts[9], LOCALE_getstr(getTexts(), kLOAD_ubertricks));
-    copyText(Texts[10], LOCALE_getstr(getTexts(), kLOAD_longestair));
-    copyText(Texts[11], LOCALE_getstr(getTexts(), kLOAD_longestgrab));
-    copyText(Texts[12], LOCALE_getstr(getTexts(), kLOAD_longestrail));
-    widenText(Texts[13], getRiderName(rider0));
-    copyText(Texts[14], gGameData.getRankText(gGameData.getSlotId(0)));
-    int chapters0 = countChapters(0);
-    if (chapters0 == 6) {
-        formatText(Texts[15], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
-    } else {
-        usprintf(Texts[15], "%d", chapters0 + 1);
-    }
-    usprintf(Texts[16], "%d", record0->NumFrags);
-    usprintf(Texts[17], "%d", record0->NumWipeouts);
-    usprintf(Texts[18], "%d", record0->NumTricksLanded);
-    usprintf(Texts[19], "%d", record0->NumUberTricks);
-    formatLoadTime(EA::Math::floatToInt(record0->BiggestAirTime * 100.0f), Texts[20]);
-    formatLoadTime(EA::Math::floatToInt(record0->BiggestGrabTime * 100.0f), Texts[21]);
-    formatLoadTime(EA::Math::floatToInt(record0->BiggestRailTime * 100.0f), Texts[22]);
-    widenText(Texts[23], getRiderName(rider1));
-    copyText(Texts[24], gGameData.getRankText(gGameData.getSlotId(1)));
-    int chapters1 = countChapters(1);
-    if (chapters1 == 6) {
-        formatText(Texts[25], LOCALE_getstr(getTexts(), kTrickBookChapterCompleted));
-    } else {
-        usprintf(Texts[25], "%d", chapters1 + 1);
-    }
-    usprintf(Texts[26], "%d", record1->NumFrags);
-    usprintf(Texts[27], "%d", record1->NumWipeouts);
-    usprintf(Texts[28], "%d", record1->NumTricksLanded);
-    usprintf(Texts[29], "%d", record1->NumUberTricks);
-    formatLoadTime(EA::Math::floatToInt(record1->BiggestAirTime * 100.0f), Texts[30]);
-    formatLoadTime(EA::Math::floatToInt(record1->BiggestGrabTime * 100.0f), Texts[31]);
-    formatLoadTime(EA::Math::floatToInt(record1->BiggestRailTime * 100.0f), Texts[32]);
+    copyText(Texts[kText_Track], LOCALE_getstr(getTexts(), gGameData.getTrackNameId(gGameData.Roster.Course)));
+    copyText(Texts[kText_RiderLabel], appText(kLOAD_rider));
+    copyText(Texts[kText_RankLabel], appText(kLOAD_ranking));
+    copyText(Texts[kText_ChapterLabel], appText(kLOAD_trickchapter));
+    copyText(Texts[kText_KnockdownsLabel], appText(kLOAD_knockdowns));
+    copyText(Texts[kText_WipeoutsLabel], appText(kLOAD_wipeouts));
+    copyText(Texts[kText_TricksLabel], appText(kLOAD_tricks));
+    copyText(Texts[kText_UberTricksLabel], appText(kLOAD_ubertricks));
+    copyText(Texts[kText_LongestAirLabel], appText(kLOAD_longestair));
+    copyText(Texts[kText_LongestGrabLabel], appText(kLOAD_longestgrab));
+    copyText(Texts[kText_LongestRailLabel], appText(kLOAD_longestrail));
+    SET_RESULT_TEXTS(0, rider0, record0, 0);
+    SET_RESULT_TEXTS(1, rider1, record1, kNumPlayerTexts);
 }
 #endif
 
@@ -1799,44 +1758,44 @@ void c2PFELoad::renderTexts()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    Font1.textCentred(1.2f, 320.0f, 30.0f, Texts[0]);
+    TitleFont.textCentred(1.2f, 320.0f, 30.0f, Texts[kText_Title]);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 202.0f;
-    Font0.centertext(320.0f, y, Texts[4], 1.16f);
-    y += 26.0f;
-    Font0.centertext(320.0f, y, Texts[5], 1.16f);
+    MenuFont.centertext(320.0f, y, Texts[kText_RankLabel], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.centertext(320.0f, y, Texts[kText_ChapterLabel], kRowTextScale);
     y += 40.0f;
-    Font0.centertext(320.0f, y, Texts[6], 1.16f);
-    y += 26.0f;
-    Font0.centertext(320.0f, y, Texts[7], 1.16f);
-    y += 26.0f;
-    Font0.centertext(320.0f, y, Texts[8], 1.16f);
-    y += 26.0f;
-    Font0.centertext(320.0f, y, Texts[9], 1.16f);
+    MenuFont.centertext(320.0f, y, Texts[kText_KnockdownsLabel], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.centertext(320.0f, y, Texts[kText_WipeoutsLabel], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.centertext(320.0f, y, Texts[kText_TricksLabel], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.centertext(320.0f, y, Texts[kText_UberTricksLabel], kRowTextScale);
     y = 202.0f;
-    Font0.righttext(210.0f, y, Texts[14], 1.16f);
-    y += 26.0f;
-    Font0.righttext(210.0f, y, Texts[15], 1.16f);
+    MenuFont.righttext(210.0f, y, Texts[kText_Rank], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.righttext(210.0f, y, Texts[kText_Chapter], kRowTextScale);
     y += 40.0f;
-    Font0.righttext(210.0f, y, Texts[16], 1.16f);
-    y += 26.0f;
-    Font0.righttext(210.0f, y, Texts[17], 1.16f);
-    y += 26.0f;
-    Font0.righttext(210.0f, y, Texts[18], 1.16f);
-    y += 26.0f;
-    Font0.righttext(210.0f, y, Texts[19], 1.16f);
+    MenuFont.righttext(210.0f, y, Texts[kText_Knockdowns], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.righttext(210.0f, y, Texts[kText_Wipeouts], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.righttext(210.0f, y, Texts[kText_Tricks], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.righttext(210.0f, y, Texts[kText_UberTricks], kRowTextScale);
     y = 202.0f;
-    Font0.text(430.0f, y, Texts[24], 1.16f);
-    y += 26.0f;
-    Font0.text(430.0f, y, Texts[25], 1.16f);
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Rank], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Chapter], kRowTextScale);
     y += 40.0f;
-    Font0.text(430.0f, y, Texts[26], 1.16f);
-    y += 26.0f;
-    Font0.text(430.0f, y, Texts[27], 1.16f);
-    y += 26.0f;
-    Font0.text(430.0f, y, Texts[28], 1.16f);
-    y += 26.0f;
-    Font0.text(430.0f, y, Texts[29], 1.16f);
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Knockdowns], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Wipeouts], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_Tricks], kRowTextScale);
+    y += kRowHeight;
+    MenuFont.text(430.0f, y, Texts[kNumPlayerTexts + kText_UberTricks], kRowTextScale);
 }
 #endif
 
@@ -1847,7 +1806,7 @@ cFELoadFromQuit::cFELoadFromQuit(int anyHint)
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     AnyHint = anyHint;
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -1899,7 +1858,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::setupTexts()
 {
-    copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_hints));
+    copyText(Texts[0], appText(kLOAD_hints));
     if (AnyHint) {
         do {
             Hint = BXrand() % 19;
@@ -1949,7 +1908,7 @@ void cFELoadFromQuit::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[16], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
+        drawPictureScaled(&Slots[kSlot_FrontEnd], 28.0f, 235.0f, PICTURE_CENTRED_Y, 1.15f, 1.15f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -1962,24 +1921,24 @@ void cFELoadFromQuit::renderTexts()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     cTextPrinter title;
     cCursorTextPrinter line;
-    title.setFont(&Font1);
+    title.setFont(&TitleFont);
     title.setSound(1);
-    line.setFont(&Font0);
+    line.setFont(&MenuFont);
     if (Timeline.Finished != 1) {
         line.setSound(1);
     }
     if (LoadStage == kFlakeLoad_Finish) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
+        TitleFont.textShadowed(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
-        float left = 620.0f - Font0.textExtent(LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title), 0, 1.2f);
+        float left = 620.0f - MenuFont.textExtent(LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title), 0, 1.2f);
         if (left < 320.0f) {
             x = left;
         }
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title), 1.2f);
+        MenuFont.text(x, 127.0f, LOCALE_getstr(getTexts(), Hint * 2 + kHint00_title), 1.2f);
         cTextBlock& message = HintBox;
-        message.setFont(&Font0);
+        message.setFont(&MenuFont);
         message.init();
         message.TextColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
         message.HasShadow = 0;
@@ -2000,7 +1959,7 @@ cTrickTutorialLoad::cTrickTutorialLoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -2052,7 +2011,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::setupTexts()
 {
-    copyText(Texts[0], LOCALE_getstr(getTexts(), kLOAD_TitleTrickTutorial));
+    copyText(Texts[0], appText(kLOAD_TitleTrickTutorial));
 }
 #endif
 
@@ -2083,7 +2042,7 @@ void cTrickTutorialLoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[20], 320.0f, 240.0f, PICTURE_CENTRED, 1.1f, 1.1f);
+        drawPictureScaled(&Slots[kSlot_Tutorial], 320.0f, 240.0f, PICTURE_CENTRED, 1.1f, 1.1f);
         drawProgressIcons(Slots, cAppMan::TheAppMan->LoadStep);
     }
 }
@@ -2096,41 +2055,41 @@ void cTrickTutorialLoad::renderTexts()
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
     if (HasTextures) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
+        TitleFont.textCentred(1.4f, 320.0f, 25.0f, Texts[0]);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
-            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), kLoadScr_controldefault), 1.0f);
+            MenuFont.centertext(320.0f, 374.0f, appText(kLoadScr_controldefault), 1.0f);
         } else {
-            Font0.centertext(320.0f, 374.0f, LOCALE_getstr(getTexts(), kLoadScr_controladvanced), 1.0f);
+            MenuFont.centertext(320.0f, 374.0f, appText(kLoadScr_controladvanced), 1.0f);
         }
         if (gGameData.Options.Settings.PadConfigs[0] == 0) {
-            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), kLD_DC_ud1), 1.0f);
-            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), kLD_DC_ud2), 1.0f);
-            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), kLD_DC_lr1), 1.0f);
-            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), kLD_DC_lr2), 1.0f);
-            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), kLD_DC_la_ud1), 0.85f);
-            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), kLD_DC_la_lr1), 1.0f);
-            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttonnofunction), 1.0f);
+            MenuFont.righttext(160.0f, 153.0f, appText(kLD_DC_ud1), 1.0f);
+            MenuFont.righttext(160.0f, 167.0f, appText(kLD_DC_ud2), 1.0f);
+            MenuFont.righttext(160.0f, 200.0f, appText(kLD_DC_lr1), 1.0f);
+            MenuFont.righttext(160.0f, 214.0f, appText(kLD_DC_lr2), 1.0f);
+            MenuFont.righttext(130.0f, 245.0f, appText(kLD_DC_la_ud1), 0.85f);
+            MenuFont.righttext(130.0f, 295.0f, appText(kLD_DC_la_lr1), 1.0f);
+            MenuFont.text(470.0f, 159.0f, appText(kLD_PS2DC_buttonnofunction), 1.0f);
         } else {
-            Font0.righttext(160.0f, 153.0f, LOCALE_getstr(getTexts(), kLD_PRO_ud1), 1.0f);
-            Font0.righttext(160.0f, 167.0f, LOCALE_getstr(getTexts(), kLD_PRO_ud2), 1.0f);
-            Font0.righttext(160.0f, 200.0f, LOCALE_getstr(getTexts(), kLD_PRO_lr1), 1.0f);
-            Font0.righttext(160.0f, 214.0f, LOCALE_getstr(getTexts(), kLD_PRO_lr2), 1.0f);
-            Font0.righttext(130.0f, 245.0f, LOCALE_getstr(getTexts(), kLD_PRO_la_ud1), 0.85f);
-            Font0.righttext(130.0f, 259.0f, LOCALE_getstr(getTexts(), kLD_DC_la_ud2), 0.85f);
-            Font0.righttext(130.0f, 295.0f, LOCALE_getstr(getTexts(), kLD_PRO_la_lr1), 1.0f);
-            Font0.righttext(130.0f, 309.0f, LOCALE_getstr(getTexts(), kLD_DC_la_lr2), 1.0f);
-            Font0.text(470.0f, 159.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttontri), 1.0f);
+            MenuFont.righttext(160.0f, 153.0f, appText(kLD_PRO_ud1), 1.0f);
+            MenuFont.righttext(160.0f, 167.0f, appText(kLD_PRO_ud2), 1.0f);
+            MenuFont.righttext(160.0f, 200.0f, appText(kLD_PRO_lr1), 1.0f);
+            MenuFont.righttext(160.0f, 214.0f, appText(kLD_PRO_lr2), 1.0f);
+            MenuFont.righttext(130.0f, 245.0f, appText(kLD_PRO_la_ud1), 0.85f);
+            MenuFont.righttext(130.0f, 259.0f, appText(kLD_DC_la_ud2), 0.85f);
+            MenuFont.righttext(130.0f, 295.0f, appText(kLD_PRO_la_lr1), 1.0f);
+            MenuFont.righttext(130.0f, 309.0f, appText(kLD_DC_la_lr2), 1.0f);
+            MenuFont.text(470.0f, 159.0f, appText(kLD_PS2DC_buttontri), 1.0f);
         }
         drawPictureScaled(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
         drawPictureScaled(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
-        Font0.text(190.0f, 125.0f, LOCALE_getstr(getTexts(), kLD_DC_trigger), 1.0f);
-        Font0.text(360.0f, 125.0f, LOCALE_getstr(getTexts(), kLD_DC_trigger), 1.0f);
-        Font0.righttext(310.0f, 320.0f, LOCALE_getstr(getTexts(), kLD_DC_select), 1.0f);
-        Font0.text(330.0f, 320.0f, LOCALE_getstr(getTexts(), kLD_DC_start), 1.0f);
-        Font0.text(470.0f, 228.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttoncross), 1.0f);
-        Font0.text(470.0f, 253.0f, LOCALE_getstr(getTexts(), kLD_PS2DC_buttonsquare), 0.85f);
-        Font0.text(470.0f, 290.0f, LOCALE_getstr(getTexts(), kLD_DC_ra), 1.0f);
+        MenuFont.text(190.0f, 125.0f, appText(kLD_DC_trigger), 1.0f);
+        MenuFont.text(360.0f, 125.0f, appText(kLD_DC_trigger), 1.0f);
+        MenuFont.righttext(310.0f, 320.0f, appText(kLD_DC_select), 1.0f);
+        MenuFont.text(330.0f, 320.0f, appText(kLD_DC_start), 1.0f);
+        MenuFont.text(470.0f, 228.0f, appText(kLD_PS2DC_buttoncross), 1.0f);
+        MenuFont.text(470.0f, 253.0f, appText(kLD_PS2DC_buttonsquare), 0.85f);
+        MenuFont.text(470.0f, 290.0f, appText(kLD_DC_ra), 1.0f);
     }
 }
 #endif
@@ -2141,7 +2100,7 @@ cRiderRankingLoad::cRiderRankingLoad()
 {
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 28; i++) {
+    for (int i = 0; i < kNumSpinnerSlots; i++) {
         Slots[i].Id = -1;
     }
     setupTexts();
@@ -2219,20 +2178,20 @@ void cRiderRankingLoad::setupTexts()
             }
         }
     }
-    copyText(Heading, LOCALE_getstr(getTexts(), kLoadBoard_congrats));
-    copyText(Message, LOCALE_getstr(getTexts(), kLoadBoard_newmsg));
-    copyText(RankLabel, LOCALE_getstr(getTexts(), kLoadBoard_titlerank));
+    copyText(Heading, appText(kLoadBoard_congrats));
+    copyText(Message, appText(kLoadBoard_newmsg));
+    copyText(RankLabel, appText(kLoadBoard_titlerank));
     copyText(RankName, gGameData.getRankText(gGameData.getSlotId(0)));
-    copyText(BoardLabel, LOCALE_getstr(getTexts(), kLoadBoard_titleboard));
+    copyText(BoardLabel, appText(kLoadBoard_titleboard));
     const tBoardInfo* info = &gBoardInfo[rider][board];
     widenText(BoardName, info->Name);
-    copyText(BoardKindLabel, LOCALE_getstr(getTexts(), kLoadBoard_titleboardtype));
+    copyText(BoardKindLabel, appText(kLoadBoard_titleboardtype));
     if (info->Kind == kBoard_BX) {
-        copyText(BoardKindName, LOCALE_getstr(getTexts(), kFEBX));
+        copyText(BoardKindName, appText(kFEBX));
     } else if (info->Kind == kBoard_Freestyle) {
-        copyText(BoardKindName, LOCALE_getstr(getTexts(), kFEFreestyle));
+        copyText(BoardKindName, appText(kFEFreestyle));
     } else if (info->Kind == kBoard_Alpine) {
-        copyText(BoardKindName, LOCALE_getstr(getTexts(), kFEAlpine));
+        copyText(BoardKindName, appText(kFEAlpine));
     }
     Timeline.addRecord(1, 1, 2, TIMELINE_UP, 0, textLength(Heading));
     Timeline.addRecord(2, 2, 1, TIMELINE_UP, 0, textLength(Message));
@@ -2269,7 +2228,7 @@ void cRiderRankingLoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        drawPictureScaled(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+        drawPictureScaled(&Slots[kSlot_Circuit], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->IsLoaded == 1) {
             drawPanel(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
@@ -2286,19 +2245,19 @@ void cRiderRankingLoad::renderTexts()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cTextPrinter title;
     cCursorTextPrinter line;
-    title.setFont(&Font0);
+    title.setFont(&MenuFont);
     title.setSound(1);
-    line.setFont(&Font0);
+    line.setFont(&MenuFont);
     line.setSound(1);
     if (LoadStage == kFlakeLoad_Finish) {
         graphics->SetDrawLayer(10);
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        Font1.textShadowed(1.1f, 15.0f, 25.0f, LOCALE_getstr(getTexts(), kLOAD_world));
-        Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), kLOAD_circuit));
+        TitleFont.textShadowed(1.1f, 15.0f, 25.0f, appText(kLOAD_world));
+        TitleFont.textShadowed(1.1f, 46.0f, 54.0f, appText(kLOAD_circuit));
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         title.drawTyped(TEXT_LEFT, 1.2f, 320.0f, 110.0f, Heading, Timeline.getCount(1), 0, 1);
         cTextBlock message;
-        message.setFont(&Font0);
+        message.setFont(&MenuFont);
         message.init();
         message.TextColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
         message.HasShadow = 0;
@@ -2311,15 +2270,15 @@ void cRiderRankingLoad::renderTexts()
         message.HasShadow = 0;
         message.draw(Timeline.getCount(2), 0);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        Font0.righttext(380.0f, 290.0f, RankLabel, 1.2f);
+        MenuFont.righttext(380.0f, 290.0f, RankLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 290.0f, RankName, Timeline.getCount(3), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        Font0.righttext(380.0f, 323.0f, BoardLabel, 1.2f);
+        MenuFont.righttext(380.0f, 323.0f, BoardLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 323.0f, BoardName, Timeline.getCount(4), 1, 1);
         gShapeRenderer.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
-        Font0.righttext(380.0f, 356.0f, BoardKindLabel, 1.2f);
+        MenuFont.righttext(380.0f, 356.0f, BoardKindLabel, 1.2f);
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         title.drawTyped(TEXT_LEFT, 1.2f, 410.0f, 356.0f, BoardKindName, Timeline.getCount(5), 1, 1);
     }
