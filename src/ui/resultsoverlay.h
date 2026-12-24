@@ -20,13 +20,15 @@
 // The results screens' variables, which ui/overlayman.cpp defines. GCC writes those without a value in the order of their
 // first declarations, so this is retail's order (0x00338240 to 0x0033CA40).
 // Descriptive name: The text for several things unlocked, for each kind.
-extern const unsigned short* gUnlockedTextsPlural[10]; // the text of each kind of thing unlocked, for several
+extern const unsigned short* gUnlockedTextsPlural[10];
 // Descriptive name: The text for one thing unlocked, for each kind.
-extern const unsigned short* gUnlockedTexts[10]; // for one
+extern const unsigned short* gUnlockedTexts[10];
 // Descriptive name: The title of the next race screen for each heat.
 extern const unsigned short* gNextRaceTitles[3];
-// Descriptive name: The characters of the name entry by row and column.
-extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
+// Descriptive names: the size of the name entry's grid of characters.
+enum { NAME_ENTRY_ROWS = 3, NAME_ENTRY_COLUMNS = 14 };
+// Descriptive name: The characters of the name entry by row and column; 'd' deletes the last one and 'e' ends the name.
+extern char gNameEntryCharacters[NAME_ENTRY_ROWS][NAME_ENTRY_COLUMNS];
 // Descriptive name: a rider's line of the results. Size 0x78.
 struct tResultsRider {
     /* 0x00 */ int Unknown00; // the player slot
@@ -57,9 +59,9 @@ enum tResultsColour {
     kResultsColourWhite = 2,
 };
 // Descriptive name: The colour of each results column.
-extern tResultsColour gResultsColumnColours[8];   // of each column
+extern tResultsColour gResultsColumnColours[8];
 // Descriptive name: The colour of each results row.
-extern tResultsColour gResultsRowColours[16];  // of each row
+extern tResultsColour gResultsRowColours[16];
 // Descriptive name: The 17 edges that the results rows lie between.
 extern float gResultsRowPositions[17];
 // Descriptive name: The x of the edges between the results columns.
@@ -78,12 +80,14 @@ struct tResultsEntry {
     // Descriptive name: fills in the line. Retail only has it inlined, in every place that fills one.
     void Set(int value, const unsigned short* text)
     {
-        Unknown00 = value;
-        Unknown04 = text;
+        Id = value;
+        Text = text;
     }
 
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ const unsigned short* Unknown04;
+    // Descriptive name: the number of the menu entry.
+    /* 0x00 */ int Id;
+    // Descriptive name: its text.
+    /* 0x04 */ const unsigned short* Text;
 };
 
 class cResultsOverlay : public virtual cBackdropOverlay {
@@ -99,22 +103,31 @@ public:
     // Descriptive name: Draws the overlay's front layer.
     virtual void renderFront();
     // Descriptive name: Empties the results table.
-    void clear(); // clears the text tables
+    void clear();
     // Descriptive name: Updates the overlay each frame.
-    virtual void updateOverlay(); // the update every results overlay shares
+    virtual void updateOverlay();
 
     /* 0x00 */ // pointer to the virtual base cBackdropOverlay
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
+    // Descriptive name: the number of rows in the table.
+    /* 0x04 */ int NumRows;
+    // Descriptive name: the number of columns in the table.
+    /* 0x08 */ int NumColumns;
     /* 0x0C */ tResultsEntry Entries[5];
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
-    /* 0x40 */ int Unknown40;
+    // Descriptive name: the number of menu entries below the table.
+    /* 0x34 */ int NumEntries;
+    // Descriptive name: the selected menu entry.
+    /* 0x38 */ int SelectedEntry;
+    // Descriptive name: whether what blinks is bright now.
+    /* 0x3C */ int BlinkOn;
+    // Descriptive name: the frames since the blinking started over.
+    /* 0x40 */ int BlinkTicks;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ bool Unknown50;
+    // Descriptive name: whether the title is drawn smaller.
+    /* 0x48 */ int SmallTitle;
+    // Descriptive name: whether the first heading is at the right of its column.
+    /* 0x4C */ int FirstHeadingRight;
+    // Descriptive name: whether the third heading is drawn smaller.
+    /* 0x50 */ bool SmallThirdHeading;
     // Inline members, declared in the reverse of their retail address order.
     // Descriptive name: returns the height of a row of the results.
     float getRowHeight(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
@@ -194,9 +207,9 @@ public:
 // The overlays derived from cResultsOverlay (RTTI names; the type-info functions call cResultsOverlay's).
 
 // Descriptive name: The x of the marker of each place.
-extern const float kPlaceMarkerPositions[]; // the x of the marker of each place
+extern const float kPlaceMarkerPositions[];
 // Descriptive name: The picture of each medal on the race results screen.
-extern const int kMedalPictures[3]; // the picture of each medal
+extern const int kMedalPictures[3];
 
 // The results of a race: it is a results screen and a memory card screen at once. The backdrop is at 0x10C, the
 // cSaveOverlay part at 0x454, the cResultsOverlay part at 0x88C.
@@ -274,13 +287,13 @@ public:
 };
 
 // Descriptive name: The frame of the results screen's animation, 0 to 30.
-extern float gResultsAnimFrame; // a counter from 0 to 30 for the animation of drawChangeBar
+extern float gResultsAnimFrame;
 // Descriptive name: The width of a character's cell in the name entry.
-extern float kNameEntryCellWidth; // the width of a character's cell
+extern float kNameEntryCellWidth;
 // Descriptive name: The height of a character's cell in the name entry.
-extern float kNameEntryCellHeight; // its height
+extern float kNameEntryCellHeight;
 // Descriptive name: The y of the name entry's first row.
-extern float kNameEntryTop; // the y of the first row
+extern float kNameEntryTop;
 
 // The entry of a new record. The backdrop is at 0x118.
 class cHiScoreRecordOverlay : public cResultsOverlay {
@@ -298,27 +311,29 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: shows the next of the new records.
-    int showNextRecord();
+    bool showNextRecord();
 
-    /* 0x054 */ float Unknown054;
+    // Descriptive name: the height of the row in which the name is typed.
+    /* 0x054 */ float NameY;
     // Descriptive name: The row of the selected character.
-    /* 0x058 */ int CursorRow; // the row of the selected character
+    /* 0x058 */ int CursorRow;
     // Descriptive name: The column of the selected character.
-    /* 0x05C */ int CursorColumn; // its column
+    /* 0x05C */ int CursorColumn;
     // Descriptive name: The length of the name typed.
-    /* 0x060 */ int NameLength; // the length of the name
+    /* 0x060 */ int NameLength;
     // Descriptive name: The name typed.
-    /* 0x064 */ char Name[0xC]; // the name
+    /* 0x064 */ char Name[0xC];
     /* 0x070 */ unsigned short Unknown070[0x50];
-    /* 0x110 */ int Unknown110;
+    // Descriptive name: the index of the next beaten record.
+    /* 0x110 */ int NextRecord;
     // Descriptive name: Whether the next character replaces the name.
-    /* 0x114 */ bool ReplaceName; // the next character replaces the name
+    /* 0x114 */ bool ReplaceName;
 };
 
 // Descriptive name: The text id of the next race screen for each heat.
-extern const int kNextRaceTexts[3]; // text ids
+extern const int kNextRaceTexts[3];
 // Descriptive name: The pictures of the medals on the next race screen.
-extern const int kNextRaceMedalPictures[3]; // the pictures of the medals
+extern const int kNextRaceMedalPictures[3];
 
 // What the next race needs. The backdrop is at 0x258.
 class cNextRaceOverlay : public cResultsOverlay {
@@ -389,24 +404,28 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: adds a line for what a player has unlocked.
-    void addUnlockLine(int kind, int slot); // adds a line for what the player of the slot unlocked
+    void addUnlockLine(int kind, int slot);
 
     // Descriptive name: How many of each kind each player slot unlocked.
-    /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked
+    /* 0x054 */ int UnlockCounts[4][10];
     // Descriptive name: The last unlocked thing of each kind, by player slot.
-    /* 0x0F4 */ int LastUnlocks[4][10]; // the last of each kind
+    /* 0x0F4 */ int LastUnlocks[4][10];
     // Descriptive name: Whether each player slot unlocked something.
-    /* 0x194 */ bool HasUnlocks[4]; // nonzero: the slot unlocked something
+    /* 0x194 */ bool HasUnlocks[4];
     // Descriptive name: The number of text lines filled in, so the next one's index.
-    /* 0x1A4 */ int NumLines; // the next line
-    /* 0x1A8 */ int Unknown1A8;
-    /* 0x1AC */ int Unknown1AC;
-    /* 0x1B0 */ const char* Unknown1B0[4]; // the name getPlayerName gives for the slot
-    /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
+    /* 0x1A4 */ int NumLines;
+    // Descriptive name: whether the last race of the world circuit is done now.
+    /* 0x1A8 */ int CircuitRacesDone;
+    // Descriptive name: whether the last showoff of the world circuit is done now.
+    /* 0x1AC */ int CircuitShowoffsDone;
+    // Descriptive name: the names of the players who unlocked something.
+    /* 0x1B0 */ const char* PlayerNames[4];
+    // Descriptive name: the names of the riders who got an outfit or a board.
+    /* 0x1C0 */ const char* RiderNames[4];
     // Descriptive name: The picture of each kind.
-    /* 0x1D0 */ int KindPictures[10]; // the picture of each kind
+    /* 0x1D0 */ int KindPictures[10];
     // Descriptive name: The picture of each line, -1 for none.
-    /* 0x1F8 */ int LinePictures[28]; // the picture of each line, -1 for none
+    /* 0x1F8 */ int LinePictures[28];
 };
 
 #endif /* UI_RESULTSOVERLAY_H */

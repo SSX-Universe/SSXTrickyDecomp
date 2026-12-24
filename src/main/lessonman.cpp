@@ -571,7 +571,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA8),
         riderRecord(man->Unknown510).Unknown04);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    overlay->Unknown08->textCentred(1.04f, 320.0f, 65.0f, title);
+    overlay->TitleFont->textCentred(1.04f, 320.0f, 65.0f, title);
     tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(data.func_00163F18(data.getSlotId(0)));
     if (slot->countCompletePages() >= man->Unknown50C) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -581,13 +581,13 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short page[0x10];
     formatText(page,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xE6A), man->Unknown50C + 1);
-    float pageWidth = overlay->Unknown08->textExtent(page, 0, 1.12f);
-    overlay->Unknown08->textShadowed(1.12f, 212.0f, 110.0f, page);
+    float pageWidth = overlay->TitleFont->textExtent(page, 0, 1.12f);
+    overlay->TitleFont->textShadowed(1.12f, 212.0f, 110.0f, page);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     unsigned short number[0x20];
     formatText(number,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7), man->Unknown4E8 + 1);
-    overlay->Unknown08->textCentred(0.61f, 318.0f, 155.0f, number);
+    overlay->TitleFont->textCentred(0.61f, 318.0f, 155.0f, number);
     unsigned short progress[0x20]; // made but not drawn
     formatText(progress,
         LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xE6B),
@@ -654,13 +654,13 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     gGenTrickName(name, &getTrickDef(man->Unknown510, man->Unknown4E8)->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
-        overlay->Unknown04->textCentred(0.9f, 314.0f, 187.0f, name);
+        overlay->MenuFont->textCentred(0.9f, 314.0f, 187.0f, name);
     } else {
-        overlay->Unknown04->textCentred(0.765f, 314.0f, 189.0f, name);
+        overlay->MenuFont->textCentred(0.765f, 314.0f, 189.0f, name);
     }
     gShapeRenderer.setColour(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
     if (slot->isDone(man->Unknown4E8)) {
-        overlay->Unknown04->textCentred(0.8f, 320.0f, 345.0f,
+        overlay->MenuFont->textCentred(0.8f, 320.0f, 345.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xC93));
     }
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -675,15 +675,15 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         overlay->drawPicture(0x73, 40.0f, y, 0, 1.0f, 1.0f);
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        overlay->Unknown04->textShadowed(0.73f, 64.0f, y + 4.0f,
+        overlay->MenuFont->textShadowed(0.73f, 64.0f, y + 4.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x1D7));
     }
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (man->UnknownB0 == 0) {
-        overlay->Unknown04->textCentred(0.73f, 320.0f, 399.0f,
+        overlay->MenuFont->textCentred(0.73f, 320.0f, 399.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xDD9));
     } else if (man->UnknownB0 == 1) {
-        overlay->Unknown04->textCentred(0.73f, 320.0f, 399.0f,
+        overlay->MenuFont->textCentred(0.73f, 320.0f, 399.0f,
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xDDA));
     }
 }
@@ -711,7 +711,7 @@ void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
     formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
         man->Unknown4E8 + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    overlay->Unknown08->textCentred(1.0f, 320.0f, 155.0f, title);
+    overlay->TitleFont->textCentred(1.0f, 320.0f, 155.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     drawWrappedText(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     man->drawMenu(1);
@@ -727,7 +727,7 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
     char name[0x100];
     libc__strcpy_newlib_(name, score->getTrickName());
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    overlay->Unknown08->textCentred(0.8f, 320.0f, 165.0f,
+    overlay->TitleFont->textCentred(0.8f, 320.0f, 165.0f,
                                       LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
                                       0xEBB));
     if (libc__strcmp(name, "")) {
@@ -736,7 +736,7 @@ void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text =
             LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), man->UnknownAC);
-        overlay->Unknown04->textCentred(0.9f, 320.0f, 215.0f, text);
+        overlay->MenuFont->textCentred(0.9f, 320.0f, 215.0f, text);
     }
     man->drawMenu(1);
 }
@@ -749,7 +749,7 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
     cTextBlock text;
-    text.setFont(overlay->Unknown04);
+    text.setFont(overlay->MenuFont);
     text.init();
     text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     text.setScale(0.82f, 0.82f);
@@ -768,7 +768,7 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     formatText(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xEA7),
         man->Unknown4E8 + 1);
     gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    overlay->Unknown08->textCentred(1.0f, 320.0f, 135.0f, title);
+    overlay->TitleFont->textCentred(1.0f, 320.0f, 135.0f, title);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     drawWrappedText(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     text.wrapText(0);

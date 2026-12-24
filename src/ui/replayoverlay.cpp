@@ -628,8 +628,8 @@ void cReplayControlOverlay::renderBack()
             yellow = tARGB(1.0f, 0.4f, 0.4f, 0.0f);
         }
         if (PanelMoving || Unknown488) {
-            float width = static_cast<tOverlayPicture*>(getOverlayPicture(0x37))->Unknown04;
-            float height = static_cast<tOverlayPicture*>(getOverlayPicture(0x37))->Unknown08;
+            float width = getOverlayPicture(0x37)->Width;
+            float height = getOverlayPicture(0x37)->Height;
             float scale = 340.0f / width;
             float top = PanelTop - 26.0f;
             float bottomEdge = height * 0.21f;
@@ -831,7 +831,7 @@ void cReplayControlOverlay::drawTimelineMarks()
         int first = ViewStart + Unknown474;
         int i;
         bool atSlot = false;
-        float height = static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown08 * 0.85f;
+        float height = getOverlayPicture(0x2A)->Height * 0.85f;
         float y = PanelTop * (448.0f / 480.0f) + 68.92308f;
         float half = height * 0.5f - 1.0f;
         float left = Unknown36C * 0.8f + 15.0f - 179.2f;
@@ -910,7 +910,7 @@ void cReplayControlOverlay::drawTimelineMarks()
             }
             x -= 2.0f;
             y -= half + 2.0f;
-            float scale = 7.0f / static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown04;
+            float scale = 7.0f / getOverlayPicture(0x2A)->Width;
             drawPicture(0x2A, x - 1.0f, y - 4.0f, 0, scale, 1.2f);
         }
         endTimelineView();
@@ -997,7 +997,7 @@ void cReplayControlOverlay::drawTimeline()
             gShapeRenderer.setColour(red);
         }
         float offset = progress * 409.6f;
-        float scale = 5.0f / static_cast<tOverlayPicture*>(getOverlayPicture(0x2A))->Unknown04;
+        float scale = 5.0f / getOverlayPicture(0x2A)->Width;
         drawPicture(0x2A, left + offset - 2.0f, y - 4.0f, 0, scale, 0.6f);
         endTimelineView();
     }
@@ -1176,7 +1176,7 @@ void cReplayControlOverlay::drawHelp()
                     } else {
                         pictureX = centre + kReplayHelpTexts[i].X + (width + 7.0f);
                         pictureY =
-                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
                     drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
                         0.65f);
@@ -1193,12 +1193,12 @@ void cReplayControlOverlay::drawHelp()
                     float pictureX;
                     float pictureY;
                     if (kReplayHelpTexts[i].Unknown1C == 0) {
-                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown04 * 0.4f + 10.0f);
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Width * 0.4f + 10.0f);
                         pictureY = top + kReplayHelpTexts[i].Y + 4.0f;
                     } else {
-                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Unknown08 * 0.4f + 10.0f);
+                        pictureX = centre + kReplayHelpTexts[i].X - (width + picture->Height * 0.4f + 10.0f);
                         pictureY =
-                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Unknown08 * 0.5f;
+                            top + kReplayHelpTexts[i].Y + MessageFont->MaxCharHeight * 0.5f - picture->Height * 0.5f;
                     }
                     drawPicture(kReplayHelpTexts[i].Picture, pictureX, pictureY, kReplayHelpTexts[i].Unknown1C, 0.65f,
                         0.65f);
