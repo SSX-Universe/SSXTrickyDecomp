@@ -216,9 +216,6 @@ void cBoarder::playPrewindAnim()
 }
 #endif
 
-#ifdef SKIP_ASM
-#endif
-
 INCLUDE_ASM("ai/boardercontrol", playJumpAnim__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::playJumpAnim()
