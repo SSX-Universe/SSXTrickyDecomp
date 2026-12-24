@@ -9,8 +9,6 @@
 #include "main/game.h"
 #include "render/ps2graphicsman.h"
 
-// Descriptive name: the larger of the two.
-static inline float maxFloat(float a, float b) { return a < b ? b : a; }
 // Descriptive name: the smaller of the two.
 static inline float minFloat(float a, float b) { return b < a ? b : a; }
 
@@ -618,7 +616,7 @@ void cAIUnknown3E0Part0::render()
             continue;
         }
         graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[particle.Unknown40 + 24], 0);
-        float size = maxFloat(particle.Unknown64 / particle.Unknown5C * particle.Unknown00, particle.Unknown60);
+        float size = particle.getSize();
         if (particle.Unknown00 < particle.Unknown58) {
             particle.Unknown48.Values[0] = particle.Unknown44 * particle.Unknown00 / particle.Unknown58;
         } else {
@@ -735,7 +733,7 @@ void cAIUnknown3E0PartB600::render()
             continue;
         }
         graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[particle.Unknown1C + 24], 0);
-        float size = maxFloat(particle.Unknown30 / particle.Unknown28 * particle.Unknown00, particle.Unknown2C);
+        float size = particle.getSize();
         if (particle.Unknown00 < particle.Unknown24) {
             Unknown0040.Values[0] = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
         } else {

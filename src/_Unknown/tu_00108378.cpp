@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00108378", resolve__10cAirMotion);
 // Moves the rider one frame through the air, and lets him land, knock against something or fall.
 void cAirMotion::resolve()
 {
-    predictFlight(Position, Velocity, Unknown12C * (1.0f / 60.0f), 0);
+    predictFlight(Unknown12C * (1.0f / 60.0f), Position, Velocity, 0);
     AirPredictor.updateTimes();
     if (AirPredictor.Unknown40 != -1) {
         if (SurfaceType != AirPredictor.Unknown40) {
