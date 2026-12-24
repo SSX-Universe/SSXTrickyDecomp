@@ -1055,7 +1055,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     if (((EventMask & ~PrevEventMask) >> event->Type) & 1) {
         if (cAppMan::TheAppMan->Game->LessonMan) {
             if (event->Type == 0x10) {
-                cAppMan::TheAppMan->Game->LessonMan->func_0014D928(event->Arg);
+                cAppMan::TheAppMan->Game->LessonMan->onEvent(event->Arg);
             }
             if (event->Type == PE_FinishLine) {
                 cAppMan::TheAppMan->Game->LessonMan->onFinishLine();

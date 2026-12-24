@@ -84,7 +84,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             } else if (roster.Mode == kGameModeLesson) {
-                if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
+                if (cAppMan::TheAppMan->Game->LessonMan->TrickDone) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
