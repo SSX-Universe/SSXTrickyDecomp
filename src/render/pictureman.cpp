@@ -711,10 +711,12 @@ void cPictureMan::createSpareTextures()
     char* data = new ("dummy", 0x10) char[0x4000];
     for (int i = 0; i < 10; i++) {
         Unknown1610[i].TextureId =
-            cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+            cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,
+                GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     }
     Pictures[134].TextureId =
-        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,
+            GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }
 #endif

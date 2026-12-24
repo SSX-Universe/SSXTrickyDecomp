@@ -226,7 +226,8 @@ INCLUDE_ASM("render/bxshadow", LockShadowTexture__13cPlayerShadow);
 void cPlayerShadow::LockShadowTexture()
 {
     if (mLockTexture < 0) {
-        mLockTexture = cAppMan::TheAppMan->GraphicsMan->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight, 2);
+        mLockTexture = cAppMan::TheAppMan->GraphicsMan->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight,
+            GM_TEXEL_ARGB1555);
     }
 }
 #endif

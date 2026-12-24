@@ -11,27 +11,27 @@ int SHAPE_type(int format)
     int type = 0;
     switch (format) {
     case 4:
-        type = 1;
+        type = SHAPE_TYPE_4BIT;
         break;
     case 8:
-        type = 2;
+        type = SHAPE_TYPE_8BIT;
         break;
     case 0xF:
-        type = 3;
+        type = SHAPE_TYPE_16BIT;
         break;
     case 0x10:
     case 0x22B:
     case 0x235:
     case 0x613:
-        type = 3;
+        type = SHAPE_TYPE_16BIT;
         break;
     case 0x18:
     case 0x378:
-        type = 4;
+        type = SHAPE_TYPE_24BIT;
         break;
     case 0x20:
     case 0x22B8:
-        type = 5;
+        type = SHAPE_TYPE_32BIT;
         break;
     case 0x115C:
         break;

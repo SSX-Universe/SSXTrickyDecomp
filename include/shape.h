@@ -3,6 +3,15 @@
 
 // EA's shape (texture) library. The structs are EA's (PSP debug info).
 
+// Descriptive names: the type of an image by the bits of a pixel (SHAPE_type).
+enum tShapeType {
+    SHAPE_TYPE_4BIT = 1,
+    SHAPE_TYPE_8BIT = 2,
+    SHAPE_TYPE_16BIT = 3,
+    SHAPE_TYPE_24BIT = 4,
+    SHAPE_TYPE_32BIT = 5
+};
+
 // One image's header, or a block attached to it.
 struct SHAPE {
     /* 0x0 */ unsigned int type : 8;
