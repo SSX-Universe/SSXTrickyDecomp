@@ -7,6 +7,7 @@
 #include "ai/ai.h"
 #include "main/riderstats.h"
 #include "ui/overlaycolours.h"
+#include "sound/ssxSpeech.h"
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", setupLean__8cBoarderf);
@@ -213,11 +214,6 @@ void cBoarder::playPrewindAnim()
         break;
     }
 }
-#endif
-
-#ifdef SKIP_ASM
-void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
-void SayBadReaction(cBXAudio* audio, cBoarder* rider);
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", playJumpAnim__8cBoarder);

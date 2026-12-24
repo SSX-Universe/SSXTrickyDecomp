@@ -16,11 +16,9 @@
 #include "math/vector.h"
 #endif
 #include "object/lensfx.h"
+#include "main/gamerender.h"
 
 #ifdef SKIP_ASM
-float fSin(float angle); // the sine of an angle
-float fCos(float angle); // the cosine of an angle
-
 // Descriptive name: transform with the vector first. placeHalos computes the vector before it reads the matrix's
 // address; with the matrix first it is at 98.8%.
 inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
@@ -36,8 +34,6 @@ inline void setPoint(t2Vector& point, const t4Vector& v)
     point.Vector.Y = v.Vector.Y;
 }
 #endif
-
-void addHalos(cCourseData* obj, cLensFXObjNode* node);
 
 INCLUDE_ASM("object/lensfx", __14cLensFXObjNodei);
 #ifdef SKIP_ASM
@@ -266,8 +262,6 @@ static const tLensRay kSunRays[37] = {
     { 5.410521f, 0.523809f }, { 5.585053f, 0.190476f }, { 5.881759f, 0.761905f }, { 5.969026f, 0.523809f },
     { 6.143559f, 0.619048f },
 };
-
-void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
 #endif
 

@@ -41,8 +41,6 @@ extern float kMemCardIconLightColour[3][4]; // light colours
 // Descriptive name: SSX 3 (descriptive): kMemCardIconAmbient at 0x00445AA0.
 extern float kMemCardIconAmbient[4]; // ambient light
 
-char* narrowText(char* dest, const unsigned short* src);
-
 // Descriptive name: SSX 3 (descriptive): kSaveFileSizes at 0x00487450.
 extern const int kSaveFileSizes[]; // the icon files' sizes
 

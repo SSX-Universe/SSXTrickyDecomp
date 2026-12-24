@@ -4,6 +4,8 @@
 #include "ui/overlayman.h"
 #include "math/vector.h"
 
+struct tARGB;
+
 // Where and how one part of the HUD is drawn. Descriptive names.
 struct tHUDEntry {
     /* 0x00 */ float X;
@@ -133,5 +135,8 @@ public:
     /* 0x114 */ tHUDRider Riders[4];
     /* 0x614 */ float Unknown614;
 };
+
+// The colour for a score and its index: the last one whose points it reaches.
+int func_0019E7A0(int points, tARGB* colour);
 
 #endif

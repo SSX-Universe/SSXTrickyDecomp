@@ -190,48 +190,16 @@ bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t
 #endif
 
 INCLUDE_ASM("intersect/worldinttypes", getBoxCenter__C19cWorldIntersectType);
-#ifdef SKIP_ASM
-const t4Vector* cWorldIntersectType::getBoxCenter() const
-{
-    return &boxCenter;
-}
-#endif
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3VectorT1);
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 
 INCLUDE_ASM("intersect/worldinttypes", func_0025D700__C19cWorldIntersectTypeRC8t4VectorT1);
-#ifdef SKIP_ASM
-bool cWorldIntersectType::func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const
-{
-    const t4Vector& max = boxMax;
-    if (max.Vector.X > bMin.Vector.X) {
-        const t4Vector& min = boxMin;
-        if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
-            max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
-            return true;
-        }
-    }
-    return false;
-}
-#endif
 
 INCLUDE_ASM("intersect/worldinttypes", IntersectSubPatch__C19cWorldIntersectTypePC12tPatchRecordffR8t4VectorT4Rf);
-#ifdef SKIP_ASM
-void cWorldIntersectType::IntersectSubPatch(const tPatchRecord* patch, float u, float v, t4Vector& point,
-                                            t4Vector& normal, float& t) const
-{
-}
-#endif
 
 INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectTypeRC8t4Vectorf);
-#ifdef SKIP_ASM
-bool cWorldIntersectType::func_0025D7A8(const t4Vector& normal, float t)
-{
-    return false;
-}
-#endif
 
 INCLUDE_RODATA("intersect/worldinttypes", D_003A79F8);
 

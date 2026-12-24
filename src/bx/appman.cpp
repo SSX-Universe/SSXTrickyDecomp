@@ -11,9 +11,8 @@
 #include "stdio.h"
 #include "synctask.h"
 #include "string.h"
+#include "main/application.h"
 
-void func_0017C1D0(void* text);
-void clearAsyncBigFileRequests();
 
 INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
 #ifdef SKIP_ASM

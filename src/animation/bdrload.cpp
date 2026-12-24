@@ -29,7 +29,6 @@ extern const char* kpBoardModelFilename;
 extern tHeadTextureFiles kHeadTextureFilenames[];
 extern tHeadTextureFiles kBoardModelFiles[];
 extern const char* kBoardTextureFilenames[];
-void resetBoards(cBoarderModel* model);
 #endif
 
 #include "animation/bdrload_data.inc"

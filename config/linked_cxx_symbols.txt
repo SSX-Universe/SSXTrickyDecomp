@@ -34,3 +34,5 @@ __ti8cBankSys = 0x0040BB88;
 __ti11cFE3DWEntry = 0x0040C058;
 __ti10cFE3DState = 0x0040BE48;
 __ti15cControllerNode = 0x0040AFC8;
+__ti9cListNode = 0x003BBC70;
+__ti10SphereTree = 0x0040BC48;

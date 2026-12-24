@@ -546,4 +546,7 @@ int SNDBANKI_valid(int bank);
 }
 #endif
 
+// whether SNDREAL_systemtask is added yet (SSX 3's systaskadded)
+extern int systaskadded;
+
 #endif

@@ -18,6 +18,7 @@
 #include <stdio.h>
 #include "ai/aggressionmanager.h"
 #include "main/raceprogress.h"
+#include "main/gamedatarecords.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -1461,9 +1462,6 @@ void cGameData::func_00164F78(int id, bool value)
 
 INCLUDE_ASM("main/gamedata", endRace__9cGameData);
 #ifdef SKIP_ASM
-// Puts an entry in the list where its value belongs; 0 when it isn't good enough.
-tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
-
 // Ends a race: enters the riders of the players in the course's record lists.
 void cGameData::endRace()
 {

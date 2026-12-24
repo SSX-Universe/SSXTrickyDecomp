@@ -601,6 +601,7 @@ segments:
       - [0x2473d8, .data, main/loadmodules]
       - [0x247410, .data, bx/math3d]
       - [0x247480, data, render/vu0patch]
+      - [0x247484, data, intersect/worldline]
       - [0x247488, .data, world/coursedata]
       - [0x248080, .data, fe/fe3dscene]
       - [0x248208, data, fe/fe3danim]

@@ -15,6 +15,7 @@
 #include "sort.h"
 #include "eekernel.h"
 #include "memmove.h"
+#include "bx/bxutil.h"
 #include "realmem.h"
 
 int func_002FD478(const char* a, const char* b, int length);

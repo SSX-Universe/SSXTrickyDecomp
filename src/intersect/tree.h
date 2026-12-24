@@ -1,6 +1,7 @@
 #ifndef INTERSECT_TREE_H
 #define INTERSECT_TREE_H
 
+#include "intersect/treedef.h"
 #include "math/matrix3.h"
 #include "math/vector.h"
 
@@ -8,8 +9,6 @@ class cBoarderSphereTree;
 struct tSphTreeInfo;
 
 // The names in this file are SSX 3's and its PSP build's; SphereTree and bxSphereTree are RTTI names as well.
-
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 
 // Run-length encodes len bytes of in into out; returns the encoded size.
 int sphTreeRLE(unsigned char* out, unsigned char* in, int len, int minRun);
@@ -99,14 +98,6 @@ public:
         return gIsPointInsideTri(a, b, c, center, 0.0001f);
     }
     void populateSortAxis(const t4Vector& direction);
-
-    // Compressed trees are unpacked into a cache buffer before use.
-    void decompressTree()
-    {
-        if (treeInfo->isCompressed) {
-            treeInfo->bitTree = AllocBuf(treeInfo);
-        }
-    }
 
     /* 0x10 */ t4Vector axis[8];
     /* 0x90 */ t4Vector transCenter;
