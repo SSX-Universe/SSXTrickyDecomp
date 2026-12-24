@@ -2945,7 +2945,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235170__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00235170(cBoarder* rider, int which)
 {
-    if (rider->Unknown418 < 0 && !(rider->AirPredictor.Unknown44 < 3.0f) &&
+    if (rider->Unknown418 < 0 && !(rider->AirPredictor.getUnknown44() < 3.0f) &&
         (rider->Unknown41C == 1 || GetFocusRider(-1) == rider) && rider->Unknown418 < 0 && SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
         if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {

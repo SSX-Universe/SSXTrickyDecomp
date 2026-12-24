@@ -132,16 +132,36 @@ public:
     {
         copyText(gResultsText[group][index], text);
     }
-    // These four format a number into a text of the table; defined in the unit (their string literals would
-    // otherwise be emitted in every build of it).
+    // These four format a number into a text of the table. Retail has their strings once for every file that includes the
+    // header (ui/hudoverlay and _Unknown/tu_002307F0 too). In the build made of retail's asm those copies are in the data
+    // already, so the bodies are left out there.
+#ifdef SKIP_ASM
     // Descriptive name: Writes a number into a cell of the results table.
+    void setColumnText(int group, int index, int value)
+    {
+        usprintf(gResultsText[group][index], "%d", value);
+    }
+    // Descriptive name: Writes a number and a suffix into a cell of the results table.
+    void setColumnText(int group, int index, int value, const char* suffix)
+    {
+        usprintf(gResultsText[group][index], "%d%s", value, suffix);
+    }
+    // Descriptive name: Writes a number into a cell of the results table.
+    void setColumnText(int group, int index, float value)
+    {
+        usprintf(gResultsText[group][index], "%f", value);
+    }
+    // Descriptive name: Writes a number and a suffix into a cell of the results table.
+    void setColumnText(int group, int index, const char* suffix, float value)
+    {
+        usprintf(gResultsText[group][index], "%f%s", value, suffix);
+    }
+#else
     void setColumnText(int group, int index, int value);
-    // Descriptive name: Writes a number and a suffix into a cell of the results table.
     void setColumnText(int group, int index, int value, const char* suffix);
-    // Descriptive name: Writes a number into a cell of the results table.
     void setColumnText(int group, int index, float value);
-    // Descriptive name: Writes a number and a suffix into a cell of the results table.
     void setColumnText(int group, int index, const char* suffix, float value);
+#endif
 };
 
 // The overlays derived from cResultsOverlay (RTTI names; the type-info functions call cResultsOverlay's).
@@ -188,7 +208,7 @@ public:
     void func_001B0BB8();
     int func_001B0998(tResultsRider* rider);
     int func_001B1278(tResultsRider* rider, int line);
-    void func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height);
+    void func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align);
     void func_001B16F0();
     void func_001B1AA8();
     void func_001B1BA8();

@@ -6,6 +6,7 @@
 // Descriptive file name (the real one isn't known). fe/fe3dwgroup.h includes this between its list
 // operators, where retail's order puts it: include fe/fe3dstate.h.
 
+class cFE3DWGroup;
 class cFE3DWidget;
 class cFE3DMenu;
 struct tOverlayRecord;
@@ -96,7 +97,7 @@ public:
     // Descriptive name: Returns the group that holds all of the screen's widgets.
     cFE3DGroup* getRootGroup() { return Unknown34; }
     // Descriptive name: Returns the panel that holds the menu.
-    cFE3DWidget* getMenuPanel() { return Unknown38; }
+    cFE3DWGroup* getMenuPanel() { return Unknown38; }
     // Descriptive name: Returns the screen's menu.
     cFE3DMenu* getMenu() { return Unknown3C; }
     // Descriptive name: Returns the panel with the title.
@@ -159,7 +160,7 @@ public:
     /* 0x2E */ char Unknown2E;
     /* 0x30 */ cFE3DWidget* Unknown30;
     /* 0x34 */ cFE3DGroup* Unknown34;
-    /* 0x38 */ cFE3DWidget* Unknown38;
+    /* 0x38 */ cFE3DWGroup* Unknown38;
     /* 0x3C */ cFE3DMenu* Unknown3C;
     /* 0x40 */ cFE3DWidget* Unknown40;
     /* 0x44 */ cFE3DWidget* Unknown44;

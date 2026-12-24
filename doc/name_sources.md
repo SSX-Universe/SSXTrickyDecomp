@@ -62,7 +62,8 @@ count takes every `jal` target as a function start).
 
 - **Named (38).** The classes whose vtables sit in the file's `.rodata` all have one SSX 3 source file, so the
   file takes that name (`input/ps2pad`, `sound/musicsys`, `util/menu`, …). In one group the classes named two
-  files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`). One group, `render/ps2graphicsman`,
+  files whose methods don't overlap, so it was split (`ai/ai`, then `ai/aistate`; joined again on 2026-12-24, see
+  `doc/evidence/text_gap_borders.md`). One group, `render/ps2graphicsman`,
   holds the methods of four SSX 3 files that overlap. It takes the file with the most methods (110 of 136), and
   may really be several files.
 - **Unnamed (136).** These are bounded the same way but have no SSX 3 file, and are kept as `_Unknown/tu_XXXXXXXX`.
@@ -440,6 +441,12 @@ They can't pair in objdiff as they are: with no public symbol, GCC names the ini
 (`_GLOBAL_$I$obj_current_<unit>.o...` plus a generated suffix), and no evidence gives a global these files defined.
 `tu_0010AFE8` with `ui/overlaycolours.h` already compiles to retail's instructions (apart from the unlinked `.bss`
 addends and the alignment nop). Counting them needs a tool that pairs a unit's only initialiser, not a split change.
+
+### Split pass 11 (2026-12-24)
+
+| Old unit or range | New file | Evidence |
+|---|---|---|
+| `_Unknown/tu_0018E850` | `replay/replay` | both hold `cReplay`, and nothing ends a file at 0x18F020. `cReplay`'s constructor, destructor and `reset` (0x18E850-0x18F020) use `cUnknown195440::clear`, `func_001956C8` and the destructors of `cUnknown193A78` and `cReplayFrame`. A file of their own would have its copies of these inline functions at its end; retail has one set, after `replay/replay`'s static initialiser (0x195690-0x195730). Compiled as one file, they come out there in retail's order. The static initialiser is now named after the file's first function (`_GLOBAL_$I$__7cReplayiii`) |
 
 ### Split pass check: `object/railmannode` stays one unit (2026-12-19)
 
