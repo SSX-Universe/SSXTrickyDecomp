@@ -64,8 +64,8 @@ extern tResultsColour gResultsRowColours[16];
 extern float gResultsRowPositions[17];
 // Descriptive name: The x of the edges between the results columns.
 extern float gResultsColumnPositions[9];
-// Descriptive name: The x at which the rows of the results start.
-extern float gResultsRowLeft;
+// Descriptive name: the y of the headings, with the rows of the results below it.
+extern float gResultsHeadingY;
 // Descriptive name: The results screens' texts, by group and index, 64 characters each.
 extern unsigned short gResultsText[8][16][64];
 // Descriptive name: The heading of each results column.
@@ -103,7 +103,7 @@ public:
     cResultsOverlay();
     virtual ~cResultsOverlay() {}
     // Descriptive name: Sets where the rows of the results table start and the space between them.
-    void setRowLayout(float x, float spacing);
+    void setRowLayout(float y, float spacing);
     // Descriptive name: Draws the backdrop and the header of the results table.
     void drawHeader(float x);
     // Descriptive name: draws the line between the two columns of the results.
@@ -254,9 +254,9 @@ public:
     void setupTimedRaceResults();
     // Descriptive name: the results page of a showoff.
     void setupShowoffResults();
-    // Descriptive name: writes a rider's figures in a showoff, returns the number of columns.
+    // Descriptive name: writes a rider's figures in a showoff, returns the number of rows.
     int setShowoffStats(tResultsRider* rider);
-    // Descriptive name: writes a rider's figures in a freeride, returns the number of columns.
+    // Descriptive name: writes a rider's figures in a freeride, returns the number of rows.
     int setFreerideStats(tResultsRider* rider, int line);
     // Descriptive name: writes the title and the name of a rider's best trick; align is 0 for left, 2 for right.
     void drawBestTrick(tResultsRider* rider, float x, float y, float width, float height, int align);
@@ -264,7 +264,7 @@ public:
     void setupFreerideResults();
     // Descriptive name: the results page of a lesson.
     void setupLessonResults();
-    // Descriptive name: sets the text for the medal the rider has now against the one before the race.
+    // Descriptive name: sets the text about the medal just won, against the best one the rider holds.
     void setMedalText();
 
     /* 0x00 */ // pointers to the virtual bases cResultsOverlay and cSaveOverlay

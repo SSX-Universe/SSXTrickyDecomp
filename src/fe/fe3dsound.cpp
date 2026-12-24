@@ -18,7 +18,7 @@ static inline void updateScene()
     cAppMan::TheAppMan->FE3D->Scene.update();
     while (!graphics->IsRenderReady()) {
     }
-    cAppMan::TheAppMan->FE3D->unknownSlot6();
+    cAppMan::TheAppMan->FE3D->render();
 }
 #endif
 

@@ -1781,7 +1781,7 @@ INCLUDE_ASM("main/gamedata", allocReplayFile__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::allocReplayFile()
 {
-    ReplayFileSize = 0x80000;
-    ReplayFile = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
+    ReplayFileSize = kReplayFileSize;
+    ReplayFile = REAL__MEM_alloc("Replay load", kReplayFileSize, 0x10);
 }
 #endif

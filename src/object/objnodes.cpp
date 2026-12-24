@@ -60,8 +60,8 @@ void func_001C72E8(cGame* game)
         game->FrameRate = 0.0f;
     }
     int now = cAppMan::TheAppMan->TimerTick;
-    int last = game->Unknown6C;
-    game->Unknown6C = now;
+    int last = game->LastDrawTick;
+    game->LastDrawTick = now;
     int ticks = now - last;
     if (ticks > 0) {
         game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
@@ -90,8 +90,8 @@ void func_001C72E8(cGame* game)
     for (int i = 0; i < game->NumViews; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
-        graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
-                                         (game->Views + game->CurrentView)->View.Unknown54, farZ);
+        graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.HalfFieldOfView,
+                                         (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
         int layer = graphics->GetDrawLayer();
@@ -103,8 +103,8 @@ void func_001C72E8(cGame* game)
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
-        if (game->Views[game->CurrentView].View.Unknown58 > lastPicture) {
-            lastPicture = game->Views[game->CurrentView].View.Unknown58;
+        if (game->Views[game->CurrentView].View.LastPicture > lastPicture) {
+            lastPicture = game->Views[game->CurrentView].View.LastPicture;
         }
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {

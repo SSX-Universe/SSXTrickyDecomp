@@ -754,7 +754,7 @@ INCLUDE_ASM("fe/fe3dscene", _$_5cFE3D);
 cFE3D::~cFE3D()
 {
     Stage.closeVenue();
-    cAppMan::TheAppMan->Unknown72C->stop();
+    cAppMan::TheAppMan->TransitionMan->stop();
     for (int i = 0; i < RIDER_COUNT; i++) {
         Characters[i]->removeFromList();
         delete Characters[i];
@@ -803,9 +803,9 @@ void cFE3D::setNumPlayers(char value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", unknownSlot2__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", loseFocus__5cFE3D);
 #ifdef SKIP_ASM
-int cFE3D::unknownSlot2()
+int cFE3D::loseFocus()
 {
     if (!Sound->isNarratorDone()) {
         return 0;
@@ -1026,7 +1026,7 @@ void cFE3D::Init()
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.NextScreen) {
     case NEXT_RIDER_SETUP:
-        startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->TransitionMan, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
     case NEXT_INTRO:
     case NEXT_FRONT_END:
@@ -1042,9 +1042,9 @@ void cFE3D::Init()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", render__5cFE3D);
 #ifdef SKIP_ASM
-int cFE3D::unknownSlot6()
+int cFE3D::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (!graphics->IsRenderReady()) {
@@ -1055,7 +1055,7 @@ int cFE3D::unknownSlot6()
     }
     if (Video == 0 && StateStack.OpenStates.last() != 0
         && static_cast<cFE3DState*>(StateStack.OpenStates.last())->getStateType() != 0xC) {
-        cAppMan::TheAppMan->Unknown72C->renderFade();
+        cAppMan::TheAppMan->TransitionMan->renderFade();
         if (Leaving) {
             return 1;
         }
@@ -1101,11 +1101,11 @@ int cFE3D::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", update__5cFE3D);
 #ifdef SKIP_ASM
-void cFE3D::unknownSlot5()
+void cFE3D::update()
 {
-    cAppMan::TheAppMan->Unknown72C->update();
+    cAppMan::TheAppMan->TransitionMan->update();
     VideoStreams->update();
     if (Leaving) {
         if (Leaving == 1) {
@@ -1289,7 +1289,7 @@ INCLUDE_ASM("fe/fe3dscene", getCharacterOffset__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", setCharacterOffset__5cFE3DRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dscene", unknownSlot3__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", isRunning__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", isLeaving__5cFE3D);
 

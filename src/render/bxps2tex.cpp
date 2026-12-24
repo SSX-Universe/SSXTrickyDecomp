@@ -1717,7 +1717,7 @@ unsigned long* cPS2DrawStateMan::BuildChain(unsigned long*& chain)
         }
     }
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game && game->unknownSlot3()) {
+    if (game && game->isRunning()) {
         texMan->EnsureResident(cAppMan::TheAppMan->EffectsLoader->Textures[28], 1, chain);
     }
     *chain++ = DMA_END(0);

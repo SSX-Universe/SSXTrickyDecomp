@@ -59,7 +59,7 @@ INCLUDE_ASM("bx/appman", startLoadModule__7cAppManP11cLoadModule);
 void cAppMan::startLoadModule(cLoadModule* module)
 {
     Module = module;
-    module->unknownSlot1();
+    module->load();
 }
 #endif
 
@@ -81,10 +81,10 @@ inline void cAppMan::runOneModule()
     Pads->flush();
     for (;;) {
         SYNCTASK_run(0);
-        if (Quit || (!done && Module && Module->unknownSlot2())) {
+        if (Quit || (!done && Module && Module->continueLoad())) {
             done = 1;
         }
-        if (done && ActiveModule->unknownSlot2()) {
+        if (done && ActiveModule->loseFocus()) {
             delete ActiveModule;
             ActiveModule = 0;
             if (!Quit) {
@@ -95,9 +95,9 @@ inline void cAppMan::runOneModule()
         }
         while (Pads->GetInputs()) {
             steps++;
-            ActiveModule->unknownSlot5();
+            ActiveModule->update();
             if (!gRenderAfterUpdates) {
-                ActiveModule->unknownSlot6();
+                ActiveModule->render();
             }
             if (steps >= MaxUpdateSteps) {
                 Pads->flush();
@@ -105,7 +105,7 @@ inline void cAppMan::runOneModule()
             }
         }
         if (gRenderAfterUpdates) {
-            if (!steps || !ActiveModule->unknownSlot6()) {
+            if (!steps || !ActiveModule->render()) {
                 ExecutionMan->wait();
             } else {
                 steps = 0;
@@ -174,7 +174,7 @@ void cAppMan::OnVBlankEnd()
         updateLoadModule();
         break;
     case kLoadEnd:
-        if (Module->unknownSlot3()) {
+        if (Module->loseFocus()) {
             LoadState = kLoadIdle;
         } else {
             updateLoadModule();
@@ -190,9 +190,9 @@ INCLUDE_ASM("bx/appman", updateLoadModule__7cAppMan);
 void cAppMan::updateLoadModule()
 {
     while (Pads->GetInputs()) {
-        Module->unknownSlot5();
+        Module->update();
     }
-    Module->unknownSlot6();
+    Module->render();
 }
 #endif
 

@@ -20,8 +20,8 @@
 
 INCLUDE_ASM("main/gamerender", renderModels__FP11cCourseData);
 #ifdef SKIP_ASM
-// Draws the instances of the groups in view.
-void renderModels(cCourseData* obj)
+// Draws the models in the terrain groups in view. The showoff has gems among them, which come last in each node's list.
+void renderModels(cCourseData* courseData)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 2, 0.01f);
@@ -29,15 +29,15 @@ void renderModels(cCourseData* obj)
     for (int i = 0; i < 128; i++) {
         gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
     }
-    for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+    for (int i = 0; i < kMaxTerrainGroups; i++) {
+        tPS2TGroup* group = courseData->Unknown3C.getGroup(i);
         if (!group) {
             break;
         }
         if (!group->NodesInView) {
             continue;
         }
-        for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
+        for (int j = 0; j < courseData->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Nodes[j];
             int count;
             if (gGameData.getRoster()->Mode == kGameModePracticeShowoff ||
@@ -70,7 +70,7 @@ void renderModels(cCourseData* obj)
 INCLUDE_ASM("main/gamerender", renderInstance__FP11cCourseDataP15tInstanceRecordPC8t4MatrixP10tLightMats);
 #ifdef SKIP_ASM
 // Draws an instance with a transform and lights of the caller's.
-void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
+void renderInstance(cCourseData* courseData, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
 {
     tModelRecord* model = inst->m_Model;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -83,21 +83,20 @@ void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* tra
 
 INCLUDE_ASM("main/gamerender", addHalos__FP11cCourseDataP14cLensFXObjNode);
 #ifdef SKIP_ASM
-// Gives the lens effects the lights in view that have a halo.
-// Descriptive name: Adds the halos of the lights.
-void addHalos(cCourseData* obj, cLensFXObjNode* node)
+// Descriptive name: gives the lens effects the lights in view that have a halo.
+void addHalos(cCourseData* courseData, cLensFXObjNode* node)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    const cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
-    for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
+    const cCourseConf* conf = cAppMan::TheAppMan->Game->CourseConf;
+    for (int i = 0; i < kMaxTerrainGroups; i++) {
+        tPS2TGroup* group = courseData->Unknown3C.getGroup(i);
         if (!group) {
             break;
         }
         if (!group->NodesInView) {
             continue;
         }
-        for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
+        for (int j = 0; j < courseData->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* inode = &group->Nodes[j];
             if (group->NodesInView >> j & 1) {
                 int count = inode->NumLightsInside;
@@ -107,7 +106,7 @@ void addHalos(cCourseData* obj, cLensFXObjNode* node)
                         t4Vector pos(light->m_fvWorldPos, 1.0f);
                         if (!graphics->GetOutCode(pos)) {
                             t4Vector viewPos = graphics->GetView() * pos;
-                            if (viewPos.Vector.Z < course->HaloDistance) {
+                            if (viewPos.Vector.Z < conf->HaloDistance) {
                                 node->func_001CC088(light, viewPos.Vector.Z);
                             }
                         }
@@ -146,13 +145,13 @@ INCLUDE_ASM("main/gamerender", renderPatches__FP11cCourseData);
 #ifdef SKIP_ASM
 // Adds the patches of the terrain groups in view to the patch manager, each edge with a level of detail that falls
 // with the distance of its two corners from the camera.
-void renderPatches(cCourseData* obj)
+void renderPatches(cCourseData* courseData)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    bool skip = false;
+    bool skipShowoffOnly = false;
     float nearLevel = 3.0f;
-    float farLevel = 1.0f;
+    float farLevel = 1.0f; // the levels count up towards the camera; levels[] turns them into the patch manager's
     float nearLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetNearLOD();
     float farLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetFarLOD();
     nearLod = nearLod * nearLod * 2.0f;
@@ -175,14 +174,14 @@ void renderPatches(cCourseData* obj)
 
     graphics->clearPatches();
     if (gGameData.Roster.Mode != kGameModePracticeShowoff) {
-        skip = gGameData.Roster.Mode != kGameModeCircuitShowoff;
+        skipShowoffOnly = gGameData.Roster.Mode != kGameModeCircuitShowoff;
     }
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
+    for (int i = 0; i < kMaxTerrainGroups && (group = courseData->Unknown3C.getGroup(i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }
-        for (int j = 0; j < obj->Resolver.RefMan.Table->NumINodes; j++) {
+        for (int j = 0; j < courseData->Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* node = &group->Nodes[j];
             if (node->NumPatchesInside == 0) {
                 continue;
@@ -195,7 +194,7 @@ void renderPatches(cCourseData* obj)
             long numPatches = node->NumPatchesInside;
             for (long k = 0; k < numPatches; k++, patches++) {
                 tPatchRecord* patch = *patches;
-                if (patch->m_iFlags < 0 && skip) {
+                if (patch->m_iFlags < 0 && skipShowoffOnly) {
                     continue;
                 }
                 bool clipped;
