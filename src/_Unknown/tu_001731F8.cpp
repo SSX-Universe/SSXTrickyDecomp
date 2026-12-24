@@ -22,7 +22,7 @@ struct tCamModeName {
 #include "replay/replay.h"
 #include "stdio.h"
 #include "string.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "path/pathsys.h"
 
 #include "ui/overlaycolours.h"
@@ -599,7 +599,7 @@ void cBxCamera::useCamera(const char* name)
 #endif
 
 // The first part of the unit's .data (doc/data_sections.md): in retail it lies before the guards of blendCameras' statics.
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 
 extern cBxCamera D_00335730;
 cBxCamera* D_003365F0 = &D_00335730;

@@ -12,7 +12,7 @@
 #include "ui/saveoverlay.h"
 #include "util/menu.h"
 #include "bx/bxutil.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "replay/replay.h"
 #include "string.h"
 #include "input/input.h"

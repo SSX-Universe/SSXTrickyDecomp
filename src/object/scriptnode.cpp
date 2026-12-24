@@ -9,7 +9,7 @@
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
-#include "camera/camera.h"
+#include "camera/bxcamera.h"
 #include "realmem.h"
 #include "string.h"
 #ifdef SKIP_ASM
