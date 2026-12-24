@@ -42,7 +42,7 @@
 #include "render/graphicsman.h"
 #include "sound/bxaudio.h"
 #include "video/videostreamman.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "object/lensfx.h"
 
 
@@ -1063,7 +1063,7 @@ int cFE3D::unknownSlot6()
         graphics->IdentityView();
         graphics->SetBlendMode(3);
         graphics->SetPixelTest(2, 2, 0.08f);
-        gShapeRenderer.Unknown10 = 2.0f;
+        gShapeRenderer.Depth = 2.0f;
         graphics->SetAlphaSort(1, 0);
         Scene.renderText();
         graphics->SetAlphaSort(saved, 0);

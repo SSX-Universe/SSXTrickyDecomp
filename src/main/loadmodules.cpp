@@ -25,7 +25,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #endif
 
 
@@ -2499,7 +2499,7 @@ void cRiderRankingLoad::unknownSlot8()
 
 INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$formatLoadTime__FiPUs);
 
-INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("main/loadmodules", func_00250000__9c2DRenderRC5tARGB);
 
 INCLUDE_RODATA("main/loadmodules", _vt$17cRiderRankingLoad);
 

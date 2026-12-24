@@ -8,7 +8,7 @@
 #include "render/font.h"
 #include "stdio.h"
 #include "ui/textblock.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "realmem.h"
 #include "string.h"
 
@@ -1976,9 +1976,9 @@ INCLUDE_ASM("util/menu", _GLOBAL_$D$__9cMenuItemi);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$__9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
+INCLUDE_ASM("util/menu", func_0018DF38__9c2DRenderRC5tRect);
 
-INCLUDE_ASM("util/menu", func_0018DF60__14cUnknown337FE8fG4tRGB);
+INCLUDE_ASM("util/menu", func_0018DF60__9c2DRenderfG4tRGB);
 
 INCLUDE_ASM("util/menu", func_0018DF70);
 
@@ -2150,9 +2150,9 @@ INCLUDE_ASM("util/menu", __tf9cMenuItem);
 
 INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
 
-INCLUDE_ASM("util/menu", func_0018E818__14cUnknown337FE8ffff);
+INCLUDE_ASM("util/menu", func_0018E818__9c2DRenderffff);
 
-INCLUDE_ASM("util/menu", func_0018E830__14cUnknown337FE8fff);
+INCLUDE_ASM("util/menu", func_0018E830__9c2DRenderfff);
 
 INCLUDE_RODATA("util/menu", D_0038A070);
 

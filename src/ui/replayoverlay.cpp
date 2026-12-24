@@ -32,7 +32,7 @@
 #include "replay/replay.h"
 #include "ui/textblock.h"
 #include "render/font.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 // The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -1570,7 +1570,7 @@ int cReplayOverlay::getInput()
 
 INCLUDE_ASM("ui/replayoverlay", _GLOBAL_$I$__21cReplayControlOverlay);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0560__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/replayoverlay", func_001F0560__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F0578__14cReplayOverlay);
 

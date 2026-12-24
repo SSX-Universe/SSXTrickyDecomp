@@ -346,7 +346,7 @@ void cAIUnknown3E0PartA320::render()
                     t4Vector point = getPoint(&strip, k, time);
                     vertices[count].U = along * 3.0f;
                     vertices[count].V = lastV;
-                    vertices[count].Unknown08 = 1.0f;
+                    vertices[count].Q = 1.0f;
                     vertices[count].R = red;
                     vertices[count].G = green;
                     vertices[count].B = blue;
@@ -355,7 +355,7 @@ void cAIUnknown3E0PartA320::render()
                     count++;
                     vertices[count].U = along * 3.0f;
                     vertices[count].V = v;
-                    vertices[count].Unknown08 = 1.0f;
+                    vertices[count].Q = 1.0f;
                     vertices[count].R = red;
                     vertices[count].G = green;
                     vertices[count].B = blue;
@@ -941,7 +941,7 @@ void cAIUnknown3E0Part1C20::render()
         for (int i = 0; i < 4; i++) {
             fan[count].U = newest.Unknown90 + 1.0f;
             fan[count].V = 0.5f;
-            fan[count].Unknown08 = 1.0f;
+            fan[count].Q = 1.0f;
             fan[count].R = red;
             fan[count].G = green;
             fan[count].B = blue;
@@ -950,7 +950,7 @@ void cAIUnknown3E0Part1C20::render()
             count++;
             fan[count].U = newest.Unknown90;
             fan[count].V = 0.98f - i * 0.32f;
-            fan[count].Unknown08 = 1.0f;
+            fan[count].Q = 1.0f;
             fan[count].R = red;
             fan[count].G = green;
             fan[count].B = blue;
@@ -972,7 +972,7 @@ void cAIUnknown3E0Part1C20::render()
                 int alpha = static_cast<int>(particle->Unknown80.Values[0] * left * 128.0f);
                 vertices[count].U = particle->Unknown90;
                 vertices[count].V = 0.98f - (band - 1) * 0.32f;
-                vertices[count].Unknown08 = 1.0f;
+                vertices[count].Q = 1.0f;
                 vertices[count].R = red;
                 vertices[count].G = green;
                 vertices[count].B = blue;
@@ -981,7 +981,7 @@ void cAIUnknown3E0Part1C20::render()
                 count++;
                 vertices[count].U = particle->Unknown90;
                 vertices[count].V = 0.98f - band * 0.32f;
-                vertices[count].Unknown08 = 1.0f;
+                vertices[count].Q = 1.0f;
                 vertices[count].R = red;
                 vertices[count].G = green;
                 vertices[count].B = blue;
@@ -1728,7 +1728,7 @@ void cBoardTrailRing::renderSide(int side)
         vertices[count].G = 0x80;
         vertices[count].A = left;
         vertices[count].B = 0x80;
-        vertices[count].Unknown08 = 1.0f;
+        vertices[count].Q = 1.0f;
         vertices[count].U = leftU;
         vertices[count].V = 0.0f;
         last[0] = &vertices[count];
@@ -1738,7 +1738,7 @@ void cBoardTrailRing::renderSide(int side)
         vertices[count].G = 0x80;
         vertices[count].A = right;
         vertices[count].B = 0x80;
-        vertices[count].Unknown08 = 1.0f;
+        vertices[count].Q = 1.0f;
         vertices[count].U = rightU;
         vertices[count].V = 0.0f;
         last[1] = &vertices[count];
@@ -1790,7 +1790,7 @@ void cBoardTrailRing::renderSide(int side)
         vertices[count].G = 0x80;
         vertices[count].A = left;
         vertices[count].B = 0x80;
-        vertices[count].Unknown08 = 1.0f;
+        vertices[count].Q = 1.0f;
         vertices[count].U = leftU;
         vertices[count].V = odd ? 1.0f : 0.0f;
         last[0] = &vertices[count];
@@ -1800,7 +1800,7 @@ void cBoardTrailRing::renderSide(int side)
         vertices[count].G = 0x80;
         vertices[count].A = right;
         vertices[count].B = 0x80;
-        vertices[count].Unknown08 = 1.0f;
+        vertices[count].Q = 1.0f;
         vertices[count].U = rightU;
         vertices[count].V = odd ? 1.0f : 0.0f;
         last[1] = &vertices[count];
@@ -1834,7 +1834,7 @@ void cPlayerIndicator::init()
 {
     for (int i = 0; i < 8; i++) {
         Unknown040[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-        Unknown0C0[i].Unknown08 = 1.0f;
+        Unknown0C0[i].Q = 1.0f;
     }
     Unknown240 = 20000.0f;
     Unknown244 = -130.90843f;

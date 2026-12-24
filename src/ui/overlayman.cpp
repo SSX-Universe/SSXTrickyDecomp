@@ -36,7 +36,7 @@
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include "realmem.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 #include "ui/overlayrecord.h"
 
 #ifdef SKIP_ASM
@@ -331,7 +331,7 @@ void cOverlayMan::render()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->SetBlendMode(0);
-    gShapeRenderer.Unknown10 = 0.15f;
+    gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(2, 2, 0.08f);
     for (int i = 0; i < 19; i++) {
@@ -1162,7 +1162,7 @@ void cBackdropOverlay::drawBackdrop(float height, int layer)
         PanelHeight = height;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    gShapeRenderer.Unknown10 = 0.15f;
+    gShapeRenderer.Depth = 0.15f;
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(2, 2, 0.08f);
     graphics->SetBlendMode(3);
@@ -6244,7 +6244,7 @@ void cHelpRaceOverlay::renderFront()
 
 INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$D_003381E8);
 
-INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
+INCLUDE_ASM("ui/overlayman", func_001BDA18__9c2DRenderRC5tARGB);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayb);
 
@@ -6571,7 +6571,7 @@ INCLUDE_ASM("ui/overlayman", func_001C02C8__FPvi);
 
 INCLUDE_ASM("ui/overlayman", func_001C02E8__FPv);
 
-INCLUDE_ASM("ui/overlayman", func_001C0328__14cUnknown337FE8ffff);
+INCLUDE_ASM("ui/overlayman", func_001C0328__9c2DRenderffff);
 
 // The x of the marker of each place.
 extern const float kPlaceMarkerPositions[6] = {

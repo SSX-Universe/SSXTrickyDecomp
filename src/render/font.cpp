@@ -14,7 +14,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include "ui/overlaycolours.h"
-#include "render/unknown337fe8.h"
+#include "render/2drender.h"
 
 
 // Descriptive name: Counts down the frames to the text cursor's next change.
@@ -167,7 +167,7 @@ void cFont::text(float x, float y, const char* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Depth);
 }
 #endif
 
@@ -184,7 +184,7 @@ void cFont::text(float x, float y, const unsigned short* str, float scale)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
-                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Unknown10);
+                           1.0f / TextureHeight, gShapeRenderer.Colour, gShapeRenderer.Depth);
 }
 #endif
 
