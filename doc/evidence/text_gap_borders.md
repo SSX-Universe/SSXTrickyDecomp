@@ -106,8 +106,8 @@ from splat's empty functions and are no evidence of a file.
 | 228F88-228FB0 | `_Unknown/tu_00228F88` | static initialiser 0x228E38; type info 0x228EB8; per-file copy of __builtin_delete 0x228F48 end the file before it | `sound/streamsys` |
 | 22A3C8-22A470 | `_Unknown/tu_0022A3C8` | type info 0x22A2F8; per-file copy of __builtin_delete 0x22A388 end the file before it | - |
 | 22A470-22A6D8 | `_Unknown/tu_0022A470` | static initialiser 0x22A3C8 ends the file before it | `_Unknown/tu_0022A6D8` |
-| 22E4E0-22E550 | `_Unknown/tu_0022E4E0` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `_Unknown/tu_0022E550` |
-| 22E5A8-22E6A8 | `_Unknown/tu_0022E5A8` | none: it starts where the unit before ends | `_Unknown/tu_0022E550` |
+| 22E4E0-22E550 | `_Unknown/tu_0022E4E0` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `_Unknown/tu_0022E550` (not proved) |
+| 22E5A8-22E6A8 | `_Unknown/tu_0022E550` (`_Unknown/tu_0022E5A8` until split pass 11) | none: it starts where the unit before ends | - |
 | 22E6A8-2307F0 | `_Unknown/tu_0022E6A8` | static initialiser 0x22E628 ends the file before it | `_Unknown/tu_002307F0` |
 | 2356A0-235D58 | `_Unknown/tu_002307F0` (`_Unknown/tu_002356A0` until split pass 11) | none: it starts where the unit before ends | - |
 | 235F48-235FC8 | `_Unknown/tu_00235F48` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
