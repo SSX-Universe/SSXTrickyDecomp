@@ -9,18 +9,25 @@
 
 struct TAPSTRUCTtag;
 
-// A buffered read request on a stream. Size 0x124 on the PS2.
+// STREAMHEADERtag::id while the stream is valid: "STRM". Descriptive name.
+#define STREAMID 0x4D525453
+
+// STREAMCHUNKHDR::type of the stream's own marks. Descriptive names.
+#define STREAMCHUNK_WRAP -1 // the data goes on at the start of the buffer
+#define STREAMCHUNK_FREE -2 // released, or meant for no tap
+
+// A buffered read request on a stream. Size 0x124 on the PS2. The names from frommemory on are descriptive.
 struct REQUESTSTRUCTtag {
     /* 0x000 */ int id;       // low byte: index in the stream's request array
-    /* 0x004 */ int active;   // cleared when the request is freed; 3 and 4 are later states (readcallback)
+    /* 0x004 */ int active;   // STREAMREQ_...
     /* 0x008 */ REQUESTSTRUCTtag* prevreq;
     /* 0x00C */ REQUESTSTRUCTtag* nextreq;
-    /* 0x010 */ int Unknown10;      // 1: read up to Unknown118 instead of until a short read (readcallback)
-    /* 0x014 */ char Unknown14[0x100]; // the queued file's name (STREAM_queuefile copies up to 0xFF chars)
-    /* 0x114 */ char* Unknown114;   // STREAM_queuemem's data
-    /* 0x118 */ int Unknown118;     // STREAM_queuefile's offset; the offset reads stop at when Unknown10 is 1
-    /* 0x11C */ int Unknown11C;     // STREAM_queuefile's id argument
-    /* 0x120 */ char* Unknown120;   // the stream's datatail when the request starts (startnextrequest)
+    /* 0x010 */ int frommemory;  // 1 for STREAM_queuemem's, 0 for a file
+    /* 0x014 */ char name[0x100]; // the file's
+    /* 0x114 */ char* data;      // of a request from memory: what is still to be copied
+    /* 0x118 */ int offset;      // where to start in the file; of a request from memory its size
+    /* 0x11C */ int endtype;     // the type of the chunk that ends the request
+    /* 0x120 */ char* start;     // where its data starts in the buffer
 };
 
 // Routes chunks whose (type & mask) == value to a tap. Size 0xC.
@@ -33,7 +40,7 @@ struct FILTERSTRUCTtag {
 // A chunk header in the stream data. Size 0x8.
 struct STREAMCHUNKHDR {
     /* 0x0 */ int type;
-    /* 0x4 */ int size;
+    /* 0x4 */ int size; // with the header; in the buffer the tap number is in the top byte until STREAM_get
 };
 
 // A stream. Size 0x178 (SSX 3 adds a word to the mutex and a read block size).
@@ -49,7 +56,7 @@ struct STREAMHEADERtag {
     /* 0x028 */ char* actualbufferstart;
     /* 0x02C */ char* bufferstart;
     /* 0x030 */ char* bufferend;
-    /* 0x034 */ int state;
+    /* 0x034 */ int state; // STREAM_...
     /* 0x038 */ int prioritylow;
     /* 0x03C */ int priorityhigh;
     /* 0x040 */ int greedylevel;

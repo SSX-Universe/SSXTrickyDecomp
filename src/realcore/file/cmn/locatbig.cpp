@@ -3,8 +3,12 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
+// The two formats of a big file's header, by its first bytes. An entry has the member's offset and size, 3 bytes each in
+// the first and 4 in the second, and then its name. Descriptive names.
+#define BIGTYPE_C0FB 1
+#define BIGTYPE_BIGF 2
 
-// A big-endian number of the given width (SSX 3's name).
+// A big-endian number of the given width.
 static inline unsigned int getm(const void* src, int bytes)
 {
     const unsigned char* s = static_cast<const unsigned char*>(src);
@@ -19,15 +23,15 @@ static inline unsigned int getm(const void* src, int bytes)
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_typeofheader);
 #ifdef SKIP_ASM
-// The BIG header type of data: 1 for the 16-bit-count format, 2 for "BIGF", or 0.
+// The BIG header type of data, or 0.
 int BIG_typeofheader(const void* data)
 {
     int type;
 
     if (getm(data, 2) == 0xC0FB) {
-        type = 1;
+        type = BIGTYPE_C0FB;
     } else {
-        type = getm(data, 4) == 0x42494746 ? 2 : 0;
+        type = getm(data, 4) == 0x42494746 ? BIGTYPE_BIGF : 0; // "BIGF"
     }
     return type;
 }
@@ -41,10 +45,10 @@ int BIG_sizeofheader(const void* data)
     int size = 0;
 
     switch (BIG_typeofheader(data)) {
-    case 1:
+    case BIGTYPE_C0FB:
         size = getm(header + 2, 2) + 4;
         break;
-    case 2:
+    case BIGTYPE_BIGF:
         size = getm(header + 12, 4);
         break;
     }
@@ -64,7 +68,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
     const char* entry;
 
     switch (BIG_typeofheader(data)) {
-    case 1:
+    case BIGTYPE_C0FB:
         entry = header + 6;
         while (entry < end) {
             if ((name == 0 && i == index) || (name != 0 && stricmp_(entry + 6, name) == 0)) {
@@ -80,7 +84,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
             entry = entry + func_002FD260(entry + 6) + 7;
         }
         break;
-    case 2:
+    case BIGTYPE_BIGF:
         entry = header + 16;
         while (entry < end) {
             if ((name == 0 && i == index) || (name != 0 && stricmp_(entry + 8, name) == 0)) {
@@ -109,7 +113,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateentry);
 #ifdef SKIP_ASM
-// BIG_locateentryz (SSX 3's BIG_locateentry).
+// The same as BIG_locateentryz.
 int BIG_locateentry(void* header, const char* name, int index, int* offset, int* size)
 {
     return reinterpret_cast<int>(BIG_locateentryz(header, name, index, offset, size));
@@ -189,7 +193,7 @@ void BIG_locatemany(const void* data, char* names, void** addresses)
     char* comma;
 
     do {
-        comma = func_002FCE78(names, ',');
+        comma = libc__strchr(names, ',');
         if (comma != 0) {
             *comma = 0;
         }
@@ -211,10 +215,10 @@ int BIG_count(const void* data)
     int count = 0;
 
     switch (BIG_typeofheader(data)) {
-    case 1:
+    case BIGTYPE_C0FB:
         count = getm(header + 4, 2);
         break;
-    case 2:
+    case BIGTYPE_BIGF:
         count = getm(header + 8, 4);
         break;
     }

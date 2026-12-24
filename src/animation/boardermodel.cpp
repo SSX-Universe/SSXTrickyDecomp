@@ -22,7 +22,7 @@
 #include "string.h"
 #include "bx/math3d.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 static inline t3vect& operator*=(t3vect& v, float scale)
 {
@@ -186,7 +186,7 @@ int cBoarderTextures::addName(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (func_002FD478(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, 4) == 0) {
             return i;
         }
     }
@@ -212,7 +212,7 @@ int cBoarderTextures::findTextureId(const char* name)
         return -1;
     }
     for (int i = 0; i < NumTextures; i++) {
-        if (func_002FD478(Names[i], name, 4) == 0) {
+        if (libc__strncmp(Names[i], name, 4) == 0) {
             return TextureIds[i];
         }
     }
@@ -689,7 +689,7 @@ void cBoarderModelPart::resolveTextures(cBoarderTextures* textures)
         tMdfMaterial* materials = Materials;
 
         for (int i = 0; i < Header->mNumMaterialGroups; i++) {
-            if (func_002FD478(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
+            if (libc__strncmp(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
                 materials[i].Flags |= 0x8000;
             }
             const tMaterialTextures* names = &Names[materials[i].TextureId];

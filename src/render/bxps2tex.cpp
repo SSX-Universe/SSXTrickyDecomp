@@ -19,7 +19,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 #define LN_2 0.6931472f
 
@@ -157,12 +157,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     int l = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
     int k = 0;
-    if (func_002FD478(name, "wrld", 4) == 0) {
+    if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
         lcm = LodLCM;
         l = LodL;
         k = LodK;
-    } else if (func_002FD478(name, "plr", 3) == 0) {
+    } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
         lcm = LodLCM;
         l = LodL;

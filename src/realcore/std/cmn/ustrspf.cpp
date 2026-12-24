@@ -4,10 +4,21 @@
 #include "ustr.h"
 #include "string.h"
 
+// output_number's flags. Descriptive names.
+#define FORMAT_PLUS 0x1         // +: a sign in front of a positive number too
+#define FORMAT_ALTERNATE 0x2    // #: 0 or 0x in front
+#define FORMAT_SPACE 0x4        // a space in front of a positive number
+#define FORMAT_ZERO 0x8         // 0: filled up with zeros
+#define FORMAT_LEFT 0x10        // -: at the left of its field
+#define FORMAT_UNSIGNED 0x20
+#define FORMAT_FLOAT 0x40       // f
+#define FORMAT_EXPONENT 0x80    // e
+#define FORMAT_GENERAL 0x100    // g
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", format_uint);
 #ifdef SKIP_ASM
+// Writes the digits of value backwards from end and returns where they start.
 unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
                               const unsigned short* digits)
 {
@@ -44,7 +55,7 @@ unsigned short* format_double(unsigned short* end, double value, int decimals)
     int sign;
     int i = 0;
     int used = 0;
-    char* digits = func_002FA330(value, decimals, &point, &sign);
+    char* digits = libc__fcvt(value, decimals, &point, &sign);
     int length = func_002FD260(digits);
     int total = point + decimals;
     for (; i != total + 1; i++) {
@@ -66,7 +77,6 @@ unsigned short* format_double(unsigned short* end, double value, int decimals)
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", output_number__FPPUsdiiiiPCUs);
 #ifdef SKIP_ASM
-// Partial (97.7%, SN compiler): only the registers of s and flags are swapped.
 // Formats one number at *out and advances it; returns the field's length.
 int output_number(unsigned short** out, double value, int base, int flags, int width, int precision,
                   const unsigned short* digits)
@@ -79,21 +89,21 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
 
     *s = 0;
     // The three float styles all go through the same writer.
-    if (flags & 0x40) {
-        if (flags & 0x80) {
+    if (flags & FORMAT_FLOAT) {
+        if (flags & FORMAT_EXPONENT) {
             s = format_double(s, value, precision);
-        } else if (flags & 0x100) {
+        } else if (flags & FORMAT_GENERAL) {
             s = format_double(s, value, precision);
         } else {
             s = format_double(s, value, precision);
         }
-    } else if (flags & 0x20) {
+    } else if (flags & FORMAT_UNSIGNED) {
         s = format_uint(s, static_cast<unsigned int>(value), base, digits);
     } else {
         s = format_int(s, static_cast<int>(value), base, digits);
     }
 
-    if ((flags & 0x18) == 8) {
+    if ((flags & (FORMAT_ZERO | FORMAT_LEFT)) == FORMAT_ZERO) {
         unsigned short zero = '0';
 
         for (int n = USTR_length(s); n < width; n++) {
@@ -101,31 +111,31 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
         }
     }
 
-    left = flags & 0x10;
-    if (base == 10 && !(flags & 0x20)) {
+    left = flags & FORMAT_LEFT;
+    if (base == 10 && !(flags & FORMAT_UNSIGNED)) {
         if (value < 0) {
             *--s = '-';
         }
-        if (value > 0 && (flags & 1)) {
+        if (value > 0 && (flags & FORMAT_PLUS)) {
             *--s = '+';
         }
-        if (value == 0 && (flags & 1)) {
+        if (value == 0 && (flags & FORMAT_PLUS)) {
             *--s = ' ';
         }
-        if (value >= 0 && (flags & 5) == 4) {
+        if (value >= 0 && (flags & (FORMAT_PLUS | FORMAT_SPACE)) == FORMAT_SPACE) {
             *--s = ' ';
         }
     }
-    if (base == 8 && (flags & 2)) {
+    if (base == 8 && (flags & FORMAT_ALTERNATE)) {
         *--s = '0';
     }
-    if (base == 16 && (flags & 2)) {
+    if (base == 16 && (flags & FORMAT_ALTERNATE)) {
         *--s = 'x';
         *--s = '0';
     }
 
     if (!left) {
-        unsigned short pad = (flags & 8) ? '0' : ' ';
+        unsigned short pad = (flags & FORMAT_ZERO) ? '0' : ' ';
 
         for (int n = USTR_length(s); n < width; n++) {
             *--s = pad;
@@ -183,23 +193,23 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
         while (more) {
             switch (c) {
             case '-':
-                flags |= 0x10;
+                flags |= FORMAT_LEFT;
                 c = *format++;
                 break;
             case '+':
-                flags |= 1;
+                flags |= FORMAT_PLUS;
                 c = *format++;
                 break;
             case '0':
-                flags |= 8;
+                flags |= FORMAT_ZERO;
                 c = *format++;
                 break;
             case ' ':
-                flags |= 4;
+                flags |= FORMAT_SPACE;
                 c = *format++;
                 break;
             case '#':
-                flags |= 2;
+                flags |= FORMAT_ALTERNATE;
                 c = *format++;
                 break;
             default:
@@ -269,36 +279,36 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
             count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision, lower);
             break;
         case 'o':
-            flags |= 0x20;
+            flags |= FORMAT_UNSIGNED;
             count += output_number(&dest, (double)va_arg(args, int), 8, flags, width, precision, lower);
             break;
         case 'u':
-            flags |= 0x20;
+            flags |= FORMAT_UNSIGNED;
             count += output_number(&dest, (double)va_arg(args, int), 10, flags, width, precision, lower);
             break;
         case 'x':
         case 'X':
-            flags |= 0x20;
+            flags |= FORMAT_UNSIGNED;
             count += output_number(&dest, (double)va_arg(args, int), 16, flags, width, precision,
                                    c == 'x' ? lower : upper);
             break;
         case 'e':
         case 'E':
-            count += output_number(&dest, va_arg(args, double), 10, flags | 0x80, width, precision, lower);
+            count += output_number(&dest, va_arg(args, double), 10, flags | FORMAT_EXPONENT, width, precision, lower);
             break;
         case 'g':
         case 'G':
-            count += output_number(&dest, va_arg(args, double), 10, flags | 0x100, width, precision, lower);
+            count += output_number(&dest, va_arg(args, double), 10, flags | FORMAT_GENERAL, width, precision, lower);
             break;
         case 'f':
-            count += output_number(&dest, va_arg(args, double), 10, flags | 0x40, width, precision, lower);
+            count += output_number(&dest, va_arg(args, double), 10, flags | FORMAT_FLOAT, width, precision, lower);
             break;
         case 'n':
             *va_arg(args, int*) = count;
             break;
         case 'p':
         case 'P':
-            flags |= 0x28;
+            flags |= FORMAT_UNSIGNED | FORMAT_ZERO;
             count += output_number(&dest, (double)va_arg(args, int), 16, flags, 8, precision,
                                    c == 'p' ? lower : upper);
             break;

@@ -4,27 +4,28 @@
 #include "string.h"
 
 #ifdef SKIP_ASM
-// The parameters of a synchronous load (SSX 3's name). Size 0x10.
+#include "filesys_state.h"
+
+// The parameters of a synchronous load. Size 0x10.
 struct FILEREQUEST {
     /* 0x0 */ const char* name;
     /* 0x4 */ void* location;
-    /* 0x8 */ int parm;
-    /* 0xC */ int abortflag;
+    /* 0x8 */ int parm;      // the memory flags, the size or the limit
+    /* 0xC */ int abortflag; // 0 for the z functions
 };
 
-// The parameters of a load of several files (SSX 3's name).
+// The parameters of a load of several files.
 struct FILELISTREQUEST {
     /* 0x00 */ int count;
     /* 0x04 */ const char** names;
     /* 0x08 */ void** results;
     /* 0x0C */ int memFlags;
-    /* 0x10 */ int abortflag;
+    /* 0x10 */ int abortflag; // 0 for the z functions
 };
-int sync_priority = 100; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
-extern void* (*gFileAlloc)(const char* name, int size, int flags); // the file library's allocator
-extern int (*gFileFree)(void* block);                              // and its free
+int sync_priority = 100; // the priority the synchronous calls queue their operations with
 
-int func_002FD478(const char* a, const char* b, int length); // strncmp
+#define BIGHEADERREAD 0xA90 // how much of a big file loadbigheaderatom reads first; descriptive name
+#define SAVEBLOCKSIZE 0x1000 // descriptive name
 
 int loadfileatom(int priority, void* data);
 int loadfilesizeatom(int priority, void* data);
@@ -49,7 +50,7 @@ int filesizeatom(int priority, void* data)
     int size;
     int pri;
 
-    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
+    if (FILESYS_opensync(req->name, FILEMODE_READ, priority, &handle)) {
         pri = priority - 1;
         size = FILESYS_sizesync(handle, pri);
         FILESYS_closesync(handle, pri);
@@ -92,7 +93,7 @@ int loadfileatom(int priority, void* data)
     void* buffer;
     int pri;
 
-    if (!FILESYS_opensync(req->name, 1, priority, &handle)) {
+    if (!FILESYS_opensync(req->name, FILEMODE_READ, priority, &handle)) {
         return 0;
     }
     pri = priority - 1;
@@ -143,7 +144,7 @@ int loadfilesizeatom(int priority, void* data)
     void* buffer;
     int pri;
 
-    if (!FILESYS_opensync(req->name, 1, priority, &handle)) {
+    if (!FILESYS_opensync(req->name, FILEMODE_READ, priority, &handle)) {
         return 0;
     }
     pri = priority - 1;
@@ -207,7 +208,7 @@ int loadfileatatom(int priority, void* data)
     if (size <= 0) {
         size = 0x7FFFFFFF;
     }
-    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
+    if (FILESYS_opensync(req->name, FILEMODE_READ, priority, &handle)) {
         int pri = priority - 1;
         size = FILESYS_readsync(handle, 0, req->location, size, pri);
         FILESYS_closesync(handle, pri);
@@ -297,9 +298,8 @@ int FILE_scatterloadz(int count, const char** names, void** results, int memFlag
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
 #ifdef SKIP_ASM
-// Partial (95.5%, SN compiler): only four padding nops before a branch differ.
-// FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading 0xA90 bytes
-// first and the rest when the header is larger.
+// FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading
+// BIGHEADERREAD bytes first and the rest when the header is larger.
 int loadbigheaderatom(int priority, void* data)
 {
     FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
@@ -308,27 +308,27 @@ int loadbigheaderatom(int priority, void* data)
     unsigned int size;
     char* full;
 
-    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
-        header = static_cast<char*>(gFileAlloc(req->name, 0xA90, req->parm));
+    if (FILESYS_opensync(req->name, FILEMODE_READ, priority, &handle)) {
+        header = static_cast<char*>(gFileAlloc(req->name, BIGHEADERREAD, req->parm));
         if (header != 0) {
-            FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
+            FILESYS_readsync(handle, 0, header, BIGHEADERREAD, priority - 1);
             if (!BIG_typeofheader(header)) {
                 gFileFree(header);
                 FILESYS_closesync(handle, priority - 1);
                 return 0;
             }
             size = BIG_sizeofheader(header);
-            if (size > 0xA90) {
+            if (size > BIGHEADERREAD) {
                 full = static_cast<char*>(gFileAlloc(req->name, size, req->parm));
                 if (full == 0) {
                     gFileFree(header);
                     FILESYS_closesync(handle, priority - 1);
                     return 0;
                 }
-                MEM_copy(full, header, 0xA90);
+                MEM_copy(full, header, BIGHEADERREAD);
                 gFileFree(header);
                 header = full;
-                FILESYS_readsync(handle, 0xA90, header + 0xA90, size - 0xA90, priority - 1);
+                FILESYS_readsync(handle, BIGHEADERREAD, header + BIGHEADERREAD, size - BIGHEADERREAD, priority - 1);
             }
             FILESYS_closesync(handle, priority - 1);
             return reinterpret_cast<int>(header);
@@ -368,20 +368,20 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_save);
 #ifdef SKIP_ASM
 int FILE_save(const char* path, const char* data, int size)
 {
-    char name[0x100];
+    char name[FILE_MAXNAME];
     int file;
     name[0] = 0;
-    if (func_002FD478(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+    if (libc__strncmp(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
         libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);
-    file = sceOpen(name, 0x602);
+    file = sceOpen(name, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
     if (file >= 0) {
         do {
-            if (size > 0x1000) {
-                sceWrite(file, data, 0x1000);
-                size -= 0x1000;
-                data += 0x1000;
+            if (size > SAVEBLOCKSIZE) {
+                sceWrite(file, data, SAVEBLOCKSIZE);
+                size -= SAVEBLOCKSIZE;
+                data += SAVEBLOCKSIZE;
             } else {
                 sceWrite(file, data, size);
                 size = 0;
@@ -397,22 +397,22 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_savez);
 #ifdef SKIP_ASM
 int FILE_savez(const char* path, const char* data, int size)
 {
-    char name[0x100];
+    char name[FILE_MAXNAME];
     int file;
     name[0] = 0;
-    if (func_002FD478(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+    if (libc__strncmp(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
         libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);
-    file = sceOpen(name, 0x602);
+    file = sceOpen(name, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
     if (file >= 0) {
         do {
-            if (size > 0x1000) {
-                if (sceWrite(file, data, 0x1000) < 0) {
+            if (size > SAVEBLOCKSIZE) {
+                if (sceWrite(file, data, SAVEBLOCKSIZE) < 0) {
                     return 0;
                 }
-                size -= 0x1000;
-                data += 0x1000;
+                size -= SAVEBLOCKSIZE;
+                data += SAVEBLOCKSIZE;
             } else {
                 if (sceWrite(file, data, size) < 0) {
                     return 0;
