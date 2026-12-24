@@ -1,6 +1,10 @@
 #include "common.h"
-#include "sound/monitor.h"
+#ifdef SKIP_ASM
+#include "sound/bankmanager.h"
+#include "ai/boarder.h"
 #include "sound/controller.h"
+#endif
+#include "sound/monitor.h"
 
 INCLUDE_ASM("sound/controller", __11cControllerii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM

@@ -1,5 +1,7 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "input/input.h"
+#include "util/menu.h"
 #endif
 #include "input/input.h"
 #include "math/eamath.h"

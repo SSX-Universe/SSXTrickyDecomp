@@ -1,8 +1,13 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ui/uidef.h"
+#include "ui/fe3dgroup.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "main/memcard.h"
 #endif
 #include "fe/fe3dstatebase.h"
-#include "bx/appman.h"
 #include "fe3d_callees.h"
 #include "render/graphicsman.h"
 #ifdef SKIP_ASM
@@ -434,16 +439,10 @@ INCLUDE_RODATA("ui/uidef", _vt$9cListNode);
 INCLUDE_ASM("ui/uidef", __tf10cFE3DGroup);
 
 INCLUDE_ASM("ui/uidef", func_002AC860);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC868);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC870);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DUpdateOpP9cListNode);
 
@@ -456,24 +455,18 @@ INCLUDE_RODATA("ui/uidef", D_003B5C68);
 INCLUDE_ASM("ui/uidef", func_002AC8A8);
 
 INCLUDE_ASM("ui/uidef", func_002AC8F8);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", onListNode__21cListFE3DRenderTextOpP9cListNode);
 
 INCLUDE_ASM("ui/uidef", func_002AC930);
 
 INCLUDE_ASM("ui/uidef", func_002AC980);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DRenderOpP9cListNode);
 
 INCLUDE_ASM("ui/uidef", func_002AC9C0);
 
 INCLUDE_ASM("ui/uidef", func_002ACA10);
-#ifdef SKIP_ASM
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot27__10cFE3DThing);
 

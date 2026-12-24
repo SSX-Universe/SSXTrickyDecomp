@@ -1,3 +1,8 @@
+#ifdef SKIP_ASM
+#include "intersect/tree.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
+#endif
 #include "intersect/worldline.h"
 #include "math/matrix3.h"
 

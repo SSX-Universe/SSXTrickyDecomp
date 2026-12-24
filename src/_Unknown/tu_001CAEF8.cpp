@@ -1,6 +1,11 @@
 #include "common.h"
-#include "shape.h"
+#ifdef SKIP_ASM
 #include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "camera/camera.h"
+#endif
+#include "shape.h"
 #include "filesys.h"
 #include "realmem.h"
 #include "render/graphicsman.h"

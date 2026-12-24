@@ -1,5 +1,8 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "intersect/tree.h"
+#include "util/courseresolve.h"
+#include "util/menu.h"
 #endif
 #include "intersect/worldsphtree.h"
 #include "realmem.h"

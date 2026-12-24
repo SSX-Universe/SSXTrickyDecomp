@@ -1,11 +1,19 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwidget.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
+#endif
+#ifdef SKIP_ASM
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #endif
 #include "fe/fe3dstate.h"
-#include "fe/fe3dscene.h"
 
 INCLUDE_ASM("_Unknown/tu_002AD250", setActiveDefaultStartData__11cFE3DWidget);
 #ifdef SKIP_ASM

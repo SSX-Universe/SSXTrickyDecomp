@@ -1,18 +1,18 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#endif
-#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "render/particleman.h"
 #include "object/railmannode.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
-#include "bx/appman.h"
 #include "string.h"
 #include "bx/bxutil.h"
 #include "math/vector2.h"
 #include "math/eamath.h"
 #include "render/bxps2tex.h"
-#include "render/particleman.h"
 #include "ui/overlaycolours.h"
 #endif
 

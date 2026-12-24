@@ -1,4 +1,12 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "camera/camdirector.h"
+#include "camera/camregion.h"
+#endif
 #include "filesys.h"
 #include "stdio.h"
 

@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "sound/bankmanager.h"
+#include "ai/boarder.h"
+#include "sound/crowdsys.h"
 #endif
 #include "bx/bxutil.h"
 #include "filesys_internal.h"
