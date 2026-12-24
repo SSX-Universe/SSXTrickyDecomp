@@ -112,7 +112,7 @@ matter, and names, types and member names aren't checked. When a partial or a ty
 | lib/spch/spchpick | `iSPCH_SentenceMakeChoice` | 0x002BD6A8 | 97.13% | same | script |  |
 | lib/spch/spchpick | `iSPCH_ChooseSentence` | 0x002BDE40 | 95.04% | same | by hand | 0x002BDEAC / +6C, 0x002BE084 / +240: the filter word is kept in a register instead of a stack slot, the other slots move by 4; same values |
 | lib/path/pathfinder | `PATH_destroy` | 0x002C1A38 | 97.19% | same | script |  |
-| shape/cmn/unpackstream | `func_002C2088` | 0x002C2088 | 99.30% | same | script | locals at other places in the frame (0x20 in ours is 0x24, 0x24 in ours is 0x20 in retail) |
+| shape/cmn/unpackstream | `unpackMipmaps` | 0x002C2088 | 99.30% | same | script | locals at other places in the frame (0x20 in ours is 0x24, 0x24 in ours is 0x20 in retail) |
 | realcore/codec/cmn/huffdecode | `HUFF_decompress__FPCvPvi` | 0x002C3730 | 96.44% | same | script |  |
 | realcore/std/cmn/ustrspf | `output_number__FPPUsdiiiiPCUs` | 0x002C45E0 | 97.73% | same | script |  |
 | realcore/file/ps2/cdvd | `CDVD_readstep` | 0x002C9E20 | 98.01% | same | script |  |

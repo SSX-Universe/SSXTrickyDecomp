@@ -268,7 +268,7 @@ public:
     // Descriptive name: The records of each course, three tables for each.
     /* 0x16BC */ tCourseRecords CourseRecords[13]; // table + 0x16C4
     // Descriptive name: The checksum of the saved options, taken with this word zero.
-    /* 0x27CC */ int Checksum; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
+    /* 0x27CC */ int Checksum; // set to the result of MEM_checksum over the block (a checksum); table + 0x27D4
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
 };
 
@@ -519,7 +519,7 @@ inline const tBoardInfo& riderBoard(int rider, int board)
 extern int gCheatMaxAttrib;
 // Descriptive name: Set by the cheat that unlocks everything.
 extern int gCheatUnlockAll;
-int func_002CE04C(const void* data, int size); // a checksum of the bytes
+int MEM_checksum(const void* data, int size); // a checksum of the bytes
 // Descriptive name: how many entries a page of the book has: five.
 int getPageSize(int count);
 // Descriptive name: which page of the book an entry is on.

@@ -390,7 +390,7 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
         Unknown488 = false;
         int checksum = roster->Checksum;
         roster->Checksum = 0;
-        int sum = func_002CE04C(roster, sizeof(tRaceRoster));
+        int sum = MEM_checksum(roster, sizeof(tRaceRoster));
         Unknown4A0 += sizeof(tRaceRoster);
         if (sum != checksum) {
             return 0;
@@ -415,7 +415,7 @@ int cFEStateMCOverlay::callbackReadEnd()
     case kMCFileType_Settings: {
         int checksum = Unknown4A4.Checksum;
         Unknown4A4.Checksum = 0;
-        if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
+        if (MEM_checksum(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
             return 0;
         }
         cGameData* table = &gGameData;

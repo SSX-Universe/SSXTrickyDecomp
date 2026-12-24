@@ -714,8 +714,8 @@ void cGameData::saveRecords()
     }
     for (i = 0; i < 12; i++) {
         if (players[i] != 4) {
-            if (func_002CE04C(&Options.Records[i], sizeof(tAIUnknownRecord14))
-                != func_002CE04C(records[i], sizeof(tAIUnknownRecord14))) {
+            if (MEM_checksum(&Options.Records[i], sizeof(tAIUnknownRecord14))
+                != MEM_checksum(records[i], sizeof(tAIUnknownRecord14))) {
                 Options.Records[i] = *records[i];
                 HasUnsavedChanges = 1;
             }
