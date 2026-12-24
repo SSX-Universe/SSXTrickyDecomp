@@ -19,6 +19,33 @@
 // The STL's: throw() gives retail's null test.
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
+// A pose's pointer is saved relative to its table (descriptive names).
+inline void makeRelative(tScriptPose& pose)
+{
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) -
+                                             reinterpret_cast<int>(gCourseData.SphereTrees));
+}
+inline void makeAbsolute(tScriptPose& pose)
+{
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(gCourseData.SphereTrees) +
+                                             reinterpret_cast<int>(pose.Unknown30));
+}
+
+inline void cScriptNodeState::write(cBxReplayFrame* data)
+{
+    makeRelative(End);
+    StateSize = sizeof(cScriptNodeState);
+    StateMarker = 0xDEADBF01;
+    data->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
+    makeAbsolute(End);
+}
+
+inline void cScriptNodeState::read(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(this), sizeof(cScriptNodeState));
+    makeAbsolute(End);
+}
+
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
 #ifdef SKIP_ASM
 cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider,
@@ -567,13 +594,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$__11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
 
-INCLUDE_ASM("object/scriptnode", startScript__FiPv);
-#ifdef SKIP_ASM
-void startScript(int script, void* unknown)
-{
-    new ("Script", 0x40000000) cScriptNode(3, script, unknown, 0, 0, 0);
-}
-#endif
+INCLUDE_ASM("object/scriptnode", startScript__11cScriptNodeiPv);
 
 INCLUDE_ASM("object/scriptnode", getRider__11cScriptNode);
 
