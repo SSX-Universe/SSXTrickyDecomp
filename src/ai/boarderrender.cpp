@@ -306,6 +306,18 @@ static inline int brightChannel(float value)
     return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
 }
 
+// Descriptive name: adds a vertex to a strip of thrown snow.
+#define ADD_SPRAY_VERTEX(vertices, count, u, v, red, green, blue, alpha, position)                                     \
+    vertices[count].U = u;                                                                                             \
+    vertices[count].V = v;                                                                                             \
+    vertices[count].Q = 1.0f;                                                                                          \
+    vertices[count].R = red;                                                                                           \
+    vertices[count].G = green;                                                                                         \
+    vertices[count].B = blue;                                                                                          \
+    vertices[count].A = alpha;                                                                                         \
+    vertices[count].Position = position;                                                                               \
+    count++
+
 // Draws every strip that is still alive and in view, as four bands reaching back along its flight.
 void cSnowStrips::render()
 {
@@ -347,24 +359,9 @@ void cSnowStrips::render()
                                                  (strip.Alphas[k] * 128.0f / kStripLife));
                     float along = k * 0.25f; // the point's place across the texture
                     t4Vector point = getPoint(&strip, k, time);
-                    vertices[count].U = along * 3.0f;
-                    vertices[count].V = lastV;
-                    vertices[count].Q = 1.0f;
-                    vertices[count].R = red;
-                    vertices[count].G = green;
-                    vertices[count].B = blue;
-                    vertices[count].A = band == 1 ? 0 : alpha;
-                    vertices[count].Position = previous[k];
-                    count++;
-                    vertices[count].U = along * 3.0f;
-                    vertices[count].V = v;
-                    vertices[count].Q = 1.0f;
-                    vertices[count].R = red;
-                    vertices[count].G = green;
-                    vertices[count].B = blue;
-                    vertices[count].A = alpha;
-                    vertices[count].Position = point;
-                    count++;
+                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, lastV, red, green, blue, band == 1 ? 0 : alpha,
+                                     previous[k]);
+                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, v, red, green, blue, alpha, point);
                     previous[k] = point;
                 }
                 lastV = v;
@@ -446,7 +443,7 @@ void cSnowBursts::addLanding(cBoarder* boarder, float speed)
 
 INCLUDE_ASM("ai/boarderrender", addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f);
 #ifdef SKIP_ASM
-// Adds one particle of the light's colour, half greyed, moving over the surface.
+// Adds one burst of the light's colour, half greyed, moving over the surface.
 // Partial, 97.7% (doc/problematic_functions.md).
 void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector& position,
                                          const t4Vector& normal, const t4Vector& velocity, float amount)
@@ -455,21 +452,21 @@ void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector
         OldestBurst = (OldestBurst + 1) % kMaxBursts;
         NumBursts = kMaxBursts - 1;
     }
-    tSnowBurst& particle = Bursts[(OldestBurst + NumBursts) % kMaxBursts];
+    tSnowBurst& burst = Bursts[(OldestBurst + NumBursts) % kMaxBursts];
     NumBursts++;
     int flipX = BXrand() & 1;
     int flipY = BXrand() & 1;
-    particle.Age = 0.0f;
-    particle.Position = position + (velocity - (velocity * normal) * normal) * frand(0.1f, 0.2f);
-    particle.Direction = normal;
-    particle.TexCorners[0] = t2Vector(flipX, flipY);
-    particle.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
-    particle.Texture = BXrand() & 3;
-    particle.MaxAlpha = amount;
-    particle.Colour = colour;
-    greyOut(particle.Colour, 0.5f);
-    particle.Colour.Values[0] = 0.0f;
-    clampColour(particle.Colour, 0.0f, 1.0f);
+    burst.Age = 0.0f;
+    burst.Position = position + (velocity - (velocity * normal) * normal) * frand(0.1f, 0.2f);
+    burst.Direction = normal;
+    burst.TexCorners[0] = t2Vector(flipX, flipY);
+    burst.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
+    burst.Texture = BXrand() & 3;
+    burst.MaxAlpha = amount;
+    burst.Colour = colour;
+    greyOut(burst.Colour, 0.5f);
+    burst.Colour.Values[0] = 0.0f;
+    clampColour(burst.Colour, 0.0f, 1.0f);
     RecentBursts += 1.0f;
 }
 #endif
@@ -495,9 +492,9 @@ void cSnowBursts::update(cBoarder* boarder)
     RecentBursts *= 0.6666666f;
     for (int i = NumBursts - 1; i >= 0; i--) {
         int index = OldestBurst + i;
-        tSnowBurst& particle = Bursts[index % kMaxBursts];
-        particle.Age += 1.0f / 60.0f;
-        if (particle.Age > 2.0f) {
+        tSnowBurst& burst = Bursts[index % kMaxBursts];
+        burst.Age += 1.0f / 60.0f;
+        if (burst.Age > 2.0f) {
             NumBursts -= i + 1;
             OldestBurst = (index + 1) % kMaxBursts;
             break;
@@ -517,21 +514,21 @@ void cSnowBursts::render()
     graphics->SetBlendMode(GM_BLEND_ADD);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
     for (int i = 0; i < NumBursts; i++) {
-        tSnowBurst& particle = Bursts[(OldestBurst + i) % kMaxBursts];
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
+        tSnowBurst& burst = Bursts[(OldestBurst + i) % kMaxBursts];
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + burst.Texture], 0);
         float size;
-        if (particle.Age < 0.2f) {
-            particle.Colour.Values[0] = particle.Age * particle.MaxAlpha / 0.2f;
-            size = particle.Age * 120.0f / 0.2f;
+        if (burst.Age < 0.2f) {
+            burst.Colour.Values[0] = burst.Age * burst.MaxAlpha / 0.2f;
+            size = burst.Age * 120.0f / 0.2f;
         } else {
-            float left = (2.0f - particle.Age) * (1.0f / 1.8f); // the share of its life left after fading in
-            size = (particle.Age - 0.2f) * 130.0f / 1.8f + 120.0f;
-            particle.Colour.Values[0] = left * (left * 0.4f + 0.6f) * particle.MaxAlpha;
+            float left = (2.0f - burst.Age) * (1.0f / 1.8f); // the share of its life left after fading in
+            size = (burst.Age - 0.2f) * 130.0f / 1.8f + 120.0f;
+            burst.Colour.Values[0] = left * (left * 0.4f + 0.6f) * burst.MaxAlpha;
         }
-        // where the particle is drawn; named: the match needs it
-        t4Vector position = particle.Position + (size * 0.9f) * particle.Direction;
-        graphics->DrawSprite(position, t2Vector(size, size), particle.TexCorners[0], particle.TexCorners[1],
-                             reinterpret_cast<const tARGB&>(particle.Colour));
+        // where the burst is drawn; named: the match needs it
+        t4Vector position = burst.Position + (size * 0.9f) * burst.Direction;
+        graphics->DrawSprite(position, t2Vector(size, size), burst.TexCorners[0], burst.TexCorners[1],
+                             reinterpret_cast<const tARGB&>(burst.Colour));
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
@@ -566,14 +563,14 @@ void cSnowPuffs::reset()
 
 INCLUDE_ASM("ai/boarderrender", update__10cSnowPuffsP8cBoarder);
 #ifdef SKIP_ASM
-// Ages the particles and adds one where the board has moved far enough.
+// Ages the puffs and adds one where the board has moved far enough.
 void cSnowPuffs::update(cBoarder* boarder)
 {
     for (int i = NumPuffs - 1; i >= 0; i--) {
         int index = OldestPuff + i;
-        tSnowPuff& particle = Puffs[index % kMaxPuffs];
-        particle.Age += 1.0f / 60.0f;
-        if (particle.Age > 2.0f) {
+        tSnowPuff& puff = Puffs[index % kMaxPuffs];
+        puff.Age += 1.0f / 60.0f;
+        if (puff.Age > 2.0f) {
             NumPuffs -= i + 1;
             OldestPuff = (index + 1) % kMaxPuffs;
             break;
@@ -593,7 +590,7 @@ void cSnowPuffs::update(cBoarder* boarder)
             OldestPuff = (OldestPuff + 1) % kMaxPuffs;
             NumPuffs = kMaxPuffs - 1;
         }
-        tSnowPuff& particle = Puffs[(OldestPuff + NumPuffs) % kMaxPuffs];
+        tSnowPuff& puff = Puffs[(OldestPuff + NumPuffs) % kMaxPuffs];
         NumPuffs++;
         float amount = EA::Math::fAbs(boarder->Lean.X);
         if (isPowder) {
@@ -601,21 +598,21 @@ void cSnowPuffs::update(cBoarder* boarder)
         }
         int flipX = BXrand() & 1;
         int flipY = BXrand() & 1;
-        particle.Age = 0.0f;
-        particle.Position = position;
-        particle.Direction = boarder->Up;
-        particle.TexCorners[0] = t2Vector(flipX, flipY);
-        particle.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
-        particle.Texture = BXrand() & 3;
-        particle.MaxAlpha = amount * 0.2f;
-        particle.Colour = boarder->Handler->TotalLight;
-        greyOut(particle.Colour, 0.5f);
-        particle.Colour.Values[0] = 0.0f;
-        clampColour(particle.Colour, 0.0f, 1.0f);
-        particle.FadeInTime = isPowder ? 0.0f : 0.2f;
-        particle.Life = 2.0f;
-        particle.MinSize = 80.0f;
-        particle.EndSize = 400.0f;
+        puff.Age = 0.0f;
+        puff.Position = position;
+        puff.Direction = boarder->Up;
+        puff.TexCorners[0] = t2Vector(flipX, flipY);
+        puff.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
+        puff.Texture = BXrand() & 3;
+        puff.MaxAlpha = amount * 0.2f;
+        puff.Colour = boarder->Handler->TotalLight;
+        greyOut(puff.Colour, 0.5f);
+        puff.Colour.Values[0] = 0.0f;
+        clampColour(puff.Colour, 0.0f, 1.0f);
+        puff.FadeInTime = isPowder ? 0.0f : 0.2f;
+        puff.Life = 2.0f;
+        puff.MinSize = 80.0f;
+        puff.EndSize = 400.0f;
         LastPosition = position;
     }
 }
@@ -631,22 +628,22 @@ void cSnowPuffs::render()
     graphics->SetBlendMode(GM_BLEND_ADD);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
     for (int i = 0; i < NumPuffs; i++) {
-        tSnowPuff& particle = Puffs[(OldestPuff + i) % kMaxPuffs];
-        if (particle.Age > particle.Life) {
+        tSnowPuff& puff = Puffs[(OldestPuff + i) % kMaxPuffs];
+        if (puff.Age > puff.Life) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
-        float size = particle.getSize();
-        if (particle.Age < particle.FadeInTime) {
-            particle.Colour.Values[0] = particle.MaxAlpha * particle.Age / particle.FadeInTime;
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + puff.Texture], 0);
+        float size = puff.getSize();
+        if (puff.Age < puff.FadeInTime) {
+            puff.Colour.Values[0] = puff.MaxAlpha * puff.Age / puff.FadeInTime;
         } else {
-            particle.Colour.Values[0] = (particle.Life - particle.Age) * particle.MaxAlpha /
-                                   (particle.Life - particle.FadeInTime);
+            puff.Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
+                                   (puff.Life - puff.FadeInTime);
         }
-        // where the particle is drawn; named: the match needs it
-        t4Vector position = particle.Position + (size * 0.5f) * particle.Direction;
-        graphics->DrawSprite(position, t2Vector(size, size), particle.TexCorners[0], particle.TexCorners[1],
-                             reinterpret_cast<const tARGB&>(particle.Colour));
+        // where the puff is drawn; named: the match needs it
+        t4Vector position = puff.Position + (size * 0.5f) * puff.Direction;
+        graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
+                             reinterpret_cast<const tARGB&>(puff.Colour));
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
@@ -681,14 +678,14 @@ void cPowderPuffs::reset()
 
 INCLUDE_ASM("ai/boarderrender", update__12cPowderPuffsP8cBoarder);
 #ifdef SKIP_ASM
-// Ages the particles and, on powder, adds some along the board, more the faster the rider goes.
+// Ages the puffs and, on powder, adds some along the board, more the faster the rider goes.
 void cPowderPuffs::update(cBoarder* boarder)
 {
     for (int i = NumPuffs - 1; i >= 0; i--) {
         int index = OldestPuff + i;
-        tPowderPuff& particle = Puffs[index % kMaxPuffs];
-        particle.Age += 1.0f / 60.0f;
-        if (particle.Age > 1.0f) {
+        tPowderPuff& puff = Puffs[index % kMaxPuffs];
+        puff.Age += 1.0f / 60.0f;
+        if (puff.Age > 1.0f) {
             NumPuffs -= i + 1;
             OldestPuff = (index + 1) % kMaxPuffs;
             break;
@@ -720,21 +717,21 @@ void cPowderPuffs::update(cBoarder* boarder)
             OldestPuff = (OldestPuff + 1) % kMaxPuffs;
             NumPuffs = kMaxPuffs - 1;
         }
-        tPowderPuff& particle = Puffs[(OldestPuff + NumPuffs++) % kMaxPuffs];
+        tPowderPuff& puff = Puffs[(OldestPuff + NumPuffs++) % kMaxPuffs];
         int flipX = BXrand() & 1;
         int flipY = BXrand() & 1;
-        particle.Age = 0.0f;
-        particle.Along = frand(-44.168846f, 44.168846f);
-        particle.Across = frand(-44.168846f, 44.168846f);
-        particle.TexCorners[0] = t2Vector(flipX, flipY);
-        particle.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
-        particle.Texture = BXrand() & 3;
-        particle.MaxAlpha = 0.1699688f;
-        particle.FadeInTime = 0.0f;
+        puff.Age = 0.0f;
+        puff.Along = frand(-44.168846f, 44.168846f);
+        puff.Across = frand(-44.168846f, 44.168846f);
+        puff.TexCorners[0] = t2Vector(flipX, flipY);
+        puff.TexCorners[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
+        puff.Texture = BXrand() & 3;
+        puff.MaxAlpha = 0.1699688f;
+        puff.FadeInTime = 0.0f;
         // The two numbers are 35 km/h.
-        particle.Life = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
-        particle.MinSize = frand(0.8f, 1.2f) * 18.493296f;
-        particle.EndSize = frand(0.8f, 1.2f) * 113.950874f;
+        puff.Life = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
+        puff.MinSize = frand(0.8f, 1.2f) * 18.493296f;
+        puff.EndSize = frand(0.8f, 1.2f) * 113.950874f;
     }
 }
 #endif
@@ -749,22 +746,22 @@ void cPowderPuffs::render()
     graphics->SetBlendMode(GM_BLEND_ADD);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
     for (int i = 0; i < NumPuffs; i++) {
-        tPowderPuff& particle = Puffs[(OldestPuff + i) % kMaxPuffs];
-        if (particle.Age > particle.Life) {
+        tPowderPuff& puff = Puffs[(OldestPuff + i) % kMaxPuffs];
+        if (puff.Age > puff.Life) {
             continue;
         }
-        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + particle.Texture], 0);
-        float size = particle.getSize();
-        if (particle.Age < particle.FadeInTime) {
-            Colour.Values[0] = particle.MaxAlpha * particle.Age / particle.FadeInTime;
+        graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + puff.Texture], 0);
+        float size = puff.getSize();
+        if (puff.Age < puff.FadeInTime) {
+            Colour.Values[0] = puff.MaxAlpha * puff.Age / puff.FadeInTime;
         } else {
-            Colour.Values[0] = (particle.Life - particle.Age) * particle.MaxAlpha /
-                            (particle.Life - particle.FadeInTime);
+            Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
+                            (puff.Life - puff.FadeInTime);
         }
-        // where the particle is drawn; named: the match needs it
-        t4Vector position = Centre + (particle.Along - particle.Age * 200.0f) * Forward +
-                            particle.Across * Side + (size * 0.5f) * Up;
-        graphics->DrawSprite(position, t2Vector(size, size), particle.TexCorners[0], particle.TexCorners[1],
+        // where the puff is drawn; named: the match needs it
+        t4Vector position = Centre + (puff.Along - puff.Age * 200.0f) * Forward +
+                            puff.Across * Side + (size * 0.5f) * Up;
+        graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
                              reinterpret_cast<const tARGB&>(Colour));
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
@@ -805,22 +802,22 @@ static inline t4Vector flipped(const t4Vector& v, bool flip)
     return v;
 }
 
-// Moves the trail's particles and adds to it while the rider carves through the snow.
+// Moves the trail's points and adds to it while the rider carves through the snow.
 void cCarveSpray::update(cBoarder* boarder)
 {
     for (int i = 0; i < NumPoints; i++) {
-        tCarvePoint& particle = Points[(NewestPoint + i) % kMaxPoints];
-        particle.Age += 1.0f / 60.0f;
-        if (particle.Age > 0.9f) {
+        tCarvePoint& point = Points[(NewestPoint + i) % kMaxPoints];
+        point.Age += 1.0f / 60.0f;
+        if (point.Age > 0.9f) {
             NumPoints = i;
             break;
         }
         for (int j = 0; j < 4; j++) {
-            float share = j * 0.25f;
+            float share = j * 0.25f; // the wave's outer points fall faster
             t4Vector acceleration =
-                -3.5f * particle.Velocities[j] + t4Vector(0.0f, 0.0f, share * -2800.0f * share, 0.0f);
-            particle.Positions[j] += particle.Velocities[j] * (1.0f / 60.0f);
-            particle.Velocities[j] += acceleration * (1.0f / 60.0f);
+                -3.5f * point.Velocities[j] + t4Vector(0.0f, 0.0f, share * -2800.0f * share, 0.0f);
+            point.Positions[j] += point.Velocities[j] * (1.0f / 60.0f);
+            point.Velocities[j] += acceleration * (1.0f / 60.0f);
         }
     }
     float lean = boarder->Lean.X;
@@ -837,6 +834,7 @@ void cCarveSpray::update(cBoarder* boarder)
     float amount = surface->StripOpacity * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f :
                    surface->StripOpacity * (EA::Math::fAbs(lean) - 0.2f);
     if (IsActive) {
+        // The wave ends when the rider changes the edge, or when it has faded out.
         if (Width != 0.0f && (push < 0.0f) != (Width < 0.0f)) {
             IsActive = false;
             placeNewest(position, flipped(axis, boarder->IsRidingFakie), Direction, boarder->Velocity,
@@ -862,6 +860,7 @@ void cCarveSpray::update(cBoarder* boarder)
             }
         }
     } else if (boarder->MotionState == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->HitType != kHITTYPE_ANIMATED) {
+        // A new wave: it begins with a clear point.
         Direction = edge;
         Width = 0.0f;
         Alpha = amount;
@@ -882,15 +881,15 @@ INCLUDE_ASM("ai/boarderrender", placeNewest__11cCarveSprayRC8t4VectorT1T1T1ff);
 void cCarveSpray::placeNewest(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                                           const t4Vector& velocity, float width, float alpha)
 {
-    tCarvePoint& particle = Points[NewestPoint];
+    tCarvePoint& point = Points[NewestPoint];
     float size = width * (Jitter + 1.0f);
-    particle.Colour.Values[0] = alpha * (Jitter * 1.2f + 1.0f);
-    particle.Age = 0.0f;
-    clampColour(particle.Colour, 0.0f, 1.0f);
+    point.Colour.Values[0] = alpha * (Jitter * 1.2f + 1.0f);
+    point.Age = 0.0f;
+    clampColour(point.Colour, 0.0f, 1.0f);
     float scale = 100.0f / ~velocity;
     for (int i = 0; i < 4; i++) {
-        particle.Velocities[i] = i * 0.25f * size * direction;
-        particle.Positions[i] = position - 50.0f * across + particle.Velocities[i] * scale;
+        point.Velocities[i] = i * 0.25f * size * direction;
+        point.Positions[i] = position - 50.0f * across + point.Velocities[i] * scale;
     }
     FrontPosition = position + 50.0f * across;
 }
@@ -898,7 +897,7 @@ void cCarveSpray::placeNewest(const t4Vector& position, const t4Vector& across, 
 
 INCLUDE_ASM("ai/boarderrender", addParticle__11cCarveSprayRC20tBoarderRenderVectorb);
 #ifdef SKIP_ASM
-// Adds a particle of about this colour at the start of the trail.
+// Adds a point of about this colour at the start of the trail.
 void cCarveSpray::addParticle(const tBoarderRenderVector& colour, bool isEnd)
 {
     Jitter += frand(-0.13333334f, 0.13333334f);
@@ -912,19 +911,19 @@ void cCarveSpray::addParticle(const tBoarderRenderVector& colour, bool isEnd)
         NumPoints++;
     }
     NewestPoint = (NewestPoint + kMaxPoints - 1) % kMaxPoints;
-    tCarvePoint& particle = Points[NewestPoint];
-    particle.Colour = colour;
-    greyOut(particle.Colour, 0.8f);
+    tCarvePoint& point = Points[NewestPoint];
+    point.Colour = colour;
+    greyOut(point.Colour, 0.8f);
     float scroll = NumAdded * 0.25f;
     NumAdded++;
-    particle.TexU = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
-    particle.IsEnd = isEnd;
+    point.TexU = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
+    point.IsEnd = isEnd;
 }
 #endif
 
 INCLUDE_ASM("ai/boarderrender", render__11cCarveSpray);
 #ifdef SKIP_ASM
-// Draws the trail: a fan from the board to the newest particle, then three bands along the older ones.
+// Draws the trail: a fan from the board to the newest point, then three bands along the older ones.
 void cCarveSpray::render()
 {
     if (NumPoints != 0) {
@@ -937,7 +936,7 @@ void cCarveSpray::render()
         graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
         const tCarvePoint& newest = Points[NewestPoint];
         float fade = (0.9f - newest.Age) * (1.0f / 0.9f); // the share of its life the newest has left
-        // the newest particle's colour as the GS takes it
+        // the newest point's colour as the GS takes it
         int red = static_cast<int>(newest.Colour.Values[1] * 128.0f);
         int green = static_cast<int>(newest.Colour.Values[2] * 128.0f);
         int blue = static_cast<int>(newest.Colour.Values[3] * 128.0f);
@@ -945,56 +944,26 @@ void cCarveSpray::render()
         int count = 0;
         tBxVertex fan[8];
         for (int i = 0; i < 4; i++) {
-            fan[count].U = newest.TexU + 1.0f;
-            fan[count].V = 0.5f;
-            fan[count].Q = 1.0f;
-            fan[count].R = red;
-            fan[count].G = green;
-            fan[count].B = blue;
-            fan[count].A = 0;
-            fan[count].Position = FrontPosition;
-            count++;
-            fan[count].U = newest.TexU;
-            fan[count].V = 0.98f - i * 0.32f;
-            fan[count].Q = 1.0f;
-            fan[count].R = red;
-            fan[count].G = green;
-            fan[count].B = blue;
-            fan[count].A = alpha;
-            fan[count].Position = newest.Positions[i];
-            count++;
+            ADD_SPRAY_VERTEX(fan, count, newest.TexU + 1.0f, 0.5f, red, green, blue, 0, FrontPosition);
+            ADD_SPRAY_VERTEX(fan, count, newest.TexU, 0.98f - i * 0.32f, red, green, blue, alpha, newest.Positions[i]);
         }
         graphics->DrawMenuStrip(count, fan, 0);
         tBxVertex vertices[150];
         for (int band = 1; band < 4; band++) {
             int count = 0;
             for (int i = 0; i < NumPoints - 1; i++) {
-                const tCarvePoint* particle = &Points[(NewestPoint + i) % kMaxPoints];
-                float left = (0.9f - particle->Age) * (1.0f / 0.9f); // the share of its life left
+                const tCarvePoint* point = &Points[(NewestPoint + i) % kMaxPoints];
+                float left = (0.9f - point->Age) * (1.0f / 0.9f); // the share of its life left
                 // its colour as the GS takes it
-                int red = static_cast<int>(particle->Colour.Values[1] * 128.0f);
-                int green = static_cast<int>(particle->Colour.Values[2] * 128.0f);
-                int blue = static_cast<int>(particle->Colour.Values[3] * 128.0f);
-                int alpha = static_cast<int>(particle->Colour.Values[0] * left * 128.0f);
-                vertices[count].U = particle->TexU;
-                vertices[count].V = 0.98f - (band - 1) * 0.32f;
-                vertices[count].Q = 1.0f;
-                vertices[count].R = red;
-                vertices[count].G = green;
-                vertices[count].B = blue;
-                vertices[count].A = alpha;
-                vertices[count].Position = particle->Positions[band - 1];
-                count++;
-                vertices[count].U = particle->TexU;
-                vertices[count].V = 0.98f - band * 0.32f;
-                vertices[count].Q = 1.0f;
-                vertices[count].R = red;
-                vertices[count].G = green;
-                vertices[count].B = blue;
-                vertices[count].A = alpha;
-                vertices[count].Position = particle->Positions[band];
-                count++;
-                if (particle->IsEnd) {
+                int red = static_cast<int>(point->Colour.Values[1] * 128.0f);
+                int green = static_cast<int>(point->Colour.Values[2] * 128.0f);
+                int blue = static_cast<int>(point->Colour.Values[3] * 128.0f);
+                int alpha = static_cast<int>(point->Colour.Values[0] * left * 128.0f);
+                ADD_SPRAY_VERTEX(vertices, count, point->TexU, 0.98f - (band - 1) * 0.32f, red, green, blue, alpha,
+                                 point->Positions[band - 1]);
+                ADD_SPRAY_VERTEX(vertices, count, point->TexU, 0.98f - band * 0.32f, red, green, blue, alpha,
+                                 point->Positions[band]);
+                if (point->IsEnd) {
                     if (count >= 3) {
                         graphics->DrawMenuStrip(count, vertices, 0);
                     }
@@ -1027,8 +996,8 @@ void cBoardEmitters::reset()
 {
     NumEmitters = 0;
     OldestEmitter = 0;
-    IsInAir = 0;
-    IsSparking = 0;
+    IsInAir = false;
+    IsSparking = false;
     GlowLight = tBoarderRenderVector(0.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
@@ -1067,18 +1036,20 @@ void cBoardEmitters::update(cBoarder* boarder)
     if (boarder->MotionState == MS_Ground && boarder->HitType != kHITTYPE_ANIMATED) {
         if (boarder->SurfaceType == 9 || boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 ||
             boarder->SurfaceType == 19) {
+            // Nothing but the sparks further down.
             throwing = boarder->Velocity;
             texture = FXTEX_SWP2;
             rate = 0.0f;
-            IsInAir = 0;
+            IsInAir = false;
         } else {
+            // Snow or whatever else the surface is made of, more of it the faster the rider goes and the further they lean.
             throwing = boarder->Velocity;
             rate = speed * 0.006f;
             float lean = boarder->Lean.X; // which way and how far the board is leaning
             if (boarder->IsRidingFakie) {
                 lean = -lean;
             }
-            IsInAir = 0;
+            IsInAir = false;
             throwing += up * (lean * 1.1f * speed);
             rate *= lean * lean * 149.0f + 1.0f;
             float across = throwing * up; // how much of it goes along the board's up
@@ -1109,18 +1080,19 @@ void cBoardEmitters::update(cBoarder* boarder)
             blend = static_cast<eGMBlendMode>(surface->SprayBlend);
         }
     } else if (boarder->MotionState == MS_Air) {
-        if (IsInAir == 0) {
+        // What still sticks to the board comes off, less and less of it.
+        if (!IsInAir) {
             AirRate = 70.0f;
         } else if (AirRate > 10.0f) {
             AirRate *= 0.94666666f;
         }
-        IsInAir = 1;
+        IsInAir = true;
         float share = speed / kph2cps(10);
         rate = AirRate * (share > 1.0f ? 1.0f : share);
         throwing = boarder->Velocity;
         texture = FXTEX_SWP2;
     } else if (boarder->MotionState == MS_Railslide) {
-        IsInAir = 0;
+        IsInAir = false;
         if (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19) {
             rate = 0.0f;
         } else {
@@ -1129,9 +1101,10 @@ void cBoardEmitters::update(cBoarder* boarder)
         texture = FXTEX_SWP2;
         throwing = boarder->Velocity;
     } else {
-        IsInAir = 0;
+        IsInAir = false;
     }
 
+    // This frame's share of the particles. The random part makes up for the fraction that is cut off.
     int count = static_cast<int>(rate * (1.0f / 60.0f) + frand(0.0f, 1.0f));
     if (count != 0) {
         if (NumEmitters == kMaxEmitters) {
@@ -1171,6 +1144,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         Emitters[index].Blend = blend;
     }
 
+    // With the trick boost the rider's hands glow brighter and darker, and light up the rider.
     if (boarder->HasTrickBoost) {
         if (boarder->Handler->HandGlow.X <= 0.0f) {
             boarder->Handler->HandGlow.RateSlide(1.0f, 0.0f);
@@ -1184,7 +1158,8 @@ void cBoardEmitters::update(cBoarder* boarder)
         boarder->Handler->HandGlow.clear();
     }
 
-    int onRail = boarder->MotionState == MS_Railslide; // whether the sparks come off a rail
+    // Sparks where the board scrapes over something hard, and now and then a shower of them.
+    int onRail = boarder->MotionState == MS_Railslide;
     if ((boarder->MotionState == MS_Ground || onRail) &&
         (boarder->SurfaceType == eST_Metal_Surface || boarder->SurfaceType == 18 || boarder->SurfaceType == 19 ||
          boarder->SurfaceType == 9)) {
@@ -1192,10 +1167,10 @@ void cBoardEmitters::update(cBoarder* boarder)
         if (onRail) {
             position += 0.02f * boarder->Velocity;
         }
-        if (IsSparking == 0) {
+        if (!IsSparking) {
             LastSparkPosition = position;
         }
-        IsSparking = 1;
+        IsSparking = true;
         float sparkRate = 50.0f;
         float sparkLife = 0.25f;
         float widening = 2.0f; // how much the sparks' speed counts
@@ -1235,10 +1210,11 @@ void cBoardEmitters::update(cBoarder* boarder)
         }
         LastSparkPosition = position;
     } else {
-        IsSparking = 0;
+        IsSparking = false;
     }
 
-    GlowLight += tBoarderRenderVector(0.0f, -0.083333336f, -0.083333336f, -0.083333336f);
+    // The light of sparks goes out within a fifth of a second.
+    GlowLight += tBoarderRenderVector(0.0f, -1.0f / 12.0f, -1.0f / 12.0f, -1.0f / 12.0f);
     clampColour(GlowLight, 0.0f, 1.0f);
 }
 #endif
@@ -1517,6 +1493,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
         isMade = false;
     }
     if (!isMade) {
+        // The trail ends here: its last records fade out towards the end.
         if (TrailFade != 0.0f) {
             float fade = 0.0f;
             int index = NextRecord - 1;
@@ -1563,12 +1540,13 @@ void cBoardTrailRing::update(cBoarder* boarder)
     t4Vector other = leftFront - leftBack;
     float acrossWidth = across * side;
     float otherWidth = other * side;
-    bool isRight = getLight(boarder->Handler, side) < getLight(boarder->Handler, -side);
+    // The edge of the track that faces the light is drawn brighter, the other darker, and more so the further the rider leans.
+    bool isLitFromRight = getLight(boarder->Handler, side) < getLight(boarder->Handler, -side);
     float ramp = TrailFade;
     if (ramp == 0.0f) {
-        LightSide = isRight ? 1.0f : -1.0f;
+        LightSide = isLitFromRight ? 1.0f : -1.0f;
     } else {
-        LightSide = clamp(LightSide + (isRight ? 1.0f / 30.0f : -1.0f / 30.0f), -1.0f, 1.0f);
+        LightSide = clamp(LightSide + (isLitFromRight ? 1.0f / 30.0f : -1.0f / 30.0f), -1.0f, 1.0f);
     }
     float left = LightSide * (2.0f / 3.0f);
     float right = -LightSide * (2.0f / 3.0f);
@@ -1594,6 +1572,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
         width *= 1.0f - EA::Math::fAbs(tilt) * 0.85f;
     }
     float speed = ~boarder->Velocity;
+    // A new record when the rider has gone far enough, or the track has changed its width or its direction.
     if (distance > 110.141884f || ramp == 0.0f ||
         (speed > kph2cps(5) && (EA::Math::fAbs(width - LastWidth) > 10.0799465f || move * LastDirection < 0.99604887f))) {
         t4Vector offset = half(width, side);
@@ -1620,9 +1599,10 @@ void cBoardTrailRing::update(cBoarder* boarder)
         if (NumRecords < kMaxRecords) {
             NumRecords++;
         }
-        fadeEnd(NumRecords - 90);
+        fadeEnd(NumRecords - (kMaxRecords - 10)); // the ten oldest of a full ring
     }
 
+    // The piece between the last record and the board, which moves on every frame.
     across = rightFront - leftFront;
     other = rightFront - leftBack;
     acrossWidth = side * across;
@@ -1643,6 +1623,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
     Current.Right = centre - offset;
     Current.LeftAlpha = left * TrailFade;
     Current.RightAlpha = right * TrailFade;
+    // When an edge would run back behind the last record, as in a turn on the spot, it stays where it was.
     if (NumRecords >= 2) {
         int index = NextRecord - 1;
         if (index < 0) {
@@ -1691,7 +1672,21 @@ void cBoardTrailRing::render()
 
 INCLUDE_ASM("ai/boarderrender", renderSide__15cBoardTrailRingi);
 #ifdef SKIP_ASM
-// Draws one side of the trail as strips; the texture's narrow end is at the fainter edge.
+// Descriptive name: adds a vertex at one edge of the trail, and keeps where it stands.
+#define ADD_TRAIL_VERTEX(vertices, count, position, alpha, u, v, last)                                                 \
+    vertices[count].Position = position;                                                                               \
+    vertices[count].R = 128;                                                                                           \
+    vertices[count].G = 128;                                                                                           \
+    vertices[count].A = alpha;                                                                                         \
+    vertices[count].B = 128;                                                                                           \
+    vertices[count].Q = 1.0f;                                                                                          \
+    vertices[count].U = u;                                                                                             \
+    vertices[count].V = v;                                                                                             \
+    last = &vertices[count];                                                                                           \
+    count++
+
+// Draws the edge of the trail in the shade (side 0) or the one in the light (side 1) as strips, newest record first. The
+// texture's narrow end is at the fainter edge.
 void cBoardTrailRing::renderSide(int side)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1724,26 +1719,8 @@ void cBoardTrailRing::renderSide(int side)
             rightU = 0.0f;
             wide = 1;
         }
-        vertices[count].Position = Current.Left - offset;
-        vertices[count].R = 128;
-        vertices[count].G = 128;
-        vertices[count].A = left;
-        vertices[count].B = 128;
-        vertices[count].Q = 1.0f;
-        vertices[count].U = leftU;
-        vertices[count].V = 0.0f;
-        last[0] = &vertices[count];
-        count++;
-        vertices[count].Position = Current.Right - offset;
-        vertices[count].R = 128;
-        vertices[count].G = 128;
-        vertices[count].A = right;
-        vertices[count].B = 128;
-        vertices[count].Q = 1.0f;
-        vertices[count].U = rightU;
-        vertices[count].V = 0.0f;
-        last[1] = &vertices[count];
-        count++;
+        ADD_TRAIL_VERTEX(vertices, count, Current.Left - offset, left, leftU, 0.0f, last[0]);
+        ADD_TRAIL_VERTEX(vertices, count, Current.Right - offset, right, rightU, 0.0f, last[1]);
         odd = !odd;
     }
     int index = NextRecord - 1;
@@ -1765,7 +1742,7 @@ void cBoardTrailRing::renderSide(int side)
             leftU = 0.0f;
             rightU = Records[index].Width;
             if (wide != 0) {
-                if (wide != -1) {
+                if (wide != -1) { // the edges change places: fade out here, so that the texture's jump isn't seen
                     right = 0;
                     left = 0;
                     last[0]->A = 0;
@@ -1777,7 +1754,7 @@ void cBoardTrailRing::renderSide(int side)
             leftU = Records[index].Width;
             rightU = 0.0f;
             if (wide != 1) {
-                if (wide != -1) {
+                if (wide != -1) { // the edges change places: fade out here, so that the texture's jump isn't seen
                     right = 0;
                     left = 0;
                     last[0]->A = 0;
@@ -1786,26 +1763,8 @@ void cBoardTrailRing::renderSide(int side)
                 wide = 1;
             }
         }
-        vertices[count].Position = Records[index].Left - offset;
-        vertices[count].R = 128;
-        vertices[count].G = 128;
-        vertices[count].A = left;
-        vertices[count].B = 128;
-        vertices[count].Q = 1.0f;
-        vertices[count].U = leftU;
-        vertices[count].V = odd ? 1.0f : 0.0f;
-        last[0] = &vertices[count];
-        count++;
-        vertices[count].Position = Records[index].Right - offset;
-        vertices[count].R = 128;
-        vertices[count].G = 128;
-        vertices[count].A = right;
-        vertices[count].B = 128;
-        vertices[count].Q = 1.0f;
-        vertices[count].U = rightU;
-        vertices[count].V = odd ? 1.0f : 0.0f;
-        last[1] = &vertices[count];
-        count++;
+        ADD_TRAIL_VERTEX(vertices, count, Records[index].Left - offset, left, leftU, odd ? 1.0f : 0.0f, last[0]);
+        ADD_TRAIL_VERTEX(vertices, count, Records[index].Right - offset, right, rightU, odd ? 1.0f : 0.0f, last[1]);
         odd = !odd;
         if (Records[index].IsEnd) {
             if (count >= 3) {
@@ -1878,6 +1837,7 @@ void cPlayerIndicator::update(cBoarder* boarder)
     Vertices[6].V = top;
     Vertices[7].U = 1.0f;
     Vertices[7].V = top;
+    // Red for the first player, orange for the second.
     if (!boarder->Entry->SlotId) {
         for (int i = 0; i < 8; i++) {
             Vertices[i].R = 128;
@@ -1892,6 +1852,7 @@ void cPlayerIndicator::update(cBoarder* boarder)
         }
     }
 
+    // The two middle rows pulse, the two ends stay clear.
     if (Pulse.X <= 20.0f) {
         Pulse.RateSlide(40.0f, 45.192516f);
     } else if (Pulse.X >= 40.0f) {
@@ -1988,6 +1949,7 @@ void cVisualAnger::update(cBoarder* boarder)
     int mode = gGameData.getRoster()->getMode();
     Entries[0].IsShown = 0;
     Entries[1].IsShown = 0;
+    // Only computer riders in a race have it, and not in a replay.
     if (mode != kGameModeCircuitRace && mode != kGameModePracticeRace) {
         return;
     }
@@ -2010,10 +1972,12 @@ void cVisualAnger::update(cBoarder* boarder)
     for (int i = 0; i < NumPlayers; i++) {
         Entries[i].IsShown = 1;
         float amount = boarder->Slots[players[i]].Anger;
+        // The two steps, at 60 and 80.98926, are the colours' too: see render.
         Entries[i].AngerLevel = amount < 60.0f ? amount / 60.0f
             : amount < 80.98926f                 ? (amount - 60.0f) / 20.989258f + 1.0f
                                                  : (amount - 80.98926f) / 40.0f + 2.0f;
 
+        // One pulse runs at a time, for about a second; an attack's goes before a higher count's.
         if (Entries[i].IsAngerPulsing) {
             if (Entries[i].AngerPulse >= 1.0f) {
                 Entries[i].AngerPulse = 0.0f;
@@ -2034,6 +1998,7 @@ void cVisualAnger::update(cBoarder* boarder)
             }
         }
 
+        // The sign of an angry rider swells and shrinks all the time.
         if (Entries[i].IsSwelling) {
             Entries[i].Swell += 0.066181876f;
             if (Entries[i].Swell >= 1.0f) {
@@ -2053,7 +2018,7 @@ void cVisualAnger::update(cBoarder* boarder)
             int anger = boarder->PissedOffType;
             Entries[i].IsAngry = true;
             Entries[i].Anger = anger;
-            if (anger != Entries[i].LastAnger) {
+            if (anger != Entries[i].LastAnger) { // it starts the pulse, and ends the other one
                 Entries[i].LastAnger = anger;
                 Entries[i].IsAngerPulsing = 1;
                 Entries[i].AngerPulse = 0.0f;
@@ -2081,7 +2046,7 @@ void cVisualAnger::render()
 {
     tGameView* gameView = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
     cBoarder* viewer = gameView->Camera->getRider();
-    int i = 1;
+    int i = 1; // the player whose view this is
     if (viewer->AIIndex == gGameData.findEntry(0)) {
         i = 0;
     }
@@ -2098,6 +2063,8 @@ void cVisualAnger::render()
     t2Vector scale(1.0f, 1.0f);
     t4Vector colour(1.0f, 1.0f, 1.0f, 1.0f);
     if (Entries[i].IsAnnoyancePulsing) {
+        // The sign flashes up quickly in the colour of the count and fades slowly, over the sign of an angry rider if there
+        // is one.
         float amount = Entries[i].AnnoyancePulse;
         float fade = amount < 0.1f ? amount / 0.1f : 1.0f - (amount - 0.1f) / 0.9f;
         if (!Entries[i].IsAngry) {
@@ -2127,6 +2094,7 @@ void cVisualAnger::render()
             colour.Vector.X += fade * (0.77786f - colour.Vector.X);
         }
     } else if (Entries[i].IsAngerPulsing) {
+        // After an attack the sign grows tall, then wide, then takes its own shape again, a third of the time for each.
         getAngerColour(Entries[i].Anger, colour);
         float part;
         float time = Entries[i].AngerPulse;
@@ -2158,6 +2126,7 @@ void cVisualAnger::render()
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
     graphics->SetAlphaSort(GM_ALPHASORT_KEY, 0);
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EXLM], 0);
+    // As large in the world at any distance from 500 to 3000; nearer and further away, as large on the screen.
     if (position.Vector.Z <= 500.0f) {
         Entries[i].Size.Vector.Y = Entries[i].Size.Vector.X = position.Vector.Z / 500.0f * 33.20431f;
     } else if (position.Vector.Z >= 3000.0f) {
@@ -2167,6 +2136,7 @@ void cVisualAnger::render()
     }
     Entries[i].Size[0] *= scale[0];
     Entries[i].Size[1] *= scale[1];
+    // It fades out with the distance.
     if (position.Vector.Z > 2777.4009f) {
         Entries[i].Colour.A *= 1.0f - (position.Vector.Z - 2777.4009f) / (3700.0784f - 2777.4009f);
     }
@@ -2274,6 +2244,7 @@ void cBoarderRender::update()
     updateLights();
     t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
     HasShadow = 0;
+    // With the trick boost the hands leave stars behind.
     if (HasTrickBoost) {
         if (!HasHandParticles) {
             tParticleSettings settings;
@@ -2521,7 +2492,7 @@ void cBoarderHandler::renderEffects()
         reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]),
         reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
     graphics->SetViewportZBias(-35.02286f, Position);
-    if (Opacity < 0.95f) {
+    if (Opacity < 0.95f) { // see-through: first the depth alone, then only the parts nearest to the camera
         graphics->SetLightMats(lights);
         graphics->SetBlendMode(GM_BLEND_KEEP);
         graphics->SetAlphaSort(GM_ALPHASORT_FIRST, 0);
@@ -2540,6 +2511,7 @@ void cBoarderHandler::renderEffects()
     graphics->SetViewportZBias(0.0f, Position);
 
     if (cAppMan::TheAppMan->Game) {
+        // The shadow is drawn into a texture once a frame, and laid on the ground in every view.
         if (!HasShadow) {
             HasShadow = 1;
             t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
@@ -2563,7 +2535,7 @@ void cBoarderHandler::renderEffects()
             graphics->SetBlendMode(GM_BLEND_OPAQUE);
             graphics->LockFrameToTexture(Shadow->GetShadowLockTID());
             graphics->ShadowClearLockTexture(Shadow->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
-            float height = 0.0f;
+            float height = 0.0f; // how deep the board is in the snow, 0 to -5; the deeper, the paler the shadow
             if (MotionState == MS_Ground) {
                 height = SnowOffset >= 0.0f ? 0.0f : SnowOffset < -5.0f ? -5.0f : SnowOffset;
             }
