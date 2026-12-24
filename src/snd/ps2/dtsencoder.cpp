@@ -180,8 +180,8 @@ void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes)
     float min;
     float scale;
     int i;
-    int n;
-    int idx;
+    int estimate;
+    int index;
 
     max = 0.0f;
     min = 0.0f;
@@ -198,16 +198,16 @@ void DTSENC_encodelfe(char* input, signed char* scaleindex, signed char* codes)
         max = min;
     }
     if (max < 4.0f) {
-        idx = snddtslfescale[(int)max];
+        index = snddtslfescale[(int)max];
     } else {
-        n = (int)((float)*reinterpret_cast<int*>(&max) * 6.524646209982166e-07f) - 696;
-        idx = n + 1;
-        if (max < (float)snddtsscalefactors[n]) {
-            idx = n;
+        estimate = (int)((float)*reinterpret_cast<int*>(&max) * 6.524646209982166e-07f) - 696;
+        index = estimate + 1;
+        if (max < (float)snddtsscalefactors[estimate]) {
+            index = estimate;
         }
     }
-    *scaleindex = idx;
-    scale = 1.0f / (float)snddtsscalefactors[idx] * 28.571428298950195f; // the format's step is 0.035
+    *scaleindex = index;
+    scale = 1.0f / (float)snddtsscalefactors[index] * 28.571428298950195f; // the format's step is 0.035
     for (i = 0; i < 8; i++) {
         codes[i] = (int)(buf[i] * scale);
     }
@@ -290,36 +290,36 @@ INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize40);
 // swapped, so out[1] comes before out[0].
 void DTSENC_quantize40(int ch)
 {
-    tChannel* blk;
-    unsigned char *sf;
+    tChannel* block;
+    unsigned char *scale;
     unsigned char *out;
     unsigned short *quantized;
     unsigned char *codeBytes;
     float x;
     int i;
-    int n;
-    int idx;
+    int estimate;
+    int index;
 
-    blk = snddtsbitpos->chan[ch];
+    block = snddtsbitpos->chan[ch];
     DTSENC_bandpeaks(snddtsstate, snddtsstate->pinput);
-    sf = blk->scaleindex;
+    scale = block->scaleindex;
     for (i = 0; i < 24; i++) {
         x = snddtsstate->pinput[i] * snddtsbitpos->peakscale[i];
         if (x < 4.0f) {
-            idx = snddtslfescale[(int)x];
+            index = snddtslfescale[(int)x];
         } else {
-            n = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
-            idx = n + 1;
-            if (x < (float)snddtsscalefactors[n]) {
-                idx = n;
+            estimate = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
+            index = estimate + 1;
+            if (x < (float)snddtsscalefactors[estimate]) {
+                index = estimate;
             }
         }
-        blk->scaleindex[i] = idx;
+        block->scaleindex[i] = index;
     }
     out = snddtsbitpos->frame + (ch * CHANBYTES_4_0 + 234);
     quantized = snddtsstate->codes;
     for (i = 0; i < 14; i++) {
-        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[sf[i]]);
+        DTSENC_quantize10bit(snddtsstate->samples[i], quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = quantized[0] >> 2;
         out[0] = (quantized[0] << 6) | (quantized[1] >> 4);
         out[3] = (quantized[1] << 4) | (quantized[2] >> 6);
@@ -344,7 +344,7 @@ void DTSENC_quantize40(int ch)
     }
     for (; i < 24; i++) {
         DTSENC_quantize8bit(snddtsstate->samples[i], reinterpret_cast<unsigned char*>(quantized),
-                            1.0f / (float)snddtsscalefactors[sf[i]]);
+                            1.0f / (float)snddtsscalefactors[scale[i]]);
         codeBytes = reinterpret_cast<unsigned char*>(quantized);
         out[1] = codeBytes[0];
         out[0] = codeBytes[1];
@@ -441,7 +441,7 @@ void DTSENC_quantize51(int ch)
     unsigned char* bytes;
     float x;
     int i;
-    int n;
+    int estimate;
     int index;
 
     block = snddtsbitpos->chan[ch];
@@ -453,10 +453,10 @@ void DTSENC_quantize51(int ch)
             index = snddtslfescale[(int)x];
         } else {
             // log2 from the float's bits, then a check against the table entry
-            n = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
-            index = n + 1;
-            if (x < (float)snddtsscalefactors[n]) {
-                index = n;
+            estimate = (int)((float)*reinterpret_cast<int*>(&x) * 6.5246462099821656e-07f) - 696;
+            index = estimate + 1;
+            if (x < (float)snddtsscalefactors[estimate]) {
+                index = estimate;
             }
         }
         block->scaleindex[i] = index;

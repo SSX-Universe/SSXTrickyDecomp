@@ -299,18 +299,18 @@ int cTextBlock::wrapText(int remeasureWord)
     }
     copyText(SplitText, Text);
     if (SplitText[0]) {
-        unsigned short* p = SplitText;
-        unsigned short* start = p;
-        unsigned short* space = p;
+        unsigned short* pos = SplitText;
+        unsigned short* start = pos;
+        unsigned short* space = pos;
         bool end = false;
         int width = Width;
-        for (int i = 0; !end && i < kMaxLines; p++) {
-            end = *p == 0;
-            bool newLine = *p == '\\';
-            bool blank = *p == ' ';
+        for (int i = 0; !end && i < kMaxLines; pos++) {
+            end = *pos == 0;
+            bool newLine = *pos == '\\';
+            bool blank = *pos == ' ';
             if (blank || end || newLine) {
-                unsigned short saved = *p;
-                *p = 0;
+                unsigned short saved = *pos;
+                *pos = 0;
                 LineWidths[i] = Font->textExtent(start, 0, TextScale);
                 float indent = 0.0f;
                 if (i) {
@@ -323,10 +323,10 @@ int cTextBlock::wrapText(int remeasureWord)
                         Lines[i] = start;
                         i++;
                         space++;
-                        *p = saved;
+                        *pos = saved;
                         start = space;
                         if (remeasureWord) {
-                            p = space;
+                            pos = space;
                         }
                         if (end && i < kMaxLines) {
                             LineWidths[i] = Font->textExtent(space, 0, TextScale);
@@ -336,15 +336,15 @@ int cTextBlock::wrapText(int remeasureWord)
                     } else {
                         Lines[i] = start;
                         i++;
-                        space = p + 1;
-                        start = p + 1;
+                        space = pos + 1;
+                        start = pos + 1;
                     }
                 } else if (end) {
                     Lines[i] = start;
                     i++;
                 } else {
-                    *p = saved;
-                    space = p;
+                    *pos = saved;
+                    space = pos;
                 }
             }
         }

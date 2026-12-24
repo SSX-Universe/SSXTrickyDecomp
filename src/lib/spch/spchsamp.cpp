@@ -33,12 +33,12 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
     iSPCH_InitSampleRequest(out);
     if (index < bank->width) {
         unsigned char* rec = bank->rows;
-        int n = bank->flags & VOXBANK_NUMPARMS;
-        int stride = n + 2;
+        int numparms = bank->flags & VOXBANK_NUMPARMS;
+        int stride = numparms + 2;
 
-        out->count = n;
+        out->count = numparms;
         rec += index * stride;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < numparms; i++) {
             out->ids[i] = rec[i + 2];
         }
         if (rec[0] & 0x80) {

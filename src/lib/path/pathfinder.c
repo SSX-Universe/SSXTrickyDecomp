@@ -876,48 +876,48 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
     if (PATHI_switchproject(project) >= 0) {
         result = PATHERR_TRACKEXISTS;
         if (pfstate->Tracks[track] == 0) {
-            PATHTRACK* self = (PATHTRACK*)mem;
+            PATHTRACK* newtrack = (PATHTRACK*)mem;
             PathLevel level;
             int used;
             int i;
             unsigned char* c;
 
             mem += sizeof(PATHTRACK);
-            self->Requests = (PATHREQUEST*)mem;
+            newtrack->Requests = (PATHREQUEST*)mem;
             mem += requests * sizeof(PATHREQUEST);
-            used = mem - (char*)self;
+            used = mem - (char*)newtrack;
             mem += 16 - used % 16;
-            size -= mem - (char*)self;
+            size -= mem - (char*)newtrack;
             for (i = 0; i < requests; i++) {
-                self->Requests[i].Request = -1;
-                self->Requests[i].Node = 0;
-                self->Requests[i].Part = 0;
+                newtrack->Requests[i].Request = -1;
+                newtrack->Requests[i].Node = 0;
+                newtrack->Requests[i].Part = 0;
             }
             level.Level = -1;
             level.Flags = 0;
             level.Node = -1;
-            self->Track = track;
-            self->Controller = pfstate->DefaultController;
-            self->Paused = 0;
-            self->Volume = volscale;
-            self->Latency = latency;
-            self->NextNode = 0;
-            self->NumRequests = requests;
-            self->Levels[0] = level;
-            self->Levels[0].Level = 127;
-            self->Levels[1] = level;
-            self->Levels[2] = level;
-            self->Part = 0;
-            self->Unknown07 = 0;
-            self->LoopCount = 0;
-            self->EndTime = 0;
-            self->PartLength = 0;
-            self->StartTime = 0;
-            self->Request = 0;
-            self->NextRequest = 0;
-            self->Event = -1;
-            self->LoopNode = -1;
-            libc__strcpy_newlib_(self->Path, path);
+            newtrack->Track = track;
+            newtrack->Controller = pfstate->DefaultController;
+            newtrack->Paused = 0;
+            newtrack->Volume = volscale;
+            newtrack->Latency = latency;
+            newtrack->NextNode = 0;
+            newtrack->NumRequests = requests;
+            newtrack->Levels[0] = level;
+            newtrack->Levels[0].Level = 127;
+            newtrack->Levels[1] = level;
+            newtrack->Levels[2] = level;
+            newtrack->Part = 0;
+            newtrack->Unknown07 = 0;
+            newtrack->LoopCount = 0;
+            newtrack->EndTime = 0;
+            newtrack->PartLength = 0;
+            newtrack->StartTime = 0;
+            newtrack->Request = 0;
+            newtrack->NextRequest = 0;
+            newtrack->Event = -1;
+            newtrack->LoopNode = -1;
+            libc__strcpy_newlib_(newtrack->Path, path);
             for (c = (unsigned char*)path + libc__strlen(path);
                  c >= (unsigned char*)path; c--) {
                 if (*c == '\\' || *c == '/' || *c == ':') {
@@ -925,23 +925,23 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                 }
             }
             c++;
-            sprintf(self->Name, "%-8s", c);
-            for (c = (unsigned char*)self->Name; *c != 0; c++) {
+            sprintf(newtrack->Name, "%-8s", c);
+            for (c = (unsigned char*)newtrack->Name; *c != 0; c++) {
                 if (*c == '.') {
                     *c = 0;
                 }
             }
-            pfstate->Tracks[track] = self;
+            pfstate->Tracks[track] = newtrack;
             if (PATH_numtracks(PATH_ALLPROJECTS) == 1) {
                 pathxSND_create((int (*)())PATHI_servicetask, PATHI_servicetimer,
                               (void (*)())PATH_shutdown);
             }
-            self->Sound = PATHI_createplayer(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
-            if (self->Sound < 0) {
+            newtrack->Sound = PATHI_createplayer(path, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
+            if (newtrack->Sound < 0) {
                 pfstate->Tracks[track] = 0;
-                result = self->Sound;
+                result = newtrack->Sound;
             } else {
-                self->Request = -1;
+                newtrack->Request = -1;
                 result = PROJECTBIT(project) + (1 << track);
             }
         }

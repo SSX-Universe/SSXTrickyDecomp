@@ -69,9 +69,9 @@ int iSPCH_RepeatEvent(VoxEvent* rec, int channel);
 int iSPCH_ShortRuleStatus(VoxSentence* sentence, int filter);
 void iSPCH_ShufflePicks(unsigned char* order, int count); // descriptive name
 int iSPCH_IterateChoice(VoxSentence* sentence, PhrasePickInfo* entries);
-void iSPCH_InitSentencePickInfo(SentencePickInfo* q);
+void iSPCH_InitSentencePickInfo(SentencePickInfo* pickInfo);
 void iSPCH_InitSentenceChoice(void);
-void iSPCH_SaveChosenSentence(SentencePickInfo* q, int channel, int event, VoxSentence* sentence, int index, int* data);
+void iSPCH_SaveChosenSentence(SentencePickInfo* pickInfo, int channel, int event, VoxSentence* sentence, int index, int* data);
 int iSPCH_ParmFitsContext(unsigned int context, unsigned int value, int parm); // descriptive name
 void SPCH_SetPreLoadTicks(int ticks);
 unsigned int iSPCH_EACrandom(void);
@@ -94,15 +94,15 @@ int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char
 int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* values);
 int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample);
 int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample);
-int iSPCH_ChooseSamples(SentencePickInfo* q, PhrasePickInfo* pick, VoxPhrase* phrase, int* values);
-int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q);
+int iSPCH_ChooseSamples(SentencePickInfo* pickInfo, PhrasePickInfo* pick, VoxPhrase* phrase, int* values);
+int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* pickInfo);
 void iSPCH_OrderSentences(VoxEvent* rec, unsigned char* order);
 int iSPCH_GetBankParm(int bank, int column); // descriptive name
-int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* values, int settings, int missed, int mode);
-void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* q);
-int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, int limit);
-int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInfo* pick);
-int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mode, int limit);
+int iSPCH_SentenceGetChoices(SentencePickInfo* pickInfo, VoxSentence* sentence, int* values, int settings, int missed, int mode);
+void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* pickInfo);
+int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* pickInfo, int limit);
+int iSPCH_PickPhraseSample(SentencePickInfo* pickInfo, VoxPhrase* phrase, PhrasePickInfo* pick);
+int iSPCH_SentenceMakeChoice(SentencePickInfo* pickInfo, VoxSentence* sentence, int mode, int limit);
 void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentence, int first);
 int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first);
 int iSPCH_ChooseSentence(int* data);

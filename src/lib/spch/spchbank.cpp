@@ -175,7 +175,7 @@ int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* bank, int sample)
     int count = bank->count;
     int result = 0;
     int skip;
-    int idx;
+    int pos;
     unsigned char* data;
     unsigned char* ring;
 
@@ -186,13 +186,13 @@ int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* bank, int sample)
             skip = (bank->width + 7) / 8 + 1;
         }
         ring = data + skip;
-        idx = *ring++;
+        pos = *ring++;
         for (int i = 0; i < count; i++) {
-            idx--;
-            if (idx < 0) {
-                idx = count - 1;
+            pos--;
+            if (pos < 0) {
+                pos = count - 1;
             }
-            if (ring[idx] == sample) {
+            if (ring[pos] == sample) {
                 result = i + 1;
                 return result;
             }
@@ -208,13 +208,13 @@ INCLUDE_ASM("lib/spch/spchbank", iSPCH_SetCycleBits);
 void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 {
     unsigned char* data = bankData(bank);
-    int n = data[0];
+    int numparts = data[0];
 
-    if (n > 0) {
+    if (numparts > 0) {
         int width = bank->width;
-        unsigned int part = static_cast<unsigned int>(gGameNum) % n;
-        unsigned int first = part * width / n;
-        unsigned int last = (part + 1) * width / n;
+        unsigned int part = static_cast<unsigned int>(gGameNum) % numparts;
+        unsigned int first = part * width / numparts;
+        unsigned int last = (part + 1) * width / numparts;
         int bit = first & 7;
         unsigned int byte = (first >> 3) + 1;
         int count = last - first;

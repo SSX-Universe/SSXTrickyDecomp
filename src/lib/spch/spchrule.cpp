@@ -15,11 +15,11 @@ INCLUDE_ASM("lib/spch/spchrule", iSPCH_SentenceUsesParm);
 // Whether a sentence uses one of its event's parameters.
 int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id)
 {
-    int n = NUMPHRASES(sentence);
+    int numphrases = NUMPHRASES(sentence);
     int i = 0;
     int found = 0;
 
-    for (; i < n; i++) {
+    for (; i < numphrases; i++) {
         VoxPhrase* phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->phrases[i] * 4);
         int j;
 
@@ -62,7 +62,7 @@ INCLUDE_ASM("lib/spch/spchrule", iSPCH_RuleSet);
 void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
 {
     int datId;
-    int n;
+    int numrules;
     int i;
     VoxSentence* sentence;
     RuleEntry* rules;
@@ -71,10 +71,10 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
         return;
     }
     iSPCH_GetDatID(key, &datId);
-    n = rec->numrules;
+    numrules = rec->numrules;
     sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[sentenceIndex] * 4);
     rules = eventRules(rec);
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < numrules; i++) {
         RuleValues rule;
 
         rule.id = rules[i].id;
@@ -108,14 +108,14 @@ int iSPCH_GetRuleSettings(EventKey* key, VoxEvent* rec, int* args, unsigned char
     unsigned char result = 0;
     unsigned char miss = 0;
     int parm;
-    int n;
+    int numrules;
     RuleEntry* rules;
 
     iSPCH_GetDatID(key, &datId);
-    n = rec->numrules;
+    numrules = rec->numrules;
     rules = eventRules(rec);
     for (parm = 1; parm <= SPCH_MAXPARMS; parm++) {
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < numrules; i++) {
             RuleValues rule;
             int value;
             int got = 0;
