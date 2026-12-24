@@ -86,7 +86,7 @@ void func_001C72E8(cGame* game)
     } else {
         graphics->ModelSort = MODELSORT_DEPTH;
     }
-    float brightness = 0.0f;
+    float lastPicture = 0.0f;
     for (int i = 0; i < game->NumViews; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
@@ -103,14 +103,14 @@ void func_001C72E8(cGame* game)
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
-        if (game->Views[game->CurrentView].View.Unknown58 > brightness) {
-            brightness = game->Views[game->CurrentView].View.Unknown58;
+        if (game->Views[game->CurrentView].View.Unknown58 > lastPicture) {
+            lastPicture = game->Views[game->CurrentView].View.Unknown58;
         }
     }
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
-        graphics->SetScreenBrightness(0.0f);
+        graphics->SetLastPictureWeight(0.0f);
     } else {
-        graphics->SetScreenBrightness(clamp(brightness, 0.0f, 1.0f));
+        graphics->SetLastPictureWeight(clamp(lastPicture, 0.0f, 1.0f));
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);

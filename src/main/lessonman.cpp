@@ -328,7 +328,7 @@ INCLUDE_ASM("main/lessonman", setNextState__10cLessonMani);
 void cLessonMan::setNextState(int state)
 {
     if (state == kLessonStateBase) {
-        startBlack();
+        holdPicture();
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayLesson, -1);
     }
     NextState = state;
@@ -836,7 +836,7 @@ void cLessonMan::clearWorld()
     resetWorld(cAppMan::TheAppMan->Game->AIWorld);
     cAppMan::TheAppMan->Game->LessonMan->resetPlayer();
     cAppMan::TheAppMan->Game->getView(0)->Camera->restartView();
-    startBlack();
+    holdPicture();
 }
 #endif
 

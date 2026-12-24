@@ -419,7 +419,7 @@ void cFlakeSpinnerLoad::unknownSlot6()
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetDrawLayer(4);
-        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->SetScreenBrightness(0.0f);
+        static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->SetLastPictureWeight(0.0f);
         unknownSlot7();
         unknownSlot8();
         graphics->SetDrawLayer(9);
