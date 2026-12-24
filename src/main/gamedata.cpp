@@ -776,13 +776,11 @@ INCLUDE_ASM("main/gamedata", getFirstNotDone__10tTrickBook);
 #ifdef SKIP_ASM
 int tTrickBook::getFirstNotDone()
 {
-    int trick = 0;
-    do {
+    for (int trick = 0; trick < 30; trick++) {
         if (!isDone(trick)) {
             return trick;
         }
-        trick++;
-    } while (trick < 30);
+    }
     return -1;
 }
 #endif

@@ -24,8 +24,8 @@ INCLUDE_ASM("main/gamerender", renderModels__FP11cCourseData);
 void renderModels(cCourseData* courseData)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetPixelTest(0, 2, 0.01f);
-    graphics->SetBlendMode(3);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
+    graphics->SetBlendMode(GM_BLEND_ALPHA);
     for (int i = 0; i < 128; i++) {
         gUVScrollModelUses[i].Drawn = kUVScrollNotDrawn;
     }
@@ -64,7 +64,7 @@ void renderModels(cCourseData* courseData)
             }
         }
     }
-    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     cLightMan::TheLightMan->ClearChannel(0);
 }
 #endif

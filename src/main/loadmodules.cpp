@@ -99,10 +99,10 @@ cFlakeSpinnerLoad::cFlakeSpinnerLoad()
     PictureMan = cAppMan::TheAppMan->Pictures;
     Flake.Id = -1;
     FadeAlpha = 1.0f;
-    Flake.X = 365.0f / 512.0f;
-    Flake.H = 419.0f / 512.0f;
-    Flake.Y = 359.0f / 512.0f;
-    Flake.W = 407.0f / 512.0f;
+    Flake.TexTop = 365.0f / 512.0f;
+    Flake.TexBottom = 419.0f / 512.0f;
+    Flake.TexLeft = 359.0f / 512.0f;
+    Flake.TexRight = 407.0f / 512.0f;
     Seconds = 0.0f;
     FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
     FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
@@ -334,15 +334,9 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
-            gShapeRenderer.Colour.A = 0.38f;
-            gShapeRenderer.Colour.R = 1.0f;
-            gShapeRenderer.Colour.G = 1.0f;
-            gShapeRenderer.Colour.B = 1.0f;
+            gShapeRenderer.setColour(0.38f, 1.0f, 1.0f, 1.0f);
         } else {
-            gShapeRenderer.Colour.A = 1.0f;
-            gShapeRenderer.Colour.R = 243.0f / 255.0f;
-            gShapeRenderer.Colour.G = 216.0f / 255.0f;
-            gShapeRenderer.Colour.B = 142.0f / 255.0f;
+            gShapeRenderer.setColour(1.0f, 243.0f / 255.0f, 216.0f / 255.0f, 142.0f / 255.0f);
         }
         drawPictureScaled(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
     }
@@ -409,7 +403,7 @@ void cFlakeSpinnerLoad::render()
         graphics->PushViewport();
         graphics->PushView();
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
-        graphics->SetBlendMode(3);
+        graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetDepthMask(1);
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
@@ -446,10 +440,7 @@ void cFlakeSpinnerLoad::drawFlake(float x, float value)
     x -= 30.0f;
     x -= width * 0.5f;
     graphics->SetDrawLayer(10);
-    gShapeRenderer.Colour.A = 1.0f;
-    gShapeRenderer.Colour.R = 1.0f;
-    gShapeRenderer.Colour.G = 1.0f;
-    gShapeRenderer.Colour.B = 1.0f;
+    gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawPictureSized(&Flake, x, 420.5f, width, 45.0f, 0);
 }
 #endif
@@ -584,9 +575,9 @@ void cFirstLoad::renderPictures()
         white.G = 1.0f;
         white.B = 1.0f;
         gShapeRenderer.setColour(white);
-        graphics->SetTextureClamp(1, 0);
+        graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
-        graphics->SetTextureClamp(0, 0);
+        graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
     }
 }
 #endif
@@ -771,6 +762,16 @@ void c1PTrackLoad::startLoad()
 #endif
 
 #ifdef SKIP_ASM
+// Descriptive name: one picture: its texture, its edges there in 512ths, and its size.
+#define SET_SLOT(index, texture, top, bottom, left, right, scaleX, scaleY) \
+    screen->Slots[index].Id = textures->TextureIds[texture]; \
+    screen->Slots[index].TexTop = top / 512.0f; \
+    screen->Slots[index].TexBottom = bottom / 512.0f; \
+    screen->Slots[index].TexLeft = left / 512.0f; \
+    screen->Slots[index].TexRight = right / 512.0f; \
+    screen->Slots[index].ScaleX = scaleX; \
+    screen->Slots[index].ScaleY = scaleY
+
 // Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset
 // of its own. The template form is an inference from the seven functions that call it: retail addresses the pictures
 // from the screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in
@@ -778,202 +779,34 @@ void c1PTrackLoad::startLoad()
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
-    screen->Slots[0].Id = textures->TextureIds[0];
-    screen->Slots[0].X = 1.0f / 512.0f;
-    screen->Slots[0].H = 227.0f / 512.0f;
-    screen->Slots[0].Y = 1.0f / 512.0f;
-    screen->Slots[0].W = 355.0f / 512.0f;
-    screen->Slots[0].ScaleX = 178.0f;
-    screen->Slots[0].ScaleY = 114.0f;
-    screen->Slots[1].Id = textures->TextureIds[0];
-    screen->Slots[1].X = 387.0f / 512.0f;
-    screen->Slots[1].H = 511.0f / 512.0f;
-    screen->Slots[1].Y = 133.0f / 512.0f;
-    screen->Slots[1].W = 449.0f / 512.0f;
-    screen->Slots[1].ScaleX = 159.0f;
-    screen->Slots[1].ScaleY = 63.0f;
-    screen->Slots[2].Id = textures->TextureIds[0];
-    screen->Slots[2].X = 11.0f / 512.0f;
-    screen->Slots[2].H = 71.0f / 512.0f;
-    screen->Slots[2].Y = 441.0f / 512.0f;
-    screen->Slots[2].W = 505.0f / 512.0f;
-    screen->Slots[2].ScaleX = 33.0f;
-    screen->Slots[2].ScaleY = 31.0f;
-    screen->Slots[3].Id = textures->TextureIds[0];
-    screen->Slots[3].X = 299.0f / 512.0f;
-    screen->Slots[3].H = 511.0f / 512.0f;
-    screen->Slots[3].Y = 1.0f / 512.0f;
-    screen->Slots[3].W = 129.0f / 512.0f;
-    screen->Slots[3].ScaleX = 65.0f;
-    screen->Slots[3].ScaleY = 107.0f;
-    screen->Slots[4].Id = textures->TextureIds[0];
-    screen->Slots[4].X = 309.0f / 512.0f;
-    screen->Slots[4].H = 347.0f / 512.0f;
-    screen->Slots[4].Y = 245.0f / 512.0f;
-    screen->Slots[4].W = 281.0f / 512.0f;
-    screen->Slots[4].ScaleX = 19.0f;
-    screen->Slots[4].ScaleY = 20.0f;
-    screen->Slots[5].Id = textures->TextureIds[0];
-    screen->Slots[5].X = 307.0f / 512.0f;
-    screen->Slots[5].H = 355.0f / 512.0f;
-    screen->Slots[5].Y = 155.0f / 512.0f;
-    screen->Slots[5].W = 199.0f / 512.0f;
-    screen->Slots[5].ScaleX = 23.0f;
-    screen->Slots[5].ScaleY = 25.0f;
-    screen->Slots[6].Id = textures->TextureIds[1];
-    screen->Slots[6].X = 323.0f / 512.0f;
-    screen->Slots[6].H = 375.0f / 512.0f;
-    screen->Slots[6].Y = 13.0f / 512.0f;
-    screen->Slots[6].W = 89.0f / 512.0f;
-    screen->Slots[6].ScaleX = 39.0f;
-    screen->Slots[6].ScaleY = 27.0f;
-    screen->Slots[7].Id = textures->TextureIds[1];
-    screen->Slots[7].X = 317.0f / 512.0f;
-    screen->Slots[7].H = 371.0f / 512.0f;
-    screen->Slots[7].Y = 113.0f / 512.0f;
-    screen->Slots[7].W = 173.0f / 512.0f;
-    screen->Slots[7].ScaleX = 31.0f;
-    screen->Slots[7].ScaleY = 28.0f;
-    screen->Slots[8].Id = textures->TextureIds[1];
-    screen->Slots[8].X = 323.0f / 512.0f;
-    screen->Slots[8].H = 377.0f / 512.0f;
-    screen->Slots[8].Y = 197.0f / 512.0f;
-    screen->Slots[8].W = 277.0f / 512.0f;
-    screen->Slots[8].ScaleX = 41.0f;
-    screen->Slots[8].ScaleY = 28.0f;
-    screen->Slots[9].Id = textures->TextureIds[1];
-    screen->Slots[9].X = 325.0f / 512.0f;
-    screen->Slots[9].H = 373.0f / 512.0f;
-    screen->Slots[9].Y = 309.0f / 512.0f;
-    screen->Slots[9].W = 395.0f / 512.0f;
-    screen->Slots[9].ScaleX = 44.0f;
-    screen->Slots[9].ScaleY = 25.0f;
-    screen->Slots[10].Id = textures->TextureIds[1];
-    screen->Slots[10].X = 307.0f / 512.0f;
-    screen->Slots[10].H = 395.0f / 512.0f;
-    screen->Slots[10].Y = 419.0f / 512.0f;
-    screen->Slots[10].W = 483.0f / 512.0f;
-    screen->Slots[10].ScaleX = 33.0f;
-    screen->Slots[10].ScaleY = 45.0f;
-    screen->Slots[11].Id = textures->TextureIds[1];
-    screen->Slots[11].X = 385.0f / 512.0f;
-    screen->Slots[11].H = 461.0f / 512.0f;
-    screen->Slots[11].Y = 23.0f / 512.0f;
-    screen->Slots[11].W = 73.0f / 512.0f;
-    screen->Slots[11].ScaleX = 26.0f;
-    screen->Slots[11].ScaleY = 39.0f;
-    screen->Slots[12].Id = textures->TextureIds[1];
-    screen->Slots[12].X = 389.0f / 512.0f;
-    screen->Slots[12].H = 483.0f / 512.0f;
-    screen->Slots[12].Y = 109.0f / 512.0f;
-    screen->Slots[12].W = 185.0f / 512.0f;
-    screen->Slots[12].ScaleX = 39.0f;
-    screen->Slots[12].ScaleY = 48.0f;
-    screen->Slots[13].Id = textures->TextureIds[1];
-    screen->Slots[13].X = 391.0f / 512.0f;
-    screen->Slots[13].H = 489.0f / 512.0f;
-    screen->Slots[13].Y = 213.0f / 512.0f;
-    screen->Slots[13].W = 291.0f / 512.0f;
-    screen->Slots[13].ScaleX = 40.0f;
-    screen->Slots[13].ScaleY = 50.0f;
-    screen->Slots[14].Id = textures->TextureIds[1];
-    screen->Slots[14].X = 407.0f / 512.0f;
-    screen->Slots[14].H = 503.0f / 512.0f;
-    screen->Slots[14].Y = 305.0f / 512.0f;
-    screen->Slots[14].W = 397.0f / 512.0f;
-    screen->Slots[14].ScaleX = 47.0f;
-    screen->Slots[14].ScaleY = 49.0f;
-    screen->Slots[15].Id = textures->TextureIds[1];
-    screen->Slots[15].X = 411.0f / 512.0f;
-    screen->Slots[15].H = 497.0f / 512.0f;
-    screen->Slots[15].Y = 419.0f / 512.0f;
-    screen->Slots[15].W = 485.0f / 512.0f;
-    screen->Slots[15].ScaleX = 34.0f;
-    screen->Slots[15].ScaleY = 44.0f;
-    screen->Slots[16].Id = textures->TextureIds[1];
-    screen->Slots[16].X = 5.0f / 512.0f;
-    screen->Slots[16].H = 311.0f / 512.0f;
-    screen->Slots[16].Y = 3.0f / 512.0f;
-    screen->Slots[16].W = 513.0f / 512.0f;
-    screen->Slots[16].ScaleX = 256.0f;
-    screen->Slots[16].ScaleY = 154.0f;
-    screen->Slots[17].Id = textures->TextureIds[0];
-    screen->Slots[17].X = 305.0f / 512.0f;
-    screen->Slots[17].H = 325.0f / 512.0f;
-    screen->Slots[17].Y = 479.0f / 512.0f;
-    screen->Slots[17].W = 495.0f / 512.0f;
-    screen->Slots[17].ScaleX = 9.0f;
-    screen->Slots[17].ScaleY = 11.0f;
-    screen->Slots[18].Id = textures->TextureIds[0];
-    screen->Slots[18].X = 305.0f / 512.0f;
-    screen->Slots[18].H = 325.0f / 512.0f;
-    screen->Slots[18].Y = 497.0f / 512.0f;
-    screen->Slots[18].W = 497.0f / 512.0f;
-    screen->Slots[18].ScaleX = 1.0f;
-    screen->Slots[18].ScaleY = 11.0f;
-    screen->Slots[19].Id = textures->TextureIds[0];
-    screen->Slots[19].X = 305.0f / 512.0f;
-    screen->Slots[19].H = 325.0f / 512.0f;
-    screen->Slots[19].Y = 499.0f / 512.0f;
-    screen->Slots[19].W = 511.0f / 512.0f;
-    screen->Slots[19].ScaleX = 7.0f;
-    screen->Slots[19].ScaleY = 11.0f;
-    screen->Slots[20].Id = textures->TextureIds[2];
-    screen->Slots[20].X = 1.0f / 512.0f;
-    screen->Slots[20].H = 371.0f / 512.0f;
-    screen->Slots[20].Y = 1.0f / 512.0f;
-    screen->Slots[20].W = 511.0f / 512.0f;
-    screen->Slots[20].ScaleX = 256.0f;
-    screen->Slots[20].ScaleY = 186.0f;
-    screen->Slots[21].Id = textures->TextureIds[0];
-    screen->Slots[21].X = 273.0f / 512.0f;
-    screen->Slots[21].H = 367.0f / 512.0f;
-    screen->Slots[21].Y = 295.0f / 512.0f;
-    screen->Slots[21].W = 369.0f / 512.0f;
-    screen->Slots[21].ScaleX = 38.0f;
-    screen->Slots[21].ScaleY = 48.0f;
-    screen->Slots[22].Id = textures->TextureIds[0];
-    screen->Slots[22].X = 285.0f / 512.0f;
-    screen->Slots[22].H = 359.0f / 512.0f;
-    screen->Slots[22].Y = 371.0f / 512.0f;
-    screen->Slots[22].W = 465.0f / 512.0f;
-    screen->Slots[22].ScaleX = 48.0f;
-    screen->Slots[22].ScaleY = 38.0f;
-    screen->Slots[23].Id = textures->TextureIds[0];
-    screen->Slots[23].X = 229.0f / 512.0f;
-    screen->Slots[23].H = 275.0f / 512.0f;
-    screen->Slots[23].Y = 451.0f / 512.0f;
-    screen->Slots[23].W = 497.0f / 512.0f;
-    screen->Slots[23].ScaleX = 24.0f;
-    screen->Slots[23].ScaleY = 24.0f;
-    screen->Slots[24].Id = textures->TextureIds[0];
-    screen->Slots[24].X = 229.0f / 512.0f;
-    screen->Slots[24].H = 275.0f / 512.0f;
-    screen->Slots[24].Y = 397.0f / 512.0f;
-    screen->Slots[24].W = 443.0f / 512.0f;
-    screen->Slots[24].ScaleX = 24.0f;
-    screen->Slots[24].ScaleY = 24.0f;
-    screen->Slots[25].Id = textures->TextureIds[0];
-    screen->Slots[25].X = 305.0f / 512.0f;
-    screen->Slots[25].H = 325.0f / 512.0f;
-    screen->Slots[25].Y = 495.0f / 512.0f;
-    screen->Slots[25].W = 479.0f / 512.0f;
-    screen->Slots[25].ScaleX = 9.0f;
-    screen->Slots[25].ScaleY = 11.0f;
-    screen->Slots[26].Id = textures->TextureIds[0];
-    screen->Slots[26].X = 305.0f / 512.0f;
-    screen->Slots[26].H = 325.0f / 512.0f;
-    screen->Slots[26].Y = 497.0f / 512.0f;
-    screen->Slots[26].W = 497.0f / 512.0f;
-    screen->Slots[26].ScaleX = 1.0f;
-    screen->Slots[26].ScaleY = 11.0f;
-    screen->Slots[27].Id = textures->TextureIds[0];
-    screen->Slots[27].X = 305.0f / 512.0f;
-    screen->Slots[27].H = 325.0f / 512.0f;
-    screen->Slots[27].Y = 511.0f / 512.0f;
-    screen->Slots[27].W = 499.0f / 512.0f;
-    screen->Slots[27].ScaleX = 7.0f;
-    screen->Slots[27].ScaleY = 11.0f;
+    SET_SLOT(0, 0, 1.0f, 227.0f, 1.0f, 355.0f, 178.0f, 114.0f);
+    SET_SLOT(1, 0, 387.0f, 511.0f, 133.0f, 449.0f, 159.0f, 63.0f);
+    SET_SLOT(2, 0, 11.0f, 71.0f, 441.0f, 505.0f, 33.0f, 31.0f);
+    SET_SLOT(3, 0, 299.0f, 511.0f, 1.0f, 129.0f, 65.0f, 107.0f);
+    SET_SLOT(4, 0, 309.0f, 347.0f, 245.0f, 281.0f, 19.0f, 20.0f);
+    SET_SLOT(5, 0, 307.0f, 355.0f, 155.0f, 199.0f, 23.0f, 25.0f);
+    SET_SLOT(6, 1, 323.0f, 375.0f, 13.0f, 89.0f, 39.0f, 27.0f);
+    SET_SLOT(7, 1, 317.0f, 371.0f, 113.0f, 173.0f, 31.0f, 28.0f);
+    SET_SLOT(8, 1, 323.0f, 377.0f, 197.0f, 277.0f, 41.0f, 28.0f);
+    SET_SLOT(9, 1, 325.0f, 373.0f, 309.0f, 395.0f, 44.0f, 25.0f);
+    SET_SLOT(10, 1, 307.0f, 395.0f, 419.0f, 483.0f, 33.0f, 45.0f);
+    SET_SLOT(11, 1, 385.0f, 461.0f, 23.0f, 73.0f, 26.0f, 39.0f);
+    SET_SLOT(12, 1, 389.0f, 483.0f, 109.0f, 185.0f, 39.0f, 48.0f);
+    SET_SLOT(13, 1, 391.0f, 489.0f, 213.0f, 291.0f, 40.0f, 50.0f);
+    SET_SLOT(14, 1, 407.0f, 503.0f, 305.0f, 397.0f, 47.0f, 49.0f);
+    SET_SLOT(15, 1, 411.0f, 497.0f, 419.0f, 485.0f, 34.0f, 44.0f);
+    SET_SLOT(16, 1, 5.0f, 311.0f, 3.0f, 513.0f, 256.0f, 154.0f);
+    SET_SLOT(17, 0, 305.0f, 325.0f, 479.0f, 495.0f, 9.0f, 11.0f);
+    SET_SLOT(18, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
+    SET_SLOT(19, 0, 305.0f, 325.0f, 499.0f, 511.0f, 7.0f, 11.0f);
+    SET_SLOT(20, 2, 1.0f, 371.0f, 1.0f, 511.0f, 256.0f, 186.0f);
+    SET_SLOT(21, 0, 273.0f, 367.0f, 295.0f, 369.0f, 38.0f, 48.0f);
+    SET_SLOT(22, 0, 285.0f, 359.0f, 371.0f, 465.0f, 48.0f, 38.0f);
+    SET_SLOT(23, 0, 229.0f, 275.0f, 451.0f, 497.0f, 24.0f, 24.0f);
+    SET_SLOT(24, 0, 229.0f, 275.0f, 397.0f, 443.0f, 24.0f, 24.0f);
+    SET_SLOT(25, 0, 305.0f, 325.0f, 495.0f, 479.0f, 9.0f, 11.0f);
+    SET_SLOT(26, 0, 305.0f, 325.0f, 497.0f, 497.0f, 1.0f, 11.0f);
+    SET_SLOT(27, 0, 305.0f, 325.0f, 511.0f, 499.0f, 7.0f, 11.0f);
 }
 #endif
 
