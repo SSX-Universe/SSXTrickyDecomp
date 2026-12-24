@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
 #pragma implementation "tu_00198810.h"
 // ai/ai.h isn't included: retail's name strings of this unit have none of the rider's motions, controls and states.
 #include "_Unknown/tu_00198810.h"
@@ -38,6 +39,13 @@ inline void cAnimObjectNode::func_0019AAB0()
         }
     }
 }
+
+inline bool cAnimObjectNode::func_0019AA18()
+{
+    t4Vector min(Instance->m_fvMin, 1.0f);
+    t4Vector max(Instance->m_fvMax, 1.0f);
+    return cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max) != 1;
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
@@ -70,7 +78,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     func_0019AAB0();
     if (flag) {
-        cAnimObjectNode::func_00199258();
+        cAnimObjectNode::cacheFrame();
     }
     Delay = 0;
     AnimActive = 1;
@@ -102,7 +110,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cController
             Frames[i].readFromReplayFrame(data);
         }
     }
-    cAnimObjectNode::func_00199258();
+    cAnimObjectNode::cacheFrame();
 }
 #endif
 
@@ -111,7 +119,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", _$_15cAnimObjectNode);
 cAnimObjectNode::~cAnimObjectNode()
 {
     if (Bounds) {
-        D_00337C58->Unknown730->Unknown30->func_0014FB38(&Bounds->Box);
+        cAppMan::TheAppMan->Unknown730->Unknown30->removeBox(&Bounds->Box);
         delete Bounds;
     }
     if (Frames) {
@@ -120,13 +128,13 @@ cAnimObjectNode::~cAnimObjectNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0013B798__15cAnimObjectNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("_Unknown/tu_00198810", onCollide__15cAnimObjectNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
 // Runs the instance's script, unless it ran less than Unknown18 ticks ago.
-void cAnimObjectNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cAnimObjectNode::onCollide(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
 {
     if (Unknown1C == 0) {
-        int script = func_0025FE78(&D_00346488, Instance, 1);
+        int script = getWScriptHeaderId(&gCourseData, Instance, 1);
         Unknown1C = Unknown18;
         if (script != -1) {
             new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
@@ -142,7 +150,7 @@ void cAnimObjectNode::func_00198FC0()
 {
     Bounds->Min = Bounds->Center - Bounds->Extent;
     Bounds->Max = Bounds->Center + Bounds->Extent;
-    D_00337C58->Unknown730->Unknown30->func_0014FE68(&Bounds->Box);
+    cAppMan::TheAppMan->Unknown730->Unknown30->updateBox(&Bounds->Box);
 }
 #endif
 
@@ -200,7 +208,7 @@ void cAnimObjectNode::update()
                 Delay--;
             }
         }
-        func_00199258();
+        cacheFrame();
         if (AnimComplete) {
             expire(true);
         }
@@ -218,9 +226,9 @@ void cAnimObjectNode::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", cacheFrame__15cAnimObjectNode);
 #ifdef SKIP_ASM
-void cAnimObjectNode::func_00199258()
+void cAnimObjectNode::cacheFrame()
 {
     if (Frames) {
         for (int i = 0; i < FrameCount; i++) {
@@ -230,9 +238,9 @@ void cAnimObjectNode::func_00199258()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", render__15cAnimObjectNode);
 #ifdef SKIP_ASM
-void cAnimObjectNode::func_0017DF00()
+void cAnimObjectNode::render()
 {
     if (Instance->m_iFlags & 4) {
         func_00199320(&Instance->m_fmTransform, 1);
@@ -269,26 +277,26 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
             }
         }
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (func_0013B7B0() || (model->Unknown10 & 2)) {
-        graphics->func_001E9478(0, 2, 0.01f);
+        graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
-        graphics->func_001E9478(0, 2, 0.08f);
+        graphics->SetPixelTest(0, 2, 0.08f);
     } else {
         tLightMats lights;
         t4Vector colours[3];
         t4Vector directions[3];
         t4Vector ambient;
         t4Vector position = getMatrixPosition(*transform);
-        func_0025A160(&D_00346488, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+        func_0025A160(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
                       reinterpret_cast<tBoarderRenderVector*>(colours),
                       reinterpret_cast<tBoarderRenderVector*>(directions));
         func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         func_001CE310(&lights, transform);
-        graphics->func_001E9478(0, 2, 0.01f);
+        graphics->SetPixelTest(0, 2, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &lights.Matrix0, matrices, 0);
-        graphics->func_001E9478(0, 2, 0.08f);
+        graphics->SetPixelTest(0, 2, 0.08f);
     }
 }
 #endif
@@ -379,8 +387,8 @@ void cAnimObjectNode::func_0013B760()
     Bounds->Min = Instance->getPosition() + t4Vector(-extent, -extent, -extent, 0.0f);
     Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
     Bounds->Box.setOwner(this);
-    func_001507E8(&Bounds->Box, &Bounds->Min, &Bounds->Max);
-    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Bounds->Box);
+    Bounds->Box.setBounds(&Bounds->Min, &Bounds->Max);
+    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Bounds->Box);
     Instance->m_iFlags &= ~0x60u;
 }
 #endif
@@ -396,9 +404,9 @@ void cAnimObjectNode::func_00199CC8(const t4Vector& center, const t3Vector& valu
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0013B748__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", getBounds__15cAnimObjectNode);
 #ifdef SKIP_ASM
-tAnimObjectBounds* cAnimObjectNode::func_0013B748()
+tAnimObjectBounds* cAnimObjectNode::getBounds()
 {
     return Bounds;
 }
@@ -494,7 +502,7 @@ cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjec
     AnimActive2 = 0;
     AnimComplete2 = 0;
     CurrTime2 = 0.0f;
-    cAnimComboNode::func_00199258();
+    cAnimComboNode::cacheFrame();
 }
 #endif
 
@@ -536,7 +544,7 @@ void cAnimComboNode::update()
             }
             AnimActive2 = 0;
         }
-        func_00199258();
+        cacheFrame();
     } else {
         cAnimObjectNode::update();
     }
@@ -596,9 +604,9 @@ void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__14cAnimComboNode);
+INCLUDE_ASM("_Unknown/tu_00198810", cacheFrame__14cAnimComboNode);
 #ifdef SKIP_ASM
-void cAnimComboNode::func_00199258()
+void cAnimComboNode::cacheFrame()
 {
     if (!Frames) {
         return;
@@ -618,7 +626,7 @@ void cAnimComboNode::func_00199258()
             }
         }
     } else {
-        cAnimObjectNode::func_00199258();
+        cAnimObjectNode::cacheFrame();
     }
 }
 #endif
@@ -671,16 +679,16 @@ void cAnimTexFlipNode::update()
                     Texture = 0;
                 }
             }
-            Flip.func_00142C78(Texture);
+            Flip.setTexIndex(Texture);
         }
     }
     cAnimObjectNode::update();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__16cAnimTexFlipNode);
+INCLUDE_ASM("_Unknown/tu_00198810", render__16cAnimTexFlipNode);
 #ifdef SKIP_ASM
-void cAnimTexFlipNode::func_0017DF00()
+void cAnimTexFlipNode::render()
 {
     if (Instance->m_iFlags & 4) {
         func_00199320(&Instance->m_fmTransform, 1);
@@ -716,10 +724,6 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18__15cAnimObjectNode);
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_16cAnimTexFlipNode);
-#ifdef SKIP_ASM
-cAnimTexFlipNode::~cAnimTexFlipNode()
-{}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C358);
 
@@ -738,38 +742,16 @@ INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C780);
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimComboNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_14cAnimDeltaNode);
-#ifdef SKIP_ASM
-cAnimDeltaNode::~cAnimDeltaNode()
-{}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7A8);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimDeltaNode);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADE8__15cAnimObjectNode);
-#ifdef SKIP_ASM
-int cAnimObjectNode::func_0019ADE8()
-{
-    return FrameCount;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_00198810", getFrameCount__15cAnimObjectNode);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0013B758__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
-#ifdef SKIP_ASM
-void cAnimObjectNode::func_0013B758(const t4Vector& center, const t3Vector& value)
-{
-    func_00199CC8(center, value);
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_00198810", setPosition__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0013B7B0__15cAnimObjectNode);
-#ifdef SKIP_ASM
-int cAnimObjectNode::func_0013B7B0()
-{
-    return Bounds != 0;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7D0);
 
@@ -778,40 +760,8 @@ INCLUDE_ASM("_Unknown/tu_00198810", __tf15cAnimObjectNode);
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE68);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE90__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0019AE90(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AED0__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete[]).
-void func_0019AED0(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7F0);
 

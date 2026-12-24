@@ -1,7 +1,11 @@
 #ifndef BX_BLOCKMAN_H
 #define BX_BLOCKMAN_H
 
-#include "realmem.h"
+// The range of memory a pool hands its blocks out of.
+struct tMemPool {
+    /* 0x0 */ int Start;
+    /* 0x4 */ int Size;
+};
 
 // The header in front of every block handed out by cBlockMan. A free block links to the next one of its group; an
 // allocated one holds the debug name instead. Size 0x10.
@@ -29,18 +33,20 @@ struct tBlockPoolDesc {
     /* 0x4 */ int BlockSize;
 };
 
-// The fixed-size block allocator (SSX 3's cBlockMan; both allocate their memory as "BlockManMem"). realmem.h
-// declares its first two members as tMemPool for the C callers. Size 0x10.
+// The fixed-size block allocator (SSX 3's cBlockMan; both allocate their memory as "BlockManMem"). Size 0x10.
 class cBlockMan : public tMemPool {
 public:
     cBlockMan(); // 0x23D148
     // Rounds a size up to a multiple of 16 (SSX 3's name and spelling; the alignment is a member there).
     static int allignSize(int size) { return (size + 15) / 16 * 16; }
     void init(int numPools, const tBlockPoolDesc* descs);
-    void func_0023D368(); // frees the memory
+    // Descriptive name: Frees every group of blocks.
+    void purge(); // frees the memory
 
     /* 0x8 */ tBlockGroup* Groups;
     /* 0xC */ int NumGroups;
 };
+
+extern cBlockMan gBlockMan;
 
 #endif /* BX_BLOCKMAN_H */

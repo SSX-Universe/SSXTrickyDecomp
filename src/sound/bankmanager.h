@@ -96,6 +96,6 @@ public:
 };
 
 // The one bank manager (set by its constructor).
-extern cBankManager* D_00342C44;
+extern cBankManager* gpBankManager;
 
 #endif /* SOUND_BANKMANAGER_H */

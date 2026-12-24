@@ -41,10 +41,10 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `bx/bxobjnode` | `func_0017DD78__14cBxTypeObjNode` | 0x10 |
 | `bx/bxobjnode` | `func_0017DD88__14cBxTypeObjNodei` | 0x10 |
 | `bx/bxobjnode` | `func_0017DD98__14cBxTypeObjNode` | 0x8 |
-| `bx/bxobjnode` | `func_0017DDA0__14cBxTypeObjNode` | 0xc |
-| `bx/bxobjnode` | `func_0017DF00__10cBxObjNode` | 0x8 |
-| `bx/bxobjnode` | `func_0017DF00__14cBxSortObjNode` | 0x8 |
-| `bx/bxobjnode` | `func_0017DF00__14cBxTypeObjNode` | 0x8 |
+| `bx/bxobjnode` | `shouldRebound__14cBxTypeObjNode` | 0xc |
+| `bx/bxobjnode` | `render__10cBxObjNode` | 0x8 |
+| `bx/bxobjnode` | `render__14cBxSortObjNode` | 0x8 |
+| `bx/bxobjnode` | `render__14cBxTypeObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSectionId__10cBxObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSectionId__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSortIndex__C10cBxObjNode` | 0x8 |
@@ -62,27 +62,27 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3danim` | `_$_18cFE3DAnimTranslate` | 0x14 |
 | `fe/fe3danim` | `_$_9cFE3DAnim` | 0x14 |
 | `fe/fe3danim` | `func_0026C428__19cFE3DCameraCombined` | 0x8 |
-| `fe/fe3danim` | `func_0026C430__19cFE3DCameraCombined` | 0x8 |
-| `fe/fe3danim` | `func_0026C438__19cFE3DCameraCombined` | 0x14 |
-| `fe/fe3danim` | `func_0026C4F8__19cFE3DCameraScripted` | 0x8 |
-| `fe/fe3danim` | `func_0026C5A0__11cFE3DCameraf` | 0x8 |
-| `fe/fe3danim` | `func_0026C5A8__11cFE3DCamera` | 0x8 |
-| `fe/fe3danim` | `func_0026C5B0__11cFE3DCameraf` | 0x8 |
-| `fe/fe3danim` | `func_0026C5B8__11cFE3DCamera` | 0x8 |
-| `fe/fe3danim` | `func_0026C5C0__11cFE3DCameraf` | 0x8 |
-| `fe/fe3danim` | `func_0026C5C8__11cFE3DCamera` | 0x8 |
-| `fe/fe3danim` | `func_0026C668__18cFE3DAnimTranslateRC8t4VectorT1` | 0x14 |
-| `fe/fe3danim` | `func_0026C980__9cFE3DAnimP10cFE3DThing` | 0x8 |
-| `fe/fe3danim` | `func_0026C988__9cFE3DAnimf` | 0x8 |
-| `fe/fe3danim` | `func_0026C990__9cFE3DAnim` | 0x8 |
-| `fe/fe3danim` | `func_0026C998__9cFE3DAnimf` | 0x8 |
+| `fe/fe3danim` | `rushScript__19cFE3DCameraCombined` | 0x8 |
+| `fe/fe3danim` | `isScripted__19cFE3DCameraCombined` | 0x14 |
+| `fe/fe3danim` | `getScript__19cFE3DCameraScripted` | 0x8 |
+| `fe/fe3danim` | `setFarPlane__11cFE3DCameraf` | 0x8 |
+| `fe/fe3danim` | `getFarPlane__11cFE3DCamera` | 0x8 |
+| `fe/fe3danim` | `setNearPlane__11cFE3DCameraf` | 0x8 |
+| `fe/fe3danim` | `getNearPlane__11cFE3DCamera` | 0x8 |
+| `fe/fe3danim` | `setFieldOfView__11cFE3DCameraf` | 0x8 |
+| `fe/fe3danim` | `getFieldOfView__11cFE3DCamera` | 0x8 |
+| `fe/fe3danim` | `setRange__18cFE3DAnimTranslateRC8t4VectorT1` | 0x14 |
+| `fe/fe3danim` | `setTarget__9cFE3DAnimP10cFE3DThing` | 0x8 |
+| `fe/fe3danim` | `setProgress__9cFE3DAnimf` | 0x8 |
+| `fe/fe3danim` | `getProgress__9cFE3DAnim` | 0x8 |
+| `fe/fe3danim` | `setDuration__9cFE3DAnimf` | 0x8 |
 | `fe/fe3danim` | `func_0026CD98` | 0x2c |
-| `fe/fe3danim` | `unknownSlot28__11cFE3DCamera` | 0x8 |
-| `fe/fe3danim` | `unknownSlot28__19cFE3DCameraScripted` | 0x8 |
-| `fe/fe3dcharacter` | `func_00267E30__14cFE3DCharacter` | 0x8 |
-| `fe/fe3dcharacter` | `func_00267E38__14cFE3DCharacter` | 0x8 |
+| `fe/fe3danim` | `isFinished__11cFE3DCamera` | 0x8 |
+| `fe/fe3danim` | `isFinished__19cFE3DCameraScripted` | 0x8 |
+| `fe/fe3dcharacter` | `getBody__14cFE3DCharacter` | 0x8 |
+| `fe/fe3dcharacter` | `getBoard__14cFE3DCharacter` | 0x8 |
 | `fe/fe3dcharacter` | `func_00267E40__14cFE3DCharacteri` | 0x8 |
-| `fe/fe3dcharacter` | `func_00267E48__14cFE3DCharacter` | 0x8 |
+| `fe/fe3dcharacter` | `getRider__14cFE3DCharacter` | 0x8 |
 | `fe/fe3dcharacter` | `func_00267EA0` | 0x24 |
 | `fe/fe3dmenu` | `_$_22cListFE3DWMenuFormatOp` | 0x8 |
 | `fe/fe3dmenu` | `_$_36cListFE3DSetActiveDefaultStartDataOp` | 0x8 |
@@ -92,36 +92,36 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dmenu` | `func_0026F6D8__9cFE3DMenu` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F6E0__9cFE3DMenui` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F6E8__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F6F0__9cFE3DMenuf` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F6F8__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F700__9cFE3DMenui` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F708__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F710__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F720__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F730__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F740__9cFE3DMenu` | 0xc |
-| `fe/fe3dmenu` | `func_0026F750__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F760__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F770__9cFE3DMenu` | 0xc |
-| `fe/fe3dmenu` | `func_0026F780__9cFE3DMenui` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F788__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F790__9cFE3DMenu` | 0x10 |
-| `fe/fe3dmenu` | `func_0026F7A0__9cFE3DMenu` | 0xc |
-| `fe/fe3dmenu` | `func_0026F7B0__9cFE3DMenui` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F7B8__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F8A8__9cFE3DMenuP10cFE3DThing` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F8B0__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F8B8__9cFE3DMenuP10cFE3DThing` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F8C0__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `setSpacing__9cFE3DMenuf` | 0x8 |
+| `fe/fe3dmenu` | `getSpacing__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `setWrap__9cFE3DMenui` | 0x8 |
+| `fe/fe3dmenu` | `isWrap__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `isCentredVertically__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isAlignedBottom__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isAlignedTop__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isCentred__9cFE3DMenu` | 0xc |
+| `fe/fe3dmenu` | `isCentredHorizontally__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isAlignedLeft__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isAlignedRight__9cFE3DMenu` | 0xc |
+| `fe/fe3dmenu` | `setAlignment__9cFE3DMenui` | 0x8 |
+| `fe/fe3dmenu` | `getAlignment__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `isVertical__9cFE3DMenu` | 0x10 |
+| `fe/fe3dmenu` | `isHorizontal__9cFE3DMenu` | 0xc |
+| `fe/fe3dmenu` | `setOrientation__9cFE3DMenui` | 0x8 |
+| `fe/fe3dmenu` | `getOrientation__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `setNextArrow__9cFE3DMenuP10cFE3DThing` | 0x8 |
+| `fe/fe3dmenu` | `getNextArrow__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `setPreviousArrow__9cFE3DMenuP10cFE3DThing` | 0x8 |
+| `fe/fe3dmenu` | `getPreviousArrow__9cFE3DMenu` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F8C8__9cFE3DMenui` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F8D0__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F958__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F960__9cFE3DMenui` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F968__9cFE3DMenu` | 0x8 |
-| `fe/fe3dmenu` | `func_0026F970__9cFE3DMenui` | 0x1c |
-| `fe/fe3dmenu` | `func_0026F990__9cFE3DMenui` | 0x1c |
-| `fe/fe3dmenu` | `func_0026F9B0__9cFE3DMenuic` | 0xc |
-| `fe/fe3dmenu` | `func_0026F9C0__9cFE3DMenui` | 0xc |
+| `fe/fe3dmenu` | `getSelected__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `setFlipInput__9cFE3DMenui` | 0x8 |
+| `fe/fe3dmenu` | `isFlipInput__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `getByIndex__9cFE3DMenui` | 0x1c |
+| `fe/fe3dmenu` | `getEntryByID__9cFE3DMenui` | 0x1c |
+| `fe/fe3dmenu` | `setSound__9cFE3DMenuic` | 0xc |
+| `fe/fe3dmenu` | `getSound__9cFE3DMenui` | 0xc |
 | `fe/fe3dmenu` | `func_0026FA70` | 0x2c |
 | `fe/fe3dmenu` | `func_0026FAF0` | 0x8 |
 | `fe/fe3dmenu` | `func_0026FB80` | 0x2c |
@@ -133,10 +133,10 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dmenu` | `func_0026FD18` | 0x8 |
 | `fe/fe3dmenu` | `func_0026FD20` | 0x24 |
 | `fe/fe3dmenu` | `onListNode__36cListFE3DSetActiveDefaultStartDataOpP9cListNode` | 0x2c |
-| `fe/fe3dmenu` | `unknownSlot18__9cFE3DMenu` | 0x8 |
+| `fe/fe3dmenu` | `isMenu__9cFE3DMenu` | 0x8 |
 | `fe/fe3dscene` | `_$_10cFE3DScene` | 0x14 |
 | `fe/fe3dscene` | `func_00265C10__5cFE3Dic` | 0x10 |
-| `fe/fe3dscene` | `func_00265C28__5cFE3D` | 0x24 |
+| `fe/fe3dscene` | `hasTwoPads__5cFE3D` | 0x24 |
 | `fe/fe3dscene` | `func_00265E28` | 0x24 |
 | `fe/fe3dstate` | `_$_13cFE3DTextIcon` | 0x14 |
 | `fe/fe3dstate` | `_$_15cFE3DWTextEntry` | 0x14 |
@@ -146,47 +146,47 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstate` | `func_00275DC0__15cFE3DWTextEntry` | 0x8 |
 | `fe/fe3dstate` | `func_00275E30` | 0x8 |
 | `fe/fe3dstate` | `func_002761C0` | 0x2c |
-| `fe/fe3dstate` | `func_002762E0__11cFE3DWGroupP9cListNode` | 0x8 |
+| `fe/fe3dstate` | `addToEnd__11cFE3DWGroupP9cListNode` | 0x8 |
 | `fe/fe3dstate` | `func_00276388` | 0x8 |
 | `fe/fe3dstate` | `func_00276390` | 0x8 |
 | `fe/fe3dstate` | `func_00276398` | 0x8 |
-| `fe/fe3dstate` | `func_002763A0__10cFE3DStateP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstate` | `func_002763A8__10cFE3DStateP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstate` | `func_002763B0__10cFE3DStatePCi` | 0x8 |
+| `fe/fe3dstate` | `onKeyA__10cFE3DStateP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstate` | `onKeyC__10cFE3DStateP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstate` | `onValueChange__10cFE3DStatePCi` | 0x8 |
 | `fe/fe3dstate` | `func_002763B8__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_002763C0__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763C8__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763D0__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763D8__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763E0__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763E8__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002763F0__10cFE3DStateP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstate` | `func_002763F8__10cFE3DStateP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstate` | `func_00276400__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276408__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276410__10cFE3DStatec` | 0x8 |
-| `fe/fe3dstate` | `func_00276418__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276420__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276428__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276430__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276438__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276440__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276448__10cFE3DStatec` | 0x8 |
-| `fe/fe3dstate` | `func_00276450__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276458__10cFE3DStatec` | 0x8 |
-| `fe/fe3dstate` | `func_00276460__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276468__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276470__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_00276478__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_00276480__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_00276488__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_00276490__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_00276498__10cFE3DStatei` | 0x8 |
-| `fe/fe3dstate` | `func_002764A0__10cFE3DState` | 0x8 |
-| `fe/fe3dstate` | `func_002764A8__10cFE3DState` | 0xc |
-| `fe/fe3dstate` | `func_002764B8__10cFE3DState` | 0x10 |
-| `fe/fe3dstate` | `func_002764C8__10cFE3DState` | 0x10 |
-| `fe/fe3dstate` | `func_002764D8__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getHelpText__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getBottomPanel__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getTitlePanel__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getMenu__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getMenuPanel__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getRootGroup__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `addWidgetToEnd__10cFE3DStateP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstate` | `addWidgetToFront__10cFE3DStateP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstate` | `getFocusedWidget__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getUserNum__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `setUserNum__10cFE3DStatec` | 0x8 |
+| `fe/fe3dstate` | `onClosedForward__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `onOpened__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `onStartClosingBack__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getStateType__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `clearAllCtrlBits__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `getCtrlBitMask__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `setAllCtrlBits__10cFE3DStatec` | 0x8 |
+| `fe/fe3dstate` | `getCurrentCtrl__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `setCurrentCtrl__10cFE3DStatec` | 0x8 |
+| `fe/fe3dstate` | `onCreateScreen__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `isCameraSkippable__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `setCameraSkippable__10cFE3DStatei` | 0x8 |
+| `fe/fe3dstate` | `setForwardFade__10cFE3DStatei` | 0x8 |
+| `fe/fe3dstate` | `setBackFade__10cFE3DStatei` | 0x8 |
+| `fe/fe3dstate` | `isBackAllowed__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `setBackAllowed__10cFE3DStatei` | 0x8 |
+| `fe/fe3dstate` | `setOptionsAllowed__10cFE3DStatei` | 0x8 |
+| `fe/fe3dstate` | `createNextState__10cFE3DState` | 0x8 |
+| `fe/fe3dstate` | `markOpen__10cFE3DState` | 0xc |
+| `fe/fe3dstate` | `isDone__10cFE3DState` | 0x10 |
+| `fe/fe3dstate` | `isOpen__10cFE3DState` | 0x10 |
+| `fe/fe3dstate` | `getPhase__10cFE3DState` | 0x8 |
 | `fe/fe3dstate` | `func_00276530` | 0x8 |
 | `fe/fe3dstate` | `func_00276538` | 0x8 |
 | `fe/fe3dstate` | `func_00276540` | 0x8 |
@@ -201,8 +201,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstate` | `func_00276918` | 0x2c |
 | `fe/fe3dstate` | `func_00276A20` | 0x2c |
 | `fe/fe3dstate` | `func_00276AA0` | 0x2c |
-| `fe/fe3dstate` | `unknownSlot19__13cFE3DTextIcon` | 0x8 |
-| `fe/fe3dstate` | `unknownSlot22__13cFE3DTextIcon` | 0x8 |
+| `fe/fe3dstate` | `isIcon__13cFE3DTextIcon` | 0x8 |
+| `fe/fe3dstate` | `isEntry__13cFE3DTextIcon` | 0x8 |
 | `fe/fe3dstatemcoverlay` | `func_00293388` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E000` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E008` | 0x8 |
@@ -265,16 +265,16 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstates_title` | `_$_20cFE3DStateModeSelect` | 0x14 |
 | `fe/fe3dstates_title` | `_$_20cFE3DStateNumPlayers` | 0x14 |
 | `fe/fe3dstates_title` | `_$_22cFE3DStateDifficultSel` | 0x14 |
-| `fe/fe3dstates_title` | `func_002763A0__20cFE3DStateDVDContentP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstates_title` | `func_002763A8__20cFE3DStateDVDContentP11cFE3DWidget` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__15cFE3DStateTitle` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__18cFE3DStateEventSel` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__18cFE3DStateUserName` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__18cFE3DStateVenueSel` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__20cFE3DStateDVDContent` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__20cFE3DStateModeSelect` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__20cFE3DStateNumPlayers` | 0x8 |
-| `fe/fe3dstates_title` | `func_00276430__22cFE3DStateDifficultSel` | 0x8 |
+| `fe/fe3dstates_title` | `onKeyA__20cFE3DStateDVDContentP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstates_title` | `onKeyC__20cFE3DStateDVDContentP11cFE3DWidget` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__15cFE3DStateTitle` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__18cFE3DStateEventSel` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__18cFE3DStateUserName` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__18cFE3DStateVenueSel` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__20cFE3DStateDVDContent` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__20cFE3DStateModeSelect` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__20cFE3DStateNumPlayers` | 0x8 |
+| `fe/fe3dstates_title` | `getStateType__22cFE3DStateDifficultSel` | 0x8 |
 | `fe/fe3dstates_title` | `func_0029D730` | 0x8 |
 | `fe/fe3dstates_title` | `func_0029D738` | 0x8 |
 | `fe/fe3dstates_title` | `func_0029D740` | 0x14 |
@@ -302,142 +302,142 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dwidgets` | `func_002B26B0__18cFE3DScrollingTexti` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B26B8__18cFE3DScrollingTexti` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B26C0__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B26D8__18cFE3DScrollingTextf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B26E0__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B26E8__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B26F0__18cFE3DScrollingTexti` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B26F8__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2700__18cFE3DScrollingTexti` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2708__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2710__18cFE3DScrollingTexti` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2718__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2720__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `setLineSpacing__18cFE3DScrollingTextf` | 0x8 |
+| `fe/fe3dwidgets` | `getLineSpacing__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `getSpeed__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `setDirection__18cFE3DScrollingTexti` | 0x8 |
+| `fe/fe3dwidgets` | `getDirection__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `setLastString__18cFE3DScrollingTexti` | 0x8 |
+| `fe/fe3dwidgets` | `getLastString__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `setFirstString__18cFE3DScrollingTexti` | 0x8 |
+| `fe/fe3dwidgets` | `getFirstString__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `getNextString__18cFE3DScrollingText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B2728__18cFE3DScrollingTexti` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B2730__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2738__18cFE3DScrollingTextf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2740__18cFE3DScrollingText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2748__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `setTextScale__18cFE3DScrollingTextf` | 0x8 |
+| `fe/fe3dwidgets` | `getTextScale__18cFE3DScrollingText` | 0x8 |
+| `fe/fe3dwidgets` | `getFont__18cFE3DScrollingText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B2970__15cFE3DWNameEntryic` | 0xc |
 | `fe/fe3dwidgets` | `func_002B2980__15cFE3DWNameEntryi` | 0xc |
 | `fe/fe3dwidgets` | `func_002B2A08__15cFE3DWNameEntryP11cFE3DWidget` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2A10__15cFE3DWNameEntryf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2A18__15cFE3DWNameEntry` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2A20__15cFE3DWNameEntryi` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2A28__15cFE3DWNameEntry` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B2CA8__13cFE3DWListBox` | 0x8 |
+| `fe/fe3dwidgets` | `setTextScale__15cFE3DWNameEntryf` | 0x8 |
+| `fe/fe3dwidgets` | `getTextScale__15cFE3DWNameEntry` | 0x8 |
+| `fe/fe3dwidgets` | `setNumColumns__15cFE3DWNameEntryi` | 0x8 |
+| `fe/fe3dwidgets` | `getNumColumns__15cFE3DWNameEntry` | 0x8 |
+| `fe/fe3dwidgets` | `getSelected__13cFE3DWListBox` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B37E8__16cFE3DProgressBarff` | 0xc |
 | `fe/fe3dwidgets` | `func_002B37F8__16cFE3DProgressBarff` | 0xc |
 | `fe/fe3dwidgets` | `func_002B3808__16cFE3DProgressBari` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B3810__16cFE3DProgressBari` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B3818__16cFE3DProgressBari` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B38A0__16cFE3DProgressBari` | 0x8 |
+| `fe/fe3dwidgets` | `setDirection__16cFE3DProgressBari` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B38A8__16cFE3DProgressBarRC6tVec4F` | 0x28 |
 | `fe/fe3dwidgets` | `func_002B38D0__16cFE3DProgressBarRC6tVec4F` | 0x28 |
-| `fe/fe3dwidgets` | `func_002B38F8__16cFE3DProgressBarRC6tVec4F` | 0x28 |
-| `fe/fe3dwidgets` | `func_002B3920__16cFE3DProgressBarRC6tVec4F` | 0x28 |
-| `fe/fe3dwidgets` | `func_002B3948__16cFE3DProgressBarf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3950__16cFE3DProgressBarf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3958__16cFE3DProgressBarf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3960__16cFE3DProgressBarf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3968__16cFE3DProgressBarf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3970__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setEndColour__16cFE3DProgressBarRC6tVec4F` | 0x28 |
+| `fe/fe3dwidgets` | `setStartColour__16cFE3DProgressBarRC6tVec4F` | 0x28 |
+| `fe/fe3dwidgets` | `setStep__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setValue__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setLowerLimit__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setUpperLimit__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setMinimum__16cFE3DProgressBarf` | 0x8 |
+| `fe/fe3dwidgets` | `setMaximum__16cFE3DProgressBarf` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B3978__16cFE3DProgressBar` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B3980__16cFE3DProgressBar` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B3988__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3990__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3998__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B39A0__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B39A8__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B39B0__16cFE3DProgressBar` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3F40__14cFE3DTiledIconff` | 0xc |
-| `fe/fe3dwidgets` | `func_002B3F50__14cFE3DTiledIcon` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B3F58__14cFE3DTiledIcon` | 0x8 |
+| `fe/fe3dwidgets` | `getHeight__16cFE3DProgressBar` | 0x8 |
+| `fe/fe3dwidgets` | `getWidth__16cFE3DProgressBar` | 0x8 |
+| `fe/fe3dwidgets` | `getDirection__16cFE3DProgressBar` | 0x8 |
+| `fe/fe3dwidgets` | `getStep__16cFE3DProgressBar` | 0x8 |
+| `fe/fe3dwidgets` | `getValue__16cFE3DProgressBar` | 0x8 |
+| `fe/fe3dwidgets` | `setTileUV__14cFE3DTiledIconff` | 0xc |
+| `fe/fe3dwidgets` | `getTileV__14cFE3DTiledIcon` | 0x8 |
+| `fe/fe3dwidgets` | `getTileU__14cFE3DTiledIcon` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B43F0__9cFE3DIconi` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B43F8__9cFE3DIconi` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4400__9cFE3DIcon` | 0x8 |
+| `fe/fe3dwidgets` | `setTexture__9cFE3DIconi` | 0x8 |
+| `fe/fe3dwidgets` | `getTexture__9cFE3DIcon` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B48A8__18cFE3DWColouredText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4940__28cFE3DWBufferedSingleLineText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4A28__20cFE3DWSingleLineText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4A30__20cFE3DWSingleLineText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4A38__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A40__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A48__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A50__20cFE3DWSingleLineText` | 0x30 |
-| `fe/fe3dwidgets` | `func_002B4A80__20cFE3DWSingleLineTextf` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A88__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A90__20cFE3DWSingleLineTexti` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4A98__20cFE3DWSingleLineText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4AA0__20cFE3DWSingleLineTextP5cFont` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4AA8__20cFE3DWSingleLineText` | 0x8 |
+| `fe/fe3dwidgets` | `getStringID__20cFE3DWSingleLineText` | 0x8 |
+| `fe/fe3dwidgets` | `isUnicode__20cFE3DWSingleLineText` | 0x8 |
+| `fe/fe3dwidgets` | `isEmpty__20cFE3DWSingleLineText` | 0x30 |
+| `fe/fe3dwidgets` | `setTextScale__20cFE3DWSingleLineTextf` | 0x8 |
+| `fe/fe3dwidgets` | `getTextScale__20cFE3DWSingleLineText` | 0x8 |
+| `fe/fe3dwidgets` | `setShadow__20cFE3DWSingleLineTexti` | 0x8 |
+| `fe/fe3dwidgets` | `hasShadow__20cFE3DWSingleLineText` | 0x8 |
+| `fe/fe3dwidgets` | `setFont__20cFE3DWSingleLineTextP5cFont` | 0x8 |
+| `fe/fe3dwidgets` | `getFont__20cFE3DWSingleLineText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4CC0__10cFE3DWTextf` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4CC8__10cFE3DWTextf` | 0xc |
 | `fe/fe3dwidgets` | `func_002B4CD8__10cFE3DWText` | 0xc |
 | `fe/fe3dwidgets` | `func_002B4DE0__10cFE3DWTextb` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4DE8__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4EA0__10cFE3DWText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4EA8__10cFE3DWTextb` | 0xc |
-| `fe/fe3dwidgets` | `func_002B4EB8__10cFE3DWText` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4EC0__10cFE3DWTextP5cFont` | 0x8 |
-| `fe/fe3dwidgets` | `func_002B4EC8__10cFE3DWText` | 0x8 |
+| `fe/fe3dwidgets` | `setShadow__10cFE3DWTextb` | 0xc |
+| `fe/fe3dwidgets` | `hasShadow__10cFE3DWText` | 0x8 |
+| `fe/fe3dwidgets` | `setFont__10cFE3DWTextP5cFont` | 0x8 |
+| `fe/fe3dwidgets` | `getFont__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B5130` | 0x1c |
 | `fe/fe3dwidgets` | `func_002B5150` | 0x18 |
 | `fe/fe3dwidgets` | `func_002B5168` | 0x14 |
 | `fe/fe3dwidgets` | `func_002B51C0` | 0x14 |
-| `fe/fe3dwidgets` | `unknownSlot19__9cFE3DIcon` | 0x8 |
-| `fe/fe3dwidgets` | `unknownSlot20__14cFE3DTiledIcon` | 0x8 |
-| `fe/fe3dwidgets` | `unknownSlot24__10cFE3DWText` | 0x8 |
-| `fe/fe3dwidgets` | `unknownSlot25__18cFE3DWColouredText` | 0x8 |
-| `fe/fe3dwidgets` | `unknownSlot26__15cFE3DWNameEntry` | 0x8 |
-| `fe/fe3dwidgets` | `unknownSlot39__18cFE3DWColouredText` | 0x28 |
+| `fe/fe3dwidgets` | `isIcon__9cFE3DIcon` | 0x8 |
+| `fe/fe3dwidgets` | `isTiledIcon__14cFE3DTiledIcon` | 0x8 |
+| `fe/fe3dwidgets` | `isText__10cFE3DWText` | 0x8 |
+| `fe/fe3dwidgets` | `isColouredText__18cFE3DWColouredText` | 0x8 |
+| `fe/fe3dwidgets` | `isNameEntry__15cFE3DWNameEntry` | 0x8 |
+| `fe/fe3dwidgets` | `format__18cFE3DWColouredText` | 0x28 |
 | `intersect/worldline` | `func_0025EC30` | 0x2c |
 | `intersect/worldsphere` | `func_00261608` | 0x2c |
 | `libgcc/_main` | `__main` | 0x20 |
 | `libgcc/_pure` | `cxxabi____pure_virtual` | 0x8 |
 | `libgcc/dp-bit` | `__make_dp` | 0x2c |
 | `main/courseresolve_common` | `ResolveDebugPrint__FPCce` | 0x28 |
-| `main/courseresolve_common` | `func_00255338__16cAIUnknownRefManP19cAIUnknownRefHeader` | 0x8 |
-| `main/courseresolve_common` | `func_00255340__16cAIUnknownRefManP18cAIUnknownRefTable` | 0x8 |
-| `main/courseresolve_common` | `func_00255348__16cAIUnknownRefMani` | 0x14 |
-| `main/courseresolve_common` | `func_00255360__16cAIUnknownRefMan` | 0x8 |
-| `main/courseresolve_common` | `func_00255368__16cAIUnknownRefManPPv` | 0x8 |
-| `main/courseresolve_common` | `func_00255370__16cAIUnknownRefMani` | 0x14 |
-| `main/courseresolve_common` | `func_00255388__16cAIUnknownRefMan` | 0x8 |
-| `main/courseresolve_common` | `func_00255390__16cAIUnknownRefManPPv` | 0x8 |
-| `main/courseresolve_common` | `func_00255398__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553A8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553B8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553C8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553D8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553E8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002553F8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255408__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255418__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255428__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255438__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader` | 0x8 |
+| `main/courseresolve_common` | `setTable__16cAIUnknownRefManP18cAIUnknownRefTable` | 0x8 |
+| `main/courseresolve_common` | `getTextureFlip__16cAIUnknownRefMani` | 0x14 |
+| `main/courseresolve_common` | `getTextureFlips__16cAIUnknownRefMan` | 0x8 |
+| `main/courseresolve_common` | `setTextureFlips__16cAIUnknownRefManPPv` | 0x8 |
+| `main/courseresolve_common` | `getMaterialBlock__16cAIUnknownRefMani` | 0x14 |
+| `main/courseresolve_common` | `getMaterialBlocks__16cAIUnknownRefMan` | 0x8 |
+| `main/courseresolve_common` | `setMaterialBlocks__16cAIUnknownRefManPPv` | 0x8 |
+| `main/courseresolve_common` | `getNumCameras__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getCameraData__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumSplineSegments__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getSplineSegments__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumSplines__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getSplines__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumMaterialBlocks__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getTextureFlipData__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getMaterialBlockData__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumMaterials__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getMaterials__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `func_00255448__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `func_00255458__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255468__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255478__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255488__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255498__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554A8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554B8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554C8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554D8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554E8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_002554F8__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255508__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255518__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255528__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255538__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255548__16cAIUnknownRefMan` | 0xc |
-| `main/courseresolve_common` | `func_00255558__16cAIUnknownRefMan` | 0x8 |
-| `main/courseresolve_common` | `func_00255560__16cAIUnknownRefMan` | 0x8 |
+| `main/courseresolve_common` | `getLights__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumParticleInstances__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getParticleInstances__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumParticleModels__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getParticleModelData__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumInstances__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getInstances__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumModels__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getModelData__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumPatches__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getPatches__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getNumPlayerStarts__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getPlayerStarts__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getGroups__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getEntries__16cAIUnknownRefMan` | 0xc |
+| `main/courseresolve_common` | `getHeader__16cAIUnknownRefMan` | 0x8 |
+| `main/courseresolve_common` | `getTable__16cAIUnknownRefMan` | 0x8 |
 | `main/lessonman` | `_$_14cUnknown195FF0` | 0x1c |
 | `main/lessonman` | `func_0014EF00__10cLessonMan` | 0x10 |
 | `main/lessonman` | `func_0014EF10__10cLessonMan` | 0x8 |
-| `main/lessonman` | `func_0014EF18__10cLessonMan` | 0x10 |
-| `main/lessonman` | `func_0014EF28__10cLessonMan` | 0x10 |
+| `main/lessonman` | `isPerforming__10cLessonMan` | 0x10 |
+| `main/lessonman` | `isPreviewing__10cLessonMan` | 0x10 |
 | `main/lessonman` | `func_0014EF38__10cLessonMan` | 0x28 |
 | `main/lessonman` | `func_0014EF60__10cLessonMan` | 0x8 |
 | `main/lessonman` | `func_0014EF68__10cLessonMan` | 0x8 |
@@ -445,7 +445,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `main/loadscreens` | `func_001844A0` | 0x24 |
 | `object/keyframeanim` | `getAngles__C13cCamAnimFrameR8t3Vector` | 0x30 |
 | `object/keyframeanim` | `getFrameMatrix__C14cMeshAnimFrame` | 0x8 |
-| `render/fogman` | `_GLOBAL_$I$D_0033D810` | 0x2c |
+| `render/fogman` | `_GLOBAL_$I$gFogParticles` | 0x2c |
 | `render/fogman` | `func_001CAE48` | 0x2c |
 | `render/lightman` | `ClearChannel__9cLightMani` | 0x8 |
 | `render/lightman` | `CreateAmbient__9cLightManiRC5tARGBf` | 0x8 |
@@ -471,7 +471,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `render/ps2graphicsman` | `_$_12cPS2LightMan` | 0x8 |
 | `render/ps2graphicsman` | `_$_15cPS2GraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `__12cLineBuilderRPUl` | 0x14 |
-| `render/ps2graphicsman` | `func_001E9FF0__12cGraphicsMan` | 0x8 |
+| `render/ps2graphicsman` | `getCurrentFrameCount__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2E0__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2E8__12cGraphicsManP14cUnknown205018Pf` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2F8__12cGraphicsMan` | 0x8 |
@@ -569,70 +569,70 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `func_001BDA30__23cSelectNextEventOverlayb` | 0x8 |
 | `ui/overlayman` | `func_001BDD88__23cSelectNextVenueOverlayb` | 0x8 |
 | `ui/overlayman` | `func_001BE848__17cPauseMenuOverlay` | 0x8 |
-| `ui/overlayman` | `func_001BFA30__15cResultsOverlayiiPCUs` | 0x20 |
-| `ui/overlayman` | `func_001BFA50__15cResultsOverlayiiPCc` | 0x20 |
-| `ui/overlayman` | `func_001BFA70__15cResultsOverlayii` | 0x1c |
-| `ui/overlayman` | `func_001BFA90__C15cResultsOverlayii` | 0x1c |
-| `ui/overlayman` | `func_001BFAB0__15cResultsOverlayiPCUs` | 0x18 |
-| `ui/overlayman` | `func_001BFAC8__15cResultsOverlayiPCc` | 0x18 |
-| `ui/overlayman` | `func_001BFAE0__15cResultsOverlayi` | 0x14 |
-| `ui/overlayman` | `func_001BFAF8__C15cResultsOverlayi` | 0x14 |
-| `ui/overlayman` | `func_001BFB10__15cResultsOverlayPCUs` | 0xc |
-| `ui/overlayman` | `func_001BFB20__15cResultsOverlayPCc` | 0xc |
-| `ui/overlayman` | `func_001BFB30__15cResultsOverlay` | 0xc |
-| `ui/overlayman` | `func_001BFB40__C15cResultsOverlay` | 0xc |
-| `ui/overlayman` | `func_001BFB50__15cResultsOverlayi13tResultsAlign` | 0x18 |
-| `ui/overlayman` | `func_001BFB68__C15cResultsOverlayi` | 0x18 |
-| `ui/overlayman` | `func_001BFB80__15cResultsOverlayif` | 0x2c |
-| `ui/overlayman` | `func_001BFBB0__C15cResultsOverlayi` | 0x2c |
-| `ui/overlayman` | `func_001BFBE0__15cResultsOverlayif` | 0x18 |
-| `ui/overlayman` | `func_001BFBF8__C15cResultsOverlayi` | 0x18 |
+| `ui/overlayman` | `setColumnText__15cResultsOverlayiiPCUs` | 0x20 |
+| `ui/overlayman` | `setColumnText__15cResultsOverlayiiPCc` | 0x20 |
+| `ui/overlayman` | `getColumnText__15cResultsOverlayii` | 0x1c |
+| `ui/overlayman` | `getColumnText__C15cResultsOverlayii` | 0x1c |
+| `ui/overlayman` | `setColumnHeader__15cResultsOverlayiPCUs` | 0x18 |
+| `ui/overlayman` | `setColumnHeader__15cResultsOverlayiPCc` | 0x18 |
+| `ui/overlayman` | `getColumnHeader__15cResultsOverlayi` | 0x14 |
+| `ui/overlayman` | `getColumnHeader__C15cResultsOverlayi` | 0x14 |
+| `ui/overlayman` | `setTitle__15cResultsOverlayPCUs` | 0xc |
+| `ui/overlayman` | `setTitle__15cResultsOverlayPCc` | 0xc |
+| `ui/overlayman` | `getTitle__15cResultsOverlay` | 0xc |
+| `ui/overlayman` | `getTitle__C15cResultsOverlay` | 0xc |
+| `ui/overlayman` | `setColumnAlign__15cResultsOverlayi13tResultsAlign` | 0x18 |
+| `ui/overlayman` | `getColumnAlign__C15cResultsOverlayi` | 0x18 |
+| `ui/overlayman` | `setColumnWidth__15cResultsOverlayif` | 0x2c |
+| `ui/overlayman` | `getColumnWidth__C15cResultsOverlayi` | 0x2c |
+| `ui/overlayman` | `setColumnX__15cResultsOverlayif` | 0x18 |
+| `ui/overlayman` | `getColumnX__C15cResultsOverlayi` | 0x18 |
 | `ui/overlayman` | `func_001BFC10__15cResultsOverlayif` | 0x2c |
 | `ui/overlayman` | `func_001BFC40__C15cResultsOverlayi` | 0x2c |
-| `ui/overlayman` | `func_001BFDE8__12cSaveOverlay` | 0x10 |
+| `ui/overlayman` | `isManagerActive__12cSaveOverlay` | 0x10 |
 | `ui/overlayman` | `func_001BFDF8__12cSaveOverlayi` | 0x8 |
-| `ui/overlayman` | `func_001BFF68__C16cBackdropOverlay` | 0xc |
+| `ui/overlayman` | `hasMessage__C16cBackdropOverlay` | 0xc |
 | `ui/overlayman` | `func_001C0018__C14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C0020__14cScreenOverlayi` | 0x1c |
+| `ui/overlayman` | `getOverlayPicture__14cScreenOverlayi` | 0x1c |
 | `ui/overlayman` | `func_001C0040__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `func_001C0040__17cPopFinishOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C0048__14cScreenOverlayi` | 0x8 |
-| `ui/overlayman` | `func_001C0050__14cScreenOverlayi` | 0x8 |
-| `ui/overlayman` | `func_001C0050__20cPopAsyncLoadOverlayi` | 0x8 |
-| `ui/overlayman` | `func_001C0058__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C0058__20cPopAsyncLoadOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C0060__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C00D8__C14cScreenOverlay` | 0xc |
+| `ui/overlayman` | `onHide__14cScreenOverlayi` | 0x8 |
+| `ui/overlayman` | `onShow__14cScreenOverlayi` | 0x8 |
+| `ui/overlayman` | `onShow__20cPopAsyncLoadOverlayi` | 0x8 |
+| `ui/overlayman` | `renderFront__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `renderFront__20cPopAsyncLoadOverlay` | 0x8 |
+| `ui/overlayman` | `renderBack__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `isShown__C14cScreenOverlay` | 0xc |
 | `ui/overlayman` | `func_001C00E8__C14cScreenOverlay` | 0x1c |
 | `ui/overlayman` | `func_001C0108__C14cScreenOverlay` | 0x1c |
 | `ui/overlayman` | `func_001C0128__14cScreenOverlaybb` | 0xc |
 | `ui/overlayman` | `func_001C0138__14cScreenOverlayP10cPadDevice` | 0xc |
-| `ui/overlayman` | `func_001C0180__14cScreenOverlay` | 0xc |
-| `ui/overlayman` | `func_001C0190__14cScreenOverlay` | 0xc |
-| `ui/overlayman` | `func_001C01A0__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01A0__16cHelpRaceOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01A8__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01A8__16cNextRaceOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01B0__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01B0__23cSelectNextVenueOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01B8__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01B8__23cSelectNextEventOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01C0__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01C0__25cPointDistributionOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01C8__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01C8__17cPopFinishOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01D0__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01D0__19cRaceResultsOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01D8__14cScreenOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01D8__17cPauseMenuOverlay` | 0x8 |
-| `ui/overlayman` | `func_001C01E0__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `restoreFlags__14cScreenOverlay` | 0xc |
+| `ui/overlayman` | `saveFlags__14cScreenOverlay` | 0xc |
+| `ui/overlayman` | `getHelpRaceOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getHelpRaceOverlay__16cHelpRaceOverlay` | 0x8 |
+| `ui/overlayman` | `getNextRaceOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getNextRaceOverlay__16cNextRaceOverlay` | 0x8 |
+| `ui/overlayman` | `getSelectNextVenueOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getSelectNextVenueOverlay__23cSelectNextVenueOverlay` | 0x8 |
+| `ui/overlayman` | `getSelectNextEventOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getSelectNextEventOverlay__23cSelectNextEventOverlay` | 0x8 |
+| `ui/overlayman` | `getPointDistributionOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getPointDistributionOverlay__25cPointDistributionOverlay` | 0x8 |
+| `ui/overlayman` | `getPopFinishOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getPopFinishOverlay__17cPopFinishOverlay` | 0x8 |
+| `ui/overlayman` | `getRaceResultsOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getRaceResultsOverlay__19cRaceResultsOverlay` | 0x8 |
+| `ui/overlayman` | `getPauseMenuOverlay__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `getPauseMenuOverlay__17cPauseMenuOverlay` | 0x8 |
+| `ui/overlayman` | `getReplayOverlay__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `func_001D3AE0__17cPauseMenuOverlay` | 0x8 |
 | `ui/overlayman` | `func_001D3AE0__19cRaceResultsOverlay` | 0x8 |
-| `ui/overlayman` | `func_001D3AF8__17cPauseMenuOverlay` | 0x8 |
-| `ui/overlayman` | `func_001D3AF8__19cRaceResultsOverlay` | 0x8 |
-| `ui/overlayman` | `func_001D3B00__12cSaveOverlay` | 0x20 |
-| `ui/replayoverlay` | `func_001C01E0__14cReplayOverlay` | 0x8 |
-| `ui/replayoverlay` | `func_001D3B00__14cReplayOverlay` | 0x20 |
+| `ui/overlayman` | `callbackWriteStart__17cPauseMenuOverlay` | 0x8 |
+| `ui/overlayman` | `callbackWriteStart__19cRaceResultsOverlay` | 0x8 |
+| `ui/overlayman` | `getInput__12cSaveOverlay` | 0x20 |
+| `ui/replayoverlay` | `getReplayOverlay__14cReplayOverlay` | 0x8 |
+| `ui/replayoverlay` | `getInput__14cReplayOverlay` | 0x20 |
 | `ui/replayoverlay` | `func_001F0578__14cReplayOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F0580__14cReplayOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F0588__14cReplayOverlay` | 0x8 |
@@ -644,28 +644,28 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/replayoverlay` | `func_001F0858` | 0x1c |
 | `ui/replayoverlay` | `func_001F08B8` | 0x14 |
 | `ui/uidef` | `__9cListNode` | 0x24 |
-| `ui/uidef` | `func_002ACAA8__10cFE3DThingfff` | 0x28 |
-| `ui/uidef` | `func_002ACAD0__10cFE3DThingP8t3Vector` | 0x20 |
-| `ui/uidef` | `func_002ACAF0__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACB70__10cFE3DThingffff` | 0x2c |
-| `ui/uidef` | `func_002ACBA0__10cFE3DThingP8t4Vector` | 0xc |
-| `ui/uidef` | `func_002ACBB0__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setRotation__10cFE3DThingfff` | 0x28 |
+| `ui/uidef` | `getRotation__10cFE3DThingP8t3Vector` | 0x20 |
+| `ui/uidef` | `getRotationPtr__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setPosition__10cFE3DThingffff` | 0x2c |
+| `ui/uidef` | `getPosition__10cFE3DThingP8t4Vector` | 0xc |
+| `ui/uidef` | `getPositionPtr__10cFE3DThing` | 0x8 |
 | `ui/uidef` | `func_002ACBF0__10cFE3DThing` | 0x8 |
 | `ui/uidef` | `func_002ACBF8__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACC00__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACC08__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACC10__10cFE3DThingP6tVec4F` | 0x28 |
-| `ui/uidef` | `func_002ACC38__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACCB0__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACCB8__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACCC0__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACCC8__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACCD0__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACCD8__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACCE0__10cFE3DThingi` | 0x8 |
-| `ui/uidef` | `func_002ACCE8__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACD00__10cFE3DThing` | 0x8 |
-| `ui/uidef` | `func_002ACD08__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setDrawLayer__10cFE3DThingi` | 0x8 |
+| `ui/uidef` | `getDrawLayer__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `getColour__10cFE3DThingP6tVec4F` | 0x28 |
+| `ui/uidef` | `getColour__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setTweenDuration__10cFE3DThingi` | 0x8 |
+| `ui/uidef` | `getTweenDuration__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setTweenTime__10cFE3DThingi` | 0x8 |
+| `ui/uidef` | `getTweenTime__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setTweenKind__10cFE3DThingi` | 0x8 |
+| `ui/uidef` | `getTweenKind__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `setTweenReversed__10cFE3DThingi` | 0x8 |
+| `ui/uidef` | `isTweenReversed__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `isVisible__10cFE3DThing` | 0x8 |
+| `ui/uidef` | `isActive__10cFE3DThing` | 0x8 |
 | `ui/uidef` | `func_002ACE58` | 0x1c |
 | `ui/uidef` | `func_002AD020` | 0x24 |
 | `ui/uidef` | `onListNode__17cListFE3DUpdateOpP9cListNode` | 0x2c |
@@ -728,75 +728,75 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 
 | Unit | Function | Match |
 |---|---|---|
-| `_Unknown/tu_002010C8` | `cBdrLoad::func_00201138(tBdrLoadSlot *)` | 100.0% |
+| `_Unknown/tu_002010C8` | `cBdrLoad::buildBoarder(tBdrLoadSlot *)` | 100.0% |
 | `_Unknown/tu_001D9BA8` | `global constructors keyed to D_003D0EF0` | 100.0% |
 | `_Unknown/tu_00109858` | `cGroundMotion::getBoostForce(tAIUnknown24 const *)` | 100.0% |
-| `main/lessonman` | `func_0014C2D0(cLessonMan*, cScreenOverlay*)` | 99.9% |
+| `main/lessonman` | `drawTrickMenu(cLessonMan*, cScreenOverlay*)` | 99.9% |
 | `_Unknown/tu_002BECA0` | `PATHI_servicetask()` | 99.9% |
 | `_Unknown/tu_00128470` | `cBoarder::func_00129628` | 99.9% |
 | `_Unknown/tu_00198810` | `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | 99.9% |
-| `_Unknown/tu_0019B0D0` | `cUnknown337FE8::func_0019BB48(float, float, float, float, float, float, float, float, float)` | 99.9% |
-| `_Unknown/tu_0019B0D0` | `cUnknown337FE8::func_0019B8C8(float, float, float, float, float)` | 99.9% |
-| `_Unknown/tu_0025EDF0` | `func_0025F598(cObjUnknown346488*, const char*)` | 99.9% |
+| `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedTexturedRect(float, float, float, float, float, float, float, float, float)` | 99.9% |
+| `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedRect(float, float, float, float, float)` | 99.9% |
+| `_Unknown/tu_0025EDF0` | `loadCourseScripts(cObjUnknown346488*, const char*)` | 99.9% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00297178` | 99.9% |
 | `_Unknown/tu_001000B8` | `cSpinControl::update(tControlCmd const &)` | 99.9% |
-| `_Unknown/tu_0023B520` | `cAsyncBigFile::func_0023C210(char const *, int, int, int)` | 99.9% |
+| `_Unknown/tu_0023B520` | `cAsyncBigFile::requestFile(char const *, int, int, int)` | 99.9% |
 | `render/ps2bezierman` | `cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan *)` | 99.9% |
-| `_Unknown/tu_0010C198` | `cWipeOutMotion::func_0010E190(float, tIntersectInfo *)` | 99.8% |
-| `ai/player` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
+| `_Unknown/tu_0010C198` | `cWipeOutMotion::resolveBody(float, tIntersectInfo *)` | 99.8% |
+| `ai/player` | `cPlayer::getControlCmd(tComputerInput *)` | 99.8% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
 | `render/lightman` | `cLensFXObjNode::func_001CD040` | 99.8% |
 | `object/railmannode` | `cTexFlip::func_00142AF0(tInstanceRecord *, int)` | 99.8% |
-| `fe/fe3dstates_options` | `cFE3DStateOptions::func_00276460` | 99.8% |
-| `fe/fe3dstates_title` | `cFE3DStateUserName::func_00276460` | 99.8% |
+| `fe/fe3dstates_options` | `cFE3DStateOptions::onCreateScreen` | 99.8% |
+| `fe/fe3dstates_title` | `cFE3DStateUserName::onCreateScreen` | 99.8% |
 | `main/lessonman` | `cLessonMan::cLessonMan(cAsyncBdrLoad *, int)` | 99.7% |
-| `object/railmannode` | `cMeshAnimNode::func_0017DF00` | 99.7% |
+| `object/railmannode` | `cMeshAnimNode::render` | 99.7% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00296870(int)` | 99.7% |
-| `_Unknown/tu_00125088` | `cBoarder::func_00125CB8` | 99.7% |
+| `_Unknown/tu_00125088` | `cBoarder::checkRailBoardCollisions` | 99.7% |
 | `fe/fe3dstate` | `cFE3DState::func_00274000(cFE3DWidget *)` | 99.7% |
 | `main/memcard` | `cMCOverlayManager::ManagerLoadSaveUpdate` | 99.7% |
 | `fe/fe3dmenu` | `cFE3DMenu::unknownSlot36(t4Vector *, t4Vector *)` | 99.7% |
 | `_Unknown/tu_00102FB0` | `cPrewindControl::update(tControlCmd const &)` | 99.6% |
 | `_Unknown/tu_001CBDB8` | `cLensFXObjNode::func_001CC190` | 99.6% |
-| `ui/overlayman` | `cHiScoreRecordOverlay::func_001C0050(int)` | 99.6% |
-| `ui/mockupeditor` | `cUnknown1D42F0::func_001D47F0` | 99.6% |
-| `ui/overlayman` | `cRaceResultsOverlay::func_001A88F8` | 99.6% |
+| `ui/overlayman` | `cHiScoreRecordOverlay::onShow(int)` | 99.6% |
+| `ui/mockupeditor` | `cUnknown1D42F0::update` | 99.6% |
+| `ui/overlayman` | `cRaceResultsOverlay::updateOverlay` | 99.6% |
 | `render/fogman` | `cPS2FogVolume::unknownSlot3(t4Matrix const &, int, float)` | 99.5% |
-| `ui/hudoverlay` | `cHUDOverlay::func_001A88F8` | 99.5% |
+| `ui/hudoverlay` | `cHUDOverlay::updateOverlay` | 99.5% |
 | `_Unknown/tu_00115100` | `cRaceHandler::func_00115100(cAI &)` | 99.5% |
 | `main/loadmodules` | `c2PFELoad::func_0024BBD0` | 99.5% |
-| `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00276460` | 99.5% |
+| `fe/fe3dstates_title` | `cFE3DStateDVDContent::onCreateScreen` | 99.5% |
 | `lib/spch/spchevnt` | `SPCH_Choose` | 99.5% |
-| `_Unknown/tu_002B71D0` | `CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet *)` | 99.5% |
-| `ui/overlayman` | `cPointDistributionOverlay::func_001C0058` | 99.5% |
-| `ui/hudoverlay` | `cHUDOverlay::func_001A2C40(int, float, float, float, float)` | 99.4% |
+| `_Unknown/tu_002B71D0` | `CDeci2CopydataCommDriver::receivePacket(tDeci2Packet *)` | 99.5% |
+| `ui/overlayman` | `cPointDistributionOverlay::renderFront` | 99.5% |
+| `ui/hudoverlay` | `cHUDOverlay::drawPictures(int, float, float, float, float)` | 99.4% |
 | `_Unknown/tu_0010B068` | `cRailSlideMotion::resolve` | 99.4% |
 | `_Unknown/tu_001537D0` | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | 99.3% |
 | `_Unknown/tu_002C2088` | `func_002C2088` | 99.3% |
-| `object/scriptnode` | `cScriptNode::func_0013BE78` | 99.3% |
+| `object/scriptnode` | `cScriptNode::runCommands` | 99.3% |
 | `sound/bxaudio` | `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
-| `_Unknown/tu_001FB4E0` | `func_001FCCC8(void *, float, float, float, float, int, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &)` | 99.3% |
+| `_Unknown/tu_001FB4E0` | `drawPictureTiled(void *, float, float, float, float, int, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &)` | 99.3% |
 | `snd/cmn/spktplay` | `SNDPKTPLAYI_get(int, int, int *, int *)` | 99.3% |
-| `ai/boarder` | `cBoarder::func_00118F10(float)` | 99.3% |
+| `ai/boarder` | `cBoarder::resetToPath(float)` | 99.3% |
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
-| `_Unknown/tu_0015ADA8` | `func_0015AEC0()` | 99.2% |
-| `_Unknown/tu_002401A0` | `func_00240C78(int, int, int, int)` | 99.1% |
+| `_Unknown/tu_0015ADA8` | `initAnimMap()` | 99.2% |
+| `_Unknown/tu_002401A0` | `PackChainCntBlocks(int, int, int, int)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
-| `_Unknown/tu_00157DA0` | `tAnimTrack::func_00158030(unsigned char const *, float)` | 99.1% |
+| `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::func_002A36E8` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |
 | `replay/replay` | `cReplay::load(char **)` | 99.0% |
-| `ai/boarderrender` | `cBoarderHandler::func_001364D0` | 99.0% |
+| `ai/boarderrender` | `cBoarderHandler::renderEffects` | 99.0% |
 | `fe/fe3dscene` | `cFE3D::Init` | 99.0% |
 | `object/railmannode` | `cTexFlipNode::cTexFlipNode(int, tInstanceRecord *, tMakeTexFlipData *)` | 99.0% |
-| `main/gamedata` | `tAIUnknownTable::func_00161B40` | 98.9% |
-| `_Unknown/tu_0017E0F8` | `cGame::func_00181638` | 98.9% |
+| `main/gamedata` | `tAIUnknownTable::resetOptions` | 98.9% |
+| `_Unknown/tu_0017E0F8` | `cGame::update` | 98.9% |
 | `fe/fe3dstates_character` | `cFE3DStateRiderProfile::func_00285230` | 98.9% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00160B20(cBoarderSequence *)` | 98.9% |
-| `ui/overlayman` | `cSaveOverlay::func_001D3AB0(unsigned short const *, unsigned short const *, unsigned short const *, int)` | 98.9% |
+| `ui/overlayman` | `cSaveOverlay::drawQuestion(unsigned short const *, unsigned short const *, unsigned short const *, int)` | 98.9% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::unknownSlot36(t4Vector *, t4Vector *)` | 98.8% |
 | `_Unknown/tu_00168720` | `cUnknown169E38::cUnknown169E38(void)` | 98.8% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_001601D0(cBoarderSequence *)` | 98.8% |
@@ -806,66 +806,66 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `snd/cmn/stagpat` | `SNDBANKI_playpatch(void*, TAGGEDPATCH*, int, int, SNDPLAYOPTS*)` | 98.7% |
 | `util/menu` | `drawBox(tRect, tRGB, int)` | 98.7% |
 | `util/bxps2memcard` | `cPS2MemCard::Init` | 98.7% |
-| `_Unknown/tu_00128470` | `cBoarder::func_0012B340(t4Vector &, t4Vector &, float, int)` | 98.7% |
+| `_Unknown/tu_00128470` | `cBoarder::predictFlight(t4Vector &, t4Vector &, float, int)` | 98.7% |
 | `util/huffread` | `HUFF_decompress(unsigned char *, unsigned char *)` | 98.6% |
 | `snd/cmn/spktplay` | `SNDPKTPLAY_start` | 98.6% |
-| `ui/uidef` | `cFE3DThing::func_002ACA88(t3Vector const &)` | 98.5% |
-| `_Unknown/tu_00157DA0` | `tAnimTrack::func_00157ED8(float)` | 98.5% |
+| `ui/uidef` | `cFE3DThing::setRotation(t3Vector const &)` | 98.5% |
+| `_Unknown/tu_00157DA0` | `tAnimTrack::getValue(float)` | 98.5% |
 | `_Unknown/tu_001F8C98` | `cUnknown1F8C98::func_001F9F38` | 98.5% |
-| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::func_002B7B78` | 98.5% |
-| `_Unknown/tu_002307F0` | `cBXAudio::func_00232498(cBoarder *, tTrickNameDef const *, int)` | 98.4% |
+| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::open` | 98.5% |
+| `_Unknown/tu_002307F0` | `cBXAudio::SayTrick(cBoarder *, tTrickNameDef const *, int)` | 98.4% |
 | `main/loadmodules` | `c1PFELoad::func_0024A188` | 98.4% |
 | `_Unknown/tu_002BECA0` | `PATHI_calcwaitbeat(PATHFINDNODE *, PATHFINDNODE *, int *)` | 98.4% |
-| `ai/boarder` | `cBoarder::func_00119220(float, int)` | 98.4% |
+| `ai/boarder` | `cBoarder::putAtPath(float, int)` | 98.4% |
 | `fe/fe3dstate` | `cFE3DState::func_002755E8(float)` | 98.4% |
 | `_Unknown/tu_00168720` | `cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster *)` | 98.4% |
-| `ui/overlayman` | `cUnlockedOverlay::func_001C0050(int)` | 98.4% |
+| `ui/overlayman` | `cUnlockedOverlay::onShow(int)` | 98.4% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_init()` | 98.3% |
-| `ui/overlayman` | `cSelectNextVenueOverlay::func_001C0058` | 98.2% |
+| `ui/overlayman` | `cSelectNextVenueOverlay::renderFront` | 98.2% |
 | `_Unknown/tu_0017E0F8` | `func_00180B58(cGame*)` | 98.1% |
-| `main/gamedata` | `tAIUnknownTable::func_00165CF0` | 98.1% |
+| `main/gamedata` | `tAIUnknownTable::setupRace` | 98.1% |
 | `sound/bxaudio` | `cBXAudio::func_0021B828` | 98.1% |
 | `fe/fe3dwidgets` | `cFE3DWNameEntry::unknownSlot28(tFE3DUnknown74 const *)` | 98.1% |
-| `_Unknown/tu_0025EDF0` | `func_0025EDF0(cObjUnknown346488*, int)` | 98.0% |
+| `_Unknown/tu_0025EDF0` | `loadCourse(cObjUnknown346488*, int)` | 98.0% |
 | `path/pathsys` | `cPath::func_00197478(t4vect const &, t4vect *, float *, tAIUnknown390 *)` | 98.0% |
 | `realcore/file/ps2/cdvd` | `CDVD_readstep` | 98.0% |
 | `ai/aiworld` | `cAIWorld::readFromReplayFrame(cBxReplayFrame *)` | 97.9% |
 | `sound/bxaudio` | `cBXAudio::func_00211098` | 97.9% |
-| `_Unknown/tu_001731F8` | `tCamTarget::func_00173270(int)` | 97.9% |
+| `_Unknown/tu_001731F8` | `tCamTarget::update(int)` | 97.9% |
 | `_Unknown/tu_0013D6C0` | `cRollerNode::cRollerNode(int, tInstanceRecord *, cBoarder *, tCollideInfo const *, tScriptPose const *, tMakeRollerData *)` | 97.8% |
 | `snd/cmn/sst` | `SNDSTRMI_framescallback` | 97.8% |
 | `_Unknown/tu_002057A0` | `cAIUnknown79C::func_00208010(int)` | 97.7% |
 | `realcore/std/cmn/ustrspf` | `output_number(unsigned short**, double, int, int, int, int, const unsigned short*)` | 97.7% |
-| `_Unknown/tu_002057A0` | `cAIUnknown79C::func_00207C30(int)` | 97.7% |
+| `_Unknown/tu_002057A0` | `cAIUnknown79C::render(int)` | 97.7% |
 | `snd/ps2/dtsencoder` | `DTSENC_window8` | 97.6% |
-| `_Unknown/tu_00203E98` | `cAIUnknown4838::func_002042E8(void *)` | 97.6% |
-| `_Unknown/tu_001731F8` | `cBxCamera::func_00174238` | 97.5% |
+| `_Unknown/tu_00203E98` | `cAIUnknown4838::loadTextures(void *)` | 97.6% |
+| `_Unknown/tu_001731F8` | `cBxCamera::moveView` | 97.5% |
 | `_Unknown/tu_001F8C98` | `func_001F9D28(void*)` | 97.5% |
 | `_Unknown/tu_0017E0F8` | `cGame::Init` | 97.4% |
-| `fe/fe3dstates_character` | `cFE3DStateRiderProfile::func_00274DF0(cFE3DState *)` | 97.4% |
+| `fe/fe3dstates_character` | `cFE3DStateRiderProfile::onGainFocus(cFE3DState *)` | 97.4% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::SetViewportOrthographic(float, float, float, float, float, float)` | 97.4% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::Init` | 97.3% |
-| `render/bxps2tex` | `cPS2DrawStateMan::func_001C4468(int)` | 97.3% |
-| `_Unknown/tu_00175450` | `cBxCamera::func_00175F50` | 97.3% |
-| `_Unknown/tu_002307F0` | `cBXAudio::func_00231FF8` | 97.2% |
-| `ai/boarder` | `cBoarder::func_0011D4E8` | 97.2% |
-| `ui/overlayman` | `cResultsOverlay::func_001C0058` | 97.2% |
+| `render/bxps2tex` | `cPS2DrawStateMan::SelectDrawState(int)` | 97.3% |
+| `_Unknown/tu_00175450` | `cBxCamera::updateScript` | 97.3% |
+| `_Unknown/tu_002307F0` | `cBXAudio::SayNextRace` | 97.2% |
+| `ai/boarder` | `cBoarder::updateLeanAnim` | 97.2% |
+| `ui/overlayman` | `cResultsOverlay::renderFront` | 97.2% |
 | `_Unknown/tu_00123A88` | `cAirPredictor::func_00123B10` | 97.2% |
 | `mem/memclass` | `func_002CD620` | 97.2% |
-| `object/splinepathnode` | `cSplinePathNode::func_001FA8D8(int, t4Vector *, float)` | 97.2% |
+| `object/splinepathnode` | `cSplinePathNode::updatePose(int, t4Vector *, float)` | 97.2% |
 | `_Unknown/tu_00128470` | `cBoarder::func_0012AE18(float)` | 97.2% |
-| `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_0015F060(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | 97.2% |
-| `_Unknown/tu_0025EDF0` | `func_0025FE78(cObjUnknown346488*, tInstanceRecord*, int)` | 97.2% |
+| `_Unknown/tu_0015F060` | `cAIUnknown46C0::startSequence(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | 97.2% |
+| `_Unknown/tu_0025EDF0` | `getWScriptHeaderId(cObjUnknown346488*, tInstanceRecord*, int)` | 97.2% |
 | `_Unknown/tu_002BECA0` | `PATH_destroy(int)` | 97.2% |
 | `snd/cmn/srender` | `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | 97.2% |
-| `main/loadscreens` | `cStartScreen::func_001842A8(int)` | 97.1% |
+| `main/loadscreens` | `cStartScreen::getText(int)` | 97.1% |
 | `lib/spch/spchpick` | `iSPCH_SentenceMakeChoice` | 97.1% |
 | `_Unknown/tu_0018E850` | `cReplay::cReplay(int, int, int)` | 97.1% |
 | `mem/memclass` | `func_002CD6B0` | 97.1% |
 | `ui/mockupeditor` | `cUnknown1D42F0::func_001D4DE8(int)` | 97.1% |
-| `ai/boarder` | `cBoarder::func_00116AB8` | 97.0% |
+| `ai/boarder` | `cBoarder::initAlways` | 97.0% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::func_001DFF88(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
-| `ui/overlayman` | `cNextRaceOverlay::func_001C0058` | 96.9% |
+| `ui/overlayman` | `cNextRaceOverlay::renderFront` | 96.9% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_outputcaps()` | 96.9% |
 | `_Unknown/tu_00102FB0` | `cFakieCruiseControl::update(tControlCmd const &)` | 96.8% |
 | `snd/cmn/seffect` | `SNDI_fxrestore` | 96.8% |
@@ -876,19 +876,19 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002C3730` | `HUFF_decompress(const void*, void*, int)` | 96.4% |
 | `snd/ps2/dtsencoder` | `DTSENC_window4` | 96.4% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::func_0029EE30` | 96.4% |
-| `main/loadscreens` | `cStartScreen::func_00183C20(int, int)` | 96.3% |
+| `main/loadscreens` | `cStartScreen::drawButtons(int, int)` | 96.3% |
 | `fe/fe3dstate` | `cFE3DState::func_002720F8(int, int, int)` | 96.3% |
 | `util/menu` | `cStringMenuItem::input` | 96.2% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00161118(cBoarderSequence *, float)` | 96.2% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
-| `main/gamedata` | `tAIUnknownTable::func_00164FC0` | 95.9% |
-| `_Unknown/tu_00170470` | `CamPath::func_00170CA8(tCamTarget *, int *)` | 95.9% |
+| `main/gamedata` | `tAIUnknownTable::endRace` | 95.9% |
+| `_Unknown/tu_00170470` | `CamPath::update(tCamTarget *, int *)` | 95.9% |
 | `_Unknown/tu_002BECA0` | `PATH_addmapfile(char*)` | 95.7% |
 | `_Unknown/tu_00203E98` | `func_00204B80(tUnknown204638*, float)` | 95.6% |
 | `snd/ps2/dtsencoder` | `DTSENC_bandpeaks` | 95.6% |
-| `_Unknown/tu_001714C0` | `CamRegion::func_00171610(tCamTarget *)` | 95.5% |
+| `_Unknown/tu_001714C0` | `CamRegion::isInside(tCamTarget *)` | 95.5% |
 | `mem/memclass` | `MEM_totalunused` | 95.5% |
-| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::func_002B7C50(tCommPacket *, void const *, int)` | 95.4% |
+| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::sendPacket(tCommPacket *, void const *, int)` | 95.4% |
 | `snd/cmn/sst` | `SNDSTRMI_parsedata` | 95.3% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | 95.3% |
-| `_Unknown/tu_00175450` | `cBxCamera::func_00177078` | 95.1% |
+| `_Unknown/tu_00175450` | `cBxCamera::update` | 95.1% |

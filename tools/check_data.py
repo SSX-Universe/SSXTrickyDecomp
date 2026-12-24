@@ -6,7 +6,10 @@ the C++ has its own copy of the data, a wrong value in it is still a MATCH in ch
 that the C++ object itself defines, this compares the compiled bytes with retail's at the address retail refers to:
   - a load or store: as many bytes as it moves;
   - an address, or a load with an index: the whole object. Its end is that of its symbol or, for unnamed data, the next
-    thing in the section that anything refers to;
+    thing in the section that anything refers to. If that differs, and the compiler's assembly (<object>.s) has a literal of its
+    own before that, which nothing refers to (a header's "CircFIFOBuff" behind our "%f%s"), the object ends there. But only if
+    retail has each such literal and its padding too, in the same order behind the object in the unit's .rodata, and if every
+    byte before them is retail's. They are printed;
   - the address of a function of its own, and a pointer inside an object: what it leads to, not the number.
 
     python3 tools/check_data.py                 every unit
@@ -30,19 +33,21 @@ strings and tables of bases tools/type_info.py compares with their real length, 
     Nothing refers to most of them, and which ones are there depends on the headers. An object ends where such a name begins:
     a string of ours that is the name of a class whose type info retail builds, and whose type_info our object names too.
 """
-import functools, json, os, re, struct, sys
+import functools, json, os, re, struct, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
 import type_info
 from check_jumptables import Object, R_MIPS_32
-from check_strings import ELF, ROOT, c_string, retail_bytes
+from check_strings import ELF, FILE_DELTA, ROOT, c_string, retail_bytes
 
 WIDTH = {"lb": 1, "lbu": 1, "sb": 1, "lh": 2, "lhu": 2, "sh": 2, "lw": 4, "lwu": 4, "sw": 4, "lwc1": 4, "swc1": 4,
          "lwr": 4, "swr": 4, "ld": 8, "sd": 8, "ldr": 8, "sdr": 8, "lq": 16, "sq": 16, "lqc2": 16, "sqc2": 16}
 OTHER_HALF = ("lwl", "swl", "ldl", "sdl")       # its lwr/ldr partner has the address of the whole value
 BASE = re.compile(r"\((\w+)\)$")
+ASSEMBLER = ("tools/binutils/mips-ps2-decompals-as", "-no-pad-sections", "-EL", "-march=5900", "-mabi=eabi", "-Iinclude", "-L")
+LITERAL = re.compile(r"\$LC\d+$")
 UNREFERENCED = os.path.join("doc", "evidence", "unreferenced_data.tsv")
 
 
@@ -81,6 +86,27 @@ class Unreferenced:
 
 
 unreferenced = Unreferenced("", b"")
+
+
+def data_only(lines):
+    """The compiler's assembly without the instructions, and without what is about their functions"""
+    out, code = [], True
+    for line in lines:
+        word = line.split(None, 1)[0] if line.strip() else ""
+        if word in (".text", ".data", ".rdata", ".section", ".sdata", ".bss", ".sbss"):
+            code = word == ".text" or word == ".section" and "x" in "".join(re.findall(r'"(\w*)"', line))
+        elif code or word in (".ent", ".end", ".frame", ".mask", ".fmask", ".loc", ".file"):
+            continue
+        out.append(line)
+    return "".join(out)
+
+
+@functools.cache
+def rodata_pieces(unit):
+    """[(start, end)] of the unit's own .rodata in retail (config/us/ssxdvd.yaml)"""
+    rows = re.findall(r"^ *- \[0x([0-9A-Fa-f]+), *([.\w]+)(?:, *([^\]\s]+))?\]", open("config/us/ssxdvd.yaml").read(), re.M)
+    return [(int(start, 16) + FILE_DELTA, int(after, 16) + FILE_DELTA)
+            for (start, kind, name), (after, _, _) in zip(rows, rows[1:]) if kind == ".rodata" and name == unit]
 
 
 def decimal(word):
@@ -130,8 +156,10 @@ def hint(ours, theirs):
 class Data:
     """The data sections of a compiled object, and where the objects in them end."""
 
-    def __init__(self, obj, classes=frozenset()):
-        self.obj = obj
+    def __init__(self, obj, classes=frozenset(), unit=None):
+        """unit: the entry of objdiff.json, for the borders of the literals that nothing refers to"""
+        self.obj, self.unit = obj, unit
+        self.elsewhere = {}                     # text of such a literal -> (retail's address of the object before it, its own)
         self.starts = {}                        # section -> offsets something refers to or a symbol starts at
         for section, found in obj.relocations.items():
             for at, (kind, where, offset) in found.items():
@@ -156,6 +184,71 @@ class Data:
                 if found % 4 == 0:
                     yield section, found
                 found = content.find(text.encode() + b"\0", found + 1)
+
+    @functools.cached_property
+    def literals(self):
+        """section -> sorted offsets of the compiler's literals ($LC labels), from its assembly without the instructions, which
+        not every assembler knows. Only for a section that comes out like the object's, but for the pointers."""
+        source = self.unit["base_path"] + ".s" if self.unit else ""
+        if not os.path.exists(source):
+            return {}
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "literals.o")
+            text, lines = data_only(open(source, encoding="latin-1")), path + ".s"
+            open(lines, "w", encoding="latin-1").write(text)
+            if subprocess.run([*ASSEMBLER, lines, "-o", path], capture_output=True).returncode:
+                return {}
+            labelled = Object(path)
+
+        def content(obj, section, pointers):
+            _, kind, flags, _, start, size, *_ = obj.headers[section]
+            if kind != 1 or not flags & 2 or flags & 4:             # SHT_PROGBITS, SHF_ALLOC and not SHF_EXECINSTR
+                return None
+            found = bytearray(obj.data[start:start + size])
+            for at in pointers:
+                found[at:at + 4] = bytes(len(found[at:at + 4]))
+            return flags & 1, found
+
+        found = {}
+        for name, value, _, _, section in labelled.symbols:
+            if LITERAL.match(name) and 0 < section < 0xFF00:
+                found.setdefault(section, set()).add(value)
+        out = {}
+        for theirs, offsets in found.items():
+            same = []
+            for i in range(len(self.obj.headers)):
+                pointers = {*self.obj.relocations.get(i, ()), *self.obj.pointers.get(i, ())}
+                made = content(labelled, theirs, pointers)
+                if made and made[1] and content(self.obj, i, pointers) == made:
+                    same.append(i)
+            if len(same) == 1:
+                out[same[0]] = sorted(offsets)
+        return out
+
+    def end_before_literals(self, section, offset, end, address, retail):
+        """Where the object at an offset ends if only string literals that nothing refers to follow it up to `end`, and retail
+        has each of them behind the object at address, in this order; else None"""
+        labels = self.literals.get(section, [])
+        inside = [label for label in labels if offset < label < end]
+        if offset not in labels or not inside:
+            return None
+        pieces = [piece for piece in rodata_pieces(self.unit["name"]) if piece[0] <= address < piece[1]]
+        if len(pieces) != 1:
+            return None
+        place, found = address + inside[0] - offset, {}
+        for label, after in zip(inside, inside[1:] + [end]):
+            ours = self.read(section, label, after - label)
+            text = c_string(ours, 0, len(ours))
+            if not text or any(ours[len(text):]):
+                return None
+            content = retail_bytes(retail, place, pieces[0][1] - place) or b""
+            at = next((i for i in range(-place % 4, len(content), 4) if content.startswith(ours, i)), None)
+            if at is None:
+                return None
+            found[text.decode("latin-1")] = address, place + at
+            place += at + len(ours)
+        self.elsewhere.update(found)
+        return inside[0]
 
     def is_code(self, section):
         return bool(self.obj.headers[section][2] & 4)               # SHF_EXECINSTR
@@ -216,15 +309,27 @@ def compare_object(data, section, offset, address, retail, seen, width=None):
     if name and name.startswith("_vt$"):
         return [], []
     end = offset + width if width else end or data.end(section, offset)
+    used = set(unreferenced.used)
+    problems, doubts = compare_bytes(data, section, offset, end, address, retail, seen, name or width, width)
+    if problems and not name and not width:
+        border = data.end_before_literals(section, offset, end, address, retail)
+        if border is not None:
+            unreferenced.used = used
+            return compare_bytes(data, section, offset, border, address, retail, seen, True, None, exact=True)
+    return problems, doubts
+
+
+def compare_bytes(data, section, offset, end, address, retail, seen, sized, width, exact=False):
+    """compare_object, for our bytes up to `end`; sized: whether that is known to be the object's end; exact: compare strings too"""
     ours = data.read(section, offset, end - offset)
     theirs = retail_bytes(retail, address, len(ours))
     if not ours or theirs is None:
         return [], [f"0x{address:08X}: no bytes to compare"]
-    if not width and is_string(ours, theirs):
+    if not width and not exact and is_string(ours, theirs):
         return [], []
     problems, doubts = [], []
     # Zeros at the end of unnamed data can be padding, which retail may have used for the next object.
-    used = len(ours) if name or width else max(len(ours.rstrip(b"\0")), 1)
+    used = len(ours) if sized else max(len(ours.rstrip(b"\0")), 1)
     if len(ours) - used >= 8:
         used = len(ours) - 7
     pointers = data.obj.pointers.get(section, {})
@@ -296,14 +401,14 @@ def main():
     unreferenced = Unreferenced(open(UNREFERENCED, encoding="utf-8").read() if os.path.exists(UNREFERENCED) else "", retail)
     types = type_info.Retail(retail)
     classes = set(types.objects.values())       # the classes whose type info retail builds
-    wrong, partial, by_hand = [], [], []
+    wrong, partial, by_hand, elsewhere = [], [], [], []
     functions = references = skipped = 0
     for unit in chosen:
         obj = Object(unit["base_path"])
         compiled = {name: section for name, _, size, kind, section in obj.symbols if kind == 2 and size and section}
         if not compiled:
             continue
-        data = Data(obj, classes)
+        data = Data(obj, classes, unit)
         diff = check_strings.diff_unit(unit["name"])
         right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
         for left in diff["left"]["symbols"]:
@@ -326,6 +431,11 @@ def main():
                 (wrong if matched else partial).append((where, problems))
             if doubts:
                 by_hand.append((where + ("" if matched else " (partial)"), doubts))
+        elsewhere += [(unit["name"], *places, text) for text, places in data.elsewhere.items()]
+    if elsewhere:
+        print("Literals that nothing refers to, which retail has further on in the unit:")
+    for unit, before, place, text in elsewhere:
+        print(f'  {unit}: "{text}", ours behind the data at 0x{before:08X}, retail\'s at 0x{place:08X}')
     for title, found in (("WRONG DATA in matching functions:", wrong), ("Different data in partials:", partial),
                          ("Check by hand:", by_hand)):
         if found:

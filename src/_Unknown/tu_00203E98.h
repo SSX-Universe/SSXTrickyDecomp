@@ -15,9 +15,12 @@ class cAIUnknown79CTimer {
 public:
     cAIUnknown79CTimer();
     ~cAIUnknown79CTimer();
-    void func_00203E98(int size);
-    char* func_00203F60(int size);
-    void func_00203FA0();
+    // Descriptive name: Allocates the memory bank.
+    void create(int size);
+    // Descriptive name: Hands out the next bytes of the memory bank.
+    char* alloc(int size);
+    // Descriptive name: Makes the whole memory bank free again.
+    void reset();
 
     /* 0x00 */ char* Block;
     /* 0x04 */ char* Current; // the next free piece, 128-byte aligned
@@ -31,15 +34,24 @@ class cAIUnknown4838 {
 public:
     cAIUnknown4838();
     ~cAIUnknown4838();
-    void func_00204048();
-    void func_00204068();
-    void func_002042A0(const char* path);
-    void func_002042E8(void* shapes);
-    void func_002043B0(const char* path);
-    void func_002043F8(void* shapes);
-    int func_002044C0(const char* name);
-    int func_00204588(int index);
-    int func_00204598(const char* name);
+    // Descriptive name: Clears the texture table.
+    void reset();
+    // Descriptive name: Creates the textures of the table.
+    void createTextures();
+    // Descriptive name: Loads a shape pack from the file and adds its textures.
+    void loadTextureFile(const char* path);
+    // Descriptive name: Adds the textures of a shape file.
+    void loadTextures(void* shapes);
+    // Descriptive name: Loads a shape pack from the file and replaces the data of its textures.
+    void updateTextureFile(const char* path);
+    // Descriptive name: Replaces the data of the textures whose names are in the shape pack.
+    void updateTextures(void* shapes);
+    // Descriptive name: Returns the index of a texture name, adding it if it's new.
+    int addName(const char* name);
+    // Descriptive name: Returns the texture id at an index.
+    int getTextureId(int index);
+    // Descriptive name: Returns the texture id for a name, or -1.
+    int findTextureId(const char* name);
 
     /* 0x000 */ int NumTextures;
     /* 0x004 */ char Names[60][5];
@@ -88,10 +100,11 @@ struct tMdfTrack {
 };
 
 struct tMdfMaterial {
-    void func_00204F28(int unused, int count, float scale);
+    // Descriptive name: Scales the vertices of every key of the material's morph tracks.
+    void scaleTracks(int unused, int count, float scale);
 
     /* 0x00 */ int Flags; // 1 plain meshes, 0x100 meshes with morph targets, 0x8000 blended (set for "boot")
-    /* 0x04 */ int TextureId; // an index of Names until func_00205670 changes it to a texture id
+    /* 0x04 */ int TextureId; // an index of Names until resolveTextures changes it to a texture id
     /* 0x08 */ int EnvMap; // negative for the second environment texture
     /* 0x0C */ int NumTracks;
     /* 0x10 */ tMdfTrack* Tracks;
@@ -148,17 +161,26 @@ public:
     {
     }
     ~cUnknown205018();
-    void func_00205068();
-    void func_00205080(const tMdfModelHeader* header, const void* data);
+    // Descriptive name: Drops the model header and sets the scale to 1.
+    void clear();
+    // Descriptive name: Loads the model part from its header and data.
+    void load(const tMdfModelHeader* header, const void* data);
     char* func_002054C8(int index, int* unknown0);
-    void func_002054F0(float scale);
-    void func_002055C0(cAIUnknown4838* textures);
-    void func_00205670(cAIUnknown4838* textures);
-    void func_002057A0(int parent, t4Matrix* matrix);
+    // Descriptive name: Scales the model part.
+    void setScale(float scale);
+    // Descriptive name: Adds the names of the part's textures to the texture list.
+    void addTextureNames(cAIUnknown4838* textures);
+    // Descriptive name: Replaces the materials' name indices with texture ids, and marks the boots.
+    void resolveTextures(cAIUnknown4838* textures);
+    // Descriptive name: Works out the matrices of the child bones.
+    void poseChildren(int parent, t4Matrix* matrix);
     t4Vector func_002059F8(int index, t4Matrix* matrices);
-    void func_00205A78(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
-    void func_00205E98(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices);
-    void func_00206818(cUnknown205018** parts);
+    // Descriptive name: Poses the bones from the matrix, with the two legs or arms solved to reach two points.
+    void poseWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
+    // Descriptive name: Bends a two-bone chain so that its end reaches a target.
+    void solveTwoBoneIK(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices);
+    // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
+    void copyBones(cUnknown205018** parts);
 
     /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
     /* 0x04 */ t4Matrix* Unknown04;      // the joints' matrices

@@ -1,8 +1,6 @@
 #ifndef FE_FE3DSTATES_CHARACTER_H
 #define FE_FE3DSTATES_CHARACTER_H
 
-#pragma interface
-
 #include "ai/trickname.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
@@ -29,12 +27,16 @@ void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
 extern const char D_003AF5C8[];
-extern int D_003352C0[12]; // the characters in the order of the front end
-void func_001545B8();
+// Descriptive name: The riders in the order the front end shows them.
+extern int kFrontEndRiderOrder[12]; // the characters in the order of the front end
+// Descriptive name: marks the tutorial's trick file as not loaded.
+void unloadTrickDefs();
 void func_002621A0(tFE3DUnknown70* manager);
-void func_001A6BA0(int time, unsigned short* out); // writes a time as text
+// Descriptive name: Writes a race time as text, or the text for no time.
+void formatRaceTime(int time, unsigned short* out); // writes a time as text
 void func_0019E840(int index, tVec4F* colour);
-void func_00154580();
+// Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
+void loadTrickDefs();
 
 // An outfit as the custom body screen lists it, seven for each character.
 struct tFE3DOutfit {
@@ -58,9 +60,9 @@ extern float D_00348024;
 // of the calls gives retail's order of the stores (2, 6, 4).
 inline void setTrickBookKeys(cFE3DMenu* menu)
 {
-    menu->func_0026F9B0(6, 4);
-    menu->func_0026F9B0(4, 4);
-    menu->func_0026F9B0(2, 4);
+    menu->setSound(6, 4);
+    menu->setSound(4, 4);
+    menu->setSound(2, 4);
 }
 
 class cFE3DWTextEntry;
@@ -68,66 +70,97 @@ class cFE3DWTextEntry;
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
     cFE3DStateCharacterSelect();
-    virtual ~cFE3DStateCharacterSelect();
-    virtual cFE3DState* func_002764A0();
-    virtual void func_00276460();
-    virtual int func_00276430();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274F18();
-    virtual void func_00275148();
-    virtual void func_00276428();
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 4; }
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    virtual ~cFE3DStateCharacterSelect() {}
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Lays out all of the screen's widgets.
+    virtual void formatWidgets();
+    // Descriptive name: Called every frame on the top state by the stack's update.
+    virtual void onUpdate();
+    // Descriptive name: Called when the screen starts to close on the way back.
+    virtual void onStartClosingBack();
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
     void func_00278840(cListNode* cursor);
     void func_00276D78();
 
     /* 0x54 */ char Unknown54[0x30]; // unknown
-    /* 0x84 */ const tAIUnknown331EA8* Unknown84[12]; // the rider's table entry for each character
+    // Descriptive name: The rider's record for each character.
+    /* 0x84 */ const tAIUnknown331EA8* RiderRecords[12]; // the rider's table entry for each character
     /* 0xB4 */ int UnknownB4[4];     // set by the constructor
-    /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
-    /* 0xC8 */ cFE3DProgressBar* UnknownC8[4]; // one bar for each stat
-    /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text
+    // Descriptive name: Counts down the frames until the two sets of widgets swap.
+    /* 0xC4 */ int SwapCountdown; // counts down each frame; at 0 the two sets of widgets below swap
+    // Descriptive name: One bar for each stat.
+    /* 0xC8 */ cFE3DProgressBar* StatBars[4]; // one bar for each stat
+    // Descriptive name: The stats as text.
+    /* 0xD8 */ cFE3DWSingleLineText* StatTexts[4]; // the stats as text
     /* 0xE8 */ cFE3DWTextEntry* UnknownE8;
     /* 0xEC */ cFE3DWSingleLineText* UnknownEC;
     /* 0xF0 */ cFE3DIcon* UnknownF0[10];
     /* 0x118 */ cFE3DIcon* Unknown118;
     /* 0x11C */ cFE3DWSingleLineText* Unknown11C;
     /* 0x120 */ cFE3DWGroup* Unknown120;
-    /* 0x124 */ cFE3DWSingleLineText* Unknown124[12]; // one per character
+    // Descriptive name: One menu entry for each character.
+    /* 0x124 */ cFE3DWSingleLineText* CharacterItems[12]; // one per character
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 6; }
     cFE3DStateCharacterModify() {}
-    virtual ~cFE3DStateCharacterModify();
-    virtual cFE3DState* func_002764A0();
-    virtual void func_00276460();
-    virtual int func_00276430();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00276418();
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    virtual ~cFE3DStateCharacterModify() {}
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called when the closing on the way to the next screen has ended.
+    virtual void onClosedForward();
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 };
 
 class cFE3DStateCharacterAccept : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 5; }
     cFE3DStateCharacterAccept() {}
-    virtual ~cFE3DStateCharacterAccept();
-    virtual cFE3DState* func_002764A0();
-    virtual void func_00276460();
-    virtual int func_00276430();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274EC0(cFE3DState* other);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    virtual ~cFE3DStateCharacterAccept() {}
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the other state when this one stops being the top of the stack.
+    virtual void onLoseFocus(cFE3DState* other);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
-    void func_0027A240(cFE3DWidget* widget);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cFE3DWidget* widget);
 };
 
 // Size 0x110 or more.
 class cFE3DStateTrickBook : public cFE3DState {
 public:
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 7; }
     cFE3DStateTrickBook()
         : Unknown54(0), Unknown58(0), Unknown5C(0), Unknown60(-1), Unknown64(-1)
     {
@@ -139,18 +172,25 @@ public:
         Unknown108 = 0;
         Unknown10C = 0;
     }
-    virtual ~cFE3DStateTrickBook();
-    virtual void func_00276460();
-    virtual int func_00276430();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274EC0(cFE3DState* other);
-    virtual void func_00275148();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002763A8(cFE3DWidget* widget);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    virtual ~cFE3DStateTrickBook() {}
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the other state when this one stops being the top of the stack.
+    virtual void onLoseFocus(cFE3DState* other);
+    // Descriptive name: Called every frame on the top state by the stack's update.
+    virtual void onUpdate();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player presses key 0x63 on a menu entry.
+    virtual void onKeyC(cFE3DWidget* widget);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
-    int func_0028E358();
+    int func_0028E358() { return UnknownF4; }
     void func_0027A288(int index);
     void func_0027A4A8(int count);
 
@@ -170,14 +210,6 @@ public:
     /* 0x110 */ cFE3DIcon* Unknown110;
 };
 
-class cFE3DStateHintBook : public cFE3DState {
-public:
-    cFE3DStateHintBook() {}
-    virtual ~cFE3DStateHintBook();
-    virtual void func_00276460();
-    virtual void func_002759A0(cFE3DWidget* widget);
-};
-
 // Size 0x4F0 or more.
 class cFE3DStateRiderProfile : public cFE3DState {
 public:
@@ -186,14 +218,21 @@ public:
         Unknown54 = 0;
         Unknown4EC = 0;
     }
-    virtual ~cFE3DStateRiderProfile();
-    virtual cFE3DState* func_002764A0();
-    virtual void func_00276460();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00275148();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    virtual ~cFE3DStateRiderProfile() {}
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called every frame on the top state by the stack's update.
+    virtual void onUpdate();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
     void func_0027E918();
     void func_0027F600();
@@ -203,25 +242,45 @@ public:
     void func_00285230();
 
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ unsigned short Unknown58[13][30]; // texts of the best times, by track
-    /* 0x364 */ char Unknown364[13][30]; // texts of the best scores, by track
+    // Descriptive name: The texts of the best times, by track.
+    /* 0x58 */ unsigned short BestTimeTexts[13][30]; // texts of the best times, by track
+    // Descriptive name: The texts of the best scores, by track.
+    /* 0x364 */ char BestScoreTexts[13][30]; // texts of the best scores, by track
     /* 0x4EC */ cFE3DIcon* Unknown4EC;
-    /* 0x4F0 */ cFE3DWGroup* Unknown4F0[5]; // one for each page
+    // Descriptive name: The widgets of each page.
+    /* 0x4F0 */ cFE3DWGroup* PageGroups[5]; // one for each page
     /* 0x504 */ cFE3DWList* Unknown504;
-    /* 0x508 */ cFE3DWidget* Unknown508; // marks the row of the menu
+    // Descriptive name: The bar that marks the menu's row.
+    /* 0x508 */ cFE3DWidget* RowMarker; // marks the row of the menu
+};
+
+class cFE3DStateHintBook : public cFE3DState {
+public:
+    cFE3DStateHintBook() {}
+    virtual ~cFE3DStateHintBook() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 };
 
 // Size 0x90 or more.
 class cFE3DStateCustomBoard : public cFE3DState {
 public:
     cFE3DStateCustomBoard();
-    virtual ~cFE3DStateCustomBoard();
-    virtual void func_00276460();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00276428();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    virtual ~cFE3DStateCustomBoard() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called when the screen starts to close on the way back.
+    virtual void onStartClosingBack();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
     void func_0028D668(cFE3DWidget* widget);
 
@@ -236,13 +295,19 @@ public:
 class cFE3DStateCustomBody : public cFE3DState {
 public:
     cFE3DStateCustomBody() { Unknown54 = 0; }
-    virtual ~cFE3DStateCustomBody();
-    virtual void func_00276460();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00276428();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    virtual ~cFE3DStateCustomBody() {}
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called when the screen starts to close on the way back.
+    virtual void onStartClosingBack();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
     void func_0028DE90(cFE3DWidget* widget);
 

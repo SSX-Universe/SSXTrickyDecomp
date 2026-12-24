@@ -65,7 +65,7 @@ void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
     VoxSentence* sentence;
     RuleEntry* rules;
 
-    if (D_00348DE0.setRule == 0) {
+    if (gCallbacks.setRule == 0) {
         return;
     }
     func_002BB750(key, &dat);
@@ -84,7 +84,7 @@ void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
         case 0:
         case 3:
             if (iSPCH_SentenceUsesParm(sentence, parm)) {
-                D_00348DE0.setRule(key, id, args[parm], dat);
+                gCallbacks.setRule(key, id, args[parm], dat);
             }
             break;
         case 1:
@@ -142,8 +142,8 @@ int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned c
             } else {
                 int answer;
 
-                if (D_00348DE0.getRule != 0) {
-                    answer = D_00348DE0.getRule(key, id, value, dat);
+                if (gCallbacks.getRule != 0) {
+                    answer = gCallbacks.getRule(key, id, value, dat);
                 } else {
                     answer = -1;
                 }

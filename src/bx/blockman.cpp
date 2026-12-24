@@ -1,5 +1,6 @@
 #include "common.h"
 #include "bx/blockman.h"
+#include "realmem.h"
 
 INCLUDE_ASM("bx/blockman", __9cBlockMan);
 #ifdef SKIP_ASM
@@ -46,9 +47,9 @@ void cBlockMan::init(int numPools, const tBlockPoolDesc* descs)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_0023D368__9cBlockMan);
+INCLUDE_ASM("bx/blockman", purge__9cBlockMan);
 #ifdef SKIP_ASM
-void cBlockMan::func_0023D368()
+void cBlockMan::purge()
 {
     if (Start) {
         delete[] reinterpret_cast<char*>(Start);
@@ -94,6 +95,10 @@ void func_0023D420(tMemPool* pool, void* data)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_0023D448);
+#ifdef SKIP_ASM
+cBlockMan gBlockMan;
+#endif
+
+INCLUDE_ASM("bx/blockman", _GLOBAL_$I$__9cBlockMan);
 
 INCLUDE_ASM("bx/blockman", func_0023D458);

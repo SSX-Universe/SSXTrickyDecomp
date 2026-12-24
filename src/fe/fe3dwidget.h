@@ -2,13 +2,10 @@
 #define FE_FE3DWIDGET_H
 
 #include "ui/uidef.h"
-
-class tFE3DUnknown74;
+#include "_Unknown/tu_0026D1C0.h"
 
 // cFE3DWidget. Descriptive file name. The files that use a widget outside the front end (ui/overlayman has a progress bar)
 // include it without the list operators of ui/uilistops.h and fe/fe3dwgroup.h: retail has no names of those in their .rodata.
-// Inline functions have out-of-line copies in _Unknown/tu_002AD250 (#pragma implementation in the .cpp).
-#pragma interface
 
 class cFE3DState;
 
@@ -30,40 +27,50 @@ public:
           Unknown0F0(parent),
           Unknown100(0.0f, 0.0f, 0.0f, 1.0f)
     {
-        func_002AD988();
+        updateColour();
     }
-    virtual ~cFE3DWidget();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual int unknownSlot15();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot29(int value)
+    virtual ~cFE3DWidget() {}
+    virtual void setActiveDefaultStartData();
+    virtual void resetActivity();
+    virtual void updateActivity();
+    virtual int onInput(const tFE3DUnknown74* message) { return 0; }
+    // Descriptive name: Passes a made-up input message to the widget's own onInput slot.
+    void sendInput(int type, int value)
+    {
+        D_00347E10.Unknown00 = type;
+        D_00347E10.Index = value;
+        D_00347E10.Unknown3C = 1;
+        onInput(&D_00347E10);
+    }
+    // Descriptive name: Returns the widget at 0xF0 that owns this one.
+    cFE3DWidget* getParent() { return Unknown0F0; }
+    // Descriptive name: Returns the flag 0xA0 that setFocus (slot 29) stores.
+    int isFocused() { return Unknown0A0; }
+    // Descriptive name: Returns the flag 0xA4 that setStatic (slot 30) stores; menus skip static entries.
+    int isStatic() { return Unknown0A4; }
+    // Descriptive name: Returns the flag 0xA8 that setEnabled (slot 31) stores.
+    int isEnabled() { return Unknown0A8; }
+    // Descriptive name: Stores the focus flag and updates the colour.
+    virtual void setFocus(int value)
     {
         Unknown0A0 = value;
-        func_002AD988();
+        updateColour();
     }
-    virtual void unknownSlot30(int value)
+    // Descriptive name: Stores the static flag; menus skip static entries.
+    virtual void setStatic(int value)
     {
         Unknown0A4 = value;
-        func_002AD988();
+        updateColour();
     }
-    virtual void unknownSlot31(int value)
+    // Descriptive name: Stores the enabled flag and updates the colour.
+    virtual void setEnabled(int value)
     {
         Unknown0A8 = value;
-        func_002AD988();
+        updateColour();
     }
-    virtual void unknownSlot32(const tVec4F& value);
-    virtual void unknownSlot33(const tVec4F& value);
-    virtual void unknownSlot34(const tVec4F& value);
-    virtual void unknownSlot35(const tVec4F& value);
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
-    virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot38(const t4Vector& value);
-    virtual void unknownSlot39();
-
     // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
-    void func_002AD988()
+    // Descriptive name: Sets the colour that fits the focus and enabled flags, unless a colour tween runs.
+    void updateColour()
     {
         if (Unknown10 && Unknown20 == 5) {
             return;
@@ -80,17 +87,34 @@ public:
             unknownSlot9(Unknown0CC);
         }
     }
-    cFE3DState* func_002AD7E0();
-    // Descriptive name: no symbol or out-of-line copy is known for it. c2PTrackLoad's slot 7 reads the bar's height
-    // through the address of the size, which retail keeps on the stack from the constructor on: with this getter the
-    // function matches, with the member or func_002B3990 it is at 95.9%.
-    const t4Vector& getSize() const { return Unknown100; }
-    void func_002AD7E8(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
-    int func_002ADA38();
-    int func_002ADA40();
-    int func_002ADA48();
-    cFE3DWidget* func_002ADA50();
-    void func_002ADA58(int type, int value);
+    // Descriptive name: Sets the colour used while the widget is focused and enabled.
+    virtual void setFocusedColour(const tVec4F& value) { Unknown0AC = value; }
+    // Descriptive name: Sets the colour used while the widget is enabled without the focus.
+    virtual void setUnfocusedColour(const tVec4F& value) { Unknown0BC = value; }
+    // Descriptive name: Sets the colour used while the widget is disabled without the focus.
+    virtual void setDisabledColour(const tVec4F& value) { Unknown0CC = value; }
+    // Descriptive name: Sets the colour used while the widget is disabled and focused.
+    virtual void setDisabledFocusedColour(const tVec4F& value) { Unknown0DC = value; }
+    virtual void getExtent(t4Vector* min, t4Vector* max)
+    {
+        t4Vector size;
+        min->x() = getPositionPtr()->Vector.X;
+        min->y() = getPositionPtr()->Vector.Y;
+        min->z() = getPositionPtr()->Vector.Z;
+        unknownSlot37(&size);
+        max->x() = getPositionPtr()->Vector.X + size.Vector.X;
+        max->y() = getPositionPtr()->Vector.Y + size.Vector.Y;
+        max->z() = getPositionPtr()->Vector.Z + size.Vector.Z;
+    }
+    virtual void unknownSlot37(t4Vector* out) { *out = Unknown100; }
+    virtual void unknownSlot38(const t4Vector& value) { Unknown100 = value; }
+    // Descriptive name: Builds a vector from four floats and passes it to the virtual setSize (slot 38).
+    void setSize(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
+    // Descriptive name: Returns the screen that the widget belongs to.
+    cFE3DState* getState() { return Unknown0EC; }
+    // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
+    virtual int isWidget() { return 1; }
+    virtual void format() {}
 
     /* 0xA0 */ int Unknown0A0;
     /* 0xA4 */ int Unknown0A4;
@@ -104,5 +128,11 @@ public:
     /* 0xF4 */ char Unknown0F4[0xC];
     /* 0x100 */ t4Vector Unknown100; // size of the widget (slot 37 returns it, slot 38 sets it)
 };
+
+// Descriptive name: the widget's size by reference. No member of the class: retail has a copy of every inline member in
+// _Unknown/tu_002AD250 and none of this one. c2PTrackLoad's slot 7 reads the bar's height through the address of the size, which
+// retail keeps on the stack from the constructor on: with this getter the function matches, with the member or getHeight it is
+// at 95.9%.
+inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Unknown100; }
 
 #endif /* FE_FE3DWIDGET_H */

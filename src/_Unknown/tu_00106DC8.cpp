@@ -7,98 +7,98 @@ void cRailSlideControl::gainFocus(int previous)
 {
     cRailSlideControlState::Unknown08 = 0;
     Unknown0C = 0;
-    Unknown5820.func_00155E00(0);
-    func_00126C78(0.0f);
+    Unknown5820.evSpin(0);
+    moveBrake(0.0f);
     Unknown10 = 0;
     Unknown1F0.RateSlide(0.0f, 3.3333333f);
     Unknown46C0.func_0015F050();
     if (Unknown420 == 2 && Unknown464->Unknown40) {
         if (Unknown1DC == 2) {
-            Unknown1DC = 1;
+            Unknown1DC = tUnknown1DC_1;
         } else if (Unknown1DC == 1) {
-            Unknown1DC = 2;
+            Unknown1DC = tUnknown1DC_2;
         }
     }
     if (Unknown1DC == 4) {
         if (Unknown420 == 2 && Unknown464->Unknown40) {
             if (!Unknown1B4) {
-                func_00107FC8();
-                Unknown46C0.func_0015EEF8(3.1415927f);
+                changeFakie();
+                Unknown46C0.changeHeadingOffset(3.1415927f);
             }
-            func_00128E90(Unknown1A0, -1.5707964f);
-            Unknown46C0.func_0015EEF8(1.5707964f);
+            rotateOrientation(Unknown1A0, -1.5707964f);
+            Unknown46C0.changeHeadingOffset(1.5707964f);
             Unknown46C0.setHeadingOffset(-1.5707964f);
         } else {
             if (Unknown420 == 2) {
                 if (Unknown1B4) {
-                    func_00107FC8();
-                    Unknown46C0.func_0015EEF8(3.1415927f);
+                    changeFakie();
+                    Unknown46C0.changeHeadingOffset(3.1415927f);
                 }
             } else if (Unknown1B4) {
-                func_00107FC8();
+                changeFakie();
             }
-            func_00128E90(Unknown1A0, 1.5707964f);
-            Unknown46C0.func_0015EEF8(1.5707964f);
+            rotateOrientation(Unknown1A0, 1.5707964f);
+            Unknown46C0.changeHeadingOffset(1.5707964f);
             Unknown46C0.setHeadingOffset(1.5707964f);
         }
-        Unknown46C0.func_0015FCF8(0x257, 0, 5);
+        Unknown46C0.play(0x257, 0, 5);
     } else if (Unknown1DC == 3) {
         if (Unknown420 == 2 && Unknown464->Unknown40) {
             if (!Unknown1B4) {
-                func_00107FC8();
-                Unknown46C0.func_0015EEF8(3.1415927f);
+                changeFakie();
+                Unknown46C0.changeHeadingOffset(3.1415927f);
             }
-            func_00128E90(Unknown1A0, 1.5707964f);
-            Unknown46C0.func_0015EEF8(-1.5707964f);
+            rotateOrientation(Unknown1A0, 1.5707964f);
+            Unknown46C0.changeHeadingOffset(-1.5707964f);
             Unknown46C0.setHeadingOffset(1.5707964f);
         } else {
             if (Unknown420 == 2) {
                 if (Unknown1B4) {
-                    func_00107FC8();
-                    Unknown46C0.func_0015EEF8(3.1415927f);
+                    changeFakie();
+                    Unknown46C0.changeHeadingOffset(3.1415927f);
                 }
             } else if (Unknown1B4) {
-                func_00107FC8();
+                changeFakie();
             }
-            func_00128E90(Unknown1A0, -1.5707964f);
-            Unknown46C0.func_0015EEF8(-1.5707964f);
+            rotateOrientation(Unknown1A0, -1.5707964f);
+            Unknown46C0.changeHeadingOffset(-1.5707964f);
             Unknown46C0.setHeadingOffset(-1.5707964f);
         }
-        Unknown46C0.func_0015FCF8(0x256, 0, 5);
+        Unknown46C0.play(0x256, 0, 5);
     } else if (Unknown1DC == 2) {
         if (Unknown420 == 2) {
             if (Unknown464->Unknown40) {
                 if (Unknown1B4) {
-                    func_00107FC8();
+                    changeFakie();
                     Unknown46C0.setUnknown014(1);
-                    Unknown46C0.func_0015EEF8(3.1415927f);
+                    Unknown46C0.changeHeadingOffset(3.1415927f);
                     Unknown46C0.setHeadingOffset(0.0f);
                 }
             } else if (!Unknown1B4) {
-                func_00107FC8();
+                changeFakie();
                 Unknown46C0.setUnknown014(0);
-                Unknown46C0.func_0015EEF8(3.1415927f);
+                Unknown46C0.changeHeadingOffset(3.1415927f);
                 Unknown46C0.setHeadingOffset(3.1415927f);
             }
         } else if (!Unknown1B4) {
-            func_00107FC8();
-            Unknown46C0.func_0015EEF8(3.1415927f);
+            changeFakie();
+            Unknown46C0.changeHeadingOffset(3.1415927f);
             Unknown46C0.setHeadingOffset(3.1415927f);
         }
-        Unknown46C0.func_0015FCF8(0x255, 0, 5);
+        Unknown46C0.play(0x255, 0, 5);
     } else {
         if (Unknown420 == 2 && Unknown464->Unknown40) {
             if (!Unknown1B4) {
-                func_00107FC8();
-                Unknown46C0.func_0015EEF8(3.1415927f);
+                changeFakie();
+                Unknown46C0.changeHeadingOffset(3.1415927f);
                 Unknown46C0.setHeadingOffset(3.1415927f);
             }
         } else if (Unknown1B4) {
-            func_00107FC8();
-            Unknown46C0.func_0015EEF8(3.1415927f);
+            changeFakie();
+            Unknown46C0.changeHeadingOffset(3.1415927f);
             Unknown46C0.setHeadingOffset(0.0f);
         }
-        Unknown46C0.func_0015FCF8(0x254, 0, 5);
+        Unknown46C0.play(0x254, 0, 5);
     }
     func_00106DC0(this);
 }
@@ -121,22 +121,22 @@ void cRailSlideControl::update(const tControlCmd& cmd)
             if (value != 0.0f) {
                 turn = value;
             }
-            func_00126C00(0.0f);
+            moveCrouch(0.0f);
             if (Unknown208.X == 0.0f && turn != 0.0f) {
-                func_00107730(turn > 0.0f);
+                turnOnRail(turn > 0.0f);
             }
         } else {
-            func_00126AC8(turn);
-            func_00126C00(cmd.CruiseCmd.getUnknown11());
+            setupRailBalance(turn);
+            moveCrouch(cmd.CruiseCmd.getUnknown11());
             if (Unknown10) {
-                func_0011F608(0xE);
+                setControlState(CS_Prewind);
             }
         }
-    } else if (Unknown46C0.func_0015FF40(0)) {
-        func_00107628();
+    } else if (Unknown46C0.isCurrentAnimEndFlag(0)) {
+        updateTurn();
     }
     if (cmd.CruiseCmd.Reset) {
-        func_00118F10(101.46069f);
+        resetToPath(101.46069f);
     }
 }
 #endif
@@ -146,6 +146,6 @@ INCLUDE_ASM("_Unknown/tu_00106DC8", loseFocus__17cRailSlideControli);
 void cRailSlideControl::loseFocus(int next)
 {
     func_0011D038(false, false);
-    func_00107628();
+    updateTurn();
 }
 #endif

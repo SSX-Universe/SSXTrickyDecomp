@@ -20,13 +20,15 @@ public:
     void MIDI_Open(int bank, char* data); // sets up a MIDI file to play on the bank (SSX 3's name)
     // A monitor callback: plays the sequence in the instance (bank in mData1, data in mData2) again at the volume in
     // mData3, SSX 3's cMidiSys::EchoCallback.
-    int func_00222798(cMonitorInstance* instance);
+    // Descriptive name: Plays the delayed echo of a MIDI sound.
+    int EchoCallback(cMonitorInstance* instance);
     int MIDI_Play(); // plays it with the current play options (descriptive name, as in SSX 3)
 
     /* 0xA48 */ tMidiBank* mMidiBank; // one per level of play options ("MIDIBANKS" is its allocation tag)
 };
 
 // The MIDI system, set by its constructor and cleared by its destructor.
-extern cMidiSys* D_00343124;
+// Descriptive name: SSX 3 (descriptive): gpMidiSys at 0x004A3744.
+extern cMidiSys* gpMidiSys;
 
 #endif /* SOUND_MIDISYS_H */

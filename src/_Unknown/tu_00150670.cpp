@@ -24,9 +24,9 @@ cBroadPhaseBox::cBroadPhaseBox()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_001506D8__14cBroadPhaseBoxP15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_00150670", addPair__14cBroadPhaseBoxP15cBroadPhasePair);
 #ifdef SKIP_ASM
-void cBroadPhaseBox::func_001506D8(cBroadPhasePair* pair)
+void cBroadPhaseBox::addPair(cBroadPhasePair* pair)
 {
     int second = pair->Boxes[1] == this;
     pair->Previous[second] = LastPair;
@@ -41,9 +41,9 @@ void cBroadPhaseBox::func_001506D8(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150740__14cBroadPhaseBoxP15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_00150670", removePair__14cBroadPhaseBoxP15cBroadPhasePair);
 #ifdef SKIP_ASM
-void cBroadPhaseBox::func_00150740(cBroadPhasePair* pair)
+void cBroadPhaseBox::removePair(cBroadPhasePair* pair)
 {
     const int second = pair->getIndex(this);
     if (pair->Previous[second]) {
@@ -59,11 +59,9 @@ void cBroadPhaseBox::func_00150740(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_001507E8__FPvP6t4vectT1);
-
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150818__14cBroadPhaseBoxPC6t3vectT1);
+INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t4vectT1);
 #ifdef SKIP_ASM
-void cBroadPhaseBox::func_00150818(const t3vect* min, const t3vect* max)
+void cBroadPhaseBox::setBounds(const t4vect* min, const t4vect* max)
 {
     Lower[0].Coord = &min->Vector.X;
     Upper[0].Coord = &max->Vector.X;
@@ -74,33 +72,46 @@ void cBroadPhaseBox::func_00150818(const t3vect* min, const t3vect* max)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150848__14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_00150670", setBounds__14cBroadPhaseBoxPC6t3vectT1);
 #ifdef SKIP_ASM
-void cBroadPhaseBox::func_00150848()
+void cBroadPhaseBox::setBounds(const t3vect* min, const t3vect* max)
+{
+    Lower[0].Coord = &min->Vector.X;
+    Upper[0].Coord = &max->Vector.X;
+    Lower[1].Coord = &min->Vector.Y;
+    Upper[1].Coord = &max->Vector.Y;
+    Lower[2].Coord = &min->Vector.Z;
+    Upper[2].Coord = &max->Vector.Z;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00150670", sortPairs__14cBroadPhaseBox);
+#ifdef SKIP_ASM
+void cBroadPhaseBox::sortPairs()
 {
     if (LastPair) {
         cBroadPhasePair* before;
-        for (cBroadPhasePair* pair = LastPair->Previous[LastPair->func_00110838(this)]; pair; pair = before) {
-            cBroadPhasePair* next = pair->Next[pair->func_00110838(this)];
-            before = pair->Previous[pair->func_00110838(this)];
+        for (cBroadPhasePair* pair = LastPair->Previous[LastPair->isSecond(this)]; pair; pair = before) {
+            cBroadPhasePair* next = pair->Next[pair->isSecond(this)];
+            before = pair->Previous[pair->isSecond(this)];
             cBroadPhasePair* previous = before;
             unsigned int key = pair->getOther(this)->Owner->getSortIndex();
             while (next && next->getOther(this)->Owner->getSortIndex() < key) {
-                cBroadPhasePair* after = next->Next[next->func_00110838(this)];
+                cBroadPhasePair* after = next->Next[next->isSecond(this)];
                 if (previous) {
-                    previous->Next[previous->func_00110838(this)] = next;
+                    previous->Next[previous->isSecond(this)] = next;
                 } else {
                     Pairs = next;
                 }
                 if (after) {
-                    after->Previous[after->func_00110838(this)] = pair;
+                    after->Previous[after->isSecond(this)] = pair;
                 } else {
                     LastPair = pair;
                 }
-                pair->Next[pair->func_00110838(this)] = after;
-                pair->Previous[pair->func_00110838(this)] = next;
-                next->Next[next->func_00110838(this)] = pair;
-                next->Previous[next->func_00110838(this)] = previous;
+                pair->Next[pair->isSecond(this)] = after;
+                pair->Previous[pair->isSecond(this)] = next;
+                next->Next[next->isSecond(this)] = pair;
+                next->Previous[next->isSecond(this)] = previous;
                 previous = next;
                 next = after;
             }
@@ -120,14 +131,14 @@ cUnknown150A70::cUnknown150A70(cPadDevice* pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150A80__14cUnknown150A70RC8t4VectorT1);
+INCLUDE_ASM("_Unknown/tu_00150670", addHit__14cUnknown150A70RC8t4VectorT1);
 #ifdef SKIP_ASM
 // A hit against a surface: the faster it is, the longer the small motor runs.
-void cUnknown150A70::func_00150A80(const t4Vector& velocity, const t4Vector& normal)
+void cUnknown150A70::addHit(const t4Vector& velocity, const t4Vector& normal)
 {
     float level = bracket(0.0f, velocity * normal * -1.3888888f, 2.0f);
-    if (level > 0.3f && !(D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback())) {
-        Pad->func_0017AA58(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
+    if (level > 0.3f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
     }
     if (Unknown4 < level) {
         Unknown4 = level;
@@ -135,29 +146,29 @@ void cUnknown150A70::func_00150A80(const t4Vector& velocity, const t4Vector& nor
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150BE8__14cUnknown150A70f);
+INCLUDE_ASM("_Unknown/tu_00150670", addAmount__14cUnknown150A70f);
 #ifdef SKIP_ASM
-void cUnknown150A70::func_00150BE8(float amount)
+void cUnknown150A70::addAmount(float amount)
 {
-    if (amount > 0.5f && !(D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback())) {
-        Pad->func_0017AA58(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
+    if (amount > 0.5f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+        Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
     }
     Unknown4 = bracket(Unknown4, amount + 0.8f, 2.0f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", func_00150D18__14cUnknown150A70);
+INCLUDE_ASM("_Unknown/tu_00150670", update__14cUnknown150A70);
 #ifdef SKIP_ASM
-void cUnknown150A70::func_00150D18()
+void cUnknown150A70::update()
 {
-    if (Unknown4 > 0.0f && !(D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback())) {
-        Pad->func_0017AA60(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
+    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback())) {
+        Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
         Unknown4 = Unknown4 * 0.98333335f - 0.025f;
         if (Unknown4 <= 0.0f) {
-            Pad->func_0017AA60(-1, 0.0f);
+            Pad->setLargeMotor(-1, 0.0f);
         }
     } else {
-        Pad->func_0017AA60(-1, 0.0f);
+        Pad->setLargeMotor(-1, 0.0f);
     }
 }
 #endif

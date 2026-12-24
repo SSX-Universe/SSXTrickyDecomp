@@ -35,9 +35,12 @@ class cAIUnknown3E0Part0 {
 public:
     cAIUnknown3E0Part0();
     ~cAIUnknown3E0Part0();
-    void func_0012EC98(); // empties the ring
-    void func_0012ECA8(cBoarder* boarder);
-    void func_0012F178();
+    // Descriptive name: forgets all particles.
+    void reset(); // empties the ring
+    // Descriptive name: ages the particles and adds one where the board has moved far enough.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws the particles.
+    void render();
 
     /* 0x0000 */ t4Vector Unknown0000; // where the last particle was made
     /* 0x0010 */ tBoardSprayParticle0 Unknown0010[64];
@@ -60,16 +63,21 @@ struct tBoardSprayParticle1C20 {
 class cAIUnknown3E0Part1C20 {
 public:
     cAIUnknown3E0Part1C20();
-    void func_0012FED8(); // empties the ring
-    void func_0012FEF0(cBoarder* boarder);
-    void func_00130B98();
+    // Descriptive name: forgets the trail.
+    void reset(); // empties the ring
+    // Descriptive name: moves the trail's particles and adds to it while he carves through the snow.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws the trail.
+    void render();
     // Adds a particle of about this colour; the trail stops at it when isEnd is set.
-    void func_00130960(const tBoarderRenderVector& colour, bool isEnd);
+    // Descriptive name: adds a particle of about this colour at the start of the trail.
+    void addParticle(const tBoarderRenderVector& colour, bool isEnd);
     // Lays out the points and velocities of the next particle.
-    void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+    // Descriptive name: sets the place, the speed and the opacity of the trail's newest particle.
+    void placeNewest(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
 
-    /* 0x0000 */ int Unknown0000; // whether the trail is being made
+    /* 0x0000 */ bool Unknown0000; // whether the trail is being made
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ char Unknown0008[8];
     /* 0x0010 */ t4Vector Unknown0010; // where the last particle was added
@@ -85,22 +93,29 @@ public:
     /* 0x0060 */ tBoardSprayParticle1C20 Unknown0060[75];
 };
 
+// Descriptive name: how a particle is blended (the number goes to SetBlendMode). Retail's store of it doesn't alias the
+// ints beside it, so it is an enum.
+enum tBoardSprayBlend { tBoardSprayBlend_0, tBoardSprayBlend_5 = 5 };
+
 // One particle of the third ring (unnamed). Size 0x150.
 struct tBoardSprayParticle4B60 {
     tBoardSprayParticle4B60() {}
 
     /* 0x000 */ tParticleEmitter Unknown000; // drawn while it has particles
     /* 0x140 */ int Unknown140;              // the texture
-    /* 0x144 */ int Unknown144;              // for func_001E9418
+    /* 0x144 */ tBoardSprayBlend Unknown144; // for SetBlendMode
     /* 0x148 */ char Unknown148[8];
 };
 
 class cAIUnknown3E0Part4B60 {
 public:
     cAIUnknown3E0Part4B60();
-    void func_00131160(); // empties the ring
-    void func_001311B0(cBoarder* boarder);
-    void func_00132308();
+    // Descriptive name: forgets all emitters.
+    void reset(); // empties the ring
+    // Descriptive name: steps the emitters and starts a new one behind the board, by the ground he is on.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws the emitters.
+    void render();
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
@@ -139,7 +154,7 @@ public:
     void fadeEnd(int count)
     {
         if (count > 0) {
-            int index = Unknown1940 - Unknown1944 + count;
+            int index = NextRecord - NumRecords + count;
             for (int i = 0; i < count; i++, index--) {
                 if (index < 0) {
                     index += 100;
@@ -154,23 +169,36 @@ public:
         }
     }
     cAIUnknown3E0Part8020();
-    void func_00132518();
-    float func_001325B8(cBoarderHandler* handler, const t4Vector& direction);
-    void func_00132648(cBoarder* boarder);
-    void func_001331A8();
-    void func_001333C0(int side);
+    // Descriptive name: forgets the trail of the board.
+    void reset();
+    // Descriptive name: how much light the rider gets from a direction.
+    float getLight(cBoarderHandler* handler, const t4Vector& direction);
+    // Descriptive name: makes the trail of the board, a new record when he has moved or turned far enough.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws both sides of the trail.
+    void render();
+    // Descriptive name: draws one side of the trail as strips.
+    void renderSide(int side);
 
     /* 0x0000 */ tAIUnknownTrail Current;
     /* 0x0040 */ tAIUnknownTrail Records[100];
-    /* 0x1940 */ int Unknown1940; // the next record to write
-    /* 0x1944 */ int Unknown1944; // the number of records in use
-    /* 0x1948 */ float Unknown1948; // goes up to 1 while the trail is made
-    /* 0x194C */ float Unknown194C; // the side the light is on, from -1 to 1
-    /* 0x1950 */ bool Unknown1950; // whether the current record is drawn
+    // Descriptive name: The next record to write.
+    /* 0x1940 */ int NextRecord; // the next record to write
+    // Descriptive name: The number of records in use.
+    /* 0x1944 */ int NumRecords; // the number of records in use
+    // Descriptive name: Goes up to 1 while the trail is made.
+    /* 0x1948 */ float TrailFade; // goes up to 1 while the trail is made
+    // Descriptive name: The side the light is on, -1 to 1.
+    /* 0x194C */ float LightSide; // the side the light is on, from -1 to 1
+    // Descriptive name: Whether the current record is drawn.
+    /* 0x1950 */ bool RecordDrawn; // whether the current record is drawn
     /* 0x1954 */ char Unknown1954[0xC];
-    /* 0x1960 */ t4Vector Unknown1960; // where the last record was made
-    /* 0x1970 */ t4Vector Unknown1970; // the direction of travel then
-    /* 0x1980 */ float Unknown1980; // the trail's width then
+    // Descriptive name: Where the last record was made.
+    /* 0x1960 */ t4Vector LastPosition; // where the last record was made
+    // Descriptive name: The direction of travel at the last record.
+    /* 0x1970 */ t4Vector LastDirection; // the direction of travel then
+    // Descriptive name: The trail's width at the last record.
+    /* 0x1980 */ float LastWidth; // the trail's width then
     /* 0x1984 */ char Unknown1984[0xC];
 };
 
@@ -193,24 +221,36 @@ struct tBoardSprayStrip {
 class cAIUnknown3E0PartA320 {
 public:
     cAIUnknown3E0PartA320();
-    void func_0012C178(); // empties it
-    void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_0012D890();
-    void func_0012CCC8(cBoarder* boarder, float amount);
+    // Descriptive name: forgets all strips.
+    void reset(); // empties it
+    // Descriptive name: lays a strip where the rider is, when he has moved far enough.
+    void addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: draws every strip that is alive and in view.
+    void render();
+    // Descriptive name: throws up a strip from a landing, by the speed of it.
+    void addLanding(cBoarder* boarder, float amount);
     // Two shapes of a strip: an arch and a fan.
-    void func_0012C190(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
+    // Descriptive name: shapes a strip as an arch of uneven radius, leaning along the velocity.
+    void shapeArch(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
                        float jitter, float alpha, float along);
-    void func_0012C4D0(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
+    // Descriptive name: shapes a strip as a fan that tapers to its two ends.
+    void shapeFan(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
                        const t4Vector& across, float width, float alpha, float along);
     // Where a point of a strip is, a time after the strip's age.
-    t4Vector func_0012D6C0(const tBoardSprayStrip* strip, int index, float time);
-    void func_0012D108(cBoarder* boarder);
+    // Descriptive name: where a point of a strip is at its age, for a share of its flight.
+    t4Vector getPoint(const tBoardSprayStrip* strip, int index, float time);
+    // Descriptive name: throws up a strip when the rider digs an edge in, and moves the old ones.
+    void update(cBoarder* boarder);
 
-    /* 0x0000 */ t4Vector Unknown0000; // where the last strip was laid
+    // Descriptive name: Where the last strip was laid.
+    /* 0x0000 */ t4Vector LastPosition; // where the last strip was laid
     /* 0x0010 */ float Unknown0010;
-    /* 0x0014 */ float Unknown0014; // the time to the next strip
-    /* 0x0018 */ int Unknown0018;   // the strips in use
-    /* 0x001C */ int Unknown001C;   // the newest one
+    // Descriptive name: The time to the next strip.
+    /* 0x0014 */ float NextStripTime; // the time to the next strip
+    // Descriptive name: The strips in use.
+    /* 0x0018 */ int NumStrips;   // the strips in use
+    // Descriptive name: The newest strip.
+    /* 0x001C */ int NewestStrip;   // the newest one
     /* 0x0020 */ tBoardSprayStrip Unknown0020[5];
 };
 
@@ -229,12 +269,18 @@ struct tBoardSprayParticle99B0 {
 class cAIUnknown3E0Part99B0 {
 public:
     cAIUnknown3E0Part99B0();
-    void func_0012DFD0(); // empties it
-    void func_0012E008(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_0012E0E8(cBoarder* boarder, float speed);
-    void func_0012E6E8(cBoarder* boarder);
-    void func_0012E918();
-    void func_0012E330(const tBoarderRenderVector& colour, const t4Vector& position, const t4Vector& a,
+    // Descriptive name: forgets all particles and strips.
+    void reset(); // empties it
+    // Descriptive name: adds a strip and a particle where the rider is.
+    void addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: throws up spray around the board, more of it the harder the landing.
+    void addLanding(cBoarder* boarder, float speed);
+    // Descriptive name: throws up spray while the rider digs an edge in, and moves the old particles.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws the landing marks and the particles.
+    void render();
+    // Descriptive name: adds one particle in the light's colour, moving over the surface.
+    void addParticle(const tBoarderRenderVector& colour, const t4Vector& position, const t4Vector& a,
                        const t4Vector& b, float amount);
 
     /* 0x0000 */ tBoardSprayParticle99B0 Unknown0000[30];
@@ -263,9 +309,12 @@ class cAIUnknown3E0PartB600 {
 public:
     cAIUnknown3E0PartB600();
     ~cAIUnknown3E0PartB600();
-    void func_0012F4B0(); // empties the ring
-    void func_0012F4C0(cBoarder* boarder);
-    void func_0012FB40();
+    // Descriptive name: forgets all particles.
+    void reset(); // empties the ring
+    // Descriptive name: ages the particles and adds some along the board on powder, more the faster he goes.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws the particles.
+    void render();
 
     /* 0x0000 */ t4Vector Unknown0000; // where the particles come from
     /* 0x0010 */ t4Vector Unknown0010;
@@ -281,11 +330,16 @@ public:
 // The effects object at 0x3E0 of cBoarderRender (unnamed; its allocation is called "BoardSpray"). Size 0xC360.
 class cAIUnknown3E0 {
 public:
-    void func_001350C0(cBoarder* boarder);
-    void func_00135170();
-    void func_00135200();
-    void func_00135258(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_00135268(cBoarder* boarder, float speed);
+    // Descriptive name: updates all sprays and trails of the rider.
+    void update(cBoarder* boarder);
+    // Descriptive name: draws all sprays and trails of the rider.
+    void render();
+    // Descriptive name: forgets all sprays and trails of the rider.
+    void reset();
+    // Descriptive name: hands a trail to the landing spray.
+    void addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: hands a landing to the spray.
+    void addLanding(cBoarder* boarder, float speed);
 
     /* 0x0000 */ cAIUnknown3E0Part0 Unknown0000;
     /* 0x1C20 */ cAIUnknown3E0Part1C20 Unknown1C20;

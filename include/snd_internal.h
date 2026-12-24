@@ -268,7 +268,8 @@ typedef struct SNDPACKETENTRY {
     /* 0x08 */ void* psamples[6];
 } SNDPACKETENTRY;
 
-// A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too.
+// A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too, but for
+// Unknown23, which it doesn't have.
 typedef struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // the bank sound playing the channel
     /* 0x04 */ volatile int lastpackethandle;
@@ -276,7 +277,9 @@ typedef struct SNDPACKETCHAN {
     /* 0x14 */ volatile short outstandingpackets[6];
     /* 0x20 */ volatile short maxpackets;
     /* 0x22 */ volatile signed char masterpacketchan;
-    /* 0x23 */ unsigned char Unknown23; // cleared once the master channel has taken the last packet
+    // Volatile as two threads use it. Game: SNDPKTPLAY_start and SNDPKTPLAY_submit set it (SYNCTASK_run, SNDSYS_service,
+    // SNDSTRMI_service). Sound thread: SNDPKTPLAYI_get reads and clears it (SNDDRV_thread, MIX_audioslice).
+    /* 0x23 */ volatile unsigned char Unknown23; // cleared once the master channel has taken the last packet
     /* 0x24 */ volatile short releasepacket;
     /* 0x26 */ volatile short submitpacket;
     /* 0x28 */ volatile unsigned int totalframes;
@@ -301,24 +304,20 @@ typedef struct SNDFILTERDEF {
 } SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
-// SNDSTRMI_parsedata, which our compiler does only then.
-// Unknown08, 20 and 24 aren't in it either. They're volatile because two threads use them: SNDSTRMI_queue sets them
-// for the game, and SNDSTRMI_service's functions use them on the sound thread. Retail also leaves the delay slot after
-// queue's last store (0x002D2850) empty, as our compiler does only then.
+// Unknown08, 0C, 20 and 24 aren't in it. Two threads are NOT shown for them: all their direct uses are on the game's
+// thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the sound thread only moves them when
+// SNDSTRMI_removerequest copies whole requests. 08, 0C and 24 are volatile for one reason only, the match of
+// SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves empty (0x002D2858).
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
-    // game: SNDSTRMI_queue writes, SNDSTRM_requeststatus reads; sound thread: SNDSTRMI_parsedata reads and writes
     /* 0x08 */ volatile int Unknown08;        // the first packet submitted, -1 before that
     /* 0x0C */ volatile int Unknown0C;        // the last one
     /* 0x10 */ volatile unsigned int avgdatarate; // bytes a second
     /* 0x14 */ volatile unsigned int currentframe;
     /* 0x18 */ volatile unsigned int totalframes;
     /* 0x1C */ volatile unsigned int outstandingframes;
-    // game: SNDSTRMI_queue writes; sound thread: SNDSTRMI_parsedata counts it up
-    /* 0x20 */ volatile int Unknown20;  // the data chunks parsed
-    // game: SNDSTRMI_queue writes; sound thread: func_002D1E30 writes
+    /* 0x20 */ int Unknown20;           // the data chunks parsed
     /* 0x24 */ volatile int Unknown24;  // the value of the request's SCCl chunk
     /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
     /* 0x2A */ unsigned char continuation;
@@ -396,9 +395,9 @@ typedef struct SNDMIDISTATE {
     /* 0x7C0 */ int lasthandle;
 } SNDMIDISTATE;
 
-extern SNDSTREAMCHANNEL* D_00350768[]; // the streams
-extern SNDMIDISTATE D_003507F0;
-extern int D_003507E8; // the last partial a note was given
+extern SNDSTREAMCHANNEL* sndss[]; // the streams
+extern SNDMIDISTATE sndms;
+extern int lastpartial; // the last partial a note was given
 
 int SNDI_midigetseqindex(int handle);
 int SNDI_midiupdatefade(int seqindex); // whether the fade stopped the sequence
@@ -410,23 +409,24 @@ void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int ls
 void SNDI_midiprocesstick(int seqindex);
 void SNDI_midiserver(void);
 
-extern SNDGLOBALSTATE D_00350FB8;
+extern SNDGLOBALSTATE sndgs;
 
 // Descriptive name: the library's globals. SNDSYS_setopts (87.7%) and SNDPLATFORM_outputset (96.8%) don't match without an
 // inline function like this one: retail works the address out again for each statement.
 static inline SNDGLOBALSTATE* getSndGlobals()
 {
-    return &D_00350FB8;
+    return &sndgs;
 }
 
-extern SNDPACKETCHAN* D_00358C38[]; // the packet players' channels
-extern int D_00351270;              // the count in the high bytes of the last handle given out
-extern short D_00351278[];          // the channels SNDVOICEI_alloc has picked so far
-extern unsigned char D_00351288[];  // the fractional semitone steps iSNDdetunetolinear scales by
-extern unsigned char D_00351390;    // the last patch key SNDBANKI_findfreekey gave out
-extern signed char D_00351388[];    // the envelope of a patch that has none
-extern signed char D_00351398[256][6]; // each speaker's volume by azimuth
-extern unsigned int D_00351A98[6];  // the random number generator's state
+extern SNDPACKETCHAN* sndpps[]; // the packet players' channels
+extern int lasthandle;              // the count in the high bytes of the last handle given out
+extern short sndvoicereserved[];          // the channels SNDVOICEI_alloc has picked so far
+extern unsigned char sndcents[];  // the fractional semitone steps iSNDdetunetolinear scales by
+extern unsigned char freekey;    // the last patch key SNDBANKI_findfreekey gave out
+extern signed char snddefaultenvelope[];    // the envelope of a patch that has none
+// Descriptive name: Each speaker's volume, by azimuth.
+extern signed char sndspeakervolumes[256][6]; // each speaker's volume by azimuth
+extern unsigned int SNDIrandseed[6];  // the random number generator's state
 
 int SNDVOICEI_isreserved(int voice, int count);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);

@@ -7,51 +7,11 @@
 #include "math/eamath.h"
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
+#include "visualfx/snowfall.h"
 
 extern t3Vector D_003D0DA0;
 extern t3Vector D_003D0DB0;
 extern t3Vector D_003D0DC0;
-
-// A box of snow, sent to VU1 as it is (SSX 3 has another layout under this name). Size 0x90.
-struct tSnowBoxData {
-    /* 0x00 */ int Count;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ char Unknown0C[4];
-    /* 0x10 */ t4Vector Seed;
-    /* 0x20 */ t4Vector Origin;
-    /* 0x30 */ t4Vector AxisX;
-    /* 0x40 */ t4Vector AxisY;
-    /* 0x50 */ t4Vector AxisZ;
-    /* 0x60 */ t4Vector Color;
-    /* 0x70 */ t4Vector Unknown70;
-    /* 0x80 */ t4Vector Unknown80;
-};
-
-class cSnowFallMan : public cBxObjNode {
-public:
-    cSnowFallMan(int bucket);
-    virtual void update();
-    virtual void func_0017DF00();
-    void func_001C8EC8();
-    void func_001C90C8(float alpha);
-    void func_001C90D0(float density);
-    void func_001C9130(float size);
-    void func_001C91C0(float first, float second);
-    void func_001C9208(const t4Vector& velocity);
-    void func_001C9218();
-    void func_001C9310(const t4Vector& corner, tSnowBoxData* cell);
-    void func_001C9388(const t4Vector& centre, int x, int y, int z, int depth, int inside);
-
-    /* 0x010 */ tSnowBoxData Cells[2][2][2];
-    /* 0x490 */ t4Vector Offset;
-    /* 0x4A0 */ t4Vector Velocity;
-    /* 0x4B0 */ float Alpha;
-    /* 0x4B4 */ float Density;
-    /* 0x4B8 */ float CellSize;
-    /* 0x4BC */ float Unknown4BC;
-    /* 0x4C0 */ float Unknown4C0;
-};
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __12cSnowFallMani);
@@ -65,13 +25,13 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
     CellSize = 350.0f;
     Unknown4BC = 2.0f;
     Unknown4C0 = 3.0f;
-    func_001C8EC8();
+    initCells();
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C8EC8__12cSnowFallMan);
+INCLUDE_ASM("visualfx/snowfall", initCells__12cSnowFallMan);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C8EC8()
+void cSnowFallMan::initCells()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
     tSnowBoxData* cell = &Cells[0][0][0];
@@ -93,17 +53,17 @@ void cSnowFallMan::func_001C8EC8()
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C90C8__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setAlpha__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C90C8(float alpha)
+void cSnowFallMan::setAlpha(float alpha)
 {
     Alpha = alpha;
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C90D0__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setDensity__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C90D0(float density)
+void cSnowFallMan::setDensity(float density)
 {
     Density = density;
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
@@ -114,9 +74,9 @@ void cSnowFallMan::func_001C90D0(float density)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C9130__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setCellSize__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C9130(float size)
+void cSnowFallMan::setCellSize(float size)
 {
     CellSize = size;
     tSnowBoxData* cell = &Cells[0][0][0];
@@ -129,9 +89,9 @@ void cSnowFallMan::func_001C9130(float size)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C91C0__12cSnowFallManff);
+INCLUDE_ASM("visualfx/snowfall", setRange__12cSnowFallManff);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C91C0(float first, float second)
+void cSnowFallMan::setRange(float first, float second)
 {
     Unknown4BC = first;
     Unknown4C0 = second;
@@ -143,9 +103,9 @@ void cSnowFallMan::func_001C91C0(float first, float second)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C9208__12cSnowFallManRC8t4Vector);
+INCLUDE_ASM("visualfx/snowfall", setVelocity__12cSnowFallManRC8t4Vector);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C9208(const t4Vector& velocity)
+void cSnowFallMan::setVelocity(const t4Vector& velocity)
 {
     Velocity = velocity;
 }
@@ -182,7 +142,7 @@ void cSnowFallMan::func_001C9310(const t4Vector& corner, tSnowBoxData* cell)
     if (cell->Count) {
         t4Vector origin = corner - t4Vector(CellSize, CellSize, CellSize, 0.0f);
         cell->Origin = origin;
-        D_00337C58->Unknown724->RenderSnowBoxFlakes(*cell);
+        cAppMan::TheAppMan->Unknown724->RenderSnowBoxFlakes(*cell);
     }
 }
 #endif
@@ -204,7 +164,7 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
         float half = CellSize * 0.5f;
         t4Vector corner = centre - t4Vector(half, half, half, 0.0f);
         tSnowBoxData* cell = &Cells[wrapIndex(x, 2)][wrapIndex(y, 2)][wrapIndex(z, 2)];
-        cGame* game = D_00337C58->Unknown730;
+        cGame* game = cAppMan::TheAppMan->Unknown730;
         tGameView* view = &game->Views[game->CurrentView];
         float distance = ~(corner - view->View.Position);
         float limit = CellSize * 7.0f;
@@ -231,7 +191,7 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
             if (!seen) {
                 t4Vector min = part - extent;
                 t4Vector max = part + extent;
-                int clip = D_00337C58->Unknown724->func_001E1B10(min, max);
+                int clip = cAppMan::TheAppMan->Unknown724->ClipBoxToView(min, max);
                 seen = 1;
                 if (clip == 1) {
                     continue;
@@ -247,20 +207,20 @@ void cSnowFallMan::func_001C9388(const t4Vector& centre, int x, int y, int z, in
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_0017DF00__12cSnowFallMan);
+INCLUDE_ASM("visualfx/snowfall", render__12cSnowFallMan);
 #ifdef SKIP_ASM
 // Draws the snow around the current view.
-void cSnowFallMan::func_0017DF00()
+void cSnowFallMan::render()
 {
-    if (!D_00337C58->Unknown730->Unknown74) {
+    if (!cAppMan::TheAppMan->Unknown730->Unknown74) {
         return;
     }
-    tGameView* view = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView];
+    tGameView* view = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
     float density = view->Unknown14->Unknown18;
     if (density != Density) {
-        func_001C90D0(density);
+        setDensity(density);
     }
-    cAIUnknownView* eye = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView].View;
+    cAIUnknownView* eye = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView].View;
     t4Vector position = eye->Position - Offset;
     // The cell the view is in, rounded to the nearest. Not fFloor: retail keeps one register for each of the two floats.
     float cell = position.Vector.X / CellSize + 0.5f;
@@ -281,16 +241,16 @@ void cSnowFallMan::func_0017DF00()
         whole -= 1.0f;
     }
     int z = static_cast<int>(whole);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(0, 0, 0.08f);
-    graphics->func_001E9418(5);
-    graphics->SetTexture(D_00337C58->Unknown30->Textures[19], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(0, 0, 0.08f);
+    graphics->SetBlendMode(5);
+    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[19], 0);
     t4Vector centre = Offset + CellSize * t4Vector(x, y, z, 0.0f);
     func_001C9388(centre, x, y, z, 0, 0);
-    graphics->func_001E9418(3);
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
+    graphics->SetBlendMode(3);
+    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetDepthMask(0);
 }
 #endif
 

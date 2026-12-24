@@ -19,31 +19,30 @@ struct tRivalChoice {
 extern tRivalChoice D_00335658[12];
 
 extern const int D_0037EE40[4]; // the points for each medal, and none
-extern int D_003352C0[12];
+extern int kFrontEndRiderOrder[12];
 extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 extern int D_0032E5E8;
 
-int func_0016BAA8(int score, int course);
-int func_0016BB58(int place);
+int getRaceMedal(int place);
 
 // Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are
 // constants.
 #define ADD_PRIZE(slot, kind, index)                  \
-    D_00335400[D_003353F8].Unknown00 = (slot);        \
-    D_00335400[D_003353F8].Unknown04 = (kind);        \
-    D_00335400[D_003353F8].Unknown08 = (index);       \
-    D_003353F8++
+    gPrizes[gNumPrizes].Unknown00 = (slot);        \
+    gPrizes[gNumPrizes].Unknown04 = (kind);        \
+    gPrizes[gNumPrizes].Unknown08 = (index);       \
+    gNumPrizes++
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016BCB0__14tAIUnknown320C);
 #ifdef SKIP_ASM
-// Descriptive name: gives the prizes and notes whether there were any. An inline: retail's two calls of func_0016C420 end
+// Descriptive name: gives the prizes and notes whether there were any. An inline: retail's two calls of addPrizes end
 // in one shared tail, which our compiler only makes if both have the test after them.
 inline void tAIUnknown320C::givePrizes(int before, int after, int medal)
 {
-    func_0016C420(before, after, medal);
-    if (D_003353F8) {
+    addPrizes(before, after, medal);
+    if (gNumPrizes) {
         D_0032E5E8 = 1;
     }
 }
@@ -52,7 +51,7 @@ void tAIUnknown320C::func_0016BCB0()
 {
     D_003353F4 = false;
     D_003353F0 = false;
-    D_003353F8 = 0;
+    gNumPrizes = 0;
     if ((Roster->Unknown320 != 4 && Roster->Unknown320 != 5) || (Roster->Unknown320 == 4 && Unknown14 != RIVAL_RACE_LAST)) {
         givePrizes(0, 0, 3);
     } else {
@@ -60,12 +59,12 @@ void tAIUnknown320C::func_0016BCB0()
         int medal = 3;
         if (Roster->Unknown320 == 5) {
             old = Slot->Unknown18->Unknown24[Roster->Unknown31C].A;
-            medal = func_0016BAA8(Results->Unknown30[0].Unknown7C, Roster->Unknown31C);
+            medal = getShowoffMedal(Results->Unknown30[0].Unknown7C, Roster->Unknown31C);
         } else {
             old = Slot->Unknown18->Unknown24[Roster->Unknown31C].B;
             for (int i = 0; i < Roster->Count; i++) {
                 if (Roster->Entries[Results->Unknown00[i]].Unknown65 >= 0) {
-                    medal = func_0016BB58(i);
+                    medal = getRaceMedal(i);
                     break;
                 }
             }
@@ -86,14 +85,14 @@ void tAIUnknown320C::func_0016BCB0()
             func_0016D1F8(gain);
             int most = 0;
             for (int i = 0; i < 4; i++) {
-                most += D_00331EA8[Slot->Unknown14->Unknown00].StatScale[i] - Slot->Unknown18->ScaledStats[i];
+                most += gRiderRecords[Slot->Unknown14->Unknown00].StatScale[i] - Slot->Unknown18->ScaledStats[i];
             }
             if (most < Slot->Unknown18->ScaledPoints) {
                 Slot->Unknown18->ScaledPoints = most;
             } else {
                 bool all = true;
                 for (int i = 0; i < 8; i++) {
-                    if (Slot->Unknown18->Unknown24[D_003352F0[i].Course].B != 0) {
+                    if (Slot->Unknown18->Unknown24[kCourseOrder[i].Course].B != 0) {
                         all = false;
                         break;
                     }
@@ -116,9 +115,9 @@ void tAIUnknown320C::func_0016BCB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C008__14tAIUnknown320CiP15tAIUnknownEntryP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRelations__14tAIUnknown320CiP15tAIUnknownEntryP19tAIUnknownTableSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016C008(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+void tAIUnknown320C::setupRelations(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
@@ -131,27 +130,27 @@ void tAIUnknown320C::func_0016C008(int count, tAIUnknownEntry* entries, tAIUnkno
                     entry->Unknown20[j].Unknown0 = Values[rider];
                 } else {
                     entry->Unknown20[j].Unknown0 =
-                        slots[D_0032B390.func_00166550(id)].Unknown18->Values[rider].Unknown04;
+                        slots[D_0032B390.findSlot(id)].Unknown18->Values[rider].Unknown04;
                 }
             } else {
-                entry->Unknown20[j].Unknown0 = D_003352B4->func_00167DA0(rider, other);
+                entry->Unknown20[j].Unknown0 = gpAggressionManager->func_00167DA0(rider, other);
             }
-            entries[i].Unknown20[j].Unknown1 = D_003352B4->func_00167DE0(rider, other);
-            entries[i].Unknown20[j].Unknown2 = D_003352B4->func_00167DC0(rider, other);
-            entries[i].Unknown20[j].Unknown3 = D_003352B4->func_00167E00(rider, other);
+            entries[i].Unknown20[j].Unknown1 = gpAggressionManager->func_00167DE0(rider, other);
+            entries[i].Unknown20[j].Unknown2 = gpAggressionManager->func_00167DC0(rider, other);
+            entries[i].Unknown20[j].Unknown3 = gpAggressionManager->getRelation(rider, other);
         }
     }
     if (Unknown14 == RIVAL_RACE_FIRST) {
-        D_003352B4->func_00168180(count, entries);
+        gpAggressionManager->func_00168180(count, entries);
     } else {
-        D_003352B4->func_00168028(count, entries);
+        gpAggressionManager->func_00168028(count, entries);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C228__FP14tAIUnknown320CiP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", keepRelations__FP14tAIUnknown320CiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
+void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
 {
     int found = -1;
     int i;
@@ -161,20 +160,20 @@ void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
             found = i;
         }
     }
-    D_0032B390.func_00166550(entries[found].Unknown65);
+    D_0032B390.findSlot(entries[found].Unknown65);
     for (i = 0; i < count; i++) {
         if (i != found) {
-            out->Values[entries[i].Unknown38] = D_00337C58->Unknown730->Unknown1C->Boarders[i]->Slots[found].Unknown10;
+            out->Values[entries[i].Unknown38] = cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Slots[found].Unknown10;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C328__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", saveRelations__14tAIUnknown320C);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016C328()
+void tAIUnknown320C::saveRelations()
 {
-    int index = D_0032B390.func_00166550(Slot->Id);
+    int index = D_0032B390.findSlot(Slot->Id);
     for (int i = 0; i < 12; i++) {
         if (Values[i] >= 0) {
             D_0032B390.Slots[index].Unknown18->Values[i].Unknown04 = Values[i];
@@ -183,14 +182,14 @@ void tAIUnknown320C::func_0016C328()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C3B0__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", nextRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
-int tAIUnknown320C::func_0016C3B0()
+int tAIUnknown320C::nextRace()
 {
     if (Roster->Unknown320 == 4) {
-        if (func_0016D0B0()) {
+        if (checkQualified()) {
             Unknown14 = static_cast<tRivalRace>(Unknown14 + 1);
-            func_0016D300();
+            setupRace();
             return 4;
         }
     } else {
@@ -201,96 +200,96 @@ int tAIUnknown320C::func_0016C3B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C420__14tAIUnknown320Ciii);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", addPrizes__14tAIUnknown320Ciii);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016C420(int before, int after, int medal)
+void tAIUnknown320C::addPrizes(int before, int after, int medal)
 {
     if (medal != 3) {
         ADD_PRIZE(Slot->Id, PRIZE_KIND_7, medal);
     }
     for (int i = 0; i < 4; i++) {
-        if (D_0032B390.func_00161900(i)) {
+        if (D_0032B390.isSlotUsed(i)) {
             int complete = 0;
-            tAIUnknownSlotExtra* extra = D_0032B390.func_00163FE8(D_0032B390.func_00166580(i));
+            tAIUnknownSlotExtra* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
             tAIUnknownSlotInfo* progress = reinterpret_cast<tAIUnknownSlotInfo*>(&extra->Unknown14);
-            if (progress->func_00164020(0)) {
+            if (progress->isPageComplete(0)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x2)) {
                     ADD_PRIZE(i, PRIZE_KIND_5, 1);
                 }
             }
-            if (progress->func_00164020(1)) {
+            if (progress->isPageComplete(1)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x4)) {
                     ADD_PRIZE(i, PRIZE_KIND_5, 2);
                 }
             }
-            if (progress->func_00164020(2)) {
+            if (progress->isPageComplete(2)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x8)) {
                     ADD_PRIZE(i, PRIZE_KIND_5, 3);
                 }
             }
-            if (progress->func_00164020(3)) {
+            if (progress->isPageComplete(3)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x10)) {
                     ADD_PRIZE(i, PRIZE_KIND_5, 4);
                 }
             }
-            if (progress->func_00164020(4)) {
+            if (progress->isPageComplete(4)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x20)) {
                     ADD_PRIZE(i, PRIZE_KIND_5, 5);
                 }
             }
-            if (progress->func_00164020(5)) {
+            if (progress->isPageComplete(5)) {
                 complete++;
                 if (complete == 6 && !extra->Unknown20) {
-                    ADD_PRIZE(i, PRIZE_KIND_8, D_0032B390.func_00164330(D_0032B390.func_00166580(i)));
+                    ADD_PRIZE(i, PRIZE_KIND_8, D_0032B390.getRiderId(D_0032B390.getSlotId(i)));
                 }
             }
-            int count = D_0032B390.func_00163F88(D_0032B390.func_00166580(i));
+            int count = D_0032B390.countNew(D_0032B390.getSlotId(i));
             if (count > 0) {
                 ADD_PRIZE(i, PRIZE_KIND_9, count);
             }
         }
     }
     for (int i = 0; i < 4; i++) {
-        if (D_0032B390.func_00161900(i)) {
+        if (D_0032B390.isSlotUsed(i)) {
             int complete = 0;
-            tAIUnknownSlotExtra* extra = D_0032B390.func_00163FE8(D_0032B390.func_00166580(i));
+            tAIUnknownSlotExtra* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
             tAIUnknownSlotInfo* progress = reinterpret_cast<tAIUnknownSlotInfo*>(&extra->Unknown14);
-            if (progress->func_00164020(0)) {
+            if (progress->isPageComplete(0)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x2)) {
                     extra->Unknown5C |= 0x2;
                 }
             }
-            if (progress->func_00164020(1)) {
+            if (progress->isPageComplete(1)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x4)) {
                     extra->Unknown5C |= 0x4;
                 }
             }
-            if (progress->func_00164020(2)) {
+            if (progress->isPageComplete(2)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x8)) {
                     extra->Unknown5C |= 0x8;
                 }
             }
-            if (progress->func_00164020(3)) {
+            if (progress->isPageComplete(3)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x10)) {
                     extra->Unknown5C |= 0x10;
                 }
             }
-            if (progress->func_00164020(4)) {
+            if (progress->isPageComplete(4)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x20)) {
                     extra->Unknown5C |= 0x20;
                 }
             }
-            if (progress->func_00164020(5)) {
+            if (progress->isPageComplete(5)) {
                 complete++;
                 if (complete == 6) {
                     extra->Unknown20 = 1;
@@ -308,9 +307,9 @@ void tAIUnknown320C::func_0016C420(int before, int after, int medal)
     int course = Roster->Unknown31C;
     if (Roster->Unknown320 == 4) {
         int index;
-        func_0016BA18(course, &index);
+        findRaceOrder(course, &index);
         if (index < 7) {
-            course = D_003352F0[index + 1].Course;
+            course = kCourseOrder[index + 1].Course;
             if (!((Options->Unknown0000 >> course) & 1)) {
                 Options->Unknown0000 |= 1 << course;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_2, course);
@@ -322,7 +321,7 @@ void tAIUnknown320C::func_0016C420(int before, int after, int medal)
         }
     } else {
         int index;
-        func_0016BA60(course, &index);
+        findShowoffOrder(course, &index);
         if (index < 7) {
             course = D_00335370[index + 1].Course;
             if (!((Options->Unknown0000 >> course) & 1)) {
@@ -335,7 +334,7 @@ void tAIUnknown320C::func_0016C420(int before, int after, int medal)
             }
         }
     }
-    int last = D_003352F0[7].Course;
+    int last = kCourseOrder[7].Course;
     if (Slot->Unknown18->Unknown24[last].B < 3) {
         int opened = 7;
         if (!((Options->Unknown0000 >> opened) & 1)) {
@@ -354,7 +353,7 @@ void tAIUnknown320C::func_0016C420(int before, int after, int medal)
     }
     if (medal == 0) {
         for (int i = 0; i < 12; i++) {
-            int index = D_003352C0[i];
+            int index = kFrontEndRiderOrder[i];
             if (!((Options->Unknown0004 >> index) & 1)) {
                 Options->Unknown0004 |= 1 << index;
                 ADD_PRIZE(Slot->Id, PRIZE_KIND_3, index);
@@ -411,15 +410,15 @@ void tAIUnknown320C::func_0016C420(int before, int after, int medal)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016CFD8__14tAIUnknown320Cii);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", setupEntry__14tAIUnknown320Cii);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016CFD8(int index, int rider)
+void tAIUnknown320C::setupEntry(int index, int rider)
 {
     if (Slot->Unknown14->Unknown00 != rider) {
-        func_0016AE68(&D_00331EA8[rider], &Slot->Unknown18->Values[rider], &Roster->Entries[index]);
+        setupComputer(&gRiderRecords[rider], &Slot->Unknown18->Values[rider], &Roster->Entries[index]);
     } else {
         Slot->Unknown04 = Options->Unknown1684[Slot->Id];
-        func_0016A9D8(Slot, &Roster->Entries[index]);
+        setupPlayer(Slot, &Roster->Entries[index]);
         Roster->Entries[index].Unknown70 = Unknown18;
     }
 }
@@ -429,9 +428,9 @@ void tAIUnknown320C::func_0016D0A8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D0B0__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", checkQualified__14tAIUnknown320C);
 #ifdef SKIP_ASM
-bool tAIUnknown320C::func_0016D0B0()
+bool tAIUnknown320C::checkQualified()
 {
     bool result = Unknown14 != RIVAL_RACE_LAST;
     for (int i = 0; i < Roster->Count; i++) {
@@ -452,7 +451,7 @@ bool tAIUnknown320C::func_0016D0B0()
         }
     }
     if (Unknown14 == RIVAL_RACE_LAST && !D_00335658[Slot->Unknown14->Unknown00].UnknownC) {
-        func_0016C328();
+        saveRelations();
     }
     return result;
 }
@@ -469,37 +468,37 @@ void tAIUnknown320C::func_0016D1F8(int amount)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D230__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", setupShowoff__14tAIUnknown320C);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016D230()
+void tAIUnknown320C::setupShowoff()
 {
     Roster->Count = 1;
     Slot->Unknown04 = Options->Unknown1684[Slot->Id];
-    func_0016A9D8(Slot, &Roster->Entries[0]);
+    setupPlayer(Slot, &Roster->Entries[0]);
     Unknown14 = RIVAL_RACE_LAST;
     int index;
-    func_0016BA60(Roster->Unknown31C, &index);
+    findShowoffOrder(Roster->Unknown31C, &index);
     Roster->Unknown330 = Unknown14 + (index << 16);
-    D_0032ECF0.func_001686A8();
+    D_0032ECF0.reset();
     D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, 3);
     D_0032ECF0.func_00168B88(Roster);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D300__14tAIUnknown320C);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRace__14tAIUnknown320C);
 #ifdef SKIP_ASM
-void tAIUnknown320C::func_0016D300()
+void tAIUnknown320C::setupRace()
 {
     int index;
-    func_0016BA18(Roster->Unknown31C, &index);
+    findRaceOrder(Roster->Unknown31C, &index);
     Roster->Count = 6;
     Roster->Unknown330 = Unknown14 + (index << 16);
     if (Unknown14 == RIVAL_RACE_FIRST) {
         tRaceRivals others[3];
         for (int i = 0; i < 3; i++) {
-            D_0032ECF0.func_001686A8();
+            D_0032ECF0.reset();
             D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, i);
-            others[i] = *D_0032ECF0.func_00168B80();
+            others[i] = *D_0032ECF0.getRivals();
         }
         for (int i = 0; i < 12; i++) {
             D_00335658[i].UnknownC = RIVAL_NO;
@@ -507,11 +506,11 @@ void tAIUnknown320C::func_0016D300()
                 D_00335658[i].Unknown0[j] = RIVAL_FREE;
             }
             for (int j = 0; j < 3; j++) {
-                if (D_00331EA8[i].Unknown00 == Slot->Unknown14->Unknown00) {
+                if (gRiderRecords[i].Unknown00 == Slot->Unknown14->Unknown00) {
                     D_00335658[i].Unknown0[j] = RIVAL_NO;
                 } else {
                     for (int k = 0; k < 5; k++) {
-                        if (D_00331EA8[i].Unknown00 == others[j].Riders[k]) {
+                        if (gRiderRecords[i].Unknown00 == others[j].Riders[k]) {
                             D_00335658[i].Unknown0[j] = RIVAL_NO;
                             for (int l = 0; l < j; l++) {
                                 D_00335658[i].Unknown0[l] = RIVAL_TAKEN;
@@ -523,9 +522,9 @@ void tAIUnknown320C::func_0016D300()
             }
         }
     }
-    D_0032ECF0.func_001686A8();
+    D_0032ECF0.reset();
     D_0032ECF0.func_00168720(Slot->Unknown14->Unknown00, Roster->Unknown31C, Roster->Unknown320, Unknown14);
-    tRaceRivals* rivals = D_0032ECF0.func_00168B80();
+    tRaceRivals* rivals = D_0032ECF0.getRivals();
     tRiderId riders[6];
     for (int i = 0; i < 6; i++) {
         riders[i] = RIDER_COUNT;
@@ -596,9 +595,9 @@ void tAIUnknown320C::func_0016D300()
         }
     }
     for (int i = 0; i < 6; i++) {
-        func_0016CFD8(i, riders[i]);
+        setupEntry(i, riders[i]);
     }
-    func_0016C008(Roster->Count, Roster->Entries, Slot);
+    setupRelations(Roster->Count, Roster->Entries, Slot);
     D_0032ECF0.func_00168B88(Roster);
 }
 #endif
@@ -617,6 +616,6 @@ INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
 
 bool D_003353F0 = false;
 bool D_003353F4 = false;
-int D_003353F8 = 0;
-tAIUnknown335400 D_00335400[50] = { { 0 } };
+int gNumPrizes = 0;
+tAIUnknown335400 gPrizes[50] = { { 0 } };
 tRivalChoice D_00335658[12] = { { { RIVAL_NO } } };

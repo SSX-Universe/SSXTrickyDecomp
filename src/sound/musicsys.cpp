@@ -16,13 +16,17 @@
 #include "sound/soundsys.h"
 #include "math/vector.h"
 
-void* func_00223098(const char* file); // reads a file into a new block
-int func_00223128(); // the library timer callback
+// Descriptive name: Allocates a buffer the size of the file, reads the bank file into it and returns it.
+void* LoadPathBank(const char* file); // reads a file into a new block
+// Descriptive name: Calls the PATH library's timer hook.
+int SND_update(); // the library timer callback
 extern int (*D_0034313C)();
-extern void (*D_00343140)(); // the callback the library calls at 100 Hz
-extern void (*D_00343144)(); // called at shutdown
-extern float D_00343058; // the music volume scale
-extern cMusicSys* D_00343150;
+// Descriptive name: The callback the sound library calls at 100 Hz for the music.
+extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
+// Descriptive name: Called once when the music system shuts down.
+extern void (*gMusicShutdownCallback)(); // called at shutdown
+extern float gMusicScaling; // the music volume scale
+extern cMusicSys* gMusicSys;
 
 
 INCLUDE_ASM("sound/musicsys", func_00222F88__FPce);
@@ -33,13 +37,13 @@ void func_00222F88(char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00222FB0__Fv);
+INCLUDE_ASM("sound/musicsys", FindFreePathSlot__Fv);
 #ifdef SKIP_ASM
-int func_00222FB0()
+int FindFreePathSlot()
 {
     unsigned int slot;
     for (slot = 0; slot < 24; slot++) {
-        if (D_00343158[slot].Handle < 0) {
+        if (gPathSlots[slot].Handle < 0) {
             break;
         }
     }
@@ -54,8 +58,8 @@ INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
 int func_00222FE8(int index, const char* file)
 {
     int handle = -1;
-    void* buffer = func_00223098(file);
-    D_00343158[index].Buffer = buffer;
+    void* buffer = LoadPathBank(file);
+    gPathSlots[index].Buffer = buffer;
     if (!buffer) {
         return -0x27;
     }
@@ -64,16 +68,16 @@ int func_00222FE8(int index, const char* file)
         void* block = func_002CCF98("PATHXbkh", size, 0);
         if (block) {
             SNDbankheadercopy(block, handle);
-            D_00343158[index].Buffer = block;
+            gPathSlots[index].Buffer = block;
         }
     }
     return handle;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223098__FPCc);
+INCLUDE_ASM("sound/musicsys", LoadPathBank__FPCc);
 #ifdef SKIP_ASM
-void* func_00223098(const char* file)
+void* LoadPathBank(const char* file)
 {
     int size = FILE_size(file);
     void* buffer = func_002CCF98("PATHXbnk", size, 0);
@@ -85,9 +89,9 @@ void* func_00223098(const char* file)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223128__Fv);
+INCLUDE_ASM("sound/musicsys", SND_update__Fv);
 #ifdef SKIP_ASM
-int func_00223128()
+int SND_update()
 {
     if (D_0034313C) {
         D_0034313C();
@@ -96,11 +100,11 @@ int func_00223128()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223158);
+INCLUDE_ASM("sound/musicsys", PATH_milliseconds);
 #ifdef SKIP_ASM
-int func_00223158()
+int PATH_milliseconds()
 {
-    return static_cast<int>(static_cast<float>(TIMER_gettick()) / static_cast<float>(D_003BBA9C) * 1000.0f);
+    return static_cast<int>(static_cast<float>(TIMER_gettick()) / static_cast<float>(TIMERhz) * 1000.0f);
 }
 #endif
 
@@ -121,14 +125,14 @@ INCLUDE_ASM("sound/musicsys", func_002231D8);
 // Opens a player slot on a stream, or (with no priority) on a bank file; returns the slot, or an error.
 int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
 {
-    int index = func_00222FB0();
+    int index = FindFreePathSlot();
     if (index < 0) {
         return -0xD;
     }
     if (opts) {
-        D_00343158[index].Opts = *opts;
+        gPathSlots[index].Opts = *opts;
     } else {
-        SNDplaysetdef(&D_00343158[index].Opts);
+        SNDplaysetdef(&gPathSlots[index].Opts);
     }
     char path[0x100];
     libc__strcpy_newlib_(path, name);
@@ -139,44 +143,46 @@ int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priorit
         }
         base--;
     }
-    sprintf(D_00343158[index].Name, "%-8s", base + 1);
+    sprintf(gPathSlots[index].Name, "%-8s", base + 1);
     if (priority > 0) {
-        D_00343158[index].Handle = SNDSTRM_create(&D_00343158[index].Opts, requests, priority, buffer, size);
+        gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, priority, buffer, size);
     } else {
-        D_00343158[index].IsBank = 1;
-        D_00343158[index].Handle = func_00222FE8(index, name);
+        gPathSlots[index].IsBank = 1;
+        gPathSlots[index].Handle = func_00222FE8(index, name);
     }
-    return D_00343158[index].Handle > -1 ? index : D_00343158[index].Handle;
+    return gPathSlots[index].Handle > -1 ? index : gPathSlots[index].Handle;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002233F0__Fi);
+INCLUDE_ASM("sound/musicsys", PATHI_getplayerbank__Fi);
 #ifdef SKIP_ASM
-int func_002233F0(int index)
+// Descriptive name: Returns the slot's handle if it plays a bank, else -1.
+int PATHI_getplayerbank(int index)
 {
-    if (D_00343158[index].IsBank) {
-        return D_00343158[index].Handle;
-    }
-    return -1;
-}
-#endif
-
-INCLUDE_ASM("sound/musicsys", func_00223420__Fi);
-#ifdef SKIP_ASM
-int func_00223420(int index)
-{
-    if (!D_00343158[index].IsBank) {
-        return D_00343158[index].Handle;
+    if (gPathSlots[index].IsBank) {
+        return gPathSlots[index].Handle;
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223450);
+INCLUDE_ASM("sound/musicsys", PATHI_getplayerstream__Fi);
 #ifdef SKIP_ASM
-void func_00223450(int index)
+// Descriptive name: Returns the slot's handle if it plays a stream, else -1.
+int PATHI_getplayerstream(int index)
 {
-    tPathSlot* slot = &D_00343158[index];
+    if (!gPathSlots[index].IsBank) {
+        return gPathSlots[index].Handle;
+    }
+    return -1;
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", pathxSND_close);
+#ifdef SKIP_ASM
+void pathxSND_close(int index)
+{
+    tPathSlot* slot = &gPathSlots[index];
     if (slot->IsBank) {
         SNDbankremove(slot->Handle);
         if (slot->Buffer) {
@@ -200,7 +206,7 @@ INCLUDE_ASM("sound/musicsys", func_002234E0);
 #ifdef SKIP_ASM
 int func_002234E0(int index)
 {
-    tPathSlot* slot = &D_00343158[index];
+    tPathSlot* slot = &gPathSlots[index];
     if (slot->IsBank) {
         return 1;
     }
@@ -228,15 +234,15 @@ int func_002234E0(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002235A0);
+INCLUDE_ASM("sound/musicsys", GetPathTimeRemaining);
 #ifdef SKIP_ASM
-int func_002235A0(int index)
+int GetPathTimeRemaining(int index)
 {
-    tPathSlot* slot = &D_00343158[index];
+    tPathSlot* slot = &gPathSlots[index];
     int result;
     if (slot->IsBank) {
         SNDSYS_entercritical();
-        result = SNDtimeremaining(D_00343158[index].Stream) * 10;
+        result = SNDtimeremaining(gPathSlots[index].Stream) * 10;
         SNDSYS_leavecritical();
     } else {
         SNDSTREAMSTATUS status;
@@ -249,53 +255,53 @@ int func_002235A0(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223648);
+INCLUDE_ASM("sound/musicsys", pathxSND_create);
 #ifdef SKIP_ASM
-extern const char* D_003BB9B4; // the PATH library's source file name and line (its assert information)
-extern int D_003BB9B8;
+extern const char* REALabortfilename; // the PATH library's source file name and line (its assert information)
+extern int REALabortlinenum;
 typedef void (*tPathHook)();
-extern tPathHook D_003BBAAC;
+extern tPathHook REALabortmessage;
 extern tPathHook D_00343130;
 extern tPathHook D_00343134;
 
 // Starts the PATH player: clears the 24 slots, installs the library's callbacks and hooks.
-void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)())
+void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown)())
 {
     for (unsigned int i = 0; i < 24; i++) {
-        D_00343158[i].Handle = -1;
-        D_00343158[i].Stream = -1;
-        D_00343158[i].Request = -1;
-        D_00343158[i].Unknown0C = -1;
-        D_00343158[i].Pending = -1;
-        D_00343158[i].IsBank = 0;
-        D_00343158[i].Name[0] = 0;
-        D_00343158[i].Buffer = 0;
+        gPathSlots[i].Handle = -1;
+        gPathSlots[i].Stream = -1;
+        gPathSlots[i].Request = -1;
+        gPathSlots[i].Unknown0C = -1;
+        gPathSlots[i].Pending = -1;
+        gPathSlots[i].IsBank = 0;
+        gPathSlots[i].Name[0] = 0;
+        gPathSlots[i].Buffer = 0;
     }
     D_0034313C = timerCallback;
-    D_00343144 = shutdown;
-    D_00343140 = callback;
+    gMusicShutdownCallback = shutdown;
+    gMusic100HzCallback = callback;
     SNDSYS_add100hzclient(callback);
-    SYNCTASK_add(func_00223128, 5, 100);
-    D_003BB9B4 = "libs/pathxSND.c";
-    D_003BB9B8 = 381;
-    D_00343130 = D_003BBAAC;
+    SYNCTASK_add(SND_update, 5, 100);
+    REALabortfilename = "libs/pathxSND.c";
+    REALabortlinenum = 381;
+    D_00343130 = REALabortmessage;
     D_00343134 = (tPathHook)printf;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223710);
+INCLUDE_ASM("sound/musicsys", pathxSND_destroy);
 #ifdef SKIP_ASM
-void func_00223710()
+void pathxSND_destroy()
 {
     if (D_0034313C) {
-        SNDSYS_remove100hzclient(D_00343140);
-        SYNCTASK_del(func_00223128);
+        SNDSYS_remove100hzclient(gMusic100HzCallback);
+        SYNCTASK_del(SND_update);
         D_0034313C = 0;
-        if (D_00343144) {
-            D_00343144();
+        if (gMusicShutdownCallback) {
+            gMusicShutdownCallback();
         }
-        D_00343144 = 0;
-        D_00343140 = 0;
+        gMusicShutdownCallback = 0;
+        gMusic100HzCallback = 0;
     }
 }
 #endif
@@ -314,30 +320,30 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
     SNDSTREAMSTATUS status;
     SNDREQUESTSTATUS request;
     int result;
-    tPathSlot* slot = &D_00343158[index];
+    tPathSlot* slot = &gPathSlots[index];
     *currentTime = -1;
     *timeToEnd = -1;
     if (slot->Handle < 0) {
         return -8;
     }
     if (slot->IsBank) {
-        if (D_00343158[index].Unknown0C < 0) {
+        if (gPathSlots[index].Unknown0C < 0) {
             return -8;
         }
         unsigned short format[8]; // the sample rate first
         char info[0x70];
         tPatchInfo patch;
-        result = SNDBANK_patchinfo(slot->Handle, D_00343158[index].Unknown0C, format, info, &patch.Samples);
+        result = SNDBANK_patchinfo(slot->Handle, gPathSlots[index].Unknown0C, format, info, &patch.Samples);
         if (result >= 0) {
             SNDSYS_entercritical();
-            *timeToEnd = SNDtimeremaining(D_00343158[index].Stream);
+            *timeToEnd = SNDtimeremaining(gPathSlots[index].Stream);
             SNDSYS_leavecritical();
             if (*timeToEnd < 0) {
                 return *timeToEnd;
             }
             *timeToEnd *= 10;
             *currentTime = static_cast<int>(static_cast<float>(patch.Samples) / format[0] * 1000.0f) - *timeToEnd;
-            return D_00343158[index].Stream;
+            return gPathSlots[index].Stream;
         }
         return result;
     }
@@ -365,47 +371,47 @@ int pathxSND_play(int index, int priority, const char* name, unsigned int key, s
 {
     int result;
     if (volume >= 0) {
-        D_00343158[index].Opts.vol = volume;
+        gPathSlots[index].Opts.vol = volume;
         func_00223B70(index, volume);
     }
-    if (D_00343158[index].IsBank) {
-        D_00343158[index].Unknown0C = key + patch - 1;
+    if (gPathSlots[index].IsBank) {
+        gPathSlots[index].Unknown0C = key + patch - 1;
         SNDSYS_entercritical();
-        result = SNDBANK_play(D_00343158[index].Handle, D_00343158[index].Unknown0C, &D_00343158[index].Opts);
+        result = SNDBANK_play(gPathSlots[index].Handle, gPathSlots[index].Unknown0C, &gPathSlots[index].Opts);
         SNDSYS_leavecritical();
-        D_00343158[index].Stream = result;
+        gPathSlots[index].Stream = result;
     } else {
         if (purge) {
-            SNDSTRM_purge(D_00343158[index].Handle);
+            SNDSTRM_purge(gPathSlots[index].Handle);
         }
-        result = SNDSTRM_queuefile(D_00343158[index].Handle, priority, name, key * 4);
-        D_00343158[index].Request = result;
+        result = SNDSTRM_queuefile(gPathSlots[index].Handle, priority, name, key * 4);
+        gPathSlots[index].Request = result;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223A90);
+INCLUDE_ASM("sound/musicsys", pathxSND_releasehold);
 #ifdef SKIP_ASM
-void func_00223A90(int index, int hold)
+void pathxSND_releasehold(int index, int hold)
 {
-    if (!D_00343158[index].IsBank) {
-        SNDSTRM_modifyhold(D_00343158[index].Request, hold);
+    if (!gPathSlots[index].IsBank) {
+        SNDSTRM_modifyhold(gPathSlots[index].Request, hold);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223AC0);
+INCLUDE_ASM("sound/musicsys", pathxSND_fade);
 #ifdef SKIP_ASM
-int func_00223AC0(int index, int value, int time)
+int pathxSND_fade(int index, int value, int time)
 {
     SNDSYS_entercritical();
-    D_00343158[index].Pending = value;
+    gPathSlots[index].Pending = value;
     int result;
-    if (D_00343158[index].IsBank) {
-        result = SNDautovol(D_00343158[index].Stream, time / 10, value);
+    if (gPathSlots[index].IsBank) {
+        result = SNDautovol(gPathSlots[index].Stream, time / 10, value);
     } else {
-        result = SNDSTRM_autovol(D_00343158[index].Handle, time, value);
+        result = SNDSTRM_autovol(gPathSlots[index].Handle, time, value);
     }
     SNDSYS_leavecritical();
     return result;
@@ -420,37 +426,37 @@ int func_00223B70(int index, int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223B78);
+INCLUDE_ASM("sound/musicsys", pathxSND_pause);
 #ifdef SKIP_ASM
-int func_00223B78(int index, signed char pause)
+int pathxSND_pause(int index, signed char pause)
 {
     unsigned short pitch;
     if (pause) {
         pitch = 0;
-        D_00343158[index].SavedPitch = D_00343158[index].Opts.pitchmult;
+        gPathSlots[index].SavedPitch = gPathSlots[index].Opts.pitchmult;
     } else {
-        pitch = D_00343158[index].SavedPitch;
+        pitch = gPathSlots[index].SavedPitch;
     }
     SNDSYS_entercritical();
-    if (D_00343158[index].IsBank) {
-        SNDpitchmult(D_00343158[index].Stream, pitch);
+    if (gPathSlots[index].IsBank) {
+        SNDpitchmult(gPathSlots[index].Stream, pitch);
     } else {
-        SNDSTRM_pitchmult(D_00343158[index].Handle, pitch);
+        SNDSTRM_pitchmult(gPathSlots[index].Handle, pitch);
     }
     SNDSYS_leavecritical();
     return 0;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223C40);
+INCLUDE_ASM("sound/musicsys", pathxSND_stop);
 #ifdef SKIP_ASM
-int func_00223C40(int index)
+int pathxSND_stop(int index)
 {
     SNDSYS_entercritical();
-    if (D_00343158[index].IsBank) {
-        SNDstop(D_00343158[index].Stream);
+    if (gPathSlots[index].IsBank) {
+        SNDstop(gPathSlots[index].Stream);
     } else {
-        SNDSTRM_purge(D_00343158[index].Handle);
+        SNDSTRM_purge(gPathSlots[index].Handle);
     }
     SNDSYS_leavecritical();
     return 0;
@@ -461,9 +467,10 @@ INCLUDE_RODATA("sound/musicsys", D_0039FF00);
 
 INCLUDE_RODATA("sound/musicsys", D_0039FF18);
 
-INCLUDE_ASM("sound/musicsys", func_00223CA8__FPCcT0P8cMonitorScPfi);
+INCLUDE_ASM("sound/musicsys", NewSongInstance__FPCcT0P8cMonitorScPfi);
 #ifdef SKIP_ASM
-cMusicStream* func_00223CA8(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
+// Descriptive name: Creates the stream object for a song.
+cMusicStream* NewSongInstance(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
                             int bank)
 {
     return new ("SongInstance", 0) cMusicStream(path, name, monitor, volume, volControl, bank);
@@ -481,25 +488,25 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
       Unknown128(50), mPathLevel(100), Unknown130(100)
 {
     mpStreamBuffer = new ("PathfinderStream", 0) char[0x37000];
-    D_00343150->mParser.rewind();
-    if (D_00343150->mParser.FindSection(name)) {
-        while (!D_00343150->mParser.IsEOF()) {
-            char* key = D_00343150->mParser.GetName();
-            D_00343150->mParser.AssignString("PATHDATA", mPathData);
-            D_00343150->mParser.AssignString("MUSDATA", mMusData);
-            D_00343150->mParser.AssignFloat("BPM", &mBPM);
-            D_00343150->mParser.AssignInt("BeatsPerMeasure", &mBeatsPerMeasure);
-            D_00343150->mParser.AssignInt("MeasuresPerBar", &mMeasuresPerBar);
-            D_00343150->mParser.AssignInt("PhrasesPerbank", reinterpret_cast<int*>(&mPhrasesPerBank));
-            D_00343150->mParser.AssignInt("BeatsPerPhrase", &Unknown114);
-            D_00343150->mParser.AssignInt("PhraseAlign", &mPhraseAlign);
-            D_00343150->mParser.AssignInt("DelayCount", &mDelayCount);
-            D_00343150->mParser.AssignInt("DelayTime", &mDelayTime);
-            D_00343150->mParser.AssignInt("DelayFeedback", &mDelayFeedback);
-            D_00343150->mParser.AssignInt("DelayLevel", &Unknown128);
-            D_00343150->mParser.AssignInt("PathLevel", &mPathLevel);
-            D_00343150->mParser.AssignInt("AsyncLevel", &Unknown130);
-            if (D_00343150->mParser.AssignString("LOOPDATA", mLoopData[mNumBankData])) {
+    gMusicSys->mParser.rewind();
+    if (gMusicSys->mParser.FindSection(name)) {
+        while (!gMusicSys->mParser.IsEOF()) {
+            char* key = gMusicSys->mParser.GetName();
+            gMusicSys->mParser.AssignString("PATHDATA", mPathData);
+            gMusicSys->mParser.AssignString("MUSDATA", mMusData);
+            gMusicSys->mParser.AssignFloat("BPM", &mBPM);
+            gMusicSys->mParser.AssignInt("BeatsPerMeasure", &mBeatsPerMeasure);
+            gMusicSys->mParser.AssignInt("MeasuresPerBar", &mMeasuresPerBar);
+            gMusicSys->mParser.AssignInt("PhrasesPerbank", reinterpret_cast<int*>(&mPhrasesPerBank));
+            gMusicSys->mParser.AssignInt("BeatsPerPhrase", &Unknown114);
+            gMusicSys->mParser.AssignInt("PhraseAlign", &mPhraseAlign);
+            gMusicSys->mParser.AssignInt("DelayCount", &mDelayCount);
+            gMusicSys->mParser.AssignInt("DelayTime", &mDelayTime);
+            gMusicSys->mParser.AssignInt("DelayFeedback", &mDelayFeedback);
+            gMusicSys->mParser.AssignInt("DelayLevel", &Unknown128);
+            gMusicSys->mParser.AssignInt("PathLevel", &mPathLevel);
+            gMusicSys->mParser.AssignInt("AsyncLevel", &Unknown130);
+            if (gMusicSys->mParser.AssignString("LOOPDATA", mLoopData[mNumBankData])) {
                 mNumBankData++;
             }
             if (stricmp_("Sixteenth", key) == 0) {
@@ -530,7 +537,7 @@ INCLUDE_ASM("sound/musicsys", _$_12cMusicStream);
 #ifdef SKIP_ASM
 cMusicStream::~cMusicStream()
 {
-    D_00343150->ASYNCSYS_Cancel(mBank);
+    gMusicSys->ASYNCSYS_Cancel(mBank);
     if (mHandle >= 0) {
         PATH_destroy(mHandle);
     }
@@ -540,9 +547,9 @@ cMusicStream::~cMusicStream()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002243E8__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", Pause__12cMusicStream);
 #ifdef SKIP_ASM
-void cMusicStream::func_002243E8()
+void cMusicStream::Pause()
 {
     SNDSYS_entercritical();
     SNDSTRM_pitchmult(GetHandle(), 0);
@@ -550,9 +557,9 @@ void cMusicStream::func_002243E8()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224420__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", Resume__12cMusicStream);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224420()
+void cMusicStream::Resume()
 {
     SNDSYS_entercritical();
     SNDSTRM_pitchmult(GetHandle(), 0x1000);
@@ -576,25 +583,25 @@ void cMusicStream::func_00224470(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224488__12cMusicStreami);
+INCLUDE_ASM("sound/musicsys", SetControl__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224488(int arg)
+void cMusicStream::SetControl(int arg)
 {
     PATH_control(mHandle, arg);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224490__12cMusicStreami);
+INCLUDE_ASM("sound/musicsys", SetLatency__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224490(int latency)
+void cMusicStream::SetLatency(int latency)
 {
     PATH_latency(mHandle, latency);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224498__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", updateVolume__12cMusicStream);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224498()
+void cMusicStream::updateVolume()
 {
     if (mFadingOut == 0) {
         float volume;
@@ -603,7 +610,7 @@ void cMusicStream::func_00224498()
         } else {
             volume = mVolume * (mPathLevel / 100.0f);
         }
-        volume *= D_00343058;
+        volume *= gMusicScaling;
         SNDSYS_entercritical();
         int handle = GetHandle();
         signed char level = static_cast<signed char>(SNDOPTS_FMAX(SNDOPTS_MIN(volume, 127.0f), 0.0f));
@@ -629,7 +636,7 @@ INCLUDE_ASM("sound/musicsys", GetHandle__12cMusicStream);
 int cMusicStream::GetHandle()
 {
     int slot = PATH_getplayer(mHandle);
-    return D_00343158[slot].Handle;
+    return gPathSlots[slot].Handle;
 }
 #endif
 
@@ -637,7 +644,7 @@ INCLUDE_ASM("sound/musicsys", GetRandomBank__12cMusicStream);
 #ifdef SKIP_ASM
 int cMusicStream::GetRandomBank()
 {
-    return D_003436F8->SndRand() % mNumBankData;
+    return SoundSys->SndRand() % mNumBankData;
 }
 #endif
 
@@ -647,10 +654,10 @@ int cMusicStream::func_002246A8(int a, int b)
 {
     if (!a) {
         if (!b) {
-            return (D_003436F8->SndRand() % (mPhrasesPerBank - 1)) * mPhraseAlign;
+            return (SoundSys->SndRand() % (mPhrasesPerBank - 1)) * mPhraseAlign;
         }
     } else if (!b) {
-        return (D_003436F8->SndRand() % Unknown110 + mPhrasesPerBank) * mPhraseAlign;
+        return (SoundSys->SndRand() % Unknown110 + mPhrasesPerBank) * mPhraseAlign;
     }
     return (mPhrasesPerBank - 1) * mPhraseAlign;
 }
@@ -788,10 +795,11 @@ INCLUDE_RODATA("sound/musicsys", D_003A0068);
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-extern const char* D_00343148; // data/config/music.inf
+// Descriptive name: SSX 3 (descriptive): kpMusicConfigFilename at 0x004A37E8.
+extern const char* kpMusicConfigFilename; // data/config/music.inf
 
 cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
-    : cStreamSys(MaxBanks, numStreams, audioMode), mParser(D_00343148, 0)
+    : cStreamSys(MaxBanks, numStreams, audioMode), mParser(kpMusicConfigFilename, 0)
 {
     mNumSongs = 0;
     Unknown36E4 = 0;
@@ -802,7 +810,7 @@ cMusicSys::cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     Unknown3704 = 0;
     Unknown3708 = 0;
     Unknown3714 = 0;
-    D_00343150 = this;
+    gMusicSys = this;
     mParser.rewind();
     if (mParser.FindSection("GLOBAL")) {
         while (!mParser.IsEOF()) {
@@ -839,7 +847,7 @@ cMusicSys::~cMusicSys()
     if (mSongInstance) {
         delete mSongInstance;
     }
-    D_00343150 = 0;
+    gMusicSys = 0;
 }
 #endif
 
@@ -854,7 +862,7 @@ void cMusicSys::func_00224CF8(const char* section)
     Unknown36E4 = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
-        while (!file.IsEOF() && func_00225588() < 4) {
+        while (!file.IsEOF() && getNumActiveSongs() < 4) {
             if (stricmp_("SONG", file.GetName()) == 0) {
                 char song[0x40];
                 file.AssignString("SONG", song);
@@ -873,7 +881,7 @@ void cMusicSys::func_00224CF8(const char* section)
         Unknown36E4++;
     }
     CurrentSong = -1;
-    func_00225660();
+    MUSIC_NextSong();
 }
 #endif
 
@@ -902,31 +910,31 @@ void cMusicSys::MUSIC_Start(const char* name, int bank)
     }
     Unknown3714 = 0;
     if (name) {
-        mSongInstance = func_00223CA8(mBasePath, name, this, volume, volControl, bank);
+        mSongInstance = NewSongInstance(mBasePath, name, this, volume, volControl, bank);
     } else {
-        mSongInstance = func_00223CA8(mBasePath, SongNames[CurrentSong], this, volume, volControl, bank);
+        mSongInstance = NewSongInstance(mBasePath, SongNames[CurrentSong], this, volume, volControl, bank);
     }
     MUSIC_LoadLoopBank();
     Unknown3700 = 1;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225240__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_Pause__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225240()
+void cMusicSys::MUSIC_Pause()
 {
     if (mSongInstance) {
-        mSongInstance->func_002243E8();
+        mSongInstance->Pause();
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225260__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_Resume__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225260()
+void cMusicSys::MUSIC_Resume()
 {
     if (mSongInstance) {
-        mSongInstance->func_00224420();
+        mSongInstance->Resume();
     }
 }
 #endif
@@ -941,16 +949,16 @@ void cMusicSys::MUSIC_Stop()
     if (mSongInstance) {
         ASYNCSYS_Cancel(mSongInstance->mBank);
     }
-    func_00225260();
+    MUSIC_Resume();
     delete mSongInstance;
     mSongInstance = 0;
     Unknown3700 = 0;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225318__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", MUSIC_Event__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225318(int value)
+void cMusicSys::MUSIC_Event(int value)
 {
     if (value == 10 && Unknown3700 == 0) {
         return;
@@ -980,30 +988,30 @@ void cMusicSys::func_00225380(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002253E8__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", SetControl__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002253E8(int arg)
+void cMusicSys::SetControl(int arg)
 {
     if (mSongInstance) {
-        mSongInstance->func_00224488(arg);
+        mSongInstance->SetControl(arg);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225408__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", SetLatency__9cMusicSysi);
 #ifdef SKIP_ASM
 // Nothing calls this: that the argument is a latency comes from the stream's function only.
-void cMusicSys::func_00225408(int latency)
+void cMusicSys::SetLatency(int latency)
 {
     if (mSongInstance) {
-        mSongInstance->func_00224490(latency);
+        mSongInstance->SetLatency(latency);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225428__9cMusicSysSc);
+INCLUDE_ASM("sound/musicsys", MUSIC_SetVolume__9cMusicSysSc);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225428(signed char volume)
+void cMusicSys::MUSIC_SetVolume(signed char volume)
 {
     if (mSongInstance) {
         mSongInstance->mVolume = volume;
@@ -1011,9 +1019,9 @@ void cMusicSys::func_00225428(signed char volume)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225448__9cMusicSysf);
+INCLUDE_ASM("sound/musicsys", MUSIC_FadeOut__9cMusicSysf);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225448(float seconds)
+void cMusicSys::MUSIC_FadeOut(float seconds)
 {
     if (mSongInstance) {
         mSongInstance->FadeOut(seconds);
@@ -1050,9 +1058,9 @@ int cMusicSys::MUSIC_FadeVolumeCallback(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225588__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getNumActiveSongs__9cMusicSys);
 #ifdef SKIP_ASM
-int cMusicSys::func_00225588()
+int cMusicSys::getNumActiveSongs()
 {
     int count = 0;
     unsigned int mask = PlayedSongMask;
@@ -1064,23 +1072,23 @@ int cMusicSys::func_00225588()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002255C0__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", MUSIC_SelectSong__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002255C0(int count)
+void cMusicSys::MUSIC_SelectSong(int count)
 {
     CurrentSong = -1;
-    func_00225660();
+    MUSIC_NextSong();
     if (count > 0) {
         do {
-            func_00225660();
+            MUSIC_NextSong();
         } while (--count);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225618__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_PrevSong__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225618()
+void cMusicSys::MUSIC_PrevSong()
 {
     int last = mNumSongs - 1;
     int mask = PlayedSongMask;
@@ -1095,9 +1103,9 @@ void cMusicSys::func_00225618()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225660__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_NextSong__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225660()
+void cMusicSys::MUSIC_NextSong()
 {
     int count = mNumSongs;
     int mask = PlayedSongMask;
@@ -1112,12 +1120,12 @@ void cMusicSys::func_00225660()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002256A0__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", updateVolume__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_002256A0()
+void cMusicSys::updateVolume()
 {
     if (mSongInstance) {
-        mSongInstance->func_00224498();
+        mSongInstance->updateVolume();
     }
 }
 #endif
@@ -1247,7 +1255,7 @@ INCLUDE_ASM("sound/musicsys", func_00225A90__9cMusicSys);
 void cMusicSys::func_00225A90()
 {
     if (Unknown3714 != 0) {
-        func_00225318(0);
+        MUSIC_Event(0);
         Unknown3714 = 0;
     }
 }
@@ -1258,7 +1266,7 @@ INCLUDE_ASM("sound/musicsys", func_00225AC8__9cMusicSys);
 void cMusicSys::func_00225AC8()
 {
     if (Unknown3714 != 1) {
-        func_00225318(1);
+        MUSIC_Event(1);
         Unknown3714 = 1;
     }
 }
@@ -1269,7 +1277,7 @@ INCLUDE_ASM("sound/musicsys", func_00225B10__9cMusicSys);
 void cMusicSys::func_00225B10()
 {
     if (Unknown3714 != 2) {
-        func_00225318(2);
+        MUSIC_Event(2);
         Unknown3714 = 2;
     }
 }
@@ -1280,7 +1288,7 @@ INCLUDE_ASM("sound/musicsys", func_00225B58__9cMusicSys);
 void cMusicSys::func_00225B58()
 {
     if (Unknown3714 != 3) {
-        func_00225318(3);
+        MUSIC_Event(3);
         Unknown3714 = 3;
     }
 }
@@ -1291,7 +1299,7 @@ INCLUDE_ASM("sound/musicsys", func_00225BA0__9cMusicSys);
 void cMusicSys::func_00225BA0()
 {
     if (Unknown3714 != 5) {
-        func_00225318(5);
+        MUSIC_Event(5);
         Unknown3714 = 5;
     }
 }
@@ -1302,23 +1310,23 @@ INCLUDE_ASM("sound/musicsys", func_00225BE8__9cMusicSys);
 void cMusicSys::func_00225BE8()
 {
     if (Unknown3714 != 4) {
-        func_00225318(4);
+        MUSIC_Event(4);
         Unknown3714 = 4;
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225C30__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", fadeOutSong__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225C30()
+void cMusicSys::fadeOutSong()
 {
-    func_00225448(4.0f);
+    MUSIC_FadeOut(4.0f);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225C40__9cMusicSysP8cBoarder);
+INCLUDE_ASM("sound/musicsys", startBeatTracking__9cMusicSysP8cBoarder);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225C40(cBoarder* rider)
+void cMusicSys::startBeatTracking(cBoarder* rider)
 {
     if (!Unknown3708) {
         MUSIC_StopBeatMonitor(0);
@@ -1329,9 +1337,9 @@ void cMusicSys::func_00225C40(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225CA8__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", stopBeatTracking__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225CA8()
+void cMusicSys::stopBeatTracking()
 {
     if (Unknown3708) {
         MUSIC_StopBeatMonitor(1);
@@ -1340,9 +1348,9 @@ void cMusicSys::func_00225CA8()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225CE0__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", getCurrentSongIndex__9cMusicSys);
 #ifdef SKIP_ASM
-int cMusicSys::func_00225CE0()
+int cMusicSys::getCurrentSongIndex()
 {
     int count = 0;
     for (int i = 0; i < CurrentSong; i++) {
@@ -1375,135 +1383,36 @@ INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$func_00222F88__FPce);
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E00__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E00()
-{
-    return Unknown3714;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E08__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E08()
-{
-    return Unknown3700;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E10__9cMusicSysi);
-#ifdef SKIP_ASM
-void cMusicSys::func_00225E10(int value)
-{
-    Unknown3704 = value;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E18__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E18()
-{
-    return Unknown3704;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E20__9cMusicSys);
-#ifdef SKIP_ASM
-void cMusicSys::func_00225E20()
-{
-    Unknown3710 = 0;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E28__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E28()
-{
-    return Unknown3710;
-}
-#endif
 
-INCLUDE_ASM("sound/musicsys", func_00225E30__9cMusicSys);
-#ifdef SKIP_ASM
-cBoarder* cMusicSys::func_00225E30()
-{
-    return Unknown370C;
-}
-#endif
+INCLUDE_ASM("sound/musicsys", getBeatRider__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E38__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E38()
-{
-    return Unknown3708;
-}
-#endif
+INCLUDE_ASM("sound/musicsys", isBeatTracking__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225E40__9cMusicSys);
-#ifdef SKIP_ASM
-void cMusicSys::func_00225E40()
-{
-    mSongInstance->ApplyDelay(this);
-}
-#endif
+INCLUDE_ASM("sound/musicsys", applySongDelay__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetCurrentSongNum__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetCurrentSongNum()
-{
-    return CurrentSong;
-}
-#endif
 
-INCLUDE_ASM("sound/musicsys", func_00225E58__9cMusicSys);
-#ifdef SKIP_ASM
-char* cMusicSys::func_00225E58()
-{
-    return mLoopPaths[CurrentSong];
-}
-#endif
+INCLUDE_ASM("sound/musicsys", getCurrentLoopPath__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", MUSIC_SongName__9cMusicSys);
-#ifdef SKIP_ASM
-char* cMusicSys::MUSIC_SongName()
-{
-    return SongNames[CurrentSong];
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225E88__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::func_00225E88()
-{
-    return Unknown36E4;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetNumSongs__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetNumSongs()
-{
-    return mNumSongs;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_GetStreamHandle__9cMusicSys);
-#ifdef SKIP_ASM
-int cMusicSys::MUSIC_GetStreamHandle()
-{
-    if (mSongInstance) {
-        return mSongInstance->GetHandle();
-    }
-    return -1;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_Current__9cMusicSys);
-#ifdef SKIP_ASM
-cMusicStream* cMusicSys::MUSIC_Current()
-{
-    return mSongInstance;
-}
-#endif
 
 INCLUDE_ASM("sound/musicsys", __tf9cMusicSys);
 
@@ -1522,9 +1431,9 @@ void (*D_00343134)() = 0;
 // Nothing refers to this.
 int D_00343138 = 0;
 int (*D_0034313C)() = 0;
-void (*D_00343140)() = 0;
-void (*D_00343144)() = 0;
-const char* D_00343148 = D_0039FF00;
+void (*gMusic100HzCallback)() = 0;
+void (*gMusicShutdownCallback)() = 0;
+const char* kpMusicConfigFilename = D_0039FF00;
 const char* D_0034314C = D_0039FF18;
-cMusicSys* D_00343150 = 0;
-tPathSlot D_00343158[24] = { { 0 } };
+cMusicSys* gMusicSys = 0;
+tPathSlot gPathSlots[24] = { { 0 } };

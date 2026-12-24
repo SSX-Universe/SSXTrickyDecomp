@@ -41,19 +41,30 @@ public:
     virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
                                float radius) = 0;
     void SPEECH_Init(); // starts the speech library and gives it its bank memory
-    void func_002288D8();
-    void func_00228AC0(int index, const char* section); // loads another section into the channel's instance
-    int func_00228AE8(tSpeechSample* sample);
+    // Descriptive name: Deletes the speech channels and frees the bank memory.
+    void SPEECH_Deinit();
+    // Descriptive name: Loads the settings of a speech channel.
+    void SPEECH_LoadConfig(int index, const char* section); // loads another section into the channel's instance
+    // Descriptive name: Finds a speech sample's bank in the channels and queues the sample.
+    int SPEECH_FindBank(tSpeechSample* sample);
     void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
     void func_00228BB0(int index, int value); // calls func_002286E0 of it
-    void func_00228BD8(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
-    void func_00228C80(int index);
-    void func_00228D10(int index);
-    int func_00228DD0(int index); // whether the channel is playing
-    int func_00228E10(int index); // the channel's stream, or -1
-    int func_00228958(int index);
-    void func_00228998();
-    void func_00228A00(int index, int stream, const char* section, float* volControl, int a5);
+    // Descriptive name: Sets the position, speaker and callback for a channel's speech request.
+    void SPEECH_SetRequest(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
+    // Descriptive name: Clears the four requests of a speech channel.
+    void SPEECH_ClearRequests(int index);
+    // Descriptive name: Clears the channel's four requests, then purges its speech instance.
+    void ClearAndPurge(int index);
+    // Descriptive name: Tells whether a speech channel is playing.
+    int SPEECH_IsPlaying(int index); // whether the channel is playing
+    // Descriptive name: Returns the stream of a speech channel.
+    int SPEECH_GetStreamHandle(int index); // the channel's stream, or -1
+    // Descriptive name: Tells whether a speech channel has room for the next sample.
+    int SPEECH_IsReady(int index);
+    // Descriptive name: Updates the two speech channels.
+    void SPEECH_Update();
+    // Descriptive name: Creates a speech channel.
+    void SPEECH_CreateChannel(int index, int stream, const char* section, float* volControl, int a5);
 
     /* 0x3718 */ cSpeechInstance** mSpeechInstance; // a two-pointer new[] array
     /* 0x371C */ void* mBankMem; // "bank mem", set by the speech library start-up
@@ -62,11 +73,14 @@ public:
 };
 
 // The speech system, set by its constructor.
-extern cSpeechSys* D_00343700;
+// Descriptive name: SSX 3 (descriptive): gpSpeechSys at 0x004A37B4.
+extern cSpeechSys* gpSpeechSys;
 // The number of banks loaded by all channels.
-extern int D_00343704;
-// Set while func_00228C80 and func_00228D10 play out a channel.
-extern int D_00343708;
+// Descriptive name: The number of speech banks loaded by all channels.
+extern int gNumSpeechBanksLoaded;
+// Set while SPEECH_ClearRequests and ClearAndPurge play out a channel.
+// Descriptive name: Set while a speech channel's queue is played out.
+extern int gPlayingOutSpeech;
 
 // One speaking channel ("SpeechInstance" is its allocation tag). Tricky's layout, not SSX 3's. Only what
 // decompiled code uses is declared.
@@ -75,15 +89,18 @@ public:
     cSpeechInstance(int index, int stream, const char* section, float* volControl, int a5);
     void LoadConfig(int index, const char* section); // reads the channel's section of the speech config
     ~cSpeechInstance();
-    int func_002282E0();
-    int func_00228400(tSpeechSample* sample); // plays the sample, or times it against the other stream (unnamed)
-    void func_00228370(int value);
+    // Descriptive name: Tells whether the channel has room for the next speech sample.
+    int IsReady();
+    // Descriptive name: Finds the bank of a speech sample and queues the sample.
+    int FindBank(tSpeechSample* sample); // plays the sample, or times it against the other stream (unnamed)
+    // Descriptive name: Plays the channel's next speech when it is ready.
+    void Update(int value);
     void AddBank(const char* name, void* data);
     void Purge();
     int IsPlaying();
     void func_002286D8(int value);
     void func_002286E0(int value);
-    // Descriptive name. That func_00228BD8 used such an inline is a guess, from its two stores of mPtr.
+    // Descriptive name. That SPEECH_SetRequest used such an inline is a guess, from its two stores of mPtr.
     void SetPosition(t4vect* position, void* ptr)
     {
         mPosition = position;

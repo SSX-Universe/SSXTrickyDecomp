@@ -9,16 +9,16 @@
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166840__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", freeReplayFile__15tAIUnknownTable);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00166840()
+void tAIUnknownTable::freeReplayFile()
 {
     REAL__MEM_free(Unknown36FC);
     Unknown36FC = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166870__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", useReplayRoster__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // Descriptive name: memcpy on top of MEM_copy. Retail calls MEM_copy and returns; without the copy's own result our compiler
 // ends the function with a jump to it.
@@ -28,29 +28,29 @@ inline void* copyMemory(void* dest, const void* source, unsigned int size)
     return dest;
 }
 
-void tAIUnknownTable::func_00166870()
+void tAIUnknownTable::useReplayRoster()
 {
     Unknown3710 = 1;
     copyMemory(&Roster, Unknown36FC, sizeof(Roster));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_001668A0__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", loadReplay__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // Loads the replay that was read after the roster at 0x36FC, and frees both.
-void tAIUnknownTable::func_001668A0()
+void tAIUnknownTable::loadReplay()
 {
     if (Unknown36FC) {
         char* data = static_cast<char*>(Unknown36FC) + sizeof(Roster);
-        D_00337C58->Unknown730->Unknown40->load(&data);
-        func_00166840();
+        cAppMan::TheAppMan->Unknown730->Unknown40->load(&data);
+        freeReplayFile();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0__20tAIUnknownCoursePartibi);
+INCLUDE_ASM("_Unknown/tu_00166840", init__20tAIUnknownCoursePartibi);
 #ifdef SKIP_ASM
-void tAIUnknownCoursePart::func_001668F0(int a, bool b, int count)
+void tAIUnknownCoursePart::init(int a, bool b, int count)
 {
     Unknown68 = a;
     Unknown6C = b;
@@ -64,10 +64,11 @@ void tAIUnknownCoursePart::func_001668F0(int a, bool b, int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166968__FP20tAIUnknownCoursePartiPC21tAIUnknownCourseEntry);
+INCLUDE_ASM("_Unknown/tu_00166840", insertRecord__FP20tAIUnknownCoursePartiPC21tAIUnknownCourseEntry);
 #ifdef SKIP_ASM
 // Puts an entry in its place by its value; returns where, or 0 if it isn't good enough.
-tAIUnknownCourseEntry* func_00166968(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry)
+// Descriptive name: puts an entry in its place in a table of bests.
+tAIUnknownCourseEntry* insertRecord(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry)
 {
     for (int i = 0; i < part->Count; i++) {
         tAIUnknownCourseEntry* place = &part->Entries[i];
@@ -84,10 +85,10 @@ tAIUnknownCourseEntry* func_00166968(tAIUnknownCoursePart* part, int value, cons
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166A58__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", setupStatPoints__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // The points of the pads' riders, their stats and what these can be raised to.
-void tAIUnknownTable::func_00166A58()
+void tAIUnknownTable::setupStatPoints()
 {
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
@@ -103,7 +104,7 @@ void tAIUnknownTable::func_00166A58()
             for (int j = 0; j < 4; j++) {
                 MinStats[i][j] = extra->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
-                MaxStats[i][j] = static_cast<int>(D_00331EA8[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
+                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
                 if (D_003352AC) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];
@@ -131,10 +132,10 @@ void tAIUnknownTable::func_00166C70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166CB0__15tAIUnknownTableiG14tAIUnknown3294i);
+INCLUDE_ASM("_Unknown/tu_00166840", updateRiderRecords__15tAIUnknownTableiG14tAIUnknown3294i);
 #ifdef SKIP_ASM
 // Keeps a rider's bests, and the course each was made on.
-void tAIUnknownTable::func_00166CB0(int rider, tAIUnknown3294 results, int course)
+void tAIUnknownTable::updateRiderRecords(int rider, tAIUnknown3294 results, int course)
 {
     if (Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value < results.Unknown48) {
         Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value = results.Unknown48;
@@ -209,15 +210,15 @@ bool tAIUnknownTable::func_00167038(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00167060__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00166840", setSinglePad__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00167060(int pad)
+void tAIUnknownTable::setSinglePad(int pad)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        D_0032B390.func_001637D0(i);
+        D_0032B390.clearSlot(i);
     }
-    D_0032B390.func_001635B8(0, pad, 0);
+    D_0032B390.setupSlot(0, pad, 0);
     for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
         if (D_0032B390.getRoster()->Entries[i].Unknown65 == pad) {
             break;
@@ -240,9 +241,9 @@ void tAIUnknownTable::func_00167060(int pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$func_00166840__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$freeReplayFile__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$func_00166840__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$freeReplayFile__15tAIUnknownTable);
 #ifdef SKIP_ASM
 tAIUnknownTable D_0032B390; // its constructor and the colours make the initialiser
 #endif

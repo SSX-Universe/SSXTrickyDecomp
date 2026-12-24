@@ -35,13 +35,20 @@ class cBxCache {
 public:
     cBxCache();
     virtual ~cBxCache();
-    void func_00251C20(int numSlots, int slotSize);
-    void func_00251D18();
-    void func_00251D70();
-    char* func_00251DB8();
-    void func_00251E60(int slot);
-    int func_00252118();
-    char* func_00252120();
+    // Descriptive name: Allocates the cache's slots and their data.
+    void allocate(int numSlots, int slotSize);
+    // Descriptive name: Frees the cache's slots and data.
+    void release();
+    // Descriptive name: Moves each slot's hit count to the last period's and starts counting from 0 again.
+    void ageHits();
+    // Descriptive name: Returns the data of an unused slot, or of the one with the fewest hits, and marks it used.
+    char* takeSlot();
+    // Descriptive name: Adds a hit to a slot, up to a limit.
+    void countHit(int slot);
+    // Descriptive name: Returns the number of slots.
+    int getNumSlots();
+    // Descriptive name: Returns the slots' data.
+    char* getData();
 
     /* 0x00 */ int NumSlots;
     /* 0x04 */ int SlotSize;
@@ -55,11 +62,13 @@ class cAIFwdDiffCache : public cBxCache {
 public:
     cAIFwdDiffCache();
     virtual ~cAIFwdDiffCache();
-    void func_00251EF8(int count);
-    void func_00251F50(const tPatchRecord* patch, tAIFwdDiff** diff);
-    void func_00252028(tAIFwdDiff* diff);
-    tAIFwdDiff* func_002520A0();
-    tAIFwdDiff* func_002520C0();
+    void Init(int count);
+    void GetFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff);
+    void InitializeCache(tAIFwdDiff* diff);
+    // Descriptive name: Returns the entry to reuse next, as a tAIFwdDiff.
+    tAIFwdDiff* takeDiff();
+    // Descriptive name: Returns the cache's entries.
+    tAIFwdDiff* getDiffs();
 };
 
 #endif /* INTERSECT_AIFWDDIFF_H */

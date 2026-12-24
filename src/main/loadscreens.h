@@ -15,19 +15,25 @@ public:
     cStartScreen() : Picture(0) {}
     virtual void Init();
     virtual int unknownSlot2();
-    virtual int unknownSlot3();
+    virtual int unknownSlot3() { return Unknown3CA4; }
     virtual void func_00182068();
     virtual int unknownSlot6();
     virtual void unknownSlot7() = 0;
 
-    int func_001834A8(); // the buttons pressed this frame, over all the pads
-    // Draws a text box; buttons is a set of prompts (func_00183C20) or 0.
-    void func_00183538(const unsigned short* text, int buttons, int centred);
+    // Descriptive name: the buttons that just went down on any pad.
+    int getPressed(); // the buttons pressed this frame, over all the pads
+    // Draws a text box; buttons is a set of prompts (drawButtons) or 0.
+    // Descriptive name: draws a text in the middle of the screen, with the names of the buttons under it if asked.
+    void drawText(const unsigned short* text, int buttons, int centred);
     void func_00183660(); // the "press start" text, faded by Unknown3CA8
-    float func_00183788(int count, int buttons); // the width of a row of prompts
-    float func_00183AE8(float x, float y, int button, const unsigned short* text); // one prompt; returns its width
-    void func_00183C20(int buttons, int centred); // the prompts of a set of buttons
-    const unsigned short* func_001842A8(int id); // the text of an id without its quotation marks
+    // Descriptive name: how wide the row of buttons with their names is.
+    float getButtonsWidth(int count, int buttons); // the width of a row of prompts
+    // Descriptive name: draws a button with its name and returns their width.
+    float drawButton(float x, float y, int button, const unsigned short* text); // one prompt; returns its width
+    // Descriptive name: draws the row of buttons with their names.
+    void drawButtons(int buttons, int centred); // the prompts of a set of buttons
+    // Descriptive name: a text of the game without the quotation marks round it.
+    const unsigned short* getText(int id); // the text of an id without its quotation marks
     void func_001843A0();
 
     /* 0x0004 */ cMemCard* Unknown04;

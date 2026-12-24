@@ -88,7 +88,7 @@ int cWorldSound::ResolveAudioFile()
     for (int i = 0; i < NumInstances; i++, audio++) {
         audio->Data = reinterpret_cast<tInstanceAudioData*>(file + reinterpret_cast<int>(audio->Data));
         audio->Instance = reinterpret_cast<tInstanceRecord*>(
-            D_00346488.Resolver.RefMan.func_002550C8(reinterpret_cast<unsigned int>(audio->Instance)));
+            gCourseData.Resolver.RefMan.findInstanceByHash(reinterpret_cast<unsigned int>(audio->Instance)));
         if (audio->Instance) {
             audio->Instance->Audio = audio;
         }
@@ -103,11 +103,11 @@ INCLUDE_ASM("sound/icepick/worldsound", CreateAudioGrid__11cWorldSound);
 // temporary block with room for four links per instance, then in one of the size that was used.
 int cWorldSound::CreateAudioGrid()
 {
-    Width = D_00346488.Resolver.RefMan.Table ? D_00346488.Resolver.RefMan.Table->Unknown2C : 0;
-    Height = D_00346488.Resolver.RefMan.Table ? D_00346488.Resolver.RefMan.Table->Unknown30 : 0;
+    Width = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->Unknown2C : 0;
+    Height = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->Unknown30 : 0;
     Cells = new ("AudioTGroups", 0) tAudioGridCell[Width * Height];
-    Origin = t2Vector(D_00346488.Resolver.RefMan.Table->Unknown04, D_00346488.Resolver.RefMan.Table->Unknown08);
-    CellSize = D_00346488.Resolver.RefMan.Table->Unknown28;
+    Origin = t2Vector(gCourseData.Resolver.RefMan.Table->Unknown04, gCourseData.Resolver.RefMan.Table->Unknown08);
+    CellSize = gCourseData.Resolver.RefMan.Table->Unknown28;
     int i;
     int j;
     // As in retail, a cell's X comes from its row and its Y from its column.
@@ -289,8 +289,8 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
             }
         }
     }
-    int lastX = D_00346488.Resolver.RefMan.Table->Unknown2C - 1;
-    int lastY = D_00346488.Resolver.RefMan.Table->Unknown30 - 1;
+    int lastX = gCourseData.Resolver.RefMan.Table->Unknown2C - 1;
+    int lastY = gCourseData.Resolver.RefMan.Table->Unknown30 - 1;
     for (i = 0; i < 2; i++) {
         if (range[i][0] > lastX) {
             range[i][0] = lastX;
@@ -320,13 +320,6 @@ INCLUDE_ASM("sound/icepick/worldsound", _GLOBAL_$I$__11cWorldSoundb);
 #endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B2C0__FRC8t3VectorT0);
-#ifdef SKIP_ASM
-// A copy of t3Vector's dot product (its operator*).
-float func_0022B2C0(const t3Vector& a, const t3Vector& b)
-{
-    return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
-}
-#endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B2F0__FPv);
 

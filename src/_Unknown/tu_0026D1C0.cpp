@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 // These two add part of the static initialiser retail has.
 #include "ui/overlaydefaults.h"
@@ -23,8 +24,8 @@ INCLUDE_ASM("_Unknown/tu_0026D1C0", func_0026D1C8__14tFE3DUnknown74);
 void tFE3DUnknown74::func_0026D1C8()
 {
     if (Unknown48) {
-        D_00337C58->Pads->GetPad(Index)->func_0017AA90(1);
-        D_00337C58->Pads->GetPad(Index)->func_0017AA58(1, Unknown4C);
+        cAppMan::TheAppMan->Pads->GetPad(Index)->setMotorsOn(1);
+        cAppMan::TheAppMan->Pads->GetPad(Index)->setSmallMotor(1, Unknown4C);
     }
 }
 #endif

@@ -4,10 +4,10 @@
 class cBoarder;
 class tAIUnknownRoster;
 
-// Descriptive names, both: retail's code shows that these are enums, as func_0016A9D8 and func_0016AE68 load them ahead of
+// Descriptive names, both: retail's code shows that these are enums, as setupPlayer and setupComputer load them ahead of
 // earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
 // alias. The constants aren't known; those here only give the range of the values that occur.
-enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into D_00331EA8; RIDER_COUNT also stands for none
+enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into gRiderRecords; RIDER_COUNT also stands for none
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
 // Descriptive names: a record of a race's opening (an index into D_003CC028), and how the opening is shown. Enums rather
 // than ints: retail keeps the roster's ints in registers across the stores of these.
@@ -46,13 +46,20 @@ class tRaceLoadList {
 public:
     tRaceLoadList();
     ~tRaceLoadList();
-    void func_00169688();
-    void func_00169698(tAIUnknownRoster* roster);
-    int* func_00169948(int* count);
-    void func_001699A0(int mode);
-    int* func_00169B60(int* count);
-    const char* func_00169BB8();
-    void func_00169BE8(cBoarder* rider, int animation);
+    // Descriptive name: forgets the modes.
+    void reset();
+    // Descriptive name: takes the parts from the roster and lists the animations they need, each once.
+    void setup(tAIUnknownRoster* roster);
+    // Descriptive name: the animations the parts need, and how many.
+    int* getAnimations(int* count);
+    // Descriptive name: sets the mode and lists the sounds of its parts, the earliest first.
+    void setMode(int mode);
+    // Descriptive name: the sounds of the mode's parts, and how many.
+    int* getSounds(int* count);
+    // Descriptive name: the name of the mode's view.
+    const char* getViewName();
+    // Descriptive name: starts the sequence of the mode's part that the rider plays.
+    void playSequence(cBoarder* rider, int animation);
 
     /* 0x000 */ tRaceModeId Mode;
     /* 0x004 */ tRaceLoadChoice Choices[15][6]; // descriptive name
@@ -90,18 +97,26 @@ class cAIUnknown32ECF0 {
 public:
     cAIUnknown32ECF0();
     ~cAIUnknown32ECF0();
-    void func_001686A8();
+    // Descriptive name: forgets the chosen records, their views and the other riders.
+    void reset();
     void func_00168720(int rider, int course, int mode, int arg);
-    int func_001687F0(int rider, int course, int mode, int arg, const tAIUnknown37B390* rule);
-    int func_001688F0(int rider, int course, int mode, int arg, const int* others, int count,
+    // Descriptive name: how well a rule fits the race, -1 if it doesn't.
+    int getScore(int rider, int course, int mode, int arg, const tAIUnknown37B390* rule);
+    // Descriptive name: how well a rule fits the race and its other riders, -1 if it doesn't.
+    int getScoreWithRivals(int rider, int course, int mode, int arg, const int* others, int count,
                       const tAIUnknown37B390* rule);
-    void func_001689E0(const tAIUnknown37B390* rule);
-    void func_00168A18(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
-    tRaceRivals* func_00168B80();
+    // Descriptive name: takes over the other riders a rule asks for.
+    void takeRivals(const tAIUnknown37B390* rule);
+    // Descriptive name: picks one of the rules that fit the race best for a slot, and takes its other riders.
+    void chooseRecord(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
+    // Descriptive name: the other riders the chosen rules ask for.
+    tRaceRivals* getRivals();
     void func_00168B88(tAIUnknownRoster* roster);
-    void func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
+    // Descriptive name: picks one of the rules that fit the race and its other riders best for a slot.
+    void chooseRecordWithRivals(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
                        const int* others, int otherCount);
-    void func_00169378(tAIUnknownRoster* roster, int variant);
+    // Descriptive name: writes the chosen records' views and parts to the roster.
+    void setupRoster(tAIUnknownRoster* roster, int variant);
 
     /* 0x00 */ tRaceRivals Others;
     /* 0x14 */ tRaceRecord Records[15];

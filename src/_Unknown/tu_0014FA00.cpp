@@ -17,35 +17,35 @@ cAIUnknown30::~cAIUnknown30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FA70__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", addBox__12cAIUnknown30P14cBroadPhaseBox);
 #ifdef SKIP_ASM
-int cAIUnknown30::func_0014FA70(cBroadPhaseBox* box)
+int cAIUnknown30::addBox(cBroadPhaseBox* box)
 {
     for (int i = 0; i < 3; i++) { // retail has this empty loop too
     }
-    int index = Indices.func_0014F920();
+    int index = Indices.allocate();
     box->Index = index;
     for (int i = 0; i < 3; i++) {
-        Edges[i].func_0014F780(&box->Lower[i]);
-        Edges[i].func_0014F780(&box->Upper[i]);
+        Edges[i].addLast(&box->Lower[i]);
+        Edges[i].addLast(&box->Upper[i]);
     }
-    func_0014FE68(box);
+    updateBox(box);
     return index;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FB38__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", removeBox__12cAIUnknown30P14cBroadPhaseBox);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_0014FB38(cBroadPhaseBox* box)
+void cAIUnknown30::removeBox(cBroadPhaseBox* box)
 {
     int index = box->Index;
     int place = index - 1;
     int step = Capacity - 2;
     for (int i = 0; i < index; i++) {
         if (Overlaps[place].Axes == 7) {
-            cBroadPhasePair* pair = Pool.func_0014F760(Overlaps[place].Pair);
-            pair->getOther(box)->func_00150740(pair);
-            func_0014FD80(Pool.func_0014F760(Overlaps[place].Pair));
+            cBroadPhasePair* pair = Pool.getPair(Overlaps[place].Pair);
+            pair->getOther(box)->removePair(pair);
+            removePair(Pool.getPair(Overlaps[place].Pair));
         }
         Overlaps[place].Axes = 0;
         place += step;
@@ -54,23 +54,23 @@ void cAIUnknown30::func_0014FB38(cBroadPhaseBox* box)
     for (int i = index + 1; i < Capacity; i++) {
         place++;
         if (Overlaps[place].Axes == 7) {
-            cBroadPhasePair* pair = Pool.func_0014F760(Overlaps[place].Pair);
-            pair->getOther(box)->func_00150740(pair);
-            func_0014FD80(Pool.func_0014F760(Overlaps[place].Pair));
+            cBroadPhasePair* pair = Pool.getPair(Overlaps[place].Pair);
+            pair->getOther(box)->removePair(pair);
+            removePair(Pool.getPair(Overlaps[place].Pair));
         }
         Overlaps[place].Axes = 0;
     }
     for (int i = 0; i < 3; i++) {
-        Edges[i].func_0014F7A8(&box->Lower[i]);
-        Edges[i].func_0014F7A8(&box->Upper[i]);
+        Edges[i].remove(&box->Lower[i]);
+        Edges[i].remove(&box->Upper[i]);
     }
-    Indices.func_0014F940(index);
+    Indices.free(index);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FD80__12cAIUnknown30P15cBroadPhasePair);
+INCLUDE_ASM("_Unknown/tu_0014FA00", removePair__12cAIUnknown30P15cBroadPhasePair);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_0014FD80(cBroadPhasePair* pair)
+void cAIUnknown30::removePair(cBroadPhasePair* pair)
 {
     if (!pair->NextActive) {
         LastActive = pair->PreviousActive;
@@ -82,15 +82,15 @@ void cAIUnknown30::func_0014FD80(cBroadPhasePair* pair)
     } else {
         pair->PreviousActive->NextActive = pair->NextActive;
     }
-    Pool.func_0014F740(pair);
+    Pool.free(pair);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FDB8__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", addPair__12cAIUnknown30);
 #ifdef SKIP_ASM
-cBroadPhasePair* cAIUnknown30::func_0014FDB8()
+cBroadPhasePair* cAIUnknown30::addPair()
 {
-    cBroadPhasePair* pair = Pool.func_0014F720();
+    cBroadPhasePair* pair = Pool.allocate();
     if (!LastActive) {
         FirstActive = pair;
         LastActive = pair;
@@ -106,30 +106,30 @@ cBroadPhasePair* cAIUnknown30::func_0014FDB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FE18__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortEdges__12cAIUnknown30);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_0014FE18()
+void cAIUnknown30::sortEdges()
 {
     for (int i = 0; i < 3; i++) {
-        func_0014FEC8(i);
+        sortAxis(i);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FE68__12cAIUnknown30P14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", updateBox__12cAIUnknown30P14cBroadPhaseBox);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_0014FE68(cBroadPhaseBox* box)
+void cAIUnknown30::updateBox(cBroadPhaseBox* box)
 {
     for (int i = 0; i < 3; i++) {
-        func_0014FFC8(i, box);
+        updateBoxAxis(i, box);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FEC8__12cAIUnknown30i);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortAxis__12cAIUnknown30i);
 #ifdef SKIP_ASM
 // Sorts the edges along an axis: an insertion sort from the back.
-void cAIUnknown30::func_0014FEC8(int axis)
+void cAIUnknown30::sortAxis(int axis)
 {
     if (Edges[axis].Last) {
         tBroadPhaseEdge* previous;
@@ -137,86 +137,86 @@ void cAIUnknown30::func_0014FEC8(int axis)
             previous = edge->Previous;
             while (edge->Next && *edge->Coord > *edge->Next->Coord) {
                 if (edge->IsLower != edge->Next->IsLower) {
-                    func_00150248(axis, edge);
+                    changeOverlap(axis, edge);
                 }
-                Edges[axis].func_0014F7E0(edge);
+                Edges[axis].swapWithNext(edge);
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_0014FFC8__12cAIUnknown30iP14cBroadPhaseBox);
+INCLUDE_ASM("_Unknown/tu_0014FA00", updateBoxAxis__12cAIUnknown30iP14cBroadPhaseBox);
 #ifdef SKIP_ASM
 // Moves the two edges of a box on an axis to their new places: first those that make it larger, then those that make
 // it smaller.
-void cAIUnknown30::func_0014FFC8(int axis, cBroadPhaseBox* box)
+void cAIUnknown30::updateBoxAxis(int axis, cBroadPhaseBox* box)
 {
     tBroadPhaseEdge* upper = &box->Upper[axis];
     tBroadPhaseEdge* lower = &box->Lower[axis];
     while (upper->Next && *upper->Coord > *upper->Next->Coord) {
         if (upper->IsLower != upper->Next->IsLower) {
-            func_00150248(axis, upper);
+            changeOverlap(axis, upper);
         }
-        Edges[axis].func_0014F7E0(upper);
+        Edges[axis].swapWithNext(upper);
     }
     while (lower->Previous && *lower->Coord < *lower->Previous->Coord) {
         if (lower->IsLower != lower->Previous->IsLower) {
-            func_00150248(axis, lower->Previous);
+            changeOverlap(axis, lower->Previous);
         }
-        Edges[axis].func_0014F7E0(lower->Previous);
+        Edges[axis].swapWithNext(lower->Previous);
     }
     while (upper->Previous && *upper->Coord < *upper->Previous->Coord) {
         if (upper->IsLower != upper->Previous->IsLower) {
-            func_00150248(axis, upper->Previous);
+            changeOverlap(axis, upper->Previous);
         }
-        Edges[axis].func_0014F7E0(upper->Previous);
+        Edges[axis].swapWithNext(upper->Previous);
     }
     while (lower->Next && *lower->Coord > *lower->Next->Coord) {
         if (lower->IsLower != lower->Next->IsLower) {
-            func_00150248(axis, lower);
+            changeOverlap(axis, lower);
         }
-        Edges[axis].func_0014F7E0(lower);
+        Edges[axis].swapWithNext(lower);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_00150248__12cAIUnknown30iP15tBroadPhaseEdge);
+INCLUDE_ASM("_Unknown/tu_0014FA00", changeOverlap__12cAIUnknown30iP15tBroadPhaseEdge);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_00150248(int axis, tBroadPhaseEdge* edge)
+void cAIUnknown30::changeOverlap(int axis, tBroadPhaseEdge* edge)
 {
-    tBoxOverlap* overlap = func_001503E0(edge->Box->Index, edge->Next->Box->Index);
+    tBoxOverlap* overlap = getOverlap(edge->Box->Index, edge->Next->Box->Index);
     bool overlapped = overlap->Axes == 7;
     overlap->Axes ^= 1 << axis;
     if (overlapped) {
-        cBroadPhasePair* pair = Pool.func_0014F760(overlap->Pair);
-        pair->Boxes[0]->func_00150740(pair);
-        pair->Boxes[1]->func_00150740(pair);
-        func_0014FD80(pair);
+        cBroadPhasePair* pair = Pool.getPair(overlap->Pair);
+        pair->Boxes[0]->removePair(pair);
+        pair->Boxes[1]->removePair(pair);
+        removePair(pair);
     } else if (overlap->Axes == 7) {
-        cBroadPhasePair* pair = func_0014FDB8();
-        overlap->Pair = Pool.func_0014F770(pair);
+        cBroadPhasePair* pair = addPair();
+        overlap->Pair = Pool.getIndex(pair);
         pair->Boxes[0] = edge->Box;
         pair->Boxes[1] = edge->Next->Box;
-        edge->Box->func_001506D8(pair);
-        edge->Next->Box->func_001506D8(pair);
+        edge->Box->addPair(pair);
+        edge->Next->Box->addPair(pair);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_001503B0__12cAIUnknown30ii);
+INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlapIndex__12cAIUnknown30ii);
 #ifdef SKIP_ASM
-int cAIUnknown30::func_001503B0(int first, int second)
+int cAIUnknown30::getOverlapIndex(int first, int second)
 {
     return (Capacity - 1) * first - (first * first + first) / 2 + second - 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_001503E0__12cAIUnknown30ii);
+INCLUDE_ASM("_Unknown/tu_0014FA00", getOverlap__12cAIUnknown30ii);
 #ifdef SKIP_ASM
-tBoxOverlap* cAIUnknown30::func_001503E0(int a, int b)
+tBoxOverlap* cAIUnknown30::getOverlap(int a, int b)
 {
-    return Overlaps + (a < b ? func_001503B0(a, b) : func_001503B0(b, a));
+    return Overlaps + (a < b ? getOverlapIndex(a, b) : getOverlapIndex(b, a));
 }
 #endif
 
@@ -231,13 +231,13 @@ static inline unsigned long getPairKey(cBroadPhasePair* pair)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014FA00", func_00150428__12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014FA00", sortPairs__12cAIUnknown30);
 #ifdef SKIP_ASM
-void cAIUnknown30::func_00150428()
+void cAIUnknown30::sortPairs()
 {
     for (tBroadPhaseEdge* edge = Edges[0].First; edge; edge = edge->Next) {
         if (edge->IsLower) {
-            edge->Box->func_00150848();
+            edge->Box->sortPairs();
         }
     }
     if (LastActive) {

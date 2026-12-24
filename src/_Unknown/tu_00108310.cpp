@@ -6,12 +6,12 @@ INCLUDE_ASM("_Unknown/tu_00108310", gainFocus__10cAirMotioni);
 #ifdef SKIP_ASM
 void cAirMotion::gainFocus(int previous)
 {
-    Unknown57B0.func_00123B10();
+    AirPredictor.func_00123B10();
     cBoarder* rider = this;
     rider->Unknown1E4 = 0x1A;
     rider->Unknown1E8 = 0;
     rider->Unknown1EC = 0;
-    D_00343050->func_002174F8(rider, rider->Unknown428 == 0xD);
+    gpBXAudio->func_002174F8(rider, rider->Unknown428 == CS_NaturalAir);
 }
 #endif
 

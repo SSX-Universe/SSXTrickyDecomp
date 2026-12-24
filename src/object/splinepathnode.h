@@ -7,9 +7,8 @@
 #include "math/vector.h"
 #include "object/counternode.h"
 #include "object/nodereplay.h"
+#include "render/graphicstypes.h"
 #include "replay/recordheader.h"
-
-struct tRGB;
 
 // Four floats a script gives (unnamed; nothing in this unit reads them).
 struct tUnknown1FA108 {
@@ -32,16 +31,18 @@ struct tAIUnknownRef80;
 class cUnknown2514C0 {
 public:
     cUnknown2514C0() { Segment = 0; }
-    ~cUnknown2514C0();
-    void func_002514C0(int index);
-    tAIUnknownRef80* func_00251508(float distance);
-    tAIUnknownRef80* func_00251568(float distance);
-    void func_002515C8(t4vect* position, t4vect* direction, float distance);
-    int func_002516A8(); // is its box in view?
-    void func_00251748(const tUnknown1FA108* colour); // draws the path
-    float func_00251968(); // the length of the whole path
-    void func_002519B0(cBxReplayFrame* data);
-    void func_00251A28(cBxReplayFrame* data);
+    ~cUnknown2514C0() {}
+    void init(int index);
+    // Descriptive name: Goes forward to the segment that holds the distance.
+    tAIUnknownRef80* findSegmentForward(float distance);
+    // Descriptive name: Goes back to the segment that holds the distance.
+    tAIUnknownRef80* findSegmentBackward(float distance);
+    void getPos(t4vect* position, t4vect* direction, float distance);
+    int isVisible(); // is its box in view?
+    void draw(const tUnknown1FA108* colour); // draws the path
+    float calcLength(); // the length of the whole path
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
     float getLength() const { return Length; }
     int getIndex() const { return Index; }
 
@@ -97,13 +98,17 @@ public:
     cSplinePathNode(int bucket, cBxReplayFrame* data);
     virtual ~cSplinePathNode();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    void func_001FA838(t4Vector* direction);
-    void func_001FA8D8(int index, t4Vector* direction, float distance);
+    // Descriptive name: Updates the poses of the node.
+    void updatePoses(t4Vector* direction);
+    // Descriptive name: Updates the pose with this index.
+    void updatePose(int index, t4Vector* direction, float distance);
     void func_001FAAD0(t4Vector* direction);
-    void func_001FB300(const tRGB& colour); // sets the colour the path is drawn in
-    void func_001FB350(float speed); // in units a second
+    // Descriptive name: Sets the speed along the path.
+    void setSpeed(float speed) { Speed = speed / 60.0f; } // in units a second
+    // Descriptive name: Sets the colour the path is drawn in.
+    void setColour(const tRGB& colour) { Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B); }
 
     /* 0x64 */ cUnknown2514C0 Path;
     /* 0x78 */ tInstanceRecord* Instance;
@@ -112,6 +117,6 @@ public:
     /* 0x90 */ t4Vector Unknown90;
 };
 
-cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
+cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
 
 #endif /* OBJECT_SPLINEPATHNODE_H */

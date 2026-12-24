@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "aipath.h"
+#endif
 #include "common.h"
 #include "path/pathsys.h"
 
@@ -53,11 +56,11 @@ t4Vector cAIPath::getResetPos(float& dist) const
 }
 #endif
 
-INCLUDE_ASM("path/aipath", func_00196858__FP7cAIPathf);
+INCLUDE_ASM("path/aipath", isResetPermitted__FP7cAIPathf);
 #ifdef SKIP_ASM
 // False when an event of type 0x1D covers the distance, so a rider can't be reset there (SSX 3's
 // cAIPath::isResetPermitted).
-bool func_00196858(cAIPath* path, float dist)
+bool isResetPermitted(cAIPath* path, float dist)
 {
     for (int i = 0; i < path->NumEvents; i++) {
         if (dist < path->Events[i].ParamStart || path->Events[i].ParamEnd < dist) {
@@ -80,20 +83,8 @@ static const t3Vector D_003CDF38 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/aipath", getIsResetPath__C7cAIPath);
-#ifdef SKIP_ASM
-int cAIPath::getIsResetPath() const
-{
-    return IsResetPath;
-}
-#endif
 
 INCLUDE_ASM("path/aipath", getPathAttributes__C7cAIPath);
-#ifdef SKIP_ASM
-int cAIPath::getPathAttributes() const
-{
-    return PathAttributes;
-}
-#endif
 
 INCLUDE_RODATA("path/aipath", _vt$7cAIPath);
 

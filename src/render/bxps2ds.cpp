@@ -2,7 +2,8 @@
 #include "render/bxps2tex.h"
 #ifdef SKIP_ASM
 
-extern unsigned long D_0033D6C0[]; // where closeList builds the tags of a list sent as a DMA subroutine
+// Descriptive name: SSX 3 (descriptive): where cGSPacket::closeList builds the tags of a list sent as a DMA subroutine.
+extern unsigned long gGSPacketCall[]; // where closeList builds the tags of a list sent as a DMA subroutine
 
 // The values of two GS registers, as the Sony SDK's libgraph macros of these names build them.
 #define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv)                                                            \
@@ -198,14 +199,14 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
     }
     switch (type) {
     case 0:
-        Next = D_0033D6C0;
+        Next = gGSPacketCall;
         *Next++ = (NumEntries + 2) | 0x60000000; // DMA ret
         *Next++ = 0;
         *Next++ = 0;
         *Next++ = (unsigned long)(unsigned int)((NumEntries + 1) | 0x50000000) << 32; // VIF DIRECT
         *Next++ = (unsigned long)NumEntries | (1UL << 15) | (1UL << 60); // GIF tag: last packet, one register
         *Next++ = 0xE; // that register is A+D: a value and the register's number
-        *chain++ = (unsigned long)(unsigned int)D_0033D6C0 << 32 | 0x50000000; // DMA call
+        *chain++ = (unsigned long)(unsigned int)gGSPacketCall << 32 | 0x50000000; // DMA call
         *chain++ = 0;
         break;
     case 1:
@@ -233,4 +234,4 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-unsigned long D_0033D6C0[30] = { 0 };
+unsigned long gGSPacketCall[30] = { 0 };

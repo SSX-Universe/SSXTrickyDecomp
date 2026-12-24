@@ -18,20 +18,27 @@ public:
     cFEStateMCOverlay(int fileType, int save);
     virtual ~cFEStateMCOverlay();
     virtual void func_001D0EC8();
-    virtual int func_001D3B00();
+    // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
+    virtual int getInput();
     virtual void func_001D3AE0();
     virtual void func_001D3AD0();
-    virtual void func_001D3A90();
-    virtual void func_001D3A88();
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 13; }
+    int func_00293220() { return Unknown480; }
     virtual int callbackReadUpdate(int remaining);
     virtual int callbackReadEnd();
     virtual void func_001D3A58();
     virtual void SetState(int state);
-    virtual void func_00276460();
-    virtual void func_002717E8();
-    virtual void func_00275148();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called when the state is popped; deletes the widgets.
+    virtual void onDestroyScreen();
+    // Descriptive name: Called every frame on the top state by the stack's update.
+    virtual void onUpdate();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
     int func_00290FC8();
     void func_002923B8();
     void func_00292428(bool visible);
@@ -43,10 +50,11 @@ public:
     void func_002928C0();
     void func_00292E70();
     void func_002930A8();
-    virtual void func_001D11B0();
+    virtual void UpdateLoadDone();
     virtual void func_001D3AD8();
     virtual void callbackReadFailed();
-    virtual void func_001D3AF8();
+    // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
+    virtual void callbackWriteStart();
     virtual int callbackWriteUpdate(int);
     virtual void callbackWriteEnd();
     virtual void func_001D3A70(int device);
@@ -59,9 +67,11 @@ public:
     void func_00292968();
     virtual void SetAction(int action);
     void func_00292D80();
-    virtual void func_00274DF0(cFE3DState* other);
-    int func_00293220();
-    virtual int func_00276430();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    virtual void func_001D3A88() {}
+    // Descriptive name: Draws the screen that lists the memory card slots.
+    virtual void drawDeviceSelect() {}
 
     /* 0x480 */ int Unknown480;
     /* 0x484 */ int Unknown484;

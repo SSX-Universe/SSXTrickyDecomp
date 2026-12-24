@@ -4,7 +4,7 @@
 #include "fe/fe3dstates_character.h"
 #include "main/gamedata.h"
 
-tAIUnknown331EA8 D_00331EA8[12] = {
+tAIUnknown331EA8 gRiderRecords[12] = {
     { (tRiderId)0, "Eddie", "Eddi", { 40, 75, 80, 23, 20, 23, 28, 70, 20, 70, 75, 40, 28, 60, 48, 28 },
       { 85, 95, 85, 85 }, 80, { 0 }, 0.85f, 1, 0, (tEntryValue)0, 0 },
     { (tRiderId)1, "Kaori", "Kaor", { 28, 48, 95, 28, 13, 28, 43, 80, 13, 90, 94, 28, 43, 40, 50, 43 },
@@ -31,7 +31,7 @@ tAIUnknown331EA8 D_00331EA8[12] = {
       { 90, 95, 80, 85 }, 54, { 0 }, 0.85f, 0, 11, (tEntryValue)7, 11 },
 };
 // The boards of each rider.
-tBoardInfo D_00332148[12][12] = {
+tBoardInfo gBoardInfo[12][12] = {
     {
         { "Old School", 0, (tBoardKind)1, 0, { 10, 0, 10, 10 } },
         { "Anthem", 1, (tBoardKind)2, 0, { 10, 10, 10, 0 } },
@@ -251,7 +251,7 @@ tFE3DOutfit D_00332C88[12][7] = {
         { "Mechanoid M", 250 }, { "Master", 25000 },
     },
 };
-tAIUnknownRecord D_00332F28[13] = {
+tAIUnknownRecord gVenueRecords[13] = {
     { 0, "Garibaldi", "GARIBALDI", 12000, "gari", "gari", 5 },
     { 1, "Snowdream", "SNOWDREAM", 9000, "snow", "snow", 5 },
     { 2, "Elysium Alps", "ELYSIUM", 9000, "elysium", "elysium", 5 },
@@ -266,7 +266,7 @@ tAIUnknownRecord D_00332F28[13] = {
     { 11, "Alaska", "ALASKA", 13500, "alaska", "alaska", 5 },
     { 12, "Fe", "Fe", 0, "ssxfe", "ssxfe", 0 },
 };
-int D_00333098[12][3][15][4] = {
+int kTrickInputs[12][3][15][4] = {
     {
         {
             { 22, 652, 678, 707 }, { 12, 643, 669, 702 }, { 11, 642, 668, 697 }, { 6, 638, 664, 696 },
@@ -510,7 +510,8 @@ int D_00333098[12][3][15][4] = {
 };
 #include "_Unknown/tu_00167208.h"
 
-bool D_00335258 = true;
+// Descriptive name: Set until the rider option tables are filled in.
+bool gRiderOptionsPending = true;
 tAIUnknown335260 D_00335260[4] = {
     { 2, { 3, 5, 16 } },
     { 2, { 0, 11, 16 } },
@@ -518,9 +519,9 @@ tAIUnknown335260 D_00335260[4] = {
     { 3, { 6, 12, 15 } },
 };
 int D_003352A0 = 0;
-int D_003352A4 = 0;
-int D_003352A8 = 0;
+bool D_003352A4 = false;
+bool D_003352A8 = false;
 int D_003352AC = 0;
 int D_003352B0 = 0;
-cAggressionManager* D_003352B4 = 0;
+cAggressionManager* gpAggressionManager = 0;
 int D_003352B8[1] = { 0 };

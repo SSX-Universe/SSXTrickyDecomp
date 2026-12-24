@@ -6,7 +6,8 @@
 
 // Why the last check failed: 1 bad free link, 2 an end block or free block without its type bit, 3 no end mark,
 // 4 unknown signature, 5 a neighbour doesn't link back, 6 a broken free list (SSX 3's gMemValidError).
-extern int D_003BB9AC;
+// Descriptive name: SSX 3 (descriptive): gMemValidError at 0x004A2E74.
+extern int gMemValidError;
 #endif
 
 INCLUDE_ASM("mem/memvalid", func_00252248);
@@ -19,7 +20,7 @@ int func_00252248(MEMBLOCK* block)
     if (func_002CE2C0(block, sizeof(FREEBLOCK), 0) && (block->signature == 0x4246 || block->signature == 0x4253)) {
         valid = 1;
     } else {
-        D_003BB9AC = 1;
+        gMemValidError = 1;
     }
     return valid;
 }
@@ -36,7 +37,7 @@ int func_002CDCC8(MEMBLOCK* block)
         if (block->type & 0x8000) {
             valid = 2;
         } else {
-            D_003BB9AC = 2;
+            gMemValidError = 2;
         }
     } else if (block->signature == 0x4246) {
         if (block->type & 0x4000) {
@@ -58,13 +59,13 @@ int func_002CDCC8(MEMBLOCK* block)
             if (value == 0x42454E44) { // "BEND"
                 valid = 1;
             } else {
-                D_003BB9AC = 3;
+                gMemValidError = 3;
             }
         } else {
             valid = 2;
         }
     } else {
-        D_003BB9AC = 4;
+        gMemValidError = 4;
     }
     return valid;
 }
@@ -81,23 +82,23 @@ int func_002CDDC0(MEMBLOCK* block)
         if (block->type & 0x8000) {
             valid = 2;
         } else {
-            D_003BB9AC = 2;
+            gMemValidError = 2;
         }
     } else if (block->signature == 0x4246) {
         if (block->type & 0x4000) {
             FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
             valid = free->nextfree->prevfree == free && free->prevfree->nextfree == free;
             if (!valid) {
-                D_003BB9AC = 5;
+                gMemValidError = 5;
             }
         }
     } else if (block->signature == 0x424D) {
         valid = block->next->prev == block && block->prev->next == block;
         if (!valid) {
-            D_003BB9AC = 5;
+            gMemValidError = 5;
         }
     } else {
-        D_003BB9AC = 4;
+        gMemValidError = 4;
     }
     return valid;
 }
@@ -121,7 +122,7 @@ int func_002CDE70(FREEBLOCK* block)
         valid = block == head;
     }
     if (!valid) {
-        D_003BB9AC = 6;
+        gMemValidError = 6;
     }
     return valid;
 }
@@ -132,7 +133,7 @@ INCLUDE_ASM("mem/memvalid", func_002CDF08);
 // Checks every block of a class and its free list.
 int func_002CDF08(int classID)
 {
-    MEMCLASS* mem = D_0034EFF8[classID & 0xF];
+    MEMCLASS* mem = memclass[classID & 0xF];
     int valid;
 
     if (mem->mutex) {
@@ -158,14 +159,14 @@ int func_002CDF08(int classID)
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002CDFD8__Fv);
+INCLUDE_ASM("mem/memvalid", checkAllClasses__Fv);
 #ifdef SKIP_ASM
 // Checks every class.
-int func_002CDFD8(void)
+int checkAllClasses(void)
 {
     int valid = 1;
     for (int i = 0; i < 16 && valid; i++) {
-        if (D_0034EFF8[i]) {
+        if (memclass[i]) {
             valid = func_002CDF08(i);
         }
     }
@@ -179,7 +180,7 @@ int func_002CDFD8(void)
 INCLUDE_ASM("mem/memvalid", func_002CE04C__FPCvi);
 #ifdef SKIP_ASM
 // int func_002CE04C(const void* data, int size), a 16-bit checksum of a block: two running bytes go through the two tables
-// in D_0034F0F8, four bytes a pass and then one at a time.
+// in kMemCRCTable, four bytes a pass and then one at a time.
 __asm__(".text\n"
         ".align 2\n"
         ".globl func_002CE04C__FPCvi\n"
@@ -188,8 +189,8 @@ __asm__(".text\n"
         ".set push\n"
         ".set noreorder\n"
         ".set noat\n"
-        "lui $9, %hi(D_0034F0F8)\n"
-        "addiu $9, $9, %lo(D_0034F0F8)\n"
+        "lui $9, %hi(kMemCRCTable)\n"
+        "addiu $9, $9, %lo(kMemCRCTable)\n"
         "addiu $3, $0, 0xFB\n"
         "addiu $5, $5, -0x4\n"
         "bltz $5, 2f\n"
@@ -249,7 +250,8 @@ __asm__(".text\n"
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The table func_002CAD58 computes its CRC with.
-unsigned char D_0034F0F8[512] = {
+// Descriptive name: The CRC table that the memory check uses.
+unsigned char kMemCRCTable[512] = {
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x01, 0xC0, 0x80, 0x41,
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x00, 0xC1, 0x81, 0x40,
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x01, 0xC0, 0x80, 0x41,

@@ -29,15 +29,25 @@ struct tCamFileNode {
     /* 0x24 */ char Name[16];
 };
 
-int func_0016DF80(const char* name, int length); // the hash of a name; length 0: all of it
-void* func_0016DFD0(void** file, int offset);
-int func_0016DFE0(void** file, int offset, const char* name, int hash); // the node with this other hash
-int func_0016E098(void** file, int offset, const char* name, int hash); // the node with this name
-int func_0016E168(void** file, const char* name);
-int func_0016E1D8(void** file, const char* name);
-void* func_0016E248(void** file, const char* name, int kind); // the data of a record
-void* func_0016E318(void** file, const char* name, const char* suffix, int kind); // the same with a suffix
-void* func_0016E408(void** file, int kind); // the data of the kind's first record
-void* func_0016E468(void** file, void* data, int kind); // the data after it
+// Descriptive name: the hash of a name in a camera file.
+int getHash(const char* name, int length); // the hash of a name; length 0: all of it
+// Descriptive name: the address of an offset in a camera file.
+void* getAddress(void** file, int offset);
+// Descriptive name: finds a node of a camera file's tree by its second hash.
+int findNodeByOtherHash(void** file, int offset, const char* name, int hash); // the node with this other hash
+// Descriptive name: finds a node of a camera file's tree by its name.
+int findNode(void** file, int offset, const char* name, int hash); // the node with this name
+// Descriptive name: looks a name up in a camera file's tree by its second hash.
+int findByOtherHash(void** file, const char* name);
+// Descriptive name: looks a name up in a camera file's tree.
+int findByName(void** file, const char* name);
+// Descriptive name: finds a record of a camera file by its kind and name.
+void* findRecord(void** file, const char* name, int kind); // the data of a record
+// Descriptive name: finds a record of a camera file by its name among those of one node.
+void* findRecordOfNode(void** file, const char* name, const char* suffix, int kind); // the same with a suffix
+// Descriptive name: the first record of a kind in a camera file.
+void* getFirstRecord(void** file, int kind); // the data of the kind's first record
+// Descriptive name: the record after this one of the same kind in a camera file.
+void* getNextRecord(void** file, void* data, int kind); // the data after it
 
 #endif /* UNKNOWN_TU_0016DF80_H */

@@ -1,15 +1,16 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_002B6AE0.h"
-extern unsigned short D_00348470[256];
+// Descriptive name: SSX 3 (descriptive): kCRC16Table at 0x00441D38.
+extern unsigned short kCRC16Table[256];
 
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", func_002B7118__14cUnknown2B70C0);
+INCLUDE_ASM("_Unknown/tu_002B7118", pop__14cUnknown2B70C0);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::func_002B7118()
+void cUnknown2B70C0::pop()
 {
-    func_002B70C0(Count - 1);
+    resize(Count - 1);
 }
 #endif
 
@@ -17,28 +18,28 @@ INCLUDE_ASM("_Unknown/tu_002B7118", _$_14cUnknown2B70C0);
 #ifdef SKIP_ASM
 cUnknown2B70C0::~cUnknown2B70C0()
 {
-    func_002B7178();
+    clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", func_002B7178__14cUnknown2B70C0);
+INCLUDE_ASM("_Unknown/tu_002B7118", clear__14cUnknown2B70C0);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::func_002B7178()
+void cUnknown2B70C0::clear()
 {
-    func_002B70C0(0);
+    resize(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7118", func_002B7180__FPCvi);
+INCLUDE_ASM("_Unknown/tu_002B7118", computeChecksum__FPCvi);
 #ifdef SKIP_ASM
 // The checksum of a packet (a 16-bit CRC by table).
-unsigned int func_002B7180(const void* data, int size)
+unsigned int computeChecksum(const void* data, int size)
 {
     const unsigned char* next = static_cast<const unsigned char*>(data);
     const unsigned char* end = next + size;
     unsigned int crc = 0xFBEA;
     while (next < end) {
-        crc = D_00348470[(*next++ ^ crc) & 0xFF] ^ (crc >> 8);
+        crc = kCRC16Table[(*next++ ^ crc) & 0xFF] ^ (crc >> 8);
     }
     return crc;
 }
@@ -46,7 +47,7 @@ unsigned int func_002B7180(const void* data, int size)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-unsigned short D_00348470[256] = {
+unsigned short kCRC16Table[256] = {
     0x0000, 0xC0C1, 0xC181, 0x0140, 0xC301, 0x03C0, 0x0280, 0xC241,
     0xC601, 0x06C0, 0x0780, 0xC741, 0x0500, 0xC5C1, 0xC481, 0x0440,
     0xCC01, 0x0CC0, 0x0D80, 0xCD41, 0x0F00, 0xCFC1, 0xCE81, 0x0E40,

@@ -95,8 +95,10 @@ public:
     int getID() { return ID; }
     void setID(int id) { ID = id; }
     int getKey();
-    bool func_00188B68(int key);
-    int func_00188B88(int mask);
+    // Descriptive name: whether this is the present key of the pad the menu listens to.
+    bool isKey(int key);
+    // Descriptive name: which buttons of a mask are held on the pad the menu listens to.
+    int getButtons(int mask);
 
     /* 0x00 */ int ID;
     /* 0x04 */ cMenu* Menu;
@@ -448,9 +450,12 @@ public:
     void setActivePad(int pad);
     void render();
     void input();
-    bool func_00189720(int key);
-    int func_00189760(int mask);
-    int func_001897A8();
+    // Descriptive name: whether this is the present key of the pad the menus listen to.
+    bool isKey(int key);
+    // Descriptive name: which buttons of a mask are held on the pad the menus listen to.
+    int getButtons(int mask);
+    // Descriptive name: the pad the menus listen to.
+    int getActivePad();
     void pushMenu(cMenu* menu);
     void popMenu();
 
@@ -461,6 +466,9 @@ public:
     /* 0x34 */ int Active;
     /* 0x38 */ cFont* Font; // descriptive name
 };
+
+// Descriptive name: The menu system that the debug menu runs in.
+extern cMenuSys gMenuSystem; // the menu system
 
 inline cFont* cMenuItem::getFont() { return Menu->MenuSys->Font; }
 inline cFont* cMenu::getFont() { return MenuSys->Font; }

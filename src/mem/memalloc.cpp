@@ -7,14 +7,14 @@
 
 
 // Called when no free block is large enough; returns 1 to try again (SSX 3's MEM_allocfailcallback).
-extern int (*D_003BB990)(const char* name, int size, int flags);
+extern int (*MEM_allocfailcallback)(const char* name, int size, int flags);
 #endif
 
 INCLUDE_ASM("mem/memalloc", func_002CC9A0);
 #ifdef SKIP_ASM
 int func_002CC9A0(const char* name, int flags)
 {
-    MEMCLASS* mem = D_0034EFF8[flags & 0xF];
+    MEMCLASS* mem = memclass[flags & 0xF];
     int length = 0;
     if (name && (mem->flags & 0x100)) {
         length = func_002FD260(name) + 1;
@@ -29,7 +29,7 @@ INCLUDE_ASM("mem/memalloc", _MEM_allocaligna);
 // block in it and frees what is left over.
 void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6)
 {
-    MEMCLASS* mem = D_0034EFF8[flags & 0xF];
+    MEMCLASS* mem = memclass[flags & 0xF];
     char* result = 0;
     int retry;
 
@@ -155,8 +155,8 @@ void* _MEM_allocaligna(const char* name, int size, int align, int offset, int fl
             }
             MEM_initblock(reinterpret_cast<MEMBLOCK*>(result) - 1, name, size, mem->infosize, flags, block->prev,
                           block->next);
-        } else if (D_003BB990) {
-            retry = D_003BB990(name, size, flags);
+        } else if (MEM_allocfailcallback) {
+            retry = MEM_allocfailcallback(name, size, flags);
         }
         if (mem->mutex) {
             func_002CF550(mem->mutex);

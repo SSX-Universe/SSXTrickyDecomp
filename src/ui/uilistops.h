@@ -8,19 +8,12 @@
 // 0x002AB820 in fe/fe3dstates_options is a complete set), because GCC writes the copies from the last class to the first.
 // The operators for widgets follow in fe/fe3dwgroup.h.
 
-// Visits list nodes (the cListFE3D...Op classes).
-class cListOperator {
-public:
-    virtual ~cListOperator() {}
-    virtual void* onListNode(cListNode* pNode) = 0;
-};
-
 // The operators the front end runs over its things. Each calls one virtual slot of cFE3DThing on every node.
 class cListFE3DRenderOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot10(Unknown4);
+        static_cast<cFE3DThing*>(pNode)->render(Unknown4);
         return 0;
     }
 
@@ -31,7 +24,7 @@ class cListFE3DRenderTextOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot11();
+        static_cast<cFE3DThing*>(pNode)->renderText();
         return 0;
     }
 };
@@ -40,7 +33,7 @@ class cListFE3DUpdateOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot12();
+        static_cast<cFE3DThing*>(pNode)->update();
         return 0;
     }
 };
@@ -60,7 +53,7 @@ class cListFE3DSkipActivityOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot6();
+        static_cast<cFE3DThing*>(pNode)->skipActivity();
         return 0;
     }
 };
@@ -69,7 +62,7 @@ class cListFE3DResetActivityOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot7();
+        static_cast<cFE3DThing*>(pNode)->resetActivity();
         return 0;
     }
 };

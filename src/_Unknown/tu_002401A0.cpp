@@ -5,9 +5,9 @@
 #include "string.h"
 #include "eeregs.h"
 
-extern const unsigned int D_003A4A00[6]; // SSX 3's InitSeed
+extern const unsigned int InitSeed[6]; // SSX 3's InitSeed
 
-extern const unsigned int D_003A4A00[6]; // SSX 3's InitSeed
+extern const unsigned int InitSeed[6]; // SSX 3's InitSeed
 
 // VU1 microprogram entry points.
 extern char D_130[];
@@ -17,7 +17,7 @@ INCLUDE_ASM("_Unknown/tu_002401A0", init__7cRandom);
 #ifdef SKIP_ASM
 void cRandom::init()
 {
-    MEM_copy(Seed, D_003A4A00, sizeof(Seed));
+    MEM_copy(Seed, InitSeed, sizeof(Seed));
 }
 #endif
 

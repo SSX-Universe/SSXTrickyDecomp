@@ -36,7 +36,7 @@ INCLUDE_ASM("_Unknown/tu_001864F8", Init__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::Init()
 {
-    Player = func_002B9FD8();
+    Player = createVideoPlayer();
 }
 #endif
 
@@ -65,7 +65,7 @@ INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot5__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::unknownSlot5()
 {
-    D_00343050->func_0020EE58(0, 0.02f);
+    gpBXAudio->func_0020EE58(0, 0.02f);
     if (!Player->unknownSlot4()) {
         Player->unknownSlot2();
         return;
@@ -75,24 +75,24 @@ void cVideoModule::unknownSlot5()
     }
     if (D_0032B390.Unknown3260 & 0x3B) {
         if (D_0032B390.Unknown3704 == 1 || D_0032B390.Roster.Unknown320 == 6 || D_0032B390.Roster.Unknown320 == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
         } else if (D_0032B390.Unknown370C == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) cRiderRankingLoad);
-        } else if (D_0032B390.func_00164288() == 1) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c1PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
+        } else if (D_0032B390.countPlayers() == 1) {
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
         } else {
-            cAppMan::getAppMan()->func_0017C6B8(new ("FELoad", 0x10) c2PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
         }
     } else if (D_0032B390.Unknown3710 == 1) {
-        cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cFELoadFromQuit(1));
-    } else if (D_0032B390.func_00164288() == 1) {
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
+    } else if (D_0032B390.countPlayers() == 1) {
         if (D_0032B390.Roster.Unknown31C == 10) {
-            cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cTrickTutorialLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
         } else {
-            cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c1PTrackLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
         }
     } else {
-        cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c2PTrackLoad);
+        cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
     }
     Unknown110 = 1;
 }
@@ -102,11 +102,11 @@ INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot6__12cVideoModule);
 #ifdef SKIP_ASM
 int cVideoModule::unknownSlot6()
 {
-    if (!D_00337C58->Unknown724->IsRenderReady()) {
+    if (!cAppMan::TheAppMan->Unknown724->IsRenderReady()) {
         return 0;
     }
     Player->unknownSlot3(-1);
-    D_00337C58->Unknown724->DrawFrame();
+    cAppMan::TheAppMan->Unknown724->DrawFrame();
     return 1;
 }
 #endif
@@ -114,12 +114,29 @@ int cVideoModule::unknownSlot6()
 INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$__12cVideoModulePCci);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot3__12cVideoModule);
-#ifdef SKIP_ASM
-int cVideoModule::unknownSlot3()
-{
-    return Unknown04;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_001864F8", _vt$12cVideoModule);
 
+INCLUDE_ASM("_Unknown/tu_001864F8", __tf12cVideoModule);
+
+INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B00);
+
+INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B28);
+
+INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B68__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete, once more.
+void func_00186B68(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < gBlockMan.Size;
+    }
+    if (inPool) {
+        func_0023D420(&gBlockMan, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

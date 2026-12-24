@@ -1,8 +1,5 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "bxobjnode.h"
-#endif
 #include "bx/bxobjnode.h"
 #include "realmem.h"
 #include "ai/ai.h"
@@ -67,8 +64,8 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
     } else {
         SortIndex = nextSortIndex();
     }
-    if (D_00337C58->Unknown730 != 0) {
-        SectionId = D_00337C58->Unknown730->Unknown1C->Tick;
+    if (cAppMan::TheAppMan->Unknown730 != 0) {
+        SectionId = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick;
     } else {
         SectionId = 0;
     }
@@ -124,18 +121,18 @@ void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D260__14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", writeSortIndices__14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBxReplayFrame::func_0017D260()
+void cBxReplayFrame::writeSortIndices()
 {
     write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeSortIndex), 4);
     write(reinterpret_cast<const char*>(&cBxSortObjNode::ObjNodeNoSortIndex), 4);
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D2A0__14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", readSortIndices__14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBxReplayFrame::func_0017D2A0()
+void cBxReplayFrame::readSortIndices()
 {
     read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeSortIndex), 4);
     read(reinterpret_cast<char*>(&cBxSortObjNode::ObjNodeNoSortIndex), 4);
@@ -267,19 +264,19 @@ void cBucketMan::unlink(cBxObjNode* node)
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D740__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", moveToBucket__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
-void cBucketMan::func_0017D740(cBxObjNode* node, int bucket)
+void cBucketMan::moveToBucket(cBxObjNode* node, int bucket)
 {
     remove(node);
     add(node, bucket);
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D788__10cBucketManii);
+INCLUDE_ASM("bx/bxobjnode", moveBucket__10cBucketManii);
 #ifdef SKIP_ASM
 // Moves every node of fromBucket to bucket, then merges the bucket if it is collecting new nodes.
-void cBucketMan::func_0017D788(int bucket, int fromBucket)
+void cBucketMan::moveBucket(int bucket, int fromBucket)
 {
     cBxObjNode* node = first(fromBucket);
     while (node != 0) {
@@ -370,12 +367,12 @@ void cBucketMan::updateBucket(int bucket)
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017D9D8__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", renderBucket__10cBucketMani);
 #ifdef SKIP_ASM
-void cBucketMan::func_0017D9D8(int bucket)
+void cBucketMan::renderBucket(int bucket)
 {
     for (cBxObjNode* node = first(bucket); node; node = next(node, bucket)) {
-        node->func_0017DF00();
+        node->render();
     }
 }
 #endif
@@ -402,10 +399,10 @@ void cBucketMan::setsortflag(int bucket)
 }
 #endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DB00__10cBucketManii);
+INCLUDE_ASM("bx/bxobjnode", limitBucket__10cBucketManii);
 #ifdef SKIP_ASM
 // Deletes the nodes with the lowest section ids until fewer than count nodes are left in the bucket.
-void cBucketMan::func_0017DB00(int bucket, int count)
+void cBucketMan::limitBucket(int bucket, int count)
 {
     int numNodes;
     do {
@@ -444,16 +441,11 @@ INCLUDE_ASM("bx/bxobjnode", equal__C14cBxSortObjNodeP10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", compare__C14cBxSortObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", render__14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", update__14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxSortObjNode);
-#ifdef SKIP_ASM
-cBxSortObjNode::~cBxSortObjNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("bx/bxobjnode", _vt$14cBxSortObjNode);
 
@@ -469,18 +461,13 @@ INCLUDE_ASM("bx/bxobjnode", func_0017DD88__14cBxTypeObjNodei);
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DD98__14cBxTypeObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DDA0__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", shouldRebound__14cBxTypeObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", render__14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", update__14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxTypeObjNode);
-#ifdef SKIP_ASM
-cBxTypeObjNode::~cBxTypeObjNode()
-{
-}
-#endif
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNode);
 
@@ -502,11 +489,11 @@ INCLUDE_ASM("bx/bxobjnode", equal__C10cBxObjNodeP10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", compare__C10cBxObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", render__10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", update__10cBxObjNode);
 
-// The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
+// The default constructor: defined inline in bxobjnode.h, written here because the class has its vtable here.
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
 
 INCLUDE_RODATA("bx/bxobjnode", D_00386698);
@@ -518,8 +505,8 @@ INCLUDE_ASM("bx/bxobjnode", func_0017DF70__FPv);
 // Frees a block: back to the game's pool if it came from there, otherwise to REAL (as func_001DB970 does).
 void func_0017DF70(void* block)
 {
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
+    if (isInPool(&gBlockMan, block)) {
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -531,8 +518,8 @@ INCLUDE_ASM("bx/bxobjnode", func_0017DFB0__FPv);
 // The same code again.
 void func_0017DFB0(void* block)
 {
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
+    if (isInPool(&gBlockMan, block)) {
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

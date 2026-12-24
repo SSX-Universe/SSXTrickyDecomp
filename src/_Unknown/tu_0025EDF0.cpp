@@ -29,8 +29,10 @@ int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
 void func_002606F8(cAIUnknownRefMan* man, const char* name);
 void func_00260898(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
-void func_0025F598(cObjUnknown346488* obj, const char* name);
-void func_0025FD40(cObjUnknown346488* obj);
+// Descriptive name: Loads a course's script file.
+void loadCourseScripts(cObjUnknown346488* obj, const char* name);
+// Descriptive name: Frees the course's scripts, polygon models and sphere trees.
+void freeCourseScripts(cObjUnknown346488* obj);
 
 #endif
 
@@ -45,7 +47,8 @@ struct tSpecularMap {
 #ifdef SKIP_ASM
 extern tSpecularMap D_00346F60[24]; // two for each course: garis and garie, snows and snowe, ...
 
-extern tInstanceScripts D_003D2D70; // what an instance has when the course has no script file
+// Descriptive name: What an instance has when the course has no script file.
+extern tInstanceScripts gDefaultInstanceScripts; // what an instance has when the course has no script file
 
 // The head of a packed collision mesh; its faces, vertices and normals follow (descriptive name).
 struct tPackedMesh {
@@ -59,11 +62,12 @@ INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B50);
 
 INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B58);
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", loadCourse__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
 // Loads a course, or with -1 the front end's scene.
-void func_0025EDF0(cObjUnknown346488* obj, int course)
+// Descriptive name: Loads a course's files.
+void loadCourse(cObjUnknown346488* obj, int course)
 {
     char groupFile[0x80];
     char courseFile[0x80];
@@ -74,7 +78,7 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
     char lightmapFile[0x80];
     char lightmapName[0x80];
 
-    obj->func_00260F90();
+    obj->clearGroups();
     obj->UnknownAC8 = 0;
     for (int i = 0; i < 512; i++) {
         obj->Unknown2C8[i] = -1;
@@ -101,7 +105,7 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
         }
     }
 
-    cPS2GraphicsMan* graphicsMan = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->Unknown724;
     int map;
     switch (course == -1 ? 12 : D_0032B390.Roster.Unknown31C) {
     case 0:
@@ -147,14 +151,14 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
     int specular;
     SHAPE* shape = SHAPE_locatez(maps, D_00346F60[map * 2].Name);
     if (!shape) {
-        specular = D_00337C58->Unknown30->Textures[35];
+        specular = cAppMan::TheAppMan->Unknown30->Textures[35];
     } else {
         specular = graphicsMan->AddTexture(shape, D_00346F60[map * 2].Name, D_00346F60[map * 2].LockType);
     }
     int environment;
     shape = SHAPE_locatez(maps, D_00346F60[map * 2 + 1].Name);
     if (!shape) {
-        environment = D_00337C58->Unknown30->Textures[36];
+        environment = cAppMan::TheAppMan->Unknown30->Textures[36];
     } else {
         environment = graphicsMan->AddTexture(shape, D_00346F60[map * 2 + 1].Name, D_00346F60[map * 2 + 1].LockType);
     }
@@ -164,7 +168,7 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
 
     const char* name = "ssxfe";
     if (course != -1) {
-        name = func_00186350(&D_00337C58->Unknown64, course);
+        name = getModelEntryName(&cAppMan::TheAppMan->Unknown64, course);
     }
     if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
         sprintf(pathFile, "|data/models/%s%s", name, ".sop");
@@ -187,39 +191,39 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
     }
     sprintf(lightmapFile, "|data/models/%s%s", lightmapName, ".ssh");
 
-    obj->FwdDiffCache.func_00251EF8(numSlots);
+    obj->FwdDiffCache.Init(numSlots);
     tPS2TGroupData* groups = static_cast<tPS2TGroupData*>(FILE_loadpack(groupFile, 0));
     tResolveFile* file = static_cast<tResolveFile*>(FILE_loadpack(courseFile, 0));
     int error = reinterpret_cast<cCourseResolve*>(obj)->ResolveData_(groups, file);
-    func_0025F598(obj, scriptFile);
+    loadCourseScripts(obj, scriptFile);
     if (!error) {
         func_00255DF0(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tPS2CourseData*>(file));
     }
     func_002606F8(&obj->Resolver.RefMan, textureFile);
     func_00260898(&obj->Resolver.RefMan, lightmapFile);
-    D_00337CE8.func_001859C0();
+    D_00337CE8.init();
     if (course != -1) {
-        D_00337CE8.func_00185B18(D_0032B390.Roster.Unknown31C);
+        D_00337CE8.loadCourse(D_0032B390.Roster.Unknown31C);
     }
     cLightMan::TheLightMan->Init(file->NumLights);
     cLightMan::TheLightMan->CreateLights(reinterpret_cast<tLightRecord*>(file->LightsOffset), file->NumLights, 0);
 
     if (course != -1) {
-        D_00337FB8.loadPaths(pathFile);
+        gPaths.loadPaths(pathFile);
         obj->WorldSound = new ("cWorldSound", 0) cWorldSound(false);
         obj->WorldSound->InitWorldAudioFile(audioFile);
     } else {
         // Every instance of the front end's scene starts with the flags 0x102.
-        for (int i = 0; i < D_00346488.Resolver.RefMan.Table->Count; i++) {
+        for (int i = 0; i < gCourseData.Resolver.RefMan.Table->Count; i++) {
             tPS2TGroup* group;
             if (i == 0xFFFF) {
                 group = 0;
             } else {
-                group = static_cast<tPS2TGroup*>(D_00346488.Resolver.RefMan.Table->Objects[i]);
+                group = static_cast<tPS2TGroup*>(gCourseData.Resolver.RefMan.Table->Objects[i]);
             }
             if (group) {
                 tPS2INode* inodes = group->Unknown38INodes;
-                for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
+                for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
                     tPS2INode* inode = &inodes[j];
                     if (inode) {
                         tInstanceRecord** refs = inode->Models;
@@ -238,40 +242,41 @@ void func_0025EDF0(cObjUnknown346488* obj, int course)
             }
         }
     }
-    func_00149A88();
+    cUVScrollNode::clearUVScrollModels();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F498__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", freeCourse__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
 // Frees the course; keepPaths is set for the front end's scene, which has neither paths nor sounds.
-void func_0025F498(cObjUnknown346488* obj, int keepPaths)
+// Descriptive name: Frees what loadCourse loaded, on request without the paths.
+void freeCourse(cObjUnknown346488* obj, int keepPaths)
 {
     cLightMan::TheLightMan->Purge();
     if (!keepPaths) {
-        D_00337FB8.purgePaths();
+        gPaths.purgePaths();
         obj->WorldSound->PurgeWorldAudioFile();
         delete obj->WorldSound;
     }
     for (int i = 0; i < 512; i++) {
         obj->Unknown2C8[i] = -1;
     }
-    D_00337CE8.func_00185A28();
+    D_00337CE8.freeAll();
     char* table = reinterpret_cast<char*>(obj->Resolver.RefMan.Table);
     char* header = reinterpret_cast<char*>(obj->Resolver.RefMan.Header);
     delete[] table;
     delete[] header;
     reinterpret_cast<cCourseResolve*>(obj)->InitCopy2_();
-    obj->FwdDiffCache.func_00251D18();
-    func_0025FD40(obj);
+    obj->FwdDiffCache.release();
+    freeCourseScripts(obj);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598__FP17cObjUnknown346488PCc);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", loadCourseScripts__FP17cObjUnknown346488PCc);
 #ifdef SKIP_ASM
 // The packed sphere trees and collision meshes of one list of the course's script file.
 // Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
-// func_0025F598 falls to 99.9% (the first counting loop adds the index first).
+// loadCourseScripts falls to 99.9% (the first counting loop adds the index first).
 inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
 {
     return &scripts->SphereTreeLists[index];
@@ -283,26 +288,26 @@ inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
 }
 
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
-void func_0025F598(cObjUnknown346488* obj, const char* name)
+void loadCourseScripts(cObjUnknown346488* obj, const char* name)
 {
-    MEM_fill(&D_003D2D70, 0, sizeof(tInstanceScripts));
-    D_003D2D70.Unknown00 = 1000.0f;
-    D_003D2D70.Unknown04 = 0.5f;
-    D_003D2D70.Index = -1;
-    D_003D2D70.Unknown12 = -1;
-    D_003D2D70.Flags |= 1;
-    D_003D2D70.Flags &= 0xFFFFFFFB;
-    D_003D2D70.Flags |= 2;
-    D_003D2D70.Flags <<= 16;
-    D_003D2D70.SurfaceType = -1;
+    MEM_fill(&gDefaultInstanceScripts, 0, sizeof(tInstanceScripts));
+    gDefaultInstanceScripts.Unknown00 = 1000.0f;
+    gDefaultInstanceScripts.Unknown04 = 0.5f;
+    gDefaultInstanceScripts.Index = -1;
+    gDefaultInstanceScripts.Unknown12 = -1;
+    gDefaultInstanceScripts.Flags |= 1;
+    gDefaultInstanceScripts.Flags &= 0xFFFFFFFB;
+    gDefaultInstanceScripts.Flags |= 2;
+    gDefaultInstanceScripts.Flags <<= 16;
+    gDefaultInstanceScripts.SurfaceType = -1;
 
     int i;
     tInstanceRecord* inst;
     int numInstances = obj->Resolver.RefMan.Header->Count;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.func_00254A28(i));
-        inst->UnknownEC = &D_003D2D70;
-        inst->m_iFlags = D_003D2D70.Flags;
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.getInstance(i));
+        inst->UnknownEC = &gDefaultInstanceScripts;
+        inst->m_iFlags = gDefaultInstanceScripts.Flags;
     }
     if (!FILE_exists(name)) {
         return;
@@ -335,7 +340,7 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 
     int* index = obj->Scripts->InstanceIndices;
     for (i = 0; i < numInstances; i++) {
-        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.func_00254A28(i));
+        inst = reinterpret_cast<tInstanceRecord*>(obj->Resolver.RefMan.getInstance(i));
         tInstanceScripts* scripts = &obj->Scripts->InstanceScripts[*index++];
         inst->UnknownEC = scripts;
         inst->m_iFlags = scripts->Flags;
@@ -349,7 +354,7 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 
     int numRails = obj->Scripts->NumRails;
     for (i = 0; i < numRails; i++) {
-        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.RefMan.func_00254B20(i));
+        tRailResource* rail = reinterpret_cast<tRailResource*>(obj->Resolver.RefMan.getSpline(i));
         tRailScript script = obj->Scripts->Rails[i];
         rail->Unknown24 = script.Unknown4;
         rail->Flags = (script.Flags & 0xFFFF0000) | (script.Flags >> 16);
@@ -422,10 +427,10 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FD40__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", freeCourseScripts__FP17cObjUnknown346488);
 #ifdef SKIP_ASM
-// Frees what func_0025F598 loaded.
-void func_0025FD40(cObjUnknown346488* obj)
+// Frees what loadCourseScripts loaded.
+void freeCourseScripts(cObjUnknown346488* obj)
 {
     if (obj->Scripts) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
@@ -452,9 +457,9 @@ void func_0025FD40(cObjUnknown346488* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", getWScriptHeaderId__FP17cObjUnknown346488P15tInstanceRecordi);
 #ifdef SKIP_ASM
-int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
+int getWScriptHeaderId(cObjUnknown346488* table, tInstanceRecord* inst, int index)
 {
     if (!inst->UnknownEC) {
         return -1;
@@ -468,9 +473,9 @@ int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FEB8__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", getWScriptScript__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
-tScriptData* func_0025FEB8(cObjUnknown346488* table, int script)
+tScriptData* getWScriptScript(cObjUnknown346488* table, int script)
 {
     tCourseScripts* scripts = table->Scripts;
     return &scripts->Scripts[script];
@@ -498,9 +503,9 @@ void func_0025FED0(cAIUnknownRefMan* man, void* object)
                         inst->m_pActiveNode->func_0013B7C0();
                     }
                 } else {
-                    int script = func_0025FE78(reinterpret_cast<cObjUnknown346488*>(man), inst, 0);
+                    int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 0);
                     if (script != -1) {
-                        func_0013D538(script, inst);
+                        startScript(script, inst);
                     }
                 }
             }
@@ -553,9 +558,9 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
                 if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == 5) {
                     continue;
                 }
-                int script = func_0025FE78(reinterpret_cast<cObjUnknown346488*>(man), inst, 2);
+                int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 2);
                 if (script != -1) {
-                    func_0013D538(script, inst);
+                    startScript(script, inst);
                 } else if (inst->m_pActiveNode) {
                     inst->m_pActiveNode->loseFocus();
                 }
@@ -579,8 +584,8 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     int minY = 0x7FFFFFFF;
     int maxX = 0;
     int maxY = 0;
-    obj->func_00260F90();
-    cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
+    obj->clearGroups();
+    cAIUnknownRefTable* table = gCourseData.Resolver.RefMan.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
     int x = EA::Math::floatToInt((viewX - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
@@ -602,7 +607,7 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
                 obj->Resolver.RefMan.Table->Objects[clampCell(i, 0, obj->Resolver.RefMan.Table->Unknown2C - 1)
                                              + clampCell(j, 0, obj->Resolver.RefMan.Table->Unknown30 - 1) * obj->Resolver.RefMan.Table->Unknown2C]);
             if (group) {
-                obj->func_00260F98(group);
+                obj->addGroup(group);
             }
         }
     }
@@ -614,14 +619,14 @@ INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260458__FP17cObjUnknown346488PC14cAIU
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
 void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.func_0025ECB8(i)) != 0; i++) {
+    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
         t4Vector min;
         t4Vector max;
         min = t4Vector(group->BBoxMin[0], group->BBoxMin[1], group->BBoxMin[2], 1.0f);
         max = t4Vector(group->BBoxMax[0], group->BBoxMax[1], group->BBoxMax[2], 1.0f);
-        int clip = graphics->func_001E1B10(min, max);
+        int clip = graphics->ClipBoxToView(min, max);
         group->NodesInView = 0;
         group->NodesWhollyInView = 0;
         switch (clip) {
@@ -631,12 +636,12 @@ void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float val
         case 1:
             break;
         case 2:
-            for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
+            for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
                 tPS2INode* inode = &group->Unknown38INodes[j];
                 if (!inode->isEmpty()) {
                     t4Vector nodeMin(*reinterpret_cast<const t3Vector*>(inode->BBoxMin), 1.0f);
                     t4Vector nodeMax(*reinterpret_cast<const t3Vector*>(inode->BBoxMax), 1.0f);
-                    switch (graphics->func_001E1B10(nodeMin, nodeMax)) {
+                    switch (graphics->ClipBoxToView(nodeMin, nodeMax)) {
                     case 0:
                         group->NodesInView |= 1 << j;
                         group->NodesWhollyInView |= 1 << j;
@@ -663,7 +668,7 @@ void func_002606F8(cAIUnknownRefMan* man, const char* name)
     func_002609D0(man, name, &textures);
     int count = man->Header->Unknown14;
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef48* material = man->func_00254AF0(i);
+        tAIUnknownRef48* material = man->getMaterial(i);
         for (int j = 0; j < 4; j++) {
             if (material->Unknown00[j] >= 0) {
                 material->Unknown00[j] = textures[material->Unknown00[j]];
@@ -681,7 +686,7 @@ void func_002606F8(cAIUnknownRefMan* man, const char* name)
     }
     int patches = man->Header->Unknown08;
     for (int n = 0; n < patches; n++) {
-        tAIUnknownRef1C0* patch = man->func_002549F8(n);
+        tAIUnknownRef1C0* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
             if (patch->Unknown1B0[m] >= 0 && ((patch->Unknown1AC >> (m * 3)) & 7) == 1) {
                 patch->Unknown1B0[m] = textures[patch->Unknown1B0[m]];
@@ -700,7 +705,7 @@ void func_00260898(cAIUnknownRefMan* man, const char* name)
     bool loaded = func_002609D0(man, name, &textures) != 0;
     int count = man->Header->Unknown08;
     for (int i = 0; i < count; i++) {
-        tAIUnknownRef1C0* patch = man->func_002549F8(i);
+        tAIUnknownRef1C0* patch = man->getPatch(i);
         for (int j = 0; j < 4; j++) {
             if (patch->Unknown1B0[j] >= 0 && ((patch->Unknown1AC >> (j * 3)) & 7) == 5) {
                 if (loaded) {
@@ -733,7 +738,7 @@ INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609B0__FP16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id)
 {
-    return reinterpret_cast<tRailResource*>(man->func_00254B20(id));
+    return reinterpret_cast<tRailResource*>(man->getSpline(id));
 }
 #endif
 
@@ -753,7 +758,7 @@ int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures)
         SHAPE_name(file, i, shapeName);
         SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(file, i));
         if (shape) {
-            ids[i] = D_00337C58->Unknown724->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
+            ids[i] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
         }
     }
     REAL__MEM_free(file);

@@ -10,7 +10,7 @@
 //
 // The matrix goes in by address, as in SSX 3's helpers, so the compiler isn't told that the asm reads its contents.
 // vu0ProjectToScreen also takes it as an "m" input, which says so. The other three can't: retail reuses the register
-// the address came from, and with the extra input ProjectToClip and func_001E1E68 don't; in vu0CalcSortZ it's one more
+// the address came from, and with the extra input ProjectToClip and ClipBoxToGuardBand don't; in vu0CalcSortZ it's one more
 // use of the graphics manager, which swaps two registers in cPS2FogVolume::unknownSlot3. All four are
 // volatile, and their callers pass a member or their own reference parameter, never a local that was just written.
 //

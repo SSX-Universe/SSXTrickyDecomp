@@ -3,7 +3,7 @@
 #define AI_AIMANAGER_H
 
 // The AI manager and the two nodes that run before and after the game's update. Only ai/ai.h includes this, at its
-// end. The inline members have out-of-line copies in ai/aistate and _Unknown/tu_00114C00 (#pragma implementation there).
+// end. The inline members have out-of-line copies in ai/aistate (#pragma implementation there).
 #pragma interface
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
@@ -16,32 +16,46 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     virtual void setAIState(tAIState state);
-    virtual void func_001108F0();
-    virtual void func_00110BF8();
-    virtual void func_00112550();
-    virtual void func_00110FA0();
+    virtual void init();
+    virtual void InitPlayers();
+    // Descriptive name: starts the scripts of the present kind of event: freeride, race or showoff.
+    virtual void startModeScripts();
+    virtual void shutdown();
     virtual void func_00111108(int arg1, int arg2);
-    virtual void func_001114D0();
+    // Descriptive name: empties the buckets of effects and starts the race again.
+    virtual void restart();
     virtual void func_00111560();
-    virtual void func_00111820(int arg);
-    virtual void func_00111708();
-    virtual void func_00111738(int arg);
-    void func_00112920();
+    // Descriptive name: ranks the riders at the end of a race and keeps what each did for the results.
+    virtual void rankRiders(int arg);
+    // Descriptive name: starts the race by going to the state AIS_StartRace.
+    virtual void startRace();
+    // Descriptive name: ends the race or the replay of one, and ranks the riders.
+    virtual void finishRace(int arg);
+    // Descriptive name: loads the riders' models one after the other.
+    void updateModelLoad();
     void forceAIState(tAIState state);
     int func_00112848();
     void func_00113A88();
     void func_00113BB0();
     void func_00113BC0();
-    void func_00113BD0();
+    // Descriptive name: leaves the results and starts the event again.
+    void endRestart();
     void func_00113BE0();
-    cPlayer* func_001148E8(int arg);
+    // Descriptive name: the player who uses the pad, or the first one.
+    cPlayer* getPlayerByPad(int arg);
     void func_00110980();
-    int func_001109B0();
-    void func_00110A40();
-    int func_00110AB8();
-    int func_00110F28(int arg);
-    void func_001117F0();
-    bool func_001148D0();
+    // Descriptive name: gives the sound system the sounds of the mode's parts.
+    int loadRaceSounds();
+    // Descriptive name: starts the camera script of the mode's view.
+    void startRaceView();
+    // Descriptive name: whether a player has pressed the button to skip the scene.
+    int checkSkip();
+    // Descriptive name: whether a rider is steered with the pad, or in a replay whether it is the pad that controls it.
+    int isPadInUse(int arg);
+    // Descriptive name: ends the lesson by going to the state AIS_EndLesson.
+    void endLesson();
+    // Descriptive name: whether the game mode is the lesson mode (6).
+    bool isLessonMode();
 
     // The declaration order is the reverse of the copies' order in retail (0x114BA8-0x114BF8).
     tAIState func_00114BF8() { return CurrentAIState; }
@@ -73,7 +87,7 @@ public:
     /* 0x6C */ cInput* Unknown6C[4];
     /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
     /* 0x80 */ int Unknown80; // the number of computer riders (func_00115100)
-    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (func_001785C0)
+    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (startReplayCamera)
     /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
     /* 0x8C */ cPlayer* Unknown8C[4];
     /* 0x9C */ cComputer* Unknown9C[6];
@@ -104,7 +118,8 @@ public:
     cPostAI(int bucket) : cBxObjNode(bucket) {}
     virtual ~cPostAI() {}
     virtual void update();
-    void func_001147F8();
+    // Descriptive name: poses the riders' models after they have moved, and sorts the boxes of all nodes.
+    void poseRiders();
 };
 
 #endif /* AI_AIMANAGER_H */

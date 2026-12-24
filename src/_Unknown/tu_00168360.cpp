@@ -11,7 +11,7 @@ INCLUDE_ASM("_Unknown/tu_00168360", __16cAIUnknown32ECF0);
 // Fills the table that finds the variants of a record in D_0032F468, and says which riders play its parts.
 cAIUnknown32ECF0::cAIUnknown32ECF0()
 {
-    func_001686A8();
+    reset();
     // The record of each variant.
     short records[901] = {
         0x78, 0x79, 0x7A, 0x7B, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE,
@@ -134,9 +134,9 @@ cAIUnknown32ECF0::~cAIUnknown32ECF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168360", func_001686A8__16cAIUnknown32ECF0);
+INCLUDE_ASM("_Unknown/tu_00168360", reset__16cAIUnknown32ECF0);
 #ifdef SKIP_ASM
-void cAIUnknown32ECF0::func_001686A8()
+void cAIUnknown32ECF0::reset()
 {
     for (int i = 0; i < 5; i++) {
         Others.Riders[i] = RIDER_COUNT;

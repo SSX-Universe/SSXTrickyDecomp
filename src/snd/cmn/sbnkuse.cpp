@@ -18,8 +18,8 @@ int SNDbankinuse(int bank)
         return -8;
     }
     SNDSYS_entercritical();
-    for (i = 0; i < D_00350FB8.voicestotal; i++) {
-        CHANPUB* chan = &D_00350FB8.chan[i];
+    for (i = 0; i < sndgs.voicestotal; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
         if (chan->bhandle == bank && SNDover(chan->handle) == 0) {
             inuse = 1;
             break;

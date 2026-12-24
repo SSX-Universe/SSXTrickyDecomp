@@ -528,27 +528,6 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
            boxMin.Vector.Y <= position.Vector.Y && position.Vector.Y <= boxMax.Vector.Y;
 }
 
-t4Vector func_00178078(const t4Matrix& m, const t4Vector& v); // the product, out of line
-
-// Turns a matrix of a rotation and a translation into its inverse. Descriptive name.
-inline void invertRigid(t4Matrix& m)
-{
-    float swapped = m.Rows[0].Vector.Y;
-    m.Rows[0].Vector.Y = m.Rows[1].Vector.X;
-    m.Rows[1].Vector.X = swapped;
-    swapped = m.Rows[0].Vector.Z;
-    m.Rows[0].Vector.Z = m.Rows[2].Vector.X;
-    m.Rows[2].Vector.X = swapped;
-    swapped = m.Rows[1].Vector.Z;
-    m.Rows[1].Vector.Z = m.Rows[2].Vector.Y;
-    m.Rows[2].Vector.Y = swapped;
-    t4Vector position = -1.0f * getMatrixPosition(m);
-    position.Vector.W = 0.0f;
-    position = func_00178078(m, position);
-    position.Vector.W = 1.0f;
-    m.Rows[3] = position;
-}
-
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
 inline bxSphereTree* getMeshTree(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
 {
@@ -562,9 +541,9 @@ inline const tPolyModelMesh* getMeshPolyModel(cObjUnknown346488* table, const tI
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the animation node a controller node is part of
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259030__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getGroundHeight__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
 #ifdef SKIP_ASM
-int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
+int getGroundHeight(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
 {
     t4Vector start = position;
     t4Vector end = position;
@@ -594,7 +573,7 @@ int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* hei
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
     // How far along the line the nearest hit is, negative without one. The match needs it (98.4% without).
-    float hitParam = func_0025AFF8(table, &line, &info, 0);
+    float hitParam = terrainIntersect(table, &line, &info, 0);
     int found = 0;
     if (hitParam >= 0.0f) {
         *height = info.Ipos.Vector.Z;
@@ -608,7 +587,7 @@ int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* hei
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259330__FP17cObjUnknown346488RC8t4VectorT1P14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", splineIntersect__FP17cObjUnknown346488RC8t4VectorT1P14tIntersectInfo);
 #ifdef SKIP_ASM
 // Descriptive names (each is inlined several times below).
 inline bool isNear(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& position, float radius)
@@ -641,7 +620,7 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
-bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
+bool splineIntersect(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
 {
     bool found = false;
     float nearest = 0.0f;
@@ -655,7 +634,7 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
         for (int y = minY; y <= maxY; y++) {
             const tPS2TGroup* group = getGroup(table, x, y);
             if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, 300.0f)) {
-                for (int i = 0; i < D_00346488.Resolver.RefMan.Table->NumINodes; i++) {
+                for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumINodes; i++) {
                     const tPS2INode* node = &group->Unknown38INodes[i];
                     if (!node->isEmpty() &&
                         isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
@@ -887,7 +866,7 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
                      table->Resolver.RefMan.Table->Unknown08,
                  0.0f, 1.0f));
     const tPS2INode* node =
-        table->func_00260D08(group, x - centre.Vector.X, y - centre.Vector.Y);
+        table->getINodeInGroup(group, x - centre.Vector.X, y - centre.Vector.Y);
     const tLightRef* lights = node->LightsCrossing;
     bool tinted = false;
     tBoarderRenderVector tint;
@@ -1012,9 +991,9 @@ int func_0025AF70(float* values, const tBoarderRenderVector* colour)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025AFF8__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP8tIntHint);
+INCLUDE_ASM("_Unknown/tu_00257DC0", terrainIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP8tIntHint);
 #ifdef SKIP_ASM
-float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint)
+float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint)
 {
     float best = 1.0e20f;
     float ideal = test->GetIdealParam();
@@ -1036,7 +1015,7 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
             tPS2TGroup* group = getGroup(table, x, y);
             if (group && test->IsInBox(asVector(group->BBoxMin), asVector(group->BBoxMax))) {
                 const tPS2INode* node = group->Unknown38INodes;
-                for (int i = 0; i < D_00346488.Resolver.RefMan.Table->NumINodes; i++, node++) {
+                for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumINodes; i++, node++) {
                     int numModels = noGems ? node->NumModelsInside : node->NumModelsAndGemsInside;
                     if ((node->NumPatchesInside || numModels) &&
                         test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
@@ -1045,7 +1024,7 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                             const tPatchRecord* patch = reinterpret_cast<const tPatchRecord*>(patches->Pointer);
                             if ((patch->Unknown1AC >= 0 || !noGems) && patch->Unknown1A8 != 0x11 &&
                                 test->IsInBox(patch->m_fvMin, patch->m_fvMax)) {
-                                D_00346488.func_0025C750(patch, &diff);
+                                gCourseData.func_0025C750(patch, &diff);
                                 if (test->IsPatchInt(patch, diff, point, normal, t, hint)) {
                                     if (hint) {
                                         hint->Unknown10 = getGroupIndex(table, x, y);
@@ -1073,7 +1052,7 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                             tInstanceRecord* inst = models[j];
                             if (inst->UnknownEC->SurfaceType != -1 && (inst->m_iFlags & 0x20) &&
                                 test->IsInBox(inst->m_fvMin, inst->m_fvMax)) {
-                                float t = func_0025BF48(table, test, &hit, inst);
+                                float t = instanceIntersect(table, test, &hit, inst);
                                 if (t >= 0.0f && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal) &&
                                     !test->func_0025D7A8(hit.Inorm, t)) {
                                     *info = hit;
@@ -1093,11 +1072,11 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025B878__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", staticObjectIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
+float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
-    int numINodes = D_00346488.Resolver.RefMan.Table->NumINodes;
+    int numINodes = gCourseData.Resolver.RefMan.Table->NumINodes;
     int minX;
     int minY;
     int maxX;
@@ -1151,7 +1130,7 @@ float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                                 } else if (!test->IsInBox(inst->m_fvMin, inst->m_fvMax)) {
                                     continue;
                                 }
-                                float t = func_0025BF48(table, test, info, inst);
+                                float t = instanceIntersect(table, test, info, inst);
                                 if (t >= 0.0f) {
                                     return t;
                                 }
@@ -1166,9 +1145,9 @@ float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tInters
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025BF48__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP15tInstanceRecord);
+INCLUDE_ASM("_Unknown/tu_00257DC0", instanceIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP15tInstanceRecord);
 #ifdef SKIP_ASM
-float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
+float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
 {
     float best = 1.0e20f;
     int method = inst->UnknownEC->Method;
@@ -1206,7 +1185,7 @@ float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tInters
         }
         t4Matrix world = matrices[i] * *root;
         t4Matrix inverse = world;
-        invertRigid(inverse);
+        inverse.transposeInverse();
         if (i != 0) {
             test->UnTransform();
         }
@@ -1260,10 +1239,10 @@ INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025C690__FP17cObjUnknown346488P19cWorl
 #ifdef SKIP_ASM
 bool func_0025C690(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
-    if (func_0025AFF8(&D_00346488, test, info, 0) > 0.0f) {
+    if (terrainIntersect(&gCourseData, test, info, 0) > 0.0f) {
         return true;
     }
-    if (func_0025B878(&D_00346488, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & 0x80) &&
+    if (staticObjectIntersect(&gCourseData, test, info) > 0.0f && info->Inst && (info->Inst->m_iFlags & 0x80) &&
         info->Inst->UnknownEC->Unknown00 != 0.0f) {
         return true;
     }
@@ -1275,7 +1254,7 @@ INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025C750__17cObjUnknown346488PC12tPatch
 #ifdef SKIP_ASM
 void cObjUnknown346488::func_0025C750(const tPatchRecord* patch, tAIFwdDiff** diff)
 {
-    FwdDiffCache.func_00251F50(patch, diff);
+    FwdDiffCache.GetFwdDiff(patch, diff);
 }
 #endif
 

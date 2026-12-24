@@ -3,7 +3,7 @@
 #define AI_BOARDERCMD_H
 
 // One frame's command for a rider (SSX 3's name; there it is a union of the controls' own layouts too, named as below).
-// cBoarder::func_00122E50 fills it in, cBoarderHandler::func_0011C9A0 gives it to the control in use and cReplayCache
+// cBoarder::getControlCmd fills it in, cBoarderHandler::updateControl gives it to the control in use and cReplayCache
 // records it. The bump, fakie, landing, gate-to-base, prewind, rail slide and wipe-out controls read the cruise layout.
 union tControlCmd {
     struct {

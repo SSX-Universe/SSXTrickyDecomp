@@ -4,20 +4,23 @@ struct tSleeper {
     /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
     /* 0x4 */ int thread;
 };
-extern tSleeper D_0034F5F8[256];
+// Descriptive name: The threads sleeping until a tick (256 slots).
+extern tSleeper gSleepers[256];
 
 #ifdef SKIP_ASM
 #include "realthread.h"
 #include "eekernel.h"
-#include "realmem.h"
+#include "realmemlib.h"
 #include "realtimer.h"
 #include "synctask.h"
 
 // Descriptive name: a sleeping thread (THREAD_yieldticks).
 
-extern int D_003BBB30;   // the main thread's id
-extern int D_003BBA48;   // the lock of D_0034F5F8
-extern void* D_003BBA4C; // the stack of the last thread that ended, until func_002CEE88 frees it
+// Descriptive name: The main thread's id.
+extern int gMainThreadId;   // the main thread's id
+extern int D_003BBA48;   // the lock of gSleepers
+// Descriptive name: The stack of the last thread that ended, until it is freed.
+extern void* gEndedThreadStack; // the stack of the last thread that ended, until func_002CEE88 frees it
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
@@ -25,8 +28,8 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
 // The synchronous task THREAD_exit queues: frees the ended thread's stack.
 int func_002CEE88(void)
 {
-    REAL__MEM_free(D_003BBA4C);
-    D_003BBA4C = 0;
+    REAL__MEM_free(gEndedThreadStack);
+    gEndedThreadStack = 0;
     SYNCTASK_del(func_002CEE88);
     return 0;
 }
@@ -36,8 +39,8 @@ INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);
 #ifdef SKIP_ASM
 void THREAD_init(int)
 {
-    D_003BBB30 = GetThreadId();
-    ChangeThreadPriority(D_003BBB30, 100);
+    gMainThreadId = GetThreadId();
+    ChangeThreadPriority(gMainThreadId, 100);
     D_003BBA48 = func_002CF468();
 }
 #endif
@@ -106,10 +109,10 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CF068);
 void func_002CF068(void)
 {
     int waiting = 0;
-    tSleeper* sleeper = D_0034F5F8;
+    tSleeper* sleeper = gSleepers;
     int i;
     for (i = 0; i < 256; i++, sleeper++) {
-        if (D_003BBA90 >= sleeper->tick) {
+        if (libticks >= sleeper->tick) {
             iWakeupThread(sleeper->thread);
             sleeper->thread = 0;
             sleeper->tick = 0;
@@ -129,7 +132,7 @@ INCLUDE_ASM("realcore/system/ps2/threads", THREAD_yieldticks);
 #ifdef SKIP_ASM
 void THREAD_yieldticks(int ticks)
 {
-    tSleeper* sleeper = D_0034F5F8;
+    tSleeper* sleeper = gSleepers;
     int i;
     if (ticks > 0) {
         func_002CF4D0(D_003BBA48);
@@ -156,7 +159,7 @@ void THREAD_yield(int ms)
 {
     int ticks;
     if (ms != 0) {
-        ticks = ms * D_003BBA9C / 1000;
+        ticks = ms * TIMERhz / 1000;
         if (ticks > 1) {
             ticks = 1;
         }
@@ -175,7 +178,7 @@ int THREAD_iscurrent(THREAD* thread)
 
     id = GetThreadId();
     if (thread == 0) {
-        return id == D_003BBB30;
+        return id == gMainThreadId;
     }
     if (thread == reinterpret_cast<THREAD*>(-1)) {
         return 1;
@@ -192,7 +195,7 @@ int THREAD_getpriority(THREAD* thread)
     int id;
 
     if (thread == 0) {
-        id = D_003BBB30;
+        id = gMainThreadId;
     } else if (thread == reinterpret_cast<THREAD*>(-1)) {
         id = GetThreadId();
     } else {
@@ -210,7 +213,7 @@ int THREAD_setpriority(THREAD* thread, int priority)
     int id;
 
     if (thread == 0) {
-        id = D_003BBB30;
+        id = gMainThreadId;
     } else if (thread == reinterpret_cast<THREAD*>(-1)) {
         id = GetThreadId();
     } else {
@@ -246,10 +249,10 @@ void THREAD_exit(void)
 {
     struct ThreadParam status;
     ReferThreadStatus(GetThreadId(), &status);
-    while (D_003BBA4C != 0) {
+    while (gEndedThreadStack != 0) {
         func_002CEE88();
     }
-    D_003BBA4C = status.stack;
+    gEndedThreadStack = status.stack;
     SYNCTASK_add(func_002CEE88, 0, 0);
     ExitDeleteThread();
 }
@@ -308,8 +311,8 @@ int func_002CF468(void)
     param.maxCount = 1;
     param.initCount = 1;
     sema = CreateSema(&param);
-    D_0034FDF8[sema].count = 0;
-    D_0034FDF8[sema].owner = 0;
+    gSemaOwners[sema].count = 0;
+    gSemaOwners[sema].owner = 0;
     return sema;
 }
 #endif
@@ -327,16 +330,16 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CF4D0);
 // Takes the mutex; the owning thread may take it again (the lock counts).
 void func_002CF4D0(int sema)
 {
-    if (D_0034FDF8[sema].owner == GetThreadId()) {
-        D_0034FDF8[sema].count++;
+    if (gSemaOwners[sema].owner == GetThreadId()) {
+        gSemaOwners[sema].count++;
     } else {
         WaitSema(sema);
-        D_0034FDF8[sema].owner = GetThreadId();
-        D_0034FDF8[sema].count++;
+        gSemaOwners[sema].owner = GetThreadId();
+        gSemaOwners[sema].count++;
     }
 }
 #endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tSleeper D_0034F5F8[256] = { { 0, 0 } };
+tSleeper gSleepers[256] = { { 0, 0 } };

@@ -18,14 +18,19 @@ struct tScoreColour {
     /* 0x00 */ float Points;
     /* 0x04 */ tARGB Colour;
 };
+// Descriptive name: The colour of a score, by the points it reaches (6 entries).
+extern tScoreColour kScoreColours[6];
 
 class cFont;
 
 struct tHUDTable {
     /* 0x000 */ tHUDEntry Entries[53];
 };
+// Descriptive name: The places of the HUD's parts, one table for each layout.
+extern tHUDTable gHUDLayouts[];
+extern int D_003381E4; // the layout in use
 
-// How one number of the HUD is drawn: D_00338008 has 14 of them. Descriptive name.
+// How one number of the HUD is drawn: gHUDNumberScales has 14 of them. Descriptive name.
 struct tHUDScale {
     /* 0x00 */ float Unknown00;
     /* 0x04 */ float Unknown04;
@@ -78,27 +83,36 @@ struct tHUDRider {
 class cHUDOverlay : public cScreenOverlay {
 public:
     cHUDOverlay();
-    virtual ~cHUDOverlay();
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
+    virtual ~cHUDOverlay() {}
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
 
-    void func_001A1968();
+    // Descriptive name: Finds the markers of the track.
+    void findTrackMarkers();
     bool func_001A1E50(float position, int type); // whether a marker of this type is within 500 units
     void func_001A1EB0();
-    void func_001A2C40(int index, float top, float left, float width, float height); // draws one view's shapes
-    void func_001A4F70(int index, float top, float left, float width, float height); // draws one view's texts
+    // Descriptive name: Draws the pictures of a player's display.
+    void drawPictures(int index, float top, float left, float width, float height); // draws one view's shapes
+    // Descriptive name: Draws the text of a player's display.
+    void drawText(int index, float top, float left, float width, float height); // draws one view's texts
     void func_001A6860(int index); // picks the layout for one of the views
     float func_001A68F8(float time, float scale); // a bounce that dies out
-    void func_001A6AD0(int index);
-    int func_001A6AE0();
-    tHUDEntry* func_001A6AF0(int index);
 
-    // Descriptive names. getEntry is what func_001A6AF0 does.
-    tHUDEntry* getEntry(int index);
-    cFont* getFont();
+    // GCC writes the class's inline functions after the unit's static initialiser, the last one declared first.
+    // Descriptive name: Returns where a part of the display is drawn.
+    tHUDEntry* getEntry(int index) { return &gHUDLayouts[D_003381E4].Entries[index]; }
+    // Descriptive name: Returns the layout of the display.
+    int getLayout() { return D_003381E4; }
+    // Descriptive name: Sets the layout of the display.
+    void setLayout(int index) { D_003381E4 = index; }
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];

@@ -35,19 +35,19 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", func_002008F8__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP17cObjUnknown346488);
 #ifdef SKIP_ASM
 // Adds the patches of the terrain groups in view to the patch manager, each edge with a level of detail that falls
 // with the distance of its two corners from the camera.
-void func_002008F8(cObjUnknown346488* obj)
+void renderPatches(cObjUnknown346488* obj)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     bool skip = false;
     float nearLevel = 3.0f;
     float farLevel = 1.0f;
-    float nearLod = static_cast<cBezierMan*>(graphics->func_001EA068())->GetNearLOD();
-    float farLod = static_cast<cBezierMan*>(graphics->func_001EA068())->GetFarLOD();
+    float nearLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetNearLOD();
+    float farLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetFarLOD();
     nearLod = nearLod * nearLod * 2.0f;
     farLod = farLod * farLod * 2.0f;
     float scale = -2.0f / (farLod - nearLod);
@@ -71,7 +71,7 @@ void func_002008F8(cObjUnknown346488* obj)
         skip = D_0032DE8C != 5;
     }
     tPS2TGroup* group;
-    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.func_0025ECB8(i)) != 0; i++) {
+    for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
         if (group->NodesInView == 0) {
             continue;
         }
@@ -93,12 +93,12 @@ void func_002008F8(cObjUnknown346488* obj)
                 }
                 bool clipped;
                 if (partial) {
-                    int clip = graphics->func_001E1B10(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
+                    int clip = graphics->ClipBoxToView(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
                     if (clip == 1) {
                         continue;
                     }
                     if (clip == 2) {
-                        clip = graphics->func_001E1E68(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
+                        clip = graphics->ClipBoxToGuardBand(t4Vector(patch->m_fvMin, 1.0f), t4Vector(patch->m_fvMax, 1.0f));
                     }
                     clipped = clip != 0;
                 } else {
@@ -148,9 +148,11 @@ void func_002008F8(cObjUnknown346488* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$func_002008F8__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP17cObjUnknown346488);
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
+
+INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB0);
 
 INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB8);
 

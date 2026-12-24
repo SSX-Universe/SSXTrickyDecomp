@@ -7,7 +7,7 @@
 #include "realmem.h"
 #include "ui/overlaycolours.h"
 
-cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
+cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
 #endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);
@@ -24,7 +24,7 @@ INCLUDE_ASM("object/counternode", __15cControllerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cControllerNode::cControllerNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
 {
-    Instance = reinterpret_cast<tInstanceRecord*>(func_00192E40(data, this, data));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, this, data));
 }
 #endif
 
@@ -68,9 +68,9 @@ INCLUDE_ASM("object/counternode", runExpireScript__15cControllerNode);
 #ifdef SKIP_ASM
 bool cControllerNode::runExpireScript()
 {
-    int script = func_0025FE78(&D_00346488, Instance, 3);
+    int script = getWScriptHeaderId(&gCourseData, Instance, 3);
     if (script >= 0) {
-        func_0013D538(script, Instance);
+        startScript(script, Instance);
         return true;
     }
     return false;
@@ -111,29 +111,29 @@ void cControllerNode::clearActiveNode(tInstanceRecord* inst)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013AAD0__15cControllerNodePvT1);
+INCLUDE_ASM("object/counternode", intersectInstance__15cControllerNodePvT1);
 #ifdef SKIP_ASM
-float cControllerNode::func_0013AAD0(void* input, void* output)
+float cControllerNode::intersectInstance(void* input, void* output)
 {
-    return func_0025BF48(&D_00346488, static_cast<cWorldIntersectType*>(input), static_cast<tIntersectInfo*>(output),
+    return instanceIntersect(&gCourseData, static_cast<cWorldIntersectType*>(input), static_cast<tIntersectInfo*>(output),
                          Instance);
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013AAF8__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+INCLUDE_ASM("object/counternode", runCollideScript__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
-void cControllerNode::func_0013AAF8(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+void cControllerNode::runCollideScript(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
 {
-    int script = func_0025FE78(&D_00346488, Instance, 1);
+    int script = getWScriptHeaderId(&gCourseData, Instance, 1);
     if (script != -1) {
         new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
     }
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013ABF0__15cControllerNode);
+INCLUDE_ASM("object/counternode", makeThisDead__15cControllerNode);
 #ifdef SKIP_ASM
-void cControllerNode::func_0013ABF0()
+void cControllerNode::makeThisDead()
 {
     tInstanceRecord* inst = Instance;
     delete this;
@@ -199,7 +199,7 @@ INCLUDE_ASM("object/counternode", writeToReplayFrame__15cControllerNodeP14cBxRep
 void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBxSortObjNode::writeToReplayFrame(data);
-    func_00192F78(data, this, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
+    writeReplayInstance(data, this, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
 }
 #endif
 
@@ -282,9 +282,9 @@ INCLUDE_ASM("object/counternode", update__12cCounterNode);
 void cCounterNode::update()
 {
     if (Count <= 0) {
-        int script = func_0025FE78(&D_00346488, Instance, 4);
+        int script = getWScriptHeaderId(&gCourseData, Instance, 4);
         if (script >= 0) {
-            func_0013D538(script, Instance);
+            startScript(script, Instance);
         }
         expire(false);
     } else if (StateUnknown0C > 0 && --StateUnknown0C == 0) {
@@ -390,11 +390,6 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/counternode", _GLOBAL_$I$__15cControllerNodeiiP15tInstanceRecord);
 
 INCLUDE_ASM("object/counternode", _$_12cCounterNode);
-#ifdef SKIP_ASM
-cCounterNode::~cCounterNode()
-{
-}
-#endif
 
 INCLUDE_RODATA("object/counternode", _vt$12cCounterNode);
 
@@ -407,152 +402,50 @@ INCLUDE_RODATA("object/counternode", _vt$15cControllerNode);
 INCLUDE_ASM("object/counternode", __tf12cCounterNode);
 
 INCLUDE_ASM("object/counternode", signal__12cRestoreNodeif);
-#ifdef SKIP_ASM
-void cRestoreNode::signal(int signal, float arg)
-{
-}
-#endif
 
 INCLUDE_ASM("object/counternode", expire__12cRestoreNodeb);
-#ifdef SKIP_ASM
-void cRestoreNode::expire(const bool runscript)
-{
-}
-#endif
 
 INCLUDE_RODATA("object/counternode", D_0036B488);
 
 INCLUDE_ASM("object/counternode", __tf12cRestoreNode);
 
 INCLUDE_ASM("object/counternode", signal__9cDeadNodeif);
-#ifdef SKIP_ASM
-void cDeadNode::signal(int signal, float arg)
-{
-}
-#endif
 
 INCLUDE_ASM("object/counternode", loseFocus__9cDeadNode);
-#ifdef SKIP_ASM
-void cDeadNode::loseFocus()
-{
-}
-#endif
 
 INCLUDE_ASM("object/counternode", expire__9cDeadNodeb);
-#ifdef SKIP_ASM
-void cDeadNode::expire(const bool runscript)
-{
-}
-#endif
 
 INCLUDE_RODATA("object/counternode", D_0036B4A8);
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
 
-INCLUDE_ASM("object/counternode", func_0013B748__15cControllerNode);
-#ifdef SKIP_ASM
-tAnimObjectBounds* cControllerNode::func_0013B748()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("object/counternode", getBounds__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B750__Fv);
-#ifdef SKIP_ASM
-void func_0013B750()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B750__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B758__15cControllerNodeRC8t4VectorRC8t3Vector);
-#ifdef SKIP_ASM
-// What a node does with the pose a spline path gives its instance: nothing here; cAnimObjectNode overrides it.
-void cControllerNode::func_0013B758(const t4Vector& position, const t3Vector& rotation)
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", setPosition__15cControllerNodeRC8t4VectorRC8t3Vector);
 
-INCLUDE_ASM("object/counternode", func_0013B760__Fv);
-#ifdef SKIP_ASM
-void func_0013B760()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B760__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B768__Fv);
-#ifdef SKIP_ASM
-void func_0013B768()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B768__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", func_0013B770__15cControllerNodePC12tCollideInfoT1);
-#ifdef SKIP_ASM
-void cControllerNode::func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit)
-{
-    func_0013B7C0();
-}
-#endif
 
-INCLUDE_ASM("object/counternode", func_0013B798__Fv);
-#ifdef SKIP_ASM
-void func_0013B798()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", onCollide__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
 
-INCLUDE_ASM("object/counternode", func_0013B7A0__Fv);
-#ifdef SKIP_ASM
-void func_0013B7A0()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B7A0__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", func_0017DD98__15cControllerNode);
-#ifdef SKIP_ASM
-int cControllerNode::func_0017DD98()
-{
-    return reinterpret_cast<int>(Instance);
-}
-#endif
 
 INCLUDE_ASM("object/counternode", func_0013B7B0__15cControllerNode);
-#ifdef SKIP_ASM
-int cControllerNode::func_0013B7B0()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("object/counternode", func_0013B7B8__15cControllerNode);
-#ifdef SKIP_ASM
-int cControllerNode::func_0013B7B8()
-{
-    return 1;
-}
-#endif
 
-INCLUDE_ASM("object/counternode", func_0013B7C0__Fv);
-#ifdef SKIP_ASM
-void func_0013B7C0()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B7C0__15cControllerNode);
 
-INCLUDE_ASM("object/counternode", func_0013B7C8__Fv);
-#ifdef SKIP_ASM
-void func_0013B7C8()
-{
-}
-#endif
+INCLUDE_ASM("object/counternode", func_0013B7C8__15cControllerNode);
 
 INCLUDE_ASM("object/counternode", func_0013B7D0__15cControllerNode);
-#ifdef SKIP_ASM
-int cControllerNode::func_0013B7D0()
-{
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("object/counternode", __tf15cControllerNode);
 

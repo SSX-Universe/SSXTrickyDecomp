@@ -2,7 +2,8 @@
 #define MEMCLASS_H
 
 // The memory classes (heaps) of EA's REAL library (src/mem, plain C). Struct and member names are SSX 3's.
-#include "realmem.h"
+#include "realmemlib.h"
+#include "string.h"
 
 // The header in front of every block a memory class hands out. Size 0x10.
 struct MEMBLOCK {
@@ -40,7 +41,7 @@ struct MEMCLASS {
 };
 
 // The memory classes by class id (SSX 3's memclass).
-extern MEMCLASS* D_0034EFF8[16];
+extern MEMCLASS* memclass[16];
 
 extern "C" {
 // Writes a block's header, end mark and name; returns the length of it all.
@@ -82,7 +83,8 @@ int func_002CDE70(FREEBLOCK* block);
 int func_002CDF08(int classID);
 }
 
-int func_002CDFD8(void);
+// Descriptive name: Checks every memory class and returns whether all are valid.
+int checkAllClasses(void);
 
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (SSX 3's name; inlined in retail).

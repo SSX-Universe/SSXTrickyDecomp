@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #endif
 #include "bx/appman.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "realmem.h"
 #include "file_stubs.h"
 #include "filesys_internal.h"
@@ -30,7 +31,7 @@
 #endif
 
 void func_0017C1D0(void* text);
-void func_0023BE28();
+void clearAsyncBigFileRequests();
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
@@ -40,8 +41,8 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
     Unknown50 = 0;
     Unknown54 = 0;
     Unknown7C8 = 0;
-    Unknown7C0 = 1;
-    Unknown7C4 = 1;
+    Unknown7C0 = true;
+    Unknown7C4 = true;
     Unknown5C = new ("Title Font", 0) cFont(0);
     Unknown60 = new ("Menu Font", 0) cFont(0);
 }
@@ -51,29 +52,29 @@ INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B848__12cApplicationi);
 #ifdef SKIP_ASM
 void cApplication::func_0017B848(int index)
 {
-    char* path = Unknown64.func_00186368(index);
+    char* path = Unknown64.getPath(index);
     if (func_002FD260(path)) {
-        Unknown698.func_0023BC28(path, 0x10);
+        Unknown698.open(path, 0x10);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B8A8__12cApplication);
+INCLUDE_ASM("_Unknown/tu_0017B748", loadEffects__12cApplication);
 #ifdef SKIP_ASM
-void cApplication::func_0017B8A8()
+void cApplication::loadEffects()
 {
     Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;
     cPS2TexMan* texMan = Unknown724->mTexMan;
-    cUnknown1CAEF8* effects = D_00337C58->Unknown30;
+    cUnknown1CAEF8* effects = cAppMan::TheAppMan->Unknown30;
     texMan->Unknown44 = effects->Textures[30];
     texMan->Unknown48 = effects->Textures[31];
     texMan->Unknown4C = effects->Textures[32];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B938__12cApplication);
+INCLUDE_ASM("_Unknown/tu_0017B748", freeEffects__12cApplication);
 #ifdef SKIP_ASM
-void cApplication::func_0017B938()
+void cApplication::freeEffects()
 {
     delete Unknown30;
     Unknown30 = 0;
@@ -90,10 +91,10 @@ float cApplication::func_0017B970()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017B980__12cApplicationf);
+INCLUDE_ASM("_Unknown/tu_0017B748", setBrightness__12cApplicationf);
 #ifdef SKIP_ASM
 // Sets the brightness and marks the options as changed.
-void cApplication::func_0017B980(float value)
+void cApplication::setBrightness(float value)
 {
     cPS2GraphicsMan* graphics = Unknown724;
     tRGB scale = graphics->GetRGBScale();
@@ -123,7 +124,7 @@ void cApplication::Init(int, char**)
 {
     func_0017BDF0();
     D_00346480.open();
-    D_00346480.func_002575B8();
+    D_00346480.UploadProgramChainA();
     Unknown724 = cGraphicsMan::construct();
     Unknown724->Init();
     Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
@@ -134,11 +135,11 @@ void cApplication::Init(int, char**)
     InitLocale();
     Unknown738 = 0;
     AlsoInitLocale_(0);
-    D_0032B390.func_001617A0();
+    D_0032B390.init();
     SSXAUDIO_Init(D_0032B390.Options.Unknown1668);
     WORLDTRIGGERMANAGER_Init();
-    D_0032B390.func_00161928();
-    D_0032B390.func_00161A98();
+    D_0032B390.takeSoundOptions();
+    D_0032B390.applyOptions();
     Unknown73C = 0;
 }
 #endif
@@ -150,7 +151,7 @@ cGameModule* cApplication::CreateModule()
     switch (Unknown73C) {
     case 0:
         Unknown73C = 1;
-        return func_00184318();
+        return createStartScreen();
     case 1:
         Unknown73C = 3;
         InitOnce();
@@ -168,11 +169,11 @@ cGameModule* cApplication::CreateModule()
         D_0032B390.Roster.Unknown320 = static_cast<tGameMode>(D_0032B390.Unknown3818);
         D_0032B390.Roster.Count = D_0032B390.Unknown381C;
         if (D_0032B390.Roster.Unknown320 == 7) {
-            D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.Roster.Unknown31C)->Entries[0].Unknown10;
+            D_0032B390.Roster.Unknown32C = D_0032B390.getRecords(2, D_0032B390.Roster.Unknown31C)->Entries[0].Unknown10;
         } else {
             D_0032B390.Roster.Unknown32C = 0;
         }
-        D_0032B390.func_00163980();
+        D_0032B390.setupRoster();
         return new ("Game", 0x80000000) cGame;
     case 3:
         Unknown73C = 2;
@@ -188,14 +189,14 @@ void cApplication::func_0017BDF0()
 
 INCLUDE_ASM("_Unknown/tu_0017B748", InitOnce__12cApplication);
 #ifdef SKIP_ASM
-extern int D_003BB978; // REAL's default memory class
+extern int mb_default; // REAL's default memory class
 
 // Opens the big files that are on the disc and fills the list of models.
 void cApplication::InitOnce()
 {
-    func_0023BE28();
-    int memClass = D_003BB978;
-    D_003BB978 = 0;
+    clearAsyncBigFileRequests();
+    int memClass = mb_default;
+    mb_default = 0;
     if (FILE_exists("data/audio/speech.big")) {
         FILESYS_addbigsync("data/audio/speech.big", 0, 100, &Unknown4C);
     }
@@ -210,8 +211,8 @@ void cApplication::InitOnce()
         FILESYS_addbigsync("data/audio/music.big", 0, 100, &Unknown48);
     }
     Unknown730 = 0;
-    D_003BB978 = memClass;
-    Unknown64.func_00186268();
+    mb_default = memClass;
+    Unknown64.fill();
     sprintf(Unknown740, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
 }
 #endif
@@ -236,9 +237,9 @@ void cApplication::Purge()
     if (Unknown44) {
         FILESYS_delbigsync(Unknown44, 100);
     }
-    func_0017C118();
-    D_003211A8.func_00159070();
-    D_003211A8.func_00158CC8();
+    freeTextTable();
+    D_003211A8.reset();
+    D_003211A8.purge();
     delete Unknown728;
     delete Unknown72C;
     Unknown724->Purge();
@@ -262,9 +263,9 @@ void cApplication::InitLocale()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C118__12cApplication);
+INCLUDE_ASM("_Unknown/tu_0017B748", freeTextTable__12cApplication);
 #ifdef SKIP_ASM
-void cApplication::func_0017C118()
+void cApplication::freeTextTable()
 {
     if (Unknown50) {
         REAL__MEM_free(Unknown50);
@@ -310,196 +311,52 @@ INCLUDE_ASM("_Unknown/tu_0017B748", _GLOBAL_$I$__12cApplicationP13cExecutionMan)
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1F8C98);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A0__12cApplication);
-#ifdef SKIP_ASM
-char* cApplication::func_0017C2A0()
-{
-    return Unknown740;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A8__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2A8()
-{
-    return Unknown738;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2B0__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2B0()
-{
-    Unknown7C4 ^= 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C0__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2C0()
-{
-    return Unknown7C4;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2C8__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2C8()
-{
-    Unknown7C0 ^= 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2D8__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2D8()
-{
-    return Unknown7C0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2E0__12cApplication);
-#ifdef SKIP_ASM
-void cApplication::func_0017C2E0()
-{
-    Unknown698.func_0023BCC0();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2E8__12cApplication);
-#ifdef SKIP_ASM
-cFont* cApplication::func_0017C2E8()
-{
-    return Unknown60;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2F0__12cApplication);
-#ifdef SKIP_ASM
-cFont* cApplication::func_0017C2F0()
-{
-    return Unknown5C;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2F8__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C2F8()
-{
-    return Unknown58;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C300__12cApplication);
-#ifdef SKIP_ASM
-void* cApplication::func_0017C300()
-{
-    return Unknown50;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getTextTable__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C308__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::func_0017C308()
-{
-    return Unknown734 != 0;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", hasFE3D__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C318__12cApplication);
-#ifdef SKIP_ASM
-bool cApplication::func_0017C318()
-{
-    return Unknown730 != 0;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", hasGame__12cApplication);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C328__12cApplication);
-#ifdef SKIP_ASM
-cAIUnknown72C* cApplication::func_0017C328()
-{
-    return Unknown72C;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C330__12cApplication);
-#ifdef SKIP_ASM
-void* cApplication::func_0017C330()
-{
-    return Unknown728;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getPictures__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C338__12cApplication);
-#ifdef SKIP_ASM
-cPS2GraphicsMan* cApplication::func_0017C338()
-{
-    return Unknown724;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getGraphicsMan__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C340__12cApplication);
-#ifdef SKIP_ASM
-cFE3D* cApplication::func_0017C340()
-{
-    return Unknown734;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getFE3D__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C348__12cApplication);
-#ifdef SKIP_ASM
-cGame* cApplication::func_0017C348()
-{
-    return Unknown730;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getGame__12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C350__12cApplicationP5cGame);
-#ifdef SKIP_ASM
-void cApplication::func_0017C350(cGame* value)
-{
-    Unknown730 = value;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", setGame__12cApplicationP5cGame);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C358__12cApplicationP5cFE3D);
-#ifdef SKIP_ASM
-void cApplication::func_0017C358(cFE3D* value)
-{
-    Unknown734 = value;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", setFE3D__12cApplicationP5cFE3D);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C360__12cApplicationi);
-#ifdef SKIP_ASM
-int cApplication::func_0017C360(int index)
-{
-    return Unknown64.func_00186440(index);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C380__12cApplicationi);
-#ifdef SKIP_ASM
-int cApplication::func_0017C380(int value)
-{
-    return Unknown64.func_001863F8(value);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C3A0__12cApplication);
-#ifdef SKIP_ASM
-int cApplication::func_0017C3A0()
-{
-    return Unknown64.Unknown000;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C3A8__12cApplicationi);
-#ifdef SKIP_ASM
-const char* cApplication::func_0017C3A8(int index)
-{
-    return func_00186350(&Unknown64, index);
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0017B748", getModelName__12cApplicationi);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __tf12cApplication);
 

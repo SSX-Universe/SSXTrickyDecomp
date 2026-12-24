@@ -1,6 +1,7 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "_Unknown/tu_0026D1C0.h"
 #include "input/padcache.h"
 #include "main/gamedata.h"
 #include "render/bxps2tex.h"
@@ -12,23 +13,24 @@ extern int D_00347E90[12];
 extern int D_00347EC0[12];
 extern int D_00347EF0[1][12]; // one code for each character that has one
 
-INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026CF60__FP14tFE3DUnknown74);
+INCLUDE_ASM("_Unknown/tu_0026CF60", readPad__FP14tFE3DUnknown74);
 #ifdef SKIP_ASM
 // Reads a pad for the front end, and collects the cheat codes typed with two buttons held.
-void func_0026CF60(tFE3DUnknown74* record)
+// Descriptive name: Reads the key that is pressed on the pad, if it is connected.
+void readPad(tFE3DUnknown74* record)
 {
-    if (func_0026CEF8(record) == 0) {
+    if (isPadConnected(record) == 0) {
         return;
     }
-    record->Unknown00 = D_00337C58->Pads->GetPad(record->Index)->Unknown2C;
+    record->Unknown00 = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown2C;
     if (record->Unknown00) {
         record->func_0026D1C8();
     }
     if (record->Unknown38 == 0) {
         return;
     }
-    if ((D_00337C58->Pads->GetPad(record->Index)->Unknown10 & 0x600) == 0x600) {
-        cPadDevice* pad = D_00337C58->Pads->GetPad(record->Index);
+    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown10 & 0x600) == 0x600) {
+        cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(record->Index);
         unsigned int buttons = pad->Unknown10 & ~pad->Unknown0C;
         buttons &= ~0x200;
         buttons &= ~0x400;
@@ -66,7 +68,7 @@ void func_0026CF60(tFE3DUnknown74* record)
             }
         }
         if (found) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(3);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(3);
         }
     }
     record->Unknown34 = 0;

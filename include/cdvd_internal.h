@@ -75,12 +75,18 @@ struct tCdState {
     /* 0x40 */ char* Buffer; // the sector buffer
 };
 
-extern tCdOptions D_00349D40;
-extern tCdState D_00349D50;
-extern char D_00349DC0[0x800];  // the sector buffer
-extern char D_0034A5C0[0x800];  // the callback thread's stack
-extern char D_0034ADC0[0x4000]; // the reader thread's stack
-extern char D_0034EDC0[];       // the path the directory walk is at
+// Descriptive name: SSX 3 (descriptive): cdoptions at 0x00450C58.
+extern tCdOptions cdoptions;
+// Descriptive name: SSX 3 (descriptive): gDiscState at 0x00519C40.
+extern tCdState gDiscState;
+// Descriptive name: SSX 3 (descriptive): cdsectorbuffer at 0x00519C80.
+extern char cdsectorbuffer[0x800];  // the sector buffer
+// Descriptive name: The disc callback thread's stack.
+extern char cdcallbackstack[0x800];  // the callback thread's stack
+// Descriptive name: The disc reader thread's stack.
+extern char cdreaderstack[0x4000]; // the reader thread's stack
+// Descriptive name: SSX 3 (descriptive): cdcurrentpath at 0x0051EC80.
+extern char cdcurrentpath[];       // the path the directory walk is at
 
 extern "C" {
 char* CDVD_readsector(void);

@@ -19,11 +19,11 @@ void tSkelSequenceList::func_0015A760()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015A798__17tSkelSequenceListP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0015A760", writeToReplayFrame__17tSkelSequenceListP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_0015A798(cBxReplayFrame* data)
+void tSkelSequenceList::writeToReplayFrame(cBxReplayFrame* data)
 {
-    int count = func_00203B98();
+    int count = getCount();
     data->write(reinterpret_cast<const char*>(&count), sizeof(count));
     for (cSkelSequence* node = Tail.Previous; node != &Head; node = node->Previous) {
         node->writeToReplayFrame(data);
@@ -31,14 +31,14 @@ void tSkelSequenceList::func_0015A798(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015A818__17tSkelSequenceListP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0015A760", readFromReplayFrame__17tSkelSequenceListP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_0015A818(cBxReplayFrame* data)
+void tSkelSequenceList::readFromReplayFrame(cBxReplayFrame* data)
 {
     int count;
     data->read(reinterpret_cast<char*>(&count), sizeof(count));
     for (int i = 0; i < count; i++) {
-        cBoarderSequence* node = func_0015A700();
+        cBoarderSequence* node = newSequence();
         node->readFromReplayFrame(data);
         node->Previous = &Head;
         node->Next = Head.Next;
@@ -61,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA18__16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA28__16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA30__16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA30__16cBoarderSequenceb);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AA38__16cBoarderSequencei);
 
@@ -79,9 +79,9 @@ INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AAC8__C16cBoarderSequencei);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AAD8__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AAE8__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_0015A760", isEventJustSet__C16cBoarderSequencei);
 
-INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AAF8__C16cBoarderSequencei);
+INCLUDE_ASM("_Unknown/tu_0015A760", isEventSet__C16cBoarderSequencei);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", hasEnded__C16cBoarderSequence);
 

@@ -8,6 +8,7 @@
 #include "bx/bxutil.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
+#include "_Unknown/tu_00169E38.h"
 
 // Descriptive name: a board's number among all boards (12 for each rider). A type of its own: retail keeps the stores
 // of the three kinds of value below apart.
@@ -21,13 +22,14 @@ struct tRiderOption {
     /* 0x0C */ int Unknown0C;
 };
 
-extern tRiderOption D_003CD0E0[12][7];
+// Descriptive name: Each rider's seven option records.
+extern tRiderOption gRiderOptions[12][7];
 extern tBoardNumber D_003CD620[12][12];
-extern int D_003352A4;
-extern int D_003352A8;
+extern bool D_003352A4;
+extern bool D_003352A8;
 extern int D_003352B0;
 extern int D_003352B8[1];
-extern bool D_00335258; // set until the tables above are filled
+extern bool gRiderOptionsPending; // set until the tables above are filled
 
 #endif
 
@@ -47,346 +49,346 @@ INCLUDE_ASM("_Unknown/tu_00169E38", __14cUnknown169E38);
 #ifdef SKIP_ASM
 cUnknown169E38::cUnknown169E38()
 {
-    if (!D_00335258) {
+    if (!gRiderOptionsPending) {
         return;
     }
-    D_00335258 = false;
-    D_003CD0E0[0][0].Id = static_cast<tEntryValue>(0);
-    D_003CD0E0[0][0].Unknown04 = 0;
-    D_003CD0E0[0][0].Unknown08 = 0;
-    D_003CD0E0[0][0].Unknown0C = 0;
-    D_003CD0E0[0][1].Id = static_cast<tEntryValue>(1);
-    D_003CD0E0[0][1].Unknown04 = 0;
-    D_003CD0E0[0][1].Unknown08 = 0;
-    D_003CD0E0[0][1].Unknown0C = 0;
-    D_003CD0E0[0][2].Id = static_cast<tEntryValue>(2);
-    D_003CD0E0[0][2].Unknown04 = 0;
-    D_003CD0E0[0][2].Unknown08 = 0;
-    D_003CD0E0[0][2].Unknown0C = 0;
-    D_003CD0E0[0][3].Id = static_cast<tEntryValue>(3);
-    D_003CD0E0[0][3].Unknown04 = 0;
-    D_003CD0E0[0][3].Unknown08 = 0;
-    D_003CD0E0[0][3].Unknown0C = 0;
-    D_003CD0E0[0][4].Id = static_cast<tEntryValue>(4);
-    D_003CD0E0[0][4].Unknown04 = 0;
-    D_003CD0E0[0][4].Unknown08 = 0;
-    D_003CD0E0[0][4].Unknown0C = 0;
-    D_003CD0E0[0][5].Id = static_cast<tEntryValue>(5);
-    D_003CD0E0[0][5].Unknown04 = 0;
-    D_003CD0E0[0][5].Unknown08 = 0;
-    D_003CD0E0[0][5].Unknown0C = 0;
-    D_003CD0E0[0][6].Id = static_cast<tEntryValue>(5);
-    D_003CD0E0[0][6].Unknown04 = 0;
-    D_003CD0E0[0][6].Unknown08 = 0;
-    D_003CD0E0[0][6].Unknown0C = 0;
-    D_003CD0E0[1][0].Id = static_cast<tEntryValue>(7);
-    D_003CD0E0[1][0].Unknown04 = 1;
-    D_003CD0E0[1][0].Unknown08 = 1;
-    D_003CD0E0[1][0].Unknown0C = 1;
-    D_003CD0E0[1][1].Id = static_cast<tEntryValue>(8);
-    D_003CD0E0[1][1].Unknown04 = 1;
-    D_003CD0E0[1][1].Unknown08 = 1;
-    D_003CD0E0[1][1].Unknown0C = 1;
-    D_003CD0E0[1][2].Id = static_cast<tEntryValue>(9);
-    D_003CD0E0[1][2].Unknown04 = 1;
-    D_003CD0E0[1][2].Unknown08 = 1;
-    D_003CD0E0[1][2].Unknown0C = 1;
-    D_003CD0E0[1][3].Id = static_cast<tEntryValue>(10);
-    D_003CD0E0[1][3].Unknown04 = 1;
-    D_003CD0E0[1][3].Unknown08 = 1;
-    D_003CD0E0[1][3].Unknown0C = 1;
-    D_003CD0E0[1][4].Id = static_cast<tEntryValue>(11);
-    D_003CD0E0[1][4].Unknown04 = 1;
-    D_003CD0E0[1][4].Unknown08 = 1;
-    D_003CD0E0[1][4].Unknown0C = 1;
-    D_003CD0E0[1][5].Id = static_cast<tEntryValue>(12);
-    D_003CD0E0[1][5].Unknown04 = 1;
-    D_003CD0E0[1][5].Unknown08 = 1;
-    D_003CD0E0[1][5].Unknown0C = 1;
-    D_003CD0E0[1][6].Id = static_cast<tEntryValue>(12);
-    D_003CD0E0[1][6].Unknown04 = 1;
-    D_003CD0E0[1][6].Unknown08 = 1;
-    D_003CD0E0[1][6].Unknown0C = 1;
-    D_003CD0E0[2][0].Id = static_cast<tEntryValue>(14);
-    D_003CD0E0[2][0].Unknown04 = 2;
-    D_003CD0E0[2][0].Unknown08 = 2;
-    D_003CD0E0[2][0].Unknown0C = 2;
-    D_003CD0E0[2][1].Id = static_cast<tEntryValue>(15);
-    D_003CD0E0[2][1].Unknown04 = 2;
-    D_003CD0E0[2][1].Unknown08 = 2;
-    D_003CD0E0[2][1].Unknown0C = 2;
-    D_003CD0E0[2][2].Id = static_cast<tEntryValue>(16);
-    D_003CD0E0[2][2].Unknown04 = 2;
-    D_003CD0E0[2][2].Unknown08 = 2;
-    D_003CD0E0[2][2].Unknown0C = 2;
-    D_003CD0E0[2][3].Id = static_cast<tEntryValue>(17);
-    D_003CD0E0[2][3].Unknown04 = 2;
-    D_003CD0E0[2][3].Unknown08 = 2;
-    D_003CD0E0[2][3].Unknown0C = 2;
-    D_003CD0E0[2][4].Id = static_cast<tEntryValue>(18);
-    D_003CD0E0[2][4].Unknown04 = 2;
-    D_003CD0E0[2][4].Unknown08 = 2;
-    D_003CD0E0[2][4].Unknown0C = 2;
-    D_003CD0E0[2][5].Id = static_cast<tEntryValue>(19);
-    D_003CD0E0[2][5].Unknown04 = 2;
-    D_003CD0E0[2][5].Unknown08 = 2;
-    D_003CD0E0[2][5].Unknown0C = 2;
-    D_003CD0E0[2][6].Id = static_cast<tEntryValue>(19);
-    D_003CD0E0[2][6].Unknown04 = 2;
-    D_003CD0E0[2][6].Unknown08 = 2;
-    D_003CD0E0[2][6].Unknown0C = 2;
-    D_003CD0E0[3][0].Id = static_cast<tEntryValue>(21);
-    D_003CD0E0[3][0].Unknown04 = 3;
-    D_003CD0E0[3][0].Unknown08 = 3;
-    D_003CD0E0[3][0].Unknown0C = 3;
-    D_003CD0E0[3][1].Id = static_cast<tEntryValue>(22);
-    D_003CD0E0[3][1].Unknown04 = 3;
-    D_003CD0E0[3][1].Unknown08 = 3;
-    D_003CD0E0[3][1].Unknown0C = 3;
-    D_003CD0E0[3][2].Id = static_cast<tEntryValue>(23);
-    D_003CD0E0[3][2].Unknown04 = 3;
-    D_003CD0E0[3][2].Unknown08 = 3;
-    D_003CD0E0[3][2].Unknown0C = 3;
-    D_003CD0E0[3][3].Id = static_cast<tEntryValue>(24);
-    D_003CD0E0[3][3].Unknown04 = 3;
-    D_003CD0E0[3][3].Unknown08 = 3;
-    D_003CD0E0[3][3].Unknown0C = 3;
-    D_003CD0E0[3][4].Id = static_cast<tEntryValue>(25);
-    D_003CD0E0[3][4].Unknown04 = 3;
-    D_003CD0E0[3][4].Unknown08 = 3;
-    D_003CD0E0[3][4].Unknown0C = 3;
-    D_003CD0E0[3][5].Id = static_cast<tEntryValue>(26);
-    D_003CD0E0[3][5].Unknown04 = 3;
-    D_003CD0E0[3][5].Unknown08 = 3;
-    D_003CD0E0[3][5].Unknown0C = 3;
-    D_003CD0E0[3][6].Id = static_cast<tEntryValue>(26);
-    D_003CD0E0[3][6].Unknown04 = 3;
-    D_003CD0E0[3][6].Unknown08 = 3;
-    D_003CD0E0[3][6].Unknown0C = 3;
-    D_003CD0E0[4][0].Id = static_cast<tEntryValue>(28);
-    D_003CD0E0[4][0].Unknown04 = 4;
-    D_003CD0E0[4][0].Unknown08 = 4;
-    D_003CD0E0[4][0].Unknown0C = 4;
-    D_003CD0E0[4][1].Id = static_cast<tEntryValue>(29);
-    D_003CD0E0[4][1].Unknown04 = 4;
-    D_003CD0E0[4][1].Unknown08 = 4;
-    D_003CD0E0[4][1].Unknown0C = 4;
-    D_003CD0E0[4][2].Id = static_cast<tEntryValue>(30);
-    D_003CD0E0[4][2].Unknown04 = 4;
-    D_003CD0E0[4][2].Unknown08 = 4;
-    D_003CD0E0[4][2].Unknown0C = 4;
-    D_003CD0E0[4][3].Id = static_cast<tEntryValue>(31);
-    D_003CD0E0[4][3].Unknown04 = 4;
-    D_003CD0E0[4][3].Unknown08 = 4;
-    D_003CD0E0[4][3].Unknown0C = 4;
-    D_003CD0E0[4][4].Id = static_cast<tEntryValue>(32);
-    D_003CD0E0[4][4].Unknown04 = 4;
-    D_003CD0E0[4][4].Unknown08 = 4;
-    D_003CD0E0[4][4].Unknown0C = 4;
-    D_003CD0E0[4][5].Id = static_cast<tEntryValue>(33);
-    D_003CD0E0[4][5].Unknown04 = 4;
-    D_003CD0E0[4][5].Unknown08 = 4;
-    D_003CD0E0[4][5].Unknown0C = 4;
-    D_003CD0E0[4][6].Id = static_cast<tEntryValue>(33);
-    D_003CD0E0[4][6].Unknown04 = 4;
-    D_003CD0E0[4][6].Unknown08 = 4;
-    D_003CD0E0[4][6].Unknown0C = 4;
-    D_003CD0E0[5][0].Id = static_cast<tEntryValue>(35);
-    D_003CD0E0[5][0].Unknown04 = 5;
-    D_003CD0E0[5][0].Unknown08 = 5;
-    D_003CD0E0[5][0].Unknown0C = 5;
-    D_003CD0E0[5][1].Id = static_cast<tEntryValue>(36);
-    D_003CD0E0[5][1].Unknown04 = 5;
-    D_003CD0E0[5][1].Unknown08 = 5;
-    D_003CD0E0[5][1].Unknown0C = 5;
-    D_003CD0E0[5][2].Id = static_cast<tEntryValue>(37);
-    D_003CD0E0[5][2].Unknown04 = 5;
-    D_003CD0E0[5][2].Unknown08 = 5;
-    D_003CD0E0[5][2].Unknown0C = 5;
-    D_003CD0E0[5][3].Id = static_cast<tEntryValue>(38);
-    D_003CD0E0[5][3].Unknown04 = 5;
-    D_003CD0E0[5][3].Unknown08 = 5;
-    D_003CD0E0[5][3].Unknown0C = 5;
-    D_003CD0E0[5][4].Id = static_cast<tEntryValue>(39);
-    D_003CD0E0[5][4].Unknown04 = 5;
-    D_003CD0E0[5][4].Unknown08 = 5;
-    D_003CD0E0[5][4].Unknown0C = 5;
-    D_003CD0E0[5][5].Id = static_cast<tEntryValue>(40);
-    D_003CD0E0[5][5].Unknown04 = 5;
-    D_003CD0E0[5][5].Unknown08 = 5;
-    D_003CD0E0[5][5].Unknown0C = 5;
-    D_003CD0E0[5][6].Id = static_cast<tEntryValue>(40);
-    D_003CD0E0[5][6].Unknown04 = 5;
-    D_003CD0E0[5][6].Unknown08 = 5;
-    D_003CD0E0[5][6].Unknown0C = 5;
-    D_003CD0E0[6][0].Id = static_cast<tEntryValue>(42);
-    D_003CD0E0[6][0].Unknown04 = 6;
-    D_003CD0E0[6][0].Unknown08 = 6;
-    D_003CD0E0[6][0].Unknown0C = 6;
-    D_003CD0E0[6][1].Id = static_cast<tEntryValue>(43);
-    D_003CD0E0[6][1].Unknown04 = 6;
-    D_003CD0E0[6][1].Unknown08 = 6;
-    D_003CD0E0[6][1].Unknown0C = 6;
-    D_003CD0E0[6][2].Id = static_cast<tEntryValue>(44);
-    D_003CD0E0[6][2].Unknown04 = 6;
-    D_003CD0E0[6][2].Unknown08 = 6;
-    D_003CD0E0[6][2].Unknown0C = 6;
-    D_003CD0E0[6][3].Id = static_cast<tEntryValue>(45);
-    D_003CD0E0[6][3].Unknown04 = 6;
-    D_003CD0E0[6][3].Unknown08 = 6;
-    D_003CD0E0[6][3].Unknown0C = 6;
-    D_003CD0E0[6][4].Id = static_cast<tEntryValue>(46);
-    D_003CD0E0[6][4].Unknown04 = 6;
-    D_003CD0E0[6][4].Unknown08 = 6;
-    D_003CD0E0[6][4].Unknown0C = 6;
-    D_003CD0E0[6][5].Id = static_cast<tEntryValue>(47);
-    D_003CD0E0[6][5].Unknown04 = 6;
-    D_003CD0E0[6][5].Unknown08 = 6;
-    D_003CD0E0[6][5].Unknown0C = 6;
-    D_003CD0E0[6][6].Id = static_cast<tEntryValue>(47);
-    D_003CD0E0[6][6].Unknown04 = 6;
-    D_003CD0E0[6][6].Unknown08 = 6;
-    D_003CD0E0[6][6].Unknown0C = 6;
-    D_003CD0E0[7][0].Id = static_cast<tEntryValue>(49);
-    D_003CD0E0[7][0].Unknown04 = 7;
-    D_003CD0E0[7][0].Unknown08 = 7;
-    D_003CD0E0[7][0].Unknown0C = 7;
-    D_003CD0E0[7][1].Id = static_cast<tEntryValue>(50);
-    D_003CD0E0[7][1].Unknown04 = 7;
-    D_003CD0E0[7][1].Unknown08 = 7;
-    D_003CD0E0[7][1].Unknown0C = 7;
-    D_003CD0E0[7][2].Id = static_cast<tEntryValue>(51);
-    D_003CD0E0[7][2].Unknown04 = 7;
-    D_003CD0E0[7][2].Unknown08 = 7;
-    D_003CD0E0[7][2].Unknown0C = 7;
-    D_003CD0E0[7][3].Id = static_cast<tEntryValue>(52);
-    D_003CD0E0[7][3].Unknown04 = 7;
-    D_003CD0E0[7][3].Unknown08 = 7;
-    D_003CD0E0[7][3].Unknown0C = 7;
-    D_003CD0E0[7][4].Id = static_cast<tEntryValue>(53);
-    D_003CD0E0[7][4].Unknown04 = 7;
-    D_003CD0E0[7][4].Unknown08 = 7;
-    D_003CD0E0[7][4].Unknown0C = 7;
-    D_003CD0E0[7][5].Id = static_cast<tEntryValue>(54);
-    D_003CD0E0[7][5].Unknown04 = 7;
-    D_003CD0E0[7][5].Unknown08 = 7;
-    D_003CD0E0[7][5].Unknown0C = 7;
-    D_003CD0E0[7][6].Id = static_cast<tEntryValue>(54);
-    D_003CD0E0[7][6].Unknown04 = 7;
-    D_003CD0E0[7][6].Unknown08 = 7;
-    D_003CD0E0[7][6].Unknown0C = 7;
-    D_003CD0E0[8][0].Id = static_cast<tEntryValue>(56);
-    D_003CD0E0[8][0].Unknown04 = 8;
-    D_003CD0E0[8][0].Unknown08 = 8;
-    D_003CD0E0[8][0].Unknown0C = 8;
-    D_003CD0E0[8][1].Id = static_cast<tEntryValue>(57);
-    D_003CD0E0[8][1].Unknown04 = 8;
-    D_003CD0E0[8][1].Unknown08 = 8;
-    D_003CD0E0[8][1].Unknown0C = 8;
-    D_003CD0E0[8][2].Id = static_cast<tEntryValue>(58);
-    D_003CD0E0[8][2].Unknown04 = 8;
-    D_003CD0E0[8][2].Unknown08 = 8;
-    D_003CD0E0[8][2].Unknown0C = 8;
-    D_003CD0E0[8][3].Id = static_cast<tEntryValue>(59);
-    D_003CD0E0[8][3].Unknown04 = 8;
-    D_003CD0E0[8][3].Unknown08 = 8;
-    D_003CD0E0[8][3].Unknown0C = 8;
-    D_003CD0E0[8][4].Id = static_cast<tEntryValue>(60);
-    D_003CD0E0[8][4].Unknown04 = 8;
-    D_003CD0E0[8][4].Unknown08 = 8;
-    D_003CD0E0[8][4].Unknown0C = 8;
-    D_003CD0E0[8][5].Id = static_cast<tEntryValue>(61);
-    D_003CD0E0[8][5].Unknown04 = 8;
-    D_003CD0E0[8][5].Unknown08 = 8;
-    D_003CD0E0[8][5].Unknown0C = 8;
-    D_003CD0E0[8][6].Id = static_cast<tEntryValue>(61);
-    D_003CD0E0[8][6].Unknown04 = 8;
-    D_003CD0E0[8][6].Unknown08 = 8;
-    D_003CD0E0[8][6].Unknown0C = 8;
-    D_003CD0E0[9][0].Id = static_cast<tEntryValue>(63);
-    D_003CD0E0[9][0].Unknown04 = 9;
-    D_003CD0E0[9][0].Unknown08 = 9;
-    D_003CD0E0[9][0].Unknown0C = 9;
-    D_003CD0E0[9][1].Id = static_cast<tEntryValue>(64);
-    D_003CD0E0[9][1].Unknown04 = 9;
-    D_003CD0E0[9][1].Unknown08 = 9;
-    D_003CD0E0[9][1].Unknown0C = 9;
-    D_003CD0E0[9][2].Id = static_cast<tEntryValue>(65);
-    D_003CD0E0[9][2].Unknown04 = 9;
-    D_003CD0E0[9][2].Unknown08 = 9;
-    D_003CD0E0[9][2].Unknown0C = 9;
-    D_003CD0E0[9][3].Id = static_cast<tEntryValue>(66);
-    D_003CD0E0[9][3].Unknown04 = 9;
-    D_003CD0E0[9][3].Unknown08 = 9;
-    D_003CD0E0[9][3].Unknown0C = 9;
-    D_003CD0E0[9][4].Id = static_cast<tEntryValue>(67);
-    D_003CD0E0[9][4].Unknown04 = 9;
-    D_003CD0E0[9][4].Unknown08 = 9;
-    D_003CD0E0[9][4].Unknown0C = 9;
-    D_003CD0E0[9][5].Id = static_cast<tEntryValue>(68);
-    D_003CD0E0[9][5].Unknown04 = 9;
-    D_003CD0E0[9][5].Unknown08 = 9;
-    D_003CD0E0[9][5].Unknown0C = 9;
-    D_003CD0E0[9][6].Id = static_cast<tEntryValue>(68);
-    D_003CD0E0[9][6].Unknown04 = 9;
-    D_003CD0E0[9][6].Unknown08 = 9;
-    D_003CD0E0[9][6].Unknown0C = 9;
-    D_003CD0E0[10][0].Id = static_cast<tEntryValue>(70);
-    D_003CD0E0[10][0].Unknown04 = 10;
-    D_003CD0E0[10][0].Unknown08 = 10;
-    D_003CD0E0[10][0].Unknown0C = 10;
-    D_003CD0E0[10][1].Id = static_cast<tEntryValue>(71);
-    D_003CD0E0[10][1].Unknown04 = 10;
-    D_003CD0E0[10][1].Unknown08 = 10;
-    D_003CD0E0[10][1].Unknown0C = 10;
-    D_003CD0E0[10][2].Id = static_cast<tEntryValue>(72);
-    D_003CD0E0[10][2].Unknown04 = 10;
-    D_003CD0E0[10][2].Unknown08 = 10;
-    D_003CD0E0[10][2].Unknown0C = 10;
-    D_003CD0E0[10][3].Id = static_cast<tEntryValue>(73);
-    D_003CD0E0[10][3].Unknown04 = 10;
-    D_003CD0E0[10][3].Unknown08 = 10;
-    D_003CD0E0[10][3].Unknown0C = 10;
-    D_003CD0E0[10][4].Id = static_cast<tEntryValue>(74);
-    D_003CD0E0[10][4].Unknown04 = 10;
-    D_003CD0E0[10][4].Unknown08 = 10;
-    D_003CD0E0[10][4].Unknown0C = 10;
-    D_003CD0E0[10][5].Id = static_cast<tEntryValue>(75);
-    D_003CD0E0[10][5].Unknown04 = 10;
-    D_003CD0E0[10][5].Unknown08 = 10;
-    D_003CD0E0[10][5].Unknown0C = 10;
-    D_003CD0E0[10][6].Id = static_cast<tEntryValue>(75);
-    D_003CD0E0[10][6].Unknown04 = 10;
-    D_003CD0E0[10][6].Unknown08 = 10;
-    D_003CD0E0[10][6].Unknown0C = 10;
-    D_003CD0E0[11][0].Id = static_cast<tEntryValue>(77);
-    D_003CD0E0[11][0].Unknown04 = 11;
-    D_003CD0E0[11][0].Unknown08 = 11;
-    D_003CD0E0[11][0].Unknown0C = 11;
-    D_003CD0E0[11][1].Id = static_cast<tEntryValue>(78);
-    D_003CD0E0[11][1].Unknown04 = 11;
-    D_003CD0E0[11][1].Unknown08 = 11;
-    D_003CD0E0[11][1].Unknown0C = 11;
-    D_003CD0E0[11][2].Id = static_cast<tEntryValue>(79);
-    D_003CD0E0[11][2].Unknown04 = 11;
-    D_003CD0E0[11][2].Unknown08 = 11;
-    D_003CD0E0[11][2].Unknown0C = 11;
-    D_003CD0E0[11][3].Id = static_cast<tEntryValue>(80);
-    D_003CD0E0[11][3].Unknown04 = 11;
-    D_003CD0E0[11][3].Unknown08 = 11;
-    D_003CD0E0[11][3].Unknown0C = 11;
-    D_003CD0E0[11][4].Id = static_cast<tEntryValue>(81);
-    D_003CD0E0[11][4].Unknown04 = 11;
-    D_003CD0E0[11][4].Unknown08 = 11;
-    D_003CD0E0[11][4].Unknown0C = 11;
-    D_003CD0E0[11][5].Id = static_cast<tEntryValue>(82);
-    D_003CD0E0[11][5].Unknown04 = 11;
-    D_003CD0E0[11][5].Unknown08 = 11;
-    D_003CD0E0[11][5].Unknown0C = 11;
-    D_003CD0E0[11][6].Id = static_cast<tEntryValue>(82);
-    D_003CD0E0[11][6].Unknown04 = 11;
-    D_003CD0E0[11][6].Unknown08 = 11;
-    D_003CD0E0[11][6].Unknown0C = 11;
+    gRiderOptionsPending = false;
+    gRiderOptions[0][0].Id = static_cast<tEntryValue>(0);
+    gRiderOptions[0][0].Unknown04 = 0;
+    gRiderOptions[0][0].Unknown08 = 0;
+    gRiderOptions[0][0].Unknown0C = 0;
+    gRiderOptions[0][1].Id = static_cast<tEntryValue>(1);
+    gRiderOptions[0][1].Unknown04 = 0;
+    gRiderOptions[0][1].Unknown08 = 0;
+    gRiderOptions[0][1].Unknown0C = 0;
+    gRiderOptions[0][2].Id = static_cast<tEntryValue>(2);
+    gRiderOptions[0][2].Unknown04 = 0;
+    gRiderOptions[0][2].Unknown08 = 0;
+    gRiderOptions[0][2].Unknown0C = 0;
+    gRiderOptions[0][3].Id = static_cast<tEntryValue>(3);
+    gRiderOptions[0][3].Unknown04 = 0;
+    gRiderOptions[0][3].Unknown08 = 0;
+    gRiderOptions[0][3].Unknown0C = 0;
+    gRiderOptions[0][4].Id = static_cast<tEntryValue>(4);
+    gRiderOptions[0][4].Unknown04 = 0;
+    gRiderOptions[0][4].Unknown08 = 0;
+    gRiderOptions[0][4].Unknown0C = 0;
+    gRiderOptions[0][5].Id = static_cast<tEntryValue>(5);
+    gRiderOptions[0][5].Unknown04 = 0;
+    gRiderOptions[0][5].Unknown08 = 0;
+    gRiderOptions[0][5].Unknown0C = 0;
+    gRiderOptions[0][6].Id = static_cast<tEntryValue>(5);
+    gRiderOptions[0][6].Unknown04 = 0;
+    gRiderOptions[0][6].Unknown08 = 0;
+    gRiderOptions[0][6].Unknown0C = 0;
+    gRiderOptions[1][0].Id = static_cast<tEntryValue>(7);
+    gRiderOptions[1][0].Unknown04 = 1;
+    gRiderOptions[1][0].Unknown08 = 1;
+    gRiderOptions[1][0].Unknown0C = 1;
+    gRiderOptions[1][1].Id = static_cast<tEntryValue>(8);
+    gRiderOptions[1][1].Unknown04 = 1;
+    gRiderOptions[1][1].Unknown08 = 1;
+    gRiderOptions[1][1].Unknown0C = 1;
+    gRiderOptions[1][2].Id = static_cast<tEntryValue>(9);
+    gRiderOptions[1][2].Unknown04 = 1;
+    gRiderOptions[1][2].Unknown08 = 1;
+    gRiderOptions[1][2].Unknown0C = 1;
+    gRiderOptions[1][3].Id = static_cast<tEntryValue>(10);
+    gRiderOptions[1][3].Unknown04 = 1;
+    gRiderOptions[1][3].Unknown08 = 1;
+    gRiderOptions[1][3].Unknown0C = 1;
+    gRiderOptions[1][4].Id = static_cast<tEntryValue>(11);
+    gRiderOptions[1][4].Unknown04 = 1;
+    gRiderOptions[1][4].Unknown08 = 1;
+    gRiderOptions[1][4].Unknown0C = 1;
+    gRiderOptions[1][5].Id = static_cast<tEntryValue>(12);
+    gRiderOptions[1][5].Unknown04 = 1;
+    gRiderOptions[1][5].Unknown08 = 1;
+    gRiderOptions[1][5].Unknown0C = 1;
+    gRiderOptions[1][6].Id = static_cast<tEntryValue>(12);
+    gRiderOptions[1][6].Unknown04 = 1;
+    gRiderOptions[1][6].Unknown08 = 1;
+    gRiderOptions[1][6].Unknown0C = 1;
+    gRiderOptions[2][0].Id = static_cast<tEntryValue>(14);
+    gRiderOptions[2][0].Unknown04 = 2;
+    gRiderOptions[2][0].Unknown08 = 2;
+    gRiderOptions[2][0].Unknown0C = 2;
+    gRiderOptions[2][1].Id = static_cast<tEntryValue>(15);
+    gRiderOptions[2][1].Unknown04 = 2;
+    gRiderOptions[2][1].Unknown08 = 2;
+    gRiderOptions[2][1].Unknown0C = 2;
+    gRiderOptions[2][2].Id = static_cast<tEntryValue>(16);
+    gRiderOptions[2][2].Unknown04 = 2;
+    gRiderOptions[2][2].Unknown08 = 2;
+    gRiderOptions[2][2].Unknown0C = 2;
+    gRiderOptions[2][3].Id = static_cast<tEntryValue>(17);
+    gRiderOptions[2][3].Unknown04 = 2;
+    gRiderOptions[2][3].Unknown08 = 2;
+    gRiderOptions[2][3].Unknown0C = 2;
+    gRiderOptions[2][4].Id = static_cast<tEntryValue>(18);
+    gRiderOptions[2][4].Unknown04 = 2;
+    gRiderOptions[2][4].Unknown08 = 2;
+    gRiderOptions[2][4].Unknown0C = 2;
+    gRiderOptions[2][5].Id = static_cast<tEntryValue>(19);
+    gRiderOptions[2][5].Unknown04 = 2;
+    gRiderOptions[2][5].Unknown08 = 2;
+    gRiderOptions[2][5].Unknown0C = 2;
+    gRiderOptions[2][6].Id = static_cast<tEntryValue>(19);
+    gRiderOptions[2][6].Unknown04 = 2;
+    gRiderOptions[2][6].Unknown08 = 2;
+    gRiderOptions[2][6].Unknown0C = 2;
+    gRiderOptions[3][0].Id = static_cast<tEntryValue>(21);
+    gRiderOptions[3][0].Unknown04 = 3;
+    gRiderOptions[3][0].Unknown08 = 3;
+    gRiderOptions[3][0].Unknown0C = 3;
+    gRiderOptions[3][1].Id = static_cast<tEntryValue>(22);
+    gRiderOptions[3][1].Unknown04 = 3;
+    gRiderOptions[3][1].Unknown08 = 3;
+    gRiderOptions[3][1].Unknown0C = 3;
+    gRiderOptions[3][2].Id = static_cast<tEntryValue>(23);
+    gRiderOptions[3][2].Unknown04 = 3;
+    gRiderOptions[3][2].Unknown08 = 3;
+    gRiderOptions[3][2].Unknown0C = 3;
+    gRiderOptions[3][3].Id = static_cast<tEntryValue>(24);
+    gRiderOptions[3][3].Unknown04 = 3;
+    gRiderOptions[3][3].Unknown08 = 3;
+    gRiderOptions[3][3].Unknown0C = 3;
+    gRiderOptions[3][4].Id = static_cast<tEntryValue>(25);
+    gRiderOptions[3][4].Unknown04 = 3;
+    gRiderOptions[3][4].Unknown08 = 3;
+    gRiderOptions[3][4].Unknown0C = 3;
+    gRiderOptions[3][5].Id = static_cast<tEntryValue>(26);
+    gRiderOptions[3][5].Unknown04 = 3;
+    gRiderOptions[3][5].Unknown08 = 3;
+    gRiderOptions[3][5].Unknown0C = 3;
+    gRiderOptions[3][6].Id = static_cast<tEntryValue>(26);
+    gRiderOptions[3][6].Unknown04 = 3;
+    gRiderOptions[3][6].Unknown08 = 3;
+    gRiderOptions[3][6].Unknown0C = 3;
+    gRiderOptions[4][0].Id = static_cast<tEntryValue>(28);
+    gRiderOptions[4][0].Unknown04 = 4;
+    gRiderOptions[4][0].Unknown08 = 4;
+    gRiderOptions[4][0].Unknown0C = 4;
+    gRiderOptions[4][1].Id = static_cast<tEntryValue>(29);
+    gRiderOptions[4][1].Unknown04 = 4;
+    gRiderOptions[4][1].Unknown08 = 4;
+    gRiderOptions[4][1].Unknown0C = 4;
+    gRiderOptions[4][2].Id = static_cast<tEntryValue>(30);
+    gRiderOptions[4][2].Unknown04 = 4;
+    gRiderOptions[4][2].Unknown08 = 4;
+    gRiderOptions[4][2].Unknown0C = 4;
+    gRiderOptions[4][3].Id = static_cast<tEntryValue>(31);
+    gRiderOptions[4][3].Unknown04 = 4;
+    gRiderOptions[4][3].Unknown08 = 4;
+    gRiderOptions[4][3].Unknown0C = 4;
+    gRiderOptions[4][4].Id = static_cast<tEntryValue>(32);
+    gRiderOptions[4][4].Unknown04 = 4;
+    gRiderOptions[4][4].Unknown08 = 4;
+    gRiderOptions[4][4].Unknown0C = 4;
+    gRiderOptions[4][5].Id = static_cast<tEntryValue>(33);
+    gRiderOptions[4][5].Unknown04 = 4;
+    gRiderOptions[4][5].Unknown08 = 4;
+    gRiderOptions[4][5].Unknown0C = 4;
+    gRiderOptions[4][6].Id = static_cast<tEntryValue>(33);
+    gRiderOptions[4][6].Unknown04 = 4;
+    gRiderOptions[4][6].Unknown08 = 4;
+    gRiderOptions[4][6].Unknown0C = 4;
+    gRiderOptions[5][0].Id = static_cast<tEntryValue>(35);
+    gRiderOptions[5][0].Unknown04 = 5;
+    gRiderOptions[5][0].Unknown08 = 5;
+    gRiderOptions[5][0].Unknown0C = 5;
+    gRiderOptions[5][1].Id = static_cast<tEntryValue>(36);
+    gRiderOptions[5][1].Unknown04 = 5;
+    gRiderOptions[5][1].Unknown08 = 5;
+    gRiderOptions[5][1].Unknown0C = 5;
+    gRiderOptions[5][2].Id = static_cast<tEntryValue>(37);
+    gRiderOptions[5][2].Unknown04 = 5;
+    gRiderOptions[5][2].Unknown08 = 5;
+    gRiderOptions[5][2].Unknown0C = 5;
+    gRiderOptions[5][3].Id = static_cast<tEntryValue>(38);
+    gRiderOptions[5][3].Unknown04 = 5;
+    gRiderOptions[5][3].Unknown08 = 5;
+    gRiderOptions[5][3].Unknown0C = 5;
+    gRiderOptions[5][4].Id = static_cast<tEntryValue>(39);
+    gRiderOptions[5][4].Unknown04 = 5;
+    gRiderOptions[5][4].Unknown08 = 5;
+    gRiderOptions[5][4].Unknown0C = 5;
+    gRiderOptions[5][5].Id = static_cast<tEntryValue>(40);
+    gRiderOptions[5][5].Unknown04 = 5;
+    gRiderOptions[5][5].Unknown08 = 5;
+    gRiderOptions[5][5].Unknown0C = 5;
+    gRiderOptions[5][6].Id = static_cast<tEntryValue>(40);
+    gRiderOptions[5][6].Unknown04 = 5;
+    gRiderOptions[5][6].Unknown08 = 5;
+    gRiderOptions[5][6].Unknown0C = 5;
+    gRiderOptions[6][0].Id = static_cast<tEntryValue>(42);
+    gRiderOptions[6][0].Unknown04 = 6;
+    gRiderOptions[6][0].Unknown08 = 6;
+    gRiderOptions[6][0].Unknown0C = 6;
+    gRiderOptions[6][1].Id = static_cast<tEntryValue>(43);
+    gRiderOptions[6][1].Unknown04 = 6;
+    gRiderOptions[6][1].Unknown08 = 6;
+    gRiderOptions[6][1].Unknown0C = 6;
+    gRiderOptions[6][2].Id = static_cast<tEntryValue>(44);
+    gRiderOptions[6][2].Unknown04 = 6;
+    gRiderOptions[6][2].Unknown08 = 6;
+    gRiderOptions[6][2].Unknown0C = 6;
+    gRiderOptions[6][3].Id = static_cast<tEntryValue>(45);
+    gRiderOptions[6][3].Unknown04 = 6;
+    gRiderOptions[6][3].Unknown08 = 6;
+    gRiderOptions[6][3].Unknown0C = 6;
+    gRiderOptions[6][4].Id = static_cast<tEntryValue>(46);
+    gRiderOptions[6][4].Unknown04 = 6;
+    gRiderOptions[6][4].Unknown08 = 6;
+    gRiderOptions[6][4].Unknown0C = 6;
+    gRiderOptions[6][5].Id = static_cast<tEntryValue>(47);
+    gRiderOptions[6][5].Unknown04 = 6;
+    gRiderOptions[6][5].Unknown08 = 6;
+    gRiderOptions[6][5].Unknown0C = 6;
+    gRiderOptions[6][6].Id = static_cast<tEntryValue>(47);
+    gRiderOptions[6][6].Unknown04 = 6;
+    gRiderOptions[6][6].Unknown08 = 6;
+    gRiderOptions[6][6].Unknown0C = 6;
+    gRiderOptions[7][0].Id = static_cast<tEntryValue>(49);
+    gRiderOptions[7][0].Unknown04 = 7;
+    gRiderOptions[7][0].Unknown08 = 7;
+    gRiderOptions[7][0].Unknown0C = 7;
+    gRiderOptions[7][1].Id = static_cast<tEntryValue>(50);
+    gRiderOptions[7][1].Unknown04 = 7;
+    gRiderOptions[7][1].Unknown08 = 7;
+    gRiderOptions[7][1].Unknown0C = 7;
+    gRiderOptions[7][2].Id = static_cast<tEntryValue>(51);
+    gRiderOptions[7][2].Unknown04 = 7;
+    gRiderOptions[7][2].Unknown08 = 7;
+    gRiderOptions[7][2].Unknown0C = 7;
+    gRiderOptions[7][3].Id = static_cast<tEntryValue>(52);
+    gRiderOptions[7][3].Unknown04 = 7;
+    gRiderOptions[7][3].Unknown08 = 7;
+    gRiderOptions[7][3].Unknown0C = 7;
+    gRiderOptions[7][4].Id = static_cast<tEntryValue>(53);
+    gRiderOptions[7][4].Unknown04 = 7;
+    gRiderOptions[7][4].Unknown08 = 7;
+    gRiderOptions[7][4].Unknown0C = 7;
+    gRiderOptions[7][5].Id = static_cast<tEntryValue>(54);
+    gRiderOptions[7][5].Unknown04 = 7;
+    gRiderOptions[7][5].Unknown08 = 7;
+    gRiderOptions[7][5].Unknown0C = 7;
+    gRiderOptions[7][6].Id = static_cast<tEntryValue>(54);
+    gRiderOptions[7][6].Unknown04 = 7;
+    gRiderOptions[7][6].Unknown08 = 7;
+    gRiderOptions[7][6].Unknown0C = 7;
+    gRiderOptions[8][0].Id = static_cast<tEntryValue>(56);
+    gRiderOptions[8][0].Unknown04 = 8;
+    gRiderOptions[8][0].Unknown08 = 8;
+    gRiderOptions[8][0].Unknown0C = 8;
+    gRiderOptions[8][1].Id = static_cast<tEntryValue>(57);
+    gRiderOptions[8][1].Unknown04 = 8;
+    gRiderOptions[8][1].Unknown08 = 8;
+    gRiderOptions[8][1].Unknown0C = 8;
+    gRiderOptions[8][2].Id = static_cast<tEntryValue>(58);
+    gRiderOptions[8][2].Unknown04 = 8;
+    gRiderOptions[8][2].Unknown08 = 8;
+    gRiderOptions[8][2].Unknown0C = 8;
+    gRiderOptions[8][3].Id = static_cast<tEntryValue>(59);
+    gRiderOptions[8][3].Unknown04 = 8;
+    gRiderOptions[8][3].Unknown08 = 8;
+    gRiderOptions[8][3].Unknown0C = 8;
+    gRiderOptions[8][4].Id = static_cast<tEntryValue>(60);
+    gRiderOptions[8][4].Unknown04 = 8;
+    gRiderOptions[8][4].Unknown08 = 8;
+    gRiderOptions[8][4].Unknown0C = 8;
+    gRiderOptions[8][5].Id = static_cast<tEntryValue>(61);
+    gRiderOptions[8][5].Unknown04 = 8;
+    gRiderOptions[8][5].Unknown08 = 8;
+    gRiderOptions[8][5].Unknown0C = 8;
+    gRiderOptions[8][6].Id = static_cast<tEntryValue>(61);
+    gRiderOptions[8][6].Unknown04 = 8;
+    gRiderOptions[8][6].Unknown08 = 8;
+    gRiderOptions[8][6].Unknown0C = 8;
+    gRiderOptions[9][0].Id = static_cast<tEntryValue>(63);
+    gRiderOptions[9][0].Unknown04 = 9;
+    gRiderOptions[9][0].Unknown08 = 9;
+    gRiderOptions[9][0].Unknown0C = 9;
+    gRiderOptions[9][1].Id = static_cast<tEntryValue>(64);
+    gRiderOptions[9][1].Unknown04 = 9;
+    gRiderOptions[9][1].Unknown08 = 9;
+    gRiderOptions[9][1].Unknown0C = 9;
+    gRiderOptions[9][2].Id = static_cast<tEntryValue>(65);
+    gRiderOptions[9][2].Unknown04 = 9;
+    gRiderOptions[9][2].Unknown08 = 9;
+    gRiderOptions[9][2].Unknown0C = 9;
+    gRiderOptions[9][3].Id = static_cast<tEntryValue>(66);
+    gRiderOptions[9][3].Unknown04 = 9;
+    gRiderOptions[9][3].Unknown08 = 9;
+    gRiderOptions[9][3].Unknown0C = 9;
+    gRiderOptions[9][4].Id = static_cast<tEntryValue>(67);
+    gRiderOptions[9][4].Unknown04 = 9;
+    gRiderOptions[9][4].Unknown08 = 9;
+    gRiderOptions[9][4].Unknown0C = 9;
+    gRiderOptions[9][5].Id = static_cast<tEntryValue>(68);
+    gRiderOptions[9][5].Unknown04 = 9;
+    gRiderOptions[9][5].Unknown08 = 9;
+    gRiderOptions[9][5].Unknown0C = 9;
+    gRiderOptions[9][6].Id = static_cast<tEntryValue>(68);
+    gRiderOptions[9][6].Unknown04 = 9;
+    gRiderOptions[9][6].Unknown08 = 9;
+    gRiderOptions[9][6].Unknown0C = 9;
+    gRiderOptions[10][0].Id = static_cast<tEntryValue>(70);
+    gRiderOptions[10][0].Unknown04 = 10;
+    gRiderOptions[10][0].Unknown08 = 10;
+    gRiderOptions[10][0].Unknown0C = 10;
+    gRiderOptions[10][1].Id = static_cast<tEntryValue>(71);
+    gRiderOptions[10][1].Unknown04 = 10;
+    gRiderOptions[10][1].Unknown08 = 10;
+    gRiderOptions[10][1].Unknown0C = 10;
+    gRiderOptions[10][2].Id = static_cast<tEntryValue>(72);
+    gRiderOptions[10][2].Unknown04 = 10;
+    gRiderOptions[10][2].Unknown08 = 10;
+    gRiderOptions[10][2].Unknown0C = 10;
+    gRiderOptions[10][3].Id = static_cast<tEntryValue>(73);
+    gRiderOptions[10][3].Unknown04 = 10;
+    gRiderOptions[10][3].Unknown08 = 10;
+    gRiderOptions[10][3].Unknown0C = 10;
+    gRiderOptions[10][4].Id = static_cast<tEntryValue>(74);
+    gRiderOptions[10][4].Unknown04 = 10;
+    gRiderOptions[10][4].Unknown08 = 10;
+    gRiderOptions[10][4].Unknown0C = 10;
+    gRiderOptions[10][5].Id = static_cast<tEntryValue>(75);
+    gRiderOptions[10][5].Unknown04 = 10;
+    gRiderOptions[10][5].Unknown08 = 10;
+    gRiderOptions[10][5].Unknown0C = 10;
+    gRiderOptions[10][6].Id = static_cast<tEntryValue>(75);
+    gRiderOptions[10][6].Unknown04 = 10;
+    gRiderOptions[10][6].Unknown08 = 10;
+    gRiderOptions[10][6].Unknown0C = 10;
+    gRiderOptions[11][0].Id = static_cast<tEntryValue>(77);
+    gRiderOptions[11][0].Unknown04 = 11;
+    gRiderOptions[11][0].Unknown08 = 11;
+    gRiderOptions[11][0].Unknown0C = 11;
+    gRiderOptions[11][1].Id = static_cast<tEntryValue>(78);
+    gRiderOptions[11][1].Unknown04 = 11;
+    gRiderOptions[11][1].Unknown08 = 11;
+    gRiderOptions[11][1].Unknown0C = 11;
+    gRiderOptions[11][2].Id = static_cast<tEntryValue>(79);
+    gRiderOptions[11][2].Unknown04 = 11;
+    gRiderOptions[11][2].Unknown08 = 11;
+    gRiderOptions[11][2].Unknown0C = 11;
+    gRiderOptions[11][3].Id = static_cast<tEntryValue>(80);
+    gRiderOptions[11][3].Unknown04 = 11;
+    gRiderOptions[11][3].Unknown08 = 11;
+    gRiderOptions[11][3].Unknown0C = 11;
+    gRiderOptions[11][4].Id = static_cast<tEntryValue>(81);
+    gRiderOptions[11][4].Unknown04 = 11;
+    gRiderOptions[11][4].Unknown08 = 11;
+    gRiderOptions[11][4].Unknown0C = 11;
+    gRiderOptions[11][5].Id = static_cast<tEntryValue>(82);
+    gRiderOptions[11][5].Unknown04 = 11;
+    gRiderOptions[11][5].Unknown08 = 11;
+    gRiderOptions[11][5].Unknown0C = 11;
+    gRiderOptions[11][6].Id = static_cast<tEntryValue>(82);
+    gRiderOptions[11][6].Unknown04 = 11;
+    gRiderOptions[11][6].Unknown08 = 11;
+    gRiderOptions[11][6].Unknown0C = 11;
     D_003CD620[0][0] = static_cast<tBoardNumber>(0);
     D_003CD620[0][1] = static_cast<tBoardNumber>(1);
     D_003CD620[0][2] = static_cast<tBoardNumber>(2);
@@ -558,10 +560,10 @@ void tAIUnknownTable::func_0016A998(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016A9D8__14cUnknown169E38P19tAIUnknownTableSlotP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00169E38", setupPlayer__14cUnknown169E38P19tAIUnknownTableSlotP15tAIUnknownEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a player.
-void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
+void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
 {
     tAIUnknownSlotInfo* info = slot->Unknown14;
     const tAIUnknown331EA8* record = &riderRecord(info->Unknown00);
@@ -576,22 +578,22 @@ void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* e
     entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
     entry->Unknown60 = record->Unknown24;
     entry->Unknown64 = record->Unknown34;
-    entry->Unknown40 = static_cast<tEntryValue>(info->Unknown04);
+    entry->Unknown40 = info->Unknown04;
     entry->Unknown65 = slot->Id;
     entry->Unknown6C = slot->Unknown04;
-    entry->Slot = D_0032B390.func_00166550(slot->Id);
+    entry->Slot = D_0032B390.findSlot(slot->Id);
     entry->Unknown44 = board->Unknown08;
     entry->Unknown67 = entry->Unknown66 = -1;
     if (D_0032B390.Roster.Unknown320 == 6) {
-        entry->Unknown78 = 0;
-        entry->Unknown7C = 0;
+        entry->Unknown78 = false;
+        entry->Unknown7C = false;
     } else {
         entry->Unknown78 = D_003352A4;
         entry->Unknown7C = D_003352A8;
     }
     entry->Unknown70 = 0.0f;
     entry->Unknown80 = static_cast<tEntryValue>(2);
-    entry->Unknown74 = D_0032B390.func_00164840(slot->Id);
+    entry->Unknown74 = D_0032B390.getRank(slot->Id);
     entry->Unknown4C = func_0016B1F8(record->Unknown00, info->Unknown0C);
     entry->Unknown50 = func_0016B220(record->Unknown00, info->Unknown0C);
     entry->Unknown54 = func_0016B248(record->Unknown00, info->Unknown0C);
@@ -622,7 +624,7 @@ void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* e
     // The sixteen values: the rider's own, raised by the player's stats and the board.
     unsigned char stats[4];
     MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
-    func_0016B298(stats, record->Unknown0C);
+    averageStats(stats, record->Unknown0C);
     for (int i = 0; i < 4; i++) {
         float bonus = board->Bonuses[i] * 0.2f;
         float amount;
@@ -647,10 +649,10 @@ void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* e
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016AE68__14cUnknown169E38P16tAIUnknown331EA8P10tSlotValueP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00169E38", setupComputer__14cUnknown169E38P16tAIUnknown331EA8P10tSlotValueP15tAIUnknownEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a rider of the computer, with a random outfit and board.
-void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry)
+void cUnknown169E38::setupComputer(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry)
 {
     libc__strcpy_newlib_(entry->Name, record->Unknown04);
     int outfit = BXrand() % 5;
@@ -659,7 +661,7 @@ void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, 
     entry->Unknown3C = record->Unknown00;
     entry->Unknown1E = record->Unknown20;
     entry->Unknown60 = record->Unknown24;
-    entry->Unknown40 = static_cast<tEntryValue>(record->Unknown28);
+    entry->Unknown40 = record->Unknown28;
     entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
     entry->Unknown44 = riderBoard(entry->Unknown38, board).Unknown08;
     entry->Unknown64 = record->Unknown34;
@@ -668,8 +670,8 @@ void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, 
     entry->Unknown67 = -1;
     entry->Unknown70 = 0.0f;
     entry->Unknown74 = 0;
-    entry->Unknown78 = 0;
-    entry->Unknown7C = 0;
+    entry->Unknown78 = false;
+    entry->Unknown7C = false;
     entry->Unknown6C = -1;
     entry->Slot = -1;
     entry->Unknown80 = static_cast<tEntryValue>(2);
@@ -681,7 +683,7 @@ void cUnknown169E38::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, 
     MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
     if (value) {
         unsigned char stats[4];
-        func_0016B298(stats, record->Unknown0C);
+        averageStats(stats, record->Unknown0C);
         float bonus = 0.0f;
         for (int i = 0; i < 4; i++) {
             float amount;
@@ -722,7 +724,7 @@ INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B1F8__14cUnknown169E38ii);
 #ifdef SKIP_ASM
 tEntryValue cUnknown169E38::func_0016B1F8(int rider, int index)
 {
-    return D_003CD0E0[rider][index].Id;
+    return gRiderOptions[rider][index].Id;
 }
 #endif
 
@@ -730,7 +732,7 @@ INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B220__14cUnknown169E38ii);
 #ifdef SKIP_ASM
 tEntryValue cUnknown169E38::func_0016B220(int rider, int index)
 {
-    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown08);
+    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown08);
 }
 #endif
 
@@ -738,7 +740,7 @@ INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B248__14cUnknown169E38ii);
 #ifdef SKIP_ASM
 tEntryValue cUnknown169E38::func_0016B248(int rider, int index)
 {
-    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown04);
+    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown04);
 }
 #endif
 
@@ -746,13 +748,13 @@ INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B270__14cUnknown169E38ii);
 #ifdef SKIP_ASM
 tEntryValue cUnknown169E38::func_0016B270(int rider, int index)
 {
-    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown0C);
+    return static_cast<tEntryValue>(gRiderOptions[rider][index].Unknown0C);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B298__14cUnknown169E38PUcPCUc);
+INCLUDE_ASM("_Unknown/tu_00169E38", averageStats__14cUnknown169E38PUcPCUc);
 #ifdef SKIP_ASM
-void cUnknown169E38::func_0016B298(unsigned char* out, const unsigned char* values)
+void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* values)
 {
     for (int i = 0; i < 4; i++) {
         int count = D_00335260[i].Count;
@@ -772,29 +774,29 @@ const unsigned short* tAIUnknownTable::func_0016B330(int course)
 {
     switch (course) {
     case 0:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xEF);
     case 1:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20C);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20C);
     case 2:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2B);
     case 3:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x141);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x141);
     case 4:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13B);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13B);
     case 5:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xD);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xD);
     case 6:
     case 9:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F1);
     case 8:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x224);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x224);
     case 7:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x241);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x241);
     case 11:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC96);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC96);
     case 10:
     default:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x117);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x117);
     }
 }
 #endif
@@ -805,29 +807,29 @@ const unsigned short* tAIUnknownTable::func_0016B3F8(int course)
 {
     switch (course) {
     case 0:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF2);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF2);
     case 1:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20F);
     case 2:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2E);
     case 3:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x144);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x144);
     case 4:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13E);
     case 5:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x10);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x10);
     case 6:
     case 9:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F4);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F4);
     case 8:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x227);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x227);
     case 7:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x244);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x244);
     case 11:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC98);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC98);
     case 10:
     default:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x119);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x119);
     }
 }
 #endif
@@ -838,29 +840,29 @@ const unsigned short* tAIUnknownTable::func_0016B4C0(int course)
 {
     switch (course) {
     case 0:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF3);
     case 1:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x210);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x210);
     case 2:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2F);
     case 3:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x145);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x145);
     case 4:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13F);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13F);
     case 5:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x11);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x11);
     case 6:
     case 9:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F5);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F5);
     case 8:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x228);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x228);
     case 7:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x245);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x245);
     case 11:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC97);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC97);
     case 10:
     default:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x11A);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x11A);
     }
 }
 #endif
@@ -871,29 +873,29 @@ const unsigned short* tAIUnknownTable::func_0016B588(int course)
 {
     switch (course) {
     case 0:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF1);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF1);
     case 1:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20E);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x20E);
     case 2:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x2D);
     case 3:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x143);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x143);
     case 4:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13D);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x13D);
     case 5:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xF);
     case 6:
     case 9:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F3);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1F3);
     case 8:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x226);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x226);
     case 7:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x243);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x243);
     case 11:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC94);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xC94);
     case 10:
     default:
-        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x118);
+        return LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x118);
     }
 }
 #endif

@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_002B51D8.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
@@ -17,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
 // Makes the two arrow icons.
 void cFE3DWList::unknownSlot44()
 {
-    Unknown190 = 2;
+    ListKind = 2;
     Unknown13C = 0;
     Unknown15C = 15.0f;
     cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
@@ -41,7 +40,7 @@ static inline bool isColumn(const cFE3DWList& list) { return list.Unknown150 == 
 // Moves the list to a new selection.
 void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
-    switch (Unknown190) {
+    switch (ListKind) {
     case 2: {
         t4Vector position = Unknown80;
         t4Vector size;
@@ -84,20 +83,20 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
         cListNode* first;
         cListNode* last;
         if ((direction == 1 && !Unknown13C) || (direction == -1 && Unknown13C)) {
-            first = func_0026E538(Unknown198);
-            last = func_0026E538(Unknown19C);
-            if (last != Unknown19C) {
-                func_0026DF58(static_cast<cFE3DWidget*>(Unknown19C), static_cast<cFE3DWidget*>(last));
+            first = getNext(FirstShown);
+            last = getNext(LastShown);
+            if (last != LastShown) {
+                func_0026DF58(static_cast<cFE3DWidget*>(LastShown), static_cast<cFE3DWidget*>(last));
             }
         } else {
-            first = func_0026E5C8(Unknown198);
-            last = func_0026E5C8(Unknown19C);
-            if (first != Unknown198) {
-                func_0026DD60(static_cast<cFE3DWidget*>(Unknown198), static_cast<cFE3DWidget*>(first));
+            first = getPrev(FirstShown);
+            last = getPrev(LastShown);
+            if (first != FirstShown) {
+                func_0026DD60(static_cast<cFE3DWidget*>(FirstShown), static_cast<cFE3DWidget*>(first));
             }
         }
-        Unknown198 = first;
-        Unknown19C = last;
+        FirstShown = first;
+        LastShown = last;
         t4Vector offset = -1.0f * func_002B5958();
         cListFE3DOffsetOp op;
         op.Offset = offset;
@@ -107,7 +106,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
     default:
         return;
     }
-    func_0026D8C8();
+    placeArrows();
 }
 #endif
 
@@ -128,160 +127,160 @@ t4Vector cFE3DWList::func_002B5958()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot12__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", update__10cFE3DWList);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot12()
+void cFE3DWList::update()
 {
-    cFE3DMenu::unknownSlot12();
+    cFE3DMenu::update();
     if (Unknown194) {
-        Unknown194->unknownSlot12();
+        Unknown194->update();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot10__10cFE3DWListi);
+INCLUDE_ASM("_Unknown/tu_002B51D8", render__10cFE3DWListi);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot10(int value)
+void cFE3DWList::render(int value)
 {
     if (Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    switch (Unknown190) {
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    switch (ListKind) {
     case 1:
         break;
     case 2:
         if (Unknown140) {
-            Unknown140->unknownSlot10(value);
+            Unknown140->render(value);
         }
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot10(value);
+                Unknown148->render(value);
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot10(value);
+                Unknown14C->render(value);
             }
         }
         break;
     case 4: {
-        cListNode* node = Unknown198;
-        for (int i = 0; i < Unknown1A0; i++) {
-            static_cast<cFE3DThing*>(node)->unknownSlot10(value);
-            node = func_0026E538(node);
+        cListNode* node = FirstShown;
+        for (int i = 0; i < NumShown; i++) {
+            static_cast<cFE3DThing*>(node)->render(value);
+            node = getNext(node);
         }
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot10(value);
+                Unknown148->render(value);
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot10(value);
+                Unknown14C->render(value);
             }
         }
         break;
     }
     default:
-        graphics->func_001E9458(saved);
-        graphics->func_001E9458(saved + Unknown70);
+        graphics->SetDrawLayer(saved);
+        graphics->SetDrawLayer(saved + Unknown70);
         break;
     }
     if (Unknown0A0) {
         if (Unknown194) {
-            Unknown194->unknownSlot10(value);
+            Unknown194->render(value);
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot11__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", renderText__10cFE3DWList);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot11()
+void cFE3DWList::renderText()
 {
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    if (Unknown190 == 2) {
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    if (ListKind == 2) {
         if (Unknown140) {
-            Unknown140->unknownSlot11();
+            Unknown140->renderText();
         }
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot11();
+                Unknown148->renderText();
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot11();
+                Unknown14C->renderText();
             }
         }
-    } else if (Unknown190 == 4) {
-        cListNode* node = Unknown198;
-        for (int i = 0; i < Unknown1A0; i++) {
-            static_cast<cFE3DThing*>(node)->unknownSlot11();
-            node = func_0026E538(node);
+    } else if (ListKind == 4) {
+        cListNode* node = FirstShown;
+        for (int i = 0; i < NumShown; i++) {
+            static_cast<cFE3DThing*>(node)->renderText();
+            node = getNext(node);
         }
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot11();
+                Unknown148->renderText();
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot11();
+                Unknown14C->renderText();
             }
         }
     } else {
-        graphics->func_001E9458(saved);
-        cFE3DMenu::unknownSlot11();
+        graphics->SetDrawLayer(saved);
+        cFE3DMenu::renderText();
     }
     if (Unknown0A0) {
         if (Unknown194) {
-            Unknown194->unknownSlot11();
+            Unknown194->renderText();
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot41__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", selectNext__10cFE3DWList);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot41()
+void cFE3DWList::selectNext()
 {
     cFE3DWidget* previous = Unknown140;
-    cFE3DMenu::unknownSlot41();
+    cFE3DMenu::selectNext();
     if (previous != Unknown140) {
         func_002B5668(previous, Unknown140, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot42__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", selectPrevious__10cFE3DWList);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot42()
+void cFE3DWList::selectPrevious()
 {
     cFE3DWidget* previous = Unknown140;
-    cFE3DMenu::unknownSlot42();
+    cFE3DMenu::selectPrevious();
     if (previous != Unknown140) {
         func_002B5668(previous, Unknown140, -1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot39__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", format__10cFE3DWList);
 #ifdef SKIP_ASM
 // Lays the entries out; a type 4 list first turns so that its selection sits in the middle.
-void cFE3DWList::unknownSlot39()
+void cFE3DWList::format()
 {
-    switch (Unknown190) {
+    switch (ListKind) {
     case 4: {
-        if (Unknown1A0 <= 0) {
-            Unknown1A0 = List.size();
+        if (NumShown <= 0) {
+            NumShown = List.size();
         }
-        if (Unknown1A0 > List.size()) {
-            Unknown1A0 = List.size();
+        if (NumShown > List.size()) {
+            NumShown = List.size();
         }
-        int half = Unknown1A0 / 2;
+        int half = NumShown / 2;
         int last = half - 1;
         Unknown140 = static_cast<cFE3DWidget*>(List.first());
         for (int i = 0; i <= last; i++) {
@@ -289,27 +288,27 @@ void cFE3DWList::unknownSlot39()
             node->removeFromList();
             List.addToFront(node);
         }
-        Unknown198 = List.first();
-        Unknown19C = List.getByIndex(Unknown1A0 - 1);
-        cFE3DMenu::unknownSlot39();
+        FirstShown = List.first();
+        LastShown = List.getByIndex(NumShown - 1);
+        cFE3DMenu::format();
         for (int i = 0; i <= last; i++) {
             cListNode* node = List.first();
             node->removeFromList();
             List.addToEnd(node);
         }
-        func_0026D8C8();
+        placeArrows();
         break;
     }
     case 2: {
         cFE3DWidget* widget = Unknown140;
-        cFE3DMenu::unknownSlot39();
+        cFE3DMenu::format();
         if (widget) {
-            unknownSlot43(widget->func_002ABEC0());
+            setSelectedByIndex(widget->getIndex());
         }
         break;
     }
     default:
-        cFE3DMenu::unknownSlot39();
+        cFE3DMenu::format();
         break;
     }
     if (Unknown194 && Unknown140) {
@@ -318,15 +317,15 @@ void cFE3DWList::unknownSlot39()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot36__10cFE3DWListP8t4VectorT1);
+INCLUDE_ASM("_Unknown/tu_002B51D8", getExtent__10cFE3DWListP8t4VectorT1);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot36(t4Vector* min, t4Vector* max)
+void cFE3DWList::getExtent(t4Vector* min, t4Vector* max)
 {
-    cFE3DMenu::unknownSlot36(min, max);
+    cFE3DMenu::getExtent(min, max);
     if (Unknown194) {
         t4Vector otherMin;
         t4Vector otherMax;
-        Unknown194->unknownSlot36(&otherMin, &otherMax);
+        Unknown194->getExtent(&otherMin, &otherMax);
         min->Vector.X = otherMin.Vector.X < min->Vector.X ? otherMin.Vector.X : min->Vector.X;
         min->Vector.Y = otherMin.Vector.Y < min->Vector.Y ? otherMin.Vector.Y : min->Vector.Y;
         min->Vector.Z = otherMin.Vector.Z < min->Vector.Z ? otherMin.Vector.Z : min->Vector.Z;
@@ -344,7 +343,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
     out->x() = 0;
     out->y() = 0;
     out->z() = 0;
-    switch (Unknown190) {
+    switch (ListKind) {
     case 2: {
         cFE3DWidget* widget = Unknown140;
         t4Vector size(0, 0, 0, 0);
@@ -376,8 +375,8 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         } else {
             out->x() = Unknown170.Vector.X;
         }
-        cListNode* node = Unknown198;
-        for (int i = 0; i < Unknown1A0; i++) {
+        cListNode* node = FirstShown;
+        for (int i = 0; i < NumShown; i++) {
             cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
             if (widget->Unknown14) {
                 t4Vector size;
@@ -405,8 +404,8 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
             } else {
                 i--;
             }
-            node = func_0026E538(node);
-            if (node == Unknown198) {
+            node = getNext(node);
+            if (node == FirstShown) {
                 break;
             }
         }
@@ -423,138 +422,29 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", _GLOBAL_$I$unknownSlot44__10cFE3DWList);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot17__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::unknownSlot17()
-{
-    return 1;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_002B51D8", isList__10cFE3DWList);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot43__10cFE3DWListi);
-#ifdef SKIP_ASM
-void cFE3DWList::unknownSlot43(int index)
-{
-    cList& entries = List;
-    cFE3DWidget* previous = Unknown140;
-    cFE3DWidget* widget = static_cast<cFE3DWidget*>(entries.getByIndex(index));
-    if (widget) {
-        if (Unknown140) {
-            Unknown140->unknownSlot29(0);
-        }
-        if (Unknown0A0) {
-            widget->unknownSlot29(1);
-        }
-        Unknown140 = widget;
-    }
-    if (Unknown190 == 2) {
-        func_002B5668(static_cast<cFE3DWidget*>(entries.first()), Unknown140, 1);
-    } else if (Unknown190 != 1 && Unknown140 != previous) {
-        func_002B5668(previous, Unknown140, 1);
-    }
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_002B51D8", setSelectedByIndex__10cFE3DWListi);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", destroyListNode__10cFE3DWList);
-#ifdef SKIP_ASM
-void cFE3DWList::destroyListNode()
-{
-    if (Unknown194) {
-        delete Unknown194;
-    }
-    Unknown194 = 0;
-    cFE3DMenu::destroyListNode();
-    Unknown1A0 = 0;
-    Unknown198 = 0;
-    Unknown19C = 0;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot5__10cFE3DWList);
-#ifdef SKIP_ASM
-void cFE3DWList::unknownSlot5()
-{
-    cFE3DMenu::unknownSlot5();
-    if (Unknown194) {
-        Unknown194->unknownSlot5();
-    }
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_002B51D8", setActiveDefaultStartData__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot13__10cFE3DWListRC8t4Vector);
-#ifdef SKIP_ASM
-// Moves the list and everything in it.
-void cFE3DWList::unknownSlot13(const t4Vector& value)
-{
-    {
-        cListFE3DOffsetOp op;
-        op.Offset = value;
-        List.traverseFlat(&op);
-        t4Vector offset = value;
-        offset.Vector.W = 0;
-        Unknown80 += offset;
-        if (Unknown148) {
-            Unknown148->unknownSlot13(value);
-        }
-        if (Unknown14C) {
-            Unknown14C->unknownSlot13(value);
-        }
-    }
-    if (Unknown194) {
-        Unknown194->unknownSlot13(value);
-    }
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B67F8__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::func_002B67F8()
-{
-    return Unknown1A0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6800__10cFE3DWListi);
-#ifdef SKIP_ASM
-void cFE3DWList::func_002B6800(int value)
-{
-    Unknown1A0 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6808__10cFE3DWListP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DWList::func_002B6808(cFE3DWidget* value)
-{
-    Unknown194 = value;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6810__10cFE3DWList);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DWList::func_002B6810()
-{
-    return Unknown194;
-}
-#endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6818__10cFE3DWListi);
+INCLUDE_ASM("_Unknown/tu_002B51D8", setStyle__10cFE3DWListi);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6830__10cFE3DWList);
-#ifdef SKIP_ASM
-int cFE3DWList::func_002B6830()
-{
-    return Unknown190;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_002B51D8", getStyle__10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", _$_10cFE3DWList);
-#ifdef SKIP_ASM
-cFE3DWList::~cFE3DWList()
-{
-    destroyListNode();
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWListP10cFE3DStateP11cFE3DWidgetiiii);
 
@@ -565,3 +455,15 @@ INCLUDE_RODATA("_Unknown/tu_002B51D8", _vt$10cFE3DWList);
 INCLUDE_ASM("_Unknown/tu_002B51D8", __tf10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6978);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B69B0);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A00);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A08);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A30);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A70);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6AA0);

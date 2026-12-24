@@ -23,7 +23,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
         Unknown150 = *reinterpret_cast<const bxSphereTree*>(end->Unknown30);
     } else {
         hasVelocity = 1;
-        Unknown150 = *D_00346488.func_00260CA0(inst)->Trees;
+        Unknown150 = *gCourseData.getSphereTreeInfo(inst)->Trees;
     }
     Mass = data->Mass;
     Elast = data->Elast;
@@ -55,7 +55,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
     }
     Unknown2C0.setOwner(this);
     Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
-    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown2C0);
+    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Unknown2C0);
 }
 #endif
 
@@ -98,14 +98,14 @@ cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* data) : cControllerNo
 {
     data->read(reinterpret_cast<char*>(static_cast<cRollerNodeState*>(this)), sizeof(cRollerNodeState));
     cRigidBody::readFromReplayFrame(data);
-    Unknown150 = *D_00346488.func_00260CA0(Instance)->Trees;
-    Unknown150.func_00239D60(func_0013E6A0().func_00250428());
+    Unknown150 = *gCourseData.getSphereTreeInfo(Instance)->Trees;
+    Unknown150.func_00239D60(getBodyPose().func_00250428());
     Unknown2A0 = Unknown150.transCenter
                  - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
     Unknown2B0 = Unknown150.transCenter
                  + t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
     Unknown2C0.setOwner(this);
     Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
-    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown2C0);
+    cAppMan::TheAppMan->Unknown730->Unknown30->addBox(&Unknown2C0);
 }
 #endif

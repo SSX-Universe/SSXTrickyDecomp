@@ -1,8 +1,6 @@
 #ifndef FE_FE3DANIM_H
 #define FE_FE3DANIM_H
 
-#pragma interface
-
 #include "bx/bxobjnode.h"
 #include "ui/uidef.h"
 #include "math/vector.h"
@@ -14,9 +12,39 @@ struct tInstanceRecord;
 // The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
 // the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
 // Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
-// out-of-line copies in the unit (`#pragma implementation` in its .cpp), in declaration order.
+// out-of-line copies in the unit; GCC writes the classes and their inline functions in the reverse of the order here.
 
 // An animation that drives another thing. Size 0xB0. The time (0xA0) steps by the rate (0xA8) in slot 12; the
+// A thing that draws a model. Size 0xB0.
+class cFE3DGeometry : public cFE3DThing {
+public:
+    cFE3DGeometry() : Unknown0A0(0) {}
+    virtual ~cFE3DGeometry() {}
+    virtual void render(int value);
+
+    // Descriptive name: Looks up the course instance to draw by its name.
+    void setInstanceByName(char* name); // finds the instance of that name
+    // Descriptive name: Returns the position of the instance.
+    void getInstancePosition(t4Vector* out); // the instance's position
+
+    /* 0xA0 */ tInstanceRecord* Unknown0A0; // the instance it draws
+};
+
+// A geometry thing that plays a movie; 0xB0 is the stream handle (-1 when closed). Size 0xB0 or more.
+class cFE3DMovieGeometry : public cFE3DGeometry {
+public:
+    cFE3DMovieGeometry() : Unknown0B0(-1) {}
+    virtual ~cFE3DMovieGeometry();
+    virtual void render(int value);
+
+    // Descriptive name: Opens the movie file that is played on the instance.
+    void openMovie(const char* file);
+    // Descriptive name: Closes the movie file.
+    void closeMovie();
+
+    /* 0xB0 */ int Unknown0B0;
+};
+
 // rate is the reciprocal of the length (0xA4) in frames.
 class cFE3DAnim : public cFE3DThing {
 public:
@@ -28,13 +56,18 @@ public:
     {
     }
     virtual ~cFE3DAnim() {}
-    virtual void unknownSlot12();
+    virtual void update();
 
-    void func_00269EA0();
-    void func_0026C980(cFE3DThing* value) { Unknown0AC = value; }
-    void func_0026C988(float value) { Unknown0A0 = value; }
-    float func_0026C990() { return Unknown0A0; }
-    void func_0026C998(float value) { Unknown0A4 = value; }
+    // Descriptive name: Works out the progress per frame from the duration.
+    void updateStep();
+    // Descriptive name: Stores the animation's duration.
+    void setDuration(float value) { Unknown0A4 = value; }
+    // Descriptive name: Returns how far the animation is.
+    float getProgress() { return Unknown0A0; }
+    // Descriptive name: Stores how far the animation is.
+    void setProgress(float value) { Unknown0A0 = value; }
+    // Descriptive name: Stores the thing that the animation moves.
+    void setTarget(cFE3DThing* value) { Unknown0AC = value; }
 
     /* 0xA0 */ float Unknown0A0;
     /* 0xA4 */ float Unknown0A4;
@@ -42,32 +75,16 @@ public:
     /* 0xAC */ cFE3DThing* Unknown0AC; // the thing the animation moves; the animation itself when 0
 };
 
-// Moves its target between two positions. Size 0xD0.
-class cFE3DAnimTranslate : public cFE3DAnim {
-public:
-    cFE3DAnimTranslate() {}
-    virtual ~cFE3DAnimTranslate() {}
-    virtual void unknownSlot10(int value);
-
-    void func_0026C668(const t4Vector& from, const t4Vector& to)
-    {
-        Unknown0B0 = from;
-        Unknown0C0 = to;
-    }
-
-    /* 0xB0 */ t4Vector Unknown0B0;
-    /* 0xC0 */ t4Vector Unknown0C0;
-};
-
 // Turns its target between two rotations. Size 0xD0.
 class cFE3DAnimRotate : public cFE3DAnim {
 public:
     cFE3DAnimRotate() {}
     virtual ~cFE3DAnimRotate() {}
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
+    virtual void render(int value);
+    virtual void update();
 
-    void func_0026C7E0(const t3Vector& from, const t3Vector& to)
+    // Descriptive name: Stores the rotations that the animation moves between.
+    void setRange(const t3Vector& from, const t3Vector& to)
     {
         Unknown0B0 = from;
         Unknown0BC = to;
@@ -75,6 +92,24 @@ public:
 
     /* 0xB0 */ t3Vector Unknown0B0;
     /* 0xBC */ t3Vector Unknown0BC;
+};
+
+// Moves its target between two positions. Size 0xD0.
+class cFE3DAnimTranslate : public cFE3DAnim {
+public:
+    cFE3DAnimTranslate() {}
+    virtual ~cFE3DAnimTranslate() {}
+    virtual void render(int value);
+
+    // Descriptive name: Stores the positions that the animation moves between.
+    void setRange(const t4Vector& from, const t4Vector& to)
+    {
+        Unknown0B0 = from;
+        Unknown0C0 = to;
+    }
+
+    /* 0xB0 */ t4Vector Unknown0B0;
+    /* 0xC0 */ t4Vector Unknown0C0;
 };
 
 // An entry of the table of camera scripts (0x00347208). Size 0x14.
@@ -91,16 +126,24 @@ class cFE3DCamera : public cFE3DThing {
 public:
     cFE3DCamera();
     virtual ~cFE3DCamera() { destroyListNode(); }
-    virtual void unknownSlot10(int value);
-    virtual int unknownSlot28() { return 1; }
+    virtual void render(int value);
+    // Descriptive name: Returns the field of view.
+    float getFieldOfView() { return Unknown0A0; }
 
-    void func_0026A5D0(const cAIUnknownView* view);
-    void func_0026C5A0(float value) { Unknown0A8 = value; }
-    float func_0026C5A8() { return Unknown0A8; }
-    void func_0026C5B0(float value) { Unknown0A4 = value; }
-    float func_0026C5B8() { return Unknown0A4; }
-    void func_0026C5C0(float value) { Unknown0A0 = value; }
-    float func_0026C5C8() { return Unknown0A0; }
+    // Descriptive name: Collects the course's patch groups in view and draws them.
+    void drawWorld(const cAIUnknownView* view);
+    // Descriptive name: Sets the field of view.
+    void setFieldOfView(float value) { Unknown0A0 = value; }
+    // Descriptive name: Returns the distance of the near plane.
+    float getNearPlane() { return Unknown0A4; }
+    // Descriptive name: Sets the distance of the near plane.
+    void setNearPlane(float value) { Unknown0A4 = value; }
+    // Descriptive name: Returns the distance of the far plane.
+    float getFarPlane() { return Unknown0A8; }
+    // Descriptive name: Sets the distance of the far plane.
+    void setFarPlane(float value) { Unknown0A8 = value; }
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return 1; }
 
     /* 0xA0 */ float Unknown0A0; // field of view (a quarter of pi at first)
     /* 0xA4 */ float Unknown0A4; // near plane (20.0)
@@ -113,13 +156,17 @@ public:
     cFE3DCameraScripted();
     virtual ~cFE3DCameraScripted() { destroyListNode(); }
     virtual void destroyListNode();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
-    virtual int unknownSlot28() { return Unknown0B8; }
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Returns the index of the current camera script.
+    int getScript() { return Unknown0B4; }
 
-    void func_0026AC30();
-    void func_0026B2F0(int index);
-    int func_0026C4F8() { return Unknown0B4; }
+    // Descriptive name: Makes the camera script run 100 times faster, so it ends at once.
+    void rushScript();
+    // Descriptive name: Starts the camera script with the index, unless it is the current one.
+    void startScript(int index);
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return Unknown0B8; }
 
     /* 0xB0 */ cCameraNode* Unknown0B0;
     /* 0xB4 */ int Unknown0B4;
@@ -131,9 +178,10 @@ class cFE3DCameraCombined : public cFE3DCamera {
 public:
     cFE3DCameraCombined();
     virtual ~cFE3DCameraCombined() { destroyListNode(); }
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
-    virtual int unknownSlot28();
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished();
 
     void func_0026B4E8(char index);
     void func_0026B760(char index);
@@ -145,42 +193,19 @@ public:
     void func_0026C090(char index);
     void func_0026C1A8(char index);
     void func_0026C2C0(char index); // doesn't read it, but its caller passes one
-    void func_0026C370(int index);
+    // Descriptive name: Switches to the scripted camera and starts a camera script.
+    void startScript(int index);
+    // Descriptive name: Whether the scripted camera is the current one.
+    int isScripted() { return Current == &Scripted; }
+    // Descriptive name: Makes the scripted camera's script end at once.
+    void rushScript() { Scripted.rushScript(); }
     char func_0026C428() { return Unknown185; }
-    void func_0026C430() { Scripted.func_0026AC30(); }
-    int func_0026C438() { return Current == &Scripted; }
 
     /* 0xB0 */ cFE3DCamera* Current;
     /* 0xC0 */ cFE3DCameraScripted Scripted;
     /* 0x180 */ int Unknown180;
     /* 0x184 */ char Unknown184;
     /* 0x185 */ char Unknown185;
-};
-
-// A thing that draws a model. Size 0xB0.
-class cFE3DGeometry : public cFE3DThing {
-public:
-    cFE3DGeometry() : Unknown0A0(0) {}
-    virtual ~cFE3DGeometry() {}
-    virtual void unknownSlot10(int value);
-
-    void func_00269A70(char* name); // finds the instance of that name
-    void func_00269AD0(t4Vector* out); // the instance's position
-
-    /* 0xA0 */ tInstanceRecord* Unknown0A0; // the instance it draws
-};
-
-// A geometry thing that plays a movie; 0xB0 is the stream handle (-1 when closed). Size 0xB0 or more.
-class cFE3DMovieGeometry : public cFE3DGeometry {
-public:
-    cFE3DMovieGeometry() : Unknown0B0(-1) {}
-    virtual ~cFE3DMovieGeometry();
-    virtual void unknownSlot10(int value);
-
-    void func_00269C70(const char* file);
-    void func_00269CC8();
-
-    /* 0xB0 */ int Unknown0B0;
 };
 
 #endif /* FE_FE3DANIM_H */

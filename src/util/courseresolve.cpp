@@ -9,10 +9,10 @@
 extern const char D_003A7B58[]; // ".pbd"
 int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
 
-INCLUDE_ASM("util/courseresolve", func_00185B18__21cCourseResolveUnknowni);
+INCLUDE_ASM("util/courseresolve", loadCourse__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
 // Loads the files of the course with this id into the slots.
-void cCourseResolveUnknown::func_00185B18(int id)
+void cCourseResolveUnknown::loadCourse(int id)
 {
     const tCourseEntry* course = 0;
     for (int i = 0; D_003880C0[i].Id >= 0; i++) {
@@ -23,7 +23,7 @@ void cCourseResolveUnknown::func_00185B18(int id)
     }
     if (course) {
         for (int j = 0; j < course->Count; j++) {
-            Slots[course->Files[j]] = func_00185C28(D_00337CB8[course->Files[j]]);
+            Slots[course->Files[j]] = load(kCourseFileNames[course->Files[j]]);
         }
     }
 }
@@ -46,7 +46,7 @@ extern const tCourseEntry D_003880C0[13] = {
     { -1, -1, { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
 };
 
-INCLUDE_ASM("util/courseresolve", func_00185C28__21cCourseResolveUnknownPCc);
+INCLUDE_ASM("util/courseresolve", load__21cCourseResolveUnknownPCc);
 #ifdef SKIP_ASM
 // Descriptive name: resolves a loaded model file and gives it the textures of its shape file. Inlined in retail, which tests
 // the status again after the two calls.
@@ -54,24 +54,24 @@ inline int resolveModel(cCourseResolveUnknown* models, cCourseResolve* resolve, 
 {
     int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
     if (!status) {
-        models->func_00185DD0(resolve, shapes);
-        models->func_00185DC8(index + 1);
+        models->setTextures(resolve, shapes);
+        models->setNumLoaded(index + 1);
     }
     return status;
 }
 
 // Loads a model file into the next free resolver and returns its index, or -1.
-int cCourseResolveUnknown::func_00185C28(const char* name)
+int cCourseResolveUnknown::load(const char* name)
 {
     char path[0x80];
     char shapes[0x80];
     sprintf(path, "data/models/%s%s", name, D_003A7B58);
     sprintf(shapes, "data/models/%s%s", name, ".ssh");
-    int index = func_00185DC0();
+    int index = getNumLoaded();
     if (index >= 10) {
         return -1;
     }
-    cCourseResolve* resolve = func_00185D50(index);
+    cCourseResolve* resolve = getResolver(index);
     if (!FILE_exists(path)) {
         return -1;
     }
@@ -83,9 +83,9 @@ int cCourseResolveUnknown::func_00185C28(const char* name)
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185D50__21cCourseResolveUnknowni);
+INCLUDE_ASM("util/courseresolve", getResolver__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
-cCourseResolve* cCourseResolveUnknown::func_00185D50(int index)
+cCourseResolve* cCourseResolveUnknown::getResolver(int index)
 {
     return &Resolvers[index];
 }
@@ -97,7 +97,7 @@ void* cCourseResolveUnknown::func_00185D68(int slot)
 {
     int resolver = Slots[slot];
     if (resolver >= 0) {
-        return Resolvers[resolver].func_002522E0(0);
+        return Resolvers[resolver].getModel(0);
     }
     return 0;
 }
@@ -111,35 +111,35 @@ int func_00185DB8()
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185DC0__21cCourseResolveUnknown);
+INCLUDE_ASM("util/courseresolve", getNumLoaded__21cCourseResolveUnknown);
 #ifdef SKIP_ASM
-int cCourseResolveUnknown::func_00185DC0()
+int cCourseResolveUnknown::getNumLoaded()
 {
     return NumLoaded;
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185DC8__21cCourseResolveUnknowni);
+INCLUDE_ASM("util/courseresolve", setNumLoaded__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
-void cCourseResolveUnknown::func_00185DC8(int value)
+void cCourseResolveUnknown::setNumLoaded(int value)
 {
     NumLoaded = value;
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185DD0__21cCourseResolveUnknownP14cCourseResolvePCc);
+INCLUDE_ASM("util/courseresolve", setTextures__21cCourseResolveUnknownP14cCourseResolvePCc);
 #ifdef SKIP_ASM
 // Replaces the texture indices of a resolved file with the textures of its shape file.
-void cCourseResolveUnknown::func_00185DD0(cCourseResolve* resolve, const char* path)
+void cCourseResolveUnknown::setTextures(cCourseResolve* resolve, const char* path)
 {
     int* textures;
-    if (!func_002609D0(reinterpret_cast<cAIUnknownRefMan*>(&D_00346488), path, &textures)) {
+    if (!func_002609D0(reinterpret_cast<cAIUnknownRefMan*>(&gCourseData), path, &textures)) {
         return;
     }
     cAIUnknownRefMan* man = reinterpret_cast<cAIUnknownRefMan*>(resolve);
     int materials = man->Header->Unknown14;
     for (int i = 0; i < materials; i++) {
-        tAIUnknownRef48* material = man->func_00254AF0(i);
+        tAIUnknownRef48* material = man->getMaterial(i);
         for (int j = 0; j < 4; j++) {
             if (material->Unknown00[j] >= 0) {
                 material->Unknown00[j] = textures[material->Unknown00[j]];
@@ -157,7 +157,7 @@ void cCourseResolveUnknown::func_00185DD0(cCourseResolve* resolve, const char* p
     }
     int patches = man->Header->Unknown08;
     for (int n = 0; n < patches; n++) {
-        tAIUnknownRef1C0* patch = man->func_002549F8(n);
+        tAIUnknownRef1C0* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
             if (patch->Unknown1B0[m] >= 0 && ((patch->Unknown1AC >> (m * 3)) & 7) != 5) {
                 patch->Unknown1B0[m] = textures[patch->Unknown1B0[m]];
@@ -170,20 +170,15 @@ void cCourseResolveUnknown::func_00185DD0(cCourseResolve* resolve, const char* p
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$func_00185B18__21cCourseResolveUnknowni);
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$D$loadCourse__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
 // The global; the compiler writes its destructor call here and its constructor in the next function.
 cCourseResolveUnknown D_00337CE8;
 #endif
 
-INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$func_00185B18__21cCourseResolveUnknowni);
+INCLUDE_ASM("util/courseresolve", _GLOBAL_$I$loadCourse__21cCourseResolveUnknowni);
 
 INCLUDE_ASM("util/courseresolve", _$_21cCourseResolveUnknown);
-#ifdef SKIP_ASM
-cCourseResolveUnknown::~cCourseResolveUnknown()
-{
-}
-#endif
 
 INCLUDE_RODATA("util/courseresolve", D_00388350);
 
@@ -199,13 +194,13 @@ INCLUDE_ASM("util/courseresolve", func_00186170__FPv);
 // The same code as operator delete, once more.
 void func_00186170(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -217,13 +212,13 @@ INCLUDE_ASM("util/courseresolve", func_001861B0__FPv);
 // And again.
 void func_001861B0(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

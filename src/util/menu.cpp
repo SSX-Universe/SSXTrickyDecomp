@@ -127,19 +127,19 @@ int cMenuItem::getKey()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_00188B68__9cMenuItemi);
+INCLUDE_ASM("util/menu", isKey__9cMenuItemi);
 #ifdef SKIP_ASM
-bool cMenuItem::func_00188B68(int key)
+bool cMenuItem::isKey(int key)
 {
-    return Menu->MenuSys->func_00189720(key);
+    return Menu->MenuSys->isKey(key);
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_00188B88__9cMenuItemi);
+INCLUDE_ASM("util/menu", getButtons__9cMenuItemi);
 #ifdef SKIP_ASM
-int cMenuItem::func_00188B88(int mask)
+int cMenuItem::getButtons(int mask)
 {
-    return Menu->MenuSys->func_00189760(mask);
+    return Menu->MenuSys->getButtons(mask);
 }
 #endif
 
@@ -458,9 +458,9 @@ INCLUDE_ASM("util/menu", input__8cMenuSys);
 #ifdef SKIP_ASM
 void cMenuSys::input()
 {
-    int key = D_00337C58->Pads->func_0017A840(0);
+    int key = cAppMan::TheAppMan->Pads->findKey(0);
     Key = static_cast<tMenuKeys>(key);
-    if (D_00337C58->Unknown58 == kLanguageJapanese) {
+    if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
         if (key == kMenuKeySelect || key == 100) {
             Key = kMenuKeyBack;
         }
@@ -498,19 +498,19 @@ int cMenuSys::getKey()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_00189720__8cMenuSysi);
+INCLUDE_ASM("util/menu", isKey__8cMenuSysi);
 #ifdef SKIP_ASM
-bool cMenuSys::func_00189720(int key)
+bool cMenuSys::isKey(int key)
 {
-    return D_00337C58->Pads->GetPad(ActivePad)->Unknown2C == key;
+    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Unknown2C == key;
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_00189760__8cMenuSysi);
+INCLUDE_ASM("util/menu", getButtons__8cMenuSysi);
 #ifdef SKIP_ASM
-int cMenuSys::func_00189760(int mask)
+int cMenuSys::getButtons(int mask)
 {
-    return D_00337C58->Pads->GetPad(ActivePad)->Unknown10 & mask;
+    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Unknown10 & mask;
 }
 #endif
 
@@ -522,9 +522,9 @@ void cMenuSys::setActivePad(int pad)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_001897A8__8cMenuSys);
+INCLUDE_ASM("util/menu", getActivePad__8cMenuSys);
 #ifdef SKIP_ASM
-int cMenuSys::func_001897A8()
+int cMenuSys::getActivePad()
 {
     return ActivePad;
 }
@@ -1027,10 +1027,10 @@ tMIR cIntMenuItem::input()
     }
 
     int dir;
-    if (func_00188B88(8)) {
+    if (getButtons(8)) {
         dir = -1;
     } else {
-        dir = func_00188B88(4) != 0;
+        dir = getButtons(4) != 0;
     }
 
     if (dir == AccelDir) {
@@ -1111,7 +1111,7 @@ tMIR cFloatMenuItem::input()
         return result;
     }
 
-    float dir = func_00188B88(8) ? -1.0f : func_00188B88(4) ? 1.0f : 0.0f;
+    float dir = getButtons(8) ? -1.0f : getButtons(4) ? 1.0f : 0.0f;
 
     if (dir == AccelDir) {
         AccelCount = AccelCount + 1.0f;
@@ -1192,7 +1192,7 @@ tMIR cAngleMenuItem::input()
         return result;
     }
 
-    float dir = func_00188B88(8) ? -1.0f : func_00188B88(4) ? 1.0f : 0.0f;
+    float dir = getButtons(8) ? -1.0f : getButtons(4) ? 1.0f : 0.0f;
 
     if (dir == AccelDir) {
         AccelCount = AccelCount + 1.0f;
@@ -1371,10 +1371,10 @@ tMIR cColorMenuItem::input()
     }
 
     int dir;
-    if (func_00188B88(8)) {
+    if (getButtons(8)) {
         dir = -1;
     } else {
-        dir = func_00188B88(4) != 0;
+        dir = getButtons(4) != 0;
     }
 
     if (dir == AccelDir) {
@@ -1687,11 +1687,11 @@ INCLUDE_ASM("util/menu", preRender__5cMenu);
 #ifdef SKIP_ASM
 void cMenu::preRender()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
-    Unknown000 = graphics->func_001E9448();
-    graphics->func_001E9458(0xC);
-    graphics->func_001E9478(2, 2, 0.08f);
+    Unknown000 = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(0xC);
+    graphics->SetPixelTest(2, 2, 0.08f);
 }
 #endif
 
@@ -1699,10 +1699,10 @@ INCLUDE_ASM("util/menu", postRender__5cMenu);
 #ifdef SKIP_ASM
 void cMenu::postRender()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
-    graphics->func_001E9458(Unknown000);
-    graphics->func_001E9478(1, 2, 0.08f);
+    graphics->SetDrawLayer(Unknown000);
+    graphics->SetPixelTest(1, 2, 0.08f);
 }
 #endif
 
@@ -1712,50 +1712,56 @@ INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
 // Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
 void drawBox(tRect rect, tRGB colour, int)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
 
-    graphics->func_001E9458(0xB);
+    graphics->SetDrawLayer(0xB);
     graphics->SetTexture(-1, 0);
-    graphics->func_001E9418(3);
+    graphics->SetBlendMode(3);
     D_00337FE8.func_0018DF60(colour, 0.8f);
     D_00337FE8.func_0018DF38(rect);
     tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
                bracket(0.0f, colour.B * 1.4f, 1.0f));
     D_00337FE8.func_0018DF60(light, 0.8f);
-    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
-    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
+    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
+    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
     tRGB dark(colour.R * 0.7f, colour.G * 0.7f, colour.B * 0.7f);
     D_00337FE8.func_0018DF60(dark, 0.8f);
-    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
-    D_00337FE8.func_0019C1E8(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
-    graphics->func_001E9458(0xC);
+    D_00337FE8.drawLine(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    D_00337FE8.drawLine(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    graphics->SetDrawLayer(0xC);
 }
 #endif
 
 #ifdef SKIP_ASM
 // The menu system instance and the menu's six colours, built by the unit's static initialiser.
-cMenuSys D_00337E08;
-static const tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);       // the box of the other items
-static const tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);         // the box of the focused item
-static const tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);   // the box of a locked item
-static const tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);         // the text of the other items
-static const tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);         // the text of the focused item
-static const tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);      // the text of a locked item
+cMenuSys gMenuSystem;
+// Descriptive name: The box colour of the other menu items.
+static const tRGB kItemBoxColour = tRGB(0.0f, 0.0f, 0.459f);       // the box of the other items
+// Descriptive name: The box colour of the focused menu item.
+static const tRGB kFocusItemBoxColour = tRGB(1.0f, 1.0f, 0.0f);         // the box of the focused item
+// Descriptive name: The box colour of a locked menu item.
+static const tRGB kLockedItemBoxColour = tRGB(0.6273f, 0.6258f, 1.0f);   // the box of a locked item
+// Descriptive name: The text colour of the other menu items.
+static const tRGB kItemTextColour = tRGB(1.0f, 1.0f, 0.0f);         // the text of the other items
+// Descriptive name: The text colour of the focused menu item.
+static const tRGB kFocusItemTextColour = tRGB(0.0f, 0.0f, 1.0f);         // the text of the focused item
+// Descriptive name: The text colour of a locked menu item.
+static const tRGB kLockedItemTextColour = tRGB(0.0f, 0.0f, 0.0199f);      // the text of a locked item
 #endif
 
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 #ifdef SKIP_ASM
 void cMenu::renderUpArrow(const tRect& rect)
 {
-    drawBox(rect, D_003CDE78, 1);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    drawBox(rect, kFocusItemBoxColour, 1);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
-    graphics->func_001E9418(0);
-    D_00337FE8.func_00181A48(D_003CDE58);
-    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
-    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
-    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
-    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + 3.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 5.0f);
+    graphics->SetBlendMode(0);
+    D_00337FE8.setColour(kItemTextColour);
+    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
+    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
+    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
+    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + 3.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 5.0f);
 }
 #endif
 
@@ -1763,15 +1769,15 @@ INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
 #ifdef SKIP_ASM
 void cMenu::renderDownArrow(const tRect& rect)
 {
-    drawBox(rect, D_003CDE78, 1);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    drawBox(rect, kFocusItemBoxColour, 1);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
-    graphics->func_001E9418(0);
-    D_00337FE8.func_00181A48(D_003CDE58);
-    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
-    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
-    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
-    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f, rect.X + rect.W - 4.0f, rect.Y + 5.0f);
+    graphics->SetBlendMode(0);
+    D_00337FE8.setColour(kItemTextColour);
+    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
+    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
+    D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
+    D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f, rect.X + rect.W - 4.0f, rect.Y + 5.0f);
 }
 #endif
 
@@ -1811,7 +1817,7 @@ void cMenuItem::textRender(tRect rect, const char* caption, const char* value, c
                            tRGB textColour)
 {
     drawBox(rect, boxColour, 1);
-    D_00337FE8.func_00181A48(textColour);
+    D_00337FE8.setColour(textColour);
     if (caption) {
         Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, caption, 1.0f);
     }
@@ -1833,9 +1839,9 @@ void cMenuItem::textRender(tRect rect, const char* caption, const char* value, c
     bool focused = this == Menu->getFocusItem();
 
     if (isLocked()) {
-        textRender(rect, caption, value, widest, D_003CDE68, D_003CDE38);
+        textRender(rect, caption, value, widest, kLockedItemBoxColour, kLockedItemTextColour);
     } else {
-        textRender(rect, caption, value, widest, focused ? D_003CDE78 : D_003CDE88, focused ? D_003CDE48 : D_003CDE58);
+        textRender(rect, caption, value, widest, focused ? kFocusItemBoxColour : kItemBoxColour, focused ? kFocusItemTextColour : kItemTextColour);
     }
 }
 #endif
@@ -1863,9 +1869,9 @@ void cStringMenuItem::render(tRect rect)
 {
     bool focused = this == Menu->getFocusItem();
 
-    drawBox(rect, focused ? D_003CDE78 : D_003CDE88, 1);
-    tRGB textColour = focused ? D_003CDE48 : D_003CDE58;
-    D_00337FE8.func_00181A48(textColour);
+    drawBox(rect, focused ? kFocusItemBoxColour : kItemBoxColour, 1);
+    tRGB textColour = focused ? kFocusItemTextColour : kItemTextColour;
+    D_00337FE8.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, Caption, 1.0f);
     int width = TEXT_WIDTH(Text);
     Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, Text, 1.0f);
@@ -1879,9 +1885,9 @@ void cStringMenuItem::render(tRect rect)
     int right = left + 2 >? TEXT_WIDTH(Text);
     Text[Unknown1C + 1] = saved;
     if (focused) {
-        D_00337FE8.func_0019C1E8(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
+        D_00337FE8.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
                                  static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 5.0f);
-        D_00337FE8.func_0019C1E8(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
+        D_00337FE8.drawLine(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
                                  static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 6.0f);
     }
 }
@@ -1907,20 +1913,20 @@ INCLUDE_ASM("util/menu", render__14cColorMenuItemG5tRect);
 // The channel's name and value, then a bar that runs through the channel's range with a marker at the value.
 void cColorMenuItem::render(tRect rect)
 {
-    drawBox(rect, this == Menu->getFocusItem() ? D_003CDE78 : D_003CDE88, 1);
+    drawBox(rect, this == Menu->getFocusItem() ? kFocusItemBoxColour : kItemBoxColour, 1);
     int barX = rect.X + rect.W - 0xC0;
     int valueX = barX - 0x14;
-    tRGB textColour = this == Menu->getFocusItem() ? D_003CDE48 : D_003CDE58;
-    D_00337FE8.func_00181A48(textColour);
+    tRGB textColour = this == Menu->getFocusItem() ? kFocusItemTextColour : kItemTextColour;
+    D_00337FE8.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, D_0038A088[Adjust], 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
     cFont* font = Menu->MenuSys->Font;
     font->text(valueX - font->textExtent(text, 0, 1.0f), rect.Y + 1, text, 1.0f);
 
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
-    graphics->func_001E9418(0);
+    graphics->SetBlendMode(0);
     tRect bar(barX, rect.Y + rect.H - 13, 0xB6, 11);
     tRGB from = *Color;
     tRGB to = *Color;
@@ -1928,10 +1934,10 @@ void cColorMenuItem::render(tRect rect)
     to[Adjust] = 1.0f;
     tARGB left(1.0f, from.R, from.G, from.B);
     tARGB right(1.0f, to.R, to.G, to.B);
-    D_00337FE8.func_0019B2A0(bar.X, bar.Y, bar.W, bar.H, left, right, right, left);
+    D_00337FE8.drawRect(bar.X, bar.Y, bar.W, bar.H, left, right, right, left);
     float marker = static_cast<int>(bar.X + bar.W * (*Color)[Adjust]);
-    D_00337FE8.func_0019C1E8(marker, bar.Y - 2.0f, marker - 5.0f, bar.Y - 7.0f);
-    D_00337FE8.func_0019C1E8(marker, bar.Y - 2.0f, marker + 5.0f, bar.Y - 7.0f);
+    D_00337FE8.drawLine(marker, bar.Y - 2.0f, marker - 5.0f, bar.Y - 7.0f);
+    D_00337FE8.drawLine(marker, bar.Y - 2.0f, marker + 5.0f, bar.Y - 7.0f);
 }
 #endif
 
@@ -1953,10 +1959,10 @@ INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemG5tRect);
 void cRGBTitleMenuItem::render(tRect rect)
 {
     textRender(rect, Caption, 0, 0);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    D_00337FE8.func_00181A48(*Color);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    D_00337FE8.setColour(*Color);
     graphics->SetTexture(-1, 0);
-    graphics->func_001E9418(0);
+    graphics->SetBlendMode(0);
     D_00337FE8.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
 }
 #endif
@@ -2142,13 +2148,13 @@ INCLUDE_ASM("util/menu", func_0018E7D8__FPv);
 // The same code as operator delete, once more.
 void func_0018E7D8(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

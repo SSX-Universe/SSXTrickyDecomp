@@ -1,0 +1,31 @@
+# Functions of config/linked_cxx.txt units that don't match yet: `<unit> <function>`. The unit's linked object is its compiled
+# C++ with retail's asm in the place of these functions (tools/asm_keep.py; "Stage B" in doc/data_sections.md).
+# Take a line out when its function matches: the link must still end with `out/SLUS_203.26: OK`. When a function of a linked
+# unit stops matching, add it here.
+_Unknown/tu_0018E850 __7cReplayiii
+_Unknown/tu_00167208 func_00168028__18cAggressionManageriP15tAIUnknownEntry
+_Unknown/tu_00167208 func_00168180__18cAggressionManageriP15tAIUnknownEntry
+lib/spch/spchpick iSPCH_SentenceGetChoices
+lib/spch/spchpick iSPCH_SentenceMakeChoice
+lib/spch/spchpick iSPCH_ChooseSentence
+lib/spch/spchevnt iSPCH_FindEventSlot
+lib/spch/spchevnt iSPCH_AddEvent
+lib/spch/spchevnt SPCH_Choose
+lib/spch/spchbank iSPCHBank_GetSampleTimeInQueue
+lib/spch/spchbank SPCH_AddBank
+snd/cmn/sst SNDSTRMI_framescallback
+snd/cmn/sst SNDSTRMI_parsedata
+snd/cmn/sst SNDSTRMI_isheld
+snd/cmn/sst SNDSTRMI_create
+snd/cmn/spktplay SNDPKTPLAY_create
+snd/cmn/spktplay SNDPKTPLAY_start
+snd/cmn/spktplay SNDPKTPLAY_submit
+snd/cmn/spktplay SNDPKTPLAYI_get__FiiPiT2
+snd/cmn/sserver SNDSYSI_timerservice__Fi
+snd/cmn/stagpat SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS
+snd/cmn/seffect SNDI_fxrestore
+snd/mix/smixptch MIX_setpitch
+snd/cmn/srender SNDI_validrendermode__FPiP15SNDIPATCHHEADER
+realcore/std/cmn/ustrspf output_number__FPPUsdiiiiPCUs
+_Unknown/tu_002E4510 func_002E45A0
+_Unknown/tu_002C3730 HUFF_decompress__FPCvPvi

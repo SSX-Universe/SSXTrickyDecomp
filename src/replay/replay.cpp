@@ -18,7 +18,8 @@
 #include <string.h>
 
 // The base the replay saves pointers into the game's table of references against (unnamed).
-extern char* D_0034649C;
+// Descriptive name: The base that the replay stores pointers as offsets from.
+extern char* gReplayPointerBase;
 
 // How a reference to a table entry is saved in a replay frame: its index, and what the entry holds.
 struct tReplayRefRecord {
@@ -27,22 +28,22 @@ struct tReplayRefRecord {
     unsigned short Valid;
 };
 
-int func_00192D20(cBxReplayFrame* frame);
+int peekObjNodeType(cBxReplayFrame* frame);
 
 // The buckets a replay frame restores node by node.
 extern const int D_0038AAC0[4];
 
 void func_0023D5B0(cBxReplayFrame* data);
 void func_0023D5C0(cBxReplayFrame* data);
-void func_001785C0(int a, int b);
-void func_001786D0(int value);
-int func_001786C0();
+void startReplayCamera(int a, int b);
+void setReplayCameraMode(int value);
+int getReplayCameraMode();
 // Set while the replay keeps more than one camera setting per player (unnamed).
 extern int D_0032CA4C;
-void func_00174C30();
+void startFade();
 // The camera's saved offsets and rider.
-void func_00178968(float* a, float* b, float* c, float* d, int* rider);
-void func_00178A28(float a, float b, float c, float d, int rider, int arg);
+void getReplayCamera(float* a, float* b, float* c, float* d, int* rider);
+void setReplayCamera(float a, float b, float c, float d, int rider, int arg);
 
 INCLUDE_RODATA("replay/replay", D_0038A0A0);
 
@@ -61,15 +62,15 @@ bool cReplay::isPauseAI() const
         if (!Unknown48) {
             ret = true;
         }
-        if (!(Unknown34 < Unknown30)) {
+        if (!(PlaybackTick < EndRecordTick)) {
             ret = true;
         }
-        if (Unknown391C && !(Unknown34 < Unknown391C->func_00195460())) {
+        if (Unknown391C && !(PlaybackTick < Unknown391C->getEndTick())) {
             return true;
         }
         break;
     case kPlaybackStep:
-        if (!(Unknown34 < Unknown30)) {
+        if (!(PlaybackTick < EndRecordTick)) {
             ret = true;
         }
         break;
@@ -91,44 +92,44 @@ bool cReplay::isPauseAI() const
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0018F0D8__7cReplay);
+INCLUDE_ASM("replay/replay", rewind__7cReplay);
 #ifdef SKIP_ASM
-void cReplay::func_0018F0D8()
+void cReplay::rewind()
 {
     Unknown48 = 0;
     if (Unknown391C) {
-        Unknown34 = Unknown391C->func_00195440();
+        PlaybackTick = Unknown391C->getStartTick();
         Unknown14 = Unknown391C->func_001955A0();
     } else {
-        Unknown34 = 0;
+        PlaybackTick = 0;
         Unknown14 = Unknown00;
     }
     for (int i = 0; i < 4; i++) {
         cReplayCache*& cache = Caches[i];
         if (cache) {
-            cache->moveTo(Unknown34);
+            cache->moveTo(PlaybackTick);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0018F168__7cReplay);
+INCLUDE_ASM("replay/replay", lastFrame__7cReplay);
 #ifdef SKIP_ASM
-void cReplay::func_0018F168()
+void cReplay::lastFrame()
 {
     Unknown48 = 0;
     if (Unknown391C) {
-        Unknown34 = Unknown391C->func_00195440();
+        PlaybackTick = Unknown391C->getStartTick();
         Unknown14 = Unknown391C->func_001955A0();
     } else {
-        cReplayFrame* frame = func_00190DB0(100000000);
+        cReplayFrame* frame = findFrame(100000000);
         Unknown14 = frame;
-        Unknown34 = frame->Unknown20;
+        PlaybackTick = frame->FrameStartTick;
     }
     for (int i = 0; i < 4; i++) {
         cReplayCache*& cache = Caches[i];
         if (cache) {
-            cache->moveTo(Unknown34);
+            cache->moveTo(PlaybackTick);
         }
     }
 }
@@ -145,10 +146,10 @@ void cReplay::purge()
         if (record) {
             record->func_001931D0();
         }
-        for (int j = 0; j < Unknown394C[i]; j++) {
-            Unknown3DC8[i][j]->func_00193AD0();
+        for (int j = 0; j < NumSlots[i]; j++) {
+            PlayerSlots[i][j]->clearFrame();
         }
-        Unknown394C[i] = 0;
+        NumSlots[i] = 0;
     }
     for (i = 0; i < Unknown08; i++) {
         Unknown3E68[i].purgeBlock();
@@ -157,9 +158,9 @@ void cReplay::purge()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0018F328__7cReplayii);
+INCLUDE_ASM("replay/replay", saveReplayFrame__7cReplayii);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
+cReplayFrame* cReplay::saveReplayFrame(int ticks, int arg)
 {
     cReplayFrame* frame = allocReplayFrame();
     if (!Unknown10) {
@@ -167,7 +168,7 @@ cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
     } else {
         cReplayFrame* p;
         for (p = Unknown00; p->Next; p = p->Next) {
-            if (ticks < p->Next->Unknown20) {
+            if (ticks < p->Next->FrameStartTick) {
                 break;
             }
         }
@@ -178,9 +179,9 @@ cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
         p->Next = frame;
         frame->Prev = p;
     }
-    func_0018F448(frame, ticks, arg);
-    D_00337C58->Unknown730->Unknown30->func_0014FE18();
-    D_00337C58->Unknown730->Unknown30->func_00150428();
+    saveFrame(frame, ticks, arg);
+    cAppMan::TheAppMan->Unknown730->Unknown30->sortEdges();
+    cAppMan::TheAppMan->Unknown730->Unknown30->sortPairs();
     if (Unknown58) {
         freeReplayFrame(frame);
         return 0;
@@ -192,15 +193,15 @@ cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0018F448__7cReplayP12cReplayFrameii);
+INCLUDE_ASM("replay/replay", saveFrame__7cReplayP12cReplayFrameii);
 #ifdef SKIP_ASM
 // Writes the game's state into the frame's block (SSX 3's saveFrame, older layout).
-void cReplay::func_0018F448(cReplayFrame* frame, int ticks, int purge)
+void cReplay::saveFrame(cReplayFrame* frame, int ticks, int purge)
 {
     Unknown58 = 0;
     frame->writeRewind();
     func_0023D5B0(frame);
-    frame->Unknown20 = ticks;
+    frame->FrameStartTick = ticks;
     for (int i = 0; i < 4; i++) {
         for (cBxObjNode* node = gBucketMan.first(D_0038AAC0[i]); node; node = gBucketMan.next(node, D_0038AAC0[i])) {
             node->writeToReplayFrame(frame);
@@ -287,7 +288,7 @@ INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
 // Makes the node the frame's next object record describes; the node's constructor reads the record.
 void cReplay::restoreObject(cBxReplayFrame* data, int bucket)
 {
-    switch (func_00192D20(data)) {
+    switch (peekObjNodeType(data)) {
     case 0x2:
         new ("Debounce", 0x40000000) cDebounceNode(bucket, data);
         break;
@@ -400,7 +401,7 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // Slot 10 gives the instance a controller node drives.
             int id = reinterpret_cast<cAIUnknownRefItem*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
-                - D_00346488.Resolver.RefMan.Header->Items;
+                - gCourseData.Resolver.RefMan.Header->Items;
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
     }
@@ -417,97 +418,97 @@ void cReplay::restoreDeadBucket(cBxReplayFrame* data)
         int id;
         data->read(reinterpret_cast<char*>(&id), sizeof(id));
         new ("Dead Object", 0x40000000)
-            cDeadNode(reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.RefMan.func_00254A28(id)), 0);
+            cDeadNode(reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(id)), 0);
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190878__7cReplayi);
+INCLUDE_ASM("replay/replay", stepFrame__7cReplayi);
 #ifdef SKIP_ASM
 // Plays the replay on by a tick, or with a nonzero argument puts the game back to the current one.
-void cReplay::func_00190878(int arg)
+void cReplay::stepFrame(int arg)
 {
     if (arg) {
         if (Unknown391C) {
             Unknown14 = Unknown391C->func_001955A0();
         } else {
-            Unknown14 = func_00190DB0(Unknown34);
+            Unknown14 = findFrame(PlaybackTick);
         }
-        Unknown34 = Unknown14->Unknown20;
+        PlaybackTick = Unknown14->FrameStartTick;
         for (int i = 0; i < 4; i++) {
             cReplayCache*& cache = Caches[i];
             if (cache) {
-                cache->moveTo(Unknown34);
+                cache->moveTo(PlaybackTick);
             }
         }
         restoreFrame(Unknown14);
-        D_00337C58->Unknown730->Unknown38->func_001A7860(7, -1);
-        D_00337C58->Unknown730->Unknown38->func_001A7860(4, -1);
-        D_00337C58->Unknown730->Unknown1C->func_001128B8();
+        cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(7, -1);
+        cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(4, -1);
+        cAppMan::TheAppMan->Unknown730->Unknown1C->func_001128B8();
         if (AutoReplay && Unknown391C) {
-            int index = Unknown38EC.func_00195428()->Unknown18;
-            cBoarder* rider = D_00337C58->Unknown730->Unknown1C->Unknown8C[index];
+            int index = Unknown38EC.getCurrent()->Unknown18;
+            cBoarder* rider = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[index];
             float a, b, c, d;
             int unused;
-            func_00178968(&a, &b, &c, &d, &unused);
-            func_00178A28(a, b, c, d, rider->Unknown460, 0);
-            func_001786D0(7);
+            getReplayCamera(&a, &b, &c, &d, &unused);
+            setReplayCamera(a, b, c, d, rider->Unknown460, 0);
+            setReplayCameraMode(7);
         } else {
-            Unknown5C[Unknown24].func_001952D8(Unknown34);
+            Unknown5C[Unknown24].seek(PlaybackTick);
             func_00190C28();
         }
         if (Unknown391C) {
-            func_00174C30();
+            startFade();
         }
-        D_00337C58->Unknown730->PostAI->func_001147F8();
+        cAppMan::TheAppMan->Unknown730->PostAI->poseRiders();
         return;
     }
-    if (!(Unknown34 < Unknown30)) {
+    if (!(PlaybackTick < EndRecordTick)) {
         if (AutoReplay) {
             Unknown391C = 0;
-            Unknown34 = 0;
-            func_0018F0D8();
-            func_00190878(1);
+            PlaybackTick = 0;
+            rewind();
+            stepFrame(1);
         } else {
-            Unknown34 = Unknown30;
+            PlaybackTick = EndRecordTick;
             State = kPlaybackInput;
         }
         return;
     }
-    if (Unknown391C && !(Unknown34 < Unknown391C->func_00195460())) {
-        if (!Unknown391C->func_00195488()) {
+    if (Unknown391C && !(PlaybackTick < Unknown391C->getEndTick())) {
+        if (!Unknown391C->next()) {
             if (AutoReplay) {
-                Unknown24 = D_00337C58->Unknown730->Unknown68;
+                Unknown24 = cAppMan::TheAppMan->Unknown730->Unknown68;
                 if (Unknown24 < 0) {
                     Unknown24 = 0;
                 }
                 Unknown391C = 0;
-                Unknown34 = 0;
-                func_0018F0D8();
-                func_00190878(1);
-                cBoarder* rider = D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown24];
+                PlaybackTick = 0;
+                rewind();
+                stepFrame(1);
+                cBoarder* rider = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[Unknown24];
                 float a, b, c, d;
                 int index;
-                func_00178968(&a, &b, &c, &d, &index);
-                func_00178A28(a, b, c, d, rider->Unknown460, 0);
+                getReplayCamera(&a, &b, &c, &d, &index);
+                setReplayCamera(a, b, c, d, rider->Unknown460, 0);
             } else {
                 State = kPlaybackInput;
             }
             return;
         }
-        func_0018F0D8();
-        func_00190878(1);
+        rewind();
+        stepFrame(1);
     }
-    if (Unknown5C[Unknown24].func_00195340(Unknown34)) {
+    if (Unknown5C[Unknown24].advance(PlaybackTick)) {
         func_00190C28();
     }
-    if (Unknown34 % 60 == 0) {
-        D_00337C58->Unknown730->PostAI->func_001147F8();
-    } else if (Unknown34 % 10 == 0) {
-        D_00337C58->Unknown730->Unknown30->func_0014FE18();
-        D_00337C58->Unknown730->Unknown30->func_00150428();
+    if (PlaybackTick % 60 == 0) {
+        cAppMan::TheAppMan->Unknown730->PostAI->poseRiders();
+    } else if (PlaybackTick % 10 == 0) {
+        cAppMan::TheAppMan->Unknown730->Unknown30->sortEdges();
+        cAppMan::TheAppMan->Unknown730->Unknown30->sortPairs();
     }
-    Unknown34++;
+    PlaybackTick++;
 }
 #endif
 
@@ -523,7 +524,7 @@ INCLUDE_ASM("replay/replay", func_00190C40__7cReplayUi);
 #ifdef SKIP_ASM
 int cReplay::func_00190C40(unsigned int tick)
 {
-    return Unknown5C[Unknown24].func_00194D78(tick);
+    return Unknown5C[Unknown24].addCut(tick);
 }
 #endif
 
@@ -531,7 +532,7 @@ INCLUDE_ASM("replay/replay", func_00190C70__7cReplayUi);
 #ifdef SKIP_ASM
 void cReplay::func_00190C70(unsigned int tick)
 {
-    Unknown5C[Unknown24].func_001950B8(tick);
+    Unknown5C[Unknown24].updateCut(tick);
 }
 #endif
 
@@ -539,7 +540,7 @@ INCLUDE_ASM("replay/replay", func_00190C88__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_00190C88()
 {
-    return Unknown5C[Unknown24].func_001951D0();
+    return Unknown5C[Unknown24].hasRoom();
 }
 #endif
 
@@ -548,7 +549,7 @@ INCLUDE_ASM("replay/replay", func_00190CB8__7cReplayi);
 int cReplay::func_00190CB8(int arg)
 {
     if (Unknown5C[Unknown24].func_001951F8(arg)) {
-        if (Unknown5C[Unknown24].func_00195340(arg)) {
+        if (Unknown5C[Unknown24].advance(arg)) {
             func_00190C28();
         }
         return 1;
@@ -562,14 +563,14 @@ INCLUDE_ASM("replay/replay", func_00190D40__7cReplay);
 void cReplay::func_00190D40()
 {
     for (int i = 0; i < 4; i++) {
-        Unknown5C[i].func_00194D18(i);
+        Unknown5C[i].init(i);
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190D88__7cReplayi);
+INCLUDE_ASM("replay/replay", getFrame__7cReplayi);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_00190D88(int index)
+cReplayFrame* cReplay::getFrame(int index)
 {
     cReplayFrame* frame = Unknown00;
     while (index && frame) {
@@ -580,19 +581,19 @@ cReplayFrame* cReplay::func_00190D88(int index)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190DB0__7cReplayUi);
+INCLUDE_ASM("replay/replay", findFrame__7cReplayUi);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_00190DB0(unsigned int ticks)
+cReplayFrame* cReplay::findFrame(unsigned int ticks)
 {
     cReplayFrame* p;
     for (p = Unknown00; p->Next; p = p->Next) {
-        if (p->Unknown20 == ticks) {
-            if (!p->Unknown18 || func_00190F58(Unknown24, p)) {
+        if (p->FrameStartTick == ticks) {
+            if (!p->FrameEndTick || func_00190F58(Unknown24, p)) {
                 break;
             }
         }
-        if (p->Unknown20 < ticks && ticks < p->Next->Unknown20) {
-            if (!p->Unknown18 || func_00190F58(Unknown24, p)) {
+        if (p->FrameStartTick < ticks && ticks < p->Next->FrameStartTick) {
+            if (!p->FrameEndTick || func_00190F58(Unknown24, p)) {
                 break;
             }
         }
@@ -601,14 +602,14 @@ cReplayFrame* cReplay::func_00190DB0(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190E78__7cReplayUi);
+INCLUDE_ASM("replay/replay", findNextFrame__7cReplayUi);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_00190E78(unsigned int ticks)
+cReplayFrame* cReplay::findNextFrame(unsigned int ticks)
 {
-    cReplayFrame* found = func_00190DB0(ticks);
+    cReplayFrame* found = findFrame(ticks);
     cReplayFrame* p = found->Next;
     while (p) {
-        if (!p->Unknown18 || func_00190F58(Unknown24, p)) {
+        if (!p->FrameEndTick || func_00190F58(Unknown24, p)) {
             break;
         }
         p = p->Next;
@@ -617,14 +618,14 @@ cReplayFrame* cReplay::func_00190E78(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190EE8__7cReplayUi);
+INCLUDE_ASM("replay/replay", findPrevFrame__7cReplayUi);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_00190EE8(unsigned int ticks)
+cReplayFrame* cReplay::findPrevFrame(unsigned int ticks)
 {
-    cReplayFrame* found = func_00190DB0(ticks);
+    cReplayFrame* found = findFrame(ticks);
     cReplayFrame* p = found->Prev;
     while (p) {
-        if (!p->Unknown18 || func_00190F58(Unknown24, p)) {
+        if (!p->FrameEndTick || func_00190F58(Unknown24, p)) {
             break;
         }
         p = p->Prev;
@@ -637,8 +638,8 @@ INCLUDE_ASM("replay/replay", func_00190F58__7cReplayiP12cReplayFrame);
 #ifdef SKIP_ASM
 int cReplay::func_00190F58(int player, cReplayFrame* frame)
 {
-    for (int i = 0; i < Unknown394C[player]; i++) {
-        if (Unknown3DC8[player][i]->Unknown00 == frame) {
+    for (int i = 0; i < NumSlots[player]; i++) {
+        if (PlayerSlots[player][i]->Unknown00 == frame) {
             return 1;
         }
     }
@@ -646,9 +647,9 @@ int cReplay::func_00190F58(int player, cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190FC0__7cReplayP12cReplayFrame);
+INCLUDE_ASM("replay/replay", getFrameIndex__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-int cReplay::func_00190FC0(cReplayFrame* frame)
+int cReplay::getFrameIndex(cReplayFrame* frame)
 {
     int index = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
@@ -661,9 +662,9 @@ int cReplay::func_00190FC0(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190FF0__7cReplay);
+INCLUDE_ASM("replay/replay", getNumFrames__7cReplay);
 #ifdef SKIP_ASM
-int cReplay::func_00190FF0()
+int cReplay::getNumFrames()
 {
     if (!Unknown10) {
         return 0;
@@ -685,7 +686,7 @@ int cReplay::func_00191038(cReplayFrame* frame)
         if (p == frame) {
             return index;
         }
-        if (p != Unknown1C) {
+        if (p != SaveFrame) {
             index++;
         }
     }
@@ -702,7 +703,7 @@ int cReplay::func_00191078()
     }
     int count = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
-        if (p != Unknown1C) {
+        if (p != SaveFrame) {
             count++;
         }
     }
@@ -710,9 +711,9 @@ int cReplay::func_00191078()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001910C0__7cReplay);
+INCLUDE_ASM("replay/replay", getLastFrameIndex__7cReplay);
 #ifdef SKIP_ASM
-int cReplay::func_001910C0()
+int cReplay::getLastFrameIndex()
 {
     cReplayFrame* last = Unknown10;
     if (!last) {
@@ -729,47 +730,47 @@ int cReplay::func_001910C0()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191100__7cReplay);
+INCLUDE_ASM("replay/replay", rewindFrame__7cReplay);
 #ifdef SKIP_ASM
-void cReplay::func_00191100()
+void cReplay::rewindFrame()
 {
     if (Unknown391C) {
         Unknown14 = Unknown391C->func_001955A0();
     } else {
-        Unknown14 = func_00190DB0(Unknown34);
+        Unknown14 = findFrame(PlaybackTick);
     }
-    Unknown34 = Unknown14->Unknown20;
+    PlaybackTick = Unknown14->FrameStartTick;
     for (int i = 0; i < 4; i++) {
         cReplayCache*& cache = Caches[i];
         if (cache) {
-            cache->moveTo(Unknown34);
+            cache->moveTo(PlaybackTick);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191190__7cReplay);
+INCLUDE_ASM("replay/replay", nextFrame__7cReplay);
 #ifdef SKIP_ASM
-void cReplay::func_00191190()
+void cReplay::nextFrame()
 {
     if (!Unknown391C) {
-        cReplayFrame* frame = func_00190E78(Unknown34);
+        cReplayFrame* frame = findNextFrame(PlaybackTick);
         Unknown14 = frame;
-        Unknown34 = frame->Unknown20;
-        func_00191100();
+        PlaybackTick = frame->FrameStartTick;
+        rewindFrame();
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001911E0__7cReplay);
+INCLUDE_ASM("replay/replay", prevFrame__7cReplay);
 #ifdef SKIP_ASM
-void cReplay::func_001911E0()
+void cReplay::prevFrame()
 {
     if (!Unknown391C) {
-        cReplayFrame* frame = func_00190EE8(Unknown34);
+        cReplayFrame* frame = findPrevFrame(PlaybackTick);
         Unknown14 = frame;
-        Unknown34 = frame->Unknown20;
-        func_00191100();
+        PlaybackTick = frame->FrameStartTick;
+        rewindFrame();
     }
 }
 #endif
@@ -795,12 +796,12 @@ void cReplay::startRace()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191298__7cReplay);
+INCLUDE_ASM("replay/replay", update__7cReplay);
 #ifdef SKIP_ASM
 // Steps the replay by a frame, by its state.
-void cReplay::func_00191298()
+void cReplay::update()
 {
-    if (D_00337C58->Unknown730->func_0017F0F8()) {
+    if (cAppMan::TheAppMan->Unknown730->func_0017F0F8()) {
         return;
     }
     if (ShowError > 0) {
@@ -815,61 +816,61 @@ void cReplay::func_00191298()
         gBucketMan.purgeBucket(3);
         gBucketMan.purgeBucket(0xD);
         gBucketMan.purgeBucket(4);
-        D_00337C58->Unknown730->Unknown14->func_00115DF0();
-        func_00115FE8(D_00337C58->Unknown730->Unknown14);
+        cAppMan::TheAppMan->Unknown730->Unknown14->clear();
+        resetObjects(cAppMan::TheAppMan->Unknown730->Unknown14);
         func_00190D40();
         State = kStartRace1;
         break;
     case kGameRecording:
     case kStartRace1:
         State = kGameRecording;
-        Unknown1C = 0;
+        SaveFrame = 0;
         if (EndReplay) {
             if (!Loaded) {
-                func_00191778(1);
-                cReplayFrame* frame = func_0018F328(Unknown2C, 0);
+                purgeIdleFrames(1);
+                cReplayFrame* frame = saveReplayFrame(RecordTick, 0);
                 if (frame) {
-                    frame->Unknown1C++;
+                    frame->FrameType++;
                 }
                 State = kReplayEnd;
             }
         } else {
-            if (!ReplayError && Unknown2C % 60 == 0) {
-                func_00191778(0);
-                cReplayFrame* frame = func_0018F328(Unknown2C, 0);
-                if (Unknown2C % Unknown38 == 0) {
+            if (!ReplayError && RecordTick % 60 == 0) {
+                purgeIdleFrames(0);
+                cReplayFrame* frame = saveReplayFrame(RecordTick, 0);
+                if (RecordTick % SaveFrameTicks == 0) {
                     if (frame) {
-                        frame->Unknown1C++;
+                        frame->FrameType++;
                     }
                 }
-            } else if (Unknown2C % 10 == 0) {
-                D_00337C58->Unknown730->Unknown30->func_0014FE18();
-                D_00337C58->Unknown730->Unknown30->func_00150428();
+            } else if (RecordTick % 10 == 0) {
+                cAppMan::TheAppMan->Unknown730->Unknown30->sortEdges();
+                cAppMan::TheAppMan->Unknown730->Unknown30->sortPairs();
             }
             if (!ReplayError) {
-                Unknown30++;
+                EndRecordTick++;
             }
-            Unknown2C++;
+            RecordTick++;
         }
         break;
     case kPlaybackInput:
         func_001924A0();
-        func_00191830();
+        processInput();
         break;
     case kInstantPlayback:
-        if (Unknown34 % 10 == 0) {
+        if (PlaybackTick % 10 == 0) {
             if (func_001922A8()) {
                 State = kGamePlayback;
             } else {
                 State = kPlaybackInput;
             }
         }
-        func_00191830();
+        processInput();
         break;
     case kStartAutoReplay: {
-        D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
-        Unknown38EC.func_00195690();
-        Unknown24 = D_00337C58->Unknown730->Unknown68;
+        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
+        Unknown38EC.clear();
+        Unknown24 = cAppMan::TheAppMan->Unknown730->Unknown68;
         if (Unknown24 < 0) {
             Unknown24 = 0;
         }
@@ -913,7 +914,7 @@ void cReplay::func_00191298()
             }
         }
         func_00190D40();
-        func_001785C0(1, Unknown24);
+        startReplayCamera(1, Unknown24);
         if (count > 0) {
             func_00191B60(&Unknown38EC);
         } else {
@@ -924,7 +925,7 @@ void cReplay::func_00191298()
         break;
     }
     case kPlaybackLoad:
-        func_00191830();
+        processInput();
     case kPlaybackStep:
     case kPlaybackUpdate:
     case kPlaybackStepUpdate:
@@ -935,26 +936,26 @@ void cReplay::func_00191298()
     case kReplayEnd:
         break;
     default:
-        func_00191830();
+        processInput();
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191728__7cReplayP12cReplayFrame);
+INCLUDE_ASM("replay/replay", freeIfIdle__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-void cReplay::func_00191728(cReplayFrame* frame)
+void cReplay::freeIfIdle(cReplayFrame* frame)
 {
-    if (frame->Prev && frame->Next && frame->Next->Next && !frame->Unknown1C && !frame->Unknown18) {
+    if (frame->Prev && frame->Next && frame->Next->Next && !frame->FrameType && !frame->FrameEndTick) {
         freeReplayFrame(frame);
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191778__7cReplayi);
+INCLUDE_ASM("replay/replay", purgeIdleFrames__7cReplayi);
 #ifdef SKIP_ASM
 // Frees the frames nothing holds, from the second one on; the last one is kept unless all is set.
-void cReplay::func_00191778(int all)
+void cReplay::purgeIdleFrames(int all)
 {
     if (!Unknown00) {
         return;
@@ -962,85 +963,85 @@ void cReplay::func_00191778(int all)
     cReplayFrame* next;
     for (cReplayFrame* p = Unknown00->Next; p && (all || p->Next); p = next) {
         next = p->Next;
-        if (!p->Unknown1C && !p->Unknown18) {
+        if (!p->FrameType && !p->FrameEndTick) {
             freeReplayFrame(p);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191820__7cReplay);
+INCLUDE_ASM("replay/replay", getFrameBeforeLast__7cReplay);
 #ifdef SKIP_ASM
-cReplayFrame* cReplay::func_00191820()
+cReplayFrame* cReplay::getFrameBeforeLast()
 {
     return Unknown10->Prev ? Unknown10->Prev : Unknown10;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191830__7cReplay);
+INCLUDE_ASM("replay/replay", processInput__7cReplay);
 #ifdef SKIP_ASM
 // Carries out the command given in Unknown28, or plays the next tick.
-void cReplay::func_00191830()
+void cReplay::processInput()
 {
     switch (Unknown28) {
     case 9:
     case 10:
-        func_0018F0D8();
-        func_00190878(1);
+        rewind();
+        stepFrame(1);
         State = kPlaybackUpdate;
         break;
     case 1:
         Unknown391C = 0;
-        func_0018F0D8();
-        func_00190878(1);
-        if (Unknown34) {
+        rewind();
+        stepFrame(1);
+        if (PlaybackTick) {
             State = kPlaybackUpdate;
         } else {
             State = kPlaybackStepUpdate;
         }
-        func_00174C30();
+        startFade();
         break;
     case 2:
         Unknown391C = 0;
-        func_0018F168();
-        func_00190878(1);
-        if (Unknown34) {
+        lastFrame();
+        stepFrame(1);
+        if (PlaybackTick) {
             State = kPlaybackUpdate;
         } else {
             State = kPlaybackStepUpdate;
         }
-        func_00174C30();
+        startFade();
         break;
     case 3: {
         Unknown391C = 0;
-        cReplayFrame* frame = func_00190DB0(Unknown34);
+        cReplayFrame* frame = findFrame(PlaybackTick);
         Unknown14 = frame;
-        if (Unknown34 == frame->Unknown20) {
-            func_001911E0();
-        } else if (frame->Next && frame->Next->Unknown20 == Unknown34) {
-            func_001911E0();
+        if (PlaybackTick == frame->FrameStartTick) {
+            prevFrame();
+        } else if (frame->Next && frame->Next->FrameStartTick == PlaybackTick) {
+            prevFrame();
         }
-        func_00190878(1);
-        if (Unknown34) {
+        stepFrame(1);
+        if (PlaybackTick) {
             State = kPlaybackUpdate;
         } else {
             State = kPlaybackStepUpdate;
         }
-        func_00174C30();
+        startFade();
         break;
     }
     case 4:
         Unknown391C = 0;
         if (Unknown14->Next) {
-            func_00191190();
-            func_00190878(1);
+            nextFrame();
+            stepFrame(1);
             State = kPlaybackUpdate;
-            func_00174C30();
+            startFade();
         }
         break;
     case 5:
         Unknown391C = 0;
-        func_00190878(0);
+        stepFrame(0);
         State = kPlaybackStep;
         break;
     case 7:
@@ -1059,7 +1060,7 @@ void cReplay::func_00191830()
     default:
         if (State != kPlaybackInput) {
             Unknown48 = 1;
-            func_00190878(0);
+            stepFrame(0);
         }
         break;
     }
@@ -1067,10 +1068,10 @@ void cReplay::func_00191830()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191A18__7cReplayi);
+INCLUDE_ASM("replay/replay", addSnapShot__7cReplayi);
 #ifdef SKIP_ASM
 // Makes the record of a player in the first free place, or gives 0 when all four are taken.
-cUnknown193118* cReplay::func_00191A18(int player)
+cUnknown193118* cReplay::addSnapShot(int player)
 {
     for (int i = 0; i < 4; i++) {
         if (Unknown3920[i] == 0) {
@@ -1082,9 +1083,9 @@ cUnknown193118* cReplay::func_00191A18(int player)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191AC0__7cReplayP14cUnknown193118);
+INCLUDE_ASM("replay/replay", removeSnapShot__7cReplayP14cUnknown193118);
 #ifdef SKIP_ASM
-void cReplay::func_00191AC0(cUnknown193118* player)
+void cReplay::removeSnapShot(cUnknown193118* player)
 {
     int i = 0;
     cUnknown193118** p = Unknown3920;
@@ -1108,8 +1109,8 @@ void cReplay::func_00191B18(cUnknown195440* arg)
 {
     Unknown391C = arg;
     if (arg) {
-        func_0018F0D8();
-        func_00190878(1);
+        rewind();
+        stepFrame(1);
     }
 }
 #endif
@@ -1119,15 +1120,15 @@ INCLUDE_ASM("replay/replay", func_00191B60__7cReplayP14cUnknown195440);
 void cReplay::func_00191B60(cUnknown195440* arg)
 {
     func_00192458();
-    if (!Loaded && !Unknown1C) {
-        Unknown1C = func_0018F328(Unknown2C, 1);
+    if (!Loaded && !SaveFrame) {
+        SaveFrame = saveReplayFrame(RecordTick, 1);
     }
     Unknown391C = arg;
     Unknown28 = 0;
     AutoReplay = 0;
     State = kPlaybackStart;
-    func_0018F0D8();
-    func_00190878(1);
+    rewind();
+    stepFrame(1);
 }
 #endif
 
@@ -1137,24 +1138,24 @@ void cReplay::func_00191BE0()
 {
     if (AutoReplay) {
         Unknown24 = 0;
-        func_001785C0(0, 0);
+        startReplayCamera(0, 0);
     }
     AutoReplay = 0;
     func_00192458();
     if (!Loaded) {
         Unknown391C = 0;
-        if (Unknown1C) {
-            restoreFrame(Unknown1C);
+        if (SaveFrame) {
+            restoreFrame(SaveFrame);
         }
         if (EndReplay) {
-            D_00337C58->Unknown730->PostAI->func_001147F8();
+            cAppMan::TheAppMan->Unknown730->PostAI->poseRiders();
             State = kReplayEnd;
         } else {
-            if (Unknown1C) {
-                freeReplayFrame(Unknown1C);
-                Unknown1C = 0;
+            if (SaveFrame) {
+                freeReplayFrame(SaveFrame);
+                SaveFrame = 0;
             }
-            D_00337C58->Unknown730->PostAI->func_001147F8();
+            cAppMan::TheAppMan->Unknown730->PostAI->poseRiders();
             State = kGameRecording;
         }
     }
@@ -1195,23 +1196,23 @@ void cReplay::removeCache(cReplayCache* cache)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00191D88__7cReplayP14cUnknown1956B0);
+INCLUDE_ASM("replay/replay", fillSaveInfo__7cReplayP14cUnknown1956B0);
 #ifdef SKIP_ASM
-void cReplay::func_00191D88(cUnknown1956B0* info)
+void cReplay::fillSaveInfo(cUnknown1956B0* info)
 {
     info->func_001956B0();
-    info->FrameCount = func_00190FF0();
-    info->Unknown04 = Unknown30;
+    info->FrameCount = getNumFrames();
+    info->Unknown04 = EndRecordTick;
     int i = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
-        if (!p->Unknown18 || p == Unknown1C) {
+        if (!p->FrameEndTick || p == SaveFrame) {
             info->FrameTicks[i] = p->getFrameStartTick();
         }
         i++;
     }
     info->SlotCount = 0;
-    for (int j = 0; j < Unknown394C[Unknown24]; j++) {
-        info->Slots[info->SlotCount++] = Unknown3DC8[Unknown24][j];
+    for (int j = 0; j < NumSlots[Unknown24]; j++) {
+        info->Slots[info->SlotCount++] = PlayerSlots[Unknown24][j];
     }
     info->Unknown74 = &Unknown5C[Unknown24];
 }
@@ -1223,31 +1224,31 @@ INCLUDE_ASM("replay/replay", func_00191EB0__7cReplayUii);
 // is at the tick.
 cUnknown193A78* cReplay::func_00191EB0(unsigned int tick, int player)
 {
-    if (Unknown394C[player] >= 10) {
+    if (NumSlots[player] >= 10) {
         return 0;
     }
-    for (int i = 0; i < Unknown394C[player]; i++) {
-        if (Unknown3DC8[player][i]->Unknown00->Unknown20 == tick) {
+    for (int i = 0; i < NumSlots[player]; i++) {
+        if (PlayerSlots[player][i]->Unknown00->FrameStartTick == tick) {
             return 0;
         }
-        if (Unknown3DC8[player][i]->Unknown00->Unknown20 >= tick) {
-            cUnknown193A78* slot = Unknown3964;
-            Unknown3964 = slot->Unknown14;
+        if (PlayerSlots[player][i]->Unknown00->FrameStartTick >= tick) {
+            cUnknown193A78* slot = FreeSlots;
+            FreeSlots = slot->Unknown14;
             slot->func_001956C0();
             slot->Unknown18 = player;
-            for (int j = Unknown394C[player] - 1; j >= i; j--) {
-                Unknown3DC8[player][j + 1] = Unknown3DC8[player][j];
+            for (int j = NumSlots[player] - 1; j >= i; j--) {
+                PlayerSlots[player][j + 1] = PlayerSlots[player][j];
             }
-            Unknown394C[player]++;
-            Unknown3DC8[player][i] = slot;
+            NumSlots[player]++;
+            PlayerSlots[player][i] = slot;
             return slot;
         }
     }
-    cUnknown193A78* slot = Unknown3964;
-    Unknown3964 = slot->Unknown14;
+    cUnknown193A78* slot = FreeSlots;
+    FreeSlots = slot->Unknown14;
     slot->func_001956C0();
     slot->Unknown18 = player;
-    Unknown3DC8[player][Unknown394C[player]++] = slot;
+    PlayerSlots[player][NumSlots[player]++] = slot;
     return slot;
 }
 #endif
@@ -1258,31 +1259,31 @@ INCLUDE_ASM("replay/replay", func_00192058__7cReplayiP14cUnknown193A78);
 void cReplay::func_00192058(int player, cUnknown193A78* slot)
 {
     if (slot->Unknown00) {
-        slot->Unknown00->Unknown18--;
-        D_00337C58->Unknown730->Unknown40->func_00191728(slot->Unknown00);
+        slot->Unknown00->FrameEndTick--;
+        cAppMan::TheAppMan->Unknown730->Unknown40->freeIfIdle(slot->Unknown00);
     }
-    slot->func_00193AD0();
-    for (int i = 0; i < Unknown394C[player]; i++) {
-        if (slot == Unknown3DC8[player][i]) {
-            slot->Unknown14 = Unknown3964;
-            Unknown3964 = slot;
-            for (int j = i; j < Unknown394C[player] - 1; j++) {
-                Unknown3DC8[player][j] = Unknown3DC8[player][j + 1];
+    slot->clearFrame();
+    for (int i = 0; i < NumSlots[player]; i++) {
+        if (slot == PlayerSlots[player][i]) {
+            slot->Unknown14 = FreeSlots;
+            FreeSlots = slot;
+            for (int j = i; j < NumSlots[player] - 1; j++) {
+                PlayerSlots[player][j] = PlayerSlots[player][j + 1];
             }
-            Unknown394C[player]--;
+            NumSlots[player]--;
             break;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192178__7cReplayiUi);
+INCLUDE_ASM("replay/replay", findHighlight__7cReplayiUi);
 #ifdef SKIP_ASM
-cUnknown193A78* cReplay::func_00192178(int player, unsigned int ticks)
+cUnknown193A78* cReplay::findHighlight(int player, unsigned int ticks)
 {
-    for (int i = 0; i < Unknown394C[player]; i++) {
-        cUnknown193A78* slot = Unknown3DC8[player][i];
-        if (slot->Unknown00->Unknown20 == ticks) {
+    for (int i = 0; i < NumSlots[player]; i++) {
+        cUnknown193A78* slot = PlayerSlots[player][i];
+        if (slot->Unknown00->FrameStartTick == ticks) {
             return slot;
         }
     }
@@ -1296,20 +1297,20 @@ INCLUDE_ASM("replay/replay", func_001921E0__7cReplay);
 // is left.
 int cReplay::func_001921E0()
 {
-    if (Unknown34 == Unknown30) {
+    if (PlaybackTick == EndRecordTick) {
         return -1;
     }
     int i;
-    for (i = 0; i < Unknown394C[Unknown24]; i++) {
-        int ticks = Unknown34 - Unknown3DC8[Unknown24][i]->Unknown00->Unknown20;
-        if (ticks >= 0 && ticks <= Unknown3DC8[Unknown24][i]->Unknown04) {
+    for (i = 0; i < NumSlots[Unknown24]; i++) {
+        int ticks = PlaybackTick - PlayerSlots[Unknown24][i]->Unknown00->FrameStartTick;
+        if (ticks >= 0 && ticks <= PlayerSlots[Unknown24][i]->Unknown04) {
             break;
         }
     }
-    if (i < Unknown394C[Unknown24]) {
+    if (i < NumSlots[Unknown24]) {
         return 1;
     }
-    return Unknown394C[Unknown24] < 10;
+    return NumSlots[Unknown24] < 10;
 }
 #endif
 
@@ -1318,37 +1319,37 @@ INCLUDE_ASM("replay/replay", func_001922A8__7cReplay);
 // Starts recording a slot at the current tick, or goes on with the one that covers it.
 int cReplay::func_001922A8()
 {
-    if (Unknown395C) {
+    if (RecordingSlot) {
         return 0;
     }
-    if (Unknown34 != Unknown30) {
+    if (PlaybackTick != EndRecordTick) {
         int i;
-        for (i = 0; i < Unknown394C[Unknown24]; i++) {
-            int ticks = Unknown34 - Unknown3DC8[Unknown24][i]->Unknown00->Unknown20;
-            if (ticks >= 0 && ticks <= Unknown3DC8[Unknown24][i]->Unknown04 + 11) {
+        for (i = 0; i < NumSlots[Unknown24]; i++) {
+            int ticks = PlaybackTick - PlayerSlots[Unknown24][i]->Unknown00->FrameStartTick;
+            if (ticks >= 0 && ticks <= PlayerSlots[Unknown24][i]->Unknown04 + 11) {
                 break;
             }
         }
-        if (i < Unknown394C[Unknown24]) {
-            Unknown3960 = Unknown34;
-            Unknown395C = Unknown3DC8[Unknown24][i];
-            Unknown395C->Unknown04 = Unknown34 - Unknown3DC8[Unknown24][i]->Unknown00->Unknown20;
+        if (i < NumSlots[Unknown24]) {
+            RecordingStartTick = PlaybackTick;
+            RecordingSlot = PlayerSlots[Unknown24][i];
+            RecordingSlot->Unknown04 = PlaybackTick - PlayerSlots[Unknown24][i]->Unknown00->FrameStartTick;
             return 1;
         }
-        cUnknown193A78* slot = func_00191EB0(Unknown34, Unknown24);
+        cUnknown193A78* slot = func_00191EB0(PlaybackTick, Unknown24);
         if (slot) {
-            Unknown395C = slot;
-            Unknown3960 = Unknown34;
-            slot->Unknown00 = func_00190DB0(Unknown34);
-            if (slot->Unknown00->Unknown20 != Unknown3960) {
-                slot->Unknown00 = func_0018F328(Unknown3960, 0);
+            RecordingSlot = slot;
+            RecordingStartTick = PlaybackTick;
+            slot->Unknown00 = findFrame(PlaybackTick);
+            if (slot->Unknown00->FrameStartTick != RecordingStartTick) {
+                slot->Unknown00 = saveReplayFrame(RecordingStartTick, 0);
                 if (!slot->Unknown00) {
-                    Unknown395C = 0;
+                    RecordingSlot = 0;
                     func_00192058(Unknown24, slot);
                     return 0;
                 }
             }
-            slot->Unknown00->Unknown18++;
+            slot->Unknown00->FrameEndTick++;
             slot->Unknown0C = 0.0f;
             slot->Unknown10 = 0.0f;
             slot->Unknown04 = 0;
@@ -1378,31 +1379,31 @@ INCLUDE_ASM("replay/replay", func_001924A0__7cReplay);
 // Ends the slot being recorded, and takes in the player's other slots that start inside it.
 void cReplay::func_001924A0()
 {
-    if (Unknown395C) {
-        Unknown395C->Unknown04 += Unknown34 - Unknown3960;
-        int player = Unknown395C->Unknown18;
-        unsigned int start = Unknown395C->Unknown00->Unknown20;
-        unsigned int end = Unknown34;
-        for (int i = 0; i < Unknown394C[player]; i++) {
-            if (Unknown3DC8[player][i] != Unknown395C) {
-                unsigned int tick = Unknown3DC8[player][i]->Unknown00->Unknown20;
+    if (RecordingSlot) {
+        RecordingSlot->Unknown04 += PlaybackTick - RecordingStartTick;
+        int player = RecordingSlot->Unknown18;
+        unsigned int start = RecordingSlot->Unknown00->FrameStartTick;
+        unsigned int end = PlaybackTick;
+        for (int i = 0; i < NumSlots[player]; i++) {
+            if (PlayerSlots[player][i] != RecordingSlot) {
+                unsigned int tick = PlayerSlots[player][i]->Unknown00->FrameStartTick;
                 if (tick >= start && tick < end) {
                     int left = end - tick;
-                    left = Unknown3DC8[player][i]->Unknown04 - left;
+                    left = PlayerSlots[player][i]->Unknown04 - left;
                     if (left > 0) {
-                        Unknown395C->Unknown04 += left;
+                        RecordingSlot->Unknown04 += left;
                     }
                     cUnknown193118*& record = Unknown3920[player];
                     if (record) {
-                        record->func_001938A0(Unknown3DC8[player][i]);
+                        record->func_001938A0(PlayerSlots[player][i]);
                     }
-                    func_00192058(player, Unknown3DC8[player][i]);
+                    func_00192058(player, PlayerSlots[player][i]);
                     i--;
                 }
             }
         }
     }
-    Unknown395C = 0;
+    RecordingSlot = 0;
 }
 #endif
 
@@ -1411,15 +1412,15 @@ INCLUDE_ASM("replay/replay", func_001925F8__7cReplay);
 // Gives up the slot that covers the current tick; whether there was one.
 int cReplay::func_001925F8()
 {
-    for (int i = 0; i < Unknown394C[Unknown24]; i++) {
-        cUnknown193A78* slot = Unknown3DC8[Unknown24][i];
-        int ticks = Unknown34 - slot->Unknown00->Unknown20;
+    for (int i = 0; i < NumSlots[Unknown24]; i++) {
+        cUnknown193A78* slot = PlayerSlots[Unknown24][i];
+        int ticks = PlaybackTick - slot->Unknown00->FrameStartTick;
         if (slot->Unknown04 >= ticks) {
             cUnknown193118*& record = Unknown3920[Unknown24];
             if (record) {
                 record->func_001938A0(slot);
             }
-            func_00192058(Unknown24, Unknown3DC8[Unknown24][i]);
+            func_00192058(Unknown24, PlayerSlots[Unknown24][i]);
             return 1;
         }
     }
@@ -1486,10 +1487,10 @@ INCLUDE_ASM("replay/replay", updateControlCmd__12cReplayCacheR11tControlCmd);
 bool cReplayCache::updateControlCmd(tControlCmd& cmd)
 {
     bool ret = false;
-    switch (D_00337C58->Unknown730->Unknown40->State) {
+    switch (cAppMan::TheAppMan->Unknown730->Unknown40->State) {
     case kGameRecording:
-        if (D_00337C58->Unknown730->Unknown40->EndReplay || D_00337C58->Unknown730->Unknown40->Loaded
-            || D_00337C58->Unknown730->Unknown40->ReplayError) {
+        if (cAppMan::TheAppMan->Unknown730->Unknown40->EndReplay || cAppMan::TheAppMan->Unknown730->Unknown40->Loaded
+            || cAppMan::TheAppMan->Unknown730->Unknown40->ReplayError) {
             break;
         }
         addControlCmd(cmd);
@@ -1520,8 +1521,8 @@ INCLUDE_ASM("replay/replay", addCmdFrame__12cReplayCacheRC11tControlCmd);
 void cReplayCache::addCmdFrame(const tControlCmd& cmd)
 {
     if (RecordCursor >= 0x1999) {
-        D_00337C58->Unknown730->Unknown40->ReplayError = 1;
-        D_00337C58->Unknown730->Unknown40->ShowError = 180;
+        cAppMan::TheAppMan->Unknown730->Unknown40->ReplayError = 1;
+        cAppMan::TheAppMan->Unknown730->Unknown40->ShowError = 180;
     } else {
         Counts[RecordCursor] = 1;
         Commands[RecordCursor] = cmd;
@@ -1650,9 +1651,9 @@ INCLUDE_ASM("replay/replay", write__14cBxReplayFramePCci);
 // Appends to the block; a write that doesn't fit marks the replay as failed instead.
 void cBxReplayFrame::write(const char* data, int size)
 {
-    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
     if (!replay->Unknown58) {
-        if (replay->Unknown0C - (WriteData - Block) < size) {
+        if (replay->FrameBlockSize - (WriteData - Block) < size) {
             replay->Unknown58 = 1;
         } else {
             MEM_copy(WriteData, data, size);
@@ -1672,9 +1673,9 @@ void cBxReplayFrame::read(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192CE8__14cBxReplayFramePci);
+INCLUDE_ASM("replay/replay", peekReplayData__14cBxReplayFramePci);
 #ifdef SKIP_ASM
-void cBxReplayFrame::func_00192CE8(char* data, int size)
+void cBxReplayFrame::peekReplayData(char* data, int size)
 {
     char* save = ReadData;
     read(data, size);
@@ -1682,11 +1683,11 @@ void cBxReplayFrame::func_00192CE8(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192D20__FP14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", peekObjNodeType__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Reads the type of the node state that comes next in the frame, without moving the read cursor (SSX 3's
 // cReplayFramePtr::peekObjNodeType, which is a member there).
-int func_00192D20(cBxReplayFrame* frame)
+int peekObjNodeType(cBxReplayFrame* frame)
 {
     cBxTypeObjNodeState state;
     char* save = frame->ReadData;
@@ -1714,31 +1715,31 @@ bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192DF0__FP14cBxReplayFrameT0);
+INCLUDE_ASM("replay/replay", readReplayInstance__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
 // Reads a reference from the frame and gives the table entry it names, or 0. The first parameter is unused.
-cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data)
+cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
     cAIUnknownRefItem* item = 0;
     int id;
     data->read(reinterpret_cast<char*>(&id), 4);
     if (id >= 0) {
-        item = D_00346488.Resolver.RefMan.func_00254A28(id);
+        item = gCourseData.Resolver.RefMan.getInstance(id);
     }
     return item;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192E40__FP14cBxReplayFrameP10cBxObjNodeT0);
+INCLUDE_ASM("replay/replay", readReplayInstance__FP14cBxReplayFrameP10cBxObjNodeT0);
 #ifdef SKIP_ASM
-// As func_00192DF0, and when the saved reference was valid, points the entry at the node with its saved flags.
-cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data)
+// As readReplayInstance, and when the saved reference was valid, points the entry at the node with its saved flags.
+cAIUnknownRefItem* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data)
 {
     cAIUnknownRefItem* item = 0;
     tReplayRefRecord record;
     data->read(reinterpret_cast<char*>(&record), 8);
     if (record.Id >= 0) {
-        item = D_00346488.Resolver.RefMan.func_00254A28(record.Id);
+        item = gCourseData.Resolver.RefMan.getInstance(record.Id);
         if (record.Valid) {
             item->UnknownE4 = node;
             item->UnknownE8 = (item->UnknownE8 & 0xFFFF0000) | record.Flags;
@@ -1754,7 +1755,7 @@ char* func_00192EC0(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    return D_0034649C + offset;
+    return gReplayPointerBase + offset;
 }
 #endif
 
@@ -1764,31 +1765,31 @@ char* func_00192EF8(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    return D_0034649C + offset;
+    return gReplayPointerBase + offset;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192F30__FP14cBxReplayFrameP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP17cAIUnknownRefItemT0);
 #ifdef SKIP_ASM
-void func_00192F30(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFrame* data)
+void writeReplayInstance(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFrame* data)
 {
     int id = -1;
     if (item) {
-        id = item - D_00346488.Resolver.RefMan.Header->Items;
+        id = item - gCourseData.Resolver.RefMan.Header->Items;
     }
     data->write(reinterpret_cast<const char*>(&id), 4);
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192F78__FP14cBxReplayFrameP10cBxObjNodeP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", writeReplayInstance__FP14cBxReplayFrameP10cBxObjNodeP17cAIUnknownRefItemT0);
 #ifdef SKIP_ASM
-void func_00192F78(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* item, cBxReplayFrame* data)
+void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* item, cBxReplayFrame* data)
 {
     tReplayRefRecord record;
     if (item) {
         record.Valid = item->UnknownE4 == node;
         record.Flags = item->UnknownE8;
-        record.Id = item - D_00346488.Resolver.RefMan.Header->Items;
+        record.Id = item - gCourseData.Resolver.RefMan.Header->Items;
     } else {
         record.Valid = 0;
         record.Id = -1;
@@ -1802,7 +1803,7 @@ INCLUDE_ASM("replay/replay", func_00192FE8__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00192FE8(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
-    int offset = pointer - D_0034649C;
+    int offset = pointer - gReplayPointerBase;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -1811,7 +1812,7 @@ INCLUDE_ASM("replay/replay", func_00193020__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00193020(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
-    int offset = pointer - D_0034649C;
+    int offset = pointer - gReplayPointerBase;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -1824,9 +1825,9 @@ INCLUDE_ASM("replay/replay", clearFrame__12cReplayFrame);
 #ifdef SKIP_ASM
 void cReplayFrame::clearFrame()
 {
-    Unknown20 = 0;
-    Unknown18 = 0;
-    Unknown1C = 0;
+    FrameStartTick = 0;
+    FrameEndTick = 0;
+    FrameType = 0;
     WriteData = 0;
     ReadData = 0;
     Size = 0;
@@ -1843,9 +1844,9 @@ bool cReplayFrame::loadFrame(char** d)
     tReplayFrameSave tmp;
     MEM_copy(&tmp, src, sizeof(tmp));
     Size = tmp.Size;
-    Unknown20 = tmp.Tick;
-    Unknown18 = tmp.Unknown0C;
-    Unknown1C = tmp.Unknown10;
+    FrameStartTick = tmp.Tick;
+    FrameEndTick = tmp.Unknown0C;
+    FrameType = tmp.Unknown10;
     loadBlock(d, &src->Data);
     putFrameBlock(true);
     return true;
@@ -1892,7 +1893,7 @@ void cUnknown193118::func_001931D0()
     func_001932F8();
     for (int i = 0; i < 4; i++) {
         if (Unknown08[i]) {
-            D_00337C58->Unknown730->Unknown40->func_00192058(Unknown00, Unknown08[i]);
+            cAppMan::TheAppMan->Unknown730->Unknown40->func_00192058(Unknown00, Unknown08[i]);
             Unknown08[i] = 0;
         }
     }
@@ -1907,10 +1908,10 @@ int cUnknown193118::func_00193250(int which)
     int limit = 0;
     switch (which) {
     case 1:
-        limit = D_00337C58->Unknown730->Unknown40->Unknown3940[1];
+        limit = cAppMan::TheAppMan->Unknown730->Unknown40->Unknown3940[1];
         break;
     case 2:
-        limit = D_00337C58->Unknown730->Unknown40->Unknown3940[2];
+        limit = cAppMan::TheAppMan->Unknown730->Unknown40->Unknown3940[2];
         break;
     }
     return limit;
@@ -1961,13 +1962,13 @@ void cUnknown193118::func_001932F8()
 {
     cReplayFrame* held = Unknown18;
     if (held) {
-        held->Unknown18--;
-        D_00337C58->Unknown730->Unknown40->func_00191728(held);
+        held->FrameEndTick--;
+        cAppMan::TheAppMan->Unknown730->Unknown40->freeIfIdle(held);
         Unknown18 = 0;
     }
     Unknown18 = 0;
     if (Unknown04) {
-        D_00337C58->Unknown730->Unknown40->func_00192058(Unknown00, Unknown04);
+        cAppMan::TheAppMan->Unknown730->Unknown40->func_00192058(Unknown00, Unknown04);
         Unknown04 = 0;
     }
 }
@@ -1977,15 +1978,15 @@ INCLUDE_ASM("replay/replay", func_00193370__14cUnknown193118i);
 #ifdef SKIP_ASM
 void cUnknown193118::func_00193370(int value)
 {
-    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
     if (replay->ReplayError || replay->isPlayback() || replay->EndReplay) {
         return;
     }
     func_001932F0();
-    cReplayFrame* frame = D_00337C58->Unknown730->Unknown40->func_00191820();
-    frame->Unknown18++;
+    cReplayFrame* frame = cAppMan::TheAppMan->Unknown730->Unknown40->getFrameBeforeLast();
+    frame->FrameEndTick++;
     Unknown18 = frame;
-    Unknown04 = D_00337C58->Unknown730->Unknown40->func_00191EB0(frame->Unknown20, Unknown00);
+    Unknown04 = cAppMan::TheAppMan->Unknown730->Unknown40->func_00191EB0(frame->FrameStartTick, Unknown00);
     if (!Unknown04) {
         func_001932F0();
         return;
@@ -1998,7 +1999,7 @@ INCLUDE_ASM("replay/replay", func_00193448__14cUnknown193118);
 #ifdef SKIP_ASM
 void cUnknown193118::func_00193448()
 {
-    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
     if (replay->isPlayback()) {
         return;
     }
@@ -2011,7 +2012,7 @@ void cUnknown193118::func_00193448()
             func_001932F0();
             return;
         }
-        Unknown04->func_00193AD8(Unknown18->Unknown20);
+        Unknown04->func_00193AD8(Unknown18->FrameStartTick);
     }
     func_001937D0();
 }
@@ -2024,7 +2025,7 @@ int cUnknown193118::func_001934F0(int which)
 {
     int best = -1;
     float bestValue = 1.0e10f;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown40->Unknown3940[0]; i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown40->Unknown3940[0]; i++) {
         if (Unknown08[i]) {
             if (Unknown08[i]->func_00193AA0(which) < bestValue) {
                 best = i;
@@ -2046,7 +2047,7 @@ int cUnknown193118::func_001935D8(cUnknown193A78* slot)
     if (type == 1 && slot->func_00193AA0(1) <= 0.0f) {
         return -1;
     }
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown40->Unknown3940[0]; i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown40->Unknown3940[0]; i++) {
         if (!Unknown08[i]) {
             index = i;
             break;
@@ -2088,7 +2089,7 @@ void cUnknown193118::func_001937D0()
         int index = func_001935D8(Unknown04);
         if (index >= 0) {
             if (Unknown08[index]) {
-                D_00337C58->Unknown730->Unknown40->func_00192058(player, Unknown08[index]);
+                cAppMan::TheAppMan->Unknown730->Unknown40->func_00192058(player, Unknown08[index]);
             }
             Unknown08[index] = Unknown04;
             Unknown04->Unknown00 = Unknown18;
@@ -2130,7 +2131,7 @@ void cUnknown193118::func_001938C8(char** data)
     for (int i = 0; i < 4; i++) {
         cUnknown193A78*& slot = Unknown08[i];
         if (slot) {
-            save.Ticks[save.Count++] = slot->Unknown00->Unknown20;
+            save.Ticks[save.Count++] = slot->Unknown00->FrameStartTick;
         }
     }
     MEM_copy(dest, &save, sizeof(save));
@@ -2153,7 +2154,7 @@ bool cUnknown193118::func_001939A0(char** data)
     *data = src + sizeof(save);
     MEM_copy(&save, src, sizeof(save));
     for (int i = 0; i < save.Count; i++) {
-        Unknown08[i] = D_00337C58->Unknown730->Unknown40->func_00192178(Unknown00, save.Ticks[i]);
+        Unknown08[i] = cAppMan::TheAppMan->Unknown730->Unknown40->findHighlight(Unknown00, save.Ticks[i]);
         Unknown08[i]->func_00193BD0(data);
     }
     Unknown04 = 0;
@@ -2192,9 +2193,9 @@ float cUnknown193A78::func_00193AA0(int which)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00193AD0__14cUnknown193A78);
+INCLUDE_ASM("replay/replay", clearFrame__14cUnknown193A78);
 #ifdef SKIP_ASM
-void cUnknown193A78::func_00193AD0()
+void cUnknown193A78::clearFrame()
 {
     Unknown00 = 0;
 }
@@ -2204,7 +2205,7 @@ INCLUDE_ASM("replay/replay", func_00193AD8__14cUnknown193A78i);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_00193AD8(int frames)
 {
-    Unknown04 = D_00337C58->Unknown730->Unknown40->Unknown2C - frames + 60;
+    Unknown04 = cAppMan::TheAppMan->Unknown730->Unknown40->RecordTick - frames + 60;
 }
 #endif
 
@@ -2218,11 +2219,11 @@ void cUnknown193A78::func_00193B00(char** data)
     *data = dest + 0x20;
     if (Unknown00) {
         save.Type = Unknown08;
-        save.Tick = Unknown00->Unknown20;
+        save.Tick = Unknown00->FrameStartTick;
         save.Unknown04 = Unknown04;
         save.Unknown0C = Unknown0C;
         save.Unknown10 = Unknown10;
-        save.Index = D_00337C58->Unknown730->Unknown40->func_00191038(Unknown00);
+        save.Index = cAppMan::TheAppMan->Unknown730->Unknown40->func_00191038(Unknown00);
         save.Player = Unknown18;
     } else {
         Unknown08 = 0;
@@ -2246,7 +2247,7 @@ bool cUnknown193A78::func_00193BD0(char** data)
     *data = src + 0x20;
     MEM_copy(&save, src, 0x20);
     if (save.Index != -1) {
-        Unknown00 = D_00337C58->Unknown730->Unknown40->func_00190D88(save.Index);
+        Unknown00 = cAppMan::TheAppMan->Unknown730->Unknown40->getFrame(save.Index);
     } else {
         Unknown00 = 0;
     }
@@ -2265,7 +2266,7 @@ void cReplay::startAutoReplay()
 {
     if (!AutoReplay && State != kStartAutoReplay) {
         State = kStartAutoReplay;
-        D_00343050->BeginAllRiderSound();
+        gpBXAudio->BeginAllRiderSound();
     }
 }
 #endif
@@ -2276,20 +2277,20 @@ void cReplay::stopAutoReplay()
 {
     if (AutoReplay) {
         func_00191BE0();
-        D_00343050->StopAllRiderSounds();
+        gpBXAudio->StopAllRiderSounds();
     }
     State = kReplayEnd;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00193CE0__7cReplayP8cBoarder);
+INCLUDE_ASM("replay/replay", isCameraTarget__7cReplayP8cBoarder);
 #ifdef SKIP_ASM
-bool cReplay::func_00193CE0(cBoarder* rider)
+bool cReplay::isCameraTarget(cBoarder* rider)
 {
     if (rider) {
         float a, b, c, d;
         int index;
-        func_00178968(&a, &b, &c, &d, &index);
+        getReplayCamera(&a, &b, &c, &d, &index);
         if (rider->Unknown460 == index) {
             return true;
         }
@@ -2303,10 +2304,10 @@ INCLUDE_ASM("replay/replay", func_00193D30__7cReplay);
 void cReplay::func_00193D30()
 {
     Unknown391C = 0;
-    if (!Unknown1C) {
-        if (!D_00337C58->Unknown730->Unknown40->Loaded) {
+    if (!SaveFrame) {
+        if (!cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
             func_001924A0();
-            Unknown1C = func_0018F328(Unknown2C, 1);
+            SaveFrame = saveReplayFrame(RecordTick, 1);
         }
     }
 }
@@ -2453,15 +2454,15 @@ void cReplay::writeHeaderStart()
 {
     tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(WriteTmp);
     header->NumSaveFrames = func_00191078();
-    header->SaveFrameTicks = Unknown38;
+    header->SaveFrameTicks = SaveFrameTicks;
     header->ReplayError = ReplayError;
-    header->RecordTick = Unknown2C;
-    header->EndRecordTick = Unknown30;
-    header->Players = D_00337C58->Unknown730->Unknown1C->Unknown7C;
+    header->RecordTick = RecordTick;
+    header->EndRecordTick = EndRecordTick;
+    header->Players = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C;
     header->Version = 0x12300003;
     header->Player = Unknown24;
     for (int i = 0; i < 4; i++) {
-        header->SlotCounts[i] = Unknown394C[i];
+        header->SlotCounts[i] = NumSlots[i];
     }
     WriteSrc = 0;
     WriteSrcSize = 0;
@@ -2484,7 +2485,7 @@ INCLUDE_ASM("replay/replay", func_00194230__7cReplay);
 void cReplay::func_00194230()
 {
     WriteIndex = 0;
-    WriteIndexMax = D_00337C58->Unknown730->Unknown1C->Unknown7C;
+    WriteIndexMax = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C;
     WriteSrc = 0;
     WriteSrcSize = 0;
     WriteState++;
@@ -2511,7 +2512,7 @@ INCLUDE_ASM("replay/replay", writeFramesStart__7cReplay);
 void cReplay::writeFramesStart()
 {
     WriteFrame = Unknown00;
-    if (WriteFrame && WriteFrame == Unknown1C) {
+    if (WriteFrame && WriteFrame == SaveFrame) {
         WriteFrame = WriteFrame->Next;
     }
     WriteBlockData = 0;
@@ -2537,16 +2538,16 @@ void cReplay::writeFrames()
         WriteFrame->getFrameBlock(true);
         tReplayFrameSave* save = reinterpret_cast<tReplayFrameSave*>(WriteTmp);
         save->Marker = 0x11111113;
-        save->Tick = WriteFrame->Unknown20;
+        save->Tick = WriteFrame->FrameStartTick;
         save->Size = WriteFrame->Size;
-        save->Unknown0C = WriteFrame->Unknown18;
-        save->Unknown10 = WriteFrame->Unknown1C;
+        save->Unknown0C = WriteFrame->FrameEndTick;
+        save->Unknown10 = WriteFrame->FrameType;
         save->Data.Type = 0x11111111;
         writeSetup(reinterpret_cast<char*>(save), sizeof(tReplayFrameSave));
         WriteBlockData = WriteFrame->Block;
         WriteBlockDataSize = WriteFrame->Size;
         WriteFrame = WriteFrame->Next;
-        if (WriteFrame && WriteFrame == Unknown1C) {
+        if (WriteFrame && WriteFrame == SaveFrame) {
             WriteFrame = WriteFrame->Next;
         }
     } else {
@@ -2574,8 +2575,8 @@ void cReplay::func_00194418()
 {
     char* data = WriteTmp;
     for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < Unknown394C[i]; j++) {
-            Unknown3DC8[i][j]->func_00193B00(&data);
+        for (int j = 0; j < NumSlots[i]; j++) {
+            PlayerSlots[i][j]->func_00193B00(&data);
         }
     }
     writeSetup(WriteTmp, data - WriteTmp);
@@ -2765,23 +2766,23 @@ INCLUDE_ASM("replay/replay", load__7cReplayPPc);
 bool cReplay::load(char** data)
 {
     tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(*data);
-    if (header->Players != D_00337C58->Unknown730->Unknown1C->Unknown7C) {
+    if (header->Players != cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C) {
         return false;
     }
-    Unknown38 = header->SaveFrameTicks;
+    SaveFrameTicks = header->SaveFrameTicks;
     Loaded = true;
     ReplayError = header->ReplayError != 0;
-    Unknown2C = header->RecordTick;
-    Unknown30 = header->EndRecordTick;
+    RecordTick = header->RecordTick;
+    EndRecordTick = header->EndRecordTick;
     for (int i = 0; i < 4; i++) {
-        Unknown394C[i] = 0;
+        NumSlots[i] = 0;
     }
-    Unknown34 = 0;
+    PlaybackTick = 0;
     *data = reinterpret_cast<char*>(header + 1);
     Unknown24 = header->Player;
     Unknown10 = 0;
-    Unknown1C = 0;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
+    SaveFrame = 0;
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C; i++) {
         MEM_copy(&Unknown5C[i], *data, sizeof(cUnknown194D18));
         *data += sizeof(cUnknown194D18);
     }
@@ -2798,13 +2799,13 @@ bool cReplay::load(char** data)
         frame->loadFrame(data);
     }
     for (int i = 0; i < 4; i++) {
-        Unknown394C[i] = 0;
-        while (Unknown394C[i] < header->SlotCounts[i]) {
-            Unknown3DC8[i][Unknown394C[i]] = Unknown3964;
-            Unknown3964 = Unknown3964->Unknown14;
-            Unknown3DC8[i][Unknown394C[i]]->func_001956C0();
-            Unknown3DC8[i][Unknown394C[i]]->func_00193BD0(data);
-            Unknown394C[i]++;
+        NumSlots[i] = 0;
+        while (NumSlots[i] < header->SlotCounts[i]) {
+            PlayerSlots[i][NumSlots[i]] = FreeSlots;
+            FreeSlots = FreeSlots->Unknown14;
+            PlayerSlots[i][NumSlots[i]]->func_001956C0();
+            PlayerSlots[i][NumSlots[i]]->func_00193BD0(data);
+            NumSlots[i]++;
         }
     }
     for (int i = 0; i < header->Players; i++) {
@@ -2822,8 +2823,8 @@ bool cReplay::load(char** data)
     Unknown391C = 0;
     State = kPlaybackLoad;
     Unknown28 = 1;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
-        D_00337C58->Unknown730->func_001814A8(i)->Unknown5AE0->func_00135EB8();
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
+        cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown5AE0->updateLights();
     }
     return true;
 }
@@ -2841,9 +2842,9 @@ unsigned int cUnknown194D18::func_00194C88()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00194CC0__14cUnknown194D18);
+INCLUDE_ASM("replay/replay", clear__14cUnknown194D18);
 #ifdef SKIP_ASM
-void cUnknown194D18::func_00194CC0()
+void cUnknown194D18::clear()
 {
     MEM_fill(Entries, 0, sizeof(Entries));
     MEM_fill(&Default, 0, sizeof(Default));
@@ -2856,34 +2857,34 @@ INCLUDE_ASM("replay/replay", func_00194D10__14cUnknown194D18);
 #ifdef SKIP_ASM
 void cUnknown194D18::func_00194D10()
 {
-    func_00194CC0();
+    clear();
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00194D18__14cUnknown194D18i);
+INCLUDE_ASM("replay/replay", init__14cUnknown194D18i);
 #ifdef SKIP_ASM
 // Starts the record with the replay camera's first settings for the player.
-void cUnknown194D18::func_00194D18(int player)
+void cUnknown194D18::init(int player)
 {
     func_00194D10();
-    func_001785C0(1, player);
-    func_00194D78(0);
-    func_001785C0(0, player);
-    func_001952D8(0);
+    startReplayCamera(1, player);
+    addCut(0);
+    startReplayCamera(0, player);
+    seek(0);
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00194D78__14cUnknown194D18Ui);
+INCLUDE_ASM("replay/replay", addCut__14cUnknown194D18Ui);
 #ifdef SKIP_ASM
 // Records the camera's settings at the tick, in tick order. Gives whether an entry was added: one that is already
 // there is changed instead.
-int cUnknown194D18::func_00194D78(unsigned int tick)
+int cUnknown194D18::addCut(unsigned int tick)
 {
     float a, b, c, d;
     int rider;
-    func_00178968(&a, &b, &c, &d, &rider);
+    getReplayCamera(&a, &b, &c, &d, &rider);
     if (!tick) {
-        Default.Mode = func_001786C0();
+        Default.Mode = getReplayCameraMode();
         Default.Unknown00 = a;
         Default.Unknown04 = b;
         Default.Unknown08 = c;
@@ -2892,13 +2893,13 @@ int cUnknown194D18::func_00194D78(unsigned int tick)
     }
     for (int i = 0; i < Count; i++) {
         if (Entries[i].Tick == tick) {
-            Entries[i].Mode = func_001786C0();
+            Entries[i].Mode = getReplayCameraMode();
             Entries[i].Unknown00 = a;
             Entries[i].Unknown04 = b;
             Entries[i].Unknown08 = c;
             Entries[i].Unknown0C = d;
             Entries[i].Rider = rider;
-            func_001952D8(tick);
+            seek(tick);
             return 0;
         }
     }
@@ -2909,7 +2910,7 @@ int cUnknown194D18::func_00194D78(unsigned int tick)
                     Entries[j + 1] = Entries[j];
                 }
                 i++;
-                Entries[i].Mode = func_001786C0();
+                Entries[i].Mode = getReplayCameraMode();
                 Entries[i].Unknown00 = a;
                 Entries[i].Unknown04 = b;
                 Entries[i].Unknown08 = c;
@@ -2917,36 +2918,36 @@ int cUnknown194D18::func_00194D78(unsigned int tick)
                 Entries[i].Rider = rider;
                 Entries[i].Tick = tick;
                 Count++;
-                func_001952D8(tick);
+                seek(tick);
                 return 1;
             }
         }
-        Entries[Count].Mode = func_001786C0();
+        Entries[Count].Mode = getReplayCameraMode();
         Entries[Count].Unknown00 = a;
         Entries[Count].Unknown04 = b;
         Entries[Count].Unknown08 = c;
         Entries[Count].Unknown0C = d;
         Entries[Count].Rider = rider;
         Entries[Count++].Tick = tick;
-        func_001952D8(tick);
+        seek(tick);
         return 1;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001950B8__14cUnknown194D18Ui);
+INCLUDE_ASM("replay/replay", updateCut__14cUnknown194D18Ui);
 #ifdef SKIP_ASM
 // Changes the entry in use at the tick to the camera's settings.
-void cUnknown194D18::func_001950B8(unsigned int tick)
+void cUnknown194D18::updateCut(unsigned int tick)
 {
     float a, b, c, d;
     int rider;
-    func_00178968(&a, &b, &c, &d, &rider);
+    getReplayCamera(&a, &b, &c, &d, &rider);
     if (D_0032CA4C) {
         for (int i = Count - 1; i >= 0; i--) {
             if (!(tick < Entries[i].Tick)) {
-                Entries[i].Mode = func_001786C0();
+                Entries[i].Mode = getReplayCameraMode();
                 Entries[i].Unknown00 = a;
                 Entries[i].Unknown04 = b;
                 Entries[i].Unknown08 = c;
@@ -2956,7 +2957,7 @@ void cUnknown194D18::func_001950B8(unsigned int tick)
             }
         }
     } else {
-        Default.Mode = func_001786C0();
+        Default.Mode = getReplayCameraMode();
         Default.Unknown00 = a;
         Default.Unknown04 = b;
         Default.Unknown08 = c;
@@ -2966,10 +2967,10 @@ void cUnknown194D18::func_001950B8(unsigned int tick)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001951D0__14cUnknown194D18);
+INCLUDE_ASM("replay/replay", hasRoom__14cUnknown194D18);
 #ifdef SKIP_ASM
 // Whether there is room for another entry.
-int cUnknown194D18::func_001951D0()
+int cUnknown194D18::hasRoom()
 {
     if (D_0032CA4C) {
         return Count < 0x80;
@@ -2998,10 +2999,10 @@ int cUnknown194D18::func_001951F8(unsigned int tick)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001952D8__14cUnknown194D18Ui);
+INCLUDE_ASM("replay/replay", seek__14cUnknown194D18Ui);
 #ifdef SKIP_ASM
 // Makes the last entry that is not after the tick the current one.
-void cUnknown194D18::func_001952D8(unsigned int tick)
+void cUnknown194D18::seek(unsigned int tick)
 {
     if (D_0032CA4C) {
         for (int i = Count - 1; i >= 0; i--) {
@@ -3017,10 +3018,10 @@ void cUnknown194D18::func_001952D8(unsigned int tick)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195340__14cUnknown194D18Ui);
+INCLUDE_ASM("replay/replay", advance__14cUnknown194D18Ui);
 #ifdef SKIP_ASM
 // Moves to the next entry once its tick is reached.
-int cUnknown194D18::func_00195340(unsigned int tick)
+int cUnknown194D18::advance(unsigned int tick)
 {
     if (D_0032CA4C) {
         if (Count <= 0 || Current + 1 >= Count) {
@@ -3055,40 +3056,40 @@ void cUnknown194D18::func_001953C8()
     if (D_0032CA4C) {
         entry = &Entries[Current];
     }
-    func_001786D0(entry->Mode);
-    func_00178A28(entry->Unknown00, entry->Unknown04, entry->Unknown08, entry->Unknown0C, entry->Rider, 1);
+    setReplayCameraMode(entry->Mode);
+    setReplayCamera(entry->Unknown00, entry->Unknown04, entry->Unknown08, entry->Unknown0C, entry->Rider, 1);
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195428__14cUnknown195440);
+INCLUDE_ASM("replay/replay", getCurrent__14cUnknown195440);
 #ifdef SKIP_ASM
-cUnknown193A78* cUnknown195440::func_00195428()
+cUnknown193A78* cUnknown195440::getCurrent()
 {
     return Slots[Current];
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195440__14cUnknown195440);
+INCLUDE_ASM("replay/replay", getStartTick__14cUnknown195440);
 #ifdef SKIP_ASM
 // The tick the current slot's frame starts at.
-unsigned int cUnknown195440::func_00195440()
+unsigned int cUnknown195440::getStartTick()
 {
-    return Slots[Current]->Unknown00->Unknown20;
+    return Slots[Current]->Unknown00->FrameStartTick;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195460__14cUnknown195440);
+INCLUDE_ASM("replay/replay", getEndTick__14cUnknown195440);
 #ifdef SKIP_ASM
 // The tick the current slot ends at.
-unsigned int cUnknown195440::func_00195460()
+unsigned int cUnknown195440::getEndTick()
 {
-    return Slots[Current]->Unknown00->Unknown20 + Slots[Current]->Unknown04;
+    return Slots[Current]->Unknown00->FrameStartTick + Slots[Current]->Unknown04;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195488__14cUnknown195440);
+INCLUDE_ASM("replay/replay", next__14cUnknown195440);
 #ifdef SKIP_ASM
-int cUnknown195440::func_00195488()
+int cUnknown195440::next()
 {
     if (Current >= Count - 1) {
         return 0;
@@ -3098,12 +3099,12 @@ int cUnknown195440::func_00195488()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001954B8__14cUnknown195440Ui);
+INCLUDE_ASM("replay/replay", seekNext__14cUnknown195440Ui);
 #ifdef SKIP_ASM
-int cUnknown195440::func_001954B8(unsigned int tick)
+int cUnknown195440::seekNext(unsigned int tick)
 {
     for (int i = 0; i < Count; i++) {
-        if (tick < Slots[i]->Unknown00->Unknown20) {
+        if (tick < Slots[i]->Unknown00->FrameStartTick) {
             Current = i;
             return 1;
         }
@@ -3112,21 +3113,21 @@ int cUnknown195440::func_001954B8(unsigned int tick)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00195510__14cUnknown195440Ui);
+INCLUDE_ASM("replay/replay", seekPrev__14cUnknown195440Ui);
 #ifdef SKIP_ASM
-int cUnknown195440::func_00195510(unsigned int tick)
+int cUnknown195440::seekPrev(unsigned int tick)
 {
     for (int i = Count - 1; i > 0; i--) {
-        if (Slots[i]->Unknown00->Unknown20 == tick) {
+        if (Slots[i]->Unknown00->FrameStartTick == tick) {
             Current = i - 1;
             return 1;
         }
-        if (Slots[i]->Unknown00->Unknown20 < tick) {
+        if (Slots[i]->Unknown00->FrameStartTick < tick) {
             Current = i;
             return 1;
         }
     }
-    if (Slots[0]->Unknown00->Unknown20 < tick) {
+    if (Slots[0]->Unknown00->FrameStartTick < tick) {
         Current = 0;
         return 1;
     }
@@ -3162,9 +3163,9 @@ void cUnknown195440::func_001955E0(int index)
 
 INCLUDE_ASM("replay/replay", _GLOBAL_$I$isPauseAI__C7cReplay);
 
-INCLUDE_ASM("replay/replay", func_00195690__14cUnknown195440);
+INCLUDE_ASM("replay/replay", clear__14cUnknown195440);
 #ifdef SKIP_ASM
-void cUnknown195440::func_00195690()
+void cUnknown195440::clear()
 {
     Count = 0;
     Current = 0;
@@ -3192,7 +3193,7 @@ INCLUDE_ASM("replay/replay", func_001956C8__14cUnknown193A78);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_001956C8()
 {
-    func_00193AD0();
+    clearFrame();
     func_00193A78();
 }
 #endif
@@ -3216,13 +3217,13 @@ INCLUDE_ASM("replay/replay", func_00195730__FPv);
 // The same code as operator delete.
 void func_00195730(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = (int)block - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -3234,13 +3235,13 @@ INCLUDE_ASM("replay/replay", func_00195770__FPv);
 // The same code as operator delete again.
 void func_00195770(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = (int)block - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

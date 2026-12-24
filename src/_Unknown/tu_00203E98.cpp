@@ -20,13 +20,13 @@ static inline t3vect& operator*=(t3vect& v, float scale)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00203E98__18cAIUnknown79CTimeri);
+INCLUDE_ASM("_Unknown/tu_00203E98", create__18cAIUnknown79CTimeri);
 #ifdef SKIP_ASM
-void cAIUnknown79CTimer::func_00203E98(int size)
+void cAIUnknown79CTimer::create(int size)
 {
     Size = size + 0x80;
     Block = new ("MdfMemBank", 0) char[Size];
-    func_00203FA0();
+    reset();
 }
 #endif
 
@@ -38,9 +38,9 @@ cAIUnknown79CTimer::~cAIUnknown79CTimer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00203F60__18cAIUnknown79CTimeri);
+INCLUDE_ASM("_Unknown/tu_00203E98", alloc__18cAIUnknown79CTimeri);
 #ifdef SKIP_ASM
-char* cAIUnknown79CTimer::func_00203F60(int size)
+char* cAIUnknown79CTimer::alloc(int size)
 {
     char* piece = Current;
     int rounded = size / 128 * 128 + 128;
@@ -51,9 +51,9 @@ char* cAIUnknown79CTimer::func_00203F60(int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00203FA0__18cAIUnknown79CTimer);
+INCLUDE_ASM("_Unknown/tu_00203E98", reset__18cAIUnknown79CTimer);
 #ifdef SKIP_ASM
-void cAIUnknown79CTimer::func_00203FA0()
+void cAIUnknown79CTimer::reset()
 {
     Current = reinterpret_cast<char*>((reinterpret_cast<int>(Block) + 127) / 128 * 128);
     Used = Current - Block;
@@ -64,7 +64,7 @@ INCLUDE_ASM("_Unknown/tu_00203E98", __14cAIUnknown4838);
 #ifdef SKIP_ASM
 cAIUnknown4838::cAIUnknown4838()
 {
-    func_00204048();
+    reset();
 }
 #endif
 
@@ -72,92 +72,92 @@ INCLUDE_ASM("_Unknown/tu_00203E98", _$_14cAIUnknown4838);
 #ifdef SKIP_ASM
 cAIUnknown4838::~cAIUnknown4838()
 {
-    func_00204048();
+    reset();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204048__14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_00203E98", reset__14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cAIUnknown4838::func_00204048()
+void cAIUnknown4838::reset()
 {
     NumTextures = 0;
     MEM_fill(TextureIds, 0xFFFFFFFF, sizeof(TextureIds));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204068__14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_00203E98", createTextures__14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cAIUnknown4838::func_00204068()
+void cAIUnknown4838::createTextures()
 {
-    func_002044C0("head");
-    func_002044C0("helm");
-    func_002044C0("boot");
-    func_002044C0("suit");
-    func_002044C0("bord");
+    addName("head");
+    addName("helm");
+    addName("boot");
+    addName("suit");
+    addName("bord");
 
     char* data = new ("dummy", 0x10) char[0x10000];
-    TextureIds[0] = D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[1] = D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[2] = D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[3] = D_00337C58->Unknown724->AddTexture(data, "plr", 256, 256, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[4] = D_00337C58->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[0] = cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[1] = cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[2] = cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[3] = cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 256, 256, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[4] = cAppMan::TheAppMan->Unknown724->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002042A0__14cAIUnknown4838PCc);
+INCLUDE_ASM("_Unknown/tu_00203E98", loadTextureFile__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
-void cAIUnknown4838::func_002042A0(const char* path)
+void cAIUnknown4838::loadTextureFile(const char* path)
 {
     void* shapes = FILE_loadpack(path, 0x10);
-    func_002042E8(shapes);
+    loadTextures(shapes);
     REAL__MEM_free(shapes);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002042E8__14cAIUnknown4838Pv);
+INCLUDE_ASM("_Unknown/tu_00203E98", loadTextures__14cAIUnknown4838Pv);
 #ifdef SKIP_ASM
 // 97.5%, see doc/problematic_functions.md: retail hoists the address of the name first
-void cAIUnknown4838::func_002042E8(void* shapes)
+void cAIUnknown4838::loadTextures(void* shapes)
 {
     for (int i = 0; i < NumTextures; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, Names[i]);
         if (shape) {
-            TextureIds[i] = D_00337C58->Unknown724->AddTexture(shape, "plr", GM_TEXTYPE_DYNAMIC);
+            TextureIds[i] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, "plr", GM_TEXTYPE_DYNAMIC);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002043B0__14cAIUnknown4838PCc);
+INCLUDE_ASM("_Unknown/tu_00203E98", updateTextureFile__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
-void cAIUnknown4838::func_002043B0(const char* path)
+void cAIUnknown4838::updateTextureFile(const char* path)
 {
     void* shapes = FILE_loadpack(path, 0x10);
-    func_002043F8(shapes);
+    updateTextures(shapes);
     REAL__MEM_free(shapes);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002043F8__14cAIUnknown4838Pv);
+INCLUDE_ASM("_Unknown/tu_00203E98", updateTextures__14cAIUnknown4838Pv);
 #ifdef SKIP_ASM
-void cAIUnknown4838::func_002043F8(void* shapes)
+void cAIUnknown4838::updateTextures(void* shapes)
 {
     int count = NumTextures;
 
     for (int i = 0; i < count; i++) {
-        int texture = func_00204588(i);
+        int texture = getTextureId(i);
         SHAPE* shape = SHAPE_locatez(shapes, Names[i]);
         if (shape && texture >= 0) {
-            D_00337C58->Unknown724->SetNewTextureData(texture, shape);
+            cAppMan::TheAppMan->Unknown724->SetNewTextureData(texture, shape);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002044C0__14cAIUnknown4838PCc);
+INCLUDE_ASM("_Unknown/tu_00203E98", addName__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
-int cAIUnknown4838::func_002044C0(const char* name)
+int cAIUnknown4838::addName(const char* name)
 {
     if (name[0] == 0) {
         return -1;
@@ -173,17 +173,17 @@ int cAIUnknown4838::func_002044C0(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204588__14cAIUnknown4838i);
+INCLUDE_ASM("_Unknown/tu_00203E98", getTextureId__14cAIUnknown4838i);
 #ifdef SKIP_ASM
-int cAIUnknown4838::func_00204588(int index)
+int cAIUnknown4838::getTextureId(int index)
 {
     return TextureIds[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204598__14cAIUnknown4838PCc);
+INCLUDE_ASM("_Unknown/tu_00203E98", findTextureId__14cAIUnknown4838PCc);
 #ifdef SKIP_ASM
-int cAIUnknown4838::func_00204598(const char* name)
+int cAIUnknown4838::findTextureId(const char* name)
 {
     if (name[0] == 0) {
         return -1;
@@ -543,9 +543,9 @@ tUnknown204638* func_00204E00(tUnknown204638* packet, float scale)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204F28__12tMdfMaterialiif);
+INCLUDE_ASM("_Unknown/tu_00203E98", scaleTracks__12tMdfMaterialiif);
 #ifdef SKIP_ASM
-void tMdfMaterial::func_00204F28(int unused, int count, float scale)
+void tMdfMaterial::scaleTracks(int unused, int count, float scale)
 {
     if (Flags & 0x100) {
         for (int i = 0; i < NumTracks; i++) {
@@ -561,13 +561,13 @@ INCLUDE_ASM("_Unknown/tu_00203E98", _$_14cUnknown205018);
 #ifdef SKIP_ASM
 cUnknown205018::~cUnknown205018()
 {
-    func_00205068();
+    clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00205068__14cUnknown205018);
+INCLUDE_ASM("_Unknown/tu_00203E98", clear__14cUnknown205018);
 #ifdef SKIP_ASM
-void cUnknown205018::func_00205068()
+void cUnknown205018::clear()
 {
     Header = 0;
     IsScaled = 0;
@@ -575,19 +575,19 @@ void cUnknown205018::func_00205068()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00205080__14cUnknown205018PC15tMdfModelHeaderPCv);
+INCLUDE_ASM("_Unknown/tu_00203E98", load__14cUnknown205018PC15tMdfModelHeaderPCv);
 #ifdef SKIP_ASM
-void cUnknown205018::func_00205080(const tMdfModelHeader* header, const void* data)
+void cUnknown205018::load(const tMdfModelHeader* header, const void* data)
 {
     if (header->mPartId == 1) {
-        Header = reinterpret_cast<tMdfModelHeader*>(Unknown44->func_00203F60(sizeof(tMdfModelHeader)));
+        Header = reinterpret_cast<tMdfModelHeader*>(Unknown44->alloc(sizeof(tMdfModelHeader)));
         *Header = *header;
-        Data = Unknown44->func_00203F60(header->DataSize);
+        Data = Unknown44->alloc(header->DataSize);
         memcpy(Data, data, header->DataSize);
     } else {
-        Header = reinterpret_cast<tMdfModelHeader*>(Unknown40->func_00203F60(sizeof(tMdfModelHeader)));
+        Header = reinterpret_cast<tMdfModelHeader*>(Unknown40->alloc(sizeof(tMdfModelHeader)));
         *Header = *header;
-        Data = Unknown40->func_00203F60(header->DataSize);
+        Data = Unknown40->alloc(header->DataSize);
         memcpy(Data, data, header->DataSize);
     }
 
@@ -629,9 +629,9 @@ char* cUnknown205018::func_002054C8(int index, int* unknown0)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002054F0__14cUnknown205018f);
+INCLUDE_ASM("_Unknown/tu_00203E98", setScale__14cUnknown205018f);
 #ifdef SKIP_ASM
-void cUnknown205018::func_002054F0(float scale)
+void cUnknown205018::setScale(float scale)
 {
     if (!IsScaled) {
         Scale = scale;
@@ -646,21 +646,21 @@ void cUnknown205018::func_002054F0(float scale)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_002055C0__14cUnknown205018P14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_00203E98", addTextureNames__14cUnknown205018P14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cUnknown205018::func_002055C0(cAIUnknown4838* textures)
+void cUnknown205018::addTextureNames(cAIUnknown4838* textures)
 {
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < Header->NumNames; j++) {
-            textures->func_002044C0(Names[j].Names[i]);
+            textures->addName(Names[j].Names[i]);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00205670__14cUnknown205018P14cAIUnknown4838);
+INCLUDE_ASM("_Unknown/tu_00203E98", resolveTextures__14cUnknown205018P14cAIUnknown4838);
 #ifdef SKIP_ASM
-void cUnknown205018::func_00205670(cAIUnknown4838* textures)
+void cUnknown205018::resolveTextures(cAIUnknown4838* textures)
 {
     if (!IsScaled) {
         tMdfMaterial* materials = Materials;
@@ -679,7 +679,7 @@ void cUnknown205018::func_00205670(cAIUnknown4838* textures)
                 value = 0.0f;
             }
             materials[i].EnvMap = static_cast<int>(value * 127.0f);
-            materials[i].TextureId = textures->func_00204598(names->Names[0]);
+            materials[i].TextureId = textures->findTextureId(names->Names[0]);
         }
     }
 }

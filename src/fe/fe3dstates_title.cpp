@@ -3,9 +3,6 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #endif
-#ifdef SKIP_ASM
-#pragma implementation "fe3dstates_title.h"
-#endif
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
@@ -37,11 +34,11 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B20A0);
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B20B0);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateTitle::func_002764A0()
+cFE3DState* cFE3DStateTitle::createNextState()
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int selection = getUnknown3C(this)->Unknown140->ID;
     cFE3DState* state = 0;
     if (selection == 0) {
@@ -57,159 +54,159 @@ cFE3DState* cFE3DStateTitle::func_002764A0()
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B2108);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00276460()
+void cFE3DStateTitle::onCreateScreen()
 {
     func_00274108(0);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     menu->Unknown154 = 2;
-    func_002763F0(menu);
+    addWidgetToEnd(menu);
     int ids[] = { 0xE70, 0xCF3 };
     for (int i = 0; i < 2; i++) {
-        cFE3DWSingleLineText* item = new ("f3wtxtTitle", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
+        cFE3DWSingleLineText* item = new ("f3wtxtTitle", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->Unknown5C);
         item->ID = i;
-        item->func_002B15E8(ids[i]);
-        menu->unknownSlot40(item);
+        item->setUnicodeStringByID(ids[i]);
+        menu->addEntry(item);
     }
-    Unknown54 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown60);
-    Unknown54->func_002B15E8(0x6B);
+    Unknown54 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
+    Unknown54->setUnicodeStringByID(0x6B);
     Unknown54->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    Unknown54->func_002B4A80(0.8f);
-    Unknown54->func_002B4A90(1);
+    Unknown54->setTextScale(0.8f);
+    Unknown54->setShadow(1);
     {
         t4Vector size;
         Unknown54->unknownSlot37(&size);
-        setPosition(Unknown54, 38.0f, 410.0f);
+        Unknown54->setPosition(38.0f, 410.0f, 0.0f, 1.0f);
     }
-    func_002763F0(Unknown54);
-    Unknown58 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown60);
-    Unknown58->func_002B15E8(0xDD8);
+    addWidgetToEnd(Unknown54);
+    Unknown58 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
+    Unknown58->setUnicodeStringByID(0xDD8);
     Unknown58->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    Unknown58->func_002B4A80(0.8f);
-    Unknown58->func_002B4A90(1);
+    Unknown58->setTextScale(0.8f);
+    Unknown58->setShadow(1);
     {
         t4Vector size;
         Unknown58->unknownSlot37(&size);
-        setPosition(Unknown58, 20.0f, 428.0f);
+        Unknown58->setPosition(20.0f, 428.0f, 0.0f, 1.0f);
     }
-    func_002763F0(Unknown58);
+    addWidgetToEnd(Unknown58);
     func_002719C0(2, 0);
-    func_002718F0(2);
+    enableButtons(2);
     Unknown48->Unknown70 = 2;
-    setPosition(Unknown48, Unknown48->Unknown80.Vector.X, 428.0f);
-    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(func_00271848(2))->Unknown110)->func_002B4A80(0.8f);
-    Unknown48->unknownSlot39();
-    func_002763F0(Unknown48);
+    Unknown48->setPosition(Unknown48->Unknown80.Vector.X, 428.0f, 0.0f, 1.0f);
+    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(getButton(2))->Unknown110)->setTextScale(0.8f);
+    Unknown48->format();
+    addWidgetToEnd(Unknown48);
     func_002742E8();
-    setPosition(Unknown3C, 20.0f, 330.0f);
+    Unknown3C->setPosition(20.0f, 330.0f, 0.0f, 1.0f);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__15cFE3DStateTitleP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00274DF0(cFE3DState* other)
+void cFE3DStateTitle::onGainFocus(cFE3DState* other)
 {
-    D_00337C58->Unknown734->UnknownF8 = 0;
+    cAppMan::TheAppMan->Unknown734->UnknownF8 = 0;
     for (int i = 0; i < 2; i++) {
-        D_00337C58->Unknown734->Unknown74[i]->Unknown38 = 1;
+        cAppMan::TheAppMan->Unknown734->Unknown74[i]->Unknown38 = 1;
     }
-    func_00262438(&D_00337C58->Unknown734->Unknown70);
-    Unknown3C->unknownSlot4(1);
-    Unknown54->unknownSlot4(1);
-    Unknown58->unknownSlot4(1);
-    cFE3DState::func_00274DF0(other);
-    if (D_00337C58->Unknown734->func_00265AF8()) {
-        static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(0);
-        func_00274B48();
+    func_00262438(&cAppMan::TheAppMan->Unknown734->Unknown70);
+    Unknown3C->setVisible(1);
+    Unknown54->setVisible(1);
+    Unknown58->setVisible(1);
+    cFE3DState::onGainFocus(other);
+    if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
+        static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(0);
+        finishClosing();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__15cFE3DStateTitleP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00274EC0(cFE3DState* other)
+void cFE3DStateTitle::onLoseFocus(cFE3DState* other)
 {
-    tFE3DUnknown74** record = D_00337C58->Unknown734->Unknown74;
+    tFE3DUnknown74** record = cAppMan::TheAppMan->Unknown734->Unknown74;
     int n = 1;
     do {
         (*record)->Unknown38 = 0;
         n--;
         record++;
     } while (n >= 0);
-    Unknown34->unknownSlot4(0);
-    cFE3DState::func_00274EC0(other);
+    Unknown34->setVisible(0);
+    cFE3DState::onLoseFocus(other);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276420__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", onOpened__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00276420()
+void cFE3DStateTitle::onOpened()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(0);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276418__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00276418()
+void cFE3DStateTitle::onClosedForward()
 {
-    Unknown34->unknownSlot4(0);
+    Unknown34->setVisible(0);
     if (getUnknown3C(this)->Unknown140->ID == 0) {
-        D_00337C58->Unknown734->Unknown70.func_00262A68();
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00262A68();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__15cFE3DStateTitleP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__15cFE3DStateTitleP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateTitle::onSelect(cFE3DWidget* widget)
 {
     int value = 0;
     if (widget) {
         value = widget->ID == 1 ? 2 : 0;
     }
     Unknown24 = value;
-    cFE3DState::func_002759A0(widget);
+    cFE3DState::onSelect(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274F18__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", formatWidgets__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-void cFE3DStateTitle::func_00274F18()
+void cFE3DStateTitle::formatWidgets()
 {
-    Unknown54->unknownSlot39();
-    Unknown58->unknownSlot39();
-    Unknown3C->unknownSlot39();
-    Unknown48->unknownSlot39();
+    Unknown54->format();
+    Unknown58->format();
+    Unknown3C->format();
+    Unknown48->format();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateDVDContent::func_002764A0()
+cFE3DState* cFE3DStateDVDContent::createNextState()
 {
     cFE3DWidget* selected = static_cast<cFE3DMenu*>(Unknown30)->Unknown140;
     cFE3DStateVideo* state = new ("f3stvid", 0) cFE3DStateVideo;
     if (Unknown30 == Unknown3C) {
         switch (selected->ID) {
         case 0:
-            state->func_002ABB58("data/video/evolve.mpc");
+            state->setFileName("data/video/evolve.mpc");
             break;
         case 1:
-            state->func_002ABB58("data/video/tricks.mpc");
+            state->setFileName("data/video/tricks.mpc");
             break;
         case 2:
-            state->func_002ABB58("data/video/tracks.mpc");
+            state->setFileName("data/video/tracks.mpc");
             break;
         case 3:
-            state->func_002ABB58("data/video/charactr.mpc");
+            state->setFileName("data/video/charactr.mpc");
             break;
         case 6:
-            state->func_002ABB58("data/video/audio.mpc");
+            state->setFileName("data/video/audio.mpc");
             break;
         case 5:
-            state->func_002ABB58("data/video/music.mpc");
+            state->setFileName("data/video/music.mpc");
             break;
         case 4:
         case 7:
@@ -218,16 +215,16 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
         }
     } else if (Unknown30 == Unknown6C) {
         char name[256];
-        tAIUnknown331EA8* rider = &D_00331EA8[Unknown68->Unknown140->ID];
+        tAIUnknown331EA8* rider = &gRiderRecords[Unknown68->Unknown140->ID];
         sprintf(name, "data/video/cv_%s.mpc", rider->Prefix);
-        state->func_002ABB58(name);
+        state->setFileName(name);
     } else if (Unknown30 == Unknown74) {
         switch (selected->ID) {
         case 0:
-            state->func_002ABB58("data/video/sled2pr.mpc");
+            state->setFileName("data/video/sled2pr.mpc");
             break;
         case 1:
-            state->func_002ABB58("data/video/nbapromo.mpc");
+            state->setFileName("data/video/nbapromo.mpc");
             break;
         }
     }
@@ -277,101 +274,101 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2390);
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B23A0);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 // Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
 // two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
 // 99.5%, see doc/problematic_functions.md
-void cFE3DStateDVDContent::func_00276460()
+void cFE3DStateDVDContent::onCreateScreen()
 {
     Unknown18 = 0;
     {
         cFE3DIcon* icon = new ("f3dDVDBkgrnd", 0) cFE3DIcon(this, 0);
-        icon->func_002AD7E8(640.0f, 480.0f, 0.0f, 0.0f);
-        setPosition(icon, 0.0f, 0.0f);
-        icon->func_002B43F8(0x2F);
+        icon->setSize(640.0f, 480.0f, 0.0f, 0.0f);
+        icon->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
+        icon->setTexture(0x2F);
         icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         tVec4F colour(0.0f, 1.0f, 1.0f, 1.0f);
-        icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(colour));
+        icon->setTweenStart(5, reinterpret_cast<const t4Vector&>(colour));
         colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(colour), D_003AE51C, 1);
-        func_002763F0(icon);
+        icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), D_003AE51C, 1);
+        addWidgetToEnd(icon);
     }
     func_002719C0(0xE, 0);
     Unknown48->Unknown70 = 2;
     cFE3DWEntry* entry;
-    entry = static_cast<cFE3DWEntry*>(func_00271848(2));
+    entry = static_cast<cFE3DWEntry*>(getButton(2));
     entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
-    entry = static_cast<cFE3DWEntry*>(func_00271848(4));
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
+    entry = static_cast<cFE3DWEntry*>(getButton(4));
     entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
-    entry = static_cast<cFE3DWEntry*>(func_00271848(8));
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
+    entry = static_cast<cFE3DWEntry*>(getButton(8));
     entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
-    func_002718F0(0xA);
+    static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setShadow(0);
+    enableButtons(0xA);
     {
         t4Vector position(Unknown48->Unknown80.Vector.X, 425.0f, 0.0f, 0.0f);
-        placeThing(Unknown48, position);
+        Unknown48->setPosition(position);
     }
-    func_002763F0(Unknown48);
+    addWidgetToEnd(Unknown48);
     {
         cFE3DIcon* icon = new ("f3DVDssxlogo", 0) cFE3DIcon(this, 0);
         icon->Unknown70 = 3;
-        icon->func_002B43F8(0x30);
+        icon->setTexture(0x30);
         icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        icon->func_002AD7E8(145.0f, 85.0f, 0.0f, 0.0f);
-        setPosition(icon, 15.0f, 10.0f);
-        func_002763F0(icon);
+        icon->setSize(145.0f, 85.0f, 0.0f, 0.0f);
+        icon->setPosition(15.0f, 10.0f, 0.0f, 1.0f);
+        addWidgetToEnd(icon);
     }
-    Unknown58 = new ("f3DVDTitle", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
-    Unknown5C = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown5C);
-    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B15E8(0xCFC);
-    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B4A80(D_003AE524);
+    Unknown58 = new ("f3DVDTitle", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown60);
+    Unknown5C = new ("f3DVDTitleShadow", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown5C);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setUnicodeStringByID(0xCFC);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setTextScale(D_003AE524);
     Unknown58->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B4A90(0);
+    static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setShadow(0);
     Unknown58->Unknown11C = 5;
-    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B15E8(0xCFC);
-    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B4A80(D_003AE524);
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setUnicodeStringByID(0xCFC);
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setTextScale(D_003AE524);
     Unknown5C->unknownSlot9(tVec4F(0.2f, 1.0f, 1.0f, 1.0f));
     Unknown5C->Unknown11C = 5;
-    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B4A90(0);
+    static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setShadow(0);
     {
         t4Vector target(-640.0f, 0.0f, 0.0f, 0.0f);
-        Unknown58->func_002AC3B0(2, target, 35, 0);
-        Unknown5C->func_002AC3B0(2, target, 35, 0);
+        Unknown58->setTween(2, target, 35, 0);
+        Unknown5C->setTween(2, target, 35, 0);
         t4Vector size;
         Unknown58->unknownSlot37(&size);
-        setPosition(Unknown58, 1250.0f - size.Vector.X, 20.0f);
+        Unknown58->setPosition(1250.0f - size.Vector.X, 20.0f, 0.0f, 1.0f);
         Unknown5C->unknownSlot37(&size);
-        setPosition(Unknown5C, 1250.0f - size.Vector.X + 20.0f, 20.0f);
+        Unknown5C->setPosition(1250.0f - size.Vector.X + 20.0f, 20.0f, 0.0f, 1.0f);
     }
-    func_002763F0(Unknown58);
-    func_002763F0(Unknown5C);
+    addWidgetToEnd(Unknown58);
+    addWidgetToEnd(Unknown5C);
     {
         int pictures[] = { 0x31, 0x32, 0x33, 0x34 };
         for (int i = 0; i < 4; i++) {
             cFE3DIcon* icon = new ("f3DVDpulsICN", 0) cFE3DIcon(this, 0);
-            icon->func_002B43F8(pictures[i]);
+            icon->setTexture(pictures[i]);
             icon->func_002B43F0(0x60);
             icon->Unknown70 = 2;
-            float width = func_002759C8(pictures[i])->ScaleX;
-            float height = func_002759C8(pictures[i])->ScaleY;
+            float width = getOverlay(pictures[i])->ScaleX;
+            float height = getOverlay(pictures[i])->ScaleY;
             t4Vector small(width * 0.5f, height * 0.5f, 0.0f, 0.0f);
             t4Vector big(width, height, 0.0f, 0.0f);
             if (i & 1) {
-                icon->func_002AC348(3, small);
-                icon->func_002AC3B0(3, big, 120, 2);
+                icon->setTweenStart(3, small);
+                icon->setTween(3, big, 120, 2);
                 icon->unknownSlot38(small);
             } else {
-                icon->func_002AC348(3, big);
-                icon->func_002AC3B0(3, small, 120, 2);
+                icon->setTweenStart(3, big);
+                icon->setTween(3, small, 120, 2);
                 icon->unknownSlot38(big);
             }
-            icon->unknownSlot3(1);
-            setPosition(icon, i * width * 0.7f + 80.0f, 425.0f - i % 2 * 0.3f * height);
+            icon->setActive(1);
+            icon->setPosition(i * width * 0.7f + 80.0f, 425.0f - i % 2 * 0.3f * height, 0.0f, 1.0f);
             Unknown80[i] = icon;
-            func_002763F0(icon);
+            addWidgetToEnd(icon);
         }
     }
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
@@ -379,157 +376,157 @@ void cFE3DStateDVDContent::func_00276460()
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
     func_00274108(0);
-    float spacing = D_00348030;
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* list = static_cast<cFE3DWList*>(Unknown3C);
     {
         int ids[] = { 0xCFB, 0xCF7, 0xCF6, 0xCF9, 0xCF8, 0xCFA, 0xCF5, 0xCFC, 0xCFD };
         for (int i = 0; i < 9; i++) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
-                cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
             item->ID = i;
-            item->func_002B15E8(ids[i]);
-            item->func_002B4A80(0.9f);
-            item->func_002B4A90(0);
-            item->unknownSlot32(colour0);
-            item->unknownSlot33(colour1);
-            item->unknownSlot35(colour2);
-            item->unknownSlot34(colour3);
-            item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 40, 0);
-            item->unknownSlot3(0);
-            item->unknownSlot31(1);
-            list->unknownSlot40(item);
+            item->setUnicodeStringByID(ids[i]);
+            item->setTextScale(0.9f);
+            item->setShadow(0);
+            item->setFocusedColour(colour0);
+            item->setUnfocusedColour(colour1);
+            item->setDisabledFocusedColour(colour2);
+            item->setDisabledColour(colour3);
+            item->setTween(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 40, 0);
+            item->setActive(0);
+            item->setEnabled(1);
+            list->addEntry(item);
         }
         list->Unknown70 = 2;
-        list->Unknown190 = 1;
+        list->ListKind = 1;
         list->Unknown13C = 0;
         list->Unknown154 = 2;
-        setPosition(list, -640.0f, 132.0f);
+        list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
         setMenuKey(list, 2, -1);
         setMenuKey(list, 4, -1);
         setMenuKey(list, 5, -1);
         list->Unknown15C = spacing;
-        list->unknownSlot39();
-        func_002763F0(list);
+        list->format();
+        addWidgetToEnd(list);
     }
     Unknown7C = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
-    Unknown7C->func_002B43F8(0x76);
+    Unknown7C->setTexture(0x76);
     Unknown7C->Unknown70 = 2;
-    Unknown7C->func_002AD7E8(262.0f, 224.0f, 0.0f, 0.0f);
-    setPosition(Unknown7C, 355.0f, 124.0f);
+    Unknown7C->setSize(262.0f, 224.0f, 0.0f, 0.0f);
+    Unknown7C->setPosition(355.0f, 124.0f, 0.0f, 1.0f);
     {
         tVec4F from(0.0f, 1.0f, 1.0f, 1.0f);
         tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
-        Unknown7C->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
-        Unknown7C->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
+        Unknown7C->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown7C->setTween(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
     }
-    Unknown7C->unknownSlot3(0);
-    Unknown7C->unknownSlot4(0);
-    func_002763F0(Unknown7C);
+    Unknown7C->setActive(0);
+    Unknown7C->setVisible(0);
+    addWidgetToEnd(Unknown7C);
     Unknown78 = new ("f3DVDcharICN", 0) cFE3DIcon(this, 0);
-    Unknown78->func_002B43F8(0x76);
+    Unknown78->setTexture(0x76);
     Unknown78->Unknown70 = 2;
-    Unknown78->func_002AD7E8(297.0f, 283.0f, 0.0f, 0.0f);
-    setPosition(Unknown78, 349.0f, 133.0f);
+    Unknown78->setSize(297.0f, 283.0f, 0.0f, 0.0f);
+    Unknown78->setPosition(349.0f, 133.0f, 0.0f, 1.0f);
     {
         tVec4F from(0.0f, 1.0f, 1.0f, 1.0f);
         tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
-        Unknown78->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
-        Unknown78->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
+        Unknown78->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown78->setTween(5, reinterpret_cast<const t4Vector&>(to), 15, 0);
     }
-    Unknown78->unknownSlot3(0);
-    Unknown78->unknownSlot4(0);
-    func_002763F0(Unknown78);
+    Unknown78->setActive(0);
+    Unknown78->setVisible(0);
+    addWidgetToEnd(Unknown78);
     Unknown54 = new ("f3sldrGRPDVD", 0) cFE3DWGroup(this, 0);
     {
-        float width = func_002759C8(0x35)->ScaleX;
-        float height = func_002759C8(0x35)->ScaleY;
+        float width = getOverlay(0x35)->ScaleX;
+        float height = getOverlay(0x35)->ScaleY;
         tVec4F from(1.0f, 1.0f, 0.0f, 0.0f);
         tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < 5; i++) {
             cFE3DIcon* icon = new ("f3arrwSldrDVD", 0) cFE3DIcon(this, Unknown54);
-            icon->func_002B43F8(0x35);
-            setPosition(icon, i * width * 0.8f, 0.0f);
-            icon->func_002AD7E8(width, height, 0.0f, 0.0f);
-            icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
-            icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 60, 1);
-            icon->unknownSlot7();
+            icon->setTexture(0x35);
+            icon->setPosition(i * width * 0.8f, 0.0f, 0.0f, 1.0f);
+            icon->setSize(width, height, 0.0f, 0.0f);
+            icon->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
+            icon->setTween(5, reinterpret_cast<const t4Vector&>(to), 60, 1);
+            icon->resetActivity();
             icon->Unknown24 = 60 - static_cast<int>(i / 5.0f * 60.0f);
-            icon->unknownSlot3(1);
+            icon->setActive(1);
             icon->func_002B43F0(0x40);
-            Unknown54->func_002762E0(icon);
+            Unknown54->addToEnd(icon);
         }
     }
-    Unknown54->unknownSlot3(1);
+    Unknown54->setActive(1);
     Unknown54->Unknown70 = 3;
-    func_002763F0(Unknown54);
+    addWidgetToEnd(Unknown54);
     {
-        float width = func_002759C8(0x35)->ScaleX;
-        float height = func_002759C8(0x35)->ScaleY;
+        float width = getOverlay(0x35)->ScaleX;
+        float height = getOverlay(0x35)->ScaleY;
         tVec4F from(1.0f, 1.0f, 0.0f, 0.0f);
         tVec4F to(1.0f, 1.0f, 1.0f, 1.0f);
         Unknown98 = new ("f3JukearrwDVD", 0) cFE3DIcon(this, 0);
-        Unknown98->func_002B43F8(0x35);
-        Unknown98->func_002AD7E8(width, height, 0.0f, 0.0f);
-        Unknown98->func_002AC348(5, reinterpret_cast<const t4Vector&>(from));
-        Unknown98->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(to), 35, 2);
-        Unknown98->unknownSlot7();
-        Unknown98->unknownSlot3(1);
+        Unknown98->setTexture(0x35);
+        Unknown98->setSize(width, height, 0.0f, 0.0f);
+        Unknown98->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
+        Unknown98->setTween(5, reinterpret_cast<const t4Vector&>(to), 35, 2);
+        Unknown98->resetActivity();
+        Unknown98->setActive(1);
         Unknown98->func_002B43F0(0x48);
         Unknown98->Unknown70 = 4;
-        func_002763F0(Unknown98);
+        addWidgetToEnd(Unknown98);
     }
     {
-        float width = func_002759C8(0x37)->ScaleX;
-        float height = func_002759C8(0x37)->ScaleY;
+        float width = getOverlay(0x37)->ScaleX;
+        float height = getOverlay(0x37)->ScaleY;
         Unknown9C = new ("f3JukeplayDVD", 0) cFE3DIcon(this, 0);
-        Unknown9C->func_002B43F8(0x37);
-        Unknown9C->func_002AD7E8(width, height, 0.0f, 0.0f);
+        Unknown9C->setTexture(0x37);
+        Unknown9C->setSize(width, height, 0.0f, 0.0f);
         Unknown9C->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        Unknown9C->unknownSlot3(1);
+        Unknown9C->setActive(1);
         Unknown9C->func_002B43F0(0x49);
         Unknown9C->Unknown70 = 3;
-        func_002763F0(Unknown9C);
+        addWidgetToEnd(Unknown9C);
     }
     {
-        cFE3DWTextEntry* voice = new ("f3DVDvoicesENTRY", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
+        cFE3DWTextEntry* voice = new ("f3DVDvoicesENTRY", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown60);
         cFE3DWSingleLineText* text = new ("f3DVDvoiceTXT", 0)
-            cFE3DWSingleLineText(this, voice, D_00337C58->Unknown5C);
-        text->func_002B1638("TESTING");
-        text->func_002B4A80(0.8f);
-        text->func_002B4A90(0);
-        voice->unknownSlot30(1);
-        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B1638("TESTING");
-        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B4A90(0);
-        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->func_002B4A80(0.8f);
-        voice->unknownSlot33(tVec4F(1.0f, 1.0f, 0.5333f, 0.0f));
+            cFE3DWSingleLineText(this, voice, cAppMan::TheAppMan->Unknown5C);
+        text->setAsciiString("TESTING");
+        text->setTextScale(0.8f);
+        text->setShadow(0);
+        voice->setStatic(1);
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->setAsciiString("TESTING");
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->setShadow(0);
+        static_cast<cFE3DWSingleLineText*>(voice->Unknown110)->setTextScale(0.8f);
+        voice->setUnfocusedColour(tVec4F(1.0f, 1.0f, 0.5333f, 0.0f));
         voice->unknownSlot9(tVec4F(1.0f, 1.0f, 0.5333f, 0.0f));
-        voice->func_002B32A8(text);
+        voice->setWidget(text);
         voice->Unknown11C = 2;
         voice->Unknown130 = 2;
-        setPosition(voice, -620.0f, 440.0f);
-        voice->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 40, 0);
-        voice->unknownSlot3(0);
+        voice->setPosition(-620.0f, 440.0f, 0.0f, 1.0f);
+        voice->setTween(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 40, 0);
+        voice->setActive(0);
         voice->Unknown70 = 3;
         Unknown60 = voice;
-        func_002763F0(voice);
+        addWidgetToEnd(voice);
     }
     func_00297178();
     func_00297FA0();
     func_00298368();
-    Unknown64 = new ("f3DVDTalentName", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
-    setPosition(Unknown64, 90.0f, 94.0f);
-    Unknown64->func_002B4A80(0.9f);
+    Unknown64 = new ("f3DVDTalentName", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->Unknown5C);
+    Unknown64->setPosition(90.0f, 94.0f, 0.0f, 1.0f);
+    Unknown64->setTextScale(0.9f);
     Unknown64->Unknown70 = 2;
-    Unknown64->func_002B1638("TEST");
-    Unknown64->unknownSlot4(0);
-    func_002763F0(Unknown64);
+    Unknown64->setAsciiString("TEST");
+    Unknown64->setVisible(0);
+    addWidgetToEnd(Unknown64);
     UnknownA8 = 1;
     Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0));
-    Unknown94->unknownSlot3(1);
+    Unknown94->setActive(1);
     Unknown94->Unknown30 = 0;
-    Unknown3C->unknownSlot39();
-    func_00275468(0);
-    Unknown54->unknownSlot4(0);
+    Unknown3C->format();
+    setFocusedWidget(0);
+    Unknown54->setVisible(0);
     Unknown20 = 2;
 }
 #endif
@@ -576,10 +573,10 @@ void cFE3DStateDVDContent::func_00296870(int id)
     setMenuKey(Unknown6C, 2, -1);
     setMenuKey(Unknown6C, 4, -1);
     setMenuKey(Unknown6C, 5, -1);
-    setPosition(list, 0.0f, 0.0f);
+    list->setPosition(0.0f, 0.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
     setMenuKey(list, 5, -1);
-    Unknown64->func_002B1638(D_00348038[id]);
+    Unknown64->setAsciiString(D_00348038[id]);
     int first = 0;
     int last = 0;
     switch (id) {
@@ -628,14 +625,14 @@ void cFE3DStateDVDContent::func_00296870(int id)
     t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
     int previous = -1;
     for (int i = first; i <= last; i++) {
-        const unsigned short* text = func_002C5160(getTextTable(), i);
+        const unsigned short* text = LOCALE_getstr(getTextTable(), i);
         cFE3DWSingleLineText* line;
         float scale;
-        int unknown114;
+        bool unknown114;
         if (*text == D_00337E48[0]) {
             line = new ("f3DVDtxt", 0)
-                cFE3DWBufferedSingleLineText(this, list, D_00337C58->Unknown5C);
-            line->func_002B15D0(text + 1);
+                cFE3DWBufferedSingleLineText(this, list, cAppMan::TheAppMan->Unknown5C);
+            line->setUnicodeString(text + 1);
             if (previous == 0) {
                 position.Vector.Y += 25.0f;
             } else if (previous == 1) {
@@ -644,10 +641,10 @@ void cFE3DStateDVDContent::func_00296870(int id)
             previous = 1;
             colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
             scale = 0.6f;
-            unknown114 = 1;
+            unknown114 = true;
         } else {
-            line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
-            line->func_002B15E8(i);
+            line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
+            line->setUnicodeStringByID(i);
             if (previous == 1) {
                 position.Vector.Y += 20.0f;
             } else if (previous == 0) {
@@ -656,36 +653,36 @@ void cFE3DStateDVDContent::func_00296870(int id)
             previous = 0;
             colour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
             scale = 0.7f;
-            unknown114 = 0;
+            unknown114 = false;
         }
-        line->func_002B4A90(unknown114);
-        line->unknownSlot33(colour);
-        placeThing(line, position);
-        line->func_002B4A80(scale);
-        line->unknownSlot30(1);
-        list->unknownSlot40(line);
+        line->setShadow(unknown114);
+        line->setUnfocusedColour(colour);
+        line->setPosition(position);
+        line->setTextScale(scale);
+        line->setStatic(1);
+        list->addEntry(line);
     }
     cFE3DIcon* icon = new ("f3DVDicon", 0) cFE3DIcon(this, list);
     icon->Unknown110 = -5;
-    icon->unknownSlot32(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
-    icon->unknownSlot33(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
-    icon->func_002AD7E8(10.0f, 10.0f, 0.0f, 0.0f);
-    setPosition(icon, 100.0f, 400.0f);
+    icon->setFocusedColour(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
+    icon->setUnfocusedColour(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
+    icon->setSize(10.0f, 10.0f, 0.0f, 0.0f);
+    icon->setPosition(100.0f, 400.0f, 0.0f, 1.0f);
     icon->ID = id;
-    list->unknownSlot40(icon);
+    list->addEntry(icon);
     list->Unknown154 = 6;
-    list->Unknown190 = 1;
+    list->ListKind = 1;
     list->Unknown150 = 1;
     list->Unknown180 = 1;
     list->Unknown13C = 0;
-    list->unknownSlot39();
-    setPosition(list, -640.0f, 0.0f);
-    func_002763F0(list);
+    list->format();
+    list->setPosition(-640.0f, 0.0f, 0.0f, 1.0f);
+    addWidgetToEnd(list);
     cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown6C->List.getByIndex(0));
     t4Vector target(640.0f, 0.0f, 0.0f, 0.0f);
     while (widget && !widget->isSentinel()) {
-        widget->func_002AC3B0(2, target, 15, 0);
-        widget->unknownSlot3(0);
+        widget->setTween(2, target, 15, 0);
+        widget->setActive(0);
         widget = static_cast<cFE3DWidget*>(widget->Next);
     }
 }
@@ -813,60 +810,60 @@ void cFE3DStateDVDContent::func_00297178()
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030;
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* columns = new ("f3DVDjukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     cFE3DWList* left = new ("f3DVDLeftJukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     cFE3DWList* right = new ("f3DVDRightJukeLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     left->Unknown15C = spacing;
     right->Unknown15C = spacing;
-    columns->unknownSlot40(left);
-    columns->unknownSlot40(right);
+    columns->addEntry(left);
+    columns->addEntry(right);
     for (int i = 0; i < 21; i++) {
         cFE3DWSingleLineText* item;
         if (i < 11) {
             item = new ("f3dtxtTRACK", 0)
-                cFE3DWSingleLineText(this, left, D_00337C58->Unknown60);
-            item->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
-            item->unknownSlot3(0);
-            item->unknownSlot31(1);
-            left->unknownSlot40(item);
+                cFE3DWSingleLineText(this, left, cAppMan::TheAppMan->Unknown60);
+            item->setTween(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->setActive(0);
+            item->setEnabled(1);
+            left->addEntry(item);
         } else {
             item = new ("f3dtxtTRACK", 0)
-                cFE3DWSingleLineText(this, right, D_00337C58->Unknown60);
-            item->func_002AC3B0(2, t4Vector(-640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
-            item->unknownSlot3(0);
-            item->unknownSlot31(1);
-            right->unknownSlot40(item);
+                cFE3DWSingleLineText(this, right, cAppMan::TheAppMan->Unknown60);
+            item->setTween(2, t4Vector(-640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->setActive(0);
+            item->setEnabled(1);
+            right->addEntry(item);
         }
         item->ID = i;
-        item->func_002B1638(D_003480C8[i].Unknown0);
-        item->unknownSlot32(colour0);
-        item->unknownSlot33(colour1);
-        item->unknownSlot34(colour3);
-        item->unknownSlot35(colour2);
+        item->setAsciiString(D_003480C8[i].Unknown0);
+        item->setFocusedColour(colour0);
+        item->setUnfocusedColour(colour1);
+        item->setDisabledColour(colour3);
+        item->setDisabledFocusedColour(colour2);
         item->unknownSlot9(colour1);
-        item->func_002B4A80(D_003481C4);
-        item->func_002B4A90(0);
+        item->setTextScale(D_003481C4);
+        item->setShadow(0);
     }
-    setPosition(left, -600.0f, 0.0f);
-    setPosition(right, 1020.0f, 0.0f);
+    left->setPosition(-600.0f, 0.0f, 0.0f, 1.0f);
+    right->setPosition(1020.0f, 0.0f, 0.0f, 1.0f);
     left->Unknown154 = 6;
-    left->Unknown190 = 1;
+    left->ListKind = 1;
     left->Unknown150 = 1;
     left->Unknown13C = 0;
     left->Unknown158 = 1;
     right->Unknown154 = 6;
-    right->Unknown190 = 1;
+    right->ListKind = 1;
     right->Unknown150 = 1;
     right->Unknown13C = 0;
     right->Unknown158 = 1;
     columns->Unknown154 = 6;
-    columns->Unknown190 = 1;
+    columns->ListKind = 1;
     columns->Unknown13C = 0;
     columns->Unknown150 = 0;
     columns->Unknown158 = 1;
     columns->Unknown70 = 2;
-    setPosition(columns, 0.0f, 160.0f);
+    columns->setPosition(0.0f, 160.0f, 0.0f, 1.0f);
     columns->Unknown180 = 1;
     setMenuKey(left, 4, -1);
     setMenuKey(left, 5, -1);
@@ -874,51 +871,51 @@ void cFE3DStateDVDContent::func_00297178()
     setMenuKey(right, 5, -1);
     setMenuKey(columns, 4, -1);
     setMenuKey(columns, 5, -1);
-    columns->unknownSlot39();
+    columns->format();
     Unknown70 = columns;
-    func_002763F0(columns);
+    addWidgetToEnd(columns);
     float y;
     float x;
     float scale;
     x = 250.0f;
     y = 115.0f;
     scale = 0.9f;
-    UnknownA0 = new ("f3DVDcurPlayTitle", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
-    UnknownA4 = new ("f3DVDcurPlayArtist", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
-    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B15E8(0xDD1);
-    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B15E8(0xDD2);
+    UnknownA0 = new ("f3DVDcurPlayTitle", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown60);
+    UnknownA4 = new ("f3DVDcurPlayArtist", 0) cFE3DWTextEntry(this, 0, cAppMan::TheAppMan->Unknown60);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->setUnicodeStringByID(0xDD1);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->setUnicodeStringByID(0xDD2);
     UnknownA0->Unknown11C = 9;
     UnknownA4->Unknown11C = 9;
     UnknownA0->Unknown130 = 10;
     UnknownA4->Unknown130 = 10;
     UnknownA0->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     UnknownA4->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B4A90(0);
-    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B4A80(scale);
-    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A90(0);
-    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A80(scale);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->setShadow(0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->setTextScale(scale);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->setShadow(0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->setTextScale(scale);
     cFE3DWSingleLineText* text = new ("f3DVDPlayTitle", 0)
-        cFE3DWSingleLineText(this, UnknownA0, D_00337C58->Unknown60);
-    text->func_002B4A90(0);
+        cFE3DWSingleLineText(this, UnknownA0, cAppMan::TheAppMan->Unknown60);
+    text->setShadow(0);
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-    text->func_002B1638("");
-    text->func_002B4A80(scale);
-    UnknownA0->func_002B32A8(text);
+    text->setAsciiString("");
+    text->setTextScale(scale);
+    UnknownA0->setWidget(text);
     text = new ("f3DVDPlayArtist", 0)
-        cFE3DWSingleLineText(this, UnknownA4, D_00337C58->Unknown60);
-    text->func_002B4A90(0);
+        cFE3DWSingleLineText(this, UnknownA4, cAppMan::TheAppMan->Unknown60);
+    text->setShadow(0);
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-    text->func_002B1638("");
-    text->func_002B4A80(scale);
-    UnknownA4->func_002B32A8(text);
-    setPosition(UnknownA0, x, y);
-    setPosition(UnknownA4, x, y + 30.0f);
-    UnknownA0->unknownSlot39();
-    UnknownA4->unknownSlot39();
-    UnknownA0->unknownSlot4(0);
-    UnknownA4->unknownSlot4(0);
-    func_002763F0(UnknownA0);
-    func_002763F0(UnknownA4);
+    text->setAsciiString("");
+    text->setTextScale(scale);
+    UnknownA4->setWidget(text);
+    UnknownA0->setPosition(x, y, 0.0f, 1.0f);
+    UnknownA4->setPosition(x, y + 30.0f, 0.0f, 1.0f);
+    UnknownA0->format();
+    UnknownA4->format();
+    UnknownA0->setVisible(0);
+    UnknownA4->setVisible(0);
+    addWidgetToEnd(UnknownA0);
+    addWidgetToEnd(UnknownA4);
 }
 #endif
 
@@ -930,39 +927,39 @@ void cFE3DStateDVDContent::func_00297FA0()
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030; // read before the list is made, as retail does
+    float spacing = kFrontEndListSpacing; // read before the list is made, as retail does
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     list->Unknown15C = spacing;
     int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
     for (int i = 0; i < 12; i++) {
         if (D_00348098[ids[i]]) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
-                cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
             item->ID = ids[i];
-            item->func_002B1638(D_00348098[ids[i]]);
-            item->func_002B4A90(0);
-            item->func_002B4A80(D_003481C8);
-            item->unknownSlot32(colour0);
-            item->unknownSlot33(colour1);
-            item->unknownSlot35(colour2);
-            item->unknownSlot34(colour3);
-            item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
-            item->unknownSlot3(0);
-            item->unknownSlot31(1);
-            list->unknownSlot40(item);
+            item->setAsciiString(D_00348098[ids[i]]);
+            item->setShadow(0);
+            item->setTextScale(D_003481C8);
+            item->setFocusedColour(colour0);
+            item->setUnfocusedColour(colour1);
+            item->setDisabledFocusedColour(colour2);
+            item->setDisabledColour(colour3);
+            item->setTween(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->setActive(0);
+            item->setEnabled(1);
+            list->addEntry(item);
         }
     }
     list->Unknown150 = 1;
-    list->Unknown190 = 1;
+    list->ListKind = 1;
     list->Unknown70 = 2;
     list->Unknown154 = 2;
     list->Unknown13C = 0;
-    setPosition(list, -640.0f, 132.0f);
+    list->setPosition(-640.0f, 132.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
     setMenuKey(list, 5, -1);
-    list->unknownSlot39();
+    list->format();
     Unknown68 = list;
-    func_002763F0(list);
+    addWidgetToEnd(list);
 }
 #endif
 
@@ -984,43 +981,43 @@ void cFE3DStateDVDContent::func_00298368()
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030; // read before the list is made, as retail does
+    float spacing = kFrontEndListSpacing; // read before the list is made, as retail does
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 2, 0, 0, 1);
     list->Unknown15C = spacing;
     int texts[] = { 0xDDB, 0xDDC };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)
-            cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
+            cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
         item->ID = i;
-        item->func_002B15E8(texts[i]);
-        item->func_002B4A90(0);
-        item->func_002B4A80(D_003481CC);
-        item->unknownSlot32(colour0);
-        item->unknownSlot33(colour1);
-        item->unknownSlot35(colour2);
-        item->unknownSlot34(colour3);
-        item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
-        item->unknownSlot3(0);
-        item->unknownSlot31(1);
-        list->unknownSlot40(item);
+        item->setUnicodeStringByID(texts[i]);
+        item->setShadow(0);
+        item->setTextScale(D_003481CC);
+        item->setFocusedColour(colour0);
+        item->setUnfocusedColour(colour1);
+        item->setDisabledFocusedColour(colour2);
+        item->setDisabledColour(colour3);
+        item->setTween(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+        item->setActive(0);
+        item->setEnabled(1);
+        list->addEntry(item);
     }
     list->Unknown150 = 1;
-    list->Unknown190 = 1;
+    list->ListKind = 1;
     list->Unknown70 = 2;
     list->Unknown154 = 2;
     list->Unknown13C = 0;
-    setPosition(list, -640.0f, 200.0f);
+    list->setPosition(-640.0f, 200.0f, 0.0f, 1.0f);
     setMenuKey(list, 4, -1);
     setMenuKey(list, 5, -1);
-    list->unknownSlot39();
+    list->format();
     Unknown74 = list;
-    func_002763F0(list);
+    addWidgetToEnd(list);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", onUpdate__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_00275148()
+void cFE3DStateDVDContent::onUpdate()
 {
     if (UnknownA8) {
         float progress = static_cast<float>(Unknown94->Unknown24) / static_cast<float>(Unknown94->Unknown28);
@@ -1028,181 +1025,181 @@ void cFE3DStateDVDContent::func_00275148()
             if (Unknown94->Next->isSentinel()) {
                 switch (UnknownA8) {
                 case 1:
-                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
-                        func_00275468(Unknown3C);
+                        setFocusedWidget(Unknown3C);
                     }
                     func_002994C8(0xCF3);
-                    Unknown80[0]->unknownSlot4(1);
-                    Unknown80[1]->unknownSlot4(1);
-                    Unknown80[2]->unknownSlot4(1);
-                    Unknown80[3]->unknownSlot4(1);
+                    Unknown80[0]->setVisible(1);
+                    Unknown80[1]->setVisible(1);
+                    Unknown80[2]->setVisible(1);
+                    Unknown80[3]->setVisible(1);
                     break;
                 case 2:
                     if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 4) {
                         UnknownA8 = 3;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
-                        func_001F9CA0(D_00337C58->Unknown728, 3, 1);
-                        func_00262548(&D_00337C58->Unknown734->Unknown70);
+                        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 3, 1);
+                        func_00262548(&cAppMan::TheAppMan->Unknown734->Unknown70);
                     } else if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 7) {
                         UnknownA8 = 8;
                         Unknown94 = static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
-                        func_00262588(&D_00337C58->Unknown734->Unknown70);
+                        func_00262588(&cAppMan::TheAppMan->Unknown734->Unknown70);
                         static_cast<cFE3DWidget*>(
-                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->unknownSlot3(1);
+                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
                         static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->Unknown30 = 0;
                     } else if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 8) {
                         UnknownA8 = 10;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
-                        func_002625C8(&D_00337C58->Unknown734->Unknown70);
+                        func_002625C8(&cAppMan::TheAppMan->Unknown734->Unknown70);
                     }
-                    Unknown80[0]->unknownSlot4(0);
-                    Unknown80[1]->unknownSlot4(0);
-                    Unknown80[2]->unknownSlot4(0);
-                    Unknown80[3]->unknownSlot4(0);
-                    Unknown94->unknownSlot3(1);
+                    Unknown80[0]->setVisible(0);
+                    Unknown80[1]->setVisible(0);
+                    Unknown80[2]->setVisible(0);
+                    Unknown80[3]->setVisible(0);
+                    Unknown94->setActive(1);
                     Unknown94->Unknown30 = 0;
                     break;
                 case 3:
-                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
                         Unknown94 = 0;
-                        func_00275468(Unknown68);
+                        setFocusedWidget(Unknown68);
                         func_002994C8(0xCF8);
-                        Unknown60->unknownSlot3(1);
+                        Unknown60->setActive(1);
                         Unknown60->Unknown30 = 0;
                     }
                     break;
                 case 8:
-                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                    if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
                         UnknownA8 = 0;
                         Unknown94 = 0;
-                        func_00275468(Unknown70);
-                        UnknownA0->unknownSlot4(1);
-                        UnknownA4->unknownSlot4(1);
-                        D_00337C58->Unknown734->UnknownA4->func_002713E8();
+                        setFocusedWidget(Unknown70);
+                        UnknownA0->setVisible(1);
+                        UnknownA4->setVisible(1);
+                        cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713E8();
                         func_00299338(static_cast<cFE3DMenu*>(Unknown70->Unknown140)->Unknown140);
                     }
                     func_002994C8(0xCFC);
-                    Unknown60->unknownSlot3(1);
+                    Unknown60->setActive(1);
                     Unknown60->Unknown30 = 0;
                     break;
                 case 5:
                 case 9:
                 case 11:
                     Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0));
-                    Unknown94->unknownSlot3(1);
+                    Unknown94->setActive(1);
                     Unknown94->Unknown30 = 0;
                     func_00299688();
                     if (UnknownA8 != 11) {
-                        Unknown60->unknownSlot3(1);
+                        Unknown60->setActive(1);
                         Unknown60->Unknown30 = 1;
                     }
                     UnknownA8 = 1;
-                    UnknownA0->unknownSlot4(0);
-                    UnknownA4->unknownSlot4(0);
+                    UnknownA0->setVisible(0);
+                    UnknownA4->setVisible(0);
                     break;
                 case 4:
                     UnknownA8 = 6;
                     Unknown94 = static_cast<cFE3DWidget*>(Unknown6C->List.getByIndex(0));
-                    Unknown94->unknownSlot3(1);
+                    Unknown94->setActive(1);
                     Unknown94->Unknown30 = 0;
-                    Unknown64->unknownSlot4(1);
+                    Unknown64->setVisible(1);
                     func_00299688();
-                    Unknown60->unknownSlot3(1);
+                    Unknown60->setActive(1);
                     Unknown60->Unknown30 = 1;
                     break;
                 case 6:
                     UnknownA8 = 0;
                     Unknown94 = 0;
-                    func_00275468(Unknown6C);
+                    setFocusedWidget(Unknown6C);
                     func_002995A8(D_00348098[Unknown68->Unknown140->ID]);
-                    Unknown60->unknownSlot3(1);
+                    Unknown60->setActive(1);
                     Unknown60->Unknown30 = 0;
                     break;
                 case 7:
                     UnknownA8 = 3;
                     Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
-                    Unknown94->unknownSlot3(1);
+                    Unknown94->setActive(1);
                     Unknown94->Unknown30 = 0;
                     func_00299688();
-                    Unknown60->unknownSlot3(1);
+                    Unknown60->setActive(1);
                     Unknown60->Unknown30 = 1;
                     break;
                 case 10:
                     UnknownA8 = 0;
                     Unknown94 = 0;
-                    func_00275468(Unknown74);
+                    setFocusedWidget(Unknown74);
                     func_002994C8(0xCFD);
                     break;
                 }
             } else {
                 cFE3DWidget* last = Unknown94;
                 Unknown94 = static_cast<cFE3DWidget*>(last->Next);
-                Unknown94->unknownSlot3(1);
-                Unknown94->func_002ACCE0(last->func_002ACCE8());
+                Unknown94->setActive(1);
+                Unknown94->setTweenReversed(last->isTweenReversed());
                 if (UnknownA8 == 8 || UnknownA8 == 9) {
                     cFE3DMenu* column = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1));
-                    cFE3DWidget* entry = static_cast<cFE3DWidget*>(column->func_0026F970(Unknown94->func_002ABEC0()));
+                    cFE3DWidget* entry = static_cast<cFE3DWidget*>(column->getByIndex(Unknown94->getIndex()));
                     if (entry) {
-                        entry->unknownSlot3(1);
+                        entry->setActive(1);
                         entry->Unknown30 = last->Unknown30;
                     }
                 }
             }
         }
     } else if (Unknown30 == Unknown70) {
-        if (D_00337C58->Unknown734->UnknownA4->func_002713D0()) {
+        if (cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713D0()) {
             int id = (UnknownB4 + 1) % 21;
             cFE3DMenu* left = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0));
             cFE3DMenu* right = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1));
             cFE3DWidget* entry = static_cast<cFE3DWidget*>(left->List.getByID(id));
             if (entry) {
-                left->unknownSlot43(entry->func_002ABEC0());
-                Unknown70->unknownSlot43(0);
+                left->setSelectedByIndex(entry->getIndex());
+                Unknown70->setSelectedByIndex(0);
             } else {
                 entry = static_cast<cFE3DWidget*>(right->List.getByID(id));
-                right->unknownSlot43(entry->func_002ABEC0());
-                Unknown70->unknownSlot43(1);
+                right->setSelectedByIndex(entry->getIndex());
+                Unknown70->setSelectedByIndex(1);
             }
             func_00299338(entry);
         }
     } else if (Unknown30 == Unknown68) {
         if (!Unknown78->Unknown14) {
-            if (func_001F9D28(D_00337C58->Unknown728)) {
-                Unknown78->unknownSlot4(1);
+            if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+                Unknown78->setVisible(1);
                 Unknown78->Unknown110 = UnknownAC;
-                Unknown78->unknownSlot3(1);
+                Unknown78->setActive(1);
                 Unknown78->Unknown30 = 0;
-                Unknown78->unknownSlot7();
+                Unknown78->resetActivity();
             }
         } else if (Unknown78->Unknown30 == 1 && Unknown78->Unknown24 == Unknown78->Unknown28) {
             Unknown78->Unknown110 = UnknownAC;
-            Unknown78->unknownSlot3(1);
+            Unknown78->setActive(1);
             Unknown78->Unknown30 = 0;
-            Unknown78->unknownSlot7();
+            Unknown78->resetActivity();
         }
     } else if (Unknown30 == Unknown3C) {
         if (!Unknown7C->Unknown14) {
-            if (func_001F9D28(D_00337C58->Unknown728)) {
-                Unknown7C->unknownSlot4(1);
+            if (func_001F9D28(cAppMan::TheAppMan->Unknown728)) {
+                Unknown7C->setVisible(1);
                 Unknown7C->Unknown110 = UnknownB0;
-                Unknown7C->unknownSlot3(1);
+                Unknown7C->setActive(1);
                 Unknown7C->Unknown30 = 0;
-                Unknown7C->unknownSlot7();
+                Unknown7C->resetActivity();
             }
         } else if (Unknown7C->Unknown30 == 1 && Unknown7C->Unknown24 == Unknown7C->Unknown28) {
             Unknown7C->Unknown110 = UnknownB0;
-            Unknown7C->unknownSlot3(1);
+            Unknown7C->setActive(1);
             Unknown7C->Unknown30 = 0;
-            Unknown7C->unknownSlot7();
+            Unknown7C->resetActivity();
         }
     }
-    Unknown54->unknownSlot4(0);
-    Unknown98->unknownSlot4(0);
-    Unknown9C->unknownSlot4(0);
+    Unknown54->setVisible(0);
+    Unknown98->setVisible(0);
+    Unknown9C->setVisible(0);
     if (Unknown30 && Unknown30 != Unknown6C && Unknown30 != Unknown70) {
         cFE3DWidget* entry = static_cast<cFE3DMenu*>(Unknown30)->Unknown140;
         if (entry) {
@@ -1211,8 +1208,8 @@ void cFE3DStateDVDContent::func_00275148()
             entry->unknownSlot37(&size);
             position.Vector.Y += size.Vector.Y * 0.5f;
             position.Vector.X -= 80.0f;
-            placeThing(Unknown54, position);
-            Unknown54->unknownSlot4(1);
+            Unknown54->setPosition(position);
+            Unknown54->setVisible(1);
         }
     } else if (Unknown30 == Unknown70) {
         cFE3DWidget* entry = static_cast<cFE3DMenu*>(Unknown70->Unknown140)->Unknown140;
@@ -1222,33 +1219,33 @@ void cFE3DStateDVDContent::func_00275148()
             entry->unknownSlot37(&size);
             position.Vector.Y += size.Vector.Y * 0.5f;
             position.Vector.X -= 5.0f;
-            placeThing(Unknown98, position);
-            Unknown98->unknownSlot4(1);
+            Unknown98->setPosition(position);
+            Unknown98->setVisible(1);
         }
-        Unknown9C->unknownSlot4(1);
+        Unknown9C->setVisible(1);
     }
-    cFE3DState::func_00275148();
+    cFE3DState::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateDVDContentP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateDVDContentP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_00274DF0(cFE3DState* other)
+void cFE3DStateDVDContent::onGainFocus(cFE3DState* other)
 {
-    if (other->func_00276430() != 0xC) {
-        func_00262508(&D_00337C58->Unknown734->Unknown70);
-        func_001F9CA0(D_00337C58->Unknown728, 2, 1);
+    if (other->getStateType() != 0xC) {
+        func_00262508(&cAppMan::TheAppMan->Unknown734->Unknown70);
+        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 2, 1);
     }
-    cFE3DState::func_00274DF0(other);
+    cFE3DState::onGainFocus(other);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__20cFE3DStateDVDContentP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__20cFE3DStateDVDContentP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_00274EC0(cFE3DState* other)
+void cFE3DStateDVDContent::onLoseFocus(cFE3DState* other)
 {
-    func_001F9D28(D_00337C58->Unknown728);
-    cFE3DState::func_00274EC0(other);
+    func_001F9D28(cAppMan::TheAppMan->Unknown728);
+    cFE3DState::onLoseFocus(other);
 }
 #endif
 
@@ -1256,18 +1253,18 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00299338__20cFE3DStateDVDContentP11cFE3D
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::func_00299338(cFE3DWidget* widget)
 {
-    D_00337C58->Unknown734->UnknownA4->func_002713E0(widget->ID);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713E0(widget->ID);
     UnknownB4 = widget->ID;
     t4Vector position(widget->Unknown80);
     t4Vector size;
     widget->unknownSlot37(&size);
     position.Vector.Y += size.Vector.Y * 0.5f;
     position.Vector.X -= 5.0f;
-    placeThing(Unknown9C, position);
-    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown114)->func_002B1638(D_003480C8[widget->ID].Unknown0);
-    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown114)->func_002B1638(D_003480C8[widget->ID].Unknown4);
-    UnknownA0->unknownSlot39();
-    UnknownA4->unknownSlot39();
+    Unknown9C->setPosition(position);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown114)->setAsciiString(D_003480C8[widget->ID].Unknown0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown114)->setAsciiString(D_003480C8[widget->ID].Unknown4);
+    UnknownA0->format();
+    UnknownA4->format();
 }
 #endif
 
@@ -1276,14 +1273,14 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002994C8__20cFE3DStateDVDContenti);
 void cFE3DStateDVDContent::func_002994C8(int id)
 {
     if (!Unknown58->Unknown10) {
-        static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B15E8(id);
-        Unknown58->unknownSlot3(1);
+        static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setUnicodeStringByID(id);
+        Unknown58->setActive(1);
         Unknown58->Unknown30 = 0;
-        Unknown58->unknownSlot39();
-        static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B15E8(id);
-        Unknown5C->unknownSlot3(1);
+        Unknown58->format();
+        static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setUnicodeStringByID(id);
+        Unknown5C->setActive(1);
         Unknown5C->Unknown30 = 0;
-        Unknown5C->unknownSlot39();
+        Unknown5C->format();
     }
 }
 #endif
@@ -1293,14 +1290,14 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002995A8__20cFE3DStateDVDContentPCc);
 void cFE3DStateDVDContent::func_002995A8(const char* text)
 {
     if (!Unknown58->Unknown10) {
-        static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->func_002B1638(text);
-        Unknown58->unknownSlot3(1);
+        static_cast<cFE3DWSingleLineText*>(Unknown58->Unknown110)->setAsciiString(text);
+        Unknown58->setActive(1);
         Unknown58->Unknown30 = 0;
-        Unknown58->unknownSlot39();
-        static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->func_002B1638(text);
-        Unknown5C->unknownSlot3(1);
+        Unknown58->format();
+        static_cast<cFE3DWSingleLineText*>(Unknown5C->Unknown110)->setAsciiString(text);
+        Unknown5C->setActive(1);
         Unknown5C->Unknown30 = 0;
-        Unknown5C->unknownSlot39();
+        Unknown5C->format();
     }
 }
 #endif
@@ -1309,142 +1306,142 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00299688__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::func_00299688()
 {
-    Unknown58->unknownSlot3(1);
+    Unknown58->setActive(1);
     Unknown58->Unknown30 = 1;
-    Unknown5C->unknownSlot3(1);
+    Unknown5C->setActive(1);
     Unknown5C->Unknown30 = 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DState::func_002758C0(previous, next);
+    cFE3DState::onSelectionChange(previous, next);
     if (Unknown30 == Unknown68) {
         UnknownAC = -5;
         switch (next->ID) {
         case 0:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x47);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x47);
             UnknownAC = 0x71;
             break;
         case 2:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x46);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x46);
             UnknownAC = 0x72;
             break;
         case 3:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x43);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x43);
             UnknownAC = 0x73;
             break;
         case 4:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x44);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x44);
             UnknownAC = 0x74;
             break;
         case 5:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x4b);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x4b);
             UnknownAC = 0x75;
             break;
         case 7:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x4a);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x4a);
             UnknownAC = 0x76;
             break;
         case 8:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x4c);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x4c);
             UnknownAC = 0x77;
             break;
         case 9:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x4d);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x4d);
             UnknownAC = 0x78;
             break;
         case 10:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x4e);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x4e);
             UnknownAC = 0x79;
             break;
         case 11:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x49);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x49);
             UnknownAC = 0x7a;
             break;
         }
         skipTween(Unknown78);
-        Unknown78->unknownSlot3(1);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B15E8(0xDD0);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(D_00348068[next->ID]);
-        Unknown60->unknownSlot39();
+        Unknown78->setActive(1);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setUnicodeStringByID(0xDD0);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(D_00348068[next->ID]);
+        Unknown60->format();
     } else {
-        Unknown78->unknownSlot4(0);
+        Unknown78->setVisible(0);
     }
     if (Unknown30 == Unknown6C) {
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B1638(D_00348068[next->ID]);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setAsciiString(D_00348068[next->ID]);
         // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638((D_00331EA8 + next->ID)->Unknown04);
-        Unknown60->unknownSlot39();
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString((gRiderRecords + next->ID)->Unknown04);
+        Unknown60->format();
     }
     if (Unknown30 == Unknown3C) {
         switch (next->ID) {
         case 3:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3d);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3d);
             UnknownB0 = 0x6b;
             break;
         case 7:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x41);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x41);
             UnknownB0 = 0x6f;
             break;
         case 0:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3a);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3a);
             UnknownB0 = 0x68;
             break;
         case 6:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x40);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x40);
             UnknownB0 = 0x6e;
             break;
         case 5:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3f);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3f);
             UnknownB0 = 0x6d;
             break;
         case 1:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3c);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3c);
             UnknownB0 = 0x6a;
             break;
         case 4:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3e);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3e);
             UnknownB0 = 0x6c;
             break;
         case 2:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3b);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x3b);
             UnknownB0 = 0x69;
             break;
         case 8:
-            D_00337C58->Unknown734->UnknownA4->func_002714B8(0x42);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x42);
             UnknownB0 = 0x70;
             break;
         }
-        Unknown7C->unknownSlot3(1);
+        Unknown7C->setActive(1);
         skipTween(Unknown7C);
     } else {
-        Unknown7C->unknownSlot4(0);
+        Unknown7C->setVisible(0);
     }
     if (Unknown30 == Unknown70) {
         cFE3DWidget* entry = next;
-        if (next->unknownSlot17()) {
+        if (next->isList()) {
             if (previous) {
-                int index = static_cast<cFE3DMenu*>(previous)->Unknown140->func_002ABEC0();
+                int index = static_cast<cFE3DMenu*>(previous)->Unknown140->getIndex();
                 while (index >= 0 && !static_cast<cFE3DMenu*>(next)->List.getByIndex(index)) {
                     index--;
                 }
-                static_cast<cFE3DMenu*>(next)->unknownSlot43(index);
+                static_cast<cFE3DMenu*>(next)->setSelectedByIndex(index);
             }
             entry = static_cast<cFE3DMenu*>(next)->Unknown140;
         }
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B15E8(0xDD4);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(D_003480C8[entry->ID].Unknown4);
-        Unknown60->unknownSlot39();
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setUnicodeStringByID(0xDD4);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString(D_003480C8[entry->ID].Unknown4);
+        Unknown60->format();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateDVDContentP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateDVDContentP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
 {
     if (UnknownA8 != 0) {
         return;
@@ -1457,12 +1454,12 @@ void cFE3DStateDVDContent::func_002759A0(cFE3DWidget* widget)
             UnknownA8 = 2;
             Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
             Unknown94->Unknown30 = 1;
-            Unknown94->unknownSlot3(1);
-            func_00275468(0);
+            Unknown94->setActive(1);
+            setFocusedWidget(0);
             func_00299688();
             Unknown7C->Unknown30 = 1;
-            Unknown7C->unknownSlot3(1);
-            D_00337C58->Unknown734->UnknownA4->func_00271478(1);
+            Unknown7C->setActive(1);
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(1);
             break;
         case 0:
         case 1:
@@ -1470,7 +1467,7 @@ void cFE3DStateDVDContent::func_002759A0(cFE3DWidget* widget)
         case 3:
         case 5:
         case 6:
-            cFE3DState::func_002759A0(widget);
+            cFE3DState::onSelect(widget);
             break;
         }
     } else if (Unknown30 == Unknown68) {
@@ -1478,72 +1475,82 @@ void cFE3DStateDVDContent::func_002759A0(cFE3DWidget* widget)
         UnknownA8 = 4;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
         Unknown94->Unknown30 = 1;
-        Unknown94->unknownSlot3(1);
-        func_00275468(0);
+        Unknown94->setActive(1);
+        setFocusedWidget(0);
         func_00296870(id);
-        func_002718F0(0xC);
+        enableButtons(0xC);
         Unknown78->Unknown30 = 1;
-        Unknown78->unknownSlot3(1);
+        Unknown78->setActive(1);
     } else if (Unknown30 == Unknown70) {
         func_00299338(widget);
     } else if (Unknown30 == Unknown6C) {
-        cFE3DState::func_002759A0(widget);
+        cFE3DState::onSelect(widget);
     } else if (Unknown30 == Unknown74) {
-        cFE3DState::func_002759A0(widget);
+        cFE3DState::onSelect(widget);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00275888__20cFE3DStateDVDContentP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onBack__20cFE3DStateDVDContentP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateDVDContent::func_00275888(cFE3DWidget* widget)
+void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
 {
     if (Unknown30 == Unknown3C) {
-        cFE3DState::func_00275888(widget);
+        cFE3DState::onBack(widget);
         return;
     }
     if (Unknown30 == Unknown68) {
         UnknownA8 = 5;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
         Unknown94->Unknown30 = 1;
-        Unknown94->unknownSlot3(1);
+        Unknown94->setActive(1);
         Unknown78->Unknown30 = 1;
-        Unknown78->unknownSlot3(1);
-        func_001F9CA0(D_00337C58->Unknown728, 2, 1);
+        Unknown78->setActive(1);
+        func_001F9CA0(cAppMan::TheAppMan->Unknown728, 2, 1);
     } else if (Unknown30 == Unknown6C) {
         UnknownA8 = 7;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
         Unknown94->Unknown30 = 1;
-        Unknown94->unknownSlot3(1);
-        Unknown64->unknownSlot4(0);
-        func_002718F0(10);
+        Unknown94->setActive(1);
+        Unknown64->setVisible(0);
+        enableButtons(10);
     } else if (Unknown30 == Unknown70) {
-        D_00337C58->Unknown734->UnknownA4->func_002713C8();
+        cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713C8();
         UnknownA8 = 9;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
         Unknown94->Unknown30 = 1;
-        Unknown94->unknownSlot3(1);
+        Unknown94->setActive(1);
         static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->Unknown30 = 1;
-        static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->unknownSlot3(1);
+        static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
     } else if (Unknown30 == Unknown74) {
         UnknownA8 = 11;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
         Unknown94->Unknown30 = 1;
-        Unknown94->unknownSlot3(1);
+        Unknown94->setActive(1);
     }
-    func_00275468(0);
+    setFocusedWidget(0);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002763A0__20cFE3DStateDVDContentP11cFE3DWidget);
-
-INCLUDE_ASM("fe/fe3dstates_title", func_002763A8__20cFE3DStateDVDContentP11cFE3DWidget);
-
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", onKeyA__20cFE3DStateDVDContentP11cFE3DWidget);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateModeSelect::func_002764A0()
+void cFE3DStateDVDContent::onKeyA(cFE3DWidget* widget)
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+}
+#endif
+
+INCLUDE_ASM("fe/fe3dstates_title", onKeyC__20cFE3DStateDVDContentP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DStateDVDContent::onKeyC(cFE3DWidget* widget)
+{
+}
+#endif
+
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__20cFE3DStateModeSelect);
+#ifdef SKIP_ASM
+cFE3DState* cFE3DStateModeSelect::createNextState()
+{
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int selection = getUnknown3C(this)->Unknown140->ID;
     cFE3DState* state = 0;
     if (selection == 1) {
@@ -1551,16 +1558,16 @@ cFE3DState* cFE3DStateModeSelect::func_002764A0()
     } else if (selection == 0) {
         state = new ("f3stevsel", 0) cFE3DStateEventSel;
     } else if (selection == 2) {
-        scene->func_00263670(1);
-        state = D_00337C58->Unknown734->func_00265970(this);
+        scene->setNumPlayers(1);
+        state = cAppMan::TheAppMan->Unknown734->func_00265970(this);
     }
     return state;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_00276460()
+void cFE3DStateModeSelect::onCreateScreen()
 {
     func_00274208(105.0f, 0xDAB, 0x200A);
     setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 1, 0);
@@ -1574,15 +1581,15 @@ void cFE3DStateModeSelect::func_00276460()
     int ids[] = { 0xE0A, 0xE0B, 0xE0C };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
-        item->func_002B4A80(D_003AE520);
-        item->func_002B15E8(ids[i]);
+            cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
+        item->setTextScale(D_003AE520);
+        item->setUnicodeStringByID(ids[i]);
         item->ID = i;
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
     }
     func_002742E8();
     Unknown28 = 0;
-    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(1);
+    static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(1);
 }
 #endif
 
@@ -1590,68 +1597,68 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A38);
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A48);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateModeSelectP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateModeSelectP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_00274DF0(cFE3DState* other)
+void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
 {
-    func_002623D8(&D_00337C58->Unknown734->Unknown70);
-    cFE3DState::func_00274DF0(other);
-    if (D_00337C58->Unknown734->func_00265AF8()) {
+    func_002623D8(&cAppMan::TheAppMan->Unknown734->Unknown70);
+    cFE3DState::onGainFocus(other);
+    if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
         switch (D_0032DE8C) {
         case 1:
         case 6:
-            static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(0);
+            static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(0);
             break;
         case 2:
         case 3:
         case 7:
-            static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(1);
+            static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(1);
             break;
         case 4:
         case 5:
-            static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(2);
+            static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(2);
             break;
         }
-        func_00274B48();
+        finishClosing();
     }
     cFE3DWidget* selected = static_cast<cFE3DMenu*>(Unknown3C)->Unknown140;
-    func_002758C0(selected, selected);
-    func_0029A7A8(selected);
+    onSelectionChange(selected, selected);
+    showHelpText(selected);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276428__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_00276428()
+void cFE3DStateModeSelect::onStartClosingBack()
 {
-    D_00337C58->Unknown734->Unknown70.func_00262BD0();
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00262BD0();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276420__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_00276420()
+void cFE3DStateModeSelect::onOpened()
 {
-    D_00337C58->Unknown734->Unknown70.func_00262CD8();
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00262CD8();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276418__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_00276418()
+void cFE3DStateModeSelect::onClosedForward()
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
-    if (selection == 2 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
-        D_00337C58->Unknown734->Unknown70.func_00262AD0();
+    if (selection == 2 || (selection == 1 && !cAppMan::TheAppMan->Unknown734->hasTwoPads())) {
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00262AD0();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateModeSelectP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__20cFE3DStateModeSelectP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateModeSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     if (previous) {
         cFE3DCameraCombined* camera = scene->Unknown50;
         switch (next->ID) {
@@ -1675,32 +1682,32 @@ void cFE3DStateModeSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
         func_00262840(&scene->Unknown70);
         scene->UnknownF0 = 0;
     }
-    func_0029A7A8(next);
-    cFE3DState::func_002758C0(previous, next);
+    showHelpText(next);
+    cFE3DState::onSelectionChange(previous, next);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029A7A8__20cFE3DStateModeSelectP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_title", showHelpText__20cFE3DStateModeSelectP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_0029A7A8(cListNode* widget)
+void cFE3DStateModeSelect::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
     case 2:
-        func_002B0F68(Unknown4C, 0xCA2);
+        setTextByID(Unknown4C, 0xCA2);
         break;
     case 1:
-        func_002B0F68(Unknown4C, 0xCA1);
+        setTextByID(Unknown4C, 0xCA1);
         break;
     case 0:
-        func_002B0F68(Unknown4C, 0xCA3);
+        setTextByID(Unknown4C, 0xCA3);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateModeSelectP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateModeSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateModeSelect::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateModeSelect::onSelect(cFE3DWidget* widget)
 {
     switch (widget->ID) {
     case 2:
@@ -1711,41 +1718,41 @@ void cFE3DStateModeSelect::func_002759A0(cFE3DWidget* widget)
         Unknown24 = 0;
         break;
     case 1:
-        Unknown24 = !D_00337C58->Unknown734->func_00265C28() ? 1 : 0;
-        Unknown28 = !D_00337C58->Unknown734->func_00265C28() ? 1 : 0;
+        Unknown24 = !cAppMan::TheAppMan->Unknown734->hasTwoPads() ? 1 : 0;
+        Unknown28 = !cAppMan::TheAppMan->Unknown734->hasTwoPads() ? 1 : 0;
         break;
     }
-    cFE3DState::func_002759A0(widget);
+    cFE3DState::onSelect(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateNumPlayers);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateNumPlayers::func_002764A0()
+cFE3DState* cFE3DStateNumPlayers::createNextState()
 {
     int count = getUnknown3C(this)->Unknown140->ID + 1;
-    D_00337C58->Unknown734->func_00263670(count);
-    return D_00337C58->Unknown734->func_00265970(this);
+    cAppMan::TheAppMan->Unknown734->setNumPlayers(count);
+    return cAppMan::TheAppMan->Unknown734->func_00265970(this);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateNumPlayers);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_00276460()
+void cFE3DStateNumPlayers::onCreateScreen()
 {
     func_00274278(194.0f, 0xDAC, 0x200A);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     int ids[] = { 0xE0D, 0xE1B };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
-        item->func_002B4A80(D_003AE520);
-        item->func_002B15E8(ids[i]);
-        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+            cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
+        item->setTextScale(D_003AE520);
+        item->setUnicodeStringByID(ids[i]);
+        item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
     }
     func_002742E8();
     Unknown20 = 0;
@@ -1753,75 +1760,75 @@ void cFE3DStateNumPlayers::func_00276460()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateNumPlayersP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateNumPlayersP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_00274DF0(cFE3DState* other)
+void cFE3DStateNumPlayers::onGainFocus(cFE3DState* other)
 {
-    D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
-    cFE3DState::func_00274DF0(other);
+    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(2);
+    cFE3DState::onGainFocus(other);
     Unknown24 = 1;
-    if (D_00337C58->Unknown734->func_00265AF8()) {
-        if (D_0032B390.func_00164288() == 1) {
-            static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(0);
+    if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
+        if (D_0032B390.countPlayers() == 1) {
+            static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(0);
         } else {
-            static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(1);
+            static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(1);
         }
-        cFE3DState::func_002758C0(static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0)),
+        cFE3DState::onSelectionChange(static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0)),
                                   static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
-        func_00274B48();
+        finishClosing();
     }
-    func_0029AD28(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
+    showHelpText(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276420__20cFE3DStateNumPlayers);
+INCLUDE_ASM("fe/fe3dstates_title", onOpened__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_00276420()
+void cFE3DStateNumPlayers::onOpened()
 {
-    func_002623F0(&D_00337C58->Unknown734->Unknown70);
+    func_002623F0(&cAppMan::TheAppMan->Unknown734->Unknown70);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276418__20cFE3DStateNumPlayers);
+INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_00276418()
+void cFE3DStateNumPlayers::onClosedForward()
 {
-    D_00337C58->Unknown734->Unknown70.func_00262AD0();
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00262AD0();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateNumPlayersP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__20cFE3DStateNumPlayersP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateNumPlayers::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DState::func_002758C0(previous, next);
+    cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         if (next->ID == 0) {
-            func_002628E0(&D_00337C58->Unknown734->Unknown70);
+            func_002628E0(&cAppMan::TheAppMan->Unknown734->Unknown70);
         } else {
-            func_00262920(&D_00337C58->Unknown734->Unknown70);
+            func_00262920(&cAppMan::TheAppMan->Unknown734->Unknown70);
         }
     }
-    func_0029AD28(next);
+    showHelpText(next);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateNumPlayersP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateNumPlayersP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateNumPlayers::onSelect(cFE3DWidget* widget)
 {
-    func_002749F0();
+    startClosingForward();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029AD28__20cFE3DStateNumPlayersP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_title", showHelpText__20cFE3DStateNumPlayersP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_0029AD28(cListNode* widget)
+void cFE3DStateNumPlayers::showHelpText(cListNode* widget)
 {
     if (widget->ID == 0) {
-        func_002B0F68(Unknown4C, 0xCA6);
+        setTextByID(Unknown4C, 0xCA6);
     } else {
-        func_002B0F68(Unknown4C, 0xCA7);
+        setTextByID(Unknown4C, 0xCA7);
     }
 }
 #endif
@@ -1830,11 +1837,11 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A80);
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A88);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateEventSel);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateEventSel::func_002764A0()
+cFE3DState* cFE3DStateEventSel::createNextState()
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int mode = scene->UnknownF0;
     cFE3DState* state = 0;
     switch (getUnknown3C(this)->Unknown140->ID) {
@@ -1880,8 +1887,8 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
         scene->UnknownA4->func_002714B8(11);
         D_0032DE8C = kGameMode6;
         scene->UnknownF0 = 3;
-        scene->func_00263670(1);
-        state = D_00337C58->Unknown734->func_00265970(this);
+        scene->setNumPlayers(1);
+        state = cAppMan::TheAppMan->Unknown734->func_00265970(this);
         break;
     }
     if (!state) {
@@ -1891,11 +1898,11 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateEventSel);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_00276460()
+void cFE3DStateEventSel::onCreateScreen()
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int ids[] = { 0xE85, 0xE04, 0xE05, 0xE06, 0xE07 };
     static const int events0[] = { 2, 3, 0 };
     static const int events1[] = { 1, 4 };
@@ -1924,54 +1931,54 @@ void cFE3DStateEventSel::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (unsigned int i = 0; i < count; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
-        item->func_002B4A80(D_003AE520);
-        item->func_002B15E8(ids[events[i]]);
-        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+            cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
+        item->setTextScale(D_003AE520);
+        item->setUnicodeStringByID(ids[events[i]]);
+        item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = events[i];
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
     }
     func_002742E8();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateEventSelP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateEventSelP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_00274DF0(cFE3DState* other)
+void cFE3DStateEventSel::onGainFocus(cFE3DState* other)
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
-    if (selection == 4 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
-        D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
+    if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->Unknown734->hasTwoPads())) {
+        cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(2);
     }
-    if (other && other->func_00276430() == 1) {
+    if (other && other->getStateType() == 1) {
         Unknown20 = 0;
     }
-    func_00262388(&D_00337C58->Unknown734->Unknown70);
-    cFE3DState::func_00274DF0(other);
-    func_0029B5D0(getUnknown3C(this)->Unknown140);
+    func_00262388(&cAppMan::TheAppMan->Unknown734->Unknown70);
+    cFE3DState::onGainFocus(other);
+    showHelpText(getUnknown3C(this)->Unknown140);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276428__18cFE3DStateEventSel);
+INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_00276428()
+void cFE3DStateEventSel::onStartClosingBack()
 {
-    int state = D_00337C58->Unknown734->UnknownF0;
+    int state = cAppMan::TheAppMan->Unknown734->UnknownF0;
     if (state == 0 || state == 2) {
-        D_00337C58->Unknown734->Unknown70.func_00262C60();
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00262C60();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276418__18cFE3DStateEventSel);
+INCLUDE_ASM("fe/fe3dstates_title", onClosedForward__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_00276418()
+void cFE3DStateEventSel::onClosedForward()
 {
     int selection = getUnknown3C(this)->Unknown140->ID;
-    if (selection == 4 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
-        D_00337C58->Unknown734->Unknown70.func_00262AD0();
+    if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->Unknown734->hasTwoPads())) {
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00262AD0();
     }
 }
 #endif
@@ -1984,37 +1991,37 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AE0);
 
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AE8);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateEventSelP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__18cFE3DStateEventSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateEventSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DState::func_002758C0(previous, next);
+    cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         switch (next->ID) {
         case 1:
-            func_002620E0(&D_00337C58->Unknown734->Unknown70);
+            func_002620E0(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         case 2:
-            func_00262060(&D_00337C58->Unknown734->Unknown70);
+            func_00262060(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         case 3:
-            func_002620A0(&D_00337C58->Unknown734->Unknown70);
+            func_002620A0(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         case 4:
-            func_00262120(&D_00337C58->Unknown734->Unknown70);
+            func_00262120(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         case 0:
-            func_00262160(&D_00337C58->Unknown734->Unknown70);
+            func_00262160(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         }
     }
-    func_0029B5D0(next);
+    showHelpText(next);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateEventSelP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateEventSelP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateEventSel::onSelect(cFE3DWidget* widget)
 {
     int id = widget->ID;
     Unknown24 = 0;
@@ -2023,154 +2030,154 @@ void cFE3DStateEventSel::func_002759A0(cFE3DWidget* widget)
         Unknown24 = 1;
         break;
     case 1:
-        if (!D_00337C58->Unknown734->func_00265C28()) {
+        if (!cAppMan::TheAppMan->Unknown734->hasTwoPads()) {
             Unknown24 = 1;
         }
         break;
     }
-    cFE3DState::func_002759A0(widget);
+    cFE3DState::onSelect(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029B5D0__18cFE3DStateEventSelP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_title", showHelpText__18cFE3DStateEventSelP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DStateEventSel::func_0029B5D0(cListNode* widget)
+void cFE3DStateEventSel::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
     case 1:
-        func_002B0F68(Unknown4C, 0xCA4);
+        setTextByID(Unknown4C, 0xCA4);
         break;
     case 2:
-        func_002B0F68(Unknown4C, 0xCC7);
+        setTextByID(Unknown4C, 0xCC7);
         break;
     case 3:
-        func_002B0F68(Unknown4C, 0xCCB);
+        setTextByID(Unknown4C, 0xCCB);
         break;
     case 4:
-        func_002B0F68(Unknown4C, 0xCA5);
+        setTextByID(Unknown4C, 0xCA5);
         break;
     case 0:
-        func_002B0F68(Unknown4C, 0xCCC);
+        setTextByID(Unknown4C, 0xCCC);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__22cFE3DStateDifficultSel);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__22cFE3DStateDifficultSel);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateDifficultSel::func_002764A0()
+cFE3DState* cFE3DStateDifficultSel::createNextState()
 {
     return new ("f3stdiffsel", 0) cFE3DStateVenueSel;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__22cFE3DStateDifficultSel);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__22cFE3DStateDifficultSel);
 #ifdef SKIP_ASM
-void cFE3DStateDifficultSel::func_00276460()
+void cFE3DStateDifficultSel::onCreateScreen()
 {
     func_00274278(224.0f, 0xDA9, 0x200A);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     int ids[] = { 0xE03, 0xE09, 0xE08 };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
-        item->func_002B4A80(D_003AE520);
-        item->func_002B15E8(ids[i]);
-        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+            cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
+        item->setTextScale(D_003AE520);
+        item->setUnicodeStringByID(ids[i]);
+        item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
     }
     func_002742E8();
     Unknown20 = 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__22cFE3DStateDifficultSelP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__22cFE3DStateDifficultSelP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateDifficultSel::func_00274DF0(cFE3DState* other)
+void cFE3DStateDifficultSel::onGainFocus(cFE3DState* other)
 {
-    func_00262338(&D_00337C58->Unknown734->Unknown70);
-    cFE3DState::func_00274DF0(other);
-    func_0029B9F8(getUnknown3C(this)->Unknown140);
+    func_00262338(&cAppMan::TheAppMan->Unknown734->Unknown70);
+    cFE3DState::onGainFocus(other);
+    showHelpText(getUnknown3C(this)->Unknown140);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__22cFE3DStateDifficultSelP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__22cFE3DStateDifficultSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateDifficultSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DState::func_002758C0(previous, next);
+    cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         int id = next->ID;
         switch (id) {
         case 0:
-            D_00337C58->Unknown734->Unknown70.func_002631B0();
+            cAppMan::TheAppMan->Unknown734->Unknown70.func_002631B0();
             D_0032DEA4 = 0;
             break;
         case 1:
-            D_00337C58->Unknown734->Unknown70.func_002631F0();
+            cAppMan::TheAppMan->Unknown734->Unknown70.func_002631F0();
             D_0032DEA4 = id;
             break;
         case 2:
-            D_00337C58->Unknown734->Unknown70.func_00263230();
+            cAppMan::TheAppMan->Unknown734->Unknown70.func_00263230();
             D_0032DEA4 = id;
             break;
         }
     }
-    func_0029B9F8(next);
+    showHelpText(next);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029B9F8__22cFE3DStateDifficultSelP9cListNode);
+INCLUDE_ASM("fe/fe3dstates_title", showHelpText__22cFE3DStateDifficultSelP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DStateDifficultSel::func_0029B9F8(cListNode* widget)
+void cFE3DStateDifficultSel::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
     case 0:
-        func_002B0F68(Unknown4C, 0xCC8);
+        setTextByID(Unknown4C, 0xCC8);
         break;
     case 1:
-        func_002B0F68(Unknown4C, 0xCC9);
+        setTextByID(Unknown4C, 0xCC9);
         break;
     case 2:
-        func_002B0F68(Unknown4C, 0xCCA);
+        setTextByID(Unknown4C, 0xCCA);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateVenueSel::func_002764A0()
+cFE3DState* cFE3DStateVenueSel::createNextState()
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     D_0032DE88 = D_003A8AF0[getUnknown3C(this)->Unknown140->ID];
     scene->func_002657A8();
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", enableUnlockedVenues__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_0029BAA0()
+void cFE3DStateVenueSel::enableUnlockedVenues()
 {
     for (int i = 0; i < 10; i++) {
-        int unlocked = D_0032B390.func_00163BB8(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i]);
-        Unknown54[i]->unknownSlot31(unlocked);
+        int unlocked = D_0032B390.isCourseOpen(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i]);
+        Unknown54[i]->setEnabled(unlocked);
         // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
-        cFE3DMovieGeometry* movie = D_00337C58->Unknown734->UnknownFC[i];
-        func_00269BE8(movie, 2, unlocked ? 1.0f : 0.0f);
+        cFE3DMovieGeometry* movie = cAppMan::TheAppMan->Unknown734->UnknownFC[i];
+        signalInstance(movie, 2, unlocked ? 1.0f : 0.0f);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_00276460()
+void cFE3DStateVenueSel::onCreateScreen()
 {
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     func_00274208(105.0f, 0xDAD, 0x200A);
     setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 1, 0);
     setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 0, 3);
@@ -2182,93 +2189,93 @@ void cFE3DStateVenueSel::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     menu->Unknown158 = 1;
     for (int i = 0; i < 10; i++) {
-        tAIUnknownRecord* record = &D_00332F28[D_003A8AF0[i]];
+        tAIUnknownRecord* record = &gVenueRecords[D_003A8AF0[i]];
         const char* name = record->Unknown04;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
         Unknown54[i] = item;
-        item->func_002B4A80(D_003AE520);
-        item->func_002B1638(name);
+        item->setTextScale(D_003AE520);
+        item->setAsciiString(name);
         item->Unknown74 = bxStringHash(const_cast<char*>(name));
         item->ID = i;
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
     }
-    func_0029BAA0();
+    enableUnlockedVenues();
     func_002742E8();
-    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(scene->Unknown50->Unknown185);
+    static_cast<cFE3DMenu*>(Unknown3C)->setSelectedByIndex(scene->Unknown50->Unknown185);
     Unknown28 = 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateVenueSelP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_00274DF0(cFE3DState* other)
+void cFE3DStateVenueSel::onGainFocus(cFE3DState* other)
 {
-    func_0029BAA0();
-    D_00337C58->Unknown734->Unknown70.func_00262D80(1);
-    if (other && other->func_00276430() == 6) {
+    enableUnlockedVenues();
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00262D80(1);
+    if (other && other->getStateType() == 6) {
         Unknown20 = 1;
     } else {
         Unknown20 = 0;
     }
-    cFE3DState::func_00274DF0(other);
+    cFE3DState::onGainFocus(other);
     func_0029C010(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
     cFE3DWidget* selected = static_cast<cFE3DMenu*>(Unknown3C)->Unknown140;
     if (selected) {
-        D_00337C58->Unknown734->Unknown70.func_00263000(selected->ID, selected->Unknown0A8);
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00263000(selected->ID, selected->Unknown0A8);
     }
-    func_002624B8(&D_00337C58->Unknown734->Unknown70);
+    func_002624B8(&cAppMan::TheAppMan->Unknown734->Unknown70);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__18cFE3DStateVenueSelP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_00274EC0(cFE3DState* other)
+void cFE3DStateVenueSel::onLoseFocus(cFE3DState* other)
 {
-    D_00337C58->Unknown734->Unknown70.func_00262D80(0);
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00262D80(0);
     for (int i = 0; i < 10; i++) {
-        D_00337C58->Unknown734->Unknown70.func_00263000(-1, 0);
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00263000(-1, 0);
     }
-    cFE3DState::func_00274EC0(other);
+    cFE3DState::onLoseFocus(other);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276428__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_00276428()
+void cFE3DStateVenueSel::onStartClosingBack()
 {
-    if (D_00337C58->Unknown734->UnknownF0 == 4) {
-        D_00337C58->Unknown734->Unknown70.func_00262C60();
+    if (cAppMan::TheAppMan->Unknown734->UnknownF0 == 4) {
+        cAppMan::TheAppMan->Unknown734->Unknown70.func_00262C60();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274F18__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", formatWidgets__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_00274F18()
+void cFE3DStateVenueSel::formatWidgets()
 {
     func_0029C010(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
-    cFE3DState::func_00274F18();
+    cFE3DState::formatWidgets();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateVenueSelP11cFE3DWidgetT1);
+INCLUDE_ASM("fe/fe3dstates_title", onSelectionChange__18cFE3DStateVenueSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+void cFE3DStateVenueSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    cFE3DState::func_002758C0(previous, next);
+    cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         char from = previous->ID;
         char to = next->ID;
         int id = next->ID;
-        cFE3DCameraCombined* camera = D_00337C58->Unknown734->Unknown50;
+        cFE3DCameraCombined* camera = cAppMan::TheAppMan->Unknown734->Unknown50;
         if ((from < to && from == to - 1) || (to == 0 && (unsigned char)from == 9)) {
             camera->func_0026C1A8(id);
         } else {
             camera->func_0026C090(id);
         }
     }
-    D_00337C58->Unknown734->Unknown70.func_00263000(next->ID, next->Unknown0A8);
+    cAppMan::TheAppMan->Unknown734->Unknown70.func_00263000(next->ID, next->Unknown0A8);
     func_0029C010(next);
 }
 #endif
@@ -2281,38 +2288,38 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 {
     int track = D_003A8AF0[widget->ID];
     if (widget->Unknown0A8) {
-        func_002B0F68(Unknown4C, D_0032B390.func_0016B8E0(track));
+        setTextByID(Unknown4C, D_0032B390.func_0016B8E0(track));
         return;
     }
     unsigned short text[300];
     if (track == 6) {
-        if (D_0032B390.func_00163BB8(1, 6)) {
-            func_0017CC80(text, func_002C5160(getTextTable(), 0xDE7));
+        if (D_0032B390.isCourseOpen(1, 6)) {
+            copyText(text, LOCALE_getstr(getTextTable(), 0xDE7));
         } else {
-            func_0017CC80(text, func_002C5160(getTextTable(), D_0032B390.func_0016B860(6)));
+            copyText(text, LOCALE_getstr(getTextTable(), D_0032B390.func_0016B860(6)));
         }
     } else if (track == 7) {
-        if (D_0032B390.func_00163BB8(1, 7)) {
-            func_0017CC80(text, func_002C5160(getTextTable(), 0xDE8));
+        if (D_0032B390.isCourseOpen(1, 7)) {
+            copyText(text, LOCALE_getstr(getTextTable(), 0xDE8));
         } else {
-            func_0017CC80(text, func_002C5160(getTextTable(), D_0032B390.func_0016B860(7)));
+            copyText(text, LOCALE_getstr(getTextTable(), D_0032B390.func_0016B860(7)));
         }
     } else {
         switch (D_0032B390.Roster.Unknown320) {
         case 1:
         case 7:
-            func_0017CE38(text, func_002C5160(getTextTable(), D_0032B390.func_0016B860(track)),
-                          func_002C5160(getTextTable(), 0xD31));
+            formatText(text, LOCALE_getstr(getTextTable(), D_0032B390.func_0016B860(track)),
+                          LOCALE_getstr(getTextTable(), 0xD31));
             break;
         case 2:
         case 4:
-            func_0017CE38(text, func_002C5160(getTextTable(), D_0032B390.func_0016B860(track)),
-                          func_002C5160(getTextTable(), 0x31));
+            formatText(text, LOCALE_getstr(getTextTable(), D_0032B390.func_0016B860(track)),
+                          LOCALE_getstr(getTextTable(), 0x31));
             break;
         case 3:
         case 5:
-            func_0017CE38(text, func_002C5160(getTextTable(), D_0032B390.func_0016B860(track)),
-                          func_002C5160(getTextTable(), 0x32));
+            formatText(text, LOCALE_getstr(getTextTable(), D_0032B390.func_0016B860(track)),
+                          LOCALE_getstr(getTextTable(), 0x32));
             break;
         case 0:
         case 6:
@@ -2322,57 +2329,57 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
             return;
         }
     }
-    static_cast<cFE3DWText*>(Unknown4C)->func_002B0F18(text);
+    static_cast<cFE3DWText*>(Unknown4C)->setUnicodeString(text);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateVenueSelP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateVenueSel::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateVenueSel::onSelect(cFE3DWidget* widget)
 {
-    D_00337C58->Unknown734->Unknown50->func_0026C2C0(widget->ID);
-    D_00337C58->Unknown734->Unknown70.func_00263150(widget->ID);
-    func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
-    cFE3DState::func_002759A0(widget);
+    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026C2C0(widget->ID);
+    cAppMan::TheAppMan->Unknown734->Unknown70.openEntry(widget->ID);
+    startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
+    cFE3DState::onSelect(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateUserName);
+INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateUserName);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DStateUserName::func_002764A0()
+cFE3DState* cFE3DStateUserName::createNextState()
 {
     if (Unknown6C) {
         cFE3DState* state = new ("f3stcharaccpt", 0) cFE3DStateCharacterAccept;
-        state->func_00276448(Unknown2D);
-        state->func_00276458(Unknown2C);
-        state->func_00276410(Unknown2E);
+        state->setAllCtrlBits(Unknown2D);
+        state->setCurrentCtrl(Unknown2C);
+        state->setUserNum(Unknown2E);
         return state;
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateUserName);
+INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateUserName);
 #ifdef SKIP_ASM
 // Builds the screen for typing a name: the heading, the letters with their highlight, and the name on its background.
 // 99.8%, see doc/problematic_functions.md
-void cFE3DStateUserName::func_00276460()
+void cFE3DStateUserName::onCreateScreen()
 {
     func_00274208(300.0f, 0xDB1, 0x200A);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-        cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
-    item->func_002B4A80(D_003AE520);
-    item->func_002B15E8(0xE1C);
-    menu->unknownSlot40(item);
+        cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
+    item->setTextScale(D_003AE520);
+    item->setUnicodeStringByID(0xE1C);
+    menu->addEntry(item);
     Unknown70 = new ("f3namEntry", 0) cFE3DWNameEntry(this, 0, 14);
-    Unknown70->unknownSlot32(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    Unknown70->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    Unknown70->func_002B0428('e');
+    Unknown70->setFocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown70->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown70->selectChar('e');
     {
         t4Vector size;
         Unknown70->unknownSlot37(&size);
-        setPosition(Unknown70, (640.0f - size.Vector.X) * 0.5f, 300.0f - size.Vector.Y - 73.0f);
+        Unknown70->setPosition((640.0f - size.Vector.X) * 0.5f, 300.0f - size.Vector.Y - 73.0f, 0.0f, 1.0f);
     }
     Unknown70->Unknown70 = 2;
     Unknown70->func_002B2970(0, 12);
@@ -2380,92 +2387,92 @@ void cFE3DStateUserName::func_00276460()
     Unknown70->func_002B2970(2, 13);
     {
         cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Unknown70);
-        icon->func_002AD7E8(func_002759C8(0x2A)->ScaleX * 1.1f, func_002759C8(0x2A)->ScaleY * 1.1f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(0x2A)->ScaleX * 1.1f, getOverlay(0x2A)->ScaleY * 1.1f, 0.0f, 0.0f);
         tVec4F colour(0.88f, 0.1f, 0.1f, 0.1f);
-        icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(colour));
+        icon->setTweenStart(5, reinterpret_cast<const t4Vector&>(colour));
         colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-        icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(colour), 30, 2);
-        icon->unknownSlot3(1);
-        icon->func_002B43F8(0x2A);
+        icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), 30, 2);
+        icon->setActive(1);
+        icon->setTexture(0x2A);
         icon->func_002B43F0(0x60);
         icon->Unknown70 = -1;
         Unknown70->func_002B2A08(icon);
     }
     cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown38);
     Unknown74 = new ("f3usrName", 0)
-        cFE3DWSingleLineText(this, group, D_00337C58->Unknown5C);
-    Unknown74->func_002B1638(Unknown54);
-    Unknown74->func_002B4A80(0.7f);
+        cFE3DWSingleLineText(this, group, cAppMan::TheAppMan->Unknown5C);
+    Unknown74->setAsciiString(Unknown54);
+    Unknown74->setTextScale(0.7f);
     Unknown74->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     Unknown74->Unknown70 = 2;
-    Unknown74->func_002B4A90(0);
-    setPosition(Unknown74, 320.0f, 100.0f);
-    group->func_002762E0(Unknown74);
+    Unknown74->setShadow(0);
+    Unknown74->setPosition(320.0f, 100.0f, 0.0f, 1.0f);
+    group->addToEnd(Unknown74);
     {
         cFE3DIcon* icon = new ("f3nameback1", 0) cFE3DIcon(this, group);
         icon->unknownSlot9(tVec4F(0.7f, 0.4781f, 0.4781f, 0.4781f));
-        icon->func_002AD7E8(245.0f, 30.0f, 0.0f, 0.0f);
+        icon->setSize(245.0f, 30.0f, 0.0f, 0.0f);
         icon->func_002B43F0(0x20);
-        setPosition(icon, 320.0f, 94.0f);
+        icon->setPosition(320.0f, 94.0f, 0.0f, 1.0f);
         icon->Unknown70 = 1;
-        group->func_002762E0(icon);
+        group->addToEnd(icon);
         icon = new ("f3nameback2", 0) cFE3DIcon(this, group);
-        icon->func_002B43F8(0x2C);
+        icon->setTexture(0x2C);
         icon->unknownSlot9(tVec4F(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->func_002AD7E8(func_002759C8(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
         icon->func_002B43F0(8);
-        setPosition(icon, 197.5f, 94.0f);
+        icon->setPosition(197.5f, 94.0f, 0.0f, 1.0f);
         icon->Unknown70 = 1;
-        group->func_002762E0(icon);
+        group->addToEnd(icon);
         icon = new ("f3nameback3", 0) cFE3DIcon(this, group);
-        icon->func_002B43F8(0x2C);
+        icon->setTexture(0x2C);
         icon->unknownSlot9(tVec4F(0.7f, 0.3f, 0.3f, 0.3f));
-        icon->func_002AD7E8(func_002759C8(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->setSize(getOverlay(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
         icon->func_002B43F0(1);
-        setPosition(icon, 442.5f, 94.0f);
+        icon->setPosition(442.5f, 94.0f, 0.0f, 1.0f);
         icon->Unknown70 = 1;
-        group->func_002762E0(icon);
+        group->addToEnd(icon);
     }
-    static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown70);
+    static_cast<cFE3DWGroup*>(Unknown38)->addToEnd(Unknown70);
     func_002742E8();
-    func_00275468(Unknown70);
+    setFocusedWidget(Unknown70);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateUserNameP10cFE3DState);
+INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateUserNameP10cFE3DState);
 #ifdef SKIP_ASM
 // 92.5%, see doc/problematic_functions.md
-void cFE3DStateUserName::func_00274DF0(cFE3DState* other)
+void cFE3DStateUserName::onGainFocus(cFE3DState* other)
 {
-    sprintf(Unknown54, reinterpret_cast<const char*>(D_0032B390.func_00164918(*D_0032B390.func_00164318(Unknown2E))));
+    sprintf(Unknown54, reinterpret_cast<const char*>(D_0032B390.getPlayerName(*D_0032B390.func_00164318(Unknown2E))));
     t4Vector size;
     Unknown74->unknownSlot37(&size);
-    Unknown74->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f));
+    Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f);
     Unknown68 = 1;
-    cFE3DState::func_00274DF0(other);
-    if (D_00337C58->Unknown734->func_00265AF8()) {
-        func_00274B48();
+    cFE3DState::onGainFocus(other);
+    if (cAppMan::TheAppMan->Unknown734->func_00265AF8()) {
+        finishClosing();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00275888__18cFE3DStateUserNameP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onBack__18cFE3DStateUserNameP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateUserName::func_00275888(cFE3DWidget* widget)
+void cFE3DStateUserName::onBack(cFE3DWidget* widget)
 {
-    sprintf(Unknown54, reinterpret_cast<const char*>(D_0032B390.func_00164918(*D_0032B390.func_00164318(Unknown2E))));
+    sprintf(Unknown54, reinterpret_cast<const char*>(D_0032B390.getPlayerName(*D_0032B390.func_00164318(Unknown2E))));
     t4Vector size;
     Unknown74->unknownSlot37(&size);
-    Unknown74->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f));
-    cFE3DState::func_00275888(widget);
+    Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f);
+    cFE3DState::onBack(widget);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateUserNameP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateUserNameP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateUserName::func_002759A0(cFE3DWidget* widget)
+void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
 {
-    int key = Unknown70->func_002B0410();
+    int key = Unknown70->getSelectedChar();
     if (key == 100) {
         int length = func_002FD260(Unknown54);
         if (length > 0) {
@@ -2473,14 +2480,14 @@ void cFE3DStateUserName::func_002759A0(cFE3DWidget* widget)
         }
         t4Vector size;
         Unknown74->unknownSlot37(&size);
-        Unknown74->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f));
+        Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f);
         Unknown68 = 0;
     } else if (key == 101) {
-        D_0032B390.func_00164968(*D_0032B390.func_00164318(Unknown2E), Unknown54);
+        D_0032B390.setPlayerName(*D_0032B390.func_00164318(Unknown2E), Unknown54);
         if (Unknown6C) {
-            func_002749F0();
+            startClosingForward();
         } else {
-            func_00274878();
+            startClosingBack();
         }
     } else {
         int length = func_002FD260(Unknown54);
@@ -2493,13 +2500,13 @@ void cFE3DStateUserName::func_002759A0(cFE3DWidget* widget)
             Unknown54[length + 1] = 0;
             t4Vector size;
             Unknown74->unknownSlot37(&size);
-            Unknown74->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f));
+            Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Unknown80.Vector.Y, 0.0f, 1.0f);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", _GLOBAL_$I$_$_15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", _GLOBAL_$I$__15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D730);
 
@@ -2526,18 +2533,12 @@ INCLUDE_RODATA("fe/fe3dstates_title", _vt$15cFE3DStateTitle);
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D758);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D7A8__18cFE3DStateUserNamei);
-#ifdef SKIP_ASM
-void cFE3DStateUserName::func_0029D7A8(int value)
-{
-    Unknown6C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", _$_18cFE3DStateUserName);
 
 INCLUDE_ASM("fe/fe3dstates_title", __18cFE3DStateUserName);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__18cFE3DStateUserName);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__18cFE3DStateUserName);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf18cFE3DStateUserName);
 
@@ -2545,7 +2546,7 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_18cFE3DStateVenueSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __18cFE3DStateVenueSel);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__18cFE3DStateVenueSel);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__18cFE3DStateVenueSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf18cFE3DStateVenueSel);
 
@@ -2553,7 +2554,7 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_22cFE3DStateDifficultSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __22cFE3DStateDifficultSel);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__22cFE3DStateDifficultSel);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__22cFE3DStateDifficultSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf22cFE3DStateDifficultSel);
 
@@ -2561,7 +2562,7 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_18cFE3DStateEventSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __18cFE3DStateEventSel);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__18cFE3DStateEventSel);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__18cFE3DStateEventSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf18cFE3DStateEventSel);
 
@@ -2569,7 +2570,7 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_20cFE3DStateNumPlayers);
 
 INCLUDE_ASM("fe/fe3dstates_title", __20cFE3DStateNumPlayers);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__20cFE3DStateNumPlayers);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__20cFE3DStateNumPlayers);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf20cFE3DStateNumPlayers);
 
@@ -2577,7 +2578,7 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_20cFE3DStateModeSelect);
 
 INCLUDE_ASM("fe/fe3dstates_title", __20cFE3DStateModeSelect);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__20cFE3DStateModeSelect);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__20cFE3DStateModeSelect);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf20cFE3DStateModeSelect);
 
@@ -2585,13 +2586,13 @@ INCLUDE_ASM("fe/fe3dstates_title", _$_20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", __20cFE3DStateDVDContent);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", _$_15cFE3DStateTitle);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00276430__15cFE3DStateTitle);
+INCLUDE_ASM("fe/fe3dstates_title", getStateType__15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", __tf15cFE3DStateTitle);
 
@@ -2771,7 +2772,7 @@ extern const char D_003B2848[];
 extern const char D_003B2858[];
 
 // The line spacing of the lists.
-float D_00348030 = 10.0f;
+float kFrontEndListSpacing = 10.0f;
 const char* D_00348038[12] = {
     D_003B2238, 0, D_003B2248, D_003B2258, D_003B2278, D_003B2290, 0, D_003B22A0, D_003B22B0, D_003B22C0, D_003B22D0,
     D_003B22E0,

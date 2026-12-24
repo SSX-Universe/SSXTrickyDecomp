@@ -25,7 +25,8 @@ struct tBroadPhaseEdge {
 // Two boxes that overlap. Each box has a list of the pairs it is in. Size 0x20.
 class cBroadPhasePair {
 public:
-    int func_00110838(cBroadPhaseBox* box); // 1 if the box is the second one
+    // Descriptive name: whether a box is the second one of the pair.
+    int isSecond(cBroadPhaseBox* box); // 1 if the box is the second one
     int getIndex(cBroadPhaseBox* box) { return Boxes[1] == box; }
     // The box that isn't this one.
     cBroadPhaseBox* getOther(cBroadPhaseBox* box) { return Boxes[!getIndex(box)]; }
@@ -41,14 +42,20 @@ public:
 class cBroadPhaseBox {
 public:
     cBroadPhaseBox();
-    void func_001506D8(cBroadPhasePair* pair); // adds a pair at the end of its list
-    void func_00150740(cBroadPhasePair* pair); // takes a pair out of its list
+    // Descriptive name: adds a pair to the box's list.
+    void addPair(cBroadPhasePair* pair); // adds a pair at the end of its list
+    // Descriptive name: takes a pair out of the box's list of pairs.
+    void removePair(cBroadPhasePair* pair); // takes a pair out of its list
     // Points the six edges at the instance's bounding box min and max.
-    void func_00150818(const t3vect* min, const t3vect* max);
-    void func_00123098(t4vect* box); // in ai/boarder
-    void func_00150848(); // sorts its pairs by the sort index of the other box's node
+    // Descriptive name: sets the corners the box takes its six ends from.
+    void setBounds(const t3vect* min, const t3vect* max);
+    void setBounds(const t4vect* min, const t4vect* max); // the same (0x1507E8)
+    // Descriptive name: sorts the box's pairs by the sort numbers of the other boxes' nodes.
+    void sortPairs(); // sorts its pairs by the sort index of the other box's node
 
     void setOwner(cBxSortObjNode* node) { Owner = node; }
+
+    void func_00123098(t4vect* box) { setBounds(box, box + 1); }
 
     /* 0x00 */ cBroadPhasePair* Pairs;
     /* 0x04 */ cBroadPhasePair* LastPair;
@@ -58,17 +65,19 @@ public:
     /* 0x84 */ cBxSortObjNode* Owner;
 };
 
-void func_001507E8(void* object, t4vect* first, t4vect* second);
-
 // The pairs, allocated as one block.
 class tOverlapPool {
 public:
     tOverlapPool(int count);
     ~tOverlapPool();
-    cBroadPhasePair* func_0014F720();
-    void func_0014F740(cBroadPhasePair* item);
-    cBroadPhasePair* func_0014F760(int index);
-    int func_0014F770(cBroadPhasePair* item);
+    // Descriptive name: takes a pair out of the pool.
+    cBroadPhasePair* allocate();
+    // Descriptive name: puts a pair back into the pool.
+    void free(cBroadPhasePair* item);
+    // Descriptive name: the pair with a number.
+    cBroadPhasePair* getPair(int index);
+    // Descriptive name: the number of a pair.
+    int getIndex(cBroadPhasePair* item);
 
     /* 0x00 */ int Capacity;
     /* 0x04 */ int Used;
@@ -79,9 +88,12 @@ public:
 // The edges along one axis.
 class tOverlapList {
 public:
-    void func_0014F780(tBroadPhaseEdge* item); // adds one at the end
-    void func_0014F7A8(tBroadPhaseEdge* item); // takes one out
-    void func_0014F7E0(tBroadPhaseEdge* item); // swaps one with the next
+    // Descriptive name: adds an edge at the end of the list.
+    void addLast(tBroadPhaseEdge* item); // adds one at the end
+    // Descriptive name: takes an edge out of the list.
+    void remove(tBroadPhaseEdge* item); // takes one out
+    // Descriptive name: makes an edge and the one after it change places.
+    void swapWithNext(tBroadPhaseEdge* item); // swaps one with the next
 
     /* 0x00 */ tBroadPhaseEdge* First;
     /* 0x04 */ tBroadPhaseEdge* Last;
@@ -92,8 +104,10 @@ class tOverlapIndexPool {
 public:
     tOverlapIndexPool(int count);
     ~tOverlapIndexPool();
-    int func_0014F920();
-    void func_0014F940(int index);
+    // Descriptive name: takes a free box number.
+    int allocate();
+    // Descriptive name: gives a box number back.
+    void free(int index);
 
     /* 0x00 */ int Capacity;
     /* 0x04 */ int Used;
@@ -111,18 +125,30 @@ class cAIUnknown30 {
 public:
     cAIUnknown30();
     ~cAIUnknown30();
-    int func_0014FA70(cBroadPhaseBox* box);    // adds a node's box to the list (returns its index)
-    void func_0014FB38(cBroadPhaseBox* box);   // removes it
-    void func_0014FD80(cBroadPhasePair* pair); // frees a pair
-    cBroadPhasePair* func_0014FDB8();          // makes one, at the end of the active ones
-    void func_0014FE18();                      // sorts all edges again
-    void func_0014FE68(cBroadPhaseBox* box);   // sorts a box again after it moved
-    void func_0014FEC8(int axis);
-    void func_0014FFC8(int axis, cBroadPhaseBox* box);
-    void func_00150248(int axis, tBroadPhaseEdge* edge); // an edge and its next one pass each other
-    int func_001503B0(int first, int second);            // the place of two boxes in Overlaps, first < second
-    tBoxOverlap* func_001503E0(int a, int b);
-    void func_00150428(); // sorts the pairs of every box, then the active ones
+    // Descriptive name: adds a box: gives it a number, enters its edges and finds what it overlaps.
+    int addBox(cBroadPhaseBox* box);    // adds a node's box to the list (returns its index)
+    // Descriptive name: takes out a box, with its edges and its pairs.
+    void removeBox(cBroadPhaseBox* box);   // removes it
+    // Descriptive name: takes a pair out of the active ones and frees it.
+    void removePair(cBroadPhasePair* pair); // frees a pair
+    // Descriptive name: takes a new pair and puts it at the end of the active ones.
+    cBroadPhasePair* addPair();          // makes one, at the end of the active ones
+    // Descriptive name: sorts the edges along all three axes.
+    void sortEdges();                      // sorts all edges again
+    // Descriptive name: moves a box's edges to their new places on all three axes.
+    void updateBox(cBroadPhaseBox* box);   // sorts a box again after it moved
+    // Descriptive name: sorts the edges along one axis.
+    void sortAxis(int axis);
+    // Descriptive name: moves a box's two edges to their new places on one axis.
+    void updateBoxAxis(int axis, cBroadPhaseBox* box);
+    // Descriptive name: notes that two boxes start or stop overlapping on an axis, and makes or removes their pair.
+    void changeOverlap(int axis, tBroadPhaseEdge* edge); // an edge and its next one pass each other
+    // Descriptive name: where the overlap of two boxes is in the table, the smaller number first.
+    int getOverlapIndex(int first, int second);            // the place of two boxes in Overlaps, first < second
+    // Descriptive name: the overlap of two boxes.
+    tBoxOverlap* getOverlap(int a, int b);
+    // Descriptive name: sorts the active pairs, and every box's own, by the sort numbers of their nodes.
+    void sortPairs(); // sorts the pairs of every box, then the active ones
 
     /* 0x00 */ int Capacity;
     /* 0x04 */ tOverlapIndexPool Indices;

@@ -16,8 +16,9 @@
 #include "ui/overlaydefaults.h"
 
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
-char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
-extern int D_0033F010; // counts the frames of the selected item's blinking, 0 to 40
+char* narrowText(char* dest, const unsigned short* src); // narrows a string
+// Descriptive name: Counts the frames of the selected mock-up item's blinking, 0 to 40.
+extern int gMockupBlinkTimer; // counts the frames of the selected item's blinking, 0 to 40
 
 // What an item shows (descriptive names; Type is an enum because its store doesn't alias the editor's int fields).
 enum eMockupItemType {
@@ -39,13 +40,20 @@ class cUnknown1D3BB0 {
 public:
     cUnknown1D3BB0();
     ~cUnknown1D3BB0();
-    void func_001D3BB0();                 // clears it
-    void func_001D3C00(int selected);     // draws it; the selected item blinks
-    void func_001D3E40();                 // steps the selected field up
-    void func_001D3F30();                 // steps the selected field down
-    void func_001D4020();                 // selects the next field
-    void func_001D40F0();                 // selects the previous field
-    void func_001D41C0(int field);        // selects a field
+    // Descriptive name: Empties the item.
+    void clear();                 // clears it
+    // Descriptive name: Draws the item and marks it when it's selected.
+    void render(int selected);     // draws it; the selected item blinks
+    // Descriptive name: Raises the selected field of the item.
+    void increaseField();                 // steps the selected field up
+    // Descriptive name: Lowers the selected field of the item.
+    void decreaseField();                 // steps the selected field down
+    // Descriptive name: Selects the next field of the item.
+    void nextField();                 // selects the next field
+    // Descriptive name: Selects the previous field of the item.
+    void previousField();                 // selects the previous field
+    // Descriptive name: Selects a field of the item.
+    void setField(int field);        // selects a field
     void func_001D41C8(float x, float y); // empty
     void func_001D41D0(float x, float y); // empty
 
@@ -71,22 +79,32 @@ class cUnknown1D42F0 {
 public:
     cUnknown1D42F0();
     ~cUnknown1D42F0();
-    void func_001D42F0(); // clears it
-    void func_001D4338(); // draws it
-    void func_001D4410(const char* name, int record, float x, float y, float scaleX, float scaleY, tARGB colour, int arg);
-    void func_001D4538(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
+    // Descriptive name: Empties the page.
+    void clear(); // clears it
+    // Descriptive name: Draws the items of the page.
+    void render(); // draws it
+    // Descriptive name: Adds a texture item to the page.
+    void addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY, tARGB colour, int arg);
+    // Descriptive name: Adds an item with a text from the text table to the page.
+    void addStringId(const char* name, int textId, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
-    void func_001D4660(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
+    // Descriptive name: Adds a text item to the page.
+    void addText(const char* name, const char* text, cFont* font, float x, float y, float scale, tARGB colour,
                        int align);
-    void func_001D4790();                 // the next item
-    void func_001D47C0();                 // the previous item
-    void func_001D47F0();                 // reads the pad
+    // Descriptive name: Selects the next item.
+    void nextItem();                 // the next item
+    // Descriptive name: Selects the previous item.
+    void previousItem();                 // the previous item
+    // Descriptive name: Handles the input of the editor.
+    void update();                 // reads the pad
     void func_001D4CE0(float x, float y); // sets Unknown109C and Unknown10A0
-    // Descriptive names: inline getters. Retail's hash order in func_001D47F0 shows two more pseudos than plain reads.
+    // Descriptive names: inline getters. Retail's hash order in update shows two more pseudos than plain reads.
     float getX() { return Unknown109C; }
     float getY() { return Unknown10A0; }
-    void func_001D4CF0();                 // shows it
-    void func_001D4D00();                 // hides it
+    // Descriptive name: Shows the editor.
+    void show();                 // shows it
+    // Descriptive name: Hides the editor.
+    void hide();                 // hides it
     void func_001D4D08();                 // calls func_001D41C8 of every item
     void func_001D4D78();                 // calls func_001D41D0 of every item
     void func_001D4DE8(int page);         // makes the test items
@@ -114,9 +132,9 @@ cUnknown1D3BB0::~cUnknown1D3BB0()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", clear__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D3BB0()
+void cUnknown1D3BB0::clear()
 {
     strcpy(Name, "");
     Type = MOCKUPITEM_NONE;
@@ -134,31 +152,31 @@ void cUnknown1D3BB0::func_001D3BB0()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D3C00__14cUnknown1D3BB0i);
+INCLUDE_ASM("ui/mockupeditor", render__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D3C00(int selected)
+void cUnknown1D3BB0::render(int selected)
 {
-    D_00337C58->Unknown724->func_001E9458(0x13);
-    D_00337FE8.func_0014EEE8(Colour);
+    cAppMan::TheAppMan->Unknown724->SetDrawLayer(0x13);
+    D_00337FE8.setColour(Colour);
     float alpha = 1.0f;
-    if (++D_0033F010 > 40) {
-        D_0033F010 = 0;
+    if (++gMockupBlinkTimer > 40) {
+        gMockupBlinkTimer = 0;
     }
-    if (selected && D_0033F010 > 30) {
+    if (selected && gMockupBlinkTimer > 30) {
         alpha = 0.4f;
     }
     D_00337FE8.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
-            func_0014EED0(func_001F9E50(D_00337C58->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
+            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
         } else {
-            func_0014EED0(func_001F9E50(D_00337C58->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
+            func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, Record), X, Y, UnknownC0, ScaleX, ScaleY);
         }
     } else {
         char text[0x80];
         strcpy(text, "");
         if (Type == MOCKUPITEM_STRINGID) {
-            func_0017CCF8(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), TextId));
+            narrowText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), TextId));
         } else if (Type == MOCKUPITEM_TEXT) {
             libc__strcpy_newlib_(text, Text);
         }
@@ -174,16 +192,16 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
             offset = -(width * 0.5f);
             break;
         }
-        Font->func_0019D3F0(Scale, X + offset, Y, text);
+        Font->textShadowed(Scale, X + offset, Y, text);
     }
 }
 #endif
 
 INCLUDE_RODATA("ui/mockupeditor", D_003924E8);
 
-INCLUDE_ASM("ui/mockupeditor", func_001D3E40__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", increaseField__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D3E40()
+void cUnknown1D3BB0::increaseField()
 {
     switch (Field) {
     case 0:
@@ -211,9 +229,9 @@ void cUnknown1D3BB0::func_001D3E40()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D3F30__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", decreaseField__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D3F30()
+void cUnknown1D3BB0::decreaseField()
 {
     switch (Field) {
     case 0:
@@ -241,85 +259,85 @@ void cUnknown1D3BB0::func_001D3F30()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4020__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", nextField__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D4020()
+void cUnknown1D3BB0::nextField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
         case 0:
-            func_001D41C0(1);
+            setField(1);
             break;
         case 1:
-            func_001D41C0(3);
+            setField(3);
             break;
         case 3:
-            func_001D41C0(4);
+            setField(4);
             break;
         case 4:
-            func_001D41C0(5);
+            setField(5);
             break;
         case 5:
-            func_001D41C0(0);
+            setField(0);
             break;
         }
     } else {
         switch (Field) {
         case 0:
-            func_001D41C0(1);
+            setField(1);
             break;
         case 1:
-            func_001D41C0(2);
+            setField(2);
             break;
         case 2:
-            func_001D41C0(0);
+            setField(0);
             break;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D40F0__14cUnknown1D3BB0);
+INCLUDE_ASM("ui/mockupeditor", previousField__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D40F0()
+void cUnknown1D3BB0::previousField()
 {
     if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
         case 0:
-            func_001D41C0(4);
+            setField(4);
             break;
         case 1:
-            func_001D41C0(0);
+            setField(0);
             break;
         case 3:
-            func_001D41C0(1);
+            setField(1);
             break;
         case 4:
-            func_001D41C0(3);
+            setField(3);
             break;
         case 5:
-            func_001D41C0(5);
+            setField(5);
             break;
         }
     } else {
         switch (Field) {
         case 0:
-            func_001D41C0(2);
+            setField(2);
             break;
         case 1:
-            func_001D41C0(0);
+            setField(0);
             break;
         case 2:
-            func_001D41C0(1);
+            setField(1);
             break;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D41C0__14cUnknown1D3BB0i);
+INCLUDE_ASM("ui/mockupeditor", setField__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
-void cUnknown1D3BB0::func_001D41C0(int field)
+void cUnknown1D3BB0::setField(int field)
 {
     Field = field;
 }
@@ -344,8 +362,8 @@ INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D42F0);
 cUnknown1D42F0::cUnknown1D42F0()
 {
     func_001D4CE0(0.0f, 0.0f);
-    func_001D4D00();
-    func_001D42F0();
+    hide();
+    clear();
 }
 #endif
 
@@ -356,41 +374,41 @@ cUnknown1D42F0::~cUnknown1D42F0()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D42F0__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", clear__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D42F0()
+void cUnknown1D42F0::clear()
 {
     Current = 0;
     Count = 0;
     for (int i = 0; i < 20; i++) {
-        Items[i].func_001D3BB0();
+        Items[i].clear();
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4338__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", render__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4338()
+void cUnknown1D42F0::render()
 {
     if (Count > 0 && Visible) {
         D_00337FE8.Colour.A = 1.0f;
-        D_00337C58->Unknown60
-            ->func_0019D3F0(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
+        cAppMan::TheAppMan->Unknown60
+            ->textShadowed(0.82f, 18.0f, 445.0f, "PRESS START TO EXIT MOCKUP EDITOR");
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
-                Items[i].func_001D3C00(1);
+                Items[i].render(1);
             } else {
-                Items[i].func_001D3C00(0);
+                Items[i].render(0);
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4410__14cUnknown1D42F0PCciffffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addTexture__14cUnknown1D42F0PCciffffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a texture.
-void cUnknown1D42F0::func_001D4410(const char* name, int record, float x, float y, float scaleX, float scaleY,
+void cUnknown1D42F0::addTexture(const char* name, int record, float x, float y, float scaleX, float scaleY,
                                    tARGB colour, int arg)
 {
     Items[Count].Type = MOCKUPITEM_TEXTURE;
@@ -406,10 +424,10 @@ void cUnknown1D42F0::func_001D4410(const char* name, int record, float x, float 
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4538__14cUnknown1D42F0PCciP5cFontfffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addStringId__14cUnknown1D42F0PCciP5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a string id's text.
-void cUnknown1D42F0::func_001D4538(const char* name, int textId, cFont* font, float x, float y, float scale,
+void cUnknown1D42F0::addStringId(const char* name, int textId, cFont* font, float x, float y, float scale,
                                    tARGB colour,
                                    int align)
 {
@@ -426,10 +444,10 @@ void cUnknown1D42F0::func_001D4538(const char* name, int textId, cFont* font, fl
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4660__14cUnknown1D42F0PCcT1P5cFontfffG5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", addText__14cUnknown1D42F0PCcT1P5cFontfffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a text.
-void cUnknown1D42F0::func_001D4660(const char* name, const char* text, cFont* font, float x, float y, float scale,
+void cUnknown1D42F0::addText(const char* name, const char* text, cFont* font, float x, float y, float scale,
                                    tARGB colour, int align)
 {
     Items[Count].Type = MOCKUPITEM_TEXT;
@@ -445,9 +463,9 @@ void cUnknown1D42F0::func_001D4660(const char* name, const char* text, cFont* fo
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4790__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", nextItem__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4790()
+void cUnknown1D42F0::nextItem()
 {
     if (Count != 0) {
         Current++;
@@ -458,9 +476,9 @@ void cUnknown1D42F0::func_001D4790()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D47C0__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", previousItem__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D47C0()
+void cUnknown1D42F0::previousItem()
 {
     if (Count != 0) {
         Current--;
@@ -471,18 +489,18 @@ void cUnknown1D42F0::func_001D47C0()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D47F0__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", update__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D47F0()
+void cUnknown1D42F0::update()
 {
-    cPadDevice* pad = D_00337C58->Pads->GetPad(0);
+    cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(0);
     int held = pad->Unknown10;
     int pressed = held & ~pad->Unknown0C;
     if (!Visible) {
         if (!(held & 0x400) || !(pressed & 0x100)) {
             return;
         }
-        func_001D4CF0();
+        show();
     }
     int steps = 1;
     if (held & 0x200) {
@@ -493,62 +511,62 @@ void cUnknown1D42F0::func_001D47F0()
     }
     if (!(held & 0x2400)) {
         if (pressed & 2) {
-            Items[Current].func_001D41C0(1);
+            Items[Current].setField(1);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3E40();
+                Items[Current].increaseField();
             }
         }
         if (pressed & 1) {
-            Items[Current].func_001D41C0(1);
+            Items[Current].setField(1);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3F30();
+                Items[Current].decreaseField();
             }
         }
         if (pressed & 4) {
-            Items[Current].func_001D41C0(0);
+            Items[Current].setField(0);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3E40();
+                Items[Current].increaseField();
             }
         }
         if (pressed & 8) {
-            Items[Current].func_001D41C0(0);
+            Items[Current].setField(0);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3F30();
+                Items[Current].decreaseField();
             }
         }
     }
     if (held & 0x400) {
         if (pressed & 2) {
-            Items[Current].func_001D41C0(4);
+            Items[Current].setField(4);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3E40();
+                Items[Current].increaseField();
             }
         }
         if (pressed & 1) {
-            Items[Current].func_001D41C0(4);
+            Items[Current].setField(4);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3F30();
+                Items[Current].decreaseField();
             }
         }
         if (pressed & 4) {
-            Items[Current].func_001D41C0(3);
+            Items[Current].setField(3);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3E40();
+                Items[Current].increaseField();
             }
         }
         if (pressed & 8) {
-            Items[Current].func_001D41C0(3);
+            Items[Current].setField(3);
             for (int i = 0; i < steps; i++) {
-                Items[Current].func_001D3F30();
+                Items[Current].decreaseField();
             }
         }
     }
     if (held & 0x2000) {
         if (pressed & 4) {
-            func_001D4790();
+            nextItem();
         }
         if (pressed & 8) {
-            func_001D47C0();
+            previousItem();
         }
     }
     if (pressed & 0x10) {
@@ -561,7 +579,7 @@ void cUnknown1D42F0::func_001D47F0()
         func_001D4D78();
     }
     if (pressed & 0x80) {
-        func_001D4D00();
+        hide();
     }
 }
 #endif
@@ -575,17 +593,17 @@ void cUnknown1D42F0::func_001D4CE0(float x, float y)
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4CF0__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", show__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4CF0()
+void cUnknown1D42F0::show()
 {
     Visible = 1;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4D00__14cUnknown1D42F0);
+INCLUDE_ASM("ui/mockupeditor", hide__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-void cUnknown1D42F0::func_001D4D00()
+void cUnknown1D42F0::hide()
 {
     Visible = 0;
 }
@@ -617,11 +635,11 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {
-        func_001D4660("test text", "tuvwxyz", D_00337C58->Unknown60, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
-        func_001D4660("test2", "SHOWOFF STATS", D_00337C58->Unknown5C, 70.0f, 150.0f, 1.3f,
+        addText("test text", "tuvwxyz", cAppMan::TheAppMan->Unknown60, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addText("test2", "SHOWOFF STATS", cAppMan::TheAppMan->Unknown5C, 70.0f, 150.0f, 1.3f,
                       tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
-        func_001D4538("string ID", 0x1E4, D_00337C58->Unknown60, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
-        func_001D4410("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addStringId("string ID", 0x1E4, cAppMan::TheAppMan->Unknown60, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        addTexture("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }
 #endif
@@ -642,7 +660,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D5040__FPvffiff);
 void func_001D5040(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 
@@ -651,13 +669,13 @@ INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
 // The same code as operator delete, once more.
 void func_001D5058(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -677,4 +695,4 @@ void cUnknown337FE8::func_001D5098(float a, float r, float g, float b)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-int D_0033F010 = 0; // counts the frames of the selected item's blinking, 0 to 40
+int gMockupBlinkTimer = 0; // counts the frames of the selected item's blinking, 0 to 40

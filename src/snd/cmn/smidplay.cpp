@@ -18,17 +18,17 @@ int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
     } else if (*reinterpret_cast<const int*>(data) == 0x7844494D) {
         data += 4;
     }
-    D_003507F0.lasthandle += 0x20;
-    if (D_003507F0.lasthandle < 0) {
-        D_003507F0.lasthandle = 0;
+    sndms.lasthandle += 0x20;
+    if (sndms.lasthandle < 0) {
+        sndms.lasthandle = 0;
     }
     for (i = 0; i < 16; i++) {
-        SNDSEQINSTANCE* seq = &D_003507F0.ssi[i];
+        SNDSEQINSTANCE* seq = &sndms.ssi[i];
         if (seq->seqhandle < 0) {
             seq->miditick = 0;
             seq->servertick = 0;
             seq->tempo = (opts->tempomult * 100) >> 12;
-            seq->seqhandle = D_003507F0.lasthandle | i;
+            seq->seqhandle = sndms.lasthandle | i;
             seq->psongpos = reinterpret_cast<unsigned char*>(const_cast<char*>(data));
             seq->bhandle = bank;
             seq->drumbhandle = drumbank;

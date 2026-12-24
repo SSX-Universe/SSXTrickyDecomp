@@ -1,14 +1,14 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "keyframeanim.h"
+#include "gamedelete.h"
 #include "math/eamath.h"
-#include "ai/aiworld.h"
+#include "object/objunknown346488.h"
 #include "bx/bxobjnode.h"
 #include "object/keyframeanim.h"
 #include "realmem.h"
 #include "string.h"
 
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);
@@ -53,7 +53,7 @@ void cMeshAnimFrame::writeToReplayFrame(cBxReplayFrame* data)
     StateMarker = 0xDEADBEF2;
     StateSize = 0x48;
     data->write(reinterpret_cast<const char*>(this), 0x48);
-    int offset = reinterpret_cast<int>(AnimRecord) - D_00346488.Resolver.RefMan.Header->Unknown6C;
+    int offset = reinterpret_cast<int>(AnimRecord) - gCourseData.Resolver.RefMan.Header->Unknown6C;
     data->write(reinterpret_cast<const char*>(&offset), 4);
 }
 #endif
@@ -65,7 +65,7 @@ void cMeshAnimFrame::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(this), 0x48);
     int offset;
     data->read(reinterpret_cast<char*>(&offset), 4);
-    AnimRecord = reinterpret_cast<const tAnimRecord*>(D_00346488.Resolver.RefMan.Header->Unknown6C + offset);
+    AnimRecord = reinterpret_cast<const tAnimRecord*>(gCourseData.Resolver.RefMan.Header->Unknown6C + offset);
 }
 #endif
 
@@ -113,9 +113,9 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t4Vector& position, co
     float cosY;
     float sinZ;
     float cosZ;
-    func_00250C10(angles.Vector.X, &sinX, &cosX);
-    func_00250C10(angles.Vector.Y, &sinY, &cosY);
-    func_00250C10(angles.Vector.Z, &sinZ, &cosZ);
+    fSinCos(angles.Vector.X, &sinX, &cosX);
+    fSinCos(angles.Vector.Y, &sinY, &cosY);
+    fSinCos(angles.Vector.Z, &sinZ, &cosZ);
     float sinXsinY = sinX * sinY;
     float cosXsinZ = cosX * sinZ;
     matrix.Rows[0].Vector.X = cosY * cosZ;
@@ -195,31 +195,14 @@ cAnimSegment* cAnimChannel::nextSegment(int& seg, const float time)
 #endif
 
 INCLUDE_ASM("object/keyframeanim", getFocalLength__C13cCamAnimFrameRf);
-#ifdef SKIP_ASM
-void cCamAnimFrame::getFocalLength(float& focalLength) const
-{
-    focalLength = Vals[11];
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", getAngles__C13cCamAnimFrameR8t3Vector);
 
 INCLUDE_ASM("object/keyframeanim", getPosition__C13cCamAnimFrameR8t4Vector);
 
 INCLUDE_ASM("object/keyframeanim", setAnimRecord__13cCamAnimFrameP11tAnimRecordf);
-#ifdef SKIP_ASM
-void cCamAnimFrame::setAnimRecord(tAnimRecord* record, float time)
-{
-    AnimRecord = record;
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", _$_13cCamAnimFrame);
-#ifdef SKIP_ASM
-cCamAnimFrame::~cCamAnimFrame()
-{
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFrame);
 
@@ -234,52 +217,20 @@ INCLUDE_ASM("object/keyframeanim", __tf13cCamAnimFrame);
 INCLUDE_ASM("object/keyframeanim", getFrameMatrix__C14cMeshAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", init__14cMeshAnimFrame);
-#ifdef SKIP_ASM
-void cMeshAnimFrame::init()
-{
-    FrameMatrix = t4Matrix::Identity;
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", _$_14cMeshAnimFrame);
-#ifdef SKIP_ASM
-cMeshAnimFrame::~cMeshAnimFrame()
-{
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", __tf14cMeshAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", _$_10cAnimFrame);
-#ifdef SKIP_ASM
-cAnimFrame::~cAnimFrame()
-{
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", __tf10cAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", func_001CBAF8__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001CBAF8(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("object/keyframeanim", D_00391BA0);
 

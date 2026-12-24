@@ -15,14 +15,14 @@ int func_002BAC78(VoxDat* bank, int key)
     if (bank->Format == 0x803) {
         func_002BC738(bank, &b8, &b9);
         for (i = 0; i < 8; i++) {
-            if (D_00348E08[i].bank && D_00348E08[i].bank->b9 == b9 && D_00348E08[i].bank->b8 == b8) {
+            if (gEventDats[i].bank && gEventDats[i].bank->b9 == b9 && gEventDats[i].bank->b8 == b8) {
                 return result;
             }
         }
         for (i = 0; i < 8; i++) {
-            if (D_00348E08[i].bank == 0) {
-                D_00348E08[i].bank = bank;
-                D_00348E08[i].value = key;
+            if (gEventDats[i].bank == 0) {
+                gEventDats[i].bank = bank;
+                gEventDats[i].value = key;
                 result = 1;
                 break;
             }

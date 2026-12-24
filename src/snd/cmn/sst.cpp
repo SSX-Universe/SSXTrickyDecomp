@@ -57,7 +57,7 @@ int SNDSTRMI_destroyall(void)
 {
     int i;
 
-    for (i = 0; i < D_00350FB8.sso.set.maxstreams; i++) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         SNDSTRM_destroy(i);
     }
     return 0;
@@ -68,10 +68,10 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 #ifdef SKIP_ASM
 SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle)
 {
-    if (handle >= D_00350FB8.sso.set.maxstreams || handle < 0) {
+    if (handle >= sndgs.sso.set.maxstreams || handle < 0) {
         return 0;
     }
-    return D_00350768[handle];
+    return sndss[handle];
 }
 #endif
 
@@ -80,7 +80,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_removerequest);
 // Takes a request out of its stream's array, closing the gap it leaves.
 void SNDSTRMI_removerequest(int request)
 {
-    SNDSTREAMCHANNEL* stream = D_00350768[request & 0xFF];
+    SNDSTREAMCHANNEL* stream = sndss[request & 0xFF];
     int kept = 0;
     int i;
 
@@ -109,7 +109,7 @@ void SNDSTRMI_releasecallback(void* frames, void* clientdata)
 {
     unsigned char* chunk = static_cast<unsigned char**>(frames)[-1];
 
-    STREAM_release(D_00350768[*chunk]->streamhandle, chunk);
+    STREAM_release(sndss[*chunk]->streamhandle, chunk);
 }
 #endif
 
@@ -155,7 +155,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 // restarts when the format or the attributes change; if it is playing, once it has run dry.
 int SNDSTRMI_parseheader(int handle, void* chunk)
 {
-    SNDSTREAMCHANNEL* stream = D_00350768[handle];
+    SNDSTREAMCHANNEL* stream = sndss[handle];
     SNDSTREAMREQUEST* request = &stream->Unknown00[stream->Unknown17];
     SNDSAMPLEDESC desc;
     SNDUSERDATACBINFO info;
@@ -173,8 +173,8 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
         info.sndstrmrequest = request->sndrequesthandle;
         stream->newsa.puserdata[i] = 0;
         stream->newsa.userdatasize[i++] = 0;
-        for (j = 0; j < D_00350FB8.numuserdataclients; j++) {
-            D_00350FB8.userdataclient[j](&info);
+        for (j = 0; j < sndgs.numuserdataclients; j++) {
+            sndgs.userdataclient[j](&info);
         }
     }
     STREAM_release(stream->streamhandle, chunk);
@@ -208,7 +208,7 @@ void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
+// 89.4%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -229,7 +229,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         packet.psamples[i] = samples + *offsets++;
     }
     request = &stream->Unknown00[stream->Unknown17];
-    if (packet.numframes == 0) {
+    if (static_cast<int>(packet.numframes) == 0) {
         request->Unknown20++;
         STREAM_release(stream->streamhandle, chunk);
         return;
@@ -267,7 +267,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsechunk);
 // Handles one chunk of a stream's file; 0 when it was a header.
 int SNDSTRMI_parsechunk(int handle, void* chunk)
 {
-    SNDSTREAMCHANNEL* stream = D_00350768[handle];
+    SNDSTREAMCHANNEL* stream = sndss[handle];
     int type = *static_cast<int*>(chunk);
 
     if (type == 0x6C444353) { // "SCDl", data
@@ -333,8 +333,8 @@ void SNDSTRMI_service(void)
     int i;
 
     SNDSYS_entercritical();
-    for (i = 0; i < D_00350FB8.sso.set.maxstreams; i++) {
-        SNDSTREAMCHANNEL* stream = D_00350768[i];
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        SNDSTREAMCHANNEL* stream = sndss[i];
         int space;
         int more;
 
@@ -383,8 +383,8 @@ int SNDSTRMI_numcreated(void)
     int count = 0;
     int i;
 
-    for (i = 0; i < D_00350FB8.sso.set.maxstreams; i++) {
-        if (D_00350768[i] != 0) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        if (sndss[i] != 0) {
             count++;
         }
     }
@@ -404,12 +404,12 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
     int packetsize;
     int i;
 
-    for (i = 0; i < D_00350FB8.sso.set.maxstreams; i++) {
-        if (D_00350768[i] == 0) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
+        if (sndss[i] == 0) {
             break;
         }
     }
-    if (i >= D_00350FB8.sso.set.maxstreams) {
+    if (i >= sndgs.sso.set.maxstreams) {
         return -9;
     }
     stream = static_cast<SNDSTREAMCHANNEL*>(buffer);
@@ -443,9 +443,9 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packets, void* buffer, 
     stream->po = *opts;
     if (SNDSTRMI_numcreated() == 0) {
         iSNDserveraddclient(SNDSTRMI_service);
-        D_00350FB8.streamrestore = SNDSTRMI_destroyall;
+        sndgs.streamrestore = SNDSTRMI_destroyall;
     }
-    D_00350768[i] = stream;
+    sndss[i] = stream;
     stream->newsa.ptsdata[0] = 0;
     SNDSTRM_purge(i);
     return i;
@@ -519,12 +519,12 @@ int SNDSTRM_destroy(int handle)
     SNDSTRM_purge(handle);
     if (SNDSTRMI_numcreated() == 1) {
         iSNDserverremoveclient(SNDSTRMI_service);
-        D_00350FB8.streamrestore = 0;
+        sndgs.streamrestore = 0;
     }
     SNDPKTPLAY_destroy(stream->packetinstancehandle);
     streamhandle = stream->streamhandle;
     fromtap = stream->fromtap;
-    D_00350768[handle] = 0;
+    sndss[handle] = 0;
     if (fromtap == 0) {
         STREAM_destroy(streamhandle);
     }

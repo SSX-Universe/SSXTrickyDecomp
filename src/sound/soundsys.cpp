@@ -9,7 +9,7 @@ INCLUDE_ASM("sound/soundsys", __9cSoundSys14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cSoundSys::cSoundSys(eSOUNDDEF_MODE mode)
 {
-    D_003436F8 = this;
+    SoundSys = this;
     pManager = cSoundManager::Construct();
     pManager->Init(mode);
 }
@@ -21,7 +21,7 @@ cSoundSys::~cSoundSys()
 {
     pManager->Shutdown();
     delete pManager;
-    D_003436F8 = 0;
+    SoundSys = 0;
 }
 #endif
 

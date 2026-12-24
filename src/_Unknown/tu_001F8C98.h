@@ -39,7 +39,8 @@ public:
     void func_001F9C18(int file, int async);
 
     tOverlayRecord* func_001F9E78(int index);
-    void func_001F9E90(int to, int from);
+    // Descriptive name: Copies one picture's record to another.
+    void copyPicture(int to, int from);
     void func_001F9EE8(int index, const tOverlayRecord& picture);
     void func_001F9F38(); // makes the textures that are replaced later
 

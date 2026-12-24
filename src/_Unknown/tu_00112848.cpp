@@ -25,15 +25,15 @@ INCLUDE_ASM("_Unknown/tu_00112848", func_001128B8__3cAI);
 void cAI::func_001128B8()
 {
     for (int i = 0; i < Unknown88; i++) {
-        Boarders[i]->func_0011A7A8();
+        Boarders[i]->resetEffects();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00112848", func_00112920__3cAI);
+INCLUDE_ASM("_Unknown/tu_00112848", updateModelLoad__3cAI);
 #ifdef SKIP_ASM
 // Loads the riders' models one after the other, and shows the loading overlay meanwhile.
-void cAI::func_00112920()
+void cAI::updateModelLoad()
 {
     if (Unknown4F8 == 0) {
         return;
@@ -44,50 +44,50 @@ void cAI::func_00112920()
         Unknown4FC = 0;
         tUnknown201A98 flags;
         flags.func_00201A98();
-        Unknown500 = Unknown124.func_00201E68(Boarders[Unknown4FC], 1, flags);
+        Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
     }
     if (Unknown500 >= 0) {
         busy = true;
-        if (!Unknown124.func_00201D30(Unknown500)) {
+        if (!Unknown124.isLoaded(Unknown500)) {
             idle = false;
         } else if (Unknown4FC >= 0) {
-            Unknown124.func_002021F8(Unknown500);
-            Unknown124.func_00201C20(Unknown500);
+            Unknown124.finishLoad(Unknown500);
+            Unknown124.cancel(Unknown500);
             Unknown4FC++;
             if (Unknown4FC < Unknown88) {
                 idle = false;
                 tUnknown201A98 flags;
                 flags.func_00201A98();
-                Unknown500 = Unknown124.func_00201E68(Boarders[Unknown4FC], 1, flags);
+                Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
             } else {
                 Unknown4FC = -1;
                 Unknown500 = -1;
             }
         }
     }
-    int animations = D_003211A8.func_00158FC0();
-    bool sounds = D_00343050->func_00235710();
+    int animations = D_003211A8.isLoaded();
+    bool sounds = gpBXAudio->IsScriptLineReady();
     if (animations != 0 && idle && sounds) {
-        D_00337C58->Unknown730->Unknown38->func_001A7860(8, -1);
+        cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(8, -1);
         if (busy && Unknown500 >= 0) {
-            Unknown124.func_00201D30(Unknown500);
-            Unknown124.func_002021F8(Unknown500);
-            Unknown124.func_00201C20(Unknown500);
+            Unknown124.isLoaded(Unknown500);
+            Unknown124.finishLoad(Unknown500);
+            Unknown124.cancel(Unknown500);
             Unknown500 = -1;
         }
         Unknown4F8 = 0;
     } else {
-        D_00337C58->Unknown730->Unknown38->func_001A7848(8, -1);
+        cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(8, -1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00112848", func_00112AF0__15cPreRaceHandlerR3cAI);
+INCLUDE_ASM("_Unknown/tu_00112848", isBeginner__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-int cPreRaceHandler::func_00112AF0(cAI& ai)
+int cPreRaceHandler::isBeginner(cAI& ai)
 {
     for (int i = 0; i < ai.Unknown7C; i++) {
-        if (D_0032B390.func_00164840(ai.Unknown8C[i]->Unknown464->Unknown65) >= 8) {
+        if (D_0032B390.getRank(ai.Unknown8C[i]->Unknown464->Unknown65) >= 8) {
             return 1;
         }
     }

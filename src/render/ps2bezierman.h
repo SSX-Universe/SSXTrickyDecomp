@@ -25,7 +25,7 @@ struct tPatchRecord {
 // The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
 class cBezierMan {
 public:
-    virtual ~cBezierMan();
+    virtual ~cBezierMan() {}
     virtual void Init() = 0;
     virtual void Purge() = 0;
     virtual void SetNearLOD(float lod) = 0;
@@ -42,7 +42,7 @@ public:
     virtual void ClearPatches() = 0;
     virtual void DrawPatches(cPS2GraphicsMan* gfxMan) = 0;
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag) = 0;
-    virtual void func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+    virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
 };
 
@@ -52,7 +52,7 @@ struct tPatchCacheRef {
     /* 0x4 */ int Second;
 };
 
-// An entry of the queue at 0x30 (func_001D9EB8's arguments).
+// An entry of the queue at 0x30 (QueueProjectiveTexture's arguments).
 struct tQueuedEntry {
     /* 0x00 */ t4Vector Vector;
     /* 0x10 */ t4Matrix First;
@@ -91,38 +91,45 @@ struct tPatchList {
 // The PS2 patch renderer. Only the members used by decompiled code are declared.
 class cPS2BezierMan : public cBezierMan {
 public:
+    // The programs' constants for each kind of patch.
+    unsigned int func_001DB8B0() { return Unknown534[0]; }
+    unsigned int func_001DB8A8() { return Unknown534[1]; }
+    unsigned int func_001DB8A0() { return Unknown534[2]; }
+    unsigned int func_001DB898() { return Unknown534[3]; }
+
     cPS2BezierMan();
     virtual ~cPS2BezierMan();
     virtual void Init();
     virtual void Purge();
-    virtual void SetNearLOD(float lod);
-    virtual void SetFarLOD(float lod);
-    virtual float GetNearLOD();
-    virtual float GetFarLOD();
-    virtual void SetLmapStart(int start);
-    virtual void EnableWireMode(bool enable);
-    virtual void EnableLightMaps(bool enable);
-    virtual void EnableShadows(bool enable);
-    virtual bool IsWireModeEnabled();
-    virtual bool IsLightMapsEnabled();
-    virtual bool IsShadowsEnabled();
+    virtual void SetNearLOD(float lod) { mNearLODcm = lod; }
+    virtual void SetFarLOD(float lod) { mFarLODcm = lod; }
+    virtual float GetNearLOD() { return mNearLODcm; }
+    virtual float GetFarLOD() { return mFarLODcm; }
+    virtual void SetLmapStart(int start) { mLmapStart = start; }
+    virtual void EnableWireMode(bool enable) { mWireModeEnabled = enable; }
+    virtual void EnableLightMaps(bool enable) { mLightMapsEnabled = enable; }
+    virtual void EnableShadows(bool enable) { mShadowsEnabled = enable; }
+    virtual bool IsWireModeEnabled() { return mWireModeEnabled; }
+    virtual bool IsLightMapsEnabled() { return mLightMapsEnabled; }
+    virtual bool IsShadowsEnabled() { return mShadowsEnabled; }
     virtual void ClearPatches();
     virtual void DrawPatches(cPS2GraphicsMan* gfxMan);
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
-    virtual void func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+    // Descriptive name: Adds a projective texture to the queue for the patches.
+    virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index);
     // Unnamed: allocates the patch pool and clears the lists (Init).
-    void func_001DB150();
+    // Descriptive name: Allocates the patch pool and clears the patch lists.
+    void InitPatchPool();
     // Unnamed: frees the patch pool.
-    void func_001DB1C8();
-    void func_001DB1E8();
-    void func_001DB4F8();
-    // The programs' constants for each kind of patch.
-    unsigned int func_001DB898();
-    unsigned int func_001DB8A0();
-    unsigned int func_001DB8A8();
-    unsigned int func_001DB8B0();
-    void func_001DB530(float*& table);
+    // Descriptive name: Frees the patch pool.
+    void PurgePatchPool();
+    // Descriptive name: Allocates and fills the bezier tables.
+    void InitTables();
+    // Descriptive name: Frees the bezier tables.
+    void PurgeTables();
+    // Descriptive name: Fills a table with t cubed, t squared, t and 1 for each step.
+    void FillBasisTable(float*& table);
     void func_001DA5C8(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
 
     /* 0x004 */ char Unknown04[0xC];

@@ -20,12 +20,12 @@ int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned in
     if (SNDBANKI_valid(bank) < 0) {
         return -8;
     }
-    ppatch = SNDBANKI_getppatch(D_00350FB8.banklist[bank].phdr, patch);
+    ppatch = SNDBANKI_getppatch(sndgs.banklist[bank].phdr, patch);
     if (ppatch == 0) {
         return -8;
     }
     SNDSYS_entercritical();
-    SNDI_patchtohdr(D_00350FB8.banklist[bank].phdr, static_cast<TAGGEDPATCH*>(ppatch), sampleformat, attributes,
+    SNDI_patchtohdr(sndgs.banklist[bank].phdr, static_cast<TAGGEDPATCH*>(ppatch), sampleformat, attributes,
                     reinterpret_cast<SNDSAMPLEDESC*>(samples));
     for (i = 0; i < sampleformat->channels; i++) {
         if (attributes->ptsdata[i] != 0) {

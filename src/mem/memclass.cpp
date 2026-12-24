@@ -5,14 +5,14 @@
 #include "realthread.h"
 #include "stdio.h"
 
-extern int D_003BB978; // the default memory flags
+extern int mb_default; // the default memory flags
 #endif
 
 INCLUDE_ASM("mem/memclass", func_002CD250);
 #ifdef SKIP_ASM
 void func_002CD250(void)
 {
-    MEM_fill(D_0034EFF8, 0, sizeof(D_0034EFF8));
+    MEM_fill(memclass, 0, sizeof(memclass));
 }
 #endif
 
@@ -44,7 +44,7 @@ int func_002CD278(int classID, const char* name, void* memory, int size, int min
                   flags, bottom, top);
     sprintf(buf, "%s HIGH", name);
     MEM_initblock(top, buf, 0, infosize, flags | 0x8010, block, 0);
-    D_0034EFF8[classID & 0xF] = mem;
+    memclass[classID & 0xF] = mem;
     MEM_fill(mem, 0, sizeof(MEMCLASS));
     libc__strcpy_newlib_(mem->name, name);
     mem->bottomblock = bottom;
@@ -77,13 +77,13 @@ int MEMCLASS_remove(int classID)
     MEMCLASS* mem;
     int result = 0;
     classID &= 0xF;
-    mem = D_0034EFF8[classID];
+    mem = memclass[classID];
     if (mem) {
         if (mem->mutex) {
             func_002CF4B0(mem->mutex);
         }
         MEM_fill(mem, 0, sizeof(MEMCLASS));
-        D_0034EFF8[classID] = 0;
+        memclass[classID] = 0;
         result = 1;
     }
     return result;
@@ -95,7 +95,7 @@ INCLUDE_ASM("mem/memclass", func_002CD570);
 // Frees every block of a class but its end blocks.
 void func_002CD570(int classID)
 {
-    MEMBLOCK* block = D_0034EFF8[classID & 0xF]->bottomblock;
+    MEMBLOCK* block = memclass[classID & 0xF]->bottomblock;
     while (block) {
         if (!(block->type & 0x8000)) {
             REAL__MEM_free(block + 1);
@@ -111,7 +111,7 @@ INCLUDE_ASM("mem/memclass", func_002CD5D8);
 int func_002CD5D8(void)
 {
     int i;
-    for (i = 3; i < 16 && D_0034EFF8[i] != 0; i++) {
+    for (i = 3; i < 16 && memclass[i] != 0; i++) {
     }
     return i;
 }
@@ -124,7 +124,7 @@ INCLUDE_ASM("mem/memclass", func_002CD620);
 // the largest size of all, so it ends the walk.
 int func_002CD620(void)
 {
-    FREEBLOCK* block = D_0034EFF8[D_003BB978 & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
     FREEBLOCK* found = 0;
     int largest = 0;
     for (;;) {
@@ -147,7 +147,7 @@ INCLUDE_ASM("mem/memclass", func_002CD6B0);
 // func_002CD620 for the class of classID.
 int func_002CD6B0(int classID)
 {
-    FREEBLOCK* block = D_0034EFF8[classID & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[classID & 0xF]->freehead.nextfree;
     FREEBLOCK* found = 0;
     int largest = 0;
     for (;;) {
@@ -170,7 +170,7 @@ INCLUDE_ASM("mem/memclass", MEM_totalunused);
 // The total free memory of the default class.
 int MEM_totalunused(void)
 {
-    FREEBLOCK* block = D_0034EFF8[D_003BB978 & 0xF]->freehead.nextfree;
+    FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
     int total;
     for (total = 0; block->signature != 0x4253; block = block->nextfree) {
         total += block->size - 16;

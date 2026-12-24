@@ -15,11 +15,11 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern cMenuSys D_00337E08;
-extern char D_00337DE8[]; // the caption of the debug menu's second line
+// Descriptive name: The caption of the debug menu's second line.
+extern char gDebugMenuCaption[]; // the caption of the debug menu's second line
 
 void bxLogPrint(char* format, ...);
-void func_00180350(cGame* game);
+void divideScreen(cGame* game);
 
 static const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
     { "FullScreen", 0 },
@@ -55,9 +55,9 @@ cResolutionMenu::cResolutionMenu()
 {
     addItem(&Title, -1);
     addItem(&Space, -1);
-    for (int i = 0; i < D_00337C58->Unknown724->GetNumDisplayModes(); i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown724->GetNumDisplayModes(); i++) {
         cCommandMenuItem* item = &Modes[i];
-        const char* name = D_00337C58->Unknown724->GetDisplayModeName(i);
+        const char* name = cAppMan::TheAppMan->Unknown724->GetDisplayModeName(i);
         item->ID = i;
         item->setCaption(name);
         addItem(item, -1);
@@ -70,7 +70,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__15cResolutionMenuP8cMenuSys);
 void cResolutionMenu::onGainFocus(cMenuSys* menuSys)
 {
     cMenu::onGainFocus(menuSys);
-    int mode = D_00337C58->Unknown724->GetDisplayMode();
+    int mode = cAppMan::TheAppMan->Unknown724->GetDisplayMode();
     for (int i = 0; i < NumItems; i++) {
         if (Items[i]->canHaveFocus() && Items[i]->ID == mode) {
             setFocus(i);
@@ -83,9 +83,9 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__15cResolutionMenuP9cMenuItemi);
 #ifdef SKIP_ASM
 tMIR cResolutionMenu::onCommand(cMenuItem* item, int command)
 {
-    D_00337C58->Unknown724->SetDisplayMode(item->ID);
-    func_00180350(D_00337C58->Unknown730);
-    D_00337C58->Pads->func_0017A658();
+    cAppMan::TheAppMan->Unknown724->SetDisplayMode(item->ID);
+    divideScreen(cAppMan::TheAppMan->Unknown730);
+    cAppMan::TheAppMan->Pads->func_0017A658();
     return MIR_PopMenu;
 }
 #endif
@@ -112,16 +112,16 @@ cRenderOptionsMenu::cRenderOptionsMenu()
       DisplayFormatItem(3, &DisplayFormat, "Display Mode", 3, DisplayFormatNames),
       ResolutionItem(&ResolutionMenu, "Resolution")
 {
-    SnowFall = D_00337C58->Unknown730->Unknown74;
+    SnowFall = cAppMan::TheAppMan->Unknown730->Unknown74;
     SplitScreen = true;
-    Brightness = D_00337C58->Unknown724->FilterBrightness;
-    DisplayFormat = D_00337C58->Unknown724->GetTVDisplayFormat().mDisplayFormat;
+    Brightness = cAppMan::TheAppMan->Unknown724->FilterBrightness;
+    DisplayFormat = cAppMan::TheAppMan->Unknown724->GetTVDisplayFormat().mDisplayFormat;
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&ResolutionItem, -1);
     addItem(&BezierItem, -1);
     addItem(&SnowFallItem, -1);
-    if (D_00337C58->Unknown730->Unknown298 == 2) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown298 == 2) {
         addItem(&SplitScreenItem, -1);
     }
     addItem(&BrightnessItem, -1);
@@ -135,17 +135,17 @@ void cRenderOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 0:
-        D_00337C58->Unknown730->Unknown74 = SnowFall;
+        cAppMan::TheAppMan->Unknown730->Unknown74 = SnowFall;
         break;
     case 1:
-        D_00337C58->Unknown730->Unknown29C = SplitScreen;
-        func_00180350(D_00337C58->Unknown730);
+        cAppMan::TheAppMan->Unknown730->Unknown29C = SplitScreen;
+        divideScreen(cAppMan::TheAppMan->Unknown730);
         break;
     case 2:
-        D_00337C58->func_0017B980(Brightness);
+        cAppMan::TheAppMan->setBrightness(Brightness);
         break;
     case 3:
-        D_00337C58->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
+        cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(DisplayFormat));
         break;
     }
 }
@@ -174,11 +174,11 @@ cBezierOptionsMenu::cBezierOptionsMenu()
       LightMapsItem(1, &LightMaps, "Light Maps", "On", "Off"), ShadowsItem(2, &Shadows, "Shadows", "On", "Off"),
       NearLODItem(3, &NearLOD, 1000.0f, 3000.0f, "Near LOD"), FarLODItem(4, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
 {
-    WireMode = D_00337C58->Unknown724->func_001EA068()->IsWireModeEnabled();
-    LightMaps = D_00337C58->Unknown724->func_001EA068()->IsLightMapsEnabled();
-    Shadows = D_00337C58->Unknown724->func_001EA068()->IsShadowsEnabled();
-    NearLOD = D_00337C58->Unknown724->func_001EA068()->GetNearLOD();
-    FarLOD = D_00337C58->Unknown724->func_001EA068()->GetFarLOD();
+    WireMode = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsWireModeEnabled();
+    LightMaps = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsLightMapsEnabled();
+    Shadows = cAppMan::TheAppMan->Unknown724->GetBezierMan()->IsShadowsEnabled();
+    NearLOD = cAppMan::TheAppMan->Unknown724->GetBezierMan()->GetNearLOD();
+    FarLOD = cAppMan::TheAppMan->Unknown724->GetBezierMan()->GetFarLOD();
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&WireModeItem, -1);
@@ -195,19 +195,19 @@ void cBezierOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 0:
-        D_00337C58->Unknown724->func_001EA068()->EnableWireMode(WireMode);
+        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableWireMode(WireMode);
         break;
     case 1:
-        D_00337C58->Unknown724->func_001EA068()->EnableLightMaps(LightMaps);
+        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableLightMaps(LightMaps);
         break;
     case 2:
-        D_00337C58->Unknown724->func_001EA068()->EnableShadows(Shadows);
+        cAppMan::TheAppMan->Unknown724->GetBezierMan()->EnableShadows(Shadows);
         break;
     case 3:
-        D_00337C58->Unknown724->func_001EA068()->SetNearLOD(NearLOD);
+        cAppMan::TheAppMan->Unknown724->GetBezierMan()->SetNearLOD(NearLOD);
         break;
     case 4:
-        D_00337C58->Unknown724->func_001EA068()->SetFarLOD(FarLOD);
+        cAppMan::TheAppMan->Unknown724->GetBezierMan()->SetFarLOD(FarLOD);
         break;
     }
 }
@@ -221,9 +221,9 @@ cGameOptionsMenu::cGameOptionsMenu()
     : Title("Game Options"), Space(10), AIPausedItem(0, &AIPaused, "AI Paused:", "On", "Off"),
       EndRankItem(1, &EndRank, 1, 6, "End Race: User Rank"), EndGameItem(2, "Force End Game", 0)
 {
-    AIPaused = D_00337C58->Unknown730->func_0017F078();
+    AIPaused = cAppMan::TheAppMan->Unknown730->isPaused();
     EndRank = 1;
-    EndRankItem.setMinMax(1, D_00337C58->Unknown730->Unknown1C->Unknown88);
+    EndRankItem.setMinMax(1, cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88);
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&AIPausedItem, -1);
@@ -237,10 +237,10 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onCommand__16cGameOptionsMenuP9cMenuItemi);
 tMIR cGameOptionsMenu::onCommand(cMenuItem* item, int command)
 {
     if (item->ID == 2) {
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
-            D_00337C58->Unknown730->Unknown1C->Boarders[i]->func_0011DA40();
+        for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
+            cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->doFinishEvent();
         }
-        D_00337C58->Unknown730->Unknown1C->func_00111738(EndRank - 1);
+        cAppMan::TheAppMan->Unknown730->Unknown1C->finishRace(EndRank - 1);
         return MIR_ExitMenu;
     }
     return MIR_Null;
@@ -252,7 +252,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onChange__16cGameOptionsMenuP9cMenuItem);
 void cGameOptionsMenu::onChange(cMenuItem* item)
 {
     if (item->ID == 0) {
-        D_00337C58->Unknown730->Unknown48 = AIPaused;
+        cAppMan::TheAppMan->Unknown730->Unknown48 = AIPaused;
     }
 }
 #endif
@@ -260,17 +260,17 @@ void cGameOptionsMenu::onChange(cMenuItem* item)
 INCLUDE_ASM("_Unknown/tu_00186BB0", __10cDebugMenu);
 #ifdef SKIP_ASM
 cDebugMenu::cDebugMenu()
-    : Title("BX Debug Menu"), NameItem(D_00337DE8), Space(10), ReturnItem("Return To Race"),
+    : Title("BX Debug Menu"), NameItem(gDebugMenuCaption), Space(10), ReturnItem("Return To Race"),
       ReplayItem(2, "Instant Replay", 0), RestartItem(1, "Restart Race", 0), RenderItem(&RenderMenu, "Render Options"),
       GameItem(&GameMenu, "Game Options"), SoundItem(&SoundMenu, "Sound Options"), ExitItem(0, "Exit the Game", 0)
 {
-    sprintf(D_00337DE8, "BX");
-    NameItem.setCaption(D_00337DE8);
+    sprintf(gDebugMenuCaption, "BX");
+    NameItem.setCaption(gDebugMenuCaption);
     addItem(&Title, -1);
     addItem(&NameItem, -1);
     addItem(&Space, -1);
     addItem(&ReturnItem, -1);
-    if (D_00337C58->Unknown730->Unknown40 && D_0032DE8C != 6) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 && D_0032DE8C != 6) {
         addItem(&ReplayItem, -1);
     }
     addItem(&RestartItem, -1);
@@ -293,18 +293,18 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
     switch (item->ID) {
     case 0:
         D_0032B390.Unknown3704 = 1;
-        D_0032B390.func_00161A98();
+        D_0032B390.applyOptions();
         D_0032B390.Unknown3260 = 2;
-        D_00337C58->Unknown730->Unknown54 = 1;
+        cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
         D_0032B390.func_00161840();
         return MIR_PopMenu;
     case 1:
-        D_00337C58->Unknown730->func_00180A10();
+        cAppMan::TheAppMan->Unknown730->restart();
         return MIR_PopMenu;
     case 2:
-        D_00337E08.activate(0);
-        D_00337C58->Unknown730->Unknown38->func_001A7848(9, -1);
-        D_00337C58->Unknown730->Unknown38->func_001A7BE0()->func_001EF990(1);
+        gMenuSystem.activate(0);
+        cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
+        cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->setState(1);
         return MIR_Null;
     }
     return MIR_Null;
@@ -315,8 +315,8 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__10cDebugMenuP8cMenuSys);
 #ifdef SKIP_ASM
 void cDebugMenu::onGainFocus(cMenuSys* menuSys)
 {
-    D_00343050->PauseAudio();
-    D_00343050->func_00215458();
+    gpBXAudio->PauseAudio();
+    gpBXAudio->func_00215458();
     cMenu::onGainFocus(menuSys);
 }
 #endif
@@ -325,12 +325,12 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onLoseFocus__10cDebugMenu);
 #ifdef SKIP_ASM
 void cDebugMenu::onLoseFocus()
 {
-    if (!MenuSys->MenuDepth && !D_00337C58->Unknown730->Unknown54) {
+    if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Unknown730->Unknown54) {
         bxLogPrint("Resume\n");
-        D_00343050->ResumeAudio();
+        gpBXAudio->ResumeAudio();
     }
-    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Loaded) {
-        D_00337C58->Unknown730->Unknown38->func_001A7848(9, -1);
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
+        cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
     }
 }
 #endif
@@ -381,12 +381,12 @@ cSoundVolumeMenu::cSoundVolumeMenu()
       PresetItem(9, &Preset, "Presets", 6, PresetNames), LanguageItem(10, &Language, "Language", 5, LanguageNames),
       SongItem(11)
 {
-    Preset = D_00343050->mPreset;
-    MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
-    MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
-    SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
-    PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
-    func_00187F58();
+    Preset = gpBXAudio->mPreset;
+    MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
+    MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
+    SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
+    PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
+    setupSongs();
     addItem(&MasterVolumeItem, -1);
     addItem(&MusicVolumeItem, -1);
     addItem(&SFXVolumeItem, -1);
@@ -396,18 +396,18 @@ cSoundVolumeMenu::cSoundVolumeMenu()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187F58__16cSoundVolumeMenu);
+INCLUDE_ASM("_Unknown/tu_00186BB0", setupSongs__16cSoundVolumeMenu);
 #ifdef SKIP_ASM
-void cSoundVolumeMenu::func_00187F58()
+void cSoundVolumeMenu::setupSongs()
 {
-    int count = D_00343050->func_00225588();
+    int count = gpBXAudio->getNumActiveSongs();
     for (int i = 0; i < count; i++) {
-        Songs[i].Text = D_00343050->SongNames[D_00343050->CurrentSong];
+        Songs[i].Text = gpBXAudio->SongNames[gpBXAudio->CurrentSong];
         Songs[i].Value = i;
-        D_00343050->func_00225660();
+        gpBXAudio->MUSIC_NextSong();
     }
     Song = 0;
-    D_00343050->func_002255C0(0);
+    gpBXAudio->MUSIC_SelectSong(0);
     SongItem.setEnumTags(count, Songs);
     SongItem.setEnum(&Song);
     SongItem.setCaption("Music Selection");
@@ -429,27 +429,27 @@ void cSoundVolumeMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 7:
-        D_00343050->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 0:
-        D_00343050->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 1:
-        D_00343050->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 2:
-        D_00343050->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 9:
-        D_00343050->SetPreset(Preset);
-        MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
-        MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
-        SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
-        PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
+        gpBXAudio->SetPreset(Preset);
+        MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
+        MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
+        SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
+        PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
         break;
     case 11:
-        D_00343050->func_002255C0(Song);
-        D_00343050->func_00215220();
+        gpBXAudio->MUSIC_SelectSong(Song);
+        gpBXAudio->PlayReplayMusic();
         break;
     }
 }
@@ -457,13 +457,7 @@ void cSoundVolumeMenu::onChange(cMenuItem* item)
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", _GLOBAL_$I$__15cResolutionMenu);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_001883B8__10cDebugMenu);
-#ifdef SKIP_ASM
-cSoundVolumeMenu* cDebugMenu::func_001883B8()
-{
-    return &SoundMenu;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_00186BB0", getSoundMenu__10cDebugMenu);
 
 INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$10cDebugMenu);
 
@@ -503,4 +497,4 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cBezierOptionsMenu);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-char D_00337DE8[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line
+char gDebugMenuCaption[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line

@@ -23,10 +23,10 @@ struct tCamRegionData : tCamData {
     /* 0x178 */ float Unknown178; // its length
     /* 0x17C */ float Unknown17C; // its turn about z
     /* 0x180 */ float Unknown180; // and about y
-    /* 0x184 */ int Unknown184;   // whether the target has to be in the state func_00171500 looks at first
+    /* 0x184 */ int Unknown184;   // whether the target has to be in the state isInState looks at first
     /* 0x188 */ float Unknown188; // how far the target has to be from its rider's Unknown57B0.Unknown10 then
     /* 0x18C */ int Unknown18C;   // whether the target's rider has to be in state 5 or 6
-    /* 0x190 */ int Unknown190;   // the stage area the position is relative to (func_001777D0's which), 0 for none
+    /* 0x190 */ int Unknown190;   // the stage area the position is relative to (stageAreaToWorld's which), 0 for none
 };
 
 // The class whose vtable is at 0x00381B20 (RTTI name).
@@ -34,9 +34,17 @@ class CamRegion : public cOfflineObject {
 public:
     CamRegion(const char* name);
     CamRegion(tCamRegionData* data) { Data = data; }
-    int func_00171500(tCamTarget* targets);
-    int func_00171610(tCamTarget* targets);
-    int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
+    // Descriptive names. Retail's cBxCamera::update turns these three into a bool and compares it with 1, which
+    // is an inline that returns bool compared with true.
+    bool isUnknown164() { return Data->Unknown164; }
+    bool isUnknown168() { return Data->Unknown168; }
+    bool isUnknown16C() { return Data->Unknown16C; }
+    // Descriptive name: whether the region's target is in the state the region is for.
+    int isInState(tCamTarget* targets);
+    // Descriptive name: whether the region's target is inside it, and in the state it is for.
+    int isInside(tCamTarget* targets);
+    // Descriptive name: whether the target has come into the region, has left it or is inside, by the kind asked for.
+    int check(tCamTarget* targets, tCamTarget* others, int kind);
     void func_00171ED8();
 
     /* 0x4 */ tCamRegionData* Data;

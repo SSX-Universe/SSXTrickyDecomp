@@ -9,14 +9,14 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__17cGate2BaseControlRC11tControlCmd);
 void cGate2BaseControl::update(const tControlCmd& cmd)
 {
     func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
-    func_00126948(cmd.CruiseCmd.getUnknown5());
+    setupLean(cmd.CruiseCmd.getUnknown5());
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
-        func_00118F10(101.46069f);
-    } else if (Unknown46C0.func_0015FDD0(0) != 0x1FD) {
-        func_0011F610(2);
-        func_0011F608(3);
+        resetToPath(101.46069f);
+    } else if (Unknown46C0.getCurrentAnimID(0) != 0x1FD) {
+        setMotionState(2);
+        setControlState(CS_Cruise);
     }
 }
 #endif
@@ -37,7 +37,7 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__22cGateAnticipateControlRC11tControl
 void cGateAnticipateControl::update(const tControlCmd& cmd)
 {
     float previous = Unknown238.X;
-    float highest = Unknown46C0.func_0015FDE0(1, 0);
+    float highest = Unknown46C0.getCurrentAnimMarkTime(1, 0);
     float target;
     if (cmd.GateCmd.getUnknown0() > 0.0f) {
         target = highest;
@@ -46,7 +46,7 @@ void cGateAnticipateControl::update(const tControlCmd& cmd)
     } else {
         target = highest * 0.5f;
     }
-    Unknown1C0 = func_0011E9D8();
+    Unknown1C0 = getStartGateKneeOffset();
     cBoarder* rider = this;
     float rate = (rider->Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f;
     float difference = EA::Math::fAbs(target - rider->Unknown238.X);
@@ -115,20 +115,20 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__18cGateLaunchControlRC11tControlCmd)
 void cGateLaunchControl::update(const tControlCmd& cmd)
 {
     Unknown238.update();
-    if (~Unknown150 == 0.0f) {
-        if (Unknown238.X >= Unknown46C0.func_0015FDE0(2, 0)) {
-            Unknown150 = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
-            func_0011F610(2);
+    if (~Velocity == 0.0f) {
+        if (Unknown238.X >= Unknown46C0.getCurrentAnimMarkTime(2, 0)) {
+            Velocity = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
+            setMotionState(2);
         }
     }
     if (Unknown238.X == 1.0f) {
         if (Unknown424 != 2) {
-            func_0011F610(2);
+            setMotionState(2);
         }
-        Unknown46C0.func_0015FCF8(0x1FD, 0, 5);
-        func_0011F608(7);
+        Unknown46C0.play(0x1FD, 0, 5);
+        setControlState(CS_Gate2Base);
     }
-    Unknown1C0 = func_0011E9D8();
+    Unknown1C0 = getStartGateKneeOffset();
 }
 #endif
 

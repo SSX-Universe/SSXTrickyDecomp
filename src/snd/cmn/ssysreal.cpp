@@ -5,14 +5,14 @@
 #include "snd_internal.h"
 #include "synctask.h"
 
-extern int D_00350764; // whether SNDREAL_systemtask is added yet (SSX 3's systaskadded)
+extern int systaskadded; // whether SNDREAL_systemtask is added yet (SSX 3's systaskadded)
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysreal", SNDSYS_inited);
 #ifdef SKIP_ASM
 int SNDSYS_inited(void)
 {
-    return D_00350FB8.installed;
+    return sndgs.installed;
 }
 #endif
 
@@ -37,10 +37,10 @@ INCLUDE_ASM("snd/cmn/ssysreal", SNDSYS_vectortoreal);
 #ifdef SKIP_ASM
 int SNDSYS_vectortoreal()
 {
-    D_00350FB8.sso.vec.abortmsg = SNDREAL_abortmsg;
-    if (D_00350764 == 0) {
+    sndgs.sso.vec.abortmsg = SNDREAL_abortmsg;
+    if (systaskadded == 0) {
         SYNCTASK_add(reinterpret_cast<int (*)()>(SNDREAL_systemtask), 0, 1);
-        D_00350764 = 1;
+        systaskadded = 1;
     }
     return 0;
 }

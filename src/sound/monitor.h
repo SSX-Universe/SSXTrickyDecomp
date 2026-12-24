@@ -1,9 +1,6 @@
 #ifndef SOUND_MONITOR_H
 #define SOUND_MONITOR_H
 
-// The inline functions of cMonitor have out-of-line copies in sound/monitor (#pragma implementation in the .cpp).
-#pragma interface
-
 #include "common.h"
 #include "sound/sndplayopts.h"
 
@@ -54,7 +51,6 @@ public:
     int MONITOR_Paused() { return mPaused; }
     int MONITOR_Counter() { return mCounter; }
     // Seconds since the last call (the counter runs at 100 Hz).
-    // 83.3%, see doc/problematic_functions.md
     float MONITOR_Delta()
     {
         int counter = mCounter;
@@ -79,9 +75,9 @@ public:
 };
 
 // The monitor the 100 Hz callback drives; set by the constructor, cleared by the destructor.
-extern cMonitor* D_00343128;
+extern cMonitor* gMonitor;
 
-// The 100 Hz callback that drives D_00343128.
+// The 100 Hz callback that drives gMonitor.
 void MONITOR_Callback();
 
 #endif /* SOUND_MONITOR_H */

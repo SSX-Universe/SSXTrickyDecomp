@@ -6,10 +6,10 @@ and doc/data_sections.md, which stay the reference.
 
 ## State
 
-- **main:** the commit that adds this file (code as of 7579568), pushed to origin. `tools/verify_change.sh 02cbeab` on it: clean PASS on 7579568 (matching 7,802 → 7,802, no lost matches, 0 asm statements without a row, `out/SLUS_203.26: OK`). cBXAudio::func_00231398 is included, as a Partial.
+- **main:** the commit that adds this file (code as of 7579568), pushed to origin. `tools/verify_change.sh 02cbeab` on it: clean PASS on 7579568 (matching 7,802 → 7,802, no lost matches, 0 asm statements without a row, `out/SLUS_203.26: OK`). cBXAudio::SayLessonLine is included, as a Partial.
 - **Matching:** 7,802 of 8,717 functions, 262 Partial, 653 not started. Data bar 63.2%; function names 45.2%, variable names 14.4%
   (doc/progress.svg, MATCHING.md).
-- `cBXAudio::func_00231398` is a Partial at 92.5% on purpose: its match needed a steering local, which the audit
+- `cBXAudio::SayLessonLine` is a Partial at 92.5% on purpose: its match needed a steering local, which the audit
   removed. It is in doc/problematic_functions.md and the gate counts it as Partial; it is not a lost match.
 - "Matching" means `python3 tools/check_func.py <unit> <symbol> --quiet` prints MATCH: match_rules (one trailing
   alignment nop allowed, no more) and tools/check_bytes.py (the function's relocations resolved to retail's
@@ -19,10 +19,10 @@ and doc/data_sections.md, which stay the reference.
 
 | Area | Who | State |
 |---|---|---|
-| ui/overlayman cRaceResultsOverlay Partials (func_001C0058, func_001AF950, func_001B0BB8, func_001B0188); fe/fe3dstates_* `func_00276460` of CharacterSelect and CustomBoard | decomp worker 12 | Wound down, merged. CharacterSelect 88.4% → 92.5% (block-scoped size vector; `UnknownE8 = rank` before the string id). The rest unchanged. Leads: retail forms the roster address (`D_0032B390+0x27DC`) again at each use where ours keeps it in a saved register; `getRoster()`/`getResults()` everywhere was mixed (+0.2/−0.2/−2.4%), reverted; block-scoped `t4Vector`s may help other widget builders. |
-| `func_00180B58__FP5cGame` (_Unknown/tu_0017E0F8, 98.1%) | decomp worker 13, done | Renaming `D_00343050` to `gBXAudio` matches it but drops `func_00180A10__5cGame` to 98.4%. Needs both fixed together. |
-| `func_0014C2D0` (main/lessonman, 99.9%) | decomp worker 13, done | Needs GCC's GCSE hash table at 355+ buckets (351 now); `cc1plus -dG` shows it. |
-| `cFE3DStateTrickBook::func_00276460` | worker 11, done | 99.3%: a float kept in a saved register differs in the five-trick loop. |
+| ui/overlayman cRaceResultsOverlay Partials (renderFront, func_001AF950, func_001B0BB8, func_001B0188); fe/fe3dstates_* `onCreateScreen` of CharacterSelect and CustomBoard | decomp worker 12 | Wound down, merged. CharacterSelect 88.4% → 92.5% (block-scoped size vector; `UnknownE8 = rank` before the string id). The rest unchanged. Leads: retail forms the roster address (`D_0032B390+0x27DC`) again at each use where ours keeps it in a saved register; `getRoster()`/`getResults()` everywhere was mixed (+0.2/−0.2/−2.4%), reverted; block-scoped `t4Vector`s may help other widget builders. |
+| `func_00180B58__FP5cGame` (_Unknown/tu_0017E0F8, 98.1%) | decomp worker 13, done | Renaming `gpBXAudio` to `gBXAudio` matches it but drops `restart__5cGame` to 98.4%. Needs both fixed together. |
+| `drawTrickMenu` (main/lessonman, 99.9%) | decomp worker 13, done | Needs GCC's GCSE hash table at 355+ buckets (351 now); `cc1plus -dG` shows it. |
+| `cFE3DStateTrickBook::onCreateScreen` | worker 11, done | 99.3%: a float kept in a saved register differs in the five-trick loop. |
 | Stage B | stage B worker, done | See below. Next steps are open for anyone. |
 
 The rows in doc/problematic_functions.md record every form tried per function; workers must read a function's row

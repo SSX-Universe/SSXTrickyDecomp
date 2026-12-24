@@ -7,9 +7,9 @@ INCLUDE_ASM("snd/cmn/sclnt100", SNDSYS_add100hzclient);
 
 void SNDSYS_add100hzclient(void (*callback)(void))
 {
-    if (D_00350FB8.installed) {
-        D_00350FB8.serverclient100hz[D_00350FB8.numserverclients100hz] = callback;
-        D_00350FB8.numserverclients100hz++;
+    if (sndgs.installed) {
+        sndgs.serverclient100hz[sndgs.numserverclients100hz] = callback;
+        sndgs.numserverclients100hz++;
     }
 }
 #endif
@@ -19,13 +19,13 @@ INCLUDE_ASM("snd/cmn/sclnt100", SNDSYS_remove100hzclient);
 void SNDSYS_remove100hzclient(void (*client)(void))
 {
     int i;
-    if (D_00350FB8.installed) {
+    if (sndgs.installed) {
         SNDSYS_entercritical();
-        for (i = 0; i < D_00350FB8.numserverclients100hz; i++) {
-            if (D_00350FB8.serverclient100hz[i] == client) {
-                D_00350FB8.numserverclients100hz--;
-                for (; i < D_00350FB8.numserverclients100hz; i++) {
-                    D_00350FB8.serverclient100hz[i] = D_00350FB8.serverclient100hz[i + 1];
+        for (i = 0; i < sndgs.numserverclients100hz; i++) {
+            if (sndgs.serverclient100hz[i] == client) {
+                sndgs.numserverclients100hz--;
+                for (; i < sndgs.numserverclients100hz; i++) {
+                    sndgs.serverclient100hz[i] = sndgs.serverclient100hz[i + 1];
                 }
                 break;
             }
