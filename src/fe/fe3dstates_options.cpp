@@ -2,19 +2,27 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "sound/bxaudio.h"
+#include "video/videostreamman.h"
+#include "render/ps2graphicsman.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
+#include "fe/fe3dtextentry.h"
+#include "fe/fe3dstates_options.h"
+#include "main/memcard.h"
 #endif
 #ifdef SKIP_ASM
 #pragma implementation "fe3dstates_options.h"
 #endif
 #include "fe/fe3dstates_options.h"
-#include "fe/fe3dsound.h"
 #include "fe/fe3dstatemcoverlay.h"
-#include "fe/fe3dtextentry.h"
 #include "realmem.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "_Unknown/tu_001F8C98.h"
-#include "render/ps2graphicsman.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
@@ -327,7 +335,7 @@ void cFE3DStateOptions::applyGameOptions()
 {
     tGameOptions* options = gGameData.getOptions();
     cList* items = &Pages[2].Menu->List;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     if (menu->Selected->ID == 8) {
@@ -1309,21 +1317,21 @@ void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
         gGameData.Options.UseMph = 0;
         break;
     case 9: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         gGameData.Options.DisplayFormat = 0;
         graphics->SetTVDisplayFormat(GM_FULLSCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 10: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         gGameData.Options.DisplayFormat = 1;
         graphics->SetTVDisplayFormat(GM_WIDESCREEN);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         break;
     }
     case 11: {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         gGameData.Options.DisplayFormat = 2;
         graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());

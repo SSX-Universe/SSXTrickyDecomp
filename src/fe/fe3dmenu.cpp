@@ -533,7 +533,7 @@ INCLUDE_ASM("fe/fe3dmenu", renderText__9cFE3DMenu);
 void cFE3DMenu::renderText()
 {
     if (Visible) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int layer = graphics->GetDrawLayer();
         graphics->SetDrawLayer(layer + DrawLayer);
         cListFE3DRenderTextOp op;

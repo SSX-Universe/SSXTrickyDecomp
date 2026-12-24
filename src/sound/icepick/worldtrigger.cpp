@@ -1,6 +1,10 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "object/objunknown346488.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#endif
 #include "realmem.h"
-#include "ai/aiworld.h"
 #include "math/eamath.h"
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"

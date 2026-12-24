@@ -7,9 +7,9 @@ class cPS2IntC {
 public:
     void func_001C08A8(); // SSX 3's addHandlers
     void func_001C08F0(); // SSX 3's removeHandlers
-    void func_001C0920(); // SSX 3's init (cPS2GraphicsMan::Init calls it)
-    void func_001C0958(); // SSX 3's purge (cPS2GraphicsMan::Purge calls it)
-    void func_001C09C8(); // empty on the PS2 (SSX 3's func_00361F90; cPS2GraphicsMan's frame hand-over calls it)
+    void func_001C0920(); // SSX 3's init (cGraphicsMan::Init calls it)
+    void func_001C0958(); // SSX 3's purge (cGraphicsMan::Purge calls it)
+    void func_001C09C8(); // empty on the PS2 (SSX 3's func_00361F90; cGraphicsMan's frame hand-over calls it)
     void func_001C0990(); // SSX 3's resetCounters
 
     /* 0x00 */ int IntcHandlerId; // descriptive name: the VIF1 handler's, -1 when there is none

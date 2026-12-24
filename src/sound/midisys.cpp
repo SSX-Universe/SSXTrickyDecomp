@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
+#include "sound/bankmanager.h"
+#include "sound/midisys.h"
+#include "ai/boarder.h"
 #endif
 #include "filesys_internal.h"
 #include "realmem.h"
@@ -9,7 +12,6 @@
 #include "string.h"
 #include "snd2.h"
 #include "sound/controller.h"
-#include "sound/midisys.h"
 #include "sound/sndplayopts.h"
 
 INCLUDE_RODATA("sound/midisys", D_0039FD60);

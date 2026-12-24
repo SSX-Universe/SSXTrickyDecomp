@@ -8,7 +8,7 @@
 #include "object/objunknown346488.h"
 #include "object/railmannode.h"
 #include "render/lightman.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00200390", renderModels__FP11cCourseData);
@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00200390", renderModels__FP11cCourseData);
 // Draws the instances of the groups in view.
 void renderModels(cCourseData* obj)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(0, 2, 0.01f);
     graphics->SetBlendMode(3);
     for (int i = 0; i < 128; i++) {
@@ -65,7 +65,7 @@ INCLUDE_ASM("_Unknown/tu_00200390", renderInstance__FP11cCourseDataP15tInstanceR
 void renderInstance(cCourseData* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
 {
     tModelRecord* model = inst->m_Model;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool hidden = !(inst->m_iFlags & 1);
     if (!hidden) {
         graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
@@ -79,7 +79,7 @@ INCLUDE_ASM("_Unknown/tu_00200390", addHalos__FP11cCourseDataP14cLensFXObjNode);
 // Descriptive name: Adds the halos of the lights.
 void addHalos(cCourseData* obj, cLensFXObjNode* node)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Game->CourseConf);
     for (int i = 0; i < 0xA2; i++) {
         tPS2TGroup* group = obj->Unknown3C.getGroup(i);

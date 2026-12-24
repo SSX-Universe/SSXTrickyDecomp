@@ -1,14 +1,17 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "ai/boarder.h"
+#include "bx/appman.h"
+#include "sound/bxaudio.h"
+#include "main/game.h"
 #endif
 #include "realmem.h"
 #include <string.h>
 #include <stdio.h>
 #include "sound/fileparser.h"
-#include "sound/bxaudio.h"
 #include "sound/sndplayopts.h"
-#include "ai/ai.h"
 #include "object/objunknown346488.h"
 
 // The world sound object's lookup of an instance's four volume triggers (SSX 3's cWorldSound::GetAudioVolumeTriggers;

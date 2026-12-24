@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "object/objunknown346488.h"
 #include "main/courseresolve_ps2.h"
+#endif
 #include "render/dmautil.h"
 
 INCLUDE_ASM("main/courseresolve_ps2", __18cCourseResolve_PS2);

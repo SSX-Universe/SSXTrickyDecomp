@@ -2,13 +2,14 @@
 #pragma implementation "skelsequence.h"
 #endif
 #include "common.h"
-
-#include "ai/ai.h"
-#include "math/eamath.h"
-#include "math/matrix3.h"
 #ifdef SKIP_ASM
+#include "math/matrix3.h"
+#include "ai/boardermodel.h"
 #include "ai/skelsequence.h"
+#include "util/menu.h"
 #endif
+
+#include "math/eamath.h"
 
 #ifdef SKIP_ASM
 // Descriptive name: the shortest turn from one set of angles to another.

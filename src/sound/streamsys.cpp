@@ -1,11 +1,19 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "object/objunknown346488.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bankmanager.h"
+#include "sound/streamsys.h"
+#endif
 #include "filesys.h"
 #include "realmem.h"
 #include "snd.h"
 #include "snd2.h"
 #include "string.h"
 #include "sound/sndplayopts.h"
-#include "sound/streamsys.h"
 
 INCLUDE_RODATA("sound/streamsys", D_003A0560);
 

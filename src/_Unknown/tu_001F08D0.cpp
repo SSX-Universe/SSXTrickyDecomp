@@ -7,7 +7,7 @@
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "main/loadmodules.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 float fSin(float angle); // a sine or cosine
 // Descriptive name: How opaque the trail is, from its newest end.
@@ -32,7 +32,7 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
     tBoarderRenderVector colour = Unknown1C8;
     tBxVertex vertices[16];
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (cAppMan::TheAppMan->EffectsLoader) {
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[29], 0);
     } else {

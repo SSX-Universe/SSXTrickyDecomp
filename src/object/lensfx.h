@@ -9,7 +9,7 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 #include "math/vector2.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 struct tLightRecord;
 

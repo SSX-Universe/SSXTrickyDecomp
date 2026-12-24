@@ -1,10 +1,14 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ai/ai.h"
+#include "ai/motionstates.h"
+#include "ai/boarder.h"
 #include "sound/bxaudio.h"
+#include "bx/appman.h"
+#include "main/lessonman.h"
+#include "ui/resultsoverlay.h"
+#include "main/game.h"
 #include <stdio.h>
 #include "string.h"
-#include "main/lessonman.h"
 #include "replay/replay.h"
 
 #include "ui/overlaycolours.h"

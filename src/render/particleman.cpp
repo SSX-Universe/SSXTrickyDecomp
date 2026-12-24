@@ -1,18 +1,18 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-#endif
-#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "render/particleman.h"
 #include "object/railmannode.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
-#include "bx/appman.h"
+#include "render/graphicsman.h"
 #include "string.h"
 #include "bx/bxutil.h"
 #include "math/vector2.h"
 #include "math/eamath.h"
 #include "render/bxps2tex.h"
-#include "render/particleman.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -249,7 +249,7 @@ int cParticleMan::renderSlot(int index)
     }
     tParticleSlot* slot = &Slots[index];
     tDynamicParticle* particle = slot->Head;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[28], 0);
     graphics->DrawSprite(slot->Settings.Position, t2Vector(18.871937f, 18.871937f), t2Vector(0.0f, 0.0f), t2Vector(0.5f, 0.5f),
                          tARGB(slot->Settings.Brightness * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
@@ -276,7 +276,7 @@ INCLUDE_ASM("render/particleman", render__12cParticleMan);
 void cParticleMan::render()
 {
     if (ActiveSlots) {
-        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+        cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetBlendMode(3);
         graphics->SetAlphaSort(2, 0);
         graphics->SetPixelTest(0, 0, 0.08f);

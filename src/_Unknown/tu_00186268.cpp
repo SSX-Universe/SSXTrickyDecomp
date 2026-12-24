@@ -1,9 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
-#include "ai/ai.h"
+#include "object/objunknown346488.h"
+#include "main/gamedata.h"
 #include "bx/appman.h"
 #include "stdio.h"
 #include "string.h"

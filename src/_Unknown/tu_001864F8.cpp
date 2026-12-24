@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "video/videomodule.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"

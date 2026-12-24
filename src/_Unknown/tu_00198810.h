@@ -6,7 +6,7 @@
 #include "object/broadphasebox.h"
 #include "bx/appman.h"
 #include "object/railmannode.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // What a script asks for to animate an object. The first part's names are from SSX 3's tMakeAnimObjectData.
 struct tAnimObjectData {

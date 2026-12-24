@@ -34,7 +34,7 @@ static inline float clamp(float value, float low, float high)
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
 void func_001C72E8(cGame* game)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     if (game->FrameRate < 0.0f) {
         game->FrameRate = 0.0f;
     }

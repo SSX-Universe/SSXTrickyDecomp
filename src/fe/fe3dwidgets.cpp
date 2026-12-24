@@ -2,21 +2,21 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
+#include "fe/fe3dsound.h"
 #include "render/unknown337fe8.h"
 #include "ui/overlayrecord.h"
+#include "fe/fe3dwidgets.h"
 #endif
 #include "fe/fe3dstate.h"
-#include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_0026CDC8.h"
-#include "ai/ai.h"
 #include "bx/appman.h"
-#include "fe/fe3dscene.h"
-#include "fe/fe3dsound.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
 #include "render/bxps2tex.h"
-#include "render/ps2graphicsman.h"
-#include "ui/overlayrecord.h"
+#include "render/graphicsman.h"
 #include <string.h>
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon
@@ -54,7 +54,7 @@ void cFE3DIcon::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
@@ -131,7 +131,7 @@ void cFE3DTiledIcon::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
@@ -312,7 +312,7 @@ void cFE3DProgressBar::renderText()
         return;
     }
     int flags = 0;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     tVec4F corner0;
@@ -779,7 +779,7 @@ void cFE3DWEntry::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     Entry->renderText();
@@ -942,7 +942,7 @@ void cFE3DWNameEntry::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     t4Vector position = Position;
@@ -1108,7 +1108,7 @@ void cFE3DWText::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     TextLayout.draw(-1, 0);
@@ -1237,7 +1237,7 @@ void cFE3DWSingleLineText::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
     gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
@@ -1369,7 +1369,7 @@ void cFE3DWColouredText::renderText()
     if (!Visible) {
         return;
     }
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     float x = Position.Vector.X;
     graphics->SetDrawLayer(saved + DrawLayer);
@@ -1616,7 +1616,7 @@ void cFE3DScrollingText::renderText()
         return;
     }
     cFont* font = Font;
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float y = Position.Vector.Y - Unknown1A4;
     float step = font->MaxCharHeight * TextScale + LineSpacing;
     int saved = graphics->GetDrawLayer();

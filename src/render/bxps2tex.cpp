@@ -1,17 +1,20 @@
 #include "math/eamath.h"
 #include "math.h"
 #include "common.h"
-#include "render/ps2drawstate_inline.h"
+#ifdef SKIP_ASM
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
+#include "util/menu.h"
+#include "main/game.h"
+#endif
 #include "render/bxps2tex.h"
+#include "render/ps2drawstateman.h"
 #include "render/dmautil.h"
-#include "render/ps2bezierman.h"
 #include "string.h"
 #include "sort.h"
 #include "eekernel.h"
 #include "memmove.h"
 #include "realmem.h"
-#include "bx/appman.h"
-#include "ai/ai.h"
 
 int func_002FD478(const char* a, const char* b, int length);
 
@@ -1683,7 +1686,7 @@ INCLUDE_ASM("render/bxps2tex", BuildChain__16cPS2DrawStateManRPUl);
 unsigned long* cPS2DrawStateMan::BuildChain(unsigned long*& chain)
 {
     tTexStateNode* texState = 0;
-    cPS2TexMan* texMan = cAppMan::TheAppMan->GraphicsMan->mTexMan;
+    cPS2TexMan* texMan = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->mTexMan;
     unsigned long* start = chain;
     CurrentUnknown1C = -1;
     CurrentUnknown20 = -1;

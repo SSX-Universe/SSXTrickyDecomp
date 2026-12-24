@@ -114,7 +114,7 @@ cRenderOptionsMenu::cRenderOptionsMenu()
 {
     SnowFall = cAppMan::TheAppMan->Game->IsSnowing;
     SplitScreen = true;
-    Brightness = cAppMan::TheAppMan->GraphicsMan->FilterBrightness;
+    Brightness = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan)->FilterBrightness;
     DisplayFormat = cAppMan::TheAppMan->GraphicsMan->GetTVDisplayFormat().mDisplayFormat;
     addItem(&Title, -1);
     addItem(&Space, -1);

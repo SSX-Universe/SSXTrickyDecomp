@@ -6,7 +6,7 @@
 #include "gamesock_libc.h"
 #include "math/eamath.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 #include "sound/bxaudio.h"
 #include "ustr.h"
 #include "util/menu.h"
@@ -159,7 +159,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCcf);
 // Draws str at (x, y).
 void cFont::text(float x, float y, const char* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);
@@ -176,7 +176,7 @@ INCLUDE_ASM("render/font", text__5cFontffPCUsf);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str, float scale)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
     graphics->SetBlendMode(3);

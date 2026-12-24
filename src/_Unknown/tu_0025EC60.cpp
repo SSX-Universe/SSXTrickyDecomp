@@ -14,10 +14,10 @@
 #include "math/eamath.h"
 #include "ai/ai.h"
 #include "main/memcard.h"
-#include "render/lightman.h"
+#include "render/lightmangeneric.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "render/ps2graphicsman.h"
 #include "ui/basiccolours.h"
 #include "ui/overlaycolours.h"
@@ -194,7 +194,7 @@ void loadCourse(cCourseData* obj, int course)
     }
 
     markLoadStep("InitMap1");
-    cPS2GraphicsMan* graphicsMan = cAppMan::TheAppMan->GraphicsMan;
+    cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     int map;
     switch (course == -1 ? 12 : gGameData.Roster.Course) {
     case 0:
@@ -720,7 +720,7 @@ INCLUDE_ASM("_Unknown/tu_0025EC60", clipGroups__FP11cCourseDataPC11cRenderViewf)
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
 void clipGroups(cCourseData* obj, const cRenderView* view, float value)
 {
-    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
     for (int i = 0; i < 0xA2 && (group = obj->Unknown3C.getGroup(i)) != 0; i++) {
         t4Vector min;

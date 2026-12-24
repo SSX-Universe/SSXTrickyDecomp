@@ -4,7 +4,7 @@
 #include "bx/appman.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
-#include "render/ps2drawstate_inline.h"
+#include "render/ps2drawstate.h"
 #include "util/menu.h"
 #endif
 #include "render/bxps2tex.h"

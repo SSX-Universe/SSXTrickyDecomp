@@ -1,8 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "ai/ai.h"
+#include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "ai/boarder.h"
+#include "sound/bxaudio.h"
+#include "camera/camdirector.h"
 #include "math/eamath.h"
 #include "math.h"
 #include "ui/overlaycolours.h"

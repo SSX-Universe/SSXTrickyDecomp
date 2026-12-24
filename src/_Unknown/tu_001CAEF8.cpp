@@ -1,9 +1,14 @@
 #include "common.h"
-#include "shape.h"
+#ifdef SKIP_ASM
 #include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "ai/boarder.h"
+#include "camera/camera.h"
+#endif
+#include "shape.h"
 #include "filesys.h"
 #include "realmem.h"
-#include "render/ps2graphicsman.h"
+#include "render/graphicsman.h"
 
 // A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {

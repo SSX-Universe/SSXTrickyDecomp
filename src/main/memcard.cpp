@@ -1,15 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
+#include "bx/appman.h"
+#include "ai/boarder.h"
 #include "main/memcard.h"
+#endif
 #include "realmem.h"
 #include <stdio.h>
 #include <string.h>
-#include "bx/appman.h"
 #include "ui/overlayman_callees.h"
 #include "main/gamedata.h"
-#include "ai/ai.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
