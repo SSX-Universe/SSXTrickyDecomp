@@ -357,7 +357,7 @@ int cScriptNode::runCommand()
         break;
     case 17:
         reinterpret_cast<cBoarder*>(Rider)->limitSpeedBoost(command->Args[0].Real);
-        func_002340B8(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
+        PlaySpeedBoost(gpBXAudio, reinterpret_cast<cBoarder*>(Rider));
         break;
     case 18:
         reinterpret_cast<cBoarder*>(Rider)->func_0011E930(command->Args[0].Real);

@@ -737,7 +737,7 @@ int cGame::unknownSlot6()
     if (!Unknown54) {
         cAppMan::TheAppMan->Unknown72C->renderFade();
         func_001C72E8(this);
-        gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
+        gpBXAudio->UpdateAudio(1, Unknown50 / 60.0f);
         gWorldTriggerManager->Update();
         Unknown50 = 0;
     } else {
@@ -753,7 +753,7 @@ int cGame::unknownSlot6()
         gShapeRenderer.setColour(tRGB(0.0f, 0.0f, 0.0f));
         gShapeRenderer.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
-        gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
+        gpBXAudio->UpdateAudio(1, Unknown50 / 60.0f);
         Unknown50 = 0;
     }
     return 1;

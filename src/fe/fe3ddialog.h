@@ -22,8 +22,8 @@ public:
     void func_00268D80(int value) { EdgeRecords[0] = value; }
     int func_00268D70(int index) { return EdgeRecords[index]; }
     void func_00268D60(int index, int value) { EdgeRecords[index] = value; }
-    tVec4F func_00268D38() { return EdgeColour; }
-    void func_00268D10(const tVec4F& value) { EdgeColour = value; }
+    tARGB func_00268D38() { return EdgeColour; }
+    void func_00268D10(const tARGB& value) { EdgeColour = value; }
     float func_00268D08() { return EdgeHeight; }
     void func_00268D00(float value) { EdgeHeight = value; }
     // Descriptive name: Whether this is a dialog; only cFE3DDialog returns 1.
@@ -34,7 +34,7 @@ public:
     // Descriptive name: The height of an edge.
     /* 0x154 */ float EdgeHeight;   // the height of an edge
     // Descriptive name: The colour of the edges.
-    /* 0x158 */ tVec4F EdgeColour;  // the colour of the edges
+    /* 0x158 */ tARGB EdgeColour;  // the colour of the edges
 };
 
 #endif // FE_FE3DDIALOG_H

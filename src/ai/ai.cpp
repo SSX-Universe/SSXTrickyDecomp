@@ -1007,7 +1007,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 0x12;
     }
     if (State == 0x12) {
-        gpBXAudio->func_00214E08();
+        gpBXAudio->EndPreraceAmbience();
         gWorldTriggerManager->MonitorTriggers(true, false);
         if (ai.Unknown4F8) {
             State = 0x13;

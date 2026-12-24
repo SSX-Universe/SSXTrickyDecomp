@@ -264,7 +264,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
             return true;
         }
         if (Unknown1E4 != tweak || Unknown1E8 != 0) {
-            gpBXAudio->func_00218E28(this);
+            gpBXAudio->FadeRiderSound(this);
             if (RiderAnim.getCurrentAnimCategory(0) == 0xF) {
                 RiderAnim.stopKind(0xF);
             } else if (RiderAnim.getCurrentAnimCategory(0) == 0xE) {
