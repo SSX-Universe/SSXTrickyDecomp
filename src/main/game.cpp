@@ -1,25 +1,33 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "main/game.h" // first: retail's name strings have cGameState before the rider's classes
+#include "main/game.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "ui/resultsoverlay.h"
+#include "object/scriptnode.h"
+#include "object/railmannode.h"
+#include "camera/camera.h"
+#include "sound/bankmanager.h"
+#include "main/lessonman.h"
+#include "render/ps2graphicsman.h"
+#include "_Unknown/tu_001FECC8.h"
 #include "main/loadmodules.h"
-#include "ai/ai.h"
 #include "ai/player.h"
 #include "camera/bxcamera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
 #include "bx/blockman.h"
 #include "bx/bxutil.h"
-#include "bx/appman.h"
 #include "bx/bxobjnode.h"
 #include "camera/camcontrol.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
 #include "math/matrix3.h"
-#include "main/lessonman.h"
 #include "object/objnodes.h"
 #include "render/font.h"
-#include "render/ps2graphicsman.h"
 #include "render/fogman.h"
 #include "render/unknown337fe8.h"
 #include "realmem.h"
@@ -83,6 +91,8 @@ cGame::cGame()
     gGameData.Unknown3708 = 0;
 }
 #endif
+
+INCLUDE_RODATA("main/game", D_00386700);
 
 INCLUDE_ASM("main/game", Init__5cGame);
 #ifdef SKIP_ASM
