@@ -5,14 +5,16 @@
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
-#include "main/memcard.h"
+#include "ui/resultsoverlay.h"
 #include "ui/replayoverlay.h"
 #include "ai/aimanager.h"
 #include "ai/boarderhandler.h"
 #include "camera/camera.h"
-#include "sound/soundsys.h"
+#include "sound/bankmanager.h"
 #include "main/game.h"
 #include "render/ps2graphicsman.h"
+#include "main/memcard.h"
+#include "sound/soundsys.h"
 #endif
 
 #ifdef SKIP_ASM
@@ -683,6 +685,8 @@ void cReplayControlOverlay::renderBack()
     }
 }
 #endif
+
+INCLUDE_RODATA("ui/replayoverlay", D_00393FD0);
 
 INCLUDE_ASM("ui/replayoverlay", drawStateText__21cReplayControlOverlay);
 #ifdef SKIP_ASM

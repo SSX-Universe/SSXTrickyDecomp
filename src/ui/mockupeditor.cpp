@@ -2,16 +2,18 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
-#include "main/memcard.h"
+#include "ui/resultsoverlay.h"
+#include "ai/motionstates.h"
 #include "_Unknown/tu_00201B50.h"
 #include "ai/aistatehandler.h"
 #include "ai/boarderhandler.h"
 #include "camera/camera.h"
-#include "sound/soundsys.h"
+#include "sound/bankmanager.h"
 #include "main/lessonman.h"
+#include "main/memcard.h"
+#include "sound/soundsys.h"
 #include "_Unknown/tu_00196128.h"
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
@@ -207,6 +209,8 @@ void cMockupItem::render(int selected)
     }
 }
 #endif
+
+INCLUDE_RODATA("ui/mockupeditor", D_003924C0);
 
 INCLUDE_RODATA("ui/mockupeditor", D_003924E8);
 

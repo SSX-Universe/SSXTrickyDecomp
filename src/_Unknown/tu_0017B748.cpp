@@ -42,6 +42,8 @@
 void func_0017C1D0(void* text);
 void clearAsyncBigFileRequests();
 
+INCLUDE_RODATA("_Unknown/tu_0017B748", D_00385978);
+
 INCLUDE_ASM("_Unknown/tu_0017B748", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
 cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), AnimBigFile(0), CharModelBigFile(0),

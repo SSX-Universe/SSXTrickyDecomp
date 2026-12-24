@@ -130,15 +130,14 @@ INCLUDE_ASM("render/lightman", LoadLight__9cLightManii);
 INCLUDE_ASM("render/lightman", CreateAmbient__9cLightManiRC5tARGBf);
 
 INCLUDE_ASM("render/lightman", getTheLightMan__9cLightMan);
-#ifdef SKIP_ASM
-cLightMan* cLightMan::getTheLightMan()
-{
-    return TheLightMan;
-}
-#endif
 
 INCLUDE_RODATA("render/lightman", _vt$9cLightMan);
 
 INCLUDE_ASM("render/lightman", __tf9cLightMan);
 
 INCLUDE_ASM("render/lightman", func_001CE450);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "render/lightman.h"
+
+cLightMan* cLightMan::TheLightMan = 0;

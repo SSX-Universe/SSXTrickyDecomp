@@ -22,3 +22,6 @@ __ti9cSoundSys = 0x003BBC48;
 __ti13cSkelSequence = 0x0040BB48;
 __ti11cFE3DWidget = 0x0040BFA8;
 __ti9cFE3DMenu = 0x0040BE18;
+__ti15cBoarderHandler = 0x0040AF68;
+__ti12cStartScreen = 0x0040B5E8;
+__ti14cLensFXObjNode = 0x0040BA78;

@@ -85,6 +85,8 @@ struct tSoundCurve {
 // Descriptive name: The curves that turn a value into a volume.
 extern tSoundCurve kSoundCurves[];
 
+INCLUDE_RODATA("sound/bxaudio", D_0039E960);
+
 INCLUDE_RODATA("sound/bxaudio", D_0039E970);
 
 INCLUDE_RODATA("sound/bxaudio", D_0039E988);
