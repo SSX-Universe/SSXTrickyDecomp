@@ -119,7 +119,6 @@ int MEMCLASS_getfree(void)
 
 INCLUDE_ASM("mem/memclass", func_002CD620);
 #ifdef SKIP_ASM
-// Partial (97.2%, SN compiler): one nop is missing before the final jr ra. SSX 3 gets it with an empty do {} while (0).
 // The size of the default class's largest free block with its header, or 0. The list's head (signature 0x4253) has
 // the largest size of all, so it ends the walk.
 int func_002CD620(void)
@@ -137,13 +136,19 @@ int func_002CD620(void)
         }
         block = block->nextfree;
     }
-    return found ? found->size : 0;
+    int size = 0;
+    if (found) {
+        size = found->size;
+    }
+    // Empty as in SSX 3's copy of this function: retail has a nop before the return.
+    do {
+    } while (0);
+    return size;
 }
 #endif
 
 INCLUDE_ASM("mem/memclass", func_002CD6B0);
 #ifdef SKIP_ASM
-// Partial (97.1%, SN compiler): one nop is missing before the final jr ra. SSX 3 gets it with an empty do {} while (0).
 // func_002CD620 for the class of classID.
 int func_002CD6B0(int classID)
 {
@@ -160,19 +165,28 @@ int func_002CD6B0(int classID)
         }
         block = block->nextfree;
     }
-    return found ? found->size : 0;
+    int size = 0;
+    if (found) {
+        size = found->size;
+    }
+    // Empty as in SSX 3's copy of this function: retail has a nop before the return.
+    do {
+    } while (0);
+    return size;
 }
 #endif
 
 INCLUDE_ASM("mem/memclass", MEM_totalunused);
 #ifdef SKIP_ASM
-// Partial (95.5%, SN compiler): one nop is missing before the final jr ra. SSX 3 gets it with an empty do {} while (0).
 // The total free memory of the default class.
 int MEM_totalunused(void)
 {
     FREEBLOCK* block = memclass[mb_default & 0xF]->freehead.nextfree;
     int total;
     for (total = 0; block->signature != 0x4253; block = block->nextfree) {
+        // Empty as in SSX 3's copy of this function: retail has a nop in the loop.
+        do {
+        } while (0);
         total += block->size - 16;
     }
     return total;
