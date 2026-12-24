@@ -95,14 +95,14 @@ int cSplineCursor::isVisible()
     // Retail makes the smallest corner first, which needs the names (21.1% without).
     t4Vector min(spline->mBoxMin, 1.0f);
     t4Vector max(spline->mBoxMax, 1.0f);
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(min, max) != GM_CLIPCODE_OUTSIDE;
 }
 #endif
 
-INCLUDE_ASM("object/spline3d", draw__13cSplineCursorPC14tUnknown1FA108);
+INCLUDE_ASM("object/spline3d", draw__13cSplineCursorPC5tARGB);
 #ifdef SKIP_ASM
 // Draws each segment in view as a strip of ten points.
-void cSplineCursor::draw(const tUnknown1FA108* colour)
+void cSplineCursor::draw(const tARGB* colour)
 {
     int numSegments = Segment->mpSpline->mNumSegments;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -123,10 +123,10 @@ void cSplineCursor::draw(const tUnknown1FA108* colour)
                 vertices[j].U = 0.0f;
                 vertices[j].V = 0.0f;
                 vertices[j].Q = 1.0f;
-                vertices[j].R = static_cast<int>(colour->Unknown04 * 128.0f);
-                vertices[j].G = static_cast<int>(colour->Unknown08 * 128.0f);
-                vertices[j].B = static_cast<int>(colour->Unknown0C * 128.0f);
-                vertices[j].A = static_cast<int>(colour->Unknown00 * 128.0f);
+                vertices[j].R = static_cast<int>(colour->R * 128.0f);
+                vertices[j].G = static_cast<int>(colour->G * 128.0f);
+                vertices[j].B = static_cast<int>(colour->B * 128.0f);
+                vertices[j].A = static_cast<int>(colour->A * 128.0f);
                 vertices[j].Position = point;
                 t += 1.0f / 9.0f;
             }
@@ -183,7 +183,8 @@ INCLUDE_ASM("object/spline3d", isVisible__C14cSplineSegment);
 // Is any of the segment's box in view? Retail passes the smallest corner twice.
 int cSplineSegment::isVisible() const
 {
-    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMin, 1.0f)) != 1;
+    return cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(mBoxMin, 1.0f), t4Vector(mBoxMin, 1.0f)) !=
+        GM_CLIPCODE_OUTSIDE;
 }
 #endif
 

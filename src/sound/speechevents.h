@@ -67,6 +67,49 @@ enum tSpeechPlace {
     kSpeechPlace_Last = 0x20,
 };
 
+// What an event is: the bit for any event goes with the others.
+enum tSpeechEvent {
+    kSpeechEvent_Any = 0x1,
+    kSpeechEvent_Single = 0x2,
+    kSpeechEvent_Circuit = 0x4,
+};
+
+// Whether an event is a race or a showoff.
+enum tSpeechEventType {
+    kSpeechEventType_Race = 0x1,
+    kSpeechEventType_Showoff = 0x2,
+};
+
+// The round an event is in: the bit for any round goes with the others.
+enum tSpeechRound {
+    kSpeechRound_Any = 0x1,
+    kSpeechRound_First = 0x2, // a quarter-final, or a single event
+    kSpeechRound_SemiFinal = 0x4,
+    kSpeechRound_Final = 0x8,
+    kSpeechRound_FinalAlohaIceJam = 0x10,
+    kSpeechRound_Showoff = 0x20,
+    kSpeechRound_ShowoffPipedream = 0x40,
+    kSpeechRound_CircuitRace = 0x200, // with the round
+    kSpeechRound_CircuitShowoff = 0x400,
+};
+
+// What brought points, a multiplier or time.
+enum tSpeechScore {
+    kSpeechScore_AirTime = 0x1,
+    kSpeechScore_CheckpointTime = 0x4,
+    kSpeechScore_Times2 = 0x8,
+    kSpeechScore_Times3 = 0x10,
+    kSpeechScore_Times5 = 0x20,
+    kSpeechScore_Knockdown = 0x40,
+};
+
+// How a rider gets on with the one he runs into.
+enum tSpeechRelation {
+    kSpeechRelation_Neutral = 0x1,
+    kSpeechRelation_Rival = 0x2,
+    kSpeechRelation_Friend = 0x4,
+};
+
 // The generated sentence functions: each fills in an event from its parameters, bit masks of the choices for a word,
 // and returns what the speech library makes of it.
 // Descriptive name: Sends the speech event 0.

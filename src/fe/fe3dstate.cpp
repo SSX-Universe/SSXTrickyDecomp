@@ -23,17 +23,15 @@
 #include "realmem.h"
 #include "render/graphicsman.h"
 #ifdef SKIP_ASM
-// This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #endif
 
-// The menu commands a screen can show, by the ID of their entry. Size 0xC.
-// Descriptive name: A command a screen's menu can show.
+// Descriptive name: one of the buttons at the bottom of a screen, by the ID of its entry.
 struct tMenuCommand {
     /* 0x0 */ int ID;
-    /* 0x4 */ int Unknown4; // -1 or a texture's number; two commands can share one
-    /* 0x8 */ int Unknown8;
+    /* 0x4 */ int Picture; // the button's picture, -1 for none; two commands can share one
+    /* 0x8 */ int TextID;
 };
 // Descriptive name: The picture and the text of each button command.
 extern tMenuCommand kCommandIcons[17];
@@ -45,7 +43,7 @@ INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 INCLUDE_RODATA("fe/fe3dstate", D_003AE510);
 
 // A duration in frames.
-extern const int kFrontEndTweenFrames = 0x1E;
+extern const int kFrontEndTweenFrames = 30;
 
 // The scale of a menu entry's text.
 extern const float kMenuTextScale = 1.0f;
@@ -70,12 +68,12 @@ extern const float kBoardTypeTextScale = 0.8f;
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM
 cFE3DState::cFE3DState()
-    : Phase(2),
+    : Phase(kPhase_Open),
       NextState(0),
       OptionsAllowed(1),
       BackAllowed(1),
-      BackFade(1),
-      ForwardFade(0),
+      BackFade(kFade_InAndOut),
+      ForwardFade(kFade_None),
       CameraSkippable(1),
       CurrentCtrl(0),
       UserNum(0),
@@ -164,9 +162,9 @@ void cFE3DState::enableButtons(int mask)
     for (cListNode* node = Buttons->List.getByIndex(0); node && !node->isSentinel(); node = node->Next) {
         cFE3DWidget* entry = static_cast<cFE3DWidget*>(node);
         if (entry->ID & mask) {
-            entry->setVisible(1);
+            entry->setVisible(true);
         } else {
-            entry->setVisible(0);
+            entry->setVisible(false);
         }
         mask &= ~entry->ID;
     }
@@ -179,12 +177,12 @@ INCLUDE_ASM("fe/fe3dstate", createButtons__10cFE3DStateiP11cFE3DWidget);
 void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
 {
     if (commands) {
-        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, kAlignLeft, 0);
+        Buttons = new ("f3buttns", 0) cFE3DMenu(this, parent, kMenu_Vertical, kAlignLeft, 0);
         Buttons->setStatic(1);
         for (int i = 0; i < 17; i++) {
             if (kCommandIcons[i].ID && (kCommandIcons[i].ID & commands)) {
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Buttons, cAppMan::TheAppMan->MenuFont);
-                entry->setRightIcon(kCommandIcons[i].Unknown4, kCommandIcons[i].Unknown8);
+                entry->setRightIcon(kCommandIcons[i].Picture, kCommandIcons[i].TextID);
                 entry->ID = kCommandIcons[i].ID;
                 entry->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                 static_cast<cFE3DWSingleLineText*>(entry->Entry)->Shadow = 1;
@@ -225,7 +223,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         float bottom = size.Vector.Y + 20.0f + 7.0f;
         icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
         icon->Texture = 0x21;
-        icon->PictureFlags = 4;
+        icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(0.0f, bottom, 0.0f, 1.0f);
         icon->setSize(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
         icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
@@ -233,7 +231,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
         group->addToEnd(icon);
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
         icon->Texture = 0x20;
-        icon->PictureFlags = 4;
+        icon->PictureFlags = PICTURE_FROM_BOTTOM;
         icon->setPosition(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f);
         icon->setSize(getOverlay(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
         icon->setColour(tARGB(1.0f, 0.8f, 0.8f, 0.8f));
@@ -322,7 +320,7 @@ void cFE3DState::createDialog(float y, int duration)
 {
     cFE3DDialog* dialog = new ("f3dlg", 0) cFE3DDialog(this, 0);
     dialog->placeAtTop(y);
-    dialog->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), duration, 0);
+    dialog->setTween(kTween_Position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), duration, kTweenRepeat_Once);
     dialog->setActive(0);
     MenuPanel = dialog;
     MenuPanel->DrawLayer = 2;
@@ -334,7 +332,7 @@ INCLUDE_ASM("fe/fe3dstate", createList__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DState::createList(cFE3DWidget* parent)
 {
-    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     Menu = list;
     list->showSingleEntry();
     Menu->ArrowsFixed = 1;
@@ -348,10 +346,10 @@ INCLUDE_ASM("fe/fe3dstate", createMenuList__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DState::createMenuList(cFE3DWidget* parent)
 {
-    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     Menu = list;
-    list->Orientation = 1;
-    list->Style = 1;
+    list->Orientation = kMenu_Vertical;
+    list->Style = kListStyle_Plain;
     list->Wrap = 1;
     list->Spacing = 4.0f;
     list->FlipInput = 0;
@@ -408,9 +406,9 @@ void cFE3DState::finishList()
             cListNode* node = Menu->List.getByIndex(0);
             while (node && !node->isSentinel()) {
                 cFE3DThing* entry = static_cast<cFE3DThing*>(node);
-                if (entry->TweenKind == 0) {
-                    entry->setTweenStart(5, from);
-                    entry->setTween(5, to, 30, 2);
+                if (entry->TweenKind == kTween_None) {
+                    entry->setTweenStart(kTween_Colour, from);
+                    entry->setTween(kTween_Colour, to, 30, kTweenRepeat_BackAndForth);
                     entry->setActive(0);
                 }
                 node = node->Next;
@@ -429,7 +427,7 @@ void cFE3DState::finishList()
         t4Vector max;
         TitlePanel->getExtent(&min, &max);
         getTitlePanel()->setPosition(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f);
-        TitlePanel->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, 0);
+        TitlePanel->setTween(kTween_Position, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, kTweenRepeat_Once);
         TitlePanel->setActive(0);
     }
     if (BottomPanel) {
@@ -439,7 +437,7 @@ void cFE3DState::finishList()
         t4Vector max;
         BottomPanel->getExtent(&min, &max);
         t4Vector position(0.0f, 480.0f - (max.Vector.Y - min.Vector.Y), 0.0f, 1.0f);
-        BottomPanel->setTween(1, position, 30, 0);
+        BottomPanel->setTween(kTween_Position, position, 30, kTweenRepeat_Once);
         BottomPanel->setActive(0);
     }
     RootGroup->setActive(1);
@@ -463,7 +461,7 @@ void cFE3DState::startOpening()
         BottomPanel->TweenReversed = 0;
         BottomPanel->setActive(1);
     }
-    Phase = 0;
+    Phase = kPhase_Opening;
     if (BottomPanel || TitlePanel) {
         cAppMan::TheAppMan->FE3D->Sound->playPanelOpenSound();
     }
@@ -475,13 +473,13 @@ INCLUDE_ASM("fe/fe3dstate", startClosingBack__10cFE3DState);
 void cFE3DState::startClosingBack()
 {
     switch (BackFade) {
-    case 1:
+    case kFade_InAndOut:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
         startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
-    case 2:
+    case kFade_Out:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
         startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
@@ -501,7 +499,7 @@ void cFE3DState::startClosingBack()
         BottomPanel->TweenReversed = 1;
         BottomPanel->setActive(1);
     }
-    Phase = 1;
+    Phase = kPhase_ClosingBack;
     cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
 #endif
@@ -511,13 +509,13 @@ INCLUDE_ASM("fe/fe3dstate", startClosingForward__10cFE3DState);
 void cFE3DState::startClosingForward()
 {
     switch (ForwardFade) {
-    case 1:
+    case kFade_InAndOut:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
         startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
-    case 2:
+    case kFade_Out:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
         startFade(cAppMan::TheAppMan->TransitionMan, colour, 0.0f, 0.0f, 1.5f, 3);
@@ -536,7 +534,7 @@ void cFE3DState::startClosingForward()
         BottomPanel->TweenReversed = 1;
         BottomPanel->setActive(1);
     }
-    Phase = 3;
+    Phase = kPhase_ClosingForward;
     cAppMan::TheAppMan->FE3D->Sound->playPanelCloseSound();
 }
 #endif
@@ -545,7 +543,7 @@ INCLUDE_ASM("fe/fe3dstate", finishClosing__10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DState::finishClosing()
 {
-    if (Phase == 1) {
+    if (Phase == kPhase_ClosingBack) {
         cFE3DStateStack* states = &cAppMan::TheAppMan->FE3D->StateStack;
         states->OpenStates.last();
         states->pop();
@@ -555,7 +553,7 @@ void cFE3DState::finishClosing()
             NextState->onCreateScreen();
         }
     }
-    Phase = 5;
+    Phase = kPhase_Done;
 }
 #endif
 
@@ -566,10 +564,10 @@ void cFE3DState::skipTransition()
     if (isOpen() || isDone()) {
         return;
     }
-    if (Phase == 0) {
+    if (Phase == kPhase_Opening) {
         markOpen();
         RootGroup->skipActivity();
-    } else if (Phase == 3) {
+    } else if (Phase == kPhase_ClosingForward) {
         finishClosing();
         RootGroup->skipActivity();
     } else {
@@ -596,24 +594,24 @@ void cFE3DState::updateTransition()
         busy = true;
     }
     switch (Phase) {
-    case 0:
+    case kPhase_Opening:
         if (!busy) {
             markOpen();
             onOpened();
         }
         break;
-    case 1:
+    case kPhase_ClosingBack:
         if (!busy) {
             finishClosing();
         }
         break;
-    case 3:
+    case kPhase_ClosingForward:
         if (!busy) {
             onClosedForward();
-            Phase = 4;
+            Phase = kPhase_WaitingForCamera;
         }
         break;
-    case 4:
+    case kPhase_WaitingForCamera:
         if (cAppMan::TheAppMan->FE3D->Camera && cAppMan::TheAppMan->FE3D->Camera->isFinished()) {
             finishClosing();
         }
@@ -634,9 +632,9 @@ inline cFE3DInput*& getPad(cFE3DInput** pads, int index)
 
 void cFE3DState::onGainFocus(cFE3DState* other)
 {
-    ForwardFade = 0;
+    ForwardFade = kFade_None;
     RootGroup->setActive(1);
-    RootGroup->setVisible(1);
+    RootGroup->setVisible(true);
     startOpening();
     for (int i = 0; i < 2; i++) {
         getPad(cAppMan::TheAppMan->FE3D->Inputs, i)->InputAllowed = isCtrlBitSet(i);
@@ -649,7 +647,7 @@ INCLUDE_ASM("fe/fe3dstate", onLoseFocus__10cFE3DStateP10cFE3DState);
 void cFE3DState::onLoseFocus(cFE3DState* other)
 {
     RootGroup->setActive(0);
-    RootGroup->setVisible(0);
+    RootGroup->setVisible(false);
 }
 #endif
 
@@ -710,11 +708,11 @@ void cFE3DState::onUpdate()
             }
         }
     }
-    if (isOpen() && (scene->Camera == 0 || scene->Camera->isFinished())) {
+    if (isOpen() && (!scene->Camera || scene->Camera->isFinished())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
             if (OptionsAllowed && isSquareKey(scene->Inputs[i])) {
-                ForwardFade = 0;
+                ForwardFade = kFade_None;
                 startClosingForward();
                 RootGroup->skipActivity();
                 cFE3DState* next = new ("f3stopt", 0x10) cFE3DStateOptions;
@@ -729,7 +727,7 @@ void cFE3DState::onUpdate()
             if (scene->Inputs[i]->InputAllowed) {
                 pressed = isPadConnected(scene->Inputs[i]) != 0;
             }
-            if (pressed && scene->Inputs[i]->Key && handled == 0 && FocusedWidget) {
+            if (pressed && scene->Inputs[i]->Key && !handled && FocusedWidget) {
                 scene->ActivePad = i + 1;
                 handled = FocusedWidget->onInput(scene->Inputs[i]);
             }
@@ -769,7 +767,7 @@ int cFE3DState::countButtons()
         if (Buttons->List.getByID(kCommandIcons[i].ID)) {
             int j;
             for (j = 0; j < i; j++) {
-                if (kCommandIcons[i].Unknown4 == kCommandIcons[j].Unknown4) {
+                if (kCommandIcons[i].Picture == kCommandIcons[j].Picture) {
                     break;
                 }
             }
@@ -839,11 +837,11 @@ INCLUDE_ASM("fe/fe3dstate", onSelectionChange__10cFE3DStateP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
 void cFE3DState::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    if (previous && previous->Enabled && previous->Active && previous->TweenKind == 5) {
+    if (previous && previous->Enabled && previous->Active && previous->TweenKind == kTween_Colour) {
         previous->resetActivity();
         previous->setActive(0);
     }
-    if (next && next->Enabled && !next->Active && next->TweenKind == 5) {
+    if (next && next->Enabled && !next->Active && next->TweenKind == kTween_Colour) {
         next->setActive(1);
         next->resetActivity();
     }
@@ -959,22 +957,22 @@ INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 // The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
 tMenuCommand kCommandIcons[17] = {
     { 0, -1, kSTRAccept },
-    { kCommand_Next, 81, kSTRNext },
-    { kCommand_Select, 81, kSTRSelect },
-    { kCommand_PlayVideo, 81, kSTRPlayVideo },
-    { kCommand_Previous, 80, kSTRPrevious },
-    { kCommand_Yes, 81, kSTRYes },
-    { kCommand_No, 81, kSTRNo },
-    { kCommand_Continue, 81, kSTRContinue },
-    { kCommand_Retry, 81, kSTRRetry },
-    { kCommand_Cancel, 80, kSTRCancel },
-    { kCommand_Save, 81, kSTRSave },
-    { kCommand_Load, 81, kSTRLoad },
-    { kCommand_Delete, 79, kSTRDelete },
-    { kCommand_Format, 80, kSTRFormat },
-    { kCommand_Options, 82, kSTROptions },
-    { kCommand_Accept, 81, kSTRAccept },
-    { kCommand_Tutorial, 79, kSTRTutorial },
+    { kCommand_Next, kFEPicture_Cross, kSTRNext },
+    { kCommand_Select, kFEPicture_Cross, kSTRSelect },
+    { kCommand_PlayVideo, kFEPicture_Cross, kSTRPlayVideo },
+    { kCommand_Previous, kFEPicture_Triangle, kSTRPrevious },
+    { kCommand_Yes, kFEPicture_Cross, kSTRYes },
+    { kCommand_No, kFEPicture_Cross, kSTRNo },
+    { kCommand_Continue, kFEPicture_Cross, kSTRContinue },
+    { kCommand_Retry, kFEPicture_Cross, kSTRRetry },
+    { kCommand_Cancel, kFEPicture_Triangle, kSTRCancel },
+    { kCommand_Save, kFEPicture_Cross, kSTRSave },
+    { kCommand_Load, kFEPicture_Cross, kSTRLoad },
+    { kCommand_Delete, kFEPicture_Circle, kSTRDelete },
+    { kCommand_Format, kFEPicture_Triangle, kSTRFormat },
+    { kCommand_Options, kFEPicture_Square, kSTROptions },
+    { kCommand_Accept, kFEPicture_Cross, kSTRAccept },
+    { kCommand_Tutorial, kFEPicture_Circle, kSTRTutorial },
 };
 
 // Nothing refers to these: a number after the table, then a table of names.
@@ -1038,9 +1036,9 @@ INCLUDE_ASM("fe/fe3dstate", func_00276390);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276398);
 
-INCLUDE_ASM("fe/fe3dstate", onKeyA__10cFE3DStateP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", onSquare__10cFE3DStateP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dstate", onKeyC__10cFE3DStateP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dstate", onCircle__10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstate", onValueChange__10cFE3DStatePCi);
 

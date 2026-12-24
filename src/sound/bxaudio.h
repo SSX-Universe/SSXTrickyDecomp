@@ -430,7 +430,7 @@ public:
     // Descriptive name: Plays the narrator's lines for the next race screen.
     void SayNextRace();
     // Descriptive name: Plays the narrator's line for a new entry in the record table.
-    void SayNewRecord(int place);
+    void SayNewRecord(int place); // the row in the list of records, from 0
     // Descriptive name: Plays the narrator's lines for the unlocked screen.
     void SayUnlocked();
     // Descriptive name: Sends the announcer's speech events for a player's trick, by its points and parts.

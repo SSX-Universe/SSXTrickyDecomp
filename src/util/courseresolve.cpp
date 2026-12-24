@@ -141,9 +141,9 @@ cCourseResolve* cCourseResolvers::getResolver(int index)
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185D68__16cCourseResolversi);
+INCLUDE_ASM("util/courseresolve", getLoadedModel__16cCourseResolversi);
 #ifdef SKIP_ASM
-void* cCourseResolvers::func_00185D68(int slot)
+void* cCourseResolvers::getLoadedModel(int slot)
 {
     int resolver = Slots[slot];
     if (resolver >= 0) {

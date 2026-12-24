@@ -326,8 +326,13 @@ public:
     tEntryValue getHeadModelId(int rider, int outfit);
 };
 
-// Descriptive name: which of the three races against the rivals is next.
-enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST, RIVAL_RACE_NONE };
+// The heats of a circuit race, after the game's titles for them (kOvNextRaceQuarterFinal and on).
+enum tHeat {
+    kHeat_QuarterFinal = 0,
+    kHeat_SemiFinal = 1,
+    kHeat_Final = 2,
+    kHeat_None = 3 // a single event
+};
 
 // Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at
 // 0x264EB0, ahead of the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a
@@ -348,7 +353,7 @@ public:
     ~cWorldCircuit();
     // Descriptive name: points at the player's slot, the options, the roster and the results.
     void init(tPlayerSlot* slot);
-    // Descriptive name: goes back to the first rival race.
+    // Descriptive name: goes back to the first heat.
     void resetRivalRace();
     // Descriptive name: goes back to the first heat, as resetRivalRace.
     void restartHeats();
@@ -389,7 +394,7 @@ public:
     /* 0x08 */ tRaceRoster* Roster;
     /* 0x0C */ tRaceResults* Results; // descriptive name
     /* 0x10 */ tPlayerSlot* Slot;
-    /* 0x14 */ tRivalRace Heat;
+    /* 0x14 */ tHeat Heat; // descriptive name
     /* 0x18 */ float StartBoost;
     /* 0x1C */ int RivalAnger[12];
 };
@@ -459,7 +464,7 @@ public:
     // Descriptive name: The first time in the course's records when the race is loaded, which the race's times are
     // compared with.
     /* 0x32C */ int TimeToBeat;
-    /* 0x330 */ int HeatAndCourse; // two unsigned 16-bit halves in one word; the low one is tested first
+    /* 0x330 */ int HeatAndCourse; // the tHeat in the low 16 bits, the place of the course in the circuit in the high ones
     // Descriptive name: the checksum of the roster, taken with this word zero.
     /* 0x334 */ int Checksum;
     // Descriptive name: the difficulty chosen for a race, 0 to 2.
@@ -623,7 +628,7 @@ public:
     int hasVideo();
     // Descriptive name: whether a rider can be chosen.
     int isRiderOpen(int rider);
-    // Descriptive name: goes back to the first rival race.
+    // Descriptive name: goes back to the first heat.
     void resetRivalRace();
     // Descriptive name: whether the course is the last one of its kind of race.
     int isLastCourse();
@@ -633,7 +638,7 @@ public:
     int hasOpenedPipedream();
     // Descriptive name: whether a player is in the slot.
     int isSlotUsed(int index);
-    // Descriptive name: the heat of the race, the low half of the roster's member at 0x330.
+    // Descriptive name: the heat of the race (a tHeat), the low half of the roster's member at 0x330.
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tRaceRoster* getRoster() { return &Roster; }

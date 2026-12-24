@@ -166,7 +166,7 @@ INCLUDE_ASM("main/raceprogress", init__13cWorldCircuitP11tPlayerSlot);
 void cWorldCircuit::init(tPlayerSlot* slot)
 {
     Slot = slot;
-    Heat = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
     Options = gGameData.getOptions();
     Roster = &gGameData.Roster;
     Results = &gGameData.Results;
@@ -228,7 +228,7 @@ INCLUDE_ASM("main/raceprogress", resetRivalRace__13cWorldCircuit);
 #ifdef SKIP_ASM
 void cWorldCircuit::resetRivalRace()
 {
-    Heat = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
 }
 #endif
 
@@ -236,7 +236,7 @@ INCLUDE_ASM("main/raceprogress", restartHeats__13cWorldCircuit);
 #ifdef SKIP_ASM
 void cWorldCircuit::restartHeats()
 {
-    Heat = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
 }
 #endif
 
@@ -258,7 +258,7 @@ void cWorldCircuit::endRace()
     gPipedreamOpened = false;
     gNumPrizes = 0;
     if ((Roster->Mode != kGameModeCircuitRace && Roster->Mode != kGameModeCircuitShowoff) ||
-        (Roster->Mode == kGameModeCircuitRace && Heat != RIVAL_RACE_LAST)) {
+        (Roster->Mode == kGameModeCircuitRace && Heat != kHeat_Final)) {
         givePrizes(0, 0, kMedalNone);
     } else {
         int oldMedal;
@@ -333,7 +333,7 @@ void cWorldCircuit::setupRelations(int count, tRosterEntry* entries, tPlayerSlot
             int other = entries[j].Rider;
             int otherSlotId = entries[j].SlotId;
             if (otherSlotId >= 0) {
-                if (Heat != RIVAL_RACE_FIRST && RivalAnger[rider] >= 0) {
+                if (Heat != kHeat_QuarterFinal && RivalAnger[rider] >= 0) {
                     entry->Opinions[j].Anger = RivalAnger[rider];
                 } else {
                     entry->Opinions[j].Anger = slots[gGameData.findSlot(otherSlotId)].Progress->Rivals[rider].Anger;
@@ -346,7 +346,7 @@ void cWorldCircuit::setupRelations(int count, tRosterEntry* entries, tPlayerSlot
             entries[i].Opinions[j].Relation = gpAggressionManager->getRelation(rider, other);
         }
     }
-    if (Heat == RIVAL_RACE_FIRST) {
+    if (Heat == kHeat_QuarterFinal) {
         gpAggressionManager->coolRosterFirstRace(count, entries);
     } else {
         gpAggressionManager->coolRoster(count, entries);
@@ -394,14 +394,14 @@ tNextScreen cWorldCircuit::nextRace()
 {
     if (Roster->Mode == kGameModeCircuitRace) {
         if (checkQualified()) {
-            Heat = static_cast<tRivalRace>(Heat + 1);
+            Heat = static_cast<tHeat>(Heat + 1);
             setupRace();
             return NEXT_RACE;
         }
     } else {
         func_0016D0A8();
     }
-    Heat = RIVAL_RACE_FIRST;
+    Heat = kHeat_QuarterFinal;
     return NEXT_FRONT_END;
 }
 #endif
@@ -640,7 +640,7 @@ INCLUDE_ASM("main/raceprogress", checkQualified__13cWorldCircuit);
 #ifdef SKIP_ASM
 bool cWorldCircuit::checkQualified()
 {
-    bool result = Heat != RIVAL_RACE_LAST;
+    bool result = Heat != kHeat_Final;
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
@@ -658,7 +658,7 @@ bool cWorldCircuit::checkQualified()
             gRivalChoices[rider].InRace = RIVAL_TAKEN;
         }
     }
-    if (Heat == RIVAL_RACE_LAST && !gRivalChoices[Slot->Info->Rider].InRace) {
+    if (Heat == kHeat_Final && !gRivalChoices[Slot->Info->Rider].InRace) {
         saveRelations();
     }
     return result;
@@ -683,12 +683,12 @@ void cWorldCircuit::setupShowoff()
     Roster->Count = 1;
     Slot->PadConfig = Options->Settings.PadConfigs[Slot->Id];
     setupPlayer(Slot, &Roster->Entries[0]);
-    Heat = RIVAL_RACE_LAST;
+    Heat = kHeat_Final;
     int index;
     findShowoffOrder(Roster->Course, &index);
     Roster->HeatAndCourse = Heat + (index << 16);
     gRaceOpening.reset();
-    gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, RIVAL_RACE_NONE);
+    gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, kHeat_None);
     gRaceOpening.chooseForRoster(Roster);
 }
 #endif
@@ -701,7 +701,7 @@ void cWorldCircuit::setupRace()
     findRaceOrder(Roster->Course, &index);
     Roster->Count = 6;
     Roster->HeatAndCourse = Heat + (index << 16);
-    if (Heat == RIVAL_RACE_FIRST) {
+    if (Heat == kHeat_QuarterFinal) {
         tRaceRivals heatRivals[3];
         for (int i = 0; i < 3; i++) {
             gRaceOpening.reset();

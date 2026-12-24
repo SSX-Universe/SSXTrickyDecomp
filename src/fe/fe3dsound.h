@@ -83,17 +83,6 @@ enum tFrontEndLineId {
     kFELine_VoiceBrodi = 78,
 };
 
-// Descriptive names: the sounds the options screen plays for its entries. 0 to 15 are the widgets' own (Sounds).
-enum tFrontEndSound {
-    kFESound_SpeakerMode = 16,
-    kFESound_SoundPreset = 17,
-    kFESound_MasterVolume = 18,
-    kFESound_MCSpeechVolume = 19,
-    kFESound_CharacterSpeechVolume = 21,
-    kFESound_SFXVolume = 22,
-    kFESound_ArcadeSFX = 23,
-};
-
 // The front end's sound as the screens see it (RTTI name).
 class cFE3DSoundBase {
 public:

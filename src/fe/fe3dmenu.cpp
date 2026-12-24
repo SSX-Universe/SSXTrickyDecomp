@@ -90,15 +90,15 @@ cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int orientation, in
       ManualLayout(0)
 {
     for (int i = 0; i < 7; i++) {
-        Sounds[i] = -1;
+        Sounds[i] = kFESound_None;
     }
-    Sounds[kMenuSound_Refused] = 7;
-    Sounds[kMenuSound_Move] = 4;
-    Sounds[kMenuSound_Select] = 5;
-    Sounds[kMenuSound_Back] = 6;
-    Sounds[kMenuSound_KeyC] = 5;
-    Sounds[kMenuSound_KeyA] = 5;
-    Sounds[kMenuSound_KeyCRefused] = 7;
+    Sounds[kMenuSound_Refused] = kFESound_Refused;
+    Sounds[kMenuSound_Move] = kFESound_Move;
+    Sounds[kMenuSound_Select] = kFESound_Select;
+    Sounds[kMenuSound_Back] = kFESound_Back;
+    Sounds[kMenuSound_Circle] = kFESound_Select;
+    Sounds[kMenuSound_Square] = kFESound_Select;
+    Sounds[kMenuSound_CircleRefused] = kFESound_Refused;
 }
 #endif
 
@@ -354,25 +354,25 @@ int cFE3DMenu::onInput(const cFE3DInput* message)
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {
-                scene->Sound->playSound(Sounds[kMenuSound_KeyC]);
+                scene->Sound->playSound(Sounds[kMenuSound_Circle]);
             } else {
-                scene->Sound->playSound(Sounds[kMenuSound_KeyCRefused]);
+                scene->Sound->playSound(Sounds[kMenuSound_CircleRefused]);
             }
         }
         if (State && !Selected->Static) {
-            State->onKeyC(Selected);
+            State->onCircle(Selected);
         }
     } else if (isSquareKey(message)) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (scene) {
             if (Selected->Enabled && !Selected->Static) {
-                scene->Sound->playSound(Sounds[kMenuSound_KeyA]);
+                scene->Sound->playSound(Sounds[kMenuSound_Square]);
             } else {
                 scene->Sound->playSound(Sounds[kMenuSound_Refused]);
             }
         }
         if (State && !Selected->Static) {
-            State->onKeyA(Selected);
+            State->onSquare(Selected);
         }
     }
     return 0;

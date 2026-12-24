@@ -9,6 +9,7 @@
 #include "ai/computer.h"
 #include "ssort.h"
 #include "ui/overlaycolours.h"
+#include "math/eamath.h"
 #endif
 
 INCLUDE_ASM("ai/aistate", UpdateRankingPlacement__12cRaceHandlerR3cAI);
@@ -159,15 +160,15 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
             rider->LoCheckOffset = -length;
             if (mode == kGameModeCircuitRace) {
                 switch (static_cast<unsigned short>(gGameData.Roster.HeatAndCourse)) {
-                case 0:
+                case kHeat_QuarterFinal:
                     finishScale = 1.0f;
                     gapScale = 0.60011744f;
                     break;
-                case 1:
+                case kHeat_SemiFinal:
                     finishScale = 0.5f;
                     gapScale = 0.39999962f;
                     break;
-                case 2:
+                case kHeat_Final:
                     finishScale = 0.0f;
                     gapScale = 0.35052386f;
                     break;
@@ -259,7 +260,7 @@ void cRaceHandler::UpdateGroupAI(cAI& ai)
             rider->Slots[j].XYDist = distance;
             other->Slots[i].XYDist = distance;
             float angle = EA::Math::fATan2(between.Vector.Y, between.Vector.X);
-            rider->Slots[j].Theta = minradian(angle + 3.1415927f);
+            rider->Slots[j].Theta = minradian(angle + EA::Math::kPi);
             other->Slots[i].Theta = angle;
         }
     }
