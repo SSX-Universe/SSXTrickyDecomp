@@ -31,7 +31,12 @@ static inline int shapeMipmaps(const SHAPE* shape)
     return shape->mipmaps;
 }
 
-// 99.3%, see doc/problematic_functions.md
+// Descriptive name: a power of two. With the shifts written in place, two stack slots of func_002C2088 are swapped.
+static inline int powerOfTwo(int exponent)
+{
+    return 1 << exponent;
+}
+
 // Unpacks a shape with its mipmaps into a block of its own. The smaller images have no header of their own: each
 // gets the first one's, with its sizes divided, in place of the 8 bytes before its data.
 SHAPE* func_002C2088(SHAPE* shape)
@@ -54,8 +59,8 @@ SHAPE* func_002C2088(SHAPE* shape)
 
         MEM_copy(saved, mip, 8);
         MEM_copy(mip, header, 8);
-        putm(mip + 6, getm(header + 6, 2) / (1 << i), 2);
-        putm(mip + 2, getm(header + 2, 3) / (1 << (i * 2)), 3);
+        putm(mip + 6, getm(header + 6, 2) / powerOfTwo(i), 2);
+        putm(mip + 2, getm(header + 2, 3) / powerOfTwo(i * 2), 3);
         REAL__unpack_wrapper_(mip, dest);
         dest += REAL__unpacksize_wrapper_(mip);
         next += REAL__unpacksize_wrapper_(mip) / 4;
