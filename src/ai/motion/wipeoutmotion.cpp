@@ -54,7 +54,7 @@ extern unsigned int kGetUpSphereMask;
 // Descriptive name: cBoarder::isLandableSurface in line.
 static inline bool isSafeSurface(int type) { return type != 6 && type != 10; }
 
-// Lets the rider fall, or slide on his back or belly, until he can get up.
+// Lets the rider fall, or slide on their back or belly, until they can get up.
 void cWipeOutMotion::resolve()
 {
     float time = TimeWarp * (1.0f / 60.0f);
@@ -93,8 +93,8 @@ void cWipeOutMotion::resolve()
             float angle = -EA::Math::fASin(sine) * (1.0f / 12.0f);
             rotateOrientation(side, angle);
         }
-        float slow = OnGroundSec * 694.4444f + 833.3333f;
-        slow = slow > 2222.2222f ? 2222.2222f : slow;
+        float slow = OnGroundSec * 694.4444f + kph2cps(30.0f); // 25 km/h more a second; kph2cps doesn't match
+        slow = slow > kph2cps(80.0f) ? kph2cps(80.0f) : slow;
         if (sine < 0.1f && ~Velocity < slow && EA::Math::fAbs(Forward * GroundNormal) > 0.9f && updateGround()) {
             playGetUpAnim();
         } else {
@@ -382,8 +382,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             collide.Direct = !Body.Vel;
             collide.Reflect = info.Inorm;
             collide.Vel = ~Body.Vel;
-            onInstanceCollide(inst, this,
-                          &collide, &info);
+            onInstanceCollide(inst, this, &collide, &info);
             if (inst->m_iFlags & INST_SOLID) {
                 addNormalDivergence(info.Inorm);
                 Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
@@ -466,8 +465,8 @@ void cWipeOutMotion::hitRoller(cRollerNode* roller)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", playGetUpAnim__14cWipeOutMotion);
 #ifdef SKIP_ASM
-// Starts the animation for getting up. It depends on how he lies to the point he is to face; the rotation and the
-// place are changed so that he doesn't jump.
+// Starts the animation for getting up. It depends on how they lie to the point they are to face; the rotation and the
+// place are changed so that they don't jump.
 void cWipeOutMotion::playGetUpAnim()
 {
     const float limit = 0.70710677f;
@@ -703,7 +702,7 @@ void cWipeOutRecoverMotion::loseFocus(int next)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", resolve__21cWipeOutRecoverMotion);
 #ifdef SKIP_ASM
-// Lets the rider slide on the ground while he gets up, and turns him to face down the course.
+// Lets the rider slide on the ground while they get up, and turns them to face down the course.
 void cWipeOutRecoverMotion::resolve()
 {
     const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
@@ -775,5 +774,5 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", __apl__FR8t4VectorRC8t4Vector);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-unsigned int kGetUpSphereMask = 0xFC3; // the spheres to test while he gets up
-int kLyingSphereMask = 0x273C3;        // the spheres to test while he lies
+unsigned int kGetUpSphereMask = 0xFC3; // the spheres to test while they get up
+int kLyingSphereMask = 0x273C3;        // the spheres to test while they lie

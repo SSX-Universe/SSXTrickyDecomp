@@ -233,7 +233,8 @@ public:
     // Descriptive name: starts a script on an instance, without a rider. The build from retail's asm has the string already, so
     // the body is left out there.
 #ifdef SKIP_ASM
-    static void startScript(int script, void* instance) { new ("Script", 0x40000000) cScriptNode(3, script, instance, 0, 0, 0); }
+    static void startScript(int script, void* instance) { new ("Script", MEMF_POOL)
+        cScriptNode(3, script, instance, 0, 0, 0); }
 #else
     static void startScript(int script, void* instance);
 #endif

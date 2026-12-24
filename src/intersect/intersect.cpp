@@ -692,9 +692,9 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
         if (mesh->Animation && animated) {
             int parentMesh = mesh->Parent;
             if (parentMesh != -1) {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
+                matrices[i] = *getAnimObjectNode(*inst->m_pActiveNode).getFrameMatrix(frame++) * matrices[parentMesh];
             } else {
-                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).getFrameMatrix(frame++);
+                matrices[i] = *getAnimObjectNode(*inst->m_pActiveNode).getFrameMatrix(frame++);
             }
         } else {
             if (mesh->Matrix) {

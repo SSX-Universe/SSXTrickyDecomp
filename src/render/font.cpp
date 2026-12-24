@@ -118,8 +118,8 @@ void cFont::downloadTexture(const SHAPE* shape)
     } while (!(shape->height < size));
     TextureHeight = TextureWidth = shape->width < size ? size : shape->width;
 
-    char* pixels = new ("FontTemp", MemFlags ? 0 : 0x10) char[TextureWidth * TextureHeight];
-    char* palette = new ("FontPalTemp", MemFlags ? 0 : 0x10) char[1024];
+    char* pixels = new ("FontTemp", MemFlags ? 0 : MEMF_FROMTOP) char[TextureWidth * TextureHeight];
+    char* palette = new ("FontPalTemp", MemFlags ? 0 : MEMF_FROMTOP) char[1024];
     MEM_fill(pixels, 0, TextureWidth * TextureHeight);
     MEM_fill(pixels, 0, 1024); // the palette was probably meant
 

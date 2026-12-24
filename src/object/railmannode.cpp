@@ -320,7 +320,7 @@ void cRollerNode::startRolling(cBoarder* rider)
         KineticEnergy = Vel * Momentum + AngVel * AngMomentum;
         int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnCollide);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             wakeUp();
         }
@@ -483,7 +483,7 @@ void cTimerNode::update()
     if (Time <= 0) {
         int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         }
         expire(false);
     }
@@ -1836,7 +1836,7 @@ void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
                 }
             }
         } else if (EA::Math::fAbs(force) >= 0.25f) {
-            new ("Fence", 0x40000000) cFenceNode(kBucket_Objects, pInst, FenceData, bNext, force);
+            new ("Fence", MEMF_POOL) cFenceNode(kBucket_Objects, pInst, FenceData, bNext, force);
         }
     }
 }
@@ -1946,7 +1946,7 @@ void cFenceNode::setupFence()
         PrevInstance = Instance->PrevInstance;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
-    GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, 0x60000000);
+    GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, MEMF_POOL | MEMF_MAYFAIL);
     const tModelRecord* model = Instance->m_Model;
     const tModelMesh* mesh = model->m_Meshes;
     t3Vector pos[4];
@@ -2091,7 +2091,7 @@ void cFlagNode::setupFlag()
     }
     Phase = frand(0.0f, 1.0f);
     Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
-    GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, 0x60000000);
+    GridMesh = cAppMan::TheAppMan->GraphicsMan->CreateGridMesh(8, 2, MEMF_POOL | MEMF_MAYFAIL);
     const tModelRecord* model = Instance->m_Model;
     const tModelMesh* mesh = model->m_Meshes;
     t3Vector pos[4];
@@ -2248,7 +2248,7 @@ void cCrackedNode::update()
     if (Strength <= 0.0f) {
         int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
         if (script != -1) {
-            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
+            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
         } else {
             makeThisDead();
         }
@@ -2345,7 +2345,7 @@ INCLUDE_ASM("object/railmannode", loadCrowdTextures__Fv);
 void loadCrowdTextures()
 {
     MEM_fill(gCrowdMaterials, 0, sizeof(gCrowdMaterials));
-    void* pack = FILE_loadpack("data/textures/crowd.ssh", 0x10);
+    void* pack = FILE_loadpack("data/textures/crowd.ssh", MEMF_FROMTOP);
     for (int i = 0; i < 16; i++) {
         tMaterialRecord* material = &gCrowdMaterials[i];
         material->Textures[0] = 0;
@@ -2922,7 +2922,7 @@ void cTrickTriggerNode::update()
                     if (rider->RiderMetrix.Totals.TotalPoints - StartPoints >= PointsNeeded) {
                         int script = getWScriptHeaderId(&gCourseData, Instance, kInstanceScript_OnTrigger);
                         if (script != -1) {
-                            new ("Script", 0x40000000) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
+                            new ("Script", MEMF_POOL) cScriptNode(kBucket_Objects, script, Instance, 0, 0, 0);
                             Rider = 0;
                             return;
                         }
@@ -3451,7 +3451,7 @@ INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeii);
 void cRailManNode::addRail(int id, int enable)
 {
     if (ActiveNode == 0) {
-        new ("RailMan", 0x40000000) cRailManNode(kBucket_Objects);
+        new ("RailMan", MEMF_POOL) cRailManNode(kBucket_Objects);
     }
     int slot = -1;
     for (int i = 0; i < 128; i++) {

@@ -116,9 +116,9 @@ void cGame::Init()
     gBucketMan.init(kNumBuckets);
     gBucketMan.setsortflag(kBucket_Objects);
     gAnimBankMan.init(1500000);
-    AIWorld = new ("AIWorld", 0x80000000) cAIWorld(kBucket_Effects);
-    AI = new ("AI", 0x80000000) cAI(kBucket_AI);
-    PreAI = new ("PREAI", 0x80000000) cPreAI(kBucket_PreAI);
+    AIWorld = new ("AIWorld", MEMF_ZERO) cAIWorld(kBucket_Effects);
+    AI = new ("AI", MEMF_ZERO) cAI(kBucket_AI);
+    PreAI = new ("PREAI", MEMF_ZERO) cPreAI(kBucket_PreAI);
     int humans = 0;
     int count = gameData->Roster.Count;
     for (int i = 0; i < count; i++) {
@@ -127,16 +127,16 @@ void cGame::Init()
         }
     }
     if (roster->Mode != kGameModeLesson) {
-        Replay = new ("ReplayMan", 0x80000000) cReplay(roster->Count, humans, 4);
+        Replay = new ("ReplayMan", MEMF_ZERO) cReplay(roster->Count, humans, 4);
     } else {
         Replay = 0;
     }
-    SnowCache = new ("SnowCache", 0x80000000) cSurfPropCache;
+    SnowCache = new ("SnowCache", MEMF_ZERO) cSurfPropCache;
     SnowCache->init();
-    OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
+    OverlapMan = new ("OverlapMan", MEMF_ZERO) cOverlapMan;
     CourseIndex = cAppMan::TheAppMan->ModelNames.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
-    WorldConf = new ("WorldConf", 0x80000000) cWorldConf;
+    WorldConf = new ("WorldConf", MEMF_ZERO) cWorldConf;
     WorldConf->initConfigs();
     CourseConf = &WorldConf->Configs[bracket(0, gGameData.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
@@ -202,7 +202,7 @@ void cGame::Init()
     setSplitMode(getSplitMode());
     cAppMan::TheAppMan->LoadStep = 9;
     cAppMan::TheAppMan->closeCourseArchive();
-    DebugMenu = new ("DebugMenu", 0x80000000) cDebugMenu;
+    DebugMenu = new ("DebugMenu", MEMF_ZERO) cDebugMenu;
     finishInit();
     gpBXAudio->InGameLoad();
     cAppMan::TheAppMan->LoadStep = 10;
@@ -449,10 +449,10 @@ void cGame::createViews()
         }
     }
     UsualNumViews = NumViews;
-    CamControl = new ("CamController", 0x80000000) cCamControl(kBucket_Cameras);
+    CamControl = new ("CamController", MEMF_ZERO) cCamControl(kBucket_Cameras);
     int last = -1;
     for (int i = 0; i < NumViews; i++) {
-        Views[i].Camera = new ("Camera", 0x80000000) cBxCamera;
+        Views[i].Camera = new ("Camera", MEMF_ZERO) cBxCamera;
         if (i == 0) {
             Views[0].Camera->setView(gGameData.Options.Settings.Cameras[0]);
         } else if (i == 1) {
@@ -693,25 +693,25 @@ void cGame::update()
         cGameData* gameData = &gGameData;
         if (gameData->hasVideo()) {
             gameData->HasVideo = 0;
-            cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
+            cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", MEMF_FROMTOP) cVideoLoadModule);
         } else if (gameData->IsReplayLoaded == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(1));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(1));
         } else if (gameData->HasQuit == 1 || gameData->Roster.Mode == kGameModeLesson) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(0));
         } else if (gameData->HasNewRank == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cRiderRankingLoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cRiderRankingLoad);
         } else if (gameData->HasNextEvent == 1) {
             if (gameData->countPlayers() == 1) {
-                cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c1PTrackLoad);
             } else {
-                cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c2PTrackLoad);
             }
         } else if (gameData->Roster.Mode == kGameModePracticeFreeride) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) cFELoadFromQuit(0));
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) cFELoadFromQuit(0));
         } else if (gameData->countPlayers() == 1) {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c1PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c1PFELoad);
         } else {
-            cAppMan::getAppMan()->startLoadModule(new ("FELoad", 0x10) c2PFELoad);
+            cAppMan::getAppMan()->startLoadModule(new ("FELoad", MEMF_FROMTOP) c2PFELoad);
         }
         HasStartedNextLoad = true;
     } else {

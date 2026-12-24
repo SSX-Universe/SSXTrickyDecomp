@@ -229,18 +229,18 @@ void loadCourse(cCourseData* obj, int course)
         map = 11;
         break;
     }
-    void* maps = REAL__loadfileadr_("data/textures/specmap.ssh", 0x10);
+    void* maps = REAL__loadfileadr_("data/textures/specmap.ssh", MEMF_FROMTOP);
     int specular;
     SHAPE* shape = SHAPE_locatez(maps, kSpecularMaps[map * 2].Name);
     if (!shape) {
-        specular = cAppMan::TheAppMan->EffectsLoader->Textures[35];
+        specular = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_SPEC];
     } else {
         specular = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2].Name, kSpecularMaps[map * 2].LockType);
     }
     int environment;
     shape = SHAPE_locatez(maps, kSpecularMaps[map * 2 + 1].Name);
     if (!shape) {
-        environment = cAppMan::TheAppMan->EffectsLoader->Textures[36];
+        environment = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_ENVR];
     } else {
         environment = graphicsMan->AddTexture(shape, kSpecularMaps[map * 2 + 1].Name,
                                               kSpecularMaps[map * 2 + 1].LockType);
@@ -849,8 +849,8 @@ int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
     if (!FILE_exists(name)) {
         return 0;
     }
-    SHAPEFILE* file = static_cast<SHAPEFILE*>(FILE_loadpack(name, 0x10));
-    int* ids = new ("texidmap", 0x10) int[file->num];
+    SHAPEFILE* file = static_cast<SHAPEFILE*>(FILE_loadpack(name, MEMF_FROMTOP));
+    int* ids = new ("texidmap", MEMF_FROMTOP) int[file->num];
     for (int i = 0; i < file->num; i++) {
         char shapeName[5];
         memset(shapeName, 0, sizeof(shapeName));

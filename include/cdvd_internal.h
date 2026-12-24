@@ -42,6 +42,9 @@ struct tCdEntry {
     /* 0xC */ char Name[4];
 };
 
+// Descriptive name: the bytes of an entry that keeps so many bytes of the path.
+#define CDENTRYSIZE(namelength) ((namelength) + (sizeof(tCdEntry) - sizeof(static_cast<tCdEntry*>(0)->Name)))
+
 struct tCdOptions {
     /* 0x0 */ const char* Root; // the directory the table is built from, "" for the whole disc
     /* 0x4 */ int NameLength;   // the bytes of path kept in each table entry

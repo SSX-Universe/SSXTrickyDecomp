@@ -1,6 +1,7 @@
 #ifndef SOUND_BANKMANAGER_H
 #define SOUND_BANKMANAGER_H
 
+#include "realmemlib.h"
 #include "common.h"
 #include "snd.h"
 #include "snd2.h"

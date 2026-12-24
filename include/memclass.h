@@ -7,15 +7,7 @@
 
 #define NUMMEMCLASSES 16
 
-// The low 16 bits of the flags of an allocation: the class id, how to look for a free block, and what follows the data. A
-// block keeps them in MEMBLOCK::type, and MEMCLASS::flags has the ones that all blocks of a class get. Descriptive names.
-#define MEMF_CLASS 0xF
-#define MEMF_FROMTOP 0x10      // from the highest free block down
-#define MEMF_LARGEST 0x20      // the largest free block, not the first that is big enough
-#define MEMF_CLASSALIGN 0x40   // aligned to MEMCLASS::align, not to its defaultalign
-#define MEMF_NAME 0x100        // the block's name
-#define MEMF_ENDMARK 0x200     // the mark "BEND", which checksentinel looks for
-#define MEMF_ENDVALUE 0x800    // 4 bytes at 12 after the data, set to 0
+// The bits of MEMBLOCK::type beside the flags of the allocation (MEMF_... in realmemlib.h). Descriptive names.
 #define MEMTYPE_FREE 0x4000    // only in a block: it is in the free list
 #define MEMTYPE_SENTINEL 0x8000 // only in a block: one of the two at the ends of the class's memory
 

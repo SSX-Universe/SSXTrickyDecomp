@@ -109,7 +109,7 @@ void CDVD_scandir(int sector, int sectors)
             if (name[record->NameLength - 3] == '.') {
                 name[record->NameLength - 3] = 0;
             }
-            entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + (cdoptions.NameLength + 12) * gDiscState.Count);
+            entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + CDENTRYSIZE(cdoptions.NameLength) * gDiscState.Count);
             libc__strcpy_newlib_(path, cdcurrentpath);
             libc__strcat(path, name);
             entry->Hash = CDVD_hashname(path);
@@ -361,7 +361,7 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
     tCdRecord* record;
 
     MEM_fill(&gDiscState, 0, sizeof(gDiscState));
-    MEM_fill(files, 0, (cdoptions.NameLength + 12) * count);
+    MEM_fill(files, 0, CDENTRYSIZE(cdoptions.NameLength) * count);
     if (sceCdInit(0) == 0) {
         return 0;
     }
@@ -403,13 +403,13 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
         return 0;
     }
     gDiscState.Compare = fi_cmphash;
-    libc__qsort(gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 12, fi_cmp);
+    libc__qsort(gDiscState.Table, gDiscState.Count, CDENTRYSIZE(cdoptions.NameLength), fi_cmp);
     if (gDiscState.Compare == fi_cmpname) {
         if (cdoptions.NameLength == 0) {
             sceCdStop();
             return 0;
         }
-        libc__qsort(gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 12, fi_cmpnames);
+        libc__qsort(gDiscState.Table, gDiscState.Count, CDENTRYSIZE(cdoptions.NameLength), fi_cmpnames);
     }
     sema.maxCount = 32;
     sema.initCount = 0;
@@ -470,16 +470,16 @@ int CDVD_findfile(const char* name, unsigned int, int* index)
     if (gDiscState.Compare == fi_cmphash) {
         hash = CDVD_hashname(path);
         found = static_cast<char*>(libc__bsearch(&hash, gDiscState.Table, gDiscState.Count,
-                                                  cdoptions.NameLength + 12, gDiscState.Compare));
+                                                  CDENTRYSIZE(cdoptions.NameLength), gDiscState.Compare));
     } else {
         found = static_cast<char*>(libc__bsearch(path, gDiscState.Table, gDiscState.Count,
-                                                  cdoptions.NameLength + 12, gDiscState.Compare));
+                                                  CDENTRYSIZE(cdoptions.NameLength), gDiscState.Compare));
     }
     if (found == 0) {
         *index = 0;
         return 0;
     }
-    *index = (unsigned int)(found - gDiscState.Table) / (unsigned int)(cdoptions.NameLength + 12) + 1;
+    *index = (unsigned int)(found - gDiscState.Table) / (unsigned int)CDENTRYSIZE(cdoptions.NameLength) + 1;
     return 1;
 }
 #endif
@@ -490,7 +490,7 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readstep);
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)
 {
-    tCdEntry* entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + (file - 1) * (cdoptions.NameLength + 12));
+    tCdEntry* entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + (file - 1) * CDENTRYSIZE(cdoptions.NameLength));
     tCdRead* read = &gDiscState.Read;
     int length;
 
@@ -538,7 +538,7 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_getentry);
 int CDVD_getentry(int index, char* name, int* size)
 {
     int length = cdoptions.NameLength;
-    tCdEntry* entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + (index - 1) * (length + 12));
+    tCdEntry* entry = reinterpret_cast<tCdEntry*>(gDiscState.Table + (index - 1) * CDENTRYSIZE(length));
     if (name) {
         strncpy(name, entry->Name, length);
     }
@@ -556,7 +556,7 @@ char* CDVD_findentry(const char* name)
 {
     int index;
     if (CDVD_findfile(name, 0, &index)) {
-        return gDiscState.Table + (index - 1) * (cdoptions.NameLength + 12);
+        return gDiscState.Table + (index - 1) * CDENTRYSIZE(cdoptions.NameLength);
     }
     return 0;
 }
