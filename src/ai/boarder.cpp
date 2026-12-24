@@ -297,7 +297,7 @@ void cBoarder::update()
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float target = 0.0f;
         if (MotionState == MS_Ground) {
-            target = surface->Unknown28;
+            target = surface->RideHeight;
         }
         Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
         float angle = 0.0f;
@@ -1055,7 +1055,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     if (((EventMask & ~PrevEventMask) >> event->Type) & 1) {
         if (cAppMan::TheAppMan->Game->LessonMan) {
             if (event->Type == 0x10) {
-                cAppMan::TheAppMan->Game->LessonMan->func_0014D928(event->Arg);
+                cAppMan::TheAppMan->Game->LessonMan->onEvent(event->Arg);
             }
             if (event->Type == PE_FinishLine) {
                 cAppMan::TheAppMan->Game->LessonMan->onFinishLine();
