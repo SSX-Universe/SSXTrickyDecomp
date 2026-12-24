@@ -1,8 +1,8 @@
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
 #include "ai/ai.h"
-#include "fe/fe3dstates_character.h"
 #include "main/gamedata.h"
+#include "_Unknown/tu_00169E38.h"
 
 tAIUnknown331EA8 gRiderRecords[12] = {
     { (tRiderId)0, "Eddie", "Eddi", { 40, 75, 80, 23, 20, 23, 28, 70, 20, 70, 75, 40, 28, 60, 48, 28 },
