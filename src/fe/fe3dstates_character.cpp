@@ -718,8 +718,8 @@ void cFE3DStateCharacterAccept::onGainFocus(cFE3DState* other)
     scene->Sound->enableScriptEvents(1);
     showHelpText(Menu->Selected);
     cFE3DState::onGainFocus(other);
-    if (gGameData.Unknown3260 == 0x10) {
-        gGameData.Unknown3260 = 2;
+    if (gGameData.Unknown3260 == tUnknown3260_10) {
+        gGameData.Unknown3260 = tUnknown3260_2;
     }
 }
 #endif

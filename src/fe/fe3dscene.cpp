@@ -741,7 +741,7 @@ cFE3D::cFE3D(int flag)
     Video = 0;
     gGameData.Unknown3710 = 0;
     if (flag) {
-        gGameData.Unknown3260 = 1;
+        gGameData.Unknown3260 = tUnknown3260_1;
     }
     gAnimBankMan.init(0x7D3E8);
     Unknown08 = 0;
@@ -845,7 +845,7 @@ void cFE3D::gainFocus()
     for (int i = 0; i < 2; i++) {
         Inputs[i]->Unknown4C = 10;
     }
-    if (gGameData.Unknown3260 == 1) {
+    if (gGameData.Unknown3260 == tUnknown3260_1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
         intro->func_002ABB50(gpStartState);
@@ -856,7 +856,7 @@ void cFE3D::gainFocus()
         static_cast<cFE3DStateVideo*>(Video)->func_002ABB50(intro);
         Video->onCreateScreen();
         StateStack.push(Video);
-        gGameData.Unknown3260 = 2;
+        gGameData.Unknown3260 = tUnknown3260_2;
     } else {
         StateStack.push(gpStartState);
     }
@@ -866,7 +866,6 @@ void cFE3D::gainFocus()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cFE3D::Init()
 {
     int flags = mb_default;
@@ -923,11 +922,11 @@ void cFE3D::Init()
         }
     }
     if (gGameData.countPlayers() == 0) {
-        gGameData.setupSlot(0, 0, cAppMan::TheAppMan->FE3D->getCharacterAt(4));
+        gGameData.setupSlot(0, 0, cAppMan::TheAppMan->getFE3D()->getCharacterAt(4));
         setNumPlayers(1);
     }
     for (int i = 0; i < 12; i++) {
-        Characters[i] = new ("f3char", 0) cFE3DCharacter(cAppMan::TheAppMan->FE3D->getCharacterAt(i));
+        Characters[i] = new ("f3char", 0) cFE3DCharacter(cAppMan::TheAppMan->getFE3D()->getCharacterAt(i));
         Characters[i]->takeLooks(0);
     }
     cAppMan::TheAppMan->LoadStep = 7;
@@ -1004,13 +1003,13 @@ void cFE3D::Init()
     }
     cAppMan::TheAppMan->LoadStep = 9;
     switch (gGameData.Unknown3260) {
-    case 16:
+    case tUnknown3260_10:
         startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
-    case 1:
-    case 2:
-    case 4:
-    case 8:
+    case tUnknown3260_1:
+    case tUnknown3260_2:
+    case tUnknown3260_4:
+    case tUnknown3260_8:
         gpStartState = new ("f3stttl", 0) cFE3DStateTitle;
         break;
     }
@@ -1239,7 +1238,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00265AF8__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::func_00265AF8()
 {
-    return (gGameData.Unknown3260 & 3) == 0;
+    return (gGameData.Unknown3260 & (tUnknown3260_1 | tUnknown3260_2)) == 0;
 }
 #endif
 

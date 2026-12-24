@@ -497,6 +497,18 @@ int getFirstOfPage(int count);
 
 // What a rider's record says of him and one of the players (unnamed); 3 is the player's own record. That it's an enum is
 // inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
+// The bits of cGameData's member at 0x3260. An enum: retail reads the member before it stores an int that stands ahead of the read
+// (cFE3D::Init), which GCC only does when the types differ.
+enum tUnknown3260 {
+    tUnknown3260_0,
+    tUnknown3260_1 = 0x1,
+    tUnknown3260_2 = 0x2,
+    tUnknown3260_4 = 0x4,
+    tUnknown3260_8 = 0x8,
+    tUnknown3260_10 = 0x10,
+    tUnknown3260_20 = 0x20
+};
+
 enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
 
 // One of the six records in the table's results. Size 0xBC.
@@ -748,7 +760,7 @@ public:
     /* 0x3258 */ int HasUnsavedChanges;
     // Descriptive name: The pad that controls a replay loaded from the memory card.
     /* 0x325C */ int ReplayPad;
-    /* 0x3260 */ int Unknown3260;
+    /* 0x3260 */ tUnknown3260 Unknown3260;
     /* 0x3264 */ tRaceResults Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;

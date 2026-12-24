@@ -35,7 +35,7 @@ void cGameData::init()
     resetOptions();
     setupStatPoints();
     ReplayPad = 0;
-    Unknown3260 = 1;
+    Unknown3260 = tUnknown3260_1;
 }
 #endif
 
@@ -534,7 +534,7 @@ void cGameData::resetOptions()
     Options.OpenRiders =
         (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) | (1 << kFrontEndRiderOrder[2]) | (
             1 << kFrontEndRiderOrder[3]);
-    Unknown3260 = 2;
+    Unknown3260 = tUnknown3260_2;
     Unknown36FC = 0;
     for (int i = 0; i < 12; i++) {
         for (int j = 0; j < 13; j++) {
@@ -858,12 +858,12 @@ INCLUDE_ASM("main/gamedata", func_00163AB0__9cGameData);
 void cGameData::func_00163AB0()
 {
     if (Roster.Mode == 4 || Roster.Mode == 5) {
-        Unknown3260 = Unknown320C.nextRace();
+        Unknown3260 = static_cast<tUnknown3260>(Unknown320C.nextRace());
     } else {
         if (Roster.Mode == 6) {
             Roster.Mode = kGameMode4;
         }
-        Unknown3260 = 2;
+        Unknown3260 = tUnknown3260_2;
     }
     setupStatPoints();
 }
