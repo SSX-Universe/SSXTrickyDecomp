@@ -250,3 +250,5 @@ ui/uidef
 _Unknown/tu_002AD250
 fe/fe3dwidgets
 main/loadmodules
+fe/fe3dmenu
+_Unknown/tu_0026FE50

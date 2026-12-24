@@ -844,7 +844,7 @@ segments:
       - [0x2ab900, .rodata, fe/fe3danim]
       - [0x2ad528, .rodata, _Unknown/tu_0026CF60]
       - [0x2add08, .rodata, fe/fe3dmenu]
-      - [0x2ae778, .rodata, _Unknown/tu_0026FE50]
+      - [0x2ae730, .rodata, _Unknown/tu_0026FE50]
       - [0x2ae900, .rodata, _Unknown/tu_00270328]
       - [0x2af4d0, .rodata, fe/fe3dstate]
       - [0x2b04b0, .rodata, fe/fe3dstates_character]

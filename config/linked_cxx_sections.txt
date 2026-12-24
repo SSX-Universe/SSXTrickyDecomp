@@ -282,6 +282,8 @@ _Unknown/tu_0026CF60 .bss 0x003D2F38
 _Unknown/tu_0026CF60 =__ti11cGameModule 0x003BBB58
 _Unknown/tu_0026CF60 =__ti11cLoadModule 0x003BBB60
 _Unknown/tu_0026CF60 =__ti13cSoundManager 0x003BBB50
+_Unknown/tu_0026FE50 .bss 0x003D2FD8
+_Unknown/tu_0026FE50 =__ti23cListFE3DFindHashNameOp 0x0040B558
 _Unknown/tu_00270328 .bss 0x003D2FF8
 _Unknown/tu_00270328 =__ti10cFE3DSound 0x0040BE38
 _Unknown/tu_00270328 =__ti11cGameModule 0x003BBB58
@@ -515,6 +517,13 @@ camera/camfileload =__ti27cGateAnticipateControlState 0x0040AB68
 camera/camfileload =__ti7CamPath 0x0040AE68
 camera/camfileload =__ti8CamScene 0x0040AE78
 camera/camfileload =__ti9CamRegion 0x0040B448
+fe/fe3dmenu .bss 0x003D2F88
+fe/fe3dmenu =__ti11cGameModule 0x003BBB58
+fe/fe3dmenu =__ti11cLoadModule 0x003BBB60
+fe/fe3dmenu =__ti13cSoundManager 0x003BBB50
+fe/fe3dmenu =__ti22cListFE3DWMenuFormatOp 0x0040BE28
+fe/fe3dmenu =__ti36cListFE3DSetActiveDefaultStartDataOp 0x0040B4A8
+fe/fe3dmenu =__ti9cFE3DMenu 0x0040BE18
 fe/fe3dwidgets .bss 0x003D36F0
 fe/fe3dwidgets =__ti10cFE3DWText 0x0040BFC8
 fe/fe3dwidgets =__ti11cFE3DWEntry 0x0040C058
