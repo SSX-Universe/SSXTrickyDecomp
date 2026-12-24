@@ -58,7 +58,7 @@ INCLUDE_ASM("fe/fe3dcharacter", applyLooks__14cFE3DCharacteri);
 void cFE3DCharacter::applyLooks(int value)
 {
     gGameData.setBoard(value, Board);
-    gGameData.setBody(value, Body);
+    gGameData.setOutfit(value, Body);
 }
 #endif
 
@@ -460,7 +460,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 int cFE3DCharacter::isBodyBlocked(char first, char id, char bit)
 {
     int result = 0;
-    if ((bit == gGameData.getBody(id) && Rider == gGameData.getRiderId(id)) || !gGameData.hasBody(first, bit)) {
+    if ((bit == gGameData.getOutfit(id) && Rider == gGameData.getRiderId(id)) || !gGameData.hasOutfit(first, bit)) {
         result = 1;
     }
     return result;
@@ -472,7 +472,7 @@ INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 int cFE3DCharacter::isSameBody(char first, char id, char bit)
 {
     int result = 0;
-    if (bit == gGameData.getBody(id)) {
+    if (bit == gGameData.getOutfit(id)) {
         result = Rider == gGameData.getRiderId(id);
     }
     return result;
@@ -501,7 +501,7 @@ char cFE3DCharacter::findFreeBody(char player, char bit, char step)
                 }
             }
         }
-    } else if (!gGameData.hasBody(first, bit)) {
+    } else if (!gGameData.hasOutfit(first, bit)) {
         result = 0;
     }
     return result;
@@ -517,14 +517,14 @@ void cFE3DCharacter::takeLooks(char value)
     char second = 0;
     if (Rider == gGameData.getRiderId(id)) {
         first = gGameData.getBoard(id);
-        second = gGameData.getBody(id);
+        second = gGameData.getOutfit(id);
     }
     if (!gGameData.hasBoard(id, first)) {
         first = 0;
     }
-    second = findFreeBody(value, gGameData.hasBody(id, second) ? second : 0, 1);
+    second = findFreeBody(value, gGameData.hasOutfit(id, second) ? second : 0, 1);
     setBoard(first);
-    setBody(second);
+    setOutfit(second);
 }
 #endif
 
@@ -539,9 +539,9 @@ void cFE3DCharacter::setBoard(char value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", setBody__14cFE3DCharacterc);
+INCLUDE_ASM("fe/fe3dcharacter", setOutfit__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-void cFE3DCharacter::setBody(char value)
+void cFE3DCharacter::setOutfit(char value)
 {
     if (Body != value) {
         Body = value;
@@ -570,13 +570,13 @@ int cFE3DCharacter::canUseBody(int player, char bit)
             }
         }
     }
-    return gGameData.hasBody(first, bit);
+    return gGameData.hasOutfit(first, bit);
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", _GLOBAL_$I$__14cFE3DCharacteri);
 
-INCLUDE_ASM("fe/fe3dcharacter", getBody__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", getOutfit__14cFE3DCharacter);
 
 INCLUDE_ASM("fe/fe3dcharacter", getBoard__14cFE3DCharacter);
 

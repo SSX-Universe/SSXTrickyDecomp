@@ -22,8 +22,8 @@ void cGameData::freeReplayFile()
 
 INCLUDE_ASM("main/gamedatarecords", useReplayRoster__9cGameData);
 #ifdef SKIP_ASM
-// Descriptive name: memcpy on top of MEM_copy. Retail calls MEM_copy and returns; without the copy's own result our compiler
-// ends the function with a jump to it.
+// Descriptive name: copies memory and returns the destination, as memcpy. Without a result of its own our compiler ends
+// useReplayRoster with a jump to MEM_copy, which retail calls.
 inline void* copyMemory(void* dest, const void* source, unsigned int size)
 {
     MEM_copy(dest, source, size);
@@ -32,14 +32,14 @@ inline void* copyMemory(void* dest, const void* source, unsigned int size)
 
 void cGameData::useReplayRoster()
 {
-    IsReplayLoaded = 1;
+    IsReplayLoaded = true;
     copyMemory(&Roster, ReplayFile, sizeof(Roster));
 }
 #endif
 
 INCLUDE_ASM("main/gamedatarecords", loadReplay__9cGameData);
 #ifdef SKIP_ASM
-// Loads the replay that was read after the roster at 0x36FC, and frees both.
+// Loads the replay, which follows the roster in its file, and frees the file.
 void cGameData::loadReplay()
 {
     if (ReplayFile) {
@@ -52,16 +52,16 @@ void cGameData::loadReplay()
 
 INCLUDE_ASM("main/gamedatarecords", init__12tRecordTableibi);
 #ifdef SKIP_ASM
-void tRecordTable::init(int a, bool b, int count)
+void tRecordTable::init(int highestIsBest, bool areTimes, int count)
 {
-    HighestIsBest = a;
-    AreTimes = b;
+    HighestIsBest = highestIsBest;
+    AreTimes = areTimes;
     Count = count;
     for (int i = 0; i < 5; i++) {
         tRecordEntry* entry = &Entries[i];
         entry->Name[0] = 0;
         entry->Value = 0;
-        entry->Rider = BXrand() % 12;
+        entry->Rider = BXrand() % RIDER_COUNT;
     }
 }
 #endif
@@ -94,8 +94,8 @@ void cGameData::setupStatPoints()
 {
     for (int i = 0; i < 4; i++) {
         if (Slots[i].Id >= 0) {
-            tRiderProgress* extra = Slots[i].Progress;
-            PointScale[i] = extra->ScaledPoints;
+            tRiderProgress* progress = Slots[i].Progress;
+            PointScale[i] = progress->ScaledPoints;
             AvailablePoints[i] = static_cast<int>(PointScale[i] * 0.4f + 0.5f);
             MaxPoints[i] = AvailablePoints[i];
             if (gCheatMaxAttrib) {
@@ -104,7 +104,7 @@ void cGameData::setupStatPoints()
             }
             int total = 0;
             for (int j = 0; j < 4; j++) {
-                MinStats[i][j] = extra->Stats[j];
+                MinStats[i][j] = progress->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
                 MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Info->Rider].StatScale[j] * 0.4f + 0.5f);
                 if (gCheatMaxAttrib) {
@@ -126,6 +126,7 @@ INCLUDE_ASM("main/gamedatarecords", resetTrickBooks__9cGameData);
 #ifdef SKIP_ASM
 void cGameData::resetTrickBooks()
 {
+    // A mistake of the original: there are only 12 riders, so that this also writes into the third player's name.
     for (int i = 0; i < 13; i++) {
         Options.RiderProgress[i].TrickBook.Rider = i;
         Options.RiderProgress[i].TrickBook.Unknown04 = 0;
@@ -178,29 +179,30 @@ void cGameData::updateRiderRecords(int rider, tRiderResult results, int course)
 
 INCLUDE_ASM("main/gamedatarecords", addRaceTime__9cGameDataiii);
 #ifdef SKIP_ASM
-void cGameData::addRaceTime(int id, int course, int value)
+void cGameData::addRaceTime(int rider, int course, int time)
 {
-    if (value < Options.RiderProgress[id].BestRaceTimes[course] || Options.RiderProgress[id].BestRaceTimes[course] == -1) {
-        Options.RiderProgress[id].BestRaceTimes[course] = value;
+    if (time < Options.RiderProgress[rider].BestRaceTimes[course] ||
+        Options.RiderProgress[rider].BestRaceTimes[course] == -1) {
+        Options.RiderProgress[rider].BestRaceTimes[course] = time;
     }
 }
 #endif
 
 INCLUDE_ASM("main/gamedatarecords", addShowoffScore__9cGameDataiii);
 #ifdef SKIP_ASM
-void cGameData::addShowoffScore(int id, int course, int value)
+void cGameData::addShowoffScore(int rider, int course, int score)
 {
-    if (Options.RiderProgress[id].BestShowoffScores[course] < value) {
-        Options.RiderProgress[id].BestShowoffScores[course] = value;
+    if (Options.RiderProgress[rider].BestShowoffScores[course] < score) {
+        Options.RiderProgress[rider].BestShowoffScores[course] = score;
     }
 }
 #endif
 
 INCLUDE_ASM("main/gamedatarecords", countRide__9cGameDataii);
 #ifdef SKIP_ASM
-void cGameData::countRide(int id, int index)
+void cGameData::countRide(int rider, int course)
 {
-    Options.RiderProgress[id].Bests.TimesRidden[index]++;
+    Options.RiderProgress[rider].Bests.TimesRidden[course]++;
 }
 #endif
 
@@ -208,7 +210,7 @@ INCLUDE_ASM("main/gamedatarecords", hasLastOutfit__9cGameDatai);
 #ifdef SKIP_ASM
 bool cGameData::hasLastOutfit(int id)
 {
-    return getBody(id) == 6;
+    return getOutfit(id) == 6; // the last of the seven
 }
 #endif
 

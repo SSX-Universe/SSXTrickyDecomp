@@ -2385,8 +2385,8 @@ void cRiderRankingLoad::setupTexts()
     // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
     if (count > 0) {
         for (int i = 0; i < count; i++) {
-            if (prizes[i].Unknown04 == 4) {
-                board = prizes[i].Unknown08;
+            if (prizes[i].Kind == 4) {
+                board = prizes[i].Index;
                 break;
             }
         }

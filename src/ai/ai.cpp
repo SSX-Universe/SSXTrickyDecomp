@@ -273,7 +273,7 @@ void cAI::func_00111108(int load, int restart)
             gAnimBankMan.reset();
             gRaceLoadList.setup(gGameData.getRoster());
             int count;
-            int* list = gRaceLoadList.getAnimations(&count);
+            int* list = gRaceLoadList.getAnimBanks(&count);
             gAnimBankMan.loadMode(1, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
@@ -1475,7 +1475,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
                 int count = 0;
                 tPrize* prizes = gPrizes;
                 for (int i = 0; i < gNumPrizes; i++) {
-                    if (prizes[i].Unknown04 != PRIZE_KIND_MEDAL) {
+                    if (prizes[i].Kind != PRIZE_KIND_MEDAL) {
                         count++;
                     }
                 }

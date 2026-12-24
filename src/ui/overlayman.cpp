@@ -4305,16 +4305,16 @@ void cUnlockedOverlay::onShow(int arg)
         LinePictures[i] = -1;
     }
     for (int i = 0; i < numPrizes; i++) {
-        int slot = gGameData.findSlot(prizes[i].Unknown00);
+        int slot = gGameData.findSlot(prizes[i].Player);
         if (slot < 0) {
             slot = 0;
         }
-        if (prizes[i].Unknown04 == PRIZE_KIND_TRICK_BOOK) {
-            UnlockCounts[slot][prizes[i].Unknown04] = prizes[i].Unknown08;
+        if (prizes[i].Kind == PRIZE_KIND_TRICK_BOOK) {
+            UnlockCounts[slot][prizes[i].Kind] = prizes[i].Index;
         } else {
-            UnlockCounts[slot][prizes[i].Unknown04]++;
+            UnlockCounts[slot][prizes[i].Kind]++;
         }
-        LastUnlocks[slot][prizes[i].Unknown04] = prizes[i].Unknown08;
+        LastUnlocks[slot][prizes[i].Kind] = prizes[i].Index;
         HasUnlocks[slot] = true;
     }
     NumRows = 0;
@@ -4769,7 +4769,7 @@ void cHiScoreRecordOverlay::updateOverlay()
                 int count = gNumPrizes;
                 const tPrize* prizes = gPrizes;
                 for (int i = 0; i < count; i++) {
-                    if (prizes[i].Unknown04 != 7) {
+                    if (prizes[i].Kind != 7) {
                         unlocked++;
                     }
                 }

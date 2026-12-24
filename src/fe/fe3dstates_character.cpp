@@ -3123,7 +3123,7 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     gGameData.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
-    Menu->setSelectedByIndex(character->getBody());
+    Menu->setSelectedByIndex(character->getOutfit());
     showBodyText(Menu->Selected);
     cAppMan::TheAppMan->FE3D->Camera->moveForBody(0);
     enterCustomBody(&cAppMan::TheAppMan->FE3D->Unknown70);
@@ -3146,7 +3146,7 @@ void cFE3DStateCustomBody::onBack(cFE3DWidget* widget)
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     gGameData.getSlotIdPointer(player);
-    getChosenCharacter(scene, player)->setBody(Unknown54);
+    getChosenCharacter(scene, player)->setOutfit(Unknown54);
     cFE3DState::onBack(widget);
 }
 #endif
@@ -3160,7 +3160,7 @@ void cFE3DStateCustomBody::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
         int player = UserNum;
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         gGameData.getSlotIdPointer(player);
-        getChosenCharacter(scene, player)->setBody(next->ID);
+        getChosenCharacter(scene, player)->setOutfit(next->ID);
     }
     showBodyText(next);
 }

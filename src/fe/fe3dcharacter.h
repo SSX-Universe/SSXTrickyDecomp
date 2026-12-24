@@ -74,14 +74,14 @@ public:
     // Descriptive name: Changes the character's board and asks for a reload.
     void setBoard(char value);
     // Descriptive name: Changes the character's body and asks for a reload.
-    void setBody(char value);
+    void setOutfit(char value);
     // Descriptive name: Returns which rider the character is.
     int getRider() { return Rider; }
     void func_00267E40(int value) { Unknown0B8 = value; }
     // Descriptive name: Returns the character's board.
     char getBoard() { return Board; }
     // Descriptive name: Returns the character's body.
-    char getBody() { return Body; }
+    char getOutfit() { return Body; }
 
     /* 0xA0 */ char Unknown0A0;
     /* 0xA1 */ char Unknown0A1;

@@ -25,18 +25,19 @@ enum tBoardKind {
 };
 
 // An entry of the roster: 0x84 bytes at 0x27E0.
-// Descriptive name: One rider of the race as he was set up.
+// Descriptive name: One rider of the race as they were set up.
 class tRosterEntry {
 public:
-    // Descriptive name: the rider the entry is for. Weak evidence: only coolRoster and coolRosterFirstRace, the same loop
-    // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
+    // Descriptive name: the rider the entry is for. Weak evidence: only coolRoster and coolRosterFirstRace, the same
+    // loop twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with
+    // this.
     tRiderId getRider() const { return Rider; }
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
     // Descriptive name: The rider's sixteen abilities, 0 to 255.
     /* 0x0E */ unsigned char Stats[0x10]; // the rider's sixteen values (percent of 255)
-    // Descriptive name: The rider's weight, from which getMass works out his mass.
+    // Descriptive name: The rider's weight, from which getMass works out the mass.
     /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
     // Descriptive name: What the rider thinks of each of the riders at the start.
@@ -46,14 +47,14 @@ public:
     /* 0x3C */ tRiderId AnimRider;
     // Descriptive name: Whether the rider stands goofy.
     /* 0x40 */ bool IsGoofy; // the rider's Unknown1B4 at the start
-    // Descriptive name: The kind of board he rides.
+    // Descriptive name: The kind of the rider's board.
     /* 0x44 */ tBoardKind BoardKind; // the rider's Unknown420
     /* 0x48 */ tEntryValue BoardTexture; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue SuitTexture;
     /* 0x50 */ tEntryValue BodyModel; // the character's
     /* 0x54 */ tEntryValue HeadTexture; // the board's
     /* 0x58 */ tEntryValue HeadModel; // the character's
-    // Descriptive name: Which of the sets of trick inputs in kTrickInputs he uses.
+    // Descriptive name: Which of the sets of trick inputs in kTrickInputs the rider uses.
     /* 0x5C */ tEntryValue TrickSet; // an index into kTrickInputs (0x2D0 bytes each)
     // Descriptive name: The scale the rider's model and spheres are drawn and tested with.
     /* 0x60 */ float Scale;
@@ -77,7 +78,7 @@ public:
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
-// Descriptive name: A rider's fixed data: his name, his abilities and his weight.
+// Descriptive name: A rider's fixed data: name, abilities and weight.
 class tRiderRecord {
 public:
     /* 0x00 */ tRiderId Rider;
@@ -95,8 +96,8 @@ public:
     /* 0x35 */ char Unknown35[3];
 };
 
-// Descriptive name: the rider, outfit and board that a player chose. Three members are no ints: resetRecord only matches if
-// its loads can pass the stores to them.
+// Descriptive name: the rider, outfit and board that a player chose. Three members are no ints: resetRecord only
+// matches if its loads can pass the stores to them.
 class tRiderSetup {
 public:
     /* 0x00 */ tRiderId Rider;
@@ -123,7 +124,7 @@ public:
 class tRecordTable {
 public:
     // Descriptive name: sets up a course's table of bests with random riders and no values.
-    void init(int a, bool b, int count); // empties the entries, with random riders
+    void init(int highestIsBest, bool areTimes, int count); // empties the entries, with random riders
 
     /* 0x00 */ tRecordEntry Entries[5];
     /* 0x64 */ int Count;
@@ -155,8 +156,8 @@ struct tRivalProgress {
 };
 
 
-// Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints around
-// them in another order than for ints.
+// Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints
+// around them in another order than for ints.
 enum tCourseId { COURSE_NONE = 13 }; // one more than the last course
 
 // Descriptive name: a best value and the track it was made on (updateRiderRecords keeps them).
@@ -187,7 +188,7 @@ struct tRiderBests {
 class tTrickBook {
 public:
     // Descriptive name: whether a trick of the book is done.
-    int isDone(int bit);
+    int isDone(int trick);
     // Descriptive name: whether every trick of a page is done.
     int isPageComplete(int page);
     // Descriptive name: how many tricks of a page are done.
@@ -306,26 +307,27 @@ public:
     // Descriptive name: fills a roster entry for a player.
     void setupPlayer(tPlayerSlot* slot, tRosterEntry* entry);
     // Descriptive name: fills a roster entry for a rider of the computer, with a random outfit and board.
-    void setupComputer(tRiderRecord* record, tRivalProgress* value, tRosterEntry* entry);
+    void setupComputer(tRiderRecord* record, tRivalProgress* rival, tRosterEntry* entry);
     // Descriptive name: makes the four shown stats, each the average of some of the rider's values.
     void averageStats(unsigned char* out, const unsigned char* values);
     // Descriptive name: the texture file of a rider's board.
-    tEntryValue getBoardTextureId(int rider, int index);
+    tEntryValue getBoardTextureId(int rider, int board);
     // Descriptive name: the suit and boot texture files of a rider's outfit.
-    tEntryValue getSuitTextureId(int rider, int index);
+    tEntryValue getSuitTextureId(int rider, int outfit);
     // Descriptive name: the body model file of a rider's outfit.
-    tEntryValue getBodyModelId(int rider, int index);
+    tEntryValue getBodyModelId(int rider, int outfit);
     // Descriptive name: the head texture files of a rider's outfit.
-    tEntryValue getHeadTextureId(int rider, int index);
+    tEntryValue getHeadTextureId(int rider, int outfit);
     // Descriptive name: the head model file of a rider's outfit.
-    tEntryValue getHeadModelId(int rider, int index);
+    tEntryValue getHeadModelId(int rider, int outfit);
 };
 
 // Descriptive name: which of the three races against the rivals is next.
-enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST };
+enum tRivalRace { RIVAL_RACE_FIRST, RIVAL_RACE_SECOND, RIVAL_RACE_LAST, RIVAL_RACE_NONE };
 
-// Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at 0x264EB0, ahead of
-// the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a store of another type.
+// Inferred: the bits of cGameData's member at 0x3260, named by value. cFE3D::Init (retail) reads the member at
+// 0x264EB0, ahead of the store of the int LoadStep at 0x264EB8 that the source has first; GCC only moves a read over a
+// store of another type.
 enum tNextScreen {
     NEXT_NONE,
     NEXT_INTRO = 0x1,
@@ -344,28 +346,28 @@ public:
     void init(tPlayerSlot* slot);
     // Descriptive name: goes back to the first rival race.
     void resetRivalRace();
-    // Descriptive name: goes back to the first heat, as resetRivalRace..
+    // Descriptive name: goes back to the first heat, as resetRivalRace.
     void restartHeats();
     // Descriptive name: writes the kept relations to the player's save slot.
     void saveRelations();
     // Descriptive name: goes to the next heat when the player got through, otherwise back to the first.
     tNextScreen nextRace();
     void func_0016D0A8();
-    // Descriptive name: whether the player got into the next heat, with a head start by his place.
+    // Descriptive name: whether the player got into the next heat. The place decides the boost they start it with.
     bool checkQualified();
-    // Descriptive name: adds the points of a medal to all rivals, whose stats rise with them..
+    // Descriptive name: adds the points of a medal to all rivals, whose stats rise with them.
     void addRivalPoints(int amount);
     // Descriptive name: sets the roster up for a race, with rivals for the heat.
     void setupRace();
     // Descriptive name: whether the course is the last one of its kind of race.
     bool isLastCourse();
-    // Descriptive name: whether the last race opened the course Untracked..
+    // Descriptive name: whether the last race opened the course Untracked.
     bool hasOpenedUntracked();
-    // Descriptive name: whether the last showoff opened the course Pipedream..
+    // Descriptive name: whether the last showoff opened the course Pipedream.
     bool hasOpenedPipedream();
     // Descriptive name: clears the values and sets up the race or the showoff by the mode.
     void setup();
-    // Descriptive name: works out the medal and its points, and gives the prizes..
+    // Descriptive name: works out the medal and its points, and gives the prizes.
     void endRace();
     // Descriptive name: fills in how each rider of the roster gets on with the others, with the values kept from the
     // last heat.
@@ -387,8 +389,8 @@ public:
     /* 0x1C */ int RivalAnger[12];
 };
 
-// Descriptive names: the venues, named after the records of gVenueRecords they index. An enum, as retail's stores of one
-// move past stores of ints (onShow__23cSelectNextVenueOverlayi).
+// Descriptive names: the venues, named after the records of gVenueRecords they index. An enum, as retail's stores of
+// one move past stores of ints (onShow__23cSelectNextVenueOverlayi).
 enum tVenue {
     kVenueNone = -1,
     kVenueGaribaldi = 0,
@@ -503,11 +505,12 @@ extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
 extern tBoardInfo gBoardInfo[][12];
 
-// Two inline accessors for the tables above. That the original had them is an inference: retail adds the index before the
-// table's address at all 33 uses of gRiderRecords that a scan found, 27 of them for a field at a nonzero offset, and at all
-// 10 of gBoardInfo, 2 of them so. Our compiler puts the address first there when the element is indexed directly, and the
-// index first through a reference, a pointer or an inline. Use them where retail has the index first at a nonzero offset,
-// and plain indexing where it has the address first (StatScale) or where the offset is 0, which says nothing.
+// Two inline accessors for the tables above. That the original had them is an inference: retail adds the index before
+// the table's address at all 33 uses of gRiderRecords that a scan found, 27 of them for a field at a nonzero offset,
+// and at all 10 of gBoardInfo, 2 of them so. Our compiler puts the address first there when the element is indexed
+// directly, and the index first through a reference, a pointer or an inline. Use them where retail has the index first
+// at a nonzero offset, and plain indexing where it has the address first (StatScale) or where the offset is 0, which
+// says nothing.
 // Descriptive name: a rider's record.
 inline const tRiderRecord& riderRecord(int rider)
 {
@@ -525,15 +528,15 @@ extern int gCheatMaxAttrib;
 // Descriptive name: Set by the cheat that unlocks everything.
 extern int gCheatUnlockAll;
 int func_002CE04C(const void* data, int size); // a checksum of the bytes
-// Descriptive name: how many entries a page of the book has: five.
-int getPageSize(int count);
-// Descriptive name: which page of the book an entry is on.
-int getPage(int count);
-// Descriptive name: the first entry of a page of the book.
-int getFirstOfPage(int count);
+// Descriptive name: how many tricks a page of the book has: five.
+int getPageSize(int page);
+// Descriptive name: which page of the book a trick is on.
+int getPage(int trick);
+// Descriptive name: the first trick of a page of the book.
+int getFirstOfPage(int page);
 
-// What a rider's record says of him and one of the players (unnamed); 3 is the player's own record. That it's an enum is
-// inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
+// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record.
+// That it's an enum is inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
 enum tResultRelation { RESULT_RELATION_NEUTRAL, RESULT_RELATION_FRIEND, RESULT_RELATION_RIVAL, RESULT_RELATION_SELF };
 
 // One of the six records in the table's results. Size 0xBC.
@@ -600,9 +603,10 @@ public:
     char* setPlayerName(int id, const char* name); // sets the name of a pad's rider, returns the stored one
     // Descriptive name: fills the roster with the first player alone.
     void setupSingle();
-    // Descriptive name: copies each rider's record from the slot of the first player who uses him to the saved ones.
+    // Descriptive name: copies each rider's record from the slot of the first player who uses the rider to the saved
+    // ones.
     void saveRecords();
-    // Descriptive name: chooses what comes after the race: the next heat or the front end..
+    // Descriptive name: chooses what comes after the race: the next heat or the front end.
     void chooseNextScreen();
     // Descriptive name: the slot a player is in, or -1.
     int findSlot(int id);
@@ -610,17 +614,17 @@ public:
     void init();
     // Descriptive name: gives everything that is saved its starting values.
     void resetOptions();
-    // Descriptive name: whether a video is to be shown before the next screen..
+    // Descriptive name: whether a video is to be shown before the next screen.
     int hasVideo();
-    // Descriptive name: whether a rider can be chosen..
-    int isRiderOpen(int bit);
+    // Descriptive name: whether a rider can be chosen.
+    int isRiderOpen(int rider);
     // Descriptive name: goes back to the first rival race.
     void resetRivalRace();
     // Descriptive name: whether the course is the last one of its kind of race.
     int isLastCourse();
-    // Descriptive name: whether the last race opened the course Untracked..
+    // Descriptive name: whether the last race opened the course Untracked.
     int hasOpenedUntracked();
-    // Descriptive name: whether the last showoff opened the course Pipedream..
+    // Descriptive name: whether the last showoff opened the course Pipedream.
     int hasOpenedPipedream();
     // Descriptive name: whether a player is in the slot.
     int isSlotUsed(int index);
@@ -635,10 +639,10 @@ public:
     void resetPlayerNames();
     // Descriptive name: ends a race: enters the players' riders in the course's tables of bests.
     void endRace();
-    // Descriptive name: keeps a time of a rider on a course if it is his best..
-    void addRaceTime(int id, int course, int value);
-    // Descriptive name: keeps a score of a rider on a course if it is his best..
-    void addShowoffScore(int id, int course, int value);
+    // Descriptive name: keeps a time of a rider on a course if it is the best.
+    void addRaceTime(int rider, int course, int time);
+    // Descriptive name: keeps a score of a rider on a course if it is the best.
+    void addShowoffScore(int rider, int course, int score);
     void func_00163AA8();
     // Descriptive name: returns the address of a slot's id.
     char* getSlotIdPointer(int index);
@@ -651,34 +655,34 @@ public:
     // Descriptive name: puts a player with a rider in a slot.
     void setupSlot(int a, int b, int c);
     // Descriptive name: the player's medal for a course in a race or a showoff, 3 for none.
-    int getMedal(int mode, int index);
+    int getMedal(int mode, int course);
     // Descriptive name: how many players have a rider.
     int countPlayers();
     // Descriptive name: loads the replay from the file that was read, and frees the file.
     void loadReplay();
-    // Descriptive name: counts how often a rider has ridden a course..
-    void countRide(int id, int index);
-    // Descriptive name: whether the mode is none of race, showoff and practice.
+    // Descriptive name: counts how often a rider has ridden a course.
+    void countRide(int rider, int course);
+    // Descriptive name: whether the event is one of its own: no lesson and no part of the world circuit.
     int isSingleEvent();
     // Descriptive name: whether the player's rider has a board.
-    int hasBoard(int id, int bit);
+    int hasBoard(int id, int board);
     // Descriptive name: whether a player has an outfit, as hasBoard tells for a board.
-    int hasBody(int id, int bit);
+    int hasOutfit(int id, int outfit);
     // Descriptive name: whether the present course can be chosen in a race or a showoff.
-    int isThisCourseOpen(int which);
-    // Descriptive name: whether the present mode never uses a course..
-    int isCourseExcluded(int bit);
+    int isThisCourseOpen(int mode);
+    // Descriptive name: whether the present mode never uses a course.
+    int isCourseExcluded(int course);
     // Descriptive name: whether a course can be chosen in a mode.
-    bool isCourseOpen(int mode, int index);
+    bool isCourseOpen(int mode, int course);
     // Descriptive name: one of a course's three tables of bests.
     tRecordTable* getRecords(int which, int index);
-    // Descriptive name: fills the roster for a timed race: the players' riders with full boost..
+    // Descriptive name: fills the roster for a timed race: the players' riders with full boost.
     void setupTimedRace();
     // Descriptive name: fills the roster with the players' riders alone.
     void setupVersus();
     // Descriptive name: the roster entry of the player in a slot, or -1.
     int findEntry(int index);
-    // Descriptive name: whether the player's rider wears his seventh outfit, the prize for the highest rank..
+    // Descriptive name: whether the player's rider wears the seventh outfit, the prize for the highest rank.
     bool hasLastOutfit(int index);
     // Descriptive name: forgets what the player has just earned.
     void clearNew(int id);
@@ -692,11 +696,11 @@ public:
     void freeReplayFile();
     // Descriptive name: the rider the player had when the roster was last made, -1 for another player and 12 for none.
     int getLastRider(int id);
-    // Descriptive name: sets the file of the video that is shown next..
+    // Descriptive name: sets the file of the video that is shown next.
     void setVideoPath(const char* name);
-    // Descriptive name: the trick book of the player's rider..
+    // Descriptive name: the trick book of the player's rider.
     tTrickBook* getTrickBook(int id);
-    // Descriptive name: the tricks of the book that the player has just done, one bit each..
+    // Descriptive name: the tricks of the book that the player has just done, one bit each.
     int* getNewTricks(int id);
     // Descriptive name: the saved progress of the player's rider.
     tRiderProgress* getProgress(int id);
@@ -704,19 +708,19 @@ public:
     int getPoints(int id);
     // Descriptive name: the player's name.
     char* getPlayerName(int id); // the name in the slot of id
-    // Descriptive name: returns a player's outfit, as getBoard does his board.
-    int getBody(int id);
+    // Descriptive name: the outfit of a player's rider.
+    int getOutfit(int id);
     // Descriptive name: the player's board.
     int getBoard(int id);
     int func_00164EC0(int id);
-    // Descriptive name: whether the player's rider stands goofy..
+    // Descriptive name: whether the player's rider stands goofy.
     bool isGoofy(int id);
-    // Descriptive name: sets a player's outfit, as setBoard does his board.
-    void setBody(int id, int value);
-    // Descriptive name: sets the player's board.
-    void setBoard(int id, int value);
+    // Descriptive name: sets the outfit of a player's rider.
+    void setOutfit(int id, int outfit);
+    // Descriptive name: sets the board of a player's rider.
+    void setBoard(int id, int board);
     void func_00164EF8(int id, int value);
-    // Descriptive name: sets whether the player's rider stands goofy..
+    // Descriptive name: sets whether the player's rider stands goofy.
     void setGoofy(int id, bool value);
     // Descriptive name: the texture file of the board that a player chose.
     int getSlotBoardTextureId(int id);
@@ -729,28 +733,28 @@ public:
     // Descriptive name: the head model file of the outfit that a player chose.
     int getSlotHeadModelId(int id);
     // Descriptive name: the texture file of another board of a player's rider.
-    int getSlotBoardTextureId(int id, int value);
+    int getSlotBoardTextureId(int id, int board);
     // Descriptive name: the suit texture files of another outfit of a player's rider.
-    int getSlotSuitTextureId(int id, int value);
+    int getSlotSuitTextureId(int id, int outfit);
     // Descriptive name: the body model file of another outfit of a player's rider.
-    int getSlotBodyModelId(int id, int value);
+    int getSlotBodyModelId(int id, int outfit);
     // Descriptive name: the head texture files of another outfit of a player's rider.
-    int getSlotHeadTextureId(int id, int value);
+    int getSlotHeadTextureId(int id, int outfit);
     // Descriptive name: the head model file of another outfit of a player's rider.
-    int getSlotHeadModelId(int id, int value);
-    // Descriptive name: the text for how difficult a course is..
+    int getSlotHeadModelId(int id, int outfit);
+    // Descriptive name: the text for how difficult a course is.
     const unsigned short* getDifficultyText(int course);
-    // Descriptive name: the text for where a course is..
+    // Descriptive name: the text for where a course is.
     const unsigned short* getLocationText(int course);
-    // Descriptive name: the text for how far down a course goes..
+    // Descriptive name: the text for how far down a course goes.
     const unsigned short* getVerticalDropText(int course);
-    // Descriptive name: the text for how long a course is..
+    // Descriptive name: the text for how long a course is.
     const unsigned short* getLengthText(int course);
     // Descriptive name: the text id of a track's name.
     int getTrackNameId(int track); // the text id of a track
-    // Descriptive name: where a course is on the map of the loading screen, across, as a part of its width..
+    // Descriptive name: where a course is on the map of the loading screen, across, as a part of its width.
     float getMapX(int course);
-    // Descriptive name: where a course is on the map of the loading screen, down, as a part of its height..
+    // Descriptive name: where a course is on the map of the loading screen, down, as a part of its height.
     float getMapY(int course);
     // Descriptive name: the help text of a venue that isn't open yet.
     int getLockedVenueTextId(int course);
@@ -764,7 +768,7 @@ public:
     int raiseStat(int id, int stat);
     // Descriptive name: takes a point back from a stat, down to what it was.
     int lowerStat(int id, int stat);
-    // Descriptive name: the player's stats with his own board.
+    // Descriptive name: the stats of a player's rider with the board they chose.
     void getStats(int id, tRiderStat* stats);
     // Descriptive name: the player's stats with another board.
     void getStatsWithBoard(int id, int board, tRiderStat* stats);
@@ -777,10 +781,10 @@ public:
     // Descriptive name: the name of the player's rank.
     const unsigned short* getRankText(int id);
     // Descriptive name: the name of a rank, from 0 for the highest to 9.
-    const unsigned short* getRankName(int n);
+    const unsigned short* getRankName(int rank);
     // Descriptive name: gives the sound the volumes and speaker mode of the options.
     void applyOptions();
-    // Descriptive name: empties the trick books of all riders..
+    // Descriptive name: empties the trick books of all riders.
     void resetTrickBooks();
     // Descriptive name: keeps a rider's bests, and the course each was made on.
     void updateRiderRecords(int rider, tRiderResult results, int course);
@@ -788,12 +792,12 @@ public:
     void useReplayRoster();
     // Descriptive name: empties all slots and gives the first one this pad.
     void setSinglePad(int index);
-    // Descriptive name: gives a rider's record the values he starts with.
+    // Descriptive name: gives a rider's record its starting values.
     void resetRecord(tRiderRecord* src, tRiderSetup* out);
-    // Descriptive name: gives the player's rider his starting values and record again.
+    // Descriptive name: gives a player's rider the starting values and record again.
     void resetRider(int id);
     // Descriptive name: gives a rider's record and progress their starting values.
-    void resetProgress(int index);
+    void resetProgress(int rider);
     // Descriptive name: makes the roster for the present mode.
     void setupEvent();
     // Descriptive name: fills the roster with the first player alone, with middling stats and the first board.
@@ -802,7 +806,7 @@ public:
     void setupRandomRoster();
     // Descriptive name: fills the roster with as many riders of the computer as the options ask for.
     void setupComputers();
-    // Descriptive name: gives each pad's rider his points, his stats and what these can be raised to.
+    // Descriptive name: gives each player's rider their points, their stats and what these can be raised to.
     void setupStatPoints();
     // Used by other classes; cGameData's own methods read Options directly.
     tGameOptions* getOptions() { return &Options; } // descriptive name

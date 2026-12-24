@@ -979,12 +979,12 @@ void cBXAudio::SayUnlocked()
     int count = gNumPrizes;
     const tPrize* entries = gPrizes;
     for (int i = 0; i < count; i++) {
-        if (entries[i].Unknown04 < 0) {
+        if (entries[i].Kind < 0) {
             continue;
         }
-        if (entries[i].Unknown04 < PRIZE_KIND_CHARACTER) {
+        if (entries[i].Kind < PRIZE_KIND_CHARACTER) {
             int track = 0;
-            switch (entries[i].Unknown08) {
+            switch (entries[i].Index) {
             case kVenueGaribaldi:
                 track = 0x10;
                 break;
