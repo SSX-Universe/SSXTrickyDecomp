@@ -8,6 +8,13 @@
 extern "C" {
 #endif
 
+// The library's negative results. The names are descriptive.
+#define SNDERR_NOMEMORY -6
+#define SNDERR_BADPARAM -8  // a handle, number or address that isn't valid (any more)
+#define SNDERR_NONEFREE -9  // every channel, bank, stream or sequence is taken
+#define SNDERR_QUEUEFULL -13
+#define SNDERR_BANKLOCKED -18
+
 // The library's per-voice play options (names from the PSP debug info). Size 0x18.
 typedef struct SNDPLAYOPTS {
     /* 0x00 */ signed char vol;
@@ -18,17 +25,23 @@ typedef struct SNDPLAYOPTS {
     /* 0x05 */ char Unknown05[3];
     /* 0x08 */ unsigned short azimuth;
     /* 0x0A */ short elevation;
-    /* 0x0C */ unsigned short pitchmult;
+    /* 0x0C */ unsigned short pitchmult; // these three are 4.12 fixed point
     /* 0x0E */ unsigned short timemult;
     /* 0x10 */ unsigned short tempomult;
-    /* 0x12 */ unsigned short pad2;
+    /* 0x12 */ unsigned short pad2; // SNDDRV_setcliplevel gets it
     /* 0x14 */ unsigned short lowpasscutoff;
     /* 0x16 */ unsigned short highpasscutoff;
 } SNDPLAYOPTS;
 
 int SNDplaysetdef(SNDPLAYOPTS* opts);
 
-// A stream request's state (SSX 3's PSP layout). Only the members used by decompiled code are named.
+// SNDREQUESTSTATUS::state. Descriptive names.
+#define REQUESTSTATE_WAITING 0 // none of it has been read yet
+#define REQUESTSTATE_QUEUED 1
+#define REQUESTSTATE_PLAYING 2
+#define REQUESTSTATE_FINISHED 3
+
+// A stream request's state and times in milliseconds (the PSP version's names).
 typedef struct SNDREQUESTSTATUS {
     /* 0x0 */ int state;
     /* 0x4 */ int currenttime;
@@ -36,7 +49,7 @@ typedef struct SNDREQUESTSTATUS {
     /* 0xC */ int timebuffered;
 } SNDREQUESTSTATUS;
 
-// A stream's status, filled by the library's stream status call (unnamed; 0x002D2B08).
+// A stream's status (SNDSTRM_status).
 typedef struct SNDSTREAMSTATUS {
     /* 0x0 */ int outstandingrequests; // zero while there is no current request
     /* 0x4 */ int currentrequest;

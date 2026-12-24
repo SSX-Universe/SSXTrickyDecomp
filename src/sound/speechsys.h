@@ -47,9 +47,9 @@ public:
     void SPEECH_LoadConfig(int index, const char* section); // loads another section into the channel's instance
     // Descriptive name: Finds a speech sample's bank in the channels and queues the sample.
     int SPEECH_FindBank(tSpeechSample* sample);
-    // Descriptive name: turns a channel's timing against the other stream on or off..
+    // Descriptive name: turns a channel's timing against the other stream on or off.
     void SPEECH_SetSync(int index, int value);
-    // Descriptive name: -1 holds a channel's samples until they are released..
+    // Descriptive name: -1 holds a channel's samples until they are released.
     void SPEECH_SetHold(int index, int value);
     // Descriptive name: Sets the position, speaker and callback for a channel's speech request.
     void SPEECH_SetRequest(int index, t4vect* position, void (*callback)(int), int speaker, float radius);
@@ -100,9 +100,9 @@ public:
     void AddBank(const char* name, void* data);
     void Purge();
     int IsPlaying();
-    // Descriptive name: turns the timing against the other stream on or off..
+    // Descriptive name: turns the timing against the other stream on or off.
     void SetSync(int value);
-    // Descriptive name: -1 holds the samples until they are released..
+    // Descriptive name: -1 holds the samples until they are released.
     void SetHold(int value);
     // Descriptive name. That SPEECH_SetRequest used such an inline is a guess, from its two stores of mPtr.
     void SetPosition(t4vect* position, void* ptr)

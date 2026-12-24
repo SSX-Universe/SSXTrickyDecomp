@@ -4,7 +4,7 @@
 #include "render/bxps2tex.h"
 #include "render/rect.h"
 
-// Draws lines, triangles and rectangles on the screen (SSX 3's name for the class that does this).
+// Draws lines, triangles and rectangles on the screen.
 class c2DRender {
 public:
     c2DRender(); // white
@@ -35,8 +35,8 @@ public:
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
 
     // The drawing functions. Places and sizes are in the units of the view that is set, angles in degrees; top, left, right and
-    // bottom are the edges of the part of the texture that is shown. drawRect, drawRotRect and drawLine are SSX 3's names, the
-    // others are descriptive.
+    // bottom are the edges of the part of the texture that is shown. The names
+    // but drawRect, drawRotRect and drawLine are descriptive.
     void drawLine(float x1, float y1, float x2, float y2);
     void drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end);
     void drawRectOutline(float x, float y, float w, float h);
@@ -44,14 +44,14 @@ public:
     void drawRect(float x, float y, float w, float h); // filled
     void drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                   const tARGB& bottomLeft, const tARGB& bottomRight);
-    void drawTexturedRect(float x, float y, float w, float h, float top, float left, float right,
-                                 float bottom);
+    void drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
     // With a colour for each corner.
     void drawTexturedRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                           const tARGB& bottomLeft, const tARGB& bottomRight, float top, float left, float right, float bottom);
     // Turned about the rectangle's middle.
     void drawRotatedRect(float angle, float x, float y, float w, float h);
-    void drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right, float bottom);
+    void drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right,
+                                 float bottom);
     // An upright rectangle with the texture on its side: the texture's right edge is at the top.
     void drawRotRect(float x, float y, float w, float h, float top, float left, float right, float bottom);
     void drawRotRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,

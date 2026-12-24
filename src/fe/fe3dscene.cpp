@@ -621,15 +621,15 @@ void tFE3DUnknown70::showMedals(int flag)
         if (thing) {
             if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit && flag) {
                 switch (gGameData.getMedal(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i])) {
-                case 0:
+                case kMedalGold:
                     signalInstance(thing, 2, 2.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 1:
+                case kMedalSilver:
                     signalInstance(thing, 2, 1.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
-                case 2:
+                case kMedalBronze:
                     signalInstance(thing, 2, 0.0f);
                     signalInstance(thing, 4, 1.0f);
                     break;
@@ -834,11 +834,11 @@ void cFE3D::gainFocus()
     graphics->UploadTextures();
     for (int i = 0; i < 12; i++) {
         Characters[i]->startLoad();
-        while (!Characters[i]->func_002663E8()) {
+        while (!Characters[i]->isLoaded()) {
             SYNCTASK_run(0);
             Characters[i]->update();
         }
-        Characters[i]->func_002661E8(0);
+        Characters[i]->setAnim(kCharacterAnim_Init);
     }
     Unknown0C->func_0023BEA0();
     delete Unknown0C;
@@ -849,12 +849,12 @@ void cFE3D::gainFocus()
     if (gGameData.Unknown3260 == tUnknown3260_1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->setFileName("data/video/ssxintro.mpc");
-        intro->func_002ABB50(gpStartState);
+        intro->setNextScreen(gpStartState);
         intro->onCreateScreen();
         Video = new ("f3dstvid", 0x10) cFE3DStateVideo;
         static_cast<cFE3DStateVideo*>(Video)->setFileName("data/video/eabig.mpc");
-        static_cast<cFE3DStateVideo*>(Video)->func_002ABA70(0);
-        static_cast<cFE3DStateVideo*>(Video)->func_002ABB50(intro);
+        static_cast<cFE3DStateVideo*>(Video)->setCanSkip(0);
+        static_cast<cFE3DStateVideo*>(Video)->setNextScreen(intro);
         Video->onCreateScreen();
         StateStack.push(Video);
         gGameData.Unknown3260 = tUnknown3260_2;
@@ -886,7 +886,7 @@ void cFE3D::Init()
         func_0026CF28(Inputs[i], 0);
     }
     markLoadStep("cFE3DInput[]");
-    gAnimBankMan.loadMode(0, 1, 0, 0);
+    gAnimBankMan.loadMode(kAnimBanks_FrontEnd, 1, 0, 0);
     markLoadStep("LoadAnimBankSet");
     cAppMan::TheAppMan->LoadStep = 3;
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
@@ -915,7 +915,7 @@ void cFE3D::Init()
     markLoadStep("FE World");
     cAppMan::TheAppMan->LoadStep = 5;
     new ("FogMan", 0) cFogObjMan(4);
-    cAppMan::TheAppMan->Pictures->func_001F1580();
+    cAppMan::TheAppMan->Pictures->placeFrontEndPictures();
     markLoadStep("Init FE Shapes");
     cAppMan::TheAppMan->Pictures->loadFrontEndPictures(0x2C9, 0);
     markLoadStep("Load FE ShapeFile");
@@ -977,7 +977,7 @@ void cFE3D::Init()
         position.Vector.W = 1.0f;
         position.Vector.Y = 0.0f;
         Unknown60 = position;
-        Characters[i]->Unknown0B8 = i;
+        Characters[i]->Place = i;
         group->addToEnd(Characters[i]);
     }
     markLoadStep("FE Group");
@@ -1094,7 +1094,7 @@ int cFE3D::unknownSlot6()
         graphics->PopView();
     } else {
         if (Video != 0) {
-            static_cast<cFE3DStateVideo*>(Video)->unknownSlot27();
+            static_cast<cFE3DStateVideo*>(Video)->showPicture();
         }
         graphics->DrawFrame();
     }

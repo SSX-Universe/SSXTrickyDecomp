@@ -111,7 +111,7 @@ void cAIWorld::update()
             cAppMan::TheAppMan->Game->AI->Boarders[i]->GridCell) {
             break;
         }
-        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < 2) {
+        if (cAppMan::TheAppMan->Game->AI->CurrentAIState < AIS_StartRace) {
             useCamera = 1;
             break;
         }

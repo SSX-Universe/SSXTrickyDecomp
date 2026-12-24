@@ -647,7 +647,7 @@ void cGame::func_00180C70()
     if (Replay) {
         gGameData.loadReplay();
         if (Replay->Loaded) {
-            gAnimBankMan.loadMode(1, 1, 0, 0);
+            gAnimBankMan.loadMode(kAnimBanks_Race, 1, 0, 0);
         }
     }
 }
@@ -847,7 +847,7 @@ void cGame::update()
         if (found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && AI->isPadInUse(pad))) {
             if (cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->Flags) {
                 if (!found || (cAppMan::TheAppMan->Pads->findKey(&pad) == 0xD && AI->isPadInUse(pad))) {
-                    cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->func_001EFDB0(pad);
+                    cAppMan::TheAppMan->Game->OverlayMan->getReplayOverlay()->openMenu(pad);
                 }
             } else {
                 gMenuSystem.setActivePad(pad);

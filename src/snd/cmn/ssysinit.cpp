@@ -64,8 +64,8 @@ int SNDSYSI_init(void* heap, int size, int)
     getSndGlobals()->chan = static_cast<CHANPUB*>(SNDMEMI_allocz(getSndGlobals()->voicestotal * sizeof(CHANPUB)));
     getSndGlobals()->banklist = static_cast<BANKLIST*>(SNDMEMI_allocz(getSndGlobals()->sso.set.maxbanks * sizeof(BANKLIST)));
     SNDSYS_leavecritical();
-    if (getSndGlobals()->Unknown1E8 == 0) {
-        getSndGlobals()->Unknown1E8 = SNDSYSI_100hzserver;
+    if (getSndGlobals()->server100hz == 0) {
+        getSndGlobals()->server100hz = SNDSYSI_100hzserver;
     }
     getSndGlobals()->servertick = 0;
     getSndGlobals()->mastervol = 127;
@@ -81,30 +81,30 @@ int SNDSYSI_init(void* heap, int size, int)
     }
     getSndGlobals()->installed = 1;
     if (getSndGlobals()->sso.set.outputchannels == 2) {
-        getSndGlobals()->srcchancfg3d[1][0] = 0xC000;
-        getSndGlobals()->srcchancfg3d[1][1] = 0x4000;
+        getSndGlobals()->srcchancfg3d[1][0] = AZIMUTH(270);
+        getSndGlobals()->srcchancfg3d[1][1] = AZIMUTH(90);
     } else {
-        getSndGlobals()->srcchancfg3d[1][0] = 0xE000;
-        getSndGlobals()->srcchancfg3d[1][1] = 0x2000;
+        getSndGlobals()->srcchancfg3d[1][0] = AZIMUTH(315);
+        getSndGlobals()->srcchancfg3d[1][1] = AZIMUTH(45);
     }
-    getSndGlobals()->srcchancfg3d[2][0] = 0xD555;
-    getSndGlobals()->srcchancfg3d[2][1] = 0x2AAA;
-    getSndGlobals()->srcchancfg3d[2][2] = 0x8000;
-    getSndGlobals()->srcchancfg3d[3][0] = 0xE000;
-    getSndGlobals()->srcchancfg3d[3][1] = 0x2000;
-    getSndGlobals()->srcchancfg3d[3][2] = 0xA000;
-    getSndGlobals()->srcchancfg3d[3][3] = 0x6000;
-    getSndGlobals()->srcchancfg3d[4][0] = 0xE000;
-    getSndGlobals()->srcchancfg3d[4][1] = 0;
-    getSndGlobals()->srcchancfg3d[4][2] = 0x2000;
-    getSndGlobals()->srcchancfg3d[4][3] = 0xA000;
-    getSndGlobals()->srcchancfg3d[4][4] = 0x6000;
-    getSndGlobals()->srcchancfg3d[5][0] = 0xE000;
-    getSndGlobals()->srcchancfg3d[5][1] = 0;
-    getSndGlobals()->srcchancfg3d[5][2] = 0x2000;
-    getSndGlobals()->srcchancfg3d[5][3] = 0xA000;
-    getSndGlobals()->srcchancfg3d[5][4] = 0x6000;
-    getSndGlobals()->srcchancfg3d[5][5] = 0;
+    getSndGlobals()->srcchancfg3d[2][0] = AZIMUTH(300);
+    getSndGlobals()->srcchancfg3d[2][1] = AZIMUTH(60);
+    getSndGlobals()->srcchancfg3d[2][2] = AZIMUTH(180);
+    getSndGlobals()->srcchancfg3d[3][0] = AZIMUTH(315);
+    getSndGlobals()->srcchancfg3d[3][1] = AZIMUTH(45);
+    getSndGlobals()->srcchancfg3d[3][2] = AZIMUTH(225);
+    getSndGlobals()->srcchancfg3d[3][3] = AZIMUTH(135);
+    getSndGlobals()->srcchancfg3d[4][0] = AZIMUTH(315);
+    getSndGlobals()->srcchancfg3d[4][1] = AZIMUTH(0);
+    getSndGlobals()->srcchancfg3d[4][2] = AZIMUTH(45);
+    getSndGlobals()->srcchancfg3d[4][3] = AZIMUTH(225);
+    getSndGlobals()->srcchancfg3d[4][4] = AZIMUTH(135);
+    getSndGlobals()->srcchancfg3d[5][0] = AZIMUTH(315);
+    getSndGlobals()->srcchancfg3d[5][1] = AZIMUTH(0);
+    getSndGlobals()->srcchancfg3d[5][2] = AZIMUTH(45);
+    getSndGlobals()->srcchancfg3d[5][3] = AZIMUTH(225);
+    getSndGlobals()->srcchancfg3d[5][4] = AZIMUTH(135);
+    getSndGlobals()->srcchancfg3d[5][5] = AZIMUTH(0);
     SNDI_precalcaztospkrvol();
     return 0;
 }
@@ -116,11 +116,11 @@ INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_restore);
 int SNDSYS_restore()
 {
     SNDI_fxrestore(0, 0, 0, -1, -1);
-    if (getSndGlobals()->Unknown22C) {
-        getSndGlobals()->Unknown22C();
+    if (getSndGlobals()->aemsrestore) {
+        getSndGlobals()->aemsrestore();
     }
-    if (getSndGlobals()->Unknown238) {
-        getSndGlobals()->Unknown238();
+    if (getSndGlobals()->aemsstreamrestore) {
+        getSndGlobals()->aemsstreamrestore();
     }
     if (getSndGlobals()->streamrestore) {
         getSndGlobals()->streamrestore();

@@ -2,7 +2,7 @@
 #ifndef RENDER_GRAPHICSTYPES_H
 #define RENDER_GRAPHICSTYPES_H
 
-// The display format the TV is set to (SSX 3 name, size 0x14).
+// The display format the TV is set to.
 struct tTVDisplayFormat {
     /* 0x00 */ int mDisplayFormat;
     /* 0x04 */ float mfTVYOffset;
@@ -20,8 +20,7 @@ struct tRGB {
         G = g;
         B = b;
     }
-    // Retail copies by-value arguments channel by channel, and block-copies the last class argument a second time;
-    // without this constructor there is only the block copy.
+    // Written out, as arguments passed by value don't match without it.
     tRGB(const tRGB& c)
     {
         R = c.R;
@@ -34,7 +33,7 @@ struct tRGB {
     /* 0x08 */ float B;
 };
 
-// A colour with float components, 0 to 1 (SSX 3's name; the order follows the name).
+// A colour with float components, 0 to 1.
 struct tARGB {
     tARGB() {}
     tARGB(float a, float r, float g, float b)

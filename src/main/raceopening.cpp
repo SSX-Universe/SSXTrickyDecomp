@@ -166,7 +166,7 @@ void cRaceOpening::reset()
         Views[i] = RACEVIEW_NONE;
         Variants[i] = 0;
     }
-    Rider = 12;
+    Rider = RIDER_COUNT;
 }
 #endif
 
@@ -193,11 +193,11 @@ INCLUDE_ASM("main/raceopening", getScore__12cRaceOpeningiiiiPC16tRaceOpeningRule
 int cRaceOpening::getScore(int rider, int course, int mode, int arg, const tRaceOpeningRule* rule)
 {
     int score = 0;
-    if (rule->Rider != 12 && rule->Rider == rider) {
+    if (rule->Rider != RIDER_COUNT && rule->Rider == rider) {
         score++;
     } else if (rule->Rider == 13) {
         score++;
-    } else if (rule->Rider != 12) {
+    } else if (rule->Rider != RIDER_COUNT) {
         return -1;
     }
     if (rule->Unknown1 != 13 && rule->Unknown1 == course) {

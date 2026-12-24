@@ -100,17 +100,17 @@ INCLUDE_ASM("main/gamedata", takeSoundOptions__9cGameData);
 int cGameData::takeSoundOptions()
 {
     if (gpBXAudio) {
-        float volume = gpBXAudio->GetCurrSetVolume(0);
+        float volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Master);
         if (volume != Options.Settings.MasterVolume) {
             Options.Settings.MasterVolume = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->GetCurrSetVolume(1);
+        volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Music);
         if (volume != Options.Settings.MusicVolume) {
             Options.Settings.MusicVolume = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->GetCurrSetVolume(2);
+        volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_PA);
         if (volume != Options.Settings.PAVolume) {
             Options.Settings.PAVolume = volume;
             HasUnsavedChanges = 1;
@@ -120,12 +120,12 @@ int cGameData::takeSoundOptions()
             Options.Settings.SpeechAmount = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->GetCurrSetVolume(3);
+        volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_Character);
         if (volume != Options.Settings.CharVolume) {
             Options.Settings.CharVolume = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->GetCurrSetVolume(4);
+        volume = gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX);
         if (volume != Options.Settings.SFXVolume) {
             Options.Settings.SFXVolume = volume;
             HasUnsavedChanges = 1;
@@ -147,11 +147,11 @@ void cGameData::applyOptions()
     if (gpBXAudio == 0) {
         HasUnsavedChanges = 0;
     } else {
-        gpBXAudio->SetCurrVolume(0, Options.Settings.MasterVolume);
-        gpBXAudio->SetCurrVolume(1, Options.Settings.MusicVolume);
-        gpBXAudio->SetCurrVolume(2, Options.Settings.PAVolume);
-        gpBXAudio->SetCurrVolume(3, Options.Settings.CharVolume);
-        gpBXAudio->SetCurrVolume(4, Options.Settings.SFXVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Master, Options.Settings.MasterVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Music, Options.Settings.MusicVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_PA, Options.Settings.PAVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_Character, Options.Settings.CharVolume);
+        gpBXAudio->SetCurrVolume(keVolumeControl_SFX, Options.Settings.SFXVolume);
         gpBXAudio->SetSpeechAmount(Options.Settings.SpeechAmount);
         gpBXAudio->SetArcadeSFX(Options.Settings.UseArcadeSFX);
         HasUnsavedChanges = 0;
@@ -714,8 +714,8 @@ void cGameData::saveRecords()
     }
     for (i = 0; i < 12; i++) {
         if (players[i] != 4) {
-            if (func_002CE04C(&Options.Records[i], sizeof(tAIUnknownRecord14))
-                != func_002CE04C(records[i], sizeof(tAIUnknownRecord14))) {
+            if (MEM_checksum(&Options.Records[i], sizeof(tAIUnknownRecord14))
+                != MEM_checksum(records[i], sizeof(tAIUnknownRecord14))) {
                 Options.Records[i] = *records[i];
                 HasUnsavedChanges = 1;
             }
@@ -874,13 +874,13 @@ INCLUDE_ASM("main/gamedata", getMedal__9cGameDataii);
 int cGameData::getMedal(int mode, int index)
 {
     if (Slots[0].Id < 0) {
-        return 3;
+        return kMedalNone;
     }
     if (mode == kGameModeCircuitRace) {
         return Slots[0].Progress->Unknown24[index].B;
     }
     if (mode != kGameModeCircuitShowoff) {
-        return 3;
+        return kMedalNone;
     }
     return Slots[0].Progress->Unknown24[index].A;
 }

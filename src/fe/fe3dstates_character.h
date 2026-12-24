@@ -43,7 +43,8 @@ void sayUserNameLine(tFE3DUnknown70* manager);
 void enterCharacterSelect(tFE3DUnknown70* manager);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
-void func_0019E840(int index, tARGB* colour);
+// Descriptive name: the colour of the scores at an index.
+void getScoreColourAt(int index, tARGB* colour);
 
 // Descriptive name: The x of the text with the board's type.
 extern const float kBoardTypeLeft;

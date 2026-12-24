@@ -3,15 +3,14 @@
 #include "gamedelete.h"
 #endif
 #ifdef SKIP_ASM
-// Retail's file has the course data's header: its .rodata is the type names of these classes.
 #include "object/objunknown346488.h"
 #include "render/vu0patch.h"
 #include "eekernel.h"
+#include "eeregs.h"
 #include "realmem.h"
 #endif
 
 #ifdef SKIP_ASM
-// The VU0 microprogram chains.
 // Descriptive name: the DMA chain with VU0's first microprograms.
 extern char gVu0ProgramChainA[];
 // Descriptive name: the DMA chain with VU0's second microprograms.
@@ -22,12 +21,12 @@ INCLUDE_ASM("render/vu0patch", UploadProgramChainA__17cPatchTessellator);
 #ifdef SKIP_ASM
 void cPatchTessellator::UploadProgramChainA()
 {
-    while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
+    while (*D0_CHCR & DMA_BUSY) {
     }
-    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(gVu0ProgramChainA);
-    *reinterpret_cast<volatile unsigned int*>(0x10008020) = 0;
-    *reinterpret_cast<volatile unsigned int*>(0x10008000) = 0x104;
-    while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
+    *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainA);
+    *D0_QWC = 0;
+    *D0_CHCR = 0x104; // start a chain
+    while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);
 }
@@ -37,12 +36,12 @@ INCLUDE_ASM("render/vu0patch", UploadProgramChainB__17cPatchTessellator);
 #ifdef SKIP_ASM
 void cPatchTessellator::UploadProgramChainB()
 {
-    while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
+    while (*D0_CHCR & DMA_BUSY) {
     }
-    *reinterpret_cast<volatile unsigned int*>(0x10008030) = reinterpret_cast<unsigned int>(gVu0ProgramChainB);
-    *reinterpret_cast<volatile unsigned int*>(0x10008020) = 0;
-    *reinterpret_cast<volatile unsigned int*>(0x10008000) = 0x104;
-    while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
+    *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainB);
+    *D0_QWC = 0;
+    *D0_CHCR = 0x104; // start a chain
+    while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);
 }
@@ -50,7 +49,7 @@ void cPatchTessellator::UploadProgramChainB()
 
 INCLUDE_ASM("render/vu0patch", LoadBasis__17cPatchTessellatorPC8t4Matrix);
 #ifdef SKIP_ASM
-// EA hand-written VU0 code (SSX 3 has the same function).
+// Hand-written VU0 code.
 void cPatchTessellator::LoadBasis(const t4Matrix* basis)
 {
     asm volatile("lqc2 $vf1, 0x0(%0)\n"
@@ -106,7 +105,7 @@ void cPatchTessellator::ReadResults(t4Vector* dest)
 
 INCLUDE_ASM("render/vu0patch", GetVi1__17cPatchTessellator);
 #ifdef SKIP_ASM
-// EA hand-written VU0 code: cfc2.i waits for the microprogram.
+// Hand-written VU0 code: cfc2.i waits for the microprogram.
 int cPatchTessellator::GetVi1()
 {
     int vi1;

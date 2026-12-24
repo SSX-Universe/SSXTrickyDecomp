@@ -9,8 +9,31 @@
 #include "common.h"
 #include "math/vector.h"
 
-// What happens at a point along a path (SSX 3 name; its values aren't Tricky's: the fork type is 0x1F here).
-enum tPathEventType { tPathEventType_0, tPathEventType_31 = 31 };
+// What happens at a point along a path. The type's name and most names are SSX 3's, matched by what the same functions do
+// with them; the values are Tricky's own. The music sections, Checkpoint, FinishCheer and SmallRiver are descriptive names.
+// The numbers left out have no known meaning.
+enum tPathEventType {
+    PE_Null = 0,
+    PE_MusicSection1 = 2,
+    PE_MusicInnerSection1 = 3,
+    PE_MusicSection2 = 4,
+    PE_MusicInnerSection2 = 5,
+    PE_MusicSection3 = 6,
+    PE_MusicInnerSection3 = 7,
+    PE_FinishLine = 10,
+    PE_Checkpoint = 12,
+    PE_Lap = 13,
+    PE_Tunnel = 14,
+    PE_FinishCheer = 18,
+    PE_SmallRiver = 23,
+    PE_Jump = 25,
+    PE_SpeedZone = 26,
+    PE_Railslide = 27,
+    PE_ResetZoneStart = 28,
+    PE_DisableReset = 29,
+    PE_ResetZoneEnd = 30,
+    PE_Fork = 31,
+};
 
 // An event on a path. Size 0x10.
 struct tPathEventNode {

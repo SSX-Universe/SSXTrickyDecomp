@@ -25,6 +25,9 @@ enum tCamCueType {
     kCue_StopNarrator = 0x22,
     kCue_ScriptByNumber = 0x25,
     kCue_WaitForNarrator = 0x28,
+    kCue_SayNoRelations = 0x29,
+    kCue_SayFriends = 0x2A,
+    kCue_SayRivals = 0x2B,
 };
 
 // How a blend between two cameras speeds up and slows down (descriptive names).

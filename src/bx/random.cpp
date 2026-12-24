@@ -93,11 +93,11 @@ void cRandom::seed(unsigned int seed)
 }
 #endif
 
-INCLUDE_ASM("bx/random", func_00240370__Fv);
+INCLUDE_ASM("bx/random", waitGifDma__Fv);
 #ifdef SKIP_ASM
-void func_00240370()
+void waitGifDma()
 {
-    while (*D2_CHCR & 0x100) {
+    while (*D2_CHCR & DMA_BUSY) {
     }
     *GIF_MODE = 0;
 }

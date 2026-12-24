@@ -264,7 +264,7 @@ void cAI::func_00111108(int load, int restart)
     }
     if (isLessonMode()) {
         if (load && !restart) {
-            gAnimBankMan.loadMode(2, 1, 0, 0);
+            gAnimBankMan.loadMode(kAnimBanks_Lesson, 1, 0, 0);
         }
         setAIState(AIS_LoadLesson);
     } else {
@@ -274,7 +274,7 @@ void cAI::func_00111108(int load, int restart)
             gRaceLoadList.setup(gGameData.getRoster());
             int count;
             int* list = gRaceLoadList.getAnimations(&count);
-            gAnimBankMan.loadMode(1, restart ^ 1, list, count);
+            gAnimBankMan.loadMode(kAnimBanks_Race, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
     }
@@ -383,7 +383,7 @@ void cAI::rankRiders(int place)
             }
         }
         for (i = 0; i < NumberOfRidersAllocated; i++) {
-            if (Boarders[i]->Unknown41C == tUnknown41C_1) {
+            if (Boarders[i]->Driver == kDriver_Player) {
                 players[count++] = i;
             }
         }
@@ -1367,7 +1367,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     switch (gGameData.getRoster()->Mode) {
     case kGameModePracticeShowoff:
     case kGameModeCircuitShowoff:
-        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == 3) {
+        if (getShowoffMedal(rider->RiderMetrix.Totals.TotalPoints, gGameData.Roster.Course) == kMedalNone) {
             Unknown0C = kRaceLoadMode4;
         } else {
             Unknown0C = kRaceLoadMode3;

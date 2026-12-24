@@ -45,11 +45,11 @@ t4Vector cAIPath::getResetPos(float& dist) const
         if (start < Events[i].ParamStart || Events[i].ParamEnd < start) {
             continue;
         }
-        if (Events[i].Type == 0x19) {
+        if (Events[i].Type == PE_Jump) {
             pastJump = Events[i].ParamEnd < pastJump ? pastJump : Events[i].ParamEnd;
-        } else if (Events[i].Type == 0x1C) {
+        } else if (Events[i].Type == PE_ResetZoneStart) {
             reset = reset < Events[i].ParamStart ? reset : Events[i].ParamStart;
-        } else if (Events[i].Type == 0x1E) {
+        } else if (Events[i].Type == PE_ResetZoneEnd) {
             reset = Events[i].ParamEnd < reset ? reset : Events[i].ParamEnd;
         }
     }
@@ -70,7 +70,7 @@ bool isResetPermitted(cAIPath* path, float dist)
         if (dist < path->Events[i].ParamStart || path->Events[i].ParamEnd < dist) {
             continue;
         }
-        if (path->Events[i].Type == 0x1D) {
+        if (path->Events[i].Type == PE_DisableReset) {
             return false;
         }
     }

@@ -1348,7 +1348,7 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 }
 
 // Descriptive name: func_00122E48 in line.
-static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
+static inline int getDriver(const cBoarder* boarder) { return boarder->Driver; }
 
 // The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
 class cPlayerIndicator {
@@ -1997,7 +1997,7 @@ void cVisualAnger::update(cBoarder* boarder)
         return;
     }
     cAI* ai = cAppMan::TheAppMan->Game->AI;
-    if (ai->CurrentAIState != 4 || boarder->Unknown41C == 1) {
+    if (ai->CurrentAIState != AIS_Race || boarder->Driver == kDriver_Player) {
         return;
     }
     int players[2];
@@ -2243,7 +2243,7 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 #ifdef SKIP_ASM
 cBoarderRender::cBoarderRender()
 {
-    Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
+    Unknown200.Colour = tBoarderRenderVector(0.0f, VisualAngerColour);
     Unknown3E0 = new ("BoardSpray", 0) cBoardSpray;
     Unknown008 = new ("BoaderShadow", 0) cPlayerShadow;
     Unknown3E4 = new ("PlayerIndicator", 0) cPlayerIndicator;
@@ -2352,10 +2352,10 @@ void cBoarderRender::update()
                 Unknown3F0[1], front1 + 3.0679526f * heading1, Velocity * (1.0f / 60.0f));
         }
     }
-    if (getUnknown41C(this) == 1) {
+    if (getDriver(this) == 1) {
         Unknown3E4->update(this);
     }
-    if (getUnknown41C(this) != 1) {
+    if (getDriver(this) != 1) {
         Unknown3E8->update(this);
     }
 }
@@ -2404,13 +2404,13 @@ void cBoarderRender::updateStreamers()
     if (cAppMan::TheAppMan->Game->AI->Tick % 3 == 0) {
         if (BoostWarp > 0.0f || SpeedBoostSec > 0.0f) {
             if (SpeedBoostSec > 0.0f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (BoostWarp > 0.66599226f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (BoostWarp > 0.333629936f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayOrange);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayOrange);
             } else {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayYellow);
+                Unknown020.Colour = tBoarderRenderVector(0.0f, OverlayYellow);
             }
             getHandPoints(Unknown020.next());
             Unknown020.add();
@@ -2465,7 +2465,7 @@ INCLUDE_ASM("ai/boarderrender", renderEffects__15cBoarderHandler);
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::renderEffects()
 {
-    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == 6 || Unknown448 == 0.0f) {
+    if (!Model.Loaded || cAppMan::TheAppMan->Game->AI->CurrentAIState == AIS_LoadLesson || Unknown448 == 0.0f) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -2481,13 +2481,13 @@ void cBoarderHandler::renderEffects()
     }
     Unknown3E0->render();
     if (cAppMan::TheAppMan->Game->NumViews >= 2 && cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated >= 2 &&
-        getUnknown41C(this) == 1) {
+        getDriver(this) == 1) {
         tGameView* view = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
         if (view->Camera->getRider() != static_cast<cBoarder*>(this)) {
             Unknown3E4->render();
         }
     }
-    if (getUnknown41C(this) != 1) {
+    if (getDriver(this) != 1) {
         Unknown3E8->render();
     }
 

@@ -5,35 +5,39 @@
 #include "snd.h"
 #include "snd_internal.h"
 #include "string.h"
+
+// Descriptive name: the slices without input after which the effect has died away and stops running.
+#define FX_IDLESLICES 2000
 #endif
 
-INCLUDE_ASM("snd/mix/smixfx", func_002E0C10);
+INCLUDE_ASM("snd/mix/smixfx", MIXI_clearfx);
 #ifdef SKIP_ASM
 // Clears the effect send.
-void func_002E0C10(void)
+void MIXI_clearfx(void)
 {
-    sndfx.idle = 2000;
+    sndfx.idle = FX_IDLESLICES;
     memset(sndfx.bus[0], 0, sizeof(sndfx.bus[0]));
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixfx", func_002E0C40);
+INCLUDE_ASM("snd/mix/smixfx", MIXI_fxsend);
 #ifdef SKIP_ASM
 // Adds a voice's frames to the effect send.
-void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
+void MIXI_fxsend(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 {
-    if (psmv->Unknown08 != 0) {
-        sndmix.mix(frames, psmv->Unknown08, psrc, &sndfx.bus[0][offset]);
+    if (psmv->wetbusgain != 0) {
+        sndmix.mix(frames, psmv->wetbusgain, psrc, &sndfx.bus[0][offset]);
         sndfx.idle = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixfx", func_002E0C90);
+INCLUDE_ASM("snd/mix/smixfx", MIXI_fxadd);
 #ifdef SKIP_ASM
-// Runs the effect send through the delay lines and adds the result to the outputs; after 2000 slices without input it
-// does nothing.
-void func_002E0C90(int frames)
+// Runs the effect send through the delay lines and adds the result to the outputs, until no voice has sent anything for
+// FX_IDLESLICES slices. The delay lines of stage 0 work on the send in place, one after the other. Those of stage 1 turn
+// it into the effect of the even outputs, those of stage 2 into that of the odd ones.
+void MIXI_fxadd(int frames)
 {
     int stage;
     int i;
@@ -44,16 +48,16 @@ void func_002E0C90(int frames)
     int* pdst;
     SNDFXDELAY* pdelay;
 
-    if (sndmix.Unknown1C != 0) {
-        SNDI_memcpy(sndmix.Unknown1C, sndfx.bus[0], frames * 4);
-        memset(sndfx.bus[0], 0, frames * 4);
+    if (sndmix.pfxdest != 0) {
+        SNDI_memcpy(sndmix.pfxdest, sndfx.bus[0], frames * sizeof(int));
+        memset(sndfx.bus[0], 0, frames * sizeof(int));
         return;
     }
     line = 0;
     sndfx.idle++;
     pdst = sndfx.bus[0];
     psrc = sndfx.bus[0];
-    if (sndfx.idle >= 2000) {
+    if (sndfx.idle >= FX_IDLESLICES) {
         return;
     }
     for (stage = 0; stage < 3; stage++) {
@@ -75,51 +79,51 @@ void func_002E0C90(int frames)
             pdelay = &sndfxdelaylines[line];
             left = frames;
             while (left > 0) {
-                if (pdelay->Unknown00 <= 0) {
-                    pdelay->Unknown00 = pdelay->size;
+                if (pdelay->writepos <= 0) {
+                    pdelay->writepos = pdelay->size;
                 }
-                if (pdelay->Unknown04 <= 0) {
-                    pdelay->Unknown04 = pdelay->size;
+                if (pdelay->readpos <= 0) {
+                    pdelay->readpos = pdelay->size;
                 }
                 n = left;
-                if (pdelay->Unknown00 < n) {
-                    n = pdelay->Unknown00;
+                if (pdelay->writepos < n) {
+                    n = pdelay->writepos;
                 }
-                if (pdelay->Unknown04 < n) {
-                    n = pdelay->Unknown04;
+                if (pdelay->readpos < n) {
+                    n = pdelay->readpos;
                 }
-                func_002E4F98(pdelay, n, psrc + (frames - left), pdst + (frames - left));
+                MIXI_rundelay(pdelay, n, psrc + (frames - left), pdst + (frames - left));
                 left -= n;
-                pdelay->Unknown00 -= n;
-                pdelay->Unknown04 -= n;
+                pdelay->writepos -= n;
+                pdelay->readpos -= n;
             }
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.numoutputs; i++) {
         if (i == 5) {
             continue;
         }
         if ((i & 1) && sndfxnumdelays[1] != 0) {
-            if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
+            if (sndmix.mc.numvoices != 0) {
+                MIXI_addbuffer(frames, sndfx.bus[2], sndmix.pmixbuf[i]);
             } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[2], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[2], frames * sizeof(int));
             }
         } else if (sndfxnumdelays[2] != 0) {
-            if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
+            if (sndmix.mc.numvoices != 0) {
+                MIXI_addbuffer(frames, sndfx.bus[1], sndmix.pmixbuf[i]);
             } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[1], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[1], frames * sizeof(int));
             }
         } else {
-            if (sndmix.mc.Unknown4 != 0) {
-                func_002E4F18(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
+            if (sndmix.mc.numvoices != 0) {
+                MIXI_addbuffer(frames, sndfx.bus[0], sndmix.pmixbuf[i]);
             } else {
-                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[0], frames * 4);
+                SNDI_memcpy(sndmix.pmixbuf[i], sndfx.bus[0], frames * sizeof(int));
             }
         }
     }
-    memset(sndfx.bus[0], 0, frames * 4);
+    memset(sndfx.bus[0], 0, frames * sizeof(int));
 }
 #endif
 
@@ -128,19 +132,19 @@ INCLUDE_ASM("snd/mix/smixfx", MIX_setfxdest);
 // Has the effect send copied to a buffer in place of running the delay lines.
 void MIX_setfxdest(int* pbuf)
 {
-    sndmix.Unknown1C = pbuf;
+    sndmix.pfxdest = pbuf;
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixfx", func_002E1000);
+INCLUDE_ASM("snd/mix/smixfx", MIX_setfxlevel);
 #ifdef SKIP_ASM
-// Sets the effect send's level of a voice.
-void func_002E1000(int voice, int level)
+// Sets how much of a voice goes to the effect.
+void MIX_setfxlevel(int voice, int level)
 {
     SNDMIXVOICE* psmv = &sndmix.smv[voice];
 
-    psmv->Unknown04 = level;
-    func_002E00E0(psmv);
+    psmv->fxlevel = level;
+    MIXI_calcwetgain(psmv);
 }
 #endif
 

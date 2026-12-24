@@ -108,7 +108,7 @@ void cSplineCursor::draw(const tUnknown1FA108* colour)
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cSplineSegment* segment = Segment->mpSpline->mpStartSegment;
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(0);
+    graphics->SetBlendMode(GM_BLEND_OPAQUE);
     for (int i = 0; i < numSegments; i++) {
         if (segment->isVisible()) {
             t4Vector point;

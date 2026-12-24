@@ -33,6 +33,7 @@ tSndU64 iSNDmulu64(unsigned int a, unsigned int b)
 
 INCLUDE_ASM("snd/cmn/smath64", iSNDdivu64);
 #ifdef SKIP_ASM
+// Divides a 64-bit value by a 32-bit one, a bit of the quotient at a time.
 unsigned int iSNDdivu64(tSndU64 x, unsigned int divisor)
 {
     unsigned int lo, hi, quotient;

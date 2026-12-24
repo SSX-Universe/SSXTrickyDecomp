@@ -336,7 +336,7 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
     int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
-    for (int i = gGameData.Options.Settings.Language == 3; i < 10; i++) {
+    for (int i = gGameData.Options.Settings.Language == kLanguageFrench; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
             gShapeRenderer.Colour.A = 0.38f;
@@ -747,7 +747,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
@@ -1063,13 +1063,13 @@ void c1PTrackLoad::setupTexts()
         usprintf(Texts[17], "%d", level + 1);
     }
     switch (gGameData.getMedal(mode, getLoadTrack())) {
-    case 0:
+    case kMedalGold:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_gold_camelcaps));
         break;
-    case 1:
+    case kMedalSilver:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_silver_camelcaps));
         break;
-    case 2:
+    case kMedalBronze:
         copyText(Texts[18], LOCALE_getstr(getTexts(), kMEDAL_bronze_camelcaps));
         break;
     default:
@@ -1269,7 +1269,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c2PTrackLoad);
 void c2PTrackLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
@@ -1567,7 +1567,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c1PFELoad);
 void c1PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownF14 = false;
 }
@@ -1785,7 +1785,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c2PFELoad);
 void c2PFELoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
@@ -2039,7 +2039,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown1E60 = false;
 }
@@ -2192,7 +2192,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__18cTrickTutorialLoad);
 void cTrickTutorialLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     Unknown9EC = false;
 }
@@ -2333,7 +2333,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot9()
 {
     gpBXAudio->LoadLoadingScreenBank();
-    Unknown04->func_001F7F28();
+    Unknown04->placeLoadingPictures();
     Unknown04->loadLoadingPictures(0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {

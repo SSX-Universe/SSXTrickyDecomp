@@ -1561,7 +1561,7 @@ void cMCOverlayManager::SettingsWriteStart()
     gGameData.takeSoundOptions();
     gGameData.getOptions()->Checksum = 0;
     gGameData.getOptions()->Unknown27D0 = 0x12300003;
-    gGameData.getOptions()->Checksum = func_002CE04C(gGameData.getOptions(), 0x27D4);
+    gGameData.getOptions()->Checksum = MEM_checksum(gGameData.getOptions(), 0x27D4);
     copySettingsFileName(settingsName, 0x41);
     getProductCode(prefix, 16);
     sprintf(fileName, "%s-%s%04d", prefix, settingsName, 1);

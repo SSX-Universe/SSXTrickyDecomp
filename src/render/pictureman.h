@@ -4,22 +4,33 @@
 #include "common.h"
 #include "ui/overlayrecord.h"
 
-// The pictures of the menus and the race display (the application keeps it at 0x728, allocated as "shpMngr"). The
-// texture files hold several shapes each, looked up by four-letter names. Only the members used are declared.
-// Descriptive name: The pictures of the menus and the race display.
+// Which pictures a file has (our names).
+enum ePictureSet {
+    PICTURES_FRONT_END = 0,
+    PICTURES_OVERLAY = 1,
+    PICTURES_LOADING = 2,
+    PICTURES_TRICK_PAGE = 3,
+    PICTURES_TRICK_BOOK = 4,
+    PICTURES_PROFILE = 5,
+    PICTURES_DVD = 6,
+};
+
+// Descriptive name: the pictures of the menus and the race display. The texture files hold several shapes each, looked up by
+// names of four letters.
 class cPictureMan {
 public:
     cPictureMan() : LoadHandle(0)
     {
-        Unknown1610 = 0;
+        SparePictures = 0;
     }
     ~cPictureMan() {}
 
-    // Set the pictures of one part of the game: which part of which texture each one shows (in render/picturecoords).
-    void func_001F1520(); // none
-    void func_001F1580(); // the menus'
-    void func_001F4440(); // the race display's
-    void func_001F7F28(); // the loading screens'
+    // Descriptive names: set the pictures of one part of the game, that is which part of its texture each one shows
+    // (render/picturecoords). The race display's are the overlay ones.
+    void clearPictures();
+    void placeFrontEndPictures();
+    void placeOverlayPictures();
+    void placeLoadingPictures();
 
     // Give the shapes of a loaded file to the pictures; one function per file.
     // Descriptive name: gives the pictures of the front end their textures from a loaded file.
@@ -52,26 +63,23 @@ public:
     // Descriptive name: loads the file for setProfilePictures, at once or in the background.
     void loadProfilePictures(int file, int async);
 
-    tOverlayRecord* func_001F9E78(int index);
+    // Descriptive name: one of the pictures whose textures are replaced later.
+    tOverlayRecord* getSparePicture(int index);
     // Descriptive name: Copies one picture's record to another.
     void copyPicture(int to, int from);
     // Descriptive name: sets a picture by its index.
     void setPicture(int index, const tOverlayRecord& picture);
     // Descriptive name: makes the textures that are filled from files later.
-    void createSpareTextures(); // makes the textures that are replaced later
+    void createSpareTextures();
 
-    /* 0x0000 */ int Unknown0000; // which of the functions above gets the file being loaded
-    // Descriptive name: The handle of the texture file being loaded, 0 for none.
+    /* 0x0000 */ int LoadingSet; // which pictures the file being loaded is for
     /* 0x0004 */ int LoadHandle; // the handle of the file being loaded, 0 for none
-    // Descriptive name: The pictures, each with its texture, size and texture coordinates.
     /* 0x0008 */ tOverlayRecord Pictures[200];
-    // Descriptive name: The texture ids of the shapes in the file loaded last.
     /* 0x15E8 */ int TextureIds[10]; // texture ids of the current file
-    /* 0x1610 */ tOverlayRecord* Unknown1610;
+    /* 0x1610 */ tOverlayRecord* SparePictures; // ten of Pictures, whose textures are replaced later
 };
 
-// Finishes a load that was only started: 1 when nothing is left to load.
-// Descriptive name: finishes a load in the background.
+// Descriptive name: finishes a load in the background; 1 when nothing is left to load.
 int finishPictureLoad(void* pictures);
 
 #endif /* RENDER_PICTUREMAN_H */

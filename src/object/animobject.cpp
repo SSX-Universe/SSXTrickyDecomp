@@ -286,9 +286,9 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (func_0013B7B0() || (model->Flags & 2)) {
-        graphics->SetPixelTest(0, 2, 0.01f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
-        graphics->SetPixelTest(0, 2, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     } else {
         tLightMats lights;
         t4Vector colours[3];
@@ -301,9 +301,9 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int flag)
         setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         turnLightMats(&lights, transform);
-        graphics->SetPixelTest(0, 2, 0.01f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
         graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &lights.Matrix0, matrices, 0);
-        graphics->SetPixelTest(0, 2, 0.08f);
+        graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     }
 }
 #endif

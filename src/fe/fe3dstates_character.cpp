@@ -239,9 +239,9 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     }
     for (int i = 0; i < 12; i++) {
         if (cAppMan::TheAppMan->FE3D->func_00265AF8() && i == selected) {
-            scene->Characters[i]->func_002661E8(1);
+            scene->Characters[i]->setAnim(kCharacterAnim_Transition);
         } else {
-            scene->Characters[i]->func_002661E8(0);
+            scene->Characters[i]->setAnim(kCharacterAnim_Init);
         }
     }
     scene->Sound->enableScriptEvents(1);
@@ -449,7 +449,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int player = UserNum;
     scene->setChosenCharacter(player, widget->ID);
-    getChosenCharacter(scene, player)->func_002661E8(1);
+    getChosenCharacter(scene, player)->setAnim(kCharacterAnim_Transition);
     scene->Camera->func_0026B8A8(widget->ID);
     startClosingForward();
 }
@@ -601,7 +601,7 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
                     scene->Characters[i]->takeLooks(player);
                 }
             }
-            scene->Characters[character]->func_002661E8(2);
+            scene->Characters[character]->setAnim(kCharacterAnim_Cycle);
         }
     }
     cFE3DState::onGainFocus(other);
@@ -846,7 +846,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
             entry->setVisible(0);
         }
         tARGB colour;
-        func_0019E840(index, &colour);
+        getScoreColourAt(index, &colour);
         Unknown100->unknownSlot9(colour);
         showPageTotal(index);
     }
@@ -1359,7 +1359,7 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         char text[0x70];
         tARGB colour;
         gGenTrickName(text, &getTrickDef(gGameData.getRiderId(character), trick)->Name);
-        func_0019E840(trick / 5, &colour);
+        getScoreColourAt(trick / 5, &colour);
         Unknown100->unknownSlot9(colour);
         setText(Unknown10C, text);
         Unknown10C->format();
@@ -1797,13 +1797,13 @@ void cFE3DStateRiderProfile::createRecordsPage()
             time->Widget->setVisible(0);
         } else {
             switch (gGameData.getMedal(kGameModeCircuitRace, track)) {
-            case 0:
+            case kMedalGold:
                 time->setIcon(0x3A, 20.0f, 15.0f);
                 break;
-            case 1:
+            case kMedalSilver:
                 time->setIcon(0x39, 20.0f, 15.0f);
                 break;
-            case 2:
+            case kMedalBronze:
                 time->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:
@@ -1825,13 +1825,13 @@ void cFE3DStateRiderProfile::createRecordsPage()
             cFE3DTextIcon* score =
                 new ("f3drdrBstShowVal", 0) cFE3DTextIcon(this, scores, cAppMan::TheAppMan->MenuFont);
             switch (gGameData.getMedal(kGameModeCircuitShowoff, track)) {
-            case 0:
+            case kMedalGold:
                 score->setIcon(0x3A, 20.0f, 15.0f);
                 break;
-            case 1:
+            case kMedalSilver:
                 score->setIcon(0x39, 20.0f, 15.0f);
                 break;
-            case 2:
+            case kMedalBronze:
                 score->setIcon(0x38, 20.0f, 15.0f);
                 break;
             default:

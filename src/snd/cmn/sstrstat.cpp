@@ -6,7 +6,7 @@
 
 INCLUDE_ASM("snd/cmn/sstrstat", SNDSTRM_requeststatus);
 #ifdef SKIP_ASM
-// A request's state (0 not started, 1 queued, 2 playing, 3 finished) and its times in milliseconds.
+// A request's state and its times in milliseconds.
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
 {
     SNDSTREAMCHANNEL* stream;
@@ -18,18 +18,18 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
     status->timetoend = 0;
     status->timebuffered = 0;
     if (handle < 0 || (stream = SNDSTRMI_getstreamptr(handle & 0xFF)) == 0) {
-        return -8;
+        return SNDERR_BADPARAM;
     }
     request = SNDSTRMI_getrequestptr(handle);
     if (request != 0) {
-        if (request->Unknown08 < 0) {
-            status->state = 0;
+        if (request->firstpacket < 0) {
+            status->state = REQUESTSTATE_WAITING;
         } else {
-            if (stream->Unknown00 == request) {
-                status->state = 2;
+            if (stream->prequests == request) {
+                status->state = REQUESTSTATE_PLAYING;
                 rate = stream->cursf.samplerate;
             } else {
-                status->state = 1;
+                status->state = REQUESTSTATE_QUEUED;
                 rate = stream->newsf.samplerate;
             }
             status->currenttime = iSNDdivu64(iSNDmulu64(request->currentframe, 1000), rate);
@@ -37,7 +37,7 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
             status->timebuffered = request->outstandingframes * 1000 / rate;
         }
     } else {
-        status->state = 3;
+        status->state = REQUESTSTATE_FINISHED;
     }
     return 0;
 }
