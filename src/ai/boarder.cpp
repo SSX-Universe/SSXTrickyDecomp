@@ -214,7 +214,7 @@ void cBoarder::initAlways()
     RiderMetrix.evReset();
     RiderMetrix.reset();
     RailslideMode = kRSM_None;
-    RiderMetrix.setUnknown24C(this);
+    RiderMetrix.setRider(this);
 }
 #endif
 
@@ -1967,7 +1967,7 @@ void cBoarder::doFinishEvent()
         FinishTime = cAppMan::TheAppMan->Game->AI->Unknown08 * 100.0f;
         if ((gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) &&
             FinishTime == 0) {
-            RiderMetrix.Unknown0C = 1;
+            RiderMetrix.ScoreIsZero = 1;
         }
         if (ViewIndex >= 0) {
             cGame* game = cAppMan::TheAppMan->Game;
@@ -2091,11 +2091,11 @@ void cBoarder::flagEventPathCheckpoint(int amount)
             }
         }
         float value = amount;
-        RiderMetrix.func_00155C60(1, value);
+        RiderMetrix.evCheckpoint(1, value);
         cAppMan::TheAppMan->Game->AI->Unknown08 += value;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
-        RiderMetrix.func_00155C60(0, points);
+        RiderMetrix.evCheckpoint(0, points);
     }
     gpBXAudio->SayCheckpoint(this);
 }

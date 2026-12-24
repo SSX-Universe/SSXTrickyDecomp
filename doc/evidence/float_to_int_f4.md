@@ -39,7 +39,7 @@ Partials (20):
 | _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__12cRiderMetrix` | 1 | 79.8% |
 | _Unknown/tu_001551C0 | `getCurTrickPoints__12cRiderMetrix` | 1 | 78.5% |
 | _Unknown/tu_001551C0 | `addTimeBonus__12cRiderMetrixf` | 4 | 61.5% |
-| _Unknown/tu_001551C0 | `func_00155C60__12cRiderMetrixif` | 2 | 48.8% |
+| _Unknown/tu_001551C0 | `evCheckpoint__12cRiderMetrixif` | 2 | 48.8% |
 | _Unknown/tu_001551C0 | `evCollectMultiplier__12cRiderMetrixf` | 4 | 69.5% |
 | ai/ai | `OnUpdate__17cCountdownHandlerR3cAI` | 1 | 91.9% |
 | ai/aiworld | `requestGroupsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |

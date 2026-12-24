@@ -70,80 +70,80 @@ enum eHUDFXID {
     kHFX_TrickGoal = 17,
 };
 
-// descriptive name
+// Something the HUD shows about a rider's score for a time. Descriptive names.
 struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = kHFX_None; }
-    int getType() const { return Type; } // descriptive name; as a plain member the HUD's two tests of it are merged
-    int getValue() const { return Value; } // descriptive name
-    // Descriptive names. In line in addHUDfx, which computes the event's address as for a member's call.
+    int getType() const { return Type; }
+    int getValue() const { return Value; }
     float getProgress() const { return Time / Duration; }
-    void set(int type, int value, int arg, float duration)
+    void set(int type, int value, int basePoints, float duration)
     {
         Type = type;
         Value = value;
         Duration = duration;
         Time = 0.0f;
-        Unknown10 = arg;
+        BasePoints = basePoints;
     }
 
-    /* 0x00 */ int Type;
-    /* 0x04 */ int Value; // descriptive name: what the HUD shows, mostly points
-    /* 0x08 */ float Duration; // descriptive names: the HUD shakes by Time / Duration
-    /* 0x0C */ float Time;
-    /* 0x10 */ int Unknown10; // points; they pick the colour the HUD draws a landed score in
+    /* 0x00 */ int Type; // an eHUDFXID
+    /* 0x04 */ int Value; // what the HUD shows, mostly points
+    /* 0x08 */ float Duration; // in seconds, below zero for no end
+    /* 0x0C */ float Time; // how long it has been there
+    /* 0x10 */ int BasePoints; // the points without the multiplier; they pick the colour of a landed score
 };
 
-// The counts of a rider's run: the part at 0x74 of cRiderMetrix, cleared in one go.
+// What a rider has done in the race. The names are SSX 3's, but for those marked.
 struct tRiderStats {
-    /* 0x00 */ int SpinDegs; // the total of Angle30
-    /* 0x04 */ int FlipDegs; // the total of Angle34
+    /* 0x00 */ int SpinDegs;
+    /* 0x04 */ int FlipDegs;
     /* 0x08 */ int NumGrabs;
     /* 0x0C */ int NumRails;
     /* 0x10 */ int NumTricksLanded;
     /* 0x14 */ int NumUberTricks;
     /* 0x18 */ int NumResets;
     /* 0x1C */ int NumWipeouts;
+    // Descriptive names, up to Multipliers5: the points of the icons on the course, and how many of each icon.
     /* 0x20 */ int AwardPoints;
     /* 0x24 */ int Awards500;
     /* 0x28 */ int Awards2000;
     /* 0x2C */ int Awards5000;
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
-    /* 0x40 */ int Unknown40;
-    /* 0x44 */ int Unknown44;
+    /* 0x30 */ int TimeBonuses1; // of one second
+    /* 0x34 */ int TimeBonuses5;
+    /* 0x38 */ int TimeBonuses10;
+    /* 0x3C */ int Multipliers2; // of twice the points
+    /* 0x40 */ int Multipliers3;
+    /* 0x44 */ int Multipliers5;
     /* 0x48 */ int NumFrags;
     /* 0x4C */ int NumDeaths;
     /* 0x50 */ float AirTime; // seconds
     /* 0x54 */ float GrabTime;
-    // Descriptive name: The seconds spent on rails.
-    /* 0x58 */ float RailTime;
-    /* 0x5C */ float BiggestAirTime; // the longest of the times added to AirTime
+    /* 0x58 */ float RailTime; // descriptive name
+    /* 0x5C */ float BiggestAirTime;
     /* 0x60 */ float BiggestGrabTime;
-    // Descriptive name: The longest time on one rail, in seconds.
-    /* 0x64 */ float BiggestRailTime;
-    // Descriptive name: The sum of the speeds of all frames in km/h, divided by SumTick for the average.
-    /* 0x68 */ float SumSpeedKmh;
+    /* 0x64 */ float BiggestRailTime; // descriptive name
+    /* 0x68 */ float SumSpeedKmh; // descriptive name; divided by SumTick it is the average speed
     /* 0x6C */ float SumTick;
     /* 0x70 */ int BestTrickPoints;
-    /* 0x74 */ tTrickNameDef BestTrick; // the trick BestTrickPoints was scored by
+    /* 0x74 */ tTrickNameDef BestTrick; // the trick that scored BestTrickPoints
     /* 0x7C */ int TotalPoints;
-    /* 0x80 */ int Unknown80;
-    /* 0x84 */ int TricksAtLevel[6]; // tricks by the level of their points (getScoreColour)
+    /* 0x80 */ int NumCombos; // the tricks in a row, as long as each lands on a rail or starts from one
+    /* 0x84 */ int TricksAtLevel[6]; // by the level of their points (getScoreColour)
     /* 0x9C */ char Unknown9C[0x20];
 };
 
-// Scoring state at rider offset 0x5820. Replay frames store the first 0x24C bytes.
+// Keeps a rider's score: the trick being made, the last tricks and the totals of the race. The names of the class, its
+// functions and members are SSX 3's, but for those marked.
 class cRiderMetrix {
 public:
     cRiderMetrix();
     ~cRiderMetrix() {}
-    float evWipeout(int arg);
+    // The ev... functions are called when something happens. Those that return a number return how much of the boost meter
+    // the rider gains or loses.
+    float evWipeout(int isDeath);
+    // Empty. Called when a trick that is landed has a rail or a late spin in it.
     void func_00155CC8();
-    // Descriptive name: the bonus for a time in the air, 1000 points for each second from the fourth.
-    int getAirTimeBonus(float seconds);
-    float evLand(int rail, int arg2, int arg3);
+    int getAirTimeBonus(float seconds); // descriptive name: 1000 points for each second from the fourth
+    float evLand(int railslideMode, int isFakie, int isPipe);
     void removeHUDfx(int type);
     // Descriptive name: whether two tricks are the same for a lesson.
     bool isSameTrick(const tTrickNameDef* a, const tTrickNameDef* b);
@@ -151,94 +151,95 @@ public:
     float getCurTrickPower();
     int getCurTrickPointsWithMult();
     int getCurTrickPoints();
-    // Descriptive name: the name of the trick on show, if there is one, and whether it is a repeat.
-    char* getShownTrickName(int* flag);
+    // Descriptive name: the name of the trick on show, 0 if there is none, and whether it is a repeat.
+    char* getShownTrickName(int* isRepeat);
     // Descriptive name: grades the points of the trick being made from 0, the best, to 5.
     int getTrickGrade();
     void reset();
     void update();
     float evReset();
-    void setUnknown24C(cBoarder* rider) { Rider = rider; } // descriptive name
+    void setRider(cBoarder* rider) { Rider = rider; } // descriptive name
     float evAddPoints(int points);
-    // Descriptive name: shows the seconds a time icon gives and counts the icon.
-    void addTimeBonus(float arg);
+    void addTimeBonus(float seconds); // descriptive name
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void evCollectMultiplier(float arg);
-    void func_00155C60(int flag, float value);
+    void evCollectMultiplier(float multiplier);
+    // Shows the seconds a checkpoint gives in showoff, or in a race how far ahead the rider is.
+    void evCheckpoint(int isShowoff, float value);
     // Descriptive name: shows how many laps are left when it is at least two.
-    void showLapsLeft(int value);
-    // Descriptive name: adds a speed to the sum and count the average speed comes from.
-    void addSpeed(float value);
+    void showLapsLeft(int laps);
+    // Descriptive name: adds this tick's speed to what the average is made from.
+    void addSpeed(float speed);
     void evSpin(int angle);
     void evFlip(int angle);
-    void evGrabHold(int type);
-    // Descriptive name: picks the power a held grab earns each tick, by its animation.
-    void setGrabPower(int type);
-    void evReleaseGrab(int type, float value);
-    float evLateSpin(int type);
-    float evTakeoff(int arg1, int rail, int arg3, int arg4);
+    // These three take a grab's animation, a tAIAnimID.
+    void evGrabHold(int anim);
+    void setGrabPower(int anim); // descriptive name: sets CurGrabPowerPerTick
+    void evReleaseGrab(int anim, float seconds);
+    float evLateSpin(int isFakie);
+    float evTakeoff(int isFakie, int railslideMode, int isPipe, int isLateSpin);
+    // Starts the count in Unknown40. Nothing calls it.
     void func_00156898();
     // Descriptive name: how many tricks in a row these points stand for.
     int getComboCount(int points);
-    // Descriptive name: the HUD's loops keep the address of the scoring state, as an inline accessor makes them do.
-    const tRiderScoreEvent& getEvent(int index) const { return Events[index]; }
+    const tRiderScoreEvent& getEvent(int index) const { return Events[index]; } // descriptive name
     // Descriptive name: the points for this many tricks in a row.
     int getComboPoints(int count);
     void resetCurTrick();
     // Descriptive name: the angle rounded to the nearest half turn.
     int roundToHalfTurn(int angle);
-    void addTrick(const tTrickNameDef* trick, int arg);
+    // Shows a trick's name and lets the announcer say it.
+    void addTrick(const tTrickNameDef* trick, int isRepeat);
+    // Puts a trick in the place of the oldest of the recent ones; returns how many of them were the same.
     int addToHistory(const tTrickNameDef* trick);
-    int buildTrickName(tTrickNameDef* trick, int arg2, int type, int arg4);
-    int func_00157C50();
-    // Descriptive name: the name of the last trick.
-    const char* getTrickName();
-    // Descriptive name: checks the trick against the lesson's, or against the rider's list of tricks to do.
+    // Works out which trick was made; returns 0 if it was none.
+    int buildTrickName(tTrickNameDef* trick, int railslideMode, int isFakie, int isPipe);
+    // Descriptive name: whether the announcer talks about this rider.
+    int isCommentedOn();
+    const char* getTrickName(); // descriptive name: that of the last trick
+    // Descriptive name: checks the trick against the lesson's, or against the tricks of the rider's trick book.
     void checkTrickGoals(const tTrickNameDef* trick);
-    void addGrab(int type);
-    void addHUDfx(int type, int value, int arg, float duration);
+    void addGrab(int grab);
+    void addHUDfx(int type, int value, int basePoints, float duration);
+
+    // Descriptive names; the replay keeps everything before Rider.
+    enum { kStateSize = 0x24C, kMaxGrabs = 3, kNumRecentTricks = 5, kNumHUDfx = 12 };
 
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int Unknown08;
-    /* 0x00C */ bool Unknown0C;
+    /* 0x00C */ bool ScoreIsZero; // descriptive name: set for a rider who runs out of time in showoff
+    // How the trick being made has begun. The rail slide modes are eRailslideMode.
     /* 0x010 */ int InitTrickIsFakie;
-    /* 0x014 */ int Unknown14;
-    /* 0x018 */ int Unknown18;
-    /* 0x01C */ int Unknown1C;
+    /* 0x014 */ int InitTrickIsPipe;
+    /* 0x018 */ int InitTrickIsLateSpin;
+    /* 0x01C */ int Unknown1C; // whether it is a late spin after a trick that had points
     /* 0x020 */ int InitTrickRailslideMode;
-    /* 0x024 */ float Score;
-    /* 0x028 */ float Multiplier;
+    /* 0x024 */ float CurTrickPower; // times 6786.545 it is the trick's points
+    /* 0x028 */ float CurTrickPointMult;
     /* 0x02C */ float CurGrabPowerPerTick;
-    /* 0x030 */ int Angle30;
-    /* 0x034 */ int Angle34;
-    // Descriptive name: The frames the current grab has been held, -1 for none.
+    /* 0x030 */ int CurTrickSpinAng; // in degrees
+    /* 0x034 */ int CurTrickFlipAng;
+    // Descriptive names, up to CurTrickBestFlip. The counts of ticks are -1 while there is nothing to count.
     /* 0x038 */ int CurGrabHoldTicks;
-    // Descriptive name: The frames spent on the current rail, -1 off a rail.
     /* 0x03C */ int CurTrickRailTicks;
-    /* 0x040 */ int Unknown40;
-    // Descriptive name: The frames spent in the air in the current trick, -1 on the ground.
+    /* 0x040 */ int Unknown40; // counts ticks too, once it isn't 0
     /* 0x044 */ int CurTrickAirTicks;
-    /* 0x048 */ int Best48;
-    /* 0x04C */ int Best4C;
+    /* 0x048 */ int CurTrickBestSpin; // the biggest angles that have scored
+    /* 0x04C */ int CurTrickBestFlip;
     /* 0x050 */ float CurTrickTotalGrabHoldSec;
     /* 0x054 */ float CurTrickMaxGrabHoldSec;
     /* 0x058 */ int CurTrickNumGrabs;
     /* 0x05C */ int CurTrickNumUbers;
-    /* 0x060 */ int CurTrickGrabList[3];
-    // Descriptive name: The last trick named.
-    /* 0x06C */ tTrickNameDef LastTrick; // the last trick named
+    /* 0x060 */ int CurTrickGrabList[kMaxGrabs]; // eTrickNameGrab
+    // Descriptive names, but for Totals.
+    /* 0x06C */ tTrickNameDef LastTrick;
     /* 0x074 */ tRiderStats Totals;
-    // Descriptive name: The last five tricks.
-    /* 0x130 */ tTrickNameDef RecentTricks[5]; // the last tricks
-    // Descriptive name: Which of the recent tricks is replaced next.
-    /* 0x158 */ int NextRecentTrick; // the next of them to replace
-    /* 0x15C */ tRiderScoreEvent Events[12];
-    // Descriptive name: The rider whose score it keeps.
-    /* 0x24C */ cBoarder* Rider; // the rider
-    // Descriptive name: The name of the last trick.
-    /* 0x250 */ char LastTrickName[0x70]; // the name of the last trick
+    /* 0x130 */ tTrickNameDef RecentTricks[kNumRecentTricks];
+    /* 0x158 */ int NextRecentTrick; // which of them is replaced next
+    /* 0x15C */ tRiderScoreEvent Events[kNumHUDfx];
+    /* 0x24C */ cBoarder* Rider;
+    /* 0x250 */ char LastTrickName[0x70];
 };
 
 #endif /* AI_RIDERSCORE_H */
