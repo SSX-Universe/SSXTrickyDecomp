@@ -5,24 +5,33 @@
 #include "ai/boarderhandler.h"
 #include "replay/recordheader.h"
 
-// Saved immediately after the boarder handler, starting at 0x860.
+// Descriptive names, after the functions of cComputer::mCruiseLogic.
+enum tCruiseLogicID {
+    kCruise_JumpSetup = 0,
+    kCruise_FollowPath = 1,
+    kCruise_AvoidTarget = 2,
+    kCruise_AttackTarget = 3,
+    kNumCruiseLogics = 4
+};
+
+// What the replay saves of a computer rider. Most names are SSX 3's.
 class cComputerState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float mDesiredSpeed;
     /* 0x0C */ float mAccuracy;
     // Descriptive name: The accuracy the difficulty gives, copied to mAccuracy at the start.
     /* 0x10 */ float BaseAccuracy;
-    /* 0x14 */ float Unknown874;
+    /* 0x14 */ float LeadAccuracy; // descriptive name: the same, while the rider in CheckID is behind
     /* 0x18 */ int mGrabID;
     /* 0x1C */ int mIsSpinTrick;
-    /* 0x20 */ int Unknown880;
+    /* 0x20 */ int mIsGonnaMessUp; // SSX 3's name: holds the grab too long to land it
     /* 0x24 */ int mIsNaturalAir;
     /* 0x28 */ float mSpinAxis;
     /* 0x2C */ float mFlipAxis;
     /* 0x30 */ int mTargetID;
     /* 0x34 */ int mWanderTime;
     /* 0x38 */ int mBadHeadingTime;
-    /* 0x3C */ short HandlerIndex;
+    /* 0x3C */ short mCruiseLogicID; // SSX 3's name, a tCruiseLogicID
     /* 0x3E */ char Unknown89E[2];
 };
 
@@ -51,21 +60,22 @@ public:
     void avoidTargetCruise(tControlCmd* cmd);
     float calcTilt(const t4vect& target);
     int checkForRail();
-    bool checkForTargets(int* value); // whether a rider is near enough to attack (value 1) or to avoid (0)
-    bool checkForJumpEvent(float* angle, int* passed, int* left, int* right);
-    bool checkForSpeedZone(float* angle, int* passed);
-    bool checkForPunching(int* value);
+    bool checkForTargets(int* attack); // whether a rider is near enough to go for (attack is 1) or to avoid (0)
+    // The jump or speed zone ahead: the speed to have there, whether the rider has reached it, and the trick for the jump.
+    bool checkForJumpEvent(float* speed, int* reached, int* spin, int* flip);
+    bool checkForSpeedZone(float* speed, int* reached);
+    bool checkForPunching(int* isLeft); // whether there is somebody to hit, and on which side
     bool checkForAttack(int index);
-    void setupPrewindState(int left, int right);
+    void setupPrewindState(int spin, int flip);
     int isFarBehind();
     int isFarAhead();
     bool checkForReset();
     float setupWarp();
     void setupCrouch(tControlCmd* cmd);
     void setupRecklessCrouch(tControlCmd* cmd);
-    // Descriptive name: every second, picks the lower or higher skill factor by whether the rival is ahead.
+    // Descriptive name: every second, picks one of the two accuracies by whether the rider in CheckID is ahead.
     void updateSkill();
-    // Descriptive name: sets the rider's two skill factors for the mode, the round and the difficulty.
+    // Descriptive name: sets the rider's two accuracies for the mode, the heat and the difficulty.
     void initSkill();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
@@ -73,14 +83,14 @@ public:
 
     static CruiseLogic mCruiseLogic[];
 
-    /* 0x8A0 */ CruiseLogic CurrentHandler;
+    /* 0x8A0 */ CruiseLogic cruiseLogic;
 };
 
 // Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.
 inline void cComputer::setCruiseLogic(int index)
 {
-    CurrentHandler = mCruiseLogic[index];
-    HandlerIndex = index;
+    cruiseLogic = mCruiseLogic[index];
+    mCruiseLogicID = index;
 }
 
 #endif /* AI_COMPUTER_H */

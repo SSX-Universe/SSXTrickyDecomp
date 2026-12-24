@@ -86,8 +86,8 @@ inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
 // Handler offset 0x480 (motion state 1). Size 0x30.
 class cAirMotion : virtual public cBoarder, private cAirMotionState {
 public:
-    // Descriptive name: starts the landing: the animation goes by how far the rider is turned and leans, and by how
-    // fast he falls.
+    // Descriptive name: starts the landing: the animation goes by how far the rider is turned and leans, and by
+    // how fast they fall.
     void playLandAnim(float turn, float lean, float fall);
     void gainFocus(int previous);
     void loseFocus(int next);
@@ -140,7 +140,7 @@ public:
     void resolve();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    // Descriptive name: gives the body the rider's mass and inertia, and returns the centre of it.
+    // Descriptive name: gives the body the rider's mass and inertia, and returns its centre.
     t4Vector setupMass();
     // Descriptive name: gives the body the rider's place and motion.
     void setupBody();
@@ -150,7 +150,7 @@ public:
     void hitNode(cControllerNode* node);
     // Descriptive name: bounces the body and a roller off each other, and sets the roller off.
     void hitRoller(cRollerNode* roller);
-    // Descriptive name: starts the animation for getting up, by how the rider lies to the point he is to face.
+    // Descriptive name: starts the animation for getting up, by how the rider lies to the point they are to face.
     void playGetUpAnim();
     // Descriptive name: starts the animation for the way the rider falls.
     void playFallAnim();
@@ -210,7 +210,7 @@ public:
     void readFromReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: once a second, turns the head to a rider close behind.
     void lookBehind();
-    // Descriptive name: now and then, taunts the rider he is angry at when that one is close behind or beside him.
+    // Descriptive name: now and then, taunts the rider they are angry at when that one is close behind or beside them.
     void tauntRider();
     // Descriptive name: now and then, moves the arms while the rider leans far into a turn.
     void playLeanAnim();
@@ -351,7 +351,7 @@ public:
     void updateTurn();
     // Descriptive name: turns the rider a quarter on the rail to one side, with its animation.
     void turnOnRail(int side);
-    // Descriptive name: turns the rider's front to his back: flips him, his heading and his stick values.
+    // Descriptive name: turns the rider's front to the back: flips the rider, the heading and the stick values.
     void changeFakie();
 };
 
@@ -449,7 +449,7 @@ public:
     void gainControlState(eControlState previous);
     void resolveMotion();
     void updateControl(const tControlCmd& cmd);
-    // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.
+    // Descriptive name: draws what goes with the rider: the trails, the displays above the rider and the shadow.
     void renderEffects();
     // Descriptive name: hands a trail to the rider's sprays.
     void addTrail(const t4Vector& position, const t4Vector& a, const t4Vector& b);

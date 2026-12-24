@@ -265,7 +265,7 @@ tVenueRecord gVenueRecords[13] = {
     { 11, "Alaska", "ALASKA", 13500, "alaska", "alaska", 5 },
     { 12, "Fe", "Fe", 0, "ssxfe", "ssxfe", 0 },
 };
-int kTrickInputs[12][3][15][4] = {
+int kTrickInputs[12][3][kNumTrickRows][kNumTrickCols] = {
     {
         {
             { 22, 652, 678, 707 }, { 12, 643, 669, 702 }, { 11, 642, 668, 697 }, { 6, 638, 664, 696 },
@@ -513,10 +513,10 @@ int kTrickInputs[12][3][15][4] = {
 bool gRiderFilesPending = true;
 // Descriptive name: Which of a rider's attributes each of the four stats is made of.
 tStatSources kStatAttributes[4] = {
-    { 2, { 3, 5, 16 } },
-    { 2, { 0, 11, 16 } },
-    { 2, { 4, 8, 16 } },
-    { 3, { 6, 12, 15 } },
+    { 2, { kAbility_Braking, kAbility_Edging, kNumAbilities } }, // Edging
+    { 2, { kAbility_Acceleration, kAbility_Speed, kNumAbilities } }, // Speed
+    { 2, { kAbility_Collision, kAbility_Landing, kNumAbilities } }, // Stability
+    { 3, { kAbility_GrabSpeed, kAbility_Spin, kAbility_Trick } }, // Tricks
 };
 int gCheatUnlockAll = 0;
 bool gRidersWalk = false;

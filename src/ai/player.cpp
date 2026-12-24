@@ -24,8 +24,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "math/eamath.h"
-
-// The inputs of the tricks: three tables for each value of a roster entry's TrickSet, with rows of four values.
 #endif
 
 INCLUDE_ASM("ai/player", __10cPadRumbleP10cPadDevice);
@@ -33,7 +31,7 @@ INCLUDE_ASM("ai/player", __10cPadRumbleP10cPadDevice);
 cPadRumble::cPadRumble(cPadDevice* pad)
 {
     Pad = pad;
-    Unknown4 = 0.0f;
+    Level = 0.0f;
 }
 #endif
 
@@ -46,8 +44,8 @@ void cPadRumble::addHit(const t4Vector& velocity, const t4Vector& normal)
     if (level > 0.3f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, level * 1.6666666f, 0.1f) * 60.0f));
     }
-    if (Unknown4 < level) {
-        Unknown4 = level;
+    if (Level < level) {
+        Level = level;
     }
 }
 #endif
@@ -59,7 +57,7 @@ void cPadRumble::addAmount(float amount)
     if (amount > 0.5f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
     }
-    Unknown4 = bracket(Unknown4, amount + 0.8f, 2.0f);
+    Level = bracket(Level, amount + 0.8f, 2.0f);
 }
 #endif
 
@@ -67,10 +65,10 @@ INCLUDE_ASM("ai/player", update__10cPadRumble);
 #ifdef SKIP_ASM
 void cPadRumble::update()
 {
-    if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
-        Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);
-        Unknown4 = Unknown4 * 0.98333335f - 0.025f;
-        if (Unknown4 <= 0.0f) {
+    if (Level > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
+        Pad->setLargeMotor(2, Level > 1.0f ? 1.0f : Level);
+        Level = Level * 0.98333335f - 0.025f;
+        if (Level <= 0.0f) {
             Pad->setLargeMotor(-1, 0.0f);
         }
     } else {
@@ -175,7 +173,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
             cmd->CruiseCmd.ShoveSide = axisDirection(Input->getAxis(kISAxis_ShoveSide));
         }
         cmd->CruiseCmd.ShoveFwd = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
-        cPlayerState::Unknown08 = kIS_NoGrab;
+        cPlayerState::RandomGrab = kIS_NoGrab;
         break;
     }
     case CS_Railslide: {
@@ -271,7 +269,7 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
             cmd->NaturalAirCmd.ShoveSide = axisDirection(Input->getAxis(kISAxis_ShoveSide));
         }
         cmd->NaturalAirCmd.ShoveFwd = axisDirection(Input->getAxis(kISAxis_ShoveFwd));
-        cPlayerState::Unknown08 = kIS_NoGrab;
+        cPlayerState::RandomGrab = kIS_NoGrab;
         if (Input->isExact(kIS_RandomGrab)) {
             cmd->NaturalAirCmd.GrabPressed = true;
         } else {
@@ -337,14 +335,14 @@ void cPlayer::getControlCmd(tControlCmd* cmd)
     }
     if (ControlState == CS_Spin) {
         if (cmd->SpinCmd.RandomGrab) {
-            if (cPlayerState::Unknown08 == kIS_NoGrab) {
-                cPlayerState::Unknown08 = chooseBasicGrab();
+            if (cPlayerState::RandomGrab == kIS_NoGrab) {
+                cPlayerState::RandomGrab = chooseBasicGrab();
             }
-            cmd->SpinCmd.GrabID = cPlayerState::Unknown08;
+            cmd->SpinCmd.GrabID = cPlayerState::RandomGrab;
         } else {
-            cPlayerState::Unknown08 = kIS_NoGrab;
+            cPlayerState::RandomGrab = kIS_NoGrab;
         }
-        cmd->SpinCmd.RandomGrab = 0;
+        cmd->SpinCmd.RandomGrab = false;
     }
 }
 #endif
@@ -377,9 +375,9 @@ void cPlayer::setInput(cInput* input)
 
     Input = input;
     if (parser.loadFile(Entry->PadConfig)) {
-        int (*row)[4] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
+        int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
-            Input->setButtons(row[i][0], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
+            Input->setButtons(row[i][kTrickCol_Input], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
         }
         setMappedButtons(Input, parser, kIS_Antic);
         setMappedButtons(Input, parser, kIS_AnticAbort);
@@ -413,7 +411,7 @@ void cPlayer::setInput(cInput* input)
         setMappedAxis(Input, parser, kISAxis_GateRock);
         row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Kind];
         for (int j = 0; buttons[j] != 0; j++) {
-            Input->setShownButtons(row[j][0], parser.getBoolGrabButtons(j));
+            Input->setShownButtons(row[j][kTrickCol_Input], parser.getBoolGrabButtons(j));
         }
         setMappedShownButtons(Input, parser, kIS_Antic);
         setMappedShownButtons(Input, parser, kIS_AnticAbort);
@@ -441,7 +439,7 @@ static inline float clamp(float value, float low, float high)
 {
     return value < low ? low : (value > high ? high : value);
 }
-// Changes the rider's speed by how close the rider of the slot in use is, and in which direction.
+// Changes the rider's speed by how far ahead or behind the rider in CheckID is.
 void cPlayer::updateSpeedScale()
 {
     float scale = 1.0f;
@@ -463,8 +461,7 @@ bool cPlayer::isEventAhead(int type, float distance)
 {
     tPathEventNode** events;
     int typeMask = 0;
-    int count = AIPath->getEventsInRange(PrevPathParam, PathParam + distance, &events,
-                                                       &typeMask, 0);
+    int count = AIPath->getEventsInRange(PrevPathParam, PathParam + distance, &events, &typeMask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == type) {
             return true;
@@ -476,13 +473,13 @@ bool cPlayer::isEventAhead(int type, float distance)
 
 INCLUDE_ASM("ai/player", rumbleOnHit__7cPlayerRC8t4VectorT1T1);
 #ifdef SKIP_ASM
-void cPlayer::rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b)
+void cPlayer::rumbleOnHit(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal)
 {
-    cBoarder::rumbleOnHit(position, a, b);
+    cBoarder::rumbleOnHit(position, velocity, normal);
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         return;
     }
-    Vibration->addHit(a, b);
+    Vibration->addHit(velocity, normal);
 }
 #endif
 

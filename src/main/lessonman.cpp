@@ -136,9 +136,9 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     };
     cPadConfigParser parser;
     if (parser.loadFile(0)) {
-        int (*row)[4] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
+        int (*row)[kNumTrickCols] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
-            input->setButtons(row[i][0], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
+            input->setButtons(row[i][kTrickCol_Input], parser.getBoolGrabButtons(i), parser.getBoolGrabOthers(i));
         }
         setMappedButtons(input, parser, kIS_Antic);
         setMappedButtons(input, parser, kIS_AnticAbort);
