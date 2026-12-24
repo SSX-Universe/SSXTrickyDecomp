@@ -198,12 +198,16 @@ void cBdrLoad::loadBoarder(cBoarder* rider, int arg, tBoarderLoadFlags flags)
         slot->CharacterData[2] = static_cast<char*>(FILE_loadpack(kpBoardModelFilename, 0x10));
     }
     if (flags.has12()) {
-        slot->BoardData[0] = static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Unknown0, 0x10));
-        slot->BoardData[1] = static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Unknown4, 0x10));
+        slot->BoardData[0] =
+            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Unknown0, 0x10));
+        slot->BoardData[1] =
+            static_cast<char*>(FILE_loadpack(kHeadTextureFilenames[entry->HeadTexture].Unknown4, 0x10));
     }
     if (flags.has11()) {
-        slot->BoardData[2] = static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Unknown0, 0x10));
-        slot->BoardData[3] = static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Unknown4, 0x10));
+        slot->BoardData[2] =
+            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Unknown0, 0x10));
+        slot->BoardData[3] =
+            static_cast<char*>(FILE_loadpack(kSuitTextureFilenames[entry->SuitTexture].Unknown4, 0x10));
     }
     if (flags.has10()) {
         slot->BoardData[4] = static_cast<char*>(FILE_loadpack(kBoardTextureFilenames[entry->BoardTexture], 0x10));
@@ -462,7 +466,8 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags)
                     BoardArchive->requestFile(kSuitTextureFilenames[entry->SuitTexture].Unknown4, 0x10, 0, 0);
             }
             if (flags.has10()) {
-                slot->BoardFiles[4] = BoardArchive->requestFile(kBoardTextureFilenames[entry->BoardTexture], 0x10, 0, 0);
+                slot->BoardFiles[4] =
+                    BoardArchive->requestFile(kBoardTextureFilenames[entry->BoardTexture], 0x10, 0, 0);
             }
             return i;
         }
