@@ -1013,6 +1013,7 @@ unknownSlot1__11C8bitBufferUi = 0x002B9E40; //type:func
 unknownSlot2__11C8bitBuffer = 0x002B9E70; //type:func
 _$_11C8bitBuffer = 0x002B9E78; //type:func
 unknownSlot3__11C8bitBufferRC7CString = 0x002B9EE0; //type:func
+func_002B9F90__11C8bitBuffer = 0x002B9F90; //type:func
 UnpackStreamingShape = 0x002C2318; //type:func
 SHAPE_locatez = 0x002C2528; //type:func
 SHAPE_locate = 0x002C25F0; //type:func
