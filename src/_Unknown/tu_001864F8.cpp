@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "video/videomodule.h"
@@ -124,19 +125,5 @@ INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B00);
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B28);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186B68__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_00186B68(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
+
+INCLUDE_ASM("_Unknown/tu_001864F8", func_00186BA8__Fv);

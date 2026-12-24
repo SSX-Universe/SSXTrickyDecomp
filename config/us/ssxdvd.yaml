@@ -200,7 +200,6 @@ segments:
       - [0x86b18, cpp, util/courseresolve]  # descriptive
       - [0x871f0, cpp, _Unknown/tu_00186268]
       - [0x874a0, cpp, _Unknown/tu_001864F8]
-      - [0x87ba8, cpp, _Unknown/unk_00186BA8]
       - [0x87bb0, cpp, _Unknown/tu_00186BB0]
       - [0x89990, cpp, bx/core/logprint]
       - [0x899b8, cpp, util/menu]
