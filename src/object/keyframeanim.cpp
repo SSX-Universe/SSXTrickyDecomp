@@ -2,9 +2,9 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
 #include "math/eamath.h"
+#include "object/keyframeanim.h" // before the course data's classes, as retail's .rodata shows
 #include "object/objunknown346488.h"
 #include "bx/bxobjnode.h"
-#include "object/keyframeanim.h"
 #include "realmem.h"
 #include "string.h"
 
