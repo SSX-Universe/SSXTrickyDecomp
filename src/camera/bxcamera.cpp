@@ -1038,10 +1038,10 @@ void cBxCamera::updateScript()
                 break;
             }
             case kCue_PauseGame:
-                cAppMan::TheAppMan->Game->Unknown4C = true;
+                cAppMan::TheAppMan->Game->OnlyUpdateCameras = true;
                 break;
             case kCue_ResumeGame:
-                cAppMan::TheAppMan->Game->Unknown4C = false;
+                cAppMan::TheAppMan->Game->OnlyUpdateCameras = false;
                 break;
             case 0x10:
             case 0x13:

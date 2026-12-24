@@ -5,7 +5,7 @@
 // EA Canada's Huffman codec (the encoder half). The same code is in the C&C Generals source release
 // (Compression/EAC/huffencode.cpp); this version takes (source, size, dest, opts) and allocates with
 // the library allocator (memfill.h).
-// Repeated stores and unread sums are EA's own, as in SSX 3's copy of the file; those retail doesn't show are left out.
+// Repeated stores and unread sums are EA's own.
 
 struct HUFFMemStruct
 {
@@ -586,7 +586,6 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
                     while (i3) {
                         if (count2[EC->clue+i3]) {
                             rep1 = remaining/i3;
-                            // Nothing reads this second sum, but the function only matches with it.
                             irep = irep+rep1*EC->bitsarray[EC->clue+i3];
                             remaining = remaining-rep1*i3;
                             EC->count[EC->clue+i3] += rep1;
@@ -760,7 +759,7 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
 
     /* write header */
 
-    curpc = 0; // see the end of the loop
+    curpc = 0;
 
     HUFF_writebits(EC, dest, (unsigned int) EC->clue, 8); /* clue */
 
@@ -858,8 +857,6 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
                     while (i3) {
                         if (EC->count[EC->clue+i3]) {
                             rep1 = remaining/i3;
-                            // Nothing reads this second sum. It is EA's own code, not an addition for the match: the C&C Generals release
-                            // of this encoder has it too (99.3% without).
                             irep = irep+rep1*EC->bitsarray[EC->clue+i3];
                             remaining = remaining-rep1*i3;
                             while (rep1--) {
@@ -890,7 +887,7 @@ void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
             HUFF_writecode(EC, dest, i);
         }
 
-        // Nothing reads curpc, but retail keeps it: without it the function drops from 99.96 to 98.1%.
+        // Nothing reads curpc.
         if ((bptr1 - EC->buffer) >= (int)(EC->plen+curpc)) {
             curpc = bptr1 - EC->buffer - EC->plen;
         }

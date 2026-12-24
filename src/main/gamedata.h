@@ -46,9 +46,9 @@ public:
     /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId AnimRider;
     // Descriptive name: Whether the rider stands goofy.
-    /* 0x40 */ bool IsGoofy; // the rider's Unknown1B4 at the start
+    /* 0x40 */ bool IsGoofy; // rides with the right foot in front, so starts with IsRidingFakie set
     // Descriptive name: The kind of the rider's board.
-    /* 0x44 */ tBoardKind BoardKind; // the rider's Unknown420
+    /* 0x44 */ tBoardKind BoardKind;
     /* 0x48 */ tEntryValue BoardTexture; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue SuitTexture;
     /* 0x50 */ tEntryValue BodyModel; // the character's
@@ -269,6 +269,9 @@ struct tGameSettings {
     // SSX 3 name (iLanguage): The language the player chose.
     /* 0x68 */ int Language; // the language
 };
+
+// Descriptive name: the size of a replay's file.
+enum { kReplayFileSize = 0x80000 };
 
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
 // roster); the offsets are those the retail code uses from the base gGameData + 8. The options screen

@@ -483,6 +483,6 @@ What the comments in `src/ui` leave to this file. "First" and "last" are in the 
 - **`ui/replayoverlay`**: `numPlayers` and `findPadPlayer` written in place give 94.5% and 93.1% in the two `onShow`; the rider's
   variable in `setState` is needed too (98.1% without it).
 - **`cTextBlock`**: `setLineFlags`, `setAlign`, `setCentred` and `setShadow` are in line in retail, which stores through the address
-  of the object. `setCentred` stores `RightAligned` first (`unknownSlot7__18cStartScreenSingle` is 94.4% through `setLineFlags`).
+  of the object. `setCentred` stores `RightAligned` first (`renderMessage__18cStartScreenSingle` is 94.4% through `setLineFlags`).
 - **`setColumnText`** with a number: retail has the strings once for every file that includes `ui/resultsoverlay.h`. In the build
   made of retail's asm they are in the data already, so the bodies are only there with `SKIP_ASM`.

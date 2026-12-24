@@ -31,11 +31,11 @@ class cGameModule {
 public:
     virtual ~cGameModule() {}
     virtual void Init() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
+    virtual int loseFocus() = 0; // asked to end; whether it has
+    virtual int isRunning() = 0; // descriptive name
     virtual void gainFocus() {}
-    virtual void unknownSlot5() = 0;
-    virtual int unknownSlot6() = 0; // renders; whether it did
+    virtual void update() = 0;
+    virtual int render() = 0; // renders; whether it did
 };
 
 // The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
@@ -43,18 +43,19 @@ public:
 class cLoadModule {
 public:
     virtual ~cLoadModule() {}
-    virtual void unknownSlot1() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
-    // Descriptive name: what the loading screen does as it is first shown: clears the screen and starts its flakes.
-    virtual void onShow() {}
-    virtual void unknownSlot5() = 0;
-    virtual void unknownSlot6() = 0;
+    // Named after the slots of SSX 3's cAppModule; continueLoad and onShow are descriptive.
+    virtual void load() = 0;         // starts to load what the screen itself needs
+    virtual int continueLoad() = 0;  // the next step of that; whether it is done
+    virtual int loseFocus() = 0;     // starts to hide the screen; whether that is done
+    virtual void onShow() {}         // called as the screen is first shown
+    virtual void update() = 0;
+    virtual void render() = 0;
 
     // vtable pointer at 0x0
 };
 
-// Descriptive names: the module CreateModule makes next. AfterGame goes back to the front end, plays a video or starts a race.
+// Descriptive names: the module CreateModule makes next. AfterGame goes back to the front end, plays a video or starts
+// a race.
 enum tNextModule { kModule_StartScreen = 0, kModule_FrontEnd = 1, kModule_AfterGame = 2, kModule_Game = 3 };
 
 // Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what
@@ -128,24 +129,30 @@ public:
     void func_0017BDF0(); // empty; Init calls it with this still in a0
     void InitOnce();
     void AlsoInitLocale_(int language);
-    void func_0017B848(int index);
+    // Descriptive name: opens the archive of a course, if the disc has it.
+    void openCourseArchive(int index);
     // Descriptive name: loads the particle textures and gives three of them to the texture manager.
     void loadEffects();
     // Descriptive name: deletes the particle textures.
     void freeEffects();
     // Descriptive name: frees the text table.
     void freeTextTable();
-    float func_0017B970();
+    // Descriptive name: the brightness of the screen, from 0 to 1.
+    float getBrightness();
     // Descriptive name: sets the brightness and marks the options as changed.
     void setBrightness(float value);
     void InitLocale();
 
-    // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse order.
+    // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse
+    // order.
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&ModelNames, index); }
-    int func_0017C3A0() { return ModelNames.NumEntries; }
-    int func_0017C380(int value) { return ModelNames.findId(value); }
-    int func_0017C360(int index) { return ModelNames.getId(index); }
+    // Descriptive name: how many models the list has.
+    int getNumModels() { return ModelNames.NumEntries; }
+    // Descriptive name: the index of the model with an id.
+    int findModel(int value) { return ModelNames.findId(value); }
+    // Descriptive name: the id of a model by its index.
+    int getModelId(int index) { return ModelNames.getId(index); }
     // Descriptive name: sets the front end.
     void setFE3D(cFE3D* value) { FE3D = value; }
     // Descriptive name: sets the race game.
@@ -158,23 +165,24 @@ public:
     cGraphicsMan* getGraphicsMan() { return GraphicsMan; }
     // Descriptive name: the pictures that drawing code takes by index.
     void* getPictures() { return Pictures; }
-    cTransitionMan* func_0017C328() { return Unknown72C; }
+    cTransitionMan* getTransitionMan() { return TransitionMan; }
     // Descriptive name: whether the race game is running.
     bool hasGame() { return Game != 0; }
     // Descriptive name: whether the front end is running.
     bool hasFE3D() { return FE3D != 0; }
     // Descriptive name: the text table.
     void* getTextTable() { return TextTable; }
-    int func_0017C2F8() { return Language; }
-    cFont* func_0017C2F0() { return TitleFont; }
-    cFont* func_0017C2E8() { return MenuFont; }
-    void func_0017C2E0() { Unknown698.close(); }
+    int getLanguage() { return Language; }
+    cFont* getTitleFont() { return TitleFont; }
+    cFont* getMenuFont() { return MenuFont; }
+    // Descriptive name: closes the course's archive.
+    void closeCourseArchive() { CourseArchive.close(); }
     bool func_0017C2D8() { return Unknown7C0; }
     void func_0017C2C8() { Unknown7C0 = !Unknown7C0; }
     bool func_0017C2C0() { return Unknown7C4; }
     void func_0017C2B0() { Unknown7C4 = !Unknown7C4; }
     int func_0017C2A8() { return Unknown738; }
-    char* func_0017C2A0() { return BuildDate; }
+    char* getBuildDate() { return BuildDate; }
 
     /* 0x030 */ cEffectsLoader* EffectsLoader;
     // Descriptive name: The handle of the open archive of the animations, data/char/anm.big.
@@ -190,8 +198,7 @@ public:
     /* 0x04C */ int mSpeechBigFile; // data/audio/speech.big
     // Descriptive name: The table of the game's texts in the chosen language, read from the locale file.
     /* 0x050 */ void* TextTable; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
-    // 0x054: its size, below
-    /* 0x054 */ int Unknown54;
+    /* 0x054 */ int TextTableSize; // the size of the buffer, which only grows
     // Descriptive name: The language the game runs in.
     /* 0x058 */ tLanguage Language; // the language
     // Descriptive name: The font of the titles, data/fonts/title.sfn.
@@ -199,12 +206,12 @@ public:
     // Descriptive name: The font of the menus.
     /* 0x060 */ cFont* MenuFont; // the menu font
     /* 0x064 */ cModelNameList ModelNames; // descriptive name
-    /* 0x698 */ cUnknown23BB70 Unknown698;
+    /* 0x698 */ cUnknown23BB70 CourseArchive; // open while the course loads
     // Descriptive name: The graphics manager.
     /* 0x724 */ cGraphicsMan* GraphicsMan;
     // Descriptive name: The pictures of the menus and the race display.
     /* 0x728 */ cPictureMan* Pictures;
-    /* 0x72C */ cTransitionMan* Unknown72C;
+    /* 0x72C */ cTransitionMan* TransitionMan;
     /* 0x730 */ cGame* Game; // the running game
     // Descriptive name: The front end's module while it runs, 0 otherwise.
     /* 0x734 */ cFE3D* FE3D; // the front end's 3D module
@@ -220,7 +227,8 @@ public:
 
 // The application object: the one running (cAppMan's constructor stores its this).
 
-// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in cAppMan::TheAppMan the same way.
+// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in cAppMan::TheAppMan the
+// same way.
 inline cAppMan* cAppMan::getAppMan() { return cAppMan::TheAppMan; }
 
 // Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a

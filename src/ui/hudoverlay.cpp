@@ -699,9 +699,9 @@ INCLUDE_ASM("ui/hudoverlay", chooseShownParts__11cHUDOverlay);
 #ifdef SKIP_ASM
 void cHUDOverlay::chooseShownParts()
 {
-    if (func_0017F158(cAppMan::TheAppMan->Game) == 0) {
+    if (getHUDDetail(cAppMan::TheAppMan->Game) == 0) {
         ShownParts = HighParts;
-    } else if (func_0017F158(cAppMan::TheAppMan->Game) == 1) {
+    } else if (getHUDDetail(cAppMan::TheAppMan->Game) == 1) {
         ShownParts = MediumParts;
     } else {
         ShownParts = LowParts;

@@ -1,6 +1,5 @@
 // EA PathFinder without its debug functions: the parts that later versions of the library keep in pathinit, pathnode,
-// pathserv, pathcontrol, pathevent and pathvol are mixed here, so this is one file until a boundary shows. It is C: two
-// functions match only so (PATH_event, PATHI_servicetask).
+// pathserv, pathcontrol, pathevent and pathvol are mixed here, so this is one file until a boundary shows. It is C.
 #include "common.h"
 
 #ifdef SKIP_ASM
@@ -8,7 +7,7 @@
 #include "stdio.h"
 #include "string.h"
 
-// Descriptive name: a node of the selected project's map (the same steps are inlined all over the unit).
+// Descriptive name: a node of the selected project's map.
 static inline PATHFINDNODE* getNode(int node)
 {
     return (PATHFINDNODE*)((int*)pfstate->Map + pfstate->NodeOffsets[node]);
@@ -21,12 +20,12 @@ int PATHI_init(void)
 {
     int i;
     if (pflock >= 0) {
-        return -0x12;
+        return PATHERR_NOTREADY;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
         int j;
         pfstates[i].Map = 0;
-        for (j = 0; j < 24; j++) {
+        for (j = 0; j < PATH_MAXTRACKS; j++) {
             pfstates[i].Tracks[j] = 0;
         }
     }
@@ -45,7 +44,7 @@ INCLUDE_ASM("lib/path/pathfinder", PATHI_switchproject);
 int PATHI_switchproject(int index)
 {
     pflock = 0;
-    if ((unsigned int)index < 4 && pfstates[index].Map) {
+    if ((unsigned int)index < PATH_MAXPROJECTS && pfstates[index].Map) {
         pfstate = &pfstates[index];
         pflock = index;
         return index;
@@ -71,13 +70,13 @@ INCLUDE_ASM("lib/path/pathfinder", PATHI_gettrackptr);
 // The track a handle names: a project bit and a track bit.
 PATHTRACK* PATHI_gettrackptr(unsigned int trackhandle)
 {
-    unsigned int group = trackhandle & 0x0F000000;
-    unsigned int bits = trackhandle & 0x00FFFFFF;
+    unsigned int group = trackhandle & PATH_ALLPROJECTS;
+    unsigned int bits = trackhandle & PATH_ALLTRACKS;
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((0x1000000 << i) == group && pfstates[i].Map) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if (PROJECTBIT(i) == group && pfstates[i].Map) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 if ((1 << j) == bits) {
                     return pfstates[i].Tracks[j];
                 }
@@ -95,10 +94,10 @@ int PATH_numtracks(unsigned int trackhandle)
 {
     int count = 0;
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((trackhandle & (0x1000000 << i)) && pfstates[i].Map) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((trackhandle & PROJECTBIT(i)) && pfstates[i].Map) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 if (pfstates[i].Tracks[j]) {
                     count++;
                 }
@@ -109,17 +108,17 @@ int PATH_numtracks(unsigned int trackhandle)
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002BEF08);
+INCLUDE_ASM("lib/path/pathfinder", PATHI_settrackvolumes);
 #ifdef SKIP_ASM
 // Sets the player volume of the tracks a mask selects, or fades to it over half a second.
-void func_002BEF08(int tracks)
+void PATHI_settrackvolumes(int tracks)
 {
     int i;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < PATH_MAXTRACKS; i++) {
         PATHTRACK* track = pfstate->Tracks[i];
         if (track && ((tracks >> i) & 1) && track->Levels[0].Node >= 0) {
             int volume = track->Levels[0].Level * track->Volume / 100;
-            if (track->Levels[0].Flags & 0x40) {
+            if (track->Levels[0].Flags & PATHLEVEL_FADE) {
                 pathxSND_fade(track->Sound, volume, 500);
             } else {
                 pathxSND_setvolume(track->Sound, volume);
@@ -187,12 +186,12 @@ short PATHI_enternode(short current, short target, unsigned char selector)
     PATHTRACK* track = pfstate->Tracks[node->Track];
 
     while (node->Sample <= 0) {
-        if (node->Sample == 0) {
+        if (node->Sample == PATHSAMPLE_CONTROL) {
             track->NextNode = node;
             if (songprogress) {
                 songprogress(pflock, index);
             }
-        } else if (node->Sample == -1) {
+        } else if (node->Sample == PATHSAMPLE_LOOP) {
             if (node->LoopCount && index != track->LoopNode) {
                 track->LoopCount = node->LoopCount;
                 track->LoopNode = index;
@@ -237,11 +236,11 @@ int PATHI_routenode(int index, int value)
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002BF320);
+INCLUDE_ASM("lib/path/pathfinder", PATHI_lookupevent);
 #ifdef SKIP_ASM
 // Looks up what an event does to a track, in the section of the node the track plays (or, when it plays none, the
 // first playing track's). Returns the table index.
-short func_002BF320(short event, short track, PathLevel* level)
+short PATHI_lookupevent(short event, short track, PathLevel* level)
 {
     PATHFINDNODE* node = 0;
     int index;
@@ -249,45 +248,45 @@ short func_002BF320(short event, short track, PathLevel* level)
         node = getNode(pfstate->Tracks[track]->Levels[0].Node);
     }
     index = track * pfstate->Map->NumSections * pfstate->Map->NumEvents + event * pfstate->Map->NumSections;
-    for (track = 0; !node && track < 24; track++) {
+    for (track = 0; !node && track < PATH_MAXTRACKS; track++) {
         if (pfstate->Tracks[track] && pfstate->Tracks[track]->Levels[0].Node >= 0) {
             node = getNode(pfstate->Tracks[track]->Levels[0].Node);
         }
     }
     if (node) {
-        index += node->Section & 0x7F;
+        index += node->Section & PATHSECTION_COLUMN;
     }
     *level = pfstate->Levels[pfstate->EventLevels[index]];
     if (level->Node >= 0) {
         node = getNode(level->Node);
-        if (node->Section & 0x80) {
-            level->Flags |= 4;
+        if (node->Section & PATHSECTION_NORETURN) {
+            level->Flags |= PATHLEVEL_NORETURN;
         }
     }
     return index;
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002BF490);
+INCLUDE_ASM("lib/path/pathfinder", PATHI_eventnode);
 #ifdef SKIP_ASM
 // Gets what an event does to a track; level is left alone when it changes nothing. Returns the node, or -1.
-short func_002BF490(short event, PATHTRACK* track, PathLevel* level)
+short PATHI_eventnode(short event, PATHTRACK* track, PathLevel* level)
 {
     PathLevel found;
-    if (func_002BF320(event, track->Track, &found) < 0) {
+    if (PATHI_lookupevent(event, track->Track, &found) < 0) {
         return -1;
     }
-    if ((found.Flags & 3) || found.Level >= 0) {
+    if ((found.Flags & (PATHLEVEL_PLAY | PATHLEVEL_STOP)) || found.Level >= 0) {
         *level = found;
     }
     return found.Node;
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002BF508);
+INCLUDE_ASM("lib/path/pathfinder", PATHI_serviceevent);
 #ifdef SKIP_ASM
 // Runs the first event of the queue on a track. Returns the track's node, or -1 when nothing was queued.
-int func_002BF508(int index)
+int PATHI_serviceevent(int index)
 {
     int part = 1;
     int result = 0;
@@ -305,13 +304,13 @@ int func_002BF508(int index)
         node = getNode(target);
         track->Levels[0].Node = PATHI_enternode(track->Levels[0].Node, target, track->Controller);
         result = PATHI_queuenode(track, pfstate->Events[0].Immediate);
-        if (node->Sample == 0) {
+        if (node->Sample == PATHSAMPLE_CONTROL) {
             track->NextNode = node;
         }
     } else {
-        target = func_002BF490(event, track, &level);
+        target = PATHI_eventnode(event, track, &level);
         if (level.Level >= 0) {
-            if (level.Flags & 4) {
+            if (level.Flags & PATHLEVEL_NORETURN) {
                 track->Levels[1].Flags = 0;
                 track->Levels[1].Node = -1;
                 track->Event = -1;
@@ -321,21 +320,21 @@ int func_002BF508(int index)
                 track->Levels[1] = old;
             }
         }
-        if (level.Flags & 0x40) {
-            track->Levels[0].Flags |= 0x40;
+        if (level.Flags & PATHLEVEL_FADE) {
+            track->Levels[0].Flags |= PATHLEVEL_FADE;
         }
-        if (!(level.Flags & 3)) {
+        if (!(level.Flags & (PATHLEVEL_PLAY | PATHLEVEL_STOP))) {
             result = -1;
         } else {
             track->EndTime = 0;
             track->Unknown07 = 0;
             if (target >= 0) {
-                if (level.Flags & 4) {
+                if (level.Flags & PATHLEVEL_NORETURN) {
                     track->Levels[1].Flags = 0;
                     track->Levels[1].Node = -1;
                     track->Event = -1;
                 } else {
-                    track->Levels[1].Flags = track->NextNode ? 1 : 2;
+                    track->Levels[1].Flags = track->NextNode ? PATHLEVEL_PLAY : PATHLEVEL_STOP;
                     track->Event = event;
                     track->Levels[1].Node = target;
                 }
@@ -358,7 +357,7 @@ int func_002BF508(int index)
                     result = PATHI_queuenode(track, pfstate->Events[0].Immediate);
                 }
             } else {
-                if (track->Levels[0].Flags & 0x40) {
+                if (track->Levels[0].Flags & PATHLEVEL_FADE) {
                     return -1;
                 }
                 if (old.Node >= 0) {
@@ -387,24 +386,24 @@ int func_002BF508(int index)
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002BFA78);
+INCLUDE_ASM("lib/path/pathfinder", PATHI_undoevent);
 #ifdef SKIP_ASM
 // Takes the tracks that an event changed back to what they did before it.
-void func_002BFA78(short event)
+void PATHI_undoevent(short event)
 {
     int i;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < PATH_MAXTRACKS; i++) {
         PATHTRACK* track = pfstate->Tracks[i];
         if (track && track->NextNode && event >= 0 && track->Event == event) {
             int volume = track->Levels[1].Level & 0x7F;
             pathxSND_setvolume(track->Sound, volume * track->Volume / 100);
             track->Levels[0].Level = volume;
-            if (track->Levels[1].Flags & 2) {
+            if (track->Levels[1].Flags & PATHLEVEL_STOP) {
                 track->Request = -1;
                 track->Levels[0].Node = -1;
                 track->EndTime = 0;
                 track->NextNode = 0;
-            } else if (track->Levels[1].Flags & 1) {
+            } else if (track->Levels[1].Flags & PATHLEVEL_PLAY) {
                 track->Levels[0].Node = PATHI_enternode(0, track->Levels[1].Node, track->Controller);
                 track->Levels[0].Flags = track->Levels[1].Flags;
                 track->Part = 1;
@@ -459,7 +458,7 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
     if (track->Levels[0].Node >= 0) {
         int left = GetPathTimeRemaining(track->Sound);
         unsigned char volume;
-        if (track->Latency >= 50) {
+        if (track->Latency >= PATH_LOWLATENCY) {
             if (left <= 0) {
                 track->StartTime = now + track->Latency;
                 if (track->EndTime > 0) {
@@ -479,7 +478,7 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
         }
         track->Request = pathxSND_play(track->Sound, priority, track->Path, PATHI_sampleoffset(track->Levels[0].Node), volume,
                                        track->Part, purge);
-        if (track->Latency < 50) {
+        if (track->Latency < PATH_LOWLATENCY) {
             PATHFINDNODE* node = getNode(track->Levels[0].Node);
             track->PartLength = pfstate->StreamRecords[node->Sample - 1].Duration;
             if (node->Bars) {
@@ -496,7 +495,7 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
     } else {
         track->Request = -1;
         if (track->NextNode) {
-            func_002BFA78(track->Event);
+            PATHI_undoevent(track->Event);
         }
         return 0;
     }
@@ -559,24 +558,24 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     }
     if (track->PartLength) {
         if (track->Part) {
-            int parts = ((PATHFINDNODE*)((int*)pfstate->Map +
-                                                        pfstate->NodeOffsets[track->Levels[0].Node]))->Bars -
-                        (track->Part - 1);
+            // getNode written out: with the function the code differs.
+            int offset = pfstate->NodeOffsets[track->Levels[0].Node];
+            int parts = ((PATHFINDNODE*)((int*)pfstate->Map + offset))->Bars - (track->Part - 1);
             left += parts * track->PartLength;
         }
         position = record.Duration - left;
     }
-    // Nothing reads it: of retail's division only the check for 0 is left.
+    // Not used any more.
     beats = position / beat;
     targetTrack = pfstate->Tracks[target->Track];
     sync = node->Sync;
     position += targetTrack->Latency;
-    if (sync == 0x7F) {
+    if (sync == PATHSYNC_END) {
         *wait = left - targetRecord.Duration;
         while (*wait < targetTrack->Latency) {
             *wait += record.Duration;
         }
-    } else if (sync == -1) {
+    } else if (sync == PATHSYNC_PART) {
         int part;
         position %= targetRecord.Duration;
         part = position / targetBeat;
@@ -603,13 +602,13 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
 
 INCLUDE_ASM("lib/path/pathfinder", PATHI_servicetask);
 #ifdef SKIP_ASM
-// Whether a track plays a node (SSX 3's IsValidTrack).
+// Whether a track plays a node.
 static inline int isValidTrack(PATHTRACK* track)
 {
     return track->Levels[0].Node >= 0 && track->NextNode != 0;
 }
 
-// Descriptive name: how long a time is ahead, 0 when it isn't set (inlined in both service functions).
+// Descriptive name: how long a time is ahead, 0 when it isn't set.
 static inline int timeUntil(unsigned int time, int now)
 {
     int wait = time - now;
@@ -627,7 +626,7 @@ void PATHI_servicetask(void)
 
     if (inited && !paused && pflock < 0) {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < PATH_MAXPROJECTS; i++) {
             PATHTRACK* track;
             int valid;
             int j;
@@ -639,7 +638,7 @@ void PATHI_servicetask(void)
             pfstate->MasterTrack = -1;
             pfstate->MasterPosition = 0;
             // The master track: the playing track with the largest latency.
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 track = pfstate->Tracks[j];
                 if (track && !track->Paused) {
                     valid = isValidTrack(track);
@@ -649,7 +648,7 @@ void PATHI_servicetask(void)
                     }
                 }
             }
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 int end;
                 int pending;
                 int left;
@@ -665,7 +664,7 @@ void PATHI_servicetask(void)
                 if (pending && (event->Immediate || event->Time)) {
                     int wait = timeUntil(event->Time, end);
                     if (pfstate->ServiceStep >= wait) {
-                        if (func_002BF508(j) < 0) {
+                        if (PATHI_serviceevent(j) < 0) {
                             continue;
                         }
                         valid = 1;
@@ -689,9 +688,9 @@ void PATHI_servicetask(void)
                     int nodeLeft = left;
                     unsigned int due;
                     if (track->PartLength && track->Part) {
-                        int parts = ((PATHFINDNODE*)((int*)pfstate->Map +
-                                                                    pfstate->NodeOffsets[track->Levels[0].Node]))->Bars -
-                                    (track->Part - 1);
+                        // getNode written out: with the function the code differs.
+                        int offset = pfstate->NodeOffsets[track->Levels[0].Node];
+                        int parts = ((PATHFINDNODE*)((int*)pfstate->Map + offset))->Bars - (track->Part - 1);
                         nodeLeft = parts * track->PartLength + left;
                     }
                     due = now + nodeLeft;
@@ -701,7 +700,7 @@ void PATHI_servicetask(void)
                     }
                 }
                 if (track->EndTime > 0) {
-                    end += track->Latency >= 50 ? pfstate->ServiceStep : pfstate->ServiceStepB;
+                    end += track->Latency >= PATH_LOWLATENCY ? pfstate->ServiceStep : pfstate->ServiceStepB;
                     waiting = end < track->EndTime;
                 } else {
                     waiting = track->Latency < left;
@@ -709,18 +708,18 @@ void PATHI_servicetask(void)
                 if (waiting) {
                     continue;
                 }
-                if (pending && (!track->Part || !track->PartLength) && func_002BF508(j) >= 0) {
+                if (pending && (!track->Part || !track->PartLength) && PATHI_serviceevent(j) >= 0) {
                     continue;
                 }
                 PATHI_seeknextnode(j);
             }
             if (event->Tracks == -1 && event->EndTime < now) {
                 int k;
-                func_002BEF08(0xFFFFFF);
-                for (k = 0; k < 15; k++) {
+                PATHI_settrackvolumes(PATH_ALLTRACKS);
+                for (k = 0; k < PATH_MAXEVENTS - 1; k++) {
                     pfstate->Events[k] = pfstate->Events[k + 1];
                 }
-                pfstate->Events[15].Tracks = 0;
+                pfstate->Events[PATH_MAXEVENTS - 1].Tracks = 0;
             }
         }
         pfstate = 0;
@@ -736,7 +735,7 @@ void PATHI_servicetimer(void)
 {
     if (inited && !paused && pflock < 0) {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < PATH_MAXPROJECTS; i++) {
             PATHTRACK* track;
             int valid;
             int j;
@@ -748,7 +747,7 @@ void PATHI_servicetimer(void)
             pfstate->MasterTrack = -1;
             pfstate->MasterPosition = 0;
             // The master track: the playing track with the largest latency.
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 track = pfstate->Tracks[j];
                 if (track && !track->Paused) {
                     valid = isValidTrack(track);
@@ -758,12 +757,12 @@ void PATHI_servicetimer(void)
                     }
                 }
             }
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 int end;
                 int pending;
                 int left;
                 track = pfstate->Tracks[j];
-                if (!track || track->Paused || track->Latency >= 50) {
+                if (!track || track->Paused || track->Latency >= PATH_LOWLATENCY) {
                     continue;
                 }
                 end = PATH_milliseconds() + track->Latency;
@@ -799,9 +798,9 @@ char* PATH_version(void)
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002C0AF8);
+INCLUDE_ASM("lib/path/pathfinder", PATH_setnodecallback);
 #ifdef SKIP_ASM
-void func_002C0AF8(void (*callback)(int project, int node))
+void PATH_setnodecallback(void (*callback)(int project, int node))
 {
     songprogress = callback;
 }
@@ -821,10 +820,10 @@ int PATH_addmapfile(char* pmap)
         PATHI_init();
     }
     if (pflock >= 0) {
-        return -0x12;
+        return PATHERR_NOTREADY;
     }
     project = map->Project;
-    if (pfstates[project].Map == 0 && map->Magic == 0x50464478 && map->Version == 0x103) {
+    if (pfstates[project].Map == 0 && map->Magic == PATHMAP_MAGIC && map->Version == PATHMAP_VERSION) {
         PATHPROJECT* state;
         PathMapHeader* data;
         PATHFINDNODE* last;
@@ -871,11 +870,11 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
 {
     int result = -1;
 
-    if (inited == 0 || pflock >= 0) {
-        return -0x12;
+    if (!inited || pflock >= 0) {
+        return PATHERR_NOTREADY;
     }
     if (PATHI_switchproject(project) >= 0) {
-        result = -0xD;
+        result = PATHERR_TRACKEXISTS;
         if (pfstate->Tracks[track] == 0) {
             PATHTRACK* self = (PATHTRACK*)mem;
             PathLevel level;
@@ -887,7 +886,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             self->Requests = (PATHREQUEST*)mem;
             mem += requests * sizeof(PATHREQUEST);
             used = mem - (char*)self;
-            mem += 0x10 - used % 0x10;
+            mem += 16 - used % 16;
             size -= mem - (char*)self;
             for (i = 0; i < requests; i++) {
                 self->Requests[i].Request = -1;
@@ -905,7 +904,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             self->NextNode = 0;
             self->NumRequests = requests;
             self->Levels[0] = level;
-            self->Levels[0].Level = 0x7F;
+            self->Levels[0].Level = 127;
             self->Levels[1] = level;
             self->Levels[2] = level;
             self->Part = 0;
@@ -933,7 +932,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                 }
             }
             pfstate->Tracks[track] = self;
-            if (PATH_numtracks(0x0F000000) == 1) {
+            if (PATH_numtracks(PATH_ALLPROJECTS) == 1) {
                 pathxSND_create((int (*)())PATHI_servicetask, PATHI_servicetimer,
                               (void (*)())PATH_shutdown);
             }
@@ -943,7 +942,7 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
                 result = self->Sound;
             } else {
                 self->Request = -1;
-                result = (0x1000000 << project) + (1 << track);
+                result = PROJECTBIT(project) + (1 << track);
             }
         }
     }
@@ -970,11 +969,11 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_setprojectparms);
 void PATH_setprojectparms(unsigned int projects, int first, int second)
 {
     int i;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return;
     }
-    for (i = 0; i < 4; i++) {
-        if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             pfstate->ServiceStep = first;
             pfstate->ServiceStepB = second;
         }
@@ -990,7 +989,7 @@ int PATH_latency(int trackhandle, int latency)
 {
     PATHTRACK* track = PATHI_gettrackptr(trackhandle);
     if (!track) {
-        return -8;
+        return PATHERR_NOTRACK;
     }
     track->Latency = latency;
     return 0;
@@ -1003,7 +1002,7 @@ int PATH_getplayer(int trackhandle)
 {
     PATHTRACK* track = PATHI_gettrackptr(trackhandle);
     if (!track) {
-        return -8;
+        return PATHERR_NOTRACK;
     }
     return track->Sound;
 }
@@ -1014,7 +1013,7 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_status);
 // Fills in what a track is playing. Returns its current request, -8 without a track, or the player's error.
 int PATH_status(int trackhandle, PATHSTATUS* psps)
 {
-    int result = -8;
+    int result = PATHERR_NOTRACK;
     PATHTRACK* track;
     psps->playingnode = -1;
     psps->nodeduration = 0;
@@ -1048,18 +1047,18 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
 
 INCLUDE_ASM("lib/path/pathfinder", PATH_control);
 #ifdef SKIP_ASM
-// Sets the controller of every track of the projects a mask selects; only values below 0x80 are applied.
+// Sets the controller of every track of the projects a mask selects; only values below 128 are applied.
 int PATH_control(int tracks, unsigned int controller)
 {
-    if (inited == 0 || pflock >= 0) {
-        return -0x12;
+    if (!inited || pflock >= 0) {
+        return PATHERR_NOTREADY;
     }
-    if (controller < 0x80) {
+    if (controller < 128) {
         int i;
-        for (i = 0; i < 4; i++) {
-            if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+        for (i = 0; i < PATH_MAXPROJECTS; i++) {
+            if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
                 int j;
-                for (j = 0; j < 24; j++) {
+                for (j = 0; j < PATH_MAXTRACKS; j++) {
                     PATHTRACK* track = pfstate->Tracks[j];
                     if (track) {
                         track->Controller = controller;
@@ -1079,10 +1078,10 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_clearallevents);
 void PATH_clearallevents(int projects)
 {
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 16; j++) {
+            for (j = 0; j < PATH_MAXEVENTS; j++) {
                 pfstate->Events[j].Tracks = 0;
             }
         }
@@ -1099,10 +1098,10 @@ int PATH_numevents(unsigned int projects)
 {
     int count = 0;
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 16; j++) {
+            for (j = 0; j < PATH_MAXEVENTS; j++) {
                 if (pfstate->Events[j].Tracks) {
                     count++;
                 }
@@ -1116,15 +1115,15 @@ int PATH_numevents(unsigned int projects)
 }
 #endif
 
-INCLUDE_ASM("lib/path/pathfinder", func_002C1500);
+INCLUDE_ASM("lib/path/pathfinder", PATH_nextevent);
 #ifdef SKIP_ASM
 // The number of the first pending event of the projects a mask selects, and when it is due.
-int func_002C1500(int projects, unsigned int* time)
+int PATH_nextevent(int projects, unsigned int* time)
 {
     int event = -1;
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((projects & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((projects & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             if (pfstate->Events[0].Tracks) {
                 if (time) {
                     *time = pfstate->Events[0].Time;
@@ -1147,11 +1146,11 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_event);
 // tracks back from the event instead.
 int PATH_event(int tracks, short eventID, int priority)
 {
-    int slot = 16;
+    int slot = PATH_MAXEVENTS;
     int project;
 
-    if (inited == 0 || pflock >= 0) {
-        return -0x12;
+    if (!inited || pflock >= 0) {
+        return PATHERR_NOTREADY;
     }
     project = (eventID & 0xF00) >> 8;
     eventID &= 0xFF;
@@ -1166,29 +1165,29 @@ int PATH_event(int tracks, short eventID, int priority)
         event.Track = 0;
         event.Time = 0;
         event.EndTime = 0;
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < PATH_MAXTRACKS; i++) {
             if (pfstate->Tracks[i] && ((tracks >> i) & 1)) {
                 PathMapHeader* map = pfstate->Map;
                 PathLevel level = pfstate->Levels[pfstate->EventLevels[(i * map->NumEvents + eventID) *
                                                                              map->NumSections]];
                 event.Tracks -= 1 << i;
-                if (level.Flags & 0x80) {
+                if (level.Flags & PATHLEVEL_IMMEDIATE) {
                     event.Immediate = 1;
                 }
             }
         }
         if (priority < 0) {
-            func_002BFA78(eventID);
+            PATHI_undoevent(eventID);
         } else {
             int k;
-            for (k = 0; k < 16; k++) {
+            for (k = 0; k < PATH_MAXEVENTS; k++) {
                 if (pfstate->Events[k].Tracks == 0 || pfstate->Events[k].Priority < priority) {
                     slot = k;
                     break;
                 }
             }
-            if (slot < 16) {
-                for (k = 15; k > slot; k--) {
+            if (slot < PATH_MAXEVENTS) {
+                for (k = PATH_MAXEVENTS - 1; k > slot; k--) {
                     pfstate->Events[k] = pfstate->Events[k - 1];
                 }
                 pfstate->Events[slot] = event;
@@ -1214,22 +1213,20 @@ int PATH_event(int tracks, short eventID, int priority)
 INCLUDE_ASM("lib/path/pathfinder", PATH_branchto);
 #ifdef SKIP_ASM
 // Descriptive name: puts an event with the id ~node first in the queue of each project a mask selects. Stops when the
-// node isn't in the project's map or belongs to a track the mask doesn't select first. Inlined in retail: written in
-// place, with flags or a set loop counter for the early exits, PATH_branchto doesn't match (0% in the checker).
+// node isn't in the project's map or belongs to a track the mask doesn't select first.
 static inline void postBranch(int tracks, int node, signed char immediate)
 {
     int i;
-    for (i = 0; i < 4; i++) {
-        if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
             if (node < 0 || node > pfstate->Map->NumNodes) {
                 return;
             }
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 int bit = 1 << j;
                 if (tracks & bit) {
-                    PATHFINDNODE* target = (PATHFINDNODE*)(
-                        (int*)pfstate->Map + pfstate->NodeOffsets[node]);
+                    PATHFINDNODE* target = getNode(node);
                     int track;
                     PATHEVENT event;
                     if (!target) {
@@ -1257,8 +1254,8 @@ static inline void postBranch(int tracks, int node, signed char immediate)
 // Sends the tracks a mask selects to a node.
 int PATH_branchto(int tracks, int node, signed char immediate)
 {
-    if (inited == 0 || pflock >= 0) {
-        return -0x12;
+    if (!inited || pflock >= 0) {
+        return PATHERR_NOTREADY;
     }
     postBranch(tracks, node, immediate);
     pfstate = 0;
@@ -1269,7 +1266,6 @@ int PATH_branchto(int tracks, int node, signed char immediate)
 
 INCLUDE_ASM("lib/path/pathfinder", PATH_destroy);
 #ifdef SKIP_ASM
-// Partial (97.2%, SN compiler): two saved registers are swapped, and ours sets i on the way out of the loops.
 // Closes the first track a handle selects, frees its project when it was the last one, and shuts the player down when
 // nothing is left. Returns the closed track.
 int PATH_destroy(int trackhandle)
@@ -1277,28 +1273,29 @@ int PATH_destroy(int trackhandle)
     PATHTRACK* track = 0;
     int i;
     int left;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return 0;
     }
-    for (i = 0; i < 4; i++) {
-        if ((trackhandle & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((trackhandle & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 track = pfstate->Tracks[j];
                 if (track && ((trackhandle >> j) & 1)) {
                     int player = track->Sound;
                     pfstate->Tracks[j] = 0;
                     pathxSND_close(player);
-                    if (PATH_numtracks(0x1000000 << i) == 0) {
+                    if (PATH_numtracks(PROJECTBIT(i)) == 0) {
                         pfstate->Map = 0;
                     }
-                    i = 4; break;
+                    i = PATH_MAXPROJECTS;
+                    break;
                 }
             }
         }
     }
-    left = PATH_numtracks(0x0F000000);
-    if (inited != 0 && left == 0) {
+    left = PATH_numtracks(PATH_ALLPROJECTS);
+    if (inited && left == 0) {
         pathxSND_destroy();
     }
     pfstate = 0;
@@ -1313,16 +1310,16 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_pause);
 void PATH_pause(int tracks, signed char pause)
 {
     int i;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return;
     }
     if ((unsigned int)tracks == 0xFFFFFFFF) {
         paused = pause;
     }
-    for (i = 0; i < 4; i++) {
-        if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
                     pathxSND_pause(track->Sound, pause);
@@ -1342,13 +1339,13 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_stop);
 void PATH_stop(int tracks)
 {
     int i;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return;
     }
-    for (i = 0; i < 4; i++) {
-        if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 PATHTRACK* track = pfstate->Tracks[j];
                 if (track) {
                     pathxSND_stop(track->Sound);
@@ -1368,7 +1365,7 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_volume);
 void PATH_volume(int tracks, signed char scale)
 {
     int i;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return;
     }
     if (scale > 100) {
@@ -1380,10 +1377,10 @@ void PATH_volume(int tracks, signed char scale)
     if ((unsigned int)tracks == 0xFFFFFFFF) {
         volscale = scale;
     }
-    for (i = 0; i < 4; i++) {
-        if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
                     track->Volume = scale;
@@ -1403,13 +1400,13 @@ INCLUDE_ASM("lib/path/pathfinder", PATH_fade);
 void PATH_fade(int tracks, int volume, int milliseconds)
 {
     int i;
-    if (inited == 0 || pflock >= 0) {
+    if (!inited || pflock >= 0) {
         return;
     }
-    for (i = 0; i < 4; i++) {
-        if ((tracks & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
+    for (i = 0; i < PATH_MAXPROJECTS; i++) {
+        if ((tracks & PROJECTBIT(i)) && PATHI_switchproject(i) >= 0) {
             int j;
-            for (j = 0; j < 24; j++) {
+            for (j = 0; j < PATH_MAXTRACKS; j++) {
                 PATHTRACK* track = pfstate->Tracks[j];
                 if (track && ((tracks >> j) & 1)) {
                     pathxSND_fade(track->Sound, volume * track->Volume / 100, milliseconds);

@@ -7,30 +7,30 @@
 extern int gAddEventStatus;
 extern int gSPCHPlayStatus;
 
-struct UnkIdList {
+// The events that may follow one. Descriptive name.
+struct FollowList {
     int count;
     unsigned short* ids;
 };
 
-// Descriptive name: The speech parameter whose mask was noted.
-extern int gSpchNotedParm;
-// Descriptive name: The mask of the noted speech parameter.
-extern int gSpchNotedMask;
+// The parameter that a phrase has posted, and its value as a bit. Descriptive names.
+extern int gSpchPostedParm;
+extern int gSpchPostedMask;
 
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_SearchEventDat);
 #ifdef SKIP_ASM
-unsigned short* iSPCH_SearchEventDat(VoxDat* b, unsigned int id)
+VoxEvent* iSPCH_SearchEventDat(VoxDat* dat, unsigned int id)
 {
-    unsigned short* record;
-    int count = b->count;
+    VoxEvent* event;
+    int count = dat->count;
     int i;
 
     for (i = 0; i < count; i++) {
-        record = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(b) + b->index[i] * 4);
-        if (*record == id) {
-            return record;
+        event = reinterpret_cast<VoxEvent*>(reinterpret_cast<char*>(dat) + dat->index[i] * 4);
+        if (event->id == id) {
+            return event;
         }
     }
     return 0;
@@ -47,24 +47,24 @@ int iSPCH_FindEventDatInfo(EventKey* key, EventDat** out)
 
     i = 0;
     do {
-        if (entry->bank != 0 && entry->bank->b9 == key->b2 && entry->bank->b8 == key->b3) {
+        if (entry->bank != 0 && entry->bank->datId == key->datId && entry->bank->Unknown08 == key->Unknown03) {
             *out = entry;
             found = 1;
             break;
         }
         i++;
         entry++;
-    } while (i < 8);
+    } while (i < SPCH_MAXEVENTDATS);
     return found;
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEvent);
 #ifdef SKIP_ASM
-unsigned short* iSPCH_FindEvent(EventKey* key)
+VoxEvent* iSPCH_FindEvent(EventKey* key)
 {
     EventDat* entry;
-    unsigned short* result = 0;
+    VoxEvent* result = 0;
 
     if (iSPCH_FindEventDatInfo(key, &entry)) {
         result = iSPCH_SearchEventDat(entry->bank, key->id);
@@ -73,15 +73,15 @@ unsigned short* iSPCH_FindEvent(EventKey* key)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB700);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventChannel);
 #ifdef SKIP_ASM
-int func_002BB700(EventKey* key, int* out)
+int iSPCH_FindEventChannel(EventKey* key, int* channel)
 {
     EventDat* entry;
     int found = 0;
 
     if (iSPCH_FindEventDatInfo(key, &entry)) {
-        *out = entry->value;
+        *channel = entry->channel;
         found = 1;
     }
     return found;
@@ -90,13 +90,13 @@ int func_002BB700(EventKey* key, int* out)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetDatID);
 #ifdef SKIP_ASM
-int iSPCH_GetDatID(EventKey* key, int* out)
+int iSPCH_GetDatID(EventKey* key, int* datId)
 {
     EventDat* entry;
     int found = 0;
 
     if (iSPCH_FindEventDatInfo(key, &entry)) {
-        *out = entry->bank->b9;
+        *datId = entry->bank->datId;
         found = 1;
     }
     return found;
@@ -110,7 +110,7 @@ void iSPCH_InitEventDat(void)
     EventDat* entry = gEventDats;
     for (int i = 7; i >= 0; i--) {
         entry->bank = 0;
-        entry->value = 0;
+        entry->channel = 0;
         entry++;
     }
 }
@@ -137,20 +137,20 @@ void iSPCH_InitEventQueue(void)
     int i;
     int j;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < SPCH_MAXCHANNELS; i++) {
         gVoxEvents.counts[i] = 0;
-        gVoxEvents.a[i] = -1;
-        gVoxEvents.b[i] = -1;
+        gVoxEvents.lastlinked[i] = -1;
+        gVoxEvents.last[i] = -1;
     }
-    gVoxEvents.stolen = 0;
-    for (i = 0; i < 16; i++) {
-        gVoxEvents.voices[i].active = 0;
-        gVoxEvents.voices[i].sub = 0;
-        gVoxEvents.voices[i].age = 0;
-        gVoxEvents.voices[i].sound = 0;
-        gVoxEvents.voices[i].slot = 0xFF;
-        for (j = 19; j >= 0; j--) {
-            gVoxEvents.voices[i].data[j] = 0;
+    gVoxEvents.urgent = 0;
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        gVoxEvents.events[i].active = 0;
+        gVoxEvents.events[i].subtime = 0;
+        gVoxEvents.events[i].time = 0;
+        gVoxEvents.events[i].event = 0;
+        gVoxEvents.events[i].channel = 0xFF;
+        for (j = SPCH_MAXPARMS - 1; j >= 0; j--) {
+            gVoxEvents.events[i].data[j] = 0;
         }
     }
     gLastTick = 0;
@@ -160,43 +160,44 @@ void iSPCH_InitEventQueue(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventSlot);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
-int iSPCH_FindEventSlot(unsigned int level, int slot, int flag)
+// A place in the queue for an event: a free one, that of an event that has timed out, or that of one of the same channel
+// with a level that isn't higher. An event that is linked to the channel's last one doesn't take that one's place.
+int iSPCH_FindEventSlot(unsigned int level, int channel, int linked)
 {
     int result = -1;
     int skip = -1;
     unsigned int now;
     int i;
 
-    for (i = 0; i < 16; i++) {
-        if (gVoxEvents.voices[i].active == 0) {
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        if (gVoxEvents.events[i].active == 0) {
             result = i;
             return result;
         }
     }
-    if (flag) {
-        skip = gVoxEvents.b[slot];
+    if (linked) {
+        skip = gVoxEvents.last[channel];
     }
     now = SPCHEXT_gettick();
-    for (i = 0; i < 16; i++) {
-        if (gVoxEvents.voices[i].busy == 0) {
-            unsigned int t = gVoxEvents.voices[i].sound->timeout;
-            if (t != 0 && t < now - gVoxEvents.voices[i].age && skip != i) {
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        if (gVoxEvents.events[i].linked == 0) {
+            unsigned int t = gVoxEvents.events[i].event->timeout;
+            if (t != 0 && t < now - gVoxEvents.events[i].time && skip != i) {
                 iSPCH_ClearEvent(i);
                 result = i;
                 return result;
             }
         }
     }
-    for (i = 0; i < 16; i++) {
-        if (gVoxEvents.voices[i].busy == 0) {
-            unsigned int vs;
-            unsigned int lv = gVoxEvents.voices[i].sound->level;
-            vs = gVoxEvents.voices[i].slot;
-            if (!(level < lv) && vs == slot && i != skip) {
-                gVoxEvents.voices[i].active = 0;
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        if (gVoxEvents.events[i].linked == 0) {
+            unsigned int other;
+            unsigned int lv = gVoxEvents.events[i].event->level;
+            other = gVoxEvents.events[i].channel;
+            if (!(level < lv) && other == channel && i != skip) {
+                gVoxEvents.events[i].active = 0;
                 result = i;
-                gVoxEvents.counts[vs]--;
+                gVoxEvents.counts[other]--;
                 break;
             }
         }
@@ -209,9 +210,9 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_CheckLastEventIndex);
 #ifdef SKIP_ASM
 int iSPCH_CheckLastEventIndex(int index)
 {
-    int ok = (unsigned int)gVoxEvents.a[index] < 16;
+    int ok = (unsigned int)gVoxEvents.lastlinked[index] < SPCH_MAXEVENTS;
 
-    if ((unsigned int)gVoxEvents.b[index] >= 16) {
+    if ((unsigned int)gVoxEvents.last[index] >= SPCH_MAXEVENTS) {
         ok = 0;
     }
     return ok;
@@ -220,36 +221,36 @@ int iSPCH_CheckLastEventIndex(int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_AddEvent);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
+// Queues an event; data has its key and its parameters. An event of a lower priority isn't always taken.
 int iSPCH_AddEvent(int* data)
 {
     EventKey key;
-    int slot;
+    int channel;
     int ok = 0;
     int prev = -1;
     int last = -1;
 
     if (gAddEventStatus == 0) {
-        UnkEventRec* rec;
+        VoxEvent* rec;
 
         gAddEventStatus = 1;
         key = *reinterpret_cast<EventKey*>(data);
-        rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
-        if (rec != 0 && func_002BB700(&key, &slot)) {
-            int linked = (rec->flags >> 5) & 1;
+        rec = iSPCH_FindEvent(&key);
+        if (rec != 0 && iSPCH_FindEventChannel(&key, &channel)) {
+            int linked = (rec->flags >> VOXEVENT_LINKED) & 1;
             int level;
             int index;
             unsigned int now;
             int i;
 
             if (linked) {
-                if (!iSPCH_CheckLastEventIndex(slot)) {
+                if (!iSPCH_CheckLastEventIndex(channel)) {
                     gAddEventStatus = 0;
                     return ok;
                 }
-                last = gVoxEvents.b[slot];
-                prev = gVoxEvents.a[slot];
-                level = gVoxEvents.voices[last].sound->level;
+                last = gVoxEvents.last[channel];
+                prev = gVoxEvents.lastlinked[channel];
+                level = gVoxEvents.events[last].event->level;
             } else {
                 if (rec->priority < iSPCH_Rand(100, -1)) {
                     gAddEventStatus = 0;
@@ -257,7 +258,7 @@ int iSPCH_AddEvent(int* data)
                 }
                 level = rec->level;
             }
-            index = iSPCH_FindEventSlot(level, slot, linked);
+            index = iSPCH_FindEventSlot(level, channel, linked);
             if (index < 0) {
                 if (linked) {
                     iSPCH_ClearEvent(last);
@@ -272,25 +273,25 @@ int iSPCH_AddEvent(int* data)
                 gLastSubTick = 0;
             }
             gLastTick = now;
-            gVoxEvents.voices[index].sound = rec;
-            gVoxEvents.voices[index].slot = slot;
-            gVoxEvents.voices[index].sub = gLastSubTick;
-            gVoxEvents.voices[index].age = now;
-            gVoxEvents.voices[index].next = -1;
-            gVoxEvents.voices[index].busy = linked;
+            gVoxEvents.events[index].event = rec;
+            gVoxEvents.events[index].channel = channel;
+            gVoxEvents.events[index].subtime = gLastSubTick;
+            gVoxEvents.events[index].time = now;
+            gVoxEvents.events[index].next = -1;
+            gVoxEvents.events[index].linked = linked;
             if (linked) {
-                gVoxEvents.voices[prev].next = index;
+                gVoxEvents.events[prev].next = index;
             }
-            for (i = 0; i < 20; i++) {
-                gVoxEvents.voices[index].data[i] = data[i];
+            for (i = 0; i < SPCH_MAXPARMS; i++) {
+                gVoxEvents.events[index].data[i] = data[i];
             }
             if (!linked) {
-                gVoxEvents.counts[slot]++;
+                gVoxEvents.counts[channel]++;
             }
-            gVoxEvents.voices[index].active = 1;
-            gVoxEvents.a[slot] = index;
+            gVoxEvents.events[index].active = 1;
+            gVoxEvents.lastlinked[channel] = index;
             if (!linked) {
-                gVoxEvents.b[slot] = index;
+                gVoxEvents.last[channel] = index;
             }
             ok = 1;
         }
@@ -304,7 +305,7 @@ INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 #ifdef SKIP_ASM
 void SPCH_AddEventV(int first, int count, ...)
 {
-    int args[20];
+    int args[SPCH_MAXPARMS];
     int* p;
     va_list ap;
 
@@ -324,7 +325,7 @@ void SPCH_AddEventV(int first, int count, ...)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitFollowData);
 #ifdef SKIP_ASM
-void iSPCH_InitFollowData(UnkIdList* list)
+void iSPCH_InitFollowData(FollowList* list)
 {
     list->count = 0;
     list->ids = 0;
@@ -333,7 +334,7 @@ void iSPCH_InitFollowData(UnkIdList* list)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_EventInFollowGroup);
 #ifdef SKIP_ASM
-int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list)
+int iSPCH_EventInFollowGroup(unsigned short id, FollowList* list)
 {
     int found = 0;
     int i;
@@ -350,8 +351,8 @@ int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEventSearch);
 #ifdef SKIP_ASM
-// The best waiting event of a slot (highest level, then newest), only from the follow list when one is given.
-int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
+// The best waiting event of a channel (highest level, then newest), only from the follow list when one is given.
+int iSPCH_ChooseEventSearch(FollowList* follow, int channel)
 {
     unsigned int now;
     int i;
@@ -365,9 +366,9 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
     bestSub = 0;
 
     now = SPCHEXT_gettick() + gPreLoadTicks;
-    for (i = 0; i < 16; i++) {
-        if (gVoxEvents.voices[i].active != 0 && gVoxEvents.voices[i].slot == slot && gVoxEvents.voices[i].busy == 0) {
-            UnkEventRec* rec = gVoxEvents.voices[i].sound;
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        if (gVoxEvents.events[i].active != 0 && gVoxEvents.events[i].channel == channel && gVoxEvents.events[i].linked == 0) {
+            VoxEvent* rec = gVoxEvents.events[i].event;
             int timedOut = 0;
             int locked = 0;
             int listed = 1;
@@ -376,17 +377,17 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
             if (follow != 0) {
                 listed = iSPCH_EventInFollowGroup(rec->id, follow);
             }
-            age = now - gVoxEvents.voices[i].age;
+            age = now - gVoxEvents.events[i].time;
             if (rec->timeout != 0 && rec->timeout < age) {
                 timedOut = 1;
             }
-            if (gFilterSetting[slot] == 1 && (rec->flags & 1)) {
+            if (gFilterSetting[channel] == SPCHFILTER_LIMIT && (rec->flags & (1 << VOXEVENT_FILTERED))) {
                 // Whether the event's level is below the one its bank sets.
                 EventKey key;
                 EventDat* entry;
                 int below = 0;
 
-                key = *reinterpret_cast<EventKey*>(gVoxEvents.voices[i].data);
+                key = *reinterpret_cast<EventKey*>(gVoxEvents.events[i].data);
                 if (iSPCH_FindEventDatInfo(&key, &entry)) {
                     if (rec->level < entry->bank->level) {
                         below = 1;
@@ -401,12 +402,12 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
                     best = i;
                     bestAge = age;
                     bestLevel = rec->level;
-                    bestSub = gVoxEvents.voices[best].sub;
+                    bestSub = gVoxEvents.events[best].subtime;
                 } else if (rec->level == bestLevel) {
-                    if (age < bestAge || (age == bestAge && bestSub < gVoxEvents.voices[i].sub)) {
+                    if (age < bestAge || (age == bestAge && bestSub < gVoxEvents.events[i].subtime)) {
                         best = i;
                         bestAge = age;
-                        bestSub = gVoxEvents.voices[best].sub;
+                        bestSub = gVoxEvents.events[best].subtime;
                     }
                 }
             }
@@ -418,27 +419,28 @@ int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEvent);
 #ifdef SKIP_ASM
-int iSPCH_ChooseEvent(int slot)
+// The next event of a channel. One that may follow the event that was played last comes first.
+int iSPCH_ChooseEvent(int channel)
 {
-    UnkIdList follow;
+    FollowList follow;
     int listed = 0;
     int event;
 
     iSPCH_InitFollowData(&follow);
-    if (gVoxInGame[slot].id != 0xFFFF) {
-        UnkEventRec* rec =
-            reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(reinterpret_cast<EventKey*>(&gVoxInGame[slot])));
+    if (gVoxInGame[channel].id != 0xFFFF) {
+        VoxEvent* rec =
+            iSPCH_FindEvent(reinterpret_cast<EventKey*>(&gVoxInGame[channel]));
 
         if (rec != 0) {
             int found = 0;
 
-            if ((rec->flags >> 4) & 1) {
-                unsigned char* p = reinterpret_cast<unsigned char*>(rec) + (((rec->count * 2 + 3) & 0xFFFFFFFC) + 0xC);
-                p += (rec->extra * 3 + 3) & ~3;
+            if ((rec->flags >> VOXEVENT_FOLLOW) & 1) {
+                unsigned char* p = reinterpret_cast<unsigned char*>(rec) + (((rec->numsentences * 2 + 3) & 0xFFFFFFFC) + 0xC);
+                p += (rec->numrules * 3 + 3) & ~3;
 
                 found = 1;
-                if ((rec->flags >> 3) & 1) {
-                    p += (rec->count * 2 + 7) & 0xFFFFFFFC;
+                if ((rec->flags >> VOXEVENT_CONTEXT) & 1) {
+                    p += (rec->numsentences * 2 + 7) & 0xFFFFFFFC;
                 }
                 follow.count = p[0];
                 follow.ids = reinterpret_cast<unsigned short*>(p + 2);
@@ -447,12 +449,12 @@ int iSPCH_ChooseEvent(int slot)
         }
     }
     if (listed) {
-        event = iSPCH_ChooseEventSearch(&follow, slot);
+        event = iSPCH_ChooseEventSearch(&follow, channel);
     } else {
-        event = iSPCH_ChooseEventSearch(0, slot);
+        event = iSPCH_ChooseEventSearch(0, channel);
     }
     if (listed && event < 0) {
-        event = iSPCH_ChooseEventSearch(0, slot);
+        event = iSPCH_ChooseEventSearch(0, channel);
     }
     return event;
 }
@@ -463,13 +465,13 @@ INCLUDE_ASM("lib/spch/spchevnt", SPCH_ClearEventQueue);
 void SPCH_ClearEventQueue(void)
 {
     int i;
-    for (i = 0; i < 16; i++) {
-        if (gVoxEvents.voices[i].active) {
-            gVoxEvents.voices[i].active = 0;
-            gVoxEvents.counts[gVoxEvents.voices[i].slot]--;
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
+        if (gVoxEvents.events[i].active) {
+            gVoxEvents.events[i].active = 0;
+            gVoxEvents.counts[gVoxEvents.events[i].channel]--;
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < SPCH_MAXCHANNELS; i++) {
         if (gVoxEvents.counts[i]) {
             gVoxEvents.counts[i] = 0;
         }
@@ -480,9 +482,9 @@ void SPCH_ClearEventQueue(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventCount);
 #ifdef SKIP_ASM
-int SPCH_GetEventCount(int index)
+int SPCH_GetEventCount(int channel)
 {
-    return gVoxEvents.counts[index];
+    return gVoxEvents.counts[channel];
 }
 #endif
 
@@ -490,39 +492,39 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearEvent);
 #ifdef SKIP_ASM
 void iSPCH_ClearEvent(unsigned int index)
 {
-    int slot;
+    int channel;
     int next = -1;
 
-    if (index < 16) {
-        if (gVoxEvents.voices[index].busy == 0) {
-            slot = gVoxEvents.voices[index].slot;
-            gVoxEvents.voices[index].active = 0;
-            if (index == gVoxEvents.b[slot]) {
-                gVoxEvents.b[slot] = -1;
+    if (index < SPCH_MAXEVENTS) {
+        if (gVoxEvents.events[index].linked == 0) {
+            channel = gVoxEvents.events[index].channel;
+            gVoxEvents.events[index].active = 0;
+            if (index == gVoxEvents.last[channel]) {
+                gVoxEvents.last[channel] = -1;
             }
-            if (index == gVoxEvents.a[slot]) {
-                gVoxEvents.a[slot] = -1;
+            if (index == gVoxEvents.lastlinked[channel]) {
+                gVoxEvents.lastlinked[channel] = -1;
             }
-            next = gVoxEvents.voices[index].next;
+            next = gVoxEvents.events[index].next;
             while (next != -1) {
-                if ((unsigned int)next >= 16) {
+                if ((unsigned int)next >= SPCH_MAXEVENTS) {
                     break;
                 }
-                if (gVoxEvents.voices[next].busy != 0 && gVoxEvents.voices[next].active != 0) {
-                    if (next == gVoxEvents.a[slot]) {
-                        gVoxEvents.a[slot] = -1;
+                if (gVoxEvents.events[next].linked != 0 && gVoxEvents.events[next].active != 0) {
+                    if (next == gVoxEvents.lastlinked[channel]) {
+                        gVoxEvents.lastlinked[channel] = -1;
                     }
-                    gVoxEvents.voices[next].active = 0;
-                    next = gVoxEvents.voices[next].next;
+                    gVoxEvents.events[next].active = 0;
+                    next = gVoxEvents.events[next].next;
                 } else {
                     next = -1;
                 }
             }
-            if (gVoxEvents.voices[index].busy == 0) {
-                gVoxEvents.counts[slot]--;
+            if (gVoxEvents.events[index].linked == 0) {
+                gVoxEvents.counts[channel]--;
             }
-            if (gVoxEvents.counts[slot] < 0) {
-                gVoxEvents.counts[slot] = 0;
+            if (gVoxEvents.counts[channel] < 0) {
+                gVoxEvents.counts[channel] = 0;
             }
         }
     }
@@ -531,34 +533,34 @@ void iSPCH_ClearEvent(unsigned int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearOldEvents);
 #ifdef SKIP_ASM
-// Drops the events of a slot that are older than the given one, unless they ask to be kept.
+// Drops the events of a channel that are older than the given one, unless they ask to be kept.
 void iSPCH_ClearOldEvents(int index)
 {
     unsigned int age;
-    unsigned int slot;
+    unsigned int channel;
     unsigned int sub;
     int i;
 
-    age = gVoxEvents.voices[index].age;
-    slot = gVoxEvents.voices[index].slot;
-    sub = gVoxEvents.voices[index].sub;
-    gVoxEvents.stolen = 0;
-    for (i = 0; i < 16; i++) {
+    age = gVoxEvents.events[index].time;
+    channel = gVoxEvents.events[index].channel;
+    sub = gVoxEvents.events[index].subtime;
+    gVoxEvents.urgent = 0;
+    for (i = 0; i < SPCH_MAXEVENTS; i++) {
         if (i == index) {
             continue;
         }
-        if (!gVoxEvents.voices[i].active || gVoxEvents.voices[i].slot != slot || gVoxEvents.voices[i].busy != 0) {
+        if (!gVoxEvents.events[i].active || gVoxEvents.events[i].channel != channel || gVoxEvents.events[i].linked != 0) {
             continue;
         }
-        unsigned int otherAge = gVoxEvents.voices[i].age;
-        unsigned int otherSub = gVoxEvents.voices[i].sub;
+        unsigned int otherAge = gVoxEvents.events[i].time;
+        unsigned int otherSub = gVoxEvents.events[i].subtime;
         if (otherAge < age || (otherAge == age && otherSub < sub)) {
-            if (((gVoxEvents.voices[i].sound->flags >> 2) & 1) == 0) {
+            if (((gVoxEvents.events[i].event->flags >> VOXEVENT_KEEP) & 1) == 0) {
                 iSPCH_ClearEvent(i);
             }
-        } else if (gVoxEvents.voices[i].sound->priority == 100) {
-            if (gVoxEvents.voices[i].slot == slot) {
-                gVoxEvents.stolen = 1;
+        } else if (gVoxEvents.events[i].event->priority == 100) {
+            if (gVoxEvents.events[i].channel == channel) {
+                gVoxEvents.urgent = 1;
             }
         }
     }
@@ -567,12 +569,12 @@ void iSPCH_ClearOldEvents(int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_Callback_EventRule);
 #ifdef SKIP_ASM
-int iSPCH_Callback_EventRule(int a)
+int iSPCH_Callback_EventRule(int key)
 {
     int result = 1;
 
     if (gCallbacks.eventRule != 0) {
-        result = gCallbacks.eventRule(a);
+        result = gCallbacks.eventRule(key);
     }
     return result;
 }
@@ -583,7 +585,7 @@ INCLUDE_ASM("lib/spch/spchevnt", SPCH_PlayLastEvent);
 void SPCH_PlayLastEvent(int index)
 {
     if (iSPCH_CheckLastEventIndex(index)) {
-        int last = gVoxEvents.b[index];
+        int last = gVoxEvents.last[index];
         iSPCH_InitSentenceChoice();
         int chosen = iSPCH_ChooseSingleSentence(last);
         iSPCH_ClearEvent(last);
@@ -623,24 +625,23 @@ void SPCH_PlaySpeech(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_Choose);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
-int SPCH_Choose(int slot)
+int SPCH_Choose(int channel)
 {
     int done = 0;
     int result = 0;
 
-    if (gVoxEvents.counts[slot] != 0) {
+    if (gVoxEvents.counts[channel] != 0) {
         int event;
         int next;
 
         do {
             EventKey key;
 
-            event = iSPCH_ChooseEvent(slot);
+            event = iSPCH_ChooseEvent(channel);
             if (event < 0) {
                 return result;
             }
-            key = *reinterpret_cast<EventKey*>(gVoxEvents.voices[event].data);
+            key = *reinterpret_cast<EventKey*>(gVoxEvents.events[event].data);
             if (iSPCH_Callback_EventRule(reinterpret_cast<int>(&key)) == 1) {
                 done = 1;
             } else {
@@ -652,7 +653,7 @@ int SPCH_Choose(int slot)
         iSPCH_InitSentenceChoice();
         do {
             result = iSPCH_ChooseSingleSentence(next);
-            next = gVoxEvents.voices[next].next;
+            next = gVoxEvents.events[next].next;
         } while (next != -1 && result != 0);
         iSPCH_ClearEvent(event);
     }
@@ -670,9 +671,9 @@ int SPCH_ChooseSpeech(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_SetFilter);
 #ifdef SKIP_ASM
-void SPCH_SetFilter(int value, int index)
+void SPCH_SetFilter(int filter, int channel)
 {
-    gFilterSetting[index] = value;
+    gFilterSetting[channel] = filter;
 }
 #endif
 
@@ -680,39 +681,39 @@ INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventDatInfo);
 #ifdef SKIP_ASM
 void SPCH_GetEventDatInfo(VoxDat* bank, int* a, int* b)
 {
-    *a = bank->b8;
-    *b = bank->b9;
+    *a = bank->Unknown08;
+    *b = bank->datId;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC750);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_PostParm);
 #ifdef SKIP_ASM
-void func_002BC750(int key, int value)
+void iSPCH_PostParm(int parm, int mask)
 {
-    gSpchNotedParm = key;
-    gSpchNotedMask = value;
+    gSpchPostedParm = parm;
+    gSpchPostedMask = mask;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC768);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_GetPostedParm);
 #ifdef SKIP_ASM
-int func_002BC768(int key)
+int iSPCH_GetPostedParm(int parm)
 {
     int result = 0;
 
-    if (gSpchNotedParm == key) {
-        result = gSpchNotedMask;
+    if (gSpchPostedParm == parm) {
+        result = gSpchPostedMask;
     }
     return result;
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC788);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearPostedParm);
 #ifdef SKIP_ASM
-void func_002BC788(void)
+void iSPCH_ClearPostedParm(void)
 {
-    gSpchNotedParm = -1;
-    gSpchNotedMask = 0;
+    gSpchPostedParm = -1;
+    gSpchPostedMask = 0;
 }
 #endif
 
