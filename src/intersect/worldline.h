@@ -1,22 +1,8 @@
 #ifndef INTERSECT_WORLDLINE_H
 #define INTERSECT_WORLDLINE_H
 
+#include "intersect/patchrecord.h"
 #include "intersect/worldinttypes.h"
-
-// A terrain patch (SSX 3 name). Only the members used here: the x, y, z and w control rows multiplied by the
-// bicubic basis (SSX 3 names).
-struct tPatchRecord {
-    /* 0x000 */ char Unknown00[0x50];
-    /* 0x050 */ t4Matrix m_fBm0;
-    /* 0x090 */ t4Matrix m_fBm1;
-    /* 0x0D0 */ t4Matrix m_fBm2;
-    /* 0x110 */ t4Matrix m_fBm3;
-    /* 0x150 */ t3Vector m_fvMin; // the bounding box
-    /* 0x15C */ t3Vector m_fvMax;
-    /* 0x168 */ char Unknown168[0x40];
-    /* 0x1A8 */ int Unknown1A8; // the surface type
-    /* 0x1AC */ int Unknown1AC;
-};
 
 // A line segment test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0xA0.
 class cWorldLine : public cWorldIntersectType {

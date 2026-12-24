@@ -12,6 +12,6 @@
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("path/pathempty6", func_00196E58);
+INCLUDE_ASM("path/patheditor6", func_00196E58);
 
-INCLUDE_RODATA("path/pathempty6", D_0038C100);
+INCLUDE_RODATA("path/patheditor6", D_0038C100);

@@ -147,7 +147,7 @@ public:
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
     // Descriptive name: how many models the list has.
-    int getNumModels() { return Unknown64.Unknown000; }
+    int getNumModels() { return Unknown64.NumEntries; }
     // Descriptive name: the index of the model with an id.
     int findModel(int value) { return Unknown64.findId(value); }
     // Descriptive name: the id of a model by its index.

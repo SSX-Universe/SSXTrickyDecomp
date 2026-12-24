@@ -297,7 +297,7 @@ void cBoarder::update()
         const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float target = 0.0f;
         if (MotionState == MS_Ground) {
-            target = surface->Unknown28;
+            target = surface->RideHeight;
         }
         Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
         float angle = 0.0f;
@@ -379,7 +379,7 @@ void cBoarder::update()
             resetToPath(101.46069f);
             AirBounceyFactor = 0.0f;
         }
-        if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->Unknown0C - 10000.0f) {
+        if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->BBoxMin[2] - 10000.0f) {
             Unknown304 = 1;
             resetToPath(101.46069f);
         }
@@ -1055,7 +1055,7 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     if (((EventMask & ~PrevEventMask) >> event->Type) & 1) {
         if (cAppMan::TheAppMan->Game->LessonMan) {
             if (event->Type == 0x10) {
-                cAppMan::TheAppMan->Game->LessonMan->func_0014D928(event->Arg);
+                cAppMan::TheAppMan->Game->LessonMan->onEvent(event->Arg);
             }
             if (event->Type == PE_FinishLine) {
                 cAppMan::TheAppMan->Game->LessonMan->onFinishLine();
@@ -1834,18 +1834,18 @@ static inline int clamp(int x, int low, int high)
 
 // Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
 // cAIWorld::requestCellsAround has the first in line too.
-static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
+static inline int getCell(const cCourseRefMan& man, int x, int y)
 {
-    x = clamp(x, 0, man.Table->Unknown2C - 1);
-    y = clamp(y, 0, man.Table->Unknown30 - 1);
-    return y * man.Table->Unknown2C + x;
+    x = clamp(x, 0, man.Table->TGroupWidth - 1);
+    y = clamp(y, 0, man.Table->TGroupHeigth - 1);
+    return y * man.Table->TGroupWidth + x;
 }
 
-static inline int getCellAt(const cAIUnknownRefMan& man, float x, float y)
+static inline int getCellAt(const cCourseRefMan& man, float x, float y)
 {
-    cPatchGroupTable* table = man.Table;
-    return getCell(man, EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1,
-        EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1);
+    tPS2TGroupData* table = man.Table;
+    return getCell(man, EA::Math::floatToInt((x - table->BBoxMin[0] + table->TGroupSize) / table->TGroupSize) - 1,
+        EA::Math::floatToInt((y - table->BBoxMin[1] + table->TGroupSize) / table->TGroupSize) - 1);
 }
 
 INCLUDE_ASM("ai/boarder", updateGridCell__8cBoarder);

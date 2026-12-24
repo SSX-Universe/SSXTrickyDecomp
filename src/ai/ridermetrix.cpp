@@ -1692,7 +1692,7 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
     tTrickBook* info = gGameData.getTrickBook(id);
     if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
-                          &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Unknown4E8)->Name)) {
+                          &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Trick)->Name)) {
             cAppMan::TheAppMan->Game->LessonMan->markTrickDone();
         } else {
             cAppMan::TheAppMan->Game->LessonMan->onWrongTrick();

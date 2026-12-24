@@ -105,11 +105,11 @@ INCLUDE_ASM("sound/icepick/worldsound", CreateAudioGrid__11cWorldSound);
 // temporary block with room for four links per instance, then in one of the size that was used.
 int cWorldSound::CreateAudioGrid()
 {
-    Width = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->Unknown2C : 0;
-    Height = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->Unknown30 : 0;
+    Width = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->TGroupWidth : 0;
+    Height = gCourseData.Resolver.RefMan.Table ? gCourseData.Resolver.RefMan.Table->TGroupHeigth : 0;
     Cells = new ("AudioTGroups", 0) tAudioGridCell[Width * Height];
-    Origin = t2Vector(gCourseData.Resolver.RefMan.Table->Unknown04, gCourseData.Resolver.RefMan.Table->Unknown08);
-    CellSize = gCourseData.Resolver.RefMan.Table->Unknown28;
+    Origin = t2Vector(gCourseData.Resolver.RefMan.Table->BBoxMin[0], gCourseData.Resolver.RefMan.Table->BBoxMin[1]);
+    CellSize = gCourseData.Resolver.RefMan.Table->TGroupSize;
     int i;
     int j;
     // As in retail, a cell's X comes from its row and its Y from its column.
@@ -291,8 +291,8 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
             }
         }
     }
-    int lastX = gCourseData.Resolver.RefMan.Table->Unknown2C - 1;
-    int lastY = gCourseData.Resolver.RefMan.Table->Unknown30 - 1;
+    int lastX = gCourseData.Resolver.RefMan.Table->TGroupWidth - 1;
+    int lastY = gCourseData.Resolver.RefMan.Table->TGroupHeigth - 1;
     for (i = 0; i < 2; i++) {
         if (range[i][0] > lastX) {
             range[i][0] = lastX;

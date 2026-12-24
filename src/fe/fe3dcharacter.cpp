@@ -111,7 +111,7 @@ void cFE3DCharacter::startLoad()
     tBoarderLoadFlags flags;
     flags.setForFrontEnd();
     Boarder->setEntry(Rider, Entry);
-    LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+    LoadHandle = cAppMan::TheAppMan->FE3D->BoarderLoader->startLoad(Boarder, 1, flags);
     Anim = kCharacterAnim_None;
     BodyChanged = 0;
     BoardChanged = 0;
@@ -124,7 +124,7 @@ void cFE3DCharacter::cancelLoad()
 {
     Boarder->func_00116A18(1);
     if (LoadHandle >= 0) {
-        cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+        cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
         LoadHandle = -1;
     }
 }
@@ -190,7 +190,7 @@ void cFE3DCharacter::render(int value)
         if (Place >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
             rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
-            axis = fe->Unknown60;
+            axis = fe->CharacterOffset;
             matrix.translate(axis);
         }
         t4Matrix body = matrix;
@@ -271,7 +271,7 @@ void cFE3DCharacter::update()
 {
     if (BodyChanged || BoardChanged) {
         if (LoadHandle >= 0) {
-            cAppMan::TheAppMan->FE3D->Unknown18->cancel(LoadHandle);
+            cAppMan::TheAppMan->FE3D->BoarderLoader->cancel(LoadHandle);
             LoadHandle = -1;
         } else {
             tBoarderLoadFlags flags;
@@ -280,13 +280,13 @@ void cFE3DCharacter::update()
             flags.Unknown11 = BodyChanged;
             fillEntry();
             Boarder->setEntry(Rider, Entry);
-            LoadHandle = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
+            LoadHandle = cAppMan::TheAppMan->FE3D->BoarderLoader->startLoad(Boarder, 1, flags);
             BoardChanged = 0;
             BodyChanged = 0;
         }
     }
     if (LoadHandle >= 0) {
-        cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->Unknown18;
+        cAsyncBdrLoad* loader = cAppMan::TheAppMan->FE3D->BoarderLoader;
         if (loader->isLoaded(LoadHandle)) {
             loader->finishLoad(LoadHandle);
             loader->cancel(LoadHandle);

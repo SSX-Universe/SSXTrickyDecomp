@@ -233,4 +233,12 @@ public:
     /* 0xFC */ cInput::tAxis Analogs[kISAxis_Num];
 };
 
+// Descriptive names: give a control or an axis what a button map file has for it, and set the buttons that are shown for it.
+#define setMappedButtons(input, parser, state) \
+    input->setButtons(state, parser.getBoolButtons(state - kIS_Antic), parser.getBoolOthers(state - kIS_Antic))
+#define setMappedShownButtons(input, parser, state) \
+    input->setShownButtons(state, parser.getBoolButtons(state - kIS_Antic))
+#define setMappedAxis(input, parser, axis) \
+    input->setAxis(axis, parser.getAnalogInputs(axis), parser.getAnalogInverted(axis))
+
 #endif /* INPUT_INPUT_H */

@@ -45,7 +45,7 @@ void cStartScreen::gainFocus()
     MemCard = cMemCard::CreateInstance();
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
-    graphics->SetScreenBrightness(0.0f);
+    graphics->SetLastPictureWeight(0.0f);
     StateTimer = 0;
     HasCardChanged = 0;
     HasSettingsFile = 0;

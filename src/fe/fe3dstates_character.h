@@ -19,28 +19,28 @@
 // are placeholders.
 
 // Descriptive name: starts the music of the character screens.
-void enterCustomBody(tFE3DUnknown70* manager);
+void enterCustomBody(tFE3DStage* stage);
 // Descriptive name: starts the music of the character screens.
-void enterCharacterAccept(tFE3DUnknown70* manager);
+void enterCharacterAccept(tFE3DStage* stage);
 // Descriptive name: says the line of the character's menu and starts its music.
-void enterCharacterModify(tFE3DUnknown70* manager);
+void enterCharacterModify(tFE3DStage* stage);
 // Descriptive name: says the line of a character.
-void sayCharacter(tFE3DUnknown70* manager, int value);
+void sayCharacter(tFE3DStage* stage, int value);
 // Descriptive name: shows the five characters around the chosen one.
 void showCharactersAround(void* scene, int a, int b, int c);
 // Descriptive name: says the line of the choice of the body.
-void sayCustomBodyLine(tFE3DUnknown70* manager);
+void sayCustomBodyLine(tFE3DStage* stage);
 // Descriptive name: says the line of the choice of the board.
-void sayCustomBoardLine(tFE3DUnknown70* manager);
+void sayCustomBoardLine(tFE3DStage* stage);
 // Descriptive name: says the line of the rider's profile.
-void sayRiderProfileLine(tFE3DUnknown70* manager);
+void sayRiderProfileLine(tFE3DStage* stage);
 // Descriptive name: says the line of the trick book.
-void sayTrickBookLine(tFE3DUnknown70* manager);
+void sayTrickBookLine(tFE3DStage* stage);
 // Descriptive name: says the line of the user's name.
-void sayUserNameLine(tFE3DUnknown70* manager);
+void sayUserNameLine(tFE3DStage* stage);
 #include "main/raceprogress.h"
 // Descriptive name: says the line of the character select and starts its music.
-void enterCharacterSelect(tFE3DUnknown70* manager);
+void enterCharacterSelect(tFE3DStage* stage);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
 // Descriptive name: the colour of the scores at an index.

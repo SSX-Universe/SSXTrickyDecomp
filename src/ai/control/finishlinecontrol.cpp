@@ -84,7 +84,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                     scheduleBadReaction(1);
                 }
             } else if (roster.Mode == kGameModeLesson) {
-                if (cAppMan::TheAppMan->Game->LessonMan->Unknown64) {
+                if (cAppMan::TheAppMan->Game->LessonMan->TrickDone) {
                     scheduleGoodReaction(1, 0.0f);
                 } else {
                     scheduleBadReaction(1);
@@ -187,11 +187,11 @@ void cResetWaitControl::update(const tControlCmd& cmd)
     if (cResetWaitControlState::Unknown08 > 0.8f) {
         cReplay* replay = cAppMan::TheAppMan->Game->Replay;
         if (replay && replay->isPlayback() && gReplayCameraRider == AIIndex) {
-            if (gReplayCamera.isScriptPlaying() || gReplayCamera.Unknown03C) {
+            if (gReplayCamera.isScriptPlaying() || gReplayCamera.IsWaiting) {
                 gReplayCamera.stopScript(1);
             }
             if (cAppMan::TheAppMan->Game->Views[0].Camera->isScriptPlaying() ||
-                cAppMan::TheAppMan->Game->Views[0].Camera->Unknown03C) {
+                cAppMan::TheAppMan->Game->Views[0].Camera->IsWaiting) {
                 cAppMan::TheAppMan->Game->Views[0].Camera->stopScript(1);
             }
         }

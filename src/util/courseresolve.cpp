@@ -7,6 +7,8 @@
 #include "bx/appman.h"
 #include "util/courseresolve.h"
 #include "filesys_internal.h"
+#include "intersect/patchrecord.h"
+#include "object/materialrecord.h"
 #include "object/objunknown346488.h"
 #include "stdio.h"
 #include "realmem.h"
@@ -125,7 +127,7 @@ int cCourseResolvers::load(const char* name)
     }
     void* file = FILE_loadpack(path, 0);
     if (!resolveModel(this, resolve, file, shapes, index)) {
-        func_00255DF0(resolve, static_cast<tPS2CourseData*>(file));
+        ResolveDataDMA(resolve, static_cast<tResolveFile*>(file));
     }
     return index;
 }
@@ -181,34 +183,34 @@ INCLUDE_ASM("util/courseresolve", setTextures__16cCourseResolversP14cCourseResol
 void cCourseResolvers::setTextures(cCourseResolve* resolve, const char* path)
 {
     int* textures;
-    if (!loadShapeTextures(reinterpret_cast<cAIUnknownRefMan*>(&gCourseData), path, &textures)) {
+    if (!loadShapeTextures(reinterpret_cast<cCourseRefMan*>(&gCourseData), path, &textures)) {
         return;
     }
-    cAIUnknownRefMan* man = reinterpret_cast<cAIUnknownRefMan*>(resolve);
-    int materials = man->Header->Unknown14;
+    cCourseRefMan* man = reinterpret_cast<cCourseRefMan*>(resolve);
+    int materials = man->Header->NumMaterials;
     for (int i = 0; i < materials; i++) {
-        tAIUnknownRef48* material = man->getMaterial(i);
+        tMaterialRecord* material = man->getMaterial(i);
         for (int j = 0; j < 4; j++) {
-            if (material->Unknown00[j] >= 0) {
-                material->Unknown00[j] = textures[material->Unknown00[j]];
+            if (material->Textures[j] >= 0) {
+                material->Textures[j] = textures[material->Textures[j]];
             }
         }
-        tTextureList* flip = material->Unknown44Textures;
+        tTextureList* flip = material->TextureFlipList;
         if (flip) {
             int* texture = flip->Textures;
             for (int k = 0; k < flip->Count; k++) {
                 *texture = textures[*texture];
                 texture++;
             }
-            material->Unknown00[0] = flip->Textures[0];
+            material->Textures[0] = flip->Textures[0];
         }
     }
-    int patches = man->Header->Unknown08;
+    int patches = man->Header->NumPatches;
     for (int n = 0; n < patches; n++) {
-        tAIUnknownRef1C0* patch = man->getPatch(n);
+        tPatchRecord* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
-            if (patch->Unknown1B0[m] >= 0 && ((patch->Unknown1AC >> (m * 3)) & 7) != 5) {
-                patch->Unknown1B0[m] = textures[patch->Unknown1B0[m]];
+            if (patch->m_sTextures[m] >= 0 && ((patch->m_iFlags >> (m * 3)) & 7) != PATCH_TEXTURE_LIGHTMAP) {
+                patch->m_sTextures[m] = textures[patch->m_sTextures[m]];
             }
         }
     }

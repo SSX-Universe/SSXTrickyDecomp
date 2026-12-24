@@ -117,7 +117,6 @@ struct CODEXABOUT {
 
 INCLUDE_ASM("util/huffread", HUFF_decompress__FPUcT0);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 {
     unsigned int type;
@@ -525,7 +524,7 @@ int HUFF_size(const void* compresseddata)
 
 INCLUDE_ASM("util/huffread", HUFF_decode);
 #ifdef SKIP_ASM
-// SSX 3's HUFF_decode: decompresses src into dst and returns the decompressed size.
+// Returns the size of the decompressed data.
 int HUFF_decode(const void* src, int unused, void* dst)
 {
     return HUFF_decompress(static_cast<unsigned char*>(const_cast<void*>(src)), static_cast<unsigned char*>(dst));

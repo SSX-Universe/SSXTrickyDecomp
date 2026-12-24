@@ -241,7 +241,7 @@ void cPS2GraphicsMan::Init()
     FilterEnabled = true;
     FilterBrightness = 1.0f;
     SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
-    SetScreenBrightness(0.0f);
+    SetLastPictureWeight(0.0f);
     SetTVDisplayFormat(GM_FULLSCREEN);
     ModelSort = MODELSORT_DEPTH;
     SetDisplayMode(512, 448, 24, 24);
@@ -1746,27 +1746,27 @@ tRGB cPS2GraphicsMan::GetRGBScale()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", SetScreenBrightness__15cPS2GraphicsManf);
+INCLUDE_ASM("render/ps2graphicsman", SetLastPictureWeight__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::SetScreenBrightness(float brightness)
+void cPS2GraphicsMan::SetLastPictureWeight(float weight)
 {
     float low = 0.0f;
     float high = 1.0f;
     float level;
-    if (brightness < low) {
+    if (weight < low) {
         level = low;
-    } else if (high < brightness) {
+    } else if (high < weight) {
         level = high;
     } else {
-        level = brightness;
+        level = weight;
     }
     ScreenFade = static_cast<unsigned int>((1.0f - level) * 128.0f);
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", GetScreenBrightness__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", GetLastPictureWeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-float cPS2GraphicsMan::GetScreenBrightness()
+float cPS2GraphicsMan::GetLastPictureWeight()
 {
     return 1.0f - static_cast<float>(ScreenFade) * (1.0f / 128.0f);
 }
@@ -2117,7 +2117,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
     }
     const tModelMesh* mesh = model->m_Meshes;
     for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-        const tMeshQuadRecord* data = mesh->Data;
+        const tPS2Mesh* data = mesh->MeshLodHi;
         if (!data || !data->NumContexts) {
             continue;
         }
@@ -2125,8 +2125,8 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
             matrix = meshMats[i].scale(scale) * transform;
         }
         for (int j = 0; j < data->NumContexts; j++) {
-            const tMeshQuadContext* context = data->Contexts[j];
-            const tMaterialRecord* material = materialList[context->Material].m_pMaterial;
+            const tPS2MeshContext* context = data->Contexts[j];
+            const tMaterialRecord* material = materialList[context->MaterialIndex].m_pMaterial;
             SetTexture(material->Textures[0], 0);
             if (material->Flags & MATERIAL_SORTED) {
                 if (ModelSort) {
@@ -2184,10 +2184,10 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tMeshQuadRecordP8t3VectorT2P8t2Vector);
+INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC8tPS2MeshP8t3VectorT2P8t2Vector);
 #ifdef SKIP_ASM
 // Unpacks the four corners of a mesh's first context: vertices, normals and UVs (4.12 fixed point).
-void cPS2GraphicsMan::GetMeshQuad(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs)
+void cPS2GraphicsMan::GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs)
 {
     const char* data = mesh->Contexts[0]->Data;
     const short* packedUvs = reinterpret_cast<const short*>(data + 0x90);

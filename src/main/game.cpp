@@ -131,8 +131,8 @@ void cGame::Init()
     } else {
         Replay = 0;
     }
-    SnowCache = new ("SnowCache", 0x80000000) cAIUnknown24;
-    SnowCache->initSurfaces();
+    SnowCache = new ("SnowCache", 0x80000000) cSurfPropCache;
+    SnowCache->init();
     OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
     CourseIndex = cAppMan::TheAppMan->Unknown64.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
@@ -235,7 +235,7 @@ cGame::~cGame()
     delete AI;
     deleteViews();
     delete VideoStreamMan;
-    SnowCache->func_002575B0();
+    SnowCache->purge();
     delete SnowCache;
     CourseConf = 0;
     WorldConf->func_00259028();
@@ -429,10 +429,10 @@ void cGame::updateViews()
         t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
         matrix.transpose();
         Views[i].View.Matrix = matrix;
-        Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->Unknown18 * 0.5f, 1.3962634f);
+        Views[i].View.HalfFieldOfView = bracket(0.054831136f, shot->FieldOfView * 0.5f, 1.3962634f);
         Views[i].View.Position = t4Vector(shot->Position, 1.0f);
         Views[i].View.NearPlane = shot->NearPlane < 1.0f ? 1.0f : shot->NearPlane;
-        Views[i].View.Brightness = shot->Brightness;
+        Views[i].View.LastPicture = shot->LastPicture;
     }
 }
 #endif
@@ -596,7 +596,7 @@ void cGame::restart()
         getView(i)->Camera->reset();
     }
     getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (Replay) {
         Replay->reset();
     }
@@ -623,7 +623,7 @@ void restartRace(cGame* game)
         game->getView(i)->Camera->reset();
     }
     game->getView(0)->Camera->stopScript(1);
-    startBlack();
+    holdPicture();
     if (game->Replay) {
         game->Replay->reset();
     }
@@ -946,9 +946,9 @@ INCLUDE_ASM("main/game", getHalfFieldOfView__5cGame);
 
 INCLUDE_ASM("main/game", getHalfFieldOfView__5cGamei);
 
-INCLUDE_ASM("main/game", setViewBrightness__5cGamef);
+INCLUDE_ASM("main/game", setLastPicture__5cGamef);
 
-INCLUDE_ASM("main/game", getViewBrightness__5cGame);
+INCLUDE_ASM("main/game", getLastPicture__5cGame);
 
 INCLUDE_ASM("main/game", getNearPlane__5cGame);
 

@@ -340,7 +340,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             *result = info;
         }
         t4Vector normal = info.Inorm;
-        world.setUnknown2E0(normal);
+        world.setIgnoredNormal(normal);
         depth = terrainIntersect(&gCourseData, &world, &info, 0);
         if (depth > 0.0f) {
             float along = info.Inorm * normal;
@@ -366,12 +366,12 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             }
         }
     }
-    world.setUnknown2F0(1);
+    world.setFrontOnly(true);
     depth = staticObjectIntersect(&gCourseData, &world, &info);
     if (depth > 0.0f) {
         info.Inorm = !(info.Inorm - info.Inorm * GroundNormal * GroundNormal);
         tInstanceRecord* inst = info.Inst;
-        if (inst->m_iFlags & 0x80) {
+        if (inst->m_iFlags & INST_SOLID) {
             t4Vector push = depth * info.Inorm;
             Body.func_00110830(push);
             Unknown470.ApplyOffset(push);
@@ -384,7 +384,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
             collide.Vel = ~Body.Vel;
             onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(static_cast<cBoarder*>(this)),
                           reinterpret_cast<const tScriptPose*>(&collide), reinterpret_cast<const tScriptPose*>(&info));
-            if (inst->m_iFlags & 0x80) {
+            if (inst->m_iFlags & INST_SOLID) {
                 addNormalDivergence(info.Inorm);
                 Body.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
             }

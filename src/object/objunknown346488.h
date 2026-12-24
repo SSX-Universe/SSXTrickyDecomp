@@ -127,9 +127,9 @@ inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 // Adds a point's cell, counted from 1, and the two before it in each direction, and keeps the range inside the course.
 inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, int& maxY)
 {
-    const cPatchGroupTable* table = gCourseData.Resolver.RefMan.Table;
-    int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28);
+    const tPS2TGroupData* table = gCourseData.Resolver.RefMan.Table;
+    int column = EA::Math::floatToInt((x - table->BBoxMin[0] + table->TGroupSize) / table->TGroupSize);
+    int row = EA::Math::floatToInt((y - table->BBoxMin[1] + table->TGroupSize) / table->TGroupSize);
     if (column - 2 < minX) {
         minX = column - 2;
     }
@@ -145,14 +145,14 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
     if (minX < 0) {
         minX = 0;
     }
-    if (table->Unknown2C - 1 < maxX) {
-        maxX = table->Unknown2C - 1;
+    if (table->TGroupWidth - 1 < maxX) {
+        maxX = table->TGroupWidth - 1;
     }
     if (minY < 0) {
         minY = 0;
     }
-    if (table->Unknown30 - 1 < maxY) {
-        maxY = table->Unknown30 - 1;
+    if (table->TGroupHeigth - 1 < maxY) {
+        maxY = table->TGroupHeigth - 1;
     }
 }
 

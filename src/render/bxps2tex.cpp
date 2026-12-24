@@ -89,17 +89,17 @@ INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 void cPS2TexMan::UpdateLodSettings()
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game && game->CourseConf && game->CourseConf->Unknown68) {
+    if (game && game->CourseConf && game->CourseConf->HasMipSettings) {
         float bias;
         if (game->NumViews == 1) {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown70;
-            bias = -(logf(game->CourseConf->Unknown6C) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->MipShift;
+            bias = -(logf(game->CourseConf->MipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         } else {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown78;
-            bias = -(logf(game->CourseConf->Unknown74) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->SplitMipShift;
+            bias = -(logf(game->CourseConf->SplitMipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         }
     } else {

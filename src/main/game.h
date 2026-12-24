@@ -29,14 +29,14 @@ class cReplay;
 class cFont;
 class cVideoStreamMan;
 
-// Descriptive name: what a view draws with: where its camera is, how it is turned, what it sees and how bright.
+// Descriptive name: what a view draws with: where its camera is, how it is turned, what it sees and how much of the last picture stays.
 class cRenderView {
 public:
     /* 0x00 */ t4Vector Position;
     /* 0x10 */ t4Matrix Matrix; // from the world into the camera's space
     /* 0x50 */ float HalfFieldOfView; // in radians
     /* 0x54 */ float NearPlane;
-    /* 0x58 */ float Brightness;
+    /* 0x58 */ float LastPicture; // how much of the last picture stays on the screen, 0 to 1
 };
 
 // Descriptive name: a part of the screen that shows one rider. Two players have one each.
@@ -56,7 +56,7 @@ struct tGameView {
         View.Matrix = v.View.Matrix;
         View.HalfFieldOfView = v.View.HalfFieldOfView;
         View.NearPlane = v.View.NearPlane;
-        View.Brightness = v.View.Brightness;
+        View.LastPicture = v.View.LastPicture;
     }
     tGameView& operator=(const tGameView& v)
     {
@@ -67,7 +67,7 @@ struct tGameView {
         View.Matrix = v.View.Matrix;
         View.HalfFieldOfView = v.View.HalfFieldOfView;
         View.NearPlane = v.View.NearPlane;
-        View.Brightness = v.View.Brightness;
+        View.LastPicture = v.View.LastPicture;
         return *this;
     }
 };
@@ -139,10 +139,10 @@ public:
     cRenderView* getCurrentRenderView() { return &getCurrentView()->View; }
     // Descriptive name: the near plane of the view being drawn.
     float getNearPlane() { return getCurrentView()->View.NearPlane; }
-    // Descriptive name: the brightness of the view being drawn.
-    float getViewBrightness() { return getCurrentView()->View.Brightness; }
-    // Descriptive name: sets the brightness of the view being drawn.
-    void setViewBrightness(float value) { getCurrentView()->View.Brightness = value; }
+    // Descriptive name: how much of the last picture stays in the view being drawn.
+    float getLastPicture() { return getCurrentView()->View.LastPicture; }
+    // Descriptive name: sets how much of the last picture stays in the view being drawn.
+    void setLastPicture(float value) { getCurrentView()->View.LastPicture = value; }
     // Descriptive name: half the angle a view sees, in radians.
     float getHalfFieldOfView(int index) { return getView(index)->View.HalfFieldOfView; }
     // Descriptive name: half the angle the view being drawn sees, in radians.
@@ -218,7 +218,7 @@ public:
     /* 0x18 */ cPreAI* PreAI;
     /* 0x1C */ cAI* AI; // the riders and the state of the race
     /* 0x20 */ cPostAI* PostAI;
-    /* 0x24 */ cAIUnknown24* SnowCache;
+    /* 0x24 */ cSurfPropCache* SnowCache;
     /* 0x28 */ cWorldConf* WorldConf;
     /* 0x2C */ cCourseConf* CourseConf; // the entry of WorldConf for this course
     /* 0x30 */ cOverlapMan* OverlapMan;
