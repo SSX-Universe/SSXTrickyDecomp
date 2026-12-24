@@ -1280,7 +1280,7 @@ void cUVScrollNode::readScrollData()
     Unknown64 = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->Data) {
-            Unknown64 += mesh->Data->Unknown20;
+            Unknown64 += mesh->Data->NumContexts;
         }
     }
 }
@@ -1522,7 +1522,7 @@ void cTexFlip::init(tInstanceRecord* inst, int texIndex)
         if (material->TextureFlip) {
             tMaterialRecord* record = &MaterialBlock.MaterialRecords[i];
             MaterialBlock.Materials[i] = record;
-            record->Unknown40 = material->Unknown40;
+            record->Flags = material->Flags;
             for (int j = 1; j < 4; j++) {
                 // Retail clears the first record's, whichever material this is.
                 MaterialBlock.MaterialRecords[0].Textures[j] = -1;
@@ -1951,7 +1951,7 @@ void cFenceNode::setupFence()
     t3Vector normals[4];
     t2Vector quv[4];
     cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->Data, pos, normals, quv);
-    DrawScale = model->Unknown18;
+    DrawScale = model->Scale;
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
     }
@@ -2098,7 +2098,7 @@ void cFlagNode::setupFlag()
     t3Vector normals[4];
     t2Vector quv[4];
     cAppMan::TheAppMan->GraphicsMan->GetMeshQuad(mesh->Data, pos, normals, quv);
-    DrawScale = model->Unknown18;
+    DrawScale = model->Scale;
     if (DrawScale.Vector.X < 1.0f) {
         DrawScale.Vector.X = 1.0f;
     }
@@ -2353,7 +2353,7 @@ void loadCrowdTextures()
         material->Textures[1] = -1;
         material->Textures[2] = -1;
         material->Textures[3] = -1;
-        material->Unknown40 = 0x20001;
+        material->Flags = 0x20001;
         if (pack) {
             char name[32];
             sprintf(name, "crowd%02d", i);
@@ -2370,7 +2370,7 @@ void loadCrowdTextures()
             for (int j = 0; j < inst->m_MaterialBlock->NumMaterials; j++) {
                 const tMaterialRecord* picture = &gCrowdMaterials[BXrand() & 15];
                 tMaterialRecord* material = materials[j].m_pMaterial;
-                material->Unknown40 = 0x20001;
+                material->Flags = 0x20001;
                 material->Textures[0] = picture->Textures[0];
             }
         }
@@ -2663,34 +2663,34 @@ cMeshAnimNode::cMeshAnimNode(const int bucket, tInstanceRecord* inst, tMakeMeshA
         int frame = 0;
         anim->getFrameCount();
         for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-            if (mesh->Unknown10) {
-                int parentMesh = mesh->Unknown00;
+            if (mesh->Animation) {
+                int parentMesh = mesh->Parent;
                 if (parentMesh != -1) {
                     matrices[i] = *anim->getFrameMatrix(frame++) * matrices[parentMesh];
                 } else {
                     matrices[i] = *anim->getFrameMatrix(frame++);
                 }
             } else {
-                if (mesh->Unknown14) {
-                    matrices[i] = *mesh->Unknown14;
+                if (mesh->Matrix) {
+                    matrices[i] = *mesh->Matrix;
                 } else {
                     matrices[i] = t4Matrix::Identity;
                 }
-                if (mesh->Unknown00 != -1) {
-                    matrices[i] = matrices[i] * matrices[mesh->Unknown00];
+                if (mesh->Parent != -1) {
+                    matrices[i] = matrices[i] * matrices[mesh->Parent];
                 }
             }
         }
     } else {
         const tModelMesh* mesh = meshes;
         for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
-            if (mesh->Unknown14) {
-                matrices[i] = *mesh->Unknown14;
+            if (mesh->Matrix) {
+                matrices[i] = *mesh->Matrix;
             } else {
                 matrices[i] = t4Matrix::Identity;
             }
-            if (mesh->Unknown00 != -1) {
-                matrices[i] = matrices[i] * matrices[mesh->Unknown00];
+            if (mesh->Parent != -1) {
+                matrices[i] = matrices[i] * matrices[mesh->Parent];
             }
         }
     }

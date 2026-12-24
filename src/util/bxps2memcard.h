@@ -9,11 +9,11 @@ extern int gMcInfoFree; // its free space
 extern int gLastMcSyncResult;
 extern int gMcInfoFormat; // whether it is formatted
 
-// Descriptive name: the results of our own, beside the library's (cPS2MemCard::GetResult).
-enum {
-    kMCResult_CardError = -10, // the library's own errors of the card's hardware all become this one
-    kMCResult_ShortRead = -10001, // less was read than asked for
-    kMCResult_WrongCard = -10002, // not a PS2 memory card
+// Descriptive names: the game's own results of a call to the card, beside the library's sceMcRes* (cPS2MemCard::GetResult).
+enum tMemCardResult {
+    kMCResult_SystemError = -10, // the library's own errors of the card's hardware all become this one
+    kMCResult_ReadIncomplete = -10001, // less was read than asked for
+    kMCResult_WrongCardType = -10002, // not a PS2 memory card
 };
 
 // Descriptive name: what cPS2MemCard is doing. SetState starts it, Update waits for its end and goes on.
@@ -21,37 +21,37 @@ enum tMemCardState {
     kMC_Idle = 0, // nothing to do
     kMC_Error = 1, // a call failed: closes the file
     kMC_CloseAfterError = 2,
-    kMC_CheckDevice = 3,
-    kMC_CheckDeviceWait = 4,
-    kMC_GetDir = 5, // lists the saves on the card, 6 to 16
-    kMC_GetDirWait = 6,
-    kMC_FirstFile = 7, // looks at each save: is it whole?
+    kMC_GetInfo = 3,
+    kMC_WaitForInfo = 4,
+    kMC_StartGetDir = 5, // lists the saves on the card, 6 to 16
+    kMC_WaitForDir = 6,
+    kMC_CheckFiles = 7, // looks at each save: is it whole?
     kMC_OpenIconSys = 8,
     kMC_CloseIconSys = 9,
     kMC_ReadIconSys = 10,
-    kMC_FindSaveFile = 11,
+    kMC_FindSaveData = 11,
     kMC_FindListIcon = 12,
     kMC_FindCopyIcon = 13,
     kMC_FindDeleteIcon = 14,
     kMC_CloseBadIconSys = 15,
     kMC_NextFile = 16,
-    kMC_Format = 17, // formats the card
-    kMC_FormatWait = 18,
-    kMC_Delete = 19, // deletes a save, 54 to 59
-    kMC_Create = 20, // makes a save's folder and its icon, 36 to 43
-    kMC_Write = 21, // writes a save, 22 to 25 and 52
-    kMC_WriteOpen = 22,
-    kMC_WriteData = 23,
-    kMC_WriteClose = 24,
+    kMC_StartFormat = 17, // formats the card
+    kMC_WaitForFormat = 18,
+    kMC_StartDelete = 19, // deletes a save, 54 to 59
+    kMC_StartCreate = 20, // makes a save's folder and its icon, 36 to 43
+    kMC_StartWrite = 21, // writes a save, 22 to 25 and 52
+    kMC_OpenForWrite = 22,
+    kMC_Write = 23,
+    kMC_CloseWrite = 24,
     kMC_WriteDone = 25,
-    kMC_Read = 27, // reads a save, 28 to 31 and 53
-    kMC_ReadOpen = 28,
-    kMC_ReadData = 29,
-    kMC_ReadClose = 30,
+    kMC_StartRead = 27, // reads a save, 28 to 31 and 53
+    kMC_OpenForRead = 28,
+    kMC_Read = 29,
+    kMC_CloseRead = 30,
     kMC_ReadDone = 31,
-    kMC_Lookup = 34, // looks for a save
-    kMC_LookupWait = 35,
-    kMC_CreateDir = 36,
+    kMC_StartFindSlot = 34, // looks for a save
+    kMC_WaitForFindSlot = 35,
+    kMC_MakeDir = 36,
     kMC_CreateIconSys = 37,
     kMC_WriteIconSys = 38,
     kMC_CloseNewIconSys = 39,
@@ -59,7 +59,7 @@ enum tMemCardState {
     kMC_CreateListIcon = 41,
     kMC_WriteListIcon = 42,
     kMC_CloseListIcon = 43,
-    kMC_LoadCopyIcon = 44, // 44 to 51: for icons of their own, not used
+    kMC_LoadCopyIcon = 44, // 44 to 51: never reached, as all three icons are the same file
     kMC_CreateCopyIcon = 45,
     kMC_WriteCopyIcon = 46,
     kMC_CloseCopyIcon = 47,
@@ -69,7 +69,7 @@ enum tMemCardState {
     kMC_CloseDeleteIcon = 51,
     kMC_WriteWaiting = 52, // open, for more data or the end
     kMC_ReadWaiting = 53, // the same for reading
-    kMC_DeleteSaveFile = 54,
+    kMC_DeleteSaveData = 54,
     kMC_DeleteListIcon = 55,
     kMC_DeleteCopyIcon = 56,
     kMC_DeleteDeleteIcon = 57,

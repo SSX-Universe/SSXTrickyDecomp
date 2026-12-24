@@ -50,8 +50,6 @@ extern cBxCamera* gPlayerCameras[];
 #endif
 
 
-float angleDifference(float angle, float centre);
-
 // Descriptive name: loads the camera files if they are still to be loaded.
 void loadPendingCameraFiles();
 // Descriptive name: loads the camera data of the track, the common one and the scripts.

@@ -561,7 +561,7 @@ void cGameData::resetOptions()
     }
     takeSoundOptions();
     applyOptions();
-    Roster.Difficulty = 0;
+    Roster.Difficulty = kDifficultyEasy;
     Unknown3714[0] = 0;
     Unknown0004 = 0;
     func_00166C70();

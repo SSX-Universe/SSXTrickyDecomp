@@ -83,7 +83,7 @@ INCLUDE_ASM("fe/fe3dinput", isKeyC__FPCi);
 #ifdef SKIP_ASM
 int isKeyC(const int* key)
 {
-    return *key == 0x63;
+    return *key == 'c';
 }
 #endif
 
@@ -124,7 +124,7 @@ INCLUDE_ASM("fe/fe3dinput", isLowerRKey__FPCi);
 // Descriptive name: Whether the key is 0x72.
 int isLowerRKey(const int* key)
 {
-    return *key == 0x72;
+    return *key == 'r';
 }
 #endif
 
@@ -133,7 +133,7 @@ INCLUDE_ASM("fe/fe3dinput", isUpperRKey__FPCi);
 // Descriptive name: Whether the key is 0x52.
 int isUpperRKey(const int* key)
 {
-    return *key == 0x52;
+    return *key == 'R';
 }
 #endif
 
@@ -142,7 +142,7 @@ INCLUDE_ASM("fe/fe3dinput", isLowerLKey__FPCi);
 // Descriptive name: Whether the key is 0x6C.
 int isLowerLKey(const int* key)
 {
-    return *key == 0x6C;
+    return *key == 'l';
 }
 #endif
 
@@ -151,7 +151,7 @@ INCLUDE_ASM("fe/fe3dinput", isUpperLKey__FPCi);
 // Descriptive name: Whether the key is 0x4C.
 int isUpperLKey(const int* key)
 {
-    return *key == 0x4C;
+    return *key == 'L';
 }
 #endif
 
