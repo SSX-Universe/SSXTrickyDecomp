@@ -141,11 +141,11 @@ void cWipeOutMotion::resolve()
         if (Unknown08 > 0.1f) {
             if (animation == kAID_CC_CRUNCHCYCLE) {
                 RiderAnim.play(kAID_CT_CRUNCH2STRETCH, 0, PLAY_FROM_START);
-                AirPredictor.func_00123B10();
+                AirPredictor.startLaunchIntoAir();
             } else {
                 AirPredictor.updateTimes();
             }
-            if (AirPredictor.getUnknown08() > 0.1f && isSafeSurface(AirPredictor.getUnknown40())) {
+            if (AirPredictor.getAirTimeLeft() > 0.1f && isSafeSurface(AirPredictor.getLandSurface())) {
                 const t4Vector& landing = AirPredictor.GuessLandVelocity;
                 const t4Vector& normal = AirPredictor.GuessLandNormal;
                 float facing = Up * normal;
@@ -239,7 +239,7 @@ void cWipeOutMotion::loseFocus(int next)
     if (next != 6) {
         gpBXAudio->func_00218B68(this);
     }
-    func_00122D70();
+    endHighlight();
 }
 #endif
 
@@ -471,7 +471,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", playGetUpAnim__14cWipeOutMotion);
 void cWipeOutMotion::playGetUpAnim()
 {
     const float limit = 0.70710677f;
-    t4Vector pivot(Model.Skeletons[Model.PartSkeletons[0]].getUnknown108(), 0.0f);
+    t4Vector pivot(Model.Skeletons[Model.PartSkeletons[0]].getMiddle(), 0.0f);
     t4Vector before = Rotation.xform(pivot);
     t4Vector ahead = !(IntersectPos - Position);
     float side = Up * ahead;
@@ -638,7 +638,7 @@ bool cWipeOutMotion::findGround()
 {
     tIntersectInfo info;
     t4Vector reach = 400.0f * GroundNormal;
-    t4Vector offset = Rotation.xform(t4Vector(Model.Skeletons[Model.PartSkeletons[0]].getUnknown108(), 0.0f));
+    t4Vector offset = Rotation.xform(t4Vector(Model.Skeletons[Model.PartSkeletons[0]].getMiddle(), 0.0f));
     t4Vector centre = Position + offset - offset * GroundNormal * GroundNormal;
     cWorldLine line(centre - reach, centre + reach, 0.5f, kIntPrecision_Med);
     if (terrainIntersect(&gCourseData, &line, &info, 0) < 0.0f) {

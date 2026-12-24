@@ -36,6 +36,7 @@ struct tPolyModelMeshList {
     /* 0x4 */ int Count;
 };
 
+// Descriptive name: how many terrain groups the list of those in view has room for.
 enum { MAX_GROUPS_IN_VIEW = 162 };
 
 // Descriptive name: a list of the terrain's patch groups.

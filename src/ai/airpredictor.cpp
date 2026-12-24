@@ -21,7 +21,6 @@ cAirPredictor::cAirPredictor()
 
 INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 #ifdef SKIP_ASM
-// Clears the prediction (SSX 3's cAirPredictor::reset).
 void cAirPredictor::reset()
 {
     CurAirTime = 0.0f;
@@ -34,11 +33,11 @@ void cAirPredictor::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/airpredictor", func_00123B10__13cAirPredictor);
+INCLUDE_ASM("ai/airpredictor", startLaunchIntoAir__13cAirPredictor);
 #ifdef SKIP_ASM
-// Predicts the flight of a rider who leaves the ground: the time of its highest point, then where, when and how fast he
-// lands, from line tests along steps that grow (compare SSX 3's cAirPredictor::startLaunchIntoAir and simStep).
-void cAirPredictor::func_00123B10()
+// Predicts the flight of a rider who leaves the ground. First the time of its highest point, by halving the range it can be
+// in; then where, when and how fast they land, from line tests along steps that grow.
+void cAirPredictor::startLaunchIntoAir()
 {
     t4Vector position;
     t4Vector velocity;
@@ -48,7 +47,7 @@ void cAirPredictor::func_00123B10()
         float low = 0.0f;
         float high = 4.0f;
         int i = 0;
-        time = 2.0f;
+        time = 2.0f; // seconds
         float range;
         do {
             position = Rider->Position;
@@ -116,7 +115,6 @@ void cAirPredictor::func_00123B10()
 
 INCLUDE_ASM("ai/airpredictor", updateTimes__13cAirPredictor);
 #ifdef SKIP_ASM
-// Moves the prediction's times on by a frame.
 void cAirPredictor::updateTimes()
 {
     CurAirTime += 1.0f / 60.0f;
@@ -137,9 +135,9 @@ INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP14cBxReplayFr
 #ifdef SKIP_ASM
 void cAirPredictor::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    StateSize = 0x60;
+    StateSize = kStateSize;
     StateMarker = 0xDEADBEF9;
-    frame->write(reinterpret_cast<const char*>(this), 0x60);
+    frame->write(reinterpret_cast<const char*>(this), kStateSize);
 }
 #endif
 
@@ -147,7 +145,7 @@ INCLUDE_ASM("ai/airpredictor", readFromReplayFrame__13cAirPredictorP14cBxReplayF
 #ifdef SKIP_ASM
 void cAirPredictor::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    frame->read(reinterpret_cast<char*>(this), 0x60);
+    frame->read(reinterpret_cast<char*>(this), kStateSize);
 }
 #endif
 

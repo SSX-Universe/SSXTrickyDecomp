@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamesock/deci2packetlink.h"
-// Descriptive name: SSX 3 (descriptive): kCRC16Table at 0x00441D38.
+// Descriptive name.
 extern unsigned short kCRC16Table[256];
 
 #endif

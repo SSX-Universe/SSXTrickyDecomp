@@ -1,15 +1,19 @@
 #include "common.h"
 
+// How many of the last numbers iSPCH_Rand remembers. Descriptive name.
+#define NUMRECENTRANDS 32
+
 #ifdef SKIP_ASM
 #include "spch_internal.h"
 
 extern int gRandArrayIndex;
-extern unsigned short gRandArray[32][2];
+extern unsigned short gRandArray[NUMRECENTRANDS][2]; // each a number and its tag
 extern unsigned int seedX[6];
 #endif
 
 INCLUDE_ASM("lib/spch/spchrand", iSPCH_EACrandom);
 #ifdef SKIP_ASM
+// EA Canada's random number generator: a 192-bit number that is added to itself.
 unsigned int iSPCH_EACrandom(void)
 {
     unsigned int x = seedX[5] + seedX[4];
@@ -39,9 +43,9 @@ unsigned int iSPCH_EACrandom(void)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE768);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_SeedRandom);
 #ifdef SKIP_ASM
-void func_002BE768(unsigned int seed)
+void iSPCH_SeedRandom(unsigned int seed)
 {
     seedX[0] = (seed += 0xF22D0E56);
     seedX[1] = (seed += 0x96041893);
@@ -52,9 +56,10 @@ void func_002BE768(unsigned int seed)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE7D8);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_FindRecentRand);
 #ifdef SKIP_ASM
-int func_002BE7D8(unsigned short v, int n, unsigned short t)
+// How many numbers with this tag ago value came up, or -1 when it isn't among the last count of them.
+int iSPCH_FindRecentRand(unsigned short value, int count, unsigned short tag)
 {
     int pos;
     int found;
@@ -62,8 +67,8 @@ int func_002BE7D8(unsigned short v, int n, unsigned short t)
     int j;
     int done;
 
-    if (n > 32) {
-        n = 32;
+    if (count > NUMRECENTRANDS) {
+        count = NUMRECENTRANDS;
     }
     pos = gRandArrayIndex;
     found = -1;
@@ -71,10 +76,10 @@ int func_002BE7D8(unsigned short v, int n, unsigned short t)
     j = 0;
     done = 0;
     do {
-        if (i < n) {
-            if (gRandArray[pos][1] == t) {
+        if (i < count) {
+            if (gRandArray[pos][1] == tag) {
                 i++;
-                if (gRandArray[pos][0] == v) {
+                if (gRandArray[pos][0] == value) {
                     done = 1;
                     found = i - 1;
                 }
@@ -85,9 +90,9 @@ int func_002BE7D8(unsigned short v, int n, unsigned short t)
         pos--;
         j++;
         if (pos < 0) {
-            pos += 32;
+            pos += NUMRECENTRANDS;
         }
-        if (j > 32) {
+        if (j > NUMRECENTRANDS) {
             done = 1;
         }
     } while (!done);
@@ -95,11 +100,11 @@ int func_002BE7D8(unsigned short v, int n, unsigned short t)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE880);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_AddRecentRand);
 #ifdef SKIP_ASM
-void func_002BE880(unsigned short value, unsigned short tag)
+void iSPCH_AddRecentRand(unsigned short value, unsigned short tag)
 {
-    if (++gRandArrayIndex >= 32) {
+    if (++gRandArrayIndex >= NUMRECENTRANDS) {
         gRandArrayIndex = 0;
     }
     gRandArray[gRandArrayIndex][0] = value;
@@ -111,17 +116,19 @@ INCLUDE_ASM("lib/spch/spchrand", iSPCH_InitRandom);
 #ifdef SKIP_ASM
 void iSPCH_InitRandom(unsigned int seed)
 {
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < NUMRECENTRANDS; i++) {
         gRandArray[i][0] = 0xFFFF;
         gRandArray[i][1] = 0xFFFF;
     }
     gRandArrayIndex = 0;
-    func_002BE768(seed + (seed << 16));
+    iSPCH_SeedRandom(seed + (seed << 16));
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchrand", iSPCH_Rand);
 #ifdef SKIP_ASM
+// A random number below range. It tries to find one that hasn't come up lately with the same tag, but then returns the
+// number it tried last instead of the best one.
 int iSPCH_Rand(int range, int tag)
 {
     int lim = range / 2;
@@ -138,7 +145,7 @@ int iSPCH_Rand(int range, int tag)
     do {
         int found;
         v = (iSPCH_EACrandom() >> 16) * range >> 16;
-        found = func_002BE7D8(v, lim, tag);
+        found = iSPCH_FindRecentRand(v, lim, tag);
         if (found == -1) {
             best = v;
             stop = 1;
@@ -150,7 +157,7 @@ int iSPCH_Rand(int range, int tag)
             stop = 1;
         }
     } while (!stop);
-    func_002BE880(best, tag);
+    iSPCH_AddRecentRand(best, tag);
     return v;
 }
 #endif
@@ -158,4 +165,4 @@ int iSPCH_Rand(int range, int tag)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 unsigned int seedX[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64 };
 int gRandArrayIndex = 0;
-unsigned short gRandArray[32][2] = { { 0 } };
+unsigned short gRandArray[NUMRECENTRANDS][2] = { { 0 } };

@@ -1,8 +1,8 @@
 #ifndef MAIN_LOADMODULES_H
 #define MAIN_LOADMODULES_H
 
-// The loading screens (RTTI classes cFlakeSpinnerLoad and the eight screens derived from it). The file they were
-// written in isn't known (SSX 3 has no counterpart), so they sit in the header of their unit.
+// The loading screens: cFlakeSpinnerLoad and the eight screens derived from it. Descriptive file name (SSX 3 has no
+// counterpart); the names of the classes are EA's (RTTI).
 
 #include "asyncfile.h"
 #include "common.h"
@@ -32,12 +32,12 @@ struct tFloat4 {
     }
 };
 
-// Where a spinner flake is drawn (the 0x1C bytes at 0xB8 of every loading screen and the 0x1C-byte elements of the
-// array of the derived screens). Member names are descriptive guesses.
+// Descriptive name: a picture of a loading screen: a part of a texture and the size it is drawn at.
 struct tSpinnerSlot {
-    /* 0x00 */ int Id;
-    /* 0x04 */ float ScaleX;
+    /* 0x00 */ int Id; // the texture, or -1
+    /* 0x04 */ float ScaleX; // the size in pixels
     /* 0x08 */ float ScaleY;
+    // The corners in the texture, from 0 to 1. W and H are the second corner's place across and down.
     /* 0x0C */ float X;
     /* 0x10 */ float Y;
     /* 0x14 */ float W;
@@ -56,13 +56,13 @@ struct tSpinnerSlot {
 
 // A picture a loading screen takes from the picture archive.
 struct tLoadPicture {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int IsLoaded; // 1 once its texture is there
     /* 0x04 */ char File[0x25]; // its file in the archive
     /* 0x29 */ char Name[0x7];  // the name of its texture
     /* 0x30 */ int Texture;     // the texture's id, or -1
     void init()
     {
-        Unknown00 = 0;
+        IsLoaded = 0;
         File[0] = 0;
         Name[0] = 0;
         Texture = -1;
@@ -70,15 +70,14 @@ struct tLoadPicture {
 };
 
 // Descriptive name: Writes the file name of the picture for the game mode.
-void getModePictureName(int mode, char* file);  // the picture of a game mode
+void getModePictureName(int mode, char* file);
 // Descriptive name: Writes the file name of the picture for the track.
-void getTrackPictureName(int track, char* file); // the picture of a track
+void getTrackPictureName(int track, char* file);
 // Descriptive name: Writes the file name of the picture for the rider.
-void getRiderPictureName(int rider, char* file); // the picture of a rider
+void getRiderPictureName(int rider, char* file);
 
 // The kinds of prize, named after EA's text ids for them (kUnlockSSXCourse..; MEDAL is ours).
-// An enum: addPrizes orders its stores to the kind
-// freely against those to the ints beside it.
+// An enum: addPrizes orders its stores to the kind freely against those to the ints beside it.
 enum tPrizeKind {
     PRIZE_KIND_SHOWOFF_COURSE,
     PRIZE_KIND_SSX_COURSE,
@@ -123,34 +122,46 @@ extern int gTwoPlayerLoadTexts[4];
 // Descriptive name: The path "data/textures/ps2load.big".
 extern char kLoadScreenArchive[];
 
-// The loading screen with the flake spinner and the base of the other eight (RTTI cFlakeSpinnerLoad, vtable
-// 0x3A5338). Size 0x40C.
+// Descriptive names: what cFlakeSpinnerLoad::continueLoad waits for.
+enum tFlakeLoadStage {
+    kFlakeLoad_Flake = 0,     // the texture of the flake
+    kFlakeLoad_TitleFont = 1,
+    kFlakeLoad_MenuFont = 2,
+    kFlakeLoad_Pictures = 3,  // the pictures from the archive
+    kFlakeLoad_Finish = 4,    // whatever the screen's own finishLoad waits for
+};
+
+// The base of the loading screens. Its own load runs first, a step each frame, while the screen is black; then it is
+// shown while the next module loads. Size 0x40C.
 class cFlakeSpinnerLoad : public cLoadModule {
 public:
     cFlakeSpinnerLoad();
     virtual ~cFlakeSpinnerLoad();
-    virtual void unknownSlot1();
-    virtual int unknownSlot2();
-    virtual int unknownSlot3();
-    // Descriptive name: what the loading screen does as it is first shown: clears the screen and starts its flakes.
+    virtual void load();
+    virtual int continueLoad();
+    virtual int loseFocus();
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
-    virtual void unknownSlot7() = 0;
-    virtual void unknownSlot8() = 0;
-    virtual void unknownSlot9() = 0;
-    virtual int unknownSlot10() = 0;
+    virtual void update();
+    virtual void render();
+    // Descriptive name: draws the pictures of this screen.
+    virtual void renderPictures() = 0;
+    // Descriptive name: draws the texts of this screen.
+    virtual void renderTexts() = 0;
+    // Descriptive name: starts to load what only this screen needs.
+    virtual void startLoad() = 0;
+    // Descriptive name: whether that is loaded; takes the pictures over when it is.
+    virtual int finishLoad() = 0;
 
     // Descriptive name: opens the archive with the loading screen's pictures and gets the buffer to load them.
-    void openPictures(tLoadPicture* pictures, int count); // opens the archive to load the pictures
+    void openPictures(tLoadPicture* pictures, int count);
     // Descriptive name: gives up the picture that is loading and frees the buffer.
     void closePictures();
     // Descriptive name: Returns the track that is loaded.
-    int getLoadTrack(); // the track that is loading
+    int getLoadTrack();
     // Descriptive name: Draws the icons that show the progress of the load.
-    void drawProgressIcons(tSpinnerSlot* slots, int progress); // draws the ten pictures that show the progress
+    void drawProgressIcons(tSpinnerSlot* slots, int progress);
     // Descriptive name: Draws the border of the load screen.
-    void drawBorder(tSpinnerSlot* slots); // draws the two bars
+    void drawBorder(tSpinnerSlot* slots);
     // Descriptive name: Draws the spinning snowflake.
     void drawFlake(float x, float value);
     // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
@@ -158,35 +169,33 @@ public:
     void drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                        float size, int context);
     // Descriptive name: Draws the backdrop of the load screen.
-    void drawBackdrop(tSpinnerSlot* slots); // draws the background
+    void drawBackdrop(tSpinnerSlot* slots);
 
-    /* 0x004 */ cPictureMan* Unknown04;
-    /* 0x008 */ int Unknown08;
-    /* 0x00C */ cFont Font0;
-    /* 0x048 */ cFont Font1;
+    /* 0x004 */ cPictureMan* PictureMan;
+    /* 0x008 */ int LoadHandle; // the file that is loading
+    /* 0x00C */ cFont Font0; // data/fonts/menu.sfn
+    /* 0x048 */ cFont Font1; // data/fonts/title.sfn
     /* 0x084 */ char Unknown84[0x4];
-    /* 0x088 */ float Unknown88;
+    /* 0x088 */ float Seconds; // how long the screen has been up
     // Volatile: cAppMan::OnVBlankEnd (0x0017C9D8) steps and draws the screen (slots 3, 5 and 6: 0x00244490, 0x002444C0,
     // 0x00244B20) while the game loads. Retail reads the alpha again after each store, and the constructor (0x00243C78)
     // and slots 3, 5 and 6 match only with both.
-    // Descriptive name: The alpha of the full-screen fade.
-    /* 0x08C */ volatile float FadeAlpha; // alpha of the full-screen quad
-    // Descriptive name: Set when the screen fades in instead of out.
-    /* 0x090 */ volatile int FadingIn; // set by slot 3: the quad fades in instead of out
-    /* 0x094 */ tFloat4 Unknown94;
-    /* 0x0A4 */ tFloat4 UnknownA4;
-    /* 0x0B4 */ int UnknownB4;
-    /* 0x0B8 */ tSpinnerSlot Slot;
-    /* 0x0D4 */ cUnknown23BB70 Unknown0D4;
-    /* 0x160 */ int Unknown160;
-    /* 0x164 */ int Unknown164;
-    // Descriptive name: The picture that is loading.
-    /* 0x168 */ tLoadPicture* LoadingPicture; // the one that is loading
-    /* 0x16C */ char* Unknown16C;
-    /* 0x170 */ tLoadPicture* Unknown170;
-    // Descriptive name: How many pictures there are.
-    /* 0x174 */ unsigned char NumPictures; // how many pictures
-    /* 0x178 */ cValueSequence Unknown178;
+    // Descriptive names: a quad over the whole screen fades out as the screen appears, and in again (FadingIn) to cover
+    // the screen at its end.
+    /* 0x08C */ volatile float FadeAlpha;
+    /* 0x090 */ volatile int FadingIn;
+    /* 0x094 */ tFloat4 FadeOutColour; // alpha (not used), red, green, blue
+    /* 0x0A4 */ tFloat4 FadeInColour;
+    /* 0x0B4 */ int LoadStage; // a tFlakeLoadStage
+    /* 0x0B8 */ tSpinnerSlot Flake;
+    /* 0x0D4 */ cUnknown23BB70 PictureArchive; // data/textures/ps2load.big
+    /* 0x160 */ int ArePicturesLoaded; // whether all of PictureList are
+    /* 0x164 */ int PictureHandle; // the file of LoadingPicture, or 0
+    /* 0x168 */ tLoadPicture* LoadingPicture; // the picture that is loading, or 0
+    /* 0x16C */ char* PictureBuffer; // where a packed picture is unpacked
+    /* 0x170 */ tLoadPicture* PictureList; // the pictures the screen takes from the archive
+    /* 0x174 */ unsigned char NumPictures;
+    /* 0x178 */ cValueSequence LinePositions; // of the three lines that move over the backdrop
 };
 
 // The first loading screen (RTTI cFirstLoad, vtable 0x3A52D8): the splash picture. Size 0x410.
@@ -194,12 +203,12 @@ class cFirstLoad : public cFlakeSpinnerLoad {
 public:
     cFirstLoad();
     virtual ~cFirstLoad();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
-    /* 0x40C */ int Unknown40C;
+    /* 0x40C */ int SplashTexture; // or -1
 };
 
 // The loading screen before a one-player track (RTTI c1PTrackLoad, vtable 0x3A5278).
@@ -207,22 +216,21 @@ class c1PTrackLoad : public cFlakeSpinnerLoad {
 public:
     c1PTrackLoad();
     virtual ~c1PTrackLoad();
-    virtual int unknownSlot3();
-    // Descriptive name: what the loading screen does as it is first shown: a sound call, then cFlakeSpinnerLoad's.
+    virtual int loseFocus();
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[19][0x1E];
-    /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0xE24 */ bool UnknownE24; // whether the textures of the pictures are there
+    /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xE24 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xE28 */ tLoadPicture Pictures[3];
 };
 
@@ -231,24 +239,23 @@ class c2PTrackLoad : public cFlakeSpinnerLoad {
 public:
     c2PTrackLoad();
     virtual ~c2PTrackLoad();
-    virtual int unknownSlot3();
-    // Descriptive name: what the loading screen does as it is first shown.
+    virtual int loseFocus();
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: draws a line that fades out to both sides.
-    void drawFadingLine(float x, float y, float w, float h); // a line that fades out to both sides
+    void drawFadingLine(float x, float y, float w, float h);
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
-    /* 0x410 */ cValueSequence Unknown410;
+    /* 0x40C */ bool HasTextures; // whether the textures of Slots are there
+    /* 0x410 */ cValueSequence Timeline; // when each text is written
     /* 0x6A4 */ unsigned short Texts[14][0x1E];
-    /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
+    /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
     /* 0xCFC */ tLoadPicture Pictures[2];
 };
 
@@ -257,21 +264,20 @@ class c1PFELoad : public cFlakeSpinnerLoad {
 public:
     c1PFELoad();
     virtual ~c1PFELoad();
-    // Descriptive name: what the loading screen does as it is first shown.
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[23][0x1E];
-    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
+    /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xF14 */ bool HasTextures; // whether the textures of Slots are there
 };
 
 // The loading screen of the two-player front end (RTTI c2PFELoad, vtable 0x3A5158).
@@ -279,48 +285,46 @@ class c2PFELoad : public cFlakeSpinnerLoad {
 public:
     c2PFELoad();
     virtual ~c2PFELoad();
-    virtual int unknownSlot3();
-    // Descriptive name: what the loading screen does as it is first shown.
+    virtual int loseFocus();
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[33][0x1E];
-    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
+    /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x116C */ bool HasTextures; // whether the textures of Slots are there
     /* 0x1170 */ tLoadPicture Pictures[2];
 };
 
 // The loading screen of the front end after quitting a race (RTTI cFELoadFromQuit, vtable 0x3A50F8).
 class cFELoadFromQuit : public cFlakeSpinnerLoad {
 public:
-    cFELoadFromQuit(int value);
+    cFELoadFromQuit(int anyHint);
     virtual ~cFELoadFromQuit();
-    // Descriptive name: what the loading screen does as it is first shown.
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
-    /* 0x6DC */ cTextBlock Unknown6DC;
-    /* 0x1B4C */ unsigned int Unknown1B4C; // which of the texts from 0xCFF on is shown
-    /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0x1E60 */ bool Unknown1E60; // whether the textures of the pictures are there
-    /* 0x1E64 */ int Unknown1E64;
+    /* 0x6DC */ cTextBlock HintBox;
+    /* 0x1B4C */ unsigned int Hint; // which hint is shown, from 0 (kHint00_title)
+    /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x1E60 */ bool HasTextures; // whether the textures of Slots are there
+    /* 0x1E64 */ int AnyHint; // 0: a rider of the two lowest ranks gets one of four hints
 };
 
 // The loading screen of the trick tutorial (RTTI cTrickTutorialLoad, vtable 0x3A5098).
@@ -328,21 +332,20 @@ class cTrickTutorialLoad : public cFlakeSpinnerLoad {
 public:
     cTrickTutorialLoad();
     virtual ~cTrickTutorialLoad();
-    // Descriptive name: what the loading screen does as it is first shown.
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
-    /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0x9EC */ bool Unknown9EC; // whether the textures of the pictures are there
+    /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0x9EC */ bool HasTextures; // whether the textures of Slots are there
 };
 
 // The loading screen of the rider ranking (RTTI cRiderRankingLoad, vtable 0x3A5038).
@@ -350,28 +353,27 @@ class cRiderRankingLoad : public cFlakeSpinnerLoad {
 public:
     cRiderRankingLoad();
     virtual ~cRiderRankingLoad();
-    // Descriptive name: what the loading screen does as it is first shown.
     virtual void onShow();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9();
-    virtual int unknownSlot10();
+    virtual void update();
+    virtual void renderPictures();
+    virtual void renderTexts();
+    virtual void startLoad();
+    virtual int finishLoad();
 
     // Descriptive name: writes the texts of the loading screen and sets their timings.
-    void setupTexts(); // writes the texts and sets their timings
+    void setupTexts();
 
-    /* 0x40C */ cValueSequence Unknown40C;
-    /* 0x6A0 */ unsigned short Text0[20];
-    /* 0x6C8 */ unsigned short Text1[250];
-    /* 0x8BC */ unsigned short Text2[35];
-    /* 0x902 */ unsigned short Text3[35];
-    /* 0x948 */ unsigned short Text4[35];
-    /* 0x98E */ unsigned short Text5[35];
-    /* 0x9D4 */ unsigned short Text6[35];
-    /* 0xA1A */ unsigned short Text7[35];
-    /* 0xA60 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
-    /* 0xD70 */ bool UnknownD70; // whether the textures of the pictures are there
+    /* 0x40C */ cValueSequence Timeline; // when each text is written
+    /* 0x6A0 */ unsigned short Heading[20];
+    /* 0x6C8 */ unsigned short Message[250];
+    /* 0x8BC */ unsigned short RankLabel[35];
+    /* 0x902 */ unsigned short RankName[35];
+    /* 0x948 */ unsigned short BoardLabel[35];
+    /* 0x98E */ unsigned short BoardName[35];
+    /* 0x9D4 */ unsigned short BoardKindLabel[35];
+    /* 0xA1A */ unsigned short BoardKindName[35];
+    /* 0xA60 */ tSpinnerSlot Slots[28]; // the pictures the screen draws, filled by setSpinnerSlots
+    /* 0xD70 */ bool HasTextures; // whether the textures of Slots are there
     /* 0xD74 */ tLoadPicture Pictures[1];
 };
 

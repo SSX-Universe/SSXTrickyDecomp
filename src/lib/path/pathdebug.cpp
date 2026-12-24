@@ -1,4 +1,4 @@
-// EA PathFinder: pathdebug. The file's name and these functions are SSX 3's (src/lib/path/pathdebug.cpp).
+// EA PathFinder's debug functions.
 #include "common.h"
 
 #ifdef SKIP_ASM
@@ -11,7 +11,7 @@ INCLUDE_ASM("lib/path/pathdebug", PATHI_error);
 void PATHI_error(const char*, ...)
 {
     pflock = 'B';
-    func_002F5450(0);
+    libc__exit(0);
 }
 #endif
 

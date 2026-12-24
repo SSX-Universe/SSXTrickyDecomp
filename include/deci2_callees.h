@@ -6,6 +6,14 @@
 extern "C" {
 #endif
 
+// The events that a handler is called for (Sony's names)
+#define SCE_DECI2_READ 1
+#define SCE_DECI2_READDONE 2
+#define SCE_DECI2_WRITE 3
+#define SCE_DECI2_WRITEDONE 4
+#define SCE_DECI2_CHSTATUS 5
+#define SCE_DECI2_ERROR 6
+
 typedef void (*tDeci2Handler)(int event, int parameter, void* context);
 
 int ps2sdk__sceDeci2Open(unsigned short protocol, void* context, tDeci2Handler handler);

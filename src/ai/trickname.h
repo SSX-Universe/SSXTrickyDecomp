@@ -1,6 +1,8 @@
 #ifndef AI_TRICKNAME_H
 #define AI_TRICKNAME_H
 
+#include "main/raceopening.h"
+
 // The parts of a trick's name. The names are the texts of the game's own tables (gStrTrickNameTakeoff and the others in
 // ai/ridermetrix); the types' names and prefixes are SSX 3's way to write them.
 enum eTrickNameTakeoff {
@@ -71,25 +73,23 @@ struct tTrickNameDef {
     unsigned int toLate : 2;
 };
 
-// Descriptive name: A trick of the lessons, an entry of gTrickKeys: its name and the keys that do it. Size 0x1C.
+// Descriptive names, from here to unloadTrickDefs. A trick of a rider's trick book: its name and the way to do it, as in the
+// file data/tutorial/trickdef.dat. Size 0x1C.
 struct tTrickKeys {
     /* 0x00 */ tTrickNameDef Name;
-    /* 0x08 */ short Spins;   // descriptive names: full turns and half turns, below zero the other way
-    /* 0x0A */ short Flips;
-    /* 0x0C */ short Rail;
+    /* 0x08 */ short Flips; // full turns, below zero backwards
+    /* 0x0A */ short Spins; // half turns, below zero to the left
+    /* 0x0C */ short Rail; // whether it is done on a rail; 0 in the whole file
     /* 0x0E */ short Unknown0E;
-    /* 0x10 */ short Unknown10; // whether the first grab takes the tweak buttons
-    /* 0x12 */ short Unknown12; // the same for the second
-    /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
+    /* 0x10 */ short Tweak; // whether the first grab is tweaked
+    /* 0x12 */ short NextTweak; // whether the second one is
+    /* 0x14 */ int Grab; // an input, kIS_NoGrab for none
     /* 0x18 */ int NextGrab;
 };
-// Descriptive name: The keys of each lesson trick, by rider and trick.
-extern tTrickKeys gTrickKeys[12][30];
-// Descriptive name: a trick of the tutorial's trick file, to read.
-const tTrickKeys* getTrickDef(int page, int index);
-// Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
+enum { TRICKS_PER_RIDER = 30 };
+extern tTrickKeys gTrickKeys[RIDER_COUNT][TRICKS_PER_RIDER]; // by rider and trick
+const tTrickKeys* getTrickDef(int rider, int trick);
 void loadTrickDefs();
-// Descriptive name: marks the tutorial's trick file as not loaded.
 void unloadTrickDefs();
 
 void gGenTrickName(char* destBuf, const tTrickNameDef* name);
