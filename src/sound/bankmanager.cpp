@@ -133,8 +133,8 @@ INCLUDE_RODATA("sound/bankmanager", D_0039E6B8);
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 #ifdef SKIP_ASM
-// Allocates the bank's sound memory and main memory. If the sound manager returns -3, the sound part is
-// added to the main memory block instead.
+// Allocates the bank's sound memory and main memory. If the sound manager returns -3, which the
+// PS2's never does, the sound part is added to the main memory block instead.
 void cBankInstance::AllocMem(int mainMemSize, int soundMemSize, int memflags)
 {
     if (mainMemSize == 0 && soundMemSize == 0) {
@@ -228,7 +228,7 @@ INCLUDE_ASM("sound/bankmanager", IsBankLoaded__13cBankInstancePc);
 int cBankInstance::IsBankLoaded(char* pFilename)
 {
     int status = mBankStatus;
-    if (status != 1) {
+    if (status != USED) {
         return 0;
     }
     if (libc__strcmp(pFilename, mBankFilename) != 0) {

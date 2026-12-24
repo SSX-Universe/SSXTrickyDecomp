@@ -107,7 +107,7 @@ INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
 void cStreamInstance::Update()
 {
-    if (0x78 < mQueuedTimeout) {
+    if (120 < mQueuedTimeout) {
         Purge();
         mQueuedTimeout = 0;
     } else if (mVolumeScale) {
@@ -181,11 +181,11 @@ float cStreamInstance::GetTimeRemaining()
 
 INCLUDE_ASM("sound/streamsys", IsBufferFilled__15cStreamInstancei);
 #ifdef SKIP_ASM
-bool cStreamInstance::IsBufferFilled(int count)
+bool cStreamInstance::IsBufferFilled(int time)
 {
     SNDSTREAMSTATUS status;
     GetStatus(&status);
-    return status.timebuffered >= count;
+    return status.timebuffered >= time;
 }
 #endif
 
@@ -195,7 +195,7 @@ bool cStreamInstance::IsCurrRequestedRead()
 {
     SNDREQUESTSTATUS request;
     GetRequestStatus(&request, 0);
-    return request.state == 1;
+    return request.state == REQUESTSTATE_QUEUED;
 }
 #endif
 
@@ -205,7 +205,7 @@ bool cStreamInstance::Playing()
 {
     SNDREQUESTSTATUS request;
     GetRequestStatus(&request, 0);
-    return request.state == 2;
+    return request.state == REQUESTSTATE_PLAYING;
 }
 #endif
 
@@ -270,7 +270,7 @@ INCLUDE_ASM("sound/streamsys", Resume__15cStreamInstance);
 void cStreamInstance::Resume()
 {
     SNDSYS_entercritical();
-    SNDSTRM_pitchmult(mHandle, 0x1000);
+    SNDSTRM_pitchmult(mHandle, SOUND_PITCH_NORMAL);
     SNDSYS_leavecritical();
 }
 #endif
@@ -494,10 +494,10 @@ float cStreamSys::STREAM_RequestLength(int stream)
 
 INCLUDE_ASM("sound/streamsys", STREAM_IsBufferFilled__10cStreamSysii);
 #ifdef SKIP_ASM
-bool cStreamSys::STREAM_IsBufferFilled(int stream, int count)
+bool cStreamSys::STREAM_IsBufferFilled(int stream, int time)
 {
     if (mStreamInstance[stream]) {
-        return mStreamInstance[stream]->IsBufferFilled(count);
+        return mStreamInstance[stream]->IsBufferFilled(time);
     }
     return false;
 }
@@ -516,7 +516,7 @@ bool cStreamSys::STREAM_IsCurrRequestedRead(int stream)
 
 INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedDequeued__10cStreamSysi);
 #ifdef SKIP_ASM
-// True once a stream request is in state 3, or can't be queried.
+// True once a stream request is finished, or can't be queried.
 bool cStreamSys::STREAM_IsRequestedDequeued(int request)
 {
     SNDREQUESTSTATUS status;
@@ -524,7 +524,7 @@ bool cStreamSys::STREAM_IsRequestedDequeued(int request)
     int result = SNDSTRM_requeststatus(request, &status);
     SNDSYS_leavecritical();
     bool done = false;
-    if (status.state == 3 || result < 0) {
+    if (status.state == REQUESTSTATE_FINISHED || result < 0) {
         done = true;
     }
     return done;
@@ -533,14 +533,14 @@ bool cStreamSys::STREAM_IsRequestedDequeued(int request)
 
 INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedPlaying__10cStreamSysi);
 #ifdef SKIP_ASM
-// True while a stream request is in state 2.
+// True while a stream request plays.
 bool cStreamSys::STREAM_IsRequestedPlaying(int request)
 {
     SNDREQUESTSTATUS status;
     SNDSYS_entercritical();
     int result = SNDSTRM_requeststatus(request, &status);
     SNDSYS_leavecritical();
-    return status.state == 2 && result >= 0;
+    return status.state == REQUESTSTATE_PLAYING && result >= 0;
 }
 #endif
 

@@ -305,7 +305,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
 
 INCLUDE_ASM("sound/bankmonitor", StopSound__20cBankMonitorInstance);
 #ifdef SKIP_ASM
-// Starts fading the sound out; a volume target of -1 stops it.
+// Starts fading the sound out over a quarter of a second; the target -1 stops it at the end.
 void cBankMonitorInstance::StopSound()
 {
     if (mFading) {
@@ -463,7 +463,7 @@ void cBankMonitorInstance::Resume()
     if (IsFree()) {
         return;
     }
-    PitchUpdate(0x1000); // 1.0
+    PitchUpdate(SOUND_PITCH_NORMAL);
     if (mMonitorType == MONITOR_MIDI) {
         SNDseqresume(mHandle);
     }
@@ -542,7 +542,7 @@ cBankMonitor::~cBankMonitor()
 
 INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
 #ifdef SKIP_ASM
-// The index of the which-th free instance (counting from 1), or -1.
+// The index of the free instance with this number, counting from 1, or -1.
 int cBankMonitor::FindFreeInstance(int SkipCount)
 {
     for (int i = 0; i < NUM_BANK_MONITORS; i++) {

@@ -17,7 +17,7 @@ float kASinCoeff[4] __attribute__((section(".sdata"))) =
 
 INCLUDE_ASM("bx/math3d", toMatrix__C5tPose);
 #ifdef SKIP_ASM
-// The rotation as a matrix, moved to the position. Doesn't match without the named return value.
+// The rotation as a matrix, moved to the position.
 t4Matrix tPose::toMatrix() const return m
 {
     float x2 = Q.X + Q.X;

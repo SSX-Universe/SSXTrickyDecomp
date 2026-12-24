@@ -125,7 +125,7 @@ INCLUDE_ASM("sound/monitor", MONITOR_GetFreeInstance__8cMonitori);
 #ifdef SKIP_ASM
 int cMonitor::MONITOR_GetFreeInstance(int nth)
 {
-    for (int i = 0; i < 48; i++) {
+    for (int i = 0; i < NUM_MONITORS; i++) {
         if (mMonitorInstance[i].IsFree()) {
             if (--nth == 0) {
                 return i;
@@ -139,11 +139,12 @@ int cMonitor::MONITOR_GetFreeInstance(int nth)
 INCLUDE_ASM("sound/monitor", MONITOR_Create__8cMonitoriPM11cControllerFP11cControllerP16cMonitorInstance_iPviiii);
 #ifdef SKIP_ASM
 // Posts the callback in a free slot. Nested calls take successive free slots.
-int cMonitor::MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int a, int b, int c, int d)
+int cMonitor::MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int data1, int data2, int data3,
+                             int data4)
 {
     int slot = MONITOR_GetFreeInstance(++mReEntryCheck);
     if (slot >= 0) {
-        mMonitorInstance[slot].Create(time, callback, ptr, a, b, c, d);
+        mMonitorInstance[slot].Create(time, callback, ptr, data1, data2, data3, data4);
     }
     mReEntryCheck--;
     return slot;
@@ -162,7 +163,7 @@ INCLUDE_ASM("sound/monitor", MONITOR_DestroyAll__8cMonitor);
 #ifdef SKIP_ASM
 void cMonitor::MONITOR_DestroyAll()
 {
-    for (int i = 0; i < 48; i++) {
+    for (int i = 0; i < NUM_MONITORS; i++) {
         mMonitorInstance[i].Reset();
     }
 }
@@ -173,7 +174,7 @@ INCLUDE_ASM("sound/monitor", MONITOR_DestroyAll__8cMonitorPM11cControllerFP11cCo
 // Resets every slot that calls callback.
 void cMonitor::MONITOR_DestroyAll(tMonitorCallback callback)
 {
-    for (int i = 0; i < 48; i++) {
+    for (int i = 0; i < NUM_MONITORS; i++) {
         if (mMonitorInstance[i].Calls(callback)) {
             mMonitorInstance[i].Reset();
         }

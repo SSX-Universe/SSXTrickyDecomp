@@ -16,7 +16,7 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 // waiting requests are dropped too. Then the next load is started.
 void cAsyncSys::DoCancel(bool bAll)
 {
-    // Written out, as in SSX 3 (sound/asyncsys): with Pop, as the other three, it doesn't match.
+    // This Pop is written out, as in SSX 3.
     int userHandle = -1;
     {
         cCircBuffer* queue = &mUserHandle;
@@ -197,11 +197,9 @@ void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
 #ifdef SKIP_ASM
-// Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the user, the request
-// leaves the queues and the next load starts. A failed status cancels the request.
-// ASYNCFILE_getstatus: 0 still loading, 1 done, anything else failed. Each memory type has its own switch and pops (as on the
-// PSP).
-// Doesn't match without the case -1.
+// Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the user, the
+// request leaves the queues and the next load starts. A failed status cancels the request.
+// ASYNCFILE_getstatus: 0 still loading, 1 done, -1 or anything else failed.
 void cAsyncSys::ASYNCSYS_Update()
 {
     if (!mBusy) {
@@ -306,7 +304,7 @@ INCLUDE_ASM("sound/asyncsys", func_00209B98);
 
 INCLUDE_ASM("sound/asyncsys", func_00209BD8);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// These stay after the functions: the static initialiser is named after the first global of the file.
 class cAsyncSys;
 class cBankManager;
 cAsyncSys* gpAsyncSys = 0;

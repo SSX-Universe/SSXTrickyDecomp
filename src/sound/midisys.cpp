@@ -22,7 +22,7 @@ cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cBankSys(MaxBanks, audioMode)
 {
     SNDmidiinit();
-    mMidiBank = new ("MIDIBANKS", 0) tMidiBank[4];
+    mMidiBank = new ("MIDIBANKS", 0) tMidiBank[MAX_OPTS_LEVELS];
     gpMidiSys = this;
 }
 #endif

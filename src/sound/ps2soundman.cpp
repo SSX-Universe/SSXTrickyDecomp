@@ -78,7 +78,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
     options.set.outputrateiopcpu = 24000;
     options.set.iopcpuresamplequality = 50;
     switch (mode) {
-    case keSOUNDDEF_MODE_Num:
+    case keSOUNDDEF_MODE_DTS:
         if (mMode == SOUND_OUTPUT_STEREO) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }

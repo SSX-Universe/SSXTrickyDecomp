@@ -194,7 +194,7 @@ void onFileLoaded(int handle)
 
 INCLUDE_ASM("bx/asyncbigfile", finishBigFileRequest__FiPvi);
 #ifdef SKIP_ASM
-// The match needs Handle cleared twice.
+// Handle is cleared twice, as in the original.
 void finishBigFileRequest(int handle, void* data, int size)
 {
     for (int i = 0; i < MAX_BIG_FILE_REQUESTS; i++) {
@@ -588,7 +588,7 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023D0C8__FPv);
 
 INCLUDE_ASM("bx/asyncbigfile", func_0023D108__FPv);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// These stay after the functions: the static initialiser is named after the first global of the file.
 int gBigFileMutex = 0;
 int gBigFileUsers = 0;
 tBigFileRequest gBigFileRequests[MAX_BIG_FILE_REQUESTS] = { { 0 } };

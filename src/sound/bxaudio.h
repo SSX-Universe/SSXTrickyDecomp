@@ -50,7 +50,58 @@ enum tSoundBank {
     SOUND_BANK_CHARACTER = 7,
     SOUND_BANK_MUSIC = 8,       // the beats of the event's first song; 9 to 11, the other songs', share its memory
     SOUND_BANK_MENU_MUSIC = 12,
-    SOUND_BANK_LOADING = 13
+    SOUND_BANK_LOADING = 13,
+    SOUND_BANK_COUNT = 14
+};
+
+// Descriptive names, after what plays them: the sounds of a race's main bank.
+enum tRaceBankSound {
+    kRaceSound_Wind = 0x20,
+    kRaceSound_Hit = 0x30, // the first of the hits, of which a wipeout takes one
+    kRaceSound_WallHit = 0x31,
+    kRaceSound_RiderHit = 0x32,
+    kRaceSound_WipeoutSlide = 0x33,
+    kRaceSound_PowderHit = 0x40,
+    kRaceSound_TurboPress = 0x48, // the first of three, in the order of TurboHigh and on
+    kRaceSound_PointsCount = 0x4D,
+    kRaceSound_CountdownBeep = 0x4E,
+    kRaceSound_Punch = 0x5A, // the first of the punches
+    kRaceSound_TrickGoal = 0x5F,
+    kRaceSound_MaxPower = 0x6B,
+    kRaceSound_TurboDeny = 0x6C,
+    kRaceSound_FirstPlace = 0x6D,
+    kRaceSound_Menu = 0x70,
+    kRaceSound_PointRefused = 0x71, // the smallest time bonus has the same sound
+    kRaceSound_TimeBonus = 0x71,
+    kRaceSound_TimeBonus5 = 0x72, // from 5 seconds
+    kRaceSound_TimeBonus10 = 0x73, // from 10 seconds
+    kRaceSound_TrickBoost = 0x72,
+    kRaceSound_SpeedBoost = 0x73,
+    kRaceSound_Multiplier = 0x74,
+    kRaceSound_Multiplier3 = 0x75, // from 3
+    kRaceSound_Multiplier5 = 0x76, // from 5
+    kRaceSound_Tweak = 0x77,
+    kRaceSound_TurboHigh = 0x78, // by how full the boost bar is
+    kRaceSound_TurboMiddle = 0x79,
+    kRaceSound_TurboLow = 0x7A,
+    kRaceSound_Reset = 0x7B,
+    kRaceSound_PointMove = 0x7C,
+    kRaceSound_ReplayPanelMove = 0x7D,
+    kRaceSound_Pause = 0x7E,
+    kRaceSound_ReplayCameraChange = 0x7F
+};
+
+// Descriptive names: the sounds that the board's bank has for each surface, one after another.
+enum tBoardSound {
+    kBoardSound_PlayerLand = 1,
+    kBoardSound_Lift = 2,
+    kBoardSound_Carve = 3,
+    kBoardSound_PlayerGlide = 4,
+    kBoardSound_AILand = 5,
+    kBoardSound_AIGlide = 6,
+    kBoardSoundsPerSurface = 8,
+    kBoardSound_BindingsOn = 0x50, // these two are the same on every surface
+    kBoardSound_BindingsOff = 0x51
 };
 
 // Descriptive names: who speaks on the riders' channel besides the riders themselves (tRider).
@@ -58,6 +109,9 @@ enum tSpeaker {
     SPEAKER_ANSWER = 12, // the victim of a hit who answers; a cry of pain cuts it off. The cheat characters too
     SPEAKER_HURT = 13, // a cry of pain; the rider's next line doesn't cut it off
 };
+
+// Descriptive name: the mark of the narrator's lines that StopNarrator cuts off. The others have 0.
+enum { NARRATOR_CAN_STOP = 1 };
 
 // Descriptive names: what the narrator says in a lesson. Nothing asks for 3, 6 and 7.
 enum tLessonLine {
@@ -84,12 +138,29 @@ enum tSoundStream {
     SOUND_STREAM_NARRATOR = 0,
     SOUND_STREAM_AMBIENCE = 2, // the jukebox's as well
     SOUND_STREAM_CHARACTER = 3,
+    SOUND_STREAM_COUNT = 4,
     SOUND_STREAM_NONE = 4
 };
 enum tSpeechChannel {
     SPEECH_NARRATOR = 0,
     SPEECH_CHARACTER = 1
 };
+
+// Descriptive names: how many ambience banks a course can list, and the room for the name of each.
+enum { MAX_AMBIENCE_BANKS = 200, BANK_NAME_SIZE = 0x40 };
+
+// Descriptive names: the ambience that a stretch of a course asks for.
+enum tTunnelSound { kTunnelSound_Tunnel = 0, kTunnelSound_SmallRiver = 1, kTunnelSound_Track = 2 };
+
+// Descriptive names: the numbers of the character scripts' events. Below the board's sounds are the character's own.
+enum {
+    SCRIPT_BOARD_SOUNDS = 0x80, // with the number of a sound of the board's bank added
+    SCRIPT_BOARD_SOUNDS_END = 0x100,
+    SCRIPT_LINES = 1000 // the first line of speech
+};
+
+// Descriptive names: what cBXAudio::ScriptHandles has besides the handles.
+enum { SCRIPT_NO_HANDLE = -1, SCRIPT_LINE_END = -2 };
 
 // Descriptive names: what SayRelations tells of a rider: that there is nobody, their rivals or their friends.
 enum tSayRelations { kSayRelations_None = 0, kSayRelations_Rivals = 1, kSayRelations_Friends = 2 };
@@ -218,9 +289,9 @@ public:
     void CheerFinish(cBoarder* rider);
     void DuckToStream(int stream, float level);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
-    void PlayMultiplierSound(float value);
+    void PlayMultiplierSound(float multiplier);
     // Descriptive name: plays the sound for a time bonus, higher for 5 and for 10 seconds.
-    void PlayTimeBonusSound(float value);
+    void PlayTimeBonusSound(float seconds);
     // Monitor callbacks (SSX 3's names, in the order StopAllRiderSounds passes them).
     void HandleChatter(cBankMonitorInstance* Inst, float Time);
     void HandleGlide(cBankMonitorInstance* Inst, float Time);
@@ -288,7 +359,7 @@ public:
     // Descriptive name: the sound of leaving the title screen.
     void PlayTitleTransition();
     // Descriptive name: sets, from 0 to 1, the value that ShouldSay weighs the announcer's lines with.
-    void SetSpeechAmount(float value);
+    void SetSpeechAmount(float amount);
     // Descriptive name: raises the amount of announcer speech by an eleventh, as IncCurrVolume does a volume.
     void IncSpeechAmount();
     // Descriptive name: lowers the amount of announcer speech by an eleventh, as DecCurrVolume does a volume.
@@ -327,12 +398,12 @@ public:
     // Descriptive name: the course's section whose music plays.
     int getMusicSection() { return MusicSection; }
     // Descriptive name: turns the arcade sounds on or off (SSX 3's name).
-    void SetArcadeSFX(int value);
+    void SetArcadeSFX(int setting); // a tArcadeSFX
     // Descriptive name: turns the arcade sounds on or off for SetArcadeSFX.
-    void setArcadeSFXSetting(int value);
+    void setArcadeSFXSetting(int setting); // a tArcadeSFX
     // Descriptive name: goes on with the track's ambience until the start.
     void StartPreraceAmbience();
-    void SetAudioUpdateState(int value);
+    void SetAudioUpdateState(int state); // an eUpdateState
     // Descriptive name: Stops the song of the jukebox.
     void StopJukeboxSong();
     // Descriptive name: resumes what PauseMusicAndSounds paused.
@@ -348,7 +419,7 @@ public:
     // Descriptive name: the sound of moving in the character screens' menu.
     void PlayCharacterMove();
     // Descriptive name: plays a sound at the volume setting being changed.
-    void PlayVolumeSample(int value);
+    void PlayVolumeSample(int control);
     // Descriptive name: the sound of a text that is typed out.
     void PlayTextTyping();
     void PlayPauseSound();
@@ -372,17 +443,17 @@ public:
     void func_002191B8();
     void func_0021C928();
     // Descriptive name: Stops the current speech and plays a character's front end line.
-    void SayFrontEndLine(int value);
+    void SayFrontEndLine(int line);
     void func_00212378();
     // The loading screen's bank (bank 13) and its sounds.
     // Descriptive name: Loads the sound bank of the load screen.
     void LoadLoadingScreenBank();
     // Descriptive name: Tells whether the sound bank of the load screen is loaded.
     int IsLoadingScreenBankLoaded();
-    // Descriptive name: starts the loop of the loading screen's bank (bank 13), one of two by the flag.
-    void StartLoadingSound(int flag);
+    // Descriptive name: starts the loop of a loading screen: one for a course, another for the front end.
+    void StartLoadingSound(int isCourse);
     // Descriptive name: fades out the loop that StartLoadingSound started.
-    void StopLoadingSound(int flag);
+    void StopLoadingSound(int isCourse);
     // Descriptive name: Unloads the sound bank of the load screen.
     void UnloadLoadingScreenBank();
     // Descriptive name: ends the track's ambience with its last piece.
@@ -397,7 +468,7 @@ public:
     void FrontEndPurge();
     // Descriptive name: has the crowd hold its breath while the rider of a view is in a long jump.
     void UpdateCrowdAnticipation(int viewport);
-    // Which of four levels the focus rider's trick value gives (0-2), or 3.
+    // How strongly the crowd reacts to the trick of the rider in focus, an eCrowdIntensity.
     virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume); // leaves the pitch and the volume alone
     // Descriptive name: starts the check that reminds the player to use the turbo, after three seconds.
     void StartTurboUseCheck(cBoarder* rider);
@@ -414,9 +485,9 @@ public:
     // Descriptive name: Tells whether the song of the jukebox has ended.
     int IsJukeboxSongDone();
     // Descriptive name: asks for the ambience of a kind of tunnel, which StartTunnelAmbience starts.
-    void RequestTunnelAmbience(int value);
-    // Descriptive name: a times c over b.
-    int ScaleByRatio(int a, int b, int c);
+    void RequestTunnelAmbience(int kind); // a tTunnelSound
+    // Descriptive name: scales a value of one range to another.
+    int ScaleByRatio(int value, int range, int newRange);
     // Descriptive name: the sound of moving to the options.
     void PlayOptionsTransition();
     // Descriptive name: the sound of moving in a menu of the front end.
@@ -435,7 +506,7 @@ public:
     // Descriptive name: Creates the queue for the sample handles of the character scripts' speech.
     void InitScriptSpeech();
     // Descriptive name: Requests a character script's line ahead of time and holds it.
-    void QueueScriptLine(int value);
+    void QueueScriptLine(int line);
     // Descriptive name: loads the breakpoints of the narrator's sentences.
     void LoadNarratorBreakpoints(const char* name);
     // Descriptive name: Stops the narrator's speech.
@@ -447,7 +518,7 @@ public:
     // Descriptive name: Plays the sound, music event or speech line of a character script event.
     void PlayScriptEvent(cBoarder* rider, int id);
     // Sounds of a rider (called by the rider with the sound system object).
-    void TurboOn(cBoarder* rider, int flag);
+    void TurboOn(cBoarder* rider, int isPressed); // or held
     void TurboDeny(cBoarder* rider);
     // Descriptive name: counts the rider's checkpoints and says the line for one.
     void SayCheckpoint(cBoarder* rider);
@@ -471,7 +542,7 @@ public:
     // Descriptive name: Sends the announcer's speech event for the time running out in a showoff.
     void SayTimeUp();
     // Descriptive name: has the announcer comment the start of a shortcut, path event 19 (0) or 20 (1).
-    void SayShortcutStart(cBoarder* rider, int value);
+    void SayShortcutStart(cBoarder* rider, int shortcut);
     // Descriptive name: has the announcer comment a shortcut that is done, path event 21.
     void SayShortcutComplete(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
@@ -510,7 +581,7 @@ public:
     void WallCollision(cBoarder* rider);
     void CollisionSound(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
     void Punch(cBoarder* puncher, cBoarder* victim);
-    void Wipeout(cBoarder* rider, float boost);
+    void Wipeout(cBoarder* rider, float trickPower);
     void WipeoutHit(cBoarder* rider);
     void WipeoutSlideStart(cWipeOutMotion* wipeout);
     void BindingsOff(cBoarder* rider);
@@ -521,7 +592,7 @@ public:
     // Descriptive name: reads the volume scale factors from a section, then from the named one within it, and applies
     // them.
     void ReadVolumeScaling(FileParser* parser, const char* section, const char* name); // unnamed
-    void Land(cBoarder* rider, float speed);
+    void Land(cBoarder* rider, float trickPower);
     // Descriptive name: the rider cries out when they are hit.
     void SayHurt(cBoarder* rider);
     void Tweak(cBoarder* rider);
@@ -539,7 +610,7 @@ public:
     // Descriptive name: the rider's own remark on a long jump.
     void SayJumpRemark(cBoarder* rider, int isNaturalAir);
     // Descriptive name: plays the menu's tick at the volume setting being changed.
-    void PlayVolumeTick(int which);
+    void PlayVolumeTick(int control);
     // Descriptive name: the surface's sound of the player's take-off, as at the end of Lift.
     void PlayLiftSound(cBoarder* rider);
     void Lift(cBoarder* rider, int isNaturalAir);
@@ -565,8 +636,8 @@ public:
     /* 0x38D4 */ float mDuckCurValue;
     /* 0x38D8 */ void* Unknown38D8; // freed by StopAmbience
     /* 0x38DC */ int NumBankNames;
-    /* 0x38E0 */ char BankNames[200][0x40]; // the ambience banks' files
-    /* 0x6AE0 */ int BankLoaded[200]; // which of BankNames is in bank 6
+    /* 0x38E0 */ char BankNames[MAX_AMBIENCE_BANKS][BANK_NAME_SIZE]; // the ambience banks' files
+    /* 0x6AE0 */ int BankLoaded[MAX_AMBIENCE_BANKS]; // which of BankNames is in bank 6
     /* 0x6E00 */ int NumTrickNamesSaid; // how many trick names were said since the takeoff
     /* 0x6E04 */ int TrickSpeechAccepted; // what the speech library made of the last trick name; 1 at a takeoff
     /* 0x6E08 */ int ScriptSoundHandle; // the last sound PlayScriptEvent played
@@ -599,7 +670,7 @@ public:
     /* 0x741C */ char Unknown741C[0x4];
     /* 0x7420 */ int TunnelSoundRequested;
     /* 0x7424 */ int TunnelSoundHandle;
-    /* 0x7428 */ int TunnelSoundKind; // 0 a tunnel, 1 a small river, 2 a sound of bank 2
+    /* 0x7428 */ int TunnelSoundKind; // a tTunnelSound
     /* 0x742C */ int PointsCountHandle;
     /* 0x7430 */ int CharacterMoveHandle;
     /* 0x7434 */ int FrontEndMoveHandle;
