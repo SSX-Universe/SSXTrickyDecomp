@@ -3,7 +3,7 @@
 #include "input/input.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", setDefaults__6cInputP10cPadDevice);
+INCLUDE_ASM("input/inputmap", setDefaults__6cInputP10cPadDevice);
 #ifdef SKIP_ASM
 // Sets up the default controls on a pad.
 void cInput::setDefaults(cPadDevice* pad)
@@ -70,7 +70,7 @@ void cInput::setDefaults(cPadDevice* pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", isExact__6cInputi);
+INCLUDE_ASM("input/inputmap", isExact__6cInputi);
 #ifdef SKIP_ASM
 bool cInput::isExact(int index)
 {
@@ -78,7 +78,7 @@ bool cInput::isExact(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", isAny__6cInputi);
+INCLUDE_ASM("input/inputmap", isAny__6cInputi);
 #ifdef SKIP_ASM
 int cInput::isAny(int index)
 {
@@ -86,7 +86,7 @@ int cInput::isAny(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", isExactPressed__6cInputi);
+INCLUDE_ASM("input/inputmap", isExactPressed__6cInputi);
 #ifdef SKIP_ASM
 bool cInput::isExactPressed(int index)
 {
@@ -94,7 +94,7 @@ bool cInput::isExactPressed(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", isAnyPressed__6cInputi);
+INCLUDE_ASM("input/inputmap", isAnyPressed__6cInputi);
 #ifdef SKIP_ASM
 int cInput::isAnyPressed(int index)
 {
@@ -102,7 +102,7 @@ int cInput::isAnyPressed(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", getAxis__6cInputi);
+INCLUDE_ASM("input/inputmap", getAxis__6cInputi);
 #ifdef SKIP_ASM
 float cInput::getAxis(int index)
 {
@@ -110,7 +110,7 @@ float cInput::getAxis(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", setButtons__6cInputiUii);
+INCLUDE_ASM("input/inputmap", setButtons__6cInputiUii);
 #ifdef SKIP_ASM
 void cInput::setButtons(int index, unsigned int value, int others)
 {
@@ -119,7 +119,7 @@ void cInput::setButtons(int index, unsigned int value, int others)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", setAxis__6cInputiii);
+INCLUDE_ASM("input/inputmap", setAxis__6cInputiii);
 #ifdef SKIP_ASM
 void cInput::setAxis(int index, int flags, int inverted)
 {
@@ -128,7 +128,7 @@ void cInput::setAxis(int index, int flags, int inverted)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", func_00179850__6cInputii);
+INCLUDE_ASM("input/inputmap", func_00179850__6cInputii);
 #ifdef SKIP_ASM
 void cInput::func_00179850(int index, int value)
 {

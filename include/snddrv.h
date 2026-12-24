@@ -181,10 +181,6 @@ extern int snddrvbound;               // set once the IOP driver is running
 extern char snddrvthreadstack[];            // the sound thread's stack
 // Descriptive name: The sound thread's id.
 extern int snddrvthreadid;               // the sound thread
-extern char D_003B9138[];            // the IOP modules' names, for the module path and for the host
-extern char D_003B9148[];
-extern char D_003B9178[];
-extern char D_003B9188[];
 // Descriptive name: SSX 3 (descriptive): snddrvmodulepath at 0x0044DD3C.
 extern char* snddrvmodulepath; // the IOP module path prefix
 // Descriptive name: Where the sound thread saves VU0's registers.

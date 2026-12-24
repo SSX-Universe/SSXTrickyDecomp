@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/core/hashname.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #endif
@@ -31,7 +32,6 @@
 
 // Descriptive name: How many collision emitters each rider has.
 extern int gNumCollideEmitters[];
-int bxStringHash(char* name);
 // draws it
 void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights);
 // The course's light at a point: an ambient colour, three colours and three directions.

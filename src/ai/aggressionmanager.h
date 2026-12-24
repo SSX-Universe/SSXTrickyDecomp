@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-struct tRosterEntry;
-struct tPlayerSlot;
+class tRosterEntry;
+class tPlayerSlot;
 
 // How one rider gets on with another. Size 0x10.
 struct tAggressionRelation {

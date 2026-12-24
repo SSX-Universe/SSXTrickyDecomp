@@ -599,7 +599,7 @@ void SNDDRV_thread(void* arg)
 }
 #endif
 
-INCLUDE_RODATA("snd/ps2/snddrv", D_003B9130);
+char* snddrvmodulepath = "host0:";
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 #ifdef SKIP_ASM
@@ -682,14 +682,16 @@ int SNDPLATFORM_init()
     if (sndgs.sso.set.loadiopmodules != 0 && snddrvbound == 0) {
         path[0] = 0;
         SNDDRV_strcat((unsigned char*)path, (unsigned char*)sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_003B9138);
-        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 && ps2sdk__sceSifLoadModule(D_003B9148, 0, 0) < 0) {
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)"libsd.irx");
+        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 &&
+            ps2sdk__sceSifLoadModule("host0:/usr/local/sce/iop/modules/libsd.irx", 0, 0) < 0) {
             return -1;
         }
         path[0] = 0;
         SNDDRV_strcat((unsigned char*)path, (unsigned char*)sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_003B9178);
-        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 && ps2sdk__sceSifLoadModule(D_003B9188, 0, 0) < 0) {
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)"snddrv.irx");
+        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 &&
+            ps2sdk__sceSifLoadModule("host0:snddrv.irx", 0, 0) < 0) {
             return -1;
         }
     }
@@ -1965,8 +1967,6 @@ int SNDPLATFORM_filterremove(int key, int order)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "snddrv.h"
 
-extern char D_003B9130[]; // in .sdata
-char* snddrvmodulepath = D_003B9130;
 int snddrvbound = 0;
 SNDPLATFORMSTATE SndDrvPs2 __attribute__((aligned(64))) = { { 0 } };
 // The DTS encoder's functions, which DTSENC_install sets.
@@ -2002,8 +2002,5 @@ SNDDRVSOURCE sndspkrlayout5swapped[4] = {
     { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
 };
 int snddrvlastdma = 0;
-extern char D_003B91A0[];
-char* sndlibauthor = D_003B91A0;
-
-INCLUDE_RODATA("snd/ps2/snddrv", D_003B91A0);
+char* sndlibauthor = "SNDAUTHOR:  Dave Mercier, Thursday 05:15PM Aug 02, 2001, V7.23.00";
 

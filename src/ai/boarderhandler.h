@@ -9,6 +9,7 @@
 #include "ai/boarder.h"
 #include "ai/boardercmd.h"
 #include "render/graphicstypes.h"
+#include "render/valuetimeline.h"
 #include "math/quat.h"
 #include "object/rigidbody.h"
 
@@ -25,82 +26,6 @@ class cVisualAnger;
 // cBoarderHandler derives from every one of them, and each has the rider as a virtual base, as SSX 3's motion and
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
-
-
-struct tBoarderRenderVector {
-    tBoarderRenderVector() {}
-    tBoarderRenderVector(float x, float y, float z, float w)
-    {
-        Values[0] = x;
-        Values[1] = y;
-        Values[2] = z;
-        Values[3] = w;
-    }
-    // A colour, alpha first.
-    tBoarderRenderVector(float alpha, const tRGB& colour)
-    {
-        Values[0] = alpha;
-        Values[1] = colour.R;
-        Values[2] = colour.G;
-        Values[3] = colour.B;
-    }
-    tBoarderRenderVector& operator+=(const tBoarderRenderVector& v)
-    {
-        Values[0] += v.Values[0];
-        Values[1] += v.Values[1];
-        Values[2] += v.Values[2];
-        Values[3] += v.Values[3];
-        return *this;
-    }
-
-    /* 0x00 */ float Values[4];
-};
-
-// Descriptive name: a matrix kept as four vectors.
-struct tBoarderRenderMatrix {
-    /* 0x00 */ t4Vector Row0;
-    /* 0x10 */ t4Vector Row1;
-    /* 0x20 */ t4Vector Row2;
-    /* 0x30 */ t4Vector Row3;
-};
-
-// The rings of up to seven matrices at 0x20 and 0x200 of the rider's drawing side. Size 0x1E0.
-// descriptive name
-struct tBoarderRenderRecord {
-    tBoarderRenderRecord()
-    {
-        Unknown1C4 = 0;
-        Unknown1C0 = 0;
-    }
-    void clear()
-    {
-        Unknown1C4 = 0;
-        Unknown1C0 = 0;
-    }
-    // Descriptive name: draws the trail as two strips.
-    void draw(tBoarderRenderMatrix* newest); // draws it
-    bool isDrawable() const { return Unknown1C4 >= 2; } // descriptive name
-    tBoarderRenderMatrix* next() { return &Matrices[Unknown1C0]; }
-    void add()
-    {
-        Unknown1C0 = (Unknown1C0 + 1) % 7;
-        if (Unknown1C4 < 7) {
-            Unknown1C4++;
-        }
-    }
-    void remove()
-    {
-        if (Unknown1C4 > 0) {
-            Unknown1C4--;
-        }
-    }
-
-    /* 0x000 */ tBoarderRenderMatrix Matrices[7];
-    /* 0x1C0 */ int Unknown1C0; // the slot the next matrix goes to
-    /* 0x1C4 */ int Unknown1C4; // the number of matrices in use
-    /* 0x1C8 */ tBoarderRenderVector Unknown1C8; // the colour, alpha first
-    /* 0x1D8 */ char Unknown1D8[8];
-};
 
 // The rider's drawing side (RTTI name, type-info function 0x137040, vtable 0x369B20). Size 0x480.
 class cBoarderRender : virtual public cBoarder {
