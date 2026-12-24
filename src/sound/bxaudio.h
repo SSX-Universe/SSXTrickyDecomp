@@ -29,23 +29,23 @@ enum eAudioUnknown3844 {
     AUDIO_UNKNOWN3844_1
 };
 
-// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes): read by RunBoardProgram, which sets
-// a rider's sound volume and pitch from it.
+// Descriptive name: a compiled program of the board sound's language (data/config/snow.inf), which gives the volume and
+// the bend of a board's sound. "BoardProg" is the allocation's tag.
 struct tBoardProg {
     tBoardProg() : Code(0), CodePos(0), StackDepth(0) {}
     ~tBoardProg() { delete Code; }
     void Free() { delete Code; Code = 0; }
 
     // Descriptive name: The bytes of the compiled program.
-    /* 0x00 */ unsigned char* Code; // the program's bytes ("BoardProg" is the allocation tag)
+    /* 0x00 */ unsigned char* Code;
     // Descriptive name: The stack of the program while it runs.
-    /* 0x04 */ int Stack[16]; // the stack of RunBoardProgram, which runs it
+    /* 0x04 */ int Stack[16];
     // Descriptive name: The place in the program, its length once it is compiled.
-    /* 0x44 */ int CodePos; // the place in the program: its length once compiled
+    /* 0x44 */ int CodePos;
     // Descriptive name: The number of values on the stack.
-    /* 0x48 */ int StackDepth; // the stack's depth
+    /* 0x48 */ int StackDepth;
     // Descriptive name: The value being worked on.
-    /* 0x4C */ int Value; // the value being worked on
+    /* 0x4C */ int Value;
 };
 
 // The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
@@ -481,9 +481,12 @@ public:
     /* 0x7454 */ int Unknown7454;
     /* 0x7458 */ int Unknown7458; // a sound of bank 5
     // The programs of HandleGlide, HandleAIGlide and HandleCarve, one per surface type.
-    /* 0x745C */ tBoardProg Unknown745C[10];
-    /* 0x777C */ tBoardProg Unknown777C[10];
-    /* 0x7A9C */ tBoardProg Unknown7A9C[10];
+    // Descriptive name: the programs for a player's glide, by surface.
+    /* 0x745C */ tBoardProg GlidePrograms[10];
+    // Descriptive name: the programs for a computer rider's glide, by surface.
+    /* 0x777C */ tBoardProg AIGlidePrograms[10];
+    // Descriptive name: the programs for the carving, by surface.
+    /* 0x7A9C */ tBoardProg CarvePrograms[10];
     /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
     /* 0x7DC0 */ tSpokenSequence* Unknown7DC0; // an array of Unknown7DC4 entries
     /* 0x7DC4 */ int Unknown7DC4;
