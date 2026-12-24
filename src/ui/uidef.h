@@ -2,7 +2,7 @@
 #define UI_UIDEF_H
 
 #include "common.h"
-#include "math/vector.h"
+#include "math/matrix.h"
 
 class cListNode;
 
@@ -64,6 +64,14 @@ public:
     /* 0x00 */ cListNode Start;
     /* 0x10 */ cListNode End;
     /* 0x20 */ // vtable pointer
+};
+
+// An unnamed class that is or holds one matrix and has a destructor. cFE3DGroup's slot 10 and render fill a
+// local one from t4Matrix::Identity and give its address to cListFE3DRenderOp. Size 0x40.
+// Its place in the file comes from retail: the copy of its destructor stands between those of cFE3DThing and cList.
+class cUnknown270218 : public t4Matrix {
+public:
+    ~cUnknown270218() {}
 };
 
 // Base of the front end's 3D things. Size 0xA0. The slot numbers follow doc/evidence/vtables_ntsc.tsv (slots 1 and

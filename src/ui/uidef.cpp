@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "fe/fe3dstatebase.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
@@ -5,7 +8,6 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "_Unknown/tu_00270038.h"
 #endif
 
 INCLUDE_ASM("ui/uidef", copyMatrix__FP8t4MatrixPC8t4Matrix);
