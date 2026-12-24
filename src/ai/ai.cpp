@@ -1533,7 +1533,7 @@ INCLUDE_ASM("ai/ai", update__6cPreAI);
 #ifdef SKIP_ASM
 void cPreAI::update()
 {
-    for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+    for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         cAppMan::TheAppMan->Game->getRider(i)->expireAnimation();
     }
 }
@@ -1544,7 +1544,7 @@ INCLUDE_ASM("ai/ai", update__7cPostAI);
 void cPostAI::update()
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
+    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
         do {
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             boarder->updateAnimation();
@@ -1554,7 +1554,7 @@ void cPostAI::update()
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;
             i++;
-        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
+        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
     }
     cAppMan::TheAppMan->Game->AI->func_00113A88();
 }
@@ -1565,7 +1565,7 @@ INCLUDE_ASM("ai/ai", poseRiders__7cPostAI);
 void cPostAI::poseRiders()
 {
     int i = 0;
-    if (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated) {
+    if (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
         do {
             cBoarder* boarder = cAppMan::TheAppMan->Game->getRider(i);
             if (boarder->Model.Loaded) {
@@ -1575,7 +1575,7 @@ void cPostAI::poseRiders()
             boarder->updateCollideInfo();
             boarder->PrevGridCell = boarder->GridCell;
             i++;
-        } while (i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated);
+        } while (i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated);
     }
     cAppMan::TheAppMan->Game->OverlapMan->sortEdges();
     cAppMan::TheAppMan->Game->OverlapMan->sortPairs();

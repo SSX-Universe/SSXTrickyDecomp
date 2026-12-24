@@ -349,3 +349,4 @@ object/counternode
 ai/aiworld
 ai/boarderrender
 object/railmannode
+ai/boarder

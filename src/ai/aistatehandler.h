@@ -26,6 +26,13 @@ public:
     /* 0x4 */ int State; // the step of the sequence
 };
 
+class cSelectLessonHandler : public cAIStateHandler {
+public:
+    virtual void OnGainState(cAI& ai) {}
+    virtual void OnLoseState(cAI& ai) {}
+    virtual void OnUpdate(cAI& ai) {}
+};
+
 class cCountdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
@@ -126,12 +133,6 @@ public:
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai) {}
     virtual void OnUpdate(cAI& ai);
-};
-class cSelectLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai) {}
-    virtual void OnLoseState(cAI& ai) {}
-    virtual void OnUpdate(cAI& ai) {}
 };
 class cEndLessonHandler : public cAIStateHandler {
 public:

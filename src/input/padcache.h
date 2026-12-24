@@ -11,7 +11,10 @@ struct tPadDeviceState;
 class cPadDevice {
 public:
     cPadDevice();
-    virtual ~cPadDevice();
+    virtual ~cPadDevice() {}
+    int func_0017AB50() { return Unknown00; }
+    // Descriptive name: whether the pad was connected when it was last read.
+    int isConnected() { return Unknown04; }
     // Descriptive name: whether the pad says how hard this button is pressed.
     virtual int hasPressure(int button); // whether a button reports pressure
     // Descriptive name: how hard a button is pressed, from 0 to 1.
@@ -60,9 +63,6 @@ public:
     int getPressed();
     // Descriptive name: the buttons held.
     int getHeld();
-    // Descriptive name: whether the pad was connected when it was last read.
-    int isConnected();
-    int func_0017AB50();
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;

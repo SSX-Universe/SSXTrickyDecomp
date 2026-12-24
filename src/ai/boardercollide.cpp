@@ -108,7 +108,7 @@ void cBoarder::checkOpponentCollisions()
         pair = pair->getNext(&BroadPhaseBox);
     }
 
-    int count = cAppMan::TheAppMan->Game->AI->getNumRiders();
+    int count = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
     for (int i = 0; i < count; i++) {
         if (i == AIIndex) {
             continue;

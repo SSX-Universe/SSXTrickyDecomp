@@ -539,7 +539,7 @@ cHUDOverlay::cHUDOverlay()
     case 3:
     case 5:
         Unknown108 |= 0x1CD10009;
-        if (cAppMan::TheAppMan->Game->AI->NumberOfPlayersAllocated + cAppMan::TheAppMan->Game->AI->Unknown84 == 2) {
+        if (cAppMan::TheAppMan->getGame()->AI->NumberOfPlayersAllocated + cAppMan::TheAppMan->Game->AI->Unknown84 == 2) {
             Unknown10C |= 0x1CD10009;
         } else {
             Unknown10C |= 0x1DD10009;
@@ -662,7 +662,7 @@ void cHUDOverlay::findTrackMarkers()
             rider->Unknown0B8 = 0.0f;
             rider->Unknown0BC = 1.0f;
             rider->Unknown0C0 = false;
-            for (int j = 0; j < cAppMan::TheAppMan->Game->AI->getNumRiders(); j++) {
+            for (int j = 0; j < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; j++) {
                 rider->Unknown0C4[j] = 0.0f;
             }
             for (int j = 0; j < 25; j++) {
@@ -824,7 +824,7 @@ void cHUDOverlay::updateOverlay()
             if (boarder->FinishTime >= 0) {
                 position = 0.0f;
             }
-            for (int j = 0; j < cAppMan::TheAppMan->Game->AI->getNumRiders(); j++) {
+            for (int j = 0; j < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; j++) {
                 float distance = cAppMan::TheAppMan->Game->getRider(j)->getDistanceLeft() - position;
                 rider->Unknown0C4[j] -= (rider->Unknown0C4[j] - distance) / 36.0f;
             }
@@ -1114,7 +1114,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         } else {
             drawPicture(2, x, y, 0x40, bar.ScaleX, bar.ScaleY);
         }
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
             if (other != boarder && length > 0.0f) {
                 float distance = rider->Unknown0C4[i] / 20000.0f;
@@ -1614,7 +1614,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if ((Unknown104 & 0x1000200) == 0x200) {
         char text[4];
         text[0] = '/';
-        text[1] = '0' + cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
+        text[1] = '0' + cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
         text[2] = 0;
         const tHUDEntry& entry = *getEntry(3);
         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
@@ -1820,7 +1820,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         }
     }
     if (Unknown104 & 0x1000000) {
-        if (cAppMan::TheAppMan->Game->AI->getNumRiders() == 1) {
+        if (cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated == 1) {
             const tHUDEntry& entry = *getEntry(37);
             unsigned short goal[32];
             unsigned short points[32];

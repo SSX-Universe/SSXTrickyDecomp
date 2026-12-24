@@ -80,10 +80,6 @@ public:
     int func_00114BB8() { return NumberOfRidersAllocated - Unknown84; }
     int func_00114BA8() { return NumberOfPlayersAllocated + Unknown84; }
 
-    // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
-    int getNumRiders() const { return NumberOfRidersAllocated; }
-    int getNumPlayers() { return NumberOfPlayersAllocated; } // PSP map; SSX 3's inline too
-
     /* 0x24 */ cPreRaceHandler PreRaceHandler;
     /* 0x2C */ cStartRaceHandler StartRaceHandler;
     /* 0x30 */ cCountdownHandler CountdownHandler;

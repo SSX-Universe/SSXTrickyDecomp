@@ -3,8 +3,15 @@
 #include "gamedelete.h"
 #endif
 #include "common.h"
-#include "ai/ai.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "camera/camera.h"
 #include "sound/bxaudio.h"
+#include "ui/resultsoverlay.h"
+#include "main/lessonman.h"
+#include "ai/ai.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
 #include "math/eamath.h"
@@ -12,7 +19,6 @@
 #include "ai/aiworld.h"
 #include "camera/bxcamera.h"
 #include "path/pathsys.h"
-#include "main/lessonman.h"
 #include "main/riderstats.h"
 #include "intersect/intersect.h"
 #include "intersect/worldline.h"
@@ -2075,7 +2081,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
             return;
         }
         Unknown20++;
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->getNumRiders(); i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
             if (other != this && other->Unknown20 >= Unknown20) {
                 return;
@@ -2364,7 +2370,7 @@ INCLUDE_ASM("ai/boarder", getLead__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::getLead()
 {
-    int count = cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated;
+    int count = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated;
     for (int i = 0; i < count; i++) {
         cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
         if ((RaceRanking == 0 && other->RaceRanking == 1) || (RaceRanking > 0 && other->RaceRanking == 0)) {

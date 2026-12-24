@@ -154,7 +154,7 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(0x80, 0x40);
     PostAI = new ("PostAI", 0) cPostAI(11);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(2);
-    if (roster->Mode == 2 || roster->Mode == 4 || AI->getNumPlayers() >= 2 || AI->NumberOfRidersAllocated >= 3) {
+    if (roster->Mode == 2 || roster->Mode == 4 || AI->NumberOfPlayersAllocated >= 2 || AI->NumberOfRidersAllocated >= 3) {
         IsSnowing = false;
     } else {
         IsSnowing = frand(0.0f, 1.0f) < CourseConf->SnowChance;
@@ -335,7 +335,7 @@ bool cGame::isFocusRider(int id)
 {
     cGame* game = cAppMan::TheAppMan->Game;
     if (game->Replay && game->Replay->isPlayback()) {
-        for (int i = 0; i < cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated; i++) {
+        for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
             if (cAppMan::TheAppMan->Game->Replay->isCameraTarget(cAppMan::TheAppMan->Game->getRider(i)) &&
                 cAppMan::TheAppMan->Game->getRider(i)->AIIndex == id) {
                 return true;
@@ -443,10 +443,10 @@ INCLUDE_ASM("main/game", createViews__5cGame);
 #ifdef SKIP_ASM
 void cGame::createViews()
 {
-    if (AI->getNumPlayers() >= 0) {
-        if (AI->getNumPlayers() < 2) {
+    if (AI->NumberOfPlayersAllocated >= 0) {
+        if (AI->NumberOfPlayersAllocated < 2) {
             NumViews = 1;
-        } else if (AI->getNumPlayers() < 4) {
+        } else if (AI->NumberOfPlayersAllocated < 4) {
             NumViews = 2;
         }
     }
@@ -461,10 +461,9 @@ void cGame::createViews()
             Views[1].Camera->setView(gGameData.Options.Settings.Cameras[1]);
         }
         addPlayerCamera(CamControl, Views[i].Camera);
-        if (i < AI->getNumPlayers()) {
+        if (i < AI->NumberOfPlayersAllocated) {
             int lowest = 4;
             cBoarder* rider;
-            // getNumPlayers() here would cost the match (98.2%).
             for (int j = 0; j < AI->NumberOfPlayersAllocated; j++) {
                 int place = gGameData.findSlot(AI->Players[j]->Entry->SlotId);
                 if (place < lowest && last < place) {
@@ -532,7 +531,7 @@ void cGame::resetViews()
     }
     for (int i = 0; i < NumViews; i++) {
         cBoarder* rider = AI->Boarders[0];
-        if (i < AI->getNumPlayers()) {
+        if (i < AI->NumberOfPlayersAllocated) {
             rider = AI->Players[i];
         } else if (i < AI->NumberOfRidersAllocated) {
             rider = AI->Boarders[AI->NumberOfRidersAllocated - i - 1];
@@ -839,8 +838,8 @@ void cGame::update()
         bool found = false;
         int pad = 0;
         if (!Replay || !Replay->Loaded) {
-            for (int i = 0; i < AI->getNumPlayers(); i++) {
-                if (!AI->Players[i]->Input->Pad->Unknown04) {
+            for (int i = 0; i < AI->NumberOfPlayersAllocated; i++) {
+                if (!AI->Players[i]->Input->Pad->isConnected()) {
                     pad = AI->Players[i]->Entry->SlotId;
                     found = true;
                     break;
