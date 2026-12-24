@@ -107,6 +107,16 @@ struct t3Vector : t3vect {
     }
 };
 
+// Descriptive name: a vector times a number.
+inline t3Vector scaled(const t3Vector& v, float scale);
+// Defined before the function it uses, as the one for t4Vector below: retail has out-of-line copies of scaled in 13 units
+// (the first at 0x102F80), and every caller calls it.
+inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
+inline t3Vector scaled(const t3Vector& v, float scale)
+{
+    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
+}
+
 inline float t3vect::operator~() const { return EA::Math::fSqrt(*this * *this); }
 // The vector itself when its length is 0.
 inline t3Vector t3vect::operator!() const
@@ -274,7 +284,6 @@ struct tPose {
 // cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and setupBody
 // calls both for its tPose.
 inline t4Vector::t4Vector() {}
-inline tquat::tquat() {}
 
 // The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
 // compiler does that when an inline function returns the reference, but not with a cast in place.
@@ -286,16 +295,6 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
     Vector.Y = v.Vector.Y;
     Vector.Z = v.Vector.Z;
     return *this;
-}
-
-// Descriptive name: a vector times a number.
-inline t3Vector scaled(const t3Vector& v, float scale);
-// Defined before the function it uses, as the one for t4Vector below: retail has out-of-line copies of scaled in 13 units
-// (the first at 0x102F80), and every caller calls it.
-inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
-inline t3Vector scaled(const t3Vector& v, float scale)
-{
-    return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
 
 inline t4Vector operator*(const t4Vector& a, float scale);
@@ -380,6 +379,9 @@ inline t4Vector operator*(const t4Vector& a, float scale)
         : "o"(a), "f"(scale));
     return result;
 }
+
+// Here because of the copies in tu_0010C198 (0x110860-0x1108D0): GCC writes them in the reverse order of the definitions.
+inline tquat::tquat() {}
 
 inline t4Vector operator/(const t4Vector& a, float divisor)
 {

@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
@@ -60,20 +61,4 @@ INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF00);
 #include "realmem.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF40__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it came from there, otherwise to REAL.
-void func_0016DF40(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF40);
