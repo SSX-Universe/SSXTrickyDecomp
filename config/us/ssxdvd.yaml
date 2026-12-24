@@ -241,8 +241,7 @@ segments:
       - [0xfc4e0, cpp, render/ps2screentint]
       - [0xffcc8, cpp, visualfx/transitionman]
       - [0x1006f0, cpp, video/videostreamman]  # descriptive
-      - [0x101390, cpp, _Unknown/tu_00200390]
-      - [0x1018f8, cpp, _Unknown/tu_002008F8]
+      - [0x101390, cpp, main/gamerender]
       - [0x1020c8, cpp, animation/bdrload]  # descriptive
       - [0x103520, cpp, animation/skelsequence]  # descriptive
       - [0x104e88, cpp, animation/mdfmembank]  # descriptive
@@ -780,7 +779,7 @@ segments:
       - [0x295b88, .rodata, render/pictureman]
       - [0x29b6f8, .rodata, object/splinepathnode]
       - [0x29bed8, .rodata, video/videostreamman]
-      - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
+      - [0x29bfb0, .rodata, main/gamerender]
       - [0x29c0e0, .rodata, animation/bdrload]
       - [0x29f468, .rodata, animation/skelsequence]
       - [0x29f4f0, .rodata, animation/boardermodel]

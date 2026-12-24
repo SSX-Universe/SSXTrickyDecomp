@@ -623,3 +623,4 @@ with the same class and functions), "descriptive" is ours.
 | `tu_00202520` | `src/animation/skelsequence` | descriptive | cSkelSequence and cBoarderSkeleton |
 | `tu_00203E88` | `src/animation/mdfmembank` | descriptive | cMdfMemBank's constructor alone; perhaps part of animation/boardermodel |
 | `tu_00203E98` | `src/animation/boardermodel` | descriptive | cBoarderModel, cBoarderTextures and tCharModel |
+| `tu_002008F8` | `src/main/gamerender` | real | SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame |

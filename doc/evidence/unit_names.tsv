@@ -73,3 +73,4 @@ _Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
 _Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
 _Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
 _Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
+_Unknown/tu_002008F8	main/gamerender	real	SSX 3 main/gamerender; renderModels, renderPatches, there methods of cGame

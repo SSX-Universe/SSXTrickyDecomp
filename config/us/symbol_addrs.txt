@@ -8760,7 +8760,7 @@ _GLOBAL_$I$find__14cOfflineObjectPCci = 0x0016E630; //type:func
 _GLOBAL_$I$__11CamDirectorPCc = 0x0016E6F0; //type:func
 _GLOBAL_$I$func_0016E8F0__8tCamDataff = 0x001703C0; //type:func
 _GLOBAL_$I$aimShot__8tCamLookP8tCamShotP10tCamTargetiPfiif = 0x001730E0; //type:func
-_GLOBAL_$I$renderPatches__FP11cCourseData = 0x00201018; //type:func
+_GLOBAL_$I$renderModels__FP11cCourseData = 0x00201018; //type:func
 _GLOBAL_$I$__7cReplayiii = 0x001955E8; //type:func
 _GLOBAL_$I$__10cTextBlock = 0x001965E8; //type:func
 // Objects that asm also addresses by the labels inside them: their sizes.
