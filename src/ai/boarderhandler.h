@@ -627,9 +627,12 @@ class cBoarderHandler : virtual public cBoarder,
 public:
     // The default bucket only serves cPlayer and cComputer until their own constructors are declared.
     cBoarderHandler(short bucket = 0);
-    virtual ~cBoarderHandler();
-    virtual void update();
-    virtual void render();
+    virtual void render() { renderEffects(); }
+    virtual void update()
+    {
+        // Retail calls the rider's own update directly, not through the vtable.
+        cBoarder::update();
+    }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void _setMotionState(int state);
@@ -647,6 +650,17 @@ public:
     // Descriptive name: hands a landing to the rider's sprays.
     void addLanding(float speed);
 };
+
+// The rider's members that need the whole of cBoarderHandler: retail has their copies in front of its own.
+inline void cBoarder::setMotionState(int arg)
+{
+    Unknown5AE0->_setMotionState(arg);
+}
+
+inline void cBoarder::setControlState(eControlState state)
+{
+    Unknown5AE0->_setControlState(state);
+}
 
 void func_00106DC0(cBoarder* rider); // empty
 

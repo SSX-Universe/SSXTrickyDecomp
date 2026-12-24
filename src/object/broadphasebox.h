@@ -38,6 +38,8 @@ public:
     /* 0x1C */ cBroadPhasePair* PreviousActive;
 };
 
+void func_001507E8(void* object, t4vect* first, t4vect* second);
+
 // A box a node keeps in the game's broad phase list; a rider has one too. Size 0x88.
 class cBroadPhaseBox {
 public:
@@ -49,11 +51,12 @@ public:
     // Points the six edges at the instance's bounding box min and max.
     // Descriptive name: sets the corners the box takes its six ends from.
     void setBounds(const t3vect* min, const t3vect* max);
-    void func_00123098(t4vect* box); // in ai/boarder
     // Descriptive name: sorts the box's pairs by the sort numbers of the other boxes' nodes.
     void sortPairs(); // sorts its pairs by the sort index of the other box's node
 
     void setOwner(cBxSortObjNode* node) { Owner = node; }
+
+    void func_00123098(t4vect* box) { func_001507E8(this, box, box + 1); }
 
     /* 0x00 */ cBroadPhasePair* Pairs;
     /* 0x04 */ cBroadPhasePair* LastPair;
@@ -62,8 +65,6 @@ public:
     /* 0x80 */ int Index; // what the list returned when the box was added
     /* 0x84 */ cBxSortObjNode* Owner;
 };
-
-void func_001507E8(void* object, t4vect* first, t4vect* second);
 
 // The pairs, allocated as one block.
 class tOverlapPool {

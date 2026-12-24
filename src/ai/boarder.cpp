@@ -2489,37 +2489,12 @@ bool cBoarder::func_0011F488()
 INCLUDE_ASM("ai/boarder", _GLOBAL_$I$__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", setControlState__8cBoarder13eControlState);
-#ifdef SKIP_ASM
-void cBoarder::setControlState(eControlState state)
-{
-    Unknown5AE0->_setControlState(state);
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", setMotionState__8cBoarderi);
-#ifdef SKIP_ASM
-void cBoarder::setMotionState(int arg)
-{
-    Unknown5AE0->_setMotionState(arg);
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", update__15cBoarderHandler);
-#ifdef SKIP_ASM
-void cBoarderHandler::update()
-{
-    // Retail calls the rider's own update directly, not through the vtable.
-    cBoarder::update();
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", render__15cBoarderHandler);
-#ifdef SKIP_ASM
-void cBoarderHandler::render()
-{
-    renderEffects();
-}
-#endif
 
 INCLUDE_RODATA("ai/boarder", D_003661F0);
 
@@ -2588,11 +2563,6 @@ INCLUDE_RODATA("ai/boarder", _vt$13cBoarderCache);
 INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
-#ifdef SKIP_ASM
-cBoarderHandler::~cBoarderHandler()
-{
-}
-#endif
 
 INCLUDE_RODATA("ai/boarder", D_003677D8);
 
@@ -2772,225 +2742,68 @@ void func_00122C38(void*, const tAIUnknownMotion* state, tAIUnknownMotion* chang
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
-#ifdef SKIP_ASM
-bool cBoarder::func_00122CE0(int type)
-{
-    return type != 6 && type != 10;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", mixByte__8cBoarderffUc);
-#ifdef SKIP_ASM
-float cBoarder::mixByte(float from, float to, unsigned char amount)
-{
-    return from + amount * (to - from) * (1.0f / 255.0f);
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D38__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::func_00122D38()
-{
-    return Unknown5AEC;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D40__8cBoarderi);
-#ifdef SKIP_ASM
-void cBoarder::func_00122D40(int value)
-{
-    Unknown5AEC = value;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D48__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::func_00122D48()
-{
-    return Unknown5AE8;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D50__8cBoarderi);
-#ifdef SKIP_ASM
-void cBoarder::func_00122D50(int value)
-{
-    Unknown5AE8 = value;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::func_00122D58()
-{
-    return Unknown5AE4;
-}
-#endif
 
-void func_00122D60()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122D60__8cBoarder);
 
-void func_00122D68()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122D68__8cBoarder);
 
-void func_00122D70()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122D70__8cBoarder);
 
-void func_00122D78()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122D78__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_00122D80__8cBoarderf);
-#ifdef SKIP_ASM
-void cBoarder::func_00122D80(float)
-{
-}
-#endif
 
-void func_00122D88()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122D88__8cBoarderf);
 
 INCLUDE_ASM("ai/boarder", func_00122D90__8cBoarderi);
-#ifdef SKIP_ASM
-void cBoarder::func_00122D90(int)
-{
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D98__8cBoarderRC8t4Vector);
-#ifdef SKIP_ASM
-// The direction of a vector with half as much again of its height. Nothing calls it.
-t4Vector cBoarder::func_00122D98(const t4Vector& vector)
-{
-    return !(vector + t4Vector(0.0f, 0.0f, vector.Vector.Z * 0.5f, 0.0f));
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getViewIndex__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::getViewIndex()
-{
-    return Unknown38;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", setViewIndex__8cBoarderi);
-#ifdef SKIP_ASM
-void cBoarder::setViewIndex(int value)
-{
-    Unknown38 = value;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getSkill__8cBoarder);
-#ifdef SKIP_ASM
-float cBoarder::getSkill()
-{
-    return 1.0f;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getControlState__8cBoarder);
-#ifdef SKIP_ASM
-eControlState cBoarder::getControlState()
-{
-    return Unknown428;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getMotionState__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::getMotionState()
-{
-    return Unknown424;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::func_00122E40()
-{
-    return Unknown420;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122E48__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::func_00122E48()
-{
-    return Unknown41C;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getControlCmd__8cBoarderP14tComputerInput);
-#ifdef SKIP_ASM
-void cBoarder::getControlCmd(tComputerInput*)
-{
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", clearPrevGridCell__8cBoarder);
-#ifdef SKIP_ASM
-void cBoarder::clearPrevGridCell()
-{
-    Unknown42C = -1;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", savePrevGridCell__8cBoarder);
-#ifdef SKIP_ASM
-void cBoarder::savePrevGridCell()
-{
-    Unknown42C = Unknown16C;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", hasChangedGridCell__8cBoarder);
-#ifdef SKIP_ASM
-bool cBoarder::hasChangedGridCell()
-{
-    return Unknown42C != Unknown16C;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", getFinishTime__8cBoarder);
-#ifdef SKIP_ASM
-int cBoarder::getFinishTime()
-{
-    return Unknown418;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", isPastFinishLine__8cBoarder);
-#ifdef SKIP_ASM
-bool cBoarder::isPastFinishLine()
-{
-    return Unknown418 >= 0;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122EA8__8cBoarder);
-#ifdef SKIP_ASM
-void cBoarder::func_00122EA8()
-{
-    Unknown418 = 0;
-}
-#endif
 
 INCLUDE_RODATA("ai/boarder", D_00367C40);
 
 INCLUDE_ASM("ai/boarder", __tf8cBoarder);
 
 INCLUDE_ASM("ai/boarder", __13cBoarderState);
-#ifdef SKIP_ASM
-cBoarderState::cBoarderState()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_00122FC8__13cBoarderCache);
 
@@ -3020,26 +2833,12 @@ void cAIUnknown79C::func_00123060(int first, int second)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
-#ifdef SKIP_ASM
-void cBroadPhaseBox::func_00123098(t4vect* box)
-{
-    func_001507E8(this, box, box + 1);
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
 
 INCLUDE_ASM("ai/boarder", _$_13cAirPredictor);
 
 INCLUDE_ASM("ai/boarder", setValue__13tBoarderValuef);
-#ifdef SKIP_ASM
-void tBoarderValue::setValue(float value)
-{
-    Y = 0.0f;
-    Z = value;
-    X = value;
-}
-#endif
 
 INCLUDE_ASM("ai/boarder", func_001230F0__FRC5tquatT0);
 #ifdef SKIP_ASM
