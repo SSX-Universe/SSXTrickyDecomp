@@ -19,6 +19,7 @@
 #include "ai/aggressionmanager.h"
 #include "main/raceprogress.h"
 #include "main/gamedatarecords.h"
+#include "main/textids.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -114,9 +115,9 @@ int cGameData::takeSoundOptions()
             Options.Settings.PAVolume = volume;
             HasUnsavedChanges = 1;
         }
-        volume = gpBXAudio->Unknown383C;
-        if (volume != Options.Settings.Unknown165C) {
-            Options.Settings.Unknown165C = volume;
+        volume = gpBXAudio->SpeechAmount;
+        if (volume != Options.Settings.SpeechAmount) {
+            Options.Settings.SpeechAmount = volume;
             HasUnsavedChanges = 1;
         }
         volume = gpBXAudio->GetCurrSetVolume(3);
@@ -129,9 +130,9 @@ int cGameData::takeSoundOptions()
             Options.Settings.SFXVolume = volume;
             HasUnsavedChanges = 1;
         }
-        int mode = gpBXAudio->func_0021E690();
-        if (mode != Options.Settings.Unknown166C) {
-            Options.Settings.Unknown166C = mode;
+        int mode = gpBXAudio->GetArcadeSFX();
+        if (mode != Options.Settings.UseArcadeSFX) {
+            Options.Settings.UseArcadeSFX = mode;
             HasUnsavedChanges = 1;
         }
     }
@@ -151,8 +152,8 @@ void cGameData::applyOptions()
         gpBXAudio->SetCurrVolume(2, Options.Settings.PAVolume);
         gpBXAudio->SetCurrVolume(3, Options.Settings.CharVolume);
         gpBXAudio->SetCurrVolume(4, Options.Settings.SFXVolume);
-        gpBXAudio->SetSpeechAmount(Options.Settings.Unknown165C);
-        gpBXAudio->func_00212270(Options.Settings.Unknown166C);
+        gpBXAudio->SetSpeechAmount(Options.Settings.SpeechAmount);
+        gpBXAudio->SetArcadeSFX(Options.Settings.UseArcadeSFX);
         HasUnsavedChanges = 0;
     }
     setupStatPoints();
@@ -611,34 +612,34 @@ INCLUDE_ASM("main/gamedata", getRankName__9cGameDatai);
 const unsigned short* cGameData::getRankName(int n)
 {
     if (n == 0) {
-        return getText(0x17);
+        return getText(kCharStatus0);
     }
     if (n == 1) {
-        return getText(0x18);
+        return getText(kCharStatus1);
     }
     if (n == 2) {
-        return getText(0x19);
+        return getText(kCharStatus2);
     }
     if (n == 3) {
-        return getText(0x1A);
+        return getText(kCharStatus3);
     }
     if (n == 4) {
-        return getText(0x1B);
+        return getText(kCharStatus4);
     }
     if (n == 5) {
-        return getText(0x1C);
+        return getText(kCharStatus5);
     }
     if (n == 6) {
-        return getText(0x1D);
+        return getText(kCharStatus6);
     }
     if (n == 7) {
-        return getText(0x1E);
+        return getText(kCharStatus7);
     }
     if (n == 8) {
-        return getText(0x1F);
+        return getText(kCharStatus8);
     }
     if (n == 9) {
-        return getText(0x20);
+        return getText(kCharStatus9);
     }
     return 0;
 }
@@ -1175,34 +1176,34 @@ int cGameData::getRankTextId(int id)
     tRiderProgress* extra = Slots[findSlot(id)].Progress;
     int total = extra->Unknown04 + extra->Unknown08;
     if (total >= 240) {
-        return 0x17;
+        return kCharStatus0;
     }
     if (total >= 200) {
-        return 0x18;
+        return kCharStatus1;
     }
     if (total >= 160) {
-        return 0x19;
+        return kCharStatus2;
     }
     if (total >= 120) {
-        return 0x1A;
+        return kCharStatus3;
     }
     if (total >= 90) {
-        return 0x1B;
+        return kCharStatus4;
     }
     if (total >= 60) {
-        return 0x1C;
+        return kCharStatus5;
     }
     if (total >= 35) {
-        return 0x1D;
+        return kCharStatus6;
     }
     if (total >= 20) {
-        return 0x1E;
+        return kCharStatus7;
     }
     if (total >= 5) {
-        return 0x1F;
+        return kCharStatus8;
     }
     if (total >= 0) {
-        return 0x20;
+        return kCharStatus9;
     }
     return 0;
 }

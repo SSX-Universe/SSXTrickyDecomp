@@ -1097,8 +1097,8 @@ INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixiiii);
 float cRiderMetrix::evTakeoff(int arg1, int rail, int arg3, int arg4)
 {
     if (func_00157C50()) {
-        gpBXAudio->Unknown6E04 = 1;
-        gpBXAudio->Unknown6E00 = 0;
+        gpBXAudio->TrickSpeechAccepted = 1;
+        gpBXAudio->NumTrickNamesSaid = 0;
     }
     float score = 0.0f;
     if (InitTrickRailslideMode) {
@@ -1401,7 +1401,7 @@ void cRiderMetrix::addTrick(const tTrickNameDef* trick, int arg)
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
         if (arg && gGameData.Roster.Mode != kGameModeLesson) {
-            func_002333E0(gpBXAudio, Rider);
+            SayRepeatedTrick(gpBXAudio, Rider);
         } else {
             gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
         }
@@ -1524,7 +1524,7 @@ void cRiderMetrix::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     Events[index].set(type, value, arg, duration);
-    func_00233220(gpBXAudio, Rider, type, value);
+    SayScoreEvent(gpBXAudio, Rider, type, value);
 }
 #endif
 

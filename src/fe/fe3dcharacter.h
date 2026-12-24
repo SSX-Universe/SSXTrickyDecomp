@@ -20,10 +20,10 @@ enum tFE3DCharacterRider {
 // the angles in degrees. getPlainLights and getBrightLights fill in two rigs and blendLights blends them. The member
 // names are descriptive.
 struct tFE3DCharacterLights {
-    /* 0x00 */ tVec4F Ambient;
+    /* 0x00 */ tARGB Ambient;
     /* 0x10 */ float Pitch[3];
     /* 0x1C */ float Yaw[3];
-    /* 0x28 */ tVec4F Colors[3];
+    /* 0x28 */ tARGB Colors[3];
     /* 0x60 */ t4Vector Directions[3];
 };
 

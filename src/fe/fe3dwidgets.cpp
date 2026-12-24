@@ -18,6 +18,7 @@
 #include "bx/appman.h"
 #include "ui/overlayman_callees.h"
 #include "main/loadmodules.h"
+#include "main/textids.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
 #include <string.h>
@@ -29,9 +30,9 @@
 #include "ui/overlaycolours.h"
 
 // Descriptive name: The colour an icon's tween starts from.
-static tVec4F kIconTweenStart(1.0f, 0.8f, 0.1f, 0.1f);
+static tARGB kIconTweenStart(1.0f, 0.8f, 0.1f, 0.1f);
 // Descriptive name: The colour an icon's tween ends at, white.
-static tVec4F kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
+static tARGB kIconTweenEnd(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
 // Descriptive name: The height of a row of the front end's name entry.
 extern float kNameEntryRowHeight;
@@ -58,7 +59,7 @@ void cFE3DIcon::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(Colour);
     drawPictureSized(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, Unknown114);
     graphics->SetDrawLayer(saved);
@@ -135,7 +136,7 @@ void cFE3DTiledIcon::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(Colour);
     drawPictureTiled(getOverlay(this, Texture), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, Unknown114, TileU, TileV);
     graphics->SetDrawLayer(saved);
@@ -156,13 +157,13 @@ void cFE3DWEntry::setLeftIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Widget);
     Spacing = 5.0f;
     line->setUnicodeStringByID(text);
     line->TextScale = 0.7f;
     line->Shadow = 0;
-    line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
+    line->unknownSlot9(tARGB(1.0f, 0, 0, 0));
     EntryBox = t4Vector(0, height, 0, 1.0f);
     EntryAlignment = 1;
     WidgetBox = t4Vector(0, height, 0, 1.0f);
@@ -186,12 +187,12 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
         height = 17.0f;
     }
     iconWidget->setIcon(width, height, icon);
-    iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    iconWidget->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Entry);
     line->setUnicodeStringByID(text);
     line->TextScale = 0.7f;
     line->Shadow = 0;
-    line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
+    line->unknownSlot9(tARGB(1.0f, 0, 0, 0));
     EntryBox = t4Vector(0, height + 1.0f, 0, 1.0f);
     EntryAlignment = 1;
     WidgetBox = t4Vector(0, height + 1.0f, 0, 1.0f);
@@ -316,16 +317,16 @@ void cFE3DProgressBar::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    tVec4F corner0;
-    tVec4F corner1;
-    tVec4F corner2;
-    tVec4F corner3;
+    tARGB corner0;
+    tARGB corner1;
+    tARGB corner2;
+    tARGB corner3;
     float range = Maximum - Minimum;
     float value = Value - Minimum;
-    tVec4F colour = StartColour;
-    colour.Y += (EndColour.Y - StartColour.Y) * value / range;
-    colour.Z += (EndColour.Z - StartColour.Z) * value / range;
-    colour.W += (EndColour.W - StartColour.W) * value / range;
+    tARGB colour = StartColour;
+    colour.R += (EndColour.R - StartColour.R) * value / range;
+    colour.G += (EndColour.G - StartColour.G) * value / range;
+    colour.B += (EndColour.B - StartColour.B) * value / range;
     float x;
     float y;
     float width;
@@ -362,7 +363,7 @@ void cFE3DProgressBar::renderText()
     default:
         return;
     }
-    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+    gShapeRenderer.setColour(Unknown130);
     drawPictureTiled(getOverlay(this, Unknown16C), Position.Vector.X, Position.Vector.Y, Size.Vector.X,
                   Size.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
@@ -383,7 +384,7 @@ void cFE3DProgressBar::renderText()
     graphics->SetDrawLayer(saved + DrawLayer + 1);
     if (Value < UpperLimit && UpperLimit != -9999.0f) {
         float part = (UpperLimit - Minimum) / range;
-        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown140));
+        gShapeRenderer.setColour(Unknown140);
         switch (Direction) {
         case 0:
             drawPictureTiled(getOverlay(this, Unknown174), x, y, part * Size.Vector.X, height, 0,
@@ -457,9 +458,9 @@ int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__11cFE3DWEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__11cFE3DWEntryRC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DWEntry::unknownSlot9(const tVec4F& value)
+void cFE3DWEntry::unknownSlot9(const tARGB& value)
 {
     Colour = value;
     Entry->unknownSlot9(value);
@@ -469,9 +470,9 @@ void cFE3DWEntry::unknownSlot9(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", setFocusedColour__11cFE3DWEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setFocusedColour__11cFE3DWEntryRC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DWEntry::setFocusedColour(const tVec4F& value)
+void cFE3DWEntry::setFocusedColour(const tARGB& value)
 {
     FocusedColour = value;
     Entry->setFocusedColour(value);
@@ -481,9 +482,9 @@ void cFE3DWEntry::setFocusedColour(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", setUnfocusedColour__11cFE3DWEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setUnfocusedColour__11cFE3DWEntryRC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DWEntry::setUnfocusedColour(const tVec4F& value)
+void cFE3DWEntry::setUnfocusedColour(const tARGB& value)
 {
     UnfocusedColour = value;
     Entry->setUnfocusedColour(value);
@@ -493,9 +494,9 @@ void cFE3DWEntry::setUnfocusedColour(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", setDisabledColour__11cFE3DWEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setDisabledColour__11cFE3DWEntryRC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DWEntry::setDisabledColour(const tVec4F& value)
+void cFE3DWEntry::setDisabledColour(const tARGB& value)
 {
     DisabledColour = value;
     Entry->setDisabledColour(value);
@@ -505,9 +506,9 @@ void cFE3DWEntry::setDisabledColour(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", setDisabledFocusedColour__11cFE3DWEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setDisabledFocusedColour__11cFE3DWEntryRC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DWEntry::setDisabledFocusedColour(const tVec4F& value)
+void cFE3DWEntry::setDisabledFocusedColour(const tARGB& value)
 {
     DisabledFocusedColour = value;
     Entry->setDisabledFocusedColour(value);
@@ -954,16 +955,16 @@ void cFE3DWNameEntry::renderText()
                 Unknown11C->setPosition(x + 1.0f, cursorY, 0.0f, 1.0f);
                 Unknown11C->renderText();
             }
-            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(FocusedColour));
+            gShapeRenderer.setColour(FocusedColour);
         } else {
-            gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(UnfocusedColour));
+            gShapeRenderer.setColour(UnfocusedColour);
         }
         if (text[0] == 'e') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float scale = TextScale * kNameEntryLastCellScale;
             float textY = y + font->MaxCharHeight * (TextScale - kNameEntryLastCellScale) * 0.5f;
             font->textCentred(scale, x, textY,
-                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0x112));
+                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kHSButtonEnd));
         } else if (text[0] == 'd') {
             cFont* font = cAppMan::TheAppMan->MenuFont;
             float height = font->MaxCharHeight * TextScale;
@@ -1235,7 +1236,7 @@ void cFE3DWSingleLineText::renderText()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + DrawLayer);
-    gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
+    gShapeRenderer.setColour(Colour);
     if (IsWideText) {
         if (Shadow) {
             Font->textShadowed(TextScale, Position.Vector.X, Position.Vector.Y,
@@ -1369,7 +1370,7 @@ void cFE3DWColouredText::renderText()
     float x = Position.Vector.X;
     graphics->SetDrawLayer(saved + DrawLayer);
     if (Unknown140 > 0) {
-        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+        gShapeRenderer.setColour(Unknown130);
         if (IsWideText) {
             unsigned short buffer[256];
             copyTextPart(buffer, static_cast<const unsigned short*>(Text), Unknown140);
@@ -1391,9 +1392,9 @@ void cFE3DWColouredText::renderText()
             }
             x += Font->textExtent(buffer, 0, TextScale);
         }
-        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Colour));
+        gShapeRenderer.setColour(Colour);
     } else {
-        gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+        gShapeRenderer.setColour(Unknown130);
     }
     if (IsWideText) {
         const unsigned short* text = static_cast<const unsigned short*>(Text) + Unknown140 + 1;
@@ -1650,18 +1651,18 @@ void cFE3DScrollingText::renderText()
                 x += Size.Vector.X - font->textExtent(text, 0, TextScale);
             }
             if (heading) {
-                tVec4F colour = FocusedColour;
-                colour.X = alpha;
-                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(colour));
+                tARGB colour = FocusedColour;
+                colour.A = alpha;
+                gShapeRenderer.setColour(colour);
                 if (Unknown1B8) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {
                     font->text(x, y, text, TextScale);
                 }
             } else {
-                tVec4F colour = UnfocusedColour;
-                colour.X = alpha;
-                gShapeRenderer.setColour(reinterpret_cast<const tARGB&>(colour));
+                tARGB colour = UnfocusedColour;
+                colour.A = alpha;
+                gShapeRenderer.setColour(colour);
                 if (Unknown1B4) {
                     font->textShadowed(TextScale, x, y, text);
                 } else {
@@ -1926,13 +1927,13 @@ INCLUDE_ASM("fe/fe3dwidgets", setWidth__16cFE3DProgressBarf);
 
 INCLUDE_ASM("fe/fe3dwidgets", setDirection__16cFE3DProgressBari);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B38A8__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B38A8__16cFE3DProgressBarRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B38D0__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B38D0__16cFE3DProgressBarRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidgets", setEndColour__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setEndColour__16cFE3DProgressBarRC5tARGB);
 
-INCLUDE_ASM("fe/fe3dwidgets", setStartColour__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setStartColour__16cFE3DProgressBarRC5tARGB);
 
 INCLUDE_ASM("fe/fe3dwidgets", setStep__16cFE3DProgressBarf);
 
@@ -2016,7 +2017,7 @@ INCLUDE_ASM("fe/fe3dwidgets", isColouredText__18cFE3DWColouredText);
 
 INCLUDE_ASM("fe/fe3dwidgets", format__18cFE3DWColouredText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4858__18cFE3DWColouredTextG6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4858__18cFE3DWColouredTextG5tARGB);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B48A8__18cFE3DWColouredText);
 
@@ -2080,7 +2081,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTextb);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC5tARGB);
 
 INCLUDE_ASM("fe/fe3dwidgets", setAlign__10cFE3DWTexti);
 
