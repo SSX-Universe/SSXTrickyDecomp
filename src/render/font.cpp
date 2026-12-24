@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #include "render/font.h"
-#include "_Unknown/tu_0017CC48.h"
+#include "util/bxustr.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
 #include "math/eamath.h"

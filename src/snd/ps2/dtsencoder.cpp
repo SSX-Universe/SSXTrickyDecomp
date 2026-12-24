@@ -2,6 +2,10 @@
 #include "dtsencoder.h"
 
 #ifdef SKIP_ASM
+// Descriptive name: SSX 3 (descriptive): snddtsbitpos at 0x0050AC68.
+static tDtsState* snddtsbitpos;
+// Descriptive name: SSX 3 (descriptive): snddtsstate at 0x0050AC6C.
+static tDtsWork* snddtsstate;
 #endif
 
 INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);

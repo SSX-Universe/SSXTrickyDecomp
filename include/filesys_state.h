@@ -4,6 +4,8 @@
 // The file system's own types and internal calls (realcore/file/ps2/filesys.cpp). Names from SSX 3; the layouts are
 // Tricky's.
 
+#include "filevars.h"
+#include "memvars.h"
 #include "mutex.h"
 
 // What an operation does (PSP names and values, through SSX 3).
@@ -95,10 +97,6 @@ extern const char* D_003BB94C; // the disc prefix, "cd:"
 extern int opcount;         // the next operation's count, 1 to 0xFFFFF
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
-extern int mb_default;         // the memory flags of big file headers
-extern const char* REAL_filedevice; // the host prefix
-extern int currentfilesystem;         // the file system in use: 1 the disc, 2 the host
-extern int availablefilesystems;         // the ones that can be used: bit 0 the disc, bit 1 the host
 
 extern "C" {
 int FILESYS_initadr(int handles, int names, int ops, void* buffer);

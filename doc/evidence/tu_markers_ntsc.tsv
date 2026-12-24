@@ -389,7 +389,7 @@ index	rodata_start	rodata_end	text_first	text_last	funcs_referencing	classes	ssx
 387	00385070	003850CB			0	cRailSlideMotion	
 388	003850CB	003853EC			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
 389	003853EC	00385790	00110BF8	0017A1A8	5	cErrorMenu,cInput	input/input:1
-390	00385790	003858D5	0017A420	0017AB58	4	cPadDevice	input/ps2pad:1
+390	00385790	003858D5	0017A420	0017AB58	4	cPadDevice	input/padcache:1
 391	003858D5	00385975	0017AC40	0017AD68	3	cPS2Device	
 392	00385975	00385BE9	0017B748	0017C0A8	7	cVideoLoadModule,tPS2DrawState,cPS2LightMan,cBezierMan,cLightMan_Generic,CamAnimation,cOfflineObject,cBdrLoad,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
 393	00385BE9	00385C4F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1

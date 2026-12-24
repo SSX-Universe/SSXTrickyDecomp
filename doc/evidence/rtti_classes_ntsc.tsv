@@ -249,7 +249,7 @@ cPS2LightMan	12cPS2LightMan	001EA240	cLightMan	00393958	15	23	1	render/ps2lightm
 cPS2MemCard	11cPS2MemCard	002400A8	cMemCard	003A4598	62	1	1	util/bxps2memcard	111
 cPS2SoundManager	16cPS2SoundManager	00226738	cSoundManager	003A01F8	8	1	1	sound/ps2soundman	11
 cPS2VideoPlayer	15cPS2VideoPlayer	002BAB08	cVideoPlayer	003B8D00	6	1	0		0
-cPadDevice	10cPadDevice	0017AB80		00385868	11	1	1	input/ps2pad	2
+cPadDevice	10cPadDevice	0017AB80		00385868	11	1	1	input/padcache	2
 cParticleMan	12cParticleMan	001D9AE8		00392D30	9	1	0		0
 cPath	5cPath	00197D30		0038C1E8	4	1	1	path/pathsys	17
 cPauseMenuOverlay	17cPauseMenuOverlay	001BEA60		0038F160	56	1	0		0

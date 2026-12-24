@@ -17,7 +17,7 @@ extern tSleeper gSleepers[256];
 // Descriptive name: a sleeping thread (THREAD_yieldticks).
 
 // Descriptive name: The main thread's id.
-extern int gMainThreadId;   // the main thread's id
+static int gMainThreadId;   // the main thread's id
 int D_003BBA48 = 0;   // the lock of gSleepers
 // Descriptive name: The stack of the last thread that ended, until it is freed.
 void* gEndedThreadStack = 0; // the stack of the last thread that ended, until func_002CEE88 frees it

@@ -20,6 +20,8 @@ struct tAIUnknown37CD70 {
 
 cRaceOpening gRaceOpening;
 tRaceLoadList gRaceLoadList;
+// Descriptive name: Where the variants of each race opening record start, how many there are, and their riders.
+static tAIUnknown3CC028 gRaceRecordVariants[428];
 #endif
 
 #include "main/raceopening_data.inc"

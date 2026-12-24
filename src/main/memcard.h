@@ -2,7 +2,7 @@
 #define MAIN_MEMCARD_H
 
 #include "common.h"
-#include "_Unknown/tu_0017CC48.h"
+#include "util/bxustr.h"
 
 // The memory card device interface (RTTI name cMemCard). Its virtuals are declared in retail vtable order;
 // doc/evidence/vtables_ntsc.tsv numbers them from the destructor (slot 0). Names follow the SSX 3 decomp's

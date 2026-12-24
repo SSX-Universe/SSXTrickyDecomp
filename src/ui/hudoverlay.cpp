@@ -37,13 +37,52 @@ extern tHUDLetter kHUDLetters[6];
 
 void formatRaceTime(int time, unsigned short* out);
 void formatSignedTime(int time, unsigned short* out);
-int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 char* narrowText(char* dest, const unsigned short* src); // narrows a string
 
 // Descriptive name: the title font.
 inline cFont* getFont()
 {
     return cAppMan::TheAppMan->TitleFont;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_0019E7A0__FiP5tARGB);
+#ifdef SKIP_ASM
+// The colour for a score and its index: the last one whose points it reaches.
+int func_0019E7A0(int points, tARGB* colour)
+{
+    int index = 0;
+    if (colour != 0) {
+        colour->A = kScoreColours[0].A;
+        colour->R = kScoreColours[0].R;
+        colour->G = kScoreColours[0].G;
+        colour->B = kScoreColours[0].B;
+    }
+    for (int i = 5; i >= 0; i--) {
+        if (points >= kScoreColours[i].Points) {
+            index = i;
+            if (colour != 0) {
+                colour->A = kScoreColours[i].A;
+                colour->R = kScoreColours[i].R;
+                colour->G = kScoreColours[i].G;
+                colour->B = kScoreColours[i].B;
+            }
+            break;
+        }
+    }
+    return index;
+}
+#endif
+
+INCLUDE_ASM("ui/hudoverlay", func_0019E840__FiP6tVec4F);
+#ifdef SKIP_ASM
+// The colour at an index, its alpha first.
+void func_0019E840(int index, tVec4F* colour)
+{
+    colour->X = kScoreColours[index].A;
+    colour->Y = kScoreColours[index].R;
+    colour->Z = kScoreColours[index].G;
+    colour->W = kScoreColours[index].B;
 }
 #endif
 
@@ -1876,7 +1915,7 @@ float cHUDOverlay::getBounceOffset(float time, float scale)
 }
 #endif
 
-INCLUDE_ASM("ui/hudoverlay", _GLOBAL_$I$__11cHUDOverlay);
+INCLUDE_ASM("ui/hudoverlay", _GLOBAL_$I$func_0019E7A0__FiP5tARGB);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__14cUnknown337FE8RC5tARGB);
 

@@ -27,3 +27,49 @@ _Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads 
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
+# input/ps2pad (0x17A420) is input/padcache since 2026-12-24, renamed by hand (not a row: the tool would take every "ps2pad"). SSX 3 has
+# cPadDevice in input/padcache, and its input/ps2pad is the class behind _Unknown/tu_0017AD10.
+_Unknown/tu_00170470	camera/campath	descriptive	CamPath
+_Unknown/tu_001714C0	camera/camregion	descriptive	CamRegion
+_Unknown/tu_001720C0	camera/camscene	descriptive	CamScene
+_Unknown/tu_001722E8	camera/camlook	descriptive	tCamLook
+_Unknown/tu_001731F8	camera/bxcamera	descriptive	cBxCamera
+_Unknown/unk_001790B0	camera/camstub	descriptive	one empty function in front of the camera files without code; perhaps part of camera/camempty1
+_Unknown/tu_001790B8	camera/camempty1	descriptive	a camera file without code: only the static initialiser of a header's colours is left
+_Unknown/tu_00179138	camera/camempty2	descriptive	as camera/camempty1
+_Unknown/tu_001791B8	camera/camempty3	descriptive	as camera/camempty1
+_Unknown/tu_0017AD10	input/ps2pad	real	SSX 3 input/ps2pad, whose cPS2PadDevice is this cPS2Device: the same libpad code, behind input/padcache as here
+_Unknown/tu_0017B748	main/application	descriptive	cApplication
+_Unknown/tu_0017CC48	util/bxustr	real	SSX 3 util/bxustr: the 16-bit string functions, usprintf and strtolower
+_Unknown/tu_001820B0	main/main	descriptive	main alone; SSX 3 has it in its bx/ps2main, here bx/ps2main is a file of its own
+_Unknown/tu_001845A0	main/startscreensingle	descriptive	cStartScreenSingle
+_Unknown/tu_00186268	util/modelnamelist	descriptive	cModelNameList
+_Unknown/tu_001864F8	video/videomodule	descriptive	cVideoModule
+_Unknown/tu_00186BB0	util/debugmenu	descriptive	cDebugMenu and the menus it opens
+_Unknown/tu_00196128	ui/textblock	descriptive	cTextBlock
+_Unknown/tu_00196990	path/eventpath	descriptive	cEventPath
+_Unknown/tu_00196B18	path/pathempty1	descriptive	a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left
+_Unknown/tu_00196BE8	path/pathempty2	descriptive	as path/pathempty1
+_Unknown/tu_00196C50	path/pathempty3	descriptive	as path/pathempty1
+_Unknown/tu_00196CB8	path/pathempty4	descriptive	as path/pathempty1
+_Unknown/tu_00196D88	path/pathempty5	descriptive	as path/pathempty1
+_Unknown/tu_00196E58	path/pathempty6	descriptive	as path/pathempty1
+_Unknown/tu_00198810	object/animobject	real	SSX 3 object/animobject; cAnimObjectNode
+_Unknown/tu_0019B0D0	render/2drender	real	SSX 3 render/2drender: c2DRender has the same drawing functions
+_Unknown/tu_0019C788	render/fontload	descriptive	constructs, loads and frees a cFont; perhaps part of render/font
+_Unknown/tu_001C08A8	render/bxps2intc	real	SSX 3 render/bxps2intc: saveRegisters, restoreRegisters and vif1IntcHandler, behind render/bxps2ds as here
+_Unknown/tu_001C7E90	render/bxshadow	real	SSX 3 render/bxshadow; cPlayerShadow
+_Unknown/tu_001CAEF8	visualfx/fxloader	real	SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader
+_Unknown/tu_001D50B0	render/particle	real	SSX 3 render/particle; tParticleEmitter
+_Unknown/tu_001D9BA8	render/recordempty	descriptive	a file without code: only the static initialiser of a header's tOverlayRecord is left
+_Unknown/tu_001EA408	visualfx/ps2lensfx	real	SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here
+_Unknown/tu_001F08D0	render/valuetimeline	descriptive	cValueTimeline and the class built on it
+_Unknown/tu_001F1520	render/picturecoords	descriptive	sets the places of cPictureMan's pictures in their textures
+_Unknown/tu_001F8C98	render/pictureman	descriptive	cPictureMan
+_Unknown/tu_001FB4E0	render/ps2screentint	real	SSX 3 render/ps2screentint: the six Swizzle functions of cPS2TexMan
+_Unknown/tu_001FECC8	visualfx/transitionman	real	SSX 3 visualfx/transitionman; cTransitionMan
+_Unknown/tu_001FF6F0	video/videostreamman	descriptive	cVideoStreamMan and cVideoStream
+_Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
+_Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
+_Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
+_Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel

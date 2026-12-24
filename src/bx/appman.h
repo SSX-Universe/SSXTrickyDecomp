@@ -137,7 +137,7 @@ public:
 };
 
 // Descriptive name: the game's language. The names and values are the ones of the debug menu's language list (_Unknown/
-// tu_00186BB0); 0 loads data/lang/american.loc and 1 british.loc (cApplication::AlsoInitLocale_).
+// util/debugmenu); 0 loads data/lang/american.loc and 1 british.loc (cApplication::AlsoInitLocale_).
 enum tLanguage {
     kLanguageAmerican = 0,
     kLanguageBritish = 1,
@@ -169,7 +169,7 @@ public:
     void setBrightness(float value);
     void InitLocale();
 
-    // Inline: retail writes them out of line only in _Unknown/tu_0017B748, after its static initialiser and in the reverse order.
+    // Inline: retail writes them out of line only in main/application, after its static initialiser and in the reverse order.
     // Descriptive name: the name of a model by its index.
     const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
     int func_0017C3A0() { return Unknown64.Unknown000; }
