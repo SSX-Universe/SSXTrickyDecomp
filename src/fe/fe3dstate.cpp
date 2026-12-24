@@ -13,10 +13,10 @@
 #endif
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
-#include "_Unknown/tu_001F8C98.h"
-#include "_Unknown/tu_00268940.h"
-#include "_Unknown/tu_0026CDC8.h"
-#include "_Unknown/tu_002B51D8.h"
+#include "render/pictureman.h"
+#include "fe/fe3ddialog.h"
+#include "fe/fe3dinput.h"
+#include "fe/fe3dwlist.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
@@ -37,8 +37,6 @@ struct tMenuCommand {
 // Descriptive name: The picture and the text of each button command.
 extern tMenuCommand kCommandIcons[17];
 
-extern const char D_003AE5C8[]; // an empty string
-
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4D0);
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
@@ -54,7 +52,11 @@ extern const float kMenuTextScale = 1.0f;
 // The scale of the title.
 extern const float kTitleTextScale = 1.0f;
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE528);
+// Nothing refers to these.
+extern const float D_003AE528 = 595.0f;
+extern const float D_003AE52C = 37.0f;
+extern const float D_003AE530 = 20.0f;
+extern const float D_003AE534 = 20.0f;
 
 // The x of a menu position.
 extern const float kBoardTypeLeft = 20.0f;
@@ -300,7 +302,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     HelpText->setPosition(20.0f, 37.0f, 0.0f, 1.0f);
     HelpText->DrawLayer = 3;
     HelpText->setSize(480.0f, 40.0f, 0.0f, 0.0f);
-    setText(HelpText, D_003AE5C8);
+    setText(HelpText, "");
     static_cast<cFE3DWText*>(HelpText)->func_002B4CC8(0.8f);
     static_cast<cFE3DWText*>(HelpText)->setLineHeight(cAppMan::TheAppMan->MenuFont->MaxCharHeight);
     static_cast<cFE3DWGroup*>(BottomPanel)->addToEnd(HelpText);
@@ -953,25 +955,33 @@ INCLUDE_ASM("fe/fe3dstate", isIcon__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE5E8);
+// The unit's .data (doc/data_sections.md). It stands here because retail has the names' strings here.
+tMenuCommand kCommandIcons[17] = {
+    { 0, -1, 529 },
+    { 1, 81, 535 },
+    { 2, 81, 541 },
+    { 4, 81, 3326 },
+    { 8, 80, 538 },
+    { 16, 81, 543 },
+    { 32, 81, 536 },
+    { 64, 81, 531 },
+    { 128, 81, 539 },
+    { 256, 80, 530 },
+    { 512, 81, 540 },
+    { 1024, 81, 534 },
+    { 2048, 79, 532 },
+    { 4096, 80, 533 },
+    { 8192, 82, 537 },
+    { 16384, 81, 529 },
+    { 32768, 79, 542 },
+};
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE600);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE618);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE628);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE640);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE650);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE660);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE668);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE680);
-
-INCLUDE_RODATA("fe/fe3dstate", D_003AE688);
+// Nothing refers to these: a number after the table, then a table of names.
+int D_00347FEC = 3;
+const char* D_00347FF0[12] = {
+    0, 0, "PRACTICE_KNOCKDOWN", "PRACTICE_FREERIDE", "PRACTICE_RACE", "PRACTICE_SHOWOFF", "CIRCUIT_RACE",
+    "CIRCUIT_SHOWOFF", "LESSON", "PRACTICE_TIMEDRACE", "DEMO", "TEST",
+};
 
 INCLUDE_RODATA("fe/fe3dstate", _vt$13cFE3DTextIcon);
 
@@ -1166,41 +1176,3 @@ INCLUDE_ASM("fe/fe3dstate", func_00276B20);
 INCLUDE_ASM("fe/fe3dstate", func_00276B58);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276BA8);
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-tMenuCommand kCommandIcons[17] = {
-    { 0, -1, 529 },
-    { 1, 81, 535 },
-    { 2, 81, 541 },
-    { 4, 81, 3326 },
-    { 8, 80, 538 },
-    { 16, 81, 543 },
-    { 32, 81, 536 },
-    { 64, 81, 531 },
-    { 128, 81, 539 },
-    { 256, 80, 530 },
-    { 512, 81, 540 },
-    { 1024, 81, 534 },
-    { 2048, 79, 532 },
-    { 4096, 80, 533 },
-    { 8192, 82, 537 },
-    { 16384, 81, 529 },
-    { 32768, 79, 542 },
-};
-extern const char D_003AE5E8[];
-extern const char D_003AE600[];
-extern const char D_003AE618[];
-extern const char D_003AE628[];
-extern const char D_003AE640[];
-extern const char D_003AE650[];
-extern const char D_003AE660[];
-extern const char D_003AE668[];
-extern const char D_003AE680[];
-extern const char D_003AE688[];
-
-// Nothing refers to these: a number after the table, then a table of names.
-int D_00347FEC = 3;
-const char* D_00347FF0[12] = {
-    0, 0, D_003AE5E8, D_003AE600, D_003AE618, D_003AE628, D_003AE640, D_003AE650, D_003AE660, D_003AE668, D_003AE680,
-    D_003AE688,
-};

@@ -4,7 +4,7 @@
 #include "gamedelete.h"
 #include "bx/appman.h"
 #include "ai/boarder.h"
-#include "_Unknown/tu_00201B50.h"
+#include "animation/bdrload.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dcharacter.h"
 #endif

@@ -28,7 +28,7 @@ struct REQUESTQUEUE {
     /* 0x4 */ REQUESTSTRUCTtag* tail;
 };
 
-extern MUTEX mutex; // guards the requests
+static MUTEX mutex; // guards the requests
 
 REQUESTSTRUCTtag* locaterequest(int id);
 void releaserequest(REQUESTSTRUCTtag* req);
@@ -37,9 +37,9 @@ void loadfilesizecallback(int op, int result, void* data);
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
 REQUESTSTRUCTtag* request = 0;                                // the request array
-extern int numrequests;                                              // the number of requests in it
-extern REQUESTQUEUE freequeue;                                     // the free requests
-extern int requestidcounter;                                              // counts the ids given out, in steps of 0x100
+static int numrequests;                                              // the number of requests in it
+static REQUESTQUEUE freequeue;                                     // the free requests
+static int requestidcounter;                                              // counts the ids given out, in steps of 0x100
 
 void loadfileclosecallback(int op, int result, void* data);
 void loadfilereadcallback(int op, int result, void* data);

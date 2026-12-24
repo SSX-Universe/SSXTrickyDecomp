@@ -4,7 +4,7 @@
 #endif
 #include "intersect/aifwddiff.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00256188.h"
+#include "render/vu0patch.h"
 #include "intersect/worldline.h"
 #endif
 #include "realmem.h"

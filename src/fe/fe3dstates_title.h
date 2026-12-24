@@ -6,8 +6,9 @@
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dlistwidgets.h"
 #include "main/gamedata.h"
-#include "_Unknown/tu_001F8C98.h"
+#include "render/pictureman.h"
 #include "string.h"
 
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a

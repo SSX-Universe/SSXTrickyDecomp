@@ -27,3 +27,102 @@ _Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads 
 _Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
 _Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
 _Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData
+# input/ps2pad (0x17A420) is input/padcache since 2026-12-24, renamed by hand (not a row: the tool would take every "ps2pad"). SSX 3 has
+# cPadDevice in input/padcache, and its input/ps2pad is the class behind _Unknown/tu_0017AD10.
+_Unknown/tu_00170470	camera/campath	descriptive	CamPath
+_Unknown/tu_001714C0	camera/camregion	descriptive	CamRegion
+_Unknown/tu_001720C0	camera/camscene	descriptive	CamScene
+_Unknown/tu_001722E8	camera/camlook	descriptive	tCamLook
+_Unknown/tu_001731F8	camera/bxcamera	descriptive	cBxCamera
+_Unknown/unk_001790B0	camera/camstub	descriptive	one empty function in front of the camera files without code; perhaps part of camera/camempty1
+_Unknown/tu_001790B8	camera/camempty1	descriptive	a camera file without code: only the static initialiser of a header's colours is left
+_Unknown/tu_00179138	camera/camempty2	descriptive	as camera/camempty1
+_Unknown/tu_001791B8	camera/camempty3	descriptive	as camera/camempty1
+_Unknown/tu_0017AD10	input/ps2pad	real	SSX 3 input/ps2pad, whose cPS2PadDevice is this cPS2Device: the same libpad code, behind input/padcache as here
+_Unknown/tu_0017B748	main/application	descriptive	cApplication
+_Unknown/tu_0017CC48	util/bxustr	real	SSX 3 util/bxustr: the 16-bit string functions, usprintf and strtolower
+_Unknown/tu_001820B0	main/main	descriptive	main alone; SSX 3 has it in its bx/ps2main, here bx/ps2main is a file of its own
+_Unknown/tu_001845A0	main/startscreensingle	descriptive	cStartScreenSingle
+_Unknown/tu_00186268	util/modelnamelist	descriptive	cModelNameList
+_Unknown/tu_001864F8	video/videomodule	descriptive	cVideoModule
+_Unknown/tu_00186BB0	util/debugmenu	descriptive	cDebugMenu and the menus it opens
+_Unknown/tu_00196128	ui/textblock	descriptive	cTextBlock
+_Unknown/tu_00196990	path/eventpath	descriptive	cEventPath
+_Unknown/tu_00196B18	path/pathempty1	descriptive	a file between path/eventpath and path/pathsys without code: only the static initialiser of a header's colours is left
+_Unknown/tu_00196BE8	path/pathempty2	descriptive	as path/pathempty1
+_Unknown/tu_00196C50	path/pathempty3	descriptive	as path/pathempty1
+_Unknown/tu_00196CB8	path/pathempty4	descriptive	as path/pathempty1
+_Unknown/tu_00196D88	path/pathempty5	descriptive	as path/pathempty1
+_Unknown/tu_00196E58	path/pathempty6	descriptive	as path/pathempty1
+_Unknown/tu_00198810	object/animobject	real	SSX 3 object/animobject; cAnimObjectNode
+_Unknown/tu_0019B0D0	render/2drender	real	SSX 3 render/2drender: c2DRender has the same drawing functions
+_Unknown/tu_0019C788	render/fontload	descriptive	constructs, loads and frees a cFont; perhaps part of render/font
+_Unknown/tu_001C08A8	render/bxps2intc	real	SSX 3 render/bxps2intc: saveRegisters, restoreRegisters and vif1IntcHandler, behind render/bxps2ds as here
+_Unknown/tu_001C7E90	render/bxshadow	real	SSX 3 render/bxshadow; cPlayerShadow
+_Unknown/tu_001CAEF8	visualfx/fxloader	real	SSX 3 visualfx/fxloader, whose cFXLoader is this cEffectsLoader
+_Unknown/tu_001D50B0	render/particle	real	SSX 3 render/particle; tParticleEmitter
+_Unknown/tu_001D9BA8	render/recordempty	descriptive	a file without code: only the static initialiser of a header's tOverlayRecord is left
+_Unknown/tu_001EA408	visualfx/ps2lensfx	real	SSX 3 visualfx/ps2lensfx: sampleZBuffer; the class is cPS2LensFXObjNode here
+_Unknown/tu_001F08D0	render/valuetimeline	descriptive	cValueTimeline and the class built on it
+_Unknown/tu_001F1520	render/picturecoords	descriptive	sets the places of cPictureMan's pictures in their textures
+_Unknown/tu_001F8C98	render/pictureman	descriptive	cPictureMan
+_Unknown/tu_001FB4E0	render/ps2screentint	real	SSX 3 render/ps2screentint: the six Swizzle functions of cPS2TexMan
+_Unknown/tu_001FECC8	visualfx/transitionman	real	SSX 3 visualfx/transitionman; cTransitionMan
+_Unknown/tu_001FF6F0	video/videostreamman	descriptive	cVideoStreamMan and cVideoStream
+_Unknown/tu_002010C8	animation/bdrload	descriptive	cBdrLoad and cAsyncBdrLoad
+_Unknown/tu_00202520	animation/skelsequence	descriptive	cSkelSequence and cBoarderSkeleton
+_Unknown/tu_00203E88	animation/mdfmembank	descriptive	cMdfMemBank's constructor alone; perhaps part of animation/boardermodel
+_Unknown/tu_00203E98	animation/boardermodel	descriptive	cBoarderModel, cBoarderTextures and tCharModel
+_Unknown/tu_002B9FD8	video/ps2videoplayer	descriptive	cPS2VideoPlayer, with its base class cVideoPlayer at the end
+_Unknown/tu_002B6AE0	gamesock/commdriver	descriptive	CCommDriver, the driver of the debug link; folder of string_, which it uses
+_Unknown/tu_002B71D0	gamesock/deci2copydatacommdriver	descriptive	CDeci2CopydataCommDriver
+_Unknown/tu_002B79F8	gamesock/deci2packetlink	descriptive	cDeci2PacketLink
+_Unknown/tu_002B7118	gamesock/checksum	descriptive	computeChecksum and its table, for cDeci2PacketLink
+_Unknown/tu_002401A0	bx/random	descriptive	cRandom; SSX 3 has it in bx/bxutil, which is another unit here
+_Unknown/tu_00238AF0	intersect/spheretreebufcache	descriptive	SphereTreeBufCache
+_Unknown/tu_0022A3C8	sound/icepick/icepick_init	descriptive	stopgap: only a static initialiser
+_Unknown/tu_00235F48	intersect/rider_init	descriptive	stopgap: only a static initialiser; its names are the rider classes
+_Unknown/tu_0022E6A8	sound/speechevents	descriptive	about 90 generated speech event functions of the race
+_Unknown/tu_002307F0	sound/ssxSpeech	real	SSX 3 (GetSpeakerBit, GetRiderSpeakerBit, PositionChangeSpeech, PlayBumpSpeech, PurgeSpeechIfPlaying are in it)
+_Unknown/tu_00250428	bx/math3d	real	SSX 3 (same functions, same order)
+_Unknown/tu_00251390	object/spline3d	real	SSX 3 (exactly the same order)
+_Unknown/tu_0025EC60	world/coursedata	descriptive	cCourseData, cPatchGroupList, tSphereTreeList; SSX 3 world/world
+_Unknown/tu_00268940	fe/fe3ddialog	descriptive	cFE3DDialog
+_Unknown/tu_0026FE50	fe/fe3dscenelist	descriptive	list operators over cFE3DScene
+_Unknown/tu_00270328	fe/fe3dsound	descriptive	cFE3DSound; fe/fe3dsound.h exists
+_Unknown/tu_002AB860	fe/fe3dstatevideo	descriptive	cFE3DStateVideo
+_Unknown/tu_002AD250	fe/fe3dwidget	descriptive	base widget
+_Unknown/tu_002B51D8	fe/fe3dwlist	descriptive	list widget
+_Unknown/tu_002CD798	mem/meminit	real	SSX 3 (MEM_initadr)
+_Unknown/tu_002D65F0	snd/cmn/satospkr	real	SSX 3 (same order: helper, SNDI_precalcaztospkrvol, SNDI_aztospkrvol)
+_Unknown/tu_0022E550	sound/fespeech	descriptive	cBXAudio::SayFrontEndLine
+_Unknown/tu_002BECA0	lib/path/pathfinder	descriptive	EA PathFinder
+_Unknown/tu_002C2088	shape/cmn/unpackstream	descriptive	UnpackStreamingShape, Tricky only
+_Unknown/tu_002C34D8	realcore/codec/cmn/btreedecode	descriptive	recursive pair decoder for the 0x47FB format
+_Unknown/tu_002C3730	realcore/codec/cmn/huffdecode	descriptive	HUFF_decompress; util/huffread already exists
+_Unknown/tu_002DECAC	snd/ps2/smemcpy	descriptive	SNDI_memcpy, hand-written
+_Unknown/tu_002E12A0	snd/mix/smixlowp	real	SSX 3 (MIX_setlowpass)
+_Unknown/tu_002E3FE0	snd/mix/sfhpffir8	real	SSX 3 (SFILTER_hpfFIR8, SFILTER_modifyHPFFIR8)
+_Unknown/tu_002E4CA0	snd/mix/sfxrevc	real	SSX 3 (MIX_initreverb, MIX_restorereverb)
+_Unknown/tu_002E5650	sce/libgraph/graph012	descriptive	the path is a guess from SSX 3
+_Unknown/tu_002E62B0	sce/libdev/devvu	descriptive	both vector units
+_Unknown/tu_002E82F0	sce/libcdvd/cdvd001	descriptive	library core
+_Unknown/tu_002E9B98	sce/libcdvd/sceCdStop	descriptive	sends drive command 7
+_Unknown/tu_002E9C48	sce/libcdvd/sceCdGetDiskType	real	SSX 3 path
+_Unknown/tu_002E9E70	sce/libmpeg/mpeg	descriptive	sceMpegCreate and the public functions
+_Unknown/tu_002EA570	sce/libmpeg/picture	descriptive	runs the picture decoder
+_Unknown/tu_002EB630	sce/libmpeg/decode	descriptive	macroblock decoding and colour conversion
+_Unknown/unk_002FB528	libc/mlock	descriptive	two empty functions, probably the allocator's lock and unlock
+_Unknown/tu_0022E4E0	sound/speechevents_fe	descriptive	one generated speech event function
+_Unknown/tu_00256188	render/vu0patch	descriptive	cPatchTessellator; the first functions may be a file of their own (SSX 3 util/surfprop); border open
+_Unknown/tu_00257DC0	intersect/intersect	descriptive	the intersection tests, SSX 3 has the name; the first functions (cWorldConf) may be a file of their own; border open
+_Unknown/tu_002714C0	fe/flagindex	descriptive	getFlagIndex, its only function; may belong to fe/fe3dstate
+_Unknown/tu_002F44E0	libgcc/_eh	descriptive	the core of the exception runtime; its last function is libgcc/_exit
+_Unknown/tu_002F67B0	libgcc/exception	descriptive	C++ exception support, to 0x2F6F08; the asm behind it is libgcc/fp-bit and the start of libgcc/frame
+_Unknown/tu_002F81E0	libgcc/frame	descriptive	the lookup of exception-frame tables, from 0x2F7AE8; the end is libgcc/new
+_Unknown/tu_002F8D68	libgcc/tinfo	descriptive	type info of classes
+_Unknown/tu_002F9AF0	libgcc/tinfo2	descriptive	type info of the built-in and pointer types, from 0x2F9438
+_Unknown/tu_002E39D0	snd/mix/sfft16	real	SSX 3 (SFILTER_ft16, SFILTER_ft16init)
+_Unknown/tu_002E1D80	snd/mix/supxaf	descriptive	SSX 3's name for the first part; holds what SSX 3 has in supxaf, supxalf and supxapf, whose code differs too much to take its borders
+_Unknown/tu_002E3A5C	snd/mix/sflpf	descriptive	SSX 3's name for a part; holds two hand-written functions and what SSX 3 has in sflpf and sfir8, whose code differs too much to take its borders
+_Unknown/tu_002E4510	snd/mix/sfrsf	descriptive	SSX 3's name for the main part; two helpers and MIXI_mixscaled are in it too, whose places SSX 3 can't show

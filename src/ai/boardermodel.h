@@ -1,5 +1,5 @@
 // Descriptive file name. The rider's skeletons and models, apart from ai/ai.h: retail has files that use these but have no type
-// name of the rider's states or of the AI manager (_Unknown/tu_00203E98).
+// name of the rider's states or of the AI manager (animation/boardermodel).
 #ifndef AI_BOARDERMODEL_H
 #define AI_BOARDERMODEL_H
 
@@ -7,7 +7,7 @@
 #include "math/matrix.h"
 #include "ai/animbank.h"
 #include "realmem.h"
-#include "_Unknown/tu_00203E98.h"
+#include "animation/boardermodel.h"
 
 class cPlayerShadow;
 class tSequenceAnim;
