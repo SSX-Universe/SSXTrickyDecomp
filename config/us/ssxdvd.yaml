@@ -695,7 +695,8 @@ segments:
       - [0x264db0, .rodata, ai/motion/wipeoutmotion]
       - [0x265440, .rodata, ai/ai]
       - [0x266050, .rodata, ai/aistate]
-      - [0x266770, .rodata, ai/aiworld]
+      - [0x266770, rodata]  # "Script" and the 16 zero bytes of an unknown header, which nothing reads
+      - [0x266788, .rodata, ai/aiworld]
       - [0x266ec0, .rodata, ai/boardersound]
       - [0x266fb0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x266fc0, .rodata, ai/boarder]

@@ -346,3 +346,5 @@ ai/player
 object/rollermodifier
 main/riderstats
 object/counternode
+ai/aiworld
+ai/boarderrender

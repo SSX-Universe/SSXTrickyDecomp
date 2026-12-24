@@ -59,6 +59,12 @@ ai/aistate =__ti23cNaturalAirControlState 0x0040AC48
 ai/aistate =__ti26cWipeOutRecoverMotionState 0x0040AC08
 ai/aistate =__ti27cGateAnticipateControlState 0x0040AB68
 ai/aistate =__ti8cBdrLoad 0x003BBB68
+ai/aiworld .bss 0x003BC070
+ai/aiworld =__ti11cGameModule 0x003BBB58
+ai/aiworld =__ti11cLoadModule 0x003BBB60
+ai/aiworld =__ti13cSoundManager 0x003BBB50
+ai/aiworld =__ti15cAIStateHandler 0x003BBB38
+ai/aiworld =__ti8cAIWorld 0x0040AF38
 ai/boarderanim .bss 0x003BF150
 ai/boarderanim =__ti10cErrorMenu 0x0040AC88
 ai/boarderanim =__ti13cSoundManager 0x003BBB50
@@ -157,6 +163,12 @@ ai/boarderground =__ti23cLessonWaitControlState 0x0040AC28
 ai/boarderground =__ti23cNaturalAirControlState 0x0040AC48
 ai/boarderground =__ti26cWipeOutRecoverMotionState 0x0040AC08
 ai/boarderground =__ti27cGateAnticipateControlState 0x0040AB68
+ai/boarderrender .bss 0x003BC220
+ai/boarderrender =__ti11cGameModule 0x003BBB58
+ai/boarderrender =__ti11cLoadModule 0x003BBB60
+ai/boarderrender =__ti13cSoundManager 0x003BBB50
+ai/boarderrender =__ti14cBoarderRender 0x0040AF78
+ai/boarderrender =__ti15cAIStateHandler 0x003BBB38
 ai/boardersequence .bss 0x003BC500
 ai/boardersequence =__ti16cBoarderSequence 0x0040B428
 ai/boardersequence =__ti19cReplayRecordHeader 0x003BBB78
