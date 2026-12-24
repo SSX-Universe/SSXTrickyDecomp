@@ -80,7 +80,8 @@ struct tAnimObjectBounds {
 
 class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
 public:
-    cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start, int flag);
+    cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
+                    int cacheNow);
     cAnimObjectNode(int bucket, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
     virtual void update();
@@ -95,7 +96,7 @@ public:
     virtual void loseFocus();
     virtual void cacheFrame();
     // Descriptive name: draws the instance with the matrices of its animated meshes.
-    virtual void drawInstance(const t4Matrix* transform, int flag);
+    virtual void drawInstance(const t4Matrix* transform, int clip);
     // Descriptive name: returns the matrix of an animated mesh.
     t4Matrix* getFrameMatrix(int index);
     // Descriptive name: moves and turns the bounds.
@@ -175,7 +176,7 @@ public:
     virtual void update();
     virtual void render();
     // Descriptive name: draws the instance with the matrices of its animated meshes.
-    virtual void drawInstance(const t4Matrix* transform, int flag);
+    virtual void drawInstance(const t4Matrix* transform, int clip);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x80 */ cTexFlip Flip;

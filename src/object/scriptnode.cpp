@@ -259,7 +259,7 @@ int cScriptNode::runCommand()
             break;
         }
         // falls through
-    case 9: {
+    case kScript_SignalUnchecked: {
         cControllerNode* node = Instance->m_pActiveNode;
         if (node) {
             node->signal(command->Args[0].Integer, command->Args[1].Real);
@@ -304,11 +304,12 @@ int cScriptNode::runCommand()
         case kScriptCheck_Speed:
             if (Rider) {
                 float speed = ~static_cast<t4Vector&>(Rider->Velocity);
-                if (command->Args[1].Integer == 0) {
+                // Only the lower limit is turned from km/h into cm/s.
+                if (command->Args[1].Integer == kScriptLimit_AtMost) {
                     if (speed > command->Args[2].Real) {
                         return -1;
                     }
-                } else if (command->Args[1].Integer == 1) {
+                } else if (command->Args[1].Integer == kScriptLimit_AtLeast) {
                     if (speed < kph2cps(command->Args[2].Real)) {
                         return -1;
                     }
@@ -316,11 +317,11 @@ int cScriptNode::runCommand()
             }
             break;
         case kScriptCheck_Random:
-            if (command->Args[1].Integer == 0) {
+            if (command->Args[1].Integer == kScriptLimit_AtMost) {
                 if (AIfrand(0.0f, 1.0f) > command->Args[2].Real) {
                     return -1;
                 }
-            } else if (command->Args[1].Integer == 1) {
+            } else if (command->Args[1].Integer == kScriptLimit_AtLeast) {
                 if (AIfrand(0.0f, 1.0f) < command->Args[2].Real) {
                     return -1;
                 }
@@ -346,7 +347,7 @@ int cScriptNode::runCommand()
         break;
     case kScript_ResetRider:
         Rider->IsResetFree = 1;
-        Rider->resetToPath(101.460693f);
+        Rider->resetToPath(kResetHeight);
         break;
     case kScript_TrickMultiplier:
         Rider->flagEventTrickMultiplier(command->Args[0].Real);
@@ -374,8 +375,7 @@ int cScriptNode::runCommand()
         return 1;
     case kScript_ShakeCamera:
         if (Rider->getViewCamera()) {
-            Rider->getViewCamera()->startShake(command->Args[1].Real,
-                                                                             command->Args[0].Real);
+            Rider->getViewCamera()->startShake(command->Args[1].Real, command->Args[0].Real);
         }
         break;
     case kScript_MoveRider: {
@@ -419,7 +419,7 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
         }
         if (command->Args[0].Integer == ATYPE_MESHANIM) {
             new (new ("cMeshAnim", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cMeshAnimNode)])
-                cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
+                cMeshAnimNode(kBucket_Objects, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, node);
             delete node;
             return;
         }
@@ -506,11 +506,11 @@ void cScriptNode::makeNode(tScriptArgCommand* command)
     case ATYPE_ANIMTEXFLIP:
         new ("AnimTexFlip", MEMF_POOL)
             cAnimTexFlipNode(kBucket_Objects, Instance, reinterpret_cast<tAnimObjectData*>(command),
-                reinterpret_cast<int>(start));
+                             reinterpret_cast<int>(start));
         break;
     case ATYPE_MESHANIM:
         new (new ("cMeshAnim", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cMeshAnimNode)])
-            cMeshAnimNode(3, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
+            cMeshAnimNode(kBucket_Objects, Instance, reinterpret_cast<tMakeMeshAnimData*>(command), start, 0);
         break;
     case ATYPE_TRICKTRIGGER:
         if (Rider) {
@@ -553,14 +553,13 @@ void cScriptNode::makeEffect(tScriptArgCommand* command)
     switch (command->Args[0].Integer) {
     case kScriptEffect_Emitter:
         new (new ("Emitter", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cEmitterNode)])
-            cEmitterNode(4, Instance, reinterpret_cast<tMakeParticleData*>(command));
+            cEmitterNode(kBucket_Emitters, Instance, reinterpret_cast<tMakeParticleData*>(command));
         break;
     case kScriptEffect_CollideEmitter:
         if (canAddEmitter(Rider)) {
-            new (new ("CollideEmitter", MEMF_POOL | MEMF_MAYFAIL)
-                char[sizeof(cCollideEmitterNode)]) cCollideEmitterNode(
-                4, Instance, Rider, &Start,
-                reinterpret_cast<tMakeParticleData*>(command));
+            new (new ("CollideEmitter", MEMF_POOL | MEMF_MAYFAIL) char[sizeof(cCollideEmitterNode)])
+                cCollideEmitterNode(kBucket_Emitters, Instance, Rider, &Start,
+                                    reinterpret_cast<tMakeParticleData*>(command));
         }
         break;
     case kScriptEffect_SplinePath:
@@ -579,7 +578,7 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNod
 {
     read(data);
     int saved[2];
-    data->read(reinterpret_cast<char*>(saved), 8);
+    data->read(reinterpret_cast<char*>(saved), sizeof(saved));
     Script = reinterpret_cast<tScriptData*>(reinterpret_cast<int>(gCourseData.Scripts) + saved[1]);
     if (saved[0] == -1) {
         Rider = 0;
@@ -604,7 +603,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
     } else {
         saved[0] = -1;
     }
-    data->write(reinterpret_cast<const char*>(saved), 8);
+    data->write(reinterpret_cast<const char*>(saved), sizeof(saved));
     writeReplayInstance(data, Instance, data);
 }
 #endif

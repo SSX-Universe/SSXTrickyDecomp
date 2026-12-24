@@ -28,6 +28,9 @@ enum tSplinePathTurn {
 
 class cSplineSegment;
 // Descriptive name: a place on one of the course's spline paths. The first three members go to the replay.
+// Descriptive name: the bytes of a cSplineCursor that go into the replay as they are: the header and Index.
+enum { SPLINE_CURSOR_REPLAY_SIZE = 0xC };
+
 class cSplineCursor {
 public:
     cSplineCursor() { Segment = 0; }

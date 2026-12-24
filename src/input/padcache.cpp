@@ -24,7 +24,7 @@ void cPadCache::init()
     NumPads++;
     Pads[NumPads] = new ("PS2joypad1", MEMF_CLASSALIGN) cPS2Device(1, 0, 1, 1);
     NumPads++;
-    NumFrames = 8;
+    NumFrames = 8; // readings kept for the game
     InputSize = 0;
     for (int i = 0; i < NumPads; i++) {
         InputSize += Pads[i]->GetInputBufferSize();
@@ -62,9 +62,8 @@ INCLUDE_ASM("input/padcache", ReadPads__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::ReadPads()
 {
-    int i = 0;
     char* buffer = Buffer + CacheWritePos * InputSize;
-    for (; i < NumPads; i++) {
+    for (int i = 0; i < NumPads; i++) {
         Pads[i]->Read(buffer);
         buffer += Pads[i]->GetInputBufferSize();
     }
@@ -79,9 +78,8 @@ int cPadCache::GetInputs()
     if (CacheReadPos == CacheWritePos) {
         return 0;
     }
-    int i = 0;
     char* buffer = Buffer + CacheReadPos * InputSize;
-    for (; i < NumPads; i++) {
+    for (int i = 0; i < NumPads; i++) {
         Pads[i]->ConvertToBxFormat(buffer);
         buffer += Pads[i]->GetInputBufferSize();
     }
@@ -137,7 +135,9 @@ void cPadCache::clearAllVibrations()
 
 INCLUDE_ASM("input/padcache", updateKey__10cPadDevice);
 #ifdef SKIP_ASM
-// A held key comes again after 15 frames and then every 8.
+// Descriptive names: how many frames a held key takes to come again, the first time and after that.
+enum { KEY_REPEAT_DELAY = 15, KEY_REPEAT_FRAMES = 8 };
+
 void cPadDevice::updateKey()
 {
     int buttons = Buttons;
@@ -153,14 +153,14 @@ void cPadDevice::updateKey()
     Key = 0;
     if (key && HeldKey == key) {
         RepeatCount++;
-        if (RepeatCount >= 8 && KeyRepeats) {
+        if (RepeatCount >= KEY_REPEAT_FRAMES && KeyRepeats) {
             Key = key;
             RepeatCount = 0;
         }
         return;
     }
     HeldKey = key;
-    RepeatCount = -7;
+    RepeatCount = KEY_REPEAT_FRAMES - KEY_REPEAT_DELAY;
     Key = key;
 }
 #endif

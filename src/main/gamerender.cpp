@@ -58,7 +58,7 @@ void renderModels(cCourseData* courseData)
                             continue;
                         }
                         graphics->RenderModel(model, model->m_MaterialBlock, inst->m_fmTransform,
-                                              &inst->Unknown40, 0, 0);
+                                              inst->LightMats, 0, 0);
                     }
                 }
             }

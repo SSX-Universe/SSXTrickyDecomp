@@ -40,6 +40,7 @@ enum tPathEventType {
     PE_DisableReset = 29,
     PE_ResetZoneEnd = 30,
     PE_Fork = 31,
+    PE_Num = 32
 };
 
 // An event on a path. Size 0x10.

@@ -14,7 +14,7 @@ struct tScriptCommand {
     /* 0x00 */ int Type;
     /* 0x04 */ int Size;
 };
-// Descriptive names: what a script's command does (runCommand). 9 signals too, 18 has no known meaning.
+// Descriptive names: what a script's command does (runCommand).
 enum tScriptCommandType {
     kScript_MakeNode = 0,
     kScript_MakeCamera = 1,
@@ -25,6 +25,7 @@ enum tScriptCommandType {
     kScript_AddPoints = 6,
     kScript_RunScriptOnOther = 7,
     kScript_PlaySound = 8,
+    kScript_SignalUnchecked = 9, // the same as kScript_Signal, but the script must have an instance
     kScript_Expire = 10,
     kScript_LoseFocus = 11,
     kScript_ResetRider = 13,
@@ -47,6 +48,9 @@ enum tScriptCheck {
     kScriptCheck_IsPlayer = 2,
     kScriptCheck_IsIdle = 3,
 };
+
+// Descriptive names: how kScript_Check compares a speed or a random number with the command's limit.
+enum tScriptLimit { kScriptLimit_AtMost = 0, kScriptLimit_AtLeast = 1 };
 
 // The effects of kScript_MakeEffect.
 enum tScriptEffect {

@@ -6,15 +6,17 @@
 #include "math/eamath.h"
 #endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", func_00106DC0__FP8cBoarder);
+INCLUDE_ASM("ai/control/railslidecontrol", onRailslideChange__FP8cBoarder);
 #ifdef SKIP_ASM
-void func_00106DC0(cBoarder*)
+void onRailslideChange(cBoarder*)
 {
 }
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", gainFocus__17cRailSlideControli);
 #ifdef SKIP_ASM
+// Turns the rider and their animation from the way they were riding to the way they slide (RailslideMode), and starts the
+// slide's animation.
 void cRailSlideControl::gainFocus(int previous)
 {
     RailTurn = kRailTurn_None;
@@ -112,12 +114,14 @@ void cRailSlideControl::gainFocus(int previous)
         }
         RiderAnim.play(kAID_RS_CYCLEBASE, 0, PLAY_FROM_START);
     }
-    func_00106DC0(this);
+    onRailslideChange(this);
 }
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", update__17cRailSlideControlRC11tControlCmd);
 #ifdef SKIP_ASM
+// The sticks turn the rider in quarters or shift their balance; the jump button starts the prewind. A quarter turn goes on
+// until its animation has ended.
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
     setupBoostWarp(cmd.RailslideCmd.BoostHeld, false);
@@ -164,6 +168,7 @@ void cRailSlideControl::loseFocus(int next)
 
 INCLUDE_ASM("ai/control/railslidecontrol", updateTurn__17cRailSlideControl);
 #ifdef SKIP_ASM
+// Takes the turn's end over as the way the rider slides now.
 void cRailSlideControl::updateTurn()
 {
     switch (RailTurn) {
@@ -196,13 +201,15 @@ void cRailSlideControl::updateTurn()
         RiderAnim.play(kAID_RS_BSANTIC, 0, PLAY_FROM_START);
         break;
     }
-    func_00106DC0(this);
+    onRailslideChange(this);
     RailTurn = kRailTurn_None;
 }
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", turnOnRail__17cRailSlideControli);
 #ifdef SKIP_ASM
+// The two sides differ only in the direction of the angles and in where the turn ends. A goofy rider on an alpine board
+// turns the other way.
 void cRailSlideControl::turnOnRail(int side)
 {
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -212,7 +219,7 @@ void cRailSlideControl::turnOnRail(int side)
         RiderAnim.changeHeadingOffset(-EA::Math::kPi / 2.0f);
         TurnedAngle -= 90;
         RiderMetrix.evSpin(TurnedAngle);
-        func_00106DC0(this);
+        onRailslideChange(this);
         switch (RailslideMode) {
         case kRSM_Riding:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -259,7 +266,7 @@ void cRailSlideControl::turnOnRail(int side)
         RiderAnim.changeHeadingOffset(EA::Math::kPi / 2.0f);
         TurnedAngle += 90;
         RiderMetrix.evSpin(TurnedAngle);
-        func_00106DC0(this);
+        onRailslideChange(this);
         switch (RailslideMode) {
         case kRSM_Riding:
             if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
@@ -341,4 +348,4 @@ void cRailSlideControl::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("ai/control/railslidecontrol", _GLOBAL_$I$func_00106DC0__FP8cBoarder);
+INCLUDE_ASM("ai/control/railslidecontrol", _GLOBAL_$I$onRailslideChange__FP8cBoarder);

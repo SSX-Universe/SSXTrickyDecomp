@@ -4,7 +4,6 @@
 // The nodes that move and change the instances of a course: a script makes one, and it drives its instance until it expires.
 
 #include "replay/recordheader.h"
-#include "math/vector2.h"
 #include "render/particle.h"
 #include "common.h"
 #include "math/matrix3.h"
@@ -53,6 +52,38 @@ enum tParticleSignal { kParticleSignal_SetTime = 1 };
 // Descriptive names: how long a boost lasts. With any other type it goes on while a rider touches it.
 enum tBoostType { kBoost_Stays = 0, kBoost_Timed = 1 };
 
+// Descriptive name: ticks from one hit until an instance answers the next.
+enum { HIT_DELAY_TICKS = 30 };
+
+// Descriptive names: the grid that a fence or a flag is bent on, one row after the other.
+enum { GRID_COLUMNS = 8, GRID_ROWS = 2, GRID_VERTICES = GRID_COLUMNS * GRID_ROWS };
+
+// Descriptive name: ticks the wave of a hit fence takes to the next one.
+enum { FENCE_WAVE_TICKS = 4 };
+
+// Descriptive names: which part of a fence bends. Any other type bends only its first row.
+enum tFenceType { kFence_BothRows = 1 };
+
+// Descriptive names: what becomes of an instance whose meshes flew away. With any other type its node expires when their
+// time is up, and loseFocus leaves it dead.
+enum tMeshAnimType { kMeshAnim_ReturnsOnLoseFocus = 1 };
+
+// Descriptive names: the crowd's pictures, and how the people of a crowd box go through them.
+enum {
+    NUM_CROWD_TEXTURES = 16,
+    NUM_CROWD_ANIMS = 4,
+    NUM_CROWD_ANIM_FRAMES = 16,
+    MAX_CROWD_BLOCKS = 16, // people in one box
+    MAX_CROWD_EXCITEMENT = 7,
+};
+
+// Descriptive names: how many models with scrolling textures and how many switched rails are kept track of.
+enum { MAX_UV_SCROLL_MODELS = 128, MAX_SWITCHED_RAILS = 128 };
+
+// Descriptive names: bits of tRailResource::Flags. The high half is what a rail starts with.
+enum tRailFlags { RAIL_ON = 0x1 }; // it can be ridden
+enum { RAIL_START_SHIFT = 16, RAIL_START_FLAGS = 0xFFFF0000 };
+
 // The words every script's node data starts with.
 struct tMakeNodeData {
     /* 0x00 */ char Unknown00[0xC];
@@ -71,7 +102,7 @@ struct tRailInfo {
 // Descriptive name: a rail of the course. Size 0x28.
 struct tRailResource {
     /* 0x00 */ char Unknown00[0x18];
-    /* 0x18 */ int Flags; // bit 0: it can be ridden; the high half is what it starts with
+    /* 0x18 */ int Flags; // tRailFlags
     /* 0x1C */ char Unknown1C[8];
     /* 0x24 */ int Unknown24; // from the script file
 };
@@ -81,8 +112,8 @@ tRailResource* getRail(cCourseRefMan* man, int id);
 // Descriptive name: loads the crowd's pictures and gives every crowd instance random ones.
 void loadCrowdTextures();
 
-// Descriptive name: the crowd's 16 materials, one per picture of data/textures/crowd.ssh.
-extern tMaterialRecord gCrowdMaterials[16];
+// Descriptive name: the crowd's materials, one per picture of data/textures/crowd.ssh.
+extern tMaterialRecord gCrowdMaterials[NUM_CROWD_TEXTURES];
 // Descriptive name: set while the crowd's textures are loaded.
 extern int gCrowdTexturesLoaded;
 // Descriptive name: forgets the textures of the crowd's materials.
@@ -441,7 +472,7 @@ struct tUVScrollModelUse {
     /* 0x8 */ tUVScrollDrawn Drawn;
 };
 // Descriptive name: the models of the scroll nodes.
-extern tUVScrollModelUse gUVScrollModelUses[128];
+extern tUVScrollModelUse gUVScrollModelUses[MAX_UV_SCROLL_MODELS];
 
 // Scrolls the textures of an instance.
 class cUVScrollNode : public cControllerNode, private cUVScrollNodeState {
@@ -466,7 +497,7 @@ public:
     // Descriptive name: marks every scrolled model as not yet drawn this frame.
     static void clearUVScrollDrawn()
     {
-        for (int i = 0; i < 128; i++) {
+        for (int i = 0; i < MAX_UV_SCROLL_MODELS; i++) {
             gUVScrollModelUses[i].Drawn = kUVScrollNotDrawn;
         }
     }
@@ -615,12 +646,12 @@ public:
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x48 */ int Type; // from the script data
+    /* 0x48 */ int Type; // a tFenceType
     /* 0x4C */ float Flexibility;
     /* 0x50 */ tMakeFenceData* FenceData;
     /* 0x54 */ cGridMesh* GridMesh;
-    /* 0x58 */ t3Vector Verts[16]; // the grid's vertices
-    /* 0x118 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    /* 0x58 */ t3Vector Verts[GRID_VERTICES]; // the grid's vertices
+    /* 0x118 */ t2Vector GridUVs[GRID_VERTICES]; // the grid's texture coordinates
     /* 0x198 */ t3Vector GridNormal; // the grid's normal
     /* 0x1A4 */ t3Vector DrawScale; // the scale it is drawn with
     /* 0x1B0 */ tInstanceRecord* NextInstance;
@@ -661,8 +692,8 @@ public:
     /* 0x44 */ float Phase; // the wave's, 0 to 1
     /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
-    /* 0x50 */ t3Vector GridVertices[16]; // at rest
-    /* 0x110 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    /* 0x50 */ t3Vector GridVertices[GRID_VERTICES]; // at rest
+    /* 0x110 */ t2Vector GridUVs[GRID_VERTICES]; // the grid's texture coordinates
     /* 0x190 */ t3Vector DrawScale; // the scale it is drawn with
 };
 
@@ -720,9 +751,9 @@ public:
 };
 
 // Descriptive name: the chance of 256 that a crowd block pauses, by how excited the crowd is.
-extern unsigned int kCrowdPauseChance[8];
+extern unsigned int kCrowdPauseChance[MAX_CROWD_EXCITEMENT + 1];
 // Descriptive name: the crowd materials of the four animations.
-extern int kCrowdAnimMaterials[4][16];
+extern int kCrowdAnimMaterials[NUM_CROWD_ANIMS][NUM_CROWD_ANIM_FRAMES];
 
 // Descriptive name: the materials the crowd is drawn with, one for each block.
 struct tCrowdBoxMaterialBlock {
@@ -730,7 +761,7 @@ struct tCrowdBoxMaterialBlock {
     void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; }
 
     /* 0x00 */ int NumMaterials;
-    /* 0x04 */ tMaterialRecord* Materials[16];
+    /* 0x04 */ tMaterialRecord* Materials[MAX_CROWD_BLOCKS];
 };
 
 class cCrowdBoxNodeState : public cReplayRecordHeader {
@@ -762,8 +793,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tCrowdBoxMaterialBlock Materials;
-    /* 0x84 */ int AnimFrames[16]; // where each block is in its animation; below zero while it pauses
-    /* 0xC4 */ int Anims[16]; // the animation of each block
+    /* 0x84 */ int AnimFrames[MAX_CROWD_BLOCKS]; // where each block is in its animation; below zero while it pauses
+    /* 0xC4 */ int Anims[MAX_CROWD_BLOCKS]; // the animation of each block
 };
 
 class cMeshAnimNodeState : public cReplayRecordHeader {
@@ -797,15 +828,15 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void init();
 
-    /* 0x038 */ tquat Qrot[24]; // per-mesh rotations
-    /* 0x1C0 */ t4Vector Axis[24];
-    /* 0x340 */ float Angle[24];
+    /* 0x038 */ tquat Qrot[MAX_MODEL_MESHES]; // the rotation of each mesh
+    /* 0x1C0 */ t4Vector Axis[MAX_MODEL_MESHES]; // what it spins about
+    /* 0x340 */ float Angle[MAX_MODEL_MESHES]; // how far it spins each tick, in radians
     /* 0x3A0 */ t4Vector Disperse;
     /* 0x3B0 */ t4Vector InitVel;
-    /* 0x3C0 */ t4Vector Pos[24];
-    /* 0x540 */ t4Vector Vel[24];
-    /* 0x6C0 */ t4Matrix* Unknown6C0; // an array it frees; its first position is where the light is taken
-    /* 0x6C4 */ int Type;
+    /* 0x3C0 */ t4Vector Pos[MAX_MODEL_MESHES];
+    /* 0x540 */ t4Vector Vel[MAX_MODEL_MESHES]; // per tick
+    /* 0x6C0 */ t4Matrix* LightPlace; // where its light is taken, if not at the instance; always 0
+    /* 0x6C4 */ int Type; // a tMeshAnimType
     /* 0x6C8 */ float Drag;
     /* 0x6CC */ int MeshActive; // whether the meshes still move and draw
     /* 0x6D0 */ int WasInView; // set once it has been in view; always drawn from then on
@@ -987,7 +1018,7 @@ public:
     void applyRailState(int index);
     static void addRail(int id, int enable);
 
-    /* 0x28 */ tRailInfo RailInfo[128];
+    /* 0x28 */ tRailInfo RailInfo[MAX_SWITCHED_RAILS];
 
     static cRailManNode* ActiveNode;
 };
