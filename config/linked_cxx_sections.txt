@@ -423,6 +423,12 @@ sound/bankmanager =__ti12cBankManager 0x0040BB68
 sound/bankmanager =__ti13cSoundManager 0x003BBB50
 sound/bankmonitor =__ti12cBankMonitor 0x0040BB78
 sound/bankmonitor =__ti13cSoundManager 0x003BBB50
+sound/banksys .bss 0x003D2988
+sound/banksys =__ti10cErrorMenu 0x0040AC88
+sound/banksys =__ti13cSoundManager 0x003BBB50
+sound/banksys =__ti14cCourseResolve 0x0040ADA8
+sound/banksys =__ti18SphereTreeBufCache 0x003BBB48
+sound/banksys =__ti8cBankSys 0x0040BB88
 sound/monitor =__ti13cSoundManager 0x003BBB50
 sound/monitor =__ti8cMonitor 0x0040BBD8
 sound/ps2soundman =__ti13cSoundManager 0x003BBB50
