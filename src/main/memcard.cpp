@@ -178,7 +178,7 @@ void cMCOverlayManager::setTitleString(int file)
     char name[8];
     if (mFileType == kMCFileType_Replay) {
         tVenueRecord* record = &gVenueRecords[gGameData.Roster.Course];
-        strncpy(name, record->Unknown10, 4);
+        strncpy(name, record->ShortName, 4);
         name[4] = 0;
         copyText(title, getText(kOVSSXReplay));
         formatText(fullTitle, title, file + 1, name);

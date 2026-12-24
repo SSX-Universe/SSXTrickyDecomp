@@ -95,9 +95,9 @@ enum tPrizeKind {
 // One of the prizes a race gave (0xC bytes); gNumPrizes is their number.
 // Descriptive name: One of the prizes a race gave.
 struct tPrize {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ tPrizeKind Unknown04;
-    /* 0x8 */ int Unknown08; // its index
+    /* 0x0 */ int Player;
+    /* 0x4 */ tPrizeKind Kind;
+    /* 0x8 */ int Index; // its index
 };
 // Descriptive name: How many prizes the last race gave.
 extern int gNumPrizes;

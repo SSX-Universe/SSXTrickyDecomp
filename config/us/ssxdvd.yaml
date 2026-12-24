@@ -187,12 +187,12 @@ segments:
       - [0x967b0, cpp, ui/textblock]  # descriptive
       - [0x97700, cpp, path/aipath]
       - [0x97990, cpp, path/eventpath]  # descriptive
-      - [0x97b18, cpp, path/pathempty1]  # descriptive
-      - [0x97be8, cpp, path/pathempty2]  # descriptive
-      - [0x97c50, cpp, path/pathempty3]  # descriptive
-      - [0x97cb8, cpp, path/pathempty4]  # descriptive
-      - [0x97d88, cpp, path/pathempty5]  # descriptive
-      - [0x97e58, cpp, path/pathempty6]  # descriptive
+      - [0x97b18, cpp, path/patheditor1]  # descriptive
+      - [0x97be8, cpp, path/patheditor2]  # descriptive
+      - [0x97c50, cpp, path/patheditor3]  # descriptive
+      - [0x97cb8, cpp, path/patheditor4]  # descriptive
+      - [0x97d88, cpp, path/patheditor5]  # descriptive
+      - [0x97e58, cpp, path/patheditor6]  # descriptive
       - [0x97f28, cpp, path/basepath]
       - [0x98da0, cpp, path/pathsys]
       - [0x99810, cpp, object/animobject]
@@ -779,14 +779,14 @@ segments:
       - [0x28bbd8, .rodata, path/aipath]
       - [0x28bc10, .rodata, path/eventpath]
       - [0x28bc48, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x28bc58, .rodata, path/pathempty1]
-      - [0x28c2b8, rodata]  # bx/appman.h's four type names, probably path/pathempty2's (only its place says so); then 16 zero bytes as above
-      - [0x28c308, .rodata, path/pathempty3]
+      - [0x28bc58, .rodata, path/patheditor1]
+      - [0x28c2b8, rodata]  # bx/appman.h's four type names, probably path/patheditor2's (only its place says so); then 16 zero bytes as above
+      - [0x28c308, .rodata, path/patheditor3]
       - [0x28c3c8, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x28c3d8, .rodata, path/pathempty4]
+      - [0x28c3d8, .rodata, path/patheditor4]
       - [0x28ca90, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x28caa0, .rodata, path/pathempty5]
-      - [0x28d100, .rodata, path/pathempty6]
+      - [0x28caa0, .rodata, path/patheditor5]
+      - [0x28d100, .rodata, path/patheditor6]
       - [0x28d1e8, .rodata, path/basepath]
       - [0x28d298, .rodata, path/pathsys]
       - [0x28d330, .rodata, object/animobject]

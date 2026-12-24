@@ -89,17 +89,17 @@ INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 void cPS2TexMan::UpdateLodSettings()
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    if (game && game->CourseConf && game->CourseConf->Unknown68) {
+    if (game && game->CourseConf && game->CourseConf->HasMipSettings) {
         float bias;
         if (game->NumViews == 1) {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown70;
-            bias = -(logf(game->CourseConf->Unknown6C) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->MipShift;
+            bias = -(logf(game->CourseConf->MipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         } else {
             LodLCM = 0;
-            LodL = game->CourseConf->Unknown78;
-            bias = -(logf(game->CourseConf->Unknown74) / LN_2 * (1 << LodL));
+            LodL = game->CourseConf->SplitMipShift;
+            bias = -(logf(game->CourseConf->SplitMipDistance) / LN_2 * (1 << LodL));
             LodK = EA::Math::floatToInt(bias * 16.0f);
         }
     } else {
@@ -172,7 +172,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         NumLockedTextures++;
     }
     switch (texelFormat) {
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -198,7 +198,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -224,8 +224,8 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case 4: // 8 bit with a palette
-        if (clutFormat == 1) {
+    case GM_TEXEL_INDEX8:
+        if (clutFormat == GM_CLUT_ARGB8888) {
             strncpy(LoadTextures[NumLoadTextures].Name, name, 8);
             LoadTextures[NumLoadTextures].Width = width;
             LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -275,7 +275,7 @@ INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
     switch (texelFormat) {
-    case SCE_GS_PSMCT16: {
+    case GM_TEXEL_ARGB1555: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -300,7 +300,7 @@ int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
         LoadTextures[NumLoadTextures].Palette = 0;
         break;
     }
-    case SCE_GS_PSMCT32: {
+    case GM_TEXEL_ARGB8888: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         LoadTextures[NumLoadTextures].Width = width;
         LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);

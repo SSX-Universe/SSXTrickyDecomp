@@ -16,7 +16,7 @@ Result: 102 same, 0 different, 0 not sure.
 `tools/partials_check.py` runs retail's code and ours side by side with symbols in place of values and compares conditions, calls with
 their arguments, loads, stores (address, width, value, and their order where two could touch the same place), constants, jump tables
 and results. Its docstring says what it takes for granted; what one function needed of that is in the remarks. It clears
-73 of the 102. The other 29 were read side by side by hand; their remark gives the place that stopped the script (retail's
+72 of the 102. The other 30 were read side by side by hand; their remark gives the place that stopped the script (retail's
 address / offset in our function) and why it doesn't matter. "Left-over register" is an argument register that the called function
 doesn't take and that holds something else from earlier code.
 
@@ -84,7 +84,7 @@ places and percentages over.
 | sound/ssxSpeech | `SayNextRace__8cBXAudio` | 0x00231FF8 | 97.25% | same | by hand | 0x00232174 / +17C: the member's offset 0x24 is added to the pointer before the loop instead of at the load; same address |
 | sound/ssxSpeech | `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi` | 0x00232498 | 98.51% | same | by hand | 0x00232540 / +CC: 1 or 2 is chosen with movn instead of a branch, from the same test (points below 4000); two constants are kept in registers whose old values aren't used any more |
 | bx/asyncbigfile | `requestFile__13cAsyncBigFilePCciii` | 0x0023C210 | 99.86% | same | script |  |
-| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.88% | same | script, by hand |  |
+| util/bxmemcard | `shiftJISToAscii__Fi` | 0x0023D868 | 88.00% | same | by hand | 0x0023D88C / +24: retail shifts the character right by 8 without its sign, ours with it; both keep only the low byte of the result |
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |

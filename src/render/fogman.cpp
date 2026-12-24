@@ -94,7 +94,7 @@ void cFogObjMan::createVolumes()
     for (int i = MAX_FOG_VOLUMES - 1; i >= 0; i--) {
         Volumes[i] = 0;
     }
-    NumVolumes = gCourseData.Resolver.RefMan.Header->NumFogVolumes;
+    NumVolumes = gCourseData.Resolver.RefMan.Header->NumParticleModels;
     for (int i = 0; i < NumVolumes; i++) {
         tPS2ParticleModel* data = getParticleModel(&gCourseData.Resolver.RefMan, i);
         data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
@@ -157,7 +157,7 @@ void cFogObjMan::render()
             continue;
         }
         for (int j = 0; j < gCourseData.Resolver.RefMan.Table->NumINodes; j++) {
-            tPS2INode* node = &group->Unknown38INodes[j];
+            tPS2INode* node = &group->Nodes[j];
             int count = node->NumParticleModelsInside;
             if (count == 0) {
                 continue;
@@ -169,7 +169,7 @@ void cFogObjMan::render()
             bool partial = !((group->NodesWhollyInView >> j) & 1);
             tParticleInstanceRef* instances = node->ParticleModels;
             for (int k = 0; k < count; k++) {
-                tAIUnknownRef70* instance = instances[k].Pointer;
+                tParticleInstanceRecord* instance = instances[k].Pointer;
                 int clip; // not set for a node that is wholly in view
                 if (partial) {
                     clip = graphics->ClipBoxToView(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f));

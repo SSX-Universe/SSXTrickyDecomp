@@ -33,7 +33,7 @@ enum tTitleMove {
 // Descriptive names: the parts that drawBox draws.
 enum tBoxPart {
     BOX_FILLING = 0x1,
-    BOX_FRAME = 0x2
+    BOX_FRAME = 0x2 // draws no frame, only raises the draw layer
 };
 
 // Descriptive names: the prompts of a message, as getMessageAnswer gives them.

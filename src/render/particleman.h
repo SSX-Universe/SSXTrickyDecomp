@@ -40,7 +40,7 @@ struct tParticleSettings {
     /* 0xA0 */ t4Vector Position;
     /* 0xB0 */ t4Vector LastPosition;
     /* 0xC0 */ t4Vector Velocity;
-    /* 0xD0 */ float Brightness;
+    /* 0xD0 */ float Alpha;
 };
 
 // Descriptive name: an emitter and its particles.

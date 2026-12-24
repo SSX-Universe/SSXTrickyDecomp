@@ -31,8 +31,8 @@ int mapAIDToGAD(int id, cBoarder* rider)
     if (kind == KIND_BOARD) {
         return gBoardSequenceAnims[id][rider->BoardKind];
     } else if (kind == KIND_RIDER) {
-        if (rider->Entry->Unknown3C < RIDER_COUNT) {
-            return gRiderSequenceAnims[id][rider->Entry->Unknown3C];
+        if (rider->Entry->AnimRider < RIDER_COUNT) {
+            return gRiderSequenceAnims[id][rider->Entry->AnimRider];
         }
         return kGAD_Invalid;
     } else if (kind == KIND_RANDOM) {

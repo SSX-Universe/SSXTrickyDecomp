@@ -71,7 +71,7 @@ void cFE3DStateVideo::onLoseFocus(cFE3DState* other)
 {
     cFE3D* fe = cAppMan::TheAppMan->FE3D;
     cFE3DSoundBase* sound = fe->Sound;
-    fe->UnknownF4 = 0;
+    fe->IdleFrames = 0;
     sound->resumeSound();
 }
 #endif

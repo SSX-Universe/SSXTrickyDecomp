@@ -1,7 +1,7 @@
 #ifndef WORLD_COURSEDATA_H
 #define WORLD_COURSEDATA_H
 
-class cAIUnknownRefMan;
+class cCourseRefMan;
 class cCourseData;
 
 // The functions of world/coursedata; the class cCourseData is in object/objunknown346488.h.
@@ -18,9 +18,9 @@ void loadCourse(cCourseData* obj, int course);
 void freeCourse(cCourseData* obj, int arg);
 
 // Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
-int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures);
+int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures);
 
 // Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
-void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch);
+void* getGroupPatch(cCourseRefMan* man, int group, int node, int patch);
 
 #endif /* WORLD_COURSEDATA_H */

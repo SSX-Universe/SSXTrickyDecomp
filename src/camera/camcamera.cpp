@@ -3,6 +3,7 @@
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "camera/camera.h"
+#include "camera/camfile.h"
 #include "ai/boarder.h"
 #include "sound/bxaudio.h"
 #include "ui/overlaycolours.h"
@@ -12,7 +13,7 @@ INCLUDE_ASM("camera/camcamera", __9CamCameraPCc);
 #ifdef SKIP_ASM
 CamCamera::CamCamera(const char* name)
 {
-    Data = static_cast<tCamDataPair*>(find(name, 0));
+    Data = static_cast<tCamDataPair*>(find(name, kCamFile_Camera));
 }
 #endif
 
@@ -20,7 +21,7 @@ INCLUDE_ASM("camera/camcamera", getPosition__9CamCamera);
 #ifdef SKIP_ASM
 tCamData* CamCamera::getPosition()
 {
-    Data->Values = &Data->Unknown000;
+    Data->Values = &Data->OwnValues;
     return Data;
 }
 #endif
@@ -29,8 +30,8 @@ INCLUDE_ASM("camera/camcamera", getLook__9CamCamera);
 #ifdef SKIP_ASM
 tCamLook* CamCamera::getLook()
 {
-    tCamLook* look = &Data->Unknown120;
-    look->Values = &look->Unknown00;
+    tCamLook* look = &Data->Look;
+    look->Values = &look->OwnValues;
     return look;
 }
 #endif
@@ -40,7 +41,7 @@ INCLUDE_ASM("camera/camcamera", func_0016DDD0__9CamCamera);
 void CamCamera::func_0016DDD0()
 {
     Data->func_001703B8();
-    Data->Unknown120.func_001730D8();
+    Data->Look.func_001730D8();
 }
 #endif
 
