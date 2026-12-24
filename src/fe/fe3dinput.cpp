@@ -51,7 +51,7 @@ INCLUDE_ASM("fe/fe3dinput", isEscapeKey__FPCi);
 #ifdef SKIP_ASM
 int isEscapeKey(const int* key)
 {
-    return *key == kKey_Escape;
+    return *key == 0x1B;
 }
 #endif
 
@@ -67,7 +67,7 @@ INCLUDE_ASM("fe/fe3dinput", isBackKey__FPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int isBackKey(const tFE3DUnknown74* record)
 {
-    return record->Unknown00 == 'b' || record->Unknown00 == kKey_Escape;
+    return record->Unknown00 == 'b' || record->Unknown00 == 0x1B;
 }
 #endif
 
@@ -91,7 +91,7 @@ INCLUDE_ASM("fe/fe3dinput", isUpKey__FPCi);
 #ifdef SKIP_ASM
 int isUpKey(const int* key)
 {
-    return *key == kKey_Up;
+    return *key == 0x4800;
 }
 #endif
 
@@ -99,7 +99,7 @@ INCLUDE_ASM("fe/fe3dinput", isDownKey__FPCi);
 #ifdef SKIP_ASM
 int isDownKey(const int* key)
 {
-    return *key == kKey_Down;
+    return *key == 0x5000;
 }
 #endif
 
@@ -107,7 +107,7 @@ INCLUDE_ASM("fe/fe3dinput", isLeftKey__FPCi);
 #ifdef SKIP_ASM
 int isLeftKey(const int* key)
 {
-    return *key == kKey_Left;
+    return *key == 0x4B00;
 }
 #endif
 
@@ -115,7 +115,7 @@ INCLUDE_ASM("fe/fe3dinput", isRightKey__FPCi);
 #ifdef SKIP_ASM
 int isRightKey(const int* key)
 {
-    return *key == kKey_Right;
+    return *key == 0x4D00;
 }
 #endif
 

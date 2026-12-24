@@ -1,15 +1,6 @@
 #ifndef FE_FE3DINPUT_H
 #define FE_FE3DINPUT_H
 
-// Descriptive name: the keys that have no character: Escape, and the arrows with their scan code in the upper byte.
-enum tFE3DKey {
-    kKey_Escape = 0x1B,
-    kKey_Up = 0x4800,
-    kKey_Left = 0x4B00,
-    kKey_Right = 0x4D00,
-    kKey_Down = 0x5000
-};
-
 // What a pad does in the front end; cFE3D has one for each of the two pads. Size 0x50.
 class tFE3DUnknown74 {
 public:

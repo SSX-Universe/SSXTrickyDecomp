@@ -429,8 +429,9 @@ int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
         return 0;
     }
     if ((Direction == kBar_Right && isRightKey(&message->Unknown00))
-        || (Direction == kBar_Left && isLeftKey(&message->Unknown00)) ||
-        (Direction == kBar_Up && isUpKey(&message->Unknown00)) || (Direction == kBar_Down && isDownKey(&message->Unknown00))) {
+        || (Direction == kBar_Left && isLeftKey(&message->Unknown00))
+        || (Direction == kBar_Up && isUpKey(&message->Unknown00))
+        || (Direction == kBar_Down && isDownKey(&message->Unknown00))) {
         increase();
         if (IncreaseArrow) {
             IncreaseArrow->setActive(1);
@@ -441,8 +442,9 @@ int cFE3DProgressBar::onInput(const tFE3DUnknown74* message)
         return 1;
     }
     if ((Direction == kBar_Right && isLeftKey(&message->Unknown00))
-        || (Direction == kBar_Left && isRightKey(&message->Unknown00)) ||
-        (Direction == kBar_Up && isDownKey(&message->Unknown00)) || (Direction == kBar_Down && isUpKey(&message->Unknown00))) {
+        || (Direction == kBar_Left && isRightKey(&message->Unknown00))
+        || (Direction == kBar_Up && isDownKey(&message->Unknown00))
+        || (Direction == kBar_Down && isUpKey(&message->Unknown00))) {
         decrease();
         if (DecreaseArrow) {
             DecreaseArrow->setActive(1);
