@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #pragma implementation "lessonman.h"
 #endif
+#include "ai/aiworld.h"
 #include "main/lessonman.h"
 #include "_Unknown/tu_00169E38.h"
 #include "render/font.h"
