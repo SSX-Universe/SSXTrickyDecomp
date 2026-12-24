@@ -559,7 +559,8 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterModi
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onCreateScreen()
 {
-    createMenuScreen(314.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2, 0x200A);
+    createMenuScreen(314.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2,
+        kCommand_Select | kCommand_Previous | kCommand_Options);
     static const int ids[] = { kFEContinue, kFEOutfit, kFEBoard, kFERiderProfile, kFETrickBook, kFEUserName };
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -878,7 +879,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     };
     createScreen(105.0f, kFETitleTrickBook, 0x800E);
     setTrickBookKeys(Menu);
-    enableButtons(0x800A);
+    enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
     OptionsAllowed = 0;
     int character = *gGameData.getSlotIdPointer(UserNum); // the rider's character number
     cFE3DMenu* menu = Menu; // the state's menu
@@ -1342,7 +1343,7 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
     char character = *gGameData.getSlotIdPointer(UserNum);
     if (getID(next) >= 0 && getID(next) < 6) {
         showPageTotal(next->ID);
-        enableButtons(0x800A);
+        enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
         if (Unknown110->Texture != -5 && Unknown54 == 0) {
             func_0027A288(next->ID);
         }
@@ -1359,11 +1360,11 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         Unknown100->unknownSlot9(colour);
         setText(Unknown10C, text);
         Unknown10C->format();
-        enableButtons(0x800C);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous | kCommand_Tutorial);
         if (next->Enabled) {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(1);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(1);
         } else {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(0);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(0);
         }
         setTextByID(HelpText, kFEHelp_SelectTrick);
     }
@@ -2653,7 +2654,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__22cFE3DStateRiderProfile)
 void cFE3DStateRiderProfile::onCreateScreen()
 {
     createScreen(105.0f, kFETitleRiderProfile, 0xC);
-    enableButtons(0xC);
+    enableButtons(kCommand_PlayVideo | kCommand_Previous);
     OptionsAllowed = 0;
     createPages();
     static const int ids[] = { kFERiderBio, kFERiderBackStory, kFERiderStatus, kFERiderBest, kFERiderInterview };
@@ -2704,7 +2705,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__22cFE3DStateRiderProfile
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateRiderProfile::createNextState()
 {
-    getButton(4);
+    getButton(kCommand_PlayVideo);
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
     int rider = gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum));
     char path[0x100];
@@ -2779,7 +2780,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onSelect__22cFE3DStateRiderProfileP11cFE3
 void cFE3DStateRiderProfile::onSelect(cFE3DWidget* widget)
 {
     if (Menu->Selected->ID == 2) {
-        if (static_cast<cFE3DWidget*>(getButton(4))->Enabled) {
+        if (static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->Enabled) {
             cFE3DState::onSelect(widget);
         }
     }
@@ -2806,14 +2807,14 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         PageGroups[i]->setActive(0);
     }
     if (next->ID == 2) {
-        enableButtons(0xC);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous);
         if (Unknown504->Selected->ID == 0) {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(1);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(1);
         } else {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(0);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(0);
         }
     } else {
-        enableButtons(8);
+        enableButtons(kCommand_Previous);
     }
     switch (next->ID) {
     case 0:

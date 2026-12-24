@@ -96,11 +96,11 @@ void cFE3DStateTitle::onCreateScreen()
         Unknown58->setPosition(20.0f, 428.0f, 0.0f, 1.0f);
     }
     addWidgetToEnd(Unknown58);
-    createButtons(2, 0);
-    enableButtons(2);
+    createButtons(kCommand_Select, 0);
+    enableButtons(kCommand_Select);
     Buttons->DrawLayer = 2;
     Buttons->setPosition(Buttons->Position.Vector.X, 428.0f, 0.0f, 1.0f);
-    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(getButton(2))->Entry)->setTextScale(0.8f);
+    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(getButton(kCommand_Select))->Entry)->setTextScale(0.8f);
     Buttons->format();
     addWidgetToEnd(Buttons);
     finishList();
@@ -272,19 +272,19 @@ void cFE3DStateDVDContent::onCreateScreen()
         icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), kFrontEndTweenFrames, 1);
         addWidgetToEnd(icon);
     }
-    createButtons(0xE, 0);
+    createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
     cFE3DWEntry* entry;
-    entry = static_cast<cFE3DWEntry*>(getButton(2));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
     entry->Entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    entry = static_cast<cFE3DWEntry*>(getButton(4));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));
     entry->Entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    entry = static_cast<cFE3DWEntry*>(getButton(8));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Previous));
     entry->Entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    enableButtons(0xA);
+    enableButtons(kCommand_Select | kCommand_Previous);
     {
         t4Vector position(Buttons->Position.Vector.X, 425.0f, 0.0f, 0.0f);
         Buttons->setPosition(position);
@@ -1372,7 +1372,7 @@ void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
         Unknown94->setActive(1);
         setFocusedWidget(0);
         createRiderExtras(id);
-        enableButtons(0xC);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous);
         Unknown78->TweenReversed = 1;
         Unknown78->setActive(1);
     } else if (FocusedWidget == Unknown70) {
@@ -1407,7 +1407,7 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
         Unknown64->setVisible(0);
-        enableButtons(10);
+        enableButtons(kCommand_Select | kCommand_Previous);
     } else if (FocusedWidget == Unknown70) {
         cAppMan::TheAppMan->FE3D->Sound->endJukebox();
         UnknownA8 = 9;
@@ -1635,7 +1635,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onCreateScreen()
 {
-    createMenuScreen(194.0f, kFETitleSelectNumPlayers, 0x200A);
+    createMenuScreen(194.0f, kFETitleSelectNumPlayers, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     int ids[] = { kFEOnePlayer, kFETwoPlayers };
     for (int i = 0; i < 2; i++) {
@@ -1819,9 +1819,9 @@ void cFE3DStateEventSel::onCreateScreen()
         break;
     }
     if (count == 3) {
-        createMenuScreen(224.0f, kFETitleSelectEvent, 0x200A);
+        createMenuScreen(224.0f, kFETitleSelectEvent, kCommand_Select | kCommand_Previous | kCommand_Options);
     } else {
-        createMenuScreen(194.0f, kFETitleSelectEvent, 0x200A);
+        createMenuScreen(194.0f, kFETitleSelectEvent, kCommand_Select | kCommand_Previous | kCommand_Options);
     }
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     for (unsigned int i = 0; i < count; i++) {
@@ -1970,7 +1970,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__22cFE3DStateDifficultSel);
 #ifdef SKIP_ASM
 void cFE3DStateDifficultSel::onCreateScreen()
 {
-    createMenuScreen(224.0f, kFETitleSelectDifficulty, 0x200A);
+    createMenuScreen(224.0f, kFETitleSelectDifficulty, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     int ids[] = { kFEEasy, kFEMedium, kFEHard };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {

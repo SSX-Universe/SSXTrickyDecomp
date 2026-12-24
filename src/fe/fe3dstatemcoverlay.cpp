@@ -85,14 +85,20 @@ void cFEStateMCOverlay::onCreateScreen()
     cFE3DWidget* widget;
     createDialog(450.0f, kFrontEndTweenFrames);
     if (mSave == 1) {
-        createFrame(kFESaveGameOptionsUC, 0x1F40, kFrontEndTweenFrames);
+        createFrame(kFESaveGameOptionsUC,
+            kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+            kFrontEndTweenFrames);
     } else {
         if (mFileType == kMCFileType_Replay) {
-            createFrame(kFELoadReplayUC, 0x1F40, kFrontEndTweenFrames);
+            createFrame(kFELoadReplayUC,
+                kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+                kFrontEndTweenFrames);
         } else {
-            createFrame(kFELoadGameOptionsUC, 0x1F40, kFrontEndTweenFrames);
+            createFrame(kFELoadGameOptionsUC,
+                kCommand_Continue | kCommand_Cancel | kCommand_Save | kCommand_Load | kCommand_Delete | kCommand_Format,
+                kFrontEndTweenFrames);
         }
-        static_cast<cFE3DWidget*>(getButton(0x800))->setVisible(0);
+        static_cast<cFE3DWidget*>(getButton(kCommand_Delete))->setVisible(0);
     }
     enableButtons(0);
 
@@ -505,9 +511,9 @@ void cFEStateMCOverlay::updateDeviceDisplay(int device)
     unsigned short text[0x80];
     MEM_fill(text, 0, sizeof(text));
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0));
-    enableButtons(0x140);
+    enableButtons(kCommand_Continue | kCommand_Cancel);
     cFE3DWBufferedSingleLineText* entry = static_cast<cFE3DWBufferedSingleLineText*>(menu->List.getByIndex(device));
-    cFE3DWidget* button = static_cast<cFE3DWidget*>(getButton(0x40));
+    cFE3DWidget* button = static_cast<cFE3DWidget*>(getButton(kCommand_Continue));
     if (!mDevices[device].bPluggedIn || !mDevices[device].bValid) {
         entry->setEnabled(0);
         if (device == mSelectedDevice) {
@@ -554,9 +560,9 @@ void cFEStateMCOverlay::onDeviceSelected()
     widget->setEnabled(1);
     widget->setVisible(1);
     if (mSave) {
-        enableButtons(0xB00);
+        enableButtons(kCommand_Cancel | kCommand_Save | kCommand_Delete);
     } else {
-        enableButtons(0x500);
+        enableButtons(kCommand_Cancel | kCommand_Load);
     }
 }
 #endif
@@ -839,27 +845,27 @@ void cFEStateMCOverlay::enableFileButtons(int visible)
 {
     cFE3DWidget* widget;
     if (visible) {
-        widget = static_cast<cFE3DWidget*>(getButton(0x100));
+        widget = static_cast<cFE3DWidget*>(getButton(kCommand_Cancel));
         widget->setEnabled(1);
         if (mSave) {
-            widget = static_cast<cFE3DWidget*>(getButton(0x800));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
             widget->setEnabled(1);
-            widget = static_cast<cFE3DWidget*>(getButton(0x200));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
             widget->setEnabled(1);
         } else {
-            widget = static_cast<cFE3DWidget*>(getButton(0x400));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
             widget->setEnabled(1);
         }
     } else {
-        widget = static_cast<cFE3DWidget*>(getButton(0x100));
+        widget = static_cast<cFE3DWidget*>(getButton(kCommand_Cancel));
         widget->setEnabled(0);
         if (mSave) {
-            widget = static_cast<cFE3DWidget*>(getButton(0x800));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
             widget->setEnabled(0);
-            widget = static_cast<cFE3DWidget*>(getButton(0x200));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
             widget->setEnabled(0);
         } else {
-            widget = static_cast<cFE3DWidget*>(getButton(0x400));
+            widget = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
             widget->setEnabled(0);
         }
     }
@@ -963,8 +969,8 @@ void cFEStateMCOverlay::updateFileButtons()
     cFE3DWidget* first;
     mpMemCard->GetTitleString(mFileCursor, title);
     if (mSave) {
-        first = static_cast<cFE3DWidget*>(getButton(0x200));
-        second = static_cast<cFE3DWidget*>(getButton(0x800));
+        first = static_cast<cFE3DWidget*>(getButton(kCommand_Save));
+        second = static_cast<cFE3DWidget*>(getButton(kCommand_Delete));
         if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
             first->setEnabled(1);
             second->setEnabled(0);
@@ -976,7 +982,7 @@ void cFEStateMCOverlay::updateFileButtons()
             return;
         }
     } else {
-        first = static_cast<cFE3DWidget*>(getButton(0x400));
+        first = static_cast<cFE3DWidget*>(getButton(kCommand_Load));
         if (!mpMemCard->IsAvailable()) {
             first->setEnabled(0);
             return;
