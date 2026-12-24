@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ai/ai.h"
 #include "ai/boarderstate.h"
 #include "camera/camregion.h"

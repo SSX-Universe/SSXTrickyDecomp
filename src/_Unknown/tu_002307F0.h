@@ -64,6 +64,7 @@ extern int D_0032DE88; // the current track number
 // Descriptive name: How near a camera must be for a rider's speech to be heard.
 extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
 extern const int D_003A2750[10];
+extern const int D_003A3528[24][10]; // the chance (of 1024) of each kind of line, for each of ten levels of talkativeness
 extern const int D_003A38E8[3]; // the points a trick needs for each kind of remark
 // Descriptive name: The path of the narrator's script file.
 extern const char* kpNarratorScriptFilename; // the narrator's script file

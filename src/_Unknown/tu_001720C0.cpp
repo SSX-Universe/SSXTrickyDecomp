@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
 #include "ui/overlaycolours.h"
