@@ -1,10 +1,13 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#ifdef SKIP_ASM
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
 #include "ai/computer.h"
-#include "ai/ai.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
 #include "string.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
