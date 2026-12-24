@@ -51,7 +51,7 @@ realcore/system/cmn/realexit
 snd/cmn/salloc
 snd/cmn/ssysinit
 snd/cmn/ssysreal
-_Unknown/tu_002E13F8
+snd/mix/sfilter
 lib/path/pathdebug
 lib/spch/spchrslv
 lib/spch/spchsamp

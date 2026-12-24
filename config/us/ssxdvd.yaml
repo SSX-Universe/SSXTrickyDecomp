@@ -466,7 +466,7 @@ segments:
       - [0x1e21e8, cpp, snd/mix/smixhip]
       - [0x1e22a0, cpp, snd/mix/smixlowp]
       - [0x1e2360, cpp, snd/mix/smixfilt]
-      - [0x1e23f8, cpp, _Unknown/tu_002E13F8]
+      - [0x1e2480, cpp, snd/mix/sfilter]  # border based on SSX 3's file layout
       - [0x1e2530, cpp, snd/mix/sinit16]
       - [0x1e2578, cpp, snd/mix/sinitxa]
       - [0x1e25c0, cpp, snd/mix/sinitut]

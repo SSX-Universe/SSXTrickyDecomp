@@ -5,30 +5,7 @@
 #include "snd_internal.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E13F8", MIX_filterremove);
-#ifdef SKIP_ASM
-// Removes the filter of the given priority from a voice's chain: runs its restore function, unlinks it and frees it.
-// The chain must not be empty.
-void MIX_filterremove(int voice, int order)
-{
-    SNDMIXVOICE* psmv = &sndmix.smv[voice];
-    SFILTERNODE* filter = psmv->filterhead;
-
-    do {
-        if (filter->priority == order) {
-            if (filter->restorefn != 0) {
-                filter->restorefn(filter);
-            }
-            SFILTER_remove(&psmv->filterhead, filter);
-            SNDMEMI_free(filter);
-            return;
-        }
-        filter = filter->pfnnext;
-    } while (filter != 0);
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002E13F8", SFILTER_add);
+INCLUDE_ASM("snd/mix/sfilter", SFILTER_add);
 #ifdef SKIP_ASM
 // Inserts a node into the chain headed at *head, after the nodes of lower priority.
 void SFILTER_add(SFILTERNODE** head, SFILTERNODE* node)
@@ -51,7 +28,7 @@ void SFILTER_add(SFILTERNODE** head, SFILTERNODE* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002E13F8", SFILTER_remove);
+INCLUDE_ASM("snd/mix/sfilter", SFILTER_remove);
 #ifdef SKIP_ASM
 // Unlinks a node from the chain.
 void SFILTER_remove(SFILTERNODE** head, SFILTERNODE* node)
