@@ -737,7 +737,7 @@ segments:
       - [0x2863f0, .rodata, input/input]
       - [0x286790, .rodata, input/ps2pad]
       - [0x2868e0, .rodata, _Unknown/tu_0017AD10]
-      - [0x286998, .rodata, _Unknown/tu_0017B748]
+      - [0x286978, .rodata, _Unknown/tu_0017B748]
       - [0x287398, .rodata, bx/appman]
       - [0x287458, .rodata, bx/bxobjnode]
       - [0x287700, rodata]
