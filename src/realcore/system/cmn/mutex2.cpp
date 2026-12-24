@@ -62,10 +62,10 @@ int MUTEX_unlock(MUTEX* mutex)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/mutex2", func_002CEBB0);
+INCLUDE_ASM("realcore/system/cmn/mutex2", returnZero);
 #ifdef SKIP_ASM
 // Does nothing. syncfile and hlsfile call it, with one to four arguments; what it did isn't known.
-int func_002CEBB0(...)
+int returnZero(...)
 {
     return 0;
 }

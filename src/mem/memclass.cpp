@@ -19,8 +19,8 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
 // Lays out a class over the memory: a low block holding the class, one free block and a high end block. Returns the
 // free block's size.
-int MEMCLASS_create(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
-                  int endmarks, int arg9, int names, int lock, int (*arg12)(void))
+int MEMCLASS_create(int classID, const char* name, void* memory, int size, int defaultalign, int alignment, int infosize,
+                  int endmarks, int, int names, int lock, int (*callback)(void))
 {
     char buf[256];
     int flags = classID;
@@ -32,7 +32,9 @@ int MEMCLASS_create(int classID, const char* name, void* memory, int size, int m
     }
     MEMBLOCK* bottom = static_cast<MEMBLOCK*>(memory);
     MEMCLASS* mem = reinterpret_cast<MEMCLASS*>(bottom + 1);
-    // The free block's data starts at a multiple of alignment.
+    // The free block's data starts at a multiple of alignment. The 48 bytes in front of it hold what
+    // MEM_initblock writes behind the low block (its name) and the free block's header; those at the end hold the high
+    // block's header and its name.
     char* start = reinterpret_cast<char*>(bottom) + (infosize + sizeof(MEMBLOCK) + sizeof(MEMCLASS));
     MEMBLOCK* block = reinterpret_cast<MEMBLOCK*>(
         ((reinterpret_cast<int>(start) + 48 + (alignment - 1)) & -alignment) - MEMBLOCKSIZE);
@@ -54,11 +56,11 @@ int MEMCLASS_create(int classID, const char* name, void* memory, int size, int m
     mem->freehead.nextfree = &mem->freehead;
     mem->freehead.prevfree = &mem->freehead;
     mem->freehead.size = 0x7FFFFFFF;
-    mem->defaultalign = minBlock;
+    mem->defaultalign = defaultalign;
     mem->align = alignment;
     mem->infosize = infosize;
     mem->flags = flags;
-    mem->Unknown3C = arg12;
+    mem->Unknown3C = callback;
     mem->mutex = 0;
     FREE_add(mem, block);
     if (lock) {
@@ -194,6 +196,7 @@ int MEM_totalunused(void)
 
 INCLUDE_ASM("mem/memclass", func_002CD790);
 #ifdef SKIP_ASM
+// MEM_init passes it to MEMCLASS_create; nothing calls it.
 int func_002CD790(void)
 {
     return 0;

@@ -176,9 +176,9 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         upindex = UNPACK_XA;
     } else if (samplerep == SAMPLEREP_MICROTALK) {
         upindex = UNPACK_MICROTALK;
-    } else if (samplerep == 14) {
+    } else if (samplerep == 14) { // no decoder is registered for this one and those below
         upindex = 12;
-    } else if (samplerep == 15) {
+    } else if (samplerep == SAMPLEREP_MPEG) {
         upindex = 15;
     } else if (samplerep == 16) {
         upindex = 18;

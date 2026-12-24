@@ -59,7 +59,7 @@ struct MEMCLASS {
     /* 0x30 */ int infosize;
     /* 0x34 */ int flags;
     /* 0x38 */ int mutex; // a semaphore of createThreadLock, or 0
-    /* 0x3C */ int (*Unknown3C)(void); // the last argument of MEMCLASS_create (func_002CD790)
+    /* 0x3C */ int (*Unknown3C)(void); // the last argument of MEMCLASS_create; nothing reads it
     /* 0x40 */ void* freeadr;          // freed when the class is removed at exit
 };
 
@@ -76,14 +76,14 @@ void* _MEM_resize(void* data, int size);
 // The name stored after a block's data, or 0.
 const char* MEM_name(void* data);
 
-void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int arg6); // arg6 isn't used
+void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int);
 // Allocate a named block: with an alignment and an offset, and with neither.
 void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags);
 void* _MEM_allocz(const char* name, int size, int flags);
 
 void MEMCLASS_init(void); // clears the class table; descriptive name
-int MEMCLASS_create(int classID, const char* name, void* memory, int size, int minBlock, int alignment, int infosize,
-                  int endmarks, int arg9, int names, int lock, int (*arg12)(void));
+int MEMCLASS_create(int classID, const char* name, void* memory, int size, int defaultalign, int alignment, int infosize,
+                  int endmarks, int, int names, int lock, int (*callback)(void));
 int MEMCLASS_remove(int classID);
 void MEMCLASS_purge(int classID);
 int MEMCLASS_getfree(void);

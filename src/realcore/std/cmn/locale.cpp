@@ -47,11 +47,11 @@ int LOCALE_getstate(const void* data, unsigned int state)
 INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_setstate);
 #ifdef SKIP_ASM
 // Sets LOCALE_HEADER::languageid, unless skip is set.
-void LOCALE_setstate(unsigned short* dest, int skip, unsigned int value)
+void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value)
 {
     if (!skip) {
-        dest[7] = value;
-        unsigned char* bytes = reinterpret_cast<unsigned char*>(&dest[7]);
+        header->languageid = value;
+        unsigned char* bytes = reinterpret_cast<unsigned char*>(&header->languageid);
         for (int i = 2; i != 0; i--) {
             *bytes++ = value;
             value >>= 8;

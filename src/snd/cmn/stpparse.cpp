@@ -10,20 +10,20 @@ INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 // Unpacks the next timbre's tags into patch; returns whether another one follows.
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 {
-    int val[38];     // the values of the common tags
-    void* ptr[38];   // and where their data is
-    int platval[40]; // the same for the platform tags, from SNDTAG_PLATFORM
-    void* platptr[40];
+    int val[NUMCOMMONTAGS];       // the values of the common tags
+    void* ptr[NUMCOMMONTAGS];     // and where their data is
+    int platval[NUMPLATFORMTAGS]; // the same for the platform tags, from SNDTAG_PLATFORM
+    void* platptr[NUMPLATFORMTAGS];
     int azimuth[6];
     SNDTAGINFO info;
     int i;
 
     memset(azimuth, 0, sizeof(azimuth));
     patch->ptimbre = info.ptag = static_cast<unsigned char*>(*cursor);
-    for (i = 0; i < 38; i++) {
+    for (i = 0; i < NUMCOMMONTAGS; i++) {
         ptr[i] = 0;
     }
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < NUMPLATFORMTAGS; i++) {
         platptr[i] = 0;
     }
     int more = 0;
@@ -80,7 +80,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     platval[SNDTAG_AZIMUTH5 - SNDTAG_PLATFORM] = 0;
 
     while (SNDI_gettag(&info)) {
-        if (info.tagtype < 38) {
+        if (info.tagtype < NUMCOMMONTAGS) {
             val[info.tagtype] = info.tagval;
             ptr[info.tagtype] = info.tagptr;
             if (info.tagtype == SNDTAG_USERDATA) {
@@ -88,7 +88,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
                 patch->userdatasize[patch->numuserdata] = info.tagsize;
                 patch->numuserdata++;
             }
-        } else if (static_cast<unsigned int>(info.tagtype - SNDTAG_PLATFORM) < 40) {
+        } else if (static_cast<unsigned int>(info.tagtype - SNDTAG_PLATFORM) < NUMPLATFORMTAGS) {
             platval[info.tagtype - SNDTAG_PLATFORM] = info.tagval;
             platptr[info.tagtype - SNDTAG_PLATFORM] = info.tagptr;
         } else if (info.tagtype == SNDTAG_NEXTTIMBRE) {
@@ -175,7 +175,6 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 // The envelope of a patch that has none.
 signed char snddefaultenvelope[5] = { -1, -1, -1, 127, 127 };

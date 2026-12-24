@@ -24,7 +24,7 @@
 // descriptive name
 struct tDeci2Header {
     /* 0x00 */ unsigned short Size;
-    /* 0x02 */ unsigned short Unknown02;
+    /* 0x02 */ unsigned short Reserved;
     /* 0x04 */ unsigned short Protocol;
     /* 0x06 */ char Source;
     /* 0x07 */ char Dest;
@@ -165,7 +165,7 @@ INCLUDE_ASM("gamesock/deci2copydatacommdriver", fillHeader__24CDeci2CopydataComm
 void CDeci2CopydataCommDriver::fillHeader(tDeci2Header* header, int size, int protocol, int source, int dest, int type)
 {
     header->Size = size;
-    header->Unknown02 = 0;
+    header->Reserved = 0;
     header->Protocol = protocol;
     header->Source = source;
     header->Dest = dest;

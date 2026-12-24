@@ -50,8 +50,8 @@ void THREAD_init(int);
 // Create and start a thread running entry, with a null argument or with arg. A stackSize of 0 means 0x2000 bytes.
 // THREAD_create is a descriptive name.
 // Returns the kernel's thread id, or 0 if it wasn't created.
-int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int arg4, THREAD* thread);
-int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int arg5, THREAD* thread);
+int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int unused, THREAD* thread);
+int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread);
 // Terminates a thread and frees its stack.
 void THREAD_destroy(THREAD* thread);
 // Null means the main thread.

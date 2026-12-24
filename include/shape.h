@@ -54,8 +54,7 @@ inline void* INLINESHAPE_pointer(void* file, int index)
     return static_cast<char*>(file) + static_cast<SHAPEFILE*>(file)->tbl[index].offset;
 }
 
-// Descriptive name: the block after an image (its palette), or 0. The test on the whole first word is retail's
-// (cPS2GraphicsMan::AddTexture and SetNewTextureData, both inlined).
+// Descriptive name: the block after an image (its palette), or 0. The match needs the test on the whole first word.
 inline const SHAPE* nextShape(const SHAPE* shape)
 {
     return (*reinterpret_cast<const int*>(shape) & 0xFFFFFF00)

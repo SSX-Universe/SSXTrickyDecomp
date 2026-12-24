@@ -80,7 +80,7 @@ void* UnpackStreamingShape(void* data)
             unpacked = static_cast<SHAPE*>(REAL__MEM_alloc("unshp", size, mb_default));
             MEM_copy(unpacked, shape, sizeof(SHAPE));
             REAL__unpack_wrapper_(shape + 1, unpacked + 1);
-            if (getm(shape + 1, 2) == 0x1AFB) {
+            if (getm(shape + 1, 2) == (PACKTYPE_S3 << 8 | PACK_SECONDBYTE)) {
                 unpacked->type = SHAPE_type(15);
             }
         }

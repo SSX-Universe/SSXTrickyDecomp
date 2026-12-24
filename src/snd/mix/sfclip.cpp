@@ -6,8 +6,8 @@
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
 #ifdef SKIP_ASM
-// The clip filter's process function: clips samples and scales them. It pulls the input from the node feeding it, if any, passing on a result of 0 or less;
-// each sample is clamped to the node's range and multiplied by the gain >> 7, four at a time.
+// The clip filter's process function: clamps the samples to the node's range and scales them, four at a time. The node that
+// feeds it runs first; its result is passed on if it is 0 or less.
 int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)
 {
     CLIPSTATE* clipper = static_cast<CLIPSTATE*>(pstate);

@@ -89,16 +89,17 @@ int S3_unpacksize(const unsigned char* src)
 
 INCLUDE_ASM("shape/cmn/unpackf", S3_format);
 #ifdef SKIP_ASM
+// The format for ShapeUnpack: 100 for PACKTYPE_S3 and 0 for the others, which both mean DXT1 to it.
 int S3_format(const unsigned char* src)
 {
-    return getm(src, 2) == 0x1AFB ? 100 : 0;
+    return getm(src, 2) == (PACKTYPE_S3 << 8 | PACK_SECONDBYTE) ? 100 : 0;
 }
 #endif
 
 INCLUDE_ASM("shape/cmn/unpackf", ShapeUnpack);
 #ifdef SKIP_ASM
-// Decodes DXT blocks (format 1, 3 or 5) until size bytes are written. Formats 3 and 5 have 8 bytes of alpha before each
-// colour block; it is skipped.
+// Decodes DXT blocks (format 3 or 5, any other is DXT1) until size bytes are written. Formats 3 and 5 have 8 bytes of
+// alpha before each colour block; it is skipped.
 void ShapeUnpack(const unsigned char* src, unsigned short* dst, int width, int size, int format)
 {
     if (format == 3 || format == 5) {

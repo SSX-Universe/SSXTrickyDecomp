@@ -6,7 +6,7 @@
 #include "eekernel.h"
 #include "string.h"
 
-extern char D_003BA521[]; // the C library's character classes, from character 0; 2: lower case
+extern char gCharClasses[]; // descriptive name: the C library's, by character; 2: lower case
 
 // The two disc types that sceCdGetDiskType gives for PS2 games. Descriptive names.
 #define PS2CD 18
@@ -458,7 +458,7 @@ int CDVD_findfile(const char* name, unsigned int, int* index)
         } else {
             int c = *from;
             int upper = c - ('a' - 'A');
-            if (!(D_003BA521[c] & 2)) {
+            if (!(gCharClasses[c] & 2)) {
                 upper = c;
             }
             *to = upper;
@@ -562,8 +562,7 @@ char* CDVD_findentry(const char* name)
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 tCdState gDiscState = { 0 };
 int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
 char cdsectorbuffer[CDSECTORSIZE] = { 0 };

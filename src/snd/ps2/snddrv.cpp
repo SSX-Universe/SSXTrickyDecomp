@@ -473,9 +473,8 @@ void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
 // Descriptive name: takes the next bytes of the packet buffer and returns where they start. The PCM block's header is
-// taken with it and filled in; the effect and DTS blocks have one of the same size that stays empty. With their size
-// added in place, retail's cut of packetbufused to 16 bits before it is missing (98.3%). Four other blocks are written
-// out, because the match is lost with the call there.
+// taken with it and filled in; the effect and DTS blocks have one of the same size that stays empty. The match needs four
+// other blocks written out.
 static inline char* packetalloc(int size)
 {
     char* block = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;
@@ -912,7 +911,8 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setvol__Fi);
 #ifdef SKIP_ASM
-// Applies a channel's volume and speaker gains to each of its voices.
+// Applies a channel's volume and speaker gains to each of its voices. The gains go round clockwise from the front: the centre
+// (only with five speakers), right, rear right, rear left, left. For DTS the second core plays the rear ones.
 void SNDPLATFORM_setvol(int key)
 {
     CHANPUB* chan = &sndgs.chan[key];
@@ -922,7 +922,7 @@ void SNDPLATFORM_setvol(int key)
 
     if (chan->rendermode & RENDERMODE_SPU) {
         for (i = 0; i < chan->numchan; i++) {
-            if (sndgs.sso.set.outputspdifmode != 2) {
+            if (sndgs.sso.set.outputspdifmode != SPDIF_DTS) {
                 SndDrvPs2.pvoicetable->spuvoice[chan->voices[i]].volleft =
                     SndDrvPs2.voice[chan->voices[i]].balances[1] * chan->finalvol >> 15;
                 SndDrvPs2.pvoicetable->spuvoice[chan->voices[i]].volright =
@@ -1129,26 +1129,26 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_reverbmode);
 // in the reverb settings.
 void SNDDRV_reverbmode(unsigned int setting, int delay, int feedback)
 {
-    if (setting < 2) {
+    if (setting <= FXTYPE_CUSTOM) {
         setting = 0;
-    } else if (setting == 5) {
-        setting = 1; // room
-    } else if (setting == 10) {
-        setting = 2; // studio A
-    } else if (setting == 20) {
-        setting = 3; // studio B
-    } else if (setting == 30) {
-        setting = 4; // studio C
-    } else if (setting == 40) {
-        setting = 5; // hall
-    } else if (setting == 50) {
-        setting = 6; // space
-    } else if (setting == 100) {
-        setting = 9; // pipe
-    } else if (setting == 110) {
-        setting = 8; // delay
-    } else if (setting == 120) {
-        setting = 7; // echo
+    } else if (setting == FXTYPE_ROOM) {
+        setting = 1;
+    } else if (setting == FXTYPE_STUDIOA) {
+        setting = 2;
+    } else if (setting == FXTYPE_STUDIOB) {
+        setting = 3;
+    } else if (setting == FXTYPE_STUDIOC) {
+        setting = 4;
+    } else if (setting == FXTYPE_HALL) {
+        setting = 5;
+    } else if (setting == FXTYPE_SPACE) {
+        setting = 6;
+    } else if (setting == FXTYPE_PIPE) {
+        setting = 9;
+    } else if (setting == FXTYPE_DELAY) {
+        setting = 8;
+    } else if (setting == FXTYPE_ECHO) {
+        setting = 7;
     }
     SndDrvPs2.memlimitreverb = (SPU_MEMSIZE - sndreverbmemsize[setting]) >> 6;
     SndDrvPs2.pvoicetable->reverbmode = setting;
@@ -1466,8 +1466,7 @@ int SNDPLATFORM_getcurframe(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_startnexttransfer);
 #ifdef SKIP_ASM
-// Descriptive name: sends a block to the IOP once the last transfer is done. SSX 3 calls SNDDRV_sendblock in both
-// functions that use this; here retail has it inlined.
+// Descriptive name: sends a block to the IOP once the last transfer is done (SSX 3's SNDDRV_sendblock).
 static inline void sendBlockToIop(unsigned int data, unsigned int addr, int size, int inInterrupt)
 {
     sceSifDmaData transfer;
@@ -1570,7 +1569,7 @@ int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
 
     if (size & 63) {
         size += 64;
-        size &= 0xFFFFFFC0; // unsigned, as in retail
+        size &= ~63;
     }
     do {
         EE_DI();

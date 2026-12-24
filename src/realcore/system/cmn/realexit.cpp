@@ -71,6 +71,5 @@ void REAL_removeexit(void (*func)(void))
 }
 #endif
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
 void (*exitfunctions[64])(void) = { 0 };
