@@ -30,8 +30,6 @@ extern tFE3DStateOptionsLayout kControllerLabels2[];
 extern tFE3DStateOptionsLayout kControllerPagePictures[]; // the three pictures of the controller page
 
 // Where the controller page's picture stands: x is worked out once from the picture's width (gControllerPagePlaced is set then).
-// Descriptive name: The x of the controller page's picture.
-extern float gControllerPageLeft;
 // Descriptive name: The y of the controller page's picture.
 extern float kControllerPageTop;
 // Descriptive name: Set once the controller page's x is worked out.

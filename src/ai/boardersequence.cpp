@@ -17,9 +17,9 @@
 
 extern tAnimKey kAnimIDInvalid;
 // Descriptive name: The bank and number of each animation.
-extern tAnimKey gAnimationKeys[0x584];
+static tAnimKey gAnimationKeys[0x584];
 // Descriptive name: The hashes of the animations' names.
-extern int gAnimationNameHashes[0x584];
+static int gAnimationNameHashes[0x584];
 
 int bxStringHash(char* name);
 

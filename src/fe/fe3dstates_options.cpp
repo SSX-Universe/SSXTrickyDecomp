@@ -618,6 +618,9 @@ INCLUDE_ASM("fe/fe3dstates_options", createControllerPage__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::createControllerPage()
 {
+    // Worked out once from the picture's width (gControllerPagePlaced is set then).
+    // Descriptive name: The x of the controller page's picture.
+    static float gControllerPageLeft;
     cFE3DWGroup* page = Pages[1].Group;
     cFE3DMenu* menu = Pages[1].Menu;
     if (!gControllerPagePlaced) {
