@@ -8,8 +8,6 @@
 
 float fSin(float angle); // the sine
 void fSinCos(float angle, float* sine, float* cosine);
-// Descriptive name: a vector times a number.
-t3Vector scaled(const t3Vector& v, float scale);
 
 // tquat itself is in math/vector.h, before the empty constructors; see there.
 
@@ -168,7 +166,7 @@ inline t3Vector tquat::xform(const t3Vector& v) const
     const t3Vector& axis = imaginary();
     t3Vector cross = axis % v;
     t3Vector cross2 = axis % cross;
-    return v + scaled(cross, W + W) + scaled(cross2, 2.0f);
+    return v + (W + W) * cross + 2.0f * cross2;
 }
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
@@ -176,7 +174,7 @@ inline t4Vector tquat::xform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p + scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
+    return t4Vector(p + (W + W) * cross + 2.0f * cross2, 0.0f);
 }
 inline t4Vector tquat::invxform(const t4Vector& v) const
 {
@@ -184,7 +182,7 @@ inline t4Vector tquat::invxform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p - scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
+    return t4Vector(p - (W + W) * cross + 2.0f * cross2, 0.0f);
 }
 inline tquat tquat::invert() const
 {
@@ -203,6 +201,16 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
         angle = 2.0f * EA::Math::fACos(-(W < -1.0f ? -1.0f : W));
         axis = t4Vector(X, Y, Z, 0.0f) / fSin(angle * -0.5f);
     }
+}
+
+// Retail has a copy of it in several units, and calls it from the members above: it was inline, defined after them.
+inline tquat multiplyQuats(const tquat& a, const tquat& b)
+{
+    tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,
+                 a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+                 a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z,
+                 a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    return result;
 }
 
 #endif /* MATH_QUAT_H */
