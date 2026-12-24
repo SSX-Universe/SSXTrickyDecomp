@@ -515,7 +515,6 @@ int PATHI_queuenode(PATHTRACK* track, signed char purge)
 
 INCLUDE_ASM("lib/path/pathfinder", PATHI_calcwaitbeat);
 #ifdef SKIP_ASM
-// Partial (98.4%, SN compiler): retail also divides position by beat before adding the latency and drops the result.
 // Works out how long the target node has to wait to start on a beat of the master track, by the sync mode of node.
 // Returns the part of the target to start with.
 int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
@@ -532,6 +531,7 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     int targetBeat;
     PATHTRACK* targetTrack;
     signed char sync;
+    int beats;
 
     *wait = 0;
     if (pfstate->MasterTrack < 0) {
@@ -566,6 +566,8 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
         }
         position = record.Duration - left;
     }
+    // Nothing reads it: of retail's division only the check for 0 is left.
+    beats = position / beat;
     targetTrack = pfstate->Tracks[target->Track];
     sync = node->Sync;
     position += targetTrack->Latency;
