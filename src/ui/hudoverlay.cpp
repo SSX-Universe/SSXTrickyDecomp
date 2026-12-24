@@ -1907,4 +1907,45 @@ INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tHUDTable gHUDLayouts[3] = { { { { 0 } } } }; // the layouts of the HUD's parts
+
+// Descriptive name: How each of the HUD's 14 numbers is drawn. The constructor works out the picture and the angle again.
+tHUDScale gHUDNumberScales[14] = {
+    { 0.2f, 1.0f, 0x14, 0.0f, 288.0f },
+    { 0.2f, 1.0f, 0x14, 0.0f, 270.0f },
+    { 0.2f, 1.0f, 0x14, 0.0f, 252.0f },
+    { 0.2f, 1.0f, 0x14, 0.0f, 234.0f },
+    { 0.2f, 1.0f, 0x14, 0.0f, 216.0f },
+    { 0.2f, 1.0f, 0x13, 0.0f, 188.0f },
+    { 0.2f, 1.0f, 0x13, 0.0f, 170.0f },
+    { 0.2f, 1.0f, 0x13, 0.0f, 152.0f },
+    { 0.2f, 1.0f, 0x13, 0.0f, 134.0f },
+    { 0.2f, 1.0f, 0x12, 0.0f, 106.0f },
+    { 0.2f, 1.0f, 0x12, 0.0f, 88.0f },
+    { 0.2f, 1.0f, 0x12, 0.0f, 70.0f },
+    { 0.2f, 1.0f, 0x12, 0.0f, 52.0f },
+    { 0.2f, 1.0f, 0x12, 0.0f, 34.0f },
+};
+
+// Descriptive name: The colours of the scores, and the points each starts at. Alpha first.
+tScoreColour kScoreColours[6] = {
+    { 0.0f, 0.85f, 120.0f / 255.0f, 220.0f / 255.0f, 0.0f },
+    { 1001.0f, 0.7f, 45.0f / 255.0f, 196.0f / 255.0f, 1.0f },
+    { 2501.0f, 0.85f, 254.0f / 255.0f, 220.0f / 255.0f, 30.0f / 255.0f },
+    { 4001.0f, 0.85f, 253.0f / 255.0f, 150.0f / 255.0f, 37.0f / 255.0f },
+    { 7501.0f, 0.85f, 189.0f / 255.0f, 60.0f / 255.0f, 60.0f / 255.0f },
+    { 11501.0f, 0.7f, 27.0f / 255.0f, 32.0f / 255.0f, 57.0f / 255.0f },
+};
+
+// The letters: the part of the layout, and the pictures of the letter that is off and on.
+tHUDLetter D_00338198[6] = {
+    { 24, 0x19, 0x1F },
+    { 25, 0x1A, 0x20 },
+    { 26, 0x1B, 0x21 },
+    { 27, 0x1C, 0x22 },
+    { 28, 0x1D, 0x23 },
+    { 29, 0x1E, 0x24 },
+};
+
+// Without values, so that GCC writes them last. gHUDLayouts is in ui/overlayman.cpp.
+cPadDevice* gOverlayInputPad;
+int D_003381E4;
