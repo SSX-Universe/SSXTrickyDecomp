@@ -338,7 +338,6 @@ segments:
       - [0x16e3b8, cpp, fe/fe3dmenu]  # descriptive
       - [0x170e50, cpp, _Unknown/tu_0026FE50]
       - [0x1712e0, cpp, _Unknown/tu_00270328]
-      - [0x172238, cpp, _Unknown/tu_00271238]
       - [0x1724c0, cpp, _Unknown/tu_002714C0]
       - [0x1725c8, cpp, fe/fe3dstate]  # descriptive
       - [0x177be8, cpp, fe/fe3dstates_character]  # descriptive
@@ -860,7 +859,6 @@ segments:
       - [0x2add18, .rodata, fe/fe3dmenu]
       - [0x2ae778, .rodata, _Unknown/tu_0026FE50]
       - [0x2ae910, .rodata, _Unknown/tu_00270328]
-      - [0x2aed40, .rodata, _Unknown/tu_00271238]
       - [0x2af4e0, .rodata, fe/fe3dstate]
       - [0x2b04b0, .rodata, fe/fe3dstates_character]
       - [0x2b20c0, .rodata, fe/fe3dstatemcoverlay]

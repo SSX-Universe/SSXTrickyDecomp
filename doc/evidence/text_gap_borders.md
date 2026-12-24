@@ -127,7 +127,7 @@ from splat's empty functions and are no evidence of a file.
 | 26CDC8-26CF60 | `_Unknown/tu_0026CDC8` | type info 0x26CD48; per-file inline copy 0x26CD98 end the file before it | `_Unknown/tu_0026CF60` |
 | 26D1C0-26D3B8 | `_Unknown/tu_0026D1C0` | none: it starts where the unit before ends | `_Unknown/tu_0026CF60` |
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
-| 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
+| 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00270328`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
 | 2B79F8-2B7EF0 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (which starts at 0x2B7EF0, class CString, since split pass 9) |
 
@@ -275,7 +275,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 26FA20-26FAA0 | `fe/fe3dmenu` (end) | class or vtable | `cFE3DMenu`'s functions (0x26FA20 here) lie on both sides and nowhere else | - |
 | 2702A0-2702E0 | `_Unknown/tu_0026FE50` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 2702E0-270328 | `_Unknown/tu_00270328` (start) | class or vtable | rodata chunk 722 at 0x2702E0 | static initialiser 0x26FFD0; type info 0x270260 (5); per-file copy of __builtin_delete 0x2702A0 end the file before it |
-| 271140-271238 | `_Unknown/tu_00270328` (end) | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
+| 271140-271238 | `_Unknown/tu_00270328` | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
 | 2764B8-2766B8 | `fe/fe3dstate` (end) | class or vtable | `cFE3DState`'s functions (0x2764E0 here) lie on both sides and nowhere else | - |
 | 276BE8-276C70 | `fe/fe3dstates_character` (start) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x276BE8 here) lie on both sides and nowhere else | type info 0x276BA8 (12); per-file copy of __builtin_delete 0x276590 end the file before it |
 | 28E5E8-28EB40 | `fe/fe3dstates_character` (end) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x28E5E8 here) lie on both sides and nowhere else | - |
