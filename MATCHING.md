@@ -416,16 +416,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `global constructors keyed to cAggressionManager::initRelations(void)` | Matching | 100.00% | 128 |
+| `cAggressionManager::coolRosterFirstRace(int, tRosterEntry *)` | Matching | 100.00% | 344 |
+| `cAggressionManager::coolRoster(int, tRosterEntry *)` | Matching | 100.00% | 344 |
 | `func_00167D98()` | Matching | 100.00% | 8 |
-| `cAggressionManager::func_00167DC0(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::func_00167DE0(int, int)` | Matching | 100.00% | 32 |
-| `cAggressionManager::func_00167E20(int)` | Matching | 100.00% | 64 |
-| `cAggressionManager::func_00167E60(int)` | Matching | 100.00% | 64 |
-| `cAggressionManager::func_00168028(int, tRosterEntry *)` | Matching | 100.00% | 344 |
-| `cAggressionManager::func_00168180(int, tRosterEntry *)` | Matching | 100.00% | 344 |
 | `func_001682D8()` | Matching | 100.00% | 8 |
-| `cAggressionManager::getBaseOpinion(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::getAngerLimit(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::getFriend(int)` | Matching | 100.00% | 64 |
+| `cAggressionManager::getMaxAnger(int, int)` | Matching | 100.00% | 32 |
 | `cAggressionManager::getRelation(int, int)` | Matching | 100.00% | 32 |
+| `cAggressionManager::getRival(int)` | Matching | 100.00% | 64 |
+| `cAggressionManager::getStartAnger(int, int)` | Matching | 100.00% | 32 |
 | `cAggressionManager::initRelations` | Matching | 100.00% | 2960 |
 | `cAggressionManager::setupRoster(int, tRosterEntry *, tPlayerSlot *)` | Matching | 100.00% | 392 |
 
