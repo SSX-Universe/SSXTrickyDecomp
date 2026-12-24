@@ -145,6 +145,8 @@ def main():
         before = text
         for pat, stem, new in patterns:
             if stem in text:
+                # GCC compares the bare file name in this line: with a folder the class's copies vanish from the object.
+                text = re.sub(rf'^(#pragma (?:implementation|interface) "){re.escape(stem)}(?=\.h")', rf"\g<1>{new.rsplit('/', 1)[1]}", text, flags=re.M)
                 text = pat.sub(lambda m: ("src/" if m.group(0).startswith("src/") else "") + new, text)
         for old, new, _, _ in rows:
             if f == f"src/{new}.h":
