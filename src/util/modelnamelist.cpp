@@ -32,9 +32,9 @@ int cModelNameList::fill()
     NumEntries = 0;
     for (int i = 0; i <= kVenueFe; i++) {
         if (i != kVenueFe) { // the menus have no course
-            libc__strcpy_newlib_(Entries[NumEntries].Name, gVenueRecords[i].Unknown10);
-            sprintf(Entries[NumEntries].Path, "data/models/%s.big", gVenueRecords[i].Unknown14);
-            Entries[NumEntries].Venue = gVenueRecords[i].Unknown00;
+            libc__strcpy_newlib_(Entries[NumEntries].Name, gVenueRecords[i].ShortName);
+            sprintf(Entries[NumEntries].Path, "data/models/%s.big", gVenueRecords[i].ModelFile);
+            Entries[NumEntries].Venue = gVenueRecords[i].Venue;
             NumEntries++;
         }
     }

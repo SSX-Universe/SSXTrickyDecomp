@@ -271,7 +271,7 @@ void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSl
             if (entries[j].SlotId >= 0) {
                 // The other one is a player, whose saved progress has the rider's anger.
                 tPlayerSlot* slot = &slots[gGameData.findSlot(entries[j].SlotId)];
-                entries[i].Opinions[j].Anger = slot->Progress->Values[rider].Anger;
+                entries[i].Opinions[j].Anger = slot->Progress->Rivals[rider].Anger;
             } else {
                 entries[i].Opinions[j].Anger = getStartAnger(rider, other);
             }

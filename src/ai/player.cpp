@@ -565,7 +565,7 @@ void cPlayer::setInput(cInput* input)
         setMappedAxis(Input, parser, kISAxis_PrewindSpin);
         setMappedAxis(Input, parser, kISAxis_PrewindFlip);
         setMappedAxis(Input, parser, kISAxis_GateRock);
-        row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Unknown08];
+        row = kTrickInputs[Entry->TrickSet][riderBoard(Entry->Rider, 0).Kind];
         for (int j = 0; buttons[j] != 0; j++) {
             Input->setShownButtons(row[j][0], parser.getBoolGrabButtons(j));
         }

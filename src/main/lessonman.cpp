@@ -585,10 +585,10 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short title[0x38];
     formatText(title,
         appText(kTT_screentitle),
-        riderRecord(man->Rider).Unknown04);
+        riderRecord(man->Rider).Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     overlay->TitleFont->textCentred(1.04f, 320.0f, 65.0f, title);
-    tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(data.func_00163F18(data.getSlotId(0)));
+    tTrickBook* slot = reinterpret_cast<tTrickBook*>(data.getTrickBook(data.getSlotId(0)));
     if (slot->countCompletePages() >= man->Page) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     } else {

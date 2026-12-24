@@ -368,7 +368,7 @@ void cFEStateMCOverlay::callbackReadStart()
         readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
         break;
     case kMCFileType_Replay: {
-        void* block = gGameData.Unknown36FC;
+        void* block = gGameData.ReplayFile;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
         readFile(mFileCursor, static_cast<char*>(block), sizeof(tRaceRoster));
@@ -427,7 +427,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         break;
     }
     case kMCFileType_Replay: {
-        char* data = static_cast<char*>(gGameData.Unknown36FC);
+        char* data = static_cast<char*>(gGameData.ReplayFile);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
         data += sizeof(tRaceRoster);
         int size = checkSum->Size;
