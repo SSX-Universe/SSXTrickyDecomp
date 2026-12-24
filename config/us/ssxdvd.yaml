@@ -695,7 +695,7 @@ segments:
       - [0x262350, .rodata, _Unknown/tu_00106668]
       - [0x262a10, .rodata, _Unknown/tu_00107628]
       - [0x2635b8, .rodata, _Unknown/tu_00108378]
-      - [0x265488, .rodata, ai/ai]
+      - [0x265440, .rodata, ai/ai]
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]

@@ -1,8 +1,22 @@
 #ifdef SKIP_ASM
 #include "gamedelete.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "ui/resultsoverlay.h"
+#include "_Unknown/tu_00201B50.h"
+#include "ai/aistatehandler.h"
+#include "ai/aimanager.h"
+#include "object/scriptnode.h"
+#include "object/railmannode.h"
+#include "sound/bankmanager.h"
+#include "camera/camera.h"
+#include "main/lessonman.h"
+#include "main/game.h"
+#include "ai/ai.h"
 #endif
 #include "common.h"
-#include "ai/ai.h"
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
 #include "sound/bxaudio.h"
@@ -11,16 +25,13 @@
 #include "ai/computer.h"
 #include "ai/player.h"
 #ifdef SKIP_ASM
-#include "ai/boarder.h"
 #include "main/gamedata.h"
 #include "ssort.h"
 #endif
 #include "realmem.h"
 #include "ai/animbank.h"
 #include "ui/overlayman.h"
-#include "bx/appman.h"
 #include "math/eamath.h"
-#include "object/scriptnode.h"
 #include "sound/icepick/worldtriggermanager.h"
 
 INCLUDE_ASM("ai/ai", init__3cAI);
@@ -115,6 +126,8 @@ int cAI::checkSkip()
     return pressed;
 }
 #endif
+
+INCLUDE_RODATA("ai/ai", D_00364440);
 
 INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 #ifdef SKIP_ASM
@@ -1292,8 +1305,6 @@ void cEndRaceHandler::goOn(cAI& ai)
 #include "ui/replayoverlay.h"
 #include "_Unknown/tu_0016B9A0.h"
 
-extern int gBeatenRecords;
-
 INCLUDE_ASM("ai/ai", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::OnGainState(cAI& ai)
@@ -1464,7 +1475,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         if (!overlay->cBackdropOverlay::Unknown18) {
             cAppMan::TheAppMan->Unknown72C->startRestore(1.0f);
             ai.stopScriptSpeech();
-            if (gBeatenRecords >= 0) {
+            if (gBeatenRecords[0].Unknown00 >= 0) {
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(2, -1);
             } else {
                 int count = 0;
