@@ -750,7 +750,7 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     cTextBlock text;
     text.setFont(overlay->MenuFont);
     text.init();
-    text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    text.TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     text.setScale(0.82f, 0.82f);
     text.Centred = 1;
     text.RightAligned = 0;

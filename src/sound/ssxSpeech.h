@@ -14,8 +14,8 @@
 // by a zero. Size 0x7C.
 // Descriptive name: A line that is spoken as several sentences.
 struct tSpokenSequence {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04[30];
+    /* 0x00 */ int Id;
+    /* 0x04 */ int Sentences[30];
 };
 
 // SSX 3's inlines of cCircBuffer (src/sound/asyncsys.h there; PSP names).
@@ -85,16 +85,19 @@ extern const char* kpNarratorScriptFilename; // the narrator's script file
 int ShouldSay(cBXAudio* audio, int kind);
 
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
-void func_002340B8(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: the sound and the line for a speed boost..
+void PlaySpeedBoost(cBXAudio* audio, cBoarder* rider);
 void func_00234308(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Adds the sample handle of a character script's speech to its queue.
 void StoreScriptHandle(int handle); // called when a line ends
 // Descriptive name: Requests a character script's speech line, at the rider if there is one.
 void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue);
 
-void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
+// Descriptive name: the announcer's line for a multiplier, a time or other points..
+void SayScoreEvent(cBXAudio* audio, cBoarder* rider, int type, int value);
 
-void func_002333E0(cBXAudio* audio, cBoarder* rider);
+// Descriptive name: the announcer's line for a trick done before..
+void SayRepeatedTrick(cBXAudio* audio, cBoarder* rider);
 
 // Descriptive name: says the line for an uber trick that is landed.
 void SayUberTrick(cBXAudio* audio, cBoarder* rider);
@@ -122,6 +125,7 @@ void SayPunch(cBXAudio* audio, cBoarder* rider);
 // Descriptive name: Lets one of two riders speak after one hits the other.
 void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int hard, int quiet);
 
-void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
+// Descriptive name: a rider's words when bumped..
+void SayBumped(cBXAudio* audio, cBoarder* rider, int which);
 
 #endif /* SOUND_SSXSPEECH_H */

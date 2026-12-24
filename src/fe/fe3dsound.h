@@ -28,11 +28,15 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech() {} // slot 11
     virtual void func_00271460(int value) {} // slot 12
-    virtual void func_00271458(int value) {} // slot 13
-    virtual void func_00271450(int value) {} // slot 14
+    // Descriptive name: the sound of leaving the title screen..
+    virtual void playTitleTransition(int value) {} // slot 13
+    // Descriptive name: the sound of moving to the character screens..
+    virtual void playCharacterTransition(int value) {} // slot 14
     virtual void func_00271448(int value) {} // slot 15
-    virtual void func_00271440() {} // slot 16
-    virtual void func_00271438() {} // slot 17
+    // Descriptive name: the sound of moving to the DVD content..
+    virtual void playDVDContentTransition() {} // slot 16
+    // Descriptive name: fades out the sound of a move through the front end..
+    virtual void stopTransitionSound() {} // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic() {} // slot 18
     // Descriptive name: goes to the part of the music for the choice of the mode.
@@ -68,8 +72,8 @@ public:
     virtual void startMenuMusic() {} // slot 34
     // Descriptive name: stops the music and the speech.
     virtual void stopMusicAndSpeech() {} // slot 35
-    // Descriptive name: whether the music stream has no more requests.
-    virtual int isMusicDone() { return 1; } // slot 36
+    // Descriptive name: whether the narrator has nothing left to say.
+    virtual int isNarratorDone() { return 1; } // slot 36
     // Descriptive name: returns the audio mode, as GetAudioMode does.
     virtual int getAudioMode() { return 0; } // slot 37
     // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.
@@ -102,8 +106,10 @@ public:
     virtual float getSFXVolume() { return 0.0f; } // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value) {} // slot 52
-    virtual int func_002712E8() { return 0; } // slot 53
-    virtual void func_002712E0(int value) {} // slot 54
+    // Descriptive name: whether the arcade sounds are on..
+    virtual int getArcadeSFX() { return 0; } // slot 53
+    // Descriptive name: turns the arcade sounds on or off..
+    virtual void setArcadeSFX(int value) {} // slot 54
 };
 
 class cFE3DSound : public cFE3DSoundBase {
@@ -131,11 +137,15 @@ public:
     // Descriptive name: stops the characters' speech.
     virtual void stopSpeech(); // slot 11
     virtual void func_00271460(int value); // slot 12
-    virtual void func_00271458(int value); // slot 13
-    virtual void func_00271450(int value); // slot 14
+    // Descriptive name: the sound of leaving the title screen..
+    virtual void playTitleTransition(int value); // slot 13
+    // Descriptive name: the sound of moving to the character screens..
+    virtual void playCharacterTransition(int value); // slot 14
     virtual void func_00271448(int value); // slot 15
-    virtual void func_00271440(); // slot 16
-    virtual void func_00271438(); // slot 17
+    // Descriptive name: the sound of moving to the DVD content..
+    virtual void playDVDContentTransition(); // slot 16
+    // Descriptive name: fades out the sound of a move through the front end..
+    virtual void stopTransitionSound(); // slot 17
     // Descriptive name: resumes the music with the title screen's part.
     virtual void playTitleMusic(); // slot 18
     // Descriptive name: goes to the part of the music for the choice of the mode.
@@ -171,8 +181,8 @@ public:
     virtual void startMenuMusic(); // slot 34
     // Descriptive name: stops the music and the speech.
     virtual void stopMusicAndSpeech(); // slot 35
-    // Descriptive name: whether the music stream has no more requests.
-    virtual int isMusicDone(); // slot 36
+    // Descriptive name: whether the narrator has nothing left to say.
+    virtual int isNarratorDone(); // slot 36
     // Descriptive name: returns the audio mode, as GetAudioMode does.
     virtual int getAudioMode(); // slot 37
     // Descriptive name: sets the audio mode, and restarts the sound system if the mode needs it.
@@ -205,8 +215,10 @@ public:
     virtual float getSFXVolume(); // slot 51
     // Descriptive name: sets the volume of the sound effects (volume 4, scaled by gSFXScaling).
     virtual void setSFXVolume(float value); // slot 52
-    virtual int func_002712E8(); // slot 53
-    virtual void func_002712E0(int value); // slot 54
+    // Descriptive name: whether the arcade sounds are on..
+    virtual int getArcadeSFX(); // slot 53
+    // Descriptive name: turns the arcade sounds on or off..
+    virtual void setArcadeSFX(int value); // slot 54
 
     /* 0x04 */ int Unknown04;
 };

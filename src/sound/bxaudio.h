@@ -15,6 +15,54 @@ struct tSpokenSequence;
 struct tInstanceRecord;
 class cWipeOutMotion; // the rider's wipeout motion (RTTI name, ai/boarderhandler.h)
 
+// SSX 3's enum with Tricky's controls; Jukebox and Uber are named after data/config/audio.inf.
+enum eVolumeControl {
+    keVolumeControl_Master = 0,
+    keVolumeControl_Music = 1,
+    keVolumeControl_PA = 2,
+    keVolumeControl_Character = 3,
+    keVolumeControl_SFX = 4,
+    keVolumeControl_Jukebox = 5,
+    keVolumeControl_Uber = 6,
+    keVolumeControl_Num = 7
+};
+
+// Descriptive name: the sound banks. Up to TRICKY they have the words of data/config/banks.inf (TRACK is its "BANK").
+enum tSoundBank {
+    SOUND_BANK_MAIN = 0,
+    SOUND_BANK_BOARD = 1,
+    SOUND_BANK_TRACK = 2,
+    SOUND_BANK_CROWD = 3,
+    SOUND_BANK_AUX = 4,
+    SOUND_BANK_TRICKY = 5,
+    SOUND_BANK_SWAP = 6,
+    SOUND_BANK_CHARACTER = 7,
+    SOUND_BANK_MUSIC = 8,       // the beats of the event's first song; 9 to 11, the other songs', share its memory
+    SOUND_BANK_MENU_MUSIC = 12,
+    SOUND_BANK_LOADING = 13
+};
+
+// Descriptive name: the streams, and the two speech channels that play on them.
+enum tSoundStream {
+    SOUND_STREAM_NARRATOR = 0,
+    SOUND_STREAM_AMBIENCE = 2, // the jukebox's as well
+    SOUND_STREAM_CHARACTER = 3,
+    SOUND_STREAM_NONE = 4
+};
+enum tSpeechChannel {
+    SPEECH_NARRATOR = 0,
+    SPEECH_CHARACTER = 1
+};
+
+// Descriptive name: the bits of cBXAudio::LinesSaid.
+enum tLineSaid {
+    LINE_SAID_RESULT = 0x1,
+    LINE_SAID_LESSON_0 = 0x2,
+    LINE_SAID_LESSON_1 = 0x4,
+    LINE_SAID_LESSON_2 = 0x8,
+    LINE_SAID_RESULTS_SCREEN = 0x10
+};
+
 // One volume control's levels. Tricky's layout, not SSX 3's (tSoundVolume has no ducked level here). Size 0xC.
 struct tSoundVolume {
     /* 0x0 */ float setVolume;
@@ -22,30 +70,41 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
-// The setting at 0x3844 of cBXAudio, 0 or 1. An enum, not an int: retail's constructor reads mPlayHistory's size before
-// it stores this. It isn't a bool, as func_00212278 stores its int unchanged. The names are descriptive.
-enum eAudioUnknown3844 {
-    AUDIO_UNKNOWN3844_0,
-    AUDIO_UNKNOWN3844_1
+// Descriptive name: the option for arcade sounds. An enum, as retail's constructor reads mPlayHistory's size before it
+// stores this, which it wouldn't for an int.
+enum tArcadeSFX {
+    kArcadeSFXOff,
+    kArcadeSFXOn
 };
 
-// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes): read by RunBoardProgram, which sets
-// a rider's sound volume and pitch from it.
+// SSX 3's enum: what cBXAudio::Update has to do.
+enum eUpdateState {
+    DEFAULT_UPDATE = 0,
+    FE_UPDATE = 1,
+    MUSIC_UPDATE = 2,
+    PREGAME_UPDATE = 3,
+    PRERACE_UPDATE = 4,
+    PRECOUNT_UPDATE = 5,
+    INGAME_UPDATE = 6
+};
+
+// Descriptive name: a compiled program of the board sound's language (data/config/snow.inf), which gives the volume and
+// the bend of a board's sound. "BoardProg" is the allocation's tag.
 struct tBoardProg {
     tBoardProg() : Code(0), CodePos(0), StackDepth(0) {}
     ~tBoardProg() { delete Code; }
     void Free() { delete Code; Code = 0; }
 
     // Descriptive name: The bytes of the compiled program.
-    /* 0x00 */ unsigned char* Code; // the program's bytes ("BoardProg" is the allocation tag)
+    /* 0x00 */ unsigned char* Code;
     // Descriptive name: The stack of the program while it runs.
-    /* 0x04 */ int Stack[16]; // the stack of RunBoardProgram, which runs it
+    /* 0x04 */ int Stack[16];
     // Descriptive name: The place in the program, its length once it is compiled.
-    /* 0x44 */ int CodePos; // the place in the program: its length once compiled
+    /* 0x44 */ int CodePos;
     // Descriptive name: The number of values on the stack.
-    /* 0x48 */ int StackDepth; // the stack's depth
+    /* 0x48 */ int StackDepth;
     // Descriptive name: The value being worked on.
-    /* 0x4C */ int Value; // the value being worked on
+    /* 0x4C */ int Value;
 };
 
 // The surface of the rail a rider is on: a raw surface code (descriptive name). That the member is an enum is inferred from
@@ -61,7 +120,7 @@ public:
     cBXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode); // 0x0020DB18, not decompiled yet
     ~cBXAudio();
     // Descriptive name: sets the flag without which PlayScriptEvent does nothing.
-    void EnableScriptEvents(int value) { Unknown7DD0 = value; }
+    void EnableScriptEvents(int value) { ScriptEventsOn = value; }
     // Slot 1 of cSoundSys, kept in the primary vtable: sets the mode, remembers it when it was applied.
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual unsigned int SndRand() { return BXrand(); }
@@ -117,7 +176,8 @@ public:
     void RiderMusicEvent(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     // Descriptive name: has MusicEventCallback handle a music event after a second.
     void DelayMusicEvent(int* event); // starts MusicEventCallback after a second for the event whose number event holds
-    void func_0021E528(cBoarder* rider);
+    // Descriptive name: has the crowd cheer the rider who finishes..
+    void CheerFinish(cBoarder* rider);
     void DuckToStream(int mode, float value);
     // Descriptive name: plays the sound for a trick multiplier, higher for 3 and for 5.
     void PlayMultiplierSound(float value);
@@ -156,7 +216,8 @@ public:
     void PlayUberLanded();
     void MaxPowerEvent(cBoarder* rider);
     void InGameDeInit();
-    void func_0020EE58(int a, float b); // unnamed
+    // Descriptive name: the audio system's update for a frame..
+    void UpdateAudio(int inGame, float seconds);
     // Descriptive name: Loads the song names of the jukebox.
     void LoadJukeboxNames(const char* path);
     // Descriptive name: reads the names of the banks that LoadAmbienceBank loads.
@@ -164,7 +225,8 @@ public:
     // Descriptive name: Plays a song in the jukebox.
     void PlayJukeboxSong(int index);
     void func_00218E20(cBoarder* rider);
-    void func_00218E28(cBoarder* rider);
+    // Descriptive name: fades out the sound kept for the rider..
+    void FadeRiderSound(cBoarder* rider);
     // Descriptive name: Writes the names of the sound banks.
     void FillBankNames(char* names);
     // Descriptive name: Returns the sound bank with this name.
@@ -174,7 +236,8 @@ public:
     int LoadAmbienceBank(int index);
     // Descriptive name: Starts the jukebox.
     void StartJukebox();
-    void func_0021C9A8();
+    // Descriptive name: fades out the sound of a move through the front end..
+    void StopTransitionSound();
     // Descriptive name: drops the music stream's requests and pauses the sound.
     void PauseMusicAndSounds();
     void InGamePurge();
@@ -182,7 +245,8 @@ public:
     void StopAmbience();
     // Descriptive name: Stops the tunnel ambience.
     void StopTunnelAmbience();
-    void func_0021C808();
+    // Descriptive name: the sound of leaving the title screen..
+    void PlayTitleTransition();
     // Descriptive name: sets, from 0 to 1, the value that ShouldSay weighs the announcer's lines with.
     void SetSpeechAmount(float value);
     // Descriptive name: raises the amount of announcer speech by an eleventh, as IncCurrVolume does a volume.
@@ -194,31 +258,38 @@ public:
     cBoarder* GetFocusRider(int viewport);
     // Descriptive name: Stops the music and the speech.
     void StopMusicAndSpeech();
-    // Descriptive name: whether the music stream has no more requests.
-    int isMusicDone();
+    // Descriptive name: whether the narrator has nothing left to say.
+    int isNarratorDone();
     int GetPreset() { return mPreset; }
     // Descriptive name: returns the amount of announcer speech.
-    float GetSpeechAmount() { return Unknown383C; }
-    int func_0021E690() { return func_0021E688(); }
-    int func_0021E688() { return Unknown3844; }
-    int GetAudioMode() { return Unknown3838; }
-    int GetAudioUpdateState() { return Unknown6E34; }
-    void SetRailSurface(int value) { Unknown6E40 = static_cast<tRailSurface>(value); }
-    void func_0021E660()
+    float GetSpeechAmount() { return SpeechAmount; }
+    // Descriptive name: whether the arcade sounds are on..
+    int GetArcadeSFX() { return func_0021E688(); }
+    int func_0021E688() { return mArcadeSFX; }
+    int GetAudioMode() { return mAudioMode; }
+    int GetAudioUpdateState() { return mAudioUpdateState; }
+    void SetRailSurface(int value) { RailSurface = static_cast<tRailSurface>(value); }
+    // Descriptive name: lets the next trick's name be said..
+    void allowTrickSpeech()
     {
-        Unknown6E00 = 0;
-        Unknown6E04 = 1;
+        NumTrickNamesSaid = 0;
+        TrickSpeechAccepted = 1;
     }
-    void func_0021E650(int value)
+    // Descriptive name: sets the course's section whose music plays..
+    void setMusicSection(int value)
     {
-        Unknown6E50 = value;
-        Unknown3704 = value;
+        MusicSection = value;
+        PhraseSection = value;
     }
-    void func_0021E648(int value) { Unknown6E54 = value; }
-    int func_0021E640() { return Unknown6E50; }
-    void func_00212270(int value);
+    // Descriptive name: sets the section whose inner part was reached..
+    void setMusicInnerSection(int value) { MusicInnerSection = value; }
+    // Descriptive name: the course's section whose music plays..
+    int getMusicSection() { return MusicSection; }
+    // Descriptive name: turns the arcade sounds on or off (SSX 3's name)..
+    void SetArcadeSFX(int value);
     void func_00212278(int value);
-    void func_00214E00();
+    // Descriptive name: goes on with the track's ambience until the start..
+    void StartPreraceAmbience();
     void SetAudioUpdateState(int value);
     // Descriptive name: Stops the song of the jukebox.
     void StopJukeboxSong();
@@ -230,7 +301,8 @@ public:
     void func_002123C8();
     void func_002123F8();
     void func_00212428();
-    void func_002129F8(int value);
+    // Descriptive name: plays a sound at the volume setting being changed..
+    void PlayVolumeSample(int value);
     // Descriptive name: the sound of a text that is typed out.
     void PlayTextTyping();
     void PlayPauseSound();
@@ -238,9 +310,11 @@ public:
     // Descriptive name: the tick of the points that count up.
     void PlayPointsCount();
     void func_0021C930();
-    void func_0021C868();
+    // Descriptive name: the sound of moving to the character screens..
+    void PlayCharacterTransition();
     void func_0021C8A8();
-    void func_0021C8E8();
+    // Descriptive name: the sound of moving to the DVD content..
+    void PlayDVDContentTransition();
     void func_00212300();
     // Descriptive name: Clears the table of used sound banks.
     void ClearBankUse();
@@ -262,7 +336,8 @@ public:
     void StopLoadingSound(int flag);
     // Descriptive name: Unloads the sound bank of the load screen.
     void UnloadLoadingScreenBank();
-    void func_00214E08();
+    // Descriptive name: ends the track's ambience with its last piece..
+    void EndPreraceAmbience();
     // Descriptive name: Plays the music of the replay.
     void PlayReplayMusic();
     void StartEvent();
@@ -293,7 +368,8 @@ public:
     void RequestTunnelAmbience(int value);
     // Descriptive name: a times c over b.
     int ScaleByRatio(int a, int b, int c);
-    void func_0021C960();
+    // Descriptive name: the sound of moving to the options..
+    void PlayOptionsTransition();
     void func_00212680();
     // Descriptive name: the sound of a panel that closes.
     void PlayPanelClose();
@@ -415,84 +491,88 @@ public:
     // Descriptive name: says the line for a boost that is refused.
     void SayTurboDeny(cBoarder* rider);
 
-    /* 0x3830 */ bool Unknown3830;
+    // The members without a note about SSX 3 have names of our own.
+    /* 0x3830 */ bool mAudioPaused; // SSX 3's name
     /* 0x3834 */ int mPreset; // SSX 3's name
-    /* 0x3838 */ int Unknown3838;
-    /* 0x383C */ float Unknown383C;
+    /* 0x3838 */ int mAudioMode; // SSX 3's name
+    /* 0x383C */ float SpeechAmount; // how much the announcer talks, 0 to 1 (the option "MC verbosity")
     /* 0x3840 */ bool Unknown3840;
-    /* 0x3844 */ eAudioUnknown3844 Unknown3844;
-    /* 0x3848 */ tSoundVolume mSoundVolume[7];
-    /* 0x389C */ float Unknown389C; // the volume control of the music's beats
+    /* 0x3844 */ tArcadeSFX mArcadeSFX; // the option for arcade sounds (SSX 3's name)
+    /* 0x3848 */ tSoundVolume mSoundVolume[keVolumeControl_Num];
+    /* 0x389C */ float BeatVolume; // the volume control of the music's beats
     /* 0x38A0 */ float mWindVolume; // zeroed by EndWind
     /* 0x38A4 */ bool mWindPlaying;
-    /* 0x38A8 */ float mDuckLevel[7];
+    /* 0x38A8 */ float mDuckLevel[keVolumeControl_Num];
     /* 0x38C4 */ bool mDucking; // SSX 3's names
     /* 0x38C8 */ unsigned int mCurDuck;
     /* 0x38CC */ float mDuckStep;
     /* 0x38D0 */ float mDuckFinalValue;
     /* 0x38D4 */ float mDuckCurValue;
     /* 0x38D8 */ void* Unknown38D8; // freed by StopAmbience
-    /* 0x38DC */ int Unknown38DC; // how many names Unknown38E0 holds
-    /* 0x38E0 */ char Unknown38E0[200][0x40];
-    /* 0x6AE0 */ int Unknown6AE0[200];
-    /* 0x6E00 */ int Unknown6E00;
-    /* 0x6E04 */ int Unknown6E04;
-    /* 0x6E08 */ int Unknown6E08; // the handle of the last sound PlayScriptEvent played
-    /* 0x6E0C */ int Unknown6E0C[6]; // a handle per rider (-1 for none)
+    /* 0x38DC */ int NumBankNames;
+    /* 0x38E0 */ char BankNames[200][0x40]; // the ambience banks' files
+    /* 0x6AE0 */ int BankLoaded[200]; // which of BankNames is in bank 6
+    /* 0x6E00 */ int NumTrickNamesSaid; // how many trick names were said since the takeoff
+    /* 0x6E04 */ int TrickSpeechAccepted; // what the speech library made of the last trick name; 1 at a takeoff
+    /* 0x6E08 */ int ScriptSoundHandle; // the last sound PlayScriptEvent played
+    /* 0x6E0C */ int RiderSoundHandles[6]; // a sound per rider, -1 for none
     /* 0x6E24 */ cCircBuffer mPlayHistory; // four ints per sound: instance, handle, time, stop (SSX 3's name)
-    /* 0x6E34 */ int Unknown6E34;
-    /* 0x6E38 */ int Unknown6E38;
-    /* 0x6E3C */ int Unknown6E3C;
-    /* 0x6E40 */ tRailSurface Unknown6E40; // set by SetRailSurface
-    /* 0x6E44 */ int Unknown6E44; // the next piece of the track's stream
-    /* 0x6E48 */ int Unknown6E48;
+    /* 0x6E34 */ int mAudioUpdateState; // an eUpdateState (SSX 3's name)
+    /* 0x6E38 */ int mTurboHandle; // the turbo's sound (SSX 3's name)
+    /* 0x6E3C */ int mTurboRef; // how many local riders have the turbo on (SSX 3's name)
+    /* 0x6E40 */ tRailSurface RailSurface; // what the rail under a rider is made of
+    /* 0x6E44 */ int NextAmbiencePiece; // the next piece of the track's stream
+    /* 0x6E48 */ int MenuSoundHandle;
     /* 0x6E4C */ int Unknown6E4C;
-    /* 0x6E50 */ int Unknown6E50;
-    /* 0x6E54 */ int Unknown6E54;
-    /* 0x6E58 */ cBoarder* Unknown6E58;
-    /* 0x6E5C */ int Unknown6E5C;
-    /* 0x6E60 */ int Unknown6E60;
-    /* 0x6E64 */ int Unknown6E64;
-    /* 0x6E68 */ int Unknown6E68;
-    /* 0x6E6C */ int Unknown6E6C[4]; // a count per rider
-    /* 0x6E7C */ cBoarder* Unknown6E7C;
-    /* 0x6E80 */ cBoarder* Unknown6E80;
-    /* 0x6E84 */ int Unknown6E84;
-    /* 0x6E88 */ int Unknown6E88;
-    /* 0x6E8C */ bool Unknown6E8C;
-    /* 0x6E90 */ int Unknown6E90;
-    /* 0x6E94 */ int Unknown6E94;
-    /* 0x6E98 */ int Unknown6E98; // how many names Unknown6E9C holds
-    /* 0x6E9C */ char Unknown6E9C[22][0x40];
+    /* 0x6E50 */ int MusicSection; // the section (1 to 3) whose music plays, 0 for none
+    /* 0x6E54 */ int MusicInnerSection; // the section whose inner part was reached
+    /* 0x6E58 */ cBoarder* MusicSectionRider;
+    /* 0x6E5C */ int SectionEntered; // the section the rider is in
+    /* 0x6E60 */ int InnerSectionEntered; // the section whose inner part the rider is in
+    /* 0x6E64 */ int ScriptSpeechReady; // set between InitScriptSpeech and PurgeScriptSpeech
+    /* 0x6E68 */ int SpeechAmountLimit; // from the riders' ranks; lines are chosen by the lower of it and SpeechAmount
+    /* 0x6E6C */ int NumCheckpoints[4]; // the checkpoints each view's rider has passed
+    /* 0x6E7C */ cBoarder* UberBeatRider; // the rider the uber beat plays for
+    /* 0x6E80 */ cBoarder* MaxPowerRider; // the rider whose boost bar is full
+    /* 0x6E84 */ int UberBeatVolume;
+    /* 0x6E88 */ int UberExpirePending; // set while the end of the uber time has yet to be heard
+    /* 0x6E8C */ bool UberEndingPending; // set while the warning before the end has yet to be heard
+    /* 0x6E90 */ int UberLandedPending; // set while the first uber trick has yet to be landed
+    /* 0x6E94 */ int NumUberTricks; // MaxPowerRider's uber tricks when last looked at
+    /* 0x6E98 */ int NumJukeboxSongs;
+    /* 0x6E9C */ char JukeboxSongs[22][0x40];
     /* 0x741C */ char Unknown741C[0x4];
-    /* 0x7420 */ int Unknown7420;
-    /* 0x7424 */ int Unknown7424;
-    /* 0x7428 */ int Unknown7428;
-    /* 0x742C */ int Unknown742C; // sound handles
+    /* 0x7420 */ int TunnelSoundRequested;
+    /* 0x7424 */ int TunnelSoundHandle;
+    /* 0x7428 */ int TunnelSoundKind; // 0 a tunnel, 1 a small river, 2 a sound of bank 2
+    /* 0x742C */ int PointsCountHandle;
     /* 0x7430 */ int Unknown7430;
     /* 0x7434 */ int Unknown7434;
-    /* 0x7438 */ int Unknown7438; // a bank handle
+    /* 0x7438 */ int PanelSoundHandle;
     /* 0x743C */ int mDuckStream;
     /* 0x7440 */ float mDuckScale;
     /* 0x7444 */ int mStreamIsDucked;
-    /* 0x7448 */ int Unknown7448;
-    /* 0x744C */ int Unknown744C;
-    /* 0x7450 */ int Unknown7450;
-    /* 0x7454 */ int Unknown7454;
-    /* 0x7458 */ int Unknown7458; // a sound of bank 5
+    /* 0x7448 */ int AmbiencePlaying;
+    /* 0x744C */ int LoadingSoundHandle;
+    /* 0x7450 */ int TransitionSoundHandle; // the sound of moving to another part of the front end
+    /* 0x7454 */ int PanelOpenWanted; // lets the next panel be heard on the title screen
+    /* 0x7458 */ int UberEndingHandle;
     // The programs of HandleGlide, HandleAIGlide and HandleCarve, one per surface type.
-    /* 0x745C */ tBoardProg Unknown745C[10];
-    /* 0x777C */ tBoardProg Unknown777C[10];
-    /* 0x7A9C */ tBoardProg Unknown7A9C[10];
-    /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
-    /* 0x7DC0 */ tSpokenSequence* Unknown7DC0; // an array of Unknown7DC4 entries
-    /* 0x7DC4 */ int Unknown7DC4;
-    /* 0x7DC8 */ int Unknown7DC8; // the last handle queued
-    /* 0x7DCC */ unsigned int Unknown7DCC; // flags
-    /* 0x7DD0 */ int Unknown7DD0;
-    /* 0x7DD4 */ cCircBuffer* Unknown7DD4;
-    /* 0x7DD8 */ int Unknown7DD8;
-    /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
+    // Descriptive name: the programs for a player's glide, by surface.
+    /* 0x745C */ tBoardProg GlidePrograms[10];
+    // Descriptive name: the programs for a computer rider's glide, by surface.
+    /* 0x777C */ tBoardProg AIGlidePrograms[10];
+    // Descriptive name: the programs for the carving, by surface.
+    /* 0x7A9C */ tBoardProg CarvePrograms[10];
+    /* 0x7DBC */ cCircBuffer* NarratorHandles; // the narrator's lines that wait to be played, -1 for a break
+    /* 0x7DC0 */ tSpokenSequence* NarratorSentences;
+    /* 0x7DC4 */ int NumNarratorSentences;
+    /* 0x7DC8 */ int LastNarratorHandle;
+    /* 0x7DCC */ unsigned int LinesSaid; // a bit for each announcement that is made only once
+    /* 0x7DD0 */ int ScriptEventsOn;
+    /* 0x7DD4 */ cCircBuffer* ScriptHandles; // the queued lines of the script, -2 after each group
+    /* 0x7DD8 */ int ScriptHandleStored; // set when a line came with a handle
+    /* 0x7DDC */ int EventStartTick; // the AI's tick when the event started
 };
 
 // Descriptive name: Sends the announcer's speech event for ten seconds left in a showoff.

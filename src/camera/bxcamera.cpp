@@ -1008,10 +1008,10 @@ void cBxCamera::updateScript()
                 }
                 break;
             case 0x11:
-                gpBXAudio->func_00214E08();
+                gpBXAudio->EndPreraceAmbience();
                 break;
             case 0x12:
-                gpBXAudio->func_00214E00();
+                gpBXAudio->StartPreraceAmbience();
                 break;
             case 0x16:
                 Unknown424 = director.Data->Cues[index].Unknown1C;

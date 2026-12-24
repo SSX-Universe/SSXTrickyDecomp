@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "math/matrix.h"
+#include "render/graphicstypes.h"
 
 class cListNode;
 
@@ -126,13 +127,13 @@ public:
     // Descriptive name: Stores the tween's duration in frames.
     void setTweenDuration(int value) { TweenDuration = value; }
     virtual void updateActivity() {}
-    virtual void unknownSlot9(const tVec4F& value) { Colour = value; }
+    virtual void unknownSlot9(const tARGB& value) { Colour = value; }
     // Descriptive name: Builds a colour from four floats and passes it to the virtual setColour (slot 9).
-    void setColour(float x, float y, float z, float w) { unknownSlot9(tVec4F(x, y, z, w)); }
+    void setColour(float x, float y, float z, float w) { unknownSlot9(tARGB(x, y, z, w)); }
     // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
-    tVec4F* getColour() { return &Colour; }
+    tARGB* getColour() { return &Colour; }
     // Descriptive name: Copies the colour out, or returns it (two overloads in both games).
-    void getColour(tVec4F* out) { *out = Colour; }
+    void getColour(tARGB* out) { *out = Colour; }
     // Descriptive name: Returns 0x70, the layer offset.
     int getDrawLayer() { return DrawLayer; }
     // Descriptive name: Stores 0x70, which every render function adds to the current graphics layer.
@@ -224,7 +225,7 @@ public:
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ t4Vector Unknown50;
     // Descriptive name: The colour the thing is drawn with, alpha first.
-    /* 0x60 */ tVec4F Colour;
+    /* 0x60 */ tARGB Colour;
     // Descriptive name: How many layers above the current one the thing is drawn.
     /* 0x70 */ int DrawLayer;
     /* 0x74 */ int Unknown74;
