@@ -2110,10 +2110,22 @@ INCLUDE_ASM("render/bxps2tex", WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
 // 93.1%, see doc/problematic_functions.md
 // The patch shaders' VU1 programs (DMA chains).
+// Descriptive name: The VU1 program of shader 1.
+extern char gVu1Shader1Program[];
+// Descriptive name: The VU1 program of shader 2.
+extern char gVu1Shader2Program[];
 // Descriptive name: The VU1 program of shader 3.
-extern char gVu1Shader3Program[], gVu1Shader2Program[], gVu1Shader1Program[], gVu1Shader4Program[];
+extern char gVu1Shader3Program[];
+// Descriptive name: The VU1 program of shader 4.
+extern char gVu1Shader4Program[];
 // Descriptive name: The VU1 program of shader 5.
-extern char gVu1Shader5Program[], gVu1Shader6Program[], gVu1Shader7Program[], gVu1Shader8Program[];
+extern char gVu1Shader5Program[];
+// Descriptive name: The VU1 program of shader 6.
+extern char gVu1Shader6Program[];
+// Descriptive name: The VU1 program of shader 7.
+extern char gVu1Shader7Program[];
+// Descriptive name: The VU1 program of shaders 8 and 9.
+extern char gVu1Shader8Program[];
 
 // Descriptive name. Adds count vectors to the packet, two doublewords each.
 static inline void addVectors(unsigned long*& packet, const void* vectors, int count)

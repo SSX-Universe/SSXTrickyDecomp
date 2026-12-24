@@ -108,7 +108,7 @@ struct tBoxOverlap {
     unsigned int Pair : 13; // their pair's index in the pool when they overlap on all three
 };
 
-// What the game keeps at 0x30 (unnamed): the broad phase of up to 256 boxes.
+// What the game keeps at 0x30: the broad phase of up to 256 boxes.
 class cOverlapMan {
 public:
     cOverlapMan();

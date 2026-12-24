@@ -304,8 +304,8 @@ float cFE3DProgressBar::decrease()
 
 INCLUDE_ASM("fe/fe3dwidgets", renderText__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// Draws the bar: the empty part, the end mark, the part up to Unknown158 when that is above the value, the filled part in
-// a colour between the two of the ends, and the arrows when the widget is active.
+// Draws the bar: the empty part, the end mark, the part up to UpperLimit when that is above the value, the filled part
+// in a colour between the two of the ends, and the arrows when the widget is active.
 void cFE3DProgressBar::renderText()
 {
     if (!Visible) {
@@ -1623,7 +1623,8 @@ void cFE3DScrollingText::renderText()
     graphics->SetDrawLayer(saved + DrawLayer);
     for (int i = 0; i < Unknown1B0; i++) {
         if (Unknown110[i] != -1 &&
-            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Unknown110[i]) != kBlankLineMark[0]) {
+            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                Unknown110[i]) != kBlankLineMark[0]) {
             float alpha = 1.0f;
             if (i == 0) {
                 alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
@@ -1638,8 +1639,11 @@ void cFE3DScrollingText::renderText()
             if (Direction == 1) {
                 alpha = 1.0f - alpha;
             }
-            int heading = *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Unknown110[i]) == kHeadingMark[0];
-            const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Unknown110[i]);
+            int heading =
+                *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable),
+                    Unknown110[i]) == kHeadingMark[0];
+            const unsigned short* text =
+                LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), Unknown110[i]);
             if (heading) {
                 font = Font;
                 text++;

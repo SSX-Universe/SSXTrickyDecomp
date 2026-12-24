@@ -9,6 +9,7 @@
 #include "bx/appman.h"
 #include "main/game.h"
 #include "realmem.h"
+#include "render/lightman.h"
 #include "render/ps2graphicsman.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"

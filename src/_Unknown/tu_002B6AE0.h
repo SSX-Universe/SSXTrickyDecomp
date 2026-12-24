@@ -8,6 +8,7 @@
 #include "gamesock/string_.h"
 
 // A stack of truth values that is resized for every value. Its name isn't known: it has that of its first function.
+// Descriptive name: A stack of truth values.
 class cBoolStack {
 public:
     cBoolStack()

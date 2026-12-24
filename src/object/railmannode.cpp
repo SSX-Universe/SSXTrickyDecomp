@@ -18,6 +18,7 @@
 #include "object/objunknown346488.h"
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "render/lightman.h"
 #include "render/ps2graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
@@ -28,18 +29,15 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 
-extern int D_0032DE88; // the current track number
 // Descriptive name: How many collision emitters each rider has.
 extern int gNumCollideEmitters[];
 int bxStringHash(char* name);
-void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights); // draws it
+// draws it
+void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights);
 // The course's light at a point: an ambient colour, three colours and three directions.
 void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 // render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
-void setLightMats(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
-                   const t4Vector* colour2);
 void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
@@ -2024,14 +2022,16 @@ INCLUDE_ASM("object/railmannode", render__10cFenceNode);
 #ifdef SKIP_ASM
 void cFenceNode::render()
 {
-    if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+    if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
     if (GridMesh) {
         GridMesh->Render(&transform, Instance->m_MaterialBlock, &Instance->Unknown40);
     } else {
-        cAppMan::TheAppMan->GraphicsMan->RenderModel(Instance->m_Model, Instance->m_MaterialBlock, Instance->m_fmTransform,
+        cAppMan::TheAppMan->GraphicsMan->RenderModel(Instance->m_Model, Instance->m_MaterialBlock,
+            Instance->m_fmTransform,
                                             &Instance->Unknown40, 0, 0);
     }
 }
@@ -2184,14 +2184,16 @@ INCLUDE_ASM("object/railmannode", render__9cFlagNode);
 #ifdef SKIP_ASM
 void cFlagNode::render()
 {
-    if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
+    if (cAppMan::TheAppMan->GraphicsMan->ClipBoxToView(t4Vector(Instance->m_fvMin, 1.0f),
+        t4Vector(Instance->m_fvMax, 1.0f)) == 1) {
         return;
     }
     t4Matrix transform = Instance->m_fmTransform.scale(t4Vector(DrawScale, 1.0f));
     if (GridMesh) {
         GridMesh->Render(&transform, Instance->m_MaterialBlock, &Instance->Unknown40);
     } else {
-        cAppMan::TheAppMan->GraphicsMan->RenderModel(Instance->m_Model, Instance->m_MaterialBlock, Instance->m_fmTransform,
+        cAppMan::TheAppMan->GraphicsMan->RenderModel(Instance->m_Model, Instance->m_MaterialBlock,
+            Instance->m_fmTransform,
                                             &Instance->Unknown40, 0, 0);
     }
 }
@@ -2839,12 +2841,15 @@ void cMeshAnimNode::render()
         t4Vector ambient;
         if (Unknown6C0) {
             t4Vector position = getMatrixPosition(*Unknown6C0);
-            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient), reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
         } else {
             t4Vector position = getMatrixPosition(Instance->m_fmTransform);
-            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient), reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
         }
-        setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2], &colours[2]);
+        setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
+            &colours[2]);
         turnLightMats(&lights, &Instance->m_fmTransform);
         graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, &lights.Matrix0, matrices, 0);
     }
@@ -3309,7 +3314,7 @@ void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Game->VideoStreamMan;
     char path[0x40];
-    int track = clampTrack(D_0032DE88, 0, 12);
+    int track = clampTrack(gGameData.Roster.Course, 0, 12);
     switch (track) {
     case 0:
         strcpy(path, "data/video/jgari");

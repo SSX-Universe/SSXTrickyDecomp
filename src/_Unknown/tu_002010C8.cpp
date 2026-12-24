@@ -1,6 +1,7 @@
 #include "common.h"
 
-// Two files of a board.
+// The texture files of a rider's head and helmet.
+// Descriptive name: The texture files of a rider's head and helmet.
 struct tHeadTextureFiles {
     const char* Unknown0;
     const char* Unknown4;
@@ -54,7 +55,7 @@ void cBdrLoad::func_00201118(const char* name, tCharModel* model, cMdfArchive* f
 INCLUDE_ASM("_Unknown/tu_002010C8", buildBoarder__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
 // Descriptive name: sets the model the shadow is drawn with (cBoarderModel, beside setLoaded).
-// Retail keeps the address of rider->Unknown79C for it, not the rider's: with the member set in place buildBoarder falls
+// Retail keeps the address of rider->Model for it, not the rider's: with the member set in place buildBoarder falls
 // to 99.96%.
 static inline void setShadowModel(cBoarderModel& models, tCharModel* model)
 {
@@ -434,8 +435,10 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags)
                 slot->BoardFiles[j] = -1;
             }
             if (flags.has8()) {
-                slot->CharacterFiles[0] = CharacterArchive->requestFile(kBodyModelFilenames[entry->Unknown50], 0x10, 0, 0);
-                slot->CharacterFiles[1] = CharacterArchive->requestFile(kHeadModelFilenames[entry->Unknown58], 0x10, 0, 0);
+                slot->CharacterFiles[0] =
+                    CharacterArchive->requestFile(kBodyModelFilenames[entry->Unknown50], 0x10, 0, 0);
+                slot->CharacterFiles[1] =
+                    CharacterArchive->requestFile(kHeadModelFilenames[entry->Unknown58], 0x10, 0, 0);
             }
             if (flags.has9()) {
                 if (BodyArchive) {
@@ -445,8 +448,10 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags)
                 }
             }
             if (flags.has12()) {
-                slot->BoardFiles[0] = BoardArchive->requestFile(kHeadTextureFilenames[entry->Unknown54].Unknown0, 0x10, 0, 0);
-                slot->BoardFiles[1] = BoardArchive->requestFile(kHeadTextureFilenames[entry->Unknown54].Unknown4, 0x10, 0, 0);
+                slot->BoardFiles[0] =
+                    BoardArchive->requestFile(kHeadTextureFilenames[entry->Unknown54].Unknown0, 0x10, 0, 0);
+                slot->BoardFiles[1] =
+                    BoardArchive->requestFile(kHeadTextureFilenames[entry->Unknown54].Unknown4, 0x10, 0, 0);
             }
             if (flags.has11()) {
                 slot->BoardFiles[2] = BoardArchive->requestFile(kBoardModelFiles[entry->Unknown4C].Unknown0, 0x10, 0, 0);

@@ -177,7 +177,8 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 graphics->FilterBrightness = brightness;
                 graphics->SetRGBScale(tRGB(scale));
-                cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.DisplayFormat));
+                cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(
+                    static_cast<GMDisplayFormat>(Options.DisplayFormat));
             } else {
                 gGameData.Options.Unknown169C = 0;
             }

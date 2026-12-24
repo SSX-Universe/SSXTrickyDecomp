@@ -126,7 +126,7 @@ inline void cAppMan::runOneModule()
     }
 }
 
-// Runs the modules one after another until Unknown20 is set.
+// Runs the modules one after another until Quit is set.
 void cAppMan::RunModule()
 {
     while (!Quit) {

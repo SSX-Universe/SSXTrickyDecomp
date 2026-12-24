@@ -39,7 +39,6 @@ void func_0019E840(int index, tVec4F* colour);
 // Descriptive name: loads the tutorial's trick file, data/tutorial/trickdef.dat.
 void loadTrickDefs();
 
-extern const float kMenuTextScale; // the scale of a menu entry's text
 // Descriptive name: The x of the text with the board's type.
 extern const float kBoardTypeLeft;
 // Descriptive name: The scale of the text with the board's type.
@@ -318,7 +317,6 @@ public:
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
 void func_002622C8(void* object);
-int finishPictureLoad(void* application);
 
 // The text of createBestsPage's lines, one row each.
 // Descriptive name: The numbers of the rider profile's lines as text.

@@ -7,6 +7,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "main/gamedata.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "string.h"
 
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
@@ -44,8 +45,6 @@ void func_00262890(tFE3DUnknown70* manager);
 void loadDVDPictures(void* application, int a, int b);
 void func_00262338(tFE3DUnknown70* manager);
 extern const char D_003A8AF0[10];
-extern int D_0032DEA4;
-int finishPictureLoad(void* application);
 class cGameData;
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
@@ -70,7 +69,6 @@ inline void skipTween(cFE3DThing* thing)
         }
     }
 }
-extern const float kMenuTextScale; // the scale of the menu text
 
 // The texts of the DVD content screen's entries (12 bytes each).
 struct tFE3DStateDVDText {
@@ -87,7 +85,6 @@ extern tFE3DStateDVDText kDVDSongs[];
 extern const char* kDVDRiderNames[]; // the texts of the riders' entries, or 0
 // Descriptive name: The line spacing of the front end's lists.
 extern float kFrontEndListSpacing; // the line spacing of the lists
-extern const int kFrontEndTweenFrames; // a duration in frames
 // Descriptive name: The scale of a screen title's text.
 extern const float kTitleTextScale; // the scale of the title
 // Descriptive name: The scale of the songs' text on the DVD content screen.

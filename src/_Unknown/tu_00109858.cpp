@@ -4,7 +4,6 @@
 #include "math/eamath.h"
 #include "sound/bxaudio.h"
 
-extern float kSnowForceDivisor;
 void fSinCos(float angle, float* sine, float* cosine);
 float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM

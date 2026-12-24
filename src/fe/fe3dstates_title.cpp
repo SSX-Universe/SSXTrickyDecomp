@@ -64,7 +64,8 @@ void cFE3DStateTitle::onCreateScreen()
     addWidgetToEnd(menu);
     int ids[] = { 0xE70, 0xCF3 };
     for (int i = 0; i < 2; i++) {
-        cFE3DWSingleLineText* item = new ("f3wtxtTitle", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
+        cFE3DWSingleLineText* item =
+            new ("f3wtxtTitle", 0) cFE3DWSingleLineText(this, 0, cAppMan::TheAppMan->TitleFont);
         item->ID = i;
         item->setUnicodeStringByID(ids[i]);
         menu->addEntry(item);
@@ -1049,7 +1050,8 @@ void cFE3DStateDVDContent::onUpdate()
                         static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
                         static_cast<cFE3DWidget*>(
-                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed = 0;
+                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed =
+                            0;
                     } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == 8) {
                         UnknownA8 = 10;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
@@ -1520,7 +1522,8 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
-        static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed = 1;
+        static_cast<cFE3DWidget*>(
+            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed = 1;
         static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
     } else if (FocusedWidget == Unknown74) {
         UnknownA8 = 11;
@@ -1604,7 +1607,7 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
     func_002623D8(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
-        switch (D_0032DE8C) {
+        switch (gGameData.Roster.Mode) {
         case 1:
         case 6:
             static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
@@ -1847,13 +1850,13 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     switch (getUnknown3C(this)->Selected->ID) {
     case 1:
         scene->Sound->sayLine(10);
-        D_0032DE8C = kGameMode1;
+        gGameData.Roster.Mode = kGameMode1;
         scene->UnknownF0 = 4;
         state = scene->createNumPlayers(this);
         break;
     case 0:
         scene->Sound->sayLine(12);
-        D_0032DE8C = kGameMode7;
+        gGameData.Roster.Mode = kGameMode7;
         scene->UnknownF0 = 0;
         break;
     case 2:
@@ -1862,11 +1865,11 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            D_0032DE8C = kGameMode2;
+            gGameData.Roster.Mode = kGameMode2;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
         case 2:
-            D_0032DE8C = kGameMode4;
+            gGameData.Roster.Mode = kGameMode4;
             break;
         }
         break;
@@ -1876,16 +1879,16 @@ cFE3DState* cFE3DStateEventSel::createNextState()
         case 1:
             break;
         case 0:
-            D_0032DE8C = kGameMode3;
+            gGameData.Roster.Mode = kGameMode3;
             break;
         case 2:
-            D_0032DE8C = kGameMode5;
+            gGameData.Roster.Mode = kGameMode5;
             break;
         }
         break;
     case 4:
         scene->Sound->sayLine(11);
-        D_0032DE8C = kGameMode6;
+        gGameData.Roster.Mode = kGameMode6;
         scene->UnknownF0 = 3;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
@@ -2114,15 +2117,15 @@ void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         switch (id) {
         case 0:
             cAppMan::TheAppMan->FE3D->Unknown70.func_002631B0();
-            D_0032DEA4 = 0;
+            gGameData.Roster.Difficulty = 0;
             break;
         case 1:
             cAppMan::TheAppMan->FE3D->Unknown70.func_002631F0();
-            D_0032DEA4 = id;
+            gGameData.Roster.Difficulty = id;
             break;
         case 2:
             cAppMan::TheAppMan->FE3D->Unknown70.func_00263230();
-            D_0032DEA4 = id;
+            gGameData.Roster.Difficulty = id;
             break;
         }
     }
@@ -2153,7 +2156,7 @@ INCLUDE_ASM("fe/fe3dstates_title", createNextState__18cFE3DStateVenueSel);
 cFE3DState* cFE3DStateVenueSel::createNextState()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    D_0032DE88 = D_003A8AF0[getUnknown3C(this)->Selected->ID];
+    gGameData.Roster.Course = static_cast<tVenue>(D_003A8AF0[getUnknown3C(this)->Selected->ID]);
     scene->func_002657A8();
     return 0;
 }
@@ -2443,7 +2446,8 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateUserNameP10cFE3DStat
 // 92.5%, see doc/problematic_functions.md
 void cFE3DStateUserName::onGainFocus(cFE3DState* other)
 {
-    sprintf(Unknown54, reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
+    sprintf(Unknown54,
+        reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
     t4Vector size;
     Unknown74->unknownSlot37(&size);
     Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Position.Vector.Y, 0.0f, 1.0f);
@@ -2459,7 +2463,8 @@ INCLUDE_ASM("fe/fe3dstates_title", onBack__18cFE3DStateUserNameP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DStateUserName::onBack(cFE3DWidget* widget)
 {
-    sprintf(Unknown54, reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
+    sprintf(Unknown54,
+        reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
     t4Vector size;
     Unknown74->unknownSlot37(&size);
     Unknown74->setPosition((640.0f - size.Vector.X) * 0.5f, Unknown74->Position.Vector.Y, 0.0f, 1.0f);

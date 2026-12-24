@@ -205,7 +205,8 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", AddShadow__13cPlayerShadow);
 #ifdef SKIP_ASM
 void cPlayerShadow::AddShadow()
 {
-    cAppMan::TheAppMan->GraphicsMan->AddProjectiveTexture(&t4Vector(mProjPos, 1.0f), &mCProjMat, &mUVProjMat, 1.0f, mLockTexture);
+    cAppMan::TheAppMan->GraphicsMan->AddProjectiveTexture(&t4Vector(mProjPos, 1.0f), &mCProjMat, &mUVProjMat, 1.0f,
+        mLockTexture);
 }
 #endif
 

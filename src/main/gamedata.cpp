@@ -531,7 +531,9 @@ void cGameData::resetOptions()
     strcpy(Options.CourseRecords[7].B.Entries[4].Name, "YAKBAR");
     strcpy(Options.CourseRecords[7].C.Entries[4].Name, "YAKBAR");
     Options.OpenCourses = 0x407;
-    Options.OpenRiders = (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) | (1 << kFrontEndRiderOrder[2]) | (1 << kFrontEndRiderOrder[3]);
+    Options.OpenRiders =
+        (1 << kFrontEndRiderOrder[0]) | (1 << kFrontEndRiderOrder[1]) | (1 << kFrontEndRiderOrder[2]) | (
+            1 << kFrontEndRiderOrder[3]);
     Unknown3260 = 2;
     Unknown36FC = 0;
     for (int i = 0; i < 12; i++) {

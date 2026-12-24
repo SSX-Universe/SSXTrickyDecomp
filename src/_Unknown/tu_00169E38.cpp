@@ -34,7 +34,8 @@ extern bool gRiderOptionsPending; // set until the tables above are filled
 
 #endif
 
-// Which of a rider's sixteen values a stat averages (unnamed). Size 0x10.
+// Which of a rider's sixteen values a stat averages. Size 0x10.
+// Descriptive name: Which of a rider's sixteen abilities a stat averages.
 struct tStatSources {
     /* 0x0 */ int Count;
     /* 0x4 */ int Indices[3];

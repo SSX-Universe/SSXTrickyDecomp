@@ -260,9 +260,12 @@ void cBoarderSkeleton::mixJoints()
                 int track = Anims[i]->Unknown02C[joint];
                 if (Joints[j].Flags & 5) {
                     if (Joints[j].Flags & 1) {
-                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
-                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
-                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refX(position[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refY(position[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refZ(position[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
                         position[j] *= Scale;
                     } else {
                         position[j] = Joints[joint].Unknown18;
@@ -280,9 +283,12 @@ void cBoarderSkeleton::mixJoints()
                 }
                 if (Joints[j].Flags & 0xA) {
                     if (Joints[j].Flags & 2) {
-                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
-                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
-                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refX(angle[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refY(angle[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
+                        refZ(angle[j]) =
+                            reinterpret_cast<tAnimTrack*>(&Anims[i]->Unknown0A4[track++])->getValue(AnimFrames[i]);
                     } else {
                         angle[j] = Joints[joint].Unknown24;
                     }

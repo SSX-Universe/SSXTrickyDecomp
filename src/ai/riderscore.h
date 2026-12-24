@@ -79,7 +79,7 @@ struct tRiderScoreEvent {
     /* 0x10 */ int Unknown10; // points; they pick the colour the HUD draws a landed score in
 };
 
-// The counts of a rider's run (unnamed): the part at 0x74 of cRiderMetrix, cleared in one go.
+// The counts of a rider's run: the part at 0x74 of cRiderMetrix, cleared in one go.
 struct tRiderStats {
     /* 0x00 */ int SpinDegs; // the total of Angle30
     /* 0x04 */ int FlipDegs; // the total of Angle34
@@ -105,7 +105,7 @@ struct tRiderStats {
     /* 0x54 */ float GrabTime;
     // Descriptive name: The seconds spent on rails.
     /* 0x58 */ float RailTime;
-    /* 0x5C */ float BiggestAirTime; // the longest of the times added to Unknown50
+    /* 0x5C */ float BiggestAirTime; // the longest of the times added to AirTime
     /* 0x60 */ float BiggestGrabTime;
     // Descriptive name: The longest time on one rail, in seconds.
     /* 0x64 */ float BiggestRailTime;
@@ -113,7 +113,7 @@ struct tRiderStats {
     /* 0x68 */ float SumSpeedKmh;
     /* 0x6C */ float SumTick;
     /* 0x70 */ int BestTrickPoints;
-    /* 0x74 */ tTrickNameDef BestTrick; // the trick Unknown70 was scored by
+    /* 0x74 */ tTrickNameDef BestTrick; // the trick BestTrickPoints was scored by
     /* 0x7C */ int TotalPoints;
     /* 0x80 */ int Unknown80;
     /* 0x84 */ int TricksAtLevel[6]; // tricks by the level of their points (func_0019E7A0)

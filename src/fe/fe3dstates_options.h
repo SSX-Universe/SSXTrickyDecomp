@@ -62,7 +62,6 @@ void func_00262770(tFE3DUnknown70* manager);
 void func_002627B0(tFE3DUnknown70* manager);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
-extern const float kMenuTextScale; // the scale of the menu text
 // Descriptive name: The help text of each page of the options.
 extern int kOptionsHelpTexts[];
 // Descriptive name: The help text of each row of the options' page 0.

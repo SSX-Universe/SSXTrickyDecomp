@@ -105,6 +105,7 @@ public:
 };
 
 // What draws a line of text with a font, all of it or its first count characters (named after its first function).
+// Descriptive name: What draws a line of text with a font.
 class cTextPrinter {
 public:
     cTextPrinter();
@@ -125,14 +126,17 @@ public:
 };
 
 // The same with a blinking cursor after the text (named after its first function).
+// Descriptive name: What draws a line of text with a blinking cursor after it.
 class cCursorTextPrinter : public cTextPrinter {
 public:
     cCursorTextPrinter();
     ~cCursorTextPrinter();
     // Descriptive name: draws the first characters of a text and a blinking cursor after them.
-    void drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count, int shadow, int cursor);
+    void drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count, int shadow,
+        int cursor);
     // Descriptive name: draws the first characters of a text and a blinking cursor after them.
-    void drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
+    void drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text, int count,
+        int shadow,
                        int cursor);
 };
 

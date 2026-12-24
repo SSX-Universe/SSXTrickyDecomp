@@ -520,7 +520,8 @@ void cLandNormalControl::update(const tControlCmd& cmd)
     }
     if (Brake.X == 0.0f) {
         float crouch = cmd.CruiseCmd.getUnknown11();
-        Crouch.RateSlide(crouch < cLandNormalControlState::Unknown08 ? cLandNormalControlState::Unknown08 : crouch, 8.333334f);
+        Crouch.RateSlide(crouch < cLandNormalControlState::Unknown08 ? cLandNormalControlState::Unknown08 : crouch,
+            8.333334f);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
@@ -637,7 +638,7 @@ void cPrewindControl::loseFocus(int next)
 
 INCLUDE_ASM("_Unknown/tu_00102FB0", playPrewindAnim__15cPrewindControl);
 #ifdef SKIP_ASM
-// Starts the animation for the direction of the prewind, one column for each value of Unknown1DC.
+// Starts the animation for the direction of the prewind, one column for each value of RailslideMode.
 void cPrewindControl::playPrewindAnim()
 {
     int animations[9][5] = {

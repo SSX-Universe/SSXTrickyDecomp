@@ -13,8 +13,9 @@ struct tAIUnknownRefEntry {
     /* 0x00 */ char Unknown00[0x54];
 };
 
-// The game's table of reference-counted objects (unnamed; the global gCourseData): its first member leads to a
+// The game's table of reference-counted objects: its first member leads to a
 // block whose pointer at 0x4C is the array objects are looked up in by id.
+// Descriptive name: The course's grid of patch groups: its origin, its cell size and the pointers to the groups.
 class cPatchGroupTable {
 public:
     /* 0x00 */ char Unknown00[4];
@@ -69,7 +70,8 @@ struct tAIUnknownRef1C0 {
     /* 0x1B0 */ short Unknown1B0[4]; // texture indices, -1 for none
     /* 0x1B8 */ char Unknown1B8[8];
 };
-// A counted list of texture indices (unnamed).
+// A counted list of texture indices.
+// Descriptive name: A counted list of texture indices.
 struct tTextureList {
     /* 0x0 */ int Count;
     /* 0x4 */ int Textures[1];
@@ -149,7 +151,8 @@ struct tAIUnknownRef80 {
     /* 0x7C */ char Unknown7C[4];
 };
 
-// A sorted table of hash and value pairs (unnamed).
+// A sorted table of hash and value pairs.
+// Descriptive name: An entry of a sorted table of hashes and values.
 struct tCourseHashEntry {
     /* 0x00 */ unsigned int Key;
     /* 0x04 */ int Value;

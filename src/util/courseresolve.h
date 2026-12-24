@@ -24,7 +24,8 @@ struct tCourseEntry {
 // Descriptive name: The ids of the files each course loads.
 extern const tCourseEntry kCourseFiles[];
 
-// The global at gCourseResolver (unnamed class): ten resolvers and the slots of the files loaded into them.
+// The global at gCourseResolver: ten resolvers and the slots of the files loaded into them.
+// Descriptive name: The course's ten resolvers and the slots of the files loaded into them.
 class cCourseResolvers {
 public:
     // Constructs the ten resolvers, counts the courses and clears the slots.

@@ -29,7 +29,7 @@ cTextBlock::cTextBlock()
 
 INCLUDE_ASM("_Unknown/tu_00196128", draw__10cTextBlockii);
 #ifdef SKIP_ASM
-// Draws the lines from Unknown1C on, up to count characters in all (-1: every one), with a blinking cursor after
+// Draws the lines from FirstLine on, up to count characters in all (-1: every one), with a blinking cursor after
 // each line if asked.
 void cTextBlock::draw(int count, int cursor)
 {
@@ -83,7 +83,7 @@ void cTextBlock::draw(int count, int cursor)
 
 INCLUDE_ASM("_Unknown/tu_00196128", draw__10cTextBlock);
 #ifdef SKIP_ASM
-// Draws the lines from Unknown1C on through the font itself; one that starts with a tilde is drawn in red.
+// Draws the lines from FirstLine on through the font itself; one that starts with a tilde is drawn in red.
 void cTextBlock::draw()
 {
     float y = Y;

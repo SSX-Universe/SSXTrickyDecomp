@@ -100,8 +100,9 @@ class cUnknown23BB70;
 class cVideoStreamMan;
 class cFE3DStateVideo;
 
-// The stack of open screens (unnamed; cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
+// The stack of open screens (cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
 // update destroys it. Size 0x48.
+// Descriptive name: The stack of the open screens.
 class cFE3DStateStack {
 public:
     ~cFE3DStateStack();

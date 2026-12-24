@@ -59,6 +59,7 @@ public:
 };
 
 // Fills the matrices from an ambient colour and three lights, each a direction and a colour. The colours are scaled by 128.
+// Descriptive name: fills in the light matrices from an ambient colour and three lights.
 void setLightMats(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2);
 // Descriptive name: fills in light matrices without lights and with full ambient light.

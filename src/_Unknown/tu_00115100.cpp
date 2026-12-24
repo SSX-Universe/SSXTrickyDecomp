@@ -202,7 +202,9 @@ void cRaceHandler::func_00115100(cAI& ai)
                 } else {
                     limit += gapScale * gap;
                 }
-                rider->HiCheckOffset = limit + (target->MinDistanceLeft < finish ? target->MinDistanceLeft * (1.0f - finishScale) : slack * done);
+                rider->HiCheckOffset =
+                    limit + (target->MinDistanceLeft < finish ? target->MinDistanceLeft * (1.0f - finishScale)
+                        : slack * done);
             } else if (target->MinDistanceLeft < finish) {
                 rider->LoCheckOffset = -length;
             } else {

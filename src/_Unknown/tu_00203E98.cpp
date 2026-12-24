@@ -108,11 +108,16 @@ void cBoarderTextures::createTextures()
     addName("bord");
 
     char* data = new ("dummy", 0x10) char[0x10000];
-    TextureIds[0] = cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[1] = cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[2] = cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[3] = cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 256, 256, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
-    TextureIds[4] = cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[0] =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[1] =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[2] =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[3] =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 256, 256, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
+    TextureIds[4] =
+        cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 3, 4, 1, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;
 }
 #endif

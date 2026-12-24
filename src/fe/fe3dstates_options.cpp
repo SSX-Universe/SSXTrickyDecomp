@@ -56,14 +56,22 @@ void cFE3DStateOptions::keepSoundSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Pages[0].Menu->List;
-    settings->Unknown18 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
-    settings->Unknown1C = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
-    settings->Levels[0] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Value;
-    settings->Levels[1] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Value;
-    settings->Levels[2] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->Value;
-    settings->Levels[3] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->Value;
-    settings->Levels[4] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->Value;
-    settings->Unknown14 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Control)->Selected->getIndex();
+    settings->Unknown18 =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
+    settings->Unknown1C =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
+    settings->Levels[0] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Value;
+    settings->Levels[1] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Value;
+    settings->Levels[2] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->Value;
+    settings->Levels[3] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->Value;
+    settings->Levels[4] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->Value;
+    settings->Unknown14 =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Control)->Selected->getIndex();
 }
 #endif
 
@@ -73,14 +81,22 @@ void cFE3DStateOptions::restoreSoundSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Pages[0].Menu->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(settings->Unknown18);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(settings->Unknown1C);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setValue(settings->Levels[0]);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setValue(settings->Levels[1]);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->setValue(settings->Levels[2]);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->setValue(settings->Levels[3]);
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->setValue(settings->Levels[4]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Control)->setSelectedByIndex(settings->Unknown14);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(
+        settings->Unknown18);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(
+        settings->Unknown1C);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setValue(
+        settings->Levels[0]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setValue(
+        settings->Levels[1]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->setValue(
+        settings->Levels[2]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->setValue(
+        settings->Levels[3]);
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->setValue(
+        settings->Levels[4]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Control)->setSelectedByIndex(
+        settings->Unknown14);
 }
 #endif
 
@@ -90,10 +106,14 @@ void cFE3DStateOptions::keepControllerSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Pages[1].Menu->List;
-    settings->Values[0] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
-    settings->Values[2] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Selected->getIndex();
-    settings->Values[1] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
-    settings->Values[3] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Selected->getIndex();
+    settings->Values[0] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
+    settings->Values[2] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Selected->getIndex();
+    settings->Values[1] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
+    settings->Values[3] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Selected->getIndex();
 }
 #endif
 
@@ -103,10 +123,14 @@ void cFE3DStateOptions::restoreControllerSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Pages[1].Menu->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(settings->Values[0]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setSelectedByIndex(settings->Values[2]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(settings->Values[1]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setSelectedByIndex(settings->Values[3]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(
+        settings->Values[0]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setSelectedByIndex(
+        settings->Values[2]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(
+        settings->Values[1]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setSelectedByIndex(
+        settings->Values[3]);
 }
 #endif
 
@@ -116,12 +140,18 @@ void cFE3DStateOptions::keepGameSettings()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Pages[2].Menu->List;
-    settings->Values[1] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
-    settings->Values[2] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
-    settings->Values[3] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Selected->getIndex();
-    settings->Values[4] = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Selected->getIndex();
-    settings->Unknown14 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->Selected->getIndex();
-    settings->Levels[0] = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->Value;
+    settings->Values[1] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->Selected->getIndex();
+    settings->Values[2] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->Selected->getIndex();
+    settings->Values[3] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->Selected->getIndex();
+    settings->Values[4] =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->Selected->getIndex();
+    settings->Unknown14 =
+        static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->Selected->getIndex();
+    settings->Levels[0] =
+        static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->Value;
 }
 #endif
 
@@ -147,13 +177,20 @@ void cFE3DStateOptions::showSoundOptions()
 {
     cList* items = &Pages[0].Menu->List;
     cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(object->getAudioMode());
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(object->getPreset());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setValue(object->getMasterVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setValue(object->getAnnouncerVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->setValue(object->getCharSpeechVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->setValue(object->getMusicVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->setValue(object->getSFXVolume());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Control)->setSelectedByIndex(
+        object->getAudioMode());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Control)->setSelectedByIndex(
+        object->getPreset());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Control)->setValue(
+        object->getMasterVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Control)->setValue(
+        object->getAnnouncerVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Control)->setValue(
+        object->getCharSpeechVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Control)->setValue(
+        object->getMusicVolume());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Control)->setValue(
+        object->getSFXVolume());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Control);
     if (object->func_002712E8()) {
         menu->setSelectedByIndex(0);
@@ -586,7 +623,8 @@ void cFE3DStateOptions::createControllerPage()
         float height = getOverlay(picture)->ScaleY * 0.8f;
         icon->Texture = picture;
         icon->setSize(width, height, 0.0f, 0.0f);
-        icon->setPosition(gControllerPageLeft + kControllerPagePictures[i].X, kControllerPageTop + kControllerPagePictures[i].Y, 0.0f, 1.0f);
+        icon->setPosition(gControllerPageLeft + kControllerPagePictures[i].X,
+            kControllerPageTop + kControllerPagePictures[i].Y, 0.0f, 1.0f);
         page->addToEnd(icon);
     }
     for (int group = 0; group < 3; group++) {
@@ -1356,7 +1394,8 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
             LeftArrow->setVisible(0);
             RightArrow->setVisible(0);
         } else if (static_cast<cFE3DStateOptionsItem*>(previous)->Control->isProgressBar()) {
-            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(previous)->Control);
+            cFE3DProgressBar* bar =
+                static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(previous)->Control);
             setBarArrows(bar, 0, 0);
             LeftArrow->setVisible(0);
             RightArrow->setVisible(0);
@@ -1564,8 +1603,10 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
             menu->NextArrow = 0;
             LeftArrow->setVisible(0);
             RightArrow->setVisible(0);
-        } else if (widget->isEntry() && static_cast<cFE3DStateOptionsItem*>(widget)->Control && static_cast<cFE3DStateOptionsItem*>(widget)->Control->isProgressBar()) {
-            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Control);
+        } else if (widget->isEntry() && static_cast<cFE3DStateOptionsItem*>(widget)->Control &&
+            static_cast<cFE3DStateOptionsItem*>(widget)->Control->isProgressBar()) {
+            cFE3DProgressBar* bar =
+                static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Control);
             bar->DecreaseArrow = 0;
             bar->IncreaseArrow = 0;
             LeftArrow->setVisible(0);
