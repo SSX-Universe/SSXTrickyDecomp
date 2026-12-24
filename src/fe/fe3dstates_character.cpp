@@ -862,7 +862,6 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6F0);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cFE3DStateTrickBook::onCreateScreen()
 {
     static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
@@ -1086,11 +1085,11 @@ void cFE3DStateTrickBook::onCreateScreen()
     slider->Unknown70 = 2;
     slider->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     {
-        t4Vector from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
-        slider->Unknown110 = 0x2E;
-        t4Vector to(1.0f, 0.953f, 0.729f, 0.106f); // and its last
-        slider->setTweenStart(5, from);
-        slider->setTween(5, to, 30, 2);
+        slider->setTexture(0x2E);
+        tVec4F from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
+        tVec4F to(1.0f, 0.953f, 0.729f, 0.106f); // and its last
+        slider->setTweenStart(5, reinterpret_cast<const t4Vector&>(from));
+        slider->setTween(5, reinterpret_cast<const t4Vector&>(to), 30, 2);
     }
     slider->setActive(1);
     static_cast<cFE3DWList*>(Unknown104)->Unknown194 = slider;
@@ -3305,3 +3304,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028F198);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F1D0);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F220);
+
+int D_00348020 = 30; // the frames of the trick book's tweens
+float D_00348024 = 120.0f;

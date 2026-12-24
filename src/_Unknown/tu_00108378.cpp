@@ -6,6 +6,7 @@
 #include "intersect/worldboarder.h"
 #include "intersect/worldline.h"
 #include "math/eamath.h"
+#include "ui/overlaycolours.h"
 
 void func_00233448(cBXAudio* audio, cBoarder* rider);
 #endif
@@ -15,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00108378", resolve__10cAirMotion);
 // Moves the rider one frame through the air, and lets him land, knock against something or fall.
 void cAirMotion::resolve()
 {
-    predictFlight(Position, Velocity, Unknown12C * (1.0f / 60.0f), 0);
+    predictFlight(Unknown12C * (1.0f / 60.0f), Position, Velocity, 0);
     AirPredictor.updateTimes();
     if (AirPredictor.Unknown40 != -1) {
         if (SurfaceType != AirPredictor.Unknown40) {
@@ -170,3 +171,100 @@ INCLUDE_RODATA("_Unknown/tu_00108378", D_003625B8);
 
 INCLUDE_RODATA("_Unknown/tu_00108378", D_003625C8);
 
+#ifdef SKIP_ASM
+// As in ai/boarderrender.cpp: with the product written in place, playLandAnim keeps -1 in a saved register (96.1%).
+static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00108378", playLandAnim__10cAirMotionfff);
+#ifdef SKIP_ASM
+// Starts the landing: picks the animation by how far the rider is turned and leans, and how fast he falls.
+void cAirMotion::playLandAnim(float turn, float lean, float fall)
+{
+    bool backwards = 1.5707964f < EA::Math::fAbs(turn);
+    bool leaning = lean < -0.7853982f;
+    bool hard = fall < -2777.1052f;
+    setMotionState(2);
+    if (Unknown46C0.getCurrentAnimCategory(0) == 0xE) {
+        cBoarder* rider = this;
+        rider->Unknown208.set(1.0f);
+        rider->Brake.clear();
+        rider->Lean.clear();
+        rider->Unknown268.clear();
+        rider->Unknown46C0.play(0x1FF, 0, 5);
+        setControlState(CS_LandNormal);
+    } else if (Unknown420 == 2) {
+        if (backwards) {
+            Unknown1B4 = !Unknown1B4;
+            float direction = Unknown1B4 ? 3.1415927f : 0.0f;
+            cAIUnknown46C0* animation = &Unknown46C0;
+            animation->Unknown020 = minradian(direction);
+            rotateOrientation(Unknown1A0, 3.1415927f);
+            Unknown46C0.changeHeadingOffset(-3.1415927f);
+            SlipDir = -SlipDir;
+            DigDir = -DigDir;
+            if (Unknown1B4 != Unknown464->Unknown40) {
+                Unknown46C0.play(0x240, 0, 5);
+            } else {
+                Unknown46C0.play(0x1FF, 0, 5);
+            }
+            setControlState(CS_LandHard);
+        } else if (Unknown1B4 != Unknown464->Unknown40) {
+            Unknown46C0.play(0x240, 0, 5);
+            setControlState(CS_LandHard);
+        } else if (hard) {
+            Unknown46C0.play(0x23E, 0, 5);
+            setControlState(CS_LandHard);
+        } else if (leaning) {
+            Unknown46C0.play(0x242, 0, 5);
+            setControlState(CS_LandHard);
+        } else {
+            Unknown46C0.play(0x1FF, 0, 5);
+            setControlState(CS_LandNormal);
+        }
+    } else if (leaning || hard) {
+        if (backwards) {
+            if (leaning) {
+                Unknown46C0.play(0x243, 0, 5);
+            } else {
+                Unknown46C0.play(0x23F, 0, 5);
+            }
+        } else if (leaning) {
+            Unknown46C0.play(0x242, 0, 5);
+        } else {
+            Unknown46C0.play(0x23E, 0, 5);
+        }
+        setControlState(CS_LandHard);
+    } else {
+        Unknown46C0.play(0x1FF, 0, 5);
+        setControlState(CS_LandNormal);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00108378", writeToReplayFrame__10cAirMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAirMotion::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cAirMotionState* state = this;
+    state->StateSize = sizeof(cAirMotionState);
+    state->StateMarker = 0xDEADBEF0;
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cAirMotionState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00108378", readFromReplayFrame__10cAirMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAirMotion::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    frame->read(reinterpret_cast<char*>(static_cast<cAirMotionState*>(this)), sizeof(cAirMotionState));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00108378", _GLOBAL_$I$resolve__10cAirMotion);
+
+INCLUDE_ASM("_Unknown/tu_00108378", func_00109728);
+
+INCLUDE_ASM("_Unknown/tu_00108378", func_001097F8);
+
+INCLUDE_ASM("_Unknown/tu_00108378", func_00109828);

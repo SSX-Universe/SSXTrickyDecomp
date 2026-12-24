@@ -1,4 +1,5 @@
-"""What the progress figures leave out: the code and data EA didn't write (Sony's SDK, the compiler's runtime, the C library).
+"""What the progress figures leave out: the code and data EA didn't write (Sony's SDK, the compiler's runtime, the C library)
+and what the linker writes itself.
 
 The project keeps this code as assembly, so it would only blur how much of the game is done. The linker put it in one block
 at the end of .text and of each data section, so an address says whose it is (doc/evidence/libsplit_2CFEB0_end.md has the
@@ -19,6 +20,11 @@ CODE = ((0x2E55B0, 0x2F44C0, SONY),       # libgraph to libm
         (0x30E4D8, 0x30F960, RUNTIME))    # libgcc's long long routines
 DATA = ((0x35AD40, 0x35F6D0),             # .data from libgraph's to its end
         (0x3B91E8, 0x3BB790))             # .rodata from libdma's to its end
+# The linker's lists of the functions that run at startup and at exit: a count, the addresses in ascending order, and a 0.
+# No source file has them. Checked against retail's bytes: 137 startup functions, 123 of them the _GLOBAL_$I$ ones of the
+# symbol files, and 11 at exit, 10 of them _GLOBAL_$D$. The functions themselves are counted.
+LINKER = ((0x348698, 0x3488C8),           # __CTOR_LIST__, with 4 bytes to the next 8-byte boundary
+          (0x3488C8, 0x3488FC))           # __DTOR_LIST__
 
 
 def owner(address):
@@ -27,7 +33,21 @@ def owner(address):
 
 
 def data(address):
-    return any(lo <= address < hi for lo, hi in DATA)
+    return any(lo <= address < hi for lo, hi in DATA + LINKER)
+
+
+def data_ranges(lo, hi):
+    """The parts of the address range lo to hi that are counted"""
+    out = []
+    for start, end in sorted(DATA + LINKER):
+        if end <= lo or start >= hi:
+            continue
+        if start > lo:
+            out.append((lo, start))
+        lo = end
+    if lo < hi:
+        out.append((lo, hi))
+    return out
 
 
 def units():

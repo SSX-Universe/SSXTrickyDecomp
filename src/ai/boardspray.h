@@ -2,7 +2,7 @@
 #define AI_BOARDSPRAY_H
 
 // Descriptive file name: the rider's effects object, whose allocation is called "BoardSpray" (ai/boarderrender),
-// and its parts (_Unknown/tu_0012C0E8 and on).
+// and its parts (ai/boarderrender).
 
 #include "ai/boarderhandler.h"
 #include "math/vector.h"
@@ -16,6 +16,16 @@ class cBoarderHandler;
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
 // One particle of the first ring (unnamed). Size 0x70.
 struct tBoardSprayParticle0 {
+    // Descriptive name: the size at its age, growing to Unknown64 at the end of its life, but at least Unknown60.
+    float getSize()
+    {
+        float size = Unknown64 / Unknown5C * Unknown00;
+        if (size < Unknown60) {
+            return Unknown60;
+        }
+        return size;
+    }
+
     /* 0x00 */ float Unknown00; // its age
     /* 0x04 */ t2Vector Unknown04[2]; // the texture corners
     /* 0x14 */ char Unknown14[0xC];
@@ -293,6 +303,16 @@ public:
 
 // One particle of the sixth ring (unnamed). Size 0x34.
 struct tBoardSprayParticleB600 {
+    // Descriptive name: the size at its age, growing to Unknown30 at the end of its life, but at least Unknown2C.
+    float getSize()
+    {
+        float size = Unknown30 / Unknown28 * Unknown00;
+        if (size < Unknown2C) {
+            return Unknown2C;
+        }
+        return size;
+    }
+
     /* 0x00 */ float Unknown00; // its age
     /* 0x04 */ t2Vector Unknown04[2]; // the texture corners
     /* 0x14 */ float Unknown14; // how far along Unknown10 of the ring it starts

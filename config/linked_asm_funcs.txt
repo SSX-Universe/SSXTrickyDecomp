@@ -2,7 +2,6 @@
 # C++ with retail's asm in the place of these functions (tools/asm_keep.py; "Stage B" in doc/data_sections.md).
 # Take a line out when its function matches: the link must still end with `out/SLUS_203.26: OK`. When a function of a linked
 # unit stops matching, add it here.
-_Unknown/tu_0018E850 __7cReplayiii
 _Unknown/tu_00167208 func_00168028__18cAggressionManageriP15tAIUnknownEntry
 _Unknown/tu_00167208 func_00168180__18cAggressionManageriP15tAIUnknownEntry
 lib/spch/spchpick iSPCH_SentenceGetChoices

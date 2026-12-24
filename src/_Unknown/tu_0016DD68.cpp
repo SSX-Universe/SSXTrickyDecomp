@@ -56,9 +56,4 @@ INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DED8);
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF00);
 
-#ifdef SKIP_ASM
-#include "bx/bxutil.h"
-#include "realmem.h"
-#endif
-
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF40);
+INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DF40__FPv);

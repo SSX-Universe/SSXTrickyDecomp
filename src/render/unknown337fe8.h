@@ -25,9 +25,9 @@ public:
         Colour.B = b;
     }
     // Descriptive name: fades the colour. Retail reads the factor before the alpha it multiplies
-    // (drawMenu__16cBackdropOverlayiffPCUsfPPCUsiiiiiPb).
+    // (drawMenu__16cBackdropOverlayffiPCUsfPPCUsiiiiiPb).
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
-    void func_0018DF60(tRGB colour, float alpha) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
+    void func_0018DF60(float alpha, tRGB colour) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
     void func_001966E8(float a, float r, float g, float b); // a copy of func_0014F5F0
     // Copies of the two above and of setColour that other files hold; nothing calls them.
     void func_0018E818(float a, float r, float g, float b);

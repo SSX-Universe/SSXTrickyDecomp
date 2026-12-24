@@ -3,13 +3,16 @@
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
 #endif
+#include "bx/appman.h"
 #include "render/fogman.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
+#include "render/ps2drawstate_inline.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "math/vu0micro.h"
 #include "cdvd_internal.h" // for qsort, func_002FB5C8
 #include "main/courseresolve_ps2.h"
-#include "bx/appman.h"
 
 #ifdef SKIP_ASM
 // Descriptive name: The fog's 100 particles.

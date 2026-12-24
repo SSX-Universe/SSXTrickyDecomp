@@ -95,5 +95,5 @@ INCLUDE_ASM("_Unknown/tu_0016D990", __tf14cOfflineObject);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DD28__FPv);
 
-INCLUDE_RODATA("_Unknown/tu_0016D990", D_0037F350);
+INCLUDE_RODATA("_Unknown/tu_0016D990", _vt$14cOfflineObject);
 
