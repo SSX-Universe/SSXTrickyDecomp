@@ -23,7 +23,7 @@ INCLUDE_ASM("intersect/treedef", gIsPointInsideTri__FRC8t4VectorT0T0T0f);
 // Whether point lies inside the triangle a, b, c. epsilon isn't passed on to the micro code.
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon)
 {
-    return vu0Micro570(a, b, c, point) != 0;
+    return vu0IsPointInTriangle(a, b, c, point) != 0;
 }
 #endif
 

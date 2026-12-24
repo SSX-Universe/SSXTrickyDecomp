@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 
-INCLUDE_ASM("sce/libmc/libmc", func_002F10C8);
+INCLUDE_ASM("sce/libmc/libmc", sceMcInit);
 
 INCLUDE_ASM("sce/libmc/libmc", func_002F1280);
 

@@ -1098,7 +1098,7 @@ void cBXAudio::InGameLoad()
     banks.rewind();
     char* section;
     while ((section = banks.FindNextSection()) != 0) {
-        if (func_002FD7F0(section, track)) {
+        if (libc__strstr(section, track)) {
             char base[0x80];
             char name[0x60];
             char file[0x40];
@@ -1916,7 +1916,7 @@ void cBXAudio::StartAmbience(int flag)
         for (i = 0; section[i]; i++) {
             section[i] = toLower(section[i]);
         }
-        if (func_002FD7F0(trackName, section) && !file.IsEOF()) {
+        if (libc__strstr(trackName, section) && !file.IsEOF()) {
             if (stricmp_(file.GetName(), "SONG") == 0) {
                 found = 1;
                 file.AssignString("SONG", value);

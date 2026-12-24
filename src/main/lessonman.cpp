@@ -111,7 +111,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
     InputFile = 0;
-    InputFile = new ("inputbig", 0) cUnknown23BB70;
+    InputFile = new ("inputbig", 0) cBigFile;
     InputFile->open(path, 0);
     cInput* input = player->Input;
     input->getMap(Controls.Buttons, Controls.Masks, Controls.Axes);
@@ -669,7 +669,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
     char name[0x100];
     gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
+    if (static_cast<unsigned int>(libc__strlen(name)) < 53) {
         overlay->MenuFont->textCentred(0.9f, 314.0f, 187.0f, name);
     } else {
         overlay->MenuFont->textCentred(0.765f, 314.0f, 189.0f, name);
@@ -1254,7 +1254,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.setNextState(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.getTrickName())) {
+    if (libc__strlen(cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix.getTrickName())) {
         man.TrickDone = 1;
     }
 }

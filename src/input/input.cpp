@@ -160,7 +160,7 @@ int cPadConfigParser::findEntry(const char* name)
         if (!skipSpace()) {
             break;
         }
-        if (libc__strncmp(Text, name, func_002FD260(name)) == 0) {
+        if (libc__strncmp(Text, name, libc__strlen(name)) == 0) {
             if (!nextLine() || !skipSpace()) {
                 break;
             }
@@ -185,8 +185,8 @@ int cPadConfigParser::parseButtons(const char* names)
     while (*names != 0) {
         int i = 0;
         for (; i < NUM_PAD_BUTTON_NAMES; i++) {
-            int length = func_002FD260(kPadButtonNames[i].Name);
-            int available = func_002FD260(names);
+            int length = libc__strlen(kPadButtonNames[i].Name);
+            int available = libc__strlen(names);
             const char* end = names + (length < available ? length : available);
             if (libc__strncmp(names, kPadButtonNames[i].Name, length) == 0
                 && (*end == 0 || *end == ' ' || *end == '|' || *end == '\t')) {

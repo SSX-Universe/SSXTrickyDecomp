@@ -14,8 +14,7 @@ class cFE3D;
 class cFont;
 class cPictureMan;
 
-// The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
-// pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
+// The base of the execution managers, which run the game's timer thread and let the main thread sleep.
 class cExecutionMan {
 public:
     virtual ~cExecutionMan() {}
@@ -25,8 +24,7 @@ public:
     virtual void wakeup() = 0;
 };
 
-// Base of the game's modules (7 slots; slot 4 has a body, the rest are pure virtual in retail's vtable). Only the
-// vtable pointer is known; the module classes put their members from 0x4.
+// The base of the game's modules (SSX 3's cAppModule).
 class cGameModule {
 public:
     virtual ~cGameModule() {}
@@ -38,8 +36,7 @@ public:
     virtual int render() = 0; // renders; whether it did
 };
 
-// The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
-// cVideoLoadModule derives from it too. Slots 1-3, 5 and 6 are pure virtual.
+// The base of the loading screens, which run while a module is made (RTTI name).
 class cLoadModule {
 public:
     virtual ~cLoadModule() {}
@@ -50,16 +47,13 @@ public:
     virtual void onShow() {}         // called as the screen is first shown
     virtual void update() = 0;
     virtual void render() = 0;
-
-    // vtable pointer at 0x0
 };
 
 // Descriptive names: the module CreateModule makes next. AfterGame goes back to the front end, plays a video or starts
 // a race.
 enum tNextModule { kModule_StartScreen = 0, kModule_FrontEnd = 1, kModule_AfterGame = 2, kModule_Game = 3 };
 
-// Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what
-// decompiled code uses is declared.
+// Runs the game's modules (SSX 3 name).
 class cAppMan {
 public:
     // How the loading screen is run (SSX 3's names).
@@ -80,7 +74,7 @@ public:
     inline void runOneModule(); // descriptive name (see appman.cpp)
     void RunModule();
     static cAppMan* getAppMan();
-    // SSX 3 declares it cAppMan*; the game's code reads cApplication's members through it.
+    // The application.
     static class cApplication* TheAppMan;
     // Descriptive name: takes a loading screen and prepares it.
     void startLoadModule(cLoadModule* module);
@@ -93,27 +87,33 @@ public:
 
     /* 0x00 */ cGameModule* ActiveModule; // SSX 3 name: the module that is running
     /* 0x04 */ cLoadModule* Module; // the loading screen
-    // Descriptive name: How far the loading has got, counted from 0 to 10 for the loading screen.
-    /* 0x08 */ int LoadStep; // the loading screens test it against 8 and 9
+    /* 0x08 */ int LoadStep; // how far the loading has got, from 0 to 10, for the loading screen (descriptive name)
     /* 0x0C */ volatile int LoadState; // SSX 3 name: kLoadIdle and on, also set by the load thread
     /* 0x10 */ int TimerTick;
     /* 0x14 */ int MaxUpdateSteps;
     /* 0x18 */ float GameRate;
     /* 0x1C */ float FracTick;
-    // Descriptive name: Set to leave the loop that runs the modules.
-    /* 0x20 */ bool Quit; // set to leave Run
+    /* 0x20 */ bool Quit; // set to leave Run (descriptive name)
     /* 0x24 */ cPadCache* Pads;
     /* 0x28 */ cExecutionMan* ExecutionMan;
-    // vtable pointer at 0x2C
 };
 
-// The particle textures (the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
+// cEffectsLoader::Textures, after their names in data/textures/particle.ssh.
+enum tEffectTexture {
+    FXTEX_PART, FXTEX_SNFL, FXTEX_CLOD, FXTEX_SPRY, FXTEX_HALO, FXTEX_BRK1, FXTEX_BRK2, FXTEX_BRK3, FXTEX_NDL1,
+    FXTEX_NDL2, FXTEX_SWD1, FXTEX_SWD2, FXTEX_SWP1, FXTEX_SWP2, FXTEX_CNF1, FXTEX_CNF2, FXTEX_BLB1, FXTEX_BLB2,
+    FXTEX_STR1, FXTEX_STR2, FXTEX_STR3, FXTEX_NOIS, FXTEX_STRK, FXTEX_TRAL, FXTEX_EX06, FXTEX_EX07, FXTEX_EX08,
+    FXTEX_EX09, FXTEX_LENS, FXTEX_BLNK, FXTEX_MIP1_8H, FXTEX_MIP1, FXTEX_MIP2, FXTEX_BEAM, FXTEX_FOG0, FXTEX_SPEC,
+    FXTEX_ENVR, FXTEX_EXLM, FXTEX_COUNT,
+};
+
+// The textures of the particles and the other effects (retail allocates it as "EffectsLoader"). Size 0x98.
 class cEffectsLoader {
 public:
     cEffectsLoader();
     ~cEffectsLoader() {}
 
-    /* 0x00 */ int Textures[38];
+    /* 0x00 */ int Textures[FXTEX_COUNT]; // 0 for one that the file doesn't have
 };
 
 // Descriptive name: the game's language. The names and values are the ones of the debug menu's language list (_Unknown/
@@ -126,8 +126,8 @@ enum tLanguage {
     kLanguageJapanese = 4
 };
 
-// The application (the object cAppMan::TheAppMan points to): cAppMan plus the game's systems. Size 0x7CC; only the
-// members used by decompiled code are declared. Its data members start after cAppMan's vtable pointer.
+// The application: cAppMan plus the game's systems (RTTI name). Size 0x7CC. The names of its members and functions are
+// descriptive, but for those that SSX 3 has too.
 class cApplication : public cAppMan {
 public:
     cApplication(cExecutionMan* executionMan);
@@ -193,55 +193,37 @@ public:
     char* getBuildDate() { return BuildDate; }
 
     /* 0x030 */ cEffectsLoader* EffectsLoader;
-    // Descriptive name: The handle of the open archive of the animations, data/char/anm.big.
-    /* 0x034 */ int AnimBigFile; // the open archives: data/char/anm.big
-    // Descriptive name: The handle of the open archive of the characters' models, data/char/mdlps2.big.
+    // The open archives.
+    /* 0x034 */ int AnimBigFile; // data/char/anm.big
     /* 0x038 */ int CharModelBigFile; // data/char/mdlps2.big
-    // Descriptive name: The handle of the open archive of the boards' models, data/char/brdps2.big.
     /* 0x03C */ int BoardModelBigFile; // data/char/brdps2.big
-    // Descriptive name: The handle of the open archive of the characters' textures, data/char/texps2.big.
     /* 0x040 */ int CharTextureBigFile; // data/char/texps2.big
     /* 0x044 */ int mAudioBigFile; // data/audio/audio.big
     /* 0x048 */ int mMusicBigFile; // data/audio/music.big
     /* 0x04C */ int mSpeechBigFile; // data/audio/speech.big
-    // Descriptive name: The table of the game's texts in the chosen language, read from the locale file.
-    /* 0x050 */ void* TextTable; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
+    /* 0x050 */ void* TextTable; // the game's texts in the chosen language, as the locale file has them (cUnknownTextTable)
     /* 0x054 */ int TextTableSize; // the size of the buffer, which only grows
-    // Descriptive name: The language the game runs in.
-    /* 0x058 */ tLanguage Language; // the language
-    // Descriptive name: The font of the titles, data/fonts/title.sfn.
-    /* 0x05C */ cFont* TitleFont; // the title font
-    // Descriptive name: The font of the menus.
-    /* 0x060 */ cFont* MenuFont; // the menu font
+    /* 0x058 */ tLanguage Language;
+    /* 0x05C */ cFont* TitleFont; // data/fonts/title.sfn
+    /* 0x060 */ cFont* MenuFont; // data/fonts/menu.sfn
     /* 0x064 */ cModelNameList Unknown64;
-    /* 0x698 */ cUnknown23BB70 CourseArchive; // open while the course loads
-    // Descriptive name: The graphics manager.
+    /* 0x698 */ cBigFile CourseArchive; // open while the course loads
     /* 0x724 */ cGraphicsMan* GraphicsMan;
-    // Descriptive name: The pictures of the menus and the race display.
-    /* 0x728 */ cPictureMan* Pictures;
+    /* 0x728 */ cPictureMan* Pictures; // of the menus and the race display
     /* 0x72C */ cTransitionMan* TransitionMan;
-    /* 0x730 */ cGame* Game; // the running game
-    // Descriptive name: The front end's module while it runs, 0 otherwise.
-    /* 0x734 */ cFE3D* FE3D; // the front end's 3D module
+    /* 0x730 */ cGame* Game; // the race game, 0 if it isn't running
+    /* 0x734 */ cFE3D* FE3D; // the front end, 0 if it isn't running
     /* 0x738 */ int Unknown738;
-    // Descriptive name: Which module CreateModule makes next.
-    /* 0x73C */ int NextModule; // which module CreateModule makes next
-    // Descriptive name: The text with the build's date and time.
+    /* 0x73C */ int NextModule; // a tNextModule: which module CreateModule makes next
     /* 0x740 */ char BuildDate[0x80]; // the build's date and time
     /* 0x7C0 */ bool Unknown7C0;
     /* 0x7C4 */ bool Unknown7C4;
     /* 0x7C8 */ int Unknown7C8;
 };
 
-// The application object: the one running (cAppMan's constructor stores its this).
-
-// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in cAppMan::TheAppMan the
-// same way.
 inline cAppMan* cAppMan::getAppMan() { return cAppMan::TheAppMan; }
 
-// Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a
-// negative index gives a fixed default record.
-// Descriptive name: Returns the picture with this index.
-void* getPicture(void* base, int index);
+// Descriptive name: the picture with this index from cApplication::Pictures; a negative index gives a default one.
+void* getPicture(void* pictures, int index);
 
 #endif /* BX_APPMAN_H */

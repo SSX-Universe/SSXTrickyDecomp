@@ -117,16 +117,14 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
 // Descriptive name: a += b. The match needs it here, before the operator and before scaled.
 inline void translate(t4Vector& a, const t4Vector& b) { a += b; }
 
-// Descriptive name: v times scale. Defined after the operator that uses it, as t4Vector's below, so GCC keeps real calls to it;
-// retail has a copy at the end of the files that call it (the first at 0x102F80).
+// Descriptive name: v times scale. Defined after the operator that uses it, so that GCC keeps real calls, as retail has.
 inline t3Vector scaled(const t3Vector& v, float scale);
 inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 inline t3Vector scaled(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
-// These two are defined after the operators that use them, so that GCC keeps real calls there, as retail has (the first
-// copies are 0x137140 and 0x137108).
+// These two are defined after the operators that use them, so that GCC keeps real calls there, as retail has.
 inline float t3vect::operator*(const t3vect& v) const
 {
     return Vector.X * v.Vector.X + Vector.Y * v.Vector.Y + Vector.Z * v.Vector.Z;
@@ -155,11 +153,9 @@ struct __attribute__((aligned(16))) t4vect {
         /* 0x0 */ tQuadWord Quad;
     };
 
-    // A store through this float reference can't alias a pointer, so GCC keeps the vector's address in a register
-    // across it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
     float& operator[](int index) { return Array.M[index]; }
 
-    // The components, with the same effect (named x(), y(), z() and w() in the PSP build).
+    // The components (PSP names).
     float& x() { return Vector.X; }
     float& y() { return Vector.Y; }
     float& z() { return Vector.Z; }
@@ -169,7 +165,7 @@ struct __attribute__((aligned(16))) t4vect {
     const float& z() const { return Vector.Z; }
     const float& w() const { return Vector.W; }
 
-    // Retail copies a vector with one lq and one sq.
+    // A vector is copied as one quadword.
     t4vect& operator=(const t4vect& v)
     {
         Quad = v.Quad;
@@ -179,7 +175,6 @@ struct __attribute__((aligned(16))) t4vect {
 
 struct __attribute__((aligned(16))) t4Vector : t4vect {
     t4Vector(); // defined after tPose
-    // Retail also copies one with a single lq/sq when it returns one by value.
     t4Vector(const t4Vector& v)
     {
         Quad = v.Quad;
@@ -205,9 +200,7 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     }
 };
 
-// A quaternion, real part first (PSP name). Its product, setter and prerotateto are real functions in retail; the
-// product and the setter have more copies (0x1230F0 and 0x1231C0 in ai/boarder, 0x149F08), as inline functions get.
-// The functions that make a quaternion or use a t4Matrix are in math/quat.h.
+// A quaternion, real part first (PSP name). The functions that make a quaternion or use a t4Matrix are in math/quat.h.
 struct tquat {
     tquat();
     tquat(float w, float x, float y, float z)
@@ -239,13 +232,13 @@ struct tquat {
         Z += q.Z;
         return *this;
     }
-    inline tquat& operator*=(const tquat& q); // in line in cSpinControl::loseFocus
+    inline tquat& operator*=(const tquat& q);
     // Scales it to unit length, or makes it no rotation when it is all zero (PSP name).
     inline void normalize();
     inline void rotate(const t4Vector& axis, float angle); // turns it by an angle about a unit axis (PSP name)
     // Turns it by the turn from one vector to the other (PSP name).
     void prerotateto(const t4Vector& from, const t4Vector& to);
-    void rotateto(const t4Vector& from, const t4Vector& to); // 0x00250728 (PSP name)
+    void rotateto(const t4Vector& from, const t4Vector& to); // PSP name
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
     inline t3Vector xform(const t3Vector& v) const; // a vector rotated by it (PSP name)
     inline t4Vector xform(const t4Vector& v) const; // the same with w = 0 (SSX 3's)
@@ -256,8 +249,7 @@ struct tquat {
     inline void matrix(t4Matrix& m, const t4Vector& offset) const;
     inline void matrix(t4Matrix& m) const;
 
-    // Descriptive name: the three imaginary parts as a vector. The members are plain floats, not a t3Vector: stores
-    // through that one's union keep later loads below them, and retail has them above (cSpinControl::loseFocus).
+    // Descriptive name: the three imaginary parts as a vector.
     const t3Vector& imaginary() const { return reinterpret_cast<const t3Vector&>(X); }
 
     /* 0x0 */ float W;
@@ -269,19 +261,17 @@ struct tquat {
 // A position and a rotation (SSX 3 name).
 struct tPose {
     tPose() {}
-    tPose(const t4Matrix& m); // 0x002504F0
+    tPose(const t4Matrix& m);
     tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
     // Descriptive name: returns the rotation and the position as a matrix.
-    t4Matrix toMatrix() const; // as a matrix
+    t4Matrix toMatrix() const;
 
     /* 0x00 */ t4Vector P;
     /* 0x10 */ tquat Q;
 };
 
-// The empty constructors come after tPose on purpose. GCC keeps an inline function's code as it is where it's defined,
-// so tPose() has real calls to these two, while everything below has them in line. Retail shows that order in two places:
-// cRigidBody's constructor (0x1537D0) calls both for Pose but has those of its other vectors in line, and setupBody
-// calls both for its tPose.
+// The empty constructors come after tPose on purpose: tPose() has real calls to them in retail, while everything below
+// has them in line.
 inline t4Vector::t4Vector() {}
 
 // The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
@@ -297,15 +287,10 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
 }
 
 inline t4Vector operator*(const t4Vector& a, float scale);
-// Every component times scale. Defined before the operator it uses, so GCC keeps a real call to that one: retail has an
-// out-of-line copy of operator*(const t4Vector&, float) in 34 units (the first at 0x102F50), while `vector * float` itself
-// is inline everywhere.
+// Every component times scale. Defined before the operator it uses, so that GCC keeps a real call to that one, as retail has.
 inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 
-// EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
-// compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's have a
-// "memory" clobber; in Tricky GCC moves loads and stores across +, -, *, / and +=, -=, *= (cFE3DWidget's slot 8,
-// getMassProperties, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
+// EA's VU0 vector operators (SSX 3's). They have no "memory" clobber: retail moves loads and stores across them.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -379,7 +364,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
     return result;
 }
 
-// The match needs it here: ai/motion/wipeoutmotion has copies, written in the reverse order of the definitions.
+// Here because GCC writes the copies in ai/motion/wipeoutmotion in the reverse order of the definitions.
 inline tquat::tquat() {}
 
 inline t4Vector operator/(const t4Vector& a, float divisor)
@@ -398,7 +383,6 @@ inline t4Vector operator/(const t4Vector& a, float divisor)
     return result;
 }
 
-// Unlike operator/, this puts the quotient in vf5.
 inline t4Vector& operator/=(t4Vector& a, float divisor)
 {
     int bits;
@@ -415,7 +399,7 @@ inline t4Vector& operator/=(t4Vector& a, float divisor)
     return a;
 }
 
-// The dot product of all four components (t4vect::operator* in the PSP build).
+// The dot product of all four components.
 inline float operator*(const t4Vector& a, const t4Vector& b)
 {
     float result;
@@ -434,8 +418,7 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
-// The cross product of x, y and z, with w set to 0 (SSX 3's; t4vect::operator% in the PSP build). All 69 of Tricky's copies
-// have these six instructions.
+// The cross product of x, y and z, with w set to 0.
 inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -450,8 +433,7 @@ inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
-// The length, not a bitwise complement (t4vect::operator~ in the PSP build). The nop after cfc2 is in all of Tricky's
-// copies; SSX 3's have none.
+// The length, not a bitwise complement.
 inline float operator~(const t4Vector& a)
 {
     float result;
@@ -472,7 +454,7 @@ inline float operator~(const t4Vector& a)
     return result;
 }
 
-// The vector scaled to unit length (t4vect::operator! in the PSP build).
+// The vector scaled to unit length.
 inline t4Vector operator!(const t4Vector& a)
 {
     t4Vector result;
@@ -491,7 +473,7 @@ inline t4Vector operator!(const t4Vector& a)
     return result;
 }
 
-// A box from its lowest to its highest corner (SSX 3's, in its vector.h too). Size 0x20.
+// A box from its lowest to its highest corner (SSX 3's name). Size 0x20.
 struct tBoundBox {
     // Grows the box to take in the point.
     void add(const t4Vector& point)

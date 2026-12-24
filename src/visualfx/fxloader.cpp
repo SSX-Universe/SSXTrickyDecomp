@@ -1,7 +1,5 @@
 #include "common.h"
-#ifdef SKIP_ASM
 #include "bx/appman.h"
-#endif
 #include "shape.h"
 #include "filesys.h"
 #include "realmem.h"
@@ -12,8 +10,8 @@ struct tParticleTexture {
     /* 0x0 */ char Name[8];
     /* 0x8 */ eGMTexLockType LockType;
 };
-// Descriptive name: The names of the particles' textures.
-extern tParticleTexture kParticleTextures[38];
+// Descriptive name: the textures in the order of tEffectTexture.
+extern tParticleTexture kParticleTextures[FXTEX_COUNT];
 
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
@@ -25,7 +23,7 @@ INCLUDE_ASM("visualfx/fxloader", __14cEffectsLoader);
 cEffectsLoader::cEffectsLoader()
 {
     void* file = REAL__loadfileadr_("data/textures/particle.ssh", 0x10);
-    for (int i = 0; i < 38; i++) {
+    for (int i = 0; i < FXTEX_COUNT; i++) {
         const SHAPE* shape = SHAPE_locatez(file, kParticleTextures[i].Name);
         if (shape == 0) {
             Textures[i] = 0;
@@ -43,7 +41,7 @@ INCLUDE_ASM("visualfx/fxloader", _GLOBAL_$I$__14cEffectsLoader);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tParticleTexture kParticleTextures[38] = {
+tParticleTexture kParticleTextures[FXTEX_COUNT] = {
     { "part", GM_TEXTYPE_DYNAMIC },
     { "snfl", GM_TEXTYPE_DYNAMIC },
     { "clod", GM_TEXTYPE_DYNAMIC },
