@@ -30,10 +30,10 @@
 #include "stdio.h"
 #include "string.h"
 #include "path/pathsys.h"
+#include "sound/ssxSpeech.h"
 
 #include "ui/overlaycolours.h"
 
-extern int gReplayCameraOn;
 // Descriptive name: For each rider, the suffix of its own animations' names, or none.
 extern const char* kRiderAnimSuffix[]; // for each rider number, the suffix of the names of its own animations, or none
 // The jolt updateFade adds to the view (descriptive names in the comments).
@@ -45,19 +45,8 @@ extern bool gFadeRunning;
 extern float gFadeTime;
 extern float D_00336600;
 
-void PlayNarratorLines(cBXAudio* audio, int id);
-int PopPlayedNarratorLines(cBXAudio* audio);
-void SayRelations(cBXAudio* audio, cBoarder* rider, int kind);
-int IsNarratorPlaying(cBXAudio* audio);
-
-float angleDifference(float angle, float centre);
-float hermite(float from, float to, float fromSlope, float toSlope, float amount);
 // Descriptive name: finds the riders in the first two places, and those before and after the first in the list.
 void findLeaders(int* first, int* second, int* before, int* after);
-
-extern cBxCamera gReplayCamera;
-
-int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 
 // Descriptive name: t3Vector's operator/, which retail has in line here (and copies of from other files, 0x173160).
 static inline t3Vector divided(const t3Vector& v, float scale)
@@ -291,19 +280,19 @@ INCLUDE_ASM("camera/bxcamera", getViewNumber__9cBxCamera);
 #ifdef SKIP_ASM
 int cBxCamera::getViewNumber()
 {
-    int value = 1;
+    int value = kCameraView_ChaseNear;
     switch (Mode) {
-    case 2:
-        value = 0;
+    case kCameraMode_Board:
+        value = kCameraView_Board;
         break;
-    case 4:
-        value = 1;
+    case kCameraMode_ChaseNear:
+        value = kCameraView_ChaseNear;
         break;
-    case 5:
-        value = 2;
+    case kCameraMode_ChaseFar:
+        value = kCameraView_ChaseFar;
         break;
-    case 6:
-        value = 3;
+    case kCameraMode_ChaseOverHead:
+        value = kCameraView_ChaseOverHead;
         break;
     }
     return value;
@@ -344,24 +333,24 @@ INCLUDE_ASM("camera/bxcamera", applyView__9cBxCamera);
 void cBxCamera::applyView()
 {
     switch (Unknown000) {
-    case 0:
-        Mode = 2;
+    case kCameraView_Board:
+        Mode = kCameraMode_Board;
         stopScript(1);
         break;
-    case 1:
-        Mode = 4;
+    case kCameraView_ChaseNear:
+        Mode = kCameraMode_ChaseNear;
         stopScript(1);
         break;
-    case 2:
-        Mode = 5;
+    case kCameraView_ChaseFar:
+        Mode = kCameraMode_ChaseFar;
         stopScript(1);
         break;
-    case 3:
-        Mode = 6;
+    case kCameraView_ChaseOverHead:
+        Mode = kCameraMode_ChaseOverHead;
         stopScript(1);
         break;
     default:
-        Mode = 4;
+        Mode = kCameraMode_ChaseNear;
         stopScript(1);
         break;
     }
@@ -509,11 +498,11 @@ void cBxCamera::updateCamera(const char* name)
         camera.getPosition()->placeShot(&WantedShot, UnknownB68, Unknown004, 0);
     }
     switch (Mode) {
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case kCameraMode_Board:
+    case kCameraMode_ChaseEyes:
+    case kCameraMode_ChaseNear:
+    case kCameraMode_ChaseFar:
+    case kCameraMode_ChaseOverHead:
         // Retail reads Unknown210 here and does the same either way.
         if (Unknown210) {
             camera.getLook()->aimShot(&WantedShot, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
@@ -618,14 +607,14 @@ float gFadeTime = 0.0f;
 float D_00336600 = 0.0f;
 extern const char D_00382DE0[]; // empty
 tCamModeName kCameraModeNames[8] = {
-    { 1, "chase reverse" },
-    { 2, "chase board" },
-    { 3, "chase eyes" },
-    { 4, "chase near" },
-    { 5, "chase far" },
-    { 6, "chase over" },
-    { 8, "replay start" },
-    { 13, D_00382DE0 },
+    { kCameraMode_Reverse, "chase reverse" },
+    { kCameraMode_Board, "chase board" },
+    { kCameraMode_ChaseEyes, "chase eyes" },
+    { kCameraMode_ChaseNear, "chase near" },
+    { kCameraMode_ChaseFar, "chase far" },
+    { kCameraMode_ChaseOverHead, "chase over" },
+    { kCameraMode_Manual, "replay start" },
+    { kCameraMode_End, D_00382DE0 },
 };
 
 INCLUDE_ASM("camera/bxcamera", blendCameras__9cBxCameraPCcT1f);
@@ -731,15 +720,15 @@ int cBxCamera::blendTimed(const char* from, const char* to, float start, float t
     float amount = (time - start) / (end - start);
     if (0.0f < amount && amount < 1.0f) {
         switch (type) {
-        case 0:
+        case kCamEase_None:
             break;
-        case 1:
+        case kCamEase_In:
             amount = hermite(0.0f, 1.0f, 0.0f, 1.0f, amount);
             break;
-        case 2:
+        case kCamEase_InOut:
             amount = hermite(0.0f, 1.0f, 0.0f, 0.0f, amount);
             break;
-        case 3:
+        case kCamEase_Out:
             amount = hermite(0.0f, 1.0f, 1.0f, 0.0f, amount);
             break;
         }
@@ -850,7 +839,7 @@ void cBxCamera::stopScript(int arg)
         if (arg) {
             gpBXAudio->StopNarrator();
         }
-        if (libc__strcmp(Name, "chase near") || Mode != 4) {
+        if (libc__strcmp(Name, "chase near") || Mode != kCameraMode_ChaseNear) {
             restartView();
         }
     }
@@ -913,7 +902,7 @@ void cBxCamera::updateScript()
         }
         if (!done) {
             switch (director.Data->Cues[index].Type) {
-            case 0:
+            case kCue_Camera:
                 if (moved || (index == 0 && time == 0.0f)) {
                     if (libc__strcmp(Name, director.Data->Cues[index].Name) != 0) {
                         restartView();
@@ -921,43 +910,43 @@ void cBxCamera::updateScript()
                 }
                 useCamera(director.Data->Cues[index].Name);
                 break;
-            case 1:
+            case kCue_Blend:
             case 0x1C:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
                                      director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 0, 0);
                 break;
-            case 2:
+            case kCue_BlendValues:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
                                      director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 0);
                 break;
-            case 3:
+            case kCue_BlendValuesLongWay:
                 done = blendTimed(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start,
                                      current.Time,
                                      director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 1);
                 break;
-            case 4:
+            case kCue_Path:
                 if (moved || (index == 0 && time == 0.0f)) {
                     startPath(director.Data->Cues[index].Name, director.Data->Cues[index].Unknown18,
                                   director.Data->Cues[index].Unknown14);
                     return;
                 }
                 break;
-            case 5:
-                setMode(4);
+            case kCue_ChaseNear:
+                setMode(kCameraMode_ChaseNear);
                 break;
-            case 6:
-                setMode(5);
+            case kCue_ChaseFar:
+                setMode(kCameraMode_ChaseFar);
                 break;
-            case 0xA:
+            case kCue_RandomScript:
                 if (BXrand() % 100 < fabsf(director.Data->Cues[index].Unknown1C)) {
                     setScript(director.Data->Cues[index].Name);
                     updateScript();
                     return;
                 }
                 break;
-            case 0xB:
+            case kCue_CallScript:
                 if (Unknown048 < 16) {
                     Unknown064[Unknown048++] = Unknown04C;
                     setScript(director.Data->Cues[index].Name);
@@ -977,13 +966,13 @@ void cBxCamera::updateScript()
             case 9:
                 Unknown038 = false;
                 break;
-            case 0xD:
+            case kCue_Restart:
                 restartView();
                 break;
-            case 0xE:
+            case kCue_StartScene:
                 startScene(&director.Data->Cues[index]);
                 break;
-            case 0xF:
+            case kCue_StopScene:
                 stopScene();
                 break;
             case 0xC:
@@ -997,7 +986,7 @@ void cBxCamera::updateScript()
             case 0x19:
                 UnknownEAC = false;
                 break;
-            case 0x20:
+            case kCue_Stop:
                 Unknown034 = 0;
                 stopScript(1);
                 return;
@@ -1012,7 +1001,7 @@ void cBxCamera::updateScript()
                     return;
                 }
                 break;
-            case 0x1B:
+            case kCue_StopAfterFinish:
                 if (Targets[0].Boarder && !Targets[0].Boarder->LapsLeft) {
                     stopScript(1);
                     return;
@@ -1028,20 +1017,20 @@ void cBxCamera::updateScript()
                 Unknown424 = director.Data->Cues[index].Unknown1C;
                 Unknown420 = true;
                 break;
-            case 0x17:
+            case kCue_Fade:
                 gFadeRunning = true;
                 gFadeTime = 0.0f;
                 D_00336600 = 0.5f;
                 break;
-            case 0x21:
+            case kCue_Narrate:
                 if (!IsNarratorPlaying(gpBXAudio)) {
                     PlayNarratorLines(gpBXAudio, director.Data->Cues[index].Unknown28);
                 }
                 break;
-            case 0x22:
+            case kCue_StopNarrator:
                 gpBXAudio->StopNarrator();
                 break;
-            case 0x28:
+            case kCue_WaitForNarrator:
                 Unknown044 = true;
                 break;
             case 0x29:
@@ -1053,7 +1042,7 @@ void cBxCamera::updateScript()
             case 0x2B:
                 SayRelations(gpBXAudio, Targets[0].Boarder, 1);
                 break;
-            case 0x25: {
+            case kCue_ScriptByNumber: {
                 char name[32];
                 sprintf(name, "CameraScript_%d", director.Data->Cues[index].Unknown28);
                 restartScript(name);
@@ -1211,7 +1200,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
                 used[after] = 1;
             } else if (who < 26) {
                 if (who >= 14) {
-                    int found = riderOfCharacter(who - 14);
+                    int found = riderOfCharacter(who - kCamActor_FirstCharacter);
                     if (found != -1) {
                         used[found] = 1;
                     }
@@ -1233,32 +1222,32 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
             int rider = -1;
             int who = scene.Data->Actors[i].Who;
             switch (who) {
-            case 0:
+            case kCamActor_Player1:
                 if (first != -1) {
                     rider = first;
                 }
                 break;
-            case 10:
+            case kCamActor_Player2:
                 if (second != -1) {
                     rider = second;
                 }
                 break;
-            case 11:
+            case kCamActor_BeforePlayer1:
                 if (before != -1) {
                     rider = before;
                 }
                 break;
-            case 12:
+            case kCamActor_AfterPlayer1:
                 if (after != -1) {
                     rider = after;
                 }
                 break;
-            case 13:
+            case kCamActor_OtherRider:
                 if (others[next] != -1) {
                     rider = others[next++];
                 }
                 break;
-            case 14:
+            case kCamActor_FirstCharacter:
             case 15:
             case 16:
             case 17:
@@ -1270,7 +1259,7 @@ void cBxCamera::startScene(tCamDirectorCue* cue)
             case 23:
             case 24:
             case 25:
-                rider = riderOfCharacter(who - 14);
+                rider = riderOfCharacter(who - kCamActor_FirstCharacter);
                 break;
             }
             if (rider != -1) {
@@ -1363,9 +1352,6 @@ static inline bool isReplayIdle(cReplay* replay)
     return replay->State != kPlaybackInput && !replay->isEndOfPlayback();
 }
 
-void* getFirstRecord(void** file, int kind);              // the file's first record of the kind
-void* getNextRecord(void** file, void* record, int kind); // the one after it
-
 void cBxCamera::update()
 {
     int i = 0;
@@ -1386,7 +1372,7 @@ void cBxCamera::update()
             while (data) {
                 CamRegion region(data);
                 if ((!single && region.isUnknown164() == true) ||
-                    (single == 1 && Mode == 7 && region.isUnknown168() == true)) {
+                    (single == 1 && Mode == kCameraMode_Demo && region.isUnknown168() == true)) {
                     int skip = 0;
                     cBoarder* boarder = Targets[region.Data->Unknown154].Boarder;
                     if (boarder) {
@@ -1439,7 +1425,8 @@ void cBxCamera::update()
     }
 
     int mode = Mode;
-    if (mode != 1 && !gReplayCameraOn && Targets[0].Boarder && Targets[0].Boarder->ControlState != CS_GetupFromSit) {
+    if (mode != kCameraMode_Reverse && !gReplayCameraOn && Targets[0].Boarder &&
+        Targets[0].Boarder->ControlState != CS_GetupFromSit) {
         if (!UnknownEB4 && (Targets[0].Boarder->getUnknown424() == 5 ||
                             Targets[0].Boarder->getUnknown424() == 6)) {
             Unknown020 += 0.029166667f;
@@ -1459,22 +1446,22 @@ void cBxCamera::update()
 
     const char* name = "replay cam";
     if (!gReplayCameraOn) {
-        for (int i = 0; kCameraModeNames[i].Mode != 13; i++) {
+        for (int i = 0; kCameraModeNames[i].Mode != kCameraMode_End; i++) {
             if (kCameraModeNames[i].Mode == mode) {
                 name = kCameraModeNames[i].Name;
             }
         }
     }
     switch (mode) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case kCameraMode_Reverse:
+    case kCameraMode_Board:
+    case kCameraMode_ChaseEyes:
+    case kCameraMode_ChaseNear:
+    case kCameraMode_ChaseFar:
+    case kCameraMode_ChaseOverHead:
         useCameraIfFree(name);
         break;
-    case 10: {
+    case kCameraMode_ManualTarget: {
         {
         const tCamShot* shot = gpManualCamera->getSharedShot();
         CamCamera camera("manual target");
@@ -1486,10 +1473,10 @@ void cBxCamera::update()
         useCameraIfFree("manual target");
         break;
     }
-    case 8:
+    case kCameraMode_Manual:
         useCameraIfFree("replay cam");
         break;
-    case 7:
+    case kCameraMode_Demo:
     case 9:
     default:
         useCameraIfFree("chase far");
@@ -1502,22 +1489,22 @@ INCLUDE_ASM("camera/bxcamera", changeMode__9cBxCamerai);
 #ifdef SKIP_ASM
 void cBxCamera::changeMode(int back)
 {
-    if (!Unknown034 && Mode != 1) {
+    if (!Unknown034 && Mode != kCameraMode_Reverse) {
         if (back) {
             Mode--;
-            if (Mode == 3) {
+            if (Mode == kCameraMode_ChaseEyes) {
                 Mode--;
             }
-            if (Mode < 2) {
-                Mode = 6;
+            if (Mode < kCameraMode_Board) {
+                Mode = kCameraMode_ChaseOverHead;
             }
         } else {
             Mode++;
-            if (Mode == 3) {
+            if (Mode == kCameraMode_ChaseEyes) {
                 Mode++;
             }
-            if (Mode > 6) {
-                Mode = 2;
+            if (Mode > kCameraMode_ChaseOverHead) {
+                Mode = kCameraMode_Board;
             }
         }
         Unknown004 = 1;
@@ -1542,11 +1529,11 @@ INCLUDE_ASM("camera/bxcamera", setEyesView__9cBxCamerai);
 void cBxCamera::setEyesView(int value)
 {
     if (!Unknown034 && !gReplayCameraOn) {
-        if (value == 1 && Mode != 3) {
+        if (value == 1 && Mode != kCameraMode_ChaseEyes) {
             PreviousMode = Mode;
             Unknown020 = 0.0f;
-            setMode(3);
-        } else if (value == 0 && Mode == 3) {
+            setMode(kCameraMode_ChaseEyes);
+        } else if (value == 0 && Mode == kCameraMode_ChaseEyes) {
             setMode(PreviousMode);
         }
     }

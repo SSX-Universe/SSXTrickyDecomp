@@ -102,7 +102,7 @@ struct CODEXABOUT {
 {\
     int i = amt/16;\
     int intval = (val<<24)|(val<<16)|(val<<8)|val;\
-    int* lptr = (int*)ptr;\
+    int* lptr = reinterpret_cast<int*>(ptr);\
 \
     while (i)\
     {\

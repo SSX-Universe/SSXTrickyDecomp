@@ -102,8 +102,8 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
         }
     }
     text[length++] = ' ';
-    if (trick->Grab != 26) {
-        int buttons = input->Unknown1CC[trick->Grab];
+    if (trick->Grab != kIS_NoGrab) {
+        int buttons = input->ShownButtons[trick->Grab];
         if (buttons != -1) {
             for (unsigned int i = 0; i < 12; i++) {
                 if (buttons & kButtonCharacters[i].Mask) {
@@ -115,7 +115,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
     if (trick->Unknown10) {
         length += sprintf(text + length, "+");
         int count = 0;
-        int buttons = input->Unknown1CC[32];
+        int buttons = input->ShownButtons[kIS_Tweak];
         for (unsigned int i = 0; i < 12; i++) {
             if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {
@@ -134,9 +134,9 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
             text[length++] = ')';
         }
     }
-    if (trick->NextGrab != 26) {
+    if (trick->NextGrab != kIS_NoGrab) {
         length += sprintf(text + length, " TO ");
-        int buttons = input->Unknown1CC[trick->NextGrab];
+        int buttons = input->ShownButtons[trick->NextGrab];
         if (buttons != -1) {
             for (unsigned int i = 0; i < 12; i++) {
                 if (buttons & kButtonCharacters[i].Mask) {
@@ -148,7 +148,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
     if (trick->Unknown12) {
         length += sprintf(text + length, "+");
         int count = 0;
-        int buttons = input->Unknown1CC[32];
+        int buttons = input->ShownButtons[kIS_Tweak];
         for (unsigned int i = 0; i < 12; i++) {
             if (buttons & kButtonCharacters[i].Mask) {
                 if (count == 1) {

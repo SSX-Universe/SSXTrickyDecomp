@@ -248,8 +248,8 @@ void loadCourse(cCourseData* obj, int course)
                                               kSpecularMaps[map * 2 + 1].LockType);
     }
     REAL__MEM_free(maps);
-    graphicsMan->Unknown648 = environment;
-    graphicsMan->Unknown644 = specular;
+    graphicsMan->EnvMapTexture2 = environment;
+    graphicsMan->EnvMapTexture = specular;
 
     const char* name = "ssxfe";
     if (course != -1) {
@@ -591,7 +591,7 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == kGameModePracticeShowoff || gGameData.Roster.getMode() == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
@@ -648,13 +648,13 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
         if (inode->NumModelsAndGemsInside) {
             tInstanceRecord** refs = inode->Models;
             int count = inode->NumModelsInside;
-            if (gGameData.Roster.getMode() == 3 || gGameData.Roster.getMode() == 5) {
+            if (gGameData.Roster.getMode() == kGameModePracticeShowoff || gGameData.Roster.getMode() == kGameModeCircuitShowoff) {
                 count = inode->NumModelsAndGemsInside;
             }
             for (int j = 0; j < count; j++, refs++) {
                 tInstanceRecord* inst = *refs;
                 inst->m_iFlags &= 0xFFFFFEFF;
-                if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == 5) {
+                if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                     continue;
                 }
                 int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 2);

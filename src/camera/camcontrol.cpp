@@ -27,7 +27,7 @@
 #ifdef SKIP_ASM
 CamAnimation D_003366A0[8]; // of the riders a camera scene places
 // Descriptive name: the mode of the replay camera.
-int gReplayCameraMode = 7;
+int gReplayCameraMode = kCameraMode_Demo;
 cBxCamera gReplayCamera; // the replay camera
 int gReplayCameraRider; // the rider the replay camera follows
 int gReplayCameraOn; // whether the replay camera is on
@@ -49,8 +49,6 @@ extern int gNumPlayerCameras;
 extern cBxCamera* gPlayerCameras[];
 #endif
 
-
-float angleDifference(float angle, float centre);
 
 // Descriptive name: loads the camera files if they are still to be loaded.
 void loadPendingCameraFiles();
@@ -75,7 +73,7 @@ cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
     gCameraFilesPending = 1;
     loadPendingCameraFiles();
     gReplayCameraOn = 0;
-    gReplayCameraMode = 7;
+    gReplayCameraMode = kCameraMode_Demo;
     gReplayCameraRider = 0;
 }
 #endif
@@ -214,7 +212,7 @@ void startReplayCamera(int on, int player)
             player = 0;
         }
         setReplayCamera(0.0f, 0.0f, 10.0f, 1.0f, ai->Players[player]->AIIndex, 0);
-        setReplayCameraMode(7);
+        setReplayCameraMode(kCameraMode_Demo);
     }
 }
 #endif
@@ -225,10 +223,10 @@ void nextReplayCamera(int)
 {
     gReplayCameraMode++;
     if (gReplayCameraMode >= 9) {
-        gReplayCameraMode = 1;
+        gReplayCameraMode = kCameraMode_Reverse;
     }
-    if (gReplayCameraMode == 3) {
-        gReplayCameraMode = 4;
+    if (gReplayCameraMode == kCameraMode_ChaseEyes) {
+        gReplayCameraMode = kCameraMode_ChaseNear;
     }
     setReplayCameraMode(gReplayCameraMode);
 }
@@ -246,14 +244,14 @@ INCLUDE_ASM("camera/camcontrol", setReplayCameraMode__Fi);
 #ifdef SKIP_ASM
 void setReplayCameraMode(int mode)
 {
-    if (mode < 1 || mode > 8) {
-        mode = 7;
+    if (mode < kCameraMode_Reverse || mode > kCameraMode_Manual) {
+        mode = kCameraMode_Demo;
     }
     gReplayCameraMode = mode;
     gReplayCamera.setMode(mode);
     gReplayCamera.stopScript(1);
     const char* name = "replay start";
-    for (int i = 0; kCameraModeNames[i].Mode != 13; i++) {
+    for (int i = 0; kCameraModeNames[i].Mode != kCameraMode_End; i++) {
         if (kCameraModeNames[i].Mode == mode) {
             name = kCameraModeNames[i].Name;
         }
@@ -334,31 +332,31 @@ void moveReplayCamera(int command, float scale)
     int rider;
     getReplayCamera(&a, &b, &c, &d, &rider);
     switch (command) {
-    case 0:
+    case kReplayCamera_TurnLeft:
         a -= angle;
         break;
-    case 1:
+    case kReplayCamera_TurnRight:
         a += angle;
         break;
-    case 2:
+    case kReplayCamera_TurnUp:
         b -= angle;
         break;
-    case 3:
+    case kReplayCamera_TurnDown:
         b += angle;
         break;
-    case 8:
+    case kReplayCamera_Closer:
         c -= distance;
         break;
-    case 9:
+    case kReplayCamera_Farther:
         c += distance;
         break;
-    case 6:
+    case kReplayCamera_ZoomIn:
         d -= zoom;
         break;
-    case 7:
+    case kReplayCamera_ZoomOut:
         d += zoom;
         break;
-    case 4:
+    case kReplayCamera_NextRider:
         rider++;
         if (rider >= cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated) {
             rider = 0;
@@ -366,7 +364,7 @@ void moveReplayCamera(int command, float scale)
         gReplayCamera.restartView();
         gPlayerCameras[0]->restartView();
         break;
-    case 5:
+    case kReplayCamera_PreviousRider:
         rider--;
         if (rider < 0) {
             rider = cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated - 1;

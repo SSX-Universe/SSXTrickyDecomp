@@ -97,11 +97,11 @@ void cFE3DStateTitle::onCreateScreen()
         Unknown58->setPosition(20.0f, 428.0f, 0.0f, 1.0f);
     }
     addWidgetToEnd(Unknown58);
-    createButtons(2, 0);
-    enableButtons(2);
+    createButtons(kCommand_Select, 0);
+    enableButtons(kCommand_Select);
     Buttons->DrawLayer = 2;
     Buttons->setPosition(Buttons->Position.Vector.X, 428.0f, 0.0f, 1.0f);
-    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(getButton(2))->Entry)->setTextScale(0.8f);
+    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(getButton(kCommand_Select))->Entry)->setTextScale(0.8f);
     Buttons->format();
     addWidgetToEnd(Buttons);
     finishList();
@@ -149,7 +149,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onOpened__15cFE3DStateTitle);
 #ifdef SKIP_ASM
 void cFE3DStateTitle::onOpened()
 {
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(0);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_Title);
 }
 #endif
 
@@ -196,27 +196,27 @@ cFE3DState* cFE3DStateDVDContent::createNextState()
     cFE3DStateVideo* state = new ("f3stvid", 0) cFE3DStateVideo;
     if (FocusedWidget == Menu) {
         switch (selected->ID) {
-        case 0:
+        case kDVDEntry_SSX:
             state->setFileName("data/video/evolve.mpc");
             break;
-        case 1:
+        case kDVDEntry_Tricks:
             state->setFileName("data/video/tricks.mpc");
             break;
-        case 2:
+        case kDVDEntry_Tracks:
             state->setFileName("data/video/tracks.mpc");
             break;
-        case 3:
+        case kDVDEntry_Characters:
             state->setFileName("data/video/charactr.mpc");
             break;
-        case 6:
+        case kDVDEntry_Audio:
             state->setFileName("data/video/audio.mpc");
             break;
-        case 5:
+        case kDVDEntry_Music:
             state->setFileName("data/video/music.mpc");
             break;
-        case 4:
-        case 7:
-        case 8:
+        case kDVDEntry_Voices:
+        case kDVDEntry_Jukebox:
+        case kDVDEntry_Demos:
             break;
         }
     } else if (FocusedWidget == Unknown6C) {
@@ -273,19 +273,19 @@ void cFE3DStateDVDContent::onCreateScreen()
         icon->setTween(5, reinterpret_cast<const t4Vector&>(colour), kFrontEndTweenFrames, 1);
         addWidgetToEnd(icon);
     }
-    createButtons(0xE, 0);
+    createButtons(kCommand_Select | kCommand_PlayVideo | kCommand_Previous, 0);
     Buttons->DrawLayer = 2;
     cFE3DWEntry* entry;
-    entry = static_cast<cFE3DWEntry*>(getButton(2));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Select));
     entry->Entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    entry = static_cast<cFE3DWEntry*>(getButton(4));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_PlayVideo));
     entry->Entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    entry = static_cast<cFE3DWEntry*>(getButton(8));
+    entry = static_cast<cFE3DWEntry*>(getButton(kCommand_Previous));
     entry->Entry->unknownSlot9(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(entry->Entry)->setShadow(0);
-    enableButtons(0xA);
+    enableButtons(kCommand_Select | kCommand_Previous);
     {
         t4Vector position(Buttons->Position.Vector.X, 425.0f, 0.0f, 0.0f);
         Buttons->setPosition(position);
@@ -502,7 +502,7 @@ void cFE3DStateDVDContent::onCreateScreen()
     Unknown64->setAsciiString("TEST");
     Unknown64->setVisible(0);
     addWidgetToEnd(Unknown64);
-    UnknownA8 = 1;
+    UnknownA8 = kDVDStep_ShowMenu;
     Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Menu)->List.getByIndex(0));
     Unknown94->setActive(1);
     Unknown94->TweenReversed = 0;
@@ -562,43 +562,43 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
     int first = 0;
     int last = 0;
     switch (id) {
-    case 0:
+    case RIDER_EDDIE:
         first = kDVDCharVoiceEddieFirst;
         last = kDVDCharVoiceEddieLast;
         break;
-    case 2:
+    case RIDER_LUTHER:
         first = kDVDCharVoiceLutherFirst;
         last = kDVDCharVoiceLutherLast;
         break;
-    case 3:
+    case RIDER_MAC:
         first = kDVDCharVoiceMacFirst;
         last = kDVDCharVoiceMacLast;
         break;
-    case 4:
+    case RIDER_MOBY:
         first = kDVDCharVoiceMobyFirst;
         last = kDVDCharVoiceMobyLast;
         break;
-    case 5:
+    case RIDER_ZOE:
         first = kDVDCharVoiceZoeFirst;
         last = kDVDCharVoiceZoeLast;
         break;
-    case 7:
+    case RIDER_ELISE:
         first = kDVDCharVoiceEliseFirst;
         last = kDVDCharVoiceEliseLast;
         break;
-    case 8:
+    case RIDER_PSYMON:
         first = kDVDCharVoicePsymonFirst;
         last = kDVDCharVoicePsymonLast;
         break;
-    case 9:
+    case RIDER_SEEIAH:
         first = kDVDCharVoiceSeeiahFirst;
         last = kDVDCharVoiceSeeiahLast;
         break;
-    case 10:
+    case RIDER_BRODI:
         first = kDVDCharVoiceBrodiFirst;
         last = kDVDCharVoiceBrodiLast;
         break;
-    case 11:
+    case RIDER_MARISOL:
         first = kDVDCharVoiceMarisolFirst;
         last = kDVDCharVoiceMarisolLast;
         break;
@@ -918,9 +918,9 @@ void cFE3DStateDVDContent::onUpdate()
         if (!Unknown94->Active || progress >= 0.5f) {
             if (Unknown94->Next->isSentinel()) {
                 switch (UnknownA8) {
-                case 1:
+                case kDVDStep_ShowMenu:
                     if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-                        UnknownA8 = 0;
+                        UnknownA8 = kDVDStep_None;
                         setFocusedWidget(Menu);
                     }
                     func_002994C8(kFEDVDContent);
@@ -929,14 +929,14 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown80[2]->setVisible(1);
                     Unknown80[3]->setVisible(1);
                     break;
-                case 2:
-                    if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == 4) {
-                        UnknownA8 = 3;
+                case kDVDStep_LeaveMenu:
+                    if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == kDVDEntry_Voices) {
+                        UnknownA8 = kDVDStep_ShowRiders;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
                         loadDVDPictures(cAppMan::TheAppMan->Pictures, 3, 1);
                         func_00262548(&cAppMan::TheAppMan->FE3D->Unknown70);
-                    } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == 7) {
-                        UnknownA8 = 8;
+                    } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == kDVDEntry_Jukebox) {
+                        UnknownA8 = kDVDStep_ShowJukebox;
                         Unknown94 = static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
                         func_00262588(&cAppMan::TheAppMan->FE3D->Unknown70);
@@ -945,8 +945,8 @@ void cFE3DStateDVDContent::onUpdate()
                         static_cast<cFE3DWidget*>(
                             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed =
                             0;
-                    } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == 8) {
-                        UnknownA8 = 10;
+                    } else if (static_cast<cFE3DMenu*>(Menu)->Selected->ID == kDVDEntry_Demos) {
+                        UnknownA8 = kDVDStep_ShowDemos;
                         Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
                         func_002625C8(&cAppMan::TheAppMan->FE3D->Unknown70);
                     }
@@ -957,9 +957,9 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown94->setActive(1);
                     Unknown94->TweenReversed = 0;
                     break;
-                case 3:
+                case kDVDStep_ShowRiders:
                     if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-                        UnknownA8 = 0;
+                        UnknownA8 = kDVDStep_None;
                         Unknown94 = 0;
                         setFocusedWidget(Unknown68);
                         func_002994C8(kFEDVDVoices);
@@ -967,9 +967,9 @@ void cFE3DStateDVDContent::onUpdate()
                         Unknown60->TweenReversed = 0;
                     }
                     break;
-                case 8:
+                case kDVDStep_ShowJukebox:
                     if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-                        UnknownA8 = 0;
+                        UnknownA8 = kDVDStep_None;
                         Unknown94 = 0;
                         setFocusedWidget(Unknown70);
                         UnknownA0->setVisible(1);
@@ -981,23 +981,23 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown60->setActive(1);
                     Unknown60->TweenReversed = 0;
                     break;
-                case 5:
-                case 9:
-                case 11:
+                case kDVDStep_RidersToMenu:
+                case kDVDStep_LeaveJukebox:
+                case kDVDStep_LeaveDemos:
                     Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Menu)->List.getByIndex(0));
                     Unknown94->setActive(1);
                     Unknown94->TweenReversed = 0;
                     func_00299688();
-                    if (UnknownA8 != 11) {
+                    if (UnknownA8 != kDVDStep_LeaveDemos) {
                         Unknown60->setActive(1);
                         Unknown60->TweenReversed = 1;
                     }
-                    UnknownA8 = 1;
+                    UnknownA8 = kDVDStep_ShowMenu;
                     UnknownA0->setVisible(0);
                     UnknownA4->setVisible(0);
                     break;
-                case 4:
-                    UnknownA8 = 6;
+                case kDVDStep_LeaveRiders:
+                    UnknownA8 = kDVDStep_ShowVideos;
                     Unknown94 = static_cast<cFE3DWidget*>(Unknown6C->List.getByIndex(0));
                     Unknown94->setActive(1);
                     Unknown94->TweenReversed = 0;
@@ -1006,16 +1006,16 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown60->setActive(1);
                     Unknown60->TweenReversed = 1;
                     break;
-                case 6:
-                    UnknownA8 = 0;
+                case kDVDStep_ShowVideos:
+                    UnknownA8 = kDVDStep_None;
                     Unknown94 = 0;
                     setFocusedWidget(Unknown6C);
                     func_002995A8(kDVDRiderNames[Unknown68->Selected->ID]);
                     Unknown60->setActive(1);
                     Unknown60->TweenReversed = 0;
                     break;
-                case 7:
-                    UnknownA8 = 3;
+                case kDVDStep_LeaveVideos:
+                    UnknownA8 = kDVDStep_ShowRiders;
                     Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
                     Unknown94->setActive(1);
                     Unknown94->TweenReversed = 0;
@@ -1023,8 +1023,8 @@ void cFE3DStateDVDContent::onUpdate()
                     Unknown60->setActive(1);
                     Unknown60->TweenReversed = 1;
                     break;
-                case 10:
-                    UnknownA8 = 0;
+                case kDVDStep_ShowDemos:
+                    UnknownA8 = kDVDStep_None;
                     Unknown94 = 0;
                     setFocusedWidget(Unknown74);
                     func_002994C8(kFEDVDDemos);
@@ -1035,7 +1035,7 @@ void cFE3DStateDVDContent::onUpdate()
                 Unknown94 = static_cast<cFE3DWidget*>(last->Next);
                 Unknown94->setActive(1);
                 Unknown94->setTweenReversed(last->isTweenReversed());
-                if (UnknownA8 == 8 || UnknownA8 == 9) {
+                if (UnknownA8 == kDVDStep_ShowJukebox || UnknownA8 == kDVDStep_LeaveJukebox) {
                     cFE3DMenu* column = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1));
                     cFE3DWidget* entry = static_cast<cFE3DWidget*>(column->getByIndex(Unknown94->getIndex()));
                     if (entry) {
@@ -1216,44 +1216,44 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (FocusedWidget == Unknown68) {
         UnknownAC = -5;
         switch (next->ID) {
-        case 0:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x47);
+        case RIDER_EDDIE:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceEddie);
             UnknownAC = 0x71;
             break;
-        case 2:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x46);
+        case RIDER_LUTHER:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceLuther);
             UnknownAC = 0x72;
             break;
-        case 3:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x43);
+        case RIDER_MAC:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMac);
             UnknownAC = 0x73;
             break;
-        case 4:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x44);
+        case RIDER_MOBY:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMoby);
             UnknownAC = 0x74;
             break;
-        case 5:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x4b);
+        case RIDER_ZOE:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceZoe);
             UnknownAC = 0x75;
             break;
-        case 7:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x4a);
+        case RIDER_ELISE:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceElise);
             UnknownAC = 0x76;
             break;
-        case 8:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x4c);
+        case RIDER_PSYMON:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoicePsymon);
             UnknownAC = 0x77;
             break;
-        case 9:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x4d);
+        case RIDER_SEEIAH:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceSeeiah);
             UnknownAC = 0x78;
             break;
-        case 10:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x4e);
+        case RIDER_BRODI:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceBrodi);
             UnknownAC = 0x79;
             break;
-        case 11:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x49);
+        case RIDER_MARISOL:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_VoiceMarisol);
             UnknownAC = 0x7a;
             break;
         }
@@ -1273,40 +1273,40 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     }
     if (FocusedWidget == Menu) {
         switch (next->ID) {
-        case 3:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3d);
+        case kDVDEntry_Characters:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDCharacters);
             UnknownB0 = 0x6b;
             break;
-        case 7:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x41);
+        case kDVDEntry_Jukebox:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDJukebox);
             UnknownB0 = 0x6f;
             break;
-        case 0:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3a);
+        case kDVDEntry_SSX:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDSSX);
             UnknownB0 = 0x68;
             break;
-        case 6:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x40);
+        case kDVDEntry_Audio:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDAudio);
             UnknownB0 = 0x6e;
             break;
-        case 5:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3f);
+        case kDVDEntry_Music:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDMusic);
             UnknownB0 = 0x6d;
             break;
-        case 1:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3c);
+        case kDVDEntry_Tricks:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTricks);
             UnknownB0 = 0x6a;
             break;
-        case 4:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3e);
+        case kDVDEntry_Voices:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDVoices);
             UnknownB0 = 0x6c;
             break;
-        case 2:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x3b);
+        case kDVDEntry_Tracks:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDTracks);
             UnknownB0 = 0x69;
             break;
-        case 8:
-            cAppMan::TheAppMan->FE3D->Sound->sayLine(0x42);
+        case kDVDEntry_Demos:
+            cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_DVDDemos);
             UnknownB0 = 0x70;
             break;
         }
@@ -1338,15 +1338,15 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateDVDContentP11cFE3DWidge
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
 {
-    if (UnknownA8 != 0) {
+    if (UnknownA8 != kDVDStep_None) {
         return;
     }
     if (FocusedWidget == Menu) {
         switch (widget->ID) {
-        case 4:
-        case 7:
-        case 8:
-            UnknownA8 = 2;
+        case kDVDEntry_Voices:
+        case kDVDEntry_Jukebox:
+        case kDVDEntry_Demos:
+            UnknownA8 = kDVDStep_LeaveMenu;
             Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
             Unknown94->TweenReversed = 1;
             Unknown94->setActive(1);
@@ -1356,24 +1356,24 @@ void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
             Unknown7C->setActive(1);
             cAppMan::TheAppMan->FE3D->Sound->playSound(1);
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-        case 6:
+        case kDVDEntry_SSX:
+        case kDVDEntry_Tricks:
+        case kDVDEntry_Tracks:
+        case kDVDEntry_Characters:
+        case kDVDEntry_Music:
+        case kDVDEntry_Audio:
             cFE3DState::onSelect(widget);
             break;
         }
     } else if (FocusedWidget == Unknown68) {
         int id = widget->ID;
-        UnknownA8 = 4;
+        UnknownA8 = kDVDStep_LeaveRiders;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
         setFocusedWidget(0);
         createRiderExtras(id);
-        enableButtons(0xC);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous);
         Unknown78->TweenReversed = 1;
         Unknown78->setActive(1);
     } else if (FocusedWidget == Unknown70) {
@@ -1395,7 +1395,7 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         return;
     }
     if (FocusedWidget == Unknown68) {
-        UnknownA8 = 5;
+        UnknownA8 = kDVDStep_RidersToMenu;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
@@ -1403,15 +1403,15 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
         Unknown78->setActive(1);
         loadDVDPictures(cAppMan::TheAppMan->Pictures, 2, 1);
     } else if (FocusedWidget == Unknown6C) {
-        UnknownA8 = 7;
+        UnknownA8 = kDVDStep_LeaveVideos;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
         Unknown64->setVisible(0);
-        enableButtons(10);
+        enableButtons(kCommand_Select | kCommand_Previous);
     } else if (FocusedWidget == Unknown70) {
         cAppMan::TheAppMan->FE3D->Sound->endJukebox();
-        UnknownA8 = 9;
+        UnknownA8 = kDVDStep_LeaveJukebox;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
@@ -1419,7 +1419,7 @@ void cFE3DStateDVDContent::onBack(cFE3DWidget* widget)
             static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->TweenReversed = 1;
         static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->setActive(1);
     } else if (FocusedWidget == Unknown74) {
-        UnknownA8 = 11;
+        UnknownA8 = kDVDStep_LeaveDemos;
         Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(FocusedWidget)->List.getByIndex(0));
         Unknown94->TweenReversed = 1;
         Unknown94->setActive(1);
@@ -1449,11 +1449,11 @@ cFE3DState* cFE3DStateModeSelect::createNextState()
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int selection = getUnknown3C(this)->Selected->ID;
     cFE3DState* state = 0;
-    if (selection == 1) {
+    if (selection == kModeSelect_SingleEvent) {
         state = scene->createNumPlayers(this);
-    } else if (selection == 0) {
+    } else if (selection == kModeSelect_Practice) {
         state = new ("f3stevsel", 0) cFE3DStateEventSel;
-    } else if (selection == 2) {
+    } else if (selection == kModeSelect_WorldCircuit) {
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
     }
@@ -1465,7 +1465,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::onCreateScreen()
 {
-    createScreen(105.0f, kFETitleSelectMode, 0x200A);
+    createScreen(105.0f, kFETitleSelectMode, kCommand_Select | kCommand_Previous | kCommand_Options);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 1, 0);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 0, 3);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 6, 3);
@@ -1503,16 +1503,16 @@ void cFE3DStateModeSelect::onGainFocus(cFE3DState* other)
         switch (gGameData.Roster.Mode) {
         case kGameModePracticeFreeride:
         case kGameModeLesson:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(0);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_Practice);
             break;
         case kGameModePracticeRace:
         case kGameModePracticeShowoff:
         case kGameModePracticeTimedRace:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(1);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_SingleEvent);
             break;
         case kGameModeCircuitRace:
         case kGameModeCircuitShowoff:
-            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(2);
+            static_cast<cFE3DMenu*>(Menu)->setSelectedByIndex(kModeSelect_WorldCircuit);
             break;
         }
         finishClosing();
@@ -1558,25 +1558,25 @@ void cFE3DStateModeSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (previous) {
         cFE3DCameraCombined* camera = scene->Camera;
         switch (next->ID) {
-        case 2:
-            scene->UnknownF0 = 2;
-            camera->goToPlace(3);
+        case kModeSelect_WorldCircuit:
+            scene->UnknownF0 = kFEMode_WorldCircuit;
+            camera->goToPlace(kFECamPlace_WorldCircuit);
             showWorldCircuitMode(&scene->Unknown70);
             break;
-        case 1:
-            scene->UnknownF0 = 0;
-            camera->goToPlace(5);
+        case kModeSelect_SingleEvent:
+            scene->UnknownF0 = kFEMode_SingleEvent;
+            camera->goToPlace(kFECamPlace_SingleEvent);
             showSingleEventMode(&scene->Unknown70);
             break;
-        case 0:
-            scene->UnknownF0 = 1;
-            camera->goToPlace(4);
+        case kModeSelect_Practice:
+            scene->UnknownF0 = kFEMode_Practice;
+            camera->goToPlace(kFECamPlace_Practice);
             showPracticeMode(&scene->Unknown70);
             break;
         }
     } else {
         showSingleEventMode(&scene->Unknown70);
-        scene->UnknownF0 = 0;
+        scene->UnknownF0 = kFEMode_SingleEvent;
     }
     showHelpText(next);
     cFE3DState::onSelectionChange(previous, next);
@@ -1588,13 +1588,13 @@ INCLUDE_ASM("fe/fe3dstates_title", showHelpText__20cFE3DStateModeSelectP9cListNo
 void cFE3DStateModeSelect::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
-    case 2:
+    case kModeSelect_WorldCircuit:
         setTextByID(HelpText, kFEHelp_WorldCircuit);
         break;
-    case 1:
+    case kModeSelect_SingleEvent:
         setTextByID(HelpText, kFEHelp_SingleEvent);
         break;
-    case 0:
+    case kModeSelect_Practice:
         setTextByID(HelpText, kFEHelp_Practice);
         break;
     }
@@ -1606,14 +1606,14 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateModeSelectP11cFE3DWidge
 void cFE3DStateModeSelect::onSelect(cFE3DWidget* widget)
 {
     switch (widget->ID) {
-    case 2:
+    case kModeSelect_WorldCircuit:
         ForwardFade = 1;
         CameraSkippable = 1;
         break;
-    case 0:
+    case kModeSelect_Practice:
         ForwardFade = 0;
         break;
-    case 1:
+    case kModeSelect_SingleEvent:
         ForwardFade = !cAppMan::TheAppMan->FE3D->hasTwoPads() ? 1 : 0;
         CameraSkippable = !cAppMan::TheAppMan->FE3D->hasTwoPads() ? 1 : 0;
         break;
@@ -1636,7 +1636,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onCreateScreen()
 {
-    createMenuScreen(194.0f, kFETitleSelectNumPlayers, 0x200A);
+    createMenuScreen(194.0f, kFETitleSelectNumPlayers, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     int ids[] = { kFEOnePlayer, kFETwoPlayers };
     for (int i = 0; i < 2; i++) {
@@ -1660,7 +1660,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__20cFE3DStateNumPlayersP10cFE3DSt
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+    cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     cFE3DState::onGainFocus(other);
     ForwardFade = 1;
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
@@ -1741,48 +1741,48 @@ cFE3DState* cFE3DStateEventSel::createNextState()
     int mode = scene->UnknownF0;
     cFE3DState* state = 0;
     switch (getUnknown3C(this)->Selected->ID) {
-    case 1:
-        scene->Sound->sayLine(10);
+    case kFEEvent_FreeRide:
+        scene->Sound->sayLine(kFELine_FreeRide);
         gGameData.Roster.Mode = kGameModePracticeFreeride;
-        scene->UnknownF0 = 4;
+        scene->UnknownF0 = kFEMode_FreeRide;
         state = scene->createNumPlayers(this);
         break;
-    case 0:
-        scene->Sound->sayLine(12);
+    case kFEEvent_TimeChallenge:
+        scene->Sound->sayLine(kFELine_TimeChallenge);
         gGameData.Roster.Mode = kGameModePracticeTimedRace;
-        scene->UnknownF0 = 0;
+        scene->UnknownF0 = kFEMode_SingleEvent;
         break;
-    case 2:
-        scene->Sound->sayLine(8);
+    case kFEEvent_Race:
+        scene->Sound->sayLine(kFELine_Race);
         switch (mode) {
-        case 1:
+        case kFEMode_Practice:
             break;
-        case 0:
+        case kFEMode_SingleEvent:
             gGameData.Roster.Mode = kGameModePracticeRace;
             state = new ("f3stdiffsel", 0) cFE3DStateDifficultSel;
             break;
-        case 2:
+        case kFEMode_WorldCircuit:
             gGameData.Roster.Mode = kGameModeCircuitRace;
             break;
         }
         break;
-    case 3:
-        scene->Sound->sayLine(9);
+    case kFEEvent_ShowOff:
+        scene->Sound->sayLine(kFELine_ShowOff);
         switch (mode) {
-        case 1:
+        case kFEMode_Practice:
             break;
-        case 0:
+        case kFEMode_SingleEvent:
             gGameData.Roster.Mode = kGameModePracticeShowoff;
             break;
-        case 2:
+        case kFEMode_WorldCircuit:
             gGameData.Roster.Mode = kGameModeCircuitShowoff;
             break;
         }
         break;
-    case 4:
-        scene->Sound->sayLine(11);
+    case kFEEvent_TrickTutorial:
+        scene->Sound->sayLine(kFELine_TrickTutorial);
         gGameData.Roster.Mode = kGameModeLesson;
-        scene->UnknownF0 = 3;
+        scene->UnknownF0 = kFEMode_TrickTutorial;
         scene->setNumPlayers(1);
         state = cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
         break;
@@ -1800,29 +1800,29 @@ void cFE3DStateEventSel::onCreateScreen()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int ids[] = { kFEEventTimeChallenge, kFEEventFreeRide, kFEEventRace, kFEEventShowOff, kFEEventTrickTutorial };
-    static const int events0[] = { 2, 3, 0 };
-    static const int events1[] = { 1, 4 };
-    static const int events2[] = { 2, 3 };
+    static const int events0[] = { kFEEvent_Race, kFEEvent_ShowOff, kFEEvent_TimeChallenge };
+    static const int events1[] = { kFEEvent_FreeRide, kFEEvent_TrickTutorial };
+    static const int events2[] = { kFEEvent_Race, kFEEvent_ShowOff };
     const int* events = 0;
     unsigned int count = 0;
     switch (scene->UnknownF0) {
-    case 0:
+    case kFEMode_SingleEvent:
         events = events0;
         count = 3;
         break;
-    case 1:
+    case kFEMode_Practice:
         events = events1;
         count = 2;
         break;
-    case 2:
+    case kFEMode_WorldCircuit:
         events = events2;
         count = 2;
         break;
     }
     if (count == 3) {
-        createMenuScreen(224.0f, kFETitleSelectEvent, 0x200A);
+        createMenuScreen(224.0f, kFETitleSelectEvent, kCommand_Select | kCommand_Previous | kCommand_Options);
     } else {
-        createMenuScreen(194.0f, kFETitleSelectEvent, 0x200A);
+        createMenuScreen(194.0f, kFETitleSelectEvent, kCommand_Select | kCommand_Previous | kCommand_Options);
     }
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     for (unsigned int i = 0; i < count; i++) {
@@ -1846,7 +1846,7 @@ void cFE3DStateEventSel::onGainFocus(cFE3DState* other)
 {
     int selection = getUnknown3C(this)->Selected->ID;
     if (selection == 4 || (selection == 1 && !cAppMan::TheAppMan->FE3D->hasTwoPads())) {
-        cAppMan::TheAppMan->FE3D->Camera->goToPlace(2);
+        cAppMan::TheAppMan->FE3D->Camera->goToPlace(kFECamPlace_ModeSelect);
     }
     if (other && other->getStateType() == 1) {
         BackFade = 0;
@@ -1894,19 +1894,19 @@ void cFE3DStateEventSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
     cFE3DState::onSelectionChange(previous, next);
     if (previous) {
         switch (next->ID) {
-        case 1:
+        case kFEEvent_FreeRide:
             sayFreerideLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 2:
+        case kFEEvent_Race:
             sayRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 3:
+        case kFEEvent_ShowOff:
             sayShowoffLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 4:
+        case kFEEvent_TrickTutorial:
             sayLessonLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
-        case 0:
+        case kFEEvent_TimeChallenge:
             sayTimedRaceLine(&cAppMan::TheAppMan->FE3D->Unknown70);
             break;
         }
@@ -1922,10 +1922,10 @@ void cFE3DStateEventSel::onSelect(cFE3DWidget* widget)
     int id = widget->ID;
     ForwardFade = 0;
     switch (id) {
-    case 4:
+    case kFEEvent_TrickTutorial:
         ForwardFade = 1;
         break;
-    case 1:
+    case kFEEvent_FreeRide:
         if (!cAppMan::TheAppMan->FE3D->hasTwoPads()) {
             ForwardFade = 1;
         }
@@ -1940,19 +1940,19 @@ INCLUDE_ASM("fe/fe3dstates_title", showHelpText__18cFE3DStateEventSelP9cListNode
 void cFE3DStateEventSel::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
-    case 1:
+    case kFEEvent_FreeRide:
         setTextByID(HelpText, kFEHelp_Freeride);
         break;
-    case 2:
+    case kFEEvent_Race:
         setTextByID(HelpText, kFEHelp_Race);
         break;
-    case 3:
+    case kFEEvent_ShowOff:
         setTextByID(HelpText, kFEHelp_Showoff);
         break;
-    case 4:
+    case kFEEvent_TrickTutorial:
         setTextByID(HelpText, kFEHelp_TrickTutorial);
         break;
-    case 0:
+    case kFEEvent_TimeChallenge:
         setTextByID(HelpText, kFEHelp_TimeChallenge);
         break;
     }
@@ -1971,7 +1971,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__22cFE3DStateDifficultSel);
 #ifdef SKIP_ASM
 void cFE3DStateDifficultSel::onCreateScreen()
 {
-    createMenuScreen(224.0f, kFETitleSelectDifficulty, 0x200A);
+    createMenuScreen(224.0f, kFETitleSelectDifficulty, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     int ids[] = { kFEEasy, kFEMedium, kFEHard };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
@@ -2008,15 +2008,15 @@ void cFE3DStateDifficultSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
     if (previous) {
         int id = next->ID;
         switch (id) {
-        case 0:
+        case kDifficultyEasy:
             cAppMan::TheAppMan->FE3D->Unknown70.sayEasyLine();
-            gGameData.Roster.Difficulty = 0;
+            gGameData.Roster.Difficulty = kDifficultyEasy;
             break;
-        case 1:
+        case kDifficultyMedium:
             cAppMan::TheAppMan->FE3D->Unknown70.sayMediumLine();
             gGameData.Roster.Difficulty = id;
             break;
-        case 2:
+        case kDifficultyHard:
             cAppMan::TheAppMan->FE3D->Unknown70.sayHardLine();
             gGameData.Roster.Difficulty = id;
             break;
@@ -2031,13 +2031,13 @@ INCLUDE_ASM("fe/fe3dstates_title", showHelpText__22cFE3DStateDifficultSelP9cList
 void cFE3DStateDifficultSel::showHelpText(cListNode* widget)
 {
     switch (widget->ID) {
-    case 0:
+    case kDifficultyEasy:
         setTextByID(HelpText, kFEHelp_Easy);
         break;
-    case 1:
+    case kDifficultyMedium:
         setTextByID(HelpText, kFEHelp_Medium);
         break;
-    case 2:
+    case kDifficultyHard:
         setTextByID(HelpText, kFEHelp_Hard);
         break;
     }
@@ -2074,7 +2074,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateVenueSel);
 void cFE3DStateVenueSel::onCreateScreen()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    createScreen(105.0f, kFETitleSelectVenue, 0x200A);
+    createScreen(105.0f, kFETitleSelectVenue, kCommand_Select | kCommand_Previous | kCommand_Options);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 1, 0);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 0, 3);
     setMenuKey(static_cast<cFE3DMenu*>(Menu), 6, 3);
@@ -2140,7 +2140,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onStartClosingBack__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::onStartClosingBack()
 {
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == 4) {
+    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_FreeRide) {
         cAppMan::TheAppMan->FE3D->Unknown70.func_00262C60();
     }
 }
@@ -2260,7 +2260,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onCreateScreen__18cFE3DStateUserName);
 // Builds the screen for typing a name: the heading, the letters with their highlight, and the name on its background.
 void cFE3DStateUserName::onCreateScreen()
 {
-    createScreen(300.0f, kFETitleUserName, 0x200A);
+    createScreen(300.0f, kFETitleUserName, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
         cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);

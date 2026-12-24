@@ -113,7 +113,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", releaserequest__FP16REQUESTSTRUCTtag);
 // Frees a cancelled request's buffer and returns the request to the free queue.
 void releaserequest(REQUESTSTRUCTtag* req)
 {
-    if (req->cancelflag != 0 && (unsigned int)req->loadaddr >= 2) {
+    if (req->cancelflag != 0 && req->loadaddr > reinterpret_cast<char*>(1)) {
         gFileFree(req->loadaddr);
     }
     req->fop = 0;
@@ -152,7 +152,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
 #ifdef SKIP_ASM
 void loadfileclosecallback(int op, int result, void* data)
 {
-    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
     FILESYS_completeop(req->fop);
     finishrequest(req);
 }
@@ -164,7 +164,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilereadcallback__FiiPv);
 // short block or a cancel.
 void loadfilereadcallback(int op, int result, void* data)
 {
-    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
     int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;
@@ -190,7 +190,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilesizecallback__FiiPv);
 // The file's size is known: allocates the buffer (readsize held the memory type until now) and starts reading.
 void loadfilesizecallback(int op, int result, void* data)
 {
-    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
     int size = FILESYS_completeop(req->fop);
     if (req->cancelflag != 0) {
         req->fop = FILESYS_close(req->fhandle, 99, req);
@@ -201,7 +201,7 @@ void loadfilesizecallback(int op, int result, void* data)
         int memtype = req->readsize;
         char* buffer;
         req->readsize = 0x7FFFFFFF;
-        buffer = (char*)gFileAlloc("ASYNCFILEBUF", size, memtype);
+        buffer = static_cast<char*>(gFileAlloc("ASYNCFILEBUF", size, memtype));
         req->loadaddr = buffer;
         req->destaddr = buffer;
         req->fop = FILESYS_read(req->fhandle, req->foffset, buffer, 0x8000, 99, req);
@@ -217,7 +217,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileopencallback__FiiPv);
 // The file is open: a load into a new buffer asks for the size first, a load at an address starts reading.
 void loadfileopencallback(int op, int result, void* data)
 {
-    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
     int handle = FILESYS_completeop(req->fop);
     req->fhandle = handle;
     if (handle == 0) {
@@ -247,7 +247,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", readfilereadcallback__FiiPv);
 // loadfilereadcallback for a read from a file that stays open (ASYNCFILE_read): finishes instead of closing.
 void readfilereadcallback(int op, int result, void* data)
 {
-    REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
+    REQUESTSTRUCTtag* req = static_cast<REQUESTSTRUCTtag*>(data);
     int size = FILESYS_completeop(req->fop);
     req->bytesread += size;
     req->destaddr += size;
@@ -273,7 +273,7 @@ void ASYNCFILE_init(int requests, int memtype)
     int i;
     if (request == 0 && requests <= 0x100) {
         numrequests = requests;
-        request = (REQUESTSTRUCTtag*)gFileAlloc("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
+        request = static_cast<REQUESTSTRUCTtag*>(gFileAlloc("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype));
         freequeue.head = request;
         freequeue.tail = &request[requests - 1];
         MUTEX_create(&mutex);
@@ -336,7 +336,7 @@ int ASYNCFILE_load(const char* name, int memtype)
     req->cancelflag = 0;
     req->callback = 0;
     req->foffset = 0;
-    req->loadaddr = (char*)1;
+    req->loadaddr = reinterpret_cast<char*>(1);
     req->fop = FILESYS_open(name, 1, 100, req);
     if (req->fop == 0) {
         return 0;
@@ -365,7 +365,7 @@ int ASYNCFILE_loadat(const char* name, void* address, int maxsize)
     if (maxsize <= 0) {
         req->readsize = 0x7FFFFFFF;
     }
-    req->destaddr = (char*)address;
+    req->destaddr = static_cast<char*>(address);
     req->fop = FILESYS_open(name, 1, 100, req);
     if (req->fop == 0) {
         return 0;
@@ -393,7 +393,7 @@ int ASYNCFILE_read(int handle, int offset, void* data, int size)
     req->fhandle = handle;
     req->foffset = offset;
     req->readsize = size;
-    req->destaddr = (char*)data;
+    req->destaddr = static_cast<char*>(data);
     req->fop = FILESYS_read(handle, offset, data, size > 0x8000 ? 0x8000 : size, 100, req);
     if (req->fop == 0) {
         return 0;

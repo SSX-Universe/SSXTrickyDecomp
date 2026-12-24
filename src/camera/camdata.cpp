@@ -20,10 +20,6 @@ extern int gKeepInViewCalls;
 // Descriptive name: How far a shaking camera is off, frame by frame.
 extern float kCameraShakeOffsets[189]; // how far a shaking camera is off, over the frames
 
-int stageAreaToWorld(int which, t4Vector* position, float* angle);
-float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
-// Descriptive name: moves a camera off the ground or wall it is too near to.
-int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 // Descriptive name: moves a camera so that the course isn't between it and its target.
 int keepInView(t3Vector* position, const t3Vector* target, float distance);
 

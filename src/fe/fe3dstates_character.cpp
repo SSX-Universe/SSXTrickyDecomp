@@ -49,7 +49,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__25cFE3DStateCharacterSel
 cFE3DState* cFE3DStateCharacterSelect::createNextState()
 {
     cFE3DState* next;
-    if (cAppMan::TheAppMan->FE3D->UnknownF0 == 2) {
+    if (cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_WorldCircuit) {
         next = new ("f3stcharmod", 0) cFE3DStateUserName;
         static_cast<cFE3DStateUserName*>(next)->Unknown6C = 1;
     } else {
@@ -80,7 +80,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSele
 // 98.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
-    createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2, 0x200A);
+    createScreen(105.0f, UserNum == 0 ? kFETitleSelectChar1 : kFETitleSelectChar2, kCommand_Select | kCommand_Previous | kCommand_Options);
     Menu->setSound(1, 0);
     Menu->setSound(0, 3);
     Menu->setSound(6, 3);
@@ -443,7 +443,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
             setCtrlBitsByCtrlIndex(i);
         }
     }
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
     CameraSkippable = 1;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int player = UserNum;
@@ -485,13 +485,13 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
     cFE3DState* next = 0;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int id = Menu->Selected->ID;
-    if (id == 0) {
+    if (id == kModifyEntry_Continue) {
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 == 4) {
+            if (scene->UnknownF0 == kFEMode_FreeRide) {
                 next = new ("f3stvenuesel", 0) cFE3DStateVenueSel;
-            } else if (scene->UnknownF0 == 3) {
+            } else if (scene->UnknownF0 == kFEMode_TrickTutorial) {
                 scene->Sound->stopSpeech();
-                cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
+                cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
                 scene->startRace();
             } else {
                 next = new ("f3steventsel", 0) cFE3DStateEventSel;
@@ -512,37 +512,37 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
         }
     } else {
         switch (id) {
-        case 5:
-            scene->Sound->sayLine(0x23);
+        case kModifyEntry_UserName:
+            scene->Sound->sayLine(kFELine_UserName);
             next = new ("f3stusrname", 0) cFE3DStateUserName;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setCurrentCtrl(getCurrentCtrl());
             next->setUserNum(getUserNum());
             static_cast<cFE3DStateUserName*>(next)->Unknown6C = 0;
             break;
-        case 4:
-            scene->Sound->sayLine(0x22);
+        case kModifyEntry_TrickBook:
+            scene->Sound->sayLine(kFELine_TrickBook);
             next = new ("f3sttkbk", 0) cFE3DStateTrickBook;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
-        case 3:
-            scene->Sound->sayLine(0x20);
+        case kModifyEntry_RiderProfile:
+            scene->Sound->sayLine(kFELine_RiderProfile);
             next = new ("f3stprofile", 0) cFE3DStateRiderProfile;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
-        case 2:
-            scene->Sound->sayLine(0x1F);
+        case kModifyEntry_Board:
+            scene->Sound->sayLine(kFELine_Board);
             next = new ("f3stboard", 0) cFE3DStateCustomBoard;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
             next->setCurrentCtrl(getCurrentCtrl());
             break;
-        case 1:
-            scene->Sound->sayLine(0x1E);
+        case kModifyEntry_Outfit:
+            scene->Sound->sayLine(kFELine_Outfit);
             next = new ("f3stoutfit", 0) cFE3DStateCustomBody;
             next->setAllCtrlBits(getCtrlBitMask());
             next->setUserNum(getUserNum());
@@ -560,7 +560,8 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterModi
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onCreateScreen()
 {
-    createMenuScreen(314.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2, 0x200A);
+    createMenuScreen(314.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2,
+        kCommand_Select | kCommand_Previous | kCommand_Options);
     static const int ids[] = { kFEContinue, kFEOutfit, kFEBoard, kFERiderProfile, kFETrickBook, kFEUserName };
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -581,7 +582,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterModifyP
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
 {
-    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == 3
+    if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == kFEMode_TrickTutorial
         && static_cast<cFE3DStateTrickBook*>(other)->UnknownF4 == 0) {
         cAppMan::TheAppMan->FE3D->startRace();
         return;
@@ -613,7 +614,7 @@ void cFE3DStateCharacterModify::onClosedForward()
     if (Menu->Selected->ID == 0) {
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         if (UserNum + 1 == scene->NumPlayers) {
-            if (scene->UnknownF0 != 3) {
+            if (scene->UnknownF0 != kFEMode_TrickTutorial) {
                 scene->Sound->enableScriptEvents(0);
                 cAppMan::TheAppMan->FE3D->Unknown70.func_00262B78();
             }
@@ -642,28 +643,28 @@ void cFE3DStateCharacterModify::onSelectionChange(cFE3DWidget* previous, cFE3DWi
 {
     cFE3DState::onSelectionChange(previous, next);
     switch (next->ID) {
-    case 1:
+    case kModifyEntry_Outfit:
         setTextByID(HelpText, kFEHelp_ModifyOutfit);
         sayCustomBodyLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
-    case 2:
+    case kModifyEntry_Board:
         setTextByID(HelpText, kFEHelp_ModifyBoard);
         sayCustomBoardLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
-    case 3:
+    case kModifyEntry_RiderProfile:
         setTextByID(HelpText, kFEHelp_RiderProfile);
         sayRiderProfileLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
-    case 4:
+    case kModifyEntry_TrickBook:
         setTextByID(HelpText, kFEHelp_TrickBook);
         sayTrickBookLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
-    case 5:
+    case kModifyEntry_UserName:
         setTextByID(HelpText, kFEHelp_UserName);
         sayUserNameLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
-    case 0:
-        cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
+    case kModifyEntry_Continue:
+        cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
         setTextByID(HelpText, kFEHelp_AcceptCharacter);
         break;
     }
@@ -698,7 +699,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterAcce
 #ifdef SKIP_ASM
 void cFE3DStateCharacterAccept::onCreateScreen()
 {
-    createScreen(105.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2, 0x200A);
+    createScreen(105.0f, UserNum == 0 ? kFETitleSetupChar1 : kFETitleSetupChar2, kCommand_Select | kCommand_Previous | kCommand_Options);
     static const int ids[] = { kFEContinue };
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -790,40 +791,40 @@ void cFE3DStateTrickBook::func_0027A288(int index)
     if (index >= 0 && index < 6) {
         int file;
         switch (gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum))) {
-        case 0:
+        case RIDER_EDDIE:
             file = 0x60;
             break;
-        case 1:
+        case RIDER_KAORI:
             file = 0x108;
             break;
-        case 2:
+        case RIDER_LUTHER:
             file = 0xD0;
             break;
-        case 3:
+        case RIDER_MAC:
             file = 0x140;
             break;
-        case 4:
+        case RIDER_MOBY:
             file = 0x178;
             break;
-        case 5:
+        case RIDER_ZOE:
             file = 0x1B0;
             break;
-        case 6:
+        case RIDER_JP:
             file = 0x98;
             break;
-        case 7:
+        case RIDER_ELISE:
             file = 0x28;
             break;
-        case 8:
+        case RIDER_PSYMON:
             file = 0x1E8;
             break;
-        case 9:
+        case RIDER_SEEIAH:
             file = 0x220;
             break;
-        case 10:
+        case RIDER_BRODI:
             file = 0x258;
             break;
-        case 11:
+        case RIDER_MARISOL:
             file = 0x290;
             break;
         }
@@ -877,9 +878,9 @@ void cFE3DStateTrickBook::onCreateScreen()
     static const int titles[6] = {
         kFEChapter1, kFEChapter2, kFEChapter3, kFEChapter4, kFEChapter5, kFEChapter6,
     };
-    createScreen(105.0f, kFETitleTrickBook, 0x800E);
+    createScreen(105.0f, kFETitleTrickBook, kCommand_Select | kCommand_PlayVideo | kCommand_Previous | kCommand_Tutorial);
     setTrickBookKeys(Menu);
-    enableButtons(0x800A);
+    enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
     OptionsAllowed = 0;
     int character = *gGameData.getSlotIdPointer(UserNum); // the rider's character number
     cFE3DMenu* menu = Menu; // the state's menu
@@ -1343,7 +1344,7 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
     char character = *gGameData.getSlotIdPointer(UserNum);
     if (getID(next) >= 0 && getID(next) < 6) {
         showPageTotal(next->ID);
-        enableButtons(0x800A);
+        enableButtons(kCommand_Select | kCommand_Previous | kCommand_Tutorial);
         if (Unknown110->Texture != -5 && Unknown54 == 0) {
             func_0027A288(next->ID);
         }
@@ -1360,11 +1361,11 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
         Unknown100->unknownSlot9(colour);
         setText(Unknown10C, text);
         Unknown10C->format();
-        enableButtons(0x800C);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous | kCommand_Tutorial);
         if (next->Enabled) {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(1);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(1);
         } else {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(0);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(0);
         }
         setTextByID(HelpText, kFEHelp_SelectTrick);
     }
@@ -1385,8 +1386,8 @@ void cFE3DStateTrickBook::onKeyC(cFE3DWidget* widget)
         gGameData.clearSlot(1);
     }
     gGameData.Roster.Mode = kGameModeLesson;
-    cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
-    cAppMan::TheAppMan->FE3D->UnknownF0 = 3;
+    cAppMan::TheAppMan->FE3D->Sound->sayLine(kFELine_None);
+    cAppMan::TheAppMan->FE3D->UnknownF0 = kFEMode_TrickTutorial;
     startClosingBack();
     skipTransition();
 }
@@ -1446,40 +1447,40 @@ void cFE3DStateRiderProfile::func_0027F600()
     float scale = 0.8f;
     int first = 0;
     switch (gGameData.getRiderId(character)) {
-    case 0:
+    case RIDER_EDDIE:
         first = kFEEddieShortBio1;
         break;
-    case 1:
+    case RIDER_KAORI:
         first = kFEKaoriShortBio1;
         break;
-    case 2:
+    case RIDER_LUTHER:
         first = kFELutherShortBio1;
         break;
-    case 3:
+    case RIDER_MAC:
         first = kFEMacShortBio1;
         break;
-    case 4:
+    case RIDER_MOBY:
         first = kFEMobyShortBio1;
         break;
-    case 5:
+    case RIDER_ZOE:
         first = kFEZoeShortBio1;
         break;
-    case 6:
+    case RIDER_JP:
         first = kFEJPShortBio1;
         break;
-    case 7:
+    case RIDER_ELISE:
         first = kFEEliseShortBio1;
         break;
-    case 8:
+    case RIDER_PSYMON:
         first = kFEPsymonShortBio1;
         break;
-    case 9:
+    case RIDER_SEEIAH:
         first = kFESeeiahShortBio1;
         break;
-    case 10:
+    case RIDER_BRODI:
         first = kFEBrodiShortBio1;
         break;
-    case 11:
+    case RIDER_MARISOL:
         first = kFEMarisolShortBio1;
         break;
     }
@@ -2047,51 +2048,51 @@ void cFE3DStateRiderProfile::func_00284F60()
     int first = 0;
     int last = 0;
     switch (index) {
-    case 0:
+    case RIDER_EDDIE:
         first = kBioEddieFirst;
         last = kBioEddieLast;
         break;
-    case 1:
+    case RIDER_KAORI:
         first = kBioKaoriFirst;
         last = kBioKaoriLast;
         break;
-    case 2:
+    case RIDER_LUTHER:
         first = kBioLutherFirst;
         last = kBioLutherLast;
         break;
-    case 3:
+    case RIDER_MAC:
         first = kBioMacFirst;
         last = kBioMacLast;
         break;
-    case 4:
+    case RIDER_MOBY:
         first = kBioMobyFirst;
         last = kBioMobyLast;
         break;
-    case 5:
+    case RIDER_ZOE:
         first = kBioZoeFirst;
         last = kBioZoeLast;
         break;
-    case 6:
+    case RIDER_JP:
         first = kBioJPFirst;
         last = kBioJPLast;
         break;
-    case 7:
+    case RIDER_ELISE:
         first = kBioEliseFirst;
         last = kBioEliseLast;
         break;
-    case 8:
+    case RIDER_PSYMON:
         first = kBioPsymonFirst;
         last = kBioPsymonLast;
         break;
-    case 9:
+    case RIDER_SEEIAH:
         first = kBioSeeiahFirst;
         last = kBioSeeiahLast;
         break;
-    case 10:
+    case RIDER_BRODI:
         first = kBioBrodiFirst;
         last = kBioBrodiLast;
         break;
-    case 11:
+    case RIDER_MARISOL:
         first = kBioMarisolFirst;
         last = kBioMarisolLast;
         break;
@@ -2653,8 +2654,8 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__22cFE3DStateRiderProfile)
 #ifdef SKIP_ASM
 void cFE3DStateRiderProfile::onCreateScreen()
 {
-    createScreen(105.0f, kFETitleRiderProfile, 0xC);
-    enableButtons(0xC);
+    createScreen(105.0f, kFETitleRiderProfile, kCommand_PlayVideo | kCommand_Previous);
+    enableButtons(kCommand_PlayVideo | kCommand_Previous);
     OptionsAllowed = 0;
     createPages();
     static const int ids[] = { kFERiderBio, kFERiderBackStory, kFERiderStatus, kFERiderBest, kFERiderInterview };
@@ -2705,7 +2706,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__22cFE3DStateRiderProfile
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateRiderProfile::createNextState()
 {
-    getButton(4);
+    getButton(kCommand_PlayVideo);
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
     int rider = gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum));
     char path[0x100];
@@ -2724,40 +2725,40 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
     if (Unknown54 == 0) {
         int file;
         switch (gGameData.getRiderId(character)) {
-        case 0:
+        case RIDER_EDDIE:
             file = 0x11;
             break;
-        case 1:
+        case RIDER_KAORI:
             file = 0x14;
             break;
-        case 2:
+        case RIDER_LUTHER:
             file = 0x13;
             break;
-        case 3:
+        case RIDER_MAC:
             file = 0x15;
             break;
-        case 4:
+        case RIDER_MOBY:
             file = 0x16;
             break;
-        case 5:
+        case RIDER_ZOE:
             file = 0x17;
             break;
-        case 6:
+        case RIDER_JP:
             file = 0x12;
             break;
-        case 7:
+        case RIDER_ELISE:
             file = 0x10;
             break;
-        case 8:
+        case RIDER_PSYMON:
             file = 0x18;
             break;
-        case 9:
+        case RIDER_SEEIAH:
             file = 0x19;
             break;
-        case 10:
+        case RIDER_BRODI:
             file = 0x1A;
             break;
-        case 11:
+        case RIDER_MARISOL:
             file = 0x1B;
             break;
         }
@@ -2780,7 +2781,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onSelect__22cFE3DStateRiderProfileP11cFE3
 void cFE3DStateRiderProfile::onSelect(cFE3DWidget* widget)
 {
     if (Menu->Selected->ID == 2) {
-        if (static_cast<cFE3DWidget*>(getButton(4))->Enabled) {
+        if (static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->Enabled) {
             cFE3DState::onSelect(widget);
         }
     }
@@ -2807,14 +2808,14 @@ void cFE3DStateRiderProfile::onSelectionChange(cFE3DWidget* previous, cFE3DWidge
         PageGroups[i]->setActive(0);
     }
     if (next->ID == 2) {
-        enableButtons(0xC);
+        enableButtons(kCommand_PlayVideo | kCommand_Previous);
         if (Unknown504->Selected->ID == 0) {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(1);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(1);
         } else {
-            static_cast<cFE3DWidget*>(getButton(4))->setEnabled(0);
+            static_cast<cFE3DWidget*>(getButton(kCommand_PlayVideo))->setEnabled(0);
         }
     } else {
-        enableButtons(8);
+        enableButtons(kCommand_Previous);
     }
     switch (next->ID) {
     case 0:
@@ -2861,7 +2862,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__18cFE3DStateHintBook);
 #ifdef SKIP_ASM
 void cFE3DStateHintBook::onCreateScreen()
 {
-    createScreen(105.0f, kFETitleDiary, 0x200A);
+    createScreen(105.0f, kFETitleDiary, kCommand_Select | kCommand_Previous | kCommand_Options);
     static const int ids[] = { kFEDiary };
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
@@ -2913,7 +2914,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     gGameData.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
-    createScreen(105.0f, kFETitleCustomizeBoard, 0x200A);
+    createScreen(105.0f, kFETitleCustomizeBoard, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < 12; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
@@ -3095,7 +3096,7 @@ void cFE3DStateCustomBody::onCreateScreen()
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     gGameData.getSlotIdPointer(player);
     cFE3DCharacter* character = getChosenCharacter(scene, player);
-    createScreen(105.0f, kFETitleCustomizeOutfit, 0x200A);
+    createScreen(105.0f, kFETitleCustomizeOutfit, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = Menu;
     for (int i = 0; i < 7; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)

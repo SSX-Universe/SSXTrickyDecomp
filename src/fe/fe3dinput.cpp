@@ -159,7 +159,7 @@ INCLUDE_ASM("fe/fe3dinput", isPadConnected__FP14tFE3DUnknown74);
 #ifdef SKIP_ASM
 int isPadConnected(tFE3DUnknown74* record)
 {
-    return cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown04;
+    return cAppMan::TheAppMan->Pads->GetPad(record->Index)->Connected;
 }
 #endif
 
@@ -167,7 +167,7 @@ INCLUDE_ASM("fe/fe3dinput", func_0026CF28__FP14tFE3DUnknown74i);
 #ifdef SKIP_ASM
 void func_0026CF28(tFE3DUnknown74* record, int value)
 {
-    cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown08 = value;
+    cAppMan::TheAppMan->Pads->GetPad(record->Index)->KeyRepeats = value;
 }
 #endif
 
@@ -180,17 +180,17 @@ void readPad(tFE3DUnknown74* record)
     if (!isPadConnected(record)) {
         return;
     }
-    record->Unknown00 = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown2C;
+    record->Unknown00 = cAppMan::TheAppMan->Pads->GetPad(record->Index)->Key;
     if (record->Unknown00) {
         record->func_0026D1C8();
     }
     if (!record->Unknown38) {
         return;
     }
-    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Unknown10 & (PAD_LSHIFT | PAD_RSHIFT))
+    if ((cAppMan::TheAppMan->Pads->GetPad(record->Index)->Buttons & (PAD_LSHIFT | PAD_RSHIFT))
         == (PAD_LSHIFT | PAD_RSHIFT)) {
         cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(record->Index);
-        unsigned int buttons = pad->Unknown10 & ~pad->Unknown0C;
+        unsigned int buttons = pad->Buttons & ~pad->LastButtons;
         buttons &= ~PAD_LSHIFT;
         buttons &= ~PAD_RSHIFT;
         if (buttons) {

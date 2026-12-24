@@ -106,11 +106,18 @@ struct tMdfTrack {
     /* 0x4 */ int NumKeys;
 };
 
+// Bits of tMdfMaterial::Flags (our names).
+enum eMdfMaterialFlags {
+    MDF_MATERIAL_PLAIN = 1,
+    MDF_MATERIAL_MORPH = 0x100, // its meshes have morph targets
+    MDF_MATERIAL_BLENDED = 0x8000, // set for "boot"
+};
+
 struct tMdfMaterial {
     // Descriptive name: Scales the vertices of every key of the material's morph tracks.
     void scaleTracks(int unused, int count, float scale);
 
-    /* 0x00 */ int Flags; // 1 plain meshes, 0x100 meshes with morph targets, 0x8000 blended (set for "boot")
+    /* 0x00 */ int Flags; // eMdfMaterialFlags
     /* 0x04 */ int TextureId; // an index of Names until resolveTextures changes it to a texture id
     /* 0x08 */ int EnvMap; // negative for the second environment texture
     /* 0x0C */ int NumTracks;

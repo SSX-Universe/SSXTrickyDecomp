@@ -34,13 +34,13 @@ struct tDtsWork { // descriptive name
     /* 0x600 */ char Unknown600[0x200]; // two work blocks the transform passes bounce between
     /* 0x800 */ char Unknown800[0x200];
     /* 0xA00 */ unsigned short UnknownA00[16]; // the codes of one band
-    /* 0xA20 */ char* UnknownA20;              // the line buffer, then the band peaks
-    /* 0xA24 */ char* UnknownA24;              // the window table
-    /* 0xA28 */ char* UnknownA28;              // the transform tables
-    /* 0xA2C */ char* UnknownA2C;
-    /* 0xA30 */ char* UnknownA30;
-    /* 0xA34 */ char* UnknownA34;
-    /* 0xA38 */ char* UnknownA38;
+    /* 0xA20 */ float* UnknownA20;             // the line buffer, then the band peaks
+    /* 0xA24 */ float* UnknownA24;             // the window table
+    /* 0xA28 */ float* UnknownA28;             // the transform tables
+    /* 0xA2C */ float* UnknownA2C;
+    /* 0xA30 */ float* UnknownA30;
+    /* 0xA34 */ float* UnknownA34;
+    /* 0xA38 */ float* UnknownA38;
     /* 0xA3C */ unsigned char UnknownA3C; // the work area is in the scratchpad
 };
 
@@ -51,7 +51,7 @@ extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSiz
 // Descriptive name: SSX 3 (descriptive): snddtsinit at 0x0050C844.
 extern int (*snddtsinit)(int mode, int quality, char* state);
 // Descriptive name: SSX 3 (descriptive): snddtsencode at 0x0050C848.
-extern int (*snddtsencode)(int* data, int output, char* work);
+extern int (*snddtsencode)(char** data, int output, char* work);
 
 // Descriptive name: SSX 3 (descriptive): snddtsbandcos at 0x0044C700.
 extern float snddtsbandcos[24];       // a cosine per band
@@ -82,15 +82,15 @@ void DTSENC_dmatospr(void* source, void* dest, int count, int flags);   // DMA t
 void DTSENC_dmafromspr(void* source, void* dest, int count, int flags); // DMA from the scratchpad
 void DTSENC_putbits(int value, int n);
 void DTSENC_writeheader(void);
-void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8);
+void DTSENC_encodelfe(char* lfeInput, signed char* out, signed char* out8);
 void DTSENC_filterblock(char* source, char* output, char* line);
 void DTSENC_quantize40(int ch);
 void DTSENC_packscales40(void);
 void DTSENC_quantize51(int ch);
-void DTSENC_packscales51(int* inputs);
+void DTSENC_packscales51(char** inputs);
 int DTSENC_getbuffersize(int mode, int quality, int* stateSize, int* workSize);
 int DTSENC_init(int mode, int quality, char* state);
-int DTSENC_encodeframe(int* data, int output, char* work);
+int DTSENC_encodeframe(char** data, int output, char* work);
 void DTSENC_copyblock(void* source, void* dest, int count);
 void DTSENC_s16tofloat(void* source, void* dest, int count);
 void DTSENC_window4(void* input, void* weights, void* out);
