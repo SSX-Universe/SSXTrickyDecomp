@@ -33,6 +33,7 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
         } else {
             result |= format;
         }
+        // Only a patch with one channel can be played with this speaker bit.
         if (patch->numchan != 1 && (result & 0x80)) {
             result = 0;
             continue;

@@ -108,7 +108,7 @@ INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventDat);
 void iSPCH_InitEventDat(void)
 {
     EventDat* entry = gEventDats;
-    for (int i = 7; i >= 0; i--) {
+    for (int i = SPCH_MAXEVENTDATS - 1; i >= 0; i--) {
         entry->bank = 0;
         entry->channel = 0;
         entry++;
@@ -311,6 +311,7 @@ void SPCH_AddEventV(int first, int count, ...)
 
     args[0] = first;
     va_start(ap, count);
+    // Counted down: a plain loop gives other code.
     if (count > 0) {
         next = &args[1];
         do {

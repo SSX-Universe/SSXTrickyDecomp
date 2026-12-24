@@ -13,7 +13,7 @@
 #include "ui/overlayman_callees.h"
 #include "string.h"
 
-// Descriptive name: A space as a wide string.
+// Descriptive name: a space as a wide string.
 extern unsigned short kWideSpace[];
 
 INCLUDE_RODATA("ui/textblock", D_0038AAD0);
@@ -254,7 +254,7 @@ int cTextBlock::addText(const unsigned short* text)
 
 INCLUDE_ASM("ui/textblock", addText__10cTextBlockPCc);
 #ifdef SKIP_ASM
-// Sets the text from a string of bytes; the copy has no room for the terminator.
+// Adds a text of 8-bit characters; the copy has no room for the terminator.
 int cTextBlock::addText(const char* text)
 {
     int length = libc__strlen(text);
@@ -309,6 +309,7 @@ int cTextBlock::wrapText(int remeasureWord)
             bool newLine = *pos == '\\';
             bool blank = *pos == ' ';
             if (blank || end || newLine) {
+                // A word ends here: does the line still fit with it?
                 unsigned short saved = *pos;
                 *pos = 0;
                 LineWidths[i] = Font->textExtent(start, 0, TextScale);
@@ -318,6 +319,7 @@ int cTextBlock::wrapText(int remeasureWord)
                 }
                 if (width < LineWidths[i] + indent || newLine) {
                     if (*space == ' ' && !newLine) {
+                        // No: the line ends at the space before the word.
                         *space = 0;
                         LineWidths[i] = Font->textExtent(start, 0, TextScale);
                         Lines[i] = start;

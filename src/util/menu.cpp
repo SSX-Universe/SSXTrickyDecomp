@@ -1786,25 +1786,26 @@ void cMenu::renderDownArrow(const tRect& rect)
 
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcT1T1);
 #ifdef SKIP_ASM
-tRect cMenuItem::textPreRender(const char* caption, const char* value, const char* widest)
+// The size of a line with these texts. With all three, the middle one stands in the middle of the line.
+tRect cMenuItem::textPreRender(const char* left, const char* center, const char* right)
 {
     tRect rect;
 
     rect.X = rect.Y = 0;
-    if (caption && value && widest) {
-        rect.W = TEXT_WIDTH(value) + MAX(TEXT_WIDTH(caption), TEXT_WIDTH(widest)) * 2 + 40;
+    if (left && center && right) {
+        rect.W = TEXT_WIDTH(center) + MAX(TEXT_WIDTH(left), TEXT_WIDTH(right)) * 2 + 40;
         rect.H = Menu->MenuSys->Font->MaxCharHeight;
     } else {
-        int width = textWidthOrZero(this, caption);
-        if (value) {
-            width += TEXT_WIDTH(value);
+        int width = textWidthOrZero(this, left);
+        if (center) {
+            width += TEXT_WIDTH(center);
         }
-        if (widest) {
-            width += TEXT_WIDTH(widest);
+        if (right) {
+            width += TEXT_WIDTH(right);
         }
         rect.W = width;
         rect.H = Menu->MenuSys->Font->MaxCharHeight;
-        if ((caption && (value || widest)) || (value && widest)) {
+        if ((left && (center || right)) || (center && right)) {
             rect.W += 20;
         }
     }
@@ -1816,35 +1817,35 @@ tRect cMenuItem::textPreRender(const char* caption, const char* value, const cha
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemG5tRectPCcT2T2G4tRGBT5);
 #ifdef SKIP_ASM
-void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest, tRGB boxColour,
+void cMenuItem::textRender(tRect rect, const char* left, const char* center, const char* right, tRGB boxColour,
                            tRGB textColour)
 {
     drawBox(rect, boxColour, 1);
     gShapeRenderer.setColour(textColour);
-    if (caption) {
-        Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, caption, 1.0f);
+    if (left) {
+        Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, left, 1.0f);
     }
-    if (value) {
-        int width = TEXT_WIDTH(value);
-        Menu->MenuSys->Font->text(rect.X + (rect.W - width) / 2, rect.Y + 1, value, 1.0f);
+    if (center) {
+        int width = TEXT_WIDTH(center);
+        Menu->MenuSys->Font->text(rect.X + (rect.W - width) / 2, rect.Y + 1, center, 1.0f);
     }
-    if (widest) {
-        int width = TEXT_WIDTH(widest);
-        Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, widest, 1.0f);
+    if (right) {
+        int width = TEXT_WIDTH(right);
+        Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, right, 1.0f);
     }
 }
 #endif
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemG5tRectPCcT2T2);
 #ifdef SKIP_ASM
-void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest)
+void cMenuItem::textRender(tRect rect, const char* left, const char* center, const char* right)
 {
     bool focused = this == Menu->getFocusItem();
 
     if (isLocked()) {
-        textRender(rect, caption, value, widest, kLockedItemBoxColour, kLockedItemTextColour);
+        textRender(rect, left, center, right, kLockedItemBoxColour, kLockedItemTextColour);
     } else {
-        textRender(rect, caption, value, widest, focused ? kFocusItemBoxColour : kItemBoxColour,
+        textRender(rect, left, center, right, focused ? kFocusItemBoxColour : kItemBoxColour,
                    focused ? kFocusItemTextColour : kItemTextColour);
     }
 }
@@ -1906,7 +1907,7 @@ tRect cColorMenuItem::preRender()
     rect.X = rect.Y = 0;
     rect.H = Menu->MenuSys->Font->MaxCharHeight + 4;
     rect.W = MAX(MAX(TEXT_WIDTH(kChannelNames[0]), TEXT_WIDTH(kChannelNames[1])), TEXT_WIDTH(kChannelNames[2]));
-    rect.W = rect.W + TEXT_WIDTH("999") + 242;
+    rect.W = rect.W + TEXT_WIDTH("999") + 242; // the bar takes 182
     return rect;
 }
 #endif

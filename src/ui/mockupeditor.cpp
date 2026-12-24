@@ -192,7 +192,7 @@ INCLUDE_ASM("ui/mockupeditor", render__11cMockupItemi);
 #ifdef SKIP_ASM
 void cMockupItem::render(int selected)
 {
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(19);
     gShapeRenderer.setColour(Colour);
     float alpha = 1.0f;
     if (++gMockupBlinkTimer > 40) {
@@ -203,6 +203,7 @@ void cMockupItem::render(int selected)
     }
     gShapeRenderer.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
+        // A scale of -1 stands for the picture's own size.
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
             drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, Record), X, Y, DrawFlags, 1.0f, 1.0f);
         } else {
