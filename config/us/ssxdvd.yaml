@@ -244,8 +244,7 @@ segments:
       - [0xcab20, cpp, render/fogman]  # descriptive
       - [0xcbef8, cpp, _Unknown/tu_001CAEF8]
       - [0xcc078, cpp, object/keyframeanim]
-      - [0xccbc8, cpp, _Unknown/tu_001CBDB8]
-      - [0xce040, cpp, render/lightman]
+      - [0xccbc8, cpp, render/lightman]
       - [0xcf490, cpp, main/memcard]
       - [0xd4b88, cpp, ui/mockupeditor]  # descriptive
       - [0xd60b0, cpp, _Unknown/tu_001D50B0]
@@ -804,8 +803,7 @@ segments:
       - [0x2926a8, .rodata, render/fogman]
       - [0x292860, .rodata, _Unknown/tu_001CAEF8]
       - [0x292ae0, .rodata, object/keyframeanim]
-      - [0x292bd8, .rodata, _Unknown/tu_001CBDB8]
-      - [0x292c60, .rodata, render/lightman]
+      - [0x292bd8, .rodata, render/lightman]
       - [0x292ef0, .rodata, main/memcard]
       - [0x2934e8, .rodata, ui/mockupeditor]
       - [0x293cf8, .rodata, _Unknown/tu_001D50B0]
