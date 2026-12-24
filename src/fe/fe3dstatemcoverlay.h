@@ -113,6 +113,7 @@ inline cFE3DWidget* getWidget(cFE3DState* state, int id)
     return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->MenuPanel)->List.getByID(id));
 }
 
-extern int D_00348028;
+// Descriptive name: whether the memory card screen shows its choices.
+extern int gMemCardPromptShown;
 
 #endif

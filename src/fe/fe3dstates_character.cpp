@@ -219,7 +219,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
         selected = (scene->Unknown7C + player)->Unknown1;
     }
     Menu->setSelectedByIndex(selected);
-    func_00261B38(scene, player, scene->NumPlayers, selected);
+    showCharactersAround(scene, player, scene->NumPlayers, selected);
     showStats(Menu->Selected);
     cFE3DCameraCombined* camera = scene->Camera;
     cListNode* entry = Menu->Selected;
@@ -243,7 +243,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
     }
     scene->Sound->enableScriptEvents(1);
     if (!cAppMan::TheAppMan->FE3D->func_00265AF8()) {
-        func_002621A0(&scene->Unknown70);
+        enterCharacterSelect(&scene->Unknown70);
     }
     cFE3DState::onGainFocus(other);
     if (cAppMan::TheAppMan->FE3D->func_00265AF8()) {
@@ -418,9 +418,9 @@ void cFE3DStateCharacterSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWi
         int id = next->ID;
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
         tFE3DUnknown70* manager = &scene->Unknown70;
-        func_00261B38(scene, UserNum, scene->NumPlayers, id);
+        showCharactersAround(scene, UserNum, scene->NumPlayers, id);
         showStats(next);
-        func_00261EE0(manager, cAppMan::TheAppMan->FE3D->getCharacterAt(next->ID));
+        sayCharacter(manager, cAppMan::TheAppMan->FE3D->getCharacterAt(next->ID));
         scene->Camera->func_0026B4E8(id);
     }
 }
@@ -442,7 +442,7 @@ void cFE3DStateCharacterSelect::onSelect(cFE3DWidget* widget)
     CameraSkippable = 1;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int player = UserNum;
-    scene->func_00265C10(player, widget->ID);
+    scene->setChosenCharacter(player, widget->ID);
     getChosenCharacter(scene, player)->func_002661E8(1);
     scene->Camera->func_0026B8A8(widget->ID);
     startClosingForward();
@@ -487,7 +487,7 @@ cFE3DState* cFE3DStateCharacterModify::createNextState()
             } else if (scene->UnknownF0 == 3) {
                 scene->Sound->stopSpeech();
                 cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
-                scene->func_002657A8();
+                scene->startRace();
             } else {
                 next = new ("f3steventsel", 0) cFE3DStateEventSel;
             }
@@ -578,14 +578,14 @@ void cFE3DStateCharacterModify::onGainFocus(cFE3DState* other)
 {
     if (other->getStateType() == 7 && cAppMan::TheAppMan->FE3D->UnknownF0 == 3
         && static_cast<cFE3DStateTrickBook*>(other)->UnknownF4 == 0) {
-        cAppMan::TheAppMan->FE3D->func_002657A8();
+        cAppMan::TheAppMan->FE3D->startRace();
         return;
     }
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    func_00262260(&scene->Unknown70);
+    enterCharacterModify(&scene->Unknown70);
     char player = UserNum;
     char character = (scene->Unknown7C + player)->Unknown1;
-    func_00261B38(cAppMan::TheAppMan->FE3D, player, scene->NumPlayers, character);
+    showCharactersAround(cAppMan::TheAppMan->FE3D, player, scene->NumPlayers, character);
     scene->Camera->func_0026B9F0(character);
     if (other) {
         if (other->UserNum != player) {
@@ -639,23 +639,23 @@ void cFE3DStateCharacterModify::onSelectionChange(cFE3DWidget* previous, cFE3DWi
     switch (next->ID) {
     case 1:
         setTextByID(HelpText, 0xCAA);
-        func_00261F20(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayCustomBodyLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
     case 2:
         setTextByID(HelpText, 0xCB2);
-        func_00261F60(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayCustomBoardLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
     case 3:
         setTextByID(HelpText, 0xCBE);
-        func_00261FA0(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayRiderProfileLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
     case 4:
         setTextByID(HelpText, 0xCC4);
-        func_00261FE0(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayTrickBookLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
     case 5:
         setTextByID(HelpText, 0xCC6);
-        func_00262020(&cAppMan::TheAppMan->FE3D->Unknown70);
+        sayUserNameLine(&cAppMan::TheAppMan->FE3D->Unknown70);
         break;
     case 0:
         cAppMan::TheAppMan->FE3D->Sound->sayLine(-1);
@@ -714,7 +714,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__25cFE3DStateCharacterAcceptP
 void cFE3DStateCharacterAccept::onGainFocus(cFE3DState* other)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    func_00262228(&scene->Unknown70);
+    enterCharacterAccept(&scene->Unknown70);
     scene->Sound->enableScriptEvents(1);
     showHelpText(Menu->Selected);
     cFE3DState::onGainFocus(other);
@@ -1191,7 +1191,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__19cFE3DStateTrickBookP10cFE3
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271420();
+    cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
     UnknownF4 = 0;
     loadTrickDefs();
     char character = *gGameData.getSlotIdPointer(UserNum);
@@ -2707,7 +2707,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__22cFE3DStateRiderProfileP10c
 #ifdef SKIP_ASM
 void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
 {
-    cAppMan::TheAppMan->FE3D->Sound->func_00271420();
+    cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
     char character = *gGameData.getSlotIdPointer(UserNum);
     if (Unknown54 == 0) {
         int file;
@@ -2952,7 +2952,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
         group->addToEnd(entry);
         group->addToEnd(value);
     }
-    resizePanel(D_00348024);
+    resizePanel(kBoardPanelBottom);
     Unknown88 = new ("f3boadType", 0) cFE3DWSingleLineText(this, BottomPanel, cAppMan::TheAppMan->MenuFont);
     Unknown88->setTextScale(kBoardTypeTextScale);
     Unknown88->DrawLayer = 8;
@@ -2974,7 +2974,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__21cFE3DStateCustomBoardP10cF
 void cFE3DStateCustomBoard::onGainFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->FE3D->Camera->moveForBoard(0);
-    func_002622C8(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterCustomBoard(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
 }
 #endif
@@ -3109,7 +3109,7 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
     Menu->setSelectedByIndex(character->getBody());
     showBodyText(Menu->Selected);
     cAppMan::TheAppMan->FE3D->Camera->moveForBody(0);
-    func_00262300(&cAppMan::TheAppMan->FE3D->Unknown70);
+    enterCustomBody(&cAppMan::TheAppMan->FE3D->Unknown70);
     cFE3DState::onGainFocus(other);
 }
 #endif
@@ -3377,4 +3377,4 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028F1D0);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028F220);
 
 int kTrickBookTweenFrames = 30; // the frames of the trick book's tweens
-float D_00348024 = 120.0f;
+float kBoardPanelBottom = 120.0f;

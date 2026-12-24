@@ -113,7 +113,7 @@ int cCourseResolvers::load(const char* name)
 {
     char path[0x80];
     char shapes[0x80];
-    sprintf(path, "data/models/%s%s", name, D_003A7B58);
+    sprintf(path, "data/models/%s%s", name, kPolyModelExtension);
     sprintf(shapes, "data/models/%s%s", name, ".ssh");
     int index = getNumLoaded();
     if (index >= 10) {

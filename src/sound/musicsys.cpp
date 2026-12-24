@@ -24,7 +24,8 @@
 void* LoadPathBank(const char* file); // reads a file into a new block
 // Descriptive name: Calls the PATH library's timer hook.
 int SND_update(); // the library timer callback
-extern int (*D_0034313C)();
+// Descriptive name: the PATH library's update, which SND_update runs.
+extern int (*gpSndUpdateHook)();
 // Descriptive name: The callback the sound library calls at 100 Hz for the music.
 extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
 // Descriptive name: Called once when the music system shuts down.
@@ -56,9 +57,10 @@ int FindFreePathSlot()
 
 INCLUDE_RODATA("sound/musicsys", D_0039FEB8);
 
-INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
+INCLUDE_ASM("sound/musicsys", loadSlotBank__FiPCc);
 #ifdef SKIP_ASM
-int func_00222FE8(int index, const char* file)
+// Descriptive name: loads a bank file for a slot and returns its handle.
+int loadSlotBank(int index, const char* file)
 {
     int handle = -1;
     void* buffer = LoadPathBank(file);
@@ -96,8 +98,8 @@ INCLUDE_ASM("sound/musicsys", SND_update__Fv);
 #ifdef SKIP_ASM
 int SND_update()
 {
-    if (D_0034313C) {
-        D_0034313C();
+    if (gpSndUpdateHook) {
+        gpSndUpdateHook();
     }
     return 0;
 }
@@ -111,9 +113,9 @@ int PATH_milliseconds()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002231A8);
+INCLUDE_ASM("sound/musicsys", PATHI_memsize);
 #ifdef SKIP_ASM
-int func_002231A8(int requests, int priority)
+int PATHI_memsize(int requests, int priority)
 {
     int size = 0;
     if (priority > 0) {
@@ -123,10 +125,10 @@ int func_002231A8(int requests, int priority)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002231D8);
+INCLUDE_ASM("sound/musicsys", PATHI_createplayer);
 #ifdef SKIP_ASM
 // Opens a player slot on a stream, or (with no priority) on a bank file; returns the slot, or an error.
-int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
+int PATHI_createplayer(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
 {
     int index = FindFreePathSlot();
     if (index < 0) {
@@ -151,7 +153,7 @@ int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priorit
         gPathSlots[index].Handle = SNDSTRM_create(&gPathSlots[index].Opts, requests, priority, buffer, size);
     } else {
         gPathSlots[index].IsBank = 1;
-        gPathSlots[index].Handle = func_00222FE8(index, name);
+        gPathSlots[index].Handle = loadSlotBank(index, name);
     }
     return gPathSlots[index].Handle > -1 ? index : gPathSlots[index].Handle;
 }
@@ -205,9 +207,9 @@ void pathxSND_close(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002234E0);
+INCLUDE_ASM("sound/musicsys", pathxSND_canqueue);
 #ifdef SKIP_ASM
-int func_002234E0(int index)
+int pathxSND_canqueue(int index)
 {
     tPathSlot* slot = &gPathSlots[index];
     if (slot->IsBank) {
@@ -263,8 +265,10 @@ INCLUDE_ASM("sound/musicsys", pathxSND_create);
 extern const char* REALabortfilename; // the PATH library's source file name and line (its assert information)
 extern int REALabortlinenum;
 typedef void (*tPathHook)();
-extern tPathHook D_00343130;
-extern tPathHook D_00343134;
+// Descriptive name: the PATH library's abort message function.
+extern tPathHook gpSndAbortHook;
+// Descriptive name: the PATH library's print function.
+extern tPathHook gpSndPrintHook;
 
 // Starts the PATH player: clears the 24 slots, installs the library's callbacks and hooks.
 void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown)())
@@ -279,15 +283,15 @@ void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown
         gPathSlots[i].Name[0] = 0;
         gPathSlots[i].Buffer = 0;
     }
-    D_0034313C = timerCallback;
+    gpSndUpdateHook = timerCallback;
     gMusicShutdownCallback = shutdown;
     gMusic100HzCallback = callback;
     SNDSYS_add100hzclient(callback);
     SYNCTASK_add(SND_update, 5, 100);
     REALabortfilename = "libs/pathxSND.c";
     REALabortlinenum = 381;
-    D_00343130 = (tPathHook)REALabortmessage;
-    D_00343134 = (tPathHook)printf;
+    gpSndAbortHook = (tPathHook)REALabortmessage;
+    gpSndPrintHook = (tPathHook)printf;
 }
 #endif
 
@@ -295,10 +299,10 @@ INCLUDE_ASM("sound/musicsys", pathxSND_destroy);
 #ifdef SKIP_ASM
 void pathxSND_destroy()
 {
-    if (D_0034313C) {
+    if (gpSndUpdateHook) {
         SNDSYS_remove100hzclient(gMusic100HzCallback);
         SYNCTASK_del(SND_update);
-        D_0034313C = 0;
+        gpSndUpdateHook = 0;
         if (gMusicShutdownCallback) {
             gMusicShutdownCallback();
         }
@@ -308,7 +312,7 @@ void pathxSND_destroy()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223780);
+INCLUDE_ASM("sound/musicsys", pathxSND_getposition);
 #ifdef SKIP_ASM
 // Descriptive name: what SNDBANK_patchinfo fills in after the format. Size 0x20 (from the stack frame).
 struct tPatchInfo {
@@ -317,7 +321,7 @@ struct tPatchInfo {
 };
 
 // Gives the slot's current time and time to its end, in ms; returns its request, or an error.
-int func_00223780(int index, int* currentTime, int* timeToEnd)
+int pathxSND_getposition(int index, int* currentTime, int* timeToEnd)
 {
     SNDSTREAMSTATUS status;
     SNDREQUESTSTATUS request;
@@ -374,7 +378,7 @@ int pathxSND_play(int index, int priority, const char* name, unsigned int key, s
     int result;
     if (volume >= 0) {
         gPathSlots[index].Opts.vol = volume;
-        func_00223B70(index, volume);
+        pathxSND_setvolume(index, volume);
     }
     if (gPathSlots[index].IsBank) {
         gPathSlots[index].Unknown0C = key + patch - 1;
@@ -420,9 +424,9 @@ int pathxSND_fade(int index, int value, int time)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223B70);
+INCLUDE_ASM("sound/musicsys", pathxSND_setvolume);
 #ifdef SKIP_ASM
-int func_00223B70(int index, int value)
+int pathxSND_setvolume(int index, int value)
 {
     return 0;
 }
@@ -465,11 +469,11 @@ int pathxSND_stop(int index)
 }
 #endif
 
-void (*D_00343130)() = 0;
-void (*D_00343134)() = 0;
+void (*gpSndAbortHook)() = 0;
+void (*gpSndPrintHook)() = 0;
 // Nothing refers to this.
 int D_00343138 = 0;
-int (*D_0034313C)() = 0;
+int (*gpSndUpdateHook)() = 0;
 void (*gMusic100HzCallback)() = 0;
 void (*gMusicShutdownCallback)() = 0;
 const char* kpMusicConfigFilename = "data/config/music.inf";
@@ -583,9 +587,9 @@ void cMusicStream::sendEvent(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224470__12cMusicStreami);
+INCLUDE_ASM("sound/musicsys", sendUrgentEvent__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224470(int value)
+void cMusicStream::sendUrgentEvent(int value)
 {
     PATH_event(mHandle, value, 1);
 }
@@ -656,9 +660,9 @@ int cMusicStream::GetRandomBank()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002246A8__12cMusicStreamii);
+INCLUDE_ASM("sound/musicsys", pickPhraseOffset__12cMusicStreamii);
 #ifdef SKIP_ASM
-int cMusicStream::func_002246A8(int a, int b)
+int cMusicStream::pickPhraseOffset(int a, int b)
 {
     if (!a) {
         if (!b) {
@@ -981,15 +985,15 @@ void cMusicSys::MUSIC_Event(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225380__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", sendUrgentEvent__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225380(int value)
+void cMusicSys::sendUrgentEvent(int value)
 {
     if (value == 10 && Unknown3700 == 0) {
         return;
     }
     if (mSongInstance) {
-        mSongInstance->func_00224470(value);
+        mSongInstance->sendUrgentEvent(value);
     }
     if (value == 10) {
         Unknown3700 = 0;
@@ -1199,7 +1203,7 @@ void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
         float beatLength = stream->GetBeatLength();
         float timeLeft = stream->GetTimeToNextBeat();
         int beat = stream->GetCurrentBeat() + 1;
-        int offset = stream->func_002246A8(Unknown3704, Unknown3708);
+        int offset = stream->pickPhraseOffset(Unknown3704, Unknown3708);
         MONITOR_Create(static_cast<int>(timeLeft), static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback), mSongInstance, offset, beat,
                        static_cast<int>(beatLength), 0);
     }
@@ -1259,9 +1263,9 @@ INCLUDE_RODATA("sound/musicsys", D_003A00A8);
 
 INCLUDE_RODATA("sound/musicsys", _vt$9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225A90__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playTitleMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225A90()
+void cMusicSys::playTitleMusic()
 {
     if (Unknown3714 != 0) {
         MUSIC_Event(0);
@@ -1270,9 +1274,9 @@ void cMusicSys::func_00225A90()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225AC8__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playModeSelectMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225AC8()
+void cMusicSys::playModeSelectMusic()
 {
     if (Unknown3714 != 1) {
         MUSIC_Event(1);
@@ -1281,9 +1285,9 @@ void cMusicSys::func_00225AC8()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225B10__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playCharacterMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225B10()
+void cMusicSys::playCharacterMusic()
 {
     if (Unknown3714 != 2) {
         MUSIC_Event(2);
@@ -1292,9 +1296,9 @@ void cMusicSys::func_00225B10()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225B58__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playEventMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225B58()
+void cMusicSys::playEventMusic()
 {
     if (Unknown3714 != 3) {
         MUSIC_Event(3);
@@ -1303,9 +1307,9 @@ void cMusicSys::func_00225B58()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225BA0__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playOptionsMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225BA0()
+void cMusicSys::playOptionsMusic()
 {
     if (Unknown3714 != 5) {
         MUSIC_Event(5);
@@ -1314,9 +1318,9 @@ void cMusicSys::func_00225BA0()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225BE8__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", playDVDContentMusic__9cMusicSys);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225BE8()
+void cMusicSys::playDVDContentMusic()
 {
     if (Unknown3714 != 4) {
         MUSIC_Event(4);

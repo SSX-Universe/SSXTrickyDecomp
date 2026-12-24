@@ -168,7 +168,8 @@ struct tCamDataValues {
 
 // The first part of a camera's data (unnamed): it reaches its values through the pointer.
 struct tCamData {
-    void func_0016E8F0(float first, float second);
+    // Descriptive name: sets how long and how strongly the camera shakes.
+    void setShake(float first, float second);
     // Descriptive name: sets where the camera stands.
     void setPosition(float x, float y, float z);
     void func_001703B8();

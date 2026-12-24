@@ -55,12 +55,12 @@ void cBoarder::checkOpponentCollisions()
             theirs = &other->Slots[AIIndex];
             mine = &Slots[other->AIIndex];
             if (Unknown470.IsRiderCollision(other->Unknown470, direction, position)) {
-                if (func_0011D998()) {
-                    if (!other->func_0011D998()) {
+                if (hasFinishedWaiting()) {
+                    if (!other->hasFinishedWaiting()) {
                         other->moveFromCollision(direction);
                         other->Position += direction;
                     }
-                } else if (other->func_0011D998()) {
+                } else if (other->hasFinishedWaiting()) {
                     moveFromCollision(-1.0f * direction);
                     Position -= direction;
                 } else {
@@ -75,10 +75,10 @@ void cBoarder::checkOpponentCollisions()
                     theirs->CollideTick = getTick();
                     mass = getMass();
                     otherMass = other->getMass();
-                    if (func_0011D998()) {
+                    if (hasFinishedWaiting()) {
                         mass = 1e30f;
                     }
-                    if (other->func_0011D998()) {
+                    if (other->hasFinishedWaiting()) {
                         otherMass = 1e30f;
                     }
                     normal = !direction;

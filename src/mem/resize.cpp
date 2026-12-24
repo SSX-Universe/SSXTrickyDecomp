@@ -54,7 +54,7 @@ void* _MEM_resize(void* data, int size)
     MEMCLASS* mem = memclass[type & 0xF];
 
     if (mem->mutex) {
-        func_002CF4D0(mem->mutex);
+        takeThreadLock(mem->mutex);
     }
     MEMBLOCK* next = block->next;
     if (next->type & 0x4000) {
@@ -94,7 +94,7 @@ void* _MEM_resize(void* data, int size)
         block->next = rest;
     }
     if (mem->mutex) {
-        func_002CF550(mem->mutex);
+        releaseThreadLock(mem->mutex);
     }
     return data;
 }

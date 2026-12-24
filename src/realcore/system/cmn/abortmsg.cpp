@@ -7,7 +7,8 @@
 #include "stdarg.h"
 #include "string.h"
 
-const char* D_003BB9B0 = 0;       // a message to report instead of the caller's, or 0
+// Descriptive name: a message to report instead of the caller's, or 0.
+const char* gAbortMessage = 0;
 const char* REALabortfilename = 0;       // the source file to report, or 0
 int REALabortlinenum = 0;               // and its line
 // Descriptive name: Sees an abort message first.
@@ -36,8 +37,8 @@ void SYSTEM_abortmessage(const char* format, ...)
         if (gAbortFilter != 0 && gAbortFilter(message) == 0) {
             gReportingAbort = 0;
         } else {
-            if (D_003BB9B0 != 0) {
-                libc__strcpy_newlib_(message, D_003BB9B0);
+            if (gAbortMessage != 0) {
+                libc__strcpy_newlib_(message, gAbortMessage);
             }
             PRINT_string(2, "ERROR: %s", message);
             if (REALabortfilename != 0) {
@@ -49,18 +50,18 @@ void SYSTEM_abortmessage(const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/abortmsg", func_002CE3A8);
+INCLUDE_ASM("realcore/system/cmn/abortmsg", resetAbortHandler);
 #ifdef SKIP_ASM
-void func_002CE3A8()
+void resetAbortHandler()
 {
     REALabortmessage = SYSTEM_abortmessage;
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/abortmsg", func_002CE3B8);
+INCLUDE_ASM("realcore/system/cmn/abortmsg", setAbortMessage);
 #ifdef SKIP_ASM
-void func_002CE3B8(const char* message)
+void setAbortMessage(const char* message)
 {
-    D_003BB9B0 = message;
+    gAbortMessage = message;
 }
 #endif

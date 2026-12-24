@@ -18,20 +18,31 @@
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
 
-void func_00262300(tFE3DUnknown70* manager);
-void func_00262228(tFE3DUnknown70* manager);
-void func_00262260(tFE3DUnknown70* manager);
-void func_00261EE0(tFE3DUnknown70* manager, int value);
-void func_00261B38(void* scene, int a, int b, int c);
-void func_00261F20(tFE3DUnknown70* manager);
-void func_00261F60(tFE3DUnknown70* manager);
-void func_00261FA0(tFE3DUnknown70* manager);
-void func_00261FE0(tFE3DUnknown70* manager);
-void func_00262020(tFE3DUnknown70* manager);
+// Descriptive name: starts the music of the character screens.
+void enterCustomBody(tFE3DUnknown70* manager);
+// Descriptive name: starts the music of the character screens.
+void enterCharacterAccept(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the character's menu and starts its music.
+void enterCharacterModify(tFE3DUnknown70* manager);
+// Descriptive name: says the line of a character.
+void sayCharacter(tFE3DUnknown70* manager, int value);
+// Descriptive name: shows the five characters around the chosen one.
+void showCharactersAround(void* scene, int a, int b, int c);
+// Descriptive name: says the line of the choice of the body.
+void sayCustomBodyLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the choice of the board.
+void sayCustomBoardLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the rider's profile.
+void sayRiderProfileLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the trick book.
+void sayTrickBookLine(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the user's name.
+void sayUserNameLine(tFE3DUnknown70* manager);
 #include "main/raceprogress.h"
 // Descriptive name: marks the tutorial's trick file as not loaded.
 void unloadTrickDefs();
-void func_002621A0(tFE3DUnknown70* manager);
+// Descriptive name: says the line of the character select and starts its music.
+void enterCharacterSelect(tFE3DUnknown70* manager);
 // Descriptive name: Writes a race time as text, or the text for no time.
 void formatRaceTime(int time, unsigned short* out); // writes a time as text
 void func_0019E840(int index, tVec4F* colour);
@@ -44,7 +55,8 @@ extern const float kBoardTypeLeft;
 extern const float kBoardTypeTextScale;
 // Descriptive name: How many frames the trick book's tweens take.
 extern int kTrickBookTweenFrames; // the frames of the trick book's tweens
-extern float D_00348024;
+// Descriptive name: where the panel of the board screen ends.
+extern float kBoardPanelBottom;
 
 // Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores; this order
 // of the calls gives retail's order of the stores (2, 6, 4).
@@ -315,7 +327,8 @@ public:
 
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
-void func_002622C8(void* object);
+// Descriptive name: starts the music of the character screens.
+void enterCustomBoard(void* object);
 
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

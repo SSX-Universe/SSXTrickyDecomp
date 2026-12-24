@@ -17,10 +17,10 @@ int hTimerId = 0;            // AddIntcHandler's id (SSX 3's hTimerId)
 unsigned short uSecTime = 0; // timer 1's compare step (uSecTime)
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);
+INCLUDE_ASM("realcore/system/ps2/inittmr", releaseThreadLock);
 #ifdef SKIP_ASM
-// Releases one lock of a mutex func_002CF468 made; the last one signals the semaphore.
-void func_002CF550(int sema)
+// Releases one lock of a mutex createThreadLock made; the last one signals the semaphore.
+void releaseThreadLock(int sema)
 {
     if (--gSemaOwners[sema].count == 0) {
         gSemaOwners[sema].owner = 0;
@@ -29,9 +29,9 @@ void func_002CF550(int sema)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF598);
+INCLUDE_ASM("realcore/system/ps2/inittmr", addTimerCallback);
 #ifdef SKIP_ASM
-void func_002CF598(void (*callback)(void))
+void addTimerCallback(void (*callback)(void))
 {
     int i;
     for (i = 0; i < 8; i++) {
@@ -48,9 +48,9 @@ void func_002CF598(void (*callback)(void))
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF608);
+INCLUDE_ASM("realcore/system/ps2/inittmr", removeTimerCallback);
 #ifdef SKIP_ASM
-void func_002CF608(void (*callback)(void))
+void removeTimerCallback(void (*callback)(void))
 {
     for (int i = 0; i < 8; i++) {
         if (tmrsub[i] == callback) {

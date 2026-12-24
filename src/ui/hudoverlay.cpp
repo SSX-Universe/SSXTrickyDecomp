@@ -705,7 +705,6 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", updateOverlay__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 99.55%, see doc/problematic_functions.md
 void cHUDOverlay::updateOverlay()
 {
     func_001A1EB0();
@@ -774,7 +773,7 @@ void cHUDOverlay::updateOverlay()
             }
             rider->Unknown07C = rateslide(rider->Unknown07C, boarder->BoostPowerBar, 0.3f * (1.0f / 60.0f));
             rider->Unknown080 = rateslide(rider->Unknown080, score.getCurTrickPower(), 0.3f * (1.0f / 60.0f));
-            if (gGameData.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->func_0014EF00()) {
+            if (gGameData.getRoster()->getMode() == 6 && cAppMan::TheAppMan->Game->LessonMan->isOnLastPage()) {
                 rider->Unknown07C = boarder->BoostPowerBar;
                 if (boarder->UberStateSec >= 20.0f) {
                     for (int j = 0; j < 14; j++) {
@@ -846,19 +845,21 @@ void cHUDOverlay::updateOverlay()
                 rider->Unknown0A4 = true;
             }
             if (gGameData.getRoster()->getMode() == 3 || gGameData.getRoster()->getMode() == 5) {
+                // Retail forms the address of the totals here (0x1A26D8) and reads the points from it.
+                const tRiderStats& totals = boarder->RiderMetrix.Totals;
                 if (rider->Unknown098 > 0.0f) {
                     rider->Unknown098 += 1.0f / 120.0f;
                     if (rider->Unknown098 > 1.0f) {
                         rider->Unknown098 = 0.0f;
                     }
                 } else {
-                    if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                    if (totals.TotalPoints >= Unknown0F8[0] && rider->Unknown094 == 2) {
                         rider->Unknown094 = 3;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                    } else if (totals.TotalPoints >= Unknown0F8[1] && rider->Unknown094 == 1) {
                         rider->Unknown094 = 2;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (boarder->RiderMetrix.Totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                    } else if (totals.TotalPoints >= Unknown0F8[2] && rider->Unknown094 == 0) {
                         rider->Unknown094 = 1;
                         rider->Unknown098 += 1.0f / 120.0f;
                     }
@@ -1447,7 +1448,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         }
     }
     if (Unknown104 & 0x800000) {
-        if (!boarder->func_0011D998() && boarder->FinishTime < 0) {
+        if (!boarder->hasFinishedWaiting() && boarder->FinishTime < 0) {
             float time = cAppMan::TheAppMan->Game->AI->Unknown08;
             if (time < 11.0f && time > 1.0f) {
                 const tHUDEntry& entry = *getEntry(40);

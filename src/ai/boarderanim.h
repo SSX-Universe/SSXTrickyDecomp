@@ -5,7 +5,7 @@
 
 #include "math/eamath.h"
 #include "math/vector.h"
-#include "ai/skelsequence.h"
+#include "ai/skelsequencelist.h"
 
 class cBoarder;
 class cBoarderSequence;

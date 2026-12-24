@@ -1311,88 +1311,88 @@ char* cGameData::setPlayerName(int id, const char* name)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164AC8__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164AC8(int id)
+int cGameData::getSlotBoardTextureId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B1D0(info->Rider, info->Board);
+    return getBoardTextureId(info->Rider, info->Board);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164B10__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotBoardTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164B10(int id, int value)
+int cGameData::getSlotBoardTextureId(int id, int value)
 {
-    return func_0016B1D0(Slots[findSlot(id)].Info->Rider, value);
+    return getBoardTextureId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164B60__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164B60(int id)
-{
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B1F8(info->Rider, info->Outfit);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164BA8__9cGameDataii);
-#ifdef SKIP_ASM
-int cGameData::func_00164BA8(int id, int value)
-{
-    return func_0016B1F8(Slots[findSlot(id)].Info->Rider, value);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164BF8__9cGameDatai);
-#ifdef SKIP_ASM
-int cGameData::func_00164BF8(int id)
+int cGameData::getSlotSuitTextureId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B220(info->Rider, info->Outfit);
+    return getSuitTextureId(info->Rider, info->Outfit);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164C40__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotSuitTextureId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164C40(int id, int value)
+int cGameData::getSlotSuitTextureId(int id, int value)
 {
-    return func_0016B220(Slots[findSlot(id)].Info->Rider, value);
+    return getSuitTextureId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164C90__9cGameDatai);
+INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDatai);
 #ifdef SKIP_ASM
-int cGameData::func_00164C90(int id)
-{
-    tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B248(info->Rider, info->Outfit);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164CD8__9cGameDataii);
-#ifdef SKIP_ASM
-int cGameData::func_00164CD8(int id, int value)
-{
-    return func_0016B248(Slots[findSlot(id)].Info->Rider, value);
-}
-#endif
-
-INCLUDE_ASM("main/gamedata", func_00164D28__9cGameDatai);
-#ifdef SKIP_ASM
-int cGameData::func_00164D28(int id)
+int cGameData::getSlotBodyModelId(int id)
 {
     tRiderSetup* info = Slots[findSlot(id)].Info;
-    return func_0016B270(info->Rider, info->Outfit);
+    return getBodyModelId(info->Rider, info->Outfit);
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164D70__9cGameDataii);
+INCLUDE_ASM("main/gamedata", getSlotBodyModelId__9cGameDataii);
 #ifdef SKIP_ASM
-int cGameData::func_00164D70(int id, int value)
+int cGameData::getSlotBodyModelId(int id, int value)
 {
-    return func_0016B270(Slots[findSlot(id)].Info->Rider, value);
+    return getBodyModelId(Slots[findSlot(id)].Info->Rider, value);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDatai);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadTextureId(int id)
+{
+    tRiderSetup* info = Slots[findSlot(id)].Info;
+    return getHeadTextureId(info->Rider, info->Outfit);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadTextureId__9cGameDataii);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadTextureId(int id, int value)
+{
+    return getHeadTextureId(Slots[findSlot(id)].Info->Rider, value);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDatai);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadModelId(int id)
+{
+    tRiderSetup* info = Slots[findSlot(id)].Info;
+    return getHeadModelId(info->Rider, info->Outfit);
+}
+#endif
+
+INCLUDE_ASM("main/gamedata", getSlotHeadModelId__9cGameDataii);
+#ifdef SKIP_ASM
+int cGameData::getSlotHeadModelId(int id, int value)
+{
+    return getHeadModelId(Slots[findSlot(id)].Info->Rider, value);
 }
 #endif
 
