@@ -88,7 +88,7 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 00185F90 | 00186078 | `func_00185F90__Fv` | `util/courseresolve` | open (3) | no |
 | 00186A00 | 00186AA4 | `_GLOBAL_$I$_$_12cVideoModule` | `_Unknown/tu_001864F8` | open (1) | yes |
 | 00188310 | 001883B4 | `func_00188310` | `_Unknown/tu_00186BB0` | open (13) | yes |
-| 0018DE60 | 0018DF38 | `_GLOBAL_$I$_$_9cMenuItem` | `util/menu` | open (60) | no |
+| 0018DE60 | 0018DF38 | `_GLOBAL_$I$__9cMenuItemi` | `util/menu` | open (60) | no |
 | 001955E8 | 0019568C | `func_001955E8` | `bx/text_00194138` | gap | yes |
 | 001965E8 | 0019668C | `func_001965E8` | `bx/text_001961E8` | gap | yes |
 | 001968C8 | 0019692C | `func_001968C8` | `bx/text_00196758` | gap | no |
