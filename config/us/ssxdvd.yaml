@@ -104,11 +104,7 @@ segments:
 
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
       - [0x10b8, cpp, _Unknown/tu_001000B8]
-      - [0x3800, cpp, _Unknown/tu_00102800]
-      - [0x39d0, cpp, _Unknown/tu_001029D0]
       - [0x3fb0, cpp, _Unknown/tu_00102FB0]
-      - [0x65f0, cpp, _Unknown/tu_001055F0]
-      - [0x6a60, cpp, _Unknown/tu_00105A60]
       - [0x6bc0, cpp, _Unknown/tu_00105BC0]
       - [0x6dc0, cpp, _Unknown/tu_00105DC0]
       - [0x7500, cpp, _Unknown/tu_00106500]
@@ -122,7 +118,6 @@ segments:
       - [0x9110, cpp, _Unknown/tu_00108110]
       - [0x9310, cpp, _Unknown/tu_00108310]
       - [0x9378, cpp, _Unknown/tu_00108378]
-      - [0xa308, cpp, _Unknown/tu_00109308]
       - [0xa858, cpp, _Unknown/tu_00109858]
       - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
       - [0xbfe8, cpp, _Unknown/tu_0010AFE8]
@@ -248,8 +243,7 @@ segments:
       - [0xcab20, cpp, render/fogman]  # descriptive
       - [0xcbef8, cpp, _Unknown/tu_001CAEF8]
       - [0xcc078, cpp, object/keyframeanim]
-      - [0xccbc8, cpp, _Unknown/tu_001CBDB8]
-      - [0xce040, cpp, render/lightman]
+      - [0xccbc8, cpp, render/lightman]
       - [0xcf490, cpp, main/memcard]
       - [0xd4b88, cpp, ui/mockupeditor]  # descriptive
       - [0xd60b0, cpp, _Unknown/tu_001D50B0]
@@ -271,7 +265,6 @@ segments:
       - [0x1020c8, cpp, _Unknown/tu_002010C8]
       - [0x102b50, cpp, _Unknown/tu_00201B50]
       - [0x103520, cpp, _Unknown/tu_00202520]
-      - [0x104a40, cpp, _Unknown/tu_00203A40]
       - [0x104e88, cpp, _Unknown/tu_00203E88]
       - [0x104e98, cpp, _Unknown/tu_00203E98]
       - [0x1067a0, cpp, _Unknown/tu_002057A0]
@@ -621,8 +614,7 @@ segments:
       - [0x23e6c0, .data, render/bxps2ds]
       - [0x23e7b0, data]
       - [0x23e7d8, .data, _Unknown/tu_001C7290]
-      - [0x23e810, data, render/fogman]
-      - [0x23fad0, .data, render/fogman]
+      - [0x23e810, .data, render/fogman]
       - [0x23fdf0, .data, _Unknown/tu_001CAEF8]
       - [0x23ffb8, .data, main/memcard]
       - [0x240010, .data, ui/mockupeditor]
@@ -726,8 +718,8 @@ segments:
       - { type: databin, vram: 0x35f6d0, start: 0x2606d0, name: vudata }
 
       # --- .rodata
-      - [0x260700, .rodata, _Unknown/tu_00102800]
-      - [0x260ec0, .rodata, _Unknown/tu_001055F0]
+      - [0x260700, .rodata, _Unknown/tu_001000B8]
+      - [0x260ec0, .rodata, _Unknown/tu_00102FB0]
       - [0x261610, .rodata, _Unknown/tu_00105BC0]
       - [0x262350, .rodata, _Unknown/tu_00106668]
       - [0x262a10, .rodata, _Unknown/tu_00107628]
@@ -808,8 +800,7 @@ segments:
       - [0x2926a8, .rodata, render/fogman]
       - [0x292860, .rodata, _Unknown/tu_001CAEF8]
       - [0x292ae0, .rodata, object/keyframeanim]
-      - [0x292bd8, .rodata, _Unknown/tu_001CBDB8]
-      - [0x292c60, .rodata, render/lightman]
+      - [0x292bd8, .rodata, render/lightman]
       - [0x292ef0, .rodata, main/memcard]
       - [0x2934e8, .rodata, ui/mockupeditor]
       - [0x293cf8, .rodata, _Unknown/tu_001D50B0]
@@ -824,7 +815,7 @@ segments:
       - [0x29bfb0, .rodata, _Unknown/tu_002008F8]
       - [0x29c0e0, .rodata, _Unknown/tu_002010C8]
       - [0x29ee40, .rodata, _Unknown/tu_00201B50]
-      - [0x29f468, .rodata, _Unknown/tu_00203A40]
+      - [0x29f468, .rodata, _Unknown/tu_00202520]
       - [0x29f4f0, .rodata, _Unknown/tu_00203E98]
       - [0x29f610, .rodata, sound/asyncsys]
       - [0x29f6b8, .rodata, sound/bankmanager]
