@@ -577,3 +577,8 @@ int SNDSTRM_purge(int handle)
     return 0;
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "snd_internal.h"
+
+SNDSTREAMCHANNEL* sndss[32] = { 0 };

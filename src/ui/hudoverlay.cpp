@@ -1879,12 +1879,6 @@ float cHUDOverlay::func_001A68F8(float time, float scale)
 INCLUDE_ASM("ui/hudoverlay", _GLOBAL_$I$__11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__14cUnknown337FE8RC5tARGB);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001A6AB8(const tARGB& colour)
-{
-    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("ui/hudoverlay", setLayout__11cHUDOverlayi);
 

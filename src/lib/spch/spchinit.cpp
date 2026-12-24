@@ -4,7 +4,7 @@
 #include "spch_internal.h"
 
 extern void (*gSPCH_AddEvent)(int first, int count, ...);
-extern int gExtVecs[3];
+extern unsigned int (*gExtVecs[3])(void); // only the last is called, the clock; the type of the others is a guess
 #endif
 
 INCLUDE_ASM("lib/spch/spchinit", iSPCH_InitInGame);
@@ -126,11 +126,3 @@ void SPCH_Deinit(void)
     }
 }
 #endif
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "spch_internal.h"
-
-int gNumBanks = 0;
-void (*gSPCH_AddEvent)(int first, int count, ...) = 0;
-int gClearCycle = 1;
-SpchCallbacks gCallbacks = { 0 };

@@ -280,20 +280,5 @@ void cAIUnknown72C::stop()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF6C8__14cUnknown337FE8G4tRGBf);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001FF6C8(tRGB colour, float alpha)
-{
-    func_0014F5F0(alpha, colour.R, colour.G, colour.B);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF6D8__14cUnknown337FE8ffff);
-#ifdef SKIP_ASM
-void cUnknown337FE8::func_001FF6D8(float a, float r, float g, float b)
-{
-    Colour.A = a;
-    Colour.R = r;
-    Colour.G = g;
-    Colour.B = b;
-}
-#endif

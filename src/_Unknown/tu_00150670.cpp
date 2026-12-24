@@ -45,14 +45,14 @@ INCLUDE_ASM("_Unknown/tu_00150670", removePair__14cBroadPhaseBoxP15cBroadPhasePa
 #ifdef SKIP_ASM
 void cBroadPhaseBox::removePair(cBroadPhasePair* pair)
 {
-    const int second = pair->getIndex(this);
+    const int second = pair->isSecond(this);
     if (pair->Previous[second]) {
-        pair->Previous[second]->Next[pair->Previous[second]->getIndex(this)] = pair->Next[second];
+        pair->Previous[second]->Next[pair->Previous[second]->isSecond(this)] = pair->Next[second];
     } else {
         Pairs = pair->Next[second];
     }
     if (pair->Next[second]) {
-        pair->Next[second]->Previous[pair->Next[second]->getIndex(this)] = pair->Previous[second];
+        pair->Next[second]->Previous[pair->Next[second]->isSecond(this)] = pair->Previous[second];
     } else {
         LastPair = pair->Previous[second];
     }
@@ -91,27 +91,27 @@ void cBroadPhaseBox::sortPairs()
 {
     if (LastPair) {
         cBroadPhasePair* before;
-        for (cBroadPhasePair* pair = LastPair->Previous[LastPair->isSecond(this)]; pair; pair = before) {
-            cBroadPhasePair* next = pair->Next[pair->isSecond(this)];
-            before = pair->Previous[pair->isSecond(this)];
+        for (cBroadPhasePair* pair = LastPair->getPrevious(this); pair; pair = before) {
+            cBroadPhasePair* next = pair->getNext(this);
+            before = pair->getPrevious(this);
             cBroadPhasePair* previous = before;
             unsigned int key = pair->getOther(this)->Owner->getSortIndex();
             while (next && next->getOther(this)->Owner->getSortIndex() < key) {
-                cBroadPhasePair* after = next->Next[next->isSecond(this)];
+                cBroadPhasePair* after = next->getNext(this);
                 if (previous) {
-                    previous->Next[previous->isSecond(this)] = next;
+                    previous->setNext(this, next);
                 } else {
                     Pairs = next;
                 }
                 if (after) {
-                    after->Previous[after->isSecond(this)] = pair;
+                    after->setPrevious(this, pair);
                 } else {
                     LastPair = pair;
                 }
-                pair->Next[pair->isSecond(this)] = after;
-                pair->Previous[pair->isSecond(this)] = next;
-                next->Next[next->isSecond(this)] = pair;
-                next->Previous[next->isSecond(this)] = previous;
+                pair->setNext(this, after);
+                pair->setPrevious(this, next);
+                next->setNext(this, pair);
+                next->setPrevious(this, previous);
                 previous = next;
                 next = after;
             }

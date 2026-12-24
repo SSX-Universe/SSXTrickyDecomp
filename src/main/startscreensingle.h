@@ -3,12 +3,9 @@
 
 #include "main/loadscreens.h"
 
-#pragma interface
-
 // The start screen the game makes (RTTI name; createStartScreen). Size 0x3CC8.
 class cStartScreenSingle : public cStartScreen {
 public:
-    cStartScreenSingle() { Unknown3CA4 = 0; }
     virtual void gainFocus();
     virtual void unknownSlot5();
     virtual int unknownSlot6();

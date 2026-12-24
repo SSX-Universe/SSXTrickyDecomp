@@ -22,6 +22,36 @@
 // Descriptive name: The scripts a front-end camera can play.
 extern tFE3DCameraScriptEntry kFrontEndCameraScripts[];
 
+#ifdef SKIP_ASM
+int bxStringHash(char* name);
+#endif
+
+INCLUDE_ASM("fe/fe3danim", setInstanceByName__13cFE3DGeometryPc);
+#ifdef SKIP_ASM
+void cFE3DGeometry::setInstanceByName(char* name)
+{
+    unsigned int hash = bxStringHash(name);
+    Unknown0A0 = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
+    if (Unknown0A0) {
+        Unknown0A0->m_iFlags = (Unknown0A0->m_iFlags & ~2u) | 4;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/fe3danim", getInstancePosition__13cFE3DGeometryP8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DGeometry::getInstancePosition(t4Vector* out)
+{
+    if (Unknown0A0) {
+        const t4Matrix& transform = Unknown0A0->m_fmTransform;
+        out->Vector.X = transform.Rows[3].Vector.X;
+        out->Vector.Y = transform.Rows[3].Vector.Y;
+        out->Vector.Z = transform.Rows[3].Vector.Z;
+        out->Vector.W = 1.0f;
+    }
+}
+#endif
+
 INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with full ambient light. Unknown70 is added to the draw state's 0x0F meanwhile.
@@ -1166,7 +1196,7 @@ void cFE3DCameraCombined::startScript(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$render__13cFE3DGeometryi);
+INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$setInstanceByName__13cFE3DGeometryPc);
 
 INCLUDE_ASM("fe/fe3danim", func_0026C428__19cFE3DCameraCombined);
 
