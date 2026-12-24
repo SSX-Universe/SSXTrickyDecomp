@@ -211,7 +211,6 @@ struct tquat {
     }
     // Descriptive name: sets the four parts of the rotation.
     inline tquat& set(float w, float x, float y, float z);
-    tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
     tquat& operator=(const tquat& q)
     {
         X = q.X;

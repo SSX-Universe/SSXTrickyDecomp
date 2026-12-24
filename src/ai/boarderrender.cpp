@@ -966,9 +966,6 @@ cBoarderRender::~cBoarderRender()
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 #ifdef SKIP_ASM
-
-// `scale * vector` in line over `vector * scale` (0x00102F80), as math/vector.h has it for t4Vector.
-
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
 {
