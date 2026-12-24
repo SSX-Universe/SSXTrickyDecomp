@@ -8,9 +8,10 @@
 
 INCLUDE_ASM("mem/resize", MEM_tailsize);
 #ifdef SKIP_ASM
+// How many bytes the class adds after a block's data, without the name.
 int MEM_tailsize(int type)
 {
-    return memclass[type & 15]->infosize;
+    return memclass[type & MEMF_CLASS]->infosize;
 }
 #endif
 
@@ -22,23 +23,25 @@ int MEM_size(void* data)
 }
 #endif
 
-INCLUDE_ASM("mem/resize", func_002CD9B8);
+INCLUDE_ASM("mem/resize", MEM_name);
 #ifdef SKIP_ASM
-const char* func_002CD9B8(void* data)
+// The name stored after a block's data, or 0.
+const char* MEM_name(void* data)
 {
     MEMBLOCK* block = static_cast<MEMBLOCK*>(data) - 1;
     int type = block->type;
     const char* name = 0;
-    if (type & 0x100) {
+    if (type & MEMF_NAME) {
         name = static_cast<char*>(data) + block->size + MEM_tailsize(type);
     }
     return name;
 }
 #endif
 
-INCLUDE_ASM("mem/resize", func_002CDA10);
+INCLUDE_ASM("mem/resize", MEM_type);
 #ifdef SKIP_ASM
-int func_002CDA10(void* data)
+// A block's class id and flags.
+int MEM_type(void* data)
 {
     return (static_cast<MEMBLOCK*>(data) - 1)->type;
 }
@@ -46,25 +49,26 @@ int func_002CDA10(void* data)
 
 INCLUDE_ASM("mem/resize", _MEM_resize);
 #ifdef SKIP_ASM
-// Absorbs a free block that follows, moves the info after the data to the new end and frees what is left over.
+// Absorbs a free block that follows, moves the info after the data to the new end and frees what is left over. A size of
+// -1 takes all there is.
 void* _MEM_resize(void* data, int size)
 {
     MEMBLOCK* block = static_cast<MEMBLOCK*>(data) - 1;
     int type = block->type;
-    MEMCLASS* mem = memclass[type & 0xF];
+    MEMCLASS* mem = memclass[type & MEMF_CLASS];
 
     if (mem->mutex) {
         takeThreadLock(mem->mutex);
     }
     MEMBLOCK* next = block->next;
-    if (next->type & 0x4000) {
+    if (next->type & MEMTYPE_FREE) {
         FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(next);
         FREEBLOCK* prevfree = free->prevfree;
         FREEBLOCK* nextfree = free->nextfree;
         prevfree->nextfree = nextfree;
         nextfree->prevfree = prevfree;
-        free->signature = 0x424F;
-        free->type &= ~0x4000;
+        free->signature = MEMSIG_USED;
+        free->type &= ~MEMTYPE_FREE;
         next = next->next;
         block->next = next;
         next->prev = block;
@@ -77,16 +81,16 @@ void* _MEM_resize(void* data, int size)
             used = 8;
         }
     }
-    int info = func_002CC9A0(func_002CD9B8(data), type);
+    int info = MEM_infosize(MEM_name(data), type);
     int largest = reinterpret_cast<char*>(next) - reinterpret_cast<char*>(block) - sizeof(MEMBLOCK);
-    used = ((used + info + 0xF + mem->defaultalign) & -mem->defaultalign) - sizeof(MEMBLOCK);
+    used = ((used + info + 15 + mem->defaultalign) & -mem->defaultalign) - sizeof(MEMBLOCK);
     if (largest < used) {
         used = largest;
         size = largest - info;
     }
     MEM_move(static_cast<char*>(data) + size, static_cast<char*>(data) + block->size, info);
     block->size = size;
-    if (largest - used > 0x40) {
+    if (largest - used > 64) {
         MEMBLOCK* rest = reinterpret_cast<MEMBLOCK*>(static_cast<char*>(data) + (used + sizeof(MEMBLOCK)));
         MEM_initblock(rest, 0, 0, 0, 0, block, next);
         FREE_add(mem, rest);

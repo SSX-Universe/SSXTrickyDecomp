@@ -10,7 +10,7 @@ int MEMSYS_validaddress(const void* data, int size, int flags);
 int func_002CD790(void);
 int MEM_tailsize(int type);
 int MEM_size(void* data);
-int func_002CDA10(void* data);
+int MEM_type(void* data); // the class id and flags of a block; descriptive name
 
 // Allocates size bytes from the pool; name is the debug name for the memory tracker.
 void* REAL__MEM_alloc(const char* name, int size, int flags);
