@@ -448,6 +448,12 @@ ai/computer =__ti23cNaturalAirControlState 0x0040AC48
 ai/computer =__ti26cWipeOutRecoverMotionState 0x0040AC08
 ai/computer =__ti27cGateAnticipateControlState 0x0040AB68
 ai/computer =__ti9cComputer 0x0040AF88
+_Unknown/tu_00270328 .bss 0x003D2FF8
+_Unknown/tu_00270328 =__ti10cFE3DSound 0x0040BE38
+_Unknown/tu_00270328 =__ti11cGameModule 0x003BBB58
+_Unknown/tu_00270328 =__ti11cLoadModule 0x003BBB60
+_Unknown/tu_00270328 =__ti13cSoundManager 0x003BBB50
+_Unknown/tu_00270328 =__ti14cFE3DSoundBase 0x003BBC18
 bx/bxobjnode =__ti10cBxObjNode 0x003BBBE8
 bx/bxobjnode =__ti11cGameModule 0x003BBB58
 bx/bxobjnode =__ti11cLoadModule 0x003BBB60

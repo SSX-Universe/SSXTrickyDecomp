@@ -6,6 +6,8 @@
 #include "main/loadmodules.h"
 #include "fe/fe3dwidgets.h"
 #include "sound/bxaudio.h"
+#include "ui/resultsoverlay.h"
+#include "fe/fe3dtextentry.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
 #include "shape.h"
@@ -62,6 +64,8 @@ inline int getMode(const tRaceRoster* roster)
     return roster->Mode;
 }
 #endif
+
+INCLUDE_RODATA("main/loadmodules", D_003A4B20);
 
 INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 

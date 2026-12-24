@@ -2,19 +2,22 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#include "fe/fe3dstate.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dstate.h"
+#include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
-#include "fe/fe3dmenu.h"
+#include "video/videoplayer.h"
 #include "fe/fe3dtextentry.h"
+#endif
+#include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_0026CDC8.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "fe/fe3danim.h"
-#include "fe/fe3dtextentry.h"
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #include "render/graphicsman.h"
@@ -35,6 +38,8 @@ struct tMenuCommand {
 extern tMenuCommand kCommandIcons[17];
 
 extern const char D_003AE5C8[]; // an empty string
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE4D0);
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 

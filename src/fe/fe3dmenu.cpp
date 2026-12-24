@@ -1,9 +1,13 @@
 // Descriptive file name (the real one isn't known).
 #ifdef SKIP_ASM
 #include "gamedelete.h"
-#endif
-#include "fe/fe3dmenu.h"
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "fe/fe3dscene.h"
+#include "fe/fe3dwgroup.h"
 #include "fe/fe3dsound.h"
+#include "fe/fe3dmenu.h"
+#endif
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
@@ -65,6 +69,8 @@ public:
     /* 0x30 */ t4Vector Unknown30;
 };
 #endif
+
+INCLUDE_RODATA("fe/fe3dmenu", D_003ACD08);
 
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
 #ifdef SKIP_ASM

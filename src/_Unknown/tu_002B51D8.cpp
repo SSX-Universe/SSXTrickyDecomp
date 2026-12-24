@@ -17,6 +17,8 @@
 #include "ui/uilistops.h"
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002B51D8", D_003B7F88);
+
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
 #ifdef SKIP_ASM
 // Makes the two arrow icons.
