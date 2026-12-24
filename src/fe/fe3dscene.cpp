@@ -1275,3 +1275,5 @@ INCLUDE_ASM("fe/fe3dscene", func_00265E28);
 INCLUDE_ASM("fe/fe3dscene", func_00265E50);
 
 INCLUDE_ASM("fe/fe3dscene", func_00265E90);
+
+INCLUDE_ASM("fe/fe3dscene", func_00265ED0__Fv);

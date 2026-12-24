@@ -321,7 +321,6 @@ segments:
       - [0x1621b0, cpp, intersect/worldsphere]
       - [0x162638, cpp, intersect/worldsphtree]
       - [0x162b38, cpp, fe/fe3dscene]  # descriptive
-      - [0x166ed0, cpp, _Unknown/unk_00265ED0]
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
       - [0x168f58, cpp, _Unknown/tu_00268940]
       - [0x16aa70, cpp, _Unknown/tu_00269A70]
