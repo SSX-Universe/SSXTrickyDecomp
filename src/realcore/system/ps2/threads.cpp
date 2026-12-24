@@ -1,26 +1,25 @@
 #include "common.h"
 
+#define MAXSLEEPERS 256 // descriptive name
+
+// A sleeping thread (THREAD_yieldticks). Descriptive names.
 struct tSleeper {
     /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
     /* 0x4 */ int thread;
 };
-// Descriptive name: The threads sleeping until a tick (256 slots).
-extern tSleeper gSleepers[256];
+extern tSleeper gSleepers[MAXSLEEPERS];
 
 #ifdef SKIP_ASM
 #include "realthread.h"
 #include "eekernel.h"
+#include "memclass.h"
 #include "realmemlib.h"
 #include "realtimer.h"
 #include "synctask.h"
 
-// Descriptive name: a sleeping thread (THREAD_yieldticks).
-
-// Descriptive name: The main thread's id.
-static int gMainThreadId;   // the main thread's id
-int threadmutex = 0;   // the lock of gSleepers
-// Descriptive name: The stack of the last thread that ended, until it is freed.
-void* gEndedThreadStack = 0; // the stack of the last thread that ended, until freeEndedStack frees it
+static int gMainThreadId;    // descriptive name
+int threadmutex = 0;         // the lock of gSleepers
+void* gEndedThreadStack = 0; // descriptive name: the stack of the last thread that ended, until freeEndedStack frees it
 #endif
 
 INCLUDE_ASM("realcore/system/ps2/threads", freeEndedStack);
@@ -62,7 +61,7 @@ int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int p
     if (stackSize == 0) {
         stackSize = 0x2000;
     }
-    stack = REAL__MEM_alloc("Thread stack", stackSize, 0x10);
+    stack = REAL__MEM_alloc("Thread stack", stackSize, MEMF_FROMTOP);
     param.entry = entry;
     param.gpReg = &_gp;
     param.stack = stack;
@@ -90,7 +89,7 @@ void THREAD_destroy(THREAD* thread)
     struct ThreadParam status;
     void* stack;
     int id;
-    if (thread == reinterpret_cast<THREAD*>(-1)) {
+    if (thread == THREAD_CURRENT) {
         id = GetThreadId();
     } else {
         id = thread->id;
@@ -111,7 +110,7 @@ void wakeSleepers(void)
     int waiting = 0;
     tSleeper* sleeper = gSleepers;
     int i;
-    for (i = 0; i < 256; i++, sleeper++) {
+    for (i = 0; i < MAXSLEEPERS; i++, sleeper++) {
         if (libticks >= sleeper->tick) {
             iWakeupThread(sleeper->thread);
             sleeper->thread = 0;
@@ -136,7 +135,7 @@ void THREAD_yieldticks(int ticks)
     int i;
     if (ticks > 0) {
         takeThreadLock(threadmutex);
-        for (i = 0; i < 256; i++, sleeper++) {
+        for (i = 0; i < MAXSLEEPERS; i++, sleeper++) {
             if (sleeper->tick == 0) {
                 sleeper->tick = TIMER_gettick() + ticks;
                 sleeper->thread = GetThreadId();
@@ -180,7 +179,7 @@ int THREAD_iscurrent(THREAD* thread)
     if (thread == 0) {
         return id == gMainThreadId;
     }
-    if (thread == reinterpret_cast<THREAD*>(-1)) {
+    if (thread == THREAD_CURRENT) {
         return 1;
     }
     return id == thread->id;
@@ -196,7 +195,7 @@ int THREAD_getpriority(THREAD* thread)
 
     if (thread == 0) {
         id = gMainThreadId;
-    } else if (thread == reinterpret_cast<THREAD*>(-1)) {
+    } else if (thread == THREAD_CURRENT) {
         id = GetThreadId();
     } else {
         id = thread->id;
@@ -214,7 +213,7 @@ int THREAD_setpriority(THREAD* thread, int priority)
 
     if (thread == 0) {
         id = gMainThreadId;
-    } else if (thread == reinterpret_cast<THREAD*>(-1)) {
+    } else if (thread == THREAD_CURRENT) {
         id = GetThreadId();
     } else {
         id = thread->id;
@@ -342,7 +341,7 @@ void takeThreadLock(int sema)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-tSleeper gSleepers[256] = { { 0, 0 } };
+tSleeper gSleepers[MAXSLEEPERS] = { { 0, 0 } };
 
 #include "realthread.h"
 

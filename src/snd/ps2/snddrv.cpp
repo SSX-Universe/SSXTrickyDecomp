@@ -674,7 +674,7 @@ int SNDPLATFORM_init()
         snddrvsemaparam.maxCount = 1;
         snddrvsemaparam.initCount = 0;
         SndDrvPs2.threadsema = CreateSema(&snddrvsemaparam);
-        func_00309088(0);
+        sceSifInitRpc(0);
         sceSifInitIopHeap();
     }
     if (sndgs.sso.set.loadiopmodules != 0 && snddrvbound == 0) {
@@ -732,11 +732,11 @@ int SNDPLATFORM_init()
             EE_SYNC_P();
             EE_READ_STATUS(status);
         } while (status & EE_STATUS_EIE);
-        func_00308C70(snddrvsifhandlers, 0x10);
+        sceSifSetCmdBuffer(snddrvsifhandlers, 0x10);
         sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, snddrvsifdata);
         EE_EI();
         do {
-            if (func_003096F8(&SndDrvPs2.sifclient, SNDDRV_RPCID, 0) < 0) {
+            if (sceSifBindRpc(&SndDrvPs2.sifclient, SNDDRV_RPCID, 0) < 0) {
                 return -1;
             }
         } while (SndDrvPs2.sifclient.serve == 0);

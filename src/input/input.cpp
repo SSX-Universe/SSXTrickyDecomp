@@ -18,7 +18,7 @@ struct tPadButtonName {
 extern tPadButtonName kPadButtonNames[47];
 
 // C string functions (unnamed).
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 INCLUDE_ASM("input/input", checkExact__6cInputi);
 #ifdef SKIP_ASM
@@ -164,11 +164,11 @@ int cPadConfigParser::findEntry(const char* name)
         if (!skipSpace()) {
             break;
         }
-        if (func_002FD478(Text, name, func_002FD260(name)) == 0) {
+        if (libc__strncmp(Text, name, func_002FD260(name)) == 0) {
             if (!nextLine() || !skipSpace()) {
                 break;
             }
-            if (func_002FD478(Text, "{", 1) == 0) {
+            if (libc__strncmp(Text, "{", 1) == 0) {
                 if (!nextLine()) {
                     break;
                 }
@@ -193,7 +193,7 @@ int cPadConfigParser::parseButtons(const char* names)
             int length = func_002FD260(kPadButtonNames[i].Name);
             int available = func_002FD260(names);
             const char* end = names + (length < available ? length : available);
-            if (func_002FD478(names, kPadButtonNames[i].Name, length) == 0
+            if (libc__strncmp(names, kPadButtonNames[i].Name, length) == 0
                 && (*end == 0 || *end == ' ' || *end == '|' || *end == '\t')) {
                 mask |= kPadButtonNames[i].Mask;
                 names += length;
@@ -341,7 +341,7 @@ int cPadConfigParser::isAtEnd()
         return 0;
     }
     if (skipSpace()) {
-        if (func_002FD478(Text, "};", 2) != 0) {
+        if (libc__strncmp(Text, "};", 2) != 0) {
             return 0;
         }
         nextLine();

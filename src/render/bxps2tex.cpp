@@ -18,7 +18,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 
-int func_002FD478(const char* a, const char* b, int length);
+int libc__strncmp(const char* a, const char* b, int length);
 
 INCLUDE_ASM("render/bxps2tex", Init__10cPS2TexMan);
 #ifdef SKIP_ASM
@@ -125,12 +125,12 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
     int l = 0;
     eGMTexLockType kind = GM_TEXTYPE_LOCKED8H;
     int k = 0;
-    if (func_002FD478(name, "wrld", 4) == 0) {
+    if (libc__strncmp(name, "wrld", 4) == 0) {
         kind = GM_TEXTYPE_DYNAMIC;
         lcm = Unknown00;
         l = Unknown04;
         k = Unknown08;
-    } else if (func_002FD478(name, "plr", 3) == 0) {
+    } else if (libc__strncmp(name, "plr", 3) == 0) {
         kind = GM_TEXTYPE_LOCKED;
         lcm = Unknown00;
         l = Unknown04;
@@ -1409,12 +1409,12 @@ INCLUDE_ASM("render/bxps2tex", SortDrawStates__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::SortDrawStates()
 {
-    func_002CFC00(NumSorted, SortKeys, SortTemp);
+    SORT_radix(NumSorted, SortKeys, SortTemp);
     for (int i = 0; i < NumSorted; i++) {
         int index = SortKeys[i] >> 16;
         SortKeys[i] = (index << 16) | (static_cast<unsigned int>(Sorted[index]->SortKey) >> 16);
     }
-    func_002CFC00(NumSorted, SortKeys, SortTemp);
+    SORT_radix(NumSorted, SortKeys, SortTemp);
 }
 #endif
 

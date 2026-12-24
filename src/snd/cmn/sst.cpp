@@ -315,7 +315,7 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
         request->holdtime = 0;
         return 0;
     }
-    if (STREAM_state(stream->streamhandle) == 2) {
+    if (STREAM_state(stream->streamhandle) == STREAM_FULL) {
         request->holdtime = 0;
         return 0;
     }

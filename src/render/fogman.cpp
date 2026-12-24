@@ -11,7 +11,7 @@
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "math/vu0micro.h"
-#include "cdvd_internal.h" // for qsort, func_002FB5C8
+#include "cdvd_internal.h" // for libc__qsort
 #include "main/courseresolve_ps2.h"
 
 #ifdef SKIP_ASM
@@ -306,7 +306,7 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
         gFogSortKeys[i].mIdx = static_cast<unsigned short>(i);
         gFogSortKeys[i].miZ = static_cast<int>(ScreenPositions[i].w());
     }
-    func_002FB5C8(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), compareFogDepth);
+    libc__qsort(gFogSortKeys, NumSpheres, sizeof(tFogSortKey), compareFogDepth);
     int count = 0;
     for (i = 0; i < NumSpheres; i++) {
         if (static_cast<float>(gFogSortKeys[i].miZ) > 500.0f) {

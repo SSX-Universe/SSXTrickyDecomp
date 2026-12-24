@@ -9,20 +9,19 @@
 
 // Descriptive name: a message to report instead of the caller's, or 0.
 const char* gAbortMessage = 0;
-const char* REALabortfilename = 0;       // the source file to report, or 0
-int REALabortlinenum = 0;               // and its line
-// Descriptive name: Sees an abort message first.
+const char* REALabortfilename = 0; // the source file to report, or 0
+int REALabortlinenum = 0;          // and its line
+// Descriptive names.
 int (*gAbortFilter)(char* message) = 0; // sees the message first; returns 0 to go on running
-// Descriptive name: Set while an abort message is being reported.
-int gReportingAbort = 0;               // set while a message is being reported
+int gReportingAbort = 0;                // set while a message is being reported
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/abortmsg", SYSTEM_abortmessage);
 #ifdef SKIP_ASM
-// Prints an abort message to channel 2 and stops the program.
+// Prints an abort message and stops the program.
 void SYSTEM_abortmessage(const char* format, ...)
 {
-    char message[0x200];
+    char message[512];
     va_list args;
 
     if (gReportingAbort == 0) {
@@ -40,9 +39,9 @@ void SYSTEM_abortmessage(const char* format, ...)
             if (gAbortMessage != 0) {
                 libc__strcpy_newlib_(message, gAbortMessage);
             }
-            PRINT_string(2, "ERROR: %s", message);
+            PRINT_string(PRINT_ALERT, "ERROR: %s", message);
             if (REALabortfilename != 0) {
-                PRINT_string(2, "FILE %s LINE %d\n", REALabortfilename, REALabortlinenum);
+                PRINT_string(PRINT_ALERT, "FILE %s LINE %d\n", REALabortfilename, REALabortlinenum);
             }
             REAL_exit();
         }

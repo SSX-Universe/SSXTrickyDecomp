@@ -4,14 +4,13 @@
 #include "print.h"
 #include "sort.h"
 #include "string.h"
-extern int inctable[14]; // SORT_shell's gaps, 1 to 797161, and 0x7FFFFFFF (SSX 3's inctable)
-
+extern int inctable[14]; // SORT_shell's gaps, 1 to 797161, and 0x7FFFFFFF
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/ssort", func_002CFC00);
+INCLUDE_ASM("realcore/system/cmn/ssort", SORT_radix);
 #ifdef SKIP_ASM
 // Sorts count values by their low 16 bits, highest first, in two passes of a byte each. temp has room for count values.
-void func_002CFC00(int count, int* values, int* temp)
+void SORT_radix(int count, int* values, int* temp)
 {
     int counts[512]; // of the low byte, then of the high byte
     int* next[256];
@@ -88,16 +87,15 @@ void PRINT_debuggerfunc(PRINTCHANNEL, const char* text)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-// SORT_shell's gaps (SSX 3's inctable).
+// SORT_shell's gaps.
 int inctable[14] = {
-    0x1, 0x4, 0xD, 0x28, 0x79, 0x16C, 0x445,
-    0xCD0, 0x2671, 0x7354, 0x159FD, 0x40DF8, 0xC29E9, 0x7FFFFFFF
+    1, 4, 13, 40, 121, 364, 1093, 3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF
 };
 
 #include "print.h"
 
 // The print devices: two without an output function, and the debugger with the one above.
-PRINTDEVICEINFO PRINTdevicelist[8] = {
+PRINTDEVICEINFO PRINTdevicelist[NUMPRINTDEVICES] = {
     { "", 0, 0 },
     { "", 0, 0 },
     { "debugger", PRINT_debuggerfunc, 0 },

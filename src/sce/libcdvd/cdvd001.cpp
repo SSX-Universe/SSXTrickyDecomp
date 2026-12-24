@@ -4,13 +4,13 @@ INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E82F0);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8318);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8380);
+INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdCallback);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", _sceCd_cd_callback);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", _Cdvd_cbLoop);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8538);
+INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdInitEeCB);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E8610);
 
@@ -40,4 +40,4 @@ INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdInit);
 
 INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdDiskReady_old);
 
-INCLUDE_ASM("sce/libcdvd/cdvd001", func_002E9660);
+INCLUDE_ASM("sce/libcdvd/cdvd001", sceCdMmode);
