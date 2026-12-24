@@ -332,23 +332,23 @@ void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlo
             int id = entries[j].SlotId;
             if (id >= 0) {
                 if (Unknown14 != RIVAL_RACE_FIRST && Values[rider] >= 0) {
-                    entry->Opinions[j].Unknown0 = Values[rider];
+                    entry->Opinions[j].Anger = Values[rider];
                 } else {
-                    entry->Opinions[j].Unknown0 =
-                        slots[gGameData.findSlot(id)].Progress->Values[rider].Unknown04;
+                    entry->Opinions[j].Anger =
+                        slots[gGameData.findSlot(id)].Progress->Values[rider].Anger;
                 }
             } else {
-                entry->Opinions[j].Unknown0 = gpAggressionManager->getBaseOpinion(rider, other);
+                entry->Opinions[j].Anger = gpAggressionManager->getStartAnger(rider, other);
             }
-            entries[i].Opinions[j].Unknown1 = gpAggressionManager->func_00167DE0(rider, other);
-            entries[i].Opinions[j].Unknown2 = gpAggressionManager->func_00167DC0(rider, other);
-            entries[i].Opinions[j].Unknown3 = gpAggressionManager->getRelation(rider, other);
+            entries[i].Opinions[j].MaxAnger = gpAggressionManager->getMaxAnger(rider, other);
+            entries[i].Opinions[j].AngerLimit = gpAggressionManager->getAngerLimit(rider, other);
+            entries[i].Opinions[j].Relation = gpAggressionManager->getRelation(rider, other);
         }
     }
     if (Unknown14 == RIVAL_RACE_FIRST) {
-        gpAggressionManager->func_00168180(count, entries);
+        gpAggressionManager->coolRosterFirstRace(count, entries);
     } else {
-        gpAggressionManager->func_00168028(count, entries);
+        gpAggressionManager->coolRoster(count, entries);
     }
 }
 #endif
@@ -381,7 +381,7 @@ void tAIUnknown320C::saveRelations()
     int index = gGameData.findSlot(Slot->Id);
     for (int i = 0; i < 12; i++) {
         if (Values[i] >= 0) {
-            gGameData.Slots[index].Progress->Values[i].Unknown04 = Values[i];
+            gGameData.Slots[index].Progress->Values[i].Anger = Values[i];
         }
     }
 }

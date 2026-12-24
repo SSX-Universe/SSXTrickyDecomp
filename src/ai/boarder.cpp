@@ -142,10 +142,10 @@ void cBoarder::initAlways()
         Slots[i].PunchTick = 0;
         Slots[i].XYDist = 1e10f;
         Slots[i].Theta = 0.0f;
-        Slots[i].Unknown14 = Slots[i].Unknown10 = Entry->Opinions[i].Unknown0;
-        Slots[i].Unknown11 = Entry->Opinions[i].Unknown1;
-        Slots[i].AngerLimit = Entry->Opinions[i].Unknown2;
-        Slots[i].Relation = Entry->Opinions[i].Unknown3;
+        Slots[i].Unknown14 = Slots[i].Unknown10 = Entry->Opinions[i].Anger;
+        Slots[i].Unknown11 = Entry->Opinions[i].MaxAnger;
+        Slots[i].AngerLimit = Entry->Opinions[i].AngerLimit;
+        Slots[i].Relation = Entry->Opinions[i].Relation;
         Slots[i].Annoyance = 0;
         Slots[i].NumBumps = 0;
         Slots[i].NumHardBumps = 0;
@@ -2290,7 +2290,7 @@ void cBoarder::startAnger(cBoarder* other)
         PissedOffType = kContactLight;
         Slots[PissedAIIndex].Unknown1C += 1;
     }
-    if (Slots[PissedAIIndex].Relation == 1) {
+    if (Slots[PissedAIIndex].Relation == RELATION_FRIEND) {
         PissedOffType = kContactLight;
     }
     Slots[PissedAIIndex].Unknown10 += 0xF;
