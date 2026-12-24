@@ -21,11 +21,9 @@ struct tPolyModelMesh {
     /* 0x10 */ t4Vector* Normal;
 };
 
-// The base of a world object's intersection shape (names from the SSX 3 decomp's PSP build). Size 0x50: the vtable
-// pointer sits at 0x40 and the derived classes' members start at 0x50. Only what decompiled code uses is named.
+// The base of a world object's intersection shape (SSX 3's names). Size 0x50: the vtable pointer sits at 0x40.
 class cWorldIntersectType {
 public:
-    // The vtable slots follow retail's order (slot 0 first, the type-info entry not counted).
     virtual void Transform(const t4Matrix& matrix) = 0;
     virtual void UnTransform() = 0;
     // The hit parameter this test prefers when several hits are found; negative for any hit.
@@ -51,8 +49,8 @@ public:
     {
     }
 
-    // The same test as IsInBox, instruction for instruction (nothing in the split asm refers to it).
-    bool func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const
+    // Descriptive name: the same test as IsInBox. Nothing calls it.
+    bool overlapsBox(const t4Vector& bMin, const t4Vector& bMax) const
     {
         const t4Vector& max = boxMax;
         if (max.Vector.X > bMin.Vector.X) {

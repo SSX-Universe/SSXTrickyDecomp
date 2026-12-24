@@ -127,10 +127,10 @@ unsigned char* SphereTreeBufCache::AllocBuf(tSphTreeInfo* info)
 }
 #endif
 
-INCLUDE_ASM("intersect/spheretreebufcache", func_00239188__FPv);
+INCLUDE_ASM("intersect/spheretreebufcache", freeTreeBlock__FPv);
 #ifdef SKIP_ASM
-// The same code as operator delete.
-void func_00239188(void* block)
+// Descriptive name: frees a block, with the same code as operator delete. Nothing calls it.
+void freeTreeBlock(void* block)
 {
     int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;

@@ -1049,7 +1049,7 @@ void cBoarderAnim::blendOutAll()
 #endif
 
 #ifdef SKIP_ASM
-// The animations that are mixed by what the rider does, for each kind of board. They stand further down, in retail's order.
+// The animations that are mixed by what the rider does, for each kind of board. They stand further down.
 // The names of the tables and of their columns are descriptive; the columns are named after the animations in them.
 // The way the rider pushes in the air.
 enum tAirDirection {
@@ -2044,6 +2044,5 @@ INCLUDE_ASM("ai/boarderanim", _GLOBAL_$I$mapAIDToGAD__FiP8cBoarder);
 
 INCLUDE_RODATA("ai/boarderanim", D_00379768);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The data stands after the functions, so that the file's start function is named after a function.
 #include "ai/boarderanim_data.inc"

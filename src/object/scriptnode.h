@@ -55,6 +55,13 @@ enum tScriptEffect {
     kScriptEffect_CollideEmitter = 2,
 };
 
+// Descriptive names: how an object of the course is tested for hits.
+enum tIntersectMethod {
+    kIntersect_Meshes = 1,
+    kIntersect_Boxes = 2, // the boxes around its meshes
+    kIntersect_SphereTrees = 3,
+};
+
 // Descriptive name: a command with numbers after its header. Which of them it reads, and as what, depends on its type.
 struct tScriptArgCommand : tScriptCommand {
     union tArg {
@@ -82,7 +89,7 @@ struct tInstanceScripts {
     /* 0x04 */ float Elasticity; // how much of a hit's speed it gives back
     /* 0x08 */ int Flags; // the tInstanceFlags it starts with, in the high half
     /* 0x0C */ int SurfaceType; // -1 for none
-    /* 0x10 */ short Method; // how it is intersected: 1 meshes, 2 boxes, 3 sphere trees
+    /* 0x10 */ short Method; // a tIntersectMethod
     /* 0x12 */ short ModelIndex; // an index into cCourseData's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
