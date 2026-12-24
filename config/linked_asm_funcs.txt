@@ -2,8 +2,8 @@
 # C++ with retail's asm in the place of these functions (tools/asm_keep.py; "Stage B" in doc/data_sections.md).
 # Take a line out when its function matches: the link must still end with `out/SLUS_203.26: OK`. When a function of a linked
 # unit stops matching, add it here.
-_Unknown/tu_00167208 func_00168028__18cAggressionManageriP12tRosterEntry
-_Unknown/tu_00167208 func_00168180__18cAggressionManageriP12tRosterEntry
+ai/aggressionmanager func_00168028__18cAggressionManageriP12tRosterEntry
+ai/aggressionmanager func_00168180__18cAggressionManageriP12tRosterEntry
 _Unknown/tu_0025EC60 loadCourse__FP11cCourseDatai
 _Unknown/tu_0025EC60 markGroupActive__FP16cAIUnknownRefManPv
 _Unknown/tu_0025EC60 getGroupPatch__FP16cAIUnknownRefManiii
@@ -34,9 +34,9 @@ _Unknown/tu_002C3730 HUFF_decompress__FPCvPvi
 _Unknown/tu_001FF6F0 Update__12cVideoStream
 _Unknown/tu_00203E98 loadTextures__16cBoarderTexturesPv
 _Unknown/tu_00203E98 func_00204638__FP7tDmaTagf
-_Unknown/tu_00157DA0 getSegmentValue__10tAnimTrackPCUcf
-_Unknown/tu_00157DA0 loadBank__12cAnimBankManii
-_Unknown/tu_00128470 func_0012AE18__8cBoarderf
+ai/boardersequence getSegmentValue__10tAnimTrackPCUcf
+ai/boardersequence loadBank__12cAnimBankManii
+ai/boarderground func_0012AE18__8cBoarderf
 _Unknown/tu_002C2088 func_002C2088
 realcore/file/ps2/cdvd CDVD_readstep
 mem/memclass MEM_totalunused
@@ -46,7 +46,7 @@ camera/camcontrol loadCameraFiles__Fv
 _Unknown/tu_001731F8 getSharedShot__9cBxCamera
 _Unknown/tu_001731F8 startScene__9cBxCameraP15tCamDirectorCue
 _Unknown/tu_001731F8 stopScene__9cBxCamera
-_Unknown/tu_001551C0 addToHistory__12cRiderMetrixPC13tTrickNameDef
+ai/ridermetrix addToHistory__12cRiderMetrixPC13tTrickNameDef
 _Unknown/tu_0017AD10 PadReadImpl__10cPS2DevicePv
 _Unknown/tu_0015F060 updateAirTurn__14cAIUnknown46C0P16cBoarderSequence
 _Unknown/tu_0015F060 func_00160B20__14cAIUnknown46C0P16cBoarderSequence

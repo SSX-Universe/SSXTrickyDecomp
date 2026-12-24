@@ -13,7 +13,7 @@
 #include "camera/bxcamera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
-#include "_Unknown/tu_00169E38.h"
+#include "main/riderstats.h"
 #include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"

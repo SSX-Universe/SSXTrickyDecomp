@@ -103,11 +103,11 @@ segments:
       # -- .text
 
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
-      - [0x10b8, cpp, _Unknown/tu_001000B8]
-      - [0x3fb0, cpp, _Unknown/tu_00102FB0]
-      - [0x6bc0, cpp, _Unknown/tu_00105BC0]
-      - [0x6dc0, cpp, _Unknown/tu_00105DC0]
-      - [0x7500, cpp, _Unknown/tu_00106500]
+      - [0x10b8, cpp, ai/control/spincontrol]
+      - [0x3fb0, cpp, ai/control/cruisecontrol]
+      - [0x6bc0, cpp, ai/control/sitcontrol]  # descriptive
+      - [0x6dc0, cpp, ai/control/gatecontrol]
+      - [0x7500, cpp, ai/control/lessonwaitcontrol]  # descriptive
       - [0x75c8, cpp, _Unknown/tu_001065C8]
       - [0x7668, cpp, _Unknown/tu_00106668]
       - [0x7a00, cpp, _Unknown/tu_00106A00]
@@ -115,26 +115,26 @@ segments:
       - [0x7dc8, cpp, _Unknown/tu_00106DC8]
       - [0x8628, cpp, _Unknown/tu_00107628]
       - [0x8730, cpp, _Unknown/tu_00107730]
-      - [0x9110, cpp, _Unknown/tu_00108110]
+      - [0x9110, cpp, ai/control/wipeoutcontrol]
       - [0x9310, cpp, _Unknown/tu_00108310]
       - [0x9378, cpp, _Unknown/tu_00108378]
-      - [0xa858, cpp, _Unknown/tu_00109858]
+      - [0xa858, cpp, ai/motion/groundmotion]
       - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
       - [0xbfe8, cpp, _Unknown/tu_0010AFE8]
-      - [0xc068, cpp, _Unknown/tu_0010B068]
-      - [0xd198, cpp, _Unknown/tu_0010C198]
+      - [0xc068, cpp, ai/motion/railslidemotion]
+      - [0xd198, cpp, ai/motion/wipeoutmotion]
       - [0x118f0, cpp, ai/ai]
       - [0x16100, cpp, _Unknown/tu_00115100]
       - [0x16a30, cpp, _Unknown/tu_00115A30]
       - [0x16db8, cpp, ai/aiworld]  # descriptive
-      - [0x176f0, cpp, _Unknown/tu_001166F0]
+      - [0x176f0, cpp, ai/boardersound]  # descriptive
       - [0x17828, cpp, ai/boarder]  # descriptive
-      - [0x24a88, cpp, _Unknown/tu_00123A88]
-      - [0x24fc8, cpp, _Unknown/tu_00123FC8]
+      - [0x24a88, cpp, ai/airpredictor]
+      - [0x24fc8, cpp, ai/boardercollide]  # descriptive
       - [0x27948, cpp, _Unknown/tu_00126948]
       - [0x27fc0, cpp, _Unknown/tu_00126FC0]
       - [0x28298, cpp, _Unknown/tu_00127298]
-      - [0x29470, cpp, _Unknown/tu_00128470]
+      - [0x29470, cpp, ai/boarderground]  # descriptive
       - [0x2d0e8, cpp, ai/boarderrender]  # descriptive
       - [0x381e0, cpp, ai/cmpturn]
       - [0x39210, cpp, ai/computer]
@@ -146,29 +146,29 @@ segments:
       - [0x50a00, cpp, _Unknown/tu_0014FA00]
       - [0x51670, cpp, _Unknown/tu_00150670]
       - [0x51e38, cpp, ai/player]
-      - [0x547d0, cpp, _Unknown/tu_001537D0]
-      - [0x55578, cpp, _Unknown/tu_00154578]
-      - [0x55688, cpp, _Unknown/tu_00154688]
-      - [0x561c0, cpp, _Unknown/tu_001551C0]
-      - [0x58d58, cpp, _Unknown/tu_00157DA0]
+      - [0x547d0, cpp, object/rollermodifier]
+      - [0x55578, cpp, ai/trickdefs]  # descriptive
+      - [0x55688, cpp, ai/trickinfo]  # descriptive
+      - [0x561c0, cpp, ai/ridermetrix]
+      - [0x58d58, cpp, ai/boardersequence]  # descriptive
       - [0x5bda8, cpp, _Unknown/tu_0015ADA8]
       - [0x60060, cpp, _Unknown/tu_0015F060]
       - [0x62720, cpp, _Unknown/tu_00161720]
       - [0x627a0, cpp, main/gamedata]  # descriptive
       - [0x67840, cpp, _Unknown/tu_00166840]
-      - [0x68208, cpp, _Unknown/tu_00167208]
-      - [0x69360, cpp, _Unknown/tu_00168360]
-      - [0x6ae38, cpp, _Unknown/tu_00169E38]
+      - [0x68208, cpp, ai/aggressionmanager]  # descriptive
+      - [0x69360, cpp, main/raceopening]  # descriptive
+      - [0x6ae38, cpp, main/riderstats]  # descriptive
       - [0x6c9a0, cpp, _Unknown/tu_0016B9A0]
       - [0x6ccb0, cpp, _Unknown/tu_0016BCB0]
-      - [0x6e990, cpp, _Unknown/tu_0016D990]
-      - [0x6ed68, cpp, _Unknown/tu_0016DD68]
-      - [0x6ef80, cpp, _Unknown/tu_0016DF80]
-      - [0x6f4c0, cpp, _Unknown/tu_0016E4C0]
-      - [0x6f518, cpp, _Unknown/tu_0016E518]
-      - [0x6f6b0, cpp, _Unknown/tu_0016E6B0]
+      - [0x6e990, cpp, camera/camanimation]  # descriptive
+      - [0x6ed68, cpp, camera/camcamera]  # descriptive
+      - [0x6ef80, cpp, camera/camfile]  # descriptive
+      - [0x6f4c0, cpp, camera/camfileload]  # descriptive
+      - [0x6f518, cpp, camera/offlineobject]  # descriptive
+      - [0x6f6b0, cpp, camera/camdirector]  # descriptive
       - [0x6f870, cpp, _Unknown/tu_0016E870]
-      - [0x6f8f0, cpp, _Unknown/tu_0016E8F0]
+      - [0x6f8f0, cpp, camera/camdata]  # descriptive
       - [0x71470, cpp, _Unknown/tu_00170470]
       - [0x724c0, cpp, _Unknown/tu_001714C0]
       - [0x730c0, cpp, _Unknown/tu_001720C0]
@@ -543,23 +543,23 @@ segments:
 
 
       # --- .data
-      - [0x21e300, data, _Unknown/tu_00109858]
-      - [0x21e310, .data, _Unknown/tu_0010C198]
+      - [0x21e300, data, ai/motion/groundmotion]
+      - [0x21e310, .data, ai/motion/wipeoutmotion]
       - [0x21e318, .data, ai/cmpturn]
       - [0x21e338, .data, object/railmannode]
       - [0x21ef38, .data, main/lessonman]
-      - [0x21f070, .data, _Unknown/tu_00154578]
-      - [0x21f090, .data, _Unknown/tu_00154688]
-      - [0x221970, .data, _Unknown/tu_001551C0]
-      - [0x222190, .data, _Unknown/tu_00157DA0]
+      - [0x21f070, .data, ai/trickdefs]
+      - [0x21f090, .data, ai/trickinfo]
+      - [0x221970, .data, ai/ridermetrix]
+      - [0x222190, .data, ai/boardersequence]
       - [0x226fa8, .data, _Unknown/tu_0015ADA8]
       - [0x22c390, .data, _Unknown/tu_00166840]
-      - [0x22fcf0, .data, _Unknown/tu_00168360]
-      - [0x232ea8, .data, _Unknown/tu_00169E38]
+      - [0x22fcf0, .data, main/raceopening]
+      - [0x232ea8, .data, main/riderstats]
       - [0x2362c0, data]
       - [0x2362f0, .data, _Unknown/tu_0016B9A0]
       - [0x2363f0, .data, _Unknown/tu_0016BCB0]
-      - [0x236718, .data, _Unknown/tu_0016E8F0]
+      - [0x236718, .data, camera/camdata]
       - [0x236724, .data, _Unknown/tu_001722E8]
       - [0x236730, .data, _Unknown/tu_001731F8]
       - [0x2376a0, .data, camera/camcontrol]
@@ -690,9 +690,9 @@ segments:
       - { type: databin, vram: 0x35f6d0, start: 0x2606d0, name: vudata }
 
       # --- .rodata
-      - [0x260700, .rodata, _Unknown/tu_001000B8]
-      - [0x260ec0, .rodata, _Unknown/tu_00102FB0]
-      - [0x261610, .rodata, _Unknown/tu_00105BC0]
+      - [0x260700, .rodata, ai/control/spincontrol]
+      - [0x260ec0, .rodata, ai/control/cruisecontrol]
+      - [0x261610, .rodata, ai/control/sitcontrol]
       - [0x262350, .rodata, _Unknown/tu_00106668]
       - [0x262a10, .rodata, _Unknown/tu_00107628]
       - [0x2635b8, .rodata, _Unknown/tu_00108378]
@@ -700,9 +700,9 @@ segments:
       - [0x266050, .rodata, _Unknown/tu_00115100]
       - [0x266770, .rodata, ai/aiworld]
       - [0x266fc0, .rodata, ai/boarder]
-      - [0x269528, .rodata, _Unknown/tu_00123FC8]
+      - [0x269528, .rodata, ai/boardercollide]
       - [0x269be0, .rodata, _Unknown/tu_00126FC0]
-      - [0x26a3b0, .rodata, _Unknown/tu_00128470]
+      - [0x26a3b0, .rodata, ai/boarderground]
       - [0x26aa40, rodata]  # 16 zero bytes, nothing reads them
       - [0x26aa50, .rodata, ai/boarderrender]
       - [0x26b890, .rodata, ai/computer]
@@ -712,23 +712,23 @@ segments:
       - [0x26f3e0, .rodata, main/lessonman]
       - [0x270028, .rodata, _Unknown/tu_0014F608]
       - [0x2700a0, .rodata, ai/player]
-      - [0x270a50, .rodata, _Unknown/tu_00154688]
-      - [0x271180, .rodata, _Unknown/tu_001551C0]
-      - [0x272790, .rodata, _Unknown/tu_00157DA0]
+      - [0x270a50, .rodata, ai/trickinfo]
+      - [0x271180, .rodata, ai/ridermetrix]
+      - [0x272790, .rodata, ai/boardersequence]
       - [0x27a100, .rodata, _Unknown/tu_0015F060]
       - [0x27ad20, .rodata, main/gamedata]
       - [0x27b748, .rodata, _Unknown/tu_00166840]
-      - [0x27b7d8, .rodata, _Unknown/tu_00168360]
-      - [0x27ed10, .rodata, _Unknown/tu_00169E38]
+      - [0x27b7d8, .rodata, main/raceopening]
+      - [0x27ed10, .rodata, main/riderstats]
       - [0x27fe18, .rodata, _Unknown/tu_0016B9A0]
       - [0x27fe40, .rodata, _Unknown/tu_0016BCB0]
-      - [0x27fe60, .rodata, _Unknown/tu_0016D990]
-      - [0x280548, .rodata, _Unknown/tu_0016DD68]
+      - [0x27fe60, .rodata, camera/camanimation]
+      - [0x280548, .rodata, camera/camcamera]
       - [0x280b88, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x280b98, .rodata, _Unknown/tu_0016E4C0]
+      - [0x280b98, .rodata, camera/camfileload]
       - [0x2811e0, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
-      - [0x2811f0, .rodata, _Unknown/tu_0016E6B0]
-      - [0x281840, rodata]  # the literals and type names of units behind _Unknown/tu_0016E6B0, nothing reads them; which units isn't proved
+      - [0x2811f0, .rodata, camera/camdirector]
+      - [0x281840, rodata]  # the literals and type names of units behind camera/camdirector, nothing reads them; which units isn't proved
       - [0x2824b0, .rodata, _Unknown/tu_00170470]
       - [0x282b00, rodata]  # 16 zero bytes, nothing reads them; camera/camera.h writes them in retail, ours doesn't
       - [0x282b10, .rodata, _Unknown/tu_001714C0]

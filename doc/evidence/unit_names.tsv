@@ -1,0 +1,29 @@
+# The map of tools/rename_unit.py: old unit, new unit, real or descriptive, source of the name.
+_Unknown/tu_001000B8	ai/control/spincontrol	real	SSX 3 ai/control/spincontrol; cNaturalAirControl and cSpinControl
+_Unknown/tu_00102FB0	ai/control/cruisecontrol	real	SSX 3 ai/control/cruisecontrol, after the first of its eight control classes
+_Unknown/tu_00105BC0	ai/control/sitcontrol	descriptive	cSitAndWaitControl and cGetupFromSitControl; SSX 3 has both in its gatecontrol
+_Unknown/tu_00105DC0	ai/control/gatecontrol	real	SSX 3 ai/control/gatecontrol, whose one class rocks and launches at the gate; cGate2BaseControl, cGateAnticipateControl, cGateLaunchControl
+_Unknown/tu_00106500	ai/control/lessonwaitcontrol	descriptive	cLessonWaitControl
+_Unknown/tu_00108110	ai/control/wipeoutcontrol	real	SSX 3 ai/control/wipeoutcontrol; cWipeOutControl and cWipeOutRecoverControl
+_Unknown/tu_00109858	ai/motion/groundmotion	real	SSX 3 ai/motion/groundmotion; cGroundMotion
+_Unknown/tu_0010B068	ai/motion/railslidemotion	real	SSX 3 ai/motion/railslidemotion; cRailSlideMotion
+_Unknown/tu_0010C198	ai/motion/wipeoutmotion	real	SSX 3 ai/motion/wipeoutmotion; cWipeOutMotion and cWipeOutRecoverMotion
+_Unknown/tu_001166F0	ai/boardersound	descriptive	cBoarder::updateWorldSounds
+_Unknown/tu_00123A88	ai/airpredictor	real	SSX 3 ai/airpredictor, the same class
+_Unknown/tu_00123FC8	ai/boardercollide	descriptive	cBoarder; SSX 3 has these functions in ai/ridercollide, for its cRider
+_Unknown/tu_00128470	ai/boarderground	descriptive	cBoarder: updateGround, checkLanding, predictFlight
+_Unknown/tu_001537D0	object/rollermodifier	real	SSX 3 object/rollermodifier: its first eight functions, cRigidBody's, are these, in the same order
+_Unknown/tu_00154578	ai/trickdefs	descriptive	loads and changes the trick definitions, data/tutorial/trickdef.dat
+_Unknown/tu_00154688	ai/trickinfo	descriptive	cTrickInfo and cGameTrickInfo
+_Unknown/tu_001551C0	ai/ridermetrix	real	SSX 3 ai/ridermetrix; cRiderMetrix
+_Unknown/tu_00157DA0	ai/boardersequence	descriptive	cBoarderSequence, cAnimBankMan
+_Unknown/tu_00167208	ai/aggressionmanager	descriptive	cAggressionManager
+_Unknown/tu_00168360	main/raceopening	descriptive	cRaceOpening, tRaceLoadList
+_Unknown/tu_00169E38	main/riderstats	descriptive	sets up the riders and their stats
+_Unknown/tu_0016D990	camera/camanimation	descriptive	CamAnimation
+_Unknown/tu_0016DD68	camera/camcamera	descriptive	CamCamera
+_Unknown/tu_0016DF80	camera/camfile	descriptive	finds the records of the camera files
+_Unknown/tu_0016E4C0	camera/camfileload	descriptive	the one function that loads a camera file
+_Unknown/tu_0016E518	camera/offlineobject	descriptive	cOfflineObject
+_Unknown/tu_0016E6B0	camera/camdirector	descriptive	CamDirector
+_Unknown/tu_0016E8F0	camera/camdata	descriptive	tCamData

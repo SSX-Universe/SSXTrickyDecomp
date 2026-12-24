@@ -14,7 +14,7 @@
 #include "main/memcard.h"
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
-#include "_Unknown/tu_00169E38.h"
+#include "main/riderstats.h"
 #include "replay/replay.h"
 #include "replay/replaycache.h"
 #include "ui/overlayman.h"
