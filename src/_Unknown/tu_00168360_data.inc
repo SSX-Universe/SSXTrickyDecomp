@@ -320,7 +320,7 @@ static short kRaceVariantSequences[901][6] = {
 // The race opening tables (0x37B390-0x37DD0F). Static, as in retail: GCC writes them after the type names.
 
 // Descriptive name: The rules for slot 0 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules0[9] = {
+static const tRaceOpeningRule kOpeningRules0[9] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 12, 13, 1, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 1 },
     { 12, 13, 3, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 2 },
@@ -333,7 +333,7 @@ static const tAIUnknown37B390 kOpeningRules0[9] = {
 };
 
 // Descriptive name: The rules for slot 1 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules1[133] = {
+static const tRaceOpeningRule kOpeningRules1[133] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 1, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 2, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -470,7 +470,7 @@ static const tAIUnknown37B390 kOpeningRules1[133] = {
 };
 
 // Descriptive name: The rules for slot 2 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules2[159] = {
+static const tRaceOpeningRule kOpeningRules2[159] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 7, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -633,7 +633,7 @@ static const tAIUnknown37B390 kOpeningRules2[159] = {
 };
 
 // Descriptive name: The rules for slot 3 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules3[63] = {
+static const tRaceOpeningRule kOpeningRules3[63] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 0, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -700,7 +700,7 @@ static const tAIUnknown37B390 kOpeningRules3[63] = {
 };
 
 // Descriptive name: The rules for slot 4 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules4[52] = {
+static const tRaceOpeningRule kOpeningRules4[52] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 1, 4, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 13, 14, 4, 0, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
@@ -756,7 +756,7 @@ static const tAIUnknown37B390 kOpeningRules4[52] = {
 };
 
 // Descriptive name: The rules for slots 10 to 14 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules10To14[133] = {
+static const tRaceOpeningRule kOpeningRules10To14[133] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
     { 3, 13, 10, 3, { 12, 0, 12, 12, 12 }, 0x128, 0x2D },
     { 3, 13, 10, 3, { 12, 8, 12, 12, 12 }, 0x129, 0x35 },
@@ -893,7 +893,7 @@ static const tAIUnknown37B390 kOpeningRules10To14[133] = {
 };
 
 // Descriptive name: The rules for slots 5 to 9 of a race's opening.
-static const tAIUnknown37B390 kOpeningRules5To9[1] = {
+static const tRaceOpeningRule kOpeningRules5To9[1] = {
     { 12, 13, 10, 3, { 12, 12, 12, 12, 12 }, 0x1AD, 0x39 },
 };
 

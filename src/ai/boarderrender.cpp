@@ -151,7 +151,7 @@ INCLUDE_ASM("ai/boarderrender", addTrail__21cAIUnknown3E0PartA320P8cBoarderRC8t4
 void cAIUnknown3E0PartA320::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a,
                                           const t4Vector& b)
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
     if (boarder->HitType == tUnknown2E0_2 || surface->Unknown58 < 0.02f || b.Vector.Z < 0.3f) {
         return;
     }
@@ -185,7 +185,7 @@ INCLUDE_ASM("ai/boarderrender", addLanding__21cAIUnknown3E0PartA320P8cBoarderf);
 // Throws up a strip from a landing.
 void cAIUnknown3E0PartA320::addLanding(cBoarder* boarder, float amount)
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
     if (boarder->HitType == tUnknown2E0_2 || surface->Unknown58 < 0.02f) {
         return;
     }
@@ -222,7 +222,7 @@ void cAIUnknown3E0PartA320::update(cBoarder* boarder)
     Unknown0010 *= 0.6666666f;
     float lean = EA::Math::fAbs(boarder->Brake.X); // named: the match needs it
     if (boarder->HitType != tUnknown2E0_2 && lean > 0.7f && boarder->MotionState == MS_Ground) {
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+        const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
         if (NextStripTime <= 0.0f || surface->Unknown58 < 0.02f) {
             float speed = ~boarder->Velocity * 0.5396713f;
             if (speed > 71.93751f) {
@@ -824,7 +824,7 @@ void cAIUnknown3E0Part1C20::update(cBoarder* boarder)
     if (boarder->IsRidingFakie) {
         lean = -lean;
     }
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
     const t4Vector& axis = boarder->BoardMatrix.getXAxis();
     t4Vector edge = !((axis % boarder->GroundNormal) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->GroundNormal);
     t4Vector position = boarder->SurfacePos;
@@ -1090,7 +1090,7 @@ void cAIUnknown3E0Part4B60::update(cBoarder* boarder)
             throwing -= (along * 0.5f) * side;
             sideSpeed = along;
             forwardSpeed = 0.0f;
-            const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
+            const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[boarder->SurfaceType];
             rate *= surface->Unknown34;
             minSize = surface->Unknown38 * 0.8f;
             maxSize = surface->Unknown38 * 1.2f;
@@ -1260,17 +1260,17 @@ void cAIUnknown3E0Part4B60::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", __15cBoardTrailRing);
 #ifdef SKIP_ASM
-cAIUnknown3E0Part8020::cAIUnknown3E0Part8020()
+cBoardTrailRing::cBoardTrailRing()
 {
     reset();
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", reset__21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", reset__15cBoardTrailRing);
 #ifdef SKIP_ASM
-void cAIUnknown3E0Part8020::reset()
+void cBoardTrailRing::reset()
 {
     LightSide = 0.0f;
     NumRecords = 0;
@@ -1288,7 +1288,7 @@ void cAIUnknown3E0Part8020::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", getLight__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
+INCLUDE_ASM("ai/boarderrender", getLight__15cBoardTrailRingP15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
 // The three below have descriptive names. They are inferred: with the members read in place the loop runs over the
 // directions instead of the colours (83.9%).
@@ -1309,7 +1309,7 @@ static inline const t4Vector& lightDirection(const cBoarderHandler* handler, int
 }
 
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
-float cAIUnknown3E0Part8020::getLight(cBoarderHandler* handler, const t4Vector& direction)
+float cBoardTrailRing::getLight(cBoarderHandler* handler, const t4Vector& direction)
 {
     float total = brightness(handler->Ambient);
     for (int i = 0; i < 3; i++) {
@@ -1347,10 +1347,10 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 // Descriptive name: func_00122E48 in line.
 static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
 
-// The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
-class cAIUnknown3E4 {
+// The object at 0x3E4 of cBoarderRender (its allocation is called "PlayerIndicator").
+class cPlayerIndicator {
 public:
-    cAIUnknown3E4();
+    cPlayerIndicator();
     // Descriptive name: sets the sizes of the indicator and clears its points.
     void init();
     // Descriptive name: puts the indicator above the rider's head and pulses its middle rows.
@@ -1372,8 +1372,9 @@ public:
     /* 0x254 */ tBoarderValue Unknown254;
 };
 
-struct tAIUnknown3E8Entry {
-    tAIUnknown3E8Entry() {}
+// Descriptive name: What the display above another rider shows for one player.
+struct tVisualAngerEntry {
+    tVisualAngerEntry() {}
 
     /* 0x00 */ float Unknown00; // from the count below: up to 1 at 60, up to 2 at 81, over 2 above
     /* 0x04 */ char Unknown04[0xC];
@@ -1402,10 +1403,10 @@ static inline t4Vector blend(const t4Vector& a, const t4Vector& b, float amount)
     return a + amount * (b - a);
 }
 
-// The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
-class cAIUnknown3E8 {
+// The object at 0x3E8 of cBoarderRender (its allocation is called "VisualAnger").
+class cVisualAnger {
 public:
-    cAIUnknown3E8();
+    cVisualAnger();
     // Descriptive name: works out what the display above another rider shows, for each player.
     void update(cBoarder* boarder);
     // Descriptive name: draws the display above the rider for the player whose view this is.
@@ -1433,7 +1434,7 @@ public:
     /* 0x030 */ t4Vector Unknown030;
     /* 0x040 */ int Unknown040;
     /* 0x044 */ char Unknown044[0xC];
-    /* 0x050 */ tAIUnknown3E8Entry Unknown050[2];
+    /* 0x050 */ tVisualAngerEntry Unknown050[2];
 };
 
 #include "ui/overlaycolours.h"
@@ -1443,9 +1444,9 @@ static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 
 INCLUDE_RODATA("ai/boarderrender", D_00369A50);
 
-INCLUDE_ASM("ai/boarderrender", update__21cAIUnknown3E0Part8020P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__15cBoardTrailRingP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive names, from update. The match needs along, clamp and cAIUnknown3E0Part8020::fadeEnd in line: retail
+// Descriptive names, from update. The match needs along, clamp and cBoardTrailRing::fadeEnd in line: retail
 // takes the addresses and constants again at each of them, and written in place GCC keeps them in registers.
 // The part of a vector along a unit vector.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
@@ -1470,7 +1471,7 @@ static inline t4Vector above(cBoarder* boarder) { return boarder->SurfacePos + 1
 static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
 
 // Makes the trail of the board: a new record when the rider has moved or turned far enough.
-void cAIUnknown3E0Part8020::update(cBoarder* boarder)
+void cBoardTrailRing::update(cBoarder* boarder)
 {
     float textureScale = 0.0f;
     bool isMade;
@@ -1646,7 +1647,7 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
         if (index < 0) {
             index += 100;
         }
-        tAIUnknownTrail& last = Records[index];
+        tBoardTrailRecord& last = Records[index];
         t4Vector step = Current.Left - last.Left;
         if (step * boarder->Velocity < 0.0f) {
             Current.Left = last.Left;
@@ -1660,9 +1661,9 @@ void cAIUnknown3E0Part8020::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__21cAIUnknown3E0Part8020);
+INCLUDE_ASM("ai/boarderrender", render__15cBoardTrailRing);
 #ifdef SKIP_ASM
-void cAIUnknown3E0Part8020::render()
+void cBoardTrailRing::render()
 {
     if (NumRecords >= 2) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1687,10 +1688,10 @@ void cAIUnknown3E0Part8020::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", renderSide__21cAIUnknown3E0Part8020i);
+INCLUDE_ASM("ai/boarderrender", renderSide__15cBoardTrailRingi);
 #ifdef SKIP_ASM
 // Draws one side of the trail as strips; the texture's narrow end is at the fainter edge.
-void cAIUnknown3E0Part8020::renderSide(int side)
+void cBoardTrailRing::renderSide(int side)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
@@ -1819,17 +1820,17 @@ void cAIUnknown3E0Part8020::renderSide(int side)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", __16cPlayerIndicator);
 #ifdef SKIP_ASM
-cAIUnknown3E4::cAIUnknown3E4()
+cPlayerIndicator::cPlayerIndicator()
 {
     init();
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", init__13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", init__16cPlayerIndicator);
 #ifdef SKIP_ASM
-void cAIUnknown3E4::init()
+void cPlayerIndicator::init()
 {
     for (int i = 0; i < 8; i++) {
         Unknown040[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1844,10 +1845,10 @@ void cAIUnknown3E4::init()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E4P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__16cPlayerIndicatorP8cBoarder);
 #ifdef SKIP_ASM
 // Puts the indicator above the rider's head and pulses its two middle rows.
-void cAIUnknown3E4::update(cBoarder* boarder)
+void cPlayerIndicator::update(cBoarder* boarder)
 {
     t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
     Unknown010 = bones[4].getOffset() + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
@@ -1906,10 +1907,10 @@ void cAIUnknown3E4::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", render__16cPlayerIndicator);
 #ifdef SKIP_ASM
 // Draws the indicator: a strip through the four points, as wide on the screen at any distance within a range.
-void cAIUnknown3E4::render()
+void cPlayerIndicator::render()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[33], 0);
@@ -1949,9 +1950,9 @@ void cAIUnknown3E4::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
+INCLUDE_ASM("ai/boarderrender", __12cVisualAnger);
 #ifdef SKIP_ASM
-cAIUnknown3E8::cAIUnknown3E8()
+cVisualAnger::cVisualAnger()
 {
     Unknown000 = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
     Unknown010 = t4Vector(0.33327362f, 1.99f, 1.99f, 0.0f);
@@ -1978,10 +1979,10 @@ cAIUnknown3E8::cAIUnknown3E8()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E8P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__12cVisualAngerP8cBoarder);
 #ifdef SKIP_ASM
 // Works out what the display above another rider shows: how much he has against each player.
-void cAIUnknown3E8::update(cBoarder* boarder)
+void cVisualAnger::update(cBoarder* boarder)
 {
     int mode = D_0032B390.getRoster()->getMode();
     Unknown050[0].IsShown = 0;
@@ -2072,10 +2073,10 @@ void cAIUnknown3E8::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E8);
+INCLUDE_ASM("ai/boarderrender", render__12cVisualAnger);
 #ifdef SKIP_ASM
 // Draws the display above the rider for the player whose view this is.
-void cAIUnknown3E8::render()
+void cVisualAnger::render()
 {
     tGameView* gameView = &cAppMan::TheAppMan->Game->Views[cAppMan::TheAppMan->Game->CurrentView];
     cBoarder* viewer = gameView->Camera->getRider();
@@ -2174,9 +2175,9 @@ void cAIUnknown3E8::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", update__13cAIUnknown3E0P8cBoarder);
+INCLUDE_ASM("ai/boarderrender", update__11cBoardSprayP8cBoarder);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::update(cBoarder* boarder)
+void cBoardSpray::update(cBoarder* boarder)
 {
     Unknown0000.update(boarder);
     Unknown1C20.update(boarder);
@@ -2190,9 +2191,9 @@ void cAIUnknown3E0::update(cBoarder* boarder)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", render__13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", render__11cBoardSpray);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::render()
+void cBoardSpray::render()
 {
     Unknown0000.render();
     Unknown1C20.render();
@@ -2206,9 +2207,9 @@ void cAIUnknown3E0::render()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", reset__13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", reset__11cBoardSpray);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::reset()
+void cBoardSpray::reset()
 {
     Unknown0000.reset();
     Unknown1C20.reset();
@@ -2219,17 +2220,17 @@ void cAIUnknown3E0::reset()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addTrail__13cAIUnknown3E0P8cBoarderRC8t4VectorT2T2);
+INCLUDE_ASM("ai/boarderrender", addTrail__11cBoardSprayP8cBoarderRC8t4VectorT2T2);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b)
+void cBoardSpray::addTrail(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
     Unknown99B0.addTrail(boarder, position, a, b);
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addLanding__13cAIUnknown3E0P8cBoarderf);
+INCLUDE_ASM("ai/boarderrender", addLanding__11cBoardSprayP8cBoarderf);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::addLanding(cBoarder* boarder, float speed)
+void cBoardSpray::addLanding(cBoarder* boarder, float speed)
 {
     Unknown99B0.addLanding(boarder, speed);
 }
@@ -2240,10 +2241,10 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
-    Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
+    Unknown3E0 = new ("BoardSpray", 0) cBoardSpray;
     Unknown008 = new ("BoaderShadow", 0) cPlayerShadow;
-    Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
-    Unknown3E8 = new ("VisualAnger", 0) cAIUnknown3E8;
+    Unknown3E4 = new ("PlayerIndicator", 0) cPlayerIndicator;
+    Unknown3E8 = new ("VisualAnger", 0) cVisualAnger;
     Unknown00C.clear();
     Unknown3EC = 0;
 }
@@ -2359,7 +2360,7 @@ void cBoarderRender::update()
 
 INCLUDE_ASM("ai/boarderrender", updateLights__14cBoarderRender);
 #ifdef SKIP_ASM
-void getLightsAt(cObjUnknown346488* table, const t4vect* line, tBoarderRenderVector* ambient,
+void getLightsAt(cCourseData* table, const t4vect* line, tBoarderRenderVector* ambient,
     tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
@@ -2370,7 +2371,7 @@ void cBoarderRender::updateLights()
         line[0] = line[1] = RiderMatrix.Rows[3];
         getLightsAt(&gCourseData, line, &Ambient, LightColours, LightDirections);
     }
-    cAIUnknown2C* world = cAppMan::TheAppMan->Game->CourseConf;
+    cCourseConf* world = cAppMan::TheAppMan->Game->CourseConf;
     t3Vector colour(Ambient.Values[1], Ambient.Values[2], Ambient.Values[3]);
     t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
     float amount = world->Unknown80;
@@ -2647,7 +2648,7 @@ void resetHandlerEffects(cBoarderHandler* object)
 
 INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$__21cAIUnknown3E0PartA320);
 
-INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
+INCLUDE_ASM("ai/boarderrender", _$_11cBoardSpray);
 
 INCLUDE_ASM("ai/boarderrender", getLightDirection__14cBoarderRenderi);
 

@@ -495,7 +495,7 @@ int cComputer::isFarBehind()
 {
     int index = Unknown100;
     if (index >= 0) {
-        tAIUnknownSlot* slot = &Slots[index];
+        tOpponentInfo* slot = &Slots[index];
         if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) < LoCheckOffset) {
             return 1;
         }
@@ -510,7 +510,7 @@ int cComputer::isFarAhead()
 {
     int index = Unknown100;
     if (index >= 0) {
-        tAIUnknownSlot* slot = &Slots[index];
+        tOpponentInfo* slot = &Slots[index];
         if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) > HiCheckOffset) {
             return 1;
         }
@@ -648,7 +648,7 @@ float cComputer::setupWarp()
     if (index < 0) {
         return 1.0f;
     }
-    tAIUnknownSlot* slot = &Slots[index];
+    tOpponentInfo* slot = &Slots[index];
     float ahead = -slot->XYDist * fCos(slot->Theta - PathHeading);
     float speed;
     if (ahead < LoCheckOffset) {
@@ -686,7 +686,7 @@ INCLUDE_ASM("ai/computer", initSkill__9cComputer);
 // The rider's two skill factors for the mode, the round and the difficulty.
 void cComputer::initSkill()
 {
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 4) {
         int round = roster->Unknown330 & 0xFFFF;
         unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;

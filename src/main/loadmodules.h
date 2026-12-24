@@ -33,7 +33,8 @@ struct tFloat4 {
 // Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
 // their names; named after the address of their constructor).
 // How a record of the object below turns its count into a value (descriptive names).
-enum eUnknown1F0E58Type {
+// Descriptive name: How a value changes over time.
+enum eValueTimelineType {
     RECORDTYPE_UP = 0,
     RECORDTYPE_DOWN = 1,
     RECORDTYPE_WAVE = 2, // a sine wave
@@ -41,10 +42,11 @@ enum eUnknown1F0E58Type {
 };
 
 // One value that changes over time (named after the address of its constructor). Size 0x20.
-class cUnknown1F0E58 {
+// Descriptive name: One value that changes over time.
+class cValueTimeline {
 public:
-    cUnknown1F0E58();
-    ~cUnknown1F0E58();
+    cValueTimeline();
+    ~cValueTimeline();
     // Descriptive name: Advances the counter and tells whether it has reached its end.
     bool update(); // steps it; true once its count has reached the end
     // Descriptive name: Returns the counter's current value.
@@ -57,7 +59,7 @@ public:
     /* 0x10 */ float Rate; // the frames for one count when above 1, otherwise the counts for a frame are 1 / Rate
     /* 0x14 */ int Count;
     /* 0x18 */ int Base; // the first value, in thousandths for the wave and the line
-    /* 0x1C */ eUnknown1F0E58Type Type;
+    /* 0x1C */ eValueTimelineType Type;
 };
 
 // Size 0x294: an object that takes its parameters in six ints (addRecord) and is stepped each frame.
@@ -83,7 +85,7 @@ public:
     /* 0x008 */ int NumRecords;
     /* 0x00C */ int Finished;
     /* 0x010 */ int LastStep;
-    /* 0x014 */ cUnknown1F0E58 Records[20];
+    /* 0x014 */ cValueTimeline Records[20];
 };
 
 
@@ -147,7 +149,8 @@ enum tPrizeKind {
 };
 
 // One of the prizes a race gave (0xC bytes); gNumPrizes is their number.
-struct tAIUnknown335400 {
+// Descriptive name: One of the prizes a race gave.
+struct tPrize {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ tPrizeKind Unknown04;
     /* 0x8 */ int Unknown08; // its index
@@ -155,14 +158,14 @@ struct tAIUnknown335400 {
 // Descriptive name: How many prizes the last race gave.
 extern int gNumPrizes;
 // Descriptive name: The prizes the last race gave.
-extern tAIUnknown335400 gPrizes[];
+extern tPrize gPrizes[];
 
 // The prizes of the race: returns how many there are, and sets prizes to the first one.
 // Descriptive name: getPrizes. Two functions show it in retail: setupTexts (main/loadmodules) and onShow of
 // cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
 // give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
 // before a loop (updateOverlay in ui/overlayman, SayUnlocked in _Unknown/tu_002307F0) match either way.
-inline int getPrizes(const tAIUnknown335400*& prizes)
+inline int getPrizes(const tPrize*& prizes)
 {
     prizes = gPrizes;
     return gNumPrizes;
@@ -221,7 +224,7 @@ public:
     // Descriptive name: Draws the backdrop of the load screen.
     void drawBackdrop(tSpinnerSlot* slots); // draws the background
 
-    /* 0x004 */ cUnknown1F8C98* Unknown04;
+    /* 0x004 */ cPictureMan* Unknown04;
     /* 0x008 */ int Unknown08;
     /* 0x00C */ cFont Font0;
     /* 0x048 */ cFont Font1;
@@ -377,7 +380,7 @@ public:
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
-    /* 0x6DC */ cUnknown195FF0 Unknown6DC;
+    /* 0x6DC */ cTextBlock Unknown6DC;
     /* 0x1B4C */ unsigned int Unknown1B4C; // which of the texts from 0xCFF on is shown
     /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x1E60 */ bool Unknown1E60; // whether the textures of the pictures are there

@@ -5,7 +5,7 @@
 #include "ui/uidef.h"
 #include "math/vector.h"
 
-class cAIUnknownView;
+class cRenderView;
 class cCameraNode;
 struct tInstanceRecord;
 
@@ -134,7 +134,7 @@ public:
     float getFieldOfView() { return FieldOfView; }
 
     // Descriptive name: Collects the course's patch groups in view and draws them.
-    void drawWorld(const cAIUnknownView* view);
+    void drawWorld(const cRenderView* view);
     // Descriptive name: Sets the field of view.
     void setFieldOfView(float value) { FieldOfView = value; }
     // Descriptive name: Returns the distance of the near plane.

@@ -216,7 +216,7 @@ cFE3DState* cFE3DStateDVDContent::createNextState()
         }
     } else if (FocusedWidget == Unknown6C) {
         char name[256];
-        tAIUnknown331EA8* rider = &gRiderRecords[Unknown68->Selected->ID];
+        tRiderRecord* rider = &gRiderRecords[Unknown68->Selected->ID];
         sprintf(name, "data/video/cv_%s.mpc", rider->Prefix);
         state->setFileName(name);
     } else if (FocusedWidget == Unknown74) {
@@ -2192,7 +2192,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Menu);
     menu->Wrap = 1;
     for (int i = 0; i < 10; i++) {
-        tAIUnknownRecord* record = &gVenueRecords[D_003A8AF0[i]];
+        tVenueRecord* record = &gVenueRecords[D_003A8AF0[i]];
         const char* name = record->Unknown04;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);

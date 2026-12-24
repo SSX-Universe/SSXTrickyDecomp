@@ -40,15 +40,17 @@ struct tReplayFrameSave {
     /* 0x14 */ tFramePtrSave Data;
 };
 
-// What a player's record is saved as, before its slots (unnamed; 0x18 bytes).
-struct tUnknown193118Save {
+// What a player's record is saved as, before its slots (0x18 bytes).
+// Descriptive name: What a highlight recorder is saved as.
+struct tHighlightRecorderSave {
     /* 0x00 */ int Marker; // 0x11111114
     /* 0x04 */ int Count;
     /* 0x08 */ unsigned int Ticks[4]; // of each slot's frame
 };
 
-// A slot as the replay saves it (unnamed; 0x20 bytes).
-struct tUnknown193A78Save {
+// A slot as the replay saves it (0x20 bytes).
+// Descriptive name: What a highlight is saved as.
+struct tHighlightSave {
     /* 0x00 */ int Marker; // 0x11111115
     /* 0x04 */ int Type;
     /* 0x08 */ unsigned int Tick; // of the slot's frame, -1 for none
@@ -59,12 +61,13 @@ struct tUnknown193A78Save {
     /* 0x1C */ int Player;
 };
 
-// A slot of the replay's per-player tables at 0x3DC8 (unnamed): it keeps a frame, a position in a run of
+// A slot of the replay's per-player tables at 0x3DC8: it keeps a frame, a position in a run of
 // frames and two floats, and sits in a free list while unused (owner -1).
-class cUnknown193A78 {
+// Descriptive name: A highlight of the replay: its first frame, its length and its scores.
+class cHighlight {
 public:
-    cUnknown193A78() {}
-    ~cUnknown193A78() {}
+    cHighlight() {}
+    ~cHighlight() {}
     void func_001956C8()
     {
         clearFrame();
@@ -89,17 +92,18 @@ public:
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10;
     // Descriptive name: The next free highlight.
-    /* 0x14 */ cUnknown193A78* NextFree; // the next free slot
+    /* 0x14 */ cHighlight* NextFree; // the next free slot
     // Descriptive name: The player the highlight belongs to, -1 while it is free.
     /* 0x18 */ int Player; // the owning player, -1 when free
 };
 
-// What the replay keeps for each of up to four players (unnamed; the replay holds them at 0x3920): the frame
+// What the replay keeps for each of up to four players (the replay holds them at 0x3920): the frame
 // being marked, four more frames, and a frame it holds a count on.
-class cUnknown193118 {
+// Descriptive name: Marks the highlights of one player and holds the best ones.
+class cHighlightRecorder {
 public:
-    cUnknown193118(int player);
-    ~cUnknown193118();
+    cHighlightRecorder(int player);
+    ~cHighlightRecorder();
     // Descriptive name: empties the recorder.
     void clear();
     // Descriptive name: gives the recorder's highlights back to the replay.
@@ -114,7 +118,7 @@ public:
     // Descriptive name: ends the highlight that has begun, and keeps it if it is good enough.
     void end();
     // Descriptive name: which of the held highlights a new one should replace, or -1 for none.
-    int findSlotFor(cUnknown193A78* slot);
+    int findSlotFor(cHighlight* slot);
     // Descriptive name: keeps the highlight that has begun if there is a place for it, else gives it up.
     void keepHighlight();
     // Descriptive name: the index of the held highlight with the lowest score of a type, or -1.
@@ -129,14 +133,14 @@ public:
     int countType(int type);
     // Forgets a frame.
     // Descriptive name: drops a highlight from the recorder.
-    void forgetHighlight(cUnknown193A78* slot);
+    void forgetHighlight(cHighlight* slot);
 
     // Descriptive name: The player whose highlights are marked.
     /* 0x00 */ int Player;
     // Descriptive name: The highlight that is being marked, 0 for none.
-    /* 0x04 */ cUnknown193A78* Current;
+    /* 0x04 */ cHighlight* Current;
     // Descriptive name: The highlights that are held.
-    /* 0x08 */ cUnknown193A78* Highlights[4];
+    /* 0x08 */ cHighlight* Highlights[4];
     /* 0x18 */ cReplayFrame* Unknown18;
 };
 

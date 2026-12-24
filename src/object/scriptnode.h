@@ -40,7 +40,7 @@ struct tInstanceScripts {
     /* 0x08 */ int Flags; // the instance's flags; the high half is what it starts with (descriptive name)
     /* 0x0C */ int SurfaceType; // -1 for none
     /* 0x10 */ short Method; // how it is intersected, as in SSX 3: 1 meshes, 2 boxes, 3 sphere trees
-    /* 0x12 */ short Unknown12; // an index into cObjUnknown346488's SphereTrees or PolyModelMeshes
+    /* 0x12 */ short Unknown12; // an index into cCourseData's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
 
@@ -112,16 +112,16 @@ struct tCourseScripts {
     };
 };
 
-int getWScriptHeaderId(cObjUnknown346488* table, tInstanceRecord* inst, int index);
-tScriptData* getWScriptScript(cObjUnknown346488* table, int script);
+int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index);
+tScriptData* getWScriptScript(cCourseData* table, int script);
 
 // What the script table (gCourseData) hands out for a script (unnamed; 0x0025FEB8 and 0x00260E68).
 // Descriptive name: Returns the named script with the index, 0 without scripts or for a negative index.
-tScriptData* getNamedScript(cObjUnknown346488* table, int script);
+tScriptData* getNamedScript(cCourseData* table, int script);
 
 // The index of the script with this name in the script table, or -1 (unnamed).
 // Descriptive name: Finds a script by its name and returns its index, -1 without one.
-int findNamedScript(cObjUnknown346488* table, const char* name);
+int findNamedScript(cCourseData* table, const char* name);
 // Deletes the script nodes that play this script (unnamed).
 // Descriptive name: ends the node that plays this script.
 void stopScript(int script);

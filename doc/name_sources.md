@@ -149,7 +149,7 @@ link-order position agree.
 | `tu_00269B08` | cFE3DAnim(+Rotate, Translate), cFE3DCamera(+Combined, Scripted), cFE3DGeometry, cFE3DMovieGeometry | none in SSX 3 | RTTI; `src/fe/fe3danim.h` |
 | `tu_00265ED8` | cFE3DCharacter, cBdrLoad | none in SSX 3 | RTTI; `src/fe/fe3dcharacter.h` |
 | `tu_002AD250`, `tu_00269388`, `tu_0026FAA0` | cFE3DWidget's own code, the FE3D list operators | none in SSX 3 | RTTI |
-| `tu_001617A0` | the game-data table D_0032B390 (`tAIUnknownTable`: roster at 0x27DC, slots at 0x30FC, replay buffer at 0x36FC) | not looked for in SSX 3 yet | `src/main/gamedata.h` |
+| `tu_001617A0` | the game-data table D_0032B390 (`cGameData`: roster at 0x27DC, slots at 0x30FC, replay buffer at 0x36FC) | not looked for in SSX 3 yet | `src/main/gamedata.h` |
 | `tu_0018F020` | the replay (`cReplay` at game+0x40, SSX 3's class: strings "Frame Block", "ReplayCache", "WriteBlock"; same state enumeration; members State, ShowError, ReplayError, Loaded, EndReplay, AutoReplay and the functions isPlayback, startRace, endReplay, startAutoReplay, stopAutoReplay, addCache, removeCache, writeSetup, writeBuffered, clearFrame carry SSX 3's names after the same job and the same tests were found in the asm) | SSX 3 `replay/replay`, `frame`, `frameptr`, `replaycache` (older layout: no vtable on the frame block, cache inline) | `src/replay/` |
 | `tu_00116828` | the rider `cBoarder` (0x5B00 bytes; bases `cBoarderCache` at 0, `cBoarderState` at 0x10; type-info 0x122EB0 names "8cBoarder") | SSX 3 `ai/rider.cpp` (`cRider`); `cBoarderCache` is not SSX 3's `cBeing` | `src/ai/` |
 | `tu_0029F720` | `cFE3DStateOptions` (0x29E920-0x2AAB58; the part before 0x29F720 has no unit yet), then weak copies of `cFE3DWGroup`/`cFE3DWTextEntry` inline code | none (SSX 3's options screens are the 2D `cFEStateOptions*`) | `src/fe/fe3dstates_options.h` |
@@ -293,7 +293,7 @@ The `HUFF_*` names above come from SSX 3's symbols (EA library rule), and so do 
 `HuffEncodeContext` and `HUFFMemStruct`; `include/huff.h` declares the entry points.
 
 Left unnamed (job known, file not): `tu_00203E98` (rider part loader: "MdfMemBank", "head", "helm", "boot", "suit",
-"bord"; builds `cAIUnknown4838`), `tu_002307F0` (`cBXAudio` game-event and speech triggers, like SSX 3's `ssxSFX`/`ssxSpeech`),
+"bord"; builds `cBoarderTextures`), `tu_002307F0` (`cBXAudio` game-event and speech triggers, like SSX 3's `ssxSFX`/`ssxSpeech`),
 `tu_00126FC0` (one state-advance function on the sequence object at `cBoarder`+0x46C0).
 
 ### Identification passes 2 and 3 (2026-12-19): the library unit `tu_002BAB58`
@@ -365,7 +365,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
 | `tu_00239960` and the front of `tu_0023B520` (to 0x23BB70) | `intersect/tree` | RTTI `SphereTree` methods in the order of SSX 3 `intersect/tree.cpp`; the static initialiser 0x23BAB0 builds `gSphTreeAlignAxis`, which `SphereTree`'s constructor uses |
 | `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
-| `tu_00168360` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
+| `tu_00168360` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `cGameData`), jump tables 0x37EB30 and data 0x335258 |
 | `tu_00222998` | `sound/monitor` | `cMonitorInstance`, `MONITOR_Callback`, the `cMonitor` constructor, then the rest of `cMonitor`, the order of SSX 3 `sound/monitor.cpp` |
 | `tu_00225A90` | `sound/musicsys` | more `cMusicSys` methods; the file's one static initialiser, `__tf9cMusicSys` and `operator delete` copies are only at its end |
 
@@ -386,7 +386,7 @@ Fixes to borders of pass 8 that a border-proof pass found wrong.
 | `_Unknown/unk_002391C8` | `intersect/bxtree` | probable, not proved: the file before ends with its `operator delete` copy at 0x2391C8, and nothing ends a file between `func_002391C8` (the empty assertion function `tree` calls 24 times) and `bxSphereTree`'s destructor. It could still be a file of its own, so `bxtree` has no row in `inline_copy_units.tsv` |
 | 0x2B7EF0-0x2B7F58 of `_Unknown/tu_002B79F8` | `gamesock/string_` | `CString()` and `CString(char)`, members of the class `string_` holds. No end-of-file block stands at 0x2B7EF0 or at 0x2B7F58, so the border rests on the class alone and `string_` has no row in `inline_copy_units.tsv` |
 
-Not moved: `ai/player` still starts at 0x150E38. The `cUnknown150A70` methods (0x150A70-0x150E38) are called only by
+Not moved: `ai/player` still starts at 0x150E38. The `cPadRumble` methods (0x150A70-0x150E38) are called only by
 `cPlayer`, but nothing marks a file end between the `operator delete` copy 0x150630 and `cPlayer`'s constructor, so
 there is no evidence for any one start in that range.
 
@@ -446,7 +446,7 @@ addends and the alignment nop). Counting them needs a tool that pairs a unit's o
 
 | Old unit or range | New file | Evidence |
 |---|---|---|
-| `_Unknown/tu_0018E850` | `replay/replay` | both hold `cReplay`, and nothing ends a file at 0x18F020. `cReplay`'s constructor, destructor and `reset` (0x18E850-0x18F020) use `cUnknown195440::clear`, `func_001956C8` and the destructors of `cUnknown193A78` and `cReplayFrame`. A file of their own would have its copies of these inline functions at its end; retail has one set, after `replay/replay`'s static initialiser (0x195690-0x195730). Compiled as one file, they come out there in retail's order. The static initialiser is now named after the file's first function (`_GLOBAL_$I$__7cReplayiii`) |
+| `_Unknown/tu_0018E850` | `replay/replay` | both hold `cReplay`, and nothing ends a file at 0x18F020. `cReplay`'s constructor, destructor and `reset` (0x18E850-0x18F020) use `cHighlightPlaylist::clear`, `func_001956C8` and the destructors of `cHighlight` and `cReplayFrame`. A file of their own would have its copies of these inline functions at its end; retail has one set, after `replay/replay`'s static initialiser (0x195690-0x195730). Compiled as one file, they come out there in retail's order. The static initialiser is now named after the file's first function (`_GLOBAL_$I$__7cReplayiii`) |
 | `_Unknown/tu_002356A0`, `_Unknown/tu_00235D58` | `_Unknown/tu_002307F0` | one file, 0x2307F0-0x235F48. **.rodata**: `ShouldSay` (0x235D58) alone reads the table 0x3A3528, `SayNextRace` (0x231FF8) alone reads the points at 0x3A38E8; both stand together behind the type-name list that ends with `17cSpinControlState` (0x3A3510). GCC writes only a file's own unexported tables there: compiled as one file with both tables `static`, they come out at the same distances (0x18 behind the last name, then 0x3C0). `tu_002356A0`'s code lies between the two functions. **Copies**: retail's one set of `~cCircBuffer`, `operator delete[]` and `operator delete` (0x235E70-0x235F48) is behind `ShouldSay`, which uses none of them; `StoreNarratorHandle` and `PurgeScriptSpeech` in the other two units do. The joined file writes the three there in retail's order. **Initialiser**: one for all (0x235DC8), now named after the file's first function. The .rodata from 0x3A38F8 on starts another list with the same names, so it is not this file's but `_Unknown/tu_00235F48`'s, the only unit between this one and `intersect/riderspheretree`, which has its own |
 | `_Unknown/tu_0022E5A8` | `_Unknown/tu_0022E550` | one file, 0x22E550-0x22E6A8. **Strings**: "CircFIFOBuff" (0x3A1FA0), an inline of the audio's headers, stands in front of the jump table of `GetSpeechLanguageMask` (0x3A1FB0), which has nothing to do with the audio; `SayFrontEndLine` is a method of `cBXAudio`. **Type names**: one list for both (0x3A1FC8-0x3A25C0), with `cAppMan`, which the first function reads, and `cSoundManager` from the audio's headers; the next file's block starts behind it. Compiled as one file, .rodata equals retail's in every word that isn't an address. One static initialiser (0x22E628). `AddSpeechEvent0` (`tu_0022E4E0`) in front isn't proved to belong to it |
 | `_Unknown/tu_0020D928` | `sound/bxaudio` | the start of the file, 0x20D928-0x20DA50. **Link order**: its code comes before `sound/bxaudio`'s, but its table (0x343098) after `sound/bxaudio`'s variables (0x343050-0x343094); two files would have both the same way round. **.data**: `gLastPunchSoundTick` (0x343118), which only `cBXAudio::Punch` uses, stands behind the table, so `sound/bxaudio`'s data lies on both sides of it. Both functions are called from `sound/bxaudio` only |
@@ -519,9 +519,9 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   `nash::kNodeType2` is "what rail modifiers use"). It is a broad-phase box: six edges (a lower and an upper one for
   x, y and z, 0x14 bytes each, from 0x08 and 0x44), each with the owner box, a pointer to the instance's
   `m_fvMin`/`m_fvMax` float it follows, and a lower flag (1 or 0); the box also holds the list index (0x80) and the
-  owning node (0x84). The manager is what the game keeps at 0x30 (`cAIUnknown30`, a sorted list per axis).
+  owning node (0x84). The manager is what the game keeps at 0x30 (`cOverlapMan`, a sorted list per axis).
   Descriptive names (marked): `cBroadPhaseBox` (constructor 0x150670, `setBounds` points the edges at the
-  instance's bounds, `setOwner` is the inline store), `cAIUnknown30::addBox` (add, returns the index) and
+  instance's bounds, `setOwner` is the inline store), `cOverlapMan::addBox` (add, returns the index) and
   `removeBox` (remove).
 - `cGame::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
   RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `releaseStream` (release a

@@ -12,14 +12,14 @@
 #include "math/quat.h"
 #include "object/rigidbody.h"
 
-class cAIUnknown3E0;
-struct tAIUnknown24;
+class cBoardSpray;
+struct tSurfData;
 struct tIntersectInfo;
 class cControllerNode;
 class cRollerNode;
 class cPlayerShadow;
-class cAIUnknown3E4;
-class cAIUnknown3E8;
+class cPlayerIndicator;
+class cVisualAnger;
 
 // The rider's motion and control classes (all RTTI names, from the type-info functions at 0x120998-0x1239D0).
 // cBoarderHandler derives from every one of them, and each has the rider as a virtual base, as SSX 3's motion and
@@ -139,9 +139,9 @@ public:
     /* 0x00C */ tBoarderValue Unknown00C;
     /* 0x020 */ tBoarderRenderRecord Unknown020;
     /* 0x200 */ tBoarderRenderRecord Unknown200;
-    /* 0x3E0 */ cAIUnknown3E0* Unknown3E0; // the rider's effects (0xC360 bytes)
-    /* 0x3E4 */ cAIUnknown3E4* Unknown3E4; // the player's indicator (0x260 bytes)
-    /* 0x3E8 */ cAIUnknown3E8* Unknown3E8; // 0x150 bytes
+    /* 0x3E0 */ cBoardSpray* Unknown3E0; // the rider's effects (0xC360 bytes)
+    /* 0x3E4 */ cPlayerIndicator* Unknown3E4; // the player's indicator (0x260 bytes)
+    /* 0x3E8 */ cVisualAnger* Unknown3E8; // 0x150 bytes
     /* 0x3EC */ int Unknown3EC; // set while the two particle systems below run
     /* 0x3F0 */ int Unknown3F0[2]; // the ids of the two particle systems, by side
     /* 0x3F8 */ int Unknown3F8;
@@ -181,10 +181,10 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     // SSX 3's names for the four.
-    float getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed, float time);
-    float getBoostForce(const tAIUnknown24* surface);
-    float getSlipForce(const tAIUnknown24* surface, float slipSpeed, float grip);
-    float getDigForce(const tAIUnknown24* surface, float speed, float slipSpeed, float lean);
+    float getSnowForce(const tSurfData* surface, float depth, float depthSpeed, float time);
+    float getBoostForce(const tSurfData* surface);
+    float getSlipForce(const tSurfData* surface, float slipSpeed, float grip);
+    float getDigForce(const tSurfData* surface, float speed, float slipSpeed, float lean);
 };
 
 // 0x4C0 (motion state 3). Size 0x20.
@@ -234,7 +234,7 @@ public:
     // Descriptive name: moves the body out of the ground and off the objects it hits.
     void resolveBody(float time, tIntersectInfo* result); // moves the body out of what it hits
     // Descriptive name: the snow's push on the body at a depth.
-    float getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed);
+    float getSnowForce(const tSurfData* surface, float depth, float depthSpeed);
     // Descriptive name: looks for the ground under the body and keeps its surface, normal and height.
     bool findGround(); // looks for the ground under the body
     /* 0x64 */ char Unknown64[0xC];

@@ -4,7 +4,7 @@
 #include "main/gamedata.h"
 #include "_Unknown/tu_00169E38.h"
 
-tAIUnknown331EA8 gRiderRecords[12] = {
+tRiderRecord gRiderRecords[12] = {
     { (tRiderId)0, "Eddie", "Eddi", { 40, 75, 80, 23, 20, 23, 28, 70, 20, 70, 75, 40, 28, 60, 48, 28 },
       { 85, 95, 85, 85 }, 80, { 0 }, 0.85f, 1, 0, (tEntryValue)0, 0 },
     { (tRiderId)1, "Kaori", "Kaor", { 28, 48, 95, 28, 13, 28, 43, 80, 13, 90, 94, 28, 43, 40, 50, 43 },
@@ -251,7 +251,7 @@ tFE3DOutfit kCharacterOutfits[12][7] = {
         { "Mechanoid M", 250 }, { "Master", 25000 },
     },
 };
-tAIUnknownRecord gVenueRecords[13] = {
+tVenueRecord gVenueRecords[13] = {
     { 0, "Garibaldi", "GARIBALDI", 12000, "gari", "gari", 5 },
     { 1, "Snowdream", "SNOWDREAM", 9000, "snow", "snow", 5 },
     { 2, "Elysium Alps", "ELYSIUM", 9000, "elysium", "elysium", 5 },
@@ -513,7 +513,7 @@ int kTrickInputs[12][3][15][4] = {
 // Descriptive name: Set until the rider option tables are filled in.
 bool gRiderOptionsPending = true;
 // Descriptive name: Which of a rider's attributes each of the four stats is made of.
-tAIUnknown335260 kStatAttributes[4] = {
+tStatSources kStatAttributes[4] = {
     { 2, { 3, 5, 16 } },
     { 2, { 0, 11, 16 } },
     { 2, { 4, 8, 16 } },

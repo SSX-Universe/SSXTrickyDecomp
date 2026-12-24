@@ -29,7 +29,7 @@ cFE3DCharacter::cFE3DCharacter(int value)
     Unknown160 = 0;
     Boarder = new ("cBoarder", 0) cBoarder;
     Boarder->func_00116A88(1);
-    Entry = new ("gamechar", 0) tAIUnknownEntry;
+    Entry = new ("gamechar", 0) tRosterEntry;
     cBdrLoad loader;
     loader.createTextures(Boarder, 0);
     Unknown154 = 0;
@@ -92,7 +92,7 @@ void cFE3DCharacter::fillEntry()
     Entry->Unknown4C = D_0032B390.func_0016B1F8(Rider, Body);
     Entry->Unknown58 = D_0032B390.func_0016B270(Rider, 0);
     Entry->Unknown54 = D_0032B390.func_0016B248(Rider, 0);
-    const tAIUnknown331EA8* rider = &gRiderRecords[Rider];
+    const tRiderRecord* rider = &gRiderRecords[Rider];
     Entry->Rider = rider->Unknown00;
     Entry->Scale = rider->Unknown24;
     Entry->Unknown3C = rider->Unknown00;
@@ -105,7 +105,7 @@ INCLUDE_ASM("fe/fe3dcharacter", startLoad__14cFE3DCharacter);
 void cFE3DCharacter::startLoad()
 {
     fillEntry();
-    tUnknown201A98 flags;
+    tBoarderLoadFlags flags;
     flags.func_00201A38();
     Boarder->setEntry(Rider, Entry);
     Unknown0B4 = cAppMan::TheAppMan->FE3D->Unknown18->startLoad(Boarder, 1, flags);
@@ -272,7 +272,7 @@ void cFE3DCharacter::update()
             cAppMan::TheAppMan->FE3D->Unknown18->cancel(Unknown0B4);
             Unknown0B4 = -1;
         } else {
-            tUnknown201A98 flags;
+            tBoarderLoadFlags flags;
             flags.func_00201AD8();
             flags.Unknown10 = Unknown15C;
             flags.Unknown11 = Unknown160;
@@ -593,6 +593,6 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267EA0);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267EC8);
 
-INCLUDE_ASM("fe/fe3dcharacter", clearJointAngles__13cAIUnknown7C0);
+INCLUDE_ASM("fe/fe3dcharacter", clearJointAngles__16cBoarderSkeleton);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267F18);

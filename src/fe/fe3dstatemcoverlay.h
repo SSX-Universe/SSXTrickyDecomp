@@ -101,7 +101,7 @@ public:
     /* 0x498 */ int Unknown498;
     /* 0x49C */ int Unknown49C;
     /* 0x4A0 */ char* Unknown4A0; // the address where the next bytes read go
-    /* 0x4A4 */ tAIUnknownOptions Unknown4A4; // the settings block the screen reads
+    /* 0x4A4 */ tGameOptions Unknown4A4; // the settings block the screen reads
     /* 0x2C78 */ cFE3DWGroup* Unknown2C78;
     /* 0x2C7C */ cFE3DWText* Unknown2C7C;
     /* 0x2C80 */ cFE3DWText* Unknown2C80;

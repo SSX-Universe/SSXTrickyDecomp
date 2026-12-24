@@ -22,10 +22,10 @@ void cGroundMotion::gainFocus(int previous)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00109858", getSnowForce__13cGroundMotionPC12tAIUnknown24fff);
+INCLUDE_ASM("_Unknown/tu_00109858", getSnowForce__13cGroundMotionPC9tSurfDatafff);
 #ifdef SKIP_ASM
 // The snow's push at a depth (negative is under the surface): spring and damping.
-float cGroundMotion::getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed, float time)
+float cGroundMotion::getSnowForce(const tSurfData* surface, float depth, float depthSpeed, float time)
 {
     float force;
     if (depth > 0.0f) {
@@ -55,10 +55,10 @@ static inline float least(const float& a, const float& b)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00109858", getBoostForce__13cGroundMotionPC12tAIUnknown24);
+INCLUDE_ASM("_Unknown/tu_00109858", getBoostForce__13cGroundMotionPC9tSurfData);
 #ifdef SKIP_ASM
 // The forward push from boosting and from the surface's own boost, weaker when the rider faces away from the path.
-float cGroundMotion::getBoostForce(const tAIUnknown24* surface)
+float cGroundMotion::getBoostForce(const tSurfData* surface)
 {
     if (Brake.X > 0.0f) {
         return 0.0f;
@@ -100,10 +100,10 @@ float cGroundMotion::getBoostForce(const tAIUnknown24* surface)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00109858", getSlipForce__13cGroundMotionPC12tAIUnknown24ff);
+INCLUDE_ASM("_Unknown/tu_00109858", getSlipForce__13cGroundMotionPC9tSurfDataff);
 #ifdef SKIP_ASM
 // The friction against slipping at slipSpeed.
-float cGroundMotion::getSlipForce(const tAIUnknown24* surface, float slipSpeed, float grip)
+float cGroundMotion::getSlipForce(const tSurfData* surface, float slipSpeed, float grip)
 {
     grip = grip < 1.0f ? 1.0f : grip;
     float speed = EA::Math::fAbs(slipSpeed) * 0.001f;
@@ -130,10 +130,10 @@ float cGroundMotion::getSlipForce(const tAIUnknown24* surface, float slipSpeed, 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00109858", getDigForce__13cGroundMotionPC12tAIUnknown24fff);
+INCLUDE_ASM("_Unknown/tu_00109858", getDigForce__13cGroundMotionPC9tSurfDatafff);
 #ifdef SKIP_ASM
 // The sideways push of a dug-in edge, by the forward speed and the lean.
-float cGroundMotion::getDigForce(const tAIUnknown24* surface, float speed, float slipSpeed, float lean)
+float cGroundMotion::getDigForce(const tSurfData* surface, float speed, float slipSpeed, float lean)
 {
     float size = EA::Math::fAbs(slipSpeed);
     if (size < 555.55554f) {
@@ -175,7 +175,7 @@ void cGroundMotion::resolve()
     float digSpeed = Velocity * DigDir;
     float lean = Lean.X;
     float time = TimeWarp * (1.0f / 60.0f);
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
     float snowForce = getSnowForce(surface, SnowOffset, normalSpeed, time);
     float boostForce = getBoostForce(surface);
     float slipForce = getSlipForce(surface, slipSpeed, kSlipSnowFactor * snowForce / surface->Gravity);

@@ -122,19 +122,19 @@ void cBroadPhaseBox::sortPairs()
 
 INCLUDE_ASM("_Unknown/tu_00150670", func_00150A60);
 
-INCLUDE_ASM("_Unknown/tu_00150670", __14cUnknown150A70P10cPadDevice);
+INCLUDE_ASM("_Unknown/tu_00150670", __10cPadRumbleP10cPadDevice);
 #ifdef SKIP_ASM
-cUnknown150A70::cUnknown150A70(cPadDevice* pad)
+cPadRumble::cPadRumble(cPadDevice* pad)
 {
     Pad = pad;
     Unknown4 = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", addHit__14cUnknown150A70RC8t4VectorT1);
+INCLUDE_ASM("_Unknown/tu_00150670", addHit__10cPadRumbleRC8t4VectorT1);
 #ifdef SKIP_ASM
 // A hit against a surface: the faster it is, the longer the small motor runs.
-void cUnknown150A70::addHit(const t4Vector& velocity, const t4Vector& normal)
+void cPadRumble::addHit(const t4Vector& velocity, const t4Vector& normal)
 {
     float level = bracket(0.0f, velocity * normal * -1.3888888f, 2.0f);
     if (level > 0.3f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
@@ -146,9 +146,9 @@ void cUnknown150A70::addHit(const t4Vector& velocity, const t4Vector& normal)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", addAmount__14cUnknown150A70f);
+INCLUDE_ASM("_Unknown/tu_00150670", addAmount__10cPadRumblef);
 #ifdef SKIP_ASM
-void cUnknown150A70::addAmount(float amount)
+void cPadRumble::addAmount(float amount)
 {
     if (amount > 0.5f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setSmallMotor(1, static_cast<int>(bracket(0.02f, amount * 1.6666666f, 0.1f) * 60.0f));
@@ -157,9 +157,9 @@ void cUnknown150A70::addAmount(float amount)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150670", update__14cUnknown150A70);
+INCLUDE_ASM("_Unknown/tu_00150670", update__10cPadRumble);
 #ifdef SKIP_ASM
-void cUnknown150A70::update()
+void cPadRumble::update()
 {
     if (Unknown4 > 0.0f && !(cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->isPlayback())) {
         Pad->setLargeMotor(2, Unknown4 > 1.0f ? 1.0f : Unknown4);

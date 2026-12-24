@@ -48,7 +48,7 @@ extern int gLastPunchSoundTick; // the app's tick (TimerTick) of the last punch 
 extern float gIntroDuckLevel;
 // Descriptive name: compiles the surface's section for a sound into the byte program that RunBoardProgram runs.
 // unnamed
-tAudioUnknown50* CompileBoardProgram(tAudioUnknown50* program, FileParser* file, const char* surface,
+tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface,
     const char* sound);
 int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
@@ -57,7 +57,7 @@ int GetSlipSpeed(cBoarder* rider); // unnamed: defined below
 void SayEventStart(cBXAudio* audio); // unnamed
 void FreeNarratorBreakpoints(cBXAudio* audio); // unnamed
 // Descriptive name: runs a surface's sound program for the rider and gives the volume and the bend.
-void RunBoardProgram(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
+void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
 // Two inline functions that are no members: the unit would have a copy of an inline member, and retail has none.
 // Descriptive name: frees the sound programs of the boards.
@@ -2730,10 +2730,10 @@ int GetBendAmount(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", CompileBoardProgram__FP15tAudioUnknown50P10FileParserPCcT2);
+INCLUDE_ASM("sound/bxaudio", CompileBoardProgram__FP10tBoardProgP10FileParserPCcT2);
 #ifdef SKIP_ASM
 // Descriptive name: appends an int to a sound program, low byte first.
-static inline void emitInt(tAudioUnknown50* program, int value)
+static inline void emitInt(tBoardProg* program, int value)
 {
     for (int i = 0; i < 4; i++) {
         program->Code[program->CodePos++] = value;
@@ -2742,7 +2742,7 @@ static inline void emitInt(tAudioUnknown50* program, int value)
 }
 
 // Compiles the surface's section for the given sound into a byte program (RunBoardProgram runs it).
-tAudioUnknown50* CompileBoardProgram(tAudioUnknown50* program, FileParser* file, const char* surface, const char* sound)
+tBoardProg* CompileBoardProgram(tBoardProg* program, FileParser* file, const char* surface, const char* sound)
 {
     unsigned char code[0x400];
     program->CodePos = 0;
@@ -2825,11 +2825,11 @@ tAudioUnknown50* CompileBoardProgram(tAudioUnknown50* program, FileParser* file,
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", RunBoardProgram__FP15tAudioUnknown50P8cBoarderPiT2);
+INCLUDE_ASM("sound/bxaudio", RunBoardProgram__FP10tBoardProgP8cBoarderPiT2);
 #ifdef SKIP_ASM
 // 99.3%, see doc/problematic_functions.md
 // Descriptive name: reads the int emitInt wrote.
-static inline int readInt(tAudioUnknown50* program)
+static inline int readInt(tBoardProg* program)
 {
     int value = 0;
     for (int i = 0; i < 4; i++) {
@@ -2839,19 +2839,19 @@ static inline int readInt(tAudioUnknown50* program)
 }
 
 // Descriptive name: puts a value on the program's stack.
-static inline void push(tAudioUnknown50* program, int value)
+static inline void push(tBoardProg* program, int value)
 {
     program->Stack[program->StackDepth++] = value;
 }
 
 // Descriptive name: takes the last value off the program's stack.
-static inline int pop(tAudioUnknown50* program)
+static inline int pop(tBoardProg* program)
 {
     return program->Stack[--program->StackDepth];
 }
 
 // Runs a surface's sound program (CompileBoardProgram compiles it) for the rider, giving the volume and the bend.
-void RunBoardProgram(tAudioUnknown50* program, cBoarder* rider, int* vol, int* bend)
+void RunBoardProgram(tBoardProg* program, cBoarder* rider, int* vol, int* bend)
 {
     int value;
     int done = 0;
@@ -3998,7 +3998,7 @@ INCLUDE_RODATA("sound/bxaudio", _vt$8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", __tf8cBXAudio);
 
-INCLUDE_ASM("sound/bxaudio", _$_15tAudioUnknown50);
+INCLUDE_ASM("sound/bxaudio", _$_10tBoardProg);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E788);
 

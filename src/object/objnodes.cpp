@@ -16,7 +16,7 @@ INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);
 void cTerrainObjNode::render()
 {
     cGame* game = cAppMan::TheAppMan->Game;
-    const cAIUnknownView* view = &game->getCurrentView()->View;
+    const cRenderView* view = &game->getCurrentView()->View;
     float value = 30000.0f;
     if (game != 0 || game->CourseConf != 0) {
         if (game->NumViews >= 2) {

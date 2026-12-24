@@ -12,14 +12,14 @@ rom:0x4D17C reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 rom:0x4D190 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 // func_00151250 (ai/player)
 rom:0x53590 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
-// addHUDfx__14cAIUnknown5820iiif (unsplit)
+// addHUDfx__12cRiderMetrixiiif (unsplit)
 rom:0x5835C reloc:MIPS_HI16 symbol:gpBXAudio
-// resetPlayerNames__15tAIUnknownTable (main/gamedata): two strings after D_00379F60, their `lui`s included
+// resetPlayerNames__9cGameData (main/gamedata): two strings after D_00379F60, their `lui`s included
 rom:0x64380 reloc:MIPS_HI16 symbol:D_00379F60 addend:0x10
 rom:0x64388 reloc:MIPS_HI16 symbol:D_00379F60 addend:0x20
 rom:0x643EC reloc:MIPS_LO16 symbol:D_00379F60 addend:0x10
 rom:0x64414 reloc:MIPS_LO16 symbol:D_00379F60 addend:0x20
-// __16cAIUnknown32ECF0 (_Unknown/tu_00168360)
+// __12cRaceOpening (_Unknown/tu_00168360)
 rom:0x693A4 reloc:MIPS_HI16 symbol:D_0037B2D8
 // blendCameras (unsplit)
 rom:0x75D94 reloc:MIPS_HI16 symbol:D_0033664C
@@ -112,7 +112,7 @@ rom:0x139E1C reloc:MIPS_HI16 symbol:_18SphereTreeBufCache$bigBufID
 rom:0x149768 reloc:MIPS_LO16 symbol:D_0032B390
 // setupTexts__9c1PFELoad (main/loadmodules)
 rom:0x14B2A0 reloc:MIPS_LO16 symbol:D_0032B390
-// splineIntersect__FP17cObjUnknown346488RC8t4VectorT1P14tIntersectInfo (_Unknown/tu_00257DC0)
+// splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo (_Unknown/tu_00257DC0)
 rom:0x15A7BC reloc:MIPS_HI16 symbol:D_003A7838 addend:0xA8
 rom:0x15A7F8 reloc:MIPS_HI16 symbol:D_003A7838 addend:0xC0
 rom:0x15AA44 reloc:MIPS_LO16 symbol:D_003A7838 addend:0xA8

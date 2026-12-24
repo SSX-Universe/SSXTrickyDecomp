@@ -8,7 +8,8 @@ class cMdfArchive;
 struct tCharModel;
 
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
-struct tUnknown201A98 {
+// Descriptive name: Which of a rider's files to load.
+struct tBoarderLoadFlags {
     void func_00201A38(); // the preset cFE3DCharacter::startLoad loads with
     void func_00201A58(); // this one and the next three are the same: everything but Unknown13
     void func_00201A78();
@@ -40,7 +41,7 @@ struct tBdrLoadSlot {
     /* 0x00 */ int State; // 0 free, 1 loading, 2 loaded
     /* 0x04 */ cBoarder* Boarder;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ tUnknown201A98 Flags;
+    /* 0x0C */ tBoarderLoadFlags Flags;
     /* 0x10 */ int CharacterFiles[3]; // indices of the requests, -1 for none
     /* 0x1C */ char* CharacterData[3];
     /* 0x28 */ int BoardFiles[5];
@@ -62,7 +63,7 @@ public:
     // before cAsyncBdrLoad's, and uses its object only to call buildBoarder.
     void func_00201788(int wait);
     // Descriptive name: Loads the boarder's files and builds him before it returns.
-    void loadBoarder(cBoarder* rider, int arg, tUnknown201A98 flags);
+    void loadBoarder(cBoarder* rider, int arg, tBoarderLoadFlags flags);
 
     /* 0x00 */ int Unknown00; // whether to wait for the drawing to finish before a rider's models change
     /* 0x04 */ // vtable pointer
@@ -79,7 +80,8 @@ public:
     // Descriptive name: Tells whether the files of a slot are loaded.
     bool isLoaded(int index); // whether a slot's files are loaded
     // Descriptive name: Starts to load a boarder's files and returns the slot.
-    int startLoad(cBoarder* rider, int arg, tUnknown201A98 flags); // starts loading; returns the slot, or -1 when none is free
+    // starts loading; returns the slot, or -1 when none is free
+    int startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags);
     // Descriptive name: Builds the boarder from the loaded files of a slot.
     void finishLoad(int index); // uses what was loaded
 

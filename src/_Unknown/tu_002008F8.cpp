@@ -35,11 +35,11 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", renderPatches__FP11cCourseData);
 #ifdef SKIP_ASM
 // Adds the patches of the terrain groups in view to the patch manager, each edge with a level of detail that falls
 // with the distance of its two corners from the camera.
-void renderPatches(cObjUnknown346488* obj)
+void renderPatches(cCourseData* obj)
 {
     unsigned char levels[4] = {4, 4, 6, 8};
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -148,7 +148,7 @@ void renderPatches(cObjUnknown346488* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP11cCourseData);
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
 

@@ -37,7 +37,7 @@ inline void setPoint(t2Vector& point, const t4Vector& v)
 }
 #endif
 
-void addHalos(cObjUnknown346488* obj, cLensFXObjNode* node);
+void addHalos(cCourseData* obj, cLensFXObjNode* node);
 
 INCLUDE_ASM("object/lensfx", __14cLensFXObjNodei);
 #ifdef SKIP_ASM

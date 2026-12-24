@@ -2,7 +2,7 @@
 #define TU_00168360_H
 
 class cBoarder;
-class tAIUnknownRoster;
+class tRaceRoster;
 
 // Descriptive names, both: retail's code shows that these are enums, as setupPlayer and setupComputer load them ahead of
 // earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
@@ -49,7 +49,7 @@ public:
     // Descriptive name: forgets the modes.
     void reset();
     // Descriptive name: takes the parts from the roster and lists the animations they need, each once.
-    void setup(tAIUnknownRoster* roster);
+    void setup(tRaceRoster* roster);
     // Descriptive name: the animations the parts need, and how many.
     int* getAnimations(int* count);
     // Descriptive name: sets the mode and lists the sounds of its parts, the earliest first.
@@ -68,8 +68,9 @@ public:
     /* 0x458 */ tRaceAnimation Animations[90];
 };
 
-// An entry of the tables at 0x37B390-0x37CD6C (unnamed): what the race must be for its record to be picked. Size 0xC.
-struct tAIUnknown37B390 {
+// An entry of the tables at 0x37B390-0x37CD6C: what the race must be for its record to be picked. Size 0xC.
+// Descriptive name: What the race must be for a record of the opening to be picked.
+struct tRaceOpeningRule {
     /* 0x0 */ unsigned char Rider; // 12 = not checked, 13 = any (counts as a match)
     /* 0x1 */ unsigned char Unknown1; // 13 = not checked, 14 = any
     /* 0x2 */ unsigned char Unknown2; // 10 = not checked, 11 = any
@@ -93,31 +94,33 @@ struct tRaceRivals {
     /* 0x00 */ tRiderId Riders[5];
 };
 
-// The object at 0x32ECF0 that picks the records of a race's opening (unnamed). Size 0xD0.
-class cAIUnknown32ECF0 {
+// The object at 0x32ECF0 that picks the records of a race's opening. Size 0xD0.
+// Descriptive name: What picks the records of a race's opening.
+class cRaceOpening {
 public:
-    cAIUnknown32ECF0();
-    ~cAIUnknown32ECF0();
+    cRaceOpening();
+    ~cRaceOpening();
     // Descriptive name: forgets the chosen records, their views and the other riders.
     void reset();
     void func_00168720(int rider, int course, int mode, int arg);
     // Descriptive name: how well a rule fits the race, -1 if it doesn't.
-    int getScore(int rider, int course, int mode, int arg, const tAIUnknown37B390* rule);
+    int getScore(int rider, int course, int mode, int arg, const tRaceOpeningRule* rule);
     // Descriptive name: how well a rule fits the race and its other riders, -1 if it doesn't.
     int getScoreWithRivals(int rider, int course, int mode, int arg, const int* others, int count,
-                      const tAIUnknown37B390* rule);
+                      const tRaceOpeningRule* rule);
     // Descriptive name: takes over the other riders a rule asks for.
-    void takeRivals(const tAIUnknown37B390* rule);
+    void takeRivals(const tRaceOpeningRule* rule);
     // Descriptive name: picks one of the rules that fit the race best for a slot, and takes its other riders.
-    void chooseRecord(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
+    void chooseRecord(int slot, int count, const tRaceOpeningRule* rules, int rider, int course, int mode, int arg);
     // Descriptive name: the other riders the chosen rules ask for.
     tRaceRivals* getRivals();
-    void func_00168B88(tAIUnknownRoster* roster);
+    void func_00168B88(tRaceRoster* roster);
     // Descriptive name: picks one of the rules that fit the race and its other riders best for a slot.
-    void chooseRecordWithRivals(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
+    void chooseRecordWithRivals(int slot, int count, const tRaceOpeningRule* rules, int rider, int course, int mode,
+        int arg,
                        const int* others, int otherCount);
     // Descriptive name: writes the chosen records' views and parts to the roster.
-    void setupRoster(tAIUnknownRoster* roster, int variant);
+    void setupRoster(tRaceRoster* roster, int variant);
 
     /* 0x00 */ tRaceRivals Others;
     /* 0x14 */ tRaceRecord Records[15];
@@ -127,6 +130,6 @@ public:
     /* 0xCC */ char UnknownCC[4];
 };
 // Descriptive name: Picks the records of a race's opening.
-extern cAIUnknown32ECF0 gRaceOpening;
+extern cRaceOpening gRaceOpening;
 
 #endif /* TU_00168360_H */

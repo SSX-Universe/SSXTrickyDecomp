@@ -8,7 +8,7 @@ class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}
 
-    // Retail calls these two virtuals through the vtable on a resolver that is a member (cObjUnknown346488), where
+    // Retail calls these two virtuals through the vtable on a resolver that is a member (cCourseData), where
     // the compiler would call a member object's virtual directly: they go through inline functions (names unknown).
     void unknownInit() { InitCopy_(); }
     void unknownPurge() { InitCopy2_(); }
@@ -24,11 +24,12 @@ struct tCourseEntry {
 // Descriptive name: The ids of the files each course loads.
 extern const tCourseEntry kCourseFiles[];
 
-// The global at gCourseResolver (unnamed class): ten resolvers and the slots of the files loaded into them.
-class cCourseResolveUnknown {
+// The global at gCourseResolver: ten resolvers and the slots of the files loaded into them.
+// Descriptive name: The course's ten resolvers and the slots of the files loaded into them.
+class cCourseResolvers {
 public:
     // Constructs the ten resolvers, counts the courses and clears the slots.
-    cCourseResolveUnknown()
+    cCourseResolvers()
     {
         NumCourses = 0;
         for (const tCourseEntry* entry = kCourseFiles; entry->Count != -1; entry++) {
@@ -38,7 +39,7 @@ public:
             Slots[i] = -1;
         }
     }
-    ~cCourseResolveUnknown() {}
+    ~cCourseResolvers() {}
     // Descriptive name: empties every resolver and forgets the loaded models.
     void init();
     // Descriptive name: frees every loaded model, the last one first.
@@ -65,7 +66,7 @@ public:
     /* 0xD0 */ int Slots[12];
 };
 // Descriptive name: Loads the files of a course and resolves them.
-extern cCourseResolveUnknown gCourseResolver;
+extern cCourseResolvers gCourseResolver;
 // Descriptive name: The course file names, by file id.
 extern const char* kCourseFileNames[]; // the file names, by file id
 

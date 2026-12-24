@@ -13,7 +13,7 @@
 class cUnknownTextTable;
 
 class cScreenOverlay;
-class tAIUnknownTable;
+class cGameData;
 class cLessonMan;
 class cGame;
 class cBXAudio;

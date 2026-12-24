@@ -6,9 +6,9 @@
 #include "render/unknown337fe8.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", __13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", __14cTransitionMan);
 #ifdef SKIP_ASM
-cAIUnknown72C::cAIUnknown72C()
+cTransitionMan::cTransitionMan()
 {
     Active = 0;
     Squeezed = 0;
@@ -17,9 +17,9 @@ cAIUnknown72C::cAIUnknown72C()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", update__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", update__14cTransitionMan);
 #ifdef SKIP_ASM
-void cAIUnknown72C::update()
+void cTransitionMan::update()
 {
     if (!Active) {
         return;
@@ -100,9 +100,9 @@ void cAIUnknown72C::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", renderFade__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", renderFade__14cTransitionMan);
 #ifdef SKIP_ASM
-void cAIUnknown72C::renderFade()
+void cTransitionMan::renderFade()
 {
     if (Active && Type == 2) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -124,9 +124,9 @@ void cAIUnknown72C::renderFade()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", startSqueeze__FP13cAIUnknown72Cf);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startSqueeze__FP14cTransitionManf);
 #ifdef SKIP_ASM
-void startSqueeze(cAIUnknown72C* obj, float value)
+void startSqueeze(cTransitionMan* obj, float value)
 {
     int restoring = 0;
     if (obj->Squeezed) {
@@ -183,9 +183,9 @@ void startSqueeze(cAIUnknown72C* obj, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", startRestore__13cAIUnknown72Cf);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startRestore__14cTransitionManf);
 #ifdef SKIP_ASM
-void cAIUnknown72C::startRestore(float value)
+void cTransitionMan::startRestore(float value)
 {
     if (!Squeezed) {
         return;
@@ -212,10 +212,10 @@ void cAIUnknown72C::startRestore(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", setFullHeight__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", setFullHeight__14cTransitionMan);
 #ifdef SKIP_ASM
 // Sets the player's picture at its full height, if it was squeezed.
-void cAIUnknown72C::setFullHeight()
+void cTransitionMan::setFullHeight()
 {
     if (Squeezed) {
         tTVDisplayFormat format = OldFormat;
@@ -226,10 +226,10 @@ void cAIUnknown72C::setFullHeight()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", applyDisplayFormat__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", applyDisplayFormat__14cTransitionMan);
 #ifdef SKIP_ASM
 // Sets the squeezed picture again.
-void cAIUnknown72C::applyDisplayFormat()
+void cTransitionMan::applyDisplayFormat()
 {
     if (Squeezed) {
         cAppMan::TheAppMan->GraphicsMan->SetTVDisplayFormat(Format);
@@ -237,10 +237,10 @@ void cAIUnknown72C::applyDisplayFormat()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", startFade__FP13cAIUnknown72CRC4tRGBfffi);
+INCLUDE_ASM("_Unknown/tu_001FECC8", startFade__FP14cTransitionManRC4tRGBfffi);
 #ifdef SKIP_ASM
 // Starts a fade to a colour, unless something runs.
-void startFade(cAIUnknown72C* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
+void startFade(cTransitionMan* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
 {
     if (!obj->Active) {
         obj->Type = 2;
@@ -263,9 +263,9 @@ void func_001FF698()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", stop__13cAIUnknown72C);
+INCLUDE_ASM("_Unknown/tu_001FECC8", stop__14cTransitionMan);
 #ifdef SKIP_ASM
-void cAIUnknown72C::stop()
+void cTransitionMan::stop()
 {
     switch (Type) {
     case 0:

@@ -498,9 +498,9 @@ extern char D_0031CAC0[];
 extern char D_0031D1D0[];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainA__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainA__17cPatchTessellator);
 #ifdef SKIP_ASM
-void cUnknown346480::UploadProgramChainA()
+void cPatchTessellator::UploadProgramChainA()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
@@ -513,9 +513,9 @@ void cUnknown346480::UploadProgramChainA()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainB__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainB__17cPatchTessellator);
 #ifdef SKIP_ASM
-void cUnknown346480::UploadProgramChainB()
+void cPatchTessellator::UploadProgramChainB()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
@@ -528,10 +528,10 @@ void cUnknown346480::UploadProgramChainB()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", LoadBasis__14cUnknown346480PC8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_00256188", LoadBasis__17cPatchTessellatorPC8t4Matrix);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code (SSX 3 has the same function).
-void cUnknown346480::LoadBasis(const t4Matrix* basis)
+void cPatchTessellator::LoadBasis(const t4Matrix* basis)
 {
     asm volatile("lqc2 $vf1, 0x0(%0)\n"
                  "lqc2 $vf2, 0x10(%0)\n"
@@ -562,9 +562,9 @@ void cUnknown346480::LoadBasis(const t4Matrix* basis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", ReadResults__14cUnknown346480P8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00256188", ReadResults__17cPatchTessellatorP8t4Vector);
 #ifdef SKIP_ASM
-void cUnknown346480::ReadResults(t4Vector* dest)
+void cPatchTessellator::ReadResults(t4Vector* dest)
 {
     const t4Vector* src = reinterpret_cast<const t4Vector*>(0x11004200);
     for (int i = 9; i >= 0; i--) {
@@ -584,10 +584,10 @@ void cUnknown346480::ReadResults(t4Vector* dest)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", GetVi1__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", GetVi1__17cPatchTessellator);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: cfc2.i waits for the microprogram.
-int cUnknown346480::GetVi1()
+int cPatchTessellator::GetVi1()
 {
     int vi1;
     asm volatile("cfc2.i %0, $vi1" : "=r"(vi1));
@@ -596,16 +596,16 @@ int cUnknown346480::GetVi1()
 #endif
 
 #ifdef SKIP_ASM
-cUnknown346480 gPatchTessellator;
+cPatchTessellator gPatchTessellator;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$initSurfaces__12cAIUnknown24);
 
 INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$initSurfaces__12cAIUnknown24);
 
-INCLUDE_ASM("_Unknown/tu_00256188", _$_14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", _$_17cPatchTessellator);
 #ifdef SKIP_ASM
-cUnknown346480::~cUnknown346480()
+cPatchTessellator::~cPatchTessellator()
 {
 }
 #endif

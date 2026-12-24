@@ -65,9 +65,9 @@ INCLUDE_ASM("_Unknown/tu_0017B748", loadEffects__12cApplication);
 #ifdef SKIP_ASM
 void cApplication::loadEffects()
 {
-    EffectsLoader = new ("EffectsLoader", 0) cUnknown1CAEF8;
+    EffectsLoader = new ("EffectsLoader", 0) cEffectsLoader;
     cPS2TexMan* texMan = GraphicsMan->mTexMan;
-    cUnknown1CAEF8* effects = cAppMan::TheAppMan->EffectsLoader;
+    cEffectsLoader* effects = cAppMan::TheAppMan->EffectsLoader;
     texMan->Unknown44 = effects->Textures[30];
     texMan->Unknown48 = effects->Textures[31];
     texMan->Unknown4C = effects->Textures[32];
@@ -109,8 +109,8 @@ void cApplication::setBrightness(float value)
     }
     graphics->FilterBrightness = brightness;
     graphics->SetRGBScale(tRGB(scale));
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownOptions* options = &table->Options;
+    cGameData* table = &D_0032B390;
+    tGameOptions* options = &table->Options;
     if (value != options->Brightness) {
         options->Brightness = value;
         table->HasUnsavedChanges = 1;
@@ -128,9 +128,9 @@ void cApplication::Init(int, char**)
     gPatchTessellator.UploadProgramChainA();
     GraphicsMan = cGraphicsMan::construct();
     GraphicsMan->Init();
-    Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
+    Unknown72C = new ("Transition Man", 0) cTransitionMan;
     cLightMan::construct();
-    Pictures = new ("shpMngr", 0) cUnknown1F8C98;
+    Pictures = new ("shpMngr", 0) cPictureMan;
     debug_printf("Renderer initialised\n");
     SYNCTASK_run(0);
     InitLocale();
@@ -309,7 +309,7 @@ void func_0017C1D0(void*)
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _GLOBAL_$I$__12cApplicationP13cExecutionMan);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_0017B748", _$_11cPictureMan);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", func_0017C2A0__12cApplication);
 
@@ -363,7 +363,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", __tf12cApplication);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_12cApplication);
 
-INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cEffectsLoader);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_7cAppMan);
 

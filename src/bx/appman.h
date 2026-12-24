@@ -7,24 +7,26 @@
 #include "bx/asyncbigfile.h"
 
 class cPS2GraphicsMan;
-class cAIUnknown72C;
+class cTransitionMan;
 class cGame;
 class cFE3D;
 class cFont;
-class cUnknown1F8C98;
+class cPictureMan;
 
 // One model in the application's list. Size 0x84.
-struct tAIUnknown64Entry {
+// Descriptive name: An entry of the list of the courses' model names.
+struct tModelNameEntry {
     /* 0x00 */ char Path[0x40]; // "data/models/%s.big"
     /* 0x40 */ char Name[0x40];
     /* 0x80 */ int Unknown80;
 };
 
-// What the application keeps at 0x64 (unnamed): the list of the models' names. Size 0x634.
-class cAIUnknown64 {
+// What the application keeps at 0x64: the list of the models' names. Size 0x634.
+// Descriptive name: The list of the courses' model names.
+class cModelNameList {
 public:
-    cAIUnknown64();
-    ~cAIUnknown64();
+    cModelNameList();
+    ~cModelNameList();
     // Descriptive name: empties the list.
     void clear();
     // Descriptive name: the number of the entry with this name, or how many entries there are.
@@ -39,10 +41,10 @@ public:
     int getId(int index);
 
     /* 0x000 */ int Unknown000; // how many entries are filled in
-    /* 0x004 */ tAIUnknown64Entry Unknown004[12];
+    /* 0x004 */ tModelNameEntry Unknown004[12];
 };
 // Descriptive name: the name of a model in the list.
-const char* getModelEntryName(cAIUnknown64* list, int index);
+const char* getModelEntryName(cModelNameList* list, int index);
 
 // The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
 // pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
@@ -125,11 +127,11 @@ public:
     // vtable pointer at 0x2C
 };
 
-// The particle textures (unnamed; the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
-class cUnknown1CAEF8 {
+// The particle textures (the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
+class cEffectsLoader {
 public:
-    cUnknown1CAEF8();
-    ~cUnknown1CAEF8() {}
+    cEffectsLoader();
+    ~cEffectsLoader() {}
 
     /* 0x00 */ int Textures[38];
 };
@@ -185,7 +187,7 @@ public:
     cPS2GraphicsMan* getGraphicsMan() { return GraphicsMan; }
     // Descriptive name: the pictures that drawing code takes by index.
     void* getPictures() { return Pictures; }
-    cAIUnknown72C* func_0017C328() { return Unknown72C; }
+    cTransitionMan* func_0017C328() { return Unknown72C; }
     // Descriptive name: whether the race game is running.
     bool hasGame() { return Game != 0; }
     // Descriptive name: whether the front end is running.
@@ -203,7 +205,7 @@ public:
     int func_0017C2A8() { return Unknown738; }
     char* func_0017C2A0() { return BuildDate; }
 
-    /* 0x030 */ cUnknown1CAEF8* EffectsLoader;
+    /* 0x030 */ cEffectsLoader* EffectsLoader;
     // Descriptive name: The handle of the open archive of the animations, data/char/anm.big.
     /* 0x034 */ int AnimBigFile; // the open archives: data/char/anm.big
     // Descriptive name: The handle of the open archive of the characters' models, data/char/mdlps2.big.
@@ -225,13 +227,13 @@ public:
     /* 0x05C */ cFont* TitleFont; // the title font
     // Descriptive name: The font of the menus.
     /* 0x060 */ cFont* MenuFont; // the menu font
-    /* 0x064 */ cAIUnknown64 Unknown64;
+    /* 0x064 */ cModelNameList Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     // Descriptive name: The graphics manager.
     /* 0x724 */ cPS2GraphicsMan* GraphicsMan;
     // Descriptive name: The pictures of the menus and the race display.
-    /* 0x728 */ cUnknown1F8C98* Pictures;
-    /* 0x72C */ cAIUnknown72C* Unknown72C;
+    /* 0x728 */ cPictureMan* Pictures;
+    /* 0x72C */ cTransitionMan* Unknown72C;
     /* 0x730 */ cGame* Game; // the running game
     // Descriptive name: The front end's module while it runs, 0 otherwise.
     /* 0x734 */ cFE3D* FE3D; // the front end's 3D module

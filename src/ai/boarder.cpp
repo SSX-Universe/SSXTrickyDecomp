@@ -78,9 +78,9 @@ void cBoarder::func_00116A18(int flag)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", setEntry__8cBoarderiP15tAIUnknownEntry);
+INCLUDE_ASM("ai/boarder", setEntry__8cBoarderiP12tRosterEntry);
 #ifdef SKIP_ASM
-void cBoarder::setEntry(int count, tAIUnknownEntry* entry)
+void cBoarder::setEntry(int count, tRosterEntry* entry)
 {
     AIIndex = count;
     BoardKind = entry->BoardKind;
@@ -160,7 +160,7 @@ void cBoarder::initAlways()
         Slots[i].Unknown1C = 0;
     }
 
-    const tAIUnknown24* part = &cAppMan::TheAppMan->Game->SnowCache->SurfData[1];
+    const tSurfData* part = &cAppMan::TheAppMan->Game->SnowCache->SurfData[1];
     SurfaceType = 1;
     ChatterMag = 0;
     PissedOff = false;
@@ -171,7 +171,7 @@ void cBoarder::initAlways()
     GridCell = -1;
     PrevGridCell = -1;
     PrevRanking = -1;
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     RaceRanking = 0;
     TimeWarp = 1.0f;
     BoostWarp = 0.0f;
@@ -295,7 +295,7 @@ void cBoarder::update()
         Unknown280 = rateslide(Unknown280, Unknown278, 1.0f / 12.0f);
         Unknown27C = rateslide(Unknown27C, Unknown274, 1.0f / 12.0f);
 
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
+        const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float target = 0.0f;
         if (MotionState == 2) {
             target = surface->Unknown28;
@@ -446,7 +446,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     RiderAnim.readFromReplayFrame(data);
     AirPredictor.readFromReplayFrame(data);
     RiderMetrix.readFromReplayFrame(data);
-    tAIUnknownCell& cell = Unknown430;
+    tGridCell& cell = Unknown430;
     cell.Unknown00 = getGroupPatch(&gCourseData.Resolver.RefMan, cell.Unknown10, cell.Unknown12, cell.Unknown14);
     cAirMotion::readFromReplayFrame(data);
     cGroundMotion::readFromReplayFrame(data);
@@ -729,7 +729,7 @@ void cBoarder::resetToPath(float time)
     if (Unknown41C == 1) {
         gpBXAudio->PlayFinishLine(this);
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 0) {
         if (D_0032B390.Roster.Count >= 2) {
             float sum = -DistanceLeft;
@@ -1200,7 +1200,7 @@ static inline void setDirection(cAIUnknown46C0* sequences, bool fakie, float ang
 }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cUnknown205018* bones)
+static inline t4Matrix* getMatrices(cBoarderModelPart* bones)
 {
     return bones ? bones->Matrices : 0;
 }
@@ -1842,7 +1842,7 @@ static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
 
 static inline int getCellAt(const cAIUnknownRefMan& man, float x, float y)
 {
-    cAIUnknownRefTable* table = man.Table;
+    cPatchGroupTable* table = man.Table;
     return getCell(man, EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1,
         EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1);
 }
@@ -1915,7 +1915,7 @@ INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC17tAIUnknownWipeOut);
 // Starts a wipe-out: the unbanked trick points are lost.
 void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
 {
-    cAIUnknown5820* tricks = &RiderMetrix;
+    cRiderMetrix* tricks = &RiderMetrix;
     float value = tricks->getCurTrickPower();
     if (value > 0.0f && UberStateSec > 0.0f && !func_0011F430()) {
         BoostPowerBar = BoostPowerBar < 0.66599226f ? BoostPowerBar : 0.66599226f;
@@ -2198,7 +2198,7 @@ INCLUDE_ASM("ai/boarder", flagEventBump__8cBoarderP8cBoarder);
 void cBoarder::flagEventBump(cBoarder* other)
 {
     int index = other->AIIndex;
-    tAIUnknownEntry* entry = other->Entry;
+    tRosterEntry* entry = other->Entry;
     Slots[index].NumBumps++;
     if (entry->SlotId >= 0 && Entry->SlotId < 0) {
         Slots[index].Annoyance += 9;
@@ -2217,7 +2217,7 @@ INCLUDE_ASM("ai/boarder", flagEventHardBump__8cBoarderP8cBoarder);
 void cBoarder::flagEventHardBump(cBoarder* other)
 {
     int index = other->AIIndex;
-    tAIUnknownEntry* entry = other->Entry;
+    tRosterEntry* entry = other->Entry;
     Slots[index].NumHardBumps++;
     if (entry->SlotId >= 0) {
         if (Entry->SlotId < 0) {
@@ -2243,7 +2243,7 @@ INCLUDE_ASM("ai/boarder", flagEventKnockdown__8cBoarderP8cBoarder);
 void cBoarder::flagEventKnockdown(cBoarder* other)
 {
     int index = other->AIIndex;
-    tAIUnknownEntry* entry = other->Entry;
+    tRosterEntry* entry = other->Entry;
     Slots[index].NumKnockdowns++;
     if (entry->SlotId >= 0) {
         if (Entry->SlotId < 0) {
@@ -2414,7 +2414,7 @@ INCLUDE_ASM("ai/boarder", isRecord__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::isRecord()
 {
-    tAIUnknownCoursePart* part = D_0032B390.getRecords(0, D_0032B390.Roster.Course);
+    tRecordTable* part = D_0032B390.getRecords(0, D_0032B390.Roster.Course);
     return estimateFinishTime() < part->Entries[part->Count - 1].Value;
 }
 #endif
@@ -2830,11 +2830,11 @@ INCLUDE_RODATA("ai/boarder", D_00367C60);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
-INCLUDE_ASM("ai/boarder", func_00123060__13cAIUnknown79Cii);
+INCLUDE_ASM("ai/boarder", func_00123060__13cBoarderModelii);
 
 INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
 
-INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
+INCLUDE_ASM("ai/boarder", _$_12cRiderMetrix);
 
 INCLUDE_ASM("ai/boarder", _$_13cAirPredictor);
 

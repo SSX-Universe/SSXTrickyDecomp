@@ -7,9 +7,9 @@
 // files.
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1520__14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1520__11cPictureMan);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::func_001F1520()
+void cPictureMan::func_001F1520()
 {
     for (int i = 0; i < 200; i++) {
         Pictures[i].TextureId = -1;
@@ -21,10 +21,10 @@ void cUnknown1F8C98::func_001F1520()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1580__14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_001F1520", func_001F1580__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the menus.
-void cUnknown1F8C98::func_001F1580()
+void cPictureMan::func_001F1580()
 {
     Pictures[3] = tOverlayRecord(-1, 24.0f, 29.0f, 140.5f / 256.0f, 170.5f / 256.0f, 193.5f / 256.0f, 168.5f / 256.0f);
     Pictures[4] = tOverlayRecord(-1, 24.0f, 29.0f, 140.5f / 256.0f, 193.5f / 256.0f, 170.5f / 256.0f, 168.5f / 256.0f);
@@ -155,10 +155,10 @@ void cUnknown1F8C98::func_001F1580()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F1520", func_001F4440__14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_001F1520", func_001F4440__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the race display.
-void cUnknown1F8C98::func_001F4440()
+void cPictureMan::func_001F4440()
 {
     Pictures[0] = tOverlayRecord(-1, 25.0f, 28.0f, 182.5f / 256.0f, 179.5f / 256.0f, 203.5f / 256.0f, 209.5f / 256.0f);
     Pictures[1] = tOverlayRecord(-1, 25.0f, 26.0f, 0.5f / 256.0f, 101.5f / 256.0f, 125.5f / 256.0f, 25.5f / 256.0f);
@@ -323,10 +323,10 @@ void cUnknown1F8C98::func_001F4440()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F1520", func_001F7F28__14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_001F1520", func_001F7F28__11cPictureMan);
 #ifdef SKIP_ASM
 // The pictures of the loading screens.
-void cUnknown1F8C98::func_001F7F28()
+void cPictureMan::func_001F7F28()
 {
     Pictures[0] = tOverlayRecord(-1, 178.0f, 114.0f, 0.5f / 256.0f, 0.5f / 256.0f, 177.5f / 256.0f, 113.5f / 256.0f);
     Pictures[1] = tOverlayRecord(-1, 159.0f, 63.0f, 193.5f / 256.0f, 66.5f / 256.0f, 224.5f / 256.0f, 255.5f / 256.0f);

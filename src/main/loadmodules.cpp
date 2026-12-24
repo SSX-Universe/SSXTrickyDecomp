@@ -37,7 +37,7 @@ inline cUnknownTextTable* getTexts()
 // Descriptive name: getRiderName.
 inline const char* getRiderName(int rider)
 {
-    const tAIUnknown331EA8* entry = &gRiderRecords[rider];
+    const tRiderRecord* entry = &gRiderRecords[rider];
     return entry->Unknown04;
 }
 
@@ -45,19 +45,19 @@ inline const char* getRiderName(int rider)
 // Descriptive name: getLevel.
 inline int getLevel(int pad)
 {
-    return reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(pad)))->countCompletePages();
+    return reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(pad)))->countCompletePages();
 }
 
 // What a rider did in the race.
 // Descriptive name: getRecord.
-inline tAIUnknown3294* getRecord(int pad)
+inline tRiderResult* getRecord(int pad)
 {
     return D_0032B390.getResults()->getRecord(D_0032B390.findEntry(pad));
 }
 
 // The roster's mode.
 // Descriptive name: getMode.
-inline int getMode(const tAIUnknownRoster* roster)
+inline int getMode(const tRaceRoster* roster)
 {
     return roster->Mode;
 }
@@ -775,7 +775,7 @@ void c1PTrackLoad::unknownSlot9()
 // screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in 512ths of its
 // texture.
 template <class tScreen>
-static inline void setSpinnerSlots(tScreen* screen, const cUnknown1F8C98* textures)
+static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
     screen->Slots[0].Id = textures->TextureIds[0];
     screen->Slots[0].X = 1.0f / 512.0f;
@@ -1184,8 +1184,8 @@ void c1PTrackLoad::unknownSlot8()
         mode = D_0032B390.Unknown3818;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(10);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
+    cTextPrinter title;
+    cCursorTextPrinter line;
     title.setFont(&Font1);
     title.setSound(1);
     line.setFont(&Font0);
@@ -1585,7 +1585,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__9c1PFELoad);
 void c1PFELoad::setupTexts()
 {
     int rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    tAIUnknown3294* record = getRecord(0);
+    tRiderResult* record = getRecord(0);
     switch (getMode(&D_0032B390.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
@@ -1700,8 +1700,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__9c1PFELoad);
 void c1PFELoad::unknownSlot8()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
+    cTextPrinter title;
+    cCursorTextPrinter line;
     title.setFont(&Font1);
     title.setSound(1);
     line.setFont(&Font0);
@@ -1840,8 +1840,8 @@ void c2PFELoad::setupTexts()
 {
     int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
     int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
-    tAIUnknown3294* record0 = getRecord(0);
-    tAIUnknown3294* record1 = getRecord(1);
+    tRiderResult* record0 = getRecord(0);
+    tRiderResult* record1 = getRecord(1);
     switch (getMode(&D_0032B390.Roster)) {
     case 1:
         copyText(Texts[0], LOCALE_getstr(getTexts(), 0xE7D));
@@ -2125,8 +2125,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot8()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(12);
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
+    cTextPrinter title;
+    cCursorTextPrinter line;
     title.setFont(&Font1);
     title.setSound(1);
     line.setFont(&Font0);
@@ -2143,7 +2143,7 @@ void cFELoadFromQuit::unknownSlot8()
         }
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.text(x, 127.0f, LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF), 1.2f);
-        cUnknown195FF0& message = Unknown6DC;
+        cTextBlock& message = Unknown6DC;
         message.setFont(&Font0);
         message.init();
         message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
@@ -2373,7 +2373,7 @@ void cRiderRankingLoad::setupTexts()
     int rider;
     int board = 0;
     rider = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
-    const tAIUnknown335400* prizes;
+    const tPrize* prizes;
     int count = getPrizes(prizes);
     // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
     if (count > 0) {
@@ -2449,8 +2449,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot8__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot8()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    cUnknown19DEC0 title;
-    cUnknown19E388 line;
+    cTextPrinter title;
+    cCursorTextPrinter line;
     title.setFont(&Font0);
     title.setSound(1);
     line.setFont(&Font0);
@@ -2462,7 +2462,7 @@ void cRiderRankingLoad::unknownSlot8()
         Font1.textShadowed(1.1f, 46.0f, 54.0f, LOCALE_getstr(getTexts(), 0xE74));
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         title.drawTyped(0, 1.2f, 320.0f, 110.0f, Text0, Unknown40C.getCount(1), 0, 1);
-        cUnknown195FF0 message;
+        cTextBlock message;
         message.setFont(&Font0);
         message.init();
         message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);

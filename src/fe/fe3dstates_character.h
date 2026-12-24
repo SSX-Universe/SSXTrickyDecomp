@@ -88,7 +88,7 @@ public:
 
     /* 0x54 */ char Unknown54[0x30]; // unknown
     // Descriptive name: The rider's record for each character.
-    /* 0x84 */ const tAIUnknown331EA8* RiderRecords[12]; // the rider's table entry for each character
+    /* 0x84 */ const tRiderRecord* RiderRecords[12]; // the rider's table entry for each character
     /* 0xB4 */ int UnknownB4[4];     // set by the constructor
     // Descriptive name: Counts down the frames until the two sets of widgets swap.
     /* 0xC4 */ int SwapCountdown; // counts down each frame; at 0 the two sets of widgets below swap

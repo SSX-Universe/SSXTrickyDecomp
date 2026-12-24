@@ -441,24 +441,24 @@ int cFont::textExtent(const unsigned short* str, tRect* rect, float scale) const
 }
 #endif
 
-INCLUDE_ASM("render/font", __14cUnknown19DEC0);
+INCLUDE_ASM("render/font", __12cTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19DEC0::cUnknown19DEC0()
+cTextPrinter::cTextPrinter()
 {
     Unknown04 = 0;
 }
 #endif
 
-INCLUDE_ASM("render/font", _$_14cUnknown19DEC0);
+INCLUDE_ASM("render/font", _$_12cTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19DEC0::~cUnknown19DEC0()
+cTextPrinter::~cTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", drawTyped__14cUnknown19DEC0iPCcfffii);
+INCLUDE_ASM("render/font", drawTyped__12cTextPrinteriPCcfffii);
 #ifdef SKIP_ASM
-void cUnknown19DEC0::drawTyped(int align, const char* text, float scale, float x, float y, int count, int shadow)
+void cTextPrinter::drawTyped(int align, const char* text, float scale, float x, float y, int count, int shadow)
 {
     unsigned short buffer[176];
     widenText(buffer, text);
@@ -466,10 +466,10 @@ void cUnknown19DEC0::drawTyped(int align, const char* text, float scale, float x
 }
 #endif
 
-INCLUDE_ASM("render/font", drawTyped__14cUnknown19DEC0ifffPCUsiii);
+INCLUDE_ASM("render/font", drawTyped__12cTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
 // Draws the first count characters of text (-1 for all of it) and the one after them at half the alpha.
-void cUnknown19DEC0::drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count,
+void cTextPrinter::drawTyped(int align, float scale, float x, float y, const unsigned short* text, int count,
                                    int shadow, int unknown)
 {
     float alpha = D_00337FE8.Colour.A;
@@ -565,31 +565,31 @@ void cUnknown19DEC0::drawTyped(int align, float scale, float x, float y, const u
 }
 #endif
 
-INCLUDE_ASM("render/font", setFont__14cUnknown19DEC0P5cFont);
+INCLUDE_ASM("render/font", setFont__12cTextPrinterP5cFont);
 #ifdef SKIP_ASM
-void cUnknown19DEC0::setFont(cFont* font)
+void cTextPrinter::setFont(cFont* font)
 {
     Unknown00 = font;
 }
 #endif
 
-INCLUDE_ASM("render/font", __14cUnknown19E388);
+INCLUDE_ASM("render/font", __18cCursorTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19E388::cUnknown19E388()
+cCursorTextPrinter::cCursorTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", _$_14cUnknown19E388);
+INCLUDE_ASM("render/font", _$_18cCursorTextPrinter);
 #ifdef SKIP_ASM
-cUnknown19E388::~cUnknown19E388()
+cCursorTextPrinter::~cCursorTextPrinter()
 {
 }
 #endif
 
-INCLUDE_ASM("render/font", drawTypedWithCursor__14cUnknown19E388iPCcfffiii);
+INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinteriPCcfffiii);
 #ifdef SKIP_ASM
-void cUnknown19E388::drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count,
+void cCursorTextPrinter::drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count,
                                    int shadow, int cursor)
 {
     unsigned short buffer[176];
@@ -598,9 +598,9 @@ void cUnknown19E388::drawTypedWithCursor(int align, const char* text, float scal
 }
 #endif
 
-INCLUDE_ASM("render/font", drawTypedWithCursor__14cUnknown19E388ifffPCUsiii);
+INCLUDE_ASM("render/font", drawTypedWithCursor__18cCursorTextPrinterifffPCUsiii);
 #ifdef SKIP_ASM
-void cUnknown19E388::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text,
+void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, float y, const unsigned short* text,
     int count,
                                    int shadow, int cursor)
 {

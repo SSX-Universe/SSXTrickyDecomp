@@ -119,9 +119,9 @@ tAIUnknown320C::~tAIUnknown320C()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", init__14tAIUnknown320CP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", init__14tAIUnknown320CP11tPlayerSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::init(tAIUnknownTableSlot* slot)
+void tAIUnknown320C::init(tPlayerSlot* slot)
 {
     Slot = slot;
     Unknown14 = RIVAL_RACE_FIRST;

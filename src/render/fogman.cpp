@@ -123,7 +123,7 @@ INCLUDE_ASM("render/fogman", render__10cFogObjMan);
 #ifdef SKIP_ASM
 // Descriptive name: a group of the course's list. In place, the list's address is made in one step and
 // render drops from a match to 99.2%.
-static inline tPS2TGroup* groupInView(cObjUnknown346488& course, int i)
+static inline tPS2TGroup* groupInView(cCourseData& course, int i)
 {
     return course.Unknown3C.getGroup(i);
 }

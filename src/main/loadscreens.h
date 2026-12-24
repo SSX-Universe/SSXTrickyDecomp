@@ -38,14 +38,14 @@ public:
     /* 0x0004 */ cMemCard* MemCard;
     /* 0x0008 */ cFont Picture; // the font
     /* 0x0044 */ int Unknown44;
-    /* 0x0048 */ cUnknown195FF0 Text;
+    /* 0x0048 */ cTextBlock Text;
     /* 0x14B8 */ int Unknown14B8;
     /* 0x14BC */ int Unknown14BC;
     /* 0x14C0 */ int Unknown14C0;
     /* 0x14C4 */ int Unknown14C4;
     /* 0x14C8 */ int Unknown14C8;
     /* 0x14CC */ int Unknown14CC;
-    /* 0x14D0 */ tAIUnknownOptions Options; // read from the memory card
+    /* 0x14D0 */ tGameOptions Options; // read from the memory card
     /* 0x3CA4 */ int Unknown3CA4;
     /* 0x3CA8 */ float Unknown3CA8;
     /* 0x3CAC */ float Unknown3CAC;

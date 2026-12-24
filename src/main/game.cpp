@@ -48,10 +48,10 @@ void unloadTrickDefs();
 void* createLensFX(int count, int flags);
 void loadCrowdTextures();
 int checkAllClasses();
-void loadCourse(cObjUnknown346488* obj, int course);
+void loadCourse(cCourseData* obj, int course);
 void clearCrowdTextures();
 void func_001C72E8(cGame* game);
-void freeCourse(cObjUnknown346488* obj, int arg);
+void freeCourse(cCourseData* obj, int arg);
 
 class cVideoLoadModule : public cLoadModule {
 public:
@@ -108,8 +108,8 @@ void cGame::Init()
 {
     cAppMan::TheAppMan->LoadStep = 0;
     cAppMan::TheAppMan->Game = this;
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    cGameData* table = &D_0032B390;
+    tRaceRoster* roster = &table->Roster;
     gPatchTessellator.UploadProgramChainB();
     cAppMan::TheAppMan->GraphicsMan->InitTextures(0);
     cAppMan::TheAppMan->LoadStep = 1;
@@ -144,10 +144,10 @@ void cGame::Init()
     }
     SnowCache = new ("SnowCache", 0x80000000) cAIUnknown24;
     SnowCache->initSurfaces();
-    OverlapMan = new ("OverlapMan", 0x80000000) cAIUnknown30;
+    OverlapMan = new ("OverlapMan", 0x80000000) cOverlapMan;
     CourseIndex = cAppMan::TheAppMan->Unknown64.findId(roster->Course);
     cAppMan::TheAppMan->LoadStep = 3;
-    WorldConf = new ("WorldConf", 0x80000000) cAIUnknown28;
+    WorldConf = new ("WorldConf", 0x80000000) cWorldConf;
     WorldConf->initConfigs();
     CourseConf = &WorldConf->Configs[bracket(0, D_0032B390.Roster.Course, 12)];
     ClearColour = tRGB(CourseConf->ScreenColour[0] / 255.0f, CourseConf->ScreenColour[1] / 255.0f,
@@ -615,8 +615,8 @@ void cGame::restart()
     gWorldTriggerManager->Reset();
     gpBXAudio->RestartEvent();
     cAppMan::TheAppMan->Pads->flush();
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    cGameData* table = &D_0032B390;
+    tRaceRoster* roster = &table->Roster;
     if (roster->Mode == 7) {
         table->Roster.TimeToBeat = table->getRecords(2, roster->Course)->Entries[0].Value;
     }
@@ -700,8 +700,8 @@ void cGame::unknownSlot5()
         if (Unknown58) {
             return;
         }
-        tAIUnknownTable* table = &D_0032B390;
-        if (reinterpret_cast<tAIUnknownSlotInfo*>(table)->func_00163F08()) {
+        cGameData* table = &D_0032B390;
+        if (reinterpret_cast<tRiderSetup*>(table)->func_00163F08()) {
             table->Unknown0004 = 0;
             cAppMan::getAppMan()->startLoadModule(new ("VideoLoad", 0x10) cVideoLoadModule);
         } else if (table->Unknown3710 == 1) {

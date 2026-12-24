@@ -66,7 +66,7 @@ void cFE3DStateCharacterSelect::updateLocks()
 {
     for (int i = 0; i < 12; i++) {
         int character = cAppMan::TheAppMan->FE3D->getCharacterAt(i);
-        CharacterItems[i]->setEnabled(reinterpret_cast<tAIUnknownSlotInfo*>(&D_0032B390)->func_00163B10(character));
+        CharacterItems[i]->setEnabled(reinterpret_cast<tRiderSetup*>(&D_0032B390)->func_00163B10(character));
     }
 }
 #endif
@@ -821,7 +821,7 @@ void cFE3DStateTrickBook::func_0027A288(int index)
             file = 0x290;
             break;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Pictures)->loadTrickPagePictures(file + index, 1);
+        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickPagePictures(file + index, 1);
         Unknown54 = 1;
         int first = index * 5 + 6;
         Unknown5C = file + first;
@@ -848,8 +848,8 @@ INCLUDE_ASM("fe/fe3dstates_character", showPageTotal__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::showPageTotal(int count)
 {
-    tAIUnknownSlotInfo* slot =
-        reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(*D_0032B390.getSlotIdPointer(UserNum)));
+    tRiderSetup* slot =
+        reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(*D_0032B390.getSlotIdPointer(UserNum)));
     int total = slot->countDoneOnPage(count);
     t4Vector size;
     unsigned short text[56];
@@ -1150,7 +1150,7 @@ void cFE3DStateTrickBook::onUpdate()
         }
     } else if (Unknown54 == 1) {
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
-            tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(character));
+            tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(character));
             int first = Menu->Selected->ID * 5;
             for (int i = 0; i < Unknown58; i++) {
                 cFE3DIcon* entry = static_cast<cFE3DIcon*>(Unknown104->getByIndex(i));
@@ -1222,7 +1222,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
         } else if (rider == 11) {
             file = 15;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Pictures)->loadTrickBookPicture(file, 1);
+        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickBookPicture(file, 1);
         Unknown54 = 2;
     } else if (Unknown60 == -1 && Unknown54 == 0) {
         func_0027A288(0);
@@ -1230,7 +1230,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     char path[0x100];
     sprintf(path, "data/video/tb/tb_%s.big", riderRecord(rider).Prefix);
     Unknown68.open(path, 0x10);
-    int level = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(character))->countCompletePages();
+    int level = reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(character))->countCompletePages();
     for (int i = 0; i < 6; i++) {
         if (i <= level) {
             static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(1);
@@ -1314,7 +1314,7 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->GetGsMemoryHandle(Unknown64);
             picture.ScaleX = 128.0f;
             picture.ScaleY = 128.0f;
-            static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Pictures)->setPicture(0x7B, picture);
+            static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->setPicture(0x7B, picture);
             UnknownFC->Texture = 0x7B;
         }
     } else {
@@ -2103,7 +2103,7 @@ void cFE3DStateRiderProfile::func_00284F60()
 #endif
 
 // Descriptive name: a track's record.
-inline const tAIUnknownRecord& trackRecord(int track)
+inline const tVenueRecord& trackRecord(int track)
 {
     return gVenueRecords[track];
 }
@@ -2743,7 +2743,7 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
             file = 0x1B;
             break;
         }
-        static_cast<cUnknown1F8C98*>(cAppMan::TheAppMan->Pictures)->loadProfilePictures(file, 0);
+        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadProfilePictures(file, 0);
     }
     int selected = D_0032B390.getRank(character);
     Unknown504->setSelectedByIndex(selected);

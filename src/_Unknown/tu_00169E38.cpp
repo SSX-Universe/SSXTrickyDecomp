@@ -34,14 +34,15 @@ extern bool gRiderOptionsPending; // set until the tables above are filled
 
 #endif
 
-// Which of a rider's sixteen values a stat averages (unnamed). Size 0x10.
-struct tAIUnknown335260 {
+// Which of a rider's sixteen values a stat averages. Size 0x10.
+// Descriptive name: Which of a rider's sixteen abilities a stat averages.
+struct tStatSources {
     /* 0x0 */ int Count;
     /* 0x4 */ int Indices[3];
 };
 
 #ifdef SKIP_ASM
-extern tAIUnknown335260 kStatAttributes[4];
+extern tStatSources kStatAttributes[4];
 #endif
 
 #include "_Unknown/tu_00169E38_data.inc"
@@ -547,10 +548,10 @@ cUnknown169E38::~cUnknown169E38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", toggleCharacterCheat__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", toggleCharacterCheat__9cGameDatai);
 #ifdef SKIP_ASM
 // Flips the flag at index and clears the others.
-void tAIUnknownTable::toggleCharacterCheat(int index)
+void cGameData::toggleCharacterCheat(int index)
 {
     gCheatCharacters[index] ^= 1;
     for (int i = 0; i < 1; i++) {
@@ -561,15 +562,15 @@ void tAIUnknownTable::toggleCharacterCheat(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", setupPlayer__14cUnknown169E38P19tAIUnknownTableSlotP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00169E38", setupPlayer__14cUnknown169E38P11tPlayerSlotP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a player.
-void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
+void cUnknown169E38::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
 {
-    tAIUnknownSlotInfo* info = slot->Info;
-    const tAIUnknown331EA8* record = &riderRecord(info->Rider);
+    tRiderSetup* info = slot->Info;
+    const tRiderRecord* record = &riderRecord(info->Rider);
     const tBoardInfo* board = &riderBoard(info->Rider, info->Board);
-    tAIUnknownSlotExtra* extra = slot->Progress;
+    tRiderProgress* extra = slot->Progress;
     bool raised = false;
 
     libc__strcpy_newlib_(entry->Name, slot->Name);
@@ -650,10 +651,10 @@ void cUnknown169E38::setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* ent
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", setupComputer__14cUnknown169E38P16tAIUnknown331EA8P10tSlotValueP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00169E38", setupComputer__14cUnknown169E38P12tRiderRecordP10tSlotValueP12tRosterEntry);
 #ifdef SKIP_ASM
 // Fills a roster entry for a rider of the computer, with a random outfit and board.
-void cUnknown169E38::setupComputer(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry)
+void cUnknown169E38::setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry)
 {
     libc__strcpy_newlib_(entry->Name, record->Unknown04);
     int outfit = BXrand() % 5;
@@ -768,10 +769,10 @@ void cUnknown169E38::averageStats(unsigned char* out, const unsigned char* value
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B330__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B330__9cGameDatai);
 #ifdef SKIP_ASM
 // Four texts of a course (unnamed), from the text table.
-const unsigned short* tAIUnknownTable::func_0016B330(int course)
+const unsigned short* cGameData::func_0016B330(int course)
 {
     switch (course) {
     case 0:
@@ -802,9 +803,9 @@ const unsigned short* tAIUnknownTable::func_0016B330(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B3F8__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B3F8__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* tAIUnknownTable::func_0016B3F8(int course)
+const unsigned short* cGameData::func_0016B3F8(int course)
 {
     switch (course) {
     case 0:
@@ -835,9 +836,9 @@ const unsigned short* tAIUnknownTable::func_0016B3F8(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B4C0__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B4C0__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* tAIUnknownTable::func_0016B4C0(int course)
+const unsigned short* cGameData::func_0016B4C0(int course)
 {
     switch (course) {
     case 0:
@@ -868,9 +869,9 @@ const unsigned short* tAIUnknownTable::func_0016B4C0(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B588__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B588__9cGameDatai);
 #ifdef SKIP_ASM
-const unsigned short* tAIUnknownTable::func_0016B588(int course)
+const unsigned short* cGameData::func_0016B588(int course)
 {
     switch (course) {
     case 0:
@@ -901,10 +902,10 @@ const unsigned short* tAIUnknownTable::func_0016B588(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", getTrackNameId__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", getTrackNameId__9cGameDatai);
 #ifdef SKIP_ASM
 // Three text ids and two factors of a course (unnamed).
-int tAIUnknownTable::getTrackNameId(int course)
+int cGameData::getTrackNameId(int course)
 {
     switch (course) {
     case 0:
@@ -935,9 +936,9 @@ int tAIUnknownTable::getTrackNameId(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B6D8__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B6D8__9cGameDatai);
 #ifdef SKIP_ASM
-float tAIUnknownTable::func_0016B6D8(int course)
+float cGameData::func_0016B6D8(int course)
 {
     switch (course) {
     case 0:
@@ -966,9 +967,9 @@ float tAIUnknownTable::func_0016B6D8(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B7B0__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B7B0__9cGameDatai);
 #ifdef SKIP_ASM
-float tAIUnknownTable::func_0016B7B0(int course)
+float cGameData::func_0016B7B0(int course)
 {
     switch (course) {
     case 0:
@@ -995,9 +996,9 @@ float tAIUnknownTable::func_0016B7B0(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B860__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B860__9cGameDatai);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B860(int course)
+int cGameData::func_0016B860(int course)
 {
     switch (course) {
     case 0:
@@ -1026,9 +1027,9 @@ int tAIUnknownTable::func_0016B860(int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B8E0__15tAIUnknownTablei);
+INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B8E0__9cGameDatai);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B8E0(int course)
+int cGameData::func_0016B8E0(int course)
 {
     switch (course) {
     case 0:

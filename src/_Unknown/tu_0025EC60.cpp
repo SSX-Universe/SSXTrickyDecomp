@@ -41,9 +41,9 @@ void loadCourseTextures(cAIUnknownRefMan* man, const char* name);
 void loadLightmaps(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
 // Descriptive name: Loads a course's script file.
-void loadCourseScripts(cObjUnknown346488* obj, const char* name);
+void loadCourseScripts(cCourseData* obj, const char* name);
 // Descriptive name: Frees the course's scripts, polygon models and sphere trees.
-void freeCourseScripts(cObjUnknown346488* obj);
+void freeCourseScripts(cCourseData* obj);
 
 #endif
 
@@ -69,17 +69,17 @@ struct tPackedMesh {
 };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", __14cUnknown25EC60);
+INCLUDE_ASM("_Unknown/tu_0025EC60", __15cPatchGroupList);
 #ifdef SKIP_ASM
-cUnknown25EC60::cUnknown25EC60()
+cPatchGroupList::cPatchGroupList()
 {
     clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", clear__14cUnknown25EC60);
+INCLUDE_ASM("_Unknown/tu_0025EC60", clear__15cPatchGroupList);
 #ifdef SKIP_ASM
-void cUnknown25EC60::clear()
+void cPatchGroupList::clear()
 {
     for (int i = 0; i < 0xA2; i++) {
         Groups[i] = 0;
@@ -88,25 +88,25 @@ void cUnknown25EC60::clear()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getGroup__14cUnknown25EC60i);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getGroup__15cPatchGroupListi);
 #ifdef SKIP_ASM
-tPS2TGroup* cUnknown25EC60::getGroup(int index)
+tPS2TGroup* cPatchGroupList::getGroup(int index)
 {
     return Groups[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", addGroup__14cUnknown25EC60P10tPS2TGroup);
+INCLUDE_ASM("_Unknown/tu_0025EC60", addGroup__15cPatchGroupListP10tPS2TGroup);
 #ifdef SKIP_ASM
-void cUnknown25EC60::addGroup(tPS2TGroup* group)
+void cPatchGroupList::addGroup(tPS2TGroup* group)
 {
     Groups[Count++] = group;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", __17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_0025EC60", __11cCourseData);
 #ifdef SKIP_ASM
-cObjUnknown346488::cObjUnknown346488()
+cCourseData::cCourseData()
 {
     Scripts = 0;
     UnknownAC8 = 0;
@@ -117,9 +117,9 @@ cObjUnknown346488::cObjUnknown346488()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", _$_17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_0025EC60", _$_11cCourseData);
 #ifdef SKIP_ASM
-cObjUnknown346488::~cObjUnknown346488()
+cCourseData::~cCourseData()
 {
     Resolver.unknownPurge();
 }
@@ -149,12 +149,12 @@ inline void markLoadStep(const char*)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", loadCourse__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EC60", loadCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
 // Loads a course, or with -1 the front end's scene.
 // Descriptive name: Loads a course's files.
-void loadCourse(cObjUnknown346488* obj, int course)
+void loadCourse(cCourseData* obj, int course)
 {
     char groupFile[0x80];
     char courseFile[0x80];
@@ -347,11 +347,11 @@ void loadCourse(cObjUnknown346488* obj, int course)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", freeCourse__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EC60", freeCourse__FP11cCourseDatai);
 #ifdef SKIP_ASM
 // Frees the course; keepPaths is set for the front end's scene, which has neither paths nor sounds.
 // Descriptive name: Frees what loadCourse loaded, on request without the paths.
-void freeCourse(cObjUnknown346488* obj, int keepPaths)
+void freeCourse(cCourseData* obj, int keepPaths)
 {
     cLightMan::TheLightMan->Purge();
     if (!keepPaths) {
@@ -373,7 +373,7 @@ void freeCourse(cObjUnknown346488* obj, int keepPaths)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", loadCourseScripts__FP17cObjUnknown346488PCc);
+INCLUDE_ASM("_Unknown/tu_0025EC60", loadCourseScripts__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
 // The packed sphere trees and collision meshes of one list of the course's script file.
 // Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
@@ -389,7 +389,7 @@ inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
 }
 
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
-void loadCourseScripts(cObjUnknown346488* obj, const char* name)
+void loadCourseScripts(cCourseData* obj, const char* name)
 {
     MEM_fill(&gDefaultInstanceScripts, 0, sizeof(tInstanceScripts));
     gDefaultInstanceScripts.Unknown00 = 1000.0f;
@@ -528,10 +528,10 @@ void loadCourseScripts(cObjUnknown346488* obj, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", freeCourseScripts__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_0025EC60", freeCourseScripts__FP11cCourseData);
 #ifdef SKIP_ASM
 // Frees what loadCourseScripts loaded.
-void freeCourseScripts(cObjUnknown346488* obj)
+void freeCourseScripts(cCourseData* obj)
 {
     if (obj->Scripts) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
@@ -558,9 +558,9 @@ void freeCourseScripts(cObjUnknown346488* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getWScriptHeaderId__FP17cObjUnknown346488P15tInstanceRecordi);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getWScriptHeaderId__FP11cCourseDataP15tInstanceRecordi);
 #ifdef SKIP_ASM
-int getWScriptHeaderId(cObjUnknown346488* table, tInstanceRecord* inst, int index)
+int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index)
 {
     if (!inst->UnknownEC) {
         return -1;
@@ -574,9 +574,9 @@ int getWScriptHeaderId(cObjUnknown346488* table, tInstanceRecord* inst, int inde
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getWScriptScript__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getWScriptScript__FP11cCourseDatai);
 #ifdef SKIP_ASM
-tScriptData* getWScriptScript(cObjUnknown346488* table, int script)
+tScriptData* getWScriptScript(cCourseData* table, int script)
 {
     tCourseScripts* scripts = table->Scripts;
     return &scripts->Scripts[script];
@@ -604,7 +604,7 @@ void activateGroup(cAIUnknownRefMan* man, void* object)
                         inst->m_pActiveNode->func_0013B7C0();
                     }
                 } else {
-                    int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 0);
+                    int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 0);
                     if (script != -1) {
                         cScriptNode::startScript(script, inst);
                     }
@@ -621,7 +621,7 @@ INCLUDE_ASM("_Unknown/tu_0025EC60", markGroupActive__FP16cAIUnknownRefManPv);
 void markGroupActive(cAIUnknownRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);
-    cAIUnknownRefTable* table = man->Table;
+    cPatchGroupTable* table = man->Table;
     tPS2INode* inodes = group->Unknown38INodes;
     for (int i = 0; i < table->NumINodes; i++) {
         tPS2INode* inode = &inodes[i];
@@ -659,7 +659,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
                 if (inst->m_pActiveNode && inst->m_pActiveNode->ObjNodeType == 5) {
                     continue;
                 }
-                int script = getWScriptHeaderId(reinterpret_cast<cObjUnknown346488*>(man), inst, 2);
+                int script = getWScriptHeaderId(reinterpret_cast<cCourseData*>(man), inst, 2);
                 if (script != -1) {
                     cScriptNode::startScript(script, inst);
                 } else if (inst->m_pActiveNode) {
@@ -671,7 +671,7 @@ void deactivateGroup(cAIUnknownRefMan* man, void* object)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", listGroupsNear__FP17cObjUnknown346488PC14cAIUnknownViewi);
+INCLUDE_ASM("_Unknown/tu_0025EC60", listGroupsNear__FP11cCourseDataPC11cRenderViewi);
 #ifdef SKIP_ASM
 // Descriptive name: a value kept inside a range.
 inline int clampCell(int value, int low, int high)
@@ -679,14 +679,14 @@ inline int clampCell(int value, int low, int high)
     return value < low ? low : high < value ? high : value;
 }
 
-void listGroupsNear(cObjUnknown346488* obj, const cAIUnknownView* view, int count)
+void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
 {
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
     int maxX = 0;
     int maxY = 0;
     obj->clearGroups();
-    cAIUnknownRefTable* table = gCourseData.Resolver.RefMan.Table;
+    cPatchGroupTable* table = gCourseData.Resolver.RefMan.Table;
     float viewX = view->Position.Vector.X;
     float viewY = view->Position.Vector.Y;
     int x = EA::Math::floatToInt((viewX - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
@@ -715,10 +715,10 @@ void listGroupsNear(cObjUnknown346488* obj, const cAIUnknownView* view, int coun
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", clipGroups__FP17cObjUnknown346488PC14cAIUnknownViewf);
+INCLUDE_ASM("_Unknown/tu_0025EC60", clipGroups__FP11cCourseDataPC11cRenderViewf);
 #ifdef SKIP_ASM
 // Clips the listed groups, and the nodes of a group that is partly in view, against the view.
-void clipGroups(cObjUnknown346488* obj, const cAIUnknownView* view, float value)
+void clipGroups(cCourseData* obj, const cRenderView* view, float value)
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
@@ -775,7 +775,7 @@ void loadCourseTextures(cAIUnknownRefMan* man, const char* name)
                 material->Unknown00[j] = textures[material->Unknown00[j]];
             }
         }
-        tAIUnknownRefTextures* flip = material->Unknown44Textures;
+        tTextureList* flip = material->Unknown44Textures;
         if (flip) {
             int* texture = flip->Textures;
             for (int k = 0; k < flip->Count; k++) {
@@ -868,11 +868,11 @@ int loadShapeTextures(cAIUnknownRefMan* man, const char* name, int** textures)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getINodeAt__17cObjUnknown346488RC8t4VectorPiT2);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getINodeAt__11cCourseDataRC8t4VectorPiT2);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::getINodeAt(const t4Vector& position, int* x, int* y)
+tPS2INode* cCourseData::getINodeAt(const t4Vector& position, int* x, int* y)
 {
-    cAIUnknownRefTable* table = Resolver.RefMan.Table;
+    cPatchGroupTable* table = Resolver.RefMan.Table;
     if (!table) {
         return 0;
     }
@@ -883,9 +883,9 @@ tPS2INode* cObjUnknown346488::getINodeAt(const t4Vector& position, int* x, int* 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getINode__17cObjUnknown346488ii);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getINode__11cCourseDataii);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::getINode(int x, int y)
+tPS2INode* cCourseData::getINode(int x, int y)
 {
     if (x < 0 || x >= Resolver.RefMan.Table->Unknown2C * Resolver.RefMan.Table->INodeWide || !Resolver.RefMan.Table || y < 0 ||
         y >= Resolver.RefMan.Table->Unknown30 * Resolver.RefMan.Table->INodeWide) {
@@ -904,9 +904,9 @@ tPS2INode* cObjUnknown346488::getINode(int x, int y)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getSphereTreeInfo__17cObjUnknown346488PC15tInstanceRecord);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getSphereTreeInfo__11cCourseDataPC15tInstanceRecord);
 #ifdef SKIP_ASM
-tSphereTreeList* cObjUnknown346488::getSphereTreeInfo(const tInstanceRecord* inst)
+tSphereTreeList* cCourseData::getSphereTreeInfo(const tInstanceRecord* inst)
 {
     return &SphereTrees[inst->UnknownEC->Unknown12];
 }
@@ -935,9 +935,9 @@ int func_00260D00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getINodeInGroup__17cObjUnknown346488PC10tPS2TGroupff);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getINodeInGroup__11cCourseDataPC10tPS2TGroupff);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::getINodeInGroup(const tPS2TGroup* group, float x, float y)
+tPS2INode* cCourseData::getINodeInGroup(const tPS2TGroup* group, float x, float y)
 {
     int column = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (x + Resolver.RefMan.Table->Unknown28 * 0.5f) /
                                             Resolver.RefMan.Table->Unknown28),
@@ -949,9 +949,9 @@ tPS2INode* cObjUnknown346488::getINodeInGroup(const tPS2TGroup* group, float x, 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", findNamedScript__FP17cObjUnknown346488PCc);
+INCLUDE_ASM("_Unknown/tu_0025EC60", findNamedScript__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
-int findNamedScript(cObjUnknown346488* table, const char* name)
+int findNamedScript(cCourseData* table, const char* name)
 {
     if (table->Scripts) {
         for (int i = 0; i < table->Scripts->NumNamedScripts; i++) {
@@ -964,9 +964,9 @@ int findNamedScript(cObjUnknown346488* table, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", getNamedScript__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_0025EC60", getNamedScript__FP11cCourseDatai);
 #ifdef SKIP_ASM
-tScriptData* getNamedScript(cObjUnknown346488* table, int script)
+tScriptData* getNamedScript(cCourseData* table, int script)
 {
     if (table->Scripts && script >= 0) {
         return &table->Scripts->NamedScripts[script].Script;
@@ -975,21 +975,21 @@ tScriptData* getNamedScript(cObjUnknown346488* table, int script)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", _GLOBAL_$D$__14cUnknown25EC60);
+INCLUDE_ASM("_Unknown/tu_0025EC60", _GLOBAL_$D$__15cPatchGroupList);
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", _GLOBAL_$I$__14cUnknown25EC60);
+INCLUDE_ASM("_Unknown/tu_0025EC60", _GLOBAL_$I$__15cPatchGroupList);
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", clearGroups__17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_0025EC60", clearGroups__11cCourseData);
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", addGroup__17cObjUnknown346488P10tPS2TGroup);
+INCLUDE_ASM("_Unknown/tu_0025EC60", addGroup__11cCourseDataP10tPS2TGroup);
 #ifdef SKIP_ASM
 // Inline, and defined after their callers: the compiler writes them behind the static initialiser, the last one first.
-inline void cObjUnknown346488::addGroup(tPS2TGroup* group)
+inline void cCourseData::addGroup(tPS2TGroup* group)
 {
     Unknown3C.addGroup(group);
 }
 
-inline void cObjUnknown346488::clearGroups()
+inline void cCourseData::clearGroups()
 {
     Unknown3C.clear();
 }
@@ -997,7 +997,7 @@ inline void cObjUnknown346488::clearGroups()
 
 INCLUDE_ASM("_Unknown/tu_0025EC60", _$_15tSphereTreeList);
 
-INCLUDE_ASM("_Unknown/tu_0025EC60", _$_14cUnknown25EC60);
+INCLUDE_ASM("_Unknown/tu_0025EC60", _$_15cPatchGroupList);
 
 // Type info of cCourseResolve and SphereTreeBufCache, destructors, and copies of operator delete[] and operator delete.
 INCLUDE_ASM("_Unknown/tu_0025EC60", func_00260FE0);
@@ -1014,7 +1014,7 @@ INCLUDE_ASM("_Unknown/tu_0025EC60", func_002610E0__FPv);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #ifdef SKIP_ASM
-cObjUnknown346488 gCourseData;
+cCourseData gCourseData;
 #endif
 
 tSpecularMap D_00346F60[24] = {

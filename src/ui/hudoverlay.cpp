@@ -722,7 +722,7 @@ void cHUDOverlay::updateOverlay()
             } else {
                 rider->Unknown09C = 0;
             }
-            cAIUnknown5820& score = boarder->RiderMetrix;
+            cRiderMetrix& score = boarder->RiderMetrix;
             int points = score.getCurTrickPointsWithMult();
             if (points > 0 && points >= rider->Unknown004) {
                 float previous = rider->Unknown004;
@@ -1586,7 +1586,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     }
     if (Unknown104 & 0x400) {
         for (int i = 0; i < 12; i++) {
-            cAIUnknown5820& score = boarder->RiderMetrix;
+            cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             if (event.Type == 13) {
                 const tHUDEntry& entry = *getEntry(35);
@@ -1624,7 +1624,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     }
     if (Unknown104 & 0x100000) {
         for (int i = 0; i < 12; i++) {
-            cAIUnknown5820& score = boarder->RiderMetrix;
+            cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             if (event.Type == 12) {
                 const tHUDEntry& entry = *getEntry(31);
@@ -1686,7 +1686,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     }
     if (Unknown104 & 0x400000) {
         for (int i = 0; i < 12; i++) {
-            cAIUnknown5820& score = boarder->RiderMetrix;
+            cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             unsigned short text[32];
             if (event.Type == 11) {

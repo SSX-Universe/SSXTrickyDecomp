@@ -62,10 +62,10 @@ void blendArrays(t3Vector** angles, t3Vector** targets, float* amounts, int coun
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", reset__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", reset__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Starts over: no animations, and the joints as the model has them.
-void cAIUnknown7C0::reset()
+void cBoarderSkeleton::reset()
 {
     NumAnims = 0;
     Unknown288 = 0;
@@ -82,10 +82,10 @@ void cAIUnknown7C0::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", addAnim__13cAIUnknown7C0P13tSequenceAnimfffbi);
+INCLUDE_ASM("_Unknown/tu_00202520", addAnim__16cBoarderSkeletonP13tSequenceAnimfffbi);
 #ifdef SKIP_ASM
 // Adds an animation to the ones that are mixed.
-void cAIUnknown7C0::addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count)
+void cBoarderSkeleton::addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count)
 {
     if (NumAnims < 10) {
         AnimFrames[NumAnims] = frame;
@@ -98,9 +98,9 @@ void cAIUnknown7C0::addAnim(tSequenceAnim* anim, float frame, float weight, floa
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", mixAnimations__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixAnimations__16cBoarderSkeleton);
 #ifdef SKIP_ASM
-void cAIUnknown7C0::mixAnimations()
+void cBoarderSkeleton::mixAnimations()
 {
     if (!NumAnims) {
         return;
@@ -113,10 +113,10 @@ void cAIUnknown7C0::mixAnimations()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", mixMorphs__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixMorphs__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Adds up the weights of the morph targets.
-void cAIUnknown7C0::mixMorphs()
+void cBoarderSkeleton::mixMorphs()
 {
     for (int i = 0; i < NumAnims; i++) {
         Anims[i]->setupTracks(Joints, NumJoints);
@@ -130,7 +130,7 @@ void cAIUnknown7C0::mixMorphs()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", mixJoints__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", mixJoints__16cBoarderSkeleton);
 #ifdef SKIP_ASM
 // Descriptive name: SSX 3's t4Matrix::setRotation, the rotation by an angle about an axis.
 static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
@@ -216,7 +216,7 @@ static inline t3Vector scale(const t3Vector& v, float factor)
 
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
 // ones for the whole skeleton, which show where the first ones' weight is less than 1.
-void cAIUnknown7C0::mixJoints()
+void cBoarderSkeleton::mixJoints()
 {
     static float weights[22];
     static t3Vector angles[22];

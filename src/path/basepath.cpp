@@ -123,12 +123,12 @@ float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+INCLUDE_ASM("path/basepath", intersectPath__5cPathRC6t4vectP6t4vectPfP18tPathIntersectInfo);
 #ifdef SKIP_ASM
 // As intersectPath, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
 // it is more than 3000 units past where it started.
-float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last)
+float cPath::intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last)
 {
     float bestDistSq = 1e37f;
     float param = 0.0f;

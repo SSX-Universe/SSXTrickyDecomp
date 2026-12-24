@@ -204,7 +204,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applySoundOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applySoundOptions()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     cList* items = &Pages[0].Menu->List;
     cFE3DSoundBase* object = cAppMan::TheAppMan->FE3D->Sound;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -258,7 +258,7 @@ INCLUDE_ASM("fe/fe3dstates_options", showControllerOptions__17cFE3DStateOptions)
 #ifdef SKIP_ASM
 void cFE3DStateOptions::showControllerOptions()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     cList* items = &Pages[1].Menu->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Player1Vibration);
     static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Player2Vibration);
@@ -271,7 +271,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applyControllerOptions__17cFE3DStateOptions
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applyControllerOptions()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     cList* items = &Pages[1].Menu->List;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -306,7 +306,7 @@ INCLUDE_ASM("fe/fe3dstates_options", showGameOptions__17cFE3DStateOptions);
 // 94.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::showGameOptions()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     cList* items = &Pages[2].Menu->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->UseMph);
     static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->DisplayFormat);
@@ -325,7 +325,7 @@ INCLUDE_ASM("fe/fe3dstates_options", applyGameOptions__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::applyGameOptions()
 {
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     cList* items = &Pages[2].Menu->List;
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFE3DMenu* menu;

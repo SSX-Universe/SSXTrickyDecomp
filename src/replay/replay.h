@@ -27,25 +27,27 @@ enum tReplayState {
     kReplayEnd = 13,
 };
 
-class cUnknown194D18;
+class cCameraTrack;
 
-// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
-class cUnknown1956B0 {
+// What fillSaveInfo fills in about the replay. Size 0x78.
+// Descriptive name: What is known about a replay when it is saved.
+class cReplaySaveInfo {
 public:
-    void func_001956B0() { MEM_fill(this, 0, sizeof(cUnknown1956B0)); } // zeroes it
+    void func_001956B0() { MEM_fill(this, 0, sizeof(cReplaySaveInfo)); } // zeroes it
 
     /* 0x00 */ int FrameCount;
     /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
     /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
     /* 0x48 */ int SlotCount;
-    /* 0x4C */ cUnknown193A78* Slots[10];
-    /* 0x74 */ cUnknown194D18* Unknown74;
+    /* 0x4C */ cHighlight* Slots[10];
+    /* 0x74 */ cCameraTrack* Unknown74;
 };
 
-// The thing the replay follows through the frames, set with setPlaylist (unnamed; no name evidence).
-class cUnknown195440 {
+// The thing the replay follows through the frames, set with setPlaylist (no name evidence).
+// Descriptive name: The list of highlights the replay plays.
+class cHighlightPlaylist {
 public:
-    cUnknown195440() { clear(); }
+    cHighlightPlaylist() { clear(); }
     // Descriptive name: Returns the start tick of the current highlight.
     unsigned int getStartTick();
     // Descriptive name: Returns the end tick of the current highlight.
@@ -60,9 +62,9 @@ public:
         MEM_fill(Slots, 0, sizeof(Slots));
     }
     // Descriptive name: adds a highlight to the playlist.
-    void add(cUnknown193A78* slot); // adds a slot
+    void add(cHighlight* slot); // adds a slot
     // Descriptive name: Returns the current highlight of the playlist.
-    cUnknown193A78* getCurrent(); // the current slot
+    cHighlight* getCurrent(); // the current slot
     // Descriptive name: Goes to the next highlight.
     int next(); // moves to the next slot, or returns 0 at the last one
     // Descriptive name: Goes to the next highlight after a tick.
@@ -76,10 +78,11 @@ public:
 
     /* 0x00 */ int Count;
     /* 0x04 */ int Current;
-    /* 0x08 */ cUnknown193A78* Slots[10];
+    /* 0x08 */ cHighlight* Slots[10];
 };
-// The camera settings from a tick on, one entry of a cUnknown194D18 (unnamed; no name evidence).
-struct tUnknown194D18Entry {
+// The camera settings from a tick on, one entry of a cCameraTrack (no name evidence).
+// Descriptive name: The camera settings of the replay from a tick on.
+struct tCameraCut {
     // The values getReplayCamera gives and setReplayCamera takes.
     /* 0x00 */ float Unknown00;
     /* 0x04 */ float Unknown04;
@@ -89,11 +92,12 @@ struct tUnknown194D18Entry {
     /* 0x14 */ int Mode; // the camera (getReplayCameraMode)
     /* 0x18 */ unsigned int Tick;
 };
-// One of the four camera records the replay keeps from 0x5C, one per player (unnamed): the camera settings chosen
+// One of the four camera records the replay keeps from 0x5C, one per player: the camera settings chosen
 // during the recording, in tick order. Size 0xE24.
-class cUnknown194D18 {
+// Descriptive name: The camera cuts of one player in a replay, in the order of their ticks.
+class cCameraTrack {
 public:
-    cUnknown194D18() { clear(); }
+    cCameraTrack() { clear(); }
     // Descriptive name: the tick of the camera track's last entry, or 0.
     unsigned int getLastTick();
     // Descriptive name: Empties the camera track.
@@ -124,8 +128,8 @@ public:
 
     /* 0x000 */ int Count;
     /* 0x004 */ int Current;
-    /* 0x008 */ tUnknown194D18Entry Default; // used while D_0032B390.Options.Unknown16B4 is clear
-    /* 0x024 */ tUnknown194D18Entry Entries[0x80];
+    /* 0x008 */ tCameraCut Default; // used while D_0032B390.Options.Unknown16B4 is clear
+    /* 0x024 */ tCameraCut Entries[0x80];
 };
 // A running count and byte sum of the data written to a saved replay (SSX 3's tWriteCheckSum).
 struct tWriteCheckSum {
@@ -169,9 +173,9 @@ public:
     void purgeIdleFrames(int all);
     void processInput();
     // Descriptive name: makes the record of a player in the first free place.
-    cUnknown193118* addSnapShot(int player);
+    cHighlightRecorder* addSnapShot(int player);
     // Descriptive name: notes the ticks of the frames and the marks of the player for saving.
-    void fillSaveInfo(cUnknown1956B0* info);
+    void fillSaveInfo(cReplaySaveInfo* info);
     // Descriptive name: whether the current tick can go into a highlight: -1 at the end, 1 inside one, else whether
     // there is room.
     int canAddHighlight();
@@ -246,11 +250,11 @@ public:
     // Descriptive name: frees a frame that nothing holds, but not the first or the last two.
     void freeIfIdle(cReplayFrame* frame);
     // Descriptive name: takes a free highlight for the player and puts it in tick order.
-    cUnknown193A78* allocHighlight(unsigned int tick, int player);
+    cHighlight* allocHighlight(unsigned int tick, int player);
     // Descriptive name: gives a player's highlight back to the free ones.
-    void freeHighlight(int player, cUnknown193A78* slot);
+    void freeHighlight(int player, cHighlight* slot);
     // Descriptive name: deletes the record of a player and frees its place.
-    void removeSnapShot(cUnknown193118* player);
+    void removeSnapShot(cHighlightRecorder* player);
     // Gives the first free input cache a new cache, or 0 when all four are taken (SSX 3's addCache).
     cReplayCache* addCache();
     // Deletes the cache (SSX 3's removeCache).
@@ -258,7 +262,7 @@ public:
     // Descriptive name: ends the highlight being recorded, and takes in the ones that start inside it.
     void endHighlight();
     cReplayFrame* saveReplayFrame(int ticks, int arg);
-    void startReplay(cUnknown195440* arg);
+    void startReplay(cHighlightPlaylist* arg);
     void func_00193D30();
     // Adds the block to the running count and checksum of what is saved, and makes it the next to write.
     // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
@@ -281,7 +285,7 @@ public:
     // Copies as much of the data queued with writeSetup into the write block as still fits.
     void writeBuffered();
     // Descriptive name: sets the highlights that the replay plays, and rewinds.
-    void setPlaylist(cUnknown195440* arg);
+    void setPlaylist(cHighlightPlaylist* arg);
     void nextFrame();
     void prevFrame();
     void rewind();
@@ -294,7 +298,7 @@ public:
     // Descriptive name: whether one of the player's highlights starts at the frame.
     int isHighlightFrame(int player, cReplayFrame* frame);
     // Descriptive name: Finds the player's highlight that starts at a tick.
-    cUnknown193A78* findHighlight(int player, unsigned int ticks);
+    cHighlight* findHighlight(int player, unsigned int ticks);
     // Starts playing the auto replay (the one after a race), unless one is running.
     void startAutoReplay();
     // Ends the auto replay, if one is running, and the replay.
@@ -351,25 +355,25 @@ public:
     /* 0x54 */ int AutoReplay;
     /* 0x58 */ int Unknown58;
     // Descriptive name: The camera changes chosen for each player during the recording.
-    /* 0x5C */ cUnknown194D18 CameraTracks[4];
-    /* 0x38EC */ cUnknown195440 Unknown38EC;
+    /* 0x5C */ cCameraTrack CameraTracks[4];
+    /* 0x38EC */ cHighlightPlaylist Unknown38EC;
     // Descriptive name: The highlights being played one after the other, 0 for none.
-    /* 0x391C */ cUnknown195440* Playlist;
+    /* 0x391C */ cHighlightPlaylist* Playlist;
     // Descriptive name: What marks the highlights of each player.
-    /* 0x3920 */ cUnknown193118* HighlightRecorders[4];
+    /* 0x3920 */ cHighlightRecorder* HighlightRecorders[4];
     /* 0x3930 */ cReplayCache* Caches[4];
     /* 0x3940 */ int Unknown3940[3]; // how many slots of each type (1, 2) a player may hold
     // Descriptive name: How many slots each player holds.
     /* 0x394C */ int NumSlots[4]; // how many slots each player holds in Unknown3DC8
     // Descriptive name: The slot being recorded.
-    /* 0x395C */ cUnknown193A78* RecordingSlot; // the slot being recorded
+    /* 0x395C */ cHighlight* RecordingSlot; // the slot being recorded
     // Descriptive name: The tick at which the slot's recording started.
     /* 0x3960 */ unsigned int RecordingStartTick; // the tick it was started at
     // Descriptive name: The list of free slots.
-    /* 0x3964 */ cUnknown193A78* FreeSlots; // the free slots
-    /* 0x3968 */ cUnknown193A78 Unknown3968[40];
+    /* 0x3964 */ cHighlight* FreeSlots; // the free slots
+    /* 0x3968 */ cHighlight Unknown3968[40];
     // Descriptive name: The slots each player holds, in tick order.
-    /* 0x3DC8 */ cUnknown193A78* PlayerSlots[4][10]; // per player, in tick order
+    /* 0x3DC8 */ cHighlight* PlayerSlots[4][10]; // per player, in tick order
     /* 0x3E68 */ cReplayFrame Unknown3E68[16];
     /* 0x40A8 */ char* WriteBlock; // the 16KB block handed to the memory card (SSX 3 name)
     /* 0x40AC */ char* WriteData; // where the next saved bytes go in the 16KB block (SSX 3 name)

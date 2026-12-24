@@ -36,7 +36,7 @@ void cRaceHandler::func_00115100(cAI& ai)
     int mode = D_0032B390.Roster.Mode;
     int i;
     for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
-        const tAIUnknown5894& score = ai.Boarders[i]->RiderMetrix.Totals;
+        const tRiderStats& score = ai.Boarders[i]->RiderMetrix.Totals;
         order[i] = i;
         switch (mode) {
         case 0:

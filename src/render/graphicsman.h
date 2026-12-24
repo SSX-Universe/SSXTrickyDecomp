@@ -26,11 +26,11 @@ class cGridMesh;
 struct tBxVertex;
 struct tParticleEmitter;
 struct tCharModel;
-class cAIUnknown79C;
+class cBoarderModel;
 struct tSnowBoxData;
 struct tARGB;
 struct tMdfBlendedMatrix;
-class cUnknown205018;
+class cBoarderModelPart;
 struct tInstanceRecord;
 struct tModelRecord;
 struct tMeshQuadRecord;
@@ -331,11 +331,11 @@ public:
     virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
     virtual void DrawCharModel(const tCharModel* model, const t4Matrix* matrices) = 0;
-    virtual void func_001EA2E8(cUnknown205018* part, float* weights) {}
+    virtual void func_001EA2E8(cBoarderModelPart* part, float* weights) {}
     virtual void SetShadowCharMatrices(int unknown, int unknown2, const unsigned long* matrix,
         const unsigned long* vector,
                                const unsigned long* vector2) = 0;
-    virtual void DrawCharShadowModel(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour) = 0;
+    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour) = 0;
     virtual void func_001EA2E0() {}
     virtual void* getCurrentFrameCount() { return 0; }
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,

@@ -88,7 +88,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     TrickList->Total = 0;
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
     Unknown510 = player->Entry->Rider;
-    const tAIUnknown331EA8* rider = &gRiderRecords[Unknown510];
+    const tRiderRecord* rider = &gRiderRecords[Unknown510];
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int texture = 0;
     char path[0x100];
@@ -113,7 +113,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
         0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
         0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0
     };
-    cInputParserUnknown parser;
+    cPadConfigParser parser;
     if (parser.loadFile(0)) {
         int (*row)[4] = kTrickInputs[player->Entry->TrickSet][player->Entry->BoardKind];
         for (int i = 0; buttons[i] != 0; i++) {
@@ -560,7 +560,7 @@ INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 // Draws the trick menu: the page's five pictures with the chosen one framed, and the trick's name and buttons.
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
-    tAIUnknownTable& data = D_0032B390; // retail takes its address here, before the first call
+    cGameData& data = D_0032B390; // retail takes its address here, before the first call
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(6);
@@ -570,7 +570,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         riderRecord(man->Unknown510).Unknown04);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     overlay->Unknown08->textCentred(1.04f, 320.0f, 65.0f, title);
-    tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(data.func_00163F18(data.getSlotId(0)));
+    tRiderSetup* slot = reinterpret_cast<tRiderSetup*>(data.func_00163F18(data.getSlotId(0)));
     if (slot->countCompletePages() >= man->Unknown50C) {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     } else {
@@ -721,7 +721,7 @@ INCLUDE_ASM("main/lessonman", drawPracticeEnd__FP10cLessonManP14cScreenOverlay);
 void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
-    cAIUnknown5820* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
+    cRiderMetrix* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
     char name[0x100];
     libc__strcpy_newlib_(name, score->getTrickName());
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -746,7 +746,7 @@ INCLUDE_ASM("main/lessonman", drawLessonEnd__FP10cLessonManP14cScreenOverlay);
 void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->Unknown53C, 4);
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(overlay->Unknown04);
     text.init();
     text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
@@ -1507,7 +1507,7 @@ INCLUDE_ASM("main/lessonman", OnLoseState__19cLessonStateHandlerR10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", __tf19cLessonStateHandler);
 
-INCLUDE_ASM("main/lessonman", _$_14cUnknown195FF0);
+INCLUDE_ASM("main/lessonman", _$_10cTextBlock);
 
 INCLUDE_ASM("main/lessonman", __tf17cEndLessonHandler);
 
@@ -1527,7 +1527,7 @@ INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
 char D_0031DF38[] = "|data\\tutorial\\%s%02d.inp";
 char D_0031DF58[] = "data/tutorial/%s.big";
 char D_0031DF70[] = "data/textures/tb_%s%d%s";
-tUnknown31DF88 kPadPictures[14] = {
+tPadPicture kPadPictures[14] = {
     { 29.0f, 9.0f, 127, 512 },
     { 192.0f, 9.0f, 129, 1024 },
     { 34.0f, 0.0f, 128, 4096 },
@@ -1550,7 +1550,7 @@ INCLUDE_ASM("main/lessonman", func_0014F508__Fv);
 
 INCLUDE_ASM("main/lessonman", func_0014F510);
 
-INCLUDE_ASM("main/lessonman", _$_19cInputParserUnknown);
+INCLUDE_ASM("main/lessonman", _$_16cPadConfigParser);
 
 INCLUDE_ASM("main/lessonman", func_0014F570);
 

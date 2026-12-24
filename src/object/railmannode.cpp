@@ -32,9 +32,10 @@
 // Descriptive name: How many collision emitters each rider has.
 extern int gNumCollideEmitters[];
 int bxStringHash(char* name);
-void renderInstance(cObjUnknown346488* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights); // draws it
+// draws it
+void renderInstance(cCourseData* table, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights);
 // The course's light at a point: an ambient colour, three colours and three directions.
-void getLightsAt(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
+void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 // render/lightman's functions for a model's lights, as in _Unknown/tu_00198810.h.
 void turnLightMats(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space

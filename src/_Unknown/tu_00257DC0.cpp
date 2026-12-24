@@ -12,9 +12,9 @@
 #include "render/ps2graphicsman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", initConfigs__12cAIUnknown28);
+INCLUDE_ASM("_Unknown/tu_00257DC0", initConfigs__10cWorldConf);
 #ifdef SKIP_ASM
-void cAIUnknown28::initConfigs()
+void cWorldConf::initConfigs()
 {
     tRGB colour;
     for (int i = 0; i < 13; i++) {
@@ -489,9 +489,9 @@ void cAIUnknown28::initConfigs()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259028__12cAIUnknown28);
+INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259028__10cWorldConf);
 #ifdef SKIP_ASM
-void cAIUnknown28::func_00259028()
+void cWorldConf::func_00259028()
 {
 }
 #endif
@@ -505,12 +505,12 @@ inline int clampCell(int value, int low, int high)
 
 // Descriptive names: a group's place in the table, and the group at a column and row. x and y are kept inside the
 // course.
-inline int getGroupIndex(cObjUnknown346488* table, int x, int y)
+inline int getGroupIndex(cCourseData* table, int x, int y)
 {
     return clampCell(x, 0, table->Resolver.RefMan.Table->Unknown2C - 1) +
            clampCell(y, 0, table->Resolver.RefMan.Table->Unknown30 - 1) * table->Resolver.RefMan.Table->Unknown2C;
 }
-inline tPS2TGroup* getGroup(cObjUnknown346488* table, int x, int y)
+inline tPS2TGroup* getGroup(cCourseData* table, int x, int y)
 {
     return static_cast<tPS2TGroup*>(table->Resolver.RefMan.Table->Objects[getGroupIndex(table, x, y)]);
 }
@@ -529,11 +529,11 @@ inline bool isInside(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
 }
 
 // Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
-inline bxSphereTree* getMeshTree(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
+inline bxSphereTree* getMeshTree(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
     return &table->SphereTrees[inst->UnknownEC->Unknown12].Trees[mesh];
 }
-inline const tPolyModelMesh* getMeshPolyModel(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
+inline const tPolyModelMesh* getMeshPolyModel(cCourseData* table, const tInstanceRecord* inst, int mesh)
 {
     return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
 }
@@ -541,9 +541,9 @@ inline const tPolyModelMesh* getMeshPolyModel(cObjUnknown346488* table, const tI
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the animation node a controller node is part of
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", getGroundHeight__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getGroundHeight__FP11cCourseDataRC8t4VectorPfPiP8t4Vector);
 #ifdef SKIP_ASM
-int getGroundHeight(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
+int getGroundHeight(cCourseData* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
 {
     t4Vector start = position;
     t4Vector end = position;
@@ -587,7 +587,7 @@ int getGroundHeight(cObjUnknown346488* table, const t4Vector& position, float* h
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", splineIntersect__FP17cObjUnknown346488RC8t4VectorT1P14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo);
 #ifdef SKIP_ASM
 // Descriptive names (each is inlined several times below).
 inline bool isNear(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& position, float radius)
@@ -620,7 +620,7 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
-bool splineIntersect(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
+bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
 {
     bool found = false;
     float nearest = 0.0f;
@@ -767,7 +767,7 @@ void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector*
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", getLightsAt__FP17cObjUnknown346488PC6t4vectP20tBoarderRenderVectorT2T2);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2);
 #ifdef SKIP_ASM
 
 // Descriptive names (each is inlined twice or more below).
@@ -836,7 +836,7 @@ inline void addLight(tBoarderRenderVector& colour, const tAIUnknownRef5C* light,
 
 // 99.1%, see doc/problematic_functions.md
 // The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
-void getLightsAt(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
+void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions)
 {
     *ambient = tBoarderRenderVector(1.0f, 0.0f, 0.0f, 0.0f);
@@ -991,9 +991,9 @@ int replaceDimmestLight(float* values, const tBoarderRenderVector* colour)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", terrainIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP8tIntHint);
+INCLUDE_ASM("_Unknown/tu_00257DC0", terrainIntersect__FP11cCourseDataP19cWorldIntersectTypeP14tIntersectInfoP8tIntHint);
 #ifdef SKIP_ASM
-float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint)
+float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint)
 {
     float best = 1.0e20f;
     float ideal = test->GetIdealParam();
@@ -1072,9 +1072,9 @@ float terrainIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tInt
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", staticObjectIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", staticObjectIntersect__FP11cCourseDataP19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
+float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
     int numINodes = gCourseData.Resolver.RefMan.Table->NumINodes;
     int minX;
@@ -1090,7 +1090,7 @@ float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test,
                 for (int i = 0; i < numINodes; i++) {
                     tPS2INode* node = &group->Unknown38INodes[i];
                     if (!node->isEmpty() && test->IsInBox(asVector(node->BBoxMin), asVector(node->BBoxMax))) {
-                        const tAIUnknownRoster* roster = D_0032B390.getRoster();
+                        const tRaceRoster* roster = D_0032B390.getRoster();
                         int numModels = roster->Mode == 3 || roster->Mode == 5 ?
                                             node->NumModelsAndGemsInside :
                                             node->NumModelsInside;
@@ -1145,9 +1145,9 @@ float staticObjectIntersect(cObjUnknown346488* table, cWorldIntersectType* test,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", instanceIntersect__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP15tInstanceRecord);
+INCLUDE_ASM("_Unknown/tu_00257DC0", instanceIntersect__FP11cCourseDataP19cWorldIntersectTypeP14tIntersectInfoP15tInstanceRecord);
 #ifdef SKIP_ASM
-float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
+float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
 {
     float best = 1.0e20f;
     int method = inst->UnknownEC->Method;
@@ -1235,9 +1235,9 @@ float instanceIntersect(cObjUnknown346488* table, cWorldIntersectType* test, tIn
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", hitsSolid__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
+INCLUDE_ASM("_Unknown/tu_00257DC0", hitsSolid__FP11cCourseDataP19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-bool hitsSolid(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
+bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
     if (terrainIntersect(&gCourseData, test, info, 0) > 0.0f) {
         return true;
@@ -1250,9 +1250,9 @@ bool hitsSolid(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectIn
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00257DC0", getFwdDiff__17cObjUnknown346488PC12tPatchRecordPP10tAIFwdDiff);
+INCLUDE_ASM("_Unknown/tu_00257DC0", getFwdDiff__11cCourseDataPC12tPatchRecordPP10tAIFwdDiff);
 #ifdef SKIP_ASM
-void cObjUnknown346488::getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff)
+void cCourseData::getFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff)
 {
     FwdDiffCache.GetFwdDiff(patch, diff);
 }

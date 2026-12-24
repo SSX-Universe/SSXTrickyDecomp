@@ -156,10 +156,10 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 14F020-14F608 | `main/lessonman` (end) | class or vtable | `cLoadLessonHandler`'s functions (0x14F4B8 here) lie on both sides and nowhere else | - |
 | 1536C8-1537D0 | `ai/player` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 155120-1551C0 | `_Unknown/tu_00154688` (end) | class or vtable | `cTrickInfo`'s functions (0x155140 here) lie on both sides and nowhere else | - |
-| 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
+| 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cRiderMetrix`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
 | 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
 | 161528-161720 | `_Unknown/tu_0015F060` (end) | class or vtable | `cAIUnknown46C0`'s functions (0x161640 here) lie on both sides and nowhere else | - |
-| 168688-169E38 | `_Unknown/tu_00168360` (end) | one file, joined 2026-12-24 | `cAIUnknown32ECF0`'s functions lie on both sides of 0x168720; the type names that code after it needs (cBoarderCache, cAppMan) stand once, at 0x37B300, before that code's const tables; its objects (0x32ECF0) come before the first part's tables (0x32F380) in .data; compiled as one file, .text, .data and .rodata have retail's bytes and sizes | - |
+| 168688-169E38 | `_Unknown/tu_00168360` (end) | one file, joined 2026-12-24 | `cRaceOpening`'s functions lie on both sides of 0x168720; the type names that code after it needs (cBoarderCache, cAppMan) stand once, at 0x37B300, before that code's const tables; its objects (0x32ECF0) come before the first part's tables (0x32F380) in .data; compiled as one file, .text, .data and .rodata have retail's bytes and sizes | - |
 | 16B960-16B9A0 | `_Unknown/tu_00168360` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 16DCC0-16DD68 | `_Unknown/tu_0016D990` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 177EC0-177F00 | `_Unknown/tu_001731F8` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
@@ -178,14 +178,14 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 182CC8-182D08 | `bx/ps2main` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 184508-1845A0 | `main/loadscreens` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 186170-1861F0 | `util/courseresolve` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
-| 1861F0-186268 | `_Unknown/tu_00186268` (start) | class or vtable | `cAIUnknown64`'s functions (0x1861F0 here) lie on both sides and nowhere else | type info 0x186118; per-file copy of __builtin_delete 0x1861B0 end the file before it |
-| 186348-1864A0 | `_Unknown/tu_00186268` (end) | class or vtable | `cAIUnknown64`'s functions (0x186440 here) lie on both sides and nowhere else | - |
+| 1861F0-186268 | `_Unknown/tu_00186268` (start) | class or vtable | `cModelNameList`'s functions (0x1861F0 here) lie on both sides and nowhere else | type info 0x186118; per-file copy of __builtin_delete 0x1861B0 end the file before it |
+| 186348-1864A0 | `_Unknown/tu_00186268` (end) | class or vtable | `cModelNameList`'s functions (0x186440 here) lie on both sides and nowhere else | - |
 | 1864A0-1864F8 | `_Unknown/tu_001864F8` (start) | class or vtable | `cVideoModule`'s functions (0x1864A0 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x186460 ends the file before it |
 | 186B68-186BA8 | `_Unknown/tu_001864F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 18E720-18E850 | `util/menu` (end) | class or vtable | `cMenuItem`'s functions (0x18E798 here) lie on both sides and nowhere else | - |
-| 194138-1957B0 | `replay/replay` (end) | class or vtable | `cUnknown193A78`'s functions (0x1956C0 here) lie on both sides and nowhere else | - |
-| 1957B0-196128 | `_Unknown/tu_00196128` (start) | class or vtable | `cUnknown195FF0`'s functions (0x1957B0 here) lie on both sides and nowhere else | static initialiser 0x1955E8; per-file copy of __builtin_delete 0x195770 end the file before it |
-| 1961E8-196700 | `_Unknown/tu_00196128` (end) | class or vtable | `cUnknown195FF0`'s functions (0x196530 here) lie on both sides and nowhere else | - |
+| 194138-1957B0 | `replay/replay` (end) | class or vtable | `cHighlight`'s functions (0x1956C0 here) lie on both sides and nowhere else | - |
+| 1957B0-196128 | `_Unknown/tu_00196128` (start) | class or vtable | `cTextBlock`'s functions (0x1957B0 here) lie on both sides and nowhere else | static initialiser 0x1955E8; per-file copy of __builtin_delete 0x195770 end the file before it |
+| 1961E8-196700 | `_Unknown/tu_00196128` (end) | class or vtable | `cTextBlock`'s functions (0x196530 here) lie on both sides and nowhere else | - |
 | 196758-196990 | `path/aipath` (end) | class or vtable | `cAIPath`'s functions (0x196940 here) lie on both sides and nowhere else | - |
 | 196A58-196B18 | `_Unknown/tu_00196990` (end) | class or vtable | `cEventPath`'s functions (0x196AC8 here) lie on both sides and nowhere else | - |
 | 196F28-197910 | `path/pathsys` (start) | class or vtable | `cPath`'s functions (0x196F28 here) lie on both sides and nowhere else | static initialiser 0x196E58 ends the file before it |
@@ -208,7 +208,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 1CE400-1CE490 | `render/lightman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete, type info | - |
 | 1CE490-1CE580 | `main/memcard` (start) | class or vtable | `cMCOverlayManager`'s functions (0x1CE490 here) lie on both sides and nowhere else | type info 0x1CE410; per-file copy of __builtin_delete 0x1CE450 end the file before it |
 | 1D3B08-1D3B88 | `main/memcard` (end) | class or vtable | `cMCOverlayManager`'s functions (0x1D3B08 here) lie on both sides and nowhere else | - |
-| 1D3B88-1D3BB0 | `ui/mockupeditor` (start) | class or vtable | `cUnknown1D3BB0`'s functions (0x1D3B88 here) lie on both sides and nowhere else | static initialiser 0x1D39A0; type info 0x1D3B08; per-file copy of __builtin_delete 0x1D3B48 end the file before it |
+| 1D3B88-1D3BB0 | `ui/mockupeditor` (start) | class or vtable | `cMockupItem`'s functions (0x1D3B88 here) lie on both sides and nowhere else | static initialiser 0x1D39A0; type info 0x1D3B08; per-file copy of __builtin_delete 0x1D3B48 end the file before it |
 | 1D4F80-1D50B0 | `ui/mockupeditor` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
 | 1D9A68-1D9BA8 | `render/particleman` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
 | 1D9BE0-1D9C40 | `render/ps2bezierman` (start) | class or vtable | `cPS2BezierMan`'s functions (0x1D9BE0 here) lie on both sides and nowhere else | static initialiser 0x1D9BA8 ends the file before it |

@@ -99,7 +99,7 @@ public:
     /* 0x124 */ int Unknown124;
     /* 0x128 */ int Unknown128;
     // Descriptive name: The text broken into lines for its box.
-    /* 0x12C */ cUnknown195FF0 TextLayout;
+    /* 0x12C */ cTextBlock TextLayout;
 };
 
 // A widget that draws one line of text through the font code. The text is either 8-bit or 16-bit characters (the flag

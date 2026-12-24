@@ -38,10 +38,10 @@ void clearLightMats(tLightMats* mats);
 void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void createLensFX(int a, int b);
-void loadCourse(cObjUnknown346488* object, int course);
+void loadCourse(cCourseData* object, int course);
 // Descriptive name: The pools of memory blocks the front end uses.
 extern const tBlockPoolDesc kFrontEndBlockPools[4];
-void freeCourse(cObjUnknown346488* object, int flag);
+void freeCourse(cCourseData* object, int flag);
 #endif
 
 
@@ -813,7 +813,7 @@ INCLUDE_ASM("fe/fe3dscene", gainFocus__5cFE3D);
 void cFE3D::gainFocus()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    tAIUnknownOptions* options = D_0032B390.getOptions();
+    tGameOptions* options = D_0032B390.getOptions();
     if (options != 0) {
         graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->DisplayFormat));
     }

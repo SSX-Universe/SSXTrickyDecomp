@@ -173,7 +173,7 @@ public:
 };
 
 // Descriptive name: stores the TV display format in the options.
-inline void setDisplayFormat(tAIUnknownTable* table, int format)
+inline void setDisplayFormat(cGameData* table, int format)
 {
     table->Options.DisplayFormat = format;
 }

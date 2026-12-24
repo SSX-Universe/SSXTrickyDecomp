@@ -9,7 +9,8 @@
 // decompiled code uses is declared.
 
 // Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
-struct tAIUnknownEntry20 {
+// Descriptive name: What a rider thinks of another one at the start.
+struct tOpinion {
     /* 0x0 */ signed char Unknown0;
     /* 0x1 */ unsigned char Unknown1;
     /* 0x2 */ unsigned int Unknown2 : 8;
@@ -20,7 +21,8 @@ struct tAIUnknownEntry20 {
 enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 
 // An entry of the roster: 0x84 bytes at 0x27E0.
-class tAIUnknownEntry {
+// Descriptive name: One rider of the race as he was set up.
+class tRosterEntry {
 public:
     // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
     // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
@@ -34,7 +36,7 @@ public:
     /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
     // Descriptive name: What the rider thinks of each of the riders at the start.
-    /* 0x20 */ tAIUnknownEntry20 Opinions[6]; // one per rider
+    /* 0x20 */ tOpinion Opinions[6]; // one per rider
     // Descriptive name: Which rider it is.
     /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId Unknown3C;
@@ -71,7 +73,8 @@ public:
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
-class tAIUnknown331EA8 {
+// Descriptive name: A rider's fixed data: his name, his abilities and his weight.
+class tRiderRecord {
 public:
     /* 0x00 */ tRiderId Unknown00;
     /* 0x04 */ const char* Unknown04; // the rider's name
@@ -100,8 +103,9 @@ public:
 };
 
 // A record of 0x150 bytes: three parts of 0x70.
-// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
-class tAIUnknownCourseEntry {
+// An entry of a part of the course table: 0x14 bytes, the word at 0x10 is a distance.
+// Descriptive name: One line of a course's table of records.
+class tRecordEntry {
 public:
     // Descriptive name: The name of the player who holds the record.
     /* 0x00 */ char Name[0xC]; // a name
@@ -110,22 +114,24 @@ public:
     // Descriptive name: The record itself: a time or a number of points.
     /* 0x10 */ int Value;
 };
-// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
-class tAIUnknownCoursePart {
+// A part of the course table's record (0x70 bytes: tCourseRecords's A, B and C).
+// Descriptive name: A course's table of five records of one kind.
+class tRecordTable {
 public:
     // Descriptive name: sets up a course's table of bests with random riders and no values.
     void init(int a, bool b, int count); // empties the entries, with random riders
 
-    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
+    /* 0x00 */ tRecordEntry Entries[5];
     /* 0x64 */ int Count;
     /* 0x68 */ int Unknown68;
     /* 0x6C */ bool Unknown6C; // the values are times
 };
-class tAIUnknownRecord150 {
+// Descriptive name: A course's three tables of records.
+class tCourseRecords {
 public:
-    /* 0x00 */ tAIUnknownCoursePart A;
-    /* 0x70 */ tAIUnknownCoursePart B;
-    /* 0xE0 */ tAIUnknownCoursePart C;
+    /* 0x00 */ tRecordTable A;
+    /* 0x70 */ tRecordTable B;
+    /* 0xE0 */ tRecordTable C;
 };
 
 // A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: resetProgress only matches with them.
@@ -171,7 +177,8 @@ struct tRiderBests {
 };
 
 // What a slot's pointer at 0x18 leads to.
-class tAIUnknownSlotExtra {
+// Descriptive name: What has been won and unlocked with a rider.
+class tRiderProgress {
 public:
     /* 0x00 */ int ScaledPoints;
     /* 0x04 */ int Unknown04;
@@ -195,7 +202,8 @@ public:
 // The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
 // roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
 // reads them through widgets.
-class tAIUnknownOptions {
+// Descriptive name: The options and the progress that are saved.
+class tGameOptions {
 public:
     // Descriptive name: The courses that are open, one bit each.
     /* 0x0000 */ int OpenCourses;
@@ -203,7 +211,7 @@ public:
     /* 0x0004 */ int OpenRiders;
     /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
     // Descriptive name: What has been won and unlocked with each rider.
-    /* 0x00F8 */ tAIUnknownSlotExtra RiderProgress[12];
+    /* 0x00F8 */ tRiderProgress RiderProgress[12];
     /* 0x1628 */ char PlayerNames[4][10];
     // Descriptive name: The volume of all sound.
     /* 0x1650 */ float MasterVolume;
@@ -244,27 +252,27 @@ public:
     // Descriptive name: The language the player chose.
     /* 0x16B8 */ int Language; // the language
     // Descriptive name: The records of each course, three tables for each.
-    /* 0x16BC */ tAIUnknownRecord150 CourseRecords[13]; // table + 0x16C4
+    /* 0x16BC */ tCourseRecords CourseRecords[13]; // table + 0x16C4
     // Descriptive name: The checksum of the saved options, taken with this word zero.
     /* 0x27CC */ int Checksum; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
 };
 
 // The array at 0x320C of the table: the rest of the table is unknown.
-class tAIUnknownRoster;
-class tAIUnknownTableSlot;
-struct tAIUnknown3264;
+class tRaceRoster;
+class tPlayerSlot;
+struct tRaceResults;
 
-// The base class of tAIUnknownTable and tAIUnknown320C (unnamed): the constructors of both call its constructor on
+// The base class of cGameData and tAIUnknown320C (unnamed): the constructors of both call its constructor on
 // themselves first, and their destructors end with its. It has no members; its constructor fills the shared tables.
 class cUnknown169E38 {
 public:
     cUnknown169E38();
     ~cUnknown169E38();
     // Descriptive name: fills a roster entry for a player.
-    void setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry);
+    void setupPlayer(tPlayerSlot* slot, tRosterEntry* entry);
     // Descriptive name: fills a roster entry for a rider of the computer, with a random outfit and board.
-    void setupComputer(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry);
+    void setupComputer(tRiderRecord* record, tSlotValue* value, tRosterEntry* entry);
     // Descriptive name: makes the four shown stats, each the average of some of the rider's values.
     void averageStats(unsigned char* out, const unsigned char* values);
     tEntryValue func_0016B1D0(int rider, int index);
@@ -282,7 +290,7 @@ public:
     tAIUnknown320C();
     ~tAIUnknown320C();
     // Descriptive name: points at the player's slot, the options, the roster and the results.
-    void init(tAIUnknownTableSlot* slot);
+    void init(tPlayerSlot* slot);
     // Descriptive name: goes back to the first rival race.
     void resetRivalRace();
     void func_0016BCA8();
@@ -305,7 +313,7 @@ public:
     void func_0016BCB0();
     // Descriptive name: fills in how each rider of the roster gets on with the others, with the values kept from the
     // last heat.
-    void setupRelations(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots);
+    void setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots);
     // Descriptive name: gives the prizes for a medal and for what is complete now.
     void addPrizes(int before, int after, int medal); // gives the prizes for the points before and after the race
     void givePrizes(int before, int after, int medal); // descriptive name
@@ -314,10 +322,10 @@ public:
     // Descriptive name: sets the roster up for a showoff, with the player alone.
     void setupShowoff();
 
-    /* 0x04 */ tAIUnknownOptions* Options; // descriptive name
-    /* 0x08 */ tAIUnknownRoster* Roster;
-    /* 0x0C */ tAIUnknown3264* Results; // descriptive name
-    /* 0x10 */ tAIUnknownTableSlot* Slot;
+    /* 0x04 */ tGameOptions* Options; // descriptive name
+    /* 0x08 */ tRaceRoster* Roster;
+    /* 0x0C */ tRaceResults* Results; // descriptive name
+    /* 0x10 */ tPlayerSlot* Slot;
     /* 0x14 */ tRivalRace Unknown14;
     /* 0x18 */ float Unknown18;
     /* 0x1C */ int Values[12];
@@ -359,7 +367,8 @@ enum tGameMode {
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
-class tAIUnknownRoster {
+// Descriptive name: The race's riders, course and mode.
+class tRaceRoster {
 public:
     // Descriptive names; inline in the HUD's constructor.
     int getCourse() const { return Course; }
@@ -368,7 +377,7 @@ public:
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
-    /* 0x004 */ tAIUnknownEntry Entries[6];
+    /* 0x004 */ tRosterEntry Entries[6];
     // Descriptive name: The course the event is on, an index into gVenueRecords.
     /* 0x31C */ tVenue Course; // an index into gVenueRecords
     // Descriptive name: The game mode.
@@ -390,7 +399,8 @@ public:
 };
 
 // What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
-class tAIUnknownSlotInfo {
+// Descriptive name: The rider, outfit and board a player chose.
+class tRiderSetup {
 public:
     int func_00163F08();
     int func_00163B10(int bit);
@@ -416,7 +426,8 @@ public:
 };
 
 // One of the four slots at 0x30FC (0x44 bytes each).
-class tAIUnknownTableSlot {
+// Descriptive name: What a player has set up.
+class tPlayerSlot {
 public:
     /* 0x00 */ char Id; // -1: the slot is free
     /* 0x01 */ char Unknown01[3];
@@ -426,9 +437,9 @@ public:
     /* 0x0C */ char* Name; // descriptive name
     /* 0x10 */ int Unknown10;
     // Descriptive name: The chosen rider's outfit, board and tricks.
-    /* 0x14 */ tAIUnknownSlotInfo* Info;
+    /* 0x14 */ tRiderSetup* Info;
     // Descriptive name: What has been won and unlocked with the chosen rider.
-    /* 0x18 */ tAIUnknownSlotExtra* Progress;
+    /* 0x18 */ tRiderProgress* Progress;
     /* 0x1C */ tAIUnknownRecord14 Unknown1C;
     /* 0x30 */ tAIUnknownRecord14 Unknown30;
 };
@@ -451,7 +462,7 @@ struct tRiderStat {
 };
 
 // Descriptive name: One record per rider, indexed by the rider's number.
-extern tAIUnknown331EA8 gRiderRecords[];
+extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
 extern tBoardInfo gBoardInfo[][12];
 
@@ -461,7 +472,7 @@ extern tBoardInfo gBoardInfo[][12];
 // index first through a reference, a pointer or an inline. Use them where retail has the index first at a nonzero offset,
 // and plain indexing where it has the address first (StatScale) or where the offset is 0, which says nothing.
 // Descriptive name: a rider's record.
-inline const tAIUnknown331EA8& riderRecord(int rider)
+inline const tRiderRecord& riderRecord(int rider)
 {
     return gRiderRecords[rider];
 }
@@ -488,8 +499,9 @@ int getFirstOfPage(int count);
 // inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
 enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
 
-// One of the six records in the table's results (unnamed). Size 0xBC.
-struct tAIUnknown3294 {
+// One of the six records in the table's results. Size 0xBC.
+// Descriptive name: What one rider did in the race.
+struct tRiderResult {
     /* 0x00 */ int Unknown00; // shown divided by 180
     /* 0x04 */ int Unknown04; // shown divided by 360
     /* 0x08 */ int Unknown08;
@@ -520,25 +532,27 @@ struct tAIUnknown3294 {
     /* 0xB4 */ int UnknownB4[2]; // one per player
 };
 
-// The results of a race at 0x3264 of the table (unnamed). Size 0x498.
-struct tAIUnknown3264 {
+// The results of a race at 0x3264 of the table. Size 0x498.
+// Descriptive name: The results of a race.
+struct tRaceResults {
     // Descriptive name: a rider's record.
-    tAIUnknown3294* getRecord(int index) { return &Records[index]; }
+    tRiderResult* getRecord(int index) { return &Records[index]; }
 
     // Descriptive name: The riders' numbers by place.
     /* 0x00 */ int Order[6]; // the riders' numbers by place
     /* 0x18 */ int Unknown18[6]; // another order of the riders
     // Descriptive name: What each rider did in the race.
-    /* 0x30 */ tAIUnknown3294 Records[6];
+    /* 0x30 */ tRiderResult Records[6];
 };
 
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
-void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
+void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries);
 
-class tAIUnknownTable : public cUnknown169E38 {
+// Descriptive name: The game's options, players, roster and results.
+class cGameData : public cUnknown169E38 {
 public:
-    tAIUnknownTable();
-    ~tAIUnknownTable();
+    cGameData();
+    ~cGameData();
     // Descriptive name: forgets which things are new for every player.
     void clearAllNew();
     // Descriptive name: copies the sound's volumes and speaker mode into the options.
@@ -569,10 +583,10 @@ public:
     // Descriptive name: the heat of the race, the low half of the roster's member at 0x330.
     unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
-    tAIUnknownRoster* getRoster() { return &Roster; }
+    tRaceRoster* getRoster() { return &Roster; }
     // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
     // 96.9% when it is written in place).
-    tAIUnknown3264* getResults() { return &Unknown3264; }
+    tRaceResults* getResults() { return &Unknown3264; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();
     // Descriptive name: ends a race: enters the players' riders in the course's tables of bests.
@@ -609,7 +623,7 @@ public:
     // Descriptive name: whether a course can be chosen in a mode.
     bool isCourseOpen(int mode, int index);
     // Descriptive name: one of a course's three tables of bests.
-    tAIUnknownCoursePart* getRecords(int which, int index);
+    tRecordTable* getRecords(int which, int index);
     void func_00166450();
     // Descriptive name: fills the roster with the players' riders alone.
     void setupVersus();
@@ -632,7 +646,7 @@ public:
     int* func_00163F18(int id);
     int* func_00163F50(int id);
     // Descriptive name: the saved progress of the player's rider.
-    tAIUnknownSlotExtra* getProgress(int id);
+    tRiderProgress* getProgress(int id);
     // Descriptive name: how many stat points the player has left.
     int getPoints(int id);
     // Descriptive name: the player's name.
@@ -682,7 +696,7 @@ public:
     // Descriptive name: the player's stats with another board.
     void getStatsWithBoard(int id, int board, tRiderStat* stats);
     // Descriptive name: works out a player's four stats with a board.
-    void fillStats(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
+    void fillStats(tPlayerSlot* slot, tBoardInfo* board, tRiderStat* stats);
     // Descriptive name: the number of the text for the player's rank.
     int getRankTextId(int id);
     // Descriptive name: the player's rank, from 0 for the highest to 9.
@@ -695,13 +709,13 @@ public:
     void applyOptions();
     void func_00166C70();
     // Descriptive name: keeps a rider's bests, and the course each was made on.
-    void updateRiderRecords(int rider, tAIUnknown3294 results, int course);
+    void updateRiderRecords(int rider, tRiderResult results, int course);
     // Descriptive name: takes the roster of the replay file that was read.
     void useReplayRoster();
     // Descriptive name: empties all slots and gives the first one this pad.
     void setSinglePad(int index);
     // Descriptive name: gives a rider's record the values he starts with.
-    void resetRecord(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
+    void resetRecord(tRiderRecord* src, tAIUnknownRecord14* out);
     // Descriptive name: gives the player's rider his starting values and record again.
     void resetRider(int id);
     // Descriptive name: gives a rider's record and progress their starting values.
@@ -716,8 +730,8 @@ public:
     void setupComputers();
     // Descriptive name: gives each pad's rider his points, his stats and what these can be raised to.
     void setupStatPoints();
-    // Used by other classes; tAIUnknownTable's own methods read Options directly.
-    tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
+    // Used by other classes; cGameData's own methods read Options directly.
+    tGameOptions* getOptions() { return &Options; } // descriptive name
     // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (createBestsPage
     // of cFE3DStateRiderProfile), as a method that returns them by value does.
     tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }
@@ -726,16 +740,16 @@ public:
     void keepRiderRelations() { keepRelations(&Unknown320C, Roster.Count, Roster.Entries); }
 
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ tAIUnknownOptions Options;
-    /* 0x27DC */ tAIUnknownRoster Roster;
-    /* 0x30FC */ tAIUnknownTableSlot Slots[4];
+    /* 0x0008 */ tGameOptions Options;
+    /* 0x27DC */ tRaceRoster Roster;
+    /* 0x30FC */ tPlayerSlot Slots[4];
     /* 0x320C */ tAIUnknown320C Unknown320C;
     // Descriptive name: Whether anything that is saved has changed since.
     /* 0x3258 */ int HasUnsavedChanges;
     // Descriptive name: The pad that controls a replay loaded from the memory card.
     /* 0x325C */ int ReplayPad;
     /* 0x3260 */ int Unknown3260;
-    /* 0x3264 */ tAIUnknown3264 Unknown3264;
+    /* 0x3264 */ tRaceResults Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ bool Unknown3704;
@@ -753,9 +767,9 @@ public:
     /* 0x3890 */ int MaxStats[4][4];
     /* 0x38D0 */ int MinStats[4][4];
 };
-extern tAIUnknownTable D_0032B390;
+extern cGameData D_0032B390;
 
-// Descriptive names. The three record lists of a course (tAIUnknownRecord150). An enum: with an int here the stores into the
+// Descriptive names. The three record lists of a course (tCourseRecords). An enum: with an int here the stores into the
 // list below come in another order than retail's.
 enum tRecordList {
     kRecordList_A,
@@ -768,8 +782,8 @@ enum tRecordList {
 struct tAIUnknown32ECA0 {
     /* 0x0 */ int Rider;
     /* 0x4 */ tRecordList Kind; // the list it is in
-    /* 0x8 */ tAIUnknownCoursePart* Part;
-    /* 0xC */ tAIUnknownCourseEntry* Entry;
+    /* 0x8 */ tRecordTable* Part;
+    /* 0xC */ tRecordEntry* Entry;
 };
 
 #endif /* MAIN_GAMEDATA_H */

@@ -455,7 +455,7 @@ void cPlayer::setInput(cInput* input)
 {
     int buttons[] = { 0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
                       0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0 };
-    cInputParserUnknown parser;
+    cPadConfigParser parser;
 
     Input = input;
     if (parser.loadFile(Entry->PadConfig)) {
@@ -512,7 +512,7 @@ void cPlayer::setInput(cInput* input)
         Input->func_00179850(39, parser.getBoolFirst(12));
         Input->func_00179850(40, parser.getBoolFirst(13));
     }
-    Vibration = new ("Vibration", 0) cUnknown150A70(Input->Pad);
+    Vibration = new ("Vibration", 0) cPadRumble(Input->Pad);
 }
 #endif
 
@@ -528,7 +528,7 @@ void cPlayer::updateSpeedScale()
 {
     float scale = 1.0f;
     if (Unknown100 >= 0) {
-        tAIUnknownSlot& slot = Slots[Unknown100];
+        tOpponentInfo& slot = Slots[Unknown100];
         float amount = slot.XYDist * fCos(slot.Theta - PathHeading + 3.1415927f);
         if (amount < LoCheckOffset) {
             scale += (amount - LoCheckOffset) / LoCheckOffset;

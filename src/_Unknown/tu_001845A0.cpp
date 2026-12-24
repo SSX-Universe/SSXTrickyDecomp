@@ -156,7 +156,7 @@ void cStartScreenSingle::unknownSlot5()
                     setState(0x12);
                     break;
                 }
-                tAIUnknownTable* table = &D_0032B390;
+                cGameData* table = &D_0032B390;
                 MEM_copy(&table->Options, &Options, sizeof(Options));
                 int mode = Options.SoundMode;
                 if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
@@ -423,7 +423,7 @@ INCLUDE_ASM("_Unknown/tu_001845A0", unknownSlot7__18cStartScreenSingle);
 #ifdef SKIP_ASM
 void cStartScreenSingle::unknownSlot7()
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     unsigned short number[0x100];
     unsigned short text[0x100];
     unsigned short message[0x100];

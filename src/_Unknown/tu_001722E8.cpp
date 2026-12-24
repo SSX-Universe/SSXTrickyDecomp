@@ -13,7 +13,7 @@ static inline t3Vector projectedOnto(const t3vect& v, const t3vect& onto)
 }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cUnknown205018* part)
+static inline t4Matrix* getMatrices(cBoarderModelPart* part)
 {
     if (part) {
         return part->Matrices;

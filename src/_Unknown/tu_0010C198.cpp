@@ -60,7 +60,7 @@ void cWipeOutMotion::resolve()
     int animation = RiderAnim.getCurrentAnimID(0);
     if (animation == 0x2DC || animation == 0x2DD) {
         Unknown10 += time;
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
+        const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
         float along = GroundNormal.Vector.Z * surface->Gravity;
         t4Vector accel(GroundNormal.Vector.X * along, GroundNormal.Vector.Y * along, along - surface->Gravity, 0.0f);
         Position += Velocity * (1.0f / 60.0f);
@@ -602,11 +602,11 @@ void cWipeOutMotion::playFallAnim()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0010C198", getSnowForce__14cWipeOutMotionPC12tAIUnknown24ff);
+INCLUDE_ASM("_Unknown/tu_0010C198", getSnowForce__14cWipeOutMotionPC9tSurfDataff);
 #ifdef SKIP_ASM
 
 // The snow's push on the body at a depth, like cGroundMotion::getSnowForce.
-float cWipeOutMotion::getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed)
+float cWipeOutMotion::getSnowForce(const tSurfData* surface, float depth, float depthSpeed)
 {
     float force;
     if (depth > 0.0f) {
@@ -704,7 +704,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", resolve__21cWipeOutRecoverMotion);
 // Lets the rider slide on the ground while he gets up, and turns him to face down the course.
 void cWipeOutRecoverMotion::resolve()
 {
-    const tAIUnknown24* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
+    const tSurfData* surface = &cAppMan::TheAppMan->Game->SnowCache->SurfData[SurfaceType];
     float along = GroundNormal.Vector.Z * surface->Gravity;
     t4Vector accel(GroundNormal.Vector.X * along, GroundNormal.Vector.Y * along, along - surface->Gravity, 0.0f);
     Position += Velocity * (1.0f / 60.0f);

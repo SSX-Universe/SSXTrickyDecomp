@@ -25,13 +25,14 @@
 #endif
 
 // The menu commands a screen can show, by the ID of their entry. Size 0xC.
-struct tFE3DUnknown347F20 {
+// Descriptive name: A command a screen's menu can show.
+struct tMenuCommand {
     /* 0x0 */ int ID;
     /* 0x4 */ int Unknown4; // -1 or a texture's number; two commands can share one
     /* 0x8 */ int Unknown8;
 };
 // Descriptive name: The picture and the text of each button command.
-extern tFE3DUnknown347F20 kCommandIcons[17];
+extern tMenuCommand kCommandIcons[17];
 
 extern const char D_003AE5C8[]; // an empty string
 
@@ -537,7 +538,7 @@ INCLUDE_ASM("fe/fe3dstate", finishClosing__10cFE3DState);
 void cFE3DState::finishClosing()
 {
     if (Phase == 1) {
-        cFE3DUnknown2759F0* states = &cAppMan::TheAppMan->FE3D->StateStack;
+        cFE3DStateStack* states = &cAppMan::TheAppMan->FE3D->StateStack;
         states->Unknown00.last();
         states->pop();
     } else {
@@ -857,18 +858,18 @@ tOverlayRecord* cFE3DState::getOverlay(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", _$_18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", _$_15cFE3DStateStack);
 #ifdef SKIP_ASM
-cFE3DUnknown2759F0::~cFE3DUnknown2759F0()
+cFE3DStateStack::~cFE3DStateStack()
 {
     Unknown00.destroyList();
     Unknown24.destroyList();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", formatStates__18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", formatStates__15cFE3DStateStack);
 #ifdef SKIP_ASM
-void cFE3DUnknown2759F0::formatStates()
+void cFE3DStateStack::formatStates()
 {
     for (cListNode* node = Unknown00.first(); !node->isSentinel(); node = node->Next) {
         static_cast<cFE3DState*>(node)->formatWidgets();
@@ -876,9 +877,9 @@ void cFE3DUnknown2759F0::formatStates()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", update__18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", update__15cFE3DStateStack);
 #ifdef SKIP_ASM
-void cFE3DUnknown2759F0::update()
+void cFE3DStateStack::update()
 {
     cFE3DState* state = static_cast<cFE3DState*>(Unknown00.last());
     if (state) {
@@ -888,9 +889,9 @@ void cFE3DUnknown2759F0::update()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", push__18cFE3DUnknown2759F0P10cFE3DState);
+INCLUDE_ASM("fe/fe3dstate", push__15cFE3DStateStackP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DUnknown2759F0::push(cFE3DState* state)
+void cFE3DStateStack::push(cFE3DState* state)
 {
     cFE3DState* previous = static_cast<cFE3DState*>(Unknown00.last());
     if (previous) {
@@ -901,9 +902,9 @@ void cFE3DUnknown2759F0::push(cFE3DState* state)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", removeTop__18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", removeTop__15cFE3DStateStack);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DUnknown2759F0::removeTop()
+cFE3DState* cFE3DStateStack::removeTop()
 {
     cFE3DState* state = static_cast<cFE3DState*>(Unknown00.last());
     state->removeFromList();
@@ -916,9 +917,9 @@ cFE3DState* cFE3DUnknown2759F0::removeTop()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", pop__18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", pop__15cFE3DStateStack);
 #ifdef SKIP_ASM
-void cFE3DUnknown2759F0::pop()
+void cFE3DStateStack::pop()
 {
     cFE3DState* state = removeTop();
     state->onDestroyScreen();
@@ -926,9 +927,9 @@ void cFE3DUnknown2759F0::pop()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", destroyStates__18cFE3DUnknown2759F0);
+INCLUDE_ASM("fe/fe3dstate", destroyStates__15cFE3DStateStack);
 #ifdef SKIP_ASM
-void cFE3DUnknown2759F0::destroyStates()
+void cFE3DStateStack::destroyStates()
 {
     Unknown00.destroyList();
     Unknown24.destroyList();
@@ -1162,7 +1163,7 @@ INCLUDE_ASM("fe/fe3dstate", func_00276B58);
 INCLUDE_ASM("fe/fe3dstate", func_00276BA8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-tFE3DUnknown347F20 kCommandIcons[17] = {
+tMenuCommand kCommandIcons[17] = {
     { 0, -1, 529 },
     { 1, 81, 535 },
     { 2, 81, 541 },

@@ -1,7 +1,8 @@
 #include "common.h"
 
 // A texture file and the flags it is loaded with.
-struct tUnknown33F3B8 {
+// Descriptive name: A texture file and the flags it is loaded with.
+struct tTextureFile {
     const char* Path;
     int Flags;
 };
@@ -20,7 +21,8 @@ struct tUnknown33F3B8 {
 #endif
 
 // A picture and the name of its shape.
-struct tUnknown340A20 {
+// Descriptive name: A picture and the name of its shape.
+struct tPictureShape {
     int Index;
     const char* Name;
 };
@@ -34,9 +36,9 @@ void loadDVDPictures(void* pictures, int file, int async);
 
 #include "_Unknown/tu_001F8C98_data.inc"
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setFrontEndPictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setFrontEndPictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setFrontEndPictures(void* shapes)
+void cPictureMan::setFrontEndPictures(void* shapes)
 {
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "gene");
@@ -175,9 +177,9 @@ void cUnknown1F8C98::setFrontEndPictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setOverlayPictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setOverlayPictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setOverlayPictures(void* shapes)
+void cPictureMan::setOverlayPictures(void* shapes)
 {
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "map1");
@@ -335,9 +337,9 @@ void cUnknown1F8C98::setOverlayPictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setLoadingPictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setLoadingPictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setLoadingPictures(void* shapes)
+void cPictureMan::setLoadingPictures(void* shapes)
 {
     SHAPE* shape;
     shape = SHAPE_locatez(shapes, "loa1");
@@ -384,9 +386,9 @@ void cUnknown1F8C98::setLoadingPictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setTrickPagePictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setTrickPagePictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setTrickPagePictures(void* shapes)
+void cPictureMan::setTrickPagePictures(void* shapes)
 {
     for (int i = 0; i < 30; i++) {
         SHAPE* shape = SHAPE_locatez(shapes, kReloadedPictures[i].Name);
@@ -398,9 +400,9 @@ void cUnknown1F8C98::setTrickPagePictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setTrickBookPicture__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setTrickBookPicture__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setTrickBookPicture(void* shapes)
+void cPictureMan::setTrickBookPicture(void* shapes)
 {
     SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
     if (shape) {
@@ -417,11 +419,11 @@ INCLUDE_RODATA("_Unknown/tu_001F8C98", D_0039A540);
 
 INCLUDE_RODATA("_Unknown/tu_001F8C98", D_0039A548);
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setProfilePictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setProfilePictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setProfilePictures(void* shapes)
+void cPictureMan::setProfilePictures(void* shapes)
 {
-    tUnknown340A20 pictures[] = {
+    tPictureShape pictures[] = {
         { 124, "rpb1" },
         { 125, "rpb2" },
         { 126, "rpb3" },
@@ -440,11 +442,11 @@ void cUnknown1F8C98::setProfilePictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setDVDPictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setDVDPictures__11cPictureManPv);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setDVDPictures(void* shapes)
+void cPictureMan::setDVDPictures(void* shapes)
 {
-    tUnknown340A20 pictures[] = {
+    tPictureShape pictures[] = {
         { 113, "dved" },
         { 114, "dvlu" },
         { 115, "dvmc" },
@@ -478,11 +480,11 @@ void cUnknown1F8C98::setDVDPictures(void* shapes)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadFrontEndPictures__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadFrontEndPictures__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadFrontEndPictures(int file, int async)
+void cPictureMan::loadFrontEndPictures(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, 0x10);
         setFrontEndPictures(shapes);
@@ -494,11 +496,11 @@ void cUnknown1F8C98::loadFrontEndPictures(int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadOverlayPictures__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadOverlayPictures__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadOverlayPictures(int file, int async)
+void cPictureMan::loadOverlayPictures(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         setOverlayPictures(shapes);
@@ -510,11 +512,11 @@ void cUnknown1F8C98::loadOverlayPictures(int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadLoadingPictures__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadLoadingPictures__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadLoadingPictures(int file, int async)
+void cPictureMan::loadLoadingPictures(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         setLoadingPictures(shapes);
@@ -526,11 +528,11 @@ void cUnknown1F8C98::loadLoadingPictures(int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadTrickPagePictures__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadTrickPagePictures__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadTrickPagePictures(int file, int async)
+void cPictureMan::loadTrickPagePictures(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         setTrickPagePictures(shapes);
@@ -542,11 +544,11 @@ void cUnknown1F8C98::loadTrickPagePictures(int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadTrickBookPicture__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadTrickBookPicture__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadTrickBookPicture(int file, int async)
+void cPictureMan::loadTrickBookPicture(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         setTrickBookPicture(shapes);
@@ -558,11 +560,11 @@ void cUnknown1F8C98::loadTrickBookPicture(int file, int async)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", loadProfilePictures__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", loadProfilePictures__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::loadProfilePictures(int file, int async)
+void cPictureMan::loadProfilePictures(int file, int async)
 {
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         setProfilePictures(shapes);
@@ -578,8 +580,8 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", loadDVDPictures__FPvii);
 #ifdef SKIP_ASM
 void loadDVDPictures(void* pictures, int file, int async)
 {
-    cUnknown1F8C98* self = static_cast<cUnknown1F8C98*>(pictures);
-    const tUnknown33F3B8* entry = &kPictureFiles[file];
+    cPictureMan* self = static_cast<cPictureMan*>(pictures);
+    const tTextureFile* entry = &kPictureFiles[file];
     if (!async) {
         void* shapes = FILE_loadpack(entry->Path, entry->Flags);
         self->setDVDPictures(shapes);
@@ -597,7 +599,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", finishPictureLoad__FPv);
 // Finishes a load started with `async`; returns 1 when nothing is left to load.
 int finishPictureLoad(void* pictures)
 {
-    cUnknown1F8C98* self = static_cast<cUnknown1F8C98*>(pictures);
+    cPictureMan* self = static_cast<cPictureMan*>(pictures);
     if (self->LoadHandle) {
         int status = ASYNCFILE_getstatus(self->LoadHandle);
         if (status != 1) {
@@ -634,29 +636,29 @@ void* getPicture(void* base, int index)
     if (index < 0) {
         return &gNoPicture;
     }
-    return &static_cast<cUnknown1F8C98*>(base)->Pictures[index];
+    return &static_cast<cPictureMan*>(base)->Pictures[index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9E78__14cUnknown1F8C98i);
+INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9E78__11cPictureMani);
 #ifdef SKIP_ASM
-tOverlayRecord* cUnknown1F8C98::func_001F9E78(int index)
+tOverlayRecord* cPictureMan::func_001F9E78(int index)
 {
     return &Pictures[124 + index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", copyPicture__14cUnknown1F8C98ii);
+INCLUDE_ASM("_Unknown/tu_001F8C98", copyPicture__11cPictureManii);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::copyPicture(int to, int from)
+void cPictureMan::copyPicture(int to, int from)
 {
     Pictures[to] = Pictures[from];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", setPicture__14cUnknown1F8C98iRC14tOverlayRecord);
+INCLUDE_ASM("_Unknown/tu_001F8C98", setPicture__11cPictureManiRC14tOverlayRecord);
 #ifdef SKIP_ASM
-void cUnknown1F8C98::setPicture(int index, const tOverlayRecord& picture)
+void cPictureMan::setPicture(int index, const tOverlayRecord& picture)
 {
     Pictures[index] = picture;
 }
@@ -702,10 +704,10 @@ INCLUDE_RODATA("_Unknown/tu_001F8C98", D_0039A600);
 
 INCLUDE_RODATA("_Unknown/tu_001F8C98", D_0039A608);
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", createSpareTextures__14cUnknown1F8C98);
+INCLUDE_ASM("_Unknown/tu_001F8C98", createSpareTextures__11cPictureMan);
 #ifdef SKIP_ASM
 // 98.2%, see doc/problematic_functions.md
-void cUnknown1F8C98::createSpareTextures()
+void cPictureMan::createSpareTextures()
 {
     char* data = new ("dummy", 0x10) char[0x4000];
     for (int i = 0; i < 10; i++) {
@@ -718,6 +720,6 @@ void cUnknown1F8C98::createSpareTextures()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$setFrontEndPictures__14cUnknown1F8C98Pv);
+INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$setFrontEndPictures__11cPictureManPv);
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);

@@ -4,7 +4,7 @@
 #include "ui/uidef.h"
 
 class cBoarder;
-class tAIUnknownEntry;
+class tRosterEntry;
 
 // The front end's character thing (unit `fe/fe3dcharacter`): a rider shown in a menu. The class name, base and
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
@@ -87,7 +87,7 @@ public:
     /* 0xA1 */ char Unknown0A1;
     /* 0xA4 */ int Unknown0A4;
     // Descriptive name: The roster entry the rider's model is loaded with.
-    /* 0xA8 */ tAIUnknownEntry* Entry; // what the boarder is loaded with
+    /* 0xA8 */ tRosterEntry* Entry; // what the boarder is loaded with
     // Descriptive name: The rider object that is drawn.
     /* 0xAC */ cBoarder* Boarder;
     // Descriptive name: Which rider it is.

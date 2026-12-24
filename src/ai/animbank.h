@@ -151,9 +151,10 @@ public:
 };
 
 // The animation manager at gAnimBankMan. Each entry points back to the shared bank.
-class cAIUnknown3211A8 {
+// Descriptive name: The manager of the animation banks.
+class cAnimBankMan {
 public:
-    cAIUnknown3211A8();
+    cAnimBankMan();
     // Descriptive name: frees the animations' memory.
     void purge();
     // Descriptive name: takes memory for the animations of all banks.
@@ -192,7 +193,7 @@ public:
     /* 0x724 */ tAnimBankEntry Entries[0x1BE];
 };
 // Descriptive name: The manager of the animation banks.
-extern cAIUnknown3211A8 gAnimBankMan;
+extern cAnimBankMan gAnimBankMan;
 // Descriptive name: The path of the archive of the animations.
 extern char kAnimArchiveFilename[]; // "data/char/anm.big"; bx/appman's cApplication::InitOnce opens it too
 

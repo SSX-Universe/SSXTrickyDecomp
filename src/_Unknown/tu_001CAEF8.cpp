@@ -18,9 +18,9 @@ extern tParticleTexture kParticleTextures[38];
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cEffectsLoader);
 #ifdef SKIP_ASM
-cUnknown1CAEF8::cUnknown1CAEF8()
+cEffectsLoader::cEffectsLoader()
 {
     void* file = REAL__loadfileadr_("data/textures/particle.ssh", 0x10);
     for (int i = 0; i < 38; i++) {
@@ -37,7 +37,7 @@ cUnknown1CAEF8::cUnknown1CAEF8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cUnknown1CAEF8);
+INCLUDE_ASM("_Unknown/tu_001CAEF8", _GLOBAL_$I$__14cEffectsLoader);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

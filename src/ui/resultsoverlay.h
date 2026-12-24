@@ -268,8 +268,8 @@ public:
 struct tHiScoreRecord {
     /* 0x00 */ int Unknown00; // the player's pad, -1 ends the list
     /* 0x04 */ int Unknown04;
-    /* 0x08 */ tAIUnknownCoursePart* Unknown08;
-    /* 0x0C */ tAIUnknownCourseEntry* Unknown0C; // the player's entry in it
+    /* 0x08 */ tRecordTable* Unknown08;
+    /* 0x0C */ tRecordEntry* Unknown0C; // the player's entry in it
 };
 // Descriptive name: The records the riders of the race have beaten.
 extern tHiScoreRecord gBeatenRecords[];

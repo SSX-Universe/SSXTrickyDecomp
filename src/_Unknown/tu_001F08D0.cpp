@@ -83,23 +83,23 @@ void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", __14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", __14cValueTimeline);
 #ifdef SKIP_ASM
-cUnknown1F0E58::cUnknown1F0E58()
+cValueTimeline::cValueTimeline()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", _$_14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", _$_14cValueTimeline);
 #ifdef SKIP_ASM
-cUnknown1F0E58::~cUnknown1F0E58()
+cValueTimeline::~cValueTimeline()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", update__14cValueTimeline);
 #ifdef SKIP_ASM
-bool cUnknown1F0E58::update()
+bool cValueTimeline::update()
 {
     int count = 0;
     Frames++;
@@ -118,9 +118,9 @@ bool cUnknown1F0E58::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cUnknown1F0E58);
+INCLUDE_ASM("_Unknown/tu_001F08D0", getValue__14cValueTimeline);
 #ifdef SKIP_ASM
-float cUnknown1F0E58::getValue()
+float cValueTimeline::getValue()
 {
     switch (Type) {
     case RECORDTYPE_UP:
@@ -179,7 +179,7 @@ void cUnknown1F10C0::addRecord(int id, int start, int rate, int type, int base, 
     Records[NumRecords].Base = base;
     Records[NumRecords].End = end;
     Records[NumRecords].Rate = static_cast<float>(rate);
-    Records[NumRecords].Type = static_cast<eUnknown1F0E58Type>(type);
+    Records[NumRecords].Type = static_cast<eValueTimelineType>(type);
     if (LastStep < Records[NumRecords].Start) {
         LastStep = Records[NumRecords].Start;
     }

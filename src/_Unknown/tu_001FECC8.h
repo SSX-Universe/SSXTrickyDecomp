@@ -12,9 +12,9 @@ struct tTransitionValue {
 
 // The screen's transitions, which the application keeps at 0x72C: its allocation is tagged "Transition Man" (SSX 3 has a
 // cTransitionMan, built differently). The members' names are descriptive. Size 0x7C.
-class cAIUnknown72C {
+class cTransitionMan {
 public:
-    cAIUnknown72C();
+    cTransitionMan();
     // Descriptive name: Advances the screen fade and the squeeze.
     void update(); // the step of a frame
     // Descriptive name: Draws the screen fade.
@@ -49,6 +49,6 @@ public:
 
 // Squeezes the picture; it takes this long.
 // Descriptive name: Starts to squeeze the picture on the screen.
-void startSqueeze(cAIUnknown72C* obj, float value);
+void startSqueeze(cTransitionMan* obj, float value);
 
 #endif /* UNKNOWN_TU_001FECC8_H */

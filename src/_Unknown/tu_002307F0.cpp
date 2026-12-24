@@ -187,9 +187,9 @@ INCLUDE_ASM("_Unknown/tu_002307F0", LoadNarratorBreakpoints__8cBXAudioPCc);
 void cBXAudio::LoadNarratorBreakpoints(const char* name)
 {
     Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
-    Unknown7DC0 = new ("NarrSpeechSamples", 0) tAudioUnknown7C[15];
+    Unknown7DC0 = new ("NarrSpeechSamples", 0) tSpokenSequence[15];
     Unknown7DC4 = 0;
-    MEM_clear(Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
+    MEM_clear(Unknown7DC0, 15 * sizeof(tSpokenSequence));
     FileParser parser(kpNarratorScriptFilename, 0x10);
     for (int pass = 0; pass < 2; pass++) {
         const char* suffixes[5] = {"_ENG", "_ENG", "_GER", "_FRE", "_JAP"};
@@ -207,7 +207,7 @@ void cBXAudio::LoadNarratorBreakpoints(const char* name)
         }
         if (parser.FindSection(section)) {
             while (!parser.IsEOF()) {
-                tAudioUnknown7C* line = &Unknown7DC0[Unknown7DC4++];
+                tSpokenSequence* line = &Unknown7DC0[Unknown7DC4++];
                 int count = 0;
                 char* id = parser.GetName();
                 sscanf(id, "%d", &line->Unknown00);
@@ -290,7 +290,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", PlayNarratorLines__FP8cBXAudioi);
 // Descriptive name: Requests the narrator lines listed under this id.
 void PlayNarratorLines(cBXAudio* audio, int id)
 {
-    tAudioUnknown7C* line = 0;
+    tSpokenSequence* line = 0;
     for (int i = 0; i < audio->Unknown7DC4; i++) {
         if (audio->Unknown7DC0[i].Unknown00 == id) {
             line = &audio->Unknown7DC0[i];
@@ -508,11 +508,11 @@ INCLUDE_ASM("_Unknown/tu_002307F0", GetResultBits__FP8cBXAudioi);
 int GetResultBits(cBXAudio* audio, int id)
 {
     int result = 0;
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
-    tAIUnknown3264* results = &D_0032B390.Unknown3264;
+    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceResults* results = &D_0032B390.Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].SlotId == id) {
-            tAIUnknown3294* rider = &results->Records[i];
+            tRiderResult* rider = &results->Records[i];
             int low = 0;
             int high = 0;
             int first = 0;
@@ -623,8 +623,8 @@ int SayRaceResult(cBXAudio* audio)
     }
     int place = -1;
     int id = -1;
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
-    tAIUnknown3264* results = &D_0032B390.Unknown3264;
+    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceResults* results = &D_0032B390.Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         int current = roster->Entries[results->Order[i]].SlotId;
         if (current >= 0) {
@@ -702,7 +702,7 @@ int SayShowoffResult(cBXAudio* audio)
     if (audio->ReplayMode()) {
         return 0;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Count >= 2) {
         return 0;
     }
@@ -746,11 +746,11 @@ void cBXAudio::SayResultsScreen()
         func_00230610(2);
         SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
     }
-    tAIUnknownTable* table = &D_0032B390;
+    cGameData* table = &D_0032B390;
     const int language = GetSpeechLanguageMask(this);
     int kind = 2;
-    tAIUnknownRoster* roster = table->getRoster();
-    tAIUnknown3264* results = &table->Unknown3264;
+    tRaceRoster* roster = table->getRoster();
+    tRaceResults* results = &table->Unknown3264;
     if (roster->Mode == 4) {
         int id = -1;
         int found = 0;
@@ -831,7 +831,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", SayNextRace__8cBXAudio);
 void cBXAudio::SayNextRace()
 {
     SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if ((roster->Mode == 4 || roster->Mode == 2) && D_0032B390.countPlayers() < 2) {
         if (!SPEECH_IsReady(0)) {
             func_00230610(2);
@@ -850,7 +850,7 @@ void cBXAudio::SayNextRace()
         int enemies = 0;
         for (int i = 0; i < roster->Count; i++) {
             if (roster->Entries[i].SlotId == -1) {
-                const tAIUnknownEntry20& opinion = roster->Entries[i].Opinions[entry];
+                const tOpinion& opinion = roster->Entries[i].Opinions[entry];
                 float feeling = opinion.Unknown0;
                 if (feeling > 80.0f) {
                     friends++;
@@ -923,7 +923,7 @@ void cBXAudio::SayUnlocked()
     }
     const int language = GetSpeechLanguageMask(this);
     int count = gNumPrizes;
-    const tAIUnknown335400* entries = gPrizes;
+    const tPrize* entries = gPrizes;
     for (int i = 0; i < count; i++) {
         if (entries[i].Unknown04 < 0) {
             continue;
@@ -2201,7 +2201,7 @@ void SayEventStart(cBXAudio* audio)
     if (!ShouldSay(audio, 5)) {
         return;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode != 6 && !audio->ReplayMode()) {
         int round;
         int event;
@@ -2505,7 +2505,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", SayWipeout__8cBXAudioP8cBoarder);
 void cBXAudio::SayWipeout(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
-        tAIUnknownRoster* roster = D_0032B390.getRoster();
+        tRaceRoster* roster = D_0032B390.getRoster();
         if (roster->Mode != 6 && rider == GetFocusRider(-1)) {
             if (ShouldSay(this, 8)) {
                 func_0022EBB8(func_00233B70(rider));
@@ -2549,7 +2549,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__8cBXAudioP8cBoarder);
 void cBXAudio::func_00233EE0(cBoarder* rider)
 {
     if (rider->FinishTime < 0 && !ReplayMode()) {
-        tAIUnknownRoster* roster = D_0032B390.getRoster();
+        tRaceRoster* roster = D_0032B390.getRoster();
         if (roster->Mode != 6 && rider->Unknown41C == 1) {
             Unknown6E6C[rider->ViewIndex]++;
             if (rider == GetFocusRider(-1) && ShouldSay(this, 0xB) && roster->Mode >= 2 &&

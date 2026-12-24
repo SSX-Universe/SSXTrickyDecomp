@@ -289,7 +289,7 @@ INCLUDE_RODATA("object/splinepathnode", _vt$15cSplinePathNode);
 
 INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
 
-INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
+INCLUDE_ASM("object/splinepathnode", _$_13cSplineCursor);
 
 INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
 

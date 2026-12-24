@@ -34,8 +34,8 @@ void cFinishLineControl::update(const tControlCmd& cmd)
     case 2:
         Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || RiderAnim.isCurrentAnimEndFlag(0)) {
-            tAIUnknownTable& data = D_0032B390;
-            tAIUnknownRoster& roster = data.Roster;
+            cGameData& data = D_0032B390;
+            tRaceRoster& roster = data.Roster;
             if (roster.Mode == 5 || roster.Mode == 3) {
                 if (getShowoffMedal(RiderMetrix.Totals.TotalPoints, roster.Course) == 3) {
                     scheduleBadReaction(1);

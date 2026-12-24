@@ -99,7 +99,7 @@ public:
     void resetToPath(float time);
     // Descriptive name: the turn that makes the rider stand on the predicted landing and look along his way.
     void getAirTurn(t4Vector& axis, float& angle);
-    bool doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse);
+    bool doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse);
     void doBump(const t4Vector& normal, int arg);
     void turnFromCollision(const t4Vector& normal);
     void checkObjectCollisions();
@@ -156,7 +156,7 @@ public:
     void waitAtGate(int flag);
     void setControlState(eControlState state);
     // Descriptive name: gives the rider his number and his roster entry.
-    void setEntry(int count, tAIUnknownEntry* entry);
+    void setEntry(int count, tRosterEntry* entry);
     float getTotalPathDistance();
     bool func_0011F430();
     void func_0011F440(int value);
@@ -272,9 +272,9 @@ public:
     /* 0x794 */ int Unknown794; // the same
     /* 0x798 */ float LastLandSpeed; // the landing and wipeout sounds take their volume from it
     // Descriptive name: The rider's model: its skeletons, its parts and their meshes.
-    /* 0x79C */ cAIUnknown79C Model;
+    /* 0x79C */ cBoarderModel Model;
     /* 0x46C0 */ cAIUnknown46C0 RiderAnim;
-    /* 0x4838 */ cAIUnknown4838 Unknown4838;
+    /* 0x4838 */ cBoarderTextures Unknown4838;
     // Descriptive name: The matrix that places the board in the world.
     /* 0x4A60 */ t4Matrix BoardMatrix;
     // Descriptive name: The matrix that places the rider in the world.
@@ -286,7 +286,7 @@ public:
     /* 0x57A4 */ cAIPath* AIPath;
     /* 0x57A8 */ char Unknown57A8[8];
     /* 0x57B0 */ cAirPredictor AirPredictor;
-    /* 0x5820 */ cAIUnknown5820 RiderMetrix;
+    /* 0x5820 */ cRiderMetrix RiderMetrix;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;
     /* 0x5AE8 */ int mWipeoutSlideHandle;

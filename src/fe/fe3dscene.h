@@ -100,11 +100,12 @@ class cUnknown23BB70;
 class cVideoStreamMan;
 class cFE3DStateVideo;
 
-// The stack of open screens (unnamed; cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
+// The stack of open screens (cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
 // update destroys it. Size 0x48.
-class cFE3DUnknown2759F0 {
+// Descriptive name: The stack of the open screens.
+class cFE3DStateStack {
 public:
-    ~cFE3DUnknown2759F0();
+    ~cFE3DStateStack();
     // Descriptive name: Lays out the widgets of every open screen.
     void formatStates();
     // Descriptive name: Updates the top state, then destroys the closed ones.
@@ -197,7 +198,7 @@ public:
     // Descriptive name: The sounds of the front end.
     /* 0xA4 */ cFE3DSoundBase* Sound;
     // Descriptive name: The stack of the open screens.
-    /* 0xA8 */ cFE3DUnknown2759F0 StateStack; // the open screens
+    /* 0xA8 */ cFE3DStateStack StateStack; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
     // Descriptive name: The screen that plays a movie instead of the scene, 0 for none.

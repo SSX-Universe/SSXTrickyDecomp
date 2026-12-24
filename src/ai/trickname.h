@@ -21,12 +21,13 @@ struct tTrickNameDef {
 };
 
 // A trick of the lessons (an entry of the table gTrickKeys). Size 0x1C.
-struct tUnknown31E210 {
+// Descriptive name: A trick of the lessons, an entry of gTrickKeys.
+struct tTrickKey {
     /* 0x00 */ tTrickNameDef Name;
     /* 0x08 */ char Unknown08[0x14];
 };
 // Descriptive name: a trick of the tutorial's trick file, to read.
-const tUnknown31E210* getTrickDef(int page, int index);
+const tTrickKey* getTrickDef(int page, int index);
 
 void gGenTrickName(char* destBuf, const tTrickNameDef* name);
 

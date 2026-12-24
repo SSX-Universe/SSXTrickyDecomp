@@ -30,17 +30,17 @@ Not found: no $f4 site has 0.5/-0.5 and a compare before it. What does precede i
 
 ## 4. Functions with `cvt.w.s $f4`
 
-Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__14cAIUnknown5820f and evCollectMultiplier__14cAIUnknown5820f match; requestCellsAround__8cAIWorldRC6t4vect got lower.
+Tested with the helper, uncommitted and reverted: OnUpdate__17cCountdownHandlerR3cAI, addTimeBonus__12cRiderMetrixf and evCollectMultiplier__12cRiderMetrixf match; requestCellsAround__8cAIWorldRC6t4vect got lower.
 
 Partials (20):
 
 | unit | function | sites | now |
 |---|---|---|---|
-| _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__14cAIUnknown5820` | 1 | 79.8% |
-| _Unknown/tu_001551C0 | `getCurTrickPoints__14cAIUnknown5820` | 1 | 78.5% |
-| _Unknown/tu_001551C0 | `addTimeBonus__14cAIUnknown5820f` | 4 | 61.5% |
-| _Unknown/tu_001551C0 | `func_00155C60__14cAIUnknown5820if` | 2 | 48.8% |
-| _Unknown/tu_001551C0 | `evCollectMultiplier__14cAIUnknown5820f` | 4 | 69.5% |
+| _Unknown/tu_001551C0 | `getCurTrickPointsWithMult__12cRiderMetrix` | 1 | 79.8% |
+| _Unknown/tu_001551C0 | `getCurTrickPoints__12cRiderMetrix` | 1 | 78.5% |
+| _Unknown/tu_001551C0 | `addTimeBonus__12cRiderMetrixf` | 4 | 61.5% |
+| _Unknown/tu_001551C0 | `func_00155C60__12cRiderMetrixif` | 2 | 48.8% |
+| _Unknown/tu_001551C0 | `evCollectMultiplier__12cRiderMetrixf` | 4 | 69.5% |
 | ai/ai | `OnUpdate__17cCountdownHandlerR3cAI` | 1 | 91.9% |
 | ai/aiworld | `requestCellsAround__8cAIWorldRC6t4vect` | 2 | 57.1% |
 | ai/boarder | `updateGridCell__8cBoarder` | 2 | 35.9% |
@@ -69,8 +69,8 @@ No C++ body yet (53):
 | _Unknown/tu_00198810 | `signal__15cAnimObjectNodeif` | 1 |
 | _Unknown/tu_001C7E90 | `func_001C9740` | 2 |
 | _Unknown/tu_001EA408 | `drawSun` | 1 |
-| _Unknown/tu_002008F8 | `renderPatches__FP17cObjUnknown346488` | 4 |
-| _Unknown/tu_0025EC60 | `listGroupsNear__FP17cObjUnknown346488PC14cAIUnknownViewi` | 2 |
+| _Unknown/tu_002008F8 | `renderPatches__FP11cCourseData` | 4 |
+| _Unknown/tu_0025EC60 | `listGroupsNear__FP11cCourseDataPC11cRenderViewi` | 2 |
 | bx/text_00127298 | `render__21cAIUnknown3E0Part1C20` | 1 |
 | bx/text_00194138 | `draw` | 2 |
 | bx/text_00194138 | `draw` | 2 |
@@ -109,7 +109,7 @@ No C++ body yet (53):
 | sound/bxaudio | `func_00216D58` | 16 |
 | sound/bxaudio | `Lift` | 16 |
 | sound/bxaudio | `GetSlipSpeed__FP8cBoarder` | 1 |
-| sound/bxaudio | `RunBoardProgram__FP15tAudioUnknown50P8cBoarderPiT2` | 4 |
+| sound/bxaudio | `RunBoardProgram__FP10tBoardProgP8cBoarderPiT2` | 4 |
 | ui/hudoverlay | `drawPictures` | 1 |
 | ui/hudoverlay | `updateOverlay__11cHUDOverlay` | 4 |
 | ui/overlayman | `func_001B0998` | 1 |

@@ -137,7 +137,7 @@ INCLUDE_ASM("main/loadscreens", drawText__12cStartScreenPCUsii);
 #ifdef SKIP_ASM
 void cStartScreen::drawText(const unsigned short* text, int buttons, int centred)
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     box->setRect(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->addText(text);
     box->setLineHeight(box->LineHeight + 4.0f);
@@ -156,7 +156,7 @@ INCLUDE_ASM("main/loadscreens", func_00183660__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::func_00183660()
 {
-    cUnknown195FF0* box = &Text;
+    cTextBlock* box = &Text;
     box->setRect(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->clearText();
     box->addText(appText(0x15E));

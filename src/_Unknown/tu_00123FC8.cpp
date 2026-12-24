@@ -55,8 +55,8 @@ void cBoarder::checkOpponentCollisions()
     t4Vector position;
     t4Vector normal;
     cBoarder* other;
-    tAIUnknownSlot* mine;
-    tAIUnknownSlot* theirs;
+    tOpponentInfo* mine;
+    tOpponentInfo* theirs;
     float mass;
     float otherMass;
     float impulse;
@@ -170,10 +170,10 @@ void cBoarder::checkOpponentCollisions()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123FC8", doOpponentCollision__8cBoarderP8cBoarderP14tAIUnknownSlotRC8t4Vectorf);
+INCLUDE_ASM("_Unknown/tu_00123FC8", doOpponentCollision__8cBoarderP8cBoarderP13tOpponentInfoRC8t4Vectorf);
 #ifdef SKIP_ASM
 // Gives the rider an impulse from another one; returns whether it threw him (SSX 3's cRider::doOpponentCollision).
-bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse)
+bool cBoarder::doOpponentCollision(cBoarder* other, tOpponentInfo* slot, const t4Vector& direction, float impulse)
 {
     float angle = minradian(Heading - slot->Theta);
     float hardness = EA::Math::fAbs(impulse);

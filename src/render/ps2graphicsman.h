@@ -124,7 +124,7 @@ public:
         const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
-    virtual void DrawCharShadowModel(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
+    virtual void DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour);
     // slot 95 is the base class's
     virtual void* getCurrentFrameCount();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats

@@ -11,7 +11,7 @@
 #include "math/vector.h"
 
 class cBoarder;
-struct tAudioUnknown7C;
+struct tSpokenSequence;
 struct tInstanceRecord;
 class cWipeOutMotion; // the rider's wipeout motion (RTTI name, ai/boarderhandler.h)
 
@@ -29,11 +29,11 @@ enum eAudioUnknown3844 {
     AUDIO_UNKNOWN3844_1
 };
 
-// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by RunBoardProgram, which sets
+// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes): read by RunBoardProgram, which sets
 // a rider's sound volume and pitch from it.
-struct tAudioUnknown50 {
-    tAudioUnknown50() : Code(0), CodePos(0), StackDepth(0) {}
-    ~tAudioUnknown50() { delete Code; }
+struct tBoardProg {
+    tBoardProg() : Code(0), CodePos(0), StackDepth(0) {}
+    ~tBoardProg() { delete Code; }
     void Free() { delete Code; Code = 0; }
 
     // Descriptive name: The bytes of the compiled program.
@@ -461,11 +461,11 @@ public:
     /* 0x7454 */ int Unknown7454;
     /* 0x7458 */ int Unknown7458; // a sound of bank 5
     // The programs of HandleGlide, HandleAIGlide and HandleCarve, one per surface type.
-    /* 0x745C */ tAudioUnknown50 Unknown745C[10];
-    /* 0x777C */ tAudioUnknown50 Unknown777C[10];
-    /* 0x7A9C */ tAudioUnknown50 Unknown7A9C[10];
+    /* 0x745C */ tBoardProg Unknown745C[10];
+    /* 0x777C */ tBoardProg Unknown777C[10];
+    /* 0x7A9C */ tBoardProg Unknown7A9C[10];
     /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
-    /* 0x7DC0 */ tAudioUnknown7C* Unknown7DC0; // an array of Unknown7DC4 entries
+    /* 0x7DC0 */ tSpokenSequence* Unknown7DC0; // an array of Unknown7DC4 entries
     /* 0x7DC4 */ int Unknown7DC4;
     /* 0x7DC8 */ int Unknown7DC8; // the last handle queued
     /* 0x7DCC */ unsigned int Unknown7DCC; // flags

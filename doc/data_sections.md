@@ -139,7 +139,7 @@ Not moved yet, and why:
 values of local arrays and structs, vtables) only exist in `obj/current`. SSX 3 is the same: `INCLUDE_RODATA` supplies
 them until the unit links its compiled object (stage B, `config/linked_cxx.txt`). So a unit whose functions all match
 still keeps them in asm. Several of the biggest `INCLUDE_RODATA` symbols are of this kind: the local arrays of
-`cPrewindControl::playPrewindAnim` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cAIUnknown32ECF0`'s
+`cPrewindControl::playPrewindAnim` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cRaceOpening`'s
 constructor (`D_0037AB50`).
 
 **What can.** A named `const` table, one the C++ declares `extern` and reads. Define it outside `SKIP_ASM`, in place

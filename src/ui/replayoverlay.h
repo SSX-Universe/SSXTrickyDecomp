@@ -11,14 +11,16 @@ class cBoarder;
 class cFont;
 
 // A picture of the full button list, from the list's middle. Size 0xC.
-struct tUnknown33F0B0 {
+// Descriptive name: A picture of the full button list.
+struct tButtonListPicture {
     /* 0x0 */ float X;
     /* 0x4 */ float Y;
     /* 0x8 */ int Picture;
 };
 
 // A text of the full button list, with the lines from it to its button. Size 0x20.
-struct tUnknown33F150 {
+// Descriptive name: A text of the full button list with the lines to its button.
+struct tButtonListText {
     /* 0x00 */ float X;
     /* 0x04 */ float Y;
     /* 0x08 */ int Text;
@@ -89,9 +91,9 @@ public:
     /* 0x370 */ int Unknown370; // the width of the title
     /* 0x374 */ int Unknown374; // the height of the title's font
     // Descriptive name: What the replay holds, filled by fillSaveInfo.
-    /* 0x378 */ cUnknown1956B0 SaveInfo; // what the replay holds
+    /* 0x378 */ cReplaySaveInfo SaveInfo; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
-    /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow
+    /* 0x430 */ cHighlightPlaylist Unknown430; // the slots the replay is told to follow
     // Descriptive name: How many ticks the view covers.
     /* 0x460 */ int ViewTicks; // how many ticks the close view covers
     // Descriptive name: The first tick of the view.

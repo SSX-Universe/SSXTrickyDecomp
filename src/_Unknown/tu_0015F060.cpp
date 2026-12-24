@@ -263,7 +263,7 @@ void cAIUnknown46C0::setupAnimation()
         }
     }
     for (int i = 0; i < Rider->Model.getNumSkeletons(); i++) {
-        cAIUnknown7C0* skeleton = Rider->Model.getSkeleton(i);
+        cBoarderSkeleton* skeleton = Rider->Model.getSkeleton(i);
         int id = skeleton->Unknown384;
         skeleton->reset();
         for (int j = 0; j < count; j++) {

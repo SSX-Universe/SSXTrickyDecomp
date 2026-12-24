@@ -12,7 +12,8 @@
 
 // A line that is spoken as several sentences: its number, then the numbers of the sentences (-1 queues a pause), ended
 // by a zero. Size 0x7C.
-struct tAudioUnknown7C {
+// Descriptive name: A line that is spoken as several sentences.
+struct tSpokenSequence {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04[30];
 };

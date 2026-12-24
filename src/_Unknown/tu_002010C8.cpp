@@ -1,7 +1,8 @@
 #include "common.h"
 
 // The texture files of a rider's head and helmet.
-struct tUnknown341CE8 {
+// Descriptive name: The texture files of a rider's head and helmet.
+struct tHeadTextureFiles {
     const char* Unknown0;
     const char* Unknown4;
 };
@@ -22,10 +23,10 @@ struct tUnknown341CE8 {
 extern const char* kBodyModelFilenames[];
 extern const char* kHeadModelFilenames[];
 extern const char* kpBoardModelFilename;
-extern tUnknown341CE8 kHeadTextureFilenames[];
-extern tUnknown341CE8 kBoardModelFiles[];
+extern tHeadTextureFiles kHeadTextureFilenames[];
+extern tHeadTextureFiles kBoardModelFiles[];
 extern const char* kBoardTextureFilenames[];
-void resetBoards(cAIUnknown79C* model);
+void resetBoards(cBoarderModel* model);
 #endif
 
 #include "_Unknown/tu_002010C8_data.inc"
@@ -53,10 +54,10 @@ void cBdrLoad::func_00201118(const char* name, tCharModel* model, cMdfArchive* f
 
 INCLUDE_ASM("_Unknown/tu_002010C8", buildBoarder__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
-// Descriptive name: sets the model the shadow is drawn with (cAIUnknown79C, beside setLoaded).
+// Descriptive name: sets the model the shadow is drawn with (cBoarderModel, beside setLoaded).
 // Retail keeps the address of rider->Model for it, not the rider's: with the member set in place buildBoarder falls
 // to 99.96%.
-static inline void setShadowModel(cAIUnknown79C& models, tCharModel* model)
+static inline void setShadowModel(cBoarderModel& models, tCharModel* model)
 {
     models.ShadowModel = model;
 }
@@ -67,8 +68,8 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
     while (Unknown00 && !cAppMan::TheAppMan->GraphicsMan->IsRenderIdle()) {
     }
     cBoarder* rider = slot->Boarder;
-    tAIUnknownEntry* entry = rider->Entry;
-    cAIUnknown4838* textures = &rider->Unknown4838;
+    tRosterEntry* entry = rider->Entry;
+    cBoarderTextures* textures = &rider->Unknown4838;
     if (slot->Flags.has8()) {
         rider->initAnimation();
         cMdfArchive character;
@@ -173,11 +174,11 @@ void cBdrLoad::func_00201788(int wait)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", loadBoarder__8cBdrLoadP8cBoarderiG14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", loadBoarder__8cBdrLoadP8cBoarderiG17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void cBdrLoad::loadBoarder(cBoarder* rider, int arg, tUnknown201A98 flags)
+void cBdrLoad::loadBoarder(cBoarder* rider, int arg, tBoarderLoadFlags flags)
 {
-    tAIUnknownEntry* entry = rider->Entry;
+    tRosterEntry* entry = rider->Entry;
     tBdrLoadSlot data;
     tBdrLoadSlot* slot = &data;
     MEM_copy(&slot->Flags, &flags, sizeof(flags));
@@ -223,9 +224,9 @@ void cBdrLoad::loadBoarder(cBoarder* rider, int arg, tUnknown201A98 flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A38__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A38__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201A38()
+void tBoarderLoadFlags::func_00201A38()
 {
     Unknown0 = 1;
     Unknown8 = 1;
@@ -237,9 +238,9 @@ void tUnknown201A98::func_00201A38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A58__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A58__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201A58()
+void tBoarderLoadFlags::func_00201A58()
 {
     Unknown0 = 0xF;
     Unknown8 = 1;
@@ -251,9 +252,9 @@ void tUnknown201A98::func_00201A58()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A78__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A78__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201A78()
+void tBoarderLoadFlags::func_00201A78()
 {
     Unknown0 = 0xF;
     Unknown8 = 1;
@@ -265,9 +266,9 @@ void tUnknown201A98::func_00201A78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A98__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201A98__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201A98()
+void tBoarderLoadFlags::func_00201A98()
 {
     Unknown0 = 0xF;
     Unknown8 = 1;
@@ -279,9 +280,9 @@ void tUnknown201A98::func_00201A98()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201AB8__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201AB8__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201AB8()
+void tBoarderLoadFlags::func_00201AB8()
 {
     Unknown0 = 0xF;
     Unknown8 = 1;
@@ -293,9 +294,9 @@ void tUnknown201A98::func_00201AB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201AD8__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201AD8__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201AD8()
+void tBoarderLoadFlags::func_00201AD8()
 {
     Unknown0 = 1;
     Unknown8 = 0;
@@ -307,9 +308,9 @@ void tUnknown201A98::func_00201AD8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", func_00201B10__14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", func_00201B10__17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-void tUnknown201A98::func_00201B10()
+void tBoarderLoadFlags::func_00201B10()
 {
     Unknown0 = 1;
     Unknown8 = 0;
@@ -414,11 +415,11 @@ bool cAsyncBdrLoad::isLoaded(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002010C8", startLoad__13cAsyncBdrLoadP8cBoarderiG14tUnknown201A98);
+INCLUDE_ASM("_Unknown/tu_002010C8", startLoad__13cAsyncBdrLoadP8cBoarderiG17tBoarderLoadFlags);
 #ifdef SKIP_ASM
-int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tUnknown201A98 flags)
+int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tBoarderLoadFlags flags)
 {
-    tAIUnknownEntry* entry = rider->Entry;
+    tRosterEntry* entry = rider->Entry;
     for (int i = 0; i < 12; i++) {
         tBdrLoadSlot* slot = &Slots[i];
         if (slot->State == 0) {

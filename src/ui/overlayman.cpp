@@ -1647,7 +1647,7 @@ void cPauseMenuOverlay::onShow(int arg)
     func_001A8B70(2, 0.0f);
     Unknown7EC = 1;
     TrickBookPage =
-        reinterpret_cast<tAIUnknownSlotInfo*>(
+        reinterpret_cast<tRiderSetup*>(
             D_0032B390.func_00163F18(cAppMan::TheAppMan->Game->OverlayMan->Unknown0C))->getFirstNotDone();
     if (TrickBookPage == -1 || TrickBookPage >= 30) {
         TrickBookPage = getFirstOfPage(5);
@@ -1898,7 +1898,7 @@ void cPauseMenuOverlay::drawMainPage()
     float top = (480.0f - PanelHeight) * 0.5f;
     if (TrickBookOpen) {
         int id = cAppMan::TheAppMan->Game->OverlayMan->Unknown0C;
-        tAIUnknownSlotInfo* info = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(id));
+        tRiderSetup* info = reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(id));
         int level = info->countCompletePages();
         if (level == 6) {
             level = 5;
@@ -1965,7 +1965,7 @@ void cPauseMenuOverlay::updateMainPage()
     }
     if (TrickBookOpen) {
         int level =
-            reinterpret_cast<tAIUnknownSlotInfo*>(
+            reinterpret_cast<tRiderSetup*>(
                 D_0032B390.func_00163F18(cAppMan::TheAppMan->Game->OverlayMan->Unknown0C))->countCompletePages();
         if (level == 6) {
             level = 5;
@@ -2494,7 +2494,7 @@ void cPopFinishOverlay::updateOverlay()
                     int score = boarder->RiderMetrix.Totals.TotalPoints;
                     if (!(static_cast<float>(boarder->FinishTime) <= 0.0f)) {
                         usprintf(Entries[i].Unknown16, "%d", score);
-                        const tAIUnknownRoster* roster = D_0032B390.getRoster();
+                        const tRaceRoster* roster = D_0032B390.getRoster();
                         if (roster->Count < 2) {
                             switch (getShowoffMedal(score, roster->Course)) {
                             case 0:
@@ -2612,7 +2612,7 @@ void cPopFinishOverlay::renderFront()
     if (Entries[view].Unknown04 > 0) {
         return;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 7 && Entries[view].Unknown0C) {
         D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.scaleAlpha(Entries[view].Unknown38);
@@ -2821,8 +2821,8 @@ void cRaceResultsOverlay::func_001AF950()
     setColumnHeader(3, appText(0xE61));
     cResultsOverlay::Unknown08 = 4;
     cResultsOverlay::Unknown04 = D_0032B390.Roster.Count;
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
-    tAIUnknown3264* results = D_0032B390.getResults();
+    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceResults* results = D_0032B390.getResults();
     int i;
     int type = D_0032B390.getHeat();
     setTitle(gRaceResultsTitles[type]);
@@ -2932,8 +2932,8 @@ INCLUDE_ASM("ui/overlayman", func_001B0188__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::func_001B0188()
 {
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
-    tAIUnknown3264* results = D_0032B390.getResults();
+    tRaceRoster* roster = D_0032B390.getRoster();
+    tRaceResults* results = D_0032B390.getResults();
     float top = static_cast<tOverlayPicture*>(cBackdropOverlay::getOverlayPicture(0x37))->Unknown08 + 10.0f;
     if (D_0032B390.countPlayers() == 1) {
         setRowLayout(top + 7.0f + 23.0f + 39.0f, 18.0f);
@@ -3051,10 +3051,10 @@ INCLUDE_ASM("ui/overlayman", func_001B0998__19cRaceResultsOverlayP13tResultsRide
 int cRaceResultsOverlay::func_001B0998(tResultsRider* rider)
 {
     int group = rider->Unknown04;
-    tAIUnknownTable* table = &D_0032B390;
+    cGameData* table = &D_0032B390;
     int entry = table->findEntry(rider->Unknown00);
     int index = table->Roster.Entries[entry].Index;
-    tAIUnknown3294* stats = &table->getResults()->Records[index];
+    tRiderResult* stats = &table->getResults()->Records[index];
     setColumnText(group, 0, appText(0xDC4));
     setColumnText(group, 1, appText(0x1F6));
     setColumnText(group, 2, appText(0x1FB));
@@ -3077,7 +3077,7 @@ INCLUDE_ASM("ui/overlayman", func_001B0BB8__19cRaceResultsOverlay);
 // 96.0%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B0BB8()
 {
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     cResultsOverlay::Unknown44 = 0;
     Unknown14 = 363.0f;
     Unknown18 = 320.0f;
@@ -3123,7 +3123,7 @@ void cRaceResultsOverlay::func_001B0BB8()
         cResultsOverlay::Unknown34++;
     }
     for (i = 0; i < roster->Count; i++) {
-        const tAIUnknown3294& stats = *D_0032B390.Unknown3264.getRecord(roster->Entries[D_0032B390.findEntry(i)].Index);
+        const tRiderResult& stats = *D_0032B390.Unknown3264.getRecord(roster->Entries[D_0032B390.findEntry(i)].Index);
         gGenTrickName(gResultsRiders[i].Unknown08, &stats.Unknown74);
     }
     cResultsOverlay::Unknown08 = roster->Count * 3;
@@ -3140,7 +3140,8 @@ void cRaceResultsOverlay::func_001B0BB8()
         setRowLayout(140.0f, 3.0f);
         setColumnX(0, 20.0f);
         for (i = 0; i < roster->Count; i++) {
-            const tAIUnknown3294& stats = *D_0032B390.Unknown3264.getRecord(roster->Entries[D_0032B390.findEntry(i)].Index);
+            const tRiderResult& stats =
+                *D_0032B390.Unknown3264.getRecord(roster->Entries[D_0032B390.findEntry(i)].Index);
             if (stats.Unknown7C > best) {
                 UnknownD0[0] = i;
                 UnknownE8 = 1;
@@ -3211,8 +3212,8 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
     int first = line;
     int entry = D_0032B390.findEntry(rider->Unknown00);
     int index = D_0032B390.Roster.Entries[entry].Index;
-    tAIUnknown3264* results = &D_0032B390.Unknown3264;
-    tAIUnknown3294* stats = &results->Records[index];
+    tRaceResults* results = &D_0032B390.Unknown3264;
+    tRiderResult* stats = &results->Records[index];
     setColumnText(group, line++, appText(0xDE6));
     setColumnText(group, line++, appText(0x1F8));
     setColumnText(group, line++, appText(0x202));
@@ -3331,7 +3332,7 @@ void cRaceResultsOverlay::setMedalText()
     const unsigned short* worse = appText(0x246);
     const unsigned short* best = appText(0x247);
     const unsigned short* none = appText(0x249);
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     int place = D_0032B390.getMedal(roster->Mode, roster->Course);
     if (place == 3) {
         copyText(Unknown20, none);
@@ -3419,7 +3420,7 @@ INCLUDE_ASM("ui/overlayman", func_001B2158__19cRaceResultsOverlayP13tResultsRide
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, float x, float y, float width, float height, int align)
 {
-    cUnknown195FF0 text;
+    cTextBlock text;
     const unsigned short* title = appText(0x1F9);
     text.setFont(cScreenOverlay::Unknown04);
     text.init();
@@ -3468,8 +3469,8 @@ void cRaceResultsOverlay::renderFront()
         return;
     }
     cResultsOverlay::renderFront();
-    tAIUnknown3264* results = D_0032B390.getResults();
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceResults* results = D_0032B390.getResults();
+    tRaceRoster* roster = D_0032B390.getRoster();
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     D_00337FE8.scaleAlpha(cBackdropOverlay::TextAlpha);
     if (UnknownC8) {
@@ -3565,7 +3566,7 @@ void cRaceResultsOverlay::renderFront()
             formatSignedTime(differences[i], difference);
             cScreenOverlay::Unknown04->textShadowed(0.92f, 430.0f, i * 25.0f + 200.0f, difference);
         }
-        cUnknown195FF0 message;
+        cTextBlock message;
         message.setFont(cScreenOverlay::Unknown04);
         message.init();
         message.setScale(0.8f, 0.8f);
@@ -3583,7 +3584,7 @@ void cRaceResultsOverlay::renderFront()
         }
     }
     if (Unknown20[0]) {
-        cUnknown195FF0 message;
+        cTextBlock message;
         message.setFont(cScreenOverlay::Unknown04);
         message.init();
         message.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
@@ -3765,7 +3766,7 @@ void cViewHiScoresOverlay::onShow(int arg)
     for (int i = 0; i < 8; i++) {
         gResultsColumnColours[i] = kResultsColourNone;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode != 7) {
         setColumnHeader(0, appText(0xE5F));
         setColumnHeader(1, appText(0xE5D));
@@ -3774,7 +3775,7 @@ void cViewHiScoresOverlay::onShow(int arg)
     }
     int mode = roster->Mode;
     cResultsOverlay::Unknown08 = 4;
-    tAIUnknownCoursePart* part = 0;
+    tRecordTable* part = 0;
     switch (mode) {
     case 3:
     case 5:
@@ -3798,7 +3799,7 @@ void cViewHiScoresOverlay::onShow(int arg)
         gResultsColumnColours[i] = kResultsColourNone;
     }
     for (int i = 0; i < part->Count; i++) {
-        tAIUnknownCourseEntry* entry = &part->Entries[i];
+        tRecordEntry* entry = &part->Entries[i];
         gResultsRowColours[i] = kResultsColourNone;
         setColumnText(0, i, i + 1);
         setColumnText(1, i, entry->Name);
@@ -3917,7 +3918,7 @@ void cNextRaceOverlay::func_001B4250()
         Unknown08 = 3;
     }
     Unknown054[0] = 0;
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 2 || roster->Mode == 9) {
         setTitle(appText(0x207));
         Unknown114 = appText(0x1C5);
@@ -3944,12 +3945,12 @@ void cNextRaceOverlay::func_001B44C0()
 {
     const char* points[3];
     char text[0x10];
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     setColumnX(0, 131.0f);
     setColumnX(1, 410.0f);
     Unknown08 = 1;
     Unknown04 = 0;
-    tAIUnknownCourseEntry* entry = D_0032B390.getRecords(1, roster->Course)->Entries;
+    tRecordEntry* entry = D_0032B390.getRecords(1, roster->Course)->Entries;
     formatText(Unknown054, appText(0xE3F), entry->Value);
     Unknown1D8 = 1;
     Unknown1DC = 50.0f;
@@ -3966,7 +3967,7 @@ void cNextRaceOverlay::func_001B44C0()
         setTitle(appText(0xE6E));
         Unknown114 = appText(0x1D4);
     }
-    tAIUnknownRoster* roster2 = D_0032B390.getRoster();
+    tRaceRoster* roster2 = D_0032B390.getRoster();
     int course = roster2->Course;
     const unsigned short* format = appText(0x185);
     if (roster2->Mode == 3 && roster2->Course == 6) {
@@ -4028,10 +4029,10 @@ INCLUDE_ASM("ui/overlayman", func_001B4890__16cNextRaceOverlay);
 #ifdef SKIP_ASM
 void cNextRaceOverlay::func_001B4890()
 {
-    tAIUnknownCourseEntry* entry = D_0032B390.getRecords(2, D_0032B390.Roster.Course)->Entries;
+    tRecordEntry* entry = D_0032B390.getRecords(2, D_0032B390.Roster.Course)->Entries;
     formatRaceTime(entry->Value, Unknown1E0);
     widenText(Unknown208, entry->Name);
-    tAIUnknown331EA8* rider = &gRiderRecords[entry->Rider];
+    tRiderRecord* rider = &gRiderRecords[entry->Rider];
     widenText(Unknown230, rider->Unknown04);
     setTitle(appText(0xE96));
     Unknown114 = appText(0xC75);
@@ -4061,7 +4062,7 @@ void cNextRaceOverlay::renderBack()
     } else {
         drawHeader(460.0f);
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (mode == 4 || mode == 2) {
         int line = 0;
         for (int i = 0; i < roster->Count; i++) {
@@ -4095,7 +4096,7 @@ INCLUDE_ASM("ui/overlayman", renderFront__16cNextRaceOverlay);
 #ifdef SKIP_ASM
 void cNextRaceOverlay::renderFront()
 {
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     float top = (480.0f - PanelHeight) * 0.5f + static_cast<tOverlayPicture*>(getOverlayPicture(0x37))->Unknown08;
     int mode = roster->Mode;
     if (mode == 7) {
@@ -4154,7 +4155,7 @@ void cNextRaceOverlay::renderFront()
         D_00337FE8.scaleAlpha(TextAlpha);
         cScreenOverlay::Unknown08->textShadowed(0.7f, 116.0f, 118.0f, Unknown054);
     }
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(cScreenOverlay::Unknown04);
     text.init();
     text.setScale(0.88f, 0.88f);
@@ -4285,7 +4286,9 @@ void cUnlockedOverlay::addUnlockLine(int kind, int slot)
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
         } else if (kind == 5) {
-            int rank = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(slot)))->countCompletePages();
+            int rank =
+                reinterpret_cast<tRiderSetup*>(D_0032B390.func_00163F18(D_0032B390.getSlotId(slot)))
+                    ->countCompletePages();
             formatText(gResultsText[0][NumLines], gUnlockedTexts[kind], UnlockCounts[slot][kind], rank);
             LinePictures[NumLines] = KindPictures[kind];
             NumLines++;
@@ -4322,7 +4325,7 @@ void cUnlockedOverlay::onShow(int arg)
     } else {
         Unknown1AC = D_0032B390.func_001618E0();
     }
-    const tAIUnknown335400* entries;
+    const tPrize* entries;
     int count = getPrizes(entries);
     for (i = 0; i < 4; i++) {
         Unknown1B0[i] = 0;
@@ -4456,7 +4459,7 @@ void cUnlockedOverlay::renderFront()
             y += 148.0f;
         }
     }
-    cUnknown19DEC0 typed;
+    cTextPrinter typed;
     typed.setFont(reinterpret_cast<cFont*>(cScreenOverlay::Unknown04));
     typed.setSound(1);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -4467,7 +4470,7 @@ void cUnlockedOverlay::renderFront()
         }
     }
     if (Unknown1A8 || Unknown1AC) {
-        cUnknown195FF0 text;
+        cTextBlock text;
         text.setFont(cScreenOverlay::Unknown04);
         text.init();
         text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
@@ -4556,7 +4559,7 @@ void cHiScoreRecordOverlay::onShow(int arg)
         gResultsColumnColours[i] = kResultsColourNone;
     }
     MEM_fill(Name, 0, 0xB);
-    tAIUnknownCoursePart* part = 0;
+    tRecordTable* part = 0;
     switch (D_0032B390.Roster.Mode) {
     case 3:
     case 5:
@@ -4673,9 +4676,9 @@ void cHiScoreRecordOverlay::renderFront()
         y += kNameEntryCellHeight;
     }
     if (mode == 7) {
-        tAIUnknownRoster* roster = D_0032B390.getRoster();
-        tAIUnknownCoursePart* part = D_0032B390.getRecords(2, roster->Course);
-        cUnknown195FF0 title;
+        tRaceRoster* roster = D_0032B390.getRoster();
+        tRecordTable* part = D_0032B390.getRecords(2, roster->Course);
+        cTextBlock title;
         title.setFont(cScreenOverlay::Unknown08);
         title.init();
         title.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
@@ -4805,7 +4808,7 @@ void cHiScoreRecordOverlay::updateOverlay()
             if (showNextRecord() == 0) {
                 int unlocked = 0;
                 int count = gNumPrizes;
-                const tAIUnknown335400* entries = gPrizes;
+                const tPrize* entries = gPrizes;
                 for (int i = 0; i < count; i++) {
                     if (entries[i].Unknown04 != 7) {
                         unlocked++;
@@ -4841,7 +4844,7 @@ INCLUDE_ASM("ui/overlayman", showNextRecord__21cHiScoreRecordOverlay);
 int cHiScoreRecordOverlay::showNextRecord()
 {
     tHiScoreRecord* record = &gBeatenRecords[Unknown110];
-    tAIUnknownCoursePart* part = record->Unknown08;
+    tRecordTable* part = record->Unknown08;
     if (Unknown110 > 0) {
         const char* name = D_0032B390.setPlayerName(cAppMan::TheAppMan->Game->OverlayMan->Unknown0C, Name);
         libc__strcpy_newlib_(Name, name);
@@ -4854,7 +4857,7 @@ int cHiScoreRecordOverlay::showNextRecord()
     MEM_fill(gResultsText, 0, sizeof(gResultsText));
     cAppMan::TheAppMan->Game->OverlayMan->setPad(record->Unknown00);
     for (int i = 0; i < record->Unknown08->Count; i++) {
-        tAIUnknownCourseEntry* entry = &part->Entries[i];
+        tRecordEntry* entry = &part->Entries[i];
         setColumnText(0, i, i + 1);
         if (entry == record->Unknown0C) {
             gResultsRowColours[i] = kResultsColourWhite;
@@ -4977,7 +4980,7 @@ void cSaveOverlay::drawSaving()
     drawBox(2, 104.0f, top - 0.5f, 412.0f, height);
     cFont* font = cAppMan::TheAppMan->MenuFont;
     unsigned short message[0x100];
-    cUnknown195FF0 text;
+    cTextBlock text;
     formatText(message, appText(0x1C3), mActiveTitleString);
     float width = font->textExtent(message, 0, 1.0f);
     if (width < 200.0f) {
@@ -5015,7 +5018,7 @@ void cSaveOverlay::drawCardWarning()
         message = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), 0xDEB);
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(cAppMan::TheAppMan->MenuFont);
     text.setAlign(1);
     text.setRect(128.0f, 312.0f, 384.0f, 96.0f);
@@ -5057,7 +5060,7 @@ void cSaveOverlay::drawSaveScreen()
     mpMemCard->GetDeviceName(mSelectedDevice, line, 0x80);
     float width = font->textExtent(line, 0, 1.0f);
     font->textShadowed(1.0f, 320.0f - width * 0.5f, y, line);
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(font);
     mpMemCard->GetStatus(line);
     width = font->textExtent(line, 0, 1.0f);
@@ -5134,7 +5137,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0x12);
     cFont* font = cAppMan::TheAppMan->MenuFont;
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(font);
     float textWidth = font->textExtent(title, 0, 1.0f);
     if (textWidth < 200.0f) {
@@ -5232,7 +5235,7 @@ void cSaveOverlay::drawMessage(const unsigned short* message)
     float boxWidth = width + 10.0f;
     float top = static_cast<int>(240.0f - height * 0.5f);
     float left = 320.0f - boxWidth * 0.5f;
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(font);
     text.setRect(left, top, boxWidth, height);
     text.setAlign(1);
@@ -5512,7 +5515,7 @@ void cPointDistributionOverlay::updateOverlay()
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(0xF, -1);
         if (D_0032B390.Unknown370C == 1) {
             D_0032B390.getRank(D_0032B390.getSlotId(0));
-            tAIUnknown331EA8* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
+            tRiderRecord* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
             D_0032B390.Unknown3260 = 0x30;
             cAppMan::TheAppMan->Game->Unknown54 = 1;
@@ -5607,13 +5610,13 @@ void cPointDistributionOverlay::renderFront()
         y += 19.0f;
     }
     char name[32];
-    tAIUnknown331EA8* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
+    tRiderRecord* rider = &gRiderRecords[D_0032B390.getRiderId(D_0032B390.getSlotId(0))];
     libc__strcpy_newlib_(name, rider->Unknown04);
     D_00337FE8.setColour(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
     cScreenOverlay::Unknown08->textCentred(1.3f, 320.0f, 113.0f, name);
     D_00337FE8.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     cScreenOverlay::Unknown08->textCentred(0.88f, 320.0f, 75.0f, appText(0xE50));
-    cUnknown195FF0 help;
+    cTextBlock help;
     help.setFont(cScreenOverlay::Unknown04);
     help.init();
     help.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
@@ -5630,7 +5633,7 @@ void cPointDistributionOverlay::renderFront()
         drawMenu(600.0f, 430.0f, 3, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 0, &enabled);
     } else {
         appText(0x197);
-        cUnknown195FF0 left;
+        cTextBlock left;
         left.setFont(cScreenOverlay::Unknown04);
         left.init();
         left.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
@@ -5737,7 +5740,7 @@ void cSelectNextVenueOverlay::onShow(int arg)
     Unknown560 = (480.0f - NumLines * (Unknown04->MaxCharHeight * 0.73f)) * 0.5f;
     float width = 0.0f;
     for (int i = 0; i < NumVenues; i++) {
-        const tAIUnknownRecord* record = &gVenueRecords[Venues[i]];
+        const tVenueRecord* record = &gVenueRecords[Venues[i]];
         widenText(LineTexts[i], record->Unknown04);
         float length = static_cast<unsigned int>(func_002FD260(record->Unknown04));
         if (width < length) {
@@ -5855,7 +5858,7 @@ void cSelectNextVenueOverlay::renderFront()
     D_00337FE8.scaleAlpha(TextAlpha);
     top += 7.0f;
     Unknown08->textShadowed(1.0f, 116.0f, top, appText(0xE4E));
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(Unknown08);
     text.init();
     text.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
@@ -6111,7 +6114,7 @@ void cSelectNextEventOverlay::renderFront()
     D_00337FE8.scaleAlpha(TextAlpha);
     top += 7.0f;
     Unknown08->textShadowed(1.0f, 116.0f, top, appText(0xE49));
-    cUnknown195FF0 text;
+    cTextBlock text;
     text.setFont(Unknown08);
     text.init();
     text.TextColour = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);

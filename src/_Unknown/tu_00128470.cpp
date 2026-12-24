@@ -131,7 +131,7 @@ bool cBoarder::updateGround()
     DigDir = GroundNormal % SlipDir;
     SnowOffset = (start - info.Ipos) * GroundNormal;
     Unknown2B0 = func_00128A18(GroundNormal, Forward);
-    HitType = static_cast<tUnknown2E0>(info.HitType);
+    HitType = static_cast<eHitType>(info.HitType);
     return true;
 }
 #endif
@@ -240,7 +240,7 @@ static inline void preRotate(t4Matrix& matrix, const t4Vector& axis, float angle
 }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cUnknown205018* bones)
+static inline t4Matrix* getMatrices(cBoarderModelPart* bones)
 {
     return bones ? bones->Matrices : 0;
 }

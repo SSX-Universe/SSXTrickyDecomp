@@ -18,16 +18,16 @@ int func_00161720(const cUnknown161720* first, const cUnknown161720* second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00161720", __15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00161720", __9cGameData);
 #ifdef SKIP_ASM
-tAIUnknownTable::tAIUnknownTable()
+cGameData::cGameData()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00161720", _$_15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00161720", _$_9cGameData);
 #ifdef SKIP_ASM
-tAIUnknownTable::~tAIUnknownTable()
+cGameData::~cGameData()
 {
 }
 #endif

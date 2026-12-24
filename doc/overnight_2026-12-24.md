@@ -5,7 +5,7 @@
 - **3f22144..d76605e:** the match-audit fixes.
   - The byte check (tools/check_bytes.py) is now part of the Matching status, and trailing padding allows one nop only.
   - The 12 hand-written static initialisers are now compiler-written: `ui/overlaycolours.h` includes, and the
-    cCourseResolveUnknown global. 14 symbols were renamed.
+    cCourseResolvers global. 14 symbols were renamed.
   - 10 of 11 .bss constants are fixed: file `static` puts them in .bss.
   - Steering locals and odd forms are fixed.
   - Matching is 7,708: 7,714 before the stricter check, then 7,698, then 7,708 after the fixes.
@@ -48,7 +48,7 @@ Stage B is started (item 13). Also accepted:
    needs `-G8` per unit (or a `section(".sdata")` attribute). Which do you want?
 10. **cCourseResolve::unknownInit()/unknownPurge()** (util/courseresolve.h) are two inline wrappers, inferred: retail
     calls the resolver member's virtuals through the vtable, which happens when they're called from inside an inline
-    method of the class (`this` there isn't known to be exact). Nothing names them. The cObjUnknown346488 constructor and
+    method of the class (`this` there isn't known to be exact). Nothing names them. The cCourseData constructor and
     destructor match with them. Keep them, or drop them and leave those two Partial?
 11. **Decomp yield is falling.** Decomp worker 4 matched only 2 functions. Most of the small game functions left are
     compiler-written copies (handled by border proofs), and what's left is big: cBoarderRender::update (1,984 bytes),
@@ -118,7 +118,7 @@ fixes:
 - sound/musicsys should start at 0x222F88;
 - intersect/tree should end at 0x23B5F8, with 0x23B5F8-0x23BB70 another file;
 - intersect/bxtree probably starts at 0x2391C8;
-- ai/player may start before 0x150E38 (cUnknown150A70 is called only by cPlayer);
+- ai/player may start before 0x150E38 (cPadRumble is called only by cPlayer);
 - gamesock/string_ should take CString() and CString(char) at 0x2B7EF0.
 
 **Split pass 9:** four of the five borders are fixed.

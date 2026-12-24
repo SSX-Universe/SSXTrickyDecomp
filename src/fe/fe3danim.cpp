@@ -267,9 +267,9 @@ cFE3DCamera::cFE3DCamera()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC14cAIUnknownView);
+INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC11cRenderView);
 #ifdef SKIP_ASM
-void cFE3DCamera::drawWorld(const cAIUnknownView* view)
+void cFE3DCamera::drawWorld(const cRenderView* view)
 {
     listGroupsNear(&gCourseData, view, static_cast<int>(FarPlane - 1.0f) / 10000 + 1);
     clipGroups(&gCourseData, view, FarPlane);
@@ -296,7 +296,7 @@ void cFE3DCamera::render(int value)
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetViewportPerspective(FieldOfView, NearPlane, FarPlane);
         graphics->SetView(view);
-        drawWorld(reinterpret_cast<cAIUnknownView*>(&Position));
+        drawWorld(reinterpret_cast<cRenderView*>(&Position));
     }
 }
 #endif
@@ -378,7 +378,7 @@ void cFE3DCameraScripted::render(int value)
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         graphics->SetViewportPerspective(fov, NearPlane, FarPlane);
         graphics->SetView(view);
-        drawWorld(reinterpret_cast<cAIUnknownView*>(&eye));
+        drawWorld(reinterpret_cast<cRenderView*>(&eye));
     }
 }
 #endif

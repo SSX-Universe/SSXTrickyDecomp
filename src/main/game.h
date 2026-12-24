@@ -27,7 +27,8 @@ class cFont;
 class cVideoStreamMan;
 
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
-class cAIUnknown2C {
+// Descriptive name: The settings of one course.
+class cCourseConf {
 public:
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
@@ -67,7 +68,8 @@ public:
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
 // The terrain and camera routines take the view starting 0x20 bytes into that record.
-class cAIUnknownView {
+// Descriptive name: The camera's matrix, planes and brightness for one view.
+class cRenderView {
 public:
     /* 0x00 */ t4Vector Position;
     /* 0x10 */ t4Matrix Matrix;
@@ -83,7 +85,7 @@ struct tGameView {
     /* 0x10 */ cBxCamera* Camera;
     // Descriptive name: The rider the view follows.
     /* 0x14 */ cBoarder* Boarder;
-    /* 0x20 */ cAIUnknownView View;
+    /* 0x20 */ cRenderView View;
 
     tGameView() {}
     // Retail copies a view field by field, down to the members of View (resetViews, showLeaderFirst).
@@ -115,8 +117,8 @@ struct tGameView {
 class cGameState : public cReplayRecordHeader {
 };
 
-// One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
-struct tAIUnknown24 {
+// One of the records of the object the game keeps at 0x24. Size 0x64.
+struct tSurfData {
     /* 0x00 */ float Gravity; // the gravity (SSX 3's Gravity)
     /* 0x04 */ float Unknown04; // the three terms of the friction, by speed
     /* 0x08 */ float Unknown08;
@@ -156,16 +158,16 @@ public:
     void initSurfaces();
     void func_002575B0(); // empty
 
-    /* 0x000 */ tAIUnknown24 SurfData[20]; // one for each surface type (descriptive)
+    /* 0x000 */ tSurfData SurfData[20]; // one for each surface type (descriptive)
 };
 
-class cAIUnknown28 {
+class cWorldConf {
 public:
     // Descriptive name: fills in the values of each course.
     void initConfigs();
     void func_00259028(); // empty
 
-    /* 0x000 */ cAIUnknown2C Configs[13]; // descriptive name: one per course
+    /* 0x000 */ cCourseConf Configs[13]; // descriptive name: one per course
 };
 
 class cCamControl;
@@ -213,8 +215,8 @@ public:
     cBoarder* getViewRider(int index) { return getView(index)->Boarder; }
     int getCurrentRenderViewNum() { return CurrentView; }
     void func_00181CF0(bool value) { Unknown29C = value; }
-    cAIUnknownView* func_00181CE0(int index) { return &getView(index)->View; }
-    cAIUnknownView* func_00181CC8() { return &getCurrentView()->View; }
+    cRenderView* func_00181CE0(int index) { return &getView(index)->View; }
+    cRenderView* func_00181CC8() { return &getCurrentView()->View; }
     float func_00181CB0() { return getCurrentView()->View.Unknown54; }
     float func_00181C98() { return getCurrentView()->View.Unknown58; }
     void func_00181C80(float value) { getCurrentView()->View.Unknown58 = value; }
@@ -288,10 +290,10 @@ public:
     /* 0x1C */ cAI* AI; // the AI manager
     /* 0x20 */ cPostAI* PostAI; // descriptive name
     /* 0x24 */ cAIUnknown24* SnowCache;
-    /* 0x28 */ cAIUnknown28* WorldConf;
+    /* 0x28 */ cWorldConf* WorldConf;
     // Descriptive name: The entry of WorldConf for the course being ridden.
-    /* 0x2C */ cAIUnknown2C* CourseConf;
-    /* 0x30 */ cAIUnknown30* OverlapMan;
+    /* 0x2C */ cCourseConf* CourseConf;
+    /* 0x30 */ cOverlapMan* OverlapMan;
     /* 0x34 */ cLessonMan* LessonMan;
     // Descriptive name: The manager of the screen overlays.
     /* 0x38 */ cOverlayMan* OverlayMan;

@@ -38,14 +38,14 @@ and stack slot choice. In 7 of the 14, retail has 991111b's code at every site w
 |---|---|---|---|
 | `_$_15cBoarderHandler` | `ai/boarder` | 99.42% | match |
 | `__15cBoarderHandleris` | `ai/boarder` | 99.35% | match |
-| `averageStats__15tAIUnknownTablePUcPCUc` | `_Unknown/tu_00168360` | 99.21% | match |
+| `averageStats__9cGameDataPUcPCUc` | `_Unknown/tu_00168360` | 99.21% | match |
 | `Update__12cPS2GridMeshP8t3Vector` | `render/ps2graphicsman` | 99.94% | match |
 | `LoadBoardPrograms__8cBXAudio` | `sound/bxaudio` | 99.14% | match |
 | `shutdown__3cAI` | `ai/ai` | 85.16% | 85.22% |
 | `LoadNarratorBreakpoints__FP8cBXAudioPCc` | `_Unknown/tu_002307F0` | 96.21% | 96.24% |
 
 The other 7 are partials whose source isn't settled, so they decide nothing. Four of them score 0.01 to 0.11 points lower with
-991111b than with 991111-01: `getSegmentValue__10tAnimTrackPCUcf`, `setupSlot__15tAIUnknownTableiii`,
+991111b than with 991111-01: `getSegmentValue__10tAnimTrackPCUcf`, `setupSlot__9cGameDataiii`,
 `Update__12cPS2GridMeshP8t3VectorT1P8t2Vector` and `setupTexts__17cRiderRankingLoad`. `setupSlot` was the only
 one that leaned the other way (3 of 12 sites). Its source has improved since, and at 101ec03f and 46e1206c both compilers give the same
 code for it.

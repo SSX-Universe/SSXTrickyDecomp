@@ -666,10 +666,10 @@ int cAggressionManager::func_00167E60(int rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", setupRoster__18cAggressionManageriP15tAIUnknownEntryP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_00167208", setupRoster__18cAggressionManageriP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
 // Fills in how each entry's rider gets on with the others.
-void cAggressionManager::setupRoster(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+void cAggressionManager::setupRoster(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
@@ -689,9 +689,9 @@ void cAggressionManager::setupRoster(int count, tAIUnknownEntry* entries, tAIUnk
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+void cAggressionManager::func_00168028(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
@@ -718,9 +718,9 @@ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP12tRosterEntry);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
+void cAggressionManager::func_00168180(int count, tRosterEntry* entries)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {

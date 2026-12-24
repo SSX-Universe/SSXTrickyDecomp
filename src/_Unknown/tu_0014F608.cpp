@@ -159,9 +159,9 @@ void tOverlapIndexPool::free(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014F608", __12cAIUnknown30);
+INCLUDE_ASM("_Unknown/tu_0014F608", __11cOverlapMan);
 #ifdef SKIP_ASM
-cAIUnknown30::cAIUnknown30() : Indices(256), Pool(256)
+cOverlapMan::cOverlapMan() : Indices(256), Pool(256)
 {
     Capacity = 256;
     Overlaps = new ("OverlapFlags", 0) tBoxOverlap[256 * 255 / 2];

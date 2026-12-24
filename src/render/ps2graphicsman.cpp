@@ -1271,7 +1271,7 @@ void cPS2GraphicsMan::DrawCharModel(const tCharModel* model, const t4Matrix* mat
     InitCharMatrices(model->Parts->Scale);
     ComputeNetMatrix();
     for (i = 0; i < numParts; i++) {
-        const cUnknown205018* part = &model->Parts[i];
+        const cBoarderModelPart* part = &model->Parts[i];
         int firstBlock = 0;
         material = part->Materials;
         float scale = part->Scale * 2560.0f;
@@ -1445,11 +1445,11 @@ void cPS2GraphicsMan::SetShadowCharMatrices(int unknown, int unknown2, const uns
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManiiPC13cAIUnknown79CRC5tARGB);
+INCLUDE_ASM("render/ps2graphicsman", DrawCharShadowModel__15cPS2GraphicsManiiPC13cBoarderModelRC5tARGB);
 #ifdef SKIP_ASM
 // 96.9%, see doc/problematic_functions.md
 // Draws the rider's shadow model with its bones, in one colour.
-void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour)
+void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cBoarderModel* model, const tARGB& colour)
 {
     int numBones = 0;
     int partOffsets[32];
@@ -1457,7 +1457,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cAIUnknow
     const tCharModel* charModel = model->Models;
     const t4Matrix* bones = model->BoneMatrices;
     for (int i = 0; i < charModel->NumParts; i++) {
-        const cUnknown205018* part = &charModel->Parts[i];
+        const cBoarderModelPart* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
         for (int j = 0; j < part->Header->mNumBones; j++) {
             gBoneMatrices[numBones + j] = part->Unknown08[j] * bones[numBones + j];
@@ -1468,7 +1468,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(int flag, int unknown, const cAIUnknow
     GenerateBlendedMatrices(gBoneMatrices, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
     int numParts = shadow->NumParts;
     for (int i = 0; i < numParts; i++) {
-        const cUnknown205018* part = &shadow->Parts[i];
+        const cBoarderModelPart* part = &shadow->Parts[i];
         if (part->Header->mPartId == 1 && !flag) {
             continue;
         }
@@ -4440,7 +4440,7 @@ INCLUDE_ASM("render/ps2graphicsman", getCurrentFrameCount__12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA2E0__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsManP14cUnknown205018Pf);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsManP17cBoarderModelPartPf);
 
 INCLUDE_ASM("render/ps2graphicsman", SetShinyBoarder__12cGraphicsManb);
 

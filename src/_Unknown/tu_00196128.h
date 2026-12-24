@@ -7,9 +7,10 @@
 
 // A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
 // its first function; no name for it is known. Its functions are out of line in the asm of bx/.
-class cUnknown195FF0 {
+// Descriptive name: A text broken into lines for its box.
+class cTextBlock {
 public:
-    cUnknown195FF0();
+    cTextBlock();
     // Descriptive name: no symbol is known for it. cFE3DWText::setAlign has it inlined three times: retail stores
     // both members through this+0x12C, the embedded object's address, instead of offsets from the widget.
     void setLineFlags(int first, int second)
@@ -17,7 +18,7 @@ public:
         Centred = first;
         RightAligned = second;
     }
-    ~cUnknown195FF0() {}
+    ~cTextBlock() {}
     // Descriptive name: sets the two flags setAlign sets. Every caller passes true. Written in place, or through
     // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores RightAligned first.
     void setCentred(bool centred)

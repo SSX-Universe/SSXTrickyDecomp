@@ -125,9 +125,9 @@ void cAI::InitPlayers()
     for (int i = 0; i < 4; i++) {
         Inputs[i] = new ("Controller", 0) cInput;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     for (int i = 0; i < roster->Count; i++) {
-        tAIUnknownEntry* entry = &roster->Entries[i];
+        tRosterEntry* entry = &roster->Entries[i];
         if (entry->SlotId < 0) {
             Computers[NumberOfComputersAllocated] = new ("Computer", 0x80000000) cComputer(8);
             Computers[NumberOfComputersAllocated]->func_00116A88(0);
@@ -155,11 +155,11 @@ int cAI::isPadInUse(int arg)
     if (cAppMan::TheAppMan->Game->Replay && cAppMan::TheAppMan->Game->Replay->Loaded) {
         return arg == D_0032B390.ReplayPad;
     }
-    tAIUnknownTable* table = &D_0032B390;
+    cGameData* table = &D_0032B390;
     int i = 0;
     if (NumberOfRidersAllocated > 0) {
         do {
-            tAIUnknownEntry* entry = &table->Roster.Entries[i];
+            tRosterEntry* entry = &table->Roster.Entries[i];
             if (entry->SlotId == arg) {
                 return 1;
             }
@@ -204,7 +204,7 @@ int checkAllClasses();
 void cAI::func_00111108(int load, int restart)
 {
     cAppMan::TheAppMan->Game->OverlayMan->hideAll();
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     Unknown4F8 = 0;
     Tick = 0;
     Unknown4FC = -1;
@@ -228,7 +228,7 @@ void cAI::func_00111108(int load, int restart)
             }
         } else {
             for (int i = 0; i < roster->Count; i++) {
-                tUnknown201A98 options;
+                tBoarderLoadFlags options;
                 options.func_00201A98();
                 if (UnknownE0 || UnknownDC) {
                     Unknown124.loadBoarder(Boarders[i], 1, options);
@@ -301,11 +301,11 @@ void cAI::restartRiders()
     while ((node = gBucketMan.first(8)) != 0) {
         gBucketMan.remove(node);
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     int numComputer = 0;
     int numHuman = 0;
     for (int i = 0; i < roster->Count; i++) {
-        tAIUnknownEntry* entry = &roster->Entries[i];
+        tRosterEntry* entry = &roster->Entries[i];
         if (entry->SlotId < 0) {
             Computers[numComputer]->setEntry(i, entry);
             Boarders[i] = Computers[numComputer++];
@@ -357,14 +357,14 @@ INCLUDE_ASM("ai/ai", rankRiders__3cAIi);
 // them and records the places. place is the place the player took, or below zero to work the places out.
 void cAI::rankRiders(int place)
 {
-    tAIUnknown3264& results = *D_0032B390.getResults();
+    tRaceResults& results = *D_0032B390.getResults();
     int i;
     int order[6];
     int scores[6];
     int players[2]; // the riders the players steer
     players[1] = players[0] = -1;
     int count = 0;
-    tAIUnknownRoster* roster = &D_0032B390.Roster;
+    tRaceRoster* roster = &D_0032B390.Roster;
     if (roster->Mode == kGameMode4 || roster->Mode == kGameMode2) {
         for (i = 0; i < NumberOfRidersAllocated; i++) {
             for (int j = 0; j < NumberOfRidersAllocated; j++) {
@@ -395,10 +395,10 @@ void cAI::rankRiders(int place)
         int score = 50000;
         cBoarder* rider = Boarders[i];
         // The same record, by two names.
-        tAIUnknown3294& stats = reinterpret_cast<tAIUnknown3294&>(rider->RiderMetrix.Totals);
+        tRiderResult& stats = reinterpret_cast<tRiderResult&>(rider->RiderMetrix.Totals);
         if (place >= 0) {
             int times[6] = {30000, 32000, 34000, 36000, 38000, 40000};
-            tAIUnknownRoster* roster = D_0032B390.getRoster();
+            tRaceRoster* roster = D_0032B390.getRoster();
             if (roster->Mode == kGameMode5 || roster->Mode == kGameMode3) {
                 if (roster->Mode == kGameMode3 && roster->Course == kVenuePipedream) {
                     if (place == 0) {
@@ -747,7 +747,7 @@ INCLUDE_ASM("ai/ai", hasCountdown__3cAI);
 #ifdef SKIP_ASM
 int cAI::hasCountdown()
 {
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Course == 7) {
         return 0;
     }
@@ -778,7 +778,7 @@ void cAI::updateModelLoad()
     bool busy = false;
     if (Unknown4FC == -2) {
         Unknown4FC = 0;
-        tUnknown201A98 flags;
+        tBoarderLoadFlags flags;
         flags.func_00201A98();
         Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
     }
@@ -792,7 +792,7 @@ void cAI::updateModelLoad()
             Unknown4FC++;
             if (Unknown4FC < NumberOfRidersAllocated) {
                 idle = false;
-                tUnknown201A98 flags;
+                tBoarderLoadFlags flags;
                 flags.func_00201A98();
                 Unknown500 = Unknown124.startLoad(Boarders[Unknown4FC], 1, flags);
             } else {
@@ -846,7 +846,7 @@ void cPreRaceHandler::OnGainState(cAI& ai)
     } else {
         State = 2;
         for (int i = 0; i < D_0032B390.countPlayers(); i++) {
-            tAIUnknownTableSlot* slot = reinterpret_cast<tAIUnknownTableSlot*>(D_0032B390.getSlotIdPointer(i));
+            tPlayerSlot* slot = reinterpret_cast<tPlayerSlot*>(D_0032B390.getSlotIdPointer(i));
             D_0032B390.func_00167010(slot->Unknown1C.Unknown00, D_0032B390.Roster.Course);
         }
         gWorldTriggerManager->MonitorTriggers(false, false);
@@ -1122,7 +1122,7 @@ void cRaceHandler::OnGainState(cAI& ai)
     for (i = 5; i >= 0; i--) {
         ai.UnknownE4[i] = 0;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 3 || roster->Mode == 5) {
         ai.Unknown08 = (gVenueRecords + roster->Course)->Unknown0C / 100.0f;
     } else {
@@ -1384,7 +1384,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
         }
         break;
     }
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     if (roster->Mode == 4) {
         D_0032B390.func_00166FA0(D_0032B390.getRiderId(D_0032B390.getSlotId(0)),
             roster->Course, rider->FinishTime);
@@ -1468,7 +1468,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
                 cAppMan::TheAppMan->Game->OverlayMan->showOverlay(2, -1);
             } else {
                 int count = 0;
-                tAIUnknown335400* prizes = gPrizes;
+                tPrize* prizes = gPrizes;
                 for (int i = 0; i < gNumPrizes; i++) {
                     if (prizes[i].Unknown04 != 7) {
                         count++;
@@ -1677,7 +1677,7 @@ INCLUDE_ASM("ai/ai", OnLoseState__15cAIStateHandlerR3cAI);
 
 INCLUDE_ASM("ai/ai", __tf15cAIStateHandler);
 
-INCLUDE_ASM("ai/ai", keepRiderRelations__15tAIUnknownTable);
+INCLUDE_ASM("ai/ai", keepRiderRelations__9cGameData);
 
 INCLUDE_ASM("ai/ai", __builtin_delete);
 

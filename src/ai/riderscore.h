@@ -79,8 +79,8 @@ struct tRiderScoreEvent {
     /* 0x10 */ int Unknown10; // points; they pick the colour the HUD draws a landed score in
 };
 
-// The counts of a rider's run (unnamed): the part at 0x74 of cAIUnknown5820, cleared in one go.
-struct tAIUnknown5894 {
+// The counts of a rider's run: the part at 0x74 of cRiderMetrix, cleared in one go.
+struct tRiderStats {
     /* 0x00 */ int SpinDegs; // the total of Angle30
     /* 0x04 */ int FlipDegs; // the total of Angle34
     /* 0x08 */ int NumGrabs;
@@ -121,10 +121,10 @@ struct tAIUnknown5894 {
 };
 
 // Scoring state at rider offset 0x5820. Replay frames store the first 0x24C bytes.
-class cAIUnknown5820 {
+class cRiderMetrix {
 public:
-    cAIUnknown5820();
-    ~cAIUnknown5820() {}
+    cRiderMetrix();
+    ~cRiderMetrix() {}
     float evWipeout(int arg);
     void func_00155CC8();
     // Descriptive name: the bonus for a time in the air, 1000 points for each second from the fourth.
@@ -215,7 +215,7 @@ public:
     /* 0x060 */ int CurTrickGrabList[3];
     // Descriptive name: The last trick named.
     /* 0x06C */ tTrickNameDef LastTrick; // the last trick named
-    /* 0x074 */ tAIUnknown5894 Totals;
+    /* 0x074 */ tRiderStats Totals;
     // Descriptive name: The last five tricks.
     /* 0x130 */ tTrickNameDef RecentTricks[5]; // the last tricks
     // Descriptive name: Which of the recent tricks is replaced next.

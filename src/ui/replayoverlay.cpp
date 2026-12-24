@@ -28,9 +28,9 @@
 #include "ui/overlaydefaults.h"
 
 // Descriptive name: The pictures of the replay's help and where they go.
-extern tUnknown33F0B0 kReplayHelpPictures[13];
+extern tButtonListPicture kReplayHelpPictures[13];
 // Descriptive name: The texts of the replay's help and where they go.
-extern tUnknown33F150 kReplayHelpTexts[18];
+extern tButtonListText kReplayHelpTexts[18];
 #endif
 
 INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
@@ -397,7 +397,7 @@ void cReplayControlOverlay::updateOverlay()
                     if (cAppMan::TheAppMan->Game->Replay->isPlaybackInput()) {
                         Unknown430.clear();
                         for (int i = 0; i < SaveInfo.SlotCount; i++) {
-                            cUnknown193A78* slot = SaveInfo.Slots[i];
+                            cHighlight* slot = SaveInfo.Slots[i];
                             int end = slot->Frame->FrameStartTick + slot->Unknown04;
                             int tick = cAppMan::TheAppMan->Game->Replay->PlaybackTick;
                             if (end >= tick) {
@@ -1504,9 +1504,9 @@ void cReplayOverlay::callbackWriteStart()
     char product[0x10];
     char type[0x10];
     cAppMan::TheAppMan->Game->Replay->initSave();
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tRaceRoster* roster = D_0032B390.getRoster();
     roster->Checksum = 0;
-    roster->Checksum = func_002CE04C(roster, sizeof(tAIUnknownRoster));
+    roster->Checksum = func_002CE04C(roster, sizeof(tRaceRoster));
     getProductCode(product, 0x10);
     if (mFileType == 0) {
         copyReplayFileName(type, 8);
@@ -1515,7 +1515,7 @@ void cReplayOverlay::callbackWriteStart()
         copySettingsFileName(type, 8);
         sprintf(name, "%s-%s%04d", product, type, 1);
     }
-    WriteFile(name, reinterpret_cast<char*>(roster), sizeof(tAIUnknownRoster));
+    WriteFile(name, reinterpret_cast<char*>(roster), sizeof(tRaceRoster));
 }
 #endif
 
@@ -1601,7 +1601,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001F08B8);
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "ui/replayoverlay.h"
 
-tUnknown33F0B0 kReplayHelpPictures[13] = {
+tButtonListPicture kReplayHelpPictures[13] = {
     { 18.0f, 155.0f, 107 },
     { -18.0f, 155.0f, 106 },
     { 28.0f, 185.0f, 108 },
@@ -1616,7 +1616,7 @@ tUnknown33F0B0 kReplayHelpPictures[13] = {
     { 75.0f, 42.0f, 113 },
     { 75.0f, 72.0f, 112 },
 };
-tUnknown33F150 kReplayHelpTexts[18] = {
+tButtonListText kReplayHelpTexts[18] = {
     { -108.0f, 64.0f, 421, 2, 20.0f, 0.0f, -1, 0 },
     { 118.0f, 64.0f, 432, 1, 21.0f, 0.0f, -1, 0 },
     { -108.0f, 36.0f, 433, 2, 20.0f, 0.0f, -1, 0 },

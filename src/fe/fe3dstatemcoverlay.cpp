@@ -37,7 +37,7 @@ cFEStateMCOverlay::cFEStateMCOverlay(int fileType, int save)
         case 0:
             break;
         case 1:
-            writeSetSize(sizeof(tAIUnknownOptions));
+            writeSetSize(sizeof(tGameOptions));
             Unknown490 = 0x1C4;
             break;
         }
@@ -45,7 +45,7 @@ cFEStateMCOverlay::cFEStateMCOverlay(int fileType, int save)
     } else {
         switch (fileType) {
         case 1:
-            readSetSize(sizeof(tAIUnknownOptions));
+            readSetSize(sizeof(tGameOptions));
             Unknown490 = 0x177;
             break;
         case 0:
@@ -358,7 +358,7 @@ void cFEStateMCOverlay::callbackReadStart()
         void* block = D_0032B390.Unknown36FC;
         Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
-        readFile(mFileCursor, static_cast<char*>(block), sizeof(tAIUnknownRoster));
+        readFile(mFileCursor, static_cast<char*>(block), sizeof(tRaceRoster));
         break;
     }
     }
@@ -373,12 +373,12 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
         return 0;
     }
     if (Unknown488) {
-        tAIUnknownRoster* roster = reinterpret_cast<tAIUnknownRoster*>(Unknown4A0);
+        tRaceRoster* roster = reinterpret_cast<tRaceRoster*>(Unknown4A0);
         Unknown488 = false;
         int checksum = roster->Checksum;
         roster->Checksum = 0;
-        int sum = func_002CE04C(roster, sizeof(tAIUnknownRoster));
-        Unknown4A0 += sizeof(tAIUnknownRoster);
+        int sum = func_002CE04C(roster, sizeof(tRaceRoster));
+        Unknown4A0 += sizeof(tRaceRoster);
         if (sum != checksum) {
             return 0;
         }
@@ -405,8 +405,8 @@ int cFEStateMCOverlay::callbackReadEnd()
         if (func_002CE04C(&Unknown4A4, sizeof(Unknown4A4)) != checksum) {
             return 0;
         }
-        tAIUnknownTable* table = &D_0032B390;
-        tAIUnknownOptions* options = &table->Options;
+        cGameData* table = &D_0032B390;
+        tGameOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
         cAppMan::TheAppMan->FE3D->Sound->setAudioMode(options->SoundMode);
         table->applyOptions();
@@ -416,7 +416,7 @@ int cFEStateMCOverlay::callbackReadEnd()
     case 0: {
         char* data = static_cast<char*>(D_0032B390.Unknown36FC);
         const tWriteCheckSum* checkSum = reinterpret_cast<const tWriteCheckSum*>(data + 0x80000 - sizeof(tWriteCheckSum));
-        data += sizeof(tAIUnknownRoster);
+        data += sizeof(tRaceRoster);
         int size = checkSum->Size;
         if (size <= 0) {
             return 0;

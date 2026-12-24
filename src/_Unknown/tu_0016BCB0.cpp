@@ -114,13 +114,13 @@ void tAIUnknown320C::func_0016BCB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRelations__14tAIUnknown320CiP15tAIUnknownEntryP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", setupRelations__14tAIUnknown320CiP12tRosterEntryP11tPlayerSlot);
 #ifdef SKIP_ASM
-void tAIUnknown320C::setupRelations(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+void tAIUnknown320C::setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
-            tAIUnknownEntry* entry = &entries[i];
+            tRosterEntry* entry = &entries[i];
             int rider = entry->Rider;
             int other = entries[j].Rider;
             int id = entries[j].SlotId;
@@ -147,14 +147,14 @@ void tAIUnknown320C::setupRelations(int count, tAIUnknownEntry* entries, tAIUnkn
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", keepRelations__FP14tAIUnknown320CiP15tAIUnknownEntry);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", keepRelations__FP14tAIUnknown320CiP12tRosterEntry);
 #ifdef SKIP_ASM
-void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
+void keepRelations(tAIUnknown320C* out, int count, tRosterEntry* entries)
 {
     int found = -1;
     int i;
     for (i = 0; i < count; i++) {
-        tAIUnknownEntry* entry = &entries[i];
+        tRosterEntry* entry = &entries[i];
         if (entry->SlotId >= 0) {
             found = i;
         }
@@ -209,8 +209,8 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
     for (int i = 0; i < 4; i++) {
         if (D_0032B390.isSlotUsed(i)) {
             int complete = 0;
-            tAIUnknownSlotExtra* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
-            tAIUnknownSlotInfo* progress = reinterpret_cast<tAIUnknownSlotInfo*>(&extra->Unknown14);
+            tRiderProgress* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
+            tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
             if (progress->isPageComplete(0)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x2)) {
@@ -256,8 +256,8 @@ void tAIUnknown320C::addPrizes(int before, int after, int medal)
     for (int i = 0; i < 4; i++) {
         if (D_0032B390.isSlotUsed(i)) {
             int complete = 0;
-            tAIUnknownSlotExtra* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
-            tAIUnknownSlotInfo* progress = reinterpret_cast<tAIUnknownSlotInfo*>(&extra->Unknown14);
+            tRiderProgress* extra = D_0032B390.getProgress(D_0032B390.getSlotId(i));
+            tRiderSetup* progress = reinterpret_cast<tRiderSetup*>(&extra->Unknown14);
             if (progress->isPageComplete(0)) {
                 complete++;
                 if (!(extra->Unknown5C & 0x2)) {
@@ -460,7 +460,7 @@ INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016D1F8__14tAIUnknown320Ci);
 #ifdef SKIP_ASM
 void tAIUnknown320C::func_0016D1F8(int amount)
 {
-    tAIUnknownSlotExtra* extra = Slot->Progress;
+    tRiderProgress* extra = Slot->Progress;
     for (int i = 0; i < 12; i++) {
         extra->Values[i].Unknown00 += amount;
     }
@@ -616,5 +616,5 @@ INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
 bool gPrize6Given = false;
 bool gPrize7Given = false;
 int gNumPrizes = 0;
-tAIUnknown335400 gPrizes[50] = { { 0 } };
+tPrize gPrizes[50] = { { 0 } };
 tRivalChoice gRivalChoices[12] = { { { RIVAL_NO } } };

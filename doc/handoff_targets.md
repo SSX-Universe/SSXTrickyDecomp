@@ -26,7 +26,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ai/aistate` | `getAIState__3cAI` | 0x8 |
 | `ai/aiworld` | `_$_8cAIWorld` | 0x14 |
 | `ai/boarder` | `_$_13cAirPredictor` | 0x1c |
-| `ai/boarder` | `_$_14cAIUnknown5820` | 0x1c |
+| `ai/boarder` | `_$_12cRiderMetrix` | 0x1c |
 | `ai/boarderrender` | `__ml__C6t3vectRC6t3vect` | 0x30 |
 | `ai/boarderrender` | `func_001370C8` | 0x10 |
 | `ai/boarderrender` | `func_001370D8` | 0x2c |
@@ -396,7 +396,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `libgcc/dp-bit` | `__make_dp` | 0x2c |
 | `main/courseresolve_common` | `ResolveDebugPrint__FPCce` | 0x28 |
 | `main/courseresolve_common` | `setHeader__16cAIUnknownRefManP19cAIUnknownRefHeader` | 0x8 |
-| `main/courseresolve_common` | `setTable__16cAIUnknownRefManP18cAIUnknownRefTable` | 0x8 |
+| `main/courseresolve_common` | `setTable__16cAIUnknownRefManP16cPatchGroupTable` | 0x8 |
 | `main/courseresolve_common` | `getTextureFlip__16cAIUnknownRefMani` | 0x14 |
 | `main/courseresolve_common` | `getTextureFlips__16cAIUnknownRefMan` | 0x8 |
 | `main/courseresolve_common` | `setTextureFlips__16cAIUnknownRefManPPv` | 0x8 |
@@ -433,7 +433,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `main/courseresolve_common` | `getEntries__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `getHeader__16cAIUnknownRefMan` | 0x8 |
 | `main/courseresolve_common` | `getTable__16cAIUnknownRefMan` | 0x8 |
-| `main/lessonman` | `_$_14cUnknown195FF0` | 0x1c |
+| `main/lessonman` | `_$_10cTextBlock` | 0x1c |
 | `main/lessonman` | `func_0014EF00__10cLessonMan` | 0x10 |
 | `main/lessonman` | `func_0014EF10__10cLessonMan` | 0x8 |
 | `main/lessonman` | `isPerforming__10cLessonMan` | 0x10 |
@@ -473,7 +473,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `render/ps2graphicsman` | `__12cLineBuilderRPUl` | 0x14 |
 | `render/ps2graphicsman` | `getCurrentFrameCount__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2E0__12cGraphicsMan` | 0x8 |
-| `render/ps2graphicsman` | `func_001EA2E8__12cGraphicsManP14cUnknown205018Pf` | 0x8 |
+| `render/ps2graphicsman` | `func_001EA2E8__12cGraphicsManP17cBoarderModelPartPf` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2F8__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA300__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA358` | 0x2c |
@@ -730,14 +730,14 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 |---|---|---|
 | `_Unknown/tu_002010C8` | `cBdrLoad::buildBoarder(tBdrLoadSlot *)` | 100.0% |
 | `_Unknown/tu_001D9BA8` | `global constructors keyed to D_003D0EF0` | 100.0% |
-| `_Unknown/tu_00109858` | `cGroundMotion::getBoostForce(tAIUnknown24 const *)` | 100.0% |
+| `_Unknown/tu_00109858` | `cGroundMotion::getBoostForce(tSurfData const *)` | 100.0% |
 | `main/lessonman` | `drawTrickMenu(cLessonMan*, cScreenOverlay*)` | 99.9% |
 | `_Unknown/tu_002BECA0` | `PATHI_servicetask()` | 99.9% |
 | `_Unknown/tu_00128470` | `cBoarder::func_00129628` | 99.9% |
 | `_Unknown/tu_00198810` | `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | 99.9% |
 | `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedTexturedRect(float, float, float, float, float, float, float, float, float)` | 99.9% |
 | `_Unknown/tu_0019B0D0` | `cUnknown337FE8::drawRotatedRect(float, float, float, float, float)` | 99.9% |
-| `_Unknown/tu_0025EDF0` | `loadCourseScripts(cObjUnknown346488*, const char*)` | 99.9% |
+| `_Unknown/tu_0025EDF0` | `loadCourseScripts(cCourseData*, const char*)` | 99.9% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::createJukebox` | 99.9% |
 | `_Unknown/tu_001000B8` | `cSpinControl::update(tControlCmd const &)` | 99.9% |
 | `_Unknown/tu_0023B520` | `cAsyncBigFile::requestFile(char const *, int, int, int)` | 99.9% |
@@ -760,7 +760,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_00102FB0` | `cPrewindControl::update(tControlCmd const &)` | 99.6% |
 | `_Unknown/tu_001CBDB8` | `cLensFXObjNode::placeHalos` | 99.6% |
 | `ui/overlayman` | `cHiScoreRecordOverlay::onShow(int)` | 99.6% |
-| `ui/mockupeditor` | `cUnknown1D42F0::update` | 99.6% |
+| `ui/mockupeditor` | `cMockupEditor::update` | 99.6% |
 | `ui/overlayman` | `cRaceResultsOverlay::updateOverlay` | 99.6% |
 | `render/fogman` | `cPS2FogVolume::unknownSlot3(t4Matrix const &, int, float)` | 99.5% |
 | `ui/hudoverlay` | `cHUDOverlay::updateOverlay` | 99.5% |
@@ -775,24 +775,24 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_001537D0` | `cRigidBody::stepMotion(float, t4Vector const &, t4Vector const &)` | 99.3% |
 | `_Unknown/tu_002C2088` | `func_002C2088` | 99.3% |
 | `object/scriptnode` | `cScriptNode::runCommands` | 99.3% |
-| `sound/bxaudio` | `RunBoardProgram(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
+| `sound/bxaudio` | `RunBoardProgram(tBoardProg *, cBoarder *, int *, int *)` | 99.3% |
 | `_Unknown/tu_001FB4E0` | `drawPictureTiled(void *, float, float, float, float, int, float, float, tVec4F const &, tVec4F const &, tVec4F const &, tVec4F const &)` | 99.3% |
 | `snd/cmn/spktplay` | `SNDPKTPLAYI_get(int, int, int *, int *)` | 99.3% |
 | `ai/boarder` | `cBoarder::resetToPath(float)` | 99.3% |
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `_Unknown/tu_0015ADA8` | `initAnimMap()` | 99.2% |
 | `_Unknown/tu_002401A0` | `PackChainCntBlocks(int, int, int, int)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `getLightsAt(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `getLightsAt(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::createControllerPage` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |
 | `replay/replay` | `cReplay::load(char **)` | 99.0% |
 | `ai/boarderrender` | `cBoarderHandler::renderEffects` | 99.0% |
 | `fe/fe3dscene` | `cFE3D::Init` | 99.0% |
 | `object/railmannode` | `cTexFlipNode::cTexFlipNode(int, tInstanceRecord *, tMakeTexFlipData *)` | 99.0% |
-| `main/gamedata` | `tAIUnknownTable::resetOptions` | 98.9% |
+| `main/gamedata` | `cGameData::resetOptions` | 98.9% |
 | `_Unknown/tu_0017E0F8` | `cGame::update` | 98.9% |
 | `fe/fe3dstates_character` | `cFE3DStateRiderProfile::createBestsPage` | 98.9% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_00160B20(cBoarderSequence *)` | 98.9% |
@@ -811,34 +811,34 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `snd/cmn/spktplay` | `SNDPKTPLAY_start` | 98.6% |
 | `ui/uidef` | `cFE3DThing::setRotation(t3Vector const &)` | 98.5% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getValue(float)` | 98.5% |
-| `_Unknown/tu_001F8C98` | `cUnknown1F8C98::createSpareTextures` | 98.5% |
-| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::open` | 98.5% |
+| `_Unknown/tu_001F8C98` | `cPictureMan::createSpareTextures` | 98.5% |
+| `_Unknown/tu_002B79F8` | `cDeci2PacketLink::open` | 98.5% |
 | `_Unknown/tu_002307F0` | `cBXAudio::SayTrick(cBoarder *, tTrickNameDef const *, int)` | 98.4% |
 | `main/loadmodules` | `c1PFELoad::setupTexts` | 98.4% |
 | `_Unknown/tu_002BECA0` | `PATHI_calcwaitbeat(PATHFINDNODE *, PATHFINDNODE *, int *)` | 98.4% |
 | `ai/boarder` | `cBoarder::putAtPath(float, int)` | 98.4% |
 | `fe/fe3dstate` | `cFE3DState::resizePanel(float)` | 98.4% |
-| `_Unknown/tu_00168720` | `cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster *)` | 98.4% |
+| `_Unknown/tu_00168720` | `cRaceOpening::func_00168B88(tRaceRoster *)` | 98.4% |
 | `ui/overlayman` | `cUnlockedOverlay::onShow(int)` | 98.4% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_init()` | 98.3% |
 | `ui/overlayman` | `cSelectNextVenueOverlay::renderFront` | 98.2% |
 | `_Unknown/tu_0017E0F8` | `restartRace(cGame*)` | 98.1% |
-| `main/gamedata` | `tAIUnknownTable::setupRace` | 98.1% |
+| `main/gamedata` | `cGameData::setupRace` | 98.1% |
 | `sound/bxaudio` | `cBXAudio::UpdateJumpFade` | 98.1% |
 | `fe/fe3dwidgets` | `cFE3DWNameEntry::unknownSlot28(tFE3DUnknown74 const *)` | 98.1% |
-| `_Unknown/tu_0025EDF0` | `loadCourse(cObjUnknown346488*, int)` | 98.0% |
-| `path/pathsys` | `cPath::intersectPath(t4vect const &, t4vect *, float *, tAIUnknown390 *)` | 98.0% |
+| `_Unknown/tu_0025EDF0` | `loadCourse(cCourseData*, int)` | 98.0% |
+| `path/pathsys` | `cPath::intersectPath(t4vect const &, t4vect *, float *, tPathIntersectInfo *)` | 98.0% |
 | `realcore/file/ps2/cdvd` | `CDVD_readstep` | 98.0% |
 | `ai/aiworld` | `cAIWorld::readFromReplayFrame(cBxReplayFrame *)` | 97.9% |
 | `sound/bxaudio` | `cBXAudio::InGameLoad` | 97.9% |
 | `_Unknown/tu_001731F8` | `tCamTarget::update(int)` | 97.9% |
 | `_Unknown/tu_0013D6C0` | `cRollerNode::cRollerNode(int, tInstanceRecord *, cBoarder *, tCollideInfo const *, tScriptPose const *, tMakeRollerData *)` | 97.8% |
 | `snd/cmn/sst` | `SNDSTRMI_framescallback` | 97.8% |
-| `_Unknown/tu_002057A0` | `cAIUnknown79C::func_00208010(int)` | 97.7% |
+| `_Unknown/tu_002057A0` | `cBoarderModel::func_00208010(int)` | 97.7% |
 | `realcore/std/cmn/ustrspf` | `output_number(unsigned short**, double, int, int, int, int, const unsigned short*)` | 97.7% |
-| `_Unknown/tu_002057A0` | `cAIUnknown79C::render(int)` | 97.7% |
+| `_Unknown/tu_002057A0` | `cBoarderModel::render(int)` | 97.7% |
 | `snd/ps2/dtsencoder` | `DTSENC_window8` | 97.6% |
-| `_Unknown/tu_00203E98` | `cAIUnknown4838::loadTextures(void *)` | 97.6% |
+| `_Unknown/tu_00203E98` | `cBoarderTextures::loadTextures(void *)` | 97.6% |
 | `_Unknown/tu_001731F8` | `cBxCamera::moveView` | 97.5% |
 | `_Unknown/tu_001F8C98` | `finishPictureLoad(void*)` | 97.5% |
 | `_Unknown/tu_0017E0F8` | `cGame::Init` | 97.4% |
@@ -855,23 +855,23 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `object/splinepathnode` | `cSplinePathNode::updatePose(int, t4Vector *, float)` | 97.2% |
 | `_Unknown/tu_00128470` | `cBoarder::func_0012AE18(float)` | 97.2% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::startSequence(cBoarderSequence *, tSkelSequenceList *, int, int, int)` | 97.2% |
-| `_Unknown/tu_0025EDF0` | `getWScriptHeaderId(cObjUnknown346488*, tInstanceRecord*, int)` | 97.2% |
+| `_Unknown/tu_0025EDF0` | `getWScriptHeaderId(cCourseData*, tInstanceRecord*, int)` | 97.2% |
 | `_Unknown/tu_002BECA0` | `PATH_destroy(int)` | 97.2% |
 | `snd/cmn/srender` | `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | 97.2% |
 | `main/loadscreens` | `cStartScreen::getText(int)` | 97.1% |
 | `lib/spch/spchpick` | `iSPCH_SentenceMakeChoice` | 97.1% |
 | `_Unknown/tu_0018E850` | `cReplay::cReplay(int, int, int)` | 97.1% |
 | `mem/memclass` | `func_002CD6B0` | 97.1% |
-| `ui/mockupeditor` | `cUnknown1D42F0::func_001D4DE8(int)` | 97.1% |
+| `ui/mockupeditor` | `cMockupEditor::func_001D4DE8(int)` | 97.1% |
 | `ai/boarder` | `cBoarder::initAlways` | 97.0% |
-| `render/ps2graphicsman` | `cPS2GraphicsMan::DrawCharShadowModel(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
+| `render/ps2graphicsman` | `cPS2GraphicsMan::DrawCharShadowModel(int, int, cBoarderModel const *, tARGB const &)` | 96.9% |
 | `ui/overlayman` | `cNextRaceOverlay::renderFront` | 96.9% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_outputcaps()` | 96.9% |
 | `_Unknown/tu_00102FB0` | `cFakieCruiseControl::update(tControlCmd const &)` | 96.8% |
 | `snd/cmn/seffect` | `SNDI_fxrestore` | 96.8% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B16F0` | 96.7% |
-| `_Unknown/tu_00167208` | `cAggressionManager::func_00168028(int, tAIUnknownEntry *)` | 96.6% |
-| `_Unknown/tu_00167208` | `cAggressionManager::func_00168180(int, tAIUnknownEntry *)` | 96.6% |
+| `_Unknown/tu_00167208` | `cAggressionManager::func_00168028(int, tRosterEntry *)` | 96.6% |
+| `_Unknown/tu_00167208` | `cAggressionManager::func_00168180(int, tRosterEntry *)` | 96.6% |
 | `lib/spch/spchbank` | `iSPCHBank_GetSampleTimeInQueue` | 96.6% |
 | `_Unknown/tu_002C3730` | `HUFF_decompress(const void*, void*, int)` | 96.4% |
 | `snd/ps2/dtsencoder` | `DTSENC_window4` | 96.4% |
@@ -881,14 +881,14 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `util/menu` | `cStringMenuItem::input` | 96.2% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::updateLean(cBoarderSequence *, float)` | 96.2% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
-| `main/gamedata` | `tAIUnknownTable::endRace` | 95.9% |
+| `main/gamedata` | `cGameData::endRace` | 95.9% |
 | `_Unknown/tu_00170470` | `CamPath::update(tCamTarget *, int *)` | 95.9% |
 | `_Unknown/tu_002BECA0` | `PATH_addmapfile(char*)` | 95.7% |
-| `_Unknown/tu_00203E98` | `func_00204B80(tUnknown204638*, float)` | 95.6% |
+| `_Unknown/tu_00203E98` | `func_00204B80(tDmaTag*, float)` | 95.6% |
 | `snd/ps2/dtsencoder` | `DTSENC_bandpeaks` | 95.6% |
 | `_Unknown/tu_001714C0` | `CamRegion::isInside(tCamTarget *)` | 95.5% |
 | `mem/memclass` | `MEM_totalunused` | 95.5% |
-| `_Unknown/tu_002B79F8` | `cUnknown2B7A08::sendPacket(tCommPacket *, void const *, int)` | 95.4% |
+| `_Unknown/tu_002B79F8` | `cDeci2PacketLink::sendPacket(tCommPacket *, void const *, int)` | 95.4% |
 | `snd/cmn/sst` | `SNDSTRMI_parsedata` | 95.3% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | 95.3% |
 | `_Unknown/tu_00175450` | `cBxCamera::update` | 95.1% |

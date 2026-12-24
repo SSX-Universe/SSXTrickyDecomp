@@ -22,7 +22,7 @@ struct tPathEventNode {
 
 // A path through the track. Only the members used by decompiled code are declared. Size 0x38 with the vtable
 // pointer (it sits after the members, GCC 2.x layout).
-struct tAIUnknown390;
+struct tPathIntersectInfo;
 
 class cPath {
 public:
@@ -65,7 +65,7 @@ public:
     // The distance along the path of the point nearest to a position, which is stored with its distance from it.
     // The rider's version starts at the segment of the last call.
     float intersectPath(const t4vect& position, t4vect* nearest, float* distance);
-    float intersectPath(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
+    float intersectPath(const t4vect& position, t4vect* nearest, float* distance, tPathIntersectInfo* last);
     t4Vector getPathHeading(float distance); // the direction there
     // Descriptive name: Returns the path's event of a type with an argument.
     tPathEventNode* findEvent(int type, int arg); // its first event of a type with an argument

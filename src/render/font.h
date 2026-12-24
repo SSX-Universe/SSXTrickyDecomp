@@ -105,10 +105,11 @@ public:
 };
 
 // What draws a line of text with a font, all of it or its first count characters (named after its first function).
-class cUnknown19DEC0 {
+// Descriptive name: What draws a line of text with a font.
+class cTextPrinter {
 public:
-    cUnknown19DEC0();
-    ~cUnknown19DEC0();
+    cTextPrinter();
+    ~cTextPrinter();
     // Descriptive name: draws the first characters of a text, the next one at half the alpha.
     void drawTyped(int align, const char* text, float scale, float x, float y, int count, int shadow);
     // Descriptive name: draws the first characters of a text, the next one at half the alpha.
@@ -125,10 +126,11 @@ public:
 };
 
 // The same with a blinking cursor after the text (named after its first function).
-class cUnknown19E388 : public cUnknown19DEC0 {
+// Descriptive name: What draws a line of text with a blinking cursor after it.
+class cCursorTextPrinter : public cTextPrinter {
 public:
-    cUnknown19E388();
-    ~cUnknown19E388();
+    cCursorTextPrinter();
+    ~cCursorTextPrinter();
     // Descriptive name: draws the first characters of a text and a blinking cursor after them.
     void drawTypedWithCursor(int align, const char* text, float scale, float x, float y, int count, int shadow,
         int cursor);

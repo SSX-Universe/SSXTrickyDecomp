@@ -95,7 +95,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         }
         if (Values->Unknown0FC && Values->FollowsTarget && targets[Values->Target].Boarder &&
             Values->Bone != -1 && Values->Bone != -2) {
-            cUnknown205018* set = targets[Values->Target].Boarder->Model.Parts[0];
+            cBoarderModelPart* set = targets[Values->Target].Boarder->Model.Parts[0];
             t4Matrix* bones = set ? set->Matrices : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Values->Bone] * direction;
@@ -133,7 +133,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         }
         if (Values->Unknown0D8 && Values->FollowsTarget && targets[Values->Target].Boarder &&
             Values->Bone != -1 && Values->Bone != -2) {
-            cUnknown205018* set = targets[Values->Target].Boarder->Model.Parts[0];
+            cBoarderModelPart* set = targets[Values->Target].Boarder->Model.Parts[0];
             t4Matrix* bones = set ? set->Matrices : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Values->Bone] * direction;
@@ -163,7 +163,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         if (Values->Unknown028 && targets[Values->Target].Boarder) {
             cBoarder* boarder = targets[Values->Target].Boarder;
             if (Values->Bone != -1 && Values->Bone != -2) {
-                cUnknown205018* set = boarder->Model.Parts[0];
+                cBoarderModelPart* set = boarder->Model.Parts[0];
                 t4Matrix* bones = set ? set->Matrices : 0;
                 offset += asVector3(bones[Values->Bone].getOffset());
                 offset -= targets[Values->Target].Position;
@@ -172,7 +172,7 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
                               static_cast<const t4Vector&>(boarder->BoardMatrix.getOffset())) -
                           targets[Values->Target].Position;
             } else {
-                cUnknown205018* set = boarder->Model.Parts[1];
+                cBoarderModelPart* set = boarder->Model.Parts[1];
                 t4Matrix* bones = set ? set->Matrices : 0;
                 offset += asVector3(bones->getOffset());
                 offset -= targets[Values->Target].Position;

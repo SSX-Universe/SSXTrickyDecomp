@@ -39,7 +39,7 @@ public:
     virtual void func_00122D88(float value)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Current;
+            cHighlight* slot = Unknown87C->Current;
             if (slot && value != 0.0f) {
                 slot->Unknown0C = value;
             }
@@ -48,7 +48,7 @@ public:
     virtual void func_00122D80(float value)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Current;
+            cHighlight* slot = Unknown87C->Current;
             if (slot && value != 0.0f) {
                 slot->Unknown10 = value;
             }
@@ -69,12 +69,12 @@ public:
     bool func_00153558(int index)
     {
         if (Unknown87C) {
-            cUnknown193A78* slot = Unknown87C->Highlights[index];
+            cHighlight* slot = Unknown87C->Highlights[index];
             return slot && slot->Frame;
         }
         return false;
     }
-    cUnknown193A78* func_00153538(int index)
+    cHighlight* func_00153538(int index)
     {
         if (Unknown87C) {
             return Unknown87C->Highlights[index];
@@ -92,9 +92,9 @@ public:
 
     /* 0x870 */ cInput* Input;
     // Descriptive name: The pad rumble of the player, allocated as "Vibration".
-    /* 0x874 */ cUnknown150A70* Vibration;
+    /* 0x874 */ cPadRumble* Vibration;
     /* 0x878 */ cReplayCache* ReplayCache; // SSX 3 name
-    /* 0x87C */ cUnknown193118* Unknown87C;
+    /* 0x87C */ cHighlightRecorder* Unknown87C;
 };
 
 #endif /* AI_PLAYER_H */
