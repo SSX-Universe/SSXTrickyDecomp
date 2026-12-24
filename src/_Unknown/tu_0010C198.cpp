@@ -754,12 +754,6 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("_Unknown/tu_0010C198", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110830__10cRigidBodyRC8t4Vector);
-#ifdef SKIP_ASM
-void cRigidBody::func_00110830(const t4Vector& offset)
-{
-    func_001108D0(Pose.P, offset);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", isSecond__15cBroadPhasePairP14cBroadPhaseBox);
 
@@ -775,7 +769,7 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
-INCLUDE_ASM("_Unknown/tu_0010C198", addTo__FR8t4VectorRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_0010C198", __apl__FR8t4VectorRC8t4Vector);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

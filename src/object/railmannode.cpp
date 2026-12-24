@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "object/railmannode.h"
 #include "string.h"
 #include <stdio.h>
@@ -46,7 +49,6 @@ INCLUDE_ASM("object/railmannode", __11cRollerNodeiP15tInstanceRecordP8cBoarderPC
 // Turns an instance into a loose roller: takes a copy of its collision tree, sets up the rigid body about the tree's
 // centre of mass, and sends it off with the velocity asked for or, without one, with the rider's hit (SSX 3's
 // cRollerModifier constructor).
-// 99.6%, see doc/problematic_functions.md
 cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                          const tScriptPose* end, tMakeRollerData* data)
     : cControllerNode(bucket, 0, inst)
@@ -3629,19 +3631,6 @@ INCLUDE_ASM("object/railmannode", clearUVScrollModels__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", __tf13cUVScrollNode);
 
-#ifdef SKIP_ASM
-
-// The object func_00149EF8 reads; its class is unknown.
-struct tObjectUnknown149EF8 {
-    /* 0x0 */ char Unknown0[4];
-    /* 0x4 */ int Unknown4;
-};
-
-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is addTo
-// Descriptive name: adds a vector to another one.
-t4Vector& addTo(t4Vector& a, const t4Vector& b);
-#endif
-
 INCLUDE_RODATA("object/railmannode", D_0036DDF0);
 
 INCLUDE_ASM("object/railmannode", __tf11cZBoostNode);
@@ -3701,97 +3690,22 @@ INCLUDE_RODATA("object/railmannode", D_0036DEE0);
 INCLUDE_ASM("object/railmannode", __tf11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", func_00149EE8__FPvP6t4vect);
-#ifdef SKIP_ASM
-void func_00149EE8(void* box, t4vect* bounds)
-{
-    static_cast<cBroadPhaseBox*>(box)->setBounds(bounds, bounds + 1);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149EF0__FR8t4MatrixRC8t4Vector);
-#ifdef SKIP_ASM
-void func_00149EF0(t4Matrix& matrix, const t4Vector& offset)
-{
-    func_001108D0(static_cast<t4Vector&>(matrix.Rows[3]), offset);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149EF8__FPC20tObjectUnknown149EF8i);
-#ifdef SKIP_ASM
-bool func_00149EF8(const tObjectUnknown149EF8* object, int value)
-{
-    return object->Unknown4 == value;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149F08__FRC5tquatT0);
-#ifdef SKIP_ASM
-tquat func_00149F08(const tquat& a, const tquat& b)
-{
-    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
-    return q;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_00149FD8__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-t4Vector func_00149FD8(const t4Vector& a, float scale)
-{
-    return a * scale;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A008__FRC8t3Vectorf);
-#ifdef SKIP_ASM
-t3Vector func_0014A008(const t3Vector& a, float scale)
-{
-    return t3Vector(a.Vector.X * scale, a.Vector.Y * scale, a.Vector.Z * scale);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
-#ifdef SKIP_ASM
-void func_0014A038(t4Vector& a, const t4Vector& b)
-{
-    addTo(a, b);
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", __builtin_vec_delete);
-#ifdef SKIP_ASM
-void operator delete[](void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", func_0014A080__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete[] again.
-void func_0014A080(void* block)
-{
-    int offset = (int)block - gBlockMan.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < gBlockMan.Size;
-    }
-    if (inPool) {
-        func_0023D420(&gBlockMan, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DF00);
 
@@ -3840,14 +3754,6 @@ INCLUDE_ASM("object/railmannode", __tf16cCameraNodeState);
 INCLUDE_ASM("object/railmannode", __tf24cCollideEmitterNodeState);
 
 INCLUDE_ASM("object/railmannode", func_0014A9F8__FR8t4VectorRC8t4Vector);
-#ifdef SKIP_ASM
-// vector.h's operator+= as a function of its own.
-t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
-{
-    a += b;
-    return a;
-}
-#endif
 
 INCLUDE_ASM("object/railmannode", __tf15cRigidBodyState);
 
