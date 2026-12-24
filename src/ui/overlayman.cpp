@@ -77,7 +77,8 @@ void formatRaceTime(int time, unsigned short* out)
     if (time == 50000) {
         formatText(out, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvDidNotFinish));
     } else if (time < 0) {
-        formatText(out, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvNotApplicable));
+        formatText(out,
+            LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOvNotApplicable));
     } else if (time > 359999) {
         widenText(out, "59:59.99");
     } else {
@@ -1473,8 +1474,7 @@ void cResultsOverlay::drawHeader(float y)
     top += 7.0f;
     cUnknownTextTable* texts = static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable);
     TitleFont->textShadowed(0.78f, 116.0f, top,
-                                             LOCALE_getstr(texts,
-                                             gGameData.getTrackNameId(gGameData.Roster.Course)));
+        LOCALE_getstr(texts, gGameData.getTrackNameId(gGameData.Roster.Course)));
 }
 #endif
 
@@ -2433,9 +2433,9 @@ void cPopAsyncLoadOverlay::renderBack()
 {
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
     cFont* font = cAppMan::TheAppMan->MenuFont;
-    float width =
-        600.0f - font->textExtent(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading),
-            0, 1.0f);
+    float width = 600.0f -
+        font->textExtent(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->TextTable), kOVLoading), 0,
+        1.0f);
     gShapeRenderer.Colour.A = 1.0f;
     gShapeRenderer.Colour.R = 1.0f;
     gShapeRenderer.Colour.G = 1.0f;
@@ -2812,7 +2812,8 @@ INCLUDE_ASM("ui/overlayman", setupCircuitRaceResults__19cRaceResultsOverlay);
 // 95.4%, see doc/problematic_functions.md
 void cRaceResultsOverlay::setupCircuitRaceResults()
 {
-    setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f, 18.0f);
+    setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f,
+        18.0f);
     setColumnX(0, 81.0f);
     setColumnWidth(0, 83.0f);
     setColumnWidth(1, 128.0f);
@@ -3225,7 +3226,8 @@ INCLUDE_ASM("ui/overlayman", setupFreerideResults__19cRaceResultsOverlay);
 void cRaceResultsOverlay::setupFreerideResults()
 {
     cResultsOverlay::Unknown44 = 0;
-    setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
+    setRowLayout(cBackdropOverlay::getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f + 7.0f + 23.0f + 39.0f,
+        3.0f);
     int i;
     tRaceRoster* roster = gGameData.getRoster();
     int rows = NumRows;
@@ -3350,7 +3352,8 @@ void cRaceResultsOverlay::renderBack()
                     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha * 0.3f);
                 }
                 for (int i = 0; i < NumWinners; i++) {
-                    cSaveOverlay::drawPicture(PICTURE_MEDAL_GOLD, kPlaceMarkerPositions[Winners[i]], 114.0f, 0, 0.67f, 0.67f);
+                    cSaveOverlay::drawPicture(PICTURE_MEDAL_GOLD, kPlaceMarkerPositions[Winners[i]], 114.0f, 0, 0.67f,
+                        0.67f);
                 }
             }
         }
@@ -3443,14 +3446,11 @@ void cRaceResultsOverlay::renderFront()
     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
     if (IsShowoff) {
         if (roster->Count == 1) {
-            TitleFont->textShadowed(0.7f, 226.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(0)].Name);
+            TitleFont->textShadowed(0.7f, 226.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
             drawBestTrick(&gResultsRiders[0], 191.0f, 293.0f, 322.0f, 90.0f, 0);
         } else {
-            TitleFont->textShadowed(0.64f, 78.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(0)].Name);
-            TitleFont->textShadowed(0.64f, 363.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(1)].Name);
+            TitleFont->textShadowed(0.64f, 78.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
+            TitleFont->textShadowed(0.64f, 363.0f, 122.0f, roster->Entries[gGameData.findEntry(1)].Name);
             drawBestTrick(&gResultsRiders[0], 108.0f, 273.0f, 165.0f, 90.0f, 2);
             drawBestTrick(&gResultsRiders[1], 303.0f, 273.0f, 165.0f, 90.0f, 0);
         }
@@ -3459,13 +3459,10 @@ void cRaceResultsOverlay::renderFront()
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
         if (roster->Count == 1) {
-            TitleFont->textShadowed(0.7f, 192.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(0)].Name);
+            TitleFont->textShadowed(0.7f, 192.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
         } else {
-            TitleFont->textShadowed(0.7f, 70.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(0)].Name);
-            TitleFont->textShadowed(0.7f, 330.0f, 122.0f,
-                                                     roster->Entries[gGameData.findEntry(1)].Name);
+            TitleFont->textShadowed(0.7f, 70.0f, 122.0f, roster->Entries[gGameData.findEntry(0)].Name);
+            TitleFont->textShadowed(0.7f, 330.0f, 122.0f, roster->Entries[gGameData.findEntry(1)].Name);
         }
     }
     if (roster->Mode == kGameModeCircuitRace || roster->Mode == kGameModePracticeRace) {
@@ -3473,7 +3470,7 @@ void cRaceResultsOverlay::renderFront()
         gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
         if (gGameData.countPlayers() == 2) {
             TitleFont->textShadowed(0.65f, gResultsColumnPositions[2] + 35.0f, gResultsRowPositions[0] - 45.0f,
-                                                     appText(kOvTitleAggression));
+                appText(kOvTitleAggression));
             unsigned short text[16];
             formatText(text, appText(kOvVersus), roster->Entries[gGameData.findEntry(0)].Name);
             MenuFont->textShadowed(0.6f, gResultsColumnPositions[2], gResultsRowPositions[0] - 23.0f, text);
@@ -3517,8 +3514,7 @@ void cRaceResultsOverlay::renderFront()
             float y = i * 25.0f + 200.0f;
             int entry = gGameData.Unknown3264.Order[i];
             MenuFont->textShadowed(0.92f, 40.0f, y, roster->Entries[entry].Name);
-            MenuFont->textShadowed(0.92f, 200.0f, y,
-                                                     (gRiderRecords + roster->Entries[entry].Rider)->Unknown04);
+            MenuFont->textShadowed(0.92f, 200.0f, y, (gRiderRecords + roster->Entries[entry].Rider)->Unknown04);
             unsigned short text[24];
             int time = gGameData.Unknown3264.Unknown18[entry];
             formatSignedTime(time, text);
@@ -3677,7 +3673,8 @@ void cRaceResultsOverlay::updateOverlay()
             case RESULTS_QUIT:
                 if (gGameData.takeSoundOptions()) {
                     SaveState = SAVE_ASKED;
-                    cSaveOverlay::setMessage(appText(kOVSaveBeforeExit), 0, appText(kOVYes), appText(kOVNo), appText(kOVCancel));
+                    cSaveOverlay::setMessage(appText(kOVSaveBeforeExit), 0, appText(kOVYes), appText(kOVNo),
+                        appText(kOVCancel));
                 } else {
                     SaveState = SAVE_NONE;
                     cSaveOverlay::setMessage(appText(kOVAreYouSure), 0, appText(kOVYes), 0, appText(kOVNo));
@@ -4071,18 +4068,14 @@ void cNextRaceOverlay::renderFront()
         gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         gShapeRenderer.Colour.A = TextAlpha;
         TitleFont->textShadowed(0.8f, 117.0f, top + 90.0f,
-                                                 reinterpret_cast<const char*>(
-                                                 gGameData.getPlayerName(gGameData.getSlotId(0))));
+            reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(0))));
         TitleFont->textShadowed(0.85f, 117.0f, top + 120.0f,
-                                                 (gRiderRecords
-                                                 + gGameData.getRiderId(gGameData.getSlotId(0)))->Unknown04);
+            (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(0)))->Unknown04);
         if (gGameData.countPlayers() == 2) {
             TitleFont->textShadowed(0.8f, 330.0f, top + 90.0f,
-                                                     reinterpret_cast<const char*>(
-                                                     gGameData.getPlayerName(gGameData.getSlotId(1))));
+                reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(1))));
             TitleFont->textShadowed(0.85f, 330.0f, top + 120.0f,
-                                                     (gRiderRecords
-                                                     + gGameData.getRiderId(gGameData.getSlotId(1)))->Unknown04);
+                (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(1)))->Unknown04);
         }
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         gShapeRenderer.Colour.A = TextAlpha;
@@ -4106,16 +4099,16 @@ void cNextRaceOverlay::renderFront()
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         gShapeRenderer.scaleAlpha(TextAlpha);
         TitleFont->textShadowed(0.76f, gResultsColumnPositions[0], gResultsRowPositions[0] - 48.0f,
-                                                appText(kOVTitleRiders));
+            appText(kOVTitleRiders));
         if (gGameData.countPlayers() == 1) {
             TitleFont->textShadowed(0.76f, gResultsColumnPositions[1], gResultsRowPositions[0] - 48.0f,
-                                                    appText(kOvTitleAggression));
+                appText(kOvTitleAggression));
             unsigned short text[16];
             formatText(text, appText(kOvVersusTitle), roster->Entries[gGameData.findEntry(0)].Name);
             TitleFont->textShadowed(0.47f, gResultsColumnPositions[1], gResultsRowPositions[0] - 23.0f, text);
         } else {
             TitleFont->textShadowed(0.76f, gResultsColumnPositions[1] + 65.0f, gResultsRowPositions[0] - 48.0f,
-                                                     appText(kOvTitleAggression));
+                appText(kOvTitleAggression));
             unsigned short text[16];
             formatText(text, appText(kOvVersusTitle), roster->Entries[gGameData.findEntry(0)].Name);
             TitleFont->textShadowed(0.47f, gResultsColumnPositions[1], gResultsRowPositions[0] - 23.0f, text);
@@ -5836,23 +5829,28 @@ void cSelectNextVenueOverlay::renderFront()
     int mode = gGameData.Unknown3818;
     unsigned short message[200];
     if (mode == kGameModeCircuitRace) {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuitRace), appText(kHelp_NextVenue));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuitRace),
+            appText(kHelp_NextVenue));
     } else if (mode == kGameModeCircuitShowoff) {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuitShowoff), appText(kHelp_NextVenue));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuitShowoff),
+            appText(kHelp_NextVenue));
     } else if (mode == kGameModePracticeFreeride) {
         usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_Freeride), appText(kHelp_NextVenue));
     } else if (mode == kGameModePracticeRace) {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventRace), appText(kHelp_NextVenue));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventRace),
+            appText(kHelp_NextVenue));
     } else if (mode == kGameModePracticeShowoff) {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventShowoff), appText(kHelp_NextVenue));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventShowoff),
+            appText(kHelp_NextVenue));
     } else {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventTimeC), appText(kHelp_NextVenue));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEventTimeC),
+            appText(kHelp_NextVenue));
     }
     text.addText(message);
     text.draw(-1, 0);
     float y = 170.0f;
-    drawMenu(320.0f, y, 4, 0, 0.92f, const_cast<const unsigned short**>(LineTexts), NumLines, SelectedLine, PICTURE_X, 1,
-             1, VenueEnabled);
+    drawMenu(320.0f, y, 4, 0, 0.92f, const_cast<const unsigned short**>(LineTexts), NumLines, SelectedLine, PICTURE_X,
+        1, 1, VenueEnabled);
     if (SelectedLine < NumVenues) {
         int picture = VenuePictures[SelectedLine];
         if (VenueEnabled[SelectedLine]) {
@@ -5861,8 +5859,8 @@ void cSelectNextVenueOverlay::renderFront()
     }
     const unsigned short* prompt = appText(kPauseBack);
     bool enabled = true;
-    drawMenu(600.0f - MenuFont->textExtent(appText(kPauseBack), 0, 0.73f), 430.0f, 2, 0, 0.73f, &prompt, 1, -1, PICTURE_TRIANGLE, 1,
-             0, &enabled);
+    drawMenu(600.0f - MenuFont->textExtent(appText(kPauseBack), 0, 0.73f), 430.0f, 2, 0, 0.73f, &prompt, 1, -1,
+        PICTURE_TRIANGLE, 1, 0, &enabled);
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
         gShapeRenderer.setColour(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         MenuFont->textShadowed(0.9f, 450.0f, 148.0f, appText(kOvCurrentMedalCaps));
@@ -6094,11 +6092,13 @@ void cSelectNextEventOverlay::renderFront()
     unsigned short message[200];
     int mode = gGameData.Roster.Mode;
     if (mode == kGameModeCircuitRace || mode == kGameModeCircuitShowoff) {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuit), appText(kHelp_NextEvent));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_WorldCircuit),
+            appText(kHelp_NextEvent));
     } else if (mode == kGameModePracticeFreeride) {
         usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_Freeride), appText(kHelp_NextEvent));
     } else {
-        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEvent), appText(kHelp_NextEvent));
+        usprintf(message, "%s %s %s", appText(kHelp_ContinueIn), appText(kNextOv_SingleEvent),
+            appText(kHelp_NextEvent));
     }
     text.addText(message);
     text.draw(-1, 0);

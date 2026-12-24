@@ -795,7 +795,8 @@ void cHUDOverlay::updateOverlay()
                     part = (second + first) / (1.0f / 14.0f);
                 }
                 part = bracket(0.0f, part, 1.0f);
-                rider->Unknown00C[j].Unknown0 = part * gHUDNumberScales[j].Unknown04 + (1.0f - part) * gHUDNumberScales[j].Unknown00;
+                rider->Unknown00C[j].Unknown0 = part * gHUDNumberScales[j].Unknown04 +
+                    (1.0f - part) * gHUDNumberScales[j].Unknown00;
                 first -= 1.0f / 14.0f;
             }
             rider->Unknown084 = 1.0f;
@@ -892,7 +893,8 @@ void cHUDOverlay::renderBack()
     for (int i = 0; i < cAppMan::TheAppMan->Game->NumViews; i++) {
         selectLayout(i);
         tGameView* view = &cAppMan::TheAppMan->Game->Views[i];
-        drawPictures(i, view->Window.Y * scaleY, view->Window.X * scaleX, view->Window.W * scaleX, view->Window.H * scaleY);
+        drawPictures(i, view->Window.Y * scaleY, view->Window.X * scaleX, view->Window.W * scaleX,
+            view->Window.H * scaleY);
     }
 }
 #endif
@@ -1363,11 +1365,15 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
-                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX + boxHeight * 0.37f;
+                float endWidth = static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                    boxHeight * 0.37f;
                 y -= scale * 7.0f;
-                drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
-                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20,
+                    textWidth, 1.0f);
+                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth,
+                    boxHeight, 8);
+                drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth,
+                    boxHeight, 0);
             } else {
                 gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 drawNumber(this, rider->Unknown008, entry.Flags, left + entry.X, top + entry.Y, scale, 0.0f);
@@ -1404,11 +1410,15 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
-                            static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX + boxHeight * 0.37f;
+                            static_cast<tOverlayRecord*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->ScaleX +
+                            boxHeight * 0.37f;
                         y -= scale * 7.0f;
-                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight, 0x20);
-                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
+                            0x20);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_LEFT), x - textWidth * 0.5f, y, endWidth,
+                            boxHeight, 8);
+                        drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_RIGHT), x + textWidth * 0.5f, y,
+                            endWidth, boxHeight, 0);
                     }
                 } else if (event.getType() == 1) {
                     float time = event.Time / event.Duration;
@@ -1586,7 +1596,8 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     font->textShadowed(scale, x, y, text);
                 } else {
                     float grown = scale - entry.ScaleX;
-                    font->textShadowed(scale, left + entry.X - grown * 65.0f, top + entry.Y - grown * 10.0f - scale, text);
+                    font->textShadowed(scale, left + entry.X - grown * 65.0f, top + entry.Y - grown * 10.0f - scale,
+                        text);
                 }
             }
         }
@@ -1737,7 +1748,8 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     formatText(text, appText(kHUD_numseconds), value);
                     float x = left + entry.X;
                     float textWidth = font->textExtent(text, 0, entry.ScaleY);
-                    font->textShadowed(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                    font->textShadowed(entry.ScaleY, x - textWidth * 0.5f,
+                        top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
                 }
                 break;
             } else if (event.Type == 10) {
@@ -1757,7 +1769,8 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                     }
                     float x = left + entry.X;
                     float textWidth = font->textExtent(text, 0, entry.ScaleY);
-                    font->textShadowed(entry.ScaleY, x - textWidth * 0.5f, top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
+                    font->textShadowed(entry.ScaleY, x - textWidth * 0.5f,
+                        top + entry.Y - lineHeight * entry.ScaleY * 0.5f, text);
                 }
                 break;
             }

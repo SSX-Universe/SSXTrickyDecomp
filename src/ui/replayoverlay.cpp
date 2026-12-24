@@ -645,7 +645,8 @@ void cReplayControlOverlay::renderBack()
             } else {
                 gShapeRenderer.setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
                 drawPicture(-5, PanelLeft, PanelTop, 0, Unknown364, 480.0f - PanelTop);
-                drawPicture(-5, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f, height - bottomEdge - topEdge);
+                drawPicture(-5, sideEdge + -20.0f, top + topEdge, 0, (half - sideEdge) * 2.0f,
+                    height - bottomEdge - topEdge);
                 gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             }
             graphics->SetDrawLayer(0xC);
