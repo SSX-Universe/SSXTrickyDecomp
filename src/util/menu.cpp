@@ -508,7 +508,7 @@ INCLUDE_ASM("util/menu", isKey__8cMenuSysi);
 #ifdef SKIP_ASM
 bool cMenuSys::isKey(int key)
 {
-    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Unknown2C == key;
+    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Key == key;
 }
 #endif
 
@@ -516,7 +516,7 @@ INCLUDE_ASM("util/menu", getButtons__8cMenuSysi);
 #ifdef SKIP_ASM
 int cMenuSys::getButtons(int mask)
 {
-    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Unknown10 & mask;
+    return cAppMan::TheAppMan->Pads->GetPad(ActivePad)->Buttons & mask;
 }
 #endif
 

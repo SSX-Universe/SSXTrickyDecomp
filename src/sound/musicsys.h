@@ -235,4 +235,6 @@ extern tPathSlot gPathSlots[24];
 // Descriptive name: Returns the first of the 24 PATH sound slots with no handle.
 int FindFreePathSlot(); // the first free slot, or 24
 
+extern float gMusicScaling; // the music volume scale (defined in sound/bxaudio)
+
 #endif /* SOUND_MUSICSYS_H */

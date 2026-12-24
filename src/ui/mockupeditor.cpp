@@ -518,8 +518,8 @@ INCLUDE_ASM("ui/mockupeditor", update__13cMockupEditor);
 void cMockupEditor::update()
 {
     cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(0);
-    int held = pad->Unknown10;
-    int pressed = held & ~pad->Unknown0C;
+    int held = pad->Buttons;
+    int pressed = held & ~pad->LastButtons;
     if (!Visible) {
         if (!(held & PAD_RSHIFT) || !(pressed & PAD_SELECT)) {
             return;

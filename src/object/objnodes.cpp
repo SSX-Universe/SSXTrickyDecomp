@@ -82,9 +82,9 @@ void func_001C72E8(cGame* game)
     }
     graphics->SetTextureClamp(0, 0);
     if (game->NumViews >= 2) {
-        graphics->Unknown640 = kUnknown640_0;
+        graphics->ModelSort = MODELSORT_NONE;
     } else {
-        graphics->Unknown640 = kUnknown640_1;
+        graphics->ModelSort = MODELSORT_DEPTH;
     }
     float brightness = 0.0f;
     for (int i = 0; i < game->NumViews; i++) {
@@ -121,7 +121,7 @@ void func_001C72E8(cGame* game)
         game->LessonMan->render();
     }
     graphics->DrawFrame();
-    graphics->Unknown640 = kUnknown640_1;
+    graphics->ModelSort = MODELSORT_DEPTH;
 }
 #endif
 

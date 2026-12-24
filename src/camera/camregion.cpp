@@ -10,9 +10,6 @@
 #include "math/eamath.h"
 #include "math/matrix3.h"
 #include "ui/overlaycolours.h"
-
-float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
-int stageAreaToWorld(int which, t4Vector* position, float* angle);
 #endif
 
 INCLUDE_ASM("camera/camregion", __9CamRegionPCc);

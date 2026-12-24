@@ -44,23 +44,15 @@
 #include "video/videostreamman.h"
 #include "render/2drender.h"
 #include "object/lensfx.h"
+#include "render/lightman.h"
+#include "world/coursedata.h"
+#include "fe/fe3dscenelist.h"
+#include "fe/fe3dinput.h"
 #include "util/loadstep.h"
-
-
-void clearLightMats(tLightMats* mats);
-
-void readPad(tFE3DUnknown74* record);
-void func_0026CF28(tFE3DUnknown74* record, int value);
-void loadCourse(cCourseData* object, int course);
-void freeCourse(cCourseData* object, int flag);
 #endif
 
 
 void showCharactersAround(void* module, int a, int b, int c);
-void signalInstance(cFE3DThing* thing, int index, float value);
-cListNode* findByHashName(cList* list, unsigned int hash);
-int isPadConnected(tFE3DUnknown74* record);
-void restartScript(const char* name);
 
 INCLUDE_RODATA("fe/fe3dscene", D_003A86B0);
 
