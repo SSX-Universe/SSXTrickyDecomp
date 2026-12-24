@@ -13,6 +13,8 @@
 #include "camera/bxcamera.h"
 #include "ui/resultsoverlay.h"
 #include "ai/player.h"
+#include "ai/aimanager.h"
+#include "main/game.h"
 #include "camera/camdirector.h"
 #include "camera/camcontrol.h"
 #include <stdio.h>

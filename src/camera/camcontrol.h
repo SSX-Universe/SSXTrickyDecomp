@@ -1,7 +1,6 @@
 #ifndef CAMERA_CAMCONTROL_H
 #define CAMERA_CAMCONTROL_H
 
-#include "ai/ai.h"
 #include "bx/appman.h"
 
 class cBxCamera;

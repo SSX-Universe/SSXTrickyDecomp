@@ -1,13 +1,22 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-#endif
+#include "ai/motionstates.h"
+#include "bx/appman.h"
+#include "ai/aimanager.h"
+#include "ai/boarder.h"
+#include "ai/boarderhandler.h"
+#include "main/memcard.h"
 #include "ai/aiworld.h"
+#include "object/railmannode.h"
+#include "camera/camera.h"
+#include "sound/soundsys.h"
+#include "main/game.h"
+#endif
 #include "camera/bxcamera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 #include "object/objunknown346488.h"
-#include "object/railmannode.h"
 
 // Descriptive name.
 static inline int getMin(const int& a, const int& b)
