@@ -3,7 +3,7 @@
 
 #include "math/vector.h"
 #include "bx/appman.h"
-#include "fe/fe3dstatebase.h"
+#include "ui/uilistops.h"
 
 // The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
 // cList). The application object keeps the module at 0x734. SSX 3 has no 3D front end, so the member and

@@ -819,6 +819,7 @@ segments:
       - [0x2a5a30, .rodata, render/dmautil]
       - [0x2a5ad8, .rodata, util/huffread]
       - [0x2a5b20, .rodata, main/loadmodules]
+      - [0x2a6ce0, rodata]  # type names (and one "CircFIFOBuff") of five files whose code isn't assigned yet; each repeats names of the one before
       - [0x2a74e8, .rodata, intersect/aifwddiff]
       - [0x2a7550, .rodata, main/courseresolve_common]
       - [0x2a81a8, .rodata, main/courseresolve_ps2]

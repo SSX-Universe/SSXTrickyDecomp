@@ -706,7 +706,6 @@ INCLUDE_RODATA("render/pictureman", D_0039A608);
 
 INCLUDE_ASM("render/pictureman", createSpareTextures__11cPictureMan);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cPictureMan::createSpareTextures()
 {
     char* data = new ("dummy", 0x10) char[0x4000];

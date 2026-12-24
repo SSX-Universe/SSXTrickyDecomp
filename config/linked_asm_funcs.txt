@@ -49,3 +49,5 @@ camera/bxcamera stopScene__9cBxCamera
 visualfx/ps2lensfx drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 visualfx/ps2lensfx drawSun__17cPS2LensFXObjNodeP8tLensSun
 main/loadscreens drawButtons__12cStartScreenii
+main/loadmodules setupTexts__9c1PFELoad
+main/loadmodules setupTexts__9c2PFELoad

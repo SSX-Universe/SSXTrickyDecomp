@@ -6,6 +6,7 @@
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
+#include "fe/fe3dlistwidgets.h"
 #include "main/gamedata.h"
 #include "render/pictureman.h"
 #include "string.h"
