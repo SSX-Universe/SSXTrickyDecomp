@@ -2,10 +2,9 @@
 #define RENDER_FOGMAN_H
 
 #include "common.h"
-#include "ai/ai.h"
 #include "object/objunknown346488.h"
 #include "math/matrix.h"
-#include "render/bxps2tex.h"
+#include "render/graphicstypes.h"
 
 struct tPS2ParticleModel; // the fog's spheres are the course data's particle models (main/courseresolve_ps2.h)
 // Descriptive name: Returns the particle model with the index, 0 if there is none.
@@ -19,6 +18,24 @@ public:
     virtual void unknownSlot1(tPS2ParticleModel* data);
     virtual void unknownSlot2();
     virtual void unknownSlot3(const t4Matrix& transform, int clip, float alpha); // draws the volume
+};
+
+class cPS2FogVolume;
+
+// The world node that owns the fog volumes (RTTI name). It overrides the base's slots 1 and 2.
+class cFogObjMan : public cBxObjNode {
+public:
+    cFogObjMan(int bucket);
+    virtual ~cFogObjMan();
+    virtual void update();
+    virtual void render();
+    // Descriptive name: Creates the fog volumes.
+    void createVolumes(); // makes a volume for each record of the course data
+    // Descriptive name: Deletes the fog volumes.
+    void deleteVolumes(); // deletes the volumes
+
+    /* 0x0C */ int NumVolumes;
+    /* 0x10 */ cPS2FogVolume* Volumes[64]; // one for each volume (the PS2 class: createVolumes stores and calls it as such)
 };
 
 // One fog sphere to draw, sorted by depth (SSX 3's). Size 0x8.
@@ -50,22 +67,6 @@ public:
     /* 0x10 */ float* Radii;
     /* 0x14 */ tARGB* Colours;
     /* 0x18 */ t4Vector* ScreenPositions;
-};
-
-// The world node that owns the fog volumes (RTTI name). It overrides the base's slots 1 and 2.
-class cFogObjMan : public cBxObjNode {
-public:
-    cFogObjMan(int bucket);
-    virtual ~cFogObjMan();
-    virtual void update();
-    virtual void render();
-    // Descriptive name: Creates the fog volumes.
-    void createVolumes(); // makes a volume for each record of the course data
-    // Descriptive name: Deletes the fog volumes.
-    void deleteVolumes(); // deletes the volumes
-
-    /* 0x0C */ int NumVolumes;
-    /* 0x10 */ cPS2FogVolume* Volumes[64]; // one for each volume (the PS2 class: createVolumes stores and calls it as such)
 };
 
 #endif /* RENDER_FOGMAN_H */
