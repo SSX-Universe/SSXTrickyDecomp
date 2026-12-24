@@ -18,6 +18,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "render/unknown337fe8.h"
 #endif
 
 

@@ -2,7 +2,6 @@
 #define RENDER_FONT_H
 
 #include "common.h"
-#include "render/unknown337fe8.h"
 
 struct SHAPE;
 struct tRect;

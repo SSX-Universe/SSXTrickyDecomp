@@ -2,6 +2,7 @@
 #define UNKNOWN_TU_00196128_H
 
 #include "ui/uidef.h"
+#include "render/bxps2tex.h"
 #include "render/font.h"
 
 // A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
