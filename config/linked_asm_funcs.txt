@@ -49,4 +49,3 @@ _Unknown/tu_001731F8 stopScene__9cBxCamera
 _Unknown/tu_001EA408 drawHalo__17cPS2LensFXObjNodeP9tLensHalo
 _Unknown/tu_001EA408 drawSun__17cPS2LensFXObjNodeP8tLensSun
 main/loadscreens drawButtons__12cStartScreenii
-main/loadscreens createStartScreen__Fv

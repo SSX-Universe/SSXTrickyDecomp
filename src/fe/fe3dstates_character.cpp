@@ -677,10 +677,11 @@ void cFE3DStateCharacterModify::onSelect(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", createNextState__25cFE3DStateCharacterAccept);
 #ifdef SKIP_ASM
-// 88.1%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateCharacterAccept::createNextState()
 {
-    cFE3DState* next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
+    // Starts at 0 as in cFE3DStateCharacterModify's: retail goes on with a second copy of the new state, which needs it.
+    cFE3DState* next = 0;
+    next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
     next->setAllCtrlBits(getCtrlBitMask());
     next->setCurrentCtrl(getCurrentCtrl());
     next->setUserNum(getUserNum());
